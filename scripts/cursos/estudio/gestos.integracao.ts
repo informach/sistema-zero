@@ -117,3 +117,37 @@ for (const e of catalog().filter(
     }
   })
 }
+
+for (const e of catalog().filter((e) => e.c.clipe === 'olitef-explorador-fundamentos-a05-p01')) {
+  const folder = paths(e, false).folder
+  test.skipIf(!folder)(
+    'A metade de seis só aparece nas três mãos depois do tempo de resposta',
+    () => {
+      const projeto = JSON.parse(read(join(folder!, `${e.c.clipe}.edisvg`)))
+      const animacao = projeto.motion.animations[0]
+      const maos = new Map<string, string>()
+      type No = { name: string; id: string; children?: No[] }
+      function visitar(no: No) {
+        if (no.name?.endsWith('-tres-d')) maos.set(no.name, no.id)
+        no.children?.forEach(visitar)
+      }
+      projeto.artboards[0].scene.nodes.forEach(visitar)
+      const gestos = JSON.parse(read(join(folder!, 'gestos.json'))).filter(
+        (g: { pose: string }) => g.pose === 'mostrar-tres',
+      )
+      expect(gestos.map((g: { actor: string }) => g.actor).sort()).toEqual([
+        'debinha-crianca',
+        'dede-crianca',
+        'helena',
+      ])
+      for (const g of gestos) {
+        const id = maos.get(`${g.actor}-tres-d`)
+        expect(id).toBeDefined()
+        for (const delta of [-100, -70, -40, -10, 15, 40, 61]) {
+          const valor = evaluateAnimation(animacao, g.quadro + delta).get(id)?.opacity
+          expect(valor, `${g.actor} ${delta}`).toBe(delta < 0 ? 0 : 100)
+        }
+      }
+    },
+  )
+}

@@ -25,3 +25,26 @@ Os roteiros e os storyboards contêm 42 clipes. Os 19 manifestos levam a 47 desa
 - Na leitura da etiqueta, R e cifrão aparecem separados e depois juntos. A vírgula distingue os reais dos centavos. O preço da bala tem zero reais. A atividade reaproveita a arte dos grupos e das etiquetas em seis cartões. Testei as três etapas em celular, incluindo tentativa incorreta, correção de grupo, devolução de ficha e conclusão.
 - Para reproduzir a arte e as receitas, rode `python -B scripts/cursos/estudio/moedas_explorador.py` e formate as receitas com Biome. Os arquivos compartilhados da Vila precisam estar no checkout. Rode `explorador-moedas.spec.ts` e `explorador-troca.spec.ts` juntos se alterar as dimensões dos cartões.
 - O arquivo final tem 195,4 s a 30 fps, −18,5 LUFS e pico de −2,6 dBTP. Cortes de 3,25 e 3,17 s. Conferi a narração nas duas passagens e no final, os 137 quadros de diálogo e a reabertura de um EdAula com três EdSVG.
+
+## 3 · Escolher e anotar
+
+- A Debinha quer a bola. A nuvem e a chuva mostram por que a capa precisa vir antes. Na atividade, a nuvem substitui a figura que já mostrava a criança com a solução. A rodada de pagamento agora pede que a criança toque nas moedas.
+- Na folha de orçamento as oito fichas recebidas continuam registradas enquanto a carteira muda. As compras de três e duas fichas entram na coluna das despesas. A criança tem tempo para contar o que sobrou antes da conferência. O convite final antecipa as três ações da prática.
+- Testei os três desafios em tela de 390 × 844 com erros, correção e conclusão em `explorador-escolhas.spec.ts`. Os 23 testes de regras e gestos passaram. Para reproduzir os desenhos e as receitas, rode `python -B scripts/cursos/estudio/escolhas_explorador.py` e formate as duas receitas com Biome. O ajuste da voz de Helena depende da tomada indicada no arquivo.
+- O MP4 de 141,17 s a 30 fps tem 3,28 s de silêncio no corte, −18,4 LUFS e pico de −2,5 dBTP. Conferi a transição, o final e a animação dos 113 quadros de diálogo com Debinha e Zappy. Reabri o EdAula e os dois EdSVG.
+
+## 4 · Comparar e planejar
+
+- A mesma caixa de suco aparece nas duas lojas. A criança faz uma previsão antes de ouvir Zappy. O frete vem depois. As seis fichas entram no ritmo da contagem, de onze a dezesseis, ao lado do quadro. Só o resultado entra na coluna Total.
+- A pergunta do cofrinho mantém os espaços sem destaque durante a espera. Helena e Dedé mostram quatro dedos na resposta. O depósito de duas fichas muda a semana e preenche duas janelas. O convite final mostra Entrega, Total e os dois botões de semana na ordem da atividade.
+- O quadro agora aceita dados específicos para a segunda rodada em `painel.mudanca`. Na entrega grátis, o frete muda para zero e os totais ficam ocultos. Com uma semana sem depósito, o quadro passa de 2, 4, 6 para 2, 2, 4. A leitura em voz alta acompanha os novos dados. Testei em 390 × 844 os dois percursos, as tentativas erradas, as correções e a conclusão em `explorador-orientacoes.spec.ts`. Passaram os 23 testes de regras e gestos.
+- Para reproduzir as artes do jogo e as receitas rode `python -B scripts/cursos/estudio/planos_explorador.py`. Formate as receitas e `planos-vila.json` com Biome. Ao alterar a direção, rode `gerar_storyboards.py` antes de `faisca_derivados.py --faixa explorador` para atualizar também a descrição de tela.
+- O MP4 de 138 s a 30 fps tem 3,22 s de silêncio no corte, −18,4 LUFS e pico de −2,6 dBTP. Reabri um EdAula com dois EdSVG. Verifiquei os 191 quadros de diálogo com Zappy e Dedé, o áudio no corte, na contagem e na passagem para a atividade.
+
+## 5 · Metade e desconto
+
+- Na gincana, as oito fichas vão alternadamente para as duas equipes. O exemplo de seis desfaz a ideia de que metade é sempre quatro. A Helena, a Debinha e o Dedé mostram três dedos apenas na resposta. Conferi a forma dos dedos ampliada. O Zappy fica fora dos cartões e do texto durante a pergunta.
+- No caso do carrinho, dez é o preço anterior, oito é o preço a pagar e duas fichas formam o desconto. A chamada para o jogo volta à primeira atividade. A cena mostra as fichas no azul, o toque para transferir uma ao verde, a divisão igual e só então o botão Conferir.
+- A rodada nova usa `painel.mudanca` para mostrar duas fichas chegando às duas equipes com quatro em cada uma. Na outra promoção, dez fichas voltam a ficar juntas. Conferi a atividade em tela de 390 × 844, com devolução, erro, segunda tentativa, mudança dos valores e conclusão em `explorador-metade.spec.ts`. Os 19 testes de reconstrução passaram.
+- Rode `python -B scripts/cursos/estudio/metade_explorador.py` e formate as receitas e `metade-vila.json` com Biome. Confira a pausa na primeira pergunta e o “Oba” do Dedé se mudar a gravação.
+- O MP4 de 136,57 s a 30 fps tem 3,26 s de silêncio no corte, −18,5 LUFS e pico de −2,6 dBTP. Conferi o áudio, os 147 quadros de diálogo do Zappy e do Dedé e a reabertura do EdAula com dois EdSVG. Os cinco testes de gestos passaram, inclusive a verificação da espera para mostrar os três dedos.

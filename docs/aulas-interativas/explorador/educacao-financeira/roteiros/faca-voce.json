@@ -200,7 +200,7 @@
             "Debinha vai sair na chuva. Já tem uma bola. A vitrine anuncia uma nova. Cartões. Bola nova, Capa de chuva. Grupos. Protege da chuva, Pode esperar.",
             "Uma bola ou Uma capa."
           ],
-          "figura": "liaRain",
+          "figura": "rain",
           "consulta": "Debinha vai sair na chuva. Já tem uma bola. A vitrine anuncia uma nova.",
           "painel": {
             "tipo": "pares",
@@ -219,12 +219,12 @@
       },
       {
         "cena": 6,
-        "prompt": "Passe o lanche e o suco para os gastos.",
+        "prompt": "Toque nas fichas que pagam o lanche e o suco.",
         "hints": [
           "Uma compra de cada vez. Leia o preço de cada uma.",
           "Compare o saldo com o preço do caderno."
         ],
-        "rever": "Dedé anotou o que entrou e o que saiu. As fichas mudaram de coluna, uma de cada vez. Toque numa ficha para mudar de lado.",
+        "rever": "Dedé anotou o que entrou e o que saiu. Toque numa ficha do saldo para passar aos gastos. Outro toque traz a ficha de volta.",
         "config": {
           "leituras": [
             "Chegaram 8 fichas. O lanche custou 3 e o suco, mais 2. De um lado, Saldo. Do outro, Gastos.",
@@ -289,14 +289,18 @@
         "config": {
           "leituras": [
             "Duas caixas iguais de suco. Compare com a entrega. Onde o total é menor? Loja A ou Loja B.",
-            "A, por 10 ou B, por 14 ou As duas empatam."
+            "Entrega grátis. Loja A, dez reais. Loja B, catorze reais. Qual custa menos? Ou elas empatam?"
           ],
-          "figura": "juice",
+          "figura": "caixaSuco",
           "consulta": "Duas caixas iguais de suco. Compare com a entrega.",
           "painel": {
             "tipo": "quadro",
             "colunas": ["Preço", "Entrega", "Total"],
             "linhas": [["Loja A", "10", "+ 6", "16"], ["Loja B", "14", "+ 0", "14"]],
+            "mudanca": {
+              "consulta": "Agora as duas lojas entregam de graça. Compare os preços.",
+              "linhas": [["Loja A", "10", "+ 0", "?"], ["Loja B", "14", "+ 0", "?"]]
+            },
             "pergunta": "Onde o total é menor?",
             "opcoes": ["Loja A", "Loja B"],
             "narracao": [
@@ -316,7 +320,7 @@
       },
       {
         "cena": 8,
-        "prompt": "Avance semana a semana até a meta.",
+        "prompt": "Toque na 1ª semana e depois na 2ª. Quando Dedé chega a 6 fichas?",
         "hints": [
           "Procure dois números iguais na mesma coluna.",
           "Nessa semana não entra nenhuma ficha."
@@ -325,14 +329,18 @@
         "config": {
           "leituras": [
             "O livro custa 6 fichas. Já há 2 no cofrinho. Dedé guarda mais 2 por semana. Quando Dedé alcança a meta? Hoje ou Na 1ª semana ou Na 2ª semana.",
-            "Termina antes ou Leva mais uma semana."
+            "Na segunda semana, Dedé tem quatro fichas. Ele termina antes ou leva mais uma semana?"
           ],
-          "figura": "pig",
+          "figura": "metaLivro",
           "consulta": "O livro custa 6 fichas. Já há 2 no cofrinho. Dedé guarda mais 2 por semana.",
           "painel": {
             "tipo": "quadro",
             "colunas": ["Hoje", "1ª semana", "2ª semana"],
             "linhas": [["Guardou", "2", "4", "6"], ["Meta", "6", "6", "6"]],
+            "mudanca": {
+              "consulta": "Na primeira semana Dedé não guarda nada. Na segunda, guarda mais duas fichas.",
+              "linhas": [["Guardou", "2", "2", "4"], ["Meta", "6", "6", "6"]]
+            },
             "pergunta": "Quando Dedé alcança a meta?",
             "opcoes": ["Hoje", "Na 1ª semana", "Na 2ª semana"],
             "narracao": [
@@ -345,7 +353,7 @@
         },
         "inicio": [2],
         "ajuste": "Procure a coluna em que o guardado fica igual à meta.",
-        "depois": "E se Dedé pular uma semana e depois continuar?",
+        "depois": "Se Dedé não guardar nada na primeira semana, o que muda?",
         "fim": 1,
         "tente": "O preço continua em seis. Um depósito ficou para depois.",
         "explanation": "São dois depósitos de duas fichas. Com uma pausa, Dedé chega às seis na terceira semana."
@@ -357,23 +365,24 @@
     "casos": [
       {
         "cena": 9,
-        "prompt": "Divida as fichas em duas partes iguais.",
+        "prompt": "Toque nas fichas para passar do azul para o verde. Deixe os grupos iguais.",
         "hints": [
-          "Uma para a azul, uma para a verde, e de novo.",
+          "Passe uma ficha por vez do grupo maior para o menor.",
           "Cada grupo precisa crescer igual."
         ],
         "rever": "Na gincana, cada equipe recebeu a mesma quantidade de fichas. Toque numa ficha para mudar de lado.",
         "config": {
           "leituras": [
             "Metade é uma de duas partes iguais. De um lado, Grupo azul. Do outro, Grupo verde.",
-            "Duas no azul ou Duas no verde ou Uma de cada lado."
+            "Chegaram duas fichas. Duas no azul, duas no verde ou uma de cada lado?"
           ],
-          "figura": "basket",
+          "figura": "equipes",
           "consulta": "Metade é uma de duas partes iguais.",
           "painel": {
             "tipo": "moedas",
             "total": 8,
-            "lados": ["Grupo azul", "Grupo verde"]
+            "lados": ["Grupo azul", "Grupo verde"],
+            "mudanca": {"consulta": "Chegaram mais duas fichas. Os grupos tinham quatro cada um.", "figura": "duasNovas"}
           },
           "respostas": ["Duas no azul", "Duas no verde", "Uma de cada lado"]
         },
@@ -395,14 +404,15 @@
         "config": {
           "leituras": [
             "Antes eram 10 fichas. Na oferta, o brinquedo custa 8. De um lado, Preço a pagar. Do outro, Desconto.",
-            "5 fichas ou 2 fichas ou 8 fichas."
+            "Metade de desconto sobre dez. Você paga cinco fichas, duas fichas ou oito fichas?"
           ],
-          "figura": "tag",
+          "figura": "carrinho",
           "consulta": "Antes eram 10 fichas. Na oferta, o brinquedo custa 8.",
           "painel": {
             "tipo": "moedas",
             "total": 10,
-            "lados": ["Preço a pagar", "Desconto"]
+            "lados": ["Preço a pagar", "Desconto"],
+            "mudanca": {"consulta": "Outra oferta! O desconto é a metade das 10 fichas.", "figura": "outraOferta"}
           },
           "respostas": ["5 fichas", "2 fichas", "8 fichas"]
         },

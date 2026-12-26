@@ -142,13 +142,13 @@ Chegaram 8 fichas. O lanche custou 3 e o suco, mais 2. De um lado, Saldo. Do out
 
 Sim, sobra 1 ou Não, falta 1.
 
-Passe o lanche e o suco para os gastos.
+Toque nas fichas que pagam o lanche e o suco.
 
 Uma compra de cada vez. Leia o preço de cada uma.
 
 Compare o saldo com o preço do caderno.
 
-Dedé anotou o que entrou e o que saiu. As fichas mudaram de coluna, uma de cada vez. Toque numa ficha para mudar de lado.
+Dedé anotou o que entrou e o que saiu. Toque numa ficha do saldo para passar aos gastos. Outro toque traz a ficha de volta.
 
 As duas compras contam. Junte o lanche e o suco nos gastos.
 
@@ -180,7 +180,7 @@ A mochila nova é um desejo: dá para querer e esperar. Necessidade é o que faz
 
 Duas caixas iguais de suco. Compare com a entrega. Onde o total é menor? Loja A ou Loja B.
 
-A, por 10 ou B, por 14 ou As duas empatam.
+Entrega grátis. Loja A, dez reais. Loja B, catorze reais. Qual custa menos? Ou elas empatam?
 
 Duas caixas iguais de suco. Compare com a entrega. Preço. Loja A, 10. Loja B, 14.
 
@@ -206,7 +206,7 @@ Com entrega, B custava dois reais a menos. Com frete grátis nas duas, A custa q
 
 O livro custa 6 fichas. Já há 2 no cofrinho. Dedé guarda mais 2 por semana. Quando Dedé alcança a meta? Hoje ou Na 1ª semana ou Na 2ª semana.
 
-Termina antes ou Leva mais uma semana.
+Na segunda semana, Dedé tem quatro fichas. Ele termina antes ou leva mais uma semana?
 
 O livro custa 6 fichas. Já há 2 no cofrinho. Dedé guarda mais 2 por semana. Hoje. Guardou, 2. Meta, 6.
 
@@ -214,7 +214,7 @@ O livro custa 6 fichas. Já há 2 no cofrinho. Dedé guarda mais 2 por semana. H
 
 2ª semana. Guardou, 6. Meta, 6. Quando Dedé alcança a meta? Hoje ou Na 1ª semana ou Na 2ª semana.
 
-Avance semana a semana até a meta.
+Toque na 1ª semana e depois na 2ª. Quando Dedé chega a 6 fichas?
 
 Procure dois números iguais na mesma coluna.
 
@@ -224,7 +224,7 @@ Dedé contou os lugares vazios do cofrinho e guardou fichas toda semana. Avance 
 
 Procure a coluna em que o guardado fica igual à meta.
 
-E se Dedé pular uma semana e depois continuar?
+Se Dedé não guardar nada na primeira semana, o que muda?
 
 O preço continua em seis. Um depósito ficou para depois.
 
@@ -232,11 +232,11 @@ São dois depósitos de duas fichas. Com uma pausa, Dedé chega às seis na terc
 
 Metade é uma de duas partes iguais. De um lado, Grupo azul. Do outro, Grupo verde.
 
-Duas no azul ou Duas no verde ou Uma de cada lado.
+Chegaram duas fichas. Duas no azul, duas no verde ou uma de cada lado?
 
-Divida as fichas em duas partes iguais.
+Toque nas fichas para passar do azul para o verde. Deixe os grupos iguais.
 
-Uma para a azul, uma para a verde, e de novo.
+Passe uma ficha por vez do grupo maior para o menor.
 
 Cada grupo precisa crescer igual.
 
@@ -252,7 +252,7 @@ Agora são cinco em cada lado. A metade de oito é quatro, e a metade de dez é 
 
 Antes eram 10 fichas. Na oferta, o brinquedo custa 8. De um lado, Preço a pagar. Do outro, Desconto.
 
-5 fichas ou 2 fichas ou 8 fichas.
+Metade de desconto sobre dez. Você paga cinco fichas, duas fichas ou oito fichas?
 
 Passe para o desconto só o que a loja tirou.
 

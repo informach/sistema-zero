@@ -1,0 +1,958 @@
+{
+  "versao": 1,
+  "cenario": "clube-vila-rua",
+  "esperaViva": true,
+  "atores": [
+    {
+      "id": "helena",
+      "x": 205,
+      "y": 137,
+      "escala": 1.11
+    },
+    {
+      "id": "dede-crianca",
+      "x": 1650,
+      "y": 218,
+      "escala": 0.99,
+      "de": "Olha só o que aconteceu",
+      "ate": "Primeiro as oito fichas"
+    }
+  ],
+  "pecas": [
+    {
+      "arte": "clube-vila-retoma",
+      "id": "retoma",
+      "x": 496,
+      "y": 219,
+      "escala": 1,
+      "ate": "Olha só o que aconteceu"
+    },
+    {
+      "arte": "clube-vila-duvida",
+      "id": "duvida",
+      "x": 887,
+      "y": 641,
+      "escala": 0.83,
+      "de": "grupos de tamanhos",
+      "ate": "Olha só o que aconteceu"
+    },
+    {
+      "arte": "clube-vila-carrinho",
+      "id": "brinquedo",
+      "x": 670,
+      "y": 297,
+      "escala": 1.47,
+      "de": "Olha só o que aconteceu",
+      "ate": "Vamos ver na mesa"
+    },
+    {
+      "arte": "clube-vila-custo-dez",
+      "id": "custo-dez",
+      "x": 674,
+      "y": 675,
+      "escala": 1,
+      "de": "custava dez",
+      "ate": "Vamos ver na mesa"
+    },
+    {
+      "arte": "clube-vila-oferta",
+      "id": "oferta",
+      "x": 709,
+      "y": 122,
+      "escala": 1,
+      "de": "cartaz desconto",
+      "ate": "Vamos ver na mesa"
+    },
+    {
+      "arte": "clube-vila-riscado",
+      "id": "riscado",
+      "x": 691,
+      "y": 688,
+      "escala": 1,
+      "de": "Agora o carrinho",
+      "ate": "Vamos ver na mesa"
+    },
+    {
+      "arte": "clube-vila-custo-oito",
+      "id": "custo-oito",
+      "x": 1007,
+      "y": 675,
+      "escala": 1,
+      "de": "custa oito",
+      "ate": "Vamos ver na mesa"
+    },
+    {
+      "arte": "clube-vila-area-pagar",
+      "id": "area-pagar",
+      "x": 484,
+      "y": 363,
+      "escala": 1,
+      "de": "Vamos ver na mesa",
+      "ate": "Primeiro as oito fichas"
+    },
+    {
+      "arte": "clube-vila-area-desconto",
+      "id": "area-desconto",
+      "x": 994,
+      "y": 363,
+      "escala": 1,
+      "de": "Vamos ver na mesa",
+      "ate": "Primeiro as oito fichas"
+    },
+    {
+      "arte": "clube-vila-coin",
+      "id": "valor-0",
+      "x": 707,
+      "y": 107,
+      "escala": 0.86,
+      "de": "Vamos ver na mesa",
+      "ate": "Primeiro as oito fichas",
+      "mover": [
+        {
+          "em": {
+            "fala": "A gente separa oito",
+            "offset": 0.03,
+            "vez": 1,
+            "fim": false
+          },
+          "x": 502,
+          "y": 521,
+          "duracao": 0.54,
+          "arco": 19
+        }
+      ]
+    },
+    {
+      "arte": "clube-vila-coin",
+      "id": "valor-1",
+      "x": 812,
+      "y": 107,
+      "escala": 0.86,
+      "de": "Vamos ver na mesa",
+      "ate": "Primeiro as oito fichas",
+      "mover": [
+        {
+          "em": {
+            "fala": "A gente separa oito",
+            "offset": 0.28,
+            "vez": 1,
+            "fim": false
+          },
+          "x": 608,
+          "y": 521,
+          "duracao": 0.54,
+          "arco": 19
+        }
+      ]
+    },
+    {
+      "arte": "clube-vila-coin",
+      "id": "valor-2",
+      "x": 917,
+      "y": 107,
+      "escala": 0.86,
+      "de": "Vamos ver na mesa",
+      "ate": "Primeiro as oito fichas",
+      "mover": [
+        {
+          "em": {
+            "fala": "A gente separa oito",
+            "offset": 0.53,
+            "vez": 1,
+            "fim": false
+          },
+          "x": 714,
+          "y": 521,
+          "duracao": 0.54,
+          "arco": 19
+        }
+      ]
+    },
+    {
+      "arte": "clube-vila-coin",
+      "id": "valor-3",
+      "x": 1022,
+      "y": 107,
+      "escala": 0.86,
+      "de": "Vamos ver na mesa",
+      "ate": "Primeiro as oito fichas",
+      "mover": [
+        {
+          "em": {
+            "fala": "A gente separa oito",
+            "offset": 0.78,
+            "vez": 1,
+            "fim": false
+          },
+          "x": 820,
+          "y": 521,
+          "duracao": 0.54,
+          "arco": 19
+        }
+      ]
+    },
+    {
+      "arte": "clube-vila-coin",
+      "id": "valor-4",
+      "x": 1127,
+      "y": 107,
+      "escala": 0.86,
+      "de": "Vamos ver na mesa",
+      "ate": "Primeiro as oito fichas",
+      "mover": [
+        {
+          "em": {
+            "fala": "A gente separa oito",
+            "offset": 1.03,
+            "vez": 1,
+            "fim": false
+          },
+          "x": 502,
+          "y": 650,
+          "duracao": 0.54,
+          "arco": 19
+        }
+      ]
+    },
+    {
+      "arte": "clube-vila-coin",
+      "id": "valor-5",
+      "x": 707,
+      "y": 214,
+      "escala": 0.86,
+      "de": "Vamos ver na mesa",
+      "ate": "Primeiro as oito fichas",
+      "mover": [
+        {
+          "em": {
+            "fala": "A gente separa oito",
+            "offset": 1.28,
+            "vez": 1,
+            "fim": false
+          },
+          "x": 608,
+          "y": 650,
+          "duracao": 0.54,
+          "arco": 19
+        }
+      ]
+    },
+    {
+      "arte": "clube-vila-coin",
+      "id": "valor-6",
+      "x": 812,
+      "y": 214,
+      "escala": 0.86,
+      "de": "Vamos ver na mesa",
+      "ate": "Primeiro as oito fichas",
+      "mover": [
+        {
+          "em": {
+            "fala": "A gente separa oito",
+            "offset": 1.53,
+            "vez": 1,
+            "fim": false
+          },
+          "x": 714,
+          "y": 650,
+          "duracao": 0.54,
+          "arco": 19
+        }
+      ]
+    },
+    {
+      "arte": "clube-vila-coin",
+      "id": "valor-7",
+      "x": 917,
+      "y": 214,
+      "escala": 0.86,
+      "de": "Vamos ver na mesa",
+      "ate": "Primeiro as oito fichas",
+      "mover": [
+        {
+          "em": {
+            "fala": "A gente separa oito",
+            "offset": 1.78,
+            "vez": 1,
+            "fim": false
+          },
+          "x": 820,
+          "y": 650,
+          "duracao": 0.54,
+          "arco": 19
+        }
+      ]
+    },
+    {
+      "arte": "clube-vila-coin",
+      "id": "valor-8",
+      "x": 1022,
+      "y": 214,
+      "escala": 0.86,
+      "de": "Vamos ver na mesa",
+      "ate": "Primeiro as oito fichas",
+      "mover": [
+        {
+          "em": {
+            "fala": "as que sobram",
+            "offset": 0.2,
+            "vez": 1,
+            "fim": false
+          },
+          "x": 1117,
+          "y": 576,
+          "duracao": 0.54,
+          "arco": 19
+        }
+      ]
+    },
+    {
+      "arte": "clube-vila-coin",
+      "id": "valor-9",
+      "x": 1127,
+      "y": 214,
+      "escala": 0.86,
+      "de": "Vamos ver na mesa",
+      "ate": "Primeiro as oito fichas",
+      "mover": [
+        {
+          "em": {
+            "fala": "as que sobram",
+            "offset": 0.64,
+            "vez": 1,
+            "fim": false
+          },
+          "x": 1231,
+          "y": 576,
+          "duracao": 0.54,
+          "arco": 19
+        }
+      ]
+    },
+    {
+      "arte": "clube-vila-tesoura",
+      "id": "tesoura",
+      "x": 1157,
+      "y": 187,
+      "escala": 0.98,
+      "de": "são o desconto",
+      "ate": "Primeiro as oito fichas"
+    },
+    {
+      "arte": "clube-vila-carrinho",
+      "id": "pagamento",
+      "x": 561,
+      "y": 137,
+      "escala": 0.88,
+      "de": "São dois grupos diferentes",
+      "ate": "Primeiro as oito fichas"
+    },
+    {
+      "arte": "clube-vila-selecionar",
+      "id": "primeiro",
+      "x": 470,
+      "y": 350,
+      "escala": 1,
+      "de": "um é o que você paga",
+      "ate": "e o outro é o que sai"
+    },
+    {
+      "arte": "clube-vila-selecionar",
+      "id": "segundo",
+      "x": 980,
+      "y": 350,
+      "escala": 1,
+      "de": "e o outro é o que sai",
+      "ate": "Então quando"
+    },
+    {
+      "arte": "clube-vila-area-azul",
+      "id": "area-azul",
+      "x": 484,
+      "y": 211,
+      "escala": 1,
+      "de": "Primeiro as oito fichas",
+      "ate": "E se chegarem"
+    },
+    {
+      "arte": "clube-vila-area-verde",
+      "id": "area-verde",
+      "x": 994,
+      "y": 211,
+      "escala": 1,
+      "de": "Primeiro as oito fichas",
+      "ate": "E se chegarem"
+    },
+    {
+      "arte": "clube-vila-coin",
+      "id": "mudar-0",
+      "x": 510,
+      "y": 370,
+      "escala": 0.81,
+      "de": "Primeiro as oito fichas",
+      "ate": "E se chegarem"
+    },
+    {
+      "arte": "clube-vila-coin",
+      "id": "mudar-1",
+      "x": 613,
+      "y": 370,
+      "escala": 0.81,
+      "de": "Primeiro as oito fichas",
+      "ate": "E se chegarem"
+    },
+    {
+      "arte": "clube-vila-coin",
+      "id": "mudar-2",
+      "x": 716,
+      "y": 370,
+      "escala": 0.81,
+      "de": "Primeiro as oito fichas",
+      "ate": "E se chegarem",
+      "mover": [
+        {
+          "em": {
+            "fala": "Deixe os dois grupos",
+            "offset": 0.04,
+            "vez": 1,
+            "fim": false
+          },
+          "x": 1126,
+          "y": 370,
+          "duracao": 0.58,
+          "arco": 49
+        }
+      ]
+    },
+    {
+      "arte": "clube-vila-coin",
+      "id": "mudar-3",
+      "x": 819,
+      "y": 370,
+      "escala": 0.81,
+      "de": "Primeiro as oito fichas",
+      "ate": "E se chegarem",
+      "mover": [
+        {
+          "em": {
+            "fala": "Toque numa ficha",
+            "offset": 0.74,
+            "vez": 1,
+            "fim": false
+          },
+          "x": 1023,
+          "y": 370,
+          "duracao": 0.58,
+          "arco": 49
+        }
+      ]
+    },
+    {
+      "arte": "clube-vila-coin",
+      "id": "mudar-4",
+      "x": 510,
+      "y": 483,
+      "escala": 0.81,
+      "de": "Primeiro as oito fichas",
+      "ate": "E se chegarem"
+    },
+    {
+      "arte": "clube-vila-coin",
+      "id": "mudar-5",
+      "x": 613,
+      "y": 483,
+      "escala": 0.81,
+      "de": "Primeiro as oito fichas",
+      "ate": "E se chegarem"
+    },
+    {
+      "arte": "clube-vila-coin",
+      "id": "mudar-6",
+      "x": 716,
+      "y": 483,
+      "escala": 0.81,
+      "de": "Primeiro as oito fichas",
+      "ate": "E se chegarem",
+      "mover": [
+        {
+          "em": {
+            "fala": "Deixe os dois grupos",
+            "offset": 0.45999999999999996,
+            "vez": 1,
+            "fim": false
+          },
+          "x": 1023,
+          "y": 483,
+          "duracao": 0.58,
+          "arco": 49
+        }
+      ]
+    },
+    {
+      "arte": "clube-vila-coin",
+      "id": "mudar-7",
+      "x": 819,
+      "y": 483,
+      "escala": 0.81,
+      "de": "Primeiro as oito fichas",
+      "ate": "E se chegarem",
+      "mover": [
+        {
+          "em": {
+            "fala": "Deixe os dois grupos",
+            "offset": 0.88,
+            "vez": 1,
+            "fim": false
+          },
+          "x": 1126,
+          "y": 483,
+          "duracao": 0.58,
+          "arco": 49
+        }
+      ]
+    },
+    {
+      "arte": "clube-vila-vila-confere",
+      "id": "vila-confere",
+      "x": 792,
+      "y": 713,
+      "escala": 1,
+      "de": "Deixe os dois grupos",
+      "ate": "E se chegarem"
+    },
+    {
+      "arte": "clube-vila-cursor",
+      "id": "demonstrar",
+      "x": 1104,
+      "y": 591,
+      "escala": 0.68,
+      "de": "Toque numa ficha",
+      "ate": "E se chegarem",
+      "mover": [
+        {
+          "em": {
+            "fala": "Toque numa ficha",
+            "offset": 0.08,
+            "vez": 1,
+            "fim": false
+          },
+          "x": 877,
+          "y": 435,
+          "duracao": 0.37,
+          "arco": 0
+        },
+        {
+          "em": {
+            "fala": "Toque numa ficha",
+            "offset": 0.78,
+            "vez": 1,
+            "fim": false
+          },
+          "x": 1090,
+          "y": 438,
+          "duracao": 0.72,
+          "arco": 74
+        },
+        {
+          "em": {
+            "fala": "e toque em Conferir",
+            "offset": 0.06,
+            "vez": 1,
+            "fim": false
+          },
+          "x": 1010,
+          "y": 774,
+          "duracao": 0.54,
+          "arco": 0
+        }
+      ]
+    },
+    {
+      "arte": "clube-vila-duasnovas",
+      "id": "duasnovas",
+      "x": 481,
+      "y": 180,
+      "escala": 1,
+      "de": "E se chegarem",
+      "ate": "Depois vem o carrinho"
+    },
+    {
+      "arte": "clube-vila-carrinho",
+      "id": "novo",
+      "x": 789,
+      "y": 118,
+      "escala": 0.77,
+      "de": "Depois vem o carrinho",
+      "ate": "E se o desconto"
+    },
+    {
+      "arte": "clube-vila-area-pagar",
+      "id": "preco-todo",
+      "x": 484,
+      "y": 338,
+      "escala": 1,
+      "de": "Depois vem o carrinho",
+      "ate": "E se o desconto"
+    },
+    {
+      "arte": "clube-vila-area-desconto",
+      "id": "oferta-jogo",
+      "x": 994,
+      "y": 338,
+      "escala": 1,
+      "de": "Depois vem o carrinho",
+      "ate": "E se o desconto"
+    },
+    {
+      "arte": "clube-vila-coin",
+      "id": "das-dez-0",
+      "x": 496,
+      "y": 522,
+      "escala": 0.69,
+      "de": "Depois vem o carrinho",
+      "ate": "E se o desconto"
+    },
+    {
+      "arte": "clube-vila-coin",
+      "id": "das-dez-1",
+      "x": 585,
+      "y": 522,
+      "escala": 0.69,
+      "de": "Depois vem o carrinho",
+      "ate": "E se o desconto"
+    },
+    {
+      "arte": "clube-vila-coin",
+      "id": "das-dez-2",
+      "x": 674,
+      "y": 522,
+      "escala": 0.69,
+      "de": "Depois vem o carrinho",
+      "ate": "E se o desconto"
+    },
+    {
+      "arte": "clube-vila-coin",
+      "id": "das-dez-3",
+      "x": 763,
+      "y": 522,
+      "escala": 0.69,
+      "de": "Depois vem o carrinho",
+      "ate": "E se o desconto"
+    },
+    {
+      "arte": "clube-vila-coin",
+      "id": "das-dez-4",
+      "x": 852,
+      "y": 522,
+      "escala": 0.69,
+      "de": "Depois vem o carrinho",
+      "ate": "E se o desconto"
+    },
+    {
+      "arte": "clube-vila-coin",
+      "id": "das-dez-5",
+      "x": 496,
+      "y": 613,
+      "escala": 0.69,
+      "de": "Depois vem o carrinho",
+      "ate": "E se o desconto"
+    },
+    {
+      "arte": "clube-vila-coin",
+      "id": "das-dez-6",
+      "x": 585,
+      "y": 613,
+      "escala": 0.69,
+      "de": "Depois vem o carrinho",
+      "ate": "E se o desconto"
+    },
+    {
+      "arte": "clube-vila-coin",
+      "id": "das-dez-7",
+      "x": 674,
+      "y": 613,
+      "escala": 0.69,
+      "de": "Depois vem o carrinho",
+      "ate": "E se o desconto"
+    },
+    {
+      "arte": "clube-vila-coin",
+      "id": "das-dez-8",
+      "x": 763,
+      "y": 613,
+      "escala": 0.69,
+      "de": "Depois vem o carrinho",
+      "ate": "E se o desconto"
+    },
+    {
+      "arte": "clube-vila-coin",
+      "id": "das-dez-9",
+      "x": 852,
+      "y": 613,
+      "escala": 0.69,
+      "de": "Depois vem o carrinho",
+      "ate": "E se o desconto"
+    },
+    {
+      "arte": "clube-vila-selecionar",
+      "id": "destino",
+      "x": 980,
+      "y": 323,
+      "escala": 1,
+      "de": "passe para o desconto",
+      "ate": "E se o desconto"
+    },
+    {
+      "arte": "clube-vila-carrinho",
+      "id": "nova-oferta",
+      "x": 781,
+      "y": 108,
+      "escala": 0.89,
+      "de": "E se o desconto"
+    },
+    {
+      "arte": "clube-vila-outraoferta",
+      "id": "outraoferta",
+      "x": 479,
+      "y": 354,
+      "escala": 1,
+      "de": "E se o desconto"
+    }
+  ],
+  "camera": [
+    {
+      "alvo": "brinquedo",
+      "plano": "detalhe",
+      "zoom": 1.3,
+      "centroX": 965,
+      "centroY": 469,
+      "entradaS": 0,
+      "saidaS": 0,
+      "de": "Hoje a vitrine",
+      "ate": {
+        "fala": "Oba o carrinho",
+        "offset": -0.25,
+        "vez": 1,
+        "fim": false
+      },
+      "compor": [
+        {
+          "ids": ["helena", "dede-crianca"],
+          "ocultar": true,
+          "firme": true
+        }
+      ]
+    },
+    {
+      "alvo": "area-pagar",
+      "plano": "detalhe",
+      "zoom": 1.29,
+      "centroX": 966,
+      "centroY": 469,
+      "entradaS": 0,
+      "saidaS": 0,
+      "de": "A gente separa oito",
+      "ate": "São dois grupos diferentes",
+      "compor": [
+        {
+          "ids": ["helena", "dede-crianca"],
+          "ocultar": true,
+          "firme": true
+        }
+      ]
+    },
+    {
+      "alvo": "area-azul",
+      "plano": "detalhe",
+      "zoom": 1.25,
+      "centroX": 965,
+      "centroY": 508,
+      "entradaS": 0,
+      "saidaS": 0,
+      "de": "Primeiro as oito fichas",
+      "ate": "E se chegarem",
+      "compor": [
+        {
+          "ids": ["helena", "dede-crianca"],
+          "ocultar": true,
+          "firme": true
+        }
+      ]
+    },
+    {
+      "alvo": "duasnovas",
+      "plano": "detalhe",
+      "zoom": 1.39,
+      "centroX": 964,
+      "centroY": 444,
+      "entradaS": 0,
+      "saidaS": 0,
+      "de": "E se chegarem",
+      "ate": "Depois vem o carrinho",
+      "compor": [
+        {
+          "ids": ["helena", "dede-crianca"],
+          "ocultar": true,
+          "firme": true
+        }
+      ]
+    },
+    {
+      "alvo": "preco-todo",
+      "plano": "detalhe",
+      "zoom": 1.21,
+      "centroX": 974,
+      "centroY": 467,
+      "entradaS": 0,
+      "saidaS": 0,
+      "de": "Depois vem o carrinho",
+      "ate": "E se o desconto",
+      "compor": [
+        {
+          "ids": ["helena", "dede-crianca"],
+          "ocultar": true,
+          "firme": true
+        }
+      ]
+    },
+    {
+      "alvo": "outraoferta",
+      "plano": "detalhe",
+      "zoom": 1.3,
+      "centroX": 960,
+      "centroY": 433,
+      "entradaS": 0,
+      "saidaS": 0,
+      "de": "E se o desconto",
+      "compor": [
+        {
+          "ids": ["helena", "dede-crianca"],
+          "ocultar": true,
+          "firme": true
+        }
+      ]
+    }
+  ],
+  "gestos": [
+    {
+      "ator": "helena",
+      "em": 1.13,
+      "pose": "apresentar",
+      "segundos": 1.4
+    },
+    {
+      "ator": "helena",
+      "em": "Dedé quer um carrinho",
+      "pose": "apresentar",
+      "segundos": 1.78,
+      "alvo": "brinquedo"
+    },
+    {
+      "ator": "dede-crianca",
+      "em": "Oba o carrinho",
+      "pose": "comemorar",
+      "segundos": 1.32
+    },
+    {
+      "ator": "helena",
+      "em": "Quanto a loja tirou",
+      "pose": "escuta",
+      "segundos": 2.75,
+      "junto": true
+    },
+    {
+      "ator": "dede-crianca",
+      "em": "Quanto a loja tirou",
+      "pose": "pensar",
+      "segundos": 2.91,
+      "junto": true
+    },
+    {
+      "ator": "helena",
+      "em": {
+        "fala": "Duas fichas Vamos",
+        "offset": 0.32,
+        "vez": 1,
+        "fim": false
+      },
+      "pose": "mostrar-dois",
+      "segundos": 1.58
+    },
+    {
+      "ator": "helena",
+      "em": "Agora é a sua vez",
+      "pose": "apresentar",
+      "segundos": 1.44
+    }
+  ],
+  "situacoes": [
+    {
+      "acao": "Retomar a metade de seis.",
+      "ilustracao": "retoma"
+    },
+    {
+      "acao": "Descobrir o preço do carro.",
+      "ilustracao": "brinquedo"
+    },
+    {
+      "acao": "Comparar o novo preço com o antigo.",
+      "ilustracao": "riscado"
+    },
+    {
+      "acao": "Separar o que se paga.",
+      "ilustracao": "area-pagar"
+    },
+    {
+      "acao": "Isolar o valor do desconto.",
+      "ilustracao": "area-desconto"
+    },
+    {
+      "acao": "Passar uma ficha do azul ao verde.",
+      "ilustracao": "demonstrar"
+    },
+    {
+      "acao": "Observar as duas extras.",
+      "ilustracao": "duasnovas"
+    },
+    {
+      "acao": "Localizar o desconto.",
+      "ilustracao": "oferta-jogo"
+    },
+    {
+      "acao": "Partir novamente de dez fichas.",
+      "ilustracao": "outraoferta"
+    }
+  ],
+  "dialogos": [
+    {
+      "ator": "dede-crianca",
+      "fala": "Oba, o carrinho ficou mais barato!",
+      "tomada": "fala-dede-exp-fin-5",
+      "retiming": [
+        [0, 0],
+        [0.06, 0.19],
+        [0.07, 0.31],
+        [0.1, 0.76],
+        [0.17, 0.85],
+        [1.11, 0.87],
+        [1.12, 0.91],
+        [1.13, 0.95],
+        [1.14, 1],
+        [1.17, 1.104],
+        [1.21, 1.21],
+        [1.5, 1.5],
+        [1.69, 1.69],
+        [1.78, 1.85],
+        [2.06, 2.08],
+        [2.07, 2.17],
+        [2.1, 2.45],
+        [2.72, 2.69]
+      ]
+    }
+  ],
+  "som": {
+    "ambiente": "jardim",
+    "volume": 0.38,
+    "efeitos": []
+  }
+}

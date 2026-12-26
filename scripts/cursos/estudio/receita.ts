@@ -233,6 +233,7 @@ export const recipe = z.strictObject({
                 'joinha-baixo',
                 'mao-pare',
                 'mostrar-dois',
+                'mostrar-tres',
                 'mostrar-quatro',
                 'dedos-andando',
                 'bracos-abertos',
