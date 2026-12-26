@@ -62,26 +62,6 @@
     animation-delay: calc(var(--fg-i, 0) * 0.08s);
     opacity: 0;
   }
-  .fg-star:nth-child(1) {
-    --fg-x: -160px;
-    --fg-y: -90px;
-  }
-  .fg-star:nth-child(2) {
-    --fg-x: -70px;
-    --fg-y: -140px;
-  }
-  .fg-star:nth-child(3) {
-    --fg-x: 0px;
-    --fg-y: -170px;
-  }
-  .fg-star:nth-child(4) {
-    --fg-x: 80px;
-    --fg-y: -140px;
-  }
-  .fg-star:nth-child(5) {
-    --fg-x: 170px;
-    --fg-y: -90px;
-  }
 
   /* Cubos em CSS 3D, sem WebGL. */
   .fg-scene {

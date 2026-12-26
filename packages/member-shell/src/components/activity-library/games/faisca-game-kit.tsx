@@ -333,6 +333,14 @@ export function useFaiscaCountAloud(onSay: (text: string) => void) {
   return { count, running, start, stop }
 }
 
+const destinosDasEstrelas = [
+  [-160, -90],
+  [-70, -140],
+  [0, -170],
+  [80, -140],
+  [170, -90],
+] as const
+
 /** A rodada ganha: cinco estrelas que sobem por cima das peças. */
 export function EstrelasQueSobem() {
   return (
@@ -340,11 +348,11 @@ export function EstrelasQueSobem() {
       className="fg-celebrate pointer-events-none absolute inset-0 flex items-center justify-center overflow-hidden"
       aria-hidden="true"
     >
-      {[0, 1, 2, 3, 4].map((index) => (
+      {destinosDasEstrelas.map(([x, y], index) => (
         <Star
-          key={index}
+          key={x}
           className="fg-star absolute size-14 fill-yellow-300 text-yellow-500"
-          style={{ ['--fg-i' as string]: index }}
+          style={{ '--fg-i': index, '--fg-x': `${x}px`, '--fg-y': `${y}px` } as CSSProperties}
         />
       ))}
     </div>

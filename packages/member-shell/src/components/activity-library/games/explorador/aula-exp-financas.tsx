@@ -52,6 +52,18 @@ function imagem(nome: string) {
 }
 const moeda = imagem('coin')
 
+function FiguraDoQuadro({ nome }: { nome?: string }) {
+  if (!nome) return null
+  return (
+    <img
+      className="me-[0.25em] inline-block w-[clamp(26px,7cqw,40px)] align-middle"
+      src={imagem(nome)}
+      alt=""
+      draggable={false}
+    />
+  )
+}
+
 export function AulaExpFinancas({ play, config, marks, disabled, onPlay, onDecide }: Props) {
   const { painel: t } = config
   const { quadro, lembrar } = useMoverFicha()
@@ -298,14 +310,7 @@ export function AulaExpFinancas({ play, config, marks, disabled, onPlay, onDecid
                 <td />
                 {t.colunas.map((nome, i) => (
                   <th key={nome} scope="col" data-atual={!mudanca && i === coluna}>
-                    {t.figurasColunas?.[i] && (
-                      <img
-                        className="ex-estacao"
-                        src={imagem(t.figurasColunas[i])}
-                        alt=""
-                        draggable={false}
-                      />
-                    )}
+                    <FiguraDoQuadro nome={t.figurasColunas?.[i]} />
                     {nome}
                   </th>
                 ))}
@@ -315,14 +320,7 @@ export function AulaExpFinancas({ play, config, marks, disabled, onPlay, onDecid
               {(mudanca?.linhas ?? t.linhas).map((l, j) => (
                 <tr key={l[0]}>
                   <th scope="row">
-                    {t.figurasLinhas?.[j] && (
-                      <img
-                        className="ex-estacao"
-                        src={imagem(t.figurasLinhas[j])}
-                        alt=""
-                        draggable={false}
-                      />
-                    )}
+                    <FiguraDoQuadro nome={t.figurasLinhas?.[j]} />
                     {l[0]}
                   </th>
                   {t.colunas.map((nome, i) => (
