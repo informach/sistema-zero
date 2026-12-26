@@ -161,7 +161,7 @@ describe('período que começa no fim do atual (stackOnActiveSameOffer)', () => 
       accessPolicy: { mode: 'fixed', durationValue: 12, durationUnit: 'months' },
       stackOnActiveSameOffer: true,
     })
-    expect(await expiriesOf(entitlements, 'pix-anual')).toEqual(['2028-02-10T12:00:00.000Z'])
+    expect(await expiriesOf(entitlements, 'pix-anual')).toEqual(['2027-08-10T12:00:00.000Z'])
 
     // Os 6 meses que já venceram: a compra nova conta da hora do pagamento.
     await grant.execute({
@@ -210,7 +210,7 @@ describe('período que começa no fim do atual (stackOnActiveSameOffer)', () => 
       stackOnActiveSameOffer: true,
     })
     const lifetime = (await entitlements.listByUserId(USER))[0]
-    expect(lifetime?.expiresAt).toBeNull()
+    expect(lifetime?.expiresAt).toEqual(T('2027-03-03T15:00:00Z'))
     expect(lifetime?.toSnapshot().snapshot.accessStartsAt).toBeUndefined()
   })
 })

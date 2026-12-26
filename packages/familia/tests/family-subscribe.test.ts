@@ -20,9 +20,6 @@ import { createFamilySubscribeRoutes } from '../src/server/family-subscribe'
 import {
   childId,
   cohortId,
-  libraryId,
-  libraryOffersView,
-  libraryQuoteView,
   orderId,
   orderView,
   payer,
@@ -64,12 +61,6 @@ function setup(over: Partial<{ session: SessionUser | null; result: Result }> = 
   const quote = mock(async (_body: unknown) => over.result ?? { status: 200, body: quoteView() })
   const order = mock(async (_body: unknown) => over.result ?? { status: 200, body: orderView() })
   const status = mock(async (_body: unknown) => over.result ?? { status: 200, body: orderView() })
-  const libraryOffers = mock(
-    async (_body: unknown) => over.result ?? { status: 200, body: libraryOffersView() },
-  )
-  const libraryQuote = mock(
-    async (_body: unknown) => over.result ?? { status: 200, body: libraryQuoteView() },
-  )
   const workshopQuote = mock(
     async (_body: unknown) => over.result ?? { status: 200, body: workshopQuoteView() },
   )
@@ -101,8 +92,6 @@ function setup(over: Partial<{ session: SessionUser | null; result: Result }> = 
     quote,
     order,
     status,
-    libraryOffers,
-    libraryQuote,
     workshopQuote,
     workshopOrder,
     workshopGroupQuote,
@@ -114,8 +103,6 @@ function setup(over: Partial<{ session: SessionUser | null; result: Result }> = 
     quote,
     order,
     status,
-    libraryOffers,
-    libraryQuote,
     workshopQuote,
     workshopOrder,
     workshopGroupQuote,
@@ -399,78 +386,6 @@ describe('turma exclusiva pela conta: o BFF', () => {
   })
 })
 
-describe('biblioteca avulsa pela conta: o BFF', () => {
-  const quoteBody = { libraryId, slug: 'school', plano: 'anual' }
-
-  test('vitrine e cotação na sessão regular própria, privadas e conferidas pelo Core', async () => {
-    const { routes, libraryOffers, libraryQuote } = setup()
-    const offers = await routes.libraryOffers.POST(post({}))
-    expect(offers.status).toBe(200)
-    expect(offers.headers.get('cache-control')).toBe('private, no-store')
-    expect(await offers.json()).toEqual(libraryOffersView())
-    expect(libraryOffers.mock.calls[0]?.[0]).toEqual({ limit: 20 })
-    const quoted = await routes.libraryQuote.POST(post(quoteBody))
-    expect(quoted.status).toBe(200)
-    expect(await quoted.json()).toEqual(libraryQuoteView())
-    expect(libraryQuote.mock.calls[0]?.[0]).toEqual(quoteBody)
-  })
-
-  test('recusa suporte e outra conta; corpo estrito antes do funil', async () => {
-    const support = setup({
-      session: {
-        ...adult,
-        act: { sub: 'x', email: 'equipe@example.invalid', name: 'Equipe', mode: 'readonly' },
-      },
-    })
-    const refused = await support.routes.libraryOffers.POST(post({}))
-    expect(refused.status).toBe(403)
-    expect(support.libraryOffers).not.toHaveBeenCalled()
-    const { routes, libraryOffers, libraryQuote } = setup()
-    expect((await routes.libraryOffers.POST(post({}, null))).status).toBe(409)
-    expect((await routes.libraryOffers.POST(post({ familyId: viewerId }))).status).toBe(400)
-    expect(libraryOffers).not.toHaveBeenCalled()
-    for (const body of [
-      { ...quoteBody, plano: 'semestral' },
-      { ...quoteBody, libraryId: 'x' },
-      { ...quoteBody, priceCents: 1 },
-      { libraryId, plano: 'anual' },
-    ])
-      expect((await routes.libraryQuote.POST(post(body))).status).toBe(400)
-    expect(libraryQuote).not.toHaveBeenCalled()
-  })
-
-  test('bounded library query passes the normalized filter and exact continuation; oversized or alternate scope is refused', async () => {
-    const { routes, libraryOffers } = setup()
-    const request = { q: '  ROBOT ', limit: 2, after: '{"cursor":"opaque"}' }
-    expect((await routes.libraryOffers.POST(post(request))).status).toBe(200)
-    expect(libraryOffers.mock.calls[0]?.[0]).toEqual({ ...request, q: 'robot' })
-    for (const invalid of [
-      { limit: 51 },
-      { limit: 0 },
-      { q: 'x'.repeat(81) },
-      { after: 'x'.repeat(601) },
-      { accountId: viewerId },
-    ])
-      expect((await routes.libraryOffers.POST(post(invalid))).status).toBe(400)
-    expect(libraryOffers).toHaveBeenCalledTimes(1)
-  })
-
-  test('a recusa do funil chega com a frase; vitrine fora do contrato vira 503', async () => {
-    const included = await setup({
-      result: {
-        status: 422,
-        body: { error: { code: 'X', message: 'Incluído na sua assinatura.' } },
-      },
-    }).routes.libraryQuote.POST(post(quoteBody))
-    expect(included.status).toBe(422)
-    expect((await error(included)).message).toBe('Incluído na sua assinatura.')
-    for (const body of [{ items: [] }, { ...libraryOffersView(), extra: 1 }, null])
-      expect(
-        (await setup({ result: { status: 200, body } }).routes.libraryOffers.POST(post({}))).status,
-      ).toBe(503)
-  })
-})
-
 describe('assinatura pela conta: as regras da tela', () => {
   test('a condição e o pedido vindos da URL', () => {
     expect(readSubscribePlan('anual')).toBe('anual')
@@ -616,13 +531,11 @@ describe('assinatura pela conta: as regras da tela', () => {
 
 test('a conta igual com outro SID ou documento sem SID não conduz nenhum checkout', async () => {
   for (const supplied of [null, '55555555-aaaa-4555-8555-555555555555']) {
-    const { routes, quote, order, status, libraryOffers, libraryQuote } = setup()
+    const { routes, quote, order, status } = setup()
     const cases: [(req: Request) => Promise<Response>, unknown][] = [
       [routes.quote.POST, { plano: 'anual', extras: 1 }],
       [routes.order.POST, orderBody],
       [routes.status.POST, { orderId }],
-      [routes.libraryOffers.POST, { limit: 20 }],
-      [routes.libraryQuote.POST, { libraryId, slug: 'matematica', plano: 'anual' }],
     ]
     for (const [run, body] of cases) {
       const request = post(body)
@@ -632,7 +545,6 @@ test('a conta igual com outro SID ou documento sem SID não conduz nenhum checko
       expect(response.status).toBe(409)
       expect((await error(response)).code).toBe('SESSION_CHANGED')
     }
-    for (const dependency of [quote, order, status, libraryOffers, libraryQuote])
-      expect(dependency).not.toHaveBeenCalled()
+    for (const dependency of [quote, order, status]) expect(dependency).not.toHaveBeenCalled()
   }
 })

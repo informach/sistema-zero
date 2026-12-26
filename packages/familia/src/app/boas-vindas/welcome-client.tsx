@@ -115,11 +115,10 @@ export function WelcomeClient({
   const [nickname, setNickname] = useState(identity?.nickname ?? '')
   // A ordem do Set é a ordem em que a pessoa marcou; volta como o Auth guardou (lote 6).
   const [purposes, setPurposes] = useState<ReadonlySet<FamilyWelcomePurpose>>(() =>
-    identity?.welcomePurposes
-      ? new Set(identity.welcomePurposes)
-      : purposesForWelcomeAudience(identity?.welcomeAudience ?? null),
+    purposesForWelcomeAudience(identity?.welcomeAudience ?? null, identity?.welcomePurposes),
   )
-  const audience = welcomeAudienceForPurposes(purposes)
+  const [later, setLater] = useState(identity?.welcomeAudience === 'child_later')
+  const audience = welcomeAudienceForPurposes(purposes, later ? 'child_later' : null)
   function toggle(value: FamilyWelcomePurpose) {
     setPurposes((current) => {
       const next = new Set(current)
@@ -387,6 +386,26 @@ export function WelcomeClient({
             )
           })}
         </div>
+        {purposes.has('acompanhar') ? (
+          <fieldset className="grid gap-1">
+            <legend className="font-bold">Quando quer cadastrar a criança?</legend>
+            {([false, true] as const).map((depois) => (
+              <label
+                key={String(depois)}
+                className="flex min-h-11 cursor-pointer items-center gap-3"
+              >
+                <input
+                  type="radio"
+                  name={`${ids}-quando`}
+                  checked={later === depois}
+                  disabled={busy}
+                  onChange={() => setLater(depois)}
+                />
+                {depois ? 'Mais tarde, quero começar por mim' : 'Agora'}
+              </label>
+            ))}
+          </fieldset>
+        ) : null}
       </Passo>
 
       <Passo numero={3} titulo="Como você prefere usar" tituloId={`${ids}-uso`}>
@@ -411,9 +430,11 @@ export function WelcomeClient({
         ) : null}
         <div className="flex flex-wrap items-center justify-between gap-3">
           <p className="m-0 min-w-0 flex-[1_1_20rem] text-muted-foreground text-xs">
-            {purposes.has('acompanhar') && !returnTo
-              ? 'Como você marcou “Acompanhar uma criança”, o próximo passo é cadastrar o perfil dela.'
-              : null}
+            {audience === 'child_later'
+              ? 'Você pode cadastrar a criança depois, em Minha família.'
+              : audience === 'me_and_child_now' && !returnTo
+                ? 'Como você marcou “Acompanhar uma criança”, o próximo passo é cadastrar o perfil dela.'
+                : null}
           </p>
           <button
             type="submit"

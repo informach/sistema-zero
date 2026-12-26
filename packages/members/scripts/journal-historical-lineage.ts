@@ -37,6 +37,22 @@ const records = [
       hash: '7125771b2b3caf6b667f882a2e2ea3edc6f809aa07fb96d1de6920586578577e',
     },
   },
+  {
+    id: '0178-production-molda',
+    kind: 'retired_extra',
+    file: '0178-molda-production.sql.raw',
+    bytes: 146,
+    applied: {
+      hash: 'cfd7250ab7e06d3e4c365f1034c3d8bd34b7f8f918fa2a7a21e4d4af8ebccdb3',
+      createdAt: 1796110731368,
+    },
+    anchor: {
+      idx: 179,
+      tag: '0179_molda_block',
+      when: 1795953432128,
+      hash: '2797d91acce2e1b2f8ad02b0408c2addd4657b59f253080f1002cadabe7aaef1',
+    },
+  },
 ] as const
 
 type ArchiveProof = { id: (typeof records)[number]['id']; sha256: string; bytes: number }
@@ -65,6 +81,7 @@ const column = z
 export const HistoricalSchemaFactsSchema = z
   .strictObject({
     lessonStructuresPresent: z.boolean(),
+    moldaEnumsPresent: z.boolean().optional(),
     columns: z.array(column).max(3).readonly(),
   })
   .readonly()
@@ -148,7 +165,10 @@ export function reconcileHistoricalJournal(input: {
         continue
       }
     }
-    if (!currentEffectsMatch(input.schema)) {
+    if (
+      !currentEffectsMatch(input.schema) ||
+      (record.id === '0178-production-molda' && input.schema.moldaEnumsPresent !== true)
+    ) {
       reject('current_schema_effects_unavailable')
       continue
     }

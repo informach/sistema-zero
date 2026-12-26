@@ -97,7 +97,8 @@ export const UpdateAdultPublicIdentitySchema = z
     (value) =>
       value.welcomePurposes === undefined ||
       value.welcomeAudience === undefined ||
-      value.welcomeAudience === welcomeAudienceForPurposes(new Set(value.welcomePurposes)),
+      value.welcomeAudience ===
+        welcomeAudienceForPurposes(new Set(value.welcomePurposes), value.welcomeAudience),
     {
       message: 'A resposta das boas-vindas não combina com as marcações.',
       path: ['welcomeAudience'],

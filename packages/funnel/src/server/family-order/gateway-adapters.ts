@@ -1,11 +1,6 @@
 import { PublishedActivityLibraryAnswerSchema } from '@sistemazero/core/activity-library'
 import {
   ComponentFulfillmentReceiptSchema,
-  FamilyLibraryOfferListSchema,
-  FamilyLibraryOfferLookupRequestSchema,
-  FamilyLibraryOfferLookupViewSchema,
-  FamilyLibraryOfferPageQuerySchema,
-  familyLibraryOfferScopeText,
   LicenseEarlyEndReceiptSchema,
   PartialRefundReceiptSchema,
   ProfileSelectionReceiptSchema,
@@ -28,7 +23,6 @@ import {
   LiveGroupWithdrawalResultSchema,
   LiveSeatHoldViewSchema,
 } from '@sistemazero/core/live'
-import { sha256Hex } from '@sistemazero/core/security'
 import { z } from 'zod'
 
 export { gatewayFamilyAuthority } from './family-authority.adapter'
@@ -159,40 +153,6 @@ export function gatewayFamilyPackageCatalog(gateway: GatewayClient): FamilyPacka
       )
         throw new OrderDependencyUnavailableError('catalog', 'Cotação divergente.')
       return quote
-    },
-    async libraryOffers(input) {
-      const query = FamilyLibraryOfferPageQuerySchema.parse(input)
-      const result = await gateway.familyLibraryOffers(query)
-      const refusal = CatalogRefusalSchema.safeParse(result.body)
-      if (
-        result.status === 409 &&
-        ['FAMILY_COMMERCE_DISABLED', 'FAMILY_PRICE_UNAVAILABLE'].includes(
-          refusal.data?.error.code ?? '',
-        )
-      )
-        throw new FamilyOrderConflictError(FAMILY_PACKAGE_UNAVAILABLE)
-      const page = read('catalog', result, FamilyLibraryOfferListSchema)
-      if (
-        page.items.length > query.limit ||
-        (page.nextCursor &&
-          page.nextCursor.scopeHash !== sha256Hex(familyLibraryOfferScopeText(query)))
-      )
-        throw new OrderDependencyUnavailableError(
-          'catalog',
-          'Página fora da consulta de bibliotecas.',
-        )
-      return page
-    },
-    async libraryOffer(input) {
-      const request = FamilyLibraryOfferLookupRequestSchema.parse(input)
-      const result = read(
-        'catalog',
-        await gateway.familyLibraryOffer(request),
-        FamilyLibraryOfferLookupViewSchema,
-      )
-      if (result.request.libraryId !== request.libraryId || result.request.slug !== request.slug)
-        throw new OrderDependencyUnavailableError('catalog', 'Biblioteca fora da consulta.')
-      return result
     },
   }
 }

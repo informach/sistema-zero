@@ -1,5 +1,4 @@
 import {
-  FAMILY_WELCOME_PURPOSES,
   type FamilyWelcomeAudience,
   type FamilyWelcomePurpose,
   purposesForWelcomeAudience,
@@ -15,14 +14,24 @@ export const WELCOME_PURPOSE_LABELS: Readonly<Record<FamilyWelcomePurpose, strin
   acompanhar: 'Acompanhar uma criança',
 }
 
+export function welcomePurposeLabel(
+  purpose: FamilyWelcomePurpose,
+  audience: FamilyWelcomeAudience | null,
+) {
+  return purpose === 'acompanhar' && audience === 'child_later'
+    ? 'Acompanhar uma criança mais tarde'
+    : WELCOME_PURPOSE_LABELS[purpose]
+}
+
 /**
- * "Aprender para mim · Acompanhar uma criança": as respostas guardadas, na ordem da pergunta, como
+ * "Aprender para mim · Acompanhar uma criança": as respostas guardadas, na ordem salva, como
  * a tela das boas-vindas as marca de novo. `null` sem resposta (a linha do Início sai).
  */
-export function welcomePurposesLine(audience: FamilyWelcomeAudience | null): string | null {
-  const purposes = purposesForWelcomeAudience(audience)
-  const labels = FAMILY_WELCOME_PURPOSES.filter((purpose) => purposes.has(purpose)).map(
-    (purpose) => WELCOME_PURPOSE_LABELS[purpose],
-  )
+export function welcomePurposesLine(
+  audience: FamilyWelcomeAudience | null,
+  saved?: readonly FamilyWelcomePurpose[],
+): string | null {
+  const purposes = purposesForWelcomeAudience(audience, saved)
+  const labels = Array.from(purposes, (purpose) => welcomePurposeLabel(purpose, audience))
   return labels.length ? labels.join(' · ') : null
 }

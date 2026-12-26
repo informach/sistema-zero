@@ -9,7 +9,6 @@ import {
 import {
   familyAccountCourseCredit,
   familyAccountExtra,
-  familyAccountLibrary,
   familyAccountSubscribe,
   familyRecurringRiders,
   familyWorkshopWithdrawals,
@@ -27,7 +26,6 @@ export const POST: APIRoute = ({ request, params }) => {
       subscribe: familyAccountSubscribe(getDb(), gateway, log, {
         enabled: env.FAMILY_COMMERCE_ENABLED,
       }),
-      library: familyAccountLibrary(gateway),
       withdrawals: familyWorkshopWithdrawals(getDb(), gateway, {
         enabled: env.FAMILY_COMMERCE_ENABLED,
       }),

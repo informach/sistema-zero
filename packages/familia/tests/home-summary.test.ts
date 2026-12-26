@@ -133,7 +133,7 @@ describe('a frase-resumo do Início', () => {
         children: [],
         course: { hasNextLesson: false, courseCount: 0 },
       }),
-    ).toBe('Assim que sua compra for confirmada, seus cursos aparecem aqui.')
+    ).toBe('Encontre cursos para estudar no seu ritmo em Aprender.')
   })
 })
 

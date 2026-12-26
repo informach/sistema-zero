@@ -432,6 +432,9 @@ describe('a tela de assinar o pacote', () => {
     expect(posts('/cotacao')).toHaveLength(0)
     expect(calls.some(({ path }) => path.endsWith('/card-config'))).toBe(false)
     expect(screen.getByText('Liberado')).toBeTruthy()
+    expect(
+      screen.getByRole('link', { name: 'Começar pelos meus cursos' }).getAttribute('href'),
+    ).toBe('/aprender')
     expect(screen.getByRole('link', { name: 'Ir para Minha família' }).getAttribute('href')).toBe(
       '/minha-familia',
     )

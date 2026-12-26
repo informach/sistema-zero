@@ -1,6 +1,6 @@
 # Acesso aos cursos avulsos
 
-Decisão de produto de 23/12/2026. Escopo de aplicação nesta rodada **somente staging**. A operação retroativa de produção continua pendente.
+Atualizado na preparação do Família em 25/12/2026. A operação retroativa de produção continua pendente. Ver [revisão e roteiro de promoção](familia-promocao.md).
 
 ## Decisão comercial de 24/12/2026 para Kids e Família
 
@@ -16,7 +16,7 @@ oferta completa Kids dá direito às bibliotecas durante a vigência, inclusive 
 anteriores à entrega do catálogo digital. Vencimento ou revogação anterior encerra a cobertura.
 Não gerar licenças avulsas para substituir a assinatura.
 
-Em staging, os links comerciais antigos levam a `/kids/familia` ou à assinatura na conta.
+Em staging, os links comerciais antigos do Funil levam a `/kids/familia` ou à assinatura na conta.
 O Catálogo recusa cotações de curso infantil e de biblioteca, inclusive a reserva de uma
 cotação de biblioteca anterior. Uma repetição do mesmo pedido já reservado não cria cobrança.
 Termos, recibos, presentes, histórico e eventos de pagamentos já iniciados permanecem separados.
@@ -33,7 +33,7 @@ Termos, recibos, presentes, histórico e eventos de pagamentos já iniciados per
 
 ## Duração das compras avulsas existentes e das que continuam à venda
 
-- Toda compra avulsa paga de um curso, anterior ou nova, dá **seis meses de calendário**. Vale também para cursos de responsáveis, Kids e adultos, com ou sem cupom. O prazo começa na liberação após a aprovação do pagamento. Uma renovação antecipada que já tenha início diferido respeita esse início.
+- A vigência de cada curso avulso pago é o prazo contratado, limitado a **seis meses de calendário**. Uma compra anterior de 30 dias mantém 30 dias. Uma de 12 meses fica com seis. Um contrato vitalício exige a revisão indicada abaixo antes da redução. O teto vale para o item principal, com ou sem cupom. O prazo começa na liberação após a aprovação do pagamento. Uma renovação antecipada que já tenha início diferido respeita esse início.
 - Some seis meses em UTC, preservando a hora e usando o último dia do mês se necessário. Por exemplo, 31/08/2027 às 15h UTC vence em 29/02/2028 às 15h UTC. No instante do vencimento a compra deixa de dar acesso. O prazo independe do primeiro login e da data da migração.
 - A assinatura mensal ou anual dá acesso ao catálogo completo do plano enquanto estiver ativa, respeitados perfil e público. Ter os dois direitos mantém o acesso se qualquer um estiver válido. Cancelar uma assinatura não encerra uma compra ainda válida. O relógio da compra continua correndo durante a assinatura.
 - Cortesias, presentes de campanha, licenças administrativas ou escolares, adicionais, ferramentas e benefícios permanentes têm regras próprias. Não transformar presentes em venda nem alterar a validade de itens independentes no mesmo pedido. Preservar progresso, certificados, projetos, tentativas, consentimentos e comprovantes.

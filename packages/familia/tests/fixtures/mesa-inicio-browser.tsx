@@ -287,6 +287,36 @@ function base(overrides: Partial<HomeData> = {}): HomeData {
 const SEM_DECISAO = lido({ count: 0, items: [] })
 
 const VARIACOES: Record<string, () => HomeData> = {
+  avulso: () => {
+    const comprado = {
+      courseId: 'c-vilao',
+      courseSlug: 'transformando-o-vilao-em-aliado',
+      title: 'Transformando o vilão em aliado',
+      coverImageUrl: null,
+      accessReason: 'direct-purchase',
+      continueLessonId: null,
+      progress: { completedLessons: 0, totalLessons: 7 },
+    } as const
+    return base({
+      children: [],
+      temCrianca: false,
+      decisions: SEM_DECISAO,
+      myCourses: [comprado as never],
+      nextCourse: comprado as never,
+      next: null,
+      catalog: lido([]),
+      savedCourses: lido([]),
+    })
+  },
+  adiar: () =>
+    base({
+      children: [],
+      temCrianca: false,
+      decisions: SEM_DECISAO,
+      boasVindas: 'child_later',
+      propositos: ['criar', 'acompanhar'],
+      vagaParaCrianca: true,
+    }),
   decisoes: () => base(),
   'em-dia': () => base({ decisions: SEM_DECISAO, workshops: oficinas }),
   'uma-crianca': () =>

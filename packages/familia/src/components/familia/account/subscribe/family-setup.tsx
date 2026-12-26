@@ -22,7 +22,7 @@ const message = (error: unknown) =>
 
 /**
  * Só organiza um vínculo explícito. Não concede assinatura; a loja requalifica os direitos. Vale
- * para a assinatura do pacote e para a biblioteca avulsa (as duas compras são da família).
+ * para a assinatura do pacote.
  */
 export function FamilySubscribeSetup({
   viewerId,
