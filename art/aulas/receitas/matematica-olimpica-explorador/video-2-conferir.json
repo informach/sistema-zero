@@ -363,11 +363,7 @@
       "ate": "Então para achar",
       "compor": [
         {
-          "ids": [
-            "helena",
-            "debinha-crianca",
-            "dede-crianca"
-          ],
+          "ids": ["helena", "debinha-crianca", "dede-crianca"],
           "ocultar": true,
           "firme": true
         }
@@ -390,10 +386,7 @@
       },
       "compor": [
         {
-          "ids": [
-            "helena",
-            "dede-crianca"
-          ],
+          "ids": ["helena", "dede-crianca"],
           "ocultar": true,
           "firme": true
         }
@@ -550,46 +543,16 @@
   "tratamentoVoz": {
     "sha256": "d5bfce2e5916a233e7c30ea3def3c20e3492464a4b8228bc0925ec73a3f7af68",
     "tempos": [
-      [
-        5.46,
-        5.46
-      ],
-      [
-        5.89,
-        6.01
-      ],
-      [
-        5.92,
-        6.36
-      ],
-      [
-        6.37,
-        6.52
-      ],
-      [
-        6.9,
-        6.9
-      ],
-      [
-        8.95,
-        8.97
-      ],
-      [
-        9.33,
-        9.21
-      ],
-      [
-        9.63,
-        9.82
-      ],
-      [
-        9.66,
-        10.14
-      ],
-      [
-        10.33,
-        10.33
-      ]
+      [5.46, 5.46],
+      [5.89, 6.01],
+      [5.92, 6.36],
+      [6.37, 6.52],
+      [6.9, 6.9],
+      [8.95, 8.97],
+      [9.33, 9.21],
+      [9.63, 9.82],
+      [9.66, 10.14],
+      [10.33, 10.33]
     ]
   }
 }

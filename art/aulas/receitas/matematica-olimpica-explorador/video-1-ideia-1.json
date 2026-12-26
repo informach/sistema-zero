@@ -796,11 +796,7 @@
       "ate": "A Debinha montou",
       "compor": [
         {
-          "ids": [
-            "helena",
-            "debinha-crianca",
-            "dede-crianca"
-          ],
+          "ids": ["helena", "debinha-crianca", "dede-crianca"],
           "ocultar": true,
           "firme": true
         }
@@ -818,11 +814,7 @@
       "ate": "Agora é a sua",
       "compor": [
         {
-          "ids": [
-            "helena",
-            "debinha-crianca",
-            "dede-crianca"
-          ],
+          "ids": ["helena", "debinha-crianca", "dede-crianca"],
           "ocultar": true,
           "firme": true
         }
@@ -839,11 +831,7 @@
       "de": "Toque num cartão",
       "compor": [
         {
-          "ids": [
-            "helena",
-            "debinha-crianca",
-            "dede-crianca"
-          ],
+          "ids": ["helena", "debinha-crianca", "dede-crianca"],
           "ocultar": true,
           "firme": true
         }
