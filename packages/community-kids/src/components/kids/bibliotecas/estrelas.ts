@@ -51,7 +51,7 @@ async function ler<T>(url: string, sinal: AbortSignal, schema: z.ZodType<T>): Pr
 }
 
 /** As tentativas desta biblioteca. Uma lista cheia de recentes pode ter deixado as antigas de fora. */
-export async function tentativas(libraryId: string, sinal: AbortSignal) {
+async function tentativas(libraryId: string, sinal: AbortSignal) {
   const { attempts } = await ler('/api/bibliotecas', sinal, TentativasSchema)
   const todas =
     attempts.length < RECENT_ACTIVITY_ATTEMPTS_LIMIT

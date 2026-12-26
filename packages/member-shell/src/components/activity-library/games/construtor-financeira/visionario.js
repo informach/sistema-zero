@@ -1,11 +1,15 @@
 import { M, mil, num, pct } from './arquiteto-calculos'
-import { chaveDoRegistro, chaveDosTestes } from './guardado'
 export const visionStyles = `#work button.revisit{color:#722c0a;background:#fff4e5;border-color:#b8410a;box-shadow:0 3px #b8410a}
 #work .report button.revisit i{background:#913c0d;color:white}
 #work .goods .goodsRemove{width:min(14%,45px);min-width:0;height:40px;min-height:0;background:transparent;box-shadow:none;border:none;border-radius:6px;display:flex;padding:1px;touch-action:manipulation}
 #work .goods .goodsRemove:hover{background:#fbdad2;transform:translateY(-2px)}
 #work .goods .goodsRemove .pic{width:100%;height:100%;max-width:34px}
 #work .goods .goodsRemove:before{display:none}
+#trail .tabs button.vHub{background:#ffca3a;border-color:#f6ac15;box-shadow:0 3px #d99508;color:#162550}
+#trail .tabs .vHub svg{color:#172547}
+#trail .tabs{gap:10px}
+#trail button.score{cursor:pointer;gap:6px}
+#trail .mapTop h1{font-size:clamp(24px,2.38vw,37px)}
 #library.vision{width:min(915px,96vw);max-width:96vw;max-height:94dvh;padding:clamp(14px,2.3vw,30px);color:#132144;border-radius:24px;border:2px solid #b9cdfb;background:#fff;text-align:left;font:750 16px/1.36 Nunito,sans-serif;overflow-y:auto}
 #library.vision[open]{display:flex;flex-direction:column;gap:16px}
 #library.vision>*{flex-shrink:0;margin:0}
@@ -55,7 +59,12 @@ export const visionStyles = `#work button.revisit{color:#722c0a;background:#fff4
 #library .foundRow img{width:40px;height:40px}
 #library .foundRow b{color:#12419f}
 #library.vision :focus-visible{outline:3px solid #985100;outline-offset:2px}
+@media(max-width:920px){#trail .tabs button{gap:4px;font-size:15px;padding:6px 10px}#trail .tabs button svg{width:18px}}
 @media(max-width:740px){
+ #trail .tabs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));width:100%;gap:9px}
+ #trail .tabs button{font-size:14px;gap:4px;padding-inline:3px}
+ #trail .tabs button svg{display:none}
+ #trail .tabs button small{font-size:11px}
  #library.vision[open]{gap:12px}
  #library.vision .vGrid,#library.vision .vChoose{grid-template-columns:1fr}
  #library.vision .vHead .pic{display:none}
@@ -770,8 +779,8 @@ export function mountVisionario({
   open,
 }) {
   const DATA = games.map((g) => [g.title, g.img, null, g.original, g.skill])
-  const storage = chaveDoRegistro(host.tier, host.projectKey)
-  const journal = host.attemptId ? chaveDosTestes(host.attemptId) : null
+  const storage = host.projectKey ? 'zero.visionario.projeto.' + host.projectKey : null
+  const journal = host.attemptId ? 'zero.visionario.testes.' + host.attemptId : null
   function read(key) {
     try {
       return (key && JSON.parse(sessionStorage.getItem(key))) || {}
@@ -968,7 +977,7 @@ export function mountVisionario({
         'Simulador do festival',
         intro +
           `<p class="vPrompt">O espaço custa R$ 300 e a divulgação, R$ 90. Guarde pelo menos <b>R$ 100</b> após os custos, com ingresso de até <b>R$ 12</b>. O local comporta 100 pessoas.</p>
- <div class="vGrid"><section class="vControls">${knobs.map(([l, a, b, d], i) => `<label>${l}<output id="vOut${i}" for="knob${i}"></output><input type="range" id="knob${i}" min="${a}" max="${b}" step="${d}" value="${f.params[i]}"></label>`).join('')}<div id="liveBalanceV"></div><div class="related">${msg} ${host.screen === 'janela' ? btn('goV:1', 'Abrir atividade 1 ' + ico('ArrowRight'), 'textBtn') : ''}</div></section>
+ <div class="vGrid"><section class="vControls">${knobs.map(([l, a, b, d], i) => `<label>${l}<output id="vOut${i}" for="knob${i}"></output><input type="range" id="knob${i}" min="${a}" max="${b}" step="${d}" value="${f.params[i]}"></label>`).join('')}<div id="liveBalanceV"></div><div class="related">${msg} ${host.screen === 'map' && host.open ? btn('goV:1', 'Abrir atividade 1 ' + ico('ArrowRight'), 'textBtn') : ''}</div></section>
  <section class="vSheet"><h3>Planilha do festival</h3><div id="vLedger"></div><div class="vGauge" aria-hidden="true"><span>Receita</span><div><i></i></div><span>Custos</span><div><i></i></div></div><div id="vStatus" role="status"></div></section></div>
  <div class="vFoot">${btn('initialV', ico('RotateCcw') + ' Valores iniciais', '')}${btn('saveV', ico('BookOpen') + ' Guardar cenário', 'primary')}${btn('sheet:1', 'Comparar ' + ico('ArrowRight'), '')}</div><small id="vSaved" role="status"></small>`,
       )
@@ -1418,6 +1427,22 @@ export function mountVisionario({
     return false
   }
 
+  function map() {
+    const trail = $('trail')
+    const score = trail.querySelector('.score')
+    score.outerHTML = btn(
+      'finder',
+      score.innerHTML + ' ⌄',
+      'score',
+      title('Meu percurso · ' + Object.keys(book.done).length + ' de 144 estrelas'),
+    )
+    const tabs = trail.querySelector('.tabs')
+    tabs.insertAdjacentHTML(
+      'beforeend',
+      btn('finder', ico('Search') + 'Buscar', 'vSearch') +
+        btn('projects', ico('BookOpen') + 'Meu projeto', 'vHub'),
+    )
+  }
   function investigate(target) {
     target.insertAdjacentHTML(
       'beforeend',
@@ -1434,5 +1459,5 @@ export function mountVisionario({
       persist()
     }
   }
-  return { investigate, action: vAction, mirrorInquiry, rememberOrder }
+  return { map, investigate, action: vAction, mirrorInquiry, rememberOrder }
 }

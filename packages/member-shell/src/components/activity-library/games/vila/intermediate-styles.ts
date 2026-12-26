@@ -317,6 +317,12 @@ dialog.fact .note p{font-size:calc(1.36 * var(--unit))}
  .playing .offer .bench>.col{gap:.42em}
  .playing .table.offer .bench .tile{padding:.46em;min-height:9em}
  .playing .table.offer .entry{padding:.3em}
+ .side .mapfoot{display:flex;flex-wrap:nowrap}
+ .side .mapfoot .mainbtn{min-height:44px}
+ .side .mapfoot .pager button{height:44px}
+ .side .mapfoot .pager{gap:calc(.35 * var(--unit))}
+ .side .mapfoot .pager span{white-space:nowrap}
+ .side .mission.chosen{outline:0}
 }
 
 

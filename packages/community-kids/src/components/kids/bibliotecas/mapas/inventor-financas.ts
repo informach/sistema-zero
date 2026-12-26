@@ -144,7 +144,7 @@ export default {
   intermediario: {
     lugares: [
       {
-        nome: 'Trocas e escolhas',
+        nome: 'Dinheiro e escolhas',
         marco: 'Dinheiro e escolhas',
         paradas: [
           { jogo: 1, icone: ArrowRightLeft },
@@ -186,7 +186,7 @@ export default {
         ],
       },
       {
-        nome: 'Contratos e proteção',
+        nome: 'Dinheiro e proteção',
         marco: 'Dinheiro e proteção',
         paradas: [
           { jogo: 19, icone: Milk },
@@ -217,7 +217,7 @@ export default {
         ],
       },
       {
-        nome: 'Títulos e fundos',
+        nome: 'Planos para o futuro',
         marco: 'Planos para o futuro',
         paradas: [
           { jogo: 32, icone: Clock },
@@ -228,7 +228,7 @@ export default {
         ],
       },
       {
-        nome: 'Retorno e limites',
+        nome: 'Retorno e proteção',
         marco: 'Retorno e proteção',
         paradas: [
           { jogo: 37, icone: ChartLine },

@@ -9,6 +9,7 @@ export type { VilaProgress } from './contract'
 
 type Options = Omit<VilaOptions, 'speak' | 'stop' | 'speaking'> & {
   message?: string | null
+  extra?: React.ReactNode
   pending?: boolean
 }
 const Game = lazy(async () => {
@@ -63,7 +64,9 @@ const Game = lazy(async () => {
         inert={options.pending}
         aria-busy={options.pending}
         style={screen === 'field' ? undefined : { height: '100%', overflowY: 'auto' }}
-      />
+      >
+        {options.extra}
+      </div>
     )
     if (screen === 'field') return content
     return (
@@ -100,7 +103,7 @@ const Game = lazy(async () => {
 })
 export function VilaScreen(options: Options) {
   return (
-    <Suspense fallback={<EsperaDaFaixa ferramenta="jogo" />}>
+    <Suspense fallback={<EsperaDaFaixa ferramenta="mapa" />}>
       <Game {...options} />
     </Suspense>
   )

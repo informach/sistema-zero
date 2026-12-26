@@ -96,15 +96,21 @@ export function LugarDoJogo({
 /** "Para o adulto". No Realizador quem joga já é adulto, e o botão guarda o registro da pessoa. */
 export function ParaOAdulto({
   registro = false,
+  comPalavra = false,
   className,
   ...resto
-}: { registro?: boolean } & Omit<ComponentPropsWithoutRef<'button'>, 'children'>) {
+}: {
+  registro?: boolean
+  /** Na Faísca o botão é só o desenho; na abertura do jogo há lugar para a palavra. */
+  comPalavra?: boolean
+} & Omit<ComponentPropsWithoutRef<'button'>, 'children'>) {
   const nome = registro ? 'Meu registro' : 'Para o adulto'
   return (
     <button
       type="button"
       {...resto}
       aria-label={nome}
+      data-com-palavra={comPalavra || undefined}
       className={clsx('kz-ouvir kz-ouvir--apoios kz-jogo__adulto', className)}
     >
       <Desenho icone={registro ? Folder : Users} />
@@ -160,6 +166,17 @@ export function Rodadas({
   )
 }
 
+/** O lugar desenhado atrás das peças, no palco e na telinha da abertura. */
+export const LugarAtras = ({ lugar }: { lugar?: LugarDoPalco }) =>
+  lugar ? (
+    <span
+      className="kz-palco__lugar"
+      aria-hidden
+      // biome-ignore lint/security/noDangerouslySetInnerHtml: desenho fixo de `fundos.ts`
+      dangerouslySetInnerHTML={{ __html: fundoDoPalco(lugar) }}
+    />
+  ) : null
+
 /** O palco: a folha grande com o lugar desenhado atrás e as peças do jogo por cima. */
 export function Palco({
   lugar,
@@ -182,14 +199,7 @@ export function Palco({
 } & ComponentPropsWithoutRef<'div'>) {
   return (
     <div {...resto} className={clsx('kz-carta kz-palco', className)} style={style}>
-      {lugar ? (
-        <span
-          className="kz-palco__lugar"
-          aria-hidden
-          // biome-ignore lint/security/noDangerouslySetInnerHtml: desenho fixo de `fundos.ts`
-          dangerouslySetInnerHTML={{ __html: fundoDoPalco(lugar) }}
-        />
-      ) : null}
+      <LugarAtras lugar={lugar} />
       <div
         className="kz-palco__frente"
         data-solto={solto || undefined}

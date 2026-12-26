@@ -1,3 +1,4 @@
+export { AberturaDoJogo, NomesDasRodadas, Telinha } from './abertura'
 export { FimDoJogo, type LinhaDoAdulto, LinhasDoAdulto } from './fim'
 export type { LugarDoPalco } from './fundos'
 export {

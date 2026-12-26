@@ -1,6 +1,5 @@
 import { libraryLearnerName } from '@sistemazero/core/activity-library/learner-names'
 import { M, mil, num, pct } from './arquiteto-intermediario-calculos'
-import { chaveDoRegistro } from './guardado'
 import { EXPERIMENTOS_VI, GRAFICOS_VI, OUTROS_TESTES_VI } from './visionario-intermediario-casos'
 import defaultPractice from './visionario-pratica.json'
 export const stylesVI = `.endActions{display:grid;grid-template-columns:1fr 1fr;gap:9px}#play .endActions button{font-size:15px;padding:7px;min-height:45px;width:100%;margin:0}#work .goods .goodsRemove{padding:0;background:none;border:0;box-shadow:none;min-width:0;min-height:0}#work .goods .goodsRemove:hover{transform:translateY(-3px)}
@@ -483,6 +482,7 @@ export function mountNotebook({
   practice = defaultPractice,
   mountStudy,
   current,
+  menu,
   $,
   btn,
   pic,
@@ -505,7 +505,10 @@ export function mountNotebook({
   const safeKey = (k) => /^(?:[1-9]|[12]\d|3\d|4[0-8])-[012]$/.test(k)
   const same = (a, b) => a.join() === b.join()
   const range3 = [0, 1, 2]
-  const storage = chaveDoRegistro(host.tier, host.projectKey)
+  const storage = host.projectKey
+    ? (adult ? 'zero.realizador.intermediario.' : 'zero.visionario.intermediario.') +
+      host.projectKey
+    : null
   let localOK = !!storage
   const book = { entries: {}, done: progress.done, draft: progress.draft }
   if (storage)
@@ -1268,7 +1271,7 @@ export function mountNotebook({
        '</section>'
      : ''
 }
- <div class="vFoot">${btn('finder', 'Buscar atividades') + (ids.length ? btn('exportVI', 'Salvar caderno (.txt)', 'primary') : '') + btn('projects', 'Meu projeto') + (adult && host.screen === 'janela' ? btn('clearRI', 'Limpar dados locais') : '')}</div>`,
+ <div class="vFoot">${btn('finder', 'Buscar atividades') + (ids.length ? btn('exportVI', 'Salvar caderno (.txt)', 'primary') : '') + btn('projects', 'Meu projeto') + (adult && host.screen === 'map' ? btn('clearRI', 'Limpar dados locais') : '')}</div>`,
     )
   }
   function totalVI() {
@@ -1360,6 +1363,7 @@ export function mountNotebook({
     getFair,
     calcV,
     localOK: () => localOK,
+    menu,
     current,
   })
   return {

@@ -21,7 +21,6 @@ import { advancedStyles } from './advanced-styles'
 import figures from './art.json'
 import I from './icons.json'
 import { intermediateStyles } from './intermediate-styles'
-import { guardarSilencioDaVila, vilaEmSilencio } from './preferencias'
 import { styles } from './styles'
 
 // O único HTML ilustrado vem do pacote do jogo, nunca da ficha ou de campos do aluno.
@@ -93,7 +92,7 @@ export function mountVila(element, host) {
     styles +
     (guided ? intermediateStyles : '') +
     (advanced ? advancedStyles : '') +
-    '</style><div role="alert" id="alert"></div><main id="app"></main><dialog id="modal"></dialog><div id="sr" class="sr" aria-live="polite"></div>'
+    '</style><div role="alert" id="alert"></div><main id="app"></main><slot></slot><dialog id="modal"></dialog><div id="sr" class="sr" aria-live="polite"></div>'
   const $ = (s) => scope.querySelector(s),
     root = $('#app'),
     modal = $('#modal'),
@@ -132,7 +131,8 @@ export function mountVila(element, host) {
   const prefs = {
     won: [...(host.progress?.won ?? [])],
     drafts: {},
-    quiet: vilaEmSilencio(),
+    area: host.progress?.area ?? 0,
+    quiet: false,
   }
   for (const [key, d] of Object.entries(host.progress?.drafts ?? {})) {
     prefs.drafts[key] = {
@@ -144,17 +144,22 @@ export function mountVila(element, host) {
       links: d.play ? [...d.play.links] : [-1, -1],
     }
   }
+  try {
+    prefs.quiet = sessionStorage.getItem('vila.silencio') === '1'
+  } catch {}
   function recentDraft(ids) {
     return ids
       .flatMap((id) => [0, 1, 2].map((level) => ({ id, level, d: prefs.drafts[id + '-' + level] })))
       .filter((e) => e.d)
       .sort((a, b) => b.d.touched - a.d.touched)[0]
   }
-  let returnTo = '',
-    area = 0,
+  let pageNo = -1,
+    only = 'all',
+    returnTo = '',
+    area = prefs.area,
     id = 1,
     level = 0,
-    view = 'intro',
+    view = 'map',
     v,
     g,
     r,
@@ -172,6 +177,11 @@ export function mountVila(element, host) {
   const key = () => id + '-' + level,
     passed = (i, n) => prefs.won.includes(i + '-' + n),
     count = (i) => [0, 1, 2].filter((n) => passed(i, n)).length
+  function save() {
+    try {
+      sessionStorage.setItem('vila.silencio', prefs.quiet ? '1' : '0')
+    } catch {}
+  }
   function stop() {
     host.stop()
   }
@@ -192,6 +202,9 @@ export function mountVila(element, host) {
       '</span>'
     )
   }
+  function meter() {
+    return `<span class="meter" aria-label="${prefs.won.length} de 132 estrelas">${star}<span>${prefs.won.length} <small>/ 132</small></span></span>`
+  }
   function controls() {
     return (
       button('adult', I.Users + '<span>Para o adulto</span>', 'white top', 'Para o adulto') +
@@ -210,7 +223,7 @@ export function mountVila(element, host) {
       (advanced ? 'avancado' : guided ? 'intermediario' : 'basico'),
   )
   function header() {
-    return `<header>${button('map', I.ArrowLeft, 'white back', 'Voltar ao mapa')}<div class="brand gamebrand"><span>${art(g.icon, 46)}</span><div><h1>${g.title}</h1><small>${nome.title}</small></div></div><nav aria-label="Rodadas">${list(3, (i) => button('round:' + i, passed(id, i) ? star : i + 1, (i === level ? 'here ' : '') + (passed(id, i) ? 'done' : ''), 'Rodada ' + (i + 1) + ' · ' + roundNames[i], i === level ? 'aria-current="step"' : ''))}</nav>${controls()}</header>`
+    return `<header>${view === 'map' ? `${button('map', I.ArrowLeft, 'white back', host.exitLabel ?? 'Voltar às bibliotecas')}<div class="brand">${art('coin', 58)}<div><h1>${nome.title}</h1><small>Vila das Moedas · ${nome.label.split(' · ')[1]}</small></div></div><div class="spacer"></div>${meter()}` : `${button('map', I.ArrowLeft, 'white back', 'Voltar ao mapa')}<div class="brand gamebrand"><span>${art(g.icon, 46)}</span><div><h1>${g.title}</h1><small>${nome.title}</small></div></div><nav aria-label="Rodadas">${list(3, (i) => button('round:' + i, passed(id, i) ? star : i + 1, (i === level ? 'here ' : '') + (passed(id, i) ? 'done' : ''), 'Rodada ' + (i + 1) + ' · ' + roundNames[i], i === level ? 'aria-current="step"' : ''))}</nav>`}${controls()}</header>`
   }
   /**
    * A pergunta fica no alto do balão o tempo todo, com o que já foi feito (✓) logo acima. O recado
@@ -220,6 +233,64 @@ export function mountVila(element, host) {
     const linhas = antes.map((linha) => '<div>' + small('✓ ' + linha) + '</div>').join('')
     const recado = aviso ? `<div role="status" data-resposta="${tipo}">${aviso}</div>` : ''
     return `<div class="guide">${art(pose, 83, 'Zappy')}<div class="bubble"><div>${linhas}<div>${t}</div>${recado}</div></div></div>`
+  }
+  function mission(i, chosen) {
+    const item = D[i - 1],
+      n = count(i),
+      pending = [0, 1, 2].some((k) => prefs.drafts[i + '-' + k])
+    return button(
+      'game:' + i,
+      `<span class="mini">${art(item.icon, 48)}</span><span><b>${item.title}</b>${stars(i)}${pending ? '<em>Continuar</em>' : n === 3 ? '<em>Concluída</em>' : ''}</span>${I.ChevronRight}`,
+      'mission ' + (chosen ? 'chosen' : ''),
+      item.title + ', ' + n + ' de 3 estrelas',
+    )
+  }
+  const portrait = () =>
+    matchMedia('(min-width:601px) and (max-width:1100px) and (orientation:portrait)').matches
+  function map() {
+    const z = areas[area],
+      pending = recentDraft(z[4]),
+      first = pending?.id ?? z[4].find((i) => count(i) < 3) ?? z[4][0]
+    const per = portrait()
+        ? 3
+        : innerWidth > 800
+          ? innerHeight >= 920
+            ? 4
+            : 3
+          : guided || innerWidth >= 601
+            ? 3
+            : 10,
+      pages = Math.ceil(z[4].length / per)
+    pageNo = Math.max(
+      0,
+      Math.min(pages - 1, pageNo < 0 ? Math.floor(z[4].indexOf(first) / per) : pageNo),
+    )
+    const slice = z[4].slice(pageNo * per, pageNo * per + per)
+    const target = slice.includes(first) ? first : (slice.find((i) => count(i) < 3) ?? slice[0])
+    return `<div class="layout"><section class="atlas" aria-label="Mapa da vila" style="background-image:url(${A.village})">
+ ${button('all', I.ListFilter + 'Todas as missões', 'white directory')}
+ ${areas
+   .map(([name, icon, x, y, ids, , color], i) => {
+     const total = ids.filter((k) => count(k) === 3).length
+     return button(
+       'zone:' + i,
+       `<span class="building">${art(icon, 92)}<b>${total === ids.length ? I.Check : i + 1}</b></span><span class="district">${name}</span><span class="dots">${ids.map((k) => '<i class="' + (count(k) === 3 ? 'full' : count(k) ? 'some' : '') + '"></i>').join('')}</span>`,
+       'zone ' + (area === i ? 'active' : ''),
+       name + ', ' + total + ' de ' + ids.length + ' missões completas',
+       `style="--x:${x / 9}%;--y:${y / 7.24}%;--c:${color}" aria-pressed="${area === i}"`,
+     )
+   })
+   .join('')}
+ <span class="avatar" style="--x:${(z[2] + 104) / 9}%;--y:${(z[3] - 37) / 7.24}%">${art('zappy', 78)}</span>
+ <div class="mapkey">${I.Compass} ${order.filter((i) => count(i) === 3).length} de 44 missões</div></section>
+ <section class="card side" id="side" style="--c:${z[6]}">
+ <div class="side-title"><div>${small('BAIRRO ' + (area + 1) + ' DE 6')}<h2>${z[0]}</h2></div>${art(z[1], 64)}</div>
+ ${guide(z[5])}
+ <div class="list-title">Missões <span>${z[4].filter((i) => count(i) === 3).length} / ${z[4].length}</span></div>
+ <div class="track"><i style="width:${(100 * z[4].reduce((s, i) => s + count(i), 0)) / (z[4].length * 3)}%"></i></div>
+ <div class="missions">${slice.map((i) => mission(i, i === target)).join('')}</div>
+ <div class="mapfoot">${pages > 1 ? '<div class="pager">' + button('page:-1', I.ChevronLeft, 'soft', 'Missões anteriores', pageNo === 0 ? 'disabled' : '') + '<span aria-live="polite">' + (pageNo + 1) + ' / ' + pages + '</span>' + button('page:1', I.ChevronRight, 'soft', 'Mais missões', pageNo + 1 === pages ? 'disabled' : '') + '</div>' : ''}
+ ${button('game:' + target, (recentDraft([target]) ? 'Retomar' : count(target) === 3 ? 'Repetir' : count(target) ? 'Continuar' : 'Vamos lá!') + arrow, 'green mainbtn', 'Abrir ' + D[target - 1].title)}</div></section></div>`
   }
   const basicDemos = {
     bag: [
@@ -3050,6 +3121,7 @@ export function mountVila(element, host) {
         v.touched = Date.now()
         prefs.drafts[key()] = v
       } else delete prefs.drafts[key()]
+      save()
     }
   }
   function render(top = false) {
@@ -3061,7 +3133,8 @@ export function mountVila(element, host) {
       ]),
     )
     root.innerHTML =
-      (field ? '' : header()) + (view === 'intro' ? intro() : view === 'play' ? play() : win())
+      (field ? '' : header()) +
+      (view === 'map' ? map() : view === 'intro' ? intro() : view === 'play' ? play() : win())
     if (field) {
       if (!guided || level !== 2 || v.prove) root.querySelector('[data-a=check]')?.remove()
       root.querySelector('[data-a=hint]')?.remove()
@@ -3112,6 +3185,11 @@ export function mountVila(element, host) {
       )
       next?.focus({ preventScroll: true })
     }
+    if (view === 'map' && $('.chosen')) {
+      const box = $('.missions')
+      if ($('.chosen').offsetTop - box.offsetTop > box.clientHeight - 60)
+        box.scrollTop = $('.chosen').offsetTop - box.offsetTop - 20
+    }
   }
   function readAloud(force = false) {
     const t =
@@ -3119,9 +3197,11 @@ export function mountVila(element, host) {
         ? demoTexts[demoType()][demo]
         : view === 'intro'
           ? $('.story .bubble').textContent
-          : view === 'win'
-            ? victory()
-            : ask()
+          : view === 'map'
+            ? areas[area][5]
+            : view === 'win'
+              ? victory()
+              : ask()
     let text = view === 'intro' && running && !panel && !force ? [t, demoTexts[demoType()][0]] : [t]
     const linhas = view === 'play' && !panel ? feito() : []
     if (view === 'play' && !panel) {
@@ -3179,6 +3259,7 @@ export function mountVila(element, host) {
     vistos = []
     v = fresh()
     running = !matchMedia('(prefers-reduced-motion:reduce)').matches
+    save()
     if (direct) {
       start()
       return
@@ -3524,7 +3605,7 @@ export function mountVila(element, host) {
   }
   const helpText =
     () => `<h2>Para o adulto</h2><p>Explorador · 7 a 8 anos. São 44 missões em seis bairros. As moedas das histórias são de brincadeira. As estrelas mostram o que foi concluído.</p>
- <div class="note"><b>${g.source}</b><p>${g.skill}</p>${advanced ? `<h3>Converse sobre a decisão</h3><p>${g.coach}</p>${button('coach', I.Volume2 + 'Ouvir a pergunta', 'white')}` : `<p>${r.hint}</p>`}</div>
+ ${view !== 'map' ? `<div class="note"><b>${g.source}</b><p>${g.skill}</p>${advanced ? `<h3>Converse sobre a decisão</h3><p>${g.coach}</p>${button('coach', I.Volume2 + 'Ouvir a pergunta', 'white')}` : `<p>${r.hint}</p>`}</div>` : ''}
  <h3>Como acompanhar</h3><p>Peça à criança que mostre o que mudou. Se precisar, use as setas de “Ver como”. Quando aparecer “Quero prever”, convide a criança a comparar o palpite com o resultado. Nos casos com informações escondidas, deixe que investigue primeiro. ${guided ? 'Na terceira rodada, escolha uma resposta e uma pista para explicar. ' : ''}${advanced ? 'Em “Mudar valor”, teste outros preços, quantidades ou saldos. Em “Comparar pistas”, revele dois casos lado a lado. ' : ''}Um palpite diferente do resultado não tira estrelas.</p>
  <h3>Termos novos</h3><p>Leia os cartões junto com a criança. Ela pode consultar o modelo e ouvir as pistas. Não é necessário decorar as siglas. Taxas e crescimentos são exemplos simplificados, sem recomendação de investimento.</p>
  <h3>Progresso</h3><p>As estrelas acompanham as rodadas conferidas pelo Sistema Zero. Ao sair pela seta, a tentativa fica guardada.</p>`
@@ -3533,6 +3614,9 @@ export function mountVila(element, host) {
     clearTimeout(timer)
     if (!panel) returnTo = scope.activeElement?.dataset?.a || ''
     panel = name
+    if (name === 'all') {
+      only = 'all'
+    }
     if (name === 'demo') {
       demo = 0
       running = !matchMedia('(prefers-reduced-motion:reduce)').matches
@@ -3544,7 +3628,9 @@ export function mountVila(element, host) {
           ? helpText()
           : name === 'demo'
             ? preview()
-            : ''
+            : name === 'all'
+              ? `<h2>Todas as missões</h2><p>${prefs.won.length} de 132 estrelas</p><input type="search" id="filter" aria-label="Buscar missão" placeholder="Buscar missão ou assunto">${filters()}<div id="results">${results('')}</div>`
+              : ''
     modal.className = name
     modal.innerHTML = `<div class="pophead">${guided && name === 'demo' ? button('hear', I.Volume2 + 'Ouvir o passo', 'yellow') : ''}${button('close', I.X + (name === 'demo' ? 'Voltar ao jogo' : 'Fechar'), 'soft')}</div>${content}`
     modal.setAttribute('aria-label', modal.querySelector('h2')?.textContent || 'Ajuda')
@@ -3556,6 +3642,68 @@ export function mountVila(element, host) {
       say(demoTexts[demoType()][0])
       schedule()
     }
+  }
+  const tabs = [
+    ['all', 'Todas'],
+    ['draft', 'Em andamento'],
+    ['open', 'Por fazer'],
+    ['won', 'Concluídas'],
+  ]
+  function statusOf(i) {
+    return count(i) === 3 ? 'won' : count(i) || recentDraft([i]) ? 'draft' : 'open'
+  }
+  function filters() {
+    return (
+      '<div class="filters">' +
+      tabs
+        .map(([k, t]) =>
+          button(
+            'filter:' + k,
+            t + ' · ' + (k === 'all' ? 44 : order.filter((i) => statusOf(i) === k).length),
+            k === only ? 'blueBtn' : 'soft',
+            '',
+            'aria-pressed="' + (k === only) + '"',
+          ),
+        )
+        .join('') +
+      '</div>'
+    )
+  }
+  function results(search) {
+    const norm = (t) =>
+      t
+        .toLowerCase()
+        .normalize('NFD')
+        .replace(/[\u0300-\u036f]/g, '')
+    const html = areas
+      .map(([title, , , , ids]) => {
+        const choices = ids.filter(
+          (i) =>
+            (only === 'all' || statusOf(i) === only) &&
+            norm(
+              [
+                D[i - 1].title,
+                D[i - 1].source,
+                D[i - 1].terms ?? '',
+                D[i - 1].fact,
+                D[i - 1].skill,
+                D[i - 1].dictionary,
+                ...D[i - 1].rounds.flatMap((k) => [k.q, k.cards || '', k.opts]),
+                ...D[i - 1].story,
+                title,
+              ].join(' '),
+            ).includes(norm(search.trim())),
+        )
+        return choices.length
+          ? '<h3>' +
+              title +
+              '</h3><div class="directoryGrid">' +
+              choices.map((i) => mission(i, false)).join('') +
+              '</div>'
+          : ''
+      })
+      .join('')
+    return html || '<p>Nenhuma missão encontrada. Tente outro filtro ou nome.</p>'
   }
   function playState() {
     const { a, b, c, links, answer, idea, prove, why } = v.practice ? snapshot : v
@@ -3607,6 +3755,13 @@ export function mountVila(element, host) {
   function handle(a) {
     const [cmd, arg] = a.split(':'),
       i = Number(arg)
+    if (cmd === 'filter') {
+      only = arg
+      $('.filters').outerHTML = filters()
+      $('#results').innerHTML = results($('#filter').value)
+      modal.querySelector('[data-a="' + a + '"]').focus({ preventScroll: true })
+      return
+    }
     if (cmd === 'vocab') {
       const t = modal.querySelector('[data-a="' + a + '"]')
       modal.querySelectorAll('.term').forEach((el) => {
@@ -3617,7 +3772,7 @@ export function mountVila(element, host) {
 
     if (cmd === 'coach') return say(g.coach, true)
     if (cmd === 'readFact') return say(g.fact, true)
-    if (['adult', 'fact'].includes(cmd)) return pop(cmd)
+    if (['adult', 'all', 'fact'].includes(cmd)) return pop(cmd)
     if (cmd === 'close') {
       clearModal()
       if (view === 'intro' && running) schedule()
@@ -3625,21 +3780,49 @@ export function mountVila(element, host) {
     }
     if (cmd === 'mute') {
       prefs.quiet = !prefs.quiet
-      guardarSilencioDaVila(prefs.quiet)
       stop()
+      save()
       render()
       if (!prefs.quiet) readAloud(true)
       return
     }
     if (cmd === 'hear') return readAloud(true)
+    if (cmd === 'page') {
+      pageNo += i
+      render()
+      if (guided && innerWidth <= 600)
+        $('#side').scrollIntoView({ block: 'nearest', behavior: 'instant' })
+      if (!scope.activeElement)
+        root.querySelector('.missions button')?.focus({ preventScroll: true })
+      return
+    }
     if (cmd === 'map') {
       stop()
       clearTimeout(timer)
       return flush().then(() => host.exit?.())
     }
+    if (cmd === 'zone') {
+      pageNo = -1
+      clearTimeout(timer)
+      stop()
+      view = 'map'
+      if (cmd === 'zone') area = i
+      save()
+      render(cmd === 'map')
+      if (cmd === 'zone') {
+        say(areas[area][5])
+        if (innerWidth <= 600) $('#side').scrollIntoView({ block: 'start', behavior: 'instant' })
+      }
+      return
+    }
     if (cmd === 'reload') {
       window.location.reload()
       return
+    }
+    if (cmd === 'game') {
+      stop()
+      if (panel) clearModal()
+      return host.open?.(i)
     }
     if (cmd === 'round')
       return flush().then(() => {
@@ -3712,6 +3895,7 @@ export function mountVila(element, host) {
         erros = 0
         vistos = []
         delete prefs.drafts[key()]
+        save()
       }
       selected = -1
       notice = ''
@@ -3936,7 +4120,17 @@ export function mountVila(element, host) {
     say(celebration)
   }
   let drag = null,
-    suppress = false
+    suppress = false,
+    screenChange
+  listen(window, 'resize', () => {
+    clearTimeout(screenChange)
+    screenChange = setTimeout(() => {
+      if (view === 'map' && !panel) {
+        pageNo = -1
+        render()
+      }
+    }, 145)
+  })
   listen(scope, 'pointerdown', (e) => {
     if (e.button !== 0 || !e.isPrimary) return
     suppress = false
@@ -4027,11 +4221,16 @@ export function mountVila(element, host) {
     e.preventDefault()
     action('close')
   }
+  modal.oninput = (e) => {
+    if (e.target.id === 'filter') $('#results').innerHTML = results(e.target.value)
+  }
 
-  openMission(host.game, host.level, host.screen !== 'sheet')
+  if (host.screen === 'map') render()
+  else openMission(host.game, host.level, host.screen !== 'sheet')
   return () => {
     life.abort()
     clearTimeout(timer)
+    clearTimeout(screenChange)
     stop()
     if (modal.open) modal.close()
     scope.replaceChildren()

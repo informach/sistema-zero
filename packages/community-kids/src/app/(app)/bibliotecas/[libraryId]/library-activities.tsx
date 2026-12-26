@@ -16,20 +16,20 @@ import { Button } from '@sistemazero/ui/button'
 import { Puzzle } from 'lucide-react'
 import Link from 'next/link'
 import { type ReactNode, useCallback, useEffect, useMemo } from 'react'
-import { MapaDaVila } from '@/components/kids/bibliotecas/mapa-da-vila'
 import type { PropsDoMapaDasBibliotecas } from '@/components/kids/bibliotecas/mapa-das-bibliotecas'
-import { MapaDasFinancas } from '@/components/kids/bibliotecas/mapa-das-financas'
 import { MapaDasMissoes } from '@/components/kids/bibliotecas/mapa-das-missoes'
 import { ordemDosJogos } from '@/components/kids/computacao/catalogo'
 import { MapaComputacao } from '@/components/kids/computacao/mapa'
+import { FinanceMap } from '@/components/kids/construtor/financeira'
 import { financeLibrary, financeSize } from '@/components/kids/construtor/financeira-progress'
 import { ConstructorMap } from '@/components/kids/construtor/matematica/mapa'
 import {
   isConstructorLibrary,
   possibleConstructorLibrary,
 } from '@/components/kids/construtor/matematica/tentativas'
+import { VilaMap } from '@/components/kids/explorador/vila'
 import { vilaTier } from '@/components/kids/explorador/vila-progress'
-import { enderecoDaAtividade, origemDoMapa } from '@/components/kids/explorador/volta-ao-mapa'
+import { origemDoMapa } from '@/components/kids/explorador/volta-ao-mapa'
 import {
   FAISCA_ATIVIDADES_ABRINDO,
   FAISCA_ATIVIDADES_NAO_VIERAM,
@@ -46,6 +46,9 @@ import { PedagogicalDifficultyBadges } from '@/components/kids/pedagogical-diffi
 import { faiscaTrilhaDaBiblioteca } from '@/lib/faisca-biblioteca'
 
 const activityKey = (item: { activityId: string }) => item.activityId
+const activityHref =
+  (libraryId: string, origem?: string) => (item: { activityId: string; revisionId: string }) =>
+    `/bibliotecas/atividade/${item.activityId}?revisao=${item.revisionId}&biblioteca=${libraryId}${origem ? `&de=${origem}` : ''}`
 export function LibraryActivities({
   libraryId,
   subjectKey,
@@ -72,7 +75,6 @@ export function LibraryActivities({
   const saida = trilhaId
     ? { href: `/trilhas/${trilhaId}`, label: 'Voltar para a trilha' }
     : { href: '/bibliotecas', label: 'Voltar para as bibliotecas' }
-  const daBiblioteca = { libraryId, voltar: saida, final, comAvaliacoes }
   const voltar = saida.href
   const avaliacoes = comAvaliacoes ? (
     <ActivityAssessmentList libraryId={libraryId} subjectKey={subjectKey} />
@@ -128,13 +130,14 @@ export function LibraryActivities({
     new Set(items.map((i) => i.title)).size === items.length
   )
     return (
-      <MapaDasFinancas
-        key={subjectKey + libraryId}
-        {...daBiblioteca}
-        tier={finance}
+      <FinanceMap
         subjectKey={subjectKey}
+        key={subjectKey + libraryId}
+        library={libraryId}
         items={items}
+        extra={avaliacoes}
         jogo={jogo}
+        voltar={trilhaId ? voltar : undefined}
         origin={origem}
       />
     )
@@ -158,13 +161,26 @@ export function LibraryActivities({
     items.length === 44 &&
     new Set(items.map((i) => i.title)).size === 44
   )
-    return <MapaDaVila {...daBiblioteca} tier={vila} items={items} jogo={jogo} origin={origem} />
+    return (
+      <VilaMap
+        tier={vila}
+        library={libraryId}
+        items={items}
+        extra={avaliacoes}
+        jogo={jogo}
+        voltar={trilhaId ? voltar : undefined}
+        origin={origem}
+      />
+    )
   if (trilha && !catalog.page?.hasMore)
     return (
       <MapaDasMissoes
-        {...daBiblioteca}
         paradas={trilha}
-        href={(item) => enderecoDaAtividade(libraryId, item, origem)}
+        libraryId={libraryId}
+        href={activityHref(libraryId, origem)}
+        voltar={saida}
+        final={final}
+        comAvaliacoes={comAvaliacoes}
       />
     )
   if (semMapa && items) return semMapa
@@ -212,7 +228,7 @@ function Lista({
             <li key={item.activityId}>
               <Link
                 prefetch={false}
-                href={enderecoDaAtividade(libraryId, item)}
+                href={activityHref(libraryId)(item)}
                 className="kids-carta flex min-h-11 flex-col gap-1 p-4"
               >
                 <PedagogicalDifficultyBadges

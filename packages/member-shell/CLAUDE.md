@@ -140,13 +140,6 @@ assunto no CLAUDE.md de lá). Nos componentes de `activity-library/games/explora
   compacta, e a "Como o saldo cresce?" põe gráfico e observação ao lado da tabela (`.cresce`,
   `investigacoes.js`). O `close` do `#library` em `arquiteto.js` e `arquiteto-intermediario.js` ignora o
   fechamento depois do `destroy`.
-- **O mapa saiu dos jogos (25/12/2026)**: quem desenha o caminho é o `kids/bibliotecas` do community-kids;
-  aqui ficam o jogo (`screen: 'attempt'`), o jogo dentro da aula (`'field'`) e as janelas que o mapa abre
-  (`'janela'` com `acao`: `projects`, `goalsR`, `routeR:<n>`, `reviewVA`, `reviewRI`, `notesR`, `notesVI`).
-  Na janela o `host` fica por cima da tela e invisível, só o `<dialog>` aparece, e o último `close` chama
-  `onFechar`. As chaves do que fica na aba moram em `guardado.ts` (o jogo escreve, o mapa lê), e os
-  percursos do Realizador em `percursos.ts`. Os ícones e desenhos vêm de `vila/icons.json` e
-  `vila/art.json`: antes de tirar um, confira os dois. Teste: `tests/financas-janelas-do-mapa.test.ts`.
 - Testes: `tests/aulas-financeiras.test.ts` (fixture `aulas-financeiras-dom.fixture.tsx`). Tela:
   `/faca-voce?manifesto=<faixa>/educacao-financeira/<n>` do `serve.ts` do community-kids.
 

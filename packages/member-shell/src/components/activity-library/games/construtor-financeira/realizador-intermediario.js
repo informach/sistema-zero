@@ -1,6 +1,5 @@
 import { libraryLearnerName } from '@sistemazero/core/activity-library/learner-names'
 import { M } from './arquiteto-intermediario-calculos'
-import { PERCURSOS } from './percursos'
 import midQuestions from './realizador-intermediario-pratica.json'
 export const stylesRI = `.riMini,.riBrief,.riCompare{font-weight:800;color:#173e8d;background:#edf4ff;border-radius:16px;border:1px solid #b5cdfb;padding:11px 14px;line-height:1.3;font-size:16px}
 .riMini,.riCompare>div{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
@@ -29,6 +28,7 @@ export const stylesRI = `.riMini,.riBrief,.riCompare{font-weight:800;color:#173e
 #library .riCompare small{font-size:13px;letter-spacing:.04em;font-weight:950}
 #play .side .riMini + small{font-size:16px;font-weight:800}
 #play .side .endActions{width:100%}
+@media(min-width:741px) and (max-width:1080px){#trail .tabs{gap:6px}#trail .tabs button{font-size:14px;padding:7px}#trail .tabs small{display:none}}
 @media(max-width:740px){#library .riBank section{display:grid;grid-template-columns:1fr 1fr}#library .riBank b{grid-column:span 2}#library .riBank img{display:none}#library .riCompare small{width:100%}#library .riCompare button{font-size:14px;padding:6px}#library .riCompare{padding:10px}#library .riBank section button:only-of-type{grid-column:span 2}#play .riMini{padding:9px;font-size:15px}#library .vFoot button{white-space:normal}#play .endActions button{font-size:14px}#work .riBrief{margin-bottom:8px}}
 #library .riFields{display:grid;grid-template-columns:1.6fr 1fr;gap:10px}
 #library .riFields>*{min-width:0;width:100%;height:46px;font:800 17px Nunito,sans-serif;color:#142c57;border:2px solid #a5bef5;border-radius:12px;padding:6px 12px;background:#fff}
@@ -132,6 +132,7 @@ export function mountStudy({
   getFair,
   calcV,
   localOK,
+  menu,
   current,
 }) {
   const DATA = games.map((g) => [g.title, g.img, null, g.original, g.skill])
@@ -185,7 +186,33 @@ export function mountStudy({
         'Use 70% como fator decimal e mantenha a unidade anual.',
         'Ache um doze avos do salário e multiplique pelos meses que contam.',
       ]
-  const pathsR = PERCURSOS[advanced ? 'realizador-avancado' : 'realizador-intermediario']
+  const routesRI = [
+    [
+      'wallet',
+      'Planejar com prazos',
+      'Confira o saldo de hoje, a meta mensal e a data em que o recurso ficará disponível.',
+      [4, 6, 43, 16],
+    ],
+    [
+      'basket',
+      'Avaliar uma compra',
+      'Inclua frete, mudança de preço e parcelas na decisão.',
+      [5, 8, 11, 12],
+    ],
+    [
+      'phone',
+      'Conferir uma oferta',
+      'Distinga uma cobrança real de uma mensagem e confira a proteção de cada produto.',
+      [2, 27, 29, 36],
+    ],
+    [
+      'graph',
+      'Comparar rendimentos',
+      'Separe juros de aportes e confronte o retorno com as datas e os preços.',
+      [10, 15, 18, 25],
+    ],
+  ]
+  const pathsR = advanced?.routesRI ?? routesRI
   const reviewIds = advanced?.reviewIds ?? [
     1, 4, 5, 6, 8, 9, 10, 11, 12, 27, 15, 16, 17, 18, 20, 35, 41, 22, 23, 39,
   ]
@@ -680,6 +707,7 @@ export function mountStudy({
       delete book.route
       persist()
       vd.close()
+      menu()
     } else if (a === 'pathGo') {
       book.route = i
       persist()
@@ -712,7 +740,7 @@ export function mountStudy({
       vOpen(
         'project',
         'Limpar dados locais',
-        `<h2 tabindex="-1">Limpar os dados desta aba?</h2><p>Serão removidos o projeto, a prática, a revisão e as anotações locais do ${advanced ? 'avançado' : 'intermediário'}. As estrelas e as tentativas da plataforma continuam salvas.</p><div class="vFoot">` +
+        '<h2 tabindex="-1">Limpar os dados desta aba?</h2><p>Serão removidos o projeto, a prática, a revisão e as anotações locais do intermediário. As estrelas e as tentativas da plataforma continuam salvas.</p><div class="vFoot">' +
           btn('notesVI', 'Cancelar') +
           btn('confirmClear', 'Limpar dados locais', 'primary') +
           '</div>',
@@ -733,6 +761,7 @@ export function mountStudy({
         delete book[k]
       persist()
       vd.close()
+      menu()
     } else if (!['answerRI', 'verifyRI', 'readRI', 'qTip'].includes(a)) return false
     return true
   }
@@ -1006,8 +1035,19 @@ export function mountStudy({
     setTimeout(() => URL.revokeObjectURL(a.href), 5000)
   }
 
+  function suggest(n) {
+    const ids = pathsR[book.route]?.[3]
+    if (!ids?.includes(n)) return null
+    const game = count(n) < 3 ? n : routeNext(n)
+    return game ? { game, action: 'pathGo:' + book.route + ':' + game } : null
+  }
   function navigate(j) {
     if (!pathsR[book.route]?.[3].includes(j)) delete book.route
+    persist()
+  }
+  function map() {
+    if (book.returnGoal && pathsR[book.route]) goalR(book.route)
+    delete book.returnGoal
     persist()
   }
   function finishRoute() {
@@ -1019,7 +1059,9 @@ export function mountStudy({
     actRI,
     routeNext,
     navigate,
+    suggest,
     finishRoute,
+    map,
     demandCurve,
     questions: (id) => nativeRI[id - 1].map((t) => t.q),
   }

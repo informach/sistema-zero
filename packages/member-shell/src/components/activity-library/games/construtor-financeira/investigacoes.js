@@ -2,7 +2,10 @@ import { M } from './intermediario'
 
 const num = (x) => x.toLocaleString('pt-BR', { maximumFractionDigits: 2 })
 const range = (k) => Array.from({ length: k }, (_, i) => i)
-export const investigationStyles = `
+export const investigationStyles = `#trail .groupStars{display:block;font:900 14px/1.2 Nunito;letter-spacing:.2px;color:var(--dark);margin:6px auto 0}
+@media(max-width:740px){#trail .groupStars{display:inline;margin-left:12px}}
+@media(max-width:900px) and (min-width:621px){#trail .groupStars{font-size:13px}}
+@media(min-width:621px) and (max-width:800px) and (min-height:960px){#trail section .groupStars{margin:0;white-space:nowrap}}
 #adjust{max-width:none;min-width:0}
 .legend,.spanTime{display:flex;align-items:center;justify-content:space-between;gap:4px}
 .legend b:first-child{color:#5934b6}.legend b:last-child{color:#00644f}

@@ -274,7 +274,7 @@ baixo), como o Criar; só a criação aberta recolhe. Quem diz é o `galleryNav`
   e passa por `LibraryActivities` ao `ConstructorMap`, que manda `jogo` na mensagem inicial ao iframe.
   Nos Básicos o `jogos.js` chama `resumeGame(jogo - 1)`; nos outros quem abre é o
   `public/mat-construtor/comum.js`, que o `gameDocument` põe no fim dos 15 mapas. Número que o nível
-  não tem deixa a criança no mapa. Em Educação financeira (`MapaDasFinancas` e `MapaDaVila`) o endereço troca
+  não tem deixa a criança no mapa. Em Educação financeira (`FinanceMap` e `VilaMap`) o endereço troca
   o mapa pela missão; `missoesDeFinancas` (`lib/simulado-treino.ts`) acha as do Básico da faixa.
 - **A pergunta não sai do balão**: em `tela.html` ela mora no `#normal`; a dica e o retorno moram no
   `#reply` (`role="status"`), e o `comum.js` marca nele `data-resposta` = `dica`, `certa` ou `quase`

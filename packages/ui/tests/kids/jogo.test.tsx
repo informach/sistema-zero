@@ -1,15 +1,19 @@
 import { describe, expect, test } from 'bun:test'
 import { renderToStaticMarkup as html } from 'react-dom/server'
+import { Balao, Placa } from '../../src/kids'
 import {
+  AberturaDoJogo,
   BarraDoJogo,
   ContaDoMapa,
   LugarDoJogo,
+  NomesDasRodadas,
   Palco,
   ParaOAdulto,
   PeDoJogo,
   Rodadas,
   TelaDoJogo,
   TelaDoMapa,
+  Telinha,
 } from '../../src/kids/jogo'
 
 describe('a tela do jogo', () => {
@@ -54,6 +58,20 @@ describe('a tela do jogo', () => {
   test('no Realizador o botão do adulto é o registro da própria pessoa', () => {
     expect(html(<ParaOAdulto />)).toContain('aria-label="Para o adulto"')
     expect(html(<ParaOAdulto registro />)).toContain('aria-label="Meu registro"')
+    // Na abertura da Faísca há lugar para a palavra.
+    expect(html(<ParaOAdulto />)).not.toContain('data-com-palavra')
+    expect(html(<ParaOAdulto comPalavra />)).toContain('data-com-palavra')
+  })
+
+  test('a placa pode levar o número da parada, e o balão, a história antes da pergunta', () => {
+    expect(html(<Placa nome="Mercadinho" numero={2} />)).toMatch(/kz-placa__numero">2<.*Mercadinho/)
+    expect(html(<Placa nome="Mercadinho" />)).not.toContain('kz-placa__numero')
+    const fala = html(
+      <Balao figura={null} antes="Chegaram mais dois sapos.">
+        Quantos são?
+      </Balao>,
+    )
+    expect(fala.indexOf('Chegaram')).toBeLessThan(fala.indexOf('Quantos'))
   })
 
   test('o lugar desenhado atrás não é lido', () => {
@@ -98,5 +116,51 @@ describe('a tela do mapa', () => {
         ),
       ).match(/<div>/g),
     ).toHaveLength(2)
+  })
+})
+
+describe('a abertura do jogo', () => {
+  const abertura = (chamando: boolean) =>
+    html(
+      <AberturaDoJogo
+        convite={<i>convite</i>}
+        telinha={<i>telinha</i>}
+        acao={<button type="button">Vamos!</button>}
+        mao={<i>mão</i>}
+        chamando={chamando}
+      >
+        <i>rodadas</i>
+      </AberturaDoJogo>,
+    )
+
+  test('o botão vem depois da telinha e só chama quando ela acaba', () => {
+    const antes = abertura(false)
+    expect(antes.indexOf('Vamos!')).toBeGreaterThan(antes.indexOf('telinha</i>'))
+    expect(antes).not.toContain('data-chamando')
+    expect(antes).not.toContain('<i>mão</i>')
+    const depois = abertura(true)
+    expect(depois).toContain('data-chamando')
+    expect(depois).toMatch(/kz-abertura__mao" aria-hidden="true"><i>mão<\/i>/)
+  })
+
+  test('a telinha tem nome e Ver de novo', () => {
+    const tela = html(
+      <Telinha legenda="Toque no ninho." deNovo={() => undefined}>
+        <i>jogo</i>
+      </Telinha>,
+    )
+    expect(tela).toContain('aria-label="Veja como joga"')
+    expect(tela).toContain('Ver de novo')
+    expect(tela).toContain('Toque no ninho.')
+  })
+
+  test('ao voltar, a lista mostra as rodadas feitas e onde a pessoa parou', () => {
+    const nomes = ['Dois sacos', 'Melões', 'Três bolas']
+    const nova = html(<NomesDasRodadas nomes={nomes} />)
+    expect(nova).not.toContain('Feita')
+    expect(nova).not.toContain('Você parou aqui')
+    const volta = html(<NomesDasRodadas nomes={nomes} feitas={[true, false, false]} />)
+    expect(volta.match(/Feita/g)).toHaveLength(1)
+    expect(volta).toMatch(/Melões<\/b><span class="kz-apoio">Você parou aqui/)
   })
 })

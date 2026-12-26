@@ -7,6 +7,7 @@ import {
   type ActivityPlayerView,
 } from '@sistemazero/core/activity-attempts'
 import type { VilaPlay, VilaTier } from '@sistemazero/core/activity-games/vila'
+import { areas } from '@sistemazero/core/activity-games/vila-map'
 import { useActivityMeasurement } from '@sistemazero/member-shell/components/activity-library/activity-player'
 import {
   type ActivityPlayerApi,
@@ -20,18 +21,120 @@ import {
 import { EsperaDaFaixa } from '@sistemazero/member-shell/components/estados/estados-da-faixa'
 import { sessionFetch as fetch } from '@sistemazero/member-shell/lib/session-fetch'
 import { useRouter } from 'next/navigation'
-import { useEffect, useRef, useState } from 'react'
+import { type ReactNode, useEffect, useRef, useState } from 'react'
 import { vilaNumber, vilaProgress } from './vila-progress'
-import {
-  enderecoDaAtividade,
-  enderecoDaTentativa,
-  trilhaDoMapa,
-  voltaDaAtividade,
-} from './volta-ao-mapa'
+import { enderecoDaTentativa, trilhaDoMapa, voltaDaAtividade } from './volta-ao-mapa'
 
 const api = createActivityPlayerApi('/api/bibliotecas')
+type Item = ActivityCataloguePage['items'][number]
+const href = (library: string, item: Item, origin?: string) =>
+  `/bibliotecas/atividade/${item.activityId}?revisao=${item.revisionId}&biblioteca=${library}${origin ? `&de=${origin}` : ''}`
 const empty = (): VilaProgress => ({ won: [], drafts: {} })
-const loading = <EsperaDaFaixa ferramenta="jogo" />
+const loading = <EsperaDaFaixa ferramenta="mapa" />
+
+async function readMap(library: string, items: readonly Item[], signal: AbortSignal) {
+  const response = await fetch('/api/bibliotecas', { cache: 'no-store', signal })
+  if (!response.ok) throw Error()
+  const attempts = ActivityAttemptCardSchema.array().parse((await response.json()).attempts)
+  const progress = empty()
+  const done = new Set<string>()
+  const byId = new Map(items.map((i) => [i.activityId, vilaNumber(i.title)]))
+  let last = 0
+  // As revisões anteriores continuam no histórico, sem conceder estrelas da edição nova.
+  for (const attempt of attempts) {
+    const game = byId.get(attempt.activityId)
+    if (
+      attempt.libraryId !== library ||
+      attempt.sharedSessionId ||
+      !game ||
+      vilaNumber(attempt.activityTitle) !== game
+    )
+      continue
+    const time = Date.parse(attempt.updatedAt)
+    if (time > last) {
+      last = time
+      progress.area = areas.findIndex((area) => area[4].some((id) => id === game))
+    }
+    if (['completed', 'closed_pending_validation'].includes(attempt.state)) {
+      for (const level of [0, 1, 2]) done.add(game + '-' + level)
+    } else if (['in_progress', 'created', 'ready_for_review', 'paused'].includes(attempt.state)) {
+      if (signal.aborted) break
+      const view = await api.get(attempt.attemptId).catch(() => null)
+      if (!view) continue
+      const partial = vilaProgress(view)
+      for (const key of partial.won) done.add(key)
+      Object.assign(progress.drafts, partial.drafts)
+      if (!Object.keys(partial.drafts).length) {
+        const level = [0, 1, 2].find((n) => !partial.won.includes(game + '-' + n))
+        if (level !== undefined) progress.drafts[game + '-' + level] = { touched: time }
+      }
+    }
+  }
+  progress.won = [...done]
+  return progress
+}
+
+export function VilaMap({
+  library,
+  tier,
+  items,
+  extra,
+  voltar = '/bibliotecas',
+  origin,
+  jogo = null,
+}: {
+  library: string
+  tier: VilaTier
+  items: readonly Item[]
+  extra?: ReactNode
+  /** A saída do mapa: as Bibliotecas ou, por dentro de uma trilha, a trilha. */
+  voltar?: string
+  /** O `?de=` das missões (o mapa aberto por dentro de uma trilha). */
+  origin?: string
+  /** Abrir direto nesta missão, vindo do "Treinar" do simulado. */
+  jogo?: number | null
+}) {
+  const router = useRouter()
+  const [state, set] = useState<VilaProgress | null>(null)
+  const [warning, warn] = useState(false)
+  useEffect(() => {
+    const request = new AbortController()
+    void readMap(library, items, request.signal)
+      .then((progress) => {
+        if (!request.signal.aborted) set(progress)
+      })
+      .catch(() => {
+        if (!request.signal.aborted) {
+          warn(true)
+          set(empty())
+        }
+      })
+    return () => request.abort()
+  }, [library, items])
+  // A missão pedida no endereço troca de lugar com o mapa: o voltar dela não a reabre.
+  const pedida = items.find((i) => vilaNumber(i.title) === jogo)
+  useEffect(() => {
+    if (pedida) router.replace(href(library, pedida, origin))
+  }, [pedida, library, origin, router])
+  if (!state || pedida) return loading
+  return (
+    <VilaScreen
+      screen="map"
+      tier={tier}
+      progress={state}
+      extra={extra}
+      message={
+        warning ? 'Não deu para mostrar as estrelas agora. Seu progresso continua guardado.' : null
+      }
+      exit={() => router.push(voltar)}
+      exitLabel={origin ? 'Voltar à trilha' : undefined}
+      open={(game) => {
+        const item = items.find((i) => vilaNumber(i.title) === game)
+        if (item) router.push(href(library, item, origin))
+      }}
+    />
+  )
+}
 
 export function VilaSheet({
   game,
@@ -111,7 +214,7 @@ async function nextMission(library: string, game: number, origin?: string) {
     if (!response.ok) throw Error('Não deu para abrir a próxima missão. Tente de novo.')
     const page: ActivityCataloguePage = ActivityCataloguePageSchema.parse(await response.json())
     const found = page.items.find((i) => vilaNumber(i.title) === game)
-    if (found) return enderecoDaAtividade(library, found, origin)
+    if (found) return href(library, found, origin)
     cursor = page.nextCursor
   } while (cursor)
   return voltaDaAtividade(library, origin).href

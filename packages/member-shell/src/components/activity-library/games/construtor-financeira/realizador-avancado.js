@@ -32,6 +32,7 @@ export const stylesRA = `.dualRA,.jumpRA,.rkey{display:flex;align-items:center;g
 #library .calcRA small{font-size:14px;display:block;margin-top:7px;color:#3b4a61}
 #library #testNotice:not(.good){background:#edf4ff;color:#194482}
 @media(max-width:740px){
+ #trail .tabs button{grid-column:span 3;min-width:0}
  #library.vision .filmLoss{display:grid;grid-template-columns:44px minmax(0,1fr) 44px;gap:6px}
  #library.vision .filmLoss label{grid-area:1/1/2/3;text-align:left}
  #library.vision .filmLoss #lost{grid-area:1/2/2/4;text-align:right}
@@ -80,7 +81,7 @@ export const stylesRA = `.dualRA,.jumpRA,.rkey{display:flex;align-items:center;g
 }
 .reasonTools:not(:has(button:not([hidden]))){display:none!important}
 `
-const { quizVA, nativeRI } = practice
+const { quizVA, nativeRI, routesRI } = practice
 const range = (k) => Array.from({ length: k }, (_, j) => j)
 const roundVA = (x) =>
   (Math.sign(x) * Math.round((Math.abs(x) + Number.EPSILON * Math.max(1, Math.abs(x)) * 4) * 100)) /
@@ -174,7 +175,7 @@ export function mountAdultAdvanced({
   createStudy,
 }) {
   const DATA = games.map((g) => [g.title, g.img])
-  const study = createStudy({ nativeRI, reviewIds, calcRA })
+  const study = createStudy({ nativeRI, routesRI, reviewIds, calcRA })
   const { readValueRI } = study
   function transferList() {
     const done = book.extra || {}

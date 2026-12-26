@@ -30,7 +30,6 @@ import { arquitetoStyles, mountArquiteto } from './arquiteto'
 import { mountInvestigation } from './arquiteto-intermediario'
 import { advancedBoard, advancedModel, advancedStyles } from './avancado'
 import { feito } from './feito'
-import { chaveDoCaderno } from './guardado'
 import {
   extraArt,
   extraStyles,
@@ -317,11 +316,12 @@ export function mountFinance(element, host) {
     (inventor ? inventorStyles : '') +
     (research ? investigationStyles : '') +
     (advancedInventor ? labStyles : '') +
-    '</style><div id="surface"><main id="play" hidden></main><dialog id="library"></dialog><div id="notice" role="status" hidden></div></div>'
+    '</style><div id="surface"><main id="trail" hidden></main><main id="play" hidden></main><dialog id="library"></dialog><div id="notice" role="status" hidden></div></div>'
   const frame = root.getElementById('surface')
   const field = host.screen === 'field'
   if (field) frame.classList.add('field')
   const book = structuredClone(host.progress)
+  const scrolls = [0, 0]
   const listen = (target, event, handler) =>
     target.addEventListener(event, handler, { signal: life.signal })
   const notice = (t) => {
@@ -420,19 +420,54 @@ export function mountFinance(element, host) {
         : 'construtor-' + (advanced ? 'avancado' : intermediate ? 'intermediario' : 'basico')
   /** O nome que a criança lê, com a matéria e a ordem. */
   const nome = libraryLearnerName('educacao-financeira-' + mapa)
-  // O jogo em que cada parte do mapa começa: ela dá a cor da tela.
-  const partes = inventor
-    ? [1, 6, 11, 15, 19, 23, 27, 32, 37, 41]
-    : [1, 6, 11, 15, 19, 23, 27, 31, 35, 39]
-  const levels = advancedInventor
-    ? ['Investigar', 'Comparar', 'Argumentar']
-    : investigating
-      ? ['Modelar', 'Investigar', 'Justificar']
-      : inventor
-        ? ['Explorar', 'Investigar', 'Justificar']
-        : advanced
-          ? ['Montar', 'Investigar', 'Explicar']
-          : ['Explorar', 'Comparar', 'Resolver']
+  const groups = research
+    ? [
+        [1, 5, 'Trocas e escolhas'],
+        [6, 5, 'Metas e cálculos'],
+        [11, 4, 'Preços e economia'],
+        [15, 4, 'Poupar e investir'],
+        [19, 4, 'Contratos e proteção'],
+        [23, 4, 'Escolhas conscientes'],
+        [27, 5, 'Regras e prazos'],
+        [32, 5, 'Títulos e fundos'],
+        [37, 4, 'Retorno e limites'],
+        [41, 6, 'Laboratórios'],
+      ]
+    : inventor
+      ? [
+          [1, 5, 'Dinheiro e escolhas'],
+          [6, 5, 'Metas e cálculos'],
+          [11, 4, 'Preços e economia'],
+          [15, 4, 'Poupar e investir'],
+          [19, 4, 'Dinheiro e proteção'],
+          [23, 4, 'Escolhas conscientes'],
+          [27, 5, 'Regras e prazos'],
+          [32, 5, 'Planos para o futuro'],
+          [37, 4, 'Retorno e proteção'],
+          [41, 6, 'Laboratórios'],
+        ]
+      : [
+          [1, 5, 'Dinheiro e escolhas'],
+          [6, 5, 'Metas e cálculos'],
+          [11, 4, 'Preços e economia'],
+          [15, 4, 'Poupar e investir'],
+          [19, 4, 'Dinheiro e proteção'],
+          [23, 4, 'Escolhas conscientes'],
+          [27, 4, 'Regras e prazos'],
+          [31, 4, 'Planos para o futuro'],
+          [35, 4, 'Fundos e resultados'],
+          [39, 6, 'Laboratórios'],
+        ]
+  const pages = ['Dia a dia', 'Investigações'],
+    levels = advancedInventor
+      ? ['Investigar', 'Comparar', 'Argumentar']
+      : investigating
+        ? ['Modelar', 'Investigar', 'Justificar']
+        : inventor
+          ? ['Explorar', 'Investigar', 'Justificar']
+          : advanced
+            ? ['Montar', 'Investigar', 'Explicar']
+            : ['Explorar', 'Comparar', 'Resolver']
   const btn = (act, body, cls = '', other = '') =>
     `<button type="button" data-do="${act}" class="${cls}" ${other}>${body}</button>`
   const title = (t) => `title="${t}" aria-label="${t}"`,
@@ -446,6 +481,7 @@ export function mountFinance(element, host) {
     r = 0,
     m,
     S,
+    tab = n > 22 ? 1 : 0,
     chosen = -1,
     historyList = [],
     phase = '',
@@ -502,7 +538,62 @@ export function mountFinance(element, host) {
     audioUI(true)
     host.speak([texts].flat().filter(Boolean))
   }
-  const tema = (j) => (partes.filter((inicio) => inicio <= j).length - 1) % 5
+  const jump = (j) => groups.findIndex(([a, c]) => j >= a && j < a + c) % 5
+  function menu(t = tab) {
+    const returning = !$('play').hidden
+    if (!returning) scrolls[tab] = $('trail').scrollTop
+    silence()
+    if (demo) endDemo(false)
+    tab = t
+    frame.dataset.theme = 0
+    $('play').hidden = true
+    $('trail').hidden = false
+    const focus =
+        (book.last > 22 ? 1 : 0) === t && count(book.last) < 3
+          ? book.last
+          : range(t ? games.length - 22 : 22)
+              .map((i) => t * 22 + 1 + i)
+              .find((j) => count(j) < 3) || t * 22 + 1,
+      total = Object.keys(book.done).length,
+      ix = resume(focus)
+    $('trail').innerHTML =
+      `<div class="mapTop">${btn('map', ico('ArrowLeft'), 'exitMap', title(host.exitLabel ?? 'Voltar às bibliotecas'))}<div><strong>${nome.label}</strong><h1>${nome.title}</h1></div>
+ ${btn('enter:' + focus, pic('ztalk') + '<span>' + (count(focus) === 3 ? 'Rever' : book.draft[focus + '-' + ix] || count(focus) ? 'Continuar' : 'Começar') + ' · ' + focus + '<br><b>' + DATA[focus - 1][0] + '</b></span>' + ico('ArrowRight'), '', 'id="goMap"')}
+ <div class="score" aria-label="${total} de ${games.length * 3} estrelas"><span>★</span> ${total} / ${games.length * 3}</div>
+ ${btn('listen', ico('Volume2') + '<span>Ouvir</span>', 'mapAudio', title('Ouvir o mapa'))}</div>
+ <div class="tabs">${pages.map((label, i) => btn('page:' + i, ico(i ? 'Search' : 'Home') + label + ' <small>' + (i ? '23 a ' + games.length : '1 a 22') + '</small>', tab === i ? 'primary' : '', `aria-pressed="${i === tab}"`)).join('')}</div>
+ <div class="isles">${groups
+   .slice(tab * 5, tab * 5 + 5)
+   .map(
+     (
+       [a, c, label],
+       k,
+     ) => `<section data-theme="${k}"><h2>${label}${research ? `<span class="groupStars" aria-label="Estrelas do grupo">★ ${range(c).reduce((v, i) => v + count(a + i), 0)} / ${3 * c}</span>` : ''}</h2><div class="route" style="--len:${c}">
+ <svg class="road" preserveAspectRatio="none" viewBox="0 0 ${20 * c} 100" aria-hidden="true"><path d="M10 56 Q20 20 30 40 T50 56 T70 40 T90 56 T110 40" fill="none" stroke="var(--edge)" stroke-width="5" stroke-linecap="round" stroke-dasharray="4 11" vector-effect="non-scaling-stroke"/></svg>
+ ${range(c)
+   .map((i) => {
+     const j = a + i,
+       [label, icon] = DATA[j - 1]
+     return btn(
+       'enter:' + j,
+       `<span class="disc">${pic(icon)}<b>${j}</b><span class="mapStars">${range3.map((l) => '<i class="' + (won(j, l) ? 'earned' : '') + '">★</i>').join('')}</span></span><span>${label}</span>`,
+       'stop',
+       `aria-label="${j}. ${label}. ${count(j)} de 3 estrelas" ${j === focus ? 'aria-current="step"' : ''}`,
+     )
+   })
+   .join('')}</div></section>`,
+   )
+   .join('')}</div>`
+    $('trail').scrollTop = scrolls[t]
+    if (returning) {
+      const cur = $('trail').querySelector('.stop[data-do="enter:' + n + '"]')
+      cur?.focus({ preventScroll: true })
+      cur?.scrollIntoView({ block: 'nearest' })
+    } else if (root.activeElement !== frame)
+      $('trail')
+        .querySelector('[data-do="page:' + t + '"]')
+        ?.focus({ preventScroll: true })
+  }
   function modelOf(scene) {
     return advancedInventor && scene.kind === 'lab'
       ? labModel(scene, n, r)
@@ -515,10 +606,12 @@ export function mountFinance(element, host) {
             : model(n, r, scene)
   }
   function enter(j, i) {
+    if (!$('trail').hidden) scrolls[tab] = $('trail').scrollTop
     silence()
     clearTimeout(timer)
     demo = false
     n = j
+    tab = n > 22 ? 1 : 0
     r = i ?? resume(n)
     m = modelOf(games[n - 1].rounds[r])
     if (advancedInventor && m.kind === 'review')
@@ -527,7 +620,8 @@ export function mountFinance(element, host) {
           state.filter(Boolean).length
         ]
     exploring = false
-    frame.dataset.theme = tema(n)
+    frame.dataset.theme = jump(n)
+    $('trail').hidden = true
     $('play').hidden = false
     reset(false)
     const prev = book.draft[key()]
@@ -1571,7 +1665,7 @@ export function mountFinance(element, host) {
 
   const entries = new Map()
   const num = (x) => x.toLocaleString('pt-BR', { maximumFractionDigits: 2 })
-  const noteKey = () => chaveDoCaderno(host.tier, host.attemptId, key())
+  const noteKey = () => 'zero.inventor.' + host.attemptId + '.' + key()
   function logbook() {
     if (!entries.has(key())) {
       let text = ''
@@ -1887,6 +1981,13 @@ export function mountFinance(element, host) {
 
     silence()
     if (a === 'map') return leave()
+    if (a === 'page') {
+      menu(i)
+      return $('trail')
+        .querySelector('[data-do="page:' + i + '"]')
+        .focus({ preventScroll: true })
+    }
+    if (a === 'enter') return transact(() => host.open(i))
     if (a === 'level') {
       if (demo) endDemo(true)
       if (i === r || field) return
@@ -1917,6 +2018,10 @@ export function mountFinance(element, host) {
       if (a === 'voice' || a === 'listen' || a === 'prompt') return say(demoText())
     }
     if (a === 'listen') {
+      if (!$('trail').hidden)
+        return say(
+          'Escolha uma atividade no mapa. Cada uma tem três estrelas. Você pode começar por qualquer uma.',
+        )
       return say(
         phase === 'why'
           ? [...doBalao().slice(0, 2), ...reasons(), msg]
@@ -2401,7 +2506,11 @@ export function mountFinance(element, host) {
       demo ? endDemo(true) : leave()
   })
 
-  enter(host.game, host.level)
+  if (host.screen === 'map') {
+    menu()
+    if (host.warning)
+      notice('Não foi possível carregar todas as estrelas. Seu progresso continua salvo.')
+  } else enter(host.game, host.level)
   return {
     audio(active, failed) {
       if (active) {

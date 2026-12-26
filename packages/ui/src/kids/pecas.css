@@ -3905,6 +3905,17 @@
     background: #fff;
     color: var(--sz-ink);
   }
+  .kz-placa__numero {
+    display: grid;
+    flex: none;
+    width: calc(var(--fx-toque) * 0.62);
+    height: calc(var(--fx-toque) * 0.62);
+    margin-inline-start: -0.45em;
+    place-items: center;
+    border-radius: calc(var(--fx-raio) * 0.6);
+    background: #fff;
+    color: var(--sz-ink);
+  }
   .kz-placa__texto {
     display: flex;
     flex-direction: column;
@@ -8114,13 +8125,13 @@
     }
   }
 
-  [data-band="faisca"] .kz-jogo__adulto {
+  [data-band="faisca"] .kz-jogo__adulto:not([data-com-palavra]) {
     width: var(--fx-toque);
     height: var(--fx-toque);
     padding: 0;
     border-radius: var(--fx-raio);
   }
-  [data-band="faisca"] .kz-jogo__adulto > span {
+  [data-band="faisca"] .kz-jogo__adulto:not([data-com-palavra]) > span {
     position: absolute;
     width: 1px;
     height: 1px;
@@ -8470,6 +8481,156 @@
     display: block;
     width: auto;
     height: 54%;
+  }
+
+  /* ── A abertura do jogo: o convite e as rodadas de um lado; a telinha e o botão do outro ── */
+  .kz-abertura {
+    display: grid;
+    flex: 1;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.35fr);
+    gap: calc(var(--fx-vao) * 1.1);
+  }
+  .kz-abertura__convite,
+  .kz-abertura__mostra {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+  }
+  .kz-abertura__convite {
+    justify-content: center;
+    gap: calc(var(--fx-vao) * 0.9);
+  }
+  .kz-abertura__mostra {
+    gap: calc(var(--fx-vao) * 0.8);
+  }
+  .kz-abertura[data-sem-telinha] > .kz-abertura__mostra {
+    justify-content: center;
+  }
+  .kz-abertura .kz-balao {
+    gap: 1.25rem;
+  }
+  .kz-abertura .kz-balao__caixa {
+    flex: 1;
+    font-size: calc(var(--fx-texto) * 1.15);
+  }
+  .kz-abertura__acao {
+    position: relative;
+  }
+  .kz-abertura__mao {
+    position: absolute;
+    top: 50%;
+    left: calc(50% + 5.5rem);
+    width: var(--fx-ladrilho);
+    pointer-events: none;
+  }
+  .kz-telinha {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    gap: 0.75rem;
+    min-width: 0;
+    margin: 0;
+    padding: 0.875rem;
+    border-radius: var(--fx-raio-carta);
+    background: var(--sz-ink);
+    color: #fff;
+  }
+  .kz-telinha__alto {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    padding-inline-start: 0.375rem;
+  }
+  /* Quem hospeda desenha o jogo no tamanho deste lugar; ele nunca aumenta por causa do desenho. */
+  .kz-telinha__palco {
+    position: relative;
+    display: flex;
+    flex: 1;
+    min-height: min(24rem, 40dvh);
+    overflow: hidden;
+    border-radius: calc(var(--fx-raio-carta) - 0.5rem);
+    background: var(--sz-card);
+    color: var(--sz-ink);
+  }
+  .kz-telinha__legenda {
+    margin: 0;
+    font-weight: 900;
+    font-size: var(--fx-texto);
+    line-height: 1.25;
+    text-align: center;
+  }
+  .kz-nomes-das-rodadas {
+    display: flex;
+    flex-direction: column;
+    gap: calc(var(--fx-vao) * 0.35);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .kz-nomes-das-rodadas > li {
+    --fx-ladrilho: 2.125rem;
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    min-height: calc(var(--fx-toque) * 1.15);
+    padding: 0.45em 0.7em;
+    border-radius: var(--fx-raio);
+    background: var(--sz-ground);
+  }
+  .kz-nomes-das-rodadas b {
+    flex: 1;
+    min-width: 0;
+  }
+  .kz-nomes-das-rodadas > [data-feita] > .kz-passos__bola {
+    background: var(--kz-verde);
+    box-shadow: none;
+    color: #fff;
+  }
+  @media (width >= 40rem) {
+    .kz-abertura .kz-balao > .kz-figura {
+      width: calc(var(--fx-zappy) * 1.5);
+      height: calc(var(--fx-zappy) * 1.5);
+    }
+    [data-band="faisca"] .kz-abertura .kz-balao > .kz-figura {
+      width: calc(var(--fx-zappy) * 2);
+      height: calc(var(--fx-zappy) * 2);
+    }
+  }
+  /* Na Faísca não há lista: o Zappy fica grande, com a fala embaixo, e a telinha pega o resto. */
+  [data-band="faisca"] .kz-abertura {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 2.5fr);
+  }
+  [data-band="faisca"] .kz-abertura .kz-balao--cima {
+    align-items: center;
+  }
+  [data-band="faisca"] .kz-abertura .kz-balao--cima .kz-balao__caixa {
+    flex: none;
+  }
+  [data-band="faisca"] .kz-abertura .kz-balao--cima .kz-balao__caixa::before {
+    left: calc(50% - 11px);
+  }
+  @container kz-jogo (width < 56.25rem) {
+    .kz-abertura,
+    [data-band="faisca"] .kz-abertura {
+      grid-template-columns: minmax(0, 1fr);
+      align-content: start;
+    }
+    /* A telinha e o botão vêm logo depois do convite: a lista não os empurra para fora da tela. */
+    .kz-abertura > .kz-abertura__convite {
+      display: contents;
+    }
+    .kz-abertura .kz-folha {
+      order: 1;
+    }
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .kz-abertura__acao[data-chamando] > .kz-botao {
+      animation: kz-chama 1.3s ease-in-out infinite;
+    }
+    .kz-abertura__mao {
+      animation: kz-aponta 1.3s ease-in-out infinite;
+    }
   }
 
   /* ── O fim do jogo: a festa dentro do palco, com ou sem a carta ao lado ── */
@@ -9304,6 +9465,26 @@ html[data-sz-ouvir="false"] .kz-ouvir:not(.kz-ouvir--apoios) {
   display: none;
 }
 
+@keyframes kz-chama {
+  0%,
+  100% {
+    scale: 1;
+    outline: 0 solid rgb(255 192 46 / 0.55);
+  }
+  50% {
+    scale: 1.025;
+    outline: 12px solid rgb(255 192 46 / 0);
+  }
+}
+@keyframes kz-aponta {
+  0%,
+  100% {
+    transform: translate(10px, 10px);
+  }
+  50% {
+    transform: none;
+  }
+}
 @keyframes kz-aparece {
   from {
     opacity: 0;
