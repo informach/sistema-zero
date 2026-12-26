@@ -104,7 +104,7 @@ export async function runKidsComponentBrowser(options, verify) {
           'cache-control': 'private, no-store',
           ...headers,
         })
-        response.end(JSON.stringify(body))
+        response.end(Buffer.isBuffer(body) ? body : JSON.stringify(body))
       }
       try {
         if (url.pathname.startsWith('/api/')) return await options.api(request, url, send)
