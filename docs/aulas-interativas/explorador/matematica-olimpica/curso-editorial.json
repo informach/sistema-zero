@@ -741,10 +741,10 @@
     {
       "id": "problemas-com-desenho",
       "numero": 4,
-      "titulo": "Desenhar a relação que importa",
+      "titulo": "O pedaço que falta",
       "assunto": "problemas-com-desenho",
-      "teoria": "A pergunta trouxe várias informações. Vamos desenhar só o que ajuda a entender. Uma marca pode valer uma peça; uma barra pode mostrar uma quantidade. Eu digo o que cada marca representa antes de usar o desenho. Se uma pessoa tem três peças a mais, deixo as barras alinhadas para ver a parte que sobra. Depois da conta, volto à história: essa resposta respeita tudo que foi contado?",
-      "erro": "Fazer um desenho decorativo que não representa a relação ou desfazer as operações na mesma ordem em que aconteceram.",
+      "teoria": "Comece as duas barras no mesmo lugar. O espaço que sobra mostra quanto falta para completar a menor. Se há dois potes com a mesma quantidade e algumas bolinhas soltas, separe as soltas e divida o resto igualmente entre os potes.",
+      "erro": "Desenhar barras iguais para quantidades diferentes ou dividir as bolinhas soltas junto com as dos potes.",
       "partes": [
         {
           "key": "ideia",
@@ -778,21 +778,21 @@
             ],
             [
               "Passe o dedo no ar pelo pedaço que faltava.",
-              "pausa de 3 s: volta às barras; o pedaço completado pulsa"
+              "pausa de 3 s: volta às barras. Debinha acompanha com o dedo as três casas finais"
             ]
           ]
         },
         {
           "key": "ideia-1",
           "titulo": "Partes iguais e as soltas",
-          "fala": "[thoughtful] Duas barras alinhadas no começo mostram o pedaço que falta. [upbeat, welcoming voice] O Dedé tem dois potes iguais de bolinhas de gude e mais três bolinhas soltas. Ao todo, são treze bolinhas. [curious] Quantas bolinhas tem em cada pote? [short pause] [engaging, energetic, conversational voice] No desenho, uma barra grande mostra as treze. Embaixo, um pedaço para cada pote, iguaizinhos, e um pedaço pequeno para as três soltas. Primeiro eu tiro as três soltas. Sobram dez para os dois potes. [confident, clear, unhurried voice] Dez repartido igual em dois: cinco e cinco. [pleased, lively voice] Cada pote tem cinco bolinhas. E, para conferir, cinco, mais cinco, mais três dá treze. [upbeat, encouraging voice] Agora é a sua vez. A barra de cima tem oito, e a barra de baixo começa com cinco. [curious] Qual peça completa a barra de baixo, sem passar e sem sobrar espaço? [short pause] [upbeat, encouraging voice] Teste uma peça e veja se as duas barras terminam no mesmo lugar.",
+          "fala": "[thoughtful] Duas barras alinhadas no começo mostram o pedaço que falta. [upbeat, welcoming voice] O Dedé tem dois potes com a mesma quantidade de bolinhas de gude. E tem mais três bolinhas soltas. Ao todo, são treze bolinhas. [curious] Quantas bolinhas tem em cada pote? [short pause] [engaging, energetic, conversational voice] No desenho, uma barra grande mostra as treze. Embaixo, um pedaço para cada pote, iguaizinhos, e um pedaço pequeno para as três soltas. Primeiro eu tiro as três soltas. Sobram dez para os dois potes. [confident, clear, unhurried voice] Dez repartido igual em dois: cinco e cinco. [pleased, lively voice] Cada pote tem cinco bolinhas. E, para conferir, cinco, mais cinco, mais três dá treze. [upbeat, encouraging voice] Agora é a sua vez. A barra de cima tem oito, e a barra de baixo começa com cinco. [curious] Qual peça completa a barra de baixo, sem passar e sem sobrar espaço? [short pause] [upbeat, encouraging voice] Toque na barra azul de cinco. Depois, toque na peça verde que completa a barra. No outro desafio, toque na peça azul de quatro para tirar as quatro unidades soltas. Quanto vale cada peça roxa?",
           "naTela": [
             [
               "Duas barras alinhadas no começo mostram o pedaço que falta.",
               "o desenho da ideia da parte 1, pequeno, ao lado da Helena"
             ],
             [
-              "O Dedé tem dois potes iguais de bolinhas de gude e mais três bolinhas soltas.",
+              "O Dedé tem dois potes com a mesma quantidade de bolinhas de gude.",
               "Dedé à mesa com dois potes fechados iguais e três bolinhas soltas. Helena à esquerda"
             ],
             ["Quantas bolinhas tem em cada pote?", "pausa de 3 s: nada se mexe"],
@@ -822,7 +822,7 @@
         {
           "key": "conferir",
           "titulo": "Olho no engano: o desenho que não mostra",
-          "fala": "[upbeat, welcoming voice] A Debinha tem três figurinhas a mais que o Dedé, e o Dedé quis desenhar isso. [thoughtful] Ele fez duas barras do mesmo tamanho, bem bonitas, com estrelinhas. [curious] Esse desenho ajuda a resolver? [short pause] [reassuring, encouraging voice] Ainda não, porque as barras iguais dizem que os dois têm o mesmo tanto. O desenho precisa mostrar a relação. [engaging, energetic, conversational voice] Então a barra da Debinha fica mais comprida, alinhada no começo, com um pedaço de três a mais no fim. Um bom desenho de matemática não precisa ser bonito. Ele precisa mostrar o que importa. [upbeat, encouraging voice] Mostre com as mãos, uma em cima da outra, qual barra é mais comprida. [short pause] [pleased, lively voice] A da Debinha!",
+          "fala": "[upbeat, welcoming voice] A Debinha tem três figurinhas a mais que o Dedé, e o Dedé quis desenhar isso. [thoughtful] Ele fez duas barras do mesmo tamanho, bem bonitas, com estrelinhas. [curious] Esse desenho ajuda a resolver? [short pause] [reassuring, encouraging voice] Ainda não, porque as barras iguais dizem que os dois têm o mesmo tanto. Mas a Debinha tem três a mais! [engaging, energetic, conversational voice] Então a barra da Debinha fica mais comprida, alinhada no começo, com um pedaço de três a mais no fim. Viu como dá para enxergar as três figurinhas a mais? [upbeat, encouraging voice] De quem é a barra mais comprida? Diga o nome em voz alta. [short pause] [pleased, lively voice] A da Debinha!",
           "naTela": [
             [
               "A Debinha tem três figurinhas a mais que o Dedé, e o Dedé quis desenhar isso.",
@@ -842,11 +842,11 @@
               "a barra de cima cresce e o pedaço de 3 a mais ganha contorno"
             ],
             [
-              "Um bom desenho de matemática não precisa ser bonito.",
+              "Viu como dá para enxergar as três figurinhas a mais?",
               "as duas barras paradas; o Dedé faz cara de descoberta"
             ],
             [
-              "Mostre com as mãos, uma em cima da outra, qual barra é mais comprida.",
+              "De quem é a barra mais comprida? Diga o nome em voz alta.",
               "pausa de 3 s: a cena parada nas barras"
             ]
           ]

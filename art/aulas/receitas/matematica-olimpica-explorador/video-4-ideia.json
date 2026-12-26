@@ -1,0 +1,720 @@
+{
+  "versao": 1,
+  "cenario": "clube-sala",
+  "esperaViva": true,
+  "atores": [
+    {
+      "id": "helena",
+      "x": 205,
+      "y": 145,
+      "escala": 1.13
+    },
+    {
+      "id": "debinha-crianca",
+      "x": 1627,
+      "y": 193,
+      "escala": 1.12
+    }
+  ],
+  "pecas": [
+    {
+      "arte": "clube-detetive-album",
+      "id": "album",
+      "x": 468,
+      "y": 262,
+      "escala": 1,
+      "ate": {
+        "fala": "Vamos desenhar",
+        "offset": 0.22,
+        "vez": 1,
+        "fim": false
+      }
+    },
+    {
+      "arte": "clube-detetive-figura-0",
+      "id": "folha-0",
+      "x": 531,
+      "y": 322,
+      "escala": 1,
+      "de": "ganhou nove",
+      "ate": {
+        "fala": "Vamos desenhar",
+        "offset": 0.22,
+        "vez": 1,
+        "fim": false
+      },
+      "pulsar": [
+        {
+          "fala": "já colou",
+          "offset": 0.12,
+          "vez": 1,
+          "fim": false
+        }
+      ]
+    },
+    {
+      "arte": "clube-detetive-figura-1",
+      "id": "folha-1",
+      "x": 662,
+      "y": 322,
+      "escala": 1,
+      "de": "ganhou nove",
+      "ate": {
+        "fala": "Vamos desenhar",
+        "offset": 0.22,
+        "vez": 1,
+        "fim": false
+      },
+      "pulsar": [
+        {
+          "fala": "já colou",
+          "offset": 0.12,
+          "vez": 1,
+          "fim": false
+        }
+      ]
+    },
+    {
+      "arte": "clube-detetive-figura-2",
+      "id": "folha-2",
+      "x": 793,
+      "y": 322,
+      "escala": 1,
+      "de": "ganhou nove",
+      "ate": {
+        "fala": "Vamos desenhar",
+        "offset": 0.22,
+        "vez": 1,
+        "fim": false
+      },
+      "pulsar": [
+        {
+          "fala": "já colou",
+          "offset": 0.12,
+          "vez": 1,
+          "fim": false
+        }
+      ]
+    },
+    {
+      "arte": "clube-detetive-figura-3",
+      "id": "folha-3",
+      "x": 531,
+      "y": 502,
+      "escala": 1,
+      "de": "ganhou nove",
+      "ate": {
+        "fala": "Vamos desenhar",
+        "offset": 0.22,
+        "vez": 1,
+        "fim": false
+      },
+      "pulsar": [
+        {
+          "fala": "já colou",
+          "offset": 0.12,
+          "vez": 1,
+          "fim": false
+        }
+      ]
+    },
+    {
+      "arte": "clube-detetive-figura-4",
+      "id": "folha-4",
+      "x": 662,
+      "y": 502,
+      "escala": 1,
+      "de": "ganhou nove",
+      "ate": {
+        "fala": "Vamos desenhar",
+        "offset": 0.22,
+        "vez": 1,
+        "fim": false
+      },
+      "pulsar": [
+        {
+          "fala": "já colou",
+          "offset": 0.12,
+          "vez": 1,
+          "fim": false
+        }
+      ]
+    },
+    {
+      "arte": "clube-detetive-figura-0",
+      "id": "folha-5",
+      "x": 793,
+      "y": 502,
+      "escala": 1,
+      "de": "ganhou nove",
+      "ate": {
+        "fala": "Vamos desenhar",
+        "offset": 0.22,
+        "vez": 1,
+        "fim": false
+      },
+      "pulsar": [
+        {
+          "fala": "já colou",
+          "offset": 0.12,
+          "vez": 1,
+          "fim": false
+        }
+      ]
+    },
+    {
+      "arte": "clube-detetive-figura-1",
+      "id": "folha-6",
+      "x": 994,
+      "y": 420,
+      "escala": 1,
+      "de": "ganhou nove",
+      "ate": {
+        "fala": "Vamos desenhar",
+        "offset": 0.22,
+        "vez": 1,
+        "fim": false
+      }
+    },
+    {
+      "arte": "clube-detetive-figura-2",
+      "id": "folha-7",
+      "x": 1125,
+      "y": 420,
+      "escala": 1,
+      "de": "ganhou nove",
+      "ate": {
+        "fala": "Vamos desenhar",
+        "offset": 0.22,
+        "vez": 1,
+        "fim": false
+      }
+    },
+    {
+      "arte": "clube-detetive-figura-3",
+      "id": "folha-8",
+      "x": 1256,
+      "y": 420,
+      "escala": 1,
+      "de": "ganhou nove",
+      "ate": {
+        "fala": "Vamos desenhar",
+        "offset": 0.22,
+        "vez": 1,
+        "fim": false
+      }
+    },
+    {
+      "arte": "clube-detetive-adesivos-9",
+      "id": "todas",
+      "x": 510,
+      "y": 272,
+      "escala": 1,
+      "de": {
+        "fala": "Vamos desenhar",
+        "offset": 0.22,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": "É como a barrinha"
+    },
+    {
+      "arte": "clube-detetive-figura-0",
+      "id": "cima-0",
+      "x": 534,
+      "y": 296,
+      "escala": 0.52,
+      "de": "em cima uma barra",
+      "ate": "É como a barrinha"
+    },
+    {
+      "arte": "clube-detetive-figura-1",
+      "id": "cima-1",
+      "x": 634,
+      "y": 296,
+      "escala": 0.52,
+      "de": "em cima uma barra",
+      "ate": "É como a barrinha"
+    },
+    {
+      "arte": "clube-detetive-figura-2",
+      "id": "cima-2",
+      "x": 734,
+      "y": 296,
+      "escala": 0.52,
+      "de": "em cima uma barra",
+      "ate": "É como a barrinha"
+    },
+    {
+      "arte": "clube-detetive-figura-3",
+      "id": "cima-3",
+      "x": 834,
+      "y": 296,
+      "escala": 0.52,
+      "de": "em cima uma barra",
+      "ate": "É como a barrinha"
+    },
+    {
+      "arte": "clube-detetive-figura-4",
+      "id": "cima-4",
+      "x": 934,
+      "y": 296,
+      "escala": 0.52,
+      "de": "em cima uma barra",
+      "ate": "É como a barrinha"
+    },
+    {
+      "arte": "clube-detetive-figura-0",
+      "id": "cima-5",
+      "x": 1034,
+      "y": 296,
+      "escala": 0.52,
+      "de": "em cima uma barra",
+      "ate": "É como a barrinha"
+    },
+    {
+      "arte": "clube-detetive-figura-1",
+      "id": "cima-6",
+      "x": 1134,
+      "y": 296,
+      "escala": 0.52,
+      "de": "em cima uma barra",
+      "ate": "É como a barrinha"
+    },
+    {
+      "arte": "clube-detetive-figura-2",
+      "id": "cima-7",
+      "x": 1234,
+      "y": 296,
+      "escala": 0.52,
+      "de": "em cima uma barra",
+      "ate": "É como a barrinha"
+    },
+    {
+      "arte": "clube-detetive-figura-3",
+      "id": "cima-8",
+      "x": 1334,
+      "y": 296,
+      "escala": 0.52,
+      "de": "em cima uma barra",
+      "ate": "É como a barrinha"
+    },
+    {
+      "arte": "clube-detetive-adesivos-6",
+      "id": "coladas",
+      "x": 510,
+      "y": 524,
+      "escala": 1,
+      "de": "Embaixo uma barra",
+      "ate": "É como a barrinha"
+    },
+    {
+      "arte": "clube-detetive-figura-0",
+      "id": "baixo-0",
+      "x": 534,
+      "y": 548,
+      "escala": 0.52,
+      "de": "Embaixo uma barra",
+      "ate": "É como a barrinha"
+    },
+    {
+      "arte": "clube-detetive-figura-1",
+      "id": "baixo-1",
+      "x": 634,
+      "y": 548,
+      "escala": 0.52,
+      "de": "Embaixo uma barra",
+      "ate": "É como a barrinha"
+    },
+    {
+      "arte": "clube-detetive-figura-2",
+      "id": "baixo-2",
+      "x": 734,
+      "y": 548,
+      "escala": 0.52,
+      "de": "Embaixo uma barra",
+      "ate": "É como a barrinha"
+    },
+    {
+      "arte": "clube-detetive-figura-3",
+      "id": "baixo-3",
+      "x": 834,
+      "y": 548,
+      "escala": 0.52,
+      "de": "Embaixo uma barra",
+      "ate": "É como a barrinha"
+    },
+    {
+      "arte": "clube-detetive-figura-4",
+      "id": "baixo-4",
+      "x": 934,
+      "y": 548,
+      "escala": 0.52,
+      "de": "Embaixo uma barra",
+      "ate": "É como a barrinha"
+    },
+    {
+      "arte": "clube-detetive-figura-0",
+      "id": "baixo-5",
+      "x": 1034,
+      "y": 548,
+      "escala": 0.52,
+      "de": "Embaixo uma barra",
+      "ate": "É como a barrinha"
+    },
+    {
+      "arte": "clube-detetive-vazio",
+      "id": "faltam",
+      "x": 1110,
+      "y": 524,
+      "escala": 1,
+      "de": "começando",
+      "ate": {
+        "fala": "sete",
+        "offset": -0.08,
+        "vez": 1,
+        "fim": false
+      },
+      "pulsar": ["Repare no pedaço"]
+    },
+    {
+      "arte": "clube-detetive-adesivos-1",
+      "id": "nova-0",
+      "x": 1110,
+      "y": 524,
+      "escala": 1,
+      "de": "sete",
+      "ate": "É como a barrinha",
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-figura-1",
+      "id": "sorriso-0",
+      "x": 1134,
+      "y": 548,
+      "escala": 0.52,
+      "de": "sete",
+      "ate": "É como a barrinha"
+    },
+    {
+      "arte": "clube-detetive-adesivos-1",
+      "id": "nova-1",
+      "x": 1210,
+      "y": 524,
+      "escala": 1,
+      "de": "oito",
+      "ate": "É como a barrinha",
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-figura-2",
+      "id": "sorriso-1",
+      "x": 1234,
+      "y": 548,
+      "escala": 0.52,
+      "de": "oito",
+      "ate": "É como a barrinha"
+    },
+    {
+      "arte": "clube-detetive-adesivos-1",
+      "id": "nova-2",
+      "x": 1310,
+      "y": 524,
+      "escala": 1,
+      "de": "nove faltam",
+      "ate": "É como a barrinha",
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-figura-3",
+      "id": "sorriso-2",
+      "x": 1334,
+      "y": 548,
+      "escala": 0.52,
+      "de": "nove faltam",
+      "ate": "É como a barrinha"
+    },
+    {
+      "arte": "clube-detetive-cubos-3",
+      "id": "tres",
+      "x": 1190,
+      "y": 667,
+      "escala": 1,
+      "de": "faltam três",
+      "ate": "É como a barrinha"
+    },
+    {
+      "arte": "clube-detetive-nivel-jogo",
+      "id": "nivel-jogo",
+      "x": 608,
+      "y": 237,
+      "escala": 1.1,
+      "de": "É como a barrinha",
+      "ate": "Passe o dedo"
+    },
+    {
+      "arte": "clube-detetive-progresso",
+      "id": "progresso",
+      "x": 710,
+      "y": 533,
+      "escala": 1.1,
+      "de": "carregar",
+      "ate": "Passe o dedo"
+    },
+    {
+      "arte": "clube-detetive-adesivos-9",
+      "id": "volta-9",
+      "x": 510,
+      "y": 292,
+      "escala": 1,
+      "de": "Passe o dedo",
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-adesivos-6",
+      "id": "volta-6",
+      "x": 510,
+      "y": 509,
+      "escala": 1,
+      "de": "Passe o dedo",
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-adesivos-3",
+      "id": "volta-3",
+      "x": 1110,
+      "y": 509,
+      "escala": 1,
+      "de": "Passe o dedo",
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-tracado",
+      "id": "seguir-0",
+      "x": 1112,
+      "y": 647,
+      "escala": 1,
+      "de": {
+        "fala": "que faltava",
+        "offset": 0.18,
+        "vez": 1,
+        "fim": true
+      },
+      "junto": true
+    },
+    {
+      "arte": "clube-detetive-tracado",
+      "id": "seguir-1",
+      "x": 1212,
+      "y": 647,
+      "escala": 1,
+      "de": {
+        "fala": "que faltava",
+        "offset": 0.9199999999999999,
+        "vez": 1,
+        "fim": true
+      },
+      "junto": true
+    },
+    {
+      "arte": "clube-detetive-tracado",
+      "id": "seguir-2",
+      "x": 1312,
+      "y": 647,
+      "escala": 1,
+      "de": {
+        "fala": "que faltava",
+        "offset": 1.66,
+        "vez": 1,
+        "fim": true
+      },
+      "junto": true
+    },
+    {
+      "arte": "clube-detetive-dedo",
+      "id": "guia",
+      "x": 1061,
+      "y": 672,
+      "escala": 0.9,
+      "de": "Passe o dedo",
+      "ate": "É o pedacinho",
+      "junto": true,
+      "mover": [
+        {
+          "em": {
+            "fala": "que faltava",
+            "offset": 0.13,
+            "vez": 1,
+            "fim": true
+          },
+          "x": 1358,
+          "y": 672,
+          "duracao": 2.24,
+          "arco": 0
+        }
+      ]
+    },
+    {
+      "arte": "clube-detetive-cubos-3",
+      "id": "diferenca",
+      "x": 1184,
+      "y": 708,
+      "escala": 1,
+      "de": "É o pedacinho"
+    }
+  ],
+  "camera": [
+    {
+      "alvo": "todas",
+      "plano": "detalhe",
+      "zoom": 1.52,
+      "centroX": 961,
+      "centroY": 491,
+      "entradaS": 0,
+      "saidaS": 0,
+      "de": {
+        "fala": "Vamos desenhar",
+        "offset": 0.22,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": "É como a barrinha",
+      "compor": [
+        {
+          "ids": ["helena", "debinha-crianca"],
+          "ocultar": true,
+          "firme": true
+        }
+      ]
+    },
+    {
+      "alvo": "nivel-jogo",
+      "plano": "detalhe",
+      "zoom": 1.67,
+      "centroX": 976,
+      "centroY": 478,
+      "entradaS": 0,
+      "saidaS": 0,
+      "de": "É como a barrinha",
+      "ate": "Passe o dedo",
+      "compor": [
+        {
+          "ids": ["helena", "debinha-crianca"],
+          "ocultar": true,
+          "firme": true
+        }
+      ]
+    }
+  ],
+  "gestos": [
+    {
+      "ator": "helena",
+      "em": 0.36,
+      "pose": "apresentar",
+      "segundos": 2.7,
+      "alvo": "album"
+    },
+    {
+      "ator": "helena",
+      "em": "quantos adesivos",
+      "pose": "escuta",
+      "segundos": 4.1,
+      "junto": true
+    },
+    {
+      "ator": "debinha-crianca",
+      "em": "quantos adesivos",
+      "pose": "pensar",
+      "segundos": 3.84,
+      "junto": true
+    },
+    {
+      "ator": "debinha-crianca",
+      "em": {
+        "fala": "que faltava",
+        "offset": 0.18,
+        "vez": 1,
+        "fim": true
+      },
+      "pose": "apresentar",
+      "alvo": "seguir-0",
+      "junto": true
+    },
+    {
+      "ator": "debinha-crianca",
+      "em": {
+        "fala": "que faltava",
+        "offset": 0.9199999999999999,
+        "vez": 1,
+        "fim": true
+      },
+      "pose": "apresentar",
+      "alvo": "seguir-1",
+      "junto": true
+    },
+    {
+      "ator": "debinha-crianca",
+      "em": {
+        "fala": "que faltava",
+        "offset": 1.66,
+        "vez": 1,
+        "fim": true
+      },
+      "pose": "apresentar",
+      "segundos": 0.82,
+      "alvo": "seguir-2",
+      "junto": true
+    },
+    {
+      "ator": "helena",
+      "em": "Passe o dedo",
+      "pose": "escuta",
+      "segundos": 4.9,
+      "junto": true
+    }
+  ],
+  "situacoes": [
+    {
+      "acao": "A Debinha tem seis adesivos colados e três avulsos.",
+      "ilustracao": "album"
+    },
+    {
+      "acao": "Nove adesivos alinhados com os seis que já foram colados.",
+      "ilustracao": "todas"
+    },
+    {
+      "acao": "Três adesivos preenchem as casas durante a contagem.",
+      "ilustracao": "faltam"
+    },
+    {
+      "acao": "A barrinha de progresso também mostra quanto falta.",
+      "ilustracao": "nivel-jogo"
+    },
+    {
+      "acao": "Acompanhar com a Debinha o pedaço de três.",
+      "ilustracao": "guia"
+    }
+  ],
+  "dialogos": [],
+  "som": {
+    "ambiente": "jardim",
+    "volume": 0.38,
+    "efeitos": [
+      {
+        "em": "sete",
+        "efeito": "madeira",
+        "volume": 0.09
+      },
+      {
+        "em": "oito",
+        "efeito": "madeira",
+        "volume": 0.09
+      },
+      {
+        "em": "nove faltam",
+        "efeito": "madeira",
+        "volume": 0.09
+      }
+    ]
+  }
+}

@@ -1506,7 +1506,7 @@
           "ancora": "Passe o dedo no ar pelo pedaço que faltava.",
           "alvo": "pedaco-vazio",
           "mecanismo": "contorno",
-          "detalhe": "Volta às barras; o pedaço completado pulsa."
+          "detalhe": "Volta às barras. Debinha acompanha com o dedo as três casas finais."
         },
         {
           "ancora": "Passe o dedo no ar pelo pedaço que faltava.",
@@ -1530,7 +1530,7 @@
       "clipe": "video-4-ideia-1",
       "aula": 4,
       "titulo": "Partes iguais e as soltas",
-      "duracaoEstimadaS": 64,
+      "duracaoEstimadaS": 75,
       "elenco": ["helena", "dede-crianca"],
       "figurino": {
         "helena": "helena-aula",
@@ -1545,7 +1545,7 @@
           "alvo": "ideia-da-parte-1"
         },
         {
-          "ancora": "O Dedé tem dois potes iguais de bolinhas de gude e mais três bolinhas soltas.",
+          "ancora": "O Dedé tem dois potes com a mesma quantidade de bolinhas de gude.",
           "plano": "conjunto",
           "alvo": "cena"
         },
@@ -1580,19 +1580,19 @@
           "expressao": "satisfeita"
         },
         {
-          "ancora": "O Dedé tem dois potes iguais de bolinhas de gude e mais três bolinhas soltas.",
+          "ancora": "O Dedé tem dois potes com a mesma quantidade de bolinhas de gude.",
           "alvo": "cena",
           "mecanismo": "aparecer",
           "detalhe": "Dedé à mesa com dois potes fechados iguais e três bolinhas soltas. Helena à esquerda."
         },
         {
-          "ancora": "O Dedé tem dois potes iguais de bolinhas de gude e mais três bolinhas soltas.",
+          "ancora": "O Dedé tem dois potes com a mesma quantidade de bolinhas de gude.",
           "alvo": "helena",
           "pose": "apresentar",
           "expressao": "curiosa"
         },
         {
-          "ancora": "O Dedé tem dois potes iguais de bolinhas de gude e mais três bolinhas soltas.",
+          "ancora": "O Dedé tem dois potes com a mesma quantidade de bolinhas de gude.",
           "alvo": "dede-crianca",
           "pose": "sentado"
         },
@@ -1663,7 +1663,7 @@
       "clipe": "video-4-conferir",
       "aula": 4,
       "titulo": "Olho no engano: o desenho que não mostra",
-      "duracaoEstimadaS": 49,
+      "duracaoEstimadaS": 47,
       "elenco": ["helena", "dede-crianca", "debinha-crianca"],
       "figurino": {
         "helena": "helena-aula",
@@ -1694,7 +1694,7 @@
           "alvo": "barras-iguais"
         },
         {
-          "ancora": "Um bom desenho de matemática não precisa ser bonito.",
+          "ancora": "Viu como dá para enxergar as três figurinhas a mais?",
           "plano": "medio",
           "alvo": "cena"
         }
@@ -1758,40 +1758,30 @@
           "detalhe": "A barra de cima cresce e o pedaço de 3 a mais ganha contorno."
         },
         {
-          "ancora": "Um bom desenho de matemática não precisa ser bonito.",
+          "ancora": "Viu como dá para enxergar as três figurinhas a mais?",
           "alvo": "helena",
           "pose": "apresentar",
           "expressao": "satisfeita"
         },
         {
-          "ancora": "Um bom desenho de matemática não precisa ser bonito.",
+          "ancora": "Viu como dá para enxergar as três figurinhas a mais?",
           "alvo": "dede-crianca",
           "pose": "surpresa"
         },
         {
-          "ancora": "Mostre com as mãos, uma em cima da outra, qual barra é mais comprida.",
+          "ancora": "De quem é a barra mais comprida? Diga o nome em voz alta.",
           "alvo": "helena",
           "pose": "escuta",
           "expressao": "atencao",
-          "pausaS": 3,
-          "junto": true
+          "pausaS": 3
         },
         {
-          "ancora": "Mostre com as mãos, uma em cima da outra, qual barra é mais comprida.",
-          "alvo": "dede-crianca",
-          "pose": "maos-paralelas",
-          "expressao": "satisfeita",
-          "junto": true
-        },
-        {
-          "ancora": "Mostre com as mãos, uma em cima da outra, qual barra é mais comprida.",
+          "ancora": "De quem é a barra mais comprida? Diga o nome em voz alta.",
           "alvo": "debinha-crianca",
-          "pose": "maos-paralelas",
-          "expressao": "satisfeita",
-          "junto": true
+          "pose": "pensar"
         }
       ],
-      "terminaEm": "a barra da Debinha com o pedaço de três a mais em destaque, enquanto quem assiste mostra com as mãos"
+      "terminaEm": "a barra da Debinha com o pedaço de três a mais em destaque, enquanto quem assiste responde em voz alta"
     },
     {
       "clipe": "video-5-ideia",
