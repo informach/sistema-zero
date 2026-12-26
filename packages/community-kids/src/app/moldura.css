@@ -896,11 +896,13 @@
 
 @layer components {
   :has(> .kz-abrindo-recado),
+  .kz-jogo:has(> .kz-jogo__corpo > :is(.kz-abrindo-prova, .kz-abrindo-desafio)),
   .kz-jogo.kz-mapa-pendente {
     min-height: 100dvh;
   }
   @media (width < 64rem) {
     :has(> .kz-abrindo-recado),
+    .kz-jogo:has(> .kz-jogo__corpo > :is(.kz-abrindo-prova, .kz-abrindo-desafio)),
     .kz-jogo.kz-mapa-pendente {
       min-height: calc(100dvh - var(--kids-topo) - var(--kids-barra));
     }
@@ -918,6 +920,19 @@
     width: fit-content;
     max-width: 100%;
     flex: none;
+  }
+  .kz-abrindo-desafio .kz-espera__cena {
+    background: transparent;
+    height: auto;
+  }
+  .kz-abrindo-desafio .kz-espera__cena .kz-figura {
+    --fx-zappy: min(12rem, 26dvh);
+  }
+  .kz-abrindo-prova .kz-espera__titulo {
+    display: contents;
+  }
+  .kz-abrindo-prova .kz-pontos {
+    order: 1;
   }
   .kz-abrindo-recado .kz-espera__titulo,
   .kz-mapa-pendente .kz-espera__titulo {

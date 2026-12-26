@@ -1,11 +1,14 @@
 'use client'
 
 import type { ActivityPlayerView } from '@sistemazero/core/activity-attempts'
+import { Flag } from 'lucide-react'
 import { type ReactNode, useMemo } from 'react'
+import { Espera } from '../../kids'
 import type { FaixaDoSimulado } from './estado'
 import { lerSimulado } from './modelo'
 import type { AcaoDaProva } from './outra-prova'
 import { ProvaNaoAbriu } from './prova/erros'
+import { TelaDaProva, useTamanhoDaTela } from './prova/tela'
 import { AberturaDaCrianca, PlayerDaCrianca } from './simulado-das-criancas'
 import {
   AberturaDoArquiteto,
@@ -118,4 +121,36 @@ export function AberturaDoSimulado({
   if (faixa === 'arquiteto') return <AberturaDoArquiteto {...resto} />
   if (faixa === 'visionario') return <AberturaDoArquiteto {...resto} faixa="visionario" />
   return <AberturaDaCrianca {...resto} faixa={faixa} />
+}
+
+/** Enquanto se cria a tentativa, a prova ainda não começou. Voltar cancela a abertura. */
+export function EsperaDoSimulado({
+  faixa,
+  content,
+  onSair,
+}: {
+  faixa: FaixaDoSimulado
+  content: ActivityPlayerView['content']
+  onSair: () => void
+}) {
+  const [refDaTela, tamanho] = useTamanhoDaTela()
+  const simulado = useMemo(() => lerSimulado(content), [content])
+  if (!simulado) return <ProvaNaoAbriu onSair={onSair} />
+  const titulo = 'Abrindo o simulado'
+  const aviso = 'O Voltar já funciona.'
+  return (
+    <TelaDaProva
+      faixa={faixa}
+      simulado={simulado}
+      tela="ficha"
+      tamanho={tamanho}
+      refDaTela={refDaTela}
+      onSair={onSair}
+      leitura={{ textos: [`${titulo}.`, aviso], chave: 'abrindo' }}
+    >
+      <Espera className="kz-abrindo-prova" titulo={titulo} icone={Flag} ouvir={null}>
+        {aviso}
+      </Espera>
+    </TelaDaProva>
+  )
 }

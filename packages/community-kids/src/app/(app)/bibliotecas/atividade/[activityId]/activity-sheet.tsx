@@ -6,6 +6,7 @@ import {
   type LearnerLibraryAccessSchema,
 } from '@sistemazero/core/activity-attempts'
 import type { LearnerActivityContent } from '@sistemazero/core/activity-library'
+import { EsperaDoSimulado } from '@sistemazero/member-shell/components/activity-library/explorador-simulado/simulado-do-explorador'
 import {
   proximaProva,
   rotuloDaProxima,
@@ -222,6 +223,12 @@ export function ActivitySheet(props: {
     }
   }
 
+  // O roteador pode levar mais tempo para voltar do que a resposta para chegar.
+  function voltarDuranteAbertura() {
+    current.current.request?.abort()
+    router.push(back.href)
+  }
+
   // O simulado: a ficha é a abertura da prova. Começar e Continuar abrem já na questão (`?rodada=1`);
   // a prova entregue abre o resultado (uma tentativa só conta). Começar abre a primeira forma da
   // prova. Depois da entrega, o segundo botão abre a mesma prova ("Fazer de novo") ou a outra ("Fazer
@@ -232,6 +239,10 @@ export function ActivitySheet(props: {
     // Com uma prova aberta, o topo diz o nome dela, que pode ser a segunda forma.
     const aberta = open && sheet.variants.find(({ id }) => id === open.variantId)
     const daFicha = aberta ? { ...content, variantTitle: aberta.title } : content
+    if (busy)
+      return (
+        <EsperaDoSimulado faixa={faixaDaProva} content={daFicha} onSair={voltarDuranteAbertura} />
+      )
     const entregue = home.attempts.find(
       (attempt) =>
         attempt.activityId === sheet.activityId &&
@@ -250,18 +261,17 @@ export function ActivitySheet(props: {
           }
         : podeComecar
           ? {
-              rotulo: busy ? 'Abrindo…' : 'Começar',
+              rotulo: 'Começar',
               onClick: () => void start(0, sheet.variants[0]?.id),
-              disabled: busy || variantPending,
+              disabled: variantPending,
             }
           : null
     const outra =
       !open && entregue && podeComecar ? proximaProva(sheet.variants, home.attempts) : null
     const outraProva = outra
       ? {
-          rotulo: busy ? 'Abrindo…' : rotuloDaProxima(sheet.variants),
+          rotulo: rotuloDaProxima(sheet.variants),
           onClick: () => void start(0, outra),
-          disabled: busy,
         }
       : null
     const mensagem = message ?? (acao ? null : 'Este simulado não abre agora. Chame um adulto.')
@@ -327,6 +337,7 @@ export function ActivitySheet(props: {
       <AberturaDoJogoDaTrilha
         content={content}
         mecanica={mecanica}
+        voltarDuranteAbertura={busy ? voltarDuranteAbertura : undefined}
         recado={message}
         acao={acao}
         voltar={origin ? back : { ...back, label: 'Voltar ao mapa' }}

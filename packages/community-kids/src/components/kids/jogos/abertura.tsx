@@ -8,7 +8,7 @@ import type { FaiscaGameMechanic } from '@sistemazero/core/activity-games'
 import type { LearnerActivityContent } from '@sistemazero/core/activity-library'
 import { AdultoDoJogo as GavetaDoAdulto } from '@sistemazero/member-shell/components/activity-library/games/faisca-game-chrome'
 import { MaoDaDemonstracao } from '@sistemazero/member-shell/components/activity-library/games/mao-da-demonstracao'
-import { Balao, Botao, Recado, Voltar } from '@sistemazero/member-shell/components/kids'
+import { Balao, Botao, Espera, Recado, Voltar } from '@sistemazero/member-shell/components/kids'
 import { ZappyOuvirButton } from '@sistemazero/member-shell/components/zappy-ouvir-button'
 import { sessionFetch } from '@sistemazero/member-shell/lib/session-fetch'
 import {
@@ -115,7 +115,9 @@ export function AberturaDoJogoDaTrilha({
   recado,
   acao,
   voltar,
+  voltarDuranteAbertura,
 }: {
+  voltarDuranteAbertura?: () => void
   content: LearnerActivityContent
   mecanica: FaiscaGameMechanic
   /** Não deu para começar: o que o serviço disse. */
@@ -162,14 +164,24 @@ export function AberturaDoJogoDaTrilha({
             : 'O seu jogo está guardado. Vamos seguir?'
   const dita = abre && suaVez && !recado ? (roteiro ? chama(acao.tipo) : fala) : fala
 
+  const abrindoDesafio = jogo.desafio && voltarDuranteAbertura
   const comRodadas = abre && (!faisca || (jogo.desafio && acao.tipo === 'continuar'))
   const barra = (
     <BarraDoJogo
-      voltar={<Voltar como={Link} href={voltar.href} prefetch={false} rotulo={voltar.label} />}
+      voltar={
+        abrindoDesafio ? (
+          <Voltar como="button" rotulo={voltar.label} onClick={abrindoDesafio} />
+        ) : (
+          <Voltar como={Link} href={voltar.href} prefetch={false} rotulo={voltar.label} />
+        )
+      }
       placa={jogo.placa}
       rodadas={comRodadas ? <Rodadas feitas={feitas} historias={jogo.desafio} /> : null}
     >
-      <ParaOAdulto comPalavra={!(faisca && comRodadas)} onClick={() => setAdulto(true)} />
+      <ParaOAdulto
+        comPalavra={!abrindoDesafio && !(faisca && comRodadas)}
+        onClick={() => setAdulto(true)}
+      />
     </BarraDoJogo>
   )
   return (
@@ -180,7 +192,9 @@ export function AberturaDoJogoDaTrilha({
           if ((event.target as Element).closest?.('.sz-zappy-ouvir')) ouviu.current = true
         }}
       >
-        {abre ? (
+        {abrindoDesafio ? (
+          <Espera className="kz-abrindo-desafio" titulo="Abrindo o desafio" ouvir={null} />
+        ) : abre ? (
           <AberturaDoJogo
             chamando={suaVez}
             mao={<MaoDaDemonstracao className="size-full drop-shadow" />}
