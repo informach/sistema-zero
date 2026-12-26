@@ -8,10 +8,7 @@ import { RecordConversionService } from '../../src/application/conversions/recor
 import type { PaymentSnapshot } from '../../src/domain/ports/clients.port'
 import { DrizzleAcquisitionRepository } from '../../src/infrastructure/persistence/drizzle/acquisition.repository'
 import { DrizzleCampaignRepository } from '../../src/infrastructure/persistence/drizzle/campaign.repository'
-import {
-  createDbConnection,
-  type DbConnection,
-} from '../../src/infrastructure/persistence/drizzle/db'
+import type { DbConnection } from '../../src/infrastructure/persistence/drizzle/db'
 import { DrizzleReferralRepository } from '../../src/infrastructure/persistence/drizzle/referral.repository'
 import { conversions } from '../../src/infrastructure/persistence/drizzle/schema'
 import {
@@ -20,6 +17,7 @@ import {
   KIDS_GIFT_OFFER,
   silentLogger,
 } from '../fakes/in-memory'
+import { createIsolatedBonusDatabase } from '../support/isolated-bonus-database'
 import { fixtureOperatorId, qualifiedBonusRepository } from '../support/qualified-bonus-repository'
 
 const OFFER_ID = '7a0f6a52-3c1e-4c55-9d1b-6f1c0a1e7d99'
@@ -33,7 +31,9 @@ describe.skipIf(!url)('regressões do full review de campanhas — PostgreSQL re
   let admin: CampaignAdminService
 
   beforeAll(async () => {
-    connection = createDbConnection(url!, { max: 5 })
+    // A maturação lê todas as comissões pendentes. Os pagamentos simulados por outras
+    // suítes de aquisição podem ter identificadores antigos e não pertencem a esta campanha.
+    connection = await createIsolatedBonusDatabase(url!)
     await migrate(connection.db, {
       migrationsFolder: path.join(
         import.meta.dir,
