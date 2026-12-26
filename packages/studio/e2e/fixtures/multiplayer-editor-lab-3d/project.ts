@@ -3,8 +3,9 @@
  * jogador pelo vínculo nativo, nas quatro telas do laboratório.
  */
 import { familyProject } from '../../../tests/multiplayer/fixtures'
+import { labModeFromArgs } from '../multiplayer-editor-lab/mode'
 
-const project = familyProject('cooperative', 'game-3d')
+const project = familyProject(labModeFromArgs(), 'game-3d')
 project.files['index.html'] = ''
 project.files['script.js'] += `
 const cena = SZGame3D.createFullscreenScene('#0b1026');

@@ -3,8 +3,9 @@
  * `createCharacter` vira o jogador pelo vínculo nativo, nas quatro telas do laboratório.
  */
 import { familyProject } from '../../../tests/multiplayer/fixtures'
+import { labModeFromArgs } from '../multiplayer-editor-lab/mode'
 
-const project = familyProject('cooperative', 'game-2d-advanced')
+const project = familyProject(labModeFromArgs(), 'game-2d-advanced')
 project.files['index.html'] = ''
 project.files['script.js'] += `
 SZGameKit.setup({ width: 480, height: 270 });

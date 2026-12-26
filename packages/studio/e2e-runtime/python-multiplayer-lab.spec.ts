@@ -202,7 +202,27 @@ test('o Turtle abre as quatro telas e a tartaruga da criança vira o jogador', a
   // Pausar para a sala: o teclado não move ninguém até Continuar.
   await page.getByRole('button', { name: 'Pausar', exact: true }).click()
   await expect(status(page)).toHaveAttribute('data-phase', 'paused')
+  // A pausa vale no tick em que a sala a confirma, mas a Tela 2 ainda recebe os estados que o kernel
+  // confirmou antes dela (as intenções da seta solta logo antes) e desliza a tartaruga até a última
+  // pose: a referência é a tartaruga parada na tela (duas leituras iguais), sem nenhuma tecla.
+  const atPause = (await centroid(two, 1))!
+  let settled = ''
+  await expect
+    .poll(
+      async () => {
+        const seen = JSON.stringify(await centroid(two, 1))
+        const still = seen === settled
+        settled = seen
+        return still
+      },
+      { timeout: 10_000, intervals: [300] },
+    )
+    .toBe(true)
   const paused = (await centroid(two, 1))!
+  await info.attach('turtle-lab-pausa', {
+    body: JSON.stringify({ atPause, paused }),
+    contentType: 'application/json',
+  })
   await one
     .locator('canvas')
     .first()

@@ -90,8 +90,8 @@ estado real do kernel contém somente o privado da própria vaga`, `members-host
 | Respawn no Jogo 2D | `adapters/game2dAuthoringSession.test.ts::respawn…` ([lote A JS](PASSO3-JS-LOTE-A-20261225.md)) | a |
 | Cem ciclos, turnos no documento salvo, toque emulado no WebKit | `adapter-cycles.test.ts`; `multiplayer-editor-four.spec.ts` | a |
 | Online: cooperação nos três navegadores, queda da borda, Kids e escola | `e2e/multiplayer-editor-online.spec.ts`, `-kids.spec.ts`, `-school.spec.ts` | a |
-| Online em turnos e em ação | fixtures online só cooperativas | b |
-| Fim de direito com a tela aberta | só servidor | b |
+| Online em turnos e em ação | `e2e/multiplayer-editor-online-modes.spec.ts` (ação, queda da borda, fim do direito com a tela aberta e turnos, três navegadores; [lote B](PASSO3-ONLINE-LOTE-B-20261225.md)) | a |
+| Fim de direito com a tela aberta | `e2e/multiplayer-editor-online-modes.spec.ts` (ação, queda da borda, fim do direito com a tela aberta e turnos, três navegadores; [lote B](PASSO3-ONLINE-LOTE-B-20261225.md)); `multiplayer-client/tests/host.test.ts::fim do direito com a tela aberta…` | a |
 | Toque em aparelho físico; conferência logada | MP-57, conta de teste | d |
 
 ## MP-35 · Jogo 2D Avançado
@@ -106,7 +106,7 @@ estado real do kernel contém somente o privado da própria vaga`, `members-host
 | Estágios da campanha durante a partida (a saída troca a fase em todas as telas) | `game2dAdvancedCampaign.test.ts`; `game2dAdvancedCampaignPresentation.test.ts`; `multiplayerHost.test.ts::a aventura na partida…` ([lote C](PASSO3-FISICA-LOTE-C-20261225.md)) | a |
 | Água, escada, plataforma de passar por baixo, bloco de prêmio, inimigos, guardião, poder e gatilhos na partida | recusados com a fase, o lugar e o que fazer | c |
 | Online cooperação nos três navegadores | `multiplayer-editor-online.spec.ts` (`ENGINES`) | a |
-| Online em turnos/ação, reconexão online, fim de direito | sem teste | b |
+| Online em turnos/ação, reconexão online, fim de direito | `e2e/multiplayer-editor-online-modes.spec.ts` (ação, queda da borda, fim do direito com a tela aberta e turnos, três navegadores; [lote B](PASSO3-ONLINE-LOTE-B-20261225.md)) | a |
 | Toque no navegador | só unidade | b |
 
 ## MP-36 · Jogo 3D
@@ -116,7 +116,7 @@ estado real do kernel contém somente o privado da própria vaga`, `members-host
 | Carregamento atrasado não muda a autoridade | `adapters/game3dKernel.test.ts::asset-delay-same-state…`; `e2e/multiplayer-adapter-game3d.spec.ts` | a |
 | Contrato completo nos três modos; câmera local; descarte | `mp36-integration-review.test.ts`; `game3dCycles.test.ts` | a |
 | Reconexão com entidade removida (local); laboratório; online cooperação | cenário `reconexao`; `multiplayer-editor-lab.spec.ts`; `multiplayer-editor-online.spec.ts` | a |
-| Online em turnos/ação, reconexão online, fim de direito | sem teste | b |
+| Online em turnos/ação, reconexão online, fim de direito | `e2e/multiplayer-editor-online-modes.spec.ts` (ação, queda da borda, fim do direito com a tela aberta e turnos, três navegadores; [lote B](PASSO3-ONLINE-LOTE-B-20261225.md)) | a |
 | Toque na partida (o individual já tinha pelo editor, Mural, atividades e kits) | `preview/engineTouchControls.test.ts`; `game3dRuntimeBridge.test.ts::toque (MP-36)…`; `e2e/multiplayer-editor-lab.spec.ts` › toque nos motores 3D ([lote A JS](PASSO3-JS-LOTE-A-20261225.md)) | a (aparelho real: d) |
 | Cenário do Molda e página com código | recusados com frase própria | c |
 
@@ -129,7 +129,7 @@ estado real do kernel contém somente o privado da própria vaga`, `members-host
 | `nextLevel`/`loadScene` durante a partida | `game3dAdvancedAuthoringSession.test.ts::a fase nova liga o herói novo…`; `preview/gameKit3DPrelude.test.ts` (o cenário do Molda é recusado antes das telas; no kernel, lote D) ([lote A JS](PASSO3-JS-LOTE-A-20261225.md)) | a |
 | Sem prêmio da plataforma pelo resultado | por construção, sem teste | b |
 | Laboratório e online cooperação nos três navegadores | `multiplayer-editor-lab.spec.ts`; `multiplayer-editor-online.spec.ts` | a |
-| Online em turnos/ação, reconexão online, fim de direito | sem teste | b |
+| Online em turnos/ação, reconexão online, fim de direito | `e2e/multiplayer-editor-online-modes.spec.ts` (ação, queda da borda, fim do direito com a tela aberta e turnos, três navegadores; [lote B](PASSO3-ONLINE-LOTE-B-20261225.md)) | a |
 | Toque na partida | `game3dAdvancedRuntimeBridge.test.ts::toque (MP-37)…`; `e2e/multiplayer-editor-lab.spec.ts` › toque nos motores 3D ([lote A JS](PASSO3-JS-LOTE-A-20261225.md)) | a (aparelho real: d) |
 
 ## MP-38 · Mundo 3D
@@ -142,7 +142,7 @@ estado real do kernel contém somente o privado da própria vaga`, `members-host
 | Online: foto do mundo no studio-runtime, cooperação | `multiplayer-editor-online.spec.ts`; `studio-runtime/tests/world3d-map.test.ts` | a (ensaio) / d (deploy do Worker) |
 | Água, cenário do Molda, precisão do terreno no kernel | recusados (fail-closed) | c |
 | Toque na partida (o joystick do individual some enquanto a partida manda) | `world3dRuntimeBridge.test.ts::toque (MP-38)` e `no tablet, o joystick…`; `e2e/multiplayer-editor-lab.spec.ts` › toque nos motores 3D ([lote A JS](PASSO3-JS-LOTE-A-20261225.md)) | a (aparelho real: d) |
-| Online em turnos/ação, reconexão online, fim de direito | sem teste | b |
+| Online em turnos/ação, reconexão online, fim de direito | `e2e/multiplayer-editor-online-modes.spec.ts` (ação, queda da borda, fim do direito com a tela aberta e turnos, três navegadores; [lote B](PASSO3-ONLINE-LOTE-B-20261225.md)) | a |
 
 ## MP-39 · Turtle
 
@@ -156,7 +156,7 @@ estado real do kernel contém somente o privado da própria vaga`, `members-host
 | Runner comum do harness | ver MP-33 | c |
 | Online nos três navegadores e pelo tablet da escola | `e2e-runtime/python-turtle-online.spec.ts`; `python-online-kids.spec.ts` | a |
 | Quatro telas, três modos e cem recomeços no navegador | `python-multiplayer-lab.spec.ts`, fora do CI | b |
-| Reconexão online | sem caso Python | b |
+| Reconexão online | a volta em si provada (estados, vagas e quadros iguais); o ensaio reprova porque os personagens saem da área visível pela física das regras dos ensaios ([lote B](PASSO3-ONLINE-LOTE-B-20261225.md)) | b |
 | Toque | o Turtle não tem controles de toque (registrado na 4.1) | sd |
 
 ## MP-40 · Pygame Zero
@@ -167,7 +167,7 @@ estado real do kernel contém somente o privado da própria vaga`, `members-host
 | Fila limitada, sessão antiga, três modos e híbrido, replay, hooks preservados | `pythonPgzeroKernel.test.ts`; `backend.test.ts`; `pythonPgzeroInterpreter.test.ts` | a |
 | Online nos três navegadores e Kids | `python-pgzero-online.spec.ts`; `python-online-kids.spec.ts` | a |
 | Quatro telas, toque e cem ciclos no navegador | `python-pgzero-multiplayer.spec.ts`, fora do CI | b |
-| Reconexão online | sem caso | b |
+| Reconexão online | idem MP-39 ([lote B](PASSO3-ONLINE-LOTE-B-20261225.md)) | b |
 | Runner comum | ver MP-33 | c |
 
 ## MP-41 · pygame-ce
@@ -259,11 +259,11 @@ peças e personagens recusados.
 | MP-33 | Cenários comuns do harness nos cinco motores Python | c | 16–24 h |
 | MP-33 | `adapter-support.json` por SHA e catálogo só com o homologado | c | 12–16 h |
 | MP-33 | Valores `choice` e `entity-ref` nos cenários | b | 4 h |
-| MP-34 a 38 | Online em turnos e em ação, reconexão online e fim de direito com a tela aberta | b | 12–16 h |
+| MP-34 a 38 | ~~Online em turnos e em ação, reconexão online e fim de direito com a tela aberta~~ feito no [lote B](PASSO3-ONLINE-LOTE-B-20261225.md); resta o defeito do kernel nos turnos (a soltura fora da vez é recusada e a velocidade fica), que pede corte de lançamento | d | decisão |
 | MP-35 | Contato a 1 px na `controller-parity` (zona morta e quina do resolvedor da campanha, ou o CCD do herói no kernel) | d (decisão), depois c | 8–16 h |
 | MP-35 | Água, escada, plataforma de passar por baixo, bloco de prêmio, inimigos, guardião, poder e gatilhos na aventura da partida | c | 24 h+ |
 | MP-35 | Dica própria da aventura recusada na sala online (como `world-budget`) | c | 3 h, depois do lote B |
 | MP-36, 38 | Cenário do Molda, água e precisão do terreno no kernel | c | 24 h+ |
 | MP-38 | Deploy do Worker com a foto do mundo | d | deploy |
-| MP-39 a 43 | Reconexão, turnos, replay, resolução, WebKit e perda do WebGL nos motores Python | b | 15–20 h |
+| MP-39 a 43 | Reconexão online: a volta está certa, falta a física das regras dos ensaios (personagens fora da tela; [lote B](PASSO3-ONLINE-LOTE-B-20261225.md)); perda do WebGL com a frase do Raylib; erro solto do canal de arquivos (release) | b | 8–12 h |
 | todos | Toque em aparelho real, conferência logada | d | aparelhos e conta de teste |

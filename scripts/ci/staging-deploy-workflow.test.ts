@@ -224,9 +224,11 @@ test('CI and deployment budgets preserve individual proofs and other job deadlin
     'studio-e2e-firefox-webgl': 20,
     'studio-e2e-webkit': 20,
     'multiplayer-online-browser': 75,
+    'multiplayer-online-modos': 75,
     'multiplayer-python-browser': 90,
     'members-image': 25,
     'molda-cenarios-e2e': 25,
+    'multiplayer-dispositivos': 60,
   })
   expect(deploy).toContain('needs: [ci, arquipelago, studio-python-extensions,')
   // O WebKit roda em quatro partes de 20 min cada; o deploy espera o job inteiro (todas as partes).
