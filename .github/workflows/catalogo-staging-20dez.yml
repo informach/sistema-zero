@@ -10,7 +10,7 @@ concurrency:
   cancel-in-progress: false
 jobs:
   catalogo:
-    if: github.actor_id == '25484941' && github.actor == github.triggering_actor && github.repository == 'informach/sistema-zero' && github.ref == 'refs/heads/ops/catalogo-staging-20dez' && github.run_attempt == 1 && github.event.before == '11a12dcd976f35982c14e587a39ccd69bcb6267f'
+    if: github.actor_id == '25484941' && github.actor == github.triggering_actor && github.repository == 'informach/sistema-zero' && github.ref == 'refs/heads/ops/catalogo-staging-20dez' && github.run_attempt == 1 && github.event.before == '67680fb5f5e8aadd582c1b6bfb94c976f3acc5b1'
     runs-on: ubuntu-24.04
     timeout-minutes: 15
     steps:
@@ -117,7 +117,7 @@ jobs:
            const sha=x=>new Bun.CryptoHasher('sha256').update(clean(x)).digest('hex')
            const video=b=>b.content.kind==='video'
            const fixed=x=>({...x,plannedVideos:[],blocks:x.blocks.map(b=>video(b)?{...b,content:{kind:'video'}}:b)})
-           check(['matematica-olimpica-explorador','computacao-explorador','educacao-financeira-explorador'].includes(slug)&&lesson.startsWith(slug+'-'),'alvo')
+           check(slug==='computacao-explorador'&&lesson==='computacao-explorador-aula-1','alvo')
            const found=(await call('/courses?q='+slug+'&limit=100&offset=0')).items.filter(c=>c.slug===slug)
            check(found.length===1,'curso')
            const c=await call('/courses/'+found[0].id)
@@ -129,25 +129,133 @@ jobs:
            const live=async()=>(await call(path+'/published')).document
            let d=await call(path)
            const pub=await live(),base=d.document
-           const status=doc=>{
-            const matches=which=>doc.blocks.filter(b=>same(b.content,which)).length===1
-            return matches(current)?'novo':matches(old)?'antigo':'distinto'
+           stage='conferir'
+           check(!d.canUndoRestore&&d.revision,'edicao')
+           const draft=structuredClone(base),visible=structuredClone(pub)
+           const videos=pub.blocks.filter(video),ids=[]
+           check(videos.length===base.plannedVideos.length&&videos.length&&videos.every(b=>b.content.provider==='vimeo'&&b.content.durationSeconds===2&&new URL(b.content.src).origin==='https://player.vimeo.com'),'videos')
+           check(!pub.plannedVideos.length&&base.plannedVideos.every(x=>!x.videoId)&&base.blocks.filter(video).every(b=>!b.content.src),'planejados')
+
+           const project=doc=>{
+             const id=(kind,key)=>{
+              const h=new Bun.CryptoHasher('sha256').update('sz-learning-v1:'+ll[0].id+':'+kind+':'+key).digest('hex')
+              return h.slice(0,8)+'-'+h.slice(8,12)+'-5'+h.slice(13,16)+'-a'+h.slice(17,20)+'-'+h.slice(20,32)
+             }
+             const bId=k=>id('block',k),sId=k=>id('section',k)
+             const out={...base,title:doc.title,blocks:[],sections:[],plannedVideos:[]}
+             for(const {key,plannedVideo,content} of doc.blocks){
+              const id=bId(key)
+              if(plannedVideo){
+               out.plannedVideos.push({blockId:id,instructions:plannedVideo,videoId:null})
+               out.blocks.push({id,content:{kind:'video',provider:'vimeo',src:''}})
+              }else{
+               const x=structuredClone(content)
+               if(x.kind==='pinta'){
+                const original=base.blocks.find(b=>b.id===id)?.content
+                check(original?.initialAsset&&original.kind==='pinta'&&slug==='meu-jogo-de-explorador','arte')
+                x.initialAsset=original.initialAsset
+               }
+               if(x.projectExamples)x.projectExamples.sections=Object.fromEntries(Object.entries(x.projectExamples.sections).map(([k,v])=>[sId(k),v]))
+               out.blocks.push({id,content:x})
+              }
+             }
+             for(const {key,blockKeys,workspaceKey,completion,...s} of doc.sections){
+              check(!s.pendingMedia.length&&!completion?.materialItems,'estrutura')
+              out.sections.push({...s,id:sId(key),blockIds:blockKeys.map(bId),workspaceBlockId:workspaceKey?bId(workspaceKey):null,...(completion?{completion:{...completion,blockIds:completion.blockIds.map(bId)}}:{})})
+             }
+             return out
            }
-           return {live:status(pub),draft:status(base),videos:pub.blocks.filter(video).length,canUndo:!!d.canUndoRestore}
-           }catch(e){return {error:stage}}
+           stage='revisoes'
+           const was=project(old),next=project(current)
+           const diagnose=(x,y)=>{
+            if(same(x,y))return 'ok'
+            if(!x||!y||typeof x!=='object'||typeof y!=='object')return 'valor'
+            const k=[...new Set([...Object.keys(x),...Object.keys(y)])].find(k=>!same(x[k],y[k]))
+            if(k===undefined)return 'tipo'
+            return (/^[a-zA-Z0-9]{1,28}$/.test(k)?k:'id')+'.'+diagnose(x[k],y[k])
+           }
+           const metrics={v:videos.length,ids:new Set(videos.map(b=>b.content.src)).size,n:next.plannedVideos.length,rasc:diagnose(was,base),novo:diagnose(next,base),visivel:diagnose(fixed(base),fixed(pub)),publico:same(fixed(next),fixed(pub))}
+           const snapshot=sha([base,pub])
+           const target='/lessons/'+ll[0].id
+           const prev=await call(target+'/import-preview','POST',{mode:'preserve',document:current})
+           check(prev.fingerprint===d.revision,'previa')
+           metrics.retirar=prev.blocks.filter(b=>b.action==='remove'||b.action==='retire').length
+           metrics.secoes=prev.removedSections.length
+           if(phase==='ler')return {...metrics,snapshot}
+           if(phase==='checar'){check(metrics.novo==='ok'&&metrics.publico,'pendente');return metrics}
+            check(phase==='publicar'&&proof===snapshot,'concorrencia')
+           check((same(base,was)||same(base,next))&&same(fixed(base),fixed(pub)),'originais')
+           const remanejamento=false
+           check(metrics.retirar===(remanejamento?2:0)&&metrics.secoes===(remanejamento?1:0),'troca')
+           check(videos.length===3&&metrics.ids===1&&videos.every(v=>same(v.content,videos[0].content)),'midia')
+           const id=new URL(videos[0].content.src).pathname.match(/^\/video\/(\d{6,12})$/)?.[1]
+           check(id,'vimeo')
+           const update=async(change)=>{
+            const r=await call(path,'PATCH',{change,operationId:crypto.randomUUID(),expectedRevision:d.revision})
+            const fresh=await call(path)
+            check(fresh.revision===r.revision,'concorrencia')
+            d=fresh
+           }
+           const media=async doc=>{
+            for(const b of doc.blocks.filter(video)){
+             const current=d.document.blocks.find(x=>x.id===b.id)
+             if(!same(current,b))await update({type:'block',block:b})
+            }
+            if(!same(doc.plannedVideos,d.document.plannedVideos))await update({type:'planned-videos',plannedVideos:doc.plannedVideos})
+            check(same(d.document,doc),'midias')
+           }
+           const goal=structuredClone(next)
+           for(const b of goal.blocks.filter(video))b.content=videos[0].content
+           for(const b of goal.plannedVideos)b.videoId=id
+           const expect={...goal,plannedVideos:[]}
+           const command=()=>({operationId:crypto.randomUUID(),expectedRevision:d.revision,readyVideoIds:[id]})
+           if(!same(next,base)){
+            stage='importar'
+            const receipt=await call(target+'/import-learning','POST',{mode:'preserve',document:current,expectedFingerprint:d.revision,operationId:crypto.randomUUID()})
+            d=await call(path)
+            check(d.revision===receipt.revision&&same(next,d.document),'importacao')
+           }
+           if(!same(expect,pub)){
+            try{
+             stage='vincular';await media(goal)
+             stage='validar';const issues=await call(path+'/validate','POST',command())
+             check(Array.isArray(issues)&&!issues.length,'editorial')
+             stage='publicar';d=await call(path+'/publish','POST',command())
+            }finally{
+             const prior=stage
+             stage='rascunho';await media(next)
+             stage=prior
+            }
+           }
+           stage='confirmar'
+           check(same(await live(),expect)&&same((await call(path)).document,next),'final')
+           return {confirmed:true,v:metrics.n}
+
+
+           }catch(e){return {error:stage,detail:/^[a-z]{3,26}$/.test(e.message)?e.message:e.message.match(/ (\d{3}) /)?.[1]??e.name}}
           }
+          const phase='publicar'
           const paths=["docs/aulas-interativas/explorador/computacao/nativo/aula-1.manifesto.json"]
-          let n=0
+          const rows=[]
           for(const file of paths){
-           const before=read('antes/'+file),after=read('novo/'+file)
-           const {courseSlug:slug,lessonSlug:lesson}=after
-           const get=o=>o.blocks.find(b=>b.key==='faca-voce').content
-           const old=get(before),current=get(after)
-           if(!old||!current||JSON.stringify(before).replace(JSON.stringify(old),JSON.stringify(current))!==JSON.stringify(after))throw Error('escopo')
-           const r=course({slug,lesson,old,current,phase:'ler'})
-           console.log('EX24 check',lesson,JSON.stringify(r))
-           if(r.live==='novo')n++
-           if(r.error)process.exitCode=1
+           const old=read('antes/'+file),current=read('novo/'+file)
+           const slug='computacao-explorador',lesson='computacao-explorador-aula-1'
+           if([current,old].some(x=>x.courseSlug!==slug||x.lessonSlug!==lesson))throw Error('alvo')
+           const before=structuredClone(old),goal=current.blocks.find(b=>b.key==='faca-voce')
+           before.blocks.find(b=>b.key==='faca-voce').content=goal.content
+           if(goal.content.kind!=='interactive'||JSON.stringify(before)!==JSON.stringify(current))throw Error('escopo')
+           const row={slug,lesson,old,current}
+           const {snapshot,...result}=course({...row,phase:'ler'})
+           console.log('EX24 comparar',slug,lesson,JSON.stringify(result))
+           if(result.error)process.exitCode=1
+           else if(result.novo!=='ok'||!result.publico)rows.push({...row,proof:snapshot})
           }
-          console.log('EX24 total',paths.length,n)
+          if(phase==='publicar'&&!process.exitCode){
+           for(const row of rows){
+            const r=course({...row,phase})
+            console.log('EX24 publicar',row.slug,row.lesson,JSON.stringify(r))
+            if(!r.confirmed)throw Error('revisar')
+           }
+          }
+          console.log('EX24 total',paths.length,rows.length)
           NODE
