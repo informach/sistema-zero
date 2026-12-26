@@ -326,6 +326,8 @@ const LIDO: Partial<Record<EmPartes, readonly [string, string]>> = {
   mural: ['Foto da turma.', 'Um colega disse: prefiro que não.'],
   segredo: ['A mensagem diz: mande a senha para ganhar!', 'A mensagem ficou sem resposta.'],
   maquinas: ['A calculadora mostra 2 e 3.', 'O robô está longe da bandeira.'],
+  pintar: ['Cartaz para pintar.', 'Falta o programa para pintar o cartaz.'],
+  gravar: ['Convite de voz para gravar.', 'Falta o programa para guardar a voz.'],
   sites: [lerSites, lerSites],
   grupos: ['No grupo há um carro, um ônibus e um caminhão.', 'A regra do grupo é: voa.'],
   torres: [
@@ -555,6 +557,79 @@ function Torres() {
     </svg>
   )
 }
+/** Os dois espaços distinguem a peça do programa, sem antecipar as respostas. */
+function MissaoDigital({
+  pintar,
+  depois,
+  fim,
+}: {
+  pintar: boolean
+  depois: boolean
+  fim: boolean
+}) {
+  const Estado = depois ? (pintar ? Tablet : Mic) : CircleHelp
+  const Programa = fim ? (pintar ? Paintbrush : AudioLines) : CircleHelp
+  return (
+    <div
+      className="ix-digital"
+      role="img"
+      aria-label={
+        pintar
+          ? fim
+            ? 'Cartaz com uma flor pintada'
+            : 'Cartaz para pintar'
+          : fim
+            ? 'Convite de voz gravado'
+            : 'Convite de voz para gravar'
+      }
+    >
+      <Estado />
+      <ArrowRight />
+      <Programa />
+      <ArrowRight />
+      <svg aria-hidden viewBox="0 0 104 100">
+        <rect x="11" y="10" width="85" height="86" rx="12" fill="#244c88" opacity=".2" />
+        <rect
+          x="9"
+          y="5"
+          width="85"
+          height="85"
+          rx="11"
+          fill="#fff"
+          stroke="#244c88"
+          strokeWidth="3"
+        />
+        {pintar ? (
+          <g strokeWidth="3.5" strokeLinecap="round">
+            <path
+              d="M51 78V49 M51 73Q32 74 30 59Q48 60 51 73 M51 69Q72 68 75 55Q57 56 51 69"
+              stroke="#157859"
+              fill={fim ? '#59dc89' : 'white'}
+            />
+            <path
+              d="M41 25C41 9 62 9 62 25C79 18 85 40 70 44C81 61 57 67 51 52C40 69 23 57 32 43C17 34 27 18 41 25Z"
+              stroke="#ae3764"
+              fill={fim ? '#ff70a0' : 'white'}
+            />
+            <circle cx="51" cy="37" r="10" stroke="#a85118" fill={fim ? '#ffdc36' : 'white'} />
+          </g>
+        ) : (
+          <>
+            <path d="M19 47L51 67L84 47V78H19Z" fill="#ffaa28" stroke="#ac510d" strokeWidth="2" />
+            <path d="M19 78L51 57L84 78" fill="#ffdc64" />
+            <path
+              d="M24 36v4m9-13v18m9-25v32m9-40v43m9-30v24m9-29v25m9-13v7"
+              stroke={fim ? '#ab359d' : '#526c98'}
+              strokeWidth="5"
+              strokeLinecap="round"
+            />
+          </>
+        )}
+      </svg>
+    </div>
+  )
+}
+
 function CenaDupla({
   c,
   depois,
@@ -674,6 +749,9 @@ function CenaDupla({
       )
     case 'torres':
       return <Torres />
+    case 'pintar':
+    case 'gravar':
+      return <MissaoDigital pintar={c === 'pintar'} depois={depois} fim={fim} />
     case 'aparelhos':
       return depois ? (
         <>
@@ -798,9 +876,7 @@ function CenaDupla({
           <ArrowRight />
           <div className="ix-monitor">
             {fim ? (
-              c === 'pintar' ? (
-                <Flower2 />
-              ) : c === 'letra' ? (
+              c === 'letra' ? (
                 'A'
               ) : (
                 <AudioLines />
@@ -816,19 +892,7 @@ function CenaDupla({
             )}
           </div>
           <ArrowRight />
-          {fim ? (
-            c === 'som' ? (
-              <Volume2 />
-            ) : c === 'letra' ? (
-              <Monitor />
-            ) : c === 'pintar' ? (
-              <Picture />
-            ) : (
-              <Mic />
-            )
-          ) : (
-            <CircleHelp />
-          )}
+          {fim ? c === 'som' ? <Volume2 /> : c === 'letra' ? <Monitor /> : <Mic /> : <CircleHelp />}
         </>
       )
   }

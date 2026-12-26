@@ -2766,18 +2766,10 @@
       "clipe": "computacao-explorador-a07-p01",
       "aula": 7,
       "titulo": "O que dá para segurar",
-      "duracaoEstimadaS": 66,
+      "duracaoEstimadaS": 58,
       "elenco": ["helena", "dede-crianca", "zappy"],
       "cenario": "mesa-do-computador",
-      "objetos": [
-        "computador",
-        "teclado",
-        "mouse",
-        "caixa-de-som",
-        "tela-musica",
-        "tela-corrida",
-        "violao"
-      ],
+      "objetos": ["computador", "teclado", "mouse", "caixa-de-som", "tela-musica", "tela-corrida"],
       "planos": [
         {
           "ancora": "Este é o computador do clube.",
@@ -2793,12 +2785,12 @@
           "plano": "comparacao"
         },
         {
-          "ancora": "ele abre um programa de música,",
+          "ancora": "ele abre um programa de música.",
           "plano": "proximo",
           "alvo": "tela-musica"
         },
         {
-          "ancora": "abre um jogo de corrida,",
+          "ancora": "abre um jogo de corrida.",
           "plano": "proximo",
           "alvo": "tela-corrida"
         },
@@ -2808,7 +2800,7 @@
           "alvo": "zappy"
         },
         {
-          "ancora": "o aparelho continuou o mesmo.",
+          "ancora": "O aparelho continuou o mesmo.",
           "plano": "comparacao"
         },
         {
@@ -2816,26 +2808,25 @@
           "plano": "comparacao"
         },
         {
-          "ancora": "É como um violão:",
-          "plano": "detalhe",
-          "alvo": "violao"
-        },
-        {
-          "ancora": "Aponte uma coisa nesta mesa que dá para segurar.",
+          "ancora": "Qual dessas peças tem botões e uma rodinha?",
           "plano": "conjunto"
         },
         {
-          "ancora": "O mouse, por exemplo!",
+          "ancora": "O mouse!",
           "plano": "detalhe",
           "alvo": "mouse"
         },
         {
-          "ancora": "o que mudou: o aparelho ou o programa?",
+          "ancora": "E o jogo de corrida é uma peça ou um programa?",
           "plano": "comparacao"
         },
         {
-          "ancora": "O programa! O aparelho ficou na mesa,",
+          "ancora": "Um programa!",
           "plano": "comparacao"
+        },
+        {
+          "ancora": "Agora toque no aparelho",
+          "plano": "medio-da-professora"
         }
       ],
       "eventos": [
@@ -2843,7 +2834,7 @@
           "ancora": "Este é o computador do clube.",
           "alvo": "computador",
           "mecanismo": "aparecer",
-          "detalhe": "Mesa com computador, teclado, mouse e caixa de som; o Dedé sentado diante dela"
+          "detalhe": "Mesa com computador, teclado, mouse e caixa de som; o Dedé ao lado da mesa"
         },
         {
           "ancora": "Este é o computador do clube.",
@@ -2867,7 +2858,7 @@
           "ancora": "O nome disso é hardware.",
           "alvo": "computador",
           "mecanismo": "aparecer",
-          "detalhe": "Ao lado do computador, um cartão com a palavra hardware e uma mão segurando uma peça"
+          "detalhe": "A palavra hardware aparece acima do computador, junto das peças que a criança acaba de ver"
         },
         {
           "ancora": "O nome disso é hardware.",
@@ -2876,25 +2867,25 @@
           "expressao": "descoberta"
         },
         {
-          "ancora": "ele abre um programa de música,",
+          "ancora": "ele abre um programa de música.",
           "alvo": "tela-musica",
           "mecanismo": "troca-de-estado",
           "detalhe": "Na tela abre uma janela com notas musicais; notas saem da caixa de som"
         },
         {
-          "ancora": "ele abre um programa de música,",
+          "ancora": "ele abre um programa de música.",
           "alvo": "dede-crianca",
           "pose": "apresentar",
           "expressao": "satisfeita"
         },
         {
-          "ancora": "abre um jogo de corrida,",
+          "ancora": "abre um jogo de corrida.",
           "alvo": "tela-corrida",
           "mecanismo": "troca-de-estado",
           "detalhe": "A janela troca por uma pista com um carrinho correndo"
         },
         {
-          "ancora": "abre um jogo de corrida,",
+          "ancora": "abre um jogo de corrida.",
           "alvo": "dede-crianca",
           "pose": "comemorar",
           "expressao": "satisfeita"
@@ -2906,13 +2897,13 @@
           "expressao": "duvida"
         },
         {
-          "ancora": "o aparelho continuou o mesmo.",
+          "ancora": "O aparelho continuou o mesmo.",
           "alvo": "computador",
           "mecanismo": "comparar-lado-a-lado",
           "detalhe": "O mesmo computador duas vezes, lado a lado: com a música e com a corrida na tela"
         },
         {
-          "ancora": "o aparelho continuou o mesmo.",
+          "ancora": "O aparelho continuou o mesmo.",
           "alvo": "helena",
           "pose": "apresentar",
           "expressao": "descoberta"
@@ -2921,7 +2912,7 @@
           "ancora": "O nome do programa é software.",
           "alvo": "tela-musica",
           "mecanismo": "aparecer",
-          "detalhe": "Um segundo cartão, com a palavra software e uma janela de programa, entra ao lado do primeiro"
+          "detalhe": "A palavra software aparece sobre os dois programas. A palavra hardware fica abaixo das mesas"
         },
         {
           "ancora": "O nome do programa é software.",
@@ -2930,63 +2921,63 @@
           "expressao": "descoberta"
         },
         {
-          "ancora": "É como um violão:",
-          "alvo": "violao",
-          "mecanismo": "troca-de-estado",
-          "detalhe": "Um violão; dele saem notas de uma canção de ninar, com uma lua, e depois notas de festa, com balões"
-        },
-        {
-          "ancora": "É como um violão:",
-          "alvo": "helena",
-          "pose": "apresentar",
-          "expressao": "satisfeita"
-        },
-        {
-          "ancora": "Aponte uma coisa nesta mesa que dá para segurar.",
+          "ancora": "Qual dessas peças tem botões e uma rodinha?",
           "alvo": "helena",
           "pose": "escuta",
           "expressao": "curiosa",
           "pausaS": 3
         },
         {
-          "ancora": "O mouse, por exemplo!",
+          "ancora": "O mouse!",
           "alvo": "mouse",
           "mecanismo": "contorno-progressivo",
-          "detalhe": "O mouse ganha um contorno, e depois o teclado e a tela"
+          "detalhe": "A câmera aproxima o mouse e uma moldura destaca a peça com a rodinha"
         },
         {
-          "ancora": "O mouse, por exemplo!",
+          "ancora": "O mouse!",
           "alvo": "helena",
           "pose": "apontar-d",
           "expressao": "satisfeita"
         },
         {
-          "ancora": "o que mudou: o aparelho ou o programa?",
+          "ancora": "E o jogo de corrida é uma peça ou um programa?",
           "alvo": "helena",
           "pose": "escuta",
           "expressao": "curiosa",
           "pausaS": 4
         },
         {
-          "ancora": "O programa! O aparelho ficou na mesa,",
+          "ancora": "Um programa!",
           "alvo": "computador",
           "mecanismo": "comparar-lado-a-lado",
-          "detalhe": "O mesmo computador nos dois lados; só o que está na tela troca, da música para a corrida"
+          "detalhe": "A palavra software aparece sobre o jogo"
         },
         {
-          "ancora": "O programa! O aparelho ficou na mesa,",
+          "ancora": "Um programa!",
           "alvo": "helena",
           "pose": "apresentar",
           "expressao": "descoberta"
+        },
+        {
+          "ancora": "Agora toque no aparelho",
+          "alvo": "computador",
+          "mecanismo": "aparecer",
+          "detalhe": "Dois espaços para escolher o aparelho e depois o programa. O modelo de cartaz fica ao lado"
+        },
+        {
+          "ancora": "Agora toque no aparelho",
+          "alvo": "helena",
+          "pose": "apresentar",
+          "expressao": "satisfeita"
         }
       ],
-      "terminaEm": "o mesmo computador lado a lado, com a música e com a corrida na tela; Helena sorri para a câmera"
+      "terminaEm": "Helena mostra as duas escolhas e o cartaz com uma flor"
     },
     {
       "clipe": "computacao-explorador-a07-p02",
       "aula": 7,
       "titulo": "A peça que enxerga",
-      "duracaoEstimadaS": 56,
+      "duracaoEstimadaS": 58,
       "elenco": ["helena", "debinha-crianca"],
       "cenario": "horta-do-clube",
       "objetos": [
@@ -2997,15 +2988,15 @@
         "olho-ouvido-dedo",
         "teclado",
         "ondas-de-som",
-        "mesa-do-atelie"
+        "horta"
       ],
       "planos": [
         {
-          "ancora": "Cada trabalho pede um programa.",
+          "ancora": "Lembra do aparelho e do programa?",
           "plano": "medio-da-professora"
         },
         {
-          "ancora": "algumas peças do aparelho recebem coisas do mundo.",
+          "ancora": "Vamos juntar os dois para tirar uma foto!",
           "plano": "medio-da-professora"
         },
         {
@@ -3018,12 +3009,12 @@
           "alvo": "lente-da-camera"
         },
         {
-          "ancora": "a câmera, sozinha, não guarda nada.",
+          "ancora": "A câmera capta a imagem.",
           "plano": "detalhe",
           "alvo": "tablet"
         },
         {
-          "ancora": "Quem guarda a foto é o programa de fotos,",
+          "ancora": "O programa de fotos guarda a foto na galeria.",
           "plano": "proximo",
           "alvo": "galeria-de-fotos"
         },
@@ -3032,16 +3023,16 @@
           "plano": "comparacao"
         },
         {
-          "ancora": "Em casa e na escola é assim:",
+          "ancora": "O teclado recebe letras.",
           "plano": "conjunto"
         },
         {
-          "ancora": "a peça que enxerga.",
+          "ancora": "Onde fica o olhinho que capta a imagem?",
           "plano": "proximo",
           "alvo": "tablet"
         },
         {
-          "ancora": "A câmera, essa bolinha",
+          "ancora": "Aqui, nas costas do tablet!",
           "plano": "detalhe",
           "alvo": "lente-da-camera"
         },
@@ -3054,29 +3045,33 @@
           "ancora": "Guardar a foto para ver depois!",
           "plano": "proximo",
           "alvo": "galeria-de-fotos"
+        },
+        {
+          "ancora": "Agora imagine um convite falado.",
+          "plano": "medio-da-professora"
         }
       ],
       "eventos": [
         {
-          "ancora": "Cada trabalho pede um programa.",
+          "ancora": "Lembra do aparelho e do programa?",
           "alvo": "galeria-de-fotos",
           "mecanismo": "aparecer",
-          "detalhe": "Uma tela com três janelinhas de programas, sem nome, ao lado da Helena"
+          "detalhe": "Helena relembra o aparelho e o programa em plano próximo"
         },
         {
-          "ancora": "Cada trabalho pede um programa.",
+          "ancora": "Lembra do aparelho e do programa?",
           "alvo": "helena",
           "pose": "apresentar",
           "expressao": "satisfeita"
         },
         {
-          "ancora": "algumas peças do aparelho recebem coisas do mundo.",
+          "ancora": "Vamos juntar os dois para tirar uma foto!",
           "alvo": "olho-ouvido-dedo",
           "mecanismo": "trajeto",
-          "detalhe": "Ao lado da Helena, um olho, um ouvido e um dedo desenhados, com setas entrando num tablet"
+          "detalhe": "Ao lado da Helena, o tablet e uma câmera na tela"
         },
         {
-          "ancora": "algumas peças do aparelho recebem coisas do mundo.",
+          "ancora": "Vamos juntar os dois para tirar uma foto!",
           "alvo": "helena",
           "pose": "apresentar",
           "expressao": "atencao"
@@ -3085,7 +3080,7 @@
           "ancora": "a Debinha tira uma foto da horta do clube,",
           "alvo": "horta",
           "mecanismo": "aparecer",
-          "detalhe": "Horta com alfaces e tomates; a Debinha segura o tablet virado para as plantas"
+          "detalhe": "A Debinha apresenta os canteiros de alfaces e tomates"
         },
         {
           "ancora": "a Debinha tira uma foto da horta do clube,",
@@ -3106,25 +3101,25 @@
           "expressao": "atencao"
         },
         {
-          "ancora": "a câmera, sozinha, não guarda nada.",
+          "ancora": "A câmera capta a imagem.",
           "alvo": "tablet",
           "mecanismo": "troca-de-estado",
-          "detalhe": "A lente acende, mas a tela do tablet fica vazia, com um ponto de interrogação"
+          "detalhe": "A lente acende e a horta aparece na tela"
         },
         {
-          "ancora": "a câmera, sozinha, não guarda nada.",
+          "ancora": "A câmera capta a imagem.",
           "alvo": "helena",
           "pose": "pensar",
           "expressao": "duvida"
         },
         {
-          "ancora": "Quem guarda a foto é o programa de fotos,",
+          "ancora": "O programa de fotos guarda a foto na galeria.",
           "alvo": "galeria-de-fotos",
           "mecanismo": "mover",
           "detalhe": "A tela abre a galeria e a foto da horta entra como miniatura"
         },
         {
-          "ancora": "Quem guarda a foto é o programa de fotos,",
+          "ancora": "O programa de fotos guarda a foto na galeria.",
           "alvo": "helena",
           "pose": "apresentar",
           "expressao": "descoberta"
@@ -3133,7 +3128,7 @@
           "ancora": "da peça certa e do programa certo.",
           "alvo": "galeria-de-fotos",
           "mecanismo": "comparar-lado-a-lado",
-          "detalhe": "A câmera e a galeria lado a lado, ligadas por uma seta, como um par"
+          "detalhe": "A câmera e a galeria ficam lado a lado"
         },
         {
           "ancora": "da peça certa e do programa certo.",
@@ -3142,32 +3137,32 @@
           "expressao": "satisfeita"
         },
         {
-          "ancora": "Em casa e na escola é assim:",
+          "ancora": "O teclado recebe letras.",
           "alvo": "olho-ouvido-dedo",
           "mecanismo": "aparecer",
-          "detalhe": "Três quadrinhos aparecem um por vez: um teclado com letras, uma onda de som e um dedo tocando a tela"
+          "detalhe": "Aparecem em sequência o teclado, o microfone e a tela com o ponto de toque"
         },
         {
-          "ancora": "Em casa e na escola é assim:",
+          "ancora": "O teclado recebe letras.",
           "alvo": "helena",
           "pose": "apresentar",
           "expressao": "satisfeita"
         },
         {
-          "ancora": "a peça que enxerga.",
+          "ancora": "Onde fica o olhinho que capta a imagem?",
           "alvo": "helena",
           "pose": "escuta",
           "expressao": "curiosa",
           "pausaS": 3
         },
         {
-          "ancora": "A câmera, essa bolinha",
+          "ancora": "Aqui, nas costas do tablet!",
           "alvo": "lente-da-camera",
           "mecanismo": "contorno-progressivo",
           "detalhe": "A lente ganha um contorno nas costas do tablet"
         },
         {
-          "ancora": "A câmera, essa bolinha",
+          "ancora": "Aqui, nas costas do tablet!",
           "alvo": "helena",
           "pose": "apontar-d",
           "expressao": "satisfeita"
@@ -3183,7 +3178,7 @@
           "ancora": "Guardar a foto para ver depois!",
           "alvo": "galeria-de-fotos",
           "mecanismo": "mover",
-          "detalhe": "A foto da horta entra na galeria e abre de novo com um toque"
+          "detalhe": "A foto guardada se abre na tela inteira do tablet"
         },
         {
           "ancora": "Guardar a foto para ver depois!",
@@ -3196,9 +3191,21 @@
           "alvo": "debinha-crianca",
           "pose": "comemorar",
           "expressao": "satisfeita"
+        },
+        {
+          "ancora": "Agora imagine um convite falado.",
+          "alvo": "ondas-de-som",
+          "mecanismo": "aparecer",
+          "detalhe": "O convite falado aparece com duas escolhas por fazer, peça e programa"
+        },
+        {
+          "ancora": "Agora imagine um convite falado.",
+          "alvo": "helena",
+          "pose": "apresentar",
+          "expressao": "satisfeita"
         }
       ],
-      "terminaEm": "a foto da horta na galeria do tablet; a Debinha sorri para a câmera"
+      "terminaEm": "Helena mostra o convite de voz e as duas escolhas em aberto"
     },
     {
       "clipe": "computacao-explorador-a07-p03",
@@ -3218,7 +3225,7 @@
       ],
       "planos": [
         {
-          "ancora": "Pede também o aparelho certo.",
+          "ancora": "Qual aparelho você levaria para passear?",
           "plano": "medio-da-professora"
         },
         {
@@ -3236,7 +3243,7 @@
           "plano": "conjunto"
         },
         {
-          "ancora": "a máquina do caixa lê as listrinhas",
+          "ancora": "O leitor do caixa lê as listrinhas",
           "plano": "detalhe",
           "alvo": "caixa-do-mercado"
         },
@@ -3250,7 +3257,7 @@
           "alvo": "celular"
         },
         {
-          "ancora": "E para escrever a história comprida?",
+          "ancora": "E qual tem o teclado grande para escrever a história?",
           "plano": "comparacao"
         },
         {
@@ -3269,13 +3276,13 @@
       ],
       "eventos": [
         {
-          "ancora": "Pede também o aparelho certo.",
+          "ancora": "Qual aparelho você levaria para passear?",
           "alvo": "computador",
           "mecanismo": "aparecer",
-          "detalhe": "Três silhuetas de aparelhos, uma pequena, uma média e uma grande, ao lado da Helena"
+          "detalhe": "Helena pergunta olhando para a câmera"
         },
         {
-          "ancora": "Pede também o aparelho certo.",
+          "ancora": "Qual aparelho você levaria para passear?",
           "alvo": "helena",
           "pose": "apresentar",
           "expressao": "curiosa"
@@ -3296,7 +3303,7 @@
           "ancora": "vê nele o mapa do ônibus.",
           "alvo": "mapa-do-onibus",
           "mecanismo": "aparecer",
-          "detalhe": "Um ponto de ônibus; na tela do celular, um mapa com o ônibus chegando"
+          "detalhe": "Um ônibus percorre a linha azul do mapa na tela do celular"
         },
         {
           "ancora": "vê nele o mapa do ônibus.",
@@ -3317,13 +3324,13 @@
           "expressao": "satisfeita"
         },
         {
-          "ancora": "a máquina do caixa lê as listrinhas",
+          "ancora": "O leitor do caixa lê as listrinhas",
           "alvo": "caixa-do-mercado",
           "mecanismo": "trajeto",
           "detalhe": "Um pacote passa na frente do leitor do caixa; as listrinhas acendem, e o preço aparece num visor"
         },
         {
-          "ancora": "a máquina do caixa lê as listrinhas",
+          "ancora": "O leitor do caixa lê as listrinhas",
           "alvo": "helena",
           "pose": "apresentar",
           "expressao": "descoberta"
@@ -3338,8 +3345,8 @@
         {
           "ancora": "O celular, que é leve!",
           "alvo": "celular",
-          "mecanismo": "mover",
-          "detalhe": "O celular vai para a mochila da Debinha"
+          "mecanismo": "contorno-progressivo",
+          "detalhe": "A moldura destaca o celular inteiro e a Debinha comemora"
         },
         {
           "ancora": "O celular, que é leve!",
@@ -3348,7 +3355,7 @@
           "expressao": "satisfeita"
         },
         {
-          "ancora": "E para escrever a história comprida?",
+          "ancora": "E qual tem o teclado grande para escrever a história?",
           "alvo": "helena",
           "pose": "escuta",
           "expressao": "curiosa",
@@ -3358,7 +3365,7 @@
           "ancora": "O computador!",
           "alvo": "computador",
           "mecanismo": "troca-de-estado",
-          "detalhe": "As linhas da folha entram na tela grande do computador"
+          "detalhe": "A história aparece na tela do computador e uma moldura destaca o teclado"
         },
         {
           "ancora": "O computador!",
@@ -3370,7 +3377,7 @@
           "ancora": "o tamanho, as peças e o lugar",
           "alvo": "celular",
           "mecanismo": "comparar-lado-a-lado",
-          "detalhe": "Três figuras entram embaixo dos aparelhos: uma régua, um teclado e uma casinha com uma rua"
+          "detalhe": "Helena compara o mapa no celular com o texto na tela grande"
         },
         {
           "ancora": "o tamanho, as peças e o lugar",
@@ -3380,9 +3387,9 @@
         },
         {
           "ancora": "Agora é a sua vez!",
-          "alvo": "mesa-do-atelie",
+          "alvo": "horta",
           "mecanismo": "aparecer",
-          "detalhe": "Helena volta ao primeiro plano; ao fundo, a mesa do ateliê vazia"
+          "detalhe": "Helena mostra a horta e depois o pacote com o código de barras"
         },
         {
           "ancora": "Agora é a sua vez!",
@@ -3391,7 +3398,7 @@
           "expressao": "satisfeita"
         }
       ],
-      "terminaEm": "mesa do ateliê vazia ao fundo, sem aparelho escolhido; Helena passa a vez"
+      "terminaEm": "horta e mercado ao fundo, sem aparelho escolhido; Helena passa a vez"
     },
     {
       "clipe": "computacao-explorador-a08-p01",

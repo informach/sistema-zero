@@ -101,11 +101,18 @@ ATIVIDADE = {
                'Compare a altura do balão com a da estrela.'],
     ),
     (7, 0): dict(
+        prompt='Toque no aparelho para desenhar com o dedo.',
+        depois='Toque no programa para pintar o cartaz.',
         hints=['Para desenhar com o dedo, o aparelho precisa de quê?',
                'Veja qual programa tem um pincel.'],
     ),
     (7, 1): dict(
+        prompt='Para gravar um convite, toque na peça que recebe a voz.',
         tente='O pincel é para desenhos. Qual programa guarda sons?',
+    ),
+    (7, 2): dict(
+        depois='No mercado, qual aparelho lê as listrinhas do pacote?',
+        explanation='O tablet tem câmera e é fácil de levar. O leitor lê as listrinhas e o computador procura o preço.',
     ),
     (8, 0): dict(
         hints=['Por qual peça uma letra entra?',

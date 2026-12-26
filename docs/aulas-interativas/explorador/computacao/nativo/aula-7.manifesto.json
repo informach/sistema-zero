@@ -34,7 +34,7 @@
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
-                "prompt": "Pegue o aparelho para desenhar com o dedo.",
+                "prompt": "Toque no aparelho para desenhar com o dedo.",
                 "hints": [
                   "Para desenhar com o dedo, o aparelho precisa de quê?",
                   "Veja qual programa tem um pincel."
@@ -42,9 +42,9 @@
                 "config": {
                   "mechanic": "aula_exp_computacao",
                   "cena": "pintar",
-                  "historia": "Este é o computador do clube. Dá para tocar nele: a tela, o teclado, o mouse. Tudo o que dá para segurar com as mãos é aparelho, ou peça do aparelho. O nome disso é hardware. Agora olha o que o Dedé faz: ele abre um programa de música, e o computador toca uma canção. Depois ele fecha e abre um jogo de corrida, e o mesmo computador vira um jogo. “Ué, alguém trocou o computador por outro?” Não, Zappy: o aparelho continuou o mesmo. O que mudou foi o programa, as instruções que dão um trabalho para o aparelho. O nome do programa é software. É como um violão: ele é o mesmo, e a música muda. Aponte uma coisa nesta mesa que dá para segurar. O mouse, por exemplo! E, quando a música virou jogo, o que mudou: o aparelho ou o programa? O programa! O aparelho ficou na mesa, com um trabalho novo.",
+                  "historia": "Oi! Vamos descobrir um truque do Dedé? Este é o computador do clube. Olhe a tela, o teclado, o mouse. Essas peças que a gente pode tocar formam o aparelho. O nome disso é hardware. Agora olha o que o Dedé faz. Primeiro, ele abre um programa de música. Depois, fecha esse programa e abre um jogo de corrida. “Ué, alguém trocou o computador por outro?” Não, Zappy! O aparelho continuou o mesmo. O que mudou foi o programa. Ele dá instruções ao aparelho. O nome do programa é software. Qual dessas peças tem botões e uma rodinha? O mouse! E o jogo de corrida é uma peça ou um programa? Um programa! Agora toque no aparelho para desenhar com o dedo. Depois, escolha o programa para pintar o cartaz.",
                   "titulo": "O que dá para segurar",
-                  "depois": "Agora abra o programa para pintar o cartaz."
+                  "depois": "Toque no programa para pintar o cartaz."
                 },
                 "solution": {
                   "mechanic": "aula_exp_computacao",
@@ -63,12 +63,12 @@
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
-                "prompt": "Pegue a peça que recebe a voz.",
+                "prompt": "Para gravar um convite, toque na peça que recebe a voz.",
                 "hints": ["O teclado recebe letras.", "Procure o programa que guarda sons."],
                 "config": {
                   "mechanic": "aula_exp_computacao",
                   "cena": "gravar",
-                  "historia": "Cada trabalho pede um programa. E algumas peças do aparelho recebem coisas do mundo. Quando a Debinha tira uma foto da horta do clube, tem uma peça pequenininha que enxerga as plantas: a câmera. Só que a câmera, sozinha, não guarda nada. Quem guarda a foto é o programa de fotos, que coloca a imagem na galeria. Então, para cada trabalho, o aparelho precisa da peça certa e do programa certo. Em casa e na escola é assim: tem peça que recebe as letras, peça que recebe o som, peça que recebe o toque do dedo. Aponte, no tablet da Debinha, a peça que enxerga. A câmera, essa bolinha nas costas do tablet! E qual é o trabalho do programa de fotos? Guardar a foto para ver depois!",
+                  "historia": "Lembra do aparelho e do programa? Vamos juntar os dois para tirar uma foto! Quando a Debinha tira uma foto da horta do clube, ela usa uma peça do tablet que parece um olhinho. É a câmera. A câmera capta a imagem. O programa de fotos guarda a foto na galeria. E a Debinha pode abrir a foto de novo! A gente precisa da peça certa e do programa certo. O teclado recebe letras. O microfone recebe a voz. E a tela do tablet sente o toque do dedo. Onde fica o olhinho que capta a imagem? Aqui, nas costas do tablet! E qual é o trabalho do programa de fotos? Guardar a foto para ver depois! Agora imagine um convite falado. Toque na peça que recebe a voz. Depois, escolha o programa que grava o convite.",
                   "titulo": "A peça que enxerga",
                   "depois": "Escolha o programa para gravar o convite."
                 },
@@ -97,9 +97,9 @@
                 "config": {
                   "mechanic": "aula_exp_computacao",
                   "cena": "aparelhos",
-                  "historia": "Cada trabalho pede a peça e o programa certos. Pede também o aparelho certo. O celular é pequeno e cabe no bolso. A mãe da Debinha leva o dela para a rua e vê nele o mapa do ônibus. Já o computador do clube tem tela grande e teclado. Ele fica na mesa e ajuda a escrever uma história comprida. E tem computador onde a gente nem repara! No mercado, a máquina do caixa lê as listrinhas do pacote e mostra o preço. Agora pense: a Debinha vai passear e quer um mapa. Qual aparelho vai junto? O celular, que é leve! E para escrever a história comprida? O computador! A gente olha o tamanho, as peças e o lugar em que vai usar. Agora é a sua vez! Escolha o aparelho para desenhar um cartaz com o dedo.",
+                  "historia": "Qual aparelho você levaria para passear? O celular é pequeno e cabe no bolso. Quando saímos, a Debinha vê nele o mapa do ônibus. Já o computador do clube tem tela grande e teclado. Ele fica na mesa e ajuda a escrever uma história comprida. E no mercado? O leitor do caixa lê as listrinhas do pacote. O computador procura o preço e mostra no visor! Pense na Debinha saindo para passear. Qual aparelho vai junto? O celular, que é leve! E qual tem o teclado grande para escrever a história? O computador! A gente olha o tamanho, as peças e o lugar em que vai usar. Agora é a sua vez! Toque no aparelho para tirar fotos na horta. Depois, no mercado, escolha o que lê as listrinhas do pacote.",
                   "titulo": "Cada aparelho no seu lugar",
-                  "depois": "Agora estamos no mercado. Qual máquina lê o preço do pacote?"
+                  "depois": "No mercado, qual aparelho lê as listrinhas do pacote?"
                 },
                 "solution": {
                   "mechanic": "aula_exp_computacao",
@@ -107,7 +107,7 @@
                   "planos": [[0, 1]],
                   "ajuste": "Esse computador é grande e fica na mesa. Qual aparelho dá para carregar?",
                   "tente": "A televisão mostra programas. Qual máquina lê as listrinhas?",
-                  "explanation": "O tablet é leve e tem câmera. No mercado, o leitor do caixa mostra o preço."
+                  "explanation": "O tablet tem câmera e é fácil de levar. O leitor lê as listrinhas e o computador procura o preço."
                 }
               }
             }

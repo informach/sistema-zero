@@ -1020,3 +1020,22 @@
   fill: #ffcc4e;
   width: 23px;
 }
+.ix-clube .ix-digital {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  width: min(100%, 320px);
+}
+.ix-clube .ix-digital > svg {
+  width: 19%;
+  height: auto;
+  color: #144e90;
+}
+.ix-clube .ix-digital > svg.lucide-arrow-right {
+  width: 10%;
+  color: #22607c;
+}
+.ix-clube .ix-digital > svg:last-child {
+  width: 36%;
+}

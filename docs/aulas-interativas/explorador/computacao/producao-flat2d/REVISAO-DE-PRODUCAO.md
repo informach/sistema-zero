@@ -51,3 +51,10 @@ A sequência passa de selecionar pistas a ordenar passos, repetir, negar e divid
 ## Conferência das falas dos convidados
 
 Comparei os trechos com voz às pausas de boca nos pacotes reabertos das aulas 1 a 6. Ajustei as marcações de fonemas nas aulas 1, 4 e 5 e substituí MP4, legenda e pacote das três. O detector também sinaliza pausas de 240 ms com som para escuta antes da entrega. Mantive as gravações originais.
+
+## 7 · Aparelho ou programa?
+
+- No computador do Dedé mudam os programas e as peças continuam no lugar. A mesma horta aparece na foto da Debinha e na galeria. No mercado o leitor identifica o código e o computador procura o preço.
+- O convite de cada parte explica as duas escolhas. A criança pinta um cartaz, planeja a gravação de um convite e escolhe o que usar na horta e no caixa. Antes, a última fala voltava ao cartaz.
+- No jogo, os desenhos do cartaz e do convite mudam depois da seleção. O teste explorador-aparelhos.spec.ts em 390 × 844 errou e corrigiu cada uma das seis escolhas e chegou à conclusão da aula.
+- Conferi os sons e o movimento da boca ao entrar e sair a voz do Zappy. Corrigi o começo de “O mouse!” que entrava na pausa. Reabri o pacote com um EdAula e três EdSVG e verifiquei os 92 quadros de diálogo. MP4 com 5.428 quadros a 30 fps, −18,3 LUFS e pico de −2,4 dB. As duas emendas têm 3,22 s de silêncio. Entrega verificada por hash, aguardando validação editorial.
