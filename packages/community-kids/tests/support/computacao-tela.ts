@@ -25,11 +25,10 @@ export type Faixa = (typeof FAIXAS)[number]
 export type Nivel = (typeof NIVEIS)[number]
 
 /** O trecho do `jogos.js` que traduz a montagem na resposta que vai para a conta. */
-export const trechoDaResposta = (js: string) =>
-  js.slice(
-    js.indexOf('function answer('),
-    js.search(/let pending|\/\/ O que este nível tem de seu/),
-  )
+export function trechoDaResposta(js: string) {
+  const inicio = js.indexOf('function answer(')
+  return js.slice(inicio, js.indexOf('\n}\n', inicio) + 3)
+}
 
 interface Mensagem {
   type: string
@@ -180,6 +179,16 @@ export function abrirTela(faixa: Faixa, nivel: Nivel, inicio: { stars?: number; 
   }
 }
 export type Tela = ReturnType<typeof abrirTela>
+
+/** O Voltar e, onde a tela pergunta antes de sair, o Parar da janela. Diz se ela perguntou. */
+export async function sairDoJogo(tela: Tela) {
+  tela.botao('map')?.click()
+  await tela.esperar()
+  const parar = tela.page.querySelector<HTMLButtonElement>('dialog[open] [data-go="map"]')
+  parar?.click()
+  await tela.esperar()
+  return !!parar
+}
 
 /** Do mapa até a rodada, pelo caminho da criança. */
 export async function abrirRodada(tela: Tela, faixa: Faixa, jogo: number) {

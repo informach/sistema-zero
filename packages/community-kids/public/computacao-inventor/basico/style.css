@@ -13,7 +13,6 @@
 .chat,
 .group > div,
 .labline,
-.predict,
 .network,
 .network > div,
 .codecase {
@@ -374,21 +373,6 @@ small {
 .g3.r2 .group:first-of-type > div {
   grid-template-columns: 1fr 1fr;
 }
-.predict input {
-  display: block;
-  border-radius: 0.75rem;
-  border: 2px solid var(--edge);
-  width: 100%;
-  margin: 0.3rem auto;
-  font-size: max(16px, 1rem);
-  background: white;
-  padding: 0.6rem;
-  color: var(--ink);
-}
-.predict input {
-  width: 7rem;
-  margin: 0;
-}
 .labline {
   display: grid;
   grid-template-columns: 1.5fr 1fr 0.8fr 1fr 1.75fr 1fr;
@@ -414,7 +398,7 @@ small {
     padding: 0.6rem;
   }
 }
-@media (max-aspect-ratio: 1 / 1), (max-width: 740px) and (min-height: 556px) {
+@media (max-aspect-ratio: 1 / 1), (width < 40rem) {
   .screen,
   .photoGrid,
   .packets {
@@ -444,7 +428,6 @@ small {
   .token,
   .bank button {
     font-size: 1rem;
-    min-height: 39px;
   }
   .bucket {
     min-height: 4rem;
@@ -504,9 +487,6 @@ small {
   .line {
     padding: 0.22rem;
   }
-  button.line {
-    min-height: 2.35rem;
-  }
   .network {
     padding: 0.68rem;
   }
@@ -555,13 +535,11 @@ small {
 }
 button.line {
   gap: 0;
-  min-height: min(3rem, 10cqh);
 }
 .g0.r1 .bank button {
   min-height: 2.8rem;
 }
 .g0.r1 .slot {
-  min-height: 2.56rem;
   padding-block: 0.26rem;
 }
 .g0.r1 .controls {
@@ -573,7 +551,7 @@ button.line {
 .g0.r2 .board {
   gap: 0.6rem;
 }
-@media (max-aspect-ratio: 1 / 1), (max-width: 740px) and (min-height: 556px) {
+@media (max-aspect-ratio: 1 / 1), (width < 40rem) {
   .g0.r0 .screen {
     width: min(38cqh, 90%);
   }
@@ -584,9 +562,6 @@ button.line {
   .g0.r2 .controls:has(.group) .codecase,
   .g0.r2 .controls:has(.group) .cap {
     display: none;
-  }
-  button.line {
-    min-height: 2.51rem;
   }
   .g0.r2 .group {
     display: flex;
@@ -615,74 +590,6 @@ button.line {
   .g2.r2 .cap {
     display: none;
   }
-  @media (max-height: 780px) {
-    .group {
-      padding: 0.36rem;
-      gap: 0.28rem;
-    }
-    .note {
-      padding: 0.43rem;
-    }
-    .group button,
-    .token,
-    .phrases button {
-      min-height: 36px;
-      padding: 0.32rem;
-    }
-    .bucket {
-      min-height: 3.6rem;
-      padding: 0.3rem 0.65rem;
-    }
-    .arena .step {
-      padding: 0.32rem;
-      min-height: 37px;
-    }
-    .g0.r1 .sub,
-    .g0.r0 .cap,
-    .g1.r0 .board .sub,
-    .g1.r0 .controls .note,
-    .g3.r2 .sub,
-    .g2.r0 .cap,
-    .g2.r1 .note {
-      display: none;
-    }
-    .g1.r0 .network {
-      padding: 0.36rem;
-    }
-    .g1.r0 .network div {
-      gap: 0.12rem;
-    }
-    .g0.r1 .slot {
-      min-height: 2.3rem;
-    }
-    .g0.r1 .bank button {
-      min-height: 2.38rem;
-    }
-    .g0.r1 .line {
-      padding: 0.12rem;
-    }
-    .g0.r1 .group {
-      padding: 0.29rem;
-    }
-    .g0.r1 .group button {
-      min-height: 2.35rem;
-    }
-    .g0.r1 .controls,
-    .g0.r1 .board {
-      gap: 0.4rem;
-    }
-    .g3.r1 .screen,
-    .g2.r2 .screen {
-      width: 32cqh;
-    }
-    .g2.r2 .group,
-    .g3.r2 .group {
-      padding: 0.32rem;
-    }
-    .g2.r2 .group.wide > div {
-      grid-template-columns: 1fr 1fr;
-    }
-  }
 }
 @media (max-width: 365px) {
   .g0.r1 .slot {
@@ -697,180 +604,11 @@ button.line {
     width: 40cqh;
   }
 }
-@media (max-height: 640px) and (min-aspect-ratio: 1001 / 1000) and (min-width: 741px),
-  (max-height: 555px) and (min-aspect-ratio: 1001 / 1000) {
-  .g0.r1 .program {
-    grid-template-columns: 1fr 1fr;
-  }
-  .g0.r1 .program .slot {
-    margin: 0;
-    gap: 0.24rem;
-    font-size: 0.96rem;
-    padding: 0.23rem;
-  }
-  .program .slot b {
-    flex: none;
-  }
-  .program .slot .ic {
-    display: none;
-  }
-  .group {
-    gap: 0.32rem;
-    padding: 0.42rem;
-  }
-  .group button,
-  .bank button,
-  .phrases button,
-  .arena .step,
-  .token {
-    font-size: 1rem;
-    min-height: 2.74rem;
-    padding: 0.32rem;
-  }
-  .bucket {
-    min-height: 4rem;
-    padding: 0.4rem 0.66rem;
-  }
-  .note,
-  .codecase,
-  .network,
-  .chat > div {
-    padding: 0.46rem;
-  }
-  .g0.r2 .controls:has(.group) .codecase,
-  .g0.r0 .note {
-    display: none;
-  }
-  .g0.r2 button.line {
-    min-height: 2.15rem;
-    padding: 0.22rem;
-  }
-}
-@media (max-height: 470px) and (orientation: landscape) {
-  .arena .cap,
-  .g0.r1 .screen,
-  .g0.r1 .sub,
-  .g0.r2 .board .note,
-  .g1.r0 .note,
-  .g2.r1 .note {
-    display: none;
-  }
-  .bucket {
-    min-height: 3.55rem;
-    padding: 0.25rem 0.68rem;
-  }
-  .arena .sub b {
-    font-size: 1.13rem;
-  }
-  .group button,
-  .token,
-  .phrases button,
-  .g0.r1 .bank button,
-  .arena .step {
-    min-height: 2.36rem;
-    font-size: 0.98rem;
-  }
-  .g0.r1 .bank button .ic {
-    display: none;
-  }
-  .g0.r1 .controls,
-  .bank,
-  .program,
-  .phrases,
-  .group > div {
-    gap: 0.37rem;
-  }
-  .g0.r1 .slot {
-    min-height: 2.22rem;
-  }
-  .line {
-    padding: 0.09rem;
-  }
-  .g0.r2 button.line {
-    min-height: 1.87rem;
-    padding: 0.14rem;
-  }
-  .group {
-    padding: 0.25rem;
-    gap: 0.19rem;
-  }
-  .g2.r0 .screen {
-    width: 74cqh;
-  }
-  .g2.r2 .screen {
-    width: 70cqh;
-  }
-  .g2.r2 .group > div {
-    grid-template-columns: 1fr 1fr;
-  }
-  .g3.r1 .group > div {
-    grid-template-columns: 1fr 1fr;
-  }
-  .g3.r2 .sub {
-    display: none;
-  }
-  .chat {
-    gap: 0.38rem;
-  }
-  .chat .face {
-    width: 2.2rem;
-  }
-  .outcome .face {
-    display: none;
-  }
-}
-@media (max-height: 355px) and (orientation: landscape) {
-  .g0.r2 .board .sub {
-    display: none;
-  }
-  .arena .step {
-    min-height: 2.15rem;
-  }
-  .g0.r1 .bank button {
-    min-height: 2.11rem;
-    padding: 0.23rem;
-  }
-  .g0.r2 .line {
-    min-height: 1.82rem;
-    padding: 0.12rem;
-  }
-  .g3.r2 .screen {
-    width: 69cqh;
-  }
-}
-@media (max-height: 620px) and (orientation: portrait) {
-  .g0.r2 .sub {
-    display: none;
-  }
-  .g0.r2 .line {
-    min-height: 2.28rem;
-  }
-  .g0.r0 .screen {
-    display: none;
-  }
-  .g3.r2 .note {
-    display: none;
-  }
-}
 .g1 .group button:disabled:not(.on) {
   background: #edeaf8;
   color: #605478;
   border-color: #dfd7f6;
   box-shadow: 0 0.2rem #c6bbdb;
-}
-@media (max-height: 620px) and (orientation: portrait) {
-  .g0.r2 .codecase,
-  .g0.r2 .controls .note {
-    padding: 0.32rem;
-  }
-  .g0.r2 .cap,
-  .g2.r1 .sub {
-    display: none;
-  }
-  .g2.r1 .slot {
-    min-height: 2.75rem;
-    padding: 0.25rem 0.55rem;
-  }
 }
 .g0.r0 .board:has(.group) .screen {
   width: min(100%, 67cqh);
@@ -878,7 +616,7 @@ button.line {
 .g0.r0 .board .group > b {
   font-size: 1em;
 }
-@media (max-aspect-ratio: 1 / 1), (max-width: 740px) and (min-height: 556px), (max-height: 555px) {
+@media (max-aspect-ratio: 1 / 1), (width < 40rem) {
   .g0.r0 .board:has(.group) .screen {
     display: none;
   }
@@ -1098,7 +836,7 @@ button.line {
   background: #f8f7fd;
   box-shadow: none;
 }
-@media (max-width: 760px), (max-height: 680px) {
+@media (width < 40rem) {
   .pathway {
     padding: 0.5rem 0.56rem;
     font-size: 1rem;
@@ -1159,7 +897,7 @@ button.line {
     display: none;
   }
 }
-@media (max-width: 355px), (max-height: 385px) {
+@media (max-width: 355px) {
   .pathway {
     font-size: 0.95rem;
     padding: 0.38rem 0.25rem;
@@ -1190,19 +928,10 @@ button.line {
   background: #f2edff;
   overflow-wrap: anywhere;
 }
-.predict input:read-only {
-  color: #4c3871;
-  background: #f0ebfc;
-}
 .editHelp {
   color: #524877;
   text-align: center;
   font-size: 0.93rem;
-}
-@media (max-height: 660px) {
-  .editHelp {
-    display: none;
-  }
 }
 @media (min-height: 780px) and (max-aspect-ratio: 1 / 1) {
   .g0.r1:has(.bank:empty) .screen {

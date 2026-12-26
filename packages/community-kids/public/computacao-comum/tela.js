@@ -44,6 +44,32 @@ const choice = (k, l, on, cls = '', off = false, body = l) =>
     'aria-pressed="' + !!on + '"',
   )
 const star = (on) => icon('star', on ? 'gold' : '')
+/**
+ * Na Faísca e no Explorador quem joga ainda não lê bem: a voz acende a peça que está dizendo, o
+ * Voltar pergunta antes de sair, o Desfazer fica junto do plano e não há diário.
+ */
+const pequenos = /^(faisca|explorador)$/.test(document.documentElement.dataset.band)
+
+/** O retrato de uma pessoa da família, na idade da faixa: a `tela.ts` entrega em `images`. */
+const rosto = (nome, cl = 'face') =>
+  '<img class="' +
+  cl +
+  '" alt="" src="' +
+  images[nome.normalize('NFD').replace(/\p{M}/gu, '').toLowerCase()] +
+  '">'
+/** Uma previsão escrita numa janela. O que a pessoa digita vai para `studio.guess`. */
+const previsao = (rotulo, algarismos, travada, dica = '') =>
+  '<label class="predict">' +
+  rotulo +
+  ' <input data-estudo="guess" inputmode="numeric" autocomplete="off" maxlength="' +
+  algarismos +
+  '" value="' +
+  esc(studio.guess) +
+  '" placeholder="' +
+  dica +
+  '"' +
+  (travada ? ' readonly' : '') +
+  '></label>'
 
 /** Um botão da moldura, com o desenho do nível: vai no pé, na carta do fim ou numa janela. */
 const botao = (comando, nome, desenho, resto = {}) => ({
@@ -59,7 +85,9 @@ const nivel = {
   /** As classes do palco: é por elas que o CSS do nível conhece o jogo e a rodada. */
   classe: () => 'g' + id + ' r' + r,
   /** O cenário atrás das peças. */
-  lugar: 'lab',
+  lugar: () => 'lab',
+  /** Os testes e as anotações, no pé e no fim. A faixa que não tem diário diz `false`. */
+  diario: !pequenos,
   /** Os botões do alto do palco: `[comando, nome, desenho]`. */
   noPalco: () => [],
   /** Os botões ao lado de "Próxima rodada", depois do acerto. */
@@ -68,28 +96,51 @@ const nivel = {
   acao: () => ({ nome: action(), icone: actionIcon() }),
   /** Um comando que só este nível tem. Devolve `true` quando cuidou dele. */
   comando: () => false,
-  /** O mesmo, com uma janela aberta. */
-  naJanela() {},
+  /** Um comando da janela aberta. Devolve `true` quando já cuidou do foco. */
+  naJanela: () => false,
   /** A rodada acabou de abrir, com o rascunho ou do zero. */
   aoAbrir() {},
   aoErrar() {},
   aoGanhar() {},
   /** O que o Zappy diz enquanto o teste roda. */
   testando: () => msg.run,
+  /** A pergunta à vista. Quando a rodada tem duas, é uma lista, e a feita leva `fala.feita`. */
+  pergunta: () => row()[1],
+  dica: () => row()[2],
+  acerto: () => row()[3],
+  /** O nome do que a pessoa tocou: a voz diz antes do recado. */
+  tocou: () => '',
+  /** O que a voz lê na festa do fim, e a carta ao lado dela. */
+  festa: () => [games[id].ask],
+  carta: () => cartaDoFim(),
+  /** A pergunta que o adulto pode fazer depois do jogo `i`. */
+  paraPerguntar: (i) => games[i].ask,
   /** O que vai à conta para conferir. */
   responder: () => answer(id, r, s),
   /** O que o "Ouvir" lê além da pergunta e das alternativas. */
   leitura: () => '',
   /** Pelo teclado, onde o foco vai depois do comando `antes`. */
   foco: () => null,
-  /** O que a janela do adulto diz: `ajuda`, `notas` e `botoes()`. */
-  adulto: { ajuda: '', notas: [], botoes: () => [] },
+  /** O que a janela do adulto diz: `ajuda`, `notas`, `botoes()` e o que fica no navegador, em `guarda`. */
+  adulto: {
+    ajuda:
+      'Antes de testar, peça uma previsão. Depois comparem o que aconteceu com o esperado e identifiquem o primeiro ponto de diferença. Usem o diário para explicar a mudança.',
+    guarda: 'Os rascunhos e o diário',
+    notas: [],
+    /** Outras chaves, depois da narração. */
+    chaves: () => [],
+    /** O nível tem a conferência das habilidades da BNCC. */
+    bncc: true,
+    botoes: () => [],
+  },
   /** Os botões da carta do fim. */
   noFim: () => [],
   /** O que mais o jogo `i` anotou: `{ nome, linhas }`. */
   noDiario: () => [],
   /** Os passos do teste, para o diário. */
-  passos: () => [],
+  relato: () => [],
+  /** Os quadros do "Passo a passo", quando o nível tem um. */
+  quadros: () => [],
 }
 
 const root = document.querySelector('main'),
@@ -124,19 +175,37 @@ let id = -1,
   fim = false,
   aviso = null,
   /** A montagem antes de cada toque, para o Desfazer. */
-  passos = []
+  passos = [],
+  /** As frases que a voz está lendo. */
+  lidos = [],
+  /** A pessoa acabou de voltar a um jogo começado. */
+  voltando = false
 const row = () => games[id].rounds[r]
 const after = (i) =>
   games.map((_, j) => (i + 1 + j) % games.length).find((n) => data.stars[n] < 3) ?? -1
 const temRodadas = (i) => typeof novas !== 'undefined' && novas.tem(i)
 const exemplo = () => games[id].exemplos[r]
-const engano = (t) => fala.engano(id + '.' + r, t, row()[2], exemplo())
+const engano = (t) =>
+  fala.engano([id, r, [].concat(nivel.pergunta()).length].join('.'), t, nivel.dica(), exemplo())
+/** Um comando leva número ou nome: `pick:2`, `pick:R`. */
+const valor = (x) => (Number.isNaN(+x) ? x : +x)
 
 // ── A voz ──
 function voiceUI(v) {
   if (speaking === v) return
   speaking = v
+  acender()
   pintar()
+  if (modal.open && falada) moldura.por(modal, montarJanela().html)
+}
+/** Marca a peça do palco que a voz está dizendo. */
+function acender(texto) {
+  if (!pequenos) return
+  palco.querySelector('.falando')?.classList.remove('falando')
+  if (!texto) return
+  for (const el of palco.querySelectorAll('.arena :is(button, [role=group])'))
+    if ((el.dataset.voice || el.getAttribute('aria-label') || el.textContent) === texto)
+      return el.classList.add('falando')
 }
 function hush() {
   voice++
@@ -147,18 +216,21 @@ function speak(...texts) {
   if (!initial.narracao) return
   hush()
   voiceUI(true)
+  lidos = texts
   port.postMessage({ type: 'narrate', id: voice, texts })
 }
 // Ao abrir a rodada, a fala é curta. O botão Ouvir lê também as alternativas.
 function narration(completa = true) {
-  if (fim) return [games[id].ask]
-  if (s.won) return fala.ler(row()[1], say)
+  if (modal.open && falada) return falada
+  if (fim) return nivel.festa()
+  if (s.won) return fala.ler(nivel.pergunta(), say)
   return fala.ler(
     row()[0],
-    row()[1],
+    nivel.pergunta(),
     nivel.leitura(),
     completa && fala.opcoes(palco.querySelector('.arena')),
     say,
+    completa && pequenos && nivel.acao().nome,
   )
 }
 
@@ -206,13 +278,17 @@ function peDoJogo() {
     },
     botoes: [
       { nome: 'Recomeçar', acao: 'recomecar', desligado: parado, liga: { 'data-go': 'reset' } },
-      {
-        nome: 'Desfazer',
-        acao: 'desfazer',
-        desligado: parado || !!s.won || !passos.length,
-        liga: { 'data-go': 'back' },
-      },
-      { ...DIARIO, desligado: parado },
+      ...(pequenos
+        ? []
+        : [
+            {
+              nome: 'Desfazer',
+              acao: 'desfazer',
+              desligado: parado || !!s.won || !passos.length,
+              liga: { 'data-go': 'back' },
+            },
+          ]),
+      ...(nivel.diario ? [{ ...DIARIO, desligado: parado }] : []),
     ],
     acao: acaoDoPe(),
   }
@@ -233,6 +309,7 @@ function acaoDoPe() {
         nome: r === 2 ? 'Ver conquista' : 'Próxima rodada',
         papel: 'seguir',
         classe: 'main',
+        desligado: busy,
         liga: { 'data-go': 'next' },
       },
     ]
@@ -251,7 +328,7 @@ function acaoDoPe() {
 function pintar() {
   if (id < 0) return
   const parado = busy || !!pending
-  const { pergunta, resposta } = fala.partes(row()[1], say, tone)
+  const { pergunta, resposta } = fala.partes(nivel.pergunta(), say, tone)
   moldura.por(
     root,
     moldura.tela({
@@ -269,8 +346,8 @@ function pintar() {
           ? []
           : [
               {
-                nome: 'Ver exemplo',
-                nomeNoPe: 'Exemplo',
+                nome: pequenos ? 'Ver como' : 'Ver exemplo',
+                nomeNoPe: pequenos ? 'Ver como' : 'Exemplo',
                 papel: 'outro',
                 icone: 'ver',
                 desligado: parado,
@@ -279,7 +356,7 @@ function pintar() {
             ],
       adulto: { liga: { 'data-go': 'adult' }, desligado: parado },
       ...(fim
-        ? { fim: { cena, ouvir: ouvir(), carta: cartaDoFim() } }
+        ? { fim: { cena, ouvir: ouvir(), carta: nivel.carta() } }
         : {
             fala: {
               zappy: images[s.won ? 'celebrating' : tone ? 'thinking' : 'speaking'],
@@ -287,7 +364,7 @@ function pintar() {
               resposta,
               ouvir: ouvir(),
             },
-            lugar: nivel.lugar,
+            lugar: nivel.lugar(),
             palco: '<div data-fica></div>',
             solto: true,
             aviso,
@@ -317,9 +394,10 @@ function render() {
     '</div><div class="arena">' +
     scene() +
     '</div>'
-  // `source` só mostra de onde veio a informação: continua ligado depois do acerto.
+  // `source` só mostra de onde veio a informação, e `livre` abre uma janela: continuam ligados
+  // depois do acerto.
   if (s.won || parado)
-    for (const b of palco.querySelectorAll('.arena :is(button:not(.source), input)'))
+    for (const b of palco.querySelectorAll('.arena :is(button:not(.source, .livre), input)'))
       b.disabled = true
   fit()
   if (keyboard && !busy) focar(antes)
@@ -360,6 +438,11 @@ function tell(t, kind = 'tip', mark = '') {
 }
 
 // ── A rodada ──
+const DE_VOLTA = [
+  'Você parou na rodada 1. Vamos seguir?',
+  'Você parou na rodada 2. Vamos seguir?',
+  'Você parou na rodada 3. Vamos seguir?',
+]
 function persist() {
   if (s.won) return
   data.last = id
@@ -369,6 +452,7 @@ function persist() {
 function enter(n) {
   id = n
   const d = data.drafts[n]
+  voltando = !!d?.s || data.stars[n] % 3 > 0
   r = data.stars[n] % 3
   if (d && [0, 1, 2].includes(d.r) && d.r <= data.stars[n]) r = d.r
   abrirRodada(d?.r === r ? d.s : null)
@@ -383,7 +467,8 @@ function start(estado, calada = false) {
   aviso = null
   hush()
   bad = tone = ''
-  say = row()[1]
+  say = voltando && pequenos ? DE_VOLTA[r] : row()[1]
+  voltando = false
   s = { ...(temRodadas(id) ? novas.estado() : fresh()), ...estado }
   nivel.aoAbrir()
   persist()
@@ -392,13 +477,14 @@ function start(estado, calada = false) {
   if (!calada && data.auto) speak(...narration(false))
 }
 function log(ok, t) {
-  const passosDoTeste = nivel.passos()
+  if (!nivel.diario) return save()
+  const relato = nivel.relato()
   data.log.push({
     id,
     r,
     ok,
     t,
-    move: describe() + (passosDoTeste.length ? ' · ' + passosDoTeste.join(' / ') : ''),
+    move: describe() + (relato.length ? ' · ' + relato.join(' / ') : ''),
   })
   data.log = data.log.slice(-90)
   save()
@@ -421,16 +507,17 @@ function submit() {
   render()
   port.postMessage(pending)
 }
-function award() {
-  nivel.aoGanhar()
+/** Guardada a estrela, a conta devolve o que a criança escolheu para as próximas rodadas. */
+function award(guardado) {
+  nivel.aoGanhar(guardado)
   s.won = true
   passos = []
   aviso = null
   data.stars[id] = Math.max(data.stars[id], r + 1)
   delete data.drafts[id]
   if (data.stars[id] > r + 1 && r < 2) data.drafts[id] = { r: r + 1, s: null }
-  log(true, row()[3])
-  tell(row()[3], 'yes')
+  log(true, nivel.acerto())
+  tell(nivel.acerto(), 'yes')
 }
 async function animate(fn, count, done, ms = 430) {
   const tag = ++gen
@@ -481,22 +568,31 @@ function mexer(k, a, b) {
   if (cuidou) return pintar()
   persist()
   render()
-  if (data.auto && say !== row()[1]) speak(...[].concat(say))
+  if (!data.auto) return
+  const partes = [nivel.tocou(k, a, b), say === row()[1] ? '' : say].flat().filter(Boolean)
+  if (partes.length) speak(...partes)
 }
 
 // ── Os comandos: todo botão diz o seu em `data-go` ──
 function act(cmd) {
   const [k, a, b] = cmd.split(':')
   if (saving) return
+  if (k === 'listen') return speaking ? hush() : speak(...narration())
+  if (modal.open) {
+    hush()
+    return comandoDaJanela(cmd)
+  }
   if (pending) {
     if (k === 'retry') return submit()
-    if (k !== 'map' && k !== 'listen') return
-    if (k === 'map') pending = null
+    if (k !== 'map') return
   }
-  if (k === 'listen') return speaking ? hush() : speak(...narration())
   hush()
-  if (modal.open) return comandoDaJanela(cmd)
-  if (k === 'map') return map()
+  if (k === 'map') {
+    if (!pequenos || fim || s.won) return map()
+    // Quem sai no meio do teste volta para a montagem.
+    if (busy) start({ ...s }, true)
+    return show('sair')
+  }
   if (busy) return
   if (k === 'onward') return enter(after(id))
   if (k === 'again' || k === 'round') {
@@ -505,7 +601,7 @@ function act(cmd) {
     return abrirRodada(d?.r === r ? d.s : null)
   }
   if (janelas[k]) return show(k)
-  if (nivel.comando(k, +a, +b)) return
+  if (nivel.comando(k, valor(a), valor(b))) return
   if (id < 0 || fim) return
   if (k === 'reset') return recomecar()
   if (s.won) {
@@ -518,7 +614,7 @@ function act(cmd) {
   if (k === 'hint' || k === 'exemplo') {
     s.helped = true
     persist()
-    return tell(k === 'hint' ? row()[2] : exemplo(), 'tip', bad)
+    return tell(k === 'hint' ? nivel.dica() : exemplo(), 'tip', bad)
   }
   if (k === 'check') {
     aviso = null
@@ -526,7 +622,7 @@ function act(cmd) {
     delete s.feedback
     return check()
   }
-  mexer(k, +a, +b)
+  mexer(k, valor(a), valor(b))
 }
 document.addEventListener('pointerdown', () => (keyboard = false))
 document.addEventListener('keydown', (e) => {
@@ -537,11 +633,17 @@ document.addEventListener('click', (e) => {
   const b = e.target.closest('button[data-go]')
   if (b && !b.disabled) act(b.dataset.go)
 })
-// O que a pessoa escreve no diário e no fim: `data-nota` diz a lista, `data-de`, o jogo.
+// O que a pessoa escreve: `data-nota` diz onde guardar em `data` (e `data-de`, de qual jogo);
+// `data-estudo` é o campo do laboratório aberto.
 document.addEventListener('input', ({ target }) => {
-  const { nota, de } = target.dataset
+  const { nota, de, estudo } = target.dataset
+  if (estudo && studio) {
+    if (target.inputMode === 'numeric') target.value = target.value.replace(/[^0-9]/g, '')
+    studio[estudo] = target.value
+  }
   if (!nota) return
-  data[nota][de] = target.value
+  if (de === undefined) data[nota] = target.value
+  else data[nota][de] = target.value
   save()
 })
 
@@ -559,19 +661,21 @@ const explicacao = (i) => ({
 })
 const ondeFica = () =>
   persistent ? 'Fica no diário deste navegador.' : 'Vale só até fechar o jogo.'
-const cartaDoFim = () => [
-  { titulo: 'Desafio para explicar' },
-  { texto: games[id].ask },
-  explicacao(id),
-  { texto: ondeFica(), discreto: true },
-  { botoes: [...nivel.noFim(), DIARIO] },
-]
+function cartaDoFim() {
+  const botoes = [...nivel.noFim(), ...(nivel.diario ? [DIARIO] : [])]
+  return [
+    { titulo: 'Desafio para explicar' },
+    { texto: games[id].ask },
+    ...(nivel.diario ? [explicacao(id), { texto: ondeFica(), discreto: true }] : []),
+    ...(botoes.length ? [{ botoes }] : []),
+  ]
+}
 function terminar() {
   fim = true
   aviso = null
   pintar()
   root.querySelector('.kz-fim h2')?.focus({ preventScroll: true })
-  if (data.auto) speak(games[id].ask)
+  if (data.auto) speak(...nivel.festa())
 }
 
 // ── A conversa com a plataforma, que desenha o mapa ──
@@ -580,10 +684,8 @@ function map() {
   busy = fim = false
   aviso = null
   hush()
-  if (modal.open) modal.close()
-  janela = ''
-  anteriores.length = 0
-  studio = null
+  fecharJanelas()
+  pending = null
   id = -1
   bad = ''
   s = {}
@@ -616,7 +718,9 @@ port.onmessage = ({ data: reply }) => {
     return
   }
   if (reply.type === 'voice') {
-    if (reply.id === voice && reply.done) voiceUI(false)
+    if (reply.id !== voice) return
+    if (reply.done) voiceUI(false)
+    else acender(lidos[reply.index])
     return
   }
   if (reply.type === 'storage') {
@@ -628,7 +732,7 @@ port.onmessage = ({ data: reply }) => {
   busy = saving = false
   if (reply.saved) {
     pending = null
-    award()
+    award(reply)
   } else if (reply.invalid) {
     pending = null
     start({ helped: s.helped }, true)
@@ -640,36 +744,31 @@ port.onmessage = ({ data: reply }) => {
 }
 
 // ── As janelas ──
-let janela = ''
+let janela = '',
+  /** O que a voz lê na janela aberta, quando ela tem o seu Ouvir. */
+  falada = null
 /** As que ficaram embaixo: fechar esta volta para a anterior. */
 const anteriores = []
 const FECHAR = { 'data-go': 'close' }
 /**
  * As janelas do nível entram aqui: cada uma devolve o que a `moldura.janela` pede ou, no lugar do
- * `conteudo`, o `cru` (o HTML que só aquele jogo tem).
+ * `conteudo`, o `cru` (o HTML que só aquele jogo tem). Com `textos`, a janela tem o Ouvir ao lado do
+ * título; com `voltar: false`, só as ações dela.
  */
-const janelas = { adult: paraOAdulto, journal: diario, matrix: conferencia }
+const janelas = {
+  sair: querParar,
+  adult: paraOAdulto,
+  journal: diario,
+  matrix: conferencia,
+  inspect: passoAPasso,
+}
 
 function show(qual) {
   hush()
   const mesma = modal.open && janela === qual
   const rolagem = mesma ? modal.scrollTop : 0
   janela = qual
-  const { cru, conteudo, acoes = [], ...resto } = janelas[qual]()
-  const { classe, html } = moldura.janela({
-    fechar: FECHAR,
-    conteudo: conteudo ?? [{ cru: '<div class="do-jogo ' + qual + '">' + cru + '</div>' }],
-    acoes: [
-      ...acoes,
-      {
-        nome: anteriores.length ? 'Voltar' : id < 0 ? 'Voltar ao mapa' : 'Voltar ao jogo',
-        papel: 'outro',
-        icone: 'voltar',
-        liga: FECHAR,
-      },
-    ],
-    ...resto,
-  })
+  const { classe, html } = montarJanela()
   modal.className = classe
   modal.innerHTML = html
   if (!modal.open) {
@@ -679,13 +778,43 @@ function show(qual) {
   modal.scrollTop = rolagem
   if (keyboard && !mesma) modal.querySelector('.kz-janela__fechar').focus({ preventScroll: true })
 }
+function montarJanela() {
+  const { cru, conteudo, acoes = [], textos, voltar = true, ...resto } = janelas[janela]()
+  falada = textos ?? null
+  const casca = '<div class="do-jogo ' + janela + '">' + cru + '</div>'
+  return moldura.janela({
+    fechar: FECHAR,
+    conteudo: conteudo ?? (cru ? [{ cru: casca }] : []),
+    acoes: [
+      ...acoes,
+      ...(voltar
+        ? [
+            {
+              nome: anteriores.length ? 'Voltar' : id < 0 ? 'Voltar ao mapa' : 'Voltar ao jogo',
+              papel: 'outro',
+              icone: 'voltar',
+              liga: FECHAR,
+            },
+          ]
+        : []),
+    ],
+    ouvir: falada ? ouvir() : undefined,
+    ...resto,
+  })
+}
 function fechar() {
   studio = null
+  falada = null
   const antes = anteriores.pop()
   if (antes) return show(antes)
   modal.close()
   janela = ''
   port.postMessage({ type: 'janela', aberta: false })
+}
+/** Fecha tudo de uma vez, sem voltar para a janela de baixo. */
+function fecharJanelas() {
+  anteriores.length = 0
+  if (modal.open) fechar()
 }
 modal.oncancel = (e) => {
   e.preventDefault()
@@ -694,15 +823,21 @@ modal.oncancel = (e) => {
 function comandoDaJanela(cmd) {
   const [k, a, b] = cmd.split(':')
   if (k === 'close') return fechar()
+  if (k === 'map') return map()
   if (k === 'export') return saveJournal()
+  if (janela === 'inspect' && studio?.frames && /Frame$/.test(k)) {
+    studio.pos += k === 'nextFrame' ? 1 : -1
+    return show('inspect')
+  }
   if (k === 'auto') {
     data.auto = !data.auto
     save()
     show('adult')
   } else if (janelas[k]) {
     if (k !== janela) anteriores.push(janela)
+    studio = null
     return show(k)
-  } else if (!nivel.comando(k, +a, +b)) nivel.naJanela(k, +a, +b)
+  } else if (nivel.comando(k, valor(a), valor(b)) || nivel.naJanela(k, valor(a), valor(b))) return
   if (keyboard && modal.open)
     (
       modal.querySelector('[data-go="' + cmd + '"]:enabled') ||
@@ -711,21 +846,82 @@ function comandoDaJanela(cmd) {
     ).focus()
 }
 
+const GUARDADO = [
+  'O jogo fica guardado na rodada 1.',
+  'O jogo fica guardado na rodada 2.',
+  'O jogo fica guardado na rodada 3.',
+]
+function querParar() {
+  const titulo = 'Quer parar agora?'
+  return {
+    largura: 'comum',
+    titulo,
+    frase: GUARDADO[r],
+    textos: [titulo, GUARDADO[r]],
+    zappy: images.thinking,
+    voltar: false,
+    acoes: [
+      { nome: 'Continuar jogando', papel: 'seguir', icone: 'continuar', liga: FECHAR },
+      { nome: 'Parar', papel: 'outro', icone: 'parar', liga: { 'data-go': 'map' } },
+    ],
+  }
+}
+
+/** O teste por dentro, um quadro por vez. */
+function passoAPasso() {
+  studio ??= { pos: 0, frames: nivel.quadros() }
+  const { frames, pos } = studio
+  return {
+    largura: 'larga',
+    titulo: 'Passo a passo',
+    frase: `${games[id].title}, passo ${pos + 1} de ${frames.length}`,
+    cru: '<div aria-live="polite">' + frames[pos] + '</div>',
+    acoes: [
+      {
+        nome: 'Anterior',
+        papel: 'outro',
+        icone: 'voltar',
+        desligado: !pos,
+        liga: { 'data-go': 'prevFrame' },
+      },
+      {
+        nome: 'Próximo',
+        papel: 'outro',
+        icone: 'seguir',
+        iconeNoFim: true,
+        desligado: pos === frames.length - 1,
+        liga: { 'data-go': 'nextFrame' },
+      },
+    ],
+  }
+}
+
 const linhasDoJogo = (i) => ({
   linhas: [
-    {
-      titulo: 'O que se aprende',
-      texto: evidence[i].join('<br>'),
-      icone: 'aprender',
-      cor: 'roxo',
-    },
+    ...(roteiro.evidence
+      ? [
+          {
+            titulo: 'O que se aprende',
+            texto: roteiro.evidence[i].join('<br>'),
+            icone: 'aprender',
+            cor: 'roxo',
+          },
+        ]
+      : []),
     { titulo: 'Como ajudar', texto: games[i].adult, icone: 'ajudar', cor: 'rosa' },
-    { titulo: 'Para perguntar', texto: games[i].ask, icone: 'perguntar', cor: 'azul' },
+    { titulo: 'Para perguntar', texto: nivel.paraPerguntar(i), icone: 'perguntar', cor: 'azul' },
     { titulo: 'Na BNCC', texto: games[i].bncc, icone: 'caderno', cor: 'cinza' },
   ],
 })
 function paraOAdulto() {
   const outros = games.map((_, i) => i).filter((i) => i !== id)
+  const habilidades = {
+    nome: 'Conferir as habilidades da BNCC',
+    papel: 'outro',
+    icone: 'caderno',
+    liga: { 'data-go': 'matrix' },
+  }
+  const botoes = [...(nivel.adulto.bncc ? [habilidades] : []), ...nivel.adulto.botoes()]
   return {
     titulo: 'Para o adulto',
     frase: `Para ${idade}. São ${games.length} paradas, com três rodadas em cada uma.`,
@@ -744,26 +940,21 @@ function paraOAdulto() {
             },
           ]
         : []),
+      ...nivel.adulto.chaves(),
       { texto: nivel.adulto.ajuda },
       ...(id < 0
         ? outros.map(umaParada)
         : [{ recolhido: 'As outras paradas', dentro: outros.map(umaParada) }]),
-      {
-        botoes: [
-          {
-            nome: 'Conferir as habilidades da BNCC',
-            papel: 'outro',
-            icone: 'caderno',
-            liga: { 'data-go': 'matrix' },
-          },
-          ...nivel.adulto.botoes(),
-        ],
-      },
+      ...(botoes.length ? [{ botoes }] : []),
       ...nivel.adulto.notas.map((texto) => ({ texto, discreto: true })),
       {
-        texto: persistent
-          ? 'As estrelas ficam na conta. Os rascunhos e o diário ficam neste navegador.'
-          : 'As estrelas ficam na conta. Baixe o diário antes de sair.',
+        texto:
+          'As estrelas ficam na conta. ' +
+          (persistent
+            ? nivel.adulto.guarda + ' ficam neste navegador.'
+            : nivel.diario
+              ? 'Baixe o diário antes de sair.'
+              : nivel.adulto.guarda + ' duram até fechar a página.'),
         discreto: true,
       },
     ],
@@ -809,7 +1000,7 @@ function diario() {
       },
       ...(data.stars[pagina] === 3 ? [{ texto: games[pagina].ask }, explicacao(pagina)] : []),
       ...nivel.noDiario(pagina).map(({ nome, linhas }) => ({
-        recolhido: `${nome}: ${linhas.length} ${linhas.length === 1 ? 'teste' : 'testes'}`,
+        recolhido: linhas.length > 1 ? `${nome}: ${linhas.length} testes` : nome,
         dentro: linhas.toReversed().map((linha) => ({ texto: esc(linha) })),
       })),
       testes.length

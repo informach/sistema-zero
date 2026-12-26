@@ -224,21 +224,6 @@ function lunar({
           : ''
   return svg(box, sky + ground + g(x, 124, 1.06, car) + (plain ? '' : hud) + fx, 'race')
 }
-const face = (i) =>
-  svg(
-    '0 0 64 64',
-    dot(32, 32, 32, ['#ffdbab', '#dfd3ff', '#b6eef3'][i]) +
-      dot(32, 65, 21, ['#f06548', '#6847c7', '#119aa7'][i]) +
-      rect(10, 7, 44, 43, 18, dark) +
-      rect(14, 16, 36, 36, 16, ['#bf734b', '#e49759', '#ffc793'][i]) +
-      path('M13 29Q19 32 26 18Q40 28 51 23Q50 8 30 8Q12 8 13 29', dark) +
-      dot(24, 32, 2.3, dark) +
-      dot(40, 32, 2.3, dark) +
-      line('M27 41Q32 46 37 41', dark, 2.5) +
-      (i === 1 ? line('M17 30H29V37H17ZM34 30H47V37H34ZM29 32H34', dark, 2) : ''),
-    'face',
-  )
-
 const data = {
   stars: [...initial.stars],
   last: initial.last,
@@ -426,8 +411,7 @@ Object.assign(nivel, {
       ? [{ nome: 'Laboratório do placar', linhas: data.experiments }]
       : [],
   adulto: {
-    ajuda:
-      'Antes de testar, peça uma previsão. Depois comparem o que aconteceu com o esperado e identifiquem o primeiro ponto de diferença. Usem o diário para explicar a mudança.',
+    ...nivel.adulto,
     notas: [
       'A rede e as conversas são simuladas. Nenhuma mensagem é enviada. A revisão é individual. Uma troca real com mediação é opcional.',
     ],
@@ -481,11 +465,8 @@ function laboratorio() {
             '</b></div>',
         )
         .join('') +
-      '<label class="predict">Previsão <input data-previsao inputmode="numeric" maxlength="2" value="' +
-      x.guess +
-      '" ' +
-      (x.step ? 'readonly' : '') +
-      ' placeholder="0 a 33"></label><p role="status">' +
+      previsao('Previsão', 2, x.step > 0, '0 a 33') +
+      '<p role="status">' +
       (x.step === 3
         ? 'Total de ' +
           end +
@@ -510,11 +491,6 @@ function laboratorio() {
     ],
   }
 }
-document.addEventListener('input', ({ target }) => {
-  if (!studio || !target.matches('[data-previsao]')) return
-  target.value = target.value.replace(/[^0-9]/g, '')
-  studio.guess = target.value
-})
 function mexerNoLaboratorio(k, a) {
   const x = studio
   if (!x) return
@@ -977,14 +953,8 @@ function assemble() {
       ),
   )
 }
-const chat = (i, t) =>
-  '<div class="chat">' +
-  face(i) +
-  '<div><b>' +
-  ['Debinha', 'Dedé', 'Júlio'][i] +
-  '</b><p>' +
-  t +
-  '</p></div></div>'
+const chat = (nome, t) =>
+  '<div class="chat">' + rosto(nome) + '<div><b>' + nome + '</b><p>' + t + '</p></div></div>'
 const pieces = [
   'Vamos afastar o relógio?',
   'Você não testou direito.',
@@ -1016,7 +986,7 @@ function revision() {
         '</div>',
     )
     return block(
-      chat(0, chats[0]) +
+      chat('Debinha', chats[0]) +
         '<div class="screen ' +
         (a === 1 ? 'smallScreen' : '') +
         '">' +
@@ -1064,7 +1034,7 @@ function revision() {
         '</div>',
     )
   return block(
-    chat(0, chats[1]) +
+    chat('Debinha', chats[1]) +
       '<div class="screen smallScreen">' +
       lunar({ score: 8, clock: true, overlap: !s.tested, ice: true }) +
       '</div>' +
@@ -1094,14 +1064,14 @@ function opinions() {
   const [a, b, c] = s.picks
   if (!r)
     return block(
-      cap('users', 'Sala mediada') + chat(1, chats[2]) + chat(2, chats[3]),
+      cap('users', 'Sala mediada') + chat('Dedé', chats[2]) + chat('Júlio', chats[3]),
       cap('ear', 'O motivo de cada um') + group(0, 'Dedé', reasons) + group(1, 'Júlio', reasons),
     )
   if (r === 1)
     return block(
       (a < 0
         ? cap('users', 'Qual efeito você prefere?')
-        : chat(a === 1 ? 1 : 2, chats[a === 1 ? 2 : 3])) +
+        : chat(a === 1 ? 'Dedé' : 'Júlio', chats[a === 1 ? 2 : 3])) +
         '<div class="screen">' +
         lunar({ score: 8, x: 300, effect: a }) +
         '</div>',

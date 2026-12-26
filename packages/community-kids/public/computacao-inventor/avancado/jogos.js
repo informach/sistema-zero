@@ -1,12 +1,5 @@
 // Horta em Rede · Inventor · Avançado
-const { title, label, games, evidence, msg, articles, themes, alts, voiceCase } = roteiro
-const rep = (n, fn) => Array.from({ length: n }, (_, i) => fn(i)).join('')
-const icon = (k, cl = '') =>
-  '<svg class="ic ' +
-  cl +
-  '" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.45" stroke-linecap="round" stroke-linejoin="round">' +
-  icons[k] +
-  '</svg>'
+const { games, evidence, msg, articles, themes, alts, voiceCase } = roteiro
 const svg = (box, v, cl = 'art') =>
   '<svg xmlns="http://www.w3.org/2000/svg" class="' +
   cl +
@@ -223,13 +216,6 @@ function garden(
   )
 }
 
-const root = document.querySelector('main'),
-  modal = document.querySelector('dialog')
-const notebook = initial.drafts.notebook ?? {}
-let persistent = initial.storage
-const clip = (v, max) => (typeof v === 'string' ? v.slice(0, max) : '')
-const pages = (value, n) => games.map((_, i) => clip(value?.[i], n))
-const integer = (n, min, max) => Number.isInteger(n) && n >= min && n <= max
 const historyOf = (value) => (Array.isArray(value) ? value.slice(-24).map((x) => clip(x, 160)) : [])
 const editionOf = (x) =>
   integer(x?.topic, 0, 1) && x.topic === x.image && clip(x.head, 48).trim()
@@ -340,325 +326,6 @@ function save() {
   })
 }
 
-let id = -1,
-  r = 0,
-  s = {},
-  tone = '',
-  say = '',
-  busy = false,
-  gen = 0,
-  bad = '',
-  keyboard = false,
-  studio = null,
-  voice = 0
-const total = () => data.stars.reduce((a, b) => a + b, 0),
-  row = () => games[id].rounds[r]
-const teto = games.length * 3
-const after = (i) =>
-  games.map((_, j) => (i + 1 + j) % games.length).find((n) => data.stars[n] < 3) ?? -1
-const esc = (t) =>
-  String(t)
-    .replaceAll('&', '&amp;')
-    .replaceAll('<', '&lt;')
-    .replaceAll('>', '&gt;')
-    .replaceAll('"', '&quot;')
-const btn = (k, label, html, cls = '', dis = false, extra = '') =>
-  '<button type="button" class="' +
-  cls +
-  '" data-go="' +
-  k +
-  '" aria-label="' +
-  esc(label) +
-  '" ' +
-  (dis ? 'disabled ' : '') +
-  extra +
-  '>' +
-  html +
-  '</button>'
-const tool = (k, l, ic, cl = '', off = false) =>
-  btn(k, l, icon(ic) + '<span>' + l + '</span>', cl, off)
-const choice = (k, l, on, cls = '', off = false, body = l) =>
-  btn(
-    k,
-    l,
-    body,
-    cls + (on ? ' on' : '') + (bad === k ? ' bad' : ''),
-    off,
-    'aria-pressed="' + !!on + '"',
-  )
-const star = (on) => icon('star', on ? 'gold' : '')
-const stars = (n, play = false) =>
-  '<div class="stars" role="img" aria-label="' +
-  n +
-  ' de 3 estrelas">' +
-  rep(3, (i) => '<i class="' + (play && i === n ? 'now' : '') + '">' + star(i < n) + '</i>') +
-  '</div>'
-const zap = (m = 'happy') => '<img class="zap" alt="Zappy" src="' + images[m] + '">'
-let resetUndo = null
-let speaking = false
-
-function voiceUI(v) {
-  speaking = v
-  document.querySelectorAll('.listen').forEach((b) => {
-    b.innerHTML = icon(v ? 'pause' : 'volume-2') + '<span>' + (v ? 'Parar' : 'Ouvir') + '</span>'
-    b.setAttribute('aria-label', v ? 'Parar narração' : 'Ouvir')
-  })
-}
-function hush() {
-  voice++
-  if (speaking) port.postMessage({ type: 'stopNarration' })
-  voiceUI(false)
-}
-function speak(...texts) {
-  if (!initial.narracao) return
-  hush()
-  voiceUI(true)
-  port.postMessage({ type: 'narrate', id: voice, texts })
-}
-// Ao abrir a rodada, a fala é curta. O botão Ouvir lê também as alternativas.
-function narration(completa = true) {
-  if (modal.open) return [games[id].ask]
-  if (id < 0)
-    return [title, total() === teto ? msg.finish : msg.intro, ...games.map((g) => g.title)]
-  if (s.won) return fala.ler(row()[1], say)
-  return fala.ler(
-    row()[0],
-    row()[1],
-    voiceCase[id * 3 + r],
-    completa && fala.opcoes(root.querySelector('.arena')),
-    say,
-  )
-}
-const listen = () =>
-  !initial.narracao ? '' : tool('listen', 'Ouvir', 'volume-2', 'sun listen', busy)
-const diaryBtn = (className = 'journal') =>
-  tool('journal', 'Diário de testes', 'notebook-pen', className, busy)
-function map() {
-  gen++
-  busy = false
-  resetUndo = null
-  id = -1
-  bad = ''
-  s = {}
-  hush()
-  const n = data.last,
-    all = total() === teto && !data.drafts[n],
-    a = all ? 0 : data.stars[n] < 3 || data.drafts[n] ? n : after(n),
-    nextRound = data.drafts[a]?.r ?? data.stars[a] % 3,
-    v = all ? 'Jogar de novo' : total() || data.drafts[n] ? 'Continuar' : 'Começar'
-  root.className = 'map'
-  root.innerHTML =
-    '<header><div class="heading">' +
-    btn('exit', 'Voltar à trilha', icon('arrow-left'), 'back') +
-    '<div class="title"><small>' +
-    label +
-    '</small><h1>' +
-    title +
-    '</h1></div></div>' +
-    btn(
-      'open:' + a,
-      v + ' ' + games[a].title + ', rodada ' + (nextRound + 1),
-      zap() +
-        '<div><small>' +
-        v +
-        ' · ' +
-        (data.drafts[a] || data.stars[a] % 3 ? 'Rodada ' + (nextRound + 1) : a + 1) +
-        '</small><strong>' +
-        games[a].title +
-        '</strong></div>' +
-        icon('arrow-right'),
-      'jump',
-    ) +
-    diaryBtn('mapDiary') +
-    '<div class="tools"><b class="total">' +
-    star(true) +
-    total() +
-    ' / ' +
-    teto +
-    '</b>' +
-    diaryBtn() +
-    tool('adult', 'Para o adulto', 'users', 'adult', busy) +
-    listen() +
-    '</div></header><section class="lanes">' +
-    games
-      .map((game, i) => {
-        const n = data.stars[i],
-          here = data.drafts[i]?.r ?? n % 3
-        return btn(
-          'open:' + i,
-          i + 1 + '. ' + game.title + ', ' + n + ' de 3 estrelas. ' + game.stops.join(', '),
-          badge(i) +
-            '<div class="name"><small>' +
-            game.area +
-            '</small><strong>' +
-            game.title +
-            '</strong></div><div class="trail">' +
-            game.stops
-              .map(
-                (t, j) =>
-                  '<div class="stop ' +
-                  (j === here && a === i && !all ? 'here' : n > j ? 'passed' : '') +
-                  '"><i>' +
-                  icon(n > j && !(j === here && a === i && !all) ? 'check' : game.icons[j]) +
-                  '<b>' +
-                  (j + 1) +
-                  '</b></i><span>' +
-                  t +
-                  '</span></div>',
-              )
-              .join('') +
-            '</div>' +
-            stars(n) +
-            icon('chevron-right', 'nextIcon'),
-          'lane lane' + i + (a === i && !all ? ' active' : ''),
-        )
-      })
-      .join('') +
-    '</section>'
-}
-function persist() {
-  if (!s.won) {
-    data.last = id
-    data.drafts[id] = { r, s: { ...s } }
-    save()
-  }
-}
-function enter(n) {
-  id = n
-  const d = data.drafts[n]
-  r = data.stars[n] % 3
-  if (d && [0, 1, 2].includes(d.r) && d.r <= data.stars[n]) r = d.r
-  start(d?.r === r ? d.s : null)
-}
-function start(state, silent = false) {
-  gen++
-  busy = false
-  hush()
-  resetUndo = null
-  bad = tone = ''
-  say = row()[1]
-  s = { ...(novas.tem(id) ? novas.estado() : fresh()), ...state }
-  persist()
-  render()
-  if (keyboard) {
-    const h = root.querySelector('h2')
-    ;(h.offsetHeight ? h : root.querySelector('.back')).focus()
-  }
-  if (!silent && data.auto) speak(...narration(false))
-}
-function render() {
-  const prev = document.activeElement?.dataset.go,
-    win = s.won,
-    g = games[id]
-  const canInspect = !busy && !pending && s.tested && (id === 0 || (id === 1 && r > 0))
-  const instructions = win ? (r === 2 ? 'Ver conquista' : 'Continuar') : action()
-  root.className = 'play mission h' + id + ' r' + r + (win ? ' won' : '')
-  root.innerHTML =
-    '<header>' +
-    btn('map', 'Voltar ao mapa', icon('arrow-left'), 'back', saving) +
-    '<div class="tag"><b>' +
-    (id + 1) +
-    '</b><div><small>' +
-    label +
-    '</small><h1>' +
-    g.title +
-    '</h1></div></div>' +
-    stars(r + (win ? 1 : 0), !win) +
-    '<div class="tools">' +
-    diaryBtn() +
-    tool('adult', 'Para o adulto', 'users', 'adult', busy) +
-    listen() +
-    '</div></header><div class="say">' +
-    zap(win ? 'celebrating' : tone ? 'thinking' : 'speaking') +
-    '<div class="bubble ' +
-    tone +
-    '">' +
-    fala.balao(row()[1], say, tone) +
-    '</div></div><section class="stage"><div class="stageTitle"><h2 tabindex="-1">' +
-    row()[0] +
-    '</h2>' +
-    (canInspect
-      ? tool('inspect', 'Passo a passo', 'step-forward', 'traceBtn')
-      : id === 0 && !r && !busy
-        ? tool('probe', 'Testar blocos', 'flask-conical', 'traceBtn')
-        : '') +
-    '</div><div class="arena">' +
-    scene() +
-    '</div></section><footer>' +
-    (pending
-      ? tool('retry', saving ? 'Guardando…' : 'Tentar de novo', 'rotate-ccw', 'main', saving)
-      : (win
-          ? id === 0 && r === 2
-            ? tool('lab', 'Laboratório', 'flask-conical')
-            : id === 1 && r === 2
-              ? tool('valves', 'Laboratório', 'flask-conical')
-              : id === 5 && r === 2
-                ? tool('files', 'Baixar', 'download')
-                : ''
-          : tool('hint', 'Dica', 'lightbulb', 'sun', busy) +
-            tool('exemplo', 'Ver exemplo', 'play', 'recover', busy) +
-            (resetUndo
-              ? tool('recover', 'Desfazer', 'undo-2', 'recover')
-              : btn(
-                  'reset',
-                  'Reiniciar rodada',
-                  icon('rotate-ccw'),
-                  'reset',
-                  busy,
-                  'title="Reiniciar rodada"',
-                ))) +
-        tool(
-          win ? 'next' : 'check',
-          instructions,
-          win ? 'arrow-right' : actionIcon(),
-          'main',
-          busy,
-        )) +
-    '</footer>'
-  if (pending)
-    for (const b of root.querySelectorAll(
-      'button:not([data-go=retry]):not([data-go=map]):not([data-go=listen])',
-    ))
-      b.disabled = true
-  if (win || busy || pending)
-    for (const b of root.querySelectorAll('.arena button')) b.disabled = true
-  if (speaking) voiceUI(true)
-  fit()
-  if (keyboard && !busy) {
-    const target = prev?.startsWith('add:')
-      ? !fullProgram()
-        ? '.library button:enabled'
-        : '.main:enabled'
-      : prev === 'simulate' && s.tested
-        ? '.line:enabled'
-        : null
-    const el =
-      root.querySelector(win ? '.main' : '.bad:enabled') ||
-      (target && root.querySelector(target)) ||
-      root.querySelector('[data-go="' + prev + '"]:enabled') ||
-      root.querySelector('.arena button:enabled')
-    el?.focus({ preventScroll: true })
-    if (el?.closest('.arena')) el.scrollIntoView({ block: 'nearest' })
-  }
-}
-function tell(t, kind = 'tip', mark = '') {
-  say = t
-  tone = kind
-  bad = mark
-  render()
-  if (data.auto && t !== msg.run) speak(...[].concat(t))
-}
-const exemplo = () => games[id].exemplos[r]
-const engano = (t) => fala.engano(id + '.' + r, t, row()[2], exemplo())
-function log(ok, t) {
-  data.log.push({ id, r, ok, t, move: describe() })
-  data.log = data.log.slice(-90)
-  save()
-}
-function fail(t, k = '') {
-  log(false, t)
-  tell(engano(t), 'oops', k)
-}
 // Somente identificadores de alternativas do manifesto passam à API.
 function answer(i, j, state) {
   if (novas.tem(i)) return novas.responder(i, j, state)
@@ -700,695 +367,6 @@ function answer(i, j, state) {
       throw Error('Atividade desconhecida')
   }
 }
-let pending = null,
-  saving = false
-function win() {
-  if (data.stars[id] > r) return award()
-  pending = {
-    type: 'submit',
-    game: id,
-    round: r,
-    answer: answer(id, r, { ...s, image: data.edition?.image }),
-    helped: !!s.helped,
-  }
-  submit()
-}
-function submit() {
-  saving = true
-  busy = true
-  say = 'Guardando a estrela…'
-  tone = bad = ''
-  render()
-  port.postMessage(pending)
-}
-port.onmessage = ({ data: reply }) => {
-  if (reply.type === 'boletimErro') {
-    const error = 'Não foi possível baixar a edição. Tente novamente.'
-    if (modal.open) {
-      const info = document.createElement('p')
-      info.textContent = error
-      info.setAttribute('role', 'alert')
-      modal.prepend(info)
-      modal.scrollTop = 0
-    } else if (id >= 0) tell(error, 'oops')
-    return
-  }
-  if (reply.type === 'voice') {
-    if (reply.id === voice && reply.done) voiceUI(false)
-    return
-  }
-  if (reply.type === 'storage') {
-    persistent = false
-    return
-  }
-  if (reply.type === 'bncc') {
-    if (!modal.open || !modal.classList.contains('matrix')) return
-    const message = modal.querySelector('p')
-    if (!reply.html) {
-      message.textContent = 'Não foi possível abrir a conferência agora.'
-      return
-    }
-    const frame = document.createElement('iframe')
-    frame.title = 'Conferência da BNCC'
-    frame.setAttribute('sandbox', 'allow-scripts')
-    frame.srcdoc = reply.html
-      .replace('/*fontes*/', () => document.getElementById('fontes').textContent)
-      .replace('<html lang="pt-BR">', '<html lang="pt-BR" data-faixa="horta">')
-    message.replaceWith(frame)
-    return
-  }
-  if (!saving || reply.game !== id || reply.round !== r) return
-  busy = saving = false
-  if (reply.saved) {
-    pending = null
-    award()
-  } else if (reply.invalid) {
-    pending = null
-    start({ helped: s.helped }, true)
-    tell('O jogo mudou. Vamos refazer esta rodada?', 'oops')
-  } else {
-    tell('Não consegui guardar a estrela. Vamos tentar de novo?', 'oops')
-    if (keyboard) root.querySelector('[data-go=retry]').focus()
-  }
-}
-function coverage() {
-  modal.className = 'matrix'
-  modal.setAttribute('aria-label', 'Conferência da BNCC')
-  modal.innerHTML =
-    btn('adult', 'Voltar para o adulto', icon('arrow-left') + 'Para o adulto', 'backAdult') +
-    '<p>Abrindo a conferência…</p>'
-  modal.scrollTop = 0
-  port.postMessage({ type: 'bncc' })
-}
-window.addEventListener('message', (event) => {
-  if (
-    modal.open &&
-    modal.className === 'matrix' &&
-    event.source === modal.querySelector('iframe')?.contentWindow &&
-    event.data?.type === 'observacoes'
-  )
-    port.postMessage({ type: 'observacoes', text: event.data.text })
-})
-function award() {
-  if (id === 5 && !r) data.edition = draft()
-  if (id === 5 && r === 2) data.issues.push({ ...draft() })
-  s.won = true
-  data.stars[id] = Math.max(data.stars[id], r + 1)
-
-  delete data.drafts[id]
-  if (data.stars[id] > r + 1 && r < 2) data.drafts[id] = { r: r + 1, s: null }
-  log(true, row()[3])
-  tell(row()[3], 'yes')
-}
-async function animate(fn, count, done, ms = 430) {
-  const tag = ++gen
-  busy = true
-  bad = ''
-  tone = ''
-  say = msg.run
-  render()
-  for (let i = 0; i < count; i++) {
-    await new Promise((resolve) =>
-      setTimeout(resolve, matchMedia('(prefers-reduced-motion: reduce)').matches ? 65 : ms),
-    )
-    if (tag !== gen) return
-    fn(i)
-    render()
-  }
-  busy = false
-  persist()
-  done()
-}
-function act(cmd) {
-  const [k, a, b] = cmd.split(':')
-  if (saving) return
-  if (pending) {
-    if (k === 'retry') return submit()
-    if (k !== 'map' && k !== 'listen') return
-    if (k === 'map') pending = null
-  }
-  if (k === 'exit') return port.postMessage({ type: 'exit' })
-  if (k === 'listen') return speaking ? hush() : speak(...narration())
-  hush()
-  if (modal.open) return dialogAction(k, +a, +b)
-  if (k === 'map') {
-    const n = id
-    map()
-    if (keyboard) root.querySelector('.lane' + n).focus()
-    return
-  }
-  if (busy) return
-  if (k === 'open') return enter(+a)
-  if (
-    k === 'journal' ||
-    k === 'adult' ||
-    k === 'valves' ||
-    k === 'lab' ||
-    k === 'inspect' ||
-    k === 'probe' ||
-    k === 'sources' ||
-    k === 'wall'
-  )
-    return show(k)
-  if (k === 'files') return downloadIssue()
-  if (id < 0) return
-  if (s.won) {
-    if (k === 'next') {
-      if (r === 2) return show('prize')
-      r++
-      start()
-    }
-    return
-  }
-  if (k === 'recover' && resetUndo)
-    return start({ ...resetUndo, helped: s.helped || resetUndo.helped })
-  if (k === 'reset') {
-    const old = s
-    start({ helped: s.helped }, true)
-    resetUndo = old
-    tell(msg.restart, 'info')
-    return
-  }
-  if (k === 'hint') {
-    s.helped = true
-    persist()
-    return tell(row()[2], 'tip', bad)
-  }
-  if (k === 'exemplo') {
-    s.helped = true
-    persist()
-    return tell(exemplo(), 'tip', bad)
-  }
-  if (k === 'check') {
-    if (!ready()) return tell(falta(), 'info')
-    resetUndo = null
-    check()
-    return
-  }
-  if (k === 'hear' || k === 'headline' || k === 'review') return move(k, +a, +b)
-  resetUndo = null
-  tone = bad = ''
-  say = row()[1]
-  if (move(k, +a, +b)) return
-  persist()
-  render()
-  if (data.auto && say !== row()[1]) speak(say)
-}
-document.addEventListener('pointerdown', () => (keyboard = false))
-document.addEventListener('keydown', (e) => {
-  keyboard = true
-  if (e.key === 'Escape' && !modal.open && id >= 0) act('map')
-})
-document.addEventListener('click', (e) => {
-  const b = e.target.closest('button[data-go]')
-  if (b && !b.disabled) act(b.dataset.go)
-})
-modal.oncancel = (e) => {
-  e.preventDefault()
-  act('close')
-}
-function fit() {
-  const a = root.querySelector('.arena')
-  if (!a) return
-  let z = 1
-  a.style.removeProperty('--fit')
-  for (let i = 0; i < 5; i++) {
-    const excess = a.scrollHeight - a.clientHeight
-    if (excess < 2 || z <= 0.77) break
-    z = Math.max(0.77, (z * a.clientHeight) / (a.scrollHeight + 3))
-    a.style.setProperty('--fit', z)
-  }
-}
-window.addEventListener('resize', fit)
-document.fonts.ready.then(fit)
-
-let returnTo = ''
-function show(mode) {
-  hush()
-  const back = btn('close', 'Fechar', icon('x'), 'close')
-  let html = '',
-    name = ''
-  if (mode === 'probe') {
-    name = 'Testar blocos'
-    if (!studio) studio = { n: 0, state: 'Sem gota' }
-    html =
-      '<h2>' +
-      name +
-      '</h2><p>Crie uma gota. Depois programe a queda e a retirada. Teste as etapas em sequência.</p><div aria-live="polite">' +
-      cloudBoard(studio.n) +
-      note(studio.state, 'signal') +
-      '</div><div class="steps">' +
-      [2, 0, 1]
-        .map((i) => tool('probeRun:' + i, sets[0][i], ['arrow-right', 'check', 'plus'][i]))
-        .join('') +
-      '</div><p>Experimente retirar a gota ainda no alto. O que acontece?</p><div class="actions">' +
-      tool('restartProbe', 'Recomeçar', 'rotate-ccw') +
-      tool('close', 'Montar programa', 'arrow-right', 'main') +
-      '</div>'
-  }
-  if (mode === 'inspect') {
-    name = 'Passo a passo'
-    if (!studio) studio = { pos: 0, frames: traceFrames() }
-    html = inspectBody()
-  }
-  if (mode === 'sources') {
-    name = 'Pesquisa extra'
-    html =
-      '<h2>' +
-      name +
-      '</h2><p>Pesquisa opcional. Os pontos do jogo são fictícios. Abra um localizador em nova aba e confira o tipo de material, o ponto e o horário. É preciso ter internet.</p>' +
-      refs +
-      '<p>Se fizer a pesquisa, anote o ponto público, a fonte e a data. Não escreva o endereço de casa nem mexa em pilha estufada ou vazando.</p><label>Minha pesquisa<textarea maxlength="440" rows="4" placeholder="Ponto público, materiais, fonte e data">' +
-      esc(data.fieldwork || '') +
-      '</textarea></label><small>O registro fica no diário da atividade 5.</small>' +
-      tool('close', 'Voltar', 'arrow-left')
-  }
-  if (mode === 'headline') {
-    name = 'Editar a capa'
-    html =
-      '<h2>' +
-      name +
-      '</h2><p>Escreva um título sobre ' +
-      themes[s.picks[0]].toLowerCase() +
-      '. Não inclua nomes ou informações pessoais.</p><label>Título da capa<input maxlength="48" id="headline" value="' +
-      esc(s.custom || headlines[s.picks[0]][s.picks[2]] || '') +
-      '"></label><label>Minha observação · opcional<textarea maxlength="180" rows="3" id="caption" placeholder="O que você descobriu ao testar?">' +
-      esc(s.caption || '') +
-      '</textarea></label><small>Confira sua observação no simulador. O áudio lê o texto do simulador.</small>' +
-      tool('apply', 'Aplicar à capa', 'check', 'main')
-  }
-  if (mode === 'review') {
-    name = 'Revisar edição'
-    html =
-      '<h2>' +
-      name +
-      '</h2>' +
-      issue(draft(), true) +
-      (initial.narracao ? tool('hear', 'Ouvir texto base', 'volume-2', 'extra') : '') +
-      tool('rewrite', 'Voltar à capa', 'pencil', 'extra') +
-      tool('approve', 'Revisei a edição', 'check', 'main')
-  }
-  if (mode === 'wall') {
-    name = 'Mural local'
-    html =
-      '<h2>' +
-      name +
-      '</h2><p>As edições ficam neste aparelho. A turma só recebe a página se um adulto a compartilhar no canal autorizado.</p>' +
-      data.issues
-        .map(
-          (v, i) =>
-            '<details><summary>Edição ' +
-            (i + 1) +
-            ' · ' +
-            esc(v.head) +
-            '</summary>' +
-            issue(v, true) +
-            tool('files:' + i, 'Baixar página', 'download') +
-            '</details>',
-        )
-        .reverse()
-        .join('') +
-      tool('close', 'Voltar', 'arrow-left')
-  }
-  if (mode === 'prize') {
-    const n = after(id)
-    name = total() === teto ? 'Missão completa!' : 'Atividade concluída!'
-    html =
-      zap('celebrating') +
-      '<h2>' +
-      name +
-      '</h2>' +
-      stars(3) +
-      '<p>' +
-      games[id].title +
-      ' · ' +
-      total() +
-      ' de ' +
-      teto +
-      ' estrelas</p><div class="ask"><b>Desafio para explicar</b><p>' +
-      games[id].ask +
-      '</p>' +
-      listen() +
-      '<label>Minha explicação <span>· opcional</span><textarea class="response" rows="2" maxlength="420" placeholder="Eu testaria…">' +
-      esc(data.answers[id] ?? '') +
-      '</textarea></label><small>' +
-      (persistent ? 'Fica no diário deste navegador.' : 'Disponível nesta sessão.') +
-      '</small></div>' +
-      (id === 0
-        ? tool('lab', 'Testar outro intervalo', 'flask-conical', 'extra')
-        : id === 1
-          ? tool('valves', 'Testar outra leitura', 'flask-conical', 'extra')
-          : id === 5
-            ? tool('wall', 'Abrir mural local', 'newspaper', 'extra')
-            : id === 4
-              ? tool('sources', 'Pesquisa extra', 'book-open', 'extra')
-              : '') +
-      '<div class="actions">' +
-      tool('home', 'Mapa', 'layout-grid') +
-      tool(
-        n < 0 ? 'journal' : 'open:' + n,
-        n < 0 ? 'Meu diário' : 'Próxima atividade',
-        n < 0 ? 'notebook-pen' : 'arrow-right',
-        'main',
-      ) +
-      '</div>'
-  }
-  if (mode === 'adult') {
-    name = 'Horta em Rede'
-    html =
-      '<small>' +
-      label +
-      '</small><h2>' +
-      name +
-      '</h2><p>11 e 12 anos · ' +
-      games.length +
-      ' atividades · ' +
-      teto +
-      ' rodadas</p>' +
-      (initial.narracao
-        ? '<label><input type="checkbox" ' +
-          (data.auto ? 'checked' : '') +
-          '> Narrar as rodadas automaticamente</label>'
-        : '') +
-      '<p>Antes de testar, peça uma previsão. Depois comparem o que aconteceu com o esperado e identifiquem o primeiro ponto de diferença. Usem o diário para explicar a mudança.</p>' +
-      tool('bncc', 'Conferir as habilidades da BNCC', 'book-open') +
-      games
-        .map(
-          (v, i) =>
-            '<details><summary>' +
-            (i + 1) +
-            '. ' +
-            v.title +
-            ' · ' +
-            data.stars[i] +
-            '/3</summary><b>' +
-            v.bncc +
-            '</b><p>' +
-            v.adult +
-            '</p><ol>' +
-            evidence[i].map((t) => '<li>' + t + '</li>').join('') +
-            '</ol><p>' +
-            v.ask +
-            '</p></details>',
-        )
-        .join('') +
-      '<p>O mural e as medições são locais. A atividade é individual. A colaboração real, a consulta externa e a circulação autorizada são extensões opcionais com mediação.</p><p>' +
-      (persistent
-        ? 'As estrelas ficam na conta. Rascunhos e diário ficam neste navegador.'
-        : 'As estrelas ficam na conta. Baixe o diário antes de sair.') +
-      '</p>' +
-      tool('lab', 'Laboratório da chuva', 'flask-conical', 'extra') +
-      tool('valves', 'Laboratório da rega', 'flask-conical', 'extra') +
-      tool('sources', 'Fontes para descarte', 'book-open', 'extra') +
-      tool('journal', 'Diário de testes', 'notebook-pen', 'extra') +
-      (data.issues.length ? tool('wall', 'Mural da turma', 'newspaper', 'extra') : '') +
-      tool('close', 'Voltar', 'arrow-left', 'main')
-  }
-  if (mode === 'journal') {
-    name = 'Diário de testes'
-    const idx = id < 0 ? data.last : id
-    html =
-      '<small>Horta em Rede · ' +
-      total() +
-      ' de ' +
-      teto +
-      ' estrelas</small><h2>' +
-      name +
-      '</h2><p>Anote sua hipótese e compare com o resultado. Evite dados pessoais. ' +
-      (persistent
-        ? 'O diário fica neste navegador.'
-        : 'Baixe o diário antes de fechar esta página.') +
-      '</p><label>Atividade<select>' +
-      games
-        .map(
-          (v, i) =>
-            '<option value="' +
-            i +
-            '" ' +
-            (i === idx ? 'selected' : '') +
-            '>' +
-            v.title +
-            '</option>',
-        )
-        .join('') +
-      '</select></label><div id="pages"></div><div class="actions">' +
-      tool('export', 'Baixar diário', 'download') +
-      tool('close', 'Voltar', 'arrow-left', 'main') +
-      '</div>'
-  }
-  if (mode === 'valves') {
-    name = 'Laboratório da rega'
-    if (!studio) studio = { water: 40, sky: 0, guess: -1, ran: false }
-    html = compareValves(studio)
-  }
-  if (mode === 'lab') {
-    name = 'Laboratório da chuva'
-    if (!studio) studio = { period: 3, guess: '', ran: false }
-    html = labBody(studio)
-  }
-  const scroll = modal.open && modal.className === mode ? modal.scrollTop : 0
-  modal.className = mode
-  modal.setAttribute('aria-label', name)
-  modal.innerHTML = back + html
-  if (!modal.open) modal.showModal()
-  modal.scrollTop = scroll
-  if (keyboard && !['lab', 'inspect', 'records'].includes(mode))
-    modal.querySelector('.close').focus({ preventScroll: true })
-  if (mode === 'adult' && initial.narracao)
-    modal.querySelector('input').onchange = (e) => {
-      data.auto = e.target.checked
-      save()
-    }
-  if (mode === 'prize') {
-    modal.querySelector('.response').oninput = (e) => {
-      data.answers[id] = e.target.value
-      save()
-    }
-    if (data.auto) speak(games[id].ask)
-  }
-  if (mode === 'sources') {
-    const src = modal.querySelector('textarea')
-    src.oninput = () => {
-      data.fieldwork = src.value
-      save()
-    }
-  }
-  if (mode === 'journal') {
-    const select = modal.querySelector('select')
-    select.onchange = () => pageOf(+select.value)
-    pageOf(+select.value)
-  }
-  if (mode === 'headline') modal.querySelector('input').focus()
-  if (mode === 'lab')
-    modal.querySelector('input').oninput = (e) => {
-      studio.guess = e.target.value = e.target.value.replace(/[^0-9]/g, '')
-      if (studio.ran) {
-        studio.ran = false
-        modal.querySelector('.signal')?.remove()
-        modal.querySelector('.pulses')?.remove()
-      }
-    }
-}
-function pageOf(i) {
-  const items = data.log.filter((v) => v.id === i).reverse()
-  modal.querySelector('#pages').innerHTML =
-    (i === 4 && data.fieldwork
-      ? '<details><summary>Pesquisa extra</summary><p>' + esc(data.fieldwork) + '</p></details>'
-      : '') +
-    (i === 1 && data.tests.length
-      ? '<details><summary>Laboratório da rega · ' +
-        data.tests.length +
-        ' testes</summary>' +
-        data.tests
-          .slice()
-          .reverse()
-          .map((t) => '<p>' + esc(t) + '</p>')
-          .join('') +
-        '</details>'
-      : '') +
-    (data.stars[i] === 3
-      ? '<details class="reflection"><summary>Minha explicação</summary><label>' +
-        games[i].ask +
-        '<textarea class="answer" maxlength="420" rows="2">' +
-        esc(data.answers[i] || '') +
-        '</textarea></label></details>'
-      : '') +
-    (i === 0 && data.experiments.length
-      ? '<details><summary>Laboratório · ' +
-        data.experiments.length +
-        ' testes</summary>' +
-        data.experiments
-          .slice()
-          .reverse()
-          .map((x) => '<p>' + esc(x) + '</p>')
-          .join('') +
-        '</details>'
-      : '') +
-    '<label>O que testei? O que mudaria?<textarea rows="3" maxlength="500" placeholder="Achei que… Quando testei…">' +
-    esc(data.notes[i] || '') +
-    '</textarea></label><div class="entries">' +
-    (items
-      .map(
-        (v) =>
-          '<article class="' +
-          (v.ok ? 'good' : '') +
-          '"><b>Rodada ' +
-          (v.r + 1) +
-          ' · ' +
-          (v.ok ? 'Concluída' : 'Rever') +
-          '</b><p>' +
-          esc(v.move) +
-          '</p><span>' +
-          esc(v.t) +
-          '</span></article>',
-      )
-      .join('') || '<p>As tentativas desta atividade vão aparecer aqui.</p>') +
-    '</div>'
-  if (modal.querySelector('.answer'))
-    modal.querySelector('.answer').oninput = (e) => {
-      data.answers[i] = e.target.value
-      save()
-    }
-  modal.querySelector('textarea:not(.answer)').oninput = (e) => {
-    data.notes[i] = e.target.value
-    save()
-  }
-}
-
-function saveJournal() {
-  const lines = [label, title, total() + ' de ' + teto + ' estrelas']
-  games.forEach((v, i) => {
-    lines.push('', v.title, data.notes[i] || '')
-    if (data.answers[i]) lines.push(v.ask, data.answers[i])
-    if (i === 1 && data.tests.length) lines.push('Laboratório da rega', ...data.tests)
-    if (i === 4 && data.fieldwork) lines.push('Pesquisa extra', data.fieldwork)
-    if (i === 0 && data.experiments.length) lines.push('Laboratório da chuva', ...data.experiments)
-    for (const t of data.log.filter((t) => t.id === i))
-      lines.push('Rodada ' + (t.r + 1) + ' · ' + (t.ok ? 'Concluída' : 'Rever'), t.move, t.t)
-  })
-  port.postMessage({ type: 'diario', text: lines.join('\n') })
-}
-function dialogAction(k, a) {
-  const prev = modal.className
-  if (k === 'bncc') return coverage()
-  if (prev === 'matrix') return show('adult')
-  if (k === 'probeRun' || k === 'restartProbe') {
-    if (k === 'restartProbe') studio = null
-    else {
-      const n = studio.n
-      if (a === 2 && n) studio.state = 'Já existe uma gota. Mova ou retire essa primeiro.'
-      else if (a === 2) {
-        studio.n = 1
-        studio.state = 'Gota criada no alto.'
-      } else if (!n) studio.state = 'Não há nenhuma gota. Crie uma no alto.'
-      else if (a === 0 && n === 1) {
-        studio.n = 2
-        studio.state = 'A gota desceu uma linha e chegou ao chão.'
-      } else if (a === 0) studio.state = 'A gota já está no chão. Agora é hora de retirá-la.'
-      else if (n === 1) studio.state = 'A gota ficou no alto. Este bloco só retira gotas do chão.'
-      else {
-        studio.n = 0
-        studio.state = 'A gota saiu do chão. A cena ficou limpa.'
-      }
-    }
-    show('probe')
-    if (keyboard)
-      modal.querySelector('[data-go="' + (k === 'probeRun' ? k + ':' + a : k) + '"]').focus()
-    return
-  }
-  if (prev === 'valves' && ['water', 'sky', 'guess', 'tryValve'].includes(k)) {
-    if (k === 'tryValve') {
-      if (studio.guess < 0) return
-      studio.ran = true
-      const { water, sky, guess } = studio
-      data.tests.push(
-        water +
-          '% · ' +
-          (sky ? 'Com' : 'Sem') +
-          ' chuva · Previ ' +
-          predictOptions[guess] +
-          ' · Resultado ' +
-          predictOptions[valveResult(studio)],
-      )
-      data.tests = data.tests.slice(-24)
-      save()
-    } else {
-      studio[k] = a
-      if (k !== 'guess') studio.guess = -1
-      studio.ran = false
-    }
-    show('valves')
-    if (keyboard)
-      (
-        modal.querySelector('[data-go="' + k + ':' + a + '"]') || modal.querySelector('.endTest')
-      ).focus()
-    if (k === 'tryValve') modal.querySelector('.verdict').scrollIntoView({ block: 'nearest' })
-    return
-  }
-  if (k === 'export') return saveJournal()
-  if (k === 'files') return downloadIssue(a)
-  if (k === 'hear') return speak(articles[draft().topic])
-  if (k === 'reference') return port.postMessage({ type: 'reference', index: a })
-  if (k === 'rewrite') {
-    modal.close()
-    r = 0
-    const ed = data.edition
-    start({
-      ...fresh(),
-      picks: [ed.topic, ed.image, -1],
-      custom: ed.head,
-      caption: ed.caption || '',
-    })
-    return
-  }
-  if (k === 'apply' || k === 'approve') {
-    if (k === 'approve') {
-      s.tested = true
-      tone = bad = ''
-      say = row()[1]
-    } else {
-      tone = bad = ''
-      say = row()[1]
-      s.custom = modal.querySelector('#headline').value.trim()
-      s.caption = modal.querySelector('#caption').value.trim()
-      s.picks[2] = -1
-    }
-    modal.close()
-    persist()
-    render()
-    return
-  }
-  if (k === 'valves' || k === 'lab' || k === 'journal' || k === 'wall' || k === 'sources') {
-    returnTo = prev
-    return show(k)
-  }
-  if (k === 'home' || k === 'close' || k === 'open') {
-    modal.close()
-    studio = null
-    if (returnTo) {
-      const prev = returnTo
-      returnTo = ''
-      return show(prev)
-    }
-    if (k === 'open') return enter(a)
-    if (prev === 'prize') return map()
-    return
-  }
-  if (prev === 'inspect') {
-    studio.pos += k === 'nextFrame' ? 1 : -1
-    show('inspect')
-
-    if (keyboard)
-      (
-        modal.querySelector('[data-go="' + k + '"]:enabled') ||
-        modal.querySelector('[data-go="prevFrame"]:enabled') ||
-        modal.querySelector('.close')
-      ).focus()
-    return
-  }
-  if (prev === 'lab' && studio) labMove(k, a)
-}
-
 function readout(a, b, c) {
   return (
     '<div class="readout">' +
@@ -1396,25 +374,6 @@ function readout(a, b, c) {
       .map((t, i) => '<div><small>' + t + '</small><b>' + [a, b, c][i] + '</b></div>')
       .join('') +
     '</div>'
-  )
-}
-function inspectBody() {
-  const { frames, pos } = studio
-  return (
-    '<small>' +
-    games[id].title +
-    '</small><h2>Passo a passo</h2><div aria-live="polite">' +
-    frames[pos] +
-    '</div><div class="actions">' +
-    tool('prevFrame', 'Anterior', 'arrow-left', '', !pos) +
-    '<strong>' +
-    (pos + 1) +
-    ' / ' +
-    frames.length +
-    '</strong>' +
-    tool('nextFrame', 'Próximo', 'arrow-right', 'main', pos === frames.length - 1) +
-    '</div>' +
-    tool('close', 'Voltar à rodada', 'undo-2', 'extra')
   )
 }
 function traceFrames() {
@@ -1467,42 +426,49 @@ function traceFrames() {
 function repFrames(n, f) {
   return Array.from({ length: n }, (_, i) => f(i))
 }
-function labBody(x) {
-  const n = rainRun(x.period)[11].created
-  return (
-    '<small>Experimento livre</small><h2>Laboratório da chuva</h2>' +
-    cloudBoard(x.ran ? 2 : 1) +
-    '<p>Teste qualquer intervalo de 1 a 12. Quantas gotas vão surgir em 12 pulsos?</p><div class="actions">' +
-    tool('minus', 'Menos', 'minus', '', x.period === 1) +
-    '<b>A cada ' +
-    x.period +
-    '</b>' +
-    tool('plus', 'Mais', 'plus', '', x.period === 12) +
-    '</div><label>Minha previsão<input type="text" inputmode="numeric" maxlength="2" value="' +
-    esc(x.guess) +
-    '"></label>' +
-    (x.ran
-      ? '<div class="pulses">' +
-        rainRun(x.period)
-          .map((v, i) => '<b class="' + (v.emit ? 'lit' : '') + '">' + (i + 1) + '</b>')
-          .join('') +
-        '</div>' +
-        note(
-          (Number(x.guess) === n ? 'Previsão confirmada! ' : 'Compare com sua previsão. ') +
-            n +
-            ' gota(s) nos pulsos destacados.',
-          'signal',
-        )
-      : '') +
-    '<div class="actions">' +
-    tool('close', 'Voltar', 'arrow-left') +
-    tool('runLab', 'Testar', 'play', 'main') +
-    '</div>'
-  )
+function laboratorioDaChuva() {
+  studio ??= { period: 3, guess: '', ran: false }
+  const x = studio,
+    pulsos = rainRun(x.period),
+    n = pulsos[11].created
+  return {
+    largura: 'larga',
+    titulo: 'Laboratório da chuva',
+    frase: 'Teste qualquer intervalo de 1 a 12. Quantas gotas vão surgir em 12 pulsos?',
+    cru:
+      cloudBoard(x.ran ? 2 : 1) +
+      '<div class="actions">' +
+      tool('minus', 'Menos', 'minus', '', x.period === 1) +
+      '<b>A cada ' +
+      x.period +
+      '</b>' +
+      tool('plus', 'Mais', 'plus', '', x.period === 12) +
+      '</div>' +
+      previsao('Minha previsão', 2) +
+      '<div role="status">' +
+      (x.ran
+        ? '<div class="pulses">' +
+          pulsos
+            .map((v, i) => '<b class="' + (v.emit ? 'lit' : '') + '">' + (i + 1) + '</b>')
+            .join('') +
+          '</div>' +
+          note(
+            (Number(x.guess) === n ? 'Previsão confirmada! ' : 'Compare com sua previsão. ') +
+              n +
+              ' gota(s) nos pulsos destacados.',
+            'signal',
+          )
+        : '') +
+      '</div>',
+    acoes: [botao('runLab', 'Testar', 'play', { papel: 'terminar' })],
+  }
 }
-function labMove(k) {
+function mexerNaChuva(k) {
   if (k === 'runLab') {
-    if (!studio.guess) return modal.querySelector('input').focus()
+    if (!studio.guess) {
+      modal.querySelector('input').focus()
+      return true
+    }
     studio.ran = true
     data.experiments.push(
       'Intervalo ' +
@@ -1521,11 +487,14 @@ function labMove(k) {
   }
   show('lab')
   if (keyboard) modal.querySelector('input').focus()
+  return true
 }
 const predictOptions = ['Nenhuma', 'Só OU', 'As duas']
 const valveResult = ({ water, sky }) => Number(valve(water, sky, 2)) + Number(valve(water, sky, 3))
-function compareValves(x) {
-  const { water, sky, guess, ran } = x
+function laboratorioDaRega() {
+  studio ??= { water: 40, sky: 0, guess: -1, ran: false }
+  const x = studio,
+    { water, sky, guess, ran } = x
   const options = (cmd, labels, values) =>
     '<div class="testRow">' +
     labels.map((label, i) => choice(cmd + ':' + values[i], label, x[cmd] === values[i])).join('') +
@@ -1546,36 +515,104 @@ function compareValves(x) {
       )
     })
     .join('')
-  return (
-    '<small>Experimento individual</small><h2>Laboratório da rega</h2><p>Mude a leitura do sensor, preveja quais regras abrem a válvula e teste.</p>' +
-    '<fieldset><legend>Umidade do solo</legend>' +
-    options('water', ['30%', '39%', '40%', '41%', '60%'], [30, 39, 40, 41, 60]) +
-    '</fieldset><fieldset><legend>Tempo</legend>' +
-    options('sky', ['Sem chuva', 'Com chuva'], [0, 1]) +
-    '</fieldset>' +
-    '<fieldset><legend>Qual regra vai abrir a válvula?</legend>' +
-    options('guess', predictOptions, [0, 1, 2]) +
-    '</fieldset>' +
-    (ran
-      ? '<div class="verdict" role="status">' +
-        compare +
-        note(
-          (result === guess ? 'Sua previsão se confirmou. ' : 'Veja o que mudou. ') +
-            (water === 40 ? '40% está no limite. ' : '') +
-            [
-              'Nenhuma condição vale.',
-              'Só uma condição vale. Para E, as duas precisam valer.',
-              'As duas condições valem. Por isso E e OU abrem a válvula.',
-            ][result],
-          'signal',
-        ) +
-        '<small>Teste registrado no diário.</small></div>'
-      : note('Regra E · as duas condições devem valer.<br>Regra OU · basta uma delas.')) +
-    '<div class="actions">' +
-    tool('close', 'Voltar', 'arrow-left', 'endTest') +
-    tool('tryValve', 'Testar', 'play', 'main', guess < 0 || ran) +
-    '</div>'
-  )
+  return {
+    largura: 'larga',
+    titulo: 'Laboratório da rega',
+    frase: 'Mude a leitura do sensor, preveja quais regras abrem a válvula e teste.',
+    cru:
+      '<fieldset><legend>Umidade do solo</legend>' +
+      options('water', ['30%', '39%', '40%', '41%', '60%'], [30, 39, 40, 41, 60]) +
+      '</fieldset><fieldset><legend>Tempo</legend>' +
+      options('sky', ['Sem chuva', 'Com chuva'], [0, 1]) +
+      '</fieldset>' +
+      '<fieldset><legend>Qual regra vai abrir a válvula?</legend>' +
+      options('guess', predictOptions, [0, 1, 2]) +
+      '</fieldset>' +
+      (ran
+        ? '<div class="verdict" role="status">' +
+          compare +
+          note(
+            (result === guess ? 'Sua previsão se confirmou. ' : 'Veja o que mudou. ') +
+              (water === 40 ? '40% está no limite. ' : '') +
+              [
+                'Nenhuma condição vale.',
+                'Só uma condição vale. Para E, as duas precisam valer.',
+                'As duas condições valem. Por isso E e OU abrem a válvula.',
+              ][result],
+            'signal',
+          ) +
+          '<small>Teste registrado no diário.</small></div>'
+        : note('Regra E · as duas condições devem valer.<br>Regra OU · basta uma delas.')),
+    acoes: [
+      botao('tryValve', 'Testar', 'play', { papel: 'terminar', desligado: guess < 0 || ran }),
+    ],
+  }
+}
+function mexerNaRega(k, a) {
+  if (k === 'tryValve') {
+    studio.ran = true
+    const { water, sky, guess } = studio
+    data.tests.push(
+      water +
+        '% · ' +
+        (sky ? 'Com' : 'Sem') +
+        ' chuva · Previ ' +
+        predictOptions[guess] +
+        ' · Resultado ' +
+        predictOptions[valveResult(studio)],
+    )
+    data.tests = data.tests.slice(-24)
+    save()
+  } else {
+    studio[k] = a
+    if (k !== 'guess') studio.guess = -1
+    studio.ran = false
+  }
+  show('rega')
+  if (k === 'tryValve') modal.querySelector('.verdict').scrollIntoView({ block: 'nearest' })
+  return false
+}
+
+/** Os três blocos da chuva, um de cada vez, antes de montar o programa. */
+function testarBlocos() {
+  studio ??= { n: 0, state: 'Sem gota' }
+  return {
+    largura: 'larga',
+    titulo: 'Testar blocos',
+    frase: 'Crie uma gota. Depois programe a queda e a retirada. Teste as etapas em sequência.',
+    cru:
+      '<div aria-live="polite">' +
+      cloudBoard(studio.n) +
+      note(studio.state, 'signal') +
+      '</div><div class="actions">' +
+      [2, 0, 1]
+        .map((i) => tool('probeRun:' + i, sets[0][i], ['arrow-right', 'check', 'plus'][i]))
+        .join('') +
+      '</div>',
+    acoes: [{ nome: 'Recomeçar', acao: 'recomecar', liga: { 'data-go': 'restartProbe' } }],
+  }
+}
+function mexerNosBlocos(k, a) {
+  if (k === 'restartProbe') studio = null
+  else {
+    const n = studio.n
+    if (a === 2 && n) studio.state = 'Já existe uma gota. Mova ou retire essa primeiro.'
+    else if (a === 2) {
+      studio.n = 1
+      studio.state = 'Gota criada no alto.'
+    } else if (!n) studio.state = 'Não há nenhuma gota. Crie uma no alto.'
+    else if (a === 0 && n === 1) {
+      studio.n = 2
+      studio.state = 'A gota desceu uma linha e chegou ao chão.'
+    } else if (a === 0) studio.state = 'A gota já está no chão. Agora é hora de retirá-la.'
+    else if (n === 1) studio.state = 'A gota ficou no alto. Este bloco só retira gotas do chão.'
+    else {
+      studio.n = 0
+      studio.state = 'A gota saiu do chão. A cena ficou limpa.'
+    }
+  }
+  show('probe')
+  return false
 }
 
 const accessible = (s, label) =>
@@ -2132,8 +1169,6 @@ const refs = [
   'Green Eletron · Onde descartar',
   'SINIR · Eletrônicos e componentes',
 ]
-  .map((name, i) => tool('reference:' + i, name, 'external-link', 'extra'))
-  .join('')
 function disposal() {
   if (!r)
     return block(
@@ -2302,6 +1337,119 @@ function downloadIssue(n = data.issues.length - 1) {
       caption: ed.caption || '',
     })
 }
+
+const pesquisaExtra = () => ({
+  titulo: 'Pesquisa extra',
+  frase:
+    'Pesquisa opcional. Os pontos do jogo são fictícios. Abra um localizador em nova aba e confira o tipo de material, o ponto e o horário. É preciso ter internet.',
+  conteudo: [
+    ...refs.map((nome, i) => ({ botoes: [botao('reference:' + i, nome, 'external-link')] })),
+    {
+      texto:
+        'Se fizer a pesquisa, anote o ponto público, a fonte e a data. Não escreva o endereço de casa nem mexa em pilha estufada ou vazando.',
+    },
+    {
+      campo: {
+        nome: 'pesquisa',
+        rotulo: 'Minha pesquisa',
+        valor: data.fieldwork,
+        liga: { 'data-nota': 'fieldwork' },
+      },
+      dica: 'Ponto público, materiais, fonte e data',
+      ate: 440,
+      linhasDoCampo: 4,
+    },
+    { texto: 'O registro fica no diário da atividade 5.', discreto: true },
+  ],
+})
+const editarCapa = () => {
+  studio ??= {
+    head: s.custom || headlines[s.picks[0]][s.picks[2]] || '',
+    caption: s.caption || '',
+  }
+  return {
+    titulo: 'Editar a capa',
+    frase:
+      'Escreva um título sobre ' +
+      themes[s.picks[0]].toLowerCase() +
+      '. Não inclua nomes ou informações pessoais.',
+    conteudo: [
+      {
+        campo: {
+          nome: 'titulo-da-capa',
+          rotulo: 'Título da capa',
+          valor: studio.head,
+          liga: { 'data-estudo': 'head' },
+        },
+        ate: 48,
+        linhasDoCampo: 2,
+      },
+      {
+        campo: {
+          nome: 'minha-observacao',
+          rotulo: 'Minha observação (opcional)',
+          valor: studio.caption,
+          liga: { 'data-estudo': 'caption' },
+        },
+        dica: 'O que você descobriu ao testar?',
+        ate: 180,
+      },
+      {
+        texto: 'Confira sua observação no simulador. O áudio lê o texto do simulador.',
+        discreto: true,
+      },
+    ],
+    acoes: [botao('apply', 'Aplicar à capa', 'check', { papel: 'terminar' })],
+  }
+}
+const revisarEdicao = () => ({
+  largura: 'larga',
+  titulo: 'Revisar edição',
+  cru: issue(draft(), true),
+  acoes: [
+    botao('approve', 'Revisei a edição', 'check', { papel: 'terminar' }),
+    ...(initial.narracao ? [botao('hear', 'Ouvir texto base', 'volume-2')] : []),
+    botao('rewrite', 'Voltar à capa', 'pencil'),
+  ],
+})
+const muralLocal = () => ({
+  largura: 'larga',
+  titulo: 'Mural local',
+  frase:
+    'As edições ficam neste aparelho. A turma só recebe a página se um adulto a compartilhar no canal autorizado.',
+  conteudo: data.issues
+    .map((edicao, i) => ({
+      recolhido: 'Edição ' + (i + 1) + ': ' + edicao.head,
+      dentro: [
+        { cru: '<div class="do-jogo wall">' + issue(edicao, true) + '</div>' },
+        { botoes: [botao('files:' + i, 'Baixar página', 'download')] },
+      ],
+    }))
+    .reverse(),
+})
+/** Os botões de "Editar a capa" e "Revisar edição": mudam a rodada e fecham a janela. */
+function mexerNaEdicao(k) {
+  if (k === 'rewrite') {
+    fecharJanelas()
+    r = 0
+    const { topic, image, head, caption = '' } = data.edition
+    abrirRodada({ ...fresh(), picks: [topic, image, -1], custom: head, caption })
+    return true
+  }
+  if (k === 'approve') s.tested = true
+  else {
+    s.custom = studio.head.trim()
+    s.caption = studio.caption.trim()
+    s.picks[2] = -1
+  }
+  tone = bad = ''
+  say = row()[1]
+  fecharJanelas()
+  persist()
+  render()
+  return true
+}
+
 // Os desenhos das rodadas descritas no roteiro (`telas`, em `computacao-comum/rodadas.js`).
 const listas = ['stack', 'library']
 const { meio, cartao, simbolo } = traco
@@ -2309,7 +1457,7 @@ const quadro = (alt, corpo, altura = 220) => traco.imagem(alt, corpo, altura, '#
 const folha = (x, y, w, h, c = white) => cartao(x, y, w, h, c, dark)
 const vidros = [blue, gold, '#f34980', green]
 /** Uma janela no traço da rotina; `s` diz o que já foi desenhado. */
-const janela = (x, y, l, { quadrado = true, dividida = true, cores = true, redonda = false }) => {
+const vidraca = (x, y, l, { quadrado = true, dividida = true, cores = true, redonda = false }) => {
   if (!quadrado) return ''
   const lado = l / 2,
     canto = redonda ? lado : l * 0.08
@@ -2364,7 +1512,7 @@ const rua = (como) => {
             const cx = x + 72 + (i - (janelas - 1) / 2) * 43,
               cy = 140
             return feita
-              ? janela(cx - l / 2, cy - l / 2, l, feita)
+              ? vidraca(cx - l / 2, cy - l / 2, l, feita)
               : rect(cx - 17, cy - 17, 34, 34, 4, 'none').replace(
                   'fill="none"',
                   'fill="none" stroke="#a99b6d" stroke-width="3" stroke-dasharray="6 7"',
@@ -2416,7 +1564,7 @@ const desenhos = {
       folha(110, 12, 260, 196) +
         (list.includes(1) ? path('M150 66L240 20L330 66Z', '#f34980', dark, 5) : '') +
         (quadrado
-          ? janela(180, 74, 120, { dividida, cores })
+          ? vidraca(180, 74, 120, { dividida, cores })
           : meio(240, 126, feitos ? 'Nada para mudar' : 'Folha vazia', 20, '#5a6288')),
     )
   },
@@ -2606,12 +1754,12 @@ const action = () =>
       : id === 2 && r === 1
         ? 'Pedir reenvio'
         : id < 2 && !(id === 1 && !r)
-          ? 'Executar'
+          ? 'Testar'
           : 'Conferir'
 const actionIcon = () =>
   novas.tem(id)
     ? novas.icone()
-    : action() === 'Executar'
+    : action() === 'Testar'
       ? 'play'
       : action() === 'Publicar' || action() === 'Pedir reenvio'
         ? 'send'
@@ -2660,14 +1808,6 @@ function falta() {
 }
 function move(k, a, b) {
   if (novas.tem(id)) return novas.mover(k, a, b)
-  if (k === 'hear') {
-    speak(articles[draft().topic])
-    return true
-  }
-  if (k === 'review' || k === 'headline') {
-    show(k)
-    return true
-  }
   if (k === 'pick') {
     if (id === 5 && !r && a === 0 && s.picks[0] !== b) {
       s.picks[2] = -1
@@ -2846,5 +1986,97 @@ function describe() {
   if (id === 4 && !r) return parts.map((v, i) => v + ' → ' + places[s.targets[i]]).join(' · ')
   return out + (id === 5 ? ' · ' + (draft().head || '') : '')
 }
-restore()
-map()
+
+// O que este nível tem de seu na tela comum (`computacao-comum/tela.js`).
+Object.assign(nivel, {
+  classe: () => 'mission h' + id + ' r' + r,
+  noPalco: () =>
+    s.tested && (id === 0 || (id === 1 && r > 0))
+      ? [['inspect', 'Passo a passo', 'step-forward']]
+      : id === 0 && !r
+        ? [['probe', 'Testar blocos', 'flask-conical']]
+        : [],
+  depois: () =>
+    r < 2
+      ? []
+      : id === 0
+        ? [botao('lab', 'Laboratório', 'flask-conical')]
+        : id === 1
+          ? [botao('rega', 'Laboratório', 'flask-conical')]
+          : id === 5
+            ? [botao('files', 'Baixar', 'download')]
+            : [],
+  noFim: () =>
+    ({
+      0: [botao('lab', 'Testar outro intervalo', 'flask-conical')],
+      1: [botao('rega', 'Testar outra leitura', 'flask-conical')],
+      4: [botao('sources', 'Pesquisa extra', 'book-open')],
+      5: [botao('wall', 'Abrir mural local', 'newspaper')],
+    })[id] ?? [],
+  comando(k, a) {
+    if (k === 'files') downloadIssue(a || (a === 0 ? 0 : undefined))
+    else if (k === 'reference') port.postMessage({ type: 'reference', index: a })
+    else if (k === 'hear') speak(articles[draft().topic])
+    else return false
+    return true
+  },
+  naJanela: (k, a) =>
+    janela === 'probe'
+      ? mexerNosBlocos(k, a)
+      : janela === 'rega'
+        ? mexerNaRega(k, a)
+        : janela === 'lab'
+          ? mexerNaChuva(k)
+          : mexerNaEdicao(k),
+  responder: () => answer(id, r, { ...s, image: data.edition?.image }),
+  aoGanhar() {
+    if (id === 5 && !r) data.edition = draft()
+    if (id === 5 && r === 2) data.issues.push({ ...draft() })
+  },
+  leitura: () => voiceCase[id * 3 + r],
+  quadros: traceFrames,
+  foco: (antes) =>
+    antes.startsWith('add:')
+      ? fullProgram()
+        ? '.main:enabled'
+        : '.library button:enabled'
+      : antes === 'simulate' && s.tested
+        ? '.line:enabled'
+        : null,
+  noDiario: (i) =>
+    [
+      { nome: 'Laboratório da chuva', linhas: i === 0 ? data.experiments : [] },
+      { nome: 'Laboratório da rega', linhas: i === 1 ? data.tests : [] },
+      { nome: 'Pesquisa extra', linhas: i === 4 && data.fieldwork ? [data.fieldwork] : [] },
+    ].filter(({ linhas }) => linhas.length),
+  adulto: {
+    ...nivel.adulto,
+    notas: [
+      'O mural e as medições são locais. A atividade é individual. A colaboração real, a consulta externa e a circulação autorizada são extensões opcionais com mediação.',
+    ],
+    botoes: () => [
+      botao('lab', 'Laboratório da chuva', 'flask-conical'),
+      botao('rega', 'Laboratório da rega', 'flask-conical'),
+      botao('sources', 'Fontes para descarte', 'book-open'),
+      ...(data.issues.length ? [botao('wall', 'Mural da turma', 'newspaper')] : []),
+    ],
+  },
+})
+Object.assign(janelas, {
+  probe: testarBlocos,
+  lab: laboratorioDaChuva,
+  rega: laboratorioDaRega,
+  sources: pesquisaExtra,
+  headline: editarCapa,
+  review: revisarEdicao,
+  wall: muralLocal,
+})
+
+// Outra previsão pede outro teste.
+document.addEventListener('input', ({ target }) => {
+  if (janela !== 'lab' || !studio.ran || target.dataset.estudo !== 'guess') return
+  studio.ran = false
+  modal.querySelector('[role="status"]').replaceChildren()
+})
+
+comecar()
