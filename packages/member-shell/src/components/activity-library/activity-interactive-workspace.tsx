@@ -13,16 +13,17 @@ import {
 } from '@sistemazero/core/activity-interactions'
 import { isActivityLabAnswered } from '@sistemazero/core/activity-labs'
 import { isActivityPiecesAnswered } from '@sistemazero/core/activity-pieces'
-import { Button } from '@sistemazero/ui/button'
-import { ArrowRight, CheckCircle2, Lightbulb, Save } from 'lucide-react'
+import { Folha, Frases, Palco } from '@sistemazero/ui/kids/jogo'
+import { ArrowRight, Save } from 'lucide-react'
 import { lazy, type Ref, Suspense, useEffect, useImperativeHandle, useRef, useState } from 'react'
 import { EsperaDaFaixa } from '../estados/estados-da-faixa'
-import { Botao } from '../kids'
-import { ZappyStill } from '../lesson-ui/mascot'
+import { Botao, BotaoComFigura, Caixinha, Campo } from '../kids'
 import { VoiceInputButton } from '../voice-input/voice-input-button'
 import { ZappyOuvirButton } from '../zappy-ouvir-button'
-import { ActivityInteractionFields } from './activity-interaction-fields'
 import { type ActivityPlayerApi, ActivityRequestError } from './activity-player-api'
+import { MudouEmOutroLugar } from './atividade/avisos'
+import { RespostaDaAtividade } from './atividade/resposta'
+import { type MolduraDaAtividade, type RespostaFalada, TelaDaAtividade } from './atividade/tela'
 import {
   AvisoDoJogo,
   ComUmAdulto,
@@ -56,6 +57,8 @@ export function ActivityInteractiveWorkspace({
   comoConferiu,
   tela,
   game,
+  moldura,
+  onConflict,
 }: Readonly<{
   attemptId: string
   stepId: string
@@ -78,6 +81,10 @@ export function ActivityInteractiveWorkspace({
   /** A tela do jogo das bibliotecas no Kids. O que falha na rodada aparece nela. */
   tela?: Omit<TelaDoPlayer, 'conferindo'>
   game?: Pick<FaiscaGameChrome, 'faixa' | 'onExit'>
+  /** A barra e o que segue, da atividade que não é jogo. A tela inteira é montada aqui. */
+  moldura?: MolduraDaAtividade
+  /** A atividade mudou em outra tela: quem saía precisa escolher antes. */
+  onConflict?: () => void
 }>) {
   const [state, setState] = useState<ActivityInteractionState>(
     () => response?.state ?? createActivityInteractionState(interaction),
@@ -98,6 +105,10 @@ export function ActivityInteractiveWorkspace({
   const [result, setResult] = useState(response)
   const [error, setError] = useState<string | null>(null)
   const [conflict, setConflict] = useState(false)
+  /** "Conferir" sem resposta nenhuma: o balão diz o que falta. */
+  const [ainda, setAinda] = useState(false)
+  /** "Tentar de novo" tira a devolutiva da tela. A resposta continua onde estava. */
+  const [tentando, setTentando] = useState(false)
   const pending = useRef<{ key: string; operationId: string } | null>(null)
   const inFlight = useRef(false)
   /** A versão mais nova da tentativa: a conferência na fila sai antes de o pai redesenhar. */
@@ -110,7 +121,6 @@ export function ActivityInteractiveWorkspace({
   const queued = useRef<ActivityInteractionState | null>(null)
   /** O próprio jogo conferindo: o jogo segue na mão da criança, sem apagar. */
   const [checking, setChecking] = useState(false)
-  const [retryGame, setRetryGame] = useState(false)
   /** Na tela do jogo: o que não chegou ao servidor e qual pedido repetir. */
   const [falha, setFalha] = useState<{
     qual: 'semInternet' | 'naoGuardou' | null
@@ -150,6 +160,8 @@ export function ActivityInteractiveWorkspace({
         ]
       : []),
   ]
+  /** Esta etapa já tinha passado antes da mudança. */
+  const feita = !!response && response.result !== 'saved' && response.result !== 'not_yet'
   const feedback =
     result?.result === 'saved'
       ? 'Resposta guardada. Você pode continuar depois.'
@@ -177,6 +189,8 @@ export function ActivityInteractiveWorkspace({
     setDirty(true)
     onDirty(true)
     setError(null)
+    setAinda(false)
+    setTentando(false)
     setFalha(null)
   }
 
@@ -200,8 +214,9 @@ export function ActivityInteractiveWorkspace({
     const key = JSON.stringify(input)
     if (pending.current?.key !== key) pending.current = { key, operationId: crypto.randomUUID() }
     inFlight.current = true
-    setRetryGame(false)
     if (played) setChecking(true)
+    setAinda(false)
+    setTentando(false)
     onBusy(true)
     setError(null)
     setFalha(null)
@@ -227,12 +242,11 @@ export function ActivityInteractiveWorkspace({
       onDirty(!stillThere)
       onView(next)
     } catch (failure) {
-      // Tocar a mesma alternativa não muda a resposta. A repetição explícita usa
-      // o operationId pendente se a partida e a jogada continuarem iguais.
-      if (played && (!(failure instanceof ActivityRequestError) || failure.status >= 500))
-        setRetryGame(true)
+      // Tocar a mesma alternativa não muda a resposta. O "Tentar de novo" repete o operationId
+      // pendente se a partida e a jogada continuarem iguais.
       if (failure instanceof ActivityRequestError && failure.status === 409) {
         setConflict(true)
+        onConflict?.()
         setDirty(true)
         onDirty(true)
         setError(
@@ -284,7 +298,7 @@ export function ActivityInteractiveWorkspace({
   }
 
   async function reloadSaved() {
-    if (inFlight.current) return
+    if (inFlight.current) return false
     inFlight.current = true
     onBusy(true)
     setError(null)
@@ -313,382 +327,349 @@ export function ActivityInteractiveWorkspace({
       pending.current = null
       onDirty(supportChanged)
       onView(next)
+      return true
     } catch (failure) {
       setError(
         failure instanceof ActivityRequestError
           ? failure.message
           : 'Não deu para abrir a resposta guardada. Tente novamente.',
       )
+      return false
     } finally {
       inFlight.current = false
       onBusy(false)
     }
   }
 
-  const problems = (
-    <>
-      {error ? (
-        <p role="alert" className="rounded-2xl border border-border p-3 text-sm">
-          {error}
-        </p>
-      ) : null}
-      {conflict ? (
-        <div className="flex flex-col items-start gap-2 rounded-2xl border border-border p-4">
-          <p className="text-sm">
-            Você pode carregar a resposta guardada. Isso substitui as mudanças que ainda estão nesta
-            tela.
-          </p>
-          <Button
-            className="min-h-11 rounded-full px-4"
-            variant="outline"
-            disabled={busy}
-            onClick={reloadSaved}
-          >
-            Carregar resposta guardada
-          </Button>
-        </div>
-      ) : null}
-    </>
-  )
-
-  if (interaction.kind === 'faisca_game' && state.kind === 'faisca_game') {
+  if (interaction.kind === 'faisca_game' && state.kind === 'faisca_game' && tela) {
     const repetir = () =>
       void (falha?.repetir === 'save' ? record('save') : record('submit', state))
-    const jogo = (
-      <FaiscaGameStage
-        stepId={stepId}
-        prompt={interaction.prompt}
-        hints={interaction.hints}
-        config={interaction.config}
-        state={state}
-        result={dirty ? undefined : result}
-        disabled={readOnly || conflict || (busy && !checking)}
-        readOnly={readOnly}
-        canCheck={!disabled && hasResponse}
-        delayed={delayedFeedback}
-        hintCount={hintCount}
-        onHint={() => {
-          setHintCount((value) => value + 1)
-          setWithSupport(true)
-          markDirty()
-        }}
-        onChange={(next) => {
-          setState(next)
-          markDirty()
-        }}
-        onReset={() => {
-          setRetryGame(false)
-          setState(createActivityInteractionState(interaction))
-          markDirty()
-        }}
-        onCheck={() => record('submit')}
-        onDecide={(next) => {
-          setState(next)
-          latest.current = next
-          markDirty()
-          void record('submit', next)
-        }}
-        tela={
-          tela && {
+    return (
+      <>
+        <FaiscaGameStage
+          stepId={stepId}
+          prompt={interaction.prompt}
+          hints={interaction.hints}
+          config={interaction.config}
+          state={state}
+          result={dirty ? undefined : result}
+          disabled={readOnly || conflict || (busy && !checking)}
+          readOnly={readOnly}
+          canCheck={!disabled && hasResponse}
+          delayed={delayedFeedback}
+          hintCount={hintCount}
+          onHint={() => {
+            setHintCount((value) => value + 1)
+            setWithSupport(true)
+            markDirty()
+          }}
+          onChange={(next) => {
+            setState(next)
+            markDirty()
+          }}
+          onReset={() => {
+            setState(createActivityInteractionState(interaction))
+            markDirty()
+          }}
+          onCheck={() => record('submit')}
+          onDecide={(next) => {
+            setState(next)
+            latest.current = next
+            markDirty()
+            void record('submit', next)
+          }}
+          tela={{
             ...tela,
             conferindo: busy,
             falha: falha ? { texto: falha.texto, tentar: repetir } : tela.falha,
-          }
-        }
-      />
-    )
-    if (tela)
-      return (
-        <>
-          {jogo}
-          {conflict ? (
-            <AvisoDoJogo
-              qual="outroLugar"
-              acoes={
-                <>
-                  <Botao
-                    papel="seguir"
-                    icone={ArrowRight}
-                    ocupado={busy && 'Abrindo'}
-                    onClick={reloadSaved}
-                  >
-                    Seguir de lá
+          }}
+        />
+        {conflict ? (
+          <AvisoDoJogo
+            qual="outroLugar"
+            acoes={
+              <>
+                <Botao
+                  papel="seguir"
+                  icone={ArrowRight}
+                  ocupado={busy && 'Abrindo'}
+                  onClick={reloadSaved}
+                >
+                  Seguir de lá
+                </Botao>
+                {game?.faixa === 'faisca' ? (
+                  <Botao papel="outro" disabled={busy} onClick={ficarAqui}>
+                    Ficar aqui
                   </Botao>
-                  {game?.faixa === 'faisca' ? (
-                    <Botao papel="outro" disabled={busy} onClick={ficarAqui}>
-                      Ficar aqui
-                    </Botao>
-                  ) : null}
-                </>
-              }
-            />
-          ) : falha?.qual && !falha.vista && game?.faixa === 'faisca' ? (
-            <AvisoDoJogo
-              qual={falha.qual}
-              onFechar={() => setFalha({ ...falha, vista: true })}
-              acoes={
-                <>
-                  <Botao papel="denovo" onClick={repetir}>
-                    Tentar de novo
-                  </Botao>
-                  {falha.qual === 'semInternet' ? (
-                    <IrParaOMapa game={game} nome="Voltar ao mapa" />
-                  ) : (
-                    <ComUmAdulto />
-                  )}
-                </>
-              }
-            />
-          ) : null}
-        </>
-      )
-    return (
-      <div className="flex flex-col gap-4">
-        {jogo}
-        {problems}
-        {retryGame && !readOnly && !conflict && hasResponse ? (
-          <Button
-            className="min-h-14 self-center rounded-full px-6 text-lg"
-            disabled={busy}
-            onClick={() => void record('submit', state)}
-          >
-            Tentar de novo
-          </Button>
+                ) : null}
+              </>
+            }
+          />
+        ) : falha?.qual && !falha.vista && game?.faixa === 'faisca' ? (
+          <AvisoDoJogo
+            qual={falha.qual}
+            onFechar={() => setFalha({ ...falha, vista: true })}
+            acoes={
+              <>
+                <Botao papel="denovo" onClick={repetir}>
+                  Tentar de novo
+                </Botao>
+                {falha.qual === 'semInternet' ? (
+                  <IrParaOMapa game={game} nome="Voltar ao mapa" />
+                ) : (
+                  <ComUmAdulto />
+                )}
+              </>
+            }
+          />
         ) : null}
-      </div>
+      </>
     )
   }
 
-  return (
-    <div className="flex flex-col gap-4">
-      <div className="flex flex-wrap items-start gap-3 rounded-2xl bg-muted/40 p-4 sm:p-5">
-        <ZappyStill expression="thinking" />
-        <p className="min-w-0 flex-1 whitespace-pre-line text-base font-medium leading-relaxed">
-          {interaction.prompt}
-        </p>
-        <ZappyOuvirButton textos={instructionsToRead} rotulo="Ouvir as instruções" />
-      </div>
-      {!delayedFeedback && interaction.representationTools === 'math-board' ? (
-        <Suspense fallback={<EsperaDaFaixa ferramenta="pecas" lugar="parte" />}>
-          <MathRepresentationBoard
-            key={`${attemptId}:${stepId}`}
-            draftKey={`${attemptId}:${stepId}`}
-            disabled={disabled}
-            onRecord={
-              state.kind === 'justification' && interaction.kind === 'justification'
-                ? (text) => {
-                    const answer = `${state.answer.trim() ? `${state.answer}\n\n` : ''}${text}`
-                    if (answer.length > interaction.config.maxLength) {
-                      setError(
-                        'Seu registro já está longo. Revise a resposta antes de acrescentar a representação.',
-                      )
-                      return
-                    }
-                    setState({ ...state, answer })
-                    markDirty()
-                  }
-                : undefined
+  if (!moldura) return null
+  const rever = !dirty && !delayedFeedback ? result?.review : undefined
+  const quase = !dirty && !delayedFeedback && !tentando && result?.result === 'not_yet'
+  const registra = delayedFeedback || recordingExplanation || interaction.kind === 'lab'
+  const resposta: RespostaFalada | null = error
+    ? { tipo: 'quase', texto: error }
+    : ainda
+      ? { texto: oQueFazerAntes(interaction, registra) }
+      : dirty
+        ? feita
+          ? { texto: 'Você mudou a resposta. Confira de novo.' }
+          : null
+        : feedback && !tentando
+          ? {
+              tipo:
+                delayedFeedback || (result?.result !== 'passed' && result?.result !== 'not_yet')
+                  ? undefined
+                  : quase
+                    ? 'quase'
+                    : 'certa',
+              texto: feedback,
             }
-          />
-        </Suspense>
-      ) : null}
-      <ActivityInteractionFields
-        id={stepId}
-        interaction={interaction}
-        state={state}
-        disabled={disabled}
-        hideResults={delayedFeedback}
-        onChange={(next) => {
-          setState(next)
-          markDirty()
-        }}
-      />
-      {pedeConferiu ? (
-        <div className="flex flex-col gap-2">
-          <label htmlFor={`${stepId}-conferiu`} className="font-semibold">
-            Como você conferiu?
-          </label>
-          <textarea
-            id={`${stepId}-conferiu`}
-            value={conferiu}
-            maxLength={ACTIVITY_CHECKED_MAX}
-            disabled={disabled}
-            rows={3}
-            placeholder="Conte o que você fez para ter certeza da resposta."
-            onChange={(event) => {
-              setConferiu(event.target.value)
-              markDirty()
-            }}
-            className="min-h-24 rounded-xl border-2 border-input bg-background p-3 text-base"
-          />
-          <VoiceInputButton
-            viewerId={comoConferiu?.viewerId ?? null}
-            context="Como você conferiu a resposta da atividade"
-            value={conferiu}
-            maxLength={ACTIVITY_CHECKED_MAX}
-            textareaId={`${stepId}-conferiu`}
-            disabled={disabled}
-            onChange={(next) => {
-              setConferiu(next)
-              markDirty()
-            }}
-            onSpoken={() => undefined}
-          />
-        </div>
-      ) : null}
-      {!delayedFeedback && interaction.hints.length ? (
-        <div className="flex flex-col items-start gap-2">
-          {interaction.hints.slice(0, hintCount).map((hint, index) => (
-            <div
-              key={hint}
-              className="flex flex-wrap items-center gap-3 rounded-xl bg-muted/40 p-3 text-sm"
+          : delayedFeedback && !readOnly
+            ? { texto: 'As explicações aparecem quando você concluir a atividade.' }
+            : null
+  const tentarDeNovo = (
+    <Botao papel="denovo" onClick={() => setTentando(true)}>
+      Tentar de novo
+    </Botao>
+  )
+  const responder = () => {
+    if (hasResponse) void record('submit')
+    else setAinda(true)
+  }
+  return (
+    <>
+      <TelaDaAtividade
+        moldura={moldura}
+        fala={interaction.prompt}
+        lida={instructionsToRead}
+        pose="thinking"
+        resposta={resposta}
+        dica={
+          !delayedFeedback && !readOnly && interaction.hints.length ? (
+            <BotaoComFigura
+              acao="dica"
+              disabled={disabled || hintCount >= interaction.hints.length}
+              onClick={() => {
+                setHintCount((value) => value + 1)
+                setWithSupport(true)
+                markDirty()
+              }}
+            />
+          ) : null
+        }
+        pe={
+          readOnly ? null : (
+            <>
+              {quase && moldura.adiante ? tentarDeNovo : null}
+              {dirty || !result ? (
+                <Botao
+                  papel="outro"
+                  icone={Save}
+                  disabled={disabled}
+                  onClick={() => record('save')}
+                >
+                  Salvar resposta
+                </Botao>
+              ) : null}
+            </>
+          )
+        }
+        acao={
+          readOnly ? null : quase ? (
+            tentarDeNovo
+          ) : (
+            <Botao
+              papel="terminar"
+              ocupado={busy && (registra ? 'Guardando' : 'Conferindo')}
+              disabled={conflict}
+              onClick={responder}
             >
-              <p className="min-w-0 flex-1">
-                Pista {index + 1}: {hint}
-              </p>
-              <ZappyOuvirButton textos={[hint]} rotulo={`Ouvir pista ${index + 1}`} />
-            </div>
-          ))}
-          <Button
-            type="button"
-            className="min-h-11 rounded-full px-4"
-            variant="outline"
-            disabled={disabled || hintCount >= interaction.hints.length}
-            onClick={() => {
-              setHintCount((value) => value + 1)
-              setWithSupport(true)
+              {registra ? 'Registrar' : 'Conferir'}
+            </Botao>
+          )
+        }
+      >
+        {!delayedFeedback && hintCount > 0 ? (
+          <Folha titulo={hintCount > 1 ? 'Dicas' : 'Dica'}>
+            <Frases
+              itens={interaction.hints.slice(0, hintCount).map((hint) => (
+                <span key={hint} className="kz-linha">
+                  <span className="flex-1">{hint}</span>
+                  <ZappyOuvirButton textos={[hint]} compacto />
+                </span>
+              ))}
+            />
+          </Folha>
+        ) : null}
+        <Palco>
+          {!delayedFeedback && interaction.representationTools === 'math-board' ? (
+            <Suspense fallback={<EsperaDaFaixa ferramenta="pecas" lugar="parte" />}>
+              <MathRepresentationBoard
+                key={`${attemptId}:${stepId}`}
+                draftKey={`${attemptId}:${stepId}`}
+                disabled={disabled}
+                onRecord={
+                  state.kind === 'justification' && interaction.kind === 'justification'
+                    ? (text) => {
+                        const answer = `${state.answer.trim() ? `${state.answer}\n\n` : ''}${text}`
+                        if (answer.length > interaction.config.maxLength) {
+                          setError(
+                            'Seu registro já está longo. Revise a resposta antes de acrescentar a representação.',
+                          )
+                          return
+                        }
+                        setState({ ...state, answer })
+                        markDirty()
+                      }
+                    : undefined
+                }
+              />
+            </Suspense>
+          ) : null}
+          <RespostaDaAtividade
+            id={stepId}
+            interaction={interaction}
+            state={state}
+            disabled={disabled}
+            hideResults={delayedFeedback}
+            onChange={(next) => {
+              setState(next)
               markDirty()
             }}
-          >
-            <Lightbulb className="size-4" aria-hidden="true" /> Ver uma pista
-          </Button>
-        </div>
-      ) : null}
-      {!readOnly ? (
-        <>
-          {delayedFeedback ? (
-            <p className="rounded-2xl bg-muted/40 p-4 text-sm leading-relaxed">
-              Registre suas respostas no seu ritmo. As explicações aparecem quando você concluir a
-              atividade.
-            </p>
+          />
+          {pedeConferiu ? (
+            <Campo
+              id={`${stepId}-conferiu`}
+              rotulo="Como você conferiu?"
+              linhas={3}
+              maxLength={ACTIVITY_CHECKED_MAX}
+              placeholder="Conte o que você fez para ter certeza da resposta."
+              value={conferiu}
+              disabled={disabled}
+              onChange={(event) => {
+                setConferiu(event.target.value)
+                markDirty()
+              }}
+              lado={
+                <VoiceInputButton
+                  viewerId={comoConferiu?.viewerId ?? null}
+                  context="Como você conferiu a resposta da atividade"
+                  value={conferiu}
+                  maxLength={ACTIVITY_CHECKED_MAX}
+                  textareaId={`${stepId}-conferiu`}
+                  disabled={disabled}
+                  onChange={(next) => {
+                    setConferiu(next)
+                    markDirty()
+                  }}
+                  onSpoken={() => undefined}
+                />
+              }
+            />
           ) : null}
-          <label className="flex min-h-11 items-center gap-3 text-sm font-semibold">
-            <input
-              type="checkbox"
-              className="size-5"
+        </Palco>
+        {rever ? <ReverOCaminho review={rever} /> : null}
+        {readOnly ? null : (
+          <Folha aria-label="A ajuda que você recebeu">
+            <Caixinha
               checked={accessSupport}
               disabled={disabled || response?.support?.access === true}
               onChange={(event) => {
                 setAccessSupport(event.target.checked)
                 markDirty()
               }}
-            />
-            Recebi ajuda para ler ou usar os botões
-          </label>
-          <label className="flex min-h-11 items-center gap-3 text-sm font-semibold">
-            <input
-              type="checkbox"
-              className="size-5"
+            >
+              Recebi ajuda para ler ou usar os botões
+            </Caixinha>
+            <Caixinha
               checked={withSupport}
               disabled={disabled || hintCount > 0 || response?.withSupport === true}
+              ajuda="Ouvir as instruções ou receber ajuda para usar os botões não conta como dica."
               onChange={(event) => {
                 setWithSupport(event.target.checked)
                 markDirty()
               }}
-            />
-            Recebi uma pista sobre a resposta
-          </label>
-          <p className="text-sm text-muted-foreground">
-            Ouvir as instruções ou receber ajuda para usar os botões não conta como pista.
-          </p>
-          <div className="flex flex-wrap gap-2">
-            <Button
-              type="button"
-              className="min-h-12 rounded-full px-5"
-              variant="outline"
-              disabled={disabled || (!dirty && !!result)}
-              onClick={() => record('save')}
             >
-              <Save className="size-4" aria-hidden="true" /> Salvar resposta
-            </Button>
-            <Button
-              type="button"
-              className="min-h-12 rounded-full px-5"
-              disabled={disabled || !hasResponse}
-              onClick={() => record('submit')}
-            >
-              <CheckCircle2 className="size-4" aria-hidden="true" />{' '}
-              {interaction.kind === 'lab'
-                ? 'Registrar investigação'
-                : delayedFeedback || recordingExplanation
-                  ? 'Registrar resposta'
-                  : 'Conferir resposta'}
-            </Button>
-          </div>
+              Recebi uma dica sobre a resposta
+            </Caixinha>
+          </Folha>
+        )}
+      </TelaDaAtividade>
+      {conflict ? (
+        <MudouEmOutroLugar
+          frase="O que você fez lá está guardado. Seguindo de lá, a resposta desta tela sai."
+          ocupado={busy}
+          onSeguir={reloadSaved}
+        />
+      ) : null}
+    </>
+  )
+}
+
+/** Depois de explicar: o que observar no próprio caminho e um jeito de contar. */
+function ReverOCaminho({ review }: { review: NonNullable<ActivityInteractionView['review']> }) {
+  const { rubric, transferRubric, sampleResponse } = review
+  return (
+    <Folha titulo="Vamos olhar para o seu raciocínio?">
+      <p>
+        Sua explicação foi registrada. Compare com estas referências e pense no que você
+        acrescentaria.
+      </p>
+      <h3 className="kz-nome">Pontos para observar</h3>
+      <Frases itens={rubric} />
+      {transferRubric ? (
+        <>
+          <h3 className="kz-nome">No novo caso</h3>
+          <Frases itens={transferRubric} />
         </>
       ) : null}
-      {problems}
-      {dirty ? (
-        <p role="status" className="text-sm">
-          Você mudou a resposta. Salve ou registre antes de trocar de etapa.
-        </p>
-      ) : result && feedback ? (
-        <div
-          role="status"
-          className={`flex flex-wrap items-center gap-3 rounded-2xl border p-4 font-medium ${!delayedFeedback && result.result === 'passed' ? 'border-success/30 bg-success/10' : 'border-border bg-muted/40'}`}
-        >
-          <p className="min-w-0 flex-1">{feedback}</p>
-          <ZappyOuvirButton textos={[feedback]} rotulo="Ouvir o resultado" />
-        </div>
+      {sampleResponse ? (
+        <>
+          <h3 className="kz-nome">Um jeito de explicar</h3>
+          <p className="whitespace-pre-line">{sampleResponse}</p>
+        </>
       ) : null}
-      {!dirty && !delayedFeedback && result?.review ? (
-        <section
-          className="space-y-4 rounded-2xl border border-border bg-card p-4 sm:p-5"
-          aria-label="Rever sua explicação"
-        >
-          <h3 className="sz-display text-xl font-semibold">Vamos olhar para o seu raciocínio?</h3>
-          <p className="text-sm leading-relaxed text-muted-foreground">
-            Sua explicação foi registrada. Use estas referências para comparar caminhos e pensar no
-            que você acrescentaria.
-          </p>
-          <div className="space-y-2">
-            <h4 className="font-semibold">Pontos para observar</h4>
-            <ul className="list-disc space-y-2 pl-5 text-sm leading-relaxed">
-              {result.review.rubric.map((criterion) => (
-                <li key={criterion}>{criterion}</li>
-              ))}
-            </ul>
-          </div>
-          {result.review.transferRubric ? (
-            <div className="space-y-2">
-              <h4 className="font-semibold">No novo caso</h4>
-              <ul className="list-disc space-y-2 pl-5 text-sm leading-relaxed">
-                {result.review.transferRubric.map((criterion) => (
-                  <li key={criterion}>{criterion}</li>
-                ))}
-              </ul>
-            </div>
-          ) : null}
-          {result.review.sampleResponse ? (
-            <div className="space-y-2 rounded-xl bg-muted/40 p-4">
-              <h4 className="font-semibold">Um jeito de explicar</h4>
-              <p className="whitespace-pre-line text-sm leading-relaxed">
-                {result.review.sampleResponse}
-              </p>
-            </div>
-          ) : null}
-          <ZappyOuvirButton
-            textos={[
-              ...result.review.rubric,
-              ...(result.review.transferRubric ?? []),
-              ...(result.review.sampleResponse ? [result.review.sampleResponse] : []),
-            ]}
-            rotulo="Ouvir as referências"
-          />
-        </section>
-      ) : null}
-    </div>
+      <ZappyOuvirButton
+        textos={[...rubric, ...(transferRubric ?? []), ...(sampleResponse ? [sampleResponse] : [])]}
+        rotulo="Ouvir as referências"
+      />
+    </Folha>
   )
+}
+
+/** Conferir tocado antes da hora: o que falta fazer, em vez de um botão apagado. */
+function oQueFazerAntes({ kind }: LearnerActivityInteraction, registra: boolean): string {
+  const para = registra ? 'registrar' : 'conferir'
+  if (kind === 'choice' || kind === 'pattern') return `Escolha uma resposta para ${para}.`
+  if (kind === 'numeric') return `Escreva a sua resposta para ${para}.`
+  if (kind === 'justification') return `Conte como você pensou para ${para}.`
+  if (kind === 'pieces') return `Mexa nas peças para ${para}.`
+  return `Experimente antes de ${para}.`
 }
 
 /** O que o Zappy diz quando a jogada não chegou ao servidor. O motivo do serviço vem como ele mandou. */
