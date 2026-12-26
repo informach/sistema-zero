@@ -858,7 +858,7 @@ export function aulaExpBalancaRecusa(
 
 /** A pergunta depois de a balança ficar pronta. */
 export const aulaExpBalancaPergunta = (config: BalancaConfig) =>
-  config.incognita === 'grande' ? 'Quanto vale um grande?' : 'Quanto vale cada caixa?'
+  config.incognita === 'grande' ? 'Quanto vale uma peça roxa?' : 'Quanto vale cada caixa?'
 
 const balanca = defineExplorador(
   { config: balancaConfig, play: balancaPlay, solution: balancaSolution },

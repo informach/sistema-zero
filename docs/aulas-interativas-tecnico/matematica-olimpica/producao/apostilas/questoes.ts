@@ -1,18 +1,28 @@
 /**
  * As questões do "Sua vez" sem o gabarito, para outra pessoa resolver às cegas, e o gabarito à parte.
  *
- *   bun questoes.ts construtor 1-9
+ *   bun questoes.ts faisca 1-12
  *
  * Grava `.cache/apostilas/<livro>-<de>-<até>-questoes.md` (o que a página ensina, o enunciado e o que o
  * desenho mostra) e `...-gabarito.md`.
  */
-import { readdirSync, writeFileSync } from 'node:fs'
+import { mkdirSync, readdirSync, writeFileSync } from 'node:fs'
 import { resolve } from 'node:path'
 import { type AulaDoAluno, RAIZ } from './modelo'
 
 const [livro, trecho] = process.argv.slice(2)
-const [de, ate] = (trecho ?? '').split('-').map(Number)
-if (!livro || !de || !ate) throw new Error('Diga o livro e o trecho: construtor 1-9.')
+const faixa = trecho?.match(/^(\d+)-(\d+)$/)
+const de = Number(faixa?.[1])
+const ate = Number(faixa?.[2])
+if (
+  !livro ||
+  !/^[a-z][a-z0-9-]*$/.test(livro) ||
+  !Number.isSafeInteger(de) ||
+  !Number.isSafeInteger(ate) ||
+  de < 1 ||
+  ate < de
+)
+  throw new Error('Diga o livro e o trecho: faisca 1-12.')
 
 /** O que se lê no desenho: a descrição e os textos dele, na ordem. */
 const lido = (svg?: string) =>
@@ -47,7 +57,10 @@ for (const f of readdirSync(resolve(import.meta.dir, 'aulas')).sort()) {
     gabarito.push(`## Aula ${n}`, ...a.vez.map((v, j) => `${j + 1}. ${v.r}`), '')
   }
 }
-const base = resolve(RAIZ, `.cache/apostilas/${livro}-${de}-${ate}`)
+if (!gabarito.length) throw new Error('Nenhuma aula nesse trecho.')
+const pasta = resolve(RAIZ, '.cache/apostilas')
+mkdirSync(pasta, { recursive: true })
+const base = resolve(pasta, `${livro}-${de}-${ate}`)
 writeFileSync(`${base}-questoes.md`, questoes.join('\n'))
 writeFileSync(`${base}-gabarito.md`, gabarito.join('\n'))
-console.log(gabarito.length ? `${base}-questoes.md` : 'nenhuma aula nesse trecho')
+console.log(`${base}-questoes.md`)

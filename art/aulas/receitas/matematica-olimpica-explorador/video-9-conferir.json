@@ -1,0 +1,329 @@
+{
+  "versao": 1,
+  "cenario": "clube-sala",
+  "esperaViva": true,
+  "atores": [
+    {
+      "id": "helena",
+      "x": 1644,
+      "y": 141,
+      "escala": 1.13
+    },
+    {
+      "id": "dede-crianca",
+      "x": 225,
+      "y": 193,
+      "escala": 1.09
+    }
+  ],
+  "pecas": [
+    {
+      "arte": "clube-detetive-pedestal",
+      "id": "base",
+      "x": 820,
+      "y": 261,
+      "escala": 1,
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-trave",
+      "id": "haste",
+      "x": 670,
+      "y": 249,
+      "escala": 1,
+      "mover": [
+        {
+          "em": "balança ficou",
+          "x": 671.3565825119709,
+          "y": 320.04847793562374,
+          "duracao": 0.62,
+          "arco": 0,
+          "graus": -14
+        }
+      ],
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-eixo",
+      "id": "fulcro",
+      "x": 914,
+      "y": 233,
+      "escala": 1,
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-prato",
+      "id": "esquerda",
+      "x": 490,
+      "y": 269,
+      "escala": 1,
+      "mover": [
+        {
+          "em": "balança ficou",
+          "x": 497.72311116824085,
+          "y": 331.8996928559136,
+          "duracao": 0.62,
+          "arco": 0
+        }
+      ],
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-prato",
+      "id": "direita",
+      "x": 1010,
+      "y": 269,
+      "escala": 1,
+      "mover": [
+        {
+          "em": "balança ficou",
+          "x": 1002.2768888317592,
+          "y": 206.1003071440864,
+          "duracao": 0.62,
+          "arco": 0
+        }
+      ],
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-abacaxi",
+      "id": "abacaxi",
+      "x": 605,
+      "y": 320,
+      "escala": 1,
+      "de": "um abacaxi",
+      "mover": [
+        {
+          "em": "balança ficou",
+          "x": 612.7231111682408,
+          "y": 382.8996928559136,
+          "duracao": 0.62,
+          "arco": 0
+        }
+      ]
+    },
+    {
+      "arte": "clube-detetive-laranja",
+      "id": "laranja-0",
+      "x": 1075,
+      "y": 511,
+      "escala": 1,
+      "de": "três laranjas no",
+      "mover": [
+        {
+          "em": "balança ficou",
+          "x": 1067.2768888317592,
+          "y": 448.1003071440864,
+          "duracao": 0.62,
+          "arco": 0
+        }
+      ]
+    },
+    {
+      "arte": "clube-detetive-laranja",
+      "id": "laranja-1",
+      "x": 1173,
+      "y": 511,
+      "escala": 1,
+      "de": "três laranjas no",
+      "mover": [
+        {
+          "em": "balança ficou",
+          "x": 1165.2768888317592,
+          "y": 448.1003071440864,
+          "duracao": 0.62,
+          "arco": 0
+        }
+      ]
+    },
+    {
+      "arte": "clube-detetive-laranja",
+      "id": "laranja-2",
+      "x": 1271,
+      "y": 511,
+      "escala": 1,
+      "de": "três laranjas no",
+      "mover": [
+        {
+          "em": "balança ficou",
+          "x": 1263.2768888317592,
+          "y": 448.1003071440864,
+          "duracao": 0.62,
+          "arco": 0
+        }
+      ]
+    },
+    {
+      "arte": "clube-detetive-prato-desce",
+      "id": "peso-maior",
+      "x": 493,
+      "y": 429,
+      "escala": 0.92,
+      "de": "o prato que desce",
+      "ate": "só a balança"
+    },
+    {
+      "arte": "clube-detetive-nivel-pratos",
+      "id": "nivel-pratos",
+      "x": 507,
+      "y": 128,
+      "escala": 1,
+      "de": "balança reta mostra",
+      "ate": "aponte para"
+    },
+    {
+      "arte": "clube-detetive-prato-desce",
+      "id": "mostra-lado",
+      "x": 786,
+      "y": 349,
+      "escala": 0.96,
+      "de": {
+        "fala": "foi o do",
+        "offset": 0.4,
+        "vez": 1,
+        "fim": false
+      }
+    }
+  ],
+  "camera": [
+    {
+      "alvo": "base",
+      "plano": "detalhe",
+      "zoom": 1.35,
+      "centroX": 960,
+      "centroY": 511,
+      "entradaS": 0,
+      "saidaS": 0,
+      "de": "balança ficou",
+      "ate": "pronto",
+      "compor": [
+        {
+          "ids": ["helena", "dede-crianca"],
+          "ocultar": true,
+          "firme": true
+        }
+      ]
+    },
+    {
+      "alvo": "base",
+      "plano": "detalhe",
+      "zoom": 1.4,
+      "centroX": 960,
+      "centroY": 505,
+      "entradaS": 0,
+      "saidaS": 0,
+      "de": {
+        "fala": "ainda não",
+        "offset": 0.29,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": "só a balança",
+      "compor": [
+        {
+          "ids": ["helena", "dede-crianca"],
+          "ocultar": true,
+          "firme": true
+        }
+      ]
+    }
+  ],
+  "gestos": [
+    {
+      "ator": "helena",
+      "em": "o dedé pôs",
+      "pose": "apresentar",
+      "segundos": 2.2
+    },
+    {
+      "ator": "dede-crianca",
+      "em": "pronto",
+      "pose": "apresentar",
+      "segundos": 2.78,
+      "alvo": "abacaxi"
+    },
+    {
+      "ator": "helena",
+      "em": "ele pode dizer",
+      "pose": "e-agora",
+      "segundos": 1.1
+    },
+    {
+      "ator": "dede-crianca",
+      "em": "ele pode dizer",
+      "pose": "pensar",
+      "segundos": 1.25
+    },
+    {
+      "ator": "helena",
+      "em": "balança reta mostra",
+      "pose": "apresentar",
+      "segundos": 2.64
+    },
+    {
+      "ator": "helena",
+      "em": "aponte para",
+      "pose": "escuta",
+      "segundos": 4.22,
+      "junto": true
+    },
+    {
+      "ator": "dede-crianca",
+      "em": {
+        "fala": "deles desceu",
+        "offset": 0.23,
+        "vez": 1,
+        "fim": true
+      },
+      "pose": "apresentar",
+      "segundos": 4.4,
+      "junto": true,
+      "alvo": "abacaxi"
+    }
+  ],
+  "situacoes": [
+    {
+      "acao": "O abacaxi faz o prato descer.",
+      "ilustracao": "abacaxi"
+    },
+    {
+      "acao": "Três laranjas não equilibram o abacaxi.",
+      "ilustracao": "laranja-2"
+    },
+    {
+      "acao": "Dedé aponta para o prato que desceu.",
+      "ilustracao": "mostra-lado"
+    }
+  ],
+  "dialogos": [
+    {
+      "ator": "dede-crianca",
+      "fala": "Pronto, o abacaxi vale três laranjas!",
+      "tomada": "fala-dede-exp-mat-9"
+    }
+  ],
+  "som": {
+    "ambiente": "jardim",
+    "volume": 0.38,
+    "efeitos": []
+  },
+  "tratamentoVoz": {
+    "sha256": "ddfd56787b638a0ba32559d74503187c129c6e28dfa88a7fbf441066d45a684f",
+    "tempos": [
+      [8.27, 8.27],
+      [9.02, 8.69],
+      [9.21, 9.09],
+      [9.33, 9.37],
+      [10.81, 10.76],
+      [10.94, 11.82],
+      [11.23, 12.07],
+      [12.17, 12.16],
+      [12.47, 12.42],
+      [12.94, 12.75],
+      [13.81, 12.8],
+      [13.93, 13.53],
+      [14.38, 14.3],
+      [14.69, 14.69]
+    ]
+  }
+}
