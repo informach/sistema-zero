@@ -765,7 +765,7 @@ export const CURSOS: readonly CursoExplorador[] = [
         titulo: 'O caminho do seu jeito',
         livre: true,
         objetivo: 'Mudar o foguete de lugar, consertar o caminho e enviar.',
-        ponte: `Toque em Começo, o botão azul. Leve o foguete com o dedo para a casa que você quiser. Aperte Rodar. Se o robô não chegar, conte as casas e mude o número. Se precisar, mude a seta também. Rode de novo. ${ENVIAR}`,
+        ponte: `Toque em Começo, o botão branco com a setinha que volta. Leve o foguete com o dedo para a casa que você quiser. Aperte Rodar. Se o robô não chegar, conte as casas e mude o número. Se precisar, mude a seta também. Rode de novo. ${ENVIAR}`,
         depois: trilhaDoRobo(
           [
             andar('cima', 1),
@@ -1324,7 +1324,7 @@ export const CURSOS: readonly CursoExplorador[] = [
       {
         titulo: 'Por cima do cachorro',
         objetivo: 'Voar até ficar em cima da estrela.',
-        ponte: `Na gaveta azul, a da seta, toque no Andar. Toque em Começo, o botão azul. Conte as casas do foguete até a estrela: 1, 2, 3, 4. Toque no número do segundo bloco e escolha o 4. Aperte Rodar. O foguete parou em cima da estrela? ${VERIFICAR}`,
+        ponte: `Na gaveta azul, a da seta, toque no Andar. Toque em Começo, o botão branco com a setinha que volta. Conte as casas do foguete até a estrela: 1, 2, 3, 4. Toque no número do segundo bloco e escolha o 4. Aperte Rodar. O foguete parou em cima da estrela? ${VERIFICAR}`,
         depois: mesa([comecar('foguete', voo[0]!, voo[1]!)]),
         objetivos: [MESA.sobe, MESA.passa],
       },
@@ -1346,7 +1346,7 @@ export const CURSOS: readonly CursoExplorador[] = [
         titulo: 'A missão do seu jeito',
         livre: true,
         objetivo: 'Mudar a estrela de lugar, consertar o voo e enviar.',
-        ponte: `Toque em Começo, o botão azul. Leve a estrela com o dedo para a casa que você quiser. Aperte Rodar. Se ele não chegar, toque num Andar, lá na mesa. Na gaveta azul, a da seta, toque em mais um Andar. Mude a seta e o número dele. Rode de novo. ${ENVIAR}`,
+        ponte: `Toque em Começo, o botão branco com a setinha que volta. Leve a estrela com o dedo para a casa que você quiser. Aperte Rodar. Se ele não chegar, toque num Andar, lá na mesa. Na gaveta azul, a da seta, toque em mais um Andar. Mude a seta e o número dele. Rode de novo. ${ENVIAR}`,
         depois: mesa(
           [
             comecar(

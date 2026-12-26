@@ -259,25 +259,36 @@ describe('C4: P2 Mural da turma', () => {
   })
 
   test('D2: o jogo do Pro abre o artefato que o BFF compilou, no quadro isolado', async () => {
-    const artifact = wall.proArtifact('http://127.0.0.1')
-    const calls = install((call) =>
-      call.path.endsWith('/jogar')
-        ? {
-            status: 200,
-            body: { post: wall.CORRIDA, project: wall.PRO_GAME, viewerId: wall.VIEWER },
-          }
-        : { status: 200, body: { artifact } },
-    )
-    mountTurma(wall.review)
-    fireEvent.click(buttonOf('A corrida no Pro', 'Jogar'))
-    await waitFor(() =>
-      expect(document.querySelector(`iframe[src="${artifact.url}"]`) !== null).toBe(true),
-    )
-    expect(document.querySelector(`iframe[src="${artifact.url}"]`)?.getAttribute('sandbox')).toBe(
-      'allow-scripts allow-pointer-lock',
-    )
-    const pro = calls.find((call) => call.path === `/api/escola/mural/${wall.POST_CORRIDA}/pro`)
-    expect([pro?.method, pro?.body]).toEqual(['POST', {}])
+    // A URL do artefato é fictícia. Confere o endereço e o isolamento do quadro sem
+    // abrir uma conexão real para a máquina de testes.
+    const { settings } = (
+      window as unknown as { happyDOM: { settings: { disableIframePageLoading: boolean } } }
+    ).happyDOM
+    const anterior = settings.disableIframePageLoading
+    settings.disableIframePageLoading = true
+    try {
+      const artifact = wall.proArtifact('http://127.0.0.1')
+      const calls = install((call) =>
+        call.path.endsWith('/jogar')
+          ? {
+              status: 200,
+              body: { post: wall.CORRIDA, project: wall.PRO_GAME, viewerId: wall.VIEWER },
+            }
+          : { status: 200, body: { artifact } },
+      )
+      mountTurma(wall.review)
+      fireEvent.click(buttonOf('A corrida no Pro', 'Jogar'))
+      await waitFor(() =>
+        expect(document.querySelector(`iframe[src="${artifact.url}"]`) !== null).toBe(true),
+      )
+      expect(document.querySelector(`iframe[src="${artifact.url}"]`)?.getAttribute('sandbox')).toBe(
+        'allow-scripts allow-pointer-lock',
+      )
+      const pro = calls.find((call) => call.path === `/api/escola/mural/${wall.POST_CORRIDA}/pro`)
+      expect([pro?.method, pro?.body]).toEqual(['POST', {}])
+    } finally {
+      settings.disableIframePageLoading = anterior
+    }
   })
 
   test('revisão do D2: o jogo que demorou demais pede para tentar de novo; a extensão em construção diz a regra', async () => {

@@ -93,7 +93,13 @@ describe('abertura conserva a navegação já guardada', () => {
     expect(
       (await request(`/lessons/${lessonId}/navigation`, 'PUT', { sectionId: first.id })).status,
     ).toBe(200)
-    expect((await save(115)).status).toBe(200)
+    // A liberação aos 95% (114 de 120 s) e a retomada no fim são decisões distintas.
+    expect((await save(113)).status).toBe(200)
+    const before = await (await request(`/courses/${course.slug}/lessons/${lessonId}`)).json()
+    expect(before.sectionProgress.sections[0].status).toBe('available')
+    expect(before.sectionProgress.sections[1].status).toBe('locked')
+    expect(before.learningProgress.sectionId).toBe(first.id)
+    expect((await save(114)).status).toBe(200)
     const partial = await (await request(`/courses/${course.slug}/lessons/${lessonId}`)).json()
     expect(partial.sectionProgress.sections[0].status).toBe('completed')
     expect(partial.sectionProgress.sections[1].status).toBe('available')

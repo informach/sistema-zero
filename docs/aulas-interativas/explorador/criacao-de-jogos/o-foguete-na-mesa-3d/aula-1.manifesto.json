@@ -258,14 +258,14 @@
     },
     {
       "key": "video-parte-3",
-      "plannedVideo": "Título: Por cima do cachorro\n\nO nosso foguete já está lá no alto. Agora ele vai até a estrela! Eu abro a gaveta azul, a da seta. Toco no Andar, o das duas pegadas, e ele encaixa embaixo do primeiro. Olha a seta dele: ela aponta para a estrela. Então ela fica. Falta saber quantas casas são. No alto é difícil de contar. Eu toco em Começo, o botão azul. Agora, sim! A gente conta a partir do foguete. Conte comigo: uma... duas... três... quatro! São quatro casas. Eu toco no número deste bloco e escolho o quatro. Vou apertar Rodar. Ele passou por cima do cachorro e parou em cima da estrela! As bolinhas brancas na mesa mostram o caminho que ele fez. Agora é a sua vez! Abra a gaveta azul, a da seta. Toque no Andar, o das pegadas. Toque em Começo, o botão azul. Conte as casas do foguete até a estrela. Toque no número do segundo Andar. Escolha o quatro. Aperte Rodar, o botão verde. O foguete parou em cima da estrela? Toque em Verificar projeto.\n\nVídeo animado em flat 2D (criacao-de-jogos-explorador-a07-p03). O que aparece na tela, fala por fala, está em docs/aulas-interativas/explorador/criacao-de-jogos/producao-flat2d/o-foguete-na-mesa-3d.storyboard.md."
+      "plannedVideo": "Título: Por cima do cachorro\n\nO nosso foguete já está lá no alto. Agora ele vai até a estrela! Eu abro a gaveta azul, a da seta. Toco no Andar, o das duas pegadas, e ele encaixa embaixo do primeiro. Olha a seta dele: ela aponta para a estrela. Então ela fica. Falta saber quantas casas são. No alto é difícil de contar. Eu toco em Começo, o botão branco com a setinha que volta. Agora, sim! A gente conta a partir do foguete. Conte comigo: uma... duas... três... quatro! São quatro casas. Eu toco no número deste bloco e escolho o quatro. Vou apertar Rodar. Ele passou por cima do cachorro e parou em cima da estrela! As bolinhas brancas na mesa mostram o caminho que ele fez. Agora é a sua vez! Abra a gaveta azul, a da seta. Toque no Andar, o das pegadas. Toque em Começo, o botão branco com a setinha que volta. Conte as casas do foguete até a estrela. Toque no número do segundo Andar. Escolha o quatro. Aperte Rodar, o botão verde. O foguete parou em cima da estrela? Toque em Verificar projeto.\n\nVídeo animado em flat 2D (criacao-de-jogos-explorador-a07-p03). O que aparece na tela, fala por fala, está em docs/aulas-interativas/explorador/criacao-de-jogos/producao-flat2d/o-foguete-na-mesa-3d.storyboard.md."
     },
     {
       "key": "ponte-parte-3",
       "content": {
         "kind": "dialogue",
         "pose": "speaking",
-        "text": "Na gaveta azul, a da seta, toque no Andar. Toque em Começo, o botão azul. Conte as casas do foguete até a estrela: 1, 2, 3, 4. Toque no número do segundo bloco e escolha o 4. Aperte Rodar. O foguete parou em cima da estrela? Toque em Verificar projeto."
+        "text": "Na gaveta azul, a da seta, toque no Andar. Toque em Começo, o botão branco com a setinha que volta. Conte as casas do foguete até a estrela: 1, 2, 3, 4. Toque no número do segundo bloco e escolha o 4. Aperte Rodar. O foguete parou em cima da estrela? Toque em Verificar projeto."
       }
     },
     {

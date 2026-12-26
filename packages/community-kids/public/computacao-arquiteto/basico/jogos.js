@@ -55,7 +55,9 @@ const text = (x, y, t, size = 22, c = white) =>
   '</text>'
 const spark = (x, y, z, c = gold) =>
   g(x, y, z, path('M0 -12 Q1 -2 10 0 Q2 0 0 12 Q-1 1 -10 0 Q-1 -2 0 -12', c))
-const face = (i) => '<b class="avatar a' + i + '">' + ['B', 'R', 'B', 'C', 'M', 'L'][i] + '</b>'
+// Os quatro da fila, na ordem de `people`. O retrato é o da faixa; a tela entrega em `images`.
+const face = (i) =>
+  '<img class="avatar" alt="" src="' + images[['debinha', 'julio', 'debinha', 'dede'][i]] + '">'
 const tile = (x, y, w, h, c) => rect(x, y, w, h, 10, dark) + rect(x + 4, y + 4, w - 8, h - 8, 7, c)
 const ticket =
   tile(0, 0, 114, 62, gold) +
