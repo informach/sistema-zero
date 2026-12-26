@@ -17,12 +17,7 @@ import { prepararBoletim } from '../src/components/kids/computacao/boletim'
 import { horta, mapaDeComputacao, ordemDosJogos } from '../src/components/kids/computacao/catalogo'
 import { conectar, resposta } from '../src/components/kids/computacao/tentativas'
 import { PLAYER_IDS as ids, playerView } from './fixtures/activity-player-view'
-import {
-  abrirRodada,
-  abrirTela,
-  trechoDaResposta,
-  trechoDaResposta,
-} from './support/computacao-tela'
+import { abrirRodada, abrirTela, trechoDaResposta } from './support/computacao-tela'
 
 const dir = resolve(
   import.meta.dirname,
