@@ -2,7 +2,7 @@
 
 import { Botao, Placa, Recado, Voltar } from '@sistemazero/member-shell/components/kids'
 import { BarraDoJogo, TelaDoJogo } from '@sistemazero/ui/kids/jogo'
-import { Map as Mapa } from 'lucide-react'
+import { ArrowLeft } from 'lucide-react'
 import Link from 'next/link'
 
 const TITULO = 'Este simulado foi trocado por um novo'
@@ -29,8 +29,8 @@ export function SimuladoTrocado({
         titulo={TITULO}
         ouvir={[`${TITULO}.`, FRASE]}
         acoes={
-          <Botao como={Link} href={href} prefetch={false} papel="seguir" icone={Mapa}>
-            Ir para o mapa
+          <Botao como={Link} href={href} prefetch={false} papel="seguir" icone={ArrowLeft}>
+            {label}
           </Botao>
         }
       >

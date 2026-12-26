@@ -27,4 +27,5 @@ test('a prova que saiu do ar diz que foi trocada e leva de volta', () => {
   expect(tela).toContain('Este simulado foi trocado por um novo')
   expect(tela).toContain('O resultado do anterior continua guardado.')
   expect(tela.match(/href="\/trilhas\/t1"/g)).toHaveLength(2)
+  expect(tela).toContain('Voltar para a trilha</')
 })

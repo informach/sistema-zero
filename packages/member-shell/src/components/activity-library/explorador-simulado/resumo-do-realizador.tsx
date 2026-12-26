@@ -319,7 +319,10 @@ function QuestaoPorQuestao({
     return {
       id: String(q.number),
       nome: `${q.number}. ${q.theme}${jogo ? ` · ${nomeDoJogo(jogo)}` : ''}`,
-      resumo: [q.outcome === 'blank' ? '' : resposta, engano, processo].filter(Boolean).join('. '),
+      resumo: [q.outcome === 'blank' ? '' : resposta, engano, processo]
+        .filter(Boolean)
+        .map((parte) => parte.replace(/\.$/, ''))
+        .join('. '),
       celulas: [resposta, RESULTADO[q.outcome], engano, ...(comProcesso ? [processo] : [])],
     }
   }
@@ -368,7 +371,7 @@ function ParaTreinar({
       )}
       {jogos.length > 3 ? (
         <p className="kz-apoio">
-          {`E mais ${jogos.length - 3} jogos na correção de cada questão.`}
+          {`E mais ${jogos.length === 4 ? '1 jogo' : `${jogos.length - 3} jogos`} na correção de cada questão.`}
         </p>
       ) : null}
     </Folha>

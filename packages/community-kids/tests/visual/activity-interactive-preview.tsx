@@ -1,10 +1,14 @@
 import type { ActivityPlayerView } from '@sistemazero/core/activity-attempts'
-import type { ASSESSMENT_PLAN_GOALS } from '@sistemazero/core/activity-learning'
+import type {
+  ASSESSMENT_PLAN_GOALS,
+  AssessmentShareLinkLevel,
+} from '@sistemazero/core/activity-learning'
 import type { AgeBand } from '@sistemazero/core/age-bands'
 import { ActivityPlayer } from '@sistemazero/member-shell/components/activity-library/activity-player'
 import { createActivityPlayerApi } from '@sistemazero/member-shell/components/activity-library/activity-player-api'
 import type { ResumoDoSimulado } from '@sistemazero/member-shell/components/activity-library/explorador-simulado/api-do-realizador'
 import type { MidiaDaExplicacao } from '@sistemazero/member-shell/components/activity-library/explorador-simulado/midia-da-explicacao'
+import { ResumoDoRealizador } from '@sistemazero/member-shell/components/activity-library/explorador-simulado/resumo-do-realizador'
 import {
   AberturaDoSimulado,
   SimuladoDoExplorador,
@@ -26,6 +30,7 @@ import { PlatformSupports } from '../../src/components/kids/platform-supports'
 import { SondagemDoRealizadorTela } from '../../src/components/kids/realizador/sondagem'
 import { faiscaTrilhaDaBiblioteca } from '../../src/lib/faisca-biblioteca'
 import { naTela } from '../fixtures/atividade-na-tela'
+import { RESUMO_DE_EXEMPLO } from './resumo-de-exemplo'
 
 const MAPA = { href: '#mapa', label: 'Voltar ao mapa' }
 
@@ -271,6 +276,23 @@ function SondagemPreview() {
     </div>
   )
 }
+/** O resumo do Realizador (`?tela=resumo`) e a página pública do link (`&link=scores` ou `process`). */
+function ResumoPreview() {
+  const link = new URLSearchParams(location.search).get('link') as AssessmentShareLinkLevel | null
+  document.documentElement.dataset.band = 'realizador'
+  return (
+    <KidsBand tone="creme">
+      <ResumoDoRealizador
+        titulo="Prova intermediária"
+        completedAt="2026-12-20T13:45:00.000Z"
+        report={RESUMO_DE_EXEMPLO}
+        {...(link
+          ? { modo: 'link', nivelDoLink: link, expiraEm: '2027-01-20T13:45:00.000Z' }
+          : { api: resumoDaPrevia(), onSair: () => history.back() })}
+      />
+    </KidsBand>
+  )
+}
 function AvaliacoesPreview() {
   const faixa = new URLSearchParams(location.search).get('faixa') as AgeBand | null
   document.documentElement.dataset.band = faixa ?? 'construtor'
@@ -298,6 +320,7 @@ function Preview() {
   const tela = new URLSearchParams(location.search).get('tela')
   if (tela === 'sondagem') return <SondagemPreview />
   if (tela === 'avaliacoes') return <AvaliacoesPreview />
+  if (tela === 'resumo') return <ResumoPreview />
   if (tela === 'abertura' || tela === 'trilha') return <FaiscaTela tela={tela} />
   if (tela)
     return (

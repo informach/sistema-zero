@@ -9497,6 +9497,14 @@
     color: var(--kz-quase-texto);
   }
 
+  /* O resultado é comprido: as luzes ficam no alto, no tamanho delas, e o chão da festa continua. */
+  .kz-palco:has(.kz-festa-da-prova) {
+    background: #2a2160;
+  }
+  .kz-palco:has(.kz-festa-da-prova) > .kz-palco__lugar {
+    bottom: auto;
+    height: min(100%, 37.5rem);
+  }
   .kz-festa-da-prova {
     --kz-cena: min(21rem, 38dvh);
     display: grid;
