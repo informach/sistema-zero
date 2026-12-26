@@ -1,3 +1,5 @@
+'use client'
+
 import { useEffect, useRef, useState } from 'react'
 
 /** Abaixo disto, em px, a ferramenta tem a tela do celular (os 40rem do `kz-ferramenta`). */
