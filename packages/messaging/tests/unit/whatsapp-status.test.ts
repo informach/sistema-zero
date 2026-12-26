@@ -56,3 +56,17 @@ test('erro do banco não interrompe o serviço e não vaza o erro', async () => 
   await reportWhatsAppStatus(metrics, logger, true)
   expect(logger.warn.mock.calls).toEqual([['whatsapp.status.failed']])
 })
+
+test('restrição por destino exige staging e número completo válido', async () => {
+  const { loadEnv } = await import('../../src/infrastructure/config/env')
+  const input = {
+    DATABASE_URL: 'postgres://localhost/db_test',
+    WA_TEST_RECIPIENT: '5511999999999',
+    RAILWAY_ENVIRONMENT_NAME: 'staging',
+  }
+  expect(loadEnv(input).WA_TEST_RECIPIENT).toBe(input.WA_TEST_RECIPIENT)
+  for (const name of [undefined, 'production'])
+    expect(() => loadEnv({ ...input, RAILWAY_ENVIRONMENT_NAME: name })).toThrow('apenas em staging')
+  for (const number of ['', '9999', 'errado'])
+    expect(() => loadEnv({ ...input, WA_TEST_RECIPIENT: number })).toThrow('WA_TEST_RECIPIENT')
+})
