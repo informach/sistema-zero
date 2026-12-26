@@ -1,5 +1,6 @@
 import { classeDaJanela, MioloDaJanela } from '../janela'
 import { Ladrilho } from '../ladrilho'
+import { type EstadoDoOuvir, Ouvir } from '../ouvir'
 import { Fechar } from '../quadrado'
 import type { CorDeFuncao } from '../regua'
 import { type BotaoDoJogo, type DesenhoDoJogo, desenho, type Liga, UmBotao } from './botao'
@@ -13,6 +14,10 @@ export type JanelaDoJogo = {
   frase?: string
   /** O quadrado do assunto ao lado do título, ou o rosto da Helena no "Para o adulto". */
   simbolo?: { icone: DesenhoDoJogo; cor: CorDeFuncao } | { rosto: string }
+  /** Na janela que pergunta: o endereço do Zappy, no alto dela. */
+  zappy?: string
+  /** Ao lado do título, para quem ainda não lê. */
+  ouvir?: { liga: Liga; estado?: EstadoDoOuvir }
   fechar: Liga
   conteudo?: readonly Bloco[]
   acoes?: readonly BotaoDoJogo[]
@@ -30,6 +35,8 @@ export function janelaDoJogo({
   titulo,
   frase,
   simbolo,
+  zappy,
+  ouvir,
   fechar,
   conteudo = [],
   acoes = [],
@@ -44,6 +51,8 @@ export function janelaDoJogo({
           titulo={titulo}
           frase={frase}
           aEsquerda={largura !== 'comum'}
+          figura={zappy ? <img src={zappy} alt="" /> : null}
+          ouvir={ouvir ? <Ouvir redondo {...ouvir.liga} estado={ouvir.estado} /> : null}
           simbolo={
             !simbolo ? null : 'rosto' in simbolo ? (
               <img src={simbolo.rosto} alt="" className="kz-janela__rosto" />

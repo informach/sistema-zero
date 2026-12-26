@@ -179,4 +179,17 @@ describe('em texto', () => {
     expect(html).toContain('<table></table>')
     expect(html.split('data-go="close"')).toHaveLength(3)
   })
+
+  test('a janela que pergunta leva o Zappy e o Ouvir ao lado do título', () => {
+    const { html } = janelaDoJogo({
+      largura: 'comum',
+      titulo: 'Quer parar agora?',
+      zappy: 'blob:zappy',
+      ouvir: { liga: { 'data-go': 'listen' }, estado: 'falando' },
+      fechar: { 'data-go': 'close' },
+    })
+    expect(html).toContain('src="blob:zappy"')
+    expect(html).toContain('data-go="listen"')
+    expect(html).toContain('data-estado="falando"')
+  })
 })
