@@ -10,7 +10,7 @@ concurrency:
   cancel-in-progress: false
 jobs:
   catalogo:
-    if: github.actor_id == '25484941' && github.actor == github.triggering_actor && github.repository == 'informach/sistema-zero' && github.ref == 'refs/heads/ops/catalogo-staging-20dez' && github.run_attempt == 1 && github.event.before == 'aac6a7fb61f438c2317a2bb7e5f085256161b2a4'
+    if: github.actor_id == '25484941' && github.actor == github.triggering_actor && github.repository == 'informach/sistema-zero' && github.ref == 'refs/heads/ops/catalogo-staging-20dez' && github.run_attempt == 1 && github.event.before == '7d8f8345de637954bdf34767f7f7e2dc68237f99'
     runs-on: ubuntu-24.04
     timeout-minutes: 15
     steps:
@@ -37,7 +37,7 @@ jobs:
       - uses: actions/checkout@v5
         with:
           path: novo
-          ref: c550b4631b6ef1507e996b7345704a6f8dfc6963
+          ref: 5cbc237ec7ceeee8a2c4811fc118780e1969c4eb
           persist-credentials: false
           sparse-checkout: |
             docs/aulas-interativas/explorador
@@ -117,7 +117,7 @@ jobs:
            const sha=x=>new Bun.CryptoHasher('sha256').update(clean(x)).digest('hex')
            const video=b=>b.content.kind==='video'
            const fixed=x=>({...x,plannedVideos:[],blocks:x.blocks.map(b=>video(b)?{...b,content:{kind:'video'}}:b)})
-           check(slug==='matematica-olimpica-explorador'&&["matematica-olimpica-explorador-10-caminhos", "matematica-olimpica-explorador-11-composicao-de-figuras"].includes(lesson),'alvo')
+           check(slug==='matematica-olimpica-explorador'&&["matematica-olimpica-explorador-10-caminhos", "matematica-olimpica-explorador-11-composicao-de-figuras", "matematica-olimpica-explorador-12-padroes-iniciais"].includes(lesson),'alvo')
            const found=(await call('/courses?q='+slug+'&limit=100&offset=0')).items.filter(c=>c.slug===slug)
            check(found.length===1,'curso')
            const c=await call('/courses/'+found[0].id)
@@ -199,7 +199,7 @@ jobs:
              return {error:stage,tokens,detail:/^[a-z]{3,26}$/.test(e.message)?e.message:e.message.match(/ (\d{3}) /)?.[1]??e.name}}
           }
           const phase='ler'
-          const paths=["docs/aulas-interativas/explorador/matematica-olimpica/aulas/10-caminhos.manifesto.json", "docs/aulas-interativas/explorador/matematica-olimpica/aulas/11-composicao-de-figuras.manifesto.json"]
+          const paths=["docs/aulas-interativas/explorador/matematica-olimpica/aulas/10-caminhos.manifesto.json", "docs/aulas-interativas/explorador/matematica-olimpica/aulas/11-composicao-de-figuras.manifesto.json", "docs/aulas-interativas/explorador/matematica-olimpica/aulas/12-padroes-iniciais.manifesto.json"]
           const rows=[]
           for(const file of paths){
            const old=read('antes/'+file),current=read('novo/'+file)
