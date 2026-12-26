@@ -1,4 +1,6 @@
 import type { VilaPlay, VilaTier } from '@sistemazero/core/activity-games/vila'
+import type { ArtesDaTela } from '../moldura-das-financas/tela'
+
 export type VilaProgress = {
   won: string[]
   drafts: Record<string, { touched: number; play?: VilaPlay }>
@@ -13,6 +15,8 @@ export type VilaOptions = {
   /** A ficha antes de jogar (`sheet`), o jogo (`attempt`) ou o jogo dentro de uma aula (`field`). */
   screen: 'sheet' | 'attempt' | 'field'
   tier?: VilaTier
+  /** As figuras da festa e do "Para o adulto", na idade da faixa. */
+  artes?: ArtesDaTela
   game?: number
   level?: number
   progress?: VilaProgress

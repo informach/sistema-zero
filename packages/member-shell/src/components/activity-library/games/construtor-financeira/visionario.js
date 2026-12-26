@@ -1,4 +1,5 @@
 import { M, mil, num, pct } from './arquiteto-calculos'
+import { nomeDoDiario } from './edicoes'
 import { chaveDoRegistro, chaveDosTestes } from './guardado'
 export const visionStyles = `#work button.revisit{color:#722c0a;background:#fff4e5;border-color:#b8410a;box-shadow:0 3px #b8410a}
 #work .report button.revisit i{background:#913c0d;color:white}
@@ -769,6 +770,7 @@ export function mountVisionario({
   active,
   open,
 }) {
+  const DIARIO = nomeDoDiario(host)
   const DATA = games.map((g) => [g.title, g.img, null, g.original, g.skill])
   const storage = chaveDoRegistro(host.tier, host.projectKey)
   const journal = host.attemptId ? chaveDosTestes(host.attemptId) : null
@@ -1303,7 +1305,7 @@ export function mountVisionario({
       g = testsV[n],
       e = logbook()
     const start = `<div class="vHead">${pic(DATA[n - 1][1])}<div><small>${n} · ${DATA[n - 1][0]}</small><h2 tabindex="-1">${g ? 'Testar hipótese' : 'Conferir fontes'}</h2></div>${btn('proofAudio', ico('Volume2'), 'cross', title('Ouvir instrução'))}${xclose()}</div>`
-    const end = `<div id="proofNotes" class="research" hidden></div><div class="vFoot">${btn('close', 'Voltar ao caso', '')}${btn('keepV', ico('BookOpen') + ' Registrar no caderno', 'primary')}</div><small role="status" id="proofMessage">Guarde até dois registros para comparar. O novo substitui o mais antigo.</small>`
+    const end = `<div id="proofNotes" class="research" hidden></div><div class="vFoot">${btn('close', 'Voltar ao caso', '')}${btn('keepV', ico('BookOpen') + ` Registrar no ${DIARIO}`, 'primary')}</div><small role="status" id="proofMessage">Guarde até dois registros para comparar. O novo substitui o mais antigo.</small>`
     if (g) {
       const [label, min, max, step, initial, format, context, read] = g
       const draft =
@@ -1372,7 +1374,7 @@ export function mountVisionario({
       else
         say(
           testsV[n]
-            ? 'Mude apenas um valor. Guarde dois resultados para compará-los no caderno.'
+            ? `Mude apenas um valor. Guarde dois resultados para compará-los no ${DIARIO}.`
             : 'Compare as duas fontes. Qual delas ajuda a responder à pergunta?',
         )
       return true
@@ -1401,7 +1403,7 @@ export function mountVisionario({
       if (k === 'deleteV') list.pop()
       else if (!vd.dataset.note || list.at(-1) === vd.dataset.note) {
         $('proofMessage').textContent = vd.dataset.note
-          ? 'Esse resultado já está no caderno.'
+          ? `Esse resultado já está no ${DIARIO}.`
           : 'Falta escolher a fonte que responde à pergunta.'
         return true
       } else {

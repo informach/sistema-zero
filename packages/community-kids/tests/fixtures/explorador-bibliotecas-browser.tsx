@@ -14,17 +14,13 @@ import { SimuladoNaFicha, SimuladoNaTentativa } from '../../src/components/kids/
  */
 const params = new URLSearchParams(location.search)
 const tela = params.get('tela') ?? 'mapa'
-const destinos: string[] = []
-Object.assign(globalThis, { destinosDaProva: destinos })
 const router = {
   bfcacheId: 'bibliotecas-qa',
   back() {},
   forward() {},
   refresh() {},
   hmrRefresh() {},
-  push(href: string) {
-    destinos.push(href)
-  },
+  push() {},
   replace() {},
   prefetch() {},
 }

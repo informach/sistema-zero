@@ -24,11 +24,20 @@ import {
   inventorIntermediateGames,
 } from '@sistemazero/core/activity-games/inventor-financas'
 import { libraryLearnerName } from '@sistemazero/core/activity-library/learner-names'
+import {
+  cadernoDePalavras,
+  diarioDeTestes,
+  paraOAdulto,
+  testesGuardados,
+} from '../moldura-das-financas/diario'
+import { palcoDoQuadro, telaDoQuadro } from '../moldura-das-financas/quadro'
+import { abrirTela } from '../moldura-das-financas/tela'
 import images from '../vila/art.json'
 import IC from '../vila/icons.json'
 import { arquitetoStyles, mountArquiteto } from './arquiteto'
 import { mountInvestigation } from './arquiteto-intermediario'
 import { advancedBoard, advancedModel, advancedStyles } from './avancado'
+import { nomeDoDiario, ondeFica } from './edicoes'
 import { feito } from './feito'
 import { chaveDoCaderno } from './guardado'
 import {
@@ -309,17 +318,24 @@ export function mountFinance(element, host) {
   const scenes = games.map((g) => g.scenes)
   const life = new AbortController()
   const root = element.shadowRoot || element.attachShadow({ mode: 'open' })
-  root.innerHTML =
-    '<style>' +
+  const css =
     styles +
     (intermediate ? extraStyles : wordStyles) +
     (advanced ? advancedStyles : '') +
     (inventor ? inventorStyles : '') +
     (research ? investigationStyles : '') +
-    (advancedInventor ? labStyles : '') +
-    '</style><div id="surface"><main id="play" hidden></main><dialog id="library"></dialog><div id="notice" role="status" hidden></div></div>'
-  const frame = root.getElementById('surface')
+    (advancedInventor ? labStyles : '')
   const field = host.screen === 'field'
+  if (field)
+    root.innerHTML =
+      '<style>' +
+      css +
+      '</style><div id="surface"><main id="play" hidden></main><dialog id="library"></dialog><div id="notice" role="status" hidden></div></div>'
+  const quadro = field
+    ? null
+    : abrirTela(root, { ...ondeFica(host.tier), css, artes: host.artes, sinal: life.signal })
+  const DIARIO = nomeDoDiario(host)
+  const frame = root.getElementById('surface')
   if (field) frame.classList.add('field')
   const book = structuredClone(host.progress)
   const listen = (target, event, handler) =>
@@ -457,7 +473,11 @@ export function mountFinance(element, host) {
     saved,
     timer,
     record = '',
-    stage = 0
+    stage = 0,
+    // Recomeçar tem volta: o que estava na mesa antes dele.
+    antes = null,
+    // Depois da terceira estrela, a festa no lugar do palco.
+    festa = false
   // O que o Zappy já disse e as respostas já testadas nesta rodada: errar de novo não repete a frase.
   const ditos = new Set(),
     testadas = new Set()
@@ -467,6 +487,7 @@ export function mountFinance(element, host) {
   let speaking = false
   function audioUI(on) {
     speaking = on
+    if (quadro) return quadro.voz(on)
     const reader = $('library').querySelector('[data-do="readWord"]')
     if (reader) reader.innerHTML = ico(on ? 'Pause' : 'Volume2') + (on ? ' Parar' : ' Ouvir')
     for (const k of root.querySelectorAll('[data-do="listen"]')) {
@@ -527,6 +548,8 @@ export function mountFinance(element, host) {
           state.filter(Boolean).length
         ]
     exploring = false
+    antes = null
+    festa = false
     frame.dataset.theme = tema(n)
     $('play').hidden = false
     reset(false)
@@ -556,8 +579,12 @@ export function mountFinance(element, host) {
     }
     host.onRound?.(r)
     paint()
-    $('play').scrollTop = 0
+    aoTopo()
     if (!field) $('back').focus({ preventScroll: true })
+  }
+  function aoTopo() {
+    $('play').scrollTop = 0
+    if (quadro && $('palco')) $('palco').scrollTop = 0
   }
   function reset(draw = true) {
     chosen = reason = -1
@@ -947,36 +974,95 @@ export function mountFinance(element, host) {
       '</div>'
     )
   }
-  function paint() {
-    const [board, extra] = bench(),
-      [name] = DATA[n - 1],
+  // O que fica na mesa: a montagem ou, na segunda pergunta, o caso que a criança conferiu.
+  const mesa = (board) =>
+    phase === 'why' || (phase === 'win' && advanced && segunda()) ? evidence() : board
+  const noExemplo = (extra) =>
+    (advanced ? '<div class="demoDetail" inert>' : '<div style="display:contents" inert>') +
+    extra +
+    '</div>'
+  function lado(extra) {
+    const wonNow = phase === 'win'
+    return phase === 'why'
+      ? `<div class="choices" role="group" aria-label="${escapeText(m.ask).replaceAll('"', '&quot;')}">${reasons()
+          .map((v, i) => btn('why:' + i, reais(v), bg(reason === i), pr(reason === i)))
+          .join('')}</div>`
+      : wonNow
+        ? `<h2>${Object.keys(book.done).length === games.length * 3 ? 'Mapa completo · ' + games.length * 3 + ' estrelas!' : count(n) === 3 ? 'Atividade completa!' : 'Você conseguiu!'}</h2>${segunda() && !inventor ? '<div>' + reais(m.success) + '</div>' : ''}<div>${reais(m.why || '')}</div>${prediction(true) || (m.evidence || ['link', 'trade', 'race'].includes(m.kind) || (r === 2 && m.kind !== 'pay') ? '' : extra)}${btn('map', ico('Map') + ' Voltar ao mapa', 'example')}`
+        : `<h2>${m.goal}</h2>${extra}${m.forecast && !record && !msg ? btn('words', ico('BookOpen') + (logbook().guess ? ' Rever previsão' : ' Fazer previsão'), 'example predict') : inventor && r === 1 && !record && !msg && !historyList.length && !logbook().text && !logbook().tests.length && S.join() === m.init.join() ? '<small class="predict">' + (host.tier !== 'inventor' || MUDA_NUMERO.includes(n) ? 'O que vai mudar? Se quiser, anote sua previsão no ' + DIARIO + '.' : 'Qual é o seu palpite? Se quiser, anote no ' + DIARIO + '.') + '</small>' : ''}${record && (!inventor || (record !== snapshot() && !['ledger', 'pair', 'inspect'].includes(m.kind))) && m.kind !== 'review' && m.kind !== 'link' ? '<small class="previous">Última tentativa · ' + record + '</small>' : ''}`
+  }
+  /** Dentro de uma aula: a tela dos vídeos gravados. */
+  function paintNaAula(board, extra) {
+    const [name] = DATA[n - 1],
       wonNow = phase === 'win',
       isWhy = phase === 'why'
-    const active = root.activeElement?.dataset.do,
-      scroll = $('play').scrollTop
     $('play').innerHTML = `<div class="top">
  ${btn('map', ico('ArrowLeft'), '', title('Voltar ao mapa') + ' id="back"')}
  <div class="identity"><span id="no">${n}</span><div class="labels"><span class="libraryName">${nome.title}</span><h1>${name}</h1></div></div>
  <div id="progress"><div class="stars">${range3.map((i) => (i ? '<i></i>' : '') + btn('level:' + i, ico('Star'), (won(n, i) ? 'won ' : '') + (i === r ? 'current' : ''), title('Estrela ' + (i + 1) + ' · ' + levels[i] + (won(n, i) ? ' · conquistada' : '')) + (i === r ? ' aria-current="step"' : ''))).join('')}</div></div>
  ${btn('adult', ico('Users'), '', title('Para a família') + ' id="adultButton"')}${btn('listen', ico('Volume2') + '<span>Ouvir</span>', '', title('Ouvir a atividade') + ' id="audio"')}</div>
  <div class="talk">${btn('prompt', pic(wonNow ? 'zwin' : tone === 'warn' ? 'zlook' : 'ztalk'), '', title('Ouvir a missão'))}<div id="speech" class="${tone}" aria-live="off">${balao()}${btn('voice', ico('Volume2'), '', title('Ouvir o Zappy') + ' id="readagain"')}</div></div>
- <article><div id="inside"><div id="work" data-phase="${phase}" ${!isWhy && (wonNow || demo) ? 'inert' : ''}>${isWhy || (wonNow && advanced && segunda()) ? evidence() : board}</div>
+ <article><div id="inside"><div id="work" data-phase="${phase}" ${!isWhy && (wonNow || demo) ? 'inert' : ''}>${mesa(board)}</div>
  <div class="side"><div class="meta">${demo ? 'Exemplo · ' + (stage + 1) + ' de ' + (demoEnd() + 1) : wonNow ? '★ Estrela conquistada' : isWhy ? 'Segunda pergunta' : r + 1 + ' de 3 · ' + levels[r]}${!demo && !wonNow && !isWhy ? btn('demo', ico('Play') + ' Ver exemplo', 'example') : ''}</div>
- ${
-   demo
-     ? demoPanel() +
-       (advanced ? '<div class="demoDetail" inert>' : '<div style="display:contents" inert>') +
-       extra +
-       '</div>'
-     : isWhy
-       ? `<div class="choices" role="group" aria-label="${escapeText(m.ask).replaceAll('"', '&quot;')}">${reasons()
-           .map((v, i) => btn('why:' + i, reais(v), bg(reason === i), pr(reason === i)))
-           .join('')}</div>`
-       : wonNow
-         ? `<h2>${Object.keys(book.done).length === games.length * 3 ? 'Mapa completo · ' + games.length * 3 + ' estrelas!' : count(n) === 3 ? 'Atividade completa!' : 'Você conseguiu!'}</h2>${segunda() && !inventor ? '<div>' + reais(m.success) + '</div>' : ''}<div>${reais(m.why || '')}</div>${prediction(true) || (m.evidence || ['link', 'trade', 'race'].includes(m.kind) || (r === 2 && m.kind !== 'pay') ? '' : extra)}${btn('map', ico('Map') + ' Voltar ao mapa', 'example')}`
-         : `<h2>${m.goal}</h2>${extra}${m.forecast && !record && !msg ? btn('words', ico('BookOpen') + (logbook().guess ? ' Rever previsão' : ' Fazer previsão'), 'example predict') : inventor && r === 1 && !record && !msg && !historyList.length && !logbook().text && !logbook().tests.length && S.join() === m.init.join() ? '<small class="predict">' + (host.tier !== 'inventor' || MUDA_NUMERO.includes(n) ? 'O que vai mudar? Se quiser, anote sua previsão no caderno.' : 'Qual é o seu palpite? Se quiser, anote no caderno.') + '</small>' : ''}${record && (!inventor || (record !== snapshot() && !['ledger', 'pair', 'inspect'].includes(m.kind))) && m.kind !== 'review' && m.kind !== 'link' ? '<small class="previous">Última tentativa · ' + record + '</small>' : ''}`
-}</div></div></article>
+ ${demo ? demoPanel() + noExemplo(extra) : lado(extra)}</div></div></article>
  <div class="bottom">${demo ? btn('endDemo', 'Minha vez ' + ico('ArrowRight'), 'primary', 'id="check"') : (intermediate || !field ? btn('words', ico('BookOpen') + (inventor ? '<span class="labText">Caderno</span>' : ''), '', title(inventor ? 'Caderno de investigação' : 'Caderno de palavras') + ' id="notebook"') : '') + btn('hint', ico('Lightbulb'), '', title('Dica') + ' id="bulb"') + btn('restart', ico('RotateCcw'), '', title('Recomeçar') + ' id="retry"') + (!wonNow ? btn('undo', ico('Undo2'), '', title(isWhy ? 'Rever montagem' : 'Desfazer') + (historyList.length || isWhy ? '' : ' disabled')) : '') + btn(wonNow ? 'next' : 'check', wonNow ? nextLabel() + ' ' + ico('ArrowRight') : ico('Check') + ' Conferir', 'primary ' + (wonNow ? 'passed' : ''), 'id="check"')}</div>`
+  }
+  /** Na biblioteca: a barra, a fala, o pé e a festa do design system em volta do palco. */
+  function pintarQuadro(board, extra) {
+    const ganhou = phase === 'win',
+      segundaPergunta = phase === 'why',
+      aviso = recado()
+    quadro.pintar(
+      telaDoQuadro({
+        parte: partes.filter((inicio) => inicio <= n).length - 1,
+        nome: DATA[n - 1][0],
+        caderno: inventor ? 'diario' : intermediate ? 'caderno' : undefined,
+        rodada: r,
+        nomesDasRodadas: levels,
+        estrelas: range3.map((i) => won(n, i)),
+        exemplo: demo && {
+          passo: stage + 1,
+          de: demoEnd() + 1,
+          fala: reais(demoText()),
+          pausado: paused,
+        },
+        temExemplo: !demo && phase === 'work',
+        ganhou,
+        segundaPergunta,
+        feito: segunda() ? reais(feito({ m, n, S, first })) : '',
+        pergunta: reais(pergunta()),
+        resposta: aviso ? { tipo: RECADOS[tone] || 'dica', texto: reais(aviso) } : null,
+        podeDesfazer: segundaPergunta || historyList.length > 0,
+        recomecou: !!antes && phase === 'work' && !msg && S.join() === m.init.join(),
+        acao: exploring ? { nome: 'Voltar ao resultado', icone: 'voltar' } : undefined,
+        fim: festa && { temProxima: n < games.length && !host.noNext, proxima: 'Próxima parada' },
+      }),
+      palcoDoQuadro({
+        fase: phase,
+        parado: !segundaPergunta && (ganhou || demo),
+        mesa: mesa(board),
+        rotulo: demo
+          ? 'Exemplo'
+          : exploring
+            ? 'Teste livre'
+            : ganhou
+              ? 'Estrela conquistada'
+              : segundaPergunta
+                ? 'Segunda pergunta'
+                : levels[r],
+        lado: demo ? '<h2>' + m.goal + '</h2>' + noExemplo(extra) : lado(extra),
+      }),
+    )
+  }
+  function paint() {
+    const [board, extra] = bench(),
+      wonNow = phase === 'win',
+      isWhy = phase === 'why'
+    const active = root.activeElement?.dataset.do,
+      scroll = $('play').scrollTop
+    if (field) paintNaAula(board, extra)
+    else pintarQuadro(board, extra)
+    if (festa) return
     if (m.kind === 'lab') {
       const side = root.querySelector('#play .side')
       if (isWhy && m.kind === 'lab' && (m.curve || m.table)) {
@@ -1023,7 +1109,7 @@ export function mountFinance(element, host) {
         }
       }
 
-      if (exploring && !demo) {
+      if (field && exploring && !demo) {
         $('check').textContent = 'Voltar ao resultado'
         side.querySelector('.meta').firstChild.textContent = 'Teste livre · ★ conquistada'
       }
@@ -1035,7 +1121,7 @@ export function mountFinance(element, host) {
       (historyList.length || S.join() !== m.init.join())
     ) {
       const entryPoint = root.querySelector('.predict')
-      if (entryPoint && (innerWidth < 741 || innerHeight >= 800))
+      if (entryPoint && (quadro || innerWidth < 741 || innerHeight >= 800))
         entryPoint.innerHTML = ico('BookOpen') + ' Anotar resultado'
       else entryPoint?.remove()
     }
@@ -1075,8 +1161,12 @@ export function mountFinance(element, host) {
         box?.setAttribute('aria-invalid', 'true')
       }
     }
-    if (wonNow) $('bulb').hidden = true
-    if (wonNow && count(n) < 3) $('retry').hidden = true
+    if (field && wonNow) {
+      $('bulb').hidden = true
+      if (count(n) < 3) $('retry').hidden = true
+    }
+    // O mapa já está na barra e na festa: aqui ele só marcava o lugar dos outros botões.
+    if (quadro) root.querySelector('.side button[data-do=map]')?.remove()
     $('play').scrollTop = scroll
     if (active) {
       const find = (k) => $('play').querySelector('[data-do="' + k + '"]:not(:disabled)')
@@ -1120,7 +1210,7 @@ export function mountFinance(element, host) {
     }
     if (advanced && phase === 'win' && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
       root
-        .querySelector('.stars .current svg')
+        .querySelector('.stars .current svg, .kz-rodadas__uma[aria-current] svg')
         ?.animate(
           [
             { transform: 'scale(.7)' },
@@ -1150,6 +1240,15 @@ export function mountFinance(element, host) {
     const frase = frases.find((t) => t && !ditos.has(semAinda(t))) || frases.find(Boolean)
     ditos.add(semAinda(frase))
     return frase
+  }
+  /** Enquanto a resposta vai e volta, o botão diz "Conferindo". */
+  async function conferindo(pedir) {
+    quadro?.conferindo(true)
+    try {
+      return await pedir()
+    } finally {
+      quadro?.conferindo(false)
+    }
   }
   function check() {
     if (exploring) return enter(n, r)
@@ -1186,7 +1285,7 @@ export function mountFinance(element, host) {
       clearTimeout(delay)
       await queue.catch(() => {})
       const play = makePlay()
-      const reply = await host.submit(r, play)
+      const reply = await conferindo(() => host.submit(r, play))
       if (life.signal.aborted) return
       dirty = false
       marks = reply.marks || []
@@ -1305,6 +1404,7 @@ export function mountFinance(element, host) {
     }
     if (a === 'see') S[0] |= i
     if (S.join() !== old.join()) {
+      antes = null
       historyList.push(old)
       if (historyList.length > 50) historyList.shift()
     }
@@ -1710,9 +1810,25 @@ export function mountFinance(element, host) {
 
   function journal() {
     const [word, definition, example] = games[n - 1].words
-    $('library').innerHTML =
-      `<div class="wordTitle">${pic(DATA[n - 1][1])}<div><small>Caderno de investigação · ${levels[r]}</small><h2 id="word" tabindex="-1" autofocus>${word}</h2></div></div><p>${definition}</p><div class="notepad">${example}</div><section class="journal">${research ? prediction(phase === 'win') : ''}<label for="hyp">Minha previsão ou explicação</label><textarea rows="2" maxlength="280" id="hyp" placeholder="Se eu mudar… acho que… porque…"></textarea><div class="memo"><strong>${snapshot()}</strong>${btn('recordTest', 'Registrar teste', 'example')}</div>${research ? '<small class="keepTwo">O caderno guarda os dois últimos testes desta estrela.</small>' : ''}<ol id="savedTests"  aria-live="polite"></ol><div id="compareNote" role="status"></div>${btn('clearTest', 'Excluir último teste', '', 'id="clearTest"')}</section><div class="wordActions">${btn('readWord', ico('Volume2') + ' Ouvir') + btn('close', 'Voltar', 'primary')}</div>`
-    $('library').setAttribute('aria-label', 'Caderno de investigação')
+    if (quadro)
+      quadro.abrir(
+        diarioDeTestes(() => ({
+          palavra: games[n - 1].words,
+          rodada: r + 1 + ' · ' + levels[r],
+          previsao: research ? prediction(phase === 'win') : '',
+          rotulo: 'Minha previsão ou explicação',
+          dica: 'Se eu mudar… acho que… porque…',
+          texto: logbook().text,
+          testes: testesGuardados(logbook(), { aberta: phase === 'work', mesa: S }),
+          agora: phase === 'win' ? '' : snapshot(),
+          jaGuardado: logbook().trials.at(-1)?.join() === S.join(),
+          nota: research ? 'O diário guarda os dois últimos testes desta estrela.' : '',
+        })),
+      )
+    else
+      $('library').innerHTML =
+        `<div class="wordTitle">${pic(DATA[n - 1][1])}<div><small>Caderno de investigação · ${levels[r]}</small><h2 id="word" tabindex="-1" autofocus>${word}</h2></div></div><p>${definition}</p><div class="notepad">${example}</div><section class="journal">${research ? prediction(phase === 'win') : ''}<label for="hyp">Minha previsão ou explicação</label><textarea rows="2" maxlength="280" id="hyp" placeholder="Se eu mudar… acho que… porque…"></textarea><div class="memo"><strong>${snapshot()}</strong>${btn('recordTest', 'Registrar teste', 'example')}</div>${research ? '<small class="keepTwo">O caderno guarda os dois últimos testes desta estrela.</small>' : ''}<ol id="savedTests"  aria-live="polite"></ol><div id="compareNote" role="status"></div>${btn('clearTest', 'Excluir último teste', '', 'id="clearTest"')}</section><div class="wordActions">${btn('readWord', ico('Volume2') + ' Ouvir') + btn('close', 'Voltar', 'primary')}</div>`
+    if (field) $('library').setAttribute('aria-label', 'Caderno de investigação')
     $('hyp').value = logbook().text
     $('hyp').oninput = () => {
       logbook().text = $('hyp').value
@@ -1721,9 +1837,13 @@ export function mountFinance(element, host) {
       } catch {}
     }
     showTests()
-    $('library').showModal()
+    if (field) $('library').showModal()
   }
   function showTests() {
+    if (quadro) {
+      quadro.atualizar()
+      return compareLog()
+    }
     $('savedTests').replaceChildren(
       ...logbook().tests.map((t, i) => {
         const li = document.createElement('li'),
@@ -1752,6 +1872,7 @@ export function mountFinance(element, host) {
 
   function words() {
     if (inventor) return journal()
+    if (quadro) return quadro.abrir(cadernoDePalavras(games[n - 1].words))
     const [word, definition, example] = games[n - 1].words
     $('library').innerHTML =
       `<div class="wordTitle">${pic(DATA[n - 1][1])}<div><small>Caderno de palavras</small><h2 id="word">${word}</h2></div></div><p>${definition}</p><div class="notepad">${example}</div><div class="wordActions">${btn('readWord', ico('Volume2') + ' Ouvir') + btn('close', 'Voltar', 'primary')}</div>`
@@ -1760,9 +1881,25 @@ export function mountFinance(element, host) {
   }
   listen($('library'), 'close', () => {
     silence()
-    $('library').removeAttribute('aria-label')
+    if (field) $('library').removeAttribute('aria-label')
   })
   function adult() {
+    if (quadro)
+      return quadro.abrir(
+        paraOAdulto({
+          helena: host.artes?.helena,
+          jogo: DATA[n - 1][0],
+          seAprende: inventor ? games[n - 1].skill : advanced ? games[n - 1].objective : m.h,
+          comoAjudar:
+            'Peça à criança que mostre o que mudaria se tentasse outra opção. Depois, convide-a a explicar como conferiu o resultado.',
+          paraPerguntar: games[n - 1].rounds[2].ask,
+          asTeclas:
+            'São três rodadas, e cada uma vale uma estrela. Dica dá uma pista, Desfazer volta um passo e Recomeçar limpa a rodada. Ouvir lê a atividade em voz alta.',
+          nota:
+            'Simulação educativa com valores fictícios.' +
+            (REGRAS.includes(n) ? ' Regras conferidas em dezembro de 2026.' : ''),
+        }),
+      )
     $('library').innerHTML =
       `<h2>Para a família</h2><strong>${n}. ${DATA[n - 1][0]}</strong><p>${inventor ? games[n - 1].skill : advanced ? games[n - 1].objective : m.h}</p><p><b>Para conversar</b><br>${games[n - 1].rounds[2].ask}</p><p>Peça à criança que mostre o que mudaria se tentasse outra opção. Depois, convide-a a explicar como conferiu o resultado.</p><p>As estrelas abrem três desafios. A lâmpada dá uma pista, a seta curva desfaz e o botão rosa recomeça o desafio. Ouvir lê a atividade em voz alta.</p><small>Simulação educativa com valores fictícios. ${REGRAS.includes(n) ? 'Regras conferidas em dezembro de 2026. ' : ''}</small>${btn('close', 'Voltar à atividade', 'primary')}`
     $('library').showModal()
@@ -1807,7 +1944,8 @@ export function mountFinance(element, host) {
         entry.trials?.pop()
         save()
         showTests()
-        $('library').querySelector('[data-do=recordTest]').textContent = 'Registrar teste'
+        if (field)
+          $('library').querySelector('[data-do=recordTest]').textContent = 'Registrar teste'
         return
       }
       if (str === 'unpin') {
@@ -1843,9 +1981,10 @@ export function mountFinance(element, host) {
         }
         showTests()
         save()
-        $('library').querySelector('[data-do="recordTest"]').textContent = same
-          ? 'Já registrado'
-          : 'Registrado ✓'
+        if (field)
+          $('library').querySelector('[data-do="recordTest"]').textContent = same
+            ? 'Já registrado'
+            : 'Registrado ✓'
         return
       }
     }
@@ -1889,7 +2028,7 @@ export function mountFinance(element, host) {
     if (a === 'map') return leave()
     if (a === 'level') {
       if (demo) endDemo(true)
-      if (i === r || field) return
+      if ((i === r && !festa) || field) return
       return transact(async () => {
         await flush()
         enter(n, i)
@@ -1951,6 +2090,11 @@ export function mountFinance(element, host) {
     }
     if (demo) return
     if (a === 'demo') return startDemo()
+    if (a === 'next' && quadro && count(n) === 3 && !festa) {
+      festa = true
+      paint()
+      return root.querySelector('.kz-fim h2')?.focus({ preventScroll: true })
+    }
     if (a === 'next')
       return count(n) < 3
         ? enter(
@@ -1972,11 +2116,20 @@ export function mountFinance(element, host) {
     }
     if (a === 'restart') {
       if (phase === 'win') return transact(() => host.restart())
+      antes = { S, first, phase, reason, historyList, msg, tone, record, guess: logbook().guess }
       if (advancedInventor) logbook().pin = false
       if (m.forecast) logbook().guess = undefined
       reset()
-      $('play').scrollTop = 0
+      aoTopo()
       return
+    }
+    if (a === 'undoRestart') {
+      if (!antes) return
+      ;({ S, first, phase, reason, historyList, msg, tone, record } = antes)
+      if (m.forecast) logbook().guess = antes.guess
+      antes = null
+      save()
+      return paint()
     }
     if (a === 'undo') {
       if (phase === 'why') {
@@ -2256,7 +2409,7 @@ export function mountFinance(element, host) {
     }
     reset(false)
     paint()
-    $('play').scrollTop = 0
+    aoTopo()
     showStep()
   }
   function jumpStep(i) {
@@ -2397,8 +2550,7 @@ export function mountFinance(element, host) {
     drag = null
   })
   listen(root, 'keydown', (e) => {
-    if (e.key === 'Escape' && !$('library').open && !$('play').hidden)
-      demo ? endDemo(true) : leave()
+    if (e.key === 'Escape' && !$('library').open && !$('play').hidden) demo && endDemo(true)
   })
 
   enter(host.game, host.level)

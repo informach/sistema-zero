@@ -147,6 +147,14 @@ assunto no CLAUDE.md de lá). Nos componentes de `activity-library/games/explora
   `onFechar`. As chaves do que fica na aba moram em `guardado.ts` (o jogo escreve, o mapa lê), e os
   percursos do Realizador em `percursos.ts`. Os ícones e desenhos vêm de `vila/icons.json` e
   `vila/art.json`: antes de tirar um, confira os dois. Teste: `tests/financas-janelas-do-mapa.test.ts`.
+- A tela dos jogos de Educação financeira, da Vila ao Realizador, é a de `@sistemazero/ui/kids/moldura`
+  (barra, fala, pé, abertura, festa e janelas) e mora em `games/moldura-das-financas/`: `abrirTela` monta o
+  quadro e devolve `pintar`, `emVolta`, `abrir`, `voz` e `conferindo`; `quadro.ts` descreve a tela do
+  Construtor em diante e `vila/moldura.tsx`, a da Vila. O jogo desenha só o que fica no `#palco`. O CSS dele
+  é escopado para lá por `regras.ts`, e a mesa de cada um fica em `palco.ts` e `vila/mesa.ts`. Botão ou janela
+  nova se descreve com as peças, sem HTML próprio. Dentro da aula (`screen: 'field'`) nada disso entra: lá o
+  HTML e o CSS são os dos vídeos gravados.
+- Os testes leem essa tela por `tests/support/tela-das-financas.ts` (balão, recado e passo do exemplo).
 - Testes: `tests/aulas-financeiras.test.ts` (fixture `aulas-financeiras-dom.fixture.tsx`). Tela:
   `/faca-voce?manifesto=<faixa>/educacao-financeira/<n>` do `serve.ts` do community-kids.
 

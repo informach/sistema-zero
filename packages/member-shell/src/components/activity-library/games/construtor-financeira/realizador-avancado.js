@@ -146,6 +146,8 @@ function calcRA(anchor, input) {
 }
 
 export function mountAdultAdvanced({
+  DIARIO,
+  naAula,
   $,
   games,
   btn,
@@ -475,7 +477,8 @@ export function mountAdultAdvanced({
       }
     }
     out.setAttribute('role', 'status')
-    $('check').innerHTML = checked ? ico('Check') + ' Conferir' : ico('Search') + ' Investigar'
+    if (naAula)
+      $('check').innerHTML = checked ? ico('Check') + ' Conferir' : ico('Search') + ' Investigar'
     out.hidden = false
     const investigate = $('play').querySelector('.reasonTools .examine')
     if (investigate) {
@@ -509,7 +512,9 @@ export function mountAdultAdvanced({
             calc(goalsVA[n]),
         )
       } else
-        out.append('Fonte consultada · ' + fontesVA[n][1] + '. Veja os dois registros no caderno.')
+        out.append(
+          'Fonte consultada · ' + fontesVA[n][1] + `. Veja os dois registros no ${DIARIO}.`,
+        )
     } else
       out.append(
         e.savedCase

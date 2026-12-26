@@ -20,6 +20,7 @@ import { chaveDoProjeto, financeEdition, financeNumber } from '../construtor/fin
 import { enderecoDaAtividade } from '../explorador/volta-ao-mapa'
 import { adultoDasFinancas, paraQueServe } from './adulto-das-financas'
 import { AdultoDoMapa } from './adulto-do-mapa'
+import { artesDaTela } from './artes-da-tela'
 import { BibliotecaComMapa, nomeDoMapa } from './biblioteca-com-mapa'
 import { CadernoDePalavras, DiarioDeTestes } from './caderno-das-financas'
 import { useEstrelas } from './estrelas'
@@ -165,6 +166,7 @@ export function MapaDasFinancas({
           key={aberta.acao}
           screen="janela"
           acao={aberta.acao}
+          artes={artesDaTela(faixa)}
           tier={tier}
           projectKey={projectKey}
           progress={progressoDasEstrelas(estrelas)}

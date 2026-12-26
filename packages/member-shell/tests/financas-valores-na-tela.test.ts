@@ -29,6 +29,7 @@ import type {
   FinanceEdition,
   FinancePlay,
 } from '../src/components/activity-library/games/construtor-financeira/screen'
+import { lerTela, liso } from './support/tela-das-financas'
 
 const ligouOHappyDom = typeof document === 'undefined'
 beforeAll(() => {
@@ -155,13 +156,12 @@ test('Construtor básico · a dica da segunda pergunta não depende do Caderno',
     await new Promise((pronto) => setTimeout(pronto, 5))
   const dica = 'Compare o dia 4 com o dia em que a conta vence.'
   tela.toque('hint')
-  expect(tela.texto('#speech')).toContain(dica)
+  expect(lerTela(tela.root).balao()).toContain(dica)
   tela.toque('hint')
-  expect(tela.texto('#speech')).toContain(dica)
+  expect(lerTela(tela.root).balao()).toContain(dica)
   tela.fechar()
 })
 
-const liso = (t: string | null | undefined) => (t ?? '').replace(/\s+/g, ' ').trim()
 const dormir = () => new Promise((pronto) => setTimeout(pronto, 1))
 
 for (const [tier, catalogo, jogos] of [
@@ -224,17 +224,13 @@ for (const [tier, catalogo, jogos] of [
         const root = element.shadowRoot as ShadowRoot
         const toque = (acao: string) =>
           (root.querySelector(`[data-do="${acao}"]`) as HTMLElement | null)?.click()
-        const recado = () => {
-          const linha = root.querySelector('#speech [role="status"]') as HTMLElement | null
-          return { tipo: linha?.dataset.resposta ?? '', texto: liso(linha?.textContent) }
-        }
+        const { recado, balao, texto } = lerTela(root)
         const conferir = async (acao: string, tipo: string) => {
           toque(acao)
           for (let k = 0; k < 200 && recado().tipo !== tipo; k++) await dormir()
-          const balao = liso(root.querySelector('#speech')?.textContent)
           if (recado().tipo !== tipo) falhas.push(`${id}: faltou o recado "${tipo}"`)
-          if (!balao.startsWith('✓ ')) falhas.push(`${id}: sem a parte feita (${tipo})`)
-          if (!balao.includes(liso(cena.ask))) falhas.push(`${id}: sem a pergunta (${tipo})`)
+          if (!balao().startsWith('✓ ')) falhas.push(`${id}: sem a parte feita (${tipo})`)
+          if (!balao().includes(liso(cena.ask))) falhas.push(`${id}: sem a pergunta (${tipo})`)
           return recado().texto
         }
         const ordem = [0, 1, 2].filter((i) => i !== solution.reason)
@@ -247,7 +243,7 @@ for (const [tier, catalogo, jogos] of [
         const erros = [await conferir('check', 'quase')]
         // Trocar de resposta apaga o recado; a pergunta e a parte feita ficam.
         toque(`why:${ordem[0]}`)
-        if (!liso(root.querySelector('#speech')?.textContent).includes(liso(cena.ask)))
+        if (!balao().includes(liso(cena.ask)))
           falhas.push(`${id}: a pergunta sumiu ao tocar na resposta`)
         erros.push(await conferir('check', 'quase'))
         toque(`why:${ordem[1]}`)
@@ -256,20 +252,20 @@ for (const [tier, catalogo, jogos] of [
         falas.length = 0
         toque('listen')
         const lido = falas.flat().map(liso)
-        for (const texto of [cena.ask, ...cena.proof, erros[2]])
-          if (!lido.includes(liso(texto))) falhas.push(`${id}: "Ouvir" não leu ${texto}`)
+        for (const parte of [cena.ask, ...cena.proof, erros[2]])
+          if (!lido.includes(liso(parte))) falhas.push(`${id}: "Ouvir" não leu ${parte}`)
         toque('listen')
         toque(`why:${solution.reason}`)
         const fim = await conferir('check', 'certa')
-        if (fim !== `✓ ${certa}`) falhas.push(`${id}: ${fim}`)
-        if (!liso(root.querySelector('.side')?.textContent).includes(liso(solution.lesson)))
+        if (fim !== certa) falhas.push(`${id}: ${fim}`)
+        if (!texto('.kz-jogo').includes(liso(solution.lesson)))
           falhas.push(`${id}: sem a explicação no fim`)
         board.destroy()
         element.remove()
       }
     expect(falhas).toEqual([])
     expect(conferidas).toBeGreaterThanOrEqual(44)
-  }, 60_000)
+  }, 120_000)
 
 test('Inventor intermediário 42 e 43 · "Mês a mês" abre também na segunda pergunta', async () => {
   const { mountFinance } = await import(

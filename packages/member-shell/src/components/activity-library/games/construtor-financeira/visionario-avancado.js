@@ -1,5 +1,6 @@
 import { libraryLearnerName } from '@sistemazero/core/activity-library/learner-names'
 import { M, mil, num } from './arquiteto-intermediario-calculos'
+import { nomeDoDiario, tituloDoDiario } from './edicoes'
 import { chaveDoRegistro } from './guardado'
 import { EXPERIMENTOS_RA, FONTES_RA, METAS_RA } from './realizador-avancado-casos'
 import { EXPERIMENTOS_VA, METAS_VA } from './visionario-avancado-casos'
@@ -424,6 +425,8 @@ export function mountAdvanced({
   resetReason,
   ART,
 }) {
+  const DIARIO = nomeDoDiario(host)
+  const TITULO_DO_DIARIO = tituloDoDiario(host)
   const DATA = games.map((g) => [g.title, g.img, null, g.original, g.skill])
   // Cada faixa usa os testes e as metas dos casos próprios dela (revisão de 22/12/2026): o Realizador os de
   // realizador-avancado-casos.js e o Visionário os de visionario-avancado-casos.js.
@@ -507,7 +510,7 @@ export function mountAdvanced({
       for (const [k, e] of Object.entries(o.entries || {}))
         if (safeKey(k) && e) book.entries[k] = copy(e)
     } catch {
-      notice('Não foi possível ler o caderno nesta aba.')
+      notice(`Não foi possível ler o ${DIARIO} nesta aba.`)
     }
   function persist() {
     if (!storage) return
@@ -579,6 +582,8 @@ export function mountAdvanced({
   })
   const xclose = () => btn('close', ico('X'), 'cross', title('Fechar'))
   const adult = mountAdultAdvanced?.({
+    DIARIO,
+    naAula: host.screen === 'field',
     $,
     games,
     btn,
@@ -606,6 +611,7 @@ export function mountAdvanced({
     announceRead,
     createStudy: (advanced) =>
       mountStudy({
+        DIARIO,
         $,
         btn,
         pic,
@@ -736,8 +742,8 @@ export function mountAdvanced({
     vOpen(
       'finder',
       'Meus registros',
-      `<div class="vHead">${pic('book')}<div><small>CADERNO DE INVESTIGAÇÃO</small><h2 tabindex="-1">Meus registros</h2></div>${xclose()}</div>
- <p>${ids.length ? 'Escolha uma anotação para rever a estrela e seus testes.' : 'Abra uma atividade e use o Caderno para registrar um teste, uma previsão ou uma explicação.'}</p>
+      `<div class="vHead">${pic('book')}<div><small>${host.screen === 'field' ? 'CADERNO DE INVESTIGAÇÃO' : 'Diário de testes'}</small><h2 tabindex="-1">Meus registros</h2></div>${xclose()}</div>
+ <p>${ids.length ? 'Escolha uma anotação para rever a estrela e seus testes.' : `Abra uma atividade e use o ${TITULO_DO_DIARIO} para registrar um teste, uma previsão ou uma explicação.`}</p>
  ${
    ids.length
      ? '<section id="findV">' +
@@ -773,7 +779,7 @@ export function mountAdvanced({
        '</section>'
      : ''
 }
- <div class="vFoot">${btn('finder', 'Buscar atividades') + (ids.length ? btn('exportVI', 'Salvar caderno (.txt)', 'primary') : '') + btn('projects', 'Meu projeto') + (adult && host.screen === 'janela' ? btn('clearRI', 'Limpar dados locais') : '')}</div>`,
+ <div class="vFoot">${btn('finder', 'Buscar atividades') + (ids.length ? btn('exportVI', `Salvar ${DIARIO} (.txt)`, 'primary') : '') + btn('projects', 'Meu projeto') + (adult && host.screen === 'janela' ? btn('clearRI', 'Limpar dados locais') : '')}</div>`,
     )
   }
   function totalVI() {
@@ -984,7 +990,7 @@ export function mountAdvanced({
       vOpen(
         'project',
         'Refazer revisão',
-        '<h2 tabindex="-1">Refazer as 20 questões?</h2><p>Apenas o resultado da revisão será apagado. O mapa, o caderno e o projeto continuam salvos.</p><div class="vFoot">' +
+        `<h2 tabindex="-1">Refazer as 20 questões?</h2><p>Apenas o resultado da revisão será apagado. O mapa, o ${DIARIO} e o projeto continuam salvos.</p><div class="vFoot">` +
           btn('reviewVA', 'Manter') +
           btn('resetRound', 'Refazer', 'primary') +
           '</div>',
@@ -1006,7 +1012,7 @@ export function mountAdvanced({
       const j = +b.split('-')[0]
       vOpen(
         'finder',
-        'Registro do caderno',
+        `Registro do ${DIARIO}`,
         '<div class="vHead"><h2 tabindex="-1">Meu registro</h2>' +
           xclose() +
           '</div><p style="white-space:pre-line;overflow-wrap:anywhere">' +
@@ -1135,7 +1141,7 @@ export function mountAdvanced({
         vOpen(
           'project',
           'Reiniciar a mostra',
-          '<h2 tabindex="-1">Excluir os planos e o parecer?</h2><p>Seu caderno e suas estrelas serão mantidos.</p><div class="vFoot">' +
+          `<h2 tabindex="-1">Excluir os planos e o parecer?</h2><p>Seu ${DIARIO} e suas estrelas serão mantidos.</p><div class="vFoot">` +
             btn('cancelFilm', 'Cancelar', 'primary') +
             btn('resetFilm', 'Excluir e reiniciar') +
             '</div>',
@@ -1312,7 +1318,7 @@ export function mountAdvanced({
             filmNote(f, 1),
             'Escolha · Plano ' + 'AB'[f.plan],
             f.note.trim() || 'Defesa oral',
-            f.src ? 'Caderno\n' + proofV(book.entries[f.src], f.src) : '',
+            f.src ? TITULO_DO_DIARIO + '\n' + proofV(book.entries[f.src], f.src) : '',
           ]
             .filter(Boolean)
             .join('\n\n'),
@@ -1424,7 +1430,7 @@ export function mountAdvanced({
       syncProof()
       const b = vd.querySelector('[data-do=capture]')
       b.textContent = 'Registrado ✓'
-      announceRead('Teste registrado no caderno.')
+      announceRead(`Teste registrado no ${DIARIO}.`)
     }
     function retryVA() {
       return recadoDoTeste(n, experiments, goalsVA, experiments[n][1][+$('trialRange').value])

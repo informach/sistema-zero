@@ -7,6 +7,9 @@ import {
   visionarioIntermediateGames,
 } from '@sistemazero/core/activity-games/arquiteto-financas'
 import { libraryLearnerName } from '@sistemazero/core/activity-library/learner-names'
+import { adultoDasMaiores, diarioDeTestes, testesGuardados } from '../moldura-das-financas/diario'
+import { palcoDoQuadro, telaDoQuadro } from '../moldura-das-financas/quadro'
+import { abrirTela } from '../moldura-das-financas/tela'
 import IC from '../vila/icons.json'
 import { advancedChart, advancedStyles } from './arquiteto-avancado'
 import {
@@ -14,6 +17,7 @@ import {
   calculateAdvanced,
 } from './arquiteto-avancado-calculos'
 import { M, model, num, pct, readData } from './arquiteto-intermediario-calculos'
+import { nomeDoDiario, ondeFica } from './edicoes'
 import { usarEscalaDoJogo } from './escala-do-dinheiro'
 import {
   faltaNaMesa,
@@ -44,9 +48,6 @@ const styles = `
 .evo>div:first-child b,.deadlines b{color:var(--dark)}.evo strong,.deadlines strong{color:#006b55}
 .evo>svg{width:100%;height:clamp(102px,15vh,167px);display:block;overflow:visible}
 .evo{width:min(100%,60vh);margin:auto}
-.evo .dotSeek{position:absolute;inset:24px 0 0;display:flex;justify-content:space-between}
-#play .dotSeek button{min-width:0;flex:1;padding:0;box-shadow:none;border-radius:8px;opacity:1;background:transparent;border:0}
-#play .dotSeek button:hover,#play .dotSeek button:focus-visible{background:#397aff18}
 .prices>div,.target,.tradeZone,.deadlines,.splitset{border-radius:15px;padding:14px;background:#f5f8fe;border:1.5px solid #d3def2}
 .prices>div{flex:1;text-align:center;padding:12px 0}.prices>div:last-child{background:#e9faf5;border-color:#83cfbb}.prices svg{width:22px;color:var(--berry)}.prices b{display:block;font-size:1.3em;margin-top:6px}
 .soldGoods>div{flex:1;min-width:0}.soldGoods>div+div{border-left:1px solid #adbfdd;padding-left:12px}
@@ -79,7 +80,6 @@ const styles = `
 #trialRange{width:100%;accent-color:var(--berry);cursor:pointer;height:34px}
 .trial button{width:46px;height:44px;display:grid;place-items:center}
 .trial output{color:var(--dark);font-size:1.25em}
-@media(min-width:741px) and (max-width:820px){#play .evo{width:min(100%,405px)}#play .evo svg{max-height:95px}#play .evo{font-size:13px}#play .evo .dotSeek{inset:16px 0 0}}
 @media(max-width:740px){.trial{padding:10px;font-size:14px}.trial section{gap:4px}.trial .adjust output,.trial section span{font-size:1.08em}#work .evo{max-width:100%}}
 #play .controlsA.cmp1 .controlA,#play .controlsA.cmp1 .headline{align-items:center;justify-content:center}
 #play .controlsA.cmp1 .ticks{display:none!important}
@@ -204,8 +204,7 @@ export function mountInvestigation(element, host, images, baseStyles, escapeText
   }
   const life = new AbortController()
   const root = element.shadowRoot || element.attachShadow({ mode: 'open' })
-  root.innerHTML =
-    '<style>' +
+  const css =
     baseStyles +
     styles +
     (visionAdvanced
@@ -218,11 +217,19 @@ export function mountInvestigation(element, host, images, baseStyles, escapeText
         ? visionStyles + stylesVI + (realizador ? realizadorStyles + stylesRI : '')
         : advanced
           ? advancedStyles
-          : '') +
-    '</style><div id="surface"><main id="play" hidden></main><dialog id="library"></dialog><div id="notice" role="status" hidden></div></div>'
+          : '')
+  const field = host.screen === 'field'
+  if (field)
+    root.innerHTML =
+      '<style>' +
+      css +
+      '</style><div id="surface"><main id="play" hidden></main><dialog id="library"></dialog><div id="notice" role="status" hidden></div></div>'
+  const quadro = field
+    ? null
+    : abrirTela(root, { ...ondeFica(host.tier), css, artes: host.artes, sinal: life.signal })
+  const DIARIO = nomeDoDiario(host)
   manterValoresInteiros(root, life.signal)
   const frame = root.getElementById('surface')
-  const field = host.screen === 'field'
   if (field) frame.classList.add('field')
   const book = structuredClone(host.progress)
   const listen = (target, event, handler) =>
@@ -302,14 +309,16 @@ export function mountInvestigation(element, host, images, baseStyles, escapeText
   function syncProof() {
     if (logbook().verified && msg.startsWith(ANTES)) {
       msg = ''
-      $('speech').querySelector('[data-resposta]')?.remove()
+      if (field) $('speech').querySelector('[data-resposta]')?.remove()
     }
+    quadro?.emVolta(emVolta())
     if (adultAdvanced) return notebook.adult.syncProof()
     if (visionAdvanced) {
       const out = $('proofResult')
       if (!out) return
       const checked = logbook().verified
-      $('check').innerHTML = checked ? ico('Check') + ' Conferir' : ico('Search') + ' Investigar'
+      if (field)
+        $('check').innerHTML = checked ? ico('Check') + ' Conferir' : ico('Search') + ' Investigar'
       const e = logbook(),
         line = checked && !e.lastVerified ? e.previousCase : e.savedCase
       out.hidden = false
@@ -356,7 +365,7 @@ export function mountInvestigation(element, host, images, baseStyles, escapeText
     const b = $('library').querySelector('[data-do=capture]')
     b.textContent = 'Registrado ✓'
     b.setAttribute('aria-live', 'polite')
-    announceRead('Teste registrado no caderno.')
+    announceRead(`Teste registrado no ${DIARIO}.`)
   }
   function comparePanel() {
     if (adultAdvanced && r === 2) return notebook.adult.comparePanel()
@@ -858,7 +867,7 @@ export function mountInvestigation(element, host, images, baseStyles, escapeText
     if (vision)
       d.querySelector('.wordActions').insertAdjacentHTML(
         'afterbegin',
-        btn('pixRecord', 'Registrar no caderno'),
+        btn('pixRecord', `Registrar no ${DIARIO}`),
       )
     $('credit').oninput = $('backVal').oninput = pixRefresh
     pixRefresh()
@@ -867,7 +876,7 @@ export function mountInvestigation(element, host, images, baseStyles, escapeText
   }
   function pixRefresh() {
     if (vision)
-      $('library').querySelector('[data-do=pixRecord]').textContent = 'Registrar no caderno'
+      $('library').querySelector('[data-do=pixRecord]').textContent = `Registrar no ${DIARIO}`
     const t = +$('credit').value
     $('backVal').max = t
     $('backVal').disabled = !t
@@ -927,7 +936,7 @@ export function mountInvestigation(element, host, images, baseStyles, escapeText
         )
         .join('') +
       '</div><p id="fileStatus" role="status"></p><div class="wordActions">' +
-      btn('words', ico('BookOpen') + ' Caderno') +
+      btn('words', ico('BookOpen') + (field ? ' Caderno' : ' Diário')) +
       btn('close', 'Voltar ao caso', 'primary') +
       '</div>'
     function check() {
@@ -984,7 +993,7 @@ export function mountInvestigation(element, host, images, baseStyles, escapeText
     if (adultAdvanced || proof)
       return (adultAdvanced ? logbook().verified : proof.readyRI())
         ? ''
-        : ANTES + 'registre as duas condições no caderno.'
+        : ANTES + `registre as duas condições no ${DIARIO}.`
     return visionAdvanced && !bonus && !logbook().verified
       ? ANTES + 'investigue a mudança e registre um teste.'
       : ''
@@ -1053,6 +1062,10 @@ export function mountInvestigation(element, host, images, baseStyles, escapeText
     S,
     chosen = -1,
     historyList = [],
+    // Recomeçar tem volta: o que estava na mesa antes dele.
+    antes = null,
+    // Depois da terceira estrela, a festa no lugar do palco.
+    festa = false,
     phase = '',
     msg = '',
     tone = '',
@@ -1185,6 +1198,7 @@ export function mountInvestigation(element, host, images, baseStyles, escapeText
         b.setAttribute('aria-label', on ? 'Parar narração' : 'Ouvir instrução')
       }
     speaking = on
+    quadro?.voz(on)
     const reader = $('library').querySelector(
       '[data-do="readWord"],[data-do="readGuess"],[data-do="readFile"],[data-do="readTestVI"],[data-do^="speakProject"],[data-do="hearFilm"],[data-do="hearQuiz"]',
     )
@@ -1205,7 +1219,9 @@ export function mountInvestigation(element, host, images, baseStyles, escapeText
       reader.setAttribute('aria-label', label)
       reader.title = label
       reader.setAttribute('aria-pressed', String(on))
-    } else if (reader) reader.innerHTML = ico(on ? 'Pause' : 'Volume2') + (on ? ' Parar' : ' Ouvir')
+    } else if (reader && !reader.matches('.kz-ouvir'))
+      reader.innerHTML = ico(on ? 'Pause' : 'Volume2') + (on ? ' Parar' : ' Ouvir')
+    if (!field) return
     for (const k of root.querySelectorAll('[data-do="listen"]')) {
       k.innerHTML = ico(on ? 'Pause' : 'Volume2') + '<span>' + (on ? 'Parar' : 'Ouvir') + '</span>'
       k.setAttribute('aria-label', on ? 'Parar narração' : 'Ouvir')
@@ -1259,7 +1275,8 @@ export function mountInvestigation(element, host, images, baseStyles, escapeText
       vision && !advanced,
     )
     usarEscalaDoJogo(host.tier, m.kind, n)
-    exploring = false
+    exploring = festa = false
+    antes = null
     marks = []
     gapMode = !advanced && n === 44 && r === 1
     frame.dataset.theme = tema(n)
@@ -1318,8 +1335,12 @@ export function mountInvestigation(element, host, images, baseStyles, escapeText
     }
     host.onRound?.(r)
     paint()
-    $('play').scrollTop = 0
+    aoTopo()
     if (!field) $('back').focus({ preventScroll: true })
+  }
+  function aoTopo() {
+    $('play').scrollTop = 0
+    if (quadro && $('palco')) $('palco').scrollTop = 0
   }
   function reset(draw = true) {
     chosen = reason = -1
@@ -2117,49 +2138,120 @@ export function mountInvestigation(element, host, images, baseStyles, escapeText
       '</b></div>'
     )
   }
-  function paint() {
-    if (vision) $('play').dataset.state = demo ? 'demo' : phase
-    const [board, extra] = bench(),
-      [name] = DATA[n - 1],
+  // O que fica na mesa: a montagem ou, na segunda pergunta, o caso que a pessoa conferiu.
+  const mesa = (board) =>
+    phase === 'why' ? evidence() : phase === 'win' && fala.segunda() ? summary() : board
+  const noExemplo = (extra) => '<div class="demoDetail" inert>' + extra + '</div>'
+  function lado(extra) {
+    const wonNow = phase === 'win',
+      isWhy = phase === 'why'
+    return proof?.gateRI()
+      ? proof.proofSide()
+      : isWhy
+        ? `<div class="choices" role="group" aria-label="${escapeText(m.ask).replaceAll('"', '&quot;')}">${reasons()
+            .map((v, i) => btn('why:' + i, v, bg(reason === i), pr(reason === i)))
+            .join('')}</div>`
+        : wonNow
+          ? `<h2>${Object.keys(book.done).length === 144 ? 'Mapa completo · 144 estrelas!' : count(n) === 3 ? 'Atividade completa!' : realizador ? 'Etapa concluída' : 'Você conseguiu!'}</h2><div>${painelDoAcerto(m, fala.segunda(), vocab[n][1])}</div>${prediction(true) || (['link', 'race', 'trade'].includes(m.kind) || m.turn || r === 2 ? '' : extra)}${btn('map', ico('Map') + ' Voltar ao mapa', 'example')}`
+          : `<h2>${m.goal}</h2>${extra}${r === 1 && !record && !msg ? btn('forecastPage', ico('BookOpen') + (logbook().guess ? ' Rever previsão' : ' Fazer previsão'), 'example predict') : ''}${record && record !== snapshot() && !['review', 'link', 'ledger', 'pair', 'inspect'].includes(m.kind) ? '<small class="previous">Última tentativa · ' + record + '</small>' : ''}`
+  }
+  /** Dentro de uma aula: a tela dos vídeos gravados. */
+  function paintNaAula(board, extra) {
+    const [name] = DATA[n - 1],
       wonNow = phase === 'win',
       isWhy = phase === 'why',
       pedido = isWhy ? forwardMsg() : ''
-    const active = root.activeElement?.dataset?.do,
-      scroll = $('play').scrollTop
     $('play').innerHTML = `<div class="top">
  ${btn('map', ico('ArrowLeft'), '', title('Voltar ao mapa') + ' id="back"')}
  <div class="identity"><span id="no">${n}</span><div class="labels"><span class="libraryName">${nome.title}</span><h1>${name}</h1></div></div>
  <div id="progress"><div class="stars">${range3.map((i) => (i ? '<i></i>' : '') + btn('level:' + i, ico('Star'), (won(n, i) ? 'won ' : '') + (i === r ? 'current' : ''), title('Estrela ' + (i + 1) + ' · ' + levels[i] + (won(n, i) ? ' · conquistada' : '')) + (i === r ? ' aria-current="step"' : ''))).join('')}</div></div>
  ${btn('adult', ico(realizador ? 'CircleHelp' : 'Users'), '', title(realizador ? 'Como praticar' : 'Para a família') + ' id="adultButton"')}${btn('listen', ico('Volume2') + '<span>Ouvir</span>', '', title('Ouvir a atividade') + ' id="audio"')}</div>
  <div class="talk">${btn('prompt', pic(wonNow ? 'zwin' : tone === 'warn' ? 'zlook' : 'ztalk'), '', title('Ouvir a missão'))}<div id="speech" class="${tone}" aria-live="off">${demo ? '<span>' + (innerWidth < 741 ? demoText() : m.q) + '</span>' : fala.balao()}${btn('voice', ico('Volume2'), '', title('Ouvir o Zappy') + ' id="readagain"')}</div></div>
- <article><div id="inside"><div id="work" data-phase="${phase}" ${!isWhy && (wonNow || demo) ? 'inert' : ''}>${isWhy ? evidence() : wonNow && fala.segunda() ? summary() : board}</div>
+ <article><div id="inside"><div id="work" data-phase="${phase}" ${!isWhy && (wonNow || demo) ? 'inert' : ''}>${mesa(board)}</div>
  <div class="side"><div class="meta">${demo ? 'Exemplo · ' + (stage + 1) + ' de 4' : wonNow ? '★ Estrela conquistada' : isWhy ? (pedido ? 'Investigar' : 'Segunda pergunta') : r + 1 + ' de 3 · ' + levels[r]}${!demo && !wonNow && !isWhy ? btn('demo', ico('Play') + ' Ver exemplo', 'example') : ''}</div>
- ${
-   demo
-     ? demoPanel() + '<div class="demoDetail" inert>' + extra + '</div>'
-     : proof?.gateRI()
-       ? proof.proofSide()
-       : isWhy
-         ? `<div class="choices" role="group" aria-label="${escapeText(m.ask).replaceAll('"', '&quot;')}">${reasons()
-             .map((v, i) => btn('why:' + i, v, bg(reason === i), pr(reason === i)))
-             .join('')}</div>`
-         : wonNow
-           ? `<h2>${Object.keys(book.done).length === 144 ? 'Mapa completo · 144 estrelas!' : count(n) === 3 ? 'Atividade completa!' : realizador ? 'Etapa concluída' : 'Você conseguiu!'}</h2><div>${painelDoAcerto(m, fala.segunda(), vocab[n][1])}</div>${prediction(true) || (['link', 'race', 'trade'].includes(m.kind) || m.turn || r === 2 ? '' : extra)}${btn('map', ico('Map') + ' Voltar ao mapa', 'example')}`
-           : `<h2>${m.goal}</h2>${extra}${r === 1 && !record && !msg ? btn('forecastPage', ico('BookOpen') + (logbook().guess ? ' Rever previsão' : ' Fazer previsão'), 'example predict') : ''}${record && record !== snapshot() && !['review', 'link', 'ledger', 'pair', 'inspect'].includes(m.kind) ? '<small class="previous">Última tentativa · ' + record + '</small>' : ''}`
-}</div></div></article>
+ ${demo ? demoPanel() + noExemplo(extra) : lado(extra)}</div></div></article>
  <div class="bottom">${demo ? btn('endDemo', 'Minha vez ' + ico('ArrowRight'), 'primary', 'id="check"') : btn('words', ico('BookOpen') + '<span class="labText">Caderno</span>', '', title('Caderno de investigação') + ' id="notebook"') + btn('hint', ico('Lightbulb'), '', title('Dica') + ' id="bulb"') + btn('restart', ico('RotateCcw'), '', title('Recomeçar') + ' id="retry"') + (!wonNow ? btn('undo', ico('Undo2'), '', title(isWhy ? 'Rever montagem' : 'Desfazer') + (historyList.length || isWhy ? '' : ' disabled')) : '') + btn(wonNow ? 'next' : 'check', wonNow ? nextLabel() + ' ' + ico('ArrowRight') : ico('Check') + ' Conferir', 'primary ' + (wonNow ? 'passed' : ''), 'id="check"')}</div>`
+  }
+  /** O botão principal diz o passo que falta: comparar, investigar ou conferir. */
+  function passoDaVez() {
+    if (exploring) return { nome: 'Voltar ao resultado', icone: 'voltar' }
+    if (proof?.gateRI()) return { nome: 'Comparar dados', icone: 'laboratorio', marca: 'data-pair' }
+    if (visionAdvanced && phase === 'why' && r === 2 && !logbook().verified)
+      return { nome: 'Investigar', icone: 'laboratorio' }
+    return null
+  }
+  /** Na biblioteca: o que o design system desenha em volta do palco. */
+  const emVolta = () =>
+    telaDoQuadro({
+      parte: partes.filter((inicio) => inicio <= n).length - 1,
+      nome: DATA[n - 1][0],
+      caderno: 'diario',
+      registro: realizador,
+      rodada: r,
+      nomesDasRodadas: levels,
+      estrelas: range3.map((i) => won(n, i)),
+      exemplo: demo && { passo: stage + 1, de: 4, fala: falaDoExemplo(), pausado: paused },
+      temExemplo: !demo && phase === 'work',
+      ganhou: phase === 'win',
+      segundaPergunta: phase === 'why',
+      ...fala.noQuadro(),
+      podeDesfazer: phase === 'why' || historyList.length > 0,
+      recomecou: !!antes && phase === 'work' && !msg && same(S, m.init),
+      semRecomecar: bonus,
+      acao: passoDaVez(),
+      fim: festa && {
+        temProxima: nextLabel() !== 'Ver mapa',
+        proxima: nextLabel() === 'Ver objetivo' ? 'Ver objetivo' : 'Próxima parada',
+      },
+    })
+  function pintarQuadro(board, extra) {
+    const ganhou = phase === 'win',
+      segunda = phase === 'why'
+    quadro.pintar(
+      emVolta(),
+      palcoDoQuadro({
+        fase: phase,
+        parado: !segunda && (ganhou || demo),
+        mesa: mesa(board),
+        rotulo: demo
+          ? 'Exemplo'
+          : exploring
+            ? 'Teste livre'
+            : ganhou
+              ? 'Estrela conquistada'
+              : segunda
+                ? forwardMsg()
+                  ? 'Investigar'
+                  : 'Segunda pergunta'
+                : levels[r],
+        lado: demo
+          ? '<h2>' + m.goal + '</h2>' + (vision ? viChange() : '') + noExemplo(extra)
+          : lado(extra),
+      }),
+    )
+  }
+  function paint() {
+    if (vision) $('play').dataset.state = demo ? 'demo' : phase
+    const [board, extra] = bench(),
+      wonNow = phase === 'win',
+      isWhy = phase === 'why'
+    const active = root.activeElement?.dataset?.do,
+      scroll = $('play').scrollTop
+    if (field) paintNaAula(board, extra)
+    else pintarQuadro(board, extra)
+    if (festa) return
     progressHint()
     if (field) {
       $('back').hidden = $('progress').hidden = true
       $('check').hidden = !demo && (!m.proof || isWhy)
       if (!demo && m.proof && !isWhy) $('check').textContent = 'Explicar'
     }
-    if (exploring && !demo) {
+    if (field && exploring && !demo) {
       $('check').textContent = 'Voltar ao resultado'
       $('play').querySelector('.meta').firstChild.textContent = 'Teste livre · ★ conquistada'
     }
 
-    if (wonNow) $('bulb').hidden = true
+    if (field && wonNow) $('bulb').hidden = true
     const side = root.querySelector('#play .side')
     if (!advanced && !demo && phase === 'work' && r === 1 && (n === 2 || n === 22)) {
       const extraBtn = btn(
@@ -2196,11 +2288,13 @@ export function mountInvestigation(element, host, images, baseStyles, escapeText
           'beforebegin',
           btn('practiceRI:' + n + ':' + r, 'Prática do tema', 'example'),
         )
-      row.insertAdjacentHTML(
-        'beforebegin',
-        btn('restart', ico('RotateCcw') + ' Refazer estrela', 'example replay'),
-      )
-      $('retry').hidden = true
+      // Com as três estrelas, "Jogar de novo" está na festa.
+      if (field || count(n) < 3)
+        row.insertAdjacentHTML(
+          'beforebegin',
+          btn('restart', ico('RotateCcw') + ' Refazer estrela', 'example replay'),
+        )
+      if (field) $('retry').hidden = true
     }
     if (
       !demo &&
@@ -2250,13 +2344,15 @@ export function mountInvestigation(element, host, images, baseStyles, escapeText
     }
     if (bonus && isWhy) {
       side.querySelector('.meta').firstChild.textContent = 'Outro cenário · ★ conquistada'
-      $('retry').hidden = true
+      if (field) $('retry').hidden = true
       side.insertAdjacentHTML('beforeend', btn('returnVI', 'Voltar ao resultado', 'example'))
     }
     if (proof?.gateRI()) {
-      $('check').hidden = false
-      $('check').innerHTML = ico('Search') + ' Comparar dados'
-      $('check').setAttribute('data-pair', '')
+      if (field) {
+        $('check').hidden = false
+        $('check').innerHTML = ico('Search') + ' Comparar dados'
+        $('check').setAttribute('data-pair', '')
+      }
     } else if (proof && isWhy && r === 2) {
       if (innerWidth < 741)
         $('work').innerHTML =
@@ -2321,7 +2417,7 @@ export function mountInvestigation(element, host, images, baseStyles, escapeText
     if (!demo && r === 1 && m.kind !== 'lab' && (historyList.length || !same(S, m.init))) {
       const entryPoint = root.querySelector('.predict')
       if (entryPoint) entryPoint.dataset.do = 'words'
-      if (entryPoint && (matchMedia('(max-width:740px)').matches || innerHeight >= 800))
+      if (entryPoint && (quadro || matchMedia('(max-width:740px)').matches || innerHeight >= 800))
         entryPoint.innerHTML = ico('BookOpen') + ' Anotar resultado'
       else entryPoint?.remove()
     }
@@ -2365,11 +2461,13 @@ export function mountInvestigation(element, host, images, baseStyles, escapeText
       const el = opened || find(active) || find(counterpart) || find(next) || find('endDemo')
       if (el && !el.closest('[inert]')) el.focus({ preventScroll: true })
     }
-    if (demo && stage === 3) {
+    if (field && demo && stage === 3) {
       const b = $('play').querySelector('[data-do="tell"]')
       b.innerHTML = ico('Volume2') + ' Ouvir'
       b.setAttribute('aria-label', 'Ouvir o último passo')
     }
+    // O mapa já está na barra e na festa: aqui ele só marcava o lugar dos outros botões.
+    if (quadro) side.querySelector('button[data-do=map]')?.remove()
     if (!demo && phase === 'win') {
       const actions = document.createElement('div')
       actions.className = 'endActions'
@@ -2411,7 +2509,7 @@ export function mountInvestigation(element, host, images, baseStyles, escapeText
       root.querySelector('.side h2')?.scrollIntoView({ block: 'nearest' })
     if (phase === 'win' && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
       root
-        .querySelector('.stars .current svg')
+        .querySelector('.stars .current svg, .kz-rodadas__uma[aria-current] svg')
         ?.animate(
           [
             { transform: 'scale(.7)' },
@@ -2423,6 +2521,15 @@ export function mountInvestigation(element, host, images, baseStyles, escapeText
     }
   }
 
+  /** Enquanto a resposta vai e volta, o botão diz "Conferindo". */
+  async function conferindo(pedir) {
+    quadro?.conferindo(true)
+    try {
+      return await pedir()
+    } finally {
+      quadro?.conferindo(false)
+    }
+  }
   function check() {
     if (proof?.gateRI()) return run('tryIt')
     if (visionAdvanced && phase === 'why' && r === 2 && !logbook().verified && !exploring)
@@ -2457,7 +2564,7 @@ export function mountInvestigation(element, host, images, baseStyles, escapeText
       clearTimeout(delay)
       await queue.catch(() => {})
       const play = makePlay(),
-        reply = await host.submit(r, play)
+        reply = await conferindo(() => host.submit(r, play))
       if (life.signal.aborted) return
       dirty = false
       marks = reply.marks || []
@@ -2525,6 +2632,7 @@ export function mountInvestigation(element, host, images, baseStyles, escapeText
       if ((vision || advanced) && demo && m.kind === 'review' && stage === 3) S[2] = 1
     }
     if (S.join() !== old.join()) {
+      antes = null
       historyList.push(old)
       if (historyList.length > 50) historyList.shift()
     }
@@ -2784,9 +2892,32 @@ export function mountInvestigation(element, host, images, baseStyles, escapeText
             .join('') +
           '</fieldset>'
         : ''
-    $('library').innerHTML =
-      `<div class="wordTitle">${pic(DATA[n - 1][1])}<div><small>Caderno de investigação · ${levels[r]}</small><h2 id="word" tabindex="-1" autofocus>${word}</h2></div></div><p>${definition}</p><div class="notepad">${example}</div><section class="journal">${phase === 'win' ? prediction(true) : prediction()}${checklist}<label for="hyp">Minha previsão ou explicação</label><small>Use dados fictícios. O texto fica nesta aba e não vale pontos.</small><textarea rows="2" maxlength="280" id="hyp" placeholder="${r === 2 ? 'Minha decisão foi… A evidência é… Eu mudaria se…' : n === 22 ? 'Quais condições eu verificaria e por quê?' : 'Se eu mudar… espero que… porque…'}"></textarea><div class="memo"><strong>${snapshot()}</strong>${btn('recordTest', 'Registrar teste', 'example')}</div><small class="keepTwo">Os dois últimos testes ficam aqui. Para comparar, mude só um dado.</small><ol id="savedTests" aria-label="Meus dois últimos testes" aria-live="polite"></ol><div id="compareNote" role="status"></div>${btn('clearTest', 'Excluir último teste', '', 'id="clearTest"')}</section><div class="wordActions">${btn('readWord', ico('Volume2') + ' Ouvir') + btn('close', 'Voltar', 'primary')}</div>`
-    $('library').setAttribute('aria-label', 'Caderno de investigação')
+    if (quadro)
+      quadro.abrir(
+        diarioDeTestes(() => ({
+          palavra: vocab[n],
+          rodada: r + 1 + ' · ' + levels[r],
+          previsao: prediction(phase === 'win'),
+          extra: checklist,
+          rotulo: 'Minha previsão ou explicação',
+          ajuda: 'Use dados fictícios. O texto fica nesta aba e não vale pontos.',
+          dica:
+            r === 2
+              ? 'Minha decisão foi… A evidência é… Eu mudaria se…'
+              : n === 22
+                ? 'Quais condições eu verificaria e por quê?'
+                : 'Se eu mudar… espero que… porque…',
+          texto: logbook().text,
+          testes: testesGuardados(logbook(), { aberta: phase === 'work', mesa: S }),
+          agora: snapshot(),
+          jaGuardado: logbook().trials?.at(-1)?.join() === S.join(),
+          nota: 'Os dois últimos testes ficam aqui. Para comparar, mude só um dado.',
+        })),
+      )
+    else
+      $('library').innerHTML =
+        `<div class="wordTitle">${pic(DATA[n - 1][1])}<div><small>Caderno de investigação · ${levels[r]}</small><h2 id="word" tabindex="-1" autofocus>${word}</h2></div></div><p>${definition}</p><div class="notepad">${example}</div><section class="journal">${phase === 'win' ? prediction(true) : prediction()}${checklist}<label for="hyp">Minha previsão ou explicação</label><small>Use dados fictícios. O texto fica nesta aba e não vale pontos.</small><textarea rows="2" maxlength="280" id="hyp" placeholder="${r === 2 ? 'Minha decisão foi… A evidência é… Eu mudaria se…' : n === 22 ? 'Quais condições eu verificaria e por quê?' : 'Se eu mudar… espero que… porque…'}"></textarea><div class="memo"><strong>${snapshot()}</strong>${btn('recordTest', 'Registrar teste', 'example')}</div><small class="keepTwo">Os dois últimos testes ficam aqui. Para comparar, mude só um dado.</small><ol id="savedTests" aria-label="Meus dois últimos testes" aria-live="polite"></ol><div id="compareNote" role="status"></div>${btn('clearTest', 'Excluir último teste', '', 'id="clearTest"')}</section><div class="wordActions">${btn('readWord', ico('Volume2') + ' Ouvir') + btn('close', 'Voltar', 'primary')}</div>`
+    if (field) $('library').setAttribute('aria-label', 'Caderno de investigação')
     for (const c of $('library').querySelectorAll('[data-audit]'))
       c.onchange = () => {
         logbook().audit ??= [false, false, false, false]
@@ -2831,6 +2962,7 @@ export function mountInvestigation(element, host, images, baseStyles, escapeText
       }
     }
     showTests()
+    if (!field) return
     $('library').showModal()
     $('library').scrollTop = 0
   }
@@ -2846,6 +2978,24 @@ export function mountInvestigation(element, host, images, baseStyles, escapeText
         ico('BookOpen') + (logbook().guess ? ' Rever previsão' : ' Fazer previsão')
   })
   function adult() {
+    if (quadro)
+      return quadro.abrir(
+        adultoDasMaiores({
+          registro: realizador,
+          helena: host.artes?.helena,
+          jogo: DATA[n - 1][0],
+          seAprende: DATA[n - 1][4].replace(
+            'Distinguir funções e condições: ',
+            'Investigue as condições de ',
+          ),
+          rodada: r,
+          nomeDaRodada: levels[r],
+          estrelas: count(n),
+          pergunta: m.ask,
+          noMapa:
+            'No mapa, toque em Todas as paradas para ver as atividades em andamento. Na pergunta final da terceira estrela, compare uma mudança ou consulte pistas e guarde a descoberta no diário. ',
+        }),
+      )
     const heading = realizador ? 'Como praticar' : 'Para a família'
     $('library').setAttribute('aria-label', heading)
     $('library').innerHTML =
@@ -2854,6 +3004,10 @@ export function mountInvestigation(element, host, images, baseStyles, escapeText
     $('library').scrollTop = 0
   }
   function showTests() {
+    if (quadro) {
+      quadro.atualizar()
+      return compareLog()
+    }
     $('savedTests').replaceChildren(
       ...logbook().tests.map((t, i) => {
         const li = document.createElement('li'),
@@ -2876,6 +3030,19 @@ export function mountInvestigation(element, host, images, baseStyles, escapeText
     $('compareNote').textContent = ''
     $('clearTest').hidden = !logbook().tests.length
     compareLog()
+  }
+  function guardarAntes() {
+    const entry = structuredClone(logbook())
+    antes = { S, first, phase, reason, historyList, msg, tone, record, gapMode, entry }
+  }
+  function desfazerRecomecar() {
+    if (!antes) return
+    book.entries[key()] = { ...antes.entry, text: logbook().text }
+    ;({ S, first, phase, reason, historyList, msg, tone, record, gapMode } = antes)
+    antes = null
+    keepCase()
+    save()
+    paint()
   }
   function run(str) {
     if (busy) return
@@ -2993,16 +3160,17 @@ export function mountInvestigation(element, host, images, baseStyles, escapeText
       entry.trials?.pop()
       save()
       showTests()
-      $('library').querySelector('[data-do=recordTest]').textContent = 'Registrar teste'
+      if (field) $('library').querySelector('[data-do=recordTest]').textContent = 'Registrar teste'
       return
     }
     if (str === 'recordTest') {
       const same = !stash()
       showTests()
       save()
-      $('library').querySelector('[data-do="recordTest"]').textContent = same
-        ? 'Já registrado'
-        : 'Registrado ✓'
+      if (field)
+        $('library').querySelector('[data-do="recordTest"]').textContent = same
+          ? 'Já registrado'
+          : 'Registrado ✓'
       return
     }
     const [a, b, c] = str.split(':'),
@@ -3079,7 +3247,7 @@ export function mountInvestigation(element, host, images, baseStyles, escapeText
     if (a === 'map') return leave()
     if (a === 'level') {
       if (demo) endDemo(true)
-      if (i === r || field) return
+      if ((i === r && !festa) || field) return
       return transact(async () => {
         await flush()
         enter(n, i)
@@ -3143,6 +3311,11 @@ export function mountInvestigation(element, host, images, baseStyles, escapeText
     }
     if (demo) return
     if (a === 'demo') return startDemo()
+    if (a === 'next' && quadro && count(n) === 3 && !festa) {
+      festa = true
+      paint()
+      return root.querySelector('.kz-fim h2')?.focus({ preventScroll: true })
+    }
     if (a === 'next' && realizador && !host.noNext && count(n) === 3) {
       const next = notebook.study.routeNext()
       if (next) {
@@ -3192,7 +3365,7 @@ export function mountInvestigation(element, host, images, baseStyles, escapeText
       if (a === 'variant') $('play').scrollTop = 0
       else if (innerWidth < 741)
         root.querySelector('.pinCard')?.scrollIntoView({ block: 'nearest' })
-      announceRead('Teste guardado no caderno. Altere um dado para comparar.')
+      announceRead(`Teste guardado no ${DIARIO}. Altere um dado para comparar.`)
       return
     }
     if (a === 'unpin') {
@@ -3203,6 +3376,7 @@ export function mountInvestigation(element, host, images, baseStyles, escapeText
     }
     if (a === 'restart') {
       if (phase === 'win') return transact(() => host.restart())
+      guardarAntes()
       if (adultAdvanced && r === 2) notebook.adult.restore(0)
       if (visionAdvanced)
         logbook().verified = logbook().lastVerified = logbook().previousVerified = false
@@ -3213,9 +3387,10 @@ export function mountInvestigation(element, host, images, baseStyles, escapeText
       logbook().pin = false
       if (r === 1) logbook().guess = null
       reset()
-      $('play').scrollTop = 0
+      aoTopo()
       return
     }
+    if (a === 'undoRestart') return desfazerRecomecar()
     if (a === 'undo') {
       if (phase === 'why') {
         phase = 'work'
@@ -3383,7 +3558,7 @@ export function mountInvestigation(element, host, images, baseStyles, escapeText
   function showStep() {
     clearTimeout(timer)
     if (!demo) return
-    if (innerWidth < 741) $('speech').querySelector('span').textContent = demoText()
+    if (field && innerWidth < 741) $('speech').querySelector('span').textContent = demoText()
     $('announce').textContent = 'Exemplo. ' + demoText()
     if (narrated && !paused) {
       const step = stage
@@ -3424,12 +3599,16 @@ export function mountInvestigation(element, host, images, baseStyles, escapeText
       $('play').querySelector('[data-do="demo"]')?.focus({ preventScroll: true })
     }
   }
+  const falaDoExemplo = () =>
+    advanced && m.kind === 'review' && stage === 0
+      ? 'Vamos testar duas frases e trocar a que não combina com os dados.'
+      : demoText()
   function demoPanel() {
     return `<div class="demoBox"><div class="demoHead"><div class="demoProgress">${range(4)
       .map((k) => '<i class="' + (k <= stage ? 'done' : '') + '"></i>')
       .join(
         '',
-      )}</div>${btn('tell', ico('Volume2') + (narrated ? ' Com voz' : ' Narrar'), narrated ? 'narrating' : '', pr(narrated) + title(narrated ? 'Com voz · Desligar narração do exemplo' : 'Narrar o exemplo passo a passo'))}</div><h2>${advanced && m.kind === 'review' && stage === 0 ? 'Vamos testar duas frases e trocar a que não combina com os dados.' : demoText()}</h2>${vision ? viChange() : ''}<div class="move demoKeys">${btn('demoPrev', ico('ChevronLeft'), '', title('Passo anterior') + (!stage ? ' disabled' : ''))}${btn(stage === 3 ? 'againDemo' : 'pauseDemo', stage === 3 ? ico('RotateCcw') + ' Repetir' : paused ? ico('Play') + ' Seguir' : ico('Pause') + ' Pausar')}${btn('demoNext', ico('ChevronRight'), '', title('Próximo passo') + (stage === 3 ? ' disabled' : ''))}</div></div>`
+      )}</div>${btn('tell', ico('Volume2') + (narrated ? ' Com voz' : ' Narrar'), narrated ? 'narrating' : '', pr(narrated) + title(narrated ? 'Com voz · Desligar narração do exemplo' : 'Narrar o exemplo passo a passo'))}</div><h2>${falaDoExemplo()}</h2>${vision ? viChange() : ''}<div class="move demoKeys">${btn('demoPrev', ico('ChevronLeft'), '', title('Passo anterior') + (!stage ? ' disabled' : ''))}${btn(stage === 3 ? 'againDemo' : 'pauseDemo', stage === 3 ? ico('RotateCcw') + ' Repetir' : paused ? ico('Play') + ' Seguir' : ico('Pause') + ' Pausar')}${btn('demoNext', ico('ChevronRight'), '', title('Próximo passo') + (stage === 3 ? ' disabled' : ''))}</div></div>`
   }
   listen(document, 'visibilitychange', () => {
     if (document.hidden) {
@@ -3492,11 +3671,12 @@ export function mountInvestigation(element, host, images, baseStyles, escapeText
   })
   listen(root, 'keydown', (e) => {
     if (!busy && e.key === 'Escape' && !$('library').open && !$('play').hidden)
-      demo ? endDemo(true) : leave()
+      demo && endDemo(true)
   })
   const proof =
     realizador && !adultAdvanced
       ? mountEvidence({
+          DIARIO,
           $,
           ico,
           logbook,

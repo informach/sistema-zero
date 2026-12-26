@@ -199,9 +199,6 @@ nav button svg {
   #tools button {
     font-size: 13px;
   }
-  #titleRow {
-    gap: 6px;
-  }
 }
 :host {
   --berry: #a51957;
@@ -1406,7 +1403,7 @@ article {
 .meta{justify-content:space-between;flex-wrap:wrap;gap:6px;color:var(--berry);font-size:clamp(18px,1.5vw,24px)}.example{font:900 16px var(--font-nunito, Nunito);min-height:44px;padding:6px 12px;gap:5px;align-self:flex-start}.example svg{width:18px;height:18px}
 #speech.ok{border-color:#60c992;color:#075a3d}#speech.warn,#speech.hinting{border-color:#ffc02e;color:#733508}
 #work .active,.choices .active{background:var(--berry);color:white;box-shadow:0 4px var(--dark);border-color:var(--berry)}#work .active strong{color:white}
-.sumline,.first,.previous,.reminder{background:var(--paper);padding:12px;border-radius:16px;border:2px solid var(--edge);white-space:pre-wrap}.previous{font-size:16px}.reminder{padding:9px 12px;font-size:17px}
+.sumline,.first,.previous{background:var(--paper);padding:12px;border-radius:16px;border:2px solid var(--edge);white-space:pre-wrap}.previous{font-size:16px}
 .cards,.duo,.parts{align-items:stretch;gap:14px}.duo>*,.cards>*,.parts>*{flex:1 1 0;min-width:0}.pick,.boxy,.parts button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:18px 10px;border:2px solid var(--edge);border-radius:23px;background:var(--paper);text-align:center}
 .pick{touch-action:none;cursor:grab;position:relative;overflow-wrap:anywhere}.pick b{background:#ffe190;color:#55320a;border-radius:9px;padding:4px 9px;font-size:15px}.pick span{font-size:clamp(15px,1.3vw,20px);font-weight:800}.pick.used,.chosen{border:3px solid #0b9969;background:#f0fff5}.pick img,.boxy>.pic{width:clamp(70px,8vw,141px);height:clamp(70px,13vh,130px)}
 .tickets button,.choices button{justify-content:start;text-align:left;padding:12px;gap:10px;min-height:52px}.tickets button span{flex:1}.tickets button b{font-size:16px;min-width:27px;text-align:center;padding:4px 5px;background:var(--paper);border-radius:10px}.tickets strong{display:block;margin-top:4px;font-size:17px;color:var(--berry)}.tickets img{width:45px;height:45px}.tickets .placed{background:var(--paper);border-style:solid}.tickets button:not(.placed){border-style:dashed}
@@ -1436,8 +1433,8 @@ article {
 @media(max-width:740px){#play .identity .labels{display:block}#play .identity .libraryName{display:none}.top #audio{justify-content:center}}
 @media(max-height:755px) and (min-width:901px){#play{gap:9px;padding-top:9px}.boxy,.pick{gap:6px}#speech{font-size:19px}.talk img{height:54px;width:54px}.top .identity{padding-block:4px}.boxy>.pic{height:59px}.tickets button,.choices button{padding:7px}.side h2{font-size:22px}.side{gap:10px}.bottom button{height:49px}.till>div{min-height:69px}}
 .flight{position:fixed;pointer-events:none;z-index:50;transform-origin:center}
-#work .resultMark{font-size:18px}.till:has(.piece)>div>span{display:none}
-#play .side .example:hover{background:var(--paper)}.reminder+div{margin:0}
+.till:has(.piece)>div>span{display:none}
+#play .side .example:hover{background:var(--paper)}
 @media(prefers-contrast:more){button{border-color:currentColor}}
 
 @media(min-width:741px) and (max-width:900px) and (orientation:portrait){
@@ -1446,7 +1443,7 @@ article {
 #work:is([data-phase="win"],[data-phase="why"]) .purse{display:none}}
 @media(max-width:740px){#work:is([data-phase="win"],[data-phase="why"]) .purse{display:none}
 #work .stand img{height:75px}#work .stand{padding:5px}.till>div{min-height:66px}.purse img{height:55px}
-.side .first,.reminder{font-size:16px;padding:7px}.bottom button{flex-shrink:0}.bottom #check{font-size:clamp(15px,4.5vw,20px);gap:1px}.bottom #check svg{width:20px}}
+.side .first{font-size:16px;padding:7px}.bottom button{flex-shrink:0}.bottom #check{font-size:clamp(15px,4.5vw,20px);gap:1px}.bottom #check svg{width:20px}}
 @media(max-width:400px){.move button{padding-inline:8px}.bottom{gap:6px}.top #audio{width:42px}}
 #work .pic,button .pic{user-select:none}
 
@@ -1486,7 +1483,7 @@ article {
 #work .freeMoney{max-width:100%}.loose .tokens img{width:22px;height:22px}.freeMoney .tokens{gap:1px}.put img.pic{width:55px;height:55px}.destination .tokens{gap:1px}.destination .tokens img{width:21px;height:21px}.loose strong{font-size:16px!important}
 #play article{padding:11px 10px}#play #inside{gap:12px}.tickets button,.choices button{font-size:15px;padding:6px 8px}.tickets{gap:8px}.tickets button strong{margin-top:2px}.side h2{font-size:18px}.side .example{font-size:14px}.side{gap:9px}.side .meta{font-size:16px}.sumline{font-size:16px}.stepper{max-width:100%}
 }
-@media(max-height:790px) and (min-width:901px){.destination .put img{height:60px}.side .first{padding-block:7px}.tickets button{padding-block:6px}.side h2{font-size:22px}.side{gap:10px}.tickets{gap:9px}.reminder,.previous{padding:6px 8px}.boxy{gap:7px}}
+@media(max-height:790px) and (min-width:901px){.destination .put img{height:60px}.side .first{padding-block:7px}.tickets button{padding-block:6px}.side h2{font-size:22px}.side{gap:10px}.tickets{gap:9px}.previous{padding:6px 8px}.boxy{gap:7px}}
 
 @media(max-width:620px){
 .cards .pick{padding:7px 4px;gap:6px}.cards .pick.used b{position:absolute;top:3px;left:3px;font-size:11px;padding:2px 4px}

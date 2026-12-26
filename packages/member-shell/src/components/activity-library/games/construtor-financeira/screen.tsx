@@ -4,11 +4,13 @@ import type {
   FinanceTier,
 } from '@sistemazero/core/activity-games/construtor-financas'
 import type { InventorPlay } from '@sistemazero/core/activity-games/inventor-financas'
-import { libraryLearnerName } from '@sistemazero/core/activity-library/learner-names'
 import { type CSSProperties, lazy, Suspense, useEffect, useRef } from 'react'
 import { registerLessonMedia, requestLessonMediaFocus } from '../../../../lib/lesson-media-focus'
 import { EsperaDaFaixa } from '../../../estados/estados-da-faixa'
 import { useNarracaoZappy } from '../../../use-narracao-zappy'
+import type { ArtesDaTela } from '../moldura-das-financas/tela'
+
+export type { ArtesDaTela }
 
 export type FinanceEdition =
   | FinanceTier
@@ -24,27 +26,6 @@ export type FinanceEdition =
   | 'inventor'
   | 'inventor-intermediario'
   | 'inventor-avancado'
-const editions = {
-  basico: 'construtor-basico',
-  intermediario: 'construtor-intermediario',
-  avancado: 'construtor-avancado',
-  inventor: 'inventor-basico',
-  'inventor-intermediario': 'inventor-intermediario',
-  'inventor-avancado': 'inventor-avancado',
-  arquiteto: 'arquiteto-basico',
-  'arquiteto-intermediario': 'arquiteto-intermediario',
-  'arquiteto-avancado': 'arquiteto-avancado',
-  visionario: 'visionario-basico',
-  'visionario-intermediario': 'visionario-intermediario',
-  'visionario-avancado': 'visionario-avancado',
-  realizador: 'realizador-basico',
-  'realizador-intermediario': 'realizador-intermediario',
-  'realizador-avancado': 'realizador-avancado',
-} satisfies Record<FinanceEdition, string>
-function financeLabel(tier: FinanceEdition = 'basico') {
-  return libraryLearnerName(`educacao-financeira-${editions[tier]}`)?.title ?? 'Educação financeira'
-}
-
 export type FinancePlay =
   | import('@sistemazero/core/activity-games/arquiteto-financas').VisionarioPlay
   | import('@sistemazero/core/activity-games/arquiteto-financas').RealizadorPlay
@@ -68,6 +49,8 @@ type Options = {
   /** Qual janela abrir: `projects`, `goalsR`, `reviewVA`… */
   acao?: string
   onFechar?: () => void
+  /** As figuras da festa e do "Para o adulto", na idade da faixa. */
+  artes?: ArtesDaTela
   game?: number
   level?: number
   locked?: boolean
@@ -86,12 +69,13 @@ export type FinanceHost = Options & {
   speak: (texts: string[]) => void
   stop: () => void
 }
+/** Na biblioteca, a tela enche o quadro de quem a chamou. */
+const ALTURA = { attempt: '100%', field: 'min(780px,90dvh)' }
 const POR_CIMA: CSSProperties = { position: 'fixed', inset: 0, visibility: 'hidden' }
 const Screen = lazy(async () => {
   const { mountFinance } = await import('./board.js')
   function Mounted(options: Options) {
     const node = useRef<HTMLDivElement>(null)
-    const dialog = useRef<HTMLDialogElement>(null)
     const voice = useNarracaoZappy()
     const latest = useRef({ options, voice })
     latest.current = { options, voice }
@@ -100,12 +84,6 @@ const Screen = lazy(async () => {
     useEffect(() => {
       const host = node.current
       if (!host) return
-      const modal = dialog.current
-      const prior = document.body.style.overflow
-      if (modal) {
-        modal.showModal()
-        document.body.style.overflow = 'hidden'
-      }
       const owner = Symbol('financas-construtor')
       const stop = () => latest.current.voice.parar()
       const cleanup = registerLessonMedia(owner, stop, { tipo: 'fala' })
@@ -130,48 +108,18 @@ const Screen = lazy(async () => {
         update.current = null
         board.destroy()
         cleanup()
-        if (modal) {
-          modal.close()
-          document.body.style.overflow = prior
-        }
       }
     }, [screen, acao, game, level, tier, projectKey])
     useEffect(() => {
       update.current?.(voice.carregando || voice.falando, voice.indisponivel)
     }, [voice.carregando, voice.falando, voice.indisponivel])
-    const body = (
+    return (
       <div
         ref={node}
         inert={options.locked}
-        style={
-          // Só o `<dialog>` da janela aparece, por cima do mapa.
-          screen === 'janela'
-            ? POR_CIMA
-            : { height: screen === 'field' ? 'min(780px,90dvh)' : '100%', width: '100%' }
-        }
+        // Da janela aberta por cima do mapa, só o `<dialog>` aparece.
+        style={screen === 'janela' ? POR_CIMA : { height: ALTURA[screen], width: '100%' }}
       />
-    )
-    if (screen !== 'attempt') return body
-    return (
-      <dialog
-        ref={dialog}
-        aria-label={financeLabel(tier)}
-        onCancel={(e) => e.preventDefault()}
-        style={{
-          position: 'fixed',
-          inset: 0,
-          width: '100%',
-          height: '100%',
-          maxWidth: '100%',
-          maxHeight: '100%',
-          padding: 0,
-          border: 0,
-          margin: 0,
-          background: '#edf3ff',
-        }}
-      >
-        {body}
-      </dialog>
     )
   }
   return { default: Mounted }

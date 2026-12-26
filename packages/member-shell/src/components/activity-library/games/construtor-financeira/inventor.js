@@ -338,7 +338,6 @@ section[data-theme="2"] {
 .instrument{width:100%}
 #play #inside:has(.robotBox),#play #inside:has(.gainChart){gap:7px}
 #play #inside:has(.robotBox) .side,#play #inside:has(.gainChart) .side{gap:7px}
-#play #inside:has(.robotBox) .reminder,#play #inside:has(.gainChart) .reminder{font-size:15px;padding-block:5px}
 #play .robotBox svg{width:69px}
 #play #inside:has(.gainChart) .race{gap:7px}
 #play #inside:has(.gainChart) .race .fill{height:14px}
@@ -348,7 +347,6 @@ section[data-theme="2"] {
 #play #inside{display:flex;flex-direction:column;align-items:stretch;gap:11px}
 #play #inside .side{display:contents}
 #play #inside .meta{order:-4}
-#play #inside .reminder{order:-3}
 #play #inside #work[data-phase="work"]+.side>h2,#play #inside #work[data-phase="win"]+.side>h2{order:-2}
 #play #inside #work[data-phase="work"]+.side>.predict{order:-1}
 #play #inside .demoBox{order:-2}
@@ -392,7 +390,6 @@ section[data-theme="2"] {
 #play #inside:has(.gainChart) #work[data-phase=work] .race>div{padding:6px}
 #play #inside:has(.gainChart) #work[data-phase=work] .race img{width:32px;height:32px}
 #play .gainChart small{font-size:12px}
-#play .side:has(.robotBox) .reminder{display:none}
 #play .side:has(.robotBox) .robotBox{padding:5px}
 #play .robotBox svg{width:58px}
 #play .side:has(.robotBox) .reserve{padding:6px 9px}

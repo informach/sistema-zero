@@ -109,7 +109,6 @@ await runKidsComponentBrowser(
     const menu = page.locator('nav[aria-label="Menu"]')
     const mapa = (nome, trilha) =>
       `tela=mapa&biblioteca=${acervos[nome].biblioteca.libraryId}${trilha ? `&trilha=${TRILHA}` : ''}`
-    const destinos = () => page.evaluate(() => globalThis.destinosDaProva)
 
     for (const [largura, altura] of TELAS) {
       const largo = largura >= 768
@@ -191,7 +190,7 @@ await runKidsComponentBrowser(
         assert.ok(Math.abs(adulto.y - ouvir.y) < 12, `${nome}/${largura}: o Ouvir caiu de linha`)
         assert.match(await comecar.getAttribute('href'), new RegExp(`&de=mapa-${TRILHA}$`))
         assert.equal(
-          await page.getByRole('link', { name: 'Voltar à trilha' }).getAttribute('href'),
+          await page.getByRole('link', { name: 'Voltar para a trilha' }).getAttribute('href'),
           `/trilhas/${TRILHA}`,
         )
         await foto(nome, largura)
@@ -202,10 +201,10 @@ await runKidsComponentBrowser(
 
       // ── Educação financeira: o mesmo mapa por dentro da trilha ──
       await abrir(mapa('vila', true), largura, altura)
-      await page.getByRole('button', { name: 'Voltar à trilha' }).waitFor()
+      const volta = page.getByRole('link', { name: 'Voltar para a trilha' })
+      await volta.waitFor()
       await foto('vila', largura)
-      await page.getByRole('button', { name: 'Voltar à trilha' }).click()
-      assert.deepEqual(await destinos(), [`/trilhas/${TRILHA}`])
+      assert.equal(await volta.getAttribute('href'), `/trilhas/${TRILHA}`)
 
       // ── O simulado de Computação ──
       await abrir('tela=ficha', largura, altura)

@@ -1,5 +1,6 @@
 // A prova da 3ª rodada usa os casos próprios do Realizador (revisão de 22/12/2026), não os do Visionário.
 import { libraryLearnerName } from '@sistemazero/core/activity-library/learner-names'
+import { nomeDoDiario } from './edicoes'
 import { chaveDoRegistro } from './guardado'
 import { PERCURSOS } from './percursos'
 import { PRATICA_R as practiceR, FONTES_R as refsV, TESTES_R as testsV } from './realizador-casos'
@@ -114,6 +115,7 @@ export function mountRealizador({
   feedback,
   resetReason,
 }) {
+  const DIARIO = nomeDoDiario(host)
   const DATA = games.map((g) => [g.title, g.img, null, g.original, g.skill])
   const forecasts = games.map((g) => g.rounds[1].forecast)
   const storage = chaveDoRegistro(host.tier, host.projectKey)
@@ -330,7 +332,7 @@ export function mountRealizador({
     const g = testsV[n],
       e = logbook()
     const start = `<div class="vHead">${pic(DATA[n - 1][1])}<div><small>${n} · ${DATA[n - 1][0]}</small><h2 tabindex="-1">${g ? 'Testar hipótese' : 'Conferir fontes'}</h2></div>${btn('proofAudio', ico('Volume2'), 'cross', title('Ouvir instrução'))}${xclose()}</div>`
-    const end = `<div id="proofNotes" class="research" hidden></div><div class="vFoot">${btn('close', 'Voltar ao caso', '')}${btn('keepV', ico('BookOpen') + ' Registrar no caderno', 'primary')}</div><small role="status" id="proofMessage">Guarde até dois registros para comparar. O novo substitui o mais antigo.</small>`
+    const end = `<div id="proofNotes" class="research" hidden></div><div class="vFoot">${btn('close', 'Voltar ao caso', '')}${btn('keepV', ico('BookOpen') + ` Registrar no ${DIARIO}`, 'primary')}</div><small role="status" id="proofMessage">Guarde até dois registros para comparar. O novo substitui o mais antigo.</small>`
     if (g) {
       const [label, min, max, step, initial, format, context, read] = g
       const draft =
@@ -426,7 +428,7 @@ export function mountRealizador({
       if (k === 'deleteV') list.pop()
       else if (!vd.dataset.note || list.at(-1) === vd.dataset.note) {
         $('proofMessage').textContent = vd.dataset.note
-          ? 'Esse resultado já está no caderno.'
+          ? `Esse resultado já está no ${DIARIO}.`
           : 'Falta escolher a fonte que responde à pergunta.'
         return true
       } else {
@@ -739,7 +741,7 @@ export function mountRealizador({
         '</div><p>' +
         (list.length
           ? 'Selecione um registro para retomar a atividade.'
-          : 'Abra o caderno em qualquer atividade para anotar uma ideia ou guardar um teste.') +
+          : `Abra o ${DIARIO} em qualquer atividade para anotar uma ideia ou guardar um teste.`) +
         '</p><div class="routeR">' +
         list
           .map(([j, l, t]) =>
@@ -835,7 +837,7 @@ export function mountRealizador({
       vOpen(
         'project',
         'Refazer revisão',
-        '<h2 tabindex="-1">Refazer as 20 questões?</h2><p>Apenas o resultado da revisão será apagado. O mapa, o caderno e o projeto continuam salvos.</p><div class="vFoot">' +
+        `<h2 tabindex="-1">Refazer as 20 questões?</h2><p>Apenas o resultado da revisão será apagado. O mapa, o ${DIARIO} e o projeto continuam salvos.</p><div class="vFoot">` +
           btn('reviewVA', 'Manter') +
           btn('resetRound', 'Refazer', 'primary') +
           '</div>',
@@ -1433,7 +1435,7 @@ export function mountRealizador({
   const hasProof = () => r === 2 && savedInquiry().includes(neededProof())
   const proofDue = () => !demo && r === 2 && phase === 'why' && !hasProof()
   function proofMessage() {
-    return hasProof() ? '' : 'Antes de responder, registre a evidência no caderno.'
+    return hasProof() ? '' : `Antes de responder, registre a evidência no ${DIARIO}.`
   }
   function proofPanel() {
     return (
@@ -1442,7 +1444,7 @@ export function mountRealizador({
       '<h2>' +
       taskR() +
       '</h2><p>' +
-      (testsV[n] ? 'Ajuste o valor e guarde o resultado no caderno.' : refsV[n][0]) +
+      (testsV[n] ? `Ajuste o valor e guarde o resultado no ${DIARIO}.` : refsV[n][0]) +
       '</p></div>'
     )
   }
@@ -1455,7 +1457,7 @@ export function mountRealizador({
     label.classList.toggle('okR', ready)
     label.innerHTML =
       '<b>' +
-      (ready ? 'Evidência no caderno' : testsV[n] ? 'Teste do caso' : 'Fonte do caso') +
+      (ready ? `Evidência no ${DIARIO}` : testsV[n] ? 'Teste do caso' : 'Fonte do caso') +
       '</b><span>' +
       safeV(taskR()) +
       '</span>'
@@ -1506,7 +1508,7 @@ export function mountRealizador({
       g[6],
       taskR(),
       ...(vd.dataset.note === neededProof()
-        ? ['Guarde o resultado do teste no caderno. Depois, justifique a decisão.']
+        ? [`Guarde o resultado do teste no ${DIARIO}. Depois, justifique a decisão.`]
         : []),
     ])
   }
@@ -1581,9 +1583,15 @@ export function mountRealizador({
     )
   }
 
+  /** O que o botão principal pede antes da segunda pergunta. */
+  const passoDaVez = () =>
+    testsV[n]
+      ? { nome: 'Testar hipótese', icone: 'laboratorio', marca: 'data-proof' }
+      : { nome: 'Conferir fontes', icone: 'ver', marca: 'data-proof' }
   function investigate(target) {
     const label = ico('Search') + (testsV[n] ? ' Testar hipótese' : ' Conferir fontes')
     if (proofDue()) {
+      if (host.screen !== 'field') return
       const check = $('check')
       check.innerHTML = label
       check.setAttribute('data-proof', '')
@@ -1617,6 +1625,7 @@ export function mountRealizador({
     routeNext,
     navigate,
     proofDue,
+    passoDaVez,
     proofMessage,
     proofPanel,
     finishProof,

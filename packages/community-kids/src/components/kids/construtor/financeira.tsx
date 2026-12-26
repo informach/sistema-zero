@@ -15,11 +15,13 @@ import {
 import { sessionFetch as fetch } from '@sistemazero/member-shell/lib/session-fetch'
 import { useRouter } from 'next/navigation'
 import { useRef, useState } from 'react'
+import { artesDaTela } from '@/components/kids/bibliotecas/artes-da-tela'
 import {
   enderecoDaTentativa,
   trilhaDoMapa,
   voltaDaAtividade,
 } from '@/components/kids/explorador/volta-ao-mapa'
+import { useFaixa } from '@/components/kids/moldura/faixa'
 import { openGame } from './abrir-jogo'
 import { chaveDoProjeto, financeNumber, financeProgress, financeTier } from './financeira-progress'
 
@@ -124,41 +126,49 @@ export function FinanceAttempt({
     }
   }
   const progress = financeProgress(initial)
+  const artes = artesDaTela(useFaixa())
   return (
-    <FinanceScreen
-      projectKey={chaveDoProjeto(subjectKey, libraryId)}
-      screen="attempt"
-      attemptId={id}
-      tier={financeTier(initial.content.title)}
-      game={game}
-      level={level}
-      noNext={!!origin && !trilhaDoMapa(origin)}
-      progress={progress}
-      onRound={setRound}
-      onHint={(n) => hints.current.add(n)}
-      save={async (n, play) => {
-        await record(n, play, 'save')
-      }}
-      submit={async (n, play) => {
-        const result = await record(n, play, 'submit')
-        if (result.passed) await complete()
-        return result
-      }}
-      restart={async () => {
-        await complete()
-        const next = await api.restart(id, current.current.attempt.version, operationId('restart'))
-        router.push(enderecoDaTentativa(next.attempt.id, origin))
-      }}
-      open={async (next) =>
-        router.push(await nextMission(libraryId, next, initial.content.title, origin))
-      }
-      exit={async () => {
-        await complete()
-        const { state, version } = current.current.attempt
-        if (['created', 'in_progress', 'ready_for_review'].includes(state))
-          current.current = await api.pause(id, version)
-        router.push(back)
-      }}
-    />
+    <div className="kz-quadro-do-jogo">
+      <FinanceScreen
+        artes={artes}
+        projectKey={chaveDoProjeto(subjectKey, libraryId)}
+        screen="attempt"
+        attemptId={id}
+        tier={financeTier(initial.content.title)}
+        game={game}
+        level={level}
+        noNext={!!origin && !trilhaDoMapa(origin)}
+        progress={progress}
+        onRound={setRound}
+        onHint={(n) => hints.current.add(n)}
+        save={async (n, play) => {
+          await record(n, play, 'save')
+        }}
+        submit={async (n, play) => {
+          const result = await record(n, play, 'submit')
+          if (result.passed) await complete()
+          return result
+        }}
+        restart={async () => {
+          await complete()
+          const next = await api.restart(
+            id,
+            current.current.attempt.version,
+            operationId('restart'),
+          )
+          router.push(enderecoDaTentativa(next.attempt.id, origin))
+        }}
+        open={async (next) =>
+          router.push(await nextMission(libraryId, next, initial.content.title, origin))
+        }
+        exit={async () => {
+          await complete()
+          const { state, version } = current.current.attempt
+          if (['created', 'in_progress', 'ready_for_review'].includes(state))
+            current.current = await api.pause(id, version)
+          router.push(back)
+        }}
+      />
+    </div>
   )
 }

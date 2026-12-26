@@ -1,10 +1,10 @@
 export const advancedStyles = `.table.notes .bench,.table.kit .bench,.table.factory .bench{background:linear-gradient(#fff6dc 74%,#ffebba 74%)}.table.budget .bench,.table.halves .bench{background:linear-gradient(#e7f8f0 75%,#d5f1e5 75%)}
 .banknote{display:inline-flex;align-items:center;justify-content:center;min-width:3.2em;height:2.15em;background:#bdebe1;color:#08554f;border:2px solid currentColor;border-radius:.38em;box-shadow:inset 0 0 0 3px white,0 .17em 0 #78ab9a;font-size:1.03em;font-weight:900;transform:rotate(-4deg)}
-.banknote b{font-size:1.26em}.banknote.money5{background:#e2ccff;color:#622385}.banknote.money10{background:#ffdbad;color:#8a3311}.counted{opacity:.48;transform:none}
+.banknote b{font-size:1.26em}
 .bills>.row{gap:.27em}.billdrop{border-radius:1em;border:2px dashed #709adb;background:#fff;padding:.3em 1.8em}.billdrop.landing{background:#ceffda}
 .marbles{display:grid;grid-template-columns:repeat(6,auto);gap:.24em;padding:.42em;border-radius:.6em;background:#e7f1ff}
 .marbles i{background:#ffcb41;border:2px solid #a96415;box-shadow:inset 0 0 0 .12em #ffe88a;width:1.12em;height:1.12em;border-radius:50%}
-.ruler{display:flex;gap:2px}.ruler i{width:.66em;height:1.4em;background:#2190d7;border-radius:.13em}.ruler .added{background:#e3781c}.bench .tile.case .flag{white-space:normal}
+.ruler{display:flex;gap:2px}.ruler i{width:.66em;height:1.4em;background:#2190d7;border-radius:.13em}.bench .tile.case .flag{white-space:normal}
 .table.notes .wide,.table.kit .stall,.table.factory .wide,.table.halves .wide,.table.budget .wide{min-width:14em;max-width:48%}.table.notes .wide{max-width:100%;min-width:14em}
 .table.notes .bench>.col{max-width:49%}.table.notes .bench{gap:1.4em}
 .table.notes .demotable .wide{max-width:100%}
@@ -13,11 +13,8 @@ export const advancedStyles = `.table.notes .bench,.table.kit .bench,.table.fact
 @media(prefers-reduced-motion:reduce){.table .tile.lit *{animation:none!important}}
 @media(max-width:980px){.table.notes .wide,.table.kit .stall,.table.factory .wide,.table.halves .wide,.table.budget .wide{min-width:11em}.marbles{grid-template-columns:repeat(4,auto);gap:.17em}.notes .banknote{min-width:2.45em}.table.notes .bench{gap:.5em}}
 @media(max-width:600px){.table.notes .wide,.table.kit .stall,.table.factory .wide,.table.halves .wide,.table.budget .wide{min-width:0;width:48%;padding:.48em}.table.notes .wide{width:100%}.table.notes .billdrop{padding:.2em .4em}.marbles{grid-template-columns:repeat(4,auto);gap:.14em}.marbles i{width:.87em;height:.87em}.notes .banknote{min-width:2.05em}.table.notes .bench>.col{width:48%}.table.notes .bench{flex-wrap:nowrap}.table.halves .tile>.row{gap:.25em}}
-
 .table.freeLab .miniBtn,.table.freeLab .horizontal{display:none}
 .freeLab button:disabled,.playing .bench button:disabled{cursor:default}
-.freeLab .counted{opacity:1}
-.table.notes .banknote.counted{opacity:.72}
 .table.budget .bench .tile.lit:has(.flag.warn){background:#ffefe2;border-color:#dc8123}
 .table.notes .bills{touch-action:none}
 .table.ledger .entry.posted,.table.budget .tile.lit,.table.halves .tile.lit{animation:appearEA .32s ease-out}

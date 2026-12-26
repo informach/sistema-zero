@@ -21,6 +21,7 @@ import { EsperaDaFaixa } from '@sistemazero/member-shell/components/estados/esta
 import { sessionFetch as fetch } from '@sistemazero/member-shell/lib/session-fetch'
 import { useRouter } from 'next/navigation'
 import { useEffect, useRef, useState } from 'react'
+import { artesDaTela } from '../bibliotecas/artes-da-tela'
 import { vilaNumber, vilaProgress } from './vila-progress'
 import {
   enderecoDaAtividade,
@@ -32,6 +33,7 @@ import {
 const api = createActivityPlayerApi('/api/bibliotecas')
 const empty = (): VilaProgress => ({ won: [], drafts: {} })
 const loading = <EsperaDaFaixa ferramenta="jogo" />
+const artes = artesDaTela('explorador')
 
 export function VilaSheet({
   game,
@@ -71,17 +73,20 @@ export function VilaSheet({
   }, [attempt])
   if (attempt && record?.id !== attempt) return loading
   return (
-    <VilaScreen
-      screen="sheet"
-      game={game}
-      tier={tier}
-      progress={attempt ? record?.progress : undefined}
-      exit={() => router.push(back)}
-      locked={locked}
-      pending={pending}
-      message={message}
-      start={start}
-    />
+    <div className="kz-quadro-do-jogo">
+      <VilaScreen
+        screen="sheet"
+        artes={artes}
+        game={game}
+        tier={tier}
+        progress={attempt ? record?.progress : undefined}
+        exit={() => router.push(back)}
+        locked={locked}
+        pending={pending}
+        message={message}
+        start={start}
+      />
+    </div>
   )
 }
 
@@ -196,42 +201,49 @@ export function VilaAttempt({
   }
   const progress = vilaProgress(initial, finished)
   return (
-    <VilaScreen
-      screen="attempt"
-      game={game}
-      tier={tier}
-      level={level}
-      // Quem veio direto da trilha volta para ela; quem veio do mapa segue para a próxima missão.
-      noNext={!!origin && !trilhaDoMapa(origin)}
-      completed={finished}
-      progress={progress}
-      onRound={setRound}
-      onHint={(n) => hints.current.add(n)}
-      save={async (n, play) => {
-        await record(n, play, 'save')
-      }}
-      submit={async (n, play) => {
-        const result = await record(n, play, 'submit')
-        if (result.passed) await complete()
-        if (current.current.attempt.state === 'completed') {
-          const completedGames = await otherWins(libraryId, game).catch(() => [])
-          return { ...result, completedGames }
-        }
-        return result
-      }}
-      restart={async () => {
-        await complete()
-        const next = await api.restart(id, current.current.attempt.version, operationId('restart'))
-        router.push(enderecoDaTentativa(next.attempt.id, origin))
-      }}
-      open={async (next) => router.push(await nextMission(libraryId, next, origin))}
-      exit={async () => {
-        await complete()
-        const { state, version } = current.current.attempt
-        if (['created', 'in_progress', 'ready_for_review'].includes(state))
-          current.current = await api.pause(id, version)
-        router.push(back)
-      }}
-    />
+    <div className="kz-quadro-do-jogo">
+      <VilaScreen
+        screen="attempt"
+        artes={artes}
+        game={game}
+        tier={tier}
+        level={level}
+        // Quem veio direto da trilha volta para ela; quem veio do mapa segue para a próxima missão.
+        noNext={!!origin && !trilhaDoMapa(origin)}
+        completed={finished}
+        progress={progress}
+        onRound={setRound}
+        onHint={(n) => hints.current.add(n)}
+        save={async (n, play) => {
+          await record(n, play, 'save')
+        }}
+        submit={async (n, play) => {
+          const result = await record(n, play, 'submit')
+          if (result.passed) await complete()
+          if (current.current.attempt.state === 'completed') {
+            const completedGames = await otherWins(libraryId, game).catch(() => [])
+            return { ...result, completedGames }
+          }
+          return result
+        }}
+        restart={async () => {
+          await complete()
+          const next = await api.restart(
+            id,
+            current.current.attempt.version,
+            operationId('restart'),
+          )
+          router.push(enderecoDaTentativa(next.attempt.id, origin))
+        }}
+        open={async (next) => router.push(await nextMission(libraryId, next, origin))}
+        exit={async () => {
+          await complete()
+          const { state, version } = current.current.attempt
+          if (['created', 'in_progress', 'ready_for_review'].includes(state))
+            current.current = await api.pause(id, version)
+          router.push(back)
+        }}
+      />
+    </div>
   )
 }

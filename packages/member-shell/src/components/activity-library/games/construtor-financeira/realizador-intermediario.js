@@ -110,6 +110,7 @@ export const stylesRI = `.riMini,.riBrief,.riCompare{font-weight:800;color:#173e
 }
 `
 export function mountStudy({
+  DIARIO,
   $,
   btn,
   pic,
@@ -416,7 +417,7 @@ export function mountStudy({
       '</div>'
     const hint = writing
       ? 'Use dados fictícios. Se preferir, explique em voz alta e confira os critérios.'
-      : 'Confira o dado e a unidade. Você pode consultar o caderno da atividade.'
+      : `Confira o dado e a unidade. Você pode consultar o ${DIARIO} da atividade.`
     const label =
       unit === 'reais'
         ? 'Valor em R$'
@@ -698,7 +699,7 @@ export function mountStudy({
       vOpen(
         'project',
         'Refazer revisão',
-        '<h2 tabindex="-1">Refazer as 20 questões?</h2><p>O mapa, as respostas por tema, o projeto e o caderno continuam salvos.</p><div class="vFoot">' +
+        `<h2 tabindex="-1">Refazer as 20 questões?</h2><p>O mapa, as respostas por tema, o projeto e o ${DIARIO} continuam salvos.</p><div class="vFoot">` +
           btn('reviewRI', 'Cancelar') +
           btn('confirmReview', 'Refazer revisão', 'primary') +
           '</div>',
@@ -773,7 +774,7 @@ export function mountStudy({
           btn('projects', advanced ? 'Mostra de cinema' : 'Feira do bairro', 'primary') +
           '</div><small>' +
           (localOK()
-            ? 'O projeto, a prática e os textos do caderno ficam nesta aba. Baixe uma cópia antes de fechar.'
+            ? `O projeto, a prática e os textos do ${DIARIO} ficam nesta aba. Baixe uma cópia antes de fechar.`
             : 'Apenas nesta sessão. Faça uma cópia dos registros antes de fechar.') +
           '</small>',
       )
