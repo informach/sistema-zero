@@ -64,8 +64,8 @@
     {
       "target": "navegador",
       "url": "navegador/sistemazero-multiplayer-navegador-1.0.0.zip",
-      "sha256": "59e176611eed8fb0d18bcf6b5486f5e2b16ced69f6e49c92e925b3bb25952a9a",
-      "bytes": 5666282
+      "sha256": "f93c14efb618484babc530c3aa882bfcd570932b29e310a00efdf5800d32bfdf",
+      "bytes": 5666401
     },
     {
       "target": "pacote-local",
