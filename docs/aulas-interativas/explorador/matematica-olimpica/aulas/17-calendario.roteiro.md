@@ -65,7 +65,7 @@
 Depois do vídeo 2, o jogo da aula, acompanhado pelo Zappy na página. O momento 1 é o caso em que o vídeo 2 para; o momento 2 é um caso novo. O vídeo não mostra a resposta de nenhum dos dois.
 
 1. **Como no vídeo:** O evento dura 90 minutos. Toque em +15 min até ele acabar. Rever: “No vídeo: primeiro eu ando até a hora cheia.”
-2. **Agora outro caso:** Quantos dias faltam para a festa? Ande uma casa por toque. Rever: “No vídeo: a casa de hoje não conta, porque a Debinha já está nela.”
+2. **Agora outro caso:** Toque em +1 dia até a festa. Depois escolha quantos dias você avançou. Rever: “No vídeo: a casa de hoje não conta, porque a Debinha já está nela.”
 3. **Agora um desafio:** Hoje é sexta. Leve cada conta ao dia da semana certo. Rever: “No vídeo: daqui a sete dias, cai no mesmo dia da semana.”
 4. **Mais um desafio:** Quantos dias tem cada mês? Leve cada um ao seu lugar. Rever: “No vídeo: fevereiro tem vinte e oito, e às vezes vinte e nove.”
 

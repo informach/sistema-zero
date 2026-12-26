@@ -14,7 +14,7 @@ computacao-explorador-a02-p01
 
 **Faça você.** Leve o robô até a bandeira com três setas.
 
-**Pistas.** Ponha o dedo no robô e conte as casas até a bandeira. Quantas casas o robô precisa subir? E quantas andar para o lado?
+**Pistas.** Ponha o dedo no robô e conte as casas até a bandeira. Quantas casas o robô precisa subir? E quantas precisa andar para a direita?
 
 ## A caixa no caminho
 

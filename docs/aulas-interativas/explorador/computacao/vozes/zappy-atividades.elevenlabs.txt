@@ -54,7 +54,7 @@ Leve o robô até a bandeira com três setas.
 
 Ponha o dedo no robô e conte as casas até a bandeira.
 
-Quantas casas o robô precisa subir? E quantas andar para o lado?
+Quantas casas o robô precisa subir? E quantas precisa andar para a direita?
 
 Cada seta vale uma casa, e a ponta mostra para onde o robô vai.
 
@@ -182,13 +182,13 @@ A primeira frase era verdadeira. Com o não, ficou falsa.
 
 Para saber se uma frase é verdadeira, a gente olha a cena. Agora presta atenção numa palavra pequenininha que muda tudo: não. A bola está na cesta, e isso é verdade. Agora eu digo: a bola não está na cesta. Ela nem se mexeu, mas a frase passou a dizer o contrário. Faça o joinha. Para baixo! Agora é falso, porque a bola continua lá dentro. Só que o Dedé resolveu brincar. “Agora a bola vai passear no chão!” Ele tirou a bola da cesta e colocou no chão. A frase é a mesma: a bola não está na cesta. E agora, joinha para cima ou para baixo? Para cima! A frase com não ficou verdadeira. Quando a cena muda, a resposta também pode mudar.
 
-O robô está na caixa. É verdade?
+Olhe a nova cena. É verdade que o robô está dentro da caixa?
 
-Olhe o espaço vazio na caixa.
+Procure o robô. Ele está dentro ou fora da caixa?
 
-A palavra não inverte a primeira frase.
+Apareceu a palavra “não”? Agora a frase diz o contrário.
 
-A palavra não faz a frase dizer o contrário. Quando a cena muda, a resposta pode mudar.
+Dizer “está dentro” é o contrário de dizer “não está dentro”. Olhe onde o robô está agora.
 
 E agora? O robô NÃO está na caixa.
 
@@ -196,7 +196,7 @@ Olhe a caixa: o robô está lá dentro?
 
 Leia a frase com NÃO e olhe a cena de novo.
 
-A cena mudou. Agora a frase com não é verdadeira.
+O robô ficou fora da caixa. Por isso é verdade que ele não está dentro dela.
 
 Com um não, a frase diz o contrário. Existe outro jeito de fazer isso. Olha os dois balões da Debinha: o vermelho é grande, e o azul é pequeno. Primeiro, eu digo assim: o balão vermelho é maior que o azul. Joinha para cima ou para baixo? Para cima! É verdadeiro. Agora escute o começo da frase: não é verdade que o balão vermelho é maior. E agora, como fica o joinha? Para baixo! O vermelho é maior, sim, então a frase nova é falsa. Quando ouvir não é verdade que, faça em duas partes. Primeiro, confira o resto da frase olhando a cena. Depois, troque: o verdadeiro vira falso, e o falso vira verdadeiro. Agora é a sua vez! Olhe onde está o robô e confira a frase.
 

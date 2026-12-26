@@ -59,14 +59,14 @@
             {
               "key": "outro-caso",
               "title": "Agora outro caso",
-              "rever": "A palavra não faz a frase dizer o contrário. Quando a cena muda, a resposta pode mudar.",
+              "rever": "Dizer “está dentro” é o contrário de dizer “não está dentro”. Olhe onde o robô está agora.",
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
-                "prompt": "O robô está na caixa. É verdade?",
+                "prompt": "Olhe a nova cena. É verdade que o robô está dentro da caixa?",
                 "hints": [
-                  "Olhe o espaço vazio na caixa.",
-                  "A palavra não inverte a primeira frase."
+                  "Procure o robô. Ele está dentro ou fora da caixa?",
+                  "Apareceu a palavra “não”? Agora a frase diz o contrário."
                 ],
                 "config": {
                   "mechanic": "aula_exp_computacao",
@@ -81,7 +81,7 @@
                   "planos": [[1, 0]],
                   "ajuste": "Olhe a caixa: o robô está lá dentro?",
                   "tente": "Leia a frase com NÃO e olhe a cena de novo.",
-                  "explanation": "A cena mudou. Agora a frase com não é verdadeira."
+                  "explanation": "O robô ficou fora da caixa. Por isso é verdade que ele não está dentro dela."
                 }
               }
             },

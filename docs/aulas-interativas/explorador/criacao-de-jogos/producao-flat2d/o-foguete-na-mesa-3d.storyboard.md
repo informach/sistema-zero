@@ -77,7 +77,7 @@ Duração estimada: 172 s (pela fala) · Elenco: Helena · Cenário: `estudio-ce
 
 ## Clipe criacao-de-jogos-explorador-a07-p03 · Por cima do cachorro
 
-Duração estimada: 117 s (pela fala) · Elenco: Helena · Cenário: `estudio-cena-viva`
+Duração estimada: 121 s (pela fala) · Elenco: Helena · Cenário: `estudio-cena-viva`
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -85,7 +85,7 @@ Duração estimada: 117 s (pela fala) · Elenco: Helena · Cenário: `estudio-ce
 | 2 | “Eu abro a gaveta azul, a da seta.” | detalhe | A mão toca na gaveta azul, Mover, na coluna da esquerda. A figura dela (seta) ganha um contorno, e a gaveta abre e mostra os blocos. **Tempo de ver: 1,5 s sem fala.** | Helena `escuta` | Estúdio | abrir a gaveta |
 | 3 | “Toco no Andar, o das duas pegadas, e ele encaixa embaixo do primeiro.” | detalhe | A mão toca no bloco Andar. O segundo Andar encaixa embaixo do primeiro. A câmera mostra a gaveta e a mesa juntas. **Tempo de ver: 2 s sem fala.** | Helena `escuta` | Estúdio | pôr o bloco na mesa |
 | 4 | “Olha a seta dele: ela aponta para a estrela. Então ela fica.” | detalhe | A seta do segundo Andar, a da direita, ganha um contorno. No palco, uma linha tracejada sai do foguete na mesma inclinação, até a estrela. **Tempo de ver: 2,5 s sem fala.** | Helena `escuta` | Estúdio | ligar a fala ao que está na tela |
-| 5 | “Eu toco em Começo, o botão azul.” | detalhe | A mão toca em Começo, o botão azul em cima do palco, ao lado de Parar. O foguete volta para a casa dele, na mesa. **Tempo de ver: 2 s sem fala.** | Helena `escuta` | Estúdio | ligar a fala ao que está na tela |
+| 5 | “Eu toco em Começo, o botão branco com a setinha que volta.” | detalhe | A mão toca em Começo, o botão branco com a letra azul, em cima do palco, ao lado de Parar. O foguete volta para a casa dele, na mesa. **Tempo de ver: 2 s sem fala.** | Helena `escuta` | Estúdio | ligar a fala ao que está na tela |
 | 6 | “Conte comigo: uma...” | detalhe | O dedo toca na primeira casa depois do foguete. O número 1 aparece nela. **Tempo de ver: 1 s sem fala.** | Helena `escuta` | Estúdio | ligar a fala ao que está na tela |
 | 7 | “duas...” | detalhe | O dedo toca na casa do cachorro. O número 2 aparece. **Tempo de ver: 1 s sem fala.** | Helena `escuta` | Estúdio | ligar a fala ao que está na tela |
 | 8 | “três...” | detalhe | O dedo toca na terceira casa. O número 3 aparece. **Tempo de ver: 1 s sem fala.** | Helena `escuta` | Estúdio | ligar a fala ao que está na tela |
@@ -97,7 +97,7 @@ Duração estimada: 117 s (pela fala) · Elenco: Helena · Cenário: `estudio-ce
 | 14 | “Agora é a sua vez!” | detalhe | O segundo Andar some, como na mesa da criança. **Tempo de ver: 1,5 s sem fala.** | Helena `escuta` | Estúdio | ligar a fala ao que está na tela |
 | 15 | “Abra a gaveta azul, a da seta.” | detalhe | A mão toca na gaveta azul, Mover, na coluna da esquerda. A figura dela (seta) ganha um contorno, e a gaveta abre e mostra os blocos. **Tempo de ver: 1,5 s sem fala.** | Helena `escuta` | Estúdio | abrir a gaveta |
 | 16 | “Toque no Andar, o das pegadas.” | detalhe | A mão toca no bloco Andar. Ele encaixa embaixo do primeiro Andar. A câmera mostra a gaveta e a mesa juntas. **Tempo de ver: 2 s sem fala.** | Helena `escuta` | Estúdio | pôr o bloco na mesa |
-| 17 | “Toque em Começo, o botão azul.” | detalhe | A mão toca em Começo, o botão azul em cima do palco, ao lado de Parar. O foguete volta para a casa dele, na mesa. **Tempo de ver: 2 s sem fala.** | Helena `escuta` | Estúdio | ligar a fala ao que está na tela |
+| 17 | “Toque em Começo, o botão branco com a setinha que volta.” | detalhe | A mão toca em Começo, o botão branco com a letra azul, em cima do palco, ao lado de Parar. O foguete volta para a casa dele, na mesa. **Tempo de ver: 2 s sem fala.** | Helena `escuta` | Estúdio | ligar a fala ao que está na tela |
 | 18 | “Conte as casas do foguete até a estrela.” | detalhe | O dedo toca em cada casa outra vez, e os números 1, 2, 3 e 4 aparecem. **Tempo de ver: 3 s sem fala.** | Helena `escuta` | Estúdio | ligar a fala ao que está na tela |
 | 19 | “Toque no número do segundo Andar.” | detalhe | A mão toca no número, e o menu abre. **Tempo de ver: 2 s sem fala.** | Helena `escuta` | Estúdio | mudar o que está dentro do bloco |
 | 20 | “Escolha o quatro.” | detalhe | A mão toca no 4, e o bloco muda. **Tempo de ver: 2 s sem fala.** | Helena `escuta` | Estúdio | mudar o que está dentro do bloco |
@@ -185,12 +185,12 @@ Duração estimada: 156 s (pela fala) · Elenco: Helena · Cenário: `estudio-ce
 
 ## Clipe criacao-de-jogos-explorador-a07-p06 · A missão do seu jeito
 
-Duração estimada: 189 s (pela fala) · Elenco: Helena, Dedé criança, Debinha criança · Cenário: `estudio-cena-viva`
+Duração estimada: 191 s (pela fala) · Elenco: Helena, Dedé criança, Debinha criança · Cenário: `estudio-cena-viva`
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |
 | 1 | “Missão completa!” | próximo | O Estúdio com o jogo inteiro. O foguete pousa, e a festa toca. **Tempo de ver: 2 s sem fala.** | Helena `escuta` | Estúdio | mostrar o resultado no palco |
-| 2 | “Para mexer na mesa, o jogo precisa parar. Eu toco em Começo, o botão azul com a setinha que volta.” | detalhe | A mão toca em Começo, o botão azul em cima do palco, ao lado de Parar. O jogo para, e o foguete volta para a primeira casa. **Tempo de ver: 2 s sem fala.** | Helena `escuta` | Estúdio | ligar a fala ao que está na tela |
+| 2 | “Para mexer na mesa, o jogo precisa parar. Eu toco em Começo, o botão branco com a setinha que volta.” | detalhe | A mão toca em Começo, o botão branco com a letra azul, em cima do palco, ao lado de Parar. O jogo para, e o foguete volta para a primeira casa. **Tempo de ver: 2 s sem fala.** | Helena `escuta` | Estúdio | ligar a fala ao que está na tela |
 | 3 | “Eu ponho o dedo na estrela e levo uma casa para a frente.” | detalhe | O dedo leva a estrela para a casa da frente, na direção da seta “frente”, e solta. Ela vai devagar. **Tempo de ver: 2,5 s sem fala.** | Helena `escuta` | Estúdio | ligar a fala ao que está na tela |
 | 4 | “No seu jogo, você pode escolher a casa que quiser!” | detalhe | As casas livres da mesa acendem, uma fileira de cada vez. A mão não toca em nada. **Tempo de ver: 2 s sem fala.** | Helena `escuta` | Estúdio | ligar a fala ao que está na tela |
 | 5 | “Os blocos continuam iguais. O foguete ainda acerta a estrela?” | conjunto | A mesa 3D com a estrela na casa nova. **Pausa de 8 s na fala:** por 3 s nada se mexe. Depois, a mão toca em Rodar: o foguete faz o mesmo voo e desce na casa em que a estrela estava. | Helena `escuta` | tudo | dar tempo de pensar |
@@ -202,7 +202,7 @@ Duração estimada: 189 s (pela fala) · Elenco: Helena, Dedé criança, Debinha
 | 11 | “Vou testar de novo.” | detalhe | A mão toca em Rodar, o botão verde em cima do palco. O foguete faz o voo, desce e anda uma casa para a frente. **Tempo de ver: 5 s sem fala.** | Helena `escuta` | Estúdio | ligar a fala ao que está na tela |
 | 12 | “Agora sim, ele chegou!” | próximo | O foguete encosta na estrela, e a festa toca. **Tempo de ver: 2 s sem fala.** | Helena `escuta` | Estúdio | mostrar o resultado no palco |
 | 13 | “Agora é a sua vez!” | detalhe | O quarto Andar some, e a estrela volta ao primeiro lugar. **Tempo de ver: 1,5 s sem fala.** | Helena `escuta` | Estúdio | ligar a fala ao que está na tela |
-| 14 | “Toque em Começo, o botão azul.” | detalhe | A mão toca em Começo, o botão azul em cima do palco, ao lado de Parar. O foguete está na primeira casa. **Tempo de ver: 2 s sem fala.** | Helena `escuta` | Estúdio | ligar a fala ao que está na tela |
+| 14 | “Toque em Começo, o botão branco com a setinha que volta.” | detalhe | A mão toca em Começo, o botão branco com a letra azul, em cima do palco, ao lado de Parar. O foguete está na primeira casa. **Tempo de ver: 2 s sem fala.** | Helena `escuta` | Estúdio | ligar a fala ao que está na tela |
 | 15 | “Leve a estrela com o dedo para a casa que você quiser.” | detalhe | As casas livres acendem. O dedo leva a estrela e solta. **Tempo de ver: 2,5 s sem fala.** | Helena `escuta` | Estúdio | ligar a fala ao que está na tela |
 | 16 | “Pode ser a mesma casa que eu escolhi ou outra.” | detalhe | A estrela na casa nova. As outras casas livres continuam acesas por um instante. **Tempo de ver: 2 s sem fala.** | Helena `escuta` | Estúdio | ligar a fala ao que está na tela |
 | 17 | “Aperte Rodar e veja onde o foguete para.” | detalhe | A mão toca em Rodar, o botão verde em cima do palco. O foguete faz o voo e desce. **Tempo de ver: 4 s sem fala.** | Helena `escuta` | Estúdio | ligar a fala ao que está na tela |
