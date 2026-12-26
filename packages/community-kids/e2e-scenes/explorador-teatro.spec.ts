@@ -20,8 +20,27 @@ test('A peça começa vazia e o barco e o balão alcançam a estrela após a seg
     await expect(goal).toBeVisible()
     await tap(boat ? 'Subir' : 'Atravessar')
     await see(boat ? /Um barco consegue/ : /O balão precisa/)
-    const start = await player.boundingBox()
-    const star = await goal.boundingBox()
+    // A moldura muda de escala durante a transição. Meça tudo no mesmo quadro,
+    // nas coordenadas do palco, inclusive quando o navegador reduz o movimento.
+    const quadro = () =>
+      player.evaluate((peca) => {
+        const palco = peca.closest('svg')
+        const alvo = palco?.querySelector('.ix-alvo-teatro')
+        if (!palco || !alvo) throw new Error('Palco sem estrela')
+        const area = palco.getBoundingClientRect()
+        const objeto = peca.getBoundingClientRect()
+        const estrela = alvo.getBoundingClientRect()
+        const x = estrela.x + estrela.width / 2
+        const y = estrela.y + estrela.height / 2
+        return {
+          x: ((objeto.x - area.x) * palco.viewBox.baseVal.width) / area.width,
+          y: ((objeto.y - area.y) * palco.viewBox.baseVal.height) / area.height,
+          chegou: objeto.left < x && x < objeto.right && objeto.top < y && y < objeto.bottom,
+          parado: peca.getAnimations().every((a) => a.playState === 'finished'),
+        }
+      })
+    const start = await quadro()
+    expect(start.chegou).toBe(false)
     await page
       .locator('.fg-painel')
       .first()
@@ -30,17 +49,9 @@ test('A peça começa vazia e o barco e o balão alcançam a estrela após a seg
     await see(boat ? /Você juntou o mar/ : /Você combinou céu/)
     await expect
       .poll(async () => {
-        const pos = await player.boundingBox()
-        if (!pos || !star || !start) return false
-        const x = star.x + star.width / 2,
-          y = star.y + star.height / 2
-        return (
-          pos.x < x &&
-          x < pos.x + pos.width &&
-          pos.y < y &&
-          y < pos.y + pos.height &&
-          (boat ? pos.x > start.x + 60 : pos.y < start.y - 30)
-        )
+        const pos = await quadro()
+        const avancou = boat ? pos.x > start.x + 200 : pos.y < start.y - 75
+        return pos.parado && pos.chegou && avancou
       })
       .toBe(true)
     if (boat) await tap('Agora outro caso')
