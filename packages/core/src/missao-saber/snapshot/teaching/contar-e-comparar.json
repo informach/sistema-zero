@@ -1,7 +1,7 @@
 [
   {
     "id": "contar-e-comparar-1",
-    "version": 1,
+    "version": 2,
     "title": "Quantos são?",
     "skillId": "contar-e-comparar",
     "objective": "Contar objetos com cuidado, em grupos de dez, e ler números até 100.",
@@ -17,7 +17,7 @@
         "id": "contar-e-comparar-1-1",
         "skillId": "contar-e-comparar",
         "familyId": "contar-e-comparar:learn:dezenas",
-        "prompt": "Lia tem 4 pacotes com 10 figurinhas e mais 3 figurinhas soltas. Quantas figurinhas ela tem?",
+        "prompt": "Debinha tem 4 pacotes com 10 figurinhas e mais 3 figurinhas soltas. Quantas figurinhas ela tem?",
         "explanation": "4 dezenas e 3 unidades: 43.",
         "hints": [
           "Leia de novo: o que a pergunta quer saber?",
@@ -209,7 +209,7 @@
   },
   {
     "id": "contar-e-comparar-2",
-    "version": 1,
+    "version": 2,
     "title": "Mais ou menos?",
     "skillId": "contar-e-comparar",
     "objective": "Comparar números e quantidades e dizer quantos a mais ou a menos.",
@@ -246,7 +246,7 @@
         "id": "contar-e-comparar-2-2",
         "skillId": "contar-e-comparar",
         "familyId": "contar-e-comparar:learn:comparar",
-        "prompt": "Ana tem 12 balas e Beto tem 9. Quantas balas Ana tem a mais?",
+        "prompt": "Debinha tem 12 balas e Dedé tem 9. Quantas balas Debinha tem a mais?",
         "explanation": "Do 9 até o 12 faltam 3.",
         "hints": [
           "Leia de novo: o que a pergunta quer saber?",
@@ -293,7 +293,7 @@
         "id": "contar-e-comparar-2-4",
         "skillId": "contar-e-comparar",
         "familyId": "contar-e-comparar:learn:comparar",
-        "prompt": "Caio leu 20 páginas e Duda leu 26. Quantas páginas Duda leu a mais que Caio?",
+        "prompt": "Dedé leu 20 páginas e Debinha leu 26. Quantas páginas Debinha leu a mais que Dedé?",
         "explanation": "26 − 20 = 6.",
         "hints": [
           "Leia de novo: o que a pergunta quer saber?",
@@ -387,7 +387,7 @@
         "id": "contar-e-comparar-2-8",
         "skillId": "contar-e-comparar",
         "familyId": "contar-e-comparar:learn:comparar",
-        "prompt": "Mia tem 8 adesivos. Quantos faltam para ela ter 15?",
+        "prompt": "Debinha tem 8 adesivos. Quantos faltam para ela ter 15?",
         "explanation": "De 8 até 15 faltam 7.",
         "hints": [
           "Leia de novo: o que a pergunta quer saber?",
@@ -413,7 +413,7 @@
   },
   {
     "id": "contar-e-comparar-3",
-    "version": 1,
+    "version": 2,
     "title": "Juntar e separar",
     "skillId": "contar-e-comparar",
     "objective": "Resolver problemas de juntar, acrescentar, tirar e separar com números até 100.",
@@ -455,7 +455,7 @@
         "id": "contar-e-comparar-3-2",
         "skillId": "contar-e-comparar",
         "familyId": "contar-e-comparar:learn:juntar-separar",
-        "prompt": "Léo tinha 25 bolinhas e deu 10 para o irmão. Com quantas ficou?",
+        "prompt": "Dedé tinha 25 bolinhas e deu 10 para o primo. Com quantas ficou?",
         "explanation": "Deu, então diminuiu: 25 − 10 = 15.",
         "hints": [
           "Leia de novo: o que a pergunta quer saber?",
@@ -523,7 +523,7 @@
         "id": "contar-e-comparar-3-5",
         "skillId": "contar-e-comparar",
         "familyId": "contar-e-comparar:learn:juntar-separar",
-        "prompt": "Bia tinha algumas figurinhas. Ganhou 5 e ficou com 17. Quantas ela tinha antes?",
+        "prompt": "Debinha tinha algumas figurinhas. Ganhou 5 e ficou com 17. Quantas ela tinha antes?",
         "explanation": "17 − 5 = 12.",
         "hints": [
           "Leia de novo: o que a pergunta quer saber?",
@@ -549,7 +549,7 @@
         "id": "contar-e-comparar-3-6",
         "skillId": "contar-e-comparar",
         "familyId": "contar-e-comparar:learn:juntar-separar",
-        "prompt": "Seu Zé tinha 40 bananas na banca. Vendeu 12 de manhã e 10 à tarde. Quantas sobraram?",
+        "prompt": "O feirante tinha 40 bananas na banca. Vendeu 12 de manhã e 10 à tarde. Quantas sobraram?",
         "explanation": "40 − 12 − 10 = 18.",
         "hints": [
           "Leia de novo: o que a pergunta quer saber?",
@@ -596,7 +596,7 @@
         "id": "contar-e-comparar-3-8",
         "skillId": "contar-e-comparar",
         "familyId": "contar-e-comparar:learn:juntar-separar",
-        "prompt": "'Dudu tinha 20 carrinhos e ganhou 7. Com quantos ele ficou?' Qual conta resolve?",
+        "prompt": "'Dedé tinha 20 carrinhos e ganhou 7. Com quantos ele ficou?' Qual conta resolve?",
         "explanation": "Ganhar aumenta a quantidade.",
         "hints": [
           "Leia de novo: o que a pergunta quer saber?",
@@ -654,7 +654,7 @@
         "id": "contar-e-comparar-3-10",
         "skillId": "contar-e-comparar",
         "familyId": "contar-e-comparar:learn:argumentacao-1",
-        "prompt": "Léo tinha 25 bolinhas e deu 10 para o irmão. Explique por que essa é uma conta de menos.",
+        "prompt": "Dedé tinha 25 bolinhas e deu 10 para o primo. Explique por que essa é uma conta de menos.",
         "explanation": "Uma boa explicação diz qual ideia você usou, mostra um exemplo ou uma conta e termina respondendo à pergunta.",
         "hints": [
           "Comece dizendo qual ideia você usou.",
@@ -674,13 +674,13 @@
           "Mostra um exemplo ou uma conta.",
           "Termina respondendo à pergunta."
         ],
-        "sampleResponse": "Quando o Léo dá bolinhas, elas saem da mão dele e vão para o irmão. Então ele fica com menos do que tinha. Se tinha 25 e deu 10, desenho 25 bolinhas e risco 10: sobram 15."
+        "sampleResponse": "Quando Dedé dá bolinhas, elas saem da mão dele e vão para o primo. Então ele fica com menos do que tinha. Se tinha 25 e deu 10, desenho 25 bolinhas e risco 10: sobram 15."
       }
     ]
   },
   {
     "id": "contar-e-comparar-4",
-    "version": 1,
+    "version": 2,
     "title": "Dobro, metade e grupos",
     "skillId": "contar-e-comparar",
     "objective": "Entender dobro, metade e grupos iguais com números pequenos.",
@@ -769,7 +769,7 @@
         "id": "contar-e-comparar-4-4",
         "skillId": "contar-e-comparar",
         "familyId": "contar-e-comparar:learn:dobro-metade",
-        "prompt": "João tem 14 anos e sua irmã tem metade da idade dele. Quantos anos ela tem?",
+        "prompt": "Dedé tem 14 anos e sua prima tem metade da idade dele. Quantos anos ela tem?",
         "explanation": "14 dividido por 2 é 7.",
         "hints": [
           "Leia de novo: o que a pergunta quer saber?",
@@ -947,7 +947,7 @@
   },
   {
     "id": "contar-e-comparar-5",
-    "version": 1,
+    "version": 2,
     "title": "Pensar antes de contar",
     "skillId": "contar-e-comparar",
     "objective": "Escolher a conta certa e conferir se a resposta faz sentido.",
@@ -963,12 +963,12 @@
         "id": "contar-e-comparar-5-1",
         "skillId": "contar-e-comparar",
         "familyId": "contar-e-comparar:learn:pensar",
-        "prompt": "Numa fila há 9 crianças. A Rita é a quarta, contando da frente. Quantas crianças estão atrás dela?",
-        "explanation": "3 na frente, Rita e 5 atrás: 3 + 1 + 5 = 9.",
+        "prompt": "Numa fila há 9 crianças. Debinha é a quarta, contando da frente. Quantas crianças estão atrás dela?",
+        "explanation": "3 na frente, Debinha e 5 atrás: 3 + 1 + 5 = 9.",
         "hints": [
           "Leia de novo: o que a pergunta quer saber?",
           "Lembre o que a missão explicou. Antes de fazer a conta, pense se a quantidade vai aumentar ou diminuir.",
-          "Veja como se resolve. 3 na frente, Rita e 5 atrás: 3 + 1 + 5 = 9."
+          "Veja como se resolve. 3 na frente, Debinha e 5 atrás: 3 + 1 + 5 = 9."
         ],
         "purpose": "discovery",
         "domain": "mirim",
@@ -981,7 +981,7 @@
         "misreads": [
           {
             "value": 6,
-            "feedback": "Contou a Rita junto com as de trás."
+            "feedback": "Contou Debinha junto com as de trás."
           }
         ]
       },
@@ -1014,7 +1014,7 @@
         "id": "contar-e-comparar-5-3",
         "skillId": "contar-e-comparar",
         "familyId": "contar-e-comparar:learn:pensar",
-        "prompt": "Uma escada tem 10 degraus. Pedro já subiu 6. Quantos faltam para chegar ao topo?",
+        "prompt": "Uma escada tem 10 degraus. Dedé já subiu 6. Quantos faltam para chegar ao topo?",
         "explanation": "10 − 6 = 4.",
         "hints": [
           "Leia de novo: o que a pergunta quer saber?",
@@ -1087,7 +1087,7 @@
         "id": "contar-e-comparar-5-6",
         "skillId": "contar-e-comparar",
         "familyId": "contar-e-comparar:learn:pensar",
-        "prompt": "Qual resposta faz sentido para 'quantos anos tem a avó da Júlia'?",
+        "prompt": "Qual resposta faz sentido para 'quantos anos tem a avó de Debinha'?",
         "explanation": "Avós costumam ter entre 50 e 90 anos.",
         "hints": [
           "Leia de novo: o que a pergunta quer saber?",
@@ -1108,7 +1108,7 @@
         "id": "contar-e-comparar-5-7",
         "skillId": "contar-e-comparar",
         "familyId": "contar-e-comparar:learn:pensar",
-        "prompt": "Tomás tinha 30 reais. Gastou 12 no lanche e 8 no gibi. Quanto sobrou?",
+        "prompt": "Dedé tinha 30 reais. Gastou 12 no lanche e 8 no gibi. Quanto sobrou?",
         "explanation": "30 − 12 − 8 = 10.",
         "hints": [
           "Leia de novo: o que a pergunta quer saber?",
@@ -1222,7 +1222,7 @@
   },
   {
     "id": "contar-e-comparar-recuperacao-1",
-    "version": 1,
+    "version": 2,
     "title": "Contar e comparar: novo encontro 1",
     "skillId": "contar-e-comparar",
     "objective": "Aplicar três estratégias em situações novas e observar o que já consegue resolver sem pistas.",
@@ -1259,7 +1259,7 @@
         "id": "contar-e-comparar-recuperacao-1-2",
         "skillId": "contar-e-comparar",
         "familyId": "contar-e-comparar:learn:comparar",
-        "prompt": "Bia tem 28 cartões e Rui tem 35. Quantos cartões faltam para Bia ter a mesma quantidade que Rui?",
+        "prompt": "Debinha tem 28 cartões e Dedé tem 35. Quantos cartões faltam para Debinha ter a mesma quantidade que Dedé?",
         "explanation": "35 − 28 = 7.",
         "hints": [
           "Compare primeiro as dezenas.",

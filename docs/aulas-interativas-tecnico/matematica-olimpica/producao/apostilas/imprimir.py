@@ -2,6 +2,9 @@
 
 Rode depois do gerar.ts: `python imprimir.py explorador familia professores`. Com problema em alguma
 página, nada é gravado e o programa sai com erro.
+
+Para olhar um trecho: `python imprimir.py --olhar construtor-9-16` confere as páginas e fotografa cada
+aula (as duas páginas lado a lado) em `.cache/apostilas/construtor-9-16-fotos/`.
 """
 import json
 import sys
@@ -91,6 +94,35 @@ def encosta(pdf):
     return erros
 
 
+def olhar(nomes):
+    ruim = 0
+    with sync_playwright() as p:
+        navegador = p.chromium.launch(channel='chrome')
+        for nome in nomes:
+            pagina = abrir(navegador, nome, device_scale_factor=1.35)
+            erros = pagina.evaluate(CONFERE)
+            for e in erros:
+                print(nome, e)
+            ruim += len(erros)
+            pasta = CACHE / f'{nome}-fotos'
+            pasta.mkdir(exist_ok=True)
+            for velha in pasta.glob('*.png'):
+                velha.unlink()
+            fotos = [Image.open(BytesIO(f.screenshot())).convert('RGB') for f in pagina.locator('.pagina').all()]
+            for i in range(0, len(fotos), 2):
+                par = fotos[i : i + 2]
+                folha = Image.new('RGB', (sum(f.width for f in par) + 16 * (len(par) - 1), par[0].height), '#8893a8')
+                x = 0
+                for f in par:
+                    folha.paste(f, (x, 0))
+                    x += f.width + 16
+                folha.save(pasta / f'{i // 2 + 1:02}.png')
+            print(nome, len(fotos), 'páginas em', pasta.relative_to(RAIZ).as_posix(), '·', len(erros), 'problemas')
+            pagina.close()
+        navegador.close()
+    return ruim
+
+
 def main(nomes):
     ruim = 0
     with sync_playwright() as p:
@@ -127,4 +159,9 @@ def main(nomes):
 
 
 if __name__ == '__main__':
-    sys.exit(1 if main(sys.argv[1:] or ['explorador', 'familia', 'professores']) else 0)
+    pedido = sys.argv[1:]
+    if pedido[:1] == ['--olhar']:
+        sys.exit(1 if olhar(pedido[1:]) else 0)
+    if not pedido:
+        sys.exit('Diga quais: por exemplo, explorador familia professores.')
+    sys.exit(1 if main(pedido) else 0)

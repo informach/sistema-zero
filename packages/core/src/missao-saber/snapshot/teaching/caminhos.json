@@ -692,7 +692,7 @@
   },
   {
     "id": "caminhos-4",
-    "version": 1,
+    "version": 2,
     "title": "Labirintos e becos",
     "skillId": "caminhos",
     "objective": "Resolver labirintos descritos em palavras e usar a estratégia de voltar quando o caminho fecha.",
@@ -784,7 +784,7 @@
         "id": "caminhos-4-4",
         "skillId": "caminhos",
         "familyId": "caminhos:learn:labirinto",
-        "prompt": "Num labirinto, Bia entra, anda 5 passos, encontra um beco e volta os 5 passos. Depois anda 8 passos até a saída. Quantos passos ela deu ao todo?",
+        "prompt": "Num labirinto, Debinha entra, anda 5 passos, encontra um beco e volta os 5 passos. Depois anda 8 passos até a saída. Quantos passos ela deu ao todo?",
         "explanation": "5 + 5 + 8 = 18.",
         "hints": [
           "Leia de novo: o que a pergunta quer saber?",
@@ -970,7 +970,7 @@
   },
   {
     "id": "caminhos-5",
-    "version": 1,
+    "version": 2,
     "title": "Escolher o caminho",
     "skillId": "caminhos",
     "objective": "Decidir o melhor caminho quando há mais de um critério: distância, tempo, regras.",
@@ -1135,12 +1135,12 @@
         "id": "caminhos-5-7",
         "skillId": "caminhos",
         "familyId": "caminhos:learn:escolher",
-        "prompt": "Duda quer o caminho mais curto e Rui quer o caminho que passa pela loja de doces. Eles vão juntos. O que devem fazer?",
-        "explanation": "Combinar critérios: primeiro ficar só com os caminhos que passam pela loja, como Rui quer, e entre eles escolher o mais curto, como Duda quer.",
+        "prompt": "Debinha quer o caminho mais curto e Dedé quer o caminho que passa pela loja de doces. Eles vão juntos. O que devem fazer?",
+        "explanation": "Combinar critérios: primeiro ficar só com os caminhos que passam pela loja, como Dedé quer, e entre eles escolher o mais curto, como Debinha quer.",
         "hints": [
           "Leia de novo: o que a pergunta quer saber?",
           "Lembre o que a missão explicou. O melhor caminho depende do que se quer: o mais curto, o mais rápido, o que passa por um lugar.",
-          "Veja como se resolve. Combinar critérios: primeiro ficar só com os caminhos que passam pela loja, como Rui quer, e entre eles escolher o mais curto, como Duda quer."
+          "Veja como se resolve. Combinar critérios: primeiro ficar só com os caminhos que passam pela loja, como Dedé quer, e entre eles escolher o mais curto, como Debinha quer."
         ],
         "purpose": "independent-practice",
         "domain": "canguru",
@@ -1152,8 +1152,8 @@
         ],
         "answer": "Entre os caminhos pela loja, pegar o mais curto",
         "misconceptions": {
-          "Cada um vai pelo caminho que prefere": "Eles vão juntos; precisam de um caminho só. Combinar critérios: primeiro ficar só com os caminhos que passam pela loja, como Rui quer, e entre eles escolher o mais curto, como Duda quer.",
-          "Ir pelo mais curto e esquecer a loja": "Isso ignora o critério de Rui. Combinar critérios: primeiro ficar só com os caminhos que passam pela loja, como Rui quer, e entre eles escolher o mais curto, como Duda quer."
+          "Cada um vai pelo caminho que prefere": "Eles vão juntos; precisam de um caminho só. Combinar critérios: primeiro ficar só com os caminhos que passam pela loja, como Dedé quer, e entre eles escolher o mais curto, como Debinha quer.",
+          "Ir pelo mais curto e esquecer a loja": "Isso ignora o critério de Dedé. Combinar critérios: primeiro ficar só com os caminhos que passam pela loja, como Dedé quer, e entre eles escolher o mais curto, como Debinha quer."
         }
       },
       {
