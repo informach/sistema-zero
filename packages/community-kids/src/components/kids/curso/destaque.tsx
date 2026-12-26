@@ -38,17 +38,21 @@ export function DestaqueDoCurso({
 }) {
   const crianca = !desde(faixa, 'construtor')
   const { completedLessons: feitas, totalLessons: total } = course.progress
-  const sobre = !agora
-    ? 'Você terminou este curso!'
-    : crianca
-      ? comecou
-        ? 'Você parou bem aqui!'
-        : 'Vamos começar?'
-      : null
+  const sobre =
+    faixa === 'faisca' && agora
+      ? null
+      : !agora
+        ? 'Você terminou este curso!'
+        : crianca
+          ? comecou
+            ? 'Você parou bem aqui!'
+            : 'Vamos começar?'
+          : null
   const titulo = course.subtitle ?? agora?.titulo ?? course.title
   const partesFeitas = partes.filter((parte) => parte.estado === 'feito').length
   return (
     <Destaque
+      lugar="curso"
       id="curso-agora"
       cor="verde"
       pose={sobre ? (agora ? 'happy' : 'celebrating') : undefined}

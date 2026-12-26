@@ -60,7 +60,8 @@ export function MaterialsBlockView({
   // A aula também pode desligar (cursos para pais: a biblioteca é da área da criança).
   const helpLinks = helpLinksProp && player?.helpLinks !== false
   const { material, erroDoServidor } = useLessonCopy()
-  const paraSeguir = usePecasDoKids() ? material.baixeParaSeguir : material.obrigatorio
+  const kids = usePecasDoKids()
+  const paraSeguir = kids ? material.baixeParaSeguir : material.obrigatorio
   const [baixando, setBaixando] = useState<string | null>(null)
   const [baixados, setBaixados] = useState<Set<string>>(() => new Set())
   const [sessionChanged, setSessionChanged] = useState(false)
@@ -120,7 +121,7 @@ export function MaterialsBlockView({
 
   if (content.items.length === 0) return null
   return (
-    <div className="sz-lesson-materials">
+    <div className="sz-lesson-materials" data-kids={kids || undefined}>
       {sessionChanged ? (
         <p role="status">A sessão mudou. Atualize a página para abrir os materiais.</p>
       ) : null}
@@ -147,6 +148,7 @@ export function MaterialsBlockView({
                   className="sz-lesson-material-action"
                   aria-label={`${baixando === item.id ? 'Preparando download de' : baixados.has(downloadKey(item.id)) || confirmed.includes(item.id) ? 'Baixar novamente' : 'Baixar'} ${item.label ?? 'material'}${required.includes(item.id) ? `, ${paraSeguir.toLowerCase()}` : ''}`}
                 >
+                  {kids ? <CapaDoMaterial tipo={item.kind} /> : null}
                   <span className="sz-lesson-material-icon" aria-hidden>
                     {baixando === item.id ? (
                       <Spinner className="size-4" />
@@ -193,6 +195,7 @@ export function MaterialsBlockView({
                   className="sz-lesson-material-action"
                   {...(isHelpLink(item.url) ? { 'data-sz-help-link': '' } : {})}
                 >
+                  {kids ? <CapaDoMaterial tipo={item.kind} /> : null}
                   <span className="sz-lesson-material-icon" aria-hidden>
                     {isHelpLink(item.url) ? (
                       <ArrowRight className="size-4" />
@@ -201,6 +204,11 @@ export function MaterialsBlockView({
                     )}
                   </span>
                   <span className="sz-lesson-material-label">{item.label}</span>
+                  {kids ? (
+                    <span className="sz-lesson-material-cta" aria-hidden>
+                      Abrir
+                    </span>
+                  ) : null}
                   {/* ⚠️ SÓ para o leitor de tela. MEDIDO num celular de 390px: visível, "abre em outra
                       aba" ocupa 120px e o NOME do link fica com 108 — o aviso maior que a coisa. O
                       ícone de link externo já diz isso a quem enxerga. */}
@@ -276,6 +284,23 @@ function MaterialVideo({ item }: { item: Extract<MaterialItem, { kind: 'video' }
       </div>
       {item.label ? <figcaption>{item.label}</figcaption> : null}
     </figure>
+  )
+}
+
+/** A ficha representa um arquivo ou link, sem abrir uma URL externa para gerar uma miniatura. */
+function CapaDoMaterial({ tipo }: { tipo: 'file' | 'link' }) {
+  return (
+    <span className="kz-material-capa" aria-hidden>
+      {tipo === 'file' ? (
+        <>
+          <i />
+          <i />
+          <i />
+        </>
+      ) : (
+        <ExternalLink />
+      )}
+    </span>
   )
 }
 

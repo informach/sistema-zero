@@ -288,3 +288,28 @@ export function passo<T>(faixa: AgeBand, valores: Partial<Record<AgeBand, T>>): 
   }
   return valor
 }
+
+/** Altura mínima (px) e pesos das colunas de texto e arte nos três destaques do computador. */
+type Capa = readonly [altura: number, texto: number, arte: number]
+type Capas = Record<'inicio' | 'aprender' | 'curso', Capa>
+
+function capas(inicio: Capa, aprender: Capa, curso = aprender): Capas {
+  return { inicio, aprender, curso }
+}
+
+export const DESTAQUES = {
+  faisca: capas([400, 1, 1.15], [400, 1.25, 1], [400, 1, 1.15]),
+  explorador: capas([330, 1.05, 1.1], [350, 1.15, 1]),
+  construtor: capas([300, 1.05, 1.1], [316, 1.15, 1]),
+  inventor: capas([280, 1.05, 1.1], [296, 1.15, 1]),
+  arquiteto: capas([230, 1.05, 0.8], [246, 1.15, 0.8]),
+  visionario: capas([230, 1.05, 0.8], [246, 1.15, 0.8]),
+  realizador: capas([230, 1.05, 0.8], [246, 1.15, 0.8]),
+} satisfies Record<AgeBand, Capas>
+
+/** Em Criar, só estas três faixas têm a retomada colorida. As demais usam a linha compacta. */
+export const CAPA_CRIAR: Partial<Record<AgeBand, readonly [altura: number, largura: number]>> = {
+  explorador: [300, 400],
+  construtor: [230, 312],
+  inventor: [204, 280],
+}

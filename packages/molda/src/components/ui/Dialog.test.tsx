@@ -1,5 +1,9 @@
 import { afterEach, expect, test } from 'bun:test'
+import { creatorPedagogicalPresentation } from '@sistemazero/core/creator-tools'
+import { CreatorPresentationProvider } from '@sistemazero/ui/creator-presentation'
+import { PecasDoKids } from '@sistemazero/ui/kids'
 import { cleanup, fireEvent, render, within } from '@testing-library/react'
+import { Button } from './Button'
 import { Dialog } from './Dialog'
 
 afterEach(cleanup)
@@ -49,3 +53,33 @@ test('closed details hide descendant controls from the trap, including nested di
   fireEvent.keyDown(help, { key: 'Tab' })
   expect(document.activeElement === close).toBe(true)
 })
+
+for (const faixa of ['inventor', 'realizador'] as const) {
+  test('janela, botão, atalhos e fechamento no Kids · ' + faixa, () => {
+    let fechou = false
+    const view = render(
+      <PecasDoKids>
+        <CreatorPresentationProvider value={creatorPedagogicalPresentation('molda', faixa)}>
+          <Dialog
+            open
+            title="Mudar o nome"
+            onClose={() => {
+              fechou = true
+            }}
+          >
+            <Button variant="primary">Guardar</Button>
+          </Dialog>
+        </CreatorPresentationProvider>
+      </PecasDoKids>,
+    )
+    const janela = view.getByRole('dialog', { name: 'Mudar o nome' })
+    expect(janela.hasAttribute('data-molda-dialog')).toBe(true)
+    expect(janela.classList.contains('kz-janela')).toBe(faixa === 'inventor')
+    expect(view.getByRole('button', { name: 'Guardar' }).classList.contains('kz-botao')).toBe(
+      faixa === 'inventor',
+    )
+    fireEvent.keyDown(janela, { key: 'Escape' })
+    expect(fechou).toBe(true)
+    view.unmount()
+  })
+}

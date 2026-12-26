@@ -393,6 +393,8 @@ export interface LessonSectionsProps {
   immersive?: boolean
   completionAction?: ReactNode
   completionMessage?: ReactNode
+  /** Plano ou investigação junto das instruções, sem remontar o editor ao trocar de parte. */
+  orientacaoDoProjeto?: ReactNode
   /** Apresentação da resposta usa a mesma ação real de avanço/conclusão, com suas travas. */
   renderFeedback?: (forwardAction: ReactNode) => ReactNode
   /**
@@ -425,6 +427,7 @@ function LessonSectionsContent({
   completionAction,
   completionMessage,
   renderFeedback,
+  orientacaoDoProjeto,
   stage,
   stageLayout = 'video',
   sectionControl = null,
@@ -888,7 +891,8 @@ function LessonSectionsContent({
   const semFerramenta = floatingStage && partida.toolIds.length === 0
   const contentIds = semFerramenta ? [] : partida.contentIds
   const toolIds = semFerramenta ? partida.contentIds : partida.toolIds
-  const podeDividir = floatingStage ? toolIds.length > 0 : partida.podeDividir
+  const podeDividir =
+    floatingStage || orientacaoDoProjeto ? toolIds.length > 0 : partida.podeDividir
   const { arrastavel, contentMinimum, toolMinimum } = resolveLessonSplit({
     contentWidth,
     handleWidth,
@@ -1786,6 +1790,7 @@ function LessonSectionsContent({
                           .map((id) => blockById.get(id))
                           .filter((b): b is LessonBlockView => Boolean(b))
                           .map(render)}
+                        {orientacaoDoProjeto}
                         {section.completion?.platformAction && (
                           <SectionPlatformAction
                             key={`${player?.viewerId}:${section.id}`}

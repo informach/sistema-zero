@@ -1,5 +1,7 @@
 import {
+  CAPA_CRIAR,
   CORES,
+  DESTAQUES,
   ESTADOS,
   FAISCA_MAIOR,
   FAIXAS,
@@ -56,7 +58,6 @@ export function reguaCss(): string {
  * Fonte: \`packages/ui/src/kids/regua.ts\`. Mudou lá, rode \`bun run regua:gen\` no \`packages/ui\`.
  * O \`PlatformSupports\` põe a faixa em \`data-band\` no <html>; o menu e a janela também a carregam. Sem
  * faixa (a entrada), valem as medidas da Faísca.
- * \`--fx-cor\` e \`--fx-degrau\` não são da régua: são a cor de cada peça antiga \`fx-*\`.
  */`,
     bloco(':root', [
       ...Object.entries(CORES).flatMap(([nome, [base, degrau]]) => [
@@ -67,11 +68,18 @@ export function reguaCss(): string {
     ]),
   ]
   FAIXAS.forEach((faixa, i) => {
+    const criar = CAPA_CRIAR[faixa]
     partes.push(
-      bloco(
-        daFaixa(faixa),
-        MEDIDAS.map(([nome, m]) => `${m.variavel}: ${valor(nome, m.valores[i] ?? 0)};`),
-      ),
+      bloco(daFaixa(faixa), [
+        ...(criar
+          ? [`--kz-altura-criar: ${criar[0] / 16}rem;`, `--kz-arte-criar: ${criar[1] / 16}rem;`]
+          : []),
+        ...MEDIDAS.map(([nome, m]) => `${m.variavel}: ${valor(nome, m.valores[i] ?? 0)};`),
+        ...Object.entries(DESTAQUES[faixa]).flatMap(([lugar, [altura, texto, arte]]) => [
+          `--kz-altura-${lugar}: ${altura / 16}rem;`,
+          `--kz-colunas-${lugar}: minmax(0, ${texto}fr) minmax(0, ${arte}fr);`,
+        ]),
+      ]),
     )
   })
   partes.push(

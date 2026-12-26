@@ -1,18 +1,7 @@
 import type { AgeBand } from '@sistemazero/core/age-bands'
 
-/**
- * Qual apresentação visual de faixa a plataforma usa (propostas visuais de 11/12/2026: a Faísca,
- * 5–6 anos, o Explorador, 7–8, o Construtor, 9–10, e o Inventor, 11–12). As demais faixas e a falta
- * de faixa seguem as telas comuns.
- *
- * ⚠️ Toda tela que muda por faixa pergunta AQUI, nunca compara a faixa sozinha. As quatro dividem as
- * peças `fx-*` (`app/faisca.css`), cada uma num tamanho (`tamanhoFx`: `--ex` no Explorador, `--co`
- * no Construtor, `--in` no Inventor). Onde a regra é só das faixas pequenas (o caminho em curva da
- * Faísca, os blocos de cor), use `jeitoPequeno`; onde é das faixas de projeto (o plano, a lista de
- * casos, o acervo em lista), use `jeitoDeProjeto`. ⚠️ Nas FERRAMENTAS a pergunta é outra:
- * `creatorBandLayout` (core) continua só Faísca e Explorador, porque muda o trilho e as barras do
- * Pinta e do Molda.
- */
+/** As faixas que têm atividades específicas de planejamento na aula.
+ * As medidas de todas as faixas vêm de data-band e da régua do design system. */
 export type BandVisual = 'faisca' | 'explorador' | 'construtor' | 'inventor'
 
 export function bandVisual(band: AgeBand | null | undefined): BandVisual | null {
@@ -32,17 +21,6 @@ export function jeitoPequeno(visual: AgeBand | null): visual is 'faisca' | 'expl
  */
 export function jeitoDeProjeto(visual: BandVisual | null): visual is 'construtor' | 'inventor' {
   return visual === 'construtor' || visual === 'inventor'
-}
-
-/** O modificador de tamanho das peças `fx-*` de cada faixa (a Faísca usa o tamanho base). */
-export function tamanhoFx(visual: BandVisual | null): 'ex' | 'co' | 'in' | null {
-  return visual === 'explorador'
-    ? 'ex'
-    : visual === 'construtor'
-      ? 'co'
-      : visual === 'inventor'
-        ? 'in'
-        : null
 }
 
 /**

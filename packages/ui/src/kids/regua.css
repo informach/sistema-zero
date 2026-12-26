@@ -4,7 +4,6 @@
  * Fonte: `packages/ui/src/kids/regua.ts`. Mudou lá, rode `bun run regua:gen` no `packages/ui`.
  * O `PlatformSupports` põe a faixa em `data-band` no <html>; o menu e a janela também a carregam. Sem
  * faixa (a entrada), valem as medidas da Faísca.
- * `--fx-cor` e `--fx-degrau` não são da régua: são a cor de cada peça antiga `fx-*`.
  */
 :root {
   --kz-amarelo: #ffc02e;
@@ -73,8 +72,16 @@
   --fx-int-w: 6rem;
   --fx-int-h: 3.5rem;
   --fx-int-p: 5px;
+  --kz-altura-inicio: 25rem;
+  --kz-colunas-inicio: minmax(0, 1fr) minmax(0, 1.15fr);
+  --kz-altura-aprender: 25rem;
+  --kz-colunas-aprender: minmax(0, 1.25fr) minmax(0, 1fr);
+  --kz-altura-curso: 25rem;
+  --kz-colunas-curso: minmax(0, 1fr) minmax(0, 1.15fr);
 }
 [data-band="explorador"] {
+  --kz-altura-criar: 18.75rem;
+  --kz-arte-criar: 25rem;
   --fx-toque: 3.625rem;
   --fx-toque-g: 4.375rem;
   --fx-ouvir: 3.125rem;
@@ -107,8 +114,16 @@
   --fx-int-w: 5rem;
   --fx-int-h: 2.875rem;
   --fx-int-p: 5px;
+  --kz-altura-inicio: 20.625rem;
+  --kz-colunas-inicio: minmax(0, 1.05fr) minmax(0, 1.1fr);
+  --kz-altura-aprender: 21.875rem;
+  --kz-colunas-aprender: minmax(0, 1.15fr) minmax(0, 1fr);
+  --kz-altura-curso: 21.875rem;
+  --kz-colunas-curso: minmax(0, 1.15fr) minmax(0, 1fr);
 }
 [data-band="construtor"] {
+  --kz-altura-criar: 14.375rem;
+  --kz-arte-criar: 19.5rem;
   --fx-toque: 3.25rem;
   --fx-toque-g: 3.875rem;
   --fx-ouvir: 2.875rem;
@@ -141,8 +156,16 @@
   --fx-int-w: 4rem;
   --fx-int-h: 2.25rem;
   --fx-int-p: 4px;
+  --kz-altura-inicio: 18.75rem;
+  --kz-colunas-inicio: minmax(0, 1.05fr) minmax(0, 1.1fr);
+  --kz-altura-aprender: 19.75rem;
+  --kz-colunas-aprender: minmax(0, 1.15fr) minmax(0, 1fr);
+  --kz-altura-curso: 19.75rem;
+  --kz-colunas-curso: minmax(0, 1.15fr) minmax(0, 1fr);
 }
 [data-band="inventor"] {
+  --kz-altura-criar: 12.75rem;
+  --kz-arte-criar: 17.5rem;
   --fx-toque: 3.125rem;
   --fx-toque-g: 3.625rem;
   --fx-ouvir: 2.75rem;
@@ -175,6 +198,12 @@
   --fx-int-w: 4rem;
   --fx-int-h: 2.25rem;
   --fx-int-p: 4px;
+  --kz-altura-inicio: 17.5rem;
+  --kz-colunas-inicio: minmax(0, 1.05fr) minmax(0, 1.1fr);
+  --kz-altura-aprender: 18.5rem;
+  --kz-colunas-aprender: minmax(0, 1.15fr) minmax(0, 1fr);
+  --kz-altura-curso: 18.5rem;
+  --kz-colunas-curso: minmax(0, 1.15fr) minmax(0, 1fr);
 }
 [data-band="arquiteto"] {
   --fx-toque: 2.75rem;
@@ -209,6 +238,12 @@
   --fx-int-w: 3.25rem;
   --fx-int-h: 1.875rem;
   --fx-int-p: 3px;
+  --kz-altura-inicio: 14.375rem;
+  --kz-colunas-inicio: minmax(0, 1.05fr) minmax(0, 0.8fr);
+  --kz-altura-aprender: 15.375rem;
+  --kz-colunas-aprender: minmax(0, 1.15fr) minmax(0, 0.8fr);
+  --kz-altura-curso: 15.375rem;
+  --kz-colunas-curso: minmax(0, 1.15fr) minmax(0, 0.8fr);
 }
 [data-band="visionario"] {
   --fx-toque: 2.75rem;
@@ -243,6 +278,12 @@
   --fx-int-w: 3.25rem;
   --fx-int-h: 1.875rem;
   --fx-int-p: 3px;
+  --kz-altura-inicio: 14.375rem;
+  --kz-colunas-inicio: minmax(0, 1.05fr) minmax(0, 0.8fr);
+  --kz-altura-aprender: 15.375rem;
+  --kz-colunas-aprender: minmax(0, 1.15fr) minmax(0, 0.8fr);
+  --kz-altura-curso: 15.375rem;
+  --kz-colunas-curso: minmax(0, 1.15fr) minmax(0, 0.8fr);
 }
 [data-band="realizador"] {
   --fx-toque: 2.75rem;
@@ -277,6 +318,12 @@
   --fx-int-w: 3.25rem;
   --fx-int-h: 1.875rem;
   --fx-int-p: 3px;
+  --kz-altura-inicio: 14.375rem;
+  --kz-colunas-inicio: minmax(0, 1.05fr) minmax(0, 0.8fr);
+  --kz-altura-aprender: 15.375rem;
+  --kz-colunas-aprender: minmax(0, 1.15fr) minmax(0, 0.8fr);
+  --kz-altura-curso: 15.375rem;
+  --kz-colunas-curso: minmax(0, 1.15fr) minmax(0, 0.8fr);
 }
 /* "Botões maiores" (Apoios): o que se toca passa ao tamanho da faixa anterior. O atributo pode
    estar no mesmo elemento da faixa ou acima dela (o menu e as janelas). */

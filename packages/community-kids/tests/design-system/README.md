@@ -1,0 +1,12 @@
+# Padrão das sete faixas do Kids
+
+A medida de cada peça vem de `packages/ui/src/kids/regua.ts`. Os valores de cor, relevo, tipografia, toque e largura usam a ficha em `docs/propostas/padrao-plataforma-2026-12-24/design-system/project/tokens.json`. As proporções de Início, Aprender, Curso e Criar vêm dos respectivos canvas. As alturas são mínimas para acomodar títulos longos, traduções e o aumento da letra.
+
+Use os componentes de `@sistemazero/ui/kids` ou os adaptadores de `@sistemazero/member-shell/components/kids`. Coloque a faixa real em `data-band`. O tema das peças acompanha a faixa da aula, que pode diferir da faixa do perfil. Em componentes compartilhados, preserve as outras aplicações com `usePecasDoKids`. Janelas com pilha de foco própria no editor usam `JanelaDoEditor`.
+
+## Para conferir uma proposta nova
+
+1. Descompacte cada proposta na sua pasta, de `Faísca/canvas.json` até `Realizador/canvas.json`. No diretório `packages/community-kids`, execute `bun scripts/conferir-propostas.ts /caminho/das/sete/pastas`. O script lê as pranchas sem executar o HTML. Compara as cores e medidas declaradas, confere a capa de criação e extrai as proporções das três capas de estudo em `capas.json`. Revise as diferenças com as pranchas originais. Os estilos locais precisam de conferência visual.
+2. Em `packages/ui`, atualize a régua e as peças, depois execute `bun run regua:gen`, `bun run moldura:gen` e `bun test tests/kids` com a versão do Bun usada no CI. A geração também mantém a moldura dos jogos sincronizada.
+3. Em `packages/community-kids`, execute `bun test tests/design-system`. O teste compara a régua com o arquivo extraído, valida fronteiras entre servidor e navegador e impede aumentos por arquivo de classes antigas, janelas próprias, cores diretas e controles HTML. Depois de eliminar uma ocorrência, execute `bun run ds:trava` para baixar o limite. O limite de controles inclui elementos nativos necessários, como seletores de arquivo.
+4. Com Chromium instalado, execute `node tests/jornada-browser.mjs --fotos --nome=Inicio,Aprender,Curso,Trilha,Etapa,AulaVideo,AulaFim` e `node tests/criar-browser.mjs --fotos --so=criar`. Os testes usam componentes reais com dados simulados. Confira também os estados com conteúdo longo, janelas abertas e o celular nas imagens em `.cache/fase1-familias` na raiz. O teste das capas mede a altura mínima e a divisão das colunas no computador. Ele não compara pixel por pixel nem garante a arte de cada curso.
