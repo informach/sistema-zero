@@ -73,10 +73,6 @@ export function LibraryActivities({
     ? { href: `/trilhas/${trilhaId}`, label: 'Voltar para a trilha' }
     : { href: '/bibliotecas', label: 'Voltar para as bibliotecas' }
   const daBiblioteca = { libraryId, voltar: saida, final, comAvaliacoes }
-  const voltar = saida.href
-  const avaliacoes = comAvaliacoes ? (
-    <ActivityAssessmentList libraryId={libraryId} subjectKey={subjectKey} />
-  ) : null
   const load = useCallback(
     async (cursor: ActivityCatalogueCursor | null, signal: AbortSignal) => {
       const response = await fetch(
@@ -107,18 +103,7 @@ export function LibraryActivities({
     if (pending && !catalog.loading) void catalog.more()
   }, [pending, catalog])
   if (computacao && !catalog.page?.hasMore)
-    return (
-      <>
-        <MapaComputacao
-          items={computacao}
-          library={libraryId}
-          subject={subjectKey}
-          jogo={jogo}
-          voltar={voltar}
-        />
-        {avaliacoes}
-      </>
-    )
+    return <MapaComputacao {...daBiblioteca} items={computacao} subject={subjectKey} jogo={jogo} />
   if (pending) return <EsperaDaFaixa ferramenta="mapa" />
   if (
     finance &&
@@ -141,13 +126,10 @@ export function LibraryActivities({
   if (items && !catalog.page?.hasMore && isConstructorLibrary(items))
     return (
       <ConstructorMap
-        library={libraryId}
+        {...daBiblioteca}
         subject={subjectKey}
         items={items}
-        voltar={voltar}
-        extra={avaliacoes}
         jogo={jogo}
-        naTrilha={!!trilhaId}
         origin={origem}
       />
     )
@@ -179,7 +161,9 @@ export function LibraryActivities({
         />
       </KidsBand>
       <KidsBand tone="ceu">
-        {avaliacoes}
+        {comAvaliacoes ? (
+          <ActivityAssessmentList libraryId={libraryId} subjectKey={subjectKey} />
+        ) : null}
         <Lista catalog={catalog} libraryId={libraryId} />
       </KidsBand>
     </>

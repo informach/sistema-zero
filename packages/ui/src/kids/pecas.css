@@ -8090,10 +8090,20 @@
     .kz-barra__acoes {
       margin-inline-start: auto;
     }
+    /* As rodadas saem da barra branca e ficam no chão da tela, embaixo dela. */
     .kz-barra__meio {
       flex: 1 1 100%;
       order: 1;
       min-width: 0;
+      margin: 0 -0.875rem calc(var(--fx-vao) * -0.45);
+      padding-block-start: calc(var(--fx-vao) * 0.35);
+      background: var(--sz-ground);
+      box-shadow:
+        0 -2px 0 var(--sz-line),
+        0 2px 0 var(--sz-ground);
+    }
+    .kz-barra__meio .kz-rodadas__fila {
+      background: none;
     }
     .kz-barra__meio:empty {
       display: none;
@@ -8757,6 +8767,152 @@
   .kz-turma > .kz-vitoria__zappy {
     height: 46%;
     align-self: flex-start;
+  }
+
+  /* ── Uma atividade em etapas: a ficha, a barra e o que cada etapa mostra ── */
+  .kz-etapas,
+  .kz-ficha__etapas,
+  .kz-conferencia {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .kz-etapas {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 4px calc(var(--fx-vao) * 0.3);
+  }
+  .kz-etapas__uma {
+    --kz-lado: calc(var(--fx-ladrilho) * 0.9);
+    display: flex;
+    align-items: center;
+    gap: 0.5em;
+    min-width: 2.75rem;
+    min-height: max(2.75rem, calc(var(--fx-toque) * 0.86));
+    padding: 0 0.3em;
+    border: 0;
+    border-radius: var(--fx-raio);
+    background: none;
+    color: inherit;
+    font: inherit;
+    font-weight: 900;
+    font-size: var(--fx-texto);
+    cursor: pointer;
+    touch-action: manipulation;
+  }
+  .kz-etapas__uma:disabled {
+    cursor: default;
+  }
+  :is([data-band="faisca"], [data-band="explorador"], [data-muitas])
+    .kz-etapas__uma:not([aria-current])
+    > span:last-child {
+    display: none;
+  }
+
+  .kz-ficha {
+    container: kz-jogo / inline-size;
+  }
+  .kz-ficha__carta {
+    display: grid;
+    align-items: center;
+    gap: calc(var(--fx-vao) * 1.2);
+    padding: calc(var(--fx-vao) * 0.8);
+  }
+  .kz-ficha__carta[data-com-figura] {
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+  }
+  .kz-ficha__carta > .kz-palco {
+    align-self: stretch;
+    min-height: 0;
+    aspect-ratio: 16 / 10;
+    box-shadow: none;
+  }
+  .kz-ficha__lado {
+    display: flex;
+    flex-direction: column;
+    gap: calc(var(--fx-vao) * 0.7);
+    min-width: 0;
+  }
+  .kz-ficha__selos {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5em;
+  }
+  .kz-ficha__etapas {
+    --kz-lado: calc(var(--fx-ladrilho) * 1.5);
+    display: grid;
+    grid-auto-columns: minmax(0, 1fr);
+    grid-auto-flow: column;
+    gap: 0.625rem;
+    font-weight: 900;
+    font-size: var(--fx-texto);
+    text-align: center;
+  }
+  .kz-ficha__etapas > li {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.5em;
+    min-width: 0;
+  }
+
+  .kz-jogo-ao-lado {
+    display: grid;
+    grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+    align-items: center;
+    gap: var(--fx-vao);
+    width: 100%;
+  }
+  .kz-jogo-ao-lado > div {
+    min-width: 0;
+  }
+  .kz-jogo-ao-lado__conversa {
+    display: flex;
+    flex-direction: column;
+    gap: calc(var(--fx-vao) * 0.6);
+    font-size: var(--fx-texto);
+    line-height: 1.4;
+  }
+  .kz-jogo-ao-lado__conversa > p {
+    margin: 0;
+  }
+
+  /* A oficina ocupa o palco inteiro e não encolhe com a tela. */
+  .kz-palco--da-oficina {
+    min-height: 36rem;
+  }
+
+  .kz-conferencia {
+    --kz-lado: calc(var(--fx-ladrilho) * 0.8);
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr));
+    gap: calc(var(--fx-vao) * 0.5);
+  }
+  .kz-conferencia > li {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.7em;
+  }
+  .kz-conferencia b,
+  .kz-conferencia .kz-apoio {
+    display: block;
+  }
+
+  @container kz-jogo (width < 56.25rem) {
+    .kz-ficha__carta[data-com-figura],
+    .kz-jogo-ao-lado {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .kz-ficha__carta > .kz-palco {
+      aspect-ratio: 2 / 1;
+    }
+  }
+  @container kz-jogo (width < 40rem) {
+    .kz-etapas__uma:not([aria-current]) > span:last-child {
+      display: none;
+    }
   }
 
   /* ── A prova: as folhas sobre o palco, as alternativas, o plano, as notas e a correção ── */

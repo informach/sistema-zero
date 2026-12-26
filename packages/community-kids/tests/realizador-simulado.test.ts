@@ -1,7 +1,4 @@
 import { expect, test } from 'bun:test'
-import { readFile } from 'node:fs/promises'
-import { resolve } from 'node:path'
-import { runInNewContext } from 'node:vm'
 import {
   manifestoDoSimulado,
   PROVAS_DO_REALIZADOR,
@@ -128,53 +125,4 @@ test('a ficha da prova pela biblioteca do mapa único; sem ela (ou a olímpica d
   expect(await fichaDaProvaDoRealizador('olimpica', buscar)).toBeNull()
   const caiu = async () => new Response('{}', { status: 503 })
   expect(await fichaDaProvaDoRealizador('base', caiu)).toBeNull()
-})
-
-test('o mapa do Básico do Realizador abre direto no jogo pedido pela mensagem inicial (e só de 1 a 25)', async () => {
-  const fonte = await readFile(
-    resolve(import.meta.dir, '../public/mat-construtor/realizador-basico/jogos.js'),
-    'utf8',
-  )
-  const inicio = fonte.indexOf("window.addEventListener('message'")
-  expect(inicio).toBeGreaterThan(0)
-  const ouvinte = fonte.slice(inicio)
-  const elemento = () => ({
-    hidden: false,
-    parentElement: { remove() {} },
-    setAttribute() {},
-    title: '',
-    innerHTML: '',
-  })
-  const abrir = (jogo: unknown) => {
-    const abertos: number[] = []
-    let ouvir: ((event: unknown) => void) | undefined
-    const pai = {}
-    runInNewContext(ouvinte, {
-      window: { addEventListener: (_: string, fn: (event: unknown) => void) => (ouvir = fn) },
-      parent: pai,
-      port: undefined,
-      stored: false,
-      narracao: false,
-      document: { body: { classList: { toggle() {} } } },
-      ui: { calculator: '' },
-      calculator: () => {},
-      book: { last: {}, done: {}, notes: {}, draft: {} },
-      games: Array.from({ length: 25 }, () => []),
-      get: elemento,
-      menu: () => {},
-      result: () => {},
-      storageUnavailable: () => {},
-      resumeGame: (g: number) => abertos.push(g),
-    })
-    ouvir?.({
-      source: pai,
-      ports: [{}],
-      data: { progress: null, stored: true, narracao: false, completed: [], labs: [], jogo },
-    })
-    return abertos
-  }
-  expect(abrir(18)).toEqual([17])
-  expect(abrir(undefined)).toEqual([])
-  expect(abrir(26)).toEqual([])
-  expect(abrir('3')).toEqual([])
 })

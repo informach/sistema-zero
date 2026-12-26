@@ -87,28 +87,6 @@ function brief() {
     '<br>Use as rodadas para testar uma ideia antes de decidir.</div>'
   )
 }
-function reportLink() {
-  return '<button class="memoLink" onclick="makeReport()">Revisar meu registro</button>'
-}
-function makeReport() {
-  const n = book.notes[game],
-    a = reportV(n)
-  const end = !!get('claim')
-  library.innerHTML =
-    '<div class="panel"><button class="dismiss" aria-label="Fechar" onclick="library.close()">×</button><h2>Registro para a equipe</h2><p>Revise as evidências e explique a decisão com suas palavras. Este registro fica no navegador.</p><div class="memoV">' +
-    esc(a.join('\n\n')) +
-    '</div>' +
-    flex(btn('Voltar ao diário', 'diary(' + end + ')') + btn('Salvar texto', 'exportMemo()')) +
-    '</div>'
-  library.scrollTop = 0
-}
-function exportMemo() {
-  postToApp({
-    type: 'exportDiary',
-    game: game + 1,
-    text: library.querySelector('.memoV').innerText,
-  })
-}
 function boardText() {
   const b = get('board'),
     selector =
@@ -182,7 +160,6 @@ function useModel(el) {
   el.remove()
   save()
   repeatQ()
-  mobileCheck()
   get('check').focus({ preventScroll: true })
 }
 function journalRecord() {
@@ -286,7 +263,6 @@ const algebra = (...terms) =>
 const sq = (x) => x * x,
   rad = (x) => (x * Math.PI) / 180,
   dec = (x) => Number(x.toFixed(4)).toLocaleString('pt-BR', { maximumFractionDigits: 4 })
-const send = (v) => '<span data-send="' + esc(v) + '"></span>'
 function orderTool() {
   const seq = S.seq || []
   return panel(
@@ -5410,11 +5386,10 @@ window.addEventListener('message', (event) => {
   port = event.ports[0]
   const { progress, stored, completed } = event.data
   narracao = event.data.narracao === true
-  get('audio').hidden = get('readagain').hidden = !narracao
   if (stored && progress?.done && progress.draft && progress.notes && progress.last) book = progress
   book.retests ??= {}
   for (const k of completed) book.done[k] = true
-  port.onmessage = (event) => result(event.data)
+  port.onmessage = receber
   menu()
 })
 // —— Quadros das rodadas novas. Cada um lê os números da pergunta. ——

@@ -1,37 +1,3 @@
-#speech {
-  display: grid;
-  grid-template-columns: 1fr auto;
-  column-gap: 8px;
-  row-gap: 3px;
-  align-items: center;
-  max-height: 23dvh;
-  overflow: auto;
-  scrollbar-width: thin;
-}
-#normal,
-#reply {
-  grid-column: 1;
-}
-#hint,
-#feedback {
-  color: #8f4600;
-  font:
-    800 clamp(15px, 1.2vw, 19px) / 1.26 Nunito,
-    sans-serif;
-}
-#feedback.good {
-  color: #067046;
-}
-#readagain {
-  grid-column: 2;
-  grid-row: 1 / 3;
-}
-#board {
-  gap: 13px;
-  align-items: center;
-  justify-content: center;
-  text-align: center;
-}
 #board .art {
   width: min(100%, 500px);
   height: auto;
@@ -50,10 +16,6 @@
   width: 100%;
   max-width: 590px;
 }
-#board button,
-#answer button {
-  line-height: 1.15;
-}
 #board .cells {
   display: grid;
   gap: 6px;
@@ -69,12 +31,6 @@
   font:
     900 17px Nunito,
     sans-serif;
-}
-#board .cells button:disabled {
-  opacity: 1;
-  background: #d9e2f0;
-  color: #52647b;
-  box-shadow: none;
 }
 #board .cells b {
   font:
@@ -158,31 +114,6 @@
 #board .cardpreview button {
   box-shadow: none;
 }
-#answer.long button {
-  font:
-    900 clamp(15px, 1.2vw, 20px) / 1.16 Nunito,
-    sans-serif;
-  padding: 9px;
-  text-align: left;
-}
-#answer.long {
-  display: grid;
-  grid-template-columns: 1fr;
-  width: 100%;
-}
-#tray {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: 9px;
-}
-#tray button {
-  min-height: 38px;
-}
-#board button:focus-visible,
-#answer button:focus-visible {
-  outline: 3px solid #142345;
-}
 #board .tileNum.hot {
   background: #ffdf78;
 }
@@ -193,9 +124,6 @@
   color: #425378;
 }
 @media (max-width: 700px) {
-  #board {
-    gap: 8px;
-  }
   #board .mat {
     gap: 9px;
     padding: 9px;
@@ -217,54 +145,6 @@
     font-size: 14px;
     padding: 8px;
   }
-  #speech {
-    max-height: 21dvh;
-  }
-  #trail .mapTop strong {
-    font-size: 11px;
-  }
-}
-#library .caseList {
-  display: grid;
-  gap: 12px;
-  padding: 6px 0 20px;
-}
-#library .caseList button {
-  text-align: left;
-  display: block;
-  white-space: normal;
-  height: auto;
-  padding: 12px 15px;
-  font:
-    800 16px / 1.32 Nunito,
-    sans-serif;
-}
-#library .caseList small {
-  display: block;
-  font-weight: 950;
-  margin-bottom: 4px;
-}
-#tray button {
-  min-height: 41px;
-}
-#board .cards button:disabled {
-  opacity: 0.58;
-  cursor: default;
-}
-#speech {
-  overscroll-behavior: contain;
-}
-article.room {
-  overflow: auto;
-  align-items: flex-start;
-  scrollbar-width: thin;
-  overscroll-behavior: contain;
-}
-article.room #inside {
-  height: auto;
-  min-height: min-content;
-  padding-block: 4px 12px;
-  flex-shrink: 0;
 }
 @media (max-width: 740px) {
   #board .cards {
@@ -293,34 +173,12 @@ article.room #inside {
   #board .mat {
     gap: 8px;
   }
-  #tray {
-    gap: 6px;
-  }
-  #tray button {
-    font-size: 14px;
-    padding: 7px 10px;
-  }
-  #speech {
-    max-height: 25dvh;
-  }
-}
-#play {
-  overflow: clip;
 }
 #board .box .cards {
   display: grid;
   grid-template-columns: 1fr 1fr;
 }
 @media (max-width: 740px) and (max-height: 800px) {
-  #play {
-    gap: 9px;
-    padding: 8px 11px 13px;
-  }
-  #inside,
-  .side,
-  #board {
-    gap: 8px;
-  }
   #board .art {
     max-height: 18dvh;
   }
@@ -333,27 +191,12 @@ article.room #inside {
     gap: 4px;
     font-size: 16px;
   }
-  #speech {
-    font-size: 16px;
-    padding: 6px 10px;
-  }
   #board .mat {
     gap: 6px;
     padding: 7px;
   }
   #board .tape {
     height: 26px;
-  }
-  #instruction {
-    font-size: 15px;
-  }
-  #answer button,
-  #tray button {
-    min-height: 41px;
-    padding: 6px 9px;
-  }
-  article {
-    padding: 8px 10px;
   }
   #board .box {
     padding: 5px;
@@ -371,20 +214,6 @@ article.room #inside {
   max-height: 21dvh;
   width: 100%;
 }
-#library.explain p {
-  font:
-    800 18px / 1.4 Nunito,
-    sans-serif;
-  white-space: pre-line;
-}
-#library.explain .panelFoot {
-  flex-wrap: wrap;
-  gap: 10px;
-}
-#library.explain .panelFoot button:last-child {
-  background: var(--berry);
-  color: white;
-}
 .arrow {
   font:
     900 23px / 1 Arial,
@@ -394,46 +223,8 @@ article.room #inside {
 #board .cells button {
   touch-action: manipulation;
 }
-#library .proof {
-  font:
-    900 17px / 1.35 Nunito,
-    sans-serif;
-  color: var(--dark);
-  background: var(--paper);
-  border: 2px solid var(--edge);
-  padding: 12px 16px;
-  border-radius: 15px;
-  margin: 10px 0 14px;
-}
-#library.explain section > svg {
-  max-width: 100%;
-  width: 390px;
-}
-#library.explain .panelHead button {
-  min-width: 55px;
-  width: auto;
-}
-#library.explain .panelFoot button {
-  white-space: normal;
-  line-height: 1.15;
-}
 #board .cells b {
   overflow-wrap: anywhere;
-}
-@media (max-width: 500px) {
-  #library.explain p,
-  #library .proof {
-    font-size: 16px;
-  }
-  #library.explain .panelFoot {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-  }
-  #library.explain .panelFoot button {
-    padding: 7px;
-    min-height: 46px;
-    font-size: 15px;
-  }
 }
 #board .cards .previewPiece svg {
   width: 98px;

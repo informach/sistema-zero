@@ -1,6 +1,9 @@
 import type { LibraryLearnerPresentation } from '@sistemazero/core/activity-library'
 import { libraryLearnerName } from '@sistemazero/core/activity-library/learner-names'
-import type { Nivel } from './catalogo'
+import { AGE_BAND_DEFINITIONS } from '@sistemazero/core/age-bands'
+import { NOME_DO_NIVEL } from '../bibliotecas/dados'
+import { documentoDoJogo, imagensDaMoldura } from '../bibliotecas/quadro/documento'
+import { faixaDeComputacao, type Nivel, nivelDoMapa } from './catalogo'
 import { textosDoJogo } from './falas'
 
 /** O nome que a criança lê neste mapa, com a matéria e a ordem ("Computação · 1 de 3"). */
@@ -159,13 +162,43 @@ export async function carregarTela(signal: AbortSignal, nivel: Nivel = 'basico')
     nivel,
   )
   falas.add(roteiroDoMapa.title)
+  const faixa = faixaDeComputacao(nivel)
+  const naMoldura = jogos.includes('moldura.tela(')
+  const moldura = naMoldura ? await imagensDaMoldura(faixa, signal) : null
   const config = JSON.stringify({
     estudo: estudo?.dados,
     arquivo: missao?.dados,
-    images: Object.fromEntries(images),
+    images: { ...Object.fromEntries(images), helena: moldura?.helena },
+    cena: moldura?.cena,
+    onde: {
+      materia: 'computacao',
+      faixa: AGE_BAND_DEFINITIONS[faixa].name,
+      nivel: NOME_DO_NIVEL[nivelDoMapa(nivel)],
+    },
     roteiro: roteiroDoMapa,
     icons: JSON.parse(icons),
   }).replaceAll('<', '\\u003c')
+  if (naMoldura)
+    return {
+      falas,
+      pacote: missao?.pacote,
+      material: estudo?.material,
+      html: documentoDoJogo({
+        faixa,
+        letras: { baloo, nunito },
+        css: [style, oficina, extra].join('\n'),
+        corpo: '<main></main><dialog></dialog>',
+        codigo: `window.addEventListener('message',event=>{
+if(event.source!==parent||!event.ports[0])return
+const port=event.ports[0],initial=event.data
+const {images,cena,onde,roteiro,icons,arquivo,estudo}=${config}
+${fala}
+${rodadas}
+${ilhas}
+${jogos}
+},{once:true})`,
+      }),
+    }
   const html = `<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
  <style id="fontes">@font-face{font-family:Baloo;src:url(${baloo});font-weight:200 1000;font-display:swap}
  @font-face{font-family:Nunito;src:url(${nunito});font-weight:200 1000;font-display:swap}

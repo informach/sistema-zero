@@ -1,36 +1,35 @@
 'use client'
 import type { ActivityCataloguePage } from '@sistemazero/core/activity-attempts'
-import { EsperaDaFaixa } from '@sistemazero/member-shell/components/estados/estados-da-faixa'
-import { Voltar } from '@sistemazero/member-shell/components/kids'
+import { desde } from '@sistemazero/member-shell/components/kids'
 import { useNarracaoZappy } from '@sistemazero/member-shell/components/use-narracao-zappy'
-import Link from 'next/link'
 import { useRouter } from 'next/navigation'
-import { type ReactNode, useEffect, useRef, useState } from 'react'
+import { useEffect, useState } from 'react'
+import type { DaBiblioteca } from '@/components/kids/bibliotecas/mapa-das-missoes'
+import { BibliotecaNoQuadro, useQuadro } from '@/components/kids/bibliotecas/quadro/quadro'
 import { enderecoDaTentativa } from '@/components/kids/explorador/volta-ao-mapa'
 import { MapaNaoAbriu } from '@/components/kids/moldura/nao-abriu'
-import { gameDocument, mathBand, mathLibraryName } from './tela'
+import {
+  faixaDaMatematica,
+  gameDocument,
+  mathBand,
+  mathLibraryName,
+  nivelDaMatematica,
+} from './tela'
 import { connect, constructorLevel } from './tentativas'
 
 export function ConstructorMap({
-  library,
+  libraryId: library,
   subject,
   items,
   voltar,
-  extra,
   jogo = null,
-  naTrilha = false,
   origin,
-}: {
-  library: string
+  ...daBiblioteca
+}: DaBiblioteca & {
   subject: string
   items: ActivityCataloguePage['items']
-  /** Para onde se volta: a trilha ou as bibliotecas. */
-  voltar: string
-  extra?: ReactNode
   /** Abrir direto neste jogo do mapa, vindo do "Treinar" do simulado. */
   jogo?: number | null
-  /** O mapa aberto por dentro de uma trilha tem o botão de voltar para ela. */
-  naTrilha?: boolean
   /** De onde o mapa abriu (`mapa-<trilha>`): o laboratório volta para ele. */
   origin?: string
 }) {
@@ -39,10 +38,10 @@ export function ConstructorMap({
   const router = useRouter()
   const { falar, parar, hospedada, temVoz } = useNarracaoZappy()
   const narracao = hospedada && temVoz
-  const frame = useRef<HTMLIFrameElement>(null)
+  const estado = useQuadro()
+  const { quadro: frame, ligar, receber } = estado
   const [failure, fail] = useState(false)
   const [pronto, setPronto] = useState(false)
-  const [jogando, setJogando] = useState(false)
   const [retry, reload] = useState(0)
   useEffect(() => {
     const controller = new AbortController()
@@ -73,16 +72,12 @@ export function ConstructorMap({
       let busy = false
       const labs = session.labs
       channel.port1.onmessage = async ({ data }) => {
-        if (signal.aborted || !data) return
+        if (signal.aborted || !data || receber(data)) return
         // Porta privada do documento local, apenas instruções e alternativas
         // editoriais. O iframe nunca recebe credenciais ou a sessão da criança.
         if (data.type === 'narrate') {
           if (narracao && typeof data.text === 'string' && data.text.length <= 2000)
             falar([data.text])
-          return
-        }
-        if (data.type === 'tela') {
-          setJogando(data.jogo === true)
           return
         }
         if (data.type === 'stopNarration') {
@@ -151,6 +146,7 @@ export function ConstructorMap({
       node.onload = () => {
         if (signal.aborted) return
         node.onload = null
+        ligar(channel.port1)
         setPronto(true)
         node.contentWindow?.postMessage(
           {
@@ -173,42 +169,52 @@ export function ConstructorMap({
     return () => {
       controller.abort()
       setPronto(false)
-      setJogando(false)
+      ligar(null)
       parar()
       host.onload = null
       channel.port1.close()
       channel.port2.close()
     }
-  }, [items, library, subject, retry, router, level, band, falar, parar, narracao, jogo, origin])
+  }, [
+    items,
+    library,
+    subject,
+    retry,
+    router,
+    level,
+    band,
+    falar,
+    parar,
+    narracao,
+    jogo,
+    origin,
+    frame,
+    ligar,
+    receber,
+  ])
   if (failure)
     return (
       <MapaNaoAbriu
-        voltar={voltar}
+        voltar={voltar.href}
         tentarDeNovo={() => {
           fail(false)
           reload((n) => n + 1)
         }}
       />
     )
+  const faixa = faixaDaMatematica(level)
   return (
-    <>
-      <div className="relative flex h-[calc(100dvh-9.5rem)] flex-col overflow-hidden md:h-dvh">
-        {naTrilha && pronto && !jogando ? (
-          <div className="px-4 py-2">
-            <Voltar como={Link} href={voltar} rotulo="Voltar para a trilha" prefetch={false} />
-          </div>
-        ) : null}
-        {pronto ? null : <EsperaDaFaixa ferramenta="mapa" />}
-        {/* Só invisível enquanto carrega: escondido, o quadro teria largura zero e o mapa mediria
-            errado (a mesma regra do mapa de Computação). */}
-        <iframe
-          ref={frame}
-          sandbox="allow-scripts"
-          title={mathLibraryName(level).title}
-          className={`w-full border-0 ${pronto ? 'block min-h-0 flex-1' : 'invisible absolute inset-0 h-full'}`}
-        />
-      </div>
-      {extra}
-    </>
+    <BibliotecaNoQuadro
+      {...daBiblioteca}
+      estado={estado}
+      semMapa={pronto && !estado.conta}
+      nome={mathLibraryName(level).title}
+      libraryId={library}
+      voltar={voltar}
+      faixa={faixa}
+      materia="matematica"
+      nivel={nivelDaMatematica(level)}
+      diario={desde(faixa, 'inventor') ? 'Diário' : null}
+    />
   )
 }

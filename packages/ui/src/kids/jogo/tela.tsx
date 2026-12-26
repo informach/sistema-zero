@@ -167,13 +167,13 @@ export function Rodadas({
 }
 
 /** O lugar desenhado atrás das peças, no palco e na telinha da abertura. */
-export const LugarAtras = ({ lugar }: { lugar?: LugarDoPalco }) =>
+export const LugarAtras = ({ lugar, noChao }: { lugar?: LugarDoPalco; noChao?: boolean }) =>
   lugar ? (
     <span
       className="kz-palco__lugar"
       aria-hidden
       // biome-ignore lint/security/noDangerouslySetInnerHtml: desenho fixo de `fundos.ts`
-      dangerouslySetInnerHTML={{ __html: fundoDoPalco(lugar) }}
+      dangerouslySetInnerHTML={{ __html: fundoDoPalco(lugar, noChao) }}
     />
   ) : null
 
@@ -199,7 +199,7 @@ export function Palco({
 } & ComponentPropsWithoutRef<'div'>) {
   return (
     <div {...resto} className={clsx('kz-carta kz-palco', className)} style={style}>
-      <LugarAtras lugar={lugar} />
+      <LugarAtras lugar={lugar} noChao={noChao} />
       <div
         className="kz-palco__frente"
         data-solto={solto || undefined}
