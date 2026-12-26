@@ -41,15 +41,15 @@
                   "depois": "Debinha quer vender a ação dela. Onde quem vende encontra quem compra?",
                   "leituras": [
                     "Renda fixa: a regra do ganho é combinada no começo. Renda variável: ninguém combina quanto vai render. Cartões. CDB, Ação, Título público. Grupos. Renda fixa, Renda variável.",
-                    "No CDB ou No título público ou Na B3."
+                    "Onde quem vende a ação encontra quem compra? No CDB, no título público ou na B3?"
                   ],
-                  "figura": "share",
-                  "consulta": "Renda fixa: a regra do ganho é combinada no começo. Renda variável: ninguém combina quanto vai render.",
+                  "figura": "lojaGelada",
+                  "consulta": "Em quais cartões a regra já vem combinada?",
                   "painel": {
                     "tipo": "pares",
                     "itens": ["CDB", "Ação", "Título público"],
                     "destinos": ["Renda fixa", "Renda variável"],
-                    "figuras": ["bank", "share", "paper"]
+                    "figuras": ["bancoVilaCdb", "acaoDaLoja", "publicoVila"]
                   },
                   "respostas": ["No CDB", "No título público", "Na B3"]
                 },
@@ -71,7 +71,7 @@
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
-                "prompt": "Leve cada cartão para o grupo dele.",
+                "prompt": "Toque em um cartão e depois no grupo dele. Quando terminar, toque em Conferir.",
                 "hints": [
                   "Em qual deles as pessoas se encontram?",
                   "Pense no placar do time e em cada jogador."
@@ -81,16 +81,16 @@
                   "cena": 36,
                   "depois": "O Ibovespa subiu. Todas as ações subiram?",
                   "leituras": [
-                    "A B3 é um lugar para comprar e vender ações. O Ibovespa é um número que resume um grupo delas. Cartões. Ibovespa, B3. Grupos. Lugar, Número.",
-                    "Não, alguma pode ter caído ou Sim, todas subiram."
+                    "Qual é o lugar do encontro? Qual é o número que funciona como um placar? Cartões. Ibovespa, B3. Grupos. Lugar, Número.",
+                    "O Ibovespa subiu. Todas as ações subiram? Não, alguma pode ter caído ou sim, todas subiram?"
                   ],
-                  "figura": "market",
-                  "consulta": "A B3 é um lugar para comprar e vender ações. O Ibovespa é um número que resume um grupo delas.",
+                  "figura": "telinhaBolsa",
+                  "consulta": "Qual é o lugar do encontro? Qual é o número que funciona como um placar?",
                   "painel": {
                     "tipo": "pares",
                     "itens": ["Ibovespa", "B3"],
                     "destinos": ["Lugar", "Número"],
-                    "figuras": ["graph", "market"]
+                    "figuras": ["placarBolsa", "telinhaBolsa"]
                   },
                   "respostas": ["Não, alguma pode ter caído", "Sim, todas subiram"]
                 },
@@ -100,7 +100,7 @@
                   "inicio": [1, 0],
                   "fim": 0,
                   "ajuste": "A B3 é o lugar do encontro. O Ibovespa é o placar.",
-                  "tente": "O time pode ganhar mesmo quando um jogador vai mal.",
+                  "tente": "Pense nas setas das lojas. Precisam apontar todas para o mesmo lado?",
                   "explanation": "O Ibovespa resume o grupo inteiro. Ele pode subir mesmo quando uma das ações caiu."
                 }
               }

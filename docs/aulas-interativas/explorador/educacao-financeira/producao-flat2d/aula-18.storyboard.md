@@ -5,7 +5,7 @@
 A fala vem de `roteiros/curso.json` e não é reescrita aqui. Cada âncora é um trecho exato da fala; o tempo vem do áudio gerado. Texto na cena só em números, letras de loja e rótulos curtos (no mínimo 56 px, até seis palavras); a fala explica.
 
 ## Clipe olitef-explorador-fundamentos-a18-p01 · B3: a bolsa do Brasil
-Duração estimada: 62 s (pela fala, com 3 s de pausas) · Elenco: Helena, Debinha criança · Cenário: feira dos pedacinhos, painel fictício e placar
+Duração estimada: 71 s (pela fala, com 3 s de pausas) · Elenco: Helena, Debinha criança · Cenário: feira dos pedacinhos, painel fictício e placar
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -28,19 +28,19 @@ Duração estimada: 62 s (pela fala, com 3 s de pausas) · Elenco: Helena, Debin
 **Acervo usado:** elenco `helena`, `debinha-crianca`; cenário `feira-bolsa`; objetos `pedacinhos-lojas`, `feira-pedacinhos`, `painel-ficticio`, `etiqueta`, `cartao-emprestimo`, `figurantes-feira`. O que ainda falta desenhar está no [README](README.md).
 
 ## Clipe olitef-explorador-fundamentos-a18-p02 · Ibovespa: o placar do grupo
-Duração estimada: 67 s (pela fala, com 3 s de pausas) · Elenco: Helena · Cenário: feira dos pedacinhos, painel fictício e placar
+Duração estimada: 83 s (pela fala, com 3 s de pausas) · Elenco: Helena · Cenário: feira dos pedacinhos, painel fictício e placar
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |
 | 1 | “A B3 é o lugar em que as pessoas compram e vendem ações” | médio | O painel da parte anterior, pequeno, com o nome B3, ao lado de Helena. | Helena `apresentar`, expressão `satisfeita` | fundo | retomar a parte 1 |
 | 2 | “cada preço vai para um lado” | conjunto | Muitos pedacinhos de lojas diferentes, uns com a seta para cima e outros com a seta para baixo. | Helena sai do quadro | painel | muitos preços |
-| 3 | “Olha este placar de futebol: o time fez três gols” | médio | Um placar de futebol com o número 3; embaixo, cinco jogadores de costas, lado a lado. | Helena `apresentar`, expressão `curiosa` | fundo | analogia |
-| 4 | “Dá para saber quem fez cada gol?” | médio | O placar com o 3 e os jogadores de costas, parados. **Pausa de 3 s.** | Helena `escuta`, expressão `curiosa` | tudo | participação: duvidar |
-| 5 | “Não dá!” | médio | Um ponto de interrogação sobre cada jogador; o placar não muda. | Helena balança a cabeça, `apresentar`, expressão `satisfeita` | placar | conferir |
+| 3 | “Olha este placar de futebol: o time fez três gols” | médio | Um placar de futebol com o número 3 sobre a imagem do gol. | Helena `apresentar`, expressão `curiosa` | fundo | analogia |
+| 4 | “Dá para saber quem fez cada gol?” | médio | O placar com o 3 e o gol, sem mostrar quem marcou. **Pausa de 3 s.** | Helena `escuta`, expressão `curiosa` | tudo | participação: duvidar |
+| 5 | “Não dá!” | médio | Um uniforme com três bolas. Depois aparecem outros dois uniformes, cada um com uma bola. O placar continua igual. | Helena balança a cabeça, `apresentar`, expressão `satisfeita` | placar | conferir |
 | 6 | “O placar mais famoso da bolsa se chama Ibovespa” | comparação | O placar muda de lugar e fica sobre um grupo de lojas; o nome Ibovespa aparece embaixo dele. | Helena `apontar-d`, expressão `atencao` | grupo de lojas | nomear |
 | 7 | “a ação de uma das empresas pode ter caído” | comparação | O placar do grupo com a seta para cima e, dentro do grupo, uma loja com a seta para baixo. | Helena `pensar`, expressão `atencao` | placar | o que ele não conta |
 | 8 | “a B3 é um lugar, e o Ibovespa é um número” | comparação | A feira com o nome B3 de um lado e o placar com o nome Ibovespa do outro, na mesma escala. | Helena `apontar-e` e depois `apontar-d`, expressão `atencao` | tudo | sintetizar |
-| 9 | “Agora é a sua vez!” | comparação | Dois espaços vazios, um com o desenho de um lugar no mapa e outro com o de um número. | Helena `apresentar`, expressão `satisfeita`, olhando para a câmera | tudo | passar a vez |
+| 9 | “Agora é a sua vez!” | comparação | Os cartões do CDB, da ação e do título público, os dois grupos e Conferir. Depois aparecem os cartões Ibovespa e B3 com os grupos Lugar e Número. | Helena `apresentar`, expressão `satisfeita`, olhando para a câmera | tudo | passar a vez |
 
 **Pausas de participação:** 1, somando 3 s. Nelas ninguém fala e nada se revela antes do fim; Helena fica em escuta, com a boca em repouso.
 

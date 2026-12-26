@@ -7395,7 +7395,7 @@
     {
       "clipe": "olitef-explorador-fundamentos-a18-p01",
       "aula": 18,
-      "duracaoEstimadaS": 62,
+      "duracaoEstimadaS": 71,
       "elenco": ["helena", "debinha-crianca"],
       "cenario": "feira-bolsa",
       "objetos": [
@@ -7555,7 +7555,7 @@
     {
       "clipe": "olitef-explorador-fundamentos-a18-p02",
       "aula": 18,
-      "duracaoEstimadaS": 67,
+      "duracaoEstimadaS": 83,
       "elenco": ["helena"],
       "cenario": "feira-bolsa",
       "objetos": [
@@ -7613,7 +7613,7 @@
           "ancora": "Olha este placar de futebol: o time fez três gols",
           "alvo": "meme-placar",
           "mecanismo": "aparecer",
-          "detalhe": "Um placar de futebol com o número 3; embaixo, cinco jogadores de costas, lado a lado."
+          "detalhe": "Um placar de futebol com o número 3 sobre a imagem do gol."
         },
         {
           "ancora": "Olha este placar de futebol: o time fez três gols",
@@ -7625,7 +7625,7 @@
           "ancora": "Dá para saber quem fez cada gol?",
           "alvo": "jogadores",
           "mecanismo": "lugar vazio pulsando",
-          "detalhe": "O placar com o 3 e os jogadores de costas, parados. Pausa de 3 s."
+          "detalhe": "O placar com o 3 e o gol, sem mostrar quem marcou. Pausa de 3 s."
         },
         {
           "ancora": "Dá para saber quem fez cada gol?",
@@ -7645,7 +7645,7 @@
           "ancora": "Não dá!",
           "alvo": "jogadores",
           "mecanismo": "troca de estado",
-          "detalhe": "Um ponto de interrogação sobre cada jogador; o placar não muda."
+          "detalhe": "Um uniforme com três bolas. Depois aparecem outros dois uniformes, cada um com uma bola. O placar continua igual."
         },
         {
           "ancora": "Não dá!",
@@ -7694,7 +7694,7 @@
           "ancora": "Agora é a sua vez!",
           "alvo": "cartoes-virados",
           "mecanismo": "troca de estado",
-          "detalhe": "Dois espaços vazios, um com o desenho de um lugar no mapa e outro com o de um número."
+          "detalhe": "Os cartões do CDB, da ação e do título público, os dois grupos e Conferir. Depois aparecem os cartões Ibovespa e B3 com os grupos Lugar e Número."
         },
         {
           "ancora": "Agora é a sua vez!",

@@ -51,12 +51,17 @@ if not result.exists():
  lines=dictionary.read_text(encoding='utf8').splitlines()
  known={row.split()[0] for row in lines if row}
  missing=sorted(set(words)-known)
+ # O G2P remove o algarismo de B3. Preserve o identificador das
+ # legendas com a pronúncia de "bê" e "três" no léxico brasileiro.
  extra=[]
+ if 'b3' in missing:
+  extra.append('b3\tb e t ɾ e j s')
+  missing.remove('b3')
  if missing:
   oov=folder/'nomes.txt'
   oov.write_text('\n'.join(missing),encoding='utf8')
   run('mfa','g2p',oov,g2p,folder/'novos.dict','--clean','-j','1')
-  extra=(folder/'novos.dict').read_text(encoding='utf8').splitlines()
+  extra+=(folder/'novos.dict').read_text(encoding='utf8').splitlines()
   if set(missing)-{row.split()[0] for row in extra}:raise ValueError(missing)
  lex=folder/'pt.dict'
  lex.write_text('\n'.join([row.split()[0]+'\t'+' '.join(row.split()[5:]) for row in lines if row and row.split()[0] in words]+extra)+'\n',encoding='utf8')

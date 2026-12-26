@@ -932,7 +932,7 @@ O dividendo depende do lucro e do que a empresa decide dividir. Ele pode vir mai
 
 Renda fixa: a regra do ganho é combinada no começo. Renda variável: ninguém combina quanto vai render. Cartões. CDB, Ação, Título público. Grupos. Renda fixa, Renda variável.
 
-No CDB ou No título público ou Na B3.
+Onde quem vende a ação encontra quem compra? No CDB, no título público ou na B3?
 
 Separe renda fixa de renda variável.
 
@@ -948,11 +948,11 @@ Ela precisa de um lugar, como a feira. Como se chama a bolsa do Brasil?
 
 Na B3, a bolsa do Brasil, quem quer vender ações encontra quem quer comprar. O CDB e o título público são renda fixa.
 
-A B3 é um lugar para comprar e vender ações. O Ibovespa é um número que resume um grupo delas. Cartões. Ibovespa, B3. Grupos. Lugar, Número.
+Qual é o lugar do encontro? Qual é o número que funciona como um placar? Cartões. Ibovespa, B3. Grupos. Lugar, Número.
 
-Não, alguma pode ter caído ou Sim, todas subiram.
+O Ibovespa subiu. Todas as ações subiram? Não, alguma pode ter caído ou sim, todas subiram?
 
-Leve cada cartão para o grupo dele.
+Toque em um cartão e depois no grupo dele. Quando terminar, toque em Conferir.
 
 Em qual deles as pessoas se encontram?
 
@@ -964,7 +964,7 @@ A B3 é o lugar do encontro. O Ibovespa é o placar.
 
 O Ibovespa subiu. Todas as ações subiram?
 
-O time pode ganhar mesmo quando um jogador vai mal.
+Pense nas setas das lojas. Precisam apontar todas para o mesmo lado?
 
 O Ibovespa resume o grupo inteiro. Ele pode subir mesmo quando uma das ações caiu.
 

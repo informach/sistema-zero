@@ -1,0 +1,374 @@
+{
+  "versao": 1,
+  "cenario": "clube-vila-rua",
+  "esperaViva": true,
+  "atores": [
+    {
+      "id": "helena",
+      "x": 212,
+      "y": 135,
+      "escala": 1.1
+    },
+    {
+      "id": "debinha-crianca",
+      "x": 1664,
+      "y": 197,
+      "escala": 1.06
+    }
+  ],
+  "pecas": [
+    {
+      "arte": "clube-vila-casa-venda",
+      "id": "casa-venda",
+      "x": 865,
+      "y": 213,
+      "escala": 3.68,
+      "ate": "ajuda ter um lugar"
+    },
+    {
+      "arte": "clube-vila-feira-troca",
+      "id": "feira-troca",
+      "x": 583,
+      "y": 184,
+      "escala": 1.53,
+      "de": "ajuda ter um lugar",
+      "ate": "No Brasil"
+    },
+    {
+      "arte": "clube-vila-acao-gelada",
+      "id": "acao-gelada",
+      "x": 1283,
+      "y": 487,
+      "escala": 0.91,
+      "ate": "No Brasil",
+      "mover": [
+        {
+          "em": "Vou vender",
+          "x": 1308,
+          "y": 328,
+          "duracao": 0.69,
+          "arco": 35
+        },
+        {
+          "em": "ajuda ter um lugar",
+          "x": 612,
+          "y": 388,
+          "duracao": 0.96,
+          "arco": 70
+        },
+        {
+          "em": "esse lugar",
+          "x": 1144,
+          "y": 382,
+          "duracao": 1.19,
+          "arco": 71
+        }
+      ]
+    },
+    {
+      "arte": "clube-vila-bolsa-nome",
+      "id": "bolsa-nome",
+      "x": 669,
+      "y": 717,
+      "escala": 1,
+      "de": "esse lugar",
+      "ate": "No Brasil"
+    },
+    {
+      "arte": "clube-vila-telinhabolsa",
+      "id": "telinhabolsa",
+      "x": 651,
+      "y": 257,
+      "escala": 2.71,
+      "de": "No Brasil",
+      "ate": "Se muita gente"
+    },
+    {
+      "arte": "clube-vila-brasil-bolsa",
+      "id": "brasil-bolsa",
+      "x": 821,
+      "y": 122,
+      "escala": 1,
+      "de": "No Brasil",
+      "ate": "Se muita gente"
+    },
+    {
+      "arte": "clube-vila-pouca-oferta",
+      "id": "pouca-oferta",
+      "x": 438,
+      "y": 168,
+      "escala": 1,
+      "de": "Se muita gente",
+      "ate": "Por isso a ação"
+    },
+    {
+      "arte": "clube-vila-pedidos-um",
+      "id": "pedidos-um",
+      "x": 501,
+      "y": 327,
+      "escala": 1.12,
+      "de": "Se muita gente",
+      "ate": "E se quase"
+    },
+    {
+      "arte": "clube-vila-venda-solo",
+      "id": "venda-solo",
+      "x": 1074,
+      "y": 331,
+      "escala": 1.16,
+      "de": "e pouca gente",
+      "ate": "E se quase"
+    },
+    {
+      "arte": "clube-vila-duvida-valor",
+      "id": "duvida-valor",
+      "x": 861,
+      "y": 512,
+      "escala": 1.39,
+      "de": "o preço costuma subir",
+      "ate": {
+        "fala": "Subir! E se",
+        "offset": 0.25,
+        "vez": 1,
+        "fim": false
+      }
+    },
+    {
+      "arte": "clube-vila-cota-sobe",
+      "id": "cota-sobe",
+      "x": 869,
+      "y": 611,
+      "escala": 1,
+      "de": "Subir! E se",
+      "ate": {
+        "fala": "e muita gente quer vender",
+        "offset": 0,
+        "vez": 1,
+        "fim": false
+      },
+      "mover": [
+        {
+          "em": {
+            "fala": "Subir! E se",
+            "offset": 0.17,
+            "vez": 1,
+            "fim": false
+          },
+          "x": 869,
+          "y": 426,
+          "duracao": 0.66,
+          "arco": 0
+        }
+      ]
+    },
+    {
+      "arte": "clube-vila-pedido-so",
+      "id": "pedido-so",
+      "x": 625,
+      "y": 348,
+      "escala": 1.21,
+      "de": "E se quase",
+      "ate": "Por isso a ação"
+    },
+    {
+      "arte": "clube-vila-venda-muita",
+      "id": "venda-muita",
+      "x": 997,
+      "y": 338,
+      "escala": 0.77,
+      "de": "e muita gente quer vender",
+      "ate": "Por isso a ação"
+    },
+    {
+      "arte": "clube-vila-cota-desce",
+      "id": "cota-desce",
+      "x": 869,
+      "y": 437,
+      "escala": 1,
+      "de": "o preço costuma cair",
+      "ate": "Por isso a ação",
+      "mover": [
+        {
+          "em": {
+            "fala": "o preço costuma cair",
+            "offset": 0.16,
+            "vez": 1,
+            "fim": false
+          },
+          "x": 869,
+          "y": 625,
+          "duracao": 0.61,
+          "arco": 0
+        }
+      ]
+    },
+    {
+      "arte": "clube-vila-acao-gelada",
+      "id": "partezinha",
+      "x": 611,
+      "y": 244,
+      "escala": 1.25,
+      "de": "Por isso a ação"
+    },
+    {
+      "arte": "clube-vila-variavel",
+      "id": "variavel",
+      "x": 477,
+      "y": 624,
+      "escala": 1,
+      "de": "Por isso a ação"
+    },
+    {
+      "arte": "clube-vila-bancovilacdb",
+      "id": "bancovilacdb",
+      "x": 1057,
+      "y": 167,
+      "escala": 1.26,
+      "de": "No CDB"
+    },
+    {
+      "arte": "clube-vila-publicovila",
+      "id": "publicovila",
+      "x": 1057,
+      "y": 391,
+      "escala": 1.26,
+      "de": "e no título público"
+    },
+    {
+      "arte": "clube-vila-fixa-bolsa",
+      "id": "fixa-bolsa",
+      "x": 1018,
+      "y": 624,
+      "escala": 1,
+      "de": "o nome é renda fixa"
+    }
+  ],
+  "camera": [
+    {
+      "alvo": "telinhabolsa",
+      "plano": "detalhe",
+      "zoom": 1.31,
+      "centroX": 962,
+      "centroY": 424,
+      "entradaS": 0,
+      "saidaS": 0,
+      "de": "Em vez de barracas",
+      "ate": "Se muita gente",
+      "compor": [
+        {
+          "ids": ["helena", "debinha-crianca"],
+          "ocultar": true,
+          "firme": true
+        }
+      ]
+    }
+  ],
+  "gestos": [
+    {
+      "ator": "debinha-crianca",
+      "em": {
+        "fala": "Vou vender",
+        "offset": 0.72,
+        "vez": 1,
+        "fim": false
+      },
+      "pose": "apresentar",
+      "segundos": 1.62,
+      "alvo": "acao-gelada"
+    },
+    {
+      "ator": "debinha-crianca",
+      "em": "Só que é difícil",
+      "pose": "pensar",
+      "segundos": 2.21
+    },
+    {
+      "ator": "debinha-crianca",
+      "em": "o preço costuma subir",
+      "pose": "pensar",
+      "segundos": 4.73,
+      "junto": true
+    },
+    {
+      "ator": "helena",
+      "em": "o preço costuma subir",
+      "pose": "escuta",
+      "segundos": 4.86,
+      "junto": true
+    },
+    {
+      "ator": "helena",
+      "em": "Por isso a ação",
+      "pose": "apresentar",
+      "segundos": 1.5,
+      "alvo": "partezinha"
+    },
+    {
+      "ator": "debinha-crianca",
+      "em": "A regra é combinada",
+      "pose": "apresentar",
+      "segundos": 2,
+      "alvo": "publicovila"
+    },
+    {
+      "ator": "helena",
+      "em": "Isso não quer",
+      "pose": "pensar",
+      "segundos": 2
+    }
+  ],
+  "situacoes": [
+    {
+      "acao": "Debinha ainda não encontrou um comprador.",
+      "ilustracao": "casa-venda"
+    },
+    {
+      "acao": "Um lugar facilita o encontro.",
+      "ilustracao": "feira-troca"
+    },
+    {
+      "acao": "Os pedidos se encontram na tela do computador.",
+      "ilustracao": "telinhabolsa"
+    },
+    {
+      "acao": "Compare quantos querem comprar e vender.",
+      "ilustracao": "pouca-oferta"
+    },
+    {
+      "acao": "A seta aparece só depois da pausa.",
+      "ilustracao": "cota-sobe"
+    },
+    {
+      "acao": "Ao inverter a situação, muda a pressão sobre o preço.",
+      "ilustracao": "cota-desce"
+    },
+    {
+      "acao": "O CDB e o título público têm regras combinadas.",
+      "ilustracao": "fixa-bolsa"
+    }
+  ],
+  "dialogos": [
+    {
+      "ator": "debinha-crianca",
+      "fala": "Vou vender na porta da minha casa!",
+      "tomada": "fala-debinha-exp-fin-18",
+      "retiming": [
+        [0, 0],
+        [0.3, 0.35],
+        [0.71, 0.78],
+        [0.81, 0.94],
+        [1.96, 1.02],
+        [2.03, 1.37],
+        [2.11, 1.56],
+        [2.21, 1.88],
+        [2.41, 2.58],
+        [2.67, 2.67]
+      ]
+    }
+  ],
+  "som": {
+    "ambiente": "jardim",
+    "volume": 0.38,
+    "efeitos": []
+  }
+}
