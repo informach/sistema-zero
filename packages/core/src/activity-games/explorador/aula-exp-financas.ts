@@ -22,6 +22,13 @@ const painel = z.discriminatedUnion('tipo', [
     colunas: nomes,
     narracao: z.array(xexplanation).min(2).max(3).readonly(),
     linhas: z.tuple([linha, linha]).readonly(),
+    /** A segunda pergunta pode mudar os dados sem revelar a resposta. */
+    mudanca: z
+      .strictObject({
+        consulta: xshortText,
+        linhas: z.tuple([linha, linha]).readonly(),
+      })
+      .optional(),
     pergunta: xshortText,
     opcoes: nomes,
   }),
@@ -89,7 +96,9 @@ const logica = defineExplorador(
       if (
         t.tipo === 'quadro' &&
         (t.narracao.length !== t.colunas.length ||
-          t.linhas.some((l) => l.length !== 1 + t.colunas.length))
+          [...t.linhas, ...(t.mudanca?.linhas ?? [])].some(
+            (l) => l.length !== 1 + t.colunas.length,
+          ))
       )
         return [['painel'], 'Cada coluna precisa de dois registros.']
       if (t.tipo === 'pares' && t.figuras && t.figuras.length !== t.itens.length)

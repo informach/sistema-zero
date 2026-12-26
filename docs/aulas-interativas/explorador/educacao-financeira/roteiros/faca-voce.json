@@ -289,14 +289,18 @@
         "config": {
           "leituras": [
             "Duas caixas iguais de suco. Compare com a entrega. Onde o total é menor? Loja A ou Loja B.",
-            "A, por 10 ou B, por 14 ou As duas empatam."
+            "Entrega grátis. Loja A, dez reais. Loja B, catorze reais. Qual custa menos? Ou elas empatam?"
           ],
-          "figura": "juice",
+          "figura": "caixaSuco",
           "consulta": "Duas caixas iguais de suco. Compare com a entrega.",
           "painel": {
             "tipo": "quadro",
             "colunas": ["Preço", "Entrega", "Total"],
             "linhas": [["Loja A", "10", "+ 6", "16"], ["Loja B", "14", "+ 0", "14"]],
+            "mudanca": {
+              "consulta": "Agora as duas lojas entregam de graça. Compare os preços.",
+              "linhas": [["Loja A", "10", "+ 0", "?"], ["Loja B", "14", "+ 0", "?"]]
+            },
             "pergunta": "Onde o total é menor?",
             "opcoes": ["Loja A", "Loja B"],
             "narracao": [
@@ -316,7 +320,7 @@
       },
       {
         "cena": 8,
-        "prompt": "Avance semana a semana até a meta.",
+        "prompt": "Toque na 1ª semana e depois na 2ª. Quando Dedé chega a 6 fichas?",
         "hints": [
           "Procure dois números iguais na mesma coluna.",
           "Nessa semana não entra nenhuma ficha."
@@ -325,14 +329,18 @@
         "config": {
           "leituras": [
             "O livro custa 6 fichas. Já há 2 no cofrinho. Dedé guarda mais 2 por semana. Quando Dedé alcança a meta? Hoje ou Na 1ª semana ou Na 2ª semana.",
-            "Termina antes ou Leva mais uma semana."
+            "Na segunda semana, Dedé tem quatro fichas. Ele termina antes ou leva mais uma semana?"
           ],
-          "figura": "pig",
+          "figura": "metaLivro",
           "consulta": "O livro custa 6 fichas. Já há 2 no cofrinho. Dedé guarda mais 2 por semana.",
           "painel": {
             "tipo": "quadro",
             "colunas": ["Hoje", "1ª semana", "2ª semana"],
             "linhas": [["Guardou", "2", "4", "6"], ["Meta", "6", "6", "6"]],
+            "mudanca": {
+              "consulta": "Na primeira semana Dedé não guarda nada. Na segunda, guarda mais duas fichas.",
+              "linhas": [["Guardou", "2", "2", "4"], ["Meta", "6", "6", "6"]]
+            },
             "pergunta": "Quando Dedé alcança a meta?",
             "opcoes": ["Hoje", "Na 1ª semana", "Na 2ª semana"],
             "narracao": [
@@ -345,7 +353,7 @@
         },
         "inicio": [2],
         "ajuste": "Procure a coluna em que o guardado fica igual à meta.",
-        "depois": "E se Dedé pular uma semana e depois continuar?",
+        "depois": "Se Dedé não guardar nada na primeira semana, o que muda?",
         "fim": 1,
         "tente": "O preço continua em seis. Um depósito ficou para depois.",
         "explanation": "São dois depósitos de duas fichas. Com uma pausa, Dedé chega às seis na terceira semana."

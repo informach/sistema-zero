@@ -180,7 +180,7 @@ A mochila nova é um desejo: dá para querer e esperar. Necessidade é o que faz
 
 Duas caixas iguais de suco. Compare com a entrega. Onde o total é menor? Loja A ou Loja B.
 
-A, por 10 ou B, por 14 ou As duas empatam.
+Entrega grátis. Loja A, dez reais. Loja B, catorze reais. Qual custa menos? Ou elas empatam?
 
 Duas caixas iguais de suco. Compare com a entrega. Preço. Loja A, 10. Loja B, 14.
 
@@ -206,7 +206,7 @@ Com entrega, B custava dois reais a menos. Com frete grátis nas duas, A custa q
 
 O livro custa 6 fichas. Já há 2 no cofrinho. Dedé guarda mais 2 por semana. Quando Dedé alcança a meta? Hoje ou Na 1ª semana ou Na 2ª semana.
 
-Termina antes ou Leva mais uma semana.
+Na segunda semana, Dedé tem quatro fichas. Ele termina antes ou leva mais uma semana?
 
 O livro custa 6 fichas. Já há 2 no cofrinho. Dedé guarda mais 2 por semana. Hoje. Guardou, 2. Meta, 6.
 
@@ -214,7 +214,7 @@ O livro custa 6 fichas. Já há 2 no cofrinho. Dedé guarda mais 2 por semana. H
 
 2ª semana. Guardou, 6. Meta, 6. Quando Dedé alcança a meta? Hoje ou Na 1ª semana ou Na 2ª semana.
 
-Avance semana a semana até a meta.
+Toque na 1ª semana e depois na 2ª. Quando Dedé chega a 6 fichas?
 
 Procure dois números iguais na mesma coluna.
 
@@ -224,7 +224,7 @@ Dedé contou os lugares vazios do cofrinho e guardou fichas toda semana. Avance 
 
 Procure a coluna em que o guardado fica igual à meta.
 
-E se Dedé pular uma semana e depois continuar?
+Se Dedé não guardar nada na primeira semana, o que muda?
 
 O preço continua em seis. Um depósito ficou para depois.
 

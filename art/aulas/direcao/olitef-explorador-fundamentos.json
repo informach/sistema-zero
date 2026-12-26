@@ -1587,7 +1587,7 @@
           "ancora": "Debinha vai fazer um piquenique",
           "alvo": "cena",
           "mecanismo": "aparecer",
-          "detalhe": "Debinha com uma cesta de piquenique e um balão com a caixa de suco. Helena entra pela esquerda."
+          "detalhe": "Debinha e Helena com a cesta, a caixa de suco e a maçã."
         },
         {
           "ancora": "Debinha vai fazer um piquenique",
@@ -1636,7 +1636,7 @@
           "ancora": "Dez é menos que catorze, eu levo a da loja A!",
           "alvo": "zappy",
           "mecanismo": "mover",
-          "detalhe": "O Zappy pousa no toldo da loja A, longe das etiquetas, e fala; as etiquetas 10 e 14 continuam paradas.",
+          "detalhe": "O Zappy fala ao lado da loja A. Os dois preços continuam visíveis.",
           "manterOrigemVisivel": true
         },
         {
@@ -1648,7 +1648,7 @@
           "ancora": "tem mais um número embaixo do preço",
           "alvo": "caminhao-entrega",
           "mecanismo": "aparecer",
-          "detalhe": "Aproximar a etiqueta da loja A: embaixo, um caminhãozinho de entrega com 6."
+          "detalhe": "Mostrar o caminhãozinho com mais seis reais embaixo do preço da loja A."
         },
         {
           "ancora": "tem mais um número embaixo do preço",
@@ -1666,7 +1666,7 @@
           "ancora": "Vamos juntar na loja A",
           "alvo": "quadro-tres-colunas",
           "mecanismo": "contar",
-          "detalhe": "Quadro com preço, entrega e total, uma coluna por vez. Na contagem a partir do dez, o número falado aparece grande e uma ficha acende a cada um, até dezesseis.",
+          "detalhe": "Quadro com preço, entrega e total, uma coluna por vez. A cada número depois do dez, acende uma ficha. A contagem fica ao lado das fichas. Só o dezesseis entra no total.",
           "manterOrigemVisivel": true
         },
         {
@@ -1676,16 +1676,10 @@
           "expressao": "atencao"
         },
         {
-          "ancora": "Vamos juntar na loja A",
-          "alvo": "debinha-crianca",
-          "pose": "contar-dedos",
-          "expressao": "atencao"
-        },
-        {
           "ancora": "qual loja custa menos?",
           "alvo": "quadro-tres-colunas",
           "mecanismo": "lugar vazio pulsando",
-          "detalhe": "Totais 16 e 14 lado a lado, na mesma escala. Pausa de 3 s."
+          "detalhe": "Totais 16 e 14 um embaixo do outro, na mesma escala. Pausa de 3 s."
         },
         {
           "ancora": "qual loja custa menos?",
@@ -1737,7 +1731,7 @@
     {
       "clipe": "olitef-explorador-fundamentos-a04-p02",
       "aula": 4,
-      "duracaoEstimadaS": 62,
+      "duracaoEstimadaS": 83,
       "elenco": ["helena", "dede-crianca"],
       "cenario": "estante-cofrinho",
       "objetos": [
@@ -1765,7 +1759,7 @@
           "transicao": "continuidade"
         },
         {
-          "ancora": "O dinheiro que a gente coloca para juntar se chama depósito",
+          "ancora": "Aqui, vamos brincar de fazer um depósito no cofrinho",
           "plano": "medio-da-professora",
           "transicao": "continuidade"
         },
@@ -1786,7 +1780,7 @@
           "ancora": "Dedé quer um livro de dinossauros",
           "alvo": "cena",
           "mecanismo": "aparecer",
-          "detalhe": "Dedé diante da estante; o livro com seis contornos de ficha ao lado. Helena entra pela esquerda."
+          "detalhe": "Dedé mostra o livro de seis fichas e o cofrinho com duas."
         },
         {
           "ancora": "Dedé quer um livro de dinossauros",
@@ -1804,13 +1798,13 @@
           "ancora": "Olha o cofrinho com seis lugares",
           "alvo": "cofrinho-seis-lugares",
           "mecanismo": "aparecer",
-          "detalhe": "Cofrinho transparente visto de frente, seis lugares em fila, dois com ficha."
+          "detalhe": "Cofrinho de lado com seis janelas em fila, duas com ficha."
         },
         {
           "ancora": "Mostre nos dedos.",
           "alvo": "cofrinho-seis-lugares",
           "mecanismo": "lugar vazio pulsando",
-          "detalhe": "Os lugares vazios pulsam devagar, todos juntos. Pausa de 4 s."
+          "detalhe": "As quatro janelas vazias ficam sem destaque até a resposta. Pausa de 4 s."
         },
         {
           "ancora": "Mostre nos dedos.",
@@ -1851,7 +1845,7 @@
           "ancora": "Toda semana eu vou guardar mais duas fichas!",
           "alvo": "calendario-semanas",
           "mecanismo": "aparecer",
-          "detalhe": "Dedé fala, com duas fichas na mão; uma faixa de calendário com hoje, primeira semana e segunda semana aparece embaixo do cofrinho."
+          "detalhe": "Dedé fala. Duas fichas aparecem sobre a fenda do cofrinho e as semanas ficam abaixo dele."
         },
         {
           "ancora": "Toda semana eu vou guardar mais duas fichas!",
@@ -1861,7 +1855,7 @@
           "tom": "[confident, clear, unhurried voice]"
         },
         {
-          "ancora": "O dinheiro que a gente coloca para juntar se chama depósito",
+          "ancora": "Aqui, vamos brincar de fazer um depósito no cofrinho",
           "alvo": "helena",
           "pose": "apresentar",
           "expressao": "satisfeita"
@@ -1870,14 +1864,14 @@
           "ancora": "Na primeira semana, mais dois lugares se enchem",
           "alvo": "ficha",
           "mecanismo": "mover",
-          "detalhe": "Duas fichas entram juntas pela fenda e ocupam o terceiro e o quarto lugares; a primeira semana ganha um traço.",
+          "detalhe": "Duas fichas ocupam o terceiro e o quarto lugares. A primeira semana fica amarela.",
           "manterOrigemVisivel": true
         },
         {
           "ancora": "Com o plano, dá para descobrir o dia do livro",
           "alvo": "calendario-semanas",
           "mecanismo": "aparecer",
-          "detalhe": "A faixa do calendário inteira, com o livro numa nuvem de pensamento sobre Dedé."
+          "detalhe": "A faixa do calendário inteira, com o livro acima do cofrinho."
         },
         {
           "ancora": "Com o plano, dá para descobrir o dia do livro",
@@ -1895,7 +1889,7 @@
           "ancora": "Agora é a sua vez!",
           "alvo": "calendario-semanas",
           "mecanismo": "troca de estado",
-          "detalhe": "O cofrinho volta a ter dois lugares cheios, e o calendário volta para hoje, com a seta de avançar."
+          "detalhe": "O quadro das lojas destaca os botões Entrega e Total. Depois o cofrinho volta a duas fichas. No quadro da meta, aparecem os botões da primeira e da segunda semana, sem mostrar a solução."
         },
         {
           "ancora": "Agora é a sua vez!",
@@ -1904,10 +1898,10 @@
           "expressao": "satisfeita"
         }
       ],
-      "terminaEm": "Cofrinho com dois lugares cheios e o calendário em hoje, com a seta de avançar; nenhuma semana marcada.",
+      "terminaEm": "Quadro das semanas sem a resposta, com o cofrinho em duas fichas.",
       "titulo": "Quanto falta e em quanto tempo?",
       "origem": "docs/aulas-interativas/explorador/educacao-financeira/producao-flat2d/cenas.json",
-      "direcao": "Cofrinho com dois lugares cheios e o calendário em hoje, com a seta de avançar; nenhuma semana marcada.",
+      "direcao": "Quadro das semanas sem a resposta, com o cofrinho em duas fichas.",
       "locutor": "helena"
     },
     {
