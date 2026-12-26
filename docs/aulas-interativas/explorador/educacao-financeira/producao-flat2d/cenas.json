@@ -5317,7 +5317,7 @@
     {
       "clipe": "olitef-explorador-fundamentos-a15-p01",
       "aula": 15,
-      "duracaoEstimadaS": 65,
+      "duracaoEstimadaS": 68,
       "elenco": ["helena", "dede-crianca"],
       "cenario": "computador-casa",
       "objetos": [
@@ -5471,7 +5471,7 @@
     {
       "clipe": "olitef-explorador-fundamentos-a15-p02",
       "aula": 15,
-      "duracaoEstimadaS": 52,
+      "duracaoEstimadaS": 57,
       "elenco": ["helena", "debinha-crianca"],
       "cenario": "vitrine-banco",
       "objetos": [
@@ -5621,7 +5621,7 @@
     {
       "clipe": "olitef-explorador-fundamentos-a15-p03",
       "aula": 15,
-      "duracaoEstimadaS": 68,
+      "duracaoEstimadaS": 90,
       "elenco": ["helena", "debinha-crianca"],
       "cenario": "cartoes-setas",
       "objetos": [

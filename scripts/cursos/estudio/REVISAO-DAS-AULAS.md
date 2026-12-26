@@ -81,3 +81,9 @@ Consulte as [regras de montagem e os testes por jogo](../../../docs/aulas-intera
 | Caminho do MP4, legenda, ZIP reaberto e links conferidos | |
 | Problema encontrado, correção na fonte e outros vídeos verificados | |
 | Limitações ou pendências antes da publicação | |
+
+## Conferência da entrega
+
+Rode `python -B scripts/cursos/estudio/conferir_cortes.py "pasta da unidade"` com Python 3.11 ou superior e FFmpeg. Use a pasta da montagem que contém `unidade.json`. Para conferir as cópias, acrescente `--video "aula.mp4" --legenda "aula.pt-BR.vtt" --pacote "aula.zip"` com os caminhos de entrega.
+
+O objetivo continua sendo uma pausa de três segundos entre partes. O verificador sinaliza para revisão um silêncio medido abaixo de 2,9 s ou margem inferior a 1,3 s de cada lado até o áudio ou a legenda. Confira de ouvido as emendas e os efeitos e reabra o editável. A comparação de arquivos exige as cópias originais, antes da edição.

@@ -760,11 +760,11 @@ A família de Dedé comprou o Educa+, um título público para os estudos. Quand
 
 Sim, a vaga é certa ou Não, ele só ajuda a pagar.
 
-A família de Dedé comprou o Educa+, um título público para os estudos. Antes. Família, Guarda. Dedé, Cresce.
+A família de Dedé comprou o Educa+, um título público para os estudos. Antes. Família, Guarda. Mesada, ainda não.
 
-5 anos. Família, Recebe por mês. Dedé, Estuda.
+5 anos. Família, Recebe por mês. Mesada, todo mês.
 
-Depois. Família, Já recebeu. Dedé, Terminou. Quando o dinheiro volta mês a mês? Antes dos estudos ou Durante 5 anos ou Para sempre.
+Depois. Família, Já recebeu. Mesada, acabou. Quando o dinheiro volta mês a mês? Antes dos estudos ou Durante 5 anos ou Para sempre.
 
 Avance os anos do Educa+.
 
@@ -786,7 +786,7 @@ CDB é empréstimo para um banco. Título público é empréstimo para o governo
 
 Desconto ou Renda fixa ou Frete.
 
-Siga a seta e mostre quem devolve.
+Toque no cartão e em quem devolve o dinheiro.
 
 Quem pegou emprestado é quem devolve.
 
@@ -802,7 +802,7 @@ Lembre dos três bilhetes de Debinha, com a regra combinada no começo.
 
 O CDB e os títulos públicos são renda fixa: a regra do ganho é combinada no começo. O que muda é quem pegou emprestado e precisa devolver.
 
-Os três são títulos públicos. Cada nome conta uma regra. Cartões. Segue a Selic, Taxa decidida antes, Segue os preços e soma mais. Grupos. Tesouro Prefixado, Tesouro IPCA+, Tesouro Selic.
+Os três são títulos públicos. Cada nome conta uma regra. Cartões. Segue a Selic, Taxa decidida antes, IPCA mais uma taxa fixa. Grupos. Tesouro Prefixado, Tesouro IPCA+, Tesouro Selic.
 
 Só depois ou No dia da compra.
 
@@ -1380,7 +1380,7 @@ Renda fixa
 
 Frete
 
-Segue os preços e soma mais
+IPCA mais uma taxa fixa
 
 Só depois
 

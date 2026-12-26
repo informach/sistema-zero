@@ -5,6 +5,7 @@ import { ZappyOuvirButton } from '../../../zappy-ouvir-button'
 import { useFaiscaDrag } from '../faisca-game-kit'
 import art from '../vila/art.json'
 import bilhetes from './bilhetes-vila.json'
+import educa from './educa-vila.json'
 import juros from './juros-vila.json'
 import metade from './metade-vila.json'
 import moedas from './moedas-vila.json'
@@ -21,6 +22,7 @@ import { useMoverFicha } from './use-mover-ficha'
 
 type Props = ExploradorGameProps<'aula_exp_financas'>
 const grupos = {
+  ...educa,
   ...tesouro,
   ...trocas,
   ...moedas,
