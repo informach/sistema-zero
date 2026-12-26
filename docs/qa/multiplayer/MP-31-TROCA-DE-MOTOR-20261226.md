@@ -1,7 +1,9 @@
 # MP-31: a troca de motor do Multiplayer (26/12/2026)
 
 Branch `feat/multiplayer-mp31-troca-de-motor-20261226` (worktree `D:/sz-mp-mp31-20261226`), base
-`origin/staging` `31cbbf1ac4`. Bun 1.3.11, Windows x64.
+`origin/staging` `31cbbf1ac4`, com a `origin/staging` `74f8a75ca1` juntada por merge (`54fe008c0f`).
+Bun 1.3.11, Windows x64. Commits: `9d9a51aa32` (Core), `dd42e8b53b` (Estúdio), `908308e536` (só a
+versão do motor muda); o código provado é o de `908308e536`, e este recibo vem no commit seguinte.
 
 ## Levantamento: o que a MP-31 já tinha e o que faltava
 
@@ -41,6 +43,7 @@ demanda (como `multiplayerProject.ts`) e não toca no código da criança. A aç
 
 - **Pares:** mesma linguagem e mesma dimensão. Jogo 2D ↔ Jogo 2D Avançado; Jogo 3D, Jogo 3D
   Avançado e Mundo 3D; Turtle, Pygame Zero, pygame-ce e Raylib 2D. O Raylib 3D não tem par.
+  Só a versão do mesmo motor mudar também é uma troca: nada sai e os nomes do próprio motor ficam.
 - **Mapa explícito (registro versão 2, `engineSwitch`):** `from`, `to`, `ids` (cada id da cópia
   anterior para o MESMO id: peças, objetos, ações, valores compartilhados, objetivos, fases, equipes,
   formas de colisão e as quatro vagas) e `removed` (o que era do motor antigo: `aventura-`/`map-` no
@@ -104,11 +107,38 @@ Testes que falharam antes e passam depois, um arquivo por vez (sandbox desligado
 | Arquivo | Antes | Depois |
 | --- | --- | --- |
 | `packages/core/tests/studio-project-multiplayer.test.ts` | 7 passam, 2 falham (v2 recusada; versão 2 lida como futura) | 9 passam |
-| `packages/studio/src/core/multiplayer-engine-switch.test.ts` | falha (módulo da troca ausente) | 10 passam |
-| `packages/studio/src/state/multiplayerEngineSwitchFlows.test.ts` | falha (ação do store ausente) | 3 passam |
+| `packages/studio/src/core/multiplayer-engine-switch.test.ts` | falha (módulo da troca ausente); o caso "só a versão muda" falhou sem a correção de `908308e536` (10 passam, 1 falha) | 11 passam |
+| `packages/studio/src/state/multiplayerEngineSwitchFlows.test.ts` | não executado antes: escrito junto com a ação do store, que não existia (`switchMultiplayerEngine`) | 3 passam |
 
-Regressões, um arquivo por vez: `src/core/multiplayer-project.test.ts` (19), `src/state/multiplayerProjectFlows.test.ts`
-(20), `src/project-migrations/multiplayer.test.ts` (10).
+Regressões, um arquivo por vez, antes e depois do merge da staging:
 
-Tipos: os arquivos novos e mexidos conferidos isoladamente com o `tsc` do Estúdio; o `typecheck` completo
-roda no CI.
+- registro e fluxos do Multiplayer: `src/core/multiplayer-project.test.ts` (19),
+  `src/state/multiplayerProjectFlows.test.ts` (20; uma execução logo depois do merge terminou com
+  "1 error" entre testes, sem falha de asserção, e as três seguintes passaram inteiras: fica com o CI),
+  `src/project-migrations/multiplayer.test.ts` (10);
+- projetos antigos (cursos gravados): `src/project-migrations/realCorpusMigration.test.ts` (3),
+  `src/project-migrations/migration.test.ts` (15), `src/state/projectValidation.test.ts` (12);
+- Core: `tests/studio-project-document.test.ts` (16), `tests/studio-content-fingerprint-v2.test.ts`
+  (5, a impressão do conteúdo sem registro igual), `src/studio/classic-shell.test.ts` (18).
+
+Gerados: `bun run --cwd packages/studio-runtime gen:validation-profile` (o esquema do documento entra nos
+contratos Python do runtime: `python-playtest`, `python-sdk-curation`, `python-source-analysis` e a
+impressão do perfil); `check:validation-profile` verde depois do merge. O SDK do Multiplayer
+(`multiplayer-client`) não usa o registro do documento, então o manifesto MP-53 não muda; motores,
+adaptadores e bootstraps também não mudaram.
+
+Tipos: os arquivos novos e mexidos (troca, registro, store e os quatro testes do Estúdio; o esquema e
+o teste do Core) conferidos isoladamente com o `tsc` de cada pacote, sem erro; o `typecheck` completo
+roda no CI. Biome limpo nos arquivos mexidos.
+
+Comandos (sandbox desligado, um por vez):
+
+```bash
+cd packages/core && bun test tests/studio-project-multiplayer.test.ts
+cd packages/studio && bun test src/core/multiplayer-engine-switch.test.ts
+cd packages/studio && bun test src/state/multiplayerEngineSwitchFlows.test.ts
+bun run --cwd packages/studio-runtime check:validation-profile
+```
+
+CI completo (`ci.yml`) na ponta da branch, numa ref `qa/multiplayer-mp31-20261226-*`; o número da
+execução fica no relatório da entrega.

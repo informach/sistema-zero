@@ -13,6 +13,7 @@ Recibo: `docs/qa/multiplayer/MP-31-TROCA-DE-MOTOR-20261226.md`. O que não pode 
 - **Pares:** mesma linguagem e mesma dimensão (Jogo 2D ↔ Jogo 2D Avançado; Jogo 3D, Jogo 3D Avançado e
   Mundo 3D; Turtle, Pygame Zero, pygame-ce e Raylib 2D). O resto é recusado com o lugar ("na
   configuração da partida em 🧩 Meus moldes") e o que trocar, terminando em "Nada mudou.".
+  Só a versão do mesmo motor mudar também passa pela troca: nada sai e os nomes do próprio motor ficam.
 - **Mapa explícito e estável (registro versão 2):** `engineSwitch.ids` leva cada id da cópia anterior
   (peças, objetos, ações, valores, objetivos, fases, equipes, formas e as quatro vagas) ao MESMO id;
   `engineSwitch.removed` lista o que era do motor antigo (prefixos `aventura-`/`map-` do Jogo 2D
@@ -27,7 +28,7 @@ Recibo: `docs/qa/multiplayer/MP-31-TROCA-DE-MOTOR-20261226.md`. O que não pode 
   (`compiledMultiplayerRecord`) gravam a versão 1 e encerram a troca.
 - **Versões:** registro sem troca continua versão 1, byte a byte igual (impressão do conteúdo igual).
   Versão 3 ou mais é formato futuro ("atualize a página"), também dentro do anterior guardado.
-- Testes: `src/core/multiplayer-engine-switch.test.ts` (compilação real) e
+- Testes: `src/core/multiplayer-engine-switch.test.ts` (compilação real), com o caso de só a versão mudar, e
   `src/state/multiplayerEngineSwitchFlows.test.ts` (store, IndexedDB, arquivo levado); Core:
   `core/tests/studio-project-multiplayer.test.ts`.
 
