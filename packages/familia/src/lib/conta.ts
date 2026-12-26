@@ -10,7 +10,7 @@ import type { AdultProfilePreferences } from '@sistemazero/core/profiles'
 import { FAMILIA_ROUTES } from '@/lib/familia-routes'
 import type { Read } from '@/lib/home-data'
 import type { AmbassadorEnrollmentView, UserView } from '@/lib/types'
-import { WELCOME_PURPOSE_LABELS } from '@/lib/welcome-purposes'
+import { welcomePurposeLabel } from '@/lib/welcome-purposes'
 
 /**
  * A Conta da Mesa da família (lote 6, 16/12/2026, prancha `Conta`). Só regras puras e tipos: o
@@ -82,15 +82,11 @@ export function voceNoSistemaZero(read: Read<BoasVindasLidas>): VoceNoSistemaZer
   if (read.state !== 'ok') return { kind: 'falhou' }
   const { welcomePurposes, welcomeAudience } = read.value
   const emOrdem = Boolean(welcomePurposes?.length)
-  const escolhidas: FamilyWelcomePurpose[] = emOrdem
-    ? [...new Set(welcomePurposes)]
-    : FAMILY_WELCOME_PURPOSES.filter((purpose) =>
-        purposesForWelcomeAudience(welcomeAudience).has(purpose),
-      )
+  const escolhidas = [...purposesForWelcomeAudience(welcomeAudience, welcomePurposes)]
   if (escolhidas.length === 0) return { kind: 'sem-resposta' }
   const rotular = (purpose: FamilyWelcomePurpose) => ({
     purpose,
-    rotulo: WELCOME_PURPOSE_LABELS[purpose],
+    rotulo: welcomePurposeLabel(purpose, welcomeAudience),
   })
   return {
     kind: 'respostas',

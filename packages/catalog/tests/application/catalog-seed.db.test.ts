@@ -64,17 +64,23 @@ describe.skipIf(!url)('Catalog seed PostgreSQL adapter', () => {
         return row ? offers.findById(row.id) : null
       },
     }
-    expect(await db.select().from(productRows)).toHaveLength(0)
+    // A 0020 publica a Escola de Pais antes do seed geral. Preservar esses seis pares.
+    const parentProducts = await db.select().from(productRows)
+    const parentOffers = await db.select().from(offerRows)
+    expect(parentProducts).toHaveLength(6)
+    expect(parentOffers).toHaveLength(6)
     for (const mode of ['plan', 'status'] as const)
       expect((await runCatalogSeed(mode, ports)).created).toEqual([])
-    expect(await db.select().from(productRows)).toHaveLength(0)
-    expect(await db.select().from(offerRows)).toHaveLength(0)
+    expect(await db.select().from(productRows)).toEqual(parentProducts)
+    expect(await db.select().from(offerRows)).toEqual(parentOffers)
     const applied = await runCatalogSeed('apply', ports)
     expect(applied.outcome).toBe('complete')
     expect(applied.created).toHaveLength(38)
-    expect(await db.select().from(productRows)).toHaveLength(22)
-    expect(await db.select().from(offerRows)).toHaveLength(16)
+    expect(await db.select().from(productRows)).toHaveLength(22 + parentProducts.length)
+    expect(await db.select().from(offerRows)).toHaveLength(16 + parentOffers.length)
     expect((await runCatalogSeed('apply', ports)).created).toEqual([])
+    expect(await db.select().from(productRows)).toEqual(expect.arrayContaining(parentProducts))
+    expect(await db.select().from(offerRows)).toEqual(expect.arrayContaining(parentOffers))
     const studio = await products.findBySku('estudio-completo')
     const offer = await offers.findBySlug('estudio-completo')
     if (!studio || !offer) throw new Error('Missing seeded product/offer')

@@ -51,18 +51,17 @@ export async function migrateMembersTestDatabase(
     migration.sql.some((statement) => statement.includes('CREATE TABLE "members"."access_grants"')),
   )
   if (boundary < 0) throw new Error('Migration de concessões não encontrada.')
-  await apply(history.slice(0, boundary))
   if (upgrade) {
     // O índice da tag no journal é o mesmo da migration devolvida por readMigrationFiles.
     const journal = JSON.parse(
       readFileSync(path.join(options.migrationsFolder, 'meta/_journal.json'), 'utf8'),
     ) as { entries: { tag: string }[] }
     const target = journal.entries.findIndex((entry) => entry.tag === upgrade.beforeTag)
-    if (target < boundary || journal.entries.length !== history.length)
+    if (target < 0 || journal.entries.length !== history.length)
       throw new Error(`Migration ${upgrade.beforeTag} fora do histórico da prova de upgrade.`)
-    await apply(history.slice(boundary, target))
+    await apply(history.slice(0, target))
     await upgrade.run(connection)
-  }
+  } else await apply(history.slice(0, boundary))
   await migrate(connection.db, options)
   await migrate(connection.db, options)
 }

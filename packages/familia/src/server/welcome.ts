@@ -85,7 +85,7 @@ export function createWelcomeRoute(deps: WelcomeDeps) {
         body.data
       // Com as marcações, a resposta é a derivada delas (a mesma regra do Auth).
       const welcomeAudience = welcomePurposes
-        ? welcomeAudienceForPurposes(new Set(welcomePurposes))
+        ? welcomeAudienceForPurposes(new Set(welcomePurposes), body.data.welcomeAudience)
         : body.data.welcomeAudience
       // O nome antes: o Auth confere o apelido contra o nome completo ATUAL do dono.
       if (firstName !== session.firstName || lastName !== session.lastName) {

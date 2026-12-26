@@ -8,6 +8,11 @@ para produzir o hash do arquivo atual.
 |---|---|---:|---|---:|
 |0059-original.sql.raw|452e1a86fd6f141755e8c49f37fa6c6cecba1776,0059_amused_retro_girl.sql|807|f53c45b632b72b800916840432781e6a1ddd6d1af76d5aec5f87fef2ae556519|1785800400000|
 |0091-retirada.sql.raw|5572ba3fc8e46cdbfc96c8eec52917e6b377b1c5,0091_sai_o_apoio_das_secoes.sql; blob72015325015a26b98bf559b0fcb9e8fe11f129f6|681|5cc54dbe3b41a559b3d7674b6ef1064c92c3737717e4f342516fc83f63d387f9|1789814273530|
+|0178-molda-production.sql.raw|c2daf84abfe12b1d2a76958e01c0cf344b55c596,0178_molda_lesson.sql|146|cfd7250ab7e06d3e4c365f1034c3d8bd34b7f8f918fa2a7a21e4d4af8ebccdb3|1796110731368|
+
+A 0178 da produção só explica um registro extra depois de aplicar a 0179
+atual de forma independente e confirmar os dois valores nos enums do Members.
+A 0178 atual de tempo de uso continua obrigatória.
 
 O incidente73b02d57ea37bb3cd62f586df32d9758f934d67a corrigiu o carimbo da0059
 para1785800400000 e acrescentou IF NOT EXISTS ao DDL. A combinação SQL original

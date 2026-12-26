@@ -196,6 +196,14 @@ describe('boas-vindas do adulto', () => {
     }
   })
 
+  test('adiar mantém as escolhas e leva ao Início sem exigir cadastro', async () => {
+    const { route, saveIdentity } = setup()
+    const choices = { welcomeAudience: 'child_later', welcomePurposes: ['criar', 'acompanhar'] }
+    const result = await route.POST(request(choices))
+    expect(await result.json()).toMatchObject({ next: '/' })
+    expect(saveIdentity).toHaveBeenCalledWith(expect.objectContaining(choices))
+  })
+
   test('o próximo passo segue só a resposta', () => {
     expect(welcomeDestination('just_me')).toBe('/')
     expect(welcomeDestination('child_later')).toBe('/')
@@ -261,6 +269,18 @@ describe('boas-vindas: o passo 3', () => {
       }),
     )
   }
+
+  test('acompanhar mais tarde aparece após marcar e permite mudar de ideia', async () => {
+    install(() => Response.json({}))
+    renderWelcome()
+    fireEvent.click(screen.getByText('Acompanhar uma criança'))
+    fireEvent.click(screen.getByRole('radio', { name: /Mais tarde/ }))
+    expect(screen.queryByText(/o próximo passo é cadastrar/)).toBeNull()
+    expect(screen.getByText(/pode cadastrar a criança depois/)).toBeTruthy()
+    fireEvent.click(screen.getByRole('radio', { name: 'Agora' }))
+    expect(screen.getByText(/o próximo passo é cadastrar/)).toBeTruthy()
+    await waitFor(() => expect(calls.length).toBeGreaterThan(0))
+  })
 
   test('os três passos à vista; a preferência mexida vale na hora e grava depois do nome', async () => {
     install(() => Response.json({ platform: { version: 1, largeText: true } }))

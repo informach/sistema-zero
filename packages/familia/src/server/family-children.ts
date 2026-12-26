@@ -18,16 +18,15 @@ export type FamilyChildProfile = {
 
 /**
  * As crianças da família (proposta Família 1.8): "A semana do filho" no Início e "Acompanhar" na
- * Jornada. Só quem pode ver a área dos pais; o diretório que falha devolve a lista vazia (a página
- * segue sem a parte das crianças). As fotos são melhor esforço e só quando pedidas.
+ * Jornada. Só quem pode ver a área dos pais; o diretório que falha devolve null para permitir nova tentativa. As fotos são melhor esforço e só quando pedidas.
  */
 export async function readFamilyChildren(
   session: SessionUser | null,
   { photos = true }: { photos?: boolean } = {},
-): Promise<FamilyChildProfile[]> {
+): Promise<FamilyChildProfile[] | null> {
   if (!session || !canViewParentArea(session)) return []
   const directory = await readParentLearnerDirectory().catch(() => null)
-  if (directory?.kind !== 'ok') return []
+  if (directory?.kind !== 'ok') return null
   // Os dois formatos: a criança convertida para a guarda nova (07/12/2026) também é acompanhada.
   const { legacy, guarded } = parentDirectoryGroups(directory.value)
   const children = [

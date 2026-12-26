@@ -36,7 +36,8 @@ export function Vazio({
   children?: ReactNode
 }) {
   const Titulo = nivel === 2 ? 'h2' : nivel === 3 ? 'h3' : 'p'
-  const botao = 'sz-btn-outline min-h-11 px-4 text-[0.85rem]'
+  const botao =
+    'sz-btn-outline min-h-11 max-w-full whitespace-normal text-center [overflow-wrap:anywhere] px-4 text-[0.85rem]'
   return (
     <div
       data-sz-vazio=""

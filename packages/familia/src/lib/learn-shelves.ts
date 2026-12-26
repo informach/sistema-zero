@@ -46,12 +46,17 @@ export function learnCoursesOf(
 }
 
 /** Acrescenta os cursos para pais depois dos da vitrine adulta, sem repetir curso. */
-export function withParentCourses(
-  courses: readonly LearnCourse[],
-  parents: readonly LearnCourse[],
-): LearnCourse[] {
-  const ids = new Set(courses.map((course) => course.courseId))
-  return [...courses, ...parents.filter((course) => !ids.has(course.courseId))]
+export function withParentCourses<T extends { courseId: string }>(
+  courses: readonly T[],
+  parents: readonly T[],
+): T[] {
+  const byId = new Map<string, T>()
+  for (const list of [courses, parents]) {
+    for (const course of list) {
+      if (!byId.has(course.courseId)) byId.set(course.courseId, course)
+    }
+  }
+  return [...byId.values()]
 }
 
 /** A prateleira "Para pais": os cursos para pais, na ordem do catálogo. */
@@ -166,6 +171,7 @@ export function bandTrackCards(view: LearnerTracksView | null): BandTrackCard[] 
 
 /** O que o "Continuar" do Início lê de cada curso de Meus cursos. */
 export interface ContinueCourseInput {
+  accessReason?: string
   courseSlug: string
   continueLessonId: string | null
   progress: { completedLessons: number; totalLessons: number }
@@ -177,29 +183,33 @@ function continueState(course: ContinueCourseInput): 'continue' | 'start' | null
   return course.continueLessonId !== null || completedLessons > 0 ? 'continue' : 'start'
 }
 
-/**
- * O próximo curso do Início (lote FC1, 07/12/2026: sem a Jornada). Segue a ORDEM DAS TRILHAS do
- * adulto (as da faixa Realizador e as livres, na ordem da leitura do members): o primeiro item
- * curso ainda não feito que a pessoa tem. Sem trilha (ou sem curso dela entre os da pessoa), o
- * continuar de sempre: o primeiro curso em andamento, senão o primeiro a começar. Curso concluído
- * ou sem aulas não é alvo.
- */
+// Avulso já iniciado vem primeiro. Depois vale a ordem das trilhas, mas uma
+// compra ainda por começar tem prioridade sobre uma trilha também não iniciada.
+// Sem trilha, retomar antes de começar. Concluídos e cursos vazios nunca entram.
 export function nextTrackCourse<T extends ContinueCourseInput>(
   view: LearnerTracksView | null,
   courses: readonly T[],
 ): T | null {
+  const bought = courses.filter((course) => course.accessReason === 'direct-purchase')
+  const resume = bought.find((course) => continueState(course) === 'continue')
+  if (resume) return resume
+  const purchase = bought.find((course) => continueState(course) === 'start')
   if (view) {
     const bySlug = new Map(courses.map((course) => [course.courseSlug, course]))
     for (const track of [...view.official, ...view.free]) {
       for (const item of track.items) {
         if (item.done || item.kind !== 'course' || !item.slug) continue
         const course = bySlug.get(item.slug)
-        if (course && continueState(course)) return course
+        if (!course) continue
+        const state = continueState(course)
+        if (state === 'continue') return course
+        if (state === 'start') return purchase ?? course
       }
     }
   }
   return (
     courses.find((course) => continueState(course) === 'continue') ??
+    purchase ??
     courses.find((course) => continueState(course) === 'start') ??
     null
   )

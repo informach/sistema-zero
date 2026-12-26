@@ -14,7 +14,7 @@ test.beforeEach(async ({ page }) => {
   if (new URL(page.url()).pathname === '/boas-vindas') {
     await page.getByRole('textbox', { name: 'Apelido público' }).fill('Criador de teste')
     await page.getByText('Criar jogos eu mesmo', { exact: true }).click()
-    await page.getByRole('button', { name: 'Continuar', exact: true }).click()
+    await page.getByRole('button', { name: 'Começar', exact: true }).click()
   }
   await expect(page).toHaveURL(/\/$/)
   await expect(page.getByText('Quem vai criar hoje?', { exact: true })).toHaveCount(0)

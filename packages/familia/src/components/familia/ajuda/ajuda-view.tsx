@@ -108,20 +108,44 @@ export function AjudaView({
         </section>
       ) : null}
 
-      <details className="sz-card px-5 py-3">
-        <summary className="cursor-pointer py-2 font-bold">
-          Como recuperar uma criação da criança?
-        </summary>
-        <p className="mt-2">
-          Em Minha família, abra o perfil da criança e escolha <strong>Criações</strong>. Procure
-          entre os itens retirados o jogo do Estúdio, o desenho do Pinta, o modelo do Molda ou a
-          ideia do Pensa. Clique em <strong>Trazer de volta</strong>.
-        </p>
-        <p className="mt-2">
-          Quem pode tomar decisões pelo perfil tem 30 dias a partir de “Tirar daqui” para recuperar
-          um item salvo na conta. Trabalhos salvos só no aparelho não aparecem aqui.
-        </p>
-      </details>
+      {leitura.criancas.state === 'ok' && !leitura.criancas.value.length ? (
+        <details className="sz-card px-5 py-3">
+          <summary className="cursor-pointer py-2 font-bold">
+            Onde encontro os cursos que comprei?
+          </summary>
+          <p className="mt-2">
+            Entre com o e-mail da compra e abra{' '}
+            <Link className="sz-link" href={FAMILIA_ROUTES.aprender}>
+              Aprender
+            </Link>
+            . Para encontrar um curso, digite parte do nome em <strong>Buscar curso</strong>. Você
+            pode estudar sem cadastrar uma criança.
+          </p>
+          <p className="mt-2">
+            Se o curso não aparecer, confira o pagamento em{' '}
+            <Link className="sz-link" href={FAMILIA_ROUTES.compras}>
+              Compras e assinatura
+            </Link>
+            . Se o pagamento estiver confirmado e o acesso ainda estiver no prazo, fale com a equipe
+            abaixo.
+          </p>
+        </details>
+      ) : (
+        <details className="sz-card px-5 py-3">
+          <summary className="cursor-pointer py-2 font-bold">
+            Como recuperar uma criação da criança?
+          </summary>
+          <p className="mt-2">
+            Em Minha família, abra o perfil da criança e escolha <strong>Criações</strong>. Procure
+            entre os itens retirados o jogo do Estúdio, o desenho do Pinta, o modelo do Molda ou a
+            ideia do Pensa. Clique em <strong>Trazer de volta</strong>.
+          </p>
+          <p className="mt-2">
+            Quem pode tomar decisões pelo perfil tem 30 dias a partir de “Tirar daqui” para
+            recuperar um item salvo na conta. Trabalhos salvos só no aparelho não aparecem aqui.
+          </p>
+        </details>
+      )}
 
       <div className="sz-flat sz-parte-aprender flex items-start gap-3.5 bg-(--parte-aprender-suave) px-5 py-4.5">
         <span className="sz-ico sz-ico-forte">
