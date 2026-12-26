@@ -17170,7 +17170,7 @@
       "clipe": "criacao-de-jogos-explorador-a07-p03",
       "aula": 7,
       "titulo": "Por cima do cachorro",
-      "duracaoEstimadaS": 117,
+      "duracaoEstimadaS": 121,
       "elenco": ["helena"],
       "cenario": "estudio-cena-viva",
       "objetos": [
@@ -17209,7 +17209,7 @@
           "alvo": "seta-do-andar"
         },
         {
-          "ancora": "Eu toco em Começo, o botão azul.",
+          "ancora": "Eu toco em Começo, o botão branco com a setinha que volta.",
           "plano": "detalhe",
           "alvo": "botao-comeco"
         },
@@ -17269,7 +17269,7 @@
           "alvo": "gaveta-mover"
         },
         {
-          "ancora": "Toque em Começo, o botão azul.",
+          "ancora": "Toque em Começo, o botão branco com a setinha que volta.",
           "plano": "detalhe",
           "alvo": "botao-comeco"
         },
@@ -17358,14 +17358,14 @@
           "detalhe": "A seta do segundo Andar, a da direita, ganha um contorno. No palco, uma linha tracejada sai do foguete na mesma inclinação, até a estrela. Tempo de ver: 2,5 s sem fala."
         },
         {
-          "ancora": "Eu toco em Começo, o botão azul.",
+          "ancora": "Eu toco em Começo, o botão branco com a setinha que volta.",
           "alvo": "helena",
           "pose": "escuta",
           "pausaS": 2,
           "junto": true
         },
         {
-          "ancora": "Eu toco em Começo, o botão azul.",
+          "ancora": "Eu toco em Começo, o botão branco com a setinha que volta.",
           "alvo": "botao-comeco",
           "mecanismo": "contorno-progressivo",
           "detalhe": "A mão toca em Começo, o botão branco com a letra azul, em cima do palco, ao lado de Parar. O foguete volta para a casa dele, na mesa. Tempo de ver: 2 s sem fala."
@@ -17514,14 +17514,14 @@
           "detalhe": "A mão toca no bloco Andar. Ele encaixa embaixo do primeiro Andar. A câmera mostra a gaveta e a mesa juntas. Tempo de ver: 2 s sem fala."
         },
         {
-          "ancora": "Toque em Começo, o botão azul.",
+          "ancora": "Toque em Começo, o botão branco com a setinha que volta.",
           "alvo": "helena",
           "pose": "escuta",
           "pausaS": 2,
           "junto": true
         },
         {
-          "ancora": "Toque em Começo, o botão azul.",
+          "ancora": "Toque em Começo, o botão branco com a setinha que volta.",
           "alvo": "botao-comeco",
           "mecanismo": "contorno-progressivo",
           "detalhe": "A mão toca em Começo, o botão branco com a letra azul, em cima do palco, ao lado de Parar. O foguete volta para a casa dele, na mesa. Tempo de ver: 2 s sem fala."
@@ -18553,7 +18553,7 @@
       "clipe": "criacao-de-jogos-explorador-a07-p06",
       "aula": 7,
       "titulo": "A missão do seu jeito",
-      "duracaoEstimadaS": 189,
+      "duracaoEstimadaS": 191,
       "elenco": ["helena", "dede-crianca", "debinha-crianca"],
       "cenario": "estudio-cena-viva",
       "objetos": [
@@ -18580,7 +18580,7 @@
           "alvo": "foguete"
         },
         {
-          "ancora": "Para mexer na mesa, o jogo precisa parar. Eu toco em Começo, o botão azul com a setinha que volta.",
+          "ancora": "Para mexer na mesa, o jogo precisa parar. Eu toco em Começo, o botão branco com a setinha que volta.",
           "plano": "detalhe",
           "alvo": "botao-comeco"
         },
@@ -18639,7 +18639,7 @@
           "alvo": "mesa"
         },
         {
-          "ancora": "Toque em Começo, o botão azul.",
+          "ancora": "Toque em Começo, o botão branco com a setinha que volta.",
           "plano": "detalhe",
           "alvo": "botao-comeco"
         },
@@ -18723,14 +18723,14 @@
           "detalhe": "O Estúdio com o jogo inteiro. O foguete pousa, e a festa toca. Tempo de ver: 2 s sem fala."
         },
         {
-          "ancora": "Para mexer na mesa, o jogo precisa parar. Eu toco em Começo, o botão azul com a setinha que volta.",
+          "ancora": "Para mexer na mesa, o jogo precisa parar. Eu toco em Começo, o botão branco com a setinha que volta.",
           "alvo": "helena",
           "pose": "escuta",
           "pausaS": 2,
           "junto": true
         },
         {
-          "ancora": "Para mexer na mesa, o jogo precisa parar. Eu toco em Começo, o botão azul com a setinha que volta.",
+          "ancora": "Para mexer na mesa, o jogo precisa parar. Eu toco em Começo, o botão branco com a setinha que volta.",
           "alvo": "botao-comeco",
           "mecanismo": "contorno-progressivo",
           "detalhe": "A mão toca em Começo, o botão branco com a letra azul, em cima do palco, ao lado de Parar. O jogo para, e o foguete volta para a primeira casa. Tempo de ver: 2 s sem fala."
@@ -18873,14 +18873,14 @@
           "detalhe": "O quarto Andar some, e a estrela volta ao primeiro lugar. Tempo de ver: 1,5 s sem fala."
         },
         {
-          "ancora": "Toque em Começo, o botão azul.",
+          "ancora": "Toque em Começo, o botão branco com a setinha que volta.",
           "alvo": "helena",
           "pose": "escuta",
           "pausaS": 2,
           "junto": true
         },
         {
-          "ancora": "Toque em Começo, o botão azul.",
+          "ancora": "Toque em Começo, o botão branco com a setinha que volta.",
           "alvo": "botao-comeco",
           "mecanismo": "contorno-progressivo",
           "detalhe": "A mão toca em Começo, o botão branco com a letra azul, em cima do palco, ao lado de Parar. O foguete está na primeira casa. Tempo de ver: 2 s sem fala."
