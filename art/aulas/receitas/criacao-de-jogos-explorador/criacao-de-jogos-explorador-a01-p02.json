@@ -1866,6 +1866,13 @@
           "y": 685.12,
           "duracao": 0.5,
           "arco": 0
+        },
+        {
+          "em": 124.106,
+          "x": 1411.96,
+          "y": 1400,
+          "duracao": 0.02,
+          "arco": 0
         }
       ],
       "bordaLivre": true,
@@ -2089,6 +2096,13 @@
           "x": 1750.68,
           "y": 1185.48,
           "duracao": 0.5,
+          "arco": 0
+        },
+        {
+          "em": 165.0393,
+          "x": 1750.68,
+          "y": 1400,
+          "duracao": 0.02,
           "arco": 0
         }
       ],
@@ -2636,7 +2650,7 @@
       "plano": "proximo",
       "alvo": "bloco-25-5",
       "zoom": 2.595,
-      "centroX": 973.2,
+      "centroX": 941.6,
       "centroY": 408.8,
       "entradaS": 0,
       "saidaS": 0,
@@ -2834,7 +2848,7 @@
       "plano": "proximo",
       "alvo": "bloco-17-6",
       "zoom": 2.595,
-      "centroX": 973.2,
+      "centroX": 941.6,
       "centroY": 408.8,
       "entradaS": 0,
       "saidaS": 0,
@@ -2891,9 +2905,9 @@
     {
       "plano": "proximo",
       "alvo": "contorno-verificar45-6",
-      "zoom": 3.429,
-      "centroX": 1520.8,
-      "centroY": 750.4,
+      "zoom": 3.983,
+      "centroX": 1560.0,
+      "centroY": 768.8,
       "entradaS": 0.85,
       "saidaS": 0,
       "compor": [
