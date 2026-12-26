@@ -308,7 +308,8 @@
   border-radius: 10px;
   background: white;
 }
-.ix-regras {
+.ix-regras,
+.ix-convites {
   display: grid;
   gap: 10px;
   width: 100%;
@@ -388,6 +389,9 @@
   max-width: 100%;
 }
 .ix-livro {
+  font-size: 0.88em;
+  gap: 9px;
+  line-height: 1.31;
   border-color: #b4722d;
   background: #fff9df;
   max-width: 360px;
@@ -801,11 +805,6 @@
   width: min(70%, 84px);
 }
 /* O convite de agora, os botões dele e o mural. */
-.ix-convites {
-  display: grid;
-  gap: 10px;
-  width: 100%;
-}
 .ix-clube .ix-convites .ix-convite {
   margin: 0;
   padding: 8px 14px;
@@ -909,35 +908,25 @@
     grid-column: 2;
     grid-row: 2 / 4;
   }
-  .ix-clube .ix-lab > :is(.ix-lugares, .ix-previsao) {
-    grid-row: 3;
-  }
-  .ix-clube .ix-lab > :is(.ix-pecas, .ix-regras) {
-    grid-row: 4;
-  }
-  .ix-clube .ix-lab > .ix-aviso {
-    grid-row: 5;
-  }
-  .ix-clube .ix-lab > .ix-controles {
-    grid-row: 6;
-  }
-  .ix-clube .ix-oficina > .ix-convite {
+  .ix-clube .ix-oficina > .ix-convite,
+  .ix-clube .ix-lab > .ix-escolhas-ouvir {
     grid-row: 2;
   }
+  .ix-clube .ix-lab > :is(.ix-lugares, .ix-previsao),
   .ix-clube .ix-oficina > .ix-par.ix-editor {
     grid-row: 3;
   }
+  .ix-clube .ix-lab > :is(.ix-pecas, .ix-regras),
   .ix-clube .ix-oficina > .ix-trilha {
     grid-row: 4;
   }
+  .ix-clube .ix-lab > .ix-aviso,
   .ix-clube .ix-oficina > :is(.ix-par:not(.ix-editor), .ix-feito) {
     grid-row: 5;
   }
+  .ix-clube .ix-lab > .ix-controles,
   .ix-clube .ix-oficina > :is(.ix-ouvir, .ix-escolhas-ouvir) {
     grid-row: 6;
-  }
-  .ix-clube .ix-lab > .ix-escolhas-ouvir {
-    grid-row: 2;
   }
   .ix-clube .ix-lab > .ix-aviso {
     margin: 0;
@@ -978,11 +967,6 @@
   max-width: 64ch;
   line-height: 1.52;
   font-weight: 650;
-}
-.ix-livro {
-  font-size: 0.88em;
-  gap: 9px;
-  line-height: 1.31;
 }
 .ix-livro > * + * {
   border-top: 1px solid #c79757;
@@ -1026,9 +1010,7 @@
   width: 10%;
   color: #22607c;
 }
-.ix-clube .ix-digital > svg:last-child {
-  width: 36%;
-}
+.ix-clube .ix-digital > svg:last-child,
 .ix-clube .ix-sinal > svg:nth-child(3) {
   width: 36%;
 }
