@@ -1,0 +1,542 @@
+{
+  "versao": 1,
+  "cenario": "clube-vila-rua",
+  "esperaViva": true,
+  "atores": [
+    {
+      "id": "helena",
+      "x": 222,
+      "y": 135,
+      "escala": 1.1
+    },
+    {
+      "id": "debinha-crianca",
+      "x": 1659,
+      "y": 184,
+      "escala": 1.07,
+      "de": "O jornal da Vila",
+      "ate": "Agora é a sua vez"
+    }
+  ],
+  "pecas": [
+    {
+      "arte": "clube-vila-taxa-cartaz",
+      "id": "taxa-cartaz",
+      "x": 680,
+      "y": 311,
+      "escala": 1,
+      "de": "Lembra do cartaz",
+      "ate": "O jornal da Vila"
+    },
+    {
+      "arte": "clube-vila-jornalvila",
+      "id": "jornalvila",
+      "x": 691,
+      "y": 217,
+      "escala": 2.56,
+      "de": "O jornal da Vila",
+      "ate": "veio cheio"
+    },
+    {
+      "arte": "clube-vila-taxas-jornal",
+      "id": "taxas-jornal",
+      "x": 598,
+      "y": 300,
+      "escala": 1,
+      "de": "veio cheio",
+      "ate": "Parece sopa"
+    },
+    {
+      "arte": "clube-vila-caldo",
+      "id": "caldo",
+      "x": 694,
+      "y": 393,
+      "escala": 1.21,
+      "de": "Parece sopa",
+      "ate": "Mas cada número"
+    },
+    {
+      "arte": "clube-vila-caldo-n0",
+      "id": "caldo-n0",
+      "x": 766,
+      "y": 230,
+      "escala": 1,
+      "de": "Parece sopa",
+      "ate": "Mas cada número",
+      "mover": [
+        {
+          "em": {
+            "fala": "Parece sopa",
+            "offset": 0.0,
+            "vez": 1,
+            "fim": false
+          },
+          "x": 766,
+          "y": 394,
+          "duracao": 0.4,
+          "arco": 0
+        },
+        {
+          "em": {
+            "fala": "Parece sopa",
+            "offset": 0.75,
+            "vez": 1,
+            "fim": false
+          },
+          "x": 766,
+          "y": 375,
+          "duracao": 0.45,
+          "arco": 0
+        }
+      ]
+    },
+    {
+      "arte": "clube-vila-caldo-n1",
+      "id": "caldo-n1",
+      "x": 905,
+      "y": 230,
+      "escala": 1,
+      "de": "Parece sopa",
+      "ate": "Mas cada número",
+      "mover": [
+        {
+          "em": {
+            "fala": "Parece sopa",
+            "offset": 0.15,
+            "vez": 1,
+            "fim": false
+          },
+          "x": 905,
+          "y": 394,
+          "duracao": 0.4,
+          "arco": 0
+        },
+        {
+          "em": {
+            "fala": "Parece sopa",
+            "offset": 0.89,
+            "vez": 1,
+            "fim": false
+          },
+          "x": 905,
+          "y": 375,
+          "duracao": 0.45,
+          "arco": 0
+        }
+      ]
+    },
+    {
+      "arte": "clube-vila-caldo-n2",
+      "id": "caldo-n2",
+      "x": 1044,
+      "y": 230,
+      "escala": 1,
+      "de": "Parece sopa",
+      "ate": "Mas cada número",
+      "mover": [
+        {
+          "em": {
+            "fala": "Parece sopa",
+            "offset": 0.3,
+            "vez": 1,
+            "fim": false
+          },
+          "x": 1044,
+          "y": 394,
+          "duracao": 0.4,
+          "arco": 0
+        },
+        {
+          "em": {
+            "fala": "Parece sopa",
+            "offset": 1.03,
+            "vez": 1,
+            "fim": false
+          },
+          "x": 1044,
+          "y": 375,
+          "duracao": 0.45,
+          "arco": 0
+        }
+      ]
+    },
+    {
+      "arte": "clube-vila-taxas-jornal",
+      "id": "numeros",
+      "x": 598,
+      "y": 300,
+      "escala": 1,
+      "de": "Mas cada número",
+      "ate": "Alguns acompanham"
+    },
+    {
+      "arte": "clube-vila-maca-preco",
+      "id": "maca-preco",
+      "x": 720,
+      "y": 193,
+      "escala": 1.4,
+      "de": "Alguns acompanham",
+      "ate": "Outros acompanham"
+    },
+    {
+      "arte": "clube-vila-basket",
+      "id": "basket",
+      "x": 801,
+      "y": 442,
+      "escala": 2.6,
+      "de": "Eles ficam com o desenho de uma cesta",
+      "ate": "Outros acompanham"
+    },
+    {
+      "arte": "clube-vila-dois-bancos",
+      "id": "dois-bancos",
+      "x": 601,
+      "y": 209,
+      "escala": 1.67,
+      "de": "Outros acompanham",
+      "ate": "Olha este cartão"
+    },
+    {
+      "arte": "clube-vila-setas-banco",
+      "id": "setas-banco",
+      "x": 841,
+      "y": 489,
+      "escala": 1.31,
+      "de": "Eles ficam com o desenho de uma seta",
+      "ate": "Olha este cartão"
+    },
+    {
+      "arte": "clube-vila-pergunta-ipca",
+      "id": "pergunta-ipca",
+      "x": 805,
+      "y": 194,
+      "escala": 1,
+      "de": "Olha este cartão",
+      "ate": "Para os outros",
+      "mover": [
+        {
+          "em": {
+            "fala": "Para a cesta porque",
+            "offset": 0.29,
+            "vez": 1,
+            "fim": false
+          },
+          "x": 538,
+          "y": 196,
+          "duracao": 0.57,
+          "arco": 0
+        }
+      ]
+    },
+    {
+      "arte": "clube-vila-basket",
+      "id": "grupo-precos",
+      "x": 544,
+      "y": 419,
+      "escala": 2.47,
+      "de": "Olha este cartão",
+      "ate": "Agora é a sua vez"
+    },
+    {
+      "arte": "clube-vila-setas-banco",
+      "id": "grupo-juros",
+      "x": 1114,
+      "y": 416,
+      "escala": 1.42,
+      "de": "Olha este cartão",
+      "ate": "Agora é a sua vez"
+    },
+    {
+      "arte": "clube-vila-tipo-preco",
+      "id": "tipo-preco",
+      "x": 520,
+      "y": 722,
+      "escala": 1,
+      "de": {
+        "fala": "Para a cesta porque",
+        "offset": 0.29,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": "Agora é a sua vez"
+    },
+    {
+      "arte": "clube-vila-tipo-juro",
+      "id": "tipo-juro",
+      "x": 1089,
+      "y": 722,
+      "escala": 1,
+      "de": "Para os outros",
+      "ate": "Agora é a sua vez"
+    },
+    {
+      "arte": "clube-vila-bread",
+      "id": "bread",
+      "x": 577,
+      "y": 240,
+      "escala": 1.31,
+      "de": "Para os outros",
+      "ate": "Agora é a sua vez"
+    },
+    {
+      "arte": "clube-vila-bank",
+      "id": "bank",
+      "x": 1149,
+      "y": 199,
+      "escala": 1.49,
+      "de": "Para os outros",
+      "ate": "Agora é a sua vez"
+    },
+    {
+      "arte": "clube-vila-coluna-cdi-0",
+      "id": "coluna-cdi-0",
+      "x": 578,
+      "y": 169,
+      "escala": 1,
+      "de": "Toque em Combinado",
+      "ate": "Compare as fichas",
+      "seca": true
+    },
+    {
+      "arte": "clube-vila-coluna-cdi-1",
+      "id": "coluna-cdi-1",
+      "x": 578,
+      "y": 169,
+      "escala": 1,
+      "de": "Compare as fichas",
+      "ate": "Depois atenção",
+      "seca": true
+    },
+    {
+      "arte": "clube-vila-coluna-cdi-2",
+      "id": "coluna-cdi-2",
+      "x": 578,
+      "y": 169,
+      "escala": 1,
+      "de": "Depois atenção",
+      "ate": "No jogo dos cartões",
+      "seca": true
+    },
+    {
+      "arte": "clube-vila-moldura-cdi",
+      "id": "moldura-cdi",
+      "x": 722,
+      "y": 598,
+      "escala": 1,
+      "de": "Toque em Combinado",
+      "ate": "Compare as fichas"
+    },
+    {
+      "arte": "clube-vila-jogo-taxas",
+      "id": "jogo-taxas",
+      "x": 589,
+      "y": 140,
+      "escala": 1,
+      "de": "No jogo dos cartões",
+      "seca": true
+    },
+    {
+      "arte": "clube-vila-cerca-quatro",
+      "id": "cerca-quatro",
+      "x": 654,
+      "y": 149,
+      "escala": 1,
+      "de": "No jogo dos cartões",
+      "ate": "e depois no grupo"
+    },
+    {
+      "arte": "clube-vila-cerca-taxas",
+      "id": "cerca-taxas",
+      "x": 603,
+      "y": 442,
+      "escala": 1,
+      "de": "e depois no grupo",
+      "ate": "Quando separar"
+    },
+    {
+      "arte": "clube-vila-cerca-confirma",
+      "id": "cerca-confirma",
+      "x": 813,
+      "y": 716,
+      "escala": 1,
+      "de": "toque em Conferir"
+    }
+  ],
+  "camera": [
+    {
+      "alvo": "helena",
+      "plano": "medio-da-professora",
+      "zoom": 2.22,
+      "centroX": 951,
+      "centroY": 307,
+      "entradaS": 0,
+      "saidaS": 0,
+      "ate": "Lembra do cartaz",
+      "compor": [
+        {
+          "ids": ["helena"],
+          "dx": 722,
+          "dy": -66,
+          "escala": 1
+        }
+      ]
+    },
+    {
+      "alvo": "coluna-cdi-0",
+      "plano": "detalhe",
+      "zoom": 1.3,
+      "centroX": 960,
+      "centroY": 480,
+      "entradaS": 0,
+      "saidaS": 0,
+      "de": "Toque em Combinado",
+      "ate": "Compare as fichas",
+      "compor": [
+        {
+          "ids": ["helena", "debinha-crianca"],
+          "ocultar": true,
+          "firme": true
+        }
+      ]
+    },
+    {
+      "alvo": "coluna-cdi-1",
+      "plano": "detalhe",
+      "zoom": 1.3,
+      "centroX": 960,
+      "centroY": 480,
+      "entradaS": 0,
+      "saidaS": 0,
+      "de": "Compare as fichas",
+      "ate": "Depois atenção",
+      "compor": [
+        {
+          "ids": ["helena", "debinha-crianca"],
+          "ocultar": true,
+          "firme": true
+        }
+      ]
+    },
+    {
+      "alvo": "coluna-cdi-2",
+      "plano": "detalhe",
+      "zoom": 1.3,
+      "centroX": 960,
+      "centroY": 480,
+      "entradaS": 0,
+      "saidaS": 0,
+      "de": "Depois atenção",
+      "ate": "No jogo dos cartões",
+      "compor": [
+        {
+          "ids": ["helena", "debinha-crianca"],
+          "ocultar": true,
+          "firme": true
+        }
+      ]
+    },
+    {
+      "alvo": "jogo-taxas",
+      "plano": "detalhe",
+      "zoom": 1.22,
+      "centroX": 960,
+      "centroY": 486,
+      "entradaS": 0,
+      "saidaS": 0,
+      "de": "No jogo dos cartões",
+      "compor": [
+        {
+          "ids": ["helena", "debinha-crianca"],
+          "ocultar": true,
+          "firme": true
+        }
+      ]
+    }
+  ],
+  "gestos": [
+    {
+      "ator": "debinha-crianca",
+      "em": "Parece sopa",
+      "pose": "e-agora",
+      "segundos": 1.74
+    },
+    {
+      "ator": "helena",
+      "em": "dois tipos",
+      "pose": "mostrar-dois",
+      "segundos": 1.36
+    },
+    {
+      "ator": "helena",
+      "em": "Ele vai para",
+      "pose": "escuta",
+      "segundos": 4.99,
+      "junto": true
+    },
+    {
+      "ator": "debinha-crianca",
+      "em": "Ele vai para",
+      "pose": "pensar",
+      "segundos": 4.82,
+      "junto": true
+    },
+    {
+      "ator": "helena",
+      "em": "Agora é a sua vez",
+      "pose": "apresentar",
+      "segundos": 1.18
+    }
+  ],
+  "situacoes": [
+    {
+      "acao": "O anúncio do banco retoma o CDI.",
+      "ilustracao": "taxa-cartaz"
+    },
+    {
+      "acao": "Debinha encontra números na sopa.",
+      "ilustracao": "caldo"
+    },
+    {
+      "acao": "A maçã tem preço.",
+      "ilustracao": "maca-preco"
+    },
+    {
+      "acao": "O empréstimo tem juros.",
+      "ilustracao": "dois-bancos"
+    },
+    {
+      "acao": "O cartão se junta à cesta após a resposta.",
+      "ilustracao": "pergunta-ipca"
+    },
+    {
+      "acao": "O novo dia muda o valor de referência.",
+      "ilustracao": "coluna-cdi-2"
+    },
+    {
+      "acao": "Os quatro cartões e os dois grupos aparecem na ordem da atividade.",
+      "ilustracao": "jogo-taxas"
+    }
+  ],
+  "dialogos": [
+    {
+      "ator": "debinha-crianca",
+      "fala": "Parece sopa de números!",
+      "tomada": "fala-debinha-exp-fin-13",
+      "retiming": [
+        [0, 0],
+        [0.14, 0.1],
+        [0.54, 0.65],
+        [0.88, 0.78],
+        [1.07, 1.18],
+        [1.27, 1.38],
+        [2.06, 2.14],
+        [2.48, 2.48]
+      ]
+    }
+  ],
+  "som": {
+    "ambiente": "jardim",
+    "volume": 0.38,
+    "efeitos": []
+  }
+}

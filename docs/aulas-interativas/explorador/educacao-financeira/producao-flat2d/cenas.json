@@ -4604,7 +4604,7 @@
     {
       "clipe": "olitef-explorador-fundamentos-a13-p01",
       "aula": 13,
-      "duracaoEstimadaS": 69,
+      "duracaoEstimadaS": 82,
       "elenco": ["helena", "debinha-crianca", "zappy"],
       "cenario": "vitrine-banco",
       "objetos": [
@@ -4665,7 +4665,7 @@
           "expressao": "atencao"
         },
         {
-          "ancora": "que vem o CDI",
+          "ancora": "que a gente costuma chamar de CDI",
           "alvo": "seta-emprestimo",
           "mecanismo": "contorno progressivo",
           "detalhe": "A sigla CDI aparece em cima da seta entre os dois bancos."
@@ -4783,7 +4783,7 @@
     {
       "clipe": "olitef-explorador-fundamentos-a13-p02",
       "aula": 13,
-      "duracaoEstimadaS": 62,
+      "duracaoEstimadaS": 75,
       "elenco": ["helena", "debinha-crianca"],
       "cenario": "mesa-cartoes",
       "objetos": [

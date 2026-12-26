@@ -646,11 +646,11 @@ Um dos cartões diz que segue a Selic. Que nome você deu a ele?
 
 A pós-fixada segue outro número, e aqui ela segue a Selic. Na prefixada, o número já estava decidido e não muda.
 
-O CDI rendeu 10 fichas. Cada combinado segue uma parte dele. Qual combinado rende a metade do CDI? 100% do CDI ou 50% do CDI.
+No jogo, o CDI rendeu 10 fichas em um dia. Compare os ganhos. Qual combinado rende a metade do CDI? 100% do CDI ou 50% do CDI.
 
-100 fichas ou 1 ficha ou 20 fichas.
+Agora o CDI rendeu vinte fichas. Cem fichas, uma ficha ou vinte fichas.
 
-O CDI rendeu 10 fichas. Cada combinado segue uma parte dele. CDI. 100% do CDI, 10. 50% do CDI, 10.
+No jogo, o CDI rendeu 10 fichas em um dia. Compare os ganhos. CDI. 100% do CDI, 10. 50% do CDI, 10.
 
 Combinado. 100% do CDI, 10. 50% do CDI, 5. Qual combinado rende a metade do CDI? 100% do CDI ou 50% do CDI.
 
@@ -664,7 +664,7 @@ Cem por cento do CDI é render o mesmo que ele, lado a lado. Avance uma coluna p
 
 A metade de dez é cinco. Procure essa linha.
 
-Em outro ano, o CDI rendeu 20 fichas. Quanto rende 100% do CDI?
+Em outro dia, o CDI rendeu 20 fichas. Quanto rende 100% do CDI?
 
 Cem por cento do CDI anda lado a lado com ele. Quanto o CDI rendeu?
 
