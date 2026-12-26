@@ -18,6 +18,7 @@ import {
   resolveProfileAllowance,
 } from '@sistemazero/member-shell/lib/profile-allowance'
 import type { SessionUser } from '@sistemazero/member-shell/lib/types'
+import { createLiveRoutes } from '@sistemazero/member-shell/routes/live'
 import { z } from 'zod'
 import type { ChildSchoolThread } from '@/lib/child-school'
 import { nextLessonOf } from '@/lib/course-outline'
@@ -82,10 +83,10 @@ export { homeRequest } from './home-request'
  */
 
 /**
- * As rotas BFF compostas (`server/shell.ts`), carregadas só depois da lista dos cursos: a prévia da
+ * As leituras dos responsáveis, carregadas só depois da lista dos cursos: a prévia da
  * equipe e quem só importa os tipos não montam o shell das rotas.
  */
-type Rotas = typeof import('@/server/shell')['shell']['routes']
+type Rotas = typeof import('@/server/parent-reads')['parentReads']
 
 const SETE_DIAS = 7 * 24 * 60 * 60 * 1000
 /** Quantos canais do fórum adulto e quantas conversas por canal o cartão "Na comunidade" lê. */
@@ -397,7 +398,7 @@ export async function readHome(
   const adultCourses = studyCoursesOf(collection.body)
   if (!adultCourses) return { kind: 'cursos-falharam' }
   const request = typeof requestOf === 'function' ? await requestOf() : requestOf
-  const routes: Rotas = (await import('@/server/shell')).shell.routes
+  const routes: Rotas = (await import('@/server/parent-reads')).parentReads
 
   const [
     threads,
@@ -491,7 +492,7 @@ export async function readHome(
       ? ler(
           () =>
             corpoDaRota(() =>
-              requireParentGateAccountOnly(routes.parentLive)(
+              requireParentGateAccountOnly(createLiveRoutes(shell).parentLive)(
                 new Request(new URL('/api/familia/live/enrollments', request.url), {
                   headers: request.headers,
                   signal: request.signal,

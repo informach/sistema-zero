@@ -224,47 +224,47 @@ mock.module('@/server/public-identity', () => ({
       ? null
       : { nickname: 'Lua', welcomeAudience: 'just_me', nicknameModerated: false, version: 1 },
 }))
-mock.module('@/server/shell', () => ({
-  shell: {
-    routes: {
-      childrenStats: {
-        GET: async () =>
-          json('stats', {
-            children: criancas
-              .filter((child) => !falha(`stats:${child.id}`))
-              .map((child, index) => dashboard(child.id, index)),
-            ...(criancas.some((child) => falha(`stats:${child.id}`))
-              ? {
-                  pendingProfileIds: criancas
-                    .filter((c) => falha(`stats:${c.id}`))
-                    .map((c) => c.id),
-                }
-              : {}),
-          }),
-      },
-      parentReportPrefs: {
-        GET: async () => json('prefs', { disabled: false, nextSendAt: '2026-12-18T20:00:00.000Z' }),
-      },
-      parentChildUsage: {
-        GET: rota('usage', () => ({
-          usage: {
-            todaySeconds: 600,
-            days: [{ day: '2026-12-15', seconds: 600 }],
-            weekSeconds: 600,
-            activeDays: 1,
-          },
-        })),
-      },
-      parentChildControls: {
-        GET: rota('controls', () => ({ controls: { dailyLimitMinutes: 90 } })),
-      },
-      parentLive: async (request: Request, context: { params: Promise<{ path: string[] }> }) => {
-        chamadas.push({ url: request.url, sessao: request.headers.get('x-sz-session') })
-        expect((await context.params).path).toEqual(['enrollments'])
-        return json('live', { programs: [], cohorts: [], sessions: [], enrollments: [] })
-      },
+mock.module('@/server/parent-reads', () => ({
+  parentReads: {
+    childrenStats: {
+      GET: async () =>
+        json('stats', {
+          children: criancas
+            .filter((child) => !falha(`stats:${child.id}`))
+            .map((child, index) => dashboard(child.id, index)),
+          ...(criancas.some((child) => falha(`stats:${child.id}`))
+            ? {
+                pendingProfileIds: criancas.filter((c) => falha(`stats:${c.id}`)).map((c) => c.id),
+              }
+            : {}),
+        }),
+    },
+    parentReportPrefs: {
+      GET: async () => json('prefs', { disabled: false, nextSendAt: '2026-12-18T20:00:00.000Z' }),
+    },
+    parentChildUsage: {
+      GET: rota('usage', () => ({
+        usage: {
+          todaySeconds: 600,
+          days: [{ day: '2026-12-15', seconds: 600 }],
+          weekSeconds: 600,
+          activeDays: 1,
+        },
+      })),
+    },
+    parentChildControls: {
+      GET: rota('controls', () => ({ controls: { dailyLimitMinutes: 90 } })),
     },
   },
+}))
+mock.module('@sistemazero/member-shell/routes/live', () => ({
+  createLiveRoutes: () => ({
+    parentLive: async (request: Request, context: { params: Promise<{ path: string[] }> }) => {
+      chamadas.push({ url: request.url, sessao: request.headers.get('x-sz-session') })
+      expect((await context.params).path).toEqual(['enrollments'])
+      return json('live', { programs: [], cohorts: [], sessions: [], enrollments: [] })
+    },
+  }),
 }))
 mock.module('@/server/shell-context', () => ({
   shell: {

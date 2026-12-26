@@ -3,7 +3,7 @@ import { redirect } from 'next/navigation'
 import { VisaoGeralFamilia } from '@/components/familia/minha-familia/visao-geral'
 import { ProfilesUnavailable } from '@/components/familia/parents/profiles-unavailable'
 import { canViewParentArea } from '@/lib/parent-view-session'
-import { homeRequest } from '@/server/home'
+import { homeRequest } from '@/server/home-request'
 import { readFamilyOverview } from '@/server/minha-familia'
 import { getSession } from '@/server/session'
 

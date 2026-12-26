@@ -41,7 +41,7 @@ import { shell } from '@/server/shell-context'
  * sessão do documento (`homeRequest`): a guarda e a recusa são as das rotas.
  */
 
-type Rotas = typeof import('@/server/shell')['shell']['routes']
+type Rotas = typeof import('@/server/parent-reads')['parentReads']
 
 export type VisaoGeralLida =
   | { kind: 'login' }
@@ -229,7 +229,7 @@ export async function readFamilyOverview(
       .filter((profile) => profile.guardian.permissions.includes('manage_consents'))
       .map((profile) => profile.profileId),
   ]
-  const routes: Rotas = (await import('@/server/shell')).shell.routes
+  const routes: Rotas = (await import('@/server/parent-reads')).parentReads
   const [avatars, grants, schools, bands, stats, limits, decisoes, guardians] = await Promise.all([
     photoIds.length ? listChildAvatarsReadonly(photoIds).catch(() => null) : null,
     grantIds.length ? listFamilyGrantsReadonly(grantIds).catch(() => null) : Promise.resolve(null),
