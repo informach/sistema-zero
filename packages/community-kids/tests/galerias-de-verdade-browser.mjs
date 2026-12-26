@@ -228,6 +228,17 @@ const TELAS = [
   ],
   [
     'molda',
+    'dentro',
+    'EdSem3D',
+    ['construtor', 'inventor', 'arquiteto', 'visionario', 'realizador'],
+    async (p) => {
+      await p.getByText('Este computador não abre o 3D').waitFor()
+      await botao(p.getByRole('dialog'), 'Voltar para o Molda').waitFor()
+    },
+    LARGURAS,
+  ],
+  [
+    'molda',
     'cheia',
     'MoldaSem3D',
     ['explorador'],
@@ -723,7 +734,12 @@ await runKidsComponentBrowser(
       // "Este computador não abre o 3D": o navegador de verdade responde que não tem o contexto.
       preparar: (contexto) =>
         contexto.addInitScript(() => {
-          if (location.protocol === 'about:' || sessionStorage.getItem('sem3d') !== '1') return
+          if (location.protocol === 'about:') return
+          if (
+            !new URLSearchParams(location.search).has('sem3d') &&
+            sessionStorage.getItem('sem3d') !== '1'
+          )
+            return
           const original = HTMLCanvasElement.prototype.getContext
           HTMLCanvasElement.prototype.getContext = function (tipo, ...resto) {
             return tipo === 'webgl2' ? null : original.call(this, tipo, ...resto)
@@ -737,7 +753,7 @@ await runKidsComponentBrowser(
           .filter((faixa) => !soFaixa || soFaixa.includes(faixa))
           .map((faixa) => ({
             nome: `${nome}-${faixa}`,
-            endereco: `faixa=${faixa}&tela=${ferramenta}&cena=${cena}`,
+            endereco: `faixa=${faixa}&tela=${ferramenta}&cena=${cena}${nome === 'EdSem3D' ? '&sem3d' : ''}`,
             toques,
             larguras,
           })),
