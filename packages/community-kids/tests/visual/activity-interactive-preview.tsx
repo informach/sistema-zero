@@ -258,7 +258,7 @@ function SimuladoPreview() {
 }
 
 /**
- * A sondagem do Realizador (`?tela=sondagem`) e a página "Diagnósticos e simulados"
+ * A sondagem do Realizador (`?tela=sondagem`) e a página "Simulados"
  * (`?tela=avaliacoes&faixa=inventor`, com `&vazia=1` ou `&falha=1`).
  */
 function SondagemPreview() {
@@ -302,9 +302,9 @@ function AvaliacoesPreview() {
       <main id="main-content" data-sz-pagina className="flex min-h-dvh flex-col">
         <KidsBand tone="creme" innerClassName="flex flex-col gap-(--fx-vao)">
           <AltoDaPagina
-            titulo="Diagnósticos e simulados"
+            titulo="Simulados"
             frase={frase}
-            fala={['Diagnósticos e simulados.', frase]}
+            fala={['Simulados.', frase]}
             voltar={{ href: '#', label: 'Voltar para a biblioteca' }}
           />
           <ListaDeAvaliacoes libraryId={BIBLIOTECA} subjectKey="previa" />

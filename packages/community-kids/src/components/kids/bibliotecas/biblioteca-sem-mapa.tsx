@@ -16,7 +16,6 @@ import { AltoDaPagina, type Volta } from '../moldura/alto-da-pagina'
 import { useFaixa } from '../moldura/faixa'
 import { Familia } from '../moldura/familia'
 import { NaoAbriu } from '../moldura/nao-abriu'
-import { useAvaliacoes } from './avaliacoes'
 import { ListaDeAtividades } from './lista-de-atividades'
 
 type Atividade = ActivityCataloguePage['items'][number]
@@ -35,16 +34,15 @@ export function BibliotecaSemMapa({
   libraryId,
   acervo,
   voltar,
-  comAvaliacoes = false,
+  avaliacoes = null,
 }: {
   libraryId: string
   acervo: Acervo
   voltar: Volta & { href: string }
-  /** O botão "Diagnósticos e simulados", quando a biblioteca tem algum. */
-  comAvaliacoes?: boolean
+  /** O endereço dos simulados desta biblioteca, quando ela tem algum. */
+  avaliacoes?: string | null
 }) {
   const faixa = useFaixa() ?? 'construtor'
-  const avaliacoes = useAvaliacoes(libraryId, comAvaliacoes)
   const { page, error, loading } = acervo
   const itens = page?.items
   const atividades = useMemo(
@@ -74,7 +72,7 @@ export function BibliotecaSemMapa({
       >
         {avaliacoes ? (
           <Botao como={Link} papel="outro" icone={ClipboardList} href={avaliacoes}>
-            Diagnósticos e simulados
+            Simulados
           </Botao>
         ) : null}
       </AltoDaPagina>

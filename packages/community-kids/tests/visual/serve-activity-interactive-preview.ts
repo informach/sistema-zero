@@ -273,7 +273,7 @@ const server = Bun.serve({
     if (path.startsWith('/api/bibliotecas/acervo/'))
       return Response.json({ items: trilhaDoNivel(ultimoNivel), hasMore: false, nextCursor: null })
     if (path === '/api/bibliotecas/tentativas') return Response.json([])
-    // "Diagnósticos e simulados": `?vazia=1` e `?falha=1` valem pela página que pediu.
+    // "Simulados": `?vazia=1` e `?falha=1` valem pela página que pediu.
     if (path === '/api/bibliotecas/avaliacoes') {
       const pagina = new URL(request.headers.get('referer') ?? url).searchParams
       if (pagina.has('falha')) return new Response('', { status: 503 })

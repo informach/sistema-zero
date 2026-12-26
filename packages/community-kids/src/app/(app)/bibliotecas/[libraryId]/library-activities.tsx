@@ -11,6 +11,8 @@ import {
 } from '@sistemazero/member-shell/components/activity-library/catalogue-page'
 import { EsperaDaFaixa } from '@sistemazero/member-shell/components/estados/estados-da-faixa'
 import { type ReactNode, useCallback, useEffect, useMemo } from 'react'
+import { adiantar } from '@/components/kids/bibliotecas/adiantado'
+import { useAvaliacoes } from '@/components/kids/bibliotecas/avaliacoes'
 import { BibliotecaSemMapa } from '@/components/kids/bibliotecas/biblioteca-sem-mapa'
 import { MapaDaVila } from '@/components/kids/bibliotecas/mapa-da-vila'
 import type { PropsDoMapaDasBibliotecas } from '@/components/kids/bibliotecas/mapa-das-bibliotecas'
@@ -40,7 +42,7 @@ export function LibraryActivities({
 }: {
   libraryId: string
   subjectKey: string
-  /** O botão "Diagnósticos e simulados": embaixo do mapa ou, sem mapa, ao lado do título. */
+  /** Procurar os simulados: o botão fica embaixo do mapa ou, sem mapa, ao lado do título. */
   comAvaliacoes?: boolean
   /** O mapa abre direto neste jogo (`?jogo=NN`, o Treinar do simulado): Matemática do Construtor em diante, Educação financeira e Computação. */
   jogo?: number | null
@@ -55,7 +57,10 @@ export function LibraryActivities({
   const saida = trilhaId
     ? { href: `/trilhas/${trilhaId}`, label: 'Voltar para a trilha' }
     : { href: '/bibliotecas', label: 'Voltar para as bibliotecas' }
-  const daBiblioteca = { libraryId, voltar: saida, final, comAvaliacoes }
+  const avaliacoes = useAvaliacoes(libraryId, comAvaliacoes)
+  const daBiblioteca = { libraryId, voltar: saida, final, avaliacoes }
+  // Antes do acervo, para os três pedidos saírem juntos.
+  useEffect(() => adiantar(libraryId), [libraryId])
   const load = useCallback(
     async (cursor: ActivityCatalogueCursor | null, signal: AbortSignal) => {
       const response = await fetch(
@@ -138,7 +143,7 @@ export function LibraryActivities({
       libraryId={libraryId}
       acervo={catalog}
       voltar={saida}
-      comAvaliacoes={comAvaliacoes}
+      avaliacoes={avaliacoes}
     />
   )
 }

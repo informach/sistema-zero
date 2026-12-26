@@ -14,7 +14,7 @@ await fingirNavegacao({
   useRouter: () => ({ push() {}, refresh() {}, back() {} }),
 })
 
-/** A biblioteca sem mapa (cartões, vazia, não veio) e a página "Diagnósticos e simulados". */
+/** A biblioteca sem mapa (cartões, vazia, não veio) e a página dos simulados. */
 const LIB = '9a1b2c3d-4e5f-4a6b-8c7d-0e1f2a3b4c5d'
 const id = (n: number) => `00000000-0000-4000-8000-${String(n).padStart(12, '0')}`
 const original = globalThis.fetch
@@ -74,10 +74,41 @@ describe('a biblioteca sem mapa', () => {
     const ver = screen.getAllByRole('link', { name: /^Ver a atividade: / })
     expect(ver).toHaveLength(2)
     expect(document.querySelectorAll('.kz-botao--seguir')).toHaveLength(0)
-    const avaliacoes = await screen.findByRole('link', { name: 'Diagnósticos e simulados' })
+    const avaliacoes = await screen.findByRole('link', { name: 'Simulados' })
     expect(avaliacoes.getAttribute('href')).toBe(`/bibliotecas/${LIB}/avaliacoes`)
     // As tentativas não vieram: nenhuma estrela, em vez de estrelas apagadas.
     expect(screen.queryAllByRole('img', { name: /estrelas/ })).toHaveLength(0)
+  })
+
+  test('o que a criança já fez e os simulados saem junto com o acervo, uma vez cada', async () => {
+    const pedidos: string[] = []
+    let chegar = (_: Response) => {}
+    globalThis.fetch = Object.assign(
+      async (entrada: Parameters<typeof fetch>[0]) => {
+        const url = entrada instanceof Request ? entrada.url : String(entrada)
+        pedidos.push(url.replace(/^.*\/api\/bibliotecas\//, '').replace(/[?/].*$/, ''))
+        if (url.includes('/acervo/')) return new Promise<Response>((ok) => (chegar = ok))
+        return url.includes('/tentativas')
+          ? Response.json([
+              {
+                attemptId: id(90),
+                activityId: id(1),
+                libraryId: LIB,
+                activityTitle: 'Mirim 1',
+                state: 'completed',
+                sharedSessionId: null,
+                updatedAt: '2026-12-25T00:00:00.000Z',
+              },
+            ])
+          : new Response('', { status: 503 })
+      },
+      { preconnect: original.preconnect },
+    )
+    biblioteca('explorador')
+    expect([...pedidos].sort()).toEqual(['acervo', 'acesso', 'avaliacoes', 'tentativas'])
+    chegar(pagina([atividade(1, 'Mirim 1')]))
+    await screen.findByRole('img', { name: /3 de 3|3 estrelas/ })
+    expect(pedidos).toHaveLength(4)
   })
 
   test('vazia, cada faixa tem a sua frase e o caminho da trilha', async () => {

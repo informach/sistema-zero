@@ -107,7 +107,7 @@ export interface PropsDoMapaDasBibliotecas {
   niveis?: readonly NivelAberto[]
   /** A prova que vem depois do mapa. */
   final?: { nome: string; href: string; feito?: boolean } | null
-  /** "Diagnósticos e simulados" desta biblioteca. */
+  /** O endereço dos simulados desta biblioteca, quando ela tem algum. */
   avaliacoes?: string | null
   caderno?: { nome: 'Caderno' | 'Diário'; abrir: () => void } | null
   adulto?: (() => void) | null
@@ -416,7 +416,7 @@ export function MapaDasBibliotecas({
         pe={
           avaliacoes ? (
             <Botao como={Link} papel="outro" icone={ClipboardList} href={avaliacoes}>
-              Diagnósticos e simulados
+              Simulados
             </Botao>
           ) : null
         }

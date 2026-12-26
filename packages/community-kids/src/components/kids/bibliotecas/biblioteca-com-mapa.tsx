@@ -6,7 +6,6 @@ import { EsperaDaFaixa } from '@sistemazero/member-shell/components/estados/esta
 import type { Materia } from '@sistemazero/ui/kids/mapa'
 import { useEffect, useState } from 'react'
 import { MapaNaoAbriu } from '../moldura/nao-abriu'
-import { useAvaliacoes } from './avaliacoes'
 import { MATERIAS } from './dados'
 import { MapaDasBibliotecas, type PropsDoMapaDasBibliotecas } from './mapa-das-bibliotecas'
 import { MAPAS, type MapaDesenhado, type NivelDoMapa } from './mapas'
@@ -34,27 +33,20 @@ async function lerDesenho(faixa: AgeBand, materia: Materia, nivel: NivelDoMapa):
 
 /**
  * O mapa de uma biblioteca com o que ele precisa buscar: o desenho da faixa, os outros níveis que a
- * pessoa tem e a prova do fim. As estrelas vêm de quem chama; até chegarem, a espera da faixa.
+ * pessoa tem e a prova do fim. As estrelas e os simulados vêm de quem chama; até chegarem, a espera da faixa.
  */
 export function BibliotecaComMapa({
   libraryId,
   jogos,
-  comAvaliacoes = false,
   ...resto
-}: Omit<
-  PropsDoMapaDasBibliotecas,
-  'titulo' | 'desenho' | 'cena' | 'niveis' | 'jogos' | 'avaliacoes'
-> & {
+}: Omit<PropsDoMapaDasBibliotecas, 'titulo' | 'desenho' | 'cena' | 'niveis' | 'jogos'> & {
   libraryId: string
-  /** Procurar os diagnósticos e simulados desta biblioteca. */
-  comAvaliacoes?: boolean
   jogos: PropsDoMapaDasBibliotecas['jogos'] | null
 }) {
   const { faixa, materia, nivel, voltar, final } = resto
   const [vez, tentar] = useState(0)
   const [desenho, setDesenho] = useState<Desenho | 'falhou' | null>(null)
   const vizinhas = useVizinhas(libraryId)
-  const avaliacoes = useAvaliacoes(libraryId, comAvaliacoes)
   // biome-ignore lint/correctness/useExhaustiveDependencies: `vez` é o "Tentar de novo"
   useEffect(() => {
     let vale = true
@@ -79,7 +71,6 @@ export function BibliotecaComMapa({
       jogos={jogos}
       niveis={vizinhas.niveis}
       final={final ?? vizinhas.final}
-      avaliacoes={avaliacoes}
     />
   )
 }

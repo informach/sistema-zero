@@ -4,7 +4,7 @@ import { ActivityAssessmentCandidatesSchema } from '@sistemazero/core/activity-l
 import { sessionFetch } from '@sistemazero/member-shell/lib/session-fetch'
 import { useEffect, useState } from 'react'
 
-/** O endereço dos diagnósticos e simulados desta biblioteca, quando ela tem algum. */
+/** O endereço dos simulados desta biblioteca, quando ela tem algum. */
 export function useAvaliacoes(libraryId: string, ligado: boolean): string | null {
   const [tem, setTem] = useState(false)
   useEffect(() => {

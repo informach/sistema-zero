@@ -46,7 +46,7 @@ export const nomeDaAvaliacao = (titulo: string) => titulo.replace(/^Avaliação 
 
 const chave = (item: ActivityAssessmentCandidate) => item.activityId
 
-/** "Diagnósticos e simulados" de uma biblioteca: quantas questões, quanto tempo e se é novidade. */
+/** Os simulados de uma biblioteca: quantas questões, quanto tempo e se é novidade. */
 export function ListaDeAvaliacoes({
   libraryId,
   subjectKey,
@@ -101,7 +101,7 @@ export function ListaDeAvaliacoes({
       </Recado>
     )
   return (
-    <section aria-label="Diagnósticos e simulados" className="flex flex-col gap-(--fx-vao)">
+    <section aria-label="Simulados" className="flex flex-col gap-(--fx-vao)">
       <Lista>
         {page.items.map((item) => {
           const nome = nomeDaAvaliacao(item.title)

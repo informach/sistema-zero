@@ -15,7 +15,7 @@ import type { NivelDoMapa } from './mapas'
 /** O que toda biblioteca passa ao mapa, sem mexer. */
 export type DaBiblioteca = Pick<
   ComponentProps<typeof BibliotecaComMapa>,
-  'libraryId' | 'voltar' | 'final' | 'comAvaliacoes'
+  'libraryId' | 'voltar' | 'final' | 'avaliacoes'
 >
 
 const ACOMPANHAR = [

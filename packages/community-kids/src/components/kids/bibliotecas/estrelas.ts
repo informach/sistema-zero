@@ -4,12 +4,11 @@ import {
   type ActivityAttemptCard,
   ActivityAttemptCardSchema,
   type ActivityPlayerView,
-  RECENT_ACTIVITY_ATTEMPTS_LIMIT,
 } from '@sistemazero/core/activity-attempts'
 import { activityLearnerTitle } from '@sistemazero/core/activity-library/activity-title'
 import { sessionFetch } from '@sistemazero/member-shell/lib/session-fetch'
 import { useEffect, useState } from 'react'
-import { z } from 'zod'
+import { oQueJaFez, pedir } from './adiantado'
 import type { ParadaDoJogo } from './dados'
 
 /** Uma missão que abre pelo endereço dela (Matemática até o Explorador e Educação financeira). */
@@ -22,7 +21,6 @@ type Andamento = Pick<ParadaDoJogo, 'estrelas' | 'rodada'>
 
 const FEITA = new Set<string>(['completed', 'closed_pending_validation'])
 const ABERTA = new Set<string>(['created', 'in_progress', 'paused', 'ready_for_review'])
-const TentativasSchema = z.object({ attempts: ActivityAttemptCardSchema.array() })
 
 /** Três rodadas e, em algumas, o desafio final. */
 const ETAPAS_DE_UM_JOGO = 4
@@ -53,24 +51,16 @@ export function andamentoDaTentativa(
   }
 }
 
-async function ler<T>(url: string, sinal: AbortSignal, schema: z.ZodType<T>): Promise<T> {
-  const resposta = await sessionFetch(url, { cache: 'no-store', signal: sinal })
-  if (!resposta.ok) throw new Error('Leitura indisponível.')
-  return schema.parse(await resposta.json())
-}
-
-/** As tentativas desta biblioteca. Uma lista cheia de recentes pode ter deixado as antigas de fora. */
+/** As tentativas desta biblioteca, sem as que são de uma turma. */
 export async function tentativas(libraryId: string, sinal: AbortSignal) {
-  const { attempts } = await ler('/api/bibliotecas', sinal, TentativasSchema)
-  const todas =
-    attempts.length < RECENT_ACTIVITY_ATTEMPTS_LIMIT
-      ? attempts
-      : await ler(
-          `/api/bibliotecas/tentativas?libraryId=${encodeURIComponent(libraryId)}`,
-          sinal,
-          ActivityAttemptCardSchema.array(),
-        )
-  return todas.filter((a) => a.libraryId === libraryId && !a.sharedSessionId)
+  const resposta = await pedir(oQueJaFez.tentativas(libraryId), {
+    cache: 'no-store',
+    signal: sinal,
+  })
+  if (!resposta.ok) throw new Error('Leitura indisponível.')
+  return ActivityAttemptCardSchema.array()
+    .parse(await resposta.json())
+    .filter((a) => a.libraryId === libraryId && !a.sharedSessionId)
 }
 
 export interface EstrelasDaBiblioteca {
