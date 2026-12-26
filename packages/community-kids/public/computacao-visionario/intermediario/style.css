@@ -2975,14 +2975,10 @@ dialog .chart {
   border: none;
   border-radius: 6px;
 }
-.feed > * i.avatarB {
-  background: #5440b8;
-}
-.feed > * i.avatarT {
-  background: #006f60;
-}
-.feed > * i.avatarM {
-  background: #9a4a0c;
+.feed img {
+  flex: none;
+  width: 2.4em;
+  height: 2.4em;
 }
 .tiles.soft span {
   background: var(--tint);
