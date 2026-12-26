@@ -576,7 +576,7 @@ export const seeds = [
         ctaButton('Ver o acompanhamento', '{{link}}'),
         divider,
         small(
-          'Para deixar de receber este resumo semanal, desligue <strong>Receber o resumo da semana por e-mail</strong> na aba <strong>Progresso</strong> da página do seu filho, em <strong>Minha família</strong>.',
+          'Para deixar de receber este e-mail, abra <strong>Minha família</strong> e escolha uma criança. Na aba <strong>Semana</strong>, desligue <strong>Resumo da semana por e-mail</strong>. A escolha vale para todas as crianças da sua conta.',
         ),
       ].join('\n'),
       footerNote:
@@ -705,7 +705,7 @@ export const seeds = [
           'Olá, {{nome}}! O acesso ao Desafio do Primeiro Jogo termina em <strong>{{data}}</strong>.',
         ),
         p(
-          'Falta uma semana. Na aba <strong>Progresso</strong> da página da criança, em <strong>Minha família</strong>, veja onde ela parou. No computador autorizado, ela entra pelo próprio perfil e segue para a próxima etapa possível, sem recomeçar.',
+          'Falta uma semana. Abra <strong>Minha família</strong>, escolha a criança e veja onde ela parou na aba <strong>Semana</strong>. No computador autorizado, ela entra pelo próprio perfil e continua de onde parou.',
         ),
         ctaButton('Ver onde a criança parou', '{{link}}'),
         fallbackLink('{{link}}'),
