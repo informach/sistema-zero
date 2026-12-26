@@ -55,6 +55,8 @@ interface CollisionAsset {
   vertices?: readonly (readonly number[])[]
   scale?: readonly number[]
   heights?: readonly number[]
+  /** O heightfield empacotado: as alturas em milímetros inteiros, separadas por vírgula. */
+  millimetres?: unknown
 }
 interface RulesShape {
   dimension?: unknown
@@ -136,10 +138,17 @@ function partsOf(asset: CollisionAsset): Omit<Game3dReplicaPart, 'rotation'>[] |
         },
       ]
     }
-    case 'heightfield': {
+    case 'heightfield':
+    case 'packed-heightfield': {
       // Terreno: a placa que ele ocupa, com a altura do ponto mais alto.
       const scale = vector(asset.scale, [1, 1, 1])
-      const top = Math.max(0, ...(asset.heights ?? []).filter(Number.isFinite)) * scale[1]
+      const heights =
+        asset.kind === 'heightfield'
+          ? (asset.heights ?? [])
+          : typeof asset.millimetres === 'string'
+            ? asset.millimetres.split(',').map((value) => Number(value) / 1000)
+            : []
+      const top = Math.max(0, ...heights.filter(Number.isFinite)) * scale[1]
       const height = Math.max(top, 0.05)
       return [
         {

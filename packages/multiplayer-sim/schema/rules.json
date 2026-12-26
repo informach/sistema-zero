@@ -1473,6 +1473,37 @@
       "required": ["kind", "id", "rows", "columns", "scale", "heights"],
       "additionalProperties": false
     },
+    "PackedHeightfieldCollisionAsset": {
+      "type": "object",
+      "properties": {
+        "kind": {
+          "const": "packed-heightfield"
+        },
+        "id": {
+          "$ref": "#/$defs/RuleId"
+        },
+        "rows": {
+          "type": "integer",
+          "minimum": 2,
+          "maximum": 65
+        },
+        "columns": {
+          "type": "integer",
+          "minimum": 2,
+          "maximum": 65
+        },
+        "scale": {
+          "$ref": "#/$defs/Vector3"
+        },
+        "millimetres": {
+          "type": "string",
+          "minLength": 3,
+          "maxLength": 50700
+        }
+      },
+      "required": ["kind", "id", "rows", "columns", "scale", "millimetres"],
+      "additionalProperties": false
+    },
     "CollisionAsset": {
       "anyOf": [
         {
@@ -1489,6 +1520,9 @@
         },
         {
           "$ref": "#/$defs/HeightfieldCollisionAsset"
+        },
+        {
+          "$ref": "#/$defs/PackedHeightfieldCollisionAsset"
         }
       ]
     },

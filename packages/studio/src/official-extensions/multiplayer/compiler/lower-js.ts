@@ -29,6 +29,11 @@ export const CAMPAIGN_NAVIGATION_METHODS: ReadonlySet<string> = new Set([
   'restartAtCheckpoint',
   'setCampaignCheckpoint',
 ])
+/**
+ * O cenário do Molda (lote D): `loadScene` e `sceneStart` dos motores 3D, guardados com o lugar no
+ * código para a recusa da partida (o kernel ainda não tem a colisão dos cenários do Molda).
+ */
+export const MOLDA_SCENE_METHODS: ReadonlySet<string> = new Set(['loadScene', 'sceneStart'])
 const STATIC_INVALID = Symbol('static-invalid')
 /** Só literais JSON (como o leitor dos blocos de aventura): nada de constante, conta ou chamada. */
 function jsonLiteral(node: t.Node, budget: { nodes: number }, depth = 0): unknown {
@@ -253,6 +258,16 @@ export function lowerJavaScript(source: string, path: string): LoweredSource {
     let childRules = inRules
     if (t.isCallExpression(node) || t.isOptionalCallExpression(node)) {
       const chain = member(node.callee)
+      const sceneMethod = chain?.[chain.length - 1]
+      if (sceneMethod && MOLDA_SCENE_METHODS.has(sceneMethod)) {
+        const first = node.arguments.find((argument) => t.isStringLiteral(argument))
+        engineCalls.push({
+          method: sceneMethod,
+          value: first && t.isStringLiteral(first) ? first.value : undefined,
+          topLevel: declarations.has(node as t.Expression),
+          location: location(node),
+        })
+      }
       const engineMethod = chain?.length === 2 && chain[0] === 'SZGameKit' ? chain[1]! : null
       if (
         engineMethod &&

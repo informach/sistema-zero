@@ -1,5 +1,24 @@
 # @sistemazero/studio
 
+## Passo 3, lote D: o chão e a água do Mundo 3D no kernel, o Molda recusado com o lugar (26/12/2026)
+
+Recibo: `docs/qa/multiplayer/PASSO3-MOLDA-AGUA-LOTE-D-20261225.md`. O que não pode regredir:
+
+- **O chão do kernel é a grade em que o motor anda.** O script da foto (`world3dCapture.ts`) mede a
+  grade pelo `groundHeight` público (`world-3d/multiplayerField.ts`) e embrulha `campfire`/`bridge`
+  antes do código da criança; o motor individual não muda. Sem `field` na foto, o mapa é recusado
+  (falha fechada): foto de teste feita à mão precisa da grade (`__tests__/world3dMap.ts`).
+- **Grade de 64 (ou divisor): o mapa de sempre**, mesmos bytes e hash (fixados em
+  `multiplayerLoteD.test.ts`). Outra grade: placas `packed-heightfield` (`multiplayerTerrain.ts`),
+  com `rows` = amostras em z e `columns` = amostras em x (as amostras vão coluna por coluna); trocar os
+  dois numa placa não quadrada põe o chão no lugar errado. Mudou o mapa ou o kernel: rode
+  `world3dTerrainParity.test.ts` (1 cm, decidido antes; hoje < 1 mm).
+- **A água é a regra do jogo individual a pé** (`multiplayerWater.ts`): só entra quando o chão desce
+  mais de 1,1 m abaixo dela; o campo da fogueira é público (decide um `transform`). Ponte sobre a
+  água: recusada com o lugar.
+- **O cenário do Molda é recusado na compilação** (`$.scene`, `isMoldaSceneRefusal`,
+  `LabProblem('scene')`) com o bloco, o lugar e o que trocar, nos três motores 3D.
+
 ## Passo 3, lote C: a aventura do Jogo 2D Avançado na partida (25/12/2026)
 
 Recibo: `docs/qa/multiplayer/PASSO3-FISICA-LOTE-C-20261225.md`. O que não pode regredir:

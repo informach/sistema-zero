@@ -220,6 +220,7 @@
     "./creations/canonical-object-retirement": "./src/creations/canonical-object-retirement.ts",
     "./multiplayer": "./src/multiplayer/index.ts",
     "./multiplayer/limits": "./src/multiplayer/limits.ts",
+    "./multiplayer/packed-heightfield": "./src/multiplayer/packed-heightfield.ts",
     "./multiplayer/composition": "./src/multiplayer/composition.ts",
     "./multiplayer/compiler-contract": "./src/multiplayer/compiler-contract.ts",
     "./multiplayer/room-origin": "./src/multiplayer/room-origin.ts",

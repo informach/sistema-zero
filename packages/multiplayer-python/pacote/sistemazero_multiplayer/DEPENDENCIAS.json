@@ -1,7 +1,7 @@
 {
   "lancamento": "1.0.0",
   "kernel": {
-    "sha256": "8d3671312581272abae87319061a9b45574074bbf82a8fa6331c4453e0a32480",
+    "sha256": "45d867e8ffbf46414576e0937b08b10990048d41a586af1bdceaa6b0ef12c80c",
     "retidos": [],
     "crate": [
       "sistemazero-multiplayer-sim 0.1.0"

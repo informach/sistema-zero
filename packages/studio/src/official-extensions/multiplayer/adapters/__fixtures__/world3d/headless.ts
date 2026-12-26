@@ -7,11 +7,10 @@
  * esta janela não carrega nenhum modelo.
  */
 import * as RealThree from 'three'
+import { world3dPhotoMeasure } from '../../../../world-3d/multiplayerField'
+import type { World3dMapPhoto } from '../../../../world-3d/multiplayerMap'
 import { world3DRuntime } from '../../../../world-3d/runtime'
-import type {
-  World3dCollisionMapExport,
-  World3dHostApi,
-} from '../../../../world-3d/runtimeContract'
+import type { World3dHostApi } from '../../../../world-3d/runtimeContract'
 import { WORLD_3D_SOLO_SOURCE, world3dGeneratedScript } from './project'
 
 class HeadlessRenderer {
@@ -32,9 +31,7 @@ class HeadlessRenderer {
 }
 
 /** Roda o mundo da criança uma vez e devolve a foto do mapa publicado. */
-export async function photographHeadless(
-  source = WORLD_3D_SOLO_SOURCE,
-): Promise<World3dCollisionMapExport> {
+export async function photographHeadless(source = WORLD_3D_SOLO_SOURCE): Promise<World3dMapPhoto> {
   const document = globalThis.document.implementation.createHTMLDocument('Mundo 3D')
   const renderers: HeadlessRenderer[] = []
   class Renderer extends HeadlessRenderer {
@@ -66,13 +63,15 @@ export async function photographHeadless(
   )
   const api = windowObject.SZWorld3D as (World3dHostApi & { disposeAll(): void }) | undefined
   if (!api) throw new Error('O runtime não montou window.SZWorld3D.')
+  // A medida do script da foto (lote D): embrulha fogueiras e pontes antes do código da criança.
+  const measure = world3dPhotoMeasure(api)
   try {
     new Function('SZWorld3D', 'window', world3dGeneratedScript(source))(api, windowObject)
     for (let index = 0; index < 400 && !renderers[0]?.loop; index++)
       await new Promise((done) => setTimeout(done, 0))
     const result = api.exportCollisionMap()
     if (!result.ok) throw new Error(`O mundo não foi fotografado: ${result.code}`)
-    return result.map
+    return measure.finish(result.map)
   } finally {
     api.disposeAll()
   }

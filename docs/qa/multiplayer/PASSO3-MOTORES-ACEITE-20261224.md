@@ -118,7 +118,7 @@ estado real do kernel contém somente o privado da própria vaga`, `members-host
 | Reconexão com entidade removida (local); laboratório; online cooperação | cenário `reconexao`; `multiplayer-editor-lab.spec.ts`; `multiplayer-editor-online.spec.ts` | a |
 | Online em turnos/ação, reconexão online, fim de direito | `e2e/multiplayer-editor-online-modes.spec.ts` (ação, queda da borda, fim do direito com a tela aberta e turnos, três navegadores; [lote B](PASSO3-ONLINE-LOTE-B-20261225.md)) | a |
 | Toque na partida (o individual já tinha pelo editor, Mural, atividades e kits) | `preview/engineTouchControls.test.ts`; `game3dRuntimeBridge.test.ts::toque (MP-36)…`; `e2e/multiplayer-editor-lab.spec.ts` › toque nos motores 3D ([lote A JS](PASSO3-JS-LOTE-A-20261225.md)) | a (aparelho real: d) |
-| Cenário do Molda e página com código | recusados com frase própria | c |
+| Cenário do Molda e página com código | recusados com frase própria; o Molda na compilação, com o bloco, o lugar e o que trocar (`compiler/world3d.test.ts::lote D: o cenário do Molda…`; [lote D](PASSO3-MOLDA-AGUA-LOTE-D-20261225.md)); no kernel, pede colisor de malha e limites v2 | c (recusa) / d (kernel com malha) |
 
 ## MP-37 · Jogo 3D Avançado
 
@@ -140,7 +140,9 @@ estado real do kernel contém somente o privado da própria vaga`, `members-host
 | Ferramentas, coleta, chegada, estado pessoal; cem ciclos | `world3dKernel.test.ts`; `world3dCycles.test.ts`; `e2e/multiplayer-adapter-world3d.spec.ts` | a |
 | Recusa acima do orçamento com lugar **e sugestão** | `compiler/world3d.test.ts`; `server/savedProjectRules.test.ts::MP-38…` (laboratório e servidor); `saved-project-origin.test.ts::MP-38…`; `labOnline.test.ts` (frase própria, dica `world-budget`) ([lote A JS](PASSO3-JS-LOTE-A-20261225.md)) | a |
 | Online: foto do mundo no studio-runtime, cooperação | `multiplayer-editor-online.spec.ts`; `studio-runtime/tests/world3d-map.test.ts` | a (ensaio) / d (deploy do Worker) |
-| Água, cenário do Molda, precisão do terreno no kernel | recusados (fail-closed) | c |
+| Precisão do chão no kernel (tolerância de 1 cm decidida antes) | `adapters/world3dTerrainParity.test.ts`: até 0,71 mm na grade do motor (antes 10 cm); o que não cabe é recusado com o lugar ([lote D](PASSO3-MOLDA-AGUA-LOTE-D-20261225.md)) | a |
+| Água no kernel (regra do jogo individual a pé) | `adapters/world3dWaterKernel.test.ts`; `world-3d/__tests__/multiplayerLoteD.test.ts`; ponte sobre a água recusada com o lugar ([lote D](PASSO3-MOLDA-AGUA-LOTE-D-20261225.md)) | a |
+| Cenário do Molda no kernel | recusado com o bloco, o lugar e o que trocar; no kernel pede colisor de malha e limites v2 ([lote D](PASSO3-MOLDA-AGUA-LOTE-D-20261225.md)) | c (recusa) / d (kernel com malha) |
 | Toque na partida (o joystick do individual some enquanto a partida manda) | `world3dRuntimeBridge.test.ts::toque (MP-38)` e `no tablet, o joystick…`; `e2e/multiplayer-editor-lab.spec.ts` › toque nos motores 3D ([lote A JS](PASSO3-JS-LOTE-A-20261225.md)) | a (aparelho real: d) |
 | Online em turnos/ação, reconexão online, fim de direito | `e2e/multiplayer-editor-online-modes.spec.ts` (ação, queda da borda, fim do direito com a tela aberta e turnos, três navegadores; [lote B](PASSO3-ONLINE-LOTE-B-20261225.md)) | a |
 
@@ -244,6 +246,14 @@ o contato fica relatado com as causas) e fez as fases da aventura trocarem duran
 todas as telas. Essas linhas saíram da tabela abaixo; ficaram o contato a 1 px (decisão) e as
 peças e personagens recusados.
 
+## Lote D (25–26/12/2026)
+
+O [lote D](PASSO3-MOLDA-AGUA-LOTE-D-20261225.md) pôs no kernel o chão do Mundo 3D na grade em que o
+motor anda (heightfield empacotado, kernel `45d867e8…`; até 0,71 mm do motor, antes 10 cm) e a água com
+a regra do jogo individual a pé; o mundo detalhado demais e a ponte sobre a água são recusados com o
+lugar. O cenário do Molda continua recusado, agora com o bloco, o lugar e o que trocar: no kernel ele
+pede colisor de malha e limites v2.
+
 ## O que falta (passo 3)
 
 | MP | Item | Classe | Estimativa |
@@ -263,7 +273,8 @@ peças e personagens recusados.
 | MP-35 | Contato a 1 px na `controller-parity` (zona morta e quina do resolvedor da campanha, ou o CCD do herói no kernel) | d (decisão), depois c | 8–16 h |
 | MP-35 | Água, escada, plataforma de passar por baixo, bloco de prêmio, inimigos, guardião, poder e gatilhos na aventura da partida | c | 24 h+ |
 | MP-35 | Dica própria da aventura recusada na sala online (como `world-budget`) | c | 3 h, depois do lote B |
-| MP-36, 38 | Cenário do Molda, água e precisão do terreno no kernel | c | 24 h+ |
+| MP-36 a 38 | Cenário do Molda no kernel (colisor de malha, limites v2, módulo das cenas na prévia e na foto) | d (decisão de contrato), depois c | 40 h+ |
+| MP-38 | Ponte do Mundo 3D no kernel (o tabuleiro em arco; hoje recusada sobre a água) | c | 8 h |
 | MP-38 | Deploy do Worker com a foto do mundo | d | deploy |
 | MP-39 a 43 | Reconexão online: a volta está certa, falta a física das regras dos ensaios (personagens fora da tela; [lote B](PASSO3-ONLINE-LOTE-B-20261225.md)); perda do WebGL com a frase do Raylib; erro solto do canal de arquivos (release) | b | 8–12 h |
 | todos | Toque em aparelho real, conferência logada | d | aparelhos e conta de teste |

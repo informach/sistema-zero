@@ -251,13 +251,18 @@ async function photographWorld(script: string) {
   const silent = (): unknown => undefined
   const rules = new Proxy({}, { get: () => silent })
   const mp = new Proxy({}, { get: (_target, key) => (key === 'rules' ? rules : silent) })
+  // A medida do script da foto (lote D): a grade do chão, as fogueiras e as pontes.
+  const { world3dPhotoMeasure } = await import(
+    '../../src/official-extensions/world-3d/multiplayerField'
+  )
+  const measure = world3dPhotoMeasure(api)
   try {
     new Function('SZWorld3D', 'window', 'mp', script)(api, windowObject, mp)
     for (let index = 0; index < 400 && !renderers[0]?.loop; index++)
       await new Promise((done) => setTimeout(done, 0))
     const result = api.exportCollisionMap()
     if (!result.ok) throw new Error(`O mundo não foi fotografado: ${result.code}`)
-    return result.map as never
+    return measure.finish(result.map as never) as never
   } finally {
     api.disposeAll()
   }

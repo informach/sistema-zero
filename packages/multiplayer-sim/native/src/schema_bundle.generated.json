@@ -199,7 +199,8 @@
       { "$ref": "#/$defs/SphereCollisionAsset" },
       { "$ref": "#/$defs/CapsuleCollisionAsset" },
       { "$ref": "#/$defs/ConvexCollisionAsset" },
-      { "$ref": "#/$defs/HeightfieldCollisionAsset" }
+      { "$ref": "#/$defs/HeightfieldCollisionAsset" },
+      { "$ref": "#/$defs/PackedHeightfieldCollisionAsset" }
     ]
   },
   "ConfirmedSnapshot": {
@@ -990,6 +991,19 @@
       "code": { "$ref": "#/$defs/KernelErrorCode" }
     },
     "required": ["actionId", "code"],
+    "type": "object"
+  },
+  "PackedHeightfieldCollisionAsset": {
+    "additionalProperties": false,
+    "properties": {
+      "columns": { "maximum": 65, "minimum": 2, "type": "integer" },
+      "id": { "$ref": "#/$defs/RuleId" },
+      "kind": { "const": "packed-heightfield" },
+      "millimetres": { "maxLength": 50700, "minLength": 3, "type": "string" },
+      "rows": { "maximum": 65, "minimum": 2, "type": "integer" },
+      "scale": { "$ref": "#/$defs/Vector3" }
+    },
+    "required": ["kind", "id", "rows", "columns", "scale", "millimetres"],
     "type": "object"
   },
   "PhaseDefinition": {

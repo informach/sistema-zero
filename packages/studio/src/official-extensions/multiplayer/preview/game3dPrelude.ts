@@ -13,7 +13,7 @@ export const GAME_3D_PREVIEW_ENGINE: MultiplayerPreviewEngine = Object.freeze({
   multiplayerRuntimeFor: gameThreeDMultiplayerRuntimeFor,
   // O documento da partida ainda não leva o módulo das cenas do Molda.
   sceneRefusal:
-    'Este projeto usa um cenário do Molda, que ainda não abre a partida com quatro jogadores. Seu projeto foi preservado.',
+    'Este projeto usa um cenário do Molda (bloco loadScene), que ainda não abre a partida com quatro jogadores. Para jogar junto, troque o cenário por o chão e as plataformas do próprio Jogo 3D (caixas e formas). Seu projeto foi preservado.',
   loading: MULTIPLAYER_PREVIEW_LOADING['game-3d'],
   bootstrapSource: bundle.source,
 })
