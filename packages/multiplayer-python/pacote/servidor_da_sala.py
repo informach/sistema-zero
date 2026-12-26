@@ -140,6 +140,7 @@ class Servidor:
             simulacao=str(uuid.uuid4()),
             minimo_de_jogadores=jogo.minimo_de_jogadores,
             semente=self._semente,
+            canais=jogo.dados['apresentacao']['channels'],
         )
         self.rodada = 0
         self._servidores = []
@@ -173,7 +174,7 @@ class Servidor:
             return
         if escritor.transport.get_write_buffer_size() > LIMITE_DE_ENVIO:
             # Quem não acompanha perde a conexão (e volta pela chave), nunca trava a sala.
-            self._desligar(lugar, 'lenta')
+            self._cair(lugar, 'lenta')
             return
         escritor.write(protocolo.codificar(tipo, dados))
 
@@ -190,6 +191,17 @@ class Servidor:
             escritor.close()
         if lugar.caiu_em is None:
             lugar.caiu_em = time.monotonic()
+
+    def _cair(self, lugar, motivo=None):
+        """A conexão caiu sem `mp.leave`: o lugar fica guardado e a sala solta o movimento da vaga.
+
+        Como a sala online (`onLeave` sem consentimento → `releaseMovement`): a soltura da seta que
+        ia na conexão morta não chega, e o personagem correria sozinho até a volta ou o prazo.
+        """
+        ligado = lugar.escritor is not None
+        self._desligar(lugar, motivo)
+        if ligado and not self._fechada.is_set() and self.lugares.get(lugar.vaga) is lugar:
+            self.sala.soltar_movimento(lugar.vaga)
 
     # ------------------------------------------------------------- conexões
     async def atender(self, leitor, escritor):
@@ -250,19 +262,19 @@ class Servidor:
             # Só a primeira mensagem revela outro lançamento do pacote de rede; quem já entrou e
             # troca de versão no meio da conexão está fora do protocolo.
             if lugar is not None and lugar.escritor is escritor:
-                self._desligar(lugar, 'protocolo')
+                self._cair(lugar, 'protocolo')
             elif lugar is None:
                 self._recusar(escritor, 'outra-versao')
         except protocolo.ErroDeProtocolo:
             if lugar is not None and lugar.escritor is escritor:
-                self._desligar(lugar, 'protocolo')
+                self._cair(lugar, 'protocolo')
             else:
                 self._recusar(escritor, 'protocolo')
         except (asyncio.IncompleteReadError, asyncio.TimeoutError, ConnectionError, OSError):
             pass
         finally:
             if lugar is not None and lugar.escritor is escritor:
-                self._desligar(lugar)
+                self._cair(lugar)
                 self.mostrar(f'Jogador {lugar.vaga} caiu. O lugar fica guardado por '
                              f'{int(PRAZO_PARA_VOLTAR)} segundos.')
             if not escritor.is_closing():

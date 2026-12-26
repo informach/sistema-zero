@@ -1,6 +1,9 @@
 import type { HostAdmission } from '@sistemazero/multiplayer-client/host'
 import { createContext, useContext } from 'react'
 
+/** A admissão do host com a geração da sala que ela valeu (ausente: a mesma que foi pedida). */
+export type StudioHostAdmission = HostAdmission & { readonly generation?: number }
+
 /**
  * SALA ONLINE DO LABORATÓRIO (Etapa 6.4) — só a equipe, junto do laboratório local. O HOST passa
  * este adaptador (as rotas do BFF dele) quando libera `multiplayerLab`; sem ele, a aba "Quatro
@@ -22,12 +25,16 @@ export interface StudioMultiplayerOnline {
     readonly idempotencyKey: string
     readonly signal: AbortSignal
   }): Promise<{ roomId: string; generation: number }>
-  /** Uma admissão nova (lugar, bilhete e o endereço público do socket). */
+  /**
+   * Uma admissão nova (lugar, bilhete e o endereço público do socket). Depois de uma retomada
+   * (MP-23/MP-24), quem já tem lugar entra na geração nova da sala, e a resposta a traz em
+   * `generation`: dali em diante (encerrar, o código da sala, a volta seguinte) vale a nova.
+   */
   admit(input: {
     readonly roomId: string
     readonly generation: number
     readonly signal: AbortSignal
-  }): Promise<HostAdmission>
+  }): Promise<StudioHostAdmission>
   /**
    * O jogo da sala: o projeto conferido e as regras do servidor, e os dados do motor fora das
    * regras (no Mundo 3D, o mapa publicado que a tela confere contra o próprio mundo).

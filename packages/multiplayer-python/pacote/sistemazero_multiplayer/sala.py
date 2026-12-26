@@ -108,11 +108,14 @@ class Sala:
     """A sala da partida. Tudo acontece numa thread só (a do servidor)."""
 
     def __init__(self, *, regras, regras_texto, regras_hash, kernel_bytes, kernel_hash, simulacao,
-                 minimo_de_jogadores, semente, abrir_kernel=Kernel):
+                 minimo_de_jogadores, semente, canais, abrir_kernel=Kernel):
         if minimo_de_jogadores not in (2, 3, 4):
             raise RecusaDaSala('RULES_INVALID')
         self._regras = regras
         self._acoes = {a['id']: a for a in regras['actions'] if a['trigger'] == 'input'}
+        # Por onde cada ação de entrada vai, como a plataforma classificou na exportação
+        # (`multiplayerActionChannel` do Core): a sala não reclassifica regra nenhuma.
+        self._canais = dict(canais)
         self._regras_texto = regras_texto
         self._regras_hash = regras_hash
         self._kernel_bytes = kernel_bytes
@@ -132,6 +135,7 @@ class Sala:
         self._estado = None
         self._cursor = 0
         self._ultimo_seq = {}
+        self._ultimo_movimento = {}
         self._fila = []
         self._atrasadas = []
         self._ultimo_fim_de_vez = None
@@ -250,6 +254,53 @@ class Sala:
         if self.controles_na_fila(vaga) >= LIMITES['maxQueuedInputsPerPlayer']:
             raise RecusaDaSala('RATE_LIMITED')
         self._fila.append(('controle', controle))
+
+    def _movimento(self, acao):
+        """A definição da ação de entrada, se ela vai pelo canal de movimento (só efeitos `control`)."""
+        definicao = self._acoes.get(acao)
+        return definicao if definicao is not None and self._canais.get(acao) == 'movement' else None
+
+    def soltar_movimento(self, vaga):
+        """`releaseMovement` da sala online: a conexão da vaga caiu e o lugar espera a volta.
+
+        O controle grava a velocidade e a física a conserva até o próximo controle; a soltura da seta
+        que a pessoa mandou logo antes de cair pode ter ido junto com a conexão morta, e o personagem
+        correria sozinho a queda inteira. A sala solta por ela o movimento que a vaga usou por último
+        (todos os valores zero: a mesma soltura que a tela manda ao soltar as teclas), com a sequência
+        acima de tudo o que a vaga já mandou. Na volta, o jogo manda de novo a intenção que vale.
+        """
+        if self.status not in ('running', 'paused'):
+            return
+        epoca = self._vagas.get(vaga)
+        if epoca is None or not self._estado:
+            return
+        na_fila = [item[1] for item in self._fila
+                   if item[0] == 'controle' and item[1]['playerSlot'] == vaga]
+        # Sem movimento conhecido da vaga, o único movimento das regras é o que ela pode segurar.
+        movimentos = [acao for acao in self._acoes if self._movimento(acao)]
+        acao = next((c['action'] for c in reversed(na_fila) if self._movimento(c['action'])), None)
+        if acao is None:
+            acao = self._ultimo_movimento.get(vaga)
+        if acao is None and len(movimentos) == 1:
+            acao = movimentos[0]
+        definicao = self._movimento(acao) if acao is not None else None
+        if definicao is None:
+            return
+        valores = [0] * len(definicao['arguments'])
+        if not valores_validos(definicao['arguments'], valores):
+            return
+        seq = max([self._ultimo_seq.get(vaga, 0), *(c['seq'] for c in na_fila)]) + 1
+        # A soltura vale sobre o que a vaga ainda tinha na fila (no quadro, a maior sequência vence).
+        self._fila = [item for item in self._fila
+                      if item[0] != 'controle' or item[1]['playerSlot'] != vaga]
+        self._fila.append(('controle', {
+            'playerSlot': vaga,
+            'seatEpoch': epoca,
+            'seq': seq,
+            'tick': self._estado['tick'],
+            'action': definicao['id'],
+            'values': valores,
+        }))
 
     def receber_acao(self, vaga, epoca, mensagem):
         """`queued` (entrou na fila), `waiting` (reenvio que ainda espera) ou `confirmed`."""
@@ -394,6 +445,8 @@ class Sala:
             })
         for controle in controles.values():
             self._ultimo_seq[controle['playerSlot']] = controle['seq']
+            if self._movimento(controle['action']):
+                self._ultimo_movimento[controle['playerSlot']] = controle['action']
         eventos = []
         depois = set(jogadores)
         for vaga in sorted(self._saindo):
@@ -441,6 +494,7 @@ class Sala:
                 if self._vagas.pop(vaga, None) is not None:
                     relatorio['sairam'].append((vaga, desfecho['seatEpoch']))
                 self._ultimo_seq.pop(vaga, None)
+                self._ultimo_movimento.pop(vaga, None)
                 self._atrasadas = [item for item in self._atrasadas if item[1] != vaga]
                 self._fila = [item for item in self._fila
                               if (item[1]['playerSlot'] if item[0] == 'controle' else item[1]) != vaga]
@@ -507,6 +561,7 @@ class Sala:
         self._estado = None
         self._cursor = 0
         self._ultimo_seq = {}
+        self._ultimo_movimento = {}
         self._ultimo_fim_de_vez = None
         self._epocas = {vaga: 1 for vaga in VAGAS}
         if kernel is not None:

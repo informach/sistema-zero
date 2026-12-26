@@ -348,12 +348,33 @@ export function createOnlineLabSession(deps: OnlineLabDeps): OnlineLabSession {
     const lifetime = new AbortController()
     opening = lifetime
     const project = deps.currentProject()
-    set({ phase: 'opening', problem: null, room: { ...room, code: roomCode.format(room) } })
+    /**
+     * A geração em que a pessoa está na sala. Depois de uma retomada (MP-23/MP-24), a admissão nova
+     * de quem tem lugar traz a geração nova da sala; com a velha, encerrar e o código da sala
+     * recebem 409 `STALE_GENERATION`.
+     */
+    let place: OnlineLabRoom = { ...room, code: roomCode.format(room) }
+    set({ phase: 'opening', problem: null, room: place })
     let session: HostSession
     try {
       session = await deps.openSession({
-        admit: (signal) =>
-          deps.online.admit({ roomId: room.roomId, generation: room.generation, signal }),
+        admit: async (signal) => {
+          const admission = await deps.online.admit({
+            roomId: place.roomId,
+            generation: place.generation,
+            signal,
+          })
+          const generation = admission.generation
+          if (generation !== undefined && generation > place.generation) {
+            const moved = { roomId: place.roomId, generation }
+            place = { ...moved, code: roomCode.format(moved) }
+            if (current?.lifetime === lifetime) {
+              current.room = place
+              set({ room: place })
+            } else if (opening === lifetime) set({ room: place })
+          }
+          return admission
+        },
         signal: lifetime.signal,
       })
     } catch (error) {
@@ -369,7 +390,7 @@ export function createOnlineLabSession(deps: OnlineLabDeps): OnlineLabSession {
     }
     const active: NonNullable<typeof current> = {
       session,
-      room: { ...room, code: roomCode.format(room) },
+      room: place,
       lifetime,
       projectId: project?.id ?? null,
       projectKey: project ? deps.projectKey(project) : null,
