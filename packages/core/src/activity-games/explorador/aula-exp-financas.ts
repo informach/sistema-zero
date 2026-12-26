@@ -27,6 +27,8 @@ const painel = z.discriminatedUnion('tipo', [
   z.strictObject({
     tipo: z.literal('quadro'),
     colunas: nomes,
+    figurasLinhas: z.tuple([figura, figura]).readonly().optional(),
+    figurasColunas: z.array(figura).min(2).max(3).readonly().optional(),
     narracao: z.array(xexplanation).min(2).max(3).readonly(),
     linhas: z.tuple([linha, linha]).readonly(),
     /** A segunda pergunta pode mudar os dados sem revelar a resposta. */

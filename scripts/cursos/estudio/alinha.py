@@ -61,7 +61,17 @@ if not result.exists():
  lex=folder/'pt.dict'
  lex.write_text('\n'.join([row.split()[0]+'\t'+' '.join(row.split()[5:]) for row in lines if row and row.split()[0] in words]+extra)+'\n',encoding='utf8')
  def align(sound,script,out):
-  run('mfa','align_one',sound,script,lex,ac,out,'--output_format','json','--clean')
+  cmd=['mfa','align_one',sound,script,lex,ac,out,'--output_format','json','--clean']
+  # Uma fala breve e expressiva pode exigir uma busca maior. Só repita
+  # esse erro, com o mesmo áudio e texto, sem pedir outra gravação.
+  tentativa=subprocess.run(cmd,stdout=subprocess.PIPE,stderr=subprocess.STDOUT)
+  log=tentativa.stdout.decode('utf8','replace')
+  if tentativa.returncode and 'Could not align the file with the current beam size' in log:
+   print('MFA ampliou a busca. Confira a boca e as bordas desta fala:',sound)
+   run(*cmd,'--beam','100','--retry_beam','400')
+  else:
+   if log:print(log,end='')
+   tentativa.check_returncode()
   data=json.loads(out.read_text(encoding='utf8'))
   if not data.get('tiers'):raise ValueError('Sem fonemas')
   return data

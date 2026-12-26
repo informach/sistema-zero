@@ -6261,7 +6261,7 @@
     {
       "clipe": "olitef-explorador-fundamentos-a17-p01",
       "aula": 17,
-      "duracaoEstimadaS": 60,
+      "duracaoEstimadaS": 64,
       "elenco": ["helena", "debinha-crianca"],
       "cenario": "sorveteria",
       "objetos": [
@@ -6385,19 +6385,19 @@
           "expressao": "satisfeita"
         },
         {
-          "ancora": "ninguém sabe antes qual caminho vem",
+          "ancora": "o frio não decide o preço",
           "alvo": "interrogacao",
           "mecanismo": "aparecer",
           "detalhe": "Um ponto de interrogação no céu; os dois caminhos piscam juntos, com o mesmo destaque."
         },
         {
-          "ancora": "ninguém sabe antes qual caminho vem",
+          "ancora": "o frio não decide o preço",
           "alvo": "helena",
           "pose": "pensar",
           "expressao": "duvida"
         },
         {
-          "ancora": "ninguém sabe antes qual caminho vem",
+          "ancora": "o frio não decide o preço",
           "alvo": "debinha-crianca",
           "pose": "pensar",
           "expressao": "duvida"
@@ -6438,7 +6438,7 @@
     {
       "clipe": "olitef-explorador-fundamentos-a17-p02",
       "aula": 17,
-      "duracaoEstimadaS": 64,
+      "duracaoEstimadaS": 77,
       "elenco": ["helena", "debinha-crianca"],
       "cenario": "sorveteria",
       "objetos": [
@@ -6598,7 +6598,7 @@
           "ancora": "Agora é a sua vez!",
           "alvo": "bifurcacao",
           "mecanismo": "troca de estado",
-          "detalhe": "O verão e o inverno lado a lado, cobertos, com a seta de avançar."
+          "detalhe": "O quadro do preço com o botão Depois. Revele os dois números e compare com 10. Depois mostre o botão Inverno no segundo quadro e acompanhe a linha do dividendo."
         },
         {
           "ancora": "Agora é a sua vez!",
@@ -6607,7 +6607,7 @@
           "expressao": "satisfeita"
         }
       ],
-      "terminaEm": "O verão e o inverno lado a lado, cobertos, com a seta de avançar."
+      "terminaEm": "O quadro do preço com o botão Depois. Revele os dois números e compare com 10. Depois mostre o botão Inverno no segundo quadro e acompanhe a linha do dividendo."
     },
     {
       "clipe": "olitef-explorador-fundamentos-a18-p01",

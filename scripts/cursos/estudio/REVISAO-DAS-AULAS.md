@@ -82,6 +82,10 @@ Consulte as [regras de montagem e os testes por jogo](../../../docs/aulas-intera
 | Problema encontrado, correção na fonte e outros vídeos verificados | |
 | Limitações ou pendências antes da publicação | |
 
+## Falas breves e expressivas
+
+Quando o MFA relata que o tamanho da busca impediu o alinhamento, `alinha.py` tenta uma vez com uma busca mais ampla na mesma tomada. Não há nova gravação nessa tentativa. Se aparecer o aviso, escute as bordas e compare o começo e o fim de cada palavra com o movimento da boca. Confira também se o silêncio entre palavras é real. Ajuste os tempos do convidado em `retiming` e os da narração em `tratamentoVoz` conforme a gravação. Rode `conferir-dialogos.ts` e ouça a troca de vozes no MP4.
+
 ## Conferência da entrega
 
 Rode `python -B scripts/cursos/estudio/conferir_cortes.py "pasta da unidade"` com Python 3.11 ou superior e FFmpeg. Use a pasta da montagem que contém `unidade.json`. Para conferir as cópias, acrescente `--video "aula.mp4" --legenda "aula.pt-BR.vtt" --pacote "aula.zip"` com os caminhos de entrega.

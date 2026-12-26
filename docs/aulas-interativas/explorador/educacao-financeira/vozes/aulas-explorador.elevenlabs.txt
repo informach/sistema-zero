@@ -884,7 +884,7 @@ O FGC e o FGCoop devolvem até um limite. Passou dele, o resto fica sem proteç�
 
 Uma ação da sorveteria custa 10 fichas. Imagine dois caminhos. Em qual caminho o preço caiu? No frio ou No verão.
 
-Só subir ou Só cair ou Subir, cair ou ficar igual.
+Se o preço subiu hoje, o que pode acontecer amanhã? Só subir, só cair ou subir, cair ou ficar igual?
 
 Uma ação da sorveteria custa 10 fichas. Imagine dois caminhos. Começo. No frio, 10. No verão, 10.
 
@@ -908,13 +908,13 @@ O preço de uma ação pode subir, cair ou ficar igual. Por isso ela é renda va
 
 Lucro é o que sobra depois de pagar tudo. Dividendo é a parte dividida entre os donos. Quando Debinha recebeu dividendo? No verão ou No inverno.
 
-Sim, todo verão ou Não, depende da empresa.
+No próximo verão, o dividendo já é certo? Sim, todo verão ou não, depende da empresa?
 
 Lucro é o que sobra depois de pagar tudo. Dividendo é a parte dividida entre os donos. Verão. Lucro, Teve. Dividendo, 1 ficha.
 
 Inverno. Lucro, Não teve. Dividendo, Nada. Quando Debinha recebeu dividendo? No verão ou No inverno.
 
-Avance do verão para o inverno.
+Toque em Inverno. Compare as duas colunas na linha do dividendo.
 
 Olhe a linha do dividendo.
 

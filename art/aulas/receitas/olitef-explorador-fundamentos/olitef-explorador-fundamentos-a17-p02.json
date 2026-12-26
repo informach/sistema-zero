@@ -1,0 +1,625 @@
+{
+  "versao": 1,
+  "cenario": "clube-vila-rua",
+  "esperaViva": true,
+  "atores": [
+    {
+      "id": "helena",
+      "x": 212,
+      "y": 135,
+      "escala": 1.1
+    },
+    {
+      "id": "debinha-crianca",
+      "x": 1664,
+      "y": 197,
+      "escala": 1.06
+    }
+  ],
+  "pecas": [
+    {
+      "arte": "clube-vila-acao-gelada",
+      "id": "acao-gelada",
+      "x": 853,
+      "y": 224,
+      "escala": 1.11,
+      "ate": "No verão"
+    },
+    {
+      "arte": "clube-vila-cota-sobe",
+      "id": "cota-sobe",
+      "x": 554,
+      "y": 269,
+      "escala": 1,
+      "ate": "No verão",
+      "mover": [
+        {
+          "em": "pode subir",
+          "x": 554,
+          "y": 141,
+          "duracao": 0.51,
+          "arco": 0
+        }
+      ]
+    },
+    {
+      "arte": "clube-vila-cota-desce",
+      "id": "cota-desce",
+      "x": 1220,
+      "y": 141,
+      "escala": 1,
+      "de": "ou cair",
+      "ate": "No verão",
+      "mover": [
+        {
+          "em": "ou cair",
+          "x": 1220,
+          "y": 325,
+          "duracao": 0.51,
+          "arco": 0
+        }
+      ]
+    },
+    {
+      "arte": "clube-vila-lojagelada",
+      "id": "lojagelada",
+      "x": 758,
+      "y": 122,
+      "escala": 2.31,
+      "de": "No verão",
+      "ate": "A sorveteria guardou"
+    },
+    {
+      "arte": "clube-vila-solverao",
+      "id": "solverao",
+      "x": 1093,
+      "y": 140,
+      "escala": 1.35,
+      "de": "No verão",
+      "ate": "A sorveteria guardou"
+    },
+    {
+      "arte": "clube-vila-sorvetes-seis",
+      "id": "sorvetes-seis",
+      "x": 541,
+      "y": 444,
+      "escala": 1.54,
+      "de": "vendeu muito",
+      "ate": "Ela pagou"
+    },
+    {
+      "arte": "clube-vila-frutas-geladas",
+      "id": "frutas-geladas",
+      "x": 432,
+      "y": 474,
+      "escala": 0.92,
+      "de": "as frutas",
+      "ate": "e ainda sobraram"
+    },
+    {
+      "arte": "clube-vila-ficha-loja",
+      "id": "gasto-0",
+      "x": 463,
+      "y": 681,
+      "escala": 0.84,
+      "de": "Ela pagou",
+      "ate": "e ainda sobraram",
+      "mover": [
+        {
+          "em": "as frutas",
+          "x": 463,
+          "y": 595,
+          "duracao": 0.4,
+          "arco": 0
+        }
+      ]
+    },
+    {
+      "arte": "clube-vila-lampada-loja",
+      "id": "lampada-loja",
+      "x": 604,
+      "y": 474,
+      "escala": 1.06,
+      "de": "a luz",
+      "ate": "e ainda sobraram"
+    },
+    {
+      "arte": "clube-vila-ficha-loja",
+      "id": "gasto-1",
+      "x": 635,
+      "y": 681,
+      "escala": 0.84,
+      "de": "Ela pagou",
+      "ate": "e ainda sobraram",
+      "mover": [
+        {
+          "em": "a luz",
+          "x": 635,
+          "y": 595,
+          "duracao": 0.4,
+          "arco": 0
+        }
+      ]
+    },
+    {
+      "arte": "clube-vila-sorvete-equipe",
+      "id": "sorvete-equipe",
+      "x": 776,
+      "y": 474,
+      "escala": 1.06,
+      "de": "quem trabalha",
+      "ate": "e ainda sobraram"
+    },
+    {
+      "arte": "clube-vila-ficha-loja",
+      "id": "gasto-2",
+      "x": 807,
+      "y": 681,
+      "escala": 0.84,
+      "de": "Ela pagou",
+      "ate": "e ainda sobraram",
+      "mover": [
+        {
+          "em": "quem trabalha",
+          "x": 807,
+          "y": 595,
+          "duracao": 0.4,
+          "arco": 0
+        }
+      ]
+    },
+    {
+      "arte": "clube-vila-ficha-loja",
+      "id": "saldo-0",
+      "x": 979,
+      "y": 681,
+      "escala": 0.84,
+      "de": "Ela pagou",
+      "ate": "Será que dá",
+      "mover": [
+        {
+          "em": "e ainda sobraram",
+          "x": 775,
+          "y": 459,
+          "duracao": 0.82,
+          "arco": 50
+        },
+        {
+          "em": "A sorveteria guardou",
+          "x": 565,
+          "y": 420,
+          "duracao": 0.82,
+          "arco": 50
+        }
+      ]
+    },
+    {
+      "arte": "clube-vila-ficha-loja",
+      "id": "saldo-1",
+      "x": 1151,
+      "y": 681,
+      "escala": 0.84,
+      "de": "Ela pagou",
+      "ate": "Será que dá",
+      "mover": [
+        {
+          "em": "e ainda sobraram",
+          "x": 910,
+          "y": 459,
+          "duracao": 0.82,
+          "arco": 50
+        },
+        {
+          "em": "e dividiu a outra",
+          "x": 1060,
+          "y": 420,
+          "duracao": 0.82,
+          "arco": 50
+        }
+      ]
+    },
+    {
+      "arte": "clube-vila-ficha-loja",
+      "id": "saldo-2",
+      "x": 1323,
+      "y": 681,
+      "escala": 0.84,
+      "de": "Ela pagou",
+      "ate": "Será que dá",
+      "mover": [
+        {
+          "em": "e ainda sobraram",
+          "x": 1045,
+          "y": 459,
+          "duracao": 0.82,
+          "arco": 50
+        },
+        {
+          "em": "e dividiu a outra",
+          "x": 1217,
+          "y": 420,
+          "duracao": 0.82,
+          "arco": 50
+        },
+        {
+          "em": {
+            "fala": "Debinha recebeu",
+            "offset": 0,
+            "vez": 1,
+            "fim": false
+          },
+          "x": 1384,
+          "y": 279,
+          "duracao": 0.76,
+          "arco": 68
+        }
+      ]
+    },
+    {
+      "arte": "clube-vila-lucro-loja",
+      "id": "lucro-loja",
+      "x": 760,
+      "y": 622,
+      "escala": 1,
+      "de": "se chama lucro",
+      "ate": "A sorveteria guardou"
+    },
+    {
+      "arte": "clube-vila-maquina-gelada",
+      "id": "maquina-gelada",
+      "x": 466,
+      "y": 150,
+      "escala": 1.32,
+      "de": "A sorveteria guardou",
+      "ate": "Será que dá"
+    },
+    {
+      "arte": "clube-vila-sorvete-equipe",
+      "id": "donos-loja",
+      "x": 1055,
+      "y": 128,
+      "escala": 2,
+      "de": "e dividiu a outra",
+      "ate": "Será que dá"
+    },
+    {
+      "arte": "clube-vila-dividendo",
+      "id": "dividendo",
+      "x": 976,
+      "y": 621,
+      "escala": 1,
+      "de": "se chama dividendo",
+      "ate": "Será que dá"
+    },
+    {
+      "arte": "clube-vila-duvida-valor",
+      "id": "duvida-valor",
+      "x": 849,
+      "y": 280,
+      "escala": 1.61,
+      "de": "Será que dá",
+      "ate": "No inverno"
+    },
+    {
+      "arte": "clube-vila-gorrofrio",
+      "id": "gorrofrio",
+      "x": 480,
+      "y": 284,
+      "escala": 1.8,
+      "de": "No inverno",
+      "ate": "Agora é a sua vez"
+    },
+    {
+      "arte": "clube-vila-lojagelada",
+      "id": "loja-frio",
+      "x": 750,
+      "y": 190,
+      "escala": 3,
+      "de": "No inverno",
+      "ate": "Agora é a sua vez"
+    },
+    {
+      "arte": "clube-vila-sorvete-so",
+      "id": "sorvete-so",
+      "x": 1187,
+      "y": 296,
+      "escala": 1.72,
+      "de": "vender pouco",
+      "ate": "Agora é a sua vez"
+    },
+    {
+      "arte": "clube-vila-nenhum",
+      "id": "nenhum",
+      "x": 691,
+      "y": 627,
+      "escala": 1,
+      "de": "não ter lucro",
+      "ate": "Agora é a sua vez"
+    },
+    {
+      "arte": "clube-vila-mesa-preco",
+      "id": "mesa-preco",
+      "x": 525,
+      "y": 96,
+      "escala": 1,
+      "de": "Toque em Depois",
+      "ate": "No outro quadro",
+      "seca": true
+    },
+    {
+      "arte": "clube-vila-mesa-vez",
+      "id": "mesa-vez",
+      "x": 525,
+      "y": 96,
+      "escala": 1,
+      "de": "No outro quadro",
+      "seca": true
+    },
+    {
+      "arte": "clube-vila-toque-sorvete",
+      "id": "toque-sorvete",
+      "x": 766,
+      "y": 735,
+      "escala": 1,
+      "de": "Toque em Depois",
+      "ate": "Compare cada"
+    },
+    {
+      "arte": "clube-vila-compare-sorvete",
+      "id": "compare-sorvete",
+      "x": 856,
+      "y": 381,
+      "escala": 1,
+      "de": "Compare cada",
+      "ate": "Em qual linha"
+    },
+    {
+      "arte": "clube-vila-valor-gelado-1",
+      "id": "valor-gelado-1",
+      "x": 1117,
+      "y": 393,
+      "escala": 1,
+      "de": "Compare cada",
+      "ate": "No outro quadro",
+      "seca": true
+    },
+    {
+      "arte": "clube-vila-valor-gelado-2",
+      "id": "valor-gelado-2",
+      "x": 1117,
+      "y": 504,
+      "escala": 1,
+      "de": "Compare cada",
+      "ate": "No outro quadro",
+      "seca": true
+    },
+    {
+      "arte": "clube-vila-toque-sorvete",
+      "id": "agora-inverno",
+      "x": 766,
+      "y": 735,
+      "escala": 1,
+      "de": "toque em Inverno",
+      "ate": "Olhe a linha"
+    },
+    {
+      "arte": "clube-vila-valor-sem-lucro",
+      "id": "valor-sem-lucro",
+      "x": 1117,
+      "y": 393,
+      "escala": 1,
+      "de": "Olhe a linha",
+      "seca": true
+    },
+    {
+      "arte": "clube-vila-valor-gelado-3",
+      "id": "valor-gelado-3",
+      "x": 1117,
+      "y": 504,
+      "escala": 1,
+      "de": "Olhe a linha",
+      "seca": true
+    },
+    {
+      "arte": "clube-vila-escolha-loja-0",
+      "id": "escolha-loja-0",
+      "x": 560,
+      "y": 620,
+      "escala": 1,
+      "de": "Compare cada",
+      "ate": "No outro quadro",
+      "seca": true
+    },
+    {
+      "arte": "clube-vila-escolha-loja-1",
+      "id": "escolha-loja-1",
+      "x": 560,
+      "y": 620,
+      "escala": 1,
+      "de": "Olhe a linha",
+      "seca": true
+    },
+    {
+      "arte": "clube-vila-leia-sorvete",
+      "id": "leia-sorvete",
+      "x": 540,
+      "y": 489,
+      "escala": 1,
+      "de": "Olhe a linha"
+    }
+  ],
+  "camera": [
+    {
+      "alvo": "lojagelada",
+      "plano": "detalhe",
+      "zoom": 1.27,
+      "centroX": 953,
+      "centroY": 459,
+      "entradaS": 0,
+      "saidaS": 0,
+      "de": "Ela pagou",
+      "ate": "A sorveteria guardou",
+      "compor": [
+        {
+          "ids": ["helena", "debinha-crianca"],
+          "ocultar": true,
+          "firme": true
+        }
+      ]
+    },
+    {
+      "alvo": "mesa-preco",
+      "plano": "detalhe",
+      "zoom": 1.12,
+      "centroX": 960,
+      "centroY": 510,
+      "entradaS": 0,
+      "saidaS": 0,
+      "de": "Toque em Depois",
+      "ate": "No outro quadro",
+      "compor": [
+        {
+          "ids": ["helena", "debinha-crianca"],
+          "ocultar": true,
+          "firme": true
+        }
+      ]
+    },
+    {
+      "alvo": "mesa-vez",
+      "plano": "detalhe",
+      "zoom": 1.12,
+      "centroX": 960,
+      "centroY": 510,
+      "entradaS": 0,
+      "saidaS": 0,
+      "de": "No outro quadro",
+      "compor": [
+        {
+          "ids": ["helena", "debinha-crianca"],
+          "ocultar": true,
+          "firme": true
+        }
+      ]
+    }
+  ],
+  "gestos": [
+    {
+      "ator": "debinha-crianca",
+      "em": "quem é dono",
+      "pose": "apresentar",
+      "segundos": 1.5,
+      "alvo": "acao-gelada"
+    },
+    {
+      "ator": "debinha-crianca",
+      "em": "Vou ganhar",
+      "pose": "comemorar",
+      "segundos": 2.13
+    },
+    {
+      "ator": "helena",
+      "em": "Será que dá",
+      "pose": "escuta",
+      "segundos": 4.73,
+      "junto": true
+    },
+    {
+      "ator": "debinha-crianca",
+      "em": "Será que dá",
+      "pose": "pensar",
+      "segundos": 4.58,
+      "junto": true
+    },
+    {
+      "ator": "debinha-crianca",
+      "em": "uma mesada",
+      "pose": "pensar",
+      "segundos": 2.1
+    },
+    {
+      "ator": "helena",
+      "em": "Agora é a sua vez",
+      "pose": "apresentar",
+      "segundos": 1.3
+    }
+  ],
+  "situacoes": [
+    {
+      "acao": "O verão traz vendas.",
+      "ilustracao": "sorvetes-seis"
+    },
+    {
+      "acao": "As frutas são um dos gastos.",
+      "ilustracao": "gasto-0"
+    },
+    {
+      "acao": "Restam três fichas.",
+      "ilustracao": "lucro-loja"
+    },
+    {
+      "acao": "Uma das fichas fica para a máquina.",
+      "ilustracao": "maquina-gelada"
+    },
+    {
+      "acao": "Os donos dividem duas. Uma vai para Debinha.",
+      "ilustracao": "dividendo"
+    },
+    {
+      "acao": "Neste inverno não sobrou lucro para dividir.",
+      "ilustracao": "nenhum"
+    },
+    {
+      "acao": "O botão Depois revela os preços.",
+      "ilustracao": "mesa-preco"
+    },
+    {
+      "acao": "O botão Inverno completa a segunda coluna.",
+      "ilustracao": "mesa-vez"
+    },
+    {
+      "acao": "Leia a linha de Debinha sem indicar a resposta.",
+      "ilustracao": "leia-sorvete"
+    }
+  ],
+  "dialogos": [
+    {
+      "ator": "debinha-crianca",
+      "fala": "Vou ganhar uma ficha todo mês!",
+      "tomada": "fala-debinha-exp-fin-17-p2",
+      "retiming": [
+        [0, 0],
+        [0.35, 0.33],
+        [0.75, 0.73],
+        [0.99, 0.94],
+        [1.34, 1.46],
+        [2.34, 1.59],
+        [2.4, 2.03],
+        [2.5, 2.62],
+        [2.84, 2.84]
+      ]
+    }
+  ],
+  "som": {
+    "ambiente": "jardim",
+    "volume": 0.38,
+    "efeitos": []
+  },
+  "tratamentoVoz": {
+    "sha256": "b2e45f6f82f6b3a995d7a061870138ad3ad9fba9f82b03c410338af272ab696d",
+    "tempos": [
+      [30.76, 30.76],
+      [31.18, 31.13],
+      [31.57, 31.33],
+      [32.08, 32.08],
+      [33.53, 33.53],
+      [33.96, 34.09],
+      [34.42, 34.42],
+      [35.01, 35.11],
+      [35.2, 35.35],
+      [35.66, 35.94],
+      [36.15, 36.14],
+      [36.54, 36.54]
+    ]
+  }
+}

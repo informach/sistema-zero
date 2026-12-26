@@ -16,6 +16,7 @@ import planos from './planos-vila.json'
 import porcentagem from './porcentagem-vila.json'
 import poupar from './poupar-vila.json'
 import producao from './producao-vila.json'
+import sorveteria from './sorveteria-vila.json'
 import tesouro from './tesouro-vila.json'
 import type { ExploradorGameProps } from './tipos'
 import trocas from './trocas-vila.json'
@@ -23,6 +24,7 @@ import { useMoverFicha } from './use-mover-ficha'
 
 type Props = ExploradorGameProps<'aula_exp_financas'>
 const grupos = {
+  ...sorveteria,
   ...escudos,
   ...educa,
   ...tesouro,
@@ -288,6 +290,14 @@ export function AulaExpFinancas({ play, config, marks, disabled, onPlay, onDecid
                 <td />
                 {t.colunas.map((nome, i) => (
                   <th key={nome} scope="col" data-atual={!mudanca && i === coluna}>
+                    {t.figurasColunas?.[i] && (
+                      <img
+                        className="ex-estacao"
+                        src={imagem(t.figurasColunas[i])}
+                        alt=""
+                        draggable={false}
+                      />
+                    )}
                     {nome}
                   </th>
                 ))}
@@ -296,7 +306,17 @@ export function AulaExpFinancas({ play, config, marks, disabled, onPlay, onDecid
             <tbody>
               {(mudanca?.linhas ?? t.linhas).map((l, j) => (
                 <tr key={l[0]}>
-                  <th scope="row">{l[0]}</th>
+                  <th scope="row">
+                    {t.figurasLinhas?.[j] && (
+                      <img
+                        className="ex-estacao"
+                        src={imagem(t.figurasLinhas[j])}
+                        alt=""
+                        draggable={false}
+                      />
+                    )}
+                    {l[0]}
+                  </th>
                   {t.colunas.map((nome, i) => (
                     <td
                       key={nome}
