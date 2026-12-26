@@ -201,6 +201,24 @@ describe('entrada da criança', () => {
     expect(Boolean(screen.queryByLabelText('Código de acesso'))).toBe(false)
   })
 
+  test('no aparelho novo, só aceita o código quando a entrada está pronta', async () => {
+    const preparo = Promise.withResolvers<Response>()
+    install(() => preparo.promise)
+    render(<StudentEntry profiles={[]} />)
+    const campo = screen.getByRole('textbox', { name: 'Código de acesso' })
+    const entrar = screen.getByRole('button', { name: 'Entrar' })
+    expect(campo.hasAttribute('disabled')).toBe(true)
+    expect(entrar.hasAttribute('disabled')).toBe(true)
+    await act(async () => {
+      preparo.resolve(Response.json({ ok: true }))
+    })
+    expect(campo.hasAttribute('disabled')).toBe(false)
+    expect(document.activeElement).toBe(campo)
+    expect(entrar.hasAttribute('disabled')).toBe(true)
+    fireEvent.change(campo, { target: { value: 'ABCDE-FGHJK' } })
+    expect(entrar.hasAttribute('disabled')).toBe(false)
+  })
+
   test('navegador novo pede o código de acesso, sem e-mail ou senha do responsável', async () => {
     install(() => Response.json({ ok: true }))
     await act(async () => {
