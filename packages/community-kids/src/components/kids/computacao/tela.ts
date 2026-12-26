@@ -44,7 +44,9 @@ export const ROSTOS: Partial<Record<Nivel, readonly string[]>> = {
 
 /** Os níveis que já jogam na tela comum (`computacao-comum/tela.js`), com as peças do design system. */
 export const naTelaComum = (nivel: Nivel) =>
-  /^(inventor-|arquiteto-(basico|intermediario)|explorador-basico|construtor-basico)/.test(nivel)
+  /^(inventor-|arquiteto-|explorador-(basico|intermediario)|construtor-(basico|intermediario))/.test(
+    nivel,
+  )
 
 // Como nos mapas de Matemática, o pai lê os recursos locais. O iframe mantém
 // origem opaca e recebe somente os dados dos jogos e uma porta privada.
@@ -102,7 +104,6 @@ export async function carregarTela(signal: AbortSignal, nivel: Nivel = 'basico')
   }
   const [
     style,
-    oficina,
     extra,
     baloo,
     nunito,
@@ -117,14 +118,16 @@ export async function carregarTela(signal: AbortSignal, nivel: Nivel = 'basico')
     jogos,
     estudo,
   ] = await Promise.all([
-    nivel === 'construtor-intermediario' || nivel === 'construtor-avancado'
-      ? resource(pastas['construtor-basico'] + 'antigo.css').then((r) => r.text())
-      : !ilhasDoFaisca
-        ? ''
-        : resource(path + 'style.css').then((r) => r.text()),
-    nivel === 'construtor-avancado'
-      ? resource(pastas['construtor-intermediario'] + 'style.css').then((r) => r.text())
-      : '',
+    // O que os níveis da mesma faixa têm em comum.
+    naMoldura && nivel.startsWith('explorador-')
+      ? resource(pastas['explorador-basico'] + 'pecas.css').then((r) => r.text())
+      : nivel.startsWith('construtor-')
+        ? resource(pastas['construtor-basico'] + (naMoldura ? 'pecas.css' : 'antigo.css')).then(
+            (r) => r.text(),
+          )
+        : !ilhasDoFaisca
+          ? ''
+          : resource(path + 'style.css').then((r) => r.text()),
     nivel !== 'basico' ? text('style.css') : '',
     url(path + 'Baloo2.woff2'),
     url(path + 'Nunito.woff2'),
@@ -210,7 +213,7 @@ export async function carregarTela(signal: AbortSignal, nivel: Nivel = 'basico')
       html: documentoDoJogo({
         faixa,
         letras: { baloo, nunito },
-        css: `${palco}\n@layer nivel {\n${[style, oficina, extra].join('\n')}\n}`,
+        css: `${palco}\n@layer nivel {\n${[style, extra].join('\n')}\n}`,
         corpo: '<main></main><dialog></dialog>',
         codigo: `window.addEventListener('message',event=>{
 if(event.source!==parent||!event.ports[0])return
@@ -228,7 +231,6 @@ ${jogos}
  <style id="fontes">@font-face{font-family:Baloo;src:url(${baloo});font-weight:200 1000;font-display:swap}
  @font-face{font-family:Nunito;src:url(${nunito});font-weight:200 1000;font-display:swap}
  </style><style>${style}
-${oficina}
 ${extra}</style></head><body><main></main><dialog></dialog><script>
  window.addEventListener('message',event=>{
  if(event.source!==parent||!event.ports[0])return
