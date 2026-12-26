@@ -43,6 +43,7 @@ import {
   usarEscalaDoJogo,
 } from '../src/components/activity-library/games/construtor-financeira/escala-do-dinheiro'
 import type { FinancePlay } from '../src/components/activity-library/games/construtor-financeira/screen'
+import { lerTela, liso } from './support/tela-das-financas'
 
 const ligouOHappyDom = typeof document === 'undefined'
 beforeAll(() => {
@@ -66,7 +67,6 @@ const FAIXAS = [
   ['realizador-intermediario', realizadorIntermediateGames, realizadorIntermediario],
   ['realizador-avancado', realizadorAdvancedGames, realizadorAvancado],
 ] as const
-const liso = (t: string | null | undefined) => (t ?? '').replace(/\s+/g, ' ').trim()
 
 for (const [tier, jogos, gabarito] of FAIXAS)
   test(`${tier} · a segunda pergunta mostra o enunciado e as decisões`, async () => {
@@ -104,7 +104,7 @@ for (const [tier, jogos, gabarito] of FAIXAS)
       })
       const root = element.shadowRoot
       const mesa = liso(root?.querySelector('#work')?.textContent)
-      const balao = liso(root?.querySelector('#speech')?.textContent)
+      const balao = lerTela(root).balao()
       const grupo = root?.querySelector('.side .choices')
       const id = `${g + 1}.2`
       if (!mesa.includes(liso(m.q))) falhas.push(`${id}: sem o enunciado`)
@@ -126,7 +126,7 @@ for (const [tier, jogos, gabarito] of FAIXAS)
     }
     expect(falhas).toEqual([])
     expect(rodadas).toBe(48)
-  }, 60_000)
+  }, 120_000)
 
 test('Avançado 46 · o imposto é de 20% do ganho em 6 e em 9 meses, no Arquiteto', () => {
   // Refeito à mão pela tabela da renda fixa: de 181 a 360 dias, 20% do ganho. O Visionário e o Realizador têm

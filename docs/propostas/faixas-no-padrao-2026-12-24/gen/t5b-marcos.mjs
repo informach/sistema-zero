@@ -1,18 +1,15 @@
 /** Os lugares desenhados dos mapas das bibliotecas, no traço do mapa de Computação da Faísca. Base no chão (y = 0), uns 120 de altura.
     As peças básicas e os oito primeiros marcos vêm da Faísca; os seis da vila, da estação e do parque são os do app (Computação do Explorador). */
 import { readFileSync } from 'node:fs'
-const PUB = new URL('../../../../packages/community-kids/public/', import.meta.url)
-const ler = (a) => readFileSync(new URL(a, PUB), 'utf8')
-const base = ler('computacao-faisca/ilhas.js').split('const root = ')[0]
+const base = readFileSync(new URL('../../faisca-uniformizacao-2026-12-24/gen/mapa-do-app/ilhas.js', import.meta.url), 'utf8')
 export const A = new Function('icons', 'images', `${base};return {svg,g,el,ball,rect,path,line,pine,bush,beacon,hut,tent,boat,clouds,waves,flowers}`)({}, {})
 const { svg, g, el, ball, rect, path, line, pine, beacon, hut, tent } = A
 const FA = readFileSync(new URL('../../faisca-uniformizacao-2026-12-24/gen/ilhas.mjs', import.meta.url), 'utf8')
 const daFaisca = FA.slice(FA.indexOf('const arvore ='), FA.indexOf('/* ── Ilha:'))
 const V = new Function('svg,g,el,ball,rect,path,line,S,nv'.split(',').join(), `${daFaisca};return {arvore,castelo,relogio,cubos,feira,placas,cofrinho,agenda,bau}`)(svg, g, el, ball, rect, path, line, '#193e6930', '#293d66')
 /** Os seis lugares da Vila, da Estação e do Parque (Explorador), como estão no app. */
-export const DO_APP = ['', 'intermediario/', 'avancado/'].map((d) => { const j = ler(`computacao-explorador/${d}jogos.js`), a = j.indexOf('const landmarks = ['), f = Math.min(...['\n]\n', ']\n'].map((x) => j.indexOf(x, a)).filter((x) => x > 0))
-  const antes = j.slice(0, a), ini = antes.search(/\nconst svg = |\nconst svg=/)
-  return new Function('icons', 'images', 'initial', 'roteiro', 'port', `${antes.slice(ini)};${j.slice(a, f + 2)};return landmarks`)({}, {}, { stars: [], drafts: [] }, { games: [] }, {}) })
+const MAPA = readFileSync(new URL('../../../../packages/community-kids/src/components/kids/bibliotecas/mapas/explorador-computacao.ts', import.meta.url), 'utf8')
+export const DO_APP = MAPA.split(/\n  (?:basico|intermediario|avancado): \{/).slice(1).map((nivel) => [...nivel.matchAll(/desenho:\s*'([^']*)'/g)].map(([, d]) => d))
 const S = '#193e6930', nv = '#293d66', br = '#fff', am = '#ffc02e', vm = '#f45858', vd = '#16aa72', az = '#4d9fdd', rx = '#7c4dff', md = '#925b46'
 const sombra = (w = 62) => el(0, 1, w, 11, S)
 const M = (w, d) => (x, y, s) => g(x, y, s, sombra(w) + d)

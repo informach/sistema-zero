@@ -322,8 +322,8 @@ export function falaDaConsulta(abrir: boolean, comCalculadora: boolean): string 
   if (comCalculadora)
     return abrir
       ? 'A calculadora e a consulta: usar não tira ponto.'
-      : 'Fechei. A calculadora e a consulta continuam no topo.'
-  return abrir ? 'A consulta: usar não tira ponto.' : 'Fechei. A consulta continua no topo.'
+      : 'Fechei. A calculadora e a consulta continuam aqui.'
+  return abrir ? 'A consulta: usar não tira ponto.' : 'Fechei. A consulta continua aqui.'
 }
 
 // ── A calculadora na prova olímpica ───────────────────────────────────────────────────────

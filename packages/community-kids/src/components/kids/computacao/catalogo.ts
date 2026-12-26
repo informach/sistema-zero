@@ -1,4 +1,6 @@
 import type { ActivityCataloguePage } from '@sistemazero/core/activity-attempts'
+import type { AgeBand } from '@sistemazero/core/age-bands/vocabulary'
+import type { NivelDoMapa } from '../bibliotecas/mapas'
 
 export const titulos = [
   'Acenda o farol',
@@ -282,9 +284,9 @@ const variante: Record<Nivel, string> = {
   'inventor-basico': 'Explorar o Rali Lunar',
 }
 // Só os três níveis do Faísca usam a chave de dificuldade sem o prefixo da faixa.
-export function faixaDeComputacao(nivel: Nivel) {
-  return nivel.includes('-') ? nivel.split('-', 1)[0]! : 'faisca'
-}
+export const faixaDeComputacao = (nivel: Nivel) =>
+  (nivel.includes('-') ? nivel.split('-', 1)[0] : 'faisca') as AgeBand
+export const nivelDoMapa = (nivel: Nivel) => nivel.split('-').at(-1) as NivelDoMapa
 export function ordemDosJogos(items: readonly Item[]) {
   const nivel = mapaDeComputacao(items)
   if (!nivel || new Set(items.map((i) => i.activityId)).size !== items.length) return null

@@ -187,6 +187,26 @@ baixo), como o Criar; só a criação aberta recolhe. Quem diz é o `galleryNav`
 `MainContainer` (altura até o `lg` na galeria) leem o mesmo. Testes: `tests/focus-mode.test.tsx` e
 `tests/moldura/menu.test.tsx`.
 
+## O simulado, os diagnósticos e a biblioteca sem mapa (25/12/2026)
+
+- **Simulado:** um par de componentes para as seis faixas, `components/kids/simulado/tela.tsx`
+  (`SimuladoNaTentativa` e `SimuladoNaFicha`), e um detector, `simulado/faixa.ts`
+  (`faixaDoSimuladoNaTela`). Os `<faixa>/simulado-tela.tsx` e a tela cheia (`useTelaCheia`) das
+  seções abaixo saíram; o resto delas vale. O desenho está no member-shell ("A prova com as peças do
+  design system"). A sondagem do Realizador (`realizador/sondagem.tsx`) usa as mesmas peças: a pessoa
+  marca a resposta e toca em Próxima.
+- **Biblioteca sem mapa** (`components/kids/bibliotecas/biblioteca-sem-mapa.tsx`): quando nenhum mapa
+  reconhece o acervo, os cartões da `ListaDeAtividades`, a mesma da etapa biblioteca da trilha
+  (`band-tracks/library-step.tsx`), com espera, vazia e "não veio". As estrelas vêm do `useEstrelas`;
+  sem resposta, somem. Uma prova (mais de quatro etapas) ganha uma estrela a cada terço.
+- **Diagnósticos e simulados** (`/bibliotecas/[libraryId]/avaliacoes`):
+  `bibliotecas/lista-de-avaliacoes.tsx`. A frase de novidade é da faixa (`fraseDaNovidade`); o
+  `ASSESSMENT_NOVELTY_TEXT` do core é o texto do adulto, na Família.
+- **Desafio final da Faísca** (`jogos/na-trilha.tsx`, `desafio`): o jogo de perguntas ou de escolhas
+  que fecha a trilha. Placa escura com o troféu, histórias numeradas (`Rodadas historias`), acerto no
+  balão com "Próxima história" no pé e "Você venceu o desafio final!" no fim. O nome vem do título.
+- **Prova que saiu do ar** (`blocked_by_policy`): `simulado/trocado.tsx`.
+
 ## O Simulado do Visionário no Kids (18/12/2026)
 
 - `components/kids/visionario/simulado.ts`: `ehSimuladoDoVisionario(content)` = faixa
@@ -274,7 +294,7 @@ baixo), como o Criar; só a criação aberta recolhe. Quem diz é o `galleryNav`
   e passa por `LibraryActivities` ao `ConstructorMap`, que manda `jogo` na mensagem inicial ao iframe.
   Nos Básicos o `jogos.js` chama `resumeGame(jogo - 1)`; nos outros quem abre é o
   `public/mat-construtor/comum.js`, que o `gameDocument` põe no fim dos 15 mapas. Número que o nível
-  não tem deixa a criança no mapa. Em Educação financeira (`FinanceMap` e `VilaMap`) o endereço troca
+  não tem deixa a criança no mapa. Em Educação financeira (`MapaDasFinancas` e `MapaDaVila`) o endereço troca
   o mapa pela missão; `missoesDeFinancas` (`lib/simulado-treino.ts`) acha as do Básico da faixa.
 - **A pergunta não sai do balão**: em `tela.html` ela mora no `#normal`; a dica e o retorno moram no
   `#reply` (`role="status"`), e o `comum.js` marca nele `data-resposta` = `dica`, `certa` ou `quase`
@@ -444,12 +464,11 @@ Canvas D4LynS8T4XhUbqWrAtQAgj; a cópia (geradores e uma foto por prancha) fica 
 ## Os estados da Faísca: espera, falha e vazio (16/12/2026)
 
 - Canvas "Estados da Faísca: carregando, falha e vazio" (artifact 1t5kPR3mT9q13eN72TsHiz). A espera e
-  a falha saíram daqui (seção "Esperas e falhas"). Em `components/kids/faisca/faisca-estados.tsx`
-  ficaram `FaiscaPedacoNaoVeio` (cartão com botão; sem `tentarDeNovo`, relê a página), `FaiscaVazio` e
-  `FaiscaVerMais`, até as telas que os usam passarem para as peças do design system.
+  a falha saíram daqui (seção "Esperas e falhas"); vazio e "não veio" são o `Recado` e o `AvisoDeFalha`
+  do design system nas sete faixas.
 - `useFaixaDosEstados()` responde só o desenho (faisca a inventor) para quem muda o texto pela faixa.
 - ⚠️ O Ouvir dos estados só lê frases fixas (vão ao serviço de voz); nunca nome de criação.
-- Testes: `tests/faisca-estados.test.tsx` e `tests/embedded-app-loading.test.tsx`.
+- Teste: `tests/embedded-app-loading.test.tsx`.
 
 ## Criar e Minhas criações, nas sete faixas (25/12/2026)
 
@@ -862,11 +881,12 @@ O responsável usa só o Sistema Zero Família. ⚠️ Vence as seções mais ab
 
 ## Jogar a atividade: etapas, Zappy e Contar (Jogo de Treino, 05/12/2026)
 
-O player (member-shell) mostra o formato e o nível no alto, as quatro etapas (Construir, Conferir,
-Jogar, Fechar; o "Ver o exemplo" é passo do Construir), a faixa do Zappy com o que falta na etapa
-("Ouvir") e, no Contar com frases de autoria, os cartões. ⚠️ Botão de etapa com um passo só se chama
-"N. Etapa: título do passo"; com mais de um, os passos aparecem embaixo ("1 · Ver o exemplo").
-Teste: `tests/activity-player-stages.test.tsx`.
+A ficha (`components/kids/bibliotecas/ficha-da-atividade.tsx`) e a tentativa são a mesma tela dos jogos
+(`TelaDoJogo` do design system): barra com as etapas, balão do Zappy com o que falta, palco e pé. As
+etapas são Montar, Jogar e Contar até o Inventor e Construir, Jogar e Contar do Arquiteto em diante;
+atividade só de responder usa "Parte 1, 2…". ⚠️ O botão de etapa se chama "N. Etapa: título, feita".
+Concluir com algo faltando abre "Falta só…" e leva até lá. Testes: `tests/activity-player-stages.test.tsx`
+e, no navegador, `node tests/activity-player-browser.mjs` (cinco larguras).
 
 ## Jogar a atividade: o Jogo de Treino conta a partida (05/12/2026)
 

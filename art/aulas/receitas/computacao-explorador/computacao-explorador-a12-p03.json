@@ -1,0 +1,486 @@
+{
+  "versao": 1,
+  "cenario": "clube-sala",
+  "esperaViva": true,
+  "atores": [
+    {
+      "id": "helena",
+      "x": 235,
+      "y": 133,
+      "escala": 1.14
+    },
+    {
+      "id": "debinha-crianca",
+      "x": 1624,
+      "y": 198,
+      "escala": 1,
+      "de": "A Debinha entrou",
+      "ate": "foi brincar"
+    },
+    {
+      "id": "dede-crianca",
+      "x": 1624,
+      "y": 203,
+      "escala": 1,
+      "de": "Quando o Dedé",
+      "ate": {
+        "fala": "Sair da conta",
+        "offset": 0.28,
+        "vez": 1,
+        "fim": false
+      }
+    }
+  ],
+  "pecas": [
+    {
+      "arte": "clube-mur-cadeado",
+      "id": "cadeado",
+      "x": 816,
+      "y": 247,
+      "escala": 1.88,
+      "ate": "O tablet do clube"
+    },
+    {
+      "arte": "clube-mur-tela",
+      "id": "tablet",
+      "x": 613,
+      "y": 251,
+      "escala": 1,
+      "de": "O tablet do clube",
+      "ate": "E no jogo"
+    },
+    {
+      "arte": "clube-mur-grupo",
+      "id": "grupo",
+      "x": 838,
+      "y": 356,
+      "escala": 1,
+      "de": "O tablet do clube",
+      "ate": "A Debinha entrou"
+    },
+    {
+      "arte": "clube-mur-conta",
+      "id": "perfil",
+      "x": 680,
+      "y": 306,
+      "escala": 1,
+      "de": "A Debinha entrou",
+      "ate": {
+        "fala": "Fechar a janela",
+        "offset": 0.16,
+        "vez": 1,
+        "fim": false
+      }
+    },
+    {
+      "arte": "clube-mur-janela",
+      "id": "janela",
+      "x": 679,
+      "y": 304,
+      "escala": 1,
+      "de": {
+        "fala": "Fechar a janela",
+        "offset": 0.16,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": {
+        "fala": "pode deixar",
+        "offset": 0.45,
+        "vez": 1,
+        "fim": false
+      }
+    },
+    {
+      "arte": "clube-mur-conta",
+      "id": "retorno",
+      "x": 680,
+      "y": 306,
+      "escala": 1,
+      "de": {
+        "fala": "pode deixar",
+        "offset": 0.45,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": {
+        "fala": "botão Sair",
+        "offset": 0.46,
+        "vez": 1,
+        "fim": true
+      }
+    },
+    {
+      "arte": "clube-arq-arq0",
+      "id": "desenho0",
+      "x": 685,
+      "y": 432,
+      "escala": 0.56,
+      "de": {
+        "fala": "desenhou e foi brincar",
+        "offset": 0.0,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": {
+        "fala": "Fechar a janela",
+        "offset": 0.16,
+        "vez": 1,
+        "fim": false
+      }
+    },
+    {
+      "arte": "clube-arq-arq0",
+      "id": "volta0",
+      "x": 685,
+      "y": 432,
+      "escala": 0.56,
+      "de": {
+        "fala": "pode deixar",
+        "offset": 0.45,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": {
+        "fala": "botão Sair",
+        "offset": 0.46,
+        "vez": 1,
+        "fim": true
+      }
+    },
+    {
+      "arte": "clube-arq-arq1",
+      "id": "desenho1",
+      "x": 892,
+      "y": 432,
+      "escala": 0.56,
+      "de": {
+        "fala": "desenhou e foi brincar",
+        "offset": 0.28,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": {
+        "fala": "Fechar a janela",
+        "offset": 0.16,
+        "vez": 1,
+        "fim": false
+      }
+    },
+    {
+      "arte": "clube-arq-arq1",
+      "id": "volta1",
+      "x": 892,
+      "y": 432,
+      "escala": 0.56,
+      "de": {
+        "fala": "pode deixar",
+        "offset": 0.45,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": {
+        "fala": "botão Sair",
+        "offset": 0.46,
+        "vez": 1,
+        "fim": true
+      }
+    },
+    {
+      "arte": "clube-arq-arq2",
+      "id": "desenho2",
+      "x": 1099,
+      "y": 432,
+      "escala": 0.56,
+      "de": {
+        "fala": "desenhou e foi brincar",
+        "offset": 0.56,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": {
+        "fala": "Fechar a janela",
+        "offset": 0.16,
+        "vez": 1,
+        "fim": false
+      }
+    },
+    {
+      "arte": "clube-arq-arq2",
+      "id": "volta2",
+      "x": 1099,
+      "y": 432,
+      "escala": 0.56,
+      "de": {
+        "fala": "pode deixar",
+        "offset": 0.45,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": {
+        "fala": "botão Sair",
+        "offset": 0.46,
+        "vez": 1,
+        "fim": true
+      }
+    },
+    {
+      "arte": "clube-mur-realce",
+      "id": "sair",
+      "x": 1088,
+      "y": 293,
+      "escala": 1,
+      "de": {
+        "fala": "Sair da conta",
+        "offset": 0.28,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": {
+        "fala": "Fechar a janela",
+        "offset": 0.16,
+        "vez": 1,
+        "fim": false
+      }
+    },
+    {
+      "arte": "clube-mur-realce",
+      "id": "botao",
+      "x": 1088,
+      "y": 293,
+      "escala": 1,
+      "de": "Procure o botão",
+      "ate": {
+        "fala": "botão Sair",
+        "offset": 0.46,
+        "vez": 1,
+        "fim": true
+      }
+    },
+    {
+      "arte": "clube-mur-toque",
+      "id": "toque",
+      "x": 1284,
+      "y": 483,
+      "escala": 0.82,
+      "de": "Procure o botão",
+      "ate": {
+        "fala": "botão Sair",
+        "offset": 0.46,
+        "vez": 1,
+        "fim": true
+      },
+      "mover": [
+        {
+          "em": {
+            "fala": "Procure o botão",
+            "offset": 0.16,
+            "vez": 1,
+            "fim": false
+          },
+          "x": 1160,
+          "y": 333,
+          "duracao": 0.67,
+          "arco": 0
+        }
+      ]
+    },
+    {
+      "arte": "clube-mur-login",
+      "id": "login",
+      "x": 786,
+      "y": 326,
+      "escala": 1,
+      "de": {
+        "fala": "botão Sair",
+        "offset": 0.46,
+        "vez": 1,
+        "fim": true
+      },
+      "ate": "E no jogo"
+    },
+    {
+      "arte": "clube-mur-apelido",
+      "id": "jogador",
+      "x": 788,
+      "y": 280,
+      "escala": 1,
+      "de": "E no jogo",
+      "ate": "Qual dá menos"
+    },
+    {
+      "arte": "clube-mur-raio",
+      "id": "raio",
+      "x": 548,
+      "y": 277,
+      "escala": 1,
+      "de": "Qual dá menos",
+      "ate": "Agora é a sua vez"
+    },
+    {
+      "arte": "clube-mur-nome",
+      "id": "nome",
+      "x": 1034,
+      "y": 277,
+      "escala": 1,
+      "de": "Qual dá menos",
+      "ate": {
+        "fala": "Raio Azul Agora",
+        "offset": 0.32,
+        "vez": 1,
+        "fim": false
+      }
+    },
+    {
+      "arte": "clube-mur-certo",
+      "id": "certo",
+      "x": 882,
+      "y": 218,
+      "escala": 0.93,
+      "de": {
+        "fala": "Raio Azul Agora",
+        "offset": 0.32,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": "Agora é a sua vez"
+    },
+    {
+      "arte": "clube-mur-ana",
+      "id": "ana",
+      "x": 648,
+      "y": 301,
+      "escala": 0.74,
+      "de": "Agora é a sua vez",
+      "ate": "Depois escolha"
+    },
+    {
+      "arte": "clube-mur-apelido",
+      "id": "nick",
+      "x": 738,
+      "y": 305,
+      "escala": 1,
+      "de": "Depois escolha"
+    }
+  ],
+  "camera": [
+    {
+      "alvo": "tablet",
+      "plano": "detalhe",
+      "zoom": 1.79,
+      "centroX": 994,
+      "centroY": 457,
+      "entradaS": 0,
+      "saidaS": 0,
+      "de": "os desenhos dela",
+      "ate": "O Dedé não mexeu",
+      "compor": [
+        {
+          "ids": ["helena", "debinha-crianca", "dede-crianca"],
+          "ocultar": true,
+          "firme": true
+        }
+      ]
+    },
+    {
+      "alvo": "tablet",
+      "plano": "detalhe",
+      "zoom": 1.81,
+      "centroX": 995,
+      "centroY": 460,
+      "entradaS": 0,
+      "saidaS": 0,
+      "de": {
+        "fala": "Sair da conta",
+        "offset": 0.28,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": "a próxima pessoa",
+      "compor": [
+        {
+          "ids": ["helena", "debinha-crianca", "dede-crianca"],
+          "ocultar": true,
+          "firme": true
+        }
+      ]
+    },
+    {
+      "alvo": "helena",
+      "plano": "medio-da-professora",
+      "zoom": 1.31,
+      "centroX": 735,
+      "centroY": 482,
+      "entradaS": 0,
+      "saidaS": 0,
+      "de": "Agora é a sua vez"
+    }
+  ],
+  "gestos": [
+    {
+      "ator": "helena",
+      "em": "O que a Debinha",
+      "pose": "escuta",
+      "segundos": 2.06,
+      "junto": true
+    },
+    {
+      "ator": "helena",
+      "em": {
+        "fala": "Raio Azul ou",
+        "offset": -0.25,
+        "vez": 1,
+        "fim": false
+      },
+      "pose": "escuta",
+      "segundos": 2.36,
+      "junto": true
+    },
+    {
+      "ator": "helena",
+      "em": "Agora é a sua vez",
+      "pose": "apresentar",
+      "segundos": 1.49
+    }
+  ],
+  "situacoes": [
+    {
+      "acao": "Reconhecer o aparelho compartilhado.",
+      "ilustracao": "tablet"
+    },
+    {
+      "acao": "Encontrar os desenhos abertos.",
+      "ilustracao": "desenho0"
+    },
+    {
+      "acao": "Localizar Sair dentro da conta.",
+      "ilustracao": "sair"
+    },
+    {
+      "acao": "Rever a galeria depois de fechar a janela.",
+      "ilustracao": "retorno"
+    },
+    {
+      "acao": "Ver o pedido de entrada depois de sair.",
+      "ilustracao": "login"
+    },
+    {
+      "acao": "Escolher um apelido.",
+      "ilustracao": "raio"
+    },
+    {
+      "acao": "Devolver o tablet da turma.",
+      "ilustracao": "ana"
+    },
+    {
+      "acao": "Pensar nas pistas do apelido.",
+      "ilustracao": "nick"
+    }
+  ],
+  "dialogos": [],
+  "som": {
+    "ambiente": "jardim",
+    "volume": 0.38,
+    "efeitos": []
+  }
+}

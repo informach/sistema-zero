@@ -20,7 +20,7 @@
         ],
         [
           "Programe as transições",
-          "Programe as três setas. Qual evento libera a porta? E qual permite entrar? Execute as regras e observe o ciclo.",
+          "Programe as três setas. Qual evento libera a porta? E qual permite entrar? Teste as regras e observe o ciclo.",
           "Que evento deve acontecer antes de empurrar? O último precisa devolver a porta ao estado inicial.",
           "O programa fez o ciclo inteiro e terminou com a porta trancada.",
           "Uma das regras não levou ao estado esperado. Veja onde a porta parou."
@@ -648,7 +648,7 @@
       "telas": [
         {
           "desenho": "portaria",
-          "acao": "Executar",
+          "acao": "Testar",
           "passos": 5,
           "ordem": {
             "titulo": "Programa da portaria",
@@ -674,7 +674,7 @@
         },
         {
           "desenho": "filas",
-          "acao": "Executar",
+          "acao": "Testar",
           "passos": 1,
           "grupos": [
             {
@@ -702,7 +702,7 @@
         },
         {
           "desenho": "painel",
-          "acao": "Executar",
+          "acao": "Testar",
           "passos": 3,
           "grupos": [
             {

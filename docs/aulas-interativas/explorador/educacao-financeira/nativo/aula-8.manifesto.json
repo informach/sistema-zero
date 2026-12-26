@@ -30,7 +30,7 @@
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
-                "prompt": "Avance parcela por parcela.",
+                "prompt": "Toque na 2ª semana e depois na 3ª. Veja quanto já foi pago.",
                 "hints": [
                   "A primeira linha acumula os pagamentos.",
                   "Compare os dois números finais."
@@ -43,18 +43,18 @@
                     "A bicicleta custa 6 fichas para pagar hoje ou 3 parcelas de 3. Quanto custam as parcelas juntas? 3 fichas ou 6 fichas ou 9 fichas.",
                     "3 ou 6 ou 9."
                   ],
-                  "figura": "bike",
+                  "figura": "bicicletaVila",
                   "consulta": "A bicicleta custa 6 fichas para pagar hoje ou 3 parcelas de 3.",
                   "painel": {
                     "tipo": "quadro",
                     "colunas": ["1ª", "2ª", "3ª"],
-                    "linhas": [["Pago até aqui", "3", "6", "9"], ["Pagando hoje", "6", "6", "6"]],
+                    "linhas": [["Já pagou", "3", "6", "9"], ["À vista", "6", "6", "6"]],
                     "pergunta": "Quanto custam as parcelas juntas?",
                     "opcoes": ["3 fichas", "6 fichas", "9 fichas"],
                     "narracao": [
-                      "A bicicleta custa 6 fichas para pagar hoje ou 3 parcelas de 3. 1ª. Pago até aqui, 3. Pagando hoje, 6.",
-                      "2ª. Pago até aqui, 6. Pagando hoje, 6.",
-                      "3ª. Pago até aqui, 9. Pagando hoje, 6. Quanto custam as parcelas juntas? 3 fichas ou 6 fichas ou 9 fichas."
+                      "A bicicleta custa 6 fichas para pagar hoje ou 3 parcelas de 3. Primeira semana. Já pagou 3 fichas. À vista, 6 fichas.",
+                      "Segunda semana. Já pagou 6 fichas. À vista, 6 fichas.",
+                      "Terceira semana. Já pagou 9 fichas. À vista, 6 fichas. Quanto custam as parcelas juntas? 3 fichas ou 6 fichas ou 9 fichas."
                     ]
                   },
                   "respostas": ["3", "6", "9"]
@@ -120,18 +120,18 @@
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
-                "prompt": "Ligue cada pagamento ao nome dele.",
+                "prompt": "Toque num cartão. Depois, toque no nome que combina com a pista.",
                 "hints": ["À vista é pagar tudo de uma vez.", "A fatura é a conta do cartão."],
                 "config": {
                   "mechanic": "aula_exp_financas",
                   "cena": 42,
                   "depois": "A avó comprou um livro no cartão de crédito. Quando ela paga?",
                   "leituras": [
-                    "A mesma compra pode ser paga de três jeitos. Cartões. Paga na fatura, Tudo hoje, de uma vez, Um pouco por mês. Grupos. À vista, Em parcelas, No cartão de crédito.",
+                    "Qual nome combina com cada pista? Cartões. Paga na fatura, Tudo hoje, de uma vez, Um pouco por mês. Grupos. À vista, Em parcelas, No cartão de crédito.",
                     "Nunca, o cartão paga ou Quando chega a fatura ou Só quando o livro acaba."
                   ],
                   "figura": "card",
-                  "consulta": "A mesma compra pode ser paga de três jeitos.",
+                  "consulta": "Qual nome combina com cada pista?",
                   "painel": {
                     "tipo": "pares",
                     "itens": ["Paga na fatura", "Tudo hoje, de uma vez", "Um pouco por mês"],

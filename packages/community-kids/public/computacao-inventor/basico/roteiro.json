@@ -232,7 +232,7 @@
         },
         {
           "desenho": "lanches",
-          "acao": "Executar",
+          "acao": "Testar",
           "passos": 2,
           "grupos": [
             {
@@ -295,7 +295,7 @@
       "telas": [
         {
           "desenho": "soma",
-          "acao": "Executar",
+          "acao": "Testar",
           "passos": 4,
           "ordem": {
             "titulo": "Explicação do Dedé",
@@ -316,7 +316,7 @@
         },
         {
           "desenho": "estrela",
-          "acao": "Executar",
+          "acao": "Testar",
           "passos": 3,
           "grupos": [
             {
@@ -349,7 +349,7 @@
         },
         {
           "desenho": "placares",
-          "acao": "Executar",
+          "acao": "Testar",
           "passos": 5,
           "grupos": [
             {

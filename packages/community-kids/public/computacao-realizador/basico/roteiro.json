@@ -617,7 +617,7 @@
             "intrusos": {}
           },
           "passos": 3,
-          "acao": "Executar",
+          "acao": "Testar",
           "ritmo": 700,
           "fim": "Abrir, atender, fechar. Com as mesmas ordens fora do lugar, o programa faria outra coisa.",
           "evidencia": "Colocar as ordens de um programa na sequência que funciona."
@@ -682,7 +682,7 @@
             }
           ],
           "passos": 2,
-          "acao": "Executar",
+          "acao": "Testar",
           "prova": {
             "cabeca": ["Dia", "Ficaram na fila"],
             "casos": {
@@ -969,7 +969,7 @@
             }
           ],
           "passos": 4,
-          "acao": "Executar",
+          "acao": "Testar",
           "prova": {
             "cabeca": ["Nome", "Vale"],
             "casos": {

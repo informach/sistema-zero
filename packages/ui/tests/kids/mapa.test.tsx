@@ -8,6 +8,7 @@ import {
   MapaDaBiblioteca,
   type Materia,
   marcoDoLugar,
+  medidasDoMapa,
   montarMapa,
 } from '../../src/kids/mapa'
 
@@ -91,6 +92,45 @@ describe('montarMapa', () => {
       }
   })
 
+  test('o Zappy não cobre a bola nem o número da parada vizinha', () => {
+    const cobertas: string[] = []
+    for (const banda of AGE_BANDS.filter((b) => b !== 'faisca'))
+      for (const grupos of [...DAS_OUTRAS, [6, 7, 6, 6]])
+        for (const largura of LARGURAS)
+          for (const agora of [1, 2, 3, 4, 5, 6, 7]) {
+            const mapa = montarMapa({
+              banda,
+              materia: 'financas',
+              largura,
+              lugares: lugaresDe(grupos, agora - 1),
+              agora,
+            })
+            const zappy = mapa.zappy
+            const bola = medidasDoMapa(banda).parada
+            for (const p of mapa.paradas) {
+              // Na dele o Zappy pode encostar, sem passar do meio da bola.
+              if (p.agora) {
+                const meio = p.x + p.largura / 2
+                if (zappy && zappy.x < meio && zappy.x + zappy.lado > meio)
+                  cobertas.push(`${banda} ${grupos.length} em ${largura}: ${agora} em cima dele`)
+                continue
+              }
+              const esquerda = p.x + p.largura / 2 - bola / 2 - 6
+              if (
+                zappy &&
+                zappy.x < esquerda + bola + 6 &&
+                zappy.x + zappy.lado > esquerda &&
+                zappy.y < p.y + bola &&
+                zappy.y + zappy.lado > p.y
+              )
+                cobertas.push(
+                  `${banda} ${grupos.length} em ${largura}: ${agora} na ${p.parada.numero}`,
+                )
+            }
+          }
+    expect(cobertas).toEqual([])
+  })
+
   test('no celular só a ilha de agora vem aberta; as outras são um botão com o nome', () => {
     const pedido = {
       banda: 'construtor' as const,
@@ -107,6 +147,28 @@ describe('montarMapa', () => {
     const faisca = montarMapa({ ...pedido, banda: 'faisca', lugares: lugaresDe(DA_FAISCA) })
     expect(faisca.paradas).toHaveLength(13)
     expect(faisca.placas).toEqual([])
+  })
+
+  test('sem parada de agora, o caminho só fica amarelo até a primeira que falta', () => {
+    const amarelos = (feitas: number, extras = {}) => {
+      const lugares = lugaresDe([4, 5], feitas, extras)
+      const { arte } = montarMapa({
+        banda: 'arquiteto',
+        materia: 'financas',
+        largura: 1160,
+        lugares,
+        fim: { tipo: 'parte', nome: 'Fundamentos' },
+        agora: null,
+      })
+      const trecho = /<path d="([^"]*)" fill="none" stroke="#ffc02e"/.exec(arte)?.[1] ?? ''
+      return trecho.split('M').length - 1
+    }
+    // A parada de agora pode estar na outra parte do mapa.
+    expect(amarelos(0)).toBe(0)
+    expect(amarelos(3)).toBe(3)
+    expect(amarelos(9)).toBe(9)
+    // Sem as estrelas, o mapa não diz que já foi tudo andado.
+    expect(amarelos(9, { estrelas: null })).toBe(0)
   })
 
   test('todo nome de grupo tem um desenho', () => {

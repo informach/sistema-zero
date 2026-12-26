@@ -481,11 +481,9 @@ function blocoEscondido() {
     // A Peça 3 só cabe num canto. A Peça 2 é um cubinho e cabe em qualquer lugar vazio.
     const casas = j === 1 ? [k] : PECAS[2]
     if (casas.some((t) => dono(t) !== undefined && dono(t) !== j)) {
-      pose(1)
       return msg('A Peça ' + (j + 1) + ' não cabe: outra peça está no caminho.')
     }
     if (!casas.includes(k)) {
-      pose(1)
       return msg('A Peça ' + (j + 1) + ' não alcança esse lugar.')
     }
     s.pieces[j] = casas
@@ -717,7 +715,7 @@ const tabelaDePares = (linhas, colunas, casa) =>
   colunas.join('') +
   linhas.map((l, r) => l + rep(colunas.length, (c) => casa(r, c))).join('') +
   '</div></div>'
-const moldura = (c) => '<b class="frameShape f' + c + '" style="margin:auto"></b>'
+const formaDaCasa = (c) => '<b class="frameShape f' + c + '" style="margin:auto"></b>'
 const MOLDURAS = ['quadrada', 'redonda', 'de canto redondo', 'tracejada', 'dupla', 'pontilhada']
 const SIMBOLOS = ['★', '◆', '●', '▲', '■']
 function tresEscolhas() {
@@ -734,7 +732,7 @@ function tresEscolhas() {
             SIMBOLOS.slice(0, 3).map((t) =>
               big(t).replace('class=big', 'class=big style="color:' + cor + '"'),
             ),
-            range(3).map(moldura),
+            range(3).map(formaDaCasa),
             (r, c) => {
               const j = k * 9 + r * 3 + c
               return marca(
@@ -778,14 +776,13 @@ function combinacoes() {
         box(
           'Molduras',
           '<div class=pairGrid style="display:flex;gap:14px;justify-content:center">' +
-            rep(colunas, moldura) +
+            rep(colunas, formaDaCasa) +
             '</div>',
         ),
     }
   // O par proibido é recusado na hora, com o motivo.
   window.marcarPar = (j, nao) => {
     if (nao) {
-      pose(1)
       return msg('A estrela não pode usar a moldura redonda.')
     }
     toggle(j)
@@ -799,7 +796,7 @@ function combinacoes() {
         const r = Math.floor(j / (colunas + 1)) - 1,
           c = (j % (colunas + 1)) - 1
         if (r < 0 && c < 0) return '<span></span>'
-        if (r < 0) return adesivo ? moldura(c) : '<b>' + C[c] + '</b>'
+        if (r < 0) return adesivo ? formaDaCasa(c) : '<b>' + C[c] + '</b>'
         if (c < 0) return adesivo ? big(SIMBOLOS[r]) : '<b>' + L[r] + '</b>'
         return btn(
           s.a.includes(j) ? '✓' : '·',
@@ -876,7 +873,6 @@ function trilha() {
     const [x, y] = andou.at(-1),
       u = x + SETAS[j][1],
       v = y + SETAS[j][2]
-    pose(1)
     if (u < 0 || v < 0 || u >= colunas || v >= linhas)
       return msg('O mapa acaba aí. Escolha outra seta.')
     if (pedras.some(([p, q]) => p === u && q === v))
@@ -1117,7 +1113,6 @@ function espelho() {
   const pintado = (y, x) => ESPELHO[y].replace('|', '')[x] === 'x'
   window.espelhar = (k) => {
     if (!pintado(Math.floor(k / 6), 5 - (k % 6))) {
-      pose(1)
       return msg('Do outro lado do espelho, esse lugar está vazio.')
     }
     toggle(k)
@@ -1186,7 +1181,6 @@ function caixas() {
     direto = i < 132
   window.guardar = (j) => {
     if (s.a.length >= bolas) {
-      pose(1)
       return msg(
         (i === 133 ? 'Todas as crianças já têm um dia.' : 'Todas as bolinhas já estão guardadas.') +
           ' Para mudar, desfaça.',
@@ -1477,7 +1471,6 @@ function trocaDeDez() {
       s.v[j + 1] += 10
     } else {
       if (cima[j] + baixo[j] + veio(j) < 10 || s.v[j]) {
-        pose(1)
         return msg(
           s.v[j]
             ? 'Nesta coluna você já trocou 10.'
@@ -1912,7 +1905,6 @@ function semanas() {
   if (cardMode) return { tela: tag('Hoje') + semana + tag('Daqui a ' + total + ' dias') }
   window.separar = () => {
     if (total - 7 * s.n < 7) {
-      pose(1)
       return msg('Sobraram menos de 7 dias. Agora ande esses dias, a partir de segunda-feira.')
     }
     s.n++
@@ -1920,7 +1912,6 @@ function semanas() {
     change()
   }
   window.andarDia = () => {
-    pose(1)
     if (total - 7 * s.n > 6) return msg('Separe primeiro as semanas inteiras.')
     if (s.m >= total - 7 * s.n) return msg('Os dias que sobraram já acabaram.')
     s.m++
@@ -2030,7 +2021,6 @@ function triangulos() {
   const q = CANTOS[i]
   window.ligar = (j) => {
     if (j === 1 || j === q - 1) {
-      pose(1)
       return msg('O canto ' + j + ' é vizinho do dourado. O lado da figura já liga os dois.')
     }
     toggle(j)
@@ -2087,7 +2077,7 @@ function render() {
   const jogo = BRINQUEDOS[game]()
   dicas = duas
   // Quando o caso tem tabela ou gráfico, os dados moram no desenho e a pergunta fica com o fim.
-  normal.innerText = jogo.pergunta || texto.split('\n\n').at(-1)
+  pergunta = jogo.pergunta || texto.split('\n\n').at(-1)
   need = jogo.falta || ''
   why = jogo.conta || ''
   valor = jogo.valor ?? null
@@ -2108,13 +2098,8 @@ function render() {
     target = options.indexOf(jogo.certo)
   }
   if (trial || i === 135 || (valor !== null && !cardMode)) options = []
-  stats()
-  pose(0)
   board.inert = false
   answer.inert = false
-  check.classList.remove('passed')
-  check.innerText = trial ? 'Voltar ao cartão' : 'Conferir'
-  bulb.disabled = false
   question.innerText = cardMode ? 'Cartão de desafio' : trial ? 'Teste sua ideia' : ''
   instruction.innerText = cardMode
     ? 'Escolha uma resposta. Você pode testar sua ideia antes de conferir.'
@@ -2143,51 +2128,17 @@ function render() {
     )
     .join('')
   get('tray').innerHTML = cardMode ? btn('Testar no brinquedo', 'openTest()') : ''
-  get('speech').scrollTop = 0
-  fit()
+  dizerAcao(trial ? 'Voltar ao cartão' : 'Conferir')
 }
-// A pergunta fica na primeira linha do balão, e o que o Zappy responde entra embaixo dela. É a mesma
-// regra do `tela.css` do intermediário e do avançado; o básico não tem folha própria.
-document.head.append(
-  Object.assign(document.createElement('style'), {
-    textContent: `#speech {
-  display: grid;
-  grid-template-columns: 1fr auto;
-  column-gap: 8px;
-  row-gap: 3px;
-}
-#normal,
-#reply {
-  grid-column: 1;
-}
-#hint,
-#feedback {
-  grid-column: 1;
-  color: #8f4600;
-  font: 800 clamp(15px, 1.2vw, 19px) / 1.26 Nunito, sans-serif;
-}
-#feedback.good {
-  color: #067046;
-}
-#readagain {
-  grid-column: 2;
-  grid-row: 1 / 3;
-}`,
-  }),
-)
 window.addEventListener('message', (event) => {
   if (event.source !== parent || port || !event.ports[0]) return
   port = event.ports[0]
   const { progress, completed, stored } = event.data
   narracao = event.data.narracao === true
-  get('audio').hidden = !narracao
   canSave = stored
   for (const id of event.data.labs ?? []) activeLabs.add(id)
   if (progress?.cases && progress.last) Object.assign(book, progress)
   for (const id of completed) book.cases[id] = { ...book.cases[id], complete: true }
-  port.onmessage = (event) => result(event.data)
+  port.onmessage = receber
   menu()
-  // O "Treinar: jogo NN" da correção do simulado abre direto no jogo.
-  const pedido = event.data.jogo
-  if (Number.isInteger(pedido) && pedido >= 1 && pedido <= games.length) resumeGame(pedido - 1)
 })

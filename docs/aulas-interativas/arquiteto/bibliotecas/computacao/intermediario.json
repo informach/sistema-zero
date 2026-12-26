@@ -148,7 +148,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Programe as transições Programe as três setas. Qual evento libera a porta? E qual permite entrar? Execute as regras e observe o ciclo.",
+                    "prompt": "Programe as transições Programe as três setas. Qual evento libera a porta? E qual permite entrar? Teste as regras e observe o ciclo.",
                     "hints": [
                       "Que evento deve acontecer antes de empurrar? O último precisa devolver a porta ao estado inicial."
                     ],

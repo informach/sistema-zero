@@ -1,42 +1,12 @@
 /*
- * As primitivas da apresentação da Faísca (5–6 anos), comuns às páginas do Kids e às galerias das
- * ferramentas (galeria do Estúdio da Faísca, 18/12/2026, canvas "Galeria do Estúdio da Faísca"):
- * o balão do Zappy, o botão grande, o "Ouvir" e a carta. O que é novo nasce em `src/kids`. Saíram de `community-kids/src/app/faisca.css` com os MESMOS nomes e regras, para o
- * Estúdio (pacote) desenhar as mesmas peças sem copiar o desenho. O Kids importa este arquivo antes
- * do `faisca.css` (as regras de lá que mudam estas, como `fx-botao--ex`, continuam vindo depois).
+ * O botão e a carta que ainda aparecem DENTRO da aula (Explorador, Construtor e Inventor) e na
+ * janela "Quem fez". O que é novo nasce em `src/kids`. O Kids importa este arquivo antes do
+ * `faisca.css` (as regras de lá que mudam estas, como `fx-botao--co`, continuam vindo depois).
  *
  * Cores: só os tokens da paleta (`--sz-*`) e as identidades que já existem. Dentro de
  * `@layer components` para as utilitárias do Tailwind continuarem vencendo.
  */
 @layer components {
-  /* Balão de fala do Zappy, com a ponta virada para ele. */
-  .fx-balao {
-    position: relative;
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: 1rem;
-    border-radius: 1.625rem;
-    background: #fff;
-    color: var(--sz-ink);
-    padding: 1rem 1rem 1rem 1.5rem;
-    box-shadow:
-      0 0 0 2px var(--sz-line),
-      0 5px 0 2px var(--sz-card-step);
-  }
-  .fx-balao::before {
-    content: "";
-    position: absolute;
-    left: -13px;
-    top: 50%;
-    margin-top: -12px;
-    width: 24px;
-    height: 24px;
-    background: #fff;
-    transform: rotate(45deg);
-    box-shadow: -2px 2px 0 0 var(--sz-line);
-  }
-
   /* Botão grande da Faísca (o "Continuar", o "Começar"). */
   .fx-botao {
     display: inline-flex;
@@ -67,12 +37,6 @@
     outline: 4px solid var(--sz-ink);
     outline-offset: 4px;
   }
-  .fx-botao--g {
-    min-height: 5.25rem;
-    padding: 0.75rem 1.25rem;
-    font-size: 1.75rem;
-    border-radius: 1.625rem;
-  }
   .fx-botao > svg {
     flex-shrink: 0;
   }
@@ -80,22 +44,6 @@
     .fx-botao {
       padding-inline: 2.25rem;
     }
-    .fx-botao--g {
-      padding-inline: 2.75rem;
-    }
-  }
-  /* A ação principal sobre um herói colorido (o "Continuar" do Início, 15/12/2026). */
-  .fx-botao--amarelo {
-    color: var(--sz-ink);
-    background: var(--sz-yellow);
-    box-shadow: 0 6px 0 #b98100;
-  }
-  .fx-botao--amarelo:active {
-    box-shadow: 0 1px 0 #b98100;
-  }
-  .fx-botao--amarelo.fx-botao--g {
-    min-height: 5.5rem;
-    font-size: 2rem;
   }
   .fx-botao--branco {
     color: var(--sz-action);
@@ -103,18 +51,6 @@
     box-shadow:
       0 0 0 2px var(--sz-line),
       0 6px 0 2px var(--sz-card-step);
-  }
-
-  /* O "Ouvir" da Faísca: pílula branca com relevo, alvo grande. */
-  .fx-ouvir {
-    min-height: 3.25rem;
-    border: 0;
-    background: #fff;
-    color: var(--sz-action);
-    font-weight: 800;
-    box-shadow:
-      0 0 0 2px var(--sz-line),
-      0 4px 0 2px var(--sz-card-step);
   }
 
   /* Cartão branco com degrau (as colunas do Explorador: missões, liga, dias seguidos). */
@@ -140,24 +76,4 @@
 [data-sz-reduced-motion="true"] .fx-botao {
   transition: none;
   translate: none;
-}
-
-/* ============================================================
-   OS ESTADOS DA FAÍSCA (canvas "Estados da Faísca: carregando, falha e vazio", 16/12/2026):
-   a espera aparece só depois de 0,4 s (a espera curta não pisca), a figura da ferramenta
-   flutua e os três pontinhos pulam na cor dela. Com menos movimento, tudo parado.
-   ============================================================ */
-@layer components {
-  .fx-espera {
-    animation: fx-espera-aparece 0.2s ease-out 0.4s both;
-  }
-}
-
-@keyframes fx-espera-aparece {
-  from {
-    opacity: 0;
-  }
-  to {
-    opacity: 1;
-  }
 }

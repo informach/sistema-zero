@@ -2,27 +2,29 @@
 
 import { FONTE_BALOO } from '../games/explorador/m1-pecas'
 import { TECLAS_DA_CALCULADORA, teclarNaCalculadora } from './modelo-realizador'
-import { C } from './pecas-construtor'
+
+/** As cores de quando ela entrou nas aulas: o que já está gravado não muda. */
+const C = {
+  tinta: '#0f1a33',
+  linha: '#d6deea',
+  degrau: '#b9c6d9',
+  acao: '#1b5cf3',
+} as const
 
 /**
- * A calculadora do Realizador (canvas do simulado do Realizador, `gen-real/sim.py`): o visor
+ * A calculadora dos quadros de Educação financeira, dentro das aulas do Realizador. Na prova e na
+ * sondagem é a `CalculadoraDaProva`, com as peças do design system. O visor
  * (`aria-live`) e o teclado de 4 colunas (7 8 9 ÷ / 4 5 6 × / 1 2 3 − / 0 , % + / C ⌫ ( ) e o "="
- * na linha inteira), com vírgula, parênteses e %. O visor mora em quem usa (fica ao fechar e abrir
- * a folha); `onCalculou` avisa o "=" que deu conta (a prova anota a calculadora na questão).
+ * na linha inteira), com vírgula, parênteses e %. O visor mora em quem usa.
  */
 export function CalculadoraDoRealizador({
   visor,
   onVisor,
-  onCalculou,
   retrato,
-  grande = false,
 }: Readonly<{
   visor: string
   onVisor: (visor: string) => void
-  onCalculou?: () => void
   retrato: boolean
-  /** A da sondagem: teclas e visor maiores. */
-  grande?: boolean
 }>) {
   return (
     <div
@@ -43,7 +45,7 @@ export function CalculadoraDoRealizador({
         data-visor-da-calculadora=""
         style={{
           display: 'block',
-          minHeight: grande ? 44 : 36,
+          minHeight: 36,
           borderRadius: 10,
           background: '#fff',
           boxShadow: `inset 0 0 0 2px ${C.linha}`,
@@ -51,7 +53,7 @@ export function CalculadoraDoRealizador({
           textAlign: 'right',
           fontFamily: FONTE_BALOO,
           fontWeight: 800,
-          fontSize: grande ? 24 : 22,
+          fontSize: 22,
           lineHeight: '28px',
           overflow: 'hidden',
           whiteSpace: 'nowrap',
@@ -68,18 +70,16 @@ export function CalculadoraDoRealizador({
               type="button"
               aria-label={aria}
               onClick={() => {
-                const { visor: novo, calculou } = teclarNaCalculadora(visor, tecla)
-                onVisor(novo)
-                if (calculou) onCalculou?.()
+                onVisor(teclarNaCalculadora(visor, tecla).visor)
               }}
               className="cursor-pointer active:translate-y-[3px]"
               style={{
-                minHeight: grande ? 44 : retrato ? 44 : 38,
+                minHeight: retrato ? 44 : 38,
                 border: 0,
                 borderRadius: 9,
                 padding: 0,
                 fontWeight: 900,
-                fontSize: grande ? 17 : 16,
+                fontSize: 16,
                 background: igual ? C.acao : '#fff',
                 color: igual ? '#fff' : C.tinta,
                 boxShadow: `0 0 0 2px ${C.linha}, 0 3px 0 2px ${C.degrau}`,

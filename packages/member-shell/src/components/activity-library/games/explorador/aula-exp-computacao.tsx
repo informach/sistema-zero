@@ -286,7 +286,7 @@ const escolhas: Record<EmPartes, readonly [Dupla, Dupla, string]> = {
       [UserRound, 'Ana Lima, Escola Sol'],
       [Zap, 'Raio Azul'],
     ],
-    'Conta fechada e apelido no jogo',
+    'Você saiu e escolheu um apelido',
   ],
 }
 /** As duas páginas da pesquisa simulada: um navegador, uma busca e um site de cada lado. */
@@ -320,10 +320,12 @@ const LIDO: Partial<Record<EmPartes, readonly [string, string]>> = {
     'A busca trouxe dois resultados. Receita: bolo em forma de coelho. Guia de animais: o coelho come feno.',
   ],
   sugestao: [
-    'Palpite da máquina: penas.',
+    'O que cobre o corpo do coelho? Palpite da máquina: penas.',
     'Palpite da máquina: penas. Livro: o corpo do coelho é coberto de pelos.',
   ],
-  mural: ['Foto da turma.', 'Um colega disse: prefiro que não.'],
+  capa: ['Escolha uma figura para salvar a capa.', 'Encontre o mesmo nome entre as duas capas.'],
+  edicao: ['Escolha um desenho para copiar.', 'A versão nova tem uma estrela.'],
+  mural: ['Foto da colega.', 'A colega disse: prefiro que não.'],
   segredo: ['A mensagem diz: mande a senha para ganhar!', 'A mensagem ficou sem resposta.'],
   maquinas: ['A calculadora mostra 2 e 3.', 'O robô está longe da bandeira.'],
   pintar: ['Cartaz para pintar.', 'Falta o programa para pintar o cartaz.'],
@@ -335,15 +337,26 @@ const LIDO: Partial<Record<EmPartes, readonly [string, string]>> = {
     'Não é verdade que a torre amarela é mais alta que a azul.',
   ],
   aparelhos: ['Passeio da turma na horta.', 'O pacote chegou ao caixa do mercado.'],
-  computador: ['A mão quer mandar o movimento.', 'O desenho está pronto na tela.'],
-  formas: ['Falta um pixel no coração.', 'A data tem dia, mês e ano.'],
+  letra: ['Envie a letra A.', 'Falta escolher onde ver a letra.'],
+  som: ['Faça a campainha tocar.', 'Falta escolher por onde o som vai sair.'],
+  computador: [
+    'Desenhe uma flor movendo a mão na mesa.',
+    'A flor está pronta. Falta passar para o papel.',
+  ],
+  formas: [
+    'Falta um pixel no coração.',
+    'Leia primeiro o dia, depois o mês. O ano já está escrito.',
+  ],
   sair: [
     'O tablet da turma está com a conta da Ana aberta.',
-    'O jogo pergunta: qual é o seu nome?',
+    'Você saiu da conta. Agora o jogo pede um apelido.',
   ],
 }
 /** "Livro • pelos" vira "Livro, pelos" na fala. */
-const falada = (texto: string) => texto.replace(' • ', ', ')
+const falada = (texto: string) => {
+  const data = /^(\d\d)\/(\d\d)$/.exec(texto)
+  return data ? `dia ${Number(data[1])} do mês ${Number(data[2])}` : texto.replace(' • ', ', ')
+}
 const ouvirEscolhas = (opcoes: readonly string[]) =>
   `Você pode escolher: ${opcoes.slice(0, -1).map(falada).join(', ')} ou ${falada(opcoes.at(-1) ?? '')}.`
 function Icone({ item }: { item: Escolha }) {
@@ -630,6 +643,324 @@ function MissaoDigital({
   )
 }
 
+function CaminhoDoSinal({
+  c,
+  depois,
+  fim,
+}: {
+  c: 'letra' | 'som' | 'computador'
+  depois: boolean
+  fim: boolean
+}) {
+  const entrada = { letra: Keyboard, som: Hand, computador: Mouse }
+  const saida = { letra: Monitor, som: Volume2, computador: Printer }
+  const Entrada = depois ? entrada[c] : CircleHelp
+  const Saida = fim ? saida[c] : CircleHelp
+  const meta = { letra: 'Letra A', som: 'Campainha', computador: 'Desenho da flor' }
+  const resultado = {
+    letra: 'Letra A na tela',
+    som: 'Campainha ligada',
+    computador: 'Flor impressa',
+  }
+  return (
+    <div className="ix-sinal" role="img" aria-label={fim ? resultado[c] : meta[c]}>
+      <Entrada />
+      <ArrowRight />
+      <svg viewBox="0 0 100 96" aria-hidden="true">
+        {c === 'som' ? (
+          <>
+            <path
+              d="M39 17a11 11 0 0 1 22 0M39 76a11 11 0 1 0 22 0"
+              fill="#fe9055"
+              stroke="#26395f"
+              strokeWidth="5"
+            />
+            <path
+              d="M15 74C15 63 25 68 25 43C25 5 75 5 75 43C75 68 85 63 85 74Z"
+              fill={depois ? '#ffbe36' : '#fff7d4'}
+              stroke="#26395f"
+              strokeWidth="5"
+            />
+            <path
+              d="M39 43Q39 35 45 31"
+              fill="none"
+              stroke="white"
+              strokeWidth="6"
+              strokeLinecap="round"
+            />
+            {fim && (
+              <path
+                d="M13 12Q-3 32 11 53M87 12Q103 32 89 53"
+                fill="none"
+                stroke="#325be1"
+                strokeWidth="5"
+              />
+            )}
+          </>
+        ) : (
+          <>
+            <rect
+              x="15"
+              y="7"
+              width="70"
+              height="81"
+              rx="8"
+              fill="white"
+              stroke="#213968"
+              strokeWidth="4"
+            />
+            {c === 'letra' ? (
+              <path
+                d="M31 69L48 24H52L69 69M38 54H62"
+                fill="none"
+                stroke={depois ? '#164ad8' : '#526482'}
+                strokeWidth="9"
+                strokeLinecap="round"
+              />
+            ) : (
+              <>
+                <path
+                  d="M50 52V77 M50 72Q33 72 30 57Q47 59 50 72 M50 69Q71 65 70 55Q56 55 50 69"
+                  stroke="#187556"
+                  strokeWidth="3"
+                  fill="#3ac799"
+                />
+                <path
+                  d="M41 26C43 12 59 12 60 26C76 20 79 39 66 41C78 54 57 60 50 49C41 61 25 54 33 41C21 38 24 22 41 26"
+                  fill={depois ? '#ff749a' : 'white'}
+                  stroke="#a22554"
+                  strokeWidth="3"
+                />
+                <circle cx="50" cy="37" r="8" fill="#ffcb30" />
+              </>
+            )}
+          </>
+        )}
+      </svg>
+      <ArrowRight />
+      <Saida />
+    </div>
+  )
+}
+
+function DesenhoDoConvite({ nome }: { nome: string }) {
+  return (
+    <svg className="ix-estampa" viewBox="0 0 100 100" aria-hidden>
+      {nome === 'Flor' && (
+        <g stroke="#146448" strokeWidth="4" strokeLinejoin="round">
+          <path d="M51 46V94" fill="none" />
+          <path d="M51 89Q18 90 12 64Q43 61 51 89ZM51 90Q57 57 88 62Q84 88 51 90Z" fill="#72dd90" />
+          <path
+            d="M32 21C33 -2 67 -2 68 21C93 13 100 48 76 51C87 74 55 81 50 60C39 82 13 70 23 51C-1 48 8 13 32 21Z"
+            fill="#ff85aa"
+            stroke="#962d56"
+          />
+          <circle cx="50" cy="37" r="15" fill="#ffe271" stroke="#962d56" />
+        </g>
+      )}
+      {nome === 'Coração' && (
+        <g>
+          <path
+            d="M50 91C34 79 6 59 6 33C6 9 35 1 50 23C67 1 94 10 94 33C94 59 66 79 50 91Z"
+            stroke="#9c2549"
+            strokeWidth="5"
+            fill="#fb5273"
+          />
+          <path
+            d="M19 34Q21 21 33 23"
+            stroke="#ffc6cf"
+            strokeWidth="7"
+            fill="none"
+            strokeLinecap="round"
+          />
+        </g>
+      )}
+      {nome === 'Estrela' && (
+        <g>
+          <path
+            d="M45 10Q50 1 55 10L68 32L91 36Q99 38 93 45L76 63L80 86Q80 94 72 90L50 79L28 90Q20 94 20 86L24 63L7 45Q1 37 10 36L32 32Z"
+            fill="#ffcb39"
+            stroke="#a8520a"
+            strokeWidth="5"
+          />
+          <path
+            d="M24 45L40 42L48 26"
+            stroke="#fff5b0"
+            strokeWidth="6"
+            fill="none"
+            strokeLinecap="round"
+          />
+        </g>
+      )}
+      {nome === 'Sol' && (
+        <g stroke="#b85409" strokeWidth="6" strokeLinecap="round">
+          <path d="M50 5V13M50 87V95M5 50H13M87 50H95M18 18L24 24M76 76L82 82M18 82L24 76M76 24L82 18" />
+          <circle cx="50" cy="50" r="28" fill="#ffcf35" />
+          <path d="M33 46Q36 36 45 34" stroke="#fff5b0" fill="none" />
+        </g>
+      )}
+    </svg>
+  )
+}
+
+function CoelhoDoGuia() {
+  return (
+    <svg
+      role="img"
+      aria-label="Coelho do guia de animais"
+      viewBox="0 0 156 174"
+      className="ix-coelho"
+    >
+      <g stroke="#44334e" strokeWidth="4.5" strokeLinejoin="round" strokeLinecap="round">
+        <circle cx="132" cy="136" r="18" fill="#fffaf1" />
+        <path d="M44 160C26 143 23 107 66 92C111 71 139 109 128 149L112 159Z" fill="#df9965" />
+        <path d="M56 128Q38 138 38 159H96V122" fill="#fff4dd" />
+        <path
+          d="M44 72C-10 -3 34 -19 57 53C57 -18 103 -7 78 60C112 66 125 117 88 126C45 139 6 123 13 96Q16 78 44 72Z"
+          fill="#fff9ec"
+        />
+        <path
+          d="M40 74Q69 47 91 66C111 77 110 97 95 106Q76 111 60 96Q56 78 40 74Z"
+          fill="#ebad71"
+          stroke="none"
+        />
+        <path d="M44 59L30 22M68 50Q69 29 77 17" stroke="#fa9d9a" strokeWidth="8" />
+        <path
+          d="M35 101Q27 106 17 98M35 108L10 110M78 104L101 99M80 109L104 112"
+          strokeWidth="2.5"
+        />
+        <path d="M47 105Q44 112 38 109M47 105Q51 112 56 108" strokeWidth="3" fill="none" />
+        <path d="M41 101Q47 98 52 101L47 105Z" fill="#ec767e" strokeWidth="2.5" />
+        <path
+          d="M52 151Q34 148 32 164H59L63 151M81 150Q62 149 60 164H91L93 151M92 148Q79 149 81 164H118Q137 159 126 139"
+          fill="#fff9ec"
+        />
+      </g>
+      <ellipse cx="34" cy="90" rx="6" ry="8" fill="#292742" />
+      <ellipse cx="67" cy="90" rx="6" ry="8" fill="#292742" />
+      <circle cx="36" cy="87" r="2" fill="#fff" />
+      <circle cx="69" cy="87" r="2" fill="#fff" />
+    </svg>
+  )
+}
+
+function ComidaDoCoelho({ muitas }: { muitas: boolean }) {
+  return (
+    <svg viewBox="0 0 162 75" aria-hidden>
+      <g
+        stroke="#945327"
+        fill="#ffdb6b"
+        strokeWidth="3"
+        strokeLinejoin="round"
+        strokeLinecap="round"
+      >
+        <path d="M9 62Q4 44 20 23L69 17Q89 25 80 57L61 67Z" />
+        <path
+          d="M64 24Q45 45 61 66M18 32L50 29M15 42L44 41M20 53L47 51M75 31L69 44M70 53L71 58"
+          fill="none"
+        />
+        <path d="M33 22Q18 39 25 63M53 19Q34 40 43 65" fill="none" strokeWidth="5" />
+      </g>
+      {Array.from({ length: muitas ? 4 : 1 }, (_, k) => (
+        <g
+          key={'raiz' + String(k)}
+          transform={'translate(' + (muitas ? 87 + k * 18 : 115) + ' 5) rotate(9)'}
+        >
+          <path
+            d="M9 21L0 7M9 21L13 3M9 21L18 12"
+            fill="none"
+            stroke="#138958"
+            strokeWidth="5"
+            strokeLinecap="round"
+          />
+          <path
+            d="M1 25Q0 17 10 17Q21 17 19 25L11 59Q8 65 7 58Z"
+            fill="#ff8e31"
+            stroke="#a34717"
+            strokeWidth="2.5"
+          />
+        </g>
+      ))}
+    </svg>
+  )
+}
+
+function RetratoDaColega() {
+  return (
+    <svg viewBox="0 0 190 167" role="img" aria-label="Foto da colega" className="ix-retrato">
+      <rect
+        x="4"
+        y="4"
+        width="182"
+        height="159"
+        rx="12"
+        fill="#fff"
+        stroke="#26395b"
+        strokeWidth="6"
+      />
+      <rect x="14" y="14" width="162" height="132" rx="7" fill="#a5defa" />
+      <path d="M15 146V121Q70 91 175 117V146Z" fill="#64bd89" />
+      <path d="M48 146Q52 114 95 114Q139 114 142 146Z" fill="#894fdb" />
+      <path d="M87 110V121Q95 132 104 121V110" fill="#a65a3d" />
+      <g fill="#3f2434">
+        <circle cx="48" cy="46" r="23" />
+        <circle cx="142" cy="46" r="23" />
+        <circle cx="95" cy="71" r="48" />
+      </g>
+      <g fill="#bf734b">
+        <circle cx="58" cy="89" r="11" />
+        <circle cx="132" cy="89" r="11" />
+        <path d="M58 78Q82 75 97 54Q111 75 132 78C142 134 48 134 58 78Z" />
+      </g>
+      <ellipse cx="80" cy="88" rx="4.4" ry="6" fill="#241c37" />
+      <ellipse cx="111" cy="88" rx="4.4" ry="6" fill="#241c37" />
+      <path
+        d="M88 103Q95 107 102 103"
+        stroke="#612b30"
+        strokeWidth="4"
+        strokeLinecap="round"
+        fill="none"
+      />
+      <path
+        d="M54 65Q64 45 76 42M113 42Q132 51 135 65"
+        stroke="#ffcd44"
+        strokeWidth="6"
+        fill="none"
+        strokeLinecap="round"
+      />
+    </svg>
+  )
+}
+
+function DesenhoDaFeira() {
+  return (
+    <svg
+      viewBox="0 0 190 167"
+      role="img"
+      aria-label="Desenho da barraca da feira"
+      className="ix-retrato"
+    >
+      <rect
+        x="4"
+        y="4"
+        width="182"
+        height="159"
+        rx="12"
+        fill="#fff9db"
+        stroke="#653a2a"
+        strokeWidth="6"
+      />
+      <path d="M33 61H157V140H33Z" fill="#c9efff" stroke="#653a2a" strokeWidth="6" />
+      <path d="M18 63L48 22H142L171 63Z" fill="#f65566" stroke="#653a2a" strokeWidth="5" />
+      <path d="M65 25H82L75 60H49ZM108 25H125L141 60H115Z" fill="#fff" />
+      <circle cx="61" cy="90" r="14" fill="#eb4656" />
+      <circle cx="95" cy="91" r="16" fill="#ffac17" />
+      <circle cx="130" cy="88" r="15" fill="#159673" />
+      <path d="M25 105H165V140H25Z" stroke="#653a2a" strokeWidth="5" fill="#ffcf62" />
+    </svg>
+  )
+}
+
 function CenaDupla({
   c,
   depois,
@@ -652,11 +983,30 @@ function CenaDupla({
     case 'folhas':
       return (
         <>
-          <div className="ix-ramo" role="img" aria-label="Ramo com três folhas">
-            <Leaf />
-            <Leaf />
-            <Leaf />
-          </div>
+          <svg
+            className="ix-horta"
+            viewBox="0 0 162 124"
+            role="img"
+            aria-label="Ramo com três folhas"
+          >
+            <path
+              d="M76 120Q88 76 69 50"
+              stroke="#875133"
+              strokeWidth="8"
+              fill="none"
+              strokeLinecap="round"
+            />
+            <g stroke="#0b674f" strokeWidth="4" strokeLinejoin="round">
+              <path d="M73 58Q34 50 41 5Q92 8 73 58Z" fill="#71d34d" />
+              <path d="M81 80Q77 22 151 28Q149 77 81 80Z" fill="#38b978" />
+              <path d="M80 102Q20 115 6 61Q61 49 80 102Z" fill="#8cda4f" />
+              <path
+                d="M75 57L56 24 M79 82L129 43 M80 101L30 73"
+                fill="none"
+                strokeLinecap="round"
+              />
+            </g>
+          </svg>
           {depois && (
             <>
               <ArrowRight />
@@ -668,7 +1018,28 @@ function CenaDupla({
     case 'canto':
       return (
         <>
-          <Bird />
+          <svg className="ix-horta" viewBox="0 0 162 124" role="img" aria-label="Sabiá cantando">
+            <g stroke="#392e49" strokeWidth="4" strokeLinejoin="round" strokeLinecap="round">
+              <path d="M15 114L107 107" stroke="#895630" strokeWidth="10" />
+              <path d="M76 93L75 108L82 109 M94 90L96 106L103 107" fill="none" />
+              <path d="M66 74L21 108L11 100L43 62Z" fill="#814c44" />
+              <path
+                d="M37 70Q58 63 70 36C84 4 126 21 118 52Q120 99 82 99Q55 100 37 70Z"
+                fill="#a36542"
+              />
+              <path
+                d="M56 76Q77 67 86 49Q98 61 115 54Q118 95 85 96Q65 96 56 76"
+                fill="#fc8a34"
+                stroke="none"
+              />
+              <path d="M77 50Q56 44 35 75Q77 91 82 56" fill="#915335" />
+              <path d="M50 72Q65 70 74 61" stroke="#dea264" />
+              <path d="M116 35L138 35L119 43L135 48L117 50Z" fill="#ffc841" />
+              <circle cx="102" cy="36" r="6" fill="#342641" />
+              <circle cx="104" cy="34" r="2" fill="white" stroke="none" />
+              <path d="M134 24L140 15 M144 30L154 25 M147 41L157 42" stroke="#315bdf" />
+            </g>
+          </svg>
           {depois && (
             <>
               <ArrowRight />
@@ -681,7 +1052,7 @@ function CenaDupla({
     case 'sugestao':
       return (
         <>
-          <Rabbit />
+          <CoelhoDoGuia />
           <div className="ix-livro" aria-live="polite">
             {c === 'busca' ? (
               fim ? (
@@ -711,7 +1082,7 @@ function CenaDupla({
       return depois ? (
         <>
           <div className="ix-arquivo">
-            <Icon />
+            <DesenhoDoConvite nome={primeira[1]} />
             {c === 'edicao' && <Star />}
           </div>
           <div>
@@ -774,27 +1145,20 @@ function CenaDupla({
           <Camera />
         </>
       )
+    case 'som':
+    case 'letra':
     case 'computador':
-      return (
-        <>
-          <Hand />
-          {depois && <Mouse />}
-          <ArrowRight />
-          <div className="ix-monitor">{depois ? <Flower2 /> : <CircleHelp />}</div>
-          {depois && (
-            <>
-              <ArrowRight />
-              {fim ? <Printer /> : <CircleHelp />}
-            </>
-          )}
-        </>
-      )
+      return <CaminhoDoSinal c={c} depois={depois} fim={fim} />
     case 'formas':
       return (
         <>
           <CoracaoDePixels completo={depois} />
           {depois && (
-            <div className="ix-data" role="img" aria-label="Espaços para o dia, o mês e o ano">
+            <div
+              className="ix-data"
+              role="img"
+              aria-label={fim ? 'Dia 5 do mês 8 de 2027' : 'Espaços para o dia e o mês de 2027'}
+            >
               {['dia', 'mês', 'ano'].map((parte, i) => (
                 <span key={parte}>
                   <b>{i === 2 ? '2027' : fim ? ['05', '08'][i] : '?'}</b>
@@ -810,11 +1174,11 @@ function CenaDupla({
         <>
           <div className="ix-monitor ix-conta-aberta">
             {depois ? <LockKeyhole /> : <Picture />}
-            <span>{depois ? 'Conta fechada' : 'Conta da Ana'}</span>
+            <span>{depois ? 'Você saiu' : 'Conta da Ana'}</span>
           </div>
           {depois && (
             <div className="ix-livro">
-              <span>Seu nome no jogo:</span>
+              <span>Apelido no jogo</span>
               <b>{fim ? 'Raio Azul' : '?'}</b>
             </div>
           )}
@@ -844,29 +1208,31 @@ function CenaDupla({
       ) : depois ? (
         <>
           <Pause />
-          Sem resposta
+          Sem responder
         </>
       ) : (
         <>
-          <KeyRound />
-          <span>“Mande a senha para ganhar!”</span>
+          <div className="ix-pedido">
+            <KeyRound aria-hidden />
+            <span>“Mande a senha para ganhar!”</span>
+          </div>
         </>
       )
     case 'mural':
       return fim ? (
         <>
-          <Picture />
+          <DesenhoDaFeira />
           Feira do clube
         </>
       ) : depois ? (
         <>
-          <UserRound />
+          <RetratoDaColega />
           “Prefiro que não.”
         </>
       ) : (
         <>
-          <Users />
-          Foto da turma
+          <RetratoDaColega />
+          Foto da colega
         </>
       )
     default:
@@ -874,25 +1240,9 @@ function CenaDupla({
         <>
           {depois ? <Icon /> : <CircleHelp />}
           <ArrowRight />
-          <div className="ix-monitor">
-            {fim ? (
-              c === 'letra' ? (
-                'A'
-              ) : (
-                <AudioLines />
-              )
-            ) : depois ? (
-              c === 'letra' ? (
-                'A'
-              ) : (
-                <Sparkles />
-              )
-            ) : (
-              <Bot />
-            )}
-          </div>
+          <div className="ix-monitor">{fim ? <AudioLines /> : depois ? <Sparkles /> : <Bot />}</div>
           <ArrowRight />
-          {fim ? c === 'som' ? <Volume2 /> : c === 'letra' ? <Monitor /> : <Mic /> : <CircleHelp />}
+          {fim ? <Mic /> : <CircleHelp />}
         </>
       )
   }
@@ -949,12 +1299,8 @@ function DoisSites({
                         : 'Coelho, muito feno e uma cenoura'
                     }
                   >
-                    <Rabbit />
-                    <Wheat />
-                    {s.cenouras === 1 && <Wheat />}
-                    {Array.from({ length: s.cenouras }, (_, k) => (
-                      <Carrot key={'cenoura' + String(k)} />
-                    ))}
+                    <CoelhoDoGuia />
+                    <ComidaDoCoelho muitas={s.cenouras > 1} />
                   </span>
                 ) : (
                   <span>{s.texto}</span>
@@ -1042,7 +1388,6 @@ function Oficina({ config, marks, play, onDecide, onPlay, disabled }: Props) {
   const negado = depois
   const op = depois ? b : a
   const cartaz = play.cartaz ?? 0
-  const Figura = primeira[0]
   // Quem volta à página com a primeira escolha feita já tinha pesquisado nos dois.
   const [buscou, buscar] = useState<readonly boolean[]>([depois, depois])
   const falta = c === 'sites' && !depois && buscou.includes(false)
@@ -1076,7 +1421,7 @@ function Oficina({ config, marks, play, onDecide, onPlay, disabled }: Props) {
       {c === 'capa' && (
         <>
           <div className="ix-convite" data-cor={cartaz % 2}>
-            {depois ? <Figura /> : <CircleHelp />}
+            {depois ? <DesenhoDoConvite nome={primeira[1]} /> : <CircleHelp />}
             {cartaz < 2 ? 'Feira do clube' : 'Vem brincar!'}
           </div>
           {!depois && (
@@ -1148,9 +1493,14 @@ function Oficina({ config, marks, play, onDecide, onPlay, disabled }: Props) {
                 {c === 'edicao' && depois ? (
                   <>
                     <span className="ix-versao">
-                      <Figura />
+                      <DesenhoDoConvite nome={primeira[1]} />
                       {i === 1 && <Star />}
                     </span>
+                    {item[1]}
+                  </>
+                ) : c === 'capa' || c === 'edicao' ? (
+                  <>
+                    <DesenhoDoConvite nome={item[1]} />
                     {item[1]}
                   </>
                 ) : (
@@ -1350,31 +1700,33 @@ function Mural({
           </div>
         </>
       )}
-      <div className="ix-mural">
-        {PARA.map((para, i) => {
-          const v = i < n ? p[i] : -1
-          return (
-            <div key={para} data-formato={v}>
-              <small>{para}</small>
-              {v === 2 ? (
-                <b>{frase}</b>
-              ) : v === 1 ? (
-                fim ? (
-                  <ZappyOuvirButton className="ix-ouvir" rotulo="Ouvir" textos={[frase]} />
+      {n > 0 && (
+        <div className="ix-mural">
+          {PARA.map((para, i) => {
+            const v = i < n ? p[i] : -1
+            return (
+              <div key={para} data-formato={v}>
+                <small>{para}</small>
+                {v === 2 ? (
+                  <b>{frase}</b>
+                ) : v === 1 ? (
+                  fim ? (
+                    <ZappyOuvirButton className="ix-ouvir" rotulo="Ouvir" textos={[frase]} />
+                  ) : (
+                    <AudioLines role="img" aria-label="Som gravado" />
+                  )
+                ) : v === 0 ? (
+                  <Figura role="img" aria-label="Desenho parado" />
+                ) : v === 3 ? (
+                  <Figura className="ix-pula" role="img" aria-label="Desenho que se mexe" />
                 ) : (
-                  <AudioLines role="img" aria-label="Som gravado" />
-                )
-              ) : v === 0 ? (
-                <Figura role="img" aria-label="Desenho parado" />
-              ) : v === 3 ? (
-                <Figura className="ix-pula" role="img" aria-label="Desenho que se mexe" />
-              ) : (
-                <CircleHelp aria-hidden />
-              )}
-            </div>
-          )
-        })}
-      </div>
+                  <CircleHelp aria-hidden />
+                )}
+              </div>
+            )
+          })}
+        </div>
+      )}
     </div>
   )
 }

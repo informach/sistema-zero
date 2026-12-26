@@ -220,6 +220,11 @@ async function montar(
     ].map(nome)
   const ritmos = () =>
     [...container.querySelectorAll('aside [data-ritmo]')].map((s) => s.textContent ?? '')
+  /** Na correção não há plano ao lado: outra questão abre pelas notas do resultado. */
+  const corrigir = async (nota: string) => {
+    await tocar('Resultado')
+    await tocar(nota)
+  }
   const desmontar = async () => {
     await act(async () => root.unmount())
     container.remove()
@@ -237,6 +242,7 @@ async function montar(
     tela,
     plano,
     ritmos,
+    corrigir,
     botoes,
     nome,
     achar,
@@ -270,7 +276,7 @@ test('só com toques: o plano, riscar, conferir por, vou verificar, as duas volt
 
   // 1 · O plano: estratégia (duas voltas, o padrão) e meta por trecho, gravados pela prop.
   expect(p.tela()).toBe('inicio')
-  expect(p.tem('Simulado do Arquiteto')).toBe(true)
+  expect(p.tem('Matemática · Arquiteto')).toBe(true)
   expect(p.tem('OBMEP, nível 2: antes de começar, o seu plano')).toBe(true)
   for (const cartao of [
     'Riscar alternativas',
@@ -290,8 +296,8 @@ test('só com toques: o plano, riscar, conferir por, vou verificar, as duas volt
     { strategy: 'order' },
     { strategy: 'two_passes' },
   ])
-  expect(p.ritmos()[0]).toBe('meta 45 min')
   await p.tocar('Começar o simulado')
+  expect(p.ritmos()[0]).toBe('meta 45 min')
 
   // 2 · Riscar: a riscada fica riscada e opaca, nunca some; a lista inteira vai no apoio.
   expect(p.tela()).toBe('questao')
@@ -339,7 +345,8 @@ test('só com toques: o plano, riscar, conferir por, vou verificar, as duas volt
   await p.tocar('Próxima')
 
   // 4 · Pular por agora (número) e "Vou verificar" na 3.
-  expect(p.tem('Questão 2 de 7 · resposta com números')).toBe(true)
+  expect(p.tem('Questão 2 de 7')).toBe(true)
+  expect(p.visor()).toBe('?reais')
   await p.tocar('Pular por agora')
   await p.marcar(letraDe(certa(2)))
   await p.tocar('Vou verificar depois')
@@ -353,11 +360,11 @@ test('só com toques: o plano, riscar, conferir por, vou verificar, as duas volt
   expect(p.tem('Dentro da meta. Se sobrar tempo no fim, ele vai para as que ficaram.')).toBe(true)
   await p.tocar('30 min')
   expect(servidor.gravados.at(-1)).toEqual({ goalMinutes: 30 })
-  expect(p.ritmos()[0]).toBe('meta 30 min')
   await p.tocar('Continuar')
+  expect(p.ritmos()[0]).toBe('meta 30 min')
 
   // 6 · A questão em itens: a no teclado, b fica, c em três partes, revisado com os critérios.
-  expect(p.tem('Questão 4 de 7 · itens a, b e c')).toBe(true)
+  expect(p.tem('Questão 4 de 7')).toBe(true)
   await p.digitar('10')
   await p.tocar('Próximo item')
   await p.tocar('Item c: falta')
@@ -372,7 +379,9 @@ test('só com toques: o plano, riscar, conferir por, vou verificar, as duas volt
     parts: partes,
   })
   await p.tocar('Revisar com os critérios')
-  const criterios = () => [...p.container.querySelectorAll<HTMLButtonElement>('[role="checkbox"]')]
+  const criterios = () => [
+    ...p.container.querySelectorAll<HTMLInputElement>('input[type="checkbox"]'),
+  ]
   expect(criterios()).toHaveLength(3)
   expect(p.tem('Mostrei por que vale para qualquer caso?')).toBe(true)
   for (const k of [0, 1]) {
@@ -398,7 +407,17 @@ test('só com toques: o plano, riscar, conferir por, vou verificar, as duas volt
   // 8 · Duas voltas: "Primeira volta feita" e a segunda só pelas pendentes, na ordem.
   expect(p.tela()).toBe('volta')
   expect(p.tem('Primeira volta feita')).toBe(true)
-  expect(p.tem('4 questões ficaram para a segunda volta: 2, 3, 4b, 7.')).toBe(true)
+  expect(p.tem('4 questões ficaram para a segunda volta:')).toBe(true)
+  expect(
+    [...p.container.querySelectorAll('[data-tela="volta"] .kz-questao')].map((x) =>
+      x.getAttribute('aria-label'),
+    ),
+  ).toEqual([
+    'Questão 2, sem resposta',
+    'Questão 3, para verificar',
+    'Questão 4b, sem resposta',
+    'Questão 7, sem resposta',
+  ])
   await p.tocar('Começar a segunda volta')
   expect(p.tem('Questão 2 de 7 · segunda volta')).toBe(true)
   await p.digitar('68')
@@ -415,9 +434,10 @@ test('só com toques: o plano, riscar, conferir por, vou verificar, as duas volt
 
   // 9 · A entrega: o que falta, o que ficou para verificar e a regra da OBMEP.
   await p.tocar('Entregar o simulado')
+  expect(p.tem('Quer entregar mesmo assim?')).toBe(true)
   expect(
     p.tem(
-      'Faltam 1 questão e 1 item e 1 ficou para verificar. Quer entregar mesmo assim? Na OBMEP, errar não desconta: nas que faltam, risque o que não faz sentido e escolha entre as que sobram.',
+      'Faltam 1 questão e 1 item e 1 ficou para verificar. Na OBMEP, errar não desconta: nas que faltam, risque o que não faz sentido e escolha entre as que sobram.',
     ),
   ).toBe(true)
   await p.tocar('Entregar assim')
@@ -430,7 +450,7 @@ test('só com toques: o plano, riscar, conferir por, vou verificar, as duas volt
   expect(entregues[8]).toMatchObject({ choiceId: 'blank' })
   expect(entregues[8]?.support?.struck).toEqual([])
 
-  // 10 · O resultado: os quatro cartões e "Mostrar o processo ao adulto".
+  // 10 · O resultado: as quatro folhas e a gaveta do que o adulto vê.
   expect(p.tela()).toBe('resultado')
   expect(p.tem('Acertou 3 de 8')).toBe(true)
   // O item c vale pela nota da própria pessoa; o adulto não aparece aí.
@@ -447,19 +467,29 @@ test('só com toques: o plano, riscar, conferir por, vou verificar, as duas volt
   expect(p.tem('Contou de menos ou de mais: questão 6')).toBe(true)
   expect(p.tem('Em branco: 2. Na correção, cada uma tem o seu caminho.')).toBe(true)
   expect(p.tem('Vale treinar')).toBe(true)
-  expect(p.tem('como você conferiu e o que riscou só se você mostrar.')).toBe(true)
-  const chave = () => p.container.querySelector<HTMLButtonElement>('[role="switch"]')
-  expect(chave()?.getAttribute('aria-checked')).toBe('false')
-  await act(async () => chave()?.click())
-  await p.esperar()
+  await p.tocar('Mostrar o processo ao adulto')
+  expect(p.tem('Como você conferiu e o que riscou ficam só com você.')).toBe(true)
+  const nivel = () => p.container.querySelector('[data-nivel]')?.getAttribute('data-nivel')
+  const escolher = async (comeco: string) => {
+    // O botão do pé tem o mesmo nome, sem a frase.
+    const opcao = p
+      .botoes()
+      .find((b) => p.nome(b).startsWith(comeco) && p.nome(b).length > comeco.length)
+    await act(async () => opcao?.click())
+    await p.esperar()
+  }
+  expect(nivel()).toBe('nao')
+  await escolher('Mostrar o processo ao adulto')
   expect(servidor.gravados.at(-1)).toEqual({ shareProcess: true })
-  expect(chave()?.getAttribute('aria-checked')).toBe('true')
+  expect(nivel()).toBe('sim')
   // Sem rede: volta ao que era, com um aviso curto.
   servidor.cair(true)
-  await act(async () => chave()?.click())
-  await p.esperar()
-  expect(chave()?.getAttribute('aria-checked')).toBe('true')
+  await escolher('Só acertos, tempo e enganos')
+  expect(servidor.gravados.at(-1)).toEqual({ shareProcess: false })
+  expect(nivel()).toBe('sim')
   expect(p.tem('Não deu para guardar agora. Tente de novo.')).toBe(true)
+  await p.tocar('Voltar ao resultado')
+  expect(nivel()).toBeUndefined()
 
   // 11 · A correção: a sua com o tipo, como conferiu, dois caminhos, as outras e o E se.
   await p.tocar('Ver a correção')
@@ -481,15 +511,16 @@ test('só com toques: o plano, riscar, conferir por, vou verificar, as duas volt
   await p.tocar('Treinar: jogo 06 · Medidas e cortes')
   expect(abertos).toEqual(['#jogo-06'])
   // A que ficou para verificar (e acertou): "Por que as outras não".
-  await p.tocar('Questão 3, acertou')
+  await p.corrigir('Questão 3, acertou')
   expect(p.tem('Você deixou esta para verificar.')).toBe(true)
   expect(p.tem('Por que as outras não')).toBe(true)
   // A questão em itens: dois jeitos, comparar, a nota que se deu.
-  await p.tocar('Questão 4, itens a, b e c, vale treinar')
+  await p.corrigir('Questão 4, item c, você se deu 6')
   expect(p.tem('Dois jeitos de resolver')).toBe(true)
   expect(p.tem('Outro caminho, em símbolos:')).toBe(true)
   expect(p.tem('Os critérios e as notas')).toBe(true)
-  expect(p.container.querySelector('[data-sua-nota]')?.textContent).toBe('6')
+  const suaNota = () => p.container.querySelector('[data-sua-nota]')?.textContent
+  expect(suaNota()).toBe('Você se deu 6 de 10. Dá para mudar quando quiser.')
   await p.tocar('A resposta 1')
   expect(p.tem('Olhe de novo os critérios.')).toBe(true)
   await p.tocar('A resposta 2')
@@ -498,12 +529,13 @@ test('só com toques: o plano, riscar, conferir por, vou verificar, as duas volt
   await p.tocar('Ouvir')
   expect(falado.join(' ')).not.toContain('As cadeiras vêm de 2 em 2.')
   // Vendo o modelo, a pessoa muda a nota: o resultado e o "Vale treinar" acompanham.
-  expect(p.tem('você confere')).toBe(true)
+  expect(p.tem('Você confere pela rubrica')).toBe(true)
   expect(p.tem('o adulto confere')).toBe(false)
-  expect(p.tem('Compare com “Um jeito de resolver” e dê a sua nota:')).toBe(true)
   const chamadas = tentativa.chamadas.length
-  await p.tocar('Me dou 2')
-  expect(p.container.querySelector('[data-sua-nota]')?.textContent).toBe('2')
+  const nota2 = p.botoes().find((b) => p.nome(b).startsWith('Me dou 2:'))
+  await act(async () => nota2?.click())
+  await p.esperar()
+  expect(suaNota()).toBe('Você se deu 2 de 10. Dá para mudar quando quiser.')
   expect(tentativa.chamadas).toHaveLength(chamadas)
   await p.tocar('Resultado')
   expect(p.tem('Item c: 2 de 10 pontos, pela sua revisão.')).toBe(true)
@@ -546,7 +578,7 @@ test('na ordem, sem segunda volta; o Canguru avisa que a errada desconta; reabri
       'No Canguru, a errada tira um quarto dos pontos da questão: só arrisque se tiver descartado alternativas.',
     ),
   ).toBe(true)
-  await p.tocar('Voltar às questões')
+  await p.tocar('Voltar para as questões')
   await p.tocar('Sair e continuar depois')
   await p.desmontar()
 
@@ -573,7 +605,7 @@ test('na ordem, sem segunda volta; o Canguru avisa que a errada desconta; reabri
   expect(p3.tem('Questão 1 de 7 · segunda volta')).toBe(true)
 })
 
-test('no celular: o plano começa em pé; "Pular" ocupa a largura sem resposta; o contador abre o plano', async () => {
+test('no celular: o plano e o tempo descem para o pé, com as palavras curtas', async () => {
   const largura = Object.getOwnPropertyDescriptor(HTMLElement.prototype, 'clientWidth')
   Object.defineProperty(HTMLElement.prototype, 'clientWidth', {
     configurable: true,
@@ -582,7 +614,7 @@ test('no celular: o plano começa em pé; "Pular" ocupa a largura sem resposta; 
   try {
     const tentativa = tentativaDoSimulado(publicacao)
     const p = await montar(tentativa.view(), tentativa.api, {})
-    expect(p.container.querySelector('[data-retrato]') !== null).toBe(true)
+    expect(p.container.querySelector('[data-tamanho="celular"]') !== null).toBe(true)
     expect(p.tem('Antes de começar: o seu plano')).toBe(true)
     await p.tocar('Começar')
     expect(p.container.querySelector('aside') === null).toBe(true)
@@ -592,11 +624,11 @@ test('no celular: o plano começa em pé; "Pular" ocupa a largura sem resposta; 
     expect(p.achar('Próxima') !== undefined).toBe(true)
     await p.tocar('Outro caminho')
     expect(tentativa.chamadas.at(-1)?.support).toMatchObject({ checkMethod: 'other-way' })
-    await p.tocar('Questão 1 de 7. Ver o plano da prova')
+    await p.tocar('Plano')
     expect(p.tela()).toBe('revisar')
     expect(p.achar('Começar a segunda volta') !== undefined).toBe(true)
     await p.tocar('Começar a segunda volta')
-    expect(p.tem('Questão 2 de 7 · segunda volta')).toBe(true)
+    expect(p.tem('Questão 2 de 7')).toBe(true)
   } finally {
     if (largura) Object.defineProperty(HTMLElement.prototype, 'clientWidth', largura)
   }

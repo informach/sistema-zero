@@ -1,0 +1,296 @@
+{
+  "versao": 1,
+  "cenario": "clube-sala",
+  "esperaViva": true,
+  "atores": [
+    {
+      "id": "helena",
+      "x": 235,
+      "y": 133,
+      "escala": 1.14
+    },
+    {
+      "id": "debinha-crianca",
+      "x": 1656,
+      "y": 224,
+      "escala": 0.94,
+      "de": "A Debinha desenhou",
+      "ate": {
+        "fala": "Eu desenharia",
+        "offset": -0.55,
+        "vez": 1,
+        "fim": false
+      }
+    },
+    {
+      "id": "zappy",
+      "x": 1320,
+      "y": 194,
+      "escala": 1.15,
+      "de": {
+        "fala": "Eu desenharia",
+        "offset": -0.55,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": "Ela faz uma cópia"
+    }
+  ],
+  "pecas": [
+    {
+      "arte": "clube-arq-arq1",
+      "id": "arquivo-gato",
+      "x": 741,
+      "y": 222,
+      "escala": 1.22,
+      "ate": "A Debinha desenhou"
+    },
+    {
+      "arte": "clube-arq-gato",
+      "id": "original",
+      "x": 538,
+      "y": 229,
+      "escala": 1,
+      "de": "A Debinha desenhou",
+      "ate": "Agora escolha"
+    },
+    {
+      "arte": "clube-arq-ideia",
+      "id": "ideia",
+      "x": 1309,
+      "y": 146,
+      "escala": 1,
+      "de": "Quer colocar",
+      "ate": {
+        "fala": "Eu desenharia",
+        "offset": -0.55,
+        "vez": 1,
+        "fim": false
+      }
+    },
+    {
+      "arte": "clube-arq-gato",
+      "id": "copia",
+      "x": 538,
+      "y": 229,
+      "escala": 1,
+      "de": "Ela faz uma cópia",
+      "ate": "Agora escolha",
+      "mover": [
+        {
+          "em": {
+            "fala": "Ela faz uma cópia",
+            "offset": 0.32,
+            "vez": 1,
+            "fim": false
+          },
+          "x": 1072,
+          "y": 229,
+          "duracao": 0.96,
+          "arco": 89
+        }
+      ]
+    },
+    {
+      "arte": "clube-arq-chapeu",
+      "id": "chapeu",
+      "x": 1131,
+      "y": 275,
+      "escala": 1.03,
+      "de": "a mudança vai",
+      "ate": "Agora escolha"
+    },
+    {
+      "arte": "clube-arq-borda",
+      "id": "nova",
+      "x": 1065,
+      "y": 222,
+      "escala": 1,
+      "de": {
+        "fala": "A do chapéu",
+        "offset": 0.32,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": "se amanhã"
+    },
+    {
+      "arte": "clube-arq-borda",
+      "id": "antiga",
+      "x": 531,
+      "y": 222,
+      "escala": 1,
+      "de": {
+        "fala": "Existe sim",
+        "offset": 0.3,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": "Agora escolha"
+    },
+    {
+      "arte": "clube-arq-op2",
+      "id": "op2",
+      "x": 612,
+      "y": 341,
+      "escala": 1,
+      "de": "Agora escolha"
+    },
+    {
+      "arte": "clube-arq-op3",
+      "id": "op3",
+      "x": 1022,
+      "y": 341,
+      "escala": 1,
+      "de": "Agora escolha"
+    },
+    {
+      "arte": "clube-arq-estrelinha",
+      "id": "estrelinha",
+      "x": 937,
+      "y": 212,
+      "escala": 0.9,
+      "de": "A cópia ganha uma estrela"
+    }
+  ],
+  "camera": [
+    {
+      "alvo": "copia",
+      "plano": "detalhe",
+      "zoom": 1.66,
+      "centroX": 1000,
+      "centroY": 454,
+      "entradaS": 0,
+      "saidaS": 0,
+      "de": "Ela faz uma cópia",
+      "ate": "Agora ela tem",
+      "compor": [
+        {
+          "ids": ["helena", "debinha-crianca", "zappy"],
+          "ocultar": true,
+          "firme": true
+        }
+      ]
+    },
+    {
+      "alvo": "original",
+      "plano": "detalhe",
+      "zoom": 1.53,
+      "centroX": 944,
+      "centroY": 461,
+      "entradaS": 0,
+      "saidaS": 0,
+      "de": {
+        "fala": "Existe sim",
+        "offset": 0.3,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": "Agora escolha",
+      "compor": [
+        {
+          "ids": ["helena", "debinha-crianca", "zappy"],
+          "ocultar": true,
+          "firme": true
+        }
+      ]
+    },
+    {
+      "alvo": "helena",
+      "plano": "medio-da-professora",
+      "zoom": 1.28,
+      "centroX": 785,
+      "centroY": 471,
+      "entradaS": 0,
+      "saidaS": 0,
+      "de": "Agora escolha"
+    }
+  ],
+  "gestos": [
+    {
+      "ator": "debinha-crianca",
+      "em": "sem perder",
+      "pose": "pensar",
+      "segundos": 1.74
+    },
+    {
+      "ator": "helena",
+      "em": "Se salvar por cima",
+      "pose": "pensar",
+      "segundos": 1.56
+    },
+    {
+      "ator": "helena",
+      "em": "Agora ela tem",
+      "pose": "apresentar",
+      "segundos": 1.59
+    },
+    {
+      "ator": "helena",
+      "em": "Aponte a versão nova",
+      "pose": "escuta",
+      "segundos": 2.3,
+      "junto": true
+    },
+    {
+      "ator": "helena",
+      "em": "ele ainda existe",
+      "pose": "escuta",
+      "segundos": 2.35,
+      "junto": true
+    },
+    {
+      "ator": "helena",
+      "em": "Agora escolha",
+      "pose": "apresentar",
+      "segundos": 1.6
+    }
+  ],
+  "situacoes": [
+    {
+      "acao": "Manter o original.",
+      "ilustracao": "original"
+    },
+    {
+      "acao": "Deslizar a cópia para o lado.",
+      "ilustracao": "copia"
+    },
+    {
+      "acao": "Editar somente a cópia.",
+      "ilustracao": "chapeu"
+    },
+    {
+      "acao": "Confirmar que o original continua lá.",
+      "ilustracao": "antiga"
+    },
+    {
+      "acao": "Escolher qual desenho copiar.",
+      "ilustracao": "op2"
+    }
+  ],
+  "dialogos": [
+    {
+      "ator": "zappy",
+      "fala": "Eu desenharia o chapéu direto no gato e pronto!",
+      "tomada": "fala-zappy-exp-comp-10",
+      "retiming": [
+        [0, 0],
+        [0.14, 0.1],
+        [0.93, 0.91],
+        [1.41, 1.46],
+        [1.8, 1.98],
+        [1.84, 2.12],
+        [3.3, 2.16],
+        [3.36, 2.74],
+        [3.39, 3.06],
+        [3.53, 3.5],
+        [3.92, 3.92]
+      ]
+    }
+  ],
+  "som": {
+    "ambiente": "jardim",
+    "volume": 0.38,
+    "efeitos": []
+  }
+}

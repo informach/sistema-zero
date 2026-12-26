@@ -2327,18 +2327,10 @@ const range = (n) => Array.from({ length: n }, (_, j) => j),
   btn = (t, fn, on = false, extra = '') =>
     '<button class="' + (on ? 'on' : '') + '" onclick="' + fn + '" ' + extra + '>' + t + '</button>'
 function toggle(j, key = 'a') {
-  let a = s[key]
+  const a = s[key]
   if (a.includes(j)) a.splice(a.indexOf(j), 1)
   else a.push(j)
   change()
-}
-function msg(t, ok = false) {
-  hint.hidden = true
-  feedback.hidden = false
-  feedback.className = 'feedback ' + (ok ? 'good' : '')
-  feedback.innerText = t
-  get('speech').scrollTop = 0
-  fit()
 }
 const get = (k) => document.getElementById(k)
 let book = { cases: {}, last: {}, recent: null }
@@ -2425,12 +2417,6 @@ function initial() {
 }
 function enter(g = 0, r = 0, v = 0, testing = false, resume = false) {
   if (narracao) send({ type: 'stopNarration' })
-  if (!get('trail').hidden || get('play').hidden) {
-    mapY = get('trail').scrollTop
-    get('trail').hidden = true
-    get('play').hidden = false
-    get('back').focus({ preventScroll: true })
-  }
   document.querySelector('article').scrollTop = 0
   game = g
   round = r
@@ -2441,8 +2427,7 @@ function enter(g = 0, r = 0, v = 0, testing = false, resume = false) {
   const ids = games[g][1 + r]
   i = ids[v % ids.length]
   const record = resume ? book.cases[i] : null
-  nameTitle.innerText = games[g][0]
-  document.body.dataset.theme = Math.floor(g / 5)
+  abrirTela()
   picked = record?.picked ?? null
   choice = record?.choice ?? null
   attempts = record?.attempts || 0
@@ -2480,13 +2465,12 @@ function again() {
   change()
 }
 function change() {
-  let active = document.activeElement
+  const active = document.activeElement
   const selectors = '#board button,#answer button'
   const j = [...document.querySelectorAll(selectors)].indexOf(active)
-  let previous = options[picked]
+  const previous = options[picked]
   won = false
-  feedback.hidden = true
-  hint.hidden = true
+  tela.resposta = null
   render()
   if (!cardMode && picked != null && previous !== undefined && previous !== options[picked]) {
     picked = null
@@ -2494,6 +2478,7 @@ function change() {
   }
   if (j >= 0) document.querySelectorAll(selectors)[j]?.focus({ preventScroll: true })
   remember()
+  anotarPasso()
 }
 const mapIcons = [
   '<svg\n  class="lucide lucide-scale"\n  xmlns="http://www.w3.org/2000/svg"\n  width="24"\n  height="24"\n  viewBox="0 0 24 24"\n  fill="none"\n  stroke="currentColor"\n  stroke-width="2"\n  stroke-linecap="round"\n  stroke-linejoin="round"\n>\n  <path d="M12 3v18" />\n  <path d="m19 8 3 8a5 5 0 0 1-6 0zV7" />\n  <path d="M3 7h1a17 17 0 0 0 8-2 17 17 0 0 0 8 2h1" />\n  <path d="m5 8 3 8a5 5 0 0 1-6 0zV7" />\n  <path d="M7 21h10" />\n</svg>',
@@ -2522,145 +2507,7 @@ const mapIcons = [
   '<svg\n  class="lucide lucide-pie-chart"\n  xmlns="http://www.w3.org/2000/svg"\n  width="24"\n  height="24"\n  viewBox="0 0 24 24"\n  fill="none"\n  stroke="currentColor"\n  stroke-width="2"\n  stroke-linecap="round"\n  stroke-linejoin="round"\n>\n  <path d="M21 12c.552 0 1.005-.449.95-.998a10 10 0 0 0-8.953-8.951c-.55-.055-.998.398-.998.95v8a1 1 0 0 0 1 1z" />\n  <path d="M21.21 15.89A10 10 0 1 1 8 2.83" />\n</svg>',
   '<svg\n  class="lucide lucide-triangle"\n  xmlns="http://www.w3.org/2000/svg"\n  width="24"\n  height="24"\n  viewBox="0 0 24 24"\n  fill="none"\n  stroke="currentColor"\n  stroke-width="2"\n  stroke-linecap="round"\n  stroke-linejoin="round"\n>\n  <path d="M13.73 4a2 2 0 0 0-3.46 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z" />\n</svg>',
 ]
-const islands = [
-  'Pesos e grupos',
-  'Formas e peças',
-  'Caminhos e tempo',
-  'Padrões e códigos',
-  'Provas e decisões',
-]
-let mapY = 0
-function readMap() {
-  if (!narracao) return
-  send({
-    type: 'narrate',
-    text:
-      'Matemática. Construtor. Avançado. ' +
-      get('goMap').innerText +
-      '. Ou escolha uma das vinte e cinco atividades.',
-  })
-}
 
-function menu() {
-  if (narracao) send({ type: 'stopNarration' })
-  if (library.open) library.close()
-  const home = get('trail'),
-    recent = book.recent?.[0]
-  const total = games.reduce((n, _, g) => n + totalDone(g), 0)
-  const next =
-    recent != null && totalDone(recent) < 3 ? recent : games.findIndex((_, j) => totalDone(j) < 3)
-  const focus = next < 0 ? 24 : next
-  const action = next < 0 ? 'Jogar de novo' : book.last[focus] ? 'Continuar' : 'Começar'
-  get('play').hidden = true
-  home.hidden = false
-  document.body.dataset.theme = 0
-
-  home.innerHTML = `<div class="mapTop"><div><strong>${biblioteca.label}</strong><h1>${biblioteca.title}</h1></div>
- <button id="goMap" onclick="resumeGame(${focus})"><img src="${pics[next < 0 ? 2 : 1]}" alt=""><span>${next < 0 ? '75 estrelas!' : action + ' · ' + (focus + 1)}<br><b>${games[focus][0]}</b></span>➜</button>
- <div class="score" aria-label="${total} de 75 estrelas"><span>★</span> ${total} / 75</div>
- <button class="mapAudio" onclick="readMap()" aria-label="Ouvir" ${narracao ? '' : 'hidden'}>${get('audio').innerHTML}</button></div>
- <div class="isles">${islands
-   .map(
-     (
-       name,
-       k,
-     ) => `<section data-theme="${k}" aria-label="${name}"><h2>${name}</h2><div class="route">
- <svg class="road" preserveAspectRatio="none" viewBox="0 0 100 100" aria-hidden="true"><path d="M10 56 Q20 20 30 40 T50 56 T70 40 Q80 22 90 56" fill="none" stroke="var(--edge)" stroke-width="5" stroke-dasharray="5 10" stroke-linecap="round" vector-effect="non-scaling-stroke"/></svg>
- ${games
-   .slice(k * 5, k * 5 + 5)
-   .map(([title, ...sets], idx) => {
-     const j = k * 5 + idx
-     return `<button class="stop" aria-label="${j + 1}. ${title}, ${totalDone(j)} de 3 estrelas" ${j === next ? 'aria-current="step"' : ''} onclick="resumeGame(${j})">
- <span class="disc">${mapIcons[j]}<b>${j + 1}</b><span class="mapStars">${sets
-   .slice(0, 3)
-   .map((ids) => '<i class="' + (ids.some(complete) ? 'earned' : '') + '">★</i>')
-   .join('')}</span></span><span>${title}</span></button>`
-   })
-   .join('')}</div></section>`,
-   )
-   .join('')}</div><div class="mapFoot">${downloadLink()}</div>`
-  home.scrollTop = mapY
-  if (game >= 0) home.querySelectorAll('.stop')[game].focus({ preventScroll: true })
-}
-function downloadLink() {
-  return ''
-}
-function adult() {
-  if (narracao) send({ type: 'stopNarration' })
-  const [title, a, b, c] = games[game]
-  const count = [...a, ...b, ...c].filter(complete).length
-  library.className = 'adult'
-  library.innerHTML =
-    '<div class=panelHead><div><small>Para o adulto · Jogo ' +
-    (game + 1) +
-    '</small><h2>' +
-    title +
-    '</h2></div>' +
-    btn('×', 'library.close()', false, 'aria-label="Fechar"') +
-    '</div><section><h3>' +
-    lessons[game] +
-    '</h3><p>' +
-    questions[game] +
-    '</p><p>' +
-    count +
-    ' de ' +
-    (a.length + b.length + c.length) +
-    ' casos resolvidos. ' +
-    (canSave ? 'Montagens salvas neste navegador.' : 'Progresso disponível só nesta sessão.') +
-    '</p>' +
-    [a, b, c]
-      .map(
-        (ids, r) =>
-          '<details ' +
-          (r === round ? 'open' : '') +
-          '><summary>Rodada ' +
-          (r + 1) +
-          ' · ' +
-          ids.filter(complete).length +
-          ' de ' +
-          ids.length +
-          '</summary>' +
-          ids
-            .map((id, v) => {
-              const rec = book.cases[id] || {}
-              return btn(
-                '<small>' +
-                  (rec.complete ? '✓ Resolvido' : 'Caso ' + (v + 1)) +
-                  (rec.helped ? ' · Com apoio' : '') +
-                  '</small>' +
-                  data[id][7] +
-                  ' · ' +
-                  data[id][0],
-                'library.close();enter(game,' + r + ',' + v + ',false,true)',
-                id === i,
-              )
-            })
-            .join('') +
-          '</details>',
-      )
-      .join('') +
-    '</section><div class=panelFoot>' +
-    btn('Voltar ao jogo', 'library.close()') +
-    downloadLink() +
-    '</div>'
-  library.showModal()
-  library.scrollTop = 0
-}
-function showHint() {
-  if (won) return
-  helped = true
-  feedback.hidden = true
-  hint.innerText = proxima(dicas)
-  hint.hidden = false
-  pose(1)
-  remember()
-  fit()
-}
-function repeatQ() {
-  hint.hidden = true
-  feedback.hidden = true
-  pose(0)
-}
 // Lê sempre a pergunta, as alternativas e o recado que estiver na tela.
 function speak(brief = false) {
   if (!narracao) return
@@ -2673,7 +2520,7 @@ function speak(brief = false) {
         escolhas.map((t) => String(t).replace('.', typeof t === 'number' ? ',' : '.')).join('; ') +
         '.'
       : '',
-    ...[hint, feedback].filter((el) => !el.hidden).map((el) => el.innerText),
+    respostaDita(),
   ]
   send({
     type: 'narrate',
@@ -2712,44 +2559,29 @@ function next() {
   const ids = games[game].slice(1, 4)
   const pending = [1, 2, 3].map((k) => (round + k) % 3).find((r) => !ids[r].some(complete))
   if (pending !== undefined) return enter(game, pending, 0, false, true)
-  if (game === 24) return menu()
-  resumeGame(game + 1)
+  mostrarFim()
 }
 function finish(detail) {
   book.cases[i].detail = detail
   won = true
-  pose(2)
   board.inert = true
   answer.inert = true
   remember()
-  stats()
-  let j = cardMode ? choice : picked
+  const j = cardMode ? choice : picked
   if (options.length) get('op' + j)?.classList.add('right')
-  detail = detail || why || hint.innerText
-  let all = totalDone(game) === 3
+  detail = detail || why || ''
   msg((cardMode ? 'Desafio resolvido! ' : 'Muito bem! ') + detail, true)
-  check.innerText = all ? (game === 24 ? 'Ver mapa' : 'Próximo jogo') : 'Continuar'
-  check.classList.add('passed')
-  bulb.disabled = true
   const ids = games[game][round + 1]
   const pending = ids.findIndex((id) => !complete(id))
-  get('tray').innerHTML =
+  tela.maisUm =
     ids.length > 1
-      ? btn('Ver casos', 'chooseCase()') +
-        btn(
-          pending < 0 ? 'Outro exemplo' : 'Mais um caso',
-          'enter(game,round,' +
-            (pending < 0 ? (version + 1) % ids.length : pending) +
-            ',false,true)',
-        )
-      : ''
-  if (activeLabs.has(i))
-    get('tray').insertAdjacentHTML(
-      'beforeend',
-      btn('Continuar no laboratório', "send({type:'lab',id:i})"),
-    )
-  fit()
-}
-function pose(n) {
-  zappy.src = pics[n]
+      ? {
+          nome: pending < 0 ? 'Outro exemplo' : 'Mais um caso',
+          caso: pending < 0 ? (version + 1) % ids.length : pending,
+        }
+      : null
+  get('tray').innerHTML = activeLabs.has(i)
+    ? btn('Continuar no laboratório', "send({type:'lab',id:i})")
+    : ''
+  dizerAcao(totalDone(game) === 3 ? 'Continuar' : 'Próxima rodada')
 }

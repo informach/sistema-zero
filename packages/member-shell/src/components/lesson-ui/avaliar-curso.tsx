@@ -517,7 +517,7 @@ export function AvaliarCurso({
         ) : faixa === 'explorador' ? (
           <>
             <Botao como="a" papel="seguir" icone={Route} grande href="/trilhas">
-              Voltar à trilha
+              Voltar para a trilha
             </Botao>
             <Botao papel="outro" grande onClick={fechar}>
               Fechar

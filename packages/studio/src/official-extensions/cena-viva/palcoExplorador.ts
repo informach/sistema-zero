@@ -1,5 +1,5 @@
 import { loadGameUiFont } from '../gameUiFont'
-import { CENA_VIVA_EXPLORADOR_HINT } from './stageHint'
+import { CENA_DEITADA, CENA_VIVA_EXPLORADOR_HINT } from './stageHint'
 
 /**
  * O lado de dentro do palco do Explorador (canvas do Explorador, página 7c, 24/12/2026): a folha de
@@ -87,6 +87,16 @@ body{margin:0;background:#fff;color:var(--sz-ink);font-family:Nunito,system-ui,s
 }
 @media (max-width:560px){
 .sz-palco__estrelas{position:absolute;z-index:3;top:${CENA_BARRA_EXPLORADOR_PX + 8}px;right:${CENA_FOLGA_EXPLORADOR_PX + 8}px;height:auto;padding:3px 10px 3px 6px;border-radius:999px;background:#fff}
+}
+${CENA_DEITADA}{
+.sz-palco{flex-direction:row;gap:8px;padding:0 2px 6px}
+.sz-palco__barra{display:contents}
+.sz-palco__botoes{flex:none;flex-direction:column;gap:10px;padding-top:2px}
+.sz-palco__b{min-height:46px;padding:0 12px 0 10px;gap:7px;justify-content:flex-start;font-size:18px}
+.sz-palco__b::before{width:22px;height:22px}
+.sz-palco__estrelas{position:static;order:2;flex:none;flex-direction:column;height:auto;padding:4px 0 0;background:none}
+.sz-palco__estrelas>div{flex-direction:column}
+.sz-palco__avisos{order:3;max-width:28%;align-content:flex-start}
 }
 @media (max-width:380px){
 .sz-palco__b{gap:5px;padding:0 10px;font-size:19px}

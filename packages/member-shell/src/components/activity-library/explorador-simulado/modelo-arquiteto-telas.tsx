@@ -401,6 +401,14 @@ export function textosDaPausaDoArquiteto(input: {
 /** A prova segue a OBMEP (pelo título)? Nas outras, "aqui, errar não desconta". */
 export const naOBMEP = (simulado: Simulado) => /obmep|ol[ií]mpica/i.test(simulado.titulo)
 
+/** Errar desconta? A regra da prova para as questões que faltam. */
+export const regraDasQueFaltam = (simulado: Simulado) =>
+  ehCanguru(simulado)
+    ? 'No Canguru, a errada tira um quarto dos pontos da questão: só arrisque se tiver descartado alternativas.'
+    : `${naOBMEP(simulado) ? 'Na OBMEP' : 'Aqui'}, errar não desconta: nas que faltam, risque o que não faz sentido e escolha entre as que sobram.`
+export const faltaEscolha = (simulado: Simulado, resp: readonly (string | null)[]) =>
+  simulado.questoes.some((q, i) => q.tipo === 'escolha' && !resp[i])
+
 /**
  * O aviso de entrega: o que falta e o que ficou para verificar, e o lembrete da regra da prova
  * quando falta questão de escolha (na OBMEP e nas provas da plataforma, errar não desconta; no
@@ -412,11 +420,7 @@ export function avisoDeEntregaDoArquiteto(
   verificar: number,
 ): string {
   const base = avisoDeEntregaDoInventor(simulado, resp, verificar)
-  const faltaEscolha = simulado.questoes.some((q, i) => q.tipo === 'escolha' && !resp[i])
-  if (!faltaEscolha) return base
-  return ehCanguru(simulado)
-    ? `${base} No Canguru, a errada tira um quarto dos pontos da questão: só arrisque se tiver descartado alternativas.`
-    : `${base} ${naOBMEP(simulado) ? 'Na OBMEP' : 'Aqui'}, errar não desconta: nas que faltam, risque o que não faz sentido e escolha entre as que sobram.`
+  return faltaEscolha(simulado, resp) ? `${base} ${regraDasQueFaltam(simulado)}` : base
 }
 
 /** "3 questões ficaram para a segunda volta: 2, 5, 9." (a questão em itens com a letra: "4c"). */

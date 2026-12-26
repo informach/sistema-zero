@@ -1,12 +1,5 @@
 // Estúdio em Rede · Arquiteto · Intermediário
-const { title, label, games, evidence, msg, voiceCase, diagnostics } = roteiro
-const rep = (n, fn) => Array.from({ length: n }, (_, i) => fn(i)).join('')
-const icon = (k, cl = '') =>
-  '<svg class="ic ' +
-  cl +
-  '" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.45" stroke-linecap="round" stroke-linejoin="round">' +
-  icons[k] +
-  '</svg>'
+const { games, evidence, msg, voiceCase, diagnostics } = roteiro
 const svg = (box, v, cl = 'art') =>
   '<svg xmlns="http://www.w3.org/2000/svg" class="' +
   cl +
@@ -197,13 +190,6 @@ function doorArt(n) {
   )
 }
 
-const root = document.querySelector('main'),
-  modal = document.querySelector('dialog')
-const notebook = initial.drafts.notebook ?? {}
-let persistent = initial.storage
-const clip = (v, max) => (typeof v === 'string' ? v.slice(0, max) : '')
-const pages = (value, n) => games.map((_, i) => clip(value?.[i], n))
-const integer = (n, min, max) => Number.isInteger(n) && n >= min && n <= max
 const validArt = (x) =>
   integer(x?.art, 1, 2) && integer(x.copy, 0, 1) && integer(x.palette, 0, 2)
     ? { art: x.art, copy: x.copy, palette: x.palette }
@@ -307,398 +293,6 @@ function save() {
   })
 }
 
-let id = -1,
-  r = 0,
-  s = {},
-  tone = '',
-  say = '',
-  busy = false,
-  gen = 0,
-  bad = '',
-  keyboard = false,
-  studio = null,
-  voice = 0
-const teto = games.length * 3
-const total = () => data.stars.reduce((a, b) => a + b, 0),
-  row = () => games[id].rounds[r]
-const after = (i) =>
-  games.map((_, j) => (i + j + 1) % games.length).find((n) => data.stars[n] < 3) ?? -1
-const esc = (t) =>
-  String(t)
-    .replaceAll('&', '&amp;')
-    .replaceAll('<', '&lt;')
-    .replaceAll('>', '&gt;')
-    .replaceAll('"', '&quot;')
-const btn = (k, label, html, cls = '', dis = false, extra = '') =>
-  '<button type="button" class="' +
-  cls +
-  '" data-go="' +
-  k +
-  '" aria-label="' +
-  esc(label) +
-  '" ' +
-  (dis ? 'disabled ' : '') +
-  extra +
-  '>' +
-  html +
-  '</button>'
-const tool = (k, l, ic, cl = '', off = false) =>
-  btn(k, l, icon(ic) + '<span>' + l + '</span>', cl, off)
-const choice = (k, l, on, cls = '', off = false, body = l) =>
-  btn(
-    k,
-    l,
-    body,
-    cls + (on ? ' on' : '') + (bad === k ? ' bad' : ''),
-    off,
-    'aria-pressed="' + !!on + '"',
-  )
-const star = (on) => icon('star', on ? 'gold' : '')
-const stars = (n, play = false) =>
-  '<div class="stars" role="img" aria-label="' +
-  n +
-  ' de 3 estrelas">' +
-  rep(3, (i) => '<i class="' + (play && i === n ? 'now' : '') + '">' + star(i < n) + '</i>') +
-  '</div>'
-const zap = (m = 'happy') => '<img class="zap" alt="Zappy" src="' + images[m] + '">'
-let resetUndo = null,
-  review = false
-function pendingGame() {
-  const i = data.last
-  if (data.drafts[i] || data.stars[i] < 3) return i
-  const drafts = Object.keys(data.drafts)
-    .map(Number)
-    .filter((n) => games[n])
-  return drafts.at(-1) ?? after(i)
-}
-function nextAction() {
-  if (s.won) return tool('next', r === 2 ? 'Ver conquista' : 'Continuar', 'arrow-right', 'main')
-  const [filled, count] = completion(),
-    blocked = !ready()
-  if (id === 8 && blocked && s.picks[0] >= 0 && s.picks[1] >= 0) {
-    const missing = [0, 1, 2].find((n) => !(s.seen & (1 << n)))
-    const same = s.view === missing
-    return tool(
-      same ? 'play' : 'tab:' + missing,
-      (r === 1 ? ['Ver boletim', 'Ver gráfico'] : ['Ver vídeo', 'Ver boletim', 'Ver gráfico'])[
-        missing
-      ],
-      same ? 'play' : 'arrow-right',
-      'main',
-    )
-  }
-  const progress =
-    blocked && count > 1 ? '<small aria-hidden="true">' + filled + '/' + count + '</small>' : ''
-  const label = busy ? 'Executando…' : action()
-  return btn(
-    'check',
-    label + (progress ? ', ' + filled + ' de ' + count + ' escolhas feitas' : ''),
-    icon(busy ? 'clock' : actionIcon()) + '<span>' + label + '</span>' + progress,
-    'main' + (progress ? ' waiting' : ''),
-    busy,
-  )
-}
-function restoreFeedback() {
-  const saved = s.feedback
-  if (
-    saved &&
-    (row()[4] === saved.text || diagnostics[mode()]?.includes(saved.text)) &&
-    /^(drop|pick|field):[0-9](:[0-9])?$/.test(saved.mark)
-  ) {
-    say = saved.text
-    tone = 'oops'
-    bad = saved.mark
-  } else {
-    say = row()[1]
-    tone = bad = ''
-  }
-}
-let speaking = false
-
-function voiceUI(v) {
-  speaking = v
-  document.querySelectorAll('.listen').forEach((b) => {
-    b.innerHTML = icon(v ? 'pause' : 'volume-2') + '<span>' + (v ? 'Parar' : 'Ouvir') + '</span>'
-    b.setAttribute('aria-label', v ? 'Parar narração' : 'Ouvir')
-  })
-}
-function hush() {
-  voice++
-  if (speaking) port.postMessage({ type: 'stopNarration' })
-  voiceUI(false)
-}
-function speak(...texts) {
-  if (!initial.narracao) return
-  hush()
-  voiceUI(true)
-  port.postMessage({ type: 'narrate', id: voice, texts })
-}
-// Ao abrir a rodada, a fala é curta. O botão Ouvir lê também as alternativas.
-function narration(completa = true) {
-  if (modal.open) return [games[id].ask]
-  if (id < 0)
-    return [
-      title,
-      total() === teto ? msg.finish : msg.intro,
-      games[pendingGame() < 0 ? 0 : pendingGame()].title,
-    ]
-  if (s.won) return fala.ler(row()[1], say)
-  return fala.ler(
-    row()[0],
-    row()[1],
-    voiceCase[id * 3 + r],
-    completa && fala.opcoes(root.querySelector('.arena')),
-    say,
-  )
-}
-const listen = () =>
-  !initial.narracao ? '' : tool('listen', 'Ouvir', 'volume-2', 'sun listen', busy)
-const diaryBtn = () => tool('journal', 'Diário de testes', 'notebook-pen', 'journal', busy)
-function map() {
-  gen++
-  busy = false
-  resetUndo = null
-  review = false
-  id = -1
-  bad = ''
-  s = {}
-  hush()
-  const n = data.last,
-    pick = pendingGame(),
-    all = pick < 0,
-    a = all ? 0 : pick,
-    nextRound = data.drafts[a]?.r ?? data.stars[a] % 3,
-    v = all ? 'Jogar de novo' : data.drafts[a] || data.stars[a] % 3 ? 'Continuar' : 'Começar'
-  root.className = 'map'
-  root.innerHTML =
-    '<header><div class="heading">' +
-    btn('exit', 'Voltar à trilha', icon('arrow-left'), 'back') +
-    '<div class="title"><small>' +
-    label +
-    '</small><h1>' +
-    title +
-    '</h1></div></div>' +
-    btn(
-      'open:' + a,
-      v + ' ' + games[a].title + ', rodada ' + (nextRound + 1),
-      zap() +
-        '<div><small>' +
-        v +
-        ' · ' +
-        (data.drafts[a] || data.stars[a] % 3
-          ? 'Rodada ' + (nextRound + 1) + ' de 3'
-          : all
-            ? teto + ' de ' + teto
-            : total()
-              ? games[a].stops[0]
-              : a + 1) +
-        '</small><strong>' +
-        games[a].title +
-        '</strong></div>' +
-        icon('arrow-right'),
-      'jump',
-    ) +
-    diaryBtn().replace('class="journal"', 'class="mapDiary"') +
-    '<div class="tools"><b class="total">' +
-    star(true) +
-    total() +
-    ' / ' +
-    teto +
-    '</b>' +
-    diaryBtn() +
-    tool('adult', 'Sobre esta biblioteca', 'users', 'adult', busy) +
-    listen() +
-    '</div></header><section class="lanes">' +
-    games
-      .map((game, i) => {
-        const n = data.stars[i],
-          here = data.drafts[i]?.r ?? n % 3
-        const done = n === 3 && !data.drafts[i]
-        return btn(
-          (done ? 'review:' : 'open:') + i,
-          i +
-            1 +
-            '. ' +
-            game.title +
-            (done ? ', ver conquista' : '') +
-            ', ' +
-            n +
-            ' de 3 estrelas. ' +
-            game.stops.join(', '),
-          badge(i) +
-            '<div class="name"><small>' +
-            game.area +
-            '</small><strong>' +
-            game.title +
-            '</strong></div><div class="trail">' +
-            game.stops
-              .map(
-                (t, j) =>
-                  '<div class="stop ' +
-                  (j === here && a === i && !all ? 'here' : n > j ? 'passed' : '') +
-                  '"><i>' +
-                  icon(n > j && !(j === here && a === i && !all) ? 'check' : game.icons[j]) +
-                  '<b>' +
-                  (j + 1) +
-                  '</b></i><span>' +
-                  t +
-                  '</span></div>',
-              )
-              .join('') +
-            '</div>' +
-            stars(n) +
-            icon(done ? 'badge-check' : 'chevron-right', 'nextIcon'),
-          'lane lane' + i + (i > 9 ? ' lane' + (i % 10) : '') + (a === i && !all ? ' active' : ''),
-        )
-      })
-      .join('') +
-    '</section>'
-}
-function persist() {
-  if (!s.won) {
-    data.last = id
-    data.drafts[id] = { r, s: { ...s, playing: false } }
-    save()
-  }
-}
-function enter(n) {
-  review = false
-  id = n
-  const d = data.drafts[n]
-  r = data.stars[n] % 3
-  if (d && [0, 1, 2].includes(d.r) && d.r <= data.stars[n]) r = d.r
-  start(d?.r === r ? d.s : null)
-}
-function start(state, silent = false) {
-  gen++
-  busy = false
-  hush()
-  resetUndo = null
-  bad = tone = ''
-  say = row()[1]
-  s = { ...(novas.tem(id) ? novas.estado() : fresh()), ...state }
-  restoreFeedback()
-  persist()
-  render()
-  if (keyboard) {
-    const h = root.querySelector('h2')
-    ;(
-      root.querySelector('.bad:enabled') || (h.offsetHeight ? h : root.querySelector('.back'))
-    ).focus()
-  }
-  if (!silent && data.auto) speak(...narration(false))
-}
-function render() {
-  const prev = document.activeElement?.dataset.go,
-    win = s.won,
-    g = games[id]
-  const canInspect = !novas.tem(id) && !busy && !pending && s.tested && frames().length > 0
-
-  root.className = 'play mission h' + id + ' r' + r + (win ? ' won' : '')
-  root.innerHTML =
-    '<header>' +
-    btn('map', 'Voltar ao mapa', icon('arrow-left'), 'back', saving) +
-    '<div class="tag"><b>' +
-    (id + 1) +
-    '</b><div><small>' +
-    label +
-    '</small><h1>' +
-    g.title +
-    '</h1></div></div>' +
-    stars(r + (win ? 1 : 0), !win).replace(
-      'aria-label="',
-      'aria-label="Rodada ' + (r + 1) + ' de 3. ',
-    ) +
-    '<div class="tools">' +
-    diaryBtn() +
-    tool('adult', 'Sobre esta biblioteca', 'users', 'adult', busy) +
-    listen() +
-    '</div></header><div class="say">' +
-    zap(win ? 'celebrating' : tone ? 'thinking' : 'speaking') +
-    '<div class="bubble ' +
-    tone +
-    '">' +
-    fala.balao(row()[1], say, tone) +
-    '</div></div><section class="stage"><div class="stageTitle"><h2 tabindex="-1">' +
-    row()[0] +
-    '</h2>' +
-    (id === 9
-      ? openDesign()
-      : canInspect
-        ? tool('inspect', 'Passo a passo', 'step-forward', 'traceBtn')
-        : !busy && labNames[id]
-          ? tool('lab', 'Simular', 'flask-conical', 'traceBtn')
-          : '') +
-    '</div><div class="arena">' +
-    scene() +
-    '</div></section><footer>' +
-    (pending
-      ? tool('retry', saving ? 'Guardando…' : 'Tentar de novo', 'rotate-ccw', 'main', saving)
-      : (win
-          ? extraAction()
-          : tool('hint', 'Dica', 'lightbulb', 'sun', busy) +
-            tool('exemplo', 'Ver exemplo', 'play', 'recover', busy) +
-            (resetUndo
-              ? tool('recover', 'Desfazer', 'undo-2', 'recover')
-              : btn(
-                  'reset',
-                  'Reiniciar rodada',
-                  icon('rotate-ccw'),
-                  'reset',
-                  busy,
-                  'title="Reiniciar rodada"',
-                ))) + nextAction()) +
-    '</footer>'
-  if (pending)
-    for (const b of root.querySelectorAll(
-      'button:not([data-go=retry]):not([data-go=map]):not([data-go=listen])',
-    ))
-      b.disabled = true
-  if (win || busy || pending)
-    for (const b of root.querySelectorAll('.arena button')) b.disabled = true
-  if (speaking) voiceUI(true)
-  fit()
-  if (keyboard && !busy) {
-    const target = prev?.startsWith('set:')
-      ? ready()
-        ? '.main:enabled'
-        : '.options button:enabled'
-      : prev?.startsWith('add:')
-        ? !fullProgram()
-          ? '.library button:enabled'
-          : '.main:enabled'
-        : prev === 'simulate' && s.tested
-          ? '.line:enabled'
-          : null
-    const el =
-      root.querySelector(win ? '.main' : '.bad:enabled') ||
-      (target && root.querySelector(target)) ||
-      root.querySelector('[data-go="' + prev + '"]:enabled') ||
-      root.querySelector('.arena button:enabled')
-    el?.focus({ preventScroll: true })
-    if (el?.closest('.arena')) el.scrollIntoView({ block: 'nearest' })
-  }
-}
-function tell(t, kind = 'tip', mark = '') {
-  say = t
-  tone = kind
-  bad = mark
-  render()
-  if (data.auto && t !== msg.run) speak(...[].concat(t))
-}
-const exemplo = () => games[id].exemplos[r]
-const engano = (t) => fala.engano(id + '.' + r, t, row()[2], exemplo())
-function log(ok, t) {
-  data.log.push({ id, r, ok, t, move: describe() })
-  data.log = data.log.slice(-160)
-  save()
-}
-function fail(t, k = '') {
-  s.feedback = { text: t, mark: k }
-  persist()
-  log(false, t)
-  tell(engano(t), 'oops', k)
-}
 // A API recebe a ordem dos blocos ou a alternativa correspondente à combinação montada.
 function answer(i, j, state, art = 1) {
   if (novas.tem(i)) return novas.responder(i, j, state)
@@ -780,516 +374,7 @@ function answer(i, j, state, art = 1) {
       throw Error('Atividade desconhecida')
   }
 }
-let pending = null,
-  saving = false
-function win() {
-  if (data.stars[id] > r) return award()
-  pending = {
-    type: 'submit',
-    game: id,
-    round: r,
-    answer: answer(id, r, s, artwork().art),
-    helped: !!s.helped,
-  }
-  submit()
-}
-function submit() {
-  saving = true
-  busy = true
-  say = 'Guardando a estrela…'
-  tone = bad = ''
-  render()
-  port.postMessage(pending)
-}
-port.onmessage = ({ data: reply }) => {
-  if (reply.type === 'voice') {
-    if (reply.id === voice && reply.done) voiceUI(false)
-    return
-  }
-  if (reply.type === 'storage') {
-    persistent = false
-    return
-  }
-  if (reply.type === 'bncc') {
-    if (!modal.open || !modal.classList.contains('matrix')) return
-    const message = modal.querySelector('p')
-    if (!reply.html) {
-      message.textContent = 'Não foi possível abrir a conferência agora.'
-      return
-    }
-    const frame = document.createElement('iframe')
-    frame.title = 'Conferência da BNCC'
-    frame.setAttribute('sandbox', 'allow-scripts')
-    frame.srcdoc = reply.html
-      .replace('/*fontes*/', () => document.getElementById('fontes').textContent)
-      .replace('<html lang="pt-BR">', '<html lang="pt-BR" data-faixa="estudio">')
-    message.replaceWith(frame)
-    return
-  }
-  if (!saving || reply.game !== id || reply.round !== r) return
-  busy = saving = false
-  if (reply.saved) {
-    pending = null
-    award()
-  } else if (reply.invalid) {
-    pending = null
-    start({ helped: s.helped }, true)
-    tell('O jogo mudou. Vamos refazer esta rodada?', 'oops')
-  } else {
-    tell('Não consegui guardar a estrela. Vamos tentar de novo?', 'oops')
-    if (keyboard) root.querySelector('[data-go=retry]').focus()
-  }
-}
-function coverage() {
-  modal.className = 'matrix'
-  modal.setAttribute('aria-label', 'Conferência da BNCC')
-  modal.innerHTML =
-    btn(
-      'adult',
-      'Voltar para Sobre esta biblioteca',
-      icon('arrow-left') + 'Sobre esta biblioteca',
-      'backAdult',
-    ) + '<p>Abrindo a conferência…</p>'
-  modal.scrollTop = 0
-  port.postMessage({ type: 'bncc' })
-}
-window.addEventListener('message', (event) => {
-  if (
-    modal.open &&
-    modal.className === 'matrix' &&
-    event.source === modal.querySelector('iframe')?.contentWindow &&
-    event.data?.type === 'observacoes'
-  )
-    port.postMessage({ type: 'observacoes', text: event.data.text })
-})
-function award() {
-  archive()
-  s.won = true
-  data.stars[id] = Math.max(data.stars[id], r + 1)
-
-  delete data.drafts[id]
-  if (data.stars[id] > r + 1 && r < 2) data.drafts[id] = { r: r + 1, s: null }
-  log(true, row()[3])
-  tell(row()[3], 'yes')
-}
-async function animate(fn, count, done, ms = 430) {
-  const tag = ++gen
-  busy = true
-  bad = ''
-  tone = ''
-  say = msg.veja[mode()] ?? msg.run
-  render()
-  for (let i = 0; i < count; i++) {
-    await new Promise((resolve) =>
-      setTimeout(resolve, matchMedia('(prefers-reduced-motion: reduce)').matches ? 65 : ms),
-    )
-    if (tag !== gen) return
-    fn(i)
-    render()
-  }
-  busy = false
-  persist()
-  done()
-}
-function act(cmd) {
-  const [k, a, b] = cmd.split(':')
-  if (saving) return
-  if (pending) {
-    if (k === 'retry') return submit()
-    if (k !== 'map' && k !== 'listen') return
-    if (k === 'map') pending = null
-  }
-  if (k === 'exit') return port.postMessage({ type: 'exit' })
-  if (k === 'listen') return speaking ? hush() : speak(...narration())
-  hush()
-  if (modal.open) return dialogAction(k, +a, +b)
-  if (k === 'map' && id >= 0) {
-    const n = id
-    map()
-    if (keyboard) root.querySelector('.lane' + n).focus()
-    return
-  }
-  if (busy) return
-  if (k === 'review') {
-    review = true
-    id = +a
-    r = 2
-    s = {}
-    return show('prize')
-  }
-  if (k === 'open') return enter(+a)
-  if (k === 'download') return downloadWork()
-  if (['journal', 'adult', 'lab', 'inspect', 'design'].includes(k)) {
-    root.querySelector('video')?.pause()
-    return show(k)
-  }
-
-  if (id < 0) return
-  if (s.won) {
-    if (k === 'next') {
-      if (r === 2) return show('prize')
-      r++
-      start()
-    }
-    return
-  }
-  if (k === 'recover' && resetUndo)
-    return start({ ...resetUndo, helped: s.helped || resetUndo.helped })
-  if (k === 'reset') {
-    const old = s
-    start({ helped: s.helped }, true)
-    resetUndo = old
-    tell(msg.restart, 'info')
-    return
-  }
-  if (k === 'hint') {
-    s.helped = true
-    persist()
-    return tell(row()[2], 'tip', bad)
-  }
-  if (k === 'exemplo') {
-    s.helped = true
-    persist()
-    return tell(exemplo(), 'tip', bad)
-  }
-  if (k === 'check') {
-    if (!ready()) return tell(falta(), 'info')
-    resetUndo = null
-    delete s.feedback
-    check()
-    return
-  }
-
-  resetUndo = null
-  tone = bad = ''
-  say = row()[1]
-  delete s.feedback
-  if (move(k, +a, +b)) return
-  persist()
-  render()
-}
-document.addEventListener('pointerdown', () => (keyboard = false))
-document.addEventListener('keydown', (e) => {
-  keyboard = true
-  if (e.key === 'Escape' && !modal.open && id >= 0) act('map')
-})
-document.addEventListener('click', (e) => {
-  const b = e.target.closest('button[data-go]')
-  if (b && !b.disabled) act(b.dataset.go)
-})
-modal.oncancel = (e) => {
-  e.preventDefault()
-  act('close')
-}
-function fit() {
-  const a = root.querySelector('.arena')
-  if (!a) return
-  let z = 1
-  a.style.removeProperty('--fit')
-  for (let i = 0; i < 5; i++) {
-    const excess = a.scrollHeight - a.clientHeight
-    if (excess < 2 || z <= 0.77) break
-    z = Math.max(0.77, (z * a.clientHeight) / (a.scrollHeight + 3))
-    a.style.setProperty('--fit', z)
-  }
-}
-window.addEventListener('resize', fit)
-document.fonts.ready.then(fit)
-
-let returnTo = '',
-  previousFrame = 0
-function show(mode) {
-  hush()
-  let name = '',
-    html = ''
-  if (mode === 'design') {
-    name = 'Cartaz'
-    html = designBody()
-  }
-  if (mode === 'adult') {
-    name = title
-    html =
-      '<small>' +
-      label +
-      '</small><h2>' +
-      title +
-      '</h2><p>13 e 14 anos · ' +
-      games.length +
-      ' atividades · ' +
-      teto +
-      ' rodadas</p>' +
-      (initial.narracao
-        ? '<label><input type="checkbox" ' +
-          (data.auto ? 'checked' : '') +
-          '> Narrar as rodadas automaticamente</label>'
-        : '') +
-      '<p>Peça uma previsão antes de executar. Em Simular, mudem uma condição por vez. Os testes livres ficam registrados no diário e não valem estrelas.</p>' +
-      tool('bncc', 'Conferir as habilidades da BNCC', 'book-open') +
-      games
-        .map(
-          (v, i) =>
-            '<details><summary>' +
-            (i + 1) +
-            '. ' +
-            v.title +
-            ' · ' +
-            data.stars[i] +
-            '/3</summary><b>' +
-            v.bncc +
-            '</b><p>' +
-            v.adult +
-            '</p><ol>' +
-            evidence[i].map((t) => '<li>' + t + '</li>').join('') +
-            '</ol><p>' +
-            v.ask +
-            '</p></details>',
-        )
-        .join('') +
-      '<p>O mural é local. O estudante resolve a simulação sozinho. Uma troca real é opcional e exige rede fechada, mediação e autorização. Não use dados pessoais.</p><p>' +
-      (persistent
-        ? 'As estrelas ficam na conta. Rascunhos e diário ficam neste navegador.'
-        : 'As estrelas ficam na conta. Baixe o diário antes de sair.') +
-      '</p>' +
-      tool('lab', 'Simular a porta', 'flask-conical', 'extra') +
-      tool('journal', 'Diário de testes', 'notebook-pen', 'extra') +
-      tool('close', 'Voltar', 'arrow-left', 'main')
-  }
-  if (mode === 'inspect') {
-    name = 'Passo a passo'
-    studio ??= { pos: 0, frames: traceFrames() }
-    html = inspectBody()
-  }
-  if (mode === 'lab') {
-    studio ??= setupLab()
-    name = labNames[studio.owner]
-    html = labBody(studio)
-  }
-  if (mode === 'prize') {
-    const n = review && total() < teto ? pendingGame() : after(id)
-    name = review
-      ? 'Sua conquista'
-      : total() === teto
-        ? 'Estúdio concluído!'
-        : 'Atividade concluída!'
-    html =
-      zap('celebrating') +
-      '<h2>' +
-      name +
-      '</h2>' +
-      stars(3) +
-      '<p>' +
-      games[id].title +
-      ' · ' +
-      total() +
-      ' de ' +
-      teto +
-      ' estrelas</p><div class="ask"><b>Desafio para explicar</b><p>' +
-      games[id].ask +
-      '</p>' +
-      listen() +
-      '<label>Minha explicação · opcional<textarea class="response" rows="2" maxlength="420" placeholder="Minha hipótese…">' +
-      esc(data.answers[id] || '') +
-      '</textarea></label><small>Evite nomes e informações pessoais.</small></div>' +
-      (review
-        ? tool('open:' + id, 'Jogar de novo', 'rotate-ccw', 'extra')
-        : id === 0
-          ? tool('lab', 'Testar outro caso', 'flask-conical', 'extra')
-          : [1, 5, 9].includes(id)
-            ? tool('download', downloadName(), 'download', 'extra')
-            : tool('journal', 'Abrir meu diário', 'notebook-pen', 'extra')) +
-      (n >= 0 ? '<p class="nextLabel">A seguir · ' + games[n].title + '</p>' : '') +
-      '<div class="actions">' +
-      tool('home', 'Mapa', 'layout-grid') +
-      tool(
-        n < 0 ? 'export' : 'open:' + n,
-        n < 0 ? 'Baixar diário' : review && data.drafts[n] ? 'Continuar' : 'Próxima atividade',
-        n < 0 ? 'download' : 'arrow-right',
-        'main',
-      ) +
-      '</div>'
-  }
-  if (mode === 'journal') {
-    name = 'Diário de testes'
-    const idx = id < 0 ? data.last : id
-    html =
-      '<small>' +
-      title +
-      ' · ' +
-      total() +
-      ' de ' +
-      teto +
-      ' estrelas</small><h2>' +
-      name +
-      '</h2><p>Compare seus testes e anote o que mudou. Evite dados pessoais.</p><label>Atividade<select>' +
-      games
-        .map(
-          (v, i) =>
-            '<option value="' +
-            i +
-            '" ' +
-            (idx === i ? 'selected' : '') +
-            '>' +
-            v.title +
-            '</option>',
-        )
-        .join('') +
-      '</select></label><div id="pages"></div><div class="actions">' +
-      tool('export', 'Baixar diário', 'download') +
-      tool('close', 'Voltar', 'arrow-left', 'main') +
-      '</div>'
-  }
-  const scroll = modal.open && modal.className === mode ? modal.scrollTop : 0
-  modal.className = mode
-  modal.setAttribute('aria-label', name)
-  modal.innerHTML = btn('close', 'Fechar', icon('x'), 'close') + html
-  if (!modal.open) modal.showModal()
-  else if (keyboard) modal.querySelector('.close').focus({ preventScroll: true })
-  modal.scrollTop = scroll
-  if (mode === 'adult' && initial.narracao)
-    modal.querySelector('input').onchange = (e) => {
-      data.auto = e.target.checked
-      save()
-    }
-  if (mode === 'prize') {
-    modal.querySelector('.response').oninput = (e) => {
-      data.answers[id] = e.target.value
-      save()
-    }
-    if (data.auto && !review) speak(games[id].ask)
-  }
-  if (mode === 'journal') {
-    const sel = modal.querySelector('select')
-    sel.onchange = () => pageOf(+sel.value)
-    pageOf(+sel.value)
-  }
-}
 const experiments = (i) => data.experiments.filter((x) => x.id === i).map((x) => x.text)
-function pageOf(i) {
-  const items = data.log.filter((v) => v.id === i).reverse()
-  modal.querySelector('#pages').innerHTML =
-    (data.stars[i] === 3
-      ? '<details class="reflection"><summary>Minha explicação</summary><label>' +
-        games[i].ask +
-        '<textarea class="answer" maxlength="420" rows="2">' +
-        esc(data.answers[i] || '') +
-        '</textarea></label></details>'
-      : '') +
-    (experiments(i).length
-      ? '<details><summary>Laboratório · ' +
-        experiments(i).length +
-        ' testes</summary>' +
-        experiments(i)
-          .reverse()
-          .map((x) => '<p>' + esc(x) + '</p>')
-          .join('') +
-        '</details>'
-      : '') +
-    '<label>Notas de teste<textarea class="notes" rows="3" maxlength="500" placeholder="' +
-    'Minha hipótese… O que testei… O que mudou…' +
-    '">' +
-    esc(data.notes[i] || '') +
-    '</textarea></label><div class="entries">' +
-    (items
-      .map(
-        (v) =>
-          '<article class="' +
-          (v.ok ? 'good' : '') +
-          '"><b>Rodada ' +
-          (v.r + 1) +
-          ' · ' +
-          (v.ok ? 'Concluída' : 'Rever') +
-          '</b><p>' +
-          esc(v.move) +
-          '</p><span>' +
-          esc(v.t) +
-          '</span></article>',
-      )
-      .join('') || '<p>Suas tentativas vão aparecer aqui.</p>') +
-    '</div>'
-  if (modal.querySelector('.answer'))
-    modal.querySelector('.answer').oninput = (e) => {
-      data.answers[i] = e.target.value
-      save()
-    }
-
-  modal.querySelector('textarea.notes').oninput = (e) => {
-    data.notes[i] = e.target.value
-    save()
-  }
-}
-function saveJournal() {
-  const lines = [label, title, total() + ' de ' + teto + ' estrelas']
-  games.forEach((v, i) => {
-    lines.push('', v.title)
-    if (data.notes[i]) lines.push('Anotações', data.notes[i])
-    if (data.answers[i]) lines.push(v.ask, data.answers[i])
-    if (experiments(i).length) lines.push('Laboratório', ...experiments(i))
-    for (const t of data.log.filter((t) => t.id === i))
-      lines.push('Rodada ' + (t.r + 1) + ' · ' + (t.ok ? 'Concluída' : 'Rever'), t.move, t.t)
-  })
-  port.postMessage({ type: 'diario', text: lines.join('\n') })
-}
-function dialogAction(k, a) {
-  const prev = modal.className
-  if (k === 'bncc') return coverage()
-  if (prev === 'matrix') return show('adult')
-  if (prev === 'cinema') {
-    if (k === 'close') modal.close()
-    return
-  }
-  if (k === 'paint') {
-    s.palette = a
-    persist()
-    render()
-    show('design')
-    if (keyboard) modal.querySelector('[data-go="paint:' + a + '"]').focus()
-    return
-  }
-  if (k === 'download') return downloadWork()
-  if (k === 'export') return saveJournal()
-  if (['lab', 'journal'].includes(k)) {
-    returnTo = prev
-    if (prev === 'inspect') previousFrame = studio.pos
-    if (k !== 'journal')
-      studio =
-        prev === 'adult'
-          ? { ...setupLab(), owner: 0, mine: false, rules: [0, 1, 2], repeat: 1 }
-          : setupLab()
-    return show(k === 'journal' ? 'journal' : 'lab')
-  }
-  if (['home', 'close', 'open'].includes(k)) {
-    modal.close()
-    studio = null
-    if (returnTo) {
-      const prev = returnTo
-      returnTo = ''
-      if (prev === 'inspect') studio = { pos: previousFrame, frames: traceFrames() }
-      return show(prev)
-    }
-    if (keyboard && prev === 'design') root.querySelector('[data-go=design]')?.focus()
-    if (k === 'open') return enter(a)
-    if (prev === 'prize') {
-      const n = id
-      map()
-      if (keyboard) root.querySelector('.lane' + n).focus()
-      return
-    }
-    return
-  }
-  if (prev === 'inspect') {
-    studio.pos += k === 'nextFrame' ? 1 : -1
-    show('inspect')
-    if (keyboard)
-      (
-        modal.querySelector('[data-go="' + k + '"]:enabled') ||
-        modal.querySelector('[data-go="prevFrame"]:enabled') ||
-        modal.querySelector('.close')
-      ).focus()
-    return
-  }
-  if (prev === 'lab') labMove(k, a)
-}
-
 const states = ['Trancada', 'Liberada', 'Aberta'],
   events = ['Cartão', 'Empurrar', 'Fechar']
 const transition = (n, event, rules = [0, 1, 2], repeat = 1) =>
@@ -1317,26 +402,6 @@ function doorDiagram(n, rules = [0, 1, 2]) {
     '</div>'
   )
 }
-function inspectBody() {
-  const { frames, pos } = studio
-  return (
-    '<small>' +
-    games[id].title +
-    '</small><h2>Passo a passo</h2><div aria-live="polite">' +
-    frames[pos] +
-    '</div><div class="actions">' +
-    tool('prevFrame', 'Anterior', 'arrow-left', '', !pos) +
-    '<strong>' +
-    (pos + 1) +
-    ' / ' +
-    frames.length +
-    '</strong>' +
-    tool('nextFrame', 'Próximo', 'arrow-right', 'main', pos === frames.length - 1) +
-    '</div>' +
-    (labNames[id] ? tool('lab', 'Simular outro caso', 'flask-conical', 'extra') : '') +
-    tool('close', 'Voltar à rodada', 'undo-2', 'extra')
-  )
-}
 function traceFrames() {
   return frames().map((f) => f.html + note(f.caption))
 }
@@ -1350,11 +415,9 @@ const labNames = [
   null,
   'Camadas de proteção',
 ]
-function setupLab() {
-  const owner = id < 0 ? 0 : id
-  const draft = owner === id && !review
+function setupLab(owner = id) {
   const mine =
-    draft && owner === 0 && r > 0 && (r === 1 ? s.picks.some((n) => n >= 0) : s.picks[0] >= 0)
+    id === 0 && owner === 0 && r > 0 && (r === 1 ? s.picks.some((n) => n >= 0) : s.picks[0] >= 0)
   return {
     owner,
     door: 0,
@@ -1364,7 +427,7 @@ function setupLab() {
     rules: mine && r === 1 ? s.picks : [0, 1, 2],
     repeat: mine && r === 2 ? [2, 1, 0][s.picks[0]] : 1,
     queue: [],
-    rule: draft && r === 2 && s.picks[1] >= 0 ? s.picks[1] : 1,
+    rule: id === 1 && r === 2 && s.picks[1] >= 0 ? s.picks[1] : 1,
     order: false,
     key: 23,
     links: [false, true],
@@ -1377,19 +440,15 @@ function recordTest(i, line) {
   data.experiments = data.experiments.slice(-100)
   save()
 }
-function labBody(x) {
-  const heading = '<small>Teste livre · sem estrelas</small><h2>' + labNames[x.owner] + '</h2>'
+/** O simulador do jogo `x.owner`: um teste livre, que não vale estrela. */
+function simulador() {
+  const x = studio
   const buttons = (k, labels, chosen) =>
     '<div class="labopts">' +
     labels.map((v, i) => choice(k + ':' + i, v, chosen === i)).join('') +
     '</div>'
   const result = (t) =>
     '<div role="status" class="outcome">' + (t || x.answer || 'Pronto para testar.') + '</div>'
-  const bottom =
-    '<div class="actions">' +
-    tool('clearLab', 'Recomeçar', 'rotate-ccw') +
-    tool('close', 'Voltar', 'arrow-left', 'main') +
-    '</div>'
   let body = ''
   if (x.owner === 0) {
     body =
@@ -1437,7 +496,7 @@ function labBody(x) {
         : note('Fila vazia · teste a condição de parada.')) +
       '<div class="labopts">' +
       tool('removePass', 'Retirar último', 'undo-2', '', !x.queue.length) +
-      tool('run', 'Executar', 'play', 'main') +
+      tool('run', 'Testar', 'play', 'main') +
       '</div>' +
       result()
   } else if (x.owner === 2) {
@@ -1481,11 +540,11 @@ function labBody(x) {
       ) +
       result(x.answer || 'Qual medida limita o acesso após o envio?')
   }
-  return heading + body + bottom
+  return body
 }
 function labMove(k, i) {
-  let x = studio,
-    log = ''
+  const x = studio
+  let log = ''
   x.answer = ''
   if (k === 'event') {
     const next = transition(x.door, i, x.rules, x.repeat)
@@ -1494,7 +553,7 @@ function labMove(k, i) {
     x.history.push(line)
     x.door = next
     log = x.mine ? 'Meu programa · ' + line + ' / Modelo · ' + states[x.model] : line
-  } else if (k === 'clearLab') studio = setupLab()
+  } else if (k === 'clearLab') studio = null
   else if (k === 'rule') x.rule = i
   else if (k === 'pass') {
     if (x.queue.length < 4) x.queue.push(i)
@@ -1563,13 +622,7 @@ function labMove(k, i) {
       (['Disco', 'TLS', 'Só edição'].filter((_, n) => x.layers[n]).join(', ') || 'nenhuma')
   }
   if (log) recordTest(x.owner, log)
-  show('lab')
-  if (keyboard)
-    (
-      modal.querySelector('[data-go="' + k + ':' + i + '"]:enabled') ||
-      modal.querySelector('[data-go="' + k + '"]:enabled') ||
-      modal.querySelector('.close')
-    ).focus()
+  show(janela)
 }
 function routeGraphic(links, a = -1, b = -1) {
   const wire = (i, y) => {
@@ -1606,7 +659,6 @@ function routeGraphic(links, a = -1, b = -1) {
   )
 }
 
-const clipSrc = estudo.video
 function printArt(art, copy, credit = '', palette = 0) {
   return estudo.modelos[art > 0 ? art : 0][copy === 1 ? 1 : 0][palette].replaceAll(
     'CREDITO',
@@ -1621,101 +673,79 @@ function poster(art, copy, credit = '') {
     '</div>'
   )
 }
-function designBody() {
-  const edit = !r && !s.won
-  const art = r === 0 ? { art: s.picks[0], copy: s.picks[1], palette: s.palette } : artwork()
-  const name =
-    art.art === 1 ? 'Equipe Mar' : art.art === 2 ? 'Equipe Sol' : 'Retrato sem autorização'
-  return (
-    '<small>Estúdio em Rede</small><h2>' +
-    (edit ? 'Cores do cartaz' : 'Prévia ampliada') +
-    '</h2>' +
-    printArt(
-      art.art,
-      art.copy,
-      art.art > 0 ? name + ' · uso exclusivo da turma' : name,
-      art.palette,
-    ) +
-    '<p>' +
-    (art.art > 0
-      ? name + ' · Uso restrito à turma.'
-      : 'Substitua o retrato por uma ilustração autorizada.') +
-    '</p>' +
-    (edit
-      ? '<div class="palettes">' +
-        moods
-          .map((t, i) =>
-            choice(
-              'paint:' + i,
-              t,
-              s.palette === i,
-              '',
-              false,
-              '<i class="ink ink' + i + '"></i>' + t,
-            ),
-          )
-          .join('') +
-        '</div>'
-      : '') +
-    tool('close', edit ? 'Usar estas cores' : 'Voltar', 'arrow-left', 'main')
-  )
+function cartaz() {
+  const editar = !r && !s.won,
+    art = r === 0 ? { art: s.picks[0], copy: s.picks[1], palette: s.palette } : artwork(),
+    equipe = art.art === 1 ? 'Equipe Mar' : art.art === 2 ? 'Equipe Sol' : 'Retrato sem autorização'
+  return {
+    largura: 'larga',
+    titulo: editar ? 'Cores do cartaz' : 'Prévia ampliada',
+    frase:
+      art.art > 0
+        ? equipe + ' · Uso restrito à turma.'
+        : 'Substitua o retrato por uma ilustração autorizada.',
+    cru:
+      printArt(
+        art.art,
+        art.copy,
+        art.art > 0 ? equipe + ' · uso exclusivo da turma' : equipe,
+        art.palette,
+      ) +
+      (editar
+        ? '<div class="palettes">' +
+          moods
+            .map((nome, i) =>
+              choice(
+                'paint:' + i,
+                nome,
+                s.palette === i,
+                '',
+                false,
+                '<i class="ink ink' + i + '"></i>' + nome,
+              ),
+            )
+            .join('') +
+          '</div>'
+        : ''),
+    voltar: !editar,
+    acoes: editar ? [botao('close', 'Usar estas cores', 'check', { papel: 'terminar' })] : [],
+  }
 }
-const openDesign = () =>
-  tool(
-    'design',
-    !r && !s.won ? 'Cores' : 'Ampliar',
-    !r && !s.won ? 'paintbrush' : 'image',
-    'traceBtn',
-  )
-function movieStart() {
-  const video = root.querySelector('video')
-  if (!video) return
-  const home = video.parentElement
-  modal.className = 'cinema'
-  modal.setAttribute('aria-label', 'Chamada da campanha')
-  modal.innerHTML =
-    btn('close', 'Voltar à atividade', icon('x'), 'close') +
-    '<h2>Chamada da campanha</h2><div class="screening"></div><div class="actions">' +
-    tool('pauseFilm', 'Pausar', 'pause', 'main') +
-    tool('close', 'Voltar', 'arrow-left') +
-    '</div>'
-  const back = () => {
-    modal.removeEventListener('close', back)
-    video.pause()
-    home.prepend(video)
-    const b = home.querySelector('button')
-    if (b) {
-      b.outerHTML = tool('play', s.ended ? 'Rever' : 'Reproduzir', 'play', 'videoControl')
-      if (keyboard) home.querySelector('button').focus()
-    }
-  }
-  modal.addEventListener('close', back)
-  modal.querySelector('.screening').append(video)
-  modal.showModal()
-  const resume = () =>
-    video.play().catch(() => {
-      modal.close()
-      const tr = root.querySelector('.transcript')
-      if (tr) tr.open = true
-    })
-  const control = modal.querySelector('[data-go=pauseFilm]')
-  control.onclick = () => {
-    if (video.paused) {
-      resume()
-      control.innerHTML = icon('pause') + 'Pausar'
-      control.setAttribute('aria-label', 'Pausar')
-    } else {
-      video.pause()
-      control.innerHTML = icon('play') + 'Continuar'
-      control.setAttribute('aria-label', 'Continuar')
-    }
-  }
+/** A chamada da campanha, numa janela: o palco só mostra o quadro parado. */
+const filme = () => ({
+  largura: 'larga',
+  titulo: 'Chamada da campanha',
+  cru:
+    '<div data-fica><video playsinline muted aria-label="Vídeo da campanha" src="' +
+    estudo.video +
+    '"></video></div>',
+  acoes: [
+    studio?.parado
+      ? botao('pauseFilm', 'Continuar', 'play', { papel: 'seguir' })
+      : botao('pauseFilm', 'Pausar', 'pause'),
+  ],
+})
+function verFilme() {
+  show('cinema')
+  const video = modal.querySelector('video')
   video.onended = () => {
     mediaSeen()
-    modal.close()
+    fechar()
   }
-  video.currentTime = 0
-  resume()
+  // Sem o vídeo, a mesma notícia está escrita.
+  video.play().catch(() => {
+    if (janela !== 'cinema') return
+    fechar()
+    const escrito = palco.querySelector('.transcript')
+    if (escrito) escrito.open = true
+  })
+}
+function pausarFilme() {
+  const video = modal.querySelector('video')
+  studio = { parado: !video.paused }
+  if (studio.parado) video.pause()
+  else video.play()
+  moldura.por(modal, montarJanela().html)
 }
 
 const fresh = () => ({
@@ -2467,17 +1497,11 @@ const tabs = (labels) =>
     .join('') +
   '</div>'
 function media() {
-  s.playing = false
   const clip = () =>
     '<div class="video"><div class="still"><strong>O público dobrou!</strong></div><video playsinline muted preload="auto" aria-label="Vídeo da campanha" src="' +
-    clipSrc +
+    estudo.video +
     '#t=0.8"></video>' +
-    tool(
-      'play',
-      s.playing ? 'Pausar' : s.ended ? 'Rever' : 'Assistir',
-      s.playing ? 'pause' : 'play',
-      'videoControl',
-    ) +
+    tool('play', s.ended ? 'Rever' : 'Assistir', 'play', 'videoControl') +
     '</div>'
   const report =
     desk(
@@ -2857,7 +1881,7 @@ function cipherBoard(a, b) {
 const action = () =>
   (novas.tem(id) && novas.acao()) ||
   { 16: 'Transferir', 17: 'Restaurar', 13: 'Reenviar', 27: 'Criar', 29: 'Compartilhar' }[mode()] ||
-  (id < 3 || mode() === 9 ? 'Executar' : 'Conferir')
+  (id < 3 || mode() === 9 ? 'Testar' : 'Conferir')
 const actionIcon = () =>
   ({
     Transferir: 'send',
@@ -2865,7 +1889,7 @@ const actionIcon = () =>
     Reenviar: 'send',
     Criar: 'paintbrush',
     Compartilhar: 'send',
-    Executar: 'play',
+    Testar: 'play',
     Conferir: 'check',
   })[action()]
 function completion() {
@@ -2897,7 +1921,7 @@ const testValue = (v, i) =>
 function move(k, a, b) {
   if (novas.tem(id)) return novas.mover(k, a, b)
   if (k === 'play') {
-    movieStart()
+    verFilme()
     return true
   }
   if (k === 'tab') {
@@ -2919,15 +1943,13 @@ function move(k, a, b) {
   }
   s.step = 0
   s.tested = false
-  s.playing = false
 }
 function mediaSeen() {
   if (id !== 8 || r === 1 || s.view !== 0 || s.won) return
   s.seen |= 1
   s.ended = true
   persist()
-  const button = root.querySelector('footer .main')
-  if (button) button.outerHTML = nextAction()
+  pintar()
   if (!r) {
     const label = root.querySelector('.board .sub span')
     if (label) label.textContent = 'Consultada ✓'
@@ -2935,16 +1957,6 @@ function mediaSeen() {
   const first = root.querySelector('[data-go="tab:0"]')
   if (first && !first.querySelector('svg')) first.insertAdjacentHTML('afterbegin', icon('check'))
 }
-document.addEventListener(
-  'toggle',
-  (e) => {
-    if (e.target.matches?.('details.transcript') && e.target.open) {
-      root.querySelector('video')?.pause()
-      mediaSeen()
-    }
-  },
-  true,
-)
 function describe() {
   if (novas.tem(id)) return novas.descrever()
   const t = task()
@@ -2994,26 +2006,142 @@ function archive() {
   if (mode() === 27) data.artwork = { art: s.picks[0], copy: s.picks[1], palette: s.palette || 0 }
   if (mode() === 29) data.shared = { ...artwork() }
 }
-function downloadName() {
-  return id === 1 ? 'Baixar contrato' : id === 5 ? 'Baixar original' : 'Baixar cartaz'
-}
+const BAIXAR = { 1: 'Baixar contrato', 5: 'Baixar original', 9: 'Baixar cartaz' }
 function downloadWork() {
   if (id === 1) return port.postMessage({ type: 'material', kind: 'contrato' })
   if (id === 5)
     return port.postMessage({
       type: 'material',
-      kind: r === 1 && !modal.open ? 'pacote' : 'original',
+      kind: r === 1 ? 'pacote' : 'original',
     })
   if (id === 9)
     port.postMessage({ type: 'material', kind: 'cartaz', ...(data.shared || artwork()) })
 }
-const extraAction = () =>
-  mode() === 16
-    ? tool('download', 'Pacote', 'package')
-    : r === 2 && [1, 5, 9].includes(id)
-      ? tool('download', 'Baixar', 'download')
-      : labNames[id] && frames().length
-        ? tool('lab', 'Simular', 'flask-conical')
-        : ''
-restore()
-map()
+
+// O que este nível tem de seu na tela comum (`computacao-comum/tela.js`).
+/** No jogo dos três materiais, o botão leva ao que ainda não foi visto. */
+function materialQueFalta() {
+  if (id !== 8 || ready() || s.picks[0] < 0 || s.picks[1] < 0) return
+  const falta = [0, 1, 2].find((n) => !(s.seen & (1 << n))),
+    aqui = s.view === falta
+  return {
+    nome: (r === 1 ? ['Ver boletim', 'Ver gráfico'] : ['Ver vídeo', 'Ver boletim', 'Ver gráfico'])[
+      falta
+    ],
+    icone: aqui ? 'play' : 'arrow-right',
+    comando: aqui ? 'play' : 'tab:' + falta,
+  }
+}
+Object.assign(nivel, {
+  classe: () => 'mission h' + id + ' r' + r,
+  noPalco: () =>
+    id === 9
+      ? [
+          !r && !s.won
+            ? ['design', 'Cores do cartaz', 'paintbrush']
+            : ['design', 'Ampliar o cartaz', 'image'],
+        ]
+      : !novas.tem(id) && s.tested && frames().length
+        ? [['inspect', 'Passo a passo', 'step-forward']]
+        : labNames[id]
+          ? [['lab', 'Simular', 'flask-conical']]
+          : [],
+  depois: () =>
+    mode() === 16
+      ? [botao('download', 'Pacote', 'package')]
+      : r === 2 && BAIXAR[id]
+        ? [botao('download', 'Baixar', 'download')]
+        : labNames[id] && frames().length
+          ? [botao('lab', 'Simular', 'flask-conical')]
+          : [],
+  acao: () => materialQueFalta() ?? { nome: action(), icone: actionIcon() },
+  comando(k) {
+    if (k === 'download') downloadWork()
+    return k === 'download'
+  },
+  naJanela(k, i) {
+    if (k === 'pauseFilm') pausarFilme()
+    else if (k === 'paint') {
+      s.palette = i
+      persist()
+      render()
+      show('design')
+    } else if (k !== 'download') labMove(k, i)
+    return k === 'pauseFilm'
+  },
+  aoAbrir() {
+    const { text, mark } = s.feedback ?? {}
+    if (row()[4] !== text && !diagnostics[mode()]?.includes(text)) return
+    if (!/^(drop|pick|field):[0-9](:[0-9])?$/.test(mark)) return
+    say = text
+    tone = 'oops'
+    bad = mark
+  },
+  aoErrar(text, mark) {
+    s.feedback = { text, mark }
+    persist()
+  },
+  aoGanhar: archive,
+  responder: () => answer(id, r, s, artwork().art),
+  testando: () => msg.veja[mode()] ?? msg.run,
+  leitura: () => voiceCase[id * 3 + r],
+  quadros: traceFrames,
+  noPasso: () => (labNames[id] ? [botao('lab', 'Simular outro caso', 'flask-conical')] : []),
+  foco: (antes) =>
+    antes.startsWith('set:')
+      ? ready()
+        ? '.main:enabled'
+        : '.options button:enabled'
+      : antes.startsWith('add:')
+        ? fullProgram()
+          ? '.main:enabled'
+          : '.library button:enabled'
+        : null,
+  noFim: () =>
+    id === 0
+      ? [botao('lab', 'Testar outro caso', 'flask-conical')]
+      : BAIXAR[id]
+        ? [botao('download', BAIXAR[id], 'download')]
+        : [],
+  noDiario(i) {
+    const linhas = experiments(i)
+    return linhas.length ? [{ nome: 'Laboratório', linhas }] : []
+  },
+  adulto: {
+    ...nivel.adulto,
+    ajuda:
+      'Peça uma previsão antes de testar. Em Simular, mudem uma condição por vez. Os testes livres ficam registrados no diário e não valem estrelas.',
+    notas: [
+      'O mural é local. O estudante resolve a simulação sozinho. Uma troca real é opcional e exige rede fechada, mediação e autorização. Não use dados pessoais.',
+    ],
+    botoes: () => [botao('porta', 'Simular a porta', 'flask-conical')],
+  },
+})
+const laboratorio = (dono) => {
+  studio ??= setupLab(dono)
+  return {
+    largura: 'larga',
+    titulo: labNames[studio.owner],
+    frase: 'Teste livre, sem estrelas.',
+    cru: simulador(),
+    classe: 'lab',
+    acoes: [botao('clearLab', 'Recomeçar', 'rotate-ccw')],
+  }
+}
+Object.assign(janelas, {
+  lab: () => laboratorio(id),
+  porta: () => laboratorio(0),
+  design: cartaz,
+  cinema: filme,
+})
+document.addEventListener(
+  'toggle',
+  (e) => {
+    if (e.target.matches?.('details.transcript') && e.target.open) {
+      mediaSeen()
+    }
+  },
+  true,
+)
+
+comecar()

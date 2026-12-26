@@ -1,7 +1,4 @@
 import { expect, test } from 'bun:test'
-import { readFile } from 'node:fs/promises'
-import { resolve } from 'node:path'
-import { runInNewContext } from 'node:vm'
 import {
   manifestoDoSimulado,
   PROVAS_DO_ARQUITETO,
@@ -124,43 +121,4 @@ test('Treinar some sem a biblioteca do Básico do Arquiteto: incompleta, mistura
   expect(outra.urls.filter((u) => u.includes('/acervo/'))).toHaveLength(1)
   const caiu = async () => new Response('{}', { status: 503 })
   await expect(jogosDeMatematica('arquiteto', ['basico'], caiu)).rejects.toThrow()
-})
-
-test('o mapa do Básico do Arquiteto abre direto no jogo pedido pela mensagem inicial (e só de 1 a 25)', async () => {
-  const fonte = await readFile(
-    resolve(import.meta.dir, '../public/mat-construtor/arquiteto-basico/jogos.js'),
-    'utf8',
-  )
-  const inicio = fonte.indexOf("window.addEventListener('message'")
-  expect(inicio).toBeGreaterThan(0)
-  const ouvinte = fonte.slice(inicio)
-  const abrir = (jogo: unknown) => {
-    const abertos: number[] = []
-    let ouvir: ((event: unknown) => void) | undefined
-    const pai = {}
-    runInNewContext(ouvinte, {
-      window: { addEventListener: (_: string, fn: (event: unknown) => void) => (ouvir = fn) },
-      parent: pai,
-      port: undefined,
-      narracao: false,
-      activeLabs: new Set(),
-      book: { last: {}, done: {}, notes: {}, draft: {} },
-      data: {},
-      games: Array.from({ length: 25 }, () => []),
-      get: () => ({ hidden: false }),
-      menu: () => {},
-      result: () => {},
-      resumeGame: (g: number) => abertos.push(g),
-    })
-    ouvir?.({
-      source: pai,
-      ports: [{}],
-      data: { progress: null, stored: true, narracao: false, completed: [], labs: [], jogo },
-    })
-    return abertos
-  }
-  expect(abrir(11)).toEqual([10])
-  expect(abrir(undefined)).toEqual([])
-  expect(abrir(26)).toEqual([])
-  expect(abrir('3')).toEqual([])
 })

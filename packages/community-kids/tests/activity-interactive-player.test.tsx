@@ -9,6 +9,7 @@ import { ActivityPlayer } from '@sistemazero/member-shell/components/activity-li
 import { createActivityPlayerApi } from '@sistemazero/member-shell/components/activity-library/activity-player-api'
 import { cleanup, fireEvent, render, screen, waitFor } from '@testing-library/react'
 import { interactionPlayerView } from './fixtures/activity-interactive-view'
+import { naTela } from './fixtures/atividade-na-tela'
 
 const originalFetch = globalThis.fetch
 afterEach(() => {
@@ -19,12 +20,14 @@ const unused = () => <p>O projeto não deve abrir</p>
 const mount = (initial: ActivityPlayerView) =>
   render(
     <ActivityPlayer
+      atividade={naTela}
       initial={initial}
       api={createActivityPlayerApi('/api/bibliotecas')}
       workspace={unused}
       playStage={unused}
     />,
   )
+const concluir = () => screen.queryByRole('button', { name: 'Concluir atividade' }) !== null
 const commandBodies: RecordActivityInteractionCommand[] = []
 function fakeServer(
   initial: ActivityPlayerView,
@@ -66,7 +69,7 @@ function fakeServer(
 }
 
 describe('atividade interativa no player real', () => {
-  test('peças só habilitam conferir depois de uma mudança real na montagem', () => {
+  test('peças só vão ao servidor depois de uma mudança real na montagem', () => {
     const base = interactionPlayerView()
     const definition = createActivityPiecesInteraction('katamino-5x3')
     const initial: ActivityPlayerView = {
@@ -84,23 +87,18 @@ describe('atividade interativa no player real', () => {
     }
     fakeServer(initial)
     mount(initial)
-    expect(screen.getByRole('button', { name: 'Conferir resposta' })).toHaveProperty(
-      'disabled',
-      true,
-    )
+    const falta = () => screen.queryByText('Mexa nas peças para conferir.') !== null
+    fireEvent.click(screen.getByRole('button', { name: 'Conferir' }))
+    expect(falta()).toBe(true)
     fireEvent.click(
       screen.getByRole('button', { name: definition.config.challenge.pecas[0]!.nome }),
     )
     fireEvent.click(screen.getByRole('button', { name: 'Direita' }))
-    expect(screen.getByRole('button', { name: 'Conferir resposta' })).toHaveProperty(
-      'disabled',
-      false,
-    )
+    expect(falta()).toBe(false)
+    // De volta ao começo, ainda não há o que conferir.
     fireEvent.click(screen.getByRole('button', { name: 'Esquerda' }))
-    expect(screen.getByRole('button', { name: 'Conferir resposta' })).toHaveProperty(
-      'disabled',
-      true,
-    )
+    fireEvent.click(screen.getByRole('button', { name: 'Conferir' }))
+    expect(falta()).toBe(true)
     expect(commandBodies).toHaveLength(0)
   })
 
@@ -108,8 +106,8 @@ describe('atividade interativa no player real', () => {
     const initial = interactionPlayerView()
     fakeServer(initial)
     mount(initial)
-    expect(screen.queryByText('O projeto não deve abrir')).toBeNull()
-    expect(screen.queryByText('Ver as instruções desta etapa')).toBeNull()
+    expect(screen.queryByText('O projeto não deve abrir') === null).toBe(true)
+    expect(screen.queryByText('Ver as instruções') === null).toBe(true)
     fireEvent.click(screen.getByRole('button', { name: 'Subir: Planejar' }))
     fireEvent.click(screen.getByRole('button', { name: 'Salvar resposta' }))
     await screen.findByText('Resposta guardada. Você pode continuar depois.')
@@ -118,25 +116,15 @@ describe('atividade interativa no player real', () => {
       order: ['planejar', 'testar', 'criar'],
     })
     expect(commandBodies[0]?.action).toBe('save')
-    expect(screen.getByRole('button', { name: 'Concluir atividade' })).toHaveProperty(
-      'disabled',
-      true,
-    )
-    fireEvent.click(screen.getByRole('button', { name: 'Conferir resposta' }))
+    // Guardada não é conferida: quem segue é o Conferir.
+    expect(concluir()).toBe(false)
+    fireEvent.click(screen.getByRole('button', { name: 'Conferir' }))
     await screen.findByText('A sequência funciona.')
-    expect(screen.getByRole('button', { name: 'Concluir atividade' })).toHaveProperty(
-      'disabled',
-      false,
-    )
+    expect(concluir()).toBe(true)
     fireEvent.click(screen.getByRole('button', { name: 'Descer: Planejar' }))
-    expect(screen.queryByText('A sequência funciona.')).toBeNull()
-    expect(screen.getByRole('button', { name: /1\. Resolver:/ }).textContent).not.toContain(
-      '(feito)',
-    )
-    expect(screen.getByRole('button', { name: 'Concluir atividade' })).toHaveProperty(
-      'disabled',
-      true,
-    )
+    expect(screen.queryByText('A sequência funciona.') === null).toBe(true)
+    expect(screen.queryByText('Você mudou a resposta. Confira de novo.') !== null).toBe(true)
+    expect(concluir()).toBe(false)
     expect(Object.keys(commandBodies[1]!)).toEqual([
       'expectedVersion',
       'stepId',
@@ -154,7 +142,9 @@ describe('atividade interativa no player real', () => {
     mount(initial)
     fireEvent.click(screen.getByRole('button', { name: 'Subir: Planejar' }))
     fireEvent.click(screen.getByRole('button', { name: 'Salvar resposta' }))
-    await screen.findByRole('alert')
+    await waitFor(() =>
+      expect(document.querySelector('[data-resposta="quase"]') !== null).toBe(true),
+    )
     fireEvent.click(screen.getByRole('button', { name: 'Salvar resposta' }))
     await screen.findByText('Resposta guardada. Você pode continuar depois.')
     expect(commandBodies).toHaveLength(2)
@@ -168,11 +158,11 @@ describe('atividade interativa no player real', () => {
     fireEvent.click(screen.getByRole('button', { name: 'Salvar resposta' }))
     await screen.findByText('Resposta guardada. Você pode continuar depois.')
     expect(commandBodies[0]?.withSupport).toBe(false)
-    fireEvent.click(screen.getByRole('button', { name: 'Ver uma pista' }))
-    const checkbox = screen.getByRole('checkbox', { name: 'Recebi uma pista sobre a resposta' })
+    fireEvent.click(screen.getByRole('button', { name: 'Dica' }))
+    const checkbox = screen.getByRole('checkbox', { name: /^Recebi uma dica sobre a resposta/ })
     expect(checkbox).toHaveProperty('checked', true)
     expect(checkbox).toHaveProperty('disabled', true)
-    fireEvent.click(screen.getByRole('button', { name: 'Conferir resposta' }))
+    fireEvent.click(screen.getByRole('button', { name: 'Conferir' }))
     await screen.findByText('A sequência funciona.')
     expect(commandBodies[1]?.withSupport).toBe(true)
     expect(commandBodies[1]?.support).toEqual({ access: false, solutionHint: true, openedHints: 1 })
@@ -185,7 +175,7 @@ describe('atividade interativa no player real', () => {
     fireEvent.click(
       screen.getByRole('checkbox', { name: 'Recebi ajuda para ler ou usar os botões' }),
     )
-    fireEvent.click(screen.getByRole('button', { name: 'Conferir resposta' }))
+    fireEvent.click(screen.getByRole('button', { name: 'Conferir' }))
     await screen.findByText('A sequência funciona.')
     expect(commandBodies[0]?.withSupport).toBe(false)
     expect(commandBodies[0]?.support).toEqual({ access: true, solutionHint: false, openedHints: 0 })
@@ -213,8 +203,9 @@ describe('atividade interativa no player real', () => {
     expect(
       screen.getByRole('checkbox', { name: 'Recebi ajuda para ler ou usar os botões' }),
     ).toHaveProperty('checked', true)
-    expect(screen.getByText(/^Pista 1:/).textContent?.length).toBeGreaterThan(8)
-    fireEvent.click(screen.getByRole('button', { name: 'Conferir resposta' }))
+    const dica = screen.getByRole('region', { name: 'Dica' }).querySelector('li')?.textContent
+    expect(dica?.length).toBeGreaterThan(8)
+    fireEvent.click(screen.getByRole('button', { name: 'Conferir' }))
     await screen.findByText('A sequência funciona.')
     expect(commandBodies[0]?.support).toEqual({ access: true, solutionHint: true, openedHints: 1 })
   })
@@ -238,29 +229,21 @@ describe('atividade interativa no player real', () => {
     fakeServer(initial, { conflict: true })
     mount(initial)
     expect(screen.getByRole('button', { name: 'Subir: Planejar' })).toHaveProperty('disabled', true)
-    fireEvent.click(screen.getByRole('button', { name: 'Ver uma pista' }))
-    fireEvent.click(screen.getByRole('button', { name: 'Conferir resposta' }))
-    await waitFor(() =>
-      expect(screen.getByRole('alert').textContent).toContain('mudou em outra tela'),
-    )
-    expect(screen.getByRole('button', { name: 'Conferir resposta' })).toHaveProperty(
-      'disabled',
-      true,
-    )
+    fireEvent.click(screen.getByRole('button', { name: 'Dica' }))
+    fireEvent.click(screen.getByRole('button', { name: 'Conferir' }))
+    await screen.findByRole('button', { name: 'Seguir de lá' })
+    expect(screen.getByRole('button', { name: 'Conferir' })).toHaveProperty('disabled', true)
     expect(screen.getByRole('button', { name: 'Descer: Planejar' })).toHaveProperty(
       'disabled',
       true,
     )
     expect(commandBodies).toHaveLength(1)
-    fireEvent.click(screen.getByRole('button', { name: 'Carregar resposta guardada' }))
+    fireEvent.click(screen.getByRole('button', { name: 'Seguir de lá' }))
     await waitFor(() =>
-      expect(screen.getByRole('button', { name: 'Conferir resposta' })).toHaveProperty(
-        'disabled',
-        false,
-      ),
+      expect(screen.getByRole('button', { name: 'Conferir' })).toHaveProperty('disabled', false),
     )
     expect(
-      screen.getByRole('checkbox', { name: 'Recebi uma pista sobre a resposta' }),
+      screen.getByRole('checkbox', { name: /^Recebi uma dica sobre a resposta/ }),
     ).toHaveProperty('checked', true)
     expect(screen.getByRole('button', { name: 'Subir: Planejar' })).toHaveProperty('disabled', true)
     expect(screen.getByRole('button', { name: 'Descer: Planejar' })).toHaveProperty(
@@ -288,10 +271,10 @@ describe('atividade interativa no player real', () => {
     }) as typeof fetch
     mount(initial)
     fireEvent.click(screen.getByRole('button', { name: 'Concluir atividade' }))
-    await screen.findByRole('button', { name: 'Atualizar andamento' })
-    fireEvent.click(screen.getByRole('button', { name: 'Atualizar andamento' }))
+    await screen.findByRole('button', { name: 'Seguir de lá' })
+    fireEvent.click(screen.getByRole('button', { name: 'Seguir de lá' }))
     await waitFor(() =>
-      expect(screen.queryByRole('button', { name: 'Atualizar andamento' }) === null).toBe(true),
+      expect(screen.queryByRole('button', { name: 'Seguir de lá' }) === null).toBe(true),
     )
     fireEvent.click(screen.getByRole('button', { name: 'Concluir atividade' }))
     await waitFor(() =>
@@ -321,26 +304,20 @@ describe('atividade interativa no player real', () => {
       })
     }) as typeof fetch
     mount(initial)
-    fireEvent.click(screen.getByRole('button', { name: 'Ver uma pista' }))
-    fireEvent.click(screen.getByRole('button', { name: 'Conferir resposta' }))
-    await screen.findByRole('button', { name: 'Carregar resposta guardada' })
-    fireEvent.click(screen.getByRole('button', { name: 'Carregar resposta guardada' }))
+    fireEvent.click(screen.getByRole('button', { name: 'Dica' }))
+    fireEvent.click(screen.getByRole('button', { name: 'Conferir' }))
+    await screen.findByRole('button', { name: 'Seguir de lá' })
+    fireEvent.click(screen.getByRole('button', { name: 'Seguir de lá' }))
     const resume = await screen.findByRole('button', { name: 'Continuar' })
     expect(resume).toHaveProperty('disabled', false)
     fireEvent.click(resume)
     await waitFor(() =>
-      expect(screen.getByRole('button', { name: 'Conferir resposta' })).toHaveProperty(
-        'disabled',
-        false,
-      ),
+      expect(screen.getByRole('button', { name: 'Conferir' })).toHaveProperty('disabled', false),
     )
     expect(
-      screen.getByRole('checkbox', { name: 'Recebi uma pista sobre a resposta' }),
+      screen.getByRole('checkbox', { name: /^Recebi uma dica sobre a resposta/ }),
     ).toHaveProperty('checked', true)
-    expect(screen.getByRole('button', { name: 'Concluir atividade' })).toHaveProperty(
-      'disabled',
-      true,
-    )
+    expect(concluir()).toBe(false)
     expect(JSON.parse(commands[0]!)).toMatchObject({ expectedVersion: initial.attempt.version + 1 })
   })
 })

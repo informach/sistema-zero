@@ -4,8 +4,9 @@
  * laboratório. O menu passa direto para o jogo (é a criança quem decide isso no projeto).
  */
 import { familyProject } from '../../../tests/multiplayer/fixtures'
+import { labModeFromArgs } from '../multiplayer-editor-lab/mode'
 
-const project = familyProject('cooperative', 'game-3d-advanced')
+const project = familyProject(labModeFromArgs(), 'game-3d-advanced')
 project.files['index.html'] = ''
 project.files['script.js'] += `
 SZGameKit3D.runProject(function () {

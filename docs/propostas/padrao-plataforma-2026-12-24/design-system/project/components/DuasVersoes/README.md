@@ -9,7 +9,7 @@ A mesma criação mudou em duas janelas: mostra as duas, para ninguém achar que
 
 ## Como é
 
-- **Partes:** Duas fotos lado a lado, cada uma com o nome e qual ela é. No Pensa cada uma tem o botão "Ficar com este"; no Pinta as duas já ficaram guardadas e a janela tem "Continuar aqui" e "Meus desenhos".
+- **Partes:** Duas fotos lado a lado, da mesma altura e nunca maiores que meia tela, cada uma com o nome e qual ela é. No Pensa cada uma tem o botão "Ficar com este"; no Pinta as duas já ficaram guardadas e a janela tem "Continuar aqui" e "Meus desenhos".
 - **Texto:** "Guardei os dois desenhos". "este, aberto aqui". Nunca "conflito".
 - **Para todos usarem:** Cada versão é uma região com nome.
 

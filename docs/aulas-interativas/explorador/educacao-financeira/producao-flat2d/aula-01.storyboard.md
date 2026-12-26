@@ -35,7 +35,7 @@ Duração estimada: 95 s (pela fala, com 7 s de pausas) · Elenco: Helena, Debin
 **Acervo usado:** elenco `helena`, `debinha-crianca`, `dede-crianca`, `zappy`; cenário `calcada-livraria`; objetos `ficha`, `carteira`, `bola`, `livro`, `jogo-cartas`, `balao-pensamento`, `seta-troca`, `balcao-lugares`, `figurante-livreiro`, `abertura-curso`, `desenho-pagar`, `desenho-comparar`, `desenho-juntar`. O que ainda falta desenhar está no [README](README.md).
 
 ## Clipe olitef-explorador-fundamentos-a01-p02 · Pix: o dinheiro muda de conta
-Duração estimada: 65 s (pela fala, com 3 s de pausas) · Elenco: Helena, Debinha criança · Cenário: quadro das duas contas com o prédio do banco
+Duração estimada: 77 s (pela fala, com 3 s de pausas) · Elenco: Helena, Debinha criança · Cenário: quadro das duas contas com o prédio do banco
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -48,10 +48,10 @@ Duração estimada: 65 s (pela fala, com 3 s de pausas) · Elenco: Helena, Debin
 | 7 | “uma, duas, três, quatro fichas saem da conta da família” | comparação | Um número grande conta na tela, e uma ficha por número falado percorre a seta e acende ao chegar à conta da lanchonete. Origem e chegada sempre à vista; nada se duplica. | a avó segura o celular; Debinha `contar-dedos`, no ritmo da contagem | fichas que ficam | pagar por Pix |
 | 8 | “Quem guarda o registro dessas contas é o banco” | conjunto | O prédio do banco aparece atrás das duas caixas, sem logotipo. | Helena volta, `apresentar` | contas | nomear quem guarda |
 | 9 | “O celular só levou a ordem” | médio | O celular aparece pequeno, com uma setinha só até o banco; a avó cobre a tela com a mão ao digitar. | Helena `apontar-d` para o celular | contas | o celular não cria dinheiro |
-| 10 | “Agora é a sua vez!” | comparação | As dez fichas voltam à conta da família; a da lanchonete fica vazia, e um dedo desenhado mostra o toque numa ficha. | Helena `apresentar`, expressão `satisfeita`, olhando para a câmera | tudo | passar a vez |
+| 10 | “Agora é a sua vez!” | comparação | A carteira e a livraria aparecem na ordem do jogo. O cursor indica uma ficha, depois Conferir. Em seguida aparecem Conta e Pix enviado. Por fim os cartões aparecem acima dos dois grupos vazios. | Helena `apresentar`, expressão `satisfeita`, olhando para a câmera | tudo | passar a vez |
 
 **Pausas de participação:** 1, somando 3 s. Nelas ninguém fala e nada se revela antes do fim; Helena fica em escuta, com a boca em repouso.
 
-**Último quadro:** As duas contas lado a lado, as dez fichas na conta da família e o toque numa ficha, sem número escrito.
+**Último quadro:** Cartões acima dos grupos Com dinheiro e Escambo, sem a classificação.
 
 **Acervo usado:** elenco `helena`, `debinha-crianca`; cenário `contas-pix`; objetos `maquininha`, `celular`, `meme-notas-asas`, `caixa-conta`, `seta-pix`, `ficha`, `predio-banco`, `figurante-avo`. O que ainda falta desenhar está no [README](README.md).

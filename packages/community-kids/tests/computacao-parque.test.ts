@@ -14,6 +14,7 @@ import roteiro from '../public/computacao-explorador/avancado/roteiro.json'
 import { mapaDeComputacao, ordemDosJogos, parque } from '../src/components/kids/computacao/catalogo'
 import { conectar, resposta } from '../src/components/kids/computacao/tentativas'
 import { PLAYER_IDS as ids, playerView } from './fixtures/activity-player-view'
+import { abrirRodada, abrirTela, trechoDaResposta } from './support/computacao-tela'
 
 const dir = resolve(
   import.meta.dirname,
@@ -83,9 +84,11 @@ const js = readFileSync(
   resolve(import.meta.dirname, '../public/computacao-explorador/avancado/jogos.js'),
   'utf8',
 )
-const encode = runInNewContext(
-  js.slice(js.indexOf('function answer('), js.indexOf('let pending')) + ';answer',
-) as (i: number, j: number, state: object) => string | string[]
+const encode = runInNewContext(trechoDaResposta(js) + ';answer') as (
+  i: number,
+  j: number,
+  state: object,
+) => string | string[]
 function verify(i: number, j: number, state: object, variant = 0) {
   const g = games[i]!,
     v = g.variants[variant]!
@@ -283,25 +286,34 @@ test('o painel reúne os três níveis do Explorador com os 15 códigos e a prá
   expect(panel).toContain('id="busca"')
 })
 
-test('a história original usa a mesma fila do Zappy e respeita a política de voz', () => {
+test('a história original usa a mesma fila do Zappy e respeita a política de voz', async () => {
   for (const narracao of [true, false]) {
-    const sent: unknown[] = []
-    const play = runInNewContext(
-      js.slice(js.indexOf('function playStory('), js.indexOf('const btn =')) + ';playStory',
-      {
-        stories: roteiro.stories,
-        initial: { narracao },
-        phrases: [],
-        playing: 0,
-        finishVoice: null,
-        port: { postMessage: (m: unknown) => sent.push(m) },
-        endVoice() {},
-        showVoice() {},
-      },
-    ) as (fruit: string) => unknown
-    play('banana')
-    expect(sent).toEqual(
-      narracao ? [{ type: 'narrate', id: 1, texts: [roteiro.stories.banana] }] : [],
+    const tela = abrirTela('explorador', 'avancado', { narracao })
+    await abrirRodada(tela, 'explorador', 2)
+    tela.botao('pick:sound')?.click()
+    const antes = tela.enviadas.length
+    tela.botao('hear')?.click()
+    expect(tela.enviadas.slice(antes).map(({ type, texts }) => [type, texts])).toEqual(
+      narracao ? [['narrate', [roteiro.stories.apple]]] : [],
+    )
+    // Sem a voz, a história aparece escrita no lugar do botão.
+    expect(tela.page.querySelector('.fita')?.textContent?.includes(roteiro.stories.apple)).toBe(
+      !narracao,
     )
   }
+})
+
+test('"Caminho e som" só abre a escolha do som depois que o robô chega', async () => {
+  const tela = abrirTela('explorador', 'avancado', { stars: 1 })
+  await abrirRodada(tela, 'explorador', 1)
+  const testar = async (...comandos: string[]) => {
+    for (const comando of [...comandos, 'check']) tela.botao(comando)?.click()
+    await tela.esperar()
+    return [tela.recado().texto, !!tela.botao('pick:last')]
+  }
+  expect(await testar('pick:left')).toEqual([roteiro.msg.other, false])
+  expect(await testar('pick:right')).toEqual(['', true])
+  expect(await testar('pick:each')).toEqual([roteiro.msg.too, true])
+  await testar('pick:last')
+  expect(tela.enviadas.at(-1)).toMatchObject({ type: 'submit', answer: 'right-last' })
 })

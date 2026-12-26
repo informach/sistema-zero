@@ -1,12 +1,14 @@
 'use client'
 
-import { EsperaDaFaixa } from '@sistemazero/member-shell/components/estados/estados-da-faixa'
+import { desde } from '@sistemazero/member-shell/components/kids'
 import { useNarracaoZappy } from '@sistemazero/member-shell/components/use-narracao-zappy'
 import { useFallbackNavegador } from '@sistemazero/member-shell/components/voz-zappy-plataforma'
 import { useRouter } from 'next/navigation'
 import { useCallback, useEffect, useRef, useState } from 'react'
+import type { DaBiblioteca } from '@/components/kids/bibliotecas/mapa-das-missoes'
+import { BibliotecaNoQuadro, useQuadro } from '@/components/kids/bibliotecas/quadro/quadro'
 import { MapaNaoAbriu } from '@/components/kids/moldura/nao-abriu'
-import { faixaDeComputacao, type Item, mapaDeComputacao, type Nivel } from './catalogo'
+import { faixaDeComputacao, type Item, mapaDeComputacao, type Nivel, nivelDoMapa } from './catalogo'
 import { carregarTela, nomeDaBiblioteca } from './tela'
 import { conectar } from './tentativas'
 
@@ -28,17 +30,16 @@ const arquivos: Partial<Record<Nivel, string>> = {
 }
 export function MapaComputacao({
   items,
-  library,
+  libraryId: library,
   subject,
   jogo = null,
   voltar,
-}: {
+  ...daBiblioteca
+}: DaBiblioteca & {
   items: Item[]
-  library: string
   subject: string
   /** O mapa abre direto neste jogo (1, 2, 3…): o "Treinar" do simulado. */
   jogo?: number | null
-  voltar: string
 }) {
   const nivel = mapaDeComputacao(items)
   const active = useRef<{ id: number; port: MessagePort; partes: number[] } | null>(null)
@@ -58,22 +59,11 @@ export function MapaComputacao({
     current.port.postMessage({ type: 'voice', id: current.id, done: true })
     active.current = null
   }, [request, voice.carregando, voice.falando])
-  const frame = useRef<HTMLIFrameElement>(null)
+  const estado = useQuadro()
+  const { quadro: frame, ligar, receber } = estado
   const router = useRouter()
   const [failure, fail] = useState(false)
   const [pronto, setPronto] = useState(false)
-  // Explorador: enquanto um jogo está aberto, o menu do Kids sai e o jogo ocupa a tela toda
-  // (a mesma marca no <html> da `useTelaCheia` dos jogos de Matemática).
-  const doExplorador = nivel?.startsWith('explorador-') ?? false
-  const [jogando, setJogando] = useState(false)
-  const telaCheia = doExplorador && jogando && !failure
-  useEffect(() => {
-    if (!telaCheia) return
-    const raiz = document.documentElement
-    raiz.setAttribute('data-faisca-tela-cheia', '')
-    return () => raiz.removeAttribute('data-faisca-tela-cheia')
-  }, [telaCheia])
-
   useEffect(() => {
     const node = frame.current
     if (!node || failure || !nivel) return
@@ -123,7 +113,7 @@ export function MapaComputacao({
       }
       let busy = false
       channel.port1.onmessage = async ({ data }) => {
-        if (!data || signal.aborted) return
+        if (!data || signal.aborted || receber(data)) return
         if (data.type === 'stopNarration') {
           active.current = null
           latest.current.parar()
@@ -180,7 +170,7 @@ export function MapaComputacao({
             data.type === 'proposta'
               ? 'Proposta-de-acesso.txt'
               : data.type === 'diario'
-                ? `${arquivo}-Diario.txt`
+                ? `${arquivo}-${faixaDeComputacao(nivel) === 'realizador' ? 'Registro' : 'Diario'}.txt`
                 : `Observacoes-${arquivo}.txt`
           link.click()
           setTimeout(() => URL.revokeObjectURL(url), 30000)
@@ -304,12 +294,8 @@ export function MapaComputacao({
           }
           return
         }
-        if (data.type === 'tela' && nivel.startsWith('explorador-')) {
-          setJogando(data.jogo === true)
-          return
-        }
         if (data.type === 'exit') {
-          router.push(voltar)
+          router.push(voltar.href)
           return
         }
         if (data.type === 'draft') {
@@ -352,6 +338,7 @@ export function MapaComputacao({
       host.onload = () => {
         if (signal.aborted) return
         host.onload = null
+        ligar(channel.port1)
         setPronto(true)
         host.contentWindow?.postMessage(
           {
@@ -383,25 +370,43 @@ export function MapaComputacao({
       active.current = null
       latest.current.parar()
       controller.abort()
-      setJogando(false)
+      ligar(null)
       setPronto(false)
       node.onload = null
       channel.port1.close()
       channel.port2.close()
     }
-  }, [items, library, subject, failure, router, voltar, narracao, fallback, nivel, jogo])
-  if (failure) return <MapaNaoAbriu voltar={voltar} tentarDeNovo={() => fail(false)} />
+  }, [
+    items,
+    library,
+    subject,
+    failure,
+    router,
+    voltar.href,
+    narracao,
+    fallback,
+    nivel,
+    jogo,
+    frame,
+    ligar,
+    receber,
+  ])
+  if (failure || !nivel)
+    return <MapaNaoAbriu voltar={voltar.href} tentarDeNovo={() => fail(false)} />
+  const nome = nomeDaBiblioteca(nivel).title
+  const faixa = faixaDeComputacao(nivel)
   return (
-    <div className="relative overflow-hidden">
-      {pronto ? null : <EsperaDaFaixa ferramenta="mapa" />}
-      {/* Enquanto os desenhos chegam, a tela é a espera da faixa. O quadro fica só invisível: escondido,
-          ele teria largura zero e o mapa mediria errado. */}
-      <iframe
-        ref={frame}
-        sandbox="allow-scripts"
-        title={nivel ? nomeDaBiblioteca(nivel).title : 'Computação'}
-        className={`w-full border-0 ${pronto ? 'block' : 'invisible absolute inset-0'} ${telaCheia ? 'h-dvh' : 'h-[calc(100dvh-9.5rem)] md:h-dvh'} ${nivel?.startsWith('realizador-') || nivel?.startsWith('visionario-') || nivel?.startsWith('arquiteto-') || nivel?.startsWith('inventor-') || nivel?.startsWith('construtor-') || nivel === 'explorador-avancado' ? 'portrait:min-h-[568px] landscape:min-h-[320px]' : ''}`}
-      />
-    </div>
+    <BibliotecaNoQuadro
+      {...daBiblioteca}
+      estado={estado}
+      semMapa={pronto && !estado.conta}
+      nome={nome}
+      libraryId={library}
+      voltar={voltar}
+      faixa={faixa}
+      materia="computacao"
+      nivel={nivelDoMapa(nivel)}
+      diario={desde(faixa, 'inventor') && faixa !== 'realizador' ? 'Diário' : null}
+    />
   )
 }

@@ -198,6 +198,8 @@ export const recipe = z.strictObject({
         fala: z.string().min(1),
         vez: z.int().positive().optional(),
         tomada: id,
+        // O próprio narrador pode corrigir uma frase sem criar outra boca no elenco.
+        regravacao: z.literal(true).optional(),
         retiming: z
           .array(z.tuple([z.number().nonnegative(), z.number().nonnegative()]))
           .min(2)
@@ -232,6 +234,9 @@ export const recipe = z.strictObject({
                 'joinha-cima',
                 'joinha-baixo',
                 'mao-pare',
+                'mostrar-dois',
+                'mostrar-tres',
+                'mostrar-quatro',
                 'dedos-andando',
                 'bracos-abertos',
                 'e-agora',
@@ -371,8 +376,8 @@ export function inspect(e: Entry, r: Recipe) {
   )
     throw Error('Alvo de atuação ausente')
   for (const d of r.dialogos)
-    if (!cast.includes(d.ator) || d.ator === e.c.locutor)
-      throw Error('Locutor convidado ausente ou inválido')
+    if (!cast.includes(d.ator) || (d.ator === e.c.locutor) !== !!d.regravacao)
+      throw Error('Confira o elenco e quem regravou a fala de ' + d.ator)
   for (const v of e.c.eventos)
     if (
       v.pose === 'falando' &&
@@ -482,11 +487,13 @@ export function prepare(e: Entry, r: Recipe, out: string, draft: boolean) {
     if (!p || /^(agenda|caderno|pergunta|plano|fim|mesada|incognita|opcoes|.*-txt)$/.test(p.arte))
       warnings.push('Falta uma ilustração para ' + s.acao)
   }
-  const guests = r.dialogos.map((d) => ({
-    actor: d.ator,
-    from: Math.floor(at(d.fala, d.vez) * 30),
-    to: Math.ceil(at(d.fala, d.vez, true) * 30),
-  }))
+  const guests = r.dialogos
+    .filter((d) => !d.regravacao)
+    .map((d) => ({
+      actor: d.ator,
+      from: Math.floor(at(d.fala, d.vez) * 30),
+      to: Math.ceil(at(d.fala, d.vez, true) * 30),
+    }))
   const check = (start: number, end: number, id: string, junto?: boolean, pose?: string) => {
     if (start >= end) throw Error('Intervalo vazio em ' + id)
     const livre = (p: (typeof pauses)[number]) =>

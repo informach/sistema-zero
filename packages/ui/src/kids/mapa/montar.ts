@@ -19,6 +19,10 @@ import { elipse, flores, grupo, moita, nuvem, ondas, pinheiro, quadro } from './
 export const MAPA_DE_CELULAR = 640
 /** Abaixo disto as ilhas vêm duas a duas, ou uma a uma quando têm muitas paradas. */
 const MAPA_DE_TABLET = 900
+/** O Zappy do mapa não fica menor que isto. */
+const MENOR_ZAPPY = 44
+/** O número sai um pouco para fora da bola, à esquerda. */
+const SOBRA_DO_NUMERO = 6
 /** A folga em cima, dentro do desenho, para o lugar que passa da primeira ilha. */
 const ACIMA = 130
 /** Uma ilha com mais paradas que isto ocupa a fileira sozinha. */
@@ -56,7 +60,12 @@ export function medidasDoMapa(banda: AgeBand): MedidasDoMapa {
 }
 
 /** O desenho do lugar, com o chão em (x, y). */
-export function desenhoDoLugar(lugar: LugarDoMapa, x: number, y: number, s: number): string {
+export function desenhoDoLugar(
+  lugar: Omit<LugarDoMapa, 'paradas'>,
+  x: number,
+  y: number,
+  s: number,
+): string {
   if (!lugar.desenho) return grupo(x, y, s, MARCOS[marcoDoLugar(lugar.marco)])
   return (
     elipse(x, y, 56 * s, 9 * s, '#193e6930') +
@@ -170,21 +179,24 @@ function fileiras(itens: readonly Item[], colunas: number, solo: boolean): Item[
   return linhas
 }
 
+/** Na Faísca e no celular a parada mostra as estrelas, sem o nome das rodadas. */
+const semRodadas = (lugares: PedidoDoMapa['lugares']) =>
+  lugares.map((lugar) => ({
+    ...lugar,
+    paradas: lugar.paradas.map((parada) => ({ ...parada, rodadas: undefined })),
+  }))
+
 /**
  * O mapa das bibliotecas, um só para as três matérias e as sete faixas: mudam as paradas, o lugar
  * desenhado, a medida da faixa e a largura da tela. Nada aqui toca no DOM.
  */
 export function montarMapa(pedido: PedidoDoMapa): MapaMontado {
-  if (pedido.banda === 'faisca') return montarMapaDaFaisca(pedido)
+  if (pedido.banda === 'faisca')
+    return montarMapaDaFaisca({ ...pedido, lugares: semRodadas(pedido.lugares) })
   const { banda, materia, largura: W, fim = null, agora, abertos = [] } = pedido
   const { parada: P, apoio, cartao, zappy } = pedido.medidas ?? medidasDoMapa(banda)
   const celular = W < MAPA_DE_CELULAR
-  const lugares = celular
-    ? pedido.lugares.map((l) => ({
-        ...l,
-        paradas: l.paradas.map((p) => ({ ...p, rodadas: undefined })),
-      }))
-    : pedido.lugares
+  const lugares = celular ? semRodadas(pedido.lugares) : pedido.lugares
   const solo = !lugares[0]?.nome
   const maiorIlha = Math.max(...lugares.map((l) => l.paradas.length))
   const ultima = lugares.at(-1)
@@ -384,15 +396,26 @@ export function montarMapa(pedido: PedidoDoMapa): MapaMontado {
           agora: eAgora,
         })
         if (!eAgora) return
-        const lado = solo
+        const cheio = solo
           ? Math.max(54, Math.min(zappy * 1.02, w / 2 - P / 2 - 10))
           : !celular && quantas > 7 && W < MAPA_DE_TABLET
             ? 60
             : zappy * (celular ? 0.9 : 1.02)
         const aDireita =
-          celular && solo ? x < W / 2 : x - P / 2 - lado - 4 < cx - w / 2 + (celular ? 2 : -14)
+          celular && solo ? x < W / 2 : x - P / 2 - cheio - 4 < cx - w / 2 + (celular ? 2 : -14)
+        // Entre duas paradas ele encolhe e, se ainda não couber, encosta na bola da parada dele: a
+        // bola e o número da vizinha ficam sempre à vista.
+        const perto = dentro.vagas.filter((v) => Math.abs(v.y - vaga.y) < P).map((v) => cx + v.x)
+        const comeco = aDireita ? x + P / 2 + 8 : x - P / 2 - 8
+        const limite = aDireita
+          ? Math.min(...perto.filter((v) => v > x)) - P / 2 - SOBRA_DO_NUMERO - 4
+          : Math.max(...perto.filter((v) => v < x)) + P / 2 + 4
+        const lado = Math.min(
+          cheio,
+          Math.max(MENOR_ZAPPY, aDireita ? limite - comeco : comeco - limite),
+        )
         ondeZappy = {
-          x: aDireita ? x + P / 2 + 8 : x - P / 2 - lado - 8,
+          x: aDireita ? Math.min(comeco, limite - lado) : Math.max(comeco - lado, limite),
           y: topo + P - lado,
           lado,
         }
@@ -417,7 +440,9 @@ export function montarMapa(pedido: PedidoDoMapa): MapaMontado {
 
   const altura = Math.round(y + 14)
   const pedacos = caminho(pontos)
-  const ate = agora === null ? pedacos.length + 1 : pontos.findIndex((p) => chegou(p.numero, agora))
+  // Sem a parada de agora aqui (ela pode estar na outra parte), vale a primeira que ainda falta.
+  const alvo = agora ?? lugares.flatMap((l) => l.paradas).find((p) => !p.estrelas)?.numero
+  const ate = alvo === undefined ? -1 : pontos.findIndex((p) => chegou(p.numero, alvo))
   const andado = ate < 0 ? pedacos : pedacos.slice(0, ate)
   const grossura = celular ? 7 : 9
   let nuvens = nuvem(W * 0.44, 40, 0.55) + nuvem(W * 0.8, 74, 0.5)

@@ -1,0 +1,120 @@
+'use client'
+
+import { type ComponentProps, type RefObject, useCallback, useRef, useState } from 'react'
+import { cn } from '@/lib/cn'
+import { BibliotecaComMapa } from '../biblioteca-com-mapa'
+import { type ContaDoJogo, type JanelaDoMapa, lerRecado, type RecadoAoJogo } from './contrato'
+
+const pronta = ({ paradas }: ContaDoJogo) => paradas.every((p) => p.estrelas === 3 && !p.falta)
+
+/** O estado do quadro: onde a pessoa está e o que o jogo contou das paradas. */
+export function useQuadro() {
+  const porta = useRef<MessagePort | null>(null)
+  const quadro = useRef<HTMLIFrameElement>(null)
+  const [conta, setConta] = useState<ContaDoJogo | null>(null)
+  const [tela, setTela] = useState<'mapa' | 'jogo' | 'janela'>('mapa')
+  const [coberta, setCoberta] = useState(false)
+  const [terminou, setTerminou] = useState(false)
+  const anterior = useRef<ContaDoJogo | null>(null)
+
+  const pedir = useCallback((recado: RecadoAoJogo) => {
+    porta.current?.postMessage(recado)
+    quadro.current?.focus()
+  }, [])
+  /** A porta do jogo que acabou de abrir, ou `null` quando ele sai. */
+  const ligar = useCallback((nova: MessagePort | null) => {
+    porta.current = nova
+    anterior.current = null
+    setConta(null)
+    setTela('mapa')
+    setCoberta(false)
+    setTerminou(false)
+  }, [])
+  /** Devolve `true` quando o recado era do quadro. */
+  const receber = useCallback((dados: unknown): boolean => {
+    const recado = lerRecado(dados)
+    if (!recado) return false
+    if (recado.type === 'jogo') setTela('jogo')
+    else if (recado.type === 'janela') {
+      setCoberta(recado.aberta)
+      if (!recado.aberta) setTela((antes) => (antes === 'janela' ? 'mapa' : antes))
+    } else {
+      setTerminou(Boolean(anterior.current && !pronta(anterior.current) && pronta(recado)))
+      anterior.current = recado
+      setConta(recado)
+      setTela('mapa')
+    }
+    return true
+  }, [])
+  const jogar = useCallback(
+    (parada: number) => {
+      setTela('jogo')
+      pedir({ type: 'jogar', jogo: parada - 1 })
+    },
+    [pedir],
+  )
+  const abrirJanela = useCallback(
+    (qual: JanelaDoMapa) => {
+      setTela('janela')
+      pedir({ type: 'janela', qual })
+    },
+    [pedir],
+  )
+  return { quadro, conta, tela, coberta, terminou, ligar, receber, jogar, abrirJanela }
+}
+
+type DoMapa = Omit<
+  ComponentProps<typeof BibliotecaComMapa>,
+  'jogos' | 'ultimo' | 'abrir' | 'terminou' | 'adulto' | 'caderno'
+>
+
+/**
+ * O mapa da plataforma e o jogo em quadro, um de cada vez no mesmo lugar, com o menu sempre à vista.
+ * O quadro nunca fica com `display: none`: sem largura, o jogo mediria errado.
+ */
+export function BibliotecaNoQuadro({
+  estado: { quadro, conta, tela, coberta, terminou, jogar, abrirJanela },
+  nome,
+  diario,
+  semMapa = false,
+  ...mapa
+}: DoMapa & {
+  estado: ReturnType<typeof useQuadro>
+  nome: string
+  /** O nome do caderno desta faixa, onde os jogos têm um. */
+  diario?: 'Caderno' | 'Diário' | null
+  /** Enquanto os níveis passam para a moldura: o que ainda não passou desenha o próprio mapa. */
+  semMapa?: boolean
+}) {
+  const jogando = semMapa || tela === 'jogo'
+  return (
+    <>
+      {jogando ? null : (
+        <div inert={tela === 'janela'}>
+          <BibliotecaComMapa
+            {...mapa}
+            jogos={conta?.paradas ?? null}
+            ultimo={conta?.ultima ?? null}
+            terminou={terminou}
+            abrir={(parada) => ({ onClick: () => jogar(parada) })}
+            adulto={() => abrirJanela('adult')}
+            caderno={diario ? { nome: diario, abrir: () => abrirJanela('journal') } : null}
+          />
+        </div>
+      )}
+      {/* Com uma janela do jogo aberta, o menu escurece junto. */}
+      {jogando && coberta ? <div aria-hidden className="kz-atras-da-janela" /> : null}
+      <iframe
+        ref={quadro as RefObject<HTMLIFrameElement>}
+        sandbox="allow-scripts"
+        title={nome}
+        className={cn(
+          'kz-quadro-do-jogo',
+          jogando && coberta && 'kz-quadro-do-jogo--na-frente',
+          tela === 'janela' && 'kz-quadro-do-jogo--por-cima',
+          !jogando && tela === 'mapa' && 'kz-quadro-do-jogo--escondido',
+        )}
+      />
+    </>
+  )
+}

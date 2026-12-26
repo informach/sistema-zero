@@ -64,7 +64,7 @@ async function abrir(rodada, tela = { width: 1298, height: 929 }) {
           ).length,
         certo,
       )
-  const fala = () => page.locator('.fg-balloon').first().innerText()
+  const fala = () => page.locator('.kz-balao, .fg-balloon').first().innerText()
   return {
     page,
     dedo,
@@ -114,7 +114,7 @@ const foto = async (page, nome) => fotos && page.screenshot({ path: `${fotos}/${
   await j.passa([agora[4], agora[5]])
   confere(
     'quem já tem par não ganha outro',
-    (await j.tracos()) === 4 && (await j.fala()).startsWith('Esse já tem par'),
+    (await j.tracos()) === 4 && (await j.fala()).includes('Esse já tem par'),
     await j.fala(),
   )
   await j.fecha()

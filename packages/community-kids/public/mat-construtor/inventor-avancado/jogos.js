@@ -741,11 +741,10 @@ window.addEventListener('message', (event) => {
   port = event.ports[0]
   const { progress, stored, completed, labs } = event.data
   narracao = event.data.narracao === true
-  get('audio').hidden = get('readagain').hidden = !narracao
   if (stored && progress?.done && progress.draft && progress.notes && progress.last) book = progress
   book.retests ??= {}
   for (const k of completed) book.done[k] = true
   for (const k of labs ?? []) if (data[k]) activeLabs.add(k)
-  port.onmessage = (event) => result(event.data)
+  port.onmessage = receber
   menu()
 })

@@ -1,0 +1,82 @@
+# Descobrindo o dinheiro · revisão de produção
+
+## Conferência do curso
+
+Aos 7 e 8 anos, primeiro se vê o que aconteceu com a ficha, depois se dá nome ao que aconteceu. Introduza cada termo com uma situação que a criança possa representar, checar e contar de volta. Use números, ilustrações e fala curta em conjunto. Trate os produtos e indicadores financeiros como exemplos para estudar. Mantenha os pagamentos e os cadastros reais sob responsabilidade do adulto.
+
+Os roteiros e os storyboards contêm 42 clipes. Os 19 manifestos levam a 47 desafios, com dois ou três em cada aula. Os três clipes das aulas 2, 9, 15 e 16 não são um modelo para inferir a quantidade de desafios de outras aulas. Leia os casos de `roteiros/faca-voce.json` na ordem do manifesto e abra a atividade.
+
+- O verificador de âncoras e os pré-requisitos da Vila passaram. Conferi os identificadores de ilustração usados pelos desafios. Na revisão inicial, as 19 verificações de reconstrução no servidor e os 304 testes de interface financeira passaram.
+- Nas aulas 3, 4, 5, 8, 9, 11, 14 e 19, revisar a passagem para a prática antes de gravar. Na 3, a separação dos cartões da chuva vem antes dos gastos. Na 4, a comparação de preços precede o cofrinho. Na 5 há uma divisão em metades. Na 8 há parcelas antes da feira e nomes dos pagamentos no fim. Na 9 é preciso ligar os nomes ao que indicam. Na 11 há um depósito e a distinção entre plano e surpresa. Na 14, o calendário vem primeiro. A 19 começa com uma comparação que inclui o frete.
+- Nas demais, cruzar a última fala com as ações e os rótulos reais. Verificar a pergunta seguinte a cada ação. Conferir o verbo usado, o resultado na tela e o tempo para a criança pensar. Para cada aula, registrar abaixo o que passou por revisão individual.
+- Para refazer a 1, rode `python -B scripts/cursos/estudio/trocas_explorador.py` na raiz. A arte de cada troca sai tanto em SVG para o vídeo quanto em `trocas-vila.json` para o jogo. Confira o celular em `explorador-troca.spec.ts`. O nome do curso no estúdio é `olitef-explorador-fundamentos`. O ajuste do tempo de fala da parte 2 depende da tomada original. Reavalie a pausa se trocar a voz.
+
+## 1 · Dinheiro, troca e Pix
+
+- Debinha quer um livro e Dedé prefere cartas. A bola, o livro e as cartas aparecem antes da pergunta. A livraria mostra a ficha de brincadeira. A criança conta na carteira e só depois de quatro segundos Helena e Debinha mostram dois dedos.
+- Na parte 2, as fichas passam entre as contas sem duplicar. A avó faz a operação. Na passagem para a atividade aparecem o livro, a conta de brincadeira e os cartões nos dois grupos. Não se mostra a resposta da pergunta sobre o jogo de cartas nem a classificação.
+- Em tela de 390 × 844, testei a devolução de ficha, o pagamento incompleto, a nova tentativa e a segunda pergunta. Repeti o percurso no Pix e conferi a correção de um cartão mal classificado. Agora o grupo desativado tem nome acessível diferente da resposta. Os cartões mostram os dois objetos da troca.
+- No MP4 de 160,37 s a 30 fps, o corte tem 3,29 s de silêncio. Medi −18,4 LUFS e pico de −2,6 dBTP. Conferi as duas contagens, a pausa do Pix, o final e os 46 quadros da troca com Zappy. Reabri um EdAula e dois EdSVG. O teste da atividade em celular e os 23 testes de regras financeiras e gestos passaram.
+
+## 2 · Cédulas, moedas e troco
+
+- O vídeo nomeia o real e apresenta exemplos de notas e moedas. Na pergunta do Zappy, compare as moedas de cinco e dez centavos. A primeira é maior e vale menos. Referências do Banco Central sobre [cédulas e moedas](https://www.bcb.gov.br/cedulasemoedas) e [diâmetros da segunda família](https://bcb.gov.br/dinheirobrasileiro/segunda-familia-moedas.html).
+- A interrogação fica entre a moeda de 25 centavos e a de um real até a resposta. Só depois da pausa, Helena e Debinha abrem quatro dedos. A equivalência aparece com as quatro moedas. Na padaria, a nota de dez fica abaixo da etiqueta de seis. A contagem de sete até dez associa uma moeda a cada passo. A conferir, preço e troco somam o valor pago.
+- Na leitura da etiqueta, R e cifrão aparecem separados e depois juntos. A vírgula distingue os reais dos centavos. O preço da bala tem zero reais. A atividade reaproveita a arte dos grupos e das etiquetas em seis cartões. Testei as três etapas em celular, incluindo tentativa incorreta, correção de grupo, devolução de ficha e conclusão.
+- Para reproduzir a arte e as receitas, rode `python -B scripts/cursos/estudio/moedas_explorador.py` e formate as receitas com Biome. Os arquivos compartilhados da Vila precisam estar no checkout. Rode `explorador-moedas.spec.ts` e `explorador-troca.spec.ts` juntos se alterar as dimensões dos cartões.
+- O arquivo final tem 195,4 s a 30 fps, −18,5 LUFS e pico de −2,6 dBTP. Cortes de 3,25 e 3,17 s. Conferi a narração nas duas passagens e no final, os 137 quadros de diálogo e a reabertura de um EdAula com três EdSVG.
+
+## 3 · Escolher e anotar
+
+- A Debinha quer a bola. A nuvem e a chuva mostram por que a capa precisa vir antes. Na atividade, a nuvem substitui a figura que já mostrava a criança com a solução. A rodada de pagamento agora pede que a criança toque nas moedas.
+- Na folha de orçamento as oito fichas recebidas continuam registradas enquanto a carteira muda. As compras de três e duas fichas entram na coluna das despesas. A criança tem tempo para contar o que sobrou antes da conferência. O convite final antecipa as três ações da prática.
+- Testei os três desafios em tela de 390 × 844 com erros, correção e conclusão em `explorador-escolhas.spec.ts`. Os 23 testes de regras e gestos passaram. Para reproduzir os desenhos e as receitas, rode `python -B scripts/cursos/estudio/escolhas_explorador.py` e formate as duas receitas com Biome. O ajuste da voz de Helena depende da tomada indicada no arquivo.
+- O MP4 de 141,17 s a 30 fps tem 3,28 s de silêncio no corte, −18,4 LUFS e pico de −2,5 dBTP. Conferi a transição, o final e a animação dos 113 quadros de diálogo com Debinha e Zappy. Reabri o EdAula e os dois EdSVG.
+
+## 4 · Comparar e planejar
+
+- A mesma caixa de suco aparece nas duas lojas. A criança faz uma previsão antes de ouvir Zappy. O frete vem depois. As seis fichas entram no ritmo da contagem, de onze a dezesseis, ao lado do quadro. Só o resultado entra na coluna Total.
+- A pergunta do cofrinho mantém os espaços sem destaque durante a espera. Helena e Dedé mostram quatro dedos na resposta. O depósito de duas fichas muda a semana e preenche duas janelas. O convite final mostra Entrega, Total e os dois botões de semana na ordem da atividade.
+- O quadro agora aceita dados específicos para a segunda rodada em `painel.mudanca`. Na entrega grátis, o frete muda para zero e os totais ficam ocultos. Com uma semana sem depósito, o quadro passa de 2, 4, 6 para 2, 2, 4. A leitura em voz alta acompanha os novos dados. Testei em 390 × 844 os dois percursos, as tentativas erradas, as correções e a conclusão em `explorador-orientacoes.spec.ts`. Passaram os 23 testes de regras e gestos.
+- Para reproduzir as artes do jogo e as receitas rode `python -B scripts/cursos/estudio/planos_explorador.py`. Formate as receitas e `planos-vila.json` com Biome. Ao alterar a direção, rode `gerar_storyboards.py` antes de `faisca_derivados.py --faixa explorador` para atualizar também a descrição de tela.
+- O MP4 de 138 s a 30 fps tem 3,22 s de silêncio no corte, −18,4 LUFS e pico de −2,6 dBTP. Reabri um EdAula com dois EdSVG. Verifiquei os 191 quadros de diálogo com Zappy e Dedé, o áudio no corte, na contagem e na passagem para a atividade.
+
+## 5 · Metade e desconto
+
+- Na gincana, as oito fichas vão alternadamente para as duas equipes. O exemplo de seis desfaz a ideia de que metade é sempre quatro. A Helena, a Debinha e o Dedé mostram três dedos apenas na resposta. Conferi a forma dos dedos ampliada. O Zappy fica fora dos cartões e do texto durante a pergunta.
+- No caso do carrinho, dez é o preço anterior, oito é o preço a pagar e duas fichas formam o desconto. A chamada para o jogo volta à primeira atividade. A cena mostra as fichas no azul, o toque para transferir uma ao verde, a divisão igual e só então o botão Conferir.
+- A rodada nova usa `painel.mudanca` para mostrar duas fichas chegando às duas equipes com quatro em cada uma. Na outra promoção, dez fichas voltam a ficar juntas. Conferi a atividade em tela de 390 × 844, com devolução, erro, segunda tentativa, mudança dos valores e conclusão em `explorador-metade.spec.ts`. Os 19 testes de reconstrução passaram.
+- Rode `python -B scripts/cursos/estudio/metade_explorador.py` e formate as receitas e `metade-vila.json` com Biome. Confira a pausa na primeira pergunta e o “Oba” do Dedé se mudar a gravação.
+- O MP4 de 136,57 s a 30 fps tem 3,26 s de silêncio no corte, −18,5 LUFS e pico de −2,6 dBTP. Conferi o áudio, os 147 quadros de diálogo do Zappy e do Dedé e a reabertura do EdAula com dois EdSVG. Os cinco testes de gestos passaram, inclusive a verificação da espera para mostrar os três dedos.
+
+## 6 · Por cento
+
+- As fileiras ocupam o painel de dez por dez. A metade cobre cinco colunas. A cruz separa os quatro quadrantes e fica visível durante a pausa. Helena e Debinha mostram quatro dedos na resposta. O Zappy e a legenda da metade ocupam lados opostos.
+- O preço de dez reais se divide em dez moedas de um real. O desconto leva uma moeda e o preço passa a nove reais. As duas barras de comprimentos diferentes mostram que a parte pintada depende do tamanho do todo.
+- A prática agora desenha os painéis de 25%, 50% e 100% nos cartões. Na segunda pergunta, o painel da soma usa cores distintas sem sobreposição. Quando o preço muda, a tela troca a divisão anterior por vinte fichas em dez grupos. O teste `explorador-porcentagem.spec.ts` cobre erro, correção, leitura dos dois saldos, troca de preço e conclusão em 390 × 844.
+- Para reproduzir os novos desenhos e as receitas, rode `python -B scripts/cursos/estudio/porcentagem_explorador.py` e formate as receitas e `porcentagem-vila.json` com Biome. Se a voz mudar, reveja a saída do Zappy antes do “Isso” da Helena.
+- O MP4 de 136,8 s a 30 fps tem 3,16 s de silêncio no corte, −18,4 LUFS e pico de −2,5 dBTP. Ouvi as trocas de voz, a passagem de parte e o convite final. Conferi 186 quadros de diálogo no pacote reaberto com um EdAula e dois EdSVG. Os 24 testes de regras financeiras e gestos passaram.
+
+## 7 · O tempo e os juros
+
+- O Dedé escolhe quando devolver tudo de uma vez. Se pagar depois da primeira rodada, serão onze fichas. Se esperar duas, doze. As dez fichas azuis permanecem na mesa. A pergunta pede só as douradas, que representam os juros. Depois da pausa, Dedé e Helena mostram dois dedos.
+- As trilhas usam uma taxa de brincadeira de 100% por rodada para a criança conseguir acompanhar as fichas inteiras. A de cima soma duas a cada rodada. A de baixo só dobra por causa dessa taxa. A narração deixa explícito que outra taxa muda o resultado. Para a diferença entre as bases de cálculo, consulte o [Glossário de cidadania financeira do Banco Central](https://aprendervalor.bcb.gov.br/content/cidadaniafinanceira/documentos_cidadania/Informacoes_gerais/glossario_cidadania_financeira.pdf#page=40).
+- A última fala orienta a abrir primeiro as rodadas do empréstimo e só depois comparar as trilhas. O teste `explorador-juros.spec.ts` passou em 390 × 844 com os dois quadros, revelação das colunas na ordem, erro e recuperação nas quatro perguntas e conclusão.
+- Para reproduzir a arte e as receitas, rode `python -B scripts/cursos/estudio/juros_explorador.py` e formate as receitas e `juros-vila.json` com Biome. Reavalie o começo de “Ué” e o alinhamento da pergunta do Zappy se trocar a tomada.
+- O MP4 de 171,27 s a 30 fps tem 3,37 s de silêncio no corte, −18,4 LUFS e pico de −2,6 dBTP. Conferi as duas perguntas, a entrada de Zappy e o convite final. Os 87 quadros da troca de voz passaram no pacote reaberto com um EdAula e dois EdSVG. Os 24 testes de regras e gestos passaram.
+
+## 8 · Parcelas e preços que mudam
+
+- A bicicleta custa seis fichas à vista ou nove em três semanas. Só depois de mostrar a soma entram as três fichas da diferença. Uma segunda oferta tem o mesmo total nas duas modalidades. O cartão também permite parcelar. A família precisa contar com o pagamento da fatura. Consulte o [guia do Procon-SP](https://www.procon.sp.gov.br/wp-content/uploads/2020/11/EducacaoFinanceira_junho2020-1.pdf#page=23).
+- Dedé troca pares de fichas por maçãs. A criança tem quatro segundos para pensar antes de ver os dois grupos de cinco. As sacolas mostram a mudança no poder de compra. A câmera abre para outras barracas antes de nomear a inflação, pois a alta de uma fruta sozinha é insuficiente. Veja a [explicação do Banco Central](https://www.bcb.gov.br/controleinflacao/oqueinflacao).
+- O convite mostra na ordem os botões de 2ª e 3ª semana ao lado de Ver como, Hoje e os cartões acima dos nomes. O teste `explorador-parcelas.spec.ts` passou com toque em 390 × 844, inclusive respostas incorretas, correção das associações e conclusão. A bicicleta do jogo e a do filme usam os mesmos traços.
+- Para reproduzir as ilustrações e as duas receitas, rode `python -B scripts/cursos/estudio/parcelas_explorador.py` e formate as receitas e `parcelas-vila.json` com Biome. A tomada `fala-helena-exp-fin-8` corrige “uma por semana”. Use `regravacao: true` em `dialogos` exclusivamente para uma substituição da própria locutora. A emenda preserva a voz, a legenda e a boca da professora. Se as gravações mudarem, refaça o alinhamento de “à vista”, da intervenção de Debinha e do final de “maçãs” de Zappy antes de “Olha a etiqueta”.
+- O MP4 tem 161,8 s, com 3,26 s de silêncio entre partes, −18,2 LUFS e pico de −2,6 dBTP. Conferi a troca da locutora, as falas dos convidados, a pausa da feira, o corte e o convite final. Os 184 quadros de diálogo passaram novamente com o pacote reaberto, que contém dois EdSVG vinculados ao EdAula. Passaram os 24 testes de regras e gestos e o teste específico de regravação.
+
+## 9 · Notícias de preços e de juros
+
+- A notícia do sorvete retoma a feira da aula anterior. A cesta recebe comida, roupa, transporte e remédio. A comparação de R$ 100 e R$ 105 é uma simulação didática. Na vida real, o índice é calculado pelo IBGE e considera os pesos dos gastos das famílias. Consulte a [explicação do IBGE sobre inflação](https://www.ibge.gov.br/explica/inflacao.php).
+- O maestro e os músicos introduzem a ideia de influência. As taxas de 10% e 12% são fictícias. A comparação seguinte, em fichas, é um exemplo separado de dois empréstimos de mesmo valor e prazo. Nenhuma taxa de empréstimo é calculada aplicando diretamente a Selic. As palavras “costuma” e “meta” são importantes. Veja a [explicação da taxa Selic pelo Banco Central](https://www.bcb.gov.br/controleinflacao/taxaselic).
+- A terceira parte retoma a banda, contrasta a decisão do Copom com o preço do pão e mostra os controles Este mês e Depois abaixo de Ver como na visualização estreita. A notícia do jogo não antecipa mais a resposta. Os cartões usam os mesmos ícones de cesta, ponteiro e grupo do vídeo. O teste `explorador-noticias.spec.ts` passou com toque em 390 × 844, seis perguntas, erro, correção e conclusão.
+- Use `python -B scripts/cursos/estudio/noticias_explorador.py` e formate as três receitas e `noticias-vila.json` com Biome. No segundo vídeo use a tomada `fala-zappy-exp-fin-9-bicho` com a direção `[curious, very clear Brazilian Portuguese, playful]`. Ao regravar, confira o som de “li” em “Selic” e recalcule os tempos das duas perguntas do Zappy.
+- O MP4 de 220,7 s tem 3,18 s e 3,21 s de silêncio nos dois cortes, −18,3 LUFS e pico de −2,5 dBTP. Conferi a pronúncia, as duas emendas do Zappy, as três pausas de raciocínio e o convite. Os 133 quadros com fala do Zappy passaram no pacote reaberto com os três EdSVG e o EdAula. Os 24 testes de regras e gestos passaram.

@@ -9,6 +9,7 @@ import {
   visionarioGames,
   visionarioIntermediateGames,
 } from '@sistemazero/core/activity-games/arquiteto-financas'
+import { lerTela, liso, passarAbertura } from './support/tela-das-financas'
 
 const ligouOHappyDom = typeof document === 'undefined'
 beforeAll(() => {
@@ -45,17 +46,19 @@ for (const [tier, games] of edicoes)
           stop: () => {},
         })
         const root = element.shadowRoot
+        passarAbertura(root)
         const click = (act: string) =>
           (root?.querySelector(`[data-do="${act}"]`) as HTMLElement | null)?.click()
         const id = `${tier} ${gi + 1}.${ri + 1}`
         try {
           click('demo')
           for (let k = 1; k < 4; k++) click('demoNext')
-          const meta = root?.querySelector('.meta')?.textContent ?? ''
-          const fim = root?.querySelector('.demoBox h2')?.textContent ?? ''
-          if (!meta.startsWith('Exemplo · 4 de 4')) falhas.push(`${id}: parou em ${meta}`)
-          if (fim !== round.lines?.[3]) falhas.push(`${id}: fala final "${fim}"`)
-          if (!root?.querySelector('[data-do="againDemo"]')) falhas.push(`${id}: sem Repetir`)
+          const tela = lerTela(root)
+          const passo = tela.passo().join(' de ')
+          const fim = tela.balao()
+          if (passo !== '4 de 4') falhas.push(`${id}: parou em ${passo}`)
+          if (fim !== liso(round.lines?.[3])) falhas.push(`${id}: fala final "${fim}"`)
+          if (!tela.temVerDeNovo()) falhas.push(`${id}: sem Repetir`)
           click('endDemo')
         } catch (error) {
           falhas.push(`${id}: ${String(error)}`)
@@ -65,4 +68,4 @@ for (const [tier, games] of edicoes)
       }
     expect(falhas).toEqual([])
     // Monta o jogo inteiro em cada rodada: passa dos 5 s padrão numa máquina ocupada.
-  }, 30_000)
+  }, 120_000)

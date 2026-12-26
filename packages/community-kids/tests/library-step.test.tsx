@@ -36,7 +36,7 @@ const item: LearnerTrackItemView = {
 }
 
 const tela = (faixa: AgeBand, o = item) =>
-  render(<LibraryStep trackId={TRACK} trackName="Criação de Jogos" item={o} faixa={faixa} />, {
+  render(<LibraryStep trackId={TRACK} trackName="Criação de Jogos" item={o} />, {
     wrapper: naFaixa(faixa),
   })
 
@@ -50,17 +50,41 @@ describe('a etapa biblioteca inteira', () => {
       'Placar na tela',
       'Tempo acabando',
     ])
-    expect(screen.getByText('Feita')).toBeDefined()
-    const deAgora = screen.getByRole('link', { name: 'Começar: Placar na tela' })
+    // As estrelas da feita vêm da trilha, mesmo sem as tentativas.
+    expect(screen.getAllByRole('img', { name: '3 de 3 estrelas' })).toHaveLength(1)
+    const deAgora = screen.getByRole('link', { name: 'Ver a atividade: Placar na tela' })
     expect(deAgora.getAttribute('href')).toContain(`de=trilha-${TRACK}`)
     // Só a de agora é amarela; a feita e a seguinte também abrem.
     expect(document.querySelectorAll('.kz-botao--seguir')).toHaveLength(1)
     expect(deAgora.className).toContain('kz-botao--seguir')
-    expect(screen.getByRole('link', { name: 'Fazer de novo: Contar moedas' })).toBeDefined()
-    expect(screen.getByRole('link', { name: 'Começar: Tempo acabando' })).toBeDefined()
+    expect(screen.getByRole('link', { name: 'Ver a atividade: Contar moedas' })).toBeDefined()
+    expect(screen.getByRole('link', { name: 'Ver a atividade: Tempo acabando' })).toBeDefined()
     expect(
-      screen.getByRole('link', { name: 'Voltar à trilha Criação de Jogos' }).getAttribute('href'),
+      screen
+        .getByRole('link', { name: 'Voltar para a trilha Criação de Jogos' })
+        .getAttribute('href'),
     ).toBe(`/trilhas/${TRACK}`)
+  })
+
+  test('o nome do simulado se divide, e a Faísca lê "Brincar"', () => {
+    const simulados = {
+      ...item,
+      library: {
+        libraryId: LIB,
+        activities: [
+          { id: 'a1', title: 'Canguru P · 3º–4º anos', revisionId: 'r1', done: false },
+          { id: 'a2', title: 'Mirim 1 · 1ª fase', revisionId: 'r2', done: false },
+        ],
+        done: 0,
+        total: 2,
+      },
+    }
+    tela('faisca', simulados)
+    expect(screen.getByRole('heading', { level: 2, name: 'Canguru P' })).toBeDefined()
+    expect(screen.getByText('3º–4º anos')).toBeDefined()
+    expect(screen.getByRole('link', { name: 'Brincar: Canguru P · 3º–4º anos' }).textContent).toBe(
+      'Brincar',
+    )
   })
 
   test('sem a biblioteca, nada', () => {

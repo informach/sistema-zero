@@ -1,0 +1,361 @@
+{
+  "versao": 1,
+  "cenario": "clube-sala",
+  "esperaViva": true,
+  "atores": [
+    {
+      "id": "helena",
+      "x": 235,
+      "y": 133,
+      "escala": 1.14
+    },
+    {
+      "id": "dede-crianca",
+      "x": 1703,
+      "y": 209,
+      "escala": 0.91,
+      "de": "O Dedé vai",
+      "ate": "Agora é a sua vez"
+    }
+  ],
+  "pecas": [
+    {
+      "arte": "clube-sinal-torre",
+      "id": "computador",
+      "x": 854,
+      "y": 317,
+      "escala": 0.8,
+      "de": "E no computador",
+      "ate": "Agora é a sua vez"
+    },
+    {
+      "arte": "clube-pc-teclas",
+      "id": "pc-teclas",
+      "x": 451,
+      "y": 199,
+      "escala": 0.57,
+      "de": "O teclado manda",
+      "ate": "Agora é a sua vez"
+    },
+    {
+      "arte": "clube-pc-ratinho",
+      "id": "pc-ratinho",
+      "x": 544,
+      "y": 373,
+      "escala": 0.8,
+      "de": "O mouse manda",
+      "ate": "Agora é a sua vez"
+    },
+    {
+      "arte": "clube-foto-mic",
+      "id": "foto-mic",
+      "x": 532,
+      "y": 576,
+      "escala": 0.52,
+      "de": "O microfone manda",
+      "ate": "Agora é a sua vez"
+    },
+    {
+      "arte": "clube-pc-visor",
+      "id": "pc-visor",
+      "x": 1182,
+      "y": 138,
+      "escala": 0.4,
+      "de": "A tela mostra",
+      "ate": "Agora é a sua vez"
+    },
+    {
+      "arte": "clube-pc-som-azul",
+      "id": "pc-som-azul",
+      "x": 1277,
+      "y": 372,
+      "escala": 0.65,
+      "de": "a caixa de som toca",
+      "ate": "Agora é a sua vez"
+    },
+    {
+      "arte": "clube-sinal-impressora",
+      "id": "sinal-impressora",
+      "x": 1211,
+      "y": 539,
+      "escala": 0.61,
+      "de": "e a impressora",
+      "ate": "Agora é a sua vez"
+    },
+    {
+      "arte": "clube-sinal-seta",
+      "id": "seta0",
+      "x": 719,
+      "y": 432,
+      "escala": 0.81,
+      "de": "São as peças de entrada",
+      "ate": "O Dedé vai"
+    },
+    {
+      "arte": "clube-sinal-entrada",
+      "id": "tipo0",
+      "x": 457,
+      "y": 791,
+      "escala": 0.91,
+      "de": "São as peças de entrada",
+      "ate": "O Dedé vai"
+    },
+    {
+      "arte": "clube-sinal-seta",
+      "id": "retoma0",
+      "x": 719,
+      "y": 432,
+      "escala": 0.81,
+      "de": "A voz entrou",
+      "ate": "Agora é a sua vez"
+    },
+    {
+      "arte": "clube-sinal-seta",
+      "id": "seta1",
+      "x": 1073,
+      "y": 432,
+      "escala": 0.81,
+      "de": "São as peças de saída",
+      "ate": "O Dedé vai"
+    },
+    {
+      "arte": "clube-sinal-saida",
+      "id": "tipo1",
+      "x": 1160,
+      "y": 791,
+      "escala": 0.91,
+      "de": "São as peças de saída",
+      "ate": "O Dedé vai"
+    },
+    {
+      "arte": "clube-sinal-seta",
+      "id": "retoma1",
+      "x": 1073,
+      "y": 432,
+      "escala": 0.81,
+      "de": "A voz entrou",
+      "ate": "Agora é a sua vez"
+    },
+    {
+      "arte": "clube-sinal-mira",
+      "id": "entrada-mic",
+      "x": 516,
+      "y": 558,
+      "escala": 1,
+      "de": {
+        "fala": "Pelo microfone",
+        "offset": 0.24,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": "E quando o Dedé"
+    },
+    {
+      "arte": "clube-sinal-ondas",
+      "id": "recado",
+      "x": 693,
+      "y": 558,
+      "escala": 0.66,
+      "de": {
+        "fala": "Pelo microfone",
+        "offset": 0.26,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": "E quando o Dedé"
+    },
+    {
+      "arte": "clube-sinal-mira",
+      "id": "saida-som",
+      "x": 1239,
+      "y": 350,
+      "escala": 1,
+      "de": {
+        "fala": "Pela caixa de som",
+        "offset": 0.24,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": "A voz entrou"
+    },
+    {
+      "arte": "clube-sinal-ondas",
+      "id": "ouvi",
+      "x": 1388,
+      "y": 377,
+      "escala": 0.64,
+      "de": {
+        "fala": "Pela caixa de som",
+        "offset": 0.31,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": "A voz entrou"
+    },
+    {
+      "arte": "clube-duas-escolhas",
+      "id": "duas-escolhas",
+      "x": 560,
+      "y": 395,
+      "escala": 1,
+      "de": "Agora é a sua vez"
+    },
+    {
+      "arte": "clube-cartaz-flor",
+      "id": "cartaz-flor",
+      "x": 1112,
+      "y": 345,
+      "escala": 1,
+      "de": "Agora é a sua vez"
+    }
+  ],
+  "camera": [
+    {
+      "alvo": "helena",
+      "plano": "medio-da-professora",
+      "zoom": 2.22,
+      "centroX": 951,
+      "centroY": 307,
+      "entradaS": 0,
+      "saidaS": 0,
+      "ate": "E no computador",
+      "compor": [
+        {
+          "ids": ["helena"],
+          "dx": 722,
+          "dy": -66,
+          "escala": 1
+        }
+      ]
+    },
+    {
+      "alvo": "computador",
+      "plano": "detalhe",
+      "zoom": 1.55,
+      "centroX": 838,
+      "centroY": 446,
+      "entradaS": 0,
+      "saidaS": 0,
+      "de": "O teclado manda",
+      "ate": "São as peças de entrada",
+      "compor": [
+        {
+          "ids": ["helena", "dede-crianca"],
+          "ocultar": true,
+          "firme": true
+        }
+      ]
+    },
+    {
+      "alvo": "computador",
+      "plano": "comparacao",
+      "zoom": 1.25,
+      "centroX": 941,
+      "centroY": 524,
+      "entradaS": 0,
+      "saidaS": 0,
+      "de": "A tela mostra",
+      "ate": "O Dedé vai",
+      "compor": [
+        {
+          "ids": ["helena", "dede-crianca"],
+          "ocultar": true,
+          "firme": true
+        }
+      ]
+    },
+    {
+      "alvo": "helena",
+      "plano": "medio-da-professora",
+      "zoom": 1.32,
+      "centroX": 775,
+      "centroY": 440,
+      "entradaS": 0,
+      "saidaS": 0,
+      "de": "Agora é a sua vez"
+    }
+  ],
+  "gestos": [
+    {
+      "ator": "helena",
+      "em": "São as peças de entrada",
+      "pose": "apresentar",
+      "segundos": 1.52
+    },
+    {
+      "ator": "helena",
+      "em": "São as peças de saída",
+      "pose": "apresentar",
+      "segundos": 1.43
+    },
+    {
+      "ator": "dede-crianca",
+      "em": "O Dedé vai",
+      "pose": "apresentar",
+      "segundos": 1.3
+    },
+    {
+      "ator": "helena",
+      "em": "Por qual peça",
+      "pose": "escuta",
+      "segundos": 2.6,
+      "junto": true
+    },
+    {
+      "ator": "helena",
+      "em": "por onde sai o som",
+      "pose": "escuta",
+      "segundos": 2.32,
+      "junto": true
+    },
+    {
+      "ator": "dede-crianca",
+      "em": {
+        "fala": "Pela caixa de som",
+        "offset": 0.25,
+        "vez": 1,
+        "fim": false
+      },
+      "pose": "comemorar",
+      "segundos": 1.25
+    },
+    {
+      "ator": "helena",
+      "em": "Agora é a sua vez",
+      "pose": "apresentar",
+      "segundos": 1.7
+    }
+  ],
+  "situacoes": [
+    {
+      "acao": "Identificar a máquina.",
+      "ilustracao": "computador"
+    },
+    {
+      "acao": "Levar um sinal para o computador.",
+      "ilustracao": "pc-teclas"
+    },
+    {
+      "acao": "Receber o papel impresso.",
+      "ilustracao": "sinal-impressora"
+    },
+    {
+      "acao": "Gravar o recado.",
+      "ilustracao": "entrada-mic"
+    },
+    {
+      "acao": "Ouvir o recado.",
+      "ilustracao": "saida-som"
+    },
+    {
+      "acao": "Planejar como desenhar e imprimir a flor.",
+      "ilustracao": "cartaz-flor"
+    }
+  ],
+  "dialogos": [],
+  "som": {
+    "ambiente": "jardim",
+    "volume": 0.38,
+    "efeitos": []
+  }
+}

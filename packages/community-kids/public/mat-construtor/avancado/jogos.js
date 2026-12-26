@@ -520,7 +520,7 @@ function render() {
   } else if (SO_UM[i]) {
     ;[H, ins, need = ''] = SO_UM[i]()
   } else if (i === 36 || i === 90) {
-    let size = i === 36 ? 4 + n : 5 + n,
+    const size = i === 36 ? 4 + n : 5 + n,
       pos = i === 36 ? 4 : 5
     H = mat(
       cards(rep(size, (j) => num(j === pos - 1 ? '★' : j + 1, j === pos - 1))) +
@@ -639,7 +639,7 @@ function render() {
     ins =
       'Toque em um cartão para trocar. Veja aonde o robô chega. Troque um cartão só de cada vez.'
   } else if ([0, 1, 3, 4, 5, 7, 9].includes(i)) {
-    let pairs = {
+    const pairs = {
       0: [
         ['Gato', 'Coelho'],
         ['Coelho', 'Hamster'],
@@ -664,7 +664,7 @@ function render() {
       ],
       9: [['A', 'B']],
     }[i]
-    let [u, t] = pairs[m],
+    const [u, t] = pairs[m],
       eq = [4, 5, 9].includes(i) || (i === 3 && m)
     H =
       beam(
@@ -705,7 +705,7 @@ function render() {
         ],
       )
   } else if (i === 2 || i === 6) {
-    let names = i === 2 ? ['A', 'B', 'C', 'D'] : ['A', 'B', 'C'],
+    const names = i === 2 ? ['A', 'B', 'C', 'D'] : ['A', 'B', 'C'],
       wt = i === 2 ? [3, 7, 4, 9] : [1, 1, 4]
     H =
       beam(wt[a[0]] || 0, wt[a[1]] || 0, tx(0, -12, names[a[0]] || '?', 24), names[a[1]] || '?') +
@@ -762,7 +762,7 @@ function render() {
       ' e compare as duas.'
   } else if (i === 33 || i === 125 || i === 131) {
     if (i === 131) {
-      let left = Math.max(0, 1234 - 7 * n)
+      const left = Math.max(0, 1234 - 7 * n)
       H = mat(
         cap('Vans: ' + n) +
           bar(1234 - left, 1234) +
@@ -815,7 +815,7 @@ function render() {
       x +
       '?'
   } else if ([10, 11, 12, 13, 14, 15, 16, 17, 29].includes(i)) {
-    let [cols, rows, t] = {
+    const [cols, rows, t] = {
       10: [6, 4, 2],
       11: [3, 3, 2],
       12: [6, 4, 4],
@@ -826,7 +826,7 @@ function render() {
       17: [4, 3, 2],
       29: [3, 3, 2],
     }[i]
-    let parts =
+    const parts =
       t === 1
         ? [0]
         : t === 4
@@ -839,10 +839,10 @@ function render() {
                 : [0, 1, 2]
               : [0, n % 2 ? cols : 1]
     window.tileAt = (j) => {
-      let p = a.findIndex((p) => p.includes(j))
+      const p = a.findIndex((p) => p.includes(j))
       if (p >= 0) a.splice(p, 1)
       else {
-        let cells = parts.map((z) => j + z - parts[0])
+        const cells = parts.map((z) => j + z - parts[0])
         if (
           cells.some(
             (z, k) =>
@@ -857,8 +857,8 @@ function render() {
       }
       change()
     }
-    let draw = (id, small = false) => {
-      let p = a.findIndex((v) => v.includes(id))
+    const draw = (id, small = false) => {
+      const p = a.findIndex((v) => v.includes(id))
       return btn(
         p < 0 ? '·' : 'ABCDEFGHIJKL'[p],
         'tileAt(' + id + ')',
@@ -939,7 +939,7 @@ function render() {
     ins = 'Gire a peça virada. Em cada giro, compare com a original.'
     if (n < 3) need = 'Ainda falta testar um giro. Toque em “Girar ¼” e compare.'
   } else if ([20, 22, 27, 108].includes(i)) {
-    let shape =
+    const shape =
       i === 22
         ? [
             [0, 1],
@@ -952,13 +952,13 @@ function render() {
             [0, 2],
             [1, 2],
           ]
-    let show = (ops) =>
+    const show = (ops) =>
       svg(
         160,
         160,
         shape
           .map(([u, t], j) => {
-            for (let op of ops) [u, t] = op ? [2 - u, t] : [2 - t, u]
+            for (const op of ops) [u, t] = op ? [2 - u, t] : [2 - t, u]
             return rect(8 + 48 * u, 8 + 48 * t, 47, 47, j ? mint : gold)
           })
           .join(''),
@@ -1157,7 +1157,7 @@ function render() {
       grid(
         3,
         rep(6, (j) => {
-          let id = j + off,
+          const id = j + off,
             t = s.pieces.findIndex((u) => u?.includes(id))
           if (example)
             return (
@@ -1181,7 +1181,7 @@ function render() {
         example ? 32 : 48,
       )
     window.place = (id) => {
-      let p = shape[s.pick],
+      const p = shape[s.pick],
         offset = id - p[0],
         cells = p.map((j) => j + offset)
       if (
@@ -1219,7 +1219,7 @@ function render() {
     why =
       'As duas camadas ficaram cheias. São 3 × 2 = 6 cubinhos em cada uma: 6 + 6 = 12 cubinhos, sem sobrar espaço.'
   } else if (i === 107) {
-    let u = s.stack.slice(0, 4),
+    const u = s.stack.slice(0, 4),
       front = [Math.max(u[0], u[2]), Math.max(u[1], u[3])],
       side = [Math.max(u[0], u[1]), Math.max(u[2], u[3])]
     H = mat(
@@ -1312,7 +1312,7 @@ function render() {
       ) + tap('Virar ¼', 's.n++')
     ins = 'Azul é a frente e vermelho é a sua direita. Mude a direção inicial.'
   } else if (g >= 10 && g <= 13) {
-    let [cols, rows] =
+    const [cols, rows] =
       i === 58 ? [2, 4] : i === 61 ? [4, 0] : i === 76 ? [2, 2] : g === 13 ? [x, 2] : [3, 2]
     H = route(cols, rows)
     ins =
@@ -1471,8 +1471,8 @@ function render() {
         ? 'Só a primeira semana está escrita. Marque as terças-feiras a partir do dia 4.'
         : 'Só as três primeiras linhas estão escritas. Descubra como as outras continuam.'
     } else {
-      let size = 1 + n
-      let art =
+      const size = 1 + n
+      const art =
         i === 68
           ? paint(size, size, 35)
           : i === 69
@@ -1889,7 +1889,7 @@ function render() {
         ? 'Mude o número do meio até ficarem 2 alunos fora dos círculos.'
         : 'Ponha no meio quem faz as duas coisas. Os outros números mudam junto.'
   } else if (i === 95 || i === 132) {
-    let small = 12,
+    const small = 12,
       big = i === 95 ? 8 : 6
     H = mat(
       cap(i === 95 ? 'Peças de 10 centímetros' : 'Clipes pequenos') +
@@ -1914,7 +1914,7 @@ function render() {
         .replace('as peças', 'os clipes')
         .replace('juntas', 'juntos')
   } else if (g === 21) {
-    let total = i === 134 ? 12 : x,
+    const total = i === 134 ? 12 : x,
       widths = i === 134 ? [4, 6, 12] : i === 105 ? [10] : [total, total / 2],
       cols = widths[n % widths.length],
       rows = total / cols
@@ -1996,8 +1996,8 @@ function render() {
     ins = 'Faça uma parte de cada vez. Olhe quanto da barra continua colorido.'
   } else if (i === 75) {
     q = 'Conte todos os quadrados da parte azul, pequenos e grandes. Quantos são?'
-    let side = 3 + n
-    let positions = range(side).map((t) =>
+    const side = 3 + n
+    const positions = range(side).map((t) =>
       range((side - t) ** 2)
         .map((j) =>
           range((t + 1) ** 2).map(
@@ -2009,7 +2009,7 @@ function render() {
         )
         .filter((c) => c.every((j) => !a.includes(j))),
     )
-    let matches = positions[m],
+    const matches = positions[m],
       current = matches[k % matches.length] || []
     correct = positions.reduce((p, j) => p + j.length, 0)
     window.fillCell = (j) => {
@@ -2068,7 +2068,7 @@ function render() {
         242,
         180,
         rep(n ? 16 : 4, (j) => {
-          let side = n ? 4 : 2,
+          const side = n ? 4 : 2,
             u = j % side,
             v = Math.floor(j / side)
           return rect(
@@ -2157,11 +2157,6 @@ function render() {
         tap('Recomeçar a peça', 's.a=[]', false, L ? '' : 'disabled'),
     )
   }
-  pose(0)
-  stats()
-  check.classList.remove('passed')
-  check.innerText = trial ? 'Voltar ao cartão' : 'Conferir'
-  bulb.disabled = false
   board.inert = false
   answer.inert = false
   target = null
@@ -2172,9 +2167,10 @@ function render() {
       options = opts
       target = correct
     } else {
-      let step = correct >= 1000 ? 10 : correct >= 100 ? 10 : 1,
+      const step = correct >= 1000 ? 10 : correct >= 100 ? 10 : 1,
         count = cardMode ? 5 : 3
-      let pool = i === 75 ? [(3 + n) ** 2 - L, correct - 1, correct + 1, correct + 2] : [2, 3, 5, 6]
+      const pool =
+        i === 75 ? [(3 + n) ** 2 - L, correct - 1, correct + 1, correct + 2] : [2, 3, 5, 6]
       options = [
         ...new Set(
           [
@@ -2193,7 +2189,7 @@ function render() {
       options.splice(target, 0, correct)
     }
   }
-  normal.innerText = q
+  pergunta = q
   question.innerText = cardMode
     ? 'Cartão de desafio'
     : trial
@@ -2208,7 +2204,7 @@ function render() {
   board.innerHTML = cardMode ? '<div inert class=cardpreview>' + H + '</div>' : H
   if (cardMode)
     board.querySelectorAll('.cells button').forEach((e) => {
-      let el = document.createElement('b')
+      const el = document.createElement('b')
       el.innerHTML = e.innerHTML
       e.replaceWith(el)
     })
@@ -2228,7 +2224,7 @@ function render() {
         note('Quais pistas ajudam a resolver?'),
     )
   }
-  let j = cardMode ? choice : picked
+  const j = cardMode ? choice : picked
   answer.className =
     'row' +
     (cardMode ? ' letters' : '') +
@@ -2244,7 +2240,7 @@ function render() {
       ),
     )
     .join('')
-  let ids = games[g][round + 1]
+  const ids = games[g][round + 1]
   get('tray').innerHTML =
     (cardMode ? btn('Testar no brinquedo', 'openTest()') : '') +
     (!trial && ids.length > 1
@@ -2257,19 +2253,16 @@ function render() {
     if (el.getAttribute('onclick')?.startsWith('toggle('))
       el.setAttribute('aria-pressed', el.classList.contains('on') ? 'true' : 'false')
   })
-  get('speech').scrollTop = 0
-  fit()
+  dizerAcao(trial ? 'Voltar ao cartão' : 'Conferir')
 }
 function verify() {
   if (trial) return backCard()
   if (won) return next()
-  let j = cardMode ? choice : picked
+  const j = cardMode ? choice : picked
   if (!cardMode && need) {
-    pose(1)
     return msg(need)
   }
   if (options.length && j == null) {
-    pose(1)
     return msg('Falta escolher uma resposta.')
   }
   const engano = conferir?.()
@@ -2296,8 +2289,7 @@ function submitCase() {
     answer = LUGARES.map(
       ({ nome }, k) => (k ? nome.toLowerCase() : nome) + ' em ' + quadrado(s.p[k]),
     ).join(', ')
-  get('play').inert = true
-  check.innerText = 'Conferindo…'
+  travar(true)
   send({
     type: 'submit',
     id: i,
@@ -2316,13 +2308,11 @@ function wrong(engano, passo) {
   erros++
   remember()
   get('op' + j)?.classList.add('bad')
-  pose(1)
   if (erros > 1 || !novo) fala.push(proxima([passo, ...dicas].filter(Boolean)))
   msg(fala.join(' '))
 }
 function result({ error, passed, feedback, lab }) {
-  get('play').inert = false
-  check.innerText = 'Conferir'
+  travar(false)
   if (error) return msg('Não consegui salvar. Confira a conexão e toque de novo.')
   if (!passed) return wrong(feedback)
   if (lab) activeLabs.add(i)
@@ -2334,11 +2324,10 @@ window.addEventListener('message', (event) => {
   port = event.ports[0]
   const { progress, completed, stored } = event.data
   narracao = event.data.narracao === true
-  get('audio').hidden = !narracao
   for (const id of event.data.labs ?? []) activeLabs.add(id)
   canSave = stored
   if (progress?.cases && progress.last) book = progress
   for (const id of completed) book.cases[id] = { ...book.cases[id], complete: true }
-  port.onmessage = (event) => result(event.data)
+  port.onmessage = receber
   menu()
 })

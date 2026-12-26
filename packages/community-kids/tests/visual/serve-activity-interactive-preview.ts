@@ -55,7 +55,7 @@ const [bundle, styles] = await Promise.all([
     entrypoints: [resolve(import.meta.dir, 'activity-interactive-preview.tsx')],
     target: 'browser',
     minify: true,
-    define: { 'process.env.NODE_ENV': JSON.stringify('production') },
+    define: { 'process.env': '{"NODE_ENV":"production"}' },
     // A abertura e a trilha da Faísca usam next/link: fora do Next, um <a> comum basta.
     plugins: [
       {
@@ -177,6 +177,22 @@ function trilhaDoNivel(nivel: keyof typeof faiscaManifests) {
     }
   })
 }
+const AVALIACOES = [
+  ['Avaliação reservada · Canguru E · 5º–6º anos', 24, 100, 'fresh'],
+  ['Mirim 2 · 1ª fase', 15, 60, 'mixed'],
+  ['Diagnóstico · Contar e explicar', 6, 20, 'practice'],
+].map(([title, items, estimatedMinutes, novelty], i) => ({
+  activityId: `9b000000-0000-4000-8000-00000000009${i}`,
+  revisionId: '9e000000-0000-4000-8000-000000000001',
+  variantId: `9c000000-0000-4000-8000-00000000009${i}`,
+  libraryId: '9d000000-0000-4000-8000-000000000001',
+  title,
+  mode: i === 2 ? 'diagnostic' : 'exam',
+  items,
+  skillCount: 3,
+  estimatedMinutes,
+  novelty,
+}))
 let ultimoNivel: keyof typeof faiscaManifests = 'basico'
 // O Simulado do Explorador (`?simulado=mirim-1-fase-1`, também `mirim-1-fase-2` e
 // `adaptado-canguru-p` quando o `.v2.json` existir) e o do Construtor
@@ -248,7 +264,7 @@ const server = Bun.serve({
     if (path.startsWith('/marca/') && /^\/marca\/[a-z-]+\.svg$/.test(path))
       return new Response(Bun.file(resolve(app, `public${path}`)))
     // As ilustrações do Kids (o Dedé do mapa da expedição) e o Zappy parado, em flat 2D.
-    if (/^\/(ilustra|zappy)\/[a-zA-Z-]+\.webp$/.test(path))
+    if (/^\/(ilustra|zappy)\/(cenas\/)?[a-zA-Z-]+\.webp$/.test(path))
       return new Response(Bun.file(resolve(app, `public${path}`)))
     // As poses do Zappy e o baú aberto (chestOpen) preservam a caixa do nome do arquivo.
     if (/^\/edisvg\/[a-zA-Z]+\.[0-9a-f]+\.webp$/.test(path))
@@ -257,6 +273,12 @@ const server = Bun.serve({
     if (path.startsWith('/api/bibliotecas/acervo/'))
       return Response.json({ items: trilhaDoNivel(ultimoNivel), hasMore: false, nextCursor: null })
     if (path === '/api/bibliotecas/tentativas') return Response.json([])
+    // "Simulados": `?vazia=1` e `?falha=1` valem pela página que pediu.
+    if (path === '/api/bibliotecas/avaliacoes') {
+      const pagina = new URL(request.headers.get('referer') ?? url).searchParams
+      if (pagina.has('falha')) return new Response('', { status: 503 })
+      return Response.json({ items: pagina.has('vazia') ? [] : AVALIACOES, next: null })
+    }
     if (path === '/__preview/faisca') {
       // A ficha (abertura) de um jogo e a trilha da biblioteca, com dados públicos. A trilha abre
       // mesmo sem o jogo (o Explorador chega aos poucos): `content` fica nulo.

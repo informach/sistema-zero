@@ -220,6 +220,24 @@ export const NO_CELULAR: Partial<Record<NomeDaMedida, Sete>> = {
 }
 export const MARGEM_NO_TABLET = 28
 
+/**
+ * Com o celular deitado falta altura: o que se toca encolhe até os 44 px, e a barra e as abas deixam
+ * a tela para o jogo e a mesa. A letra continua a da faixa, e "Botões maiores" continua valendo.
+ */
+export const NO_CELULAR_DEITADO: Partial<Record<NomeDaMedida, Sete>> = {
+  toque: [52, 48, 46, 44, 44, 44, 44],
+  grande: [60, 54, 52, 50, 48, 48, 48],
+  ouvir: [46, 44, 44, 44, 44, 44, 44],
+  ladrilho: [40, 36, 34, 32, 32, 32, 32],
+  icone: [24, 22, 22, 20, 20, 20, 20],
+  titulo: [30, 28, 28, 26, 26, 26, 26],
+  secao: [24, 23, 22, 21, 20, 20, 20],
+  vao: [14, 14, 13, 13, 12, 12, 12],
+  margem: [16, 16, 16, 16, 16, 16, 16],
+  zappy: [60, 60, 56, 56, 52, 52, 48],
+  espera: [130, 120, 120, 110, 110, 110, 110],
+}
+
 /** Cores com função: base e degrau. A cor da ação (`--sz-action`) segue a cor que a pessoa escolheu. */
 export const CORES = {
   amarelo: ['#ffc02e', '#b98100'],

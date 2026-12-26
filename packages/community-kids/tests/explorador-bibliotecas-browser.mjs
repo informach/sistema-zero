@@ -6,9 +6,9 @@ import { fileURLToPath } from 'node:url'
 import { runKidsComponentBrowser } from './fixtures/kids-component-browser.mjs'
 
 /**
- * As bibliotecas do Explorador no Chromium (proposta de 24/12/2026): a Computação nas cores da
- * plataforma e o jogo em tela cheia, a Expedição dos Números com o Começar, a Vila das Moedas aberta
- * por dentro da trilha e o simulado de Computação na tela do de Matemática. Nada passa da largura.
+ * As bibliotecas do Explorador no Chromium: o mapa da plataforma nas três matérias, os jogos da
+ * Computação no quadro com o menu à vista, a janela do adulto por cima do mapa e o simulado de
+ * Computação. Nada passa da largura.
  * `--fotos` guarda as telas em `.cache/fase1-familias/explorador-bibliotecas/`.
  */
 const fotos = process.argv.includes('--fotos')
@@ -109,108 +109,97 @@ await runKidsComponentBrowser(
     const menu = page.locator('nav[aria-label="Menu"]')
     const mapa = (nome, trilha) =>
       `tela=mapa&biblioteca=${acervos[nome].biblioteca.libraryId}${trilha ? `&trilha=${TRILHA}` : ''}`
-    const destinos = () => page.evaluate(() => globalThis.destinosDaProva)
+
+    const paradaUm = page.locator('.kz-parada').first()
+    const adulto = page.getByRole('button', { name: /^Para o adulto/ })
+    /** O mapa inteiro na largura, com o nome da biblioteca, as paradas e a volta para a trilha. */
+    const conferirMapa = async (onde, nome) => {
+      await page.getByRole('heading', { name: nome }).waitFor()
+      await paradaUm.waitFor()
+      assert.match(await paradaUm.getAttribute('aria-label'), /^Parada 1, /)
+      assert.equal(
+        await page.getByRole('link', { name: 'Voltar para a trilha' }).getAttribute('href'),
+        `/trilhas/${TRILHA}`,
+      )
+      await conferirLargura(onde)
+    }
 
     for (const [largura, altura] of TELAS) {
-      const largo = largura >= 768
+      const largo = largura >= 1024
       // ── Computação: o mapa e o jogo dos três níveis ──
       for (const [nivel, nome] of [
         ['comandos', 'Vila dos Comandos'],
         ['estacao', 'Estação dos Comandos'],
         ['parque', 'Parque das Descobertas'],
       ]) {
+        const onde = `${nivel}/${largura}`
         await abrir(mapa(nivel, true), largura, altura)
-        const quadro = page.frameLocator(`iframe[title="${nome}"]`)
-        await quadro.getByRole('heading', { name: nome }).waitFor()
-        await conferirLargura(`${nivel}/${largura}`)
-        const cores = await quadro.locator('header .brand').evaluate((el) => ({
-          cartao: getComputedStyle(el).backgroundColor,
-          chao: getComputedStyle(document.documentElement).backgroundColor,
-        }))
-        assert.deepEqual(cores, { cartao: 'rgb(12, 122, 85)', chao: 'rgb(233, 238, 246)' })
+        await conferirMapa(onde, nome)
         assert.equal(await menu.isVisible(), largo)
         await foto(`${nivel}-mapa`, largura)
-        await quadro.getByRole('button', { name: 'Começar' }).click()
-        await quadro.locator('.stage').waitFor()
-        // O menu pode sumir um quadro antes de o iframe ocupar também a altura dele.
-        // Aguarde o layout real e mantenha a prova independente das quatro medidas abaixo.
-        await page.waitForFunction(
-          () => {
-            const jogo = document.querySelector('iframe')?.getBoundingClientRect()
-            return (
-              document.documentElement.hasAttribute('data-faisca-tela-cheia') &&
-              !document.querySelector('nav[aria-label="Menu"]')?.offsetWidth &&
-              jogo &&
-              Math.round(jogo.height) === window.innerHeight
-            )
-          },
-          undefined,
-          { timeout: 3_000 },
-        )
-        const caixa = await page.locator('iframe').boundingBox()
+
+        await paradaUm.click()
+        const quadro = page.locator('iframe.kz-quadro-do-jogo')
+        const jogo = page.frameLocator('iframe.kz-quadro-do-jogo')
+        const volta = jogo.getByRole('button', { name: /^Voltar ao mapa/ })
+        await volta.waitFor()
+        // O jogo ocupa o que o menu, o alto e a barra de baixo deixam: nada fica por cima dele.
+        const caixa = await quadro.boundingBox()
+        const livre = await page.evaluate(() => {
+          const lado = document.querySelector('nav')?.offsetWidth ?? 0
+          const topo = document.querySelector('[data-topo]')?.offsetHeight ?? 0
+          const barra = document.querySelector('[data-barra]')?.offsetHeight ?? 0
+          return { x: lado, y: topo, width: innerWidth - lado, height: innerHeight - topo - barra }
+        })
         assert.deepEqual(
-          [
-            Math.round(caixa.width),
-            Math.round(caixa.height),
-            Math.round(caixa.x),
-            Math.round(caixa.y),
-          ],
-          [largura, altura, 0, 0],
-          `${nivel}/${largura}: o jogo não ocupou a tela`,
-        )
-        await foto(`${nivel}-jogo`, largura)
-        // Voltar ao mapa devolve o menu.
-        await quadro.locator('.back').click()
-        await quadro.getByRole('heading', { name: nome }).waitFor()
-        await page.waitForFunction(
-          () => !document.documentElement.hasAttribute('data-faisca-tela-cheia'),
+          Object.fromEntries(Object.keys(livre).map((k) => [k, Math.round(caixa[k])])),
+          livre,
+          `${onde}: o jogo não ocupou o espaço livre`,
         )
         assert.equal(await menu.isVisible(), largo)
+        assert.equal(await paradaUm.count(), 0, `${onde}: o mapa ficou junto do jogo`)
+        const sobra = await jogo.locator('html').evaluate((el) => el.scrollWidth - el.clientWidth)
+        assert.ok(sobra <= 0, `${onde}: o jogo passa ${sobra}px da largura`)
+        await foto(`${nivel}-jogo`, largura)
+
+        // No meio do jogo, sair pergunta antes: a janela escurece também o menu.
+        await volta.click()
+        await jogo.getByRole('dialog', { name: 'Quer parar agora?' }).waitFor()
+        assert.equal(await page.locator('.kz-atras-da-janela').count(), 1)
+        await jogo.getByRole('button', { name: 'Parar' }).click()
+        await paradaUm.waitFor()
+        // A janela do adulto é do jogo e abre por cima do mapa, com a página inteira escurecida.
+        await adulto.click()
+        const janela = jogo.getByRole('dialog')
+        await janela.waitFor()
+        const porCima = await quadro.boundingBox()
+        assert.deepEqual([porCima.width, porCima.height], [largura, altura])
+        await foto(`${nivel}-adulto`, largura)
+        await page.keyboard.press('Escape')
+        await janela.waitFor({ state: 'hidden' })
+        await paradaUm.click({ trial: true })
       }
 
-      // ── Matemática: a Expedição ──
-      for (const [nome, lugar] of [
+      // ── Matemática e Educação financeira: o mesmo mapa, com os jogos da plataforma ──
+      for (const [qual, nome] of [
         ['expedicao', 'A Floresta dos Números'],
         ['expedicaoLonga', 'A Montanha dos Enigmas'],
+        ['vila', 'O Dia da Feira'],
       ]) {
-        await abrir(mapa(nome, true), largura, altura)
-        await page.getByRole('heading', { name: lugar }).waitFor()
-        const comecar = page.getByRole('link', { name: /^Começar: / })
-        await comecar.waitFor()
-        await page.waitForTimeout(fotos ? 500 : 100)
-        await conferirLargura(`${nome}/${largura}`)
-        // Sem rolar a página, o botão já está na tela (ele acompanha a rolagem).
-        const botao = await comecar.boundingBox()
-        assert.ok(botao.y + botao.height <= altura, `${nome}/${largura}: Começar fora da tela`)
-        // O alto cabe numa linha no computador; no tablet e no celular, o voltar e o nome vão antes.
-        const adulto = await page.getByRole('button', { name: 'Para o adulto' }).boundingBox()
-        const ouvir = await page
-          .getByRole('button', { name: /^Ouvir/ })
-          .first()
-          .boundingBox()
-        assert.ok(Math.abs(adulto.y - ouvir.y) < 12, `${nome}/${largura}: o Ouvir caiu de linha`)
-        assert.match(await comecar.getAttribute('href'), new RegExp(`&de=mapa-${TRILHA}$`))
-        assert.equal(
-          await page.getByRole('link', { name: 'Voltar à trilha' }).getAttribute('href'),
-          `/trilhas/${TRILHA}`,
-        )
-        await foto(nome, largura)
+        await abrir(mapa(qual, true), largura, altura)
+        await conferirMapa(`${qual}/${largura}`, nome)
+        assert.match(await paradaUm.getAttribute('href'), new RegExp(`&de=mapa-${TRILHA}$`))
+        await foto(qual, largura)
       }
-      await page.getByRole('button', { name: 'Para o adulto' }).click()
-      await page.getByText('O que cada parada treina').waitFor()
-      await foto('expedicao-adulto', largura)
-
-      // ── Educação financeira: o mesmo mapa por dentro da trilha ──
-      await abrir(mapa('vila', true), largura, altura)
-      await page.getByRole('button', { name: 'Voltar à trilha' }).waitFor()
-      await foto('vila', largura)
-      await page.getByRole('button', { name: 'Voltar à trilha' }).click()
-      assert.deepEqual(await destinos(), [`/trilhas/${TRILHA}`])
+      await adulto.click()
+      await page.getByRole('dialog').waitFor()
+      await conferirLargura(`vila-adulto/${largura}`)
+      await foto('vila-adulto', largura)
 
       // ── O simulado de Computação ──
       await abrir('tela=ficha', largura, altura)
-      await page.getByRole('heading', { name: 'Hoje é dia de simulado!' }).waitFor()
-      await page.getByText('Simulado final', { exact: true }).waitFor()
+      await page.getByRole('heading', { name: 'Simulado final' }).waitFor()
+      await page.getByText('Hoje é dia de simulado!').waitFor()
       await conferirLargura(`ficha/${largura}`)
       assert.equal(await page.getByText('olimpíada').count(), 0)
       await foto('simulado-ficha', largura)
@@ -222,7 +211,7 @@ await runKidsComponentBrowser(
       await conferirLargura(`questao/${largura}`)
       await foto('simulado-questao', largura)
       await abrir('tela=entregue', largura, altura)
-      await page.getByText('Vale treinar').waitFor()
+      await page.getByRole('heading', { name: 'Vale treinar' }).waitFor()
       assert.equal(await page.getByText(/EF0\dCO/).count(), 0)
       await foto('simulado-resultado', largura)
       await page.getByRole('button', { name: 'Questão 2, vale treinar' }).click()

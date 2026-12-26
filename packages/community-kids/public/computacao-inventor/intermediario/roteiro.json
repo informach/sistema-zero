@@ -370,7 +370,7 @@
       "telas": [
         {
           "desenho": "fotos",
-          "acao": "Executar",
+          "acao": "Testar",
           "passos": 6,
           "grupos": [
             {
@@ -397,7 +397,7 @@
         },
         {
           "desenho": "impressora",
-          "acao": "Executar",
+          "acao": "Testar",
           "passos": 2,
           "ritmo": 700,
           "grupos": [

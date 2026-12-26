@@ -5,8 +5,9 @@
  */
 import { createBlankProjectSnapshot } from '../../../src/core/blankProject'
 import { familyProject } from '../../../tests/multiplayer/fixtures'
+import { labModeFromArgs } from '../multiplayer-editor-lab/mode'
 
-const project = familyProject('cooperative', 'world-3d')
+const project = familyProject(labModeFromArgs(), 'world-3d')
 project.files['index.html'] = createBlankProjectSnapshot(project.id, project.name).files[
   'index.html'
 ]

@@ -22,28 +22,24 @@ test('os retratos que a tela entrega aos jogos existem', () => {
       }).toEqual({ arquivo, existe: true })
 })
 
+/** Cada nome vira o retrato dele por `rosto(nome)`, da tela comum: o arquivo tem o nome sem acento. */
+const semRetrato = (nivel: keyof typeof ROSTOS, nomes: (string | undefined)[]) =>
+  nomes.filter((nome) => !entregues(nivel).includes(chave(nome)))
+
 test('na fila do Festival em Código, cada pessoa tem o próprio retrato', () => {
   const js = ler('computacao-arquiteto/basico')
   const pessoas = lista(js.match(/const people = \[([^\]]+)\]/)?.[1])
-  const rostos = lista(js.match(/images\[\[([^\]]+)\]/)?.[1])
   expect(pessoas).toHaveLength(4)
-  expect(rostos).toEqual(pessoas.map(chave))
-  for (const rosto of rostos) expect(entregues('arquiteto-basico')).toContain(rosto ?? '')
+  expect(js).toContain('rosto(people[')
+  expect(semRetrato('arquiteto-basico', pessoas)).toEqual([])
 })
 
 test('no mural da Cidade em Movimento, cada autor tem o próprio retrato', () => {
   const js = ler('computacao-visionario/intermediario')
-  const mapa = Object.fromEntries(
-    [...(js.match(/images\[\{([^}]+)\}\[nome\]\]/)?.[1] ?? '').matchAll(/(\S+): '([^']+)'/g)].map(
-      (m) => [m[1], m[2]],
-    ),
-  )
   const autores = ['names', 'rotation'].flatMap((nome) =>
     lista(js.match(new RegExp(`  ${nome} = \\[('[^\\]]+)\\]`))?.[1]),
   )
   expect(autores).toHaveLength(12)
-  for (const autor of autores) {
-    expect(mapa[autor ?? '']).toBe(chave(autor))
-    expect(entregues('visionario-intermediario')).toContain(chave(autor))
-  }
+  expect(js).toContain('rosto(')
+  expect(semRetrato('visionario-intermediario', autores)).toEqual([])
 })

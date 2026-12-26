@@ -252,34 +252,6 @@
   .kz-festa-quadro .kz-familia {
     height: calc(var(--fx-espera) * 0.85);
   }
-  .kz-vitoria {
-    display: flex;
-    align-items: flex-end;
-    justify-content: center;
-    gap: calc(var(--fx-espera) * 0.1);
-    width: auto;
-    max-width: 100%;
-    height: var(--fx-espera);
-    object-fit: contain;
-  }
-  .kz-vitoria > .kz-familia {
-    height: 90%;
-  }
-  .kz-vitoria__taca {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 2px;
-  }
-  .kz-vitoria__taca > span {
-    width: calc(var(--fx-espera) * 0.4);
-    height: calc(var(--fx-espera) * 0.4);
-  }
-  .kz-taca {
-    display: block;
-    width: auto;
-    height: calc(var(--fx-espera) * 0.54);
-  }
   .kz-festa-capa {
     width: calc(var(--fx-espera) * 1.4);
     max-width: 100%;
@@ -814,4 +786,43 @@
 }
 [data-sz-reduced-motion="true"] .kz-bau[data-momento="abrindo"] {
   animation: none;
+}
+
+/* ── O jogo em quadro: ocupa o lugar do mapa, com o menu sempre à vista ── */
+.kz-quadro-do-jogo {
+  display: block;
+  width: 100%;
+  height: calc(100dvh - var(--kids-topo) - var(--kids-barra));
+  min-height: 24rem;
+  border: 0;
+  background: var(--sz-ground);
+}
+@media (width >= 64rem) {
+  .kz-quadro-do-jogo {
+    height: 100dvh;
+  }
+}
+/* Com largura, para o jogo medir certo, mas fora da vista. */
+.kz-quadro-do-jogo--escondido {
+  position: absolute;
+  inset: 0 0 auto;
+  visibility: hidden;
+}
+/* A janela do jogo por cima do mapa: só ela aparece, o resto do quadro é transparente. */
+.kz-quadro-do-jogo--por-cima {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  height: 100dvh;
+  background: transparent;
+}
+.kz-quadro-do-jogo--na-frente {
+  position: relative;
+  z-index: 60;
+}
+.kz-atras-da-janela {
+  position: fixed;
+  inset: 0;
+  z-index: 59;
+  background: rgb(15 26 51 / 0.66);
 }

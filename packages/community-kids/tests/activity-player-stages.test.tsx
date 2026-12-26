@@ -1,11 +1,11 @@
 import { afterEach, describe, expect, mock, test } from 'bun:test'
 import { cleanup, fireEvent, render, screen, waitFor } from '@testing-library/react'
 import { PLAYER_IDS, playerView } from './fixtures/activity-player-view'
+import { naTela } from './fixtures/atividade-na-tela'
 
 /**
- * Jogo de Treino (#37 C) no player: o formato e o nível no alto, as quatro etapas da criança
- * (Construir, Conferir, Jogar, Fechar) com os passos do Construir, a faixa do Zappy com o que
- * falta e os cartões do Contar.
+ * Jogo de Treino (#37 C) no player: as etapas na barra (Ver, Montar, Jogar e Contar), o Zappy com o
+ * que falta, o botão que segue e as frases do Contar.
  */
 mock.module('server-only', () => ({}))
 const { ActivityPlayer } = await import(
@@ -63,9 +63,10 @@ function trainingView() {
   } as typeof base
 }
 
-function renderPlayer() {
+function renderPlayer(faixa = naTela.faixa) {
   return render(
     <ActivityPlayer
+      atividade={{ ...naTela, faixa }}
       initial={trainingView()}
       api={createActivityPlayerApi('/api/bibliotecas')}
       workspace={Workspace as never}
@@ -75,42 +76,43 @@ function renderPlayer() {
 }
 
 describe('player do Jogo de Treino', () => {
-  test('formato e nível no alto; quatro etapas com os passos do Construir; Zappy diz o que falta', () => {
+  test('as etapas na barra, com o que já foi feito; o Zappy diz o que falta em cada uma', () => {
     fakeFetch(({ url }) =>
       url.includes('/projetos/')
         ? Response.json({ revision: 1, project: {}, text: PROJECT_TEXT })
         : Response.json(playerView()),
     )
     const { container } = renderPlayer()
-    expect(screen.queryByText('Completar · Nível 2') !== null).toBe(true)
-    const nav = screen.getByRole('navigation', { name: 'Etapas da atividade' })
-    const phases = [...nav.querySelectorAll('ol')[0]!.querySelectorAll('button')].map(
-      (button) => button.textContent,
-    )
-    expect(phases).toEqual([
-      '1. Construir (feito)',
-      '2. Jogar: Jogar o que criou',
-      '3. Fechar: Contar o que mudou',
+    const nomes = () =>
+      [
+        ...screen
+          .getByRole('navigation', { name: 'Etapas da atividade' })
+          .querySelectorAll('button'),
+      ].map((button) => button.getAttribute('aria-label'))
+    const fala = () => container.querySelector('[data-activity-guidance]')?.textContent
+    expect(nomes()).toEqual([
+      '1. Ver: Ver o exemplo, feita',
+      '2. Montar: Construir a regra, feita',
+      '3. Jogar: Jogar o que criou',
+      '4. Contar: Contar o que mudou',
     ])
-    // Começa no primeiro passo pendente (Jogar), sem a lista de passos de uma etapa de um passo só.
-    expect(screen.queryByRole('list', { name: /Passos de/ }) === null).toBe(true)
-    expect(container.querySelector('[data-activity-guidance]')?.textContent).toContain(
-      'Jogue a versão mais recente do projeto.',
-    )
+    // Começa na primeira etapa por fazer.
+    expect(screen.queryByText('Etapa 3 de 4') !== null).toBe(true)
+    expect(fala()).toBe('Jogue a versão mais recente do projeto.')
+    fireEvent.click(screen.getByRole('button', { name: /^2\. Montar/ }))
+    expect(fala()).toBe('Construir a regra')
+    // Feita, o botão que segue leva à próxima por fazer.
+    fireEvent.click(screen.getByRole('button', { name: 'Próxima etapa' }))
+    expect(fala()).toBe('Jogue a versão mais recente do projeto.')
+  })
 
-    fireEvent.click(screen.getByRole('button', { name: '1. Construir (feito)' }))
-    const steps = screen.getByRole('list', { name: 'Passos de Construir' })
-    expect([...steps.querySelectorAll('button')].map((button) => button.textContent)).toEqual([
-      '1 · Ver o exemplo (feito)',
-      '2 · Construir a regra (feito)',
-    ])
-    expect(screen.queryByRole('heading', { level: 2, name: 'Ver o exemplo' }) !== null).toBe(true)
-    expect(container.querySelector('[data-activity-guidance]')?.textContent).toContain(
-      'Esta etapa já está feita.',
-    )
-    fireEvent.click(screen.getByRole('button', { name: '2 · Construir a regra (feito)' }))
-    expect(screen.queryByRole('heading', { level: 2, name: 'Construir a regra' }) !== null).toBe(
-      true,
+  test('do Arquiteto em diante, montar e jogar são construir e testar', () => {
+    fakeFetch(() => Response.json({ revision: 1, project: {}, text: PROJECT_TEXT }))
+    const { container } = renderPlayer('arquiteto')
+    expect(screen.queryByRole('button', { name: /^2\. Construir/ }) !== null).toBe(true)
+    expect(screen.queryByRole('button', { name: /^3\. Testar/ }) !== null).toBe(true)
+    expect(container.querySelector('[data-activity-guidance]')?.textContent).toBe(
+      'Teste a versão mais recente do projeto.',
     )
   })
 
@@ -118,10 +120,14 @@ describe('player do Jogo de Treino', () => {
     const calls = fakeFetch(({ url }) =>
       url.includes('/projetos/')
         ? Response.json({ revision: 1, project: {}, text: PROJECT_TEXT })
-        : Response.json(playerView()),
+        : Response.json(
+            playerView({
+              missing: [{ kind: 'playtest', stepId: PLAYER_IDS.play, criterionId: null }],
+            }),
+          ),
     )
     renderPlayer()
-    fireEvent.click(screen.getByRole('button', { name: /^3\. Fechar/ }))
+    fireEvent.click(screen.getByRole('button', { name: /^4\. Contar/ }))
     const second = screen.getByRole('button', { name: STATEMENTS[1] })
     const first = screen.getByRole('button', { name: STATEMENTS[0] })
     fireEvent.click(second)
@@ -144,5 +150,55 @@ describe('player do Jogo de Treino', () => {
       // A ordem é a da autoria, não a dos toques.
       statement: `${STATEMENTS[0]}\n${STATEMENTS[1]}\nFiz o personagem pular.`,
     })
+    // Ainda falta jogar: a janela diz o que é e leva até lá.
+    await screen.findByText('Falta só jogar uma vez')
+    fireEvent.click(screen.getByRole('button', { name: 'Jogar' }))
+    expect(screen.queryByText('Falta só jogar uma vez') === null).toBe(true)
+    expect(screen.queryByText('Etapa 2 de 3') !== null).toBe(true)
+  })
+  test('concluir abre a festa; recomeçar pergunta antes; sair volta para onde a pessoa estava', async () => {
+    const treino = trainingView()
+    const pronta = {
+      ...treino,
+      missing: [],
+      steps: treino.steps.map((step) => ({ ...step, done: true })),
+    }
+    const calls = fakeFetch(({ url }) =>
+      url.includes('/projetos/')
+        ? Response.json({ revision: 1, project: {}, text: PROJECT_TEXT })
+        : url.endsWith('/complete')
+          ? Response.json({
+              ...pronta,
+              attempt: {
+                ...pronta.attempt,
+                state: 'completed',
+                completedAt: '2027-02-01T13:01:00Z',
+                completionMode: 'independent',
+              },
+            })
+          : Response.json(pronta),
+    )
+    const saiu = mock()
+    render(
+      <ActivityPlayer
+        atividade={{ ...naTela, sair: saiu }}
+        initial={pronta}
+        api={createActivityPlayerApi('/api/bibliotecas')}
+        workspace={Workspace as never}
+        playStage={PlayStage}
+      />,
+    )
+    fireEvent.click(screen.getByRole('button', { name: /^2\. Montar/ }))
+    fireEvent.click(screen.getByRole('button', { name: 'Recomeçar' }))
+    expect(screen.queryByText('Quer começar tudo de novo?') !== null).toBe(true)
+    fireEvent.click(screen.getByRole('button', { name: 'Continuar o meu' }))
+    expect(calls.some((call) => call.url.endsWith('/restart'))).toBe(false)
+    fireEvent.click(screen.getByRole('button', { name: 'Concluir atividade' }))
+    await screen.findByText('Você conseguiu!')
+    fireEvent.click(screen.getByRole('button', { name: 'Ver meu jogo' }))
+    expect(screen.queryByText('Você conseguiu!') === null).toBe(true)
+    expect(screen.queryByText('Etapa 3 de 4') !== null).toBe(true)
+    fireEvent.click(screen.getByRole('button', { name: 'Voltar para a trilha' }))
+    await waitFor(() => expect(saiu.mock.calls.length).toBe(1))
   })
 })

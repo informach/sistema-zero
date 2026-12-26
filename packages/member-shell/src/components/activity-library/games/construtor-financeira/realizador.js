@@ -1,5 +1,8 @@
 // A prova da 3ª rodada usa os casos próprios do Realizador (revisão de 22/12/2026), não os do Visionário.
 import { libraryLearnerName } from '@sistemazero/core/activity-library/learner-names'
+import { nomeDoDiario } from './edicoes'
+import { chaveDoRegistro } from './guardado'
+import { PERCURSOS } from './percursos'
 import { PRATICA_R as practiceR, FONTES_R as refsV, TESTES_R as testsV } from './realizador-casos'
 import { planRead, quizHint, quizVA } from './realizador-pratica.json'
 export const realizadorStyles = `#library #testNotice,#library #quizReply{padding:10px 12px;border-radius:13px;background:#e8effe;color:#164398;line-height:1.3;font-size:16px;font-weight:850}
@@ -13,8 +16,6 @@ export const realizadorStyles = `#library #testNotice,#library #quizReply{paddin
 #library .groupVA .good{border-color:#53b9a5;box-shadow:0 3px #288268}
 #library .groupVA .revised{color:#873907;border-color:#f0ad3f;background:#fff5dd;box-shadow:0 3px #c18212}
 #library.vision .groupVA{padding:10px 14px;gap:9px}
-#trail .tabs{max-width:100%;justify-content:center}
-#trail .tabs button{padding-inline:clamp(8px,1.1vw,22px)}
 #library .planGrid{display:grid;grid-template-columns:1fr 1.03fr;gap:14px}
 #library .sheetR{border:2px solid #b5d8cb;background:#f5fdf9;border-radius:18px;padding:12px 16px;display:grid;gap:5px;min-width:0}
 #library .sheetR table{width:100%;font:750 15px var(--font-nunito,Nunito),sans-serif;border-collapse:collapse;font-variant-numeric:tabular-nums}
@@ -46,9 +47,7 @@ export const realizadorStyles = `#library #testNotice,#library #quizReply{paddin
 #library .quizVA button:disabled{opacity:.8}
 #library.vision .vFoot .primary{color:white}
 #library.vision.rbProject .vSteps button:disabled{opacity:.66}
-#library.vision button:focus-visible,#trail button:focus-visible{outline:3px solid #c65304;outline-offset:2px}
-@media(min-width:741px) and (max-width:1080px){#trail .tabs{gap:7px}#trail .tabs button{font-size:14px;padding-inline:9px}#trail .tabs button small{display:none}}
-@media(min-width:741px) and (max-width:850px){#trail .tabs button svg{display:none}}
+#library.vision button:focus-visible{outline:3px solid #c65304;outline-offset:2px}
 @media(max-width:740px){#library .planGrid{grid-template-columns:minmax(0,1fr)}#library.vision .goalR{grid-template-columns:36px 1fr auto;padding:10px}#library .goalR .pic{width:36px;height:36px}#library .sheetR{padding:10px}#library .sheetR table{font-size:13px}#library.vision .vControls{padding:11px;gap:10px}#library.vision .optsR button{font-size:14px}#library.vision .vHead{gap:7px}#library.vision .vHead small{font-size:11px}#library .topR strong{font-size:15px}}
 @media(max-width:365px){#library.vision .optsR button{font-size:12px}#library .sheetR table{font-size:12px}#library.vision .vHead h2{font-size:17px}}
 @media(min-width:741px) and (max-height:839px){#library.vision.rbProject[open]{gap:10px;padding:16px}#library.vision.rbProject .vTest{gap:6px;padding:11px}#library.vision.rbProject .quizVA{gap:7px}#library.vision.rbProject .quizVA button{padding:6px 10px}#library.vision.rbProject #noteR{height:53px}#library.vision.rbProject .vSteps button{padding:6px}#library.vision.rbProject .vControls{gap:9px}}
@@ -111,16 +110,16 @@ export function mountRealizador({
   active,
   open,
   state,
-  menu,
   levels,
   save,
   feedback,
   resetReason,
 }) {
+  const DIARIO = nomeDoDiario(host)
   const DATA = games.map((g) => [g.title, g.img, null, g.original, g.skill])
   const forecasts = games.map((g) => g.rounds[1].forecast)
-  const storage = host.projectKey ? 'zero.realizador.basico.' + host.projectKey : null
-  // O mapa e a tentativa têm montagens diferentes. O progresso do perfil vem do
+  const storage = chaveDoRegistro(host.tier, host.projectKey)
+  // As janelas do mapa e a tentativa têm montagens diferentes. O progresso do perfil vem do
   // player. Somente o caderno, a revisão e o projeto precisam da sessão da aba.
   const localFields = [
     'plan',
@@ -142,7 +141,7 @@ export function mountRealizador({
   for (const field of localFields) if (Object.hasOwn(local, field)) book[field] = local[field]
   book.notes ??= {}
   book.entries ??= {}
-  if (host.screen === 'map') {
+  if (host.screen === 'janela') {
     book.completed = Object.keys(book.done)
     for (const [k, e] of Object.entries(book.notes)) {
       if (!/^(?:[1-9]|[1-3][0-9]|4[0-8])-[012]$/.test(k)) continue
@@ -333,7 +332,7 @@ export function mountRealizador({
     const g = testsV[n],
       e = logbook()
     const start = `<div class="vHead">${pic(DATA[n - 1][1])}<div><small>${n} · ${DATA[n - 1][0]}</small><h2 tabindex="-1">${g ? 'Testar hipótese' : 'Conferir fontes'}</h2></div>${btn('proofAudio', ico('Volume2'), 'cross', title('Ouvir instrução'))}${xclose()}</div>`
-    const end = `<div id="proofNotes" class="research" hidden></div><div class="vFoot">${btn('close', 'Voltar ao caso', '')}${btn('keepV', ico('BookOpen') + ' Registrar no caderno', 'primary')}</div><small role="status" id="proofMessage">Guarde até dois registros para comparar. O novo substitui o mais antigo.</small>`
+    const end = `<div id="proofNotes" class="research" hidden></div><div class="vFoot">${btn('close', 'Voltar ao caso', '')}${btn('keepV', ico('BookOpen') + ` Registrar no ${DIARIO}`, 'primary')}</div><small role="status" id="proofMessage">Guarde até dois registros para comparar. O novo substitui o mais antigo.</small>`
     if (g) {
       const [label, min, max, step, initial, format, context, read] = g
       const draft =
@@ -429,7 +428,7 @@ export function mountRealizador({
       if (k === 'deleteV') list.pop()
       else if (!vd.dataset.note || list.at(-1) === vd.dataset.note) {
         $('proofMessage').textContent = vd.dataset.note
-          ? 'Esse resultado já está no caderno.'
+          ? `Esse resultado já está no ${DIARIO}.`
           : 'Falta escolher a fonte que responde à pergunta.'
         return true
       } else {
@@ -619,32 +618,7 @@ export function mountRealizador({
     b.onclick = () => (next ? extraVA(next, true) : reviewVA())
   }
 
-  const pathsR = [
-    [
-      'wallet',
-      'Organizar o mês',
-      'Separe o que entra, o que sai e o que tem destino certo.',
-      [4, 6, 43, 30],
-    ],
-    [
-      'basket',
-      'Comparar compras',
-      'Confira o custo por unidade, descontos e parcelamentos.',
-      [5, 8, 11, 12],
-    ],
-    [
-      'phone',
-      'Usar serviços com segurança',
-      'Confira um Pix, examine uma oferta e identifique quem responde por ela.',
-      [2, 27, 29, 36],
-    ],
-    [
-      'graph',
-      'Entender investimentos',
-      'Compare prazo, acesso, risco e o que o dinheiro compra.',
-      [15, 16, 25, 48],
-    ],
-  ]
+  const pathsR = PERCURSOS[host.tier]
   function goalR(i = -1) {
     const head =
       '<div class="vHead"><div><small>POR OBJETIVO · ESCOLHA LIVRE</small><h2 tabindex="-1">O que você quer resolver?</h2></div>' +
@@ -767,7 +741,7 @@ export function mountRealizador({
         '</div><p>' +
         (list.length
           ? 'Selecione um registro para retomar a atividade.'
-          : 'Abra o caderno em qualquer atividade para anotar uma ideia ou guardar um teste.') +
+          : `Abra o ${DIARIO} em qualquer atividade para anotar uma ideia ou guardar um teste.`) +
         '</p><div class="routeR">' +
         list
           .map(([j, l, t]) =>
@@ -832,7 +806,6 @@ export function mountRealizador({
       delete book.route
       persist()
       vd.close()
-      menu()
     } else if (a === 'clearR')
       vOpen(
         'project',
@@ -848,7 +821,6 @@ export function mountRealizador({
       book.entries = {}
       persist()
       vd.close()
-      menu(0)
     } else if (a === 'pathGo') {
       book.route = i
       vd.close()
@@ -865,7 +837,7 @@ export function mountRealizador({
       vOpen(
         'project',
         'Refazer revisão',
-        '<h2 tabindex="-1">Refazer as 20 questões?</h2><p>Apenas o resultado da revisão será apagado. O mapa, o caderno e o projeto continuam salvos.</p><div class="vFoot">' +
+        `<h2 tabindex="-1">Refazer as 20 questões?</h2><p>Apenas o resultado da revisão será apagado. O mapa, o ${DIARIO} e o projeto continuam salvos.</p><div class="vFoot">` +
           btn('reviewVA', 'Manter') +
           btn('resetRound', 'Refazer', 'primary') +
           '</div>',
@@ -1463,7 +1435,7 @@ export function mountRealizador({
   const hasProof = () => r === 2 && savedInquiry().includes(neededProof())
   const proofDue = () => !demo && r === 2 && phase === 'why' && !hasProof()
   function proofMessage() {
-    return hasProof() ? '' : 'Antes de responder, registre a evidência no caderno.'
+    return hasProof() ? '' : `Antes de responder, registre a evidência no ${DIARIO}.`
   }
   function proofPanel() {
     return (
@@ -1472,7 +1444,7 @@ export function mountRealizador({
       '<h2>' +
       taskR() +
       '</h2><p>' +
-      (testsV[n] ? 'Ajuste o valor e guarde o resultado no caderno.' : refsV[n][0]) +
+      (testsV[n] ? `Ajuste o valor e guarde o resultado no ${DIARIO}.` : refsV[n][0]) +
       '</p></div>'
     )
   }
@@ -1485,7 +1457,7 @@ export function mountRealizador({
     label.classList.toggle('okR', ready)
     label.innerHTML =
       '<b>' +
-      (ready ? 'Evidência no caderno' : testsV[n] ? 'Teste do caso' : 'Fonte do caso') +
+      (ready ? `Evidência no ${DIARIO}` : testsV[n] ? 'Teste do caso' : 'Fonte do caso') +
       '</b><span>' +
       safeV(taskR()) +
       '</span>'
@@ -1536,7 +1508,7 @@ export function mountRealizador({
       g[6],
       taskR(),
       ...(vd.dataset.note === neededProof()
-        ? ['Guarde o resultado do teste no caderno. Depois, justifique a decisão.']
+        ? [`Guarde o resultado do teste no ${DIARIO}. Depois, justifique a decisão.`]
         : []),
     ])
   }
@@ -1611,31 +1583,15 @@ export function mountRealizador({
     )
   }
 
-  function map() {
-    const trail = $('trail'),
-      score = trail.querySelector('.score')
-    score.outerHTML = btn(
-      'finder',
-      score.innerHTML + ' ⌄',
-      'score',
-      title('Meu percurso · ' + Object.keys(book.done).length + ' de 144 estrelas'),
-    )
-    trail
-      .querySelector('.tabs')
-      .insertAdjacentHTML(
-        'beforeend',
-        btn('finder', ico('Search') + 'Buscar', 'vSearch') +
-          btn('goalsR', ico('Compass') + 'Por objetivo') +
-          btn('reviewVA', ico('Target') + 'Revisão') +
-          btn('projects', ico('BookOpen') + 'Meu projeto', 'vHub'),
-      )
-    if (book.returnGoal && pathsR[book.route]) goalR(book.route)
-    delete book.returnGoal
-    persist()
-  }
+  /** O que o botão principal pede antes da segunda pergunta. */
+  const passoDaVez = () =>
+    testsV[n]
+      ? { nome: 'Testar hipótese', icone: 'laboratorio', marca: 'data-proof' }
+      : { nome: 'Conferir fontes', icone: 'ver', marca: 'data-proof' }
   function investigate(target) {
     const label = ico('Search') + (testsV[n] ? ' Testar hipótese' : ' Conferir fontes')
     if (proofDue()) {
+      if (host.screen !== 'field') return
       const check = $('check')
       check.innerHTML = label
       check.setAttribute('data-proof', '')
@@ -1659,7 +1615,6 @@ export function mountRealizador({
   }
   return {
     neededProof,
-    map,
     investigate,
     action: vAction,
     mirrorInquiry,
@@ -1670,6 +1625,7 @@ export function mountRealizador({
     routeNext,
     navigate,
     proofDue,
+    passoDaVez,
     proofMessage,
     proofPanel,
     finishProof,

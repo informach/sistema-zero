@@ -17,7 +17,7 @@ A parada abre um jogo; o convite no alto leva direto para a parada certa.
 
 | Faixa | O que muda |
 | --- | --- |
-| Faísca | Ilhas grandes, com o número à direita da bola. O nome das ilhas fica embaixo do mapa. Zappy na parada de agora. |
+| Faísca | Ilhas grandes, com o número à direita da bola e só as estrelas embaixo, sem o nome das rodadas. O nome das ilhas fica embaixo do mapa. Zappy na parada de agora. |
 | Explorador | O número passa para a esquerda, e cada ilha ganha a placa com o nome. O mapa pode crescer para baixo. |
 | Construtor | Os lugares mostram "2 de 5". |
 | Inventor | A parada mostra as três rodadas. |

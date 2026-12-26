@@ -174,8 +174,10 @@ test('every Ubuntu job prepares signed sources before its first apt or Playwrigh
     'studio-e2e-firefox',
     'studio-e2e-firefox-webgl',
     'multiplayer-online-browser',
+    'multiplayer-online-modos',
     'multiplayer-python-browser',
     'molda-cenarios-e2e',
+    'multiplayer-dispositivos',
   ])
   expect(workflow).not.toContain('sudo sed -i')
   expect(workflow).toContain('sudo apt-get install -y --no-install-recommends ffmpeg')

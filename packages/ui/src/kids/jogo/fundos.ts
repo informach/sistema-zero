@@ -230,6 +230,10 @@ const FUNDOS = {
 
 export type LugarDoPalco = keyof typeof FUNDOS
 
-/** O desenho do lugar, que cobre o palco inteiro e se ancora no chão. */
-export const fundoDoPalco = (lugar: LugarDoPalco) =>
-  `<svg class="kz-palco__fundo" viewBox="0 0 1160 600" preserveAspectRatio="xMidYMax slice" aria-hidden="true">${FUNDOS[lugar]()}</svg>`
+/**
+ * O desenho do lugar, que cobre o palco inteiro. Num palco mais largo que o desenho sobra altura: com
+ * gente apoiada no chão some um pouco do teto; nos outros, some um pouco do chão, e a prateleira e os
+ * quadros aparecem inteiros.
+ */
+export const fundoDoPalco = (lugar: LugarDoPalco, noChao = false) =>
+  `<svg class="kz-palco__fundo" viewBox="0 0 1160 600" preserveAspectRatio="xMidYM${noChao ? 'ax' : 'in'} slice" aria-hidden="true">${FUNDOS[lugar]()}</svg>`

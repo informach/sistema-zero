@@ -1,0 +1,453 @@
+{
+  "versao": 1,
+  "cenario": "clube-vila-rua",
+  "esperaViva": true,
+  "atores": [
+    {
+      "id": "helena",
+      "x": 224,
+      "y": 135,
+      "escala": 1.11
+    },
+    {
+      "id": "dede-crianca",
+      "x": 1664,
+      "y": 202,
+      "escala": 1.02,
+      "de": "Na brincadeira da Vila"
+    },
+    {
+      "id": "zappy",
+      "x": 620,
+      "y": 195,
+      "escala": 0.75,
+      "de": {
+        "fala": "Ué por que",
+        "offset": -0.75,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": "Essa ficha a mais"
+    }
+  ],
+  "pecas": [
+    {
+      "arte": "clube-vila-bank",
+      "id": "bank",
+      "x": 756,
+      "y": 200,
+      "escala": 3.5,
+      "de": "Na brincadeira da Vila",
+      "ate": "Se ele pagar"
+    },
+    {
+      "arte": "clube-vila-banco-fichas",
+      "id": "emprestimo",
+      "x": 663,
+      "y": 623,
+      "escala": 1,
+      "de": "Dedé pegou dez",
+      "ate": "Se ele pagar",
+      "mover": [
+        {
+          "em": {
+            "fala": "pegou dez fichas",
+            "offset": 0.27,
+            "vez": 1,
+            "fim": false
+          },
+          "x": 921,
+          "y": 610,
+          "duracao": 0.93,
+          "arco": 46
+        }
+      ]
+    },
+    {
+      "arte": "clube-vila-coin",
+      "id": "extra",
+      "x": 1255,
+      "y": 333,
+      "escala": 1.08,
+      "de": "terá que devolver",
+      "ate": "Se ele pagar"
+    },
+    {
+      "arte": "clube-vila-juro",
+      "id": "juro",
+      "x": 1216,
+      "y": 463,
+      "escala": 1,
+      "de": "Essa ficha a mais",
+      "ate": "Se ele pagar"
+    },
+    {
+      "arte": "clube-vila-rodadas-1",
+      "id": "rodadas-1",
+      "x": 449,
+      "y": 145,
+      "escala": 1,
+      "de": "Se ele pagar",
+      "ate": "vai devolver dez"
+    },
+    {
+      "arte": "clube-vila-rodadas-2",
+      "id": "rodadas-2",
+      "x": 449,
+      "y": 145,
+      "escala": 1,
+      "de": "vai devolver dez",
+      "ate": "chega mais uma",
+      "seca": true
+    },
+    {
+      "arte": "clube-vila-rodadas-3",
+      "id": "rodadas-3",
+      "x": 449,
+      "y": 145,
+      "escala": 1,
+      "de": "chega mais uma",
+      "seca": true
+    },
+    {
+      "arte": "clube-vila-banco-fichas",
+      "id": "principais",
+      "x": 578,
+      "y": 575,
+      "escala": 1,
+      "de": "Se ele pagar",
+      "ate": "E como o banco"
+    },
+    {
+      "arte": "clube-vila-coin",
+      "id": "primeiro",
+      "x": 1166,
+      "y": 622,
+      "escala": 1,
+      "de": "dez e mais uma",
+      "ate": "E como o banco"
+    },
+    {
+      "arte": "clube-vila-coin",
+      "id": "segundo",
+      "x": 1317,
+      "y": 622,
+      "escala": 1,
+      "de": "chega mais uma",
+      "ate": "E como o banco"
+    },
+    {
+      "arte": "clube-vila-destaque-ouro",
+      "id": "foco-um",
+      "x": 1143,
+      "y": 599,
+      "escala": 1,
+      "de": {
+        "fala": "São duas uma",
+        "offset": 0.31,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": "E como o banco"
+    },
+    {
+      "arte": "clube-vila-destaque-ouro",
+      "id": "foco-dois",
+      "x": 1294,
+      "y": 599,
+      "escala": 1,
+      "de": {
+        "fala": "São duas uma",
+        "offset": 0.77,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": "E como o banco"
+    },
+    {
+      "arte": "clube-vila-periodo",
+      "id": "periodo",
+      "x": 1069,
+      "y": 742,
+      "escala": 0.92,
+      "de": "Usou uma taxa"
+    },
+    {
+      "arte": "clube-vila-taxa",
+      "id": "taxa",
+      "x": 452,
+      "y": 734,
+      "escala": 1,
+      "de": "Usou uma taxa"
+    },
+    {
+      "arte": "clube-vila-percentual-10",
+      "id": "percentual-10",
+      "x": 713,
+      "y": 734,
+      "escala": 1,
+      "de": "Aqui a taxa"
+    },
+    {
+      "arte": "clube-vila-ficha-azul",
+      "id": "base-0",
+      "x": 519,
+      "y": 601,
+      "escala": 0.65,
+      "de": "E como o banco"
+    },
+    {
+      "arte": "clube-vila-ficha-azul",
+      "id": "base-1",
+      "x": 602,
+      "y": 601,
+      "escala": 0.65,
+      "de": "E como o banco"
+    },
+    {
+      "arte": "clube-vila-ficha-azul",
+      "id": "base-2",
+      "x": 685,
+      "y": 601,
+      "escala": 0.65,
+      "de": "E como o banco"
+    },
+    {
+      "arte": "clube-vila-ficha-azul",
+      "id": "base-3",
+      "x": 768,
+      "y": 601,
+      "escala": 0.65,
+      "de": "E como o banco"
+    },
+    {
+      "arte": "clube-vila-ficha-azul",
+      "id": "base-4",
+      "x": 851,
+      "y": 601,
+      "escala": 0.65,
+      "de": "E como o banco"
+    },
+    {
+      "arte": "clube-vila-ficha-azul",
+      "id": "base-5",
+      "x": 934,
+      "y": 601,
+      "escala": 0.65,
+      "de": "E como o banco"
+    },
+    {
+      "arte": "clube-vila-ficha-azul",
+      "id": "base-6",
+      "x": 1017,
+      "y": 601,
+      "escala": 0.65,
+      "de": "E como o banco"
+    },
+    {
+      "arte": "clube-vila-ficha-azul",
+      "id": "base-7",
+      "x": 1100,
+      "y": 601,
+      "escala": 0.65,
+      "de": "E como o banco"
+    },
+    {
+      "arte": "clube-vila-ficha-azul",
+      "id": "base-8",
+      "x": 1183,
+      "y": 601,
+      "escala": 0.65,
+      "de": "E como o banco"
+    },
+    {
+      "arte": "clube-vila-ficha-azul",
+      "id": "base-9",
+      "x": 1266,
+      "y": 601,
+      "escala": 0.65,
+      "de": "E como o banco"
+    },
+    {
+      "arte": "clube-vila-coin",
+      "id": "acrescimo",
+      "x": 1369,
+      "y": 582,
+      "escala": 0.91,
+      "de": "E como o banco"
+    }
+  ],
+  "camera": [
+    {
+      "alvo": "helena",
+      "plano": "medio-da-professora",
+      "zoom": 2.22,
+      "centroX": 951,
+      "centroY": 307,
+      "entradaS": 0,
+      "saidaS": 0,
+      "ate": "Na brincadeira da Vila",
+      "compor": [
+        {
+          "ids": ["helena"],
+          "dx": 722,
+          "dy": -66,
+          "escala": 1
+        }
+      ]
+    },
+    {
+      "alvo": "principais",
+      "plano": "detalhe",
+      "zoom": 1.21,
+      "centroX": 978,
+      "centroY": 469,
+      "entradaS": 0,
+      "saidaS": 0,
+      "de": "depois da primeira rodada",
+      "ate": "Então das doze",
+      "compor": [
+        {
+          "ids": ["helena", "dede-crianca", "zappy"],
+          "ocultar": true,
+          "firme": true
+        }
+      ]
+    }
+  ],
+  "gestos": [
+    {
+      "ator": "helena",
+      "em": 0.59,
+      "pose": "apresentar",
+      "segundos": 1.69
+    },
+    {
+      "ator": "dede-crianca",
+      "em": "tudo de uma vez",
+      "pose": "cara-curiosa",
+      "segundos": 1.98
+    },
+    {
+      "ator": "helena",
+      "em": "Boa pergunta",
+      "pose": "apresentar",
+      "segundos": 1.67
+    },
+    {
+      "ator": "helena",
+      "em": "Então das doze",
+      "pose": "escuta",
+      "segundos": 3.99,
+      "junto": true
+    },
+    {
+      "ator": "dede-crianca",
+      "em": "Então das doze",
+      "pose": "pensar",
+      "segundos": 4.12,
+      "junto": true
+    },
+    {
+      "ator": "helena",
+      "em": {
+        "fala": "São duas uma",
+        "offset": 0.31,
+        "vez": 1,
+        "fim": false
+      },
+      "pose": "mostrar-dois",
+      "segundos": 1.89
+    },
+    {
+      "ator": "dede-crianca",
+      "em": {
+        "fala": "São duas uma",
+        "offset": 0.31,
+        "vez": 1,
+        "fim": false
+      },
+      "pose": "mostrar-dois",
+      "segundos": 1.97
+    },
+    {
+      "ator": "dede-crianca",
+      "em": "Aqui a taxa",
+      "pose": "cara-curiosa",
+      "segundos": 2.25
+    }
+  ],
+  "situacoes": [
+    {
+      "acao": "Localizar o banco de brincadeira.",
+      "ilustracao": "bank"
+    },
+    {
+      "acao": "Receber dez fichas.",
+      "ilustracao": "emprestimo"
+    },
+    {
+      "acao": "Observar o custo de esperar.",
+      "ilustracao": "extra"
+    },
+    {
+      "acao": "Dar nome ao acréscimo.",
+      "ilustracao": "juro"
+    },
+    {
+      "acao": "Comparar a primeira possibilidade de pagamento.",
+      "ilustracao": "rodadas-2"
+    },
+    {
+      "acao": "Ver quanto devolver se esperar duas rodadas.",
+      "ilustracao": "rodadas-3"
+    },
+    {
+      "acao": "Contar apenas os juros.",
+      "ilustracao": "foco-dois"
+    },
+    {
+      "acao": "Relacionar uma ficha a dez por cento.",
+      "ilustracao": "taxa"
+    }
+  ],
+  "dialogos": [
+    {
+      "ator": "zappy",
+      "fala": "Ué, por que devolver mais do que pegou?",
+      "tomada": "fala-zappy-exp-fin-7",
+      "retiming": [
+        [0, 0],
+        [0.3, 0.14],
+        [0.32, 0.26],
+        [0.42, 0.6],
+        [0.92, 0.94],
+        [1.05, 1.12],
+        [1.09, 1.29],
+        [1.58, 1.31],
+        [1.6, 1.43],
+        [1.62, 1.54],
+        [1.67, 1.67],
+        [1.81, 1.81],
+        [3, 3]
+      ]
+    }
+  ],
+  "som": {
+    "ambiente": "jardim",
+    "volume": 0.38,
+    "efeitos": []
+  },
+  "tratamentoVoz": {
+    "sha256": "b260d22052c8b14581e94c500c710c934a09196f200560826acf121a49d69b10",
+    "tempos": [
+      [16.67, 16.67],
+      [17.28, 17.03],
+      [17.52, 17.52],
+      [19.14, 19.14],
+      [19.64, 19.61],
+      [19.9, 19.87],
+      [20.27, 20.27]
+    ]
+  }
+}

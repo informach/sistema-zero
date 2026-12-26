@@ -1,7 +1,6 @@
 import { expect, spyOn, test } from 'bun:test'
 import { readFileSync } from 'node:fs'
 import { resolve } from 'node:path'
-import { runInNewContext } from 'node:vm'
 import {
   type ActivityPlayerView,
   RecordActivityInteractionCommandSchema,
@@ -24,9 +23,9 @@ import {
   ordemDosJogos,
   titulos,
 } from '../src/components/kids/computacao/catalogo'
-import { roteiroDaTela } from '../src/components/kids/computacao/tela'
 import { conectar, resposta } from '../src/components/kids/computacao/tentativas'
 import { PLAYER_IDS as ids, playerView } from './fixtures/activity-player-view'
+import { abrirRodada, abrirTela, sairDoJogo } from './support/computacao-tela'
 
 const read = (file: string) =>
   readFileSync(
@@ -388,83 +387,130 @@ test('recupera o convite do servidor sem depender da ordem das variantes ou dos 
   }
 })
 
-// O mesmo documento isolado da biblioteca, sem solicitar mídia nem acessar a conta.
-function scriptsDasIlhas(nivel: 'basico' | 'intermediario' | 'avancado') {
-  const jogo = nivel === 'basico' ? 'jogos.js' : nivel + '/jogos.js'
-  return ['../computacao-comum/fala.js', 'ilhas.js', jogo]
-    .map((file) =>
-      readFileSync(resolve(import.meta.dirname, '../public/computacao-faisca', file), 'utf8'),
-    )
-    .join('\n')
-}
-
-test('as dezoito paradas abrem e voltam ao mapa com o código comum e a voz desativada', () => {
+test('as seis paradas abrem no convite, passam à rodada e voltam ao mapa, sem voz', async () => {
   for (const nivel of ['basico', 'intermediario', 'avancado'] as const) {
-    const page = document.implementation.createHTMLDocument()
-    page.body.innerHTML = '<main></main><dialog></dialog>'
-    const guide = nivel === 'basico' ? roteiro : nivel === 'avancado' ? caminhos : ritmo
-    const messages: string[] = []
-    const play = runInNewContext(`${scriptsDasIlhas(nivel)}\nhandle`, {
-      document: page,
-      window: { scrollTo() {} },
-      // A demonstração da abertura espera o relógio: aqui ele não anda.
-      setTimeout: () => 0,
-      roteiro: roteiroDaTela(guide, nivel),
-      icons: {},
-      images: {},
-      port: {
-        postMessage(m: { type: string }) {
-          messages.push(m.type)
-        },
-      },
-      initial: { stars: [0, 0, 0, 0, 0, 0], drafts: {}, last: 0, storage: true, narracao: false },
-    })
-    for (const [i, game] of guide.games.entries()) {
-      play(`open:${i}`)
-      expect(page.querySelector('h1')?.textContent).toContain(game.t)
-      play('play')
-      expect(page.querySelector('.bubble')?.textContent).toBe(String(game.rounds[0]?.[1]))
-      play('map')
-      expect(page.querySelectorAll('.node')).toHaveLength(6)
+    const tela = abrirTela('faisca', nivel, { narracao: false })
+    const texto = (onde: string) => tela.page.querySelector(onde)?.textContent
+    await tela.esperar()
+    for (const [i, game] of tela.roteiro.games.entries()) {
+      tela.responder({ type: 'jogar', jogo: i })
+      expect(texto('main .kz-balao__texto')).toBe(game.home)
+      await tela.esperar()
+      expect(texto('main .kz-abertura .kz-balao__texto')).toBe('Agora é a sua vez! Toque em Vamos!')
+      tela.botao('play')?.click()
+      expect(tela.pergunta()).toBe(game.rounds[0][1])
+      await sairDoJogo(tela)
+      expect(tela.enviadas.at(-1)?.type).toBe('mapa')
     }
-    expect(messages).not.toContain('narrate')
-    expect(messages).not.toContain('submit')
+    const tipos = tela.enviadas.map(({ type }) => type)
+    expect(tipos).not.toContain('narrate')
+    expect(tipos).not.toContain('submit')
   }
 })
 
-test('a retomada da pausa preserva a escolha e não decide por quem ainda não escolheu', () => {
-  const js = scriptsDasIlhas('intermediario')
-  for (const pause of [null, 'far', 'stretch', 'invalida']) {
-    const page = document.implementation.createHTMLDocument()
-    page.body.innerHTML = '<main></main><dialog></dialog>'
-    const draft = { r: 2, picks: [], marked: [], used: [], rest: true, pause }
-    runInNewContext(`${js}\nhandle('open:4'); handle('play')`, {
-      document: page,
-      window: { scrollTo() {} },
-      // A demonstração da abertura espera o relógio: aqui ele não anda.
-      setTimeout: () => 0,
-      roteiro: roteiroDaTela(ritmo, 'intermediario'),
-      icons: {},
-      images: {},
-      port: { postMessage() {} },
-      initial: {
-        stars: [0, 0, 0, 0, 2, 0],
-        drafts: { 4: draft },
-        last: 4,
-        storage: true,
-        narracao: false,
-      },
-    })
-    const escolhida = pause === 'far' || pause === 'stretch'
-    expect(page.querySelectorAll('[data-go^="pause:"]').length).toBe(escolhida ? 0 : 2)
-    expect(!!page.querySelector('[data-go="returned"]')).toBe(escolhida)
-    // As duas perguntas ficam no balão; o próximo passo vem embaixo delas.
-    const recado =
-      pause === 'far' ? ritmo.cues.restFar : pause === 'stretch' ? ritmo.cues.restMove : ''
-    expect(page.querySelector('.bubble [role="status"]')?.textContent).toBe(recado)
-    expect(page.querySelector('.bubble')?.textContent).toBe(
-      '✓ ' + ritmo.games[4]!.rounds[2]![1] + ritmo.cues.breakAsk + recado,
+test('a rodada começada volta como estava, também com o rascunho da versão anterior', async () => {
+  type Caso = [number, number, Record<string, unknown>, Record<string, unknown>]
+  const basico: Caso[] = [
+    [0, 1, { filled: ['press', null] }, { filled: ['press', null] }],
+    [0, 1, { filled: ['press', 'inventada'] }, { filled: [null, null] }],
+    [1, 1, { filled: ['dish'] }, { filled: ['dish'] }],
+    [1, 1, { filled: ['glass'] }, { filled: [] }],
+    [2, 0, { done: 2, sorted: [0, 1] }, { done: 2 }],
+    [2, 0, { done: 9 }, { done: 0 }],
+    [3, 2, { values: [0, 1] }, { values: [0, 1] }],
+    [3, 2, { values: [0] }, { values: [1, 0] }],
+  ]
+  const intermediario: Caso[] = [
+    [0, 0, { picks: ['clap', 'sun'] }, { picks: ['clap', null] }],
+    [0, 2, { change: 'bell', marked: [0, 0, 2, 9] }, { change: 'bell', marked: [0, 2] }],
+    [0, 2, { change: '', marked: [0, 2] }, { marked: [] }],
+    [3, 2, { used: ['keys', 'tablet'] }, { used: ['keys'] }],
+    [5, 0, { card: 'cake' }, { card: 'cake' }],
+    [5, 0, { card: 'pipa' }, { card: '' }],
+    [5, 2, { picks: ['bell', 'foot'] }, { picks: ['bell', null] }],
+  ]
+  const avancado: Caso[] = [
+    [0, 0, { down: true }, { down: true, path: 'wait' }],
+    [0, 1, { used: ['sand', 'bridge'] }, { used: ['sand'], arrived: true }],
+    [0, 2, { down: true }, { started: false, down: false }],
+    [2, 1, { picks: ['bell', 'close'] }, { picks: ['bell', null, null], miss: -1 }],
+    [2, 1, { picks: ['bell', 'enter', 'wait'], miss: 1 }, { miss: 1, phase: 1 }],
+    [2, 2, { picks: ['bell'], tested: true }, { picks: ['bell', 'enter', 'wait', 'close'] }],
+    [3, 1, { gesture: 'clap', drawing: 'sun' }, { gesture: 'hand', drawing: '' }],
+    [4, 2, { card: 'kite', printed: true }, { mode: '', card: '' }],
+    [5, 1, { used: ['ball', 'name'] }, { used: ['name'] }],
+  ]
+  for (const [nivel, casos] of Object.entries({ basico, intermediario, avancado }))
+    for (const [jogo, r, guardada, esperada] of casos)
+      for (const draft of [
+        { r, ...guardada },
+        { r, s: guardada },
+      ]) {
+        const inicio = { stars: r, drafts: { [jogo]: draft } }
+        const tela = abrirTela('faisca', nivel as 'basico' | 'intermediario' | 'avancado', inicio)
+        await abrirRodada(tela, 'faisca', jogo)
+        expect(JSON.parse(String(tela.correr('JSON.stringify(s)')))).toMatchObject(esperada)
+      }
+})
+
+// Os scripts dividem o mesmo escopo: uma função repetida troca a da tela comum sem avisar.
+test('nenhum nome se repete entre a tela comum e os jogos da Faísca', () => {
+  for (const nivel of ['', 'intermediario/', 'avancado/']) {
+    const nomes = [
+      'computacao-comum/fala.js',
+      'computacao-comum/tela.js',
+      'computacao-comum/rodadas.js',
+      'computacao-faisca/ilhas.js',
+      `computacao-faisca/${nivel}jogos.js`,
+    ].flatMap((arquivo) =>
+      [
+        ...readFileSync(resolve(import.meta.dirname, '../public', arquivo), 'utf8').matchAll(
+          /^(?:async )?(?:function|const|let|class) ([\w$]+)/gm,
+        ),
+      ].map(([, nome]) => nome),
     )
+    expect(nomes.length).toBeGreaterThan(50)
+    expect(nomes.filter((nome, i) => nomes.indexOf(nome) !== i)).toEqual([])
+  }
+})
+
+test('sair no meio do teste e continuar devolve a montagem', async () => {
+  const montagens = [
+    ['basico', 0, 1, ['pick:battery', 'pick:press']],
+    ['intermediario', 0, 0, ['pick:foot', 'pick:clap']],
+    ['avancado', 2, 1, ['pick:bell', 'pick:enter', 'pick:wait']],
+  ] as const
+  for (const [nivel, jogo, stars, passos] of montagens) {
+    const tela = abrirTela('faisca', nivel, { stars, narracao: false })
+    await abrirRodada(tela, 'faisca', jogo)
+    const palco = () => tela.page.querySelector('main .arena .lado')?.innerHTML
+    for (const passo of passos) tela.botao(passo)?.click()
+    const montado = palco()
+    tela.botao('check')?.click()
+    expect(palco()).not.toBe(montado)
+    tela.botao('map')?.click()
+    tela.page.querySelector<HTMLButtonElement>('dialog .kz-botao[data-go="close"]')?.click()
+    await tela.esperar()
+    expect(palco()).toBe(montado)
+  }
+})
+
+test('a retomada da pausa preserva a escolha e não decide por quem ainda não escolheu', async () => {
+  const { restFar, restMove, breakAsk } = ritmo.cues
+  for (const [pause, recado] of [
+    [null, ''],
+    ['far', restFar],
+    ['stretch', restMove],
+    ['invalida', ''],
+  ] as const) {
+    const drafts = { 4: { r: 2, picks: [], marked: [], used: [], rest: true, pause } }
+    const tela = abrirTela('faisca', 'intermediario', { stars: 2, drafts, narracao: false })
+    await abrirRodada(tela, 'faisca', 4)
+    expect(tela.page.querySelectorAll('[data-go^="pause:"]').length).toBe(recado ? 0 : 2)
+    expect(!!tela.botao('returned')).toBe(!!recado)
+    // As duas perguntas ficam no balão; o próximo passo vem embaixo delas.
+    expect(tela.pergunta()).toBe('✓ ' + ritmo.games[4]!.rounds[2]![1] + breakAsk)
+    if (recado) expect(tela.recado().texto).toContain(recado)
   }
 })
 

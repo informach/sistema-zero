@@ -1,0 +1,386 @@
+/* A casca do palco dos 15 mapas de Matemática, com as medidas e as cores do design system. A barra, a
+   fala, o pé e as janelas vêm da moldura (`@sistemazero/ui/kids/moldura`); aqui mora só o que fica
+   dentro do palco: o cenário com as duas folhas, a do brinquedo e a da resposta. */
+
+:root {
+  /* As cores que os desenhos dos jogos usam. */
+  --berry: var(--kz-azul);
+  --dark: #0a2a7a;
+  --edge: #a9c4ff;
+  --shadow: #a9bfe9;
+  --paper: #f5f8ff;
+  --ground: #dde7fb;
+  --ink: var(--sz-ink);
+  --yellow: var(--kz-amarelo);
+  --contorno: 0 0 0 var(--fx-contorno) var(--sz-line);
+  --relevo: 0 var(--fx-relevo) 0 var(--fx-contorno) var(--sz-card-step);
+}
+
+/* O pé fica sempre à vista: quem rola é o palco. Só numa tela muito baixa a página inteira rola. */
+#play {
+  position: relative;
+  flex: 1;
+  min-width: 0;
+  height: 100dvh;
+  overflow: auto;
+}
+#tela {
+  flex: 1;
+  min-width: 0;
+  height: max(100%, 33rem);
+}
+#tela > .kz-jogo {
+  height: 100%;
+}
+#tela .kz-jogo__corpo,
+#tela .kz-palco {
+  min-height: 0;
+}
+#tela .kz-palco__frente:has(> .contents > article) {
+  min-height: 0;
+  padding: 0;
+}
+
+article {
+  flex: 1;
+  display: flex;
+  min-height: 0;
+  padding: calc(var(--fx-vao) * 0.8);
+  overflow: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+}
+#inside {
+  display: grid;
+  grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
+  align-items: center;
+  gap: calc(var(--fx-vao) * 0.8);
+  width: 100%;
+  max-width: 84rem;
+  margin: auto;
+}
+#board,
+.side {
+  min-width: 0;
+  padding: calc(var(--fx-vao) * 0.7);
+  border-radius: var(--fx-raio-carta);
+  background: var(--sz-card);
+  box-shadow: var(--contorno), var(--relevo);
+}
+#board {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: calc(var(--fx-vao) * 0.5);
+  font-weight: 800;
+  font-size: var(--fx-texto);
+  line-height: 1.25;
+  text-align: center;
+}
+.side {
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--fx-vao) * 0.55);
+}
+.side > :empty {
+  display: none;
+}
+#question {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35em;
+  color: var(--sz-ink-muted);
+  font-family: inherit;
+  font-weight: 900;
+  font-size: var(--fx-apoio);
+  line-height: 1.25;
+}
+/* Quantas etapas do jogo já foram. */
+#question > .track {
+  position: static;
+  display: flex;
+  gap: 4px;
+  width: 100%;
+  margin: 0;
+}
+#question > .track > i {
+  flex: 1;
+  height: 6px;
+  border-radius: 999px;
+  background: var(--sz-ground);
+}
+#question > .track > .done {
+  background: var(--kz-progresso);
+}
+#question > .track > .now {
+  background: var(--kz-amarelo);
+}
+#instruction {
+  font-weight: 900;
+  font-size: var(--fx-letra);
+  line-height: 1.3;
+  text-wrap: pretty;
+}
+
+/* O foco vai para a pergunta (e para o título do fim) só para o leitor de tela. */
+#normal:focus,
+.kz-fim h2:focus {
+  outline: none;
+}
+/* Nada menor que isto dentro do palco. */
+.do-jogo :is(small, .cap, figcaption) {
+  font-size: max(0.875rem, 0.8em);
+}
+
+/* ── Botões, respostas e campos de dentro do jogo ── */
+.do-jogo button,
+.do-jogo select {
+  min-width: 2.75rem;
+  min-height: max(2.75rem, calc(var(--fx-toque) * 0.8));
+  padding: 0.45em 0.9em;
+  border: 0;
+  border-radius: calc(var(--fx-raio) * 0.8);
+  background: var(--sz-card);
+  box-shadow: var(--contorno), var(--relevo);
+  color: var(--kz-azul);
+  font-family: inherit;
+  font-weight: 900;
+  font-size: var(--fx-texto);
+  line-height: 1.15;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+.do-jogo button:active:not(:disabled) {
+  transform: translateY(2px);
+}
+.do-jogo button:disabled {
+  background: #dde5f0;
+  color: #46536e;
+  opacity: 1;
+  cursor: default;
+}
+.do-jogo :is(button, input, textarea, select, summary):focus-visible {
+  outline: 3px solid var(--sz-ink);
+  outline-offset: 3px;
+}
+#inside button.on,
+.do-jogo button.on {
+  color: var(--kz-azul);
+  background: var(--kz-acao-suave);
+  box-shadow:
+    0 0 0 calc(var(--fx-contorno) + 2px) var(--sz-action),
+    0 var(--fx-relevo) 0 calc(var(--fx-contorno) + 2px) var(--sz-action-step);
+}
+#answer {
+  display: flex;
+  flex-wrap: wrap;
+  gap: calc(var(--fx-vao) * 0.45);
+}
+#answer > button {
+  flex: 1 1 auto;
+  min-height: var(--fx-toque);
+  border-radius: var(--fx-raio);
+  color: var(--sz-ink);
+  font-size: calc(var(--fx-letra) * 1.1);
+}
+#answer:is(.long, .letters) {
+  flex-direction: column;
+  flex-wrap: nowrap;
+  align-items: stretch;
+}
+#answer:is(.long, .letters) > button {
+  font-weight: 800;
+  font-size: var(--fx-letra);
+  text-align: start;
+}
+#answer.letters > button > b {
+  margin-inline-end: 0.4em;
+  color: var(--kz-azul);
+  font-weight: 900;
+}
+#answer > button.right {
+  box-shadow:
+    0 0 0 calc(var(--fx-contorno) + 2px) var(--kz-verde),
+    0 var(--fx-relevo) 0 calc(var(--fx-contorno) + 2px) var(--kz-verde-degrau);
+}
+#answer > button.bad {
+  box-shadow:
+    0 0 0 calc(var(--fx-contorno) + 2px) var(--kz-laranja),
+    0 var(--fx-relevo) 0 calc(var(--fx-contorno) + 2px) var(--kz-laranja-degrau);
+}
+#answer > .ok {
+  flex: 1;
+  padding: 0.6em 0.9em;
+  border-radius: var(--fx-raio);
+  background: var(--kz-certo-suave);
+  color: var(--kz-certo-texto);
+  font-weight: 900;
+  font-size: var(--fx-letra);
+}
+#tray {
+  display: flex;
+  flex-wrap: wrap;
+  gap: calc(var(--fx-vao) * 0.4);
+}
+#tray > button {
+  font-size: var(--fx-apoio);
+}
+.do-jogo :is(input:not([type="range"], [type="checkbox"], [type="radio"]), textarea) {
+  width: 100%;
+  min-height: var(--fx-toque);
+  padding: 0.3em 0.8em;
+  border: 0;
+  border-radius: var(--fx-raio);
+  background: var(--sz-card);
+  box-shadow: inset 0 0 0 max(var(--fx-contorno), 1.5px) var(--sz-field);
+  font-weight: 800;
+  font-size: max(1rem, var(--fx-letra));
+}
+#answer > input#num {
+  flex: 1 1 100%;
+  max-width: none;
+  text-align: start;
+}
+.do-jogo textarea {
+  min-height: calc(var(--fx-toque) * 2);
+  padding-block: 0.7em;
+  line-height: 1.35;
+  resize: vertical;
+}
+.row,
+.flex {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: calc(var(--fx-vao) * 0.4);
+}
+.flex {
+  width: 100%;
+}
+
+/* ── A pergunta do fim, dentro da festa, e o que mora nas janelas ── */
+.bridge {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+.bridge :is(h3, p) {
+  margin: 0;
+}
+.bridge h3 {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: var(--fx-secao);
+  line-height: 1.15;
+}
+.bridge p {
+  font-weight: 700;
+  font-size: var(--fx-letra);
+  line-height: 1.35;
+}
+.bridge .flex {
+  justify-content: flex-start;
+}
+#why:empty {
+  display: none;
+}
+#why:is(.yes, .revise) {
+  padding: 0.6em 0.9em;
+  border-radius: var(--fx-raio);
+  background: var(--kz-quase-suave);
+  color: var(--kz-quase-texto);
+  font-weight: 900;
+}
+#why.yes {
+  background: var(--kz-certo-suave);
+  color: var(--kz-certo-texto);
+}
+#records {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+#records small {
+  color: var(--sz-ink-muted);
+  font-weight: 700;
+}
+.memoV {
+  padding: 1rem;
+  border-radius: var(--fx-raio);
+  background: var(--sz-ground-alt);
+  font-weight: 700;
+  font-size: var(--fx-texto);
+  line-height: 1.45;
+  white-space: pre-wrap;
+}
+
+/* ── Quando o jogo é mais alto que o palco ── */
+#play.apertado article {
+  padding-block: calc(var(--fx-vao) * 0.35);
+}
+#play.apertado :is(#board, .side) {
+  gap: calc(var(--fx-vao) * 0.3);
+  padding-block: calc(var(--fx-vao) * 0.4);
+}
+#maisEmbaixo {
+  position: fixed;
+  z-index: 3;
+  display: flex;
+  justify-content: center;
+  pointer-events: none;
+  translate: 0 -100%;
+}
+#maisEmbaixo > button {
+  margin-block-end: 0.75rem;
+  padding: 0.5em 1em;
+  border: 0;
+  border-radius: 999px;
+  background: var(--kz-noite);
+  color: #fff;
+  font-weight: 900;
+  font-size: var(--fx-apoio);
+  cursor: pointer;
+  pointer-events: auto;
+}
+
+@media (width < 56.25rem) {
+  #inside {
+    gap: calc(var(--fx-vao) * 0.5);
+  }
+  article {
+    padding: calc(var(--fx-vao) * 0.5);
+  }
+}
+/* No celular o palco cresce com o jogo e é a tela inteira que rola, com o pé no fim. */
+@media (width < 40rem) {
+  #tela {
+    height: max-content;
+    min-height: 100%;
+  }
+  #tela > .kz-jogo {
+    height: auto;
+    min-height: 100dvh;
+  }
+  article {
+    overflow: visible;
+  }
+  #inside {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1rem;
+  }
+  article {
+    padding: 0.75rem;
+  }
+  #board,
+  .side {
+    padding: 0.875rem;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .do-jogo button:active {
+    transform: none;
+  }
+}

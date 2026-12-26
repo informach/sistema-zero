@@ -306,9 +306,9 @@ A televisão mostra programas. Qual máquina lê as listrinhas?
 
 O tablet tem câmera e é fácil de levar. O leitor lê as listrinhas e o computador procura o preço.
 
-Para chegar à sala do clube, o Dedé pega o elevador. Ele aperta o botão do terceiro andar, e o botão acende, a porta fecha e o elevador sobe. Olha o caminho: o aperto do dedo entra no elevador, e isso a gente chama de entrada. Depois o elevador responde: a luz acende, o número muda no painel e a porta abre lá em cima. A resposta é a saída. Toda máquina que conversa com a gente tem esse caminho: alguma coisa entra e alguma coisa sai. Faça com a mão, junto com o Dedé: o dedo apertando é a entrada. Muito bem! Agora aponte, no painel, onde aparece a resposta do elevador. No número que muda! No controle da televisão é assim também: o dedo aperta, e o canal troca.
+Oi! Você já reparou no que acontece quando aperta um botão? Para chegar à sala do clube, o Dedé pega o elevador. Ele aperta o botão do terceiro andar, a porta fecha e o elevador sobe. O botão recebe o toque. Essa é a entrada. Depois, o número muda no painel e a porta abre no terceiro andar. A resposta é a saída. Agora, imagine um botão no ar. Aperte junto com o Dedé! O toque foi a entrada! E onde dá para ver em que andar o elevador está? No número que muda! No controle da televisão é assim também. Você aperta e o canal muda. Agora é com você! Toque na peça que envia a letra A. Depois, escolha a saída que mostra essa letra.
 
-Envie a letra A para a placa.
+Toque na peça que envia a letra A.
 
 Por qual peça uma letra entra?
 
@@ -316,7 +316,7 @@ Em que parte a letra pode aparecer?
 
 A entrada leva o pedido para dentro, como o dedo no botão do elevador. A saída mostra a resposta.
 
-O A entrou. Ligue a saída para ver a letra.
+A letra entrou. Onde ela pode aparecer?
 
 A câmera manda imagens. Qual peça manda letras?
 
@@ -324,9 +324,9 @@ Na caixa de som você pode ouvir. Onde dá para ver?
 
 A tecla enviou a letra. A tela mostrou o A.
 
-Nas máquinas, alguma coisa entra e alguma coisa sai. “Resposta de máquina é sempre uma luz acendendo, né?” Nem sempre, Zappy! Olha o micro-ondas da cozinha do clube: a Debinha aperta o botão para fazer pipoca, e isso é a entrada. Lá dentro a luz acende e o relógio vai contando, e essa saída é para os olhos. Quando a pipoca fica pronta, ele apita, e essa saída é para os ouvidos. Tem saída que a gente vê e saída que a gente escuta. Agora a Debinha está de costas, vendo um livro. Como ela vai saber que a pipoca ficou pronta? Pelo apito! E aponte no micro-ondas uma saída para os olhos. A luz de dentro ou os números do relógio!
+Quando a gente aperta o botão, a máquina recebe uma entrada. E a resposta é a saída. “Resposta de máquina é sempre uma luz acendendo, né?” Nem sempre, Zappy! Olha o micro-ondas da cozinha do clube. Eu aperto o botão para fazer pipoca. A luz acende e os números mudam. Essa saída é para os olhos. Quando termina, o micro-ondas apita. Essa saída é para os ouvidos. A Debinha está lendo. Sem olhar para o micro-ondas, como ela vai saber que a pipoca ficou pronta? Pelo apito! E qual é a saída que ela pode ver? A luz de dentro ou os números do relógio! Agora faça uma campainha funcionar. Escolha por onde entra o toque e depois por onde sai o som. No final, toque em Tocar sino para ouvir.
 
-Envie o toque para a campainha.
+Na campainha, qual peça recebe o toque?
 
 Qual peça recebe o seu dedo?
 
@@ -340,11 +340,11 @@ A tela de saída só mostra. Por onde o toque entra?
 
 Som é para os ouvidos. Qual saída faz barulho?
 
-Seu toque entrou. A caixa respondeu com o som do sino.
+O botão recebe o toque e a caixa de som responde. Para ouvir, toque em Tocar sino.
 
-No elevador e no micro-ondas, alguma coisa entra e alguma coisa sai. E no computador do clube? Ele tem várias peças para isso! O teclado manda as letras. O mouse manda o movimento da mão. O microfone manda a voz. São as peças de entrada. Aí o computador responde: a tela mostra, a caixa de som toca, e a impressora põe o desenho numa folha. São as peças de saída. O Dedé vai cantar, e o computador vai guardar a música. Por qual peça a voz dele entra? Pelo microfone! E, para o Dedé ouvir a música depois, ela sai por onde? Pela caixa de som! Se a peça manda para o computador, é entrada. Se ela traz a resposta, é saída. Agora é a sua vez! Escolha por onde a letra entra na placa do clube.
+Uma entrada leva informação à máquina. A saída traz a resposta. E no computador do clube? O teclado manda as letras. O mouse manda o movimento da mão. O microfone manda a voz. São as peças de entrada. Aí o computador responde. A tela mostra, a caixa de som toca, e a impressora põe o desenho numa folha. São as peças de saída. O Dedé vai gravar um recado. Por qual peça a voz dele entra? Pelo microfone! E quando o Dedé quer ouvir o recado, por onde sai o som? Pela caixa de som! A voz entrou e o som saiu. Agora é a sua vez! Toque na peça que acompanha a mão na mesa para fazer um desenho. Depois, escolha a peça que põe o desenho no papel.
 
-Mande o movimento da mão para o computador. Qual é a peça de entrada?
+Para desenhar, qual peça acompanha a mão na mesa?
 
 Qual peça você segura e arrasta na mesa?
 
@@ -360,7 +360,7 @@ O teclado manda letras: é entrada. Qual peça solta a folha pronta?
 
 O mouse é entrada: ele manda o movimento. A impressora é saída: ela traz o desenho.
 
-Olha o bilhete que apareceu na porta da geladeira do clube: só um número cinco, bem grande. Ninguém sabe cinco o quê: podem ser ovos, dias para a festa ou amigos que vêm amanhã. Pense numa ideia sua. Um número sozinho não conta a história inteira. O cinco é um dado, e só vira uma informação que todo mundo entende quando ganha uma etiqueta dizendo o que foi contado. “Esse bilhete é meu, eu contei os ovos!” Então o Dedé escreveu do lado: ovos. Agora ficou claro: tem cinco ovos na geladeira. E, se a etiqueta fosse dias, o que o bilhete ia dizer? Que faltam cinco dias para alguma coisa, como a festa! O número é o mesmo, e a etiqueta mudou a história.
+Oi! Olha o bilhete na porta da geladeira do clube. Está escrito só o número cinco. Cinco o quê? Podem ser ovos, dias para a festa ou amigos que vêm amanhã. Pense numa ideia sua. Dá para imaginar um monte de coisas! O cinco é um dado. Para entender o número, falta uma pista. “Esse bilhete é meu, eu contei os ovos!” Ah, Dedé! Então vamos escrever ovos ao lado do cinco. Agora ficou claro. Tem cinco ovos na geladeira. E se a etiqueta fosse dias, o que o cinco ia contar? Cinco dias! Pode ser o tempo que falta para a festa. Agora conte as folhas do ramo. Toque no registro que diz quantas são. Depois, escolha a etiqueta que diz o que você contou.
 
 Guarde quantas folhas o ramo tem.
 
@@ -378,7 +378,7 @@ Dias medem tempo. O que você contou?
 
 Três folhas! O número com a etiqueta conta a descoberta.
 
-Um número com etiqueta é um registro. E existem outros! Hoje é aniversário do Dedé, e o clube fez uma festa. A Debinha tirou uma foto do bolo, com as velas acesas. A foto guarda o que os olhos veem: as cores, o bolo, o chapéu do Dedé. Mas dá para ouvir, na foto, o parabéns que todo mundo cantou? Não dá, a foto não toca música. Para guardar um som, a gente usa uma gravação, que guarda o que os ouvidos escutam. Cada registro guarda uma coisa: a foto, o que se vê; a gravação, o que se ouve; o número, quanto tem. E, para contar a um amigo quantas velas tinha o bolo, qual registro é mais rápido? O número, com a etiqueta velas! Dar um nome a cada registro ajuda a achar depois.
+Um número com etiqueta é um registro. E existem outros! Hoje o Dedé faz doze anos. A Debinha tirou uma foto do bolo. A foto guarda o que os olhos veem. Olhe as velas, o bolo e o chapéu do Dedé. Na foto dá para ouvir as palmas da festa? Não dá. Para guardar um som, a gente usa uma gravação. Escute as palmas da festa! A foto guarda a imagem. A gravação guarda o som. E o número diz quanto tem. Para saber quantas velas estão no bolo, sem contar uma por uma, qual registro ajuda? O número, com a etiqueta velas! Dar um nome a cada registro ajuda a achar depois. Agora ouça o canto do sabiá! Escolha como guardar o canto dele. Depois, toque no nome de quem cantou.
 
 Guarde o canto do pássaro para ouvir depois.
 
@@ -396,7 +396,7 @@ A gravação veio do pássaro. Confira a etiqueta.
 
 Uma gravação guarda o canto. A etiqueta ajuda a encontrá-lo.
 
-A foto, a gravação e o número guardam coisas diferentes. E cada um é arrumado do seu jeito dentro do computador. A Debinha olha a foto do bolo com uma lupa. De bem perto, ela é feita de quadradinhos, e cada um tem uma cor. Eles se chamam pixels. De longe, a gente só vê o bolo! Já a data da festa usa três números, sempre na mesma ordem: o dia, o mês e o ano. A festa foi no dia sete do mês quatro. Se a gente trocar e escrever quatro e depois sete, que dia vira? Dia quatro do mês sete, outra data! E, se um pixel mudar de cor, o que muda: a data ou a foto? A foto! A foto guarda cores, e a data guarda números em ordem. Agora é a sua vez! Descubra como guardar quantas folhas o ramo tem.
+Cada registro tem seu jeito. A Debinha olha a foto do bolo com uma lupa. De bem perto, ela é feita de quadradinhos. Cada um tem uma cor. Eles se chamam pixels. De longe, a gente só vê o bolo! Já no calendário do clube, a gente escreve a data assim. Primeiro o dia, depois o mês e por último o ano. A festa foi no dia sete do mês quatro. Se eu trocar os dois primeiros números, que dia vira? Dia quatro do mês sete, outra data! E se um pixel mudar de cor, o que muda, a data ou a foto? A foto! A data continua igual. Agora é sua vez! Escolha a cor que falta no coração. Depois, marque a data da feira. Atenção, é dia cinco do mês oito. O dia vem primeiro.
 
 Falta um pixel no coração. Qual é a cor dele?
 
@@ -414,7 +414,7 @@ Nessa ordem, a feira é no dia 8 do mês 5. O dia vem primeiro.
 
 O desenho guarda uma cor em cada pixel. A data guarda dia, mês e ano, nessa ordem.
 
-No fim da feira, todas as garrafinhas foram parar na caixa de achados e perdidos. São todas parecidas! “Cadê a minha garrafinha no meio de tantas?” Dá para achar pela etiqueta, que tem o nome da Debinha e um desenho de borboleta. Com as criações no computador acontece a mesma coisa. Quando você salva um desenho, dá um nome para ele. Depois, mesmo que os arquivos troquem de lugar na pasta, é pelo nome que você encontra o seu. Olha: o Dedé misturou as garrafinhas de propósito. Aponte a garrafinha da Debinha. A da borboleta! Ela mudou de lugar, e a etiqueta foi junto. E, se você salvasse um desenho seu hoje, que nome você daria? Um nome bom conta o que tem lá dentro, como foguete azul ou gato dormindo.
+Oi! No fim da feira, todas as garrafinhas foram parar na caixa de achados e perdidos. Que parecidas! “Cadê a minha garrafinha no meio de tantas?” Dá para achar pela etiqueta, que tem o nome da Debinha e um desenho de borboleta. Quando você salva um desenho, dá um nome para ele. E mesmo que os arquivos troquem de lugar na pasta, você acha o seu pelo nome. Olha, o Dedé misturou as garrafinhas de propósito. Aponte a garrafinha da Debinha. A da borboleta! Ela mudou de lugar, e a etiqueta foi junto. Se você salvasse um desenho, que nome você daria? Um nome bom conta o que tem lá dentro, como foguete azul. Agora toque no Sol ou na Estrela para salvar sua capa. Depois, ache a mesma capa pelo nome.
 
 Escolha uma capa para salvar.
 
@@ -432,7 +432,7 @@ Essa é outra capa. Compare o nome com o cartão salvo.
 
 Você usou o nome para abrir a mesma capa em outro lugar.
 
-Com um nome, a gente acha o que guardou. A Debinha desenhou um gato para o convite da feira e gostou muito. Só que agora ela quer colocar um chapéu de festa no gato, e também quer guardar o desenho do jeito que estava. “Eu desenharia o chapéu direto no gato e pronto!” Aí o gato de antes ia sumir, Zappy. Ela faz uma cópia. O original fica guardado, quietinho, e a mudança vai só para a cópia. É como fazer uma cópia de um desenho na impressora da escola e colorir só a cópia. Agora a Debinha tem duas versões: o gato de antes e o gato com chapéu. Aponte a versão nova. A do chapéu! E, se amanhã ela quiser o gato de antes, ele ainda existe? Existe, sim! O original continua do jeitinho que estava.
+Com um nome, a gente acha o que guardou. A Debinha desenhou um gato para o convite da feira. Quer colocar um chapéu de festa no gato, sem perder o primeiro desenho. “Eu desenharia o chapéu direto no gato e pronto!” Se salvar por cima, perde o primeiro, Zappy. Ela faz uma cópia. O original fica guardado e a mudança vai só para a cópia. Agora ela tem duas versões: o gato de antes e o gato com chapéu. Aponte a versão nova. A do chapéu! E, se amanhã ela quiser o gato de antes, ele ainda existe? Existe, sim! O original ficou guardado. Agora escolha a flor ou o coração. A cópia ganha uma estrela. Toque na versão nova para abrir.
 
 Escolha um desenho para ganhar uma estrela.
 
@@ -450,7 +450,7 @@ Essa é a versão antiga. Onde a estrela ficou?
 
 Você abriu a cópia com a estrela. O original ficou guardado.
 
-Com o nome e a cópia, as criações ficam bem guardadas. E uma ideia só pode virar criações bem diferentes! A vovó da Debinha faz aniversário e mora longe. No programa de texto, a Debinha escreve: parabéns, vovó! No programa de desenho, ela faz um bolo. No gravador, ela canta. E, no programa de animação, o bolo dança. O que essas quatro criações dizem igual? Todas dizem parabéns! O que muda é o formato: texto, imagem, som ou animação. Agora pense: a vovó está sem os óculos e não enxerga direito a tela. Qual formato chega bem até ela? O som, que ela escuta! A gente escolhe o formato pensando em quem vai receber. Agora é a sua vez! Escolha uma capa para salvar.
+Com o nome e a cópia, o gato ficou guardado. Mas como mandar uma mensagem? A vovó da Debinha faz aniversário e mora longe. No programa de texto, a Debinha escreve, parabéns, vovó! No programa de desenho, ela faz um bolo. No gravador, ela grava a voz. E, no programa de animação, ela faz esse desenho dançar. O que essas quatro criações dizem igual? Todas dizem parabéns! O que muda é o formato: texto, imagem, som ou animação. Agora pense: a vovó está sem os óculos e não enxerga direito a tela. Qual formato chega bem até ela? O som, que ela escuta! Pense em quem vai receber. Agora é a sua vez! No mural, toque num programa para ler o convite, em outro para ouvir e em outro para ver a figura se mexer. Toque em Testar.
 
 Ponha o convite no mural em três formatos: para ler, para ouvir e para ver mexer.
 
@@ -466,7 +466,7 @@ Olhe o lugar marcado: é para ouvir ou para ver mexer? Troque o programa.
 
 O mesmo convite virou texto, som e animação. Quem lê, quem ouve e quem olha recebe a mensagem.
 
-“Eu quero saber o que a tartaruga come!” O Dedé foi pesquisar comigo no computador do clube. Aqui no curso, o lugar da pesquisa já está pronto, e você procura à vontade. Primeiro o Dedé escreveu só tartaruga, e olha o que veio: tartaruga de brinquedo, desenho de tartaruga e até um bolo em forma de tartaruga! Por que esse bolo não ajuda na nossa pergunta? Porque ele não conta o que o bicho come. A busca não sabe o que a gente quer, então traz tudo o que tem aquela palavra. Que palavras você juntaria? Tartaruga e comida! Com o nome do bicho e o que a gente quer saber, a busca fica mais certeira. Depois, a gente confere a resposta num livro de quem estuda o assunto, como o guia de animais.
+Oi! “Eu quero saber o que a tartaruga come!” O Dedé vai me ajudar. Aqui no clube, o lugar da pesquisa já está pronto, é de brincadeira. Primeiro o Dedé escreveu só tartaruga, e olha o que veio! Uma tartaruga de brinquedo, desenho de tartaruga e até um bolo em forma de tartaruga! Por que esse bolo não ajuda na nossa pergunta? Porque ele não conta o que o bicho come. A palavra tartaruga serve para tudo isso. Que palavras você juntaria? Tartaruga e comida! Agora dá para procurar a resposta numa página como o guia de animais. Sua vez! O que o coelho come? Toque nas palavras que ajudam a pesquisar. Depois, escolha o resultado que responde à pergunta.
 
 Pesquise o que o coelho come. Escolha as palavras da busca.
 
@@ -484,9 +484,9 @@ Uma receita de bolo responde o que o coelho come?
 
 No guia, o feno aparece na alimentação do coelho. Você conferiu a fonte.
 
-Depois de pesquisar, a gente confere. A Debinha quis saber se o pinguim voa, e eu perguntei com ela para um programa de inteligência artificial, que dá palpites. A resposta veio rapidinho: sim, o pinguim voa bem alto. Faça o joinha: para cima se você acha que o palpite está certo, ou para baixo se acha que não. “Mas a resposta veio com tanta certeza!” Pois é, Zappy, só que esse programa junta palavras que costumam aparecer juntas, e às vezes erra. Por isso a Debinha abriu o livro de animais, procurou pinguim no índice e achou a página: o pinguim tem asas, mas não voa. Ele nada muito bem. Joinha para baixo! O palpite e o livro disseram coisas diferentes, e quem tinha a explicação era o livro.
+Depois de pesquisar, a gente confere. A Debinha quis saber se o pinguim voa. Eu perguntei com ela para um programa de inteligência artificial, e olha só o palpite! Sim, o pinguim voa bem alto. Faça o joinha para cima se acha que está certo, ou para baixo se acha que não. “Mas a resposta veio com tanta certeza!” Pois é, Zappy. Mesmo assim o programa pode errar. A Debinha abriu o guia de animais, procurou pinguim no índice e achou a página. O pinguim tem asas, mas não voa. Ele nada muito bem! Joinha para baixo! Agora, o que cobre o corpo do coelho? A máquina deu um palpite. Toque na parte do livro sobre esse bicho. Depois escolha a resposta que o livro confirma.
 
-Abra o livro na parte certa para conferir o palpite.
+O que cobre o corpo do coelho? Abra a parte certa do livro para conferir o palpite.
 
 Veja o nome do animal no índice.
 
@@ -502,7 +502,7 @@ O palpite diz uma coisa e o livro diz outra. Em qual você confia?
 
 O palpite não servia. O livro ajudou a conferir a resposta.
 
-O livro ajudou a conferir um palpite. Na internet, a gente confere comparando os sites. Navegador é o programa que abre os sites, e existe mais de um. Eu abri dois, cada um com a sua busca, e o Dedé pesquisou nos dois se a tartaruga sai do casco. Um site diz que o casco é duro e faz parte do corpo dela. O outro diz que o casco é duro e que ela sai dele para tomar banho. O que os dois sites dizem igual? Que o casco é duro! O resto é diferente. Aí a gente olha quem escreveu: o primeiro é de uma bióloga, e o segundo é uma história inventada. Em qual você confia para aprender sobre bichos? No da bióloga! A tartaruga nunca sai do casco. Agora é a sua vez! Escolha as palavras para pesquisar o que o coelho come.
+O livro ajudou a conferir um palpite. E na internet? Navegador é o programa que abre os sites. Eu abri dois, e o Dedé pesquisou nos dois se a tartaruga sai do casco. Um site diz que o casco é duro e faz parte do corpo dela. O outro diz que o casco é duro e que ela sai dele para tomar banho. O que os dois sites dizem igual? Que o casco é duro! A gente olha quem escreveu: uma bióloga ou um contador de histórias? Em qual você confia para aprender sobre bichos? No da bióloga! O casco faz parte do corpo. Agora é a sua vez! Toque em Busca Lupa e em Busca Foguete. O que os dois sites dizem igual sobre o coelho? Escolha. Depois veja quem escreveu e toque no site em que você confia.
 
 Faça a pesquisa nos dois navegadores. O que os dois sites dizem igual?
 
@@ -520,15 +520,15 @@ Olhe quem escreveu cada site. Quem conhece coelhos de verdade?
 
 Os dois sites falam do feno. Sobre a cenoura, vale a veterinária, que cuida de coelhos.
 
-Na festa do Dedé, a Debinha tirou uma foto dele com a cara toda suja de bolo, e achou tão engraçada que quis mandar para o grupo da turma. Só que a foto mostra o Dedé, e ele tem o direito de decidir. No grupo, a foto pode ser copiada e chegar a gente que ele nem conhece. Por isso, antes, ela foi falar com ele. “Dedé, posso mandar essa foto para o grupo?” E o Dedé balançou a cabeça: não. Tudo bem dizer não. A Debinha respeitou, e a foto ficou guardada só com ela. Se fosse uma foto sua, você ia querer que perguntassem antes? Perguntar é um jeito de cuidar do outro. Mas a Debinha ainda quer mostrar como foi a festa. O que ela pode mandar no lugar da foto do Dedé? Uma foto do bolo, por exemplo! A turma vê a festa, e ninguém aparece sem querer.
+Oi! Na festa do Dedé, a Debinha tirou uma foto dele com a bochecha suja de bolo. Ela achou graça e quis mandar para o grupo da turma. Mas a foto mostra o Dedé, e ele pode dizer não. No grupo, a foto pode ser copiada e chegar a gente que ele nem conhece. “Dedé, posso mandar essa foto para o grupo?” O Dedé fez sinal de não. A Debinha respeitou, guardou a foto e não mandou. Se fosse uma foto sua, você ia querer que perguntassem antes? Perguntar é um jeito de cuidar do outro. O que ela pode mandar no lugar da foto do Dedé? Uma foto do bolo, por exemplo! Agora sua colega aparece na foto. O que fazer antes de pôr no mural? Escolha. Depois veja o que ela diz e decida o que vai para o mural.
 
 Sua colega aparece na foto. O que fazer antes do mural?
 
-A foto é um pouco da sua colega. Quem decide se ela aparece?
+Quem aparece na foto? Você já sabe se ela quer ir para o mural?
 
 Ela disse não. O que pode ir no lugar da foto?
 
-A foto de alguém é um pouco dessa pessoa, e o que vai para um grupo pode se espalhar. Pergunte antes e respeite o não.
+Uma foto no grupo pode se espalhar. Pergunte antes e respeite o não.
 
 Ela disse que não quer. O que vai para o mural?
 
@@ -538,7 +538,7 @@ Ela disse que não. A foto pode ir?
 
 Você respeitou a escolha da colega, e a foto dela não se espalha. O desenho foi para o mural.
 
-A gente cuida da foto dos outros e cuida também do que é nosso. O Dedé está jogando no tablet, e de repente aparece uma mensagem: mande o seu endereço e ganhe cem moedas! Esse é um combinado importante, então vou falar com todas as letras. Endereço, senha, foto e o nome da sua escola são informações pessoais, e a gente não manda para ninguém que pede numa tela. Com o endereço, um estranho descobre onde você mora. Quando aparecer um pedido assim, você para, não responde e chama um adulto de confiança. O Dedé fez isso: parou, deixou o tablet na mesa e me chamou. Mostre comigo a mão de pare. Muito bem! E quem é um adulto de confiança que você pode chamar? Pode ser alguém da sua família ou a sua professora.
+A gente cuida da foto dos outros e do que é nosso. O Dedé está jogando no tablet, e chega uma mensagem. Mande o seu endereço e ganhe cem moedas! Opa, cuidado! Endereço, senha, foto e o nome da sua escola não são para mandar numa mensagem assim. Com o endereço, um estranho descobre onde você mora. Se pedirem, você para, não responde e chama um adulto de confiança. O Dedé fez isso: parou e me chamou. Mostre comigo a mão de pare. Muito bem! E quem é um adulto de confiança que você pode chamar? Pode ser alguém da sua família ou a sua professora. Agora apareceu um pedido de senha no jogo. Toque no que fazer. Depois escolha quem pode ajudar.
 
 Uma mensagem pediu a senha. O que você faz?
 
@@ -554,22 +554,22 @@ Senha é segredo. Pare antes de responder.
 
 Um colega também pode não saber o que fazer. Quem pode ajudar?
 
-Você parou e pediu ajuda. Com a senha guardada, ninguém entra na sua conta.
+Você parou e pediu ajuda a um adulto de confiança sem mandar a senha.
 
-A gente guarda bem a senha e o endereço. E o aparelho, depois que a gente usa? O tablet do clube é de todos. A Debinha entrou na conta dela, desenhou e foi brincar. Quando o Dedé pegou o tablet, os desenhos dela estavam ali, abertos! O Dedé não mexeu. Mas outra pessoa podia apagar tudo ou usar o nome dela. O que a Debinha esqueceu de fazer? Sair da conta! Fechar a janela não basta, porque a conta continua aberta. A gente procura o botão Sair. Os jogos também guardam pistas de quem joga. Por isso, no lugar do nome inteiro, a gente põe um apelido. Qual destes esconde quem você é: Raio Azul ou o seu nome e a sua escola? Raio Azul! Agora é a sua vez! Veja a foto da colega e decida o que fazer antes do mural.
+A gente guarda bem a senha e o endereço. E se outra pessoa usar o mesmo aparelho? O tablet do clube é de todos. A Debinha entrou na conta dela, desenhou e foi brincar. Quando o Dedé pegou o tablet, os desenhos dela estavam ali, abertos! O Dedé não mexeu. O que a Debinha esqueceu de fazer? Sair da conta! Fechar a janela pode deixar a conta aberta. Procure o botão Sair. Assim, a próxima pessoa não entra direto na sua conta. E no jogo, a gente põe um apelido. Qual dá menos pistas sobre você? Raio Azul ou o seu nome e a sua escola? Raio Azul! Agora é a sua vez! Toque no que fazer antes de devolver o tablet da turma. Depois escolha um apelido para o jogo, sem contar seu nome nem sua escola.
 
 Você terminou de usar o tablet da turma. O que fazer antes de devolver?
 
-A conta continua aberta quando a janela fecha?
+Fechar a janela garante que você saiu da conta?
 
 Qual nome não diz a sua família nem a sua escola?
 
 Terminou de usar? Toque em Sair. No jogo, use um apelido que não conte quem você é.
 
-O jogo pede um nome. Qual apelido não conta quem você é?
+O jogo pede um nome. Qual apelido dá menos pistas sobre você?
 
-A janela fechou, mas a conta ainda está aberta. O que falta?
+A janela fechou. A conta pode continuar aberta. O que falta?
 
 Esse nome conta quem você é e onde estuda. Procure um apelido.
 
-A conta ficou fechada, e o apelido não conta quem você é. Seus desenhos continuam guardados.
+Você saiu da conta e escolheu um apelido sem seu nome nem sua escola.

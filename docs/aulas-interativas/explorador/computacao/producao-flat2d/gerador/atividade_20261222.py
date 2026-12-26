@@ -115,15 +115,22 @@ ATIVIDADE = {
         explanation='O tablet tem câmera e é fácil de levar. O leitor lê as listrinhas e o computador procura o preço.',
     ),
     (8, 0): dict(
+        prompt='Toque na peça que envia a letra A.',
+        depois='A letra entrou. Onde ela pode aparecer?',
         hints=['Por qual peça uma letra entra?',
                'Em que parte a letra pode aparecer?'],
         ajuste='A câmera manda imagens. Qual peça manda letras?',
     ),
     (8, 1): dict(
+        prompt='Na campainha, qual peça recebe o toque?',
+        explanation='O botão recebe o toque e a caixa de som responde. Para ouvir, toque em Tocar sino.',
         hints=['Qual peça recebe o seu dedo?',
                'Qual peça toca o sino?'],
         ajuste='A tela de saída só mostra. Por onde o toque entra?',
         tente='Som é para os ouvidos. Qual saída faz barulho?',
+    ),
+    (8, 2): dict(
+        prompt='Para desenhar, qual peça acompanha a mão na mesa?',
     ),
     (9, 0): dict(
         prompt='Guarde quantas folhas o ramo tem.',
@@ -153,7 +160,7 @@ ATIVIDADE = {
         tente='Uma receita de bolo responde o que o coelho come?',
     ),
     (11, 1): dict(
-        prompt='Abra o livro na parte certa para conferir o palpite.',
+        prompt='O que cobre o corpo do coelho? Abra a parte certa do livro para conferir o palpite.',
         depois='Compare: qual resposta o livro confirma?',
         hints=['Veja o nome do animal no índice.',
                'Leia o que o livro diz sobre o corpo do coelho.'],
@@ -161,7 +168,7 @@ ATIVIDADE = {
         tente='O palpite diz uma coisa e o livro diz outra. Em qual você confia?',
     ),
     (12, 0): dict(
-        hints=['A foto é um pouco da sua colega. Quem decide se ela aparece?',
+        hints=['Quem aparece na foto? Você já sabe se ela quer ir para o mural?',
                'Ela disse não. O que pode ir no lugar da foto?'],
         ajuste='Ainda não sabemos se ela quer aparecer. O que fazer antes?',
         tente='Ela disse que não. A foto pode ir?',

@@ -30,12 +30,15 @@ export function Barra({
 /** A plaquinha na cor da matéria. O desenho existe na Faísca e no Explorador; o lugar, do Explorador em diante. */
 export function Placa({
   nome,
+  numero,
   lugar,
   cor,
   icone,
   nivel: Titulo = 'h1',
 }: {
   nome: ReactNode
+  /** O da parada no mapa, na Faísca, para quem ainda não lê o nome. */
+  numero?: number | null
   /** "Computação, nível básico" */
   lugar?: ReactNode
   cor: CorDeFuncao
@@ -45,6 +48,7 @@ export function Placa({
   return (
     <div className="kz-placa" style={tinta(cor)}>
       {icone ? <Ladrilho icone={icone} cor={cor} /> : null}
+      {numero ? <b className="kz-nome kz-placa__numero">{numero}</b> : null}
       <span className="kz-placa__texto">
         <Titulo className="kz-nome">{nome}</Titulo>
         {lugar ? <span className="kz-placa__lugar">{lugar}</span> : null}

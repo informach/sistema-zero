@@ -17,6 +17,7 @@ import { ZappyOuvirButton } from '../../zappy-ouvir-button'
 import { type FaiscaGameProps, useFaiscaDrag } from './faisca-game-kit'
 import { MaoDaDemonstracao } from './mao-da-demonstracao'
 import { FiguraPlano, PecasPlano, Preco } from './plano-pecas'
+import type { ExemploDaRodada } from './tela-do-jogo'
 
 type Config = FaiscaGameConfigOf<'planejamento'>
 const small =
@@ -538,6 +539,42 @@ function preview(step: EtapaDoPlano, frame: number) {
   }
   return { move: m, text }
 }
+/** O que está na mesa e o que o Zappy diz em cada um dos três quadros do exemplo. */
+function quadroDoExemplo(config: Config, parte: number, frame: number) {
+  const start = config.steps[parte]
+  if (!start) return null
+  const single = start.mode === 'escolha' && start.options.length === 1
+  const next = single ? config.steps[parte + 1] : undefined
+  const step = frame === 2 && next ? next : start
+  return { step, ...preview(step, frame === 2 && single ? (next ? 1 : 0) : frame) }
+}
+
+/** O "Ver como" da biblioteca: os mesmos três quadros, no palco. */
+export function exemploDoPlano(config: Config, parte: number): ExemploDaRodada {
+  const quadros = [0, 1, 2].flatMap((frame) => quadroDoExemplo(config, parte, frame) ?? [])
+  return {
+    falas: quadros.map(({ text }) => text),
+    tempo: 2900,
+    cena: ({ passo }) => {
+      const quadro = quadros[passo]
+      return quadro ? (
+        <div className="fp-stage-main">
+          <div className="fp-game" data-plano={quadro.step.mode} data-demo={passo}>
+            <Board
+              id="amostra"
+              step={quadro.step}
+              move={quadro.move}
+              disabled
+              onMove={() => undefined}
+            />
+            {quadro.step.mode === 'cesta' && <MaoDaDemonstracao className="fp-pointer" />}
+          </div>
+        </div>
+      ) : null
+    },
+  }
+}
+
 export function PlanoDemo({ config, initial = 0 }: { config: Config; initial?: number }) {
   const [frame, setFrame] = useState(0)
   const [running, run] = useState(true)
@@ -549,12 +586,9 @@ export function PlanoDemo({ config, initial = 0 }: { config: Config; initial?: n
     const timer = setTimeout(() => setFrame(frame + 1), 2900)
     return () => clearTimeout(timer)
   }, [running, frame])
-  const start = config.steps[initial]
-  if (!start) return null
-  const single = start.mode === 'escolha' && start.options.length === 1
-  const next = single ? config.steps[initial + 1] : undefined
-  const step = frame === 2 && next ? next : start
-  const { move, text } = preview(step, frame === 2 && single ? (next ? 1 : 0) : frame)
+  const quadro = quadroDoExemplo(config, initial, frame)
+  if (!quadro) return null
+  const { step, move, text } = quadro
   function go(n: number) {
     run(false)
     setFrame(n)

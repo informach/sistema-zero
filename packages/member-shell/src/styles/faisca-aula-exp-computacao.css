@@ -308,7 +308,8 @@
   border-radius: 10px;
   background: white;
 }
-.ix-regras {
+.ix-regras,
+.ix-convites {
   display: grid;
   gap: 10px;
   width: 100%;
@@ -356,8 +357,7 @@
 }
 .ix-desenho > svg,
 .ix-arquivo svg,
-.ix-monitor svg,
-.ix-ramo svg {
+.ix-monitor svg {
   width: clamp(36px, 10cqw, 75px);
   height: auto;
   color: #195290;
@@ -388,24 +388,18 @@
 .ix-monitor svg {
   max-width: 100%;
 }
-.ix-arquivo svg + svg {
-  position: absolute;
-  top: -8px;
-  right: -8px;
-  width: 38px;
-  fill: #ffdb44;
-}
 .ix-livro {
+  font-size: 0.88em;
+  gap: 9px;
+  line-height: 1.31;
   border-color: #b4722d;
   background: #fff9df;
   max-width: 360px;
 }
-.ix-ramo {
-  display: flex;
-}
-.ix-ramo svg {
-  fill: #81da93;
-  color: #19785f;
+.ix-clube .ix-desenho > .ix-horta {
+  width: min(51%, 166px);
+  height: auto;
+  max-height: 124px;
 }
 .ix-clube .ix-desenho > .ix-caixa {
   width: min(100%, 300px);
@@ -636,16 +630,22 @@
     #fff 6px 10px
   );
 }
-.ix-data {
+.ix-clube .ix-desenho .ix-data {
   display: flex;
-  gap: 8px;
+  gap: 6px;
+  flex-shrink: 0;
+  font-size: clamp(12px, 4.5cqw, 18px);
 }
-.ix-data span {
+.ix-clube .ix-data > span {
+  width: auto;
+  flex: none;
   display: grid;
   place-items: center;
   font-size: 0.85em;
 }
-.ix-data b {
+.ix-clube .ix-data b {
+  box-sizing: border-box;
+  width: max-content;
   min-width: 2.4em;
   padding: 8px 6px;
   border: 3px solid #395383;
@@ -793,23 +793,18 @@
   flex-wrap: wrap;
   min-height: 60px;
 }
-.ix-foto svg {
-  width: 32px;
-  height: 32px;
-  color: #6b4a2c;
+.ix-clube .ix-desenho > .ix-coelho {
+  width: clamp(64px, 22cqw, 136px);
+  flex: none;
 }
-.ix-foto .lucide-wheat {
-  color: #a06a00;
+.ix-clube .ix-foto > svg {
+  width: min(100%, 155px);
+  height: auto;
 }
-.ix-foto .lucide-carrot {
-  color: #cf5a12;
+.ix-clube .ix-foto > .ix-coelho {
+  width: min(70%, 84px);
 }
 /* O convite de agora, os botões dele e o mural. */
-.ix-convites {
-  display: grid;
-  gap: 10px;
-  width: 100%;
-}
 .ix-clube .ix-convites .ix-convite {
   margin: 0;
   padding: 8px 14px;
@@ -913,35 +908,25 @@
     grid-column: 2;
     grid-row: 2 / 4;
   }
-  .ix-clube .ix-lab > :is(.ix-lugares, .ix-previsao) {
-    grid-row: 3;
-  }
-  .ix-clube .ix-lab > :is(.ix-pecas, .ix-regras) {
-    grid-row: 4;
-  }
-  .ix-clube .ix-lab > .ix-aviso {
-    grid-row: 5;
-  }
-  .ix-clube .ix-lab > .ix-controles {
-    grid-row: 6;
-  }
-  .ix-clube .ix-oficina > .ix-convite {
+  .ix-clube .ix-oficina > .ix-convite,
+  .ix-clube .ix-lab > .ix-escolhas-ouvir {
     grid-row: 2;
   }
+  .ix-clube .ix-lab > :is(.ix-lugares, .ix-previsao),
   .ix-clube .ix-oficina > .ix-par.ix-editor {
     grid-row: 3;
   }
+  .ix-clube .ix-lab > :is(.ix-pecas, .ix-regras),
   .ix-clube .ix-oficina > .ix-trilha {
     grid-row: 4;
   }
+  .ix-clube .ix-lab > .ix-aviso,
   .ix-clube .ix-oficina > :is(.ix-par:not(.ix-editor), .ix-feito) {
     grid-row: 5;
   }
+  .ix-clube .ix-lab > .ix-controles,
   .ix-clube .ix-oficina > :is(.ix-ouvir, .ix-escolhas-ouvir) {
     grid-row: 6;
-  }
-  .ix-clube .ix-lab > .ix-escolhas-ouvir {
-    grid-row: 2;
   }
   .ix-clube .ix-lab > .ix-aviso {
     margin: 0;
@@ -983,11 +968,6 @@
   line-height: 1.52;
   font-weight: 650;
 }
-.ix-livro {
-  font-size: 0.88em;
-  gap: 9px;
-  line-height: 1.31;
-}
 .ix-livro > * + * {
   border-top: 1px solid #c79757;
   padding-top: 8px;
@@ -1011,31 +991,63 @@
   font-size: 0.88em;
 }
 .ix-versao {
+  display: inline-grid;
   position: relative;
 }
-.ix-clube .ix-versao svg + svg {
-  position: absolute;
-  right: -12px;
-  top: -7px;
-  fill: #ffcc4e;
-  width: 23px;
-}
-.ix-clube .ix-digital {
+.ix-clube :is(.ix-digital, .ix-sinal) {
   display: flex;
   align-items: center;
   justify-content: center;
   gap: 3px;
   width: min(100%, 320px);
 }
-.ix-clube .ix-digital > svg {
+.ix-clube :is(.ix-digital, .ix-sinal) > svg {
   width: 19%;
   height: auto;
   color: #144e90;
 }
-.ix-clube .ix-digital > svg.lucide-arrow-right {
+.ix-clube :is(.ix-digital, .ix-sinal) > svg.lucide-arrow-right {
   width: 10%;
   color: #22607c;
 }
-.ix-clube .ix-digital > svg:last-child {
+.ix-clube .ix-digital > svg:last-child,
+.ix-clube .ix-sinal > svg:nth-child(3) {
   width: 36%;
+}
+
+.ix-clube .ix-par button svg.ix-estampa,
+.ix-clube .ix-arquivo svg.ix-estampa {
+  width: clamp(54px, 12cqw, 80px);
+  height: auto;
+}
+.ix-clube .ix-versao svg + svg,
+.ix-clube .ix-arquivo svg + svg {
+  position: absolute;
+  width: 30px;
+  color: #975009;
+  fill: #ffcf35;
+  right: -15px;
+  top: -10px;
+}
+.ix-clube .ix-desenho > .ix-retrato {
+  width: min(48%, 156px);
+  height: auto;
+  flex: none;
+}
+.ix-clube .ix-pedido {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  border: 3px solid #8a4b21;
+  background: #fff0c9;
+  color: #482d18;
+  border-radius: 22px 22px 22px 4px;
+  padding: 14px;
+  max-width: 340px;
+}
+.ix-clube .ix-pedido svg {
+  width: 44px;
+  height: auto;
+  flex: none;
+  fill: #ffcd46;
 }
