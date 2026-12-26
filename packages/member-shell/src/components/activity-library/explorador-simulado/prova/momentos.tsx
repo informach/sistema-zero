@@ -492,20 +492,34 @@ export function PeDoResultado({
 /** "Mostrar o tempo": o relógio só aparece se a pessoa pedir. */
 export function BotaoDoTempo({
   aVista,
-  curto,
-  children,
+  minutos,
+  de,
+  tamanho,
   onAlternar,
-}: Readonly<{ aVista: boolean; curto?: string; children: string; onAlternar: () => void }>) {
+}: Readonly<{
+  aVista: boolean
+  /** Os minutos de agora; null antes de começar. */
+  minutos: number | null
+  /** Os minutos da prova. */
+  de: number
+  tamanho: TamanhoDaTela
+  onAlternar: () => void
+}>) {
+  const texto = !aVista
+    ? 'Mostrar o tempo'
+    : minutos === null
+      ? 'Tempo à vista'
+      : `${minutos} min de ${de}`
   return (
     <BotaoComFigura
       icone={Clock}
       cor="cinza"
       aria-pressed={aVista}
       data-tempo-na-barra=""
-      emPeNoCelular={curto}
+      aria-label={texto}
       onClick={onAlternar}
     >
-      {children}
+      {!aVista && tamanho === 'celular' ? 'Tempo' : texto}
     </BotaoComFigura>
   )
 }

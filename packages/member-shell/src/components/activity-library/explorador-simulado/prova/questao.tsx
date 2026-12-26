@@ -33,12 +33,15 @@ export function BalaoDaProva({
   leitura,
   pose = 'speaking',
   aviso,
+  dica,
   children,
 }: Readonly<{
   leitura: Leitura
   pose?: ZappyExpression
   /** "Não deu para guardar agora." */
   aviso?: string | null
+  /** O que a pessoa precisa saber agora: "Responda primeiro. Depois diga se conferiu." */
+  dica?: string | null
   children: ReactNode
 }>) {
   return (
@@ -46,7 +49,9 @@ export function BalaoDaProva({
       largo
       quem={<Zappy pose={aviso ? 'thinking' : pose} />}
       ouvir={<OuvirDaProva {...leitura} />}
-      resposta={aviso ? { tipo: 'quase', texto: aviso } : null}
+      resposta={
+        aviso ? { tipo: 'quase', texto: aviso } : dica ? { tipo: 'dica', texto: dica } : null
+      }
     >
       {children}
     </Balao>
