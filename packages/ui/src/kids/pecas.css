@@ -8475,6 +8475,12 @@
     }
   }
   @container kz-jogo (width < 40rem) {
+    .kz-conta-do-mapa {
+      flex-wrap: wrap;
+      justify-content: center;
+      max-width: 100%;
+      row-gap: 0.125rem;
+    }
     .kz-conta-do-mapa:not([data-band="faisca"] *) > .kz-conta-do-mapa__materia {
       display: inline;
     }

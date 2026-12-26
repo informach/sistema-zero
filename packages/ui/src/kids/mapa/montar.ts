@@ -276,8 +276,9 @@ export function montarMapa(pedido: PedidoDoMapa): MapaMontado {
           pontos.push({ x: meio, y: alto + 26 + P / 2, numero: Number.POSITIVE_INFINITY })
           ondeFim = { x: meio, y: alto + 26, largura: 210, agora: agora === 'fim' && !fim.feito }
           if (agora === 'fim') {
-            const lado = zappy * 1.05
-            ondeZappy = { x: meio + P / 2 + 14, y: alto + 26 + P - lado, lado }
+            const x = meio + P / 2 + 14
+            const lado = Math.min(zappy * 1.05, Math.max(0, W - x - 8))
+            ondeZappy = { x, y: alto + 26 + P - lado, lado }
           }
         }
         base = Math.max(base, alto + h + 40)

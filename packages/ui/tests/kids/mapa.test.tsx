@@ -13,7 +13,7 @@ import {
 } from '../../src/kids/mapa'
 
 const MATERIAS: Materia[] = ['matematica', 'financas', 'computacao']
-const LARGURAS = [360, 390, 640, 820, 1024, 1160, 1600]
+const LARGURAS = [320, 360, 390, 640, 820, 1024, 1160, 1600]
 
 /** Uma biblioteca com `grupos` lugares, com nomes de tamanho parecido com os de verdade. */
 function lugaresDe(grupos: readonly number[], feitas = 0, extras = {}): LugarDoMapa[] {
@@ -90,6 +90,24 @@ describe('montarMapa', () => {
         expect(zappy).not.toBeNull()
         expect((zappy?.x ?? -1) >= 0 && (zappy?.x ?? 0) + (zappy?.lado ?? 0) <= largura).toBe(true)
       }
+  })
+
+  test('o personagem ao lado da prova final respeita a borda do celular', () => {
+    for (const largura of LARGURAS) {
+      const { zappy } = montarMapa({
+        banda: 'explorador',
+        materia: 'matematica',
+        largura,
+        lugares: lugaresDe([5, 5, 5], 15),
+        agora: 'fim',
+        fim: FINAL,
+      })
+      expect(zappy).not.toBeNull()
+      if (zappy) {
+        expect(zappy.lado).toBeGreaterThan(0)
+        expect(zappy.x + zappy.lado).toBeLessThanOrEqual(largura)
+      }
+    }
   })
 
   test('o Zappy não cobre a bola nem o número da parada vizinha', () => {

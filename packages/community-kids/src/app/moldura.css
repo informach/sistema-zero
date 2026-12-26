@@ -252,6 +252,57 @@
   .kz-festa-quadro .kz-familia {
     height: calc(var(--fx-espera) * 0.85);
   }
+  [data-band="faisca"] .kz-festa-do-mapa .kz-festa__miolo {
+    max-width: 64rem;
+  }
+  .kz-festa-do-mapa .kz-festa-quadro {
+    grid-template-columns: minmax(0, 3fr) minmax(0, 1fr);
+    align-items: center;
+    width: min(100%, 44rem);
+    padding: var(--fx-vao);
+  }
+  .kz-festa-do-mapa .kz-festa-quadro .kz-figura,
+  .kz-festa-do-mapa .kz-festa-quadro .kz-familia {
+    width: 100%;
+    height: auto;
+  }
+  .kz-festa-do-mapa .kz-festa-quadro .kz-figura {
+    aspect-ratio: 1;
+  }
+  @media (height <= 42rem) {
+    .kz-festa-do-mapa {
+      padding-block: var(--fx-vao);
+    }
+    .kz-festa-do-mapa .kz-festa-quadro {
+      width: min(100%, 64dvh);
+      padding: calc(var(--fx-vao) * 0.6);
+    }
+    .kz-festa-do-mapa .kz-festa__miolo > .kz-figura {
+      width: min(calc(var(--fx-zappy) * var(--kz-vezes)), 22dvh);
+      height: auto;
+      aspect-ratio: 1;
+    }
+  }
+  .kz-festa-do-mapa .kz-ganhos .kz-apoio {
+    display: inline;
+    color: inherit;
+  }
+  :is([data-band="explorador"], [data-band="construtor"], [data-band="inventor"])
+    .kz-festa-do-mapa
+    .kz-ganhos
+    > li {
+    background: color-mix(in srgb, var(--kz-branco) 16%, transparent);
+    color: var(--kz-branco);
+  }
+  .kz-festa-do-mapa .kz-ganhos .kz-ladrilho {
+    color: var(--kz-amarelo);
+  }
+  :is([data-band="arquiteto"], [data-band="visionario"], [data-band="realizador"])
+    .kz-festa-do-mapa
+    .kz-ganhos
+    .kz-ladrilho {
+    display: none;
+  }
   .kz-festa-capa {
     width: calc(var(--fx-espera) * 1.4);
     max-width: 100%;
