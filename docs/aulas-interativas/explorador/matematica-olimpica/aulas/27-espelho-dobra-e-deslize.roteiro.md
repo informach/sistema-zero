@@ -33,7 +33,7 @@
 **Fala para ElevenLabs:**
 
 ```text
-[upbeat, welcoming voice] A Debinha pintou meia borboleta num papel quadriculado e quer a outra metade. [curious] Esta asa termina a três casas da linha. Onde ela termina do outro lado? [short pause] [confident, clear, unhurried voice] Conto da linha até a asa: uma, duas, três. Do outro lado, conto três também. [pleased, lively voice] É a mesma distância, do outro lado da linha. A borboleta ficou inteira! [curious] Então é só copiar igualzinho do lado? [engaging, energetic, conversational voice] Quase, Zappy: o espelho troca a esquerda pela direita. Copiar igual, sem virar, é deslizar. É como olhar uma árvore numa poça de água: do outro lado da borda, tudo aparece virado. [upbeat, encouraging voice] Encoste as palmas das mãos: uma é o espelho da outra. [short pause] Agora clique em Próxima parte.
+[upbeat, welcoming voice] A Debinha pintou meia borboleta num papel quadriculado e quer a outra metade. [curious] Esta asa termina a três casas da linha. Onde ela termina do outro lado? [short pause] [confident, clear, unhurried voice] Conto da linha até a asa: uma, duas, três. Do outro lado, conto três também. [pleased, lively voice] É a mesma distância, do outro lado da linha. A borboleta ficou inteira! [curious] Então é só copiar igualzinho do lado? [engaging, energetic, conversational voice] Quase, Zappy: o espelho troca a esquerda pela direita. Copiar igual, sem virar, é deslizar. É como olhar uma árvore numa poça de água: do outro lado da borda, tudo aparece virado. [upbeat, encouraging voice] Encoste as palmas das mãos: uma é o espelho da outra. [short pause] Uma palma fica de frente para a outra.
 ```
 
 ## Parte 2 · O papel dobrado
@@ -45,7 +45,7 @@
 **Fala para ElevenLabs:**
 
 ```text
-[thoughtful] No espelho, cada casa fica à mesma distância da linha. [upbeat, welcoming voice] O Dedé dobrou um papel ao meio e fez um furo. [interested, animated voice] Vou abrir para ver! [curious] Quantos furos vão aparecer no papel aberto? [short pause] [confident, clear, unhurried voice] O papel dobrado tem duas camadas. O furo passa pelas duas camadas. [pleased, lively voice] Aberto, aparecem dois furos, um de cada lado da dobra, à mesma distância. [engaging, energetic, conversational voice] A dobra funciona como o espelho. Essa linha se chama eixo de simetria. [upbeat, encouraging voice] Agora é a sua vez: a linha rosa é o espelho. Pinte o outro lado da figura. [curious] Qual casa da figura está mais perto da linha? [short pause] [upbeat, encouraging voice] Para descobrir, clique em Próxima parte.
+[thoughtful] No espelho, cada casa fica à mesma distância da linha. [upbeat, welcoming voice] O Dedé dobrou um papel ao meio e fez um furo. [interested, animated voice] Vou abrir para ver! [curious] Quantos furos vão aparecer no papel aberto? [short pause] [confident, clear, unhurried voice] O papel dobrado tem duas camadas. O furo passa pelas duas camadas. [pleased, lively voice] Aberto, aparecem dois furos, um de cada lado da dobra, à mesma distância. [engaging, energetic, conversational voice] A dobra funciona como o espelho. Essa linha se chama eixo de simetria. [upbeat, encouraging voice] Agora é a sua vez: a linha rosa é o espelho. Pinte o outro lado da figura. [curious] Qual casa da figura está mais perto da linha? [short pause] [upbeat, encouraging voice] Observe a distância até a linha e procure a mesma distância do outro lado.
 ```
 
 ## Faça você

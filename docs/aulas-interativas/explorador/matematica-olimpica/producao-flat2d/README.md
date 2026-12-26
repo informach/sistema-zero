@@ -1,6 +1,6 @@
 # Matemática do Explorador em flat 2D: o acervo da produção
 
-Curso **Detetives dos números e das formas** (Explorador, 7 e 8 anos): 32 aulas, 79 clipes, cerca de 73 minutos de vídeo (4.399 s estimados pela fala, com as 162 pausas de participação; o tempo real vem do áudio gerado). O contrato de produção é o [Storyboard para produção no EdiSVG](../../../../propostas/aulas-animadas-2026-12-21/STORYBOARD-EDISVG.md); a direção visual é a da [proposta de aulas animadas](../../../../propostas/aulas-animadas-2026-12-21/index.html). O review pedagógico e o que mudou estão em [REVIEW.md](REVIEW.md).
+Curso **Detetives dos números e das formas** (Explorador, 7 e 8 anos): 32 aulas, 79 clipes, cerca de 75 minutos de vídeo (4.525 s estimados pela fala, com as 162 pausas de participação; o tempo real vem do áudio gerado). O contrato de produção é o [Storyboard para produção no EdiSVG](../../../../propostas/aulas-animadas-2026-12-21/STORYBOARD-EDISVG.md); a direção visual é a da [proposta de aulas animadas](../../../../propostas/aulas-animadas-2026-12-21/index.html). O review pedagógico e o que mudou estão em [REVIEW.md](REVIEW.md). A [revisão de produção](REVISAO-DE-PRODUCAO.md) acompanha os testes e as entregas.
 
 | Arquivo | O que tem |
 | --- | --- |

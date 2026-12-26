@@ -25,7 +25,7 @@ Duração estimada: 54 s (pela fala, com as pausas) · Elenco: Helena, Debinha c
 
 ## Clipe video-31-aplicar · O gráfico responde perguntas
 
-Duração estimada: 77 s (pela fala, com as pausas) · Elenco: Helena, Dedé criança, Zappy · Cenário: `sala-mesa` · Figurino: Helena `helena-aula`, Dedé criança `dede-casa`
+Duração estimada: 79 s (pela fala, com as pausas) · Elenco: Helena, Dedé criança, Zappy · Cenário: `sala-mesa` · Figurino: Helena `helena-aula`, Dedé criança `dede-casa`
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |

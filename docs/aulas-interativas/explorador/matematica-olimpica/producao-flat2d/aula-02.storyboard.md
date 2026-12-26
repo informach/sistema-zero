@@ -6,7 +6,7 @@ Fala completa e Na tela: [roteiro da aula](../aulas/02-sequencias-iniciais.rotei
 
 ## Clipe video-2-ideia · Entre os números ficam os saltos
 
-Duração estimada: 53 s (pela fala, com as pausas) · Elenco: Helena, Debinha criança, Zappy · Cenário: `escada-do-predio` · Figurino: Helena `helena-aula`, Debinha criança `debinha-jardineira`
+Duração estimada: 54 s (pela fala, com as pausas) · Elenco: Helena, Debinha criança, Zappy · Cenário: `escada-do-predio` · Figurino: Helena `helena-aula`, Debinha criança `debinha-jardineira`
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -28,7 +28,7 @@ Duração estimada: 53 s (pela fala, com as pausas) · Elenco: Helena, Debinha c
 
 ## Clipe video-2-ideia-1 · O bloco que volta
 
-Duração estimada: 60 s (pela fala, com as pausas) · Elenco: Helena, Dedé criança · Cenário: `quintal-festa-junina` · Figurino: Helena `helena-aula`, Dedé criança `dede-junino`
+Duração estimada: 62 s (pela fala, com as pausas) · Elenco: Helena, Dedé criança · Cenário: `quintal-festa-junina` · Figurino: Helena `helena-aula`, Dedé criança `dede-junino`
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -48,7 +48,7 @@ Duração estimada: 60 s (pela fala, com as pausas) · Elenco: Helena, Dedé cri
 
 ## Clipe video-2-conferir · Olho no engano: dois tipos, três no bloco
 
-Duração estimada: 40 s (pela fala, com as pausas) · Elenco: Helena, Dedé criança, Debinha criança · Cenário: `mesa-da-cozinha` · Figurino: Helena `helena-aula`, Dedé criança `dede-casa`, Debinha criança `debinha-casa`
+Duração estimada: 42 s (pela fala, com as pausas) · Elenco: Helena, Dedé criança, Debinha criança · Cenário: `mesa-da-cozinha` · Figurino: Helena `helena-aula`, Dedé criança `dede-casa`, Debinha criança `debinha-casa`
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |

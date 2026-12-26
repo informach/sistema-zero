@@ -6,7 +6,7 @@ Fala completa e Na tela: [roteiro da aula](../aulas/01-contar-e-comparar.roteiro
 
 ## Clipe video-1-ideia · Dez soltas viram um pacote
 
-Duração estimada: 104 s (pela fala, com as pausas) · Elenco: Helena, Dedé criança, Zappy · Cenário: `sala-mesa` · Figurino: Helena `helena-aula`, Dedé criança `dede-casa`
+Duração estimada: 105 s (pela fala, com as pausas) · Elenco: Helena, Dedé criança, Zappy · Cenário: `sala-mesa` · Figurino: Helena `helena-aula`, Dedé criança `dede-casa`
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -33,7 +33,7 @@ Duração estimada: 104 s (pela fala, com as pausas) · Elenco: Helena, Dedé cr
 
 ## Clipe video-1-ideia-1 · A casa da esquerda vale mais
 
-Duração estimada: 76 s (pela fala, com as pausas) · Elenco: Helena, Dedé criança, Debinha criança · Cenário: `sala-tapete` · Figurino: Helena `helena-aula`, Dedé criança `dede-casa`, Debinha criança `debinha-jardineira`
+Duração estimada: 84 s (pela fala, com as pausas) · Elenco: Helena, Dedé criança, Debinha criança · Cenário: `sala-tapete` · Figurino: Helena `helena-aula`, Dedé criança `dede-casa`, Debinha criança `debinha-jardineira`
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -55,7 +55,7 @@ Duração estimada: 76 s (pela fala, com as pausas) · Elenco: Helena, Dedé cri
 
 ## Clipe video-1-conferir · Olho no engano: o que cada número conta
 
-Duração estimada: 48 s (pela fala, com as pausas) · Elenco: Helena, Dedé criança · Cenário: `mesa-da-festa` · Figurino: Helena `helena-aula`, Dedé criança `dede-festa`
+Duração estimada: 50 s (pela fala, com as pausas) · Elenco: Helena, Dedé criança · Cenário: `mesa-da-festa` · Figurino: Helena `helena-aula`, Dedé criança `dede-festa`
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |

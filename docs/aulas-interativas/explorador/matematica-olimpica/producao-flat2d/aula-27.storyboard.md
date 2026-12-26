@@ -6,7 +6,7 @@ Fala completa e Na tela: [roteiro da aula](../aulas/27-espelho-dobra-e-deslize.r
 
 ## Clipe video-27-ideia · O outro lado do espelho
 
-Duração estimada: 52 s (pela fala, com as pausas) · Elenco: Helena, Debinha criança, Zappy · Cenário: `quarto-da-debinha` · Figurino: Helena `helena-aula`, Debinha criança `debinha-casa`
+Duração estimada: 53 s (pela fala, com as pausas) · Elenco: Helena, Debinha criança, Zappy · Cenário: `quarto-da-debinha` · Figurino: Helena `helena-aula`, Debinha criança `debinha-casa`
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -27,7 +27,7 @@ Duração estimada: 52 s (pela fala, com as pausas) · Elenco: Helena, Debinha c
 
 ## Clipe video-27-aplicar · O papel dobrado
 
-Duração estimada: 48 s (pela fala, com as pausas) · Elenco: Helena, Dedé criança · Cenário: `sala-mesa` · Figurino: Helena `helena-aula`, Dedé criança `dede-casa`
+Duração estimada: 52 s (pela fala, com as pausas) · Elenco: Helena, Dedé criança · Cenário: `sala-mesa` · Figurino: Helena `helena-aula`, Dedé criança `dede-casa`
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |

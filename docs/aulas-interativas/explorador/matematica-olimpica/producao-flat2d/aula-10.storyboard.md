@@ -6,7 +6,7 @@ Fala completa e Na tela: [roteiro da aula](../aulas/10-caminhos.roteiro.md). As 
 
 ## Clipe video-10-ideia · A curva não deixa mais longe
 
-Duração estimada: 50 s (pela fala, com as pausas) · Elenco: Helena, Dedé criança · Cenário: `mapa-do-bairro` · Figurino: Helena `helena-aula`, Dedé criança `dede-casa`
+Duração estimada: 53 s (pela fala, com as pausas) · Elenco: Helena, Dedé criança · Cenário: `mapa-do-bairro` · Figurino: Helena `helena-aula`, Dedé criança `dede-casa`
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -25,7 +25,7 @@ Duração estimada: 50 s (pela fala, com as pausas) · Elenco: Helena, Dedé cri
 
 ## Clipe video-10-ideia-1 · Todos os caminhos, sem esquecer nenhum
 
-Duração estimada: 50 s (pela fala, com as pausas) · Elenco: Helena, Debinha criança · Cenário: `mapa-do-bairro` · Figurino: Helena `helena-aula`, Debinha criança `debinha-jardineira`
+Duração estimada: 52 s (pela fala, com as pausas) · Elenco: Helena, Debinha criança · Cenário: `mapa-do-bairro` · Figurino: Helena `helena-aula`, Debinha criança `debinha-jardineira`
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -44,7 +44,7 @@ Duração estimada: 50 s (pela fala, com as pausas) · Elenco: Helena, Debinha c
 
 ## Clipe video-10-conferir · Olho no engano: bolinhas ou riscos?
 
-Duração estimada: 39 s (pela fala, com as pausas) · Elenco: Helena, Dedé criança · Cenário: `sala-mesa` · Figurino: Helena `helena-aula`, Dedé criança `dede-casa`
+Duração estimada: 36 s (pela fala, com as pausas) · Elenco: Helena, Dedé criança · Cenário: `sala-mesa` · Figurino: Helena `helena-aula`, Dedé criança `dede-casa`
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |

@@ -6,7 +6,7 @@ Fala completa e Na tela: [roteiro da aula](../aulas/05-medir-e-comparar.roteiro.
 
 ## Clipe video-5-ideia · Conte os espaços, não o número do fim
 
-Duração estimada: 51 s (pela fala, com as pausas) · Elenco: Helena, Dedé criança, Zappy · Cenário: `mesa-da-cozinha` · Figurino: Helena `helena-aula`, Dedé criança `dede-casa`
+Duração estimada: 53 s (pela fala, com as pausas) · Elenco: Helena, Dedé criança, Zappy · Cenário: `mesa-da-cozinha` · Figurino: Helena `helena-aula`, Dedé criança `dede-casa`
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -28,7 +28,7 @@ Duração estimada: 51 s (pela fala, com as pausas) · Elenco: Helena, Dedé cri
 
 ## Clipe video-5-ideia-1 · Mesma unidade para comparar
 
-Duração estimada: 59 s (pela fala, com as pausas) · Elenco: Helena, Debinha criança, Dedé criança · Cenário: `praca` · Figurino: Helena `helena-aula`, Debinha criança `debinha-jardineira`, Dedé criança `dede-frio`
+Duração estimada: 61 s (pela fala, com as pausas) · Elenco: Helena, Debinha criança, Dedé criança · Cenário: `praca` · Figurino: Helena `helena-aula`, Debinha criança `debinha-jardineira`, Dedé criança `dede-frio`
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -49,7 +49,7 @@ Duração estimada: 59 s (pela fala, com as pausas) · Elenco: Helena, Debinha c
 
 ## Clipe video-5-conferir · Olho no engano: a mesa não cresceu
 
-Duração estimada: 40 s (pela fala, com as pausas) · Elenco: Helena, Dedé criança · Cenário: `mesa-da-cozinha` · Figurino: Helena `helena-aula`, Dedé criança `dede-casa`
+Duração estimada: 41 s (pela fala, com as pausas) · Elenco: Helena, Dedé criança · Cenário: `mesa-da-cozinha` · Figurino: Helena `helena-aula`, Dedé criança `dede-casa`
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |

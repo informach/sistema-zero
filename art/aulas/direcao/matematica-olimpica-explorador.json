@@ -9,7 +9,7 @@
       "clipe": "video-1-ideia",
       "aula": 1,
       "titulo": "Dez soltas viram um pacote",
-      "duracaoEstimadaS": 104,
+      "duracaoEstimadaS": 105,
       "elenco": ["helena", "dede-crianca", "zappy"],
       "figurino": {
         "helena": "helena-aula",
@@ -269,7 +269,7 @@
       "clipe": "video-1-ideia-1",
       "aula": 1,
       "titulo": "A casa da esquerda vale mais",
-      "duracaoEstimadaS": 76,
+      "duracaoEstimadaS": 84,
       "elenco": ["helena", "dede-crianca", "debinha-crianca"],
       "figurino": {
         "helena": "helena-aula",
@@ -499,7 +499,7 @@
       "clipe": "video-1-conferir",
       "aula": 1,
       "titulo": "Olho no engano: o que cada número conta",
-      "duracaoEstimadaS": 48,
+      "duracaoEstimadaS": 50,
       "elenco": ["helena", "dede-crianca"],
       "figurino": {
         "helena": "helena-aula",
@@ -634,7 +634,7 @@
       "clipe": "video-2-ideia",
       "aula": 2,
       "titulo": "Entre os números ficam os saltos",
-      "duracaoEstimadaS": 53,
+      "duracaoEstimadaS": 54,
       "elenco": ["helena", "debinha-crianca", "zappy"],
       "figurino": {
         "helena": "helena-aula",
@@ -784,7 +784,7 @@
       "clipe": "video-2-ideia-1",
       "aula": 2,
       "titulo": "O bloco que volta",
-      "duracaoEstimadaS": 60,
+      "duracaoEstimadaS": 62,
       "elenco": ["helena", "dede-crianca"],
       "figurino": {
         "helena": "helena-aula",
@@ -951,7 +951,7 @@
       "clipe": "video-2-conferir",
       "aula": 2,
       "titulo": "Olho no engano: dois tipos, três no bloco",
-      "duracaoEstimadaS": 40,
+      "duracaoEstimadaS": 42,
       "elenco": ["helena", "dede-crianca", "debinha-crianca"],
       "figurino": {
         "helena": "helena-aula",
@@ -1100,7 +1100,7 @@
       "clipe": "video-3-ideia",
       "aula": 3,
       "titulo": "De cima aparece o escondido",
-      "duracaoEstimadaS": 54,
+      "duracaoEstimadaS": 56,
       "elenco": ["helena", "dede-crianca"],
       "figurino": {
         "helena": "helena-aula",
@@ -1277,7 +1277,7 @@
       "clipe": "video-3-ideia-1",
       "aula": 3,
       "titulo": "Cada torre tem a sua altura",
-      "duracaoEstimadaS": 60,
+      "duracaoEstimadaS": 62,
       "elenco": ["helena", "debinha-crianca", "zappy"],
       "figurino": {
         "helena": "helena-aula",
@@ -1635,7 +1635,7 @@
       "clipe": "video-4-ideia",
       "aula": 4,
       "titulo": "O pedaço que falta",
-      "duracaoEstimadaS": 50,
+      "duracaoEstimadaS": 52,
       "elenco": ["helena", "debinha-crianca"],
       "figurino": {
         "helena": "helena-aula",
@@ -1775,7 +1775,7 @@
       "clipe": "video-4-ideia-1",
       "aula": 4,
       "titulo": "Partes iguais e as soltas",
-      "duracaoEstimadaS": 61,
+      "duracaoEstimadaS": 64,
       "elenco": ["helena", "dede-crianca"],
       "figurino": {
         "helena": "helena-aula",
@@ -1930,7 +1930,7 @@
       "clipe": "video-4-conferir",
       "aula": 4,
       "titulo": "Olho no engano: o desenho que não mostra",
-      "duracaoEstimadaS": 52,
+      "duracaoEstimadaS": 49,
       "elenco": ["helena", "dede-crianca", "debinha-crianca"],
       "figurino": {
         "helena": "helena-aula",
@@ -2086,7 +2086,7 @@
       "clipe": "video-5-ideia",
       "aula": 5,
       "titulo": "Conte os espaços, não o número do fim",
-      "duracaoEstimadaS": 51,
+      "duracaoEstimadaS": 53,
       "elenco": ["helena", "dede-crianca", "zappy"],
       "figurino": {
         "helena": "helena-aula",
@@ -2242,7 +2242,7 @@
       "clipe": "video-5-ideia-1",
       "aula": 5,
       "titulo": "Mesma unidade para comparar",
-      "duracaoEstimadaS": 59,
+      "duracaoEstimadaS": 61,
       "elenco": ["helena", "debinha-crianca", "dede-crianca"],
       "figurino": {
         "helena": "helena-aula",
@@ -2441,7 +2441,7 @@
       "clipe": "video-5-conferir",
       "aula": 5,
       "titulo": "Olho no engano: a mesa não cresceu",
-      "duracaoEstimadaS": 40,
+      "duracaoEstimadaS": 41,
       "elenco": ["helena", "dede-crianca"],
       "figurino": {
         "helena": "helena-aula",
@@ -2557,7 +2557,7 @@
       "clipe": "video-6-ideia",
       "aula": 6,
       "titulo": "Passo a passo até o tesouro",
-      "duracaoEstimadaS": 61,
+      "duracaoEstimadaS": 64,
       "elenco": ["helena", "dede-crianca"],
       "figurino": {
         "helena": "helena-aula",
@@ -2704,7 +2704,7 @@
       "clipe": "video-6-ideia-1",
       "aula": 6,
       "titulo": "A direita de quem está de frente",
-      "duracaoEstimadaS": 55,
+      "duracaoEstimadaS": 58,
       "elenco": ["helena", "debinha-crianca", "zappy"],
       "figurino": {
         "helena": "helena-aula",
@@ -2881,7 +2881,7 @@
       "clipe": "video-6-conferir",
       "aula": 6,
       "titulo": "Olho no engano: a direita de quem?",
-      "duracaoEstimadaS": 51,
+      "duracaoEstimadaS": 54,
       "elenco": ["helena", "dede-crianca", "debinha-crianca"],
       "figurino": {
         "helena": "helena-aula",
@@ -3045,7 +3045,7 @@
       "clipe": "video-7-ideia",
       "aula": 7,
       "titulo": "Um sabor de cada vez",
-      "duracaoEstimadaS": 54,
+      "duracaoEstimadaS": 55,
       "elenco": ["helena", "debinha-crianca"],
       "figurino": {
         "helena": "helena-aula",
@@ -3198,7 +3198,7 @@
       "clipe": "video-7-ideia-1",
       "aula": 7,
       "titulo": "A combinação que não vale",
-      "duracaoEstimadaS": 49,
+      "duracaoEstimadaS": 52,
       "elenco": ["helena", "dede-crianca"],
       "figurino": {
         "helena": "helena-aula",
@@ -3364,7 +3364,7 @@
       "clipe": "video-7-conferir",
       "aula": 7,
       "titulo": "Olho no engano: somar peças não conta roupas",
-      "duracaoEstimadaS": 44,
+      "duracaoEstimadaS": 41,
       "elenco": ["helena", "dede-crianca"],
       "figurino": {
         "helena": "helena-aula",
@@ -3506,7 +3506,7 @@
       "clipe": "video-8-ideia",
       "aula": 8,
       "titulo": "O nome diz o que a barra conta",
-      "duracaoEstimadaS": 47,
+      "duracaoEstimadaS": 45,
       "elenco": ["helena", "debinha-crianca"],
       "figurino": {
         "helena": "helena-aula",
@@ -3651,7 +3651,7 @@
       "clipe": "video-8-ideia-1",
       "aula": 8,
       "titulo": "Só muda a barra que mudou",
-      "duracaoEstimadaS": 52,
+      "duracaoEstimadaS": 54,
       "elenco": ["helena", "debinha-crianca"],
       "figurino": {
         "helena": "helena-aula",
@@ -3809,7 +3809,7 @@
       "clipe": "video-8-conferir",
       "aula": 8,
       "titulo": "Olho no engano: contar duas vezes",
-      "duracaoEstimadaS": 48,
+      "duracaoEstimadaS": 49,
       "elenco": ["helena", "dede-crianca"],
       "figurino": {
         "helena": "helena-aula",
@@ -3974,7 +3974,7 @@
       "clipe": "video-9-ideia",
       "aula": 9,
       "titulo": "Dois iguais, cada um com a sua parte",
-      "duracaoEstimadaS": 56,
+      "duracaoEstimadaS": 59,
       "elenco": ["helena", "dede-crianca"],
       "figurino": {
         "helena": "helena-aula",
@@ -4107,7 +4107,7 @@
       "clipe": "video-9-ideia-1",
       "aula": 9,
       "titulo": "Tirar o mesmo dos dois lados",
-      "duracaoEstimadaS": 66,
+      "duracaoEstimadaS": 67,
       "elenco": ["helena", "debinha-crianca"],
       "figurino": {
         "helena": "helena-aula",
@@ -4280,7 +4280,7 @@
       "clipe": "video-9-conferir",
       "aula": 9,
       "titulo": "Olho no engano: balança torta não é igual",
-      "duracaoEstimadaS": 42,
+      "duracaoEstimadaS": 40,
       "elenco": ["helena", "dede-crianca"],
       "figurino": {
         "helena": "helena-aula",
@@ -4430,7 +4430,7 @@
       "clipe": "video-10-ideia",
       "aula": 10,
       "titulo": "A curva não deixa mais longe",
-      "duracaoEstimadaS": 50,
+      "duracaoEstimadaS": 53,
       "elenco": ["helena", "dede-crianca"],
       "figurino": {
         "helena": "helena-aula",
@@ -4577,7 +4577,7 @@
       "clipe": "video-10-ideia-1",
       "aula": 10,
       "titulo": "Todos os caminhos, sem esquecer nenhum",
-      "duracaoEstimadaS": 50,
+      "duracaoEstimadaS": 52,
       "elenco": ["helena", "debinha-crianca"],
       "figurino": {
         "helena": "helena-aula",
@@ -4706,7 +4706,7 @@
       "clipe": "video-10-conferir",
       "aula": 10,
       "titulo": "Olho no engano: bolinhas ou riscos?",
-      "duracaoEstimadaS": 39,
+      "duracaoEstimadaS": 36,
       "elenco": ["helena", "dede-crianca"],
       "figurino": {
         "helena": "helena-aula",
@@ -4850,7 +4850,7 @@
       "clipe": "video-11-ideia",
       "aula": 11,
       "titulo": "Girar a peça para caber",
-      "duracaoEstimadaS": 62,
+      "duracaoEstimadaS": 64,
       "elenco": ["helena", "debinha-crianca", "zappy"],
       "figurino": {
         "helena": "helena-aula",
@@ -4990,7 +4990,7 @@
       "clipe": "video-11-ideia-1",
       "aula": 11,
       "titulo": "Linha por linha",
-      "duracaoEstimadaS": 48,
+      "duracaoEstimadaS": 49,
       "elenco": ["helena", "dede-crianca"],
       "figurino": {
         "helena": "helena-aula",
@@ -5158,7 +5158,7 @@
       "clipe": "video-11-conferir",
       "aula": 11,
       "titulo": "Olho no engano: mesmo tanto, outra forma",
-      "duracaoEstimadaS": 43,
+      "duracaoEstimadaS": 44,
       "elenco": ["helena", "debinha-crianca"],
       "figurino": {
         "helena": "helena-aula",
@@ -5465,7 +5465,7 @@
       "clipe": "video-12-ideia-1",
       "aula": 12,
       "titulo": "Contar saltos sem desenhar tudo",
-      "duracaoEstimadaS": 71,
+      "duracaoEstimadaS": 73,
       "elenco": ["helena", "dede-crianca"],
       "figurino": {
         "helena": "helena-aula",
@@ -5638,7 +5638,7 @@
       "clipe": "video-12-conferir",
       "aula": 12,
       "titulo": "Olho no engano: número da figura não é quantidade",
-      "duracaoEstimadaS": 45,
+      "duracaoEstimadaS": 43,
       "elenco": ["helena", "dede-crianca", "debinha-crianca"],
       "figurino": {
         "helena": "helena-aula",
@@ -5790,7 +5790,7 @@
       "clipe": "video-13-ideia",
       "aula": 13,
       "titulo": "Mais bolas do que caixas",
-      "duracaoEstimadaS": 43,
+      "duracaoEstimadaS": 46,
       "elenco": ["helena", "dede-crianca"],
       "figurino": {
         "helena": "helena-aula",
@@ -5925,7 +5925,7 @@
       "clipe": "video-13-ideia-1",
       "aula": 13,
       "titulo": "O caso mais azarado",
-      "duracaoEstimadaS": 61,
+      "duracaoEstimadaS": 64,
       "elenco": ["helena", "debinha-crianca"],
       "figurino": {
         "helena": "helena-aula",
@@ -6092,7 +6092,7 @@
       "clipe": "video-13-conferir",
       "aula": 13,
       "titulo": "Olho no engano: deu certo não é certeza",
-      "duracaoEstimadaS": 44,
+      "duracaoEstimadaS": 46,
       "elenco": ["helena", "dede-crianca"],
       "figurino": {
         "helena": "helena-aula",
@@ -6375,7 +6375,7 @@
       "clipe": "video-14-aplicar",
       "aula": 14,
       "titulo": "Comece pela pista mais simples",
-      "duracaoEstimadaS": 65,
+      "duracaoEstimadaS": 66,
       "elenco": ["helena", "debinha-crianca"],
       "figurino": {
         "helena": "helena-aula",
@@ -6553,7 +6553,7 @@
       "clipe": "video-15-ideia",
       "aula": 15,
       "titulo": "A sobra também precisa de lugar",
-      "duracaoEstimadaS": 44,
+      "duracaoEstimadaS": 46,
       "elenco": ["helena", "dede-crianca", "zappy"],
       "figurino": {
         "helena": "helena-aula",
@@ -6703,7 +6703,7 @@
       "clipe": "video-15-aplicar",
       "aula": 15,
       "titulo": "A pergunta decide a sobra",
-      "duracaoEstimadaS": 55,
+      "duracaoEstimadaS": 57,
       "elenco": ["helena", "debinha-crianca"],
       "figurino": {
         "helena": "helena-aula",
@@ -6860,7 +6860,7 @@
       "clipe": "video-16-ideia",
       "aula": 16,
       "titulo": "Um quilo são mil gramas",
-      "duracaoEstimadaS": 45,
+      "duracaoEstimadaS": 48,
       "elenco": ["helena", "dede-crianca"],
       "figurino": {
         "helena": "helena-aula",
@@ -7012,7 +7012,7 @@
       "clipe": "video-16-aplicar",
       "aula": 16,
       "titulo": "Quanto ainda cabe",
-      "duracaoEstimadaS": 58,
+      "duracaoEstimadaS": 62,
       "elenco": ["helena", "debinha-crianca", "zappy"],
       "figurino": {
         "helena": "helena-aula",
@@ -7192,7 +7192,7 @@
       "clipe": "video-17-ideia",
       "aula": 17,
       "titulo": "Até a hora cheia, e depois o resto",
-      "duracaoEstimadaS": 55,
+      "duracaoEstimadaS": 56,
       "elenco": ["helena", "dede-crianca"],
       "figurino": {
         "helena": "helena-aula",
@@ -7336,7 +7336,7 @@
       "clipe": "video-17-ideia-1",
       "aula": 17,
       "titulo": "A volta da semana e os meses",
-      "duracaoEstimadaS": 54,
+      "duracaoEstimadaS": 56,
       "elenco": ["helena", "dede-crianca"],
       "figurino": {
         "helena": "helena-aula",
@@ -7475,7 +7475,7 @@
       "clipe": "video-17-aplicar",
       "aula": 17,
       "titulo": "A casa de partida não conta",
-      "duracaoEstimadaS": 58,
+      "duracaoEstimadaS": 61,
       "elenco": ["helena", "debinha-crianca"],
       "figurino": {
         "helena": "helena-aula",
@@ -7652,7 +7652,7 @@
       "clipe": "video-18-ideia",
       "aula": 18,
       "titulo": "Testar todas antes de escolher",
-      "duracaoEstimadaS": 54,
+      "duracaoEstimadaS": 55,
       "elenco": ["helena", "debinha-crianca"],
       "figurino": {
         "helena": "helena-aula",
@@ -7786,7 +7786,7 @@
       "clipe": "video-18-aplicar",
       "aula": 18,
       "titulo": "Será que existe uma melhor?",
-      "duracaoEstimadaS": 52,
+      "duracaoEstimadaS": 54,
       "elenco": ["helena", "dede-crianca"],
       "figurino": {
         "helena": "helena-aula",
@@ -7960,7 +7960,7 @@
       "clipe": "video-19-ideia",
       "aula": 19,
       "titulo": "Quanto vale cada casa",
-      "duracaoEstimadaS": 61,
+      "duracaoEstimadaS": 64,
       "elenco": ["helena", "dede-crianca"],
       "figurino": {
         "helena": "helena-aula",
@@ -7995,7 +7995,7 @@
           "transicao": "continuidade"
         },
         {
-          "ancora": "Mostre nos dedos quantas dezenas tem no cento e trinta e dois.",
+          "ancora": "Mostre nos dedos quantos pacotes de dez estão fora da caixa de cem.",
           "plano": "conjunto",
           "alvo": "quadro-de-casas",
           "transicao": "continuidade"
@@ -8082,7 +8082,7 @@
           "expressao": "satisfeita"
         },
         {
-          "ancora": "Mostre nos dedos quantas dezenas tem no cento e trinta e dois.",
+          "ancora": "Mostre nos dedos quantos pacotes de dez estão fora da caixa de cem.",
           "alvo": "helena",
           "pose": "escuta",
           "expressao": "atencao",
@@ -8097,7 +8097,7 @@
           }
         },
         {
-          "ancora": "Mostre nos dedos quantas dezenas tem no cento e trinta e dois.",
+          "ancora": "Mostre nos dedos quantos pacotes de dez estão fora da caixa de cem.",
           "alvo": "dede-crianca",
           "pose": "contar-dedos",
           "expressao": "satisfeita",
@@ -8113,7 +8113,7 @@
       "clipe": "video-19-aplicar",
       "aula": 19,
       "titulo": "Qual número é maior",
-      "duracaoEstimadaS": 76,
+      "duracaoEstimadaS": 77,
       "elenco": ["helena", "debinha-crianca", "zappy"],
       "figurino": {
         "helena": "helena-aula",
@@ -8284,7 +8284,7 @@
       "clipe": "video-20-ideia",
       "aula": 20,
       "titulo": "Saltos na reta dos números",
-      "duracaoEstimadaS": 56,
+      "duracaoEstimadaS": 59,
       "elenco": ["helena", "debinha-crianca"],
       "figurino": {
         "helena": "helena-aula",
@@ -8445,7 +8445,7 @@
       "clipe": "video-20-aplicar",
       "aula": 20,
       "titulo": "Perto de qual centena",
-      "duracaoEstimadaS": 61,
+      "duracaoEstimadaS": 63,
       "elenco": ["helena", "dede-crianca", "zappy"],
       "figurino": {
         "helena": "helena-aula",
@@ -8770,7 +8770,7 @@
       "clipe": "video-21-aplicar",
       "aula": 21,
       "titulo": "Abrir uma dezena para poder tirar",
-      "duracaoEstimadaS": 66,
+      "duracaoEstimadaS": 67,
       "elenco": ["helena", "dede-crianca"],
       "figurino": {
         "helena": "helena-aula",
@@ -8943,7 +8943,7 @@
       "clipe": "video-22-ideia",
       "aula": 22,
       "titulo": "Vezes conta grupos iguais",
-      "duracaoEstimadaS": 44,
+      "duracaoEstimadaS": 46,
       "elenco": ["helena", "dede-crianca", "zappy"],
       "figurino": {
         "helena": "helena-aula",
@@ -8983,7 +8983,7 @@
           "transicao": "continuidade"
         },
         {
-          "ancora": "Conte de quatro em quatro nos dedos, até o terceiro vaso.",
+          "ancora": "Levante um dedo para cada vaso e conte as flores de quatro em quatro.",
           "plano": "conjunto",
           "alvo": "vasos",
           "transicao": "continuidade"
@@ -9068,7 +9068,7 @@
           "expressao": "satisfeita"
         },
         {
-          "ancora": "Conte de quatro em quatro nos dedos, até o terceiro vaso.",
+          "ancora": "Levante um dedo para cada vaso e conte as flores de quatro em quatro.",
           "alvo": "helena",
           "pose": "escuta",
           "expressao": "atencao",
@@ -9083,7 +9083,7 @@
           }
         },
         {
-          "ancora": "Conte de quatro em quatro nos dedos, até o terceiro vaso.",
+          "ancora": "Levante um dedo para cada vaso e conte as flores de quatro em quatro.",
           "alvo": "dede-crianca",
           "pose": "contar-dedos",
           "expressao": "satisfeita",
@@ -9099,7 +9099,7 @@
       "clipe": "video-22-aplicar",
       "aula": 22,
       "titulo": "Trocar a ordem não muda o total",
-      "duracaoEstimadaS": 78,
+      "duracaoEstimadaS": 80,
       "elenco": ["helena", "debinha-crianca"],
       "figurino": {
         "helena": "helena-aula",
@@ -9291,7 +9291,7 @@
       "clipe": "video-23-ideia",
       "aula": 23,
       "titulo": "O mesmo tanto para cada um",
-      "duracaoEstimadaS": 59,
+      "duracaoEstimadaS": 62,
       "elenco": ["helena", "debinha-crianca"],
       "figurino": {
         "helena": "helena-aula",
@@ -9438,7 +9438,7 @@
       "clipe": "video-23-aplicar",
       "aula": 23,
       "titulo": "Metade, dobro e triplo",
-      "duracaoEstimadaS": 59,
+      "duracaoEstimadaS": 61,
       "elenco": ["helena", "dede-crianca", "zappy"],
       "figurino": {
         "helena": "helena-aula",
@@ -9622,7 +9622,7 @@
       "clipe": "video-24-ideia",
       "aula": 24,
       "titulo": "Pedaços iguais têm nome",
-      "duracaoEstimadaS": 56,
+      "duracaoEstimadaS": 58,
       "elenco": ["helena", "dede-crianca"],
       "figurino": {
         "helena": "helena-aula",
@@ -9762,7 +9762,7 @@
       "clipe": "video-24-aplicar",
       "aula": 24,
       "titulo": "A parte de uma coleção",
-      "duracaoEstimadaS": 52,
+      "duracaoEstimadaS": 54,
       "elenco": ["helena", "debinha-crianca"],
       "figurino": {
         "helena": "helena-aula",
@@ -9922,7 +9922,7 @@
       "clipe": "video-25-ideia",
       "aula": 25,
       "titulo": "Rola, escorrega ou tem ponta",
-      "duracaoEstimadaS": 78,
+      "duracaoEstimadaS": 80,
       "elenco": ["helena", "debinha-crianca", "zappy"],
       "figurino": {
         "helena": "helena-aula",
@@ -10107,7 +10107,7 @@
       "clipe": "video-25-aplicar",
       "aula": 25,
       "titulo": "A caixa aberta",
-      "duracaoEstimadaS": 68,
+      "duracaoEstimadaS": 69,
       "elenco": ["helena", "dede-crianca"],
       "figurino": {
         "helena": "helena-aula",
@@ -10275,7 +10275,7 @@
       "clipe": "video-26-ideia",
       "aula": 26,
       "titulo": "Olhe os lados, não a posição",
-      "duracaoEstimadaS": 59,
+      "duracaoEstimadaS": 61,
       "elenco": ["helena", "dede-crianca"],
       "figurino": {
         "helena": "helena-aula",
@@ -10377,7 +10377,8 @@
           "alvo": "quadrado",
           "mecanismo": "mover",
           "detalhe": "O quadrado gira devagar até ficar reto e volta a ficar de ponta.",
-          "manterOrigemVisivel": true
+          "manterOrigemVisivel": true,
+          "ocorrencia": 1
         },
         {
           "ancora": "Cada canto da figura se chama vértice.",
@@ -10429,7 +10430,7 @@
       "clipe": "video-26-aplicar",
       "aula": 26,
       "titulo": "Figuras congruentes",
-      "duracaoEstimadaS": 50,
+      "duracaoEstimadaS": 52,
       "elenco": ["helena", "debinha-crianca", "zappy"],
       "figurino": {
         "helena": "helena-aula",
@@ -10595,7 +10596,7 @@
       "clipe": "video-27-ideia",
       "aula": 27,
       "titulo": "O outro lado do espelho",
-      "duracaoEstimadaS": 52,
+      "duracaoEstimadaS": 53,
       "elenco": ["helena", "debinha-crianca", "zappy"],
       "figurino": {
         "helena": "helena-aula",
@@ -10751,7 +10752,7 @@
       "clipe": "video-27-aplicar",
       "aula": 27,
       "titulo": "O papel dobrado",
-      "duracaoEstimadaS": 48,
+      "duracaoEstimadaS": 52,
       "elenco": ["helena", "dede-crianca"],
       "figurino": {
         "helena": "helena-aula",
@@ -10911,7 +10912,7 @@
       "clipe": "video-28-ideia",
       "aula": 28,
       "titulo": "Dois ponteiros, duas contagens",
-      "duracaoEstimadaS": 56,
+      "duracaoEstimadaS": 58,
       "elenco": ["helena", "dede-crianca", "zappy"],
       "figurino": {
         "helena": "helena-aula",
@@ -11068,7 +11069,7 @@
       "clipe": "video-28-aplicar",
       "aula": 28,
       "titulo": "Quanto falta para a hora",
-      "duracaoEstimadaS": 57,
+      "duracaoEstimadaS": 58,
       "elenco": ["helena", "debinha-crianca"],
       "figurino": {
         "helena": "helena-aula",
@@ -11235,7 +11236,7 @@
       "clipe": "video-29-ideia",
       "aula": 29,
       "titulo": "Quanto cabe em 1 litro",
-      "duracaoEstimadaS": 54,
+      "duracaoEstimadaS": 56,
       "elenco": ["helena", "dede-crianca"],
       "figurino": {
         "helena": "helena-aula",
@@ -11382,7 +11383,7 @@
       "clipe": "video-29-aplicar",
       "aula": 29,
       "titulo": "Do milímetro ao metro",
-      "duracaoEstimadaS": 66,
+      "duracaoEstimadaS": 68,
       "elenco": ["helena", "debinha-crianca", "zappy"],
       "figurino": {
         "helena": "helena-aula",
@@ -11737,7 +11738,7 @@
       "clipe": "video-30-aplicar",
       "aula": 30,
       "titulo": "Certo e impossível",
-      "duracaoEstimadaS": 60,
+      "duracaoEstimadaS": 62,
       "elenco": ["helena", "dede-crianca", "zappy"],
       "figurino": {
         "helena": "helena-aula",
@@ -12052,7 +12053,7 @@
       "clipe": "video-31-aplicar",
       "aula": 31,
       "titulo": "O gráfico responde perguntas",
-      "duracaoEstimadaS": 77,
+      "duracaoEstimadaS": 79,
       "elenco": ["helena", "dede-crianca", "zappy"],
       "figurino": {
         "helena": "helena-aula",
@@ -12240,7 +12241,7 @@
       "clipe": "video-32-ideia",
       "aula": 32,
       "titulo": "A pista que vem primeiro",
-      "duracaoEstimadaS": 53,
+      "duracaoEstimadaS": 55,
       "elenco": ["helena", "dede-crianca"],
       "figurino": {
         "helena": "helena-aula",
@@ -12564,7 +12565,7 @@
       "clipe": "video-32-aplicar",
       "aula": 32,
       "titulo": "Quem fala a verdade",
-      "duracaoEstimadaS": 77,
+      "duracaoEstimadaS": 78,
       "elenco": ["helena", "dede-crianca", "debinha-crianca"],
       "figurino": {
         "helena": "helena-aula",

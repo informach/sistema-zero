@@ -6,7 +6,7 @@ Fala completa e Na tela: [roteiro da aula](../aulas/13-gavetas.roteiro.md). As �
 
 ## Clipe video-13-ideia · Mais bolas do que caixas
 
-Duração estimada: 43 s (pela fala, com as pausas) · Elenco: Helena, Dedé criança · Cenário: `quarto-do-dede` · Figurino: Helena `helena-aula`, Dedé criança `dede-casa`
+Duração estimada: 46 s (pela fala, com as pausas) · Elenco: Helena, Dedé criança · Cenário: `quarto-do-dede` · Figurino: Helena `helena-aula`, Dedé criança `dede-casa`
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -24,7 +24,7 @@ Duração estimada: 43 s (pela fala, com as pausas) · Elenco: Helena, Dedé cri
 
 ## Clipe video-13-ideia-1 · O caso mais azarado
 
-Duração estimada: 61 s (pela fala, com as pausas) · Elenco: Helena, Debinha criança · Cenário: `quarto-escuro` · Figurino: Helena `helena-aula`, Debinha criança `debinha-pijama`
+Duração estimada: 64 s (pela fala, com as pausas) · Elenco: Helena, Debinha criança · Cenário: `quarto-escuro` · Figurino: Helena `helena-aula`, Debinha criança `debinha-pijama`
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -44,7 +44,7 @@ Duração estimada: 61 s (pela fala, com as pausas) · Elenco: Helena, Debinha c
 
 ## Clipe video-13-conferir · Olho no engano: deu certo não é certeza
 
-Duração estimada: 44 s (pela fala, com as pausas) · Elenco: Helena, Dedé criança · Cenário: `quarto-escuro` · Figurino: Helena `helena-aula`, Dedé criança `dede-pijama`
+Duração estimada: 46 s (pela fala, com as pausas) · Elenco: Helena, Dedé criança · Cenário: `quarto-escuro` · Figurino: Helena `helena-aula`, Dedé criança `dede-pijama`
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |

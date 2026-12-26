@@ -1,10 +1,6 @@
 """As linhas que se repetem em toda aula do conteúdo do ano (19 a 32): situar, prever, analogia, gesto, retomar,
 ponte para o jogo e passar a vez. Só abreviam o `F`: a fala, a imagem e a folha saem iguais às das outras aulas."""
-from . import F, X
-
-PROXIMA = X('u', 'Agora clique em Próxima parte.')
-DESCOBRIR = X('u', 'Para descobrir, clique em Próxima parte.')
-
+from . import F
 
 def situar(texto, imagem, atuacao, parado, ancora=None):
     return F('w', texto, 'conjunto', imagem + ' Helena à esquerda.', 'h:apresentar/curiosa ' + atuacao, parado, 'situar', 'aparecer', 'cena', ancora=ancora)

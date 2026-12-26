@@ -6,7 +6,7 @@ Fala completa e Na tela: [roteiro da aula](../aulas/25-solidos-e-caixa-aberta.ro
 
 ## Clipe video-25-ideia · Rola, escorrega ou tem ponta
 
-Duração estimada: 78 s (pela fala, com as pausas) · Elenco: Helena, Debinha criança, Zappy · Cenário: `sala-tapete` · Figurino: Helena `helena-aula`, Debinha criança `debinha-jardineira`
+Duração estimada: 80 s (pela fala, com as pausas) · Elenco: Helena, Debinha criança, Zappy · Cenário: `sala-tapete` · Figurino: Helena `helena-aula`, Debinha criança `debinha-jardineira`
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -29,7 +29,7 @@ Duração estimada: 78 s (pela fala, com as pausas) · Elenco: Helena, Debinha c
 
 ## Clipe video-25-aplicar · A caixa aberta
 
-Duração estimada: 68 s (pela fala, com as pausas) · Elenco: Helena, Dedé criança · Cenário: `quarto-do-dede` · Figurino: Helena `helena-aula`, Dedé criança `dede-casa`
+Duração estimada: 69 s (pela fala, com as pausas) · Elenco: Helena, Dedé criança · Cenário: `quarto-do-dede` · Figurino: Helena `helena-aula`, Dedé criança `dede-casa`
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |
