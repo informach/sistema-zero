@@ -54,3 +54,9 @@ A fonte das falas é `docs/aulas-interativas-tecnico/matematica-olimpica/produca
 - Toque no símbolo para preencher uma linha ou na casa para criar só um par. O cadeado proíbe o coração no quadrado. O exemplo de seis reais prepara a escolha de preços sem resolver os da atividade. No celular, testei os três desafios com erros, correções e a soma final.
 - A Helena deixou de repetir a interjeição da fala do Dedé. Ajustei o começo da gravação substituída e a articulação do convidado. A verificação das trocas também procura fala isolada dentro do que a transcrição marcou como silêncio.
 - Ouvi o MP4 inteiro, conferi as sete pausas, as 73 legendas e as duas emendas de 3,29 e 3,21 s. O vídeo dura 3min26,93s em 1080p30, com −18,3 LUFS e pico de −2,6 dB. Reabri o EdAula com os três EdSVG.
+
+## Aula 8 · Ler dados antes de calcular
+
+- A pesquisa da Debinha começa com uma escolha por pessoa. O voto da vovó muda apenas a barra do gato. A banca do Dedé expõe o erro de somar as linhas das frutas e o total outra vez.
+- Mostrei o toque em cada barra e as duas bananas da segunda rodada, sem escolher a resposta. No celular ampliei as áreas de toque e reorganizei a tabela. Testei a atividade em 390 × 844 e 1280 × 800, incluindo erros, toque repetido, escolha de outra barra, tentativa de somar uma maçã no lugar da banana e correção do total. Os 26 testes da lógica passaram.
+- Ouvi os 2min50,83s da montagem final. Corrigi o alinhamento na troca de voz do Dedé e retirei um respiro partido na última pausa. Conferi as seis pausas de participação e as emendas de 3,21 e 3,35 s. O vídeo tem 58 legendas, áudio de −18,4 LUFS e pico de −2,6 dB. Reabri o EdAula e os três EdSVG.
