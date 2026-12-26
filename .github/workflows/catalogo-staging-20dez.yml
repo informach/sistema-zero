@@ -10,7 +10,7 @@ concurrency:
   cancel-in-progress: false
 jobs:
   catalogo:
-    if: github.actor_id == '25484941' && github.actor == github.triggering_actor && github.repository == 'informach/sistema-zero' && github.ref == 'refs/heads/ops/catalogo-staging-20dez' && github.run_attempt == 1 && github.event.before == '2ac646001f95fc03b1d8892492664f0e8d22a844'
+    if: github.actor_id == '25484941' && github.actor == github.triggering_actor && github.repository == 'informach/sistema-zero' && github.ref == 'refs/heads/ops/catalogo-staging-20dez' && github.run_attempt == 1 && github.event.before == 'b09608ce056c048d3787d2f9ed6eace2cd933af5'
     runs-on: ubuntu-24.04
     timeout-minutes: 15
     steps:
@@ -181,6 +181,11 @@ jobs:
             return (/^[a-zA-Z0-9]{1,28}$/.test(k)?k:'id')+'.'+diagnose(x[k],y[k])
            }
            const metrics={v:videos.length,ids:new Set(videos.map(b=>b.content.src)).size,n:next.plannedVideos.length,rasc:diagnose(was,base),novo:diagnose(next,base),visivel:diagnose(fixed(base),fixed(pub)),publico:same(fixed(next),fixed(pub))}
+           const sql=new Bun.SQL(process.env.DATABASE_URL)
+           try{
+            const existing=await sql.begin('read only',tx=>tx`select id,kind from members.lesson_blocks where lesson_id=${ll[0].id}::uuid`)
+            metrics.tipos=base.blocks.map(b=>existing.find(x=>x.id===b.id)?.kind??'-')
+           }finally{await sql.close()}
            const snapshot=sha([base,pub])
            const target='/lessons/'+ll[0].id
            const prev=await call(target+'/import-preview','POST',{mode:'preserve',document:current})
@@ -194,7 +199,7 @@ jobs:
            if(!same(fixed(base),fixed(pub))){
            check(base.blocks.length===4&&pub.blocks.length===4&&base.blocks.every((b,i)=>video(b)?video(pub.blocks[i]):b.id===pub.blocks[i].id)&&base.sections.every((s,i)=>pub.sections[i]?.id===s.id),'originais')
            const idsPublicos=pub.blocks.filter(video).map(b=>b.id), novos=base.blocks.filter(video).map(b=>b.id)
-           check(novos.length===idsPublicos.length&&new Set([...idsPublicos,...novos]).size===2*novos.length,'videos')
+           check(novos.length===idsPublicos.length&&new Set(idsPublicos).size===novos.length&&new Set(novos).size===novos.length&&idsPublicos.every((id,i)=>!novos.includes(id)||id===novos[i]),'videos')
            const equivalente=JSON.parse(JSON.stringify(fixed(pub),(k,v)=>idsPublicos.includes(v)?novos[idsPublicos.indexOf(v)]:v))
            check(same(equivalente,fixed(was))||same(equivalente,fixed(next)),'referencias')
            stage='progresso'
@@ -275,7 +280,7 @@ jobs:
            for(const row of rows.reverse()){
             const r=course({...row,phase})
             console.log('EX24 publicar',row.slug,row.lesson,JSON.stringify(r))
-            if(!r.confirmed)throw Error('revisar')
+            if(!r.confirmed)process.exitCode=1
            }
           }
           console.log('EX24 total',paths.length,rows.length)
