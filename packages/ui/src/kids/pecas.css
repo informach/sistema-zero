@@ -1020,6 +1020,12 @@
     inset-inline-end: calc(var(--fx-vao) * 0.65);
   }
   @media (width >= 40rem) {
+    /* A janela centraliza as frases. A grade de fotos ocupa toda a largura disponível,
+       mesmo quando o desenho tem só uma cor ou uma grade, sem largura intrínseca. */
+    .kz-janela__miolo > .kz-escolhas--foto {
+      align-self: stretch;
+      min-width: 0;
+    }
     .kz-escolhas--foto {
       grid-template-columns: repeat(3, minmax(0, 1fr));
     }

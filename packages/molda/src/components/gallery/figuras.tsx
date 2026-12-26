@@ -30,7 +30,7 @@ export const Folha = ({ lado }: { lado: number }): JSX.Element => (
       backgroundColor: '#fff',
       backgroundImage:
         'linear-gradient(#c9d4e6 1px, transparent 1px), linear-gradient(90deg, #c9d4e6 1px, transparent 1px)',
-      backgroundSize: `${100 / lado}% ${(100 / lado) * (4 / 3)}%`,
+      backgroundSize: `${100 / lado}% ${100 / lado}%`,
     }}
   />
 )

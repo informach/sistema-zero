@@ -609,11 +609,19 @@ const TELAS = [
       await p.getByLabel('Cor hexadecimal').first().press('Enter')
       for (const name of ['Matiz', 'Cor hexadecimal']) {
         const box = await p.getByLabel(name, { exact: true }).first().boundingBox()
-        if (!box || box.height < 44 || box.width < 44)
-          throw new Error(`Controle de cor pequeno: ${name}`)
+        const painel = await p.locator('.mld-color-more-panel').first().boundingBox()
+        if (
+          !box ||
+          !painel ||
+          box.x < painel.x ||
+          box.x + box.width > painel.x + painel.width + 1 ||
+          box.height < 44 ||
+          box.width < 44
+        )
+          throw new Error(`Controle de cor cortado ou pequeno: ${name}`)
       }
     },
-    [1280, 834, 390],
+    [1280, 834, 390, 320],
   ],
   ['pensa', 'dentro', 'PensaDentro', TODAS, null, DENTRO],
   ['pensa', 'comeco', 'PensaComeco', ['faisca'], null, DENTRO],
