@@ -91,6 +91,41 @@ describe('em texto', () => {
     expect(semMiolo(jogo)).toBe(semMiolo(lucide))
   })
 
+  test('a abertura troca o palco pelo convite, as rodadas e a telinha, com um botão só', () => {
+    const jogo: Jogo = {
+      ...JOGO,
+      apoios: undefined,
+      palco: undefined,
+      dica: undefined,
+      botoes: undefined,
+      acao: undefined,
+      abertura: {
+        nomes: ['Experimentar', 'O que mudou?', 'Desafio'],
+        telinha: {
+          palco: '<div class="mesa"></div>',
+          legenda: 'Toque na maçã.',
+          deNovo: { 'data-go': 'again' },
+        },
+        chamando: true,
+        mao: '<svg data-mao=""></svg>',
+        acao: {
+          liga: { 'data-go': 'start' },
+          nome: 'Vamos!',
+          papel: 'seguir',
+        },
+      },
+    }
+    const abertura = telaDoJogo(jogo)
+    expect(igual(abertura)).toBe(igual(renderToStaticMarkup(<TelaDeUmJogo {...jogo} />)))
+    expect(abertura).toContain('São 3 rodadas')
+    expect(abertura).toContain('data-go="again"')
+    expect(abertura).toContain('<svg data-mao="">')
+    expect(abertura).toContain('<div class="mesa">')
+    expect(abertura.match(/kz-botao--seguir/g)).toHaveLength(1)
+    expect(abertura.match(/kz-balao"/g) ?? abertura.match(/kz-balao /g)).toHaveLength(1)
+    expect(abertura).not.toContain('kz-pe')
+  })
+
   test('o fim do jogo toma o lugar das peças, com a carta quando há pergunta', () => {
     const fim = telaDoJogo({
       ...JOGO,

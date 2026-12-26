@@ -1,6 +1,8 @@
+import type { ReactNode } from 'react'
 import { AvisoCurto } from '../avisos'
 import { Placa } from '../biblioteca'
 import { Balao } from '../fala'
+import { AberturaDoJogo, NomesDasRodadas, Telinha } from '../jogo/abertura'
 import { FimDoJogo } from '../jogo/fim'
 import type { LugarDoPalco } from '../jogo/fundos'
 import {
@@ -46,6 +48,18 @@ export type FimDeUmJogo = {
   /** A carta ao lado: a pergunta final, o desafio para explicar. */
   carta?: readonly Bloco[]
 }
+
+export type AberturaDeUmJogo = {
+  /** O nome de cada rodada, na ordem. */
+  nomes: readonly string[]
+  /** O jogo de verdade numa tela pequena, que joga sozinho uma vez. */
+  telinha: { palco: string; legenda: string; deNovo: Liga }
+  /** "Vamos!", o único botão amarelo. */
+  acao: BotaoDoJogo
+  /** A telinha acabou: a mãozinha (um `<svg>`) aponta o botão. */
+  chamando?: boolean
+  mao?: string
+}
 export type Jogo = {
   onde: Onde
   nome: string
@@ -78,6 +92,8 @@ export type Jogo = {
   palco?: string
   /** No lugar das peças, a festa do fim. */
   fim?: FimDeUmJogo
+  /** No lugar do palco, antes de começar: a fala vira o convite, com as rodadas embaixo. */
+  abertura?: AberturaDeUmJogo
   /** Por cima do palco: o passo do exemplo, a rodada que voltou ao começo. */
   aviso?: { icone: DesenhoDoJogo; texto: string; acao?: { nome: string; liga: Liga } }
   /** As peças ocupam o palco inteiro. */
@@ -105,6 +121,35 @@ const OFim = ({ cena, frase, ouvir, carta }: FimDeUmJogo) => (
   </Palco>
 )
 
+const AAbertura = ({
+  abertura: { nomes, telinha, acao, chamando, mao },
+  convite,
+  feitas,
+  lugar,
+}: {
+  abertura: AberturaDeUmJogo
+  convite: ReactNode
+  feitas?: readonly boolean[]
+  lugar?: LugarDoPalco
+}) => (
+  <AberturaDoJogo
+    convite={convite}
+    chamando={chamando}
+    mao={mao ? <Cru html={mao} /> : null}
+    telinha={
+      <Telinha lugar={lugar} legenda={<Cru html={telinha.legenda} />} deNovo={telinha.deNovo}>
+        <Cru html={telinha.palco} />
+      </Telinha>
+    }
+    acao={<UmBotao botao={acao} grande cheio />}
+  >
+    <div className="kz-carta kz-folha">
+      <h2 className="kz-nome">{`São ${nomes.length} rodadas`}</h2>
+      <NomesDasRodadas nomes={nomes} feitas={feitas} />
+    </div>
+  </AberturaDoJogo>
+)
+
 /** A tela inteira de um jogo, com as mesmas peças de quem joga em React. */
 export function TelaDeUmJogo({
   onde,
@@ -117,6 +162,7 @@ export function TelaDeUmJogo({
   lugar,
   palco,
   fim,
+  abertura,
   aviso,
   solto,
   dica,
@@ -137,6 +183,21 @@ export function TelaDeUmJogo({
         ))
     : undefined
   const acoes = emLista(acao)
+  const balao = fala ? (
+    <Balao
+      largo={!abertura}
+      quem={<img src={fala.zappy} alt="" />}
+      resposta={
+        fala.resposta && {
+          tipo: fala.resposta.tipo,
+          texto: <Cru html={fala.resposta.texto} />,
+        }
+      }
+      ouvir={fala.ouvir ? <BotaoOuvir {...fala.ouvir} /> : null}
+    >
+      <Cru html={fala.pergunta} />
+    </Balao>
+  ) : null
   return (
     <TelaDoJogo
       className={classe}
@@ -176,23 +237,7 @@ export function TelaDeUmJogo({
           ) : null}
         </BarraDoJogo>
       }
-      fala={
-        fala ? (
-          <Balao
-            largo
-            quem={<img src={fala.zappy} alt="" />}
-            resposta={
-              fala.resposta && {
-                tipo: fala.resposta.tipo,
-                texto: <Cru html={fala.resposta.texto} />,
-              }
-            }
-            ouvir={fala.ouvir ? <BotaoOuvir {...fala.ouvir} /> : null}
-          >
-            <Cru html={fala.pergunta} />
-          </Balao>
-        ) : null
-      }
+      fala={abertura ? null : balao}
       pe={
         dica || botoes.length || acoes.length || apoio ? (
           <PeDoJogo
@@ -214,6 +259,9 @@ export function TelaDeUmJogo({
       }
     >
       {fim ? <OFim {...fim} /> : null}
+      {abertura ? (
+        <AAbertura abertura={abertura} convite={balao} feitas={rodadas?.feitas} lugar={lugar} />
+      ) : null}
       {palco === undefined ? null : (
         <Palco
           lugar={lugar}

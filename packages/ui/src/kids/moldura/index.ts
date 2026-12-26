@@ -4,5 +4,11 @@ export type { Bloco } from './conteudo'
 export { emTexto } from './em-texto'
 export { ICONES, type NomeDoIcone } from './icones'
 export { type JanelaDoJogo, janelaDoJogo, TITULO_DA_JANELA } from './janela'
-export { type FimDeUmJogo, type Jogo, TelaDeUmJogo, telaDoJogo } from './pecas'
+export {
+  type AberturaDeUmJogo,
+  type FimDeUmJogo,
+  type Jogo,
+  TelaDeUmJogo,
+  telaDoJogo,
+} from './pecas'
 export { porNaTela } from './por-na-tela'

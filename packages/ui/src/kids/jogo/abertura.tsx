@@ -67,14 +67,19 @@ export function Telinha({
   legenda?: ReactNode
   /** O mesmo lugar do palco da rodada. */
   lugar?: LugarDoPalco
-  deNovo: () => void
+  /** O que o "Ver de novo" faz ou, no jogo em texto, os atributos dele. */
+  deNovo: (() => void) | Readonly<Record<string, unknown>>
   children: ReactNode
 } & Omit<ComponentPropsWithoutRef<'figure'>, 'children'>) {
   return (
     <figure {...resto} aria-label={titulo} className={clsx('kz-telinha', className)}>
       <figcaption className="kz-telinha__alto">
         <b className="kz-nome">{titulo}</b>
-        <Botao papel="outro" icone={RotateCcw} onClick={deNovo}>
+        <Botao
+          {...(typeof deNovo === 'function' ? { onClick: deNovo } : deNovo)}
+          papel="outro"
+          icone={RotateCcw}
+        >
           Ver de novo
         </Botao>
       </figcaption>
