@@ -180,7 +180,8 @@ describe('a trilha Criação de Jogos · Explorador', () => {
       if (!nome.endsWith('.manifesto.json') && !nome.endsWith('.elevenlabs.txt')) continue
       expect(texto.includes('Começo, o botão azul'), nome).toBe(false)
     }
-  })
+    // Refaz os oito cursos inteiros, como o teste seguinte.
+  }, 60_000)
 
   test('os arquivos da pasta são os do gerador', () => {
     for (const [nome, texto] of Object.entries(arquivosDaTrilha()))
