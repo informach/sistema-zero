@@ -6,7 +6,7 @@ import { read } from './kit'
 import { paths, report } from './producao'
 import { catalog } from './receita'
 
-const [curso, aula] = process.argv.slice(2)
+const [curso, aula, pacote] = process.argv.slice(2)
 if (!curso || !aula) throw Error('Indique o curso e o número da aula.')
 const rows = catalog().filter((e) => e.curso === curso && e.c.aula === Number(aula))
 if (!rows.length) throw Error('Aula ausente no catálogo.')
@@ -14,10 +14,14 @@ const { evaluateAnimation } = await import(
   pathToFileURL(join(EDISVG_APP, '../../packages/edi-motion/src/index.ts')).href
 )
 for (const row of rows) {
-  const { folder } = paths(row, false)
-  const estado = report(row)
-  if (!folder || !estado.voz || estado.erro)
-    throw Error(`${row.id} · ${estado.erro || 'Monte a aula com voz antes de conferir.'}`)
+  // O pacote reaberto é uma versão congelada que pode vir de outro computador.
+  const folder = pacote ? join(pacote, 'media') : paths(row, false).folder
+  if (!pacote) {
+    const estado = report(row)
+    if (!estado.voz || estado.erro)
+      throw Error(`${row.id} · ${estado.erro || 'Monte a aula com voz antes de conferir.'}`)
+  }
+  if (!folder) throw Error(`Projeto ausente em ${row.id}`)
   const project = JSON.parse(read(join(folder, `${row.c.clipe}.edisvg`)))
   const board = project.artboards[0].production
   const clip = project.motion.animations.find((a: { id: string }) => a.id === board.animationId)

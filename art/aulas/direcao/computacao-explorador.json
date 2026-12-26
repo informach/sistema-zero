@@ -1308,7 +1308,7 @@
       "clipe": "computacao-explorador-a03-p01",
       "aula": 3,
       "titulo": "A faixa da feira",
-      "duracaoEstimadaS": 52,
+      "duracaoEstimadaS": 55,
       "elenco": [
         "helena",
         "debinha-crianca"
@@ -1541,7 +1541,7 @@
       "clipe": "computacao-explorador-a03-p02",
       "aula": 3,
       "titulo": "Um pedido menor",
-      "duracaoEstimadaS": 59,
+      "duracaoEstimadaS": 64,
       "elenco": [
         "helena",
         "dede-crianca",
@@ -1759,7 +1759,7 @@
           "ancora": "Agora é a sua vez!",
           "alvo": "prensa",
           "mecanismo": "aparecer",
-          "detalhe": "Helena volta ao primeiro plano; a prensa ao fundo, parada, com um papel em branco"
+          "detalhe": "Helena apresenta a tira do pedido. Mostre os dois carimbos, a escolha de batidas e Testar. No fim mostre a calculadora e o robô sem marcar os comandos"
         },
         {
           "ancora": "Agora é a sua vez!",
@@ -1768,9 +1768,9 @@
           "expressao": "satisfeita"
         }
       ],
-      "terminaEm": "prensa parada com um papel em branco, sem carimbo escolhido; Helena passa a vez",
+      "terminaEm": "a calculadora e o robô aguardam a escolha do comando",
       "origem": "docs/aulas-interativas/explorador/computacao/producao-flat2d/cenas.json",
-      "direcao": "prensa parada com um papel em branco, sem carimbo escolhido; Helena passa a vez",
+      "direcao": "a calculadora e o robô aguardam a escolha do comando",
       "locutor": "helena"
     },
     {

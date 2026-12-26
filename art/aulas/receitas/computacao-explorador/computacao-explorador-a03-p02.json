@@ -1,0 +1,939 @@
+{
+  "versao": 1,
+  "cenario": "clube-sala",
+  "esperaViva": true,
+  "atores": [
+    {
+      "id": "helena",
+      "x": 236,
+      "y": 125,
+      "escala": 1.14
+    },
+    {
+      "id": "dede-crianca",
+      "x": 1551,
+      "y": 239,
+      "escala": 0.92,
+      "de": "Chegou um pedido novo",
+      "ate": "Agora é a sua vez"
+    },
+    {
+      "id": "zappy",
+      "x": 618,
+      "y": 541,
+      "escala": 0.75,
+      "de": {
+        "fala": "Já sei",
+        "offset": -0.39,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": "Com o mesmo carimbo"
+    }
+  ],
+  "pecas": [
+    {
+      "arte": "clube-prensa",
+      "id": "rever-prensa",
+      "x": 682,
+      "y": 184,
+      "escala": 1.03,
+      "de": "uma vez a cada batida",
+      "ate": "Chegou um pedido novo"
+    },
+    {
+      "arte": "clube-par-0",
+      "id": "rever-prensa-prova-0",
+      "x": 865.34,
+      "y": 576.4300000000001,
+      "escala": 1.03,
+      "de": {
+        "fala": "uma vez a cada batida",
+        "offset": 0.81,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": "Chegou um pedido novo"
+    },
+    {
+      "arte": "clube-martelo",
+      "id": "rever-prensa-pistao",
+      "x": 834.44,
+      "y": 293.18,
+      "escala": 1.03,
+      "de": "uma vez a cada batida",
+      "ate": "Chegou um pedido novo",
+      "mover": [
+        {
+          "em": {
+            "fala": "uma vez a cada batida",
+            "offset": 0.55,
+            "vez": 1,
+            "fim": false
+          },
+          "x": 834.44,
+          "y": 397.21000000000004,
+          "duracao": 0.25,
+          "arco": 0
+        },
+        {
+          "em": {
+            "fala": "uma vez a cada batida",
+            "offset": 0.9400000000000001,
+            "vez": 1,
+            "fim": false
+          },
+          "x": 834.44,
+          "y": 293.18,
+          "duracao": 0.28,
+          "arco": 0
+        }
+      ]
+    },
+    {
+      "arte": "clube-selo-0",
+      "id": "antigo",
+      "x": 430,
+      "y": 260,
+      "escala": 1.28,
+      "de": "Chegou um pedido novo",
+      "ate": "As batidas mudam"
+    },
+    {
+      "arte": "clube-folha",
+      "id": "pedido-menor",
+      "x": 819,
+      "y": 211,
+      "escala": 1,
+      "de": "Chegou um pedido novo",
+      "ate": "As batidas mudam"
+    },
+    {
+      "arte": "clube-par-1",
+      "id": "quer-0",
+      "x": 847,
+      "y": 263,
+      "escala": 1.28,
+      "de": "Chegou um pedido novo",
+      "ate": "As batidas mudam"
+    },
+    {
+      "arte": "clube-par-1",
+      "id": "quer-1",
+      "x": 1109,
+      "y": 263,
+      "escala": 1.28,
+      "de": "Chegou um pedido novo",
+      "ate": "As batidas mudam"
+    },
+    {
+      "arte": "clube-borda",
+      "id": "realcar",
+      "x": 834,
+      "y": 252,
+      "escala": 1.08,
+      "de": "começando pela nuvem",
+      "ate": "Já sei"
+    },
+    {
+      "arte": "clube-folha",
+      "id": "folha-do-teste",
+      "x": 817,
+      "y": 500,
+      "escala": 1,
+      "de": {
+        "fala": "Com o sol",
+        "offset": 0.22,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": "As batidas mudam"
+    },
+    {
+      "arte": "clube-par-0",
+      "id": "resultado-inicial",
+      "x": 851,
+      "y": 555,
+      "escala": 1.25,
+      "de": {
+        "fala": "Com o sol",
+        "offset": 0.43,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": "As batidas mudam"
+    },
+    {
+      "arte": "clube-selo-0",
+      "id": "tira-0-0",
+      "x": 619,
+      "y": 158,
+      "escala": 0.94,
+      "de": {
+        "fala": "As batidas mudam",
+        "offset": 0.0,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": "É como o carimbo"
+    },
+    {
+      "arte": "clube-selo-0",
+      "id": "tira-1-0",
+      "x": 619,
+      "y": 350,
+      "escala": 0.94,
+      "de": {
+        "fala": "As batidas mudam",
+        "offset": 0.43,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": "É como o carimbo"
+    },
+    {
+      "arte": "clube-selo-0",
+      "id": "tira-1-1",
+      "x": 863,
+      "y": 350,
+      "escala": 0.94,
+      "de": {
+        "fala": "As batidas mudam",
+        "offset": 0.43,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": "É como o carimbo"
+    },
+    {
+      "arte": "clube-selo-0",
+      "id": "tira-2-0",
+      "x": 619,
+      "y": 542,
+      "escala": 0.94,
+      "de": {
+        "fala": "As batidas mudam",
+        "offset": 0.86,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": "É como o carimbo"
+    },
+    {
+      "arte": "clube-selo-0",
+      "id": "tira-2-1",
+      "x": 863,
+      "y": 542,
+      "escala": 0.94,
+      "de": {
+        "fala": "As batidas mudam",
+        "offset": 0.86,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": "É como o carimbo"
+    },
+    {
+      "arte": "clube-selo-0",
+      "id": "tira-2-2",
+      "x": 1107,
+      "y": 542,
+      "escala": 0.94,
+      "de": {
+        "fala": "As batidas mudam",
+        "offset": 0.86,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": "É como o carimbo"
+    },
+    {
+      "arte": "clube-tapete",
+      "id": "alvo-estrelas",
+      "x": 410,
+      "y": 373,
+      "escala": 1,
+      "de": "É como o carimbo",
+      "ate": "Então para fazer"
+    },
+    {
+      "arte": "clube-estrela",
+      "id": "estrela-0",
+      "x": 536,
+      "y": 425,
+      "escala": 1.2,
+      "de": {
+        "fala": "de estrelinha",
+        "offset": 0.26,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": "Então para fazer"
+    },
+    {
+      "arte": "clube-estrela",
+      "id": "estrela-1",
+      "x": 784,
+      "y": 425,
+      "escala": 1.2,
+      "de": {
+        "fala": "de estrelinha",
+        "offset": 1.01,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": "Então para fazer"
+    },
+    {
+      "arte": "clube-estrela",
+      "id": "estrela-2",
+      "x": 1032,
+      "y": 425,
+      "escala": 1.2,
+      "de": {
+        "fala": "de estrelinha",
+        "offset": 1.76,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": "Então para fazer"
+    },
+    {
+      "arte": "clube-estrela",
+      "id": "estrela-3",
+      "x": 1280,
+      "y": 425,
+      "escala": 1.2,
+      "de": {
+        "fala": "de estrelinha",
+        "offset": 2.51,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": "Então para fazer"
+    },
+    {
+      "arte": "clube-carimbinho",
+      "id": "carimbo-prof",
+      "x": 515,
+      "y": 194,
+      "escala": 1,
+      "de": "É como o carimbo",
+      "ate": "Então para fazer",
+      "mover": [
+        {
+          "em": {
+            "fala": "de estrelinha",
+            "offset": 0.0,
+            "vez": 1,
+            "fim": false
+          },
+          "x": 515,
+          "y": 317,
+          "duracao": 0.23,
+          "arco": 0
+        },
+        {
+          "em": {
+            "fala": "de estrelinha",
+            "offset": 0.3,
+            "vez": 1,
+            "fim": false
+          },
+          "x": 760,
+          "y": 194,
+          "duracao": 0.39,
+          "arco": 38
+        },
+        {
+          "em": {
+            "fala": "de estrelinha",
+            "offset": 0.75,
+            "vez": 1,
+            "fim": false
+          },
+          "x": 763,
+          "y": 317,
+          "duracao": 0.23,
+          "arco": 0
+        },
+        {
+          "em": {
+            "fala": "de estrelinha",
+            "offset": 1.05,
+            "vez": 1,
+            "fim": false
+          },
+          "x": 1008,
+          "y": 194,
+          "duracao": 0.39,
+          "arco": 38
+        },
+        {
+          "em": {
+            "fala": "de estrelinha",
+            "offset": 1.5,
+            "vez": 1,
+            "fim": false
+          },
+          "x": 1011,
+          "y": 317,
+          "duracao": 0.23,
+          "arco": 0
+        },
+        {
+          "em": {
+            "fala": "de estrelinha",
+            "offset": 1.8,
+            "vez": 1,
+            "fim": false
+          },
+          "x": 1256,
+          "y": 194,
+          "duracao": 0.39,
+          "arco": 38
+        },
+        {
+          "em": {
+            "fala": "de estrelinha",
+            "offset": 2.25,
+            "vez": 1,
+            "fim": false
+          },
+          "x": 1259,
+          "y": 317,
+          "duracao": 0.23,
+          "arco": 0
+        },
+        {
+          "em": {
+            "fala": "de estrelinha",
+            "offset": 2.55,
+            "vez": 1,
+            "fim": false
+          },
+          "x": 1259,
+          "y": 194,
+          "duracao": 0.39,
+          "arco": 38
+        }
+      ]
+    },
+    {
+      "arte": "clube-folha",
+      "id": "pedido-revisto",
+      "x": 711,
+      "y": 132,
+      "escala": 1,
+      "de": "Então para fazer",
+      "ate": "Agora é a sua vez"
+    },
+    {
+      "arte": "clube-par-1",
+      "id": "modelo-0",
+      "x": 740,
+      "y": 193,
+      "escala": 1.26,
+      "de": "Então para fazer",
+      "ate": "Agora é a sua vez"
+    },
+    {
+      "arte": "clube-par-1",
+      "id": "modelo-1",
+      "x": 1001,
+      "y": 193,
+      "escala": 1.26,
+      "de": "Então para fazer",
+      "ate": "Agora é a sua vez"
+    },
+    {
+      "arte": "clube-selo-0",
+      "id": "comparar",
+      "x": 624,
+      "y": 509,
+      "escala": 1.43,
+      "de": "Então para fazer",
+      "ate": {
+        "fala": "Os dois",
+        "offset": 0.24,
+        "vez": 2,
+        "fim": false
+      }
+    },
+    {
+      "arte": "clube-batidas",
+      "id": "batidas",
+      "x": 1024,
+      "y": 540,
+      "escala": 1,
+      "de": "Então para fazer",
+      "ate": {
+        "fala": "Os dois",
+        "offset": 0.24,
+        "vez": 2,
+        "fim": false
+      }
+    },
+    {
+      "arte": "clube-pergunta",
+      "id": "pergunta",
+      "x": 883,
+      "y": 720,
+      "escala": 1,
+      "de": "o que precisa mudar",
+      "ate": {
+        "fala": "Os dois",
+        "offset": 0.24,
+        "vez": 2,
+        "fim": false
+      }
+    },
+    {
+      "arte": "clube-selo-1",
+      "id": "novo",
+      "x": 474,
+      "y": 484,
+      "escala": 1.1,
+      "de": {
+        "fala": "Os dois",
+        "offset": 0.24,
+        "vez": 2,
+        "fim": false
+      },
+      "ate": "Agora é a sua vez"
+    },
+    {
+      "arte": "clube-dupla",
+      "id": "dupla",
+      "x": 520,
+      "y": 690,
+      "escala": 1,
+      "de": {
+        "fala": "Os dois",
+        "offset": 0.24,
+        "vez": 2,
+        "fim": false
+      },
+      "ate": "Agora é a sua vez"
+    },
+    {
+      "arte": "clube-folha",
+      "id": "tira-nova",
+      "x": 781,
+      "y": 444,
+      "escala": 1,
+      "de": {
+        "fala": "Os dois",
+        "offset": 0.24,
+        "vez": 2,
+        "fim": false
+      },
+      "ate": "Agora é a sua vez"
+    },
+    {
+      "arte": "clube-par-1",
+      "id": "feito-0",
+      "x": 811,
+      "y": 510,
+      "escala": 1.22,
+      "de": {
+        "fala": "duas batidas",
+        "offset": 0.0,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": "Agora é a sua vez"
+    },
+    {
+      "arte": "clube-par-1",
+      "id": "feito-1",
+      "x": 1069,
+      "y": 510,
+      "escala": 1.22,
+      "de": {
+        "fala": "duas batidas",
+        "offset": 0.56,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": "Agora é a sua vez"
+    },
+    {
+      "arte": "clube-pedido",
+      "id": "painel",
+      "x": 618,
+      "y": 57,
+      "escala": 0.89,
+      "de": "Agora é a sua vez",
+      "ate": "Depois das duas tiras"
+    },
+    {
+      "arte": "clube-testar",
+      "id": "botao",
+      "x": 1000,
+      "y": 718,
+      "escala": 0.7,
+      "de": "Agora é a sua vez",
+      "ate": "Depois das duas tiras",
+      "pulsar": [
+        "Toque em Testar"
+      ]
+    },
+    {
+      "arte": "clube-linha",
+      "id": "ler-pedido",
+      "x": 659,
+      "y": 219,
+      "escala": 0.89,
+      "de": "Veja qual",
+      "ate": "Escolha o carimbo"
+    },
+    {
+      "arte": "clube-linha",
+      "id": "matriz",
+      "x": 659,
+      "y": 505,
+      "escala": 0.89,
+      "de": "Escolha o carimbo",
+      "ate": "conte os pares"
+    },
+    {
+      "arte": "clube-linha",
+      "id": "numero",
+      "x": 659,
+      "y": 682,
+      "escala": 0.89,
+      "de": "marque as batidas",
+      "ate": "Toque em Testar"
+    },
+    {
+      "arte": "clube-calculadora",
+      "id": "calculadora",
+      "x": 511,
+      "y": 251,
+      "escala": 1.66,
+      "de": "Depois das duas tiras",
+      "pulsar": [
+        "para a calculadora"
+      ]
+    },
+    {
+      "arte": "clube-robo",
+      "id": "robo",
+      "x": 1037,
+      "y": 244,
+      "escala": 1.73,
+      "de": "Depois das duas tiras",
+      "pulsar": [
+        "outro para o robô"
+      ]
+    }
+  ],
+  "camera": [
+    {
+      "alvo": "helena",
+      "plano": "medio-da-professora",
+      "zoom": 2.22,
+      "centroX": 951,
+      "centroY": 307,
+      "entradaS": 0,
+      "saidaS": 0,
+      "ate": "uma vez a cada batida",
+      "compor": [
+        {
+          "ids": [
+            "helena"
+          ],
+          "dx": 722,
+          "dy": -66,
+          "escala": 1
+        }
+      ]
+    },
+    {
+      "alvo": "folha-do-teste",
+      "plano": "comparacao",
+      "zoom": 1.27,
+      "centroX": 969,
+      "centroY": 473,
+      "entradaS": 0,
+      "saidaS": 0,
+      "de": {
+        "fala": "Com o sol",
+        "offset": 0.22,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": "As batidas mudam",
+      "compor": [
+        {
+          "ids": [
+            "helena",
+            "dede-crianca",
+            "zappy"
+          ],
+          "ocultar": true,
+          "firme": true
+        }
+      ]
+    },
+    {
+      "alvo": "tira-2-0",
+      "plano": "comparacao",
+      "zoom": 1.36,
+      "centroX": 960,
+      "centroY": 444,
+      "entradaS": 0,
+      "saidaS": 0,
+      "de": {
+        "fala": "As batidas mudam",
+        "offset": 1.01,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": "É como o carimbo",
+      "compor": [
+        {
+          "ids": [
+            "helena",
+            "dede-crianca",
+            "zappy"
+          ],
+          "ocultar": true,
+          "firme": true
+        }
+      ]
+    },
+    {
+      "alvo": "alvo-estrelas",
+      "plano": "detalhe",
+      "zoom": 1.48,
+      "centroX": 960,
+      "centroY": 430,
+      "entradaS": 0,
+      "saidaS": 0,
+      "de": "É como o carimbo",
+      "ate": "Então para fazer",
+      "compor": [
+        {
+          "ids": [
+            "helena",
+            "dede-crianca",
+            "zappy"
+          ],
+          "ocultar": true,
+          "firme": true
+        }
+      ]
+    },
+    {
+      "alvo": "painel",
+      "plano": "superior",
+      "zoom": 1.12,
+      "centroX": 960,
+      "centroY": 490,
+      "entradaS": 0,
+      "saidaS": 0,
+      "de": "Estrela ou coração",
+      "ate": "Depois das duas tiras",
+      "compor": [
+        {
+          "ids": [
+            "helena",
+            "dede-crianca",
+            "zappy"
+          ],
+          "ocultar": true,
+          "firme": true
+        }
+      ]
+    }
+  ],
+  "gestos": [
+    {
+      "ator": "dede-crianca",
+      "em": "o Dedé quer",
+      "pose": "apresentar",
+      "segundos": 1.71,
+      "alvo": "pedido-menor"
+    },
+    {
+      "ator": "helena",
+      "em": "Será Zappy",
+      "pose": "pensar",
+      "segundos": 1.53
+    },
+    {
+      "ator": "helena",
+      "em": "a faixa vai começar",
+      "pose": "escuta",
+      "segundos": 2.49,
+      "junto": true
+    },
+    {
+      "ator": "helena",
+      "em": "o que precisa mudar",
+      "pose": "e-agora",
+      "segundos": 1.55
+    },
+    {
+      "ator": "dede-crianca",
+      "em": {
+        "fala": "duas batidas",
+        "offset": 0.17,
+        "vez": 1,
+        "fim": false
+      },
+      "pose": "comemorar",
+      "segundos": 1.13
+    },
+    {
+      "ator": "helena",
+      "em": "Agora é a sua vez",
+      "pose": "apresentar",
+      "segundos": 1.63
+    },
+    {
+      "ator": "helena",
+      "em": "Depois das duas tiras",
+      "pose": "e-agora",
+      "segundos": 1.43
+    }
+  ],
+  "situacoes": [
+    {
+      "acao": "Identificar a nuvem no começo do pedido.",
+      "ilustracao": "pedido-menor"
+    },
+    {
+      "acao": "Menos batidas não alteram a ordem.",
+      "ilustracao": "resultado-inicial"
+    },
+    {
+      "acao": "Mudar a matriz e o número de batidas.",
+      "ilustracao": "tira-nova"
+    },
+    {
+      "acao": "Escolher um carimbo e contar os pares.",
+      "ilustracao": "painel"
+    },
+    {
+      "acao": "Confrontar os comandos possíveis para as duas máquinas.",
+      "ilustracao": "calculadora"
+    }
+  ],
+  "dialogos": [
+    {
+      "ator": "zappy",
+      "fala": "Já sei: é só bater menos vezes!",
+      "tomada": "fala-zappy-exp-comp-3"
+    }
+  ],
+  "som": {
+    "ambiente": "jardim",
+    "volume": 0.38,
+    "efeitos": [
+      {
+        "em": {
+          "fala": "uma vez a cada batida",
+          "offset": 0.8,
+          "vez": 1,
+          "fim": false
+        },
+        "efeito": "madeira",
+        "volume": 0.21
+      },
+      {
+        "em": {
+          "fala": "Com o sol",
+          "offset": 0.56,
+          "vez": 1,
+          "fim": false
+        },
+        "efeito": "madeira",
+        "volume": 0.16
+      },
+      {
+        "em": {
+          "fala": "de estrelinha",
+          "offset": 0.26,
+          "vez": 1,
+          "fim": false
+        },
+        "efeito": "madeira",
+        "volume": 0.11
+      },
+      {
+        "em": {
+          "fala": "de estrelinha",
+          "offset": 1.01,
+          "vez": 1,
+          "fim": false
+        },
+        "efeito": "madeira",
+        "volume": 0.11
+      },
+      {
+        "em": {
+          "fala": "de estrelinha",
+          "offset": 1.76,
+          "vez": 1,
+          "fim": false
+        },
+        "efeito": "madeira",
+        "volume": 0.11
+      },
+      {
+        "em": {
+          "fala": "de estrelinha",
+          "offset": 2.51,
+          "vez": 1,
+          "fim": false
+        },
+        "efeito": "madeira",
+        "volume": 0.11
+      },
+      {
+        "em": {
+          "fala": "duas batidas",
+          "offset": 0.0,
+          "vez": 1,
+          "fim": false
+        },
+        "efeito": "madeira",
+        "volume": 0.16
+      },
+      {
+        "em": {
+          "fala": "duas batidas",
+          "offset": 0.56,
+          "vez": 1,
+          "fim": false
+        },
+        "efeito": "madeira",
+        "volume": 0.16
+      }
+    ]
+  },
+  "tratamentoVoz": {
+    "sha256": "49005d6d27afc7b8d95f740d252523e14236c1bac4e09a7b233e4ad6632278aa",
+    "tempos": [
+      [
+        17.23,
+        17.23
+      ],
+      [
+        17.5,
+        17.93
+      ],
+      [
+        17.57,
+        18.22
+      ],
+      [
+        18.3,
+        18.3
+      ]
+    ]
+  }
+}

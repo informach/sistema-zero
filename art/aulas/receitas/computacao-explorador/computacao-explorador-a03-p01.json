@@ -1,0 +1,661 @@
+{
+  "versao": 1,
+  "cenario": "clube-sala",
+  "esperaViva": true,
+  "atores": [
+    {
+      "id": "helena",
+      "x": 228,
+      "y": 112,
+      "escala": 1.14
+    },
+    {
+      "id": "debinha-crianca",
+      "x": 1681,
+      "y": 214,
+      "escala": 1.01,
+      "de": "A Debinha fez",
+      "ate": "E se eu mostrar"
+    }
+  ],
+  "pecas": [
+    {
+      "arte": "clube-prensa",
+      "id": "oficina",
+      "x": 653,
+      "y": 204,
+      "escala": 1.11,
+      "de": "Ela aperta",
+      "ate": "O robô anda"
+    },
+    {
+      "arte": "clube-par-0",
+      "id": "oficina-prova-0",
+      "x": 850.58,
+      "y": 626.9100000000001,
+      "escala": 1.11,
+      "de": {
+        "fala": "contra o papel",
+        "offset": 0.26,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": "O robô anda"
+    },
+    {
+      "arte": "clube-martelo",
+      "id": "oficina-pistao",
+      "x": 817.28,
+      "y": 321.66,
+      "escala": 1.11,
+      "de": "Ela aperta",
+      "ate": "O robô anda",
+      "mover": [
+        {
+          "em": {
+            "fala": "contra o papel",
+            "offset": 0,
+            "vez": 1,
+            "fim": false
+          },
+          "x": 817.28,
+          "y": 433.77,
+          "duracao": 0.25,
+          "arco": 0
+        },
+        {
+          "em": {
+            "fala": "contra o papel",
+            "offset": 0.39,
+            "vez": 1,
+            "fim": false
+          },
+          "x": 817.28,
+          "y": 321.66,
+          "duracao": 0.28,
+          "arco": 0
+        }
+      ]
+    },
+    {
+      "arte": "clube-prensa",
+      "id": "maquina",
+      "x": 971,
+      "y": 303,
+      "escala": 0.94,
+      "de": "O robô anda",
+      "ate": "O carimbo da prensa"
+    },
+    {
+      "arte": "clube-par-0",
+      "id": "maquina-prova-0",
+      "x": 1138.32,
+      "y": 661.14,
+      "escala": 0.94,
+      "de": {
+        "fala": "sabe carimbar",
+        "offset": 0.26,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": "O carimbo da prensa"
+    },
+    {
+      "arte": "clube-martelo",
+      "id": "maquina-pistao",
+      "x": 1110.12,
+      "y": 402.64,
+      "escala": 0.94,
+      "de": "O robô anda",
+      "ate": "O carimbo da prensa",
+      "mover": [
+        {
+          "em": {
+            "fala": "sabe carimbar",
+            "offset": 0,
+            "vez": 1,
+            "fim": false
+          },
+          "x": 1110.12,
+          "y": 497.58,
+          "duracao": 0.25,
+          "arco": 0
+        },
+        {
+          "em": {
+            "fala": "sabe carimbar",
+            "offset": 0.39,
+            "vez": 1,
+            "fim": false
+          },
+          "x": 1110.12,
+          "y": 402.64,
+          "duracao": 0.28,
+          "arco": 0
+        }
+      ]
+    },
+    {
+      "arte": "clube-robo",
+      "id": "robo-movel",
+      "x": 487,
+      "y": 391,
+      "escala": 1.55,
+      "de": "O robô anda",
+      "ate": "O carimbo da prensa",
+      "mover": [
+        {
+          "em": "anda com setas",
+          "x": 608,
+          "y": 391,
+          "duracao": 0.5,
+          "arco": 23
+        }
+      ]
+    },
+    {
+      "arte": "clube-direita",
+      "id": "direita",
+      "x": 604,
+      "y": 156,
+      "escala": 1.15,
+      "de": "com setas",
+      "ate": "O carimbo da prensa"
+    },
+    {
+      "arte": "clube-carimbinho",
+      "id": "carimbinho",
+      "x": 1124,
+      "y": 117,
+      "escala": 1.01,
+      "de": "a prensa não anda",
+      "ate": "O carimbo da prensa"
+    },
+    {
+      "arte": "clube-prensa",
+      "id": "detalhe",
+      "x": 977,
+      "y": 183,
+      "escala": 1.05,
+      "de": "O carimbo da prensa",
+      "ate": "A Debinha fez"
+    },
+    {
+      "arte": "clube-par-0",
+      "id": "detalhe-prova-0",
+      "x": 1163.9,
+      "y": 583.05,
+      "escala": 1.05,
+      "de": {
+        "fala": "cada batida faz",
+        "offset": 0.26,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": "A Debinha fez"
+    },
+    {
+      "arte": "clube-martelo",
+      "id": "detalhe-pistao",
+      "x": 1132.4,
+      "y": 294.3,
+      "escala": 1.05,
+      "de": "O carimbo da prensa",
+      "ate": "A Debinha fez",
+      "mover": [
+        {
+          "em": {
+            "fala": "cada batida faz",
+            "offset": 0,
+            "vez": 1,
+            "fim": false
+          },
+          "x": 1132.4,
+          "y": 400.35,
+          "duracao": 0.25,
+          "arco": 0
+        },
+        {
+          "em": {
+            "fala": "cada batida faz",
+            "offset": 0.39,
+            "vez": 1,
+            "fim": false
+          },
+          "x": 1132.4,
+          "y": 294.3,
+          "duracao": 0.28,
+          "arco": 0
+        }
+      ]
+    },
+    {
+      "arte": "clube-selo-0",
+      "id": "molde",
+      "x": 444,
+      "y": 302,
+      "escala": 1.94,
+      "de": "O carimbo da prensa",
+      "ate": "A Debinha fez",
+      "pulsar": [
+        "um sol"
+      ]
+    },
+    {
+      "arte": "clube-tapete",
+      "id": "tapete",
+      "x": 414,
+      "y": 253,
+      "escala": 1,
+      "de": "A Debinha fez",
+      "ate": "E se eu mostrar"
+    },
+    {
+      "arte": "clube-par-0",
+      "id": "par-0",
+      "x": 451,
+      "y": 307,
+      "escala": 1.19,
+      "de": "A Debinha fez",
+      "ate": "E se eu mostrar"
+    },
+    {
+      "arte": "clube-conta-1",
+      "id": "conta-1",
+      "x": 451,
+      "y": 319,
+      "escala": 1,
+      "de": {
+        "fala": "sol e nuvem um de cada vez",
+        "offset": 0.32,
+        "vez": 1,
+        "fim": true
+      },
+      "ate": "E se eu mostrar",
+      "junto": true
+    },
+    {
+      "arte": "clube-carimbinho",
+      "id": "marca-0",
+      "x": 516,
+      "y": 149,
+      "escala": 0.62,
+      "de": {
+        "fala": "A prensa bateu",
+        "offset": 0.0,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": "E se eu mostrar"
+    },
+    {
+      "arte": "clube-par-0",
+      "id": "par-1",
+      "x": 709,
+      "y": 307,
+      "escala": 1.19,
+      "de": "A Debinha fez",
+      "ate": "E se eu mostrar"
+    },
+    {
+      "arte": "clube-conta-2",
+      "id": "conta-2",
+      "x": 709,
+      "y": 319,
+      "escala": 1,
+      "de": {
+        "fala": "sol e nuvem um de cada vez",
+        "offset": 1.28,
+        "vez": 1,
+        "fim": true
+      },
+      "ate": "E se eu mostrar",
+      "junto": true
+    },
+    {
+      "arte": "clube-carimbinho",
+      "id": "marca-1",
+      "x": 774,
+      "y": 149,
+      "escala": 0.62,
+      "de": {
+        "fala": "A prensa bateu",
+        "offset": 0.39,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": "E se eu mostrar"
+    },
+    {
+      "arte": "clube-par-0",
+      "id": "par-2",
+      "x": 967,
+      "y": 307,
+      "escala": 1.19,
+      "de": "A Debinha fez",
+      "ate": "E se eu mostrar"
+    },
+    {
+      "arte": "clube-conta-3",
+      "id": "conta-3",
+      "x": 967,
+      "y": 319,
+      "escala": 1,
+      "de": {
+        "fala": "sol e nuvem um de cada vez",
+        "offset": 2.2399999999999998,
+        "vez": 1,
+        "fim": true
+      },
+      "ate": "E se eu mostrar",
+      "junto": true
+    },
+    {
+      "arte": "clube-carimbinho",
+      "id": "marca-2",
+      "x": 1032,
+      "y": 149,
+      "escala": 0.62,
+      "de": {
+        "fala": "A prensa bateu",
+        "offset": 0.78,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": "E se eu mostrar"
+    },
+    {
+      "arte": "clube-par-0",
+      "id": "par-3",
+      "x": 1225,
+      "y": 307,
+      "escala": 1.19,
+      "de": "A Debinha fez",
+      "ate": "E se eu mostrar"
+    },
+    {
+      "arte": "clube-conta-4",
+      "id": "conta-4",
+      "x": 1225,
+      "y": 319,
+      "escala": 1,
+      "de": {
+        "fala": "sol e nuvem um de cada vez",
+        "offset": 3.1999999999999997,
+        "vez": 1,
+        "fim": true
+      },
+      "ate": "E se eu mostrar",
+      "junto": true
+    },
+    {
+      "arte": "clube-carimbinho",
+      "id": "marca-3",
+      "x": 1290,
+      "y": 149,
+      "escala": 0.62,
+      "de": {
+        "fala": "A prensa bateu",
+        "offset": 1.17,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": "E se eu mostrar"
+    },
+    {
+      "arte": "clube-prensa",
+      "id": "parada",
+      "x": 968,
+      "y": 215,
+      "escala": 0.97,
+      "de": "E se eu mostrar"
+    },
+    {
+      "arte": "clube-martelo",
+      "id": "parada-pistao",
+      "x": 1111.56,
+      "y": 317.82,
+      "escala": 0.97,
+      "de": "E se eu mostrar",
+      "mover": []
+    },
+    {
+      "arte": "clube-direita",
+      "id": "seta-solta",
+      "x": 528,
+      "y": 320,
+      "escala": 1.05,
+      "de": "uma seta do robô",
+      "ate": "Para cada máquina",
+      "mover": [
+        {
+          "em": "para a prensa",
+          "x": 761,
+          "y": 325,
+          "duracao": 0.68,
+          "arco": 0
+        },
+        {
+          "em": {
+            "fala": "Nada a prensa",
+            "offset": 0.35,
+            "vez": 1,
+            "fim": false
+          },
+          "x": 704,
+          "y": 629,
+          "duracao": 0.49,
+          "arco": 0
+        }
+      ]
+    },
+    {
+      "arte": "clube-robo",
+      "id": "robo-volta",
+      "x": 557,
+      "y": 390,
+      "escala": 1.52,
+      "de": "Para cada máquina"
+    },
+    {
+      "arte": "clube-direita",
+      "id": "seta-certa",
+      "x": 640,
+      "y": 175,
+      "escala": 0.93,
+      "de": "Para cada máquina"
+    },
+    {
+      "arte": "clube-carimbinho",
+      "id": "selo-certo",
+      "x": 1158,
+      "y": 83,
+      "escala": 0.78,
+      "de": "Para cada máquina"
+    }
+  ],
+  "camera": [
+    {
+      "alvo": "helena",
+      "plano": "medio-da-professora",
+      "zoom": 2.22,
+      "centroX": 951,
+      "centroY": 307,
+      "entradaS": 0,
+      "saidaS": 0,
+      "ate": "Ela aperta",
+      "compor": [
+        {
+          "ids": [
+            "helena"
+          ],
+          "dx": 722,
+          "dy": -66,
+          "escala": 1
+        }
+      ]
+    },
+    {
+      "alvo": "molde",
+      "plano": "detalhe",
+      "zoom": 1.45,
+      "centroX": 982,
+      "centroY": 458,
+      "entradaS": 0,
+      "saidaS": 0,
+      "de": "O carimbo da prensa",
+      "ate": "A Debinha fez",
+      "compor": [
+        {
+          "ids": [
+            "helena",
+            "debinha-crianca"
+          ],
+          "ocultar": true,
+          "firme": true
+        }
+      ]
+    },
+    {
+      "alvo": "tapete",
+      "plano": "comparacao",
+      "zoom": 1.53,
+      "centroX": 960,
+      "centroY": 449,
+      "entradaS": 0,
+      "saidaS": 0,
+      "de": "A prensa bateu",
+      "ate": "E se eu mostrar",
+      "compor": [
+        {
+          "ids": [
+            "helena",
+            "debinha-crianca"
+          ],
+          "ocultar": true,
+          "firme": true
+        }
+      ]
+    }
+  ],
+  "gestos": [
+    {
+      "ator": "helena",
+      "em": "um carimbo contra",
+      "pose": "apresentar",
+      "segundos": 1.52
+    },
+    {
+      "ator": "helena",
+      "em": "Cada máquina entende",
+      "pose": "bracos-abertos",
+      "segundos": 1.83
+    },
+    {
+      "ator": "debinha-crianca",
+      "em": "uma faixa assim",
+      "pose": "apresentar",
+      "segundos": 1.72,
+      "alvo": "par-3"
+    },
+    {
+      "ator": "debinha-crianca",
+      "em": {
+        "fala": "sol e nuvem um de cada vez",
+        "offset": 0.16,
+        "vez": 1,
+        "fim": true
+      },
+      "pose": "apresentar",
+      "segundos": 3.6,
+      "junto": true,
+      "alvo": "par-3"
+    },
+    {
+      "ator": "helena",
+      "em": "Passe o dedo",
+      "pose": "apresentar",
+      "segundos": 2.45,
+      "alvo": "par-0"
+    },
+    {
+      "ator": "helena",
+      "em": {
+        "fala": "Quatro pares",
+        "offset": 0.42,
+        "vez": 1,
+        "fim": false
+      },
+      "pose": "comemorar",
+      "segundos": 1.19
+    },
+    {
+      "ator": "helena",
+      "em": "o que acontece",
+      "pose": "escuta",
+      "segundos": 1.91,
+      "junto": true
+    },
+    {
+      "ator": "helena",
+      "em": "Para cada máquina",
+      "pose": "apresentar",
+      "segundos": 1.74
+    }
+  ],
+  "situacoes": [
+    {
+      "acao": "Ver o carimbo descer sobre o papel.",
+      "ilustracao": "oficina"
+    },
+    {
+      "acao": "Identificar os dois desenhos de um único carimbo.",
+      "ilustracao": "molde"
+    },
+    {
+      "acao": "Contar por pares com a Debinha.",
+      "ilustracao": "conta-4"
+    },
+    {
+      "acao": "Ver que a prensa não reage ao comando do robô.",
+      "ilustracao": "parada"
+    }
+  ],
+  "dialogos": [],
+  "som": {
+    "ambiente": "jardim",
+    "volume": 0.38,
+    "efeitos": [
+      {
+        "em": {
+          "fala": "contra o papel",
+          "offset": 0.25,
+          "vez": 1,
+          "fim": false
+        },
+        "efeito": "madeira",
+        "volume": 0.21
+      },
+      {
+        "em": {
+          "fala": "sabe carimbar",
+          "offset": 0.25,
+          "vez": 1,
+          "fim": false
+        },
+        "efeito": "madeira",
+        "volume": 0.21
+      },
+      {
+        "em": {
+          "fala": "cada batida faz",
+          "offset": 0.25,
+          "vez": 1,
+          "fim": false
+        },
+        "efeito": "madeira",
+        "volume": 0.21
+      }
+    ]
+  }
+}

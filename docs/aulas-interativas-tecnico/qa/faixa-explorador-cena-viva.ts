@@ -174,7 +174,7 @@ const ROBO = {
   chegaDoSeuJeito: naBandeira(
     'chega-na-casa-escolhida',
     'O robô chegou ao foguete.',
-    'Conte as casas até o foguete e mude o número. Se o foguete está lá em cima, mude também a seta do último Andar.',
+    'Veja onde o robô parou. Falta subir ou descer? Mude a seta e o número do último Andar. Se travar, volte ao exemplo: foguete ao lado do cachorro, à direita. Suba 1, ande 3 para a direita e desça 1.',
     { does: 'meet', who: 'pronta:robo', near: 'pronta:foguete' },
   ),
   som: naBandeira(
@@ -765,7 +765,7 @@ export const CURSOS: readonly CursoExplorador[] = [
         titulo: 'O caminho do seu jeito',
         livre: true,
         objetivo: 'Mudar o foguete de lugar, consertar o caminho e enviar.',
-        ponte: `Toque em Começo, o botão branco com a setinha que volta. Leve o foguete com o dedo para a casa que você quiser. Aperte Rodar. Se o robô não chegar, conte as casas e mude o número. Se precisar, mude a seta também. Rode de novo. ${ENVIAR}`,
+        ponte: `Toque em Começo. Arraste o foguete para outra casa livre. Para fazer como no vídeo, coloque o foguete logo à direita do cachorro. Aperte Rodar. Se o robô passar do foguete, diminua o número do segundo Andar. Teste de novo. ${ENVIAR}`,
         depois: trilhaDoRobo(
           [
             andar('cima', 1),

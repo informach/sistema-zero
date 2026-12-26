@@ -1214,7 +1214,7 @@ function Pares({ v, n }: { v: number; n: number }) {
     <div
       role="img"
       className="ix-pares"
-      aria-label={n + ' pares, ' + (v ? 'coração e estrela' : 'estrela e coração')}
+      aria-label={`${n} ${n === 1 ? 'par' : 'pares'}, ${v ? 'coração e estrela' : 'estrela e coração'}`}
     >
       {Array.from({ length: n }, (_, i) => (
         <span key={'par' + String(i)} data-inverter={v === 1}>
@@ -1452,6 +1452,7 @@ function Laboratorio({ config, play, marks, disabled, onPlay, onDecide }: Props)
                 {(i === 0 ? regras : trem ? ['0', '1', '2', '3'] : ['0', '1', '2']).map((s, j) => (
                   <button
                     key={s}
+                    aria-label={faixa && i === 0 ? s : undefined}
                     data-grupo={i}
                     data-op={j}
                     type="button"

@@ -302,7 +302,7 @@
       "content": {
         "kind": "dialogue",
         "pose": "speaking",
-        "text": "Toque em Começo, o botão branco com a setinha que volta. Leve o foguete com o dedo para a casa que você quiser. Aperte Rodar. Se o robô não chegar, conte as casas e mude o número. Se precisar, mude a seta também. Rode de novo. Quando ficar do seu jeito, toque em Enviar meu projeto e, depois, em Enviar."
+        "text": "Toque em Começo. Arraste o foguete para outra casa livre. Para fazer como no vídeo, coloque o foguete logo à direita do cachorro. Aperte Rodar. Se o robô passar do foguete, diminua o número do segundo Andar. Teste de novo. Quando ficar do seu jeito, toque em Enviar meu projeto e, depois, em Enviar."
       }
     },
     {
@@ -1307,7 +1307,7 @@
           {
             "id": "chega-na-casa-escolhida",
             "label": "O robô chegou ao foguete.",
-            "hint": "Conte as casas até o foguete e mude o número. Se o foguete está lá em cima, mude também a seta do último Andar.",
+            "hint": "Veja onde o robô parou. Falta subir ou descer? Mude a seta e o número do último Andar. Se travar, volte ao exemplo: foguete ao lado do cachorro, à direita. Suba 1, ande 3 para a direita e desça 1.",
             "rule": {
               "type": "cenaVivaResult",
               "start": [
