@@ -419,6 +419,7 @@ export function SondagemDoRealizadorTela({
           largura="gaveta"
           titulo="Calculadora"
           frase="Usar é à vontade."
+          ouvir="Calculadora. Use à vontade e depois volte à pergunta."
           figura={<Ladrilho icone={Calculator} cor="laranja" />}
           onFechar={() => setCalculadora(false)}
           acoes={(fechar) => (
