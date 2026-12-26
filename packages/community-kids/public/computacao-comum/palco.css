@@ -359,13 +359,14 @@
       padding: calc(var(--fx-vao) * 0.5);
     }
   }
-  /* Em pé, o plano desce para baixo do brinquedo. */
+  /* Em pé, o plano desce para baixo do brinquedo. Sem altura para os dois, o `fit` do `tela.js` põe
+     `data-lado` e eles ficam lado a lado. */
   @media (max-aspect-ratio: 1 / 1), (width < 40rem) {
-    .arena {
+    .arena:not([data-lado]) {
       flex-direction: column;
       gap: 0.875rem;
     }
-    .arena > :is(.board, .controls) {
+    .arena:not([data-lado]) > :is(.board, .controls) {
       flex: none;
       width: 100%;
       max-width: none;
