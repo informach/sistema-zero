@@ -136,7 +136,7 @@ html[data-sz-texto-maior="true"] {
   --pen-campo: var(--sz-community-field);
   /* Sucesso do Pen: é ESTADO (concluído, acertou), então não segue o tema. No Padrão ele coincide
      com a cor de ação; no Pink continua verde enquanto a ação vira rosa. */
-  --pen-sucesso: #0b7a54;
+  --pen-sucesso: #096e4b;
   --pen-ok-texto: #096b4a;
   --pen-alerta: #d92d34;
 
@@ -235,7 +235,7 @@ html[data-sz-texto-maior="true"] {
   --primary-hover: var(--pen-acao-hover);
   --on-primary-soft: var(--pen-sobre-acao);
 
-  --link: var(--pen-acao);
+  --link: color-mix(in srgb, var(--pen-acao) 90%, var(--pen-acao-hover));
   --link-hover: var(--pen-acao-hover);
   --interactive-text: var(--link);
   --interactive-text-hover: var(--link-hover);

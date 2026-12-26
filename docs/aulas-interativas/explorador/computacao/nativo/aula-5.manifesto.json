@@ -34,7 +34,7 @@
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
-                "prompt": "O robô está na caixa. É verdade?",
+                "prompt": "Olhe o robô e a caixa. Confira uma frase de cada vez.",
                 "hints": [
                   "Procure as bordas da caixa em volta do robô.",
                   "O robô ficou no mesmo lugar. A frase mudou."
@@ -42,7 +42,7 @@
                 "config": {
                   "mechanic": "aula_exp_computacao",
                   "cena": "dentro",
-                  "historia": "Hoje a gente vai brincar de detetive da verdade. Eu digo uma frase sobre a cena, e você confere olhando. Se a frase combina com o que você vê, ela é verdadeira. Se não combina, ela é falsa. Combinado assim: joinha para cima é verdadeiro, joinha para baixo é falso. Olha a sala do clube. A bola está na cesta. É verdade! Dá para ver a bola lá dentro. “Agora eu digo uma: o urso está na cesta!” Vamos conferir, Zappy. Faça o joinha. Joinha para baixo! O urso está sentado na cadeira, então a frase é falsa. Quem decide se a frase é verdadeira não sou eu, é a cena. Detetive bom olha antes de responder.",
+                  "historia": "Oi! Hoje a gente vai brincar de detetive da verdade. Eu digo uma frase sobre a cena, e você confere olhando. Se a frase combina com o que você vê, ela é verdadeira. Se não combina, ela é falsa. Combinado assim: joinha para cima é verdadeiro, joinha para baixo é falso. Olha a sala do clube. Prepare o joinha para responder. A bola está na cesta. É verdade! Dá para ver a bola lá dentro. “Agora eu digo uma: o urso está na cesta!” Vamos conferir, Zappy. Faça o joinha. Joinha para baixo! O urso está sentado na cadeira, então a frase é falsa. Quem decide se a frase é verdadeira não sou eu, é a cena. Detetive bom olha antes de responder.",
                   "titulo": "Detetives da verdade",
                   "depois": "E agora? O robô NÃO está na caixa."
                 },
@@ -59,19 +59,19 @@
             {
               "key": "outro-caso",
               "title": "Agora outro caso",
-              "rever": "A palavra não faz a frase dizer o contrário. Quando a cena muda, a resposta pode mudar.",
+              "rever": "Dizer “está dentro” é o contrário de dizer “não está dentro”. Olhe onde o robô está agora.",
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
-                "prompt": "O robô está na caixa. É verdade?",
+                "prompt": "O robô mudou de lugar. Confira as duas frases de novo.",
                 "hints": [
-                  "Olhe o espaço vazio na caixa.",
-                  "A palavra não inverte a primeira frase."
+                  "Procure o robô. Ele está dentro ou fora da caixa?",
+                  "Apareceu a palavra “não”? Agora a frase diz o contrário."
                 ],
                 "config": {
                   "mechanic": "aula_exp_computacao",
                   "cena": "fora",
-                  "historia": "Para saber se uma frase é verdadeira, a gente olha a cena. Agora presta atenção numa palavra pequenininha que muda tudo: não. A bola está na cesta, e isso é verdade. Agora eu digo: a bola não está na cesta. Ela nem se mexeu, mas a frase passou a dizer o contrário. Faça o joinha. Para baixo! Agora é falso, porque a bola continua lá dentro. Só que o Dedé resolveu brincar. “Agora a bola vai passear no chão!” Ele tirou a bola da cesta e colocou no chão. A frase é a mesma: a bola não está na cesta. E agora, joinha para cima ou para baixo? Para cima! A frase com não ficou verdadeira. Quando a cena muda, a resposta também pode mudar.",
+                  "historia": "Oi, detetive! Para saber se uma frase é verdadeira, a gente olha a cena. Agora presta atenção numa palavra pequenininha que muda tudo: não. A bola está na cesta, e isso é verdade. Agora eu digo: a bola não está na cesta. Ela nem se mexeu, mas a frase passou a dizer o contrário. Faça o joinha. Para baixo! Agora é falso, porque a bola continua lá dentro. Só que o Dedé resolveu brincar. “Agora a bola vai passear no chão!” Ele tirou a bola da cesta e colocou no chão. A frase é a mesma: a bola não está na cesta. E agora, joinha para cima ou para baixo? Para cima! A frase com não ficou verdadeira. Quando a cena muda, a resposta também pode mudar.",
                   "titulo": "A palavrinha não",
                   "depois": "E agora? O robô NÃO está na caixa."
                 },
@@ -81,7 +81,7 @@
                   "planos": [[1, 0]],
                   "ajuste": "Olhe a caixa: o robô está lá dentro?",
                   "tente": "Leia a frase com NÃO e olhe a cena de novo.",
-                  "explanation": "A cena mudou. Agora a frase com não é verdadeira."
+                  "explanation": "O robô ficou fora da caixa. Por isso é verdade que ele não está dentro dela."
                 }
               }
             },
@@ -92,7 +92,7 @@
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
-                "prompt": "A torre amarela é mais alta que a azul. Verdadeiro ou falso?",
+                "prompt": "Compare as torres. Confira cada frase com atenção.",
                 "hints": [
                   "Conte os blocos de cada torre.",
                   "Confira o resto da frase e depois troque a resposta."
@@ -100,7 +100,7 @@
                 "config": {
                   "mechanic": "aula_exp_computacao",
                   "cena": "torres",
-                  "historia": "Com um não, a frase diz o contrário. Existe outro jeito de fazer isso. Olha os dois balões da Debinha: o vermelho é grande, e o azul é pequeno. Primeiro, eu digo assim: o balão vermelho é maior que o azul. Joinha para cima ou para baixo? Para cima! É verdadeiro. Agora escute o começo da frase: não é verdade que o balão vermelho é maior. E agora, como fica o joinha? Para baixo! O vermelho é maior, sim, então a frase nova é falsa. Quando ouvir não é verdade que, faça em duas partes. Primeiro, confira o resto da frase olhando a cena. Depois, troque: o verdadeiro vira falso, e o falso vira verdadeiro. Agora é a sua vez! Olhe onde está o robô e confira a frase.",
+                  "historia": "Oi! Uma frase com não diz o contrário. Olha os dois balões da Debinha: o vermelho é grande, e o azul é pequeno. Primeiro, eu digo assim: o balão vermelho é maior que o azul. Joinha para cima ou para baixo? Para cima! É verdadeiro. Agora escute o começo da frase: não é verdade que o balão vermelho é maior que o azul. E agora, como fica o joinha? Para baixo! O vermelho é maior, sim, então a frase nova é falsa. Quando ouvir não é verdade que, faça em duas partes. Primeiro, confira o resto da frase olhando a cena. Depois, troque: o verdadeiro vira falso, e o falso vira verdadeiro. Agora é a sua vez! Olhe o robô e a caixa. Toque em verdadeiro ou falso. A frase vai mudar. Confira de novo. Depois, faça o mesmo com as torres.",
                   "titulo": "Não é verdade que",
                   "depois": "Não é verdade que a torre amarela é mais alta que a azul. E agora?"
                 },
@@ -108,8 +108,8 @@
                   "mechanic": "aula_exp_computacao",
                   "cena": "torres",
                   "planos": [[1, 0]],
-                  "ajuste": "Conte de novo: a amarela tem 3 blocos, e a azul tem 5.",
-                  "tente": "A amarela não é mais alta. A frase diz isso mesmo. Então ela é verdadeira ou falsa?",
+                  "ajuste": "Conte os blocos de cada cor. Qual torre vai mais alto?",
+                  "tente": "Esconda o começo “não é verdade que”. Confira o resto. Depois inverta a resposta.",
                   "explanation": "A torre azul é a mais alta. A frase era falsa e, com não é verdade que, ficou verdadeira."
                 }
               }

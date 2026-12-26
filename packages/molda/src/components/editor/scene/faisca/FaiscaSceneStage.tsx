@@ -1,6 +1,6 @@
 /**
  * O palco da Faísca (16/12/2026): o 3D de sempre (`useSceneViewport`) na mesa presa em quatro
- * paradas, com o Zappy no alto à esquerda e as duas cartas embaixo (girar a mesa e levar a
+ * paradas, com o Zappy no alto e as duas cartas embaixo (girar a mesa e levar a
  * peça). Tocar escolhe; arrastar a peça escolhida a leva pela mesa de casa em casa (o gesto do
  * corpo do palco com o passo de um bloco: prévia ao vivo e UM desfazer ao soltar).
  *
@@ -15,9 +15,10 @@
  *
  * O Inventor (17/12/2026) usa o mesmo palco: a mesa presa na diagonal (Perspectiva) ou reta
  * (Frente, Lado, Cima), as "4 vistas" (`setQuadView`), as casas só com o apoio ligado, a barra de
- * vistas embaixo (`bottom`) e o movimento das peças tocando (`animation`). O Zappy dele mora no
- * rodapé da oficina, não no palco.
+ * vistas embaixo (`bottom`) e o movimento das peças tocando (`animation`).
  */
+import { Ajuste, Balao, ZappyDaCasa } from '@sistemazero/ui/kids'
+import { Dizer } from '@sistemazero/ui/kids/galeria'
 import { type JSX, type ReactNode, useEffect } from 'react'
 import { COPY } from '../../../../core/copy'
 import { FAISCA_SCENE_COPY } from '../../../../core/faiscaSceneCopy'
@@ -29,12 +30,11 @@ import type {
   SceneViewportPort,
 } from '../../../../viewport/sceneViewportTypes'
 import { SCENE_TURNTABLE_STOPS, type SceneTurntableStop } from '../../../../viewport/viewportCamera'
-import type { MoldaPlatformListen } from '../../../appContext'
+import type { FaixaDaOficina } from '../TelaDoMolda'
 import { useSceneViewport } from '../useSceneViewport'
 import type { useSceneWorkshop } from '../useSceneWorkshop'
 import type { ExploradorView } from './exploradorScene'
 import { FaiscaIcon } from './FaiscaIcons'
-import { FaiscaZappy } from './FaiscaZappy'
 import type { FaiscaArrow } from './faiscaScene'
 
 const copy = FAISCA_SCENE_COPY
@@ -44,8 +44,7 @@ export function FaiscaSceneStage({
   transform,
   factory,
   stop,
-  phrase,
-  listen,
+  fala,
   onViewport,
   onTurn,
   onMove,
@@ -69,12 +68,12 @@ export function FaiscaSceneStage({
   transform: SceneTransformActions
   factory?: SceneViewportFactory
   stop: SceneTurntableStop
-  phrase: string
-  listen?: MoldaPlatformListen
+  /** Na Faísca o Zappy fala no alto do palco; nas outras, no fim da coluna ou no rodapé. */
+  fala?: string
   onViewport(viewport: SceneViewportPort | null): void
   onTurn(direction: -1 | 1): void
   onMove(arrow: FaiscaArrow): void
-  band?: 'faisca' | 'explorador' | 'construtor' | 'inventor' | 'arquiteto' | 'visionario'
+  band?: FaixaDaOficina
   /** "Ver só a peça escolhida" do Visionário: o isolamento de sessão da oficina (`null` = tudo). */
   isolation?: readonly string[] | null
   /** A Cônica do Visionário (`setProjection`); ausente = o palco não pede nada (ortográfico). */
@@ -159,18 +158,15 @@ export function FaiscaSceneStage({
     // Só quem pede (o Visionário, nas Vistas) corta; as outras faixas nunca chamam.
     if (section !== undefined) viewport?.setSection?.(section)
   }, [viewport, section])
-  const zappy = <FaiscaZappy text={phrase} listen={listen} />
   const aviso = workshop.message ? (
-    <p role="alert" className="mld-fx-aviso">
+    <p role="alert" className="kz-apoio">
       {workshop.message}
     </p>
   ) : null
-  // Por cima do 3D (Explorador e Construtor): as cartas, o Zappy e o aviso. No Construtor, por
-  // cima das duas vistas.
+  // Por cima do 3D: as cartas e o aviso. No Construtor, por cima das duas vistas.
   const layers = explorador ? (
     <>
       {overlay}
-      {inventor ? null : zappy}
       {aviso}
     </>
   ) : null
@@ -197,6 +193,13 @@ export function FaiscaSceneStage({
   )
   return (
     <div className="mld-fx-stage">
+      {fala ? (
+        <div aria-live="polite" className="mld-fx-zappy">
+          <Balao quem={<ZappyDaCasa />} ouvir={<Dizer frases={[fala]} />}>
+            {fala}
+          </Balao>
+        </div>
+      ) : null}
       {top}
       {construtor ? (
         // Sempre o mesmo invólucro no Construtor: ligar as "2 vistas" não remonta o canvas do 3D.
@@ -210,70 +213,55 @@ export function FaiscaSceneStage({
         canvasArea
       )}
       {bottom}
-      {explorador ? null : zappy}
       {explorador ? null : aviso}
       {explorador ? null : (
         <div className="mld-fx-cards">
           <div className="mld-fx-carta">
-            <button
-              type="button"
-              className="mld-fx-ib mld-fx-ib--mesa"
-              aria-label={copy.turn.left}
-              onClick={() => onTurn(-1)}
-            >
+            <Ajuste jeito="so-desenho" aria-label={copy.turn.left} onClick={() => onTurn(-1)}>
               <FaiscaIcon.turnLeft />
-            </button>
+            </Ajuste>
             <span role="img" aria-label={copy.turn.stops[stop]} className="mld-fx-pontos">
               {SCENE_TURNTABLE_STOPS.map((entry) => (
                 <span key={entry} data-on={entry === stop || undefined} className="mld-fx-ponto" />
               ))}
             </span>
-            <button
-              type="button"
-              className="mld-fx-ib mld-fx-ib--mesa"
-              aria-label={copy.turn.right}
-              onClick={() => onTurn(1)}
-            >
+            <Ajuste jeito="so-desenho" aria-label={copy.turn.right} onClick={() => onTurn(1)}>
               <FaiscaIcon.turnRight />
-            </button>
+            </Ajuste>
           </div>
           <fieldset aria-label={copy.move.group} className="mld-fx-carta">
-            <button
-              type="button"
-              className="mld-fx-ib"
+            <Ajuste
+              jeito="so-desenho"
               aria-label={copy.move.left}
               disabled={!chosen}
               onClick={() => onMove('left')}
             >
               <FaiscaIcon.left />
-            </button>
-            <button
-              type="button"
-              className="mld-fx-ib"
+            </Ajuste>
+            <Ajuste
+              jeito="so-desenho"
               aria-label={copy.move.back}
               disabled={!chosen}
               onClick={() => onMove('back')}
             >
               <FaiscaIcon.up />
-            </button>
-            <button
-              type="button"
-              className="mld-fx-ib"
+            </Ajuste>
+            <Ajuste
+              jeito="so-desenho"
               aria-label={copy.move.front}
               disabled={!chosen}
               onClick={() => onMove('front')}
             >
               <FaiscaIcon.down />
-            </button>
-            <button
-              type="button"
-              className="mld-fx-ib"
+            </Ajuste>
+            <Ajuste
+              jeito="so-desenho"
               aria-label={copy.move.right}
               disabled={!chosen}
               onClick={() => onMove('right')}
             >
               <FaiscaIcon.right />
-            </button>
+            </Ajuste>
           </fieldset>
         </div>
       )}

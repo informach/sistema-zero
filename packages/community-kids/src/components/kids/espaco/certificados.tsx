@@ -114,7 +114,7 @@ export function MeusCertificados({
         </div>
       ) : null}
       {naFaisca ? (
-        <Cartao como="section" aria-labelledby="no-papel" className="kz-certificado-proximo">
+        <Cartao como="section" aria-labelledby="no-papel" className="kz-chamada">
           <Familia arte="adulto" faixa={faixa} />
           <h2 id="no-papel" className="kz-secao">
             Quer no papel ou no celular da família?
@@ -123,7 +123,7 @@ export function MeusCertificados({
           <ChamarAdulto />
         </Cartao>
       ) : proximo ? (
-        <Cartao como="section" aria-labelledby="o-proximo" className="kz-certificado-proximo">
+        <Cartao como="section" aria-labelledby="o-proximo" className="kz-chamada">
           {proximo.capa ? <img src={proximo.capa} alt="" /> : null}
           <div>
             <h2 id="o-proximo" className="kz-nome">
@@ -162,6 +162,7 @@ function Nenhum({ faixa, curso }: { faixa: AgeBand | null; curso: string }) {
     : 'Termine um curso para ganhar, com o seu nome.'
   return (
     <Recado
+      daPagina={naFaisca}
       titulo={titulo}
       figura={<Familia arte="premio" faixa={faixa} />}
       ouvir={[titulo, frase]}

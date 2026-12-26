@@ -7,6 +7,7 @@
  * as animações e um Desfazer volta tudo. A camada escolhida é onde as formas novas nascem (o
  * editor avisa o escopo por `setNewShapesGroupId`).
  */
+import { Ajuste } from '@sistemazero/ui/kids'
 import { type JSX, useId, useState } from 'react'
 import { COPY } from '../../../core/copy'
 import { newId } from '../../../core/id'
@@ -176,16 +177,10 @@ export function ConstrutorCamadas({
         <h2 id={tituloId} className="pin-faisca-rotulo">
           {COPY.construtor.camadas(camadas.length, CAMADAS_MAX)}
         </h2>
-        <button
-          type="button"
-          className="pin-construtor-mini"
-          aria-label={COPY.construtor.novaCamada}
-          aria-disabled={cheia}
-          onClick={nova}
-        >
+        <Ajuste aria-label={COPY.construtor.novaCamada} aria-disabled={cheia} onClick={nova}>
           <IconeMais size={16} />
           {COPY.construtor.nova}
-        </button>
+        </Ajuste>
       </div>
       <p className="pin-construtor-dica">{COPY.construtor.camadasDica}</p>
       {linhas.length === 0 ? (
@@ -220,13 +215,7 @@ export function ConstrutorCamadas({
                           }}
                         />
                       </label>
-                      <button
-                        type="button"
-                        className="pin-construtor-mini"
-                        onClick={() => confirmarNome(camada)}
-                      >
-                        {COPY.construtor.ok}
-                      </button>
+                      <Ajuste onClick={() => confirmarNome(camada)}>{COPY.construtor.ok}</Ajuste>
                     </>
                   ) : (
                     <>
@@ -270,27 +259,21 @@ export function ConstrutorCamadas({
                 </div>
                 {escolhida && !emEdicao ? (
                   <div className="pin-construtor-camada__acoes">
-                    <button
-                      type="button"
-                      className="pin-construtor-mini"
+                    <Ajuste
                       aria-label={COPY.construtor.camadaAcaoAria.subir(camada.name)}
                       onClick={() => ordem(camada, 1)}
                     >
                       <Traco d={ICONE.subir} />
                       {COPY.construtor.camadaAcao.subir}
-                    </button>
-                    <button
-                      type="button"
-                      className="pin-construtor-mini"
+                    </Ajuste>
+                    <Ajuste
                       aria-label={COPY.construtor.camadaAcaoAria.descer(camada.name)}
                       onClick={() => ordem(camada, -1)}
                     >
                       <Traco d={ICONE.descer} />
                       {COPY.construtor.camadaAcao.descer}
-                    </button>
-                    <button
-                      type="button"
-                      className="pin-construtor-mini"
+                    </Ajuste>
+                    <Ajuste
                       aria-label={COPY.construtor.camadaAcaoAria.nome(camada.name)}
                       onClick={() => {
                         setEditando(camada.id)
@@ -299,32 +282,29 @@ export function ConstrutorCamadas({
                     >
                       <Traco d={ICONE.nome} />
                       {COPY.construtor.camadaAcao.nome}
-                    </button>
-                    <button
-                      type="button"
-                      className="pin-construtor-mini"
+                    </Ajuste>
+                    <Ajuste
                       aria-label={
                         camada.locked
                           ? COPY.construtor.camadaAcaoAria.destravar(camada.name)
                           : COPY.construtor.camadaAcaoAria.travar(camada.name)
                       }
-                      aria-pressed={camada.locked}
+                      escolhido={camada.locked}
                       onClick={() => cadeado(camada)}
                     >
                       <Traco d={ICONE.cadeado} />
                       {camada.locked
                         ? COPY.construtor.camadaAcao.destravar
                         : COPY.construtor.camadaAcao.travar}
-                    </button>
-                    <button
-                      type="button"
-                      className="pin-construtor-mini pin-construtor-mini--tirar"
+                    </Ajuste>
+                    <Ajuste
+                      tirar
                       aria-label={COPY.construtor.camadaAcaoAria.tirar(camada.name)}
                       onClick={() => tirar(camada)}
                     >
                       <Traco d={ICONE.tirar} />
                       {COPY.construtor.camadaAcao.tirar}
-                    </button>
+                    </Ajuste>
                   </div>
                 ) : null}
               </li>

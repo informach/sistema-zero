@@ -233,7 +233,7 @@ describe('envio dos lembretes', () => {
     )
   })
 
-  test('conclusão adulta: /cursos e a Comunidade adulta com as UTMs', async () => {
+  test('conclusão adulta: curso adquirido e a Comunidade adulta com as UTMs', async () => {
     const { service, sent } = setup(
       [
         candidate({
@@ -247,7 +247,9 @@ describe('envio dos lembretes', () => {
     )
     await service.runCycle()
     expect(sent[0]?.templateKey).toBe('course-completed-adult')
-    expect(sent[0]?.variables?.link).toBe('https://comunidade.sistemazero.com.br/cursos')
+    expect(sent[0]?.variables?.link).toBe(
+      'https://comunidade.sistemazero.com.br/cursos/cade-todo-mundo',
+    )
     const comunidade = new URL(String(sent[0]?.variables?.comunidade))
     expect(comunidade.pathname).toBe('/pro/comunidade-dos-criadores/oferta/continuar')
     expect(comunidade.searchParams.get('utm_campaign')).toBe('curso-concluido')

@@ -120,6 +120,24 @@ describe('a página que não abriu', () => {
     })
   })
 
+  test('onde o celular fica sem o menu, o Voltar é a saída', () => {
+    const volta = (endereco: string) => {
+      caminho = endereco
+      const { unmount } = render(na('faisca', <PaginaNaoAbriu tentarDeNovo={() => {}} />))
+      const link = screen.queryByRole('link', { name: /^Voltar/ })
+      const saida = link && `${link.getAttribute('aria-label')}: ${link.getAttribute('href')}`
+      unmount()
+      return saida
+    }
+    expect(volta('/meu-avatar')).toBe('Voltar para Meu espaço: /perfil')
+    expect(volta('/quarto')).toBe('Voltar para Meu espaço: /perfil')
+    expect(volta('/oficinas/aulas/abc')).toBe('Voltar para Oficinas: /oficinas')
+    expect(volta('/cursos/sapo/aulas/abc')).toBe('Voltar para o curso: /cursos/sapo')
+    expect(volta('/estudio/abc')).toBe('Voltar para Criar: /criar')
+    // Nas outras páginas o menu continua na tela.
+    expect(volta('/perfil')).toBeNull()
+  })
+
   test('o endereço que não existe leva ao Início', () => {
     render(na('faisca', <PaginaNaoExiste />))
     expect(screen.getByRole('heading', { name: 'Aqui não tem nada' })).toBeTruthy()

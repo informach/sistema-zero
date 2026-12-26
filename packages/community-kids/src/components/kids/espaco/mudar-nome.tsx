@@ -237,7 +237,7 @@ function JanelaDoNome({ profileId, foto, voz, onFechar }: Props & { onFechar: ()
           className="flex w-full flex-col gap-[calc(var(--fx-vao)*0.6)] text-left"
         >
           <Campo
-            rotulo="Meu apelido"
+            rotulo={faixa === 'faisca' ? 'Meu nome' : 'Meu apelido'}
             value={apelido}
             maxLength={LIMITE}
             autoComplete="off"

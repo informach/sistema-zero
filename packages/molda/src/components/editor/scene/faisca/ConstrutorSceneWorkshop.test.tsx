@@ -94,7 +94,7 @@ const size = (editor: EditorStore<MoldaSceneDocument>, id: string, axis: 0 | 1 |
   return b.max[axis] - b.min[axis]
 }
 const button = (name: string) => screen.getByRole('button', { name })
-const phrase = () => document.querySelector('.mld-fx-balao__fala')?.textContent ?? ''
+const phrase = () => document.querySelector('.kz-balao__texto > p')?.textContent ?? ''
 const undoCount = (editor: EditorStore<MoldaSceneDocument>) => {
   let count = 0
   while (editor.getState().canUndo) {
@@ -123,15 +123,17 @@ const meshesNamed = (label: string) =>
   lastEditor ? meshes(lastEditor).filter((node) => node.name.startsWith(label)).length : 1
 
 describe('Molda do Construtor: a tela da prancha 3', () => {
-  test('barra com Plano, Versões, Apoios e Conferir; sete peças; sem Pintar, Animar nem Pronto', async () => {
+  test('barra com Plano, Versões, Apoios e Conferir; sete peças; sem Pintar nem Animar', async () => {
     const f = mount()
     try {
       await waitFor(() => expect(f.probe.ports.length).toBeGreaterThan(0))
-      expect(document.querySelector('[data-mld-construtor].mld-fx--construtor') !== null).toBe(true)
-      expect(document.querySelector('[data-mld-explorador]') === null).toBe(true)
+      expect(
+        document.querySelector('[data-mld-faixa="construtor"].mld-fx--construtor') !== null,
+      ).toBe(true)
+      expect(document.querySelector('[data-mld-faixa="explorador"]') === null).toBe(true)
       for (const name of [c.bar.plan, c.bar.versions, c.bar.supports, c.bar.check])
         expect(button(name) !== null).toBe(true)
-      expect(screen.queryByRole('button', { name: fcopy.bar.done }) === null).toBe(true)
+      expect(button(fcopy.bar.done) !== null).toBe(true)
       expect(screen.queryByText('Pintar') === null).toBe(true)
       expect(screen.queryByText('Animar') === null).toBe(true)
       expect(
@@ -188,7 +190,7 @@ describe('Molda do Construtor: a tela da prancha 3', () => {
       expect(port.turntable).toEqual([0])
       expect(port.groundLabels).toBe(true)
       // Peças paradas: a coluna fora do toque, o trilho explica, o arrasto não começa.
-      expect(document.querySelector('.mld-fx-peca[data-locked]') !== null).toBe(true)
+      expect(document.querySelector('.kz-pedaco[data-locked]') !== null).toBe(true)
       fireEvent.click(within(rail()).getByRole('button', { name: 'Bola' }))
       expect(meshes(f.editor)).toHaveLength(1)
       expect(phrase()).toBe(c.say.lookRail)
@@ -483,7 +485,7 @@ describe('Molda do Construtor: a tela da prancha 3', () => {
     try {
       await addPiece('Bloco', 'Pilar')
       fireEvent.click(button(c.bar.versions))
-      const dialog = screen.getByRole('dialog', { name: c.versions.title })
+      const dialog = screen.getByRole('complementary', { name: c.versions.title })
       expect(dialog.textContent).toContain('0 de 12')
       fireEvent.click(within(dialog).getByRole('button', { name: c.versions.save }))
       expect(phrase()).toBe(c.say.version.noName)
@@ -517,8 +519,7 @@ describe('Molda do Construtor: a tela da prancha 3', () => {
     const f = mount()
     try {
       fireEvent.click(button(c.bar.plan))
-      const dialog = screen.getByRole('dialog', { name: c.plan.region })
-      expect(dialog.textContent).toContain(c.plan.title('Ponte da fase 2'))
+      const dialog = screen.getByRole('complementary', { name: c.plan.title('Ponte da fase 2') })
       fireEvent.change(within(dialog).getByRole('textbox', { name: c.plan.newLabel }), {
         target: { value: 'Os dois pilares' },
       })
@@ -542,7 +543,7 @@ describe('Molda do Construtor: a tela da prancha 3', () => {
     const f = mount({ planParts: [{ id: 'm1', name: 'A ponte' }] })
     try {
       fireEvent.click(button(c.bar.plan))
-      const dialog = screen.getByRole('dialog', { name: c.plan.region })
+      const dialog = screen.getByRole('complementary', { name: c.plan.title('Ponte da fase 2') })
       expect(dialog.textContent).toContain(c.plan.fromPensa)
       expect(within(dialog).queryByRole('textbox') === null).toBe(true)
       expect(within(dialog).getByRole('button', { name: /^A ponte:/ }) !== null).toBe(true)
@@ -557,7 +558,7 @@ describe('Molda do Construtor: a tela da prancha 3', () => {
     try {
       await addPiece('Bloco')
       fireEvent.click(button(c.bar.check))
-      const dialog = screen.getByRole('dialog', { name: c.bar.check })
+      const dialog = screen.getByRole('complementary', { name: c.check.title('Ponte da fase 2') })
       const states = () =>
         [...dialog.querySelectorAll('[data-check]')].map(
           (item) => `${item.getAttribute('data-check')}:${item.hasAttribute('data-ok')}`,
@@ -585,7 +586,9 @@ describe('Molda do Construtor: a tela da prancha 3', () => {
       fireEvent.click(button(c.versions.save))
       await waitFor(() => expect(doc(f.editor).versions).toHaveLength(1))
       fireEvent.click(button(c.bar.check))
-      const again = screen.getByRole('dialog', { name: c.bar.check })
+      const again = screen.getByRole('complementary', {
+        name: c.check.title('Ponte da fase 2'),
+      })
       expect(again.textContent).toContain(c.check.all)
     } finally {
       f.close()
@@ -637,7 +640,7 @@ describe('Molda do Construtor: quem escolhe a oficina', () => {
       )
       try {
         await screen.findByRole('heading', { level: 1, name: source.name })
-        expect(document.querySelector('[data-mld-construtor]') !== null).toBe(
+        expect(document.querySelector('[data-mld-faixa="construtor"]') !== null).toBe(
           screenName === 'construtor',
         )
         expect(screen.queryByRole('navigation', { name: fcopy.rail }) !== null).toBe(
@@ -700,7 +703,7 @@ describe('Molda do Construtor no bloco de aula (FAIXA_NA_AULA)', () => {
     CONSTRUTOR_FORMATO.grava = true
     const f = await abrirNaAula({ band: 'construtor', liga: false })
     try {
-      expect(document.querySelector('[data-mld-construtor]')).toBeNull()
+      expect(document.querySelector('[data-mld-faixa="construtor"]')).toBeNull()
     } finally {
       f.close()
     }
@@ -710,7 +713,7 @@ describe('Molda do Construtor no bloco de aula (FAIXA_NA_AULA)', () => {
     CONSTRUTOR_FORMATO.grava = true
     const f = await abrirNaAula({ band: 'construtor', liga: true })
     try {
-      expect(document.querySelector('[data-mld-construtor]') !== null).toBe(true)
+      expect(document.querySelector('[data-mld-faixa="construtor"]') !== null).toBe(true)
       expect(screen.queryByRole('button', { name: fcopy.bar.back })).toBeNull()
       expect(screen.getByRole('button', { name: c.bar.check })).toBeTruthy()
       fireEvent.click(screen.getByRole('button', { name: fcopy.bar.done }))

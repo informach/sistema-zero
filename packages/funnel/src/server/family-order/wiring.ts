@@ -4,7 +4,6 @@ import { createFamilyOrderService, type FamilyOrderService } from '../checkout-c
 import { type AccountCourseCredit, createAccountCourseCredit } from './account-course-credit'
 import { type AccountExtra, createAccountExtra } from './account-extra'
 import { createExtraBaseBillingStore } from './account-extra-store'
-import { type AccountLibrary, createAccountLibrary } from './account-library'
 import { type AccountSubscribe, createAccountSubscribe } from './account-subscribe'
 import { createAnnualNoticeStore } from './annual-notice-store'
 import {
@@ -50,7 +49,6 @@ let recurringRiders: RecurringRiders | undefined
 let accountCourseCredit: AccountCourseCredit | undefined
 let accountSubscribe: AccountSubscribe | undefined
 let accountExtra: AccountExtra | undefined
-let accountLibrary: AccountLibrary | undefined
 let workshopWithdrawals: WorkshopWithdrawals | undefined
 let workshopCancellations: WorkshopCancellations | undefined
 let started = false
@@ -201,17 +199,6 @@ export function familyWorkshopCancellations(
     log,
   })
   return workshopCancellations
-}
-
-/** Biblioteca avulsa pela conta do Família: a vitrine e a cotação (o pedido é o da assinatura). */
-export function familyAccountLibrary(gateway: GatewayClient): AccountLibrary {
-  accountLibrary ??= createAccountLibrary({
-    family: gatewayFamilyAuthority(gateway),
-    catalog: gatewayFamilyPackageCatalog(gateway),
-    // O pacote segue ativo. A venda independente de bibliotecas foi encerrada.
-    enabled: false,
-  })
-  return accountLibrary
 }
 
 /**

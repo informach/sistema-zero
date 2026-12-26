@@ -64,7 +64,8 @@ export function FalhaParcial({
   )
 }
 
-const BOTAO = 'sz-btn-outline min-h-11 shrink-0 gap-2 px-4 text-[0.85rem]'
+const BOTAO =
+  'sz-btn-outline min-h-11 max-w-full whitespace-normal text-center [overflow-wrap:anywhere] shrink-0 gap-2 px-4 text-[0.85rem]'
 
 function BotaoTentar({
   onTentar,

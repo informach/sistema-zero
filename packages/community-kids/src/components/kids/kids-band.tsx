@@ -15,9 +15,9 @@ import { cn } from '@/lib/cn'
  * janela — por isso `w-full` e nunca `100vw`, que estouraria a largura da barra
  * lateral.
  *
- * A régua é a das telas-modelo (11/09/2026), medida a 1440px: a coluna à direita do
- * menu de 268px tem 1172px (`73.25rem`) e o conteúdo fica a 64px das bordas dela,
- * o que dá 1044px de linha útil. Em tela maior a régua para ali e centraliza.
+ * A margem dos lados é a da régua da faixa (`--fx-margem`: de 52px na Faísca a 36px no
+ * Realizador; 28px no tablet e 16px no celular), a mesma das galerias. A largura para em
+ * `--kids-content-width`, a coluna ao lado do menu a 1440px; em tela maior, centraliza.
  */
 export type BandTone = 'creme' | 'menta' | 'ceu' | 'lilas' | 'rosa' | 'amarelo' | 'branco'
 
@@ -72,7 +72,7 @@ export function KidsBand({
         className={cn(
           // 48px de respiro vertical: o chip do cabeçalho e o primeiro cartão das faixas
           // ficam a essa distância do topo nas telas-modelo (medido).
-          'mx-auto w-full px-(--kids-content-gutter) py-10 md:py-12',
+          'mx-auto w-full px-(--fx-margem) py-10 md:py-12',
           larga ? 'max-w-[85rem]' : 'max-w-(--kids-content-width)',
           innerClassName,
         )}

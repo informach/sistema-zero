@@ -4,7 +4,7 @@ Conta um estado em uma ou duas palavras.
 
 ## Quando usar
 
-- **Usar:** Feita, Agora, Trancada, Novo, moedas, dias e guardado.
+- **Usar:** Feita (verde), Agora (azul), Novo (amarelo), Trancada (cinza), moedas, dias e guardado.
 - **Não usar:** Como botão.
 
 ## Como é

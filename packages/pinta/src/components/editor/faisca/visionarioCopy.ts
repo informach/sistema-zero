@@ -40,13 +40,6 @@ export const VISIONARIO_COPY = {
     testar: 'Testar',
     estados: 'Estados e ritmo',
   },
-  paineis: {
-    proposta: 'Proposta',
-    decisoes: 'Decisões',
-    versoes: 'Versões',
-    entrega: 'Entrega',
-    apoios: 'Apoios',
-  },
   painelFala: {
     proposta: 'A Proposta: objetivo, para quem, critérios, primeira versão e marcos.',
     decisoes: 'Decidi, por qual critério, o que vi e o que ainda não sei.',
@@ -405,8 +398,6 @@ export const VISIONARIO_COPY = {
     ouvir: { nome: 'Ouvir as frases da tela', nota: 'O botão Ouvir no rodapé.' },
   },
   // Rodapé.
-  pedirDica: 'Pedir uma dica',
-  fecharDica: 'Fechar a dica',
   dicas: {
     desenhar: 'Teste o protótipo antes de pintar: se a forma não se lê em cinza, a cor não salva.',
     comparar: 'Um critério pode valer mais que os outros. Diga qual na decisão.',

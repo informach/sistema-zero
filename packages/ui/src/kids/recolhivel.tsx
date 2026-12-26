@@ -16,6 +16,7 @@ export function Recolhivel({
   icone,
   cor = 'verde',
   conta,
+  emLinha = false,
   aberto = false,
   className,
   children,
@@ -25,18 +26,21 @@ export function Recolhivel({
   cor?: CorDeFuncao
   /** "3 gavetas, 17 blocos". */
   conta?: ReactNode
+  /** Uma linha da página mesmo sem desenho: as perguntas de uma ajuda. */
+  emLinha?: boolean
   aberto?: boolean
   className?: string
   children: ReactNode
 }) {
-  const linha = Boolean(icone || conta)
+  const linha = emLinha || Boolean(icone || conta)
   return (
     <details
       open={aberto}
       className={clsx(
         'kz-recolhivel',
-        icone && 'kz-carta kz-recolhivel--linha',
-        conta && 'kz-recolhivel--linha kz-recolhivel--conta',
+        linha && 'kz-recolhivel--linha',
+        (icone || (emLinha && !conta)) && 'kz-carta',
+        conta && 'kz-recolhivel--conta',
         className,
       )}
     >

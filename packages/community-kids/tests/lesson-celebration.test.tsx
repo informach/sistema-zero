@@ -1,6 +1,6 @@
 import { expect, test } from 'bun:test'
+import { LessonCelebration } from '@sistemazero/member-shell/components/lesson-ui/celebration'
 import { act, render, screen } from '@testing-library/react'
-import { LessonCelebration } from '../src/components/kids/lesson-celebration'
 
 test('completion keeps the server progress on a retry instead of adding another lesson', async () => {
   const progress = { completedLessons: 1, totalLessons: 2, percent: 50, lastCompletedAt: null }

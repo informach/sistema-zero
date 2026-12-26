@@ -62,3 +62,25 @@ export function Campo({
     </div>
   )
 }
+
+/** Escolhe uma coisa de uma lista comprida, que não cabe em botões: a peça, a parte, o critério. */
+export function CampoDeLista({
+  rotulo,
+  ajuda,
+  className,
+  ...resto
+}: Pick<Base, 'rotulo' | 'ajuda' | 'className'> & ComponentPropsWithRef<'select'>) {
+  const id = useId()
+  const nota = ajuda ? `${id}-nota` : undefined
+  return (
+    <div className={clsx('kz-campo', className)}>
+      <label htmlFor={resto.id ?? id}>{rotulo}</label>
+      <select {...resto} id={resto.id ?? id} aria-describedby={nota} className="kz-campo__caixa" />
+      {nota ? (
+        <span id={nota} className="kz-campo__ajuda">
+          {ajuda}
+        </span>
+      ) : null}
+    </div>
+  )
+}

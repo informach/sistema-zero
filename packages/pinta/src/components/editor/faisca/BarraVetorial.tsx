@@ -1,9 +1,7 @@
 import type { JSX } from 'react'
-import { COPY } from '../../../core/copy'
 import { VectorFrameSvg } from '../../../vector/VectorFrameSvg'
 import { useEditor } from '../editorContext'
 import { useVectorEditor } from '../vector/VectorEditorScope'
-import { IconeVisto } from './icones'
 
 export const FORMAS = [
   { id: 'retangulo', tool: 'rect', d: 'M3 6h18v12H3z' },
@@ -18,43 +16,9 @@ export const FORMAS = [
 export type Forma = (typeof FORMAS)[number]['id']
 export type Preenchimento = 'cheia' | 'contorno' | 'osDois'
 
+/** O quadro de agora, na barra. */
 export function Miniatura(): JSX.Element {
   const { doc } = useVectorEditor()
   const face = useEditor((s) => (s.asset.kind === 'vector-sprite' ? s.asset.carinha : undefined))
-  return (
-    <span className="pin-faisca-miniatura" aria-hidden="true">
-      <span style={{ width: '100%', height: '100%' }}>
-        <VectorFrameSvg
-          face={face}
-          width={doc.width}
-          height={doc.height}
-          shapes={doc.shapes}
-          className="block size-full"
-        />
-      </span>
-    </span>
-  )
-}
-
-export function SeloGuardado(): JSX.Element {
-  const saveState = useEditor((state) => state.saveState)
-  const saveError = useEditor((state) => state.saveError)
-  const tone = saveState === 'saved' ? 'ok' : saveState === 'error' ? 'erro' : 'calmo'
-  const label =
-    saveState === 'saved'
-      ? COPY.faisca.saved
-      : saveState === 'error'
-        ? (saveError ?? COPY.editor.saveError)
-        : COPY.editor.saving
-  return (
-    <span
-      role="status"
-      aria-live="polite"
-      aria-atomic="true"
-      className={`pin-faisca-selo pin-faisca-selo--${tone}`}
-    >
-      {tone === 'ok' ? <IconeVisto /> : null}
-      {label}
-    </span>
-  )
+  return <VectorFrameSvg face={face} width={doc.width} height={doc.height} shapes={doc.shapes} />
 }

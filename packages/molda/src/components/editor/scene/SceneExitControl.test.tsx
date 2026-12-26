@@ -1,4 +1,4 @@
-import { expect, test } from 'bun:test'
+import { afterAll, beforeAll, expect, test } from 'bun:test'
 import { act, fireEvent, render, screen, within } from '@testing-library/react'
 import { StrictMode } from 'react'
 import { COPY } from '../../../core/copy'
@@ -7,7 +7,14 @@ import { createSceneProject } from '../../../scene/createProject'
 import type { MoldaSceneDocument } from '../../../scene/document'
 import { createDocumentEditorStore } from '../../../state/editorStore'
 import { deferred } from '../../../testing/deferred'
+import { dialogoDoNavegador } from '../../../testing/dialogoDoNavegador'
 import { SceneExitControl, type SceneExitMode } from './SceneExitControl'
+
+let devolver = () => {}
+beforeAll(() => {
+  devolver = dialogoDoNavegador()
+})
+afterAll(() => devolver())
 
 const copy = COPY.scene.exit
 function fixture() {
@@ -93,8 +100,8 @@ test('exit starts saving directly, waits for all writes and invalidates a cancel
     expect(cancelled).toBe(1)
     expect(exits).toEqual([])
     expect(save.hasAttribute('disabled')).toBe(true)
-    // Esc withdraws only the navigation intent, not the already authorized save.
-    fireEvent.keyDown(document, { key: 'Escape' })
+    // "Ficar aqui" withdraws only the navigation intent, not the already authorized save.
+    fireEvent.click(dialog().getByRole('button', { name: copy.stay }))
     await act(async () => {
       writes[0]?.done.resolve()
     })
@@ -144,13 +151,13 @@ test('exit save failure retains edits/history, exposes backup errors and require
     await act(async () => {
       writes[0]?.done.reject(new Error('Quota'))
     })
-    expect(dialog().getByRole('alert').textContent).toBe(COPY.editor.saveError)
+    expect(dialog().getByRole('alert').textContent).toContain(COPY.editor.saveError)
     expect(exits).toEqual([])
     expect(editor.getState().asset === edited).toBe(true)
     expect(editor.getState().canUndo).toBe(true)
     fireEvent.click(dialog().getByRole('button', { name: COPY.scene.backup }))
     expect(backups).toBe(1)
-    expect(dialog().getByRole('alert').textContent).toBe(COPY.scene.backupError)
+    expect(dialog().getByRole('alert').textContent).toContain(COPY.scene.backupError)
     expect(writes).toHaveLength(1)
     fireEvent.click(dialog().getByRole('button', { name: copy.discard }))
     expect(exits).toEqual(['discard'])

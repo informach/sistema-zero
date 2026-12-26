@@ -832,6 +832,9 @@ O Estúdio, o Pinta e o Molda da aula têm a mesma moldura, em `components/ativi
 `OutraVersao` (duas cartas com a hora) e `Pergunta` (Recomeçar, Trazer). Cada uma tem a versão do Kids,
 nas peças do design system (`usePecasDoKids()`), e a das outras comunidades. O bloco só diz o que
 acontece; botão ou janela nova entra nessa pasta, nunca dentro de um dos três blocos.
+A entrega pela galeria mora lá também: `EntregaPelaGaleria` (o convite) e `JanelaDaGaleria` (escolher e
+enviar), usadas pela galeria de sempre (`LessonGalleryDelivery`) e pelos trabalhos da aula da escola
+(`LessonGalleryWorks`).
 
 - No Explorador, com o Estúdio na tela toda, os botões da aula entram na barra do próprio Estúdio
   (`StudioHostChrome.actions`) e o selo "Guardado" vai junto. Fora da tela toda, ficam na linha do
@@ -1208,7 +1211,7 @@ Desenho completo: `docs/voz-do-zappy.md`, "A voz do Zappy na plataforma".
 - Provas: `tests/lesson-visuals.test.tsx`, `tests/prediction-quiz-explorador.test.tsx` e, no navegador,
   `community-kids/e2e-scenes/quiz-explorador.spec.ts`.
 
-## A previsão da aula no jeito do Explorador e a Cena Viva no quiz (11/12/2026)
+## A previsão da aula e a Cena Viva no quiz (11/12/2026)
 
 - **Cena `cena-viva`** no `PredictionQuiz`: `quiz-cena-viva-scene.tsx` (`CenaVivaQuizScene`) desenha o
   palco PARADO que o autor montou (`question.predictionStage`, régua no core
@@ -1216,13 +1219,13 @@ Desenho completo: `docs/voz-do-zappy.md`, "A voz do Zappy na plataforma".
   medidas do palco 2D (`palcoDaPrevisaoDataUrl`, `descricaoDoPalco` para o `alt`). Não anima: o
   palco é o mesmo antes e depois da correção ("Antes de rodar"). Palco torto cai num texto, sem
   derrubar a aula. O admin usa as mesmas funções na prévia do editor.
-- **Jeito do Explorador** (`creatorBandVisual(player.creatorBand) === 'explorador'`, só aqui): a
-  pergunta com o `ZappyOuvirButton` (MP3 do dicionário → rota da plataforma → voz do aparelho) no
-  lugar do balão, as alternativas em grade de cartões (`lib/figura-da-alternativa.ts`: a primeira
-  imagem `![alt](url)` da alternativa vira a figura do cartão) e o retorno "Você achou… /
-  Aconteceu…" em faixa verde/amarela (`data-sz-previsao-retorno`). A correção, o rascunho e o que
-  vai ao servidor são os mesmos; as outras faixas não mudam. CSS do tamanho em
-  `community-kids/src/app/faixa-aula.css` (`[data-sz-previsao]`).
+- **No Kids** (`usePecasDoKids()`, nas sete faixas, 25/12/2026) a tela é a `lesson-ui/previsao-do-kids.tsx`,
+  com as peças do design system: a cena ao lado da pergunta no balão, as alternativas (`AlternativasDoQuiz`,
+  a mesma do quiz da aula: lista com a letra ou, com figura, cartões grandes; `lib/figura-da-alternativa.ts`
+  tira a primeira imagem da alternativa), "Você achou / Aconteceu" e a resposta no pé da aula
+  (`atividade/resposta-no-pe.tsx`, a mesma faixa da verificação do projeto). A correção, o rascunho e o que
+  vai ao servidor ficam no `prediction-quiz.tsx`, que também guarda a tela de fora do Kids (Família e prévia
+  do admin). A cena de cada pergunta e os textos em volta dela moram em `quiz-cena-da-pergunta.tsx`.
 - Teste: `tests/prediction-quiz-explorador.test.tsx`.
 
 ## A Cena Viva na faixa: Faísca e Explorador (C7b-a, 07/12/2026)
@@ -7115,6 +7118,9 @@ adulta. Tela nova do Kids nunca leva `adult ?`; ela entra pelo desenho dela.
   - Tela nova da sala entra na interface `TelasDaSala`: as duas comunidades são obrigadas a respondê-la.
   - No Kids, antes de entrar há a tela de preparar; entrar não depende do teste do computador.
   - A aula guarda a chave dela quando a gravação passa para cima: não remonte o player.
+  - O projeto da criança (`live-workspace.tsx`) segue a mesma ideia: `usePecasDoKids()` mais quem cria
+    levam a `live/kids/projeto.tsx`; quem conduz e a Família ficam com a barra da casa. Aviso novo para
+    quem cria entra nos dois. A moldura do bloco é a `AcoesDaAtividade` da aula gravada.
 - `useOwnCertificates` entrega os certificados; cada app desenha os seus.
 
 ## Convivência e sessão no Explorador (24/12/2026)

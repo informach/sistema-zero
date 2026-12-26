@@ -188,7 +188,7 @@ Entrega. Loja A, mais 6. Loja B, mais 0.
 
 Total. Loja A, 16. Loja B, 14. Onde o total é menor? Loja A ou Loja B.
 
-Abra as colunas e compare os totais.
+Toque em Entrega e depois em Total. Qual loja cobra menos?
 
 Avance até aparecer o total em reais.
 
@@ -396,7 +396,7 @@ Dedé tem 10 fichas nos dois dias. São as mesmas maçãs. Antes. Cada maçã, 2
 
 Hoje. Cada maçã, 5. Pode levar, 2. Quando as dez fichas compravam mais maçãs? Antes ou Hoje.
 
-Avance para hoje e compare as maçãs.
+Toque em Hoje. Compare quantas maçãs as mesmas dez fichas compram.
 
 Leia a linha de baixo.
 
@@ -890,7 +890,7 @@ Uma ação da sorveteria custa 10 fichas. Imagine dois caminhos. Começo. No fri
 
 Depois. No frio, 8. No verão, 12. Em qual caminho o preço caiu? No frio ou No verão.
 
-Abra o final e compare com o começo.
+Toque em Depois. Compare o preço da ação no frio e no verão.
 
 Compare o número de cada linha com as dez do começo.
 
@@ -978,7 +978,7 @@ Frete. Loja A, mais 15. Loja B, mais 0.
 
 Total. Loja A, 55. Loja B, 50. Com tudo junto, qual loja custa menos? A ou B.
 
-Abra o frete e compare os totais.
+Toque em Frete e depois em Total. Compare as duas lojas.
 
 Veja o que a entrega acrescentou.
 
@@ -1020,9 +1020,7 @@ Toque no grupo para colocar o cartão.
 
 Toque ou arraste. Para devolver, toque de novo.
 
-O que será que vai aparecer?
-
-Compare as duas linhas.
+Compare os valores e toque na sua resposta.
 
 Dá para comprar
 
@@ -1098,6 +1096,10 @@ Um desejo
 
 Uma necessidade
 
+Toque em Entrega para abrir a próxima coluna.
+
+Toque em Total para abrir a próxima coluna.
+
 Loja A
 
 Loja B
@@ -1107,6 +1109,10 @@ A, por 10
 B, por 14
 
 As duas empatam
+
+Toque em 1ª semana para abrir a próxima coluna.
+
+Toque em 2ª semana para abrir a próxima coluna.
 
 Hoje
 
@@ -1144,6 +1150,10 @@ A metade
 
 2 reais
 
+Toque em 1ª para abrir a próxima coluna.
+
+Toque em 2ª para abrir a próxima coluna.
+
 12 fichas
 
 1 ficha
@@ -1164,6 +1174,8 @@ Mais 4
 
 Mais 8
 
+Toque em 3ª para abrir a próxima coluna.
+
 3 fichas
 
 6 fichas
@@ -1175,6 +1187,8 @@ Mais 8
 6
 
 9
+
+Toque em Hoje para abrir a próxima coluna.
 
 Antes
 
@@ -1194,6 +1208,8 @@ Quando chega a fatura
 
 Só quando o livro acaba
 
+Toque em Este mês para abrir a próxima coluna.
+
 Pão
 
 Cesta inteira
@@ -1203,6 +1219,8 @@ Só o preço do sorvete
 Um preço de cada loja
 
 O IPCA
+
+Toque em Depois para abrir a próxima coluna.
 
 A Selic
 
@@ -1244,6 +1262,10 @@ De um depósito
 
 De um rendimento
 
+Toque em Amanhã para abrir a próxima coluna.
+
+Toque em Dia 5 para abrir a próxima coluna.
+
 Caixa B
 
 Caixa A
@@ -1282,6 +1304,8 @@ A pós-fixada
 
 Nenhuma delas
 
+Toque em Combinado para abrir a próxima coluna.
+
 100% do CDI
 
 50% do CDI
@@ -1295,6 +1319,10 @@ CDI
 Preço do pão
 
 O CDI
+
+Toque em Dia 20 para abrir a próxima coluna.
+
+Toque em Próximo dia 5 para abrir a próxima coluna.
 
 Só o que guardou
 
@@ -1325,6 +1353,8 @@ Trocar
 Gastar
 
 Investir
+
+Toque em 5 anos para abrir a próxima coluna.
 
 Antes dos estudos
 
@@ -1390,6 +1420,8 @@ Só cair
 
 Subir, cair ou ficar igual
 
+Toque em Inverno para abrir a próxima coluna.
+
 No inverno
 
 Sim, todo verão
@@ -1411,6 +1443,8 @@ B3
 Não, alguma pode ter caído
 
 Sim, todas subiram
+
+Toque em Frete para abrir a próxima coluna.
 
 A
 

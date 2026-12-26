@@ -94,7 +94,11 @@ export function PersonalDataSection({
   }
 
   return (
-    <section id="dados" aria-labelledby="perfil-dados" className="sz-card scroll-mt-28 p-6 md:p-7">
+    <section
+      id="dados"
+      aria-labelledby="perfil-dados"
+      className="@container sz-card scroll-mt-28 p-6 md:p-7"
+    >
       <form onSubmit={onSubmit} noValidate className="flex flex-col gap-4">
         <div className="flex flex-wrap items-center justify-between gap-2">
           <h2 id="perfil-dados" className="sz-h2">
@@ -102,7 +106,7 @@ export function PersonalDataSection({
           </h2>
           <span className="text-[0.85rem] text-muted-foreground">Só você vê</span>
         </div>
-        <div className="grid gap-4 sm:grid-cols-3">
+        <div className="grid gap-4 @min-[34rem]:grid-cols-3">
           <ProfileField id="firstName" label="Nome" error={errors.firstName}>
             <Input
               id="firstName"
@@ -147,13 +151,15 @@ export function PersonalDataSection({
             </>
           }
         >
-          <Input
+          <output
             id="email"
-            type="email"
-            readOnly
-            value={user.email}
-            className={cn(FIELD_CONTROL, 'bg-(--chao-2) text-muted-foreground')}
-          />
+            className={cn(
+              FIELD_CONTROL,
+              'flex h-auto min-h-[2.8rem] items-center bg-(--chao-2) py-2 wrap-anywhere text-muted-foreground',
+            )}
+          >
+            {user.email}
+          </output>
         </ProfileField>
         {readOnly ? (
           <p className="text-[0.9rem] text-muted-foreground">

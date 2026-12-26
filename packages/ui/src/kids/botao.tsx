@@ -12,7 +12,7 @@ import {
   Undo2,
   Users,
 } from 'lucide-react'
-import type { ComponentPropsWithoutRef, ElementType, ReactNode } from 'react'
+import type { ComponentPropsWithoutRef, ComponentPropsWithRef, ElementType, ReactNode } from 'react'
 import { Desenho } from './icone'
 import { Ladrilho } from './ladrilho'
 import type { CorDeFuncao } from './regua'
@@ -52,7 +52,7 @@ type PropsDaPeca<C extends ElementType> = {
    */
   emPeNoCelular?: true | string
 }
-type Resto<C extends ElementType, P> = Omit<ComponentPropsWithoutRef<C>, keyof P>
+type Resto<C extends ElementType, P> = Omit<ComponentPropsWithRef<C>, keyof P>
 
 type PropsDoBotao<C extends ElementType> = PropsDaPeca<C> & {
   papel: PapelDoBotao

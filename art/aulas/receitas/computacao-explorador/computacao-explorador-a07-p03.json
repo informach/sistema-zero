@@ -1,0 +1,509 @@
+{
+  "versao": 1,
+  "cenario": "clube-sala",
+  "esperaViva": true,
+  "atores": [
+    {
+      "id": "helena",
+      "x": 235,
+      "y": 133,
+      "escala": 1.14
+    },
+    {
+      "id": "debinha-crianca",
+      "x": 1695,
+      "y": 221,
+      "escala": 0.95,
+      "de": "Quando saímos",
+      "ate": "Agora é a sua vez"
+    }
+  ],
+  "pecas": [
+    {
+      "arte": "clube-uso-celular",
+      "id": "levar",
+      "x": 831,
+      "y": 134,
+      "escala": 0.97,
+      "de": "O celular é pequeno",
+      "ate": "Quando saímos",
+      "mover": [
+        {
+          "em": "cabe no bolso",
+          "x": 831,
+          "y": 331,
+          "duracao": 0.84,
+          "arco": 0
+        }
+      ]
+    },
+    {
+      "arte": "clube-uso-bolso",
+      "id": "bolso",
+      "x": 794,
+      "y": 568,
+      "escala": 1,
+      "de": "O celular é pequeno",
+      "ate": "Quando saímos"
+    },
+    {
+      "arte": "clube-uso-celular",
+      "id": "mapa",
+      "x": 788,
+      "y": 172,
+      "escala": 1.25,
+      "de": "Quando saímos",
+      "ate": "Já o computador"
+    },
+    {
+      "arte": "clube-uso-onibus",
+      "id": "onibus",
+      "x": 833,
+      "y": 607,
+      "escala": 1.2,
+      "de": "Quando saímos",
+      "ate": "Já o computador",
+      "mover": [
+        {
+          "em": "vê nele",
+          "x": 833,
+          "y": 434,
+          "duracao": 0.57,
+          "arco": 0
+        },
+        {
+          "em": "mapa do ônibus",
+          "x": 982,
+          "y": 434,
+          "duracao": 0.5,
+          "arco": 0
+        },
+        {
+          "em": {
+            "fala": "mapa do ônibus",
+            "offset": 0.57,
+            "vez": 1,
+            "fim": false
+          },
+          "x": 982,
+          "y": 288,
+          "duracao": 0.56,
+          "arco": 0
+        }
+      ]
+    },
+    {
+      "arte": "clube-mesa-digital",
+      "id": "mesa-digital",
+      "x": 425,
+      "y": 620,
+      "escala": 1,
+      "de": "Já o computador",
+      "ate": "E no mercado"
+    },
+    {
+      "arte": "clube-pc-visor",
+      "id": "pc-visor",
+      "x": 628,
+      "y": 190,
+      "escala": 1,
+      "de": "Já o computador",
+      "ate": "E no mercado"
+    },
+    {
+      "arte": "clube-pc-teclas",
+      "id": "pc-teclas",
+      "x": 670,
+      "y": 693,
+      "escala": 1,
+      "de": "Já o computador",
+      "ate": "E no mercado"
+    },
+    {
+      "arte": "clube-pc-ratinho",
+      "id": "pc-ratinho",
+      "x": 1212,
+      "y": 680,
+      "escala": 0.92,
+      "de": "Já o computador",
+      "ate": "E no mercado"
+    },
+    {
+      "arte": "clube-pc-som-azul",
+      "id": "pc-som-azul",
+      "x": 1319,
+      "y": 482,
+      "escala": 1,
+      "de": "Já o computador",
+      "ate": "E no mercado"
+    },
+    {
+      "arte": "clube-mira-visor",
+      "id": "tamanho",
+      "x": 608,
+      "y": 170,
+      "escala": 1,
+      "de": "tela grande",
+      "ate": "e teclado"
+    },
+    {
+      "arte": "clube-mira-teclas",
+      "id": "peca",
+      "x": 650,
+      "y": 673,
+      "escala": 1,
+      "de": "e teclado",
+      "ate": "Ele fica"
+    },
+    {
+      "arte": "clube-uso-texto",
+      "id": "conto",
+      "x": 660,
+      "y": 219,
+      "escala": 1,
+      "de": "escrever uma história",
+      "ate": "E no mercado"
+    },
+    {
+      "arte": "clube-uso-mercado",
+      "id": "caixa",
+      "x": 536,
+      "y": 208,
+      "escala": 1,
+      "de": "E no mercado",
+      "ate": "Pense na Debinha"
+    },
+    {
+      "arte": "clube-uso-trigo",
+      "id": "pacote",
+      "x": 294,
+      "y": 347,
+      "escala": 0.91,
+      "de": "E no mercado",
+      "ate": "Pense na Debinha",
+      "mover": [
+        {
+          "em": "O leitor",
+          "x": 658,
+          "y": 397,
+          "duracao": 0.95,
+          "arco": 0
+        },
+        {
+          "em": "O computador procura",
+          "x": 1114,
+          "y": 397,
+          "duracao": 0.84,
+          "arco": 0
+        }
+      ]
+    },
+    {
+      "arte": "clube-uso-leitura",
+      "id": "codigo",
+      "x": 659,
+      "y": 583,
+      "escala": 1,
+      "de": {
+        "fala": "lê as listrinhas",
+        "offset": 0,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": "O computador procura"
+    },
+    {
+      "arte": "clube-uso-preco",
+      "id": "valor",
+      "x": 890,
+      "y": 244,
+      "escala": 1,
+      "de": "mostra no visor",
+      "ate": "Pense na Debinha"
+    },
+    {
+      "arte": "clube-mesa-digital",
+      "id": "comparar-mesa-digital",
+      "x": 764.25,
+      "y": 542.5,
+      "escala": 0.65,
+      "de": "Pense na Debinha",
+      "ate": "Agora é a sua vez"
+    },
+    {
+      "arte": "clube-pc-visor",
+      "id": "comparar-pc-visor",
+      "x": 896.2,
+      "y": 263.0,
+      "escala": 0.65,
+      "de": "Pense na Debinha",
+      "ate": "Agora é a sua vez"
+    },
+    {
+      "arte": "clube-pc-teclas",
+      "id": "comparar-pc-teclas",
+      "x": 923.5,
+      "y": 589.95,
+      "escala": 0.65,
+      "de": "Pense na Debinha",
+      "ate": "Agora é a sua vez"
+    },
+    {
+      "arte": "clube-pc-ratinho",
+      "id": "comparar-pc-ratinho",
+      "x": 1275.8,
+      "y": 581.5,
+      "escala": 0.5980000000000001,
+      "de": "Pense na Debinha",
+      "ate": "Agora é a sua vez"
+    },
+    {
+      "arte": "clube-pc-som-azul",
+      "id": "comparar-pc-som-azul",
+      "x": 1345.35,
+      "y": 452.8,
+      "escala": 0.65,
+      "de": "Pense na Debinha",
+      "ate": "Agora é a sua vez"
+    },
+    {
+      "arte": "clube-uso-celular",
+      "id": "passeio",
+      "x": 513,
+      "y": 290,
+      "escala": 0.82,
+      "de": "Pense na Debinha",
+      "ate": "Agora é a sua vez"
+    },
+    {
+      "arte": "clube-foco-fone",
+      "id": "resposta-fone",
+      "x": 499,
+      "y": 275,
+      "escala": 1,
+      "de": {
+        "fala": "O celular que é leve",
+        "offset": 0.24,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": "E qual tem o teclado"
+    },
+    {
+      "arte": "clube-uso-texto",
+      "id": "historia",
+      "x": 917,
+      "y": 282,
+      "escala": 0.65,
+      "de": {
+        "fala": "O computador",
+        "offset": 0.24,
+        "vez": 3,
+        "fim": false
+      },
+      "ate": "Agora é a sua vez"
+    },
+    {
+      "arte": "clube-mira-teclas",
+      "id": "teclas-maiores",
+      "x": 910,
+      "y": 577,
+      "escala": 0.65,
+      "de": {
+        "fala": "O computador",
+        "offset": 0.24,
+        "vez": 3,
+        "fim": false
+      },
+      "ate": "A gente olha"
+    },
+    {
+      "arte": "clube-foto-horta",
+      "id": "saida-horta",
+      "x": 574,
+      "y": 318,
+      "escala": 0.7,
+      "de": "Agora é a sua vez"
+    },
+    {
+      "arte": "clube-uso-trigo",
+      "id": "saida-caixa",
+      "x": 1125,
+      "y": 286,
+      "escala": 0.89,
+      "de": "Depois no mercado"
+    }
+  ],
+  "camera": [
+    {
+      "alvo": "helena",
+      "plano": "medio-da-professora",
+      "zoom": 2.22,
+      "centroX": 951,
+      "centroY": 307,
+      "entradaS": 0,
+      "saidaS": 0,
+      "ate": "O celular é pequeno",
+      "compor": [
+        {
+          "ids": ["helena"],
+          "dx": 722,
+          "dy": -66,
+          "escala": 1
+        }
+      ]
+    },
+    {
+      "alvo": "mapa",
+      "plano": "detalhe",
+      "zoom": 1.48,
+      "centroX": 960,
+      "centroY": 475,
+      "entradaS": 0,
+      "saidaS": 0,
+      "de": "vê nele",
+      "ate": "Já o computador",
+      "compor": [
+        {
+          "ids": ["helena", "debinha-crianca"],
+          "ocultar": true,
+          "firme": true
+        }
+      ]
+    },
+    {
+      "alvo": "conto",
+      "plano": "detalhe",
+      "zoom": 1.65,
+      "centroX": 960,
+      "centroY": 431,
+      "entradaS": 0,
+      "saidaS": 0,
+      "de": "escrever uma história",
+      "ate": "E no mercado",
+      "compor": [
+        {
+          "ids": ["helena", "debinha-crianca"],
+          "ocultar": true,
+          "firme": true
+        }
+      ]
+    },
+    {
+      "alvo": "caixa",
+      "plano": "detalhe",
+      "zoom": 1.42,
+      "centroX": 906,
+      "centroY": 471,
+      "entradaS": 0,
+      "saidaS": 0,
+      "de": "E no mercado",
+      "ate": "Pense na Debinha",
+      "compor": [
+        {
+          "ids": ["helena", "debinha-crianca"],
+          "ocultar": true,
+          "firme": true
+        }
+      ]
+    },
+    {
+      "alvo": "helena",
+      "plano": "medio-da-professora",
+      "zoom": 1.32,
+      "centroX": 775,
+      "centroY": 440,
+      "entradaS": 0,
+      "saidaS": 0,
+      "de": "Agora é a sua vez"
+    }
+  ],
+  "gestos": [
+    {
+      "ator": "helena",
+      "em": "Pense na Debinha",
+      "pose": "pensar",
+      "segundos": 1.66
+    },
+    {
+      "ator": "helena",
+      "em": "aparelho vai junto",
+      "pose": "escuta",
+      "segundos": 2.5,
+      "junto": true
+    },
+    {
+      "ator": "debinha-crianca",
+      "em": {
+        "fala": "O celular que é leve",
+        "offset": 0.25,
+        "vez": 1,
+        "fim": false
+      },
+      "pose": "comemorar",
+      "segundos": 1.25
+    },
+    {
+      "ator": "helena",
+      "em": "grande para escrever",
+      "pose": "escuta",
+      "segundos": 2.2,
+      "junto": true
+    },
+    {
+      "ator": "helena",
+      "em": "A gente olha",
+      "pose": "apresentar",
+      "segundos": 1.87
+    },
+    {
+      "ator": "helena",
+      "em": "Agora é a sua vez",
+      "pose": "apresentar",
+      "segundos": 1.8
+    }
+  ],
+  "situacoes": [
+    {
+      "acao": "Ver o celular caber no bolso.",
+      "ilustracao": "levar"
+    },
+    {
+      "acao": "Acompanhar o trajeto do ônibus.",
+      "ilustracao": "mapa"
+    },
+    {
+      "acao": "Escrever na tela grande.",
+      "ilustracao": "conto"
+    },
+    {
+      "acao": "Encontrar o código do pacote.",
+      "ilustracao": "codigo"
+    },
+    {
+      "acao": "Ver o preço no visor.",
+      "ilustracao": "valor"
+    },
+    {
+      "acao": "Escolher pelo uso em dois lugares.",
+      "ilustracao": "saida-horta"
+    }
+  ],
+  "dialogos": [],
+  "som": {
+    "ambiente": "jardim",
+    "volume": 0.38,
+    "efeitos": [
+      {
+        "em": {
+          "fala": "as listrinhas do pacote",
+          "offset": 0,
+          "vez": 1,
+          "fim": false
+        },
+        "efeito": "madeira",
+        "volume": 0.12
+      }
+    ]
+  }
+}

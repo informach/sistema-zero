@@ -120,7 +120,13 @@ export function LiveRoomClient({
   )
   return (
     <LiveRoomOptionsProvider value={options}>
-      <LiveClassroom sessionId={sessionId} renderLesson={renderLesson} initialRoom={initialRoom} />
+      <div className="px-(--fx-margem)">
+        <LiveClassroom
+          sessionId={sessionId}
+          renderLesson={renderLesson}
+          initialRoom={initialRoom}
+        />
+      </div>
     </LiveRoomOptionsProvider>
   )
 }

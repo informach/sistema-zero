@@ -10,6 +10,7 @@
  * ⚠️ Os nomes dos critérios são da criança: as falas que os levam nunca vão à voz da plataforma.
  */
 import type { ArquitetoNota } from '@sistemazero/core/creations/arquiteto-work'
+import { Ajuste, Botao, PainelDaFerramenta } from '@sistemazero/ui/kids'
 import type { JSX } from 'react'
 import type { ActiveFrameRef } from '../../../../core/assetEdit'
 import { COPY } from '../../../../core/copy'
@@ -21,7 +22,6 @@ import {
 import { useEditorStores } from '../../editorContext'
 import { placarDaComparacao, trabalhoDe, votar } from '../arquiteto'
 import { ARQUITETO_COPY as C } from '../arquitetoCopy'
-import { Painel } from '../ConstrutorPaineis'
 import {
   abrirComparacao,
   ficarComNoPixel,
@@ -116,7 +116,7 @@ export function PainelComparar({
   const podeA = vencedora !== 'A' || versaoA !== null
 
   return (
-    <Painel rotulo={P.comparar} titulo={P.comparar} lado="direita" onFechar={onFechar}>
+    <PainelDaFerramenta titulo={P.comparar} onFechar={onFechar}>
       {!comparacao ? (
         <p className="pin-construtor-dica">{C.semAlternativa}</p>
       ) : (
@@ -166,15 +166,13 @@ export function PainelComparar({
                 >
                   <legend className="pin-pixel-voto__nome">{criterio.nome}</legend>
                   {NOTAS.map((item) => (
-                    <button
+                    <Ajuste
                       key={item}
-                      type="button"
-                      className="pin-construtor-mini"
-                      aria-pressed={nota === item}
+                      escolhido={nota === item}
                       onClick={() => votarNoCriterio(criterio.id, item)}
                     >
                       {C.opcoes[item]}
-                    </button>
+                    </Ajuste>
                   ))}
                 </fieldset>
               )
@@ -194,15 +192,13 @@ export function PainelComparar({
               </p>
             ) : null}
           </section>
-          <button type="button" className="pin-construtor-botao" disabled={!podeA} onClick={ficar}>
+          <Botao papel="projeto" disabled={!podeA} onClick={ficar}>
             {vencedora ? C.ficarCom(vencedora) : C.ficarComUma}
-          </button>
+          </Botao>
         </>
       )}
-      <button type="button" className="pin-construtor-mini" onClick={alternativa}>
-        {C.fazerAlternativa}
-      </button>
-    </Painel>
+      <Ajuste onClick={alternativa}>{C.fazerAlternativa}</Ajuste>
+    </PainelDaFerramenta>
   )
 }
 
@@ -226,25 +222,15 @@ export function PainelArquivoDoPixel({
 }): JSX.Element {
   const I = COPY.inventor
   return (
-    <Painel rotulo={P.arquivo} titulo={P.arquivo} lado="direita" onFechar={onFechar}>
+    <PainelDaFerramenta titulo={P.arquivo} onFechar={onFechar}>
       <p className="pin-construtor-dica">{P.arquivoIntro}</p>
-      <button
-        type="button"
-        className="pin-construtor-mini pin-inventor-arquivo"
-        disabled={ocupado}
-        onClick={onBaixar}
-      >
+      <Ajuste className="pin-inventor-arquivo" disabled={ocupado} onClick={onBaixar}>
         {I.baixarEditavel} <span>{asset.name}.pinta.json</span>
-      </button>
-      <button
-        type="button"
-        className="pin-construtor-mini pin-inventor-arquivo"
-        disabled={ocupado}
-        onClick={onImagem}
-      >
+      </Ajuste>
+      <Ajuste className="pin-inventor-arquivo" disabled={ocupado} onClick={onImagem}>
         {I.exportarImagem} <span>PNG · {dimensao}</span>
-      </button>
+      </Ajuste>
       <p className="pin-construtor-dica">{I.imagemNota}</p>
-    </Painel>
+    </PainelDaFerramenta>
   )
 }

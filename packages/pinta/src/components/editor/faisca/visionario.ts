@@ -108,8 +108,7 @@ function nova(
     tecla: nome.tecla,
     curadoria: vectorTool,
     nova: true,
-    tile: '#6D3BF5',
-    ink: '#FFFFFF',
+    cor: id === 'estrela' ? 'amarelo' : 'roxo',
     d,
   }
 }

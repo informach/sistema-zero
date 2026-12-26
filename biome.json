@@ -39,6 +39,7 @@
       "!packages/edisvg/src/builtins.generated.ts",
       "!packages/core/src/avatar/catalog.generated.ts",
       "!packages/core/src/morada/catalog.generated.ts",
+      "!packages/ui/src/kids/moldura/gerada",
       "!packages/familia/src/app/globals.generated.css",
       "!packages/escola/src/app/globals.generated.css",
       "!art/edisvg",

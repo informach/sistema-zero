@@ -326,6 +326,8 @@ const LIDO: Partial<Record<EmPartes, readonly [string, string]>> = {
   mural: ['Foto da turma.', 'Um colega disse: prefiro que não.'],
   segredo: ['A mensagem diz: mande a senha para ganhar!', 'A mensagem ficou sem resposta.'],
   maquinas: ['A calculadora mostra 2 e 3.', 'O robô está longe da bandeira.'],
+  pintar: ['Cartaz para pintar.', 'Falta o programa para pintar o cartaz.'],
+  gravar: ['Convite de voz para gravar.', 'Falta o programa para guardar a voz.'],
   sites: [lerSites, lerSites],
   grupos: ['No grupo há um carro, um ônibus e um caminhão.', 'A regra do grupo é: voa.'],
   torres: [
@@ -404,6 +406,130 @@ function CoracaoDePixels({ completo }: { completo: boolean }) {
     </svg>
   )
 }
+function RoboNaCaixa({ dentro }: { dentro: boolean }) {
+  return (
+    <svg
+      className="ix-caixa"
+      viewBox="0 0 292 159"
+      role="img"
+      aria-label={dentro ? 'Robô dentro da caixa' : 'Caixa vazia e robô ao lado'}
+      strokeLinejoin="round"
+      strokeLinecap="round"
+      strokeWidth="4"
+    >
+      <ellipse cx="146" cy="146" rx="137" ry="10" fill="#aad9ee" />
+      <g transform={dentro ? 'translate(56 0)' : 'translate(6 0)'} stroke="#804520">
+        <path d="M10 83L34 49H143L167 83V140H10Z" fill="#de823e" />
+        <path d="M34 49V83M143 49V83" fill="none" />
+        <path d="M10 83L34 49H143L167 83" stroke="#ffdb92" fill="none" strokeWidth="8" />
+      </g>
+      <g transform={dentro ? 'translate(92 5)' : 'translate(184 28)'} stroke="#203759">
+        <path
+          d="M36 94V108H23M68 94V108H81M21 74H8V94M83 74H96V94M52 20V7"
+          fill="none"
+          strokeWidth="9"
+        />
+        <circle cx="52" cy="6" r="6" fill="#ff7566" />
+        <rect x="22" y="58" width="60" height="40" rx="12" fill="#ffca48" />
+        <path d="M42 81H63" strokeWidth="7" stroke="#276ab9" />
+        <rect x="4" y="31" width="96" height="23" rx="9" fill="#fd9650" />
+        <rect x="13" y="16" width="78" height="51" rx="17" fill="#ffda62" />
+        <rect x="21" y="24" width="62" height="35" rx="13" fill="#203759" />
+        <path
+          d="M34 36V41M70 36V41M46 47Q52 54 58 47"
+          fill="none"
+          stroke="#a2ffff"
+          strokeWidth="5"
+        />
+      </g>
+      <g transform={dentro ? 'translate(56 0)' : 'translate(6 0)'} stroke="#804520">
+        <rect x="10" y="82" width="157" height="62" rx="6" fill="#ee9b4b" />
+        <path fill="#ffe0a1" d="M73 82H103V114L88 108L73 114Z" strokeWidth="3" />
+        <rect x="6" y="79" width="165" height="11" rx="5" fill="#ffce80" />
+        <path
+          d="M30 131V110M24 117L30 110L36 117M49 131V110M43 117L49 110L55 117"
+          fill="none"
+          strokeWidth="3"
+        />
+      </g>
+    </svg>
+  )
+}
+function PalcoDeBolso({ mar, montado, fim }: { mar: boolean; montado: boolean; fim: boolean }) {
+  const inicio = mar ? 'Barco à esquerda' : 'Balão embaixo'
+  const chegada = mar ? 'Barco do outro lado do mar' : 'Balão no alto do céu'
+  return (
+    <svg
+      className="ix-teatro"
+      viewBox="0 0 320 176"
+      role="img"
+      aria-label={
+        fim
+          ? chegada
+          : inicio +
+            (montado ? (mar ? ', estrela à direita' : ', estrela no alto') : ', palco sem cenário')
+      }
+    >
+      <rect width="320" height="176" fill={montado ? '#99defa' : '#e7f0ff'} />
+      {montado && (
+        <g>
+          <g fill="#fff">
+            <path d="M35 53a12 12 0 0 1 1-24 21 21 0 0 1 40 4 10 10 0 1 1 2 20Z" />
+            <path d="M245 71a10 10 0 1 1 2-20 16 16 0 0 1 31 2 10 10 0 1 1 1 18Z" />
+          </g>
+          <circle cx="215" cy="34" r="21" fill="#fff0b7" />
+          <circle cx="215" cy="34" r="16" fill="#ffd051" />
+          {mar ? (
+            <g>
+              <path
+                fill="#389bcc"
+                d="M0 127Q20 115 40 127T80 127T120 127T160 127T200 127T240 127T280 127T320 127V176H0Z"
+              />
+              <path
+                d="M26 152q19 8 38 0m53 8q15 7 30 0m35-11q17 7 34 0m49 10q14 7 32 0"
+                stroke="#ddf9ff"
+                strokeWidth="5"
+                fill="none"
+                strokeLinecap="round"
+              />
+            </g>
+          ) : (
+            <path
+              fill="#c8f2ff"
+              d="M0 169Q9 122 64 140Q90 103 130 151Q219 120 238 135Q284 99 320 147V176H0Z"
+            />
+          )}
+          <path
+            className="ix-alvo-teatro"
+            transform={mar ? 'translate(264 107)' : 'translate(160 48)'}
+            d="M0-19L6-7L20-5L10 5L13 19L0 12L-13 19L-10 5L-20-5L-6-7Z"
+            fill="#ffdf5e"
+            stroke="#945022"
+            strokeWidth="3"
+            strokeLinejoin="round"
+          />
+        </g>
+      )}
+      <g stroke="#203759" strokeWidth="3.5" strokeLinejoin="round" strokeLinecap="round">
+        {mar ? (
+          <g className="ix-navio">
+            <path fill="#f66052" d="M14 118H98L84 138H29Z" />
+            <path fill="#ffce47" d="M54 118V55L77 64L54 70" />
+            <path fill="#fff" d="M47 74L22 111H47ZM60 78L88 111H60Z" />
+            <path fill="none" d="M38 127H72" stroke="#ffdf8a" />
+          </g>
+        ) : (
+          <g className="ix-balao">
+            <path d="M149 136L155 152H165L171 136" fill="none" />
+            <path d="M150 139C86 69 234 69 170 139Z" fill="#fa5e74" />
+            <path d="M156 139C132 69 188 69 164 139Z" fill="#ffcf54" strokeWidth="2.5" />
+            <rect x="150" y="150" width="20" height="13" rx="3" fill="#eda659" />
+          </g>
+        )}
+      </g>
+    </svg>
+  )
+}
 function Torres() {
   return (
     <svg
@@ -431,6 +557,79 @@ function Torres() {
     </svg>
   )
 }
+/** Os dois espaços distinguem a peça do programa, sem antecipar as respostas. */
+function MissaoDigital({
+  pintar,
+  depois,
+  fim,
+}: {
+  pintar: boolean
+  depois: boolean
+  fim: boolean
+}) {
+  const Estado = depois ? (pintar ? Tablet : Mic) : CircleHelp
+  const Programa = fim ? (pintar ? Paintbrush : AudioLines) : CircleHelp
+  return (
+    <div
+      className="ix-digital"
+      role="img"
+      aria-label={
+        pintar
+          ? fim
+            ? 'Cartaz com uma flor pintada'
+            : 'Cartaz para pintar'
+          : fim
+            ? 'Convite de voz gravado'
+            : 'Convite de voz para gravar'
+      }
+    >
+      <Estado />
+      <ArrowRight />
+      <Programa />
+      <ArrowRight />
+      <svg aria-hidden viewBox="0 0 104 100">
+        <rect x="11" y="10" width="85" height="86" rx="12" fill="#244c88" opacity=".2" />
+        <rect
+          x="9"
+          y="5"
+          width="85"
+          height="85"
+          rx="11"
+          fill="#fff"
+          stroke="#244c88"
+          strokeWidth="3"
+        />
+        {pintar ? (
+          <g strokeWidth="3.5" strokeLinecap="round">
+            <path
+              d="M51 78V49 M51 73Q32 74 30 59Q48 60 51 73 M51 69Q72 68 75 55Q57 56 51 69"
+              stroke="#157859"
+              fill={fim ? '#59dc89' : 'white'}
+            />
+            <path
+              d="M41 25C41 9 62 9 62 25C79 18 85 40 70 44C81 61 57 67 51 52C40 69 23 57 32 43C17 34 27 18 41 25Z"
+              stroke="#ae3764"
+              fill={fim ? '#ff70a0' : 'white'}
+            />
+            <circle cx="51" cy="37" r="10" stroke="#a85118" fill={fim ? '#ffdc36' : 'white'} />
+          </g>
+        ) : (
+          <>
+            <path d="M19 47L51 67L84 47V78H19Z" fill="#ffaa28" stroke="#ac510d" strokeWidth="2" />
+            <path d="M19 78L51 57L84 78" fill="#ffdc64" />
+            <path
+              d="M24 36v4m9-13v18m9-25v32m9-40v43m9-30v24m9-29v25m9-13v7"
+              stroke={fim ? '#ab359d' : '#526c98'}
+              strokeWidth="5"
+              strokeLinecap="round"
+            />
+          </>
+        )}
+      </svg>
+    </div>
+  )
+}
+
 function CenaDupla({
   c,
   depois,
@@ -446,29 +645,10 @@ function CenaDupla({
   switch (c) {
     case 'dentro':
     case 'fora':
-      return (
-        <div
-          className="ix-caixa"
-          role="img"
-          aria-label={c === 'dentro' ? 'Robô dentro da caixa' : 'Caixa vazia e robô ao lado'}
-        >
-          <div>{c === 'dentro' && <Robozinho />}</div>
-          {c === 'fora' && <Robozinho />}
-        </div>
-      )
+      return <RoboNaCaixa dentro={c === 'dentro'} />
     case 'mar':
     case 'ceu':
-      return (
-        <div className="ix-palco" data-fundo={depois ? c : 'vazio'}>
-          {depois && (
-            <>
-              <Cloud className="ix-nuvem" />
-              <Sun className="ix-sol" />
-            </>
-          )}
-          {c === 'mar' ? <Ship className="ix-navio" /> : <span className="ix-balao" />}
-        </div>
-      )
+      return <PalcoDeBolso mar={c === 'mar'} montado={depois} fim={fim} />
     case 'folhas':
       return (
         <>
@@ -569,6 +749,9 @@ function CenaDupla({
       )
     case 'torres':
       return <Torres />
+    case 'pintar':
+    case 'gravar':
+      return <MissaoDigital pintar={c === 'pintar'} depois={depois} fim={fim} />
     case 'aparelhos':
       return depois ? (
         <>
@@ -693,9 +876,7 @@ function CenaDupla({
           <ArrowRight />
           <div className="ix-monitor">
             {fim ? (
-              c === 'pintar' ? (
-                <Flower2 />
-              ) : c === 'letra' ? (
+              c === 'letra' ? (
                 'A'
               ) : (
                 <AudioLines />
@@ -711,19 +892,7 @@ function CenaDupla({
             )}
           </div>
           <ArrowRight />
-          {fim ? (
-            c === 'som' ? (
-              <Volume2 />
-            ) : c === 'letra' ? (
-              <Monitor />
-            ) : c === 'pintar' ? (
-              <Picture />
-            ) : (
-              <Mic />
-            )
-          ) : (
-            <CircleHelp />
-          )}
+          {fim ? c === 'som' ? <Volume2 /> : c === 'letra' ? <Monitor /> : <Mic /> : <CircleHelp />}
         </>
       )
   }
@@ -996,7 +1165,8 @@ function Oficina({ config, marks, play, onDecide, onPlay, disabled }: Props) {
   )
 }
 
-function Praca() {
+function Praca({ destino, concluida }: { destino: 'ponte' | 'flor'; concluida: boolean }) {
+  const caminho = destino === 'flor' ? 'M392 130Q440 163 579 144' : 'M392 130L460 115'
   return (
     <svg
       viewBox="0 0 640 170"
@@ -1010,7 +1180,7 @@ function Praca() {
       <path d="M0 99Q148 64 342 102Q508 57 640 96V170H0Z" fill="#b2e18a" />
       <path d="M246 85Q210 108 237 126T216 170H340Q370 142 314 114T314 86" fill="#49b9df" />
       <path
-        d="M0 148L161 130M366 128L480 119L572 139"
+        d="M0 148L161 136M366 139L392 130L460 115M392 130Q440 163 579 144"
         fill="none"
         stroke="#ffe4ad"
         strokeWidth="29"
@@ -1038,6 +1208,21 @@ function Praca() {
         <circle cx="106" cy="76" r="22" />
       </g>
       <path d="M80 68v50" stroke="#895632" strokeWidth="11" />
+      <g fill="#fff" stroke="#293352" strokeWidth="3">
+        <path d="M33 141V84" strokeWidth="6" />
+        <path d="M35 84H71L59 95L71 106H35Z" fill="#3368e8" />
+        <circle cx="33" cy="144" r="9" />
+      </g>
+      {concluida && (
+        <path
+          d={`M42 144L161 139Q260 96 366 139L392 130 ${caminho}`}
+          fill="none"
+          stroke="#1d4fc6"
+          strokeDasharray="6 12"
+          strokeWidth="7"
+          strokeLinecap="round"
+        />
+      )}
     </svg>
   )
 }
@@ -1067,6 +1252,30 @@ function percorrer(p: readonly number[], n: number, obra: boolean) {
   }
   return { vistos, pos, bateu, passos: vistos.length - 1 + Number(bateu) }
 }
+function Pedra() {
+  return (
+    <svg viewBox="0 0 64 64" aria-hidden="true">
+      <ellipse cx="32" cy="54" rx="30" ry="5" fill="#c1d6ac" />
+      <path d="M4 44 13 23 28 11 45 15 58 32 61 47 53 54H13L4 51Z" fill="#a3b2c9" />
+      <path d="M13 23 28 11 45 15 37 26 19 31Z" fill="#e1eaf4" />
+      <path d="M37 26 45 15 58 32 61 47 53 54H13L31 46Z" fill="#7485a3" />
+      <path
+        d="M4 44 13 23 28 11 45 15 58 32 61 47 53 54H13L4 51Z"
+        stroke="#2d4164"
+        strokeWidth="4"
+        strokeLinejoin="round"
+        fill="none"
+      />
+      <path
+        d="M15 38 20 31 27 29"
+        stroke="#d8e3f2"
+        strokeWidth="3"
+        fill="none"
+        strokeLinecap="round"
+      />
+    </svg>
+  )
+}
 function Caminho({ p, n, obra }: { p: readonly number[]; n: number; obra: boolean }) {
   const { vistos, pos, bateu } = percorrer(p, n, obra)
   return (
@@ -1086,7 +1295,7 @@ function Caminho({ p, n, obra }: { p: readonly number[]; n: number; obra: boolea
       {[0, 1, 2, 3, 4, 5].map((i) => (
         <div key={i} data-visitado={vistos.includes(i)} data-bateu={bateu && pos === i}>
           {i === 2 && <Flag />}
-          {i === 4 && obra && <Mountain />}
+          {i === 4 && obra && <Pedra />}
           {i === pos && <Robozinho />}
         </div>
       ))}
@@ -1174,7 +1383,7 @@ function Pares({ v, n }: { v: number; n: number }) {
     <div
       role="img"
       className="ix-pares"
-      aria-label={n + ' pares, ' + (v ? 'coração e estrela' : 'estrela e coração')}
+      aria-label={`${n} ${n === 1 ? 'par' : 'pares'}, ${v ? 'coração e estrela' : 'estrela e coração'}`}
     >
       {Array.from({ length: n }, (_, i) => (
         <span key={'par' + String(i)} data-inverter={v === 1}>
@@ -1218,7 +1427,7 @@ function Trem({ pos, meta }: { pos: number; meta: number }) {
       aria-label={'Trem na casa ' + (pos + 1) + ', bandeira na casa ' + (meta + 1)}
     >
       {[0, 1, 2, 3].map((i) => (
-        <span key={i}>
+        <span key={i} data-aqui={i === pos} data-passou={i > 0 && i < pos}>
           {i === meta && <Flag />}
           {i === pos && <Trenzinho />}
         </span>
@@ -1280,10 +1489,10 @@ function Laboratorio({ config, play, marks, disabled, onPlay, onDecide }: Props)
           conferir.current()
         } else rodar(etapa + 1)
       },
-      etapa === 1 ? 260 : 550,
+      total === 0 && trem ? 1100 : etapa === 1 ? 260 : 550,
     )
     return () => clearTimeout(id)
-  }, [etapa, total])
+  }, [etapa, total, trem])
   useEffect(() => {
     if (!demo) return
     const id = setTimeout(
@@ -1310,7 +1519,7 @@ function Laboratorio({ config, play, marks, disabled, onPlay, onDecide }: Props)
   return (
     <div className="ix-lab" ref={quadro}>
       {mapa ? (
-        <Praca />
+        <Praca destino={c} concluida={fim} />
       ) : rota ? (
         <Caminho p={p} n={n} obra={c === 'obra'} />
       ) : formatos ? (
@@ -1335,7 +1544,7 @@ function Laboratorio({ config, play, marks, disabled, onPlay, onDecide }: Props)
           <Trem pos={n} meta={meta} />
           {(etapa > 0 || fim || erro) && (
             <p className="ix-previsao" role="status">
-              Previsão • {p[1]}　 Passos dados • {n}
+              Você marcou {p[1]} • O trem deu {n} {n === 1 ? 'passo' : 'passos'}
             </p>
           )}
         </>
@@ -1412,6 +1621,7 @@ function Laboratorio({ config, play, marks, disabled, onPlay, onDecide }: Props)
                 {(i === 0 ? regras : trem ? ['0', '1', '2', '3'] : ['0', '1', '2']).map((s, j) => (
                   <button
                     key={s}
+                    aria-label={faixa && i === 0 ? s : undefined}
                     data-grupo={i}
                     data-op={j}
                     type="button"

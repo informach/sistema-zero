@@ -8,10 +8,12 @@ import { Familia } from '../moldura/familia'
 export function RostoDaEquipe({
   nome = null,
   grande = false,
+  className,
 }: {
   nome?: string | null
-  /** Na Faísca, com uma mensagem por tela. */
+  /** Na Faísca, com uma mensagem por tela e na lista. */
   grande?: boolean
+  className?: string
 }) {
   const faixa = useFaixa()
   const primeiro = nome
@@ -29,6 +31,7 @@ export function RostoDaEquipe({
       className={cn(
         'flex-none rounded-full object-cover',
         grande ? 'size-[calc(var(--fx-ladrilho)*2)]' : 'size-[calc(var(--fx-ladrilho)*1.3)]',
+        className,
       )}
     />
   )

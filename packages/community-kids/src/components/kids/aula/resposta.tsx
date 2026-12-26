@@ -1,9 +1,10 @@
 'use client'
 
+import { RespostaNoPe } from '@sistemazero/member-shell/components/atividade/resposta-no-pe'
 import { Botao, desde, FaixaDeResposta } from '@sistemazero/member-shell/components/kids'
 import type { ProjectCheckOutcome } from '@sistemazero/member-shell/components/lesson-player-context'
 import { ZappyOuvirButton } from '@sistemazero/member-shell/components/zappy-ouvir-button'
-import { type ReactNode, useEffect, useRef } from 'react'
+import type { ReactNode } from 'react'
 import { respostaDoProjeto } from '@/lib/resposta-do-projeto'
 import { useFaixa } from '../moldura/faixa'
 
@@ -22,13 +23,9 @@ export function RespostaDoProjeto({
   seguir: ReactNode
 }) {
   const faixa = useFaixa() ?? 'construtor'
-  const lugar = useRef<HTMLDivElement>(null)
-  useEffect(() => {
-    lugar.current?.focus()
-  }, [])
   const { titulo, porque } = respostaDoProjeto(faixa, resposta)
   return (
-    <div ref={lugar} tabIndex={-1} className="kz-aula-resposta">
+    <RespostaNoPe>
       <FaixaDeResposta
         certa={resposta.passed}
         titulo={titulo}
@@ -52,6 +49,6 @@ export function RespostaDoProjeto({
       >
         {porque}
       </FaixaDeResposta>
-    </div>
+    </RespostaNoPe>
   )
 }

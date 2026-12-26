@@ -3,7 +3,7 @@ import { FaceChoices, FaceOptions, type Tab } from '@sistemazero/ui/character-fa
 import { useCreatorPresentation } from '@sistemazero/ui/creator-presentation'
 import { Dizer } from '@sistemazero/ui/kids/galeria'
 import { Check, Expand, Maximize2, Move, Rotate3D, RotateCw, Smile, Trash2 } from 'lucide-react'
-import { type PointerEvent, useEffect, useRef, useState } from 'react'
+import { type PointerEvent, type ReactNode, useEffect, useRef, useState } from 'react'
 import {
   bakeFace,
   type FaceAttachment,
@@ -19,7 +19,9 @@ import { Dialog } from '../../ui/Dialog'
 import { useMoldaFaixaNaAulaValue } from '../scene/faisca/faixaNaAula'
 
 type Piece = Extract<ModelSceneNode, { kind: 'mesh' }>
-export function SceneFaceTool({
+
+/** "Carinhas" no modelo aberto: quem abre é o botão da barra de cada oficina. */
+export function useCarinhas3D({
   model,
   selected,
   run,
@@ -29,7 +31,7 @@ export function SceneFaceTool({
   selected: readonly string[]
   run: (command: (s: MoldaSceneDocument) => MoldaSceneDocument) => unknown
   disabled?: boolean
-}) {
+}): { abrir: () => void; pode: boolean; janela: ReactNode } {
   const [choice, open] = useState<string | null>(null)
   const flags = evaluateSceneNodeFlags(indexSceneNodes(model.nodes))
   const pieces = model.nodes.filter(
@@ -38,54 +40,62 @@ export function SceneFaceTool({
   const node = pieces.find((n) => n.id === choice)
   const part = node && model.geometries.find((g) => g.id === node.geometryId)
   const close = () => open(null)
+  return {
+    pode: !disabled && pieces.length > 0,
+    abrir: () =>
+      open(
+        pieces.find((n) => n.id === selected[0])?.id ?? (pieces.length === 1 ? pieces[0]!.id : ''),
+      ),
+    janela:
+      choice === null ? null : node && part ? (
+        <Carinhas3D
+          node={node}
+          model={model}
+          part={part}
+          close={close}
+          commit={(face) =>
+            run((source) => ({
+              ...source,
+              nodes: source.nodes.map((n) => {
+                if (n.kind !== 'mesh' || n.id !== node.id) return n
+                const next = { ...n }
+                if (face) next.expressionFace = face
+                else delete next.expressionFace
+                return next
+              }),
+            }))
+          }
+        />
+      ) : (
+        <Dialog open title="Onde vai a carinha?" onClose={close}>
+          <div className="mld-face-pieces">
+            {pieces.map((n) => (
+              <button type="button" key={n.id} onClick={() => open(n.id)}>
+                {n.name}
+              </button>
+            ))}
+          </div>
+        </Dialog>
+      ),
+  }
+}
+
+/** O "Carinhas" da oficina original, com a janela dele. */
+export function SceneFaceTool(props: Parameters<typeof useCarinhas3D>[0]) {
+  const { abrir, pode, janela } = useCarinhas3D(props)
   return (
     <>
       <button
         type="button"
         aria-label="Carinhas"
         title="Carinhas"
-        className="mld-fx-ib mld-face-open"
-        disabled={disabled || !pieces.length}
-        onClick={() =>
-          open(
-            pieces.find((n) => n.id === selected[0])?.id ??
-              (pieces.length === 1 ? pieces[0]!.id : ''),
-          )
-        }
+        className="sz-tool-icon-btn"
+        disabled={!pode}
+        onClick={abrir}
       >
         <Smile size={24} />
       </button>
-      {choice !== null &&
-        (node && part ? (
-          <Carinhas3D
-            node={node}
-            model={model}
-            part={part}
-            close={close}
-            commit={(face) =>
-              run((source) => ({
-                ...source,
-                nodes: source.nodes.map((n) => {
-                  if (n.kind !== 'mesh' || n.id !== node.id) return n
-                  const next = { ...n }
-                  if (face) next.expressionFace = face
-                  else delete next.expressionFace
-                  return next
-                }),
-              }))
-            }
-          />
-        ) : (
-          <Dialog open title="Onde vai a carinha?" onClose={close}>
-            <div className="mld-face-pieces">
-              {pieces.map((n) => (
-                <button type="button" key={n.id} onClick={() => open(n.id)}>
-                  {n.name}
-                </button>
-              ))}
-            </div>
-          </Dialog>
-        ))}
+      {janela}
     </>
   )
 }
@@ -289,7 +299,7 @@ function Carinhas3D({
             </button>
           )}
           <button type="button" onClick={close}>
-            Cancelar
+            Agora não
           </button>
           <button
             type="button"

@@ -7,6 +7,7 @@
  * todas as animações e um Desfazer volta tudo. Os nomes são da criança: as frases com nome nunca
  * vão para a voz da plataforma (`onFala(texto, false)`).
  */
+import { Ajuste } from '@sistemazero/ui/kids'
 import { type JSX, useId, useState } from 'react'
 import { COPY } from '../../../core/copy'
 import { newId } from '../../../core/id'
@@ -257,9 +258,7 @@ export function InventorCamadas({
             }}
           />
         </label>
-        <button type="button" className="pin-construtor-mini" onClick={confirmarNome}>
-          {COPY.inventor.ok}
-        </button>
+        <Ajuste onClick={confirmarNome}>{COPY.inventor.ok}</Ajuste>
       </span>
     )
   }
@@ -339,40 +338,27 @@ export function InventorCamadas({
         <h2 id={tituloId} className="pin-faisca-rotulo pin-inventor-camadas__titulo">
           {COPY.inventor.camadasTitulo}
         </h2>
-        <button
-          type="button"
-          className="pin-construtor-mini"
+        <Ajuste
           aria-label={COPY.inventor.subirAria}
           title={COPY.inventor.subir}
           onClick={() => ordem(-1)}
         >
           <Traco d="m6 14 6-6 6 6" size={16} />
-        </button>
-        <button
-          type="button"
-          className="pin-construtor-mini"
+        </Ajuste>
+        <Ajuste
           aria-label={COPY.inventor.descerAria}
           title={COPY.inventor.descer}
           onClick={() => ordem(1)}
         >
           <Traco d="m6 10 6 6 6-6" size={16} />
-        </button>
+        </Ajuste>
       </div>
       <div className="pin-construtor-linha pin-inventor-camadas__acoes">
-        <button
-          type="button"
-          className="pin-construtor-mini"
-          title={COPY.inventor.novoGrupoTitulo}
-          onClick={novoGrupo}
-        >
+        <Ajuste title={COPY.inventor.novoGrupoTitulo} onClick={novoGrupo}>
           {COPY.inventor.novoGrupo}
-        </button>
-        <button type="button" className="pin-construtor-mini" onClick={novaCamada}>
-          {COPY.inventor.novaCamada}
-        </button>
-        <button type="button" className="pin-construtor-mini" onClick={mudarNome}>
-          {COPY.inventor.mudarNome}
-        </button>
+        </Ajuste>
+        <Ajuste onClick={novaCamada}>{COPY.inventor.novaCamada}</Ajuste>
+        <Ajuste onClick={mudarNome}>{COPY.inventor.mudarNome}</Ajuste>
       </div>
       {linhas.length === 0 ? (
         <p className="pin-construtor-dica">{COPY.inventor.semCamadas}</p>

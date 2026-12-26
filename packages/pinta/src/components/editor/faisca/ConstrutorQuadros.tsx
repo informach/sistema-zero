@@ -10,6 +10,8 @@
  *   Ver mexer (com "menos movimento", cada toque mostra o quadro seguinte).
  */
 import { useCreatorPresentation } from '@sistemazero/ui/creator-presentation'
+import { Ajuste, Ajustes } from '@sistemazero/ui/kids'
+import { Film, Gauge, Plus } from 'lucide-react'
 import { type JSX, useState } from 'react'
 import {
   addAnimation,
@@ -22,8 +24,10 @@ import { COPY } from '../../../core/copy'
 import { PINTA_LIMITS, type VectorFrame, type VectorSpriteAsset } from '../../../core/project'
 import { VectorFrameSvg } from '../../../vector/VectorFrameSvg'
 import { useEditor, useEditorStores, useSession } from '../editorContext'
+import { FilaDeQuadros } from '../FilaDeQuadros'
+import { menosMovimento } from '../menosMovimento'
 import { CHAVES, gravarLocal, lerLocal } from './construtor'
-import { IconeMais, IconePapelDeSeda, IconeQuadros, IconeTocar } from './icones'
+import type { useVerMexer } from './verMexer'
 
 /** O teto do canvas: oito quadros por animação. */
 export const CONSTRUTOR_QUADROS_MAX = 8
@@ -53,15 +57,6 @@ function ehMapaDeTexto(valor: unknown): valor is Record<string, string> {
   )
 }
 
-function menosMovimento(apoio: boolean): boolean {
-  if (apoio) return true
-  return (
-    typeof window !== 'undefined' &&
-    typeof window.matchMedia === 'function' &&
-    window.matchMedia('(prefers-reduced-motion: reduce)').matches
-  )
-}
-
 export function ConstrutorQuadros({
   tocando,
   onTocando,
@@ -69,6 +64,7 @@ export function ConstrutorQuadros({
   opcoesDeMuda,
   max = CONSTRUTOR_QUADROS_MAX,
   soQuadros = false,
+  mexer = null,
 }: {
   tocando: boolean
   onTocando: (tocando: boolean) => void
@@ -82,6 +78,8 @@ export function ConstrutorQuadros({
    * Velocidade e o Ver mexer moram no painel do Animar dele, com o ritmo em números.
    */
   soQuadros?: boolean
+  /** Arquiteto e Visionário, que não têm o painel do Animar: Ver mexer e Papel de seda na fila. */
+  mexer?: ReturnType<typeof useVerMexer> | null
 }): JSX.Element | null {
   const { editor, session } = useEditorStores()
   const desenho = useEditor((state) => state.asset)
@@ -198,128 +196,105 @@ export function ConstrutorQuadros({
 
   const vel = VELOCIDADES[velocidade] ?? VELOCIDADES[1]
   return (
-    <section
-      className="pin-faisca-quadros pin-construtor-quadros"
-      aria-label={COPY.construtor.quadros}
-    >
-      <div className="pin-construtor-quadros__anim">
-        <button
-          type="button"
-          className="pin-construtor-mini"
-          aria-label={COPY.construtor.animacao(animation.name)}
-          aria-expanded={listaAberta}
-          onClick={() => {
-            setListaAberta((aberta) => !aberta)
-            setNomeAnimacao(null)
-          }}
-        >
-          <IconeQuadros />
-          <span className="pin-construtor-quadros__nome">{animation.name}</span>
-        </button>
-        {soQuadros ? null : (
-          <button type="button" className="pin-construtor-muda" onClick={trocarMuda}>
-            {COPY.construtor.oQueMuda} <b>{muda}</b>
-          </button>
-        )}
-      </div>
-      {listaAberta ? (
-        <fieldset className="pin-construtor-animacoes" aria-label={COPY.construtor.animacoes}>
-          {asset.animations.map((item) => (
-            <button
-              key={item.id}
-              type="button"
-              className="pin-construtor-mini"
-              aria-pressed={item.id === animation.id}
-              onClick={() => escolherAnimacao(item.id, item.name)}
-            >
-              {item.name}
-            </button>
-          ))}
-          <label className="pin-construtor-campo">
-            <span className="sr-only">{COPY.construtor.nomeDaAnimacao}</span>
-            <input
-              type="text"
-              value={nomeAnimacao ?? animation.name}
-              maxLength={PINTA_LIMITS.maxAnimationNameChars}
-              onChange={(event) => setNomeAnimacao(event.target.value)}
-              onBlur={renomear}
-              onKeyDown={(event) => {
-                if (event.key === 'Enter') renomear()
-              }}
-            />
-          </label>
-          <button
-            type="button"
-            className="pin-construtor-mini"
-            disabled={asset.animations.length >= PINTA_LIMITS.maxAnimations}
-            onClick={novaAnimacao}
-          >
-            <IconeMais size={16} />
-            {COPY.construtor.novaAnimacao}
-          </button>
-        </fieldset>
-      ) : null}
-      <div className="pin-construtor-quadros__lista">
-        {animation.frames.map((frame, index) => (
-          <button
-            // biome-ignore lint/suspicious/noArrayIndexKey: o quadro é a posição dele
-            key={index}
-            type="button"
-            className="pin-faisca-quadro"
-            aria-label={COPY.construtor.quadro(index + 1)}
-            aria-pressed={index === atual}
-            onClick={() => escolherQuadro(index)}
-          >
-            <VectorFrameSvg
-              width={asset.frameWidth}
-              face={asset.carinha}
-              height={asset.frameHeight}
-              shapes={frame as VectorFrame}
-              className="pin-faisca-quadro__svg"
-            />
-            <span className="pin-faisca-quadro__numero" aria-hidden="true">
-              {index + 1}
-            </span>
-          </button>
-        ))}
-        {total < max ? (
-          <button
-            type="button"
-            className="pin-faisca-quadro pin-faisca-quadro--novo"
-            aria-label={COPY.construtor.novoQuadro}
-            onClick={novoQuadro}
-          >
-            <IconeMais size={20} />
-          </button>
-        ) : null}
-      </div>
-      {soQuadros ? null : (
-        <>
-          <span className="pin-faisca-espaco" />
-          <button
-            type="button"
-            className="pin-faisca-seda"
-            aria-pressed={onion}
-            onClick={() => session.getState().toggleOnion()}
-          >
-            <IconePapelDeSeda />
-            {COPY.construtor.papelDeSeda}
-          </button>
-          <button
-            type="button"
-            className="pin-faisca-seda pin-construtor-vel"
+    <FilaDeQuadros
+      nome={COPY.construtor.quadros}
+      antes={
+        <div className="pin-construtor-anim">
+          <Ajuste
+            nome={animation.name}
+            aria-label={COPY.construtor.animacao(animation.name)}
+            desenho={<Film />}
+            aria-expanded={listaAberta}
+            onClick={() => {
+              setListaAberta((aberta) => !aberta)
+              setNomeAnimacao(null)
+            }}
+          />
+          {soQuadros ? null : (
+            <Ajuste nome={`${COPY.construtor.oQueMuda} ${muda}`} onClick={trocarMuda} />
+          )}
+          {listaAberta ? (
+            <Ajustes nome={COPY.construtor.animacoes} className="pin-construtor-animacoes">
+              {asset.animations.map((item) => (
+                <Ajuste
+                  key={item.id}
+                  nome={item.name}
+                  escolhido={item.id === animation.id}
+                  onClick={() => escolherAnimacao(item.id, item.name)}
+                />
+              ))}
+              <label className="pin-construtor-campo">
+                <span className="sr-only">{COPY.construtor.nomeDaAnimacao}</span>
+                <input
+                  type="text"
+                  value={nomeAnimacao ?? animation.name}
+                  maxLength={PINTA_LIMITS.maxAnimationNameChars}
+                  onChange={(event) => setNomeAnimacao(event.target.value)}
+                  onBlur={renomear}
+                  onKeyDown={(event) => {
+                    if (event.key === 'Enter') renomear()
+                  }}
+                />
+              </label>
+              <Ajuste
+                nome={COPY.construtor.novaAnimacao}
+                desenho={<Plus />}
+                disabled={asset.animations.length >= PINTA_LIMITS.maxAnimations}
+                onClick={novaAnimacao}
+              />
+            </Ajustes>
+          ) : null}
+        </div>
+      }
+      quadros={animation.frames.map((frame, index) => ({
+        nome: COPY.construtor.quadro(index + 1),
+        miniatura: (
+          <VectorFrameSvg
+            width={asset.frameWidth}
+            face={asset.carinha}
+            height={asset.frameHeight}
+            shapes={frame as VectorFrame}
+            className="pin-faisca-quadro__svg"
+          />
+        ),
+      }))}
+      atual={atual}
+      onQuadro={escolherQuadro}
+      novo={total < max ? { nome: COPY.construtor.novoQuadro, onClick: novoQuadro } : null}
+      seda={
+        soQuadros && !mexer
+          ? null
+          : {
+              nome: COPY.construtor.papelDeSeda,
+              ligada: onion,
+              onClick: () => session.getState().toggleOnion(),
+            }
+      }
+      depois={
+        soQuadros ? null : (
+          <Ajuste
+            nome={`${COPY.construtor.velocidade}: ${vel.nome}`}
             aria-label={COPY.construtor.velocidadeAria(vel.nome)}
+            desenho={<Gauge />}
             onClick={trocarVelocidade}
-          >
-            <span className="pin-construtor-vel__nome">{vel.nome}</span>
-            {COPY.construtor.velocidade}
-          </button>
-          <button type="button" className="pin-faisca-mexer" onClick={verMexer}>
-            <IconeTocar tocando={tocando} />
-            {tocando ? COPY.construtor.parar : COPY.construtor.verMexer}
-          </button>
-        </>
-      )}
-    </section>
+          />
+        )
+      }
+      mexer={
+        mexer
+          ? {
+              nome: mexer.nome,
+              tocando,
+              onClick: () => mexer.mexer({ atual, total, fps: animation.fps }),
+            }
+          : soQuadros
+            ? undefined
+            : {
+                nome: tocando ? COPY.construtor.parar : COPY.construtor.verMexer,
+                tocando,
+                onClick: verMexer,
+              }
+      }
+    />
   )
 }

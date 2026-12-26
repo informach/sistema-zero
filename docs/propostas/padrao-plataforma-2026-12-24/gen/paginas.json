@@ -501,7 +501,8 @@
    "O ambiente é o mesmo nas seis faixas. Só o tamanho e estes detalhes mudam.",
    "A resposta aparece sempre na faixa do pé: verde quando deu certo, amarela quando falta algo. Nunca vermelha.",
    "O que a pessoa montou continua no lugar depois do “Quase!”.",
-   "Próxima parte só fica verde quando a parte está pronta, e o pé diz o que falta.",
+   "Próxima parte só fica verde quando a parte está pronta, e o pé mostra o que falta. O desenho do pé é o mesmo do título do bloco.",
+   "O pedido de ajuda fica sempre no pé, ao lado do botão de seguir.",
    "No tablet e no celular, uma coluna embaixo da outra."
   ],
   "estados": [
@@ -517,54 +518,54 @@
   "grupo": "Aula",
   "para": "Assistir, fazer e seguir, sem sair do lugar.",
   "ordem": [
-   "Alto: sair, partes da aula e ajuda",
+   "Alto: sair, partes da aula e os números da faixa",
    "Coluna da esquerda: Assista e O Zappy fala",
    "Linha no meio",
-   "Coluna da direita, um pouco maior: Faça você",
-   "Pé: Anterior, o que falta para seguir e Próxima parte",
+   "Coluna da direita, um pouco maior: Jogue ou Faça você",
+   "Pé: Anterior, o que falta para seguir, a ajuda e Próxima parte",
    "Alças nas bordas: menu à esquerda, lista de aulas à direita"
   ],
   "muda": {
    "faisca": "Uma coluna só, com o vídeo dentro da atividade. A barra do alto é inteira.",
-   "explorador": "Entram as duas colunas e as partes na barra. O que falta fica numa faixa com Ouvir.",
-   "construtor": "Entra o nome da aula no alto. O que falta vira uma linha no pé.",
-   "inventor": "Igual à anterior.",
-   "arquiteto": "Entram “Parte 1 de 5”, o XP da aula e “Como fazer” no alto. As moedas saem. “Preciso de ajuda” vai para o pé. Sai o Ouvir de cada bloco.",
+   "explorador": "Entram as duas colunas e as partes na barra. O que falta continua em desenhos, com a palavra e o Ouvir.",
+   "construtor": "Entra o nome da aula no alto. No pé, uma frase curta toma o lugar das palavras embaixo dos desenhos.",
+   "inventor": "Entra a porcentagem do vídeo no pé.",
+   "arquiteto": "Entram “Parte 1 de 5”, o XP da aula e “Como fazer” no alto. As moedas saem. Sai o Ouvir de cada bloco.",
    "visionario": "Igual à anterior, sem o XP no alto.",
    "realizador": "Igual à anterior."
   },
   "fotos": {
    "faisca": {
     "y": 0,
-    "h": 534
+    "h": 495
    },
    "explorador": {
-    "y": 534,
-    "h": 462
+    "y": 495,
+    "h": 450
    },
    "construtor": {
-    "y": 996,
-    "h": 487
+    "y": 945,
+    "h": 486
    },
    "inventor": {
-    "y": 1483,
+    "y": 1431,
     "h": 450
    },
    "arquiteto": {
-    "y": 1933,
+    "y": 1881,
     "h": 450
    },
    "visionario": {
-    "y": 2383,
+    "y": 2331,
     "h": 450
    },
    "realizador": {
-    "y": 2833,
+    "y": 2781,
     "h": 450
    }
   },
   "larg": 720,
-  "alt": 1759
+  "alt": 1727
  },
  {
   "id": "Pagina04_Quiz",
@@ -610,31 +611,31 @@
    },
    "explorador": {
     "y": 450,
-    "h": 548
+    "h": 514
    },
    "construtor": {
-    "y": 998,
+    "y": 964,
     "h": 450
    },
    "inventor": {
-    "y": 1448,
+    "y": 1414,
     "h": 450
    },
    "arquiteto": {
-    "y": 1898,
+    "y": 1864,
     "h": 450
    },
    "visionario": {
-    "y": 2348,
+    "y": 2314,
     "h": 450
    },
    "realizador": {
-    "y": 2798,
+    "y": 2764,
     "h": 450
    }
   },
   "larg": 720,
-  "alt": 1740
+  "alt": 1713
  },
  {
   "id": "Pagina04_AulaEstudio",
@@ -680,35 +681,35 @@
   "fotos": {
    "faisca": {
     "y": 0,
-    "h": 537
+    "h": 452
    },
    "explorador": {
-    "y": 537,
-    "h": 603
+    "y": 452,
+    "h": 556
    },
    "construtor": {
-    "y": 1140,
+    "y": 1008,
     "h": 450
    },
    "inventor": {
-    "y": 1590,
+    "y": 1458,
     "h": 450
    },
    "arquiteto": {
-    "y": 2040,
+    "y": 1908,
     "h": 450
    },
    "visionario": {
-    "y": 2490,
+    "y": 2358,
     "h": 450
    },
    "realizador": {
-    "y": 2940,
+    "y": 2808,
     "h": 450
    }
   },
   "larg": 720,
-  "alt": 1784
+  "alt": 1747
  },
  {
   "id": "Pagina04_AulaFim",

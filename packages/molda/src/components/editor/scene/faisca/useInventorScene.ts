@@ -253,6 +253,8 @@ export function useInventorScene({
   const [credTexto, setCredTexto] = useState('')
   const [trazendo, setTrazendo] = useState(false)
   const [usando, setUsando] = useState(false)
+  /** O modelo foi para o jogo, ou ficou guardado para o Estúdio trazer: a janela que conta. */
+  const [usou, setUsou] = useState<'sent' | 'saved' | null>(null)
 
   const nodes = useMemo(() => new Map(document.nodes.map((node) => [node.id, node])), [document])
   const half = useMemo(() => exploradorMesaHalf(document), [document])
@@ -830,6 +832,7 @@ export function useInventorScene({
     setUsando(true)
     try {
       const result = sendToGame ? await sendToGame() : 'saved'
+      if (result !== 'failed') setUsou(result)
       setPhrase(
         result === 'sent'
           ? say.usarFeito(copy.cameras.palco[camera])
@@ -1233,6 +1236,8 @@ export function useInventorScene({
     trazendo,
     setTrazendo,
     usando,
+    usou,
+    fecharUsou: () => setUsou(null),
     half,
     palco,
     // escolha

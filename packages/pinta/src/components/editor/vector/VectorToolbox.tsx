@@ -1,5 +1,6 @@
 import { creatorBandLayout } from '@sistemazero/core/creator-tools'
 import { useCreatorPresentation } from '@sistemazero/ui/creator-presentation'
+import { usePecasDoKids } from '@sistemazero/ui/kids'
 /**
  * Caixa de ferramentas do editor VETORIAL, com a MESMA anatomia da caixa do
  * pixel (a criança não estranha ao trocar de estilo): ferramentas em DUAS
@@ -46,6 +47,7 @@ export function VectorToolbox({
   orientation?: 'vertical' | 'horizontal'
 }): JSX.Element {
   const vertical = orientation === 'vertical'
+  const kids = usePecasDoKids()
   const presentation = useCreatorPresentation()
   const faisca = presentation?.band === 'faisca'
   const tools = useMemo(() => vectorToolsForBand(faisca), [faisca])
@@ -274,7 +276,7 @@ export function VectorToolbox({
       aria-orientation={orientation}
       className="flex max-h-full min-h-0 shrink-0 flex-col gap-2 px-1 py-2"
     >
-      {disclosure}
+      {kids ? null : disclosure}
       <div className="relative flex min-h-0 flex-1 flex-col">
         <div
           ref={middleRef}
@@ -291,6 +293,7 @@ export function VectorToolbox({
                 }
               >
                 {group.nodes}
+                {kids && index === groups.length - 1 ? disclosure : null}
               </div>
             </Fragment>
           ))}

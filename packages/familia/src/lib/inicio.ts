@@ -7,6 +7,7 @@ import type {
 import type { LiveCatalogView } from '@sistemazero/core/live'
 import type { ParentControls } from '@sistemazero/core/parent-controls'
 import { type ChildUsageView, formatUsageDuration } from '@sistemazero/core/usage-time'
+import { lockedCourseLink } from '@/lib/continuity'
 import { cursoHref } from '@/lib/familia-routes'
 import type { HomeData, Read, StudyCourseItem } from '@/lib/home-data'
 import { nextTrackCourse } from '@/lib/learn-shelves'
@@ -349,6 +350,7 @@ function capasDe(home: Capas) {
       courseSlug: string
       title: string
       coverImageUrl: string | null
+      hasAccess?: boolean
       lessonsCount?: number
     }): CapaDeCurso {
       const total = mine.get(course.courseId)?.progress.totalLessons
@@ -359,7 +361,8 @@ function capasDe(home: Capas) {
         coverImageUrl: course.coverImageUrl,
         aulas: total || course.lessonsCount || null,
         salvo: saved.has(course.courseId),
-        href: cursoHref(course.courseSlug),
+        href:
+          course.hasAccess === false ? lockedCourseLink(course).href : cursoHref(course.courseSlug),
       }
     },
   }
@@ -392,7 +395,7 @@ export function paraVoce(home: Capas, limite = 3, excluir: readonly string[] = [
   if (home.savedCourses.state === 'ok')
     for (const course of home.savedCourses.value) {
       const own = mine.get(course.courseId)
-      if (!own || !feito(own)) push(capa(course))
+      if (course.hasAccess && (!own || !feito(own))) push(capa(course))
     }
   return out
 }

@@ -1,5 +1,6 @@
 'use client'
 
+import { usePecasDoKids } from '@sistemazero/ui/kids'
 import { Spinner } from '@sistemazero/ui/spinner'
 import { ArrowRight, Download, ExternalLink, Play } from 'lucide-react'
 import { useState } from 'react'
@@ -59,6 +60,7 @@ export function MaterialsBlockView({
   // A aula também pode desligar (cursos para pais: a biblioteca é da área da criança).
   const helpLinks = helpLinksProp && player?.helpLinks !== false
   const { material, erroDoServidor } = useLessonCopy()
+  const paraSeguir = usePecasDoKids() ? material.baixeParaSeguir : material.obrigatorio
   const [baixando, setBaixando] = useState<string | null>(null)
   const [baixados, setBaixados] = useState<Set<string>>(() => new Set())
   const [sessionChanged, setSessionChanged] = useState(false)
@@ -143,7 +145,7 @@ export function MaterialsBlockView({
                     (required.includes(item.id) && (!blockRevision || !player?.viewerId))
                   }
                   className="sz-lesson-material-action"
-                  aria-label={`${baixando === item.id ? 'Preparando download de' : baixados.has(downloadKey(item.id)) || confirmed.includes(item.id) ? 'Baixar novamente' : 'Baixar'} ${item.label ?? 'material'}${required.includes(item.id) ? ', obrigatório para avançar' : ''}`}
+                  aria-label={`${baixando === item.id ? 'Preparando download de' : baixados.has(downloadKey(item.id)) || confirmed.includes(item.id) ? 'Baixar novamente' : 'Baixar'} ${item.label ?? 'material'}${required.includes(item.id) ? `, ${paraSeguir.toLowerCase()}` : ''}`}
                 >
                   <span className="sz-lesson-material-icon" aria-hidden>
                     {baixando === item.id ? (
@@ -155,7 +157,7 @@ export function MaterialsBlockView({
                   <span className="sz-lesson-material-copy">
                     <span className="sz-lesson-material-label">{item.label}</span>
                     {required.includes(item.id) && (
-                      <span className="sz-lesson-material-required">Obrigatório para avançar</span>
+                      <span className="sz-lesson-material-required">{paraSeguir}</span>
                     )}
                     <span className="sz-lesson-material-meta">
                       {podeBaixar ? descricaoDoArquivo(item) : material.baixaNaAula}

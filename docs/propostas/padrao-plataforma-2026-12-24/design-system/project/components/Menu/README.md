@@ -9,7 +9,7 @@ Leva a qualquer parte da plataforma e fica sempre à esquerda.
 
 ## Como é
 
-- **Partes:** Marca, itens com quadrado colorido, ajuda, Recados, pessoa.
+- **Partes:** Marca, itens com quadrado colorido, ajuda, Recados, pessoa. O número do que ainda não foi visto fica numa bolinha vermelha, no menu e no botão que abre a lista.
 - **Texto:** Início, Aprender, Criar, Meu espaço. Os itens a mais entram antes de Meu espaço.
 - **Para todos usarem:** O item aberto tem contorno, e não só cor. Dá para andar pelo teclado.
 

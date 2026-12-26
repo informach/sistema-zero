@@ -210,7 +210,7 @@ function CartaoDoRecado({
 }: {
   recado: TeacherThreadSummaryView
   principal: boolean
-  /** A Faísca: quem escreveu e uma frase, sem dizer do que é. */
+  /** A Faísca: tudo maior, só o nome e uma frase, sem dizer do que é. */
   semAssunto: boolean
 }) {
   const crianca = useCrianca()
@@ -223,7 +223,11 @@ function CartaoDoRecado({
       data-novo={recado.unread || undefined}
       className="relative flex items-center gap-[calc(var(--fx-vao)*.6)]"
     >
-      <RostoDaEquipe />
+      {/* No celular o rosto deixa lugar para a frase. */}
+      <RostoDaEquipe
+        grande={semAssunto}
+        className={semAssunto ? 'max-sm:size-[calc(var(--fx-ladrilho)*1.3)]' : undefined}
+      />
       <div className="flex min-w-0 flex-1 flex-col items-start gap-0.5">
         {semAssunto ? null : (
           <span className="kz-apoio flex flex-wrap items-center gap-2">
@@ -231,7 +235,12 @@ function CartaoDoRecado({
             {novo}
           </span>
         )}
-        <h3 className="kz-nome m-0 flex flex-wrap items-center gap-2">
+        <h3
+          className={cn(
+            'kz-nome m-0 flex flex-wrap items-center gap-2',
+            semAssunto && 'sm:text-(length:--fx-letra-g)',
+          )}
+        >
           <Link
             href={`${RECADOS}/${recado.id}`}
             prefetch={false}
@@ -242,7 +251,12 @@ function CartaoDoRecado({
           {semAssunto ? novo : null}
         </h3>
         {previa ? (
-          <span className="kz-apoio line-clamp-2 [overflow-wrap:anywhere]">
+          <span
+            className={cn(
+              'kz-apoio line-clamp-2 [overflow-wrap:anywhere]',
+              semAssunto && 'text-(length:--fx-letra)',
+            )}
+          >
             {recado.lastMessageRole === 'student' ? 'Você: ' : ''}
             {previa}
           </span>
@@ -258,6 +272,7 @@ function CartaoDoRecado({
           como="span"
           papel={principal ? 'seguir' : 'outro'}
           icone={Mail}
+          grande={semAssunto}
           className="max-sm:hidden"
           aria-hidden
         >

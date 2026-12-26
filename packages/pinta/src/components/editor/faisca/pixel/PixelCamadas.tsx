@@ -7,6 +7,7 @@
  * Escolher a camada é sessão (`selectLayer`), não entra no desfazer. Os nomes são da criança: nunca
  * vão à voz da plataforma.
  */
+import { Ajuste } from '@sistemazero/ui/kids'
 import { type JSX, useState } from 'react'
 import { isPixelLayeredKind, PINTA_LIMITS, type PixelLayeredAsset } from '../../../../core/project'
 import {
@@ -73,10 +74,9 @@ export function PixelCamadas({ onFala }: { onFala: (texto: string) => void }): J
             className="pin-pixel-item"
             data-ativa={layer.id === ativa || undefined}
           >
-            <button
-              type="button"
-              className="pin-construtor-mini pin-pixel-escolher"
-              aria-pressed={layer.id === ativa}
+            <Ajuste
+              className="pin-pixel-escolher"
+              escolhido={layer.id === ativa}
               aria-label={P.escolherCamada}
               onClick={() => {
                 session.getState().selectLayer(layer.id)
@@ -84,7 +84,7 @@ export function PixelCamadas({ onFala }: { onFala: (texto: string) => void }): J
               }}
             >
               <span className="pin-pixel-bolinha" aria-hidden="true" />
-            </button>
+            </Ajuste>
             <label className="pin-construtor-campo">
               <span className="sr-only">{P.camadaNome}</span>
               <input
@@ -100,23 +100,22 @@ export function PixelCamadas({ onFala }: { onFala: (texto: string) => void }): J
                 }}
               />
             </label>
-            <button
-              type="button"
-              className="pin-construtor-mini pin-pixel-olho"
+            <Ajuste
+              className="pin-pixel-olho"
               aria-label={layer.visible ? P.esconderCamada : P.mostrarCamada}
-              aria-pressed={!layer.visible}
+              escolhido={!layer.visible}
               onClick={() => commit((atual) => togglePixelLayerVisible(atual, layer.id))}
             >
               <IconeOlho aberto={layer.visible} />
-            </button>
+            </Ajuste>
           </li>
         ))}
       </ul>
       {asset.layers.length < PIXEL_CAMADAS_MAX ? (
-        <button type="button" className="pin-construtor-mini" onClick={novaCamada}>
+        <Ajuste onClick={novaCamada}>
           <IconeMais />
           {P.novaCamada}
-        </button>
+        </Ajuste>
       ) : null}
     </section>
   )

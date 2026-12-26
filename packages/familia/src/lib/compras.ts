@@ -193,10 +193,7 @@ export function erroDaAcao(
   }
 }
 
-/**
- * Os filtros do histórico (`GET /payments/my?kind=`). ⚠️ O Payments filtra por UM tipo: a
- * prancha juntava "Cursos e bibliotecas", aqui são dois filtros.
- */
+/** Filtros de produtos vendidos na Família. As bibliotecas fazem parte da assinatura. */
 export const FILTROS_DO_HISTORICO: readonly {
   id: string
   rotulo: string
@@ -205,10 +202,8 @@ export const FILTROS_DO_HISTORICO: readonly {
   { id: 'tudo', rotulo: 'Tudo', kind: null },
   { id: 'assinatura', rotulo: 'Assinatura', kind: 'subscription' },
   { id: 'cursos', rotulo: 'Cursos', kind: 'course' },
-  { id: 'bibliotecas', rotulo: 'Bibliotecas', kind: 'library' },
 ]
 
-/** O endereço da página do histórico: o tipo só da lista fechada; a família só quando há família. */
 /** O nome da linha quando a compra não traz descrição (a do outro adulto vem na visão mínima). */
 const COMPRA_POR_TIPO: Readonly<Record<PaymentKind, string>> = {
   subscription: 'Assinatura',

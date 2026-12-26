@@ -5,7 +5,7 @@ import type { CreatorPresentationSupports } from '@sistemazero/core/creator-tool
 import type { ApoiosDeUso } from '@sistemazero/core/kids-platform'
 import { Square, Volume2 } from 'lucide-react'
 import { createContext, type ReactNode, useContext, useEffect, useRef, useState } from 'react'
-import { Apoios, falaDosApoios, Ouvir, usePecasDoKids } from '../../kids'
+import { Apoios, falaDosApoios, Interruptor, Lista, Ouvir, usePecasDoKids } from '../../kids'
 import { ApoiosMenu } from './apoios-menu'
 import {
   type CreatorPresentationController,
@@ -58,6 +58,29 @@ export function CreatorPresentationControls({
     />
   )
 }
+
+export interface ApoioDaFerramenta {
+  id: string
+  nome: string
+  frase?: string
+  ligado: boolean
+  trocar: () => void
+}
+
+/** O painel "Apoios": o que vale na plataforma inteira e, embaixo, o que é só desta ferramenta. */
+export function ApoiosDaFerramenta({ apoios }: { apoios: readonly ApoioDaFerramenta[] }) {
+  return (
+    <>
+      <CreatorPresentationControls so="apoios" />
+      <Lista>
+        {apoios.map(({ id, nome, frase, ligado, trocar }) => (
+          <Interruptor key={id} nome={nome} frase={frase} ligado={ligado} onMudar={trocar} />
+        ))}
+      </Lista>
+    </>
+  )
+}
+
 function Controls({
   lado,
   so,

@@ -9,7 +9,7 @@ import {
   Zappy,
 } from '@sistemazero/member-shell/components/kids'
 import { ZappyOuvirButton } from '@sistemazero/member-shell/components/zappy-ouvir-button'
-import { Trophy, Zap } from 'lucide-react'
+import { Play, RotateCcw, Trophy, Zap } from 'lucide-react'
 import Link from 'next/link'
 import type { ReactNode } from 'react'
 import { type AprenderDesafio, etapasLine, nomeCurtoDaTrilha } from '@/lib/band-tracks'
@@ -97,6 +97,7 @@ export function DesafioDaFaixa({
         </div>
         <Botao
           papel="outro"
+          icone={acao === 'Rever' ? RotateCcw : Play}
           como={Link}
           href={`/trilhas/desafio?trilha=${desafio.trackId}`}
           prefetch={false}

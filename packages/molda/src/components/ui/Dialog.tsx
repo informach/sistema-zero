@@ -29,9 +29,9 @@ function isTopDialog(card: HTMLElement): boolean {
   return dialogStack.at(-1) === card
 }
 
-/** Os atalhos do editor consultam isto para não agir com um modal aberto. */
+/** Os atalhos do editor consultam isto para não agir com uma janela aberta: daqui ou do design system. */
 export function isMoldaDialogOpen(): boolean {
-  return dialogStack.length > 0
+  return dialogStack.length > 0 || document.querySelector('dialog[open]') !== null
 }
 
 function focusableElements(root: HTMLElement): HTMLElement[] {

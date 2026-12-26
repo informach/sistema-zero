@@ -10,7 +10,7 @@ Diz, em uma palavra, o que a pessoa faz naquela parte da aula.
 ## Como é
 
 - **Partes:** Pílula em maiúsculas, com desenho e verbo.
-- **Texto:** O verbo, nunca o nome do formato: "Assista", "Faça você", "Responda", "Crie".
+- **Texto:** O verbo, nunca o nome do formato: "Assista", "Jogue", "Faça você", "Responda", "Crie". O mesmo desenho aparece no pé, em "O que falta".
 - **Para todos usarem:** A cor repete o que a palavra já diz.
 
 ## O que muda por faixa

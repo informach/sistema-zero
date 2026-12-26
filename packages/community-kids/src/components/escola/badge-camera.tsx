@@ -1,6 +1,7 @@
 'use client'
 
-import { Camera } from 'lucide-react'
+import { Botao, Desenho } from '@sistemazero/member-shell/components/kids'
+import { Camera, ScanQrCode } from 'lucide-react'
 import { useEffect, useRef, useState } from 'react'
 
 type CameraState = 'idle' | 'starting' | 'on' | 'unsupported' | 'denied'
@@ -138,40 +139,34 @@ export function BadgeCamera({
   }
 
   return (
-    <div className="flex min-h-72 flex-col items-center justify-center gap-4 rounded-3xl bg-(--menu) p-6 text-center text-(--menu-texto)">
+    <div className="kz-entrada__camera">
       <video
         ref={video}
         muted
         playsInline
         aria-label="Câmera esperando o código do crachá"
-        className={state === 'on' ? 'max-h-72 w-full rounded-2xl object-cover' : 'hidden'}
+        hidden={state !== 'on'}
       />
       {state === 'on' ? (
-        <p className="font-bold text-white">Coloque o código do crachá na frente da câmera</p>
+        <p className="kz-nome">Coloque o código do crachá na frente da câmera</p>
       ) : (
         <>
-          <div
-            aria-hidden
-            className="size-40 rounded-3xl border-(--sz-kids-amarelo) border-[5px] border-dashed"
-          />
+          <Desenho icone={ScanQrCode} traco={1.6} />
           {state === 'unsupported' ? (
-            <p className="font-bold text-white">
+            <p className="kz-nome">
               Este tablet não lê o código pela câmera. Digite o código do crachá.
             </p>
           ) : state === 'denied' ? (
-            <p className="font-bold text-white">
-              O tablet não deixou usar a câmera. Digite o código do crachá.
-            </p>
+            <p className="kz-nome">O tablet não deixou usar a câmera. Digite o código do crachá.</p>
           ) : (
-            <button
-              type="button"
+            <Botao
+              papel="seguir"
+              icone={Camera}
+              ocupado={state === 'starting' && 'Abrindo a câmera'}
               onClick={() => void start()}
-              disabled={state === 'starting'}
-              className="inline-flex min-h-12 items-center gap-2 rounded-2xl bg-(--sz-kids-amarelo) px-5 font-bold text-(--sz-kids-navy)"
             >
-              <Camera className="size-5" aria-hidden />
-              {state === 'starting' ? 'Abrindo a câmera' : 'Usar a câmera'}
-            </button>
+              Usar a câmera
+            </Botao>
           )}
         </>
       )}

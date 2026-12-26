@@ -3,17 +3,15 @@
 import {
   Abas,
   Botao,
-  Cartao,
   Escolhas,
-  Figura,
   Filtro,
   Janela,
   TituloDaParte,
-  Zappy,
 } from '@sistemazero/member-shell/components/kids'
 import { ArrowLeft, Gamepad2, MessageCircle, Mic, Plus } from 'lucide-react'
 import { useRef, useState } from 'react'
 import type { HubChannelView } from '@/lib/types'
+import { CartaoDoZappy } from '../convivio/cartao-do-zappy'
 import { JanelaDaConversaNova } from '../convivio/conversa-nova'
 import { JanelaIncomodou } from '../convivio/incomodou'
 import type { ConversaNova, Enviado, EstadoDoEspaco, MensagemNova } from '../convivio/tipos'
@@ -103,33 +101,24 @@ export function Clube({
         }
         fala={['Clube dos Criadores.', equipe, 'Escolha um assunto para ver as conversas.']}
         voltar={crianca ? voltarPara(MURAL) : null}
+        ladoDesce={!crianca}
       >
         {crianca ? sino : <AvisosDaEquipe />}
       </AltoDaPagina>
-      <Cartao
-        como="section"
-        aria-labelledby="clube-respeito"
-        className="flex flex-wrap items-center gap-[calc(var(--fx-vao)*.7)]"
+      <CartaoDoZappy
+        id="clube-respeito"
+        titulo={respeito}
+        frase={equipe}
+        ouvir={crianca ? [respeito, equipe] : null}
       >
-        <Figura>
-          <Zappy pose="happy" />
-        </Figura>
-        <div className="flex min-w-0 flex-[1_1_16rem] flex-col gap-1">
-          <TituloDaParte id="clube-respeito" ouvir={crianca ? [respeito, equipe] : null}>
-            {respeito}
-          </TituloDaParte>
-          <p className="kz-apoio m-0">{equipe}</p>
-        </div>
-        <div className="flex flex-wrap items-center gap-3">
-          {crianca ? <AvisosDaEquipe /> : null}
-          <Combinados viewerId={context.viewerId} />
-          {!crianca && ondeComecar.length > 0 ? (
-            <Botao papel="seguir" icone={Plus} onClick={() => setNova('escrever')}>
-              Começar conversa
-            </Botao>
-          ) : null}
-        </div>
-      </Cartao>
+        {crianca ? <AvisosDaEquipe /> : null}
+        <Combinados viewerId={context.viewerId} />
+        {!crianca && ondeComecar.length > 0 ? (
+          <Botao papel="seguir" icone={Plus} onClick={() => setNova('escrever')}>
+            Começar conversa
+          </Botao>
+        ) : null}
+      </CartaoDoZappy>
       {crianca ? (
         <section
           ref={assuntos}

@@ -31,7 +31,11 @@ base=text+digest(voice)+digest(ac)+digest(dictionary)+digest(g2p)+(json.dumps(cu
 key=hashlib.sha256((base+('soltar' if soltar else '')).encode()).hexdigest()
 folder=work/name/key
 folder.mkdir(exist_ok=True,parents=True)
-os.environ.update(MFA_ROOT_DIR=str(work/'local'),OMP_NUM_THREADS='1',OPENBLAS_NUM_THREADS='1',MKL_NUM_THREADS='1',PYTHONUTF8='1')
+# O MFA reescreve command_history.yaml e limpa a pasta de trabalho a cada chamada.
+# Duas aulas em paralelo precisam de históricos separados, inclusive para as vozes convidadas.
+local=work/'mfa'/key[:16]
+local.mkdir(parents=True,exist_ok=True)
+os.environ.update(MFA_ROOT_DIR=str(local),OMP_NUM_THREADS='1',OPENBLAS_NUM_THREADS='1',MKL_NUM_THREADS='1',PYTHONUTF8='1')
 result=folder/'aligned.json'
 # Soltar a fala é uma conta sobre o alinhamento: o que já foi alinhado não roda de novo.
 pronto=work/name/hashlib.sha256(base.encode()).hexdigest()

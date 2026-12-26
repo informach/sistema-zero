@@ -6,6 +6,7 @@ import {
   pensaBoardNode,
 } from '@sistemazero/core/pensa'
 import { faiscaSketchSprite, readPensaFaiscaStory } from '@sistemazero/core/pensa/faisca'
+import { ExploradorHostProvider } from '@sistemazero/ui/kids/galeria/host'
 import { cleanup, fireEvent, render, screen, waitFor, within } from '@testing-library/react'
 import { useState } from 'react'
 import { type PensaHostAdapter, PensaStudioOpenError } from '../../core/types'
@@ -15,23 +16,16 @@ import { faiscaEmptyBoard, faiscaSlots, setFaiscaItem } from './model'
 
 afterEach(cleanup)
 
+type Estado = Parameters<typeof FaiscaBoard>[0]['estado']
 type Listen = { textos: string[]; rotulo: string; textoLivre?: boolean }
 
-function adapter(listened: Listen[] = []): PensaHostAdapter {
+function adapter(): PensaHostAdapter {
   return {
     viewerId: 'fixture',
     mode: 'kids',
     mascotImages: { happy: '/zappy/happy.webp' },
     onOpenGame: mock(),
     onOpenMission: mock(),
-    renderPlatformListen: (input) => {
-      listened.push(input)
-      return (
-        <button type="button" data-livre={input.textoLivre ? 'sim' : 'nao'}>
-          {input.rotulo}
-        </button>
-      )
-    },
     transport: {
       async request<T>(): Promise<T> {
         throw Error('offline')
@@ -45,44 +39,68 @@ function Harness({
   start,
   host,
   free,
+  listened = [],
+  versions,
   extra,
 }: {
   start: PensaBoardDocument
   host: PensaHostAdapter
   free?: () => void
+  /** O que foi pedido à voz da plataforma. */
+  listened?: Listen[]
+  versions?: { history: Estado['history']; version: Estado['version'] }
   extra?: Partial<Parameters<typeof FaiscaBoard>[0]>
 }) {
   const [stack, setStack] = useState<PensaBoardDocument[]>([start])
   const doc = stack[stack.length - 1] as PensaBoardDocument
   const view = faiscaSlots(doc)
   if (!view) return <p>quadro livre</p>
+  const estado = {
+    items: [],
+    board: { id: 'quadro', revision: 1, updatedAt: '', document: doc },
+    dirty: false,
+    busy: false,
+    error: null,
+    conflict: null,
+    canUndo: stack.length > 1,
+    canRedo: false,
+    history: async () => [],
+    ...versions,
+  } as unknown as Estado
   return (
-    <>
+    <ExploradorHostProvider
+      value={{
+        ouvir: ({ textos, rotulo = '', textoLivre }) => {
+          listened.push({ textos: [...textos], rotulo, textoLivre })
+          return <button type="button">{rotulo}</button>
+        },
+      }}
+    >
       <FaiscaBoard
+        estado={estado}
         doc={doc}
         view={view}
-        onChange={(next) => {
+        parada={false}
+        saindo={false}
+        aula={false}
+        aoMudar={(next) => {
           expect(PensaBoardDocumentSchema.safeParse(next).success).toBe(true)
           setStack([...stack, next])
+          return true
         }}
-        blocked={false}
-        readOnly={false}
-        saving={false}
-        canUndo={stack.length > 1}
-        canRedo={false}
-        onUndo={() => setStack(stack.slice(0, -1))}
-        onRedo={() => {}}
+        aoAndar={() => setStack(stack.slice(0, -1))}
         adapter={host}
-        onDraftChange={() => {}}
+        onDraftChange={semRascunho}
         onBack={() => {}}
         onOpenFree={free ?? (() => {})}
         onDownload={() => {}}
         {...extra}
       />
       <output data-testid="doc">{JSON.stringify(doc)}</output>
-    </>
+    </ExploradorHostProvider>
   )
 }
+const semRascunho = () => {}
 
 function current(): PensaBoardDocument {
   return JSON.parse(screen.getByTestId('doc').textContent ?? '{}')
@@ -128,8 +146,9 @@ describe('o quadro da Faísca', () => {
     render(<Harness start={faiscaEmptyBoard()} host={adapter()} />)
     for (const name of ['Quem?', 'Onde?', 'Primeiro', 'Depois', 'No final'])
       expect(slot(name)).toBeTruthy()
-    expect(document.querySelector('.pz-fx-zappy__text')?.textContent).toBe('Quem vai brincar?')
-    expect(slot('Quem?').className).toContain('is-next')
+    expect(screen.getByText('Quem vai brincar?')).toBeTruthy()
+    expect(slot('Quem?').dataset.agora).toBe('true')
+    expect(slot('Onde?').dataset.agora).toBe(undefined)
   })
 
   test('o "+" abre a escolha; o passo oferece "O que faz", o Quem oferece figura e desenho', () => {
@@ -178,7 +197,7 @@ describe('o quadro da Faísca', () => {
 
   test('escreve dentro do balão e o texto da criança vai com a voz do aparelho', () => {
     const listened: Listen[] = []
-    render(<Harness start={faiscaEmptyBoard()} host={adapter(listened)} />)
+    render(<Harness start={faiscaEmptyBoard()} host={adapter()} listened={listened} />)
     action('Depois', 'Ficar feliz')
     tell('Mudar o que você contou: Alguém fica feliz', 'Ele acha um amigo')
     expect(faiscaSlots(current())?.items.depois?.caption).toBe('Ele acha um amigo')
@@ -202,7 +221,7 @@ describe('o quadro da Faísca', () => {
 
   test('a frase que a ação montou é da plataforma (voz do Zappy)', () => {
     const listened: Listen[] = []
-    render(<Harness start={faiscaEmptyBoard()} host={adapter(listened)} />)
+    render(<Harness start={faiscaEmptyBoard()} host={adapter()} listened={listened} />)
     action('No final', 'Ficar feliz')
     const said = listened.filter((input) => input.textos[0] === 'Alguém fica feliz')
     expect(said.length > 0 && said.every((input) => input.textoLivre === false)).toBe(true)
@@ -212,24 +231,14 @@ describe('o quadro da Faísca', () => {
     render(<Harness start={faiscaEmptyBoard()} host={adapter()} />)
     figure('Quem?', 'gato')
     fireEvent.click(screen.getByRole('button', { name: 'Quem?: o gato. Toque para mudar.' }))
-    const bar = screen.getByRole('toolbar', { name: 'O que fazer com o gato' })
+    const bar = screen.getByRole('group', { name: 'O que fazer com o gato' })
     fireEvent.click(within(bar).getByRole('button', { name: 'Apagar' }))
     expect(faiscaSlots(current())?.items.quem).toBeNull()
     expect(screen.getByText('Apagou o gato')).toBeTruthy()
     const toast = screen.getByText('Apagou o gato').parentElement as HTMLElement
     fireEvent.click(within(toast).getByRole('button', { name: 'Desfazer' }))
     expect(faiscaSlots(current())?.items.quem?.figure).toBe('gato')
-  })
-
-  test('as setas andam entre os botões da barra', () => {
-    render(<Harness start={faiscaEmptyBoard()} host={adapter()} />)
-    figure('Quem?', 'gato')
-    fireEvent.click(screen.getByRole('button', { name: 'Quem?: o gato. Toque para mudar.' }))
-    const bar = within(screen.getByRole('toolbar', { name: 'O que fazer com o gato' }))
-    const swap = bar.getByRole('button', { name: 'Trocar' })
-    swap.focus()
-    fireEvent.keyDown(swap, { key: 'ArrowLeft' })
-    expect(document.activeElement === bar.getByRole('button', { name: 'Apagar' })).toBe(true)
+    expect(screen.queryByText('Apagou o gato') === null).toBe(true)
   })
 
   test('trocar abre a escolha e mantém o balão que a criança escreveu', () => {
@@ -254,7 +263,7 @@ describe('o quadro da Faísca', () => {
     fireEvent.pointerMove(pad, { clientX: 60, clientY: 40, pointerId: 1 })
     fireEvent.pointerMove(pad, { clientX: 120, clientY: 90, pointerId: 1 })
     fireEvent.pointerUp(pad, { pointerId: 1 })
-    fireEvent.click(screen.getByRole('button', { name: 'Pronto' }))
+    fireEvent.click(dialog().getByRole('button', { name: 'Pronto!' }))
     const strokes = faiscaSlots(current())?.items.primeiro?.strokes
     expect(strokes?.length).toBe(1)
     expect((strokes?.[0]?.length ?? 0) >= 2).toBe(true)
@@ -298,10 +307,8 @@ describe('o quadro da Faísca', () => {
     }
     render(<Harness start={faiscaEmptyBoard()} host={host} />)
     choose('Quem?', 'Do Pinta')
-    const mine = dialog().getByRole('region', { name: 'Meus desenhos' })
-    await waitFor(() => {
-      expect(within(mine).queryByText('Desenho sem nome') !== null).toBe(true)
-    })
+    const mine = await screen.findByRole('group', { name: 'Meus desenhos' })
+    expect(within(mine).getByText('Desenho sem nome')).toBeTruthy()
     fireEvent.click(within(mine).getByRole('button', { name: 'Sol sorridente' }))
     await waitFor(() => {
       expect(within(screen.getByRole('dialog')).queryByRole('alert') !== null).toBe(true)
@@ -356,13 +363,13 @@ describe('o quadro da Faísca', () => {
 
   test('"Ver minha história" passa as páginas; a frase é do Zappy e o balão, do aparelho', () => {
     const listened: Listen[] = []
-    render(<Harness start={faiscaEmptyBoard()} host={adapter(listened)} />)
+    render(<Harness start={faiscaEmptyBoard()} host={adapter()} listened={listened} />)
     expect(screen.queryByRole('button', { name: 'Ver minha história' })).toBeNull()
     fillAll()
 
     fireEvent.click(screen.getByRole('button', { name: 'Ver minha história' }))
     const story = within(screen.getByRole('dialog', { name: 'A história do sapo' }))
-    expect(story.getByRole('list', { name: 'Página 1 de 4' })).toBeTruthy()
+    expect(story.getByRole('list', { name: 'Passo 1 de 4' })).toBeTruthy()
     expect(story.getByText('Esta é a história do sapo, na lagoa.')).toBeTruthy()
     expect((story.getByRole('button', { name: 'Voltar' }) as HTMLButtonElement).disabled).toBe(true)
     fireEvent.click(story.getByRole('button', { name: 'Próximo' }))
@@ -382,9 +389,26 @@ describe('o quadro da Faísca', () => {
     ).toBe(false)
     fireEvent.click(story.getByRole('button', { name: 'Próximo' }))
     fireEvent.click(story.getByRole('button', { name: 'Contar de novo' }))
-    expect(story.getByRole('list', { name: 'Página 1 de 4' })).toBeTruthy()
-    fireEvent.click(story.getByRole('button', { name: 'Voltar ao quadro' }))
+    expect(story.getByRole('list', { name: 'Passo 1 de 4' })).toBeTruthy()
+    fireEvent.click(story.getByRole('button', { name: 'Fechar' }))
     expect(screen.queryByRole('dialog')).toBeNull()
+  })
+
+  test('"Pronto!" guarda e volta à galeria; com a história completa, o Zappy comemora', () => {
+    const onBack = mock()
+    render(<Harness start={faiscaEmptyBoard()} host={adapter()} extra={{ onBack }} />)
+    fireEvent.click(screen.getByRole('button', { name: 'Pronto!' }))
+    expect(onBack).toHaveBeenCalledTimes(1)
+    fillAll()
+    fireEvent.click(screen.getByRole('button', { name: 'Pronto!' }))
+    expect(onBack).toHaveBeenCalledTimes(1)
+    const festa = within(screen.getByRole('dialog', { name: 'Que história legal!' }))
+    expect(festa.getByRole('img', { name: 'O palco começa com o sapo na lagoa' })).toBeTruthy()
+    // Sem o Estúdio, o segundo botão leva às ideias.
+    fireEvent.click(festa.getByRole('button', { name: 'Minhas ideias' }))
+    expect(onBack).toHaveBeenCalledTimes(2)
+    fireEvent.click(festa.getByRole('button', { name: 'Ver minha história' }))
+    expect(screen.getByRole('dialog', { name: 'A história do sapo' })).toBeTruthy()
   })
 
   test('a ponte mostra o desenho do Pinta no palco novo', () => {
@@ -443,7 +467,7 @@ describe('o quadro da Faísca', () => {
     action('No final', 'Ganhar estrela')
     fireEvent.click(screen.getByRole('button', { name: 'Fazer no Estúdio' }))
     const palco = dialog().getByRole('img', { name: 'O palco começa com seu desenho na floresta' })
-    expect(palco.querySelector('.pz-fx-bridge__who')?.getAttribute('src')).toBe(
+    expect(palco.querySelector('.pz-palco__quem')?.getAttribute('src')).toBe(
       faiscaSketchSprite(strokes),
     )
     expect(readPensaFaiscaStory(current())?.tracosQuem).toEqual(strokes)
@@ -477,32 +501,50 @@ describe('o quadro da Faísca', () => {
       if (!view) throw Error('quadro fora dos lugares')
       return setFaiscaItem(empty, view, 'quem', { figure: 'sapo' }).doc
     })()
-    const versions = {
-      list: async () => [{ revision: 3, updatedAt: '2026-12-14T10:00:00.000Z' }],
-      read: mock(async (_revision: number) => withSapo),
-    }
-    render(<Harness start={faiscaEmptyBoard()} host={adapter()} free={free} extra={{ versions }} />)
+    const version = mock(async (revision: number) => ({
+      id: 'quadro',
+      revision,
+      updatedAt: '2026-12-14T10:00:00.000Z',
+      document: withSapo,
+    }))
+    const history = async () => [
+      {
+        id: 'quadro',
+        title: 'O sapo saltador',
+        revision: 3,
+        updatedAt: '2026-12-14T10:00:00.000Z',
+        nodeCount: 6,
+        linkCount: 0,
+      },
+    ]
+    render(
+      <Harness
+        start={faiscaEmptyBoard()}
+        host={adapter()}
+        free={free}
+        versions={{ history, version }}
+      />,
+    )
     const more = () =>
       fireEvent.click(screen.getByRole('button', { name: 'Mais coisas, para um adulto' }))
     more()
-    fireEvent.click(screen.getByRole('menuitem', { name: 'Abrir o quadro livre' }))
+    fireEvent.click(dialog().getByRole('button', { name: 'Abrir o quadro livre' }))
     expect(free).toHaveBeenCalled()
 
-    more()
-    fireEvent.click(screen.getByRole('menuitem', { name: 'Mudar o nome' }))
-    const field = screen.getByRole('textbox')
+    fireEvent.click(dialog().getByRole('button', { name: 'Mudar o nome' }))
+    const field = await screen.findByRole('textbox')
     fireEvent.change(field, { target: { value: 'O sapo saltador' } })
     fireEvent.submit(field.closest('form') as HTMLFormElement)
-    expect(current().title).toBe('O sapo saltador')
+    await waitFor(() => expect(current().title).toBe('O sapo saltador'))
 
     more()
-    fireEvent.click(screen.getByRole('menuitem', { name: 'Versões guardadas' }))
-    await waitFor(() =>
-      expect(screen.queryByRole('button', { name: 'Voltar a esta versão' }) !== null).toBe(true),
-    )
-    fireEvent.click(screen.getByRole('button', { name: 'Voltar a esta versão' }))
+    fireEvent.click(dialog().getByRole('button', { name: 'Versões guardadas' }))
+    fireEvent.click(await screen.findByRole('button', { name: /^Versão 3/ }))
+    const voltar = screen.getByRole('button', { name: 'Voltar a esta versão' }) as HTMLButtonElement
+    await waitFor(() => expect(voltar.disabled).toBe(false))
+    fireEvent.click(voltar)
     await waitFor(() => expect(faiscaSlots(current())?.items.quem?.figure).toBe('sapo'))
-    expect(versions.read.mock.calls[0]).toEqual([3])
+    expect(version.mock.calls[0]).toEqual([3])
   })
 })
 
@@ -624,7 +666,7 @@ describe('no PensaBoardApp', () => {
     fireEvent.click(screen.getByRole('button', { name: /^Nova ideia/ }))
     await waitFor(() => expect(screen.queryByRole('region', { name: 'Quem?' }) !== null).toBe(true))
     fireEvent.click(screen.getByRole('button', { name: 'Mais coisas, para um adulto' }))
-    fireEvent.click(screen.getByRole('menuitem', { name: 'Abrir o quadro livre' }))
+    fireEvent.click(dialog().getByRole('button', { name: 'Abrir o quadro livre' }))
     expect(screen.queryByRole('region', { name: 'Quem?' })).toBeNull()
     fireEvent.click(screen.getByRole('button', { name: 'Voltar ao quadro da história' }))
     expect(screen.getByRole('region', { name: 'Quem?' })).toBeTruthy()
@@ -647,7 +689,9 @@ describe('no PensaBoardApp', () => {
     await waitFor(() => expect(screen.queryByRole('button', continuar) !== null).toBe(true))
     fireEvent.click(screen.getByRole('button', continuar))
     await waitFor(() =>
-      expect(screen.queryByRole('region', { name: 'Ferramentas do quadro' }) !== null).toBe(true),
+      expect(screen.queryByRole('navigation', { name: 'Ferramentas do quadro' }) !== null).toBe(
+        true,
+      ),
     )
     expect(screen.queryByRole('region', { name: 'Quem?' })).toBeNull()
   })

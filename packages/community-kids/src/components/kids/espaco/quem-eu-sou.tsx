@@ -47,7 +47,12 @@ export function QuemEuSou({
         {foto ? (
           <img src={foto} alt="Meu personagem" />
         ) : (
-          <KidsAvatar name={nome} size="xl" label="Meu personagem" />
+          <KidsAvatar
+            name={nome}
+            size="xl"
+            className="size-36 ring-6 ring-white"
+            label="Meu personagem"
+          />
         )}
       </div>
       <div className="kz-eu__nome">
@@ -99,7 +104,15 @@ export function QuemEuSouNaFaisca({
   return (
     <Cartao como="section" cor="laranja" aria-label="Quem eu sou" className="kz-eu-faisca">
       <div className="kz-eu-faisca__alto">
-        <KidsAvatar photoUrl={foto} name={nome} size="xl" label="Meu personagem" />
+        <span className="kz-eu-faisca__rosto">
+          <KidsAvatar
+            photoUrl={foto}
+            name={nome}
+            size="xl"
+            className="size-full"
+            label="Meu personagem"
+          />
+        </span>
         <div>
           <h2 className="kz-titulo">{nome}</h2>
           <p className="kz-acoes">

@@ -30,7 +30,7 @@
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
-                "prompt": "Abra o frete e compare os totais.",
+                "prompt": "Toque em Frete e depois em Total. Compare as duas lojas.",
                 "hints": [
                   "Veja o que a entrega acrescentou.",
                   "Desconfie de quem exige segredo e pressa."

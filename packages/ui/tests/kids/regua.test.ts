@@ -38,6 +38,41 @@ describe('a régua das sete faixas', () => {
     ).toEqual([])
   })
 
+  test('as medidas de cada faixa são as do design system', async () => {
+    type Tokens = { tokens: { name: string; value: string }[] }
+    const ds = (await Bun.file(join(DS, 'tokens.json')).json()) as Record<string, Tokens> & {
+      type: { groups: { styles: { name: string; fontSize: string }[] }[] }
+    }
+    const doDs = new Map<string, number>()
+    for (const grupo of ['spacing', 'radius', 'toque', 'desenhos', 'relevo', 'larguras'])
+      for (const { name, value } of ds[grupo]?.tokens ?? [])
+        doDs.set(name, Number.parseFloat(value))
+    for (const { styles } of ds.type.groups)
+      for (const { name, fontSize } of styles) {
+        const [faixa, ...nome] = name.split('-')
+        doDs.set(`${nome.join('-')}-${faixa}`, Number.parseFloat(fontSize))
+      }
+    // A letra do botão mora nos estilos de texto do design system, com o nome do uso.
+    const nomeLa: Partial<Record<NomeDaMedida, string>> = {
+      letra: 'botao',
+      letraG: 'botao-principal',
+    }
+    const semFicha = new Set<string>()
+    const diferentes: string[] = []
+    for (const nome of Object.keys(REGUA) as NomeDaMedida[]) {
+      const token = nomeLa[nome] ?? nome.replace(/[A-Z]/g, (letra) => `-${letra.toLowerCase()}`)
+      for (const faixa of FAIXAS) {
+        const valor = doDs.get(`${token}-${faixa}`)
+        if (valor === undefined) semFicha.add(nome)
+        else if (valor !== medidaDaFaixa(nome, faixa))
+          diferentes.push(`${nome} ${faixa}: ${medidaDaFaixa(nome, faixa)} no código, ${valor} lá`)
+      }
+    }
+    expect(diferentes).toEqual([])
+    // O liga e desliga já era igual nas sete faixas e não tem medida própria no design system.
+    expect([...semFicha]).toEqual(['chaveLargura', 'chaveAltura', 'chaveFolga'])
+  })
+
   test('nenhuma medida cresce de uma faixa para a seguinte', () => {
     const sobem = Object.entries(REGUA).filter(([, m]) =>
       m.valores.some((v, i) => i > 0 && v > (m.valores[i - 1] ?? 0)),

@@ -6,7 +6,9 @@
  * (`ConstrutorQuadros` com `max` 12 e `soQuadros`). "Menos movimento" (o apoio da tela, o da
  * apresentação ou o do aparelho) troca o Ver mexer por "Próximo quadro".
  */
-import { useCreatorPresentation } from '@sistemazero/ui/creator-presentation'
+
+import { Ajuste, Botao } from '@sistemazero/ui/kids'
+import { Minus, Plus } from 'lucide-react'
 import type { JSX } from 'react'
 import { mudancaDoQuadroVetorial } from '../../../animation/frameChanges'
 import { removeFrame, setAnimationFps } from '../../../animation/frames'
@@ -15,15 +17,7 @@ import { COPY } from '../../../core/copy'
 import type { VectorFrame, VectorSpriteAsset } from '../../../core/project'
 import { useEditor, useEditorStores, useSession } from '../editorContext'
 import { numeroEmTexto, proximoRitmo, voltaAoComeco } from './inventor'
-
-export function menosMovimentoLigado(apoio: boolean, daApresentacao: boolean): boolean {
-  if (apoio || daApresentacao) return true
-  return (
-    typeof window !== 'undefined' &&
-    typeof window.matchMedia === 'function' &&
-    window.matchMedia('(prefers-reduced-motion: reduce)').matches
-  )
-}
+import { useVerMexer } from './verMexer'
 
 export function PainelAnimar({
   tocando,
@@ -42,7 +36,7 @@ export function PainelAnimar({
   const animationId = useSession((state) => state.animationId)
   const frameIndex = useSession((state) => state.frameIndex)
   const onion = useSession((state) => state.onion)
-  const daApresentacao = useCreatorPresentation()?.supports.reducedMotion === true
+  const verMexer = useVerMexer({ tocando, onTocando, menosMovimento, onFala })
   const C = COPY.inventor
   if (desenho.kind !== 'vector-sprite')
     return <p className="pin-construtor-dica">{C.cenarioSemQuadros}</p>
@@ -53,7 +47,6 @@ export function PainelAnimar({
   const atual = Math.min(Math.max(frameIndex, 0), total - 1)
   const muda = mudancaDoQuadroVetorial(animation.frames as VectorFrame[], atual)
   const fps = animation.fps
-  const devagar = menosMovimentoLigado(menosMovimento, daApresentacao)
   const volta = voltaAoComeco(asset, animation.id)
 
   function ritmo(passo: 1 | -1): void {
@@ -76,26 +69,6 @@ export function PainelAnimar({
     onFala(C.quadroSaiu(atual + 1, total - 1), true)
   }
 
-  function verMexer(): void {
-    if (tocando) {
-      onTocando(false)
-      onFala(C.parou, true)
-      return
-    }
-    if (total < 2) {
-      onFala(C.umQuadroSo, true)
-      return
-    }
-    if (devagar) {
-      const seguinte = (atual + 1) % total
-      session.getState().selectFrame(seguinte)
-      onFala(C.quadroEscolhido(seguinte + 1, total), true)
-      return
-    }
-    onTocando(true)
-    onFala(C.mexendo(fps), true)
-  }
-
   return (
     <>
       <div className="pin-inventor-bloco">
@@ -107,56 +80,42 @@ export function PainelAnimar({
         <p className="pin-inventor-comparar__texto" role="status">
           {muda?.frase ?? ''}
         </p>
-        <button
-          type="button"
-          className="pin-construtor-mini pin-construtor-mini--tirar"
-          aria-label={C.tirarQuadroAria(atual + 1)}
-          onClick={tirar}
-        >
+        <Ajuste tirar aria-label={C.tirarQuadroAria(atual + 1)} onClick={tirar}>
           {C.tirarQuadro}
-        </button>
+        </Ajuste>
       </section>
       <div className="pin-inventor-bloco">
         <p className="pin-faisca-rotulo">{C.ritmo}</p>
         <div className="pin-construtor-linha">
-          <button
-            type="button"
-            className="pin-construtor-mini pin-inventor-quadrado"
-            aria-label={C.maisDevagar}
+          <Ajuste
+            jeito="so-desenho"
+            desenho={<Minus aria-hidden="true" />}
+            nome={C.maisDevagar}
             onClick={() => ritmo(-1)}
-          >
-            −
-          </button>
+          />
           <span className="pin-inventor-ritmo">{C.porSegundo(fps)}</span>
-          <button
-            type="button"
-            className="pin-construtor-mini pin-inventor-quadrado"
-            aria-label={C.maisRapido}
+          <Ajuste
+            jeito="so-desenho"
+            desenho={<Plus aria-hidden="true" />}
+            nome={C.maisRapido}
             onClick={() => ritmo(1)}
-          >
-            +
-          </button>
+          />
         </div>
         <p className="pin-construtor-dica">
           {C.ritmoNota(numeroEmTexto(1 / fps, 3), total, numeroEmTexto(total / fps, 2))}
         </p>
       </div>
       <div className="pin-construtor-linha pin-inventor-quebra">
-        <button
-          type="button"
-          className="pin-construtor-botao pin-inventor-tocar"
-          onClick={verMexer}
+        <Botao
+          papel="projeto"
+          className="pin-inventor-tocar"
+          onClick={() => verMexer.mexer({ atual, total, fps })}
         >
-          {tocando ? C.parar : devagar ? C.proximoQuadro : C.verMexer}
-        </button>
-        <button
-          type="button"
-          className="pin-construtor-mini"
-          aria-pressed={onion}
-          onClick={() => session.getState().toggleOnion()}
-        >
+          {verMexer.nome}
+        </Botao>
+        <Ajuste escolhido={onion} onClick={() => session.getState().toggleOnion()}>
           {C.papelDeSeda}
-        </button>
+        </Ajuste>
       </div>
       <p
         className="pin-inventor-volta"

@@ -41,13 +41,13 @@
    Estúdio desenhar as mesmas peças; o faisca.css vem depois (os modificadores por faixa). */
 @import "@sistemazero/ui/faixa-faisca.css";
 @import "./moldura.css";
+@import "./entrada.css";
 @import "./faisca.css";
 @import "./faixa-aula.css";
 @import "./aula.css";
 @import "./arquiteto.css";
 @import "./trilha.css";
 @import "./explorador-aula.css";
-@import "./explorador-bibliotecas.css";
 @import "./espaco.css";
 /* Componentes compartilhados (@sistemazero/ui + @sistemazero/member-shell) —
    o scanner do Tailwind v4 precisa VER as classes deles (sem isto renderizam pelados). */
@@ -68,21 +68,10 @@
    passariam a seguir o modo escuro do sistema operacional. Com ela, e sem `.dark` em lugar
    nenhum, eles não fazem nada. */
 
+/* A coluna ao lado do menu mais estreito (o do Realizador) a 1440px. A margem é a da régua da faixa
+   (`--fx-margem`): a página não tem outra. */
 :root {
-  --kids-content-width: 73.25rem;
-  --kids-content-gutter: 1.25rem;
-}
-
-@media (width >= 48rem) {
-  :root {
-    --kids-content-gutter: 2.5rem;
-  }
-}
-
-@media (width >= 64rem) {
-  :root {
-    --kids-content-gutter: 4rem;
-  }
+  --kids-content-width: 75.5rem;
 }
 
 /* ============================================================
@@ -147,21 +136,6 @@
   }
   [data-sz-large-controls="true"] .fx-ouvir {
     min-height: max(var(--fx-toque, 3.25rem), 3.25rem);
-  }
-  /* No perfil, o interruptor e o estado escrito podem ocupar outra linha.
-     A coluna disponível também depende do menu lateral e da faixa. */
-  .kids-preferencias .sz-op-linha {
-    flex-wrap: wrap;
-  }
-  .kids-preferencias .sz-op-linha__texto {
-    flex-basis: 7.75rem;
-    overflow-wrap: anywhere;
-  }
-  .kids-preferencias .sz-int {
-    max-width: 100%;
-    margin-inline-start: auto;
-    flex-wrap: wrap;
-    justify-content: center;
   }
 }
 

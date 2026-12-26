@@ -38,7 +38,7 @@ ATIVIDADE = {
     ),
     (2, 0): dict(
         hints=['Ponha o dedo no robô e conte as casas até a bandeira.',
-               'Quantas casas o robô precisa subir? E quantas andar para o lado?'],
+               'Quantas casas o robô precisa subir? E quantas precisa andar para a direita?'],
     ),
     (2, 1): dict(
         hints=['Teste e veja em qual seta o robô para.',
@@ -57,43 +57,62 @@ ATIVIDADE = {
         ajuste='Olhe o primeiro desenho do pedido e o do seu carimbo.',
     ),
     (4, 0): dict(
-        prompt='Faça o trem parar na bandeira. Escolha a regra e preveja os passos.',
+        prompt='Pare na bandeira. Escolha a regra e marque quantos passos o trem vai dar.',
         hints=['Imagine o trem andando com cada regra. Onde ele para?',
-               'Conte os espaços entre o trem e a bandeira.'],
+               'Comece na casa seguinte à do trem. Conte até a casa da bandeira.'],
         ajuste='Com três passos, o trem passou da bandeira. Qual regra para no lugar certo?',
     ),
     (4, 1): dict(
+        prompt='A bandeira mudou de lugar. Escolha a regra e marque quantos passos o trem vai dar.',
         hints=['Com cada regra, o trem sai do lugar?',
                'Se já chegou, precisa sair do lugar?'],
         ajuste='Com três passos, o trem sai da bandeira. Qual regra olha antes de andar?',
         tente='Quantos passos o trem dá se já começa na bandeira?',
     ),
     (5, 0): dict(
+        prompt='Olhe o robô e a caixa. Confira uma frase de cada vez.',
         ajuste='Olhe onde o robô está e leia a frase de novo.',
         tente='O robô não saiu do lugar. O que a palavra NÃO faz com a frase?',
     ),
     (5, 1): dict(
+        prompt='O robô mudou de lugar. Confira as duas frases de novo.',
+        hints=['Procure o robô. Ele está dentro ou fora da caixa?',
+               'Apareceu a palavra “não”? Agora a frase diz o contrário.'],
+        explanation='O robô ficou fora da caixa. Por isso é verdade que ele não está dentro dela.',
         ajuste='Olhe a caixa: o robô está lá dentro?',
         tente='Leia a frase com NÃO e olhe a cena de novo.',
     ),
+    (5, 2): dict(
+        prompt='Compare as torres. Confira cada frase com atenção.',
+        ajuste='Conte os blocos de cada cor. Qual torre vai mais alto?',
+        tente='Esconda o começo “não é verdade que”. Confira o resto. Depois inverta a resposta.',
+    ),
     (6, 0): dict(
-        depois='Agora escolha como o barco se move.',
+        prompt='Monte a cena do barco. Onde ele pode navegar?',
+        depois='Que movimento leva o barco até a estrela do outro lado?',
         hints=['Busque a água.',
                'Depois do lugar, pense: como um barco anda?'],
         tente='Um barco consegue subir pelo ar? Mude o movimento.',
     ),
     (6, 1): dict(
-        prompt='Agora a peça é do balão. Onde ele viaja?',
-        depois='Escolha o movimento do balão.',
+        prompt='Agora monte a cena do balão. Onde ele pode voar?',
+        depois='Que movimento leva o balão até a estrela lá no alto?',
         hints=['Procure as nuvens.',
-               'Olhe onde o balão está no palco e onde ficam as nuvens.'],
+               'Compare a altura do balão com a da estrela.'],
     ),
     (7, 0): dict(
+        prompt='Toque no aparelho para desenhar com o dedo.',
+        depois='Toque no programa para pintar o cartaz.',
         hints=['Para desenhar com o dedo, o aparelho precisa de quê?',
                'Veja qual programa tem um pincel.'],
     ),
     (7, 1): dict(
+        prompt='Para gravar um convite, toque na peça que recebe a voz.',
         tente='O pincel é para desenhos. Qual programa guarda sons?',
+    ),
+    (7, 2): dict(
+        depois='No mercado, qual aparelho lê as listrinhas do pacote?',
+        explanation='O tablet tem câmera e é fácil de levar. O leitor lê as listrinhas e o computador procura o preço.',
     ),
     (8, 0): dict(
         hints=['Por qual peça uma letra entra?',

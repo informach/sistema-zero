@@ -43,7 +43,7 @@ export const D = {
     zf: 'Toque na estrela e no pássaro. Consegue encher o placar?', testar: '', grupos: [], sel: [], falta: 'termine o experimento',
     quase: ['Quase! Falta uma estrela.'], isso: ['Isso! Três estrelas no placar.'],
     quiz: [['Você toca na estrela uma vez. Como fica o placar?', ['Uma estrela', 'Duas estrelas', 'Três estrelas'], 1, 0, 'Uma mais uma são duas.']], quizZ: 'O placar começa com uma estrela.', quizQ: 'Quase! O placar já tinha uma estrela. Conte de novo.',
-    zp: 'Agora escolha o pássaro. Ponha o Ao tocar e o Menos estrelas.', obj: ['O toque na estrela aumenta o placar', 'O toque no pássaro diminui o placar'], hint: 'Ponha o Menos estrelas embaixo do Ao tocar.',
+    zp: 'Agora escolha o pássaro. Ponha o Ao tocar e o Menos estrelas.', obj: ['O toque na estrela aumenta o placar', 'O toque no pássaro diminui o placar'], objFig: [['arte:estrela', 'toque', 'acrescentarEstrelas'], ['arte:passaro', 'toque', 'retirarEstrelas']], hint: 'Ponha o Menos estrelas embaixo do Ao tocar.',
     aulas: [['O placar sobe e desce', 1], ['O começo e a meta', 2]] },
   construtor: { curso: 'Nave Contra Asteroides', aula: 'Faça o tiro acertar o asteroide', prox: 'Conte os acertos', tot: 4, partes: ['Quem sai do jogo no acerto?', 'Confira a contagem', 'Retire o par que se encontrou', 'Teste e envie os acertos'], cria: 'jogo',
     zf: 'Compare retirar o grupo inteiro com retirar só os dois que se encontraram.', testar: 'Passar 1 segundo', grupos: [['Quais tiros saem?', ['O grupo dos tiros', 'O tiro que encostou']], ['Quais pedras saem?', ['O grupo das pedras', 'A pedra que encostou']]], sel: [[-1, -1], [0, -1], [0, 0], [1, 1]], falta: 'termine o experimento',

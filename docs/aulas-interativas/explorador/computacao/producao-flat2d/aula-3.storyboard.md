@@ -6,7 +6,7 @@ Fala, Na tela, Faça você e pistas: [roteiro da aula](../roteiros/aula-3.md). V
 
 ## Clipe computacao-explorador-a03-p01 · A faixa da feira
 
-Duração estimada: 52 s (pela fala) · Elenco: Helena, Debinha criança · Cenário: `oficina-do-clube`
+Duração estimada: 55 s (pela fala) · Elenco: Helena, Debinha criança · Cenário: `oficina-do-clube`
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -28,7 +28,7 @@ Duração estimada: 52 s (pela fala) · Elenco: Helena, Debinha criança · Cen�
 
 ## Clipe computacao-explorador-a03-p02 · Um pedido menor
 
-Duração estimada: 59 s (pela fala) · Elenco: Helena, Dedé criança, Zappy · Cenário: `oficina-do-clube`
+Duração estimada: 64 s (pela fala) · Elenco: Helena, Dedé criança, Zappy · Cenário: `oficina-do-clube`
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -42,10 +42,10 @@ Duração estimada: 59 s (pela fala) · Elenco: Helena, Dedé criança, Zappy ·
 | 8 | “É como o carimbo de estrelinha da professora:” | detalhe | Uma mão carimba estrelinhas numa folha: uma, depois várias, todas iguais. | Helena `apresentar` | folha | analogia |
 | 9 | “o que precisa mudar: o carimbo, as batidas ou os dois?” | comparação | O pedido do Dedé ao lado do carimbo de antes e de um contador de batidas vazio, pulsando. **Pausa de 4 s.** | Helena `escuta`, boca em repouso | pedido e carimbo | decidir o que mudar |
 | 10 | “Os dois!” | detalhe | O carimbo troca por um que começa pela nuvem; a prensa bate duas vezes, e a faixa fica igual ao pedido. | Helena `apresentar`; Dedé `comemorar` | pedido | conferir |
-| 11 | “Agora é a sua vez!” | médio da professora | Helena volta ao primeiro plano; a prensa ao fundo, parada, com um papel em branco. | Helena `apresentar` | prensa | passar a vez |
+| 11 | “Agora é a sua vez!” | médio da professora | Helena apresenta a tira do pedido. Mostre os dois carimbos, a escolha de batidas e Testar. No fim mostre a calculadora e o robô sem marcar os comandos. | Helena `apresentar` | prensa | passar a vez |
 
 **Voz do Zappy:** “Já sei: é só bater menos vezes!” A Helena grava o clipe inteiro, com esta frase; na montagem, a voz dele entra no lugar.
 
-**Termina em:** prensa parada com um papel em branco, sem carimbo escolhido; Helena passa a vez.
+**Termina em:** a calculadora e o robô aguardam a escolha do comando.
 
 **Acervo usado:** `helena`, `dede-crianca`, `zappy`; cenário `oficina-do-clube`; objetos `prensa`, `pedido-nuvem-sol`, `carimbo-sol-nuvem`, `faixas-de-tamanhos`, `carimbo-de-estrelinha`, `contador-de-batidas`.

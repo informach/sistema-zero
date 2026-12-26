@@ -228,6 +228,36 @@ await runFamiliaComponentBrowser(
       }
     }
 
+    for (const largura of [1440, 1024, 768, 390, 320]) {
+      await page.setViewportSize({ width: largura, height: 844 })
+      await page.goto(`${origin}/?variacao=avulso`)
+      const abrir = page.getByRole('link', { name: 'Começar o curso' })
+      await abrir.waitFor()
+      assert.equal(await abrir.getAttribute('href'), '/cursos/transformando-o-vilao-em-aliado')
+      assert.equal(
+        await page.getByRole('link', { name: 'Conhecer outros cursos' }).getAttribute('href'),
+        '/aprender#escola-de-pais',
+      )
+      assert.equal(await page.getByText('Cadastrar uma criança', { exact: true }).count(), 0)
+      await semRolagemLateral(page, 'avulso')
+      await page.screenshot({ path: join(artifacts, `avulso-${largura}.png`), fullPage: true })
+      await page.goto(`${origin}/?variacao=agora`)
+      const cadastro = page.getByRole('link', { name: 'Adicionar uma criança' })
+      await cadastro.waitFor()
+      assert.equal(await cadastro.getAttribute('href'), '/minha-familia/criancas/nova')
+      assert.equal(await page.getByText('Preparar minha família').count(), 0)
+      assert.equal(await page.getByText('Cadastrar uma criança', { exact: true }).count(), 0)
+      await semRolagemLateral(page, 'agora')
+      await page.screenshot({ path: join(artifacts, `agora-${largura}.png`), fullPage: true })
+      await page.goto(`${origin}/?variacao=adiar`)
+      await page
+        .getByText('Primeiro: Criar jogos eu mesmo · Acompanhar uma criança mais tarde')
+        .waitFor()
+      assert.equal(await page.getByText('Seu plano tem vaga para crianças').count(), 0)
+      assert.ok(await page.locator('a[href="/minha-familia"]').count())
+      await semRolagemLateral(page, 'adiar')
+      await page.screenshot({ path: join(artifacts, `adiar-${largura}.png`), fullPage: true })
+    }
     // As pranchas abertas no mesmo navegador (com a folha da proposta), para olhar lado a lado.
     // Numa aba à parte: os scripts do canvas não rodam fora dele e não contam como erro da tela.
     const prancha = await page.context().newPage()

@@ -4,7 +4,7 @@ import type { MoldeDoVestuario } from '@sistemazero/arquipelago-contracts'
 import type { AgeBand } from '@sistemazero/core/age-bands'
 import { Camera, Coins, Gift, Shirt, Sparkles, Undo2 } from 'lucide-react'
 import { type KeyboardEvent, useEffect, useRef, useState } from 'react'
-import type { AvatarReturnPath } from '../../../lib/avatar-return'
+import { type AvatarReturnPath, rotuloDaVolta } from '../../../lib/avatar-return'
 import {
   CHAO_DO_PERSONAGEM,
   FUNDOS_DA_FOTO,
@@ -102,11 +102,7 @@ export function TelaDoPersonagem({
     setSaindo(false)
     setNaoGuardou(true)
   }
-  const voltarPara = onReturn
-    ? 'Voltar ao jogo'
-    : returnTo === '/'
-      ? 'Voltar para o Início'
-      : 'Voltar para Meu espaço'
+  const voltarPara = rotuloDaVolta(returnTo, Boolean(onReturn))
   const teclas = (evento: KeyboardEvent) => {
     if (evento.key !== 'Escape' || !onReturn || evento.defaultPrevented) return
     evento.preventDefault()

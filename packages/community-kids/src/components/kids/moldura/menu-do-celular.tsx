@@ -25,7 +25,17 @@ import { type ContaDoMenu, MenuDaConta } from './menu-da-conta'
 import { Numeros } from './numeros'
 import { useFechaAoSumir, useMenuDaPagina } from './use-menu-da-pagina'
 
-const some = { md: 'md:hidden', lg: 'lg:hidden' } as const
+/**
+ * Com a aula ou uma criação aberta (o menu do lado vale desde `md`, recolhido), o celular fica sem o
+ * alto e sem a barra: a tela é da atividade, e a saída é o Voltar ou o Sair dela.
+ */
+const some = { md: 'hidden', lg: 'lg:hidden' } as const
+
+/** O lugar do alto enquanto ele não chega do servidor. */
+export function TopoChegando() {
+  const { doLadoDesde } = useMenuDaPagina()
+  return <div className={cn('sticky top-0 z-40 h-(--kids-topo) bg-(--menu)', some[doLadoDesde])} />
+}
 
 /** O alto do celular e do tablet em pé: a marca, os dias seguidos, a ajuda, os Recados e a conta. */
 export function TopoDoCelular({ conta }: { conta: ContaDoMenu }) {

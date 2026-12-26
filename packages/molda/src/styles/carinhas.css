@@ -68,19 +68,8 @@
   }
 }
 
-.mld-face-open {
-  flex-shrink: 0;
-  cursor: pointer;
-  color: inherit;
-  padding: 6px;
-  border-radius: 14px;
-}
-.mld-face-open:hover,
 .mld-face-pieces button:hover {
   background: color-mix(in srgb, currentColor 12%, transparent);
-}
-.mld-face-open:disabled {
-  opacity: 0.5;
 }
 .mld-face-pieces {
   display: flex;

@@ -80,7 +80,7 @@
 
 [reassuring, encouraging voice] Olhe primeiro como eu faço.
 
-[confident, clear, unhurried voice] Para mudar alguém de lugar, o jogo precisa parar. Eu toco em Começo, o botão branco com a setinha que volta. Agora eu ponho o dedo no foguete, levo até outra casa e solto. Eu vou deixar nesta casa.
+[confident, clear, unhurried voice] Para mudar alguém de lugar, o jogo precisa parar. Eu toco em Começo, o botão com a setinha que volta. Agora eu ponho o dedo no foguete, levo até outra casa e solto. Eu vou deixar nesta casa.
 
 [interested, animated voice] Mas, no seu jogo, você pode escolher a casa que quiser!
 
@@ -94,7 +94,7 @@
 
 [pleased, lively voice] Agora ele chegou!
 
-[upbeat, encouraging voice] Agora é a sua vez! Toque em Começo, o botão branco com a setinha que volta. Leve o foguete com o dedo para a casa que você quiser. Pode ser a mesma casa que eu escolhi ou outra. Aperte Rodar, o botão verde.
+[upbeat, encouraging voice] Agora é a sua vez! Toque em Começo, o botão com a setinha que volta. Leve o foguete com o dedo para a casa que você quiser. Pode ser a mesma casa que eu escolhi ou outra. Aperte Rodar, o botão verde.
 
 [reassuring, encouraging voice] Se ele não chegar, conte as casas até o foguete. Depois, mude o número do segundo Andar. Se o foguete ficou lá em cima, a seta do último Andar também precisa mudar. Rode de novo!
 

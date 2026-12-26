@@ -5,8 +5,10 @@
  * espelho de montagem, o comparar a mudança, o tamanho do modelo perto do robô, o que a câmera do
  * jogo mostra, a caixa de contato, um movimento por peça e o "Só o topo" do Pintar. Puro.
  */
+
 import type { InventorCheckId, InventorPlanPart } from '@sistemazero/core/creations/inventor-work'
 import { newInventorId } from '@sistemazero/core/creations/inventor-work'
+import type { CorDeFuncao } from '@sistemazero/ui/kids'
 import {
   INVENTOR_SCENE_COPY,
   type InventorApoioId,
@@ -103,9 +105,18 @@ const NEW_COLOR: Record<(typeof ORDER)[number], string> = {
   telhado: '#CF3F36',
   anel: '#FFC02E',
 }
+const LADRILHO: Record<(typeof ORDER)[number], CorDeFuncao> = {
+  bloco: 'azul',
+  rampa: 'teal',
+  tubo: 'verde',
+  bola: 'rosa',
+  cone: 'laranja',
+  telhado: 'vermelho',
+  anel: 'amarelo',
+}
 export const INVENTOR_PIECES: readonly FaiscaPiece[] = ORDER.map((id) => {
   const piece = EXPLORADOR_PIECES.find((entry) => entry.id === id)!
-  return { ...piece, tile: NEW_COLOR[id], color: NEW_COLOR[id] }
+  return { ...piece, cor: LADRILHO[id], color: NEW_COLOR[id] }
 })
 
 export interface InventorColor {

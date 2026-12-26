@@ -14,7 +14,6 @@ const ROOT = join(import.meta.dir, '..', '..')
 const LIBRARY_COPY = [
   'familia/src/app/(app)/aprender/bibliotecas',
   'familia/src/components/familia/learn/libraries',
-  'familia/src/components/familia/account/subscribe/library-purchase-client.tsx',
   'community-kids/src/app/(app)/bibliotecas',
   'member-shell/src/components/activity-library',
 ]
@@ -54,5 +53,5 @@ test('a copy das bibliotecas não promete aprender mais e a aba mostra a promess
     join(ROOT, 'familia/src/app/(app)/aprender/bibliotecas/page.tsx'),
     'utf8',
   )
-  expect(page.includes('${LIBRARY_PROMISE}')).toBe(true)
+  expect(page).toMatch(/\$\{LIBRARY_PROMISE\}/)
 })

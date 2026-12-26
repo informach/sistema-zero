@@ -125,7 +125,7 @@ export function PreferenciasDeUsoCampos({
                 : 'grid grid-cols-[minmax(0,1fr)_auto] items-center gap-4 border-border border-t py-3.5'
             }
           >
-            <span className="flex min-w-0 flex-col gap-0.5">
+            <span className="flex min-w-0 flex-col gap-0.5 [overflow-wrap:anywhere]">
               <strong>{nome}</strong>
               <span
                 className={
@@ -137,7 +137,10 @@ export function PreferenciasDeUsoCampos({
             </span>
             <span className="flex items-center gap-2.5">
               {caixas ? null : (
-                <span aria-hidden className="font-extrabold text-[0.85rem] text-muted-foreground">
+                <span
+                  aria-hidden
+                  className="font-extrabold text-[0.85rem] text-muted-foreground max-sm:hidden"
+                >
                   {ligado ? 'Ligado' : 'Desligado'}
                 </span>
               )}
@@ -176,6 +179,7 @@ export function PreferenciasDeUsoCampos({
 export function ComoPrefiroUsar({ viewerId, readOnly }: { viewerId: string; readOnly: boolean }) {
   const titulo = useId()
   const [prefs, setPrefs] = useState<PreferenciasDeUso | null>(null)
+  const [salvando, setSalvando] = useState(false)
   const [erro, setErro] = useState(false)
 
   useEffect(() => {
@@ -189,23 +193,26 @@ export function ComoPrefiroUsar({ viewerId, readOnly }: { viewerId: string; read
   }, [viewerId])
 
   async function trocar(key: PreferenciaDeUso, valor: boolean) {
+    if (salvando || !prefs) return
+    setSalvando(true)
     const anterior = prefs
-    const proximas = { ...(prefs ?? {}), [key]: valor }
+    const proximas = { ...prefs, [key]: valor }
     setPrefs(proximas)
     aplicarPreferenciasDeUso(proximas)
     setErro(false)
     if (!(await gravarPreferenciasDeUso(viewerId, { [key]: valor }))) {
       setPrefs(anterior)
-      if (anterior) aplicarPreferenciasDeUso(anterior)
+      aplicarPreferenciasDeUso(anterior)
       setErro(true)
     }
+    setSalvando(false)
   }
 
   return (
     <section
       id="como-prefiro-usar"
       aria-labelledby={titulo}
-      className="sz-card grid scroll-mt-28 gap-7 p-6 md:p-7 lg:grid-cols-[minmax(0,1.5fr)_minmax(15rem,1fr)]"
+      className="sz-card grid scroll-mt-28 gap-7 p-6 md:p-7 [grid-template-columns:repeat(auto-fit,minmax(min(18rem,100%),1fr))]"
     >
       <div className="flex min-w-0 flex-col gap-1">
         <h2 id={titulo} className="sz-h2">
@@ -218,7 +225,7 @@ export function ComoPrefiroUsar({ viewerId, readOnly }: { viewerId: string; read
           opcoes={OPCOES_DE_USO}
           valores={prefs}
           onChange={(key, valor) => void trocar(key, valor)}
-          disabled={readOnly}
+          disabled={readOnly || salvando}
         />
         {erro ? (
           <p role="alert" className="text-[0.85rem] text-destructive">

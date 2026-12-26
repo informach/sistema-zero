@@ -1,13 +1,15 @@
 /**
- * As figuras do quadro da Faísca (canvas "Pensa Faísca"): a figura pronta (o SVG da Cena Viva), o
- * desenho (os traços guardados, numa folha branca), o desenho do Pinta e a ação (a figura do bloco
- * na cor da gaveta: sozinha num círculo grande ou como selo ao lado de quem faz). Tudo decorativo:
- * quem dá nome é o botão em volta. O tamanho vem do CSS (a caixa em volta).
+ * As figuras da história da Faísca: a figura pronta, o desenho nos traços guardados, o desenho do
+ * Pinta e a ação (a figura do bloco igual do Estúdio, na cor da gaveta). Tudo decorativo: quem dá
+ * nome é o botão em volta, e o tamanho é o da caixa em volta.
  */
 import { svgDataUrl } from '@sistemazero/core/cena-art'
+import { CENA_ICONS } from '@sistemazero/core/cena-art/icons'
 import { strokePath } from '@sistemazero/core/pensa/faisca'
-import { ActionGlyph, actionInk } from './FaiscaUi'
+import type { CSSProperties } from 'react'
 import {
+  FAISCA_DRAWERS,
+  type FaiscaAction,
   type FaiscaFigure,
   type FaiscaItem,
   type FaiscaPoint,
@@ -17,21 +19,22 @@ import {
 
 export { strokePath }
 
-export function FigureArt({
-  figure,
-  className = '',
-}: {
-  figure: FaiscaFigure
-  className?: string
-}) {
+/** O desenho do bloco, branco, no círculo da cor da gaveta. */
+export function ActionArt({ action }: { action: FaiscaAction }) {
+  const desenho = `url("${CENA_ICONS[action.icon]}")`
   return (
-    <img
-      className={`pz-fx-art__img ${className}`}
-      src={svgDataUrl(figure.svg)}
-      alt=""
-      draggable={false}
-    />
+    <span
+      className="pz-acao"
+      aria-hidden="true"
+      style={{ '--pz-gaveta': FAISCA_DRAWERS[action.drawer].colour } as CSSProperties}
+    >
+      <i style={{ maskImage: desenho, WebkitMaskImage: desenho }} />
+    </span>
   )
+}
+
+export function FigureArt({ figure }: { figure: FaiscaFigure }) {
+  return <img src={svgDataUrl(figure.svg)} alt="" draggable={false} />
 }
 
 function bounds(strokes: FaiscaPoint[][]) {
@@ -45,112 +48,49 @@ function bounds(strokes: FaiscaPoint[][]) {
 }
 
 /** O desenho guardado, na folha branca, enquadrado nos traços. */
-export function DrawingArt({
-  strokes,
-  className = '',
-}: {
-  strokes: FaiscaPoint[][]
-  className?: string
-}) {
+function DrawingArt({ strokes }: { strokes: FaiscaPoint[][] }) {
   const box = bounds(strokes)
   const pad = Math.max(box.w, box.h) * 0.12 + 6
-  // A folha do canvas (640 × 400): o desenho no meio, a folha no formato da de desenhar.
+  // O desenho no meio, com a folha no formato da de desenhar (640 × 400).
   const w = Math.max(box.w + pad * 2, (box.h + pad * 2) * 1.6)
   const h = w / 1.6
   const x = box.x + box.w / 2 - w / 2
   const y = box.y + box.h / 2 - h / 2
   return (
-    <svg
-      className={`pz-fx-art__draw ${className}`}
-      viewBox={`${x} ${y} ${w} ${h}`}
-      preserveAspectRatio="xMidYMid meet"
-      aria-hidden="true"
-      focusable="false"
-    >
+    <svg className="pz-folha" viewBox={`${x} ${y} ${w} ${h}`} aria-hidden="true">
       {strokes.map((stroke, i) => (
         <path
           // biome-ignore lint/suspicious/noArrayIndexKey: os traços só crescem no fim
           key={i}
+          className="pz-traco"
           d={strokePath(stroke)}
-          fill="none"
-          stroke="currentColor"
           strokeWidth={Math.max(8, w / 55)}
-          strokeLinecap="round"
-          strokeLinejoin="round"
         />
       ))}
     </svg>
   )
 }
 
-/** O desenho do Pinta ("Meus desenhos"): a miniatura guardada no quadro. */
-export function PintaArt({ image }: { image: string }) {
-  return <img className="pz-fx-art__img pz-fx-art__pinta" src={image} alt="" draggable={false} />
-}
-
 /** A figura de quem (ou do que) está no lugar, sem a ação. */
 function PlainArt({ item }: { item: FaiscaItem }) {
   const figure = faiscaFigure(item.figure)
   if (figure) return <FigureArt figure={figure} />
-  if (item.image) return <PintaArt image={item.image} />
+  if (item.image) return <img className="pz-folha" src={item.image} alt="" draggable={false} />
   if (item.strokes) return <DrawingArt strokes={item.strokes} />
   return null
 }
 
 /**
- * A figura de um lugar. A ação com quem faz mostra quem e o selo da ação no canto; a ação sem
- * quem, o círculo grande na cor da gaveta.
+ * A figura de um lugar. A ação com quem faz mostra quem e o selo da ação no canto; sem quem, só o
+ * círculo dela.
  */
-export function ItemArt({
-  item,
-  who,
-  big = false,
-}: {
-  item: FaiscaItem
-  who: FaiscaItem | null
-  /** O tamanho de "Ver minha história" (círculo de 180 e selo de 96). */
-  big?: boolean
-}) {
+export function ItemArt({ item, who }: { item: FaiscaItem; who: FaiscaItem | null }) {
   const action = faiscaAction(item.action)
-  const box = big ? 'pz-fx-art pz-fx-art--big' : 'pz-fx-art'
-  if (action) {
-    const actor = who && (who.figure || who.image || who.strokes) ? who : null
-    return (
-      <span className={box} style={actionInk(action)}>
-        {actor ? (
-          <>
-            <PlainArt item={actor} />
-            <span className="pz-fx-art__badge">
-              <ActionGlyph action={action} size={big ? 56 : 30} />
-            </span>
-          </>
-        ) : (
-          <span className="pz-fx-art__act">
-            <ActionGlyph action={action} size={big ? 100 : 56} />
-          </span>
-        )}
-      </span>
-    )
-  }
+  const actor = who && (who.figure || who.image || who.strokes) ? who : null
   return (
-    <span className={box}>
-      <PlainArt item={item} />
-    </span>
-  )
-}
-
-/** A figura pequena do recado "Apagou …". */
-export function MiniArt({ item }: { item: FaiscaItem }) {
-  const action = faiscaAction(item.action)
-  if (action)
-    return (
-      <span className="pz-fx-art__mini-act" style={actionInk(action)}>
-        <ActionGlyph action={action} size={30} />
-      </span>
-    )
-  return (
-    <span className="pz-fx-art pz-fx-art--mini">
-      <PlainArt item={item} />
+    <span className="pz-figura" data-com-quem={(action && actor && '') ?? undefined}>
+      {action && !actor ? null : <PlainArt item={(action && actor) || item} />}
+      {action ? <ActionArt action={action} /> : null}
     </span>
   )
 }

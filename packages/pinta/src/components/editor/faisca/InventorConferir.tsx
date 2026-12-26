@@ -8,12 +8,14 @@
  * cadeados). Mexer no desenho depois muda a impressão e o cartão passa a "Mudou depois"
  * (`inventorCheckState` do núcleo). "Usar no jogo" só com as três conferidas.
  */
+
 import {
   INVENTOR_CHECK_IDS,
   type InventorCheckId,
   type InventorCheckState,
   inventorCheckState,
 } from '@sistemazero/core/creations/inventor-work'
+import { Ajuste, Botao } from '@sistemazero/ui/kids'
 import type { JSX } from 'react'
 import { COPY } from '../../../core/copy'
 import { resolveMaskScene } from '../../../vector/mask'
@@ -274,47 +276,35 @@ export function PainelConferir({
             <p className="pin-inventor-cartao__texto">{texto(id)}</p>
             <div className="pin-construtor-linha pin-inventor-quebra">
               {id === 'visivel' ? (
-                <button
-                  type="button"
-                  className="pin-construtor-mini"
-                  aria-pressed={contorno}
-                  onClick={onContornoClaro}
-                >
+                <Ajuste escolhido={contorno} onClick={onContornoClaro}>
                   {C.contornoClaro}
-                </button>
+                </Ajuste>
               ) : null}
               {id === 'contato' && onAjustar ? (
-                <button
-                  type="button"
-                  className="pin-construtor-mini"
-                  aria-pressed={ajustado}
-                  onClick={onAjustar}
-                >
+                <Ajuste escolhido={ajustado} onClick={onAjustar}>
                   {C.ajustarQuadro}
-                </button>
+                </Ajuste>
               ) : null}
-              <button
-                type="button"
-                className="pin-construtor-mini pin-inventor-conferi"
-                aria-pressed={conferido}
+              <Ajuste
+                className="pin-inventor-conferi"
+                escolhido={conferido}
                 onClick={() => onMarcar(id, !conferido)}
               >
                 {conferido ? C.conferidoMarca : estado === 'mudou' ? C.conferirDeNovo : C.conferi}
-              </button>
+              </Ajuste>
             </div>
           </section>
         )
       })}
       {onUsar ? (
-        <button
-          type="button"
-          className="pin-construtor-botao pin-construtor-botao--verde pin-inventor-usar"
+        <Botao
+          papel="terminar"
           aria-disabled={!todas || usando}
           aria-busy={usando}
           onClick={onUsar}
         >
           {C.usarNoJogo}
-        </button>
+        </Botao>
       ) : null}
     </>
   )

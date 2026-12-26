@@ -329,38 +329,8 @@ export const COPY = {
   appName: 'Pinta',
   gallery: {
     title: 'Meus desenhos',
-    subtitle: 'Crie os personagens, cenários e peças dos seus jogos.',
     create: 'Criar novo',
-    /** Faísca: o segundo bloco da abertura, que abre só os modelos prontos. */
-    startFromTemplate: 'Começar de um modelo',
-    /**
-     * O cartão "Criar novo" que abre a grade (11/09/2026, a imagem-modelo): o título é o mesmo do
-     * botão do cabeçalho e a dica é o que dá a ele um NOME próprio (os testes acham o botão do
-     * cabeçalho pelo nome exato).
-     */
-    newCardHint: 'Comece um desenho do zero.',
     empty: 'Nada por aqui ainda. Toque em "Criar novo" para começar o seu primeiro desenho!',
-    /**
-     * O cartão de fechamento (faixa lilás): ONDE os desenhos estão. "Na sua conta" só com a nuvem
-     * da conta ligada (o host diz); sem ela, "neste aparelho", nunca a promessa de uma nuvem que
-     * não existe. Com a galeria vazia ele também aparece (é onde mora o "Trazer de volta").
-     */
-    savedAccount: (count: number) =>
-      count === 0
-        ? 'Nenhum desenho na sua conta ainda'
-        : count === 1
-          ? '1 desenho guardado na sua conta'
-          : `${count} desenhos guardados na sua conta`,
-    savedDevice: (count: number) =>
-      count === 0
-        ? 'Nenhum desenho neste aparelho ainda'
-        : count === 1
-          ? '1 desenho guardado neste aparelho'
-          : `${count} desenhos guardados neste aparelho`,
-    savedHint:
-      'Tudo é guardado sozinho enquanto você desenha. Tem um arquivo do Pinta? Traga os desenhos de volta por aqui.',
-    /** Faísca: trazer arquivo mora na área do responsável, então o cartão só fala do guardar. */
-    savedHintFaisca: 'Tudo é guardado sozinho enquanto você desenha.',
     loading: 'Abrindo a sua galeria...',
     loadError: 'Não consegui abrir a sua galeria. Tente de novo daqui a pouco.',
     /** Bloco de aula: não há galeria por trás, então a copy fala do DESENHO. */
@@ -374,12 +344,8 @@ export const COPY = {
     rename: 'Renomear',
     duplicate: 'Duplicar',
     remove: 'Apagar',
-    removeConfirmTitle: 'Apagar este desenho?',
-    removeConfirmBody: 'Ele vai sumir da galeria. Não dá para desfazer.',
     removeConfirm: 'Apagar',
     removeTilesetTitle: 'Estas peças estão sendo usadas',
-    removeTilesetBody:
-      'Antes de apagar este conjunto, apague os mapas abaixo ou crie versões deles com outras peças:',
     tilesetInUse: 'Estas peças ainda são usadas por um ou mais mapas.',
     drawingInUse: 'Este desenho ainda é usado por um mapa ou conjunto.',
     cancel: 'Cancelar',
@@ -398,11 +364,6 @@ export const COPY = {
      * o da busca é o único status da tela.
      */
     select: 'Selecionar',
-    selectionCount: (count: number) => (count === 1 ? '1 selecionado' : `${count} selecionados`),
-    downloadSelection: 'Baixar seleção',
-    selectionClear: 'Limpar',
-    selectionMark: (name: string) => `Marcar ${name}`,
-    selectionUnmark: (name: string) => `Desmarcar ${name}`,
     /** O pack levou junto as peças de um mapa marcado (sem elas o mapa não restaura). */
     selectionTilesetIncluded: 'Baixei também as peças do mapa.',
     /** Toast do pack: diz QUANTOS foram (o do "Baixar tudo" segue o downloadReady genérico). */
@@ -412,16 +373,7 @@ export const COPY = {
         : `Baixei ${count} desenhos! Procure na pasta de downloads.`,
     /** Busca da galeria (sem teto de desenhos, ela é o que mantém a galeria navegável). */
     search: 'Buscar desenho',
-    searchPlaceholder: 'Buscar por nome, tipo ou jogo',
-    searchClear: 'Limpar busca',
-    searchClearAll: 'Limpar busca e filtros',
     syncing: 'Buscando na sua conta os desenhos que ainda não chegaram…',
-    /** Desenhos da conta feitos num Pinta mais novo que o desta página (não são abertos aqui). */
-    newerFormat: (count: number) =>
-      count === 1
-        ? 'Um desenho da sua conta foi feito numa versão mais nova do Pinta. Atualize a página para ver.'
-        : `${count} desenhos da sua conta foram feitos numa versão mais nova do Pinta. Atualize a página para ver.`,
-    newerFormatReload: 'Atualizar a página',
     /** Só com a nuvem causal. O ZIP guarda os arquivos originais para a equipe; ele não restaura
      *  nada sozinho. Sem o canal de recados do host não há "Preciso de ajuda" na galeria, então
      *  esta frase não cita o botão. */
@@ -431,16 +383,12 @@ export const COPY = {
     retainedRecoveryHelp:
       'Algumas edições precisam das peças da versão anterior para abrir. Elas continuam guardadas neste aparelho. Toque em Preciso de ajuda e a equipe arruma para você.',
     recoveryHelp: 'Preciso de ajuda',
-    /** O toast depois do envio: curto, sem jargão, e diz que alguém vai cuidar. */
-    recoveryHelpSent: 'Pronto! A equipe recebeu seu pedido e vai te ajudar.',
     /** A linha que fica no aviso, com o caminho até a conversa. */
     recoveryHelpAnswer: (where: string) => `A resposta aparece ${where}.`,
-    recoveryHelpSeeConversation: 'Ver conversa',
     recoveryHelpError: 'Não consegui enviar o pedido. Tente de novo daqui a pouco.',
     downloadRetainedRecovery: 'Baixar arquivos para a equipe',
     retainedRecoveryUnavailable:
       'Não encontrei arquivos de recuperação disponíveis neste aparelho.',
-    searchEmpty: 'Nenhum desenho combina com essa busca.',
     /** Filtros da galeria (chips): estilo e tipo. */
     filterStyle: 'Estilo',
     filterRole: 'Tipo',
@@ -451,29 +399,10 @@ export const COPY = {
       tileset: 'Peças',
       tilemap: 'Mapa',
     },
-    /**
-     * Nomes acessíveis dos chips (leitor de tela): distintos dos cartões "Pixel art"/"Vetor" do
-     * "Criar novo", que ficam na mesma página atrás do modal.
-     */
-    filterAria: {
-      allStyles: 'Mostrar todos os estilos',
-      pixel: 'Mostrar só pixel art',
-      vector: 'Mostrar só vetor',
-      allRoles: 'Mostrar todos os tipos',
-      sprite: 'Mostrar só personagens',
-      background: 'Mostrar só cenários',
-      tileset: 'Mostrar só peças',
-      tilemap: 'Mostrar só mapas',
-    },
-    searchCount: (shown: number, total: number) =>
-      shown === 1 ? `1 desenho de ${total}` : `${shown} desenhos de ${total}`,
     looseSection: 'Desenhos avulsos',
     restore: 'Trazer de volta',
     restoring: 'Trazendo…',
     restoreError: 'Não consegui ler esse arquivo. Ele é um arquivo do Pinta (.zip ou .pinta.json)?',
-    restoreTooLarge: 'Esse backup é grande demais. Escolha um arquivo de até 32 MB.',
-    restoreZipMissing: 'Esse ZIP não tem a galeria do Pinta.',
-    restoreZipDuplicate: 'Esse ZIP tem mais de uma galeria do Pinta e não é seguro restaurá-lo.',
     restoreMissingTileset: 'Não encontrei as peças deste mapa, então ele ficou de fora.',
     zipError: 'Não consegui montar o arquivo agora. Tente de novo.',
     restoredOne: 'Trouxe 1 desenho de volta!',
@@ -534,12 +463,9 @@ export const COPY = {
     back: 'Voltar',
     next: 'Avançar',
     createButton: 'Começar a desenhar',
-    creating: 'Criando...',
     chooseTilesetTitle: 'Qual conjunto de peças o mapa vai usar?',
     tilesetPieces: (count: number) => (count === 1 ? '1 peça' : `${count} peças`),
     needTileset: 'Antes de criar um mapa, crie as suas "Peças do cenário".',
-    forProjectPrefix: 'Desenho para o jogo',
-    willLookLike: 'Vai ficar assim:',
     /** O cenário grande (mapa por regiões): só ocupa espaço onde a criança pinta. */
     world: 'Mundo gigante',
     customSize: {
@@ -652,6 +578,16 @@ export const COPY = {
   /** Rótulos por POSIÇÃO nas listas de tamanho de cenário/desenho livre/mapa. */
   sizeScale: ['Pequeno', 'Médio', 'Grande', 'Bem grande', 'Gigante'],
   editor: {
+    /** O mesmo desenho mudou em outra janela: os dois ficam guardados. */
+    doisDesenhos: {
+      titulo: 'Guardei os dois desenhos',
+      frase: 'Você mudou o mesmo desenho em outra janela. O que você fez aqui virou uma cópia.',
+      este: 'este, aberto aqui',
+      outro: 'o outro, em Meus desenhos',
+      outroNaAula: 'o da outra janela',
+      continuar: 'Continuar aqui',
+      verTodos: 'Meus desenhos',
+    },
     back: 'Voltar',
     undo: 'Desfazer',
     redo: 'Refazer',
@@ -998,12 +934,14 @@ export const COPY = {
     layerNamePrefix: 'Camada',
     // Ferramentas novas do mapa (MapperMate)
     autoExpand: 'Crescer o mapa pintando na borda',
+    autoExpandShort: 'Crescer o mapa',
     autoExpandLimit: 'O mapa chegou ao tamanho máximo!',
     stampBlock: (cols: number, rows: number) => `Bloco de ${cols} × ${rows} peças`,
     stampClear: 'Voltar para uma peça só',
     copyPiece: 'Copiar pedaço',
     clearPiece: 'Apagar pedaço',
     showCollision: 'Ver as colisões do mapa',
+    showCollisionShort: 'Ver as colisões',
     statusSize: (cols: number, rows: number) => `${cols} colunas × ${rows} linhas`,
     statusCell: (col: number, row: number) => `Coluna ${col} · Linha ${row}`,
     /** A casa no jeito do Construtor: linha em letra, coluna em número ("Linha D, coluna 5"). */
@@ -1460,11 +1398,6 @@ export const COPY = {
     saved: 'Guardado',
     undo: 'Desfazer',
     done: 'Pronto!',
-    // O "Desenhar" da galeria pergunta antes (17/12/2026): o personagem entra em "Quem vai
-    // entrar?" no Estúdio; o cenário, em "Qual cenário?".
-    drawWhat: 'O que você vai desenhar?',
-    drawCharacter: 'Personagem',
-    drawScene: 'Cenário',
     tools: 'Instrumentos',
     tool: {
       lapis: 'Lápis',
@@ -1482,8 +1415,10 @@ export const COPY = {
       mexer: 'Toque num desenho para mudar.',
       apagar: 'Passe o dedo para apagar.',
     },
-    festaFala: 'Que bonito! Conte para alguém o que você fez.',
-    festaTitulo: 'Seu desenho ficou pronto',
+    festaTitulo: 'Seu desenho ficou pronto!',
+    festaFala: 'Está guardado em Meus desenhos.',
+    festaFalaNaAula: 'Ele já está guardado.',
+    festaEnviado: 'Enviado! A equipe vai ver o seu desenho.',
     continuar: 'Continuar',
     meusDesenhos: 'Meus desenhos',
     thickness: 'Grossura',
@@ -1534,13 +1469,7 @@ export const COPY = {
     },
     zappy: 'Zappy',
     listen: 'Ouvir',
-    stopListen: 'Parar',
-    listenLabel: 'Ouvir o Zappy',
-    apoiosLoading: 'Lendo seus apoios…',
-    apoiosRetry: 'Tentar novamente',
     drawingAlt: (name: string) => `Desenho: ${name}`,
-    inboxOne: 'Chegou um desenho do seu responsável.',
-    inboxMany: (count: number) => `Chegaram ${count} desenhos do seu responsável.`,
   },
   /**
    * O Pinta do Explorador (17/12/2026, prancha 2 do canvas do Explorador): o mesmo editor da
@@ -1578,7 +1507,6 @@ export const COPY = {
     tirou: 'Tirei. O resto do desenho ficou.',
     thickness: 'Grossura',
     shapes: 'Formas',
-    fillToggle: 'Cheia ou só o contorno',
     cheia: 'Cheia',
     contorno: 'Contorno',
     change: 'Mudar a parte escolhida',
@@ -1624,7 +1552,6 @@ export const COPY = {
   // O Pinta do Construtor (proposta "Pinta e Molda para o Construtor", 17/12/2026, prancha 2 do
   // canvas). As frases do canvas; o "herói" do exemplo virou "o desenho" e o "braço", a camada.
   construtor: {
-    voltar: 'Voltar para Minhas criações',
     plano: 'Plano',
     versoes: 'Versões',
     apoios: 'Apoios',
@@ -1639,7 +1566,6 @@ export const COPY = {
       apagar: 'Apagar',
       pegar: 'Pegar cor',
     },
-    falaInicial: 'Antes de girar, espelhar ou crescer, eu pergunto o que você espera ver.',
     fala: {
       escolher: 'Toque numa parte do desenho. A etiqueta diz o que vai mudar.',
       lapis: (camada: string | null) =>
@@ -1697,8 +1623,8 @@ export const COPY = {
       direita: 'Direita',
       menor: 'Menor',
       maior: 'Maior',
-      girarEsq: '⅛ ↺',
-      girarDir: '⅛ ↻',
+      girarEsq: '⅛',
+      girarDir: '⅛',
       espelhar: 'Espelhar',
       dePonta: 'De ponta',
     },
@@ -1959,7 +1885,6 @@ export const COPY = {
   // frases do protótipo; o "robô" do exemplo virou "o desenho". Frases com texto da criança (nome
   // de camada, de parte, hipótese, crédito) nunca vão para a voz da plataforma.
   inventor: {
-    voltar: 'Voltar para Minhas criações',
     plano: 'Plano',
     versoes: 'Versões',
     registro: 'Registro',
@@ -2021,9 +1946,6 @@ export const COPY = {
     trocarReferencia: 'Trocar',
     semReferencia: 'Ainda não há outro desenho ou foto na sua galeria.',
     referenciaAria: (nome: string) => `Referência: ${nome}`,
-    // O rodapé.
-    ouvirDica: 'Ouvir a dica',
-    todosAtalhos: 'todos os atalhos',
     atalhosTitulo: 'Todos os atalhos',
     atalhosExtras: [
       { tecla: 'Ctrl+Z', nome: 'Desfazer' },
@@ -2070,8 +1992,7 @@ export const COPY = {
       deLado: 'De lado',
       dePonta: 'De ponta',
     },
-    giroCurto: (sentido: -1 | 1, graus: boolean) =>
-      `${sentido < 0 ? '↺' : '↻'} ${graus ? '45°' : '⅛'}`,
+    giroCurto: (graus: boolean) => (graus ? '45°' : '⅛'),
     manterProporcao: 'Manter a proporção',
     proporcaoSeparada: 'Agora largura e altura mudam separadas. A proporção pode mudar.',
     proporcaoJunta: 'Maior e Menor mantêm a proporção.',
@@ -2205,13 +2126,10 @@ export const COPY = {
     // Animar.
     animacao: 'Animação',
     animacaoComTotal: (nome: string, total: number) => `${nome} · ${total}`,
-    animacaoFala: (nome: string, total: number) =>
-      `Animação ${nome}: ${total} ${total === 1 ? 'quadro.' : 'quadros.'}`,
     quadroMuda: (numero: number) => `Quadro ${numero} · o que muda`,
     quadro: (numero: number) => `Quadro ${numero}`,
     quadros: 'Quadros',
     novoQuadro: 'Novo quadro',
-    copiaUltimo: 'copia o último',
     tirarQuadro: 'Tirar',
     tirarQuadroAria: (numero: number) => `Tirar o quadro ${numero}`,
     quadrosCheios: 'Já são 12 quadros, o máximo desta animação.',
@@ -2429,7 +2347,6 @@ export const COPY = {
     fotoCampo: 'De onde veio',
     fotoSeguir: 'Continuar',
     fotoVazio: 'Escreva de onde veio a foto para continuar.',
-    fotoCancelar: 'Cancelar',
   },
   // Rótulos de acessibilidade (aria-label) + defaults do modelo que aparecem na
   // UI — centralizados aqui p/ i18n e p/ não repetir literais soltos nas telas.

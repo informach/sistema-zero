@@ -230,14 +230,7 @@ function Screen({ path }: { path: string }) {
   if (path === '/escola/atividades')
     return (
       <Tablet>
-        <ActivitiesView
-          sections={{ school: activities, home: null, libraries: null, continuing: null }}
-          tab="para-fazer"
-          basePath="/escola/atividades"
-          schoolHref={(id) => `/escola/atividades/${id}`}
-          institutionName={ESCOLA}
-          atHome={false}
-        />
+        <ActivitiesView activities={activities} institutionName={ESCOLA} />
       </Tablet>
     )
   if (path === `/escola/atividades/${farol.id}`)

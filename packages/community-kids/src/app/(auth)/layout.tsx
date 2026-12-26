@@ -1,5 +1,6 @@
-import { MolduraDaEntrada } from '@/components/kids/entrada/porta'
+import type { ReactNode } from 'react'
+import { PortaDoKids } from '@/components/kids/entrada/porta'
 
-export default function AuthLayout({ children }: { children: React.ReactNode }) {
-  return <MolduraDaEntrada>{children}</MolduraDaEntrada>
+export default function AuthLayout({ children }: { children: ReactNode }) {
+  return <PortaDoKids>{children}</PortaDoKids>
 }

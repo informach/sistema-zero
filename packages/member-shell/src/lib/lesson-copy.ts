@@ -234,6 +234,9 @@ export interface LessonCopy {
     cadernoIndisponivel: string
     vincularPdf: string
     baixaNaAula: string
+    /** O arquivo que a pessoa precisa baixar: no Kids, a frase diz o que fazer. */
+    obrigatorio: string
+    baixeParaSeguir: string
   }
   certificado: {
     locked: string
@@ -544,8 +547,9 @@ export const COMMON_LESSON_COPY: LessonCopy = {
       `Crie no ${ferramenta}, guarde na sua conta e volte para atualizar a galeria.`,
     maisItens: 'Mostrar mais criações',
     enviar: (quantos) => `Enviar${quantos ? ` (${quantos})` : ''}`,
-    recado: 'Recado (opcional)',
-    erro: 'Não foi possível carregar suas criações. Tente novamente.',
+    // O componente completa com "(opcional)".
+    recado: 'Recado',
+    erro: 'Não foi possível carregar suas criações. Tente de novo.',
     abrirNoPinta: GALERIA_ABRA_NO_PINTA,
   },
   material: {
@@ -559,6 +563,8 @@ export const COMMON_LESSON_COPY: LessonCopy = {
     vincularPdf:
       'Vincule um PDF a este bloco de materiais para mostrar o Passo a passo do projeto aqui.',
     baixaNaAula: 'baixa na aula',
+    obrigatorio: 'Obrigatório para avançar',
+    baixeParaSeguir: 'Baixe para seguir',
   },
   certificado: {
     locked: 'Conclua as aulas de antes e seu certificado aparece aqui!',

@@ -1,13 +1,14 @@
 'use client'
 import type { LiveWorkspaceView } from '@sistemazero/core/live'
-import { ArrowLeft } from 'lucide-react'
-import Link from 'next/link'
+import { TriangleAlert } from 'lucide-react'
 import { useEffect, useState } from 'react'
 import { liveRequest, resolveLiveDeviceId } from '../../lib/live/client'
 import { EsperaDaFaixa } from '../estados/estados-da-faixa'
+import { Lembrete, Recado } from '../kids'
 import { DeNovo } from './de-novo'
 import { LiveContinuedWorkspace } from './live-workspace'
 
+/** O projeto da oficina depois do encontro, no Kids: o Estúdio continua no mesmo projeto. */
 export function LiveContinuedCreation({ workspaceId }: { workspaceId: string }) {
   const [workspace, setWorkspace] = useState<LiveWorkspaceView | null>(null)
   const [deviceId, setDeviceId] = useState('')
@@ -34,32 +35,30 @@ export function LiveContinuedCreation({ workspaceId }: { workspaceId: string }) 
       })
     return () => controller.abort()
   }, [workspaceId, retry])
-  return (
-    <div className="space-y-5 p-4 md:p-6">
-      <Link
-        href="/criar"
-        className="inline-flex min-h-11 items-center gap-2 font-bold text-primary"
+  const deNovo = <DeNovo onClick={() => setRetry((value) => value + 1)} />
+  if (error && !workspace)
+    return (
+      <Recado
+        falha
+        titulo="Seu projeto não abriu agora"
+        ouvir={['Seu projeto não abriu agora.', 'Ele continua guardado.']}
+        acoes={deNovo}
       >
-        <ArrowLeft className="size-4" />
-        Voltar às minhas criações
-      </Link>
-      <header>
-        <h1 className="sz-display text-2xl font-bold">Meu projeto da oficina</h1>
-        <p className="mt-2 text-sm text-muted-foreground">
-          Continue criando no mesmo projeto que você começou com a turma.
-        </p>
-      </header>
+        {error}
+      </Recado>
+    )
+  return (
+    <>
       {error ? (
-        <div role="alert" className="rounded-xl border p-4">
-          <p>{error}</p>
-          <DeNovo className="mt-2" onClick={() => setRetry((value) => value + 1)} />
-        </div>
+        <Lembrete icone={TriangleAlert} urgente acoes={deNovo}>
+          {error}
+        </Lembrete>
       ) : null}
       {workspace && deviceId ? (
         <LiveContinuedWorkspace workspace={workspace} deviceId={deviceId} onError={setError} />
-      ) : !error ? (
+      ) : (
         <EsperaDaFaixa ferramenta="estudio" lugar="parte" frase="Abrindo a sua criação" />
-      ) : null}
-    </div>
+      )}
+    </>
   )
 }

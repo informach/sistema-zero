@@ -1,0 +1,680 @@
+{
+  "versao": 1,
+  "cenario": "clube-sala",
+  "esperaViva": true,
+  "atores": [
+    {
+      "id": "helena",
+      "x": 235,
+      "y": 133,
+      "escala": 1.14
+    },
+    {
+      "id": "dede-crianca",
+      "x": 1700,
+      "y": 214,
+      "escala": 0.95,
+      "de": "Este é o computador",
+      "ate": {
+        "fala": "Ué",
+        "offset": -0.36,
+        "vez": 1,
+        "fim": false
+      }
+    },
+    {
+      "id": "zappy",
+      "x": 1690,
+      "y": 189,
+      "escala": 1.07,
+      "de": {
+        "fala": "Ué",
+        "offset": -0.36,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": "O aparelho continuou"
+    }
+  ],
+  "pecas": [
+    {
+      "arte": "clube-mesa-digital",
+      "id": "mesa-digital",
+      "x": 425,
+      "y": 620,
+      "escala": 1,
+      "de": "Este é o computador",
+      "ate": "O aparelho continuou"
+    },
+    {
+      "arte": "clube-pc-visor",
+      "id": "pc-visor",
+      "x": 628,
+      "y": 190,
+      "escala": 1,
+      "de": "Este é o computador",
+      "ate": "O aparelho continuou"
+    },
+    {
+      "arte": "clube-pc-teclas",
+      "id": "pc-teclas",
+      "x": 670,
+      "y": 693,
+      "escala": 1,
+      "de": "Este é o computador",
+      "ate": "O aparelho continuou"
+    },
+    {
+      "arte": "clube-pc-ratinho",
+      "id": "pc-ratinho",
+      "x": 1212,
+      "y": 680,
+      "escala": 0.92,
+      "de": "Este é o computador",
+      "ate": "O aparelho continuou"
+    },
+    {
+      "arte": "clube-pc-som-azul",
+      "id": "pc-som-azul",
+      "x": 1319,
+      "y": 482,
+      "escala": 1,
+      "de": "Este é o computador",
+      "ate": "O aparelho continuou"
+    },
+    {
+      "arte": "clube-mira-visor",
+      "id": "pista-visor",
+      "x": 608,
+      "y": 170,
+      "escala": 1,
+      "de": "a tela",
+      "ate": "o teclado"
+    },
+    {
+      "arte": "clube-mira-teclas",
+      "id": "pista-teclas",
+      "x": 650,
+      "y": 673,
+      "escala": 1,
+      "de": "o teclado",
+      "ate": {
+        "fala": "o mouse",
+        "offset": 0,
+        "vez": 1,
+        "fim": false
+      }
+    },
+    {
+      "arte": "clube-mira-ratinho",
+      "id": "pista-ratinho",
+      "x": 1193,
+      "y": 661,
+      "escala": 0.92,
+      "de": {
+        "fala": "o mouse",
+        "offset": 0,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": "Essas peças"
+    },
+    {
+      "arte": "clube-nome-hardware",
+      "id": "nome-hardware",
+      "x": 776,
+      "y": 78,
+      "escala": 1,
+      "de": "O nome disso",
+      "ate": "Agora olha"
+    },
+    {
+      "arte": "clube-pc-music",
+      "id": "music",
+      "x": 660,
+      "y": 219,
+      "escala": 1,
+      "de": "ele abre",
+      "ate": "fecha esse"
+    },
+    {
+      "arte": "clube-pc-nota-digital",
+      "id": "pc-nota-digital",
+      "x": 1330,
+      "y": 454,
+      "escala": 0.81,
+      "de": "um programa de música",
+      "ate": "fecha esse",
+      "mover": [
+        {
+          "em": "de música",
+          "x": 1350,
+          "y": 219,
+          "duracao": 1.27,
+          "arco": 0
+        }
+      ]
+    },
+    {
+      "arte": "clube-pc-pista-digital",
+      "id": "pista-digital",
+      "x": 660,
+      "y": 219,
+      "escala": 1,
+      "de": "e abre um jogo",
+      "ate": "O aparelho continuou"
+    },
+    {
+      "arte": "clube-pc-carrinho",
+      "id": "carro",
+      "x": 678,
+      "y": 392,
+      "escala": 1,
+      "de": "e abre um jogo",
+      "ate": "O aparelho continuou",
+      "mover": [
+        {
+          "em": {
+            "fala": "jogo de corrida",
+            "offset": 0,
+            "vez": 1,
+            "fim": false
+          },
+          "x": 1069,
+          "y": 392,
+          "duracao": 1.18,
+          "arco": 0
+        }
+      ]
+    },
+    {
+      "arte": "clube-mesa-digital",
+      "id": "music-mesa-digital",
+      "x": 403.15,
+      "y": 463.3,
+      "escala": 0.51,
+      "de": "O aparelho continuou",
+      "ate": "Qual dessas peças"
+    },
+    {
+      "arte": "clube-pc-visor",
+      "id": "music-pc-visor",
+      "x": 506.68,
+      "y": 244.0,
+      "escala": 0.51,
+      "de": "O aparelho continuou",
+      "ate": "Qual dessas peças"
+    },
+    {
+      "arte": "clube-pc-teclas",
+      "id": "music-pc-teclas",
+      "x": 528.1,
+      "y": 500.53000000000003,
+      "escala": 0.51,
+      "de": "O aparelho continuou",
+      "ate": "Qual dessas peças"
+    },
+    {
+      "arte": "clube-pc-ratinho",
+      "id": "music-pc-ratinho",
+      "x": 804.52,
+      "y": 493.9,
+      "escala": 0.4692,
+      "de": "O aparelho continuou",
+      "ate": "Qual dessas peças"
+    },
+    {
+      "arte": "clube-pc-som-azul",
+      "id": "music-pc-som-azul",
+      "x": 859.09,
+      "y": 392.92,
+      "escala": 0.51,
+      "de": "O aparelho continuou",
+      "ate": "Qual dessas peças"
+    },
+    {
+      "arte": "clube-pc-music",
+      "id": "lado-music",
+      "x": 523.0,
+      "y": 258.79,
+      "escala": 0.51,
+      "de": "O aparelho continuou",
+      "ate": "Qual dessas peças"
+    },
+    {
+      "arte": "clube-mesa-digital",
+      "id": "pista-digital-mesa-digital",
+      "x": 971.15,
+      "y": 463.3,
+      "escala": 0.51,
+      "de": "O aparelho continuou",
+      "ate": "Qual dessas peças"
+    },
+    {
+      "arte": "clube-pc-visor",
+      "id": "pista-digital-pc-visor",
+      "x": 1074.68,
+      "y": 244.0,
+      "escala": 0.51,
+      "de": "O aparelho continuou",
+      "ate": "Qual dessas peças"
+    },
+    {
+      "arte": "clube-pc-teclas",
+      "id": "pista-digital-pc-teclas",
+      "x": 1096.1,
+      "y": 500.53000000000003,
+      "escala": 0.51,
+      "de": "O aparelho continuou",
+      "ate": "Qual dessas peças"
+    },
+    {
+      "arte": "clube-pc-ratinho",
+      "id": "pista-digital-pc-ratinho",
+      "x": 1372.52,
+      "y": 493.9,
+      "escala": 0.4692,
+      "de": "O aparelho continuou",
+      "ate": "Qual dessas peças"
+    },
+    {
+      "arte": "clube-pc-som-azul",
+      "id": "pista-digital-pc-som-azul",
+      "x": 1427.09,
+      "y": 392.92,
+      "escala": 0.51,
+      "de": "O aparelho continuou",
+      "ate": "Qual dessas peças"
+    },
+    {
+      "arte": "clube-pc-pista-digital",
+      "id": "lado-pista-digital",
+      "x": 1091.0,
+      "y": 258.79,
+      "escala": 0.51,
+      "de": "O aparelho continuou",
+      "ate": "Qual dessas peças"
+    },
+    {
+      "arte": "clube-pc-carrinho",
+      "id": "lado-carro",
+      "x": 1299.59,
+      "y": 347.02,
+      "escala": 0.51,
+      "de": "O aparelho continuou",
+      "ate": "Qual dessas peças"
+    },
+    {
+      "arte": "clube-nome-hardware",
+      "id": "fisico",
+      "x": 776,
+      "y": 629,
+      "escala": 1,
+      "de": "O aparelho continuou",
+      "ate": "Qual dessas peças"
+    },
+    {
+      "arte": "clube-nome-software",
+      "id": "programas",
+      "x": 776,
+      "y": 123,
+      "escala": 1,
+      "de": "O que mudou",
+      "ate": "Qual dessas peças"
+    },
+    {
+      "arte": "clube-mesa-digital",
+      "id": "teste-mesa-digital",
+      "x": 425,
+      "y": 620,
+      "escala": 1,
+      "de": "Qual dessas peças",
+      "ate": "Agora toque"
+    },
+    {
+      "arte": "clube-pc-visor",
+      "id": "teste-pc-visor",
+      "x": 628,
+      "y": 190,
+      "escala": 1,
+      "de": "Qual dessas peças",
+      "ate": "Agora toque"
+    },
+    {
+      "arte": "clube-pc-teclas",
+      "id": "teste-pc-teclas",
+      "x": 670,
+      "y": 693,
+      "escala": 1,
+      "de": "Qual dessas peças",
+      "ate": "Agora toque"
+    },
+    {
+      "arte": "clube-pc-ratinho",
+      "id": "teste-pc-ratinho",
+      "x": 1212,
+      "y": 680,
+      "escala": 0.92,
+      "de": "Qual dessas peças",
+      "ate": "Agora toque"
+    },
+    {
+      "arte": "clube-pc-som-azul",
+      "id": "teste-pc-som-azul",
+      "x": 1319,
+      "y": 482,
+      "escala": 1,
+      "de": "Qual dessas peças",
+      "ate": "Agora toque"
+    },
+    {
+      "arte": "clube-mira-ratinho",
+      "id": "resposta-mouse",
+      "x": 1193,
+      "y": 661,
+      "escala": 0.92,
+      "de": {
+        "fala": "O mouse",
+        "offset": 0,
+        "vez": 2,
+        "fim": false
+      },
+      "ate": "E o jogo"
+    },
+    {
+      "arte": "clube-pc-pista-digital",
+      "id": "teste-pista-digital",
+      "x": 660,
+      "y": 219,
+      "escala": 1,
+      "de": "E o jogo",
+      "ate": "Agora toque"
+    },
+    {
+      "arte": "clube-pc-carrinho",
+      "id": "teste-carro",
+      "x": 1069,
+      "y": 392,
+      "escala": 1,
+      "de": "E o jogo",
+      "ate": "Agora toque"
+    },
+    {
+      "arte": "clube-nome-software",
+      "id": "nome-jogo",
+      "x": 776,
+      "y": 77,
+      "escala": 1,
+      "de": {
+        "fala": "Um programa",
+        "offset": 0,
+        "vez": 3,
+        "fim": false
+      },
+      "ate": "Agora toque"
+    },
+    {
+      "arte": "clube-duas-escolhas",
+      "id": "duas-escolhas",
+      "x": 556,
+      "y": 402,
+      "escala": 1,
+      "de": "Agora toque"
+    },
+    {
+      "arte": "clube-cartaz-flor",
+      "id": "cartaz-flor",
+      "x": 1081,
+      "y": 332,
+      "escala": 1.15,
+      "de": "Agora toque"
+    }
+  ],
+  "camera": [
+    {
+      "alvo": "helena",
+      "plano": "medio-da-professora",
+      "zoom": 2.22,
+      "centroX": 951,
+      "centroY": 307,
+      "entradaS": 0,
+      "saidaS": 0,
+      "ate": "Este é o computador",
+      "compor": [
+        {
+          "ids": ["helena"],
+          "dx": 722,
+          "dy": -66,
+          "escala": 1
+        }
+      ]
+    },
+    {
+      "alvo": "pc-visor",
+      "plano": "detalhe",
+      "zoom": 1.4,
+      "centroX": 960,
+      "centroY": 510,
+      "entradaS": 0,
+      "saidaS": 0,
+      "de": "Olhe",
+      "ate": "Essas peças",
+      "compor": [
+        {
+          "ids": ["helena", "dede-crianca", "zappy"],
+          "ocultar": true,
+          "firme": true
+        }
+      ]
+    },
+    {
+      "alvo": "pc-visor",
+      "plano": "detalhe",
+      "zoom": 1.55,
+      "centroX": 963,
+      "centroY": 418,
+      "entradaS": 0,
+      "saidaS": 0,
+      "de": "Primeiro",
+      "ate": {
+        "fala": "Ué",
+        "offset": -0.36,
+        "vez": 1,
+        "fim": false
+      },
+      "compor": [
+        {
+          "ids": ["helena", "dede-crianca", "zappy"],
+          "ocultar": true,
+          "firme": true
+        }
+      ]
+    },
+    {
+      "alvo": "programas",
+      "plano": "comparacao",
+      "zoom": 1.37,
+      "centroX": 955,
+      "centroY": 438,
+      "entradaS": 0,
+      "saidaS": 0,
+      "de": "Ele dá instruções",
+      "ate": "Qual dessas peças",
+      "compor": [
+        {
+          "ids": ["helena", "dede-crianca", "zappy"],
+          "ocultar": true,
+          "firme": true
+        }
+      ]
+    },
+    {
+      "alvo": "teste-pc-ratinho",
+      "plano": "detalhe",
+      "zoom": 2.17,
+      "centroX": 1195,
+      "centroY": 712,
+      "entradaS": 0,
+      "saidaS": 0,
+      "de": {
+        "fala": "O mouse",
+        "offset": 0,
+        "vez": 2,
+        "fim": false
+      },
+      "ate": "E o jogo",
+      "compor": [
+        {
+          "ids": ["helena", "dede-crianca", "zappy"],
+          "ocultar": true,
+          "firme": true
+        }
+      ]
+    },
+    {
+      "alvo": "helena",
+      "plano": "medio-da-professora",
+      "zoom": 1.32,
+      "centroX": 775,
+      "centroY": 440,
+      "entradaS": 0,
+      "saidaS": 0,
+      "de": "Agora toque"
+    }
+  ],
+  "gestos": [
+    {
+      "ator": "helena",
+      "em": "Este é o computador",
+      "pose": "apresentar",
+      "segundos": 1.8
+    },
+    {
+      "ator": "helena",
+      "em": "O nome disso",
+      "pose": "apresentar",
+      "segundos": 1.7
+    },
+    {
+      "ator": "dede-crianca",
+      "em": "Agora olha",
+      "pose": "apresentar",
+      "segundos": 1.6
+    },
+    {
+      "ator": "helena",
+      "em": "O aparelho continuou",
+      "pose": "apresentar",
+      "segundos": 2
+    },
+    {
+      "ator": "helena",
+      "em": "Qual dessas peças",
+      "pose": "pensar",
+      "segundos": 1.6
+    },
+    {
+      "ator": "helena",
+      "em": "uma rodinha",
+      "pose": "escuta",
+      "segundos": 2.1,
+      "junto": true
+    },
+    {
+      "ator": "helena",
+      "em": "peça ou um programa",
+      "pose": "escuta",
+      "segundos": 1.98,
+      "junto": true
+    },
+    {
+      "ator": "helena",
+      "em": "Agora toque",
+      "pose": "apresentar",
+      "segundos": 2
+    }
+  ],
+  "situacoes": [
+    {
+      "acao": "Ver as peças que formam o aparelho.",
+      "ilustracao": "pc-visor"
+    },
+    {
+      "acao": "Abrir o programa de música.",
+      "ilustracao": "music"
+    },
+    {
+      "acao": "Ver o carro correr no mesmo monitor.",
+      "ilustracao": "carro"
+    },
+    {
+      "acao": "Comparar o que ficou na mesa.",
+      "ilustracao": "fisico"
+    },
+    {
+      "acao": "Identificar a rodinha.",
+      "ilustracao": "resposta-mouse"
+    },
+    {
+      "acao": "Escolher um aparelho e um programa.",
+      "ilustracao": "cartaz-flor"
+    }
+  ],
+  "dialogos": [
+    {
+      "ator": "zappy",
+      "fala": "Ué, alguém trocou o computador por outro?",
+      "tomada": "fala-zappy-exp-comp-7",
+      "retiming": [
+        [0, 0],
+        [0.3, 0.09],
+        [0.46, 0.57],
+        [0.92, 0.89],
+        [1.28, 1.27],
+        [1.57, 1.31],
+        [1.71, 1.72],
+        [1.76, 1.8],
+        [2.35, 2.37],
+        [2.4, 2.39],
+        [2.57, 2.6],
+        [2.77, 3.12],
+        [3.3, 3.3]
+      ]
+    }
+  ],
+  "som": {
+    "ambiente": "jardim",
+    "volume": 0.38,
+    "efeitos": [
+      {
+        "em": "ele abre",
+        "efeito": "madeira",
+        "volume": 0.11
+      },
+      {
+        "em": "fecha esse",
+        "efeito": "madeira",
+        "volume": 0.11
+      }
+    ]
+  },
+  "tratamentoVoz": {
+    "sha256": "56640d572676cb343b2ab50df00ce502ed253c763eaff34ff0b2be6c86c2cf35",
+    "tempos": [
+      [21.76, 21.76],
+      [22.23, 22.33],
+      [22.25, 22.7],
+      [22.35, 23.11],
+      [23.38, 23.38],
+      [37, 37],
+      [38.16, 38.1],
+      [38.54, 38.64],
+      [39.26, 39.04],
+      [39.29, 39.24],
+      [39.94, 39.9],
+      [40.43, 40.13],
+      [40.51, 40.32],
+      [41.26, 41.26]
+    ]
+  }
+}
