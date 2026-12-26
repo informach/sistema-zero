@@ -1,0 +1,391 @@
+import { execFileSync } from 'node:child_process'
+import { fileURLToPath } from 'node:url'
+import {
+  type Browser,
+  type BrowserContext,
+  expect,
+  type Frame,
+  type Page,
+  test,
+} from '@playwright/test'
+
+/**
+ * A sala ONLINE dos cinco motores JavaScript em turnos e em ação (MP-34 a MP-38,
+ * `playwright.multiplayer-online-modes.config.ts`): duas pessoas da equipe, cada uma na sua janela
+ * do editor, jogam a mesma sala pela borda e pelo serviço de salas reais, com o kernel certificado.
+ *
+ * - Em ação (`competitive-action`): as duas pessoas movem os próprios personagens na mesma partida;
+ *   a borda cai por 15 s no meio da partida e as duas voltam aos mesmos lugares e seguem jogando; com
+ *   a tela da outra pessoa aberta, quem abriu a tira da sala: a partida dela acaba na hora, com o
+ *   aviso de que ela não pode mais jogar ali, e a vaga fica vazia na tela de quem ficou.
+ * - Em turnos (`turn-based`): o servidor passa a vez (90 ticks por vez); quem segura a seta só anda
+ *   na própria vez e fica parado na vez da outra pessoa, e as duas telas mostram a mesma vez.
+ */
+const repo = fileURLToPath(new URL('../../../', import.meta.url))
+const stack = `http://127.0.0.1:${process.env.MP_ONLINE_STACK_PORT ?? 5412}`
+
+interface Engine {
+  readonly name: string
+  readonly fixture: string
+  readonly webgl: boolean
+  /** A posição x do personagem desta tela, lida no jogo da criança. */
+  readonly heroX: () => number
+}
+
+const ENGINES: readonly Engine[] = [
+  {
+    name: 'Jogo 2D',
+    fixture: 'multiplayer-editor-lab',
+    webgl: false,
+    heroX: () => (window as unknown as { heroi: { x: number } }).heroi.x,
+  },
+  {
+    name: '2D Avançado',
+    fixture: 'multiplayer-editor-lab-advanced',
+    webgl: false,
+    heroX: () => (window as unknown as { heroi: { x: number } }).heroi.x,
+  },
+  {
+    name: '3D',
+    fixture: 'multiplayer-editor-lab-3d',
+    webgl: true,
+    heroX: () => (window as unknown as { heroi: { position: { x: number } } }).heroi.position.x,
+  },
+  {
+    name: '3D Avançado',
+    fixture: 'multiplayer-editor-lab-3d-advanced',
+    webgl: true,
+    heroX: () =>
+      (window as unknown as { heroi: { mesh: { position: { x: number } } } }).heroi.mesh.position.x,
+  },
+  // O mapa do mundo é montado no studio-runtime (o driver real da foto com a assinatura do ensaio):
+  // a primeira criação espera a preparação do mapa e repete a mesma criação.
+  {
+    name: 'Mundo 3D',
+    fixture: 'multiplayer-editor-lab-world-3d',
+    webgl: true,
+    heroX: () =>
+      (window as unknown as { SZWorld3D: { playerPos(axis: 'x'): number } }).SZWorld3D.playerPos(
+        'x',
+      ),
+  },
+]
+const MODES = ['competitive-action', 'turn-based'] as const
+const BROWSERS = ['chromium', 'firefox', 'webkit'] as const
+
+/** Cada caso com a sua dupla (duas letras): uma pessoa só hospeda uma sala por vez. */
+function pairOf(engine: number, mode: number, browserName: string): [string, string] {
+  const browserIndex = BROWSERS.indexOf(browserName as (typeof BROWSERS)[number])
+  if (browserIndex < 0) throw new Error(`Sem dupla para ${browserName}`)
+  const name = (index: number) =>
+    String.fromCharCode(97 + Math.floor(index / 26)) + String.fromCharCode(97 + (index % 26))
+  const base = ((engine * MODES.length + mode) * BROWSERS.length + browserIndex) * 2
+  return [name(base), name(base + 1)]
+}
+
+/** As janelas de cada caso fecham no fim dele. */
+const opened: BrowserContext[] = []
+test.afterEach(async () => {
+  for (const context of opened.splice(0)) await context.close()
+})
+
+interface Person {
+  readonly name: string
+  readonly page: Page
+  readonly errors: string[]
+}
+
+async function openEditor(browser: Browser, name: string, source: string): Promise<Person> {
+  const context = await browser.newContext()
+  opened.push(context)
+  const page = await context.newPage()
+  const errors: string[] = []
+  page.on('console', (message) => {
+    if (message.type() === 'error' || message.type() === 'warning')
+      errors.push(`[${name}] ${message.text()}`)
+  })
+  page.on('pageerror', (error) => errors.push(`[${name}] ${error.message}`))
+  await page.goto(
+    `/?multiplayer-lab=1&multiplayer-online=${encodeURIComponent(stack)}&pessoa=${name}`,
+  )
+  await page.locator('input[name="project-import-file"]').setInputFiles({
+    name: 'coleta.szproject.json',
+    mimeType: 'application/json',
+    buffer: Buffer.from(source),
+  })
+  await expect(page).toHaveURL(/\/editor\//, { timeout: 30_000 })
+  await page.getByRole('tab', { name: 'Quatro jogadores' }).click()
+  await expect(online(page)).toBeVisible()
+  return { name, page, errors }
+}
+
+const online = (page: Page) => page.getByRole('region', { name: 'Sala online da equipe' })
+const status = (page: Page) => online(page).locator('[data-online-status]')
+
+async function expectPhase(person: Person, phase: string, timeout = 60_000) {
+  try {
+    await expect(online(person.page)).toHaveAttribute('data-phase', phase, { timeout })
+  } catch (error) {
+    const shown = await status(person.page)
+      .textContent()
+      .catch(() => null)
+    const detail = await online(person.page)
+      .locator('details pre')
+      .textContent({ timeout: 1_000 })
+      .catch(() => null)
+    throw new Error(
+      `${String(error)}\nTela: ${shown ?? '(sem texto)'}\nDetalhe: ${detail ?? '(nenhum)'}\n${person.errors.slice(-12).join('\n')}`,
+    )
+  }
+}
+
+/** A tela do jogo da sala, com a partida pronta (o jogo da criança marca o corpo). */
+async function screenOf(person: Person): Promise<Frame> {
+  const frame = online(person.page).locator('iframe[data-online-screen]')
+  await expect(frame).toHaveCount(1, { timeout: 30_000 })
+  await expect(
+    person.page.frameLocator('iframe[data-online-screen]').locator('body'),
+  ).toHaveAttribute('data-partida', 'pronta', { timeout: 60_000 })
+  const content = await (await frame.elementHandle())?.contentFrame()
+  if (!content) throw new Error('A tela da sala não abriu.')
+  return content
+}
+
+const myPlayer = (frame: Frame) =>
+  frame.evaluate(() => (window as unknown as { mp: { myPlayer(): number } }).mp.myPlayer())
+const currentPlayer = (frame: Frame) =>
+  frame.evaluate(() =>
+    (window as unknown as { mp: { currentPlayer(): number | null } }).mp.currentPlayer(),
+  )
+const connected = (frame: Frame, slot: number) =>
+  frame.evaluate(
+    (player) =>
+      (window as unknown as { mp: { isConnected(p: number): boolean } }).mp.isConnected(player),
+    slot,
+  )
+
+/** Segura a seta para a direita na janela da pessoa até o kernel do servidor mover o personagem. */
+async function walkRight(person: Person, frame: Frame, engine: Engine) {
+  const before = await frame.evaluate(engine.heroX)
+  await online(person.page).locator('iframe[data-online-screen]').click()
+  await person.page.keyboard.down('ArrowRight')
+  try {
+    await expect
+      .poll(() => frame.evaluate(engine.heroX), { timeout: 30_000 })
+      .toBeGreaterThan(before)
+  } finally {
+    await person.page.keyboard.up('ArrowRight')
+  }
+}
+
+/** Abre a sala do projeto no modo pedido e começa a partida com as duas pessoas. */
+async function startRoom(browser: Browser, engine: Engine, mode: string, pair: [string, string]) {
+  const source = execFileSync(
+    'bun',
+    ['--no-env-file', `packages/studio/e2e/fixtures/${engine.fixture}/project.ts`, mode],
+    { cwd: repo, encoding: 'utf8', windowsHide: true, maxBuffer: 8 * 1024 * 1024 },
+  )
+  const [host, guest] = pair
+  const a = await openEditor(browser, host, source)
+  const b = await openEditor(browser, guest, source)
+  // Quem abre guarda na conta o projeto que o editor abriu (com o id que o editor deu).
+  const id = decodeURIComponent(
+    new URL(a.page.url()).pathname.split('/').filter(Boolean).pop() ?? '',
+  )
+  const saved = await fetch(`${stack}/ensaio/guardar`, {
+    method: 'POST',
+    headers: { 'content-type': 'application/json' },
+    body: JSON.stringify({ pessoa: host, project: { ...JSON.parse(source), id } }),
+  })
+  expect(saved.status).toBe(200)
+  await online(a.page).getByRole('button', { name: 'Abrir a sala online' }).click()
+  await expectPhase(a, 'lobby', 180_000)
+  const code = (await online(a.page).locator('[data-online-code]').textContent())?.trim() ?? ''
+  await online(b.page).locator('[data-online-code-input]').fill(code)
+  await online(b.page).getByRole('button', { name: 'Entrar na sala' }).click()
+  await expectPhase(b, 'lobby', 60_000)
+  for (const person of [a, b])
+    await online(person.page).getByRole('button', { name: 'Estou pronto' }).click()
+  await expect(status(a.page)).toContainText('Prontos: 2', { timeout: 30_000 })
+  await online(a.page).getByRole('button', { name: 'Começar a partida' }).click()
+  for (const person of [a, b]) await expectPhase(person, 'playing', 90_000)
+  const screenA = await screenOf(a)
+  const screenB = await screenOf(b)
+  const slots = [await myPlayer(screenA), await myPlayer(screenB)] as const
+  expect(new Set(slots).size).toBe(2)
+  return { a, b, screenA, screenB, slots }
+}
+
+for (const [engineIndex, engine] of ENGINES.entries()) {
+  test(`${engine.name}: a sala online em ação volta da queda e acaba para quem perde o lugar com a tela aberta`, async ({
+    browser,
+    browserName,
+  }) => {
+    test.skip(
+      engine.webgl && browserName === 'firefox' && process.env.PLAYWRIGHT_WEBGL_WINDOW !== '1',
+      'WebGL do Firefox sem janela: rode com PLAYWRIGHT_WEBGL_WINDOW=1 sob o xvfb',
+    )
+    test.setTimeout(480_000)
+    const room = await startRoom(
+      browser,
+      engine,
+      'competitive-action',
+      pairOf(engineIndex, 0, browserName),
+    )
+    const { a, b, slots } = room
+    let { screenA, screenB } = room
+
+    // Em ação, as duas pessoas movem os próprios personagens na mesma partida.
+    await walkRight(a, screenA, engine)
+    await walkRight(b, screenB, engine)
+
+    // Queda da borda por 15 s no meio da partida: as duas telas avisam que estão voltando, voltam
+    // aos MESMOS lugares, cada uma vê a outra na partida, e as duas seguem jogando.
+    const drop = await fetch(`${stack}/ensaio/borda/cair?ms=15000`, { method: 'POST' })
+    expect(drop.status).toBe(200)
+    for (const person of [a, b])
+      await expect(status(person.page)).toHaveText('A conexão caiu. Voltando para a sala…', {
+        timeout: 15_000,
+      })
+    for (const person of [a, b])
+      await expect(status(person.page)).toHaveText('Jogando online', { timeout: 60_000 })
+    for (const person of [a, b]) await expectPhase(person, 'playing')
+    screenA = await screenOf(a)
+    screenB = await screenOf(b)
+    expect([await myPlayer(screenA), await myPlayer(screenB)]).toEqual([...slots])
+    await expect.poll(() => connected(screenA, slots[1]), { timeout: 20_000 }).toBe(true)
+    await expect.poll(() => connected(screenB, slots[0]), { timeout: 20_000 }).toBe(true)
+    await walkRight(a, screenA, engine)
+    await walkRight(b, screenB, engine)
+
+    // Fim do direito com a tela aberta: quem abriu tira a outra pessoa da sala. A partida dela
+    // acaba na hora (a tela sai), com o aviso de que ela não pode mais jogar nesta sala; na tela
+    // de quem ficou, a vaga dela fica vazia e a partida segue.
+    await online(a.page)
+      .locator(`[data-online-seat="${slots[1]}"]`)
+      .getByRole('button', { name: 'Tirar da sala' })
+      .click()
+    await expectPhase(b, 'failed', 30_000)
+    await expect(status(b.page)).toHaveText('Você não pode mais jogar nesta sala.')
+    await expect(online(b.page).locator('iframe[data-online-screen]')).toHaveCount(0)
+    await expect.poll(() => connected(screenA, slots[1]), { timeout: 20_000 }).toBe(false)
+    await expectPhase(a, 'playing', 1_000)
+    await walkRight(a, screenA, engine)
+
+    await online(a.page).getByRole('button', { name: 'Encerrar a sala' }).click()
+    await expectPhase(a, 'closed')
+  })
+
+  test(`${engine.name}: a sala online em turnos só deixa andar na própria vez`, async ({
+    browser,
+    browserName,
+  }) => {
+    test.skip(
+      engine.webgl && browserName === 'firefox' && process.env.PLAYWRIGHT_WEBGL_WINDOW !== '1',
+      'WebGL do Firefox sem janela: rode com PLAYWRIGHT_WEBGL_WINDOW=1 sob o xvfb',
+    )
+    test.setTimeout(480_000)
+    const { a, screenA, screenB, slots } = await startRoom(
+      browser,
+      engine,
+      'turn-based',
+      pairOf(engineIndex, 1, browserName),
+    )
+
+    // A vez é do servidor: ela passa de uma pessoa para a outra e as duas telas mostram a mesma.
+    for (const slot of [slots[0], slots[1], slots[0]])
+      await expect
+        .poll(async () => [await currentPlayer(screenA), await currentPlayer(screenB)], {
+          timeout: 30_000,
+          intervals: [100],
+        })
+        .toEqual([slot, slot])
+
+    // Fora da vez, a seta não anda: quem abriu começa a segurar a seta parada, logo que a vez passa
+    // para a outra pessoa (o kernel recusa a entrada de quem não tem a vez). Quando a vez volta,
+    // o mesmo aperto anda. O aperto começa com o personagem parado: quem ainda anda quando a vez
+    // passa continua andando, porque a soltura fora da vez também é recusada (defeito do kernel
+    // registrado em docs/qa/multiplayer/PASSO3-ONLINE-LOTE-B-20261225.md).
+    // A tela grava a vez e a posição a cada 50 ms, e o instante em que a seta foi apertada nela:
+    // a leitura fica na própria tela (o teste lê tudo de uma vez no fim), sem depender da demora
+    // de cada leitura no navegador.
+    const sampler = new Function(
+      'slot',
+      `const scope = window
+      scope.__amostras = []
+      scope.__apertou = null
+      addEventListener('keydown', (event) => {
+        if (event.key === 'ArrowRight' && scope.__apertou === null) scope.__apertou = performance.now()
+      }, true)
+      const heroX = ${engine.heroX.toString()}
+      scope.__amostrador = setInterval(() => {
+        scope.__amostras.push({ t: performance.now(), turn: scope.mp.currentPlayer(), x: heroX() })
+      }, 50)`,
+    ) as (slot: number) => void
+    await online(a.page).locator('iframe[data-online-screen]').click()
+    await screenA.evaluate(sampler, slots[0])
+    // O começo de uma vez da outra pessoa: a vez de quem abriu e, logo depois, a da outra.
+    for (const slot of [slots[0], slots[1]])
+      await screenA.waitForFunction(
+        (expected) =>
+          (window as unknown as { mp: { currentPlayer(): number | null } }).mp.currentPlayer() ===
+          expected,
+        slot,
+        { timeout: 30_000, polling: 'raf' },
+      )
+    await a.page.keyboard.down('ArrowRight')
+    try {
+      // A vez volta para quem abriu e o aperto continua por um segundo e meio dela.
+      await screenA.waitForFunction(
+        (own) => {
+          const scope = window as unknown as {
+            __amostras: { t: number; turn: number | null }[]
+            __apertou: number | null
+          }
+          // Só as amostras desde o aperto (as de antes são da vez anterior de quem abriu).
+          const pressed = scope.__apertou
+          if (pressed === null) return false
+          const first = scope.__amostras.find(
+            (sample) => sample.t >= pressed && sample.turn === own,
+          )
+          const last = scope.__amostras.at(-1)
+          return Boolean(first && last && last.turn === own && last.t - first.t > 1_500)
+        },
+        slots[0],
+        { timeout: 30_000, polling: 500 },
+      )
+    } finally {
+      await a.page.keyboard.up('ArrowRight')
+    }
+    const recorded = await screenA.evaluate(() => {
+      const scope = window as unknown as {
+        __amostras: { t: number; turn: number | null; x: number }[]
+        __apertou: number | null
+        __amostrador: ReturnType<typeof setInterval>
+      }
+      clearInterval(scope.__amostrador)
+      return { samples: scope.__amostras, pressed: scope.__apertou }
+    })
+    expect(recorded.pressed).not.toBeNull()
+    const pressed = recorded.pressed ?? 0
+    const samples = recorded.samples.filter((sample) => sample.t >= pressed)
+    const detail = JSON.stringify({ pressed, samples: samples.slice(0, 80) })
+    const firstOwn = samples.findIndex((sample) => sample.turn === slots[0])
+    // Antes da própria vez: as amostras desde o aperto, todas na vez da outra pessoa, e o
+    // personagem no lugar.
+    expect(firstOwn, detail).toBeGreaterThan(3)
+    const waiting = samples.slice(0, firstOwn)
+    expect(
+      waiting.every((sample) => sample.turn === slots[1]),
+      detail,
+    ).toBe(true)
+    const still = Math.max(...waiting.map((sample) => Math.abs(sample.x - waiting[0]!.x)))
+    // Na própria vez, o mesmo aperto anda.
+    const walked = samples.at(-1)!.x - samples[firstOwn]!.x
+    expect(walked, detail).toBeGreaterThan(0)
+    expect(still, detail).toBeLessThan(walked * 0.05)
+
+    await online(a.page).getByRole('button', { name: 'Encerrar a sala' }).click()
+    await expectPhase(a, 'closed')
+  })
+}

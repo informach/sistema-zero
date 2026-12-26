@@ -376,6 +376,14 @@ export async function createHostSession(config: HostSessionConfig): Promise<Host
   let info: RoomInfoMessage | null = null
   let lastRefusal: RoomRefusedMessage | null = null
   let seq = 0
+  /**
+   * A última intenção de cada movimento (o último vale), mandada ou não. Uma queda pode levar a
+   * soltura da seta junto com o socket que morreu (o host só descobre depois), e a sala seguiria
+   * aplicando a direção antiga: na volta, a última intenção de cada movimento vai de novo, uma vez,
+   * com o primeiro estado da conexão nova (a sequência vem dele).
+   */
+  const lastInputs = new Map<string, BridgeIntent>()
+  let resendInputs = false
   let closing = false
   let done = false
   /** MP-21: a página foi para o cache ou congelou; nenhuma volta sai até ela voltar. */
@@ -415,9 +423,19 @@ export async function createHostSession(config: HostSessionConfig): Promise<Host
 
   function attach(next: HostRoomConnection) {
     connection = next
+    /**
+     * A sala recusou a vaga desta conexão com um código de direito (a pessoa foi tirada, o direito
+     * dela ou o do autor acabou): o encerramento que vem em seguida é o fim do direito, não a sala
+     * que alguém encerrou. Recusa de um pedido (com operação) não conta.
+     */
+    let accessRefused = false
     next.onMessage(ROOM_SERVER_MESSAGES.snapshot, (payload) => {
       if (connection !== next || !isConfirmedSnapshot(payload)) return
       latest = payload
+      if (resendInputs) {
+        resendInputs = false
+        for (const intent of lastInputs.values()) sendInputNow(next, payload, intent)
+      }
       for (const listener of [...stateListeners]) {
         try {
           listener(payload)
@@ -435,6 +453,7 @@ export async function createHostSession(config: HostSessionConfig): Promise<Host
     next.onMessage(ROOM_SERVER_MESSAGES.refused, (payload) => {
       if (connection !== next || !isRefusal(payload)) return
       lastRefusal = payload
+      if (payload.operationId === null && ACCESS_ENDED.has(payload.code)) accessRefused = true
       notify()
     })
     next.onMessage(ROOM_SERVER_MESSAGES.ack, () => {})
@@ -454,6 +473,7 @@ export async function createHostSession(config: HostSessionConfig): Promise<Host
       connection = null
       if (closing) return finish('left')
       const terminal = terminalClose(code)
+      if (terminal === 'ended' && accessRefused) return finish('access-ended')
       if (terminal) return finish(terminal)
       void reconnect()
     })
@@ -508,6 +528,7 @@ export async function createHostSession(config: HostSessionConfig): Promise<Host
         return
       }
       status = 'connected'
+      resendInputs = lastInputs.size > 0
       attach(next)
       notify()
       return
@@ -592,8 +613,22 @@ export async function createHostSession(config: HostSessionConfig): Promise<Host
   /** Desde quando o estado mais novo é este (o silêncio da sala), e o último controle que saiu. */
   let silence: { snapshot: ConfirmedSnapshot; since: number } | null = null
   let lastInput: string | null = null
+  function sendInputNow(
+    target: HostRoomConnection,
+    state: ConfirmedSnapshot,
+    intent: BridgeIntent,
+  ) {
+    seq = Math.max(seq, state.privateState.lastInputSeq ?? 0) + 1
+    target.send(ROOM_CLIENT_MESSAGES.input, {
+      seq,
+      tick: state.publicState.tick,
+      action: intent.action,
+      values: [...intent.values],
+    })
+  }
   const bridge: HostSessionBridge = Object.freeze({
     sendInput(intent: BridgeIntent) {
+      lastInputs.set(intent.action, { action: intent.action, values: [...intent.values] })
       const target = live()
       if (!target || !latest) return false
       const at = now()
@@ -602,13 +637,7 @@ export async function createHostSession(config: HostSessionConfig): Promise<Host
       // A sala em silêncio: o mesmo controle já está a caminho (ou chegaria velho).
       if (key === lastInput && at - silence.since >= STALLED_STATE_MS) return true
       lastInput = key
-      seq = Math.max(seq, latest.privateState.lastInputSeq ?? 0) + 1
-      target.send(ROOM_CLIENT_MESSAGES.input, {
-        seq,
-        tick: latest.publicState.tick,
-        action: intent.action,
-        values: [...intent.values],
-      })
+      sendInputNow(target, latest, intent)
       return true
     },
     async sendAction(intent: BridgeIntent) {

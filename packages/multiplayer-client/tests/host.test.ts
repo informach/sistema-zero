@@ -129,7 +129,7 @@ describe('host do navegador (MP-21): a sala online pela borda', () => {
     await session.close()
   })
 
-  test('a queda pede admissão NOVA, conserva a sequência acima da confirmada e descarta o que chega no meio', async () => {
+  test('a queda pede admissão NOVA, conserva a sequência acima da confirmada e manda a última intenção na volta', async () => {
     const r = rig()
     const session = await createHostSession(r.config)
     r.connections[0]!.emit(
@@ -147,10 +147,38 @@ describe('host do navegador (MP-21): a sala online pela borda', () => {
     const second = r.connections[1]!
     second.emit(ROOM_SERVER_MESSAGES.snapshot, confirmedSnapshot({ tick: 9, lastInputSeq: 31 }))
     expect(session.bridge.sendInput({ action: 'move', values: [0, 1] })).toBe(true)
-    // O kernel recusa sequência repetida: a volta continua acima da última confirmada.
+    // O kernel recusa sequência repetida: a volta continua acima da última confirmada. A
+    // intenção pedida durante a volta não sai no meio; sai uma vez, com o primeiro estado novo.
     expect(second.ofType(ROOM_CLIENT_MESSAGES.input)).toEqual([
-      { seq: 32, tick: 9, action: 'move', values: [0, 1] },
+      { seq: 32, tick: 9, action: 'move', values: [1, 0] },
+      { seq: 33, tick: 9, action: 'move', values: [0, 1] },
     ])
+    await session.close()
+  })
+
+  test('a última intenção de cada movimento volta à sala depois da queda: a soltura perdida não deixa o personagem andando', async () => {
+    const r = rig()
+    const session = await createHostSession(r.config)
+    const first = r.connections[0]!
+    first.emit(ROOM_SERVER_MESSAGES.snapshot, confirmedSnapshot({ tick: 5, lastInputSeq: 30 }))
+    // A criança segura a seta e solta logo antes de a borda cair: a soltura sai pelo socket que
+    // já morreu (a sala nunca a recebe) e o host só descobre a queda depois.
+    expect(session.bridge.sendInput({ action: 'move', values: [1, 0] })).toBe(true)
+    expect(session.bridge.sendInput({ action: 'move', values: [0, 0] })).toBe(true)
+    first.drop(1006)
+    await settle()
+    expect(session.status).toBe('connected')
+    const second = r.connections[1]!
+    // Antes do primeiro estado da volta, nada sai (a sequência vem dele).
+    expect(second.ofType(ROOM_CLIENT_MESSAGES.input)).toEqual([])
+    second.emit(ROOM_SERVER_MESSAGES.snapshot, confirmedSnapshot({ tick: 9, lastInputSeq: 31 }))
+    // Na volta, a sala recebe de novo a última intenção de cada movimento: a seta solta.
+    expect(second.ofType(ROOM_CLIENT_MESSAGES.input)).toEqual([
+      { seq: 33, tick: 9, action: 'move', values: [0, 0] },
+    ])
+    // Só uma vez por volta: os estados seguintes não repetem a intenção.
+    second.emit(ROOM_SERVER_MESSAGES.snapshot, confirmedSnapshot({ tick: 10, lastInputSeq: 32 }))
+    expect(second.ofType(ROOM_CLIENT_MESSAGES.input)).toHaveLength(1)
     await session.close()
   })
 
@@ -275,6 +303,31 @@ describe('host do navegador (MP-21): a sala online pela borda', () => {
       r.connections[0]!.drop(code)
       expect(await session.closed).toBe(reason)
       expect(r.admissions).toEqual([1])
+    }
+  })
+
+  test('fim do direito com a tela aberta: a recusa da sala antes do encerramento acaba como direito perdido', async () => {
+    // A sala tira a pessoa (expulsão, direito vencido, responsável que desaprova) ou acaba por
+    // direito do autor: recusa a vaga com o código do contrato e fecha a conexão como encerrada.
+    for (const code of ['SPACE_FORBIDDEN', 'ACCESS_ENDED', 'HOSTING_UNAVAILABLE']) {
+      const r = rig()
+      const session = await createHostSession(r.config)
+      r.connections[0]!.emit(ROOM_SERVER_MESSAGES.refused, { code, operationId: null })
+      r.connections[0]!.drop(ROOM_CLOSE_CODES.ended)
+      expect(await session.closed).toBe('access-ended')
+      expect(r.admissions).toEqual([1])
+    }
+    // A recusa de um pedido (com operação) ou outro código não muda o encerramento da sala.
+    for (const refusal of [
+      { code: 'SPACE_FORBIDDEN', operationId: 'op-1' },
+      { code: 'RATE_LIMITED', operationId: null },
+      { code: 'PUBLICATION_HIDDEN', operationId: null },
+    ]) {
+      const r = rig()
+      const session = await createHostSession(r.config)
+      r.connections[0]!.emit(ROOM_SERVER_MESSAGES.refused, refusal)
+      r.connections[0]!.drop(ROOM_CLOSE_CODES.ended)
+      expect(await session.closed).toBe('ended')
     }
   })
 
@@ -461,8 +514,10 @@ describe('host do navegador (MP-21): suspensão e volta da aba', () => {
       confirmedSnapshot({ tick: 9, lastInputSeq: 12 }),
     )
     expect(session.bridge.sendInput({ action: 'move', values: [0, 1] })).toBe(true)
+    // A direção pedida enquanto a aba estava suspensa chega com o primeiro estado da volta.
     expect(r.connections[1]!.ofType(ROOM_CLIENT_MESSAGES.input)).toEqual([
-      { seq: 13, tick: 9, action: 'move', values: [0, 1] },
+      { seq: 13, tick: 9, action: 'move', values: [1, 0] },
+      { seq: 14, tick: 9, action: 'move', values: [0, 1] },
     ])
     await session.close()
   })

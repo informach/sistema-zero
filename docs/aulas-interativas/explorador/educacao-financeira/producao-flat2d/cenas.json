@@ -302,7 +302,7 @@
     {
       "clipe": "olitef-explorador-fundamentos-a01-p02",
       "aula": 1,
-      "duracaoEstimadaS": 65,
+      "duracaoEstimadaS": 77,
       "elenco": ["helena", "debinha-crianca"],
       "cenario": "contas-pix",
       "objetos": [
@@ -460,7 +460,7 @@
           "ancora": "Agora é a sua vez!",
           "alvo": "caixa-conta",
           "mecanismo": "troca de estado",
-          "detalhe": "As dez fichas voltam à conta da família; a da lanchonete fica vazia, e um dedo desenhado mostra o toque numa ficha."
+          "detalhe": "A carteira e a livraria aparecem na ordem do jogo. O cursor indica uma ficha, depois Conferir. Em seguida aparecem Conta e Pix enviado. Por fim os cartões aparecem acima dos dois grupos vazios."
         },
         {
           "ancora": "Agora é a sua vez!",
@@ -469,12 +469,12 @@
           "expressao": "satisfeita"
         }
       ],
-      "terminaEm": "As duas contas lado a lado, as dez fichas na conta da família e o toque numa ficha, sem número escrito."
+      "terminaEm": "Cartões acima dos grupos Com dinheiro e Escambo, sem a classificação."
     },
     {
       "clipe": "olitef-explorador-fundamentos-a02-p01",
       "aula": 2,
-      "duracaoEstimadaS": 71,
+      "duracaoEstimadaS": 72,
       "elenco": ["helena", "debinha-crianca", "zappy"],
       "cenario": "mesa-dinheiro",
       "objetos": [
@@ -847,7 +847,7 @@
     {
       "clipe": "olitef-explorador-fundamentos-a02-p03",
       "aula": 2,
-      "duracaoEstimadaS": 62,
+      "duracaoEstimadaS": 68,
       "elenco": ["helena", "dede-crianca"],
       "cenario": "balcao-padaria",
       "objetos": ["pao", "etiqueta", "copo-suco", "bala", "moeda-real"],
@@ -987,7 +987,7 @@
           "ancora": "Agora é a sua vez!",
           "alvo": "etiqueta",
           "mecanismo": "troca de estado",
-          "detalhe": "As três etiquetas voltam a ficar viradas; ao lado, moedas soltas e o lugar do troco vazio."
+          "detalhe": "Os grupos de moedas e os dois valores aparecem sem as ligações. Em seguida, as fichas da padaria e o espaço do troco. Por último, os valores e as etiquetas."
         },
         {
           "ancora": "Agora é a sua vez!",
@@ -996,7 +996,7 @@
           "expressao": "satisfeita"
         }
       ],
-      "terminaEm": "Três etiquetas viradas na vitrine, as moedas soltas e o lugar do troco vazio."
+      "terminaEm": "Valores e etiquetas por combinar, sem ligações."
     },
     {
       "clipe": "olitef-explorador-fundamentos-a03-p01",

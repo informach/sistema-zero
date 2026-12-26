@@ -63,12 +63,12 @@ MOMENTO = {
         explanation='Primeiro, o grupo era de quem tem roda. A regra mudou para quem voa, e o avião entrou.',
     ),
     5: dict(
-        prompt='A torre amarela é mais alta que a azul. Verdadeiro ou falso?',
+        prompt='Compare as torres. Confira cada frase com atenção.',
         depois='Não é verdade que a torre amarela é mais alta que a azul. E agora?',
         hints=['Conte os blocos de cada torre.', 'Confira o resto da frase e depois troque a resposta.'],
         cena='torres', planos=[[1, 0]],
-        ajuste='Conte de novo: a amarela tem 3 blocos, e a azul tem 5.',
-        tente='A amarela não é mais alta. A frase diz isso mesmo. Então ela é verdadeira ou falsa?',
+        ajuste='Conte os blocos de cada cor. Qual torre vai mais alto?',
+        tente='Esconda o começo “não é verdade que”. Confira o resto. Depois inverta a resposta.',
         explanation='A torre azul é a mais alta. A frase era falsa e, com não é verdade que, ficou verdadeira.',
     ),
     7: dict(
@@ -100,12 +100,12 @@ MOMENTO = {
     ),
     12: dict(
         prompt='Você terminou de usar o tablet da turma. O que fazer antes de devolver?',
-        depois='O jogo pede um nome. Qual apelido não conta quem você é?',
-        hints=['A conta continua aberta quando a janela fecha?', 'Qual nome não diz a sua família nem a sua escola?'],
+        depois='O jogo pede um nome. Qual apelido dá menos pistas sobre você?',
+        hints=['Fechar a janela garante que você saiu da conta?', 'Qual nome não diz a sua família nem a sua escola?'],
         cena='sair', planos=[[1, 1]],
-        ajuste='A janela fechou, mas a conta ainda está aberta. O que falta?',
+        ajuste='A janela fechou. A conta pode continuar aberta. O que falta?',
         tente='Esse nome conta quem você é e onde estuda. Procure um apelido.',
-        explanation='A conta ficou fechada, e o apelido não conta quem você é. Seus desenhos continuam guardados.',
+        explanation='Você saiu da conta e escolheu um apelido sem seu nome nem sua escola.',
     ),
     3: dict(
         titulo='Cada máquina, um comando',
@@ -142,7 +142,7 @@ MOMENTO = {
 # O que pode acontecer quando a gente compartilha (aula 12).
 RETORNO_12 = [
     'Você respeitou a escolha da colega, e a foto dela não se espalha. O desenho foi para o mural.',
-    'Você parou e pediu ajuda. Com a senha guardada, ninguém entra na sua conta.',
+    'Você parou e pediu ajuda a um adulto de confiança sem mandar a senha.',
 ]
 
 

@@ -4,14 +4,18 @@ import { useEffect, useState } from 'react'
 import { ZappyOuvirButton } from '../../../zappy-ouvir-button'
 import { useFaiscaDrag } from '../faisca-game-kit'
 import art from '../vila/art.json'
+import moedas from './moedas-vila.json'
 import type { ExploradorGameProps } from './tipos'
+import trocas from './trocas-vila.json'
 import { useMoverFicha } from './use-mover-ficha'
 
 type Props = ExploradorGameProps<'aula_exp_financas'>
+const grupos = { ...trocas, ...moedas }
+const figuras = { ...art, ...grupos }
 function imagem(nome: string) {
-  const svg = Object.hasOwn(art, nome) ? art[nome as keyof typeof art] : art.wallet
+  const svg = Object.hasOwn(figuras, nome) ? figuras[nome as keyof typeof figuras] : art.wallet
   if (svg.startsWith('data:image/webp;base64,')) return svg
-  return 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg)
+  return `data:image/svg+xml;charset=utf-8,${encodeURIComponent(svg)}`
 }
 const moeda = imagem('coin')
 
@@ -162,7 +166,7 @@ export function AulaExpFinancas({ play, config, marks, disabled, onPlay, onDecid
                       key={i}
                       data-ficha={i}
                       data-demo={demo === 1 && i === 0}
-                      aria-label={(lado ? 'Devolver' : 'Mover') + ' ficha ' + (i + 1)}
+                      aria-label={`${lado ? 'Devolver' : 'Mover'} ficha ${i + 1}`}
                       {...drag.bind(String(i), travado)}
                       onClick={drag.tap(() => mover(i, 1 - lado))}
                     >
@@ -190,7 +194,14 @@ export function AulaExpFinancas({ play, config, marks, disabled, onPlay, onDecid
                   onClick={drag.tap(() => selecionar(i === escolha ? null : i))}
                 >
                   {rever(i) ? <X aria-hidden /> : pecas[i] !== -1 && <ArrowRight aria-hidden />}
-                  {figura(i) && <img src={imagem(figura(i) ?? '')} alt="" draggable={false} />}
+                  {figura(i) && (
+                    <img
+                      data-dupla={Object.hasOwn(grupos, figura(i) ?? '')}
+                      src={imagem(figura(i) ?? '')}
+                      alt=""
+                      draggable={false}
+                    />
+                  )}
                   {nome}
                   {rever(i) && <span className="sr-only"> Reveja este cartão.</span>}
                 </button>
@@ -204,9 +215,9 @@ export function AulaExpFinancas({ play, config, marks, disabled, onPlay, onDecid
                 key={nome}
                 data-fg-drop={destino}
                 disabled={travado}
-                aria-label={nome}
+                aria-label={segunda ? `Grupo ${nome}` : nome}
                 aria-description={
-                  t.itens.filter((_, i) => pecas[i] === destino).join(', ') || 'Grupo vazio'
+                  cartoes.filter((_, i) => pecas[i] === destino).join(', ') || 'Grupo vazio'
                 }
                 onClick={() => {
                   if (escolha !== null) mover(escolha, destino)

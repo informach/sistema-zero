@@ -84,6 +84,10 @@
     gap: 6px;
     min-width: 0;
   }
+  .ex-fin .ex-cartoes img[data-dupla="true"] {
+    width: clamp(102px, 36cqw, 142px);
+    height: clamp(44px, 14cqw, 56px);
+  }
   .ex-fin .ex-cartoes img {
     width: 44px;
     height: 44px;

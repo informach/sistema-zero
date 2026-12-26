@@ -110,9 +110,9 @@ AULAS = {
             L('uma, duas, três, quatro fichas saem da conta da família', 'comparação', 'Um número grande conta na tela, e uma ficha por número falado percorre a seta e acende ao chegar à conta da lanchonete. Origem e chegada sempre à vista; nada se duplica.', 'a avó segura o celular; Debinha `contar-dedos`, no ritmo da contagem', 'fichas que ficam', 'pagar por Pix', 'ficha', 'trajeto'),
             L('Quem guarda o registro dessas contas é o banco', 'conjunto', 'O prédio do banco aparece atrás das duas caixas, sem logotipo.', 'Helena volta, `apresentar`', 'contas', 'nomear quem guarda', 'predio-banco', 'aparecer', pose='apresentar'),
             L('O celular só levou a ordem', 'médio', 'O celular aparece pequeno, com uma setinha só até o banco; a avó cobre a tela com a mão ao digitar.', 'Helena `apontar-d` para o celular', 'contas', 'o celular não cria dinheiro', 'celular', 'troca de estado', pose='apontar-d'),
-            L('Agora é a sua vez!', 'comparação', 'As dez fichas voltam à conta da família; a da lanchonete fica vazia, e um dedo desenhado mostra o toque numa ficha.', 'Helena `apresentar`, expressão `satisfeita`, olhando para a câmera', 'tudo', 'passar a vez', 'caixa-conta', 'troca de estado', pose='apresentar'),
+            L('Agora é a sua vez!', 'comparação', 'A carteira e a livraria aparecem na ordem do jogo. O cursor indica uma ficha, depois Conferir. Em seguida aparecem Conta e Pix enviado. Por fim os cartões aparecem acima dos dois grupos vazios.', 'Helena `apresentar`, expressão `satisfeita`, olhando para a câmera', 'tudo', 'passar a vez', 'caixa-conta', 'troca de estado', pose='apresentar'),
         ],
-        termina='As duas contas lado a lado, as dez fichas na conta da família e o toque numa ficha, sem número escrito.'),
+        termina='Cartões acima dos grupos Com dinheiro e Escambo, sem a classificação.'),
     }),
 2: dict(
     objetivo='Reconhecer as cédulas e as moedas do real, juntar moedas que valem o mesmo e montar o troco a partir do preço.',
@@ -164,9 +164,9 @@ AULAS = {
             L('Quanto custa o suco? Diga em voz alta.', 'comparação', 'A etiqueta R$ 2,50 parada, com as duas partes acesas. **Pausa de 4 s.**', 'Helena `escuta`, expressão `curiosa`; Dedé `pensar`', 'tudo', 'participação: ler o preço', 'etiqueta', 'lugar vazio pulsando', pose='escuta', pausa=4),
             L('Dois reais e cinquenta centavos!', 'comparação', 'As duas moedas de 1 real e a de 50 centavos acendem, uma por vez.', 'Helena `apresentar`, expressão `satisfeita`; Dedé `comemorar`', 'etiqueta', 'conferir', 'moeda-real', 'contar', pose='apresentar'),
             L('Nela está escrito zero vírgula cinquenta', 'próximo', 'A etiqueta da bala vira: R$ 0,50, com uma moeda de 50 centavos ao lado.', 'Helena `apontar-d`, expressão `atencao`', 'bala', 'só centavos', 'bala', 'aparecer', pose='apontar-d', plano_alvo='etiqueta da bala'),
-            L('Agora é a sua vez!', 'comparação', 'As três etiquetas voltam a ficar viradas; ao lado, moedas soltas e o lugar do troco vazio.', 'Helena `apresentar`, expressão `satisfeita`, olhando para a câmera', 'tudo', 'passar a vez', 'etiqueta', 'troca de estado', pose='apresentar'),
+            L('Agora é a sua vez!', 'comparação', 'Os grupos de moedas e os dois valores aparecem sem as ligações. Em seguida, as fichas da padaria e o espaço do troco. Por último, os valores e as etiquetas.', 'Helena `apresentar`, expressão `satisfeita`, olhando para a câmera', 'tudo', 'passar a vez', 'etiqueta', 'troca de estado', pose='apresentar'),
         ],
-        termina='Três etiquetas viradas na vitrine, as moedas soltas e o lugar do troco vazio.'),
+        termina='Valores e etiquetas por combinar, sem ligações.'),
     }),
 3: dict(
     objetivo='Escolher pelo que protege agora e anotar o que entrou e o que saiu até reconhecer o saldo.',

@@ -42,8 +42,9 @@ export default defineConfig({
         // A sala online precisa do BFF, da borda e do serviço de salas do ensaio (job próprio:
         // `playwright.multiplayer-online.config.ts`); as telas da criança, também o Auth e o app
         // Kids (`playwright.multiplayer-online-kids.config.ts`); a sala da turma, também o Members das
-        // aulas e o armazenamento S3 (`playwright.multiplayer-online-school.config.ts`).
-        /multiplayer-editor-online(?:-kids|-school)?\.spec\.ts/,
+        // aulas e o armazenamento S3 (`playwright.multiplayer-online-school.config.ts`); turnos e ação
+        // dos cinco motores, `playwright.multiplayer-online-modes.config.ts`.
+        /multiplayer-editor-online(?:-kids|-school|-modes)?\.spec\.ts/,
         // A ponte da sala online (MP-21), na mesma pilha do ensaio online.
         /multiplayer-online-bridge\.spec\.ts/,
         // MP-57: os aparelhos com toque e as redes emuladas, na mesma pilha das telas da criança

@@ -58,7 +58,7 @@ O vídeo 1 ensina a conferir uma frase olhando a cena, com o joinha para cima e 
 
 ### Aula 6 · Teatro de bolso (EF03CO03)
 
-A decomposição é ensinada com o sapo na lagoa: primeiro o lugar (lagoa ou neve, aponte), depois o movimento (mostre com a mão), e no fim as duas partes se juntam, com a mochila como analogia. O vídeo 2 mostra a vantagem de ter partes: o sapo que dorme troca só o movimento, e o sapo que patina na neve fica para a criança decidir quantas partes trocam. Isso é o que o Guia pede em "Dividir um pequeno projeto" e o que a BNCC.md da aula observa ("Explicar qual parte mudaria para outra história"). Títulos: O sapo na lagoa e Uma parte muda.
+A decomposição é ensinada com o sapo na lagoa: primeiro o lugar (lagoa ou neve, aponte), depois o movimento (mostre com a mão), e no fim as duas partes se juntam, com a mochila como analogia. O vídeo 2 mostra a vantagem de ter partes: o sapo que dorme troca só o movimento, e o sapo que patina numa pista de gelo fica para a criança decidir quantas partes trocam. Isso é o que o Guia pede em "Dividir um pequeno projeto" e o que a BNCC.md da aula observa ("Explicar qual parte mudaria para outra história"). Títulos: O sapo na lagoa e Uma parte muda. Na atividade, uma estrela marca o destino do barco e do balão. Verifique se a criança vê onde o personagem precisa chegar antes de escolher Atravessar ou Subir.
 
 ### Aula 7 · Aparelho ou programa? (EF02CO04, EF02CO05)
 

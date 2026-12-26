@@ -95,6 +95,10 @@ export async function montar(id: string, plan?: Plan, previousDir?: string) {
       shapes.push('joinha-cima', 'joinha-baixo')
     if (side === 'd' && plan?.r.gestos.some((g) => g.ator === who && g.pose === 'dedos-andando'))
       shapes.push('passinhos')
+    if (side === 'd' && plan?.r.gestos.some((g) => g.ator === who && g.pose === 'mostrar-dois'))
+      shapes.push('dois')
+    if (side === 'd' && plan?.r.gestos.some((g) => g.ator === who && g.pose === 'mostrar-quatro'))
+      shapes.push('quatro')
     if (plan?.r.gestos.some((g) => g.ator === who && g.pose === 'telhado')) shapes.push('teto')
     return shapes
   }
@@ -114,7 +118,7 @@ export async function montar(id: string, plan?: Plan, previousDir?: string) {
         `<g data-hand="joinha-${dir}" style="display:none"><g transform="scale(${flip} 1)"><path d="M-8-5Q0-7 8-5C10 1 17 4 23 4C28 4 29 9 25 12C22 14 18 14 14 13L14 23Q14 29 8 28Q4 31 0 29Q-5 30-7 27Q-12 27-12 21L-12 10Q-12 6-8 2Z" fill="${skin}"/><path d="M8 28Q6 26 6 21M0 29L0 22M-7 27L-6 21M14 13Q11 13 8 12" fill="none" stroke="#a5583b" stroke-width="1.1" stroke-linecap="round" opacity=".64"/></g></g>`
       source = source.replace(anchor, '$1' + thumb('cima', 1) + thumb('baixo', -1))
     }
-    if (handsFor(who, 'd').includes('passinhos') || handsFor(who, 'd').includes('teto')) {
+    if (handsFor(who, 'd').some((hand) => ['passinhos', 'teto', 'dois', 'quatro'].includes(hand))) {
       const skin = source.match(
         /data-hand-anatomy="d"[^>]*><g data-hand="open"><path [^>]*fill="(#[a-fA-F0-9]+)"/,
       )?.[1]
@@ -123,6 +127,11 @@ export async function montar(id: string, plan?: Plan, previousDir?: string) {
         const hands = handsFor(who, side)
         if (hands.includes('teto'))
           tag += `<g data-hand="teto" style="display:none"><g transform="rotate(-13)"><path d="M-8-5H8L10 14L7 38Q6 43 2 43Q-1 46-4 42Q-7 42-8 37L-9 22Q-15 22-14 17L-10 8Z" fill="${skin}"/><path d="M-4 40L-4 23M2 41L2 22M-9 21L-6 14" fill="none" stroke="#ad654c" stroke-width="1.1" opacity=".7" stroke-linecap="round"/></g></g>`
+        // A ponta do indicador e a do médio se separam. O polegar repousa nos dedos recolhidos.
+        if (hands.includes('dois'))
+          tag += `<g data-hand="dois" style="display:none"><path d="M-9-7H9L11 5Q17 11 12 21L18 39C19 45 12 47 10 41L3 25Q2 23 1 25L-3 43C-4 49-12 48-11 42L-8 25Q-13 28-15 23Q-19 23-18 16L-15 10Q-14 7-10 6Z" fill="${skin}"/><path d="M12 19Q13 14 8 13L-1 11Q-6 11-5 16L-1 19 4 20M-8 25Q-5 24-7 19L-9 15M-15 23Q-12 23-13 19L-14 15" stroke="#ac674b" stroke-width="1.15" stroke-linecap="round" fill="none" opacity=".76"/></g>`
+        if (hands.includes('quatro'))
+          tag += `<g data-hand="quatro" style="display:none"><path d="M-9-7H9L12 9Q14 15 10 20L14 37C15 42 8 44 7 38L3 23L4 42C4 47-3 47-3 42L-4 23L-7 39C-8 44-15 43-14 38L-11 22L-16 33C-19 37-24 34-22 29L-15 13Q-11 4-9-7Z" fill="${skin}"/><path d="M11 9Q7 7-4 12C-10 15-6 20-1 19L7 17M-8 5Q-3 8 0 7" stroke="#ac674b" stroke-width="1.15" stroke-linecap="round" fill="none" opacity=".76"/></g>`
         if (hands.includes('passinhos'))
           tag += `<g data-hand="passinhos" style="display:none"><g transform="rotate(90)"><path d="M-6-11H10Q20-11 20 1V12Q21 19 16 19H0Q-4 20-6 16L-7 11Q-18 10-14 4Z" fill="${skin}"/><g data-part="passo-a"><path d="M-5 11H4L3 35Q2 41-3 39Q-6 38-6 35Z" fill="${skin}"/></g><g data-part="passo-b"><path d="M7 10H16L18 37Q17 42 13 41Q10 41 9 37Z" fill="${skin}"/></g><path d="M-9 10Q-3 10-1 5M3 20L5 15M7 20L6 15" fill="none" stroke="#ad654c" stroke-width="1.1" opacity=".7" stroke-linecap="round"/></g></g>`
         return tag
@@ -654,6 +663,37 @@ export async function montar(id: string, plan?: Plan, previousDir?: string) {
           fromClap = fromLift = false
           continue
         }
+        if (event.pose === 'pulo-com-a-mao') {
+          // O braço voltado ao palco imita dois saltos. A mão sobe, avança e pousa.
+          const actor = plan?.r.atores.find((a) => a.id === person)
+          const active = side === ((actor?.x ?? 0) < 960 ? 'd' : 'e')
+          const sign = side === 'd' ? -1 : 1
+          const span = event.seconds! - 0.27
+          const hops = Math.max(1, Math.round(span / 1.45))
+          for (const [i, part] of [arm, fore].entries()) {
+            const wave: Key[] = [[t - 0.22, prev[i]!]]
+            for (let j = 0; j < hops; j++) {
+              const start = t + (j * span) / hops
+              const len = span / hops
+              if (active) {
+                wave.push(
+                  [start, sign * (i ? 56 : 15)],
+                  [start + len * 0.36, sign * (i ? 82 : 35)],
+                  [start + len * 0.75, sign * (i ? 24 : 47)],
+                )
+              }
+            }
+            prev[i] = active ? sign * (i ? 56 : 15) : 0
+            wave.push([t + span, prev[i]!])
+            key(part.id, 'rotation', wave)
+          }
+          for (const shape of shapes)
+            key(node(person + '-' + shape + '-' + side).id, 'opacity', [
+              [t - 0.2, shape === 'open' ? 100 : 0],
+            ])
+          fromClap = fromLift = false
+          continue
+        }
         if (event.pose === 'bater-asas') {
           // Ombros abrem juntos. O antebraço acompanha com pequeno atraso.
           const span = event.seconds! - 0.27
@@ -710,8 +750,8 @@ export async function montar(id: string, plan?: Plan, previousDir?: string) {
           shoulder = side === 'd' ? -28 : 45
           elbow = side === 'd' ? -17 : 50
         }
-        if (event.pose === 'mao-pare' && side === 'd') {
-          hand = 'alto'
+        if (['mao-pare', 'mostrar-dois', 'mostrar-quatro'].includes(event.pose) && side === 'd') {
+          hand = event.pose === 'mao-pare' ? 'alto' : event.pose.slice('mostrar-'.length)
           shoulder = -63
           elbow = -112
         }
@@ -781,8 +821,8 @@ export async function montar(id: string, plan?: Plan, previousDir?: string) {
             [t + 0.13, pose.palmRotation],
             [clapTime(7), spread],
           ])
-        } else if (hand === 'alto') {
-          const palm = node(person + '-alto-' + side)
+        } else if (['alto', 'dois', 'quatro'].includes(hand)) {
+          const palm = node(person + '-' + hand + '-' + side)
           Object.assign(palm.transform, { px: 0, py: 0 })
           key(palm.id, 'rotation', [
             [t - 0.18, 0],
@@ -846,7 +886,7 @@ export async function montar(id: string, plan?: Plan, previousDir?: string) {
                   ? 0.27
                   : fromClap && hand === 'open'
                     ? 0.12
-                    : hand === 'alto'
+                    : ['alto', 'dois', 'quatro'].includes(hand)
                       ? 0.16
                       : 0.06),
               shape === hand ? 100 : 0,

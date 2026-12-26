@@ -1,0 +1,361 @@
+{
+  "versao": 1,
+  "cenario": "clube-sala",
+  "esperaViva": true,
+  "atores": [
+    {
+      "id": "helena",
+      "x": 235,
+      "y": 133,
+      "escala": 1.14
+    },
+    {
+      "id": "dede-crianca",
+      "x": 1607,
+      "y": 207,
+      "escala": 1,
+      "de": "O Dedé está",
+      "ate": "Agora apareceu"
+    }
+  ],
+  "pecas": [
+    {
+      "arte": "clube-mur-cadeado",
+      "id": "protegido",
+      "x": 816,
+      "y": 247,
+      "escala": 1.88,
+      "ate": "O Dedé está"
+    },
+    {
+      "arte": "clube-mur-tela",
+      "id": "aberto",
+      "x": 613,
+      "y": 251,
+      "escala": 1,
+      "de": "O Dedé está",
+      "ate": "Endereço senha"
+    },
+    {
+      "arte": "clube-mur-jogo",
+      "id": "jogo",
+      "x": 678,
+      "y": 308,
+      "escala": 1,
+      "de": "O Dedé está",
+      "ate": "chega uma mensagem"
+    },
+    {
+      "arte": "clube-mur-recado",
+      "id": "recado",
+      "x": 670,
+      "y": 339,
+      "escala": 1,
+      "de": "chega uma mensagem",
+      "ate": "Endereço senha"
+    },
+    {
+      "arte": "clube-mur-alarme",
+      "id": "alarme",
+      "x": 1255,
+      "y": 161,
+      "escala": 1,
+      "de": "Opa cuidado",
+      "ate": "Endereço senha"
+    },
+    {
+      "arte": "clube-mur-casa",
+      "id": "lar",
+      "x": 530,
+      "y": 348,
+      "escala": 0.9,
+      "de": "Endereço senha",
+      "ate": "Com o endereço"
+    },
+    {
+      "arte": "clube-mur-chave",
+      "id": "segredo",
+      "x": 779,
+      "y": 394,
+      "escala": 0.87,
+      "de": "senha foto",
+      "ate": "Com o endereço"
+    },
+    {
+      "arte": "clube-mur-dede",
+      "id": "retrato",
+      "x": 1041,
+      "y": 342,
+      "escala": 0.54,
+      "de": "foto e o nome",
+      "ate": "Com o endereço"
+    },
+    {
+      "arte": "clube-mur-escola",
+      "id": "escola",
+      "x": 1276,
+      "y": 352,
+      "escala": 0.88,
+      "de": "o nome da sua escola",
+      "ate": "Com o endereço"
+    },
+    {
+      "arte": "clube-mur-casa",
+      "id": "casa",
+      "x": 854,
+      "y": 216,
+      "escala": 1.49,
+      "de": "Com o endereço",
+      "ate": "Se pedirem"
+    },
+    {
+      "arte": "clube-mur-parar",
+      "id": "parar",
+      "x": 592,
+      "y": 337,
+      "escala": 1,
+      "de": "você para",
+      "ate": "O Dedé fez"
+    },
+    {
+      "arte": "clube-mur-balao",
+      "id": "balao",
+      "x": 904,
+      "y": 387,
+      "escala": 0.43,
+      "de": "não responde",
+      "ate": "O Dedé fez"
+    },
+    {
+      "arte": "clube-mur-risco",
+      "id": "risco",
+      "x": 917,
+      "y": 349,
+      "escala": 0.84,
+      "de": {
+        "fala": "não responde",
+        "offset": 0.37,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": "O Dedé fez"
+    },
+    {
+      "arte": "clube-mur-prof",
+      "id": "prof",
+      "x": 1232,
+      "y": 327,
+      "escala": 0.9,
+      "de": "chama um adulto",
+      "ate": "O Dedé fez"
+    },
+    {
+      "arte": "clube-mur-parar",
+      "id": "pare",
+      "x": 787,
+      "y": 276,
+      "escala": 1.32,
+      "de": "Mostre comigo",
+      "ate": {
+        "fala": "Muito bem",
+        "offset": 0.37,
+        "vez": 1,
+        "fim": false
+      }
+    },
+    {
+      "arte": "clube-mur-outra",
+      "id": "outra",
+      "x": 755,
+      "y": 356,
+      "escala": 1,
+      "de": "quem é um adulto",
+      "ate": {
+        "fala": "Pode ser alguém",
+        "offset": 0.34,
+        "vez": 1,
+        "fim": false
+      }
+    },
+    {
+      "arte": "clube-mur-grupo",
+      "id": "grupo",
+      "x": 633,
+      "y": 299,
+      "escala": 1.06,
+      "de": {
+        "fala": "Pode ser alguém",
+        "offset": 0.34,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": "Agora apareceu"
+    },
+    {
+      "arte": "clube-mur-prof",
+      "id": "escolha",
+      "x": 1076,
+      "y": 271,
+      "escala": 1,
+      "de": "ou a sua professora",
+      "ate": "Agora apareceu"
+    },
+    {
+      "arte": "clube-duas-escolhas",
+      "id": "duas-escolhas",
+      "x": 554,
+      "y": 422,
+      "escala": 1,
+      "de": "Agora apareceu"
+    },
+    {
+      "arte": "clube-mur-senha",
+      "id": "senha",
+      "x": 1093,
+      "y": 386,
+      "escala": 0.68,
+      "de": "Agora apareceu"
+    }
+  ],
+  "camera": [
+    {
+      "alvo": "aberto",
+      "plano": "detalhe",
+      "zoom": 1.75,
+      "centroX": 995,
+      "centroY": 463,
+      "entradaS": 0,
+      "saidaS": 0,
+      "de": "chega uma mensagem",
+      "ate": "Opa cuidado",
+      "compor": [
+        {
+          "ids": ["helena", "dede-crianca"],
+          "ocultar": true,
+          "firme": true
+        }
+      ]
+    },
+    {
+      "alvo": "lar",
+      "plano": "detalhe",
+      "zoom": 1.57,
+      "centroX": 996,
+      "centroY": 458,
+      "entradaS": 0,
+      "saidaS": 0,
+      "de": "Endereço senha",
+      "ate": "Com o endereço",
+      "compor": [
+        {
+          "ids": ["helena", "dede-crianca"],
+          "ocultar": true,
+          "firme": true
+        }
+      ]
+    },
+    {
+      "alvo": "helena",
+      "plano": "medio-da-professora",
+      "zoom": 1.23,
+      "centroX": 785,
+      "centroY": 478,
+      "entradaS": 0,
+      "saidaS": 0,
+      "de": "Agora apareceu"
+    }
+  ],
+  "gestos": [
+    {
+      "ator": "helena",
+      "em": "Opa cuidado",
+      "pose": "mao-pare",
+      "segundos": 1.52
+    },
+    {
+      "ator": "dede-crianca",
+      "em": "parou e me chamou",
+      "pose": "mao-pare",
+      "segundos": 1.35
+    },
+    {
+      "ator": "helena",
+      "em": "O Dedé fez",
+      "pose": "apresentar",
+      "segundos": 1.32
+    },
+    {
+      "ator": "helena",
+      "em": {
+        "fala": "Mostre comigo",
+        "offset": 0.28,
+        "vez": 1,
+        "fim": false
+      },
+      "pose": "mao-pare",
+      "segundos": 3.65,
+      "junto": true
+    },
+    {
+      "ator": "dede-crianca",
+      "em": {
+        "fala": "Mostre comigo a mão de pare",
+        "offset": 0.16,
+        "vez": 1,
+        "fim": true
+      },
+      "pose": "mao-pare",
+      "segundos": 2.46,
+      "junto": true
+    },
+    {
+      "ator": "helena",
+      "em": "quem é um adulto",
+      "pose": "escuta",
+      "segundos": 2.76,
+      "junto": true
+    },
+    {
+      "ator": "helena",
+      "em": "Agora apareceu",
+      "pose": "apresentar",
+      "segundos": 1.7
+    }
+  ],
+  "situacoes": [
+    {
+      "acao": "Ver o jogo do Dedé.",
+      "ilustracao": "jogo"
+    },
+    {
+      "acao": "Reconhecer o pedido de endereço.",
+      "ilustracao": "recado"
+    },
+    {
+      "acao": "Identificar informações pessoais.",
+      "ilustracao": "segredo"
+    },
+    {
+      "acao": "Parar sem responder.",
+      "ilustracao": "parar"
+    },
+    {
+      "acao": "Pedir ajuda.",
+      "ilustracao": "prof"
+    },
+    {
+      "acao": "Ensaiar o gesto junto com o Dedé.",
+      "ilustracao": "pare"
+    },
+    {
+      "acao": "Identificar o pedido do jogo.",
+      "ilustracao": "senha"
+    }
+  ],
+  "dialogos": [],
+  "som": {
+    "ambiente": "jardim",
+    "volume": 0.38,
+    "efeitos": []
+  }
+}

@@ -178,18 +178,17 @@ const ROTEIROS = {
 await runKidsComponentBrowser(
   {
     entry: 'tests/fixtures/espaco-browser.tsx',
+    emPartes: true,
     artifacts: 'espaco',
     sessionId: '33333333-3333-4333-8333-333333333333',
-    api: (_req, _url, send) => send({ error: { code: 'NOT_USED' } }, 404),
+    api: pecas3dDeMentira,
   },
-  async (navegador) => {
-    await pecas3dDeMentira(navegador.page)
-    await percorrerTelas(
+  (navegador) =>
+    percorrerTelas(
       navegador,
       Object.entries(ROTEIROS).flatMap(([faixa, lista]) =>
         lista.map((roteiro) => [faixa, ...roteiro]),
       ),
-    )
-  },
+    ),
 )
 console.log('O Meu espaço conferido no navegador.')

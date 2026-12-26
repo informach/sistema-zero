@@ -224,6 +224,7 @@ test('CI and deployment budgets preserve individual proofs and other job deadlin
     'studio-e2e-firefox-webgl': 20,
     'studio-e2e-webkit': 20,
     'multiplayer-online-browser': 75,
+    'multiplayer-online-modos': 75,
     'multiplayer-python-browser': 90,
     'members-image': 25,
     'molda-cenarios-e2e': 25,

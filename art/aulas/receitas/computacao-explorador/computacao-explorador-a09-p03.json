@@ -1,0 +1,408 @@
+{
+  "versao": 1,
+  "cenario": "clube-sala",
+  "esperaViva": true,
+  "atores": [
+    {
+      "id": "helena",
+      "x": 235,
+      "y": 133,
+      "escala": 1.14
+    },
+    {
+      "id": "debinha-crianca",
+      "x": 1640,
+      "y": 190,
+      "escala": 1,
+      "de": "A Debinha olha",
+      "ate": "Já no calendário"
+    }
+  ],
+  "pecas": [
+    {
+      "arte": "clube-reg-foto",
+      "id": "foto-inicial",
+      "x": 599,
+      "y": 202,
+      "escala": 1,
+      "ate": "De bem perto"
+    },
+    {
+      "arte": "clube-reg-lupa",
+      "id": "lupa",
+      "x": 1077,
+      "y": 397,
+      "escala": 1,
+      "de": "com uma lupa",
+      "ate": "De bem perto",
+      "mover": [
+        {
+          "em": {
+            "fala": "com uma lupa",
+            "offset": 0.15,
+            "vez": 1,
+            "fim": false
+          },
+          "x": 788,
+          "y": 384,
+          "duracao": 0.76,
+          "arco": 0
+        }
+      ]
+    },
+    {
+      "arte": "clube-reg-grade",
+      "id": "grade",
+      "x": 658,
+      "y": 242,
+      "escala": 1.1,
+      "de": "De bem perto",
+      "ate": "De longe"
+    },
+    {
+      "arte": "clube-reg-pixel",
+      "id": "pixel",
+      "x": 905.5,
+      "y": 412.5,
+      "escala": 1.1,
+      "de": "Cada um tem",
+      "ate": "De longe"
+    },
+    {
+      "arte": "clube-reg-foto",
+      "id": "foto-longe",
+      "x": 599,
+      "y": 202,
+      "escala": 1,
+      "de": "De longe",
+      "ate": "Já no calendário"
+    },
+    {
+      "arte": "clube-reg-data",
+      "id": "data",
+      "x": 647,
+      "y": 191,
+      "escala": 1,
+      "de": "Já no calendário",
+      "ate": "Agora é sua vez"
+    },
+    {
+      "arte": "clube-reg-vazio",
+      "id": "duvida-0",
+      "x": 643,
+      "y": 372,
+      "escala": 1,
+      "de": "Primeiro o dia",
+      "ate": "A festa foi"
+    },
+    {
+      "arte": "clube-reg-vazio",
+      "id": "duvida-1",
+      "x": 880,
+      "y": 372,
+      "escala": 1,
+      "de": "depois o mês",
+      "ate": "sete do mês quatro"
+    },
+    {
+      "arte": "clube-reg-vazio",
+      "id": "duvida-2",
+      "x": 1154,
+      "y": 372,
+      "escala": 1,
+      "de": "por último o ano",
+      "ate": {
+        "fala": "último o ano",
+        "offset": 0.8,
+        "vez": 1,
+        "fim": false
+      }
+    },
+    {
+      "arte": "clube-reg-2027",
+      "id": "ano",
+      "x": 1154,
+      "y": 372,
+      "escala": 1,
+      "de": {
+        "fala": "último o ano",
+        "offset": 0.8,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": "Agora é sua vez"
+    },
+    {
+      "arte": "clube-reg-07",
+      "id": "dia-sete",
+      "x": 643,
+      "y": 372,
+      "escala": 1,
+      "de": "A festa foi",
+      "ate": "Agora é sua vez",
+      "mover": [
+        {
+          "em": {
+            "fala": "Dia quatro do mês sete",
+            "offset": 0.32,
+            "vez": 1,
+            "fim": false
+          },
+          "x": 880,
+          "y": 372,
+          "duracao": 0.69,
+          "arco": 113
+        }
+      ]
+    },
+    {
+      "arte": "clube-reg-04",
+      "id": "mes-quatro",
+      "x": 880,
+      "y": 372,
+      "escala": 1,
+      "de": "sete do mês quatro",
+      "ate": "Agora é sua vez",
+      "mover": [
+        {
+          "em": {
+            "fala": "Dia quatro do mês sete",
+            "offset": 0.32,
+            "vez": 1,
+            "fim": false
+          },
+          "x": 643,
+          "y": 372,
+          "duracao": 0.69,
+          "arco": -112
+        }
+      ]
+    },
+    {
+      "arte": "clube-reg-grade",
+      "id": "foto-mudar",
+      "x": 790,
+      "y": 570,
+      "escala": 0.93,
+      "de": "E se um pixel",
+      "ate": "Agora é sua vez"
+    },
+    {
+      "arte": "clube-reg-troca",
+      "id": "cor-nova",
+      "x": 1010.4100000000001,
+      "y": 725.31,
+      "escala": 0.93,
+      "de": {
+        "fala": "A foto a data",
+        "offset": 0.31,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": "Agora é sua vez",
+      "seca": true
+    },
+    {
+      "arte": "clube-reg-coracao",
+      "id": "coracao",
+      "x": 553,
+      "y": 331,
+      "escala": 0.95,
+      "de": "Agora é sua vez"
+    },
+    {
+      "arte": "clube-reg-data",
+      "id": "feira",
+      "x": 1018,
+      "y": 335,
+      "escala": 0.81,
+      "de": "Depois marque"
+    },
+    {
+      "arte": "clube-reg-vazio",
+      "id": "campo-0",
+      "x": 1014.76,
+      "y": 482,
+      "escala": 0.81,
+      "de": "Depois marque"
+    },
+    {
+      "arte": "clube-reg-vazio",
+      "id": "campo-1",
+      "x": 1206.73,
+      "y": 482,
+      "escala": 0.81,
+      "de": "Depois marque"
+    },
+    {
+      "arte": "clube-reg-2027",
+      "id": "campo-2",
+      "x": 1428.67,
+      "y": 482,
+      "escala": 0.81,
+      "de": "Depois marque"
+    }
+  ],
+  "camera": [
+    {
+      "alvo": "grade",
+      "plano": "detalhe",
+      "zoom": 2.34,
+      "centroX": 958,
+      "centroY": 438,
+      "entradaS": 0,
+      "saidaS": 0,
+      "de": "De bem perto",
+      "ate": "De longe",
+      "compor": [
+        {
+          "ids": ["helena", "debinha-crianca"],
+          "ocultar": true,
+          "firme": true
+        }
+      ]
+    },
+    {
+      "alvo": "data",
+      "plano": "detalhe",
+      "zoom": 1.73,
+      "centroX": 1058,
+      "centroY": 413,
+      "entradaS": 0,
+      "saidaS": 0,
+      "de": "Já no calendário",
+      "ate": "Se eu trocar",
+      "compor": [
+        {
+          "ids": ["helena", "debinha-crianca"],
+          "ocultar": true,
+          "firme": true
+        }
+      ]
+    },
+    {
+      "alvo": "foto-mudar",
+      "plano": "detalhe",
+      "zoom": 1.37,
+      "centroX": 1053,
+      "centroY": 528,
+      "entradaS": 0,
+      "saidaS": 0,
+      "de": {
+        "fala": "A foto a data",
+        "offset": 0.31,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": "Agora é sua vez",
+      "compor": [
+        {
+          "ids": ["helena", "debinha-crianca"],
+          "ocultar": true,
+          "firme": true
+        }
+      ]
+    },
+    {
+      "alvo": "feira",
+      "plano": "detalhe",
+      "zoom": 1.51,
+      "centroX": 1102,
+      "centroY": 522,
+      "entradaS": 0,
+      "saidaS": 0,
+      "de": "Atenção é dia",
+      "compor": [
+        {
+          "ids": ["helena", "debinha-crianca"],
+          "ocultar": true,
+          "firme": true
+        }
+      ]
+    }
+  ],
+  "gestos": [
+    {
+      "ator": "debinha-crianca",
+      "em": {
+        "fala": "A Debinha olha",
+        "offset": 0.26,
+        "vez": 1,
+        "fim": false
+      },
+      "pose": "pensar",
+      "segundos": 1.68
+    },
+    {
+      "ator": "debinha-crianca",
+      "em": {
+        "fala": "De longe",
+        "offset": 0.23,
+        "vez": 1,
+        "fim": false
+      },
+      "pose": "apresentar",
+      "segundos": 1.36
+    },
+    {
+      "ator": "helena",
+      "em": "que dia vira",
+      "pose": "escuta",
+      "segundos": 2.2,
+      "junto": true
+    },
+    {
+      "ator": "helena",
+      "em": "o que muda",
+      "pose": "pensar",
+      "segundos": 2.7,
+      "junto": true
+    },
+    {
+      "ator": "helena",
+      "em": "Escolha a cor",
+      "pose": "apresentar",
+      "segundos": 1.64
+    }
+  ],
+  "situacoes": [
+    {
+      "acao": "Ampliar o bolo da foto.",
+      "ilustracao": "lupa"
+    },
+    {
+      "acao": "Ver os pixels.",
+      "ilustracao": "grade"
+    },
+    {
+      "acao": "Localizar o dia antes do mês.",
+      "ilustracao": "data"
+    },
+    {
+      "acao": "Trocar dia e mês e observar o resultado.",
+      "ilustracao": "mes-quatro"
+    },
+    {
+      "acao": "Mudar um pixel e conservar a data.",
+      "ilustracao": "foto-mudar"
+    },
+    {
+      "acao": "Procurar o pixel vazio.",
+      "ilustracao": "coracao"
+    },
+    {
+      "acao": "Localizar os campos da data da feira.",
+      "ilustracao": "feira"
+    }
+  ],
+  "dialogos": [],
+  "som": {
+    "ambiente": "jardim",
+    "volume": 0.38,
+    "efeitos": []
+  },
+  "tratamentoVoz": {
+    "sha256": "6697f74bdfc6c6a6e4ad83338a376c6b5ac144985cc5d205d7dc244e2cea68ac",
+    "tempos": [[36.44, 36.44], [36.92, 37.06], [36.95, 37.42], [37.59, 37.59]]
+  }
+}
