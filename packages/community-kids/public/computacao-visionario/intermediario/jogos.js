@@ -1929,6 +1929,7 @@ const ACOES = {
   29: { nome: 'Concluir relato', icone: 'check' },
 }
 Object.assign(nivel, {
+  lugar: () => ({ 0: 'praca' })[id] ?? 'lab',
   cor: () => 'c' + color(studio?.owner ?? id),
   classe: () => 'g' + id + ' m' + mode(),
   noPalco: () => [

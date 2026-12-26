@@ -1416,6 +1416,7 @@ function simulador() {
 
 // O que este nível tem de seu na tela comum (`computacao-comum/tela.js`).
 Object.assign(nivel, {
+  lugar: () => ({ 5: 'cinema', 6: 'praca' })[id] ?? 'lab',
   cor: () => 'c' + color(studio?.owner ?? id),
   classe: () => 'g' + id + ' m' + mode(),
   noPalco: () => [

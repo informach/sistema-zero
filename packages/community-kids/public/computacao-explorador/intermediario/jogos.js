@@ -1059,7 +1059,7 @@ function answer(game, round, s) {
 
 // O que este nível tem de seu na tela comum (`computacao-comum/tela.js`).
 Object.assign(nivel, {
-  lugar: () => ['praca', 'festival', 'sala', 'oficina', 'atelie', 'sala'][id],
+  lugar: () => ['praca', 'festival', 'sala', 'oficina', 'festival', 'sala'][id],
   acao: () =>
     id === 2 && r === 2 && !s.inside
       ? { nome: words.put, icone: 'arrow-down', comando: 'pick:put' }

@@ -538,7 +538,8 @@ function quickSave() {
   msg('Teste guardado. Mude uma condição e compare os resultados no diário.', 2)
 }
 function fitBoard() {
-  const stage = document.querySelector('article')
+  const stage = document.querySelector('#play article')
+  if (!stage) return
   if (!win && !review && stage.scrollHeight - stage.clientHeight > 1)
     get('play').classList.add('dense')
 }

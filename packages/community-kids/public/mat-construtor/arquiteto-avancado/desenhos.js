@@ -783,8 +783,9 @@ function quickSave() {
   msg('Teste guardado. Mude uma condição e compare os resultados no diário.', 2)
 }
 function fitBoard() {
-  const stage = document.querySelector('article'),
-    left = () => stage.scrollHeight - stage.clientHeight
+  const stage = document.querySelector('#play article')
+  if (!stage) return
+  const left = () => stage.scrollHeight - stage.clientHeight
   if (win || review || left() <= 1) return
   get('play').classList.add('dense')
   // Se a coluna da resposta ainda passa do pé, os botões do diário vão para baixo do quadro, onde há lugar.

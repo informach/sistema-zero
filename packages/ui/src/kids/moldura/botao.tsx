@@ -20,6 +20,7 @@ export const Cru = ({ html }: { html: string }) => (
 export type BotaoDoJogo = {
   liga: Liga
   nome: string
+  nomeCurto?: string
   /** Como o leitor de tela lê, quando o nome é curto demais. */
   rotulo?: string
   desligado?: boolean
@@ -65,7 +66,14 @@ export function UmBotao({
         iconeNoFim={botao.iconeNoFim}
         ocupado={botao.ocupado}
       >
-        {botao.nome}
+        {botao.nomeCurto ? (
+          <>
+            <span className="kz-jogo__nome-longo">{botao.nome}</span>
+            <span className="kz-jogo__nome-curto">{botao.nomeCurto}</span>
+          </>
+        ) : (
+          botao.nome
+        )}
       </Botao>
     )
   if ('acao' in botao)

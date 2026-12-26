@@ -8331,6 +8331,9 @@
     padding: 0;
   }
 
+  .kz-jogo__nome-curto {
+    display: none;
+  }
   .kz-pe-do-jogo {
     position: relative;
     display: flex;
@@ -8441,6 +8444,16 @@
     .kz-pe-do-jogo[data-em-pilha] > .kz-botao,
     .kz-pe-do-jogo[data-em-pilha] > .kz-pe-do-jogo__acao {
       flex-basis: 100%;
+    }
+    .kz-jogo__nome-longo {
+      display: none;
+    }
+    .kz-jogo__nome-curto {
+      display: inline;
+    }
+    .kz-jogo:has(.kz-fim) > .kz-pe-do-jogo > .kz-pe-do-jogo__acao {
+      flex-basis: 100%;
+      order: -1;
     }
     .kz-pe-do-jogo[data-em-pilha] > .kz-pe-do-jogo__acao {
       order: -1;

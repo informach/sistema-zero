@@ -650,8 +650,9 @@ function quickSave() {
   msg('Teste guardado. Mude uma coisa e compare os dois no diário.', 2)
 }
 function fitBoard() {
-  const stage = document.querySelector('article'),
-    left = () => stage.scrollHeight - stage.clientHeight
+  const stage = document.querySelector('#play article')
+  if (!stage) return
+  const left = () => stage.scrollHeight - stage.clientHeight
   if (win || review || left() <= 1) return
   get('play').classList.add('dense')
   // Se a coluna da resposta ainda passa do pé, os botões do diário vão para baixo do quadro, onde há lugar.
@@ -1930,14 +1931,17 @@ const scenes = {
   // Todas as combinações, uma por casa. Marque as que servem.
   cells({ rows, cols, cap, show, total = true }) {
     const sel = S.pa || [],
-      plain = !cols.join('').trim()
+      plain = !cols.join('').trim(),
+      // Se as linhas não têm nome, as casas usam também o espaço da legenda.
+      legenda = rows.join('').trim() ? 1 : 0,
+      largura = cols.length + legenda
     return panel(
       cap,
       (plain
         ? grid(cols.length, rows.length, (k) => select('pa', k, ''))
-        : grid(cols.length + 1, rows.length + 1, (k) => {
-            const c = (k % (cols.length + 1)) - 1,
-              r = Math.floor(k / (cols.length + 1)) - 1,
+        : grid(largura, rows.length + 1, (k) => {
+            const c = (k % largura) - legenda,
+              r = Math.floor(k / largura) - 1,
               cell = r * cols.length + c
             if (r < 0 && c < 0) return chip(' ')
             if (r < 0) return chip(cols[c], '#ffe69e')

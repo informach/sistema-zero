@@ -329,9 +329,16 @@ function peDoJogo() {
   if (fim)
     return {
       botoes: [
-        { nome: 'Voltar ao mapa', papel: 'outro', icone: 'mapa', liga: { 'data-go': 'map' } },
+        {
+          nome: 'Voltar ao mapa',
+          nomeCurto: 'Mapa',
+          papel: 'outro',
+          icone: 'mapa',
+          liga: { 'data-go': 'map' },
+        },
         {
           nome: 'Jogar de novo',
+          nomeCurto: 'De novo',
           papel: 'outro',
           icone: 'recomecar',
           liga: { 'data-go': 'again' },
@@ -426,7 +433,7 @@ function pintarRodada(barra) {
       ...barra,
       rodadas: {
         feitas: [0, 1, 2].map((n) => data.stars[id] > n),
-        agora: fim ? null : r + 1,
+        agora: r + 1,
         abrir: (rodada) => ({ 'data-go': 'round:' + (rodada - 1) }),
         fechada: (rodada) => parado || rodada - 1 > data.stars[id],
       },

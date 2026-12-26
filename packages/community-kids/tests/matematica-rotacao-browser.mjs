@@ -122,6 +122,40 @@ await runKidsComponentBrowser(
         }
         assert.deepEqual(await page.evaluate(() => window.envios), ['4', '4'])
       }
+      // A conclusão substitui o tabuleiro. Nenhum ajuste de tamanho pode depender dele.
+      await pe.evaluate(() => window.mostrarFim())
+      const fim = jogo.locator('.kz-fim')
+      await fim.waitFor()
+      for (const [width, height] of [
+        [1200, 900],
+        [768, 864],
+        [320, 480],
+      ]) {
+        await page.setViewportSize({ width, height })
+        const excesso = await fim.evaluate(async () => {
+          await new Promise((resolve) =>
+            requestAnimationFrame(() => requestAnimationFrame(() => resolve())),
+          )
+          return document.documentElement.scrollWidth - document.documentElement.clientWidth
+        })
+        assert.ok(excesso <= 1, `${nivel} conclusão passou da largura em ${width}px`)
+        const celular = width < 640
+        const mapa = pe.getByRole('button', {
+          name: celular ? 'Mapa' : 'Voltar ao mapa',
+          exact: true,
+        })
+        const repetir = pe.getByRole('button', {
+          name: celular ? 'De novo' : 'Jogar de novo',
+          exact: true,
+        })
+        await repetir.scrollIntoViewIfNeeded()
+        const posicao = (alvo) => alvo.evaluate((el) => el.getBoundingClientRect().top)
+        assert.equal(await posicao(mapa), await posicao(repetir), nivel)
+        const proxima = pe.getByRole('button', { name: 'Próxima parada' })
+        if (celular && (await proxima.isVisible())) {
+          assert.ok((await posicao(proxima)) < (await posicao(mapa)), nivel)
+        }
+      }
       console.log(nivel, 'conferido')
     }
   },

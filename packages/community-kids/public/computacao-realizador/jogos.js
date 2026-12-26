@@ -773,7 +773,7 @@ function baixarRegistro() {
 const LUGARES = {
   vagas: 'sala',
   cadastro: 'sala',
-  contato: 'atelie',
+  contato: 'sala',
   comunicado: 'praca',
   acesso: 'atelie',
   pausa: 'sala',
@@ -796,7 +796,7 @@ const LUGARES = {
   limites: 'lab',
   robo: 'oficina',
   replica: 'lab',
-  triagem: 'sala',
+  triagem: 'lab',
   projeto: 'atelie',
 }
 Object.assign(nivel, {

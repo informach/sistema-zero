@@ -45,11 +45,28 @@ const rodadaAberta = () =>
   doConstrutor ? round : rodadasDoJogo().findIndex((ids) => ids.includes(id))
 // Um lugar por assunto do mapa, para a pessoa ver que mudou de ilha.
 const FUNDOS = ['lab', 'praca', 'oficina', 'feira', 'sala']
-const lugarDoJogo = () => FUNDOS[Math.floor((game * FUNDOS.length) / games.length)]
+// Alguns jogos têm cenário próprio, mesmo quando mudam de posição no mapa.
+const cenarios = new Map([
+  ['A mesa de pesquisa', 'sala'],
+  ['O mosaico de duas cores', 'atelie'],
+  ['O peso escondido', 'feira'],
+  ['Balança de valores', 'lab'],
+  ['Dados e amostras', 'lab'],
+  ['Oficina de peças', 'atelie'],
+  ['Equações em teste', 'lab'],
+  ['Dados e chances', 'lab'],
+  ['Oficina de sólidos', 'oficina'],
+  ['Equações e sistemas', 'lab'],
+  ['Oficina 3D', 'oficina'],
+  ['Leitura de dados', 'lab'],
+])
+const lugarDoJogo = () =>
+  cenarios.get(games[game][0]) ?? FUNDOS[Math.floor((game * FUNDOS.length) / games.length)]
 
 const ouvir = (onclick) => (narracao ? { liga: { id: 'audio', onclick } } : undefined)
 const VOLTAR_AO_MAPA = {
   nome: 'Voltar ao mapa',
+  nomeCurto: 'Mapa',
   papel: 'outro',
   icone: 'mapa',
   liga: { onclick: 'menu()' },
@@ -63,6 +80,7 @@ function peDoJogo() {
         VOLTAR_AO_MAPA,
         {
           nome: 'Jogar de novo',
+          nomeCurto: 'De novo',
           papel: 'outro',
           icone: 'recomecar',
           liga: { onclick: 'jogarDeNovo()' },
@@ -243,6 +261,7 @@ function pintar() {
             fim: {
               cena: moldura.imagens.cena,
               ouvir: ouvir('lerFim()'),
+              frase: tela.fraseFinal,
               carta: doConstrutor
                 ? undefined
                 : [
@@ -810,6 +829,8 @@ function exportMemo() {
 function mostrarFim() {
   if (!doConstrutor) book.notes[game] ??= {}
   if (library.open) library.close()
+  // No Construtor a explicação do último acerto fica sob as estrelas.
+  tela.fraseFinal = doConstrutor && tela.resposta?.tipo === 'certa' ? tela.resposta.texto : ''
   Object.assign(tela, { fim: true, resposta: null, aviso: null })
   pintar()
   prepararPonte()
@@ -830,7 +851,7 @@ function jogarDeNovo() {
 function lerFim() {
   send({
     type: 'narrate',
-    text: `Você fez o jogo todo! ${get('ponte')?.innerText ?? ''}`.slice(0, 2000),
+    text: `Você fez o jogo todo! ${get('ponte')?.innerText ?? tela.fraseFinal}`.slice(0, 2000),
   })
 }
 
