@@ -44,7 +44,7 @@ export const ROSTOS: Partial<Record<Nivel, readonly string[]>> = {
 
 /** Os níveis que já jogam na tela comum (`computacao-comum/tela.js`), com as peças do design system. */
 export const naTelaComum = (nivel: Nivel) =>
-  /^(inventor-|arquiteto-|visionario-basico|explorador-(basico|intermediario)|construtor-(basico|intermediario))/.test(
+  /^(inventor-|arquiteto-|visionario-|explorador-(basico|intermediario)|construtor-(basico|intermediario))/.test(
     nivel,
   )
 
