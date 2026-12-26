@@ -1,0 +1,558 @@
+{
+  "versao": 1,
+  "cenario": "clube-sala",
+  "esperaViva": true,
+  "atores": [
+    {
+      "id": "helena",
+      "x": 201,
+      "y": 134,
+      "escala": 1.1
+    },
+    {
+      "id": "debinha-crianca",
+      "x": 947,
+      "y": 98,
+      "escala": 1.12
+    },
+    {
+      "id": "dede-crianca",
+      "x": 1677,
+      "y": 184,
+      "escala": 1.1
+    }
+  ],
+  "pecas": [
+    {
+      "arte": "clube-detetive-tapete",
+      "id": "mesa-colar",
+      "x": 381,
+      "y": 560,
+      "escala": 1,
+      "frente": true
+    },
+    {
+      "arte": "clube-detetive-marca-conta",
+      "id": "pedaco-0",
+      "x": 430,
+      "y": 622,
+      "escala": 1,
+      "de": {
+        "fala": "o pedaço que volta",
+        "offset": 0.0,
+        "vez": 1,
+        "fim": false
+      },
+      "frente": true
+    },
+    {
+      "arte": "clube-detetive-marca-conta",
+      "id": "pedaco-1",
+      "x": 959,
+      "y": 622,
+      "escala": 1,
+      "de": {
+        "fala": "o pedaço que volta",
+        "offset": 0.61,
+        "vez": 1,
+        "fim": false
+      },
+      "frente": true
+    },
+    {
+      "arte": "clube-detetive-colar",
+      "id": "fio-colar",
+      "x": 397,
+      "y": 641,
+      "escala": 1,
+      "frente": true
+    },
+    {
+      "arte": "clube-detetive-conta-estrela",
+      "id": "pecinha-0",
+      "x": 461,
+      "y": 657,
+      "escala": 1,
+      "de": {
+        "fala": "estrela",
+        "offset": 0,
+        "vez": 1,
+        "fim": false
+      },
+      "frente": true,
+      "junto": true,
+      "pulsar": [
+        {
+          "fala": "três estrela",
+          "offset": 0.59,
+          "vez": 1,
+          "fim": false
+        },
+        {
+          "fala": "mais três palmas",
+          "offset": 0.52,
+          "vez": 1,
+          "fim": true
+        }
+      ]
+    },
+    {
+      "arte": "clube-detetive-brilho-conta",
+      "id": "brilho-0",
+      "x": 461,
+      "y": 581,
+      "escala": 1,
+      "de": {
+        "fala": "mais três palmas",
+        "offset": 0.39,
+        "vez": 1,
+        "fim": true
+      },
+      "ate": {
+        "fala": "mais três palmas",
+        "offset": 0.94,
+        "vez": 1,
+        "fim": true
+      },
+      "frente": true,
+      "junto": true
+    },
+    {
+      "arte": "clube-detetive-conta-bola",
+      "id": "pecinha-1",
+      "x": 633,
+      "y": 657,
+      "escala": 1,
+      "de": {
+        "fala": "bola",
+        "offset": 0,
+        "vez": 1,
+        "fim": false
+      },
+      "frente": true,
+      "junto": true,
+      "pulsar": [
+        {
+          "fala": "três estrela",
+          "offset": 1.29,
+          "vez": 1,
+          "fim": false
+        },
+        {
+          "fala": "mais três palmas",
+          "offset": 1.1800000000000002,
+          "vez": 1,
+          "fim": true
+        }
+      ]
+    },
+    {
+      "arte": "clube-detetive-brilho-conta",
+      "id": "brilho-1",
+      "x": 633,
+      "y": 581,
+      "escala": 1,
+      "de": {
+        "fala": "mais três palmas",
+        "offset": 1.0500000000000003,
+        "vez": 1,
+        "fim": true
+      },
+      "ate": {
+        "fala": "mais três palmas",
+        "offset": 1.6,
+        "vez": 1,
+        "fim": true
+      },
+      "frente": true,
+      "junto": true
+    },
+    {
+      "arte": "clube-detetive-conta-bola",
+      "id": "pecinha-2",
+      "x": 805,
+      "y": 657,
+      "escala": 1,
+      "de": {
+        "fala": "bola",
+        "offset": 0,
+        "vez": 2,
+        "fim": false
+      },
+      "frente": true,
+      "junto": true,
+      "pulsar": [
+        {
+          "fala": "três estrela",
+          "offset": 1.9899999999999998,
+          "vez": 1,
+          "fim": false
+        },
+        {
+          "fala": "mais três palmas",
+          "offset": 1.84,
+          "vez": 1,
+          "fim": true
+        }
+      ]
+    },
+    {
+      "arte": "clube-detetive-brilho-conta",
+      "id": "brilho-2",
+      "x": 805,
+      "y": 581,
+      "escala": 1,
+      "de": {
+        "fala": "mais três palmas",
+        "offset": 1.71,
+        "vez": 1,
+        "fim": true
+      },
+      "ate": {
+        "fala": "mais três palmas",
+        "offset": 2.2600000000000002,
+        "vez": 1,
+        "fim": true
+      },
+      "frente": true,
+      "junto": true
+    },
+    {
+      "arte": "clube-detetive-conta-estrela",
+      "id": "pecinha-3",
+      "x": 977,
+      "y": 657,
+      "escala": 1,
+      "de": {
+        "fala": "estrela",
+        "offset": 0,
+        "vez": 2,
+        "fim": false
+      },
+      "frente": true,
+      "junto": true,
+      "pulsar": [
+        {
+          "fala": "mais três palmas",
+          "offset": 3.18,
+          "vez": 1,
+          "fim": true
+        }
+      ]
+    },
+    {
+      "arte": "clube-detetive-brilho-conta",
+      "id": "brilho-3",
+      "x": 977,
+      "y": 581,
+      "escala": 1,
+      "de": {
+        "fala": "mais três palmas",
+        "offset": 3.0500000000000003,
+        "vez": 1,
+        "fim": true
+      },
+      "ate": {
+        "fala": "mais três palmas",
+        "offset": 3.6,
+        "vez": 1,
+        "fim": true
+      },
+      "frente": true,
+      "junto": true
+    },
+    {
+      "arte": "clube-detetive-conta-bola",
+      "id": "pecinha-4",
+      "x": 1149,
+      "y": 657,
+      "escala": 1,
+      "de": {
+        "fala": "bola",
+        "offset": 0,
+        "vez": 3,
+        "fim": false
+      },
+      "frente": true,
+      "junto": true,
+      "pulsar": [
+        {
+          "fala": "mais três palmas",
+          "offset": 3.8400000000000003,
+          "vez": 1,
+          "fim": true
+        }
+      ]
+    },
+    {
+      "arte": "clube-detetive-brilho-conta",
+      "id": "brilho-4",
+      "x": 1149,
+      "y": 581,
+      "escala": 1,
+      "de": {
+        "fala": "mais três palmas",
+        "offset": 3.7100000000000004,
+        "vez": 1,
+        "fim": true
+      },
+      "ate": {
+        "fala": "mais três palmas",
+        "offset": 4.260000000000001,
+        "vez": 1,
+        "fim": true
+      },
+      "frente": true,
+      "junto": true
+    },
+    {
+      "arte": "clube-detetive-conta-bola",
+      "id": "pecinha-5",
+      "x": 1321,
+      "y": 657,
+      "escala": 1,
+      "de": {
+        "fala": "bola",
+        "offset": 0,
+        "vez": 4,
+        "fim": false
+      },
+      "frente": true,
+      "junto": true,
+      "pulsar": [
+        {
+          "fala": "mais três palmas",
+          "offset": 4.5,
+          "vez": 1,
+          "fim": true
+        }
+      ]
+    },
+    {
+      "arte": "clube-detetive-brilho-conta",
+      "id": "brilho-5",
+      "x": 1321,
+      "y": 581,
+      "escala": 1,
+      "de": {
+        "fala": "mais três palmas",
+        "offset": 4.37,
+        "vez": 1,
+        "fim": true
+      },
+      "ate": {
+        "fala": "mais três palmas",
+        "offset": 4.92,
+        "vez": 1,
+        "fim": true
+      },
+      "frente": true,
+      "junto": true
+    }
+  ],
+  "camera": [
+    {
+      "alvo": "fio-colar",
+      "plano": "detalhe",
+      "zoom": 1.55,
+      "centroX": 960,
+      "centroY": 690,
+      "entradaS": 0,
+      "saidaS": 0,
+      "de": "o pedaço que volta",
+      "ate": "Então para achar",
+      "compor": [
+        {
+          "ids": ["helena", "debinha-crianca", "dede-crianca"],
+          "ocultar": true,
+          "firme": true
+        }
+      ]
+    },
+    {
+      "alvo": "debinha-crianca",
+      "plano": "conjunto",
+      "zoom": 1.24,
+      "centroX": 952,
+      "centroY": 466,
+      "entradaS": 0.35,
+      "saidaS": 0.23,
+      "de": "Uma palma para",
+      "ate": {
+        "fala": "Cada grupo",
+        "offset": 0.37,
+        "vez": 1,
+        "fim": false
+      },
+      "compor": [
+        {
+          "ids": ["helena", "dede-crianca"],
+          "ocultar": true,
+          "firme": true
+        }
+      ]
+    }
+  ],
+  "gestos": [
+    {
+      "ator": "debinha-crianca",
+      "em": {
+        "fala": "mais três palmas",
+        "offset": 0.52,
+        "vez": 1,
+        "fim": true
+      },
+      "pose": "palma",
+      "junto": true
+    },
+    {
+      "ator": "debinha-crianca",
+      "em": {
+        "fala": "mais três palmas",
+        "offset": 1.1800000000000002,
+        "vez": 1,
+        "fim": true
+      },
+      "pose": "palma",
+      "junto": true
+    },
+    {
+      "ator": "debinha-crianca",
+      "em": {
+        "fala": "mais três palmas",
+        "offset": 1.84,
+        "vez": 1,
+        "fim": true
+      },
+      "pose": "palma",
+      "junto": true
+    },
+    {
+      "ator": "debinha-crianca",
+      "em": {
+        "fala": "mais três palmas",
+        "offset": 3.18,
+        "vez": 1,
+        "fim": true
+      },
+      "pose": "palma",
+      "junto": true
+    },
+    {
+      "ator": "debinha-crianca",
+      "em": {
+        "fala": "mais três palmas",
+        "offset": 3.8400000000000003,
+        "vez": 1,
+        "fim": true
+      },
+      "pose": "palma",
+      "junto": true
+    },
+    {
+      "ator": "debinha-crianca",
+      "em": {
+        "fala": "mais três palmas",
+        "offset": 4.5,
+        "vez": 1,
+        "fim": true
+      },
+      "pose": "palma",
+      "junto": true
+    },
+    {
+      "ator": "helena",
+      "em": 0.38,
+      "pose": "apresentar",
+      "segundos": 1.87
+    },
+    {
+      "ator": "helena",
+      "em": "O Dedé tem razão",
+      "pose": "escuta",
+      "segundos": 3.4,
+      "junto": true
+    },
+    {
+      "ator": "debinha-crianca",
+      "em": {
+        "fala": "O Dedé tem razão",
+        "offset": 0.5,
+        "vez": 1,
+        "fim": false
+      },
+      "pose": "pensar",
+      "segundos": 2.89,
+      "junto": true
+    },
+    {
+      "ator": "dede-crianca",
+      "em": "Então para achar",
+      "pose": "cara-curiosa",
+      "segundos": 1.49
+    },
+    {
+      "ator": "helena",
+      "em": "Bata palmas",
+      "pose": "apresentar",
+      "segundos": 1.7
+    },
+    {
+      "ator": "dede-crianca",
+      "em": {
+        "fala": "Cada grupo",
+        "offset": 0.4,
+        "vez": 1,
+        "fim": false
+      },
+      "pose": "bracos-abertos",
+      "segundos": 1.75
+    }
+  ],
+  "situacoes": [
+    {
+      "acao": "Montar o colar da Debinha diante do Dedé.",
+      "ilustracao": "fio-colar"
+    },
+    {
+      "acao": "Ouvir o palpite sem entregar o resultado.",
+      "ilustracao": "pecinha-0"
+    },
+    {
+      "acao": "Cada pedaço inclui uma estrela e duas bolas.",
+      "ilustracao": "pedaco-0"
+    },
+    {
+      "acao": "Marcar uma conta em cada palma da Debinha.",
+      "ilustracao": "brilho-0"
+    }
+  ],
+  "dialogos": [
+    {
+      "ator": "dede-crianca",
+      "fala": "O bloco tem duas contas: estrela e bola!",
+      "tomada": "fala-dede-exp-mat-2"
+    }
+  ],
+  "som": {
+    "ambiente": "jardim",
+    "volume": 0.38,
+    "efeitos": [],
+    "palma": 0.46
+  },
+  "tratamentoVoz": {
+    "sha256": "d5bfce2e5916a233e7c30ea3def3c20e3492464a4b8228bc0925ec73a3f7af68",
+    "tempos": [
+      [5.46, 5.46],
+      [5.89, 6.01],
+      [5.92, 6.36],
+      [6.37, 6.52],
+      [6.9, 6.9],
+      [8.95, 8.97],
+      [9.33, 9.21],
+      [9.63, 9.82],
+      [9.66, 10.14],
+      [10.33, 10.33]
+    ]
+  }
+}

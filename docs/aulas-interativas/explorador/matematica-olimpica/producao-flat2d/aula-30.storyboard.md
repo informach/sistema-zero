@@ -27,7 +27,7 @@ Duração estimada: 51 s (pela fala, com as pausas) · Elenco: Helena, Debinha c
 
 ## Clipe video-30-aplicar · Certo e impossível
 
-Duração estimada: 60 s (pela fala, com as pausas) · Elenco: Helena, Dedé criança, Zappy · Cenário: `quarto-do-dede` · Figurino: Helena `helena-aula`, Dedé criança `dede-casa`
+Duração estimada: 62 s (pela fala, com as pausas) · Elenco: Helena, Dedé criança, Zappy · Cenário: `quarto-do-dede` · Figurino: Helena `helena-aula`, Dedé criança `dede-casa`
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |

@@ -25,7 +25,7 @@ Duração estimada: 45 s (pela fala, com as pausas) · Elenco: Helena, Dedé cri
 
 ## Clipe video-14-aplicar · Comece pela pista mais simples
 
-Duração estimada: 65 s (pela fala, com as pausas) · Elenco: Helena, Debinha criança · Cenário: `quarto-da-debinha` · Figurino: Helena `helena-aula`, Debinha criança `debinha-detetive`
+Duração estimada: 66 s (pela fala, com as pausas) · Elenco: Helena, Debinha criança · Cenário: `quarto-da-debinha` · Figurino: Helena `helena-aula`, Debinha criança `debinha-detetive`
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |

@@ -6,7 +6,7 @@ Fala completa e Na tela: [roteiro da aula](../aulas/16-medidas-unidades.roteiro.
 
 ## Clipe video-16-ideia · Um quilo são mil gramas
 
-Duração estimada: 45 s (pela fala, com as pausas) · Elenco: Helena, Dedé criança · Cenário: `feira` · Figurino: Helena `helena-aula`, Dedé criança `dede-feira`
+Duração estimada: 48 s (pela fala, com as pausas) · Elenco: Helena, Dedé criança · Cenário: `feira` · Figurino: Helena `helena-aula`, Dedé criança `dede-feira`
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -27,7 +27,7 @@ Duração estimada: 45 s (pela fala, com as pausas) · Elenco: Helena, Dedé cri
 
 ## Clipe video-16-aplicar · Quanto ainda cabe
 
-Duração estimada: 58 s (pela fala, com as pausas) · Elenco: Helena, Debinha criança, Zappy · Cenário: `praca` · Figurino: Helena `helena-aula`, Debinha criança `debinha-jardineira`
+Duração estimada: 62 s (pela fala, com as pausas) · Elenco: Helena, Debinha criança, Zappy · Cenário: `praca` · Figurino: Helena `helena-aula`, Debinha criança `debinha-jardineira`
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |

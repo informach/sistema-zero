@@ -26,7 +26,7 @@ Duração estimada: 53 s (pela fala, com as pausas) · Elenco: Helena, Debinha c
 
 ## Clipe video-12-ideia-1 · Contar saltos sem desenhar tudo
 
-Duração estimada: 71 s (pela fala, com as pausas) · Elenco: Helena, Dedé criança · Cenário: `quarto-do-dede` · Figurino: Helena `helena-aula`, Dedé criança `dede-casa`
+Duração estimada: 73 s (pela fala, com as pausas) · Elenco: Helena, Dedé criança · Cenário: `quarto-do-dede` · Figurino: Helena `helena-aula`, Dedé criança `dede-casa`
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -46,7 +46,7 @@ Duração estimada: 71 s (pela fala, com as pausas) · Elenco: Helena, Dedé cri
 
 ## Clipe video-12-conferir · Olho no engano: número da figura não é quantidade
 
-Duração estimada: 45 s (pela fala, com as pausas) · Elenco: Helena, Dedé criança, Debinha criança · Cenário: `quarto-da-debinha` · Figurino: Helena `helena-aula`, Dedé criança `dede-casa`, Debinha criança `debinha-casa`
+Duração estimada: 43 s (pela fala, com as pausas) · Elenco: Helena, Dedé criança, Debinha criança · Cenário: `quarto-da-debinha` · Figurino: Helena `helena-aula`, Dedé criança `dede-casa`, Debinha criança `debinha-casa`
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |

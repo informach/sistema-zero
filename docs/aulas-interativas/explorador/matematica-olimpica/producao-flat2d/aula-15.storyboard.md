@@ -6,7 +6,7 @@ Fala completa e Na tela: [roteiro da aula](../aulas/15-operacoes.roteiro.md). As
 
 ## Clipe video-15-ideia · A sobra também precisa de lugar
 
-Duração estimada: 44 s (pela fala, com as pausas) · Elenco: Helena, Dedé criança, Zappy · Cenário: `sala-tapete` · Figurino: Helena `helena-aula`, Dedé criança `dede-casa`
+Duração estimada: 46 s (pela fala, com as pausas) · Elenco: Helena, Dedé criança, Zappy · Cenário: `sala-tapete` · Figurino: Helena `helena-aula`, Dedé criança `dede-casa`
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -27,7 +27,7 @@ Duração estimada: 44 s (pela fala, com as pausas) · Elenco: Helena, Dedé cri
 
 ## Clipe video-15-aplicar · A pergunta decide a sobra
 
-Duração estimada: 55 s (pela fala, com as pausas) · Elenco: Helena, Debinha criança · Cenário: `sala-mesa` · Figurino: Helena `helena-aula`, Debinha criança `debinha-casa`
+Duração estimada: 57 s (pela fala, com as pausas) · Elenco: Helena, Debinha criança · Cenário: `sala-mesa` · Figurino: Helena `helena-aula`, Debinha criança `debinha-casa`
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |

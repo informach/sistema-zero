@@ -7959,7 +7959,7 @@
     {
       "clipe": "olitef-explorador-fundamentos-a19-p02",
       "aula": 19,
-      "duracaoEstimadaS": 61,
+      "duracaoEstimadaS": 95,
       "elenco": ["helena", "dede-crianca"],
       "cenario": "mesa-fichas",
       "objetos": [
@@ -8031,16 +8031,16 @@
           "ancora": "A pergunta quer saber quantas fichas saíram",
           "alvo": "balao-pergunta",
           "mecanismo": "aparecer",
-          "detalhe": "A pergunta aparece num balão grande, com a palavra saíram sublinhada."
+          "detalhe": "A pergunta aparece num balão grande, sem destacar o lado correto antes da pausa."
         },
         {
-          "ancora": "Qual é a palavra que decide o grupo?",
+          "ancora": "De que lado estão essas fichas?",
           "alvo": "balao-pergunta",
           "mecanismo": "lugar vazio pulsando",
           "detalhe": "Tudo parado. Pausa de 3 s."
         },
         {
-          "ancora": "Qual é a palavra que decide o grupo?",
+          "ancora": "De que lado estão essas fichas?",
           "alvo": "helena",
           "pose": "escuta",
           "expressao": "curiosa",
@@ -8054,14 +8054,14 @@
           }
         },
         {
-          "ancora": "É saíram!",
+          "ancora": "Do lado direito!",
           "alvo": "ficha",
           "mecanismo": "contar",
           "detalhe": "Contorno no grupo da direita; as três acendem uma por número.",
           "manterOrigemVisivel": true
         },
         {
-          "ancora": "É saíram!",
+          "ancora": "Do lado direito!",
           "alvo": "helena",
           "pose": "contar-dedos",
           "expressao": "atencao"
@@ -8093,7 +8093,7 @@
           "ancora": "Agora é a sua vez!",
           "alvo": "ficha",
           "mecanismo": "troca de estado",
-          "detalhe": "As oito fichas voltam juntas para a mesa, com os dois lados vazios."
+          "detalhe": "O quadro da mochila destaca Frete e Total. Depois da mensagem, as oito fichas começam em Ficaram. Mostre um toque, a ficha indo para Saíram e o botão Conferir."
         },
         {
           "ancora": "Agora é a sua vez!",
@@ -8102,10 +8102,10 @@
           "expressao": "satisfeita"
         }
       ],
-      "terminaEm": "As oito fichas juntas na mesa e os dois lados vazios, sem grupo contornado.",
+      "terminaEm": "O grupo Ficaram destacado e a última pergunta, sem antecipar a resposta.",
       "titulo": "O que a pergunta pede?",
       "origem": "docs/aulas-interativas/explorador/educacao-financeira/producao-flat2d/cenas.json",
-      "direcao": "As oito fichas juntas na mesa e os dois lados vazios, sem grupo contornado.",
+      "direcao": "O grupo Ficaram destacado e a última pergunta, sem antecipar a resposta.",
       "locutor": "helena"
     }
   ]

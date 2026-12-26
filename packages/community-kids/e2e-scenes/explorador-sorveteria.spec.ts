@@ -17,6 +17,9 @@ test('Sorveteria da Vila · preço e dividendo', async ({ page }, info) => {
   }
 
   await shot('preco')
+  const imagem = mesa.locator('th img').first()
+  await expect(imagem).toHaveCSS('vertical-align', 'middle')
+  expect((await imagem.boundingBox())?.width).toBeLessThanOrEqual(40)
   await tap('Depois')
   await expect(mesa.getByText('8', { exact: true })).toBeVisible()
   await erro('No verão')

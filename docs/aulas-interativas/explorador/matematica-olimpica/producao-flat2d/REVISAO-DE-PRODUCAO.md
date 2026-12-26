@@ -1,0 +1,25 @@
+# Detetives dos números e das formas
+
+## Revisão geral para 7 e 8 anos
+
+A fonte das falas é `docs/aulas-interativas-tecnico/matematica-olimpica/producao/explorador_video/`. Os 79 clipes das 32 aulas passaram pela conferência de roteiro, pausas, vozes e âncoras. Há 162 convites à participação. Os testes dos jogos passaram nos 24 arquivos da faixa. A validação visual e o teste de interação de cada aula aparecem abaixo conforme a produção avança.
+
+- Removemos a leitura dos comandos de navegação. Depois de esperar a resposta, a professora confirma uma descoberta ou dá a primeira pista para jogar.
+- Uma pergunta sobre o 132 agora distingue as dezenas soltas das que já entraram na centena. Para doze flores, a criança mostra três grupos de quatro com três dedos.
+- Antes de gravar, comparar as instruções ao manifesto e jogar inclusive uma tentativa errada. Usar peças que a criança consiga contar, respeitar o tempo para ela pensar e reapresentar o problema se a parte começar em outro dia.
+- Para remontar, rodar o gerador da aula com Python em `scripts/cursos/estudio/` e seguir a receita do estúdio com o curso `matematica-olimpica-explorador`. O identificador do vídeo isolado pode se repetir entre faixas. Conferir o curso e a fala ao selecionar a gravação.
+
+## Aula 1 · Contar, comparar e transformar quantidades
+
+- Gerador `figurinhas_explorador.py`. Helena abre no centro. A lupa acompanha a fala do Zappy. Dez figurinhas se juntam, dez pacotes formam a caixa e cada algarismo de 124 aparece sob o grupo correspondente. Dedé mostra dois dedos durante a participação.
+- Debinha monta 136 e Dedé monta 631. A mesa fica à frente das pernas e o destaque nas centenas só aparece depois da pausa. No jogo, a criança vê um primeiro toque guiado e resolve o restante. Na festa, cada pacote permite contar dez balas. As três soltas ficam fora dos pacotes.
+- O teste `explorador-casas.spec.ts` erra uma dezena, preserva a centena, corrige para 532, tenta iniciar com zero e termina com 540. Em 390 px, material acima das casas, com cartões de 54 px. Em 1280 px, os dois painéis lado a lado.
+- O alinhamento de “detetive” começou tarde. Antecipamos o corte na gravação da Helena, ouvimos a entrada do Zappy e conferimos o diálogo do Dedé. Para respeitar os 2.000 objetos do EdiSVG, a parte escondida do maço de figurinhas usa só contornos.
+- Ajustamos a segunda ocorrência de “sete” do Dedé e verificamos os 84 quadros de diálogo dele e os 57 do Zappy no ZIP reaberto. O MP4 tem 3 min 50,2 s em 1080p30, −18,4 LUFS e pico de −2,5 dBTP. Os cortes em 103,67 e 179,60 s têm 3,20 e 3,21 s de silêncio. Conferimos as 82 legendas e reabrimos o EdAula com os três EdiSVG.
+
+## Aula 2 · Blocos repetidos e sequências que crescem
+
+- Em `saltos_explorador.py`, Debinha apresenta o sapinho de brinquedo. A animação mostra a partida no 1, os pousos em 3, 5 e 7, três arcos e a mão aberta da Debinha. Quatro pontos ajudam a conferir os intervalos entre os dedos. As bandeirinhas ilustram posições que fecham cada grupo.
+- No jogo, o +3 faz o sapo saltar. A reta tem duas alturas para os números no celular. O segundo caso mostra os fins dos grupos até 30. Em `explorador-saltos.spec.ts` verificamos os três pousos, a tentativa com 17, a correção para 14, a seleção fora do primeiro grupo, o círculo e a correção para quadrado. Testes de toque em 390 px e mudança para 1280 px.
+- A regra de pausa do curso usa toda a instrução. O teste do gerador identifica uma âncora manual que terminaria cedo. Isso corrigiu duas pausas aqui, uma na 13 e outra na 27. Na participação, apenas peças explicitamente marcadas com `junto` podem pulsar. Conferimos as seis palmas da Debinha, a pausa entre os grupos e o destaque de cada pecinha. Um único som por contato.
+- Corrigimos o alinhamento de “cinco”, “sete” e “pulos” na voz do Zappy e a emenda do Dedé. O MP4 tem 3 min 05,73 s em 1080p30 com −18,2 LUFS e pico de −2,6 dBTP. Os dois cortes têm 3,23 e 3,17 s de silêncio. Verificamos as 69 legendas e os 220 quadros de diálogo ao reabrir o pacote com os três EdiSVG.
