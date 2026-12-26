@@ -482,6 +482,9 @@
     height: 58%;
     stroke-width: 1.8;
   }
+  .kz-nota-em-estrelas > :not([data-cheia]) > svg {
+    fill: none;
+  }
   .kz-nota-em-estrelas > [data-cheia] {
     color: var(--kz-amarelo-degrau);
   }
@@ -1149,7 +1152,7 @@
   /* Perguntas rápidas, uma por linha, com as respostas curtas ao lado. */
   .kz-perguntas-rapidas {
     display: grid;
-    gap: calc(var(--fx-vao) * 0.4);
+    gap: calc(var(--fx-vao) * 0.35);
     margin: 0;
     padding: 0;
     list-style: none;
@@ -1159,9 +1162,9 @@
     flex-wrap: wrap;
     align-items: center;
     gap: calc(var(--fx-vao) * 0.4) calc(var(--fx-vao) * 0.6);
-    padding: calc(var(--fx-vao) * 0.4) calc(var(--fx-vao) * 0.5);
+    padding: 0.4em 0.4em 0.4em 0.9em;
     border-radius: var(--fx-raio);
-    background: var(--sz-ground-alt);
+    background: var(--sz-ground);
     font-weight: 800;
     font-size: var(--fx-texto);
   }
@@ -1177,6 +1180,22 @@
     margin: 0;
     padding: 0;
     border: 0;
+  }
+
+  .kz-perguntas-rapidas .kz-botao {
+    min-height: max(44px, var(--fx-toque) * 0.85);
+    padding: 0 0.9em;
+    color: var(--sz-ink);
+    font-size: var(--fx-apoio);
+  }
+  .kz-avaliacao-resumo {
+    --kz-estrela-lado: 1em;
+    width: 100%;
+    padding: calc(var(--fx-vao) * 0.6);
+    border-radius: var(--fx-raio);
+    background: var(--sz-ground);
+    text-align: start;
+    overflow-wrap: anywhere;
   }
 
   /* ── Os cartões lado a lado ── */
@@ -3463,18 +3482,19 @@
     padding-inline: calc(var(--fx-toque) + 4px);
     text-wrap: balance;
   }
-  /* No celular, com símbolo e Ouvir, a pergunta fica na linha de baixo com a largura toda. */
+  /* No celular a pergunta ocupa uma linha inteira abaixo do Ouvir e do X. */
   @media (width < 30rem) {
-    .kz-janela__titulo:has(> :first-child:not(.kz-secao)):has(> .kz-ouvir) {
+    .kz-janela__titulo:is(:first-child, :has(> :first-child:not(.kz-secao))):has(> .kz-ouvir) {
       flex-wrap: wrap;
       justify-content: center;
       padding-inline: 0;
     }
     .kz-janela__miolo[data-alinhado="esquerda"]
-      .kz-janela__titulo:has(> :first-child:not(.kz-secao)):has(> .kz-ouvir) {
+      .kz-janela__titulo:is(:first-child, :has(> :first-child:not(.kz-secao))):has(> .kz-ouvir) {
       justify-content: start;
     }
-    .kz-janela__titulo:has(> :first-child:not(.kz-secao)):has(> .kz-ouvir) > .kz-secao {
+    .kz-janela__titulo:is(:first-child, :has(> :first-child:not(.kz-secao))):has(> .kz-ouvir)
+      > .kz-secao {
       flex: 1 0 100%;
       order: 1;
     }

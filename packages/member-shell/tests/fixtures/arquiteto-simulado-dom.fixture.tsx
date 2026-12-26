@@ -578,7 +578,7 @@ test('na ordem, sem segunda volta; o Canguru avisa que a errada desconta; reabri
       'No Canguru, a errada tira um quarto dos pontos da questão: só arrisque se tiver descartado alternativas.',
     ),
   ).toBe(true)
-  await p.tocar('Voltar para as questões')
+  await p.tocar('Voltar às questões')
   await p.tocar('Sair e continuar depois')
   await p.desmontar()
 

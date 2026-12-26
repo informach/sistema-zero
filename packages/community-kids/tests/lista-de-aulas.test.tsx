@@ -153,7 +153,7 @@ describe('avaliar o curso', () => {
       comment: 'Foi divertido. Gostei do meu jogo.',
       feedbackAnswers: null,
     })
-    expect(screen.getByRole('link', { name: 'Voltar para a trilha' }).getAttribute('href')).toBe(
+    expect(screen.getByRole('link', { name: 'Voltar à trilha' }).getAttribute('href')).toBe(
       '/trilhas',
     )
   })

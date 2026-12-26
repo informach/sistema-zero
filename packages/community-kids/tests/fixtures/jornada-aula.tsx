@@ -189,6 +189,15 @@ const aulasDoCurso = [
   ['O placar que sobe e desce de verdade', { completed: false, locked: true }],
 ] as const
 
+const idadeDaFaixa = {
+  faisca: 6,
+  explorador: 8,
+  construtor: 10,
+  inventor: 12,
+  arquiteto: 14,
+  visionario: 16,
+  realizador: 19,
+}
 const lista = {
   curso: {
     title: curso.titulo,
@@ -268,7 +277,15 @@ export function PedacoDaAula({
             <CertificateBlockView blockId="fim" content={{ kind: 'certificate' }} />
           ) : (
             <div className="h-[calc(100dvh-8rem)] w-[min(26rem,100%)] overflow-y-auto">
-              <ListaDeAulas {...lista} onFechar={() => {}} />
+              <ListaDeAulas
+                {...lista}
+                quem={{
+                  name: faixa === 'realizador' ? 'Débora' : 'Debinha',
+                  age: idadeDaFaixa[faixa],
+                  avatarUrl: null,
+                }}
+                onFechar={() => {}}
+              />
             </div>
           )}
         </LessonPlayerProvider>
