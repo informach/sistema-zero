@@ -7886,6 +7886,10 @@
   .kz-item:has(> :is(.kz-chave, .kz-botao)) > .kz-item__texto {
     flex-basis: min-content;
   }
+  /* A frase comprida não vira uma coluna de palavras: o botão desce antes. */
+  .kz-item:has(> .kz-botao) > .kz-item__texto {
+    min-width: min(100%, 12rem);
+  }
   .kz-item > :is(.kz-chave, .kz-botao) {
     margin-inline-start: auto;
   }
@@ -8483,9 +8487,38 @@
       overflow: hidden;
       clip-path: inset(50%);
     }
+    /* A barra da Faísca não é branca: sem o chão e o risco que as outras põem atrás das rodadas. */
     [data-band="faisca"] .kz-barra__meio {
       flex: 1;
       order: 0;
+      background: none;
+      box-shadow: none;
+    }
+    /* Três estrelas cabem entre os botões. Com mais, elas ganham uma linha só delas. */
+    [data-band="faisca"] .kz-barra--do-jogo:has(.kz-rodadas__uma:nth-child(4)) {
+      flex-wrap: wrap;
+    }
+    [data-band="faisca"] .kz-barra--do-jogo:has(.kz-rodadas__uma:nth-child(4)) .kz-barra__meio {
+      flex: 1 1 100%;
+      order: 1;
+    }
+    [data-band="faisca"] :is(.kz-rodadas, .kz-rodadas__fila) {
+      min-width: 0;
+      max-width: 100%;
+    }
+    [data-band="faisca"] .kz-rodadas__uma {
+      flex-shrink: 1;
+      min-width: 2.75rem;
+    }
+  }
+  /* No celular mais estreito nem as três cabem entre os botões. */
+  @container kz-jogo (width < 22rem) {
+    [data-band="faisca"] .kz-barra--do-jogo {
+      flex-wrap: wrap;
+    }
+    [data-band="faisca"] .kz-barra__meio {
+      flex: 1 1 100%;
+      order: 1;
     }
   }
 
