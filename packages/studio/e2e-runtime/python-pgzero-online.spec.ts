@@ -229,6 +229,37 @@ test('duas pessoas da equipe jogam a sala online do Pygame Zero salvo, com o Act
     .poll(async () => (await centroid(screenB, 1))?.x ?? 0, { timeout: 30_000 })
     .toBeGreaterThan(start.x + 5)
   await a.page.keyboard.up('ArrowRight')
+
+  // Queda no meio da partida (reconexão online, MP-39 a MP-43): a borda sai do ar por 15 s. As
+  // duas telas avisam que estão voltando, voltam à MESMA partida com as naves de cada pessoa
+  // nas duas telas, e o teclado de quem abriu continua movendo o Jogador 1 na tela da outra.
+  const drop = await fetch(`${stack}/ensaio/borda/cair?ms=15000`, { method: 'POST' })
+  expect(drop.status).toBe(200)
+  for (const person of [a, b])
+    await expect(status(person.page)).toHaveText('A conexão caiu. Voltando para a sala…', {
+      timeout: 15_000,
+    })
+  for (const person of [a, b])
+    await expect(status(person.page)).toHaveText('Jogando online', { timeout: 120_000 })
+  for (const person of [a, b]) await expectPhase(person, 'playing')
+  const backA = await screenOf(a)
+  const backB = await screenOf(b)
+  for (const frame of [backA, backB])
+    await expect
+      .poll(async () => [Boolean(await centroid(frame, 1)), Boolean(await centroid(frame, 2))], {
+        timeout: 120_000,
+      })
+      .toEqual([true, true])
+  const again = (await centroid(backB, 1))!
+  await backA
+    .locator('canvas')
+    .first()
+    .click({ position: { x: 5, y: 5 } })
+  await a.page.keyboard.down('ArrowRight')
+  await expect
+    .poll(async () => (await centroid(backB, 1))?.x ?? 0, { timeout: 30_000 })
+    .toBeGreaterThan(again.x + 5)
+  await a.page.keyboard.up('ArrowRight')
   for (const [name, person] of [
     ['pgzero-online-quem-abriu', a],
     ['pgzero-online-quem-entrou', b],
