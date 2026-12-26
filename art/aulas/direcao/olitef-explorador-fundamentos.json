@@ -532,7 +532,7 @@
     {
       "clipe": "olitef-explorador-fundamentos-a02-p01",
       "aula": 2,
-      "duracaoEstimadaS": 71,
+      "duracaoEstimadaS": 72,
       "elenco": ["helena", "debinha-crianca", "zappy"],
       "cenario": "mesa-dinheiro",
       "objetos": [
@@ -946,7 +946,7 @@
     {
       "clipe": "olitef-explorador-fundamentos-a02-p03",
       "aula": 2,
-      "duracaoEstimadaS": 62,
+      "duracaoEstimadaS": 68,
       "elenco": ["helena", "dede-crianca"],
       "cenario": "balcao-padaria",
       "objetos": ["pao", "etiqueta", "copo-suco", "bala", "moeda-real"],
@@ -1100,7 +1100,7 @@
           "ancora": "Agora é a sua vez!",
           "alvo": "etiqueta",
           "mecanismo": "troca de estado",
-          "detalhe": "As três etiquetas voltam a ficar viradas; ao lado, moedas soltas e o lugar do troco vazio."
+          "detalhe": "Os grupos de moedas e os dois valores aparecem sem as ligações. Em seguida, as fichas da padaria e o espaço do troco. Por último, os valores e as etiquetas."
         },
         {
           "ancora": "Agora é a sua vez!",
@@ -1109,10 +1109,10 @@
           "expressao": "satisfeita"
         }
       ],
-      "terminaEm": "Três etiquetas viradas na vitrine, as moedas soltas e o lugar do troco vazio.",
+      "terminaEm": "Valores e etiquetas por combinar, sem ligações.",
       "titulo": "O preço na etiqueta",
       "origem": "docs/aulas-interativas/explorador/educacao-financeira/producao-flat2d/cenas.json",
-      "direcao": "Três etiquetas viradas na vitrine, as moedas soltas e o lugar do troco vazio.",
+      "direcao": "Valores e etiquetas por combinar, sem ligações.",
       "locutor": "helena"
     },
     {

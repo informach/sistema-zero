@@ -4,12 +4,14 @@ import { useEffect, useState } from 'react'
 import { ZappyOuvirButton } from '../../../zappy-ouvir-button'
 import { useFaiscaDrag } from '../faisca-game-kit'
 import art from '../vila/art.json'
+import moedas from './moedas-vila.json'
 import type { ExploradorGameProps } from './tipos'
 import trocas from './trocas-vila.json'
 import { useMoverFicha } from './use-mover-ficha'
 
 type Props = ExploradorGameProps<'aula_exp_financas'>
-const figuras = { ...art, ...trocas }
+const grupos = { ...trocas, ...moedas }
+const figuras = { ...art, ...grupos }
 function imagem(nome: string) {
   const svg = Object.hasOwn(figuras, nome) ? figuras[nome as keyof typeof figuras] : art.wallet
   if (svg.startsWith('data:image/webp;base64,')) return svg
@@ -194,7 +196,7 @@ export function AulaExpFinancas({ play, config, marks, disabled, onPlay, onDecid
                   {rever(i) ? <X aria-hidden /> : pecas[i] !== -1 && <ArrowRight aria-hidden />}
                   {figura(i) && (
                     <img
-                      data-dupla={Object.hasOwn(trocas, figura(i) ?? '')}
+                      data-dupla={Object.hasOwn(grupos, figura(i) ?? '')}
                       src={imagem(figura(i) ?? '')}
                       alt=""
                       draggable={false}

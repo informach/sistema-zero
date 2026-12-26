@@ -164,9 +164,9 @@ AULAS = {
             L('Quanto custa o suco? Diga em voz alta.', 'comparação', 'A etiqueta R$ 2,50 parada, com as duas partes acesas. **Pausa de 4 s.**', 'Helena `escuta`, expressão `curiosa`; Dedé `pensar`', 'tudo', 'participação: ler o preço', 'etiqueta', 'lugar vazio pulsando', pose='escuta', pausa=4),
             L('Dois reais e cinquenta centavos!', 'comparação', 'As duas moedas de 1 real e a de 50 centavos acendem, uma por vez.', 'Helena `apresentar`, expressão `satisfeita`; Dedé `comemorar`', 'etiqueta', 'conferir', 'moeda-real', 'contar', pose='apresentar'),
             L('Nela está escrito zero vírgula cinquenta', 'próximo', 'A etiqueta da bala vira: R$ 0,50, com uma moeda de 50 centavos ao lado.', 'Helena `apontar-d`, expressão `atencao`', 'bala', 'só centavos', 'bala', 'aparecer', pose='apontar-d', plano_alvo='etiqueta da bala'),
-            L('Agora é a sua vez!', 'comparação', 'As três etiquetas voltam a ficar viradas; ao lado, moedas soltas e o lugar do troco vazio.', 'Helena `apresentar`, expressão `satisfeita`, olhando para a câmera', 'tudo', 'passar a vez', 'etiqueta', 'troca de estado', pose='apresentar'),
+            L('Agora é a sua vez!', 'comparação', 'Os grupos de moedas e os dois valores aparecem sem as ligações. Em seguida, as fichas da padaria e o espaço do troco. Por último, os valores e as etiquetas.', 'Helena `apresentar`, expressão `satisfeita`, olhando para a câmera', 'tudo', 'passar a vez', 'etiqueta', 'troca de estado', pose='apresentar'),
         ],
-        termina='Três etiquetas viradas na vitrine, as moedas soltas e o lugar do troco vazio.'),
+        termina='Valores e etiquetas por combinar, sem ligações.'),
     }),
 3: dict(
     objetivo='Escolher pelo que protege agora e anotar o que entrou e o que saiu até reconhecer o saldo.',

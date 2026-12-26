@@ -56,7 +56,8 @@
                       "Quatro de 50 centavos",
                       "Quatro de 25 centavos"
                     ],
-                    "destinos": ["Vale 1 real", "Vale 2 reais"]
+                    "destinos": ["Vale 1 real", "Vale 2 reais"],
+                    "figuras": ["doisCinquenta", "quatroCinquenta", "quatroVinteCinco"]
                   },
                   "respostas": ["10 reais", "10 centavos", "1 real"]
                 },
@@ -140,7 +141,8 @@
                   "painel": {
                     "tipo": "pares",
                     "itens": ["2 reais e 50 centavos", "50 centavos", "5 reais"],
-                    "destinos": ["R$ 5,00", "R$ 2,50", "R$ 0,50"]
+                    "destinos": ["R$ 5,00", "R$ 2,50", "R$ 0,50"],
+                    "figuras": ["valorSuco", "valorBala", "valorCinco"]
                   },
                   "respostas": [
                     "Uma de 1 real e uma de 50 centavos",
