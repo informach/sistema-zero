@@ -103,13 +103,6 @@ export function mesmaArrumacao(aberto: string, novo: string): boolean {
 }
 
 /**
- * O código sem o que não muda o jogo: quem está escolhido no palco e o comentário do alto, que a
- * primeira edição acrescenta ao projeto da aula.
- */
-export const codigoDoJogo = (code: string): string =>
-  code.replace(/^(?:\/\/.*\n|\s*\n)+/, '').replace(/^ *escolhido: ".*",\n/m, '')
-
-/**
  * O Estúdio do Explorador monta com o jogo parado (26/12/2026): a prévia conta ao palco aberto se o
  * programa dele ficou velho, se há mudança por testar e se é para parar (`palcoExplorador.ts`).
  */

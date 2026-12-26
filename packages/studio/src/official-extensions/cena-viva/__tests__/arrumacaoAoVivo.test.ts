@@ -2,12 +2,12 @@ import { describe, expect, it } from 'bun:test'
 import {
   arrumacaoAoVivo,
   buildCenaArrumarRuntime,
-  codigoDoJogo,
   mesmaArrumacao,
   readCenaArrumado,
   separarArrumacao,
 } from '../arrumacaoAoVivo'
 import { cenaVivaRuntimeSource } from '../runtime'
+import { codigoDoJogo } from '../stageRequests'
 
 const jogo = (cabecalho: string[], andar = 1, topo = '') =>
   `${topo}SZCenaViva.runProject(function __szProjectRun() {
