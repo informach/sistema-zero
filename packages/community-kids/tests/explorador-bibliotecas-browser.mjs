@@ -161,6 +161,16 @@ await runKidsComponentBrowser(
         const sobra = await jogo.locator('html').evaluate((el) => el.scrollWidth - el.clientWidth)
         assert.ok(sobra <= 0, `${onde}: o jogo passa ${sobra}px da largura`)
         await foto(`${nivel}-jogo`, largura)
+        if (largura === 390) {
+          // A barra do celular não pode cobrir o final do quadro após a rotação.
+          await page.setViewportSize({ width: 844, height: 390 })
+          const alturaLivre = await quadro.evaluate((el) => {
+            const fim = document.querySelector('[data-barra]').getBoundingClientRect().top
+            return fim - el.getBoundingClientRect().bottom
+          })
+          assert.ok(Math.abs(alturaLivre) <= 1, `${onde}: quadro fora da área útil ao girar`)
+          await page.setViewportSize({ width: largura, height: altura })
+        }
 
         // No meio do jogo, sair pergunta antes: a janela escurece também o menu.
         await volta.click()
@@ -175,8 +185,13 @@ await runKidsComponentBrowser(
         const porCima = await quadro.boundingBox()
         assert.deepEqual([porCima.width, porCima.height], [largura, altura])
         await foto(`${nivel}-adulto`, largura)
+        await page.waitForFunction(() =>
+          document.activeElement?.matches('iframe.kz-quadro-do-jogo'),
+        )
         await page.keyboard.press('Escape')
         await janela.waitFor({ state: 'hidden' })
+        await page.waitForFunction(() => !document.querySelector('[inert] .kz-parada'))
+        assert.ok(await adulto.evaluate((el) => el === document.activeElement), onde)
         await paradaUm.click({ trial: true })
       }
 

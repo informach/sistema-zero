@@ -917,11 +917,6 @@ function mainQuestion() {
   const parts = asked().split(/(?<=[.?!:])\s+/)
   return parts.findLast((t) => t.endsWith('?')) ?? parts.at(-1)
 }
-window.addEventListener('resize', () => {
-  if (!get('play').hidden) {
-    updateSpeech()
-  }
-})
 // —— Peças dos quadros das rodadas novas ——
 /** Os números da pergunta, na ordem. “1.000” é mil. */
 const lidos = (q = D.q) =>

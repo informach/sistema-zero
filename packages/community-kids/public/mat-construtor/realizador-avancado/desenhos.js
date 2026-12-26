@@ -775,11 +775,6 @@ function plan(k) {
 }
 
 const stage = document.querySelector('article')
-window.addEventListener('resize', () => {
-  if (!get('play').hidden) {
-    updateSpeech()
-  }
-})
 // Quadros dos casos novos: cada caso diz em `n.p` qual quadro usa, o título e os números dele.
 // O quadro ajuda a fazer a conta. O valor pedido fica com “?” até a etapa ser conferida (S.fim).
 const qNum = (x, casas = 4) =>

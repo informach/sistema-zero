@@ -276,6 +276,12 @@
     min-height: max-content;
   }
   /* O lugar de cada passo do plano: vazio é tracejado, cheio é roxo claro com o número. */
+  .do-jogo :is(.lineItem, .supply) > button,
+  .do-jogo .controls button:not(.desenho),
+  .do-jogo button.cell,
+  .do-jogo button.token {
+    min-height: max(2.75rem, 2.75rem / var(--fit, 1));
+  }
   .do-jogo button.slot {
     background: #ede8fe;
     box-shadow: none;

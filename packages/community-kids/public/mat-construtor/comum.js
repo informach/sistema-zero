@@ -66,19 +66,20 @@
 
   const passa = () => caixa().scrollHeight - caixa().clientHeight
   const avisar = () => {
-    // No celular o aviso é só para começar a descer: depois do primeiro arrasto ele some.
+    // No celular a rolagem é da tela toda. O atalho flutuante, que taparia
+    // as próprias casas da resposta, só é necessário no palco com rolagem interna.
     const desceu = caixa().scrollTop
     const tem =
-      !jogo.hidden &&
-      !palco.closest('.kz-telinha') &&
-      passa() - desceu > 12 &&
-      (larga.matches || desceu < 12)
+      !jogo.hidden && !palco.closest('.kz-telinha') && larga.matches && passa() - desceu > 12
     aviso.hidden = !tem
     if (!tem) return
     const { left, bottom, width } = caixa().getBoundingClientRect()
     aviso.style.left = `${left}px`
     aviso.style.width = `${width}px`
-    aviso.style.top = `${bottom}px`
+    // Em telas baixas o aviso não pode atravessar a barra de ações.
+    const pe = jogo.querySelector('.kz-pe-do-jogo')
+    const limite = pe ? Math.min(bottom, pe.getBoundingClientRect().top) : bottom
+    aviso.style.top = `${limite}px`
   }
   const assentar = () => {
     moldura.caber(palco)
@@ -101,6 +102,7 @@
   new MutationObserver(assentar).observe(jogo, { attributes: true, attributeFilter: ['hidden'] })
   const medidas = new ResizeObserver(assentar)
   for (const el of [palco, jogo, get('inside')]) medidas.observe(el)
+  larga.addEventListener('change', assentar)
   for (const el of [palco, jogo]) el.addEventListener('scroll', avisar, { passive: true })
   document.fonts.ready.then(assentar)
 }

@@ -8808,6 +8808,21 @@
   .kz-abertura__acao {
     position: relative;
   }
+  /* Dentro do quadro o jogo pode ser maior que a tela. A ação acompanha a rolagem
+     e conserva o próprio espaço no fim. Em quadros muito baixos o pé pode ocupar
+     mais de uma linha, então a página inteira precisa continuar rolando. */
+  body[data-sz-kids] > main .kz-abertura__acao {
+    position: sticky;
+    z-index: 2;
+    bottom: calc(var(--fx-vao) * 0.5);
+  }
+  @media (height >= 32rem), (width >= 40rem) and (height >= 22rem) {
+    body[data-sz-kids] > main .kz-jogo > .kz-pe-do-jogo {
+      position: sticky;
+      z-index: 2;
+      bottom: 0;
+    }
+  }
   .kz-abertura__mao {
     position: absolute;
     top: 50%;

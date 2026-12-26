@@ -31,6 +31,18 @@ const comAjuda =
   "typeof exemploVisto === 'function' ? !!book.aid?.[id] : typeof helped === 'undefined' ? !!S.helped : helped"
 
 describe.each(niveis)('Matemática, %s', (nivel) => {
+  test('continua na rodada ao girar o celular e mudar de largura', () => {
+    const mapa = abrirMapa(nivel)
+    abrirRodada(mapa, 0)
+    const jogo = nomeNaBarra()
+    expect(jogo).toBeTruthy()
+    for (const largura of [320, 844, 390, 1440]) {
+      mapa.redimensionar(largura)
+      expect(nomeNaBarra()).toBe(jogo)
+      expect(ultimoTipo(mapa.recados)).toBe('jogo')
+    }
+  })
+
   test('conta as paradas para o mapa da plataforma e fica escondido', () => {
     const { correr, recados } = abrirMapa(nivel)
     const mapa = recados.find(({ type }) => type === 'mapa')

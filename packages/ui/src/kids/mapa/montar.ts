@@ -291,12 +291,14 @@ export function montarMapa(pedido: PedidoDoMapa): MapaMontado {
         const xDoMarco = cx - w / 2 + 66
         terra += ilha(cx, alto + 43, w, 86, cor, indice)
         arte += desenhoDoLugar(item, xDoMarco, alto + 66, 0.66)
+        const centroDaPlaca = cx + 46
         placas.push({
           lugar: indice,
-          x: cx + 46,
+          x: centroDaPlaca,
           y: alto + 41,
           noMeio: true,
-          larguraMaxima: 236,
+          // A placa inclui a seta e fica centrada à direita do desenho.
+          larguraMaxima: Math.min(236, 2 * (W - centroDaPlaca - 8)),
           pequena: true,
           abre: true,
         })

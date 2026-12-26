@@ -804,7 +804,8 @@
   display: block;
   width: 100%;
   height: calc(100dvh - var(--kids-topo) - var(--kids-barra));
-  min-height: 24rem;
+  /* No celular deitado sobram menos de 24rem. Quem rola é o jogo, dentro do quadro. */
+  min-height: 0;
   border: 0;
   background: var(--sz-ground);
 }

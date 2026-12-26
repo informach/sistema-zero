@@ -142,6 +142,14 @@ describe('montarMapa', () => {
     const mapa = montarMapa(pedido)
     expect(mapa.paradas.map((p) => p.lugar)).toEqual([1, 1, 1, 1, 1])
     expect(mapa.placas.map((p) => p.abre)).toEqual([true, false, true])
+    for (const largura of [320, 360, 390]) {
+      const estreito = montarMapa({ ...pedido, largura, banda: 'visionario' })
+      for (const placa of estreito.placas.filter((p) => p.abre)) {
+        const raio = (placa.larguraMaxima ?? largura) / 2
+        expect(placa.x - raio).toBeGreaterThanOrEqual(8)
+        expect(placa.x + raio).toBeLessThanOrEqual(largura - 8)
+      }
+    }
     expect(montarMapa({ ...pedido, abertos: [0] }).paradas).toHaveLength(10)
     // Na Faísca não há ilha fechada: são poucas, e a criança vê todas.
     const faisca = montarMapa({ ...pedido, banda: 'faisca', lugares: lugaresDe(DA_FAISCA) })

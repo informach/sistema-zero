@@ -815,7 +815,13 @@ function act(cmd) {
 document.addEventListener('pointerdown', () => (keyboard = false))
 document.addEventListener('keydown', (e) => {
   keyboard = true
-  if (e.key === 'Escape' && !modal.open && id >= 0) act('map')
+  if (e.key !== 'Escape' || e.defaultPrevented) return
+  // O navegador nem sempre envia cancel ao diálogo dentro do quadro.
+  // Não deixe o mesmo Escape fechar também a janela de baixo.
+  if (modal.open) {
+    e.preventDefault()
+    act('close')
+  } else if (id >= 0) act('map')
 })
 document.addEventListener('click', (e) => {
   const b = e.target.closest('button[data-go]')

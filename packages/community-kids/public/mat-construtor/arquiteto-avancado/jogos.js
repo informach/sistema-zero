@@ -2460,11 +2460,6 @@ function proofMistake() {
 }
 
 const stage = document.querySelector('article')
-window.addEventListener('resize', () => {
-  if (!get('play').hidden) {
-    updateSpeech()
-  }
-})
 
 const initialBoard = () => structuredClone(D.lab || {})
 function evidence() {

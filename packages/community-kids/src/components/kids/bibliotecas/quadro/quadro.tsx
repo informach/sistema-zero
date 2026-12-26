@@ -27,21 +27,31 @@ export function useQuadro() {
   // Antes da troca de tela o quadro ainda está escondido. O teclado só chega à
   // janela do jogo depois que o React exibe o quadro e deixa o mapa inerte.
   const origem = useRef<HTMLElement | null>(null)
+  const pendente = useRef<JanelaDoMapa | null>(null)
   useLayoutEffect(() => {
-    if (tela !== 'mapa') {
-      quadro.current?.focus({ preventScroll: true })
-    } else if (origem.current) {
-      origem.current.focus({ preventScroll: true })
+    if (tela === 'mapa') {
+      origem.current?.focus({ preventScroll: true })
       origem.current = null
+      pendente.current = null
+      return
     }
-  }, [tela])
+    const alvo = quadro.current
+    if (!alvo) return
+    if (document.activeElement !== alvo) alvo.focus({ preventScroll: true })
+    if (tela === 'janela' && pendente.current) {
+      // showModal precisa encontrar o quadro já visível, inclusive na segunda abertura.
+      porta.current?.postMessage({ type: 'janela', qual: pendente.current } satisfies RecadoAoJogo)
+      pendente.current = null
+    }
+    if (!coberta) return
+    // Ao tornar o mapa inerte, o navegador pode devolver o foco ao body no fim
+    // do clique. Confira ao receber a confirmação de abertura do diálogo.
+    const id = requestAnimationFrame(() => {
+      if (document.activeElement === document.body) alvo.focus({ preventScroll: true })
+    })
+    return () => cancelAnimationFrame(id)
+  }, [tela, coberta])
 
-  const pedir = useCallback((recado: RecadoAoJogo) => {
-    if (recado.type === 'janela' && document.activeElement instanceof HTMLElement) {
-      origem.current = document.activeElement
-    }
-    porta.current?.postMessage(recado)
-  }, [])
   /** A porta do jogo que acabou de abrir, ou `null` quando ele sai. */
   const ligar = useCallback((nova: MessagePort | null) => {
     porta.current = nova
@@ -67,20 +77,15 @@ export function useQuadro() {
     }
     return true
   }, [])
-  const jogar = useCallback(
-    (parada: number) => {
-      setTela('jogo')
-      pedir({ type: 'jogar', jogo: parada - 1 })
-    },
-    [pedir],
-  )
-  const abrirJanela = useCallback(
-    (qual: JanelaDoMapa) => {
-      setTela('janela')
-      pedir({ type: 'janela', qual })
-    },
-    [pedir],
-  )
+  const jogar = useCallback((parada: number) => {
+    setTela('jogo')
+    porta.current?.postMessage({ type: 'jogar', jogo: parada - 1 } satisfies RecadoAoJogo)
+  }, [])
+  const abrirJanela = useCallback((qual: JanelaDoMapa) => {
+    if (document.activeElement instanceof HTMLElement) origem.current = document.activeElement
+    pendente.current = qual
+    setTela('janela')
+  }, [])
   return { quadro, conta, tela, coberta, terminou, ligar, receber, jogar, abrirJanela }
 }
 
