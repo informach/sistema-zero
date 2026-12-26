@@ -36,6 +36,7 @@ export function roteiroDaTela<T extends object>(roteiro: T, nivel: Nivel) {
  * O jogo lê pelo primeiro nome do arquivo: `images.debinha`.
  */
 export const ROSTOS: Partial<Record<Nivel, readonly string[]>> = {
+  'construtor-avancado': ['debinha', 'dede'],
   'inventor-basico': ['debinha-inventor', 'dede-inventor', 'julio'],
   'inventor-intermediario': ['debinha-inventor', 'dede-inventor', 'helena', 'julio'],
   'arquiteto-basico': ['debinha-arquiteto', 'dede-arquiteto', 'julio'],
@@ -44,9 +45,7 @@ export const ROSTOS: Partial<Record<Nivel, readonly string[]>> = {
 
 /** Os níveis que já jogam na tela comum (`computacao-comum/tela.js`), com as peças do design system. */
 export const naTelaComum = (nivel: Nivel) =>
-  /^(inventor-|arquiteto-|visionario-|explorador-(basico|intermediario)|construtor-(basico|intermediario))/.test(
-    nivel,
-  )
+  /^(inventor-|arquiteto-|visionario-|explorador-|construtor-)/.test(nivel)
 
 // Como nos mapas de Matemática, o pai lê os recursos locais. O iframe mantém
 // origem opaca e recebe somente os dados dos jogos e uma porta privada.
@@ -122,9 +121,7 @@ export async function carregarTela(signal: AbortSignal, nivel: Nivel = 'basico')
     naMoldura && nivel.startsWith('explorador-')
       ? resource(pastas['explorador-basico'] + 'pecas.css').then((r) => r.text())
       : nivel.startsWith('construtor-')
-        ? resource(pastas['construtor-basico'] + (naMoldura ? 'pecas.css' : 'antigo.css')).then(
-            (r) => r.text(),
-          )
+        ? resource(pastas['construtor-basico'] + 'pecas.css').then((r) => r.text())
         : !ilhasDoFaisca
           ? ''
           : resource(path + 'style.css').then((r) => r.text()),
@@ -137,12 +134,15 @@ export async function carregarTela(signal: AbortSignal, nivel: Nivel = 'basico')
           name,
           '/zappy/' + name + '.webp',
         ]),
+        // Quem aparece desenhado no jogo, sem o círculo dos retratos.
+        ...(ilhasDoFaisca
+          ? ['debinha', 'dede', 'helena']
+          : nivel === 'explorador-avancado'
+            ? ['debinha', 'dede']
+            : []
+        ).map((nome): [string, string] => [nome, '/ilustra/' + nome + '-flat-busto.webp']),
         ...(ilhasDoFaisca
           ? [
-              ...['debinha', 'dede', 'helena'].map((nome): [string, string] => [
-                nome,
-                '/ilustra/' + nome + '-flat-busto.webp',
-              ]),
               ['debinhaInteira', '/ilustra/debinha-flat.webp'] satisfies [string, string],
               ['dedeInteiro', '/ilustra/dede-flat.webp'] satisfies [string, string],
             ]

@@ -60,15 +60,73 @@
 .report b {
   margin-left: auto;
 }
-.report > .deu {
+/* O certo e o que falta rever, em qualquer peça. */
+.do-jogo .deu {
   background: var(--kz-certo-suave);
   color: var(--kz-certo-texto);
 }
-.report > .faltou {
+.do-jogo .faltou {
   background: var(--kz-quase-suave);
   color: var(--kz-quase-texto);
 }
+/* Uma pergunta com as respostas lado a lado. */
+.question {
+  display: grid;
+  gap: 0.5rem;
+}
+/* Uma repetição do programa: o que se repete fica dentro dela. */
+.bloco {
+  padding: 0.6rem 0.75rem;
+  border-left: 5px solid var(--v);
+  border-radius: 0.875rem;
+  background: var(--soft);
+}
+.bloco .bloco {
+  background: var(--sz-card);
+}
+/* Os passos em linha. */
+.track {
+  display: flex;
+  gap: 0.75rem;
+}
+/* Uma linha com o lugar da resposta no fim. */
+.do-jogo .liga {
+  justify-content: flex-start;
+  padding: 0.4rem 0.5rem 0.4rem 0.875rem;
+  text-align: left;
+}
+.liga > .ic {
+  color: var(--kz-azul);
+}
+.liga > span {
+  flex: 1;
+}
+.liga > b {
+  display: grid;
+  place-items: center;
+  width: 46%;
+  height: 3.1rem;
+  border: 2px dashed var(--sz-field);
+  border-radius: 0.75rem;
+  text-align: center;
+}
+.liga > .cheio {
+  border: 0;
+  background: #ede8fe;
+  color: #3b1a8f;
+}
+
+/* No tablet em pé o nome da pergunta fica ao lado das respostas. */
+@media (max-aspect-ratio: 1 / 1) and (min-width: 40rem) {
+  :is(.controls, .bloco) > .question:not(.bloco) {
+    grid-template-columns: 1fr 2.4fr;
+    align-items: center;
+  }
+}
 @media (max-width: 40rem) {
+  .do-jogo .liga > b {
+    width: 50%;
+  }
   .report {
     flex-direction: column;
     align-items: stretch;
