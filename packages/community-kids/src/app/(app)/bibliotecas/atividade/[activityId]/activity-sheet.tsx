@@ -16,12 +16,6 @@ import { sessionFetch as fetch } from '@sistemazero/member-shell/lib/session-fet
 import { Button } from '@sistemazero/ui/button'
 import { useRouter } from 'next/navigation'
 import { type ReactNode, useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react'
-import { ehSimuladoDoArquiteto } from '@/components/kids/arquiteto/simulado'
-import { SimuladoDoArquitetoNaFicha } from '@/components/kids/arquiteto/simulado-tela'
-import { ehSimuladoDoConstrutor } from '@/components/kids/construtor/simulado'
-import { SimuladoDoConstrutorNaFicha } from '@/components/kids/construtor/simulado-tela'
-import { ehSimuladoDoExplorador } from '@/components/kids/explorador/simulado'
-import { SimuladoNaFicha } from '@/components/kids/explorador/simulado-tela'
 import { VilaSheet } from '@/components/kids/explorador/vila'
 import { vilaGame } from '@/components/kids/explorador/vila-progress'
 import {
@@ -30,8 +24,6 @@ import {
   voltaDaAtividade,
 } from '@/components/kids/explorador/volta-ao-mapa'
 import { FaiscaVazio } from '@/components/kids/faisca/faisca-estados'
-import { ehSimuladoDoInventor } from '@/components/kids/inventor/simulado'
-import { SimuladoDoInventorNaFicha } from '@/components/kids/inventor/simulado-tela'
 import { AberturaDoJogoDaTrilha, type AcaoDaAbertura } from '@/components/kids/jogos/abertura'
 import { mecanicaDoJogo } from '@/components/kids/jogos/na-trilha'
 import { KidsBand } from '@/components/kids/kids-band'
@@ -39,10 +31,8 @@ import { AltoDaPagina } from '@/components/kids/moldura/alto-da-pagina'
 import { useFaixaVisual } from '@/components/kids/moldura/faixa'
 import { AtividadeNaoAbriu } from '@/components/kids/moldura/nao-abriu'
 import { PedagogicalDifficultyBadges } from '@/components/kids/pedagogical-difficulty-badges'
-import { ehSimuladoDoRealizador } from '@/components/kids/realizador/simulado'
-import { SimuladoDoRealizadorNaFicha } from '@/components/kids/realizador/simulado-tela'
-import { ehSimuladoDoVisionario } from '@/components/kids/visionario/simulado'
-import { SimuladoDoVisionarioNaFicha } from '@/components/kids/visionario/simulado-tela'
+import { faixaDoSimuladoNaTela } from '@/components/kids/simulado/faixa'
+import { SimuladoNaFicha } from '@/components/kids/simulado/tela'
 
 type Sheet = {
   activityId: string
@@ -259,23 +249,12 @@ export function ActivitySheet(props: {
     }
   }
 
-  // O Simulado do Explorador (e o do Construtor, o do Inventor, o do Arquiteto e o do Visionário, nas cascas deles): a ficha é a
-  // abertura do protótipo. Começar e Continuar abrem já na questão (`?rodada=1`); a prova entregue
-  // abre o resultado (uma tentativa só conta). Começar abre a primeira forma da prova. Depois da
-  // entrega, o segundo botão abre a mesma prova ("Fazer de novo") ou a outra ("Fazer outra prova").
-  const simuladoDoConstrutor = ehSimuladoDoConstrutor(content)
-  const simuladoDoInventor = ehSimuladoDoInventor(content)
-  const simuladoDoArquiteto = ehSimuladoDoArquiteto(content)
-  const simuladoDoVisionario = ehSimuladoDoVisionario(content)
-  const simuladoDoRealizador = ehSimuladoDoRealizador(content)
-  if (
-    simuladoDoConstrutor ||
-    simuladoDoInventor ||
-    simuladoDoArquiteto ||
-    simuladoDoVisionario ||
-    simuladoDoRealizador ||
-    ehSimuladoDoExplorador(content)
-  ) {
+  // O simulado: a ficha é a abertura da prova. Começar e Continuar abrem já na questão (`?rodada=1`);
+  // a prova entregue abre o resultado (uma tentativa só conta). Começar abre a primeira forma da
+  // prova. Depois da entrega, o segundo botão abre a mesma prova ("Fazer de novo") ou a outra ("Fazer
+  // outra prova").
+  const faixaDaProva = faixaDoSimuladoNaTela(content)
+  if (faixaDaProva) {
     const podeComecar = !!license && !sheet.withdrawn
     // Com uma prova aberta, o topo diz o nome dela, que pode ser a segunda forma.
     const aberta = open && sheet.variants.find(({ id }) => id === open.variantId)
@@ -313,48 +292,9 @@ export function ActivitySheet(props: {
         }
       : null
     const mensagem = message ?? (acao ? null : 'Este simulado não abre agora. Chame um adulto.')
-    return simuladoDoConstrutor ? (
-      <SimuladoDoConstrutorNaFicha
-        content={daFicha}
-        acao={acao}
-        outraProva={outraProva}
-        mensagem={mensagem}
-        back={back.href}
-      />
-    ) : simuladoDoInventor ? (
-      <SimuladoDoInventorNaFicha
-        content={daFicha}
-        acao={acao}
-        outraProva={outraProva}
-        mensagem={mensagem}
-        back={back.href}
-      />
-    ) : simuladoDoArquiteto ? (
-      <SimuladoDoArquitetoNaFicha
-        content={daFicha}
-        acao={acao}
-        outraProva={outraProva}
-        mensagem={mensagem}
-        back={back.href}
-      />
-    ) : simuladoDoRealizador ? (
-      <SimuladoDoRealizadorNaFicha
-        content={daFicha}
-        acao={acao}
-        outraProva={outraProva}
-        mensagem={mensagem}
-        back={back.href}
-      />
-    ) : simuladoDoVisionario ? (
-      <SimuladoDoVisionarioNaFicha
-        content={daFicha}
-        acao={acao}
-        outraProva={outraProva}
-        mensagem={mensagem}
-        back={back.href}
-      />
-    ) : (
+    return (
       <SimuladoNaFicha
+        faixa={faixaDaProva}
         content={daFicha}
         acao={acao}
         outraProva={outraProva}

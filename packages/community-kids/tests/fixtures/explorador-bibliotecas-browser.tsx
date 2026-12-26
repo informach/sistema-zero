@@ -5,16 +5,12 @@ import { AppRouterContext } from 'next/dist/shared/lib/app-router-context.shared
 import { createRoot } from 'react-dom/client'
 import { LibraryActivities } from '../../src/app/(app)/bibliotecas/[libraryId]/library-activities'
 import { ehSimuladoDoExplorador } from '../../src/components/kids/explorador/simulado'
-import {
-  SimuladoNaFicha,
-  SimuladoNaTentativa,
-} from '../../src/components/kids/explorador/simulado-tela'
 import { PlatformSupports } from '../../src/components/kids/platform-supports'
+import { SimuladoNaFicha, SimuladoNaTentativa } from '../../src/components/kids/simulado/tela'
 
 /**
  * As bibliotecas do Explorador, sozinhas: `?tela=mapa&biblioteca=<uuid>[&trilha=<uuid>]` (os
- * mapas) e `?tela=ficha|tentativa|entregue` (o simulado de Computação). O menu é só uma caixa: serve
- * para provar que ele sai no jogo em tela cheia.
+ * mapas) e `?tela=ficha|tentativa|entregue` (o simulado de Computação). O menu é só uma caixa.
  */
 const params = new URLSearchParams(location.search)
 const tela = params.get('tela') ?? 'mapa'
@@ -52,6 +48,7 @@ async function telaDoSimulado() {
   if (tela === 'ficha')
     return (
       <SimuladoNaFicha
+        faixa="explorador"
         content={views.aberta.content}
         acao={{ rotulo: 'Começar', onClick: () => router.push('comecar') }}
         mensagem={null}
@@ -59,7 +56,15 @@ async function telaDoSimulado() {
       />
     )
   const initial = tela === 'entregue' ? views.entregue : views.aberta
-  return <SimuladoNaTentativa initial={initial} api={apiDaProva(initial)} back="/" pularAbertura />
+  return (
+    <SimuladoNaTentativa
+      faixa="explorador"
+      initial={initial}
+      api={apiDaProva(initial)}
+      back="/"
+      pularAbertura
+    />
+  )
 }
 
 const conteudo =

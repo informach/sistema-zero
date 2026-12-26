@@ -133,9 +133,9 @@ for (const faixa of FAIXAS)
     expect(p.texto()).toContain(`Questão 2 de ${total}`)
 
     if (faixa === 'explorador') {
-      // A bolinha da questão anterior volta para ela, com a resposta guardada.
-      expect(p.botoes().some((b) => p.nome(b) === 'Voltar à questão 2')).toBe(false)
-      await p.tocar('Voltar à questão 1')
+      // "Anterior" volta para a questão de antes, com a resposta guardada.
+      await p.tocar('Anterior')
+      expect(p.botoes().some((b) => p.nome(b) === 'Anterior')).toBe(false)
       expect(p.texto()).toContain(`Questão 1 de ${total}`)
       const marcada = p.botoes().find((b) => b.getAttribute('aria-pressed') === 'true')
       expect(marcada ? p.nome(marcada).slice(0, 1) : null).toBe(

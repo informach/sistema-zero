@@ -14,15 +14,9 @@ import { acharOutraProva } from '@sistemazero/member-shell/components/activity-l
 import { EsperaDaFaixa } from '@sistemazero/member-shell/components/estados/estados-da-faixa'
 import { useRouter } from 'next/navigation'
 import { useCallback, useEffect, useMemo, useState } from 'react'
-import { ehSimuladoDoArquiteto } from '@/components/kids/arquiteto/simulado'
-import { SimuladoDoArquitetoNaTentativa } from '@/components/kids/arquiteto/simulado-tela'
 import { KidsBackButton } from '@/components/kids/back-button'
 import { FinanceAttempt } from '@/components/kids/construtor/financeira'
 import { financeGame } from '@/components/kids/construtor/financeira-progress'
-import { ehSimuladoDoConstrutor } from '@/components/kids/construtor/simulado'
-import { SimuladoDoConstrutorNaTentativa } from '@/components/kids/construtor/simulado-tela'
-import { ehSimuladoDoExplorador } from '@/components/kids/explorador/simulado'
-import { SimuladoNaTentativa } from '@/components/kids/explorador/simulado-tela'
 import { VilaAttempt } from '@/components/kids/explorador/vila'
 import { vilaGame } from '@/components/kids/explorador/vila-progress'
 import {
@@ -31,17 +25,13 @@ import {
   voltaDaAtividade,
   voltaDeAprender,
 } from '@/components/kids/explorador/volta-ao-mapa'
-import { ehSimuladoDoInventor } from '@/components/kids/inventor/simulado'
-import { SimuladoDoInventorNaTentativa } from '@/components/kids/inventor/simulado-tela'
 import { ComAsCores, jogoNaTrilha, mecanicaDoJogo } from '@/components/kids/jogos/na-trilha'
 import { partidaDoJogo } from '@/components/kids/jogos/partida'
 import { KidsBand } from '@/components/kids/kids-band'
 import { AtividadeNaoAbriu } from '@/components/kids/moldura/nao-abriu'
 import { usePlatformBand } from '@/components/kids/platform-supports'
-import { ehSimuladoDoRealizador } from '@/components/kids/realizador/simulado'
-import { SimuladoDoRealizadorNaTentativa } from '@/components/kids/realizador/simulado-tela'
-import { ehSimuladoDoVisionario } from '@/components/kids/visionario/simulado'
-import { SimuladoDoVisionarioNaTentativa } from '@/components/kids/visionario/simulado-tela'
+import { faixaDoSimuladoNaTela } from '@/components/kids/simulado/faixa'
+import { SimuladoNaTentativa } from '@/components/kids/simulado/tela'
 import { bandTheme } from '@/lib/band-visual'
 
 /** Player da tentativa no Kids, sobre o BFF `/api/bibliotecas`. */
@@ -56,7 +46,7 @@ export function AttemptPlayer({
   level?: number
   from?: string
   viewerId?: string | null
-  /** Os pais permitem gravar a voz (o "Falar" do item c do simulado do Inventor e do Arquiteto). */
+  /** Os pais permitem gravar a voz (o "Falar" do item explicado do simulado). */
   gravarFala?: boolean
 }) {
   const router = useRouter()
@@ -113,8 +103,7 @@ export function AttemptPlayer({
       game={game}
     />
   )
-  // O Simulado do Explorador: as seis telas do protótipo (abertura, questão, pausa, revisar,
-  // resultado e correção). `?rodada=1` vem da ficha, que já mostrou a abertura.
+  // O simulado da faixa. `?rodada=1` vem da ficha, que já mostrou a abertura.
   const simuladoAberto =
     !view.attempt.sharedSessionId &&
     !view.revisionWithdrawn &&
@@ -124,76 +113,11 @@ export function AttemptPlayer({
   // O segundo botão do resultado, em todas as faixas: a mesma prova de novo ou a outra forma dela.
   const outraProva = () =>
     acharOutraProva(api, view.attempt, (id) => router.push(enderecoDaTentativa(id, origin, 0)))
-  if (simuladoAberto && ehSimuladoDoExplorador(view.content))
+  const faixaDaProva = simuladoAberto ? faixaDoSimuladoNaTela(view.content) : null
+  if (faixaDaProva)
     return (
       <SimuladoNaTentativa
-        initial={view}
-        api={api}
-        back={voltaDaAtividade(view.attempt.libraryId, origin).href}
-        pularAbertura={level !== undefined}
-        outraProva={outraProva}
-      />
-    )
-  // O Simulado do Construtor: a casca do Construtor (plano da prova, bandeirinha, rabisco e a
-  // questão de número), nas mesmas condições.
-  if (simuladoAberto && ehSimuladoDoConstrutor(view.content))
-    return (
-      <SimuladoDoConstrutorNaTentativa
-        initial={view}
-        api={api}
-        back={voltaDaAtividade(view.attempt.libraryId, origin).href}
-        pularAbertura={level !== undefined}
-        outraProva={outraProva}
-      />
-    )
-  // O Simulado do Inventor: a casca do Inventor ("Conferi" e "Vou verificar", o relógio escondido,
-  // a 2ª fase em itens com o desenho e a fala), nas mesmas condições.
-  if (simuladoAberto && ehSimuladoDoInventor(view.content))
-    return (
-      <SimuladoDoInventorNaTentativa
-        initial={view}
-        api={api}
-        back={voltaDaAtividade(view.attempt.libraryId, origin).href}
-        pularAbertura={level !== undefined}
-        viewerId={viewerId}
-        gravarFala={gravarFala}
-        outraProva={outraProva}
-      />
-    )
-  // O Simulado do Arquiteto: a casca do Arquiteto (o plano da prova, riscar, "Conferi por", duas
-  // voltas e o item c em três partes), nas mesmas condições.
-  if (simuladoAberto && ehSimuladoDoArquiteto(view.content))
-    return (
-      <SimuladoDoArquitetoNaTentativa
-        initial={view}
-        api={api}
-        back={voltaDaAtividade(view.attempt.libraryId, origin).href}
-        pularAbertura={level !== undefined}
-        viewerId={viewerId}
-        gravarFala={gravarFala}
-        outraProva={outraProva}
-      />
-    )
-  // O Simulado do Visionário: a casca do Arquiteto no modo Visionário (a folha de consulta, a
-  // estimativa, pular com motivo, o plano do dia, o que o adulto vê e o Investigue).
-  if (simuladoAberto && ehSimuladoDoVisionario(view.content))
-    return (
-      <SimuladoDoVisionarioNaTentativa
-        initial={view}
-        api={api}
-        back={voltaDaAtividade(view.attempt.libraryId, origin).href}
-        pularAbertura={level !== undefined}
-        viewerId={viewerId}
-        gravarFala={gravarFala}
-        outraProva={outraProva}
-      />
-    )
-  // O Simulado do Realizador: a casca do Visionário um degrau acima (a calculadora, "Ler em
-  // partes", a meta opcional, "Onde isso aparece" e o resumo da pessoa, com o link para quem
-  // acompanha).
-  if (simuladoAberto && ehSimuladoDoRealizador(view.content))
-    return (
-      <SimuladoDoRealizadorNaTentativa
+        faixa={faixaDaProva}
         initial={view}
         api={api}
         back={voltaDaAtividade(view.attempt.libraryId, origin).href}
