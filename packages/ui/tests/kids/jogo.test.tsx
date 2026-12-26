@@ -92,7 +92,7 @@ describe('a tela do mapa', () => {
     expect(
       linhas(
         html(
-          <TelaDoMapa {...comum} embaixo={<b>x</b>}>
+          <TelaDoMapa {...comum} linhas={[[null], [<b key="x">x</b>]]}>
             mapa aqui
           </TelaDoMapa>,
         ),

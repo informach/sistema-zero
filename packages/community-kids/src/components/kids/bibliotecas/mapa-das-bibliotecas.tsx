@@ -42,9 +42,9 @@ import {
   List,
   type LucideIcon,
   Monitor,
+  Music,
   NotebookPen,
   Search,
-  Volume2,
   VolumeX,
 } from 'lucide-react'
 import Link from 'next/link'
@@ -72,6 +72,9 @@ import type { NivelAberto } from './vizinhas'
 
 /** O mapa não cresce sem fim: em tela muito larga ele fica no meio do mar. */
 const LARGURA_MAXIMA = 1440
+/** Daqui para cima os botões da barra têm a palavra, e a busca divide a linha com os outros. */
+const LARGO = 1000
+const TABLET = 900
 const ICONE: Record<Materia, LucideIcon> = {
   matematica: Blocks,
   financas: Coins,
@@ -264,6 +267,7 @@ export function MapaDasBibliotecas({
   const comLista = materia !== 'computacao' && faixa !== 'faisca'
   const verTodas = comLista ? (
     <Botao
+      key="todas"
       papel="outro"
       icone={celular && realizador ? Search : List}
       onClick={() => setEmLista(true)}
@@ -273,6 +277,7 @@ export function MapaDasBibliotecas({
   ) : null
   const abasDasPartes = partes ? (
     <Abas
+      key="partes"
       rotulo="Partes do mapa"
       abas={partes.map((nome, i) => ({ id: String(i), nome }))}
       aberta={String(parte)}
@@ -296,70 +301,81 @@ export function MapaDasBibliotecas({
         ]
       : []),
   ]
-  const iconeDoCaderno = caderno?.nome === 'Diário' ? NotebookPen : BookOpen
-  const noCelular = celular
-    ? [
-        caderno ? (
-          <Botao key="caderno" papel="outro" icone={iconeDoCaderno} onClick={caderno.abrir}>
-            {caderno.nome}
-          </Botao>
-        ) : null,
-        sons ? (
-          <Botao
-            key="sons"
-            papel="outro"
-            icone={sons.ligados ? Volume2 : VolumeX}
-            aria-pressed={sons.ligados}
-            onClick={sons.mudar}
-          >
-            Sons
-          </Botao>
-        ) : null,
-      ]
-    : []
-  const serve = realizador && !celular ? agora?.serve : undefined
+  // Na barra, a palavra só cabe na tela larga; no celular eles descem para o alto do mar.
+  const daBarra = [
+    sons ? { nome: 'Sons', icone: sons.ligados ? Music : VolumeX, abrir: sons.mudar } : null,
+    caderno ? { ...caderno, icone: caderno.nome === 'Diário' ? NotebookPen : BookOpen } : null,
+  ].flatMap((botao) => {
+    if (!botao) return []
+    const ligado = botao.nome === 'Sons' ? sons?.ligados : undefined
+    return largura < LARGO && !celular ? (
+      <BotaoDeDesenho
+        key={botao.nome}
+        icone={botao.icone}
+        rotulo={botao.nome}
+        aria-pressed={ligado}
+        onClick={botao.abrir}
+      />
+    ) : (
+      <Botao
+        key={botao.nome}
+        papel="outro"
+        icone={botao.icone}
+        aria-pressed={ligado}
+        onClick={botao.abrir}
+      >
+        {botao.nome}
+      </Botao>
+    )
+  })
+  const tablet = largura < TABLET
+  const serve = realizador ? agora?.serve : undefined
   // Com um botão só, ele cabe na linha do convite; com mais, descem todos para a de baixo.
-  const umaLinha = !celular && !partes && !realizador && !aMais.length
+  const umaLinha = !tablet && !partes && !realizador && !aMais.length
   const aoLado = umaLinha ? (
     verTodas
-  ) : serve || (realizador && !comLista) ? (
+  ) : tablet ? null : (
     <>
       {serve ? <p className="kz-alto-do-mapa__serve">{serve}</p> : null}
       {comLista ? null : aMais}
     </>
-  ) : null
-  const buscaNoMapa =
-    realizador && comLista && !celular ? (
-      <>
-        <Procurar rotulo={rotuloDaBusca(faixa)} valor={busca} onMudar={setBusca} />
-        <Botao
-          papel="outro"
-          icone={CircleDashed}
-          aria-pressed={pendentes}
-          onClick={() => setPendentes(!pendentes)}
-        >
-          {pendentes ? `Pendentes: ${paradas.filter((p) => !terminada(p)).length}` : 'Pendentes'}
-        </Botao>
-      </>
-    ) : null
-  const embaixo =
-    umaLinha || (!comLista && !celular && !partes && !aMais.length) ? null : (
-      <>
-        {abasDasPartes}
-        {buscaNoMapa}
-        {verTodas}
-        {comLista || celular ? aMais : null}
-        {noCelular}
-      </>
-    )
-  const temEmbaixo = !!(
-    embaixo &&
-    (abasDasPartes ||
-      buscaNoMapa ||
-      verTodas ||
-      ((comLista || celular) && aMais.length) ||
-      noCelular.some(Boolean))
   )
+  const comBusca = realizador && comLista && !celular
+  const procurar = comBusca ? (
+    <Procurar key="busca" rotulo={rotuloDaBusca(faixa)} valor={busca} onMudar={setBusca} />
+  ) : null
+  const soPendentes = comBusca ? (
+    <Botao
+      key="pendentes"
+      papel="outro"
+      icone={CircleDashed}
+      aria-pressed={pendentes}
+      onClick={() => setPendentes(!pendentes)}
+    >
+      {pendentes ? `Pendentes: ${paradas.filter((p) => !terminada(p)).length}` : 'Pendentes'}
+    </Botao>
+  ) : null
+  const linhas = umaLinha
+    ? []
+    : !comBusca
+      ? [
+          [
+            abasDasPartes,
+            verTodas,
+            ...(comLista || tablet ? aMais : []),
+            ...(celular ? daBarra : []),
+          ],
+        ]
+      : tablet
+        ? partes
+          ? [[abasDasPartes, soPendentes, verTodas], [procurar], aMais]
+          : [[procurar], [soPendentes, verTodas, ...aMais]]
+        : partes
+          ? [
+              [abasDasPartes, ...aMais],
+              [procurar, soPendentes, verTodas],
+            ]
+          : [[procurar, soPendentes, verTodas, ...aMais]]
 
   return (
     <div ref={caixa} className="flex w-full min-w-0 flex-1 flex-col">
@@ -374,21 +390,7 @@ export function MapaDasBibliotecas({
             placa={placa(titulo)}
             rodadas={conta}
           >
-            {sons && !celular ? (
-              <BotaoDeDesenho
-                icone={sons.ligados ? Volume2 : VolumeX}
-                rotulo="Sons"
-                aria-pressed={sons.ligados}
-                onClick={sons.mudar}
-              />
-            ) : null}
-            {caderno && !celular ? (
-              <BotaoDeDesenho
-                icone={iconeDoCaderno}
-                rotulo={caderno.nome}
-                onClick={caderno.abrir}
-              />
-            ) : null}
+            {celular ? null : daBarra}
             {adulto ? <ParaOAdulto registro={realizador} onClick={adulto} /> : null}
             <ZappyOuvirButton textos={[titulo, `${acao}: ${nomeDoConvite}`]} compacto />
           </BarraDoJogo>
@@ -410,7 +412,7 @@ export function MapaDasBibliotecas({
             />
           ) : null
         }
-        embaixo={temEmbaixo ? embaixo : null}
+        linhas={linhas}
         pe={
           avaliacoes ? (
             <Botao como={Link} papel="outro" icone={ClipboardList} href={avaliacoes}>

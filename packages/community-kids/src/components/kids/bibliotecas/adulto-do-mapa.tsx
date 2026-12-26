@@ -59,7 +59,7 @@ export function AdultoDoMapa({
       <Lembrete icone={Users} tom="mudou">
         <b>{biblioteca}.</b> {texto.abertura}
       </Lembrete>
-      <section>
+      <section className="grid gap-2">
         <h3 className="kz-nome">Como acompanhar</h3>
         {texto.acompanhar.map((frase) => (
           <p key={frase}>{frase}</p>
@@ -76,7 +76,7 @@ export function AdultoDoMapa({
           />
         </Lista>
       ) : null}
-      <section>
+      <section className="grid gap-2">
         <h3 className="kz-nome">O que cada parada treina</h3>
         {texto.paradas.map(({ nome, treina, emCasa }, i) => (
           <Recolhivel key={nome} titulo={`${i + 1}. ${nome}`}>

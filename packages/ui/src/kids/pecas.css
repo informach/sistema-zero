@@ -7927,11 +7927,12 @@
   .kz-jogo__no-pe {
     display: none;
   }
+  /* Quem cede quando falta lugar é a placa, que quebra a linha: a conta nunca fica por baixo. */
   .kz-barra__meio {
     display: flex;
     flex: 1;
     justify-content: center;
-    min-width: 0;
+    min-width: max-content;
   }
   .kz-barra__acoes {
     display: flex;
@@ -8081,6 +8082,7 @@
     .kz-barra__meio {
       flex: 1 1 100%;
       order: 1;
+      min-width: 0;
     }
     .kz-barra__meio:empty {
       display: none;
@@ -8192,6 +8194,13 @@
   .kz-alto-do-mapa__niveis {
     margin-inline-start: auto;
   }
+  /* As partes do mapa de um lado, o que a biblioteca tem a mais do outro. */
+  .kz-alto-do-mapa > div > .kz-abas {
+    margin-inline-end: auto;
+  }
+  .kz-alto-do-mapa > div > .kz-procurar {
+    flex: 1 1 20rem;
+  }
   .kz-jogo > .kz-mapa {
     align-self: center;
   }
@@ -8267,7 +8276,7 @@
     flex: 1 1 100%;
   }
   .kz-paradas-em-lista__filtros:has(> .kz-filtro--lista) > .kz-procurar {
-    flex: 1 1 15rem;
+    flex: 1 1 20rem;
   }
   .kz-todas-as-paradas {
     columns: 2;
@@ -8362,6 +8371,28 @@
   @container kz-jogo (width < 40rem) {
     .kz-paradas-em-lista {
       padding-inline: 1rem;
+    }
+    .kz-paradas-em-lista__filtros > * {
+      flex: 1 1 100%;
+    }
+    .kz-paradas-em-lista__filtros > .kz-filtro > * {
+      flex: 1;
+    }
+    /* Com frase embaixo do nome, as estrelas descem e o texto fica com a largura toda. */
+    .kz-lista-do-lugar__parada:has(> .kz-lista-do-lugar__texto > :nth-child(2)) {
+      display: grid;
+      grid-template-columns: auto auto minmax(0, 1fr) auto;
+      row-gap: 0.25rem;
+    }
+    .kz-lista-do-lugar__parada:has(> .kz-lista-do-lugar__texto > :nth-child(2)) > * {
+      grid-row: 1 / span 2;
+    }
+    .kz-lista-do-lugar__parada > .kz-lista-do-lugar__texto:has(> :nth-child(2)) {
+      grid-row: 1;
+    }
+    .kz-lista-do-lugar__parada > .kz-lista-do-lugar__texto:has(> :nth-child(2)) + .kz-estrelas {
+      grid-row: 2;
+      grid-column: 3;
     }
     .kz-lista-do-lugar__alto > .kz-progresso {
       width: 4rem;

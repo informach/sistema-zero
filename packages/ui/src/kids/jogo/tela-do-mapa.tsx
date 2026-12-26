@@ -43,7 +43,7 @@ export function ContaDoMapa({
 
 /**
  * A tela do mapa: a barra, o alto do mar (o convite de um lado e os níveis do outro) e o mapa. O que
- * a biblioteca tem a mais (as partes, a busca, a lista de paradas) vai na linha de baixo.
+ * a biblioteca tem a mais (as partes, a busca, a lista de paradas) vai nas linhas de baixo.
  */
 export function TelaDoMapa({
   materia,
@@ -51,7 +51,7 @@ export function TelaDoMapa({
   convite,
   aoLado,
   niveis,
-  embaixo,
+  linhas = [],
   pe,
   className,
   children,
@@ -63,7 +63,8 @@ export function TelaDoMapa({
   /** Na mesma linha do convite, quando a biblioteca só tem um botão a mais. */
   aoLado?: ReactNode
   niveis?: ReactNode
-  embaixo?: ReactNode
+  /** As linhas de baixo. A que ficar vazia some. */
+  linhas?: readonly (readonly ReactNode[])[]
   /** "Diagnósticos e simulados", quando a biblioteca tem. */
   pe?: ReactNode
   children: ReactNode
@@ -82,7 +83,11 @@ export function TelaDoMapa({
           {aoLado}
           {niveis ? <span className="kz-alto-do-mapa__niveis">{niveis}</span> : null}
         </div>
-        {embaixo ? <div>{embaixo}</div> : null}
+        {linhas.map((linha, i) => {
+          const itens = linha.filter(Boolean)
+          // biome-ignore lint/suspicious/noArrayIndexKey: a linha é a posição dela
+          return itens.length ? <div key={i}>{itens}</div> : null
+        })}
       </div>
       {children}
       {pe ? <div className="kz-pe-do-mapa">{pe}</div> : null}
