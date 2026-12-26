@@ -10,18 +10,9 @@ import { activitySuggestedAgesLabel } from '@sistemazero/core/activity-library'
  * sugestões) continuam em `activity-libraries.ts`.
  */
 
-/** A etiqueta da biblioteca: "Incluído na sua assinatura" ou "Avulsa". Sem o dado, nada. */
-export function etiquetaDoAcesso(
-  access: GuardianLibraryAccess | undefined,
-): { texto: string; tom: 'ok' | 'neutro' } | null {
-  if (access === 'included') return { texto: 'Incluído na sua assinatura', tom: 'ok' }
-  if (access === 'standalone') return { texto: 'Avulsa', tom: 'neutro' }
-  return null
-}
-
-/** O acesso na ficha da atividade ("Matemática olímpica · incluída"). */
+// A etiqueta só informa inclusão no pacote. Uma concessão isolada não é uma oferta de venda.
 export const acessoNaFicha = (access: GuardianLibraryAccess | undefined) =>
-  access === 'included' ? 'incluída' : access === 'standalone' ? 'avulsa' : null
+  access === 'included' ? 'incluída' : null
 
 /** "Já fez", "Em andamento", "Ainda não": o andamento da criança na atividade (neutro). */
 export function andamentoDaCrianca(progress: GuardianLearnerActivityProgress): string {

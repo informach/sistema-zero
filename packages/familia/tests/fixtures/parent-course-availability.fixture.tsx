@@ -113,3 +113,25 @@ test('pacote recusa contrato incompleto como indisponibilidade explícita', asyn
     'consultar o acesso deste curso',
   )
 })
+
+mock.module('@/server/aprender-curso', () => ({
+  readCurso: async () => ({ kind: 'nao-encontrado' }),
+}))
+const curso = (await import('../../src/app/(app)/cursos/[slug]/page')).default
+
+test('um link público sem acesso orienta a pessoa sem pedir nova compra nem mostrar aulas', async () => {
+  const { PARENT_SCHOOL } = await import('@sistemazero/core/course/parent-school')
+  for (const { slug, title } of PARENT_SCHOOL) {
+    const html = renderToStaticMarkup(await curso({ params: Promise.resolve({ slug }) }))
+    expect(html).toContain(title)
+    expect(html).toContain('e-mail da compra')
+    expect(html).toContain('href="/conta/compras"')
+    expect(html).toContain('href="/ajuda"')
+    expect(html).not.toContain('/aulas/')
+    expect(html).not.toContain('checkout')
+  }
+})
+
+test('o nome de um curso desconhecido não é confirmado', async () => {
+  await expect(curso({ params: Promise.resolve({ slug: 'curso-interno' }) })).rejects.toThrow('404')
+})
