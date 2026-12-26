@@ -170,7 +170,7 @@ export function MapaComputacao({
             data.type === 'proposta'
               ? 'Proposta-de-acesso.txt'
               : data.type === 'diario'
-                ? `${arquivo}-Diario.txt`
+                ? `${arquivo}-${faixaDeComputacao(nivel) === 'realizador' ? 'Registro' : 'Diario'}.txt`
                 : `Observacoes-${arquivo}.txt`
           link.click()
           setTimeout(() => URL.revokeObjectURL(url), 30000)

@@ -91,3 +91,20 @@ describe.each(niveis)('Matemática, %s', (nivel) => {
     expect(recados.filter(({ type }) => type === 'mapa').at(-1)?.ultima).toBe(1)
   })
 })
+
+test.each(
+  niveis.filter((nivel) => nivel.startsWith('realizador')),
+)('a Calculadora abre pela barra, faz a conta e fecha: %s', (nivel) => {
+  const { correr, dizer } = abrirMapa(nivel)
+  dizer({ type: 'jogar', jogo: 0 })
+  expect(botao('Calculadora')?.getAttribute('onclick')).toBe('calculator()')
+  correr('calculator()')
+  const tecla = (nome: string) =>
+    Array.from(document.querySelectorAll<HTMLButtonElement>('#calcR button')).find(
+      (b) => (b.textContent?.trim() || b.getAttribute('aria-label')) === nome,
+    )
+  for (const nome of ['1', '2', ',', '5', '×', '4', '=']) tecla(nome)?.click()
+  expect(document.querySelector('#calcR output')?.textContent).toBe('50')
+  tecla('Fechar')?.click()
+  expect(document.querySelector('#calcR') === null).toBe(true)
+})

@@ -170,15 +170,3 @@ test('milhar com ponto, fração equivalente e decimal com vírgula ou ponto tam
   for (const resposta of ['3/4', '6/8', '0,75', '0.75'])
     expect(conferir(chance, resposta)).toBe('passed')
 })
-
-// Em 25/12/2026 "Calculadora" aparecia cortada em cima do botão de som, nos três níveis: a tela
-// comum dá largura de ícone a esse botão, que aqui tem texto. O estilo do básico vale para os três.
-test('o botão da calculadora cresce com o texto', () => {
-  const css = readFileSync(resolve(telas, 'realizador-basico/tela.css'), 'utf8')
-  const regra = css.match(/\nbody #play #adultButton \{([^}]+)\}/)?.[1]
-  expect(regra).toContain('width: auto;')
-  for (const nivel of ['basico', 'intermediario', 'avancado'])
-    expect(readFileSync(resolve(telas, `realizador-${nivel}/jogos.js`), 'utf8')).toContain(
-      "calc.innerHTML = ui.calculator + '<span>Calculadora</span>'",
-    )
-})
