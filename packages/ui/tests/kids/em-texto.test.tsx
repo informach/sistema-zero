@@ -124,6 +124,18 @@ describe('em texto', () => {
     expect(abertura.match(/kz-botao--seguir/g)).toHaveLength(1)
     expect(abertura.match(/kz-balao"/g) ?? abertura.match(/kz-balao /g)).toHaveLength(1)
     expect(abertura).not.toContain('kz-pe')
+    // Na Faísca não há lista para ler, e a placa tem o número da parada.
+    const faisca = telaDoJogo({
+      ...jogo,
+      numero: 4,
+      rodadas: undefined,
+      abertura: jogo.abertura && { ...jogo.abertura, nomes: undefined },
+    })
+    expect(faisca).not.toContain('rodadas')
+    expect(faisca).toContain('kz-balao--cima')
+    expect(faisca).toContain('kz-placa__numero">4</b>')
+    expect(faisca).not.toContain('kz-placa__lugar')
+    expect(faisca).toContain('data-com-palavra')
   })
 
   test('o fim do jogo toma o lugar das peças, com a carta quando há pergunta', () => {

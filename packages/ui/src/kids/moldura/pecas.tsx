@@ -50,8 +50,8 @@ export type FimDeUmJogo = {
 }
 
 export type AberturaDeUmJogo = {
-  /** O nome de cada rodada, na ordem. */
-  nomes: readonly string[]
+  /** O nome de cada rodada, na ordem. Sem eles (Faísca), o Zappy fica em cima da fala. */
+  nomes?: readonly string[]
   /** O jogo de verdade numa tela pequena, que joga sozinho uma vez. */
   telinha: { palco: string; legenda: string; deNovo: Liga }
   /** "Vamos!", o único botão amarelo. */
@@ -63,6 +63,8 @@ export type AberturaDeUmJogo = {
 export type Jogo = {
   onde: Onde
   nome: string
+  /** O da parada no mapa. Na Faísca ele fica na placa, e a segunda linha dela sai. */
+  numero?: number
   voltar: { liga: Liga; rotulo: string; desligado?: boolean }
   /** Uma por rodada: já ganhou a estrela? */
   rodadas?: {
@@ -143,10 +145,12 @@ const AAbertura = ({
     }
     acao={<UmBotao botao={acao} grande cheio />}
   >
-    <div className="kz-carta kz-folha">
-      <h2 className="kz-nome">{`São ${nomes.length} rodadas`}</h2>
-      <NomesDasRodadas nomes={nomes} feitas={feitas} />
-    </div>
+    {nomes ? (
+      <div className="kz-carta kz-folha">
+        <h2 className="kz-nome">{`São ${nomes.length} rodadas`}</h2>
+        <NomesDasRodadas nomes={nomes} feitas={feitas} />
+      </div>
+    ) : null}
   </AberturaDoJogo>
 )
 
@@ -154,6 +158,7 @@ const AAbertura = ({
 export function TelaDeUmJogo({
   onde,
   nome,
+  numero,
   voltar,
   rodadas,
   apoios = [],
@@ -186,6 +191,7 @@ export function TelaDeUmJogo({
   const balao = fala ? (
     <Balao
       largo={!abertura}
+      emCima={abertura && !abertura.nomes}
       quem={<img src={fala.zappy} alt="" />}
       resposta={
         fala.resposta && {
@@ -215,7 +221,12 @@ export function TelaDeUmJogo({
             <Placa
               nome={nome}
               cor={cor}
-              lugar={<LugarDoJogo materia={materia} faixa={onde.faixa} nivel={onde.nivel} />}
+              numero={numero}
+              lugar={
+                numero ? null : (
+                  <LugarDoJogo materia={materia} faixa={onde.faixa} nivel={onde.nivel} />
+                )
+              }
             />
           }
           rodadas={
@@ -233,7 +244,12 @@ export function TelaDeUmJogo({
           apoio={apoio}
         >
           {adulto ? (
-            <ParaOAdulto {...adulto.liga} registro={adulto.registro} disabled={adulto.desligado} />
+            <ParaOAdulto
+              {...adulto.liga}
+              registro={adulto.registro}
+              comPalavra={!rodadas}
+              disabled={adulto.desligado}
+            />
           ) : null}
         </BarraDoJogo>
       }
