@@ -1723,6 +1723,13 @@ input[type="password"]::-webkit-strong-password-auto-fill-button {
   .sz-capa .sz-kicker {
     color: color-mix(in oklab, var(--pen-cartao) 82%, var(--parte, var(--topo)));
   }
+  .sz-capa:has(> img) .sz-kicker {
+    align-self: flex-start;
+    padding: 0.25rem 0.6rem;
+    border-radius: 999px;
+    background: var(--topo);
+    color: var(--pen-cartao);
+  }
   .sz-capa :is(h2, h3) {
     color: var(--pen-cartao);
   }

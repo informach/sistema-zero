@@ -43,7 +43,9 @@ export const CURSOS: LearnCourse[] = [
     courseSlug: 'transformando-o-vilao-em-aliado',
     title: 'Transformando o vilão em aliado',
     subtitle: 'Sete aulas, sem tarefas nem quiz, para assistir no seu ritmo.',
-    coverImageUrl: null,
+    // O fundo branco expõe os textos que dependeriam de uma ilustração escura.
+    coverImageUrl:
+      'data:image/svg+xml,%3Csvg xmlns="http://www.w3.org/2000/svg" width="100" height="80"%3E%3Crect width="100" height="80" fill="white"/%3E%3C/svg%3E',
     presenterName: 'Helena',
     hasAccess: true,
     salesPageUrl: null,
