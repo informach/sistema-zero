@@ -8,7 +8,12 @@ import { PurchasesClient, SubscriptionsSection } from '@/app/(app)/conta/compras
 import { CourseCreditsSection } from '@/components/familia/account/course-credits-section'
 import { FamilyExtrasSection } from '@/components/familia/account/family-extras-section'
 import { FamilyScholarships } from '@/components/familia/account/family-scholarships'
-import type { AssinaturaNaTela, CriancaDaFamilia, CriancasNoPlano } from '@/lib/compras'
+import {
+  type AssinaturaNaTela,
+  type CriancaDaFamilia,
+  type CriancasNoPlano,
+  podeIncluirExtra,
+} from '@/lib/compras'
 import { FAMILIA_ROUTES } from '@/lib/familia-routes'
 import type { PayerForm } from '@/lib/family-subscribe'
 import { OrigemDasVagas } from './origem-das-vagas'
@@ -22,6 +27,7 @@ import { OrigemDasVagas } from './origem-das-vagas'
  * página inteira (a migalha e o título) mora aqui: a prova de navegador monta o mesmo componente.
  */
 export function ComprasView({
+  vagas,
   contaPropria,
   criancas,
   filhos,
@@ -31,6 +37,7 @@ export function ComprasView({
   escolaDepois,
 }: {
   /** O `sub` da sessão regular própria; `null` em suporte, perfil e Kids. */
+  vagas?: ReactNode
   contaPropria: string | null
   criancas: CriancasNoPlano | null
   filhos: readonly CriancaDaFamilia[]
@@ -41,12 +48,7 @@ export function ComprasView({
 }) {
   const [destaque, setDestaque] = useState<AssinaturaNaTela | null>(null)
   const onDestaque = useCallback((item: AssinaturaNaTela | null) => setDestaque(item), [])
-  const podeIncluir = Boolean(
-    destaque?.daFamilia &&
-      destaque.status === 'ACTIVE' &&
-      !destaque.cancelRequestedAt &&
-      destaque.podeTrocarCartao,
-  )
+  const podeIncluir = podeIncluirExtra(destaque)
 
   return (
     <div className="sz-page flex flex-col gap-6 pt-7 pb-16">
@@ -68,6 +70,7 @@ export function ComprasView({
         lerFamilia={contaPropria !== null}
         onDestaque={onDestaque}
       />
+      {contaPropria ? vagas : null}
       {escola}
       {contaPropria ? (
         <div className="grid items-start gap-5 lg:grid-cols-2">

@@ -1,4 +1,5 @@
 import { resolveProfileAllowance } from '@sistemazero/member-shell/lib/profile-allowance'
+import Link from 'next/link'
 import { Suspense } from 'react'
 import { parentDirectoryGroups } from '@/app/(app)/minha-familia/parent-directory-presentation'
 import { ComprasView } from '@/components/familia/account/compras/compras-view'
@@ -7,13 +8,16 @@ import {
   SchoolIfSomethingChangesAfterRead,
 } from '@/components/familia/school/children-school-access'
 import type { CriancaDaFamilia, CriancasNoPlano } from '@/lib/compras'
+import { FAMILIA_ROUTES } from '@/lib/familia-routes'
 import { readOrderId } from '@/lib/family-subscribe'
 import { canViewParentArea } from '@/lib/parent-view-session'
+import { textoDasVagas } from '@/lib/vagas-do-pacote'
 import { readOwnCheckout } from '@/server/own-checkout'
 import { readParentLearnerDirectory } from '@/server/parent-learner-directory'
 import { readChildrenSchoolAccessReadonly } from '@/server/school-routes'
 import { getSession } from '@/server/session'
 import { shell } from '@/server/shell-context'
+import { lerVagasDoPacote } from '@/server/vagas-do-pacote'
 
 export const dynamic = 'force-dynamic'
 export const metadata = { title: 'Compras e assinatura' }
@@ -40,6 +44,7 @@ export default async function PurchasesPage({
   // Lote D1 (F6 do canvas): a fonte Escola de cada filho, POR PERFIL (a vaga lida no Members). A
   // leitura começa aqui e NÃO é esperada: as duas seções a esperam dentro do Suspense.
   const schoolAccess = readChildrenSchoolAccessReadonly(session).catch(() => null)
+  const vagas = contaPropria ? lerVagasDoPacote(session) : null
   const [familia, buyer] = await Promise.all([
     criancasDaFamilia(session).catch(() => null),
     contaPropria ? readOwnCheckout().catch(() => null) : null,
@@ -47,6 +52,13 @@ export default async function PurchasesPage({
   return (
     <ComprasView
       contaPropria={contaPropria}
+      vagas={
+        vagas ? (
+          <Suspense fallback={null}>
+            <VagasDoPacote read={vagas} />
+          </Suspense>
+        ) : null
+      }
       criancas={familia?.criancas ?? null}
       filhos={familia?.filhos ?? []}
       initialPayer={buyer?.initialPayer ?? null}
@@ -97,4 +109,32 @@ async function criancasDaFamilia(
         ? { usadas, limite: 0, nomes }
         : { usadas, limite: null, nomes }
   return { criancas, filhos }
+}
+
+async function VagasDoPacote({ read }: { read: ReturnType<typeof lerVagasDoPacote> }) {
+  const vagas = await read
+  if (vagas?.kind !== 'pacote') return null
+  return (
+    <section aria-labelledby="vagas-pacote" className="sz-card flex flex-col gap-3 p-6 max-md:p-5">
+      <h2 id="vagas-pacote" className="sz-h3">
+        Pacote da família
+      </h2>
+      <p>
+        {textoDasVagas(vagas)}{' '}
+        {vagas.fim ? (
+          <>
+            Acesso até{' '}
+            {new Date(vagas.fim).toLocaleDateString('pt-BR', { timeZone: 'America/Sao_Paulo' })}.
+          </>
+        ) : null}
+      </p>
+      <Link
+        href={FAMILIA_ROUTES.minhaFamilia}
+        prefetch={false}
+        className="sz-link font-bold self-start"
+      >
+        Ir para Minha família
+      </Link>
+    </section>
+  )
 }

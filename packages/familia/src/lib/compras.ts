@@ -76,11 +76,42 @@ export function assinaturasNaTela(
   return [...daFamilia, ...resto]
 }
 
+/**
+ * A operadora pode ativar a recorrência antes de confirmar a primeira cobrança.
+ * Só usamos esta distinção na apresentação. A liberação de acesso é do Members.
+ */
+export function primeiroCicloEmConferencia(
+  sub: Pick<MySubscriptionView, 'status' | 'cyclesCompleted' | 'lastChargeAt' | 'billing'>,
+): boolean {
+  return (
+    sub.status === 'ACTIVE' &&
+    sub.cyclesCompleted === 0 &&
+    !sub.lastChargeAt &&
+    !sub.billing?.paidPeriod &&
+    !sub.billing?.paidCycle
+  )
+}
+
+export function podeIncluirExtra(sub: AssinaturaNaTela | null): boolean {
+  return Boolean(
+    sub?.daFamilia &&
+      sub.status === 'ACTIVE' &&
+      !sub.cancelRequestedAt &&
+      sub.podeTrocarCartao &&
+      !primeiroCicloEmConferencia(sub),
+  )
+}
+
 /** A do destaque marinho: a primeira ativa (a da família primeiro), senão a primeira. */
 export function assinaturaEmDestaque(
   assinaturas: readonly AssinaturaNaTela[],
 ): AssinaturaNaTela | null {
-  return assinaturas.find((item) => item.status === 'ACTIVE') ?? assinaturas[0] ?? null
+  return (
+    assinaturas.find((item) => item.status === 'ACTIVE' && !primeiroCicloEmConferencia(item)) ??
+    assinaturas.find(primeiroCicloEmConferencia) ??
+    assinaturas[0] ??
+    null
+  )
 }
 
 /** Onde pausar e cancelar: a rota da família ou a da própria assinatura. */
