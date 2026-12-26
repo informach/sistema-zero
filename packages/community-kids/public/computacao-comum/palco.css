@@ -47,6 +47,11 @@
     justify-content: center;
     gap: 0.625rem;
   }
+  .kz-janela .do-jogo video {
+    display: block;
+    width: 100%;
+    border-radius: var(--fx-raio);
+  }
   .kz-janela .do-jogo label {
     display: grid;
     gap: 0.375rem;

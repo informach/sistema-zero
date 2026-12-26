@@ -155,6 +155,36 @@ const nivel = {
   }),
 }
 
+/** No Explorador, `roteiro.missions` diz o prêmio de cada jogo e a pergunta para conversar. */
+const conquista = () => [
+  ...roteiro.missions[id],
+  ...(data.stars.every((n) => n === 3) ? [roteiro.done] : []),
+]
+if (roteiro.missions) {
+  Object.assign(nivel, {
+    /** O desenho do prêmio. */
+    premio: () => '',
+    festa: conquista,
+    carta() {
+      const [titulo, ...textos] = conquista()
+      return [
+        { cru: '<div class="do-jogo premio">' + nivel.premio() + '</div>' },
+        { titulo },
+        ...textos.map((texto) => ({ texto })),
+      ]
+    },
+    paraPerguntar: (i) => roteiro.missions[i][1],
+  })
+  Object.assign(nivel.adulto, {
+    ajuda:
+      'Antes de testar, convide a criança a apontar o que vai acontecer. Depois, peça que mostre uma mudança. Vale responder com gestos, fala ou desenho.',
+    guarda: 'As jogadas em andamento',
+    notas: initial.narracao
+      ? ['O botão Ouvir continua disponível com a narração automática desligada.']
+      : [],
+  })
+}
+
 const root = document.querySelector('main'),
   modal = document.querySelector('dialog'),
   palco = document.createElement('div')
@@ -498,7 +528,7 @@ function log(ok, t) {
     t,
     move: describe() + (relato.length ? ' · ' + relato.join(' / ') : ''),
   })
-  data.log = data.log.slice(-90)
+  data.log = data.log.slice(-160)
   save()
 }
 function fail(t = feedback(), k = '') {

@@ -46,6 +46,18 @@ small {
   font-size: 1.46rem;
   color: var(--deep);
 }
+.labopts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.65rem;
+  margin: 1rem 0;
+}
+.labopts strong {
+  width: 100%;
+}
+.labopts button {
+  flex: 1 1 6.3rem;
+}
 .sub {
   justify-content: space-between;
   gap: 0.25rem;
@@ -353,7 +365,6 @@ button.line {
 }
 .cells,
 .library,
-.labopts,
 .quantity {
   display: flex;
   align-items: stretch;
@@ -361,8 +372,7 @@ button.line {
   gap: 0.65rem;
 }
 .cells button,
-.library button,
-.labopts button {
+.library button {
   flex: 1;
 }
 .options,
@@ -405,7 +415,6 @@ button.line {
 .people,
 .arrivals,
 .quantity,
-.labopts,
 .diagram,
 .forecasts > div,
 .report,
@@ -611,7 +620,6 @@ td + td {
 .post p {
   margin-bottom: 0;
 }
-.labopts,
 .quantity,
 .people,
 .diagram {
@@ -627,15 +635,6 @@ td + td {
 .quantity b:first-child {
   min-width: 6rem;
   text-align: start;
-}
-.labopts {
-  flex-wrap: wrap;
-}
-.labopts strong {
-  width: 100%;
-}
-.labopts button {
-  min-width: 4.4rem;
 }
 .assignment {
   margin: 1rem 0;
