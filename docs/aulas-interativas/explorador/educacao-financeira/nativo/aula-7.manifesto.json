@@ -30,7 +30,7 @@
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
-                "prompt": "Avance as rodadas e conte só o juro.",
+                "prompt": "Toque na 1ª rodada e depois na 2ª. Conte só o juro.",
                 "hints": [
                   "Compare o valor a devolver com as dez iniciais.",
                   "Veja quanto o total cresce a cada rodada."
@@ -43,18 +43,18 @@
                     "Empréstimo de 10 fichas. A taxa é de 10% por rodada: 1 ficha de juro. Quanto foi acrescentado em duas rodadas? 12 fichas ou 2 fichas ou 1 ficha.",
                     "12 ou 14 ou 13."
                   ],
-                  "figura": "calendar",
+                  "figura": "bancoVila",
                   "consulta": "Empréstimo de 10 fichas. A taxa é de 10% por rodada: 1 ficha de juro.",
                   "painel": {
                     "tipo": "quadro",
                     "colunas": ["Início", "1ª", "2ª"],
-                    "linhas": [["Empréstimo", "10", "10", "10"], ["A devolver", "10", "11", "12"]],
+                    "linhas": [["Pegou", "10", "10", "10"], ["A devolver", "10", "11", "12"]],
                     "pergunta": "Quanto foi acrescentado em duas rodadas?",
                     "opcoes": ["12 fichas", "2 fichas", "1 ficha"],
                     "narracao": [
-                      "Empréstimo de 10 fichas. A taxa é de 10% por rodada: 1 ficha de juro. Início. Empréstimo, 10. A devolver, 10.",
-                      "1ª. Empréstimo, 10. A devolver, 11.",
-                      "2ª. Empréstimo, 10. A devolver, 12. Quanto foi acrescentado em duas rodadas? 12 fichas ou 2 fichas ou 1 ficha."
+                      "Empréstimo de 10 fichas. A taxa é de 10% por rodada: 1 ficha de juro. Início. Pegou, 10. A devolver, 10.",
+                      "1ª. Pegou, 10. A devolver, 11.",
+                      "2ª. Pegou, 10. A devolver, 12. Quanto foi acrescentado em duas rodadas? 12 fichas ou 2 fichas ou 1 ficha."
                     ]
                   },
                   "respostas": ["12", "14", "13"]
@@ -87,11 +87,11 @@
                   "cena": 14,
                   "depois": "Na próxima rodada, quanto entra na linha dos juros compostos?",
                   "leituras": [
-                    "No juro simples entra sempre igual: aqui, 2 por rodada. Nos juros compostos, o que já entrou também conta: aqui, o grupo dobra. Em qual rodada os totais ficaram diferentes? Na 1ª ou Na 2ª.",
+                    "Neste jogo a taxa é 100% por rodada. Em cima, some 2. Embaixo, dobre o total. Em qual rodada os totais ficaram diferentes? Na 1ª ou Na 2ª.",
                     "Mais 2 ou Mais 4 ou Mais 8."
                   ],
-                  "figura": "plant",
-                  "consulta": "No juro simples entra sempre igual: aqui, 2 por rodada. Nos juros compostos, o que já entrou também conta: aqui, o grupo dobra.",
+                  "figura": "trilhasJuros",
+                  "consulta": "Neste jogo a taxa é 100% por rodada. Em cima, some 2. Embaixo, dobre o total.",
                   "painel": {
                     "tipo": "quadro",
                     "colunas": ["Início", "1ª", "2ª"],
@@ -99,7 +99,7 @@
                     "pergunta": "Em qual rodada os totais ficaram diferentes?",
                     "opcoes": ["Na 1ª", "Na 2ª"],
                     "narracao": [
-                      "No juro simples entra sempre igual: aqui, 2 por rodada. Nos juros compostos, o que já entrou também conta: aqui, o grupo dobra. Início. Simples, 2. Compostos, 2.",
+                      "Neste jogo a taxa é 100% por rodada. Em cima, some 2. Embaixo, dobre o total. Início. Simples, 2. Compostos, 2.",
                       "1ª. Simples, 4. Compostos, 4.",
                       "2ª. Simples, 6. Compostos, 8. Em qual rodada os totais ficaram diferentes? Na 1ª ou Na 2ª."
                     ]

@@ -6,7 +6,7 @@ O [inventário](REVISAO-2026-12-25.md) conta 78 aulas em 11 cursos. Um vídeo de
 | --- | ---: | --- |
 | [Computação](computacao/producao-flat2d/REVISAO-DE-PRODUCAO.md) | 12 | 1 a 12 entregues para validação |
 | Matemática olímpica | 32 | A produzir |
-| [Educação financeira](educacao-financeira/producao-flat2d/REVISAO-DE-PRODUCAO.md) | 19 | 1 a 6 entregues para validação |
+| [Educação financeira](educacao-financeira/producao-flat2d/REVISAO-DE-PRODUCAO.md) | 19 | 1 a 7 entregues para validação |
 | O robô explorador | 1 | [Versão de 25/12 revisada](criacao-de-jogos/producao-flat2d/REVISAO-ROBO.md). Orientação de jogo ajustada na fonte |
 | Cadê o pássaro? | 2 | Conferir o MP4 prévio da 1 e produzir a 2 |
 | O peixe vai e volta | 2 | A produzir |

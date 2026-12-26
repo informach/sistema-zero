@@ -4,6 +4,7 @@ import { useEffect, useState } from 'react'
 import { ZappyOuvirButton } from '../../../zappy-ouvir-button'
 import { useFaiscaDrag } from '../faisca-game-kit'
 import art from '../vila/art.json'
+import juros from './juros-vila.json'
 import metade from './metade-vila.json'
 import moedas from './moedas-vila.json'
 import planos from './planos-vila.json'
@@ -13,7 +14,7 @@ import trocas from './trocas-vila.json'
 import { useMoverFicha } from './use-mover-ficha'
 
 type Props = ExploradorGameProps<'aula_exp_financas'>
-const grupos = { ...trocas, ...moedas, ...planos, ...metade, ...porcentagem }
+const grupos = { ...trocas, ...moedas, ...planos, ...metade, ...porcentagem, ...juros }
 const figuras = { ...art, ...grupos }
 function imagem(nome: string) {
   const svg = Object.hasOwn(figuras, nome) ? figuras[nome as keyof typeof figuras] : art.wallet

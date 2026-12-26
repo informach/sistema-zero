@@ -2644,13 +2644,13 @@
     {
       "clipe": "olitef-explorador-fundamentos-a07-p01",
       "aula": 7,
-      "duracaoEstimadaS": 73,
+      "duracaoEstimadaS": 83,
       "elenco": ["helena", "dede-crianca", "zappy"],
       "cenario": "banco-brincadeira",
       "objetos": ["ficha-azul", "ficha-dourada", "quadro-rodadas", "figurante-caixa-banco"],
       "planos": [
         {
-          "ancora": "Às vezes, quem empresta uma coisa",
+          "ancora": "Num empréstimo, pode haver um combinado",
           "plano": "medio-da-professora",
           "transicao": "continuidade"
         },
@@ -2673,7 +2673,7 @@
       ],
       "eventos": [
         {
-          "ancora": "Às vezes, quem empresta uma coisa",
+          "ancora": "Num empréstimo, pode haver um combinado",
           "alvo": "helena",
           "pose": "apresentar",
           "expressao": "curiosa"
@@ -2770,13 +2770,13 @@
           "expressao": "atencao"
         },
         {
-          "ancora": "A regra que diz quanto entra de juro se chama taxa",
+          "ancora": "Usou uma taxa de juros",
           "alvo": "quadro-rodadas",
           "mecanismo": "contorno progressivo",
           "detalhe": "A palavra taxa aparece em cima da seta que leva a ficha dourada de uma rodada para a outra."
         },
         {
-          "ancora": "A regra que diz quanto entra de juro se chama taxa",
+          "ancora": "Usou uma taxa de juros",
           "alvo": "helena",
           "pose": "apresentar",
           "expressao": "atencao"
@@ -2808,7 +2808,7 @@
     {
       "clipe": "olitef-explorador-fundamentos-a07-p02",
       "aula": 7,
-      "duracaoEstimadaS": 80,
+      "duracaoEstimadaS": 110,
       "elenco": ["helena"],
       "cenario": "mesa-trilhas",
       "objetos": [
@@ -2960,7 +2960,7 @@
           "ancora": "Agora é a sua vez!",
           "alvo": "trilha-estrela",
           "mecanismo": "troca de estado",
-          "detalhe": "As duas trilhas voltam ao começo, com duas fichas cada uma e a seta de avançar."
+          "detalhe": "O quadro das dez fichas mostra os botões das rodadas na ordem. Depois, as duas trilhas voltam ao começo, com duas fichas cada uma."
         },
         {
           "ancora": "Agora é a sua vez!",

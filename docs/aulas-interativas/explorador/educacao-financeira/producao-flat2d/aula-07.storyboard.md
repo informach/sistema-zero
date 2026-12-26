@@ -5,11 +5,11 @@
 A fala vem de `roteiros/curso.json` e não é reescrita aqui. Cada âncora é um trecho exato da fala; o tempo vem do áudio gerado. Texto na cena só em números, letras de loja e rótulos curtos (no mínimo 56 px, até seis palavras); a fala explica.
 
 ## Clipe olitef-explorador-fundamentos-a07-p01 · O juro e a taxa
-Duração estimada: 73 s (pela fala, com 4 s de pausas) · Elenco: Helena, Dedé criança, Zappy · Cenário: balcão do banco de brincadeira da praça
+Duração estimada: 83 s (pela fala, com 4 s de pausas) · Elenco: Helena, Dedé criança, Zappy · Cenário: balcão do banco de brincadeira da praça
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |
-| 1 | “Às vezes, quem empresta uma coisa” | médio | Helena em plano médio; ao fundo, a praça. | Helena `apresentar`, expressão `curiosa` | praça | situação conhecida |
+| 1 | “Num empréstimo, pode haver um combinado” | médio | Helena em plano médio; ao fundo, a praça. | Helena `apresentar`, expressão `curiosa` | praça | situação conhecida |
 | 2 | “Dedé pegou dez fichas emprestadas” | conjunto | Balcão do banco de brincadeira: dez fichas azuis em duas fileiras passam para a mão de Dedé; a atendente, figurante, sorri atrás do balcão. | Helena sai do quadro; Dedé recebe as fichas | balcão | situar |
 | 3 | “Ué, por que devolver mais do que pegou?” | conjunto | O Zappy pousa no balcão, longe das fichas, e fala; as dez fichas azuis continuam na mão de Dedé. | Zappy fala, curioso; Helena, fora do quadro, de boca parada | fichas azuis | a pergunta do Zappy |
 | 4 | “Essa ficha a mais se chama juro” | próximo | Uma ficha dourada aparece ao lado das dez, com contorno. | Helena volta, `apontar-d` | fichas azuis | nomear a ideia |
@@ -17,7 +17,7 @@ Duração estimada: 73 s (pela fala, com 4 s de pausas) · Elenco: Helena, Dedé
 | 6 | “Depois da segunda rodada” | comparação | Entra mais uma dourada; as dez azuis não se movem. | Helena `apontar-d`, expressão `atencao` | fichas azuis | segunda rodada |
 | 7 | “Mostre nos dedos.” | comparação | As doze fichas à vista, as douradas sem contorno. **Pausa de 4 s.** | Helena `escuta`, expressão `curiosa`; quem está na cena pensa junto, de mãos fechadas na frente: os dedos só abrem na resposta | tudo | brincar: contar nos dedos |
 | 8 | “São duas, uma de cada rodada” | comparação | As duas douradas acendem, uma por vez. | Helena `contar-dedos` | azuis | conferir |
-| 9 | “A regra que diz quanto entra de juro se chama taxa” | comparação | A palavra taxa aparece em cima da seta que leva a ficha dourada de uma rodada para a outra. | Helena `apresentar`, expressão `atencao` | fichas | nomear a taxa |
+| 9 | “Usou uma taxa de juros” | comparação | A palavra taxa aparece em cima da seta que leva a ficha dourada de uma rodada para a outra. | Helena `apresentar`, expressão `atencao` | fichas | nomear a taxa |
 | 10 | “uma ficha a mais para as dez que ele pegou” | comparação | As dez fichas azuis em fila e uma dourada ao lado, com 10% embaixo, como a fileira do painel de cem quadradinhos. | Helena `apontar-d`, expressão `atencao`; Dedé `curiosa` | quadro das rodadas | ligar a taxa aos dez por cento |
 
 **Voz do Zappy:** “Ué, por que devolver mais do que pegou?” A Helena grava o clipe inteiro, com esta frase; na montagem, a voz dele entra no lugar.
@@ -29,7 +29,7 @@ Duração estimada: 73 s (pela fala, com 4 s de pausas) · Elenco: Helena, Dedé
 **Acervo usado:** elenco `helena`, `dede-crianca`, `zappy`; cenário `banco-brincadeira`; objetos `ficha-azul`, `ficha-dourada`, `quadro-rodadas`, `figurante-caixa-banco`. O que ainda falta desenhar está no [README](README.md).
 
 ## Clipe olitef-explorador-fundamentos-a07-p02 · Juros simples e juros compostos
-Duração estimada: 80 s (pela fala, com 3 s de pausas) · Elenco: Helena · Cenário: mesa com as duas trilhas de fichas
+Duração estimada: 110 s (pela fala, com 3 s de pausas) · Elenco: Helena · Cenário: mesa com as duas trilhas de fichas
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -43,7 +43,7 @@ Duração estimada: 80 s (pela fala, com 3 s de pausas) · Elenco: Helena · Cen
 | 8 | “Duas, porque havia duas” | superior | O grupo é copiado por um contorno pontilhado, e o contorno vira ficha; as duas trilhas ficam com quatro, alinhadas por pares. | Helena `contar-dedos`, expressão `satisfeita` | trilha de cima | conferir |
 | 9 | “o nome é juros compostos” | superior | As palavras juros compostos aparecem ao lado da trilha da estrela, e juro simples, ao lado da trilha do quadrado. | Helena `apontar-d`, expressão `atencao` | trilhas | nomear os juros compostos |
 | 10 | “Uma dívida deixada para depois pode crescer assim” | médio | A bola de neve volta pequena no canto por um instante. | Helena `pensar`, expressão `atencao` | trilhas | ligar à vida |
-| 11 | “Agora é a sua vez!” | superior | As duas trilhas voltam ao começo, com duas fichas cada uma e a seta de avançar. | Helena `apresentar`, expressão `satisfeita`, olhando para a câmera | tudo | passar a vez |
+| 11 | “Agora é a sua vez!” | superior | O quadro das dez fichas mostra os botões das rodadas na ordem. Depois, as duas trilhas voltam ao começo, com duas fichas cada uma. | Helena `apresentar`, expressão `satisfeita`, olhando para a câmera | tudo | passar a vez |
 
 **Pausas de participação:** 1, somando 3 s. Nelas ninguém fala e nada se revela antes do fim; Helena fica em escuta, com a boca em repouso.
 
