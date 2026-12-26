@@ -76,15 +76,22 @@ for (const band of AGE_BANDS) {
           </LessonPlayerProvider>,
         )
       })
-      for (let i = 0; i < 100 && !container.querySelector('input'); i++)
+      const board = () => container.querySelector('section[aria-label="Começo do professor"]')
+      for (let i = 0; i < 100 && !board(); i++)
         await React.act(async () => {
           await new Promise((resolve) => setTimeout(resolve, 20))
         })
-      const field = Array.from(container.querySelectorAll('input')).find(
-        (input) => input.value === 'Começo do professor',
+      // Na barra compartilhada, o título editável é um botão. A prévia só exibe o nome.
+      const preview = board()
+      expect(preview?.querySelector('h1')?.textContent).toBe('Começo do professor')
+      expect(preview?.querySelector('span[title="Começo do professor"]')?.textContent).toBe(
+        'Começo do professor',
       )
-      expect(field).toBeDefined()
-      expect(field?.disabled).toBe(true)
+      expect(preview?.querySelector('button.kz-editor__nome')).toBeNull()
+      const addIdea = Array.from(container.querySelectorAll('button')).find(
+        (button) => (button.getAttribute('aria-label') ?? button.textContent?.trim()) === 'Ideia',
+      )
+      expect(addIdea?.disabled).toBe(true)
       expect(
         Array.from(container.querySelectorAll('button')).some((button) =>
           button.textContent?.includes('Enviar quadro'),
