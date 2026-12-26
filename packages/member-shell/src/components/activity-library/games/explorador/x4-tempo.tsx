@@ -1,7 +1,8 @@
 'use client'
 
 import { aulaHora } from '@sistemazero/core/activity-games/explorador/x4'
-import { useState } from 'react'
+import { useRef, useState } from 'react'
+import { useLarguraMedida } from '../../../scene-canvas'
 import { useTemporizadores } from './a1-pecas'
 import { pos } from './a3-comum'
 import { BALOO, NUNITO } from './m1-pecas'
@@ -344,6 +345,10 @@ function Calendario({
   const total = config.dias ?? 31
   const dia = hoje + play.andou
   const chegou = dia >= festa || marks.has('etapa-2')
+  const painel = useRef<HTMLDivElement>(null)
+  const estreito = useLarguraMedida(painel) < 720
+  // A última semana pode ser a sexta. Reserve a linha abaixo dela para o toque e as cartas.
+  const controlesY = CAL_Y + Math.ceil((primeiro + total) / 7) * CH + 16
   const [treme, setTreme] = useState<number | null>(null)
   const timers = useTemporizadores()
   const cell = (d: number) => {
@@ -376,162 +381,180 @@ function Calendario({
   const pino = cell(dia)
 
   return (
-    <AreaX4 tema={T} label="O calendário do mês">
-      {DIAS.map((nome, i) => (
-        <span
-          key={nome}
-          aria-hidden="true"
-          style={{
-            ...pos(CAL_X + i * CW, 132, CW - 6, 36),
-            ...NUNITO,
-            borderRadius: 10,
-            background: T.main,
-            color: '#fff',
-            display: 'grid',
-            placeItems: 'center',
-            fontSize: 18,
-          }}
-        >
-          {nome}
-        </span>
-      ))}
-      {Array.from({ length: total }, (_, i) => {
-        const d = i + 1
-        const p = cell(d)
-        const passou = d > hoje && d <= dia
-        const mk = treme === d || marks.has(`dia-${d}`)
-        return (
-          <button
-            key={d}
-            type="button"
-            aria-label={`Dia ${d}${d === hoje ? ', hoje' : ''}${d === festa ? ', festa' : ''}`}
-            disabled={parado}
-            onClick={() => tocaDia(d)}
+    <div ref={painel}>
+      <AreaX4
+        tema={T}
+        label="O calendário do mês"
+        largura={estreito ? 624 : undefined}
+        altura={estreito ? controlesY - 112 + 140 : undefined}
+      >
+        {DIAS.map((nome, i) => (
+          <span
+            key={nome}
+            aria-hidden="true"
             style={{
-              ...pos(p.x, p.y, 76, 64),
-              border: 0,
-              padding: 0,
-              borderRadius: 12,
-              cursor: 'pointer',
-              background:
-                d === hoje
-                  ? X4_COR.amareloClaro
-                  : passou
-                    ? '#fde1ee'
-                    : d === festa
-                      ? '#e6f6ff'
-                      : '#fff',
-              boxShadow: mk
-                ? `0 0 0 4px ${X4_COR.vermelho}`
-                : d === hoje
-                  ? `0 0 0 3px ${X4_COR.amarelo}`
-                  : d === dia + 1 && dia < festa && !parado
-                    ? `0 0 0 3px ${T.main}`
-                    : `0 0 0 2px ${T.edge}`,
-              animation: mk ? TREME_X4 : undefined,
+              ...pos(CAL_X + i * CW, 132, CW - 6, 36),
+              ...NUNITO,
+              borderRadius: 10,
+              background: T.main,
+              color: '#fff',
+              display: 'grid',
+              placeItems: 'center',
+              fontSize: estreito ? 23 : 18,
             }}
           >
-            <span
-              aria-hidden="true"
-              className="absolute"
+            {nome}
+          </span>
+        ))}
+        {Array.from({ length: total }, (_, i) => {
+          const d = i + 1
+          const p = cell(d)
+          const passou = d > hoje && d <= dia
+          const mk = treme === d || marks.has(`dia-${d}`)
+          return (
+            <button
+              key={d}
+              type="button"
+              aria-label={`Dia ${d}${d === hoje ? ', hoje' : ''}${d === festa ? ', festa' : ''}`}
+              disabled={parado}
+              onClick={() => tocaDia(d)}
               style={{
-                ...BALOO,
-                left: 6,
-                top: 2,
-                fontSize: 24,
-                lineHeight: 1.2,
-                color: X4_COR.tinta,
+                ...pos(p.x, p.y, 76, 64),
+                border: 0,
+                padding: 0,
+                borderRadius: 12,
+                cursor: 'pointer',
+                background:
+                  d === hoje
+                    ? X4_COR.amareloClaro
+                    : passou
+                      ? '#fde1ee'
+                      : d === festa
+                        ? '#e6f6ff'
+                        : '#fff',
+                boxShadow: mk
+                  ? `0 0 0 4px ${X4_COR.vermelho}`
+                  : d === hoje
+                    ? `0 0 0 3px ${X4_COR.amarelo}`
+                    : d === dia + 1 && dia < festa && !parado
+                      ? `0 0 0 3px ${T.main}`
+                      : `0 0 0 2px ${T.edge}`,
+                animation: mk ? TREME_X4 : undefined,
               }}
             >
-              {d}
-            </span>
-            {passou ? (
-              <span
-                aria-hidden="true"
-                className="fg-pop absolute"
-                style={{
-                  ...BALOO,
-                  right: 4,
-                  bottom: 4,
-                  width: 26,
-                  height: 26,
-                  borderRadius: '50%',
-                  background: X4_COR.laranjaPeca,
-                  color: '#fff',
-                  fontSize: 17,
-                  lineHeight: '26px',
-                  textAlign: 'center',
-                }}
-              >
-                {d - hoje}
-              </span>
-            ) : null}
-            {d === festa ? (
-              <span aria-hidden="true" className="absolute" style={{ left: 4, bottom: 2 }}>
-                <Bolo />
-              </span>
-            ) : null}
-            {d === hoje ? (
               <span
                 aria-hidden="true"
                 className="absolute"
-                style={{ ...NUNITO, left: 4, bottom: 2, fontSize: 13, color: T.main }}
+                style={{
+                  ...BALOO,
+                  left: 6,
+                  top: 2,
+                  fontSize: estreito ? 30 : 24,
+                  lineHeight: 1.2,
+                  color: X4_COR.tinta,
+                }}
               >
-                hoje
+                {d}
               </span>
-            ) : null}
-          </button>
-        )
-      })}
-      <span
-        aria-hidden="true"
-        style={{
-          ...pos(pino.x + 44, pino.y + 2, 30, 35),
-          zIndex: 8,
-          pointerEvents: 'none',
-          transition: 'left .25s ease, top .25s ease',
-        }}
-      >
-        <Pino />
-      </span>
-      <BotaoX4
-        tema={T}
-        label="+1 dia"
-        disabled={parado}
-        onClick={andar}
-        style={{ ...pos(690, 170, 280, 100), fontSize: 38 }}
-      >
-        +1 dia
-      </BotaoX4>
-      {chegou ? (
-        <>
-          <span
-            aria-hidden="true"
+              {passou ? (
+                <span
+                  aria-hidden="true"
+                  className="fg-pop absolute"
+                  style={{
+                    ...BALOO,
+                    right: 4,
+                    bottom: 4,
+                    width: 26,
+                    height: 26,
+                    borderRadius: '50%',
+                    background: X4_COR.laranjaPeca,
+                    color: '#fff',
+                    fontSize: estreito ? 21 : 17,
+                    lineHeight: '26px',
+                    textAlign: 'center',
+                  }}
+                >
+                  {d - hoje}
+                </span>
+              ) : null}
+              {d === festa ? (
+                <span aria-hidden="true" className="absolute" style={{ left: 4, bottom: 2 }}>
+                  <Bolo />
+                </span>
+              ) : null}
+              {d === hoje ? (
+                <span
+                  aria-hidden="true"
+                  className="absolute"
+                  style={{
+                    ...NUNITO,
+                    left: 4,
+                    bottom: 2,
+                    fontSize: estreito ? 22 : 13,
+                    color: T.main,
+                  }}
+                >
+                  hoje
+                </span>
+              ) : null}
+            </button>
+          )
+        })}
+        <span
+          aria-hidden="true"
+          style={{
+            ...pos(pino.x + 44, pino.y + 2, 30, 35),
+            zIndex: 8,
+            pointerEvents: 'none',
+            transition: 'left .25s ease, top .25s ease',
+          }}
+        >
+          <Pino />
+        </span>
+        {!(estreito && chegou) && (
+          <BotaoX4
+            tema={T}
+            label="+1 dia"
+            disabled={parado}
+            onClick={andar}
             style={{
-              ...pos(690, 330, 460),
-              ...BALOO,
-              fontSize: 30,
-              lineHeight: 1.1,
-              color: X4_COR.tinta,
+              ...(estreito ? pos(156, controlesY, 360, 110) : pos(690, 170, 280, 100)),
+              fontSize: 38,
             }}
           >
-            quantos dias?
-          </span>
-          <CartasX4
-            opcoes={config.cartas}
-            escolha={play.resposta}
-            marks={marks}
-            certa={disabled && play.resposta === festa - hoje}
-            disabled={parado}
-            tema={T}
-            largura={150}
-            altura={120}
-            gap={24}
-            onPick={(resposta) => decide({ ...play, resposta })}
-            style={pos(690, 390)}
-          />
-        </>
-      ) : null}
-    </AreaX4>
+            +1 dia
+          </BotaoX4>
+        )}
+        {chegou ? (
+          <>
+            <span
+              aria-hidden="true"
+              style={{
+                ...(estreito ? pos(52, controlesY + 35, 228) : pos(690, 330, 460)),
+                ...BALOO,
+                fontSize: 30,
+                lineHeight: 1.1,
+                color: X4_COR.tinta,
+              }}
+            >
+              quantos dias?
+            </span>
+            <CartasX4
+              opcoes={config.cartas}
+              escolha={play.resposta}
+              marks={marks}
+              certa={disabled && play.resposta === festa - hoje}
+              disabled={parado}
+              tema={T}
+              largura={estreito ? 144 : 150}
+              altura={estreito ? 104 : 120}
+              gap={24}
+              onPick={(resposta) => decide({ ...play, resposta })}
+              style={estreito ? pos(304, controlesY) : pos(690, 390)}
+            />
+          </>
+        ) : null}
+      </AreaX4>
+    </div>
   )
 }

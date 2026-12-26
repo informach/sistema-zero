@@ -434,7 +434,7 @@ describe('E17 · A linha do tempo', () => {
       marks: ['etapa-2'],
     })
     expect(check(m2, { andou: 9, resposta: 10 })).toMatchObject({
-      feedback: 'A casa de partida não é um movimento.',
+      feedback: 'Comece no dia 3 sem contar. Conte um quando chegar ao dia 4.',
       marks: ['etapa-2', 'carta-10', 'dia-3'],
     })
     expect(check(m2, { andou: 9, resposta: 9 })).toMatchObject({

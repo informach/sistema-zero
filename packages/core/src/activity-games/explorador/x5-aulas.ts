@@ -77,10 +77,10 @@ export const X5_AULAS: AulasExploradorDoGrupo = {
   // E20 · A reta dos números
   20: [
     {
-      prompt: 'Leve o pino até o 340.',
+      prompt: 'Use as setas de 100 e de 10 para levar o pino até 340.',
       hints: [
-        'Ande de 100 em 100 até perto. Depois, de 10 em 10.',
-        'Conte quanto falta para o 300 e quanto falta para o 400.',
+        'A seta para a direita soma. Se passar de 340, volte com a seta para a esquerda.',
+        'Compare a distância de 340 até 300 com a de 340 até 400.',
       ],
       rever: 'No vídeo: primeiro os saltos grandes, depois os pequenos.',
       ...rodadaDoAno(

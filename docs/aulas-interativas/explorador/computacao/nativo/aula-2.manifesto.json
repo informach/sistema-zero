@@ -33,7 +33,7 @@
                 "prompt": "Leve o robô até a bandeira com três setas.",
                 "hints": [
                   "Ponha o dedo no robô e conte as casas até a bandeira.",
-                  "Quantas casas o robô precisa subir? E quantas andar para o lado?"
+                  "Quantas casas o robô precisa subir? E quantas precisa andar para a direita?"
                 ],
                 "config": {
                   "mechanic": "aula_exp_computacao",
