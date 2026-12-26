@@ -358,7 +358,8 @@ await runFamiliaComponentBrowser(
     const so = process.env.MESA_CONTA_SO
     for (const [nome, caminho, titulo, qual] of TELAS_DA_PROVA) {
       if (so && !nome.startsWith(so)) continue
-      for (const largura of [1440, 390, 320]) {
+      const larguras = nome === 'conta' ? [1440, 1024, 768, 390, 320] : [1440, 390, 320]
+      for (const largura of larguras) {
         if (qual) cenario = qual
         await page.setViewportSize({
           width: largura,
@@ -405,6 +406,20 @@ await runFamiliaComponentBrowser(
             await main.locator('summary', { hasText: gaveta }).first().waitFor()
         }
         if (nome === 'conta') {
+          await page.evaluate(() => document.fonts.ready)
+          const cores = main.locator('#cor [role=radiogroup] label')
+          assert.equal(await cores.count(), 6)
+          for (const caixas of [cores, main.locator('#dados #phone, #dados #email')]) {
+            assert.deepEqual(
+              await caixas.evaluateAll((itens) =>
+                itens
+                  .filter((el) => el.scrollWidth > el.clientWidth + 1)
+                  .map((el) => el.id || el.textContent),
+              ),
+              [],
+              `${onde}: o conteúdo deve caber dentro de cada caixa`,
+            )
+          }
           await main.getByText('1 · Acompanhar uma criança').waitFor()
           await main.getByText('2 · Criar').waitFor()
           await main.getByRole('link', { name: 'Mudar as respostas' }).waitFor()
@@ -586,7 +601,7 @@ await runFamiliaComponentBrowser(
             0,
           )
 
-        if (largura <= 390) await semRolagemLateral(page, onde)
+        if (largura <= 390 || nome === 'conta') await semRolagemLateral(page, onde)
         await alvosDeToque(page, onde)
         await letraMinima(page, onde)
         // A foto de página inteira com a página no alto (o menu e o trilho são `sticky`).
