@@ -47,7 +47,7 @@ export function BotaoDaBarra({
   pequeno?: boolean
 }) {
   return usePecasDoKids() ? (
-    <BotaoDePainel icone={Icone} {...resto}>
+    <BotaoDePainel icone={Icone} emPeNoCelular {...resto}>
       {children}
     </BotaoDePainel>
   ) : (

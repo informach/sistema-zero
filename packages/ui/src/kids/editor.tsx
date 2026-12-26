@@ -200,12 +200,14 @@ export function AvisoDaBarra({
 
 /**
  * O botão da barra que abre um painel ao lado do trabalho (Versões, Plano, Conferir): desenho e
- * palavra, sempre os dois. `emPe` põe a palavra embaixo do desenho, onde a barra tem mais botões.
+ * palavra, sempre os dois. `emPe` põe a palavra embaixo do desenho, onde a barra tem mais botões;
+ * `emPeNoCelular` faz isso só no celular, onde os botões deitados não cabem numa linha.
  */
 export function BotaoDePainel({
   icone,
   aberto,
   emPe = false,
+  emPeNoCelular = false,
   className,
   children,
   ...resto
@@ -213,13 +215,19 @@ export function BotaoDePainel({
   icone?: Icone
   aberto?: boolean
   emPe?: boolean
+  emPeNoCelular?: boolean
 } & ComponentPropsWithoutRef<'button'>) {
   return (
     <button
       type="button"
       aria-expanded={aberto}
       {...resto}
-      className={clsx('kz-quadrado kz-painel-botao', emPe && 'kz-painel-botao--em-pe', className)}
+      className={clsx(
+        'kz-quadrado kz-painel-botao',
+        emPe && 'kz-painel-botao--em-pe',
+        emPeNoCelular && 'kz-botao--em-pe-no-celular',
+        className,
+      )}
     >
       {icone ? <Desenho icone={icone} /> : null}
       {children ? <span>{children}</span> : null}
