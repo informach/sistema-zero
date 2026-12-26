@@ -1,5 +1,6 @@
-import { Botao } from '@sistemazero/ui/kids'
-import { JanelaDoZappy } from '@sistemazero/ui/kids/galeria'
+import { useCreatorPresentation } from '@sistemazero/ui/creator-presentation'
+import { Botao, Janela, usePecasDoKids } from '@sistemazero/ui/kids'
+import { Dizer, JanelaDoZappy } from '@sistemazero/ui/kids/galeria'
 import { Download, LogOut } from 'lucide-react'
 import { type JSX, useLayoutEffect, useMemo, useState } from 'react'
 import { COPY } from '../../../core/copy'
@@ -28,6 +29,8 @@ export function useSceneExit({
   beforeExit?(): Promise<boolean>
 }): { leave(): void; dialog: JSX.Element | null } {
   const copy = COPY.scene.exit
+  const kids = usePecasDoKids()
+  const faixa = useCreatorPresentation()?.band
   const session = useMemo(
     () => ({ editor, onExit, active: false, serial: 0, busy: false }),
     [editor, onExit],
@@ -88,50 +91,83 @@ export function useSceneExit({
       if (owns()) session.busy = false
     }
   }
-  const dialog = current.open ? (
+  const modelo = current.open && kids ? editor.getState().asset : null
+  const perguntar = modelo && current.error
+  const frase = current.error ?? (current.pending ? copy.saving : copy.hint)
+  const titulo = perguntar ? 'Quer guardar antes de sair?' : copy.title
+  function descartar() {
+    if (!current.error || session.busy) return
+    session.serial++
+    session.editor.getState().dispose()
+    setState({ session, open: false, pending: false, error: null })
+    session.onExit('discard')
+  }
+  const acoes = (
+    <>
+      <Botao
+        papel={kids ? 'terminar' : 'seguir'}
+        disabled={current.pending}
+        onClick={() => void saveAndLeave()}
+      >
+        {kids ? 'Guardar e sair' : copy.save}
+      </Botao>
+      <Botao papel="outro" icone={null} onClick={close}>
+        {copy.stay}
+      </Botao>
+      {current.error ? (
+        <>
+          <Botao
+            papel="outro"
+            icone={Download}
+            onClick={() => {
+              if (!backup())
+                setState({ session, open: true, pending: false, error: COPY.scene.backupError })
+            }}
+          >
+            {COPY.scene.backup}
+          </Botao>
+          <Botao papel="tirar" icone={LogOut} onClick={descartar}>
+            {copy.discard}
+          </Botao>
+        </>
+      ) : null}
+    </>
+  )
+  const dialog = !current.open ? null : modelo && current.error ? (
+    <Janela
+      titulo={titulo}
+      figuraEhZappy={false}
+      figura={
+        modelo.thumb ? (
+          <span className="kz-janela__foto">
+            <img alt="" src={modelo.thumb} />
+          </span>
+        ) : null
+      }
+      frase={
+        faixa === 'faisca'
+          ? undefined
+          : faixa === 'explorador'
+            ? 'Você mudou o seu modelo.'
+            : `${modelo.name} tem mudanças que ainda não foram guardadas.`
+      }
+      ouvir={<Dizer daCrianca frases={[titulo, frase]} />}
+      semX
+      alerta
+      onFechar={close}
+      acoes={acoes}
+    >
+      <p className="kz-apoio">{frase}</p>
+    </Janela>
+  ) : (
     <JanelaDoZappy
-      titulo={copy.title}
-      frase={current.error ?? (current.pending ? copy.saving : copy.hint)}
+      titulo={titulo}
+      frase={frase}
       alerta={current.error !== null}
       onFechar={close}
-      acoes={
-        <>
-          <Botao papel="seguir" disabled={current.pending} onClick={() => void saveAndLeave()}>
-            {copy.save}
-          </Botao>
-          <Botao papel="outro" icone={null} onClick={close}>
-            {copy.stay}
-          </Botao>
-          {current.error ? (
-            <>
-              <Botao
-                papel="outro"
-                icone={Download}
-                onClick={() => {
-                  if (!backup())
-                    setState({ session, open: true, pending: false, error: COPY.scene.backupError })
-                }}
-              >
-                {COPY.scene.backup}
-              </Botao>
-              <Botao
-                papel="tirar"
-                icone={LogOut}
-                onClick={() => {
-                  session.serial++
-                  session.editor.getState().dispose()
-                  setState({ session, open: false, pending: false, error: null })
-                  session.onExit('discard')
-                }}
-              >
-                {copy.discard}
-              </Botao>
-            </>
-          ) : null}
-        </>
-      }
+      acoes={acoes}
     />
-  ) : null
+  )
   return { leave: () => void saveAndLeave(), dialog }
 }
 

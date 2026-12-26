@@ -406,7 +406,8 @@
     background: var(--kz-amarelo);
     color: var(--sz-ink);
   }
-  .kz-selo--premio {
+  .kz-selo--premio,
+  .kz-selo--aqui {
     background: var(--kz-quase-suave);
     color: var(--kz-quase-texto);
   }
@@ -6363,6 +6364,15 @@
     z-index: 45;
     display: flex;
     max-width: 100vw;
+  }
+  /* Sem o lugar marcado pela ferramenta, o contêiner de consulta não tem largura intrínseca. */
+  @media (width >= 40rem) {
+    .kz-lugar-do-painel--preso > .kz-painel {
+      width: min(27rem, 100vw);
+    }
+    .kz-lugar-do-painel--preso > .kz-painel--largo {
+      width: min(39.5rem, 100vw);
+    }
   }
   .kz-lugar-do-painel > .kz-painel {
     align-self: stretch;

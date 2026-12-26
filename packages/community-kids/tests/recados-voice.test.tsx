@@ -115,7 +115,7 @@ describe('Recados: pedir ajuda falando', () => {
     await falar(2)
     const enviar = screen.getByRole('button', { name: 'Enviar' }) as HTMLButtonElement
     expect(enviar.disabled).toBe(true)
-    await parar()
+    await parar('Já falei')
     expect((screen.getByRole('textbox') as HTMLTextAreaElement).value).toBe(
       'meu personagem não pula',
     )

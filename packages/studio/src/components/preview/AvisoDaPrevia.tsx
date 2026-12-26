@@ -1,4 +1,11 @@
-import { AvisoNoPalco, Botao, type PapelDoBotao, usePecasDoKids } from '@sistemazero/ui/kids'
+import {
+  AvisoNoPalco,
+  Botao,
+  IconeParar,
+  type PapelDoBotao,
+  usePecasDoKids,
+} from '@sistemazero/ui/kids'
+import { Clock } from 'lucide-react'
 import type { ComponentProps, JSX, ReactNode } from 'react'
 import { Button } from '#ui'
 import { useStudioConfig } from '../../studio/config'
@@ -74,5 +81,25 @@ export function AvisoDaPrevia({
         ) : null}
       </div>
     </div>
+  )
+}
+
+/** A prévia parou de responder. A ação Parar também cancela um Rodar ainda em gravação. */
+export function JogoTravado({ parar, esperar }: { parar: () => void; esperar: () => void }) {
+  const { faisca, explorador } = useStudioConfig()
+  return (
+    <AvisoDaPrevia
+      urgente
+      titulo="O jogo parece travado"
+      texto={
+        faisca || explorador
+          ? 'Os seus blocos estão guardados.'
+          : 'Pode ser uma repetição que não termina. Os seus blocos estão guardados.'
+      }
+      acoes={[
+        { rotulo: 'Parar', papel: 'tirar', icone: IconeParar, onClick: parar },
+        { rotulo: 'Continuar esperando', papel: 'outro', icone: Clock, onClick: esperar },
+      ]}
+    />
   )
 }

@@ -13,12 +13,14 @@ export function AvisosDoQuadro({
   estado,
   soVer,
   aula,
+  temporario = false,
   aviso,
   aoBaixar,
 }: {
   estado: ReturnType<typeof usePensaBoard>
   soVer: boolean
   aula: boolean
+  temporario?: boolean
   aviso: string
   aoBaixar: () => void
 }) {
@@ -35,6 +37,19 @@ export function AvisosDoQuadro({
               : 'A sessão de suporte permite somente consultar.'
           }
         />
+      ) : null}
+      {temporario && !aula && !soVer && !estado.error && !estado.dirty && !estado.busy ? (
+        <AvisoDaBarra
+          estado="aqui"
+          titulo="Somente nesta prévia."
+          acao={
+            <Botao papel="outro" icone={Download} onClick={aoBaixar}>
+              Baixar uma cópia
+            </Botao>
+          }
+        >
+          Este quadro não vai para a sua conta. Baixe uma cópia antes de sair.
+        </AvisoDaBarra>
       ) : null}
       {estado.error ? (
         <AvisoDaBarra

@@ -326,6 +326,7 @@ function BoardWorkspace({
       estado={state}
       soVer={adapter.readOnly === true}
       aula={lesson}
+      temporario={adapter.boardStorage === 'temporary'}
       aviso={notice}
       aoBaixar={baixar}
     />

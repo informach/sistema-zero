@@ -1,4 +1,5 @@
 import type { PintaImageRecipe } from '@sistemazero/core/studio/pinta-image'
+import { usePecasDoKids } from '@sistemazero/ui/kids'
 import { type JSX, lazy, Suspense, useState } from 'react'
 import type { ProjectAsset } from '#core'
 import { Abrindo, AvisoDaArea, Button, Modal, NotaDaJanela } from '#ui'
@@ -20,6 +21,7 @@ import {
   textosDaGaleria,
 } from './pecasDaGaleria'
 import { GradeDosMateriais } from './tabs/common'
+import { DesenhoNoJogo } from './trazer/DesenhoNoJogo'
 import type { TrazerTipo } from './trazer/trazerModel'
 
 const PintaImageSelection = lazy(() => import('./PintaImageSelection'))
@@ -87,7 +89,9 @@ export function PintaImportDialog({
   const cenario = purpose === 'cenario'
   const t = useT()
   // Faísca: a falha vira o cartão grande com "Tentar de novo" e "Voltar ao jogo" (canvas parte 2).
-  const faisca = useStudioConfig().faisca === true
+  const { faisca, explorador } = useStudioConfig()
+  const kids = usePecasDoKids()
+  const [trazido, setTrazido] = useState<StudioPintaDrawingSummary | null>(null)
   const [query, setQuery] = useState('')
   const {
     adapter,
@@ -115,7 +119,9 @@ export function PintaImportDialog({
     drawing: StudioPintaDrawingSummary,
     recipe?: PintaImageRecipe,
   ): Promise<void> => {
-    await add(drawing, recipe)
+    const fim = await add(drawing, recipe)
+    if (fim === 'ok' && kids && !python && !initialTarget && !cenario && (faisca || explorador))
+      setTrazido(drawing)
   }
 
   const visible =
@@ -137,6 +143,19 @@ export function PintaImportDialog({
     setError(null)
   }
 
+  if (trazido)
+    return (
+      <DesenhoNoJogo
+        desenho={{
+          name: trazido.name,
+          thumb: trazido.thumbDataUrl,
+          pixel: trazido.style === 'pixel',
+        }}
+        personagem={trazido.role === 'sprite'}
+        continuar={close}
+        trazerOutro={() => setTrazido(null)}
+      />
+    )
   return (
     <Modal
       open

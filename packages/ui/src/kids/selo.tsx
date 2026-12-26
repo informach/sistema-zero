@@ -8,10 +8,18 @@ import type { CorDeFuncao } from './regua'
 import { type Icone, tinta } from './tipos'
 
 /**
- * `feito` verde, `agora` azul, `novo` amarelo, `premio` moedas e dias, `lembrete` azul claro, e
+ * `feito` verde, `agora` azul, `novo` amarelo, `premio` moedas e dias, `aqui` gravação local, `lembrete` azul claro, e
  * `parou` vermelho claro, só para o jogo que parou com um problema.
  */
-export type TipoDoSelo = 'feito' | 'agora' | 'novo' | 'premio' | 'lembrete' | 'parou' | 'neutro'
+export type TipoDoSelo =
+  | 'feito'
+  | 'agora'
+  | 'novo'
+  | 'premio'
+  | 'aqui'
+  | 'lembrete'
+  | 'parou'
+  | 'neutro'
 
 /** Conta um estado em uma ou duas palavras: Feita, Agora, Trancada, Novo. Nunca é botão. */
 export function Selo({
@@ -104,7 +112,7 @@ export function Guardado({
           Não guardou
         </Selo>
       ) : (
-        <Selo tipo="lembrete" icone={Monitor}>
+        <Selo tipo="aqui" icone={Monitor}>
           {naBarra ? 'Neste computador' : 'Guardado neste computador'}
         </Selo>
       )}
