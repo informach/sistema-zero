@@ -5959,6 +5959,7 @@
     text-align: start;
   }
   .kz-duas-versoes .kz-foto {
+    max-height: 38dvh;
     background: var(--sz-card);
   }
   .kz-duas-versoes .kz-botao {
