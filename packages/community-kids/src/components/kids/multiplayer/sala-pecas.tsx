@@ -68,7 +68,8 @@ export function TelaDaSala({ topo, children }: { topo: ReactNode; children: Reac
   return (
     <div className="flex min-h-dvh flex-col bg-background text-foreground">
       {topo}
-      <div className="grid flex-1 place-items-center p-6 sm:p-10">{children}</div>
+      {/* A coluna respeita o espaço entre as margens mesmo se a janela usar a largura da tela. */}
+      <div className="grid flex-1 grid-cols-1 place-items-center p-6 sm:p-10">{children}</div>
     </div>
   )
 }
