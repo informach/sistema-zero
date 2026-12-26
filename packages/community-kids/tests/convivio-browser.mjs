@@ -24,7 +24,11 @@ const escrever = (campo, texto) => (p) =>
     .or(p.getByRole('searchbox', { name: campo, exact: true }))
     .fill(texto)
 const marcarTudo = async (p) => {
-  for (const caixa of await p.getByRole('checkbox').all()) await caixa.check({ force: true })
+  for (const caixa of await p.getByRole('checkbox').all()) {
+    // A barra fixa pode cobrir o fim da tela. Rolar antes do toque e exigir que a caixa o receba.
+    await caixa.evaluate((campo) => campo.scrollIntoView({ block: 'center', behavior: 'instant' }))
+    await caixa.check()
+  }
 }
 
 /** Cada roteiro: [tela, cena, nome da foto, toques]. O Mural das duas faixas menores. */
