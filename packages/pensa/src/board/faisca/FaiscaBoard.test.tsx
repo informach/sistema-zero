@@ -508,7 +508,14 @@ describe('o quadro da Faísca', () => {
       document: withSapo,
     }))
     const history = async () => [
-      { revision: 3, updatedAt: '2026-12-14T10:00:00.000Z', nodeCount: 6, linkCount: 0 },
+      {
+        id: 'quadro',
+        title: 'O sapo saltador',
+        revision: 3,
+        updatedAt: '2026-12-14T10:00:00.000Z',
+        nodeCount: 6,
+        linkCount: 0,
+      },
     ]
     render(
       <Harness

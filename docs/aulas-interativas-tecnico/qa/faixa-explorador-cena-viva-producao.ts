@@ -11,7 +11,7 @@ import {
   ponteDoPasso,
 } from './faixa-explorador-cena-viva'
 import { CLIPES, CURSO_DOS_VIDEOS, clipesDoCurso } from './faixa-explorador-cena-viva-videos'
-import { cenasDosClipes, storyboardDe } from './faixa-faisca-cena-viva-producao'
+import { cenasDosClipes, ocorrencias, storyboardDe } from './faixa-faisca-cena-viva-producao'
 import { duracaoEstimada } from './faixa-faisca-cena-viva-videos'
 import { formatarJson } from './formatar-json'
 
@@ -225,7 +225,9 @@ export function arquivosDeProducao(): Record<string, string> {
   return {
     'README.md': readmeDaTrilha(),
     'producao-flat2d/README.md': readmeDaProducao(),
-    'producao-flat2d/cenas.json': formatarJson(cenasDosClipes(CURSO_DOS_VIDEOS, CLIPES)),
+    'producao-flat2d/cenas.json': formatarJson(
+      cenasDosClipes(CURSO_DOS_VIDEOS, CLIPES, ocorrencias),
+    ),
     'vozes/helena-videos.elevenlabs.txt': `${CLIPES.map((c) => c.fala).join('\n\n[long pause]\n\n')}\n`,
     ...Object.fromEntries(
       CURSOS.flatMap((curso) => [

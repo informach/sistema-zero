@@ -444,9 +444,11 @@ export function prepare(e: Entry, r: Recipe, out: string, draft: boolean) {
     stops,
     draft ? (e.c.duracaoEstimadaS ?? Math.max(5, e.texto.split(/\s+/).length / 2.5)) : undefined,
     r.dialogos,
-    isSpark(e) && !!e.c.duracaoEstimadaS,
+    (isSpark(e) || (e.faixa === 'explorador' && !CURSOS_DA_CENA_VIVA.includes(e.curso))) &&
+      !!e.c.duracaoEstimadaS,
     margin,
     e.curso === 'olitef-faisca-fundamentos' ||
+      e.faixa === 'explorador' ||
       CURSOS_DA_CENA_VIVA.includes(e.curso) ||
       (e.curso === 'matematica-olimpica-faisca' && e.c.aula >= 3),
     r.tratamentoVoz,

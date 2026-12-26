@@ -5,12 +5,10 @@ import {
   ActivityLibraryCommercialAnswerSchema,
   ActivityLibraryCommercialQuerySchema,
 } from '@sistemazero/core/activity-library'
-import { CommercialTermsSchema } from '@sistemazero/core/family-commerce'
+import { CommercialTermsSchema, familyLibraryOfferCodes } from '@sistemazero/core/family-commerce'
 import { eq, sql } from 'drizzle-orm'
 import { migrate } from 'drizzle-orm/postgres-js/migrator'
 import postgres from 'postgres'
-import { createAccountLibrary } from '../../../funnel/src/server/family-order/account-library'
-import { syntheticFamilyAccountAuthority } from '../../../funnel/tests/fixtures/family-account-authority'
 import { FamilyPricingService } from '../../src/application/family-pricing/family-pricing.service'
 import { FamilyPriceRevisionSchema } from '../../src/domain/pricing/family-price-revision'
 import { buildFamilyLibraryPriceDrafts } from '../../src/domain/pricing/pricing-table'
@@ -27,7 +25,7 @@ import { libraryIdentityFixture } from '../support/family-library-fixture'
 
 const configured = process.env.FAMILY_PRICING_TEST_DATABASE_URL
 if (process.env.FAMILY_PRICING_TEST_REQUIRED === '1' && !configured)
-  throw new Error('FAMILY_PRICING_TEST_DATABASE_URL obrigatÃ³ria.')
+  throw new Error('FAMILY_PRICING_TEST_DATABASE_URL obrigatória.')
 
 /** Real Catalog PG/read service. Published fixture rows use canonical price drafts, no provider/charge. */
 describe.skipIf(!configured)('dynamic standalone library offer pages', () => {
@@ -50,8 +48,6 @@ describe.skipIf(!configured)('dynamic standalone library offer pages', () => {
   })
   let created = false
   const productIds = new Map<string, string>()
-  const accountId = randomUUID(),
-    familyId = randomUUID()
   beforeAll(async () => {
     if (!configured) throw new Error('URL absent')
     const url = new URL(configured)
@@ -303,55 +299,47 @@ describe.skipIf(!configured)('dynamic standalone library offer pages', () => {
   test('exact lookup quotes both monthly and annual library103 through the real Catalog rather than the first page', async () => {
     const target = libraries[102]
     if (!target) throw new Error('Missing target')
-    const source = createAccountLibrary({
-      enabled: true,
-      family: {
-        async buyerFamily() {
-          return { familyId, remainingMs: () => 2000, assertCurrent() {} }
-        },
-        async coverage(input) {
-          return {
-            asOf: now.toISOString(),
-            activeFamilyPlan: null,
-            admittedProfiles: 0,
-            gameCoveredProfiles: 0,
-            freeToolsCoveredProfiles: 0,
-            libraries: input.libraries.map((library) => ({ library, coveredProfiles: 0 })),
-          }
-        },
-      },
-      catalog: {
-        libraryOffers: () => {
-          throw new Error('A quote must not scan pages')
-        },
-        libraryOffer: (input) => service.libraryOffer(input),
-        async offerId(code) {
-          const [offer] = await connection.db
-            .select({ id: offers.id })
-            .from(offers)
-            .where(eq(offers.code, code))
-          if (!offer) throw new Error('Missing offer')
-          return offer.id
-        },
-        quote: (input) => service.quote(input),
-      },
-    })
+    // A vitrine avulsa saiu do Família. O catálogo legado continua verificável isoladamente.
+    const { libraryId, slug } = target
+    const lookup = await service.libraryOffer({ libraryId, slug })
+    expect(lookup.item).toMatchObject({ libraryId, slug })
     for (const plano of ['mensal', 'anual'] as const) {
-      const request = { libraryId: target.libraryId, slug: target.slug, plano }
-      const authority = await syntheticFamilyAccountAuthority(
-        'library-quote',
-        accountId,
-        request,
-        () => now,
-      )
-      const quote = await source.quoteForAccount(accountId, request, authority)
-      expect(quote).toMatchObject({
-        libraryId: target.libraryId,
-        plano,
-        component: { recurring: plano === 'mensal' },
+      expect(lookup.item?.[plano]).toBeTruthy()
+      const [offer] = await connection.db
+        .select({ id: offers.id })
+        .from(offers)
+        .where(eq(offers.code, familyLibraryOfferCodes(libraryId)[plano]))
+      if (!offer) throw new Error('Missing offer')
+      const quoteId = randomUUID(),
+        checkoutContextId = randomUUID()
+      const quote = await service.quote({
+        quoteId,
+        checkoutContextId,
+        items: [{ offerId: offer.id, quantity: 1 }],
+        coverage: {
+          asOf: now.toISOString(),
+          activeFamilyPlan: null,
+          admittedProfiles: 0,
+          gameCoveredProfiles: 0,
+          freeToolsCoveredProfiles: 0,
+          libraries: [{ library: slug, coveredProfiles: 0 }],
+        },
       })
-      expect(quote.component.netCents).toBe(plano === 'mensal' ? 1990 : 19900)
-      expect(quote.quoteId).not.toBe(quote.checkoutContextId)
+      expect(quote.snapshot.id).toBe(quoteId)
+      expect(quote.checkoutContextId).toBe(checkoutContextId)
+      expect(quote.components).toHaveLength(1)
+      expect(quote.components[0]).toMatchObject({
+        offerId: offer.id,
+        quantity: 1,
+        libraryBinding: { libraryId, slug },
+        benefits: { library: slug },
+      })
+      expect(quote.components[0]?.pricingMode === 'subscription').toBe(plano === 'mensal')
+      expect(quote.snapshot.lines).toHaveLength(1)
+      expect(quote.snapshot.lines[0]).toMatchObject({
+        componentId: quote.components[0]?.componentId,
+        netCents: plano === 'mensal' ? 1990 : 19900,
+      })
     }
     const exact = await service.libraryOffer({ libraryId: target.libraryId, slug: 'another_slug' })
     expect(exact.item).toBeNull()

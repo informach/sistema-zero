@@ -1,0 +1,646 @@
+{
+  "versao": 1,
+  "cenario": "clube-sala",
+  "esperaViva": true,
+  "atores": [
+    {
+      "id": "helena",
+      "x": 246,
+      "y": 127,
+      "escala": 1.13
+    },
+    {
+      "id": "dede-crianca",
+      "x": 1566,
+      "y": 235,
+      "escala": 0.92,
+      "de": "Chegou à cesta",
+      "ate": "Agora é a sua vez"
+    },
+    {
+      "id": "debinha-crianca",
+      "x": 1550,
+      "y": 257,
+      "escala": 0.94,
+      "de": "A Debinha mostrou",
+      "ate": {
+        "fala": "Então eu jogo",
+        "offset": -0.52,
+        "vez": 1,
+        "fim": false
+      }
+    },
+    {
+      "id": "zappy",
+      "x": 1580,
+      "y": 284,
+      "escala": 0.98,
+      "de": {
+        "fala": "Então eu jogo",
+        "offset": -0.5,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": "A gente segue"
+    }
+  ],
+  "pecas": [
+    {
+      "arte": "clube-jogo",
+      "id": "jogo",
+      "x": 641,
+      "y": 49,
+      "escala": 1,
+      "de": "O Dedé vai",
+      "ate": "Agora é a sua vez"
+    },
+    {
+      "arte": "clube-caixote",
+      "id": "caixote",
+      "x": 860,
+      "y": 68,
+      "escala": 1,
+      "de": "uma caixa de brinquedos",
+      "ate": "Agora é a sua vez"
+    },
+    {
+      "arte": "clube-desvio",
+      "id": "desvio",
+      "x": 860,
+      "y": 68,
+      "escala": 1,
+      "de": "Chegou à cesta",
+      "ate": "Agora é a sua vez"
+    },
+    {
+      "arte": "clube-cesto",
+      "id": "cesto",
+      "x": 1116,
+      "y": 71,
+      "escala": 0.71,
+      "de": "O Dedé vai",
+      "ate": "Agora é a sua vez"
+    },
+    {
+      "arte": "clube-peao",
+      "id": "tentativa",
+      "x": 860,
+      "y": 468,
+      "escala": 1,
+      "de": "O Dedé vai",
+      "ate": {
+        "fala": "Dá para trocar",
+        "offset": 0.26,
+        "vez": 1,
+        "fim": false
+      },
+      "mover": [
+        {
+          "em": "deu um passo",
+          "x": 860,
+          "y": 268,
+          "duracao": 0.56,
+          "arco": 0
+        },
+        {
+          "em": "opa parou",
+          "x": 860,
+          "y": 232,
+          "duracao": 0.19,
+          "arco": 0
+        },
+        {
+          "em": {
+            "fala": "opa parou",
+            "offset": 0.24,
+            "vez": 1,
+            "fim": false
+          },
+          "x": 860,
+          "y": 268,
+          "duracao": 0.31,
+          "arco": 0
+        }
+      ]
+    },
+    {
+      "arte": "clube-sobe",
+      "id": "um",
+      "x": 665,
+      "y": 713,
+      "escala": 0.81,
+      "de": "A Debinha mostrou",
+      "ate": "Agora é a sua vez"
+    },
+    {
+      "arte": "clube-sobe",
+      "id": "dois",
+      "x": 881,
+      "y": 713,
+      "escala": 0.81,
+      "de": "as mesmas setas",
+      "ate": "Agora é a sua vez",
+      "mover": [
+        {
+          "em": {
+            "fala": "Dá para trocar",
+            "offset": 0.26,
+            "vez": 1,
+            "fim": false
+          },
+          "x": 1097,
+          "y": 713,
+          "duracao": 0.89,
+          "arco": 66
+        }
+      ]
+    },
+    {
+      "arte": "clube-direita",
+      "id": "tres",
+      "x": 1097,
+      "y": 713,
+      "escala": 0.81,
+      "de": "de antes",
+      "ate": "Agora é a sua vez",
+      "mover": [
+        {
+          "em": {
+            "fala": "Dá para trocar",
+            "offset": 0.26,
+            "vez": 1,
+            "fim": false
+          },
+          "x": 881,
+          "y": 713,
+          "duracao": 0.89,
+          "arco": -43
+        }
+      ]
+    },
+    {
+      "arte": "clube-bt-cima",
+      "id": "primeira-vez",
+      "x": 677,
+      "y": 831,
+      "escala": 0.43,
+      "de": "deu um passo",
+      "ate": "opa parou"
+    },
+    {
+      "arte": "clube-bt-cima",
+      "id": "segunda-vez",
+      "x": 893,
+      "y": 831,
+      "escala": 0.43,
+      "de": "opa parou",
+      "ate": "Então eu jogo"
+    },
+    {
+      "arte": "clube-bt-cima",
+      "id": "repassar",
+      "x": 677,
+      "y": 831,
+      "escala": 0.43,
+      "de": "plano seta por",
+      "ate": "Aponte a seta",
+      "mover": [
+        {
+          "em": "por seta",
+          "x": 893,
+          "y": 831,
+          "duracao": 0.5,
+          "arco": 0
+        }
+      ]
+    },
+    {
+      "arte": "clube-erro",
+      "id": "erro",
+      "x": 881,
+      "y": 713,
+      "escala": 0.81,
+      "de": {
+        "fala": "A segunda",
+        "offset": 0.24,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": {
+        "fala": "Dá para trocar",
+        "offset": 0.26,
+        "vez": 1,
+        "fim": false
+      }
+    },
+    {
+      "arte": "clube-visto",
+      "id": "visto",
+      "x": 640,
+      "y": 688,
+      "escala": 0.37,
+      "de": "A primeira fica",
+      "ate": {
+        "fala": "Dá para trocar",
+        "offset": 0.26,
+        "vez": 1,
+        "fim": false
+      }
+    },
+    {
+      "arte": "clube-peao",
+      "id": "corrigido",
+      "x": 860,
+      "y": 468,
+      "escala": 1,
+      "de": {
+        "fala": "Dá para trocar",
+        "offset": 0.26,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": "Agora é a sua vez",
+      "mover": [
+        {
+          "em": {
+            "fala": "sobe",
+            "offset": 0,
+            "vez": 1,
+            "fim": false
+          },
+          "x": 860,
+          "y": 268,
+          "duracao": 0.32,
+          "arco": 0
+        },
+        {
+          "em": "vai para a direita",
+          "x": 1060,
+          "y": 268,
+          "duracao": 0.52,
+          "arco": 15
+        },
+        {
+          "em": "e sobe",
+          "x": 1054,
+          "y": 136,
+          "duracao": 0.39,
+          "arco": 0,
+          "proporcao": 0.64
+        }
+      ]
+    },
+    {
+      "arte": "clube-entrega",
+      "id": "entrega",
+      "x": 625,
+      "y": 63,
+      "escala": 0.88,
+      "de": "Agora é a sua vez"
+    },
+    {
+      "arte": "clube-testar",
+      "id": "testar",
+      "x": 994,
+      "y": 704,
+      "escala": 0.67,
+      "de": "Agora é a sua vez",
+      "pulsar": [
+        "Toque em Testar",
+        "Teste as setas",
+        "e teste de novo"
+      ]
+    },
+    {
+      "arte": "clube-bt-cima",
+      "id": "escolher",
+      "x": 663,
+      "y": 551,
+      "escala": 0.88,
+      "de": "Toque em Direita",
+      "ate": "até colocar",
+      "mover": [
+        {
+          "em": "ou Cima",
+          "x": 968,
+          "y": 551,
+          "duracao": 0.32,
+          "arco": 0
+        }
+      ]
+    },
+    {
+      "arte": "clube-obstaculo",
+      "id": "obstaculo",
+      "x": 891,
+      "y": 246,
+      "escala": 0.66,
+      "de": "Depois aparece"
+    },
+    {
+      "arte": "clube-direita",
+      "id": "dado-0",
+      "x": 712,
+      "y": 420,
+      "escala": 0.51,
+      "de": {
+        "fala": "Teste as setas",
+        "offset": 0.0,
+        "vez": 1,
+        "fim": false
+      }
+    },
+    {
+      "arte": "clube-direita",
+      "id": "dado-1",
+      "x": 916,
+      "y": 420,
+      "escala": 0.51,
+      "de": {
+        "fala": "Teste as setas",
+        "offset": 0.15,
+        "vez": 1,
+        "fim": false
+      }
+    },
+    {
+      "arte": "clube-sobe",
+      "id": "dado-2",
+      "x": 1120,
+      "y": 420,
+      "escala": 0.51,
+      "de": {
+        "fala": "Teste as setas",
+        "offset": 0.3,
+        "vez": 1,
+        "fim": false
+      }
+    },
+    {
+      "arte": "clube-erro",
+      "id": "trocar",
+      "x": 712,
+      "y": 420,
+      "escala": 0.51,
+      "de": "Troque a seta"
+    }
+  ],
+  "camera": [
+    {
+      "alvo": "helena",
+      "plano": "medio-da-professora",
+      "zoom": 2.22,
+      "centroX": 951,
+      "centroY": 307,
+      "entradaS": 0,
+      "saidaS": 0,
+      "ate": "O Dedé vai",
+      "compor": [
+        {
+          "ids": [
+            "helena"
+          ],
+          "dx": 722,
+          "dy": -66,
+          "escala": 1
+        }
+      ]
+    },
+    {
+      "alvo": "jogo",
+      "plano": "superior",
+      "zoom": 1.1,
+      "centroX": 960,
+      "centroY": 492,
+      "entradaS": 0,
+      "saidaS": 0,
+      "de": "A gente segue",
+      "ate": "Chegou à cesta",
+      "compor": [
+        {
+          "ids": [
+            "helena",
+            "dede-crianca",
+            "debinha-crianca",
+            "zappy"
+          ],
+          "ocultar": true,
+          "firme": true
+        }
+      ]
+    },
+    {
+      "alvo": "entrega",
+      "plano": "superior",
+      "zoom": 1.13,
+      "centroX": 960,
+      "centroY": 488,
+      "entradaS": 0,
+      "saidaS": 0,
+      "de": "Toque em Direita",
+      "compor": [
+        {
+          "ids": [
+            "helena",
+            "dede-crianca",
+            "debinha-crianca",
+            "zappy"
+          ],
+          "ocultar": true,
+          "firme": true
+        }
+      ]
+    }
+  ],
+  "gestos": [
+    {
+      "ator": "helena",
+      "em": {
+        "fala": "O Dedé vai",
+        "offset": 0.27,
+        "vez": 1,
+        "fim": false
+      },
+      "pose": "apresentar",
+      "segundos": 1.47
+    },
+    {
+      "ator": "debinha-crianca",
+      "em": "mostrou as mesmas",
+      "pose": "apresentar",
+      "segundos": 2.1,
+      "alvo": "um"
+    },
+    {
+      "ator": "helena",
+      "em": {
+        "fala": "Então eu jogo",
+        "offset": 0.45,
+        "vez": 1,
+        "fim": false
+      },
+      "pose": "pensar",
+      "segundos": 1.47
+    },
+    {
+      "ator": "helena",
+      "em": "Calma Zappy",
+      "pose": "mao-pare",
+      "segundos": 1.22
+    },
+    {
+      "ator": "dede-crianca",
+      "em": {
+        "fala": "Chegou à cesta",
+        "offset": 0.27,
+        "vez": 1,
+        "fim": false
+      },
+      "pose": "comemorar",
+      "segundos": 0.88
+    },
+    {
+      "ator": "helena",
+      "em": {
+        "fala": "Agora é a sua vez",
+        "offset": 0.12,
+        "vez": 1,
+        "fim": false
+      },
+      "pose": "apresentar",
+      "segundos": 2
+    }
+  ],
+  "situacoes": [
+    {
+      "acao": "A caixa impede o segundo passo.",
+      "ilustracao": "tentativa"
+    },
+    {
+      "acao": "Comparar a tentativa com a fila de setas.",
+      "ilustracao": "repassar"
+    },
+    {
+      "acao": "Subir, virar à direita e subir de novo.",
+      "ilustracao": "corrigido"
+    },
+    {
+      "acao": "Mostrar os comandos do jogo e a nova pedra sem resolver o desafio.",
+      "ilustracao": "entrega"
+    }
+  ],
+  "dialogos": [
+    {
+      "ator": "zappy",
+      "fala": "Então eu jogo o plano inteiro fora e começo de novo?",
+      "tomada": "fala-zappy-exp-comp-2",
+      "retiming": [
+        [
+          0,
+          0
+        ],
+        [
+          0.07,
+          0.02
+        ],
+        [
+          0.16,
+          0.4
+        ],
+        [
+          0.24,
+          0.43
+        ],
+        [
+          0.54,
+          0.6
+        ],
+        [
+          0.57,
+          0.61
+        ],
+        [
+          0.94,
+          0.96
+        ],
+        [
+          1.14,
+          1.09
+        ],
+        [
+          1.33,
+          1.49
+        ],
+        [
+          1.5,
+          2.02
+        ],
+        [
+          2.09,
+          2.09
+        ],
+        [
+          3.37,
+          3.36
+        ],
+        [
+          3.56,
+          3.86
+        ],
+        [
+          3.96,
+          3.96
+        ]
+      ]
+    }
+  ],
+  "som": {
+    "ambiente": "jardim",
+    "volume": 0.38,
+    "efeitos": [
+      {
+        "em": {
+          "fala": "opa parou",
+          "offset": 0.19,
+          "vez": 1,
+          "fim": false
+        },
+        "efeito": "madeira",
+        "volume": 0.14
+      }
+    ]
+  },
+  "tratamentoVoz": {
+    "sha256": "1b91587541d51fab99e615548009281c5cec4c4e9a604d0c9303566bc05ffd35",
+    "tempos": [
+      [
+        14.47,
+        14.47
+      ],
+      [
+        14.61,
+        14.8
+      ],
+      [
+        15.71,
+        15.25
+      ],
+      [
+        15.8,
+        15.48
+      ],
+      [
+        18.55,
+        18.91
+      ],
+      [
+        18.85,
+        19.63
+      ],
+      [
+        19.75,
+        19.75
+      ]
+    ]
+  }
+}

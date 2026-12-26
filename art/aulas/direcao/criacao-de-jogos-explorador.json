@@ -779,10 +779,10 @@
         },
         {
           "ancora": "O robô subiu uma casa?",
+          "ocorrencia": 2,
           "plano": "detalhe",
           "alvo": "robo",
-          "transicao": "continuidade",
-          "ocorrencia": 2
+          "transicao": "continuidade"
         },
         {
           "ancora": "Toque em Verificar projeto, o botão lá embaixo, do lado direito.",
@@ -1336,6 +1336,7 @@
         },
         {
           "ancora": "O robô subiu uma casa?",
+          "ocorrencia": 2,
           "alvo": "helena",
           "pose": "escuta",
           "pausaS": 1.5,
@@ -1346,15 +1347,14 @@
             "boca": "rest",
             "revelar": false,
             "somDeResposta": false
-          },
-          "ocorrencia": 2
+          }
         },
         {
           "ancora": "O robô subiu uma casa?",
+          "ocorrencia": 2,
           "alvo": "robo",
           "mecanismo": "contorno-progressivo",
-          "detalhe": "O robô na casa de cima, com um contorno. Tempo de ver: 1,5 s sem fala.",
-          "ocorrencia": 2
+          "detalhe": "O robô na casa de cima, com um contorno. Tempo de ver: 1,5 s sem fala."
         },
         {
           "ancora": "Toque em Verificar projeto, o botão lá embaixo, do lado direito.",
@@ -1462,10 +1462,10 @@
         },
         {
           "ancora": "duas...",
+          "ocorrencia": 2,
           "plano": "detalhe",
           "alvo": "palco-floresta",
-          "transicao": "continuidade",
-          "ocorrencia": 2
+          "transicao": "continuidade"
         },
         {
           "ancora": "três...",
@@ -1791,10 +1791,11 @@
           "ancora": "Conte comigo: uma...",
           "alvo": "palco-floresta",
           "mecanismo": "contorno-progressivo",
-          "detalhe": "O dedo toca na primeira casa à direita do robô, na fileira de cima. O número 1 aparece nela. Tempo de ver: 1 s sem fala."
+          "detalhe": "O dedo toca na casa onde o robô parou, a primeira à direita do começo, na fileira de cima. O número 1 aparece nela. Tempo de ver: 1 s sem fala."
         },
         {
           "ancora": "duas...",
+          "ocorrencia": 2,
           "alvo": "helena",
           "pose": "escuta",
           "pausaS": 1,
@@ -1805,15 +1806,14 @@
             "boca": "rest",
             "revelar": false,
             "somDeResposta": false
-          },
-          "ocorrencia": 2
+          }
         },
         {
           "ancora": "duas...",
+          "ocorrencia": 2,
           "alvo": "palco-floresta",
           "mecanismo": "contorno-progressivo",
-          "detalhe": "O dedo toca na segunda casa. O número 2 aparece. Tempo de ver: 1 s sem fala.",
-          "ocorrencia": 2
+          "detalhe": "O dedo toca na segunda casa. O número 2 aparece. Tempo de ver: 1 s sem fala."
         },
         {
           "ancora": "três...",
@@ -2853,7 +2853,7 @@
       "clipe": "criacao-de-jogos-explorador-a01-p05",
       "aula": 1,
       "titulo": "O caminho do seu jeito",
-      "duracaoEstimadaS": 171,
+      "duracaoEstimadaS": 175,
       "elenco": ["helena", "dede-inventor", "debinha-crianca"],
       "cenario": "estudio-cena-viva",
       "objetos": [
@@ -2886,7 +2886,7 @@
           "transicao": "continuidade"
         },
         {
-          "ancora": "Para mudar alguém de lugar, o jogo precisa parar. Eu toco em Começo, o botão branco com a setinha que volta.",
+          "ancora": "Para mudar alguém de lugar, o jogo precisa parar. Eu toco em Começo, o botão com a setinha que volta.",
           "plano": "detalhe",
           "alvo": "botao-comeco",
           "transicao": "continuidade"
@@ -2964,7 +2964,7 @@
           "transicao": "continuidade"
         },
         {
-          "ancora": "Toque em Começo, o botão branco com a setinha que volta.",
+          "ancora": "Toque em Começo, o botão com a setinha que volta.",
           "plano": "detalhe",
           "alvo": "botao-comeco",
           "transicao": "continuidade"
@@ -3075,7 +3075,7 @@
           "manterOrigemVisivel": true
         },
         {
-          "ancora": "Para mudar alguém de lugar, o jogo precisa parar. Eu toco em Começo, o botão branco com a setinha que volta.",
+          "ancora": "Para mudar alguém de lugar, o jogo precisa parar. Eu toco em Começo, o botão com a setinha que volta.",
           "alvo": "helena",
           "pose": "escuta",
           "pausaS": 2,
@@ -3089,7 +3089,7 @@
           }
         },
         {
-          "ancora": "Para mudar alguém de lugar, o jogo precisa parar. Eu toco em Começo, o botão branco com a setinha que volta.",
+          "ancora": "Para mudar alguém de lugar, o jogo precisa parar. Eu toco em Começo, o botão com a setinha que volta.",
           "alvo": "botao-comeco",
           "mecanismo": "contorno-progressivo",
           "detalhe": "A mão toca em Começo, o botão branco com a letra azul, em cima do palco, ao lado de Parar. O jogo para, e o robô volta para a primeira casa. Tempo de ver: 2 s sem fala."
@@ -3207,7 +3207,7 @@
           "ancora": "Conte comigo: uma...",
           "alvo": "palco-floresta",
           "mecanismo": "contorno-progressivo",
-          "detalhe": "O robô de volta à primeira casa. O dedo toca na primeira casa da fileira de cima, e o número 1 aparece. Tempo de ver: 1 s sem fala."
+          "detalhe": "A mão tocou em Começo, e o robô está de volta à primeira casa. O dedo toca na primeira casa depois dele, na fileira de cima, e o número 1 aparece. Tempo de ver: 1 s sem fala."
         },
         {
           "ancora": "duas...",
@@ -3333,7 +3333,7 @@
           "detalhe": "O número volta para o 4, e o foguete volta ao primeiro lugar, como no jogo da criança. Tempo de ver: 1,5 s sem fala."
         },
         {
-          "ancora": "Toque em Começo, o botão branco com a setinha que volta.",
+          "ancora": "Toque em Começo, o botão com a setinha que volta.",
           "alvo": "helena",
           "pose": "escuta",
           "pausaS": 2,
@@ -3347,7 +3347,7 @@
           }
         },
         {
-          "ancora": "Toque em Começo, o botão branco com a setinha que volta.",
+          "ancora": "Toque em Começo, o botão com a setinha que volta.",
           "alvo": "botao-comeco",
           "mecanismo": "contorno-progressivo",
           "detalhe": "A mão toca em Começo, o botão branco com a letra azul, em cima do palco, ao lado de Parar. O robô está na primeira casa. Tempo de ver: 2 s sem fala."
@@ -3516,7 +3516,7 @@
           "ancora": "Toque no Pular, o bloco da seta para cima com um risquinho embaixo.",
           "alvo": "helena",
           "pose": "escuta",
-          "pausaS": 3,
+          "pausaS": 7.5,
           "junto": true,
           "espera": {
             "apos": "fim-da-ancora",
@@ -3530,7 +3530,7 @@
           "ancora": "Toque no Pular, o bloco da seta para cima com um risquinho embaixo.",
           "alvo": "gaveta-mover",
           "mecanismo": "contorno-progressivo",
-          "detalhe": "A mão toca no bloco Pular. Ele encaixa embaixo do Som. A câmera mostra a gaveta e a mesa juntas. Tempo de ver: 3 s sem fala."
+          "detalhe": "A mão toca no bloco Pular. Ele encaixa embaixo do Som. Depois, a mão toca em Rodar: o robô chega ao foguete, as palmas tocam, e ele pula. A câmera mostra a gaveta e a mesa juntas. Tempo de ver: 7,5 s sem fala."
         },
         {
           "ancora": "Quando gostar do resultado, toque em Enviar meu projeto, lá em cima.",
@@ -7684,17 +7684,17 @@
         },
         {
           "ancora": "Uma...",
+          "ocorrencia": 2,
           "plano": "proximo",
           "alvo": "peixe",
-          "transicao": "continuidade",
-          "ocorrencia": 2
+          "transicao": "continuidade"
         },
         {
           "ancora": "duas!",
+          "ocorrencia": 3,
           "plano": "proximo",
           "alvo": "peixe",
-          "transicao": "continuidade",
-          "ocorrencia": 3
+          "transicao": "continuidade"
         },
         {
           "ancora": "Eu usei um Andar só, e ele andou duas casas. Quem fez isso foi o Repetir!",
@@ -8019,6 +8019,7 @@
         },
         {
           "ancora": "Uma...",
+          "ocorrencia": 2,
           "alvo": "helena",
           "pose": "escuta",
           "pausaS": 0.5,
@@ -8029,19 +8030,19 @@
             "boca": "rest",
             "revelar": false,
             "somDeResposta": false
-          },
-          "ocorrencia": 2
+          }
         },
         {
           "ancora": "Uma...",
+          "ocorrencia": 2,
           "alvo": "peixe",
           "mecanismo": "mover",
           "detalhe": "O peixe anda uma casa. O Andar acende na mesa. Tempo de ver: 0,5 s sem fala.",
-          "manterOrigemVisivel": true,
-          "ocorrencia": 2
+          "manterOrigemVisivel": true
         },
         {
           "ancora": "duas!",
+          "ocorrencia": 3,
           "alvo": "helena",
           "pose": "escuta",
           "pausaS": 1.5,
@@ -8052,16 +8053,15 @@
             "boca": "rest",
             "revelar": false,
             "somDeResposta": false
-          },
-          "ocorrencia": 3
+          }
         },
         {
           "ancora": "duas!",
+          "ocorrencia": 3,
           "alvo": "peixe",
           "mecanismo": "mover",
           "detalhe": "O peixe anda outra casa. O Andar acende de novo. Tempo de ver: 1,5 s sem fala.",
-          "manterOrigemVisivel": true,
-          "ocorrencia": 3
+          "manterOrigemVisivel": true
         },
         {
           "ancora": "Eu usei um Andar só, e ele andou duas casas. Quem fez isso foi o Repetir!",
@@ -8375,10 +8375,10 @@
         },
         {
           "ancora": "vai e volta!",
+          "ocorrencia": 2,
           "plano": "proximo",
           "alvo": "peixe",
-          "transicao": "continuidade",
-          "ocorrencia": 2
+          "transicao": "continuidade"
         },
         {
           "ancora": "Agora é a sua vez!",
@@ -8702,6 +8702,7 @@
         },
         {
           "ancora": "vai e volta!",
+          "ocorrencia": 2,
           "alvo": "helena",
           "pose": "escuta",
           "pausaS": 2,
@@ -8712,16 +8713,15 @@
             "boca": "rest",
             "revelar": false,
             "somDeResposta": false
-          },
-          "ocorrencia": 2
+          }
         },
         {
           "ancora": "vai e volta!",
+          "ocorrencia": 2,
           "alvo": "peixe",
           "mecanismo": "mover",
           "detalhe": "Ele faz outra vez e para na casa em que começou. Tempo de ver: 2 s sem fala.",
-          "manterOrigemVisivel": true,
-          "ocorrencia": 2
+          "manterOrigemVisivel": true
         },
         {
           "ancora": "Agora é a sua vez!",
@@ -9010,24 +9010,24 @@
         },
         {
           "ancora": "Vai...",
+          "ocorrencia": 4,
           "plano": "proximo",
           "alvo": "peixe",
-          "transicao": "continuidade",
-          "ocorrencia": 4
+          "transicao": "continuidade"
         },
         {
           "ancora": "vira...",
+          "ocorrencia": 3,
           "plano": "proximo",
           "alvo": "peixe",
-          "transicao": "continuidade",
-          "ocorrencia": 3
+          "transicao": "continuidade"
         },
         {
           "ancora": "volta...",
+          "ocorrencia": 5,
           "plano": "proximo",
           "alvo": "peixe",
-          "transicao": "continuidade",
-          "ocorrencia": 5
+          "transicao": "continuidade"
         },
         {
           "ancora": "e vira!",
@@ -9323,6 +9323,7 @@
         },
         {
           "ancora": "Vai...",
+          "ocorrencia": 4,
           "alvo": "helena",
           "pose": "escuta",
           "pausaS": 0.5,
@@ -9333,19 +9334,19 @@
             "boca": "rest",
             "revelar": false,
             "somDeResposta": false
-          },
-          "ocorrencia": 4
+          }
         },
         {
           "ancora": "Vai...",
+          "ocorrencia": 4,
           "alvo": "peixe",
           "mecanismo": "mover",
           "detalhe": "O peixe anda para a direita. Tempo de ver: 0,5 s sem fala.",
-          "manterOrigemVisivel": true,
-          "ocorrencia": 4
+          "manterOrigemVisivel": true
         },
         {
           "ancora": "vira...",
+          "ocorrencia": 3,
           "alvo": "helena",
           "pose": "escuta",
           "pausaS": 0.5,
@@ -9356,19 +9357,19 @@
             "boca": "rest",
             "revelar": false,
             "somDeResposta": false
-          },
-          "ocorrencia": 3
+          }
         },
         {
           "ancora": "vira...",
+          "ocorrencia": 3,
           "alvo": "peixe",
           "mecanismo": "mover",
           "detalhe": "O peixe se vira para a esquerda. Tempo de ver: 0,5 s sem fala.",
-          "manterOrigemVisivel": true,
-          "ocorrencia": 3
+          "manterOrigemVisivel": true
         },
         {
           "ancora": "volta...",
+          "ocorrencia": 5,
           "alvo": "helena",
           "pose": "escuta",
           "pausaS": 0.5,
@@ -9379,16 +9380,15 @@
             "boca": "rest",
             "revelar": false,
             "somDeResposta": false
-          },
-          "ocorrencia": 5
+          }
         },
         {
           "ancora": "volta...",
+          "ocorrencia": 5,
           "alvo": "peixe",
           "mecanismo": "mover",
           "detalhe": "O peixe anda para a esquerda, de frente. Tempo de ver: 0,5 s sem fala.",
-          "manterOrigemVisivel": true,
-          "ocorrencia": 5
+          "manterOrigemVisivel": true
         },
         {
           "ancora": "e vira!",
@@ -22126,17 +22126,17 @@
         },
         {
           "ancora": "O robô anda...",
+          "ocorrencia": 2,
           "plano": "proximo",
           "alvo": "robo",
-          "transicao": "continuidade",
-          "ocorrencia": 2
+          "transicao": "continuidade"
         },
         {
           "ancora": "a floresta aparece...",
+          "ocorrencia": 2,
           "plano": "proximo",
           "alvo": "palco-floresta",
-          "transicao": "continuidade",
-          "ocorrencia": 2
+          "transicao": "continuidade"
         },
         {
           "ancora": "e o sapo pula!",
@@ -22434,6 +22434,7 @@
         },
         {
           "ancora": "O robô anda...",
+          "ocorrencia": 2,
           "alvo": "helena",
           "pose": "escuta",
           "pausaS": 1,
@@ -22444,19 +22445,19 @@
             "boca": "rest",
             "revelar": false,
             "somDeResposta": false
-          },
-          "ocorrencia": 2
+          }
         },
         {
           "ancora": "O robô anda...",
+          "ocorrencia": 2,
           "alvo": "robo",
           "mecanismo": "mover",
           "detalhe": "O sino toca, e o robô vai até o sapo. Tempo de ver: 1 s sem fala.",
-          "manterOrigemVisivel": true,
-          "ocorrencia": 2
+          "manterOrigemVisivel": true
         },
         {
           "ancora": "a floresta aparece...",
+          "ocorrencia": 2,
           "alvo": "helena",
           "pose": "escuta",
           "pausaS": 1,
@@ -22467,16 +22468,15 @@
             "boca": "rest",
             "revelar": false,
             "somDeResposta": false
-          },
-          "ocorrencia": 2
+          }
         },
         {
           "ancora": "a floresta aparece...",
+          "ocorrencia": 2,
           "alvo": "palco-floresta",
           "mecanismo": "mover",
           "detalhe": "As palmas tocam, e o palco vira a floresta. Tempo de ver: 1 s sem fala.",
-          "manterOrigemVisivel": true,
-          "ocorrencia": 2
+          "manterOrigemVisivel": true
         },
         {
           "ancora": "e o sapo pula!",
@@ -24461,10 +24461,10 @@
         },
         {
           "ancora": "duas...",
+          "ocorrencia": 2,
           "plano": "detalhe",
           "alvo": "palco-mesa-3d",
-          "transicao": "continuidade",
-          "ocorrencia": 2
+          "transicao": "continuidade"
         },
         {
           "ancora": "três...",
@@ -24688,6 +24688,7 @@
         },
         {
           "ancora": "duas...",
+          "ocorrencia": 2,
           "alvo": "helena",
           "pose": "escuta",
           "pausaS": 1,
@@ -24698,15 +24699,14 @@
             "boca": "rest",
             "revelar": false,
             "somDeResposta": false
-          },
-          "ocorrencia": 2
+          }
         },
         {
           "ancora": "duas...",
+          "ocorrencia": 2,
           "alvo": "palco-mesa-3d",
           "mecanismo": "contorno-progressivo",
-          "detalhe": "O dedo toca na casa do cachorro. O número 2 aparece. Tempo de ver: 1 s sem fala.",
-          "ocorrencia": 2
+          "detalhe": "O dedo toca na casa do cachorro. O número 2 aparece. Tempo de ver: 1 s sem fala."
         },
         {
           "ancora": "três...",
@@ -28159,10 +28159,10 @@
         },
         {
           "ancora": "Uma!",
+          "ocorrencia": 2,
           "plano": "proximo",
           "alvo": "heroi-da-crianca",
-          "transicao": "continuidade",
-          "ocorrencia": 3
+          "transicao": "continuidade"
         },
         {
           "ancora": "Agora é a sua vez!",
@@ -28401,6 +28401,7 @@
         },
         {
           "ancora": "Uma!",
+          "ocorrencia": 2,
           "alvo": "helena",
           "pose": "escuta",
           "pausaS": 2,
@@ -28411,16 +28412,15 @@
             "boca": "rest",
             "revelar": false,
             "somDeResposta": false
-          },
-          "ocorrencia": 3
+          }
         },
         {
           "ancora": "Uma!",
+          "ocorrencia": 2,
           "alvo": "heroi-da-crianca",
           "mecanismo": "mover",
           "detalhe": "A mão toca no monstrinho, e ele anda uma casa para a direita. Tempo de ver: 2 s sem fala.",
-          "manterOrigemVisivel": true,
-          "ocorrencia": 3
+          "manterOrigemVisivel": true
         },
         {
           "ancora": "Agora é a sua vez!",

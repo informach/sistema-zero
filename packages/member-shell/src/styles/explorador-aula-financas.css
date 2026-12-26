@@ -13,7 +13,8 @@
     text-align: center;
     container-type: inline-size;
   }
-  .ex-fin :is(header, .ex-acoes, .ex-opcoes, .ex-cartoes, .ex-saldo, button, .ex-fichas) {
+  .ex-fin :is(header, button, .ex-saldo, .ex-opcao, .ex-legenda),
+  .ex-fin :is(.ex-acoes, .ex-opcoes, .ex-cartoes, .ex-fichas) {
     display: flex;
     align-items: center;
     justify-content: center;
@@ -25,7 +26,6 @@
   }
   .ex-fin header > img {
     width: clamp(58px, 17cqw, 100px);
-    flex: none;
   }
   .ex-fin header p {
     flex: 1;
@@ -49,7 +49,7 @@
     overflow-wrap: anywhere;
     transition: background 0.18s;
   }
-  .ex-fin button svg {
+  .ex-fin :is(button svg, header > img, .ex-cartoes img) {
     flex: none;
   }
   .ex-fin button:focus-visible {
@@ -59,8 +59,7 @@
   .ex-fin button:enabled:hover {
     border-color: #2053ca;
   }
-  .ex-fin button.ex-acao,
-  .ex-fin button[aria-pressed="true"] {
+  .ex-fin button:is(.ex-acao, [aria-pressed="true"]) {
     color: white;
     background: #135dcc;
     border-color: #135dcc;
@@ -72,17 +71,16 @@
     border-color: #bdcde2;
     box-shadow: 0 4px #bdcde2;
   }
-  .ex-fin button[data-erro="true"] {
+  .ex-fin button[data-erro="true"],
+  .ex-fin .ex-lados [data-fg-drop] span span[data-erro="true"] {
     background: #ffe6d8;
     color: #7f2a05;
+  }
+  .ex-fin button[data-erro="true"] {
     border-color: #bf5112;
     box-shadow: 0 4px #bf5112;
   }
-  .ex-fin .ex-opcao,
-  .ex-fin .ex-legenda {
-    display: flex;
-    align-items: center;
-    justify-content: center;
+  .ex-fin :is(.ex-opcao, .ex-legenda) {
     gap: 6px;
     min-width: 0;
   }
@@ -91,12 +89,6 @@
     height: 44px;
     object-fit: contain;
     pointer-events: none;
-    flex: none;
-  }
-  .ex-fin .ex-lados [data-fg-drop] span span[data-erro="true"] {
-    background: #ffe6d8;
-    color: #7f2a05;
-    outline: 2px solid #bf5112;
   }
   .ex-fin .ex-lados {
     display: grid;
@@ -132,6 +124,9 @@
     margin: 4px 0;
     font-size: 0.9em;
   }
+  .ex-fin .ex-lados [data-fg-drop] span span[data-erro="true"] {
+    outline: 2px solid #bf5112;
+  }
   .ex-fin .ex-saldo strong {
     border-radius: 16px;
     background: white;
@@ -151,8 +146,7 @@
     background: none;
     box-shadow: none;
   }
-  .ex-fin .ex-fichas button,
-  .ex-fin .ex-cartoes button {
+  .ex-fin :is(.ex-fichas, .ex-cartoes) button {
     touch-action: none;
     cursor: grab;
   }
@@ -191,10 +185,6 @@
   .ex-fin thead th[data-atual="true"] {
     background: #09715b;
     color: white;
-  }
-  .ex-fin .ex-opcoes:empty,
-  .ex-fin .ex-acoes:empty {
-    display: none;
   }
   @container (max-width: 410px) {
     /* Dê mais espaço aos nomes que aos números, sem partir palavras como Entrega. */

@@ -31,7 +31,7 @@ const TITULO_DA_COR = 'perfil-cor-do-tema'
  */
 const PALETTE_SKIN = [
   '[&>p:first-of-type]:hidden [&>p[role=status]:empty]:hidden',
-  '[&_[role=radiogroup]]:mt-0 [&_[role=radiogroup]]:grid [&_[role=radiogroup]]:grid-cols-3 [&_[role=radiogroup]]:gap-3 md:[&_[role=radiogroup]]:grid-cols-6',
+  '[&_[role=radiogroup]]:mt-0 [&_[role=radiogroup]]:grid [&_[role=radiogroup]]:grid-cols-2 [&_[role=radiogroup]]:gap-3 @min-[16rem]:[&_[role=radiogroup]]:grid-cols-3 @min-[34rem]:[&_[role=radiogroup]]:grid-cols-6',
   '[&_label]:flex [&_label]:min-h-[5.4rem] [&_label]:flex-col [&_label]:items-center [&_label]:justify-center [&_label]:gap-1.5 [&_label]:rounded-[14px] [&_label]:border-[1.5px] [&_label]:bg-card [&_label]:p-2.5',
   '[&_label:not(:has(:checked))]:border-border [&_label:has(:checked)]:border-(--pen-tinta) [&_label:has(:checked)]:shadow-[0_0_0_2px_var(--pen-tinta)]',
   '[&_label>span[aria-hidden]]:size-[2rem] [&_label>span[aria-hidden]_svg]:size-5',
@@ -106,7 +106,7 @@ export function ContaView({
           <section
             id="cor"
             aria-labelledby={TITULO_DA_COR}
-            className="sz-card flex scroll-mt-28 flex-col gap-3.5 p-6 md:p-7"
+            className="@container sz-card flex scroll-mt-28 flex-col gap-3.5 p-6 md:p-7"
           >
             <div className="flex flex-col gap-1">
               <h2 id={TITULO_DA_COR} className="sz-h2">

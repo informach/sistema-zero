@@ -164,11 +164,25 @@ export async function captureWidths(page, artifacts, assertFonts, name) {
   for (const width of [1440, 1024, 768, 390]) {
     await page.setViewportSize({ width, height: 1000 })
     await assertFonts()
-    assert.equal(
-      await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth),
-      true,
-      `rolagem lateral em ${name} com ${width}px`,
-    )
+    // A tela se rearruma logo depois de a janela mudar: só o que sobra depois disso é defeito.
+    await page
+      .waitForFunction(() => document.documentElement.scrollWidth <= innerWidth, undefined, {
+        timeout: 3000,
+      })
+      .catch((error) => {
+        if (error.name !== 'TimeoutError') throw error
+      })
+    // A rolagem pode vir de texto ou pseudoelementos, mesmo sem uma caixa fora da janela.
+    const sobra = await page.evaluate(() => {
+      const pixels = document.documentElement.scrollWidth - innerWidth
+      if (pixels <= 0) return null
+      const partes = [...document.querySelectorAll('body *')]
+        .filter((parte) => parte.getBoundingClientRect().right > innerWidth)
+        .slice(0, 8)
+        .map((parte) => `${parte.tagName} ${parte.getAttribute('class') ?? ''}`.slice(0, 120))
+      return { pixels, partes }
+    })
+    assert.equal(sobra, null, `rolagem lateral em ${name} com ${width}px: ${JSON.stringify(sobra)}`)
     await page.screenshot({
       path: join(artifacts, `${name}-${width}.png`),
       fullPage: true,

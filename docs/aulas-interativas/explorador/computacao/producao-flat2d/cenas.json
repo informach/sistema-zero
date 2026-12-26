@@ -85,7 +85,7 @@
           "alvo": "panorama-da-praca"
         },
         {
-          "ancora": "o que não pode faltar em nenhum mapa?",
+          "ancora": "o que não pode faltar no bilhete da Debinha?",
           "plano": "comparacao"
         },
         {
@@ -264,13 +264,13 @@
           "expressao": "satisfeita"
         },
         {
-          "ancora": "o que não pode faltar em nenhum mapa?",
+          "ancora": "o que não pode faltar no bilhete da Debinha?",
           "alvo": "bilhete",
           "mecanismo": "lugar-vazio-pulsando",
           "detalhe": "O bilhete limpo ao lado da praça, com os dois espaços vazios pulsando de leve"
         },
         {
-          "ancora": "o que não pode faltar em nenhum mapa?",
+          "ancora": "o que não pode faltar no bilhete da Debinha?",
           "alvo": "helena",
           "pose": "escuta",
           "expressao": "curiosa",
@@ -479,7 +479,7 @@
       "clipe": "computacao-explorador-a01-p03",
       "aula": 1,
       "titulo": "Um grupo, uma regra",
-      "duracaoEstimadaS": 55,
+      "duracaoEstimadaS": 66,
       "elenco": ["helena", "debinha-crianca"],
       "cenario": "praca-da-feira",
       "objetos": [
@@ -672,7 +672,7 @@
           "ancora": "Agora é a sua vez!",
           "alvo": "panorama-da-praca",
           "mecanismo": "aparecer",
-          "detalhe": "Helena volta ao primeiro plano; ao fundo, a praça da feira com a ponte, a barraca e a flor, sem nenhum bilhete montado"
+          "detalhe": "Helena volta ao primeiro plano. A praça da atividade mostra os dois espaços vazios, as três pistas e o botão Testar. Aponte o conjunto das pistas e depois Testar, sem preencher as respostas. Ao final, mostre o carro, o ônibus e o caminhão da atividade"
         },
         {
           "ancora": "Agora é a sua vez!",
@@ -687,7 +687,7 @@
       "clipe": "computacao-explorador-a02-p01",
       "aula": 2,
       "titulo": "Passos de robô",
-      "duracaoEstimadaS": 54,
+      "duracaoEstimadaS": 66,
       "elenco": ["helena", "dede-crianca", "debinha-crianca"],
       "cenario": "chao-do-clube",
       "objetos": [
@@ -726,15 +726,15 @@
           "plano": "superior"
         },
         {
-          "ancora": "junto com a Debinha, uma casa de cada vez.",
+          "ancora": "Mostre com o dedo, uma casa de cada vez.",
           "plano": "superior"
         },
         {
-          "ancora": "Três casas: duas para a frente e uma para o lado!",
+          "ancora": "Três casas: duas para cima e uma para a direita!",
           "plano": "superior"
         },
         {
-          "ancora": "Será que dá para chegar começando pelo lado?",
+          "ancora": "Será que dá para chegar começando pela direita?",
           "plano": "superior"
         },
         {
@@ -822,7 +822,7 @@
           "expressao": "curiosa"
         },
         {
-          "ancora": "junto com a Debinha, uma casa de cada vez.",
+          "ancora": "Mostre com o dedo, uma casa de cada vez.",
           "alvo": "helena",
           "pose": "escuta",
           "expressao": "curiosa",
@@ -830,39 +830,39 @@
           "junto": true
         },
         {
-          "ancora": "junto com a Debinha, uma casa de cada vez.",
+          "ancora": "Mostre com o dedo, uma casa de cada vez.",
           "alvo": "dede-crianca",
           "pose": "apontar-d",
           "expressao": "satisfeita",
           "junto": true
         },
         {
-          "ancora": "junto com a Debinha, uma casa de cada vez.",
+          "ancora": "Mostre com o dedo, uma casa de cada vez.",
           "alvo": "debinha-crianca",
           "pose": "apontar-d",
           "expressao": "satisfeita",
           "junto": true
         },
         {
-          "ancora": "Três casas: duas para a frente e uma para o lado!",
+          "ancora": "Três casas: duas para cima e uma para a direita!",
           "alvo": "chao-quadriculado",
           "mecanismo": "trajeto",
           "detalhe": "As três casas acendem, uma por vez, até a cesta"
         },
         {
-          "ancora": "Três casas: duas para a frente e uma para o lado!",
+          "ancora": "Três casas: duas para cima e uma para a direita!",
           "alvo": "helena",
           "pose": "apresentar",
           "expressao": "satisfeita"
         },
         {
-          "ancora": "Será que dá para chegar começando pelo lado?",
+          "ancora": "Será que dá para chegar começando pela direita?",
           "alvo": "cesta-de-bolas",
           "mecanismo": "lugar-vazio-pulsando",
           "detalhe": "A casa do Dedé e a cesta pulsam de leve; nada é desenhado entre elas"
         },
         {
-          "ancora": "Será que dá para chegar começando pelo lado?",
+          "ancora": "Será que dá para chegar começando pela direita?",
           "alvo": "helena",
           "pose": "escuta",
           "expressao": "curiosa",
@@ -887,7 +887,7 @@
       "clipe": "computacao-explorador-a02-p02",
       "aula": 2,
       "titulo": "A caixa no caminho",
-      "duracaoEstimadaS": 61,
+      "duracaoEstimadaS": 62,
       "elenco": ["helena", "dede-crianca", "debinha-crianca", "zappy"],
       "cenario": "chao-do-clube",
       "objetos": [
@@ -915,7 +915,7 @@
           "alvo": "fila-de-setas"
         },
         {
-          "ancora": "uma casa, e na segunda, opa, parou",
+          "ancora": "deu um passo e... opa, parou!",
           "plano": "superior"
         },
         {
@@ -997,13 +997,13 @@
           "expressao": "satisfeita"
         },
         {
-          "ancora": "uma casa, e na segunda, opa, parou",
+          "ancora": "deu um passo e... opa, parou!",
           "alvo": "dede-crianca",
           "mecanismo": "mover",
           "detalhe": "O Dedé anda uma casa; na segunda seta, esbarra na caixa e para na frente dela"
         },
         {
-          "ancora": "uma casa, e na segunda, opa, parou",
+          "ancora": "deu um passo e... opa, parou!",
           "alvo": "dede-crianca",
           "pose": "surpresa",
           "expressao": "duvida"
@@ -1098,7 +1098,7 @@
           "ancora": "Agora é a sua vez!",
           "alvo": "tabuleiro-da-entrega",
           "mecanismo": "aparecer",
-          "detalhe": "Helena volta ao primeiro plano; ao fundo, o tabuleiro da entrega com o robô embaixo à esquerda e a bandeira em cima à direita, sem setas"
+          "detalhe": "Helena apresenta o tabuleiro de duas linhas com o robô embaixo à esquerda e a bandeira em cima à direita. Destaque os botões Direita, Cima e Testar na posição da atividade. Mostre a pedra e as setas iniciais do outro desafio, sem apontar o conserto"
         },
         {
           "ancora": "Agora é a sua vez!",
@@ -2113,7 +2113,7 @@
           "plano": "medio-da-professora"
         },
         {
-          "ancora": "uma palavra pequenininha que muda tudo: não.",
+          "ancora": "numa palavra pequenininha que muda tudo: não.",
           "plano": "medio-da-professora"
         },
         {
@@ -2171,13 +2171,13 @@
           "expressao": "satisfeita"
         },
         {
-          "ancora": "uma palavra pequenininha que muda tudo: não.",
+          "ancora": "numa palavra pequenininha que muda tudo: não.",
           "alvo": "cartao-nao",
           "mecanismo": "aparecer",
           "detalhe": "Um cartão com a palavra NÃO, grande, aparece ao lado da Helena"
         },
         {
-          "ancora": "uma palavra pequenininha que muda tudo: não.",
+          "ancora": "numa palavra pequenininha que muda tudo: não.",
           "alvo": "helena",
           "pose": "apresentar",
           "expressao": "atencao"
@@ -3125,7 +3125,7 @@
           "alvo": "galeria-de-fotos"
         },
         {
-          "ancora": "a peça certa e do programa certo.",
+          "ancora": "da peça certa e do programa certo.",
           "plano": "comparacao"
         },
         {
@@ -3227,13 +3227,13 @@
           "expressao": "descoberta"
         },
         {
-          "ancora": "a peça certa e do programa certo.",
+          "ancora": "da peça certa e do programa certo.",
           "alvo": "galeria-de-fotos",
           "mecanismo": "comparar-lado-a-lado",
           "detalhe": "A câmera e a galeria lado a lado, ligadas por uma seta, como um par"
         },
         {
-          "ancora": "a peça certa e do programa certo.",
+          "ancora": "da peça certa e do programa certo.",
           "alvo": "helena",
           "pose": "apresentar",
           "expressao": "satisfeita"

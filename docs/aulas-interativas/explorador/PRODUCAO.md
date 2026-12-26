@@ -1,0 +1,23 @@
+# Explorador · Controle da produção
+
+O [inventário](REVISAO-2026-12-25.md) conta 78 aulas em 11 cursos. Um vídeo de entrega reúne as partes de uma aula. Os 204 clipes passam por edição antes de ocupar os espaços na plataforma. A trava de 95% fica desativada até a validação de todos os vídeos definitivos de cada curso.
+
+| Curso | Aulas | Estado |
+| --- | ---: | --- |
+| [Computação](computacao/producao-flat2d/REVISAO-DE-PRODUCAO.md) | 12 | 1 e 2 entregues para validação |
+| Matemática olímpica | 32 | A produzir |
+| Educação financeira | 19 | A produzir |
+| O robô explorador | 1 | Produção em outra sessão. Revisar após o encerramento dela |
+| Cadê o pássaro? | 2 | Conferir o MP4 prévio da 1 e produzir a 2 |
+| O peixe vai e volta | 2 | A produzir |
+| Guarda estrelas | 2 | A produzir |
+| Decola foguete | 2 | A produzir |
+| O resgate do sapo | 2 | A produzir |
+| O foguete na mesa 3D | 2 | A produzir |
+| Meu jogo de explorador | 2 | A produzir |
+
+## Retomada em outra máquina
+
+Use o [guia do estúdio](../../../scripts/cursos/estudio/README.md) e a [ficha de revisão](../../../scripts/cursos/estudio/REVISAO-DAS-AULAS.md). Produza uma aula por vez. Antes de gravar, jogue com o manifesto atual, erre de propósito, corrija e conclua. Confira se a ilustração, os nomes e a posição dos controles correspondem ao que a criança vê. Revise a fala, o gesto, a expressão, o efeito no palco, a pausa sem resposta antecipada e a retomada da parte seguinte. Teste as vozes, os cortes e a reabertura do ZIP antes da entrega.
+
+Para Computação, gere os desenhos e as receitas com `python -B scripts/cursos/estudio/clube_explorador.py`. Para a segunda aula, execute também `python -B scripts/cursos/estudio/entrega_explorador.py`. Confira a direção com `python -B docs/aulas-interativas/explorador/computacao/producao-flat2d/conferir.py`. Após preparar as vozes, use `bun scripts/cursos/estudio/unidade.ts lote computacao-explorador 1` para a primeira aula. Com os projetos montados, execute `bun scripts/cursos/estudio/conferir-dialogos.ts computacao-explorador 1` e escute as emendas indicadas. Confira a saída da fala anterior, a entrada de cada convidado e o movimento da boca. Um teste de animação não detecta uma sílaba restante no áudio. As marcações de tempo dependem da gravação original. Ao regravar, confira novamente os tempos de tratamentoVoz e retiming antes de renderizar. Transfira o ZIP da pasta Editaveis junto com o MP4 e a legenda. As gravações locais não estão no Git.

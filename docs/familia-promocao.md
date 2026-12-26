@@ -1,8 +1,17 @@
 # Família na Comunidade adulta
 
-Revisão de 25/12/2026 (Brasília) em `informach/sistema-zero`, a partir de `staging` em `9d541134`. Referência de `main` em `76159362`. Nenhum deploy, alteração de ambiente, cobrança ou escrita nos bancos remotos foi realizado nesta revisão.
+Levantamento inicial de 25/12/2026 (Brasília) em `informach/sistema-zero`, a partir de `staging` em `9d541134`. Referência de `main` em `76159362`. Nenhum deploy, alteração de ambiente, cobrança ou escrita nos bancos remotos foi realizado no levantamento inicial.
 
 **Decisão recomendada — aguardar para promover.** O ensaio com o código de produção reproduziu uma falha de migração. A correção foi ensaiada localmente. Para liberar, é necessário confrontar o histórico e as compras reais, validar a configuração e completar a homologação autenticada com a revisão instalada.
+
+## Homologação após a integração em staging
+
+Os PRs [701](https://github.com/informach/sistema-zero/pull/701) e [702](https://github.com/informach/sistema-zero/pull/702) entraram em staging. Os identificadores na tabela de ambientes abaixo são do levantamento inicial. Para um novo corte, ler os deployments de cada serviço novamente.
+
+- Na versão publicada do Família `54a252fd7`, uma conta de teste sem pagamento salvou e releu as três preferências de entrada. O cadastro imediato abriu a inclusão da criança. Adiar e estudar por conta própria levaram ao Início. Foram verificadas as telas e as cotações, sem criar pedidos ou aceitar termos.
+- As provas locais de comunicação cobrem 103 e-mails e 11 mensagens de WhatsApp. Repetir a carga em base de teste atualizou as 114 chaves sem duplicatas. Conferir os canais e remetentes ativos e testar o recebimento em destinatários controlados, inclusive os links de acesso e recuperação, antes de liberar.
+- A publicação da ajuda no Admin é separada do deploy. Na comparação de staging, 57 tutoriais corresponderam ao título e aos textos dos passos, dez precisam de atualização e o novo guia de Minha família precisa ser publicado. Seguir o [procedimento de publicação](como-fazer-adulto/README.md) e preservar edições e imagens do Admin.
+- A homologação do ciclo financeiro e dos direitos comerciais reais continua em aberto. Uma conta sem pagamento não comprova a entrega do pacote.
 
 ## Experiência e regras verificadas
 

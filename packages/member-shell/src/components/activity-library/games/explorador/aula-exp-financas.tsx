@@ -26,6 +26,7 @@ export function AulaExpFinancas({ play, config, marks, disabled, onPlay, onDecid
   const exemplo = demo > 0 && demo < 3 && t.tipo === 'pares'
   const travado = segunda || disabled || demo > 0
   const coluna = demo === 2 ? 1 : play.coluna
+  const proximaColuna = t.tipo === 'quadro' ? t.colunas[coluna + 1] : undefined
   const pecas =
     demo === 2
       ? t.tipo === 'pares'
@@ -96,10 +97,11 @@ export function AulaExpFinancas({ play, config, marks, disabled, onPlay, onDecid
         : 'Toque num cartão e depois no grupo dele.'
       : t.tipo === 'moedas'
         ? 'Toque ou arraste. Para devolver, toque de novo.'
-        : coluna < t.colunas.length - 1
-          ? `Toque em ${t.colunas[coluna + 1]} para abrir a próxima coluna.`
+        : proximaColuna
+          ? `Toque em ${proximaColuna} para abrir a próxima coluna.`
           : 'Compare os valores e toque na sua resposta.'
   function alternativas(opcoes: readonly string[], final: boolean) {
+    if (!opcoes.length) return null
     return (
       <div className="ex-opcoes">
         {opcoes.map((op, i) => {
@@ -269,7 +271,7 @@ export function AulaExpFinancas({ play, config, marks, disabled, onPlay, onDecid
           {marks.has('ajustar') && <p>{config.depois}</p>}
           {alternativas(config.respostas, true)}
         </>
-      ) : (
+      ) : vazio || t.tipo !== 'quadro' || proximaColuna ? (
         <div className="ex-acoes">
           {vazio && (
             <button
@@ -285,14 +287,14 @@ export function AulaExpFinancas({ play, config, marks, disabled, onPlay, onDecid
             </button>
           )}
           {t.tipo === 'quadro' ? (
-            coluna < t.colunas.length - 1 && (
+            proximaColuna && (
               <button
                 type="button"
                 className="ex-acao"
                 disabled={travado}
                 onClick={() => alterar([], coluna + 1)}
               >
-                {t.colunas[coluna + 1]}
+                {proximaColuna}
                 <ArrowRight aria-hidden />
               </button>
             )
@@ -311,7 +313,7 @@ export function AulaExpFinancas({ play, config, marks, disabled, onPlay, onDecid
             </button>
           )}
         </div>
-      )}
+      ) : null}
       {!segunda && (
         <div className="ex-legenda">
           <small role="status">{legenda}</small>

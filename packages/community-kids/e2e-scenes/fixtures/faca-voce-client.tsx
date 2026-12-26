@@ -64,6 +64,7 @@ const partes = manifesto?.split('/') ?? []
 const faixa = faixaDa(partes.length === 3 ? partes[0] : params.get('curso'))
 type MomentoDaAula = FaiscaGameActivity['momentos'][number]
 type Momento = Pick<MomentoDaAula, 'rever'> &
+  Partial<Pick<MomentoDaAula, 'key' | 'title'>> &
   Pick<MomentoDaAula['interaction'], 'prompt' | 'config' | 'solution'> & {
     hints: readonly string[]
   }
@@ -77,7 +78,12 @@ async function doManifesto(caminho: string): Promise<readonly Momento[]> {
     .map((b) => b.content?.activity)
     .find((a) => a?.type === 'faisca-game')
   if (!atividade) throw new Error(`Manifesto ${caminho} sem "Faça você"`)
-  return atividade.momentos.map((m) => ({ ...m.interaction, rever: m.rever }))
+  return atividade.momentos.map((m) => ({
+    ...m.interaction,
+    rever: m.rever,
+    key: m.key,
+    title: m.title,
+  }))
 }
 const todos: readonly Momento[] | undefined = manifesto
   ? await doManifesto(manifesto)
@@ -94,8 +100,8 @@ const content: InteractiveBlock = {
   activity: {
     type: 'faisca-game',
     momentos: momentos.map((momento, i) => ({
-      key: MOMENTOS_FAISCA[i]?.key ?? `m${i}`,
-      title: MOMENTOS_FAISCA[i]?.title ?? `Momento ${i + 1}`,
+      key: momento.key ?? MOMENTOS_FAISCA[i]?.key ?? `m${i}`,
+      title: momento.title ?? MOMENTOS_FAISCA[i]?.title ?? `Momento ${i + 1}`,
       rever: momento.rever,
       interaction: {
         version: 1,

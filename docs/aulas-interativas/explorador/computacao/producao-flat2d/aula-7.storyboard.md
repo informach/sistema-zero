@@ -42,7 +42,7 @@ Duração estimada: 56 s (pela fala) · Elenco: Helena, Debinha criança · Cen�
 | 4 | “a câmera.” | detalhe | As costas do tablet: a lente da câmera ganha um contorno. | Helena `apontar-d` | tablet | mostrar a peça |
 | 5 | “a câmera, sozinha, não guarda nada.” | detalhe | A lente acende, mas a tela do tablet fica vazia, com um ponto de interrogação. | Helena `pensar` | horta | separar peça e programa |
 | 6 | “Quem guarda a foto é o programa de fotos,” | próximo | A tela abre a galeria e a foto da horta entra como miniatura. | Helena `apresentar` | tablet | mostrar o programa |
-| 7 | “a peça certa e do programa certo.” | comparação | A câmera e a galeria lado a lado, ligadas por uma seta, como um par. | Helena `apresentar` | horta | juntar os dois |
+| 7 | “da peça certa e do programa certo.” | comparação | A câmera e a galeria lado a lado, ligadas por uma seta, como um par. | Helena `apresentar` | horta | juntar os dois |
 | 8 | “Em casa e na escola é assim:” | conjunto | Três quadrinhos aparecem um por vez: um teclado com letras, uma onda de som e um dedo tocando a tela. | Helena `apresentar` | quadrinhos | usos do cotidiano |
 | 9 | “a peça que enxerga.” | próximo | O tablet da Debinha de frente e de costas, sem contorno. **Pausa de 3 s.** | Helena `escuta`, boca em repouso | tudo | identificar a peça |
 | 10 | “A câmera, essa bolinha” | detalhe | A lente ganha um contorno nas costas do tablet. | Helena `apontar-d` | tablet | conferir |

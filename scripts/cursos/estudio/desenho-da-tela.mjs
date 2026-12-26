@@ -311,6 +311,16 @@ export function desenhar({ seletor, fora = [], indice = 0, naoEntrar = [], recor
       )
     }
   }
+  /** Num botão com figura e palavra na mesma linha, a figura vem logo antes da palavra. */
+  function aoLadoDaPalavra(el, c, p, w) {
+    if (p !== '::before' || !c.display.endsWith('flex') || c.flexDirection !== 'row') return null
+    const no = [...el.childNodes].find((f) => f.textContent.trim())
+    if (!no) return null
+    const faixa = document.createRange()
+    faixa.selectNodeContents(no)
+    const palavra = faixa.getBoundingClientRect()
+    return palavra.width > 2 ? palavra.x - num(c.columnGap) - w : null
+  }
   function andar(el) {
     if (ehFora(el)) return
     const c = getComputedStyle(el)
@@ -378,8 +388,20 @@ export function desenhar({ seletor, fora = [], indice = 0, naoEntrar = [], recor
       if (el.localName === 'img') {
         const src = el.currentSrc || el.src
         if (src.startsWith('data:image/svg')) {
-          const canto = num(c.borderTopLeftRadius)
-          if (canto) saida.push({ t: 'recorte', x: r.x, y: r.y, w: r.width, h: r.height, r: canto })
+          // Os cantos redondos são da figura ou da moldura que a corta.
+          const pai = getComputedStyle(el.parentElement)
+          const daMoldura = !num(c.borderTopLeftRadius) && pai.overflow !== 'visible'
+          const canto = num((daMoldura ? pai : c).borderTopLeftRadius)
+          const corte = daMoldura ? el.parentElement.getBoundingClientRect() : r
+          if (canto)
+            saida.push({
+              t: 'recorte',
+              x: corte.x,
+              y: corte.y,
+              w: corte.width,
+              h: corte.height,
+              r: canto,
+            })
           // A miniatura de cenário mostra o meio do desenho (object-fit: cover).
           const cobre =
             c.objectFit === 'cover' && el.naturalWidth
@@ -447,7 +469,7 @@ export function desenhar({ seletor, fora = [], indice = 0, naoEntrar = [], recor
           const [medida] = pc.backgroundSize.split(/[ ,]/)
           const lado = medida.endsWith('%') ? (w * num(medida)) / 100 : num(medida)
           const [dw, dh] = lado && deUrl(pc.backgroundImage) ? [lado, (lado * h) / w] : [w, h]
-          const dx = r.x + (r.width - dw) / 2
+          const dx = aoLadoDaPalavra(el, c, p, dw) ?? r.x + (r.width - dw) / 2
           deTexto(dados(url), dx, alto + (h - dh) / 2, dw, dh, new DOMMatrix())
           if (!deUrl(pc.backgroundImage)) {
             const t = cor(pc.backgroundColor)
