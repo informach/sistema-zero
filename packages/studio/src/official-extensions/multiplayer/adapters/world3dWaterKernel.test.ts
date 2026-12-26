@@ -5,13 +5,16 @@
  * Água rasa não faz nada (nem empurra, nem freia: o arrasto é do carro, que na partida não anda).
  */
 import { describe, expect, test } from 'bun:test'
-import { validateRules } from '@sistemazero/core/multiplayer'
+import { type KernelSeed, validateRules } from '@sistemazero/core/multiplayer'
 import { createSimulation } from '@sistemazero/multiplayer-sim/session'
 import { type World3dMapPhoto, withWorld3dMap } from '../../world-3d/multiplayerMap'
 import { world3dFieldHeight } from '../../world-3d/multiplayerTerrain'
 import { qualifiedKernel } from '../simulator/__tests__/kernel'
 
-const SEED = { public: [11, 22, 55, 66], private: [33, 44, 77, 88, 99, 111, 222, 333] }
+const SEED: KernelSeed = {
+  public: [11, 22, 55, 66],
+  private: [33, 44, 77, 88, 99, 111, 222, 333],
+}
 const WORLD = 120
 const SEG = 100
 const HALF = 0.9 // cápsula de 1,8 m: os pés ficam 0,9 m abaixo do centro
@@ -160,7 +163,6 @@ async function run(map: World3dMapPhoto, ticks: number, dive: number | null) {
     players: [1, 2, 3, 4],
     hostSlot: 1,
   })
-  const teleports: { tick: number; entityId: number | null }[] = []
   try {
     for (let tick = 1; tick <= ticks; tick++) {
       const step = simulation.stepFrame({
@@ -177,7 +179,9 @@ async function run(map: World3dMapPhoto, ticks: number, dive: number | null) {
       void step
     }
     const at = (id: number) => simulation.state.entities.find((entity) => entity.entityId === id)!
-    return { one: at(1).position, two: at(2).position, teleports }
+    const result = { one: at(1).position, two: at(2).position }
+    console.log(JSON.stringify({ agua: map.waterLevel, fogueiras: map.campfires, ...result }))
+    return result
   } finally {
     simulation.dispose()
   }

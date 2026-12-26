@@ -493,11 +493,29 @@ describe('ponte do Mundo 3D · achados da revisão', () => {
     const { map } = await rulesAndMap()
     const copy = JSON.parse(JSON.stringify(map)) as World3dPublishedMap & {
       assets: Array<{ heights?: number[] }>
+      terrainCheck?: { heights: number[] }
     }
-    copy.assets[0]!.heights = copy.assets[0]!.heights!.map((height) => height + 0.004)
+    // O chão em placas (lote D) confere pelas 65 x 65 amostras guardadas; a placa única, por ela.
+    if (copy.terrainCheck)
+      copy.terrainCheck.heights = copy.terrainCheck.heights.map((height) => height + 0.004)
+    else copy.assets[0]!.heights = copy.assets[0]!.heights!.map((height) => height + 0.004)
     const { window, bridge } = await bridgeWith({ map: copy })
     await window.loaded()
     expect(codeOf(() => bridge.createReplica(avatarView(1, true)))).toBe('ok')
+  })
+
+  test('lote D: o chão em placas com outro morro (2 cm a mais) é outro mundo', async () => {
+    const { map } = await rulesAndMap()
+    const copy = JSON.parse(JSON.stringify(map)) as World3dPublishedMap & {
+      terrainCheck?: { heights: number[] }
+    }
+    if (!copy.terrainCheck) throw new Error('o mundo da fixture tem chão em placas (lote D)')
+    copy.terrainCheck.heights = copy.terrainCheck.heights.map((height, index) =>
+      index === 2000 ? height + 0.02 : height,
+    )
+    const { window, bridge } = await bridgeWith({ map: copy })
+    await window.loaded()
+    expect(codeOf(() => bridge.createReplica(avatarView(1, true)))).toBe('STATE_INVALID')
   })
 
   test('Tab, andar e pular não fazem o navegador tirar o foco nem rolar a página', async () => {

@@ -47,7 +47,8 @@ test('fotos inválidas, sem a grade medida e a ponte sobre a água não recebem 
     })
     expect(result.ok).toBe(false)
     if (result.ok) throw new Error('Invalid map accepted')
-    expect(result.diagnostics[0]?.path).toBe('$.world')
+    // A ponte sobre a água leva o lugar (o quadro de 80 m); as outras, o mundo inteiro.
+    expect(result.diagnostics[0]?.path).toStartWith('$.world')
   }
 })
 

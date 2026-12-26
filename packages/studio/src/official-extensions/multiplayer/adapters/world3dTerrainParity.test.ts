@@ -6,13 +6,15 @@
  * lote C trazido para os metros do Mundo 3D: 1 cm é menos que um pixel na câmera do jogo a 5 m.
  * Ela não é alargada depois da medida; o que não cabe nela é recusado na compilação do mapa.
  *
- * A sonda: uma esfera de 2 mm, dinâmica, solta 2 cm acima do chão do motor; no primeiro tick em que
- * ela para de cair, o chão do kernel ali é o centro dela menos o raio (num declive de até 60°, o
- * contato fora do centro soma no máximo 2 mm). A comparação é com o `groundHeight` do motor real,
- * no mesmo (x, z) em que a sonda parou, não com a grade que a compilação usou.
+ * A sonda: uma esfera de 3 cm, dinâmica, solta 1 cm acima do chão do motor (uma esfera de
+ * milímetros atravessa o chão: fica abaixo da folga de contato do Rapier). Do tick 4 ao 8 ela está
+ * no chão (parada ou rolando no declive), e em cada tick o centro dela é comparado com a altura em
+ * que uma esfera de 3 cm encosta nos TRIÂNGULOS DO MOTOR naquele (x, z): os vértices vêm do
+ * `groundHeight` do motor real (a grade em que ele anda), e a conta é a distância de ponto a
+ * triângulo, sem nada do mapa compilado. Chão do kernel igual ao do motor ⇒ as duas alturas batem.
  */
 import { describe, expect, test } from 'bun:test'
-import { validateRules } from '@sistemazero/core/multiplayer'
+import { type KernelSeed, validateRules } from '@sistemazero/core/multiplayer'
 import { createSimulation } from '@sistemazero/multiplayer-sim/session'
 import { world3dPhotoMeasure } from '../../world-3d/multiplayerField'
 import { type World3dMapPhoto, withWorld3dMap } from '../../world-3d/multiplayerMap'
@@ -21,8 +23,11 @@ import { createKitWindow } from './__fixtures__/world3d/kitWindow'
 import { WORLD_3D_SOLO_SOURCE } from './__fixtures__/world3d/project'
 
 const TOLERANCE = 0.01
-const PROBE_RADIUS = 0.002
-const SEED = { public: [11, 22, 55, 66], private: [33, 44, 77, 88, 99, 111, 222, 333] }
+const PROBE_RADIUS = 0.03
+const SEED: KernelSeed = {
+  public: [11, 22, 55, 66],
+  private: [33, 44, 77, 88, 99, 111, 222, 333],
+}
 
 type Probe = { x: number; z: number; y: number }
 
@@ -102,8 +107,12 @@ function probeRules(
   }
 }
 
-/** Roda até cada sonda pousar e devolve onde cada uma parou de cair (x, chão do kernel, z). */
-async function landed(rules: unknown, count: number) {
+/**
+ * Roda `ticks` passos e devolve, de cada sonda, onde ela estava (x, chão do kernel, z) em cada tick
+ * a partir de `from`: a sonda cai 2 cm em menos de 3 ticks e depois fica no chão (rolando no
+ * declive, sempre encostada); cada amostra é um ponto do chão do kernel.
+ */
+async function samples(rules: unknown, ticks: number, from: number) {
   const kernel = await qualifiedKernel()
   const checked = validateRules(rules)
   if (!checked.ok) throw new Error(JSON.stringify(checked.diagnostics))
@@ -116,18 +125,16 @@ async function landed(rules: unknown, count: number) {
     players: [1, 2, 3, 4],
     hostSlot: 1,
   })
-  const found = new Map<number, [number, number, number]>()
+  const found = new Map<number, [number, number, number][]>()
   try {
-    for (let tick = 1; tick <= 20 && found.size < count; tick++) {
+    for (let tick = 1; tick <= ticks; tick++) {
       simulation.stepFrame({ version: 1, tick, hostSlot: 1, inputs: [], commands: [], events: [] })
+      if (tick < from) continue
       for (const entity of simulation.state.entities) {
-        if (entity.definitionId !== 'sonda' || found.has(entity.entityId) || tick < 2) continue
-        if (entity.velocity[1] > -0.05)
-          found.set(entity.entityId, [
-            entity.position[0],
-            entity.position[1] - PROBE_RADIUS,
-            entity.position[2],
-          ])
+        if (entity.definitionId !== 'sonda') continue
+        const list = found.get(entity.entityId) ?? []
+        list.push([entity.position[0], entity.position[1], entity.position[2]])
+        found.set(entity.entityId, list)
       }
     }
   } finally {
@@ -188,10 +195,12 @@ describe('a diagonal das células do heightfield (kernel qualificado)', () => {
           },
         ],
       })
-      const [found] = [...(await landed(rules, 1)).values()]
+      // 0,3 m de queda: parada no chão bem antes do tick 15.
+      const found = [...(await samples(rules, 15, 15)).values()][0]?.[0]
       if (!found) throw new Error(`A sonda não pousou (${asset.kind}).`)
       console.log(JSON.stringify({ diagonal: asset.kind, pouso: found }))
-      expect(Math.abs(found[1])).toBeLessThan(0.001)
+      // O centro fica um raio acima do chão plano (0), menos a folga de contato do Rapier.
+      expect(Math.abs(found[1] - PROBE_RADIUS)).toBeLessThan(0.002)
     }
   })
 })
@@ -227,6 +236,110 @@ function legacyGround(photo: World3dMapPhoto, x: number, z: number) {
   return u + v <= 1 ? a + (d - a) * u + (b - a) * v : c + (b - c) * (1 - u) + (d - c) * (1 - v)
 }
 
+type V3 = readonly [number, number, number]
+const sub = (a: V3, b: V3): V3 => [a[0] - b[0], a[1] - b[1], a[2] - b[2]]
+const dot = (a: V3, b: V3) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2]
+
+/** Distância de um ponto a um triângulo (a região de Voronoi do ponto mais próximo). */
+function pointTriangle(p: V3, a: V3, b: V3, c: V3): number {
+  const ab = sub(b, a)
+  const ac = sub(c, a)
+  const ap = sub(p, a)
+  const d1 = dot(ab, ap)
+  const d2 = dot(ac, ap)
+  let q: V3
+  if (d1 <= 0 && d2 <= 0) q = a
+  else {
+    const bp = sub(p, b)
+    const d3 = dot(ab, bp)
+    const d4 = dot(ac, bp)
+    const cp = sub(p, c)
+    const d5 = dot(ab, cp)
+    const d6 = dot(ac, cp)
+    const vc = d1 * d4 - d3 * d2
+    const vb = d5 * d2 - d1 * d6
+    const va = d3 * d6 - d5 * d4
+    const along = (o: V3, e: V3, s: number): V3 => [
+      o[0] + e[0] * s,
+      o[1] + e[1] * s,
+      o[2] + e[2] * s,
+    ]
+    if (d3 >= 0 && d4 <= d3) q = b
+    else if (vc <= 0 && d1 >= 0 && d3 <= 0) q = along(a, ab, d1 / (d1 - d3))
+    else if (d6 >= 0 && d5 <= d6) q = c
+    else if (vb <= 0 && d2 >= 0 && d6 <= 0) q = along(a, ac, d2 / (d2 - d6))
+    else if (va <= 0 && d4 - d3 >= 0 && d5 - d6 >= 0)
+      q = along(b, sub(c, b), (d4 - d3) / (d4 - d3 + (d5 - d6)))
+    else {
+      const denom = 1 / (va + vb + vc)
+      const v = vb * denom
+      const w = vc * denom
+      q = [a[0] + ab[0] * v + ac[0] * w, a[1] + ab[1] * v + ac[1] * w, a[2] + ab[2] * v + ac[2] * w]
+    }
+  }
+  const d = sub(p, q)
+  return Math.sqrt(dot(d, d))
+}
+
+/**
+ * A altura do centro de uma esfera de raio `r` que encosta, por cima, nos triângulos do motor em
+ * (x, z): a maior entre as alturas em que ela toca cada triângulo por perto.
+ */
+function restingCenter(
+  groundHeight: (x: number, z: number) => number,
+  world: number,
+  seg: number,
+  x: number,
+  z: number,
+  r: number,
+): number {
+  const step = world / seg
+  const vertex = (col: number, row: number): V3 => {
+    const vx = -world / 2 + col * step
+    const vz = -world / 2 + row * step
+    return [vx, groundHeight(vx, vz), vz]
+  }
+  let best = Number.NEGATIVE_INFINITY
+  const c0 = Math.max(0, Math.floor((x - r + world / 2) / step))
+  const c1 = Math.min(seg - 1, Math.floor((x + r + world / 2) / step))
+  const r0 = Math.max(0, Math.floor((z - r + world / 2) / step))
+  const r1 = Math.min(seg - 1, Math.floor((z + r + world / 2) / step))
+  for (let col = c0; col <= c1; col++)
+    for (let row = r0; row <= r1; row++) {
+      const a = vertex(col, row)
+      const b = vertex(col, row + 1)
+      const c = vertex(col + 1, row + 1)
+      const d = vertex(col + 1, row)
+      // Os dois triângulos do motor: (a, b, d) e (b, c, d), a diagonal de (x0, z1) a (x1, z0).
+      for (const [p, q, s] of [
+        [a, b, d],
+        [b, c, d],
+      ] as const) {
+        // Acima de `hi` a esfera não encosta; descendo, o primeiro y que encosta e depois a bissecção.
+        const top = Math.max(p[1], q[1], s[1]) + r + 0.01
+        const bottom = Math.min(p[1], q[1], s[1]) - r - 0.01
+        let hi = top
+        let lo = Number.NaN
+        for (let k = 1; k <= 64; k++) {
+          const y = top - ((top - bottom) * k) / 64
+          if (pointTriangle([x, y, z], p, q, s) <= r) {
+            lo = y
+            break
+          }
+          hi = y
+        }
+        if (Number.isNaN(lo)) continue
+        for (let k = 0; k < 60; k++) {
+          const mid = (lo + hi) / 2
+          if (pointTriangle([x, mid, z], p, q, s) <= r) lo = mid
+          else hi = mid
+        }
+        best = Math.max(best, lo)
+      }
+    }
+  return best
+}
+
 /** Sondas numa grade, fora das árvores, pedras e paredes. */
 function probesOver(
   photo: World3dMapPhoto,
@@ -241,7 +354,7 @@ function probesOver(
       const x = minX + 2 + ((maxX - minX - 4) * (i + 0.5)) / side + 0.37
       const z = minZ + 2 + ((maxZ - minZ - 4) * (j + 0.5)) / side + 0.21
       if (photo.colliders.some((c) => Math.hypot(c.x - x, c.z - z) < c.r + 0.6)) continue
-      probes.push({ x, z, y: groundHeight(x, z) + 0.02 + PROBE_RADIUS })
+      probes.push({ x, z, y: groundHeight(x, z) + 0.01 + PROBE_RADIUS })
     }
   return probes
 }
@@ -249,14 +362,28 @@ function probesOver(
 async function measureWorld(name: string, source: string) {
   const { window, photo, groundHeight } = await openWorld(source)
   try {
-    const probes = probesOver(photo, groundHeight, 10)
-    const merged = await withWorld3dMap(probeRules(probes), photo)
-    if (!merged.ok) throw new Error(JSON.stringify(merged.issues))
-    const found = await landed(merged.rules, probes.length)
+    const probes = probesOver(photo, groundHeight, 12)
+    // O kernel aceita até 64 corpos dinâmicos: as sondas vão em lotes de 48.
+    let landedCount = 0
     let worst = 0
     let before = 0
-    for (const [x, y, z] of found.values())
-      worst = Math.max(worst, Math.abs(y - groundHeight(x, z)))
+    let plates = 0
+    for (let start = 0; start < probes.length; start += 48) {
+      const batch = probes.slice(start, start + 48)
+      const merged = await withWorld3dMap(probeRules(batch), photo)
+      if (!merged.ok) throw new Error(JSON.stringify(merged.issues))
+      plates = merged.map.assets.filter(
+        (a) => a.kind === 'packed-heightfield' || a.kind === 'heightfield',
+      ).length
+      const found = await samples(merged.rules, 8, 4)
+      landedCount += found.size
+      const seg = photo.field?.seg ?? 0
+      for (const list of found.values())
+        for (const [x, y, z] of list) {
+          const expected = restingCenter(groundHeight, photo.worldSize, seg, x, z, PROBE_RADIUS)
+          worst = Math.max(worst, Math.abs(y - expected))
+        }
+    }
     for (const probe of probes)
       before = Math.max(
         before,
@@ -265,15 +392,13 @@ async function measureWorld(name: string, source: string) {
     const row = {
       mundo: name,
       grade: photo.field?.seg,
-      placas: merged.map.assets.filter(
-        (a) => a.kind === 'packed-heightfield' || a.kind === 'heightfield',
-      ).length,
-      sondas: found.size,
+      placas: plates,
+      sondas: landedCount,
       maxDiferencaM: Number(worst.toFixed(5)),
       antesDoLoteDM: Number(before.toFixed(5)),
     }
     console.log(JSON.stringify(row))
-    expect(found.size).toBe(probes.length)
+    expect(landedCount).toBe(probes.length)
     return row
   } finally {
     window.api.disposeAll()

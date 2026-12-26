@@ -17,7 +17,10 @@ import {
 } from '../multiplayerTerrain'
 import { WORLD_3D_WATER_ACTION, WORLD_3D_WATER_FIELD } from '../multiplayerWater'
 
-const mm = (value: number) => Math.round(value * 1000) / 1000
+const mm = (value: number) => {
+  const rounded = Math.round(value * 1000) / 1000
+  return rounded === 0 ? 0 : rounded
+}
 const cm = (value: number) => Math.round(value * 100) / 100
 
 /** Uma foto coerente: a grade do motor de `seg` células e as 65 x 65 amostras dela. */
@@ -122,7 +125,8 @@ describe('o chão em placas na grade do motor', () => {
     const photo = photoOf(120, 100, () => 1.25)
     const tiles = world3dTerrainTiles(photo.field as World3dTerrainField)
     const samples = tiles.reduce((sum, t) => sum + (t.w / t.k + 1) * (t.h / t.k + 1), 0)
-    expect(samples).toBeLessThan(200)
+    // Quatro blocos de 50 x 50 células, cada um uma placa de 2 x 2 amostras.
+    expect(samples).toBe(16)
   })
 
   it('sem a grade medida ou com a grade que não bate com a foto: recusa (falha fechada)', async () => {
@@ -203,8 +207,8 @@ describe('a água e o cenário do Molda', () => {
   it('o nome reservado da água (agua-) nas regras da criança é recusado', async () => {
     const { rules } = await compileGame3dAdvancedRules('cooperative', 'a'.repeat(64))
     const tricky = {
-      ...(rules as { actions: { id: string }[] }),
-      actions: (rules as { actions: { id: string }[] }).actions.map((action, index) =>
+      ...rules,
+      actions: rules.actions.map((action, index) =>
         index === 0 ? { ...action, id: 'agua-minha' } : action,
       ),
     }

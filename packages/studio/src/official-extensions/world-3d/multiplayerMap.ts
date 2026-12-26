@@ -33,6 +33,7 @@ import {
   compileCollisionMap,
   type EntityDefinition,
   type EntityInstance,
+  encodePackedMillimetres,
   estimateRuleCost,
   MULTIPLAYER_LIMITS_V1,
   type RulesArtifact,
@@ -722,8 +723,10 @@ async function tiledGround(
   const world = exported.worldSize
   const step = world / field.seg
   const plates = tiles.map((tile) => ({
-    rows: tile.w / tile.k + 1,
-    columns: tile.h / tile.k + 1,
+    // O heightfield do kernel tem as linhas ao longo de z e as colunas ao longo de x (as amostras
+    // vão coluna por coluna); na placa única de 65 x 65 isso não aparecia (medido no lote D).
+    rows: tile.h / tile.k + 1,
+    columns: tile.w / tile.k + 1,
     scale: [mm(tile.w * step), 1, mm(tile.h * step)] as [number, number, number],
     position: [
       mm(-world / 2 + (tile.x0 + tile.w / 2) * step),

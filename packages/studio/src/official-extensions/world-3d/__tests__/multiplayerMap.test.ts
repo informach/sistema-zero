@@ -101,10 +101,10 @@ describe('Mundo 3D — mapa publicado', () => {
     if (plate?.kind !== 'packed-heightfield') throw new Error('sem placa')
     expect(plate.rows).toBeLessThanOrEqual(65)
     expect(plate.columns).toBeLessThanOrEqual(65)
-    // A primeira placa começa no canto (−60, −60) com passo de uma célula do motor (1,2 m); o
-    // kernel lê as linhas ao longo de x: a amostra (x = 10, z = 3) é o vértice (coluna 10, linha 3).
+    // A primeira placa começa no canto (−60, −60) com passo de uma célula do motor (1,2 m); as
+    // amostras vão coluna (x) por coluna: a (x = 10, z = 3) é o vértice (coluna 10, linha 3).
     const heights = decodePackedMillimetres(plate.millimetres, plate.rows * plate.columns)!
-    expect(heights[10 * plate.columns + 3]).toBe(exported.field!.heights[3 * (seg + 1) + 10]!)
+    expect(heights[10 * plate.rows + 3]).toBe(exported.field!.heights[3 * (seg + 1) + 10]!)
     expect(map.terrainCheck?.rows).toBe(65)
     const ground = map.entities[0]
     expect(ground?.id).toBe(`${WORLD_3D_TERRAIN_PREFIX}${map.terrainHash.slice(0, 40)}`)

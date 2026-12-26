@@ -9,7 +9,7 @@
  * carro não anda). Não há nado, empuxo nem arrasto a pé (o arrasto da água rasa é do carro).
  *
  * Aqui isso vira uma regra de tick do kernel sobre cada corpo dos jogadores (as definições
- * dinâmicas de dono jogador): a fogueira tocada fica num campo do servidor (`agua-fogueira`,
+ * dinâmicas de dono jogador): a fogueira tocada fica num campo público (`agua-fogueira`,
  * 0 = nenhuma) e o resgate é um `transform` para o ponto calculado na compilação, com a altura do
  * chão do motor (a grade medida da foto). A regra só entra quando o chão desce mais de 1,1 m
  * abaixo da água em algum lugar: antes disso nenhum resgate é possível e as regras ficam como
@@ -138,11 +138,14 @@ export function world3dWaterBodies(
   return bodies
 }
 
-/** O campo da fogueira tocada, no servidor (ninguém vê). */
+/**
+ * O campo da fogueira tocada. É público: o resgate (um `transform`, que todos veem) depende dele, e
+ * o kernel não deixa um campo escondido decidir um efeito público.
+ */
 export function world3dWaterField(campfires: number): SharedFieldDefinition {
   return {
     id: WORLD_3D_WATER_FIELD,
-    scope: 'server',
+    scope: 'public',
     valueType: { kind: 'number', minimum: 0, maximum: campfires },
     initialValue: 0,
   }

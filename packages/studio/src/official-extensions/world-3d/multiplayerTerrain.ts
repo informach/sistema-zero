@@ -153,20 +153,28 @@ function plan(field: World3dTerrainField, x0: number, z0: number, w: number, h: 
   return single && single.cost <= split.cost ? single : split
 }
 
-/** As placas do chão inteiro: blocos de até 64 células, cada um no passo mais largo que cabe. */
+/**
+ * As placas do chão inteiro: blocos de até 64 células, do mesmo tamanho (100 células viram 50 + 50,
+ * não 64 + 36: lados iguais dividem por mais passos), cada um no passo mais largo que cabe.
+ */
 export function world3dTerrainTiles(field: World3dTerrainField): World3dTerrainTile[] {
   const tiles: World3dTerrainTile[] = []
   const starts: [number, number][] = []
-  for (let start = 0; start < field.seg; start += WORLD_3D_TILE_CELLS)
-    starts.push([start, Math.min(WORLD_3D_TILE_CELLS, field.seg - start)])
+  const count = Math.ceil(field.seg / WORLD_3D_TILE_CELLS)
+  for (let index = 0, start = 0; index < count; index++) {
+    const size = Math.floor(field.seg / count) + (index < field.seg % count ? 1 : 0)
+    starts.push([start, size])
+    start += size
+  }
   for (const [z0, h] of starts)
     for (const [x0, w] of starts) tiles.push(...plan(field, x0, z0, w, h).tiles)
   return tiles
 }
 
 /**
- * As alturas de uma placa na ordem do kernel (linhas ao longo de x, colunas ao longo de z; medido
- * pela equipe da MP-38 e de novo no lote D).
+ * As alturas de uma placa na ordem do kernel: coluna por coluna (x), cada coluna ao longo de z. O
+ * heightfield do kernel tem `rows` = amostras em z e `columns` = amostras em x; numa placa que não
+ * é quadrada, trocar os dois põe o chão no lugar errado (medido no kernel qualificado no lote D).
  */
 export function world3dTileHeights(field: World3dTerrainField, tile: World3dTerrainTile): number[] {
   const stride = field.seg + 1
