@@ -346,8 +346,8 @@
       "ate": "Agora é a sua vez"
     },
     {
-      "arte": "clube-mur-ana",
-      "id": "ana",
+      "arte": "clube-mur-perfil",
+      "id": "tablet-turma",
       "x": 648,
       "y": 301,
       "escala": 0.74,
@@ -470,7 +470,7 @@
     },
     {
       "acao": "Devolver o tablet da turma.",
-      "ilustracao": "ana"
+      "ilustracao": "tablet-turma"
     },
     {
       "acao": "Pensar nas pistas do apelido.",

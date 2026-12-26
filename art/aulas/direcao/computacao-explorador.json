@@ -7502,7 +7502,7 @@
           "ancora": "Agora é a sua vez!",
           "alvo": "helena",
           "mecanismo": "aparecer",
-          "detalhe": "Aparecem o tablet da Ana e depois a pergunta sobre o apelido"
+          "detalhe": "Aparecem o tablet da Debinha e depois a pergunta sobre o apelido"
         },
         {
           "ancora": "Agora é a sua vez!",
@@ -7511,9 +7511,9 @@
           "expressao": "satisfeita"
         }
       ],
-      "terminaEm": "o tablet com a conta da Ana e o espaço para o apelido, como no jogo",
+      "terminaEm": "o tablet com a conta da Debinha e o espaço para o apelido, como no jogo",
       "origem": "docs/aulas-interativas/explorador/computacao/producao-flat2d/cenas.json",
-      "direcao": "o tablet com a conta da Ana e o espaço para o apelido, como no jogo",
+      "direcao": "o tablet com a conta da Debinha e o espaço para o apelido, como no jogo",
       "locutor": "helena"
     }
   ]
