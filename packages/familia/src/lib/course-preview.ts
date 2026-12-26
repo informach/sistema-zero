@@ -13,7 +13,9 @@ type FamilyCourseCard = { title: string; coverImageUrl: string | null } & (
 )
 
 /** Dados de apresentação apenas. Mantém a capa cadastrada e todos os direitos lidos do Members. */
-export function presentFamilyCourse<T extends FamilyCourseCard>(course: T): T {
+export function presentFamilyCourse<T extends FamilyCourseCard>(
+  course: T,
+): Omit<T, 'title' | 'coverImageUrl'> & Pick<FamilyCourseCard, 'title' | 'coverImageUrl'> {
   const slug = 'courseSlug' in course ? course.courseSlug : course.slug
   const offer = standaloneFamilyCourse(slug)
   if (!offer) return course
