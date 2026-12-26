@@ -171,4 +171,25 @@ sem diferença.
 
 ## CI
 
-Ver o relatório final do lote (refs `qa/multiplayer-passo3d-20261225-*`).
+- `qa/multiplayer-passo3d-20261225-a` (`28be9b2e15`, run `51883363583`): o `multiplayer-kernel`
+  compilou o Rust novo e reprovou só por o kernel versionado ser o antigo (esperado); o artefato
+  candidato (`45d867e8…`, sourceHash `d64fdec7…`, duas compilações idênticas) foi versionado no commit
+  seguinte. O typecheck achou um import faltando e tipos de teste; o pacote local, os geradores a
+  regerar. Cancelado; ref apagada.
+- `qa/multiplayer-passo3d-20261225-b` (`00895ff6d8`, run `51887603350`): kernel conferido; o
+  `ci-demais` reprovou no formato de `art/aulas/direcao/criacao-de-jogos-explorador.json` (da
+  staging, consertado lá depois). Cancelado pela versão nova; ref apagada.
+- `qa/multiplayer-passo3d-20261225-c` (`83a9423762`, com a origin/staging `87e10e6b84` juntada, run
+  `51889680361`): achou a CLI do e2e do Mundo 3D cortando o JSON das regras no cano (as regras com
+  o chão em placas passam de 64 KiB; consertado: espera o texto sair antes de encerrar) e um "Out of
+  memory" do JavaScriptCore ao criar instâncias do kernel no `adapter-support.test.ts` (Jogo 3D e
+  Pygame Zero, motores que este lote não mexe); não se repetiu no run seguinte. Cancelado; ref apagada.
+- `qa/multiplayer-passo3d-20261225-d` (`08ca423759`, run `51895088577`): `ci-estudio`, typecheck,
+  kernel, `ci-demais`, `ci-banco`, `ci-sandbox`, os e2e do Estúdio (Chromium, Firefox, WebKit,
+  inclusive `multiplayer-adapter-world3d`), pacote local nos três sistemas e o navegador Python
+  verdes. Falhas que não são deste lote, iguais na origin/staging: `ci-pacotes` (member-shell,
+  "Explorador · computação", o mesmo no run `51886781771` da staging `024cb001ba`, job
+  `160419108861`) e `community-kids-telas-5` (cancelado no teto de 45 min, o mesmo no run
+  `51886781771`); `ci-multiplayer` reprovou no MP-56 (interleavings das salas contra o Postgres), a
+  mesma instabilidade registrada no lote C, sem relação com o kernel ou as regras.
+- Ref final: a seguinte (`-e`), com este recibo; ver o relatório do lote.
