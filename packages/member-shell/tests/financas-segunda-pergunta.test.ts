@@ -38,10 +38,7 @@ import visionarioAvancado from '../../core/src/activity-games/visionario-avancad
 import visionarioBasico from '../../core/src/activity-games/visionario-gabarito.json'
 import visionarioIntermediario from '../../core/src/activity-games/visionario-intermediario-gabarito.json'
 import { calculateAdvanced } from '../src/components/activity-library/games/construtor-financeira/arquiteto-avancado-calculos'
-import {
-  comEscala,
-  usarEscalaDoJogo,
-} from '../src/components/activity-library/games/construtor-financeira/escala-do-dinheiro'
+import { comEscala } from '../src/components/activity-library/games/construtor-financeira/escala-do-dinheiro'
 import type { FinancePlay } from '../src/components/activity-library/games/construtor-financeira/screen'
 import { lerTela, liso } from './support/tela-das-financas'
 
@@ -51,8 +48,6 @@ beforeAll(() => {
   window.matchMedia = ((query: string) => ({ matches: true, media: query })) as never
 })
 afterAll(async () => {
-  // A última tela aberta deixa a escala do dinheiro ligada no módulo, que os outros arquivos também usam.
-  usarEscalaDoJogo('arquiteto', '', 1)
   if (ligouOHappyDom) await GlobalRegistrator.unregister()
 })
 

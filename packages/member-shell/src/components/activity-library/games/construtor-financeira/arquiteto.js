@@ -767,7 +767,7 @@ export function mountArquiteto(element, host, ART, baseStyles, escapeText) {
     n = j
     r = i ?? resume(n)
     m = model(games[n - 1].rounds[r], n, r)
-    usarEscalaDoJogo(host.tier, m.kind, n)
+    usarEscalaDoJogo(host.tier, m.kind, n, life.signal)
     exploring = festa = false
     antes = null
     marks = []
