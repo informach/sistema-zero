@@ -194,7 +194,7 @@ describe('E05 · A fita na régua', () => {
   test('M1: 3 abre a etapa 2 (levar ao zero); no 2 ainda não; no zero passa', () => {
     expect(check(m1, { resposta: 3 })).toMatchObject({
       result: 'not_yet',
-      feedback: 'Leve a fita até o zero para conferir.',
+      feedback: 'Acertou! Toque na fita rosa para levar até o zero.',
       marks: ['etapa-2'],
     })
     expect(check(m1, { resposta: 3, fita: 2 })).toMatchObject({ marks: ['etapa-2'] })
@@ -499,7 +499,7 @@ describe('E09 · A balança', () => {
     expect(check(m1, { fora: [0, 2, 3] })).toMatchObject({ marks: ['etapa-1', 'inclinada'] })
     const fora = [0, 2, 3, 4]
     expect(check(m1, { fora })).toMatchObject({
-      feedback: 'Quanto vale um grande?',
+      feedback: 'Quanto vale uma peça roxa?',
       marks: ['etapa-2'],
     })
     expect(check(m1, { fora, resposta: 6 })).toMatchObject({

@@ -5,7 +5,7 @@ import type { CatalogCourseView } from '@sistemazero/member-shell/lib/types'
  * já conquistado). A Jornada do Criador saiu (trilhas por faixa): nada aqui fala de posto ou trilha.
  */
 export function courseAccessNote(reason: CatalogCourseView['accessReason']): string | null {
-  if (reason === 'direct-purchase') return 'Seu curso avulso está liberado.'
+  if (reason === 'direct-purchase') return 'Seu curso está disponível.'
   if (reason === 'gift') return 'Este curso foi liberado como presente.'
   if (reason === 'retained') return 'Acesso já conquistado: o curso continua liberado para você.'
   return null

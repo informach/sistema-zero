@@ -192,10 +192,10 @@ describe('formulário do guia no modo presente', () => {
       entrar: 'Abrir o guia',
       nota: 'O guia fica na sua conta sem prazo e não gera cobrança.',
     })
-    expect(guia.concluido.proximo).toContain('abra o guia em Aprender, na Escola de Pais')
+    expect(guia.concluido.proximo).toContain('abra o guia em Aprender')
     expect(guia.jaResgatado).toMatchObject({
       titulo: 'Este e-mail já tem o guia',
-      texto: 'Entre com ele no Sistema Zero Família e abra o guia em Aprender, na Escola de Pais.',
+      texto: 'Entre com ele no Sistema Zero Família e abra o guia em Aprender.',
     })
     const textos = JSON.stringify([
       guia.aviso,

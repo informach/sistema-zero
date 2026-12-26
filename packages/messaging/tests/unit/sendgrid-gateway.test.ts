@@ -124,3 +124,16 @@ describe('SendGridEmailGateway — anexos por URL (disposition attachment)', () 
     expect(body.attachments?.[0]?.disposition).toBe('attachment')
   })
 })
+
+it('preserva os links diretos e desliga a reescrita do SendGrid em HTML e texto', async () => {
+  const captured = captureFetch()
+  const gateway = new SendGridEmailGateway({ apiKey: 'SG.test' })
+  for (const path of ['/login?next=%2Fcursos%2Fcurso', '/redefinir-senha?token=teste']) {
+    const html = `<a href="https://familia.example.test${path}">Entrar</a>`
+    await send(gateway, html)
+    expect(captured.bodies.at(-1)).toMatchObject({
+      tracking_settings: { click_tracking: { enable: false, enable_text: false } },
+      content: [{ type: 'text/html', value: html }],
+    })
+  }
+})

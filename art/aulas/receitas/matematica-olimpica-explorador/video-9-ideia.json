@@ -1,0 +1,513 @@
+{
+  "versao": 1,
+  "cenario": "clube-sala",
+  "esperaViva": true,
+  "atores": [
+    {
+      "id": "helena",
+      "x": 229,
+      "y": 144,
+      "escala": 1.14
+    },
+    {
+      "id": "dede-crianca",
+      "x": 1660,
+      "y": 208,
+      "escala": 1.05,
+      "de": "mistério"
+    }
+  ],
+  "pecas": [
+    {
+      "arte": "clube-detetive-toldo",
+      "id": "toldo",
+      "x": 446,
+      "y": 49,
+      "escala": 1,
+      "de": "mistério",
+      "ate": "balança reta"
+    },
+    {
+      "arte": "clube-detetive-pedestal",
+      "id": "base",
+      "x": 820,
+      "y": 261,
+      "escala": 1,
+      "de": "mistério",
+      "ate": "vamos fazer",
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-trave",
+      "id": "haste",
+      "x": 670,
+      "y": 249,
+      "escala": 1,
+      "de": "mistério",
+      "ate": "vamos fazer",
+      "mover": [
+        {
+          "em": {
+            "fala": "vou tirar um melão",
+            "offset": 1.04,
+            "vez": 1,
+            "fim": false
+          },
+          "x": 685.871896247951,
+          "y": 179.7337784878165,
+          "duracao": 0.62,
+          "arco": 0,
+          "graus": 14
+        },
+        {
+          "em": {
+            "fala": "vou tirar um grupo",
+            "offset": 0.86,
+            "vez": 1,
+            "fim": false
+          },
+          "x": 670.0,
+          "y": 249.0,
+          "duracao": 0.62,
+          "arco": 0,
+          "graus": 0
+        }
+      ],
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-eixo",
+      "id": "fulcro",
+      "x": 914,
+      "y": 233,
+      "escala": 1,
+      "de": "mistério",
+      "ate": "vamos fazer",
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-prato",
+      "id": "esquerda",
+      "x": 490,
+      "y": 269,
+      "escala": 1,
+      "de": "mistério",
+      "ate": "vamos fazer",
+      "mover": [
+        {
+          "em": {
+            "fala": "vou tirar um melão",
+            "offset": 1.04,
+            "vez": 1,
+            "fim": false
+          },
+          "x": 497.72311116824085,
+          "y": 206.1003071440864,
+          "duracao": 0.62,
+          "arco": 0
+        },
+        {
+          "em": {
+            "fala": "vou tirar um grupo",
+            "offset": 0.86,
+            "vez": 1,
+            "fim": false
+          },
+          "x": 490.0,
+          "y": 269.0,
+          "duracao": 0.62,
+          "arco": 0
+        }
+      ],
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-prato",
+      "id": "direita",
+      "x": 1010,
+      "y": 269,
+      "escala": 1,
+      "de": "mistério",
+      "ate": "vamos fazer",
+      "mover": [
+        {
+          "em": {
+            "fala": "vou tirar um melão",
+            "offset": 1.04,
+            "vez": 1,
+            "fim": false
+          },
+          "x": 1002.2768888317592,
+          "y": 331.8996928559136,
+          "duracao": 0.62,
+          "arco": 0
+        },
+        {
+          "em": {
+            "fala": "vou tirar um grupo",
+            "offset": 0.86,
+            "vez": 1,
+            "fim": false
+          },
+          "x": 1010.0,
+          "y": 269.0,
+          "duracao": 0.62,
+          "arco": 0
+        }
+      ],
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-melao",
+      "id": "fruta-verde-0",
+      "x": 522,
+      "y": 430,
+      "escala": 0.93,
+      "de": "mistério",
+      "ate": "vamos fazer",
+      "mover": [
+        {
+          "em": {
+            "fala": "vou tirar um melão",
+            "offset": 0.24,
+            "vez": 1,
+            "fim": false
+          },
+          "x": 302,
+          "y": 446,
+          "duracao": 0.77,
+          "arco": 180
+        }
+      ]
+    },
+    {
+      "arte": "clube-detetive-laranjas",
+      "id": "quatro-0",
+      "x": 1046,
+      "y": 435,
+      "escala": 0.93,
+      "de": "mistério",
+      "ate": "vamos fazer",
+      "mover": [
+        {
+          "em": {
+            "fala": "vou tirar um melão",
+            "offset": 1.04,
+            "vez": 1,
+            "fim": false
+          },
+          "x": 1038.2768888317592,
+          "y": 497.8996928559136,
+          "duracao": 0.62,
+          "arco": 0
+        },
+        {
+          "em": "separar as oito",
+          "x": 1019.2768888317592,
+          "y": 497.8996928559136,
+          "duracao": 0.62,
+          "arco": 0
+        },
+        {
+          "em": {
+            "fala": "vou tirar um grupo",
+            "offset": 0.86,
+            "vez": 1,
+            "fim": false
+          },
+          "x": 1134.0,
+          "y": 435.0,
+          "duracao": 0.62,
+          "arco": 0
+        }
+      ]
+    },
+    {
+      "arte": "clube-detetive-melao",
+      "id": "fruta-verde-1",
+      "x": 700,
+      "y": 430,
+      "escala": 0.93,
+      "de": "mistério",
+      "ate": "vamos fazer",
+      "mover": [
+        {
+          "em": {
+            "fala": "vou tirar um melão",
+            "offset": 1.04,
+            "vez": 1,
+            "fim": false
+          },
+          "x": 619.7231111682408,
+          "y": 367.1003071440864,
+          "duracao": 0.62,
+          "arco": 0
+        },
+        {
+          "em": {
+            "fala": "vou tirar um grupo",
+            "offset": 0.86,
+            "vez": 1,
+            "fim": false
+          },
+          "x": 612.0,
+          "y": 430.0,
+          "duracao": 0.62,
+          "arco": 0
+        }
+      ]
+    },
+    {
+      "arte": "clube-detetive-laranjas",
+      "id": "quatro-1",
+      "x": 1221,
+      "y": 435,
+      "escala": 0.93,
+      "de": "mistério",
+      "ate": "vamos fazer",
+      "mover": [
+        {
+          "em": {
+            "fala": "vou tirar um melão",
+            "offset": 1.04,
+            "vez": 1,
+            "fim": false
+          },
+          "x": 1213.2768888317592,
+          "y": 497.8996928559136,
+          "duracao": 0.62,
+          "arco": 0
+        },
+        {
+          "em": "separar as oito",
+          "x": 1232.2768888317592,
+          "y": 497.8996928559136,
+          "duracao": 0.62,
+          "arco": 0
+        },
+        {
+          "em": "vou tirar um grupo",
+          "x": 1444,
+          "y": 451,
+          "duracao": 0.8,
+          "arco": 180
+        }
+      ]
+    },
+    {
+      "arte": "clube-detetive-mesmo-peso",
+      "id": "igual",
+      "x": 916,
+      "y": 409,
+      "escala": 1,
+      "de": "balança reta",
+      "ate": {
+        "fala": "vou tirar um melão",
+        "offset": 0.24,
+        "vez": 1,
+        "fim": false
+      }
+    },
+    {
+      "arte": "clube-detetive-prato-desce",
+      "id": "prato-desce",
+      "x": 1354,
+      "y": 306,
+      "escala": 0.85,
+      "de": "o prato das laranjas",
+      "ate": "separar as oito"
+    },
+    {
+      "arte": "clube-detetive-dois-grupos",
+      "id": "grupo-0",
+      "x": 1035,
+      "y": 804,
+      "escala": 0.87,
+      "de": "quatro aqui",
+      "ate": "vou tirar um grupo"
+    },
+    {
+      "arte": "clube-detetive-dois-grupos",
+      "id": "grupo-1",
+      "x": 1244,
+      "y": 804,
+      "escala": 0.87,
+      "de": "quatro ali",
+      "ate": "vou tirar um grupo"
+    },
+    {
+      "arte": "clube-detetive-caixote",
+      "id": "fora-0",
+      "x": 290,
+      "y": 620,
+      "escala": 1,
+      "de": {
+        "fala": "vou tirar um melão",
+        "offset": 0.24,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": "vamos fazer"
+    },
+    {
+      "arte": "clube-detetive-caixote",
+      "id": "fora-1",
+      "x": 1431,
+      "y": 620,
+      "escala": 1,
+      "de": "vou tirar um grupo",
+      "ate": "vamos fazer"
+    },
+    {
+      "arte": "clube-detetive-mesmo-peso",
+      "id": "voltou",
+      "x": 916,
+      "y": 452,
+      "escala": 1,
+      "de": "a balança voltou",
+      "ate": "vamos fazer"
+    }
+  ],
+  "camera": [
+    {
+      "alvo": "helena",
+      "plano": "medio-da-professora",
+      "zoom": 2.22,
+      "centroX": 951,
+      "centroY": 307,
+      "entradaS": 0,
+      "saidaS": 0,
+      "ate": "mistério",
+      "compor": [
+        {
+          "ids": ["helena"],
+          "dx": 722,
+          "dy": -66,
+          "escala": 1
+        }
+      ]
+    },
+    {
+      "alvo": "base",
+      "plano": "detalhe",
+      "zoom": 1.31,
+      "centroX": 960,
+      "centroY": 528,
+      "entradaS": 0,
+      "saidaS": 0,
+      "de": "balança reta",
+      "ate": "vamos fazer",
+      "compor": [
+        {
+          "ids": ["helena", "dede-crianca"],
+          "ocultar": true,
+          "firme": true
+        }
+      ]
+    },
+    {
+      "alvo": "helena",
+      "plano": "medio-da-professora",
+      "zoom": 1.44,
+      "centroX": 962,
+      "centroY": 446,
+      "entradaS": 0,
+      "saidaS": 0,
+      "de": "vamos fazer",
+      "compor": [
+        {
+          "ids": ["dede-crianca"],
+          "dx": -529,
+          "dy": -18,
+          "escala": 1
+        },
+        {
+          "ids": ["helena"],
+          "dx": 273,
+          "dy": 0,
+          "escala": 1
+        }
+      ]
+    }
+  ],
+  "gestos": [
+    {
+      "ator": "helena",
+      "em": "olha a balança",
+      "pose": "apresentar",
+      "segundos": 2.8,
+      "alvo": "esquerda"
+    },
+    {
+      "ator": "dede-crianca",
+      "em": "do outro oito",
+      "pose": "apresentar",
+      "segundos": 2.21,
+      "alvo": "direita"
+    },
+    {
+      "ator": "dede-crianca",
+      "em": "abra os braços",
+      "pose": "bracos-abertos",
+      "segundos": 6.27,
+      "junto": true
+    },
+    {
+      "ator": "helena",
+      "em": "vamos fazer",
+      "pose": "apresentar",
+      "segundos": 1.94
+    },
+    {
+      "ator": "helena",
+      "em": {
+        "fala": "quando os dois lados",
+        "offset": 0.33,
+        "vez": 1,
+        "fim": false
+      },
+      "pose": "apresentar",
+      "segundos": 1.94
+    }
+  ],
+  "situacoes": [
+    {
+      "acao": "Dois melões com o mesmo peso.",
+      "ilustracao": "esquerda"
+    },
+    {
+      "acao": "O prato das laranjas desce quando sai o melão.",
+      "ilustracao": "direita"
+    },
+    {
+      "acao": "Separar em dois grupos de quatro.",
+      "ilustracao": "grupo-0"
+    },
+    {
+      "acao": "Saiu o mesmo peso e a balança voltou a ficar reta.",
+      "ilustracao": "voltou"
+    }
+  ],
+  "dialogos": [],
+  "som": {
+    "ambiente": "jardim",
+    "volume": 0.38,
+    "efeitos": [
+      {
+        "em": {
+          "fala": "vou tirar um melão",
+          "offset": 0.49,
+          "vez": 1,
+          "fim": false
+        },
+        "efeito": "madeira",
+        "volume": 0.16
+      },
+      {
+        "em": "vou tirar um grupo",
+        "efeito": "madeira",
+        "volume": 0.16
+      }
+    ]
+  }
+}

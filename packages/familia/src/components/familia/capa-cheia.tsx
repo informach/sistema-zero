@@ -5,13 +5,11 @@ import { cn } from '@/lib/cn'
 /**
  * A capa de curso que ocupa o cartão inteiro (17/12/2026, pedido da dona sobre a prancha Aprender):
  * a ilustração de ponta a ponta, "N aulas" numa pílula no canto de cima, o título e uma linha
- * pequena sobre o escuro de baixo e, por cima, o marcador da "Minha lista". Serve ao "Cursos para
- * você" do Aprender e às capas do Início ("Para você", "Escolha o seu próximo curso" e "Minha
- * lista").
+ * pequena sobre o escuro de baixo e, por cima, o marcador da "Minha lista". Aparece em "Meus cursos"
+ * e nas capas do Início.
  *
  * - O marcador é IRMÃO do link, posto por cima no canto (botão dentro de link não vale).
- * - O degradê (`before:`) só entra com a imagem: sem ela, o `::before` do Tailwind não é
- *   `absolute` e viraria um item do flex, empurrando a pílula para baixo.
+ * - Com foto, o degradê acompanha o tamanho do título, mesmo com várias linhas.
  * - A pílula clareia no tom marinho (`sz-parte-conta`), onde o escuro dela sumiria.
  * - `faixa`: o cartão da faixa que rola no celular (abaixo de 768 px, menor e sem o 16:10, que
  *   vale para a coluna única).
@@ -48,9 +46,8 @@ export function CapaCheia({
           faixa
             ? 'max-md:min-h-[9.5rem] max-md:rounded-[16px] max-md:p-3.5'
             : 'max-sm:aspect-[16/10] max-sm:min-h-[10rem]',
-          // Com a capa, o escuro só embaixo (o título), e a ilustração inteira em cima.
-          capaUrl &&
-            'before:bg-[linear-gradient(to_top,color-mix(in_oklab,var(--topo)_94%,transparent)_0%,color-mix(in_oklab,var(--topo)_60%,transparent)_38%,transparent_72%)]',
+          // Com foto, a sombra fica na legenda em vez de cobrir a imagem toda.
+          capaUrl && 'before:hidden',
           tom,
         )}
       >
@@ -58,9 +55,10 @@ export function CapaCheia({
         {aulas ? (
           <span
             className={cn(
-              'self-start rounded-full bg-[color-mix(in_oklab,var(--topo)_62%,transparent)] px-3 py-1 font-extrabold text-[0.85rem] text-(--pen-cartao) uppercase tracking-wide',
-              // No tom marinho (Conta), o escuro da pílula some no fundo: clareia.
-              'in-[.sz-parte-conta]:bg-[color-mix(in_oklab,var(--pen-cartao)_20%,transparent)]',
+              'self-start rounded-full bg-(--topo) px-3 py-1 font-extrabold text-[0.85rem] text-(--pen-cartao) uppercase tracking-wide',
+              // A imagem pode ser branca. Clareie o fundo apenas nos cartões sem foto.
+              !capaUrl &&
+                'in-[.sz-parte-conta]:bg-[color-mix(in_oklab,var(--pen-cartao)_20%,transparent)]',
             )}
           >
             {aulas}
@@ -68,7 +66,13 @@ export function CapaCheia({
         ) : (
           <span />
         )}
-        <span className="flex flex-col gap-1 pr-1">
+        <span
+          className={cn(
+            'flex flex-col gap-1 pr-1',
+            capaUrl &&
+              'relative isolate before:absolute before:-inset-x-5 before:-top-8 before:-bottom-5 before:-z-1 before:bg-[linear-gradient(to_bottom,transparent,color-mix(in_oklab,var(--topo)_82%,transparent)_2rem,var(--topo))]',
+          )}
+        >
           <h3
             className={cn(
               'sz-h3 [overflow-wrap:anywhere] [text-shadow:0_1px_2px_color-mix(in_oklab,var(--topo)_60%,transparent)]',

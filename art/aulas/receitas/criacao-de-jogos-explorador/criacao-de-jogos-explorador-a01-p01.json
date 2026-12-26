@@ -11,115 +11,115 @@
         "junto": true
       },
       {
-        "em": 38.92,
+        "em": 32.74,
         "efeito": "passo",
         "volume": 0.55,
         "junto": true
       },
       {
-        "em": 59.71,
+        "em": 47.16,
         "efeito": "clique",
         "volume": 0.35,
         "junto": true
       },
       {
-        "em": 43.42,
+        "em": 35.99,
         "efeito": "passo",
         "volume": 0.55,
         "junto": true
       },
       {
-        "em": 62.29,
+        "em": 49.26,
         "efeito": "clique",
         "volume": 0.35,
         "junto": true
       },
       {
-        "em": 44.82,
+        "em": 37.14,
         "efeito": "passo",
         "volume": 0.55,
         "junto": true
       },
       {
-        "em": 62.91,
+        "em": 49.88,
         "efeito": "clique",
         "volume": 0.35,
         "junto": true
       },
       {
-        "em": 46.45,
+        "em": 38.52,
         "efeito": "passo",
         "volume": 0.55,
         "junto": true
       },
       {
-        "em": 63.53,
+        "em": 50.5,
         "efeito": "clique",
         "volume": 0.35,
         "junto": true
       },
       {
-        "em": 49.52,
+        "em": 40.79,
         "efeito": "passo",
         "volume": 0.55,
         "junto": true
       },
       {
-        "em": 65.68,
+        "em": 51.8,
         "efeito": "clique",
         "volume": 0.35,
         "junto": true
       },
       {
-        "em": 51.78,
+        "em": 41.8,
         "efeito": "tecido",
         "volume": 0.5,
         "junto": true
       },
       {
-        "em": 80.57,
+        "em": 63.07,
         "efeito": "clique",
         "volume": 0.55,
         "junto": true
       },
       {
-        "em": 81.57,
+        "em": 64.07,
         "efeito": "passo",
         "volume": 0.3,
         "junto": true
       },
       {
-        "em": 82.29,
+        "em": 64.79,
         "efeito": "passo",
         "volume": 0.3,
         "junto": true
       },
       {
-        "em": 83.01,
+        "em": 65.51,
         "efeito": "passo",
         "volume": 0.3,
         "junto": true
       },
       {
-        "em": 83.73,
+        "em": 66.23,
         "efeito": "passo",
         "volume": 0.3,
         "junto": true
       },
       {
-        "em": 84.45,
+        "em": 66.95,
         "efeito": "passo",
         "volume": 0.3,
         "junto": true
       },
       {
-        "em": 85.17,
+        "em": 67.67,
         "efeito": "passo",
         "volume": 0.3,
         "junto": true
       },
       {
-        "em": 85.42,
+        "em": 67.92,
         "efeito": "palma-do-jogo",
         "volume": 0.8,
         "junto": true
@@ -147,7 +147,7 @@
       "y": 427.8,
       "escala": 0.62,
       "de": 8.24,
-      "ate": 38.23
+      "ate": 32.05
     }
   ],
   "dialogos": [
@@ -187,7 +187,7 @@
       "y": 0,
       "escala": 1,
       "entrada": "fixa",
-      "de": 13.31,
+      "de": 12.07,
       "frente": false,
       "fundoIntegral": true,
       "junto": true
@@ -199,8 +199,8 @@
       "y": 789,
       "escala": 1,
       "entrada": "fixa",
-      "de": 13.31,
-      "ate": 69.54,
+      "de": 12.07,
+      "ate": 53.97,
       "frente": true,
       "junto": true
     },
@@ -211,8 +211,8 @@
       "y": 752,
       "escala": 0.8,
       "entrada": "fixa",
-      "de": 13.31,
-      "ate": 51.78,
+      "de": 12.07,
+      "ate": 41.8,
       "frente": true,
       "seca": true,
       "junto": true
@@ -224,8 +224,8 @@
       "y": 800,
       "escala": 1,
       "entrada": "fixa",
-      "de": 38.82,
-      "ate": 59.41,
+      "de": 32.64,
+      "ate": 46.86,
       "frente": true,
       "seca": true,
       "junto": true
@@ -237,8 +237,8 @@
       "y": 800,
       "escala": 1,
       "entrada": "fixa",
-      "de": 59.41,
-      "ate": 61.99,
+      "de": 46.86,
+      "ate": 48.96,
       "frente": true,
       "seca": true,
       "junto": true
@@ -250,8 +250,8 @@
       "y": 800,
       "escala": 1,
       "entrada": "fixa",
-      "de": 61.99,
-      "ate": 65.38,
+      "de": 48.96,
+      "ate": 51.5,
       "frente": true,
       "seca": true,
       "junto": true
@@ -263,8 +263,8 @@
       "y": 800,
       "escala": 1,
       "entrada": "fixa",
-      "de": 65.38,
-      "ate": 69.54,
+      "de": 51.5,
+      "ate": 53.97,
       "frente": true,
       "seca": true,
       "junto": true
@@ -276,8 +276,8 @@
       "y": 791,
       "escala": 1,
       "entrada": "fixa",
-      "de": 59.66,
-      "ate": 61.99,
+      "de": 47.11,
+      "ate": 48.96,
       "frente": true,
       "seca": true,
       "junto": true
@@ -289,8 +289,8 @@
       "y": 640,
       "escala": 1,
       "entrada": "fixa",
-      "de": 43.32,
-      "ate": 59.41,
+      "de": 35.89,
+      "ate": 46.86,
       "frente": true,
       "seca": true,
       "junto": true
@@ -302,8 +302,8 @@
       "y": 640,
       "escala": 1,
       "entrada": "fixa",
-      "de": 59.41,
-      "ate": 61.99,
+      "de": 46.86,
+      "ate": 48.96,
       "frente": true,
       "seca": true,
       "junto": true
@@ -315,8 +315,8 @@
       "y": 640,
       "escala": 1,
       "entrada": "fixa",
-      "de": 61.99,
-      "ate": 65.38,
+      "de": 48.96,
+      "ate": 51.5,
       "frente": true,
       "seca": true,
       "junto": true
@@ -328,8 +328,8 @@
       "y": 640,
       "escala": 1,
       "entrada": "fixa",
-      "de": 65.38,
-      "ate": 69.54,
+      "de": 51.5,
+      "ate": 53.97,
       "frente": true,
       "seca": true,
       "junto": true
@@ -341,8 +341,8 @@
       "y": 631,
       "escala": 1,
       "entrada": "fixa",
-      "de": 62.24,
-      "ate": 65.38,
+      "de": 49.21,
+      "ate": 51.5,
       "frente": true,
       "seca": true,
       "junto": true
@@ -354,8 +354,8 @@
       "y": 640,
       "escala": 1,
       "entrada": "fixa",
-      "de": 44.72,
-      "ate": 59.41,
+      "de": 37.04,
+      "ate": 46.86,
       "frente": true,
       "seca": true,
       "junto": true
@@ -367,8 +367,8 @@
       "y": 640,
       "escala": 1,
       "entrada": "fixa",
-      "de": 59.41,
-      "ate": 61.99,
+      "de": 46.86,
+      "ate": 48.96,
       "frente": true,
       "seca": true,
       "junto": true
@@ -380,8 +380,8 @@
       "y": 640,
       "escala": 1,
       "entrada": "fixa",
-      "de": 61.99,
-      "ate": 65.38,
+      "de": 48.96,
+      "ate": 51.5,
       "frente": true,
       "seca": true,
       "junto": true
@@ -393,8 +393,8 @@
       "y": 640,
       "escala": 1,
       "entrada": "fixa",
-      "de": 65.38,
-      "ate": 69.54,
+      "de": 51.5,
+      "ate": 53.97,
       "frente": true,
       "seca": true,
       "junto": true
@@ -406,8 +406,8 @@
       "y": 631,
       "escala": 1,
       "entrada": "fixa",
-      "de": 62.86,
-      "ate": 65.38,
+      "de": 49.83,
+      "ate": 51.5,
       "frente": true,
       "seca": true,
       "junto": true
@@ -419,8 +419,8 @@
       "y": 640,
       "escala": 1,
       "entrada": "fixa",
-      "de": 46.35,
-      "ate": 59.41,
+      "de": 38.42,
+      "ate": 46.86,
       "frente": true,
       "seca": true,
       "junto": true
@@ -432,8 +432,8 @@
       "y": 640,
       "escala": 1,
       "entrada": "fixa",
-      "de": 59.41,
-      "ate": 61.99,
+      "de": 46.86,
+      "ate": 48.96,
       "frente": true,
       "seca": true,
       "junto": true
@@ -445,8 +445,8 @@
       "y": 640,
       "escala": 1,
       "entrada": "fixa",
-      "de": 61.99,
-      "ate": 65.38,
+      "de": 48.96,
+      "ate": 51.5,
       "frente": true,
       "seca": true,
       "junto": true
@@ -458,8 +458,8 @@
       "y": 640,
       "escala": 1,
       "entrada": "fixa",
-      "de": 65.38,
-      "ate": 69.54,
+      "de": 51.5,
+      "ate": 53.97,
       "frente": true,
       "seca": true,
       "junto": true
@@ -471,8 +471,8 @@
       "y": 631,
       "escala": 1,
       "entrada": "fixa",
-      "de": 63.48,
-      "ate": 65.38,
+      "de": 50.45,
+      "ate": 51.5,
       "frente": true,
       "seca": true,
       "junto": true
@@ -484,8 +484,8 @@
       "y": 640,
       "escala": 1,
       "entrada": "fixa",
-      "de": 49.42,
-      "ate": 59.41,
+      "de": 40.69,
+      "ate": 46.86,
       "frente": true,
       "seca": true,
       "junto": true
@@ -497,8 +497,8 @@
       "y": 640,
       "escala": 1,
       "entrada": "fixa",
-      "de": 59.41,
-      "ate": 61.99,
+      "de": 46.86,
+      "ate": 48.96,
       "frente": true,
       "seca": true,
       "junto": true
@@ -510,8 +510,8 @@
       "y": 640,
       "escala": 1,
       "entrada": "fixa",
-      "de": 61.99,
-      "ate": 65.38,
+      "de": 48.96,
+      "ate": 51.5,
       "frente": true,
       "seca": true,
       "junto": true
@@ -523,8 +523,8 @@
       "y": 640,
       "escala": 1,
       "entrada": "fixa",
-      "de": 65.38,
-      "ate": 69.54,
+      "de": 51.5,
+      "ate": 53.97,
       "frente": true,
       "seca": true,
       "junto": true
@@ -536,8 +536,8 @@
       "y": 631,
       "escala": 1,
       "entrada": "fixa",
-      "de": 65.63,
-      "ate": 69.54,
+      "de": 51.75,
+      "ate": 53.97,
       "frente": true,
       "seca": true,
       "junto": true
@@ -549,8 +549,8 @@
       "y": 734,
       "escala": 1,
       "entrada": "fixa",
-      "de": 16.76,
-      "ate": 20.89,
+      "de": 15.52,
+      "ate": 17.96,
       "frente": true,
       "seca": true,
       "junto": true
@@ -562,8 +562,8 @@
       "y": 773,
       "escala": 1,
       "entrada": "fixa",
-      "de": 21.32,
-      "ate": 25.7,
+      "de": 18.41,
+      "ate": 21.25,
       "frente": true,
       "seca": true,
       "junto": true
@@ -575,13 +575,13 @@
       "y": 427.8,
       "escala": 0.62,
       "entrada": "fixa",
-      "de": 38.18,
-      "ate": 38.98,
+      "de": 32.0,
+      "ate": 32.8,
       "frente": true,
       "seca": true,
       "mover": [
         {
-          "em": 38.22,
+          "em": 32.04,
           "x": 536.2,
           "y": 271.8,
           "duracao": 0.72,
@@ -597,13 +597,13 @@
       "y": 271.8,
       "escala": 0.62,
       "entrada": "fixa",
-      "de": 42.68,
-      "ate": 43.48,
+      "de": 35.25,
+      "ate": 36.05,
       "frente": true,
       "seca": true,
       "mover": [
         {
-          "em": 42.72,
+          "em": 35.29,
           "x": 866.2,
           "y": 271.8,
           "duracao": 0.72,
@@ -619,13 +619,13 @@
       "y": 271.8,
       "escala": 0.62,
       "entrada": "fixa",
-      "de": 44.08,
-      "ate": 44.88,
+      "de": 36.4,
+      "ate": 37.2,
       "frente": true,
       "seca": true,
       "mover": [
         {
-          "em": 44.12,
+          "em": 36.44,
           "x": 1196.2,
           "y": 271.8,
           "duracao": 0.72,
@@ -641,13 +641,13 @@
       "y": 271.8,
       "escala": 0.62,
       "entrada": "fixa",
-      "de": 45.71,
-      "ate": 46.51,
+      "de": 37.78,
+      "ate": 38.58,
       "frente": true,
       "seca": true,
       "mover": [
         {
-          "em": 45.75,
+          "em": 37.82,
           "x": 1526.2,
           "y": 271.8,
           "duracao": 0.72,
@@ -663,13 +663,13 @@
       "y": 271.8,
       "escala": 0.62,
       "entrada": "fixa",
-      "de": 48.78,
-      "ate": 49.58,
+      "de": 40.05,
+      "ate": 40.85,
       "frente": true,
       "seca": true,
       "mover": [
         {
-          "em": 48.82,
+          "em": 40.09,
           "x": 1526.2,
           "y": 427.8,
           "duracao": 0.72,
@@ -685,41 +685,41 @@
       "y": 427.8,
       "escala": 0.62,
       "entrada": "fixa",
-      "de": 38.16,
-      "ate": 51.78,
+      "de": 31.98,
+      "ate": 41.8,
       "frente": true,
       "seca": true,
       "mover": [
         {
-          "em": 38.48,
+          "em": 32.3,
           "x": 536.2,
           "y": 271.8,
           "duracao": 0.04,
           "arco": 0
         },
         {
-          "em": 42.98,
+          "em": 35.55,
           "x": 866.2,
           "y": 271.8,
           "duracao": 0.04,
           "arco": 0
         },
         {
-          "em": 44.38,
+          "em": 36.7,
           "x": 1196.2,
           "y": 271.8,
           "duracao": 0.04,
           "arco": 0
         },
         {
-          "em": 46.01,
+          "em": 38.08,
           "x": 1526.2,
           "y": 271.8,
           "duracao": 0.04,
           "arco": 0
         },
         {
-          "em": 49.08,
+          "em": 40.35,
           "x": 1526.2,
           "y": 427.8,
           "duracao": 0.04,
@@ -735,8 +735,8 @@
       "y": 427.8,
       "escala": 0.62,
       "entrada": "fixa",
-      "de": 51.78,
-      "ate": 55.97,
+      "de": 41.8,
+      "ate": 43.99,
       "frente": true,
       "seca": true,
       "junto": true
@@ -749,7 +749,7 @@
       "escala": 1,
       "entrada": "fixa",
       "de": 6.64,
-      "ate": 13.61,
+      "ate": 12.37,
       "frente": true,
       "junto": true
     },
@@ -761,7 +761,7 @@
       "escala": 1.5,
       "entrada": "fixa",
       "de": 6.64,
-      "ate": 13.61,
+      "ate": 12.37,
       "frente": true,
       "junto": true
     },
@@ -773,7 +773,7 @@
       "escala": 1.5,
       "entrada": "fixa",
       "de": 6.64,
-      "ate": 13.61,
+      "ate": 12.37,
       "frente": true,
       "junto": true
     },
@@ -785,7 +785,7 @@
       "escala": 1.5,
       "entrada": "fixa",
       "de": 6.64,
-      "ate": 13.61,
+      "ate": 12.37,
       "frente": true,
       "pulsar": [11.31],
       "junto": true
@@ -797,7 +797,7 @@
       "y": 160,
       "escala": 1.85,
       "entrada": "fixa",
-      "de": 68.94,
+      "de": 53.37,
       "frente": true,
       "junto": true
     },
@@ -808,7 +808,7 @@
       "y": 369.51,
       "escala": 0.73538,
       "entrada": "fixa",
-      "de": 68.94,
+      "de": 53.37,
       "frente": true,
       "junto": true
     },
@@ -819,7 +819,7 @@
       "y": 605.57,
       "escala": 0.73538,
       "entrada": "fixa",
-      "de": 68.94,
+      "de": 53.37,
       "frente": true,
       "junto": true
     },
@@ -830,7 +830,7 @@
       "y": 605.57,
       "escala": 0.73538,
       "entrada": "fixa",
-      "de": 68.94,
+      "de": 53.37,
       "frente": true,
       "junto": true
     },
@@ -841,46 +841,46 @@
       "y": 605.57,
       "escala": 0.73538,
       "entrada": "fixa",
-      "de": 68.94,
+      "de": 53.37,
       "frente": true,
       "mover": [
         {
-          "em": 81.07,
+          "em": 63.57,
           "x": 839.11,
           "y": 495.26,
           "duracao": 0.68,
           "arco": 0
         },
         {
-          "em": 81.79,
+          "em": 64.29,
           "x": 983.73,
           "y": 495.26,
           "duracao": 0.68,
           "arco": 0
         },
         {
-          "em": 82.51,
+          "em": 65.01,
           "x": 1128.36,
           "y": 495.26,
           "duracao": 0.68,
           "arco": 0
         },
         {
-          "em": 83.23,
+          "em": 65.73,
           "x": 1272.98,
           "y": 495.26,
           "duracao": 0.68,
           "arco": 0
         },
         {
-          "em": 83.95,
+          "em": 66.45,
           "x": 1417.61,
           "y": 495.26,
           "duracao": 0.68,
           "arco": 0
         },
         {
-          "em": 84.67,
+          "em": 67.17,
           "x": 1417.61,
           "y": 605.57,
           "duracao": 0.68,
@@ -896,8 +896,8 @@
       "y": 582.28,
       "escala": 1.05,
       "entrada": "fixa",
-      "de": 72.34,
-      "ate": 75.13,
+      "de": 56.77,
+      "ate": 58.03,
       "frente": true,
       "seca": true,
       "junto": true
@@ -909,8 +909,8 @@
       "y": 168.5,
       "escala": 1.4,
       "entrada": "fixa",
-      "de": 78.83,
-      "ate": 80.72,
+      "de": 61.75,
+      "ate": 63.22,
       "frente": true,
       "seca": true,
       "junto": true
@@ -922,8 +922,8 @@
       "y": 210.5,
       "escala": 0.7,
       "entrada": "fixa",
-      "de": 80.57,
-      "ate": 80.87,
+      "de": 63.07,
+      "ate": 63.37,
       "frente": true,
       "seca": true,
       "junto": true
@@ -935,67 +935,67 @@
       "y": 1105.12,
       "escala": 0.62,
       "entrada": "fixa",
-      "de": 79.62,
+      "de": 62.12,
       "frente": true,
       "mover": [
         {
-          "em": 79.67,
+          "em": 62.17,
           "x": 765.16,
           "y": 237.62,
           "duracao": 0.85,
           "arco": 0
         },
         {
-          "em": 80.6,
+          "em": 63.1,
           "x": 903.12,
           "y": 656.4,
           "duracao": 0.38,
           "arco": 0
         },
         {
-          "em": 81.07,
+          "em": 63.57,
           "x": 903.12,
           "y": 546.09,
           "duracao": 0.68,
           "arco": 0
         },
         {
-          "em": 81.79,
+          "em": 64.29,
           "x": 1047.74,
           "y": 546.09,
           "duracao": 0.68,
           "arco": 0
         },
         {
-          "em": 82.51,
+          "em": 65.01,
           "x": 1192.36,
           "y": 546.09,
           "duracao": 0.68,
           "arco": 0
         },
         {
-          "em": 83.23,
+          "em": 65.73,
           "x": 1336.99,
           "y": 546.09,
           "duracao": 0.68,
           "arco": 0
         },
         {
-          "em": 83.95,
+          "em": 66.45,
           "x": 1481.61,
           "y": 546.09,
           "duracao": 0.68,
           "arco": 0
         },
         {
-          "em": 84.67,
+          "em": 67.17,
           "x": 1481.61,
           "y": 656.4,
           "duracao": 0.68,
           "arco": 0
         },
         {
-          "em": 85.3727,
+          "em": 67.8727,
           "x": 1061.56,
           "y": 1400,
           "duracao": 0.02,
@@ -1043,21 +1043,21 @@
     },
     {
       "ator": "helena",
-      "em": 13.41,
+      "em": 12.17,
       "pose": "comemorar",
       "segundos": 0.8,
       "junto": true
     },
     {
       "ator": "helena",
-      "em": 56.22,
+      "em": 44.24,
       "pose": "apresentar",
       "segundos": 1.7,
       "junto": true
     },
     {
       "ator": "helena",
-      "em": 15.54,
+      "em": 14.38,
       "pose": "olhar",
       "segundos": 2.0,
       "alvo": "dede-inventor",
@@ -1065,7 +1065,7 @@
     },
     {
       "ator": "dede-inventor",
-      "em": 16.76,
+      "em": 15.52,
       "pose": "apontar-d",
       "segundos": 1.9,
       "alvo": "mochila-5",
@@ -1073,35 +1073,35 @@
     },
     {
       "ator": "dede-inventor",
-      "em": 21.42,
+      "em": 18.51,
       "pose": "cara-preocupada",
       "segundos": 2.4,
       "junto": true
     },
     {
       "ator": "dede-inventor",
-      "em": 25.83,
+      "em": 21.4,
       "pose": "e-agora",
       "segundos": 1.4,
       "junto": true
     },
     {
       "ator": "helena",
-      "em": 25.98,
+      "em": 21.55,
       "pose": "e-agora",
       "segundos": 1.4,
       "junto": true
     },
     {
       "ator": "dede-inventor",
-      "em": 31.64,
+      "em": 27.21,
       "pose": "comemorar",
       "segundos": 1.1,
       "junto": true
     },
     {
       "ator": "helena",
-      "em": 69.49,
+      "em": 53.92,
       "pose": "apontar-d",
       "segundos": 1.9,
       "alvo": "palco-pronto-6",
@@ -1109,7 +1109,7 @@
     },
     {
       "ator": "helena",
-      "em": 75.31,
+      "em": 58.23,
       "pose": "apresentar",
       "segundos": 1.6,
       "junto": true
@@ -1243,7 +1243,7 @@
         }
       ],
       "de": 6.94,
-      "ate": 13.31,
+      "ate": 12.07,
       "junto": true
     },
     {
@@ -1316,8 +1316,8 @@
           "escala": 1.0
         }
       ],
-      "de": 13.31,
-      "ate": 15.24,
+      "de": 12.07,
+      "ate": 14.08,
       "junto": true
     },
     {
@@ -1361,8 +1361,8 @@
           "firme": true
         }
       ],
-      "de": 15.24,
-      "ate": 20.79,
+      "de": 14.08,
+      "ate": 17.88,
       "junto": true
     },
     {
@@ -1401,8 +1401,8 @@
           "firme": true
         }
       ],
-      "de": 20.79,
-      "ate": 25.6,
+      "de": 17.88,
+      "ate": 21.17,
       "junto": true
     },
     {
@@ -1446,8 +1446,8 @@
           "firme": true
         }
       ],
-      "de": 25.6,
-      "ate": 31.15,
+      "de": 21.17,
+      "ate": 26.72,
       "junto": true
     },
     {
@@ -1486,8 +1486,8 @@
           "firme": true
         }
       ],
-      "de": 31.15,
-      "ate": 38.16,
+      "de": 26.72,
+      "ate": 31.98,
       "junto": true
     },
     {
@@ -1517,8 +1517,8 @@
           "firme": true
         }
       ],
-      "de": 38.16,
-      "ate": 38.98,
+      "de": 31.98,
+      "ate": 32.8,
       "junto": true
     },
     {
@@ -1548,8 +1548,8 @@
           "firme": true
         }
       ],
-      "de": 38.98,
-      "ate": 42.68,
+      "de": 32.8,
+      "ate": 35.25,
       "junto": true
     },
     {
@@ -1579,8 +1579,8 @@
           "firme": true
         }
       ],
-      "de": 42.68,
-      "ate": 43.48,
+      "de": 35.25,
+      "ate": 36.05,
       "junto": true
     },
     {
@@ -1610,8 +1610,8 @@
           "firme": true
         }
       ],
-      "de": 43.48,
-      "ate": 44.08,
+      "de": 36.05,
+      "ate": 36.4,
       "junto": true
     },
     {
@@ -1641,8 +1641,8 @@
           "firme": true
         }
       ],
-      "de": 44.08,
-      "ate": 44.88,
+      "de": 36.4,
+      "ate": 37.2,
       "junto": true
     },
     {
@@ -1672,8 +1672,8 @@
           "firme": true
         }
       ],
-      "de": 44.88,
-      "ate": 45.71,
+      "de": 37.2,
+      "ate": 37.78,
       "junto": true
     },
     {
@@ -1703,8 +1703,8 @@
           "firme": true
         }
       ],
-      "de": 45.71,
-      "ate": 46.51,
+      "de": 37.78,
+      "ate": 38.58,
       "junto": true
     },
     {
@@ -1734,8 +1734,8 @@
           "firme": true
         }
       ],
-      "de": 46.51,
-      "ate": 48.78,
+      "de": 38.58,
+      "ate": 40.05,
       "junto": true
     },
     {
@@ -1765,8 +1765,8 @@
           "firme": true
         }
       ],
-      "de": 48.78,
-      "ate": 49.58,
+      "de": 40.05,
+      "ate": 40.85,
       "junto": true
     },
     {
@@ -1796,8 +1796,8 @@
           "firme": true
         }
       ],
-      "de": 49.58,
-      "ate": 55.97,
+      "de": 40.85,
+      "ate": 43.99,
       "junto": true
     },
     {
@@ -1833,8 +1833,8 @@
           "firme": true
         }
       ],
-      "de": 55.97,
-      "ate": 59.28,
+      "de": 43.99,
+      "ate": 46.73,
       "junto": true
     },
     {
@@ -1869,8 +1869,8 @@
           "firme": true
         }
       ],
-      "de": 59.28,
-      "ate": 69.24,
+      "de": 46.73,
+      "ate": 53.67,
       "junto": true
     },
     {
@@ -1928,8 +1928,8 @@
           "firme": true
         }
       ],
-      "de": 69.24,
-      "ate": 78.68,
+      "de": 53.67,
+      "ate": 61.6,
       "junto": true
     },
     {
@@ -1947,7 +1947,7 @@
           "firme": true
         }
       ],
-      "de": 78.68,
+      "de": 61.6,
       "junto": true
     }
   ],

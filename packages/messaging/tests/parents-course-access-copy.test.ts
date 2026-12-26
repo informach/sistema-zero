@@ -26,14 +26,14 @@ describe('curso para pais liberado (parents-course-access, 10/12/2026)', () => {
       expect(part).toContain("variables: ['nome', 'curso', 'link']")
       expect(part).toContain('{{curso}}')
       expect(part).toContain('{{link}}')
-      expect(part).toContain('Aprender, na Escola de Pais')
+      expect(part).toContain('Aprender')
     }
   })
 
   test('ensina a entrar pelo código e não fala em criança, aparelho nem senha a criar', () => {
     for (const part of [email ?? '', whatsapp ?? '']) {
       expect(part).toContain('Enviar código')
-      expect(part).toContain('Você não precisa criar senha nem cadastrar criança para assistir.')
+      expect(part).not.toMatch(/cadastrar criança|criar senha|Escola de Pais|aula demonstrativa/i)
       for (const childFlow of ['Adicionar criança', 'Autorizar aparelho', 'Crie sua senha'])
         expect(part).not.toContain(childFlow)
     }

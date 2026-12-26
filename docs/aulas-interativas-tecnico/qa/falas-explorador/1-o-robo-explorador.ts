@@ -37,7 +37,7 @@ import {
 } from './gestos'
 
 /** Um passo do Dedé: ele anda, para, e a seta do passo fica no chão. A seta é a mesma do bloco Andar. */
-const passo = (diz: string, imagem: string, ver = 1): ReturnType<typeof cena> =>
+const passo = (diz: string, imagem: string, ver = 0.75): ReturnType<typeof cena> =>
   cena(diz, imagem, [[DEDE_12, 'andar']], 'um passo de cada vez', [DEDE_12, 'trajeto'], ver)
 
 export const oRoboExplorador: FalasDoCurso = {
@@ -86,18 +86,16 @@ export const oRoboExplorador: FalasDoCurso = {
         passo(
           'Primeiro, um passo para cima.',
           'O Dedé vai ao quadrado de cima e para. Fica no chão uma seta apontando para cima na tela.',
-          2,
         ),
         passo(
           'Agora, para a direita: um...',
           'O Dedé anda um quadrado para a direita da tela e para. Fica uma seta para a direita.',
         ),
         passo('dois...', 'Mais um quadrado para a direita, e ele para. Mais uma seta.'),
-        passo('três!', 'O terceiro quadrado para a direita. Ele para em cima da mochila.', 1.5),
+        passo('três!', 'O terceiro quadrado para a direita. Ele para em cima da mochila.', 0.7),
         passo(
           'E, no fim, um passo para baixo.',
           'O Dedé desce um quadrado e para ao lado da mochila. Fica uma seta para baixo.',
-          2,
         ),
         ALEGRE,
         cena(
@@ -111,8 +109,6 @@ export const oRoboExplorador: FalasDoCurso = {
           'A câmera mostra o caminho inteiro, com as cinco setas. O Dedé aponta para elas.',
           [[DEDE_12, 'apontar-d']],
           'o caminho virou uma lista de setas',
-          undefined,
-          1,
         ),
         cena(
           'Uma aponta para cima.',
@@ -120,7 +116,6 @@ export const oRoboExplorador: FalasDoCurso = {
           [[DEDE_12, 'apontar-d']],
           'o caminho virou uma lista de setas',
           ['setas-no-chao', 'contar'],
-          1,
         ),
         cena(
           'Três apontam para a direita.',
@@ -128,7 +123,7 @@ export const oRoboExplorador: FalasDoCurso = {
           [[DEDE_12, 'apontar-d']],
           'o caminho virou uma lista de setas',
           ['setas-no-chao', 'contar'],
-          1.5,
+          0.65,
         ),
         cena(
           'E a última aponta para baixo.',
@@ -136,7 +131,6 @@ export const oRoboExplorador: FalasDoCurso = {
           [[DEDE_12, 'apontar-d']],
           'o caminho virou uma lista de setas',
           ['setas-no-chao', 'contar'],
-          2,
         ),
         VIVA,
         ve(
@@ -150,7 +144,7 @@ export const oRoboExplorador: FalasDoCurso = {
           'Toque na bandeira verde.',
           'botao-rodar',
           'A bandeira verde, em cima do palco, ganha um contorno, e o dedo toca nela. O jogo pronto não escreve o nome do botão.',
-          1.5,
+          1.3,
         ),
         roda(
           'Siga o robô com o dedo e descubra por onde ele passa.',
@@ -167,6 +161,7 @@ export const oRoboExplorador: FalasDoCurso = {
         'Lembra do robô que deu a volta no cachorro?',
         'robo',
         'O jogo pronto da primeira parte: o robô passa por cima do cachorro e chega ao foguete.',
+        1.45,
       ),
       'Agora a gente vai montar esse jogo. Quem manda no robô é você!',
       CALMA,
@@ -249,7 +244,7 @@ export const oRoboExplorador: FalasDoCurso = {
         1,
       ),
       ALEGRE,
-      roda('O robô subiu uma casa!', 'robo', 'O robô sobe uma casa e para, com um contorno.'),
+      roda('O robô subiu uma casa!', 'robo', 'O robô sobe uma casa e para, com um contorno.', 1),
       ...vez(
         'A mesa volta a ficar vazia, e o robô volta ao começo, como no jogo da criança.',
         abre('Abra a gaveta amarela, a da bandeira.', 'quando'),
@@ -297,13 +292,11 @@ export const oRoboExplorador: FalasDoCurso = {
         'O robô começa pelo bloco que está em cima.',
         'bloco-andar',
         'O Começar e o primeiro Andar ganham um contorno.',
-        1.5,
       ),
       ve(
         'Primeiro, ele sobe.',
         'bloco-andar',
         'A seta do primeiro Andar ganha um contorno. Ela aponta para cima.',
-        1.5,
       ),
       ve(
         'Depois, ele vai para a direita.',
@@ -314,7 +307,6 @@ export const oRoboExplorador: FalasDoCurso = {
         'O número deste bloco está no um.',
         'numero-do-andar',
         'O número 1 do segundo Andar ganha um contorno.',
-        1,
       ),
       CURIOSA,
       pensaETesta(
@@ -335,15 +327,15 @@ export const oRoboExplorador: FalasDoCurso = {
         'Conte comigo: uma...',
         'palco-floresta',
         'O dedo toca na casa onde o robô parou, a primeira à direita do começo, na fileira de cima. O número 1 aparece nela.',
-        1,
+        0.68,
       ),
-      ve('duas...', 'palco-floresta', 'O dedo toca na segunda casa. O número 2 aparece.', 1),
-      ve('três...', 'palco-floresta', 'O dedo toca na terceira casa. O número 3 aparece.', 1),
+      ve('duas...', 'palco-floresta', 'O dedo toca na segunda casa. O número 2 aparece.', 0.65),
+      ve('três...', 'palco-floresta', 'O dedo toca na terceira casa. O número 3 aparece.', 0.65),
       ve(
         'e quatro!',
         'casa-em-cima-do-foguete',
         'O dedo toca na casa em cima do foguete. O número 4 aparece.',
-        1.5,
+        0.8,
       ),
       CALMA,
       muda(
@@ -355,13 +347,14 @@ export const oRoboExplorador: FalasDoCurso = {
         'Eu escolho o quatro.',
         'numero-do-andar',
         'A mão toca no 4. O menu fecha, e o bloco mostra o 4.',
+        1.1,
       ),
       rodar('Vou apertar Rodar outra vez.', 'O robô volta à primeira casa e sobe.', 1.5),
       roda(
         'Um, dois, três, quatro!',
         'robo',
         'O robô anda uma casa para a direita a cada número falado.',
-        1,
+        0.75,
       ),
       ALEGRE,
       roda(
@@ -373,7 +366,6 @@ export const oRoboExplorador: FalasDoCurso = {
         'Olha as bolinhas brancas! Elas mostram por onde ele passou.',
         'bolinhas-do-caminho',
         'As bolinhas brancas que ficaram no palco ganham um contorno, uma de cada vez, da primeira casa até o robô.',
-        2.5,
       ),
       ...vez(
         'O segundo Andar some, como na mesa da criança.',
@@ -432,7 +424,7 @@ export const oRoboExplorador: FalasDoCurso = {
         'Então eu toco na seta e escolho a que aponta para baixo.',
         'menu-de-setas',
         'A mão toca na seta do terceiro Andar. O menu abre, e ela toca na seta para baixo. O bloco muda.',
-        2.5,
+        1.05,
       ),
       ve(
         'É uma casa só, então o número continua no um.',
@@ -466,7 +458,7 @@ export const oRoboExplorador: FalasDoCurso = {
       ),
       roda('desce...', 'robo', 'O robô desce no foguete.', 0.5),
       ALEGRE,
-      roda('e as palmas tocam!', 'robo', 'O robô no foguete. As palmas tocam.'),
+      roda('e as palmas tocam!', 'robo', 'O robô no foguete. As palmas tocam.', 1.2),
       ...vez(
         'Os dois últimos blocos somem, como na mesa da criança.',
         abre('Abra a gaveta azul, a da seta.', 'mover'),
@@ -504,6 +496,7 @@ export const oRoboExplorador: FalasDoCurso = {
         'O seu robô já chega ao foguete!',
         'robo',
         'O Estúdio com o programa inteiro. O robô chega ao foguete.',
+        2.1,
       ),
       'Agora é você quem vai escolher o lugar do foguete!',
       APOIO,
@@ -517,15 +510,14 @@ export const oRoboExplorador: FalasDoCurso = {
         'Agora eu ponho o dedo no foguete, levo até outra casa e solto.',
         'foguete',
         'O dedo segura o foguete, leva uma casa para a esquerda e solta. Ele vai devagar.',
-        2.5,
+        0.8,
       ),
-      ve('Eu vou deixar nesta casa.', 'foguete', 'O foguete na casa nova, com um contorno.', 1),
+      ve('Eu vou deixar nesta casa.', 'foguete', 'O foguete na casa nova, com um contorno.'),
       VIVA,
       ve(
         'Mas, no seu jogo, você pode escolher a casa que quiser!',
         'palco-floresta',
         'As casas livres do palco acendem, uma fileira de cada vez. A mão não toca em nada.',
-        2.5,
       ),
       CURIOSA,
       pensaETesta(
@@ -539,6 +531,7 @@ export const oRoboExplorador: FalasDoCurso = {
         'Ele passou do foguete!',
         'robo',
         'O robô parado uma casa depois do foguete, com um contorno.',
+        1.35,
       ),
       APOIO,
       'Errar faz parte. A gente conta de novo e conserta.',
@@ -546,25 +539,24 @@ export const oRoboExplorador: FalasDoCurso = {
         'Conte comigo: uma...',
         'palco-floresta',
         'A mão tocou em Começo, e o robô está de volta à primeira casa. O dedo toca na primeira casa depois dele, na fileira de cima, e o número 1 aparece.',
-        1,
+        0.65,
       ),
-      ve('duas...', 'palco-floresta', 'O dedo toca na segunda casa. O número 2 aparece.', 1),
+      ve('duas...', 'palco-floresta', 'O dedo toca na segunda casa. O número 2 aparece.', 0.65),
       ve(
         'três!',
         'casa-em-cima-do-foguete',
         'O dedo toca na casa em cima do foguete. O número 3 aparece.',
-        1.5,
       ),
       CALMA,
       muda(
         'Agora são três casas. Eu toco no número do segundo Andar e escolho o três.',
         'menu-de-casas',
         'A mão toca no número 4. O menu abre, ela toca no 3, e o bloco mostra o 3.',
-        2.5,
+        1.1,
       ),
       rodar('Vou apertar Rodar para testar.', 'O robô sobe, anda três casas e desce.', 3),
       ALEGRE,
-      roda('Agora ele chegou!', 'robo', 'O robô no foguete, com um contorno. As palmas tocam.'),
+      roda('Agora ele chegou!', 'robo', 'O robô no foguete, com um contorno. As palmas tocam.', 1),
       ...vez(
         'O número volta para o 4, e o foguete volta ao primeiro lugar, como no jogo da criança.',
         comeco(
@@ -575,7 +567,7 @@ export const oRoboExplorador: FalasDoCurso = {
           'Leve o foguete com o dedo para a casa que você quiser.',
           'foguete',
           'As casas livres acendem. O dedo leva o foguete e solta.',
-          2.5,
+          0.7,
         ),
         ve(
           'Pode ser a mesma casa que eu escolhi ou outra.',
@@ -594,7 +586,7 @@ export const oRoboExplorador: FalasDoCurso = {
           'Depois, mude o número do segundo Andar.',
           'menu-de-casas',
           'A mão toca no número, o menu abre, e ela escolhe o 3.',
-          2.5,
+          1.65,
         ),
         ve(
           'Se o foguete ficou lá em cima, a seta do último Andar também precisa mudar.',

@@ -1,7 +1,7 @@
 [
   {
     "id": "logica-1",
-    "version": 1,
+    "version": 2,
     "title": "O que as pistas permitem concluir",
     "skillId": "logica",
     "objective": "Separe conclusões necessárias de possibilidades.",
@@ -38,21 +38,21 @@
         "id": "logica-1-2",
         "skillId": "logica",
         "familyId": "logica:ordem",
-        "prompt": "Lia chegou antes de Nilo; Nilo chegou antes de Omar. Quem chegou primeiro entre os três?",
-        "explanation": "A ordem exigida é Lia, Nilo, Omar. A relação antes pode ser encadeada.",
+        "prompt": "Debinha chegou antes de Dedé; Dedé chegou antes de Júlio. Quem chegou primeiro entre os três?",
+        "explanation": "A ordem exigida é Debinha, Dedé, Júlio. A relação antes pode ser encadeada.",
         "hints": [
           "Lembre a ideia: Uma conclusão garantida precisa valer em todos os casos que respeitam as pistas. Um único contraexemplo basta para mostrar que algo não é obrigatório.",
           "Aplicando a esta questão: Organize os nomes numa fila.",
-          "Resolução guiada: A ordem exigida é Lia, Nilo, Omar. A relação antes pode ser encadeada."
+          "Resolução guiada: A ordem exigida é Debinha, Dedé, Júlio. A relação antes pode ser encadeada."
         ],
         "purpose": "discovery",
         "domain": "common",
         "type": "choice",
-        "options": ["Lia", "Omar", "Nilo"],
-        "answer": "Lia",
+        "options": ["Debinha", "Júlio", "Dedé"],
+        "answer": "Debinha",
         "misconceptions": {
-          "Nilo": "Nilo chegou depois de Lia, então não pode ter sido o primeiro dos três. A ordem exigida é Lia, Nilo, Omar. A relação antes pode ser encadeada.",
-          "Omar": "Omar chegou depois de Nilo e, portanto, depois de Lia. A ordem exigida é Lia, Nilo, Omar. A relação antes pode ser encadeada."
+          "Dedé": "Dedé chegou depois de Debinha, então não pode ter sido o primeiro dos três. A ordem exigida é Debinha, Dedé, Júlio. A relação antes pode ser encadeada.",
+          "Júlio": "Júlio chegou depois de Dedé e, portanto, depois de Debinha. A ordem exigida é Debinha, Dedé, Júlio. A relação antes pode ser encadeada."
         }
       },
       {
@@ -293,7 +293,7 @@
   },
   {
     "id": "logica-3",
-    "version": 1,
+    "version": 2,
     "title": "Pistas e conclusões",
     "skillId": "logica",
     "objective": "Combinar pistas eliminando somente casos incompatíveis.",
@@ -384,7 +384,7 @@
         "id": "logica-3-4",
         "skillId": "logica",
         "familyId": "logica:learn:eliminacao",
-        "prompt": "Ana escolheu uma caixa entre vermelha, azul e verde. Não escolheu a vermelha. Uma pista elimina também a verde. Qual caixa sobrou?",
+        "prompt": "Debinha escolheu uma caixa entre vermelha, azul e verde. Não escolheu a vermelha. Uma pista elimina também a verde. Qual caixa sobrou?",
         "explanation": "Listamos as possibilidades e riscamos somente as que contradizem cada pista.",
         "hints": [
           "Separe os dados da pergunta antes de calcular.",
@@ -447,12 +447,12 @@
         "id": "logica-3-7",
         "skillId": "logica",
         "familyId": "logica:learn:posicoes-com-restricoes",
-        "prompt": "3 pessoas ocupam posições em fila. Lia deve ficar antes de Rui, e Rui antes de Sol. Dentro do bloco consecutivo formado por essas três pessoas, qual é a posição de Rui?",
-        "explanation": "Entre Lia e Sol, Rui ocupa a segunda posição do bloco ordenado.",
+        "prompt": "3 pessoas ocupam posições em fila. Debinha deve ficar antes de Dedé, e Dedé antes de Júlio. Dentro do bloco consecutivo formado por essas três pessoas, qual é a posição de Dedé?",
+        "explanation": "Entre Debinha e Júlio, Dedé ocupa a segunda posição do bloco ordenado.",
         "hints": [
           "Separe os dados da pergunta antes de calcular.",
           "Procure a relação central desta família: posicoes com restricoes.",
-          "Confira cada etapa: Entre Lia e Sol, Rui ocupa a segunda posição do bloco ordenado."
+          "Confira cada etapa: Entre Debinha e Júlio, Dedé ocupa a segunda posição do bloco ordenado."
         ],
         "purpose": "independent-practice",
         "domain": "common",
@@ -465,11 +465,11 @@
         "misreads": [
           {
             "value": 1,
-            "feedback": "Essa é a posição de Lia, que precisa ficar antes de Rui."
+            "feedback": "Essa é a posição de Debinha, que precisa ficar antes de Dedé."
           },
           {
             "value": 3,
-            "feedback": "Essa é a posição de Sol, que precisa ficar depois de Rui."
+            "feedback": "Essa é a posição de Júlio, que precisa ficar depois de Dedé."
           }
         ]
       },
@@ -560,13 +560,13 @@
           "Conecta a relação ao caso ou afirmação da atividade.",
           "Chega a uma conclusão explícita sem depender de autoridade ou opinião."
         ],
-        "sampleResponse": "Se as únicas pistas dizem que Ana não está no meio e Bia está à direita, nada informa diretamente quem está à esquerda entre as possibilidades restantes sem listar os casos. Acrescentar uma preferência seria uma suposição. A conclusão válida deve aparecer em todos os casos que satisfazem as pistas dadas."
+        "sampleResponse": "Se as únicas pistas dizem que Debinha não está no meio e Helena está à direita, nada informa diretamente quem está à esquerda entre as possibilidades restantes sem listar os casos. Acrescentar uma preferência seria uma suposição. A conclusão válida deve aparecer em todos os casos que satisfazem as pistas dadas."
       }
     ]
   },
   {
     "id": "logica-4",
-    "version": 1,
+    "version": 2,
     "title": "Condições sem inversão",
     "skillId": "logica",
     "objective": "Aplicar implicações sem inverter condição e consequência.",
@@ -657,7 +657,7 @@
         "id": "logica-4-4",
         "skillId": "logica",
         "familyId": "logica:learn:eliminacao",
-        "prompt": "Bia escolheu uma caixa entre vermelha, azul e verde. Não escolheu a vermelha. Uma pista elimina também a azul. Qual caixa sobrou?",
+        "prompt": "Debinha escolheu uma caixa entre vermelha, azul e verde. Não escolheu a vermelha. Uma pista elimina também a azul. Qual caixa sobrou?",
         "explanation": "Listamos as possibilidades e riscamos somente as que contradizem cada pista.",
         "hints": [
           "Separe os dados da pergunta antes de calcular.",
@@ -720,12 +720,12 @@
         "id": "logica-4-7",
         "skillId": "logica",
         "familyId": "logica:learn:posicoes-com-restricoes",
-        "prompt": "4 pessoas ocupam posições em fila. Lia deve ficar antes de Rui, e Rui antes de Sol. Dentro do bloco consecutivo formado por essas três pessoas, qual é a posição de Rui?",
-        "explanation": "Entre Lia e Sol, Rui ocupa a segunda posição do bloco ordenado.",
+        "prompt": "4 pessoas ocupam posições em fila. Debinha deve ficar antes de Dedé, e Dedé antes de Júlio. Dentro do bloco consecutivo formado por essas três pessoas, qual é a posição de Dedé?",
+        "explanation": "Entre Debinha e Júlio, Dedé ocupa a segunda posição do bloco ordenado.",
         "hints": [
           "Separe os dados da pergunta antes de calcular.",
           "Procure a relação central desta família: posicoes com restricoes.",
-          "Confira cada etapa: Entre Lia e Sol, Rui ocupa a segunda posição do bloco ordenado."
+          "Confira cada etapa: Entre Debinha e Júlio, Dedé ocupa a segunda posição do bloco ordenado."
         ],
         "purpose": "independent-practice",
         "domain": "common",
@@ -738,11 +738,11 @@
         "misreads": [
           {
             "value": 1,
-            "feedback": "Essa é a posição de Lia, que precisa ficar antes de Rui."
+            "feedback": "Essa é a posição de Debinha, que precisa ficar antes de Dedé."
           },
           {
             "value": 3,
-            "feedback": "Essa é a posição de Sol, que precisa ficar depois de Rui."
+            "feedback": "Essa é a posição de Júlio, que precisa ficar depois de Dedé."
           }
         ]
       },
@@ -839,7 +839,7 @@
   },
   {
     "id": "logica-5",
-    "version": 1,
+    "version": 2,
     "title": "Argumentos e contraexemplos",
     "skillId": "logica",
     "objective": "Negar afirmações e construir contraexemplos conclusivos.",
@@ -930,7 +930,7 @@
         "id": "logica-5-4",
         "skillId": "logica",
         "familyId": "logica:learn:eliminacao",
-        "prompt": "Caio escolheu uma caixa entre vermelha, azul e verde. Não escolheu a vermelha. Uma pista elimina também a verde. Qual caixa sobrou?",
+        "prompt": "Dedé escolheu uma caixa entre vermelha, azul e verde. Não escolheu a vermelha. Uma pista elimina também a verde. Qual caixa sobrou?",
         "explanation": "Listamos as possibilidades e riscamos somente as que contradizem cada pista.",
         "hints": [
           "Separe os dados da pergunta antes de calcular.",
@@ -993,12 +993,12 @@
         "id": "logica-5-7",
         "skillId": "logica",
         "familyId": "logica:learn:posicoes-com-restricoes",
-        "prompt": "5 pessoas ocupam posições em fila. Lia deve ficar antes de Rui, e Rui antes de Sol. Dentro do bloco consecutivo formado por essas três pessoas, qual é a posição de Rui?",
-        "explanation": "Entre Lia e Sol, Rui ocupa a segunda posição do bloco ordenado.",
+        "prompt": "5 pessoas ocupam posições em fila. Debinha deve ficar antes de Dedé, e Dedé antes de Júlio. Dentro do bloco consecutivo formado por essas três pessoas, qual é a posição de Dedé?",
+        "explanation": "Entre Debinha e Júlio, Dedé ocupa a segunda posição do bloco ordenado.",
         "hints": [
           "Separe os dados da pergunta antes de calcular.",
           "Procure a relação central desta família: posicoes com restricoes.",
-          "Confira cada etapa: Entre Lia e Sol, Rui ocupa a segunda posição do bloco ordenado."
+          "Confira cada etapa: Entre Debinha e Júlio, Dedé ocupa a segunda posição do bloco ordenado."
         ],
         "purpose": "independent-practice",
         "domain": "common",
@@ -1011,11 +1011,11 @@
         "misreads": [
           {
             "value": 1,
-            "feedback": "Essa é a posição de Lia, que precisa ficar antes de Rui."
+            "feedback": "Essa é a posição de Debinha, que precisa ficar antes de Dedé."
           },
           {
             "value": 3,
-            "feedback": "Essa é a posição de Sol, que precisa ficar depois de Rui."
+            "feedback": "Essa é a posição de Júlio, que precisa ficar depois de Dedé."
           }
         ]
       },
@@ -1195,7 +1195,7 @@
   },
   {
     "id": "logica-recuperacao-2",
-    "version": 1,
+    "version": 2,
     "title": "Lógica e argumentos: novo encontro 2",
     "skillId": "logica",
     "objective": "Aplicar três estratégias em situações novas e observar o que já consegue resolver sem pistas.",
@@ -1211,7 +1211,7 @@
         "id": "logica-recuperacao-2-1",
         "skillId": "logica",
         "familyId": "logica:learn:implicacao",
-        "prompt": "Todo ingresso dourado dá acesso ao jardim. Lia entrou no jardim. Isso garante que seu ingresso era dourado?",
+        "prompt": "Todo ingresso dourado dá acesso ao jardim. Debinha entrou no jardim. Isso garante que seu ingresso era dourado?",
         "explanation": "A regra garante acesso para dourados, mas não exclui outros acessos.",
         "hints": [
           "Uma regra de mão única não pode ser invertida sem justificativa.",

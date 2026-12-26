@@ -2071,7 +2071,7 @@
       "clipe": "video-5-ideia",
       "aula": 5,
       "titulo": "Conte os espaços, não o número do fim",
-      "duracaoEstimadaS": 53,
+      "duracaoEstimadaS": 58,
       "elenco": ["helena", "dede-crianca", "zappy"],
       "figurino": {
         "helena": "helena-aula",
@@ -2105,7 +2105,7 @@
           "transicao": "continuidade"
         },
         {
-          "ancora": "Passe o dedo no ar de um tracinho a outro, contando os espaços.",
+          "ancora": "Comece no dois. Passe o dedo no ar até o sete, contando os espaços.",
           "plano": "detalhe",
           "alvo": "espacos",
           "transicao": "continuidade"
@@ -2137,12 +2137,12 @@
           "manterOrigemVisivel": true
         },
         {
-          "ancora": "Quanto mede o lápis?",
+          "ancora": "Cada espaço entre dois números vizinhos vale um centímetro. Quanto mede o lápis?",
           "alvo": "dede-crianca",
           "pose": "pensar"
         },
         {
-          "ancora": "Quanto mede o lápis?",
+          "ancora": "Cada espaço entre dois números vizinhos vale um centímetro. Quanto mede o lápis?",
           "alvo": "helena",
           "pose": "escuta",
           "pausaS": 3,
@@ -2196,11 +2196,11 @@
           "expressao": "satisfeita"
         },
         {
-          "ancora": "Passe o dedo no ar de um tracinho a outro, contando os espaços.",
+          "ancora": "Comece no dois. Passe o dedo no ar até o sete, contando os espaços.",
           "alvo": "helena",
           "pose": "escuta",
           "expressao": "atencao",
-          "pausaS": 3,
+          "pausaS": 4,
           "junto": true,
           "espera": {
             "apos": "fim-da-ancora",
@@ -2211,7 +2211,7 @@
           }
         },
         {
-          "ancora": "Passe o dedo no ar de um tracinho a outro, contando os espaços.",
+          "ancora": "Comece no dois. Passe o dedo no ar até o sete, contando os espaços.",
           "alvo": "dede-crianca",
           "pose": "apontar-d",
           "expressao": "satisfeita",
@@ -2227,7 +2227,7 @@
       "clipe": "video-5-ideia-1",
       "aula": 5,
       "titulo": "Mesma unidade para comparar",
-      "duracaoEstimadaS": 61,
+      "duracaoEstimadaS": 82,
       "elenco": ["helena", "debinha-crianca", "dede-crianca"],
       "figurino": {
         "helena": "helena-aula",
@@ -2262,7 +2262,7 @@
           "transicao": "continuidade"
         },
         {
-          "ancora": "Agora sim: duzentos é mais que cento e cinquenta.",
+          "ancora": "Agora sim!",
           "plano": "comparacao",
           "alvo": "cordas",
           "transicao": "corte"
@@ -2374,7 +2374,7 @@
           "detalhe": "Cada metro da corda da Debinha vira uma barra de 100 cm; o 200 aparece."
         },
         {
-          "ancora": "Agora sim: duzentos é mais que cento e cinquenta.",
+          "ancora": "Agora sim!",
           "alvo": "cordas",
           "mecanismo": "comparar",
           "detalhe": "As duas cordas esticadas lado a lado, na mesma escala, alinhadas no começo."
@@ -2426,7 +2426,7 @@
       "clipe": "video-5-conferir",
       "aula": 5,
       "titulo": "Olho no engano: a mesa não cresceu",
-      "duracaoEstimadaS": 41,
+      "duracaoEstimadaS": 49,
       "elenco": ["helena", "dede-crianca"],
       "figurino": {
         "helena": "helena-aula",
@@ -2436,7 +2436,7 @@
       "objetos": ["palmo-desenhado", "numeral-grande"],
       "planos": [
         {
-          "ancora": "O Dedé mediu a mesa com palmos e contou seis.",
+          "ancora": "Abra bem a mão.",
           "plano": "conjunto",
           "alvo": "cena",
           "transicao": "continuidade"
@@ -2456,19 +2456,19 @@
       ],
       "eventos": [
         {
-          "ancora": "O Dedé mediu a mesa com palmos e contou seis.",
+          "ancora": "Abra bem a mão.",
           "alvo": "cena",
           "mecanismo": "aparecer",
           "detalhe": "A mesa da cozinha; palmos desenhados sobre a borda, uma fila pequena do Dedé (6) e uma fila grande da Helena (4)."
         },
         {
-          "ancora": "O Dedé mediu a mesa com palmos e contou seis.",
+          "ancora": "Abra bem a mão.",
           "alvo": "helena",
           "pose": "apresentar",
           "expressao": "curiosa"
         },
         {
-          "ancora": "O Dedé mediu a mesa com palmos e contou seis.",
+          "ancora": "Abra bem a mão.",
           "alvo": "dede-crianca",
           "pose": "apontar-d"
         },
@@ -2514,11 +2514,12 @@
           "pose": "comemorar"
         },
         {
-          "ancora": "Meça alguma coisa perto de você com o seu palmo e conte quantos cabem.",
+          "ancora": "Abra a mão como o Dedé. Na tela, acompanhe dois palmos com ele.",
           "alvo": "helena",
           "pose": "escuta",
           "expressao": "atencao",
-          "pausaS": 3,
+          "pausaS": 4,
+          "junto": true,
           "espera": {
             "apos": "fim-da-ancora",
             "camara": "fixa",
@@ -2528,21 +2529,23 @@
           }
         },
         {
-          "ancora": "Meça alguma coisa perto de você com o seu palmo e conte quantos cabem.",
+          "ancora": "Abra a mão como o Dedé. Na tela, acompanhe dois palmos com ele.",
           "alvo": "dede-crianca",
-          "pose": "repouso"
+          "pose": "apontar-d",
+          "expressao": "satisfeita",
+          "junto": true
         }
       ],
-      "terminaEm": "a mesa com as duas medições lado a lado, enquanto quem assiste mede alguma coisa com o próprio palmo",
+      "terminaEm": "a mesa com os dois primeiros palmos do Dedé encostados, enquanto quem assiste abre a mão",
       "origem": "docs/aulas-interativas/explorador/matematica-olimpica/producao-flat2d/cenas.json",
-      "direcao": "a mesa com as duas medições lado a lado, enquanto quem assiste mede alguma coisa com o próprio palmo",
+      "direcao": "a mesa com os dois primeiros palmos do Dedé encostados, enquanto quem assiste abre a mão",
       "locutor": "helena"
     },
     {
       "clipe": "video-6-ideia",
       "aula": 6,
       "titulo": "Passo a passo até o tesouro",
-      "duracaoEstimadaS": 64,
+      "duracaoEstimadaS": 69,
       "elenco": ["helena", "dede-crianca"],
       "figurino": {
         "helena": "helena-aula",
@@ -2570,13 +2573,13 @@
           "transicao": "continuidade"
         },
         {
-          "ancora": "Um desenho visto de cima também mostra uma casa: é a planta.",
+          "ancora": "Os quadradinhos também ajudam a desenhar um quarto visto de cima.",
           "plano": "superior",
           "alvo": "planta-do-quarto",
           "transicao": "corte"
         },
         {
-          "ancora": "Faça o caminho com o dedo no ar: três para a direita e dois para cima.",
+          "ancora": "De volta ao mapa do baú! Faça o caminho com o dedo no ar. Três para a direita e dois para cima.",
           "plano": "superior",
           "alvo": "caminho",
           "transicao": "corte"
@@ -2645,24 +2648,24 @@
           "pose": "comemorar"
         },
         {
-          "ancora": "Um desenho visto de cima também mostra uma casa: é a planta.",
+          "ancora": "Os quadradinhos também ajudam a desenhar um quarto visto de cima.",
           "alvo": "planta-do-quarto",
           "mecanismo": "aparecer",
           "detalhe": "O mapa do quintal desliza para o lado e aparece a planta de um quarto; a porta, a janela, a cama e a mesa acendem quando são faladas."
         },
         {
-          "ancora": "Faça o caminho com o dedo no ar: três para a direita e dois para cima.",
+          "ancora": "De volta ao mapa do baú! Faça o caminho com o dedo no ar. Três para a direita e dois para cima.",
           "alvo": "caminho",
           "mecanismo": "trajeto",
           "detalhe": "O caminho tracejado acende de novo, devagar.",
           "manterOrigemVisivel": true
         },
         {
-          "ancora": "Faça o caminho com o dedo no ar: três para a direita e dois para cima.",
+          "ancora": "De volta ao mapa do baú! Faça o caminho com o dedo no ar. Três para a direita e dois para cima.",
           "alvo": "helena",
           "pose": "escuta",
           "expressao": "atencao",
-          "pausaS": 3,
+          "pausaS": 4,
           "junto": true,
           "espera": {
             "apos": "fim-da-ancora",
@@ -2673,7 +2676,7 @@
           }
         },
         {
-          "ancora": "Faça o caminho com o dedo no ar: três para a direita e dois para cima.",
+          "ancora": "De volta ao mapa do baú! Faça o caminho com o dedo no ar. Três para a direita e dois para cima.",
           "alvo": "dede-crianca",
           "pose": "apontar-d",
           "expressao": "satisfeita",
@@ -2689,7 +2692,7 @@
       "clipe": "video-6-ideia-1",
       "aula": 6,
       "titulo": "A direita de quem está de frente",
-      "duracaoEstimadaS": 58,
+      "duracaoEstimadaS": 82,
       "elenco": ["helena", "debinha-crianca", "zappy"],
       "figurino": {
         "helena": "helena-aula",
@@ -2723,7 +2726,7 @@
           "transicao": "continuidade"
         },
         {
-          "ancora": "Agora é a sua vez, numa malha.",
+          "ancora": "Agora é a sua vez!",
           "plano": "medio-da-professora",
           "alvo": "palco-do-jogo",
           "transicao": "continuidade"
@@ -2766,12 +2769,12 @@
           "pose": "repouso"
         },
         {
-          "ancora": "A música diz: levanta a mão direita!",
+          "ancora": "Na dança, ela levanta a mão direita.",
           "alvo": "debinha-crianca",
-          "pose": "maos-ao-alto"
+          "pose": "mao-direita"
         },
         {
-          "ancora": "A música diz: levanta a mão direita!",
+          "ancora": "Na dança, ela levanta a mão direita.",
           "alvo": "helena",
           "pose": "apontar-d",
           "expressao": "atencao"
@@ -2785,7 +2788,7 @@
         {
           "ancora": "Ué, essa mão está do nosso lado esquerdo!",
           "alvo": "debinha-crianca",
-          "pose": "maos-ao-alto"
+          "pose": "mao-direita"
         },
         {
           "ancora": "Será que ela errou?",
@@ -2804,7 +2807,7 @@
         {
           "ancora": "Será que ela errou?",
           "alvo": "debinha-crianca",
-          "pose": "maos-ao-alto"
+          "pose": "mao-direita"
         },
         {
           "ancora": "Não errou, não!",
@@ -2815,13 +2818,13 @@
           "ancora": "Ela está de frente para nós, por isso a direita dela fica do lado contrário da nossa.",
           "alvo": "debinha-frente-e-costas",
           "mecanismo": "comparar",
-          "detalhe": "Lado a lado: a Debinha de frente e a mesma Debinha de costas, com uma seta na mão direita das duas."
+          "detalhe": "A mão direita da Debinha está à esquerda da tela. Uma seta mostra a nossa direita."
         },
         {
           "ancora": "Para achar a direita de alguém, imagine você no lugar dele, olhando para onde ele olha.",
           "alvo": "debinha",
           "mecanismo": "mover",
-          "detalhe": "A Debinha de costas gira e volta a ficar de frente.",
+          "detalhe": "O Dedé aparece de frente e de costas. A seta acompanha a mão direita.",
           "manterOrigemVisivel": true
         },
         {
@@ -2831,13 +2834,13 @@
           "expressao": "satisfeita"
         },
         {
-          "ancora": "Agora é a sua vez, numa malha.",
+          "ancora": "Agora é a sua vez!",
           "alvo": "palco-do-jogo",
           "mecanismo": "troca-estado",
           "detalhe": "Fusão para o palco do jogo da aula 6: a malha com a Debinha no canto e a estrela."
         },
         {
-          "ancora": "Agora é a sua vez, numa malha.",
+          "ancora": "Agora é a sua vez!",
           "alvo": "helena",
           "pose": "apresentar",
           "expressao": "curiosa"
@@ -2866,7 +2869,7 @@
       "clipe": "video-6-conferir",
       "aula": 6,
       "titulo": "Olho no engano: a direita de quem?",
-      "duracaoEstimadaS": 54,
+      "duracaoEstimadaS": 55,
       "elenco": ["helena", "dede-crianca", "debinha-crianca"],
       "figurino": {
         "helena": "helena-aula",
@@ -2992,7 +2995,7 @@
           "pose": "comemorar"
         },
         {
-          "ancora": "Fique em pé, levante a mão direita e dê meia-volta: ela foi para o outro lado da sala!",
+          "ancora": "Levante a sua mão direita com o Dedé. Imagine que ele virou de costas. Agora, para que lado aponta a direita dele?",
           "alvo": "helena",
           "pose": "escuta",
           "expressao": "atencao",
@@ -3007,30 +3010,30 @@
           }
         },
         {
-          "ancora": "Fique em pé, levante a mão direita e dê meia-volta: ela foi para o outro lado da sala!",
+          "ancora": "Levante a sua mão direita com o Dedé. Imagine que ele virou de costas. Agora, para que lado aponta a direita dele?",
           "alvo": "dede-crianca",
           "pose": "mao-direita",
           "expressao": "satisfeita",
           "junto": true
         },
         {
-          "ancora": "Fique em pé, levante a mão direita e dê meia-volta: ela foi para o outro lado da sala!",
+          "ancora": "Levante a sua mão direita com o Dedé. Imagine que ele virou de costas. Agora, para que lado aponta a direita dele?",
           "alvo": "debinha-crianca",
           "pose": "mao-direita",
           "expressao": "satisfeita",
           "junto": true
         }
       ],
-      "terminaEm": "Dedé e Debinha frente a frente, com a seta da direita de cada um, enquanto quem assiste vira o corpo",
+      "terminaEm": "Dedé e Debinha frente a frente, com a seta da direita de cada um, enquanto quem assiste levanta a mão direita",
       "origem": "docs/aulas-interativas/explorador/matematica-olimpica/producao-flat2d/cenas.json",
-      "direcao": "Dedé e Debinha frente a frente, com a seta da direita de cada um, enquanto quem assiste vira o corpo",
+      "direcao": "Dedé e Debinha frente a frente, com a seta da direita de cada um, enquanto quem assiste levanta a mão direita",
       "locutor": "helena"
     },
     {
       "clipe": "video-7-ideia",
       "aula": 7,
       "titulo": "Um sabor de cada vez",
-      "duracaoEstimadaS": 55,
+      "duracaoEstimadaS": 56,
       "elenco": ["helena", "debinha-crianca"],
       "figurino": {
         "helena": "helena-aula",
@@ -3046,7 +3049,7 @@
       ],
       "planos": [
         {
-          "ancora": "A Debinha está na sorveteria.",
+          "ancora": "Oi!",
           "plano": "conjunto",
           "alvo": "cena",
           "transicao": "continuidade"
@@ -3072,19 +3075,19 @@
       ],
       "eventos": [
         {
-          "ancora": "A Debinha está na sorveteria.",
+          "ancora": "Oi!",
           "alvo": "cena",
           "mecanismo": "aparecer",
           "detalhe": "Balcão da sorveteria com dois potes de sorvete e três potinhos de cobertura; Debinha olhando. Helena à esquerda."
         },
         {
-          "ancora": "A Debinha está na sorveteria.",
+          "ancora": "Oi!",
           "alvo": "helena",
           "pose": "apresentar",
           "expressao": "curiosa"
         },
         {
-          "ancora": "A Debinha está na sorveteria.",
+          "ancora": "Oi!",
           "alvo": "debinha-crianca",
           "pose": "repouso"
         },
@@ -3183,14 +3186,22 @@
       "clipe": "video-7-ideia-1",
       "aula": 7,
       "titulo": "A combinação que não vale",
-      "duracaoEstimadaS": 52,
+      "duracaoEstimadaS": 104,
       "elenco": ["helena", "dede-crianca"],
       "figurino": {
         "helena": "helena-aula",
         "dede-crianca": "dede-casa"
       },
       "cenario": "mesa-da-cozinha",
-      "objetos": ["pao", "recheio", "tabela-de-pares", "cadeado", "tabela-do-jogo"],
+      "objetos": [
+        "pao",
+        "recheio",
+        "tabela-de-pares",
+        "cadeado",
+        "tabela-do-jogo",
+        "outra-tabela",
+        "notas"
+      ],
       "planos": [
         {
           "ancora": "Um sabor de cada vez, e nenhuma combinação fica esquecida.",
@@ -3199,7 +3210,7 @@
           "transicao": "continuidade"
         },
         {
-          "ancora": "O Dedé vai montar lanches com três pães e três recheios: queijo, presunto e banana.",
+          "ancora": "Agora o Dedé vai fazer um lanche.",
           "plano": "conjunto",
           "alvo": "cena",
           "transicao": "continuidade"
@@ -3227,6 +3238,18 @@
           "plano": "conjunto",
           "alvo": "tabela",
           "transicao": "continuidade"
+        },
+        {
+          "ancora": "Na outra tabela, pule a casa do cadeado.",
+          "plano": "detalhe",
+          "alvo": "outra-tabela",
+          "transicao": "continuidade"
+        },
+        {
+          "ancora": "No desafio, você vai combinar notas.",
+          "plano": "conjunto",
+          "alvo": "notas",
+          "transicao": "continuidade"
         }
       ],
       "eventos": [
@@ -3243,19 +3266,19 @@
           "expressao": "satisfeita"
         },
         {
-          "ancora": "O Dedé vai montar lanches com três pães e três recheios: queijo, presunto e banana.",
+          "ancora": "Agora o Dedé vai fazer um lanche.",
           "alvo": "cena",
           "mecanismo": "aparecer",
           "detalhe": "Dedé à mesa com três tipos de pão e três potes de recheio. Helena à esquerda."
         },
         {
-          "ancora": "O Dedé vai montar lanches com três pães e três recheios: queijo, presunto e banana.",
+          "ancora": "Agora o Dedé vai fazer um lanche.",
           "alvo": "helena",
           "pose": "apresentar",
           "expressao": "curiosa"
         },
         {
-          "ancora": "O Dedé vai montar lanches com três pães e três recheios: queijo, presunto e banana.",
+          "ancora": "Agora o Dedé vai fazer um lanche.",
           "alvo": "dede-crianca",
           "pose": "sentado"
         },
@@ -3338,18 +3361,50 @@
             "revelar": false,
             "somDeResposta": false
           }
+        },
+        {
+          "ancora": "Na outra tabela, pule a casa do cadeado.",
+          "alvo": "outra-tabela",
+          "mecanismo": "contorno",
+          "detalhe": "O coração no quadrado tem cadeado. A linha completa só três pares."
+        },
+        {
+          "ancora": "No desafio, você vai combinar notas.",
+          "alvo": "notas",
+          "mecanismo": "aparecer",
+          "detalhe": "Três notas na mesa e um preço de seis reais."
+        },
+        {
+          "ancora": "No desafio, você vai combinar notas.",
+          "alvo": "helena",
+          "pose": "apresentar",
+          "expressao": "curiosa"
+        },
+        {
+          "ancora": "Dá para pagar seis reais sem precisar de troco?",
+          "alvo": "helena",
+          "pose": "escuta",
+          "expressao": "curiosa",
+          "pausaS": 3,
+          "espera": {
+            "apos": "fim-da-ancora",
+            "camara": "fixa",
+            "boca": "rest",
+            "revelar": false,
+            "somDeResposta": false
+          }
         }
       ],
-      "terminaEm": "a tabela do jogo com os cinco símbolos e as três molduras, todas as casas vazias",
+      "terminaEm": "o preço de seis reais no grupo não dá e as três notas de volta à mesa",
       "origem": "docs/aulas-interativas/explorador/matematica-olimpica/producao-flat2d/cenas.json",
-      "direcao": "a tabela do jogo com os cinco símbolos e as três molduras, todas as casas vazias",
+      "direcao": "o preço de seis reais no grupo não dá e as três notas de volta à mesa",
       "locutor": "helena"
     },
     {
       "clipe": "video-7-conferir",
       "aula": 7,
       "titulo": "Olho no engano: somar peças não conta roupas",
-      "duracaoEstimadaS": 41,
+      "duracaoEstimadaS": 44,
       "elenco": ["helena", "dede-crianca"],
       "figurino": {
         "helena": "helena-aula",
@@ -3482,16 +3537,16 @@
           }
         }
       ],
-      "terminaEm": "a tabela de roupas cheia, com o 6, enquanto quem assiste conta as linhas",
+      "terminaEm": "a primeira camiseta combinada com a bermuda azul e depois com a verde",
       "origem": "docs/aulas-interativas/explorador/matematica-olimpica/producao-flat2d/cenas.json",
-      "direcao": "a tabela de roupas cheia, com o 6, enquanto quem assiste conta as linhas",
+      "direcao": "a primeira camiseta combinada com a bermuda azul e depois com a verde",
       "locutor": "helena"
     },
     {
       "clipe": "video-8-ideia",
       "aula": 8,
       "titulo": "O nome diz o que a barra conta",
-      "duracaoEstimadaS": 45,
+      "duracaoEstimadaS": 48,
       "elenco": ["helena", "debinha-crianca"],
       "figurino": {
         "helena": "helena-aula",
@@ -3508,7 +3563,7 @@
       ],
       "planos": [
         {
-          "ancora": "A Debinha fez uma pesquisa na família: qual é o seu bicho favorito?",
+          "ancora": "Oi!",
           "plano": "conjunto",
           "alvo": "cena",
           "transicao": "continuidade"
@@ -3534,19 +3589,19 @@
       ],
       "eventos": [
         {
-          "ancora": "A Debinha fez uma pesquisa na família: qual é o seu bicho favorito?",
+          "ancora": "Oi!",
           "alvo": "cena",
           "mecanismo": "aparecer",
           "detalhe": "Debinha à mesa com uma folha grande e lápis de cor. Helena à esquerda."
         },
         {
-          "ancora": "A Debinha fez uma pesquisa na família: qual é o seu bicho favorito?",
+          "ancora": "Oi!",
           "alvo": "helena",
           "pose": "apresentar",
           "expressao": "curiosa"
         },
         {
-          "ancora": "A Debinha fez uma pesquisa na família: qual é o seu bicho favorito?",
+          "ancora": "Oi!",
           "alvo": "debinha-crianca",
           "pose": "sentado"
         },
@@ -3557,12 +3612,12 @@
           "detalhe": "Gráfico de colunas: cachorro com 4 quadradinhos, gato com 2, peixe com 1; o desenho e o nome de cada bicho embaixo da barra."
         },
         {
-          "ancora": "Quantas pessoas responderam à pesquisa?",
+          "ancora": "Quantas pessoas responderam à pesquisa da Debinha?",
           "alvo": "debinha-crianca",
           "pose": "pensar"
         },
         {
-          "ancora": "Quantas pessoas responderam à pesquisa?",
+          "ancora": "Quantas pessoas responderam à pesquisa da Debinha?",
           "alvo": "helena",
           "pose": "escuta",
           "pausaS": 3,
@@ -3636,7 +3691,7 @@
       "clipe": "video-8-ideia-1",
       "aula": 8,
       "titulo": "Só muda a barra que mudou",
-      "duracaoEstimadaS": 54,
+      "duracaoEstimadaS": 72,
       "elenco": ["helena", "debinha-crianca"],
       "figurino": {
         "helena": "helena-aula",
@@ -3794,7 +3849,7 @@
       "clipe": "video-8-conferir",
       "aula": 8,
       "titulo": "Olho no engano: contar duas vezes",
-      "duracaoEstimadaS": 49,
+      "duracaoEstimadaS": 51,
       "elenco": ["helena", "dede-crianca"],
       "figurino": {
         "helena": "helena-aula",
@@ -3822,7 +3877,7 @@
           "transicao": "continuidade"
         },
         {
-          "ancora": "A linha das todas as frutas já junta as maçãs e as bananas.",
+          "ancora": "Olhe a última linha.",
           "plano": "detalhe",
           "alvo": "linha-todas",
           "transicao": "continuidade"
@@ -3902,7 +3957,7 @@
           "pose": "pensar"
         },
         {
-          "ancora": "A linha das todas as frutas já junta as maçãs e as bananas.",
+          "ancora": "Olhe a última linha.",
           "alvo": "linha-todas",
           "mecanismo": "contorno",
           "detalhe": "A linha \"todas\" se liga com setas às linhas das maçãs e das bananas."
@@ -3959,17 +4014,17 @@
       "clipe": "video-9-ideia",
       "aula": 9,
       "titulo": "Dois iguais, cada um com a sua parte",
-      "duracaoEstimadaS": 59,
+      "duracaoEstimadaS": 69,
       "elenco": ["helena", "dede-crianca"],
       "figurino": {
         "helena": "helena-aula",
         "dede-crianca": "dede-feira"
       },
       "cenario": "feira",
-      "objetos": ["balanca-de-pratos", "melao", "laranja", "analogia-gangorra"],
+      "objetos": ["balanca-de-pratos", "melao", "laranja", "grupos-de-quatro"],
       "planos": [
         {
-          "ancora": "Na feira, a balança do Dedé está reta: dois melões iguais de um lado e oito laranjas do outro.",
+          "ancora": "Oi!",
           "plano": "conjunto",
           "alvo": "cena",
           "transicao": "continuidade"
@@ -3981,13 +4036,13 @@
           "transicao": "continuidade"
         },
         {
-          "ancora": "É como na gangorra: se um lado perde peso, o outro também precisa perder para ela ficar reta.",
+          "ancora": "A balança voltou a ficar reta porque eu tirei o mesmo peso dos dois lados.",
           "plano": "proximo",
           "alvo": "quadro-analogia",
           "transicao": "continuidade"
         },
         {
-          "ancora": "Faça a balança com os braços: reta, torta para um lado, e reta de novo.",
+          "ancora": "Vamos fazer uma balança com o Dedé? Abra os braços e deixe as mãos na mesma altura.",
           "plano": "conjunto",
           "alvo": "balanca",
           "transicao": "continuidade"
@@ -3995,19 +4050,19 @@
       ],
       "eventos": [
         {
-          "ancora": "Na feira, a balança do Dedé está reta: dois melões iguais de um lado e oito laranjas do outro.",
+          "ancora": "Oi!",
           "alvo": "cena",
           "mecanismo": "aparecer",
           "detalhe": "Banca da feira; uma balança de dois pratos reta, com dois melões num prato e oito laranjas no outro. Dedé atrás da banca, Helena à esquerda."
         },
         {
-          "ancora": "Na feira, a balança do Dedé está reta: dois melões iguais de um lado e oito laranjas do outro.",
+          "ancora": "Oi!",
           "alvo": "helena",
           "pose": "apresentar",
           "expressao": "curiosa"
         },
         {
-          "ancora": "Na feira, a balança do Dedé está reta: dois melões iguais de um lado e oito laranjas do outro.",
+          "ancora": "Oi!",
           "alvo": "dede-crianca",
           "pose": "repouso"
         },
@@ -4036,32 +4091,32 @@
           }
         },
         {
-          "ancora": "Se eu tiro um melão de um lado, preciso tirar a parte dele do outro lado, para a balança continuar reta.",
+          "ancora": "Vou tirar um melão.",
           "alvo": "melao",
           "mecanismo": "mover",
-          "detalhe": "Um melão sai do prato e a balança começa a pender; o movimento para no meio.",
+          "detalhe": "Sai um melão. O prato das laranjas desce e para.",
           "manterOrigemVisivel": true
         },
         {
-          "ancora": "As oito laranjas se dividem igual entre os dois melões: quatro para cada um.",
+          "ancora": "E se a gente separar as oito laranjas em dois grupos iguais?",
           "alvo": "laranjas",
           "mecanismo": "separar-juntar",
           "detalhe": "As laranjas se separam em dois grupos de quatro; um grupo sai e a balança volta a ficar reta."
         },
         {
-          "ancora": "É como na gangorra: se um lado perde peso, o outro também precisa perder para ela ficar reta.",
+          "ancora": "A balança voltou a ficar reta porque eu tirei o mesmo peso dos dois lados.",
           "alvo": "quadro-analogia",
           "mecanismo": "analogia",
-          "detalhe": "Desenho de 2 a 3 s: Dedé e Debinha numa gangorra reta."
+          "detalhe": "Os dois pratos alinhados. Ao lado, compare o melão retirado com as quatro laranjas retiradas."
         },
         {
-          "ancora": "É como na gangorra: se um lado perde peso, o outro também precisa perder para ela ficar reta.",
+          "ancora": "A balança voltou a ficar reta porque eu tirei o mesmo peso dos dois lados.",
           "alvo": "helena",
           "pose": "repouso",
           "expressao": "satisfeita"
         },
         {
-          "ancora": "Faça a balança com os braços: reta, torta para um lado, e reta de novo.",
+          "ancora": "Vamos fazer uma balança com o Dedé? Abra os braços e deixe as mãos na mesma altura.",
           "alvo": "helena",
           "pose": "escuta",
           "expressao": "atencao",
@@ -4076,7 +4131,7 @@
           }
         },
         {
-          "ancora": "Faça a balança com os braços: reta, torta para um lado, e reta de novo.",
+          "ancora": "Vamos fazer uma balança com o Dedé? Abra os braços e deixe as mãos na mesma altura.",
           "alvo": "dede-crianca",
           "pose": "braco-balanca",
           "expressao": "satisfeita",
@@ -4092,7 +4147,7 @@
       "clipe": "video-9-ideia-1",
       "aula": 9,
       "titulo": "Tirar o mesmo dos dois lados",
-      "duracaoEstimadaS": 67,
+      "duracaoEstimadaS": 106,
       "elenco": ["helena", "debinha-crianca"],
       "figurino": {
         "helena": "helena-aula",
@@ -4108,7 +4163,7 @@
           "transicao": "continuidade"
         },
         {
-          "ancora": "A Debinha montou uma balança de brinquedo: duas caixinhas iguais e uma bolinha de um lado, e sete bolinhas do outro.",
+          "ancora": "A Debinha colocou duas caixinhas iguais e uma bolinha num prato.",
           "plano": "conjunto",
           "alvo": "cena",
           "transicao": "continuidade"
@@ -4138,7 +4193,7 @@
           "transicao": "continuidade"
         },
         {
-          "ancora": "Quanto vale um grande?",
+          "ancora": "Quanto vale uma peça roxa?",
           "plano": "conjunto",
           "alvo": "balanca",
           "transicao": "continuidade"
@@ -4158,24 +4213,24 @@
           "expressao": "satisfeita"
         },
         {
-          "ancora": "A Debinha montou uma balança de brinquedo: duas caixinhas iguais e uma bolinha de um lado, e sete bolinhas do outro.",
+          "ancora": "A Debinha colocou duas caixinhas iguais e uma bolinha num prato.",
           "alvo": "cena",
           "mecanismo": "aparecer",
           "detalhe": "Balança de brinquedo reta na mesa; num prato duas caixinhas fechadas iguais e uma bolinha, no outro sete bolinhas. Helena à esquerda."
         },
         {
-          "ancora": "A Debinha montou uma balança de brinquedo: duas caixinhas iguais e uma bolinha de um lado, e sete bolinhas do outro.",
+          "ancora": "A Debinha colocou duas caixinhas iguais e uma bolinha num prato.",
           "alvo": "helena",
           "pose": "apresentar",
           "expressao": "curiosa"
         },
         {
-          "ancora": "A Debinha montou uma balança de brinquedo: duas caixinhas iguais e uma bolinha de um lado, e sete bolinhas do outro.",
+          "ancora": "A Debinha colocou duas caixinhas iguais e uma bolinha num prato.",
           "alvo": "debinha-crianca",
           "pose": "sentado"
         },
         {
-          "ancora": "Quantas bolinhas tem dentro de cada caixinha?",
+          "ancora": "Cada caixa pesa o mesmo que quantas bolinhas?",
           "alvo": "helena",
           "pose": "escuta",
           "expressao": "curiosa",
@@ -4189,7 +4244,7 @@
           }
         },
         {
-          "ancora": "Quantas bolinhas tem dentro de cada caixinha?",
+          "ancora": "Cada caixa pesa o mesmo que quantas bolinhas?",
           "alvo": "debinha-crianca",
           "pose": "pensar"
         },
@@ -4207,10 +4262,10 @@
           "detalhe": "As seis bolinhas se separam em dois grupos de três, um embaixo de cada caixinha."
         },
         {
-          "ancora": "Cada caixinha tem três bolinhas.",
+          "ancora": "Cada caixinha pesa o mesmo que três bolinhas.",
           "alvo": "caixinhas",
           "mecanismo": "troca-estado",
-          "detalhe": "As caixinhas se abrem e mostram três bolinhas cada."
+          "detalhe": "Compare cada caixa fechada a um grupo de três bolinhas."
         },
         {
           "ancora": "Se eu tiro uma peça igual de cada lado, a balança continua reta.",
@@ -4242,7 +4297,7 @@
           "expressao": "curiosa"
         },
         {
-          "ancora": "Quanto vale um grande?",
+          "ancora": "Quanto vale uma peça roxa?",
           "alvo": "helena",
           "pose": "escuta",
           "expressao": "curiosa",
@@ -4265,7 +4320,7 @@
       "clipe": "video-9-conferir",
       "aula": 9,
       "titulo": "Olho no engano: balança torta não é igual",
-      "duracaoEstimadaS": 40,
+      "duracaoEstimadaS": 41,
       "elenco": ["helena", "dede-crianca"],
       "figurino": {
         "helena": "helena-aula",
@@ -4305,7 +4360,7 @@
           "transicao": "continuidade"
         },
         {
-          "ancora": "Mostre com os braços para que lado a balança do Dedé ficou torta.",
+          "ancora": "Aponte para o prato mais pesado. Qual deles desceu?",
           "plano": "conjunto",
           "alvo": "balanca",
           "transicao": "continuidade"
@@ -4384,7 +4439,7 @@
           "pose": "surpresa"
         },
         {
-          "ancora": "Mostre com os braços para que lado a balança do Dedé ficou torta.",
+          "ancora": "Aponte para o prato mais pesado. Qual deles desceu?",
           "alvo": "helena",
           "pose": "escuta",
           "expressao": "atencao",
@@ -4399,16 +4454,16 @@
           }
         },
         {
-          "ancora": "Mostre com os braços para que lado a balança do Dedé ficou torta.",
+          "ancora": "Aponte para o prato mais pesado. Qual deles desceu?",
           "alvo": "dede-crianca",
-          "pose": "braco-balanca",
+          "pose": "apontar-d",
           "expressao": "satisfeita",
           "junto": true
         }
       ],
-      "terminaEm": "a balança torta, com o prato do abacaxi embaixo, enquanto quem assiste mostra a inclinação com os braços",
+      "terminaEm": "a balança inclinada enquanto quem assiste aponta para o prato mais pesado",
       "origem": "docs/aulas-interativas/explorador/matematica-olimpica/producao-flat2d/cenas.json",
-      "direcao": "a balança torta, com o prato do abacaxi embaixo, enquanto quem assiste mostra a inclinação com os braços",
+      "direcao": "a balança inclinada enquanto quem assiste aponta para o prato mais pesado",
       "locutor": "helena"
     },
     {
@@ -12693,7 +12748,7 @@
           "ancora": "Agora é a sua vez, com duas pistas e três bichos: gato, cachorro e peixe.",
           "alvo": "palco-do-jogo",
           "mecanismo": "troca-estado",
-          "detalhe": "Fusão para o palco do jogo da aula 32: a Ana, o Beto e o Caio de um lado e os três bichos do outro."
+          "detalhe": "Fusão para o palco do jogo da aula 32: a Debinha, o Dedé e o Júlio de um lado e os três bichos do outro."
         },
         {
           "ancora": "Agora é a sua vez, com duas pistas e três bichos: gato, cachorro e peixe.",
@@ -12716,9 +12771,9 @@
           }
         }
       ],
-      "terminaEm": "a Ana, o Beto e o Caio do jogo longe dos três bichos, com as duas pistas à vista",
+      "terminaEm": "a Debinha, o Dedé e o Júlio do jogo longe dos três bichos, com as duas pistas à vista",
       "origem": "docs/aulas-interativas/explorador/matematica-olimpica/producao-flat2d/cenas.json",
-      "direcao": "a Ana, o Beto e o Caio do jogo longe dos três bichos, com as duas pistas à vista",
+      "direcao": "a Debinha, o Dedé e o Júlio do jogo longe dos três bichos, com as duas pistas à vista",
       "locutor": "helena"
     }
   ]

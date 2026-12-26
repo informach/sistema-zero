@@ -353,13 +353,22 @@ test.describe('Cena Viva no Explorador', () => {
     await button('Pôr na frente').tap()
     await expect(button('Pôr atrás')).toBeVisible()
     await add('Quando', /Ao\s*tocar/)
-    // A prévia troca o documento ao encaixar o bloco. Espere a nova cena antes de tocar.
-    await Promise.all([
-      page.waitForEvent('framenavigated', (frame) => frame.parentFrame() === page.mainFrame()),
-      add('Jeito', /Sumir/),
-    ])
+    await add('Jeito', /Sumir/)
     await expect(button('gato')).toHaveCount(0)
-    await page.frameLocator('iframe').getByRole('button', { name: 'Rodar', exact: true }).tap()
+    // Montar não roda o jogo (26/12/2026): parado, o toque no personagem não faz nada.
+    const selo = page.locator('[data-sz-selo-do-jogo]')
+    await expect(selo).toHaveText('Parado')
+    // O Rodar em destaque pulsa: o toque do Playwright esperaria ele parar. O jogo que abre é o novo.
+    await expect(page.frameLocator('iframe').locator('html[data-sz-testar]')).toHaveCount(1)
+    await page.waitForTimeout(1500)
+    await page
+      .frameLocator('iframe')
+      .getByRole('button', { name: 'Rodar', exact: true })
+      .tap({ force: true })
+    await expect(selo).toHaveText('Rodando')
+    await expect
+      .poll(() => stage.evaluate('window.SZCenaViva?.estado().fim').catch(() => null))
+      .toBe(false)
     await stage.tap({ position: { x: rect.width / 4, y: (rect.height * 5) / 8 } })
     await expect.poll(actors).toEqual([
       ['zappy', true],

@@ -962,7 +962,7 @@ describe('gateway.config.ts (configuração real)', () => {
     )
   })
 
-  test('Payments exige segredo próprio e recebe comunicação e a consulta do retorno da pausa', async () => {
+  test('Payments exige segredo próprio e só consulta as rotas previstas, inclusive a sessão de revisão', async () => {
     const result = await bootRealConfig(undefined, 'qa-payments-secret-with-32-characters')
     expect(result.code).toBe(0)
     expect(result.stderr).toBe('')
@@ -972,6 +972,7 @@ describe('gateway.config.ts (configuração real)', () => {
       'messaging-message-suppress',
       'messaging-intent-suppress',
       'funnel-family-pause-return',
+      'auth-early-exit-own-session',
       'auth-internal-family-commerce-authority',
       'auth-internal-users-emails',
     ])
@@ -992,9 +993,9 @@ describe('gateway.config.ts (configuração real)', () => {
   })
 
   // Mesa da família, lote 6 (revisão): o consumidor `payments` da config REAL, assinando de
-  // verdade, passa pela `hmac.strategy` e pelo `allowedConsumers` das duas rotas do Auth; o resto
+  // verdade, passa pela `hmac.strategy` e pelo `allowedConsumers` das três rotas do Auth; o resto
   // do Auth continua fechado para ele.
-  test('o payments da config real alcança a família e os contatos no Auth, e só isso do Auth', async () => {
+  test('Payments consulta família, contatos e sessão regular no Auth, sem acesso a cadastro e senha', async () => {
     const secret = 'qa-payments-secret-with-32-characters'
     const result = await bootRealConfig(undefined, secret)
     expect(result.code).toBe(0)
@@ -1014,6 +1015,7 @@ describe('gateway.config.ts (configuração real)', () => {
     for (const [path, expected] of [
       ['/auth/internal/family-commerce-authority', undefined],
       ['/auth/internal/users/emails', undefined],
+      ['/auth/internal/own-regular-session', undefined],
       ['/auth/internal/ensure-buyer', 403],
       ['/auth/internal/password-tokens', 403],
     ] as const) {

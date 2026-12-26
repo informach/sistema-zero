@@ -1,4 +1,4 @@
-import { parentSchoolCourse } from '@sistemazero/core/course/parent-school'
+import { standaloneFamilyCourse } from '@sistemazero/core/course/family-standalone-courses'
 import { CourseContentPreview } from '@sistemazero/member-shell/components/course-content-preview'
 import { PraticaFinanceira } from '@sistemazero/member-shell/components/pratica-financeira'
 import { bibliotecasFinanceiras } from '@sistemazero/member-shell/server/bibliotecas-financeiras'
@@ -22,11 +22,11 @@ export default async function CoursePage({ params }: { params: Promise<{ slug: s
   if (read.kind === 'nao-encontrado') {
     // O link de compra pode ser aberto na conta errada ou depois do vencimento.
     // Só usamos a lista pública. O Members continua sendo a única fonte de acesso.
-    const publico = parentSchoolCourse(slug)
+    const publico = standaloneFamilyCourse(slug)
     if (!publico) notFound()
     return (
       <section className="sz-card mx-auto flex w-full max-w-2xl flex-col gap-4 p-5 sm:p-8">
-        <p className="sz-label text-muted-foreground">Escola de Pais</p>
+        <p className="sz-label text-muted-foreground">Aprender</p>
         <h1 className="sz-h2 wrap-anywhere">{publico.title}</h1>
         <p>Não foi possível abrir este curso nesta conta.</p>
         <p>

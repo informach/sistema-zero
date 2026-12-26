@@ -85,8 +85,11 @@ export class RoomRecoveryService {
       return closed('access-ended')
     // Revogado ou com a publicação retirada durante a queda (aviso perdido com o processo):
     // confere antes de reabrir, e fecha pelo motivo do fim.
+    // O processo novo nunca herda privilégios de equipe sem reconfirmá-los no Auth.
+    if (opened.teamPreview && !this.deps.rights) return closed('access-ended')
     if (this.deps.rights) {
       const rights = await this.deps.rights.recheck(opened)
+      if (opened.teamPreview && rights.kind === 'unavailable') return closed('access-ended')
       if (rights.kind === 'denied') return closed(rights.reason)
       if (rights.kind === 'allowed')
         opened = { ...opened, accessEnd: rights.accessEnd, recheckAt: rights.recheckAt }

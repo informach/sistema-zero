@@ -633,7 +633,7 @@ export async function createApplication(env: Env): Promise<Application> {
     courses,
     clock,
   })
-  const parentSchool = parentSchoolAccess(
+  const familyCourseAccess = createFamilyCourseAccess(
     familyCommerceAuthority({ env, clock }),
     createHubAccessReader(db, clock),
     clock,
@@ -650,7 +650,7 @@ export async function createApplication(env: Env): Promise<Application> {
     // E6: a Jornada do professor no app Escola (fonte `institution_link` vigente).
     schoolAccessRepository,
     profileScopedAccess,
-    parentSchool,
+    familyCourseAccess,
   )
   // S2S: resolução de acesso em lote (consumido pela comunidade @sistemazero/hub).
   // Lote 17: a chave dos pais do Clube (`profileId` no access-check). O `parentControls` nasce
@@ -1029,7 +1029,7 @@ export async function createApplication(env: Env): Promise<Application> {
     gamificationRepo,
     clock,
     kidsRegistry,
-    parentSchool,
+    familyCourseAccess,
   )
   const getMyCourse = new GetMyCourseService(
     checkAccess,
@@ -2011,7 +2011,7 @@ export async function createApplication(env: Env): Promise<Application> {
     clock,
   })
   const courseExecution = createLearningCourseExecution({
-    parentSchool,
+    familyCourseAccess,
     schoolSeats,
     db,
     clock,
@@ -2284,6 +2284,9 @@ export async function createApplication(env: Env): Promise<Application> {
         // 5.4: a sessão do convidado gratuito também é provada no Auth.
         sessions: { ...multiplayerProof.sessions, guest: multiplayerProof.guestSession },
         standing: multiplayerProof.standing,
+        ...(process.env.RAILWAY_ENVIRONMENT_NAME === 'staging'
+          ? { activeTeam: multiplayerProof.activeTeam }
+          : {}),
       }),
       token: env.MEMBERS_MULTIPLAYER_HOSTING_TOKEN,
       // 5.3b: o apelido público e a guarda de quem é de outra família, pelo mesmo token.
@@ -3236,7 +3239,7 @@ import { accessRightsHttpDeps, createAccessRights } from './access-rights.compos
 import { createActivityLibrary } from './activity-library.composition'
 import { createActivityPlayer } from './activity-player.composition'
 import { createAdminLearningHistory } from './admin-learning-history.composition'
-import { parentSchoolAccess } from './application/access/parent-school'
+import { createFamilyCourseAccess } from './application/access/family-course-access'
 import { BandAuthoringService } from './application/band-authoring/band-authoring.service'
 import { BandTrackService } from './application/band-tracks/band-track.service'
 import { LearnerTracksService } from './application/band-tracks/learner-tracks.service'

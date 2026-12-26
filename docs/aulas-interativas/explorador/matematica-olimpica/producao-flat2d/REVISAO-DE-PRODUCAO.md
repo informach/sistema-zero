@@ -33,5 +33,36 @@ A fonte das falas é `docs/aulas-interativas-tecnico/matematica-olimpica/produca
 ## Aula 4 · O pedaço que falta
 
 - `barras_explorador.py` alinha as barras com os adesivos e mostra Debinha acompanhando as três casas durante a pausa. Helena diz que os dois potes têm quantidades iguais. As três bolinhas soltas saem antes de repartir as dez restantes.
-- A demonstração reproduz as duas rodadas. O toque no cinco revela as opções verdes. O toque na peça azul de quatro libera as cartas. A tela de 390 px tem barras de 44 px de altura. A dica da corrida explica o sentido da seta e a resposta confirma quantas crianças ficam à frente da Lia.
+- A demonstração reproduz as duas rodadas. O toque no cinco revela as opções verdes. O toque na peça azul de quatro libera as cartas. A tela de 390 px tem barras de 44 px de altura. A dica da corrida explica o sentido da seta e a resposta confirma quantas crianças ficam à frente da Debinha.
 - `explorador-barras.spec.ts` verifica as escolhas curtas e compridas, o encaixe, a retirada, a corrida e a conclusão. Passaram os 373 testes de Matemática. Conferimos o MP4 de 2 min 49,73 s em 1080p30, os 61 trechos de legenda e os três EdiSVG do ZIP reaberto. Silêncios de 3,21 e 3,25 s nos cortes, volume de −18,4 LUFS e pico de −2,5 dBTP.
+
+## Aula 5 · O que uma medida realmente conta
+
+- `regua_explorador.py` mostra o lápis do dois ao sete, o elevador e o Dedé acompanhando a contagem. Em vez de contar marcas, iluminamos os intervalos. A comparação das cordas mostra os 50 cm a mais. O fim da aula alinha as mãos a duas referências da mesa e indica o encontro entre o mindinho e o polegar.
+- A régua da atividade mostra só as marcas de centímetro. Demonstramos o toque na fita rosa, a ida até o zero, a troca de cada metro e a localização da sobra. O teste `explorador-regua.spec.ts` cobre toque, erro, correção, troca fora de ordem, repetição e arraste na tela larga. Passaram os 373 testes de Matemática.
+- No MP4 de 3 min 05,83 s em 1080p30, conferimos 63 legendas, 3,25 e 3,22 s de silêncio nas emendas e 153 quadros de diálogo com Zappy e Dedé após reabrir o ZIP com três EdiSVG. O volume ficou em −18,5 LUFS e o pico em −2,4 dBTP.
+
+## Aula 6 · Localizar, girar e mudar de perspectiva
+
+- Cada seta corresponde a uma casa vizinha. A criança pode antecipar o caminho, conferir a contagem e comparar a direita de quem está de frente com a de quem está de costas. A câmera mantém o cruzamento visível na ida à árvore e na volta. Separei os dois personagens para o cabelo da Debinha não cobrir o Dedé.
+- A mão direita de frente fica à esquerda de quem assiste. O vídeo e o jogo usam o mesmo Dedé de costas. O teste em tela de 390 × 844 passou pelo mapa, pelas duas orientações e pelo quarto. Testei colocar a mesa do lado errado e corrigir antes de conferir. Ampliei as peças, ajustei as pistas e o espaço do quarto.
+- Três partes em 3min10,07s. Ouvi as duas emendas de 3,17 e 3,20 s. São 68 legendas, −18,2 LUFS e pico de −2,4 dB. Reabri o pacote e conferi 149 quadros de diálogo do Zappy e do Dedé.
+
+## Aula 7 · Contar com organização
+
+- A sorveteria mostra como fixar um sabor e variar as coberturas. A Debinha acompanha a criança com os dedos. A lanchonete distingue as nove casas dos oito lanches permitidos.
+- Toque no símbolo para preencher uma linha ou na casa para criar só um par. O cadeado proíbe o coração no quadrado. O exemplo de seis reais prepara a escolha de preços sem resolver os da atividade. No celular, testei os três desafios com erros, correções e a soma final.
+- A Helena deixou de repetir a interjeição da fala do Dedé. Ajustei o começo da gravação substituída e a articulação do convidado. A verificação das trocas também procura fala isolada dentro do que a transcrição marcou como silêncio.
+- Ouvi o MP4 inteiro, conferi as sete pausas, as 73 legendas e as duas emendas de 3,29 e 3,21 s. O vídeo dura 3min26,93s em 1080p30, com −18,3 LUFS e pico de −2,6 dB. Reabri o EdAula com os três EdSVG.
+
+## Aula 8 · Ler dados antes de calcular
+
+- A pesquisa da Debinha começa com uma escolha por pessoa. O voto da vovó muda apenas a barra do gato. A banca do Dedé expõe o erro de somar as linhas das frutas e o total outra vez.
+- Mostrei o toque em cada barra e as duas bananas da segunda rodada, sem escolher a resposta. No celular ampliei as áreas de toque e reorganizei a tabela. Testei a atividade em 390 × 844 e 1280 × 800, incluindo erros, toque repetido, escolha de outra barra, tentativa de somar uma maçã no lugar da banana e correção do total. Os 26 testes da lógica passaram.
+- Ouvi os 2min50,83s da montagem final. Corrigi o alinhamento na troca de voz do Dedé e retirei um respiro partido na última pausa. Conferi as seis pausas de participação e as emendas de 3,21 e 3,35 s. O vídeo tem 58 legendas, áudio de −18,4 LUFS e pico de −2,6 dB. Reabri o EdAula e os três EdSVG.
+
+## Aula 9 · Igualdades que se mantêm
+
+- A balança inclina quando sai a primeira peça. Dedé abre os braços no mesmo nível e aponta para o abacaxi quando o prato desce. A caixa fechada pesa o mesmo que três bolinhas, sem supor o que há dentro dela.
+- A demonstração usa o roxo e o amarelo do jogo. Mostra a retirada de peças, a contagem, a vez das duas caixas e os controles das três somas, sem escolher as respostas. No celular os números e o resultado ficam na mesma linha. Os 26 testes de lógica e os dois testes de navegador em 390 × 844 e 1280 × 800 passaram, inclusive erro, correção e finalização.
+- Ouvi os 3min33,27s do MP4. Reposicionei os limites de “laranjas” e “Ele pode dizer isso?” para preservar a pergunta antes do silêncio. Conferi as seis pausas de participação, os cortes de 3,20 e 3,30 s e as 79 legendas. Áudio a −18,4 LUFS e pico de −2,6 dB. Reabri o EdAula com seus três EdSVG e verifiquei os 95 quadros do diálogo.

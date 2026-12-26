@@ -6,7 +6,7 @@ import { mkdir } from 'node:fs/promises'
 import { createServer } from 'node:http'
 import { resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
-import { PARENT_SCHOOL } from '@sistemazero/core/course/parent-school'
+import { FAMILY_STANDALONE_COURSES } from '@sistemazero/core/course/family-standalone-courses'
 import { chromium } from 'playwright'
 
 const slug = 'como-ajudar-seu-filho-autista-nas-frustracoes'
@@ -21,7 +21,7 @@ const gateway = createServer((req, res) => {
     res.writeHead(status, { 'content-type': 'application/json' })
     res.end(JSON.stringify(body))
   }
-  for (const course of PARENT_SCHOOL) {
+  for (const course of FAMILY_STANDALONE_COURSES) {
     if (course.slug === slug || 'path' in course) continue
     if (path === `/catalog/products/by-sku/${course.slug}`)
       return send(200, { primaryOfferSlug: `${course.slug}-avulso` })
@@ -154,14 +154,17 @@ try {
   const errors: string[] = []
   page.on('pageerror', (error) => errors.push(error.message))
   await mkdir(output, { recursive: true })
-  for (const course of PARENT_SCHOOL) {
+  for (const course of FAMILY_STANDALONE_COURSES) {
     if (course.slug === slug || 'path' in course) continue
-    for (const width of [320, 1440]) {
+    for (const width of [320, 390, 768, 1440]) {
       await page.setViewportSize({ width, height: 960 })
       const response = await page.goto(`${origin}/kids/${course.slug}`)
       assert.equal(response?.status(), 200, course.slug)
       assert.equal(await page.locator('h1').innerText(), course.title)
-      assert.ok((await page.locator('#demonstracao').innerText()).includes(course.sample))
+      assert.equal(await page.locator('#demonstracao, a[href="#demonstracao"]').count(), 0)
+      const programa = await page.locator('#programa').innerText()
+      assert.doesNotMatch(programa, /Escola de Pais|aula demonstrativa/i)
+      for (const topic of course.topics) assert.ok(programa.includes(topic))
       assert.ok((await page.locator('#oferta').innerText()).includes(String(course.price)))
       await page.screenshot({
         path: resolve(output, `${course.slug}-${width}.png`),

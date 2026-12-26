@@ -27580,7 +27580,7 @@
     {
       "sourceNamespace": "informach.missao-saber.acervo",
       "key": "combinacoes-3",
-      "contentVersion": 103,
+      "contentVersion": 203,
       "content": {
         "title": "Contar pelo complementar",
         "description": "Contar 'pelo menos um' e 'nenhum' pelo complementar, e usar inclusão e exclusão.",
@@ -27769,7 +27769,7 @@
                       "commit": "e26917c48774e10cd3587b060056de831790f597",
                       "path": "apps/missao-saber/src/features/content/catalog.ts",
                       "sourceActivityId": "combinacoes-3-1",
-                      "sourceVersion": 1,
+                      "sourceVersion": 2,
                       "adaptationVersion": 1
                     }
                   }
@@ -27828,7 +27828,7 @@
                       "commit": "e26917c48774e10cd3587b060056de831790f597",
                       "path": "apps/missao-saber/src/features/content/catalog.ts",
                       "sourceActivityId": "combinacoes-3-2",
-                      "sourceVersion": 1,
+                      "sourceVersion": 2,
                       "adaptationVersion": 1
                     }
                   }
@@ -27878,7 +27878,7 @@
                       "commit": "e26917c48774e10cd3587b060056de831790f597",
                       "path": "apps/missao-saber/src/features/content/catalog.ts",
                       "sourceActivityId": "combinacoes-3-3",
-                      "sourceVersion": 1,
+                      "sourceVersion": 2,
                       "adaptationVersion": 1
                     }
                   }
@@ -27901,7 +27901,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "De quantas maneiras 5 pessoas podem sentar em fila se Ana e Bia NÃO podem ficar juntas?",
+                    "prompt": "De quantas maneiras 5 pessoas podem sentar em fila se Debinha e Helena NÃO podem ficar juntas?",
                     "hints": [
                       "Separe os dados da pergunta antes de calcular.",
                       "Retome a ideia da missão. Muitas vezes é mais fácil contar o que não queremos e subtrair do total.",
@@ -27927,7 +27927,7 @@
                     "solution": {
                       "answerId": "opcao-8722616204217eddb39e7df9",
                       "feedbackByChoiceId": {
-                        "opcao-7b1a278f5abe8e9da907fc9c": "96 subtrai 24, mas esquece as 2 ordens de Ana e Bia dentro do bloco. Total 120 menos as 48 em que ficam juntas: 72.",
+                        "opcao-7b1a278f5abe8e9da907fc9c": "96 subtrai 24, mas esquece as 2 ordens de Debinha e Helena dentro do bloco. Total 120 menos as 48 em que ficam juntas: 72.",
                         "opcao-98010bd9270f9b100b6214a2": "48 é o número em que ficam juntas. Total 120 menos as 48 em que ficam juntas: 72."
                       },
                       "explanation": "Total 120 menos as 48 em que ficam juntas: 72."
@@ -27937,7 +27937,7 @@
                       "commit": "e26917c48774e10cd3587b060056de831790f597",
                       "path": "apps/missao-saber/src/features/content/catalog.ts",
                       "sourceActivityId": "combinacoes-3-4",
-                      "sourceVersion": 1,
+                      "sourceVersion": 2,
                       "adaptationVersion": 1
                     }
                   }
@@ -27987,7 +27987,7 @@
                       "commit": "e26917c48774e10cd3587b060056de831790f597",
                       "path": "apps/missao-saber/src/features/content/catalog.ts",
                       "sourceActivityId": "combinacoes-3-5",
-                      "sourceVersion": 1,
+                      "sourceVersion": 2,
                       "adaptationVersion": 1
                     }
                   }
@@ -28046,7 +28046,7 @@
                       "commit": "e26917c48774e10cd3587b060056de831790f597",
                       "path": "apps/missao-saber/src/features/content/catalog.ts",
                       "sourceActivityId": "combinacoes-3-6",
-                      "sourceVersion": 1,
+                      "sourceVersion": 2,
                       "adaptationVersion": 1
                     }
                   }
@@ -28096,7 +28096,7 @@
                       "commit": "e26917c48774e10cd3587b060056de831790f597",
                       "path": "apps/missao-saber/src/features/content/catalog.ts",
                       "sourceActivityId": "combinacoes-3-7",
-                      "sourceVersion": 1,
+                      "sourceVersion": 2,
                       "adaptationVersion": 1
                     }
                   }
@@ -28155,7 +28155,7 @@
                       "commit": "e26917c48774e10cd3587b060056de831790f597",
                       "path": "apps/missao-saber/src/features/content/catalog.ts",
                       "sourceActivityId": "combinacoes-3-8",
-                      "sourceVersion": 1,
+                      "sourceVersion": 2,
                       "adaptationVersion": 1
                     }
                   }
@@ -28215,7 +28215,7 @@
                       "commit": "e26917c48774e10cd3587b060056de831790f597",
                       "path": "apps/missao-saber/src/features/content/catalog.ts",
                       "sourceActivityId": "combinacoes-3-9",
-                      "sourceVersion": 1,
+                      "sourceVersion": 2,
                       "adaptationVersion": 1
                     }
                   }
@@ -28263,7 +28263,7 @@
                       "commit": "e26917c48774e10cd3587b060056de831790f597",
                       "path": "apps/missao-saber/src/features/content/catalog.ts",
                       "sourceActivityId": "combinacoes-3-10",
-                      "sourceVersion": 1,
+                      "sourceVersion": 2,
                       "adaptationVersion": 1
                     }
                   }
@@ -28340,7 +28340,7 @@
                       "commit": "e26917c48774e10cd3587b060056de831790f597",
                       "path": "apps/missao-saber/src/features/content/catalog.ts",
                       "sourceActivityId": "combinacoes-3-1",
-                      "sourceVersion": 1,
+                      "sourceVersion": 2,
                       "adaptationVersion": 1
                     }
                   }
@@ -28399,7 +28399,7 @@
                       "commit": "e26917c48774e10cd3587b060056de831790f597",
                       "path": "apps/missao-saber/src/features/content/catalog.ts",
                       "sourceActivityId": "combinacoes-3-2",
-                      "sourceVersion": 1,
+                      "sourceVersion": 2,
                       "adaptationVersion": 1
                     }
                   }
@@ -28449,7 +28449,7 @@
                       "commit": "e26917c48774e10cd3587b060056de831790f597",
                       "path": "apps/missao-saber/src/features/content/catalog.ts",
                       "sourceActivityId": "combinacoes-3-3",
-                      "sourceVersion": 1,
+                      "sourceVersion": 2,
                       "adaptationVersion": 1
                     }
                   }
@@ -28472,7 +28472,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "De quantas maneiras 5 pessoas podem sentar em fila se Ana e Bia NÃO podem ficar juntas?",
+                    "prompt": "De quantas maneiras 5 pessoas podem sentar em fila se Debinha e Helena NÃO podem ficar juntas?",
                     "hints": [
                       "Separe os dados da pergunta antes de calcular.",
                       "Retome a ideia da missão. Muitas vezes é mais fácil contar o que não queremos e subtrair do total.",
@@ -28498,7 +28498,7 @@
                     "solution": {
                       "answerId": "opcao-8722616204217eddb39e7df9",
                       "feedbackByChoiceId": {
-                        "opcao-7b1a278f5abe8e9da907fc9c": "96 subtrai 24, mas esquece as 2 ordens de Ana e Bia dentro do bloco. Total 120 menos as 48 em que ficam juntas: 72.",
+                        "opcao-7b1a278f5abe8e9da907fc9c": "96 subtrai 24, mas esquece as 2 ordens de Debinha e Helena dentro do bloco. Total 120 menos as 48 em que ficam juntas: 72.",
                         "opcao-98010bd9270f9b100b6214a2": "48 é o número em que ficam juntas. Total 120 menos as 48 em que ficam juntas: 72."
                       },
                       "explanation": "Total 120 menos as 48 em que ficam juntas: 72."
@@ -28508,7 +28508,7 @@
                       "commit": "e26917c48774e10cd3587b060056de831790f597",
                       "path": "apps/missao-saber/src/features/content/catalog.ts",
                       "sourceActivityId": "combinacoes-3-4",
-                      "sourceVersion": 1,
+                      "sourceVersion": 2,
                       "adaptationVersion": 1
                     }
                   }
@@ -28558,7 +28558,7 @@
                       "commit": "e26917c48774e10cd3587b060056de831790f597",
                       "path": "apps/missao-saber/src/features/content/catalog.ts",
                       "sourceActivityId": "combinacoes-3-5",
-                      "sourceVersion": 1,
+                      "sourceVersion": 2,
                       "adaptationVersion": 1
                     }
                   }
@@ -28617,7 +28617,7 @@
                       "commit": "e26917c48774e10cd3587b060056de831790f597",
                       "path": "apps/missao-saber/src/features/content/catalog.ts",
                       "sourceActivityId": "combinacoes-3-6",
-                      "sourceVersion": 1,
+                      "sourceVersion": 2,
                       "adaptationVersion": 1
                     }
                   }
@@ -28667,7 +28667,7 @@
                       "commit": "e26917c48774e10cd3587b060056de831790f597",
                       "path": "apps/missao-saber/src/features/content/catalog.ts",
                       "sourceActivityId": "combinacoes-3-7",
-                      "sourceVersion": 1,
+                      "sourceVersion": 2,
                       "adaptationVersion": 1
                     }
                   }
@@ -28726,7 +28726,7 @@
                       "commit": "e26917c48774e10cd3587b060056de831790f597",
                       "path": "apps/missao-saber/src/features/content/catalog.ts",
                       "sourceActivityId": "combinacoes-3-8",
-                      "sourceVersion": 1,
+                      "sourceVersion": 2,
                       "adaptationVersion": 1
                     }
                   }
@@ -28786,7 +28786,7 @@
                       "commit": "e26917c48774e10cd3587b060056de831790f597",
                       "path": "apps/missao-saber/src/features/content/catalog.ts",
                       "sourceActivityId": "combinacoes-3-9",
-                      "sourceVersion": 1,
+                      "sourceVersion": 2,
                       "adaptationVersion": 1
                     }
                   }
@@ -28834,7 +28834,7 @@
                       "commit": "e26917c48774e10cd3587b060056de831790f597",
                       "path": "apps/missao-saber/src/features/content/catalog.ts",
                       "sourceActivityId": "combinacoes-3-10",
-                      "sourceVersion": 1,
+                      "sourceVersion": 2,
                       "adaptationVersion": 1
                     }
                   }
@@ -32650,7 +32650,7 @@
     {
       "sourceNamespace": "informach.missao-saber.acervo",
       "key": "probabilidade-em-2",
-      "contentVersion": 103,
+      "contentVersion": 203,
       "content": {
         "title": "Contar para calcular",
         "description": "Usar combinações e permutações no cálculo de probabilidades.",
@@ -32836,7 +32836,7 @@
                       "commit": "e26917c48774e10cd3587b060056de831790f597",
                       "path": "apps/missao-saber/src/features/content/catalog.ts",
                       "sourceActivityId": "probabilidade-em-2-1",
-                      "sourceVersion": 1,
+                      "sourceVersion": 2,
                       "adaptationVersion": 1
                     }
                   }
@@ -32886,7 +32886,7 @@
                       "commit": "e26917c48774e10cd3587b060056de831790f597",
                       "path": "apps/missao-saber/src/features/content/catalog.ts",
                       "sourceActivityId": "probabilidade-em-2-2",
-                      "sourceVersion": 1,
+                      "sourceVersion": 2,
                       "adaptationVersion": 1
                     }
                   }
@@ -32909,7 +32909,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Cinco pessoas sentam em fila ao acaso. A probabilidade de Ana e Bia ficarem juntas é:",
+                    "prompt": "Cinco pessoas sentam em fila ao acaso. A probabilidade de Debinha e Helena ficarem juntas é:",
                     "hints": [
                       "Separe os dados da pergunta antes de calcular.",
                       "Retome a ideia da missão. Quando os resultados são muitos, conta-se com combinatória: favoráveis e possíveis pela mesma regra.",
@@ -32945,7 +32945,7 @@
                       "commit": "e26917c48774e10cd3587b060056de831790f597",
                       "path": "apps/missao-saber/src/features/content/catalog.ts",
                       "sourceActivityId": "probabilidade-em-2-3",
-                      "sourceVersion": 1,
+                      "sourceVersion": 2,
                       "adaptationVersion": 1
                     }
                   }
@@ -32995,7 +32995,7 @@
                       "commit": "e26917c48774e10cd3587b060056de831790f597",
                       "path": "apps/missao-saber/src/features/content/catalog.ts",
                       "sourceActivityId": "probabilidade-em-2-4",
-                      "sourceVersion": 1,
+                      "sourceVersion": 2,
                       "adaptationVersion": 1
                     }
                   }
@@ -33054,7 +33054,7 @@
                       "commit": "e26917c48774e10cd3587b060056de831790f597",
                       "path": "apps/missao-saber/src/features/content/catalog.ts",
                       "sourceActivityId": "probabilidade-em-2-5",
-                      "sourceVersion": 1,
+                      "sourceVersion": 2,
                       "adaptationVersion": 1
                     }
                   }
@@ -33104,7 +33104,7 @@
                       "commit": "e26917c48774e10cd3587b060056de831790f597",
                       "path": "apps/missao-saber/src/features/content/catalog.ts",
                       "sourceActivityId": "probabilidade-em-2-6",
-                      "sourceVersion": 1,
+                      "sourceVersion": 2,
                       "adaptationVersion": 1
                     }
                   }
@@ -33163,7 +33163,7 @@
                       "commit": "e26917c48774e10cd3587b060056de831790f597",
                       "path": "apps/missao-saber/src/features/content/catalog.ts",
                       "sourceActivityId": "probabilidade-em-2-7",
-                      "sourceVersion": 1,
+                      "sourceVersion": 2,
                       "adaptationVersion": 1
                     }
                   }
@@ -33213,7 +33213,7 @@
                       "commit": "e26917c48774e10cd3587b060056de831790f597",
                       "path": "apps/missao-saber/src/features/content/catalog.ts",
                       "sourceActivityId": "probabilidade-em-2-8",
-                      "sourceVersion": 1,
+                      "sourceVersion": 2,
                       "adaptationVersion": 1
                     }
                   }
@@ -33299,7 +33299,7 @@
                       "commit": "e26917c48774e10cd3587b060056de831790f597",
                       "path": "apps/missao-saber/src/features/content/catalog.ts",
                       "sourceActivityId": "probabilidade-em-2-1",
-                      "sourceVersion": 1,
+                      "sourceVersion": 2,
                       "adaptationVersion": 1
                     }
                   }
@@ -33349,7 +33349,7 @@
                       "commit": "e26917c48774e10cd3587b060056de831790f597",
                       "path": "apps/missao-saber/src/features/content/catalog.ts",
                       "sourceActivityId": "probabilidade-em-2-2",
-                      "sourceVersion": 1,
+                      "sourceVersion": 2,
                       "adaptationVersion": 1
                     }
                   }
@@ -33372,7 +33372,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Cinco pessoas sentam em fila ao acaso. A probabilidade de Ana e Bia ficarem juntas é:",
+                    "prompt": "Cinco pessoas sentam em fila ao acaso. A probabilidade de Debinha e Helena ficarem juntas é:",
                     "hints": [
                       "Separe os dados da pergunta antes de calcular.",
                       "Retome a ideia da missão. Quando os resultados são muitos, conta-se com combinatória: favoráveis e possíveis pela mesma regra.",
@@ -33408,7 +33408,7 @@
                       "commit": "e26917c48774e10cd3587b060056de831790f597",
                       "path": "apps/missao-saber/src/features/content/catalog.ts",
                       "sourceActivityId": "probabilidade-em-2-3",
-                      "sourceVersion": 1,
+                      "sourceVersion": 2,
                       "adaptationVersion": 1
                     }
                   }
@@ -33458,7 +33458,7 @@
                       "commit": "e26917c48774e10cd3587b060056de831790f597",
                       "path": "apps/missao-saber/src/features/content/catalog.ts",
                       "sourceActivityId": "probabilidade-em-2-4",
-                      "sourceVersion": 1,
+                      "sourceVersion": 2,
                       "adaptationVersion": 1
                     }
                   }
@@ -33517,7 +33517,7 @@
                       "commit": "e26917c48774e10cd3587b060056de831790f597",
                       "path": "apps/missao-saber/src/features/content/catalog.ts",
                       "sourceActivityId": "probabilidade-em-2-5",
-                      "sourceVersion": 1,
+                      "sourceVersion": 2,
                       "adaptationVersion": 1
                     }
                   }
@@ -33567,7 +33567,7 @@
                       "commit": "e26917c48774e10cd3587b060056de831790f597",
                       "path": "apps/missao-saber/src/features/content/catalog.ts",
                       "sourceActivityId": "probabilidade-em-2-6",
-                      "sourceVersion": 1,
+                      "sourceVersion": 2,
                       "adaptationVersion": 1
                     }
                   }
@@ -33626,7 +33626,7 @@
                       "commit": "e26917c48774e10cd3587b060056de831790f597",
                       "path": "apps/missao-saber/src/features/content/catalog.ts",
                       "sourceActivityId": "probabilidade-em-2-7",
-                      "sourceVersion": 1,
+                      "sourceVersion": 2,
                       "adaptationVersion": 1
                     }
                   }
@@ -33676,7 +33676,7 @@
                       "commit": "e26917c48774e10cd3587b060056de831790f597",
                       "path": "apps/missao-saber/src/features/content/catalog.ts",
                       "sourceActivityId": "probabilidade-em-2-8",
-                      "sourceVersion": 1,
+                      "sourceVersion": 2,
                       "adaptationVersion": 1
                     }
                   }

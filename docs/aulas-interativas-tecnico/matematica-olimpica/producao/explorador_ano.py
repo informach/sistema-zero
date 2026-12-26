@@ -103,6 +103,6 @@ AULAS_DO_ANO = [
     'Use primeiro a pista que só deixa um lugar; depois tire o que não combina com as outras. Um número é par quando dá para juntar tudo em duplas sem sobrar; se sobra um, é ímpar. Para saber quem fala a verdade, suponha um caso, confira todas as frases e veja se combina. Se não combinar, teste o próximo.',
     'Tabela de pistas, objetos para juntar em pares e frases para testar.',
     'Parar no primeiro caso sem conferir todas as pistas ou frases.',
-    _j('Três amigos escolheram uma cor cada um: azul, verde e roxo. Ana não escolheu azul. Beto escolheu verde. Qual é a cor de cada um?', 'Beto: verde. Ana não ficou com azul nem com verde: é roxo. Caio ficou com azul.', ['Usa primeiro a pista do Beto.', 'Confere que cada cor ficou com uma pessoa.']),
+    _j('Debinha, Dedé e Júlio escolheram cores diferentes entre azul, verde e roxo. A Debinha não escolheu azul. O Dedé escolheu verde. Qual é a cor de cada um?', 'O Dedé ficou com o verde. A Debinha não escolheu azul e o verde já foi escolhido. Ela ficou com o roxo. Sobrou o azul para o Júlio.', ['Usa primeiro a pista do Dedé.', 'Confere que cada cor ficou com uma pessoa.']),
     'Ler pistas curtas, com ajuda para a leitura se precisar.'),
 ]

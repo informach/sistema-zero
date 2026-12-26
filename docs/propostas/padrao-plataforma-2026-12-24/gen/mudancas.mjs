@@ -19,6 +19,7 @@ A Helena aprovou o visual e esta lista em 24/12/2026. A entrada no app segue o p
 - Na aula, o pedido de ajuda fica no pé, ao lado do botão de seguir, nas sete faixas.
 - "Como prefiro receber ajuda" continua no Arquiteto. "Meu diário" continua no Arquiteto e no Visionário.
 - No Realizador, Estúdio, Pinta, Molda e Pensa são os originais.
+- No Estúdio do Explorador, o jogo só começa quando a criança aperta Rodar (26/12/2026).
 - O Estúdio do Explorador tem Compartilhar e Enviar meu projeto. A Ponte começa no Inventor, e o Estúdio Pro, no Arquiteto.
 
 ## Início

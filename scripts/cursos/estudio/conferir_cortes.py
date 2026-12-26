@@ -45,6 +45,25 @@ def medir_silencios(video):
     )]
 
 
+def relatar_ritmo(silencios, cortes, duracao):
+    """Indique trechos para ouvir. Silêncio no áudio não distingue gesto, explicação e teste."""
+    for i, (de, ate) in enumerate(zip([0, *cortes], [*cortes, duracao]), 1):
+        # As margens de edição nas duas pontas de cada parte não entram na contagem.
+        internas = [(a, b) for a, b in silencios if de + 1.3 < a < b < ate - 1.3]
+        tempo = sum(b - a for a, b in internas)
+        unidade = "intervalo interno" if len(internas) == 1 else "intervalos internos"
+        print(f"  Parte {i} · {len(internas)} {unidade} de pelo menos 1 s · {tempo:.1f} s em silêncio")
+        grupo = []
+        for a, b in internas + [(float("inf"), float("inf"))]:
+            # Uma contagem também pode gerar essa sequência. É uma pista, sem reprovação automática.
+            if grupo and a - grupo[-1][1] > 6:
+                if len(grupo) >= 4:
+                    print(f"    Ouça de {max(de, grupo[0][0] - 3):.1f} a {min(ate, grupo[-1][1] + 3):.1f} s "
+                          f"· {len(grupo)} pausas próximas. Confira se a conversa está fluindo.")
+                grupo = []
+            grupo.append((a, b))
+
+
 def conferir(pasta, video=None, legenda=None, pacote=None):
     meta = json.loads((pasta / "unidade.json").read_bytes())
     video = video or pasta / "aula.mp4"
@@ -56,8 +75,9 @@ def conferir(pasta, video=None, legenda=None, pacote=None):
         raise ValueError("A legenda da entrega difere da montagem.")
     tempos = ler_legenda(legenda.read_text("utf-8-sig"), meta["duracao"])
     cortes = [p["inicio"] / meta["fps"] for p in meta["partes"][1:]]
-    silencios = medir_silencios(video) if cortes else []
+    silencios = medir_silencios(video)
     print(f"{meta['curso']} · aula {meta['aula']} · {len(tempos)} legendas")
+    relatar_ritmo(silencios, cortes, meta['duracao'])
     for t in cortes:
         inicio, fim = next(((a, b) for a, b in silencios if a <= t <= b), (t, t))
         margem = min(t - inicio, fim - t)

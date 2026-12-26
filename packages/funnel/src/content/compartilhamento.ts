@@ -3,7 +3,7 @@
 // "Pagamento" ou "oferta": o checkout de cada produto compartilha o MESMO texto da página de venda
 // (antes saía "Pagamento | …"). O <title> e a meta description de cada página continuam os dela.
 // Client-safe.
-import { schoolFunnels } from '../funnels/parent-school'
+import { standaloneCourseFunnels } from '../funnels/family-standalone-courses'
 import { FUNNELS, type FunnelDef } from '../funnels/registry'
 
 export interface TextoDeCompartilhamento {
@@ -13,7 +13,7 @@ export interface TextoDeCompartilhamento {
 
 export const COMPARTILHAMENTO: Readonly<Record<string, TextoDeCompartilhamento>> = {
   ...Object.fromEntries(
-    Object.values(schoolFunnels).map((f) => [
+    Object.values(standaloneCourseFunnels).map((f) => [
       f.key,
       { titulo: f.productName, descricao: f.seoDescription },
     ]),

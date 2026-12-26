@@ -19,9 +19,13 @@ export function resumirVagas(
     return { kind: 'cadastro' }
   return { kind: 'pacote', limite: item.profileCapacity, usadas: item.allocated, fim: item.endsAt }
 }
+export function pacoteLotado(vagas: VagasDoPacote) {
+  return vagas.usadas >= vagas.limite
+}
+
 export function textoDasVagas({ limite, usadas }: VagasDoPacote) {
-  const livres = Math.max(limite - usadas, 0)
-  if (!livres) return 'Todas as vagas do pacote estão em uso.'
+  const livres = limite - usadas
+  if (livres <= 0) return 'Todas as vagas do pacote estão em uso.'
   return livres === 1
     ? 'Seu pacote tem 1 vaga livre para uma criança.'
     : `Seu pacote tem ${livres} vagas livres para crianças.`

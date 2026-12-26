@@ -2,6 +2,9 @@
 
 Rode depois do gerar.ts: `python imprimir.py explorador familia professores`. Com problema em alguma
 página, nada é gravado e o programa sai com erro.
+
+Para olhar um trecho: `python imprimir.py --olhar construtor-9-16` confere as páginas e fotografa cada
+aula (as duas páginas lado a lado) em `.cache/apostilas/construtor-9-16-fotos/`.
 """
 import json
 import sys
@@ -80,15 +83,49 @@ def encosta(pdf):
                 for s in linha['spans']:
                     if s['text'].strip():
                         letras.append((s['bbox'][0], s['origin'][1] - s['size'] * 0.5, s['bbox'][2], s['origin'][1], s['text'].strip()))
-        riscos = [d['rect'] for d in pagina.get_drawings() if d['rect'].height < 1.6 and d['rect'].width > 120]
+        desenhos = [(d['rect'], d.get('fill') is not None and (d.get('fill_opacity') or 0) > 0.99) for d in pagina.get_drawings()]
+        riscos = [(k, r) for k, (r, _) in enumerate(desenhos) if r.height < 1.6 and r.width > 120]
         for i, a in enumerate(letras):
             for b in letras[i + 1 :]:
                 if min(a[2], b[2]) - max(a[0], b[0]) > 1.5 and min(a[3], b[3]) - max(a[1], b[1]) > 1:
                     erros.append(f'página {n}: texto sobre texto no PDF: "{a[4][:40]}" e "{b[4][:40]}"')
-            for r in riscos:
-                if min(a[2], r.x1) - max(a[0], r.x0) > 1.5 and a[1] - 1 < r.y0 < a[3]:
+            for k, r in riscos:
+                # A linha que passa por trás de um quadro cheio não aparece atrás do texto dele.
+                coberta = any(cheio and q.x0 <= a[0] and q.x1 >= a[2] and q.y0 <= r.y0 <= q.y1 for q, cheio in desenhos[k + 1 :])
+                if not coberta and min(a[2], r.x1) - max(a[0], r.x0) > 1.5 and a[1] - 1 < r.y0 < a[3]:
                     erros.append(f'página {n}: linha sobre o texto no PDF: "{a[4][:40]}"')
     return erros
+
+
+def olhar(nomes):
+    ruim = 0
+    with sync_playwright() as p:
+        navegador = p.chromium.launch(channel='chrome')
+        for nome in nomes:
+            pagina = abrir(navegador, nome, device_scale_factor=1.35)
+            erros = pagina.evaluate(CONFERE)
+            folhas = pagina.pdf(prefer_css_page_size=True, print_background=True)
+            erros += encosta(pymupdf.open(stream=folhas, filetype='pdf'))
+            for e in erros:
+                print(nome, e)
+            ruim += len(erros)
+            pasta = CACHE / f'{nome}-fotos'
+            pasta.mkdir(exist_ok=True)
+            for velha in pasta.glob('*.png'):
+                velha.unlink()
+            fotos = [Image.open(BytesIO(f.screenshot())).convert('RGB') for f in pagina.locator('.pagina').all()]
+            for i in range(0, len(fotos), 2):
+                par = fotos[i : i + 2]
+                folha = Image.new('RGB', (sum(f.width for f in par) + 16 * (len(par) - 1), par[0].height), '#8893a8')
+                x = 0
+                for f in par:
+                    folha.paste(f, (x, 0))
+                    x += f.width + 16
+                folha.save(pasta / f'{i // 2 + 1:02}.png')
+            print(nome, len(fotos), 'páginas em', pasta.relative_to(RAIZ).as_posix(), '·', len(erros), 'problemas')
+            pagina.close()
+        navegador.close()
+    return ruim
 
 
 def main(nomes):
@@ -127,4 +164,9 @@ def main(nomes):
 
 
 if __name__ == '__main__':
-    sys.exit(1 if main(sys.argv[1:] or ['explorador', 'familia', 'professores']) else 0)
+    pedido = sys.argv[1:]
+    if pedido[:1] == ['--olhar']:
+        sys.exit(1 if olhar(pedido[1:]) else 0)
+    if not pedido:
+        sys.exit('Diga quais: por exemplo, explorador familia professores.')
+    sys.exit(1 if main(pedido) else 0)

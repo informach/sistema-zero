@@ -1,5 +1,5 @@
 import { STANDALONE_COURSE_ACCESS } from '@sistemazero/core/course/standalone'
-// Oferta avulsa da Escola de Pais. A campanha mantém a validade própria.
+// Oferta avulsa do Família. A campanha mantém a validade própria.
 import {
   CURSO_PAIS_AUTISMO_SLUG,
   CURSO_PAIS_AUTISMO_TITULO,
@@ -30,7 +30,7 @@ const LANDING: FunnelLanding = {
 const CHECKOUT: FunnelCheckoutIntro = {
   titulo: 'Falta pouco para a primeira aula do curso',
   paragrafos: [
-    'Revise o valor, informe os seus dados e escolha a forma de pagamento. Depois da aprovação, o curso aparece no Sistema Zero Família, em Aprender, na Escola de Pais.',
+    'Revise o valor, informe os seus dados e escolha a forma de pagamento. Depois da aprovação, o curso aparece no Sistema Zero Família, em Aprender.',
   ],
 }
 
@@ -55,7 +55,7 @@ const OBRIGADO: FunnelObrigado = {
     },
     {
       titulo: 'Abra Aprender',
-      texto: 'O curso fica em Aprender, na Escola de Pais.',
+      texto: 'O curso fica em Aprender.',
     },
     {
       titulo: 'Assista no seu ritmo',
@@ -90,7 +90,7 @@ export const AUTISMO_FRUSTRACOES: FunnelDef = {
   },
   steps: { quiz: false, resultado: false, upsell: false, downsell: false },
   giftCourses: [CURSO_PAIS_AUTISMO_SLUG],
-  legal: { termos: TERMOS_CURSO_AUTISMO, termsVersion: 'curso-autismo-2026-12-23' },
+  legal: { termos: TERMOS_CURSO_AUTISMO, termsVersion: 'curso-autismo-2026-12-26' },
   content: {
     copy: PRODUTO,
     landing: LANDING,

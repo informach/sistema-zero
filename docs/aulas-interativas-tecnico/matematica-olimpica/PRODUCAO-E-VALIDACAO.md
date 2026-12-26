@@ -33,13 +33,16 @@ python $D/word.py construtor        # Word; mede no Word instalado e mantém um 
 
 `no-papel.json` guarda o que muda ao sair da tela: botões que não vão para a foto, desenhos que mostram só o começo de uma ferramenta (e por isso não vão) e as rodadas de montagem livre reescritas com números fixos.
 
-**As apostilas do Explorador, da família e de quem ensina** (`materiais/apostila.pdf` e `.docx`) têm gerador próprio. São duas páginas por aula, com os números, os desenhos e os exemplos do vídeo. A do Explorador traz a explicação, um engano comum, três perguntas e as respostas no fim: a criança lê e resolve sozinha. As dos adultos trazem a história da aula, as três ideias, dois casos para decidir e um quadro para a semana. O texto e os desenhos ficam em `aulas/*.ts`, escritos a partir do `curso-editorial.json`, dos roteiros e dos storyboards. Mudou uma aula desses três cursos? Corrija a página dela e refaça:
+**As apostilas do Faísca, do Explorador, da família e de quem ensina** (`materiais/apostila.pdf` e `.docx`) têm gerador próprio. São duas páginas por aula, com os números, os desenhos e os exemplos do vídeo. As dos alunos trazem a explicação, um engano comum, as perguntas do “Sua vez” e as respostas no fim: a criança lê e resolve sozinha. No Faísca, um adulto lê em voz alta e a criança aponta, conta e fala. As dos adultos trazem a história da aula, as três ideias, dois casos para decidir e um quadro para a semana. O texto e os desenhos ficam em `aulas/*.ts`, escritos a partir do `curso-editorial.json`, dos roteiros e dos storyboards. O jeito de escrever, o tamanho dos textos e a conferência estão em [COMO-ESCREVER.md](producao/apostilas/COMO-ESCREVER.md). Mudou uma aula? Corrija a página dela e refaça (o gerador para se o título não for igual ao do curso):
 
 ```bash
 A=docs/aulas-interativas-tecnico/matematica-olimpica/producao/apostilas
-bun $A/gerar.ts explorador          # ou familia, professores
+bun $A/gerar.ts explorador          # ou outra faixa, familia, professores
 python $A/imprimir.py explorador    # PDF, capa e fotos dos desenhos; não grava se algo passar da página ou encostar
 python $A/word.py explorador        # Word; mede no Word instalado e mantém a mesma numeração do PDF
+
+bun $A/gerar.ts explorador --aulas 9-16 && python $A/imprimir.py --olhar explorador-9-16   # só um trecho, com fotos
+bun $A/questoes.ts explorador 9-16   # as perguntas sem o gabarito, para outra pessoa resolver
 ```
 
 Depois de imprimir, olhe todas as páginas. A conferência automática pega texto fora da página, desenho pequeno e linha sobre texto, mas não pega um desenho errado.

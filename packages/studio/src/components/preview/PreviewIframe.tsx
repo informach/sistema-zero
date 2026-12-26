@@ -48,7 +48,6 @@ import { useDebounced } from '../../hooks/useDebounced'
 import {
   buildCenaArrumarRuntime,
   CENA_MONTAGEM,
-  codigoDoJogo,
 } from '../../official-extensions/cena-viva/arrumacaoAoVivo'
 import { preloadPlayModels } from '../../official-extensions/cena-viva/readyModels'
 import {
@@ -56,6 +55,7 @@ import {
   CENA_VIVA_HOLD_HINT,
 } from '../../official-extensions/cena-viva/stageHint'
 import {
+  codigoDoJogo,
   readCenaRunningLines,
   readCenaStageMessage,
 } from '../../official-extensions/cena-viva/stageRequests'

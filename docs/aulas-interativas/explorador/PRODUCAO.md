@@ -5,16 +5,30 @@ O [inventário](REVISAO-2026-12-25.md) conta 78 aulas em 11 cursos. Um vídeo de
 | Curso | Aulas | Estado |
 | --- | ---: | --- |
 | [Computação](computacao/producao-flat2d/REVISAO-DE-PRODUCAO.md) | 12 | 1 a 12 entregues para validação |
-| [Matemática olímpica](matematica-olimpica/producao-flat2d/REVISAO-DE-PRODUCAO.md) | 32 | 1 a 4 entregues para validação |
+| [Matemática olímpica](matematica-olimpica/producao-flat2d/REVISAO-DE-PRODUCAO.md) | 32 | 1 a 9 entregues para validação |
 | [Educação financeira](educacao-financeira/producao-flat2d/REVISAO-DE-PRODUCAO.md) | 19 | 1 a 19 entregues para validação |
-| O robô explorador | 1 | [Versão de 25/12 revisada](criacao-de-jogos/producao-flat2d/REVISAO-ROBO.md). Orientação de jogo ajustada na fonte |
-| Cadê o pássaro? | 2 | Conferir o MP4 prévio da 1 e produzir a 2 |
+| O robô explorador | 1 | [Ritmo e fala revistos em 26/12](criacao-de-jogos/producao-flat2d/REVISAO-ROBO.md). Orientação de jogo ajustada na fonte |
+| Cadê o pássaro? | 2 | Prévia de 24/12 arquivada no projeto de origem por excesso de pausas. Regravar a 1 com o roteiro atual e produzir a 2 |
 | O peixe vai e volta | 2 | A produzir |
 | Guarda estrelas | 2 | A produzir |
 | Decola foguete | 2 | A produzir |
 | O resgate do sapo | 2 | A produzir |
 | O foguete na mesa 3D | 2 | A produzir |
 | Meu jogo de explorador | 2 | A produzir |
+
+## Personagens nas aulas
+
+Use Helena, Júlio, Dedé e Debinha nos exemplos do Explorador. Zappy dá apoio. Uma colega ou um feirante podem aparecer pela função. Confira também os nomes nas artes, nos apelidos, nas opções do jogo, nas dicas, nas respostas e nas tarefas para casa. Mantenha a mesma pessoa do enunciado até a solução. Rode `python -B scripts/cursos/estudio/revisar.py` antes de gravar. A verificação detecta cinco nomes que já apareceram por engano. Ela não lê texto convertido em curvas dentro do desenho.
+
+Em 26/12 foram substituídos os MP4 e os pacotes editáveis de Computação 10 (garrafinha com flor, Helena) e 12 (conta da Debinha). A narração, o áudio completo e as legendas são idênticos aos da entrega anterior. Nos dois MP4 ouvi todas as partes e conferi os cortes e os diálogos após reabrir os editáveis. Os três testes de navegador das duas atividades passaram.
+
+Em Matemática 4, a corrida é da Debinha. Em 21, 22 e 23, a terceira opção é Helena. Em 32, as pistas ligam Debinha ao peixe, Dedé ao cachorro e Júlio ao gato. A escolha de cores da atividade para casa usa as mesmas pessoas. A correção na aula 4 está no desafio, sem mudança no MP4.
+
+## Conferência da narração em 26/12
+
+Revisei as 38 aulas entregues. São 12 de Computação, 19 de Educação Financeira, 6 de Matemática e O robô explorador. Conferi as bordas das 205 pausas em 97 partes. Em O robô explorador, a versão “Fala revisada” substitui “Ritmo revisto”. Ouvi o MP4 corrigido inteiro. Nas demais aulas, a escuta desta revisão foi por trechos, cobrindo as pausas da montagem.
+
+Para cada nova aula, confira a voz isolada e ouça o MP4 inteiro. Siga a [conferência da narração](../../../scripts/cursos/estudio/REVISAO-DAS-AULAS.md#6-voz-boca-e-efeitos). O comando `bun scripts/cursos/estudio/producao.ts conferir-pausas criacao-de-jogos-explorador 1` verifica o áudio local de uma aula já montada. Troque o curso e o número para verificar outra.
 
 ## Retomada em outra máquina
 

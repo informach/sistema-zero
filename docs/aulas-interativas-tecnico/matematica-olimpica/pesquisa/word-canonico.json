@@ -1,13 +1,5 @@
 [
   {
-    "course": "faisca",
-    "book": "apostila",
-    "arquivo": "docs\\aulas-interativas\\faisca\\matematica-olimpica\\materiais\\apostila.docx",
-    "paginasPlanejadas": 26,
-    "rodapeReservadoMm": 26,
-    "receita": "caderno-visual adaptado em OOXML; texto editável e capa ilustrada"
-  },
-  {
     "course": "explorador",
     "book": "cadernos-de-prova",
     "arquivo": "docs\\aulas-interativas\\explorador\\matematica-olimpica\\simulados\\cadernos-de-prova.docx",

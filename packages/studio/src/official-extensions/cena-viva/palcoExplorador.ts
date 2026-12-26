@@ -64,8 +64,9 @@ body{margin:0;background:#fff;color:var(--sz-ink);font-family:Nunito,system-ui,s
 .sz-palco__b:focus-visible{outline:3px solid var(--sz-ink);outline-offset:-6px}
 .sz-palco__b--rodar{--cor:${C.verde};--degrau:${C.verdeDegrau};--desenho:${desenho(BANDEIRA, '#fff')}}
 [data-sz-testar] .sz-palco__b--rodar{--contorno:inset 0 0 0 4px ${C.amarelo}}
-@media (prefers-reduced-motion:no-preference){[data-sz-testar] .sz-palco__b--rodar{animation:sz-testar 1.2s ease-in-out infinite}}
-@keyframes sz-testar{50%{scale:1.05}}
+/* A bandeira pulsa sem mover o alvo do toque. */
+@media (prefers-reduced-motion:no-preference){[data-sz-testar] .sz-palco__b--rodar::before{animation:sz-testar 1.2s ease-in-out infinite}}
+@keyframes sz-testar{50%{scale:1.16}}
 .sz-palco__b--parar{--cor:${C.vermelho};--degrau:${C.vermelhoDegrau};--desenho:${desenho(QUADRADO, '#fff')}}
 .sz-palco__b--comeco{--cor:#fff;--degrau:var(--sz-card-step);--contorno:0 0 0 2px var(--sz-line);box-shadow:var(--contorno),0 5px 0 2px var(--degrau);color:var(--sz-action)}
 .sz-palco__b--comeco::before{background:currentColor;mask:${desenho(VOLTA, '#000')} center/contain no-repeat}

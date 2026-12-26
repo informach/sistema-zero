@@ -8966,7 +8966,7 @@
     {
       "sourceNamespace": "informach.missao-saber.acervo",
       "key": "logica-n2-1",
-      "contentVersion": 103,
+      "contentVersion": 203,
       "content": {
         "title": "Verdade, mentira e contradição",
         "description": "Testar hipóteses em frases de verdade e mentira até sobrar uma consistente.",
@@ -9146,7 +9146,7 @@
                       "commit": "e26917c48774e10cd3587b060056de831790f597",
                       "path": "apps/missao-saber/src/features/content/catalog.ts",
                       "sourceActivityId": "logica-n2-1-1",
-                      "sourceVersion": 1,
+                      "sourceVersion": 2,
                       "adaptationVersion": 1
                     }
                   }
@@ -9169,22 +9169,22 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Ana diz: 'Bia mente'. Bia diz: 'Ana e eu dizemos a verdade'. Quem diz a verdade?",
+                    "prompt": "Debinha diz: 'Helena mente'. Helena diz: 'Debinha e eu dizemos a verdade'. Quem diz a verdade?",
                     "hints": [
                       "Separe os dados da pergunta antes de calcular.",
                       "Retome a ideia da missão. Quando alguém pode mentir, suponha uma hipótese e siga as consequências: se aparecer uma contradição, a hipótese cai.",
-                      "Confira cada etapa. Se Bia dissesse a verdade, Ana também diria, mas Ana afirma que Bia mente: contradição. Então Bia mente e Ana acerta."
+                      "Confira cada etapa. Se Helena dissesse a verdade, Debinha também diria, mas Debinha afirma que Helena mente: contradição. Então Helena mente e Debinha acerta."
                     ],
                     "kind": "choice",
                     "config": {
                       "choices": [
                         {
-                          "id": "opcao-56e6e397c1eae24a8a1b3da2",
-                          "label": "Só Bia"
+                          "id": "opcao-e0a4273c576912e28e82c7cc",
+                          "label": "Só Helena"
                         },
                         {
-                          "id": "opcao-9fed655e3a61fa2f0dad7256",
-                          "label": "Só Ana"
+                          "id": "opcao-bcb6f153012aa53273c9f115",
+                          "label": "Só Debinha"
                         },
                         {
                           "id": "opcao-057f6f1e7bb82219db34ffc5",
@@ -9193,19 +9193,19 @@
                       ]
                     },
                     "solution": {
-                      "answerId": "opcao-9fed655e3a61fa2f0dad7256",
+                      "answerId": "opcao-bcb6f153012aa53273c9f115",
                       "feedbackByChoiceId": {
-                        "opcao-56e6e397c1eae24a8a1b3da2": "Se só Bia dissesse a verdade, a frase dela exigiria que Ana também dissesse. Se Bia dissesse a verdade, Ana também diria, mas Ana afirma que Bia mente: contradição. Então Bia mente e Ana acerta.",
-                        "opcao-057f6f1e7bb82219db34ffc5": "Se as duas dissessem a verdade, a frase de Ana seria falsa. Se Bia dissesse a verdade, Ana também diria, mas Ana afirma que Bia mente: contradição. Então Bia mente e Ana acerta."
+                        "opcao-e0a4273c576912e28e82c7cc": "Se só Helena dissesse a verdade, a frase dela exigiria que Debinha também dissesse. Se Helena dissesse a verdade, Debinha também diria, mas Debinha afirma que Helena mente: contradição. Então Helena mente e Debinha acerta.",
+                        "opcao-057f6f1e7bb82219db34ffc5": "Se as duas dissessem a verdade, a frase de Debinha seria falsa. Se Helena dissesse a verdade, Debinha também diria, mas Debinha afirma que Helena mente: contradição. Então Helena mente e Debinha acerta."
                       },
-                      "explanation": "Se Bia dissesse a verdade, Ana também diria, mas Ana afirma que Bia mente: contradição. Então Bia mente e Ana acerta."
+                      "explanation": "Se Helena dissesse a verdade, Debinha também diria, mas Debinha afirma que Helena mente: contradição. Então Helena mente e Debinha acerta."
                     },
                     "provenance": {
                       "repository": "informach/informach-apps",
                       "commit": "e26917c48774e10cd3587b060056de831790f597",
                       "path": "apps/missao-saber/src/features/content/catalog.ts",
                       "sourceActivityId": "logica-n2-1-2",
-                      "sourceVersion": 1,
+                      "sourceVersion": 2,
                       "adaptationVersion": 1
                     }
                   }
@@ -9264,7 +9264,7 @@
                       "commit": "e26917c48774e10cd3587b060056de831790f597",
                       "path": "apps/missao-saber/src/features/content/catalog.ts",
                       "sourceActivityId": "logica-n2-1-3",
-                      "sourceVersion": 1,
+                      "sourceVersion": 2,
                       "adaptationVersion": 1
                     }
                   }
@@ -9314,7 +9314,7 @@
                       "commit": "e26917c48774e10cd3587b060056de831790f597",
                       "path": "apps/missao-saber/src/features/content/catalog.ts",
                       "sourceActivityId": "logica-n2-1-4",
-                      "sourceVersion": 1,
+                      "sourceVersion": 2,
                       "adaptationVersion": 1
                     }
                   }
@@ -9337,43 +9337,43 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Um detetive tem três suspeitos e sabe que exatamente um deles mente. Léo diz: 'Foi Max'. Max diz: 'Não fui eu'. Nina diz: 'Foi Léo'. Quem é o culpado?",
+                    "prompt": "Um detetive tem três suspeitos e sabe que exatamente um deles mente. Dedé diz: 'Foi Júlio'. Júlio diz: 'Não fui eu'. Debinha diz: 'Foi Dedé'. Quem é o culpado?",
                     "hints": [
                       "Separe os dados da pergunta antes de calcular.",
                       "Retome a ideia da missão. Quando alguém pode mentir, suponha uma hipótese e siga as consequências: se aparecer uma contradição, a hipótese cai.",
-                      "Confira cada etapa. Léo e Max se contradizem, então o único mentiroso está entre eles e Nina fala a verdade: o culpado é Léo. Confere: Léo mente, Max e Nina falam a verdade."
+                      "Confira cada etapa. Dedé e Júlio se contradizem, então o único mentiroso está entre eles e Debinha fala a verdade: o culpado é Dedé. Confere: Dedé mente, Júlio e Debinha falam a verdade."
                     ],
                     "kind": "choice",
                     "config": {
                       "choices": [
                         {
-                          "id": "opcao-a1a5936d3b0f8a69fd62c91e",
-                          "label": "Max"
+                          "id": "opcao-00b0aacd724027dc243e92f0",
+                          "label": "Júlio"
                         },
                         {
-                          "id": "opcao-d0b6e705c11c35cdc3c79c22",
-                          "label": "Léo"
+                          "id": "opcao-3978e7fbefdcadbc4c7d3f35",
+                          "label": "Dedé"
                         },
                         {
-                          "id": "opcao-675fc69c860d25e14fcf1889",
-                          "label": "Nina"
+                          "id": "opcao-7c63e598b3f9e4ea7259ec88",
+                          "label": "Debinha"
                         }
                       ]
                     },
                     "solution": {
-                      "answerId": "opcao-d0b6e705c11c35cdc3c79c22",
+                      "answerId": "opcao-3978e7fbefdcadbc4c7d3f35",
                       "feedbackByChoiceId": {
-                        "opcao-a1a5936d3b0f8a69fd62c91e": "Se fosse Max, Max e Nina estariam mentindo: dois mentirosos. Léo e Max se contradizem, então o único mentiroso está entre eles e Nina fala a verdade: o culpado é Léo. Confere: Léo mente, Max e Nina falam a verdade.",
-                        "opcao-675fc69c860d25e14fcf1889": "Se fosse Nina, Léo e Nina estariam mentindo: dois mentirosos. Léo e Max se contradizem, então o único mentiroso está entre eles e Nina fala a verdade: o culpado é Léo. Confere: Léo mente, Max e Nina falam a verdade."
+                        "opcao-00b0aacd724027dc243e92f0": "Se fosse Júlio, Júlio e Debinha estariam mentindo: dois mentirosos. Dedé e Júlio se contradizem, então o único mentiroso está entre eles e Debinha fala a verdade: o culpado é Dedé. Confere: Dedé mente, Júlio e Debinha falam a verdade.",
+                        "opcao-7c63e598b3f9e4ea7259ec88": "Se fosse Debinha, Dedé e Debinha estariam mentindo: dois mentirosos. Dedé e Júlio se contradizem, então o único mentiroso está entre eles e Debinha fala a verdade: o culpado é Dedé. Confere: Dedé mente, Júlio e Debinha falam a verdade."
                       },
-                      "explanation": "Léo e Max se contradizem, então o único mentiroso está entre eles e Nina fala a verdade: o culpado é Léo. Confere: Léo mente, Max e Nina falam a verdade."
+                      "explanation": "Dedé e Júlio se contradizem, então o único mentiroso está entre eles e Debinha fala a verdade: o culpado é Dedé. Confere: Dedé mente, Júlio e Debinha falam a verdade."
                     },
                     "provenance": {
                       "repository": "informach/informach-apps",
                       "commit": "e26917c48774e10cd3587b060056de831790f597",
                       "path": "apps/missao-saber/src/features/content/catalog.ts",
                       "sourceActivityId": "logica-n2-1-5",
-                      "sourceVersion": 1,
+                      "sourceVersion": 2,
                       "adaptationVersion": 1
                     }
                   }
@@ -9432,7 +9432,7 @@
                       "commit": "e26917c48774e10cd3587b060056de831790f597",
                       "path": "apps/missao-saber/src/features/content/catalog.ts",
                       "sourceActivityId": "logica-n2-1-6",
-                      "sourceVersion": 1,
+                      "sourceVersion": 2,
                       "adaptationVersion": 1
                     }
                   }
@@ -9491,7 +9491,7 @@
                       "commit": "e26917c48774e10cd3587b060056de831790f597",
                       "path": "apps/missao-saber/src/features/content/catalog.ts",
                       "sourceActivityId": "logica-n2-1-7",
-                      "sourceVersion": 1,
+                      "sourceVersion": 2,
                       "adaptationVersion": 1
                     }
                   }
@@ -9550,7 +9550,7 @@
                       "commit": "e26917c48774e10cd3587b060056de831790f597",
                       "path": "apps/missao-saber/src/features/content/catalog.ts",
                       "sourceActivityId": "logica-n2-1-8",
-                      "sourceVersion": 1,
+                      "sourceVersion": 2,
                       "adaptationVersion": 1
                     }
                   }
@@ -9636,7 +9636,7 @@
                       "commit": "e26917c48774e10cd3587b060056de831790f597",
                       "path": "apps/missao-saber/src/features/content/catalog.ts",
                       "sourceActivityId": "logica-n2-1-1",
-                      "sourceVersion": 1,
+                      "sourceVersion": 2,
                       "adaptationVersion": 1
                     }
                   }
@@ -9659,22 +9659,22 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Ana diz: 'Bia mente'. Bia diz: 'Ana e eu dizemos a verdade'. Quem diz a verdade?",
+                    "prompt": "Debinha diz: 'Helena mente'. Helena diz: 'Debinha e eu dizemos a verdade'. Quem diz a verdade?",
                     "hints": [
                       "Separe os dados da pergunta antes de calcular.",
                       "Retome a ideia da missão. Quando alguém pode mentir, suponha uma hipótese e siga as consequências: se aparecer uma contradição, a hipótese cai.",
-                      "Confira cada etapa. Se Bia dissesse a verdade, Ana também diria, mas Ana afirma que Bia mente: contradição. Então Bia mente e Ana acerta."
+                      "Confira cada etapa. Se Helena dissesse a verdade, Debinha também diria, mas Debinha afirma que Helena mente: contradição. Então Helena mente e Debinha acerta."
                     ],
                     "kind": "choice",
                     "config": {
                       "choices": [
                         {
-                          "id": "opcao-56e6e397c1eae24a8a1b3da2",
-                          "label": "Só Bia"
+                          "id": "opcao-e0a4273c576912e28e82c7cc",
+                          "label": "Só Helena"
                         },
                         {
-                          "id": "opcao-9fed655e3a61fa2f0dad7256",
-                          "label": "Só Ana"
+                          "id": "opcao-bcb6f153012aa53273c9f115",
+                          "label": "Só Debinha"
                         },
                         {
                           "id": "opcao-057f6f1e7bb82219db34ffc5",
@@ -9683,19 +9683,19 @@
                       ]
                     },
                     "solution": {
-                      "answerId": "opcao-9fed655e3a61fa2f0dad7256",
+                      "answerId": "opcao-bcb6f153012aa53273c9f115",
                       "feedbackByChoiceId": {
-                        "opcao-56e6e397c1eae24a8a1b3da2": "Se só Bia dissesse a verdade, a frase dela exigiria que Ana também dissesse. Se Bia dissesse a verdade, Ana também diria, mas Ana afirma que Bia mente: contradição. Então Bia mente e Ana acerta.",
-                        "opcao-057f6f1e7bb82219db34ffc5": "Se as duas dissessem a verdade, a frase de Ana seria falsa. Se Bia dissesse a verdade, Ana também diria, mas Ana afirma que Bia mente: contradição. Então Bia mente e Ana acerta."
+                        "opcao-e0a4273c576912e28e82c7cc": "Se só Helena dissesse a verdade, a frase dela exigiria que Debinha também dissesse. Se Helena dissesse a verdade, Debinha também diria, mas Debinha afirma que Helena mente: contradição. Então Helena mente e Debinha acerta.",
+                        "opcao-057f6f1e7bb82219db34ffc5": "Se as duas dissessem a verdade, a frase de Debinha seria falsa. Se Helena dissesse a verdade, Debinha também diria, mas Debinha afirma que Helena mente: contradição. Então Helena mente e Debinha acerta."
                       },
-                      "explanation": "Se Bia dissesse a verdade, Ana também diria, mas Ana afirma que Bia mente: contradição. Então Bia mente e Ana acerta."
+                      "explanation": "Se Helena dissesse a verdade, Debinha também diria, mas Debinha afirma que Helena mente: contradição. Então Helena mente e Debinha acerta."
                     },
                     "provenance": {
                       "repository": "informach/informach-apps",
                       "commit": "e26917c48774e10cd3587b060056de831790f597",
                       "path": "apps/missao-saber/src/features/content/catalog.ts",
                       "sourceActivityId": "logica-n2-1-2",
-                      "sourceVersion": 1,
+                      "sourceVersion": 2,
                       "adaptationVersion": 1
                     }
                   }
@@ -9754,7 +9754,7 @@
                       "commit": "e26917c48774e10cd3587b060056de831790f597",
                       "path": "apps/missao-saber/src/features/content/catalog.ts",
                       "sourceActivityId": "logica-n2-1-3",
-                      "sourceVersion": 1,
+                      "sourceVersion": 2,
                       "adaptationVersion": 1
                     }
                   }
@@ -9804,7 +9804,7 @@
                       "commit": "e26917c48774e10cd3587b060056de831790f597",
                       "path": "apps/missao-saber/src/features/content/catalog.ts",
                       "sourceActivityId": "logica-n2-1-4",
-                      "sourceVersion": 1,
+                      "sourceVersion": 2,
                       "adaptationVersion": 1
                     }
                   }
@@ -9827,43 +9827,43 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Um detetive tem três suspeitos e sabe que exatamente um deles mente. Léo diz: 'Foi Max'. Max diz: 'Não fui eu'. Nina diz: 'Foi Léo'. Quem é o culpado?",
+                    "prompt": "Um detetive tem três suspeitos e sabe que exatamente um deles mente. Dedé diz: 'Foi Júlio'. Júlio diz: 'Não fui eu'. Debinha diz: 'Foi Dedé'. Quem é o culpado?",
                     "hints": [
                       "Separe os dados da pergunta antes de calcular.",
                       "Retome a ideia da missão. Quando alguém pode mentir, suponha uma hipótese e siga as consequências: se aparecer uma contradição, a hipótese cai.",
-                      "Confira cada etapa. Léo e Max se contradizem, então o único mentiroso está entre eles e Nina fala a verdade: o culpado é Léo. Confere: Léo mente, Max e Nina falam a verdade."
+                      "Confira cada etapa. Dedé e Júlio se contradizem, então o único mentiroso está entre eles e Debinha fala a verdade: o culpado é Dedé. Confere: Dedé mente, Júlio e Debinha falam a verdade."
                     ],
                     "kind": "choice",
                     "config": {
                       "choices": [
                         {
-                          "id": "opcao-a1a5936d3b0f8a69fd62c91e",
-                          "label": "Max"
+                          "id": "opcao-00b0aacd724027dc243e92f0",
+                          "label": "Júlio"
                         },
                         {
-                          "id": "opcao-d0b6e705c11c35cdc3c79c22",
-                          "label": "Léo"
+                          "id": "opcao-3978e7fbefdcadbc4c7d3f35",
+                          "label": "Dedé"
                         },
                         {
-                          "id": "opcao-675fc69c860d25e14fcf1889",
-                          "label": "Nina"
+                          "id": "opcao-7c63e598b3f9e4ea7259ec88",
+                          "label": "Debinha"
                         }
                       ]
                     },
                     "solution": {
-                      "answerId": "opcao-d0b6e705c11c35cdc3c79c22",
+                      "answerId": "opcao-3978e7fbefdcadbc4c7d3f35",
                       "feedbackByChoiceId": {
-                        "opcao-a1a5936d3b0f8a69fd62c91e": "Se fosse Max, Max e Nina estariam mentindo: dois mentirosos. Léo e Max se contradizem, então o único mentiroso está entre eles e Nina fala a verdade: o culpado é Léo. Confere: Léo mente, Max e Nina falam a verdade.",
-                        "opcao-675fc69c860d25e14fcf1889": "Se fosse Nina, Léo e Nina estariam mentindo: dois mentirosos. Léo e Max se contradizem, então o único mentiroso está entre eles e Nina fala a verdade: o culpado é Léo. Confere: Léo mente, Max e Nina falam a verdade."
+                        "opcao-00b0aacd724027dc243e92f0": "Se fosse Júlio, Júlio e Debinha estariam mentindo: dois mentirosos. Dedé e Júlio se contradizem, então o único mentiroso está entre eles e Debinha fala a verdade: o culpado é Dedé. Confere: Dedé mente, Júlio e Debinha falam a verdade.",
+                        "opcao-7c63e598b3f9e4ea7259ec88": "Se fosse Debinha, Dedé e Debinha estariam mentindo: dois mentirosos. Dedé e Júlio se contradizem, então o único mentiroso está entre eles e Debinha fala a verdade: o culpado é Dedé. Confere: Dedé mente, Júlio e Debinha falam a verdade."
                       },
-                      "explanation": "Léo e Max se contradizem, então o único mentiroso está entre eles e Nina fala a verdade: o culpado é Léo. Confere: Léo mente, Max e Nina falam a verdade."
+                      "explanation": "Dedé e Júlio se contradizem, então o único mentiroso está entre eles e Debinha fala a verdade: o culpado é Dedé. Confere: Dedé mente, Júlio e Debinha falam a verdade."
                     },
                     "provenance": {
                       "repository": "informach/informach-apps",
                       "commit": "e26917c48774e10cd3587b060056de831790f597",
                       "path": "apps/missao-saber/src/features/content/catalog.ts",
                       "sourceActivityId": "logica-n2-1-5",
-                      "sourceVersion": 1,
+                      "sourceVersion": 2,
                       "adaptationVersion": 1
                     }
                   }
@@ -9922,7 +9922,7 @@
                       "commit": "e26917c48774e10cd3587b060056de831790f597",
                       "path": "apps/missao-saber/src/features/content/catalog.ts",
                       "sourceActivityId": "logica-n2-1-6",
-                      "sourceVersion": 1,
+                      "sourceVersion": 2,
                       "adaptationVersion": 1
                     }
                   }
@@ -9981,7 +9981,7 @@
                       "commit": "e26917c48774e10cd3587b060056de831790f597",
                       "path": "apps/missao-saber/src/features/content/catalog.ts",
                       "sourceActivityId": "logica-n2-1-7",
-                      "sourceVersion": 1,
+                      "sourceVersion": 2,
                       "adaptationVersion": 1
                     }
                   }
@@ -10040,7 +10040,7 @@
                       "commit": "e26917c48774e10cd3587b060056de831790f597",
                       "path": "apps/missao-saber/src/features/content/catalog.ts",
                       "sourceActivityId": "logica-n2-1-8",
-                      "sourceVersion": 1,
+                      "sourceVersion": 2,
                       "adaptationVersion": 1
                     }
                   }
@@ -10112,7 +10112,7 @@
     {
       "sourceNamespace": "informach.missao-saber.acervo",
       "key": "logica-n2-2",
-      "contentVersion": 103,
+      "contentVersion": 203,
       "content": {
         "title": "Tabelas de possibilidades",
         "description": "Organizar pistas em uma tabela e eliminar até restar uma configuração.",
@@ -10262,43 +10262,43 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Três amigos, Caio, Duda e Eli, têm um cachorro, um gato e um peixe, um animal cada. Caio não tem o gato, Duda tem o peixe. Quem tem o gato?",
+                    "prompt": "Três pessoas, Dedé, Debinha e Júlio, têm um cachorro, um gato e um peixe, um animal cada. Dedé não tem o gato, Debinha tem o peixe. Quem tem o gato?",
                     "hints": [
                       "Separe os dados da pergunta antes de calcular.",
                       "Retome a ideia da missão. Quando há várias pessoas e várias características, uma tabela com X e V evita esquecer pistas.",
-                      "Confira cada etapa. Duda tem o peixe; Caio não tem o gato, então tem o cachorro; sobra o gato para Eli."
+                      "Confira cada etapa. Debinha tem o peixe; Dedé não tem o gato, então tem o cachorro; sobra o gato para Júlio."
                     ],
                     "kind": "choice",
                     "config": {
                       "choices": [
                         {
-                          "id": "opcao-46570d94c61cc921fa76ca1a",
-                          "label": "Duda"
+                          "id": "opcao-7c63e598b3f9e4ea7259ec88",
+                          "label": "Debinha"
                         },
                         {
-                          "id": "opcao-0e7122a2e3cc889bf4c02edb",
-                          "label": "Caio"
+                          "id": "opcao-3978e7fbefdcadbc4c7d3f35",
+                          "label": "Dedé"
                         },
                         {
-                          "id": "opcao-8d6d4f52ee2db64142fab11d",
-                          "label": "Eli"
+                          "id": "opcao-00b0aacd724027dc243e92f0",
+                          "label": "Júlio"
                         }
                       ]
                     },
                     "solution": {
-                      "answerId": "opcao-8d6d4f52ee2db64142fab11d",
+                      "answerId": "opcao-00b0aacd724027dc243e92f0",
                       "feedbackByChoiceId": {
-                        "opcao-46570d94c61cc921fa76ca1a": "Duda tem o peixe. Duda tem o peixe; Caio não tem o gato, então tem o cachorro; sobra o gato para Eli.",
-                        "opcao-0e7122a2e3cc889bf4c02edb": "A pista diz que Caio não tem o gato. Duda tem o peixe; Caio não tem o gato, então tem o cachorro; sobra o gato para Eli."
+                        "opcao-7c63e598b3f9e4ea7259ec88": "Debinha tem o peixe. Debinha tem o peixe; Dedé não tem o gato, então tem o cachorro; sobra o gato para Júlio.",
+                        "opcao-3978e7fbefdcadbc4c7d3f35": "A pista diz que Dedé não tem o gato. Debinha tem o peixe; Dedé não tem o gato, então tem o cachorro; sobra o gato para Júlio."
                       },
-                      "explanation": "Duda tem o peixe; Caio não tem o gato, então tem o cachorro; sobra o gato para Eli."
+                      "explanation": "Debinha tem o peixe; Dedé não tem o gato, então tem o cachorro; sobra o gato para Júlio."
                     },
                     "provenance": {
                       "repository": "informach/informach-apps",
                       "commit": "e26917c48774e10cd3587b060056de831790f597",
                       "path": "apps/missao-saber/src/features/content/catalog.ts",
                       "sourceActivityId": "logica-n2-2-1",
-                      "sourceVersion": 1,
+                      "sourceVersion": 2,
                       "adaptationVersion": 1
                     }
                   }
@@ -10357,7 +10357,7 @@
                       "commit": "e26917c48774e10cd3587b060056de831790f597",
                       "path": "apps/missao-saber/src/features/content/catalog.ts",
                       "sourceActivityId": "logica-n2-2-2",
-                      "sourceVersion": 1,
+                      "sourceVersion": 2,
                       "adaptationVersion": 1
                     }
                   }
@@ -10380,43 +10380,43 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Em uma corrida, Ana chegou antes de Bia, Bia não foi a última, e Caio chegou depois de Dani. Se são quatro corredores, quem chegou por último?",
+                    "prompt": "Em uma corrida, Debinha chegou antes de Helena, Helena não foi a última, e Dedé chegou depois de Júlio. Se são quatro corredores, quem chegou por último?",
                     "hints": [
                       "Separe os dados da pergunta antes de calcular.",
                       "Retome a ideia da missão. Quando há várias pessoas e várias características, uma tabela com X e V evita esquecer pistas.",
-                      "Confira cada etapa. Bia não é a última e Ana está antes dela; Caio está depois de Dani. Só Caio pode ser o último."
+                      "Confira cada etapa. Helena não é a última e Debinha está antes dela; Dedé está depois de Júlio. Só Dedé pode ser o último."
                     ],
                     "kind": "choice",
                     "config": {
                       "choices": [
                         {
-                          "id": "opcao-209b552bda702ca854d65044",
-                          "label": "Bia"
+                          "id": "opcao-be991096d386adb5bf7ad819",
+                          "label": "Helena"
                         },
                         {
-                          "id": "opcao-0e7122a2e3cc889bf4c02edb",
-                          "label": "Caio"
+                          "id": "opcao-3978e7fbefdcadbc4c7d3f35",
+                          "label": "Dedé"
                         },
                         {
-                          "id": "opcao-7062f3b64753f86b6c0507d8",
-                          "label": "Dani"
+                          "id": "opcao-00b0aacd724027dc243e92f0",
+                          "label": "Júlio"
                         }
                       ]
                     },
                     "solution": {
-                      "answerId": "opcao-0e7122a2e3cc889bf4c02edb",
+                      "answerId": "opcao-3978e7fbefdcadbc4c7d3f35",
                       "feedbackByChoiceId": {
-                        "opcao-209b552bda702ca854d65044": "A pista diz que Bia não foi a última. Bia não é a última e Ana está antes dela; Caio está depois de Dani. Só Caio pode ser o último.",
-                        "opcao-7062f3b64753f86b6c0507d8": "Dani chegou antes de Caio, então não é a última. Bia não é a última e Ana está antes dela; Caio está depois de Dani. Só Caio pode ser o último."
+                        "opcao-be991096d386adb5bf7ad819": "A pista diz que Helena não foi a última. Helena não é a última e Debinha está antes dela; Dedé está depois de Júlio. Só Dedé pode ser o último.",
+                        "opcao-00b0aacd724027dc243e92f0": "Júlio chegou antes de Dedé, então não é o último. Helena não é a última e Debinha está antes dela; Dedé está depois de Júlio. Só Dedé pode ser o último."
                       },
-                      "explanation": "Bia não é a última e Ana está antes dela; Caio está depois de Dani. Só Caio pode ser o último."
+                      "explanation": "Helena não é a última e Debinha está antes dela; Dedé está depois de Júlio. Só Dedé pode ser o último."
                     },
                     "provenance": {
                       "repository": "informach/informach-apps",
                       "commit": "e26917c48774e10cd3587b060056de831790f597",
                       "path": "apps/missao-saber/src/features/content/catalog.ts",
                       "sourceActivityId": "logica-n2-2-3",
-                      "sourceVersion": 1,
+                      "sourceVersion": 2,
                       "adaptationVersion": 1
                     }
                   }
@@ -10466,7 +10466,7 @@
                       "commit": "e26917c48774e10cd3587b060056de831790f597",
                       "path": "apps/missao-saber/src/features/content/catalog.ts",
                       "sourceActivityId": "logica-n2-2-4",
-                      "sourceVersion": 1,
+                      "sourceVersion": 2,
                       "adaptationVersion": 1
                     }
                   }
@@ -10525,7 +10525,7 @@
                       "commit": "e26917c48774e10cd3587b060056de831790f597",
                       "path": "apps/missao-saber/src/features/content/catalog.ts",
                       "sourceActivityId": "logica-n2-2-5",
-                      "sourceVersion": 1,
+                      "sourceVersion": 2,
                       "adaptationVersion": 1
                     }
                   }
@@ -10584,7 +10584,7 @@
                       "commit": "e26917c48774e10cd3587b060056de831790f597",
                       "path": "apps/missao-saber/src/features/content/catalog.ts",
                       "sourceActivityId": "logica-n2-2-6",
-                      "sourceVersion": 1,
+                      "sourceVersion": 2,
                       "adaptationVersion": 1
                     }
                   }
@@ -10607,11 +10607,11 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Cinco pessoas sentam em uma mesa redonda. Ana está imediatamente à esquerda de Bia e imediatamente à direita de Caio. Quem está imediatamente à direita de Ana?",
+                    "prompt": "Cinco pessoas sentam em uma mesa redonda. Debinha está imediatamente à esquerda de Helena e imediatamente à direita de Dedé. Quem está imediatamente à direita de Debinha?",
                     "hints": [
                       "Separe os dados da pergunta antes de calcular.",
                       "Retome a ideia da missão. Quando há várias pessoas e várias características, uma tabela com X e V evita esquecer pistas.",
-                      "Confira cada etapa. 'Ana à esquerda de Bia' significa que Bia está à direita de Ana; 'à direita de Caio' põe Caio à esquerda de Ana."
+                      "Confira cada etapa. 'Debinha à esquerda de Helena' significa que Helena está à direita de Debinha; 'à direita de Dedé' põe Dedé à esquerda de Debinha."
                     ],
                     "kind": "choice",
                     "config": {
@@ -10621,29 +10621,29 @@
                           "label": "Não dá para saber"
                         },
                         {
-                          "id": "opcao-209b552bda702ca854d65044",
-                          "label": "Bia"
+                          "id": "opcao-be991096d386adb5bf7ad819",
+                          "label": "Helena"
                         },
                         {
-                          "id": "opcao-0e7122a2e3cc889bf4c02edb",
-                          "label": "Caio"
+                          "id": "opcao-3978e7fbefdcadbc4c7d3f35",
+                          "label": "Dedé"
                         }
                       ]
                     },
                     "solution": {
-                      "answerId": "opcao-209b552bda702ca854d65044",
+                      "answerId": "opcao-be991096d386adb5bf7ad819",
                       "feedbackByChoiceId": {
-                        "opcao-dcc403340a5aaa5a98cbdf04": "As duas pistas determinam os vizinhos de Ana. 'Ana à esquerda de Bia' significa que Bia está à direita de Ana; 'à direita de Caio' põe Caio à esquerda de Ana.",
-                        "opcao-0e7122a2e3cc889bf4c02edb": "Caio está à esquerda de Ana. 'Ana à esquerda de Bia' significa que Bia está à direita de Ana; 'à direita de Caio' põe Caio à esquerda de Ana."
+                        "opcao-dcc403340a5aaa5a98cbdf04": "As duas pistas determinam os vizinhos de Debinha. 'Debinha à esquerda de Helena' significa que Helena está à direita de Debinha; 'à direita de Dedé' põe Dedé à esquerda de Debinha.",
+                        "opcao-3978e7fbefdcadbc4c7d3f35": "Dedé está à esquerda de Debinha. 'Debinha à esquerda de Helena' significa que Helena está à direita de Debinha; 'à direita de Dedé' põe Dedé à esquerda de Debinha."
                       },
-                      "explanation": "'Ana à esquerda de Bia' significa que Bia está à direita de Ana; 'à direita de Caio' põe Caio à esquerda de Ana."
+                      "explanation": "'Debinha à esquerda de Helena' significa que Helena está à direita de Debinha; 'à direita de Dedé' põe Dedé à esquerda de Debinha."
                     },
                     "provenance": {
                       "repository": "informach/informach-apps",
                       "commit": "e26917c48774e10cd3587b060056de831790f597",
                       "path": "apps/missao-saber/src/features/content/catalog.ts",
                       "sourceActivityId": "logica-n2-2-7",
-                      "sourceVersion": 1,
+                      "sourceVersion": 2,
                       "adaptationVersion": 1
                     }
                   }
@@ -10666,11 +10666,11 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Em um torneio de 4 jogadores, cada um jogou contra os outros uma vez, sem empates. Ana venceu 3 partidas e Bia venceu 2. Quantas partidas Caio e Dani venceram juntos?",
+                    "prompt": "Em um torneio de 4 jogadores, cada um jogou contra os outros uma vez, sem empates. Debinha venceu 3 partidas e Helena venceu 2. Quantas partidas Dedé e Júlio venceram juntos?",
                     "hints": [
                       "Separe os dados da pergunta antes de calcular.",
                       "Retome a ideia da missão. Quando há várias pessoas e várias características, uma tabela com X e V evita esquecer pistas.",
-                      "Confira cada etapa. São 6 partidas; 3 + 2 = 5 vitórias já contadas; sobra 1 para Caio e Dani juntos."
+                      "Confira cada etapa. São 6 partidas; 3 + 2 = 5 vitórias já contadas; sobra 1 para Dedé e Júlio juntos."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -10686,14 +10686,14 @@
                           "feedback": "O total de vitórias é 6, uma por partida."
                         }
                       ],
-                      "explanation": "São 6 partidas; 3 + 2 = 5 vitórias já contadas; sobra 1 para Caio e Dani juntos."
+                      "explanation": "São 6 partidas; 3 + 2 = 5 vitórias já contadas; sobra 1 para Dedé e Júlio juntos."
                     },
                     "provenance": {
                       "repository": "informach/informach-apps",
                       "commit": "e26917c48774e10cd3587b060056de831790f597",
                       "path": "apps/missao-saber/src/features/content/catalog.ts",
                       "sourceActivityId": "logica-n2-2-8",
-                      "sourceVersion": 1,
+                      "sourceVersion": 2,
                       "adaptationVersion": 1
                     }
                   }
@@ -10743,43 +10743,43 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Três amigos, Caio, Duda e Eli, têm um cachorro, um gato e um peixe, um animal cada. Caio não tem o gato, Duda tem o peixe. Quem tem o gato?",
+                    "prompt": "Três pessoas, Dedé, Debinha e Júlio, têm um cachorro, um gato e um peixe, um animal cada. Dedé não tem o gato, Debinha tem o peixe. Quem tem o gato?",
                     "hints": [
                       "Separe os dados da pergunta antes de calcular.",
                       "Retome a ideia da missão. Quando há várias pessoas e várias características, uma tabela com X e V evita esquecer pistas.",
-                      "Confira cada etapa. Duda tem o peixe; Caio não tem o gato, então tem o cachorro; sobra o gato para Eli."
+                      "Confira cada etapa. Debinha tem o peixe; Dedé não tem o gato, então tem o cachorro; sobra o gato para Júlio."
                     ],
                     "kind": "choice",
                     "config": {
                       "choices": [
                         {
-                          "id": "opcao-46570d94c61cc921fa76ca1a",
-                          "label": "Duda"
+                          "id": "opcao-7c63e598b3f9e4ea7259ec88",
+                          "label": "Debinha"
                         },
                         {
-                          "id": "opcao-0e7122a2e3cc889bf4c02edb",
-                          "label": "Caio"
+                          "id": "opcao-3978e7fbefdcadbc4c7d3f35",
+                          "label": "Dedé"
                         },
                         {
-                          "id": "opcao-8d6d4f52ee2db64142fab11d",
-                          "label": "Eli"
+                          "id": "opcao-00b0aacd724027dc243e92f0",
+                          "label": "Júlio"
                         }
                       ]
                     },
                     "solution": {
-                      "answerId": "opcao-8d6d4f52ee2db64142fab11d",
+                      "answerId": "opcao-00b0aacd724027dc243e92f0",
                       "feedbackByChoiceId": {
-                        "opcao-46570d94c61cc921fa76ca1a": "Duda tem o peixe. Duda tem o peixe; Caio não tem o gato, então tem o cachorro; sobra o gato para Eli.",
-                        "opcao-0e7122a2e3cc889bf4c02edb": "A pista diz que Caio não tem o gato. Duda tem o peixe; Caio não tem o gato, então tem o cachorro; sobra o gato para Eli."
+                        "opcao-7c63e598b3f9e4ea7259ec88": "Debinha tem o peixe. Debinha tem o peixe; Dedé não tem o gato, então tem o cachorro; sobra o gato para Júlio.",
+                        "opcao-3978e7fbefdcadbc4c7d3f35": "A pista diz que Dedé não tem o gato. Debinha tem o peixe; Dedé não tem o gato, então tem o cachorro; sobra o gato para Júlio."
                       },
-                      "explanation": "Duda tem o peixe; Caio não tem o gato, então tem o cachorro; sobra o gato para Eli."
+                      "explanation": "Debinha tem o peixe; Dedé não tem o gato, então tem o cachorro; sobra o gato para Júlio."
                     },
                     "provenance": {
                       "repository": "informach/informach-apps",
                       "commit": "e26917c48774e10cd3587b060056de831790f597",
                       "path": "apps/missao-saber/src/features/content/catalog.ts",
                       "sourceActivityId": "logica-n2-2-1",
-                      "sourceVersion": 1,
+                      "sourceVersion": 2,
                       "adaptationVersion": 1
                     }
                   }
@@ -10838,7 +10838,7 @@
                       "commit": "e26917c48774e10cd3587b060056de831790f597",
                       "path": "apps/missao-saber/src/features/content/catalog.ts",
                       "sourceActivityId": "logica-n2-2-2",
-                      "sourceVersion": 1,
+                      "sourceVersion": 2,
                       "adaptationVersion": 1
                     }
                   }
@@ -10861,43 +10861,43 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Em uma corrida, Ana chegou antes de Bia, Bia não foi a última, e Caio chegou depois de Dani. Se são quatro corredores, quem chegou por último?",
+                    "prompt": "Em uma corrida, Debinha chegou antes de Helena, Helena não foi a última, e Dedé chegou depois de Júlio. Se são quatro corredores, quem chegou por último?",
                     "hints": [
                       "Separe os dados da pergunta antes de calcular.",
                       "Retome a ideia da missão. Quando há várias pessoas e várias características, uma tabela com X e V evita esquecer pistas.",
-                      "Confira cada etapa. Bia não é a última e Ana está antes dela; Caio está depois de Dani. Só Caio pode ser o último."
+                      "Confira cada etapa. Helena não é a última e Debinha está antes dela; Dedé está depois de Júlio. Só Dedé pode ser o último."
                     ],
                     "kind": "choice",
                     "config": {
                       "choices": [
                         {
-                          "id": "opcao-209b552bda702ca854d65044",
-                          "label": "Bia"
+                          "id": "opcao-be991096d386adb5bf7ad819",
+                          "label": "Helena"
                         },
                         {
-                          "id": "opcao-0e7122a2e3cc889bf4c02edb",
-                          "label": "Caio"
+                          "id": "opcao-3978e7fbefdcadbc4c7d3f35",
+                          "label": "Dedé"
                         },
                         {
-                          "id": "opcao-7062f3b64753f86b6c0507d8",
-                          "label": "Dani"
+                          "id": "opcao-00b0aacd724027dc243e92f0",
+                          "label": "Júlio"
                         }
                       ]
                     },
                     "solution": {
-                      "answerId": "opcao-0e7122a2e3cc889bf4c02edb",
+                      "answerId": "opcao-3978e7fbefdcadbc4c7d3f35",
                       "feedbackByChoiceId": {
-                        "opcao-209b552bda702ca854d65044": "A pista diz que Bia não foi a última. Bia não é a última e Ana está antes dela; Caio está depois de Dani. Só Caio pode ser o último.",
-                        "opcao-7062f3b64753f86b6c0507d8": "Dani chegou antes de Caio, então não é a última. Bia não é a última e Ana está antes dela; Caio está depois de Dani. Só Caio pode ser o último."
+                        "opcao-be991096d386adb5bf7ad819": "A pista diz que Helena não foi a última. Helena não é a última e Debinha está antes dela; Dedé está depois de Júlio. Só Dedé pode ser o último.",
+                        "opcao-00b0aacd724027dc243e92f0": "Júlio chegou antes de Dedé, então não é o último. Helena não é a última e Debinha está antes dela; Dedé está depois de Júlio. Só Dedé pode ser o último."
                       },
-                      "explanation": "Bia não é a última e Ana está antes dela; Caio está depois de Dani. Só Caio pode ser o último."
+                      "explanation": "Helena não é a última e Debinha está antes dela; Dedé está depois de Júlio. Só Dedé pode ser o último."
                     },
                     "provenance": {
                       "repository": "informach/informach-apps",
                       "commit": "e26917c48774e10cd3587b060056de831790f597",
                       "path": "apps/missao-saber/src/features/content/catalog.ts",
                       "sourceActivityId": "logica-n2-2-3",
-                      "sourceVersion": 1,
+                      "sourceVersion": 2,
                       "adaptationVersion": 1
                     }
                   }
@@ -10947,7 +10947,7 @@
                       "commit": "e26917c48774e10cd3587b060056de831790f597",
                       "path": "apps/missao-saber/src/features/content/catalog.ts",
                       "sourceActivityId": "logica-n2-2-4",
-                      "sourceVersion": 1,
+                      "sourceVersion": 2,
                       "adaptationVersion": 1
                     }
                   }
@@ -11006,7 +11006,7 @@
                       "commit": "e26917c48774e10cd3587b060056de831790f597",
                       "path": "apps/missao-saber/src/features/content/catalog.ts",
                       "sourceActivityId": "logica-n2-2-5",
-                      "sourceVersion": 1,
+                      "sourceVersion": 2,
                       "adaptationVersion": 1
                     }
                   }
@@ -11065,7 +11065,7 @@
                       "commit": "e26917c48774e10cd3587b060056de831790f597",
                       "path": "apps/missao-saber/src/features/content/catalog.ts",
                       "sourceActivityId": "logica-n2-2-6",
-                      "sourceVersion": 1,
+                      "sourceVersion": 2,
                       "adaptationVersion": 1
                     }
                   }
@@ -11088,11 +11088,11 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Cinco pessoas sentam em uma mesa redonda. Ana está imediatamente à esquerda de Bia e imediatamente à direita de Caio. Quem está imediatamente à direita de Ana?",
+                    "prompt": "Cinco pessoas sentam em uma mesa redonda. Debinha está imediatamente à esquerda de Helena e imediatamente à direita de Dedé. Quem está imediatamente à direita de Debinha?",
                     "hints": [
                       "Separe os dados da pergunta antes de calcular.",
                       "Retome a ideia da missão. Quando há várias pessoas e várias características, uma tabela com X e V evita esquecer pistas.",
-                      "Confira cada etapa. 'Ana à esquerda de Bia' significa que Bia está à direita de Ana; 'à direita de Caio' põe Caio à esquerda de Ana."
+                      "Confira cada etapa. 'Debinha à esquerda de Helena' significa que Helena está à direita de Debinha; 'à direita de Dedé' põe Dedé à esquerda de Debinha."
                     ],
                     "kind": "choice",
                     "config": {
@@ -11102,29 +11102,29 @@
                           "label": "Não dá para saber"
                         },
                         {
-                          "id": "opcao-209b552bda702ca854d65044",
-                          "label": "Bia"
+                          "id": "opcao-be991096d386adb5bf7ad819",
+                          "label": "Helena"
                         },
                         {
-                          "id": "opcao-0e7122a2e3cc889bf4c02edb",
-                          "label": "Caio"
+                          "id": "opcao-3978e7fbefdcadbc4c7d3f35",
+                          "label": "Dedé"
                         }
                       ]
                     },
                     "solution": {
-                      "answerId": "opcao-209b552bda702ca854d65044",
+                      "answerId": "opcao-be991096d386adb5bf7ad819",
                       "feedbackByChoiceId": {
-                        "opcao-dcc403340a5aaa5a98cbdf04": "As duas pistas determinam os vizinhos de Ana. 'Ana à esquerda de Bia' significa que Bia está à direita de Ana; 'à direita de Caio' põe Caio à esquerda de Ana.",
-                        "opcao-0e7122a2e3cc889bf4c02edb": "Caio está à esquerda de Ana. 'Ana à esquerda de Bia' significa que Bia está à direita de Ana; 'à direita de Caio' põe Caio à esquerda de Ana."
+                        "opcao-dcc403340a5aaa5a98cbdf04": "As duas pistas determinam os vizinhos de Debinha. 'Debinha à esquerda de Helena' significa que Helena está à direita de Debinha; 'à direita de Dedé' põe Dedé à esquerda de Debinha.",
+                        "opcao-3978e7fbefdcadbc4c7d3f35": "Dedé está à esquerda de Debinha. 'Debinha à esquerda de Helena' significa que Helena está à direita de Debinha; 'à direita de Dedé' põe Dedé à esquerda de Debinha."
                       },
-                      "explanation": "'Ana à esquerda de Bia' significa que Bia está à direita de Ana; 'à direita de Caio' põe Caio à esquerda de Ana."
+                      "explanation": "'Debinha à esquerda de Helena' significa que Helena está à direita de Debinha; 'à direita de Dedé' põe Dedé à esquerda de Debinha."
                     },
                     "provenance": {
                       "repository": "informach/informach-apps",
                       "commit": "e26917c48774e10cd3587b060056de831790f597",
                       "path": "apps/missao-saber/src/features/content/catalog.ts",
                       "sourceActivityId": "logica-n2-2-7",
-                      "sourceVersion": 1,
+                      "sourceVersion": 2,
                       "adaptationVersion": 1
                     }
                   }
@@ -11147,11 +11147,11 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Em um torneio de 4 jogadores, cada um jogou contra os outros uma vez, sem empates. Ana venceu 3 partidas e Bia venceu 2. Quantas partidas Caio e Dani venceram juntos?",
+                    "prompt": "Em um torneio de 4 jogadores, cada um jogou contra os outros uma vez, sem empates. Debinha venceu 3 partidas e Helena venceu 2. Quantas partidas Dedé e Júlio venceram juntos?",
                     "hints": [
                       "Separe os dados da pergunta antes de calcular.",
                       "Retome a ideia da missão. Quando há várias pessoas e várias características, uma tabela com X e V evita esquecer pistas.",
-                      "Confira cada etapa. São 6 partidas; 3 + 2 = 5 vitórias já contadas; sobra 1 para Caio e Dani juntos."
+                      "Confira cada etapa. São 6 partidas; 3 + 2 = 5 vitórias já contadas; sobra 1 para Dedé e Júlio juntos."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -11167,14 +11167,14 @@
                           "feedback": "O total de vitórias é 6, uma por partida."
                         }
                       ],
-                      "explanation": "São 6 partidas; 3 + 2 = 5 vitórias já contadas; sobra 1 para Caio e Dani juntos."
+                      "explanation": "São 6 partidas; 3 + 2 = 5 vitórias já contadas; sobra 1 para Dedé e Júlio juntos."
                     },
                     "provenance": {
                       "repository": "informach/informach-apps",
                       "commit": "e26917c48774e10cd3587b060056de831790f597",
                       "path": "apps/missao-saber/src/features/content/catalog.ts",
                       "sourceActivityId": "logica-n2-2-8",
-                      "sourceVersion": 1,
+                      "sourceVersion": 2,
                       "adaptationVersion": 1
                     }
                   }
@@ -11246,7 +11246,7 @@
     {
       "sourceNamespace": "informach.missao-saber.acervo",
       "key": "logica-n2-3",
-      "contentVersion": 103,
+      "contentVersion": 203,
       "content": {
         "title": "Dedução em cadeia",
         "description": "Encadear implicações e usar o que é impossível para achar o que é certo.",
@@ -11450,7 +11450,7 @@
                       "commit": "e26917c48774e10cd3587b060056de831790f597",
                       "path": "apps/missao-saber/src/features/content/catalog.ts",
                       "sourceActivityId": "logica-n2-3-1",
-                      "sourceVersion": 1,
+                      "sourceVersion": 2,
                       "adaptationVersion": 1
                     }
                   }
@@ -11473,7 +11473,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Sabe-se que: se Pedro estuda, passa; Pedro não passou. Então:",
+                    "prompt": "Sabe-se que: se Dedé estuda, passa; Dedé não passou. Então:",
                     "hints": [
                       "Separe os dados da pergunta antes de calcular.",
                       "Retome a ideia da missão. Uma pista leva a outra.",
@@ -11483,24 +11483,24 @@
                     "config": {
                       "choices": [
                         {
-                          "id": "opcao-698ae0a478542f954b4c2683",
-                          "label": "Pedro não estudou"
+                          "id": "opcao-cf80ed83e7082a174f7824e3",
+                          "label": "Dedé não estudou"
                         },
                         {
                           "id": "opcao-4feb4cae8123115432790764",
                           "label": "Não dá para concluir nada"
                         },
                         {
-                          "id": "opcao-221aef92222a7e684139c081",
-                          "label": "Pedro estudou, mas a prova era difícil"
+                          "id": "opcao-bb0ef08ca999743ecb6f6d1d",
+                          "label": "Dedé estudou, mas a prova era difícil"
                         }
                       ]
                     },
                     "solution": {
-                      "answerId": "opcao-698ae0a478542f954b4c2683",
+                      "answerId": "opcao-cf80ed83e7082a174f7824e3",
                       "feedbackByChoiceId": {
                         "opcao-4feb4cae8123115432790764": "A contrapositiva permite concluir. Se tivesse estudado, teria passado; como não passou, não estudou.",
-                        "opcao-221aef92222a7e684139c081": "A frase garante que estudar leva a passar; não passar exclui ter estudado. Se tivesse estudado, teria passado; como não passou, não estudou."
+                        "opcao-bb0ef08ca999743ecb6f6d1d": "A frase garante que estudar leva a passar; não passar exclui ter estudado. Se tivesse estudado, teria passado; como não passou, não estudou."
                       },
                       "explanation": "Se tivesse estudado, teria passado; como não passou, não estudou."
                     },
@@ -11509,7 +11509,7 @@
                       "commit": "e26917c48774e10cd3587b060056de831790f597",
                       "path": "apps/missao-saber/src/features/content/catalog.ts",
                       "sourceActivityId": "logica-n2-3-2",
-                      "sourceVersion": 1,
+                      "sourceVersion": 2,
                       "adaptationVersion": 1
                     }
                   }
@@ -11559,7 +11559,7 @@
                       "commit": "e26917c48774e10cd3587b060056de831790f597",
                       "path": "apps/missao-saber/src/features/content/catalog.ts",
                       "sourceActivityId": "logica-n2-3-3",
-                      "sourceVersion": 1,
+                      "sourceVersion": 2,
                       "adaptationVersion": 1
                     }
                   }
@@ -11582,7 +11582,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Todos os alunos de uma turma que jogam xadrez também jogam damas. João joga damas. Podemos concluir que:",
+                    "prompt": "Todos os alunos de uma turma que jogam xadrez também jogam damas. Dedé joga damas. Podemos concluir que:",
                     "hints": [
                       "Separe os dados da pergunta antes de calcular.",
                       "Retome a ideia da missão. Uma pista leva a outra.",
@@ -11592,24 +11592,24 @@
                     "config": {
                       "choices": [
                         {
-                          "id": "opcao-c1fe7db8fc258991b44a8fcd",
-                          "label": "João não joga xadrez"
+                          "id": "opcao-a3b326b71cd0b530d3e3dc12",
+                          "label": "Dedé não joga xadrez"
                         },
                         {
-                          "id": "opcao-c868cea886d7071458b09a29",
-                          "label": "João joga xadrez"
+                          "id": "opcao-e6560d15f8aec25544e7d511",
+                          "label": "Dedé joga xadrez"
                         },
                         {
-                          "id": "opcao-833b4d5be235f151fecf6588",
-                          "label": "Nada sobre João jogar xadrez"
+                          "id": "opcao-e28d18b98207983bd1e9a18c",
+                          "label": "Nada sobre Dedé jogar xadrez"
                         }
                       ]
                     },
                     "solution": {
-                      "answerId": "opcao-833b4d5be235f151fecf6588",
+                      "answerId": "opcao-e28d18b98207983bd1e9a18c",
                       "feedbackByChoiceId": {
-                        "opcao-c1fe7db8fc258991b44a8fcd": "Nada impede João de jogar os dois. A regra só diz que xadrez implica damas; damas não implica xadrez.",
-                        "opcao-c868cea886d7071458b09a29": "Jogar damas é consequência, não causa, de jogar xadrez. A regra só diz que xadrez implica damas; damas não implica xadrez."
+                        "opcao-a3b326b71cd0b530d3e3dc12": "Nada impede Dedé de jogar os dois. A regra só diz que xadrez implica damas; damas não implica xadrez.",
+                        "opcao-e6560d15f8aec25544e7d511": "Jogar damas é consequência, não causa, de jogar xadrez. A regra só diz que xadrez implica damas; damas não implica xadrez."
                       },
                       "explanation": "A regra só diz que xadrez implica damas; damas não implica xadrez."
                     },
@@ -11618,7 +11618,7 @@
                       "commit": "e26917c48774e10cd3587b060056de831790f597",
                       "path": "apps/missao-saber/src/features/content/catalog.ts",
                       "sourceActivityId": "logica-n2-3-4",
-                      "sourceVersion": 1,
+                      "sourceVersion": 2,
                       "adaptationVersion": 1
                     }
                   }
@@ -11668,7 +11668,7 @@
                       "commit": "e26917c48774e10cd3587b060056de831790f597",
                       "path": "apps/missao-saber/src/features/content/catalog.ts",
                       "sourceActivityId": "logica-n2-3-5",
-                      "sourceVersion": 1,
+                      "sourceVersion": 2,
                       "adaptationVersion": 1
                     }
                   }
@@ -11727,7 +11727,7 @@
                       "commit": "e26917c48774e10cd3587b060056de831790f597",
                       "path": "apps/missao-saber/src/features/content/catalog.ts",
                       "sourceActivityId": "logica-n2-3-6",
-                      "sourceVersion": 1,
+                      "sourceVersion": 2,
                       "adaptationVersion": 1
                     }
                   }
@@ -11750,11 +11750,11 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Cinco amigos têm idades diferentes, entre 10 e 14 anos. Bia é mais velha que Caio e mais nova que Ana. Dani é a mais nova. Se Eli tem 12 anos, quantos anos tem Bia?",
+                    "prompt": "Cinco plantas têm alturas diferentes: 10, 11, 12, 13 e 14 centímetros. A rosa é mais alta que o cravo e mais baixa que o lírio. A margarida é a mais baixa. Se a violeta tem 12 centímetros, quantos centímetros tem a rosa?",
                     "hints": [
                       "Separe os dados da pergunta antes de calcular.",
                       "Retome a ideia da missão. Uma pista leva a outra.",
-                      "Confira cada etapa. Dani tem 10. Ana > Bia > Caio, com Eli em 12; as idades 11, 13 e 14 vão para Caio, Bia e Ana nessa ordem: Bia tem 13."
+                      "Confira cada etapa. A margarida tem 10. Lírio > rosa > cravo, com a violeta em 12; as alturas 11, 13 e 14 vão para o cravo, a rosa e o lírio, nessa ordem: a rosa tem 13."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -11767,17 +11767,17 @@
                       "misreads": [
                         {
                           "value": 12,
-                          "feedback": "12 é a idade de Eli; as idades são todas diferentes."
+                          "feedback": "12 é a altura da violeta; as alturas são todas diferentes."
                         }
                       ],
-                      "explanation": "Dani tem 10. Ana > Bia > Caio, com Eli em 12; as idades 11, 13 e 14 vão para Caio, Bia e Ana nessa ordem: Bia tem 13."
+                      "explanation": "A margarida tem 10. Lírio > rosa > cravo, com a violeta em 12; as alturas 11, 13 e 14 vão para o cravo, a rosa e o lírio, nessa ordem: a rosa tem 13."
                     },
                     "provenance": {
                       "repository": "informach/informach-apps",
                       "commit": "e26917c48774e10cd3587b060056de831790f597",
                       "path": "apps/missao-saber/src/features/content/catalog.ts",
                       "sourceActivityId": "logica-n2-3-7",
-                      "sourceVersion": 1,
+                      "sourceVersion": 2,
                       "adaptationVersion": 1
                     }
                   }
@@ -11836,7 +11836,7 @@
                       "commit": "e26917c48774e10cd3587b060056de831790f597",
                       "path": "apps/missao-saber/src/features/content/catalog.ts",
                       "sourceActivityId": "logica-n2-3-8",
-                      "sourceVersion": 1,
+                      "sourceVersion": 2,
                       "adaptationVersion": 1
                     }
                   }
@@ -11896,7 +11896,7 @@
                       "commit": "e26917c48774e10cd3587b060056de831790f597",
                       "path": "apps/missao-saber/src/features/content/catalog.ts",
                       "sourceActivityId": "logica-n2-3-9",
-                      "sourceVersion": 1,
+                      "sourceVersion": 2,
                       "adaptationVersion": 1
                     }
                   }
@@ -11944,7 +11944,7 @@
                       "commit": "e26917c48774e10cd3587b060056de831790f597",
                       "path": "apps/missao-saber/src/features/content/catalog.ts",
                       "sourceActivityId": "logica-n2-3-10",
-                      "sourceVersion": 1,
+                      "sourceVersion": 2,
                       "adaptationVersion": 1
                     }
                   }
@@ -12030,7 +12030,7 @@
                       "commit": "e26917c48774e10cd3587b060056de831790f597",
                       "path": "apps/missao-saber/src/features/content/catalog.ts",
                       "sourceActivityId": "logica-n2-3-1",
-                      "sourceVersion": 1,
+                      "sourceVersion": 2,
                       "adaptationVersion": 1
                     }
                   }
@@ -12053,7 +12053,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Sabe-se que: se Pedro estuda, passa; Pedro não passou. Então:",
+                    "prompt": "Sabe-se que: se Dedé estuda, passa; Dedé não passou. Então:",
                     "hints": [
                       "Separe os dados da pergunta antes de calcular.",
                       "Retome a ideia da missão. Uma pista leva a outra.",
@@ -12063,24 +12063,24 @@
                     "config": {
                       "choices": [
                         {
-                          "id": "opcao-698ae0a478542f954b4c2683",
-                          "label": "Pedro não estudou"
+                          "id": "opcao-cf80ed83e7082a174f7824e3",
+                          "label": "Dedé não estudou"
                         },
                         {
                           "id": "opcao-4feb4cae8123115432790764",
                           "label": "Não dá para concluir nada"
                         },
                         {
-                          "id": "opcao-221aef92222a7e684139c081",
-                          "label": "Pedro estudou, mas a prova era difícil"
+                          "id": "opcao-bb0ef08ca999743ecb6f6d1d",
+                          "label": "Dedé estudou, mas a prova era difícil"
                         }
                       ]
                     },
                     "solution": {
-                      "answerId": "opcao-698ae0a478542f954b4c2683",
+                      "answerId": "opcao-cf80ed83e7082a174f7824e3",
                       "feedbackByChoiceId": {
                         "opcao-4feb4cae8123115432790764": "A contrapositiva permite concluir. Se tivesse estudado, teria passado; como não passou, não estudou.",
-                        "opcao-221aef92222a7e684139c081": "A frase garante que estudar leva a passar; não passar exclui ter estudado. Se tivesse estudado, teria passado; como não passou, não estudou."
+                        "opcao-bb0ef08ca999743ecb6f6d1d": "A frase garante que estudar leva a passar; não passar exclui ter estudado. Se tivesse estudado, teria passado; como não passou, não estudou."
                       },
                       "explanation": "Se tivesse estudado, teria passado; como não passou, não estudou."
                     },
@@ -12089,7 +12089,7 @@
                       "commit": "e26917c48774e10cd3587b060056de831790f597",
                       "path": "apps/missao-saber/src/features/content/catalog.ts",
                       "sourceActivityId": "logica-n2-3-2",
-                      "sourceVersion": 1,
+                      "sourceVersion": 2,
                       "adaptationVersion": 1
                     }
                   }
@@ -12139,7 +12139,7 @@
                       "commit": "e26917c48774e10cd3587b060056de831790f597",
                       "path": "apps/missao-saber/src/features/content/catalog.ts",
                       "sourceActivityId": "logica-n2-3-3",
-                      "sourceVersion": 1,
+                      "sourceVersion": 2,
                       "adaptationVersion": 1
                     }
                   }
@@ -12162,7 +12162,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Todos os alunos de uma turma que jogam xadrez também jogam damas. João joga damas. Podemos concluir que:",
+                    "prompt": "Todos os alunos de uma turma que jogam xadrez também jogam damas. Dedé joga damas. Podemos concluir que:",
                     "hints": [
                       "Separe os dados da pergunta antes de calcular.",
                       "Retome a ideia da missão. Uma pista leva a outra.",
@@ -12172,24 +12172,24 @@
                     "config": {
                       "choices": [
                         {
-                          "id": "opcao-c1fe7db8fc258991b44a8fcd",
-                          "label": "João não joga xadrez"
+                          "id": "opcao-a3b326b71cd0b530d3e3dc12",
+                          "label": "Dedé não joga xadrez"
                         },
                         {
-                          "id": "opcao-c868cea886d7071458b09a29",
-                          "label": "João joga xadrez"
+                          "id": "opcao-e6560d15f8aec25544e7d511",
+                          "label": "Dedé joga xadrez"
                         },
                         {
-                          "id": "opcao-833b4d5be235f151fecf6588",
-                          "label": "Nada sobre João jogar xadrez"
+                          "id": "opcao-e28d18b98207983bd1e9a18c",
+                          "label": "Nada sobre Dedé jogar xadrez"
                         }
                       ]
                     },
                     "solution": {
-                      "answerId": "opcao-833b4d5be235f151fecf6588",
+                      "answerId": "opcao-e28d18b98207983bd1e9a18c",
                       "feedbackByChoiceId": {
-                        "opcao-c1fe7db8fc258991b44a8fcd": "Nada impede João de jogar os dois. A regra só diz que xadrez implica damas; damas não implica xadrez.",
-                        "opcao-c868cea886d7071458b09a29": "Jogar damas é consequência, não causa, de jogar xadrez. A regra só diz que xadrez implica damas; damas não implica xadrez."
+                        "opcao-a3b326b71cd0b530d3e3dc12": "Nada impede Dedé de jogar os dois. A regra só diz que xadrez implica damas; damas não implica xadrez.",
+                        "opcao-e6560d15f8aec25544e7d511": "Jogar damas é consequência, não causa, de jogar xadrez. A regra só diz que xadrez implica damas; damas não implica xadrez."
                       },
                       "explanation": "A regra só diz que xadrez implica damas; damas não implica xadrez."
                     },
@@ -12198,7 +12198,7 @@
                       "commit": "e26917c48774e10cd3587b060056de831790f597",
                       "path": "apps/missao-saber/src/features/content/catalog.ts",
                       "sourceActivityId": "logica-n2-3-4",
-                      "sourceVersion": 1,
+                      "sourceVersion": 2,
                       "adaptationVersion": 1
                     }
                   }
@@ -12248,7 +12248,7 @@
                       "commit": "e26917c48774e10cd3587b060056de831790f597",
                       "path": "apps/missao-saber/src/features/content/catalog.ts",
                       "sourceActivityId": "logica-n2-3-5",
-                      "sourceVersion": 1,
+                      "sourceVersion": 2,
                       "adaptationVersion": 1
                     }
                   }
@@ -12307,7 +12307,7 @@
                       "commit": "e26917c48774e10cd3587b060056de831790f597",
                       "path": "apps/missao-saber/src/features/content/catalog.ts",
                       "sourceActivityId": "logica-n2-3-6",
-                      "sourceVersion": 1,
+                      "sourceVersion": 2,
                       "adaptationVersion": 1
                     }
                   }
@@ -12330,11 +12330,11 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Cinco amigos têm idades diferentes, entre 10 e 14 anos. Bia é mais velha que Caio e mais nova que Ana. Dani é a mais nova. Se Eli tem 12 anos, quantos anos tem Bia?",
+                    "prompt": "Cinco plantas têm alturas diferentes: 10, 11, 12, 13 e 14 centímetros. A rosa é mais alta que o cravo e mais baixa que o lírio. A margarida é a mais baixa. Se a violeta tem 12 centímetros, quantos centímetros tem a rosa?",
                     "hints": [
                       "Separe os dados da pergunta antes de calcular.",
                       "Retome a ideia da missão. Uma pista leva a outra.",
-                      "Confira cada etapa. Dani tem 10. Ana > Bia > Caio, com Eli em 12; as idades 11, 13 e 14 vão para Caio, Bia e Ana nessa ordem: Bia tem 13."
+                      "Confira cada etapa. A margarida tem 10. Lírio > rosa > cravo, com a violeta em 12; as alturas 11, 13 e 14 vão para o cravo, a rosa e o lírio, nessa ordem: a rosa tem 13."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -12347,17 +12347,17 @@
                       "misreads": [
                         {
                           "value": 12,
-                          "feedback": "12 é a idade de Eli; as idades são todas diferentes."
+                          "feedback": "12 é a altura da violeta; as alturas são todas diferentes."
                         }
                       ],
-                      "explanation": "Dani tem 10. Ana > Bia > Caio, com Eli em 12; as idades 11, 13 e 14 vão para Caio, Bia e Ana nessa ordem: Bia tem 13."
+                      "explanation": "A margarida tem 10. Lírio > rosa > cravo, com a violeta em 12; as alturas 11, 13 e 14 vão para o cravo, a rosa e o lírio, nessa ordem: a rosa tem 13."
                     },
                     "provenance": {
                       "repository": "informach/informach-apps",
                       "commit": "e26917c48774e10cd3587b060056de831790f597",
                       "path": "apps/missao-saber/src/features/content/catalog.ts",
                       "sourceActivityId": "logica-n2-3-7",
-                      "sourceVersion": 1,
+                      "sourceVersion": 2,
                       "adaptationVersion": 1
                     }
                   }
@@ -12416,7 +12416,7 @@
                       "commit": "e26917c48774e10cd3587b060056de831790f597",
                       "path": "apps/missao-saber/src/features/content/catalog.ts",
                       "sourceActivityId": "logica-n2-3-8",
-                      "sourceVersion": 1,
+                      "sourceVersion": 2,
                       "adaptationVersion": 1
                     }
                   }
@@ -12476,7 +12476,7 @@
                       "commit": "e26917c48774e10cd3587b060056de831790f597",
                       "path": "apps/missao-saber/src/features/content/catalog.ts",
                       "sourceActivityId": "logica-n2-3-9",
-                      "sourceVersion": 1,
+                      "sourceVersion": 2,
                       "adaptationVersion": 1
                     }
                   }
@@ -12524,7 +12524,7 @@
                       "commit": "e26917c48774e10cd3587b060056de831790f597",
                       "path": "apps/missao-saber/src/features/content/catalog.ts",
                       "sourceActivityId": "logica-n2-3-10",
-                      "sourceVersion": 1,
+                      "sourceVersion": 2,
                       "adaptationVersion": 1
                     }
                   }
@@ -13928,7 +13928,7 @@
     {
       "sourceNamespace": "informach.missao-saber.acervo",
       "key": "logica-n2-5",
-      "contentVersion": 103,
+      "contentVersion": 203,
       "content": {
         "title": "Lógica para argumentar",
         "description": "Construir e avaliar argumentos com afirmações quantificadas e contraexemplos.",
@@ -14138,7 +14138,7 @@
                       "commit": "e26917c48774e10cd3587b060056de831790f597",
                       "path": "apps/missao-saber/src/features/content/catalog.ts",
                       "sourceActivityId": "logica-n2-5-1",
-                      "sourceVersion": 1,
+                      "sourceVersion": 2,
                       "adaptationVersion": 1
                     }
                   }
@@ -14197,7 +14197,7 @@
                       "commit": "e26917c48774e10cd3587b060056de831790f597",
                       "path": "apps/missao-saber/src/features/content/catalog.ts",
                       "sourceActivityId": "logica-n2-5-2",
-                      "sourceVersion": 1,
+                      "sourceVersion": 2,
                       "adaptationVersion": 1
                     }
                   }
@@ -14256,7 +14256,7 @@
                       "commit": "e26917c48774e10cd3587b060056de831790f597",
                       "path": "apps/missao-saber/src/features/content/catalog.ts",
                       "sourceActivityId": "logica-n2-5-3",
-                      "sourceVersion": 1,
+                      "sourceVersion": 2,
                       "adaptationVersion": 1
                     }
                   }
@@ -14306,7 +14306,7 @@
                       "commit": "e26917c48774e10cd3587b060056de831790f597",
                       "path": "apps/missao-saber/src/features/content/catalog.ts",
                       "sourceActivityId": "logica-n2-5-4",
-                      "sourceVersion": 1,
+                      "sourceVersion": 2,
                       "adaptationVersion": 1
                     }
                   }
@@ -14365,7 +14365,7 @@
                       "commit": "e26917c48774e10cd3587b060056de831790f597",
                       "path": "apps/missao-saber/src/features/content/catalog.ts",
                       "sourceActivityId": "logica-n2-5-5",
-                      "sourceVersion": 1,
+                      "sourceVersion": 2,
                       "adaptationVersion": 1
                     }
                   }
@@ -14424,7 +14424,7 @@
                       "commit": "e26917c48774e10cd3587b060056de831790f597",
                       "path": "apps/missao-saber/src/features/content/catalog.ts",
                       "sourceActivityId": "logica-n2-5-6",
-                      "sourceVersion": 1,
+                      "sourceVersion": 2,
                       "adaptationVersion": 1
                     }
                   }
@@ -14474,7 +14474,7 @@
                       "commit": "e26917c48774e10cd3587b060056de831790f597",
                       "path": "apps/missao-saber/src/features/content/catalog.ts",
                       "sourceActivityId": "logica-n2-5-7",
-                      "sourceVersion": 1,
+                      "sourceVersion": 2,
                       "adaptationVersion": 1
                     }
                   }
@@ -14533,7 +14533,7 @@
                       "commit": "e26917c48774e10cd3587b060056de831790f597",
                       "path": "apps/missao-saber/src/features/content/catalog.ts",
                       "sourceActivityId": "logica-n2-5-8",
-                      "sourceVersion": 1,
+                      "sourceVersion": 2,
                       "adaptationVersion": 1
                     }
                   }
@@ -14593,7 +14593,7 @@
                       "commit": "e26917c48774e10cd3587b060056de831790f597",
                       "path": "apps/missao-saber/src/features/content/catalog.ts",
                       "sourceActivityId": "logica-n2-5-9",
-                      "sourceVersion": 1,
+                      "sourceVersion": 2,
                       "adaptationVersion": 1
                     }
                   }
@@ -14616,7 +14616,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Mostre como resolver 'Ana diz que Bia mente; Bia diz que Caio mente; Caio diz que Ana e Bia mentem' testando hipóteses.",
+                    "prompt": "Mostre como resolver 'Debinha diz que Helena mente; Helena diz que Dedé mente; Dedé diz que Debinha e Helena mentem' testando hipóteses.",
                     "hints": [
                       "Declare primeiro a relação que você vai usar.",
                       "Inclua um exemplo, cálculo ou caso que sustente essa relação.",
@@ -14628,7 +14628,7 @@
                       "maxLength": 800
                     },
                     "solution": {
-                      "sampleResponse": "Suponha que Ana diz a verdade: então Bia mente, logo Caio diz a verdade; mas Caio diz que Ana mente, contradição. Então Ana mente, ou seja, Bia diz a verdade; logo Caio mente, e de fato sua frase 'Ana e Bia mentem' é falsa porque Bia não mente. Resposta: só Bia diz a verdade.",
+                      "sampleResponse": "Suponha que Debinha diz a verdade: então Helena mente, logo Dedé diz a verdade; mas Dedé diz que Debinha mente, contradição. Então Debinha mente, ou seja, Helena diz a verdade; logo Dedé mente, e de fato sua frase 'Debinha e Helena mentem' é falsa porque Helena não mente. Resposta: só Helena diz a verdade.",
                       "rubric": [
                         "Usa com correção a ideia central: a distinção entre uma implicação e a sua inversa.",
                         "Conecta a relação ao caso ou afirmação da atividade.",
@@ -14641,7 +14641,7 @@
                       "commit": "e26917c48774e10cd3587b060056de831790f597",
                       "path": "apps/missao-saber/src/features/content/catalog.ts",
                       "sourceActivityId": "logica-n2-5-10",
-                      "sourceVersion": 1,
+                      "sourceVersion": 2,
                       "adaptationVersion": 1
                     }
                   }
@@ -14727,7 +14727,7 @@
                       "commit": "e26917c48774e10cd3587b060056de831790f597",
                       "path": "apps/missao-saber/src/features/content/catalog.ts",
                       "sourceActivityId": "logica-n2-5-1",
-                      "sourceVersion": 1,
+                      "sourceVersion": 2,
                       "adaptationVersion": 1
                     }
                   }
@@ -14786,7 +14786,7 @@
                       "commit": "e26917c48774e10cd3587b060056de831790f597",
                       "path": "apps/missao-saber/src/features/content/catalog.ts",
                       "sourceActivityId": "logica-n2-5-2",
-                      "sourceVersion": 1,
+                      "sourceVersion": 2,
                       "adaptationVersion": 1
                     }
                   }
@@ -14845,7 +14845,7 @@
                       "commit": "e26917c48774e10cd3587b060056de831790f597",
                       "path": "apps/missao-saber/src/features/content/catalog.ts",
                       "sourceActivityId": "logica-n2-5-3",
-                      "sourceVersion": 1,
+                      "sourceVersion": 2,
                       "adaptationVersion": 1
                     }
                   }
@@ -14895,7 +14895,7 @@
                       "commit": "e26917c48774e10cd3587b060056de831790f597",
                       "path": "apps/missao-saber/src/features/content/catalog.ts",
                       "sourceActivityId": "logica-n2-5-4",
-                      "sourceVersion": 1,
+                      "sourceVersion": 2,
                       "adaptationVersion": 1
                     }
                   }
@@ -14954,7 +14954,7 @@
                       "commit": "e26917c48774e10cd3587b060056de831790f597",
                       "path": "apps/missao-saber/src/features/content/catalog.ts",
                       "sourceActivityId": "logica-n2-5-5",
-                      "sourceVersion": 1,
+                      "sourceVersion": 2,
                       "adaptationVersion": 1
                     }
                   }
@@ -15013,7 +15013,7 @@
                       "commit": "e26917c48774e10cd3587b060056de831790f597",
                       "path": "apps/missao-saber/src/features/content/catalog.ts",
                       "sourceActivityId": "logica-n2-5-6",
-                      "sourceVersion": 1,
+                      "sourceVersion": 2,
                       "adaptationVersion": 1
                     }
                   }
@@ -15063,7 +15063,7 @@
                       "commit": "e26917c48774e10cd3587b060056de831790f597",
                       "path": "apps/missao-saber/src/features/content/catalog.ts",
                       "sourceActivityId": "logica-n2-5-7",
-                      "sourceVersion": 1,
+                      "sourceVersion": 2,
                       "adaptationVersion": 1
                     }
                   }
@@ -15122,7 +15122,7 @@
                       "commit": "e26917c48774e10cd3587b060056de831790f597",
                       "path": "apps/missao-saber/src/features/content/catalog.ts",
                       "sourceActivityId": "logica-n2-5-8",
-                      "sourceVersion": 1,
+                      "sourceVersion": 2,
                       "adaptationVersion": 1
                     }
                   }
@@ -15182,7 +15182,7 @@
                       "commit": "e26917c48774e10cd3587b060056de831790f597",
                       "path": "apps/missao-saber/src/features/content/catalog.ts",
                       "sourceActivityId": "logica-n2-5-9",
-                      "sourceVersion": 1,
+                      "sourceVersion": 2,
                       "adaptationVersion": 1
                     }
                   }
@@ -15205,7 +15205,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Mostre como resolver 'Ana diz que Bia mente; Bia diz que Caio mente; Caio diz que Ana e Bia mentem' testando hipóteses.",
+                    "prompt": "Mostre como resolver 'Debinha diz que Helena mente; Helena diz que Dedé mente; Dedé diz que Debinha e Helena mentem' testando hipóteses.",
                     "hints": [
                       "Declare primeiro a relação que você vai usar.",
                       "Inclua um exemplo, cálculo ou caso que sustente essa relação.",
@@ -15217,7 +15217,7 @@
                       "maxLength": 800
                     },
                     "solution": {
-                      "sampleResponse": "Suponha que Ana diz a verdade: então Bia mente, logo Caio diz a verdade; mas Caio diz que Ana mente, contradição. Então Ana mente, ou seja, Bia diz a verdade; logo Caio mente, e de fato sua frase 'Ana e Bia mentem' é falsa porque Bia não mente. Resposta: só Bia diz a verdade.",
+                      "sampleResponse": "Suponha que Debinha diz a verdade: então Helena mente, logo Dedé diz a verdade; mas Dedé diz que Debinha mente, contradição. Então Debinha mente, ou seja, Helena diz a verdade; logo Dedé mente, e de fato sua frase 'Debinha e Helena mentem' é falsa porque Helena não mente. Resposta: só Helena diz a verdade.",
                       "rubric": [
                         "Usa com correção a ideia central: a distinção entre uma implicação e a sua inversa.",
                         "Conecta a relação ao caso ou afirmação da atividade.",
@@ -15230,7 +15230,7 @@
                       "commit": "e26917c48774e10cd3587b060056de831790f597",
                       "path": "apps/missao-saber/src/features/content/catalog.ts",
                       "sourceActivityId": "logica-n2-5-10",
-                      "sourceVersion": 1,
+                      "sourceVersion": 2,
                       "adaptationVersion": 1
                     }
                   }

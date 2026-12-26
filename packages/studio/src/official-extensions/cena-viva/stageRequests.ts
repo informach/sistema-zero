@@ -229,3 +229,10 @@ export function removeCenaActor(raw: unknown, quem: string): CenaStageData {
   const escolhido = data.escolhido && data.escolhido !== quem ? data.escolhido : casas[0]?.quem
   return { ...rest, casas, ...(escolhido ? { escolhido } : {}) }
 }
+
+/**
+ * O código sem o que não muda o jogo: quem está escolhido no palco e o comentário do alto, que a
+ * primeira edição acrescenta ao projeto da aula.
+ */
+export const codigoDoJogo = (code: string): string =>
+  code.replace(/^(?:\/\/.*\n|\s*\n)+/, '').replace(/^ *escolhido: ".*",\n/m, '')

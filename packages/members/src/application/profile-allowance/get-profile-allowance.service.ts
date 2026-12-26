@@ -23,7 +23,7 @@ export interface GetProfileAllowanceOptions {
  * S2S pelo `auth` ao criar um perfil — a fonte da verdade do teto é a matrícula).
  *
  * Um limite explícito prevalece. Sem ele, compras só para adultos, inclusive cursos
- * da Escola de Pais cadastrados em Kids, não liberam o teto histórico infantil.
+ * do Família cadastrados em Kids, não liberam o teto histórico infantil.
  * O limite legado é para as demais matrículas sem vagas declaradas. Vagas de
  * oficina e perfis extras continuam independentes.
  *

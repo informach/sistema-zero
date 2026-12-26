@@ -1,7 +1,7 @@
 /** Os tipos das aulas e o desenho das páginas das apostilas. */
 import { readFileSync } from 'node:fs'
 import { resolve } from 'node:path'
-import type { Pessoa } from './pecas'
+import { CABECA, type Pessoa } from './pecas'
 
 export const RAIZ = resolve(import.meta.dir, '../../../../..')
 const COMUM = resolve(RAIZ, 'docs/aulas-interativas-tecnico/matematica-olimpica/assets')
@@ -13,7 +13,8 @@ export type Bloco = { t: string; antes: string[]; fig: string; depois: string[] 
 /** Uma pergunta para resolver na folha. `linhas` é o espaço de escrever; `fig`, um desenho para usar. */
 export type Vez = { p: string; fig?: string; linhas?: number; onde?: string; r: string }
 
-export type AulaDoExplorador = {
+export type Nivel = 'basico' | 'intermediario' | 'avancado'
+export type AulaDoAluno = {
   titulo: string
   assunto: string
   ideia: string
@@ -22,6 +23,8 @@ export type AulaDoExplorador = {
   engano: { t: string; quem: Pessoa; diz: string; fig: string; p: string[] }
   lembre: string
   vez: Vez[]
+  /** O jogo da biblioteca que continua a aula: o nível e o título, iguais aos do app. */
+  jogo?: [Nivel, string]
 }
 export type AulaDeAdulto = {
   titulo: string
@@ -43,7 +46,10 @@ export type Modulo = { t: string; de: number; ate: number }
 const dado = (arquivo: string) =>
   `data:font/woff2;base64,${readFileSync(resolve(COMUM, 'fontes', arquivo)).toString('base64')}`
 
-/** Texto seguro para o HTML, com `**negrito**` e o valor sempre na mesma linha do "R$". */
+/**
+ * Texto seguro para o HTML, com `**negrito**` e o valor sempre na mesma linha do "R$". Notação:
+ * `x^{2}`, `a_{n}`, `√{50}` e a fração em pé `{{3|4}}`.
+ */
 export const t = (texto: string) =>
   texto
     .replaceAll('&', '&amp;')
@@ -53,6 +59,13 @@ export const t = (texto: string) =>
     .replace(/(\d) (?=(?:cm|m|km|mm|g|kg|mg|mL|L|min|h)\b)/g, (_, n) => `${n}&nbsp;`)
     .replace(/ ([+−×÷=]) (?=[\d(])/g, (_, s) => `&nbsp;${s}&nbsp;`)
     .replace(/\*\*(.+?)\*\*/g, (_, s) => `<b>${s}</b>`)
+    .replace(/\^\{([^{}]*)\}/g, (_, s) => `<sup>${s}</sup>`)
+    .replace(/_\{([^{}]*)\}/g, (_, s) => `<sub>${s}</sub>`)
+    .replace(/√\{([^{}]*)\}/g, (_, s) => `<span class="raiz">√<i>${s}</i></span>`)
+    .replace(
+      /\{\{([^{}|]*)\|([^{}|]*)\}\}/g,
+      (_, a, b) => `<span class="fra"><i>${a}</i><i>${b}</i></span>`,
+    )
 export const ps = (l: string[]) => l.map((x) => `<p>${t(x)}</p>`).join('')
 
 export const css = `
@@ -68,7 +81,18 @@ svg{display:block;width:100%;height:100%}
 .pagina{position:relative;contain:size;width:210mm;height:297mm;padding:13mm 14mm 17mm;break-after:page;overflow:hidden;display:flex;flex-direction:column;--forte:#1d5be8;--clara:#e6eeff}
 .pagina:last-child{break-after:auto}
 .rodape{position:absolute;left:14mm;right:14mm;bottom:7mm;display:flex;justify-content:space-between;font-size:8.8pt;font-weight:700;color:#5d6a83}
-.crianca{font-size:13.2pt}.sua{margin-top:4mm}.sua+.vez{margin-top:1.5mm}.guardar{margin-top:4mm}.decidir{margin-top:5mm}
+sup,sub{font-size:.7em;line-height:0}
+.raiz{white-space:nowrap}.raiz i{font-style:normal;border-top:.09em solid;padding:0 .08em}
+.fra{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;line-height:1.02;font-size:.82em;margin:0 .12em}
+.fra i{font-style:normal;padding:0 .2em}.fra i+i{border-top:.09em solid}
+.explorador{font-size:13.2pt}.faisca{font-size:16.5pt;line-height:1.36}.construtor{font-size:12.8pt}.inventor{font-size:12.2pt}.arquiteto{font-size:11.6pt}.visionario,.realizador{font-size:11.2pt}
+.faisca .topo h2{font-size:26pt}.faisca .topo.menor h2{font-size:16pt}.faisca h3,.faisca .titulo{font-size:19pt!important}
+.faisca .fala .cara{transform:scale(1.25);margin:1mm 2mm}.faisca .jogo{font-size:12pt}.faisca .questao{gap:4mm}
+.arquiteto .engano,.visionario .engano,.realizador .engano{border-color:#cfd8e8;border-radius:3mm}
+.arquiteto .engano h3,.visionario .engano h3,.realizador .engano h3,.arquiteto .parte h3,.visionario .parte h3,.realizador .parte h3{font-size:14pt}
+.arquiteto .fala q,.visionario .fala q,.realizador .fala q{background:#f3f6fc;border-radius:3mm}
+.arquiteto .lembre,.visionario .lembre,.realizador .lembre{background:var(--clara);border-radius:3mm;border-left:1.4mm solid var(--forte)}
+.arquiteto .ideia,.visionario .ideia,.realizador .ideia,.arquiteto .fig,.visionario .fig,.realizador .fig{border-radius:3mm}.sua{margin-top:4mm}.sua+.vez{margin-top:1.5mm}.guardar{margin-top:4mm}.decidir{margin-top:5mm}
 h2.grande{font-size:21pt!important}.topo.menor .grande+small{font-size:11pt}
 .indice h2{font-size:25pt}
 .topo{display:flex;gap:4mm;align-items:center}
@@ -119,7 +143,7 @@ h2.grande{font-size:21pt!important}.topo.menor .grande+small{font-size:11pt}
 .dupla img{height:var(--foto,104mm)}
 .dupla p{position:relative;max-width:96mm;background:#fff;border-radius:6mm;padding:6mm 8mm;font-size:15pt;line-height:1.45}
 .dupla p:before{content:'';position:absolute;left:-5mm;top:50%;margin-top:-4mm;border:4mm solid transparent;border-left:0;border-right:5.4mm solid #fff}
-.modulos{display:flex;flex-direction:column;flex:1;justify-content:space-between;margin-top:4mm}
+.modulos{display:flex;flex-direction:column;flex:1;justify-content:space-between;margin-top:4mm}.modulos.curto{justify-content:flex-start;gap:4mm}.modulos.curto h3{font-size:14.5pt}.modulos.curto a{font-size:12.6pt;padding:1mm 0}
 .modulos h3{font-size:12.4pt;color:var(--forte);margin-bottom:.3mm}
 .modulos a{display:grid;grid-template-columns:9mm 1fr 10mm;gap:3mm;color:inherit;text-decoration:none;border-bottom:.25mm solid #dde4ef;padding:.35mm 0;align-items:baseline;font-size:10.8pt;line-height:1.28}
 .modulos a b{font:800 11.4pt/1 'Baloo 2';color:var(--forte);text-align:right}
@@ -155,17 +179,8 @@ h2.grande{font-size:21pt!important}.topo.menor .grande+small{font-size:11pt}
 `
 
 /** A foto do rosto, recortada do boneco de corpo inteiro. */
-const CARA: Record<Pessoa, [number, number, number]> = {
-  helena: [240, 142, 122],
-  julio: [240, 134, 108],
-  'dede-crianca': [240, 122, 112],
-  'debinha-crianca': [240, 150, 132],
-  'dede-inventor': [240, 134, 112],
-  'debinha-inventor': [240, 148, 126],
-  zappy: [240, 300, 150],
-}
 export function cara(quem: Pessoa) {
-  const [x, y, r] = CARA[quem]
+  const [x, y, r] = CABECA[quem]
   const e = 7.5 / r
   return `<span class="cara"><img src="${PROTOTIPO(quem)}" style="width:${480 * e}mm;left:${7.5 - x * e}mm;top:${7.5 - y * e}mm"></span>`
 }

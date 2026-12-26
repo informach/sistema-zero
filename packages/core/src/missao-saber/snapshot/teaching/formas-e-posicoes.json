@@ -412,7 +412,7 @@
   },
   {
     "id": "formas-e-posicoes-3",
-    "version": 1,
+    "version": 2,
     "title": "Direita, esquerda e entre",
     "skillId": "formas-e-posicoes",
     "objective": "Usar em cima, embaixo, à esquerda, à direita, entre, na frente e atrás.",
@@ -449,7 +449,7 @@
         "id": "formas-e-posicoes-3-2",
         "skillId": "formas-e-posicoes",
         "familyId": "formas-e-posicoes:learn:posicao",
-        "prompt": "Numa fila, Lua é a terceira contando da frente. Quantas crianças estão na frente dela?",
+        "prompt": "Numa fila, Debinha é a terceira contando da frente. Quantas crianças estão na frente dela?",
         "explanation": "A primeira e a segunda.",
         "hints": [
           "Leia de novo: o que a pergunta quer saber?",
@@ -467,7 +467,7 @@
         "misreads": [
           {
             "value": 3,
-            "feedback": "3 é a posição da Lua; na frente dela há 2."
+            "feedback": "3 é a posição de Debinha; na frente dela há 2."
           }
         ]
       },
@@ -517,12 +517,12 @@
         "id": "formas-e-posicoes-3-5",
         "skillId": "formas-e-posicoes",
         "familyId": "formas-e-posicoes:learn:posicao",
-        "prompt": "Numa fila de 7 crianças, Beto está no meio. Quantas crianças estão atrás dele?",
-        "explanation": "3 na frente, Beto e 3 atrás.",
+        "prompt": "Numa fila de 7 crianças, Dedé está no meio. Quantas crianças estão atrás dele?",
+        "explanation": "3 na frente, Dedé e 3 atrás.",
         "hints": [
           "Leia de novo: o que a pergunta quer saber?",
           "Lembre o que a missão explicou. Para dizer onde uma coisa está, usamos palavras como em cima, embaixo, à esquerda, à direita, entre, na frente e atrás.",
-          "Veja como se resolve. 3 na frente, Beto e 3 atrás."
+          "Veja como se resolve. 3 na frente, Dedé e 3 atrás."
         ],
         "purpose": "guided-practice",
         "domain": "mirim",
@@ -535,7 +535,7 @@
         "misreads": [
           {
             "value": 4,
-            "feedback": "Contou o Beto junto com as de trás."
+            "feedback": "Contou Dedé junto com as de trás."
           }
         ]
       },
@@ -568,7 +568,7 @@
         "id": "formas-e-posicoes-3-7",
         "skillId": "formas-e-posicoes",
         "familyId": "formas-e-posicoes:learn:posicao",
-        "prompt": "Num prédio, os andares vão do 1º ao 8º. Rita mora no 5º. Quantos andares há acima do dela?",
+        "prompt": "Num prédio, os andares vão do 1º ao 8º. Debinha mora no 5º. Quantos andares há acima do dela?",
         "explanation": "6º, 7º e 8º.",
         "hints": [
           "Leia de novo: o que a pergunta quer saber?",
@@ -586,7 +586,7 @@
         "misreads": [
           {
             "value": 4,
-            "feedback": "Contou o andar da Rita junto; acima dela ficam o 6º, o 7º e o 8º."
+            "feedback": "Contou o andar de Debinha junto; acima dela ficam o 6º, o 7º e o 8º."
           }
         ]
       },
@@ -594,21 +594,21 @@
         "id": "formas-e-posicoes-3-8",
         "skillId": "formas-e-posicoes",
         "familyId": "formas-e-posicoes:learn:posicao",
-        "prompt": "Ana está atrás de Bia, e Bia está atrás de Caio. Quem está na frente de todos?",
-        "explanation": "Caio, depois Bia, depois Ana.",
+        "prompt": "Debinha está atrás de Helena, e Helena está atrás de Dedé. Quem está na frente de todos?",
+        "explanation": "Dedé, depois Helena, depois Debinha.",
         "hints": [
           "Leia de novo: o que a pergunta quer saber?",
           "Lembre o que a missão explicou. Para dizer onde uma coisa está, usamos palavras como em cima, embaixo, à esquerda, à direita, entre, na frente e atrás.",
-          "Veja como se resolve. Caio, depois Bia, depois Ana."
+          "Veja como se resolve. Dedé, depois Helena, depois Debinha."
         ],
         "purpose": "independent-practice",
         "domain": "mirim",
         "type": "choice",
-        "options": ["Caio", "Bia", "Ana"],
-        "answer": "Caio",
+        "options": ["Dedé", "Helena", "Debinha"],
+        "answer": "Dedé",
         "misconceptions": {
-          "Ana": "Ana está atrás de todos. Caio, depois Bia, depois Ana.",
-          "Bia": "Bia está no meio. Caio, depois Bia, depois Ana."
+          "Debinha": "Debinha está atrás de todos. Dedé, depois Helena, depois Debinha.",
+          "Helena": "Helena está no meio. Dedé, depois Helena, depois Debinha."
         }
       },
       {
@@ -1294,7 +1294,7 @@
   },
   {
     "id": "formas-e-posicoes-recuperacao-2",
-    "version": 1,
+    "version": 2,
     "title": "Formas e posições: novo encontro 2",
     "skillId": "formas-e-posicoes",
     "objective": "Aplicar três estratégias em situações novas e observar o que já consegue resolver sem pistas.",
@@ -1331,21 +1331,21 @@
         "id": "formas-e-posicoes-recuperacao-2-2",
         "skillId": "formas-e-posicoes",
         "familyId": "formas-e-posicoes:learn:posicao",
-        "prompt": "Numa fila, da frente para trás, estão Eva, Ivo e Léo. Quem está entre Eva e Léo?",
-        "explanation": "Ivo ocupa a posição do meio.",
+        "prompt": "Numa fila, da frente para trás, estão Debinha, Dedé e Júlio. Quem está entre Debinha e Júlio?",
+        "explanation": "Dedé ocupa a posição do meio.",
         "hints": [
           "Use a mesma direção de leitura indicada na pergunta.",
           "Localize o vizinho imediato, sem pular objetos.",
-          "Ivo ocupa a posição do meio."
+          "Dedé ocupa a posição do meio."
         ],
         "purpose": "independent-practice",
         "domain": "mirim",
         "type": "choice",
-        "options": ["Ivo", "Léo", "Eva"],
-        "answer": "Ivo",
+        "options": ["Dedé", "Júlio", "Debinha"],
+        "answer": "Dedé",
         "misconceptions": {
-          "Eva": "Esta alternativa não corresponde às condições da pergunta. Ivo ocupa a posição do meio.",
-          "Léo": "Confira esta alternativa usando a relação pedida. Ivo ocupa a posição do meio."
+          "Debinha": "Esta alternativa não corresponde às condições da pergunta. Dedé ocupa a posição do meio.",
+          "Júlio": "Confira esta alternativa usando a relação pedida. Dedé ocupa a posição do meio."
         }
       },
       {

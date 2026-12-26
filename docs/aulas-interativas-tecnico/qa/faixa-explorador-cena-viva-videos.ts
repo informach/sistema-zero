@@ -34,7 +34,7 @@ export const CURSO_DOS_VIDEOS = 'criacao-de-jogos-explorador'
 const dois = (n: number) => String(n).padStart(2, '0')
 const tom = (parte: Parte): parte is string => typeof parte === 'string' && parte.startsWith('[')
 
-/** O ritmo da aula: a fala segue normal e, entre um passo e outro, para, com a mão e o resultado na tela. */
+/** A fala é contínua. Só estendemos a respiração nos pontos escolhidos para ver o resultado. */
 function comTempoDeVer(partes: readonly Parte[]): Parte[] {
   let ultima = partes.length - 1
   while (ultima >= 0 && typeof partes[ultima] === 'string') ultima--

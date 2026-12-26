@@ -10,7 +10,7 @@ import { withPrivateLearningStorage } from './private-learning-storage'
 import { hasUnanchoredSubjectHistoryOn } from './unanchored-subject-history'
 
 /**
- * A primeira ação na Escola de Pais pode ser o primeiro fato do adulto. Sem a
+ * A primeira aula de um curso do Família pode ser o primeiro fato do adulto. Sem a
  * geração do Auth antes desse fato, a gamificação passa a vê-lo como legado.
  * A admissão é independente da conclusão e não concede acesso ao curso.
  */

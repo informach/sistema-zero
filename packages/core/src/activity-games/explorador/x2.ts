@@ -199,7 +199,7 @@ const regua = defineExplorador(
           )
         }
         if (play.fita !== 0)
-          return xnotYet('Leve a fita até o zero para conferir.', resumo, ['etapa-2'])
+          return xnotYet('Acertou! Toque na fita rosa para levar até o zero.', resumo, ['etapa-2'])
         return xok(solution.explanation, resumo)
       }
       const metros = config.metros ?? 0
@@ -858,7 +858,7 @@ export function aulaExpBalancaRecusa(
 
 /** A pergunta depois de a balança ficar pronta. */
 export const aulaExpBalancaPergunta = (config: BalancaConfig) =>
-  config.incognita === 'grande' ? 'Quanto vale um grande?' : 'Quanto vale cada caixa?'
+  config.incognita === 'grande' ? 'Quanto vale uma peça roxa?' : 'Quanto vale cada caixa?'
 
 const balanca = defineExplorador(
   { config: balancaConfig, play: balancaPlay, solution: balancaSolution },
