@@ -13,11 +13,11 @@ Fonte de produção. Depois dos dois vídeos, a criança participa da seção Fa
 **Fala para ElevenLabs:**
 
 ```text
-[upbeat, welcoming voice] O time da Vila pediu a bola de Debinha emprestada e vai dar fichas em troca. Ela abriu três bilhetes, cada um com um combinado. No primeiro estão desenhadas três fichas, com qualquer resultado no jogo. Esse número já está decidido, como se tivesse um cadeado.
+[upbeat, welcoming voice] O time da Vila pediu a bola de Debinha emprestada e vai dar fichas em troca. Ela abriu três bilhetes. O time vai escolher só um combinado. No primeiro estão desenhadas três fichas, com qualquer resultado no jogo. Esse número já está decidido, como se tivesse um cadeado.
 
-[engaging, energetic, conversational voice] No segundo bilhete, é uma ficha para cada gol. Se o time fizer dois gols, quantas fichas Debinha ganha? Duas! Se não fizer nenhum, ela não ganha nenhuma. Esse número pode mudar, como um ponteiro. No terceiro bilhete, aparecem as duas coisas juntas: duas fichas certas e mais uma por gol.
+[engaging, energetic, conversational voice] No segundo bilhete, é uma ficha para cada gol. Se o time fizer dois gols, quantas fichas Debinha ganha? Duas! Se não fizer nenhum, ela não ganha nenhuma. Esse número pode mudar, como um ponteiro. No terceiro bilhete, aparecem as duas coisas juntas: duas fichas certas e mais uma por gol. E se o time não fizer gol? Mesmo assim, ficam as duas do começo.
 
-[thoughtful] Os adultos também combinam assim quando emprestam dinheiro. Se a regra do ganho é combinada no começo, o nome é renda fixa. O que fica fixo é a regra: o número ainda pode mudar. E quem prometeu pode não conseguir pagar. Essa chance de alguma coisa dar errado se chama risco.
+[thoughtful] Os adultos também combinam assim quando emprestam dinheiro. Podem, por exemplo, emprestar para um banco. Se a regra do ganho é combinada no começo, o nome é renda fixa. O que fica fixo é a regra: o número ainda pode mudar. E quem prometeu pode não conseguir pagar. Essa chance de alguma coisa dar errado se chama risco.
 ```
 
 ## Parte 2. Prefixada, pós-fixada e híbrida
@@ -35,5 +35,5 @@ Fonte de produção. Depois dos dois vídeos, a criança participa da seção Fa
 
 [engaging, energetic, conversational voice] O do ponteiro, com uma ficha por gol, é a pós-fixada. Pós quer dizer depois: só depois do jogo a gente sabe o número. E o terceiro, com o cadeado e o ponteiro juntos, é a híbrida, uma mistura, como um suco de duas frutas. Agora olhe este bilhete: três fichas, com qualquer resultado. Qual é o nome dele? Prefixada!
 
-[upbeat, encouraging voice] No dinheiro dos adultos, o ponteiro não acompanha gols. Ele acompanha números do jornal, como a Selic e o IPCA. Agora é a sua vez! Separe os bilhetes do time e depois dê o nome a cada combinado dos adultos.
+[upbeat, encouraging voice] No dinheiro dos adultos, o ponteiro não acompanha gols. Ele acompanha números do jornal, como a Selic e o IPCA. Se a regra é seguir a Selic, o ganho acompanha essa taxa. E se a regra junta o IPCA com uma taxa já decidida? Aí temos a mistura! Agora é a sua vez! Toque num bilhete do time. Depois, toque no grupo que combina com ele. Quando separar os três, toque em Conferir. No outro desafio, faça o mesmo com os combinados dos adultos. Procure as pistas do cadeado e do ponteiro.
 ```

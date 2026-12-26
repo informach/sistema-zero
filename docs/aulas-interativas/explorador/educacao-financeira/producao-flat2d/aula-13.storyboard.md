@@ -5,13 +5,13 @@
 A fala vem de `roteiros/curso.json` e não é reescrita aqui. Cada âncora é um trecho exato da fala; o tempo vem do áudio gerado. Texto na cena só em números, letras de loja e rótulos curtos (no mínimo 56 px, até seis palavras); a fala explica.
 
 ## Clipe olitef-explorador-fundamentos-a13-p01 · O que é cem por cento do CDI
-Duração estimada: 69 s (pela fala, com 3 s de pausas) · Elenco: Helena, Debinha criança, Zappy · Cenário: vitrine de um banco da Vila
+Duração estimada: 82 s (pela fala, com 3 s de pausas) · Elenco: Helena, Debinha criança, Zappy · Cenário: vitrine de um banco da Vila
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |
 | 1 | “Um combinado pós-fixado precisa de um número para seguir” | médio | O bilhete do ponteiro, pequeno, com um espaço vazio na ponta. | Helena `apresentar`, expressão `satisfeita` | fundo | retomar a aula anterior |
 | 2 | “Os bancos também emprestam dinheiro uns para os outros” | conjunto | Dois prédios de banco, sem nome nem logotipo; uma seta leva fichas de um ao outro, e no dia seguinte elas voltam com um pouco a mais. | Helena `apontar-d`, expressão `atencao` | rua | de onde vem o CDI |
-| 3 | “que vem o CDI” | conjunto | A sigla CDI aparece em cima da seta entre os dois bancos. | sem gesto novo | prédios | nomear |
+| 3 | “que a gente costuma chamar de CDI” | conjunto | A sigla CDI aparece em cima da seta entre os dois bancos. | sem gesto novo | prédios | nomear |
 | 4 | “A avó de Debinha leu num cartaz” | conjunto | Vitrine de um banco da Vila com um cartaz: 100% do CDI. A avó, figurante, e Debinha olham. | Helena sai do quadro; Debinha `curiosa` | vitrine | situar |
 | 5 | “Oba, o dinheiro dela vai dobrar!” | conjunto | O Zappy pousa em cima da vitrine, sem cobrir o cartaz, e fala. | Zappy fala, animado; Helena, fora do quadro, de boca parada | cartaz | engano comum do Zappy |
 | 6 | “como quem anda lado a lado com um amigo” | médio | Duas crianças figurantes andam no mesmo passo; embaixo de uma está a sigla CDI e, da outra, o combinado. | Helena `apresentar`, expressão `atencao` | fundo | analogia |
@@ -30,7 +30,7 @@ Duração estimada: 69 s (pela fala, com 3 s de pausas) · Elenco: Helena, Debin
 **Acervo usado:** elenco `helena`, `debinha-crianca`, `zappy`; cenário `vitrine-banco`; objetos `predio-banco`, `seta-emprestimo`, `cartaz-cdi`, `dois-amigos-andando`, `ficha`, `ponteiro`, `meme-maestro`, `figurante-avo`. O que ainda falta desenhar está no [README](README.md).
 
 ## Clipe olitef-explorador-fundamentos-a13-p02 · A cesta e a seta
-Duração estimada: 62 s (pela fala, com 3 s de pausas) · Elenco: Helena, Debinha criança · Cenário: mesa com os cartões, a cesta e a seta
+Duração estimada: 75 s (pela fala, com 3 s de pausas) · Elenco: Helena, Debinha criança · Cenário: mesa com os cartões, a cesta e a seta
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |
