@@ -13,12 +13,12 @@ import {
 import type { CourseRepository } from '../../domain/ports/course-repository.port'
 import type { EntitlementRepository } from '../../domain/ports/entitlement-repository.port'
 import type { GamificationRepository } from '../../domain/ports/gamification-repository.port'
-import { assertKidsProfileOfAccount } from '../access/kids-profile-ownership'
 import {
+  type FamilyCourseAccess,
   familyAdultSession,
   familyDigitalCourse,
-  type ParentSchoolAccess,
-} from '../access/parent-school'
+} from '../access/family-course-access'
+import { assertKidsProfileOfAccount } from '../access/kids-profile-ownership'
 import type { KidsProfileRegistry } from '../gamification/get-gamification.service'
 import { type CatalogCourseView, toCatalogCourseView } from '../mappers/views'
 
@@ -39,7 +39,7 @@ export class ListCatalogService {
     private readonly gamification: Pick<GamificationRepository, 'listCourseMilestones'>,
     private readonly clock: () => Date,
     private readonly kidsRegistry: KidsProfileRegistry,
-    private readonly family?: ParentSchoolAccess,
+    private readonly family?: FamilyCourseAccess,
   ) {}
 
   async execute(

@@ -120,8 +120,10 @@ mock.module('@/server/aprender-curso', () => ({
 const curso = (await import('../../src/app/(app)/cursos/[slug]/page')).default
 
 test('um link público sem acesso orienta a pessoa sem pedir nova compra nem mostrar aulas', async () => {
-  const { PARENT_SCHOOL } = await import('@sistemazero/core/course/parent-school')
-  for (const { slug, title } of PARENT_SCHOOL) {
+  const { FAMILY_STANDALONE_COURSES } = await import(
+    '@sistemazero/core/course/family-standalone-courses'
+  )
+  for (const { slug, title } of FAMILY_STANDALONE_COURSES) {
     const html = renderToStaticMarkup(await curso({ params: Promise.resolve({ slug }) }))
     expect(html).toContain(title)
     expect(html).toContain('e-mail da compra')

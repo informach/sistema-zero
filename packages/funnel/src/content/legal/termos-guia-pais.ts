@@ -1,11 +1,11 @@
 import { EMPRESA, type LegalDoc } from '../legal'
 import { POLITICA_PRIVACIDADE_PATH } from './privacidade'
 
-export function termosEscolaDePais(PRODUTO: string): LegalDoc {
+export function termosCursoAvulso(PRODUTO: string): LegalDoc {
   return {
     titulo: `Termos de Uso do guia ${PRODUTO}`,
     descricao: `Condições para a contratação e o uso do guia ${PRODUTO}, no Sistema Zero Família, da plataforma da ${EMPRESA.razaoSocial}, contratado por pessoa maior de 18 anos para uso próprio.`,
-    atualizadoEm: '23 de dezembro de 2026',
+    atualizadoEm: '26 de dezembro de 2026',
     secoes: [
       {
         titulo: '1. Das definições',
@@ -21,7 +21,7 @@ export function termosEscolaDePais(PRODUTO: string): LegalDoc {
         titulo: '2. O que é e como funciona o Guia',
         paragrafos: [
           `O guia ${PRODUTO} é um material digital de caráter educacional: aulas curtas em vídeo, com apostila e certificado, para o Usuário assistir no seu ritmo. A compra é feita neste site, com pagamento único via Pix ou cartão de crédito. O mesmo Guia também pode ser recebido de presente, por um link de convite ou de campanha, nas condições informadas na página do presente.`,
-          'Após a aprovação do pagamento, o Guia é liberado no Sistema Zero Família, em Aprender, na Escola de Pais, com acesso por 6 meses na compra avulsa. A entrada é feita com o e-mail informado na compra, que recebe as instruções e o código de acesso. Por isso, é essencial que os dados do checkout estejam corretos.',
+          'Após a aprovação do pagamento, o Guia é liberado no Sistema Zero Família, em Aprender, com acesso por 6 meses na compra avulsa. A entrada é feita com o e-mail informado na compra, que recebe as instruções e o código de acesso. Por isso, é essencial que os dados do checkout estejam corretos.',
           'As aulas podem ser vistas e revistas durante o prazo de acesso, no computador ou no celular.',
           'A Empresa pode atualizar o conteúdo, incluir bônus e melhorar a entrega do Produto. Essas mudanças não alteram o preço, a duração nem as demais condições congeladas no momento da compra.',
         ],
@@ -76,7 +76,7 @@ export function termosEscolaDePais(PRODUTO: string): LegalDoc {
       {
         titulo: '9. Isenção de garantias de resultado',
         paragrafos: [
-          'O Produto tem caráter educacional e informativo e não promete renda, emprego ou carreira. Os exemplos e demonstrações não constituem promessa ou garantia de resultados específicos, que dependem da dedicação e do contexto de cada Usuário.',
+          'O Produto tem caráter educacional e informativo e não promete renda, emprego ou carreira. Os exemplos não constituem promessa ou garantia de resultados específicos, que dependem da dedicação e do contexto de cada Usuário.',
         ],
       },
       {
@@ -101,4 +101,4 @@ export function termosEscolaDePais(PRODUTO: string): LegalDoc {
     ],
   }
 }
-export const TERMOS_GUIA_PAIS = termosEscolaDePais('Transformando o vilão em aliado')
+export const TERMOS_GUIA_PAIS = termosCursoAvulso('Transformando o vilão em aliado')

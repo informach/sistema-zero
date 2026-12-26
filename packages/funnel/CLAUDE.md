@@ -24,7 +24,7 @@
 
 ## Oferta familiar única (24/12/2026)
 
-Com o comércio familiar ligado, os links de venda do Kids levam à assinatura em `/kids/familia`. O checkout antigo recusa nova cobrança. A Escola de Pais mantém seus links e o prazo de seis meses. A venda separada de bibliotecas está encerrada. Ver [regra e roteiro de promoção](../../docs/cursos-avulsos.md).
+Com o comércio familiar ligado, os links de venda do Kids levam à assinatura em `/kids/familia`. O checkout antigo recusa nova cobrança. Os cursos avulsos do Família mantêm seus links e o prazo de seis meses. A venda separada de bibliotecas está encerrada. Ver [regra e roteiro de promoção](../../docs/cursos-avulsos.md).
 
 ## Criança extra depois de assinar, pela conta (16/12/2026, Mesa da família, lote 6)
 

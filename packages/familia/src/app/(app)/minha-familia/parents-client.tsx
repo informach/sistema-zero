@@ -27,8 +27,7 @@ import { NEW_CHILD_HREF, PARENT_COURSES_HREF } from './parent-routes'
 import { ProfileAllowanceNote } from './profile-allowance-note'
 
 /**
- * Os cursos para pais ainda moram no Sistema Zero Kids (a Etapa 3 os traz para o Aprender): o
- * Resumo só aponta para lá, sem ler nem vender nada.
+ * O resumo leva ao mesmo catálogo de Aprender, com o acesso da conta adulta.
  */
 function ParentCoursesCard() {
   return (

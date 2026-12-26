@@ -4,17 +4,17 @@ import type { CourseSession } from '../../domain/course/course-distribution'
 import type { AdultCommunityAuthority } from '../../domain/ports/family-commerce-authority.port'
 import type { HubAccessReadPort } from '../access-check/hub-access-read.port'
 
-export type ParentSchoolAccess = (accountId: string) => Promise<{
+export type FamilyCourseAccess = (accountId: string) => Promise<{
   endsAt: number
   validUntil: number
 } | null>
 
 /** Só o pacote vigente da família atual. O fim do plano não prolonga a prova curta do vínculo. */
-export function parentSchoolAccess(
+export function createFamilyCourseAccess(
   authority: AdultCommunityAuthority | undefined,
   reader: HubAccessReadPort,
   clock: () => Date,
-): ParentSchoolAccess {
+): FamilyCourseAccess {
   return async (accountId) => {
     if (!authority) return null
     const start = clock()

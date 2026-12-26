@@ -3,7 +3,7 @@ import { afterAll, beforeAll, describe, expect, test } from 'bun:test'
 import { randomUUID } from 'node:crypto'
 import { HubAccessCheckRequestSchema } from '@sistemazero/core/hub-access'
 import { eq } from 'drizzle-orm'
-import { parentSchoolAccess } from '../../src/application/access/parent-school'
+import { createFamilyCourseAccess } from '../../src/application/access/family-course-access'
 import { AccessCheckService } from '../../src/application/access-check/access-check.service'
 import { HubAccessCheckService } from '../../src/application/access-check/hub-access-check.service'
 import { readProfileHubAccess } from '../../src/application/access-check/profile-hub-access'
@@ -285,7 +285,7 @@ describe.skipIf(!accessRightsDatabaseUrl)('mural por perfil, fonte e espaço rea
     )
     await expect(save('pinta', [familyId], true)).rejects.toThrow('Não foi possível conferir')
     for (const tool of ['pinta', 'molda', 'studio', 'pensa'] as const) await save(tool)
-    const school = parentSchoolAccess(
+    const school = createFamilyCourseAccess(
       {
         async adultCommunityScope(accountId) {
           return {

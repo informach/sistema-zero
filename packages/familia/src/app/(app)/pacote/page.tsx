@@ -1,5 +1,5 @@
-import { parentSchoolCourse } from '@sistemazero/core/course/parent-school'
-import { STANDALONE_COURSE_ACCESS } from '@sistemazero/core/course/standalone'
+import { standaloneFamilyCourse } from '@sistemazero/core/course/family-standalone-courses'
+import { hasStandaloneCourseTerm } from '@sistemazero/core/course/standalone'
 import { CREATOR_SHOWCASE_SLUGS } from '@sistemazero/core/creations'
 import { studyCoursesOf } from '@sistemazero/member-shell/lib/course-view'
 import type { Metadata } from 'next'
@@ -97,19 +97,15 @@ export default async function PackageLockPage({
   const parentCourse = adultCourse ? null : findIn(parentCatalog)
   const course = adultCourse ?? parentCourse
   if (course?.hasAccess) redirect(`/cursos/${encodeURIComponent(course.courseSlug)}`)
-  // A Escola de Pais usa produtos Kids. O vínculo publicado precisa identificar
-  // exatamente o curso de responsáveis e a oferta de seis meses.
-  const school = parentCourse && course ? parentSchoolCourse(course.courseSlug) : null
+  // O catálogo Kids também contém cursos para adultos. Ofereça apenas a compra
+  // vinculada a este curso e confirme produto e prazo na oferta vigente.
+  const standalone = parentCourse && standaloneFamilyCourse(parentCourse.courseSlug)
   const resolved =
-    school && course?.salesOfferRef
-      ? await getSaleOfferReadonly(course.salesOfferRef, 'kids').catch(() => null)
+    standalone && parentCourse?.salesOfferRef
+      ? await getSaleOfferReadonly(parentCourse.salesOfferRef, 'kids').catch(() => null)
       : null
   const saleOffer =
-    resolved &&
-    resolved.product.sku === school?.slug &&
-    resolved.accessMode === STANDALONE_COURSE_ACCESS.accessMode &&
-    resolved.accessDurationUnit === STANDALONE_COURSE_ACCESS.accessDurationUnit &&
-    resolved.accessDurationValue === STANDALONE_COURSE_ACCESS.accessDurationValue
+    resolved && resolved.product.sku === standalone?.slug && hasStandaloneCourseTerm(resolved)
       ? resolved
       : null
   if (
@@ -141,7 +137,7 @@ export default async function PackageLockPage({
             }
           : null
       }
-      courseSalesUrl={school ? (course?.salesPageUrl ?? null) : null}
+      courseSalesUrl={standalone ? (course?.salesPageUrl ?? null) : null}
       courseOffer={
         course && saleOffer?.pricingMode === 'one_time'
           ? {

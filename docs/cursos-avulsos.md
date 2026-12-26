@@ -9,9 +9,9 @@ Cada pessoa usa seu perfil. As faixas etárias, as vagas do plano, as permissõe
 e os controles do responsável continuam valendo. Não há venda separada de curso infantil ou
 biblioteca. A Escola continua fora desta oferta. A linha Pro independente não foi modificada.
 
-A única alternativa avulsa no Família é um curso da Escola de Pais, por seis meses de
+O Família vende cursos individuais para adultos, com acesso por seis meses de
 calendário. Esses cursos também são cadastrados no público Kids. A lista editorial
-`PARENT_SCHOOL`, o SKU e o curso entregue precisam corresponder. Uma concessão manual da
+`FAMILY_STANDALONE_COURSES`, o SKU e o curso entregue precisam corresponder. Uma concessão manual da
 oferta completa Kids dá direito às bibliotecas durante a vigência, inclusive para famílias
 anteriores à entrega do catálogo digital. Vencimento ou revogação anterior encerra a cobertura.
 Não gerar licenças avulsas para substituir a assinatura.
@@ -52,3 +52,10 @@ Termos, recibos, presentes, histórico e eventos de pagamentos já iniciados per
 - [ ] Em caso de divergência, interromper os lotes, restaurar somente as linhas do recibo que ainda coincidam com a versão aplicada e reconciliar as projeções. Reverter apenas o código não desfaz uma migração de dados.
 
 Registrar as evidências da promoção em um recibo próprio. O recibo de homologação não autoriza nem comprova a execução em produção.
+
+## Onde decidir cada coisa
+
+- O catálogo de vendas individuais está em `core/course/family-standalone-courses`. A presença de um curso nessa lista permite apresentar sua oferta e sua capa pública. Para vender, o Catálogo ainda confere o produto, a entrega e o prazo com `hasStandaloneCourseTerm`.
+- O Members calcula acesso com a matrícula e o vínculo vigente com a família. O término da assinatura preserva a matrícula individual que ainda está no prazo. A origem do registro em Kids apenas seleciona o serviço de leitura. Os identificadores antigos permanecem nos contratos existentes.
+- O Aprender usa o acesso efetivo e o progresso. Em caso de falha parcial, mostra a fonte disponível. O tempo contratado e o preço aparecem na decisão de compra e na consulta da compra. Os cursos não têm aula demonstrativa.
+- Cada novo curso avulso precisa de uma arte de divulgação JPEG de 1200 × 630 em `packages/familia/public/marca/cursos/<slug>.jpg`. O login permite a prévia pública só para cursos reconhecidos. Verificar o título e a imagem sem sessão, o retorno ao curso com sessão e o destino de uma conta sem acesso.

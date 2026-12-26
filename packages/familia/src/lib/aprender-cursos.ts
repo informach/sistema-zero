@@ -143,7 +143,7 @@ export function aulasRotulo(total: number): string {
 }
 
 /**
- * "Cursos para você" (capas): só os que a conta tem, até `limite`, alternando um curso para
+ * "Meus cursos" (capas): só os que a conta tem, até `limite`, alternando um curso para
  * responsáveis e um do adulto (cada lado na ordem do catálogo), como na prancha. O catálogo põe os
  * cursos para responsáveis no fim: sem a alternância, eles nunca chegariam às capas.
  */
@@ -161,7 +161,7 @@ export function cursosParaVoce(courses: readonly LearnCourse[], limite = 4): Lea
   return capas
 }
 
-/** O filtro de acesso de "Todos os cursos": Todos, Incluídos e Na minha lista. */
+/** O filtro de acesso de "Todos os cursos": Todos, Meus cursos e Na minha lista. */
 export type FiltroDeAcesso = 'todos' | 'liberados' | 'lista'
 
 /** O valor de `?acesso=` (o `?aba=minha-lista` de antes também abre a lista). */

@@ -1,7 +1,7 @@
 import { type FunnelDef, getFunnel } from '../funnels/registry'
 
 /** A compra nova do Kids vai para o pacote, inclusive pelo antigo funil da Comunidade.
- * A Escola de Pais mantém as ofertas individuais, e recibos, termos e presentes seguem acessíveis. */
+ * Os cursos do Família mantêm as ofertas individuais, e recibos, termos e presentes seguem acessíveis. */
 export function usesFamilyPackage(funnel: FunnelDef) {
   return funnel.audience === 'kids' && !funnel.parentsCourseSlug
 }

@@ -1,5 +1,5 @@
 import { STANDALONE_COURSE_ACCESS } from '@sistemazero/core/course/standalone'
-// Oferta avulsa da Escola de Pais. A campanha mantém a validade própria.
+// Oferta avulsa do Família. A campanha mantém a validade própria.
 import { TERMOS_GUIA_PAIS } from '../../content/legal/termos-guia-pais'
 import type {
   FunnelCheckoutIntro,
@@ -26,7 +26,7 @@ const GUIA_LANDING: FunnelLanding = {
 const GUIA_CHECKOUT: FunnelCheckoutIntro = {
   titulo: 'Falta pouco para a primeira aula do guia',
   paragrafos: [
-    'Revise o valor, informe os seus dados e escolha a forma de pagamento. Depois da aprovação, o guia aparece no Sistema Zero Família, em Aprender, na Escola de Pais.',
+    'Revise o valor, informe os seus dados e escolha a forma de pagamento. Depois da aprovação, o guia aparece no Sistema Zero Família, em Aprender.',
   ],
 }
 
@@ -51,7 +51,7 @@ const GUIA_OBRIGADO: FunnelObrigado = {
     },
     {
       titulo: 'Abra Aprender',
-      texto: 'O guia fica em Aprender, na Escola de Pais.',
+      texto: 'O guia fica em Aprender.',
     },
     {
       titulo: 'Assista no seu ritmo',
@@ -86,7 +86,7 @@ export const VILAO_EM_ALIADO: FunnelDef = {
   },
   steps: { quiz: false, resultado: false, upsell: false, downsell: false },
   giftCourses: ['transformando-o-vilao-em-aliado'],
-  legal: { termos: TERMOS_GUIA_PAIS, termsVersion: 'guia-pais-2026-12-23' },
+  legal: { termos: TERMOS_GUIA_PAIS, termsVersion: 'guia-pais-2026-12-26' },
   content: {
     copy: GUIA_PRODUTO,
     landing: GUIA_LANDING,

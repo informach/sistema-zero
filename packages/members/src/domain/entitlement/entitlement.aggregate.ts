@@ -163,12 +163,7 @@ export class EntitlementAggregate {
         offerSlug: 'virtual',
         productId: 'virtual',
         sku: 'virtual',
-        name:
-          origin === 'family-course'
-            ? 'Catálogo do Família'
-            : origin === 'parent-school'
-              ? 'Escola de Pais'
-              : 'Vaga na turma da oficina ao vivo',
+        name: origin === 'live-seat' ? 'Vaga na turma da oficina ao vivo' : 'Catálogo do Família',
         kind: 'internal',
         accessType: 'course',
         courseRef: courseSlug,

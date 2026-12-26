@@ -7,7 +7,7 @@ function OutrosCursos() {
   return (
     <Link
       className="sz-btn-outline self-start max-sm:w-full"
-      href={`${FAMILIA_ROUTES.aprender}#escola-de-pais`}
+      href={`${FAMILIA_ROUTES.aprender}#todos-os-cursos`}
       prefetch={false}
     >
       Conhecer outros cursos
@@ -37,7 +37,7 @@ export function ProximoCurso({
         aria-labelledby="proximo-curso"
         className="sz-card flex flex-col items-start gap-4 p-5"
       >
-        <span className="sz-h4 text-muted-foreground">Seu curso avulso</span>
+        <span className="sz-h4 text-muted-foreground">Seu curso</span>
         <h2 id="proximo-curso" className="sz-h2">
           {first.title}
         </h2>
@@ -54,7 +54,7 @@ export function ProximoCurso({
     <section aria-labelledby="proximo-curso" className="sz-card flex flex-col gap-4 p-5">
       <div className="flex flex-col gap-1">
         <h2 id="proximo-curso" className="sz-h2">
-          {avulso ? 'Seus cursos avulsos' : 'Escolha o seu próximo curso'}
+          {avulso ? 'Seus cursos' : 'Escolha o seu próximo curso'}
         </h2>
         <span className="text-[0.85rem] text-muted-foreground">
           Você pode começar por qualquer um destes cursos.

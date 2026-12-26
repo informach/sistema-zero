@@ -216,15 +216,21 @@ await runFamiliaComponentBrowser(
           )
           await main.getByText('Você já fez 2 de 5').first().waitFor()
           await main.getByText('Ainda não começou').first().waitFor()
-          await main.getByRole('heading', { name: 'Cursos para você' }).waitFor()
+          await main.getByRole('heading', { name: 'Meus cursos' }).waitFor()
+          assert.doesNotMatch(
+            await main.innerText(),
+            /Escola de Pais|aula[s]? demonstrativa|compra avulsa|assinatura mensal/i,
+          )
+          const secoes = await main.locator('h2').allTextContents()
+          assert.ok(secoes.indexOf('Meus cursos') < secoes.indexOf('Trilhas para você'))
           await main.getByRole('heading', { name: 'Minha lista' }).waitFor()
           await main.getByRole('heading', { name: 'A trilha das crianças' }).waitFor()
           await main.getByRole('link', { name: 'Abrir o guia da faixa de Theo' }).waitFor()
           const todos = main.locator('#todos-os-cursos')
           await todos.getByRole('heading', { name: 'Todos os cursos' }).waitFor()
-          await todos.getByText('Faz parte do pacote da família').waitFor()
+          await todos.getByText('Sem acesso').waitFor()
           assert.equal(
-            await todos.getByRole('link', { name: /Ver o pacote/ }).getAttribute('href'),
+            await todos.getByRole('link', { name: /Ver opções/ }).getAttribute('href'),
             '/pacote?curso=tecnologia-avulso',
           )
           // A capa da prancha (escrita): os cursos para responsáveis primeiro.

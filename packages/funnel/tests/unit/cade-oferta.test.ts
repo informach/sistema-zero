@@ -223,7 +223,7 @@ describe('Termos das ofertas novas', () => {
       const texto = JSON.stringify(termos)
       expect(texto).not.toMatch(/Desafio do Primeiro Jogo\b(?! Kids)|30 \(trinta\)|30 dias/)
       // O guia ganhou a versão do Família (10/12/2026): a área dos pais saiu do Kids.
-      expect(termos.atualizadoEm).toMatch(/^(2[57] de novembro|23 de dezembro) de 2026$/)
+      expect(termos.atualizadoEm).toMatch(/^(2[57] de novembro|26 de dezembro) de 2026$/)
     }
     expect(TERMOS_CADE_KIDS.titulo).toBe('Termos de Uso do curso Cadê Todo Mundo')
     expect(JSON.stringify(TERMOS_GUIA_PAIS)).not.toMatch(/Mural|Estúdio/)

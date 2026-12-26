@@ -594,8 +594,7 @@ export function SpaceViewClient({
               A Comunidade ainda não está aberta para a sua conta
             </h2>
             <p className="m-0 max-w-[40rem] text-muted-foreground">
-              A conversa entre as famílias faz parte da assinatura do Sistema Zero Família. A compra
-              de um curso avulso não inclui a Comunidade.
+              A conversa entre as famílias faz parte da assinatura do Sistema Zero Família.
             </p>
             <Link
               href={packageLockHref({ kind: 'community' })}

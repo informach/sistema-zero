@@ -43,7 +43,7 @@ export function createLearningCourseExecution(input: {
   db: Database
   clock: () => Date
   courses: CourseRepository
-  parentSchool?: import('./application/access/parent-school').ParentSchoolAccess
+  familyCourseAccess?: import('./application/access/family-course-access').FamilyCourseAccess
   legacyAccess: Pick<CheckAccessService, 'requireById'>
   recorded: Pick<LearnerLegacyRecordedAccessService, 'read' | 'collection'>
   entitlements: Pick<EntitlementRepository, 'listActiveByUser'>
@@ -74,13 +74,13 @@ export function createLearningCourseExecution(input: {
     authorization,
     parentCatalog: new LearnerParentCatalogService({
       own,
-      parentSchool: input.parentSchool,
+      familyCourseAccess: input.familyCourseAccess,
       catalog: new DrizzleLearningParentCatalogReader(db, clock, input.kidsRegistry),
     }),
     collection: new LearnerCoursesService({
       own,
       recorded: input.recorded,
-      parentSchool: input.parentSchool,
+      familyCourseAccess: input.familyCourseAccess,
       entitlements: input.entitlements,
       courses: input.courses,
       facts: new DrizzleLearningCourseCollectionReader(db, clock),
