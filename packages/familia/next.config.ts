@@ -143,10 +143,6 @@ const nextConfig: NextConfig = {
     'three',
   ],
   // Endereços que mudaram de lugar com a proposta Família (03/12/2026): `src/lib/familia-routes.ts`.
-  // As primeiras mensagens de homologação já apontam para estas imagens.
-  async rewrites() {
-    return [{ source: '/marca/cursos/:slug.jpg', destination: '/previas/cursos/:slug.jpg' }]
-  },
   async redirects() {
     return familiaRedirects()
   },
