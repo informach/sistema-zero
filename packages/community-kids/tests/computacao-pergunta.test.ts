@@ -2,7 +2,14 @@ import { expect, test } from 'bun:test'
 import { readFileSync } from 'node:fs'
 import { resolve } from 'node:path'
 import { runInNewContext } from 'node:vm'
-import { abrirRodada, abrirTela, FAIXAS, NIVEIS, type Tela } from './support/computacao-tela'
+import {
+  abrirRodada,
+  abrirTela,
+  FAIXAS,
+  NIVEIS,
+  sairDoJogo,
+  type Tela,
+} from './support/computacao-tela'
 
 // A pergunta não sai da tela, o recado vem embaixo dela, o botão da ação responde o que falta e a
 // voz lê a pergunta e o recado. Vale para toda rodada das sete faixas.
@@ -125,12 +132,30 @@ for (const faixa of FAIXAS)
             conferir('acerto')
             if (t.recado().tipo !== 'certa') defeito('acerto sem marca')
           }
-          t.botao('map')?.click()
-          await t.esperar()
+          await sairDoJogo(t)
         }
       }
       expect([...new Set(defeitos)]).toEqual([])
     }, 60_000)
+
+for (const nivel of ['basico'] as const)
+  test(`explorador ${nivel}: a tela pergunta antes de sair e recebe quem volta`, async () => {
+    const t = abrirTela('explorador', nivel, { stars: 1 })
+    const janela = () => t.page.querySelector('dialog[open]')?.textContent ?? ''
+    await abrirRodada(t, 'explorador', 0)
+    expect(t.recado().texto).toBe('Você parou na rodada 2. Vamos seguir?')
+    expect(t.page.querySelector('main')?.textContent).not.toContain('Diário')
+    t.botao('map')?.click()
+    expect(janela()).toContain('Quer parar agora?')
+    expect(janela()).toContain('O jogo fica guardado na rodada 2.')
+    t.page.querySelector<HTMLButtonElement>('dialog [data-go="listen"]')?.click()
+    expect(t.enviadas.at(-1)?.texts?.every((x) => t.falas.has(x))).toBe(true)
+    // "Continuar jogando" fecha a janela e a rodada segue aberta.
+    t.page.querySelector<HTMLButtonElement>('dialog .kz-botao[data-go="close"]')?.click()
+    expect([janela(), !!t.botao('check')]).toEqual(['', true])
+    expect(await sairDoJogo(t)).toBe(true)
+    expect(t.enviadas.at(-1)?.type).toBe('mapa')
+  })
 
 test('todo jogo tem um exemplo por rodada, com outro caso', () => {
   for (const faixa of FAIXAS.filter((f) => f !== 'faisca'))
