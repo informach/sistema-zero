@@ -4964,3 +4964,10 @@
     grid-template-columns: minmax(0, 1fr);
   }
 }
+/* No espaço dividido da aula, as quatro opções de seleção usam a rolagem horizontal
+   da barra. Empilhadas, ocupavam toda a altura e o modelo ficava sem área de desenho. */
+[data-molda-theme] .mld-stage-toolbar > .mld-escolher {
+  flex-wrap: nowrap;
+  flex-shrink: 0;
+  max-width: none;
+}
