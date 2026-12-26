@@ -1543,19 +1543,23 @@
         "rever": "Com a avó, Debinha olhou o frete antes de correr atrás do anúncio. Avance uma coluna por vez.",
         "config": {
           "leituras": [
-            "Mesmo produto em duas lojas. Os valores são de brincadeira, em reais. Com tudo junto, qual loja custa menos? A ou B.",
-            "Parar e chamar um adulto de confiança ou Enviar a senha."
+            "A mesma mochila em duas lojas. Preços em reais. Com tudo junto, qual loja custa menos? A ou B.",
+            "Uma mensagem pede a senha para dar desconto. O que fazer? Parar e chamar um adulto de confiança ou enviar a senha?"
           ],
-          "figura": "shop",
-          "consulta": "Mesmo produto em duas lojas. Os valores são de brincadeira, em reais.",
+          "figura": "mochilaVila",
+          "consulta": "A mesma mochila em duas lojas. Preços em reais.",
           "painel": {
             "tipo": "quadro",
             "colunas": ["Preço", "Frete", "Total"],
+            "cenaFinal": {
+              "consulta": "Uma mensagem pede a senha em troca de desconto. O que fazer?",
+              "figura": "mensagemDesconto"
+            },
             "linhas": [["Loja A", "40", "+ 15", "55"], ["Loja B", "50", "+ 0", "50"]],
             "pergunta": "Com tudo junto, qual loja custa menos?",
             "opcoes": ["A", "B"],
             "narracao": [
-              "Mesmo produto em duas lojas. Os valores são de brincadeira, em reais. Preço. Loja A, 40. Loja B, 50.",
+              "A mesma mochila em duas lojas. Preços em reais. Preço. Loja A, 40. Loja B, 50.",
               "Frete. Loja A, mais 15. Loja B, mais 0.",
               "Total. Loja A, 55. Loja B, 50. Com tudo junto, qual loja custa menos? A ou B."
             ]
@@ -1571,7 +1575,7 @@
       },
       {
         "cena": 38,
-        "prompt": "Mostre com as fichas quanto saiu.",
+        "prompt": "Toque em cada ficha que saiu para pagar o lanche. Depois toque em Conferir.",
         "hints": [
           "Passe para o outro lado só o que saiu.",
           "Leia o nome de cada lado antes de responder."
@@ -1579,15 +1583,19 @@
         "rever": "Dedé achou a palavra que decide antes de contar. Toque numa ficha para mudar de lado.",
         "config": {
           "leituras": [
-            "Entraram 8 fichas. Saíram 3. A pergunta é quanto saiu. De um lado, Ficaram. Do outro, Saíram.",
-            "3 ou 5 ou 8."
+            "Dedé tinha 8 fichas. Passe 3 para o lado Saíram. De um lado, Ficaram. Do outro, Saíram.",
+            "Olhe o lado Ficaram. Quantas fichas ficaram? Três, cinco ou oito?"
           ],
-          "figura": "pencil",
-          "consulta": "Entraram 8 fichas. Saíram 3. A pergunta é quanto saiu.",
+          "figura": "bread",
+          "consulta": "Dedé tinha 8 fichas. Passe 3 para o lado Saíram.",
           "painel": {
             "tipo": "moedas",
             "total": 8,
-            "lados": ["Ficaram", "Saíram"]
+            "lados": ["Ficaram", "Saíram"],
+            "contagemFinal": {
+              "consulta": "Agora olhe o lado Ficaram. Quantas fichas ficaram?",
+              "lado": 0
+            }
           },
           "respostas": ["3", "5", "8"]
         },

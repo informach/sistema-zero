@@ -10,6 +10,7 @@ import educa from './educa-vila.json'
 import escudos from './escudos-vila.json'
 import juros from './juros-vila.json'
 import metade from './metade-vila.json'
+import mochila from './mochila-vila.json'
 import moedas from './moedas-vila.json'
 import noticias from './noticias-vila.json'
 import parcelas from './parcelas-vila.json'
@@ -25,6 +26,7 @@ import { useMoverFicha } from './use-mover-ficha'
 
 type Props = ExploradorGameProps<'aula_exp_financas'>
 const grupos = {
+  ...mochila,
   ...bolsa,
   ...sorveteria,
   ...escudos,
@@ -60,7 +62,8 @@ export function AulaExpFinancas({ play, config, marks, disabled, onPlay, onDecid
   // Demonstre o gesto com outros cartões. Não classifique um cartão real no grupo errado.
   const exemplo = demo > 0 && demo < 3 && t.tipo === 'pares'
   const mudanca = segunda && t.tipo === 'quadro' ? t.mudanca : undefined
-  const novoGrupo = segunda && t.tipo !== 'quadro' ? t.mudanca : undefined
+  const novoGrupo = segunda ? (t.tipo === 'quadro' ? t.cenaFinal : t.mudanca) : undefined
+  const contagemFinal = segunda && t.tipo === 'moedas' ? t.contagemFinal : undefined
   const travado = segunda || disabled || demo > 0
   const coluna = demo === 2 ? 1 : play.coluna
   const proximaColuna = t.tipo === 'quadro' ? t.colunas[coluna + 1] : undefined
@@ -167,7 +170,9 @@ export function AulaExpFinancas({ play, config, marks, disabled, onPlay, onDecid
     <div ref={quadro} className="ex-fin" data-painel={t.tipo}>
       <header>
         <img src={imagem(config.figura)} alt="" draggable={false} />
-        <p>{mudanca?.consulta ?? novoGrupo?.consulta ?? config.consulta}</p>
+        <p>
+          {contagemFinal?.consulta ?? mudanca?.consulta ?? novoGrupo?.consulta ?? config.consulta}
+        </p>
         <ZappyOuvirButton
           rotulo={segunda ? 'Ouvir as escolhas' : 'Ouvir o quadro'}
           textos={[
@@ -197,7 +202,8 @@ export function AulaExpFinancas({ play, config, marks, disabled, onPlay, onDecid
             return (
               <div key={nome} data-fg-drop={lado}>
                 <div className="ex-saldo" aria-live="polite">
-                  {nome} <strong>{grupo.length}</strong>
+                  {nome}{' '}
+                  <strong>{contagemFinal?.lado === lado && !feito ? '?' : grupo.length}</strong>
                 </div>
                 <div className="ex-fichas">
                   {grupo.map((i) => (
@@ -284,7 +290,7 @@ export function AulaExpFinancas({ play, config, marks, disabled, onPlay, onDecid
           </div>
         </>
       )}
-      {t.tipo === 'quadro' && (
+      {t.tipo === 'quadro' && !novoGrupo && (
         <>
           <table>
             <thead>

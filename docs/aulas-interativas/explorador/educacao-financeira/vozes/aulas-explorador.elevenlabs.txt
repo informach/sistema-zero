@@ -968,11 +968,11 @@ Pense nas setas das lojas. Precisam apontar todas para o mesmo lado?
 
 O Ibovespa resume o grupo inteiro. Ele pode subir mesmo quando uma das ações caiu.
 
-Mesmo produto em duas lojas. Os valores são de brincadeira, em reais. Com tudo junto, qual loja custa menos? A ou B.
+A mesma mochila em duas lojas. Preços em reais. Com tudo junto, qual loja custa menos? A ou B.
 
-Parar e chamar um adulto de confiança ou Enviar a senha.
+Uma mensagem pede a senha para dar desconto. O que fazer? Parar e chamar um adulto de confiança ou enviar a senha?
 
-Mesmo produto em duas lojas. Os valores são de brincadeira, em reais. Preço. Loja A, 40. Loja B, 50.
+A mesma mochila em duas lojas. Preços em reais. Preço. Loja A, 40. Loja B, 50.
 
 Frete. Loja A, mais 15. Loja B, mais 0.
 
@@ -994,11 +994,11 @@ Não envie dados nem clique em links da mensagem. Pense em quem pode ajudar.
 
 B custa cinco reais a menos. Mesmo com desconto, não compartilhe senhas. Pare e peça ajuda a um adulto de confiança.
 
-Entraram 8 fichas. Saíram 3. A pergunta é quanto saiu. De um lado, Ficaram. Do outro, Saíram.
+Dedé tinha 8 fichas. Passe 3 para o lado Saíram. De um lado, Ficaram. Do outro, Saíram.
 
-3 ou 5 ou 8.
+Olhe o lado Ficaram. Quantas fichas ficaram? Três, cinco ou oito?
 
-Mostre com as fichas quanto saiu.
+Toque em cada ficha que saiu para pagar o lanche. Depois toque em Conferir.
 
 Passe para o outro lado só o que saiu.
 

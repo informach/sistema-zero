@@ -31,22 +31,22 @@ Duração estimada: 73 s (pela fala, com 6 s de pausas) · Elenco: Helena, Debin
 **Acervo usado:** elenco `helena`, `debinha-crianca`, `zappy`; cenário `computador-casa`; objetos `computador`, `anuncio-mochila`, `relogio-contagem`, `quadro-tres-colunas`, `balao-mensagem`, `cadeado`, `figurante-avo`. O que ainda falta desenhar está no [README](README.md).
 
 ## Clipe olitef-explorador-fundamentos-a19-p02 · O que a pergunta pede?
-Duração estimada: 61 s (pela fala, com 3 s de pausas) · Elenco: Helena, Dedé criança · Cenário: mesa com as oito fichas
+Duração estimada: 95 s (pela fala, com 3 s de pausas) · Elenco: Helena, Dedé criança · Cenário: mesa com as oito fichas
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |
 | 1 | “Parar e olhar com calma também ajuda” | médio | O sinal de parar da parte anterior, pequeno, ao lado de Helena. | Helena `apresentar`, expressão `satisfeita` | fundo | retomar a parte 1 |
 | 2 | “Na mesa de Dedé chegaram oito fichas” | superior | Vista de cima: oito fichas em duas fileiras de quatro; as mãos de Dedé na borda da mesa. Helena em plano médio no canto. | Helena `apresentar` | mesa | situar |
 | 3 | “três fichas saíram para pagar um lanche” | superior | Três fichas deslizam para o lado direito, com o lanche ao lado; as outras ficam. | Helena sai do quadro | cinco fichas | separar |
-| 4 | “A pergunta quer saber quantas fichas saíram” | superior | A pergunta aparece num balão grande, com a palavra saíram sublinhada. | sem personagem no quadro | fichas | ler a pergunta |
-| 5 | “Qual é a palavra que decide o grupo?” | superior | Tudo parado. **Pausa de 3 s.** | Helena volta, `escuta` | tudo | participação: achar a palavra |
-| 6 | “É saíram!” | superior | Contorno no grupo da direita; as três acendem uma por número. | Helena `contar-dedos` | grupo da esquerda | conferir |
+| 4 | “A pergunta quer saber quantas fichas saíram” | superior | A pergunta aparece num balão grande, sem destacar o lado correto antes da pausa. | sem personagem no quadro | fichas | ler a pergunta |
+| 5 | “De que lado estão essas fichas?” | superior | Tudo parado. **Pausa de 3 s.** | Helena volta, `escuta` | tudo | participação: localizar o grupo |
+| 6 | “Do lado direito!” | superior | Contorno no grupo da direita; as três acendem uma por número. | Helena `contar-dedos` | grupo da esquerda | conferir |
 | 7 | “A pergunta pode mudar e o desenho continuar igual” | médio | Três ícones em fila: um ouvido escutando, uma lupa no desenho e um visto de conferir, sem relógio nem nota. | Helena `apresentar` | mesa | estratégia |
 | 8 | “dá para perguntar quantas ficaram” | superior | O balão troca a pergunta e a palavra ficaram aparece sublinhada; as fichas continuam nos mesmos lugares. | Dedé olha o balão, expressão `curiosa` | fichas | nova pergunta |
-| 9 | “Agora é a sua vez!” | superior | As oito fichas voltam juntas para a mesa, com os dois lados vazios. | Helena `apresentar`, expressão `satisfeita`, olhando para a câmera | tudo | passar a vez |
+| 9 | “Agora é a sua vez!” | superior | O quadro da mochila destaca Frete e Total. Depois da mensagem, as oito fichas começam em Ficaram. Mostre um toque, a ficha indo para Saíram e o botão Conferir. | Helena `apresentar`, expressão `satisfeita`, olhando para a câmera | tudo | passar a vez |
 
 **Pausas de participação:** 1, somando 3 s. Nelas ninguém fala e nada se revela antes do fim; Helena fica em escuta, com a boca em repouso.
 
-**Último quadro:** As oito fichas juntas na mesa e os dois lados vazios, sem grupo contornado.
+**Último quadro:** O grupo Ficaram destacado e a última pergunta, sem antecipar a resposta.
 
 **Acervo usado:** elenco `helena`, `dede-crianca`; cenário `mesa-fichas`; objetos `ficha`, `lanche`, `balao-pergunta`, `icone-ouvido`, `icone-olho`, `icone-lupa`, `icone-visto`. O que ainda falta desenhar está no [README](README.md).

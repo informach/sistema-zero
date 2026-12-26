@@ -14,6 +14,8 @@ const painel = z.discriminatedUnion('tipo', [
     tipo: z.literal('moedas'),
     total: xint(2, 10),
     lados: par,
+    /** A pergunta muda, mas as fichas continuam onde a criança as deixou. */
+    contagemFinal: z.strictObject({ consulta: xshortText, lado: xint(0, 1) }).optional(),
     mudanca: novaFigura,
   }),
   z.strictObject({
@@ -38,6 +40,8 @@ const painel = z.discriminatedUnion('tipo', [
         linhas: z.tuple([linha, linha]).readonly(),
       })
       .optional(),
+    /** Ao trocar de assunto, retire o quadro e mostre a nova cena. */
+    cenaFinal: novaFigura,
     pergunta: xshortText,
     opcoes: nomes,
   }),
@@ -110,6 +114,12 @@ const logica = defineExplorador(
           ))
       )
         return [['painel'], 'Cada coluna precisa de dois registros.']
+      if (t.tipo === 'quadro' && t.figurasColunas && t.figurasColunas.length !== t.colunas.length)
+        return [['painel'], 'Cada coluna precisa de uma figura.']
+      if (t.tipo === 'quadro' && t.cenaFinal && t.mudanca)
+        return [['painel'], 'Escolha entre trocar o quadro e atualizar os dados.']
+      if (t.tipo === 'moedas' && t.contagemFinal && t.mudanca)
+        return [['painel'], 'Escolha entre manter as fichas e mostrar outra cena.']
       if (t.tipo === 'pares' && t.figuras && t.figuras.length !== t.itens.length)
         return [['painel'], 'Cada cartão precisa de um desenho.']
       return null
