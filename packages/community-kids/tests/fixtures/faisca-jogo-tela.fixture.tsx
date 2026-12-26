@@ -388,6 +388,7 @@ for (const status of [503, 409]) {
     if (status === 409) {
       // A mesma partida andou em outro lugar: a decisão vem antes de sair.
       const aviso = await screen.findByRole('dialog', { name: 'Você jogou em outro lugar' })
+      expect(within(aviso).getByText('Vamos seguir de onde parou lá?')).toBeTruthy()
       expect(within(aviso).getByRole('button', { name: 'Seguir de lá' })).toBeTruthy()
       expect(Boolean(screen.queryByRole('dialog', { name: /Quer parar agora/ }))).toBe(false)
       expect(drafts).toHaveLength(1)

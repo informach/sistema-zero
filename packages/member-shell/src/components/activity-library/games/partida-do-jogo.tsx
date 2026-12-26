@@ -11,6 +11,7 @@ import {
   AdultoDoJogo,
   AvisoDoJogo,
   BarraDaPartida,
+  ConflitoDoJogo,
   type FaiscaGameChrome,
   IrParaOMapa,
   nomeDoAdiante,
@@ -242,19 +243,7 @@ export function PartidaDoJogo({
           {game.adult({ done: roundsDone, total: rounds.length })}
         </AdultoDoJogo>
       ) : versionConflict ? (
-        <AvisoDoJogo
-          qual="outroLugar"
-          acoes={
-            <Botao
-              papel="seguir"
-              icone={ArrowRight}
-              ocupado={busy && 'Abrindo'}
-              onClick={partida.seguirDeLa}
-            >
-              Seguir de lá
-            </Botao>
-          }
-        />
+        <ConflitoDoJogo faixa={game.faixa} ocupado={busy} onSeguir={partida.seguirDeLa} />
       ) : descansando ? (
         <AvisoDoJogo
           qual="descansando"

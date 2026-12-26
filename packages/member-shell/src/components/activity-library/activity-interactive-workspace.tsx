@@ -14,7 +14,7 @@ import {
 import { isActivityLabAnswered } from '@sistemazero/core/activity-labs'
 import { isActivityPiecesAnswered } from '@sistemazero/core/activity-pieces'
 import { Folha, Frases, Palco } from '@sistemazero/ui/kids/jogo'
-import { ArrowRight, Save } from 'lucide-react'
+import { Save } from 'lucide-react'
 import { lazy, type Ref, Suspense, useEffect, useImperativeHandle, useRef, useState } from 'react'
 import { EsperaDaFaixa } from '../estados/estados-da-faixa'
 import { Botao, BotaoComFigura, Caixinha, Campo } from '../kids'
@@ -27,6 +27,7 @@ import { type MolduraDaAtividade, type RespostaFalada, TelaDaAtividade } from '.
 import {
   AvisoDoJogo,
   ComUmAdulto,
+  ConflitoDoJogo,
   type FaiscaGameChrome,
   IrParaOMapa,
 } from './games/faisca-game-chrome'
@@ -389,25 +390,11 @@ export function ActivityInteractiveWorkspace({
           }}
         />
         {conflict ? (
-          <AvisoDoJogo
-            qual="outroLugar"
-            acoes={
-              <>
-                <Botao
-                  papel="seguir"
-                  icone={ArrowRight}
-                  ocupado={busy && 'Abrindo'}
-                  onClick={reloadSaved}
-                >
-                  Seguir de lá
-                </Botao>
-                {game?.faixa === 'faisca' ? (
-                  <Botao papel="outro" disabled={busy} onClick={ficarAqui}>
-                    Ficar aqui
-                  </Botao>
-                ) : null}
-              </>
-            }
+          <ConflitoDoJogo
+            faixa={game?.faixa}
+            ocupado={busy}
+            onSeguir={reloadSaved}
+            onFicar={ficarAqui}
           />
         ) : falha?.qual && !falha.vista && game?.faixa === 'faisca' ? (
           <AvisoDoJogo
