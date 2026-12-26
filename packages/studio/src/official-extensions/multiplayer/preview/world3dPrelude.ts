@@ -13,7 +13,7 @@ export const WORLD_3D_PREVIEW_ENGINE: MultiplayerPreviewEngine = Object.freeze({
   multiplayerRuntimeFor: world3DMultiplayerRuntimeFor,
   // O mapa publicado ainda não leva o cenário do Molda (MP-38).
   sceneRefusal:
-    'Este projeto usa um cenário do Molda, que ainda não abre a partida com quatro jogadores. Seu projeto foi preservado.',
+    'Este projeto usa um cenário do Molda (bloco loadScene), que ainda não abre a partida com quatro jogadores. Para jogar junto, troque o cenário por o terreno do próprio Mundo 3D (os blocos de terreno, água e natureza). Seu projeto foi preservado.',
   loading: MULTIPLAYER_PREVIEW_LOADING['world-3d'],
   bootstrapSource: bundle.source,
 })

@@ -161,16 +161,50 @@ describe('regras do projeto salvo, compiladas no servidor (sala online, Etapa 6.
     }
   })
 
-  test('um mapa fora da régua (água) é recusado pelo compilador mesmo assinado', async () => {
+  test('um mapa fora da régua (a ponte sobre a água) é recusado pelo compilador mesmo assinado', async () => {
+    // Lote D: a água entra no kernel; a ponte sobre ela ainda não (o personagem cairia na água).
+    const bridged = {
+      ...flatWorld3dMap(),
+      waterLevel: 0.5,
+      bridges: [{ x1: -5, z1: 0, x2: 5, z2: 0, w: 3 }],
+    }
     const result = await compileSavedMultiplayerProject(
       familyProject('cooperative', 'world-3d'),
       COMMITTED_KERNEL_HASH,
       signal(),
-      { captureWorld3dCollisionMap: async () => ({ ...flatWorld3dMap(), waterLevel: 0.5 }) },
+      { captureWorld3dCollisionMap: async () => bridged },
     )
     expect(result).toMatchObject({ ok: false, reason: 'rules' })
-    // A água é recusa de regra, não do mundo grande demais: a tela não sugere tirar obstáculos.
+    // É recusa de regra, não do mundo grande demais: a tela não sugere tirar obstáculos.
     expect('hint' in result).toBe(false)
+    if (result.ok || result.reason !== 'rules') throw new Error('deveria recusar pelas regras')
+    expect(result.detail).toContain('Tire a ponte perto de x 0, z 0')
+    const problem = await compileForLab(
+      await prepareEditableStudioProject(familyProject('cooperative', 'world-3d')),
+      COMMITTED_KERNEL_HASH,
+      signal(),
+      bridged,
+    ).then(
+      () => null,
+      (error: unknown) => error,
+    )
+    expect(problem).toMatchObject({ code: 'world-map' })
+  })
+
+  test('lote D: a água (rasa ou funda) entra na sala; a funda leva o resgate da regra individual', async () => {
+    for (const [waterLevel, rescue] of [
+      [0.5, false],
+      [2, true],
+    ] as const) {
+      const result = await compileSavedMultiplayerProject(
+        familyProject('cooperative', 'world-3d'),
+        COMMITTED_KERNEL_HASH,
+        signal(),
+        { captureWorld3dCollisionMap: async () => ({ ...flatWorld3dMap(), waterLevel }) },
+      )
+      if (!result.ok) throw new Error(JSON.stringify(result))
+      expect(result.rules.actions.some((action) => action.id === 'agua-resgate')).toBe(rescue)
+    }
   })
 
   test('MP-38: o mundo grande demais é recusado com a frase própria, o lugar e a sugestão (sala e laboratório)', async () => {

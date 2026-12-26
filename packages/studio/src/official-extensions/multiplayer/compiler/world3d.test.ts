@@ -5,11 +5,13 @@ import { world3dMapHashOf } from '../../world-3d/multiplayerMap'
 import type { World3dCollisionMapExport } from '../../world-3d/runtimeContract'
 import { classicDocument, descriptor } from '../__tests__/harness'
 import { flatWorld3dMap } from '../__tests__/world3dMap'
+import { game3dAdvancedProjectScript } from '../adapters/__fixtures__/game3dAdvanced/rules'
 import { world3dProjectScript } from '../adapters/__fixtures__/world3d/rules'
 import {
   type CompilerServices,
   compilationMatchesProject,
   compileMultiplayerProject,
+  isMoldaSceneRefusal,
   isWorldBudgetRefusal,
   MultiplayerWorldCaptureFailure,
 } from './index'
@@ -31,11 +33,13 @@ function input() {
 }
 const hash = (bytes: Uint8Array) => createHash('sha256').update(bytes).digest('hex')
 
-test('fotos inválidas e água sem suporte não recebem um artefato publicável', async () => {
+test('fotos inválidas, sem a grade medida e a ponte sobre a água não recebem um artefato publicável', async () => {
+  const { field: _field, ...unmeasured } = flatWorld3dMap()
   for (const photo of [
     { ...flatWorld3dMap(), terrain: { ...flatWorld3dMap().terrain, rows: 2.5 } },
     { ...flatWorld3dMap(), terrain: { ...flatWorld3dMap().terrain, sizeX: 600 } },
-    { ...flatWorld3dMap(), waterLevel: 2 },
+    unmeasured,
+    { ...flatWorld3dMap(), waterLevel: 2, bridges: [{ x1: 0, z1: 0, x2: 10, z2: 0, w: 4 }] },
   ]) {
     const result = await compileMultiplayerProject(input(), {
       pythonParser,
@@ -152,4 +156,47 @@ test('a falha da porta da foto sobe a quem compila: nunca vira regra nem diagnó
   )
   expect(failure).toBeInstanceOf(MultiplayerWorldCaptureFailure)
   expect((failure as MultiplayerWorldCaptureFailure).reason).toBe(reason)
+})
+
+test('lote D: o cenário do Molda é recusado na compilação com o bloco, o lugar e o que trocar', async () => {
+  const sources = [
+    [
+      'world-3d',
+      `${world3dProjectScript('cooperative', flatWorld3dMap())}\nSZWorld3D.loadScene("ilha-do-farol");`,
+      'terreno do próprio Mundo 3D',
+    ],
+    [
+      'game-3d-advanced',
+      `${game3dAdvancedProjectScript('cooperative')}\nSZGameKit3D.loadScene("campo");`,
+      'Jogo 3D Avançado',
+    ],
+  ] as const
+  for (const [engineId, source, swap] of sources) {
+    let asked = false
+    const result = await compileMultiplayerProject(
+      {
+        project: classicDocument(source, engineId, 'bridge'),
+        descriptor: descriptor(engineId),
+        kernelHash,
+        minimumPlayers: 2,
+      },
+      {
+        pythonParser,
+        async captureWorld3dCollisionMap() {
+          asked = true
+          return flatWorld3dMap()
+        },
+      },
+    )
+    if (result.ok) throw new Error(`${engineId}: o cenário do Molda foi aceito`)
+    expect(isMoldaSceneRefusal(result.diagnostics)).toBe(true)
+    const [diagnostic] = result.diagnostics
+    expect(diagnostic?.message).toContain('loadScene')
+    expect(diagnostic?.message).toContain(swap)
+    const location = (diagnostic as { location?: { start: number } }).location
+    // O trecho é a chamada da última linha (o bloco de cenário).
+    expect(location?.start).toBe(source.lastIndexOf('\n') + 1)
+    // A recusa vem antes da foto do mundo: nenhum ambiente aprovado é chamado à toa.
+    expect(asked).toBe(false)
+  }
 })
