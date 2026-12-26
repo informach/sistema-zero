@@ -10,6 +10,7 @@ nenhuma parte da tela pode virar só uma palavra pequena.
 | Inteira | 1024 ou mais | Computador e tablet deitado |
 | Estreita | de 640 a 1023 | Tablet em pé, janela pequena no computador, ferramenta aberta dentro da aula |
 | Celular | menos de 640 | Celular |
+| Celular deitado | tela deitada com menos de 480 de altura | Celular na horizontal |
 
 Nas ferramentas vale o espaço que elas têm, não o tamanho do aparelho. O Estúdio dentro de uma aula pode ficar estreito num
 computador grande.
@@ -22,6 +23,8 @@ computador grande.
 4. Nada rola para o lado, a não ser uma fileira de desenhos (gavetas de blocos, tintas) que mostra que continua.
 5. Um botão que perde a palavra continua com o nome para o leitor de tela.
 6. O texto não encolhe abaixo dos mínimos de letra. O que diminui é o desenho de enfeite e o espaço.
+7. No celular deitado, botões e espaços usam uma medida menor, a mesma nas sete faixas, sem passar para baixo de 44.
+8. Quando a pessoa toca num botão do pé e a resposta está lá em cima, a tela volta sozinha até a resposta.
 
 ## O que muda por faixa
 
@@ -54,12 +57,13 @@ computador grande.
 | Barra das ferramentas | O nome do projeto é o último a encurtar: antes dele, Guardado fica só com o desenho e a miniatura sai (na Faísca ela fica). Versões, Apoios e ajuda entram em "Mais opções" (abaixo de 896) | Voltar, nome, "Mais opções" e o último botão |
 | Painel do editor | Abre por cima do trabalho, do lado direito | Sobe de baixo e deixa o trabalho à vista na metade de cima |
 | Espera, aviso e festa | Desenho em cima, texto embaixo | Igual, com o desenho menor |
-| Barra do mapa e do jogo | "Ver exemplo" e Calculadora descem para o pé | Voltar e o nome do lugar, sem a segunda linha; "Para o adulto" só com o desenho; as estrelas ou as rodadas numa linha só delas, embaixo da barra. Na Faísca o nome sai e as estrelas ficam no meio da barra |
+| Alto da galeria | Igual | Uma linha só: Voltar, o nome sem o desenho, Ouvir e Apoios. Do Construtor em diante, "Trazer um arquivo" desce para a linha de baixo |
+| Barra do mapa e do jogo | "Ver exemplo" e Calculadora descem para o pé. "Para o adulto" fica só com o desenho abaixo de 800, e até 900 quando a barra também tem Sons ou o diário | Voltar e o nome do lugar, sem a segunda linha; "Para o adulto" só com o desenho; as estrelas ou as rodadas numa linha só delas, embaixo da barra. Na Faísca o nome sai e as estrelas ficam no meio da barra. Na parada do mapa ficam só as estrelas, sem o nome das rodadas |
 | Mapa | Duas ilhas por linha, ou uma quando ela tem muitas paradas | Uma ilha por linha, com as paradas em duas colunas. Só a ilha da parada de agora fica aberta; as outras mostram o nome e quantas já foram, e abrem com um toque |
 | Convite do mapa | Igual | Ocupa a largura toda |
-| Palco do jogo | As duas colunas viram uma embaixo da outra | Igual. As peças encolhem até o alvo de 44; depois disso o palco rola para baixo, nunca para o lado |
+| Palco do jogo | As duas colunas viram uma embaixo da outra. Se assim não couber, ficam lado a lado, menores: o palco escolhe o jeito que cabe | Igual. As peças encolhem até o alvo de 44; depois disso o palco rola para baixo, nunca para o lado |
 | Pé do jogo | Os apoios quebram em duas linhas se preciso; a ação fica no fim | Duas colunas de botões, todos com desenho e palavra; a ação fica por último, à direita ou na linha toda |
-| Lista de paradas | Uma coluna de lugares | Igual; os filtros viram um botão só, que abre a lista do aparelho |
+| Lista de paradas | Uma coluna de lugares | Até o Explorador, os filtros ficam à vista em duas colunas; do Construtor em diante, viram um botão só, que abre a lista do aparelho |
 
 ## Estúdio
 
