@@ -151,13 +151,15 @@ for (const faixa of FAIXAS)
       if (i !== 3) await p.marcar(i === 1 ? errada : p.questoes[i]!.certa)
       for (let vez = 0; vez < 3; vez++) {
         if (i + 1 < total && p.texto().includes(`Questão ${i + 2} de ${total}`)) break
+        // A ação principal é sempre a última do pé.
         const seguir = p
           .botoes()
-          .find((b) =>
+          .filter((b) =>
             /^(Guardar e|Próxima|Continuar|Ir para|Ver as questões|Ver o plano|Revisar e entregar)/.test(
               p.nome(b),
             ),
           )
+          .at(-1)
         if (!seguir) break
         await p.tocar(p.nome(seguir))
       }

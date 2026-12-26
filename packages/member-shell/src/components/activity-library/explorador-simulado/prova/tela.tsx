@@ -172,6 +172,7 @@ export function TelaDaProva({
 }: Readonly<{
   faixa: FaixaDoSimulado
   simulado: Simulado
+  /** `ficha`: a abertura antes de existir uma prova começada. */
   tela: string
   tamanho: TamanhoDaTela
   refDaTela: RefCallback<HTMLElement>
@@ -204,14 +205,15 @@ export function TelaDaProva({
             voltar={
               <Voltar
                 como="button"
-                rotulo="Sair e continuar depois"
+                rotulo={tela === 'ficha' ? 'Voltar' : 'Sair e continuar depois'}
                 disabled={saindo}
                 onClick={onSair}
               />
             }
             placa={
               <Placa
-                nome={simulado.materia === 'computacao' ? 'Simulado final' : simulado.titulo}
+                // "Simulado final de Computação", "Segunda prova de Computação": a matéria já está embaixo.
+                nome={simulado.titulo.replace(/ de Computação$/, '')}
                 lugar={
                   <LugarDoJogo materia={materia} faixa={AGE_BAND_DEFINITIONS[faixa].defaultName} />
                 }

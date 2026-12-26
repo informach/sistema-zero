@@ -57,7 +57,7 @@ export function FolhaDeConsulta({
             {lembrete}
           </p>
         ) : null}
-        {calculadora ? <Calculadora {...calculadora} /> : null}
+        {calculadora ? <CalculadoraDaProva {...calculadora} /> : null}
         <Frases
           itens={cartoes.map(({ titulo: nome, texto }) => (
             <>
@@ -85,7 +85,12 @@ const TECLAS = [...ORDEM].flatMap((tecla) =>
   })),
 )
 
-function Calculadora({ visor, onVisor, onCalculou }: CalculadoraDaConsulta) {
+/** A calculadora do Realizador: na gaveta da prova e ao lado das perguntas da sondagem. */
+export function CalculadoraDaProva({
+  visor,
+  onVisor,
+  onCalculou,
+}: Omit<CalculadoraDaConsulta, 'onCalculou'> & Partial<Pick<CalculadoraDaConsulta, 'onCalculou'>>) {
   return (
     <div role="group" aria-label="Calculadora" data-calculadora="" className="kz-folhas__pilha">
       <Visor aDireita aria-live="polite" data-visor-da-calculadora="">
@@ -98,7 +103,7 @@ function Calculadora({ visor, onVisor, onCalculou }: CalculadoraDaConsulta) {
         onTecla={(tecla) => {
           const { visor: novo, calculou } = teclarNaCalculadora(visor, tecla)
           onVisor(novo)
-          if (calculou) onCalculou()
+          if (calculou) onCalculou?.()
         }}
       />
     </div>
