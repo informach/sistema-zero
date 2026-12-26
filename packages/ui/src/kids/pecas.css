@@ -4037,8 +4037,21 @@
   [data-band="faisca"] .kz-galeria__guardado:not([data-pede]) {
     display: none;
   }
+  /* No celular: Voltar, o nome sem o desenho, Ouvir e Apoios numa linha só. */
   @media (width < 40rem) {
+    .kz-galeria__alto {
+      gap: 10px;
+    }
+    .kz-galeria__alto > .kz-linha {
+      flex: 1 1 0;
+      gap: 10px;
+      min-width: min-content;
+    }
+    .kz-galeria__alto .kz-placa .kz-ladrilho {
+      display: none;
+    }
     .kz-galeria__lado {
+      flex: 0 1 auto;
       justify-content: flex-start;
     }
     .kz-galeria__guardado:not([data-pede]) {
