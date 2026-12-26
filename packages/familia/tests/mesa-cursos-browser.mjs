@@ -435,6 +435,22 @@ await runFamiliaComponentBrowser(
             true,
           )
           if (largura === 390) {
+            await page.setViewportSize({ width: 320, height: 740 })
+            await semRolagemLateral(page, 'aula a 320px')
+            // Um rodapé fixo pode cortar um botão mesmo se a página inteira não rolar.
+            const acoes = page.locator('.sz-lesson-nav-inner button')
+            await acoes.first().waitFor()
+            const cortes = await acoes.evaluateAll((buttons) =>
+              buttons
+                .filter((button) => {
+                  const rect = button.getBoundingClientRect()
+                  return rect.right > innerWidth || rect.left < 0 || rect.height < 43.5
+                })
+                .map((button) => button.textContent),
+            )
+            assert.deepEqual(cortes, [])
+            await page.screenshot({ path: join(artifacts, 'aula-320.png') })
+            await page.setViewportSize({ width: 390, height: 844 })
             await lista.click()
             const painel = page.getByRole('complementary', { name: 'Aulas do curso' })
             await painel.getByText('4 de 7 concluídas').waitFor()
