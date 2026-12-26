@@ -139,8 +139,20 @@ const nivel = {
   noDiario: () => [],
   /** Os passos do teste, para o diário. */
   relato: () => [],
-  /** Os quadros do "Passo a passo", quando o nível tem um. */
+  /** Os quadros do "Passo a passo", quando o nível tem um, e o que mais a janela dele oferece. */
   quadros: () => [],
+  noPasso: () => [],
+  /** Onde a pessoa escreve no diário do jogo `i`: um bloco da moldura ou uma lista deles. */
+  anotacao: (i) => ({
+    campo: {
+      nome: 'anotacao',
+      rotulo: 'O que testei e o que mudou',
+      valor: data.notes[i] ?? '',
+      liga: { 'data-nota': 'notes', 'data-de': i },
+    },
+    dica: 'Achei que… Quando testei…',
+    ate: 500,
+  }),
 }
 
 const root = document.querySelector('main'),
@@ -747,7 +759,7 @@ port.onmessage = ({ data: reply }) => {
 let janela = '',
   /** O que a voz lê na janela aberta, quando ela tem o seu Ouvir. */
   falada = null
-/** As que ficaram embaixo: fechar esta volta para a anterior. */
+/** As que ficaram embaixo, com o estado de cada uma: fechar esta volta para a anterior. */
 const anteriores = []
 const FECHAR = { 'data-go': 'close' }
 /**
@@ -803,10 +815,10 @@ function montarJanela() {
   })
 }
 function fechar() {
-  studio = null
   falada = null
   const antes = anteriores.pop()
-  if (antes) return show(antes)
+  studio = antes?.studio ?? null
+  if (antes) return show(antes.janela)
   modal.close()
   janela = ''
   port.postMessage({ type: 'janela', aberta: false })
@@ -834,7 +846,7 @@ function comandoDaJanela(cmd) {
     save()
     show('adult')
   } else if (janelas[k]) {
-    if (k !== janela) anteriores.push(janela)
+    if (k !== janela) anteriores.push({ janela, studio })
     studio = null
     return show(k)
   } else if (nivel.comando(k, valor(a), valor(b)) || nivel.naJanela(k, valor(a), valor(b))) return
@@ -892,6 +904,7 @@ function passoAPasso() {
         desligado: pos === frames.length - 1,
         liga: { 'data-go': 'nextFrame' },
       },
+      ...nivel.noPasso(),
     ],
   }
 }
@@ -988,16 +1001,7 @@ function diario() {
           escolhida: i === pagina,
         })),
       },
-      {
-        campo: {
-          nome: 'anotacao',
-          rotulo: 'O que testei e o que mudou',
-          valor: data.notes[pagina] ?? '',
-          liga: { 'data-nota': 'notes', 'data-de': pagina },
-        },
-        dica: 'Achei que… Quando testei…',
-        ate: 500,
-      },
+      ...[].concat(nivel.anotacao(pagina)),
       ...(data.stars[pagina] === 3 ? [{ texto: games[pagina].ask }, explicacao(pagina)] : []),
       ...nivel.noDiario(pagina).map(({ nome, linhas }) => ({
         recolhido: linhas.length > 1 ? `${nome}: ${linhas.length} testes` : nome,

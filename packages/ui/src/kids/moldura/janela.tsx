@@ -60,7 +60,11 @@ export function janelaDoJogo({
               <Ladrilho icone={desenho(simbolo.icone)} cor={simbolo.cor} />
             )
           }
-          acoes={acoes.length ? acoes.map((b) => <UmBotao key={b.nome} botao={b} cheio />) : null}
+          acoes={
+            acoes.length
+              ? acoes.map((b) => <UmBotao key={b.nome} botao={b} cheio={largura === 'gaveta'} />)
+              : null
+          }
         >
           <Conteudo blocos={conteudo} />
         </MioloDaJanela>
