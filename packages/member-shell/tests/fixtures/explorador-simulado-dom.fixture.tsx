@@ -288,7 +288,7 @@ test('só com toques: abertura, 5 questões, pausa, pular, sair e voltar, entreg
   // Faltam 8 (6 e 9–15): a janela diz quantas e mostra quais.
   expect(p2.tem('Quer entregar mesmo assim?')).toBe(true)
   expect(p2.tem('Faltam 8 questões.')).toBe(true)
-  await p2.tocar('Voltar às questões')
+  await p2.tocar('Voltar para as questões')
   expect(p2.tem('Faltam 8 questões.')).toBe(false)
   await p2.tocar('Entregar o simulado')
   await p2.tocar('Entregar assim')

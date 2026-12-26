@@ -74,14 +74,18 @@ export function FaiscaCardOptions({
               onClick={() => onChoose(index)}
               className={cn(
                 'fg-card relative flex min-h-28 min-w-0 flex-col items-center justify-center gap-2 rounded-3xl border-4 bg-white p-1.5 pt-9 shadow-[0_5px_0_#c7d2fe] transition sm:min-h-36 sm:p-3 sm:pt-10',
-                chosen ? 'border-violet-500 bg-violet-50' : 'border-violet-100',
+                chosen
+                  ? 'border-[var(--sz-action,#1b5cf3)] bg-[var(--kz-acao-suave,#e1ebff)]'
+                  : 'border-[var(--sz-line,#d6deea)]',
                 chosen && marks.has(`opcao-${index}`) && 'fg-wrong border-rose-400',
               )}
             >
               <span
                 className={cn(
                   'absolute top-1.5 left-1.5 flex size-8 items-center sm:top-2 sm:left-2 sm:size-9 justify-center rounded-full text-lg font-black',
-                  chosen ? 'bg-violet-500 text-white' : 'bg-violet-100 text-violet-700',
+                  chosen
+                    ? 'bg-[var(--sz-action,#1b5cf3)] text-white'
+                    : 'bg-[var(--sz-ground,#e9eef6)] text-[var(--sz-ink,#0f1a33)]',
                 )}
                 aria-hidden="true"
               >

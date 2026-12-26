@@ -307,7 +307,7 @@ export function JanelaDeEntrega({
       acoes={
         <>
           <Botao papel="seguir" icone={ArrowLeft} onClick={onVoltar}>
-            Voltar às questões
+            Voltar para as questões
           </Botao>
           <Botao papel="outro" icone={Check} onClick={onEntregar}>
             Entregar assim
