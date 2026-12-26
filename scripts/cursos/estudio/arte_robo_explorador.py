@@ -186,9 +186,12 @@ def dede():
         A.grava(f'robo-dede-{nome}', ''.join(ET.tostring(g, encoding='unicode') for g in juntar(raiz)), 480, 760)
 
 
-def contorno(nome, w, h, raio):
-    """Contorno de um alvo da tela. O desenho começa 14 px antes do alvo."""
-    A.grava(f'robo-foco-{nome}', caixa(6, 6, w + 16, h + 16, raio, 'none', '#fff', 10) + caixa(6, 6, w + 16, h + 16, raio, 'none', LARANJA, 6), w + 28, h + 28)
+def contorno(nome, w, h, raio, folga=8, alto=None):
+    """Contorno de um alvo da tela. O desenho começa 14 px antes do alvo. `folga`: do alvo até o meio do traço; `alto`: a de cima.
+    Com palavra ao lado, a folga é menor: o traço não pode cortar letra de quem está aprendendo a ler."""
+    alto = folga if alto is None else alto
+    forma = lambda cor, traco: caixa(14 - folga, 14 - alto, w + 2 * folga, h + folga + alto, raio, 'none', cor, traco)
+    A.grava(f'robo-foco-{nome}', forma('#fff', 10) + forma(LARANJA, 6), w + 28, h + 28)
 
 
 def contornos():
@@ -198,7 +201,7 @@ def contornos():
                                ('confirmar', 'botao-confirmar', 22), ('gaveta', 'escolhida-quando', 22), ('seta', 'campo-seta-setas-1', 24),
                                ('palco', 'palco', 30), ('numero', 'campo-casas-setas-1', 24), ('numero-largo', 'campo-casas-casas-quatro-2', 24), ('casas', 'item-casas-2-3', 24), ('item', 'item-setas-1-2-cima', 24)]:
         _, _, w, h = m['o-robo-explorador-' + medida]
-        contorno(nome, round(w, 2), round(h, 2), raio)
+        contorno(nome, round(w, 2), round(h, 2), raio, 4 if nome in ('seta', 'numero', 'numero-largo') else 8, 3 if nome == 'gaveta' else None)
     k = m['cena'][2]
     contorno('casa', round(A.CASA[0] * k, 2), round(A.CASA[1] * k, 2), 14)
     # Uma casa contada: cabe inteira no quadrado, para a vizinha não encostar.
@@ -215,7 +218,7 @@ def contornos():
     contorno('pular', 162, 76, 24)
     # Dentro dos blocos: o robô do Começar e as palmas do Som. No meio da tela, a mesa vazia. No chão do corredor, a seta, a mochila e a poça.
     contorno('figura', 56, 60, 20)
-    contorno('quem', 92, 61, 24)
+    contorno('quem', 92, 61, 24, 4)
     contorno('mesa', 636, 772, 30)
     contorno('seta-do-chao', 100, 90, 26)
     contorno('mochila', 128, 150, 28)
