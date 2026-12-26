@@ -8934,6 +8934,10 @@
     flex: 1;
     min-width: 0;
   }
+  .kz-nomes-das-rodadas .kz-passos__bola--cheia {
+    background: var(--kz-cor);
+    color: var(--kz-tinta);
+  }
   .kz-nomes-das-rodadas > [data-feita] > .kz-passos__bola {
     background: var(--kz-verde);
     box-shadow: none;

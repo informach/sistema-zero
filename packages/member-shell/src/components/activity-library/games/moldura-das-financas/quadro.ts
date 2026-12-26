@@ -9,6 +9,8 @@ const LUGARES = ['feira', 'sala', 'oficina', 'praca', 'atelie', 'horta', 'cinema
 export type QuadroDoJogo = {
   /** A parte do mapa em que o jogo está, a partir de 0. */
   parte: number
+  /** Cenário próprio da atividade. As demais usam o lugar da parte do mapa. */
+  lugar?: TelaDasFinancas['lugar']
   nome: string
   /** Do Inventor em diante é o diário; antes, o caderno de palavras. Vazio: não tem. */
   caderno?: 'caderno' | 'diario'
@@ -137,7 +139,7 @@ export function telaDoQuadro(q: QuadroDoJogo): TelaDasFinancas {
     resposta: exemplo ? null : q.resposta,
     ouvir: { liga: liga('listen', 'audio') },
   }
-  const lugar = LUGARES[q.parte % LUGARES.length]
+  const lugar = q.lugar ?? LUGARES[q.parte % LUGARES.length]
   if (exemplo?.abertura) {
     const { convite, abertura } = aberturaComExemplo({
       crianca: !!q.crianca,

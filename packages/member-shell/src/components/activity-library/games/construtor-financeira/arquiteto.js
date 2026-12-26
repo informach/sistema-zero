@@ -9,7 +9,7 @@ import { palcoDoQuadro, telaDoQuadro } from '../moldura-das-financas/quadro'
 import { abrirTela } from '../moldura-das-financas/tela'
 import IC from '../vila/icons.json'
 import { M, mil, model, num, pct, readData } from './arquiteto-calculos'
-import { nomeDoDiario, ondeFica } from './edicoes'
+import { cenaDaParada, nomeDoDiario, ondeFica } from './edicoes'
 import { usarEscalaDoJogo } from './escala-do-dinheiro'
 import {
   faltaNaMesa,
@@ -1445,7 +1445,7 @@ export function mountArquiteto(element, host, ART, baseStyles, escapeText) {
       caderno: 'diario',
       registro: realizador,
       rodada: r,
-      nomesDasRodadas: levels,
+      ...cenaDaParada(host.tier, n, levels),
       estrelas: range3.map((i) => won(n, i)),
       exemplo: demo && {
         passo: stage + 1,

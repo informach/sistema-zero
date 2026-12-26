@@ -48,6 +48,10 @@ export const TELA_DAS_FINANCAS = `
   pointer-events: none;
   translate: 0 -100%;
 }
+#palco .labRange:enabled,
+#maisEmbaixo > button {
+  min-height: max(2.75rem, var(--fx-toque));
+}
 #maisEmbaixo > button {
   margin-block-end: 0.75rem;
   padding: 0.5em 1em;
@@ -225,6 +229,59 @@ export const MESA_DAS_FINANCAS = `
 .timeline { width: min(100%, 30rem); }
 :is(.timeline, .journey) b { white-space: nowrap; }
 .receipts button { flex-direction: column; }
+/* Recibos e extrato do caixa. A mesma fila funciona na demonstração e na rodada. */
+.listaRecibos, .extrato {
+  display: grid;
+  width: 100%;
+  min-width: 0;
+  text-align: left;
+  gap: calc(var(--fx-vao) * 0.55);
+}
+.do-jogo .listaRecibos > button {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto auto;
+  align-items: center;
+  min-height: var(--fx-toque);
+  gap: 0.45em;
+  padding: 0.45em;
+  text-align: left;
+  color: var(--sz-ink);
+  overflow-wrap: anywhere;
+}
+.listaRecibos strong { white-space: nowrap; }
+.listaRecibos .kz-ladrilho { --kz-lado: 1.85em; }
+.listaRecibos .marca svg { width: 1.2em; height: 1.2em; }
+.listaRecibos .marca {
+  display: grid;
+  place-items: center;
+  color: white;
+  width: 1.4em;
+  height: 1.4em;
+  border-radius: 50%;
+  background: var(--sz-card);
+  box-shadow: inset 0 0 0 2px var(--sz-ink-muted);
+}
+.listaRecibos .active .marca { background: var(--sz-action); box-shadow: none; }
+#inside:has(.listaRecibos) .meta, .kz-telinha .listaRecibos > b { display: none; }
+.extrato > div {
+  display: flex;
+  justify-content: space-between;
+  padding: 0.55em 0.8em;
+  border-radius: var(--fx-raio);
+  background: var(--sz-ground);
+  font-weight: 900;
+}
+.extrato .saldo {
+  flex-direction: column;
+  align-items: center;
+  background: var(--kz-acao-suave);
+}
+.extrato .kz-ladrilho { --kz-lado: 2.6em; margin-bottom: 0.25em; }
+.extrato .saldo strong { font-size: 1.8em; }
+@container kz-jogo (width < 56.25rem) {
+  #inside:has(.listaRecibos) { grid-template-columns: minmax(0, 1fr); gap: var(--fx-vao); }
+}
+
 .choices {
   display: flex;
   flex-direction: column;

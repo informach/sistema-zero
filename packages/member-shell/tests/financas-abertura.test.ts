@@ -36,6 +36,7 @@ async function abrir(tier: FinanceEdition, progresso: object = {}, jogo = 1) {
     texto,
     naAbertura: () => !!raiz.querySelector('.kz-telinha'),
     titulo: () => texto('.kz-telinha .kz-nome'),
+    cor: () => raiz.querySelector('.kz-nomes-das-rodadas')?.getAttribute('style'),
     rodadas: () =>
       Array.from(raiz.querySelectorAll('.kz-nomes-das-rodadas li b'), (b) => liso(b.textContent)),
     toque: (acao: string) => raiz.querySelector<HTMLElement>(`[data-do="${acao}"]`)?.click(),
@@ -115,4 +116,42 @@ test('fechar uma tela antiga não muda a escala da tela atual', async () => {
   expect(escalaDoDinheiro()).toBe(5)
   atual.abort()
   expect(escalaDoDinheiro()).toBe(1)
+})
+
+const fecharMes = ['Fechar o mês', 'Repartir o saldo', 'Uma conta mudou']
+for (const [tier, nomes] of [
+  ['basico', ['O caixa dos sucos', 'Outro dia de venda', 'Uma nota esquecida']],
+  ['inventor', ['O caixa de março', 'Os ingressos do clube', 'A conta de maio']],
+  ['arquiteto', fecharMes],
+  ['visionario', fecharMes],
+  ['realizador', fecharMes],
+] as const) {
+  test(`${tier} · a abertura do caixa mostra o assunto de cada rodada e a cor da matéria`, async () => {
+    const tela = await abrir(tier, {}, 4)
+    try {
+      expect(tela.rodadas()).toEqual([...nomes])
+      expect(tela.cor()).toContain('var(--kz-verde)')
+    } finally {
+      tela.fechar()
+    }
+  })
+}
+
+test('o caixa do festival refaz o extrato ao marcar e desmarcar recibos', async () => {
+  const tela = await abrir('inventor', {}, 4)
+  try {
+    tela.toque('endDemo')
+    const saldo = () => tela.texto('.extrato .saldo strong')
+    expect(saldo()).toBe('R$ 0')
+    tela.toque('flip:0')
+    tela.toque('flip:1')
+    expect(saldo()).toBe('R$ 170')
+    expect(tela.texto('.listaRecibos [aria-pressed=true]')).toContain('Entradas de março')
+    tela.toque('flip:1')
+    expect(saldo()).toBe('R$ 350')
+    tela.toque('flip:0')
+    expect(saldo()).toBe('R$ 0')
+  } finally {
+    tela.fechar()
+  }
 })

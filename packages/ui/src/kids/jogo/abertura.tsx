@@ -4,6 +4,8 @@ import type { ComponentPropsWithoutRef, ReactNode } from 'react'
 import { Botao } from '../botao'
 import { Desenho } from '../icone'
 import { Numero } from '../passos'
+import type { CorDeFuncao } from '../regua'
+import { tinta } from '../tipos'
 import type { LugarDoPalco } from './fundos'
 import { LugarAtras } from './tela'
 
@@ -106,16 +108,18 @@ export function Telinha({
 
 /** As rodadas do jogo pelo nome. Ao voltar, mostra as feitas e onde a pessoa parou. */
 export function NomesDasRodadas({
+  cor = 'azul',
   nomes,
   feitas = [],
 }: {
+  cor?: CorDeFuncao
   nomes: readonly string[]
   /** Uma por rodada: já ganhou a estrela? */
   feitas?: readonly boolean[]
 }) {
   const parou = feitas.some(Boolean) ? nomes.findIndex((_, i) => !feitas[i]) : -1
   return (
-    <ol className="kz-nomes-das-rodadas">
+    <ol className="kz-nomes-das-rodadas" style={tinta(cor)}>
       {nomes.map((nome, i) => (
         <li key={nome} data-feita={feitas[i] || undefined}>
           {feitas[i] ? (

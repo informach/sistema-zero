@@ -33,11 +33,12 @@ import {
 import { palcoDoQuadro, telaDoQuadro } from '../moldura-das-financas/quadro'
 import { abrirTela } from '../moldura-das-financas/tela'
 import images from '../vila/art.json'
+import { caixaDosRecibos } from '../moldura-das-financas/recibos'
 import IC from '../vila/icons.json'
 import { arquitetoStyles, mountArquiteto } from './arquiteto'
 import { mountInvestigation } from './arquiteto-intermediario'
 import { advancedBoard, advancedModel, advancedStyles } from './avancado'
-import { nomeDoDiario, ondeFica } from './edicoes'
+import { cenaDaParada, nomeDoDiario, ondeFica } from './edicoes'
 import { feito } from './feito'
 import { chaveDoCaderno } from './guardado'
 import {
@@ -950,7 +951,18 @@ export function mountFinance(element, host) {
   // Rodada de duas perguntas: a feita vira a linha com ✓ e a de agora fica logo abaixo, até o fim.
   const segunda = () =>
     !!m.proof && !exploring && (phase === 'why' || (phase === 'win' && reason >= 0))
-  const pergunta = () => (segunda() ? m.ask : m.q)
+  // Os recibos da biblioteca usam os mesmos índices da montagem e os valores da rodada.
+  const temCaixa = () =>
+    !field && n === 4 && (host.tier === 'inventor' || (host.tier ?? 'basico') === 'basico') &&
+    m.kind === 'ledger' && phase === 'work'
+  const pergunta = () => {
+    if (segunda()) return m.ask
+    if (temCaixa() && !demo) {
+      if (!inventor && r === 2) return 'O caixa começou zerado hoje. Registre só os movimentos de hoje. Toque nos recibos.'
+      return m.q + ' ' + m.goal
+    }
+    return m.q
+  }
   const recado = () => (phase === 'win' && segunda() ? m.proof[reason] : msg)
   const RECADOS = { ok: 'certa', warn: 'quase', hinting: 'dica' }
   const reais = (t) => escapeText(t).replaceAll('R$ ', 'R$\u00a0')
@@ -1016,6 +1028,9 @@ export function mountFinance(element, host) {
     const ganhou = phase === 'win',
       segundaPergunta = phase === 'why',
       aviso = recado()
+    const caixa = temCaixa()
+      ? caixaDosRecibos(m.visual.arr, S, inventor && r === 0 ? 'Caixa de março' : 'Caixa de hoje')
+      : null
     quadro.pintar(
       telaDoQuadro({
         parte: partes.filter((inicio) => inicio <= n).length - 1,
@@ -1023,7 +1038,7 @@ export function mountFinance(element, host) {
         crianca: true,
         caderno: inventor ? 'diario' : intermediate ? 'caderno' : undefined,
         rodada: r,
-        nomesDasRodadas: levels,
+        ...cenaDaParada(host.tier, n, levels),
         estrelas: range3.map((i) => won(n, i)),
         exemplo: demo && {
           passo: stage + 1,
@@ -1046,7 +1061,7 @@ export function mountFinance(element, host) {
       palcoDoQuadro({
         fase: phase,
         parado: !segundaPergunta && (ganhou || demo),
-        mesa: mesa(board),
+        mesa: caixa?.mesa ?? mesa(board),
         rotulo: demo
           ? 'Exemplo'
           : exploring
@@ -1056,7 +1071,7 @@ export function mountFinance(element, host) {
               : segundaPergunta
                 ? 'Segunda pergunta'
                 : levels[r],
-        lado: demo ? '<h2>' + m.goal + '</h2>' + noExemplo(extra) : lado(extra),
+        lado: demo ? '<h2>' + m.goal + '</h2>' + noExemplo(extra) : caixa?.lado ?? lado(extra),
       }),
     )
   }

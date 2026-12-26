@@ -149,11 +149,13 @@ const OFim = ({ cena, frase, ouvir, carta }: FimDeUmJogo) => (
 )
 
 const AAbertura = ({
+  cor,
   abertura: { nomes, telinha, acao, chamando, mao },
   convite,
   feitas,
   lugar,
 }: {
+  cor: CorDeFuncao
   abertura: AberturaDeUmJogo
   convite: ReactNode
   feitas?: readonly boolean[]
@@ -179,7 +181,7 @@ const AAbertura = ({
     {nomes ? (
       <div className="kz-carta kz-folha">
         <h2 className="kz-nome">{`São ${nomes.length} rodadas`}</h2>
-        <NomesDasRodadas nomes={nomes} feitas={feitas} />
+        <NomesDasRodadas cor={cor} nomes={nomes} feitas={feitas} />
       </div>
     ) : null}
   </AberturaDoJogo>
@@ -307,7 +309,13 @@ export function TelaDeUmJogo({
     >
       {fim ? <OFim {...fim} /> : null}
       {abertura ? (
-        <AAbertura abertura={abertura} convite={balao} feitas={rodadas?.feitas} lugar={lugar} />
+        <AAbertura
+          cor={cor}
+          abertura={abertura}
+          convite={balao}
+          feitas={rodadas?.feitas}
+          lugar={lugar}
+        />
       ) : null}
       {palco === undefined ? null : (
         <Palco
