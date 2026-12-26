@@ -198,7 +198,7 @@ export function StudentEntry({
     }
   }
   async function redeem() {
-    if (busy) return
+    if (!ready || busy) return
     setBusy(true)
     setError('')
     setCodeError('')
@@ -427,7 +427,8 @@ export function StudentEntry({
               campoRef={codeRef}
               valor={code}
               erro={Boolean(codeError)}
-              desligado={busy}
+              // Antes da hidratação, colar no HTML inicial perde o código ao preparar o aparelho.
+              desligado={!ready || busy}
               descritoPor={codeError ? 'study-code-error' : 'study-code-help'}
               onChange={(valor) => {
                 setCode(valor)
