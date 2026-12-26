@@ -343,7 +343,8 @@
     display: none;
   }
   @media (width < 40rem) {
-    .kz-botao--em-pe-no-celular {
+    .kz-botao--em-pe-no-celular,
+    .kz-painel-botao.kz-botao--em-pe-no-celular {
       position: relative;
       flex: none;
       flex-direction: column;
@@ -354,7 +355,8 @@
       line-height: 1;
       white-space: nowrap;
     }
-    .kz-botao--em-pe-no-celular > :is(svg, .kz-ladrilho) {
+    .kz-botao--em-pe-no-celular > :is(svg, .kz-ladrilho),
+    .kz-painel-botao.kz-botao--em-pe-no-celular > svg {
       --kz-lado: calc(var(--fx-toque) * 0.46);
       width: calc(var(--fx-toque) * 0.46);
       height: calc(var(--fx-toque) * 0.46);
