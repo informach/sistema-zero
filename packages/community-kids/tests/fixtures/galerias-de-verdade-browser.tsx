@@ -1,12 +1,14 @@
 import type { AgeBand } from '@sistemazero/core/age-bands'
 import { creatorPedagogicalPresentation } from '@sistemazero/core/creator-tools'
 import { ExploradorHostDaFerramenta } from '@sistemazero/member-shell/components/creator/explorador-host'
+import { Zappy } from '@sistemazero/member-shell/components/kids'
 import { CreatorPresentationProvider } from '@sistemazero/ui/creator-presentation'
 import { PecasDoKids } from '@sistemazero/ui/kids'
 import { AppRouterContext } from 'next/dist/shared/lib/app-router-context.shared-runtime'
 import { SearchParamsContext } from 'next/dist/shared/lib/hooks-client-context.shared-runtime'
 import type { ReactNode } from 'react'
 import { createRoot } from 'react-dom/client'
+import { ChamarAdulto } from '../../src/components/kids/moldura/chamar-adulto'
 import { PlatformSupports } from '../../src/components/kids/platform-supports'
 import { TELAS_DAS_GALERIAS } from './galerias-de-verdade'
 
@@ -41,7 +43,10 @@ if (!root) throw Error('Missing visual qualification root')
 document.documentElement.dataset.szFaixaPlataforma = faixa
 
 createRoot(root).render(
-  <PecasDoKids>
+  <PecasDoKids
+    zappy={(pose) => <Zappy pose={pose} />}
+    chamarAdulto={(props) => <ChamarAdulto {...props} />}
+  >
     <AppRouterContext.Provider value={router}>
       <SearchParamsContext.Provider value={new URLSearchParams()}>
         <PlatformSupports band={faixa} viewerId={VIEWER} readOnly={false}>

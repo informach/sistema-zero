@@ -13,8 +13,11 @@ import {
   strokeLimit,
   styles,
 } from '@sistemazero/core/character-face'
-import { Move, PenLine, Shapes, SlidersHorizontal, Undo2 } from 'lucide-react'
-import { type PointerEvent, useRef, useState } from 'react'
+import { Check, Move, PenLine, Shapes, SlidersHorizontal, Trash2, Undo2 } from 'lucide-react'
+import { type PointerEvent, type ReactNode, useRef, useState } from 'react'
+import { Botao } from '../../kids/botao'
+import { useChamarAdulto, usePecasDoKids } from '../../kids/contexto'
+import { JanelaDoZappy } from '../../kids/galeria/partes'
 export const labels = {
   normal: 'Normal',
   feliz: 'Feliz',
@@ -100,6 +103,7 @@ export function FaceOptions({
     set({ ...face, drawings })
   }
 
+  const kids = usePecasDoKids()
   return (
     <section className="pf-options" aria-label="Editar rosto">
       <div className="pf-tabs">
@@ -164,10 +168,12 @@ export function FaceOptions({
                   }}
                 >
                   <Badge face={{ ...face, [key]: value, drawings: {} }} />
+                  {kids && <span>{value}</span>}
                 </button>
               ))}
             </div>
           ))}
+          {kids && <strong>Cor do rosto</strong>}
           <Colors value={face.ink} change={(ink) => set({ ...face, ink })} />
         </>
       )}
@@ -277,5 +283,96 @@ function Paint({
         {strokes.length >= strokeLimit && <small>Limite de traços</small>}
       </div>
     </div>
+  )
+}
+
+/** As duas oficinas gravam formatos distintos, mas usam as mesmas ações de confirmação. */
+export function FaceActions({
+  band,
+  remove,
+  save,
+  close,
+  disabled,
+  children,
+}: {
+  band?: string | null | undefined
+  remove?: (() => void) | undefined
+  save: () => void
+  close: () => void
+  disabled?: boolean
+  children?: ReactNode
+}) {
+  const kids = usePecasDoKids()
+  if (kids)
+    return (
+      <footer>
+        {children}
+        {remove && (
+          <Botao papel="outro" icone={Trash2} aria-label="Tirar carinha" onClick={remove}>
+            <span>
+              Tirar<span className="pf-long"> a carinha</span>
+            </span>
+          </Botao>
+        )}
+        <Botao papel="terminar" disabled={disabled} onClick={save}>
+          Pronto!
+        </Botao>
+        {band !== 'faisca' && (
+          <Botao className="pf-cancel" papel="outro" onClick={close}>
+            Agora não
+          </Botao>
+        )}
+      </footer>
+    )
+  return (
+    <footer>
+      {children}
+      {remove && (
+        <button type="button" aria-label="Tirar carinha" onClick={remove}>
+          <Trash2 size={17} />
+          Tirar
+        </button>
+      )}
+      <button type="button" onClick={close}>
+        Agora não
+      </button>
+      <button type="button" className="pf-save" disabled={disabled} onClick={save}>
+        <Check size={20} />
+        Pronto
+      </button>
+    </footer>
+  )
+}
+
+export function FaceSaveError({
+  band,
+  retry,
+  dismiss,
+}: {
+  band?: string | null | undefined
+  retry: () => void
+  dismiss: () => void
+}) {
+  const adulto = useChamarAdulto()
+  return (
+    <JanelaDoZappy
+      titulo="A carinha não foi guardada"
+      frase="O seu rosto continua aqui."
+      onFechar={dismiss}
+      acoes={(sair) => (
+        <>
+          <Botao papel="denovo" onClick={retry}>
+            Tentar de novo
+          </Botao>
+          {band === 'faisca' && adulto ? (
+            adulto({})
+          ) : (
+            <Botao papel="outro" onClick={sair}>
+              Agora não
+            </Botao>
+          )}
+        </>
+      )}
+    />
   )
 }

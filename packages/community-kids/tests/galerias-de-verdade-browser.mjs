@@ -69,8 +69,71 @@ const DESENHAR = 'Como você quer desenhar?'
 const TODAS = [...CRIANCAS, 'construtor', 'inventor', 'arquiteto', 'visionario', 'realizador']
 const JOVENS = ['construtor', 'arquiteto', 'realizador']
 
+const abrirRosto = async (p) => {
+  await abrir('Onde vai a carinha?', 'Carinhas')(p)
+  await botao(p.getByRole('dialog').last(), 'paredes').click()
+  await p.locator('.mld-face-view canvas').waitFor()
+}
+const falharAoGuardarRosto = async (p) => {
+  await abrirRosto(p)
+  const janela = p.getByRole('dialog').last()
+  await botao(janela, 'Feliz').click()
+  // Recusa uma única vez o desenho das cinco expressões. O segundo toque grava de verdade.
+  await p.evaluate(() => {
+    const original = HTMLCanvasElement.prototype.getContext
+    HTMLCanvasElement.prototype.getContext = function (tipo, ...args) {
+      if (tipo === '2d' && this.width === 800 && this.height === 160) {
+        HTMLCanvasElement.prototype.getContext = original
+        return null
+      }
+      return original.call(this, tipo, ...args)
+    }
+  })
+  await botao(janela, 'Pronto!').click()
+  await p.getByRole('heading', { name: 'A carinha não foi guardada' }).waitFor()
+}
+
 /** [ferramenta, cena, nome da foto, faixas, toques, larguras] */
 const TELAS = [
+  ['pinta', 'vetor', 'CarinhaRostos', TODAS, abrir('Carinhas', 'Carinhas'), [1280, 834, 390, 320]],
+  ...['Detalhes', 'Desenhar'].map((aba) => [
+    'pinta',
+    'vetor',
+    'Carinha' + aba,
+    ['faisca', 'inventor', 'realizador'],
+    async (p) => {
+      await abrir('Carinhas', 'Carinhas')(p)
+      await botao(p.getByRole('dialog').last(), aba).click()
+    },
+    [1280, 390],
+  ]),
+  [
+    'molda',
+    'dentro',
+    'CarinhaOnde',
+    ['faisca', 'inventor'],
+    abrir('Onde vai a carinha?', 'Carinhas'),
+    [1280, 390],
+  ],
+  ['molda', 'dentro', 'CarinhaMolda', ['faisca', 'inventor'], abrirRosto, [1280, 390]],
+  ['molda', 'dentro', 'CarinhaNao', ['faisca', 'inventor'], falharAoGuardarRosto, [1280, 390]],
+  [
+    'molda',
+    'dentro',
+    'CarinhaNovaTentativa',
+    ['inventor'],
+    async (p) => {
+      await falharAoGuardarRosto(p)
+      await botao(p, 'Tentar de novo').click()
+      await p.locator('.mld-face-view').waitFor({ state: 'detached' })
+      await botao(p, 'Carinhas').click()
+      const escolha = p.getByRole('dialog').last()
+      if (await botao(escolha, 'paredes').isVisible()) await botao(escolha, 'paredes').click()
+      await botao(escolha, 'Tirar carinha').waitFor()
+    },
+    [1280],
+  ],
+
   ['estudio', 'cheia', 'Estudio', [...CRIANCAS, 'construtor', 'realizador'], null, LARGURAS],
   ['estudio', 'vazia', 'EstudioVazio', ['explorador', 'realizador']],
   ['estudio', 'cheia', 'EstudioOnde', ['faisca'], abrir(ONDE, /^Criar um jogo/)],
