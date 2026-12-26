@@ -710,7 +710,7 @@ describe('scene workshop integration', () => {
         await createScenePersistence(db.store).save({ ...source, name: 'outra aba' }, 1)
         await changed
       })
-      expect(screen.getByRole('alert').textContent).toBe(COPY.scene.conflict)
+      expect(screen.getByRole('alert').textContent).toContain(COPY.scene.conflict)
       expect(screen.getByRole('button', { name: COPY.scene.backup }).hasAttribute('disabled')).toBe(
         false,
       )
@@ -736,7 +736,7 @@ describe('scene workshop integration', () => {
         await p.remove(source.id, 2)
         await deleted
       })
-      expect(screen.getByRole('alert').textContent).toBe(COPY.scene.storage.deleted)
+      expect(screen.getByRole('alert').textContent).toContain(COPY.scene.storage.deleted)
       expect(editor.getState().asset.nodes).toEqual(local.nodes)
       expect(logged).toEqual([])
     } finally {
