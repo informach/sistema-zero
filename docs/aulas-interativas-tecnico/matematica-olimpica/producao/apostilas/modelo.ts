@@ -47,7 +47,8 @@ const dado = (arquivo: string) =>
   `data:font/woff2;base64,${readFileSync(resolve(COMUM, 'fontes', arquivo)).toString('base64')}`
 
 /**
- * Texto seguro para o HTML, com `**negrito**` e o valor sempre na mesma linha do "R$". Notação:
+ * Texto seguro para o HTML, com `**negrito**`. O valor fica na mesma linha do "R$", e o milhar, na do resto
+ * do número. Notação:
  * `x^{2}`, `a_{n}`, `√{50}` e a fração em pé `{{3|4}}`.
  */
 export const t = (texto: string) =>
@@ -56,6 +57,7 @@ export const t = (texto: string) =>
     .replaceAll('<', '&lt;')
     .replaceAll('>', '&gt;')
     .replace(/R\$ (?=\d)/g, () => 'R$&nbsp;')
+    .replace(/(?<!\d)(\d{1,3}) (?=\d{3}(?!\d))/g, (_, n) => `${n}&nbsp;`)
     .replace(/(\d) (?=(?:cm|m|km|mm|g|kg|mg|mL|L|min|h)\b)/g, (_, n) => `${n}&nbsp;`)
     .replace(/ ([+−×÷=]) (?=[\d(])/g, (_, s) => `&nbsp;${s}&nbsp;`)
     .replace(/\*\*(.+?)\*\*/g, (_, s) => `<b>${s}</b>`)

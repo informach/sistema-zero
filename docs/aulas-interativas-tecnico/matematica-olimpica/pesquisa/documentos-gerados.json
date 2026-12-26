@@ -11,11 +11,6 @@
   },
   {
     "course": "construtor",
-    "book": "apostila",
-    "pages": 111
-  },
-  {
-    "course": "construtor",
     "book": "cadernos-de-prova",
     "pages": 32
   },
@@ -23,11 +18,6 @@
     "course": "construtor",
     "book": "correcao-comentada",
     "pages": 58
-  },
-  {
-    "course": "inventor",
-    "book": "apostila",
-    "pages": 135
   },
   {
     "course": "inventor",
