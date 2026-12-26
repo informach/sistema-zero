@@ -932,21 +932,25 @@ export function FamilyProfileWorkspace({
                   {sourcesLoading ? 'Atualizando os acessos…' : 'Atualizar acessos disponíveis'}
                 </button>
                 <ul className="flex flex-col gap-2">
-                  <li className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-dashed p-4">
-                    <span className="flex min-w-0 flex-1 basis-64 flex-col">
-                      <span className="font-bold">Criança extra no pacote da família</span>
-                      <span className="text-[0.9rem] text-muted-foreground">
-                        {PRECO_DA_CRIANCA_EXTRA} Depois da compra, a vaga aparece na lista acima.
+                  {!sourcesLoading &&
+                  !sourcesError &&
+                  !sources.some((s) => s.allocated < s.profileCapacity) ? (
+                    <li className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-dashed p-4">
+                      <span className="flex min-w-0 flex-1 basis-64 flex-col">
+                        <span className="font-bold">Criança extra no pacote da família</span>
+                        <span className="text-[0.9rem] text-muted-foreground">
+                          {PRECO_DA_CRIANCA_EXTRA} Depois da compra, a vaga aparece na lista acima.
+                        </span>
                       </span>
-                    </span>
-                    <Link
-                      href={FAMILY_PLANS_HREF}
-                      prefetch={false}
-                      className="sz-btn-outline min-h-11 px-4 text-[0.85rem]"
-                    >
-                      Ver o pacote
-                    </Link>
-                  </li>
+                      <Link
+                        href={FAMILY_PLANS_HREF}
+                        prefetch={false}
+                        className="sz-btn-outline min-h-11 px-4 text-[0.85rem]"
+                      >
+                        Ver o pacote
+                      </Link>
+                    </li>
+                  ) : null}
                   <li className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-dashed p-4">
                     <span className="flex min-w-0 flex-1 basis-64 flex-col">
                       <span className="font-bold">Pela escola</span>
