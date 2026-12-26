@@ -331,6 +331,15 @@ describe('E12 · A figura que cresce', () => {
   const m1 = momento(12, 1)
   const m2 = momento(12, 2)
 
+  test('as figuras da tabela continuam a mesma sequência da montagem', () => {
+    const a = m1.config,
+      b = m2.config
+    if (a.mechanic !== 'aula_exp_crescer' || b.mechanic !== 'aula_exp_crescer')
+      throw new Error('Mecânica inesperada')
+    expect(b.inicio).toBe(a.base?.length)
+    expect(b.passo).toBe(a.chega?.length)
+  })
+
   test('M1: na parte antiga e fora das tracejadas devolvem o porquê; as 3 novas vencem', () => {
     expect(check(m1, { postas: [[6, 0]] })).toMatchObject({
       result: 'not_yet',
@@ -367,7 +376,7 @@ describe('E12 · A figura que cresce', () => {
     invalid(m1, { postas: [[10, 0]] })
   })
 
-  test('M2: 10 saltos mostra os saltos; 9 abre o +3 (etapa-2); a figura 10 (etapa-3): 31', () => {
+  test('M2: 10 saltos mostra os saltos; 9 abre o +3 (etapa-2); a figura 10 (etapa-3): 32', () => {
     expect(check(m2, { quantosSaltos: 10 })).toMatchObject({
       result: 'not_yet',
       feedback: 'Da 1 até a 4 são 3 saltos, não 4. Conte os saltos, não as figuras.',
@@ -381,19 +390,19 @@ describe('E12 · A figura que cresce', () => {
       feedback: 'Chegou na figura 10! Quantas peças ela tem?',
       marks: ['etapa-3'],
     })
-    expect(check(m2, { quantosSaltos: 9, saltos: 9, resposta: 34 })).toMatchObject({
+    expect(check(m2, { quantosSaltos: 9, saltos: 9, resposta: 35 })).toMatchObject({
       feedback: 'Você deu um salto a mais. Olhe a figura 9 e dê só mais um.',
-      marks: ['etapa-3', 'carta-34'],
+      marks: ['etapa-3', 'carta-35'],
     })
     expect(check(m2, { quantosSaltos: 9, saltos: 9, resposta: 30 })).toMatchObject({
-      feedback: '30 não está na conta de 3 em 3. Olhe a figura 9 e dê mais um salto.',
+      feedback: 'Você somou só 1. Olhe a figura 9 e junte mais 3.',
     })
-    expect(check(m2, { quantosSaltos: 9, saltos: 9, resposta: 31 })).toMatchObject({
+    expect(check(m2, { quantosSaltos: 9, saltos: 9, resposta: 32 })).toMatchObject({
       result: 'passed',
-      feedback: 'Isso! 9 saltos de 3 a partir do 4: a figura 10 tem 31 peças.',
+      feedback: 'Isso! 9 saltos de 3 a partir do 5: a figura 10 tem 32 peças.',
     })
     invalid(m2, { saltos: 2 })
-    invalid(m2, { quantosSaltos: 9, saltos: 5, resposta: 31 })
+    invalid(m2, { quantosSaltos: 9, saltos: 5, resposta: 32 })
   })
 
   test('decide: a peça errada e a que completa; as cartas e o último salto', () => {

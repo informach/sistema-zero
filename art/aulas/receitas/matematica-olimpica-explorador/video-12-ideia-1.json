@@ -1,0 +1,1338 @@
+{
+  "versao": 1,
+  "cenario": "clube-sala",
+  "esperaViva": true,
+  "atores": [
+    {
+      "id": "helena",
+      "x": 218,
+      "y": 138,
+      "escala": 1.16
+    },
+    {
+      "id": "dede-crianca",
+      "x": 1663,
+      "y": 211,
+      "escala": 1.09,
+      "de": "o dedé começou"
+    }
+  ],
+  "pecas": [
+    {
+      "arte": "clube-detetive-trem-fila-3",
+      "id": "retoma-trem",
+      "x": 548,
+      "y": 410,
+      "escala": 1.36,
+      "ate": "o dedé começou"
+    },
+    {
+      "arte": "clube-detetive-trem-novos",
+      "id": "novos",
+      "x": 1092,
+      "y": 410,
+      "escala": 1.36,
+      "de": "só o que chega",
+      "ate": "o dedé começou"
+    },
+    {
+      "arte": "clube-detetive-trem-porco",
+      "id": "porquinho",
+      "x": 644,
+      "y": 259,
+      "escala": 1,
+      "de": "o dedé começou",
+      "ate": "do primeiro dia",
+      "frente": true
+    },
+    {
+      "arte": "clube-detetive-moeda",
+      "id": "deposito-0",
+      "x": 775,
+      "y": 166,
+      "escala": 1,
+      "de": "no primeiro dia",
+      "ate": "do primeiro dia",
+      "mover": [
+        {
+          "em": {
+            "fala": "ele pôs",
+            "offset": 0.0,
+            "vez": 1,
+            "fim": false
+          },
+          "x": 896,
+          "y": 371,
+          "duracao": 0.43,
+          "arco": 0
+        }
+      ]
+    },
+    {
+      "arte": "clube-detetive-moeda",
+      "id": "deposito-1",
+      "x": 905,
+      "y": 166,
+      "escala": 1,
+      "de": "no primeiro dia",
+      "ate": "do primeiro dia",
+      "mover": [
+        {
+          "em": {
+            "fala": "ele pôs",
+            "offset": 0.33,
+            "vez": 1,
+            "fim": false
+          },
+          "x": 955,
+          "y": 371,
+          "duracao": 0.43,
+          "arco": 0
+        }
+      ]
+    },
+    {
+      "arte": "clube-detetive-trem-dias",
+      "id": "dias",
+      "x": 417,
+      "y": 235,
+      "escala": 1,
+      "de": "do primeiro dia",
+      "ate": "no jogo o desenho",
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-trem-salto-0",
+      "id": "salto-0",
+      "x": 522,
+      "y": 246,
+      "escala": 1,
+      "de": "do dia um",
+      "ate": "no jogo o desenho"
+    },
+    {
+      "arte": "clube-detetive-trem-salto-1",
+      "id": "salto-1",
+      "x": 693,
+      "y": 246,
+      "escala": 1,
+      "de": "do dois para",
+      "ate": "no jogo o desenho"
+    },
+    {
+      "arte": "clube-detetive-trem-salto-2",
+      "id": "salto-2",
+      "x": 864,
+      "y": 246,
+      "escala": 1,
+      "de": "até o dia seis",
+      "ate": "no jogo o desenho"
+    },
+    {
+      "arte": "clube-detetive-trem-salto-3",
+      "id": "salto-3",
+      "x": 1035,
+      "y": 246,
+      "escala": 1,
+      "de": {
+        "fala": "até o dia seis",
+        "offset": 0.51,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": "no jogo o desenho"
+    },
+    {
+      "arte": "clube-detetive-trem-salto-4",
+      "id": "salto-4",
+      "x": 1206,
+      "y": 246,
+      "escala": 1,
+      "de": {
+        "fala": "até o dia seis",
+        "offset": 1.03,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": "no jogo o desenho"
+    },
+    {
+      "arte": "clube-detetive-trem-total-0",
+      "id": "total-0",
+      "x": 465,
+      "y": 497,
+      "escala": 1,
+      "de": "do primeiro dia",
+      "ate": "no jogo o desenho"
+    },
+    {
+      "arte": "clube-detetive-trem-total-1",
+      "id": "total-1",
+      "x": 636,
+      "y": 497,
+      "escala": 1,
+      "de": "quatro seis",
+      "ate": "no jogo o desenho"
+    },
+    {
+      "arte": "clube-detetive-trem-mais-1",
+      "id": "mais-1",
+      "x": 634,
+      "y": 641,
+      "escala": 1,
+      "de": "quatro seis",
+      "ate": "no jogo o desenho"
+    },
+    {
+      "arte": "clube-detetive-trem-total-2",
+      "id": "total-2",
+      "x": 807,
+      "y": 497,
+      "escala": 1,
+      "de": "seis oito",
+      "ate": "no jogo o desenho"
+    },
+    {
+      "arte": "clube-detetive-trem-mais-2",
+      "id": "mais-2",
+      "x": 805,
+      "y": 641,
+      "escala": 1,
+      "de": "seis oito",
+      "ate": "no jogo o desenho"
+    },
+    {
+      "arte": "clube-detetive-trem-total-3",
+      "id": "total-3",
+      "x": 978,
+      "y": 497,
+      "escala": 1,
+      "de": "oito dez",
+      "ate": "no jogo o desenho"
+    },
+    {
+      "arte": "clube-detetive-trem-mais-3",
+      "id": "mais-3",
+      "x": 976,
+      "y": 641,
+      "escala": 1,
+      "de": "oito dez",
+      "ate": "no jogo o desenho"
+    },
+    {
+      "arte": "clube-detetive-trem-total-4",
+      "id": "total-4",
+      "x": 1149,
+      "y": 497,
+      "escala": 1,
+      "de": "dez doze",
+      "ate": "no jogo o desenho"
+    },
+    {
+      "arte": "clube-detetive-trem-mais-4",
+      "id": "mais-4",
+      "x": 1147,
+      "y": 641,
+      "escala": 1,
+      "de": "dez doze",
+      "ate": "no jogo o desenho"
+    },
+    {
+      "arte": "clube-detetive-trem-total-5",
+      "id": "total-5",
+      "x": 1320,
+      "y": 497,
+      "escala": 1,
+      "de": "doze no sexto",
+      "ate": "no jogo o desenho"
+    },
+    {
+      "arte": "clube-detetive-trem-mais-5",
+      "id": "mais-5",
+      "x": 1318,
+      "y": 641,
+      "escala": 1,
+      "de": "doze no sexto",
+      "ate": "no jogo o desenho"
+    },
+    {
+      "arte": "clube-detetive-trem-montar",
+      "id": "montar",
+      "x": 384,
+      "y": 245,
+      "escala": 1,
+      "de": "no jogo o desenho",
+      "ate": "na outra rodada",
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-trem-destaque",
+      "id": "destaque",
+      "x": 395,
+      "y": 286,
+      "escala": 1,
+      "de": "a primeira figura",
+      "ate": "olhe a parte",
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-trem-realce",
+      "id": "cor-0",
+      "x": 674,
+      "y": 289,
+      "escala": 1,
+      "de": {
+        "fala": "olhe a parte",
+        "offset": 0.0,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": "para montar a figura",
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-trem-realce",
+      "id": "cor-1",
+      "x": 978,
+      "y": 289,
+      "escala": 1,
+      "de": {
+        "fala": "olhe a parte",
+        "offset": 0.65,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": "para montar a figura",
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-trem-peca",
+      "id": "nova-0",
+      "x": 1104,
+      "y": 645,
+      "escala": 1,
+      "de": "no jogo o desenho",
+      "ate": "na outra rodada",
+      "seca": true,
+      "mover": [
+        {
+          "em": "numa casa com",
+          "x": 838,
+          "y": 631,
+          "duracao": 0.51,
+          "arco": 30
+        }
+      ]
+    },
+    {
+      "arte": "clube-detetive-trem-peca",
+      "id": "nova-1",
+      "x": 1184,
+      "y": 645,
+      "escala": 1,
+      "de": "no jogo o desenho",
+      "ate": "na outra rodada",
+      "seca": true,
+      "mover": [
+        {
+          "em": {
+            "fala": "faça o mesmo",
+            "offset": 0.49,
+            "vez": 1,
+            "fim": false
+          },
+          "x": 898,
+          "y": 631,
+          "duracao": 0.51,
+          "arco": 30
+        }
+      ]
+    },
+    {
+      "arte": "clube-detetive-trem-peca",
+      "id": "nova-2",
+      "x": 1264,
+      "y": 645,
+      "escala": 1,
+      "de": "no jogo o desenho",
+      "ate": "na outra rodada",
+      "seca": true,
+      "mover": [
+        {
+          "em": {
+            "fala": "faça o mesmo",
+            "offset": 1.55,
+            "vez": 1,
+            "fim": false
+          },
+          "x": 898,
+          "y": 571,
+          "duracao": 0.51,
+          "arco": 30
+        }
+      ]
+    },
+    {
+      "arte": "clube-detetive-trem-peca",
+      "id": "nova-3",
+      "x": 1344,
+      "y": 645,
+      "escala": 1,
+      "de": "no jogo o desenho",
+      "ate": "na outra rodada",
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-trem-peca",
+      "id": "nova-4",
+      "x": 1424,
+      "y": 645,
+      "escala": 1,
+      "de": "no jogo o desenho",
+      "ate": "na outra rodada",
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-dedo",
+      "id": "toque-peca",
+      "x": 1085,
+      "y": 674,
+      "escala": 1,
+      "de": "toque numa peça",
+      "ate": "e depois numa",
+      "frente": true,
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-dedo",
+      "id": "toque-casa",
+      "x": 814,
+      "y": 658,
+      "escala": 1,
+      "de": "e depois numa",
+      "ate": "faça o mesmo",
+      "frente": true,
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-trem-completa",
+      "id": "completa",
+      "x": 1319,
+      "y": 505,
+      "escala": 1,
+      "de": {
+        "fala": "faça o mesmo",
+        "offset": 2.13,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": "na outra rodada",
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-dedo",
+      "id": "segunda",
+      "x": 1138,
+      "y": 682,
+      "escala": 1,
+      "de": "faça o mesmo",
+      "ate": {
+        "fala": "faça o mesmo",
+        "offset": 0.4,
+        "vez": 1,
+        "fim": false
+      },
+      "frente": true,
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-dedo",
+      "id": "segunda-casa",
+      "x": 880,
+      "y": 651,
+      "escala": 1,
+      "de": {
+        "fala": "faça o mesmo",
+        "offset": 0.47,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": {
+        "fala": "faça o mesmo",
+        "offset": 0.92,
+        "vez": 1,
+        "fim": false
+      },
+      "frente": true,
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-dedo",
+      "id": "terceira",
+      "x": 1238,
+      "y": 682,
+      "escala": 1,
+      "de": {
+        "fala": "faça o mesmo",
+        "offset": 1.02,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": {
+        "fala": "faça o mesmo",
+        "offset": 1.45,
+        "vez": 1,
+        "fim": false
+      },
+      "frente": true,
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-dedo",
+      "id": "terceira-casa",
+      "x": 879,
+      "y": 601,
+      "escala": 1,
+      "de": {
+        "fala": "faça o mesmo",
+        "offset": 1.54,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": {
+        "fala": "faça o mesmo",
+        "offset": 2,
+        "vez": 1,
+        "fim": false
+      },
+      "frente": true,
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-trem-faixa",
+      "id": "faixa",
+      "x": 384,
+      "y": 245,
+      "escala": 1,
+      "de": "na outra rodada",
+      "ate": "no último desafio",
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-trem-escolha",
+      "id": "escolha",
+      "x": 520,
+      "y": 522,
+      "escala": 1,
+      "de": "na outra rodada",
+      "ate": "depois toque no botão",
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-trem-inativo",
+      "id": "cedo",
+      "x": 1290,
+      "y": 553,
+      "escala": 1,
+      "de": "na outra rodada",
+      "ate": "depois toque no botão",
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-trem-saltar",
+      "id": "saltar",
+      "x": 1290,
+      "y": 553,
+      "escala": 1,
+      "de": "depois toque no botão",
+      "ate": "quando aparecer",
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-trem-inativo",
+      "id": "final",
+      "x": 1290,
+      "y": 553,
+      "escala": 1,
+      "de": "quando aparecer",
+      "ate": "no último desafio",
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-trem-chave",
+      "id": "chave",
+      "x": 520,
+      "y": 709,
+      "escala": 1,
+      "de": "e toque na resposta",
+      "ate": "a figura um é",
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-trem-arco",
+      "id": "previa",
+      "x": 559,
+      "y": 281,
+      "escala": 1,
+      "de": "o primeiro salto",
+      "ate": "depois toque no botão",
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-trem-escolha-fim",
+      "id": "escolha-fim",
+      "x": 520,
+      "y": 522,
+      "escala": 1,
+      "de": "quando aparecer",
+      "ate": "no último desafio",
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-trem-chave",
+      "id": "opcoes",
+      "x": 594,
+      "y": 711,
+      "escala": 1,
+      "de": "e escolha o total",
+      "ate": "no último desafio",
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-dedo",
+      "id": "mais-tres",
+      "x": 1325,
+      "y": 624,
+      "escala": 1,
+      "de": "toque no botão",
+      "ate": "quando aparecer",
+      "frente": true,
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-trem-termo-0",
+      "id": "termo-0",
+      "x": 520,
+      "y": 339,
+      "escala": 1,
+      "de": "na outra rodada",
+      "ate": "no último desafio",
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-trem-quantos-0",
+      "id": "quantos-0",
+      "x": 1132,
+      "y": 587,
+      "escala": 1,
+      "de": "na outra rodada",
+      "ate": {
+        "fala": "botão mais três",
+        "offset": 0.42,
+        "vez": 1,
+        "fim": false
+      },
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-trem-termo-1",
+      "id": "termo-1",
+      "x": 618,
+      "y": 339,
+      "escala": 1,
+      "de": {
+        "fala": "botão mais três",
+        "offset": 0.42,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": "no último desafio",
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-trem-arco",
+      "id": "arco-1",
+      "x": 559,
+      "y": 281,
+      "escala": 1,
+      "de": {
+        "fala": "botão mais três",
+        "offset": 0.42,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": "no último desafio",
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-trem-quantos-1",
+      "id": "quantos-1",
+      "x": 1132,
+      "y": 587,
+      "escala": 1,
+      "de": {
+        "fala": "botão mais três",
+        "offset": 0.42,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": {
+        "fala": "botão mais três",
+        "offset": 0.78,
+        "vez": 1,
+        "fim": false
+      },
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-trem-termo-2",
+      "id": "termo-2",
+      "x": 716,
+      "y": 339,
+      "escala": 1,
+      "de": {
+        "fala": "botão mais três",
+        "offset": 0.78,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": "no último desafio",
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-trem-arco",
+      "id": "arco-2",
+      "x": 657,
+      "y": 281,
+      "escala": 1,
+      "de": {
+        "fala": "botão mais três",
+        "offset": 0.78,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": "no último desafio",
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-trem-quantos-2",
+      "id": "quantos-2",
+      "x": 1132,
+      "y": 587,
+      "escala": 1,
+      "de": {
+        "fala": "botão mais três",
+        "offset": 0.78,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": {
+        "fala": "botão mais três",
+        "offset": 1.14,
+        "vez": 1,
+        "fim": false
+      },
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-trem-termo-3",
+      "id": "termo-3",
+      "x": 814,
+      "y": 339,
+      "escala": 1,
+      "de": {
+        "fala": "botão mais três",
+        "offset": 1.14,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": "no último desafio",
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-trem-arco",
+      "id": "arco-3",
+      "x": 755,
+      "y": 281,
+      "escala": 1,
+      "de": {
+        "fala": "botão mais três",
+        "offset": 1.14,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": "no último desafio",
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-trem-quantos-3",
+      "id": "quantos-3",
+      "x": 1132,
+      "y": 587,
+      "escala": 1,
+      "de": {
+        "fala": "botão mais três",
+        "offset": 1.14,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": {
+        "fala": "botão mais três",
+        "offset": 1.5,
+        "vez": 1,
+        "fim": false
+      },
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-trem-termo-4",
+      "id": "termo-4",
+      "x": 912,
+      "y": 339,
+      "escala": 1,
+      "de": {
+        "fala": "botão mais três",
+        "offset": 1.5,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": "no último desafio",
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-trem-arco",
+      "id": "arco-4",
+      "x": 853,
+      "y": 281,
+      "escala": 1,
+      "de": {
+        "fala": "botão mais três",
+        "offset": 1.5,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": "no último desafio",
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-trem-quantos-4",
+      "id": "quantos-4",
+      "x": 1132,
+      "y": 587,
+      "escala": 1,
+      "de": {
+        "fala": "botão mais três",
+        "offset": 1.5,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": {
+        "fala": "botão mais três",
+        "offset": 1.8599999999999999,
+        "vez": 1,
+        "fim": false
+      },
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-trem-termo-5",
+      "id": "termo-5",
+      "x": 1010,
+      "y": 339,
+      "escala": 1,
+      "de": {
+        "fala": "botão mais três",
+        "offset": 1.8599999999999999,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": "no último desafio",
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-trem-arco",
+      "id": "arco-5",
+      "x": 951,
+      "y": 281,
+      "escala": 1,
+      "de": {
+        "fala": "botão mais três",
+        "offset": 1.8599999999999999,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": "no último desafio",
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-trem-quantos-5",
+      "id": "quantos-5",
+      "x": 1132,
+      "y": 587,
+      "escala": 1,
+      "de": {
+        "fala": "botão mais três",
+        "offset": 1.8599999999999999,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": {
+        "fala": "botão mais três",
+        "offset": 2.2199999999999998,
+        "vez": 1,
+        "fim": false
+      },
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-trem-termo-6",
+      "id": "termo-6",
+      "x": 1108,
+      "y": 339,
+      "escala": 1,
+      "de": {
+        "fala": "botão mais três",
+        "offset": 2.2199999999999998,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": "no último desafio",
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-trem-arco",
+      "id": "arco-6",
+      "x": 1049,
+      "y": 281,
+      "escala": 1,
+      "de": {
+        "fala": "botão mais três",
+        "offset": 2.2199999999999998,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": "no último desafio",
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-trem-quantos-6",
+      "id": "quantos-6",
+      "x": 1132,
+      "y": 587,
+      "escala": 1,
+      "de": {
+        "fala": "botão mais três",
+        "offset": 2.2199999999999998,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": {
+        "fala": "botão mais três",
+        "offset": 2.58,
+        "vez": 1,
+        "fim": false
+      },
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-trem-termo-7",
+      "id": "termo-7",
+      "x": 1206,
+      "y": 339,
+      "escala": 1,
+      "de": {
+        "fala": "botão mais três",
+        "offset": 2.58,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": "no último desafio",
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-trem-arco",
+      "id": "arco-7",
+      "x": 1147,
+      "y": 281,
+      "escala": 1,
+      "de": {
+        "fala": "botão mais três",
+        "offset": 2.58,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": "no último desafio",
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-trem-quantos-7",
+      "id": "quantos-7",
+      "x": 1132,
+      "y": 587,
+      "escala": 1,
+      "de": {
+        "fala": "botão mais três",
+        "offset": 2.58,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": {
+        "fala": "botão mais três",
+        "offset": 2.94,
+        "vez": 1,
+        "fim": false
+      },
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-trem-termo-8",
+      "id": "termo-8",
+      "x": 1304,
+      "y": 339,
+      "escala": 1,
+      "de": {
+        "fala": "botão mais três",
+        "offset": 2.94,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": "no último desafio",
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-trem-arco",
+      "id": "arco-8",
+      "x": 1245,
+      "y": 281,
+      "escala": 1,
+      "de": {
+        "fala": "botão mais três",
+        "offset": 2.94,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": "no último desafio",
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-trem-quantos-8",
+      "id": "quantos-8",
+      "x": 1132,
+      "y": 587,
+      "escala": 1,
+      "de": {
+        "fala": "botão mais três",
+        "offset": 2.94,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": {
+        "fala": "botão mais três",
+        "offset": 3.3,
+        "vez": 1,
+        "fim": false
+      },
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-trem-termo-9",
+      "id": "termo-9",
+      "x": 1402,
+      "y": 339,
+      "escala": 1,
+      "de": {
+        "fala": "botão mais três",
+        "offset": 3.3,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": "no último desafio",
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-trem-arco",
+      "id": "arco-9",
+      "x": 1343,
+      "y": 281,
+      "escala": 1,
+      "de": {
+        "fala": "botão mais três",
+        "offset": 3.3,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": "no último desafio",
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-trem-quantos-9",
+      "id": "quantos-9",
+      "x": 1132,
+      "y": 587,
+      "escala": 1,
+      "de": {
+        "fala": "botão mais três",
+        "offset": 3.3,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": "no último desafio",
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-trem-realce",
+      "id": "anterior",
+      "x": 1298,
+      "y": 332,
+      "escala": 1,
+      "de": "ao número anterior",
+      "ate": "e escolha o total",
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-trem-reta",
+      "id": "reta",
+      "x": 384,
+      "y": 245,
+      "escala": 1,
+      "de": "no último desafio",
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-trem-pino",
+      "id": "pino",
+      "x": 1016,
+      "y": 403,
+      "escala": 1,
+      "de": "no último desafio",
+      "seca": true,
+      "mover": [
+        {
+          "em": {
+            "fala": "use a seta",
+            "offset": 0.33,
+            "vez": 1,
+            "fim": false
+          },
+          "x": 823,
+          "y": 403,
+          "duracao": 0.81,
+          "arco": 30
+        }
+      ]
+    },
+    {
+      "arte": "clube-detetive-trem-fila-menor-0",
+      "id": "fila-menor-0",
+      "x": 603,
+      "y": 272,
+      "escala": 1,
+      "de": "quarenta",
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-trem-fila-menor-1",
+      "id": "fila-menor-1",
+      "x": 747,
+      "y": 272,
+      "escala": 1,
+      "de": "trinta e seis",
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-trem-fila-menor-2",
+      "id": "fila-menor-2",
+      "x": 891,
+      "y": 272,
+      "escala": 1,
+      "de": "trinta e dois",
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-trem-fila-menor-3",
+      "id": "fila-menor-3",
+      "x": 1035,
+      "y": 272,
+      "escala": 1,
+      "de": "falta um número",
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-trem-fila-menor-4",
+      "id": "fila-menor-4",
+      "x": 1179,
+      "y": 272,
+      "escala": 1,
+      "de": "vinte e quatro",
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-dedo",
+      "id": "voltar",
+      "x": 837,
+      "y": 631,
+      "escala": 1,
+      "de": "a seta para a esquerda",
+      "ate": "toque em conferir",
+      "frente": true,
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-dedo",
+      "id": "conferir",
+      "x": 993,
+      "y": 714,
+      "escala": 1,
+      "de": "toque em conferir",
+      "ate": "e escolha a regra",
+      "frente": true,
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-trem-regra",
+      "id": "regra",
+      "x": 462,
+      "y": 578,
+      "escala": 1,
+      "de": "e escolha a regra",
+      "seca": true
+    }
+  ],
+  "camera": [
+    {
+      "alvo": "dias",
+      "plano": "detalhe",
+      "zoom": 1.47,
+      "centroX": 960,
+      "centroY": 515,
+      "entradaS": 0,
+      "saidaS": 0,
+      "de": {
+        "fala": "do dia um",
+        "offset": 0.26,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": "no sexto dia",
+      "compor": [
+        {
+          "ids": ["helena", "dede-crianca"],
+          "ocultar": true,
+          "firme": true
+        }
+      ]
+    },
+    {
+      "alvo": "montar",
+      "plano": "detalhe",
+      "zoom": 1.46,
+      "centroX": 960,
+      "centroY": 515,
+      "entradaS": 0,
+      "saidaS": 0,
+      "de": "no jogo o desenho",
+      "ate": "na outra rodada",
+      "compor": [
+        {
+          "ids": ["helena", "dede-crianca"],
+          "ocultar": true,
+          "firme": true
+        }
+      ]
+    },
+    {
+      "alvo": "faixa",
+      "plano": "detalhe",
+      "zoom": 1.46,
+      "centroX": 960,
+      "centroY": 515,
+      "entradaS": 0,
+      "saidaS": 0,
+      "de": "na outra rodada",
+      "ate": "no último desafio",
+      "compor": [
+        {
+          "ids": ["helena", "dede-crianca"],
+          "ocultar": true,
+          "firme": true
+        }
+      ]
+    },
+    {
+      "alvo": "reta",
+      "plano": "detalhe",
+      "zoom": 1.46,
+      "centroX": 960,
+      "centroY": 515,
+      "entradaS": 0,
+      "saidaS": 0,
+      "de": "no último desafio",
+      "compor": [
+        {
+          "ids": ["helena", "dede-crianca"],
+          "ocultar": true,
+          "firme": true
+        }
+      ]
+    }
+  ],
+  "gestos": [
+    {
+      "ator": "dede-crianca",
+      "em": "quantos saltos de duas",
+      "pose": "pensar",
+      "segundos": 2.36
+    },
+    {
+      "ator": "helena",
+      "em": "o dedé começou",
+      "pose": "apresentar",
+      "segundos": 2,
+      "alvo": "porquinho"
+    },
+    {
+      "ator": "dede-crianca",
+      "em": "o dedé já",
+      "pose": "comemorar",
+      "segundos": 2.06
+    },
+    {
+      "ator": "helena",
+      "em": "agora é a sua",
+      "pose": "apresentar",
+      "segundos": 1.58
+    }
+  ],
+  "situacoes": [
+    {
+      "acao": "Dedé poupa duas moedas.",
+      "ilustracao": "porquinho"
+    },
+    {
+      "acao": "Seis dias com cinco intervalos.",
+      "ilustracao": "salto-4"
+    },
+    {
+      "acao": "A peça entra no primeiro tracejado.",
+      "ilustracao": "toque-casa"
+    },
+    {
+      "acao": "A cada salto entram mais três peças.",
+      "ilustracao": "mais-tres"
+    },
+    {
+      "acao": "A fila muda de sentido.",
+      "ilustracao": "pino"
+    },
+    {
+      "acao": "Voltar na reta leva a um número menor.",
+      "ilustracao": "voltar"
+    }
+  ],
+  "dialogos": [],
+  "som": {
+    "ambiente": "jardim",
+    "volume": 0.38,
+    "efeitos": []
+  }
+}

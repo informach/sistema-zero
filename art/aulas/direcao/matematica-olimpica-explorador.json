@@ -5337,7 +5337,7 @@
       "clipe": "video-12-ideia",
       "aula": 12,
       "titulo": "O que chega a cada figura",
-      "duracaoEstimadaS": 53,
+      "duracaoEstimadaS": 60,
       "elenco": ["helena", "debinha-crianca"],
       "figurino": {
         "helena": "helena-aula",
@@ -5347,7 +5347,7 @@
       "objetos": ["trem-de-bloquinhos", "vagao", "numeral-grande", "analogia-trem"],
       "planos": [
         {
-          "ancora": "A Debinha está montando um trem que cresce.",
+          "ancora": "Oi!",
           "plano": "conjunto",
           "alvo": "cena",
           "transicao": "continuidade"
@@ -5371,7 +5371,7 @@
           "transicao": "continuidade"
         },
         {
-          "ancora": "Mostre nos dedos quantos bloquinhos chegam de cada vez.",
+          "ancora": "De volta ao trem da Debinha! Mostre nos dedos quantos bloquinhos chegam de cada vez.",
           "plano": "detalhe",
           "alvo": "novos",
           "transicao": "continuidade"
@@ -5379,19 +5379,19 @@
       ],
       "eventos": [
         {
-          "ancora": "A Debinha está montando um trem que cresce.",
+          "ancora": "Oi!",
           "alvo": "cena",
           "mecanismo": "aparecer",
-          "detalhe": "Debinha no chão do quarto com bloquinhos. Helena à esquerda."
+          "detalhe": "Helena abre em primeiro plano, depois apresenta a Debinha e o trem."
         },
         {
-          "ancora": "A Debinha está montando um trem que cresce.",
+          "ancora": "Oi!",
           "alvo": "helena",
           "pose": "apresentar",
           "expressao": "curiosa"
         },
         {
-          "ancora": "A Debinha está montando um trem que cresce.",
+          "ancora": "Oi!",
           "alvo": "debinha-crianca",
           "pose": "sentado"
         },
@@ -5402,12 +5402,12 @@
           "detalhe": "As três figuras aparecem lado a lado, cada uma com o seu número embaixo."
         },
         {
-          "ancora": "O que chega de uma figura para a outra?",
+          "ancora": "Quantos bloquinhos a Debinha junta de uma figura para a outra?",
           "alvo": "debinha-crianca",
           "pose": "pensar"
         },
         {
-          "ancora": "O que chega de uma figura para a outra?",
+          "ancora": "Quantos bloquinhos a Debinha junta de uma figura para a outra?",
           "alvo": "helena",
           "pose": "escuta",
           "pausaS": 3,
@@ -5469,13 +5469,13 @@
           "detalhe": "Três torres de blocos, de 20, 18 e 16; dois blocos saem de uma para a outra e ficam apagados embaixo."
         },
         {
-          "ancora": "Mostre nos dedos quantos bloquinhos chegam de cada vez.",
+          "ancora": "De volta ao trem da Debinha! Mostre nos dedos quantos bloquinhos chegam de cada vez.",
           "alvo": "novos",
           "mecanismo": "contorno",
           "detalhe": "Volta às figuras; os bloquinhos laranja pulsam."
         },
         {
-          "ancora": "Mostre nos dedos quantos bloquinhos chegam de cada vez.",
+          "ancora": "De volta ao trem da Debinha! Mostre nos dedos quantos bloquinhos chegam de cada vez.",
           "alvo": "helena",
           "pose": "escuta",
           "expressao": "atencao",
@@ -5490,7 +5490,7 @@
           }
         },
         {
-          "ancora": "Mostre nos dedos quantos bloquinhos chegam de cada vez.",
+          "ancora": "De volta ao trem da Debinha! Mostre nos dedos quantos bloquinhos chegam de cada vez.",
           "alvo": "debinha-crianca",
           "pose": "contar-dedos",
           "expressao": "satisfeita",
@@ -5506,7 +5506,7 @@
       "clipe": "video-12-ideia-1",
       "aula": 12,
       "titulo": "Contar saltos sem desenhar tudo",
-      "duracaoEstimadaS": 73,
+      "duracaoEstimadaS": 128,
       "elenco": ["helena", "dede-crianca"],
       "figurino": {
         "helena": "helena-aula",
@@ -5534,7 +5534,7 @@
           "transicao": "continuidade"
         },
         {
-          "ancora": "No dia seis, o cofrinho tem doze moedas, e eu não precisei desenhar todos os dias de moedas.",
+          "ancora": "No sexto dia, o Dedé já tem doze moedas!",
           "plano": "conjunto",
           "alvo": "cena",
           "transicao": "continuidade"
@@ -5546,14 +5546,14 @@
           "transicao": "continuidade"
         },
         {
-          "ancora": "Agora é a sua vez.",
+          "ancora": "Agora é a sua vez!",
           "plano": "medio-da-professora",
           "alvo": "palco-do-jogo",
           "transicao": "continuidade"
         },
         {
-          "ancora": "Quantas peças chegam de uma figura para a outra?",
-          "plano": "conjunto",
+          "ancora": "Para montar a figura quatro, toque numa peça laranja e depois numa casa com tracinhos.",
+          "plano": "detalhe",
           "alvo": "figura-4",
           "transicao": "continuidade"
         }
@@ -5621,13 +5621,13 @@
           "manterOrigemVisivel": true
         },
         {
-          "ancora": "No dia seis, o cofrinho tem doze moedas, e eu não precisei desenhar todos os dias de moedas.",
+          "ancora": "No sexto dia, o Dedé já tem doze moedas!",
           "alvo": "helena",
           "pose": "apresentar",
           "expressao": "satisfeita"
         },
         {
-          "ancora": "No dia seis, o cofrinho tem doze moedas, e eu não precisei desenhar todos os dias de moedas.",
+          "ancora": "No sexto dia, o Dedé já tem doze moedas!",
           "alvo": "dede-crianca",
           "pose": "comemorar"
         },
@@ -5638,28 +5638,46 @@
           "detalhe": "Os arcos e os totais parados."
         },
         {
-          "ancora": "Agora é a sua vez.",
+          "ancora": "Agora é a sua vez!",
           "alvo": "palco-do-jogo",
           "mecanismo": "troca-estado",
           "detalhe": "Fusão para o palco do jogo da aula 12: as figuras 1, 2 e 3 com as peças novas em laranja e as casas tracejadas da figura 4."
         },
         {
-          "ancora": "Agora é a sua vez.",
+          "ancora": "Agora é a sua vez!",
           "alvo": "helena",
           "pose": "apresentar",
           "expressao": "curiosa"
         },
         {
-          "ancora": "Quantas peças chegam de uma figura para a outra?",
+          "ancora": "Para montar a figura quatro, toque numa peça laranja e depois numa casa com tracinhos.",
           "alvo": "figura-4",
-          "mecanismo": "lugar-vazio",
-          "detalhe": "A figura 4 vazia."
+          "mecanismo": "mover",
+          "detalhe": "A mão toca na bandeja e na primeira casa tracejada ao lado da figura três.",
+          "manterOrigemVisivel": true
         },
         {
-          "ancora": "Quantas peças chegam de uma figura para a outra?",
+          "ancora": "Na outra rodada, você vai até a figura dez.",
+          "alvo": "arcos",
+          "mecanismo": "aparecer",
+          "detalhe": "Aparece a tabela do jogo. Um arco une as duas primeiras colunas."
+        },
+        {
+          "ancora": "Depois, toque no botão mais três para dar um salto por vez.",
+          "alvo": "arcos",
+          "mecanismo": "troca-estado",
+          "detalhe": "A mão toca no botão +3 do jogo. A contagem avança pelas colunas até o ponto de interrogação e as opções de peças."
+        },
+        {
+          "ancora": "No último desafio, a fila muda de novo.",
+          "alvo": "numeros",
+          "mecanismo": "aparecer",
+          "detalhe": "O pino começa no 32. Mostre o lugar vazio da sequência e os dois botões de salto."
+        },
+        {
+          "ancora": "Os números estão aumentando ou diminuindo?",
           "alvo": "helena",
           "pose": "escuta",
-          "expressao": "curiosa",
           "pausaS": 3,
           "espera": {
             "apos": "fim-da-ancora",
@@ -5670,16 +5688,16 @@
           }
         }
       ],
-      "terminaEm": "as figuras 1, 2 e 3 do jogo, com as peças que chegam em laranja e a figura 4 vazia",
+      "terminaEm": "a fila que diminui e a reta com o pino no 32, antes da escolha",
       "origem": "docs/aulas-interativas/explorador/matematica-olimpica/producao-flat2d/cenas.json",
-      "direcao": "as figuras 1, 2 e 3 do jogo, com as peças que chegam em laranja e a figura 4 vazia",
+      "direcao": "a fila que diminui e a reta com o pino no 32, antes da escolha",
       "locutor": "helena"
     },
     {
       "clipe": "video-12-conferir",
       "aula": 12,
       "titulo": "Olho no engano: número da figura não é quantidade",
-      "duracaoEstimadaS": 43,
+      "duracaoEstimadaS": 44,
       "elenco": ["helena", "dede-crianca", "debinha-crianca"],
       "figurino": {
         "helena": "helena-aula",
@@ -5696,7 +5714,7 @@
           "transicao": "continuidade"
         },
         {
-          "ancora": "O número da figura diz o lugar dela na fila.",
+          "ancora": "Dessa vez, não.",
           "plano": "detalhe",
           "alvo": "numero-da-figura",
           "transicao": "continuidade"
@@ -5778,7 +5796,7 @@
           "pose": "pensar"
         },
         {
-          "ancora": "O número da figura diz o lugar dela na fila.",
+          "ancora": "Dessa vez, não.",
           "alvo": "numero-da-figura",
           "mecanismo": "contorno",
           "detalhe": "O 5 embaixo da figura acende separado dos bloquinhos."

@@ -22,7 +22,7 @@ Para alterar uma animação na fonte, use o gerador da aula em `scripts/cursos/e
 | 3 | `camadas_explorador.py` | 9 | `equilibrio_explorador.py` |
 | 4 | `barras_explorador.py` | 10 | `bairro_explorador.py` |
 | 5 | `regua_explorador.py` | 11 | `area_explorador.py` |
-| 6 | `caminhos_explorador.py` | | |
+| 6 | `caminhos_explorador.py` | 12 | `matematica_trem_explorador.py` |
 
 ## Aula 1 · Contar, comparar e transformar quantidades
 
@@ -93,3 +93,9 @@ Para alterar uma animação na fonte, use o gerador da aula em `scripts/cursos/e
 - A casinha da Debinha mostra o que acontece com uma peça deitada e em pé. Uma mão gira junto e depois percorre os dois contornos. A barra do Dedé introduz a retirada de um pedaço.
 - Mostrei a peça laranja, o botão Girar e o encaixe no celular e no computador. O destaque para a escolha numérica abrange todas as opções. A linha do segundo desafio inclui a parte laranja até a criança tirá-la. Ajustei a bandeja e os números na atividade. Os 18 testes da lógica e as duas execuções no navegador passaram, incluindo erros, devolução, giro e as duas contagens.
 - Ouvi os 3min19,40s do MP4. Conferi sete pausas e as duas emendas de 3,20 e 3,19 s. São 74 legendas, áudio de −18,4 LUFS e pico de −2,6 dB. Reabri o EdAula e os três EdSVG e conferi os 73 quadros de diálogo do Zappy e os 87 da Debinha.
+
+## Aula 12 · Padrões em números, tabelas e desenhos
+
+- O trem ganha dois vagões. No cofrinho, seis dias dão cinco saltos. Dedé confunde o lugar com o total e Helena confere os pares com a criança.
+- As duas primeiras rodadas agora partem de cinco peças e ganham três. Ajustados os rótulos no celular e as sobras após acertar. Testados erro e recuperação, nove saltos até 32 e a sequência decrescente com o pino e a escolha da regra. 19 testes de núcleo e dois percursos de navegador, em 390 e 1280.
+- MP4 ouvido por inteiro, 3min48s, −18,3 LUFS, 82 legendas, cortes com 3,24 e 3,25 s de silêncio. Editável reaberto com três EdSVG e fala do Dedé conferida.

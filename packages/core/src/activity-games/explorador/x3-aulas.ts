@@ -180,7 +180,7 @@ export const X3_AULAS: AulasExploradorDoGrupo = {
   // E12 · A figura que cresce
   12: [
     {
-      prompt: 'Monte a figura 4: leve as peças que chegam para as casas tracejadas.',
+      prompt: 'Monte a figura 4. Toque numa peça laranja e depois numa casa com tracinhos.',
       hints: [
         'Olhe o laranja das figuras: quantas peças chegam de uma para a outra?',
         'Toque numa peça e depois numa casa tracejada.',
@@ -211,7 +211,7 @@ export const X3_AULAS: AulasExploradorDoGrupo = {
       },
     },
     {
-      prompt: 'Cada salto traz 3 peças. Quantos saltos há da figura 1 até a 10?',
+      prompt: 'A figura 1 tem 5 peças. Cada salto traz 3. Quantos saltos até a figura 10?',
       hints: [
         'Conte os saltos, não as figuras. Da 1 até a 4 são 3 saltos.',
         'Cada toque em +3 é um salto.',
@@ -220,11 +220,11 @@ export const X3_AULAS: AulasExploradorDoGrupo = {
       config: {
         mechanic: 'aula_exp_crescer',
         momento: 2,
-        inicio: 4,
+        inicio: 5,
         passo: 3,
         alvo: 10,
         cartasSaltos: [9, 10],
-        cartas: [30, 31, 34],
+        cartas: [30, 32, 35],
       },
       solution: {
         mechanic: 'aula_exp_crescer',
@@ -237,15 +237,15 @@ export const X3_AULAS: AulasExploradorDoGrupo = {
           },
         ],
         proximo: 'Isso, 9 saltos! Toque em +3 para dar cada salto.',
-        resposta: 31,
+        resposta: 32,
         whys: [
-          { value: 34, text: 'Você deu um salto a mais. Olhe a figura 9 e dê só mais um.' },
+          { value: 35, text: 'Você deu um salto a mais. Olhe a figura 9 e dê só mais um.' },
           {
             value: 30,
-            text: '30 não está na conta de 3 em 3. Olhe a figura 9 e dê mais um salto.',
+            text: 'Você somou só 1. Olhe a figura 9 e junte mais 3.',
           },
         ],
-        explanation: 'Isso! 9 saltos de 3 a partir do 4: a figura 10 tem 31 peças.',
+        explanation: 'Isso! 9 saltos de 3 a partir do 5: a figura 10 tem 32 peças.',
       },
     },
     // A fila que diminui e o número que falta (EF02MA09, EF02MA11, EF03MA10).
