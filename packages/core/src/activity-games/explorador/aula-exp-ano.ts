@@ -868,9 +868,18 @@ function falta(
               : q.regra === 'impossivel'
                 ? esta === 0
                 : esta === q.total
-      return bate
-        ? null
-        : { fala: 'Olhe a frase de novo e conte as bolas de cada cor.', marks: ['saco'] }
+      if (bate) return null
+      if (q.regra === 'mais' && outras.length === 1 && outras[0] === esta)
+        return {
+          fala: 'Empatou! Tire uma bola com o menos. Depois, ponha outra cor com o mais.',
+          marks: ['saco'],
+        }
+      if (q.regra === 'impossivel')
+        return {
+          fala: 'Ainda há uma bola dessa cor no saco. Use o menos para tirar e o mais para trocar a cor.',
+          marks: ['saco'],
+        }
+      return { fala: 'Olhe a frase de novo e conte as bolas de cada cor.', marks: ['saco'] }
     }
     case 'pesquisa': {
       const errada = q.categorias.findIndex(

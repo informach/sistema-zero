@@ -2199,7 +2199,27 @@ export function QuadroSobrepor({ q, v, travado, parado, mudar }: PropsDoQuadro<'
 
 // ── Chance, pesquisa, pares e a figura parada ───────────────────────────────────────────────
 
+const SIGLA_BOLA: Readonly<Record<string, string>> = {
+  azul: 'Az',
+  vermelho: 'Vm',
+  amarelo: 'Am',
+  verde: 'Vd',
+  roxo: 'R',
+  laranja: 'L',
+}
+function BolaDeSorteio({ cor }: Readonly<{ cor: string }>) {
+  return (
+    <g>
+      <circle r="18" fill={HEX[cor]} stroke={COR.tinta} strokeWidth="2" />
+      <circle cx="-6" cy="-10" r="3" fill="#fff" opacity=".78" />
+      <text x="0" y="8" textAnchor="middle" style={{ ...BALOO, fontSize: 17, fill: COR.tinta }}>
+        {SIGLA_BOLA[cor]}
+      </text>
+    </g>
+  )
+}
 export function QuadroSaco({ q, v, travado, parado, marks, mudar }: PropsDoQuadro<'saco'>) {
+  const colunas = q.total <= 6 ? 3 : 4
   const bolas = q.cores.flatMap((cor, i) =>
     Array.from({ length: v[i] ?? 0 }, (_, n) => ({ cor, id: `${cor}-${n}` })),
   )
@@ -2218,39 +2238,50 @@ export function QuadroSaco({ q, v, travado, parado, marks, mudar }: PropsDoQuadr
         <svg x="0" y="10" width="240" height="230" aria-hidden="true">
           <SaquinhoArte className="size-full" />
         </svg>
-        <ellipse cx="120" cy="162" rx="94" ry="66" fill="#fff" opacity="0.92" />
-        {bolas.map((b, i) => (
-          <circle
-            key={b.id}
-            cx={60 + (i % 5) * 30}
-            cy={194 - Math.floor(i / 5) * 32}
-            r="14"
-            fill={HEX[b.cor]}
-            stroke={COR.tinta}
-            strokeOpacity="0.35"
-            strokeWidth="2"
-          />
-        ))}
+        <rect x="35" y="102" width="170" height="116" rx="36" fill="#fff" opacity=".95" />
+        <text
+          x="120"
+          y="95"
+          textAnchor="middle"
+          style={{ ...BALOO, fontSize: 24, fill: COR.tinta }}
+        >
+          {bolas.length} de {q.total}
+        </text>
+        {Array.from({ length: q.total }, (_, i) => {
+          const k = q.total <= 6 ? 47 : 34
+          const x = 120 + ((i % colunas) - (colunas - 1) / 2) * k
+          const y = 160 + (Math.floor(i / colunas) - (Math.ceil(q.total / colunas) - 1) / 2) * k
+          const bola = bolas[i]
+          return (
+            // biome-ignore lint/suspicious/noArrayIndexKey: os lugares no saco são fixos
+            <g key={i} transform={`translate(${x} ${y}) scale(${k / 44})`}>
+              {bola ? (
+                <BolaDeSorteio cor={bola.cor} />
+              ) : (
+                <circle
+                  r="17"
+                  fill="#e5edf8"
+                  stroke="#7391b8"
+                  strokeWidth="2"
+                  strokeDasharray="4 4"
+                />
+              )}
+            </g>
+          )
+        })}
       </svg>
       {parado ? null : (
         <div className="flex flex-col gap-3">
           {q.cores.map((cor, i) => (
             <div key={cor} className="flex items-center gap-3">
-              <span
-                aria-hidden="true"
-                style={{
-                  width: 40,
-                  height: 40,
-                  borderRadius: 99,
-                  background: HEX[cor],
-                  border: `3px solid ${COR.tinta}`,
-                }}
-              />
+              <svg width="42" height="42" viewBox="-21 -21 42 42" aria-hidden="true">
+                <BolaDeSorteio cor={cor} />
+              </svg>
               <Contador
                 nome={`bolas ${PLURAL_DA_COR[cor]}`}
                 valor={v[i] ?? 0}
                 min={0}
-                max={q.total}
+                max={(v[i] ?? 0) + Math.max(0, q.total - bolas.length)}
                 disabled={travado}
                 onChange={(n) => mudar(troca(v, i, n))}
               />

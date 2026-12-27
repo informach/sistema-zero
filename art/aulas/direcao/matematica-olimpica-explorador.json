@@ -12120,7 +12120,7 @@
       "clipe": "video-30-ideia",
       "aula": 30,
       "titulo": "Mais chance não é certeza",
-      "duracaoEstimadaS": 51,
+      "duracaoEstimadaS": 68,
       "elenco": ["helena", "debinha-crianca"],
       "figurino": {
         "helena": "helena-aula",
@@ -12130,13 +12130,13 @@
       "objetos": ["saco-de-pano", "bola-amarela", "bola-azul", "analogia-nuvem"],
       "planos": [
         {
-          "ancora": "A Debinha pôs quatro bolas num saco: três amarelas e uma azul.",
+          "ancora": "Oi!",
           "plano": "conjunto",
           "alvo": "cena",
           "transicao": "continuidade"
         },
         {
-          "ancora": "Primeiro, o que pode sair: amarela ou azul.",
+          "ancora": "Vamos conferir as cores que estão no saco.",
           "plano": "detalhe",
           "alvo": "resultados",
           "transicao": "continuidade"
@@ -12148,7 +12148,7 @@
           "transicao": "continuidade"
         },
         {
-          "ancora": "Pode acontecer!",
+          "ancora": "Que surpresa!",
           "plano": "detalhe",
           "alvo": "bola-azul",
           "transicao": "continuidade"
@@ -12160,7 +12160,7 @@
           "transicao": "continuidade"
         },
         {
-          "ancora": "Mostre nos dedos quantas bolas dão chance para a amarela.",
+          "ancora": "Voltando ao saco da Debinha, mostre nos dedos quantas bolas amarelas estão lá dentro.",
           "plano": "conjunto",
           "alvo": "saco",
           "transicao": "continuidade"
@@ -12168,19 +12168,19 @@
       ],
       "eventos": [
         {
-          "ancora": "A Debinha pôs quatro bolas num saco: três amarelas e uma azul.",
+          "ancora": "Oi!",
           "alvo": "cena",
           "mecanismo": "aparecer",
           "detalhe": "Debinha no tapete com um saco transparente para quem assiste: três bolas amarelas e uma azul. Helena à esquerda."
         },
         {
-          "ancora": "A Debinha pôs quatro bolas num saco: três amarelas e uma azul.",
+          "ancora": "Oi!",
           "alvo": "helena",
           "pose": "apresentar",
           "expressao": "curiosa"
         },
         {
-          "ancora": "A Debinha pôs quatro bolas num saco: três amarelas e uma azul.",
+          "ancora": "Oi!",
           "alvo": "debinha-crianca",
           "pose": "sentado"
         },
@@ -12204,14 +12204,14 @@
           "pose": "pensar"
         },
         {
-          "ancora": "Primeiro, o que pode sair: amarela ou azul.",
+          "ancora": "Vamos conferir as cores que estão no saco.",
           "alvo": "resultados",
           "mecanismo": "copiar",
           "detalhe": "Uma bola amarela e uma azul aparecem ao lado do saco.",
           "manterOrigemVisivel": true
         },
         {
-          "ancora": "A amarela tem mais chance, porque há três amarelas e só uma azul.",
+          "ancora": "Olhe quantas amarelas.",
           "alvo": "bolas",
           "mecanismo": "comparar",
           "detalhe": "As três amarelas acendem; depois, a azul."
@@ -12228,7 +12228,7 @@
           "expressao": "satisfeita"
         },
         {
-          "ancora": "Pode acontecer!",
+          "ancora": "Que surpresa!",
           "alvo": "bola-azul",
           "mecanismo": "mover",
           "detalhe": "A bola azul volta ao saco; as quatro bolas à vista.",
@@ -12247,7 +12247,7 @@
           "expressao": "satisfeita"
         },
         {
-          "ancora": "Mostre nos dedos quantas bolas dão chance para a amarela.",
+          "ancora": "Voltando ao saco da Debinha, mostre nos dedos quantas bolas amarelas estão lá dentro.",
           "alvo": "helena",
           "pose": "escuta",
           "expressao": "atencao",
@@ -12262,7 +12262,7 @@
           }
         },
         {
-          "ancora": "Mostre nos dedos quantas bolas dão chance para a amarela.",
+          "ancora": "Voltando ao saco da Debinha, mostre nos dedos quantas bolas amarelas estão lá dentro.",
           "alvo": "debinha-crianca",
           "pose": "contar-dedos",
           "expressao": "satisfeita",
@@ -12278,7 +12278,7 @@
       "clipe": "video-30-aplicar",
       "aula": 30,
       "titulo": "Certo e impossível",
-      "duracaoEstimadaS": 62,
+      "duracaoEstimadaS": 120,
       "elenco": ["helena", "dede-crianca", "zappy"],
       "figurino": {
         "helena": "helena-aula",
@@ -12288,13 +12288,13 @@
       "objetos": ["saco-de-pano", "bola-verde", "bola-vermelha", "saco-do-jogo"],
       "planos": [
         {
-          "ancora": "Quem tem mais bolas no saco tem mais chance de sair.",
+          "ancora": "Lembra das bolas da Debinha?",
           "plano": "medio-da-professora",
           "alvo": "ideia-da-parte-1",
           "transicao": "continuidade"
         },
         {
-          "ancora": "O Dedé fez outro saco, com cinco bolas, todas verdes.",
+          "ancora": "Agora o Dedé colocou cinco bolas em outro saco.",
           "plano": "conjunto",
           "alvo": "cena",
           "transicao": "continuidade"
@@ -12313,19 +12313,25 @@
           "transicao": "continuidade"
         },
         {
-          "ancora": "Nenhuma, Zappy: não há vermelha nesse saco.",
+          "ancora": "Nenhuma, Zappy!",
           "plano": "detalhe",
           "alvo": "bola-vermelha",
           "transicao": "continuidade"
         },
         {
-          "ancora": "Agora é a sua vez: ponha seis bolas no saco, azuis e vermelhas.",
+          "ancora": "No jogo, ponha seis bolas no saco.",
           "plano": "medio-da-professora",
           "alvo": "palco-do-jogo",
           "transicao": "continuidade"
         },
         {
-          "ancora": "De qual cor você vai pôr mais bolas?",
+          "ancora": "A ideia é deixar a azul com mais chance de sair.",
+          "plano": "detalhe",
+          "alvo": "saco-de-pano",
+          "transicao": "continuidade"
+        },
+        {
+          "ancora": "Se colocar só uma verde, ainda dá pra ela sair?",
           "plano": "conjunto",
           "alvo": "saco",
           "transicao": "continuidade"
@@ -12333,31 +12339,31 @@
       ],
       "eventos": [
         {
-          "ancora": "Quem tem mais bolas no saco tem mais chance de sair.",
+          "ancora": "Lembra das bolas da Debinha?",
           "alvo": "ideia-da-parte-1",
           "mecanismo": "aparecer",
           "detalhe": "O desenho da ideia da parte 1, pequeno, ao lado da Helena."
         },
         {
-          "ancora": "Quem tem mais bolas no saco tem mais chance de sair.",
+          "ancora": "Lembra das bolas da Debinha?",
           "alvo": "helena",
           "pose": "apresentar",
           "expressao": "satisfeita"
         },
         {
-          "ancora": "O Dedé fez outro saco, com cinco bolas, todas verdes.",
+          "ancora": "Agora o Dedé colocou cinco bolas em outro saco.",
           "alvo": "cena",
           "mecanismo": "aparecer",
           "detalhe": "Dedé no quarto com um saco de cinco bolas verdes. Helena à esquerda."
         },
         {
-          "ancora": "O Dedé fez outro saco, com cinco bolas, todas verdes.",
+          "ancora": "Agora o Dedé colocou cinco bolas em outro saco.",
           "alvo": "helena",
           "pose": "apresentar",
           "expressao": "curiosa"
         },
         {
-          "ancora": "O Dedé fez outro saco, com cinco bolas, todas verdes.",
+          "ancora": "Agora o Dedé colocou cinco bolas em outro saco.",
           "alvo": "dede-crianca",
           "pose": "repouso"
         },
@@ -12393,43 +12399,49 @@
           "pose": "falando"
         },
         {
-          "ancora": "Nenhuma, Zappy: não há vermelha nesse saco.",
+          "ancora": "Nenhuma, Zappy!",
           "alvo": "bola-vermelha",
           "mecanismo": "lugar-vazio",
           "detalhe": "Uma bola vermelha aparece fora do saco, com um traço em volta vazio dentro dele."
         },
         {
-          "ancora": "Nenhuma, Zappy: não há vermelha nesse saco.",
+          "ancora": "Nenhuma, Zappy!",
           "alvo": "zappy",
           "pose": "pensando"
         },
         {
-          "ancora": "Se eu puser uma vermelha com as cinco verdes, sair vermelha fica pouco provável, e sair verde, muito provável.",
+          "ancora": "Agora vou pôr a vermelha lá dentro.",
           "alvo": "bola-vermelha",
           "mecanismo": "mover",
           "detalhe": "A bola vermelha entra no saco, junto das cinco verdes.",
           "manterOrigemVisivel": true
         },
         {
-          "ancora": "E se fossem cem verdes e uma vermelha?",
+          "ancora": "E se fossem cem verdes e só uma vermelha?",
           "alvo": "saco-de-pano",
           "mecanismo": "troca-estado",
           "detalhe": "O saco cresce, cheio de bolas verdes, com uma vermelha no meio."
         },
         {
-          "ancora": "Agora é a sua vez: ponha seis bolas no saco, azuis e vermelhas.",
+          "ancora": "No jogo, ponha seis bolas no saco.",
           "alvo": "palco-do-jogo",
           "mecanismo": "troca-estado",
           "detalhe": "Fusão para o palco do jogo da aula 30: o saco vazio e as bolas das duas cores."
         },
         {
-          "ancora": "Agora é a sua vez: ponha seis bolas no saco, azuis e vermelhas.",
+          "ancora": "No jogo, ponha seis bolas no saco.",
           "alvo": "helena",
           "pose": "apresentar",
           "expressao": "curiosa"
         },
         {
-          "ancora": "De qual cor você vai pôr mais bolas?",
+          "ancora": "A ideia é deixar a azul com mais chance de sair.",
+          "alvo": "saco-de-pano",
+          "mecanismo": "troca-estado",
+          "detalhe": "Destacar Conferir e mostrar o saco vazio da segunda rodada, com os três controles."
+        },
+        {
+          "ancora": "Se colocar só uma verde, ainda dá pra ela sair?",
           "alvo": "helena",
           "pose": "escuta",
           "expressao": "curiosa",
@@ -12443,9 +12455,9 @@
           }
         }
       ],
-      "terminaEm": "o saco do jogo vazio, com as bolas azuis e vermelhas fora dele",
+      "terminaEm": "o exemplo com quatro bolas de outras cores e uma verde, durante a pergunta",
       "origem": "docs/aulas-interativas/explorador/matematica-olimpica/producao-flat2d/cenas.json",
-      "direcao": "o saco do jogo vazio, com as bolas azuis e vermelhas fora dele",
+      "direcao": "o exemplo com quatro bolas de outras cores e uma verde, durante a pergunta",
       "locutor": "helena"
     },
     {

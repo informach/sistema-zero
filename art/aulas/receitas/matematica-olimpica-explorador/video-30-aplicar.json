@@ -1,0 +1,834 @@
+{
+  "versao": 1,
+  "cenario": "clube-sala",
+  "esperaViva": true,
+  "atores": [
+    {
+      "id": "helena",
+      "x": 229,
+      "y": 147,
+      "escala": 1.14
+    },
+    {
+      "id": "dede-crianca",
+      "x": 1661,
+      "y": 182,
+      "escala": 1.06,
+      "de": "agora o dedé",
+      "ate": {
+        "fala": "e sair vermelha",
+        "offset": -0.28,
+        "vez": 1,
+        "fim": false
+      }
+    },
+    {
+      "id": "zappy",
+      "x": 1661,
+      "y": 265,
+      "escala": 0.86,
+      "de": {
+        "fala": "e sair vermelha",
+        "offset": -0.28,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": "no jogo"
+    }
+  ],
+  "pecas": [
+    {
+      "arte": "clube-detetive-chance-saco",
+      "id": "lembranca",
+      "x": 528,
+      "y": 104,
+      "escala": 3.6,
+      "ate": "agora o dedé"
+    },
+    {
+      "arte": "clube-detetive-chance-bola-am",
+      "id": "lembra-0",
+      "x": 756.0,
+      "y": 409.0,
+      "escala": 1.68,
+      "ate": "agora o dedé",
+      "mover": []
+    },
+    {
+      "arte": "clube-detetive-chance-bola-am",
+      "id": "lembra-1",
+      "x": 986.0,
+      "y": 409.0,
+      "escala": 1.68,
+      "ate": "agora o dedé",
+      "mover": []
+    },
+    {
+      "arte": "clube-detetive-chance-bola-am",
+      "id": "lembra-2",
+      "x": 756.0,
+      "y": 639.0,
+      "escala": 1.68,
+      "ate": "agora o dedé",
+      "mover": []
+    },
+    {
+      "arte": "clube-detetive-chance-bola-az",
+      "id": "lembra-3",
+      "x": 986.0,
+      "y": 639.0,
+      "escala": 1.68,
+      "ate": "agora o dedé",
+      "mover": [
+        {
+          "em": "mas ela tirou",
+          "x": 1345,
+          "y": 409,
+          "duracao": 0.86,
+          "arco": 155
+        }
+      ]
+    },
+    {
+      "arte": "clube-detetive-chance-saco",
+      "id": "saco-dede",
+      "x": 528,
+      "y": 104,
+      "escala": 3.6,
+      "de": "agora o dedé",
+      "ate": "e se fossem"
+    },
+    {
+      "arte": "clube-detetive-chance-bola-vd",
+      "id": "verde-0",
+      "x": 708.0,
+      "y": 441.0,
+      "escala": 1.48,
+      "de": {
+        "fala": "agora o dedé",
+        "offset": 1.14,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": "e se fossem",
+      "pulsar": [
+        {
+          "fala": "olhe cada",
+          "offset": 0.0,
+          "vez": 1,
+          "fim": false
+        }
+      ]
+    },
+    {
+      "arte": "clube-detetive-chance-bola-vd",
+      "id": "verde-1",
+      "x": 886.0,
+      "y": 441.0,
+      "escala": 1.48,
+      "de": {
+        "fala": "agora o dedé",
+        "offset": 1.3699999999999999,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": "e se fossem",
+      "pulsar": [
+        {
+          "fala": "olhe cada",
+          "offset": 0.22,
+          "vez": 1,
+          "fim": false
+        }
+      ]
+    },
+    {
+      "arte": "clube-detetive-chance-bola-vd",
+      "id": "verde-2",
+      "x": 1064.0,
+      "y": 441.0,
+      "escala": 1.48,
+      "de": {
+        "fala": "agora o dedé",
+        "offset": 1.5999999999999999,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": "e se fossem",
+      "pulsar": [
+        {
+          "fala": "olhe cada",
+          "offset": 0.44,
+          "vez": 1,
+          "fim": false
+        }
+      ]
+    },
+    {
+      "arte": "clube-detetive-chance-bola-vd",
+      "id": "verde-3",
+      "x": 708.0,
+      "y": 616.0,
+      "escala": 1.48,
+      "de": {
+        "fala": "agora o dedé",
+        "offset": 1.83,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": "e se fossem",
+      "pulsar": [
+        {
+          "fala": "olhe cada",
+          "offset": 0.66,
+          "vez": 1,
+          "fim": false
+        }
+      ]
+    },
+    {
+      "arte": "clube-detetive-chance-bola-vd",
+      "id": "verde-4",
+      "x": 886.0,
+      "y": 616.0,
+      "escala": 1.48,
+      "de": {
+        "fala": "agora o dedé",
+        "offset": 2.06,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": "e se fossem",
+      "pulsar": [
+        {
+          "fala": "olhe cada",
+          "offset": 0.88,
+          "vez": 1,
+          "fim": false
+        }
+      ]
+    },
+    {
+      "arte": "clube-detetive-chance-bola-vm",
+      "id": "fora",
+      "x": 346.0,
+      "y": 406.0,
+      "escala": 1.48,
+      "de": "nenhuma zappy",
+      "ate": "e se fossem",
+      "mover": [
+        {
+          "em": "pôr a vermelha",
+          "x": 1064,
+          "y": 616,
+          "duracao": 1.26,
+          "arco": 371
+        }
+      ]
+    },
+    {
+      "arte": "clube-detetive-chance-vaga",
+      "id": "vaga",
+      "x": 1053,
+      "y": 605,
+      "escala": 1,
+      "de": "não tem nenhuma",
+      "ate": "agora vou pôr"
+    },
+    {
+      "arte": "clube-detetive-chance-nenhuma",
+      "id": "nenhuma",
+      "x": 758.5,
+      "y": 841,
+      "escala": 1,
+      "de": "sair vermelha é",
+      "ate": "agora vou pôr"
+    },
+    {
+      "arte": "clube-detetive-chance-pouca",
+      "id": "pouca",
+      "x": 1052,
+      "y": 604,
+      "escala": 1,
+      "de": "já dá pra",
+      "ate": "e se fossem"
+    },
+    {
+      "arte": "clube-detetive-chance-pouco",
+      "id": "pouco",
+      "x": 1098.5,
+      "y": 818,
+      "escala": 1,
+      "de": "é pouco provável",
+      "ate": "e se fossem"
+    },
+    {
+      "arte": "clube-detetive-chance-muito",
+      "id": "muito",
+      "x": 398.5,
+      "y": 818,
+      "escala": 1,
+      "de": "e é muito",
+      "ate": "e se fossem"
+    },
+    {
+      "arte": "clube-detetive-chance-cem",
+      "id": "cem",
+      "x": 504,
+      "y": 74,
+      "escala": 3.8,
+      "de": "e se fossem",
+      "ate": "no jogo"
+    },
+    {
+      "arte": "clube-detetive-chance-bola-vm",
+      "id": "unica",
+      "x": 1164.0,
+      "y": 608.0,
+      "escala": 0.48,
+      "de": "e só uma vermelha",
+      "ate": "no jogo"
+    },
+    {
+      "arte": "clube-detetive-chance-ache",
+      "id": "ache",
+      "x": 1148,
+      "y": 592,
+      "escala": 1,
+      "de": "tirar a vermelha seria",
+      "ate": "no jogo"
+    },
+    {
+      "arte": "clube-detetive-chance-possivel",
+      "id": "possivel",
+      "x": 1306.0,
+      "y": 528,
+      "escala": 1,
+      "de": "mas continua",
+      "ate": "no jogo"
+    },
+    {
+      "arte": "clube-detetive-chance-painel",
+      "id": "painel",
+      "x": 410,
+      "y": 316,
+      "escala": 1,
+      "de": "no jogo",
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-chance-inicio",
+      "id": "inicio",
+      "x": 410,
+      "y": 316,
+      "escala": 1,
+      "de": "no jogo",
+      "ate": {
+        "fala": "toque no mais",
+        "offset": 1.21,
+        "vez": 1,
+        "fim": false
+      },
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-chance-uma-azul",
+      "id": "uma-azul",
+      "x": 410,
+      "y": 316,
+      "escala": 1,
+      "de": {
+        "fala": "toque no mais",
+        "offset": 1.21,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": {
+        "fala": "aqui você coloca",
+        "offset": 0.86,
+        "vez": 1,
+        "fim": false
+      },
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-chance-duas",
+      "id": "duas",
+      "x": 410,
+      "y": 316,
+      "escala": 1,
+      "de": {
+        "fala": "aqui você coloca",
+        "offset": 0.86,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": {
+        "fala": "toque no menos",
+        "offset": 1.31,
+        "vez": 1,
+        "fim": false
+      },
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-chance-restou",
+      "id": "restou",
+      "x": 410,
+      "y": 316,
+      "escala": 1,
+      "de": {
+        "fala": "toque no menos",
+        "offset": 1.31,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": "na outra rodada",
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-chance-regra",
+      "id": "regra",
+      "x": 831.5,
+      "y": 186,
+      "escala": 1,
+      "de": "no jogo",
+      "ate": "a ideia é"
+    },
+    {
+      "arte": "clube-detetive-dedo",
+      "id": "mais-azul",
+      "x": 1146,
+      "y": 437,
+      "escala": 1,
+      "de": {
+        "fala": "toque no mais",
+        "offset": 0.85,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": {
+        "fala": "toque no mais",
+        "offset": 1.54,
+        "vez": 1,
+        "fim": false
+      },
+      "frente": true,
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-dedo",
+      "id": "mais-vermelha",
+      "x": 1146,
+      "y": 517,
+      "escala": 1,
+      "de": {
+        "fala": "aqui você coloca",
+        "offset": 0.5,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": {
+        "fala": "aqui você coloca",
+        "offset": 1.19,
+        "vez": 1,
+        "fim": false
+      },
+      "frente": true,
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-chance-total",
+      "id": "total",
+      "x": 754,
+      "y": 413,
+      "escala": 1,
+      "de": "veja o total",
+      "ate": "quer tirar uma bola"
+    },
+    {
+      "arte": "clube-detetive-dedo",
+      "id": "tirar",
+      "x": 1006,
+      "y": 517,
+      "escala": 1,
+      "de": {
+        "fala": "toque no menos",
+        "offset": 0.95,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": {
+        "fala": "toque no menos",
+        "offset": 1.64,
+        "vez": 1,
+        "fim": false
+      },
+      "frente": true,
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-chance-objetivo",
+      "id": "objetivo",
+      "x": 629.5,
+      "y": 185,
+      "escala": 1,
+      "de": "a ideia é",
+      "ate": "na outra rodada"
+    },
+    {
+      "arte": "clube-detetive-dedo",
+      "id": "conferir",
+      "x": 1076,
+      "y": 709,
+      "escala": 1,
+      "de": "toque em conferir",
+      "ate": "na outra rodada",
+      "frente": true,
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-chance-segunda",
+      "id": "segunda",
+      "x": 410,
+      "y": 316,
+      "escala": 1,
+      "de": "na outra rodada",
+      "ate": {
+        "fala": "se colocar só",
+        "offset": 1.24,
+        "vez": 1,
+        "fim": false
+      },
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-chance-nova",
+      "id": "nova",
+      "x": 833.0,
+      "y": 185,
+      "escala": 1,
+      "de": "na outra rodada",
+      "ate": "mas tem uma"
+    },
+    {
+      "arte": "clube-detetive-chance-escolha-0",
+      "id": "escolha-0",
+      "x": 947,
+      "y": 364,
+      "escala": 1,
+      "de": "entre azul",
+      "ate": "mas tem uma"
+    },
+    {
+      "arte": "clube-detetive-chance-escolha-1",
+      "id": "escolha-1",
+      "x": 947,
+      "y": 444,
+      "escala": 1,
+      "de": "amarelo e verde",
+      "ate": "mas tem uma"
+    },
+    {
+      "arte": "clube-detetive-chance-escolha-2",
+      "id": "escolha-2",
+      "x": 947,
+      "y": 524,
+      "escala": 1,
+      "de": {
+        "fala": "amarelo e verde",
+        "offset": 0.65,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": "mas tem uma"
+    },
+    {
+      "arte": "clube-detetive-chance-outra-regra",
+      "id": "outra-regra",
+      "x": 653.0,
+      "y": 185,
+      "escala": 1,
+      "de": "tem que ser"
+    },
+    {
+      "arte": "clube-detetive-chance-uma-verde",
+      "id": "uma-verde",
+      "x": 410,
+      "y": 316,
+      "escala": 1,
+      "de": {
+        "fala": "se colocar só",
+        "offset": 1.24,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": {
+        "fala": "pense em quais",
+        "offset": 1.55,
+        "vez": 1,
+        "fim": false
+      },
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-chance-pode",
+      "id": "pode",
+      "x": 773,
+      "y": 519,
+      "escala": 1,
+      "de": {
+        "fala": "se colocar só",
+        "offset": 1.3,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": "pense em quais"
+    },
+    {
+      "arte": "clube-detetive-chance-faltando",
+      "id": "faltando",
+      "x": 410,
+      "y": 316,
+      "escala": 1,
+      "de": {
+        "fala": "pense em quais",
+        "offset": 1.55,
+        "vez": 1,
+        "fim": false
+      },
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-dedo",
+      "id": "retira",
+      "x": 1006,
+      "y": 557,
+      "escala": 1,
+      "de": {
+        "fala": "pense em quais",
+        "offset": 1.19,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": {
+        "fala": "pense em quais",
+        "offset": 1.88,
+        "vez": 1,
+        "fim": false
+      },
+      "frente": true,
+      "seca": true
+    }
+  ],
+  "camera": [
+    {
+      "alvo": "saco-dede",
+      "plano": "detalhe",
+      "zoom": 1.12,
+      "centroX": 936,
+      "centroY": 536,
+      "entradaS": 0,
+      "saidaS": 0,
+      "de": "mudou",
+      "ate": "e se fossem",
+      "compor": [
+        {
+          "ids": ["helena", "dede-crianca", "zappy"],
+          "ocultar": true,
+          "firme": true
+        }
+      ]
+    },
+    {
+      "alvo": "unica",
+      "plano": "detalhe",
+      "zoom": 1.28,
+      "centroX": 960,
+      "centroY": 630,
+      "entradaS": 0,
+      "saidaS": 0,
+      "de": "tirar a vermelha seria",
+      "ate": "no jogo",
+      "compor": [
+        {
+          "ids": ["helena", "dede-crianca", "zappy"],
+          "ocultar": true,
+          "firme": true
+        }
+      ]
+    },
+    {
+      "alvo": "painel",
+      "plano": "detalhe",
+      "zoom": 1.41,
+      "centroX": 960,
+      "centroY": 514,
+      "entradaS": 0,
+      "saidaS": 0,
+      "de": "no jogo",
+      "ate": "na outra rodada",
+      "compor": [
+        {
+          "ids": ["helena", "dede-crianca", "zappy"],
+          "ocultar": true,
+          "firme": true
+        }
+      ]
+    }
+  ],
+  "gestos": [
+    {
+      "ator": "helena",
+      "em": "se ele tirar",
+      "pose": "escuta",
+      "segundos": 6.1,
+      "junto": true
+    },
+    {
+      "ator": "dede-crianca",
+      "em": "se ele tirar",
+      "pose": "pensar",
+      "segundos": 6.01,
+      "junto": true
+    },
+    {
+      "ator": "dede-crianca",
+      "em": "é certo",
+      "pose": "apresentar",
+      "segundos": 2.02,
+      "alvo": "verde-2"
+    },
+    {
+      "ator": "helena",
+      "em": "e sair vermelha",
+      "pose": "escuta",
+      "segundos": 2.76
+    },
+    {
+      "ator": "helena",
+      "em": "se colocar só",
+      "pose": "escuta",
+      "segundos": 6.26,
+      "junto": true
+    }
+  ],
+  "situacoes": [
+    {
+      "acao": "Retomar o sorteio anterior.",
+      "ilustracao": "lembranca"
+    },
+    {
+      "acao": "Prever a cor antes de tirar a bola.",
+      "ilustracao": "saco-dede"
+    },
+    {
+      "acao": "Distinguir fora e dentro.",
+      "ilustracao": "fora"
+    },
+    {
+      "acao": "Localizar uma vermelha entre cem verdes.",
+      "ilustracao": "cem"
+    },
+    {
+      "acao": "Encontrar cada controle.",
+      "ilustracao": "inicio"
+    },
+    {
+      "acao": "Conferir o total parcial.",
+      "ilustracao": "duas"
+    },
+    {
+      "acao": "Retirar uma bola com o menos.",
+      "ilustracao": "restou"
+    },
+    {
+      "acao": "Mudar de regra.",
+      "ilustracao": "segunda"
+    },
+    {
+      "acao": "Testar uma hipótese.",
+      "ilustracao": "uma-verde"
+    },
+    {
+      "acao": "Deixar a escolha da última bola com a criança.",
+      "ilustracao": "faltando"
+    }
+  ],
+  "dialogos": [
+    {
+      "ator": "zappy",
+      "fala": "E sair vermelha, tem alguma chance?",
+      "tomada": "fala-zappy-exp-mat-30",
+      "retiming": [
+        [0, 0],
+        [1.48, 1.48],
+        [1.82, 1.82],
+        [1.93, 1.97],
+        [2.15, 2],
+        [2.34, 2.44],
+        [2.53, 2.98],
+        [3.28, 3.28]
+      ]
+    }
+  ],
+  "som": {
+    "ambiente": "jardim",
+    "volume": 0.38,
+    "efeitos": [
+      {
+        "em": {
+          "fala": "toque no mais",
+          "offset": 1.21,
+          "vez": 1,
+          "fim": false
+        },
+        "efeito": "madeira",
+        "volume": 0.11
+      },
+      {
+        "em": {
+          "fala": "aqui você coloca",
+          "offset": 0.86,
+          "vez": 1,
+          "fim": false
+        },
+        "efeito": "madeira",
+        "volume": 0.11
+      },
+      {
+        "em": {
+          "fala": "toque no menos",
+          "offset": 1.31,
+          "vez": 1,
+          "fim": false
+        },
+        "efeito": "madeira",
+        "volume": 0.11
+      },
+      {
+        "em": {
+          "fala": "pense em quais",
+          "offset": 1.5499999999999998,
+          "vez": 1,
+          "fim": false
+        },
+        "efeito": "madeira",
+        "volume": 0.11
+      }
+    ]
+  },
+  "tratamentoVoz": {
+    "sha256": "62cf8ea561d70f81de9a4f91f71e786917ab954153324eadd1a31a117ba37dac",
+    "tempos": [
+      [25.68, 25.68],
+      [25.92, 25.96],
+      [26.47, 25.99],
+      [26.59, 26.45],
+      [27.07, 27.07],
+      [27.14, 27.23],
+      [27.37, 27.4],
+      [28.31, 28.31]
+    ]
+  }
+}

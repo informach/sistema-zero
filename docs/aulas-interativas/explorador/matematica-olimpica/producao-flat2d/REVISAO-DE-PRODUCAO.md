@@ -2,7 +2,7 @@
 
 ## Revisão geral para 7 e 8 anos
 
-A fonte das falas é `docs/aulas-interativas-tecnico/matematica-olimpica/producao/explorador_video/`. Os 79 clipes das 32 aulas passaram pela conferência de roteiro, pausas, vozes e âncoras. A conferência após a aula 29 registra 167 convites à participação. Os testes dos jogos passaram nos 24 arquivos da faixa. A validação visual e o teste de interação de cada aula aparecem abaixo conforme a produção avança.
+A fonte das falas é `docs/aulas-interativas-tecnico/matematica-olimpica/producao/explorador_video/`. Os 79 clipes das 32 aulas passaram pela conferência de roteiro, pausas, vozes e âncoras. A conferência após a aula 30 registra 167 convites à participação. Os testes dos jogos passaram nos 24 arquivos da faixa. A validação visual e o teste de interação de cada aula aparecem abaixo conforme a produção avança.
 
 - Removemos a leitura dos comandos de navegação. Depois de esperar a resposta, a professora confirma uma descoberta ou dá a primeira pista para jogar.
 - Uma pergunta sobre o 132 agora distingue as dezenas soltas das que já entraram na centena. Para doze flores, a criança mostra três grupos de quatro com três dedos.
@@ -31,7 +31,7 @@ Para alterar uma animação na fonte, use o gerador da aula em `scripts/cursos/e
 | 23 | `matematica_repartir_explorador.py` | 24 | `matematica_fracoes_explorador.py` |
 | 25 | `matematica_solidos_explorador.py` | 26 | `matematica_planas_explorador.py` |
 | 27 | `matematica_espelho_explorador.py` | 28 | `matematica_horas_explorador.py` |
-| 29 | `matematica_medidas_explorador.py` | | |
+| 29 | `matematica_medidas_explorador.py` | 30 | `matematica_chance_explorador.py` |
 
 ## Aula 1 · Contar, comparar e transformar quantidades
 
@@ -211,3 +211,9 @@ Para alterar uma animação na fonte, use o gerador da aula em `scripts/cursos/e
 - A Debinha compara quatro fitas de 25 cm com o metro. O Zappy pergunta pela formiga. A régua mostra o zero e a contagem de cinco intervalos em close. O lápis aparece em outra escala.
 - A jarra e a fita da atividade mostram o total. O desafio usa ilustrações de objetos e instrumentos nos dois lados. Testei excesso, retirada, troca de pares e as três perguntas a 390 e 1280 px. Passaram sete testes de lógica e interação.
 - Ouvi os 3 min 46 s do MP4 e conferi 93 legendas, 3,23 s de silêncio no corte, −18,3 LUFS, os dois EdSVG extraídos e 88 quadros do Zappy.
+
+## Aula 30 · Vai sair? A chance
+
+- A Debinha tira a bola azul e mostra três dedos com a criança na contagem. A vermelha passa de fora para dentro do saco de Dedé. A comparação termina com uma vermelha e cem verdes, todas visíveis.
+- O jogo limita o total, mostra quanto já entrou, explica o empate e deixa corrigir com o menos e o mais. Mostrei os controles no lugar e o efeito de tirar uma verde. Sete testes de lógica e interação e duas rodadas com erros e correções a 390 e 1280 px.
+- Ouvi os 3 min 03 s do MP4 e conferi 77 legendas, 3,23 s de silêncio no corte, −18,2 LUFS, os dois EdSVG extraídos e 132 quadros de diálogo de Debinha e Zappy.

@@ -863,10 +863,10 @@ export const X5_AULAS: AulasExploradorDoGrupo = {
   // E30 · Vai sair? A chance
   30: [
     {
-      prompt: 'Ponha 6 bolas no saco. Azul precisa ter mais chance de sair que vermelho.',
+      prompt: 'Ponha 6 bolas no saco. A azul precisa ter mais chance de sair do que a vermelha.',
       hints: [
         'Mais bolas de uma cor, mais chance dela.',
-        'Ainda há uma bola vermelha no saco? Ela pode sair?',
+        'Se empatar, tire uma vermelha com o menos e ponha uma azul com o mais.',
       ],
       rever: 'No vídeo: mais chance não quer dizer certeza.',
       ...rodadaDoAno(
@@ -883,7 +883,7 @@ export const X5_AULAS: AulasExploradorDoGrupo = {
       ),
     },
     {
-      prompt: 'Ponha 5 bolas no saco. Tem de ser impossível sair verde.',
+      prompt: 'Ponha 5 bolas no saco. Precisa ser impossível tirar uma verde.',
       hints: [
         'Impossível: não há nenhuma daquela cor.',
         'Que cores estão no saco? Pode sair alguma outra?',
@@ -899,7 +899,7 @@ export const X5_AULAS: AulasExploradorDoGrupo = {
         },
         'Isso! Sem verde no saco, só pode sair azul ou amarelo: é certo.',
         {
-          depois: 'E sair uma bola que não seja verde?',
+          depois: 'Com o saco que você fez, tirar uma azul ou amarela…',
           cartas: [
             ['é certo', ''],
             ['talvez', 'Há alguma verde no saco para atrapalhar?'],
