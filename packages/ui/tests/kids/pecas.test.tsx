@@ -573,7 +573,13 @@ describe('pecas.css', () => {
     const usadas = new Set(
       [...(await css()).matchAll(/var\((--(?:fx|kz)-[\w-]+)/g)].map((m) => m[1]),
     )
+    // As medidas da legenda são locais ao progresso. O Ouvir e os passos herdam as
+    // mesmas três propriedades, inclusive ao mudar o tamanho da letra no celular.
+    const progresso = (await css()).match(/\.kz-falta\s*\{([^}]+)\}/)?.[1]
+    const medidasDoPasso = ['--kz-letra-passo', '--kz-linha-passo', '--kz-vao-passo']
+    for (const nome of medidasDoPasso) expect(progresso).toContain(`${nome}:`)
     const daPeca = [
+      ...medidasDoPasso,
       '--kz-cor',
       '--kz-degrau',
       '--kz-tinta',
