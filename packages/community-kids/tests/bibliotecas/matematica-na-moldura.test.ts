@@ -26,6 +26,28 @@ afterEach(() => {
   delete document.documentElement.dataset.band
 })
 
+test('Os dois clubes separa os totais dos esportes da interseção, sem revelar a resposta', () => {
+  const { correr } = abrirMapa('basico')
+  for (const [caso, natacao, ambos] of [
+    [84, 6, '3'],
+    [85, 5, '?'],
+  ] as const) {
+    const cartao = document.createElement('div')
+    cartao.innerHTML = correr(`i = ${caso}; cardMode = true; clubes().tela`) as string
+    const textos = Array.from(cartao.querySelectorAll('text'))
+    expect(textos.map((t) => t.textContent)).toEqual([
+      'Bola: 7',
+      `Natação: ${natacao}`,
+      'Os dois',
+      ambos,
+    ])
+    const circulo = cartao.querySelector('circle')!
+    const topo = Number(circulo.getAttribute('cy')) - Number(circulo.getAttribute('r'))
+    for (const total of textos.slice(0, 2))
+      expect(Number(total.getAttribute('y'))).toBeLessThan(topo)
+  }
+})
+
 /** Se a rodada conta como feita com ajuda: cada faixa guarda isso no seu lugar. */
 const comAjuda =
   "typeof exemploVisto === 'function' ? !!book.aid?.[id] : typeof helped === 'undefined' ? !!S.helped : helped"
