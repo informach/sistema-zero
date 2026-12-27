@@ -172,11 +172,15 @@ test('release com UI verde e paridade ausente não qualifica', () => {
 
 ## MP-61 · Ensaio integral da migração e comunicação do legado
 
+**Estado (27/12/2026):** ensaio integral feito no Postgres real do CI; runbook, plano com hash e critérios go/no-go em [`migracao.md`](../../../operacao/multiplayer/migracao.md); [recibo do ensaio](../../../qa/multiplayer/ensaio-legado.md). A migração real (a virada em produção) pertence à MP-62, parada.
+
+**Decisões da dona (23/12 e 27/12/2026):** o legado são os jogos INDIVIDUAIS já publicados no Mural (hospedagem T + 12 meses); o Multiplayer nunca foi para produção e não há legado multiplayer. Não há pagantes reais (só a dona e a família dela, em teste; as crianças são testadoras convidadas): sem transição comercial, sem aviso e sem proposta; a regra entra direto. A comunicação ao responsável fica preparada em documento e nunca é enviada; só seria usada se houvesse clientes antes da abertura. Nada de ninguém é apagado. Como a regra não grava nada, a "migração" é a virada `observed` → `enforced`, e o plano protege a decisão (o retrato aprovado), não dados.
+
 **Depende de:** MP-28, MP-55, MP-59, MP-60. **Produz:** runbook ensaiado, plano hashado e critérios go/no-go da migração real.
 
-**Arquivos:** criar `scripts/multiplayer/rehearse-migration.ts`, `docs/qa/multiplayer/ensaio-legado.md`, `docs/operacao/multiplayer/migracao.md`; integrar verificadores MP-10/28.
+**Arquivos:** criar `scripts/multiplayer/rehearse-migration.ts`, `docs/qa/multiplayer/ensaio-legado.md`, `docs/operacao/multiplayer/migracao.md`; integrar verificadores MP-10/28. (Feito: o inventário da MP-10 não está na staging; o verificador integrado é a prévia da MP-28, cujas leituras foram extraídas para `packages/members/scripts/hosting-rule-sources.ts`.)
 
-- [ ] Criar teste da validação de plano alterado:
+- [x] Criar teste da validação de plano alterado (`packages/members/tests/unit/hosting-rule-migration.test.ts`; reprovou sem o módulo e sem a comparação das impressões):
 
 ```ts
 test('hash diferente exige novo plano, não aplica lote antigo', async () => {
@@ -186,9 +190,9 @@ test('hash diferente exige novo plano, não aplica lote antigo', async () => {
 })
 ```
 
-- [ ] Rodar teste e ensaiar cópia anonimizada/representativa com snapshots de antes/depois. Classificar fontes comerciais conhecidas, órfãos e ambíguos. Medir locks, duração, lag de outbox e necessidade de pausar somente escritas afetadas, não o Mural inteiro.
-- [ ] Preparar comunicação ao responsável, termos/política versionados e datas absolutas sem enviá-los por ferramenta durante este planejamento. Ativação da transição legada só com decisão comercial registrada; novas publicações seguem política já informada no fluxo. Não comunicar perda imediata para compra antiga ainda vigente.
-- [ ] Executar abort/restart/rollback do lote, verificar igualdade de fontes/capas/URLs e compras, além de segunda passagem idempotente. Guardar recibos redigidos e plano sem credencial, limpar QA e registrar MP-61; comitar.
+- [x] Rodar teste e ensaiar cópia anonimizada/representativa com snapshots de antes/depois. Classificar fontes comerciais conhecidas, órfãos e ambíguos. Medir locks, duração, lag de outbox e necessidade de pausar somente escritas afetadas, não o Mural inteiro.
+- [x] Preparar comunicação ao responsável, termos/política versionados e datas absolutas sem enviá-los por ferramenta durante este planejamento. (Preparada em `migracao.md`, nunca enviada; sem clientes, não há decisão comercial a registrar e a regra entra direto.) Ativação da transição legada só com decisão comercial registrada; novas publicações seguem política já informada no fluxo. Não comunicar perda imediata para compra antiga ainda vigente.
+- [x] Executar abort/restart/rollback do lote, verificar igualdade de fontes/capas/URLs e compras, além de segunda passagem idempotente. Guardar recibos redigidos e plano sem credencial, limpar QA e registrar MP-61; comitar.
 
 ## MP-62 · Rollout completo e rollback ensaiado
 

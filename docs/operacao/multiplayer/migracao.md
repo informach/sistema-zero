@@ -120,7 +120,10 @@ Valem para o ambiente que vai virar. Hoje só a staging pode virar; a produção
    o ensaio): a regra decide a cada pedido com as fontes de agora, e a conferência só lê.
 
 7. **Conferência depois da virada.** Rodar a prévia de novo (passo 3, só `plano`): os jogos
-   `adormeceria` são os mesmos do plano aprovado (mesmo número, mesmos jogos). Abrir um jogo de
+   `adormeceria` são os mesmos do plano aprovado (mesmo número, mesmos jogos). O plano não soma o
+   pacote da Família do adulto (o script não fala com o Auth): um jogo de adulto listado como
+   "adormeceria" pode continuar abrindo no `/jogar` por causa do pacote. É o lado seguro; anote no
+   recibo. Abrir um jogo de
    cada estado: o adormecido responde `STUDIO_PLAY_DORMANT` e continua com capa e endereço no Mural;
    os outros abrem. Os registros do Members não mostram aumento de `HOSTED_PLAY_UNAVAILABLE`.
 
@@ -162,7 +165,7 @@ Valem para o ambiente que vai virar. Hoje só a staging pode virar; a produção
 
 - qualquer `PLAN_STALE` na conferência final;
 - ensaio reprovado ou não rodado no SHA a promover;
-- depois da virada, adormecidos diferentes do plano aprovado, ou aumento de
+- depois da virada, algum jogo adormecido fora do plano aprovado, ou aumento de
   `HOSTED_PLAY_UNAVAILABLE` (Hub ou registro fora do ar);
 - produção sem a liberação da MP-62 (estado de hoje: **no-go em produção**).
 
