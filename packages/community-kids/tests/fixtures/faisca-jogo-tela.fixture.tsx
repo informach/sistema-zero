@@ -485,3 +485,47 @@ test('ninhos apresenta a contagem só depois de preencher as quatro casas', asyn
   expect(screen.getByText(/Quantos passarinhos estão/)).toBeTruthy()
   expect(screen.getByRole('button', { name: '4' })).toBeTruthy()
 })
+
+test('o desafio retoma a história pendente e só recomeça com confirmação e versão da tentativa', async () => {
+  const { AberturaDoJogoDaTrilha } = await import('../../src/components/kids/jogos/abertura')
+  const view = gameView(2)
+  const desafio = { ...view.content, title: 'Desafio final de Matemática' }
+  const calls = network((c) => Response.json(c.method === 'GET' ? view : gameView(0)))
+  const continuar = mock(() => {})
+  const navegar = mock((_id: string) => {})
+  render(
+    <AberturaDoJogoDaTrilha
+      mecanica="pergunta"
+      content={desafio}
+      recado={null}
+      voltar={{ href: '/trilhas', label: 'Voltar ao mapa' }}
+      acao={{
+        tipo: 'continuar',
+        tentativa: PLAYER_IDS.attempt,
+        onClick: continuar,
+        aoRecomecar: navegar,
+      }}
+    />,
+  )
+  const janela = await screen.findByText('Você parou na história 3')
+  const dialogo = janela.closest('dialog')
+  if (!dialogo) throw Error('Faltou a janela para retomar')
+  const clicar = (texto: string) => fireEvent.click(within(dialogo).getByText(texto))
+  clicar('Continuar')
+  expect(continuar).toHaveBeenCalledTimes(1)
+  clicar('Começar de novo')
+  clicar('Voltar')
+  expect(calls.filter((c) => c.method === 'POST')).toHaveLength(0)
+  clicar('Começar de novo')
+  clicar('Sim, começar de novo')
+  await waitFor(() => expect(navegar).toHaveBeenCalledWith(PLAYER_IDS.attempt))
+  expect(calls.filter((c) => c.method === 'POST')).toEqual([
+    expect.objectContaining({
+      url: attemptUrl + '/restarts',
+      body: expect.objectContaining({
+        expectedVersion: view.attempt.version,
+        reason: 'learner_restart',
+      }),
+    }),
+  ])
+})

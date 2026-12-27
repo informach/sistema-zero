@@ -6,9 +6,17 @@ import {
 } from '@sistemazero/core/activity-attempts'
 import type { FaiscaGameMechanic } from '@sistemazero/core/activity-games'
 import type { LearnerActivityContent } from '@sistemazero/core/activity-library'
+import { createActivityPlayerApi } from '@sistemazero/member-shell/components/activity-library/activity-player-api'
 import { AdultoDoJogo as GavetaDoAdulto } from '@sistemazero/member-shell/components/activity-library/games/faisca-game-chrome'
 import { MaoDaDemonstracao } from '@sistemazero/member-shell/components/activity-library/games/mao-da-demonstracao'
-import { Balao, Botao, Espera, Recado, Voltar } from '@sistemazero/member-shell/components/kids'
+import {
+  Balao,
+  Botao,
+  Espera,
+  Janela,
+  Recado,
+  Voltar,
+} from '@sistemazero/member-shell/components/kids'
 import { ZappyOuvirButton } from '@sistemazero/member-shell/components/zappy-ouvir-button'
 import { sessionFetch } from '@sistemazero/member-shell/lib/session-fetch'
 import {
@@ -20,7 +28,7 @@ import {
   Rodadas,
   TelaDoJogo,
 } from '@sistemazero/ui/kids/jogo'
-import { Map as Mapa, RotateCcw } from 'lucide-react'
+import { Map as Mapa, Play, RotateCcw } from 'lucide-react'
 import Link from 'next/link'
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { ChamarAdulto } from '../moldura/chamar-adulto'
@@ -34,7 +42,12 @@ export type AcaoDaAbertura =
   | { tipo: 'comecar'; ocupado: boolean; onClick: () => void }
   /** As três estrelas já vieram, e a criança quer jogar outra vez. */
   | { tipo: 'deNovo'; ocupado: boolean; onClick: () => void }
-  | { tipo: 'continuar'; tentativa: string; onClick: () => void }
+  | {
+      tipo: 'continuar'
+      tentativa: string
+      onClick: () => void
+      aoRecomecar?: (id: string) => void
+    }
   /** O jogo foi trocado por um novo, e quem não tinha começado encontra o novo no mapa. */
   | { tipo: 'mudou' }
   | { tipo: 'fechado' }
@@ -49,8 +62,12 @@ const chama = (tipo: keyof typeof BOTAO) =>
   `Agora é a sua vez! Toque em ${BOTAO[tipo].replace(/!$/, '')}!`
 
 /** As rodadas prontas da partida aberta, para a criança ver onde parou. */
-function useRodadasFeitas(tentativa: string | null): readonly boolean[] | null {
-  const [feitas, setFeitas] = useState<readonly boolean[] | null>(null)
+function useRodadasFeitas(tentativa: string | null) {
+  const [registro, setRegistro] = useState<{
+    id: string
+    versao: number
+    feitas: boolean[]
+  } | null>(null)
   useEffect(() => {
     if (!tentativa) return
     const pedido = new AbortController()
@@ -62,15 +79,100 @@ function useRodadasFeitas(tentativa: string | null): readonly boolean[] | null {
         if (!resposta.ok) return
         const view: ActivityPlayerView = ActivityPlayerViewSchema.parse(await resposta.json())
         if (pedido.signal.aborted) return
-        setFeitas(
-          view.content.steps.map(({ id }) => view.steps.some((s) => s.stepId === id && s.done)),
-        )
+        setRegistro({
+          id: tentativa,
+          versao: view.attempt.version,
+          feitas: view.content.steps.map(({ id }) =>
+            view.steps.some((s) => s.stepId === id && s.done),
+          ),
+        })
       })
       // Sem o andamento, a abertura continua: só não diz a rodada.
       .catch(() => undefined)
     return () => pedido.abort()
   }, [tentativa])
-  return feitas
+  return registro?.id === tentativa ? registro : null
+}
+
+const api = createActivityPlayerApi('/api/bibliotecas')
+
+function VoltaDoDesafio({
+  feitas,
+  parou,
+  continuar,
+  recomecar,
+  fechar,
+}: {
+  feitas: readonly boolean[]
+  parou: number
+  continuar: () => void
+  recomecar: () => Promise<void>
+  fechar: () => void
+}) {
+  const [confirma, confirmar] = useState(false)
+  const [ocupado, ocupar] = useState(false)
+  const [erro, falhou] = useState(false)
+  const titulo = confirma ? 'Começar de novo?' : `Você parou na história ${parou}`
+  const frase = erro
+    ? 'Não consegui abrir um novo desafio. Tente outra vez.'
+    : confirma
+      ? 'Você vai voltar à primeira história.'
+      : undefined
+  async function iniciar() {
+    if (ocupado) return
+    ocupar(true)
+    falhou(false)
+    try {
+      await recomecar()
+    } catch {
+      falhou(true)
+      ocupar(false)
+    }
+  }
+  function cancelar() {
+    confirmar(false)
+    falhou(false)
+  }
+  return (
+    <Janela
+      titulo={titulo}
+      pose="happy"
+      ouvir={frase ? [titulo, frase] : [titulo]}
+      frase={frase}
+      alerta={erro}
+      presa={ocupado}
+      soPede
+      onFechar={confirma ? cancelar : fechar}
+      acoes={() =>
+        confirma ? (
+          <>
+            <Botao papel="outro" disabled={ocupado} onClick={cancelar}>
+              Voltar
+            </Botao>
+            <Botao
+              papel="seguir"
+              icone={RotateCcw}
+              ocupado={ocupado && 'Abrindo'}
+              onClick={() => void iniciar()}
+            >
+              Sim, começar de novo
+            </Botao>
+          </>
+        ) : (
+          <>
+            <Botao papel="seguir" grande icone={Play} onClick={continuar}>
+              Continuar
+            </Botao>
+            <Botao papel="outro" grande icone={RotateCcw} onClick={() => confirmar(true)}>
+              Começar de novo
+            </Botao>
+          </>
+        )
+      }
+    >
+      {!confirma && <Rodadas feitas={feitas} agora={parou} historias />}
+    </Janela>
+  )
 }
 
 function NaoAbre({ mudou, faisca, mapa }: { mudou: boolean; faisca: boolean; mapa: string }) {
@@ -129,11 +231,12 @@ export function AberturaDoJogoDaTrilha({
   const jogo = jogoNaTrilha(content.title, mecanica)
   const faisca = jogo.parada?.trail.perfil !== 'explorador'
   const total = content.steps.length
-  const guardadas = useRodadasFeitas(acao.tipo === 'continuar' ? acao.tentativa : null)
+  const [dispensada, dispensar] = useState<string | null>(null)
+  const registro = useRodadasFeitas(acao.tipo === 'continuar' ? acao.tentativa : null)
   const feitas =
     acao.tipo === 'deNovo'
       ? content.steps.map(() => true)
-      : (guardadas ?? content.steps.map(() => false))
+      : (registro?.feitas ?? content.steps.map(() => false))
   const primeira = content.steps[0]?.workspace
   const config =
     primeira?.kind === 'interactive' && primeira.interaction.kind === 'faisca_game'
@@ -245,7 +348,27 @@ export function AberturaDoJogoDaTrilha({
           <NaoAbre mudou={acao.tipo === 'mudou'} faisca={faisca} mapa={voltar.href} />
         )}
       </TelaDoJogo>
-      {abre && suaVez && !ouviu.current ? (
+      {jogo.desafio &&
+      faisca &&
+      acao.tipo === 'continuar' &&
+      acao.aoRecomecar &&
+      registro &&
+      dispensada !== registro.id &&
+      parou > 1 &&
+      !abrindoDesafio &&
+      !recado ? (
+        <VoltaDoDesafio
+          key={registro.id}
+          feitas={feitas}
+          parou={parou}
+          continuar={acao.onClick}
+          fechar={() => dispensar(registro.id)}
+          recomecar={async () => {
+            const outra = await api.restart(registro.id, registro.versao)
+            acao.aoRecomecar?.(outra.attempt.id)
+          }}
+        />
+      ) : abre && suaVez && !ouviu.current ? (
         // O convite sai na voz do Zappy uma vez, para quem ainda não lê (se o navegador deixar).
         <ZappyOuvirButton textos={[chama(acao.tipo)]} falarAoAbrir className="!hidden" />
       ) : null}

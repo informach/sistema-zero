@@ -322,6 +322,7 @@ export function ActivitySheet(props: {
       ? {
           tipo: 'continuar',
           tentativa: open.attemptId,
+          aoRecomecar: (id) => router.replace(enderecoDaTentativa(id, origin)),
           onClick: () => router.push(enderecoDaTentativa(open.attemptId, origin)),
         }
       : sheet.withdrawn
