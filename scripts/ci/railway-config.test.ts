@@ -50,6 +50,13 @@ describe('dependências embarcadas no deploy', () => {
 })
 
 describe('configuração operacional dos serviços', () => {
+  test('preserva o destinatário de WhatsApp apenas no serviço de mensagens de staging', () => {
+    const source = readFileSync(new URL('../../.railway/variables.ts', import.meta.url), 'utf8')
+    const staging = source.slice(source.indexOf('  staging: {'), source.indexOf('  production: {'))
+    expect(staging).toMatch(/messaging: \[\s*'WA_TEST_RECIPIENT'/)
+    expect(source.match(/'WA_TEST_RECIPIENT'/g)).toHaveLength(1)
+  })
+
   test.each([
     ['members', 'STUDIO_AI_VAULT_KEYS'],
     ['members', 'STUDIO_AI_VAULT_ACTIVE_ID'],
