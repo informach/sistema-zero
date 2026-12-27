@@ -10,7 +10,7 @@ concurrency:
   cancel-in-progress: false
 jobs:
   catalogo:
-    if: github.actor_id == '25484941' && github.actor == github.triggering_actor && github.repository == 'informach/sistema-zero' && github.ref == 'refs/heads/ops/catalogo-staging-20dez' && github.run_attempt == 1 && github.event.before == '9744b60ab27d73d330b85b91e62e625d9c894c80'
+    if: github.actor_id == '25484941' && github.actor == github.triggering_actor && github.repository == 'informach/sistema-zero' && github.ref == 'refs/heads/ops/catalogo-staging-20dez' && github.run_attempt == 1 && github.event.before == '213bc9e278f8d98bc2bbc05d6147cf4af1ea18f6'
     runs-on: ubuntu-24.04
     timeout-minutes: 15
     steps:
@@ -128,15 +128,21 @@ jobs:
            metrics.media=videos.map(v=>[v.content.provider,v.content.durationSeconds])
            metrics.att=atts.map(a=>[a.sizeBytes,/^r2priv:/.test(a.url),a.url.startsWith('r2priv:'+prefix),a.url.split('/').at(-1).match(/^(?:atividades|apostila)\.(?:pdf|docx)$/)?.[0]??'-',a.url.match(/[0-9a-f]{64}/)?.[0]?.slice(0,9)])
 
-           if(!ready||!metrics.old.every(n=>n===1))return metrics
+
+           check(ready&&atts.length===4,'config')
            const s3=new Bun.S3Client({endpoint:'https://'+e.R2_ACCOUNT_ID+'.r2.cloudflarestorage.com',bucket:e.R2_PRIVATE_BUCKET,accessKeyId:e.R2_ACCESS_KEY_ID,secretAccessKey:e.R2_SECRET_ACCESS_KEY,region:'auto'})
            stage='privado'
            const sum=bytes=>new Bun.CryptoHasher('sha256').update(bytes).digest('hex')
+           const hashes=[],draft=[]
            for(const f of current){
-            const original=s3.file(key(f,'old'))
-            check((await original.stat()).size===f.prev&&sum(await original.arrayBuffer())===f.old,'objeto')
+            const found=atts.filter(x=>x.sizeBytes===f.size&&x.url.startsWith('r2priv:')&&!x.url.includes('..'))
+            check(found.length===1,'anexo')
+            const a=found[0],obj=s3.file(a.url.slice(7))
+            check((await obj.stat()).size===f.size,'objeto')
+            hashes.push(sum(await obj.arrayBuffer())===f.new)
+            draft.push(base.attachments.some(x=>x.id===a.id&&x.url===a.url&&x.sizeBytes===f.size))
            }
-           metrics.ok=true
+           return {hashes,draft,v:videos.length,planned:base.plannedVideos.length,atts:atts.length}
 
            return metrics
 
