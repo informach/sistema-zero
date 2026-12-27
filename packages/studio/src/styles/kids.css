@@ -1647,3 +1647,18 @@
     }
   }
 }
+
+/* Na Faísca, a mesa embutida mantém Apoios, Ouvir e Desfazer visíveis.
+ * A largura disponível já desconta a moldura da aula e a do cartão. */
+@container kz-editor (width < 19rem) {
+  .kz-estudio-na-aula [data-sz-faisca] .kz-editor .kz-barra {
+    --fx-toque: 44px;
+    --fx-ouvir: 44px;
+    --fx-vao: 12px;
+    gap: 5px;
+    padding-inline: 6px;
+  }
+  .kz-estudio-na-aula [data-sz-faisca] .kz-editor__fim {
+    flex-shrink: 0;
+  }
+}
