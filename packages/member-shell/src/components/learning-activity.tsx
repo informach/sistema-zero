@@ -99,6 +99,8 @@ function Activity({
   callback.current = execution?.onProgress
   const requestId = useRef<string | null>(null)
   const checking = useRef(false)
+  const mounted = useRef(false)
+  const recordedGame = execution?.context === 'recorded' && content.activity.type === 'faisca-game'
   // A atualização da página que libera a próxima parte, uma vez por montagem (ver o envio).
   const atualizouAoPassar = useRef(false)
   const _automaticAttemptStarted = useRef(false)
@@ -124,12 +126,21 @@ function Activity({
       if (initialSaved.current && raw.updatedAt <= initialSaved.current.updatedAt) return
       setAnswers(raw.answers)
       setHintsUsed(raw.hintsUsed)
-      current.current = { answers: raw.answers, hintsUsed: raw.hintsUsed, dirty: true }
+      const pending =
+        recordedGame &&
+        'attemptId' in raw &&
+        typeof raw.attemptId === 'string' &&
+        /^[0-9a-f]{8}-(?:[0-9a-f]{4}-){3}[0-9a-f]{12}$/i.test(raw.attemptId)
+          ? raw.attemptId
+          : null
+      requestId.current = pending
+      current.current = { answers: raw.answers, hintsUsed: raw.hintsUsed, dirty: !pending }
+      if (pending) setError('Sua jogada está aqui. Vamos conferir de novo?')
       setStatus('Respostas recuperadas deste navegador.')
     } catch {
       /* Private browsing can disable local storage. Server persistence remains available. */
     }
-  }, [key, content.hints.length])
+  }, [key, content.hints.length, recordedGame])
 
   const persistRef = useRef<() => void>(() => {})
   persistRef.current = () => {
@@ -155,6 +166,7 @@ function Activity({
     })
   }
   useEffect(() => {
+    mounted.current = true
     const flush = () => {
       if (timer.current) clearTimeout(timer.current)
       persistRef.current()
@@ -165,11 +177,28 @@ function Activity({
     window.addEventListener('pagehide', flush)
     document.addEventListener('visibilitychange', hidden)
     return () => {
+      mounted.current = false
       window.removeEventListener('pagehide', flush)
       document.removeEventListener('visibilitychange', hidden)
       flush()
     }
   }, [])
+  function saveDraft(answers: LearningAnswers, hintsUsed: number, attemptId?: string) {
+    if (key)
+      try {
+        localStorage.setItem(
+          key,
+          JSON.stringify({
+            answers,
+            hintsUsed,
+            attemptId,
+            updatedAt: new Date().toISOString(),
+          }),
+        )
+      } catch {
+        /* Server save still runs. */
+      }
+  }
   function change(next: LearningAnswers, nextHints = hintsUsed) {
     if (busy || !isLearningAnswers(next)) return
     requestId.current = null
@@ -181,19 +210,7 @@ function Activity({
     setStatus(persistent ? 'Guardando…' : PREVIA)
     current.current = { answers: next, hintsUsed: nextHints, dirty: true }
     if (!execution) rehearsal?.onChange(block.id, next, nextHints)
-    if (key)
-      try {
-        localStorage.setItem(
-          key,
-          JSON.stringify({
-            answers: next,
-            hintsUsed: nextHints,
-            updatedAt: new Date().toISOString(),
-          }),
-        )
-      } catch {
-        /* Server save still runs. */
-      }
+    saveDraft(next, nextHints)
     if (timer.current) clearTimeout(timer.current)
     timer.current = setTimeout(() => persistRef.current(), 500)
   }
@@ -224,17 +241,41 @@ function Activity({
     setBusy(true)
     setError('')
     if (timer.current) clearTimeout(timer.current)
-    persistRef.current()
+    // O servidor da aula gravada já grava as respostas do jogo na própria tentativa.
+    // Aguarda gravações anteriores, sem mandar o mesmo toque como rascunho e tentativa.
+    if (!recordedGame) persistRef.current()
     await queue.current
     requestId.current ??= crypto.randomUUID()
     const submitted = current.current
+    const command = {
+      id: requestId.current,
+      revision: block.blockRevision,
+      answers: submitted.answers,
+      hintsUsed: submitted.hintsUsed,
+    }
+    if (recordedGame) {
+      // Mesmo fechando a aba antes da resposta, retomar com o mesmo ID, sem nova tentativa.
+      saveDraft(command.answers, command.hintsUsed, command.id)
+      submitted.dirty = false
+    }
     try {
-      const data = await execution.attempt(block.id, {
-        id: requestId.current,
-        revision: block.blockRevision,
-        answers: submitted.answers,
-        hintsUsed: submitted.hintsUsed,
+      const send = () => execution.attempt(block.id, command)
+      const data = await send().catch(async (error: unknown) => {
+        // Uma nova conferência de identidade no servidor, com a MESMA tentativa.
+        // Nunca repete acesso negado, sessão expirada ou erro de resposta.
+        if (
+          !recordedGame ||
+          !error ||
+          typeof error !== 'object' ||
+          !('status' in error && error.status === 503) ||
+          !('code' in error && error.code === 'LEARNING_IDENTITY_UNAVAILABLE')
+        )
+          throw error
+        await new Promise((resolve) => setTimeout(resolve, 350))
+        if (!mounted.current || current.current !== submitted) throw error
+        return send()
       })
+      setError('')
       setResult(data.attempt.result)
       callback.current?.(data.progress)
       setStatus('Guardado.')
@@ -325,7 +366,9 @@ function Activity({
   const jogo = a.type === 'project-play'
   const naoGuardou = jogo && gameComplete && !result?.passed && !busy && tentouGuardar
   const tentarDeNovo = () => {
-    if (jogo && gameComplete && !result?.passed) void check()
+    // Após conferir, o rascunho pode já estar salvo. Reenvie a tentativa que falhou.
+    // Uma edição limpa o ID e volta a pedir apenas a gravação do novo rascunho.
+    if (requestId.current || (jogo && gameComplete && !result?.passed)) void check()
     else persistRef.current()
   }
   const body = (
