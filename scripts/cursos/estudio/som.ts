@@ -180,10 +180,11 @@ export function samples(event: Sound) {
     peak = Math.max(peak, Math.abs(a))
   }
   const gain =
-    ({
+    (({
       palma: 0.24,
       'palma-do-jogo': 0.24,
       'sino-do-jogo': 0.12,
+      'bichinho-do-jogo': 0.074,
       abelha: 0.039,
       jardim: 0.013,
       noite: 0.009,
@@ -202,9 +203,12 @@ export function samples(event: Sound) {
       clique: 0.12,
       caixinha: 0.073,
       vento: 0.081,
-    }[efeito] *
+    } satisfies Record<Sound['efeito'], number>)[efeito] *
       volume) /
     Math.max(0.001, peak)
+  // Uma amostra NaN vira zero ao escrever PCM e apaga também a fala.
+  if (!Number.isFinite(gain) || (volume > 0 && (peak === 0 || gain <= 0)))
+    throw Error('Efeito sem sinal ou ganho inválido: ' + efeito)
   return out.map((a) => a * gain)
 }
 export function mix(pcm: Buffer, cues: Sound[], out: string) {

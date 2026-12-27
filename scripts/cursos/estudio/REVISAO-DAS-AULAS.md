@@ -54,6 +54,9 @@ Consulte as [regras de montagem e os testes por jogo](../../../docs/aulas-intera
 
 ## 6. Voz, boca e efeitos
 
+- [ ] Ouça cada efeito sobre a fala no MP4, especialmente sons de personagens, palmas, sino e cliques. A voz tem que continuar inteira. A montagem compara a narração isolada com o áudio decodificado de cada parte antes de unir. Se acusar fala apagada, confira o trecho na voz, na mixagem e no vídeo. Não resolva cortando a sílaba ou criando outra pausa.
+- [ ] Ao incluir um som, declare duração, síntese e ganho. Rode `bun test scripts/cursos/estudio/efeitos-de-voz.test.ts`. Um ganho indefinido apagava 360 ms de fala durante o efeito de bichinho. O teste cobre os 22 efeitos e a queda da voz no áudio final.
+
 - [ ] Use as vozes aprovadas do ElevenLabs via MCP. Reaproveite as tomadas validadas. Dedé usa AndrePro, Debinha usa DeboraPro e Vivi usa ViviPro. Em citações diretas, mostre quem fala, use a gravação própria e mova só a boca correspondente. Confira também piscadas e a boca em repouso.
 - [ ] A fala convidada substitui o trecho da voz guia. Ouça as duas bordas de **cada** participação, da frase anterior até a seguinte, no MP4 a 1× e a 0,75×. Procure sílaba repetida, final cortado, respiração interrompida e duas bocas falando. Compare com a faixa de voz isolada. O Estúdio procura silêncio junto ao corte e preserva o tempo da cena. Se não houver silêncio seguro, revise manualmente o alinhamento.
 - [ ] Ouça **cada pausa** desde o começo da frase até a retomada, inclusive em instruções, contagens e ações no palco. Confira o áudio inteiro do MP4 da entrega em velocidade normal. Uma espera para observar o resultado só começa quando a palavra termina. Não acrescente uma pausa por frase.
