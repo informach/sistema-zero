@@ -215,14 +215,13 @@ function GameStage({
     config.mechanic === 'aula_ct_financas' && result?.marks?.includes('revisar')
       ? config.revisao?.pergunta
       : undefined
+  /** A pergunta do segundo gesto. No jogo do Construtor ela vem com os cartões, e quem a põe no balão é o `doCon`. */
+  const depois = 'depois' in config && typeof config.depois === 'string' ? config.depois : undefined
   const asked =
     toy && card
       ? card.toyPrompt
       : falaDaRodada(
-          doCon?.pergunta ??
-            prever ??
-            mudar ??
-            (segundoGesto && 'depois' in config ? (config.depois ?? prompt) : prompt),
+          doCon?.pergunta ?? prever ?? mudar ?? (segundoGesto ? (depois ?? prompt) : prompt),
         )
   const passed = !delayed && result?.result === 'passed'
   const checked = !delayed && (result?.result === 'passed' || result?.result === 'not_yet')
@@ -238,8 +237,7 @@ function GameStage({
     (avancouNaAula(config.mechanic, result?.marks ?? []) ||
       avancouNoExplorador(result?.marks ?? [], pedidos.porque !== null))
   // No jogo do ano, a dica da segunda pergunta é outra: a do quadro já não serve.
-  const noAno =
-    doAno && state.play.mechanic === 'aula_exp_ano' && 'depois' in config && config.depois
+  const noAno = doAno && state.play.mechanic === 'aula_exp_ano' && depois
   const segundaDoAno =
     noAno &&
     (segundoGesto || (state.play.mechanic === 'aula_exp_ano' && state.play.resposta !== null))
@@ -393,7 +391,7 @@ function GameStage({
       return
     }
     const index =
-      aulaPorEtapas && !doCon && 'depois' in config && config.depois
+      aulaPorEtapas && !doCon && depois
         ? segundoGesto
           ? result?.marks?.includes('revisada') && hints.length > 2
             ? 2

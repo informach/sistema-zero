@@ -166,6 +166,16 @@ export function QuadroCasas({ q, v, travado, parado, marks, mudar }: PropsDoCon<
   )
 }
 
+/** A cor da ficha de cada casa, a mesma da aula de tirar com troca (k4-trocas): mil roxa, cem azul, dez verde, um amarela. */
+const COR_DA_FICHA: Record<number, string> = {
+  3: '#8f5cf0',
+  2: '#1b5cf3',
+  1: '#0f9a55',
+  0: '#ffc02e',
+  [-1]: '#f472b6',
+  [-2]: '#fb923c',
+}
+
 /** Somar com fichas: dez de uma casa viram uma da casa da esquerda. */
 export function QuadroFichas({ q, v, travado, parado, marks, mudar }: PropsDoCon<'fichas'>) {
   const exps = casasDoQuadro(q)
@@ -244,8 +254,10 @@ export function QuadroFichas({ q, v, travado, parado, marks, mudar }: PropsDoCon
                         height: ficha,
                         marginTop: k >= 10 && k < 15 ? 6 : 0,
                         borderRadius: 99,
-                        background: k < 10 && cheia ? COR.laranja : COR.ilha,
-                        boxShadow: 'inset 0 0 0 2px #ffffff80',
+                        background: COR_DA_FICHA[e] ?? COR.ilha,
+                        boxShadow: 'inset 0 0 0 2px #0f1a33',
+                        // As dez que vão virar uma: o anel mostra o grupo, sem trocar a cor da casa.
+                        outline: k < 10 && cheia ? '2px solid #e8a317' : undefined,
                       }}
                     />
                   ))}
