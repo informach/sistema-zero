@@ -56,6 +56,11 @@ async function painelNoLugar(page) {
     const caixa = (seletor) => document.querySelector(seletor).getBoundingClientRect()
     return caixa('.kz-painel').bottom - caixa('[data-live-controls] nav').top
   })
+  const mensagens = page.locator('.kz-sala__painel > ol')
+  if (await mensagens.count()) {
+    const lista = await mensagens.boundingBox()
+    assert.ok(lista && lista.height >= 80, 'Sem espaço para as mensagens')
+  }
   assert.ok(sobra <= 1, `o painel cobre ${Math.round(sobra)}px da barra da chamada`)
 }
 const entrar = depois(tocar('Entrar na oficina'), esperar('Pedir ajuda'), barraNoLugar)

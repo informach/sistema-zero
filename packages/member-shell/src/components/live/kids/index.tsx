@@ -1,7 +1,7 @@
 'use client'
 
 import { CloudOff } from 'lucide-react'
-import type { ReactNode } from 'react'
+import { type ReactNode, useLayoutEffect, useRef } from 'react'
 import { EsperaDaFaixa } from '../../estados/estados-da-faixa'
 import { Botao, Filtro, Lembrete, Recado, Voltar } from '../../kids'
 import type { PropsDasGravacoes, PropsDoErro, TelasDaSala } from '../telas-da-sala'
@@ -14,10 +14,32 @@ import { Palco } from './palco'
 import { PrepararOficina } from './preparar'
 
 function Moldura({ alto, children }: { alto: ReactNode; children: ReactNode }) {
+  const corpo = useRef<HTMLDivElement>(null)
+  useLayoutEffect(() => {
+    const sala = corpo.current
+    const barra = sala?.previousElementSibling
+    if (!alto || !sala || !barra || typeof ResizeObserver === 'undefined') return
+    // O nome da oficina pode ocupar duas linhas e o tamanho da barra varia por faixa.
+    const medir = () => {
+      const altura = Math.ceil(sala.getBoundingClientRect().top + window.scrollY)
+      sala.style.setProperty('--kz-sala-alto', `${altura}px`)
+    }
+    medir()
+    const tamanho = new ResizeObserver(medir)
+    tamanho.observe(barra)
+    window.addEventListener('resize', medir)
+    return () => {
+      tamanho.disconnect()
+      window.removeEventListener('resize', medir)
+    }
+  }, [alto])
   return (
     <div className="flex w-full flex-col gap-(--fx-vao)">
       {alto}
-      <div className="kz-sala__corpo mx-auto flex w-full max-w-400 flex-col gap-(--fx-vao)">
+      <div
+        ref={corpo}
+        className="kz-sala__corpo mx-auto flex w-full max-w-400 flex-col gap-(--fx-vao)"
+      >
         {children}
       </div>
     </div>

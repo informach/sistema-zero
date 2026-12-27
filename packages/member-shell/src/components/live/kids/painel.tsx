@@ -69,28 +69,14 @@ function Conversa({
       onFechar={onFechar}
       className={LUGAR}
       pe={
-        <form
-          // Em tela baixa ou estreita o Enviar fica ao lado da caixa, para as mensagens caberem.
-          className="flex flex-col gap-[calc(var(--fx-vao)*.5)] max-md:flex-row max-md:flex-wrap max-md:items-end [@media(height<48rem)]:flex-row [@media(height<48rem)]:flex-wrap [@media(height<48rem)]:items-end"
-          onSubmit={(event) => void enviar(event)}
-        >
+        <form className="kz-sala__enviar" onSubmit={(event) => void enviar(event)}>
           {closedReason ? (
             <p id={idDoMotivo} className="kz-apoio m-0 basis-full">
               {closedReason}
             </p>
           ) : null}
-          <Campo
-            rotulo="Sua mensagem"
-            placeholder="Escreva para a turma"
-            className="min-w-0 max-md:flex-[1_1_9rem] [@media(height<48rem)]:flex-[1_1_9rem]"
-            linhas={2}
-            maxLength={500}
-            value={message}
-            disabled={Boolean(closedReason) || busy}
-            onChange={(event) => setMessage(event.currentTarget.value)}
-          />
           {reservada ? (
-            <Lista className="basis-full">
+            <Lista>
               <Interruptor
                 icone={LockKeyhole}
                 cor="roxo"
@@ -101,6 +87,16 @@ function Conversa({
               />
             </Lista>
           ) : null}
+          <Campo
+            rotulo="Sua mensagem"
+            placeholder="Escreva para a turma"
+            className="min-w-0"
+            linhas={2}
+            maxLength={500}
+            value={message}
+            disabled={Boolean(closedReason) || busy}
+            onChange={(event) => setMessage(event.currentTarget.value)}
+          />
           <Botao
             type="submit"
             papel="terminar"
