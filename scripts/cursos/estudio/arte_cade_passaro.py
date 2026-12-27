@@ -89,6 +89,12 @@ def gerar():
     contornos()
     ondas()
     vaga()
+    # A sombra fica no chão durante o pulo. A ave conserva o desenho do jogo.
+    svg = (A.SAIDA / 'faisca-cv-ator-passaro.svg').read_text(encoding='utf8')
+    sombra, ave = svg.split('>', 1)[1].split('<g ', 1)
+    assert sombra.startswith('<ellipse ')
+    A.grava('cade-sombra', sombra, 110, 114)
+    A.grava('cade-ave', '<g ' + ave.split('</svg>')[0], 110, 114)
 
 
 if __name__ == '__main__':

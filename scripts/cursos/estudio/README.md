@@ -85,6 +85,10 @@ Na [aula 7 de Computação do Faísca](../../../docs/aulas-interativas/faisca/co
 
 Se outro curso estiver em revisão e suas âncoras ainda não coincidirem com a fala, você pode trabalhar apenas no Faísca. No PowerShell, defina `$env:EDISVG_SOMENTE_FAISCA='1'` antes dos comandos. A fila dos três cursos fica em `catalogo-faisca.json`, separada da fila geral. Ao terminar, use `Remove-Item Env:EDISVG_SOMENTE_FAISCA`.
 
+Para produzir o Explorador em paralelo, defina `$env:EDISVG_SOMENTE_EXPLORADOR='1'` no PowerShell e rode `python -B scripts/cursos/estudio/revisar.py`. A revisão dos quatro cursos gera `catalogo-explorador.json` com as mesmas verificações de texto e elenco. Ative uma faixa por vez. Ao terminar, use `Remove-Item Env:EDISVG_SOMENTE_EXPLORADOR`.
+
+Nos jogos com várias aulas, use o nome da pasta do jogo e o número da aula para verificar exatamente as partes que irão no pacote. Por exemplo, `bun scripts/cursos/estudio/conferir-dialogos.ts cade-o-passaro 1`, `bun scripts/cursos/estudio/entregar-cena-viva.ts cade-o-passaro 1` e `bun scripts/cursos/estudio/revisar-camera.ts cade-o-passaro 1 --video=CAMINHO_DO_MP4`. O número no ID do clipe indica a posição do jogo na trilha. A divisão em aulas vem dos manifestos.
+
 1. Confira branch, estado e atualizações nos três repositórios. Use `git pull --ff-only` em cópias limpas. Combine curso, aula, trecho e responsável pela revisão. Divida o trabalho por aula. Evite gravar a mesma fala ou editar o mesmo ZIP em paralelo.
 2. Rode `bun scripts/cursos/estudio/unidade.ts diagnostico`. Procure o ID em `.cache/estudio-aulas/producao/diagnostico.json`. Confira roteiro em `docs/aulas-interativas`, direção em `art/aulas/direcao`, receita em `art/aulas/receitas` e desenhos em `art/aulas`. Se já há uma revisão manual, comece por ela.
 3. No painel, use **Reler roteiros** e **Ensaiar aula**. Resolva pendências e confira as cenas antes de gravar. Use **ZIP editável do trecho** para uma parte, ou **Aula → ZIP editável da aula** para a unidade completa. Use **ZIP de ensaio sem voz** quando ainda faltar a locução.

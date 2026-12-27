@@ -8,13 +8,17 @@ O [inventário](REVISAO-2026-12-25.md) conta 78 aulas em 11 cursos. Um vídeo de
 | [Matemática olímpica](matematica-olimpica/producao-flat2d/REVISAO-DE-PRODUCAO.md) | 32 | 1 a 32 entregues para validação |
 | [Educação financeira](educacao-financeira/producao-flat2d/REVISAO-DE-PRODUCAO.md) | 19 | 1 a 19 entregues para validação |
 | O robô explorador | 1 | [Ritmo e fala revistos em 26/12](criacao-de-jogos/producao-flat2d/REVISAO-ROBO.md). Orientação de jogo ajustada na fonte |
-| Cadê o pássaro? | 2 | Prévia de 24/12 arquivada no projeto de origem por excesso de pausas. Regravar a 1 com o roteiro atual e produzir a 2 |
+| Cadê o pássaro? | 2 | [Aula 1 regravada e conferida](criacao-de-jogos/producao-flat2d/REVISAO-PASSARO.md) em 27/12. Falta a 2 |
 | O peixe vai e volta | 2 | A produzir |
 | Guarda estrelas | 2 | A produzir |
 | Decola foguete | 2 | A produzir |
 | O resgate do sapo | 2 | A produzir |
 | O foguete na mesa 3D | 2 | A produzir |
 | Meu jogo de explorador | 2 | A produzir |
+
+## Conferência da mixagem em 27/12
+
+Comparei as 158 partes das 64 aulas anteriores com suas vozes isoladas. O verificador de queda de voz não encontrou fala apagada por efeitos. Em Cadê o pássaro?, a primeira montagem da aula 1 revelou um ganho ausente no efeito de bichinho. Corrigi a origem e conferi as três partes novas no áudio final. Confira a voz de novo depois de acrescentar música e vinhetas.
 
 ## Personagens nas aulas
 

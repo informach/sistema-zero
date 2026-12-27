@@ -43,7 +43,7 @@ export const cadeOPassaro: FalasDoCurso = {
     {
       titulo: 'Cada um do seu jeito',
       cenario: 'sala-do-clube',
-      terminaEm: 'o jogo pronto, com um contorno no cachorro e outro no pássaro',
+      terminaEm: 'o jogo pronto, com os dois personagens depois do toque',
       partes: [
         ...abertura('O Zappy também veio.', 'Eu adoro brincar de esconder!'),
         ...promessa(
@@ -109,7 +109,6 @@ export const cadeOPassaro: FalasDoCurso = {
           'Toque na bandeira verde',
           'botao-rodar',
           'O palco do jogo pronto. A mão toca na bandeira verde, e o pássaro some.',
-          1,
         ),
         ve(
           'e espere o pássaro voltar.',
@@ -119,7 +118,7 @@ export const cadeOPassaro: FalasDoCurso = {
         ve(
           'Depois, toque no cachorro e no pássaro.',
           'palco-floresta',
-          'Um contorno passa pelo cachorro e pelo pássaro.',
+          'A mão toca no cachorro, que faz o som de bichinho, e depois no pássaro, que pula e volta ao chão.',
         ),
       ],
     },
@@ -135,7 +134,7 @@ export const cadeOPassaro: FalasDoCurso = {
       CALMA,
       'Cada personagem tem os próprios blocos. Então, antes de montar, eu escolho de quem é a vez.',
       quem(
-        'Eu toco no cachorro, aqui embaixo do palco. O contorno amarelo mostra que agora é ele.',
+        'Eu toco no cachorro, aqui embaixo do palco. O contorno azul mostra que agora é ele.',
         'cachorro',
         'no cachorro',
       ),
