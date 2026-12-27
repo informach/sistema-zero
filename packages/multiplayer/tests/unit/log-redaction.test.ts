@@ -93,11 +93,11 @@ describe('redação dos registros (MP-55)', () => {
       release: 'deploy-1',
     })
     // A exceção é estreita: só o campo `commit`, só o SHA de 40 hexadecimais minúsculos.
-    expect(redactLogDetails({ secretCommit: sha }).secretCommit).toBe(REDACTED)
-    expect(redactLogDetails({ value: sha }).value).toBe(REDACTED)
-    expect(redactLogDetails({ commit: newInvitationCode() }).commit).toBe(REDACTED)
-    expect(redactLogDetails({ commit: sha.toUpperCase() }).commit).toBe(REDACTED)
-    expect(redactLogDetails({ commit: `${sha}0` }).commit).toBe(REDACTED)
+    expect(redactLogDetails({ secretCommit: sha })?.secretCommit).toBe(REDACTED)
+    expect(redactLogDetails({ value: sha })?.value).toBe(REDACTED)
+    expect(redactLogDetails({ commit: newInvitationCode() })?.commit).toBe(REDACTED)
+    expect(redactLogDetails({ commit: sha.toUpperCase() })?.commit).toBe(REDACTED)
+    expect(redactLogDetails({ commit: `${sha}0` })?.commit).toBe(REDACTED)
     expect(redactLogDetails({ nested: { commit: sha } })).toEqual({ nested: { commit: sha } })
   })
 
