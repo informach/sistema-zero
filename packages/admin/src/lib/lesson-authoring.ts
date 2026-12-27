@@ -7,6 +7,7 @@ import {
   type LessonDraftDocument,
   type LessonSection,
   PLATFORM_ACTION_LABELS,
+  requiredProjectChecks,
   type SectionCompletion,
   sectionCompletionIssues,
   TEACHER_NOTES_MAX,
@@ -104,7 +105,7 @@ export function completionBlockLabel(content: LessonBlockContent): string {
       return `Passar no quiz (${content.passingScore ?? 0}%)`
     case 'interactive':
       if (content.activity.type === 'experimentation') return 'Concluir as descobertas da cena'
-      if (content.activity.type === 'faisca-game') return 'Fazer os momentos do jogo da Faísca'
+      if (content.activity.type === 'faisca-game') return 'Concluir as rodadas do jogo'
       return 'Responder à atividade'
     case 'certificate':
       return 'Emitir o certificado'
@@ -140,14 +141,18 @@ export function sectionCompletionSummary(
     }
     return block ? completionBlockLabel(block.content) : 'Revisar atividade removida'
   })
+  let practice = ''
   if (c.projectChecks?.length) {
     const project = blocks.find((b) => b.id === section.workspaceBlockId)
-    labels.push(
-      `Conferir ${c.projectChecks.length} objetivo${c.projectChecks.length === 1 ? '' : 's'}${project ? ` em ${lessonContentLabel(project)}` : ' no Estúdio'}`,
-    )
+    const where = project ? `em ${lessonContentLabel(project)}` : 'no Estúdio'
+    const required = requiredProjectChecks(c.projectChecks).length
+    const extra = c.projectChecks.length - required
+    const count = (n: number) => `${n} objetivo${n === 1 ? '' : 's'}`
+    if (required) labels.push(`Conferir ${count(required)} ${where}`)
+    if (extra) practice = ` · Prática opcional ${where} (${count(extra)})`
   }
   if (c.submissionUpToDate) labels.push('Envio em dia')
-  return labels.join(' + ') || 'Falta definir o avanço'
+  return (labels.join(' + ') || 'Falta definir o avanço') + practice
 }
 
 export function sectionCompletionCandidates(document: Document, section: LessonSection) {
