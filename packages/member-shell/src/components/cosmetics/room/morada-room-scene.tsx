@@ -45,11 +45,13 @@ import { useReducedMotion } from './use-reduced-motion'
  * escolhida nos botões, a peça pequena na lupa `focus`).
  */
 function RoomCameraRig({
+  kids,
   size,
   origin,
   request,
   onZoomChange,
 }: {
+  kids: boolean
   size: [number, number]
   origin: MoradaVector
   request?: RoomZoomRequest | null
@@ -75,16 +77,41 @@ function RoomCameraRig({
   notify.current = onZoomChange
   const worldW = (size[0] + size[1]) * 0.9
   const worldH = (size[0] + size[1]) * 0.7
+  const canvas = useThree((s) => s.gl.domElement)
   useEffect(() => {
-    fit.current = Math.max(8, Math.min(width / worldW, height / worldH) * 0.94)
-    camera.zoom = fit.current * factor.current
-    camera.updateProjectionMatrix()
-    if (controls) {
-      controls.minZoom = fit.current
-      controls.maxZoom = fit.current * ROOM_ZOOM_MAX
+    const stage = kids ? canvas.closest('.kz-montar__palco') : null
+    const top = stage?.querySelector('.kz-montar__em-cima')
+    const bottom = stage?.querySelector('.kz-montar__em-baixo')
+    // A grade pode mudar de linha. Encaixe a vista entre as barras sem reduzir o
+    // canvas nem deslocar a região de toque, inclusive quando só há a barra inferior.
+    const resize = () => {
+      let available = height
+      if (stage && height && width) {
+        const rect = canvas.getBoundingClientRect()
+        const start = top?.clientHeight ? top.getBoundingClientRect().bottom - rect.top : 0
+        const end = bottom?.clientHeight ? bottom.getBoundingClientRect().top - rect.top : height
+        available = Math.max(height * 0.32, end - start)
+        camera.setViewOffset(width, height, 0, (height - start - end) / 2, width, height)
+      }
+      const span = stage ? worldH * 0.85 : worldH
+      fit.current = Math.max(8, Math.min(width / worldW, available / span) * 0.94)
+      camera.zoom = fit.current * factor.current
+      camera.updateProjectionMatrix()
+      if (controls) {
+        controls.minZoom = fit.current
+        controls.maxZoom = fit.current * ROOM_ZOOM_MAX
+      }
+      invalidate()
     }
-    invalidate()
-  }, [camera, controls, width, height, worldW, worldH, invalidate])
+    resize()
+    if (!stage) return
+    const observer = new ResizeObserver(resize)
+    for (const element of [stage, top, bottom]) if (element) observer.observe(element)
+    return () => {
+      observer.disconnect()
+      camera.clearViewOffset()
+    }
+  }, [camera, controls, width, height, worldW, worldH, invalidate, canvas, kids])
   useEffect(() => {
     if (!controls) return
     const changed = () => {
@@ -285,6 +312,12 @@ export function MoradaRoomScene({
   const lighting = lightingPreset(luz)
   const fundo = luz === 'dia' && fundoDiurno ? fundoDiurno : lighting.background
   const mode: RoomWallsMode = wallsMode ?? (cutaway ? 'cut' : 'up')
+  // No Kids a câmera fica sempre à frente e à direita. Com as paredes de pé, abra a
+  // frente para ver os móveis. Ao trabalhar na parede, todos os lados voltam a receber peças.
+  const editing = placingPieceId ? MORADA_CATALOG.pieces[placingPieceId] : piece
+  const openFront =
+    zoomable && mode === 'up' && editing?.mount !== 'wall' && editing?.kind !== 'construction'
+  const showAll = mode === 'up' && !openFront
   // Recorte só da prévia: paredes e porta continuam no documento usado pelo jogo. Com a peça em
   // andamento, a prévia já mostra a parede trocada (a janela no vão novo).
   const shown = useMemo(
@@ -300,7 +333,7 @@ export function MoradaRoomScene({
   const walls = useMemo(() => moradaWalls(shown), [shown])
   const { preview, hiddenWalls } = useMemo(() => {
     const keep = (instance: MoradaInstance) => {
-      if (mode === 'up' || !room || instance.roomId !== room.id || instance.parentId) return true
+      if (showAll || !room || instance.roomId !== room.id || instance.parentId) return true
       const model = MORADA_CATALOG.pieces[instance.pieceId]
       if (
         model?.kind !== 'construction' ||
@@ -328,10 +361,10 @@ export function MoradaRoomScene({
           // Janela e porta acompanham a parede delas: parede cortada ou baixa leva junto.
           if (
             model &&
-            moradaInsertKind(model) &&
+            (moradaInsertKind(model) || (zoomable && model.mount === 'wall')) &&
             room &&
             instance.roomId === room.id &&
-            mode !== 'up'
+            !showAll
           ) {
             const [x, z] = moradaInstanceCenter(instance, model)
             const wall = walls.find((w) => {
@@ -345,9 +378,15 @@ export function MoradaRoomScene({
         }),
       },
     }
-  }, [shown, walls, room, mode, placement])
+  }, [shown, walls, room, mode, placement, showAll, zoomable])
   /** Com as paredes baixas, fica o rodapé de cada trecho (como no The Sims). */
-  const stubs = mode === 'down' && room ? walls.filter((w) => w.instance.roomId === room.id) : []
+  const stubs = room
+    ? walls.filter(
+        (w) =>
+          w.instance.roomId === room.id &&
+          (mode === 'down' || (zoomable && mode === 'cut' && hiddenWalls.has(w.instance.id))),
+      )
+    : []
   const projector = useRef<Projector | null>(null)
   /**
    * O "tocar perto" (01/12/2026): o toque no piso, numa parede ou numa peça grande que passa a até
@@ -411,6 +450,7 @@ export function MoradaRoomScene({
       className={className}
     >
       <RoomCameraRig
+        kids={zoomable}
         size={room?.size ?? [8, 6]}
         origin={origin}
         request={zoomable ? zoom : null}

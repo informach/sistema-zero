@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict'
 import { runKidsComponentBrowser } from './fixtures/kids-component-browser.mjs'
-import { pecas3dDeMentira } from './fixtures/pecas-3d.mjs'
+import { arquivosDoQuarto } from './fixtures/morada-real.mjs'
 import { botao, depois, esperar, percorrerTelas, tocar } from './fixtures/percorrer-telas.mjs'
 
 /**
@@ -227,7 +227,7 @@ await runKidsComponentBrowser(
     emPartes: true,
     artifacts: 'espaco',
     sessionId: '33333333-3333-4333-8333-333333333333',
-    api: pecas3dDeMentira,
+    api: arquivosDoQuarto(process.env.MORADA_QA_DIR),
   },
   (navegador) =>
     percorrerTelas(
