@@ -845,12 +845,15 @@
 
 /* O pé do simulado acompanha a questão longa acima da navegação fixa. Na rolagem
    até o fim ele ocupa o próprio lugar, sem tapar a última alternativa. */
-[data-sz-pagina] .kz-jogo[data-tamanho] > .kz-pe-do-jogo {
+[data-sz-pagina] .kz-jogo:is([data-tamanho], [data-sondagem-do-realizador]) > .kz-pe-do-jogo {
   position: sticky;
   z-index: 2;
   bottom: var(--kids-barra);
 }
-[data-sz-pagina] .kz-jogo[data-tamanho] .kz-jogo__corpo :focus-visible {
+[data-sz-pagina]
+  .kz-jogo:is([data-tamanho], [data-sondagem-do-realizador])
+  .kz-jogo__corpo
+  :focus-visible {
   scroll-margin-bottom: calc(var(--kids-barra) + 2 * var(--fx-toque-g) + 2 * var(--fx-vao));
 }
 
@@ -1162,12 +1165,12 @@
   }
 }
 
-/* O rodapé acompanha a borda da janela mesmo quando há poucos cubos no prato. */
-.kz-jogo[data-mecanica="pesos"] {
+/* O palco do simulado e da balança ocupa a altura entre as barras do Kids. */
+.kz-jogo:is([data-mecanica="pesos"], [data-tamanho], [data-sondagem-do-realizador]) {
   min-height: 100dvh;
 }
 @media (width < 64rem) {
-  .kz-jogo[data-mecanica="pesos"] {
+  .kz-jogo:is([data-mecanica="pesos"], [data-tamanho], [data-sondagem-do-realizador]) {
     min-height: calc(100dvh - var(--kids-topo) - var(--kids-barra));
   }
 }

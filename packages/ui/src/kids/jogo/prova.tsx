@@ -733,6 +733,7 @@ export function Teclas({
           type="button"
           aria-label={tecla.rotulo}
           data-tipo={tecla.tipo}
+          data-tecla={tecla.id}
           data-larga={tecla.larga ? '' : undefined}
           disabled={tecla.desligada}
           className="kz-carta kz-tecla"

@@ -407,6 +407,7 @@ test('só com toques: o plano, riscar, conferir por, vou verificar, as duas volt
   // 8 · Duas voltas: "Primeira volta feita" e a segunda só pelas pendentes, na ordem.
   expect(p.tela()).toBe('volta')
   expect(p.tem('Primeira volta feita')).toBe(true)
+  expect(p.container.querySelector('.kz-segunda-volta > .kz-figura')).toBeTruthy()
   expect(p.tem('4 questões ficaram para a segunda volta:')).toBe(true)
   expect(
     [...p.container.querySelectorAll('[data-tela="volta"] .kz-questao')].map((x) =>

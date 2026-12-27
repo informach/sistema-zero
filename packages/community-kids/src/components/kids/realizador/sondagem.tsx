@@ -15,19 +15,19 @@ import type { SondagemDoRealizador } from '@sistemazero/member-shell/components/
 import { CalculadoraDaProva } from '@sistemazero/member-shell/components/activity-library/explorador-simulado/prova/consulta'
 import { useTamanhoDaTela } from '@sistemazero/member-shell/components/activity-library/explorador-simulado/prova/tela'
 import {
-  Balao,
   Botao,
   BotaoComFigura,
   Cartao,
   type CorDeFuncao,
   Escolhas,
+  Figura,
   Grade,
   Janela,
   Ladrilho,
-  Linha,
   Placa,
   Selo,
   Voltar,
+  Zappy,
 } from '@sistemazero/member-shell/components/kids'
 import { ZappyOuvirButton } from '@sistemazero/member-shell/components/zappy-ouvir-button'
 import {
@@ -42,7 +42,6 @@ import {
 } from '@sistemazero/ui/kids/jogo'
 import {
   ArrowLeft,
-  ArrowRight,
   Calculator,
   Check,
   Flag,
@@ -94,11 +93,16 @@ function Alto({
   ouvir,
 }: Readonly<{ pose: 'speaking' | 'happy'; titulo: string; frase: string; ouvir: string }>) {
   return (
-    <Balao largo pose={pose} ouvir={[ouvir]}>
-      <span>{titulo}</span>
-      <br />
-      <span className="kz-apoio">{frase}</span>
-    </Balao>
+    <header className="kz-linha">
+      <Figura>
+        <Zappy pose={pose} />
+      </Figura>
+      <div className="min-w-0 flex-1">
+        <h1 className="kz-titulo">{titulo}</h1>
+        <p className="kz-apoio">{frase}</p>
+      </div>
+      <ZappyOuvirButton textos={[ouvir]} compacto />
+    </header>
   )
 }
 
@@ -170,10 +174,12 @@ export function SondagemDoRealizadorTela({
     setRespostas((antes) => itens.map((_, k) => (k === i ? resposta : antes[k])))
   }
   function seguir() {
+    setVisor('')
     if (i + 1 < itens.length) setI(i + 1)
     else setTela('fim')
   }
   function voltar() {
+    setVisor('')
     if (i === 0) setTela('objetivo')
     else setI(i - 1)
   }
@@ -188,7 +194,9 @@ export function SondagemDoRealizadorTela({
     setIndo(null)
   }
 
-  const contas = <CalculadoraDaProva visor={visor} onVisor={setVisor} />
+  const contas = (
+    <CalculadoraDaProva key={item.question} sondagem visor={visor} onVisor={setVisor} />
+  )
 
   let corpo: ReactNode
   let pe: ReactNode = null
@@ -204,6 +212,7 @@ export function SondagemDoRealizadorTela({
           ouvir={`${pergunta} ${REALIZADOR_OBJECTIVES.map((o) => REALIZADOR_OBJECTIVE_LABELS[o]).join('. ')}.`}
         />
         <Escolhas
+          className="kz-sondagem__objetivos"
           rotulo="Objetivo"
           opcoes={REALIZADOR_OBJECTIVES.map((o) => {
             const [icone, cor] = OBJETIVO[o]
@@ -217,8 +226,9 @@ export function SondagemDoRealizadorTela({
         />
         <Folha titulo="Depois, seis perguntas curtas">
           <p>
-            Cinco iguais para todos e uma do seu objetivo. A calculadora fica à mão e o Ouvir lê a
-            pergunta. “Não sei ainda” é uma resposta válida: só diz por onde começar.
+            Cinco iguais para todos e uma do seu objetivo. A calculadora fica{' '}
+            {tamanho === 'grande' ? 'ao lado' : 'à mão'}. “Não sei ainda” é uma resposta válida: só
+            diz por onde começar.
           </p>
           <span className="kz-linha flex-wrap">
             <Botao papel="seguir" onClick={() => comecar(true)}>
@@ -234,50 +244,60 @@ export function SondagemDoRealizadorTela({
   } else if (tela === 'item') {
     const resposta = respostas[i]
     corpo = (
-      <Folhas divisao={tamanho === 'grande' ? 'abertura' : 'uma'}>
-        <Folha noAlto>
-          <Selo className="self-start">
-            {i === itens.length - 1
-              ? `Do seu objetivo: ${item.topic.toLowerCase()}`
-              : maiuscula(item.topic)}
-          </Selo>
-          <span className="kz-linha">
-            <h2 className="kz-secao min-w-0 flex-1">{item.question}</h2>
-            <ZappyOuvirButton
-              key={item.question}
-              textos={[`${item.question} ${item.options.join('. ')}. Ou: não sei ainda.`]}
-              compacto
+      <Pilha>
+        <Folhas
+          className="kz-sondagem__pergunta"
+          divisao={tamanho === 'grande' ? 'abertura' : 'uma'}
+        >
+          <Folha noAlto>
+            <Selo className="self-start">
+              {i === itens.length - 1
+                ? `Do seu objetivo: ${item.topic.toLowerCase()}`
+                : maiuscula(item.topic)}
+            </Selo>
+            <span className="kz-linha">
+              <h2 className="kz-secao min-w-0 flex-1">{item.question}</h2>
+              <ZappyOuvirButton
+                key={item.question}
+                textos={[`${item.question} ${item.options.join('. ')}. Ou: não sei ainda.`]}
+                compacto
+              />
+            </span>
+            <Alternativas
+              itens={[
+                ...item.options.map((nome, k) => ({
+                  id: String(k),
+                  letra: 'ABCDE'[k],
+                  rotulo: nome,
+                  conteudo: nome,
+                  escolhida: resposta === k,
+                })),
+                {
+                  id: String(NAO_SEI),
+                  letra: '?',
+                  rotulo: 'Não sei ainda',
+                  conteudo: 'Não sei ainda',
+                  escolhida: resposta === NAO_SEI,
+                },
+              ]}
+              onEscolher={(id) => marcar(Number(id))}
             />
-          </span>
-          <Alternativas
-            itens={[
-              ...item.options.map((nome, k) => ({
-                id: String(k),
-                letra: 'ABCDE'[k],
-                rotulo: nome,
-                conteudo: nome,
-                escolhida: resposta === k,
-              })),
-              {
-                id: String(NAO_SEI),
-                rotulo: 'Não sei ainda',
-                conteudo: 'Não sei ainda',
-                escolhida: resposta === NAO_SEI,
-              },
-            ]}
-            onEscolher={(id) => marcar(Number(id))}
-          />
-          <p className="kz-apoio">{SEM_CERTO_OU_ERRADO}</p>
-        </Folha>
-        {tamanho === 'grande' ? (
-          <Folha noAlto titulo="Calculadora">
-            {contas}
             <p className="kz-apoio">
-              Vale fazer a conta, estimar ou usar a calculadora: do jeito que você faria fora daqui.
+              Vale fazer a conta, estimar ou usar a calculadora, do jeito que você faria fora daqui.
             </p>
           </Folha>
-        ) : null}
-      </Folhas>
+          {tamanho === 'grande' ? (
+            <Folha noAlto>
+              <div className="kz-linha flex-wrap justify-between">
+                <h2 className="kz-nome">Calculadora</h2>
+                <span className="kz-apoio">usar é à vontade</span>
+              </div>
+              {contas}
+            </Folha>
+          ) : null}
+        </Folhas>
+        <p className="kz-apoio">{SEM_CERTO_OU_ERRADO}</p>
+      </Pilha>
     )
     pe = (
       <PeDoJogo
@@ -338,9 +358,7 @@ export function SondagemDoRealizadorTela({
                   <p className="flex-1">{text}</p>
                   <Botao
                     papel={eSugerida ? 'seguir' : 'outro'}
-                    icone={ArrowRight}
-                    iconeNoFim
-                    cheio
+                    className="self-start"
                     disabled={indo !== null && indo !== percurso}
                     ocupado={indo === percurso ? 'Abrindo a prova' : false}
                     aria-label={`${eSugerida || !sugerida ? 'Começar por esta' : 'Escolher esta'}: ${title}`}
@@ -354,27 +372,26 @@ export function SondagemDoRealizadorTela({
           })}
         </Grade>
         {semPerguntas ? null : (
-          <Pilha aria-label="O que as suas respostas mostraram">
+          <Folha aria-label="O que as suas respostas mostraram">
             <h2 className="kz-secao">O que as suas respostas mostraram</h2>
             <Grade>
               {itens.map((x, k) => {
                 const [frase, icone, cor] = oQueMostrou(respostas[k], x.answer)
                 return (
-                  <Linha
-                    key={x.question}
-                    icone={icone}
-                    cor={cor}
-                    nome={maiuscula(x.topic)}
-                    frase={frase}
-                  />
+                  <li key={x.question}>
+                    <div className="kz-linha">
+                      <Ladrilho icone={icone} cor={cor} />
+                      <div className="min-w-0">
+                        <strong>{maiuscula(x.topic)}</strong>
+                        <p className="kz-apoio">{frase}</p>
+                      </div>
+                    </div>
+                  </li>
                 )
               })}
             </Grade>
-            <p className="kz-apoio">
-              Fica só com você. O objetivo também ajuda o seu resumo a sugerir onde usar o que você
-              treinou.
-            </p>
-          </Pilha>
+            <p className="kz-apoio">Fica só com você.</p>
+          </Folha>
         )}
       </Pilha>
     )

@@ -9644,6 +9644,66 @@
     text-align: start;
   }
 
+  /* A ilustração ocupa 120 px na prancha da segunda volta. Em telas estreitas,
+     a régua da faixa deixa espaço para a lista de questões pendentes. */
+  .kz-segunda-volta > .kz-segunda-volta__figura {
+    width: 7.5rem;
+    height: 7.5rem;
+  }
+  @container kz-jogo (width < 40rem) {
+    .kz-segunda-volta > .kz-segunda-volta__figura {
+      width: var(--fx-zappy);
+      height: var(--fx-zappy);
+    }
+  }
+
+  /* Sondagem. A pergunta divide a linha com a calculadora só no computador. */
+  [data-sondagem-do-realizador] .kz-sondagem__objetivos {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .kz-sondagem__objetivos .kz-escolha {
+    min-height: calc(var(--fx-toque) + 1.875rem);
+  }
+  @container kz-jogo (width < 40rem) {
+    [data-sondagem-do-realizador] .kz-sondagem__objetivos {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+  .kz-sondagem__pergunta[data-divisao="abertura"] {
+    grid-template-columns: minmax(0, 2fr) minmax(18rem, 1fr);
+  }
+  .kz-sondagem__pergunta .kz-alternativa__letra {
+    border-radius: calc(var(--fx-raio) * 0.5);
+    background: var(--kz-acao-suave);
+    color: var(--sz-action);
+  }
+  .kz-sondagem__pergunta [aria-pressed="true"] > .kz-alternativa__letra {
+    background: var(--sz-action);
+    color: #fff;
+  }
+  [data-sondagem-do-realizador] [data-sugerida] {
+    background: var(--kz-acao-suave);
+    box-shadow:
+      inset 0 0 0 var(--fx-contorno) var(--sz-action),
+      0 var(--fx-relevo) 0 var(--sz-action-step);
+  }
+  [data-calculadora="sondagem"] .kz-teclas {
+    gap: calc(var(--fx-vao) * 0.32);
+  }
+  [data-calculadora="sondagem"] :is(.kz-tecla, .kz-visor) {
+    min-width: var(--fx-toque);
+    background: var(--sz-ground);
+    box-shadow: none;
+  }
+  [data-calculadora="sondagem"] .kz-tecla[data-tipo="sinal"] {
+    background: var(--sz-action);
+    color: #fff;
+  }
+  [data-calculadora="sondagem"] .kz-tecla[data-tecla="="] {
+    background: var(--kz-verde);
+    color: #fff;
+  }
+
   /* A figura da questão e o papel transparente de rabiscar. */
   .kz-riscavel {
     position: relative;
