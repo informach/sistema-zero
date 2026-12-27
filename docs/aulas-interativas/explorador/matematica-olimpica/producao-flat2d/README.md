@@ -193,7 +193,7 @@ O fim do clipe 2 mostra o caso do momento 1 com a cara do jogo que vem logo depo
 | 23 | quadro de repartir | doze maçãs e três pratos vazios |
 | 24 | quadro das partes | a barra de quatro partes iguais. Pintar, apagar e conferir. Depois, destacar as cinco colunas e os dez quadrinhos |
 | 25 | quadro de separar | objetos em cima e sólidos embaixo. Tocar no chapéu e depois no cone. Corrigir um par e conferir |
-| 26 | quadro de separar | cinco figuras misturadas e duas caixas |
+| 26 | separar e copiar na malha | cinco figuras e duas caixas. Depois, contar quatro casas para a direita sem incluir a azul e pintar só a quarta |
 | 27 | quadro de pintar | a malha com a figura azul de um lado da linha |
 | 28 | quadro do relógio | o relógio de ponteiros em 3 horas |
 | 29 | quadro da jarra | a jarra vazia e os dois tipos de copo |

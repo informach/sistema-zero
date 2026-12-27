@@ -9203,7 +9203,7 @@
       "clipe": "video-26-ideia",
       "aula": 26,
       "titulo": "Olhe os lados, não a posição",
-      "duracaoEstimadaS": 61,
+      "duracaoEstimadaS": 98,
       "elenco": ["helena", "dede-crianca"],
       "figurino": {
         "helena": "helena-aula",
@@ -9221,17 +9221,17 @@
       ],
       "planos": [
         {
-          "ancora": "O Dedé pendurou na parede um quadrado de papel, só que de ponta para cima.",
+          "ancora": "Oi!",
           "plano": "conjunto",
           "alvo": "cena"
         },
         {
-          "ancora": "Vamos conferir: quatro lados do mesmo tamanho e quatro cantos retos, como o canto de uma folha.",
+          "ancora": "Vamos conferir.",
           "plano": "detalhe",
           "alvo": "quadrado"
         },
         {
-          "ancora": "Lados paralelos são como dois trilhos: nunca se encontram.",
+          "ancora": "Imagine dois trilhos retos.",
           "plano": "comparacao",
           "alvo": "paralelogramo-e-trapezio"
         },
@@ -9244,19 +9244,19 @@
       ],
       "eventos": [
         {
-          "ancora": "O Dedé pendurou na parede um quadrado de papel, só que de ponta para cima.",
+          "ancora": "Oi!",
           "alvo": "cena",
           "mecanismo": "aparecer",
           "detalhe": "Dedé no quarto olhando um quadrado de papel girado, com um canto para cima. Helena à esquerda."
         },
         {
-          "ancora": "O Dedé pendurou na parede um quadrado de papel, só que de ponta para cima.",
+          "ancora": "Oi!",
           "alvo": "helena",
           "pose": "apresentar",
           "expressao": "curiosa"
         },
         {
-          "ancora": "O Dedé pendurou na parede um quadrado de papel, só que de ponta para cima.",
+          "ancora": "Oi!",
           "alvo": "dede-crianca",
           "pose": "repouso"
         },
@@ -9284,7 +9284,7 @@
           "pose": "pensar"
         },
         {
-          "ancora": "Vamos conferir: quatro lados do mesmo tamanho e quatro cantos retos, como o canto de uma folha.",
+          "ancora": "Vamos conferir.",
           "alvo": "quadrado",
           "mecanismo": "contar",
           "detalhe": "Cada lado acende na contagem; uma folha encosta em cada canto e bate certinho."
@@ -9302,13 +9302,13 @@
           "detalhe": "Os quatro cantos ganham um ponto, um de cada vez."
         },
         {
-          "ancora": "Com três lados, é o triângulo.",
+          "ancora": "Junte três lados retos e feche a figura.",
           "alvo": "triangulo-e-retangulo",
           "mecanismo": "aparecer",
           "detalhe": "O triângulo e o retângulo aparecem, com os lados acesos e os nomes."
         },
         {
-          "ancora": "Lados paralelos são como dois trilhos: nunca se encontram.",
+          "ancora": "Imagine dois trilhos retos.",
           "alvo": "paralelogramo-e-trapezio",
           "mecanismo": "comparar",
           "detalhe": "Os lados paralelos de cada figura acendem na mesma cor, com trilhos ao lado."
@@ -9335,7 +9335,7 @@
       "clipe": "video-26-aplicar",
       "aula": 26,
       "titulo": "Figuras congruentes",
-      "duracaoEstimadaS": 52,
+      "duracaoEstimadaS": 126,
       "elenco": ["helena", "debinha-crianca", "zappy"],
       "figurino": {
         "helena": "helena-aula",
@@ -9345,7 +9345,7 @@
       "objetos": ["papel-quadriculado", "figura-recortada", "figuras-do-jogo"],
       "planos": [
         {
-          "ancora": "Girar uma figura não muda os lados nem os cantos dela.",
+          "ancora": "Lembra do quadrado do Dedé?",
           "plano": "medio",
           "alvo": "ideia-da-parte-1"
         },
@@ -9355,7 +9355,7 @@
           "alvo": "cena"
         },
         {
-          "ancora": "Conto os quadradinhos de cada lado.",
+          "ancora": "No primeiro, vou medir os dois lados que formam o canto reto.",
           "plano": "detalhe",
           "alvo": "triangulos"
         },
@@ -9365,31 +9365,36 @@
           "alvo": "zappy"
         },
         {
-          "ancora": "Não, Zappy: os cantos são iguais, mas os lados são maiores.",
+          "ancora": "Olha o que acontece, Zappy.",
           "plano": "comparacao",
           "alvo": "triangulo-maior"
         },
         {
-          "ancora": "Agora é a sua vez: separe as figuras pela quantidade de lados, mesmo as que estão viradas.",
+          "ancora": "No jogo, toque numa figura e depois no grupo com a quantidade de lados dela.",
           "plano": "medio",
           "alvo": "palco-do-jogo",
           "transicao": "fusao"
         },
         {
-          "ancora": "Por onde você começa a contar os lados?",
+          "ancora": "Comece a contar num canto.",
+          "plano": "detalhe",
+          "alvo": "lados"
+        },
+        {
+          "ancora": "Agora olhe o azul logo abaixo. Em qual casa da segunda linha você vai tocar?",
           "plano": "conjunto",
-          "alvo": "figuras"
+          "alvo": "malha"
         }
       ],
       "eventos": [
         {
-          "ancora": "Girar uma figura não muda os lados nem os cantos dela.",
+          "ancora": "Lembra do quadrado do Dedé?",
           "alvo": "ideia-da-parte-1",
           "mecanismo": "aparecer",
           "detalhe": "O desenho da ideia da parte 1, pequeno, ao lado da Helena."
         },
         {
-          "ancora": "Girar uma figura não muda os lados nem os cantos dela.",
+          "ancora": "Lembra do quadrado do Dedé?",
           "alvo": "helena",
           "pose": "apresentar",
           "expressao": "satisfeita"
@@ -9424,13 +9429,13 @@
           "pose": "pensar"
         },
         {
-          "ancora": "Conto os quadradinhos de cada lado.",
+          "ancora": "No primeiro, vou medir os dois lados que formam o canto reto.",
           "alvo": "triangulos",
           "mecanismo": "mover",
           "detalhe": "Os lados acendem na contagem; um triângulo gira e cobre o outro."
         },
         {
-          "ancora": "Figuras iguais em lados e cantos são congruentes.",
+          "ancora": "Mesmo formato e mesmo tamanho.",
           "alvo": "triangulos-iguais",
           "mecanismo": "contorno",
           "detalhe": "Os dois triângulos iguais ganham a mesma cor."
@@ -9441,37 +9446,49 @@
           "pose": "falando"
         },
         {
-          "ancora": "Não, Zappy: os cantos são iguais, mas os lados são maiores.",
+          "ancora": "Olha o que acontece, Zappy.",
           "alvo": "triangulo-maior",
           "mecanismo": "comparar",
           "detalhe": "O triângulo maior cobre o menor e sobra papel em volta."
         },
         {
-          "ancora": "Não, Zappy: os cantos são iguais, mas os lados são maiores.",
+          "ancora": "Olha o que acontece, Zappy.",
           "alvo": "zappy",
           "pose": "pensando"
         },
         {
-          "ancora": "Agora é a sua vez: separe as figuras pela quantidade de lados, mesmo as que estão viradas.",
+          "ancora": "No jogo, toque numa figura e depois no grupo com a quantidade de lados dela.",
           "alvo": "palco-do-jogo",
           "mecanismo": "troca-estado",
           "detalhe": "Fusão para o palco do jogo da aula 26: cinco figuras misturadas e duas caixas."
         },
         {
-          "ancora": "Agora é a sua vez: separe as figuras pela quantidade de lados, mesmo as que estão viradas.",
+          "ancora": "No jogo, toque numa figura e depois no grupo com a quantidade de lados dela.",
           "alvo": "helena",
           "pose": "apresentar",
           "expressao": "curiosa"
         },
         {
-          "ancora": "Por onde você começa a contar os lados?",
+          "ancora": "Comece a contar num canto.",
+          "alvo": "lados",
+          "mecanismo": "comparar",
+          "detalhe": "Percorrer o quadrado e comparar trapézio, paralelogramo e retângulo."
+        },
+        {
+          "ancora": "Na outra rodada, copie a figura azul quatro casas pra direita.",
+          "alvo": "casas",
+          "mecanismo": "mover",
+          "detalhe": "Percorrer quatro casas à direita na primeira linha. Pintar a quarta e desfazer um toque extra."
+        },
+        {
+          "ancora": "Agora olhe o azul logo abaixo. Em qual casa da segunda linha você vai tocar?",
           "alvo": "helena",
           "pose": "escuta",
           "expressao": "curiosa",
           "pausaS": 3
         }
       ],
-      "terminaEm": "as cinco figuras do jogo misturadas, longe das duas caixas"
+      "terminaEm": "a figura azul e a primeira casa da cópia, com a segunda linha em destaque"
     },
     {
       "clipe": "video-27-ideia",

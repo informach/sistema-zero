@@ -1566,7 +1566,9 @@ export function Pistas({
   )
 }
 export function QuadroSeparar({ q, v, travado, parado, marks, mudar }: PropsDoQuadro<'separar'>) {
+  const lados = q.destinos.length === 2 && q.destinos.every((d) => d.texto?.endsWith(' lados'))
   const solidos = q.unico && q.destinos.every((destino) => destino.figura && destino.texto)
+  const compacto = solidos || lados
   const compras =
     q.itens.length === 2 &&
     q.itens.some((i) => i.texto === 'caderno') &&
@@ -1596,9 +1598,9 @@ export function QuadroSeparar({ q, v, travado, parado, marks, mudar }: PropsDoQu
         className={cn('cursor-pointer border-0 p-2', marks.has(`item-${i}`) && 'fg-wrong')}
         style={{
           ...drag.bind(String(i), travado).style,
-          minWidth: solidos ? 52 : compras ? 58 : 76,
+          minWidth: compacto ? 52 : compras ? 58 : 76,
           minHeight: 64,
-          padding: compras || solidos ? 4 : undefined,
+          padding: compras || compacto ? 4 : undefined,
           borderRadius: 18,
           touchAction: 'none',
           background: naMao ? COR.amareloClaro : '#fff',
@@ -1624,7 +1626,7 @@ export function QuadroSeparar({ q, v, travado, parado, marks, mudar }: PropsDoQu
             {item.texto}
           </span>
         ) : (
-          <DesenhoDoItem item={item} lado={solidos ? 54 : 64} />
+          <DesenhoDoItem item={item} lado={compacto ? 54 : 64} />
         )}
       </button>
     )
@@ -1669,11 +1671,13 @@ export function QuadroSeparar({ q, v, travado, parado, marks, mudar }: PropsDoQu
       ) : null}
       <div
         className={
-          solidos
-            ? q.destinos.length === 4
-              ? 'grid w-full grid-cols-2 gap-2 sm:grid-cols-4'
-              : 'grid w-full grid-cols-3 gap-1'
-            : 'flex w-full flex-wrap items-stretch justify-center gap-3'
+          lados
+            ? 'grid w-full max-w-[668px] grid-cols-2 gap-2'
+            : solidos
+              ? q.destinos.length === 4
+                ? 'grid w-full grid-cols-2 gap-2 sm:grid-cols-4'
+                : 'grid w-full grid-cols-3 gap-1'
+              : 'flex w-full flex-wrap items-stretch justify-center gap-3'
         }
       >
         {q.destinos.map((destino, d) => (
@@ -1683,7 +1687,7 @@ export function QuadroSeparar({ q, v, travado, parado, marks, mudar }: PropsDoQu
             data-fg-drop={d}
             // Cinco lugares em fila (anteontem… depois de amanhã) cabem no tablet em pé.
             className={
-              solidos
+              compacto
                 ? 'relative flex min-w-0 flex-1 flex-col items-center justify-start gap-1 p-1'
                 : compras
                   ? 'flex min-w-0 flex-1 flex-col items-center gap-1 p-1'
@@ -1706,7 +1710,7 @@ export function QuadroSeparar({ q, v, travado, parado, marks, mudar }: PropsDoQu
               className={cn(
                 'flex min-h-14 w-full cursor-pointer items-center justify-center border-0 p-2',
                 // O espaço vazio sob o desenho também recebe o objeto selecionado.
-                solidos &&
+                compacto &&
                   mao !== null &&
                   !v.includes(d) &&
                   "after:absolute after:inset-0 after:content-['']",
@@ -1732,7 +1736,7 @@ export function QuadroSeparar({ q, v, travado, parado, marks, mudar }: PropsDoQu
             <div
               className={cn(
                 'flex flex-wrap items-center justify-center gap-2',
-                solidos ? 'min-h-16' : 'min-h-20',
+                compacto ? 'min-h-16' : 'min-h-20',
               )}
             >
               {v.flatMap((onde, i) => (onde === d ? [peca(i)] : []))}
@@ -2002,6 +2006,17 @@ export function QuadroMalha({ q, v, travado, marks, mudar }: PropsDoQuadro<'malh
                 background: cheio && !furo ? cor : 'transparent',
               }}
             >
+              {posto && !furo && marks.has(`malha-${i}`) ? (
+                <svg aria-hidden="true" className="w-1/2" viewBox="0 0 24 24">
+                  <path
+                    d="M5 5L19 19M5 19L19 5"
+                    fill="none"
+                    stroke="white"
+                    strokeWidth="4"
+                    strokeLinecap="round"
+                  />
+                </svg>
+              ) : null}
               {cheio && furo ? (
                 <span
                   style={{

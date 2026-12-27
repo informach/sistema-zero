@@ -561,7 +561,7 @@ export const X5_AULAS: AulasExploradorDoGrupo = {
   // E26 · Figuras planas e figuras iguais
   26: [
     {
-      prompt: 'Separe as figuras pela quantidade de lados.',
+      prompt: 'Toque na figura e depois em 3 lados ou 4 lados.',
       hints: [
         'Passe o dedo em volta e conte os lados.',
         'Lados paralelos são como trilhos: nunca se encontram.',
@@ -582,7 +582,7 @@ export const X5_AULAS: AulasExploradorDoGrupo = {
         'Isso! O trapézio tem só um par de lados paralelos. O paralelogramo e o retângulo têm dois.',
         {
           certo: [1, 0, 1, 1, 0],
-          depois: 'Qual tem só um par de lados paralelos?',
+          depois: 'Qual figura tem só um par de lados paralelos?',
           cartas: [
             ['trapézio', ''],
             ['paralelogramo', 'Ele tem dois pares de lados paralelos.'],
@@ -592,12 +592,12 @@ export const X5_AULAS: AulasExploradorDoGrupo = {
       ),
     },
     {
-      prompt: 'Copie a figura azul 4 casas para a direita, sem mudar nada nela.',
+      prompt: 'Copie a figura azul 4 casas para a direita. Toque para pintar ou apagar.',
       hints: [
-        'Escolha uma casa azul e conte 4 para a direita. Faça o mesmo com as outras.',
+        'Comece na casa azul de cima. A casa branca ao lado é a primeira. Conte até 4 e pinte só a quarta.',
         'O tamanho e os cantos continuam iguais.',
       ],
-      rever: 'No vídeo: figuras iguais em lados e cantos são congruentes.',
+      rever: 'No vídeo: mesmo formato e mesmo tamanho. Dizemos que as figuras são congruentes.',
       ...rodadaDoAno(
         {
           tipo: 'malha',
@@ -609,7 +609,7 @@ export const X5_AULAS: AulasExploradorDoGrupo = {
         },
         'Isso! Mesmos lados e mesmos cantos: as figuras são congruentes.',
         {
-          depois: 'As duas têm lados e cantos iguais. Como se chamam?',
+          depois: 'As duas figuras têm o mesmo formato e tamanho. Como se chamam?',
           cartas: [
             ['congruentes', ''],
             ['paralelas', 'Paralelos são os lados que nunca se encontram.'],

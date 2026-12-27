@@ -4,6 +4,7 @@ import type { QuadroDoAno } from '@sistemazero/core/activity-games'
 import type { ReactNode } from 'react'
 import { cn } from '../../../../lib/cn'
 import { ZappyOuvirButton } from '../../../zappy-ouvir-button'
+import { FiguraDoAno } from './ano-figuras'
 import {
   CenaDoCartao,
   type PropsDoQuadro,
@@ -98,6 +99,14 @@ export function AulaExpAno({
           aria-label="Respostas"
         >
           {cartas.map((texto, i) => {
+            const figura =
+              texto === 'trapézio'
+                ? 'trapezio'
+                : texto === 'paralelogramo'
+                  ? 'paralelogramo'
+                  : texto === 'retângulo'
+                    ? 'retangulo'
+                    : null
             const on = play.resposta === i
             const ruim = on && marks.has(`carta-${i}`)
             const boa = on && feito
@@ -119,7 +128,7 @@ export function AulaExpAno({
                   padding: precos ? '7px' : '10px 20px',
                   border: 0,
                   borderRadius: 24,
-                  fontSize: precos ? 20 : texto.length > 14 ? 24 : 34,
+                  fontSize: figura ? 21 : precos ? 20 : texto.length > 14 ? 24 : 34,
                   cursor: 'pointer',
                   color: COR.tinta,
                   background: boa
@@ -132,7 +141,14 @@ export function AulaExpAno({
                   boxShadow: boa ? SOMBRA_CERTO : ruim ? SOMBRA_ERRADO : SOMBRA_BOTAO,
                 }}
               >
-                {texto}
+                {figura ? (
+                  <span className="flex items-center justify-center gap-2 sm:flex-col">
+                    <FiguraDoAno nome={figura} lado={48} />
+                    {texto}
+                  </span>
+                ) : (
+                  texto
+                )}
               </button>
             )
           })}
