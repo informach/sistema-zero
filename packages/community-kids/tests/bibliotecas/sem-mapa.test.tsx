@@ -141,6 +141,22 @@ describe('a biblioteca sem mapa', () => {
 })
 
 describe('diagnósticos e simulados', () => {
+  test('Faísca mostra só os cartões liberados e conserva a revisão e a biblioteca', async () => {
+    responder(() =>
+      Response.json({
+        items: [{ ...prova, title: 'Avaliação reservada · Educação financeira' }],
+        next: null,
+      }),
+    )
+    render(<ListaDeAvaliacoes libraryId={LIB} subjectKey="ana" />, { wrapper: naFaixa('faisca') })
+    const comecar = await screen.findByRole('link', { name: 'Começar: Educação financeira' })
+    expect(comecar.getAttribute('href')).toBe(
+      `/bibliotecas/atividade/${id(1)}?revisao=${id(51)}&biblioteca=${LIB}`,
+    )
+    expect(screen.queryByRole('link', { name: 'Começar: Matemática' })).toBeNull()
+    expect(screen.getByText('Sem pressa. Pode errar, eu ajudo!')).toBeDefined()
+  })
+
   test('a linha diz quantas questões, quanto tempo e se já viu os problemas', async () => {
     responder(() => Response.json({ items: [prova], next: null }))
     render(<ListaDeAvaliacoes libraryId={LIB} subjectKey="ana" />, { wrapper: naFaixa('inventor') })

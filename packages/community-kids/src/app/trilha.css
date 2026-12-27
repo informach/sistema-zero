@@ -767,3 +767,32 @@
     padding: 0.5rem;
   }
 }
+
+/* Os mapas são capas decorativas. O link e a leitura pertencem a cada avaliação. */
+.kz-avaliacoes-faisca {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: calc(var(--fx-vao) * 0.8);
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+.kz-avaliacoes-faisca > .kz-carta {
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--fx-vao) * 0.6);
+  padding: 1rem 1rem 1.375rem;
+}
+.kz-avaliacoes-faisca > li > img {
+  width: 100%;
+  height: auto;
+  border-radius: var(--fx-raio);
+}
+.kz-avaliacoes-faisca .kz-botao {
+  margin-top: auto;
+}
+@media (width < 52rem) {
+  .kz-avaliacoes-faisca {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
