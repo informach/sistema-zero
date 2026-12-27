@@ -205,3 +205,26 @@ describe('em texto', () => {
     expect(html).toContain('data-estado="falando"')
   })
 })
+
+test('no impedimento, Ouvir acompanha o recado da criança e sobe para a barra do jovem', () => {
+  for (const faixa of ['Construtor', 'Inventor', 'Arquiteto', 'Visionário', 'Realizador']) {
+    const texto = telaDoJogo({
+      onde: { ...JOGO.onde, faixa },
+      nome: JOGO.nome,
+      voltar: JOGO.voltar,
+      impedimento: {
+        titulo: 'Este jogo ainda não abre',
+        motivo: 'Volte ao mapa.',
+        zappy: 'rosto.webp',
+        ouvir: { liga: { id: 'voz' } },
+        acoes: [{ nome: 'Voltar ao mapa', papel: 'outro', icone: 'mapa', liga: { id: 'retorno' } }],
+      },
+    })
+    expect(texto).toContain('role="alert"')
+    expect(texto).toContain('id="retorno"')
+    expect(texto.match(/id="voz"/g)).toHaveLength(1)
+    expect(texto.indexOf('id="voz"') > texto.indexOf('Este jogo ainda não abre')).toBe(
+      ['Construtor', 'Inventor'].includes(faixa),
+    )
+  }
+})

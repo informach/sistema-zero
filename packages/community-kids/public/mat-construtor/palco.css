@@ -29,6 +29,9 @@
   min-width: 0;
   height: max(100%, 33rem);
 }
+#tela:has(.kz-impedimento) {
+  height: 100%;
+}
 #tela > .kz-jogo {
   height: 100%;
 }

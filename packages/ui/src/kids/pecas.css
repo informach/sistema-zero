@@ -3760,6 +3760,25 @@
     width: 100%;
     max-width: 62rem;
   }
+  .kz-palco__frente:has(> .kz-impedimento) {
+    min-height: 0;
+  }
+  .kz-no-lugar.kz-impedimento {
+    min-height: 0;
+    padding-inline: 0;
+  }
+  .kz-impedimento > .kz-recado {
+    max-width: 57.5rem;
+  }
+  @media (width < 40rem) and (height < 40rem) {
+    .kz-impedimento > .kz-recado {
+      gap: calc(var(--fx-vao) * 0.6);
+      padding: var(--fx-vao);
+    }
+    .kz-impedimento .kz-recado .kz-figura {
+      --kz-vezes: 0.85;
+    }
+  }
   /* A aula retomando: sair e o nome dela em cima, e a espera na área toda. */
   .kz-retomada {
     display: flex;
@@ -9223,6 +9242,17 @@
     width: max-content;
     max-width: calc(100% - var(--fx-vao));
     translate: -50% 0;
+  }
+
+  /* Se a pergunta ocupar o celular inteiro, o aviso de versão ficaria fora da tela. */
+  @media (width < 40rem) {
+    .kz-palco--novidade > .kz-aviso {
+      position: fixed;
+      top: auto;
+      bottom: var(--fx-vao);
+      pointer-events: none;
+      font-size: var(--fx-apoio);
+    }
   }
 
   .kz-linhas-do-adulto {

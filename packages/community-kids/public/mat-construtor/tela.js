@@ -14,6 +14,7 @@ const tela = {
   /** O que o botão principal diz: `{ nome, papel, icone }`. */
   acao: null,
   conferindo: false,
+  impedimento: null,
   /** Depois da terceira estrela: a festa no lugar do palco. */
   fim: false,
   aviso: null,
@@ -232,6 +233,7 @@ const jeitoDoZappy = () =>
 /** Põe na tela o que mudou. O palco fica como está: quem mexe nele é o jogo. */
 function pintar() {
   if (game < 0 || get('play').hidden) return
+  if (tela.impedimento) return mostrarImpedimento(tela.impedimento)
   const { exemplo, resposta } = tela
   const falha = resposta?.tipo === 'falha' && !exemplo
   const recado = tela.conferindo ? 'Estou conferindo.' : falha ? resposta.texto : null
@@ -305,7 +307,10 @@ function pintar() {
     }),
   )
   const vaga = get('tela').querySelector('article[data-fica]')
-  if (vaga && vaga !== palco) vaga.replaceWith(palco)
+  if (vaga && vaga !== palco) {
+    palco.hidden = false
+    vaga.replaceWith(palco)
+  }
 }
 
 /** A primeira vez no jogo: o convite, e o exemplo numa tela pequena. */
@@ -565,17 +570,107 @@ function menu() {
 }
 /** Um jogo vai aparecer: a festa do fim e o exemplo saem, e o palco volta. */
 function abrirTela() {
+  tela.impedimento = null
   Object.assign(tela, { resposta: null, fim: false, aviso: null, conferindo: false })
   if (!get('play').hidden) return pintar()
   get('play').hidden = false
   send({ type: 'jogo' })
   pintar()
 }
+
+// O palco continua montado para que a volta ao mapa não destrua o que foi feito.
+function mostrarImpedimento(tipo) {
+  const mudou = tipo === 'mudou'
+  const crianca = ['Construtor', 'Inventor'].includes(moldura.onde.faixa)
+  const titulo = mudou ? 'Este jogo foi trocado por um novo' : 'Este jogo ainda não abre'
+  const motivo = mudou
+    ? 'As suas estrelas continuam guardadas.'
+    : crianca
+      ? 'Chame um adulto para ver isso com você.'
+      : 'Ele não está liberado para você agora.'
+  tela.leituraDoImpedimento = `${titulo}. ${motivo}`
+  const acoes = []
+  if (!mudou && crianca)
+    acoes.push({
+      nome: 'Chamar um adulto',
+      papel: 'adulto',
+      icone: 'adulto',
+      liga: { onclick: 'chamarNoJogo()' },
+    })
+  acoes.push(
+    mudou ? { ...VOLTAR_AO_MAPA, nome: 'Ir para o mapa', papel: 'seguir' } : VOLTAR_AO_MAPA,
+  )
+  if (get('tela').contains(palco)) {
+    palco.hidden = true
+    get('play').append(palco)
+  }
+  moldura.por(
+    get('tela'),
+    moldura.tela({
+      onde: moldura.onde,
+      nome: games[game][0],
+      lugar: lugarDoJogo(),
+      voltar: { liga: { id: 'back', onclick: 'menu()' }, rotulo: 'Voltar ao mapa' },
+      adulto: {
+        liga: { id: 'adultButton', onclick: 'adult()' },
+        registro: moldura.onde.faixa === 'Realizador',
+      },
+      impedimento: {
+        titulo,
+        motivo,
+        zappy: moldura.imagens.zappy.thinking,
+        acoes,
+        ouvir: ouvir('lerImpedimento()'),
+      },
+    }),
+  )
+}
+function lerImpedimento() {
+  if (tela.impedimento) send({ type: 'narrate', text: tela.leituraDoImpedimento })
+}
+function chamarNoJogo() {
+  abrirJanela({
+    titulo: 'Chame um adulto',
+    simbolo: { rosto: moldura.imagens.helena },
+    conteudo: [{ cru: '<p>Um adulto vai ver com você.</p>' }],
+    acoes: [
+      {
+        nome: 'Um adulto está aqui',
+        papel: 'seguir',
+        icone: 'adulto',
+        liga: { onclick: 'library.close()' },
+      },
+    ],
+  })
+}
+const VERSAO_NOVA = {
+  icone: 'info',
+  texto: 'Este jogo ganhou uma versão nova. Você continua nesta, com tudo o que já fez.',
+}
+const versoesVistas = new Set()
+function avisarDaVersao() {
+  if (versoesVistas.has(game)) return
+  versoesVistas.add(game)
+  const aviso = { ...VERSAO_NOVA }
+  tela.aviso = aviso
+  pintar()
+  setTimeout(() => {
+    if (tela.aviso !== aviso) return
+    tela.aviso = null
+    pintar()
+  }, 6000)
+}
 /** O que chega da plataforma depois da primeira mensagem. */
 function receber({ data }) {
   if (data?.type === 'jogar') abrirJogo(data.jogo + 1)
   else if (data?.type === 'storageUnavailable') storageUnavailable()
   else if (data?.error && tela.conferindo) {
+    if (data.impedimento === 'mudou' || data.impedimento === 'fechado') {
+      tela.impedimento = data.impedimento
+      travar(false)
+      get('back')?.focus()
+      return
+    }
     // Um envio sem confirmação não corrige a rodada. A resposta e a montagem ficam para o reenvio.
     tela.resposta = {
       tipo: 'falha',
@@ -586,7 +681,10 @@ function receber({ data }) {
           : 'Não consegui guardar. Toque em Conferir de novo.',
     }
     travar(false)
-  } else if (data?.type !== 'janela') result(data)
+  } else if (data?.type !== 'janela') {
+    result(data)
+    if (data?.novaVersao && !data.error && !tela.fim) avisarDaVersao()
+  }
 }
 const abrirJogo = (numero) => {
   const jogo = numero - 1

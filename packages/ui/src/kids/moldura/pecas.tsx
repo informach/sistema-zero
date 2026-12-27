@@ -1,5 +1,5 @@
 import type { ReactNode } from 'react'
-import { AvisoCurto } from '../avisos'
+import { AvisoCurto, Recado } from '../avisos'
 import { Placa } from '../biblioteca'
 import { Balao } from '../fala'
 import { AberturaDoJogo, NomesDasRodadas, Telinha } from '../jogo/abertura'
@@ -116,6 +116,14 @@ export type Jogo = {
   }
   /** O lugar desenhado atrás das peças. */
   lugar?: LugarDoPalco
+  /** A partida não pode seguir. A placa, o fundo e a volta ao mapa continuam no lugar. */
+  impedimento?: {
+    titulo: string
+    motivo: string
+    zappy: string
+    ouvir?: BotaoDeOuvir
+    acoes: readonly BotaoDoJogo[]
+  }
   /** As peças do jogo. */
   palco?: string
   /** No lugar das peças, a festa do fim. */
@@ -199,6 +207,7 @@ export function TelaDeUmJogo({
   adulto,
   fala,
   lugar,
+  impedimento,
   palco,
   fim,
   abertura,
@@ -212,6 +221,8 @@ export function TelaDeUmJogo({
 }: Jogo) {
   const { abrir, fechada } = rodadas ?? {}
   const [materia, cor] = MATERIA[onde.materia]
+  const lerNaBarra = ['Arquiteto', 'Visionário', 'Realizador'].includes(onde.faixa)
+  const ler = impedimento?.ouvir ? <BotaoOuvir {...impedimento.ouvir} /> : null
   const apoio: ApoioDoJogo | undefined = apoios.length
     ? (lugar) =>
         apoios.map((botao) => (
@@ -285,6 +296,7 @@ export function TelaDeUmJogo({
               disabled={adulto.desligado}
             />
           ) : null}
+          {lerNaBarra ? ler : null}
         </BarraDoJogo>
       }
       fala={abertura ? null : balao}
@@ -318,9 +330,25 @@ export function TelaDeUmJogo({
           lugar={lugar}
         />
       ) : null}
-      {palco === undefined ? null : (
+      {impedimento ? (
+        <Palco lugar={lugar}>
+          <div className="kz-no-lugar kz-impedimento">
+            <Recado
+              falha
+              titulo={impedimento.titulo}
+              figura={<img src={impedimento.zappy} alt="" />}
+              figuraEhZappy
+              ouvir={lerNaBarra ? null : ler}
+              acoes={impedimento.acoes.map((botao) => <UmBotao key={botao.nome} botao={botao} />)}
+            >
+              {impedimento.motivo}
+            </Recado>
+          </div>
+        </Palco>
+      ) : palco === undefined ? null : (
         <Palco
           lugar={lugar}
+          className={aviso?.icone === 'info' ? 'kz-palco--novidade' : undefined}
           solto={solto}
           aviso={
             aviso ? (

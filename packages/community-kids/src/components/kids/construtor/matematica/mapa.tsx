@@ -15,7 +15,7 @@ import {
   mathLibraryName,
   nivelDaMatematica,
 } from './tela'
-import { connect, constructorLevel } from './tentativas'
+import { connect, constructorLevel, impedimentoDoJogo } from './tentativas'
 
 export function ConstructorMap({
   libraryId: library,
@@ -134,11 +134,12 @@ export function ConstructorMap({
           if (result.lab) labs.set(data.id, result.lab)
           channel.port1.postMessage({
             passed: result.passed,
+            novaVersao: result.novaVersao,
             feedback: result.feedback,
             lab: !!result.lab,
           })
-        } catch {
-          channel.port1.postMessage({ error: true })
+        } catch (erro) {
+          channel.port1.postMessage({ error: true, impedimento: impedimentoDoJogo(erro) })
         } finally {
           busy = false
         }

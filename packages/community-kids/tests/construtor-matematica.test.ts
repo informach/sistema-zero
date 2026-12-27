@@ -9,11 +9,13 @@ import {
   materializeActivityManifestContent,
   parseActivityManifestJson,
 } from '@sistemazero/core/activity-manifests'
+import { ActivityRequestError } from '@sistemazero/member-shell/components/activity-library/activity-player-api'
 import cases from '../src/components/kids/construtor/matematica/casos.json'
 import intermediate from '../src/components/kids/construtor/matematica/intermediario.json'
 import {
   answerState,
   connect,
+  impedimentoDoJogo,
   isConstructorLibrary,
   possibleConstructorLibrary,
 } from '../src/components/kids/construtor/matematica/tentativas'
@@ -153,6 +155,7 @@ test('a licença e a revisão vêm do catálogo. Um erro e um acerto usam a mesm
     commands.push(command)
     return Response.json({
       ...view,
+      revisionWithdrawn: commands.length === 3,
       attempt: { ...view.attempt, version: view.attempt.version + commands.length },
       interactions: [
         {
@@ -175,7 +178,10 @@ test('a licença e a revisão vêm do catálogo. Um erro e um acerto usam a mesm
     const api = await connect(ids.library, [item], new AbortController().signal)
     const answer = { id: 0, answer: '6', pieces: [], helped: true }
     expect((await api.submit(answer)).passed).toBe(false)
-    expect((await api.submit({ ...answer, answer: '12' })).passed).toBe(true)
+    expect(await api.submit({ ...answer, answer: '12' })).toMatchObject({
+      passed: true,
+      novaVersao: true,
+    })
     expect(commands).toHaveLength(3)
     expect(commands[0]).toMatchObject({
       revisionId: ids.revision,
@@ -323,4 +329,16 @@ test('ao reabrir o mapa, só o laboratório individual ativo da biblioteca volta
   } finally {
     globalThis.fetch = before
   }
+})
+
+test('uma falha transitória não fecha nem substitui o jogo', () => {
+  const motivo = (code: string, status: number) =>
+    impedimentoDoJogo(new ActivityRequestError(status, code, ''))
+  expect(motivo('ACTIVITY_ACCESS_DENIED', 403)).toBe('fechado')
+  expect(motivo('ACTIVITY_REVISION_WITHDRAWN', 410)).toBe('mudou')
+  expect(motivo('ACTIVITY_REVISION_NOT_CURRENT', 409)).toBe('mudou')
+  expect(motivo('ACTIVITY_ACCESS_UNAVAILABLE', 503)).toBeNull()
+  expect(motivo('NETWORK', 0)).toBeNull()
+  expect(motivo('ATTEMPT_VERSION_CONFLICT', 409)).toBeNull()
+  expect(impedimentoDoJogo(new Error())).toBeNull()
 })

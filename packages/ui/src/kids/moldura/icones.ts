@@ -10,6 +10,7 @@ import {
   FlaskConical,
   Folder,
   HandHeart,
+  Info,
   Map as Mapa,
   MessageCircle,
   Music,
@@ -30,6 +31,7 @@ import type { Icone } from '../tipos'
 export const ICONES = {
   adulto: Users,
   ajudar: HandHeart,
+  info: Info,
   aprender: Target,
   baixar: Download,
   calculadora: Calculator,
