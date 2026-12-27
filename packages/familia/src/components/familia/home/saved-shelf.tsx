@@ -21,7 +21,7 @@ export function SavedShelf({ courses }: { courses: readonly LearnCourse[] }) {
       count={visible.length}
       action={
         <Link
-          href="/aprender?aba=minha-lista"
+          href="/aprender?acesso=lista#todos-os-cursos"
           prefetch={false}
           className="inline-flex min-h-11 items-center font-bold text-(--link) no-underline hover:underline"
         >

@@ -1328,12 +1328,9 @@ sentido de hoje: este app.
 Tela de referência: `docs/propostas/sistema-zero-familia-2026-12-03/telas/aprender.jpg`. A página
 (`app/(app)/aprender/page.tsx`) lê Meus cursos, o catálogo e a lista (`listSavedCoursesReadonly`,
 `GET /members/courses/saved`) e entrega tudo ao `LearnCatalog` (`components/familia/learn/`).
-- **Abas** (`?aba=`, `readLearnTab` em `lib/learn-shelves.ts`): todas as trilhas, uma por trilha
-  com curso publicado (hoje Jogos 2D e 3D, `summarizeTrack`) e Minha lista. Aba desconhecida = todas.
-- **Busca no alto**, no MESMO `useCatalogFilters` dos filtros de "Todos os cursos" (`?q=` com
-  espera, `?acesso=&ordem=` na hora): com busca, as abas e as prateleiras saem e ficam os resultados.
-  O `CatalogFilterBar` perdeu o campo de busca. O hook e o `applyCatalogSort` ficaram genéricos
-  (`T extends CatalogCourseView`) para o `progress` atravessar o filtro.
+- O catálogo de adultos usa `useFiltrosDosCursos`. Busca por título ou subtítulo sem distinguir
+  acentos, acesso e ordem são locais e ficam na URL. `?aba=minha-lista` continua abrindo a lista.
+  O nível infantil e o filtro legado de bloqueados não restringem a opção Todos.
 - **Aba de todas**: "Continue assistindo" (`continueWatching`: começado, não concluído, com acesso e
   sem a trava da Jornada), "Minha lista" (`savedShelf`, na ordem da lista, casada por `courseId`;
   salvo que o catálogo não mostra mais fica de fora), uma prateleira por trilha ("Ver trilha" →
