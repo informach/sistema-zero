@@ -74,8 +74,19 @@ export interface GameKitNativePresentation {
   dispose(): void
 }
 export interface GameKitNativeCampaign {
-  stages(): readonly Readonly<{ id: string; width: number; height: number }>[]
+  /** As fases com as peças como o projeto definiu (a partida acha nelas os blocos que tira). */
+  stages(): readonly Readonly<{
+    id: string
+    width: number
+    height: number
+    tiles: readonly string[]
+  }>[]
   show(index: number): boolean
+  /**
+   * Troca uma peça do cenário da fase mostrada, só entre vazio, bloco de prêmio e tijolo: o bloco
+   * que a cabeçada tirou na partida (MP-35). Fora da fase ou outra peça, nada muda (`false`).
+   */
+  setTile(column: number, row: number, tile: string): boolean
   hide(): void
 }
 /** Instalado pelo bootstrap oficial antes do motor e retirado antes do código autoral. */

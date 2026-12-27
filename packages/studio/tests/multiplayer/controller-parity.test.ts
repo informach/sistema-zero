@@ -1,9 +1,10 @@
 /**
- * `controller-parity` (MP-35, lotes C e C2 do passo 3): a trajetória do herói no kernel com a
- * aventura compilada é a da campanha individual do motor real, com as mesmas fases e as mesmas
- * entradas, a menos de 1 px da fase em todos os ticks dos oito trechos (controle; contato: pouso,
- * borda e quina; e a carona na plataforma móvel, medida em relação a ela), nos três modos. Ver
- * `controllerParity.ts`.
+ * `controller-parity` (MP-35, lotes C e C2 do passo 3, e as peças de 27/12/2026): a trajetória do
+ * herói no kernel com a aventura compilada é a da campanha individual do motor real, com as mesmas
+ * fases e as mesmas entradas, a menos de 1 px da fase em todos os ticks dos quinze trechos
+ * (controle, com o corte, o buffer e o correr; contato: pouso, borda e quina; a carona na
+ * plataforma móvel, medida em relação a ela; e as peças: água, escada, plataforma de passar por
+ * baixo e bloco de prêmio), nos três modos. Ver `controllerParity.ts`.
  */
 
 import { describe, expect, test } from 'bun:test'
@@ -43,7 +44,21 @@ describe('controller-parity do Jogo 2D Avançado', () => {
         'contato',
         'contato',
         'carona',
+        'controle',
+        'controle',
+        'controle',
+        'peca',
+        'peca',
+        'peca',
+        'peca',
       ])
+      // O bloco de prêmio deu uma moeda nas duas pontas; nos outros trechos, nenhuma.
+      for (const segment of report.segments)
+        expect(segment.coins, segment.name).toEqual(
+          segment.name === 'bloco-de-premio'
+            ? { campaign: 1, kernel: 1 }
+            : { campaign: 0, kernel: 0 },
+        )
       expect(report.passed).toBe(true)
     }, 120_000)
 })

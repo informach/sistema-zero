@@ -19,7 +19,14 @@ import { projectSourceKey } from '../../../state/projectSourceKey'
 import { findExtension } from '../../index'
 import { type AdapterSupport, isEngineHomologated } from '../adapterSupport'
 import { GAME_2D_PRESENTATION } from '../adapters/game2d'
-import { CAMPAIGN_APPEARANCE, isCampaignScenery } from '../adapters/game2dAdvancedCampaignIds'
+import {
+  CAMPAIGN_APPEARANCE,
+  CAMPAIGN_FORM_COLORS,
+  CAMPAIGN_FORM_FIELD,
+  CAMPAIGN_HERO_DEFINITION,
+  CAMPAIGN_TILE_BLOCKS,
+  isCampaignScenery,
+} from '../adapters/game2dAdvancedCampaignIds'
 import { GAME_2D_ADVANCED_PRESENTATION } from '../adapters/game2dAdvancedPhysics'
 import type { Game2dReplicaAppearance } from '../adapters/game2dRuntimeBridge'
 import { GAME_3D_ADVANCED_PRESENTATION } from '../adapters/game3dAdvancedPresentation'
@@ -248,11 +255,25 @@ export function labAppearance(
       h = (asset.halfHeight + asset.radius) * 2 * scale
     }
     if (engineId === 'game-2d-advanced') {
-      // A aventura (MP-35): o chão e os espinhos são o cenário que o motor desenha; moedas,
-      // plataformas e marcas têm as cores da campanha.
+      // A aventura (MP-35): o chão, os espinhos, a água, a escada e a plataforma de passar por
+      // baixo são o cenário que o motor desenha; os blocos também, enquanto existem; moedas,
+      // plataformas, poderes e marcas têm as cores da campanha; o herói, a cor da forma.
+      const tile = CAMPAIGN_TILE_BLOCKS[entity.id]
+      if (tile) return { w, h, color: LAB_COLORS.world, hidden: true, tile }
       if (isCampaignScenery(entity.id)) return { w, h, color: LAB_COLORS.world, hidden: true }
       const campaign = CAMPAIGN_APPEARANCE[entity.id]
       if (campaign) return { w, h, ...campaign }
+      if (
+        entity.id === CAMPAIGN_HERO_DEFINITION &&
+        entity.fields.some((field) => field.id === CAMPAIGN_FORM_FIELD)
+      )
+        return {
+          w,
+          h,
+          color: LAB_COLORS.player,
+          ownColor: LAB_COLORS.own,
+          colorByField: { field: `field.${CAMPAIGN_FORM_FIELD}`, colors: CAMPAIGN_FORM_COLORS },
+        }
     }
     return entity.owner === 'player'
       ? { w, h, color: LAB_COLORS.player, ownColor: LAB_COLORS.own }

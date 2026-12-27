@@ -263,7 +263,7 @@ export const gameKitMultiplayerHostRuntime = `  (function () {
           if (disposed) return freeze(out);
           for (var i = 0; i < proCampaign.stageOrder.length; i++) {
             var stage = proCampaign.stages[proCampaign.stageOrder[i]];
-            if (stage) out[out.length] = record({ id: stage.id, width: stage.width, height: stage.height });
+            if (stage) out[out.length] = record({ id: stage.id, width: stage.width, height: stage.height, tiles: freeze(stage.tiles.slice()) });
           }
           return freeze(out);
         },
@@ -275,6 +275,17 @@ export const gameKitMultiplayerHostRuntime = `  (function () {
           campaignStage = proStageInstance(source);
           _multiplayerCampaignView = campaignView;
           campaignView.hold();
+          return true;
+        },
+        // O bloco que a cabeçada tirou na partida (MP-35): só vazio, prêmio e tijolo, na fase mostrada.
+        setTile: function (column, row, tile) {
+          var stage = campaignStage;
+          if (disposed || !stage || (tile !== '.' && tile !== '?' && tile !== 'B')) return false;
+          if (typeof column !== 'number' || column !== (column | 0) || column < 0 || column >= stage.width) return false;
+          if (typeof row !== 'number' || row !== (row | 0) || row < 0 || row >= stage.height) return false;
+          var line = stage.tiles[row], current = line.charAt(column);
+          if (current !== '.' && current !== '?' && current !== 'B') return false;
+          stage.tiles[row] = line.slice(0, column) + tile + line.slice(column + 1);
           return true;
         },
         hide: function () {

@@ -81,6 +81,10 @@ export interface Game2dReplicaAppearance {
   readonly hiddenWhen?: string
   /** Nunca desenhada (o cenário da aventura do Jogo 2D Avançado, MP-35). */
   readonly hidden?: boolean
+  /** Só no Jogo 2D Avançado: o bloco da aventura que a partida tira da fase (MP-35). */
+  readonly tile?: '?' | 'B'
+  /** Só no Jogo 2D Avançado: a cor pela forma do herói da aventura (MP-35). */
+  readonly colorByField?: Readonly<{ field: string; colors: readonly string[] }>
 }
 
 export interface Game2dBridgeOptions {

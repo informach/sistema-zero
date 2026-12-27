@@ -1,7 +1,8 @@
 /**
- * A aventura do Jogo 2D Avançado compilada para o kernel (MP-35, lote C do passo 3): o que entra,
- * o que é recusado (com a fase, o lugar e o que fazer) e, no kernel qualificado, as fases durante
- * a partida, a moeda, os espinhos, a queda, o ponto de retorno, a plataforma e o tempo da fase.
+ * A aventura do Jogo 2D Avançado compilada para o kernel (MP-35, lote C do passo 3, e as peças de
+ * 27/12/2026): o que entra, o que é recusado (com a fase, o lugar e o que fazer) e, no kernel
+ * qualificado, as fases durante a partida, a moeda, os espinhos, a queda, o ponto de retorno, a
+ * plataforma, o tempo da fase, o bloco de prêmio, o poder (forte e estrela) e o tijolo.
  */
 import { afterEach, describe, expect, test } from 'bun:test'
 import type { PlayerSlot } from '@sistemazero/core/multiplayer'
@@ -11,9 +12,14 @@ import { roomConfig } from '../simulator/__tests__/scenarios'
 import { createLocalRoom } from '../simulator/controller'
 import type { LocalRoomController } from '../simulator/types'
 import {
+  CAMPAIGN_BRICK_DEFINITION,
   CAMPAIGN_COINS_GLOBAL,
+  CAMPAIGN_FORM_FIELD,
   CAMPAIGN_HERO_DEFINITION,
   CAMPAIGN_MOVE_ACTION,
+  CAMPAIGN_POWER_DEFINITION,
+  CAMPAIGN_PRIZE_DEFINITION,
+  CAMPAIGN_SHIELD_FIELD,
   CAMPAIGN_TAKEN_FIELD,
   type CampaignDeclaration,
   type CampaignKernelLayout,
@@ -148,84 +154,72 @@ describe('a aventura vira regras do kernel', () => {
     expect(boxes).toContainEqual({ center: [13, 0.5, 0], halfExtents: [3, 0.5, 0] })
   })
 
-  test('o que não cabe é recusado com a fase, o lugar e o que fazer', async () => {
-    const cases: [string, Partial<GameKitCampaignStage>, string][] = [
-      [
-        'água',
-        {
-          tiles: [
-            row(40),
-            row(40),
-            row(40),
-            row(40),
-            row(40),
-            row(40),
-            `~${row(39)}`,
-            row(40, '#'),
-          ],
-        },
-        'linha 7, coluna 1',
+  test('água, escada, plataforma de passar por baixo, bloco de prêmio e poder entram na partida', async () => {
+    const pieces = stage('campo-1', {
+      tiles: [
+        row(40),
+        `${row(10)}?${row(4)}B${row(24)}`,
+        row(40),
+        `${row(10)}===${row(27)}`,
+        `${row(30)}H${row(9)}`,
+        `${row(30)}H${row(9)}`,
+        `^^${row(24)}~~~~${row(10)}`,
+        `${row(20, '#')}..${row(18, '#')}`,
       ],
-      [
-        'escada',
-        {
-          tiles: [
-            row(40),
-            row(40),
-            row(40),
-            row(40),
-            row(40),
-            `${row(30)}H${row(9)}`,
-            row(40),
-            row(40, '#'),
-          ],
-        },
-        'linha 6, coluna 31',
+      entities: [
+        { kind: 'hero', id: 'inicio', x: 6, y: 6 },
+        { kind: 'powerup', id: 'cogumelo', x: 14, y: 6 },
+        { kind: 'powerup', id: 'estrela', x: 16, y: 6, variant: 'invencivel' },
       ],
-      [
-        'plataforma de passar por baixo',
-        {
-          tiles: [
-            row(40),
-            row(40),
-            row(40),
-            `${row(10)}===${row(27)}`,
-            row(40),
-            row(40),
-            row(40),
-            row(40, '#'),
-          ],
-        },
-        'linha 4, coluna 11',
-      ],
-      [
-        'bloco de prêmio',
-        {
-          tiles: [
-            row(40),
-            row(40),
-            row(40),
-            `${row(10)}?${row(29)}`,
-            row(40),
-            row(40),
-            row(40),
-            row(40, '#'),
-          ],
-        },
-        'linha 4, coluna 11',
-      ],
-    ]
-    for (const [name, patch, place] of cases) {
-      const result = await withCampaignStages(authorRules(), declaration([stage('campo-1', patch)]))
-      expect(result.ok, name).toBe(false)
-      if (result.ok) continue
-      expect(result.issues[0]).toMatchObject({
-        code: 'CAMPAIGN_TILE_UNSUPPORTED',
-        stageId: 'campo-1',
-        place,
-      })
-      expect(result.issues[0]!.message).toContain(name)
+    })
+    const { rules } = await compileOk([pieces])
+    const byPrefix = (prefix: string) => rules.entities.filter((d) => d.id.startsWith(prefix))
+    // As zonas das peças: sensoras e paradas, com o controle que diz o que a célula é.
+    for (const [prefix, controller] of [
+      ['aventura-agua-', 'tile-water'],
+      ['aventura-escada-', 'tile-ladder'],
+      ['aventura-fina-', 'tile-one-way'],
+      ['aventura-espinho-', 'tile-zone'],
+    ] as const) {
+      const zones = byPrefix(prefix)
+      expect(zones.length, prefix).toBeGreaterThan(0)
+      for (const zone of zones) {
+        expect(zone.controller).toBe(controller)
+        expect(zone.physics.sensor).toBe(true)
+        expect(zone.bodyKind).toBe('static')
+      }
     }
+    // O bloco de prêmio e, com poder na aventura, o tijolo: um bloco sólido por peça, no centro dela.
+    const prize = rules.initialState.entities.filter(
+      (e) => e.definitionId === CAMPAIGN_PRIZE_DEFINITION,
+    )
+    expect(prize.map((e) => e.position.slice(0, 2))).toEqual([[10.5, 8 - 1.5]])
+    expect(
+      rules.initialState.entities.filter((e) => e.definitionId === CAMPAIGN_BRICK_DEFINITION),
+    ).toHaveLength(1)
+    // O poder: a estrela é o de variante "invencivel".
+    const powers = rules.initialState.entities.filter(
+      (e) => e.definitionId === CAMPAIGN_POWER_DEFINITION,
+    )
+    expect(powers.map((e) => e.fields)).toEqual([[], [{ fieldId: 'estrela', value: true }]])
+    const hero = rules.entities.find((d) => d.id === CAMPAIGN_HERO_DEFINITION)!
+    expect(hero.fields.map((f) => f.id)).toContain(CAMPAIGN_FORM_FIELD)
+    // O andar leva cima/baixo, correr, o pulo segurado e o aperto.
+    const move = rules.actions.find((a) => a.id === CAMPAIGN_MOVE_ACTION)!
+    expect(move.arguments.map((a) => a.id)).toEqual(['x', 'y', 'correr', 'segurando', 'pulo'])
+    // Sem poder, o tijolo é chão como o `#` (não quebra) e o herói não tem forma.
+    const plain = await compileOk([
+      stage('campo-1', { tiles: [row(40), `${row(10)}B${row(29)}`, ...pieces.tiles.slice(2)] }),
+    ])
+    expect(
+      plain.rules.initialState.entities.some((e) => e.definitionId === CAMPAIGN_BRICK_DEFINITION),
+    ).toBe(false)
+    expect(
+      plain.rules.entities.find((d) => d.id === CAMPAIGN_HERO_DEFINITION)!.fields.map((f) => f.id),
+    ).not.toContain(CAMPAIGN_FORM_FIELD)
+  })
+
+  test('o que não cabe é recusado com a fase, o lugar e o que fazer', async () => {
     const enemies = await withCampaignStages(
       authorRules(),
       declaration([
@@ -234,7 +228,6 @@ describe('a aventura vira regras do kernel', () => {
             { kind: 'hero', id: 'inicio', x: 6, y: 6 },
             { kind: 'walker', id: 'bicho', x: 12, y: 6 },
             { kind: 'boss', id: 'chefe', x: 20, y: 3 },
-            { kind: 'powerup', id: 'cogumelo', x: 14, y: 6 },
             { kind: 'exit', id: 'saida', x: 32, y: 6, props: { requiresBoss: true } },
           ],
           triggers: [{ kind: 'aviso', x: 1, y: 1, w: 1, h: 1 }],
@@ -247,7 +240,6 @@ describe('a aventura vira regras do kernel', () => {
       expect(enemies.issues.map((i) => [i.code, i.place])).toEqual([
         ['CAMPAIGN_ENTITY_UNSUPPORTED', 'bicho'],
         ['CAMPAIGN_ENTITY_UNSUPPORTED', 'chefe'],
-        ['CAMPAIGN_ENTITY_UNSUPPORTED', 'cogumelo'],
         ['CAMPAIGN_ENTITY_UNSUPPORTED', 'saida'],
         ['CAMPAIGN_TRIGGER_UNSUPPORTED', 'aviso'],
       ])
@@ -368,6 +360,11 @@ const tileX = (room: LocalRoomController, layout: CampaignKernelLayout, slot: Pl
   const phase = layout.stages.find((s) => s.phaseId === state(room).phaseId)!
   return heroOf(room, slot).position[0] - phase.offsetX
 }
+/** A entrada da aventura: `[x, y, correr, segurando, pulo]`. */
+const move = (x: number, held = false, press = false, y = 0) => ({
+  action: CAMPAIGN_MOVE_ACTION,
+  values: [x, y, 0, held || press ? 1 : 0, press ? 1 : 0],
+})
 async function walk(
   room: LocalRoomController,
   slot: PlayerSlot,
@@ -376,10 +373,14 @@ async function walk(
   limit = 600,
   jumpWhen?: () => boolean,
 ) {
+  // O pulo fica segurado 18 ticks depois do aperto (solto antes, a subida é cortada).
+  let held = 0
   for (let tick = 0; tick < limit; tick++) {
     if (until()) return tick
-    const jump = jumpWhen?.() === true
-    room.view(slot).sendInput({ action: CAMPAIGN_MOVE_ACTION, values: [x, jump ? 1 : 0] })
+    const press = held === 0 && jumpWhen?.() === true
+    if (press) held = 18
+    room.view(slot).sendInput(move(x, held > 0, press))
+    if (held > 0) held--
     await room.step()
   }
   throw new Error('o herói não chegou')
@@ -407,12 +408,12 @@ describe('a aventura na partida, no kernel qualificado', () => {
     await walk(room, 4, -1, () => heroOf(room, 4).position[0] < start4 - 0.5)
     let respawned = false
     for (let tick = 0; tick < 90 && !respawned; tick++) {
-      room.view(4).sendInput({ action: CAMPAIGN_MOVE_ACTION, values: [-1, 0] })
+      room.view(4).sendInput(move(-1))
       await room.step()
       respawned = Math.abs(heroOf(room, 4).position[0] - start4) < 0.05
     }
     expect(respawned).toBe(true)
-    room.view(4).sendInput({ action: CAMPAIGN_MOVE_ACTION, values: [0, 0] })
+    room.view(4).sendInput(move(0))
 
     // Moeda: o herói 1 anda e pega, uma vez.
     await walk(room, 1, 1, () => tileX(room, layout, 1) > 10.5)
@@ -495,16 +496,90 @@ describe('a aventura na partida, no kernel qualificado', () => {
     // Tempo da fase (3 s): o herói que saiu do lugar volta ao ponto de retorno quando acaba.
     const home = heroOf(room, 3).position[0]
     for (let tick = 0; tick < 20; tick++) {
-      room.view(3).sendInput({ action: CAMPAIGN_MOVE_ACTION, values: [1, 0] })
+      room.view(3).sendInput(move(1))
       await room.step()
     }
     expect(heroOf(room, 3).position[0]).toBeGreaterThan(home + 1)
     // Soltar a tecla: o andar zero também vai pela rede (o adaptador reenvia a cada tick).
-    room.view(3).sendInput({ action: CAMPAIGN_MOVE_ACTION, values: [0, 0] })
+    room.view(3).sendInput(move(0))
     await room.step()
     // O tempo da fase vence a cada 90 ticks (o 89 de cada volta): anda até logo depois do próximo.
     const elapsed = state(room).tick - state(room).phaseStartedTick
     await room.step(((89 - (elapsed % 90) + 90) % 90) + 1)
     expect(Math.abs(heroOf(room, 3).position[0] - home)).toBeLessThan(0.05)
+  }, 120_000)
+
+  test('a cabeçada no bloco de prêmio dá a moeda; o poder deixa forte, quebra o tijolo e protege dos espinhos', async () => {
+    const pieces = stage('campo-1', {
+      tiles: [
+        row(40),
+        row(40),
+        row(40),
+        row(40),
+        `${row(7)}B..?${row(29)}`,
+        row(40),
+        `${row(24)}^^${row(14)}`,
+        row(40, '#'),
+      ],
+      entities: [
+        { kind: 'hero', id: 'inicio', x: 10, y: 6 },
+        { kind: 'powerup', id: 'cogumelo', x: 14, y: 6 },
+        { kind: 'powerup', id: 'estrela', x: 2, y: 6, variant: 'invencivel' },
+      ],
+    })
+    const { room, layout } = await openRoom([pieces])
+    const field = (slot: PlayerSlot, id: string) =>
+      heroOf(room, slot).fields.find((f) => f.fieldId === id)!.value
+    const exists = (definitionId: string) =>
+      state(room).entities.some((e) => e.definitionId === definitionId)
+    const jumpInPlace = async (slot: PlayerSlot) => {
+      room.view(slot).sendInput(move(0, true, true))
+      await room.step()
+      for (let tick = 0; tick < 17; tick++) {
+        room.view(slot).sendInput(move(0, true))
+        await room.step()
+      }
+      room.view(slot).sendInput(move(0))
+      await room.step(30)
+    }
+    await room.step(10)
+    // O herói 1 nasceu debaixo do bloco de prêmio (coluna 10): a cabeçada dá a moeda e tira o bloco.
+    expect(exists(CAMPAIGN_PRIZE_DEFINITION)).toBe(true)
+    await jumpInPlace(1)
+    expect(exists(CAMPAIGN_PRIZE_DEFINITION)).toBe(false)
+    expect(state(room).globals.find((g) => g.fieldId === CAMPAIGN_COINS_GLOBAL)!.value).toBe(1)
+    // O herói 4 (coluna 7) ainda é pequeno: a cabeçada não quebra o tijolo.
+    await jumpInPlace(4)
+    expect(exists(CAMPAIGN_BRICK_DEFINITION)).toBe(true)
+    expect(field(4, CAMPAIGN_FORM_FIELD)).toBe(0)
+    // Pega o cogumelo (coluna 14), volta para debaixo do tijolo e quebra.
+    await walk(room, 4, 1, () => field(4, CAMPAIGN_FORM_FIELD) === 1)
+    await walk(room, 4, -1, () => tileX(room, layout, 4) < 7.4)
+    room.view(4).sendInput(move(0))
+    await room.step(5)
+    await jumpInPlace(4)
+    expect(exists(CAMPAIGN_BRICK_DEFINITION)).toBe(false)
+    // Forte nos espinhos (colunas 24 e 25): volta a pequeno e pisca, sem voltar ao começo.
+    await walk(room, 4, 1, () => field(4, CAMPAIGN_FORM_FIELD) === 0, 900)
+    const hurtAt = state(room).tick
+    expect(field(4, CAMPAIGN_SHIELD_FIELD) as number).toBeGreaterThan(hurtAt)
+    expect(tileX(room, layout, 4)).toBeGreaterThan(20)
+    // Parado nos espinhos, o pisca acaba e o herói pequeno volta ao ponto de retorno.
+    room.view(4).sendInput(move(0))
+    let back = false
+    for (let tick = 0; tick < 90 && !back; tick++) {
+      await room.step()
+      back = tileX(room, layout, 4) < 10
+    }
+    expect(back).toBe(true)
+    expect(state(room).tick - hurtAt).toBeGreaterThanOrEqual(45)
+    // A estrela (coluna 2): invencível e protegido por 10 s.
+    await walk(room, 2, -1, () => field(2, CAMPAIGN_FORM_FIELD) === 2)
+    expect((field(2, CAMPAIGN_SHIELD_FIELD) as number) - state(room).tick).toBeGreaterThan(290)
+    // Cada poder é pego uma vez só.
+    const taken = state(room)
+      .entities.filter((e) => e.definitionId === CAMPAIGN_POWER_DEFINITION)
+      .map((e) => e.fields.find((f) => f.fieldId === CAMPAIGN_TAKEN_FIELD)!.value)
+    expect(taken).toEqual([true, true])
   }, 120_000)
 })

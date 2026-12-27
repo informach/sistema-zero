@@ -168,13 +168,10 @@ describe('a aventura no compilador do Multiplayer', () => {
     const result = await compile(
       source([
         stage('campo-1', {
-          tiles: [
-            '....................',
-            '....................',
-            '....................',
-            '....................',
-            '.........~~.........',
-            '####################',
+          entities: [
+            { kind: 'hero', id: 'inicio', x: 6, y: 4 },
+            { kind: 'walker', id: 'bicho', x: 10, y: 4 },
+            { kind: 'exit', id: 'saida', x: 17, y: 4 },
           ],
         }),
       ]),
@@ -186,9 +183,9 @@ describe('a aventura no compilador do Multiplayer', () => {
       code: 'RULES_INVALID',
       path: '$.campaign.campo-1',
     })
-    expect(result.diagnostics[0]!.message).toContain('água')
-    expect(result.diagnostics[0]!.message).toContain('linha 5, coluna 10')
-    expect(result.diagnostics[0]!.message).toContain('Troque')
+    expect(result.diagnostics[0]!.message).toContain('inimigo terrestre')
+    expect(result.diagnostics[0]!.message).toContain('bicho')
+    expect(result.diagnostics[0]!.message).toContain('Tire')
   })
 
   test('sem aventura nada muda, e o Jogo 2D não lê blocos do Avançado', async () => {

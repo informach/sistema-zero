@@ -10,12 +10,43 @@ export const CAMPAIGN_MOVE_ACTION = 'aventura-andar'
 export const CAMPAIGN_COIN_DEFINITION = 'aventura-moeda'
 export const CAMPAIGN_GEM_DEFINITION = 'aventura-gema'
 export const CAMPAIGN_PLATFORM_DEFINITION = 'aventura-plataforma'
+/** O bloco de prêmio (`?`): sólido; a cabeçada dá uma moeda e ele some. */
+export const CAMPAIGN_PRIZE_DEFINITION = 'aventura-premio'
+/** O tijolo (`B`) que a cabeçada quebra quando o herói está forte (só com poder na aventura). */
+export const CAMPAIGN_BRICK_DEFINITION = 'aventura-tijolo'
+/** O poder: o cogumelo deixa o herói forte, a estrela, invencível. */
+export const CAMPAIGN_POWER_DEFINITION = 'aventura-poder'
 export const CAMPAIGN_COINS_GLOBAL = 'aventura-moedas'
 export const CAMPAIGN_GEMS_GLOBAL = 'aventura-gemas'
 /** O herói volta aqui (o começo da fase ou o último ponto de retorno que ele tocou). */
 export const CAMPAIGN_RETURN_X = 'retorno-x'
 export const CAMPAIGN_RETURN_Y = 'retorno-y'
 export const CAMPAIGN_TAKEN_FIELD = 'pego'
+/** A forma do herói (0 pequeno, 1 forte, 2 invencível), como `heroForm()` da campanha. */
+export const CAMPAIGN_FORM_FIELD = 'forma'
+/** O tick até o qual o herói não se machuca (o pisca do dano e a estrela da campanha). */
+export const CAMPAIGN_SHIELD_FIELD = 'protegido-ate'
+/** O poder é a estrela (invencível) e não o cogumelo (forte). */
+export const CAMPAIGN_STAR_FIELD = 'estrela'
+/** As cores do herói em cada forma (`drawCampaign`), da forma 1 em diante. */
+export const CAMPAIGN_FORM_COLORS: readonly string[] = Object.freeze(['', '#ff5b55', '#ff77d5'])
+
+/**
+ * Os blocos que o kernel tira da fase (cabeçada): a tela desenha a peça do cenário enquanto a
+ * réplica do bloco existe e troca por vazio quando ela some.
+ */
+export const CAMPAIGN_TILE_BLOCKS: Readonly<Record<string, '?' | 'B'>> = Object.freeze({
+  [CAMPAIGN_PRIZE_DEFINITION]: '?',
+  [CAMPAIGN_BRICK_DEFINITION]: 'B',
+})
+
+/** As zonas das peças (água, escada, plataforma de passar por baixo, espinhos), por prefixo. */
+export const CAMPAIGN_ZONE_PREFIXES = Object.freeze({
+  '~': 'aventura-agua-',
+  H: 'aventura-escada-',
+  '=': 'aventura-fina-',
+  '^': 'aventura-espinho-',
+} as const)
 
 /** A fase das regras de cada fase da aventura (a posição na ordem em que a criança definiu). */
 export const campaignPhaseId = (index: number) => `${CAMPAIGN_RULE_PREFIX}fase-${index + 1}`
@@ -44,9 +75,16 @@ export function campaignStageOfX(x: number): number {
   return Math.floor((x + LEFT_MARGIN) / CAMPAIGN_STAGE_STRIDE)
 }
 
-/** As definições que a aventura cria e a tela não desenha: o chão e os espinhos são do cenário. */
+/**
+ * As definições que a aventura cria e a tela não desenha como réplica: o chão, os espinhos, a
+ * água, a escada, a plataforma de passar por baixo e os blocos são do cenário da fase.
+ */
 export function isCampaignScenery(definitionId: string): boolean {
-  return definitionId.startsWith('map-') || definitionId.startsWith('aventura-espinho-')
+  return (
+    definitionId.startsWith('map-') ||
+    Object.values(CAMPAIGN_ZONE_PREFIXES).some((prefix) => definitionId.startsWith(prefix)) ||
+    definitionId in CAMPAIGN_TILE_BLOCKS
+  )
 }
 
 /** Aparência das definições da aventura na tela da partida (as cores da campanha). */
@@ -56,6 +94,7 @@ export const CAMPAIGN_APPEARANCE: Readonly<
   [CAMPAIGN_COIN_DEFINITION]: { color: '#ffd84a', hiddenWhen: `field.${CAMPAIGN_TAKEN_FIELD}` },
   [CAMPAIGN_GEM_DEFINITION]: { color: '#66f5ff', hiddenWhen: `field.${CAMPAIGN_TAKEN_FIELD}` },
   [CAMPAIGN_PLATFORM_DEFINITION]: { color: '#c7925b' },
+  [CAMPAIGN_POWER_DEFINITION]: { color: '#ff4d55', hiddenWhen: `field.${CAMPAIGN_TAKEN_FIELD}` },
   'aventura-retorno': { color: '#55e37b' },
   'aventura-saida': { color: '#63f5ad' },
   'aventura-saida-secreta': { color: '#b96cff' },

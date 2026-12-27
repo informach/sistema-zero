@@ -7,6 +7,7 @@ import { createReplicaAdapter } from './replicaAdapter'
 export function createGame2dAdvancedAdapter(runtime: Game2dAdvancedRuntimeBridge) {
   return createReplicaAdapter(runtime, GAME_2D_ADVANCED_PRESENTATION, (rules) => {
     const movement = game2dAdvancedControls(rules).movement
-    return movement ? { action: movement.action, axes: 1 } : null
+    // Na aventura, andar, cima/baixo, correr e o pulo segurado são contínuos; o aperto é o pulso.
+    return movement ? { action: movement.action, axes: movement.campaign ? 4 : 1 } : null
   })
 }

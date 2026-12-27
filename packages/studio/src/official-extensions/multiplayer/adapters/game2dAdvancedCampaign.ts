@@ -17,16 +17,25 @@
  *   ação `aventura-andar` (x, pulo), a mesma assinatura das outras regras.
  * - MOEDA e GEMA: quem encosta pega (`pego`), uma vez, e a conta vai para `aventura-moedas` /
  *   `aventura-gemas`.
- * - ESPINHOS (`^`), QUEDA para fora da fase e TEMPO da fase: o herói volta ao ponto de retorno
- *   dele (o começo da fase ou o último ponto de retorno que tocou).
+ * - ÁGUA (`~`), ESCADA (`H`) e PLATAFORMA DE PASSAR POR BAIXO (`=`): zonas das peças
+ *   (`tile-water`, `tile-ladder`, `tile-one-way`) que o resolvedor do herói lê pela célula, como a
+ *   campanha (nadar, subir, segurar só por cima). O andar leva também cima/baixo, correr e o pulo
+ *   segurado: o buffer e o corte do pulo são do resolvedor (as peças da MP-35, 27/12/2026).
+ * - BLOCO DE PRÊMIO (`?`): um bloco sólido por peça; a cabeçada (o contato do herói com o bloco no
+ *   kernel) dá uma moeda e tira o bloco da fase.
+ * - PODER: o cogumelo deixa o herói forte e a estrela, invencível por 10 s (`forma`,
+ *   `protegido-ate`); forte, o herói quebra o tijolo (`B`) de cabeçada, e machucado ele volta a
+ *   pequeno e pisca 1,5 s em vez de voltar ao ponto de retorno.
+ * - ESPINHOS (`^`, zona da célula do centro), QUEDA para fora da fase e TEMPO da fase: o herói
+ *   pequeno volta ao ponto de retorno dele (o começo da fase ou o último ponto de retorno que tocou).
  * - PLATAFORMA MÓVEL: cinemática, vai e volta com o período e o curso da campanha.
  * - SAÍDA: um herói na saída leva TODOS para a próxima fase (`nextStage`); a última fase encerra
  *   a partida. A saída secreta e o portal levam à fase secreta (`secretStage`), como na campanha.
  * - PLACA: só de desenho; não entra no kernel.
  *
- * O que não cabe é RECUSADO com a fase, a peça e o que fazer (`CampaignKernelIssue`): água, escada,
- * plataforma de passar por baixo, bloco de prêmio, inimigos, guardião, poder, gatilhos, saída que
- * pede o guardião, fases demais e o que passar dos limites do kernel. A recusa nunca muda o projeto.
+ * O que não cabe é RECUSADO com a fase, a peça e o que fazer (`CampaignKernelIssue`): inimigos,
+ * guardião, gatilhos, saída que pede o guardião, fases demais e o que passar dos limites do kernel.
+ * A recusa nunca muda o projeto.
  */
 import {
   type CollisionAsset,
@@ -53,18 +62,25 @@ const PX = GAME_2D_ADVANCED_PIXELS_PER_UNIT
 export * from './game2dAdvancedCampaignIds'
 
 import {
+  CAMPAIGN_BRICK_DEFINITION,
   CAMPAIGN_COIN_DEFINITION,
   CAMPAIGN_COINS_GLOBAL,
+  CAMPAIGN_FORM_FIELD,
   CAMPAIGN_GEM_DEFINITION,
   CAMPAIGN_GEMS_GLOBAL,
   CAMPAIGN_HERO_DEFINITION,
   CAMPAIGN_MOVE_ACTION,
   CAMPAIGN_PLATFORM_DEFINITION,
+  CAMPAIGN_POWER_DEFINITION,
+  CAMPAIGN_PRIZE_DEFINITION,
   CAMPAIGN_RETURN_X,
   CAMPAIGN_RETURN_Y,
   CAMPAIGN_RULE_PREFIX,
+  CAMPAIGN_SHIELD_FIELD,
   CAMPAIGN_STAGE_STRIDE,
+  CAMPAIGN_STAR_FIELD,
   CAMPAIGN_TAKEN_FIELD,
+  CAMPAIGN_ZONE_PREFIXES,
   campaignPhaseId,
   campaignStageOffset,
 } from './game2dAdvancedCampaignIds'
@@ -122,12 +138,18 @@ type Json = Record<string, unknown>
 type Box = { center: [number, number, number]; halfExtents: [number, number, number] }
 
 const SOLID_TILES = new Set(['#', 'B'])
-const UNSUPPORTED_TILES: Readonly<Record<string, string>> = {
-  '=': 'plataforma de passar por baixo',
-  '?': 'bloco de prêmio',
-  '~': 'água',
-  H: 'escada',
-}
+/** O que segura o herói ao nascer: as peças sólidas e o bloco de prêmio (`PRO_TILE_SOLID`). */
+const BLOCKING_TILES = new Set(['#', 'B', '?'])
+/**
+ * As zonas das peças, na ordem em que entram no mundo: o controle diz ao corpo de peças o que a
+ * célula é (`tiles2d.rs`); os espinhos são a zona simples (o herói encosta pela célula do centro).
+ */
+const ZONE_CONTROLLERS = [
+  ['^', 'tile-zone', 'espinhos'],
+  ['~', 'tile-water', 'água'],
+  ['H', 'tile-ladder', 'escada'],
+  ['=', 'tile-one-way', 'plataforma de passar por baixo'],
+] as const
 const SUPPORTED_ENTITIES = new Set([
   'hero',
   'coin',
@@ -138,6 +160,7 @@ const SUPPORTED_ENTITIES = new Set([
   'secretExit',
   'portal',
   'sign',
+  'powerup',
 ])
 /** Tamanhos da campanha (`proEntityFromSpec`), em px. */
 const ENTITY_SIZE_PX: Readonly<Record<string, { w: number; h: number }>> = {
@@ -145,12 +168,16 @@ const ENTITY_SIZE_PX: Readonly<Record<string, { w: number; h: number }>> = {
   gem: CAMPAIGN_SIZES_PX.coin,
   movingPlatform: CAMPAIGN_SIZES_PX.movingPlatform,
   checkpoint: { w: 14, h: 14 },
+  powerup: { w: 14, h: 14 },
   exit: { w: 14, h: 14 },
   secretExit: { w: 14, h: 14 },
   portal: { w: 14, h: 14 },
 }
-/** A campanha machuca quem passa 2 tiles (32 px) abaixo do fundo da fase. */
+/** A campanha machuca quem passa 2 tiles (32 px) abaixo do fundo da fase (o TOPO do herói). */
 const FALL_LIMIT = -32 / PX
+/** O pisca do dano e a estrela da campanha, em ticks do kernel (`piscaAoLevarDano`, `duracaoDaEstrela`). */
+const HURT_SHIELD_TICKS = Math.round(1.5 * limits.authoritativeHz)
+const STAR_SHIELD_TICKS = Math.round(10 * limits.authoritativeHz)
 /** As vagas nascem lado a lado, um tile entre elas: primeiro à esquerda do herói da fase. */
 const SPAWN_STEPS = [0, -1, -2, -3, 1, 2, 3, -4, 4, -5, 5]
 const MAX_STAGES = 16
@@ -234,7 +261,7 @@ function heroFits(stage: GameKitCampaignStage, x: number, y: number): boolean {
   const { w, h } = CAMPAIGN_SIZES_PX.hero
   for (let row = Math.floor(y / PX); row <= Math.floor((y + h - 1) / PX); row++)
     for (let column = Math.floor(x / PX); column <= Math.floor((x + w - 1) / PX); column++)
-      if (SOLID_TILES.has(tileAt(stage, column, row))) return false
+      if (BLOCKING_TILES.has(tileAt(stage, column, row))) return false
   return true
 }
 
@@ -385,23 +412,6 @@ export async function withCampaignStages(
   // Tudo o que não cabe, de todas as fases, de uma vez: a criança vê a lista inteira.
   const issues: CampaignKernelIssue[] = []
   for (const stage of stages) {
-    const seen = new Set<string>()
-    for (let row = 0; row < stage.height; row++)
-      for (let column = 0; column < stage.width; column++) {
-        const tile = stage.tiles[row]!.charAt(column)
-        const name = UNSUPPORTED_TILES[tile]
-        if (!name || seen.has(tile)) continue
-        seen.add(tile)
-        issues.push(
-          issue(
-            'CAMPAIGN_TILE_UNSUPPORTED',
-            stage.id,
-            `linha ${row + 1}, coluna ${column + 1}`,
-            `A peça "${name}" ainda não entra no jogo junto.`,
-            `Troque a ${name} da fase "${stage.id}" por chão ou espaço vazio.`,
-          ),
-        )
-      }
     for (const entity of stage.entities) {
       if (!SUPPORTED_ENTITIES.has(entity.kind)) {
         const label = CAMPAIGN_ENTITY_CATALOG[entity.kind].label.toLowerCase()
@@ -504,6 +514,8 @@ export async function withCampaignStages(
   const take = () => nextId++
   const start = layouts[indexOf.get(startStageId)!]!
   const heroIds = start.spawns.map(() => take())
+  // Com poder na aventura o herói tem forma (pequeno, forte, invencível) e o tijolo quebra.
+  const forms = stages.some((stage) => stage.entities.some((entity) => entity.kind === 'powerup'))
 
   const body = (sensor: boolean, overrides: Partial<Record<string, number>> = {}) => ({
     sensor,
@@ -554,6 +566,17 @@ export async function withCampaignStages(
     box('aventura-plataforma-forma', CAMPAIGN_SIZES_PX.movingPlatform),
     box('aventura-marca-forma', ENTITY_SIZE_PX.exit!),
   ]
+  const formFields = forms
+    ? [
+        {
+          id: CAMPAIGN_FORM_FIELD,
+          scope: 'public',
+          valueType: { kind: 'number', minimum: 0, maximum: 2 },
+          initialValue: 0,
+        },
+        { id: CAMPAIGN_SHIELD_FIELD, scope: 'public', valueType: NUMBER, initialValue: 0 },
+      ]
+    : []
   const definitions: Json[] = [
     {
       id: CAMPAIGN_HERO_DEFINITION,
@@ -561,12 +584,15 @@ export async function withCampaignStages(
       bodyKind: 'kinematic',
       controller: 'tile-platformer',
       maxInstances: limits.playersPerRoom,
-      fields: [CAMPAIGN_RETURN_X, CAMPAIGN_RETURN_Y].map((id) => ({
-        id,
-        scope: 'public',
-        valueType: NUMBER,
-        initialValue: 0,
-      })),
+      fields: [
+        ...[CAMPAIGN_RETURN_X, CAMPAIGN_RETURN_Y].map((id) => ({
+          id,
+          scope: 'public',
+          valueType: NUMBER,
+          initialValue: 0,
+        })),
+        ...formFields,
+      ],
       physics: body(false, { ...physics.adventureHero }),
       colliders: collider('aventura-heroi-forma'),
     },
@@ -585,9 +611,10 @@ export async function withCampaignStages(
     )
   })
 
-  // Moedas, gemas, plataformas e marcas (ponto de retorno, saída, saída secreta, portal).
+  // Moedas, gemas, poderes, plataformas e marcas (ponto de retorno, saída, saída secreta, portal).
   const coins: number[] = []
   const gems: number[] = []
+  const powers: number[] = []
   const platforms: {
     id: number
     at: readonly [number, number]
@@ -613,6 +640,17 @@ export async function withCampaignStages(
             entityId,
             entity.kind === 'coin' ? CAMPAIGN_COIN_DEFINITION : CAMPAIGN_GEM_DEFINITION,
             at,
+          ),
+        )
+      } else if (entity.kind === 'powerup') {
+        // A estrela é o poder de variante "invencivel"; o resto é o cogumelo (`proStepCampaignEntity`).
+        powers.push(entityId)
+        initial.push(
+          instance(
+            entityId,
+            CAMPAIGN_POWER_DEFINITION,
+            at,
+            entity.variant === 'invencivel' ? [{ fieldId: CAMPAIGN_STAR_FIELD, value: true }] : [],
           ),
         )
       } else if (entity.kind === 'movingPlatform') {
@@ -654,6 +692,48 @@ export async function withCampaignStages(
       }
     }
   }
+  // Os blocos que a cabeçada tira da fase, um por peça: o de prêmio sempre; o tijolo só quando
+  // pode quebrar (com poder na aventura). Sem poder, o tijolo é chão como o `#`.
+  const blockTiles: readonly (readonly [string, string])[] = forms
+    ? [
+        ['?', CAMPAIGN_PRIZE_DEFINITION],
+        ['B', CAMPAIGN_BRICK_DEFINITION],
+      ]
+    : [['?', CAMPAIGN_PRIZE_DEFINITION]]
+  const blocks = new Map<string, number[]>(blockTiles.map(([, id]) => [id, []]))
+  for (const [index, stage] of stages.entries()) {
+    const layout = layouts[index]!
+    for (let row = 0; row < stage.height; row++)
+      for (let column = 0; column < stage.width; column++) {
+        const tile = stage.tiles[row]!.charAt(column)
+        const definitionId = blockTiles.find(([char]) => char === tile)?.[1]
+        if (!definitionId) continue
+        const entityId = take()
+        blocks.get(definitionId)!.push(entityId)
+        initial.push(
+          instance(entityId, definitionId, [
+            layout.offsetX + column + 0.5,
+            stage.height - row - 0.5,
+          ]),
+        )
+      }
+  }
+  if ([...blocks.values()].some((ids) => ids.length))
+    assets.push(box('aventura-bloco-forma', { w: PX, h: PX }))
+  for (const [definitionId, ids] of blocks)
+    if (ids.length)
+      definitions.push({
+        id: definitionId,
+        owner: 'world',
+        bodyKind: 'static',
+        controller: 'none',
+        maxInstances: ids.length,
+        fields: [],
+        physics: body(false),
+        colliders: collider('aventura-bloco-forma'),
+      })
+  const prizes = blocks.get(CAMPAIGN_PRIZE_DEFINITION)!
+  const bricks = blocks.get(CAMPAIGN_BRICK_DEFINITION) ?? []
   const takenField = {
     id: CAMPAIGN_TAKEN_FIELD,
     scope: 'public',
@@ -681,6 +761,25 @@ export async function withCampaignStages(
       fields: [takenField],
       physics: body(true),
       colliders: collider('aventura-moeda-forma'),
+    })
+  if (powers.length)
+    definitions.push({
+      id: CAMPAIGN_POWER_DEFINITION,
+      owner: 'world',
+      bodyKind: 'static',
+      controller: 'none',
+      maxInstances: powers.length,
+      fields: [
+        takenField,
+        {
+          id: CAMPAIGN_STAR_FIELD,
+          scope: 'public',
+          valueType: { kind: 'boolean' },
+          initialValue: false,
+        },
+      ],
+      physics: body(true),
+      colliders: collider('aventura-marca-forma'),
     })
   const fastest = Math.max(0, ...platforms.map((platform) => platform.speed))
   if (platforms.length) {
@@ -725,13 +824,12 @@ export async function withCampaignStages(
     definitions.push(definition)
   }
 
-  // O chão de todas as fases, em caixas sem atrito, e os espinhos, em sensores.
+  // O chão de todas as fases, em caixas sem atrito; os espinhos, a água, a escada e a plataforma
+  // de passar por baixo, em zonas das peças (sensores que o resolvedor do herói lê pela célula).
+  const solidTiles = forms ? new Set(['#']) : SOLID_TILES
   const solid: Box[] = []
-  const spikes: Box[] = []
-  for (const [index, stage] of stages.entries()) {
-    solid.push(...campaignSolidBoxes(stage, layouts[index]!.offsetX))
-    spikes.push(...campaignSolidBoxes(stage, layouts[index]!.offsetX, new Set(['^'])))
-  }
+  for (const [index, stage] of stages.entries())
+    solid.push(...campaignSolidBoxes(stage, layouts[index]!.offsetX, solidTiles))
   const cost = estimateRuleCost(base)
   const colliderBudget = Math.max(
     0,
@@ -760,44 +858,56 @@ export async function withCampaignStages(
       ),
     )
   nextId += ground.value.entities.length
-  const spikeIds: number[] = []
-  if (spikes.length) {
-    const sensors = await compileCollisionMap({
+  let usedColliders = solid.length
+  /** As entidades de cada zona (os espinhos entram na regra do perigo). */
+  const zoneIds = new Map<string, number[]>()
+  for (const [char, controller, label] of ZONE_CONTROLLERS) {
+    const boxes: Box[] = []
+    for (const [index, stage] of stages.entries())
+      boxes.push(...campaignSolidBoxes(stage, layouts[index]!.offsetX, new Set([char])))
+    const ids: number[] = []
+    zoneIds.set(char, ids)
+    if (!boxes.length) continue
+    const zones = await compileCollisionMap({
       dimension: '2d',
-      boxes: spikes,
+      boxes,
       firstEntityId: nextId,
-      colliderBudget: Math.max(0, colliderBudget - solid.length),
+      colliderBudget: Math.max(0, colliderBudget - usedColliders),
       friction: 0,
     })
-    if (!sensors.ok)
+    if (!zones.ok)
       return refuse(
         issue(
           'CAMPAIGN_BUDGET_EXCEEDED',
           null,
           null,
-          'As fases têm espinhos demais para jogar junto.',
-          'Junte os espinhos em fileiras ou use fases menores.',
+          `As fases têm peças de ${label} soltas demais para jogar junto.`,
+          `Junte as peças de ${label} em fileiras ou use fases menores.`,
         ),
       )
-    nextId += sensors.value.entities.length
+    nextId += zones.value.entities.length
+    usedColliders += boxes.length
     // Nomes curtos e próprios (o do mapa passa dos 64 caracteres de um id com outro prefixo).
+    const prefix = CAMPAIGN_ZONE_PREFIXES[char]
     const renamed = new Map(
-      sensors.value.assets.map((asset, index) => [asset.id, `aventura-espinho-forma-${index + 1}`]),
+      zones.value.assets.map((asset, index) => [asset.id, `${prefix}forma-${index + 1}`]),
     )
-    assets.push(...sensors.value.assets.map((asset) => ({ ...asset, id: renamed.get(asset.id)! })))
-    for (const [index, definition] of sensors.value.entities.entries()) {
-      const id = `aventura-espinho-${index + 1}`
+    assets.push(...zones.value.assets.map((asset) => ({ ...asset, id: renamed.get(asset.id)! })))
+    for (const [index, definition] of zones.value.entities.entries()) {
+      const id = `${prefix}${index + 1}`
       definitions.push({
         ...definition,
         id,
+        controller,
         physics: { ...definition.physics, sensor: true },
         colliders: definition.colliders.map((c) => ({ ...c, assetId: renamed.get(c.assetId)! })),
       })
-      const entry = sensors.value.initialState[index]!
-      spikeIds.push(entry.entityId)
+      const entry = zones.value.initialState[index]!
+      ids.push(entry.entityId)
       initial.push({ ...entry, definitionId: id })
     }
   }
+  const spikeIds = zoneIds.get('^')!
   assets.push(...ground.value.assets)
   definitions.push(...(ground.value.entities as unknown as Json[]))
   initial.push(...ground.value.initialState)
@@ -805,32 +915,74 @@ export async function withCampaignStages(
   // As ações da aventura.
   const heroTarget = (slotIndex: number) => fixed(heroIds[slotIndex]!)
   const field = (target: unknown, fieldId: string) => ({ kind: 'entity-field', target, fieldId })
+  const setField = (target: unknown, fieldId: string, value: unknown) => ({
+    kind: 'set-entity',
+    target,
+    fieldId,
+    value,
+  })
+  const elapsedPlus = (ticks: number) => ({
+    kind: 'binary',
+    op: 'add',
+    left: { kind: 'elapsed-ticks' },
+    right: lit(ticks),
+  })
   const respawn = (target: unknown) => ({
     kind: 'transform',
     target,
     position: [field(target, CAMPAIGN_RETURN_X), field(target, CAMPAIGN_RETURN_Y), lit(0)],
   })
+  /**
+   * `hurtHeroForm` da campanha, sem vidas: protegido (o pisca do dano ou a estrela), nada; forte ou
+   * invencível, volta a pequeno e pisca 1,5 s; pequeno, volta ao ponto de retorno.
+   */
+  const hurt = (slotIndex: number): unknown[] => {
+    const hero = heroTarget(slotIndex)
+    if (!forms) return [respawn(hero)]
+    return [
+      {
+        kind: 'if',
+        condition: {
+          kind: 'binary',
+          op: 'lt',
+          left: { kind: 'elapsed-ticks' },
+          right: field(hero, CAMPAIGN_SHIELD_FIELD),
+        },
+        onTrue: [],
+        onFalse: [
+          {
+            kind: 'if',
+            condition: {
+              kind: 'binary',
+              op: 'lt',
+              left: lit(0),
+              right: field(hero, CAMPAIGN_FORM_FIELD),
+            },
+            onTrue: [
+              setField(hero, CAMPAIGN_FORM_FIELD, lit(0)),
+              setField(hero, CAMPAIGN_SHIELD_FIELD, elapsedPlus(HURT_SHIELD_TICKS)),
+            ],
+            onFalse: [respawn(hero)],
+          },
+        ],
+      },
+    ]
+  }
   const touching = (a: unknown, b: unknown) => ({ kind: 'touching', a, b })
   const or = (items: unknown[]): unknown =>
     items.reduce((left, right) => ({ kind: 'binary', op: 'or', left, right }))
+  const and = (left: unknown, right: unknown) => ({ kind: 'binary', op: 'and', left, right })
+  const not = (value: unknown) => ({ kind: 'unary', op: 'not', value })
   /** Todos os heróis vão para o começo da fase (a mesma vaga, o mesmo lugar de sempre). */
   const enter = (layout: CampaignStageLayout) => [
     { kind: 'phase', phaseId: layout.phaseId },
     ...heroIds.flatMap((_, slotIndex) => {
       const spawn = layout.spawns[slotIndex]!
       return [
-        {
-          kind: 'set-entity',
-          target: heroTarget(slotIndex),
-          fieldId: CAMPAIGN_RETURN_X,
-          value: lit(spawn[0]),
-        },
-        {
-          kind: 'set-entity',
-          target: heroTarget(slotIndex),
-          fieldId: CAMPAIGN_RETURN_Y,
-          value: lit(spawn[1]),
-        },
+        setField(heroTarget(slotIndex), CAMPAIGN_RETURN_X, lit(spawn[0])),
+        setField(heroTarget(slotIndex), CAMPAIGN_RETURN_Y, lit(spawn[1])),
+        // A fase nova começa sem o pisca nem a estrela (`proLoadStage`); a forma fica.
+        ...(forms ? [setField(heroTarget(slotIndex), CAMPAIGN_SHIELD_FIELD, lit(0))] : []),
         {
           kind: 'transform',
           target: heroTarget(slotIndex),
@@ -839,14 +991,21 @@ export async function withCampaignStages(
       ]
     }),
   ]
+  const argument = (argumentId: string) => ({ kind: 'argument', argumentId })
   const actions: Json[] = [
     {
+      // As teclas da campanha: andar, cima/baixo, correr, o pulo segurado e o aperto do pulo (um
+      // tick, para o toque rápido não se perder entre dois ticks). O kernel lê o pulo segurado a
+      // cada passo e mede ali o aperto, o buffer e o corte do pulo.
       id: CAMPAIGN_MOVE_ACTION,
       trigger: 'input',
       allowedRoles: ['player'],
       phaseIds: [],
       arguments: [
         { id: 'x', valueType: { kind: 'number', minimum: -1, maximum: 1 } },
+        { id: 'y', valueType: { kind: 'number', minimum: -1, maximum: 1 } },
+        { id: 'correr', valueType: { kind: 'number', minimum: 0, maximum: 1 } },
+        { id: 'segurando', valueType: { kind: 'boolean' } },
         { id: 'pulo', valueType: { kind: 'boolean' } },
       ],
       condition: lit(true),
@@ -854,13 +1013,14 @@ export async function withCampaignStages(
         {
           kind: 'control',
           target: { kind: 'actor', definitionId: CAMPAIGN_HERO_DEFINITION },
-          axes: [{ kind: 'argument', argumentId: 'x' }, lit(0), lit(0)],
-          jump: { kind: 'argument', argumentId: 'pulo' },
+          axes: [argument('x'), argument('y'), argument('correr')],
+          jump: or([argument('pulo'), argument('segurando')]),
         },
       ],
     },
   ]
-  // Perigo e queda: cada herói volta ao próprio ponto de retorno.
+  // Perigo e queda: cada herói se machuca (pequeno, volta ao próprio ponto de retorno).
+  const fallLimit = FALL_LIMIT - CAMPAIGN_SIZES_PX.hero.h / PX / 2
   actions.push({
     id: 'aventura-perigo',
     trigger: 'tick',
@@ -875,25 +1035,41 @@ export async function withCampaignStages(
           kind: 'binary',
           op: 'lt',
           left: { kind: 'position', target: heroTarget(slotIndex), axis: 1 },
-          right: lit(FALL_LIMIT),
+          right: lit(fallLimit),
         },
         ...spikeIds.map((id) => touching(heroTarget(slotIndex), fixed(id))),
       ]),
-      onTrue: [respawn(heroTarget(slotIndex))],
+      onTrue: hurt(slotIndex),
       onFalse: [],
     })),
   })
   const collectibles = [
-    { definitionId: CAMPAIGN_COIN_DEFINITION, global: CAMPAIGN_COINS_GLOBAL, count: coins.length },
-    { definitionId: CAMPAIGN_GEM_DEFINITION, global: CAMPAIGN_GEMS_GLOBAL, count: gems.length },
-  ].filter((item) => item.count > 0)
+    {
+      definitionId: CAMPAIGN_COIN_DEFINITION,
+      global: CAMPAIGN_COINS_GLOBAL,
+      count: coins.length,
+      total: coins.length + prizes.length,
+    },
+    {
+      definitionId: CAMPAIGN_GEM_DEFINITION,
+      global: CAMPAIGN_GEMS_GLOBAL,
+      count: gems.length,
+      total: gems.length,
+    },
+  ].filter((item) => item.total > 0)
   const globals: Json[] = collectibles.map((item) => ({
     id: item.global,
     scope: 'public',
-    valueType: { kind: 'number', minimum: 0, maximum: item.count },
+    valueType: { kind: 'number', minimum: 0, maximum: item.total },
     initialValue: 0,
   }))
+  const addOne = (global: string) => ({
+    kind: 'set-global',
+    fieldId: global,
+    value: { kind: 'binary', op: 'add', left: { kind: 'global', fieldId: global }, right: lit(1) },
+  })
   for (const item of collectibles) {
+    if (!item.count) continue
     const iterated = { kind: 'iterated', iteratorId: 'item' }
     actions.push({
       id: `${item.definitionId}-coleta`,
@@ -911,33 +1087,125 @@ export async function withCampaignStages(
           body: [
             {
               kind: 'if',
-              condition: {
-                kind: 'binary',
-                op: 'and',
-                left: { kind: 'unary', op: 'not', value: field(iterated, CAMPAIGN_TAKEN_FIELD) },
-                right: or(heroIds.map((_, slotIndex) => touching(heroTarget(slotIndex), iterated))),
-              },
-              onTrue: [
-                {
-                  kind: 'set-entity',
-                  target: iterated,
-                  fieldId: CAMPAIGN_TAKEN_FIELD,
-                  value: lit(true),
-                },
-                {
-                  kind: 'set-global',
-                  fieldId: item.global,
-                  value: {
-                    kind: 'binary',
-                    op: 'add',
-                    left: { kind: 'global', fieldId: item.global },
-                    right: lit(1),
-                  },
-                },
-              ],
+              condition: and(
+                not(field(iterated, CAMPAIGN_TAKEN_FIELD)),
+                or(heroIds.map((_, slotIndex) => touching(heroTarget(slotIndex), iterated))),
+              ),
+              onTrue: [setField(iterated, CAMPAIGN_TAKEN_FIELD, lit(true)), addOne(item.global)],
               onFalse: [],
             },
           ],
+        },
+      ],
+    })
+  }
+  // O bloco de prêmio: a cabeçada de qualquer herói dá uma moeda e tira o bloco (`proBumpTile`).
+  if (prizes.length) {
+    const iterated = { kind: 'iterated', iteratorId: 'premio' }
+    actions.push({
+      id: `${CAMPAIGN_PRIZE_DEFINITION}-cabecada`,
+      trigger: 'tick',
+      allowedRoles: [],
+      phaseIds: [],
+      arguments: [],
+      condition: lit(true),
+      effects: [
+        {
+          kind: 'for-entities',
+          iteratorId: 'premio',
+          definitionId: CAMPAIGN_PRIZE_DEFINITION,
+          maxIterations: prizes.length,
+          body: [
+            {
+              kind: 'if',
+              condition: or(
+                heroIds.map((_, slotIndex) => touching(heroTarget(slotIndex), iterated)),
+              ),
+              onTrue: [{ kind: 'despawn', target: iterated }, addOne(CAMPAIGN_COINS_GLOBAL)],
+              onFalse: [],
+            },
+          ],
+        },
+      ],
+    })
+  }
+  // O tijolo: só a cabeçada de um herói que não está pequeno o quebra.
+  if (bricks.length) {
+    const iterated = { kind: 'iterated', iteratorId: 'tijolo' }
+    actions.push({
+      id: `${CAMPAIGN_BRICK_DEFINITION}-cabecada`,
+      trigger: 'tick',
+      allowedRoles: [],
+      phaseIds: [],
+      arguments: [],
+      condition: lit(true),
+      effects: [
+        {
+          kind: 'for-entities',
+          iteratorId: 'tijolo',
+          definitionId: CAMPAIGN_BRICK_DEFINITION,
+          maxIterations: bricks.length,
+          body: [
+            {
+              kind: 'if',
+              condition: or(
+                heroIds.map((_, slotIndex) =>
+                  and(touching(heroTarget(slotIndex), iterated), {
+                    kind: 'binary',
+                    op: 'lt',
+                    left: lit(0),
+                    right: field(heroTarget(slotIndex), CAMPAIGN_FORM_FIELD),
+                  }),
+                ),
+              ),
+              onTrue: [{ kind: 'despawn', target: iterated }],
+              onFalse: [],
+            },
+          ],
+        },
+      ],
+    })
+  }
+  // O poder: quem encosta primeiro pega; o cogumelo deixa forte e a estrela, invencível por 10 s.
+  if (powers.length) {
+    const iterated = { kind: 'iterated', iteratorId: 'poder' }
+    actions.push({
+      id: `${CAMPAIGN_POWER_DEFINITION}-coleta`,
+      trigger: 'tick',
+      allowedRoles: [],
+      phaseIds: [],
+      arguments: [],
+      condition: lit(true),
+      effects: [
+        {
+          kind: 'for-entities',
+          iteratorId: 'poder',
+          definitionId: CAMPAIGN_POWER_DEFINITION,
+          maxIterations: powers.length,
+          body: heroIds.map((_, slotIndex) => ({
+            kind: 'if',
+            condition: and(
+              not(field(iterated, CAMPAIGN_TAKEN_FIELD)),
+              touching(heroTarget(slotIndex), iterated),
+            ),
+            onTrue: [
+              setField(iterated, CAMPAIGN_TAKEN_FIELD, lit(true)),
+              {
+                kind: 'if',
+                condition: field(iterated, CAMPAIGN_STAR_FIELD),
+                onTrue: [
+                  setField(heroTarget(slotIndex), CAMPAIGN_FORM_FIELD, lit(2)),
+                  setField(
+                    heroTarget(slotIndex),
+                    CAMPAIGN_SHIELD_FIELD,
+                    elapsedPlus(STAR_SHIELD_TICKS),
+                  ),
+                ],
+                onFalse: [setField(heroTarget(slotIndex), CAMPAIGN_FORM_FIELD, lit(1))],
+              },
+            ],
+            onFalse: [],
+          })),
         },
       ],
     })
@@ -1062,7 +1330,7 @@ export async function withCampaignStages(
           },
           right: lit(ticks - 1),
         },
-        onTrue: heroIds.map((_, slotIndex) => respawn(heroTarget(slotIndex))),
+        onTrue: heroIds.flatMap((_, slotIndex) => hurt(slotIndex)),
         onFalse: [],
       })
     }

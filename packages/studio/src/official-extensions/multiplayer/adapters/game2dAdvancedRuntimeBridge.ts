@@ -77,6 +77,16 @@ export interface Game2dAdvancedReplicaAppearance {
   readonly hiddenWhen?: string
   /** Nunca desenhada: o chão e os espinhos da aventura são o cenário da fase (MP-35). */
   readonly hidden?: boolean
+  /**
+   * O bloco da aventura que a cabeçada tira da fase (`?` ou `B`): a tela desenha a peça no
+   * cenário enquanto a réplica existe e troca por vazio quando ela some.
+   */
+  readonly tile?: '?' | 'B'
+  /**
+   * A cor pelo valor de um campo numérico (a forma do herói da aventura: forte e invencível têm
+   * as cores da campanha); vazio ou sem o valor, a cor de sempre.
+   */
+  readonly colorByField?: Readonly<{ field: string; colors: readonly string[] }>
 }
 
 /**
@@ -85,14 +95,26 @@ export interface Game2dAdvancedReplicaAppearance {
  * guarda as fases lado a lado) e esconde o que é de outra fase.
  */
 export interface Game2dAdvancedCampaignView {
-  stages(): readonly Readonly<{ id: string; width: number; height: number }>[]
+  stages(): readonly Readonly<{
+    id: string
+    width: number
+    height: number
+    /** As peças da fase como o projeto definiu (para achar os blocos que a partida tira). */
+    tiles?: readonly string[]
+  }>[]
   show(index: number): boolean
+  /** Troca uma peça do cenário da fase mostrada (só `.`, `?` e `B`): o bloco que a partida tirou. */
+  setTile?(column: number, row: number, tile: string): boolean
 }
 
 /** Como as teclas viram as ações de entrada das regras. */
 export interface Game2dAdvancedControls {
-  /** A ação de andar e pular: `(x: -1..1, jump: boolean)`. */
-  readonly movement: { readonly action: string } | null
+  /**
+   * A ação de andar e pular: `(x: -1..1, jump: boolean)`. Na aventura (`campaign`), as teclas da
+   * campanha: `(x: -1..1, y: -1..1, correr: 0..1, segurando: boolean, pulo: boolean)`, com cima e
+   * baixo, correr, o pulo segurado e o aperto do pulo (MP-35, peças da campanha).
+   */
+  readonly movement: { readonly action: string; readonly campaign?: boolean } | null
   /** Ações de entrada sem argumento (ex.: passar a vez). */
   readonly buttons: readonly string[]
 }
@@ -113,16 +135,19 @@ export function game2dAdvancedControls(rules: unknown): Game2dAdvancedControls {
   for (const action of actions) {
     if (action.trigger !== 'input' || typeof action.id !== 'string') continue
     const args = action.arguments ?? []
-    const [first, second] = args
-    if (
-      !movement &&
-      args.length === 2 &&
-      first?.valueType?.kind === 'number' &&
-      first.valueType.minimum === -1 &&
-      first.valueType.maximum === 1 &&
-      second?.valueType?.kind === 'boolean'
-    )
-      movement = { action: action.id }
+    const kinds = args.map((argument) => {
+      const type = argument.valueType
+      if (type?.kind === 'boolean') return 'b'
+      if (type?.kind !== 'number') return '?'
+      return type.minimum === -1 && type.maximum === 1
+        ? 'a'
+        : type.minimum === 0 && type.maximum === 1
+          ? 'u'
+          : '?'
+    })
+    const signature = kinds.join('')
+    if (!movement && signature === 'ab') movement = { action: action.id }
+    else if (!movement && signature === 'aaubb') movement = { action: action.id, campaign: true }
     else if (args.length === 0) buttons.push(action.id)
   }
   return { movement, buttons }
@@ -188,6 +213,18 @@ const MOVE_KEYS: Readonly<Record<string, number>> = {
 }
 /** Pular, como no mapa padrão do motor (`runtime/campaignInput.ts`). */
 const JUMP_KEYS: ReadonlySet<string> = new Set([' ', 'arrowup', 'w', 'x'])
+/**
+ * Na aventura, as teclas da campanha (`proBindings` de `runtime/campaignInput.ts`): cima e baixo
+ * nas setas e em W/S, pular no espaço e no X, correr no Shift e no Z.
+ */
+const CAMPAIGN_VERTICAL_KEYS: Readonly<Record<string, number>> = {
+  arrowup: 1,
+  w: 1,
+  arrowdown: -1,
+  s: -1,
+}
+const CAMPAIGN_JUMP_KEYS: ReadonlySet<string> = new Set([' ', 'x'])
+const CAMPAIGN_RUN_KEYS: ReadonlySet<string> = new Set(['shift', 'z'])
 /** Ações sem argumento: Enter e E, na ordem dos botões das regras. */
 const BUTTON_KEYS: readonly string[] = ['enter', 'e']
 
@@ -245,7 +282,11 @@ export function createGame2dAdvancedRuntimeBridge(
   let factoryRuns = 0
   const readStage = options.presentation?.stageSize.bind(options.presentation)
   const campaign = options.campaign
-  let campaignStages: readonly Readonly<{ id: string; width: number; height: number }>[] = []
+  let campaignStages: ReturnType<Game2dAdvancedCampaignView['stages']> = []
+  /** As peças que são blocos da partida (as aparências com `tile`). */
+  const blockTiles = new Set(
+    options.appearance.flatMap((entry) => (entry.tile ? [entry.tile] : [])),
+  )
   /** A fase da aventura que a tela mostra (-1: a partida não está numa fase da aventura). */
   let campaignIndex = -1
   let followed: GameKitEntity | null = null
@@ -289,13 +330,44 @@ export function createGame2dAdvancedRuntimeBridge(
     return Math.max(-1, Math.min(1, x))
   }
 
-  /** Andar muda quando a direção muda; pular é um pulso (vale no tick do aperto). */
+  /** Na aventura, as teclas da campanha: cima/baixo, correr e o pulo segurado. */
+  const campaignKeys = controls.movement?.campaign === true
+  let lastCampaign = ''
+  function vertical(): number {
+    if (stopped) return 0
+    let y = 0
+    for (const key of held) y += CAMPAIGN_VERTICAL_KEYS[key] ?? 0
+    if (heldControls.has('up')) y += 1
+    if (heldControls.has('down')) y -= 1
+    return Math.max(-1, Math.min(1, y))
+  }
+  const holding = (keys: ReadonlySet<string>) => !stopped && [...held].some((key) => keys.has(key))
+  /** Os valores da ação de andar: na aventura, `[x, y, correr, segurando, pulo]`. */
+  function movementValues(jump: boolean): number[] {
+    const x = horizontal()
+    if (!campaignKeys) return [x, jump ? 1 : 0]
+    // No toque, a seta de cima sobe a escada, nada para cima e pula, como na campanha.
+    const jumpHeld = holding(CAMPAIGN_JUMP_KEYS) || (!stopped && heldControls.has('up'))
+    return [x, vertical(), holding(CAMPAIGN_RUN_KEYS) ? 1 : 0, jumpHeld ? 1 : 0, jump ? 1 : 0]
+  }
+
+  /**
+   * Andar muda quando a direção muda; pular é um pulso (vale no tick do aperto). Na aventura, o
+   * pulo segurado, cima/baixo e correr também são contínuos: a ação sai quando um deles muda.
+   */
   function emitMovement(jump: boolean) {
     if (!controls.movement) return
-    const x = horizontal()
-    if (x === lastX && !jump) return
-    lastX = x
-    emitInput(controls.movement.action, [x, jump ? 1 : 0])
+    const values = movementValues(jump)
+    if (campaignKeys) {
+      const key = values.slice(0, 4).join(',')
+      if (key === lastCampaign && !jump) return
+      lastCampaign = key
+    } else {
+      const x = values[0]!
+      if (x === lastX && !jump) return
+      lastX = x
+    }
+    emitInput(controls.movement.action, values)
   }
 
   const keyOf = (event: AdvancedKeyboardLike) =>
@@ -304,7 +376,19 @@ export function createGame2dAdvancedRuntimeBridge(
   const onKeyDown = (event: AdvancedKeyboardLike) => {
     if (disposed || stopped) return
     const key = keyOf(event)
-    if (key in MOVE_KEYS) {
+    if (campaignKeys) {
+      if (key in MOVE_KEYS || key in CAMPAIGN_VERTICAL_KEYS || CAMPAIGN_RUN_KEYS.has(key)) {
+        held.add(key)
+        emitMovement(false)
+        return
+      }
+      if (CAMPAIGN_JUMP_KEYS.has(key)) {
+        const first = !held.has(key)
+        held.add(key)
+        emitMovement(first && event.repeat !== true)
+        return
+      }
+    } else if (key in MOVE_KEYS) {
       held.add(key)
       emitMovement(false)
       return
@@ -333,6 +417,8 @@ export function createGame2dAdvancedRuntimeBridge(
     if (control === 'primary' || control === 'secondary') {
       const action = controls.buttons[control === 'primary' ? 0 : 1]
       if (pressed && !previous && action) emitInput(action, [])
+    } else if (campaignKeys) {
+      emitMovement(control === 'up' && pressed && !previous)
     } else if (control === 'up') {
       if (pressed && !previous) emitMovement(true)
     } else if (control !== 'down') emitMovement(false)
@@ -369,6 +455,32 @@ export function createGame2dAdvancedRuntimeBridge(
     api.cameraFollow(replica.character, stage.width * scale, stage.height * scale)
   }
 
+  /** A célula (coluna e linha da fase mostrada) de um bloco da aventura, ou `null` fora dela. */
+  function blockCell(position: readonly number[]): { column: number; row: number } | null {
+    const index = campaignStageOfX(position[0]!)
+    const stage = campaignStages[index]
+    if (index !== campaignIndex || !stage) return null
+    return {
+      column: Math.floor(position[0]! - index * CAMPAIGN_STAGE_STRIDE),
+      row: Math.floor(stage.height - position[1]!),
+    }
+  }
+  /** O cenário da fase mostrada: a peça do bloco enquanto a réplica dele existe. */
+  function showBlock(replica: Replica, present: boolean) {
+    const tile = options.appearance[replica.kind]?.tile
+    const cell = tile && campaign?.setTile ? blockCell(replica.view.position) : null
+    if (tile && cell) campaign?.setTile?.(cell.column, cell.row, present ? tile : '.')
+  }
+  /** Ao mostrar uma fase: os blocos dela saem do cenário e voltam os que ainda existem. */
+  function showBlocks() {
+    const stage = campaignStages[campaignIndex]
+    if (!blockTiles.size || !stage?.tiles || !campaign?.setTile) return
+    for (const [row, line] of stage.tiles.entries())
+      for (let column = 0; column < line.length; column++)
+        if (blockTiles.has(line.charAt(column))) campaign.setTile(column, row, '.')
+    for (const replica of replicas.values()) showBlock(replica, true)
+  }
+
   function place(replica: Replica, view: AuthorizedEntityView) {
     replica.view = view
     const appearance = options.appearance[replica.kind]
@@ -386,11 +498,17 @@ export function createGame2dAdvancedRuntimeBridge(
     api.setOpacity(replica.character, hidden ? 0 : 100)
     if (inCampaign && spot && view.presentation.owned === true) follow(replica)
     replica.owned = view.presentation.owned === true
-    if (appearance)
-      replica.character.color =
-        view.presentation.owned === true && appearance.ownColor
+    if (appearance) {
+      const byField = appearance.colorByField
+      const value = byField ? view.presentation[byField.field] : undefined
+      const formColor = byField && typeof value === 'number' ? byField.colors[value] : undefined
+      replica.character.color = formColor
+        ? formColor
+        : view.presentation.owned === true && appearance.ownColor
           ? appearance.ownColor
           : appearance.color
+    }
+    if (appearance?.tile) showBlock(replica, true)
   }
 
   function drawReplicas() {
@@ -503,6 +621,7 @@ export function createGame2dAdvancedRuntimeBridge(
       const replica = resolve(handle)
       replicas.delete(handle.localId)
       byEntity.delete(replica.entityId)
+      showBlock(replica, false)
     },
     presentEffect(effect: ConfirmedEffect) {
       alive()
@@ -540,10 +659,11 @@ export function createGame2dAdvancedRuntimeBridge(
       alive()
       inputListeners.add(listener)
       // Um adaptador novo (recomeço da sala) recebe a tecla que já está segurada.
-      if (controls.movement && horizontal() !== 0) {
+      const values = movementValues(false)
+      if (controls.movement && values.some((value) => value !== 0)) {
         seq++
         try {
-          listener({ seq, tick: 0, action: controls.movement.action, values: [horizontal(), 0] })
+          listener({ seq, tick: 0, action: controls.movement.action, values })
         } catch (error) {
           inputListeners.delete(listener)
           throw error
@@ -582,6 +702,7 @@ export function createGame2dAdvancedRuntimeBridge(
       campaignStages = campaign.stages()
       campaignIndex = index >= 0 && campaign.show(index) ? index : -1
       followed = null
+      showBlocks()
       for (const replica of replicas.values()) place(replica, replica.view)
     },
     restart() {

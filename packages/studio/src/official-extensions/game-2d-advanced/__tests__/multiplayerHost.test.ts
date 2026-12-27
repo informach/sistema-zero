@@ -327,8 +327,8 @@ describe('a aventura na partida (MP-35, lote C)', () => {
   test('as fases na ordem do projeto; mostrar a fase da partida para a aventura local', async () => {
     const { h, native } = await adventure()
     expect(native.campaign.stages()).toEqual([
-      { id: 'campo-1', width: 16, height: 6 },
-      { id: 'campo-2', width: 16, height: 6 },
+      { id: 'campo-1', width: 16, height: 6, tiles: tiles(3) },
+      { id: 'campo-2', width: 16, height: 6, tiles: tiles(11) },
     ])
     // Antes da partida mostrar uma fase, a aventura individual anda como sempre.
     const before = h.api.campaignHero()!.x
@@ -361,5 +361,43 @@ describe('a aventura na partida (MP-35, lote C)', () => {
     native.dispose()
     expect(native.campaign.stages()).toEqual([])
     expect(native.campaign.show(0)).toBe(false)
+  })
+
+  test('o bloco que a partida tirou some do cenário da fase mostrada (MP-35, peças)', async () => {
+    const { h, native } = await adventure()
+    // Um bloco de prêmio na coluna 5, linha 2 da fase 1 (a cópia da tela, não a fase do projeto).
+    h.api.defineCampaignStage({
+      ...stage('campo-1', 3, 'campo-2'),
+      tiles: [
+        '................',
+        '................',
+        '.....?..........',
+        `...#............`,
+        '................',
+        '################',
+      ],
+    })
+    expect(native.campaign.setTile(5, 2, '.')).toBe(false) // nenhuma fase mostrada
+    expect(native.campaign.show(0)).toBe(true)
+    const drewPrize = () => {
+      spy.clear()
+      frames(h, 2)
+      return drewTileAt(5 * 16, 2 * 16)
+    }
+    expect(drewPrize()).toBe(true)
+    expect(native.campaign.setTile(5, 2, '.')).toBe(true)
+    expect(drewPrize()).toBe(false)
+    expect(native.campaign.setTile(5, 2, '?')).toBe(true)
+    expect(drewPrize()).toBe(true)
+    // Só vazio, prêmio e tijolo, e só sobre essas peças, dentro da fase.
+    expect(native.campaign.setTile(3, 3, '.')).toBe(false)
+    expect(native.campaign.setTile(5, 2, '#')).toBe(false)
+    expect(native.campaign.setTile(16, 2, '.')).toBe(false)
+    expect(native.campaign.setTile(5.5, 2, '.')).toBe(false)
+    // A fase do projeto não muda: mostrar de novo volta com o bloco.
+    expect(native.campaign.setTile(5, 2, '.')).toBe(true)
+    expect(native.campaign.show(0)).toBe(true)
+    expect(drewPrize()).toBe(true)
+    native.dispose()
   })
 })
