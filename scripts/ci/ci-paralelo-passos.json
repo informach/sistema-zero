@@ -24,6 +24,7 @@
     "Validate local Python qualification contracts",
     "Validate Python performance and reproduction instruments",
     "Verificar cancelamento Python por RPC no runtime real",
+    "Restaurar dependências do manifesto do Pyodide",
     "Preparar e verificar biblioteca padrão Python hermética",
     "Compartilhar os arquivos verificados do Pyodide",
     "Provar objetivos Python com programas reais no sandbox sem rede",
