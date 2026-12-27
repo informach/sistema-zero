@@ -3,7 +3,7 @@
 import type { FaiscaGameMechanic } from '@sistemazero/core/activity-games'
 import type { LearnerActivityContent } from '@sistemazero/core/activity-library'
 import { AdultoDoJogo as GavetaDoAdulto } from '@sistemazero/member-shell/components/activity-library/games/faisca-game-chrome'
-import { AvisoCurto, Botao, Voltar, Zappy } from '@sistemazero/member-shell/components/kids'
+import { AvisoCurto, Botao, Festa, Voltar, Zappy } from '@sistemazero/member-shell/components/kids'
 import { ZappyOuvirButton } from '@sistemazero/member-shell/components/zappy-ouvir-button'
 import {
   BarraDoJogo,
@@ -20,7 +20,7 @@ import { useState } from 'react'
 import { useProximaParada } from '../bibliotecas/proxima-parada'
 import { enderecoDaAtividade } from '../explorador/volta-ao-mapa'
 import { useFaixa } from '../moldura/faixa'
-import { cenaDaVitoria } from '../moldura/vitoria-da-faixa'
+import { cenaDaVitoria, VitoriaDaFaixa } from '../moldura/vitoria-da-faixa'
 import { AdultoDoJogo } from './adulto-do-jogo'
 import { jogoNaTrilha, nomeDoJogo } from './na-trilha'
 
@@ -58,6 +58,38 @@ export function FimDoJogoDaTrilha({
   const frase = proxima === 'fim' ? FIM_DO_CAMINHO : undefined
   const mapa = { como: Link, href: voltar.href, prefetch: false, icone: Mapa } as const
   const titulo = jogo.desafio ? VENCEU_O_DESAFIO : FEZ_TUDO
+  if (jogo.desafio)
+    return (
+      <Festa
+        cor="azul"
+        className="kz-fim-desafio"
+        figura={<VitoriaDaFaixa faixa={faixa} />}
+        titulo={titulo}
+        ouvir={[titulo]}
+        acoes={
+          <>
+            <Botao {...mapa} papel="seguir" icone={ArrowLeft}>
+              {voltar.label}
+            </Botao>
+            <Botao
+              papel="outro"
+              icone={RotateCcw}
+              ocupado={ocupado && 'Abrindo'}
+              onClick={onJogarDeNovo}
+            >
+              Jogar de novo
+            </Botao>
+          </>
+        }
+        resumo={
+          erro ? (
+            <AvisoCurto icone={Info} acao={{ nome: 'Tentar de novo', onClick: onJogarDeNovo }}>
+              {erro}
+            </AvisoCurto>
+          ) : undefined
+        }
+      />
+    )
   return (
     <>
       <TelaDoJogo
@@ -68,7 +100,7 @@ export function FimDoJogoDaTrilha({
               <Voltar como={Link} href={voltar.href} prefetch={false} rotulo={voltar.label} />
             }
             placa={jogo.placa}
-            rodadas={<Rodadas feitas={content.steps.map(() => true)} historias={jogo.desafio} />}
+            rodadas={<Rodadas feitas={content.steps.map(() => true)} />}
           >
             <ParaOAdulto onClick={() => setAdulto(true)} />
           </BarraDoJogo>
@@ -76,11 +108,7 @@ export function FimDoJogoDaTrilha({
         pe={
           <PeDoJogo
             acao={
-              jogo.desafio ? (
-                <Botao {...mapa} papel="seguir" icone={ArrowLeft}>
-                  {voltar.label}
-                </Botao>
-              ) : abre ? (
+              abre ? (
                 <Botao
                   como={Link}
                   href={enderecoDaAtividade(libraryId, abre.item, de)}
@@ -96,7 +124,7 @@ export function FimDoJogoDaTrilha({
               ) : null
             }
           >
-            {!jogo.desafio && (abre || !proxima) ? (
+            {abre || !proxima ? (
               <Botao {...mapa} papel="outro" emPeNoCelular="Mapa">
                 Voltar ao mapa
               </Botao>

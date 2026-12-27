@@ -1095,19 +1095,19 @@
 
 /* Nas partidas da biblioteca a página pode rolar, mas a ação deve ficar acima das abas. */
 @media (width < 40rem) {
-  .kz-jogo:is([data-mecanica="balanca"], [data-mecanica="pesos"]) .kz-balao__caixa {
+  .kz-jogo[data-controles-compactos] .kz-balao__caixa {
     font-size: var(--fx-texto);
     gap: 0.4em;
     padding: 0.55em;
   }
-  .kz-jogo:is([data-mecanica="balanca"], [data-mecanica="pesos"]) .kz-palco {
+  .kz-jogo[data-controles-compactos] .kz-palco {
     min-height: min(22.5rem, 36dvh);
   }
-  .kz-jogo:is([data-mecanica="balanca"], [data-mecanica="pesos"]) .kz-pe-do-jogo {
+  .kz-jogo[data-controles-compactos] .kz-pe-do-jogo {
     padding: 0.5rem;
     gap: 0.5rem;
   }
-  .kz-jogo:is([data-mecanica="balanca"], [data-mecanica="pesos"]) .kz-pe-do-jogo .kz-botao {
+  .kz-jogo[data-controles-compactos] .kz-pe-do-jogo .kz-botao {
     min-height: 3rem;
     font-size: var(--fx-apoio);
     padding-inline: 0.35rem;
@@ -1115,24 +1115,17 @@
     line-height: 1.1;
     text-align: center;
   }
-  .kz-jogo:is([data-mecanica="balanca"], [data-mecanica="pesos"])
-    .kz-pe-do-jogo:not([data-em-pilha])
-    .kz-botao,
-  .kz-jogo:is([data-mecanica="balanca"], [data-mecanica="pesos"])
-    .kz-pe-do-jogo:not([data-em-pilha])
-    .kz-pe-do-jogo__acao {
+  .kz-jogo[data-controles-compactos] .kz-pe-do-jogo:not([data-em-pilha]) .kz-botao,
+  .kz-jogo[data-controles-compactos] .kz-pe-do-jogo:not([data-em-pilha]) .kz-pe-do-jogo__acao {
     min-width: 0;
   }
   [data-band="faisca"]
-    .kz-jogo:is([data-mecanica="balanca"], [data-mecanica="pesos"])
+    .kz-jogo[data-controles-compactos]
     .kz-pe-do-jogo:not([data-em-pilha])
     :is(.kz-botao, .kz-pe-do-jogo__acao) {
     flex: 1 1 0;
   }
-  [data-band="faisca"]
-    .kz-jogo:is([data-mecanica="balanca"], [data-mecanica="pesos"])
-    .kz-pe-do-jogo
-    .kz-botao {
+  [data-band="faisca"] .kz-jogo[data-controles-compactos] .kz-pe-do-jogo .kz-botao {
     flex-direction: column;
     gap: 0.25rem;
     padding-block: 0.3rem;
@@ -1154,23 +1147,27 @@
 }
 
 @media (width < 22rem) {
-  .kz-jogo:is([data-mecanica="balanca"], [data-mecanica="pesos"]) .kz-balao {
+  .kz-jogo[data-controles-compactos] .kz-balao {
     flex-direction: row;
     align-items: center;
     gap: 0.5rem;
   }
-  .kz-jogo:is([data-mecanica="balanca"], [data-mecanica="pesos"]) .kz-balao__caixa {
+  .kz-jogo[data-controles-compactos] .kz-balao__caixa {
     font-size: 1rem;
   }
-  .kz-jogo:is([data-mecanica="balanca"], [data-mecanica="pesos"]) .kz-balao__caixa::before {
+  .kz-jogo[data-controles-compactos] .kz-balao__caixa::before {
     display: none;
   }
-  [data-band="faisca"] .kz-jogo[data-mecanica="balanca"] .kz-barra--do-jogo {
+  [data-band="faisca"]
+    .kz-jogo:is([data-mecanica="balanca"], [data-mecanica="ninhos"])
+    .kz-barra--do-jogo {
     flex-wrap: nowrap;
     gap: 0.25rem;
     padding-inline: 0.5rem;
   }
-  [data-band="faisca"] .kz-jogo[data-mecanica="balanca"] .kz-barra__meio {
+  [data-band="faisca"]
+    .kz-jogo:is([data-mecanica="balanca"], [data-mecanica="ninhos"])
+    .kz-barra__meio {
     flex: 1;
     order: 0;
     margin: 0;

@@ -609,17 +609,17 @@ body:has(.kz-aula-resposta) .sz-lesson-nav-immersive {
   box-shadow: 0 0 0 var(--fx-contorno) var(--sz-line);
 }
 
-/* Faça você da Faísca. O alvo do toque ocupa a casa inteira, inclusive quando o ninho está vazio. */
-.sz-faisca-faca [data-ninhos="4"] {
+/* Faça você e jogo da biblioteca. O alvo do toque ocupa a casa inteira, inclusive vazia. */
+:is(.sz-faisca-faca, .kz-jogo[data-mecanica="ninhos"]) [data-ninhos="4"] {
   gap: calc(var(--fx-vao) * 0.5);
 }
-.sz-faisca-faca [data-ninhos="4"] > :first-child {
+:is(.sz-faisca-faca, .kz-jogo[data-mecanica="ninhos"]) [data-ninhos="4"] > :first-child {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: calc(var(--fx-vao) * 0.45);
   width: 100%;
 }
-.sz-faisca-faca [data-ninhos="4"] [data-ocupado] {
+:is(.sz-faisca-faca, .kz-jogo[data-mecanica="ninhos"]) [data-ninhos="4"] [data-ocupado] {
   position: relative;
   justify-content: center;
   height: clamp(6.5rem, 12vh, 8rem);
@@ -627,17 +627,17 @@ body:has(.kz-aula-resposta) .sz-lesson-nav-immersive {
   background: var(--sz-ground);
   border: 3px dashed var(--sz-ink-muted);
 }
-.sz-faisca-faca [data-ninhos="4"] [data-ocupado="true"] {
+:is(.sz-faisca-faca, .kz-jogo[data-mecanica="ninhos"]) [data-ninhos="4"] [data-ocupado="true"] {
   background: color-mix(in srgb, var(--kz-verde) 13%, var(--sz-card));
   border: 4px solid var(--kz-verde);
 }
-.sz-faisca-faca [data-ninhos="4"] [data-ocupado] > div {
+:is(.sz-faisca-faca, .kz-jogo[data-mecanica="ninhos"]) [data-ninhos="4"] [data-ocupado] > div {
   position: absolute;
   top: 0;
   margin: 0;
   height: 62%;
 }
-.sz-faisca-faca [data-ninhos="4"] [data-fg-drop^="ninho-"] {
+:is(.sz-faisca-faca, .kz-jogo[data-mecanica="ninhos"]) [data-ninhos="4"] [data-fg-drop^="ninho-"] {
   display: flex;
   align-items: flex-end;
   justify-content: center;
@@ -645,21 +645,59 @@ body:has(.kz-aula-resposta) .sz-lesson-nav-immersive {
   height: 100%;
   border-radius: inherit;
 }
-.sz-faisca-faca [data-ninhos="4"] [data-fg-drop^="ninho-"] > svg {
+:is(.sz-faisca-faca, .kz-jogo[data-mecanica="ninhos"])
+  [data-ninhos="4"]
+  [data-fg-drop^="ninho-"]
+  > svg {
   width: min(95%, 7rem);
   height: 65%;
 }
-.sz-faisca-faca [data-ninhos="4"] [data-fg-drop="chao"] {
+:is(.sz-faisca-faca, .kz-jogo[data-mecanica="ninhos"]) [data-ninhos="4"] [data-fg-drop="chao"] {
   background: var(--sz-ground);
   gap: calc(var(--fx-vao) * 0.4);
 }
-.sz-faisca-faca [data-ninhos="4"] [data-fg-drop="chao"] > button {
+:is(.sz-faisca-faca, .kz-jogo[data-mecanica="ninhos"])
+  [data-ninhos="4"]
+  [data-fg-drop="chao"]
+  > button {
   background: var(--sz-card);
   border-radius: var(--fx-raio-carta);
   box-shadow: 0 4px var(--sz-ink-muted);
 }
-.sz-faisca-faca [data-ninhos="4"] [data-fg-drop="chao"] > button[aria-pressed="true"] {
+:is(.sz-faisca-faca, .kz-jogo[data-mecanica="ninhos"])
+  [data-ninhos="4"]
+  [data-fg-drop="chao"]
+  > button[aria-pressed="true"] {
   outline: 4px solid var(--sz-action);
+}
+
+/* No jogo há espaço para quatro casas lado a lado quando o menu fica à esquerda.
+   A aula compartilha a tela com o vídeo, por isso conserva as duas colunas. */
+.kz-jogo[data-mecanica="ninhos"] [data-ninhos="4"] [data-ocupado] > div {
+  pointer-events: none;
+}
+.kz-jogo[data-mecanica="ninhos"] [data-ninhos="4"] [data-ocupado] > div > button {
+  pointer-events: auto;
+}
+.kz-jogo[data-mecanica="ninhos"] [data-ninhos="4"] [data-fg-drop="chao"] {
+  padding: clamp(8px, 1.4vh, 16px);
+  gap: clamp(8px, 1vw, 16px);
+}
+@media (min-width: 1024px) {
+  .kz-jogo[data-mecanica="ninhos"] [data-ninhos="4"] > :first-child {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+  .kz-jogo[data-mecanica="ninhos"] [data-ninhos="4"] [data-ocupado] {
+    height: clamp(7rem, 19vh, 12rem);
+  }
+  .kz-jogo[data-mecanica="ninhos"] [data-ninhos="4"] [data-fg-drop^="ninho-"] > svg {
+    width: min(95%, 11rem);
+  }
+  .kz-jogo[data-mecanica="ninhos"] [data-ninhos="4"] button[aria-pressed],
+  .kz-jogo[data-mecanica="ninhos"] [data-ninhos="4"] button[aria-pressed] > svg {
+    width: clamp(4rem, 10vh, 7rem);
+    height: clamp(4rem, 10vh, 7rem);
+  }
 }
 
 /* O resultado fica no lugar do Estúdio, com a capa do projeto se o aparelho a guardou. */

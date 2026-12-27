@@ -44,6 +44,8 @@ export type TelaDoPlayer = Readonly<{
   exemplo?: (config: FaiscaGameConfig) => ExemploDaRodada | null
   /** Do Explorador em diante, Recomeçar oferece a volta. */
   comDesfazer: boolean
+  /** No desafio final, escolher uma carta e confirmar são gestos separados. */
+  desafio?: boolean
 }>
 
 /** Na barra do computador e no pé das telas menores. A Faísca o tem sempre no pé, com a figura. */

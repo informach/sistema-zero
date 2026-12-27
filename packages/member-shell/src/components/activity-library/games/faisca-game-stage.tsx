@@ -11,7 +11,7 @@ import {
   isFaiscaGameAnswered,
   leituraDasCartas,
 } from '@sistemazero/core/activity-games'
-import { Palco, TelaDoJogo } from '@sistemazero/ui/kids/jogo'
+import { Palco, PeDoJogo, TelaDoJogo } from '@sistemazero/ui/kids/jogo'
 import { ArrowLeft, Check, Lightbulb, RotateCcw, ToyBrick } from 'lucide-react'
 import { type CSSProperties, useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { cn } from '../../../lib/cn'
@@ -248,7 +248,14 @@ function GameStage({
     : segundaDoAno
       ? { feita: falaDaRodada(prompt), pergunta: segundaDoAno }
       : (pedidoDoExplorador(config, state, prompt, pedidos) ?? segundoPedido)
-  const pergunta = etapa?.pergunta ?? falaDaRodada(prompt)
+  // Os ninhos têm dois gestos. A pergunta de contagem entra junto com as cartas.
+  const montandoNinhos =
+    config.mechanic === 'ninhos' &&
+    state.play.mechanic === 'ninhos' &&
+    state.play.nestOf.filter((n) => n !== null).length < Math.min(config.birds, config.nests)
+  const pergunta =
+    etapa?.pergunta ??
+    falaDaRodada(montandoNinhos ? prompt.replace(/([.!])\s+Quantos? [^?]+\?$/u, '$1') : prompt)
   const dito = said === pergunta ? null : said
   const devolvido = checked && retorno && retorno !== pergunta ? falaDaRodada(retorno) : null
   const recado = toy ? (dito ?? asked) : (dito ?? devolvido)
@@ -315,20 +322,28 @@ function GameStage({
   useEffect(() => {
     if (checked && !passed && result?.recordedAt) devolvida.current = { jogada, em: Date.now() }
   }, [checked, passed, result?.recordedAt, jogada])
+  // Na biblioteca a criança pode ouvir e trocar a carta antes de confirmar.
+  const escolherCarta = tela?.desafio && config.mechanic === 'pergunta'
   /** Cada mudança do jogo: a que decide já confere (no brinquedo do cartão, nada confere). */
   function play(next: ActivityFaiscaGameState, decided = false) {
     // A mesma resposta de novo, depois de devolvida: confere outra vez, em vez de só apagar o recado.
     // Nos jogos com Conferir nada mudou: o recado fica, e o botão é que confere de novo.
     const deNovo = fixa && devolvida.current?.jogada === jogada && JSON.stringify(next) === jogada
-    if (deNovo && faiscaGameHasCheckButton(config)) return
+    if (deNovo && (escolherCarta || faiscaGameHasCheckButton(config))) return
     if (deNovo && checked && Date.now() - (devolvida.current?.em ?? 0) < 1200) return
     setSaid(null)
     setAntes(null)
-    if (!delayed && !toy && (decided || deNovo || faiscaGameDecides(config, state, next)))
+    if (
+      !escolherCarta &&
+      !delayed &&
+      !toy &&
+      (decided || deNovo || faiscaGameDecides(config, state, next))
+    )
       onDecide(next)
     else onChange(next)
   }
   const temConferir =
+    escolherCarta ||
     delayed ||
     (faiscaGameHasCheckButton(config) && !(config.mechanic === 'aula_exp_ano' && segundoGesto))
   function pedirDica() {
@@ -486,6 +501,10 @@ function GameStage({
     return (
       <TelaDoJogo
         data-mecanica={config.mechanic}
+        data-controles-compactos={
+          escolherCarta || ['balanca', 'pesos', 'ninhos'].includes(config.mechanic) || undefined
+        }
+        data-historia={escolherCarta || undefined}
         aria-label="Jogo"
         barra={tela.barra(verComo)}
         fala={
@@ -505,32 +524,36 @@ function GameStage({
           </BalaoDaRodada>
         }
         pe={
-          <PeDaRodada
-            dica={
-              delayed || !hints.length
-                ? null
-                : {
-                    aberta: dicaAberta,
-                    onClick: () => (dicaAberta ? setSaid(null) : pedirDica()),
-                  }
-            }
-            recomecar={() => {
-              if (tela.comDesfazer) setAntes(state)
-              recomecar()
-            }}
-            verComo={verComo}
-            desligado={locked}
-            acao={
-              <AcaoDaRodada
-                tela={tela}
-                passou={passed || readOnly}
-                quase={quase && !dito}
-                onTentar={largar}
-                desligado={disabled || toy}
-                onConferir={temConferir ? conferir : undefined}
-              />
-            }
-          />
+          passed && escolherCarta ? (
+            <PeDoJogo acao={tela.adiante} />
+          ) : (
+            <PeDaRodada
+              dica={
+                delayed || !hints.length
+                  ? null
+                  : {
+                      aberta: dicaAberta,
+                      onClick: () => (dicaAberta ? setSaid(null) : pedirDica()),
+                    }
+              }
+              recomecar={() => {
+                if (tela.comDesfazer) setAntes(state)
+                recomecar()
+              }}
+              verComo={verComo}
+              desligado={locked}
+              acao={
+                <AcaoDaRodada
+                  tela={tela}
+                  passou={passed || readOnly}
+                  quase={quase && !dito}
+                  onTentar={largar}
+                  desligado={disabled || toy}
+                  onConferir={temConferir ? conferir : undefined}
+                />
+              }
+            />
+          )
         }
       >
         <Palco
@@ -556,8 +579,8 @@ function GameStage({
           }
         >
           {/* A balança dos pesos já mede os cubos pela largura disponível (M3Quadro).
-              Encolher também pela altura tornava os cubos pequenos demais para o toque. */}
-          {config.mechanic === 'pesos' ? (
+              As cartas se reorganizam por largura, sem encolher os botões de áudio. */}
+          {config.mechanic === 'pesos' || escolherCarta ? (
             <div className="fg-stage w-full min-w-0">{pecas}</div>
           ) : (
             <AreaDoJogo congelada={passed}>{pecas}</AreaDoJogo>

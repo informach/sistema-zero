@@ -177,6 +177,7 @@ export function PartidaDoJogo({
       ) : undefined,
     exemplo: game.exemplo,
     comDesfazer: !naFaisca,
+    desafio,
   }
 
   if (!open) {

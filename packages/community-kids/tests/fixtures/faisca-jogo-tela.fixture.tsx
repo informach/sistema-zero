@@ -423,3 +423,65 @@ test('enquanto a resposta não volta, o Zappy diz que está conferindo', async (
   responder(Response.json(gameView(1)))
   await waitFor(() => expect(screen.queryByText('Estou conferindo.') === null).toBe(true))
 })
+
+function trocarRodada(titulo: string, prompt: string, config: unknown) {
+  const view = gameView(0)
+  return {
+    ...view,
+    activityTitle: titulo,
+    content: {
+      ...view.content,
+      title: titulo,
+      steps: content.steps.map((step) => ({
+        ...step,
+        workspace: {
+          ...step.workspace,
+          interaction: { ...step.workspace.interaction, prompt, config },
+        },
+      })),
+    },
+  }
+}
+
+test('no desafio a criança pode trocar a carta antes de conferir', async () => {
+  const desenho = { tipo: 'figuras', itens: [{ figura: 'moeda-de-um' }] }
+  const view = trocarRodada('Desafio final de Matemática', 'Quantas moedas?', {
+    mechanic: 'pergunta',
+    cena: { quadros: [desenho] },
+    cartas: ['Uma moeda', 'Duas moedas', 'Três moedas'].map((fala) => ({ fala, desenho })),
+  })
+  const calls = network(() => Response.json(view))
+  render(<AttemptPlayer attemptId={PLAYER_IDS.attempt} />)
+  const uma = await screen.findByRole('button', { name: 'Uma moeda' })
+  const duas = screen.getByRole('button', { name: 'Duas moedas' })
+  fireEvent.click(uma)
+  expect(uma.getAttribute('aria-pressed')).toBe('true')
+  fireEvent.click(duas)
+  expect(duas.getAttribute('aria-pressed')).toBe('true')
+  expect(uma.getAttribute('aria-pressed')).toBe('false')
+  const envios = () =>
+    calls.filter(
+      (c) => c.url.endsWith('/interactions') && (c.body as { action: string }).action === 'submit',
+    )
+  expect(envios()).toHaveLength(0)
+  fireEvent.click(screen.getByRole('button', { name: 'Conferir' }))
+  await waitFor(() => expect(envios()).toHaveLength(1))
+  expect(envios()[0]?.body).toMatchObject({ state: { play: { carta: 1 } } })
+})
+
+test('ninhos apresenta a contagem só depois de preencher as quatro casas', async () => {
+  const ninho = FAISCA_BASICO_ACTIVITIES[0]
+  const rodada = ninho?.rounds[0]
+  if (!ninho || !rodada) throw Error('Sem ninhos no catálogo')
+  const view = trocarRodada(ninho.title, rodada.prompt, rodada.config)
+  network(() => Response.json(view))
+  render(<AttemptPlayer attemptId={PLAYER_IDS.attempt} />)
+  await screen.findByRole('button', { name: 'Passarinho 1' })
+  expect(screen.queryByText(/Quantos passarinhos estão/)).toBeNull()
+  for (let i = 1; i <= 4; i++) {
+    fireEvent.click(screen.getByRole('button', { name: 'Passarinho ' + i }))
+    fireEvent.click(screen.getByRole('button', { name: 'Ninho ' + i + ', vazio' }))
+  }
+  expect(screen.getByText(/Quantos passarinhos estão/)).toBeTruthy()
+  expect(screen.getByRole('button', { name: '4' })).toBeTruthy()
+})
