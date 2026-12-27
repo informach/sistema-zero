@@ -1,0 +1,86 @@
+name: Conferir o motor de jogo e o peso de cada módulo no Kids
+on:
+  push:
+    branches: ['ops/catalogo-staging-20dez']
+    paths: ['.github/workflows/catalogo-staging-20dez.yml']
+permissions:
+  contents: read
+concurrency:
+  group: kids-cobertura-motor-28
+  cancel-in-progress: false
+jobs:
+  catalogo:
+    if: github.actor_id == '25484941' && github.actor == github.triggering_actor && github.repository == 'informach/sistema-zero' && github.ref == 'refs/heads/ops/catalogo-staging-20dez' && github.run_attempt == 1 && github.event.before == '04aeca9fe039dea74519a5e01633c523b7b75000'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 22
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          ref: a4826145b57a67a43839ef4a0aeb847acf99b605
+          persist-credentials: false
+          sparse-checkout: |
+            packages
+            patches
+            docs/aulas-interativas
+            scripts
+            tools
+            tooling
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: '1.3.11'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - run: bun install --frozen-lockfile
+      - name: Conferir a Cena Viva com o DOM do Estúdio
+        working-directory: packages/studio
+        run: bun --no-env-file test ./src/official-extensions/cena-viva/__tests__/cenaResult.parity.test.ts
+      - name: Medir os módulos da primeira tela
+        if: ${{ !cancelled() }}
+        run: |
+          cat > graph28.ts <<'BUN'
+          import path from 'node:path'
+          for(const entry of ["packages/community-kids/src/app/(app)/bibliotecas/[libraryId]/library-activities.tsx","packages/community-kids/src/app/(app)/bibliotecas/atividade/[activityId]/activity-sheet.tsx","packages/community-kids/src/app/(app)/bibliotecas/tentativa/[attemptId]/attempt-player.tsx","packages/community-kids/src/app/(app)/cursos/[slug]/aulas/[lessonId]/lesson-player-client.tsx"]) {
+            const result=await Bun.build({entrypoints:[entry],target:'browser',splitting:true,metafile:true,minify:true,external:['react','react-dom','next/*','server-only'],define:{'process.env.NODE_ENV':'"production"'}})
+            const meta=result.metafile
+            if(!meta){console.log('NOTFOUND28',entry);continue}
+            const files=meta.outputs
+            const start=Object.keys(files).find(p=>files[p].entryPoint===entry)??Object.keys(files)[0]
+            const boot=new Set()
+            const byName=new Map(Object.keys(files).map(k=>[path.basename(k),k]))
+            const inputs={}
+            function walk(k){
+              if(!k||boot.has(k))return
+              boot.add(k)
+              const file=files[k]
+              if(!file)return
+              for(const [key,item] of Object.entries(file.inputs))inputs[key]=(inputs[key]??0)+item.bytesInOutput
+              for(const item of file.imports)if(!item.external&&item.kind!=='dynamic-import')walk(byName.get(path.basename(item.path)))
+            }
+            walk(start)
+            console.log('GRAF28',entry,boot.size,JSON.stringify(Object.entries(inputs).sort((a,b)=>b[1]-a[1]).slice(0,14)))
+          }
+          BUN
+          bun --no-env-file graph28.ts
+      - name: Cobrir os manifestos de cada faixa
+        if: ${{ !cancelled() }}
+        working-directory: packages/community-kids
+        run: |
+          cat > qa28.ts <<'BUN'
+          import {isInteractiveBlock,publicInteractiveBlock,isPublicInteractiveBlock} from '@sistemazero/core/learning'
+          const result={},invalid=[]
+          for(const p of new Bun.Glob('**/*.manifesto.json').scanSync({cwd:'../../docs/aulas-interativas'})){
+            const band=p.split('/')[0]
+            if(!['faisca','explorador','construtor','inventor','arquiteto','visionario','realizador'].includes(band))continue
+            const l=await Bun.file('../../docs/aulas-interativas/'+p).json()
+            const record=result[band]??={aulas:0,interativos:0,validos:0}
+            record.aulas++
+            for(const b of l.blocks??[])if(b.content?.kind==='interactive'){
+              record.interativos++
+              if(isInteractiveBlock(b.content)&&isPublicInteractiveBlock(publicInteractiveBlock(b.content)))record.validos++
+              else invalid.push(p)
+            }
+          }
+          console.log('DOCQA28',JSON.stringify(result),invalid.length,JSON.stringify(invalid.slice(0,4)))
+          BUN
+          bun --no-env-file qa28.ts
