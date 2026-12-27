@@ -9283,11 +9283,16 @@
       bottom: 0;
     }
   }
+  /* A mão termina dentro do botão, inclusive quando ele gruda no pé do
+   * quadro. O gesto vai para dentro, sem aumentar a área de rolagem. */
   .kz-abertura__mao {
+    --kz-lado-mao: min(var(--fx-ladrilho), 16%);
     position: absolute;
-    top: 50%;
-    left: calc(50% + 5.5rem);
-    width: var(--fx-ladrilho);
+    bottom: 0;
+    left: min(50% + 6rem, 100% - var(--kz-lado-mao));
+    width: var(--kz-lado-mao);
+    aspect-ratio: 1;
+    line-height: 0;
     pointer-events: none;
   }
   .kz-telinha {
@@ -10588,21 +10593,19 @@ html[data-sz-ouvir="false"] .kz-ouvir:not(.kz-ouvir--apoios) {
 @keyframes kz-chama {
   0%,
   100% {
-    scale: 1;
     outline: 0 solid rgb(255 192 46 / 0.55);
   }
   50% {
-    scale: 1.025;
     outline: 12px solid rgb(255 192 46 / 0);
   }
 }
 @keyframes kz-aponta {
   0%,
   100% {
-    transform: translate(10px, 10px);
+    transform: none;
   }
   50% {
-    transform: none;
+    transform: translate(-8px, -8px);
   }
 }
 @keyframes kz-aparece {
