@@ -11,6 +11,7 @@ import {
 } from 'react'
 import { cn } from '@/lib/cn'
 import { BibliotecaComMapa } from '../biblioteca-com-mapa'
+import type { EstrelasDaBiblioteca } from '../estrelas'
 import { AberturaDoQuadro } from './abertura-do-quadro'
 import { type ContaDoJogo, type JanelaDoMapa, lerRecado, type RecadoAoJogo } from './contrato'
 
@@ -33,6 +34,8 @@ export function useQuadro() {
   }, [pedido])
   const [coberta, setCoberta] = useState<boolean | 'central'>(false)
   const [terminou, setTerminou] = useState(false)
+  /** Nesta visita, um jogo do quadro já abriu: o último jogo é ele. */
+  const [jogou, setJogou] = useState(false)
   const anterior = useRef<ContaDoJogo | null>(null)
 
   // Antes da troca de tela o quadro ainda está escondido. O teclado só chega à
@@ -77,6 +80,7 @@ export function useQuadro() {
     setTela('mapa')
     setCoberta(false)
     setTerminou(false)
+    setJogou(false)
   }, [])
   /** Devolve `true` quando o recado era do quadro. */
   const receber = useCallback((dados: unknown): boolean => {
@@ -85,6 +89,7 @@ export function useQuadro() {
     if (recado.type === 'jogo') {
       if (cancelado.current) return true
       pedir(null)
+      setJogou(true)
       setTela('jogo')
     } else if (recado.type === 'falhou') {
       pedir((atual) => atual && { ...atual, falhou: true })
@@ -122,6 +127,7 @@ export function useQuadro() {
     tela,
     coberta,
     terminou,
+    jogou,
     ligar,
     receber,
     jogar,
@@ -135,16 +141,26 @@ type DoMapa = Omit<
   ComponentProps<typeof BibliotecaComMapa>,
   'jogos' | 'ultimo' | 'abrir' | 'terminou' | 'adulto' | 'caderno'
 >
+type Comum = ComponentProps<typeof BibliotecaComMapa>
+
+/** Os jogos que não rodam no quadro: vêm depois dos dele, e cada um abre no endereço próprio. */
+export type DepoisDoQuadro = Readonly<{
+  /** `null` enquanto as estrelas não chegam. */
+  estrelas: EstrelasDaBiblioteca | null
+  /** O primeiro deles é o 1. */
+  abrir: Comum['abrir']
+}>
 
 /**
  * O mapa da plataforma e o jogo em quadro, um de cada vez no mesmo lugar, com o menu sempre à vista.
  * O quadro nunca fica com `display: none`: sem largura, o jogo mediria errado.
  */
 export function BibliotecaNoQuadro({
-  estado: { quadro, conta, tela, coberta, terminou, jogar, abrirJanela, pedido, voltar },
+  estado: { quadro, conta, tela, coberta, terminou, jogou, jogar, abrirJanela, pedido, voltar },
   nome,
   diario,
   semMapa = false,
+  depois,
   ...mapa
 }: DoMapa & {
   estado: ReturnType<typeof useQuadro>
@@ -153,8 +169,14 @@ export function BibliotecaNoQuadro({
   diario?: 'Caderno' | 'Diário' | null
   /** Enquanto os níveis passam para a moldura: o que ainda não passou desenha o próprio mapa. */
   semMapa?: boolean
+  depois?: DepoisDoQuadro | null
 }) {
   const jogo = pedido && conta?.paradas[pedido.parada - 1]
+  const noQuadro = conta?.paradas.length ?? 0
+  const outros = depois?.estrelas
+  const jogos = conta && (!depois || outros) ? [...conta.paradas, ...(outros?.jogos ?? [])] : null
+  const ultimo =
+    outros?.recente && outros.ultimo && !jogou ? noQuadro + outros.ultimo : (conta?.ultima ?? null)
   const jogando = semMapa || tela === 'jogo'
   return (
     <>
@@ -175,10 +197,14 @@ export function BibliotecaNoQuadro({
         <div inert={tela === 'janela'}>
           <BibliotecaComMapa
             {...mapa}
-            jogos={conta?.paradas ?? null}
-            ultimo={conta?.ultima ?? null}
-            terminou={terminou}
-            abrir={(parada) => ({ onClick: () => jogar(parada) })}
+            jogos={jogos}
+            ultimo={ultimo}
+            terminou={terminou && (outros?.jogos ?? []).every((j) => j.estrelas === 3)}
+            abrir={(parada) =>
+              depois && parada > noQuadro
+                ? depois.abrir(parada - noQuadro)
+                : { onClick: () => jogar(parada) }
+            }
             adulto={() => abrirJanela('adult')}
             caderno={diario ? { nome: diario, abrir: () => abrirJanela('journal') } : null}
           />

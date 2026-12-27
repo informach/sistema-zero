@@ -14,7 +14,7 @@ import { MATERIAS, NOME_DO_NIVEL } from '../bibliotecas/dados'
 
 /**
  * Os jogos das bibliotecas em que cada rodada é uma etapa da atividade: Matemática da Faísca e do
- * Explorador e Educação financeira da Faísca. Aqui sai o que a tela mostra de cada um: a placa, o
+ * Explorador, os jogos do conteúdo do ano do Construtor e Educação financeira da Faísca. Aqui sai o que a tela mostra de cada um: a placa, o
  * lugar do palco, a cor das peças e o texto da parada.
  */
 
@@ -55,6 +55,8 @@ const CORES_DAS_PECAS = {
   },
 } as const
 
+export type FaixaDoJogo = NonNullable<ReturnType<typeof faiscaParadaDoJogo>>['trail']['perfil']
+
 export type JogoNaTrilha = Readonly<{
   /** A parada, quando o jogo está numa trilha; dela vêm o "O que se aprende" e o jogo para rever. */
   parada: ReturnType<typeof faiscaParadaDoJogo>
@@ -65,12 +67,17 @@ export type JogoNaTrilha = Readonly<{
   desafio: boolean
   placa: ReactNode
   lugar?: LugarDoPalco
+  /** De quem é a biblioteca do jogo; fora de trilha, a Faísca. */
+  faixa: FaixaDoJogo
   cores: CSSProperties
 }>
 
 /** O nome curto: a matéria já está na placa e no mapa. */
 export const nomeDoJogo = (titulo: string) =>
   activityLearnerTitle(titulo).replace(/ · Moedinhas e planos$/, '')
+
+const NOME_DA_FAIXA = { explorador: 'Explorador', construtor: 'Construtor' } as const
+const LUGAR_DA_FAIXA = { faisca: undefined, explorador: 'atelie', construtor: 'praca' } as const
 
 const DESAFIO_FINAL = /^Desafio (final|das pequenas escolhas)\b/
 
@@ -84,23 +91,24 @@ export function jogoNaTrilha(titulo: string, mecanica: FaiscaGameMechanic): Jogo
   // Nos dois últimos níveis de Finanças da Faísca, cada parada do mapa tem dois jogos.
   const emPares = nivel === 'financas-intermediario' || nivel === 'financas-avancado'
   const numero = parada && Math.ceil(parada.stop.number / (emPares ? 2 : 1))
-  const explorador = parada?.trail.perfil === 'explorador'
+  const faixa = parada?.trail.perfil ?? 'faisca'
   return {
+    faixa,
     parada,
     pagina: parada && faiscaPagina(parada.trail.level, parada.stop.number, parada.trail.perfil),
     nome,
     desafio,
-    // Na Faísca a placa tem o número da parada; no Explorador, a matéria e o nível.
+    // Na Faísca a placa tem o número da parada; no Explorador e no Construtor, a matéria e o nível.
     placa: desafio ? (
       <Placa nome="Desafio final" cor="noite" icone={Trophy} />
-    ) : explorador ? (
+    ) : faixa !== 'faisca' ? (
       <Placa
         nome={nome}
         cor={cor}
         lugar={
           <LugarDoJogo
             materia={nomeDaMateria}
-            faixa="Explorador"
+            faixa={NOME_DA_FAIXA[faixa]}
             nivel={NOME_DO_NIVEL[nivel.replace('financas-', '') as keyof typeof NOME_DO_NIVEL]}
           />
         }
@@ -108,7 +116,7 @@ export function jogoNaTrilha(titulo: string, mecanica: FaiscaGameMechanic): Jogo
     ) : (
       <Placa nome={nome} cor={cor} numero={numero} />
     ),
-    lugar: explorador ? 'atelie' : undefined,
+    lugar: LUGAR_DA_FAIXA[faixa],
     cores: CORES_DAS_PECAS[materia] as CSSProperties,
   }
 }

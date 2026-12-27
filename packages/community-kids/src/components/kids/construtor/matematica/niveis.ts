@@ -11,6 +11,7 @@ import intermediate from './intermediario.json'
 import inventor from './inventor.json'
 import inventorAdvanced from './inventor-avancado.json'
 import inventorIntermediate from './inventor-intermediario.json'
+import { ehJogoDoAno, quantosDoAno, semOsJogosDoAno } from './jogos-do-ano'
 import realizadorAdvanced from './realizador-avancado.json'
 import realizador from './realizador-basico.json'
 import realizadorIntermediate from './realizador-intermediario.json'
@@ -47,10 +48,12 @@ const levels = (Object.keys(catalogues) as (keyof typeof catalogues)[]).map((lev
 }))
 export function constructorLevel(items: readonly Item[]) {
   for (const { level, ids } of levels) {
+    // Os jogos do conteúdo do ano entram todos juntos; até eles chegarem, valem só os do quadro.
+    const quadro = semOsJogosDoAno(level, items)
     if (
-      items.length === ids.size &&
-      new Set(items.map((item) => item.activityId)).size === ids.size &&
-      items.every((item) => ids.has(item.activityId))
+      quadro?.length === ids.size &&
+      new Set(quadro.map((item) => item.activityId)).size === ids.size &&
+      quadro.every((item) => ids.has(item.activityId))
     )
       return level
   }
@@ -59,12 +62,16 @@ export function constructorLevel(items: readonly Item[]) {
 export function isConstructorLibrary(items: readonly Item[]) {
   return constructorLevel(items) !== 'basico' || isConstructorBasicLibrary(items)
 }
+/** Pode ser um destes mapas, com a lista ainda chegando: tudo o que veio até aqui é dele. */
 export function possibleConstructorLibrary(items: readonly Item[]) {
   if (!items.length) return false
   return (
     levels.some(
-      ({ ids }) => items.length < ids.size && items.every((item) => ids.has(item.activityId)),
+      ({ level, ids }) =>
+        items.length < ids.size + quantosDoAno(level) &&
+        items.every((item) => ids.has(item.activityId) || ehJogoDoAno(level, item)),
     ) ||
-    (items.length < TOTAL_ATIVIDADES_BASICAS && items.every(isConstructorBasicItem))
+    (items.length < TOTAL_ATIVIDADES_BASICAS + quantosDoAno('basico') &&
+      items.every(isConstructorBasicItem))
   )
 }

@@ -37,6 +37,8 @@ for (const [nivel, arquivo] of [
         for (const etapa of atividade.content.variants[0]!.steps) {
           if (etapa.workspace.kind !== 'interactive') throw Error(atividade.key)
           const pergunta = etapa.workspace.interaction
+          // Os jogos do conteúdo do ano rodam na tela da trilha, e não no quadro.
+          if (pergunta.kind === 'faisca_game') continue
           const [enunciado, valores, , , alternativas, , tipo] = casos[n]!
           expect(enunciado).toBe(pergunta.prompt)
           if (nivel !== 'basico') expect(tipo).toBe(pergunta.kind)

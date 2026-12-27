@@ -1,6 +1,7 @@
 'use client'
 
 import { larguraQuePassa } from '@sistemazero/member-shell/components/activity-library/games/area-do-jogo'
+import { FormatoDoPalco } from '@sistemazero/member-shell/components/activity-library/games/formato-do-palco'
 import { type ReactNode, useLayoutEffect, useRef, useState } from 'react'
 
 /** Até quanto o desenho cresce quando sobra lugar na telinha. */
@@ -62,7 +63,7 @@ export function Encaixe({ largura, children }: { largura: number; children: Reac
           transformOrigin: 'top left',
         }}
       >
-        {children}
+        <FormatoDoPalco.Provider value="deitado">{children}</FormatoDoPalco.Provider>
       </div>
     </div>
   )

@@ -550,5 +550,11 @@ export async function connect(library: string, items: readonly Item[], signal: A
     const id = item && opened.get(item.activityId)
     if (id) labs.set(index, id)
   })
-  return { completed: [...completed], labs, submit }
+  return {
+    completed: [...completed],
+    labs,
+    submit,
+    /** As tentativas da pessoa nesta biblioteca, para os jogos que não rodam no quadro. */
+    partidas: cards.filter((card) => card.libraryId === library && !card.sharedSessionId),
+  }
 }

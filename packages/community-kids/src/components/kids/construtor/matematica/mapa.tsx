@@ -2,12 +2,22 @@
 import type { ActivityCataloguePage } from '@sistemazero/core/activity-attempts'
 import { desde } from '@sistemazero/member-shell/components/kids'
 import { useNarracaoZappy } from '@sistemazero/member-shell/components/use-narracao-zappy'
+import Link from 'next/link'
 import { useRouter } from 'next/navigation'
-import { useEffect, useState } from 'react'
+import { useEffect, useMemo, useState } from 'react'
 import { EstadoDoMapa } from '@/components/kids/bibliotecas/estado-do-mapa'
+import {
+  type EstrelasDaBiblioteca,
+  estrelasDosCartoes,
+  semNada,
+} from '@/components/kids/bibliotecas/estrelas'
 import type { DaBiblioteca } from '@/components/kids/bibliotecas/mapa-das-missoes'
 import { BibliotecaNoQuadro, useQuadro } from '@/components/kids/bibliotecas/quadro/quadro'
-import { enderecoDaTentativa } from '@/components/kids/explorador/volta-ao-mapa'
+import {
+  enderecoDaAtividade,
+  enderecoDaTentativa,
+} from '@/components/kids/explorador/volta-ao-mapa'
+import { jogosDoAno, PRIMEIRO_JOGO_DO_ANO } from './jogos-do-ano'
 import {
   faixaDaMatematica,
   gameDocument,
@@ -22,7 +32,7 @@ export function ConstructorMap({
   subject,
   items,
   voltar,
-  jogo = null,
+  jogo: pedido = null,
   origin,
   ...daBiblioteca
 }: DaBiblioteca & {
@@ -43,6 +53,18 @@ export function ConstructorMap({
   const [failure, fail] = useState(false)
   const [pronto, setPronto] = useState(false)
   const [retry, reload] = useState(0)
+  // No Construtor, depois dos 25 jogos do quadro vêm os do conteúdo do ano, que abrem na página deles.
+  const doAno = useMemo(() => jogosDoAno(level, items), [level, items])
+  const [estrelas, setEstrelas] = useState<EstrelasDaBiblioteca | null>(null)
+  const enderecoDoAno = (n: number) => {
+    const item = doAno[n - 1]
+    return item && enderecoDaAtividade(library, item, origin)
+  }
+  const pedidoDoAno = pedido === null ? undefined : enderecoDoAno(pedido - PRIMEIRO_JOGO_DO_ANO + 1)
+  const jogo = pedidoDoAno ? null : pedido
+  useEffect(() => {
+    if (pedidoDoAno) router.replace(pedidoDoAno)
+  }, [pedidoDoAno, router])
   useEffect(() => {
     const controller = new AbortController()
     const { signal } = controller
@@ -55,13 +77,20 @@ export function ConstructorMap({
       subject +
       ':' +
       library
-    if (!host) return
+    // Com um jogo do ano pedido no endereço, a página já está indo para ele.
+    if (!host || pedidoDoAno) return
     async function run(node: HTMLIFrameElement) {
       const [markup, session] = await Promise.all([
         gameDocument(signal, level),
         connect(library, items, signal),
       ])
       if (signal.aborted) return
+      if (doAno.length)
+        void estrelasDosCartoes(session.partidas, doAno, signal)
+          .catch(() => semNada(doAno, null))
+          .then((lidas) => {
+            if (!signal.aborted) setEstrelas(lidas)
+          })
       let progress = null,
         stored = true
       try {
@@ -170,6 +199,7 @@ export function ConstructorMap({
     return () => {
       controller.abort()
       setPronto(false)
+      setEstrelas(null)
       ligar(null)
       parar()
       host.onload = null
@@ -178,6 +208,8 @@ export function ConstructorMap({
     }
   }, [
     items,
+    doAno,
+    pedidoDoAno,
     library,
     subject,
     retry,
@@ -213,6 +245,14 @@ export function ConstructorMap({
       {...daBiblioteca}
       estado={estado}
       semMapa={pronto && !estado.conta}
+      depois={
+        doAno.length
+          ? {
+              estrelas,
+              abrir: (n) => ({ como: Link, prefetch: false, href: enderecoDoAno(n) ?? '' }),
+            }
+          : null
+      }
       nome={mathLibraryName(level).title}
       libraryId={library}
       voltar={voltar}

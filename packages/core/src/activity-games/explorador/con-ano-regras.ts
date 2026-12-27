@@ -323,6 +323,12 @@ export const camadasDaPilha = (alturas: readonly (readonly number[])[]) =>
     { length: Math.max(...alturas.flat()) },
     (_, k) => alturas.flat().filter((h) => h > k).length,
   )
+/** A coluna do gráfico numa frase: "Praia" ou, com duas séries, "Praia, de dia". */
+export function colunaDoGrafico(q: QuadroDoConDe<'grafico'>, i: number): string {
+  const n = q.categorias.length
+  const serie = q.series.length > 1 ? (q.series[Math.floor(i / n)]?.nome ?? '') : ''
+  return `${q.categorias[i % n]}${serie ? `, ${serie.charAt(0).toLowerCase()}${serie.slice(1)}` : ''}`
+}
 const relacao = (de: number, para: number) => {
   const vezes = ['', 'igual', 'o dobro', 'o triplo']
   const partes = ['', '', 'a metade', 'a terça parte', 'a quarta parte', 'a quinta parte']
@@ -619,7 +625,7 @@ const REGRAS: { readonly [T in Tipo]: Regra<QuadroDoConDe<T>> } = {
       const rel = relacao(base, para)
       const menor = Math.min(...q.colunas)
       const fala = rel
-        ? `De ${base} para ${para} ${q.coisa} é ${rel}. Faça o mesmo com ${linha?.nome}.`
+        ? `De ${base} para ${para} ${q.coisa} é ${rel}. Faça o mesmo na linha “${linha?.nome}”.`
         : `${para} ${q.coisa} são ${para / menor} vezes ${menor}. Comece por quanto vale para ${menor}.`
       return { fala, marks: [`celula-${i}`] }
     },
@@ -918,7 +924,7 @@ const REGRAS: { readonly [T in Tipo]: Regra<QuadroDoConDe<T>> } = {
       const i = v.findIndex((x, k) => x * q.passo !== q.series[Math.floor(k / n)]?.valores[k % n])
       if (i < 0) return null
       const serie = q.series[Math.floor(i / n)]
-      const quem = `${q.categorias[i % n]}${q.series.length > 1 ? `, ${serie?.nome}` : ''}`
+      const quem = colunaDoGrafico(q, i)
       return {
         fala: `${quem}: o gráfico marca ${(v[i] ?? 0) * q.passo}, e a tabela diz ${serie?.valores[i % n]}.`,
         marks: [`barra-${i}`],

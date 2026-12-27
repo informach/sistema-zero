@@ -229,7 +229,7 @@ export function AberturaDoJogoDaTrilha({
 }) {
   const [adulto, setAdulto] = useState(false)
   const jogo = jogoNaTrilha(content.title, mecanica)
-  const faisca = jogo.parada?.trail.perfil !== 'explorador'
+  const faisca = jogo.faixa === 'faisca'
   const total = content.steps.length
   const [dispensada, dispensar] = useState<string | null>(null)
   const registro = useRodadasFeitas(acao.tipo === 'continuar' ? acao.tentativa : null)
@@ -373,10 +373,7 @@ export function AberturaDoJogoDaTrilha({
         <ZappyOuvirButton textos={[chama(acao.tipo)]} falarAoAbrir className="!hidden" />
       ) : null}
       {adulto ? (
-        <JanelaDoAdulto
-          faixa={jogo.parada?.trail.perfil === 'explorador' ? 'explorador' : 'faisca'}
-          onFechar={() => setAdulto(false)}
-        >
+        <JanelaDoAdulto faixa={jogo.faixa} onFechar={() => setAdulto(false)}>
           <AdultoDoJogo
             content={content}
             mecanica={mecanica}

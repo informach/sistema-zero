@@ -67,9 +67,14 @@ export interface EstrelasDaBiblioteca {
   jogos: readonly ParadaDoJogo[]
   /** O último jogo aberto, a partir de 1. */
   ultimo: number | null
+  /** A última partida da biblioteca foi num destes jogos (e não num dos que rodam no quadro). */
+  recente?: boolean
 }
 
-const semNada = (missoes: readonly Missao[], estrelas: number | null): EstrelasDaBiblioteca => ({
+export const semNada = (
+  missoes: readonly Missao[],
+  estrelas: number | null,
+): EstrelasDaBiblioteca => ({
   jogos: missoes.map(({ title }) => ({ nome: activityLearnerTitle(title), estrelas })),
   ultimo: null,
 })
@@ -83,9 +88,18 @@ export async function lerEstrelas(
   libraryId: string,
   missoes: readonly Missao[],
   sinal: AbortSignal,
+  mesma?: (tentativa: ActivityAttemptCard, missao: Missao) => boolean,
+): Promise<EstrelasDaBiblioteca> {
+  return estrelasDosCartoes(await tentativas(libraryId, sinal), missoes, sinal, mesma)
+}
+
+/** As mesmas estrelas, para quem já leu as tentativas da biblioteca. */
+export async function estrelasDosCartoes(
+  cartoes: readonly ActivityAttemptCard[],
+  missoes: readonly Missao[],
+  sinal: AbortSignal,
   mesma: (tentativa: ActivityAttemptCard, missao: Missao) => boolean = () => true,
 ): Promise<EstrelasDaBiblioteca> {
-  const cartoes = await tentativas(libraryId, sinal)
   let ultimo: number | null = null
   let quando = 0
   const jogos = await Promise.all(
@@ -110,7 +124,7 @@ export async function lerEstrelas(
       return { nome, ...andamentoDaTentativa((await resposta.json()) as ActivityPlayerView) }
     }),
   )
-  return { jogos, ultimo }
+  return { jogos, ultimo, recente: cartoes.every((t) => Date.parse(t.updatedAt) <= quando) }
 }
 
 /** `null` enquanto não chegam. Se não vierem, o mapa abre sem as estrelas, e nunca zerado. */

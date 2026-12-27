@@ -113,9 +113,9 @@ const TEAM: Record<number, readonly [string, string, string]> = {
   ],
 }
 
-/** Faixa, idades, anos e chaves: Faísca (5–6 anos) ou Explorador (7–8 anos). */
+/** Faixa, idades, anos e chaves: Faísca (5–6 anos), Explorador (7–8) ou Construtor (9–10). */
 type Perfil = Readonly<{
-  id: 'faisca' | 'explorador'
+  id: 'faisca' | 'explorador' | 'construtor'
   levels: Readonly<{ from: number; to: number }>
   suggestedAges: Readonly<{ from: number; to: number }>
   gradeRange: Readonly<{ from: number; to: number }>
@@ -130,7 +130,7 @@ const FAISCA: Perfil = {
   areas: AREAS,
 }
 
-type Level = Readonly<{
+export type Level = Readonly<{
   /** Sem perfil, é a Faísca. */
   perfil?: Perfil
   difficulty: 'basic' | 'intermediate' | 'advanced'
@@ -157,7 +157,8 @@ const PAGINA_LEVEL = {
   advanced: 'avancado',
 } as const
 
-function faiscaActivityEntry(activity: FaiscaCatalogActivity, level: Level) {
+/** Uma atividade da biblioteca, com as três rodadas (as soluções vão junto). */
+export function faiscaActivityEntry(activity: FaiscaCatalogActivity, level: Level) {
   const perfil = level.perfil ?? FAISCA
   const area = perfil.areas[activity.number]
   const team = level.team[activity.number]

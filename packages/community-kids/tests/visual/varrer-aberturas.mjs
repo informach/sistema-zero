@@ -17,6 +17,9 @@ const NIVEIS = {
   explorador: ['&perfil=explorador', 32],
   'explorador-intermediario': ['&perfil=explorador&nivel=intermediario', 32],
   'explorador-avancado': ['&perfil=explorador&nivel=avancado', 32],
+  construtor: ['&perfil=construtor', 39, 26],
+  'construtor-intermediario': ['&perfil=construtor&nivel=intermediario', 39, 26],
+  'construtor-avancado': ['&perfil=construtor&nivel=avancado', 39, 26],
 }
 const [soNivel, soJogo] = (opcao('so') ?? '').split(':')
 const [width, height] = (opcao('largura') ?? '1280x800').split('x').map(Number)
@@ -24,8 +27,8 @@ const fotos = opcao('fotos')
 if (fotos) mkdirSync(fotos, { recursive: true })
 const fila = Object.entries(NIVEIS)
   .filter(([nivel]) => !soNivel || nivel === soNivel)
-  .flatMap(([nivel, [query, total]]) =>
-    Array.from({ length: total }, (_, i) => ({ nivel, query, jogo: i + 1 })),
+  .flatMap(([nivel, [query, ultimo, primeiro = 1]]) =>
+    Array.from({ length: ultimo - primeiro + 1 }, (_, i) => ({ nivel, query, jogo: primeiro + i })),
   )
   .filter(({ jogo }) => !soJogo || soJogo.split(',').includes(String(jogo)))
 let ruins = 0

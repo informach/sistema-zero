@@ -37,12 +37,12 @@ Um menu só nas sete faixas: mudam os lugares (`platformNavItems` do `nav.ts`) e
 ## A abertura dos jogos das bibliotecas: "Veja como joga" (24/12/2026)
 
 Pedido dela: a demonstração parecia o próprio jogo, e a criança tentava jogar ali.
-- Na Faísca e no Explorador, a demonstração é uma telinha menor (`jogos/demonstracao.tsx`, `inert`), com o jogo de verdade
+- Na Faísca, no Explorador e nos jogos 26 a 39 de Matemática do Construtor, a demonstração é uma telinha menor (`jogos/demonstracao.tsx`, `inert`), com o jogo de verdade
   dentro, encolhido por `jogos/encaixe.tsx`. "Vamos!" fica grande e amarelo logo abaixo, pulsa quando ela acaba, e o
   Zappy diz "Agora é a sua vez! Toque em Vamos". Um só "Ouvir"; as rodadas são só um sinal pequeno.
-- Os passos moram em `jogos/demonstracoes/` (`faisca.ts`, `explorador.ts`): a mão faz UMA jogada, do começo ao
+- Os passos moram em `jogos/demonstracoes/` (`faisca.ts`, `explorador.ts`, `construtor.ts`): a mão faz UMA jogada, do começo ao
   fim (de 1 a 3 passos, cada um com fala), num exemplo DIFERENTE de todas as rodadas, para não dar a resposta.
-  Jogo novo precisa da sua: `tests/faisca-demonstracoes.test.ts` cobra isso nos nove níveis.
+  Jogo novo precisa da sua: `tests/faisca-demonstracoes.test.ts` e `construtor-demonstracoes.test.ts` cobram isso nos doze níveis.
 - Conferência em navegador: `tests/visual/varrer-aberturas.mjs --so=<nivel>` (a mão acha a peça, o toque muda a
   tela, o "Vamos!" cabe) e `varrer-atividades.mjs` (nada passa do cartão), com o
   `serve-activity-interactive-preview.ts` no ar.
@@ -70,6 +70,9 @@ documento é montado em `bibliotecas/quadro/documento.ts`.
   no Admin (`docs/operations/publicar-bibliotecas.md`). `tests/computacao-textos.test.ts` reprova o cadastro que ficou para
   trás, e `tests/computacao-pergunta.test.ts` cobra a pergunta à vista, a dica e um exemplo por rodada.
 - O nome no alto é o da biblioteca (`libraryLearnerName`, no core), nunca escrito no roteiro.
+- **Matemática do Construtor tem os dois jeitos no mesmo mapa** (27/12/2026): os jogos 1 a 25 abrem no quadro do
+  roteiro, e os 26 a 39 (`construtor/matematica/jogos-do-ano.ts`) são atividades com a tela dos jogos do Explorador. O
+  mapa soma as estrelas dos dois. Biblioteca publicada sem os novos mostra só os 25.
 
 ## A festa do fim da aula mostra o jogo (24/12/2026)
 

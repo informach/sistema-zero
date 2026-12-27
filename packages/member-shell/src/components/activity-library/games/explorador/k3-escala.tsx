@@ -185,7 +185,7 @@ function Mapa({ cm, cor }: Readonly<{ cm: number; cor: string }>) {
         textAnchor="end"
         fontFamily="Nunito, sans-serif"
         fontWeight="900"
-        fontSize="14"
+        fontSize="18"
         fill="#5b6880"
       >
         rua
@@ -324,7 +324,7 @@ export function EscalaGame({
         <span style={{ ...BALOO, fontSize: 34, color: tema.deep, whiteSpace: 'nowrap' }}>
           1 : {esc}
         </span>
-        <span style={{ fontWeight: 800, fontSize: 17, lineHeight: 1.1, color: K3_COR.cinza }}>
+        <span style={{ fontWeight: 800, fontSize: 19, lineHeight: 1.1, color: K3_COR.cinza }}>
           1 cm no mapa = {esc} cm de verdade
         </span>
       </div>

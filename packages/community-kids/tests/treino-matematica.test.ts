@@ -8,6 +8,7 @@ import {
 } from '@sistemazero/core/activity-games/jogos-de-matematica'
 import { libraryLearnerName } from '@sistemazero/core/activity-library'
 import { chaveDoJogo } from '@sistemazero/member-shell/components/activity-library/explorador-simulado/treino-computacao'
+import doAno from '../src/components/kids/construtor/matematica/jogos-do-ano.json'
 import { catalogues, constructorLevel } from '../src/components/kids/construtor/matematica/niveis'
 import { jogosDeMatematica } from '../src/lib/simulado-treino'
 
@@ -33,7 +34,14 @@ const casosDoConstrutor = (
     ),
   ) as { id: string; atividade: string }[]
 ).map((c): [string, string] => [c.id, c.atividade])
-function acervoDe(faixa: Faixa, nivel: Nivel): [string, string][] {
+const acervoDe = (faixa: Faixa, nivel: Nivel): [string, string][] => [
+  ...acervoDoQuadro(faixa, nivel),
+  // No Construtor, os 14 jogos do conteúdo do ano vêm depois dos 25 do quadro.
+  ...(faixa === 'construtor'
+    ? doAno[nivel].map((id, i): [string, string] => [id, `Jogo do ano ${i + 1}`])
+    : []),
+]
+function acervoDoQuadro(faixa: Faixa, nivel: Nivel): [string, string][] {
   const mapa = mapaDe(faixa, nivel)
   if (mapa === 'basico') return [...new Map(casosDoConstrutor)]
   const itens = catalogues[mapa as keyof typeof catalogues]
@@ -135,4 +143,18 @@ test('nível fora do alcance da pessoa: nenhum endereço dele, e nunca o de outr
   expect(urls.length - antes).toBe(1 + Math.ceil(acervoDe('realizador', 'basico').length / 100))
   const caiu = async () => new Response('{}', { status: 503 })
   await expect(jogosDeMatematica('realizador', ['avancado'], caiu)).rejects.toThrow()
+})
+
+test('Construtor: antes de os jogos do ano chegarem, o Treinar oferece só os 25 do quadro', async () => {
+  const jogosCom = (acervo: [string, string][]) =>
+    jogosDeMatematica(
+      'construtor',
+      ['avancado'],
+      rede({ [biblioteca('construtor', 'avancado')]: acervo }).buscar,
+    )
+  const quadro = acervoDoQuadro('construtor', 'avancado')
+  expect(Object.keys(await jogosCom(quadro))).toHaveLength(25)
+  expect(Object.keys(await jogosCom(acervoDe('construtor', 'avancado')))).toHaveLength(39)
+  // Com só uma parte deles publicada, o mapa não abre, e o botão some.
+  expect(await jogosCom(acervoDe('construtor', 'avancado').slice(0, -1))).toEqual({})
 })
