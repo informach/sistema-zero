@@ -30,7 +30,7 @@
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
-                "prompt": "Leve cada objeto ao sólido parecido com ele.",
+                "prompt": "Toque no objeto e depois no sólido parecido. Faça um par de cada vez.",
                 "hints": [
                   "Procure a ponta, o círculo e as faces quadradas.",
                   "Qual deles só tem faces planas?"
@@ -39,6 +39,7 @@
                   "mechanic": "aula_exp_ano",
                   "quadro": {
                     "tipo": "separar",
+                    "unico": true,
                     "itens": [
                       {
                         "figura": "dado"
@@ -72,7 +73,7 @@
                       }
                     ]
                   },
-                  "depois": "Qual destes não rola?",
+                  "depois": "Qual deles só tem faces planas?",
                   "cartas": ["cubo", "cilindro", "esfera"]
                 },
                 "solution": {
@@ -85,8 +86,12 @@
                     "A bola é redonda por todos os lados."
                   ],
                   "resposta": 0,
-                  "porques": ["", "Deitado, o cilindro rola.", "A esfera rola para qualquer lado."],
-                  "explanation": "Isso! O cubo só tem faces planas: ele escorrega, mas não rola."
+                  "porques": [
+                    "",
+                    "Deitado, o cilindro rola sobre a parte curva.",
+                    "A esfera é toda curva. Ela rola para qualquer lado."
+                  ],
+                  "explanation": "Isso! O cubo pode deslizar sobre uma face plana. Se virar, ele tomba de uma face para outra."
                 }
               }
             },
@@ -97,7 +102,7 @@
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
-                "prompt": "Cada caixa foi aberta. Leve cada papel ao sólido que ele forma.",
+                "prompt": "Toque no papel aberto e depois no sólido que ele forma.",
                 "hints": [
                   "Conte os quadrados, os triângulos e os círculos do papel.",
                   "Conte os quadrados da caixa aberta do cubo."
@@ -106,6 +111,7 @@
                   "mechanic": "aula_exp_ano",
                   "quadro": {
                     "tipo": "separar",
+                    "unico": true,
                     "itens": [
                       {
                         "figura": "planta-piramide"

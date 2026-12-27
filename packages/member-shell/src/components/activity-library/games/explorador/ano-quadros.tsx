@@ -1566,6 +1566,7 @@ export function Pistas({
   )
 }
 export function QuadroSeparar({ q, v, travado, parado, marks, mudar }: PropsDoQuadro<'separar'>) {
+  const solidos = q.unico && q.destinos.every((destino) => destino.figura && destino.texto)
   const compras =
     q.itens.length === 2 &&
     q.itens.some((i) => i.texto === 'caderno') &&
@@ -1595,9 +1596,9 @@ export function QuadroSeparar({ q, v, travado, parado, marks, mudar }: PropsDoQu
         className={cn('cursor-pointer border-0 p-2', marks.has(`item-${i}`) && 'fg-wrong')}
         style={{
           ...drag.bind(String(i), travado).style,
-          minWidth: compras ? 58 : 76,
+          minWidth: solidos ? 52 : compras ? 58 : 76,
           minHeight: 64,
-          padding: compras ? 4 : undefined,
+          padding: compras || solidos ? 4 : undefined,
           borderRadius: 18,
           touchAction: 'none',
           background: naMao ? COR.amareloClaro : '#fff',
@@ -1623,7 +1624,7 @@ export function QuadroSeparar({ q, v, travado, parado, marks, mudar }: PropsDoQu
             {item.texto}
           </span>
         ) : (
-          <DesenhoDoItem item={item} lado={64} />
+          <DesenhoDoItem item={item} lado={solidos ? 54 : 64} />
         )}
       </button>
     )
@@ -1666,7 +1667,15 @@ export function QuadroSeparar({ q, v, travado, parado, marks, mudar }: PropsDoQu
           {soltos.map(peca)}
         </div>
       ) : null}
-      <div className="flex w-full flex-wrap items-stretch justify-center gap-3">
+      <div
+        className={
+          solidos
+            ? q.destinos.length === 4
+              ? 'grid w-full grid-cols-2 gap-2 sm:grid-cols-4'
+              : 'grid w-full grid-cols-3 gap-1'
+            : 'flex w-full flex-wrap items-stretch justify-center gap-3'
+        }
+      >
         {q.destinos.map((destino, d) => (
           <div
             // biome-ignore lint/suspicious/noArrayIndexKey: grupos na ordem
@@ -1674,11 +1683,13 @@ export function QuadroSeparar({ q, v, travado, parado, marks, mudar }: PropsDoQu
             data-fg-drop={d}
             // Cinco lugares em fila (anteontem… depois de amanhã) cabem no tablet em pé.
             className={
-              compras
-                ? 'flex min-w-0 flex-1 flex-col items-center gap-1 p-1'
-                : q.destinos.length > 4 || q.notas
-                  ? 'flex min-w-32 flex-1 flex-col items-center gap-2 p-2'
-                  : 'flex min-w-44 flex-1 flex-col items-center gap-2 p-2'
+              solidos
+                ? 'relative flex min-w-0 flex-1 flex-col items-center justify-start gap-1 p-1'
+                : compras
+                  ? 'flex min-w-0 flex-1 flex-col items-center gap-1 p-1'
+                  : q.destinos.length > 4 || q.notas
+                    ? 'flex min-w-32 flex-1 flex-col items-center gap-2 p-2'
+                    : 'flex min-w-44 flex-1 flex-col items-center gap-2 p-2'
             }
             style={{
               maxWidth: 330,
@@ -1692,10 +1703,25 @@ export function QuadroSeparar({ q, v, travado, parado, marks, mudar }: PropsDoQu
               aria-label={`Pôr em ${nomeDoItem(destino)}`}
               disabled={travado || mao === null}
               onClick={() => mao !== null && levar(mao, d)}
-              className="flex min-h-14 w-full cursor-pointer items-center justify-center border-0 p-2"
+              className={cn(
+                'flex min-h-14 w-full cursor-pointer items-center justify-center border-0 p-2',
+                // O espaço vazio sob o desenho também recebe o objeto selecionado.
+                solidos &&
+                  mao !== null &&
+                  !v.includes(d) &&
+                  "after:absolute after:inset-0 after:content-['']",
+              )}
               style={{ borderRadius: 18, background: mao === null ? 'transparent' : COR.ilhaClara }}
             >
-              {q.notas || compras ? (
+              {solidos && destino.figura ? (
+                <span
+                  className="flex flex-col items-center"
+                  style={{ ...BALOO, fontSize: 17, color: COR.tinta, lineHeight: 1.1 }}
+                >
+                  <FiguraDoAno nome={destino.figura} lado={54} />
+                  {destino.texto}
+                </span>
+              ) : q.notas || compras ? (
                 <span style={{ ...BALOO, fontSize: 19, color: COR.tinta, lineHeight: 1.1 }}>
                   {destino.texto}
                 </span>
@@ -1703,7 +1729,12 @@ export function QuadroSeparar({ q, v, travado, parado, marks, mudar }: PropsDoQu
                 <DesenhoDoItem item={destino} lado={58} />
               )}
             </button>
-            <div className="flex min-h-20 flex-wrap items-center justify-center gap-2">
+            <div
+              className={cn(
+                'flex flex-wrap items-center justify-center gap-2',
+                solidos ? 'min-h-16' : 'min-h-20',
+              )}
+            >
               {v.flatMap((onde, i) => (onde === d ? [peca(i)] : []))}
             </div>
           </div>
