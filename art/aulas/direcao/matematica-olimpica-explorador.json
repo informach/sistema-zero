@@ -7910,7 +7910,7 @@
       "clipe": "video-18-ideia",
       "aula": 18,
       "titulo": "Testar todas antes de escolher",
-      "duracaoEstimadaS": 55,
+      "duracaoEstimadaS": 79,
       "elenco": ["helena", "debinha-crianca"],
       "figurino": {
         "helena": "helena-aula",
@@ -7920,7 +7920,7 @@
       "objetos": ["placa-de-grama", "cercadinho", "coelho", "tabela-de-escolhas", "numeral-grande"],
       "planos": [
         {
-          "ancora": "A Debinha vai montar um cercadinho para o coelho com seis placas quadradas de grama.",
+          "ancora": "Oi!",
           "plano": "conjunto",
           "alvo": "cena",
           "transicao": "continuidade"
@@ -7932,13 +7932,13 @@
           "transicao": "corte"
         },
         {
-          "ancora": "Testei todas, então posso dizer: duas filas de três é o que gasta menos cerca.",
+          "ancora": "A grama é a mesma.",
           "plano": "comparacao",
           "alvo": "retangulos",
           "transicao": "corte"
         },
         {
-          "ancora": "Desenhe no ar o contorno do cercadinho de duas filas de três.",
+          "ancora": "Comece lá em cima, no cantinho da esquerda. Desenhe no ar a volta toda com a Debinha.",
           "plano": "conjunto",
           "alvo": "cena",
           "transicao": "continuidade"
@@ -7946,35 +7946,35 @@
       ],
       "eventos": [
         {
-          "ancora": "A Debinha vai montar um cercadinho para o coelho com seis placas quadradas de grama.",
+          "ancora": "Oi!",
           "alvo": "cena",
           "mecanismo": "aparecer",
-          "detalhe": "Quintal; Debinha com seis placas de grama e um coelho ao lado. Helena à esquerda."
+          "detalhe": "Helena no centro no oi. Abre para Debinha, o coelho e seis placas."
         },
         {
-          "ancora": "A Debinha vai montar um cercadinho para o coelho com seis placas quadradas de grama.",
+          "ancora": "Oi!",
           "alvo": "helena",
           "pose": "apresentar",
           "expressao": "curiosa"
         },
         {
-          "ancora": "A Debinha vai montar um cercadinho para o coelho com seis placas quadradas de grama.",
+          "ancora": "Oi!",
           "alvo": "debinha-crianca",
           "pose": "repouso"
         },
         {
-          "ancora": "Ela quer gastar o mínimo de cerca em volta.",
+          "ancora": "Cada pedaço de cerca cobre um lado da placa.",
           "alvo": "cerca",
           "mecanismo": "aparecer",
-          "detalhe": "Um rolo de cerca aparece ao lado da Debinha."
+          "detalhe": "Aproxime a placa, destaque um lado e depois a volta por fora."
         },
         {
-          "ancora": "Ela quer gastar o mínimo de cerca em volta.",
+          "ancora": "Cada pedaço de cerca cobre um lado da placa.",
           "alvo": "debinha-crianca",
           "pose": "pensar"
         },
         {
-          "ancora": "Que formato de cercadinho usa menos cerca?",
+          "ancora": "Vamos fazer um retângulo. Será que uma fila comprida e duas filas mais curtas vão gastar a mesma quantidade de cerca?",
           "alvo": "helena",
           "pose": "escuta",
           "expressao": "curiosa",
@@ -7988,7 +7988,7 @@
           }
         },
         {
-          "ancora": "Que formato de cercadinho usa menos cerca?",
+          "ancora": "Vamos fazer um retângulo. Será que uma fila comprida e duas filas mais curtas vão gastar a mesma quantidade de cerca?",
           "alvo": "debinha-crianca",
           "pose": "pensar"
         },
@@ -8000,24 +8000,24 @@
           "manterOrigemVisivel": true
         },
         {
-          "ancora": "Agora conto a cerca em volta de cada um.",
+          "ancora": "Na fila comprida, conto seis em cima, um do lado, seis embaixo e um do outro lado.",
           "alvo": "contornos",
           "mecanismo": "contar",
           "detalhe": "O contorno de cada retângulo acende pedaço por pedaço; o 14 e o 10 ficam ao lado de cada um.",
           "manterOrigemVisivel": true
         },
         {
-          "ancora": "Testei todas, então posso dizer: duas filas de três é o que gasta menos cerca.",
+          "ancora": "A grama é a mesma.",
           "alvo": "retangulos",
           "mecanismo": "comparar",
           "detalhe": "Os dois cercadinhos lado a lado, na mesma escala, com 14 e 10."
         },
         {
-          "ancora": "Desenhe no ar o contorno do cercadinho de duas filas de três.",
+          "ancora": "Comece lá em cima, no cantinho da esquerda. Desenhe no ar a volta toda com a Debinha.",
           "alvo": "helena",
           "pose": "escuta",
           "expressao": "atencao",
-          "pausaS": 3,
+          "pausaS": 4,
           "junto": true,
           "espera": {
             "apos": "fim-da-ancora",
@@ -8028,7 +8028,7 @@
           }
         },
         {
-          "ancora": "Desenhe no ar o contorno do cercadinho de duas filas de três.",
+          "ancora": "Comece lá em cima, no cantinho da esquerda. Desenhe no ar a volta toda com a Debinha.",
           "alvo": "debinha-crianca",
           "pose": "apontar-d",
           "expressao": "satisfeita",
@@ -8044,7 +8044,7 @@
       "clipe": "video-18-aplicar",
       "aula": 18,
       "titulo": "Será que existe uma melhor?",
-      "duracaoEstimadaS": 54,
+      "duracaoEstimadaS": 108,
       "elenco": ["helena", "dede-crianca"],
       "figurino": {
         "helena": "helena-aula",
@@ -8054,7 +8054,7 @@
       "objetos": ["placa-de-grama", "cercadinho", "tabela-de-escolhas", "quadradinho-do-jogo"],
       "planos": [
         {
-          "ancora": "Para achar a melhor forma, a gente testa todas.",
+          "ancora": "Lembra da cerca do coelho?",
           "plano": "medio-da-professora",
           "alvo": "ideia-da-parte-1",
           "transicao": "continuidade"
@@ -8090,19 +8090,25 @@
           "transicao": "corte"
         },
         {
-          "ancora": "Por isso eu guardo cada escolha numa tabela e só paro quando testei todas.",
+          "ancora": "Eu guardo cada escolha numa lista.",
           "plano": "superior",
           "alvo": "tabela",
           "transicao": "corte"
         },
         {
-          "ancora": "Agora é a sua vez, com doze quadradinhos.",
+          "ancora": "No jogo, você começa com uma linha de doze quadradinhos.",
           "plano": "medio-da-professora",
           "alvo": "palco-do-jogo",
           "transicao": "continuidade"
         },
         {
-          "ancora": "Qual deles tem o menor contorno?",
+          "ancora": "Toque no mais.",
+          "plano": "superior",
+          "alvo": "lista",
+          "transicao": "corte"
+        },
+        {
+          "ancora": "E se sobrar um quadradinho? Dá para guardar assim?",
           "plano": "conjunto",
           "alvo": "quadradinhos",
           "transicao": "continuidade"
@@ -8110,13 +8116,13 @@
       ],
       "eventos": [
         {
-          "ancora": "Para achar a melhor forma, a gente testa todas.",
+          "ancora": "Lembra da cerca do coelho?",
           "alvo": "ideia-da-parte-1",
           "mecanismo": "aparecer",
           "detalhe": "O desenho da ideia da parte 1, pequeno, ao lado da Helena."
         },
         {
-          "ancora": "Para achar a melhor forma, a gente testa todas.",
+          "ancora": "Lembra da cerca do coelho?",
           "alvo": "helena",
           "pose": "apresentar",
           "expressao": "satisfeita"
@@ -8176,26 +8182,50 @@
           "detalhe": "Os dois retângulos lado a lado, na mesma escala."
         },
         {
-          "ancora": "Por isso eu guardo cada escolha numa tabela e só paro quando testei todas.",
+          "ancora": "Eu guardo cada escolha numa lista.",
           "alvo": "tabela",
           "mecanismo": "copiar",
           "detalhe": "Uma tabela com cada retângulo testado ao lado do seu contorno: uma fila de oito, 18; duas filas de quatro, 12.",
           "manterOrigemVisivel": true
         },
         {
-          "ancora": "Agora é a sua vez, com doze quadradinhos.",
+          "ancora": "No jogo, você começa com uma linha de doze quadradinhos.",
           "alvo": "palco-do-jogo",
           "mecanismo": "troca-estado",
-          "detalhe": "Fusão para o palco do jogo da aula 18: doze quadradinhos soltos e a tabela vazia."
+          "detalhe": "Mostrar Guardar e a primeira linha na lista. Seguir a volta amarela até o contador terminar."
         },
         {
-          "ancora": "Agora é a sua vez, com doze quadradinhos.",
+          "ancora": "No jogo, você começa com uma linha de doze quadradinhos.",
           "alvo": "helena",
           "pose": "apresentar",
           "expressao": "curiosa"
         },
         {
-          "ancora": "Qual deles tem o menor contorno?",
+          "ancora": "Toque no mais.",
+          "alvo": "lista",
+          "mecanismo": "troca-estado",
+          "detalhe": "Toque no mais, reorganize os doze e guarde a segunda forma."
+        },
+        {
+          "ancora": "Use o mais ou o menos para mudar as linhas.",
+          "alvo": "sobra",
+          "mecanismo": "troca-estado",
+          "detalhe": "Com cinco linhas mostre as duas sobras tracejadas e os controles."
+        },
+        {
+          "ancora": "Se o retângulo só virou de lado, ele não entra duas vezes na lista.",
+          "alvo": "escolhas",
+          "mecanismo": "comparar",
+          "detalhe": "Gire uma das formas já guardadas. Sinalize a coluna de contornos. Preserve a última escolha."
+        },
+        {
+          "ancora": "Na outra rodada, são dezesseis quadradinhos.",
+          "alvo": "quadrado",
+          "mecanismo": "aparecer",
+          "detalhe": "Mostre a segunda rodada e um pequeno quadrado de exemplo."
+        },
+        {
+          "ancora": "E se sobrar um quadradinho? Dá para guardar assim?",
           "alvo": "helena",
           "pose": "escuta",
           "expressao": "curiosa",
@@ -8209,9 +8239,9 @@
           }
         }
       ],
-      "terminaEm": "os doze quadradinhos do jogo soltos, sem nenhum retângulo guardado",
+      "terminaEm": "a sobra na rodada de dezesseis e o controle das linhas",
       "origem": "docs/aulas-interativas/explorador/matematica-olimpica/producao-flat2d/cenas.json",
-      "direcao": "os doze quadradinhos do jogo soltos, sem nenhum retângulo guardado",
+      "direcao": "a sobra na rodada de dezesseis e o controle das linhas",
       "locutor": "helena"
     },
     {

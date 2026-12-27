@@ -2,7 +2,7 @@
 
 ## Revisão geral para 7 e 8 anos
 
-A fonte das falas é `docs/aulas-interativas-tecnico/matematica-olimpica/producao/explorador_video/`. Os 79 clipes das 32 aulas passaram pela conferência de roteiro, pausas, vozes e âncoras. A conferência após a aula 17 registra 167 convites à participação. Os testes dos jogos passaram nos 24 arquivos da faixa. A validação visual e o teste de interação de cada aula aparecem abaixo conforme a produção avança.
+A fonte das falas é `docs/aulas-interativas-tecnico/matematica-olimpica/producao/explorador_video/`. Os 79 clipes das 32 aulas passaram pela conferência de roteiro, pausas, vozes e âncoras. A conferência após a aula 18 registra 167 convites à participação. Os testes dos jogos passaram nos 24 arquivos da faixa. A validação visual e o teste de interação de cada aula aparecem abaixo conforme a produção avança.
 
 - Removemos a leitura dos comandos de navegação. Depois de esperar a resposta, a professora confirma uma descoberta ou dá a primeira pista para jogar.
 - Uma pergunta sobre o 132 agora distingue as dezenas soltas das que já entraram na centena. Para doze flores, a criança mostra três grupos de quatro com três dedos.
@@ -25,7 +25,7 @@ Para alterar uma animação na fonte, use o gerador da aula em `scripts/cursos/e
 | 6 | `caminhos_explorador.py` | 12 | `matematica_trem_explorador.py` |
 | 13 | `matematica_caixas_explorador.py` | 14 | `matematica_codigo_explorador.py` |
 | 15 | `matematica_guardar_explorador.py` | 16 | `matematica_unidade_explorador.py` |
-| 17 | `matematica_tempo_explorador.py` | | |
+| 17 | `matematica_tempo_explorador.py` | 18 | `matematica_retangulos_explorador.py` |
 
 ## Aula 1 · Contar, comparar e transformar quantidades
 
@@ -132,3 +132,9 @@ Para alterar uma animação na fonte, use o gerador da aula em `scripts/cursos/e
 - O ponteiro acompanha o desenho do Dedé. A linha do tempo separa o que passou antes das três do que ainda falta. A criança acompanha a volta da semana e conta as mudanças de casa até a festa.
 - Separei as pistas de Dedé e Debinha para evitar duas referências incompatíveis de hoje. O jogo destaca os trechos depois das dez e traz a passagem de um mês ao outro. Quatro rodadas, erro, nova tentativa e conclusão conferidos em 390 e 1280 px. 29 testes de lógica e de interface passaram.
 - Ouvi o vídeo completo de 4 min 39 s. Corrigi o alinhamento de aniversário na fala da Debinha. Conferi o diálogo no pacote extraído, os três projetos SVG, as 116 legendas e as duas janelas de corte de 3,10 e 3,36 s. Áudio em −18,3 LUFS.
+
+## Aula 18 · Como saber que não existe uma escolha melhor
+
+- Uma placa, um lado, uma peça da cerca. A volta aparece na ordem da contagem e a Debinha acompanha o gesto. O Dedé guarda a primeira ideia e testa uma segunda. Na tela do jogo, a demonstração passa por Guardar, mudar linhas, reconhecer as sobras e identificar um retângulo já guardado que só virou de lado.
+- A lista indica quantas formas faltam. No celular fica abaixo dos controles. A marca amarela percorre os lados e a lista conserva o total enquanto a contagem avança. Testes em 390 e 1280 px cobrem as duas rodadas, duplicata, rotação, sobras, escolha antes da hora, erro e conclusão. Passaram também os 29 testes de lógica e de interface do grupo.
+- Revi a articulação do Dedé e separei os toques em menos e mais. Conferi os dois EdSVG no pacote extraído, inclusive os 83 quadros da fala do Dedé. Ouvi os 2 min 58 s do MP4. Há 69 legendas, 3,23 s livres no corte e áudio em −18,3 LUFS.

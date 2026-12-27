@@ -321,7 +321,8 @@ export const X4_AULAS: AulasExploradorDoGrupo = {
   // E18 · O menor contorno
   18: [
     {
-      prompt: 'Mude as linhas e guarde cada retângulo que fechar.',
+      prompt:
+        'Toque em Guardar. Use o + para mudar as linhas. Guarde 3 retângulos diferentes e toque no de menor contorno.',
       hints: [
         'Mude as linhas uma de cada vez.',
         'Guarde cada retângulo novo.',
@@ -336,13 +337,14 @@ export const X4_AULAS: AulasExploradorDoGrupo = {
       },
     },
     {
-      prompt: 'Agora são 16 quadradinhos. Guarde cada retângulo que fechar.',
+      prompt:
+        'Agora são 16 quadradinhos. Guarde 3 retângulos diferentes e toque no de menor contorno.',
       hints: [
-        'Teste todas as linhas.',
-        'Só guarde os que fecham retângulo.',
+        'Se ficar um quadradinho de fora, mude as linhas.',
+        'Um quadrado também é um retângulo.',
         'Compare os números do contorno.',
       ],
-      rever: 'No vídeo: eu guardo cada escolha numa tabela e só paro quando testei todas.',
+      rever: 'No vídeo: eu guardo cada escolha numa lista.',
       config: { mechanic: 'aula_exp_retangulos', momento: 2, quadradinhos: 16, linhasMax: 8 },
       solution: {
         mechanic: 'aula_exp_retangulos',
