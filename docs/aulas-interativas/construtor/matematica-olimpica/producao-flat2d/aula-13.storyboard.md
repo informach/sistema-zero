@@ -1,64 +1,63 @@
-# Aula 13 · A porcentagem precisa de uma base
+# Aula 13 · O mesmo dos dois lados
 
-Calcular uma porcentagem pela barra de cem por cento em colunas de dez e usar o novo valor como base quando vem uma segunda mudança. · Faça você: Aumente 20%: toque nas colunas novas. Depois, outro caso: Agora outro valor. Siga o plano na barra e digite o resultado. · Plano do jogo: Aumentar 20% · Nova base · Tirar 25% · Ordem: vídeos 1 e 2, Faça você e vídeo 3 (o engano comum, que fecha a aula).
+Manter uma igualdade tirando, pondo ou multiplicando o mesmo dos dois lados, descobrir o valor de uma peça escondida e conferir na balança do começo. · Faça você: As caixas são iguais. Tire o mesmo dos dois lados. Depois, outros casos: 1 caixa vale 5 pesinhos. Chegue a 3 caixas e 2 pesinhos no prato da esquerda. · Plano do jogo: Tirar dos dois lados · Repartir · Conferir · Ordem: vídeos 1 e 2, Faça você e vídeo 3 (o engano comum, que fecha a aula).
 
-Fala completa e Na tela: [roteiro da aula](../aulas/13-porcentagem.roteiro.md). As âncoras abaixo são trechos literais dessa fala; o tempo de cada uma vem do áudio gerado. Nas pausas, a imagem fica parada, a Helena fica em `escuta` com a boca em repouso e nada se revela. Nos planos `detalhe`, `superior` e `comparacao`, a Helena sai do quadro e só a voz conduz.
+Fala completa e Na tela: [roteiro da aula](../aulas/13-o-mesmo-dos-dois-lados.roteiro.md). As âncoras abaixo são trechos literais dessa fala; o tempo de cada uma vem do áudio gerado. Nas pausas, a imagem fica parada, a Helena fica em `escuta` com a boca em repouso e nada se revela. Nos planos `detalhe`, `superior` e `comparacao`, a Helena sai do quadro e só a voz conduz.
 
-## Clipe video-13-ideia · Vinte por cento de quê?
+## Clipe video-13-ideia · Tirar o mesmo dos dois lados
 
-Duração estimada: 80 s (pela fala, com as pausas) · Elenco: Helena, Dedé criança, Debinha criança · Cenário: `sala-mesa` · Figurino: Helena `helena-aula`, Dedé criança `dede-casa`, Debinha criança `debinha-casa`
-
-| # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
-| --- | --- | --- | --- | --- | --- | --- |
-| 1 | “O Dedé e a Debinha combinaram de ler vinte por cento do livro de cada um hoje.” | conjunto | Mesa da sala; Dedé com um livro fino de 50 páginas e Debinha com um livro grosso de 150 páginas, cada número na capa. Helena à esquerda. | Helena `apresentar` (curiosa); Dedé `sentado`; Debinha `sentado` | livros | situar |
-| 2 | “Os dois vão ler a mesma quantidade de páginas?” | conjunto | Nada se mexe. **pausa de 3 s** | Helena `escuta` (curiosa); Dedé `pensar`; Debinha `pensar` | tudo | prever |
-| 3 | “Cada livro inteiro é cem por cento.” | comparacao | Duas barras na mesma largura, uma para cada livro, cada uma cortada em dez colunas iguais; embaixo, 100%. | só a voz da Helena | livros | mostrar a representação |
-| 4 | “No livro do Dedé, cinquenta páginas em dez colunas dá cinco em cada.” | comparacao | Na barra do Dedé, cada coluna ganha um 5; duas colunas acendem e aparece 10 páginas. | só a voz da Helena | barra da Debinha | contar junto |
-| 5 | “No livro da Debinha, cento e cinquenta páginas em dez colunas dá quinze em cada.” | comparacao | Na barra da Debinha, cada coluna ganha um 15; duas colunas acendem e aparece 30 páginas. | só a voz da Helena | barra do Dedé | contar junto |
-| 6 | “A porcentagem é a mesma, mas as páginas não, porque a base é diferente.” | comparacao | As duas colunas acesas de cada barra pulsam juntas: 10 páginas e 30 páginas. | só a voz da Helena | barras | nomear a ideia |
-| 7 | “É como a bateria cheia: cem por cento da bateria do celular dura muito menos do que cem por cento de um carregador grande.” | proximo (corte) | Desenho de 2 a 3 s: um celular pequeno e um carregador portátil grande, os dois com a bateria cheia marcada 100%. | Helena `repouso` (satisfeita) | nada da cena principal | analogia |
-| 8 | “Com as mãos, mostre o tamanho de duas colunas de dez colunas.” | conjunto (corte) | Volta às duas barras, com duas colunas acesas em cada, paradas. **pausa de 3 s** | Helena `escuta` (atencao); Dedé `repouso`; Debinha `repouso` | tudo | passar a vez |
-
-**Último quadro:** as duas barras de cem por cento, a do livro fino e a do grosso, com duas colunas acesas em cada, enquanto quem assiste mostra com as mãos.
-
-**Acervo usado:** `helena`, `dede-crianca`, `debinha-crianca`, cenário `sala-mesa`, objetos `livro-fino`, `livro-grosso`, `barra-de-cem-por-cento`, `coluna-de-dez-por-cento`, `numeral-grande`, `analogia-bateria`. O que falta desenhar está no [README](README.md).
-
-## Clipe video-13-ideia-1 · Depois do aumento, a base mudou
-
-Duração estimada: 90 s (pela fala, com as pausas) · Elenco: Helena, Dedé criança, Debinha criança · Cenário: `sala-de-aula` · Figurino: Helena `helena-aula`, Dedé criança `dede-escola`, Debinha criança `debinha-escola`
+Duração estimada: 67 s (pela fala, com as pausas) · Elenco: Helena, Debinha criança · Cenário: `sala-de-aula` · Figurino: Helena `helena-aula`, Debinha criança `debinha-escola`
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |
-| 1 | “A turma do Dedé e da Debinha junta tampinhas para a reciclagem.” | conjunto | Sala de aula; um pote grande de tampinhas com 500 escrito na frente; Dedé e Debinha de uniforme ao lado. Helena à esquerda. | Helena `apresentar` (curiosa); Dedé `repouso`; Debinha `repouso` | pote | situar |
-| 2 | “Na segunda semana, o pote aumentou vinte por cento.” | detalhe | A barra de 500 em dez colunas de 50; duas colunas novas, iguais, encostam no fim e a barra mostra 600. | só a voz da Helena | barra | primeiro passo |
-| 3 | “Depois, a turma doou vinte e cinco por cento do que tinha para outra escola.” | detalhe | A barra de 600 fica parada. | só a voz da Helena | barra | segundo passo |
-| 4 | “Das quinhentas do começo ou das seiscentas de agora?” | detalhe | Nada se mexe. **pausa de 3 s** | só a voz da Helena (`escuta`) | tudo | prever |
-| 5 | “Das seiscentas.” | detalhe | A barra de 600 é redesenhada inteira como uma barra nova, com 100% embaixo. | só a voz da Helena | barra | nomear a ideia |
-| 6 | “A Debinha cortou a barra nova em quatro partes iguais, porque vinte e cinco por cento é um quarto.” | comparacao | Lado a lado: a barra nova da Debinha cortada em quatro partes de 150, com uma parte saindo, e a folha do Dedé com 600 e a conta do quarto; nos dois, 450. | só a voz da Helena | as duas estratégias | comparar estratégias |
-| 7 | “Agora é a sua vez, com uma barra.” | medio (fusao) | Fusão para o palco do jogo da aula 13; o cartão do plano aparece à direita com três linhas, acesas uma de cada vez: “Aumentar 20%”, “Nova base”, “Tirar 25%”. | Helena `apresentar` (curiosa) | palco | ponte |
-| 8 | “A barra toda é cem por cento e vale duzentos.” | conjunto | Visual do jogo: a barra inteira com 100% = 200 embaixo, sem nenhuma coluna nova. | Helena `apontar-d` (atencao) | barra | apresentar o caso |
-| 9 | “Quanto fica no fim?” | conjunto | Nenhuma coluna acende nem sai. **pausa de 3 s** | Helena `escuta` (curiosa) | tudo | passar a vez |
+| 1 | “Na feira de ciências, a Debinha montou uma balança.” | conjunto | Sala de aula com mesas da feira de ciências; Debinha ao lado de uma balança de dois pratos; as latas e os pesinhos entram quando são ditos. Helena à esquerda. | Helena `apresentar` (curiosa); Debinha `repouso` | balança | situar |
+| 2 | “A balança ficou reta: os dois lados pesam o mesmo.” | detalhe | O ponteiro para no meio; entre os dois pratos aparece um sinal de igual. | só a voz da Helena | pratos | dar sentido ao igual |
+| 3 | “E se ela tirar os dois pesinhos só do prato das latas, o que acontece?” | detalhe | Os dois pesinhos do prato das latas pulsam; nada se mexe. **pausa de 3 s** | Helena `escuta` (curiosa); Debinha `pensar` | tudo | prever |
+| 4 | “A balança entorta, porque o outro prato fica mais pesado.” | detalhe | Os 2 pesinhos saem da esquerda, e o prato da direita desce; depois saem 2 da direita, e o ponteiro volta para o meio. | Debinha `surpresa` | latas | nomear a ideia |
+| 5 | “Agora são três latas de um lado e dezoito pesinhos do outro.” | detalhe | Os 18 pesinhos se separam em três grupos de 6, um embaixo de cada lata. | só a voz da Helena | latas | repartir |
+| 6 | “Confira na balança do começo: três latas de seis são dezoito, mais dois, vinte.” | detalhe | A balança do começo volta; cada lata mostra um 6; à esquerda, 18 + 2; à direita, 20. | Debinha `comemorar` | prato da direita | conferir |
+| 7 | “Com os braços abertos, faça a balança: reta, torta quando sai de um lado só e reta de novo.” | medio | Helena e Debinha de braços abertos; a balança pequena ao lado, parada. **pausa de 5 s** | Helena `escuta` (atencao); Debinha `palma` | tudo | passar a vez |
 
-**Último quadro:** a barra do jogo inteira, cem por cento igual a duzentos, sem nenhuma coluna nova, com o cartão do plano ao lado.
+**Último quadro:** a balança reta com três latas contra dezoito pesinhos, enquanto quem assiste faz a balança com os braços.
 
-**Acervo usado:** `helena`, `dede-crianca`, `debinha-crianca`, cenário `sala-de-aula`, objetos `tampinha`, `pote-de-reciclagem`, `barra-de-cem-por-cento`, `coluna-de-dez-por-cento`, `folha-de-contas`, `cartao-do-plano`, `barra-do-jogo`. O que falta desenhar está no [README](README.md).
+**Acervo usado:** `helena`, `debinha-crianca`, cenário `sala-de-aula`, objetos `balanca-de-pratos`, `lata`, `pesinho`, `ponteiro-da-balanca`, `sinal-de-igual`. O que falta desenhar está no [README](README.md).
 
-## Clipe video-13-conferir · Olho no engano: aumento e desconto não se anulam
+## Clipe video-13-ideia-1 · Multiplicar os dois lados
 
-Duração estimada: 70 s (pela fala, com as pausas) · Elenco: Helena, Dedé criança, Debinha criança · Cenário: `papelaria` · Figurino: Helena `helena-aula`, Dedé criança `dede-casa`, Debinha criança `debinha-casa`
+Duração estimada: 62 s (pela fala, com as pausas) · Elenco: Helena, Dedé criança · Cenário: `feira` · Figurino: Helena `helena-aula`, Dedé criança `dede-feira`
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |
-| 1 | “Na papelaria, uma caixa grande de lápis de cor custava oitenta reais.” | conjunto | Balcão da papelaria; Debinha e Dedé olham uma caixa de lápis de cor com a etiqueta de R$ 80, que muda para R$ 100 e depois ganha uma faixa de desconto de 25%. Helena à esquerda. | Helena `apresentar` (curiosa); Debinha `repouso`; Dedé `repouso` | caixa | situar |
-| 2 | “Subiu vinte e cinco e desceu vinte e cinco: voltou!” | conjunto | Debinha fala, apontando a etiqueta; um balão de pensamento sobre ela com a etiqueta de R$ 80; nada mais se mexe. | Debinha `falando`; Dedé `repouso` | caixa | mostrar o engano |
-| 3 | “A caixa voltou mesmo a custar oitenta reais?” | conjunto | Nada se mexe. **pausa de 3 s** | Helena `escuta` (curiosa); Debinha `repouso`; Dedé `pensar` | tudo | prever |
-| 4 | “Não voltou.” | detalhe | A barra de 80 em quatro partes de 20 ganha mais uma parte e vira 100; depois a barra de 100 é redesenhada inteira, com 100% embaixo. | só a voz da Helena | etiqueta | explicar o engano |
-| 5 | “Um quarto de cem são vinte e cinco.” | detalhe | A barra de 100 em quatro partes de 25; uma parte sai e aparece R$ 75. | só a voz da Helena | barra | contar junto |
-| 6 | “Então, quando vêm duas mudanças, a segunda usa o valor novo como base, e as duas não se anulam.” | medio | O balão da Debinha some; ela faz cara de descoberta. | Helena `apresentar` (satisfeita); Debinha `surpresa`; Dedé `comemorar` | barras | nomear a ideia |
-| 7 | “Explique em voz alta, como se fosse para a Debinha, por que o preço não voltou para oitenta reais.” | medio | A cena parada nas barras, com R$ 75 no fim. **pausa de 3 s** | Helena `escuta` (atencao); Debinha `repouso`; Dedé `repouso` | tudo | passar a vez |
+| 1 | “Na feira, o Dedé descobriu que um melão pesa o mesmo que quatro laranjas.” | conjunto | Banca da feira; Dedé de avental verde ao lado da balança; um melão num prato e quatro laranjas no outro. Helena à esquerda. | Helena `apresentar` (curiosa); Dedé `repouso` | balança | situar |
+| 2 | “Agora ele quer pesar cinco melões iguais.” | detalhe | Mais quatro melões entram na esquerda, e o prato desce; em cima dele, × 5. | Dedé `apontar-d` | laranjas | multiplicar um lado |
+| 3 | “Quantas laranjas o outro prato precisa ter para a balança ficar reta?” | detalhe | O prato das laranjas no alto, com as quatro de antes; nada se mexe. **pausa de 3 s** | Helena `escuta` (curiosa); Dedé `pensar` | tudo | prever |
+| 4 | “Cinco vezes quatro: vinte laranjas.” | detalhe | Cinco grupos de 4 laranjas entram no prato; em cima dele, × 5; o ponteiro volta para o meio. | Dedé `comemorar` | melões | nomear a ideia |
+| 5 | “E pôr o mesmo também funciona.” | detalhe | Três laranjas caem em cada prato, ao mesmo tempo; o ponteiro não sai do meio; na direita, 23. | só a voz da Helena | melões | mostrar outro caso |
+| 6 | “Agora é a sua vez.” | medio (fusao) | Fusão para o palco do jogo da aula 13; o cartão do plano aparece à direita com três linhas, acesas uma de cada vez: “Tirar dos dois lados”, “Repartir”, “Conferir”. | Helena `apresentar` (curiosa) | palco | ponte |
+| 7 | “Duas caixas iguais e duas peças soltas pesam o mesmo que doze peças soltas.” | conjunto | Visual do jogo: a balança reta, com 2 caixas e 2 peças à esquerda e 12 peças à direita, aparecendo quando são ditas. | Helena `apontar-d` (atencao) | balança | apresentar o caso |
+| 8 | “Quantas peças vale cada caixa?” | conjunto | As duas caixas fechadas pulsam; nenhuma peça sai dos pratos. **pausa de 3 s** | Helena `escuta` (curiosa) | tudo | passar a vez |
 
-**Voz da Debinha:** “Subiu vinte e cinco e desceu vinte e cinco: voltou!” A Helena grava o clipe inteiro, com esta frase; na montagem, a voz dela entra no lugar.
+**Último quadro:** a balança do jogo reta, com duas caixas e duas peças contra doze, e o cartão do plano ao lado.
 
-**Último quadro:** as duas barras, a de oitenta e a de cem, com o preço final de setenta e cinco, enquanto quem assiste explica em voz alta.
+**Acervo usado:** `helena`, `dede-crianca`, cenário `feira`, objetos `balanca-de-pratos`, `melao`, `laranja`, `cartao-do-plano`, `balanca-do-jogo`. O que falta desenhar está no [README](README.md).
 
-**Acervo usado:** `helena`, `dede-crianca`, `debinha-crianca`, cenário `papelaria`, objetos `caixa-de-lapis-de-cor`, `etiqueta-de-preco`, `barra-de-cem-por-cento`, `balao-de-pensamento`. O que falta desenhar está no [README](README.md).
+## Clipe video-13-conferir · Olho no engano: tirar de um lado só
+
+Duração estimada: 57 s (pela fala, com as pausas) · Elenco: Helena, Debinha criança · Cenário: `mesa-da-cozinha` · Figurino: Helena `helena-aula`, Debinha criança `debinha-cozinha`
+
+| # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
+| --- | --- | --- | --- | --- | --- | --- |
+| 1 | “Na cozinha, a Debinha quer saber quanto pesa um pote de mel.” | conjunto | Mesa da cozinha com uma balança reta; à esquerda, 2 potes de mel e 3 pesinhos; à direita, 19 pesinhos; Debinha de avental. Helena à esquerda. | Helena `apresentar` (curiosa); Debinha `repouso` | balança | situar |
+| 2 | “Para deixar os potes sozinhos, ela tirou os três pesinhos do prato deles.” | detalhe | Os 3 pesinhos saem da esquerda; o prato da direita desce. | Debinha `apontar-d` | potes | mostrar o engano |
+| 3 | “Pronto, dois potes pesam dezenove pesinhos!” | conjunto | Debinha fala; um balão sobre ela mostra 2 potes e 19; a balança continua torta. | Debinha `falando` | balança | mostrar o engano |
+| 4 | “O que a balança está mostrando para ela?” | detalhe | O ponteiro fora do meio pulsa; nada mais se mexe. **pausa de 3 s** | Helena `escuta` (curiosa); Debinha `repouso` | tudo | prever |
+| 5 | “Que os lados não estão mais iguais.” | detalhe | Três pesinhos saem da direita, e o ponteiro volta para o meio; ficam 2 potes contra 16 pesinhos. | Debinha `surpresa` | potes | explicar o engano |
+| 6 | “Agora, sim: dois potes pesam dezesseis pesinhos, e cada pote pesa oito.” | detalhe | Os 16 pesinhos se separam em dois grupos de 8, um embaixo de cada pote. | só a voz da Helena | balança | contar junto |
+| 7 | “Confira no começo: oito mais oito, mais três, dezenove.” | detalhe | A balança do começo volta, com 8, 8 e 3 à esquerda e 19 à direita. | Helena `apresentar` (satisfeita); Debinha `comemorar` | prato da direita | conferir |
+| 8 | “Explique em voz alta para a Debinha por que os três pesinhos precisam sair dos dois pratos.” | medio | A cena parada na balança reta, com 2 potes contra 16 pesinhos. **pausa de 3 s** | Helena `escuta` (atencao); Debinha `repouso` | tudo | passar a vez |
+
+**Voz da Debinha:** “Pronto, dois potes pesam dezenove pesinhos!” A Helena grava o clipe inteiro, com esta frase; na montagem, a voz dela entra no lugar.
+
+**Último quadro:** a balança reta com dois potes contra dezesseis pesinhos, enquanto quem assiste explica em voz alta.
+
+**Acervo usado:** `helena`, `debinha-crianca`, cenário `mesa-da-cozinha`, objetos `balanca-de-pratos`, `pote-de-mel`, `pesinho`, `balao-de-pensamento`. O que falta desenhar está no [README](README.md).

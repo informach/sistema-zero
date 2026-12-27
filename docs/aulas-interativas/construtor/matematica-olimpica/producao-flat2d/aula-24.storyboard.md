@@ -1,50 +1,63 @@
-# Aula 24 · Como saber que não existe uma escolha melhor
+# Aula 24 · Dobro, triplo e partes diferentes
 
-Listar todos os retângulos que dá para montar com uma quantidade de quadradinhos, medir o contorno de cada um e justificar qual é o menor. · Faça você: Que outros retângulos dá para fazer? Mude as linhas e guarde cada um. Depois, outro caso: Agora com 24 quadradinhos. Teste as linhas e guarde cada retângulo. · Plano do jogo: Listar todos · Medir o contorno · Escolher o menor · Ordem: vídeos 1 e 2 e Faça você (que fecha a aula).
+Representar dobro e triplo com barras iguais e repartir um total em partes diferentes contando quantas barras há ao todo. · Faça você: Debinha tem o dobro de Dedé, e a prima deles tem o triplo de Dedé. Ponha as barras. Depois, outros casos: Reparta 36 figurinhas: Debinha fica com o triplo de Dedé. · Plano do jogo: Pôr as barras · Contar as figurinhas · Ordem: vídeos 1 e 2, Faça você e vídeo 3 (o engano comum, que fecha a aula).
 
-Fala completa e Na tela: [roteiro da aula](../aulas/24-extremos.roteiro.md). As âncoras abaixo são trechos literais dessa fala; o tempo de cada uma vem do áudio gerado. Nas pausas, a imagem fica parada, a Helena fica em `escuta` com a boca em repouso e nada se revela. Nos planos `detalhe`, `superior` e `comparacao`, a Helena sai do quadro e só a voz conduz.
+Fala completa e Na tela: [roteiro da aula](../aulas/24-dobro-triplo-e-partes-diferentes.roteiro.md). As âncoras abaixo são trechos literais dessa fala; o tempo de cada uma vem do áudio gerado. Nas pausas, a imagem fica parada, a Helena fica em `escuta` com a boca em repouso e nada se revela. Nos planos `detalhe`, `superior` e `comparacao`, a Helena sai do quadro e só a voz conduz.
 
-## Clipe video-24-ideia · Olhar todas as escolhas
+## Clipe video-24-ideia · Dobro e triplo em barras
 
-Duração estimada: 87 s (pela fala, com as pausas) · Elenco: Helena, Dedé criança, Zappy · Cenário: `sala-de-aula` · Figurino: Helena `helena-aula`, Dedé criança `dede-escola`
-
-| # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
-| --- | --- | --- | --- | --- | --- | --- |
-| 1 | “O Dedé vai pôr no mural da sala dezoito fotos quadradas, todas do mesmo tamanho, formando um retângulo.” | conjunto | Sala de aula; Dedé de uniforme diante do mural de cortiça, com dezoito fotos quadradas soltas na mesa e um rolo de fita colorida. Helena à esquerda. | Helena `apresentar` (curiosa); Dedé `repouso` | mural | situar |
-| 2 | “Que formato gasta menos fita?” | conjunto | Nada se mexe. **pausa de 3 s** | Helena `escuta` (curiosa); Dedé `pensar` | tudo | prever |
-| 3 | “Eu ponho todas numa fila comprida e pronto!” | conjunto | O Zappy aparece ao lado do mural, longe das fotos, e fala. | Zappy `falando`; Helena `escuta` (curiosa); Dedé `repouso` | fotos | tentar o engano comum |
-| 4 | “Mas, para ter certeza de qual gasta menos, vamos listar todos os retângulos possíveis, mudando o número de linhas, uma de cada vez.” | detalhe | Uma tabela vazia aparece ao lado, com as colunas linhas, colunas e contorno. | só a voz da Helena | fotos | mostrar a estratégia |
-| 5 | “Uma linha de dezoito.” | superior | As fotos se arrumam em cada formato, um de cada vez, e cada formato que fecha entra na tabela; com 4 e com 5 linhas sobram fotos penduradas e o formato fica tracejado. | só a voz da Helena | tabela | listar |
-| 6 | “Agora o contorno de cada um, somando os quatro lados: o comprido dá trinta e oito lados de foto, o de duas linhas dá vinte e dois, e o de três linhas dá dezoito.” | detalhe | A fita percorre a borda de cada retângulo, um de cada vez, e a coluna do contorno se enche: 38, 22 e 18. | só a voz da Helena | tabela | medir |
-| 7 | “O de três linhas gasta menos fita.” | detalhe | O 18 da coluna do contorno ganha contorno; as outras linhas da tabela ficam mais claras. | só a voz da Helena | tabela | nomear a ideia |
-| 8 | “É como procurar uma chave perdida: você só pode dizer que ela não está em casa depois de olhar em todos os cômodos.” | proximo (corte) | Desenho de 2 a 3 s: a planta de uma casa com quatro cômodos; cada cômodo ganha um visto, um de cada vez. | Helena `repouso` (satisfeita) | nada da cena principal | analogia |
-| 9 | “Com as mãos, mostre a forma do mural que gasta menos fita: comprida ou mais parecida com um quadrado?” | conjunto (corte) | Volta ao mural vazio, com as fotos ainda soltas na mesa. **pausa de 3 s** | Helena `escuta` (atencao); Dedé `repouso` | tudo | passar a vez |
-
-**Voz do Zappy:** “Eu ponho todas numa fila comprida e pronto!” A Helena grava o clipe inteiro, com esta frase; na montagem, a voz dele entra no lugar.
-
-**Último quadro:** o mural com as fotos ainda soltas na mesa, enquanto quem assiste mostra a forma com as mãos.
-
-**Acervo usado:** `helena`, `dede-crianca`, `zappy`, cenário `sala-de-aula`, objetos `foto-quadrada`, `mural-de-cortica`, `rolo-de-fita`, `tabela-de-escolhas`, `analogia-chave-perdida`. O que falta desenhar está no [README](README.md).
-
-## Clipe video-24-aplicar · Quando a lista termina
-
-Duração estimada: 91 s (pela fala, com as pausas) · Elenco: Helena, Dedé criança, Debinha criança · Cenário: `varanda-com-vasos` · Figurino: Helena `helena-aula`, Dedé criança `dede-casa`, Debinha criança `debinha-jardineira`
+Duração estimada: 52 s (pela fala, com as pausas) · Elenco: Helena, Dedé criança, Debinha criança · Cenário: `praia` · Figurino: Helena `helena-aula`, Dedé criança `dede-natacao`, Debinha criança `debinha-passeio`
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |
-| 1 | “A Debinha quer arrumar quinze vasinhos iguais numa prateleira, em fileiras certinhas, formando um retângulo.” | conjunto | Varanda; Debinha de jardineira com o regador e quinze vasinhos no chão; Dedé ao lado da prateleira. Helena à esquerda. | Helena `apresentar` (curiosa); Debinha `repouso`; Dedé `repouso` | vasinhos | situar |
-| 2 | “O Dedé foi arrumando do jeito que vinha na cabeça: achou cinco fileiras de três e depois uma fileira só de quinze.” | conjunto | Dedé arruma os vasinhos em dois formatos, um depois do outro, sem ordem. | Dedé `apontar-d`; Debinha `repouso` | vasinhos | mostrar a estratégia 1 |
-| 3 | “Achei dois jeitos, então não tem mais nenhum!” | conjunto | Dedé fala, de braços cruzados diante dos vasinhos; nada mais se mexe. | Dedé `falando`; Debinha `repouso` | vasinhos | mostrar o limite da estratégia 1 |
-| 4 | “Será que faltou algum formato?” | conjunto | Nada se mexe. **pausa de 3 s** | Helena `escuta` (curiosa); Dedé `pensar`; Debinha `pensar` | tudo | prever |
-| 5 | “A Debinha fez uma lista em ordem, testando uma fileira, duas, três, quatro e cinco.” | detalhe | Uma tabela cresce linha a linha: 1, 2, 3, 4 e 5 fileiras; as de 2 e de 4 ficam riscadas, com vasinhos sobrando. | só a voz da Helena | vasinhos | mostrar a estratégia 2 |
-| 6 | “E ela sabe quando parar: cinco fileiras de três é o mesmo retângulo que três fileiras de cinco, só que virado.” | superior | O retângulo de 5 por 3 gira e cai em cima do de 3 por 5: os dois são o mesmo. | só a voz da Helena | tabela | nomear a ideia |
-| 7 | “Com a lista completa, a Debinha pode medir o contorno de cada um e ter certeza de qual é o menor.” | comparacao | Lado a lado: os dois formatos soltos do Dedé e a tabela completa da Debinha. | só a voz da Helena | as duas listas | comparar estratégias |
-| 8 | “Agora é a sua vez, com quadradinhos.” | medio (fusao) | Fusão para o palco do jogo da aula 24; o cartão do plano aparece à direita com três linhas, acesas uma de cada vez: “Listar todos”, “Medir o contorno”, “Escolher o menor”. | Helena `apresentar` (curiosa) | palco | ponte |
-| 9 | “São doze quadradinhos, e o retângulo de uma linha de doze já está na lista.” | conjunto | Visual do jogo: doze quadradinhos soltos e a tabela com só uma linha preenchida, 1 por 12. | Helena `apontar-d` (atencao) | quadradinhos | apresentar o caso |
-| 10 | “Quais retângulos faltam, e qual deles tem o menor contorno?” | conjunto | Nenhum retângulo novo entra na tabela. **pausa de 3 s** | Helena `escuta` (curiosa) | tudo | passar a vez |
+| 1 | “Na praia, o Dedé achou cinco conchas, e a Debinha achou o dobro.” | conjunto | Areia vista de cima; três baldinhos com nome: Dedé, Debinha e prima; só o do Dedé mostra 5 conchas; os outros dois ficam tampados. Helena à esquerda. | Helena `apresentar` (curiosa); Dedé `repouso`; Debinha `repouso` | baldinhos | situar |
+| 2 | “Troque as conchas do Dedé por uma barra que vale cinco.” | detalhe | As 5 conchas deslizam para dentro de uma barra azul, com 5 escrito. | só a voz da Helena | baldinhos tampados | montar a barra |
+| 3 | “Se uma barra é o Dedé, quantas barras iguais mostram o dobro?” | detalhe | Embaixo da barra do Dedé, a linha da Debinha, vazia; nada se mexe. **pausa de 3 s** | Helena `escuta` (curiosa) | tudo | prever |
+| 4 | “Duas.” | comparacao | Na linha da Debinha entram 2 barras de 5; na da prima, 3 barras de 5; todas do mesmo tamanho que a do Dedé. | Debinha `comemorar` | baldinhos | nomear a ideia |
+| 5 | “Agora conte: a Debinha tem cinco e cinco, dez conchas.” | detalhe | As barras acendem uma de cada vez, com 5, 10 na linha da Debinha e 5, 10, 15 na da prima. | só a voz da Helena | barra do Dedé | contar junto |
+| 6 | “Dobro não é somar dois, e triplo não é somar três.” | comparacao | À esquerda, 5 conchas e mais 2, com um risco em cima; à direita, 5 conchas e outras 5, com “dobro”. | só a voz da Helena | barras | separar as ideias |
+| 7 | “Mostre com os dedos, para o Dedé, quantas barras iguais fazem o triplo.” | conjunto | As três fileiras de barras, paradas. **pausa de 3 s** | Helena `escuta` (atencao); Dedé `repouso`; Debinha `repouso` | tudo | passar a vez |
 
-**Voz do Dedé:** “Achei dois jeitos, então não tem mais nenhum!” A Helena grava o clipe inteiro, com esta frase; na montagem, a voz dele entra no lugar.
+**Último quadro:** as três fileiras de barras, com uma, duas e três barras de cinco, enquanto quem assiste mostra o triplo com os dedos.
 
-**Último quadro:** os doze quadradinhos do jogo soltos e a tabela só com a linha de uma linha de doze, com o cartão do plano ao lado.
+**Acervo usado:** `helena`, `dede-crianca`, `debinha-crianca`, cenário `praia`, objetos `concha`, `baldinho`, `barra-de-valor`, `numeral-grande`. O que falta desenhar está no [README](README.md).
 
-**Acervo usado:** `helena`, `dede-crianca`, `debinha-crianca`, cenário `varanda-com-vasos`, objetos `vasinho`, `prateleira`, `regador`, `tabela-de-escolhas`, `cartao-do-plano`, `quadradinho-do-jogo`. O que falta desenhar está no [README](README.md).
+## Clipe video-24-ideia-1 · Repartir quando um tem o dobro
+
+Duração estimada: 73 s (pela fala, com as pausas) · Elenco: Helena, Dedé criança, Debinha criança · Cenário: `horta-da-escola` · Figurino: Helena `helena-aula`, Dedé criança `dede-horta`, Debinha criança `debinha-horta`
+
+| # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
+| --- | --- | --- | --- | --- | --- | --- |
+| 1 | “Na horta há vinte e uma mudas para plantar.” | conjunto | Horta; uma caixa com 21 mudas; um canteiro pequeno com o nome do Dedé e um grande com o da Debinha, vazios. Helena à esquerda. | Helena `apresentar` (curiosa); Dedé `repouso`; Debinha `repouso` | canteiros | situar |
+| 2 | “Desenhe as barras antes de fazer a conta: uma para o Dedé e duas, iguais à dele, para a Debinha.” | detalhe | Uma barra azul na linha do Dedé e duas laranja na da Debinha, sem número dentro. | só a voz da Helena | canteiros | montar as barras |
+| 3 | “As vinte e uma mudas vão ser repartidas em quantas barras iguais?” | detalhe | As barras paradas, com 21 e um colchete em volta de todas. **pausa de 3 s** | Helena `escuta` (curiosa); Dedé `pensar`; Debinha `pensar` | tudo | prever |
+| 4 | “Uma, duas, três.” | detalhe | As 3 barras são contadas uma a uma; as mudas entram nelas, e cada uma mostra 7. | só a voz da Helena | canteiros | contar junto |
+| 5 | “Conte quantas barras iguais há ao todo e só depois reparta.” | conjunto | As mudas vão para os canteiros: 7 no do Dedé e 14 no da Debinha. | Helena `apresentar` (satisfeita); Dedé `comemorar`; Debinha `comemorar` | barras | nomear a ideia |
+| 6 | “Confira duas coisas: catorze é o dobro de sete, e sete mais catorze são vinte e um.” | detalhe | 14 = 2 × 7 e 7 + 14 = 21, cada linha com um visto. | só a voz da Helena | canteiros | conferir |
+| 7 | “Agora é a sua vez, com figurinhas.” | medio (fusao) | Fusão para o palco do jogo da aula 24; o cartão do plano aparece à direita com duas linhas, acesas uma de cada vez: “Pôr as barras”, “Contar as figurinhas”. | Helena `apresentar` (curiosa) | palco | ponte |
+| 8 | “O Dedé tem seis figurinhas. A Debinha tem o dobro do Dedé, e a prima deles tem o triplo do Dedé. Quantas barras vão em cada linha?” | conjunto | Visual do jogo: três linhas com os nomes Dedé, Debinha e Prima e os botões de mais e menos; nenhuma barra aparece. **pausa de 3 s** | Helena `escuta` (curiosa) | tudo | passar a vez |
+
+**Último quadro:** as três linhas do jogo, com os nomes e sem nenhuma barra, e o cartão do plano ao lado.
+
+**Acervo usado:** `helena`, `dede-crianca`, `debinha-crianca`, cenário `horta-da-escola`, objetos `muda-de-planta`, `canteiro`, `barra-de-valor`, `conta-em-partes`, `cartao-do-plano`, `barras-do-jogo`. O que falta desenhar está no [README](README.md).
+
+## Clipe video-24-conferir · Olho no engano: metade e depois o dobro
+
+Duração estimada: 69 s (pela fala, com as pausas) · Elenco: Helena, Dedé criança, Debinha criança · Cenário: `mesa-de-artes` · Figurino: Helena `helena-aula`, Dedé criança `dede-casa`, Debinha criança `debinha-arte`
+
+| # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
+| --- | --- | --- | --- | --- | --- | --- |
+| 1 | “São trinta contas para fazer duas pulseiras.” | conjunto | Mesa de artes; um pote com 30 contas coloridas; um potinho com o nome do Dedé e outro com o da Debinha. Helena à esquerda. | Helena `apresentar` (curiosa); Dedé `repouso`; Debinha `repouso` | contas | situar |
+| 2 | “A Debinha separou metade para cada um, quinze e quinze.” | detalhe | As contas se separam em 15 e 15; a parte da Debinha ganha uma seta com “dobro”. | só a voz da Helena | pote | mostrar o engano |
+| 3 | “O dobro de quinze é trinta: eu fico com trinta!” | conjunto | Debinha fala e olha para o pote, que está vazio; nada mais se mexe. | Debinha `falando`; Dedé `repouso` | potinhos | mostrar o engano |
+| 4 | “Quinze do Dedé e trinta da Debinha. Dá para fazer com trinta contas?” | conjunto | Os dois números, 15 e 30, em cima dos potinhos; ao lado, “30 contas ao todo”. Nada se mexe. **pausa de 3 s** | Helena `escuta` (curiosa); Dedé `pensar`; Debinha `repouso` | tudo | prever |
+| 5 | “Não dá: seriam quarenta e cinco contas, e só há trinta.” | detalhe | 15 + 30 = 45, ao lado de 30; as 15 contas que não existem aparecem só no contorno. | Debinha `surpresa` | pote | explicar o engano |
+| 6 | “Comece pelas barras: uma do Dedé e duas da Debinha, três ao todo.” | detalhe | As contas voltam para o pote; aparecem 3 barras, e cada uma recebe 10. | só a voz da Helena | potinhos | contar certo |
+| 7 | “Dez para o Dedé e vinte para a Debinha.” | conjunto | As contas vão para os potinhos: 10 e 20; ao lado, 10 + 20 = 30. | Helena `apresentar` (satisfeita); Dedé `comemorar`; Debinha `comemorar` | barras | conferir |
+| 8 | “Explique em voz alta para a Debinha por que não dá para começar pela metade.” | medio | A cena parada nas três barras de dez. **pausa de 3 s** | Helena `escuta` (atencao); Debinha `repouso`; Dedé `repouso` | tudo | passar a vez |
+
+**Voz da Debinha:** “O dobro de quinze é trinta: eu fico com trinta!” A Helena grava o clipe inteiro, com esta frase; na montagem, a voz dela entra no lugar.
+
+**Último quadro:** as três barras de dez, uma no potinho do Dedé e duas no da Debinha, enquanto quem assiste explica em voz alta.
+
+**Acervo usado:** `helena`, `dede-crianca`, `debinha-crianca`, cenário `mesa-de-artes`, objetos `conta-de-pulseira`, `potinho`, `barra-de-valor`. O que falta desenhar está no [README](README.md).

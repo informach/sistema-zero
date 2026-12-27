@@ -1,5 +1,21 @@
 # Review pedagógico · Matemática do Construtor
 
+## As 45 aulas (27/12/2026)
+
+O curso foi de 25 para 45 aulas, em nove módulos, pelo [plano aprovado](../PLANO-DE-AULAS-2026-12-27.md): as 53 habilidades de Matemática da BNCC do 4º e do 5º ano e os 26 conteúdos da Mirim 2 e do Canguru P e E têm aula. Nenhum vídeo foi gravado.
+
+- **Cada aula:** dois vídeos de ideia (três nas aulas 31, 33 e 40), o Faça você e o "Olho no engano", que agora fecha as 45 aulas. São 138 clipes e cerca de 153 minutos já com as pausas, pouco mais de três minutos por aula.
+- **Faça você:** 109 atividades, duas ou três por aula. Os dois primeiros momentos seguem o vídeo e um caso novo; o terceiro é um desafio ou "Agora crie o seu". Em sete aulas (4, 5, 9, 14, 21, 22 e 36), a criança inventa a história ou o problema na tela.
+- **O que mudou de lugar:** a mediana e a soma dos ângulos saíram do curso, porque o Inventor já ensina as duas. A sobra da divisão ficou junto da divisão (aula 7), e o dominó, junto dos giros (aula 33).
+- **Correções das aulas de antes:** a seta gira para a direita, e a fala diz isso (aula 33); com duas cores, três bolinhas garantem duas iguais (aula 10); os aros têm nome de verdade, skate e patins, no vídeo e no jogo (aula 15); perímetro, volume, múltiplo, dobro e triplo são ditos e explicados.
+- **As fichas têm a mesma cor no curso inteiro:** milhar roxa, centena azul, dezena verde, unidade amarela, décimo rosa e centésimo laranja.
+- **Conferência:** o `checar.py` e o `conferir.py` passam nas 45 aulas; as contas das falas foram refeitas uma a uma; as 109 atividades abriram no navegador, em 1366 por 768, sem erro.
+- **Falta para gravar:** a revisão da titular, as vozes, os figurinos novos (parque aquático, praia, skate, dança e casaco) e os cenários descritos em cada módulo da fonte.
+
+## A revisão das 25 aulas de antes (22/12/2026)
+
+O texto abaixo é o registro da revisão anterior. Os números das aulas são os daquele curso; as decisões de linguagem, pausa, personagem e plano continuam valendo.
+
 Curso **Construindo soluções matemáticas** (Construtor, 9 e 10 anos, 4º e 5º anos; Mirim 2 e Canguru P e E), 25 aulas, revisado em 22/12/2026 contra as [Diretrizes pedagógicas](../../../../aulas-interativas-tecnico/DIRETRIZES-PEDAGOGICAS.md), a [Descoberta guiada](../../../../aulas-interativas-tecnico/DESCOBERTA-GUIADA.md), o [contrato de voz](../../../../aulas-interativas-tecnico/DIRETRIZES-VOZ-ELEVENLABS.md), a [especificação do roteiro](../../../../aulas-interativas-tecnico/ESPEC-ROTEIRO.md), o Guia de Perfis Pedagógicos (Construtor e parte comum) e a [proposta de aulas animadas](../../../../propostas/aulas-animadas-2026-12-21/index.html). Cada achado traz a evidência e a correção feita. A correção está na fonte: [`construtor_video/`](../../../../aulas-interativas-tecnico/matematica-olimpica/producao/construtor_video/__init__.py) (a fala e a folha do storyboard, frase a frase, mais os figurinos e os cenários), o gerador [`gerar_conteudo.py`](../../../../aulas-interativas-tecnico/matematica-olimpica/producao/gerar_conteudo.py) (`--faixa construtor`), o [`faca-voce-construtor.ts`](../../../../aulas-interativas-tecnico/matematica-olimpica/producao/faca-voce-construtor.ts) e o Rever do jogo em `packages/core/src/activity-games/explorador/k1-aulas.ts` a `k5-aulas.ts`. Antes de gerar, o [`checar.py`](../../../../aulas-interativas-tecnico/matematica-olimpica/producao/construtor_video/checar.py) confere a fonte contra o jogo; depois, o [`conferir.py`](conferir.py) confere os arquivos gerados.
 
 ## O curso inteiro

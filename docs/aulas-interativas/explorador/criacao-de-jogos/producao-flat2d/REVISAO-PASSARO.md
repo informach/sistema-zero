@@ -19,3 +19,11 @@ Conferi os cinco passos no Estúdio por toque, o jogo pronto e o quiz com acerto
 Para revisar a aula editável recebida, abra o arquivo EdiAula com a pasta de mídia ao lado. São três cenas EdiSVG vinculadas. A prévia de 24/12 deve permanecer fora da pasta de entrega.
 
 A versão de entrega tem 4 min 31,8 s, 8.154 quadros a 30 fps e 100 legendas. Os cortes ficam em 00:50,77 e 02:56,60. Os silêncios medidos são de 3,20 s e 3,21 s. Ouvi o MP4 completo e conferi a troca de vozes em velocidade reduzida. O pacote foi reaberto para conferir os três projetos e a articulação do Zappy.
+
+## Aula 2 · O esconderijo do pássaro
+
+- O pássaro some quando a criança aperta Rodar. Primeiro ele fica escondido. Com Esperar e Aparecer, volta ao palco. A criança vê a diferença entre Pouco e Bastante e escolhe uma expressão. A Debinha reage com voz própria e cara de susto.
+- O desafio de mudar de casa é opcional. No Estúdio, tocar em Andar adiciona o bloco no fim. A câmera acompanha a mão arrastando o bloco pelos pezinhos até o espaço entre Esperar e Aparecer. O exemplo vai uma casa para a direita. A criança pode escolher outra direção. Na retomada, a demonstração volta ao jogo sem o extra.
+- No manifesto, Sumir e a volta depois da espera valem para o pássaro. Esconder o cachorro não conta. Andar depois de aparecer ou voltar para a mesma casa não cumpre o extra. O teste de paridade compara essas regras com o motor da Cena Viva.
+- Para refazer as cenas, capture o Estúdio com `captura-explorador.mjs cade-o-passaro` e confira as posições com `cade-passaro-producao.test.ts`. Use as partes 4 a 6 de `receita_cade_passaro.py`. Na última, os planos repetidos compartilham as mesmas peças editáveis. Confira o “não” da primeira parte e a troca da Helena com a Debinha na última sempre que trocar a gravação.
+- Ouvi o MP4 inteiro e conferi os cortes e a articulação. São 5 min 44,30 s, 10.329 quadros a 30 fps e 130 legendas. Os cortes ficam em 01:46,20 e 03:18,83, com silêncios de 3,20 s e 3,19 s. O projeto EdiAula referencia três cenas EdiSVG.

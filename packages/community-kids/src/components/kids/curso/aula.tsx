@@ -29,7 +29,7 @@ import {
   Star,
   Wallet,
 } from 'lucide-react'
-import Link from 'next/link'
+import Link from '@/components/kids/learning-link'
 import { areaDaTrilha } from '@/lib/aprender'
 import { cn } from '@/lib/cn'
 import type { AulaDoCurso } from '@/lib/curso'

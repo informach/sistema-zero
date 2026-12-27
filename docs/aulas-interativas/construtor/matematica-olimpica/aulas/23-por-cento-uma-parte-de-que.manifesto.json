@@ -1,0 +1,245 @@
+{
+  "version": 5,
+  "courseSlug": "matematica-olimpica-construtor",
+  "lessonSlug": "matematica-olimpica-construtor-23-por-cento-uma-parte-de-que",
+  "title": "Por cento: uma parte de quê?",
+  "blocks": [
+    {
+      "key": "video-23-ideia",
+      "plannedVideo": "Título: Por cento é parte do inteiro\n\nFala integral e direção visual no roteiro 23-por-cento-uma-parte-de-que.roteiro.md, Parte 1."
+    },
+    {
+      "key": "video-23-ideia-1",
+      "plannedVideo": "Título: O inteiro mudou\n\nFala integral e direção visual no roteiro 23-por-cento-uma-parte-de-que.roteiro.md, Parte 2."
+    },
+    {
+      "key": "faca-voce",
+      "content": {
+        "kind": "interactive",
+        "title": "Faça você",
+        "instructions": "Agora é a sua vez: faça como no vídeo e depois um caso novo.",
+        "hints": [],
+        "required": true,
+        "activity": {
+          "type": "faisca-game",
+          "momentos": [
+            {
+              "key": "como-no-video",
+              "title": "Como no vídeo",
+              "rever": "No vídeo: cem por cento é o inteiro, e vinte e cinco por cento é um quarto dele.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Pinte 75% na primeira barra e 10% na segunda. Escolha o corte de cada uma.",
+                "hints": ["75% são três quartos.", "10% é uma parte de dez."],
+                "config": {
+                  "mechanic": "aula_con_ano",
+                  "tema": "#a51957",
+                  "quadro": {
+                    "tipo": "posicoes",
+                    "desenho": "barra",
+                    "de": 0,
+                    "ate": 1,
+                    "inteiro": "100%",
+                    "linhas": [
+                      {
+                        "rotulo": "75%",
+                        "n": 75,
+                        "d": 100,
+                        "cortes": [2, 4, 10]
+                      },
+                      {
+                        "rotulo": "10%",
+                        "n": 10,
+                        "d": 100,
+                        "cortes": [2, 4, 10]
+                      }
+                    ]
+                  },
+                  "painel": {
+                    "titulo": "A barra vale 40",
+                    "linhas": ["100% são 40", "75% são []", "10% são []"]
+                  },
+                  "lacunas": [
+                    {
+                      "max": 3
+                    },
+                    {
+                      "max": 3
+                    }
+                  ],
+                  "pede": "Se a barra inteira vale 40, quanto valem 75%?",
+                  "plano": ["Pintar as barras", "Calcular as partes"]
+                },
+                "solution": {
+                  "mechanic": "aula_con_ano",
+                  "acerto": "As duas partes estão pintadas.",
+                  "registro": [
+                    {
+                      "certo": 30,
+                      "erros": [
+                        {
+                          "valor": 10,
+                          "fala": "10 é um quarto só. 75% são três quartos."
+                        },
+                        {
+                          "valor": 75,
+                          "fala": "75 é por cento. Quanto é isso de 40?"
+                        },
+                        {
+                          "valor": 20,
+                          "fala": "20 é a metade, 50%. Falta mais um quarto."
+                        }
+                      ],
+                      "outro": "Reparta 40 em 4 e conte 3 partes."
+                    },
+                    {
+                      "certo": 4,
+                      "erros": [
+                        {
+                          "valor": 10,
+                          "fala": "10 é por cento. Quanto é isso de 40?"
+                        }
+                      ],
+                      "outro": "Reparta 40 em 10 e conte uma parte."
+                    }
+                  ],
+                  "explanation": "Isso! Três quartos de 40 são 30, e um décimo de 40 são 4."
+                }
+              }
+            },
+            {
+              "key": "outro-caso",
+              "title": "Agora outro caso",
+              "rever": "No vídeo: depois do aumento, o inteiro é outro.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Aumente 20%: toque nas colunas novas.",
+                "hints": [
+                  "Cada coluna da barra é 10% de 200.",
+                  "Depois do aumento, a nova barra é o novo valor: tire um quarto dela."
+                ],
+                "config": {
+                  "mechanic": "aula_con_porcento",
+                  "momento": 1,
+                  "base": 200,
+                  "aumento": 20,
+                  "desconto": 25,
+                  "lacunas": [2, 3, 2, 3],
+                  "plano": ["Aumentar 20%", "Nova base", "Tirar 25%"],
+                  "tema": "#a51957"
+                },
+                "solution": {
+                  "mechanic": "aula_con_porcento",
+                  "registro": [
+                    {
+                      "certo": 40,
+                      "erros": [
+                        {
+                          "valor": 20,
+                          "fala": "20 é 10%, uma coluna só. 20% são duas colunas."
+                        }
+                      ],
+                      "outro": "Cada coluna é 10% de 200. Quanto valem duas?"
+                    },
+                    {
+                      "certo": 240,
+                      "outro": "Confira: 200 mais os 40 do aumento."
+                    },
+                    {
+                      "certo": 60,
+                      "erros": [
+                        {
+                          "valor": 50,
+                          "fala": "Os 25% são do novo valor, 240."
+                        }
+                      ],
+                      "outro": "25% é um quarto: reparta 240 em 4 partes iguais."
+                    },
+                    {
+                      "certo": 180,
+                      "outro": "Confira: 240 menos os 60 que saíram."
+                    }
+                  ],
+                  "falas": [
+                    "Aumente 20%: toque nas colunas novas.",
+                    "Duas colunas novas: 20%. Quanto é 20% de 200? Use o teclado.",
+                    "Isso: 20% de 200 é 40. Quanto ficou depois do aumento?",
+                    "200 aumentou para 240. A base mudou: toque em Nova barra.",
+                    "Agora 100% são 240. Tire 25%, um quarto: toque num quarto da barra.",
+                    "Você tirou um quarto. Quanto é 25% de 240?",
+                    "Isso: um quarto de 240 é 60. Quanto sobrou?"
+                  ],
+                  "explanation": "Isso! 200 virou 240, e 25% de 240 é 60: sobram 180."
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "key": "video-23-conferir",
+      "plannedVideo": "Título: Olho no engano: subiu e desceu igual?\n\nFala integral e direção visual no roteiro 23-por-cento-uma-parte-de-que.roteiro.md, Parte 3."
+    }
+  ],
+  "sections": [
+    {
+      "key": "ideia",
+      "title": "Por cento é parte do inteiro",
+      "objective": "Ligar 10%, 25%, 50%, 75% e 100% às frações do inteiro, calcular essas partes e perceber que, depois de um aumento, o inteiro é outro.",
+      "intent": "explanation",
+      "blockKeys": ["video-23-ideia"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-23-ideia"]
+      }
+    },
+    {
+      "key": "ideia-1",
+      "title": "O inteiro mudou",
+      "objective": "Ligar 10%, 25%, 50%, 75% e 100% às frações do inteiro, calcular essas partes e perceber que, depois de um aumento, o inteiro é outro.",
+      "intent": "explanation",
+      "blockKeys": ["video-23-ideia-1"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-23-ideia-1"]
+      }
+    },
+    {
+      "key": "faca-voce",
+      "title": "Faça você",
+      "objective": "Ligar 10%, 25%, 50%, 75% e 100% às frações do inteiro, calcular essas partes e perceber que, depois de um aumento, o inteiro é outro.",
+      "intent": "application",
+      "blockKeys": ["faca-voce"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["faca-voce"]
+      }
+    },
+    {
+      "key": "conferir",
+      "title": "Olho no engano: subiu e desceu igual?",
+      "objective": "Ligar 10%, 25%, 50%, 75% e 100% às frações do inteiro, calcular essas partes e perceber que, depois de um aumento, o inteiro é outro.",
+      "intent": "explanation",
+      "blockKeys": ["video-23-conferir"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-23-conferir"]
+      }
+    }
+  ]
+}

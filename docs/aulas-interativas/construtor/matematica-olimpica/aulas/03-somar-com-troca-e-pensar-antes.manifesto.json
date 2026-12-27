@@ -1,0 +1,236 @@
+{
+  "version": 5,
+  "courseSlug": "matematica-olimpica-construtor",
+  "lessonSlug": "matematica-olimpica-construtor-03-somar-com-troca-e-pensar-antes",
+  "title": "Somar com troca e pensar antes",
+  "blocks": [
+    {
+      "key": "video-3-ideia",
+      "plannedVideo": "Título: Pensar antes quanto vai dar\n\nFala integral e direção visual no roteiro 03-somar-com-troca-e-pensar-antes.roteiro.md, Parte 1."
+    },
+    {
+      "key": "video-3-ideia-1",
+      "plannedVideo": "Título: Dez de uma casa viram uma da esquerda\n\nFala integral e direção visual no roteiro 03-somar-com-troca-e-pensar-antes.roteiro.md, Parte 2."
+    },
+    {
+      "key": "faca-voce",
+      "content": {
+        "kind": "interactive",
+        "title": "Faça você",
+        "instructions": "Agora é a sua vez: faça como no vídeo e depois um caso novo.",
+        "hints": [],
+        "required": true,
+        "activity": {
+          "type": "faisca-game",
+          "momentos": [
+            {
+              "key": "como-no-video",
+              "title": "Como no vídeo",
+              "rever": "No vídeo: dez fichas de uma casa viram uma ficha da casa da esquerda.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Junte as fichas. Onde houver dez ou mais, troque dez por uma da esquerda.",
+                "hints": [
+                  "Comece pelas unidades e vá para a esquerda.",
+                  "Toque na casa cheia para trocar dez fichas por uma."
+                ],
+                "config": {
+                  "mechanic": "aula_con_ano",
+                  "tema": "#1b5cf3",
+                  "quadro": {
+                    "tipo": "fichas",
+                    "maior": 3,
+                    "menor": 0,
+                    "a": 1980,
+                    "b": 3450
+                  },
+                  "painel": {
+                    "titulo": "A conta",
+                    "linhas": ["1.980 + 3.450", "= []"]
+                  },
+                  "antes": {
+                    "pergunta": "Pense antes: 1.980 + 3.450 dá perto de quanto?",
+                    "cartas": ["4.500", "5.500", "6.500"]
+                  },
+                  "lacunas": [
+                    {
+                      "max": 6
+                    }
+                  ],
+                  "pede": "Agora escreva a soma.",
+                  "plano": ["Pensar antes", "Trocar dez por uma", "Escrever a soma"]
+                },
+                "solution": {
+                  "mechanic": "aula_con_ano",
+                  "antes": {
+                    "certa": 1,
+                    "porques": [
+                      "1.980 é quase 2.000. Some 2.000 com 3.500.",
+                      "Boa! 2.000 mais 3.500 são 5.500. Agora junte as fichas e veja a soma certa.",
+                      "1.980 é quase 2.000. Some 2.000 com 3.500."
+                    ]
+                  },
+                  "acerto": "Nenhuma casa ficou com dez fichas.",
+                  "registro": [
+                    {
+                      "certo": 5430,
+                      "erros": [
+                        {
+                          "valor": 413130,
+                          "fala": "Numa casa só cabe um algarismo. Leia as fichas depois das trocas."
+                        },
+                        {
+                          "valor": 4330,
+                          "fala": "Faltou contar as fichas que vieram das trocas."
+                        },
+                        {
+                          "valor": 5500,
+                          "fala": "Esse foi o que você pensou antes. Agora leia a soma certa."
+                        }
+                      ],
+                      "outro": "Leia quantas fichas ficaram em cada casa, da esquerda para a direita."
+                    }
+                  ],
+                  "explanation": "5.430! Bem perto dos 5.500 que você pensou antes. A conta faz sentido."
+                }
+              }
+            },
+            {
+              "key": "outro-caso",
+              "title": "Agora outro caso",
+              "rever": "No vídeo: pensar antes ajuda a perceber quando a conta deu errado.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Debinha fez 2.790 pontos e depois mais 1.460. Junte as fichas e troque.",
+                "hints": ["Troque dez dezenas por uma centena. Depois olhe a casa das centenas."],
+                "config": {
+                  "mechanic": "aula_con_ano",
+                  "tema": "#1b5cf3",
+                  "quadro": {
+                    "tipo": "fichas",
+                    "maior": 3,
+                    "menor": 0,
+                    "a": 2790,
+                    "b": 1460
+                  },
+                  "painel": {
+                    "titulo": "Os pontos",
+                    "linhas": ["2.790 + 1.460", "= []"]
+                  },
+                  "antes": {
+                    "pergunta": "Pense antes: 2.790 + 1.460 dá perto de quanto?",
+                    "cartas": ["3.300", "4.300", "5.300"]
+                  },
+                  "lacunas": [
+                    {
+                      "max": 6
+                    }
+                  ],
+                  "pede": "Quantos pontos ela fez ao todo?",
+                  "plano": ["Pensar antes", "Trocar dez por uma", "Escrever a soma"]
+                },
+                "solution": {
+                  "mechanic": "aula_con_ano",
+                  "antes": {
+                    "certa": 1,
+                    "porques": [
+                      "2.790 é quase 2.800, e 1.460 é quase 1.500. Some esses dois.",
+                      "Isso! 2.800 mais 1.500 são 4.300. Agora faça a conta certa.",
+                      "2.790 é quase 2.800, e 1.460 é quase 1.500. Some esses dois."
+                    ]
+                  },
+                  "acerto": "As trocas estão prontas.",
+                  "registro": [
+                    {
+                      "certo": 4250,
+                      "erros": [
+                        {
+                          "valor": 311150,
+                          "fala": "Numa casa só cabe um algarismo. Leia as fichas depois das trocas."
+                        },
+                        {
+                          "valor": 3150,
+                          "fala": "Faltou contar as fichas que vieram das trocas."
+                        },
+                        {
+                          "valor": 4300,
+                          "fala": "Esse foi o que você pensou antes. Agora leia a soma certa."
+                        }
+                      ],
+                      "outro": "Leia quantas fichas ficaram em cada casa, da esquerda para a direita."
+                    }
+                  ],
+                  "explanation": "4.250 pontos! Pertinho dos 4.300 que você pensou."
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "key": "video-3-conferir",
+      "plannedVideo": "Título: Olho no engano: dois algarismos numa casa só\n\nFala integral e direção visual no roteiro 03-somar-com-troca-e-pensar-antes.roteiro.md, Parte 3."
+    }
+  ],
+  "sections": [
+    {
+      "key": "ideia",
+      "title": "Pensar antes quanto vai dar",
+      "objective": "Estimar uma soma antes de fazer a conta, somar números de até quatro algarismos trocando dez fichas por uma da casa da esquerda e usar a estimativa para conferir.",
+      "intent": "explanation",
+      "blockKeys": ["video-3-ideia"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-3-ideia"]
+      }
+    },
+    {
+      "key": "ideia-1",
+      "title": "Dez de uma casa viram uma da esquerda",
+      "objective": "Estimar uma soma antes de fazer a conta, somar números de até quatro algarismos trocando dez fichas por uma da casa da esquerda e usar a estimativa para conferir.",
+      "intent": "explanation",
+      "blockKeys": ["video-3-ideia-1"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-3-ideia-1"]
+      }
+    },
+    {
+      "key": "faca-voce",
+      "title": "Faça você",
+      "objective": "Estimar uma soma antes de fazer a conta, somar números de até quatro algarismos trocando dez fichas por uma da casa da esquerda e usar a estimativa para conferir.",
+      "intent": "application",
+      "blockKeys": ["faca-voce"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["faca-voce"]
+      }
+    },
+    {
+      "key": "conferir",
+      "title": "Olho no engano: dois algarismos numa casa só",
+      "objective": "Estimar uma soma antes de fazer a conta, somar números de até quatro algarismos trocando dez fichas por uma da casa da esquerda e usar a estimativa para conferir.",
+      "intent": "explanation",
+      "blockKeys": ["video-3-conferir"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-3-conferir"]
+      }
+    }
+  ]
+}

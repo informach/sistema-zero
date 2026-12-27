@@ -1,0 +1,316 @@
+{
+  "version": 5,
+  "courseSlug": "matematica-olimpica-construtor",
+  "lessonSlug": "matematica-olimpica-construtor-02-numeros-que-passam-de-mil",
+  "title": "Números que passam de mil",
+  "blocks": [
+    {
+      "key": "video-2-ideia",
+      "plannedVideo": "Título: Separar os milhares do resto\n\nFala integral e direção visual no roteiro 02-numeros-que-passam-de-mil.roteiro.md, Parte 1."
+    },
+    {
+      "key": "video-2-ideia-1",
+      "plannedVideo": "Título: Desmontar e comparar\n\nFala integral e direção visual no roteiro 02-numeros-que-passam-de-mil.roteiro.md, Parte 2."
+    },
+    {
+      "key": "faca-voce",
+      "content": {
+        "kind": "interactive",
+        "title": "Faça você",
+        "instructions": "Agora é a sua vez: faça como no vídeo e depois um caso novo.",
+        "hints": [],
+        "required": true,
+        "activity": {
+          "type": "faisca-game",
+          "momentos": [
+            {
+              "key": "como-no-video",
+              "title": "Como no vídeo",
+              "rever": "No vídeo: separe os milhares do resto e leia primeiro os milhares.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Monte nas casas o número duzentos e cinco mil e quarenta.",
+                "hints": [
+                  "Primeiro os milhares: duzentos e cinco mil. Depois o resto: quarenta.",
+                  "Casa sem nada leva zero."
+                ],
+                "config": {
+                  "mechanic": "aula_con_ano",
+                  "tema": "#1b5cf3",
+                  "quadro": {
+                    "tipo": "casas",
+                    "maior": 5,
+                    "menor": 0,
+                    "algarismos": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9],
+                    "repete": true,
+                    "pede": "numero",
+                    "numero": 205040
+                  },
+                  "painel": {
+                    "titulo": "O número",
+                    "linhas": ["duzentos e cinco mil e quarenta", "São [] milhares e mais []."]
+                  },
+                  "lacunas": [
+                    {
+                      "max": 3
+                    },
+                    {
+                      "max": 3
+                    }
+                  ],
+                  "pede": "O ponto separa os milhares do resto. Quantos milhares são?",
+                  "plano": ["Pôr nas casas", "Separar os milhares"]
+                },
+                "solution": {
+                  "mechanic": "aula_con_ano",
+                  "acerto": "As seis casas estão certas.",
+                  "registro": [
+                    {
+                      "certo": 205,
+                      "erros": [
+                        {
+                          "valor": 25,
+                          "fala": "Faltou o zero da dezena de milhar. Leia o que está antes do ponto."
+                        },
+                        {
+                          "valor": 5,
+                          "fala": "O 5 é só a casa do milhar. Leia as três casas antes do ponto."
+                        },
+                        {
+                          "valor": 200,
+                          "fala": "Falta o 5 da casa do milhar."
+                        }
+                      ],
+                      "outro": "Leia as três casas que estão antes do ponto."
+                    },
+                    {
+                      "certo": 40,
+                      "erros": [
+                        {
+                          "valor": 4,
+                          "fala": "O 4 está na casa da dezena: ele vale 40."
+                        },
+                        {
+                          "valor": 400,
+                          "fala": "A casa da centena está com zero. O 4 está na da dezena."
+                        }
+                      ],
+                      "outro": "Leia as três casas que estão depois do ponto."
+                    }
+                  ],
+                  "explanation": "Isso! 205.040 são 205 milhares e mais 40. Cada zero guardou um lugar."
+                }
+              }
+            },
+            {
+              "key": "outro-caso",
+              "title": "Agora outro caso",
+              "rever": "No vídeo: antes de comparar os algarismos, veja qual número tem mais casas.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Toque nas cidades em ordem, da que tem menos gente à que tem mais.",
+                "hints": [
+                  "Conte as casas de cada número antes de olhar os algarismos.",
+                  "Com o mesmo tanto de casas, compare a primeira da esquerda."
+                ],
+                "config": {
+                  "mechanic": "aula_con_ano",
+                  "tema": "#1b5cf3",
+                  "quadro": {
+                    "tipo": "fila",
+                    "sentido": "crescente",
+                    "itens": [
+                      {
+                        "rotulo": "48.305",
+                        "nome": "Serra Alta",
+                        "valor": 48305
+                      },
+                      {
+                        "rotulo": "9.870",
+                        "nome": "Vila Nova",
+                        "valor": 9870
+                      },
+                      {
+                        "rotulo": "102.400",
+                        "nome": "Porto Azul",
+                        "valor": 102400
+                      },
+                      {
+                        "rotulo": "46.990",
+                        "nome": "Rio Claro",
+                        "valor": 46990
+                      }
+                    ]
+                  },
+                  "painel": {
+                    "titulo": "Habitantes",
+                    "linhas": ["Da cidade com menos gente", "à cidade com mais gente."]
+                  },
+                  "depois": {
+                    "pergunta": "Por que 102.400 é maior que 48.305, se começa com 1?",
+                    "cartas": [
+                      "Porque tem uma casa a mais",
+                      "Porque termina com dois zeros",
+                      "Porque tem o 4"
+                    ]
+                  },
+                  "plano": ["Pôr em ordem", "Dizer por quê"]
+                },
+                "solution": {
+                  "mechanic": "aula_con_ano",
+                  "acerto": "A fila está em ordem.",
+                  "depois": {
+                    "certa": 0,
+                    "porques": [
+                      "",
+                      "Os zeros do fim só guardam lugar. Conte quantas casas cada número tem.",
+                      "O 48.305 também tem 4. Conte quantas casas cada número tem."
+                    ]
+                  },
+                  "explanation": "Boa! O 1 de 102.400 está na centena de milhar, uma casa que o 48.305 nem tem."
+                }
+              }
+            },
+            {
+              "key": "desafio",
+              "title": "Agora um desafio",
+              "rever": "No vídeo: desmontar o número é dizer quanto vale cada algarismo.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Monte o número que tem 6 dezenas de milhar, 3 milhares, 2 centenas e 7 unidades.",
+                "hints": ["Ponha cada quantidade na casa dela. Que casa ninguém citou?"],
+                "config": {
+                  "mechanic": "aula_con_ano",
+                  "tema": "#1b5cf3",
+                  "quadro": {
+                    "tipo": "casas",
+                    "maior": 4,
+                    "menor": 0,
+                    "algarismos": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9],
+                    "repete": true,
+                    "pede": "numero",
+                    "numero": 63207
+                  },
+                  "painel": {
+                    "titulo": "Desmontar o número",
+                    "linhas": ["6 × 10.000", "3 × []", "2 × []", "7 × 1"]
+                  },
+                  "lacunas": [
+                    {
+                      "max": 5
+                    },
+                    {
+                      "max": 5
+                    }
+                  ],
+                  "pede": "Agora desmonte. Quanto vale a casa do 3?",
+                  "plano": ["Montar o número", "Dizer quanto vale"]
+                },
+                "solution": {
+                  "mechanic": "aula_con_ano",
+                  "acerto": "É o 63.207.",
+                  "registro": [
+                    {
+                      "certo": 1000,
+                      "erros": [
+                        {
+                          "valor": 3000,
+                          "fala": "3.000 já é 3 vezes a casa. A casa sozinha vale quanto?"
+                        },
+                        {
+                          "valor": 100,
+                          "fala": "Essa é a casa do 2. O 3 está uma casa mais à esquerda."
+                        }
+                      ],
+                      "outro": "Olhe o nome da casa em que o 3 está."
+                    },
+                    {
+                      "certo": 100,
+                      "erros": [
+                        {
+                          "valor": 200,
+                          "fala": "200 já é 2 vezes a casa. A casa sozinha vale quanto?"
+                        },
+                        {
+                          "valor": 10,
+                          "fala": "A casa da dezena está com zero. O 2 está na da centena."
+                        }
+                      ],
+                      "outro": "Olhe o nome da casa em que o 2 está."
+                    }
+                  ],
+                  "explanation": "Certinho! 6 × 10.000 + 3 × 1.000 + 2 × 100 + 7 = 63.207."
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "key": "video-2-conferir",
+      "plannedVideo": "Título: Olho no engano: olhar só o primeiro algarismo\n\nFala integral e direção visual no roteiro 02-numeros-que-passam-de-mil.roteiro.md, Parte 3."
+    }
+  ],
+  "sections": [
+    {
+      "key": "ideia",
+      "title": "Separar os milhares do resto",
+      "objective": "Ler, escrever, desmontar e comparar números de até seis algarismos, separando os milhares do resto e olhando primeiro quantas casas cada número tem.",
+      "intent": "explanation",
+      "blockKeys": ["video-2-ideia"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-2-ideia"]
+      }
+    },
+    {
+      "key": "ideia-1",
+      "title": "Desmontar e comparar",
+      "objective": "Ler, escrever, desmontar e comparar números de até seis algarismos, separando os milhares do resto e olhando primeiro quantas casas cada número tem.",
+      "intent": "explanation",
+      "blockKeys": ["video-2-ideia-1"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-2-ideia-1"]
+      }
+    },
+    {
+      "key": "faca-voce",
+      "title": "Faça você",
+      "objective": "Ler, escrever, desmontar e comparar números de até seis algarismos, separando os milhares do resto e olhando primeiro quantas casas cada número tem.",
+      "intent": "application",
+      "blockKeys": ["faca-voce"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["faca-voce"]
+      }
+    },
+    {
+      "key": "conferir",
+      "title": "Olho no engano: olhar só o primeiro algarismo",
+      "objective": "Ler, escrever, desmontar e comparar números de até seis algarismos, separando os milhares do resto e olhando primeiro quantas casas cada número tem.",
+      "intent": "explanation",
+      "blockKeys": ["video-2-conferir"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-2-conferir"]
+      }
+    }
+  ]
+}

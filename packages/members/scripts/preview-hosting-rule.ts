@@ -17,37 +17,13 @@
  */
 import { mkdir, writeFile } from 'node:fs/promises'
 import { join, resolve } from 'node:path'
-import { drizzle } from 'drizzle-orm/postgres-js'
-import postgres from 'postgres'
-import {
-  hostingRulePreviewMarkdown,
-  type PreviewPublication,
-  previewHostingRule,
-} from '../src/application/studio/hosting-rule-preview'
-import { DrizzleAccessRightsRepository } from '../src/infrastructure/persistence/drizzle/access-rights.repository'
-import { DrizzleEntitlementRepository } from '../src/infrastructure/persistence/drizzle/entitlement.repository'
-import { readKidsRegistryOwners } from '../src/infrastructure/persistence/drizzle/kids-journey.repository'
-import { schema } from '../src/infrastructure/persistence/drizzle/schema'
-
-const PAGE = 500
+import { hostingRulePreviewMarkdown } from '../src/application/studio/hosting-rule-preview'
+import { previewFromDatabases, readOnlyConnection } from './hosting-rule-sources'
 
 function required(name: string): string {
   const value = process.env[name]
   if (!value) throw new Error(`Defina ${name} (a prévia não usa nenhum valor implícito).`)
   return value
-}
-
-/** Conexão que o próprio Postgres impede de escrever. */
-function readOnly(url: string) {
-  return postgres(url, {
-    max: 2,
-    connect_timeout: 15,
-    connection: {
-      default_transaction_read_only: true,
-      statement_timeout: 60_000,
-      idle_in_transaction_session_timeout: 60_000,
-    },
-  })
 }
 
 async function main() {
@@ -57,53 +33,11 @@ async function main() {
   const now = new Date(process.env.MP_PREVIEW_NOW ?? Date.now())
   if (!Number.isFinite(now.getTime())) throw new Error('MP_PREVIEW_NOW inválido.')
 
-  const hub = readOnly(hubUrl)
-  const members = readOnly(membersUrl)
+  const hub = readOnlyConnection(hubUrl)
+  const members = readOnlyConnection(membersUrl)
   try {
-    // Os jogos do Mural (todo post de vitrine com jogo), em páginas, pelo id do post.
-    const publications: PreviewPublication[] = []
-    let after = '00000000-0000-0000-0000-000000000000'
-    for (;;) {
-      const rows = await hub<
-        {
-          id: string
-          play_id: string
-          status: string
-          author_id: string
-          author_account_id: string | null
-          audience: 'kids' | 'adult'
-        }[]
-      >`
-        select t.id, t.play_id, t.status, t.author_id, t.author_account_id, s.audience
-        from hub.threads t
-        join hub.channels c on c.id = t.channel_id
-        join hub.spaces s on s.id = c.space_id
-        where t.is_showcase = true and t.play_id is not null and t.id > ${after}
-        order by t.id
-        limit ${PAGE}
-      `
-      for (const row of rows)
-        publications.push({
-          playId: row.play_id,
-          audience: row.audience === 'adult' ? 'adult' : 'kids',
-          status: row.status,
-          authorId: row.author_id,
-          authorAccountId: row.author_account_id,
-        })
-      if (rows.length < PAGE) break
-      after = rows.at(-1)!.id
-    }
-
-    const db = drizzle(members, { schema, casing: 'snake_case' })
-    const entitlements = new DrizzleEntitlementRepository(db)
-    const grants = new DrizzleAccessRightsRepository(db)
-    const preview = await previewHostingRule({
-      publications,
-      now,
-      kidsRegistry: { owners: (ids) => readKidsRegistryOwners(db, ids) },
-      entitlements,
-      profileEvidence: (profileId) => grants.profileEvidence(profileId),
-    })
+    // As leituras moram em `hosting-rule-sources.ts` (as mesmas do plano e do ensaio da MP-61).
+    const preview = await previewFromDatabases({ hub, members, now })
 
     await mkdir(output, { recursive: true })
     const stamp = now.toISOString().replace(/[:.]/g, '-')

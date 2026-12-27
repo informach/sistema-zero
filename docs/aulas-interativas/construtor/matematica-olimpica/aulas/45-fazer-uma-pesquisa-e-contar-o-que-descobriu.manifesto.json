@@ -1,0 +1,275 @@
+{
+  "version": 5,
+  "courseSlug": "matematica-olimpica-construtor",
+  "lessonSlug": "matematica-olimpica-construtor-45-fazer-uma-pesquisa-e-contar-o-que-descobriu",
+  "title": "Fazer uma pesquisa e contar o que descobriu",
+  "blocks": [
+    {
+      "key": "video-45-ideia",
+      "plannedVideo": "Título: A pergunta e as respostas\n\nFala integral e direção visual no roteiro 45-fazer-uma-pesquisa-e-contar-o-que-descobriu.roteiro.md, Parte 1."
+    },
+    {
+      "key": "video-45-ideia-1",
+      "plannedVideo": "Título: O gráfico certo e a conclusão\n\nFala integral e direção visual no roteiro 45-fazer-uma-pesquisa-e-contar-o-que-descobriu.roteiro.md, Parte 2."
+    },
+    {
+      "key": "faca-voce",
+      "content": {
+        "kind": "interactive",
+        "title": "Faça você",
+        "instructions": "Agora é a sua vez: faça como no vídeo e depois um caso novo.",
+        "hints": [],
+        "required": true,
+        "activity": {
+          "type": "faisca-game",
+          "momentos": [
+            {
+              "key": "como-no-video",
+              "title": "Como no vídeo",
+              "rever": "No vídeo: anote cada resposta uma vez só.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Conte as respostas da turma. Ponha um bloco na coluna para cada voto.",
+                "hints": ["Risque cada resposta depois de contar."],
+                "config": {
+                  "mechanic": "aula_con_ano",
+                  "tema": "#b5470a",
+                  "quadro": {
+                    "tipo": "ano",
+                    "quadro": {
+                      "tipo": "pesquisa",
+                      "categorias": [
+                        {
+                          "texto": "morango"
+                        },
+                        {
+                          "texto": "uva"
+                        },
+                        {
+                          "texto": "coco"
+                        },
+                        {
+                          "texto": "manga"
+                        }
+                      ],
+                      "respostas": [0, 1, 0, 3, 2, 0, 1, 0, 3, 0, 2, 1, 0, 3, 1, 0]
+                    }
+                  },
+                  "painel": {
+                    "titulo": "O sabor preferido",
+                    "linhas": ["Responderam:", "[] crianças"]
+                  },
+                  "lacunas": [
+                    {
+                      "max": 2
+                    }
+                  ],
+                  "pede": "Quantas crianças responderam ao todo?",
+                  "plano": ["Contar as respostas", "Achar o total"]
+                },
+                "solution": {
+                  "mechanic": "aula_con_ano",
+                  "acerto": "Cada resposta foi contada uma vez.",
+                  "registro": [
+                    {
+                      "certo": 16,
+                      "outro": "Some os votos dos quatro sabores."
+                    }
+                  ],
+                  "explanation": "Isso! 7 + 4 + 2 + 3 = 16 crianças."
+                }
+              }
+            },
+            {
+              "key": "outro-caso",
+              "title": "Agora outro caso",
+              "rever": "No vídeo: colunas para comparar, e linha para o que muda com o tempo.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Monte o gráfico com os votos da turma.",
+                "hints": ["Suba cada coluna até o número da tabela."],
+                "config": {
+                  "mechanic": "aula_con_ano",
+                  "tema": "#b5470a",
+                  "quadro": {
+                    "tipo": "grafico",
+                    "desenho": "colunas",
+                    "titulo": "O sabor preferido",
+                    "categorias": ["morango", "uva", "coco", "manga"],
+                    "series": [
+                      {
+                        "nome": "votos",
+                        "valores": [7, 4, 2, 3]
+                      }
+                    ],
+                    "passo": 1,
+                    "max": 8,
+                    "unidade": "votos"
+                  },
+                  "painel": {
+                    "titulo": "O gráfico",
+                    "linhas": ["Queremos comparar", "os quatro sabores."]
+                  },
+                  "antes": {
+                    "pergunta": "Para comparar os sabores, qual gráfico ajuda mais?",
+                    "cartas": ["De linha", "De colunas"]
+                  },
+                  "plano": ["Escolher o gráfico", "Montar as colunas"]
+                },
+                "solution": {
+                  "mechanic": "aula_con_ano",
+                  "antes": {
+                    "certa": 1,
+                    "porques": [
+                      "A linha mostra o que muda com o tempo. Aqui são quatro sabores para comparar.",
+                      "Isso! Com colunas, a mais alta aparece logo. Agora monte o gráfico."
+                    ]
+                  },
+                  "acerto": "O gráfico está pronto.",
+                  "explanation": "Pronto! De longe já dá para ver qual sabor ganhou."
+                }
+              }
+            },
+            {
+              "key": "crie-o-seu",
+              "title": "Agora crie o seu",
+              "rever": "No vídeo: a conclusão diz quem respondeu e o que os números mostram.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Monte a frase que conta o que a pesquisa descobriu.",
+                "hints": ["Olhe o gráfico: que sabor teve mais votos? Quantos?"],
+                "config": {
+                  "mechanic": "aula_con_ano",
+                  "tema": "#b5470a",
+                  "quadro": {
+                    "tipo": "ano",
+                    "quadro": {
+                      "tipo": "problema",
+                      "partes": [
+                        {
+                          "texto": "Perguntamos o sabor preferido a"
+                        },
+                        {
+                          "opcoes": ["16 crianças da turma", "todas as crianças do Brasil"]
+                        },
+                        {
+                          "texto": "e o mais votado foi"
+                        },
+                        {
+                          "opcoes": ["uva", "morango", "manga"]
+                        },
+                        {
+                          "texto": ", com"
+                        },
+                        {
+                          "opcoes": ["4 votos", "7 votos", "16 votos"]
+                        }
+                      ]
+                    }
+                  },
+                  "painel": {
+                    "titulo": "Os votos",
+                    "linhas": ["morango: 7", "uva: 4", "manga: 3", "coco: 2"]
+                  },
+                  "depois": {
+                    "pergunta": "Dá para dizer que morango é o preferido do Brasil inteiro?",
+                    "cartas": [
+                      "Dá, porque ele ganhou",
+                      "Não dá: ouvimos só uma turma",
+                      "Dá, porque o gráfico mostra"
+                    ]
+                  },
+                  "plano": ["Montar a conclusão", "Pensar em quem ouviu"]
+                },
+                "solution": {
+                  "mechanic": "aula_con_ano",
+                  "aceita": [[0], [1], [1]],
+                  "porItem": [
+                    "Quem respondeu foi só a turma. O Brasil tem muito mais crianças.",
+                    "Olhe a lista: que sabor teve mais votos?",
+                    "Veja na lista quantos votos o sabor que ganhou recebeu."
+                  ],
+                  "acerto": "A frase diz o que os números mostram.",
+                  "depois": {
+                    "certa": 1,
+                    "porques": [
+                      "Ele ganhou nesta turma. E as crianças que ninguém ouviu?",
+                      "",
+                      "O gráfico mostra 16 crianças. O Brasil tem muito mais."
+                    ]
+                  },
+                  "explanation": "Isso! Uma boa conclusão diz só o que a pesquisa mostrou."
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "key": "video-45-conferir",
+      "plannedVideo": "Título: Olho no engano: uma turma não é o Brasil inteiro\n\nFala integral e direção visual no roteiro 45-fazer-uma-pesquisa-e-contar-o-que-descobriu.roteiro.md, Parte 3."
+    }
+  ],
+  "sections": [
+    {
+      "key": "ideia",
+      "title": "A pergunta e as respostas",
+      "objective": "Planejar uma pesquisa, anotar e somar as respostas, escolher o gráfico que combina com os dados e escrever uma conclusão que diga só o que a pesquisa mostrou.",
+      "intent": "explanation",
+      "blockKeys": ["video-45-ideia"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-45-ideia"]
+      }
+    },
+    {
+      "key": "ideia-1",
+      "title": "O gráfico certo e a conclusão",
+      "objective": "Planejar uma pesquisa, anotar e somar as respostas, escolher o gráfico que combina com os dados e escrever uma conclusão que diga só o que a pesquisa mostrou.",
+      "intent": "explanation",
+      "blockKeys": ["video-45-ideia-1"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-45-ideia-1"]
+      }
+    },
+    {
+      "key": "faca-voce",
+      "title": "Faça você",
+      "objective": "Planejar uma pesquisa, anotar e somar as respostas, escolher o gráfico que combina com os dados e escrever uma conclusão que diga só o que a pesquisa mostrou.",
+      "intent": "application",
+      "blockKeys": ["faca-voce"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["faca-voce"]
+      }
+    },
+    {
+      "key": "conferir",
+      "title": "Olho no engano: uma turma não é o Brasil inteiro",
+      "objective": "Planejar uma pesquisa, anotar e somar as respostas, escolher o gráfico que combina com os dados e escrever uma conclusão que diga só o que a pesquisa mostrou.",
+      "intent": "explanation",
+      "blockKeys": ["video-45-conferir"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-45-conferir"]
+      }
+    }
+  ]
+}

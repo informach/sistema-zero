@@ -21,6 +21,9 @@ const DEED_LABELS: Record<CenaDeed, string> = {
   face: 'muda a carinha',
   'light-on': 'acende a luz',
   'light-off': 'apaga a luz',
+  hide: 'some',
+  'return-after-wait': 'espera escondido e reaparece',
+  'return-elsewhere': 'reaparece em outra casa',
   finish: 'termina o jogo',
   stop: 'para perto de',
 }

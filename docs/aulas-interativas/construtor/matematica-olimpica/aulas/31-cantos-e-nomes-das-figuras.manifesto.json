@@ -1,0 +1,285 @@
+{
+  "version": 5,
+  "courseSlug": "matematica-olimpica-construtor",
+  "lessonSlug": "matematica-olimpica-construtor-31-cantos-e-nomes-das-figuras",
+  "title": "Cantos e nomes das figuras",
+  "blocks": [
+    {
+      "key": "video-31-ideia",
+      "plannedVideo": "Título: O esquadro diz como é o canto\n\nFala integral e direção visual no roteiro 31-cantos-e-nomes-das-figuras.roteiro.md, Parte 1."
+    },
+    {
+      "key": "video-31-ideia-1",
+      "plannedVideo": "Título: Do mesmo canto\n\nFala integral e direção visual no roteiro 31-cantos-e-nomes-das-figuras.roteiro.md, Parte 2."
+    },
+    {
+      "key": "video-31-ideia-2",
+      "plannedVideo": "Título: O nome vem dos lados e dos cantos\n\nFala integral e direção visual no roteiro 31-cantos-e-nomes-das-figuras.roteiro.md, Parte 3."
+    },
+    {
+      "key": "faca-voce",
+      "content": {
+        "kind": "interactive",
+        "title": "Faça você",
+        "instructions": "Agora é a sua vez: faça como no vídeo e depois um caso novo.",
+        "hints": [],
+        "required": true,
+        "activity": {
+          "type": "faisca-game",
+          "momentos": [
+            {
+              "key": "como-no-video",
+              "title": "Como no vídeo",
+              "rever": "No vídeo: o esquadro mostra se o canto é reto, menor ou maior que o reto.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Ponha o esquadro em cada canto da figura e diga como ele é.",
+                "hints": [
+                  "Se os dois lados encostam no esquadro, o canto é reto.",
+                  "Se um lado fica por dentro, é menor. Se abre para fora, é maior."
+                ],
+                "config": {
+                  "mechanic": "aula_con_ano",
+                  "tema": "#0b7a54",
+                  "quadro": {
+                    "tipo": "esquadro",
+                    "colunas": 10,
+                    "linhas": 8,
+                    "figura": [[1, 1], [5, 1], [8, 6], [1, 6]]
+                  },
+                  "painel": {
+                    "titulo": "A figura",
+                    "linhas": ["Cantos retos: []"]
+                  },
+                  "lacunas": [
+                    {
+                      "max": 1
+                    }
+                  ],
+                  "pede": "Quantos cantos retos ela tem?",
+                  "depois": {
+                    "pergunta": "Só dois lados dela são paralelos. Que figura é essa?",
+                    "cartas": ["Losango", "Trapézio", "Paralelogramo"]
+                  },
+                  "plano": ["Medir os cantos", "Contar os retos", "Dar o nome"]
+                },
+                "solution": {
+                  "mechanic": "aula_con_ano",
+                  "acerto": "Os quatro cantos estão medidos.",
+                  "registro": [
+                    {
+                      "certo": 2,
+                      "erros": [
+                        {
+                          "valor": 4,
+                          "fala": "Há um canto menor e um maior. Conte só os retos."
+                        }
+                      ],
+                      "outro": "Conte só os cantos em que o esquadro encaixou."
+                    }
+                  ],
+                  "depois": {
+                    "certa": 1,
+                    "porques": [
+                      "O losango tem os quatro lados iguais.",
+                      "",
+                      "O paralelogramo tem dois pares de lados paralelos."
+                    ]
+                  },
+                  "explanation": "Trapézio! Dois cantos retos, um menor e um maior que o reto."
+                }
+              }
+            },
+            {
+              "key": "outro-caso",
+              "title": "Agora outro caso",
+              "rever": "No vídeo: o losango tem os quatro lados iguais, e os cantos não precisam ser retos.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Desenhe um losango na malha. Ligue os pontos e feche a figura.",
+                "hints": [
+                  "Os quatro lados têm o mesmo tamanho.",
+                  "Escolha um centro e ande igual para os lados."
+                ],
+                "config": {
+                  "mechanic": "aula_con_ano",
+                  "tema": "#0b7a54",
+                  "quadro": {
+                    "tipo": "desenhar",
+                    "colunas": 11,
+                    "linhas": 8,
+                    "pede": "forma",
+                    "forma": "losango",
+                    "exemplo": [[5, 1], [7, 4], [5, 7], [3, 4]]
+                  },
+                  "painel": {
+                    "titulo": "O losango",
+                    "linhas": ["4 lados do mesmo tamanho"]
+                  },
+                  "depois": {
+                    "pergunta": "Um quadrado girado, de pé numa ponta, continua sendo quadrado?",
+                    "cartas": [
+                      "Não: vira só losango",
+                      "Sim: os lados e os cantos não mudaram",
+                      "Não: os cantos deixam de ser retos"
+                    ]
+                  },
+                  "plano": ["Desenhar a figura", "Pensar no nome"]
+                },
+                "solution": {
+                  "mechanic": "aula_con_ano",
+                  "acerto": "É um losango.",
+                  "depois": {
+                    "certa": 1,
+                    "porques": [
+                      "Girar não muda a figura. Ela continua com quatro cantos retos.",
+                      "",
+                      "Girar não abre nem fecha os cantos."
+                    ]
+                  },
+                  "explanation": "Isso! O nome vem dos lados e dos cantos, e não do jeito que a figura está."
+                }
+              }
+            },
+            {
+              "key": "desafio",
+              "title": "Agora um desafio",
+              "rever": "No vídeo: todas as linhas saem do mesmo canto.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Do canto marcado, trace as linhas que dividem o hexágono em triângulos.",
+                "hints": ["Para os cantos vizinhos já existe um lado. Ligue aos outros."],
+                "config": {
+                  "mechanic": "aula_con_ano",
+                  "tema": "#0b7a54",
+                  "quadro": {
+                    "tipo": "dividir",
+                    "lados": 6
+                  },
+                  "painel": {
+                    "titulo": "O hexágono",
+                    "linhas": ["Linhas: []", "Triângulos: []"]
+                  },
+                  "lacunas": [
+                    {
+                      "max": 1
+                    },
+                    {
+                      "max": 1
+                    }
+                  ],
+                  "pede": "Quantas linhas você traçou?",
+                  "plano": ["Traçar as linhas", "Contar os triângulos"]
+                },
+                "solution": {
+                  "mechanic": "aula_con_ano",
+                  "acerto": "O hexágono está dividido.",
+                  "registro": [
+                    {
+                      "certo": 3,
+                      "outro": "Conte as linhas que saem do canto marcado."
+                    },
+                    {
+                      "certo": 4,
+                      "erros": [
+                        {
+                          "valor": 6,
+                          "fala": "6 são os lados. Conte os triângulos de dentro."
+                        },
+                        {
+                          "valor": 3,
+                          "fala": "3 são as linhas. Conte os pedaços entre elas."
+                        }
+                      ],
+                      "outro": "Conte os triângulos, um por um."
+                    }
+                  ],
+                  "explanation": "Isso! 3 linhas do mesmo canto dividem o hexágono em 4 triângulos."
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "key": "video-31-conferir",
+      "plannedVideo": "Título: Olho no engano: girar não muda o nome\n\nFala integral e direção visual no roteiro 31-cantos-e-nomes-das-figuras.roteiro.md, Parte 4."
+    }
+  ],
+  "sections": [
+    {
+      "key": "ideia",
+      "title": "O esquadro diz como é o canto",
+      "objective": "Dizer com o esquadro se um canto é reto, menor ou maior que o reto, dar nome às figuras pelos lados e pelos cantos e dividir uma figura em triângulos com linhas do mesmo canto.",
+      "intent": "explanation",
+      "blockKeys": ["video-31-ideia"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-31-ideia"]
+      }
+    },
+    {
+      "key": "ideia-1",
+      "title": "Do mesmo canto",
+      "objective": "Dizer com o esquadro se um canto é reto, menor ou maior que o reto, dar nome às figuras pelos lados e pelos cantos e dividir uma figura em triângulos com linhas do mesmo canto.",
+      "intent": "explanation",
+      "blockKeys": ["video-31-ideia-1"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-31-ideia-1"]
+      }
+    },
+    {
+      "key": "ideia-2",
+      "title": "O nome vem dos lados e dos cantos",
+      "objective": "Dizer com o esquadro se um canto é reto, menor ou maior que o reto, dar nome às figuras pelos lados e pelos cantos e dividir uma figura em triângulos com linhas do mesmo canto.",
+      "intent": "explanation",
+      "blockKeys": ["video-31-ideia-2"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-31-ideia-2"]
+      }
+    },
+    {
+      "key": "faca-voce",
+      "title": "Faça você",
+      "objective": "Dizer com o esquadro se um canto é reto, menor ou maior que o reto, dar nome às figuras pelos lados e pelos cantos e dividir uma figura em triângulos com linhas do mesmo canto.",
+      "intent": "application",
+      "blockKeys": ["faca-voce"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["faca-voce"]
+      }
+    },
+    {
+      "key": "conferir",
+      "title": "Olho no engano: girar não muda o nome",
+      "objective": "Dizer com o esquadro se um canto é reto, menor ou maior que o reto, dar nome às figuras pelos lados e pelos cantos e dividir uma figura em triângulos com linhas do mesmo canto.",
+      "intent": "explanation",
+      "blockKeys": ["video-31-conferir"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-31-conferir"]
+      }
+    }
+  ]
+}

@@ -1,0 +1,213 @@
+{
+  "version": 5,
+  "courseSlug": "matematica-olimpica-construtor",
+  "lessonSlug": "matematica-olimpica-construtor-12-multiplos-e-filas-que-crescem",
+  "title": "Múltiplos e filas que crescem",
+  "blocks": [
+    {
+      "key": "video-12-ideia",
+      "plannedVideo": "Título: A fila do seis\n\nFala integral e direção visual no roteiro 12-multiplos-e-filas-que-crescem.roteiro.md, Parte 1."
+    },
+    {
+      "key": "video-12-ideia-1",
+      "plannedVideo": "Título: Figuras que crescem\n\nFala integral e direção visual no roteiro 12-multiplos-e-filas-que-crescem.roteiro.md, Parte 2."
+    },
+    {
+      "key": "faca-voce",
+      "content": {
+        "kind": "interactive",
+        "title": "Faça você",
+        "instructions": "Agora é a sua vez: faça como no vídeo e depois um caso novo.",
+        "hints": [],
+        "required": true,
+        "activity": {
+          "type": "faisca-game",
+          "momentos": [
+            {
+              "key": "como-no-video",
+              "title": "Como no vídeo",
+              "rever": "No vídeo: um número está na fila do seis quando dá para dividir por seis sem sobra.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Marque os números que estão na fila do 6: 6, 12, 18, 24…",
+                "hints": ["Está na fila quem se reparte em grupos de 6 sem sobra."],
+                "config": {
+                  "mechanic": "aula_con_ano",
+                  "tema": "#6637ca",
+                  "quadro": {
+                    "tipo": "marcar",
+                    "numeros": [30, 16, 36, 26, 42, 44, 54, 56, 60, 62, 66, 76],
+                    "por": 6,
+                    "resto": 0
+                  },
+                  "painel": {
+                    "titulo": "A fila do 6",
+                    "linhas": ["6, 12, 18, 24…", "Quem mais está nela?"]
+                  },
+                  "depois": {
+                    "pergunta": "E o 96? Ele também está na fila do 6?",
+                    "cartas": [
+                      "Está: 96 ÷ 6 = 16, sem sobra",
+                      "Não está: sobra 2",
+                      "Não está: a fila acaba no 60"
+                    ]
+                  },
+                  "plano": ["Marcar a fila", "Conferir o 96"]
+                },
+                "solution": {
+                  "mechanic": "aula_con_ano",
+                  "acerto": "A fila do 6 está marcada.",
+                  "depois": {
+                    "certa": 0,
+                    "porques": [
+                      "",
+                      "10 grupos de 6 são 60. Faltam 36, e 36 está na fila.",
+                      "A fila não acaba: sempre dá para pôr mais 6."
+                    ]
+                  },
+                  "explanation": "Certo! 60 mais 36 são 96. Esses números são os múltiplos de 6."
+                }
+              }
+            },
+            {
+              "key": "outro-caso",
+              "title": "Agora outro caso",
+              "rever": "No vídeo: da primeira à quarta figura são só três saltos.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Faça a fila de quadrados de palitos crescer até a figura 8.",
+                "hints": ["A primeira tem 4 palitos. Quantos palitos novos cada figura ganha?"],
+                "config": {
+                  "mechanic": "aula_con_ano",
+                  "tema": "#6637ca",
+                  "quadro": {
+                    "tipo": "palitos",
+                    "forma": "quadrados",
+                    "ate": 8
+                  },
+                  "painel": {
+                    "titulo": "Os palitos",
+                    "linhas": [
+                      "Figura 1: 4 palitos",
+                      "Cada nova: mais [] palitos",
+                      "Figura 8: [] palitos"
+                    ]
+                  },
+                  "lacunas": [
+                    {
+                      "max": 2
+                    },
+                    {
+                      "max": 3
+                    }
+                  ],
+                  "pede": "Compare a figura 1 com a 2. Quantos palitos entraram?",
+                  "plano": ["Fazer a fila crescer", "Contar os palitos"]
+                },
+                "solution": {
+                  "mechanic": "aula_con_ano",
+                  "acerto": "A figura 8 está pronta.",
+                  "registro": [
+                    {
+                      "certo": 3,
+                      "erros": [
+                        {
+                          "valor": 4,
+                          "fala": "O palito do meio já estava lá: os dois quadrados dividem ele."
+                        }
+                      ],
+                      "outro": "Conte só os palitos novos."
+                    },
+                    {
+                      "certo": 25,
+                      "erros": [
+                        {
+                          "valor": 28,
+                          "fala": "Da figura 1 à 8 são sete saltos, e não oito."
+                        },
+                        {
+                          "valor": 32,
+                          "fala": "8 × 4 conta duas vezes os palitos do meio."
+                        },
+                        {
+                          "valor": 24,
+                          "fala": "Faltou o palito que abre a fila."
+                        }
+                      ],
+                      "outro": "Comece em 4 e ponha 3 a cada salto. São sete saltos."
+                    }
+                  ],
+                  "explanation": "Isso! 4 + 7 × 3 = 25. Da figura 1 à 8 são sete saltos."
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "key": "video-12-conferir",
+      "plannedVideo": "Título: Olho no engano: contar um salto a mais\n\nFala integral e direção visual no roteiro 12-multiplos-e-filas-que-crescem.roteiro.md, Parte 3."
+    }
+  ],
+  "sections": [
+    {
+      "key": "ideia",
+      "title": "A fila do seis",
+      "objective": "Reconhecer os múltiplos de um número pela divisão sem sobra e descobrir uma figura distante de uma fila que cresce, contando os saltos.",
+      "intent": "explanation",
+      "blockKeys": ["video-12-ideia"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-12-ideia"]
+      }
+    },
+    {
+      "key": "ideia-1",
+      "title": "Figuras que crescem",
+      "objective": "Reconhecer os múltiplos de um número pela divisão sem sobra e descobrir uma figura distante de uma fila que cresce, contando os saltos.",
+      "intent": "explanation",
+      "blockKeys": ["video-12-ideia-1"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-12-ideia-1"]
+      }
+    },
+    {
+      "key": "faca-voce",
+      "title": "Faça você",
+      "objective": "Reconhecer os múltiplos de um número pela divisão sem sobra e descobrir uma figura distante de uma fila que cresce, contando os saltos.",
+      "intent": "application",
+      "blockKeys": ["faca-voce"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["faca-voce"]
+      }
+    },
+    {
+      "key": "conferir",
+      "title": "Olho no engano: contar um salto a mais",
+      "objective": "Reconhecer os múltiplos de um número pela divisão sem sobra e descobrir uma figura distante de uma fila que cresce, contando os saltos.",
+      "intent": "explanation",
+      "blockKeys": ["video-12-conferir"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-12-conferir"]
+      }
+    }
+  ]
+}

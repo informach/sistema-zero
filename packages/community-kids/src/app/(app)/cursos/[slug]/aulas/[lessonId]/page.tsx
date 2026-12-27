@@ -32,16 +32,10 @@ export default async function LessonPage({
   params: Promise<{ slug: string; lessonId: string }>
 }) {
   const { slug, lessonId } = await params
-  // Perfil, avatar e gamificação já fazem parte da moldura e usam cache desta requisição.
-  // Não esperar o detalhe completo da aula para começar a leitura das preferências.
-  const [courseRes, lessonRes, session, avatar, profileRes, gam, preferences] = await Promise.all([
+  const [courseRes, lessonRes, session] = await Promise.all([
     getMyCourse(slug),
     getLesson(slug, lessonId),
     getSession(),
-    getAvatarReadonly(),
-    shell.auth.getMyProfileReadonly(),
-    getGamificationReadonly({ withRanking: true }).catch(() => null),
-    getPlatformPreferences(),
   ])
   if (courseRes.status === 404 || courseRes.status === 403) notFound()
   if (courseRes.status !== 200 || !courseRes.body) throw new Error('Falha ao carregar o curso')
@@ -71,6 +65,14 @@ export default async function LessonPage({
   if (course.viewMode === 'content_preview')
     return <LessonContentPreview skin="kids" course={course} lesson={lesson} />
   if (course.viewMode !== 'study') throw new Error('Resposta de curso inválida.')
+  // A prévia da equipe e as aulas bloqueadas não consultam dados pessoais de estudo.
+  // Na aula liberada, as leituras da moldura usam o cache da requisição.
+  const [avatar, profileRes, gam, preferences] = await Promise.all([
+    getAvatarReadonly(),
+    shell.auth.getMyProfileReadonly(),
+    getGamificationReadonly({ withRanking: true }).catch(() => null),
+    getPlatformPreferences(),
+  ])
   const band = learnerToolsForSession(gam?.status === 200 ? gam.body : null, session)?.band ?? null
 
   // Próxima aula para a comemoração; a navegação durante a aula é por seções.

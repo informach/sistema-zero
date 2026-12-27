@@ -1,50 +1,66 @@
-# Aula 17 · Códigos e números escondidos
+# Aula 17 · Frações na reta
 
-Descobrir o número escondido num código tirando dos dois lados o que já se conhece, começando pela pista mais simples e conferindo os valores em todas as pistas. · Faça você: As duas peças são iguais. Tire 6 cubinhos dos dois lados, um de cada vez. Depois, outro caso: Cada símbolo esconde um número. Quanto vale a estrela? Olhe a pista 1. · Plano do jogo: Tirar o 6 · Repartir · Conferir · Ordem: vídeos 1 e 2 e Faça você (que fecha a aula).
+Pôr frações na reta cortando cada inteiro em partes iguais, comparar pedaços do mesmo inteiro e escrever uma divisão como fração, inclusive quando ela passa de um inteiro. · Faça você: Leve cada bandeira ao lugar da fração. Escolha primeiro o corte da reta. Depois, outros casos: São 3 pizzas para 4 amigos. Escolha o corte e dê a mesma quantidade a cada um. · Plano do jogo: Pôr as bandeiras · Comparar pedaços · Ordem: vídeos 1 e 2, Faça você e vídeo 3 (o engano comum, que fecha a aula).
 
-Fala completa e Na tela: [roteiro da aula](../aulas/17-codigos.roteiro.md). As âncoras abaixo são trechos literais dessa fala; o tempo de cada uma vem do áudio gerado. Nas pausas, a imagem fica parada, a Helena fica em `escuta` com a boca em repouso e nada se revela. Nos planos `detalhe`, `superior` e `comparacao`, a Helena sai do quadro e só a voz conduz.
+Fala completa e Na tela: [roteiro da aula](../aulas/17-fracoes-na-reta.roteiro.md). As âncoras abaixo são trechos literais dessa fala; o tempo de cada uma vem do áudio gerado. Nas pausas, a imagem fica parada, a Helena fica em `escuta` com a boca em repouso e nada se revela. Nos planos `detalhe`, `superior` e `comparacao`, a Helena sai do quadro e só a voz conduz.
 
-## Clipe video-17-ideia · Tirar o que você já conhece
+## Clipe video-17-ideia · A pista cortada em partes iguais
 
-Duração estimada: 77 s (pela fala, com as pausas) · Elenco: Helena, Dedé criança, Debinha criança · Cenário: `quarto-do-dede` · Figurino: Helena `helena-aula`, Dedé criança `dede-detetive`, Debinha criança `debinha-detetive`
-
-| # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
-| --- | --- | --- | --- | --- | --- | --- |
-| 1 | “O Dedé e a Debinha montaram um clube de detetives, e o enigma de hoje é uma balança.” | conjunto | Quarto do Dedé com a placa “Clube dos detetives” na porta; Dedé de capa e lupa, Debinha ao lado; na escrivaninha, uma balança de dois pratos reta. Helena à esquerda. | Helena `apresentar` (curiosa); Dedé `repouso`; Debinha `repouso` | quarto | situar |
-| 2 | “Num prato, dois saquinhos iguais e cinco bolinhas de gude soltas.” | detalhe | Prato da esquerda: 2 saquinhos fechados e 5 bolinhas; prato da direita: 19 bolinhas; o fiel reto. | só a voz da Helena | balança | apresentar os dados |
-| 3 | “Detetive não abre o saquinho, descobre pela balança!” | conjunto | Dedé fala, erguendo a lupa diante da balança; nada mais se mexe. | Dedé `falando`; Debinha `repouso` | balança | combinar o desafio |
-| 4 | “Quantas bolinhas tem em cada saquinho?” | conjunto | Nada se mexe. **pausa de 3 s** | Helena `escuta` (curiosa); Dedé `pensar`; Debinha `pensar` | tudo | prever |
-| 5 | “Lembra da balança da feira de ciências?” | detalhe | Cinco bolinhas saem da esquerda e cinco da direita, juntas; a balança continua reta: 2 saquinhos contra 14 bolinhas. | só a voz da Helena | saquinhos | tirar dos dois lados |
-| 6 | “Sobram dois saquinhos contra catorze bolinhas.” | detalhe | As 14 bolinhas se separam em dois grupos de 7, um embaixo de cada saquinho. | só a voz da Helena | saquinhos | repartir |
-| 7 | “Como um bom detetive confere essa resposta?” | conjunto | Nada se mexe. **pausa de 3 s** | Helena `escuta` (curiosa); Dedé `pensar`; Debinha `repouso` | tudo | prever |
-| 8 | “Volta para a balança do começo: sete, mais sete, mais cinco dá dezenove.” | detalhe | Cada saquinho se abre e mostra 7 bolinhas; com as 5 soltas, são 19 contra 19, e a balança fica reta. | só a voz da Helena | prato da direita | conferir |
-| 9 | “Num código, um desenho igual vale sempre o mesmo número.” | medio | Helena volta; atrás dela, a balança reta e os dois detetives comemorando. | Helena `apresentar` (satisfeita); Dedé `comemorar`; Debinha `comemorar` | balança | nomear a ideia |
-| 10 | “Com o dedo no ar, desenhe a balança e mostre de onde saem as cinco bolinhas.” | conjunto | A balança do começo de volta, com os saquinhos fechados, parada. **pausa de 3 s** | Helena `escuta` (atencao); Dedé `repouso`; Debinha `repouso` | tudo | passar a vez |
-
-**Voz do Dedé:** “Detetive não abre o saquinho, descobre pela balança!” A Helena grava o clipe inteiro, com esta frase; na montagem, a voz dele entra no lugar.
-
-**Último quadro:** a balança reta com os saquinhos abertos e dezenove contra dezenove, enquanto quem assiste desenha a balança no ar.
-
-**Acervo usado:** `helena`, `dede-crianca`, `debinha-crianca`, cenário `quarto-do-dede`, objetos `placa-do-clube`, `balanca-de-pratos`, `saquinho`, `bolinha-de-gude`, `lupa`. O que falta desenhar está no [README](README.md).
-
-## Clipe video-17-aplicar · Comece pela pista mais simples
-
-Duração estimada: 85 s (pela fala, com as pausas) · Elenco: Helena, Dedé criança, Debinha criança · Cenário: `quarto-do-dede` · Figurino: Helena `helena-aula`, Dedé criança `dede-detetive`, Debinha criança `debinha-detetive`
+Duração estimada: 73 s (pela fala, com as pausas) · Elenco: Helena, Dedé criança · Cenário: `pista-de-corrida` · Figurino: Helena `helena-aula`, Dedé criança `dede-educacao-fisica`
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |
-| 1 | “Agora a Debinha trouxe um bilhete secreto, em que cada desenho esconde um número.” | conjunto | Quarto do Dedé; Debinha de casaquinho de detetive segura um bilhete grande; Dedé ao lado com a lupa. Helena à esquerda. | Helena `apresentar` (curiosa); Debinha `apresentar`; Dedé `repouso` | bilhete | situar |
-| 2 | “Na primeira pista, coração mais coração dá doze.” | detalhe | O bilhete de perto: pista 1, dois corações e 12; pista 2, um coração, um sol e 10; cada pista aparece quando é falada. | só a voz da Helena | bilhete | apresentar as pistas |
-| 3 | “O Dedé começou chutando os dois números ao mesmo tempo, e cada chute bagunçava o outro.” | conjunto | Um balão de pensamento sobre o Dedé com números riscados ao lado do coração e do sol. | Dedé `pensar`; Debinha `repouso` | bilhete | mostrar a estratégia 1 |
-| 4 | “Por qual pista vale a pena começar?” | conjunto | Nada se mexe. **pausa de 3 s** | Helena `escuta` (curiosa); Dedé `repouso`; Debinha `pensar` | tudo | prever |
-| 5 | “A Debinha começou pela pista mais simples, a que só tem um tipo de desenho.” | detalhe | A pista 1 ganha contorno; o 12 se separa em 6 e 6, um embaixo de cada coração. | só a voz da Helena | pista 2 | mostrar a estratégia 2 |
-| 6 | “Com o coração descoberto, a segunda pista fica fácil: seis mais o sol dá dez, então o sol vale quatro.” | detalhe | Na pista 2, o coração ganha um 6 e o sol ganha um 4. | só a voz da Helena | pista 1 | achar o segundo valor |
-| 7 | “Depois, ela conferiu numa pista nova, sol mais sol mais coração: quatro, mais quatro, mais seis, catorze.” | detalhe | Uma terceira pista aparece, com dois sóis, um coração e o 14. | só a voz da Helena | pistas | conferir |
-| 8 | “Chutar os dois de uma vez deixa tudo solto.” | comparacao | Lado a lado: o balão de chutes riscados do Dedé e as três pistas resolvidas da Debinha. | só a voz da Helena | as duas estratégias | comparar estratégias |
-| 9 | “Agora é a sua vez, de volta à balança.” | medio (fusao) | Fusão para o palco do jogo da aula 17; o cartão do plano aparece à direita com três linhas, acesas uma de cada vez: “Tirar o 6”, “Repartir”, “Conferir”. | Helena `apresentar` (curiosa) | palco | ponte |
-| 10 | “As duas peças são iguais, e com mais seis cubinhos elas pesam o mesmo que dezesseis cubinhos.” | conjunto | Visual do jogo: a balança reta com 2 peças iguais e 6 cubinhos de um lado e 16 cubinhos do outro, aparecendo quando nomeados. | Helena `apontar-d` (atencao) | balança | apresentar o caso |
-| 11 | “Quanto vale cada peça?” | conjunto | Nenhum cubinho sai dos pratos. **pausa de 3 s** | Helena `escuta` (curiosa) | tudo | passar a vez |
+| 1 | “O Dedé vai correr um quilômetro.” | conjunto | Pista vista de lado; Dedé na largada, com 0 embaixo; na chegada, 1. A pista se transforma numa reta com essas duas marcas. Helena à esquerda. | Helena `apresentar` (curiosa); Dedé `repouso` | pista | situar |
+| 2 | “Cortada em duas partes iguais, a bandeira fica bem na metade: um meio.” | comparacao | Duas retas iguais, uma embaixo da outra: a de cima com um corte e a bandeira em 1/2; a de baixo com dois cortes e a bandeira no primeiro, em 1/3. | só a voz da Helena | pista | cortar o inteiro |
+| 3 | “O número de baixo é o denominador: diz em quantas partes o inteiro foi cortado.” | detalhe | A reta de 1/3 de perto. Ao lado, a fração 1/3 grande: o 3 acende com “partes do inteiro”, e o 1, com “partes contadas”. | só a voz da Helena | reta | dar nome às partes |
+| 4 | “Agora uma pista igual, cortada em cinco.” | comparacao | Embaixo da reta de 1/3, outra do mesmo tamanho, com quatro cortes; a bandeira para no primeiro, com 1/5. | só a voz da Helena | reta de cima | mostrar outro corte |
+| 5 | “Um quinto ficou mais perto da largada do que um terço. Por quê?” | comparacao | As duas bandeiras param; nada mais se mexe. **pausa de 3 s** | Helena `escuta` (curiosa); Dedé `pensar` | tudo | prever |
+| 6 | “Porque, quanto mais partes, menor é cada uma.” | comparacao | Mais duas retas embaixo: uma com dez partes e a bandeira em 1/10; outra com cem riscos bem juntinhos e a bandeira em 1/100, colada no 0. | Dedé `surpresa` | retas | nomear a ideia |
+| 7 | “E dois quintos?” | detalhe | Volta a reta de cinco partes; a bandeira anda dois pulos, com 1/5 e 2/5 embaixo. | só a voz da Helena | reta | contar junto |
+| 8 | “Mostre com as mãos, para o Dedé, a distância de um terço e, depois, a de um décimo.” | conjunto | Duas retas na tela, com 1/3 e 1/10 marcados. **pausa de 3 s** | Helena `escuta` (atencao); Dedé `repouso` | tudo | passar a vez |
 
-**Último quadro:** a balança do jogo reta, com as duas peças iguais e seis cubinhos de um lado e dezesseis do outro, e o cartão do plano ao lado.
+**Último quadro:** a pista com as marcas de um terço e de um décimo, enquanto quem assiste mostra as duas distâncias com as mãos.
 
-**Acervo usado:** `helena`, `dede-crianca`, `debinha-crianca`, cenário `quarto-do-dede`, objetos `bilhete-secreto`, `simbolo-coracao`, `simbolo-sol`, `balao-de-pensamento`, `cartao-do-plano`, `balanca-do-jogo`, `cubinho`. O que falta desenhar está no [README](README.md).
+**Acervo usado:** `helena`, `dede-crianca`, cenário `pista-de-corrida`, objetos `pista-reta`, `bandeirinha`, `reta-numerica`, `fracao-escrita`. O que falta desenhar está no [README](README.md).
+
+## Clipe video-17-ideia-1 · Dividir tortas e passar do inteiro
+
+Duração estimada: 65 s (pela fala, com as pausas) · Elenco: Helena, Dedé criança, Debinha criança, Zappy · Cenário: `varanda-da-avo` · Figurino: Helena `helena-aula`, Dedé criança `dede-casa`, Debinha criança `debinha-cozinha`
+
+| # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
+| --- | --- | --- | --- | --- | --- | --- |
+| 1 | “A Debinha fez duas tortas de maçã para dividir em partes iguais com o Dedé e o Zappy.” | conjunto | Varanda; duas tortas redondas na mesa e três pratos vazios; Debinha de avental, Dedé sentado e o Zappy ao lado do terceiro prato. Helena à esquerda. | Helena `apresentar` (curiosa); Debinha `repouso`; Dedé `sentado` | tortas | situar |
+| 2 | “Duas tortas para três? Alguém vai ficar sem!” | conjunto | O Zappy fala, olhando os pratos vazios. | Zappy `falando`; Debinha `repouso`; Dedé `repouso` | tortas | dizer a dúvida de quem assiste |
+| 3 | “Calma, Zappy, dá para todo mundo. Como você cortaria as tortas?” | conjunto | Nada se mexe. **pausa de 3 s** | Helena `escuta` (curiosa); Debinha `pensar`; Dedé `pensar` | tudo | prever |
+| 4 | “São três amigos.” | detalhe | Cada torta ganha três cortes iguais; uma fatia de cada torta vai para cada prato. | só a voz da Helena | pratos | mostrar como se reparte |
+| 5 | “Cada um ficou com duas fatias de um terço.” | detalhe | Um prato de perto com as duas fatias e a escrita 2 ÷ 3 = 2/3. | só a voz da Helena | os outros pratos | nomear a ideia |
+| 6 | “E quatro terços?” | comparacao | Quatro fatias: três se juntam numa torta inteira, e uma fica sozinha; embaixo, a reta do 0 ao 2 cortada em terços, com a bandeira em 4/3, depois do 1. | só a voz da Helena | pratos | passar do inteiro |
+| 7 | “Agora é a sua vez, com bandeiras na reta.” | medio (fusao) | Fusão para o palco do jogo da aula 17; o cartão do plano aparece à direita com duas linhas, acesas uma de cada vez: “Pôr as bandeiras”, “Comparar pedaços”. | Helena `apresentar` (curiosa) | palco | ponte |
+| 8 | “As frações são um décimo, três quartos e cinco quartos. Em quantas partes você corta cada inteiro?” | conjunto | Visual do jogo: três retas do 0 ao 2, uma para cada fração, com a bandeira no 0 e os botões de corte; nenhum corte aparece. **pausa de 3 s** | Helena `escuta` (curiosa) | tudo | passar a vez |
+
+**Voz do Zappy:** “Duas tortas para três? Alguém vai ficar sem!” A Helena grava o clipe inteiro, com esta frase; na montagem, a voz dele entra no lugar.
+
+**Último quadro:** as três retas do jogo sem corte, com as bandeiras no zero e as frações ao lado, e o cartão do plano.
+
+**Acervo usado:** `helena`, `dede-crianca`, `debinha-crianca`, `zappy`, cenário `varanda-da-avo`, objetos `torta-de-maca`, `prato`, `fracao-escrita`, `reta-numerica`, `cartao-do-plano`, `reta-do-jogo`. O que falta desenhar está no [README](README.md).
+
+## Clipe video-17-conferir · Olho no engano: número maior embaixo, pedaço maior?
+
+Duração estimada: 65 s (pela fala, com as pausas) · Elenco: Helena, Debinha criança · Cenário: `mesa-de-artes` · Figurino: Helena `helena-aula`, Debinha criança `debinha-arte`
+
+| # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
+| --- | --- | --- | --- | --- | --- | --- |
+| 1 | “A Debinha vai fazer uma pulseira.” | conjunto | Mesa de artes; duas fitas iguais esticadas, uma azul e uma rosa; ao lado, 1/4 e 1/7. Debinha de avental de pintura. Helena à esquerda. | Helena `apresentar` (curiosa); Debinha `repouso` | fitas | situar |
+| 2 | “Ela quer o pedaço mais comprido e olhou para os números de baixo: quatro e sete.” | detalhe | O 4 de 1/4 e o 7 de 1/7 ganham contorno. | Debinha `pensar` | fitas | mostrar o engano |
+| 3 | “Sete é mais que quatro: quero um sétimo!” | conjunto | Debinha fala e aponta para a fita rosa; nada mais se mexe. | Debinha `falando` | fitas | mostrar o engano |
+| 4 | “Ela vai ficar com o pedaço mais comprido?” | conjunto | Nada se mexe. **pausa de 3 s** | Helena `escuta` (curiosa); Debinha `repouso` | tudo | prever |
+| 5 | “Não vai.” | comparacao | A fita azul se corta em 4 partes iguais e a rosa em 7, uma embaixo da outra; uma parte de cada acende. | Debinha `surpresa` | fitas | explicar o engano |
+| 6 | “Então um quarto é maior que um sétimo.” | comparacao | Os dois pedaços acesos descem e ficam lado a lado, alinhados: o azul é mais comprido. | só a voz da Helena | fitas | nomear a ideia |
+| 7 | “A Debinha trocou, e a pulseira azul deu a volta no pulso.” | conjunto | Debinha mostra o pulso com a pulseira azul e sorri. | Helena `apresentar` (satisfeita); Debinha `comemorar` | fitas | mostrar o resultado |
+| 8 | “Explique em voz alta para a Debinha por que um sétimo é menor, mesmo com o sete sendo maior que o quatro.” | medio | A cena parada nas duas fitas cortadas. **pausa de 3 s** | Helena `escuta` (atencao); Debinha `repouso` | tudo | passar a vez |
+
+**Voz da Debinha:** “Sete é mais que quatro: quero um sétimo!” A Helena grava o clipe inteiro, com esta frase; na montagem, a voz dela entra no lugar.
+
+**Último quadro:** as duas fitas cortadas, com um quarto e um sétimo acesos, enquanto quem assiste explica em voz alta.
+
+**Acervo usado:** `helena`, `debinha-crianca`, cenário `mesa-de-artes`, objetos `fita-de-cetim`, `linha-de-corte`, `fracao-escrita`. O que falta desenhar está no [README](README.md).

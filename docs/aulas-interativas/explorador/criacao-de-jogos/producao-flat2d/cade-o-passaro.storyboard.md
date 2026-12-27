@@ -125,7 +125,7 @@ Duração estimada: 108 s (pela fala) · Elenco: Helena · Cenário: `estudio-ce
 | 11 | “O olho está aberto: quer dizer que todo mundo vê o pássaro.” | detalhe | O olho aberto, dentro do bloco, ganha um contorno. | só a voz da Helena | Estúdio | dizer o que o bloco faz |
 | 12 | “Mas eu quero esconder. Eu toco no olho, e aparecem dois: o aberto e o riscado.” | detalhe | A mão toca no olho do bloco. O menu abre com as duas figuras. | só a voz da Helena | Estúdio | mudar o que está dentro do bloco |
 | 13 | “O olho riscado esconde. Eu escolho ele, e o nome do bloco muda para Sumir.” | detalhe | A mão toca no olho riscado. O menu fecha. O bloco troca o nome para Sumir, que ganha um contorno. **Tempo de ver: 2,5 s sem fala.** | Helena `escuta` | Estúdio | mudar o que está dentro do bloco |
-| 14 | “Vou apertar Rodar. Fique de olho no pássaro!” | detalhe | A mão toca em Rodar, o botão verde em cima do palco. O jogo liga, e o pássaro some. **Tempo de ver: 2 s sem fala.** | Helena `escuta` | Estúdio | ligar a fala ao que está na tela |
+| 14 | “Fique de olho no pássaro! Vou apertar Rodar.” | detalhe | A mão toca em Rodar, o botão verde em cima do palco. O jogo liga, e o pássaro some. **Tempo de ver: 2 s sem fala.** | Helena `escuta` | Estúdio | ligar a fala ao que está na tela |
 | 15 | “Sumiu!” | próximo | A casa do pássaro fica vazia. O cachorro continua no lugar. | só a voz da Helena | Estúdio | mostrar o resultado no palco |
 | 16 | “Será que ele volta sozinho?” | conjunto | O palco só com o cachorro. Ninguém se mexe. **Pausa de 3 s.** | Helena `escuta` | tudo | dar tempo de pensar |
 | 17 | “Não voltou. Depois do Sumir, não tem mais nenhum bloco.” | detalhe | O grupo do pássaro de perto. O lugar vazio embaixo do Sumir ganha um contorno. | só a voz da Helena | Estúdio | ligar a fala ao que está na tela |
@@ -147,13 +147,13 @@ Duração estimada: 108 s (pela fala) · Elenco: Helena · Cenário: `estudio-ce
 
 ## Clipe criacao-de-jogos-explorador-a02-p05 · E aparece de novo
 
-Duração estimada: 96 s (pela fala) · Elenco: Helena · Cenário: `estudio-cena-viva`
+Duração estimada: 100 s (pela fala) · Elenco: Helena · Cenário: `estudio-cena-viva`
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |
 | 1 | “O nosso pássaro some, mas não volta. Vamos resolver isso!” | próximo | O Estúdio com os três grupos. O jogo liga, e o pássaro some. | só a voz da Helena | Estúdio | mostrar o resultado no palco |
 | 2 | “Que figura faz ele aparecer: o olho aberto ou o olho riscado?” | conjunto | As duas figuras, lado a lado, em cima do palco vazio. **Pausa de 3 s.** | Helena `escuta` | tudo | dar tempo de pensar |
-| 3 | “Eu toco no bloco Sumir, lá na mesa. Assim, os próximos blocos vão para este grupo.” | detalhe | A mão toca no Sumir, e o grupo do pássaro ganha um contorno. | só a voz da Helena | Estúdio | ligar a fala ao que está na tela |
+| 3 | “Eu toco no bloco Sumir, lá na mesa. Assim, o próximo bloco vai para este grupo.” | detalhe | A mão toca no Sumir, e o grupo do pássaro ganha um contorno. | só a voz da Helena | Estúdio | ligar a fala ao que está na tela |
 | 4 | “Agora, a gaveta laranja, a das setas que dão a volta.” | detalhe | A mão toca na gaveta laranja, Repetir e decidir, na coluna da esquerda. A figura dela (setas que dão a volta) ganha um contorno, e a gaveta abre e mostra os blocos. | só a voz da Helena | Estúdio | abrir a gaveta |
 | 5 | “Este bloco, com o relógio, é o Esperar.” | detalhe | Dentro da gaveta aberta, só o bloco Esperar ganha um contorno, com o desenho dele bem de perto. A mão não toca em nada. | só a voz da Helena | Estúdio | mostrar o desenho e o nome do bloco |
 | 6 | “Eu toco nele, e ele encaixa embaixo do Sumir.” | detalhe | A mão toca no bloco Esperar. O Esperar encaixa embaixo do Sumir. A câmera mostra a gaveta e a mesa juntas. **Tempo de ver: 1,2 s sem fala.** | Helena `escuta` | Estúdio | pôr o bloco na mesa |
@@ -161,18 +161,17 @@ Duração estimada: 96 s (pela fala) · Elenco: Helena · Cenário: `estudio-cen
 | 8 | “Eu volto à gaveta roxa, a da carinha.” | detalhe | A mão toca na gaveta roxa, Jeito, na coluna da esquerda. A figura dela (carinha) ganha um contorno, e a gaveta abre e mostra os blocos. | só a voz da Helena | Estúdio | abrir a gaveta |
 | 9 | “E toco no Aparecer, o do olho. Este fica com o olho aberto mesmo.” | detalhe | A mão toca no bloco Aparecer. O Aparecer encaixa embaixo do Esperar, com o olho aberto. A câmera mostra a gaveta e a mesa juntas. | só a voz da Helena | Estúdio | pôr o bloco na mesa |
 | 10 | “Olha a ordem, de cima para baixo: some, espera e aparece.” | detalhe | Os três blocos ganham um contorno, um de cada vez, na ordem em que são falados. **Tempo de ver: 1,2 s sem fala.** | Helena `escuta` | Estúdio | ligar a fala ao que está na tela |
-| 11 | “Vou apertar Rodar.” | detalhe | A mão toca em Rodar, o botão verde em cima do palco. O jogo liga. **Tempo de ver: 0,5 s sem fala.** | Helena `escuta` | Estúdio | ligar a fala ao que está na tela |
-| 12 | “Sumiu...” | próximo | O pássaro some. A casa fica vazia por um tempo. **Tempo de ver: 1 s sem fala.** | Helena `escuta` | Estúdio | mostrar o resultado no palco |
-| 13 | “Apareceu!” | próximo | O pássaro volta na mesma casa. | só a voz da Helena | Estúdio | mostrar o resultado no palco |
-| 14 | “Agora é a sua vez!” | detalhe | O Esperar e o segundo Aparecer somem. O resto continua na mesa. | só a voz da Helena | Estúdio | ligar a fala ao que está na tela |
-| 15 | “Toque no bloco Sumir, lá na mesa.” | detalhe | A mão toca no Sumir, e o grupo ganha um contorno. | só a voz da Helena | Estúdio | ligar a fala ao que está na tela |
-| 16 | “Abra a gaveta laranja, a das setas que dão a volta.” | detalhe | A mão toca na gaveta laranja, Repetir e decidir, na coluna da esquerda. A figura dela (setas que dão a volta) ganha um contorno, e a gaveta abre e mostra os blocos. | só a voz da Helena | Estúdio | abrir a gaveta |
-| 17 | “Toque no Esperar, o do relógio.” | detalhe | A mão toca no bloco Esperar. Ele encaixa embaixo do Sumir. A câmera mostra a gaveta e a mesa juntas. | só a voz da Helena | Estúdio | pôr o bloco na mesa |
-| 18 | “Abra a gaveta roxa, a da carinha.” | detalhe | A mão toca na gaveta roxa, Jeito, na coluna da esquerda. A figura dela (carinha) ganha um contorno, e a gaveta abre e mostra os blocos. | só a voz da Helena | Estúdio | abrir a gaveta |
-| 19 | “Toque no Aparecer, o do olho aberto.” | detalhe | A mão toca no bloco Aparecer. Ele encaixa embaixo do Esperar. A câmera mostra a gaveta e a mesa juntas. | só a voz da Helena | Estúdio | pôr o bloco na mesa |
-| 20 | “Aperte Rodar, o botão verde.” | detalhe | A mão toca em Rodar, o botão verde em cima do palco. O pássaro some, espera e aparece. **Tempo de ver: 3 s sem fala.** | Helena `escuta` | Estúdio | ligar a fala ao que está na tela |
-| 21 | “O pássaro sumiu e voltou?” | detalhe | O pássaro de volta, com um contorno. **Tempo de ver: 1,5 s sem fala.** | Helena `escuta` | Estúdio | conferir com os próprios olhos |
-| 22 | “Toque em Verificar projeto.” | próximo | A câmera acompanha a mão até Verificar projeto, à direita na faixa Objetivos do projeto, embaixo do editor. A mão toca o botão. | só a voz da Helena | Estúdio | como terminar a parte |
+| 11 | “Olhe bem para o pássaro. Vou apertar Rodar.” | detalhe | A mão toca em Rodar, o botão verde em cima do palco. O pássaro some por meio segundo e volta à mesma casa. **Tempo de ver: 1,4 s sem fala.** | Helena `escuta` | Estúdio | ligar a fala ao que está na tela |
+| 12 | “Ele sumiu e já apareceu! Foi bem rapidinho!” | próximo | O pássaro de volta na mesma casa. | só a voz da Helena | Estúdio | mostrar o resultado no palco |
+| 13 | “Agora é a sua vez!” | detalhe | O Esperar e o segundo Aparecer somem. O resto continua na mesa. | só a voz da Helena | Estúdio | ligar a fala ao que está na tela |
+| 14 | “Toque no bloco Sumir, lá na mesa.” | detalhe | A mão toca no Sumir, e o grupo ganha um contorno. | só a voz da Helena | Estúdio | ligar a fala ao que está na tela |
+| 15 | “Abra a gaveta laranja, a das setas que dão a volta.” | detalhe | A mão toca na gaveta laranja, Repetir e decidir, na coluna da esquerda. A figura dela (setas que dão a volta) ganha um contorno, e a gaveta abre e mostra os blocos. | só a voz da Helena | Estúdio | abrir a gaveta |
+| 16 | “Toque no Esperar, o do relógio.” | detalhe | A mão toca no bloco Esperar. Ele encaixa embaixo do Sumir. A câmera mostra a gaveta e a mesa juntas. | só a voz da Helena | Estúdio | pôr o bloco na mesa |
+| 17 | “Abra a gaveta roxa, a da carinha.” | detalhe | A mão toca na gaveta roxa, Jeito, na coluna da esquerda. A figura dela (carinha) ganha um contorno, e a gaveta abre e mostra os blocos. | só a voz da Helena | Estúdio | abrir a gaveta |
+| 18 | “Toque no Aparecer, o do olho aberto.” | detalhe | A mão toca no bloco Aparecer. Ele encaixa embaixo do Esperar. A câmera mostra a gaveta e a mesa juntas. | só a voz da Helena | Estúdio | pôr o bloco na mesa |
+| 19 | “Aperte Rodar, o botão verde.” | detalhe | A mão toca em Rodar, o botão verde em cima do palco. O pássaro some, espera e aparece. **Tempo de ver: 3 s sem fala.** | Helena `escuta` | Estúdio | ligar a fala ao que está na tela |
+| 20 | “O pássaro sumiu e voltou?” | detalhe | O pássaro de volta, com um contorno. **Tempo de ver: 1,5 s sem fala.** | Helena `escuta` | Estúdio | conferir com os próprios olhos |
+| 21 | “Toque em Verificar projeto.” | próximo | A câmera acompanha a mão até Verificar projeto, à direita na faixa Objetivos do projeto, embaixo do editor. A mão toca o botão. | só a voz da Helena | Estúdio | como terminar a parte |
 
 **Termina em:** o resultado no palco e Verificar projeto em destaque, à direita na faixa Objetivos do projeto.
 
@@ -180,7 +179,7 @@ Duração estimada: 96 s (pela fala) · Elenco: Helena · Cenário: `estudio-cen
 
 ## Clipe criacao-de-jogos-explorador-a02-p06 · O susto do seu jeito
 
-Duração estimada: 123 s (pela fala) · Elenco: Helena, Dedé criança, Debinha criança · Cenário: `estudio-cena-viva`
+Duração estimada: 155 s (pela fala) · Elenco: Helena, Dedé criança, Debinha criança · Cenário: `estudio-cena-viva`
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -196,21 +195,28 @@ Duração estimada: 123 s (pela fala) · Elenco: Helena, Dedé criança, Debinha
 | 10 | “Com Bastante, o pássaro vai demorar mais ou menos para voltar?” | conjunto | O bloco Esperar com a palavra Bastante, e o palco parado. **Pausa de 3 s.** | Helena `escuta` | tudo | dar tempo de pensar |
 | 11 | “Vamos ver.” | detalhe | A mão toca em Rodar, o botão verde em cima do palco. A mão toca em Rodar. O pássaro some, demora bastante e aparece. **Tempo de ver: 3 s sem fala.** | Helena `escuta` | Estúdio | ligar a fala ao que está na tela |
 | 12 | “Demorou mais! E, quando eu toco nele, olha a cara de susto.” | próximo | A mão toca no pássaro. Ele pula e fica com o rosto surpreso. | só a voz da Helena | Estúdio | mostrar o resultado no palco |
-| 13 | “Agora é a sua vez!” | detalhe | A Carinha some, e o Esperar volta a mostrar Pouco. | só a voz da Helena | Estúdio | ligar a fala ao que está na tela |
-| 14 | “Toque no Pular do pássaro, lá na mesa.” | detalhe | A mão toca no Pular, e o grupo ganha um contorno. | só a voz da Helena | Estúdio | ligar a fala ao que está na tela |
-| 15 | “Abra a gaveta roxa, a da carinha.” | detalhe | A mão toca na gaveta roxa, Jeito, na coluna da esquerda. A figura dela (carinha) ganha um contorno, e a gaveta abre e mostra os blocos. | só a voz da Helena | Estúdio | abrir a gaveta |
-| 16 | “Toque na Carinha, a do rostinho feliz.” | detalhe | A mão toca no bloco Carinha. Ela encaixa embaixo do Pular. A câmera mostra a gaveta e a mesa juntas. | só a voz da Helena | Estúdio | pôr o bloco na mesa |
-| 17 | “Agora, toque no rostinho do bloco.” | detalhe | A mão toca no rostinho, e o menu abre. | só a voz da Helena | Estúdio | mudar o que está dentro do bloco |
-| 18 | “Escolha a carinha que você quiser: pode ser a surpresa, como a minha, ou outra.” | detalhe | A mão toca no surpreso, e o bloco muda. Os outros rostos aparecem por um instante, sem a mão. **Tempo de ver: 2,5 s sem fala.** | Helena `escuta` | Estúdio | mudar o que está dentro do bloco |
-| 19 | “Aperte Rodar e espere o pássaro voltar.” | detalhe | A mão toca em Rodar, o botão verde em cima do palco. O pássaro some, espera e aparece. **Tempo de ver: 3 s sem fala.** | Helena `escuta` | Estúdio | ligar a fala ao que está na tela |
-| 20 | “Depois, toque nele para ver a carinha!” | detalhe | A mão toca no pássaro. Ele pula e muda de rosto. | só a voz da Helena | Estúdio | ligar a fala ao que está na tela |
-| 21 | “Quando gostar do resultado, toque em Enviar meu projeto, lá em cima.” | próximo | A câmera aproxima a barra superior do Estúdio, com os botões vizinhos à vista. A mão toca Enviar meu projeto, ao lado de Reduzir. | só a voz da Helena | Estúdio | como terminar o curso |
-| 22 | “Se quiser, conte como foi montar o seu jogo.” | próximo | A janela de confirmação abre com a pergunta “Como foi montar o seu jogo?” e a caixinha. A pergunta ganha um contorno. O botão Falar, que só existe com autorização da família, fica sem destaque. | só a voz da Helena | Estúdio, atrás da janela | contar só se quiser |
-| 23 | “Depois, toque em Enviar.” | próximo | Na janela de confirmação, a mão toca Enviar, com a caixinha ainda vazia. **Tempo de ver: 1,1 s sem fala.** | Helena `escuta` | Estúdio, atrás da janela | mandar o jogo |
-| 24 | “Este esconde-esconde quem fez foi você!” | conjunto | A janela fecha. A Helena, o Dedé e a Debinha comemoram de frente para a câmera. | Helena `comemorar`; Dedé criança `comemorar`; Debinha criança `comemorar` | cenário | fechar o curso |
+| 13 | “Toco no Esperar.” | detalhe | A mão toca no relógio do Esperar. | só a voz da Helena | Estúdio | ligar a fala ao que está na tela |
+| 14 | “Abro a gaveta azul, a da seta.” | detalhe | A mão toca na gaveta azul, Mover, na coluna da esquerda. A figura dela (seta) ganha um contorno, e a gaveta abre e mostra os blocos. | só a voz da Helena | Estúdio | abrir a gaveta |
+| 15 | “Aqui está o Andar, com os pezinhos.” | detalhe | Dentro da gaveta aberta, só o bloco Andar ganha um contorno, com o desenho dele bem de perto. A mão não toca em nada. | só a voz da Helena | Estúdio | mostrar o desenho e o nome do bloco |
+| 16 | “Toco no Andar. Ele vai lá para o fim.” | detalhe | A mão toca no bloco Andar. Encaixa depois de Aparecer. A câmera mostra a gaveta e a mesa juntas. | só a voz da Helena | Estúdio | pôr o bloco na mesa |
+| 17 | “Mas eu quero que ele ande enquanto está escondido. Então seguro o Andar pelos pezinhos, arrasto para cima e solto entre Esperar e Aparecer.” | detalhe | A mão segura o Andar pelas pegadas e arrasta para cima até a emenda embaixo de Esperar. O Aparecer desce. **Tempo de ver: 1,2 s sem fala.** | Helena `escuta` | Estúdio | dizer o que o bloco faz |
+| 18 | “Vamos testar. Aperto Rodar.” | detalhe | A mão toca em Rodar, o botão verde em cima do palco. O pássaro some por dois segundos e anda uma casa antes de aparecer. **Tempo de ver: 3 s sem fala.** | Helena `escuta` | Estúdio | ligar a fala ao que está na tela |
+| 19 | “Olha só! Ele voltou uma casa para a direita.” | próximo | O contorno mostra a casa de antes e depois a nova, uma casa para a direita. | só a voz da Helena | Estúdio | mostrar o resultado no palco |
+| 20 | “Agora é a sua vez!” | detalhe | A Carinha some, e o Esperar volta a mostrar Pouco. | só a voz da Helena | Estúdio | ligar a fala ao que está na tela |
+| 21 | “Toque no Pular do pássaro, lá na mesa.” | detalhe | A mão toca no Pular, e o grupo ganha um contorno. | só a voz da Helena | Estúdio | ligar a fala ao que está na tela |
+| 22 | “Abra a gaveta roxa, a da carinha.” | detalhe | A mão toca na gaveta roxa, Jeito, na coluna da esquerda. A figura dela (carinha) ganha um contorno, e a gaveta abre e mostra os blocos. | só a voz da Helena | Estúdio | abrir a gaveta |
+| 23 | “Toque na Carinha, a do rostinho feliz.” | detalhe | A mão toca no bloco Carinha. Ela encaixa embaixo do Pular. A câmera mostra a gaveta e a mesa juntas. | só a voz da Helena | Estúdio | pôr o bloco na mesa |
+| 24 | “Agora, toque no rostinho do bloco.” | detalhe | A mão toca no rostinho, e o menu abre. | só a voz da Helena | Estúdio | mudar o que está dentro do bloco |
+| 25 | “Escolha a carinha que você quiser: pode ser a surpresa, como a minha, ou outra.” | detalhe | A mão toca no surpreso, e o bloco muda. Os outros rostos aparecem por um instante, sem a mão. **Tempo de ver: 2,5 s sem fala.** | Helena `escuta` | Estúdio | mudar o que está dentro do bloco |
+| 26 | “Aperte Rodar e espere o pássaro voltar.” | detalhe | A mão toca em Rodar, o botão verde em cima do palco. O pássaro some, espera e aparece. **Tempo de ver: 3 s sem fala.** | Helena `escuta` | Estúdio | ligar a fala ao que está na tela |
+| 27 | “Depois, toque nele para ver a carinha!” | detalhe | A mão toca no pássaro. Ele pula e muda de rosto. | só a voz da Helena | Estúdio | ligar a fala ao que está na tela |
+| 28 | “Quando gostar do resultado, toque em Enviar meu projeto, lá em cima.” | próximo | A câmera aproxima a barra superior do Estúdio, com os botões vizinhos à vista. A mão toca Enviar meu projeto, ao lado de Reduzir. | só a voz da Helena | Estúdio | como terminar o curso |
+| 29 | “Se quiser, conte como foi montar o seu jogo.” | próximo | A janela de confirmação abre com a pergunta “Como foi montar o seu jogo?” e a caixinha. A pergunta ganha um contorno. O botão Falar, que só existe com autorização da família, fica sem destaque. | só a voz da Helena | Estúdio, atrás da janela | contar só se quiser |
+| 30 | “Depois, toque em Enviar.” | próximo | Na janela de confirmação, a mão toca Enviar, com a caixinha ainda vazia. **Tempo de ver: 1,1 s sem fala.** | Helena `escuta` | Estúdio, atrás da janela | mandar o jogo |
+| 31 | “Este esconde-esconde quem fez foi você!” | conjunto | A janela fecha. A Helena, o Dedé e a Debinha comemoram de frente para a câmera. | Helena `comemorar`; Dedé criança `comemorar`; Debinha criança `comemorar` | cenário | fechar o curso |
 
 **Voz da Debinha:** “Eu levo o maior susto!” A Helena grava o clipe inteiro, com esta frase; na montagem, a voz dela entra no lugar.
 
 **Termina em:** a Helena, o Dedé e a Debinha comemorando, de frente para a câmera.
 
-**Acervo usado:** `passaro`, `bloco-pular`, `gaveta-jeito`, `menu-de-carinhas`, `bloco-carinha`, `menu-de-esperar`, `botao-rodar`, `mesa`, `botao-enviar`, `janela-do-envio`, `pergunta-do-envio`, `botao-confirmar`, `mao-crianca`.
+**Acervo usado:** `passaro`, `bloco-pular`, `gaveta-jeito`, `menu-de-carinhas`, `bloco-carinha`, `menu-de-esperar`, `botao-rodar`, `grupo-comecar`, `gaveta-mover`, `mesa`, `botao-enviar`, `janela-do-envio`, `pergunta-do-envio`, `botao-confirmar`, `mao-crianca`.

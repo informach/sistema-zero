@@ -17,7 +17,8 @@ for (const [w, h] of [
     const conferir = () => tap(/Conferir/)
     const maca = botao('maçã').first()
     const contar = async (f: string, n: number) => {
-      for (let i = 0; i < Math.abs(n); i++) await tap((n < 0 ? 'Tirar da coluna ' : 'Pôr na coluna ') + f)
+      for (let i = 0; i < Math.abs(n); i++)
+        await tap((n < 0 ? 'Tirar da coluna ' : 'Pôr na coluna ') + f)
     }
     await expect(maca).toBeVisible()
     await foto('inicio')

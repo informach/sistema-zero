@@ -83,10 +83,58 @@ const CURSOS = {
       },
     ],
   },
+  'o-peixe-vai-e-volta': {
+    pronto: 'conheca-o-jogo',
+    partes: ['passo-1', 'passo-2', 'passo-3', 'passo-4', 'do-seu-jeito'],
+    segunda: ['passo-3', 'passo-4', 'do-seu-jeito'],
+    comEnvio: 'do-seu-jeito',
+    gavetas: ['Quando', 'Mover', 'Som', 'Jeito', 'Repetir e decidir'],
+    programas: [],
+    toques: {
+      parte: 'passo-1',
+      passos: [
+        { gaveta: 'Quando', bloco: 'sz_frame_cv_comecar', nome: 'um-0' },
+        { gaveta: 'Repetir e decidir', bloco: 'sz_cv_repetir', nome: 'um-1' },
+        { gaveta: 'Mover', bloco: 'sz_cv_andar', nome: 'um-2', medir: 'ida' },
+        { gaveta: 'Mover', bloco: 'sz_cv_andar', nome: 'dois-3' },
+        {
+          menu: 'seta',
+          bloco: 'sz_cv_andar',
+          escolhe: 1,
+          nome: 'volta-3',
+          inserir: 'sz_cv_andar',
+          indice: 0,
+          medir: 'dupla',
+        },
+        {
+          gaveta: 'Jeito',
+          bloco: 'sz_cv_virar',
+          nome: 'tres-4',
+          inserir: 'sz_cv_andar',
+          indice: 0,
+          medir: 'vira',
+        },
+        {
+          gaveta: 'Jeito',
+          bloco: 'sz_cv_virar',
+          nome: 'tres-5',
+          inserir: 'sz_cv_andar',
+          indice: 1,
+          medir: 'nado',
+        },
+        { gaveta: 'Som', bloco: 'sz_cv_nota', nome: 'quatro-6' },
+        { gaveta: 'Som', bloco: 'sz_cv_nota', nome: 'quatro-7' },
+        { menu: 'sino', bloco: 'sz_cv_nota', escolhe: 2, nome: 'azul-7' },
+        { menu: 'vezes', bloco: 'sz_cv_repetir', escolhe: 1, nome: 'mais-1' },
+      ],
+    },
+  },
   'cade-o-passaro': {
     pronto: 'conheca-o-jogo',
-    partes: ['passo-1', 'passo-2'],
-    gavetas: ['Quando', 'Mover', 'Som'],
+    partes: ['passo-1', 'passo-2', 'passo-3', 'passo-4', 'do-seu-jeito'],
+    segunda: ['passo-3', 'passo-4', 'do-seu-jeito'],
+    comEnvio: 'do-seu-jeito',
+    gavetas: ['Quando', 'Mover', 'Som', 'Jeito', 'Repetir e decidir'],
     programas: [],
     /** Os programas nascem de toques, um passo por vez: assim cada bloco fica onde o Estúdio o põe para a criança. */
     toques: {
@@ -99,6 +147,19 @@ const CURSOS = {
         { quem: 'pássaro' },
         { gaveta: 'Quando', bloco: 'sz_frame_cv_tocar', nome: 'dois-2', foto: 'Quando-passaro' },
         { gaveta: 'Mover', bloco: 'sz_cv_pular', nome: 'dois-3' },
+        { quem: 'pássaro' },
+        { gaveta: 'Quando', bloco: 'sz_frame_cv_comecar', nome: 'tres-4' },
+        { gaveta: 'Jeito', bloco: 'sz_cv_mostrar', nome: 'tres-5' },
+        { menu: 'olho', bloco: 'sz_cv_mostrar', escolhe: 1, nome: 'some-5' },
+        { selecionar: true, bloco: 'sz_cv_mostrar' },
+        { gaveta: 'Repetir e decidir', bloco: 'sz_cv_esperar', nome: 'volta-6' },
+        { gaveta: 'Jeito', bloco: 'sz_cv_mostrar', nome: 'volta-7' },
+        { selecionar: true, bloco: 'sz_cv_pular' },
+        { gaveta: 'Jeito', bloco: 'sz_cv_cara', nome: 'cara-8' },
+        { menu: 'cara', bloco: 'sz_cv_cara', escolhe: 3, nome: 'susto-8' },
+        { menu: 'espera', bloco: 'sz_cv_esperar', escolhe: 2, nome: 'longo-6' },
+        { selecionar: true, bloco: 'sz_cv_esperar' },
+        { gaveta: 'Mover', bloco: 'sz_cv_andar', nome: 'extra-9', inserir: 'sz_cv_esperar' },
       ],
     },
   },
@@ -210,7 +271,7 @@ const soEle = async (p, alvo) => {
 
 async function daParte(curso, c, parte) {
   const pecas = {}
-  const p = await pagina({ curso, parte })
+  const p = await pagina({ curso, parte, aula: c.segunda?.includes(parte) ? 2 : 1 })
   const envio = parte === c.comEnvio
   // Na aula inteira, Enviar só existe na última parte.
   if (!envio)
@@ -367,6 +428,11 @@ async function porToques(curso, { parte, passos }) {
     const naMesa = p.locator(
       `xpath=//*[contains(@class,"${passo.bloco}")][not(ancestor::*[contains(@class,"blocklyFlyout")])]`,
     )
+    if (passo.selecionar) {
+      await naMesa.last().tap({ position: { x: 36, y: 32 } })
+      await p.waitForTimeout(400)
+      continue
+    }
     if (passo.menu) {
       const campo = naMesa.last().locator('.blocklyDropdownField').first()
       pecas[`campo-${passo.menu}`] = await lugar(campo)
@@ -391,6 +457,33 @@ async function porToques(curso, { parte, passos }) {
     await p.waitForTimeout(700)
     await p.touchscreen.tap(600, 780)
     await p.waitForTimeout(400)
+    if (passo.inserir) {
+      const abaixo = p
+        .locator(`${MESA} g.${passo.inserir}:not(.blocklyFlyout *)`)
+        .nth(passo.indice ?? -1)
+      const de = await lugar(naMesa.last().locator('.blocklyPath').first())
+      const ate = await lugar(abaixo.locator('.blocklyPath').first())
+      pecas[`origem-${passo.nome}`] = de
+      const x = de.x + 32
+      const y = de.y + 34
+      const fx = ate.x + 32
+      const fy = ate.y + ate.h + 25
+      await p.mouse.move(x, y)
+      await p.mouse.down()
+      await p.mouse.move(x + 130, y - 55, { steps: 14 })
+      await p.mouse.move(fx, fy, { steps: 19 })
+      await p.waitForTimeout(380)
+      await p.mouse.up()
+      await p.waitForTimeout(850)
+      await p.screenshot({ path: `${saida}.png` })
+      const fim = await lugar(naMesa.last().locator('.blocklyPath').first())
+      if (Math.abs(fim.y - fy + 34) > 4) throw Error(`Confira o encaixe de ${passo.nome}`)
+    }
+    if (passo.medir) {
+      const volta = p.locator(`${MESA} g.sz_cv_repetir:not(.blocklyFlyout *)`).first()
+      pecas[`repetir-${passo.medir}`] = await soEle(p, volta)
+      pecas[`numero-${passo.medir}`] = await lugar(volta.locator('.blocklyDropdownField').first())
+    }
     pecas.entrada ??= await lugar(naMesa.last().locator('.blocklyPath').first())
     pecas[`bloco-${passo.nome}-${passo.bloco}`] = await soEle(p, naMesa.last())
   }

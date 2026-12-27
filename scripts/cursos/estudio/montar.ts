@@ -152,6 +152,12 @@ export async function montar(id: string, plan?: Plan, previousDir?: string) {
       source = source.replace(body, () => body + '<g data-part="salto">')
       source = source.replace(/<\/g>(\s*<\/svg>)/, '</g></g>$1')
     }
+    if (plan?.r.gestos.some((g) => g.ator === who && g.pose === 'passo-e-volta')) {
+      // A sombra acompanha o centro de gravidade. As pernas giram em torno dos quadris.
+      source = source
+        .replace(/<svg[^>]*>/, '$&<g data-part="danca">')
+        .replace('</svg>', '</g></svg>')
+    }
     source = comRostos(
       source,
       who,
@@ -495,6 +501,47 @@ export async function montar(id: string, plan?: Plan, previousDir?: string) {
         ...(event.seconds ? ([[t + event.seconds, 0.05]] as Key[]) : []),
         [t + (event.seconds ?? 0) + 0.115, 1],
       ])
+    if (event.pose === 'passo-e-volta') {
+      // Abre, junta, respira e inverte a perna que conduz o passo.
+      const frames = (v: number[]): Key[] => v.map((x, i) => [t + (event.seconds! * i) / 10, x])
+      const corpo = node(who + '-danca')
+      key(corpo.id, 'x', frames([0, 14, 46, 78, 92, 92, 78, 46, 14, 0, 0]))
+      key(corpo.id, 'y', frames([0, 3, 5, 3, 0, 0, 3, 5, 3, 0, 0]))
+      for (const lado of ['d', 'e']) {
+        const sinal = lado === 'd' ? 1 : -1
+        const coxa = node(who + '-coxa-' + lado)
+        const quadril = coxa.attrs.transform?.match(/^translate\(([\d.]+) ([\d.]+)\)$/)
+        if (!quadril) throw Error('Confira o pivô de ' + who + ' na perna ' + lado)
+        coxa.transform.px = Number(quadril[1])
+        coxa.transform.py = Number(quadril[2])
+        key(
+          coxa.id,
+          'rotation',
+          frames([
+            0,
+            sinal > 0 ? -8 : 3,
+            -10 * sinal,
+            sinal > 0 ? -3 : 8,
+            0,
+            0,
+            sinal > 0 ? -3 : 8,
+            -10 * sinal,
+            sinal > 0 ? -8 : 3,
+            0,
+            0,
+          ]),
+        )
+        key(
+          coxa.id,
+          'sy',
+          frames(
+            sinal > 0
+              ? [1, 0.93, 1, 1, 1, 1, 1, 1, 0.93, 1, 1]
+              : [1, 1, 1, 0.93, 1, 1, 0.93, 1, 1, 1, 1],
+          ),
+        )
+      }
+    }
     if (event.pose === 'pular') {
       // Parábola em trechos de dois quadros, como o pulo do gato: ninguém para no alto.
       const air = 0.5,
@@ -563,7 +610,10 @@ export async function montar(id: string, plan?: Plan, previousDir?: string) {
         fromLift = false
       for (const event of gestures.filter((e) => e.actor === person).sort((a, b) => a.at - b.at)) {
         const t = event.at
-        if (ehRosto(event.pose) || ['olhar', 'piscar', 'surpresa', 'pensar'].includes(event.pose))
+        if (
+          ehRosto(event.pose) ||
+          ['olhar', 'piscar', 'surpresa', 'pensar', 'passo-e-volta'].includes(event.pose)
+        )
           continue
         if (event.pose === 'telhado' || roof) {
           const raise = !roof

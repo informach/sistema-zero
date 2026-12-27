@@ -1,0 +1,294 @@
+{
+  "version": 5,
+  "courseSlug": "matematica-olimpica-construtor",
+  "lessonSlug": "matematica-olimpica-construtor-09-que-conta-resolve",
+  "title": "Que conta resolve?",
+  "blocks": [
+    {
+      "key": "video-9-ideia",
+      "plannedVideo": "Título: Desenhe a história\n\nFala integral e direção visual no roteiro 09-que-conta-resolve.roteiro.md, Parte 1."
+    },
+    {
+      "key": "video-9-ideia-1",
+      "plannedVideo": "Título: Deixar a conta fácil\n\nFala integral e direção visual no roteiro 09-que-conta-resolve.roteiro.md, Parte 2."
+    },
+    {
+      "key": "faca-voce",
+      "content": {
+        "kind": "interactive",
+        "title": "Faça você",
+        "instructions": "Agora é a sua vez: faça como no vídeo e depois um caso novo.",
+        "hints": [],
+        "required": true,
+        "activity": {
+          "type": "faisca-game",
+          "momentos": [
+            {
+              "key": "como-no-video",
+              "title": "Como no vídeo",
+              "rever": "No vídeo: desenhe a história antes de escolher a conta.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Ligue cada história à conta que resolve.",
+                "hints": [
+                  "Pense na cena: junta, tira, forma grupos ou reparte?",
+                  "Leia quem tem mais antes de escolher."
+                ],
+                "config": {
+                  "mechanic": "aula_con_ano",
+                  "tema": "#0b7a54",
+                  "quadro": {
+                    "tipo": "ligar",
+                    "esquerda": [
+                      "Debinha tem 30 figurinhas, 12 a mais que Dedé. Quantas Dedé tem?",
+                      "Júlio tinha 30 selos e ganhou 12. Quantos ele tem agora?",
+                      "São 5 caixas com 12 lápis em cada uma. Quantos lápis?",
+                      "As 30 fotos vão para 5 páginas iguais. Quantas em cada uma?"
+                    ],
+                    "direita": ["30 + 12", "30 − 12", "5 × 12", "30 ÷ 5"],
+                    "unico": true
+                  },
+                  "painel": {
+                    "titulo": "Agora calcule",
+                    "linhas": ["Dedé tem [] figurinhas."]
+                  },
+                  "lacunas": [
+                    {
+                      "max": 3
+                    }
+                  ],
+                  "pede": "Volte à primeira história. Quantas figurinhas Dedé tem?",
+                  "plano": ["Ligar à conta", "Calcular"]
+                },
+                "solution": {
+                  "mechanic": "aula_con_ano",
+                  "certo": [1, 0, 2, 3],
+                  "porItem": [
+                    "Debinha é quem tem mais. Dedé tem 12 a menos que ela.",
+                    "Ele ganhou: os selos dele aumentaram.",
+                    "São grupos iguais: 12, 5 vezes.",
+                    "As fotos se repartem em 5 partes iguais."
+                  ],
+                  "acerto": "Cada história achou a sua conta.",
+                  "registro": [
+                    {
+                      "certo": 18,
+                      "erros": [
+                        {
+                          "valor": 42,
+                          "fala": "Com 42 Dedé teria mais que Debinha. É ela quem tem 12 a mais."
+                        }
+                      ],
+                      "outro": "Tire 12 de 30."
+                    }
+                  ],
+                  "explanation": "Isso! 30 − 12 = 18. A palavra mais estava lá, mas a conta era de menos."
+                }
+              }
+            },
+            {
+              "key": "outro-caso",
+              "title": "Agora outro caso",
+              "rever": "No vídeo: trocar a ordem dos números não muda o resultado da multiplicação.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Faça 25 × 7 × 4 do jeito fácil: toque nos dois números para juntar primeiro.",
+                "hints": ["Procure dois números que juntos dão 100."],
+                "config": {
+                  "mechanic": "aula_con_ano",
+                  "tema": "#0b7a54",
+                  "quadro": {
+                    "tipo": "juntar",
+                    "op": "×",
+                    "numeros": [25, 7, 4],
+                    "par": [0, 2]
+                  },
+                  "painel": {
+                    "titulo": "A conta",
+                    "linhas": ["25 × 7 × 4", "= []"]
+                  },
+                  "lacunas": [
+                    {
+                      "max": 4
+                    }
+                  ],
+                  "pede": "Agora multiplique pelo número que ficou.",
+                  "plano": ["Juntar os fáceis", "Terminar a conta"]
+                },
+                "solution": {
+                  "mechanic": "aula_con_ano",
+                  "acerto": "25 × 4 = 100. Bem mais fácil!",
+                  "registro": [
+                    {
+                      "certo": 700,
+                      "erros": [
+                        {
+                          "valor": 100,
+                          "fala": "100 é só 25 × 4. Falta multiplicar por 7."
+                        },
+                        {
+                          "valor": 107,
+                          "fala": "É vezes 7, e não mais 7."
+                        },
+                        {
+                          "valor": 175,
+                          "fala": "175 é 25 × 7. Falta multiplicar por 4."
+                        }
+                      ],
+                      "outro": "Faça 100 × 7."
+                    }
+                  ],
+                  "explanation": "700! Juntando 25 e 4 primeiro, dá para fazer de cabeça."
+                }
+              }
+            },
+            {
+              "key": "crie-o-seu",
+              "title": "Agora crie o seu",
+              "rever": "No vídeo: na multiplicação, todos os grupos têm a mesma quantidade.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Invente uma história que combine com 6 × 8. Toque em cada espaço.",
+                "hints": ["Um número diz quantos grupos. O outro diz quantos há em cada grupo."],
+                "config": {
+                  "mechanic": "aula_con_ano",
+                  "tema": "#0b7a54",
+                  "quadro": {
+                    "tipo": "inventar",
+                    "partes": [
+                      {
+                        "opcoes": ["Zappy", "Dedé", "Debinha"]
+                      },
+                      {
+                        "texto": "encheu"
+                      },
+                      {
+                        "numero": {
+                          "min": 2,
+                          "max": 12,
+                          "passo": 1
+                        }
+                      },
+                      {
+                        "opcoes": ["caixas", "sacolas", "prateleiras"]
+                      },
+                      {
+                        "texto": "com"
+                      },
+                      {
+                        "numero": {
+                          "min": 2,
+                          "max": 12,
+                          "passo": 1
+                        }
+                      },
+                      {
+                        "opcoes": ["livros", "laranjas", "bolinhas"]
+                      },
+                      {
+                        "texto": "em cada uma."
+                      }
+                    ],
+                    "conta": {
+                      "op": "×",
+                      "a": 0,
+                      "b": 1,
+                      "pede": [6, 8]
+                    }
+                  },
+                  "painel": {
+                    "titulo": "A conta",
+                    "linhas": ["6 × 8 = []"]
+                  },
+                  "lacunas": [
+                    {
+                      "max": 3,
+                      "daConta": true
+                    }
+                  ],
+                  "pede": "Resolva a sua história. Quantos são ao todo?",
+                  "plano": ["Inventar a história", "Resolver"]
+                },
+                "solution": {
+                  "mechanic": "aula_con_ano",
+                  "acerto": "A história combina com 6 × 8.",
+                  "registro": [
+                    {
+                      "outro": "Some 6 grupos de 8, ou faça 5 × 8 e ponha mais 8."
+                    }
+                  ],
+                  "explanation": "48! Você inventou uma história de grupos iguais."
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "key": "video-9-conferir",
+      "plannedVideo": "Título: Olho no engano: escolher pela palavra\n\nFala integral e direção visual no roteiro 09-que-conta-resolve.roteiro.md, Parte 3."
+    }
+  ],
+  "sections": [
+    {
+      "key": "ideia",
+      "title": "Desenhe a história",
+      "objective": "Escolher a conta pelo desenho da história, e não por uma palavra, e mudar a ordem dos números de uma multiplicação para a conta ficar fácil.",
+      "intent": "explanation",
+      "blockKeys": ["video-9-ideia"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-9-ideia"]
+      }
+    },
+    {
+      "key": "ideia-1",
+      "title": "Deixar a conta fácil",
+      "objective": "Escolher a conta pelo desenho da história, e não por uma palavra, e mudar a ordem dos números de uma multiplicação para a conta ficar fácil.",
+      "intent": "explanation",
+      "blockKeys": ["video-9-ideia-1"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-9-ideia-1"]
+      }
+    },
+    {
+      "key": "faca-voce",
+      "title": "Faça você",
+      "objective": "Escolher a conta pelo desenho da história, e não por uma palavra, e mudar a ordem dos números de uma multiplicação para a conta ficar fácil.",
+      "intent": "application",
+      "blockKeys": ["faca-voce"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["faca-voce"]
+      }
+    },
+    {
+      "key": "conferir",
+      "title": "Olho no engano: escolher pela palavra",
+      "objective": "Escolher a conta pelo desenho da história, e não por uma palavra, e mudar a ordem dos números de uma multiplicação para a conta ficar fácil.",
+      "intent": "explanation",
+      "blockKeys": ["video-9-conferir"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-9-conferir"]
+      }
+    }
+  ]
+}

@@ -75,9 +75,11 @@ COPY packages/members/scripts/adopt-arquipelago-gallery.ts \
 COPY packages/members/scripts/initialize-activity-demo-private.ts \
      packages/members/scripts/activity-demo-private-context.ts ./packages/members/scripts/
 COPY packages/members/scripts/publish-course.ts ./packages/members/scripts/
-# Prévia de hospedagem do Mural, chamada manualmente com as duas conexões em modo de leitura.
-COPY packages/members/scripts/preview-hosting-rule.ts ./packages/members/scripts/
-COPY scripts/multiplayer/preview-hosting-rule.ts ./scripts/multiplayer/
+# Prévia de hospedagem do Mural (MP-28) e plano/conferência da virada (MP-61), chamados
+# manualmente com as duas conexões em modo de leitura.
+COPY packages/members/scripts/preview-hosting-rule.ts packages/members/scripts/hosting-rule-sources.ts \
+     packages/members/scripts/hosting-rule-migration-cli.ts ./packages/members/scripts/
+COPY scripts/multiplayer/preview-hosting-rule.ts scripts/multiplayer/hosting-rule-migration.ts ./scripts/multiplayer/
 COPY packages/members/scripts/journal-preflight.ts packages/members/scripts/journal-state.ts \
      packages/members/scripts/journal-historical-lineage.ts packages/members/scripts/journal-historical-facts.ts ./packages/members/scripts/
 COPY packages/members/scripts/journal-history ./packages/members/scripts/journal-history

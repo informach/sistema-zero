@@ -1,0 +1,269 @@
+{
+  "version": 5,
+  "courseSlug": "matematica-olimpica-construtor",
+  "lessonSlug": "matematica-olimpica-construtor-37-area-quantos-quadradinhos-cobrem",
+  "title": "Área: quantos quadradinhos cobrem",
+  "blocks": [
+    {
+      "key": "video-37-ideia",
+      "plannedVideo": "Título: Linhas iguais e metades\n\nFala integral e direção visual no roteiro 37-area-quantos-quadradinhos-cobrem.roteiro.md, Parte 1."
+    },
+    {
+      "key": "video-37-ideia-1",
+      "plannedVideo": "Título: Primeiro o todo, depois o pedaço\n\nFala integral e direção visual no roteiro 37-area-quantos-quadradinhos-cobrem.roteiro.md, Parte 2."
+    },
+    {
+      "key": "faca-voce",
+      "content": {
+        "kind": "interactive",
+        "title": "Faça você",
+        "instructions": "Agora é a sua vez: faça como no vídeo e depois um caso novo.",
+        "hints": [],
+        "required": true,
+        "activity": {
+          "type": "faisca-game",
+          "momentos": [
+            {
+              "key": "como-no-video",
+              "title": "Como no vídeo",
+              "rever": "No vídeo: a área é quantos quadradinhos cobrem a figura por dentro.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Quantos quadradinhos tem o retângulo todo? Complete o registro.",
+                "hints": ["Conte os quadradinhos de uma linha. Quantas linhas iguais a ela há?"],
+                "config": {
+                  "mechanic": "aula_con_area",
+                  "momento": 1,
+                  "colunas": 7,
+                  "linhas": 5,
+                  "pedaco": {
+                    "x": 4,
+                    "y": 0,
+                    "w": 3,
+                    "h": 2
+                  },
+                  "contas": ["total", "sobra"],
+                  "registro": [2, 2],
+                  "plano": ["Área toda", "Tirar o pedaço", "O que sobra"],
+                  "tema": "#6637ca"
+                },
+                "solution": {
+                  "mechanic": "aula_con_area",
+                  "lacunas": [
+                    {
+                      "certo": 35,
+                      "erros": [
+                        {
+                          "valor": 12,
+                          "fala": "Somar os lados não conta os quadradinhos. Conte as linhas."
+                        }
+                      ],
+                      "outro": "Conte quantas linhas há e quantos quadradinhos cabem em cada uma."
+                    },
+                    {
+                      "certo": 29,
+                      "erros": [
+                        {
+                          "valor": 35,
+                          "fala": "35 era antes de tirar."
+                        }
+                      ],
+                      "outro": "Confira: a área toda menos os quadradinhos do pedaço."
+                    }
+                  ],
+                  "proximos": ["Isso, 35! Agora tire o pedaço: arraste para fora ou toque nele."],
+                  "diminui": "Tirar diminui. O pedaço saiu do retângulo.",
+                  "explanation": "Isso! A área toda é 35. Tirando 6, sobram 29 quadradinhos."
+                }
+              }
+            },
+            {
+              "key": "outro-caso",
+              "title": "Agora outro caso",
+              "rever": "No vídeo: duas metades de quadradinho valem um inteiro.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Esta figura tem metades de quadradinho. Toque em duas metades para juntar.",
+                "hints": ["Duas metades fazem um quadradinho inteiro."],
+                "config": {
+                  "mechanic": "aula_con_ano",
+                  "tema": "#6637ca",
+                  "quadro": {
+                    "tipo": "metades",
+                    "colunas": 8,
+                    "linhas": 5,
+                    "cheias": [11, 12, 18, 19, 20, 21, 26, 27, 28, 29],
+                    "metades": [[3, 2], [4, 3], [10, 2], [13, 3]]
+                  },
+                  "painel": {
+                    "titulo": "A casinha",
+                    "linhas": ["Inteiros: []", "Das metades: []", "Área: [] quadradinhos"]
+                  },
+                  "lacunas": [
+                    {
+                      "max": 2
+                    },
+                    {
+                      "max": 2
+                    },
+                    {
+                      "max": 2
+                    }
+                  ],
+                  "pede": "Quantos quadradinhos já eram inteiros?",
+                  "plano": ["Juntar as metades", "Somar a área"]
+                },
+                "solution": {
+                  "mechanic": "aula_con_ano",
+                  "acerto": "As metades viraram inteiros.",
+                  "registro": [
+                    {
+                      "certo": 10,
+                      "outro": "Conte só os que não têm corte."
+                    },
+                    {
+                      "certo": 2,
+                      "erros": [
+                        {
+                          "valor": 4,
+                          "fala": "4 são as metades. Duas delas fazem um inteiro."
+                        }
+                      ],
+                      "outro": "Cada duas metades fazem um inteiro."
+                    },
+                    {
+                      "certo": 12,
+                      "erros": [
+                        {
+                          "valor": 14,
+                          "fala": "As metades contam juntas: 4 metades são 2 inteiros."
+                        }
+                      ],
+                      "outro": "Some os inteiros com os que vieram das metades."
+                    }
+                  ],
+                  "explanation": "Isso! 10 inteiros e mais 2 das metades: a área é 12."
+                }
+              }
+            },
+            {
+              "key": "desafio",
+              "title": "Agora um desafio",
+              "rever": "No vídeo: figuras diferentes podem ter a mesma área.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Desenhe outra figura com a mesma área deste retângulo. Ligue os pontos.",
+                "hints": ["O retângulo é de 3 por 4. Que outros lados cobrem o mesmo tanto?"],
+                "config": {
+                  "mechanic": "aula_con_ano",
+                  "tema": "#6637ca",
+                  "quadro": {
+                    "tipo": "desenhar",
+                    "colunas": 13,
+                    "linhas": 8,
+                    "pede": "area",
+                    "modelo": [[1, 2], [4, 2], [4, 6], [1, 6]],
+                    "exemplo": [[6, 2], [12, 2], [12, 4], [6, 4]]
+                  },
+                  "painel": {
+                    "titulo": "As duas figuras",
+                    "linhas": ["Cada uma cobre", "[] quadradinhos"]
+                  },
+                  "lacunas": [
+                    {
+                      "max": 2
+                    }
+                  ],
+                  "pede": "Quantos quadradinhos cada uma cobre?",
+                  "plano": ["Desenhar a figura", "Dizer a área"]
+                },
+                "solution": {
+                  "mechanic": "aula_con_ano",
+                  "acerto": "Formas diferentes, mesma área.",
+                  "registro": [
+                    {
+                      "certo": 12,
+                      "erros": [
+                        {
+                          "valor": 14,
+                          "fala": "14 é a volta do retângulo. Conte os de dentro."
+                        }
+                      ],
+                      "outro": "São 4 linhas de 3 no retângulo."
+                    }
+                  ],
+                  "explanation": "Isso! As duas cobrem 12 quadradinhos, mesmo com formas diferentes."
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "key": "video-37-conferir",
+      "plannedVideo": "Título: Olho no engano: somar os lados não dá a área\n\nFala integral e direção visual no roteiro 37-area-quantos-quadradinhos-cobrem.roteiro.md, Parte 3."
+    }
+  ],
+  "sections": [
+    {
+      "key": "ideia",
+      "title": "Linhas iguais e metades",
+      "objective": "Contar a área por linhas iguais, juntar metades de quadradinho, achar a área que sobra tirando o pedaço que saiu e reconhecer figuras diferentes com a mesma área.",
+      "intent": "explanation",
+      "blockKeys": ["video-37-ideia"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-37-ideia"]
+      }
+    },
+    {
+      "key": "ideia-1",
+      "title": "Primeiro o todo, depois o pedaço",
+      "objective": "Contar a área por linhas iguais, juntar metades de quadradinho, achar a área que sobra tirando o pedaço que saiu e reconhecer figuras diferentes com a mesma área.",
+      "intent": "explanation",
+      "blockKeys": ["video-37-ideia-1"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-37-ideia-1"]
+      }
+    },
+    {
+      "key": "faca-voce",
+      "title": "Faça você",
+      "objective": "Contar a área por linhas iguais, juntar metades de quadradinho, achar a área que sobra tirando o pedaço que saiu e reconhecer figuras diferentes com a mesma área.",
+      "intent": "application",
+      "blockKeys": ["faca-voce"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["faca-voce"]
+      }
+    },
+    {
+      "key": "conferir",
+      "title": "Olho no engano: somar os lados não dá a área",
+      "objective": "Contar a área por linhas iguais, juntar metades de quadradinho, achar a área que sobra tirando o pedaço que saiu e reconhecer figuras diferentes com a mesma área.",
+      "intent": "explanation",
+      "blockKeys": ["video-37-conferir"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-37-conferir"]
+      }
+    }
+  ]
+}

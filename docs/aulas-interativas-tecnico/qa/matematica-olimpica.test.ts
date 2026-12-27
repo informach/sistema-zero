@@ -477,7 +477,7 @@ test('explorador: cada aula tem o "Faça você" do catálogo, no lugar certo, e 
 test('construtor: cada aula tem o "Faça você" do catálogo, no lugar certo, e nenhuma pergunta de múltipla escolha', () => {
   const dir = resolve(root, 'docs/aulas-interativas/construtor/matematica-olimpica/aulas')
   const nomes = readdirSync(dir).filter((nome) => nome.endsWith('.manifesto.json'))
-  expect(nomes).toHaveLength(25)
+  expect(nomes).toHaveLength(45)
   for (const nome of nomes) {
     const numero = Number(nome.slice(0, 2))
     const manifesto = read(resolve(dir, nome))
@@ -486,15 +486,11 @@ test('construtor: cada aula tem o "Faça você" do catálogo, no lugar certo, e 
       manifesto.blocks.some((b: { content?: { kind?: string } }) => b.content?.kind === 'quiz'),
     ).toBe(false)
     const chaves = manifesto.sections.map((s: { key: string }) => s.key)
-    // Flat 2D (22/12/2026). Aulas 1–15: dois vídeos, o Faça você e o vídeo 3 (o engano comum, que
-    // fecha a aula); os vídeos 3 a 6 antigos (exemplos resolvidos) saem pelo retireBlockKeys.
-    // Aulas 16–25: dois vídeos e o Faça você.
-    if (numero <= 15) {
-      expect(chaves).toEqual(['ideia', 'ideia-1', 'faca-voce', 'conferir'])
-      expect(manifesto.retireBlockKeys).toEqual(
-        expect.arrayContaining([2, 3, 4, 5].map((k) => `video-${numero}-ideia-${k}`)),
-      )
-    } else expect(chaves).toEqual(['ideia', 'aplicar', 'faca-voce'])
+    // As 45 aulas de 27/12/2026: duas ou três ideias, o Faça você e o "Olho no engano", que fecha a aula.
+    const ideias = [31, 33, 40].includes(numero)
+      ? ['ideia', 'ideia-1', 'ideia-2']
+      : ['ideia', 'ideia-1']
+    expect(chaves).toEqual([...ideias, 'faca-voce', 'conferir'])
   }
 })
 

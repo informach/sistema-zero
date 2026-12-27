@@ -1,0 +1,229 @@
+{
+  "version": 5,
+  "courseSlug": "matematica-olimpica-construtor",
+  "lessonSlug": "matematica-olimpica-construtor-17-fracoes-na-reta",
+  "title": "Frações na reta",
+  "blocks": [
+    {
+      "key": "video-17-ideia",
+      "plannedVideo": "Título: A pista cortada em partes iguais\n\nFala integral e direção visual no roteiro 17-fracoes-na-reta.roteiro.md, Parte 1."
+    },
+    {
+      "key": "video-17-ideia-1",
+      "plannedVideo": "Título: Dividir tortas e passar do inteiro\n\nFala integral e direção visual no roteiro 17-fracoes-na-reta.roteiro.md, Parte 2."
+    },
+    {
+      "key": "faca-voce",
+      "content": {
+        "kind": "interactive",
+        "title": "Faça você",
+        "instructions": "Agora é a sua vez: faça como no vídeo e depois um caso novo.",
+        "hints": [],
+        "required": true,
+        "activity": {
+          "type": "faisca-game",
+          "momentos": [
+            {
+              "key": "como-no-video",
+              "title": "Como no vídeo",
+              "rever": "No vídeo: quanto mais partes, menor é cada uma.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Leve cada bandeira ao lugar da fração. Escolha primeiro o corte da reta.",
+                "hints": [
+                  "O número de baixo diz em quantas partes cortar do 0 ao 1.",
+                  "O número de cima diz quantas partes andar."
+                ],
+                "config": {
+                  "mechanic": "aula_con_ano",
+                  "tema": "#b5470a",
+                  "quadro": {
+                    "tipo": "posicoes",
+                    "desenho": "reta",
+                    "de": 0,
+                    "ate": 2,
+                    "linhas": [
+                      {
+                        "rotulo": "1/10",
+                        "n": 1,
+                        "d": 10,
+                        "cortes": [2, 4, 10]
+                      },
+                      {
+                        "rotulo": "3/4",
+                        "n": 3,
+                        "d": 4,
+                        "cortes": [2, 4, 10]
+                      },
+                      {
+                        "rotulo": "5/4",
+                        "n": 5,
+                        "d": 4,
+                        "cortes": [2, 4, 10]
+                      }
+                    ]
+                  },
+                  "painel": {
+                    "titulo": "As bandeiras",
+                    "linhas": ["1/10, 3/4 e 5/4", "Uma delas passa do 1."]
+                  },
+                  "depois": {
+                    "pergunta": "Qual é o maior pedaço: 1/6 ou 1/8?",
+                    "cartas": [
+                      "1/8, porque 8 é maior que 6",
+                      "1/6, porque são menos partes",
+                      "São iguais"
+                    ]
+                  },
+                  "plano": ["Pôr as bandeiras", "Comparar pedaços"]
+                },
+                "solution": {
+                  "mechanic": "aula_con_ano",
+                  "acerto": "As três bandeiras estão no lugar.",
+                  "depois": {
+                    "certa": 1,
+                    "porques": [
+                      "Cortar em 8 faz pedaços menores do que cortar em 6.",
+                      "",
+                      "O inteiro é o mesmo, mas um foi cortado em mais partes."
+                    ]
+                  },
+                  "explanation": "Isso! Quanto mais partes, menor é cada uma. E 5/4 passou de um inteiro."
+                }
+              }
+            },
+            {
+              "key": "outro-caso",
+              "title": "Agora outro caso",
+              "rever": "No vídeo: corte cada inteiro no número de amigos e dê uma fatia de cada.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "São 3 pizzas para 4 amigos. Escolha o corte e dê a mesma quantidade a cada um.",
+                "hints": ["O corte precisa dar fatias para todos, sem sobrar."],
+                "config": {
+                  "mechanic": "aula_con_ano",
+                  "tema": "#b5470a",
+                  "quadro": {
+                    "tipo": "pizzas",
+                    "inteiros": 3,
+                    "pessoas": 4,
+                    "cortes": [2, 3, 4]
+                  },
+                  "painel": {
+                    "titulo": "Cada amigo ganha",
+                    "linhas": ["[] fatias.", "Cada pizza foi cortada", "em [] partes."]
+                  },
+                  "lacunas": [
+                    {
+                      "max": 2
+                    },
+                    {
+                      "max": 2
+                    }
+                  ],
+                  "pede": "Quantas fatias cada amigo ganhou?",
+                  "plano": ["Cortar e repartir", "Escrever a fração"]
+                },
+                "solution": {
+                  "mechanic": "aula_con_ano",
+                  "acerto": "Todos ganharam a mesma quantidade.",
+                  "registro": [
+                    {
+                      "certo": 3,
+                      "erros": [
+                        {
+                          "valor": 12,
+                          "fala": "12 são todas as fatias. Conte as de um amigo só."
+                        }
+                      ],
+                      "outro": "Conte as fatias no prato de um amigo."
+                    },
+                    {
+                      "certo": 4,
+                      "erros": [
+                        {
+                          "valor": 12,
+                          "fala": "Cada pizza foi cortada em quantas partes? Olhe uma só."
+                        },
+                        {
+                          "valor": 3,
+                          "fala": "3 são as pizzas. Em quantas partes cada uma foi cortada?"
+                        }
+                      ],
+                      "outro": "Em quantas partes cada pizza foi cortada?"
+                    }
+                  ],
+                  "explanation": "Isso! 3 fatias de um quarto: cada amigo ganha 3/4 de pizza."
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "key": "video-17-conferir",
+      "plannedVideo": "Título: Olho no engano: número maior embaixo, pedaço maior?\n\nFala integral e direção visual no roteiro 17-fracoes-na-reta.roteiro.md, Parte 3."
+    }
+  ],
+  "sections": [
+    {
+      "key": "ideia",
+      "title": "A pista cortada em partes iguais",
+      "objective": "Pôr frações na reta cortando cada inteiro em partes iguais, comparar pedaços do mesmo inteiro e escrever uma divisão como fração, inclusive quando ela passa de um inteiro.",
+      "intent": "explanation",
+      "blockKeys": ["video-17-ideia"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-17-ideia"]
+      }
+    },
+    {
+      "key": "ideia-1",
+      "title": "Dividir tortas e passar do inteiro",
+      "objective": "Pôr frações na reta cortando cada inteiro em partes iguais, comparar pedaços do mesmo inteiro e escrever uma divisão como fração, inclusive quando ela passa de um inteiro.",
+      "intent": "explanation",
+      "blockKeys": ["video-17-ideia-1"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-17-ideia-1"]
+      }
+    },
+    {
+      "key": "faca-voce",
+      "title": "Faça você",
+      "objective": "Pôr frações na reta cortando cada inteiro em partes iguais, comparar pedaços do mesmo inteiro e escrever uma divisão como fração, inclusive quando ela passa de um inteiro.",
+      "intent": "application",
+      "blockKeys": ["faca-voce"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["faca-voce"]
+      }
+    },
+    {
+      "key": "conferir",
+      "title": "Olho no engano: número maior embaixo, pedaço maior?",
+      "objective": "Pôr frações na reta cortando cada inteiro em partes iguais, comparar pedaços do mesmo inteiro e escrever uma divisão como fração, inclusive quando ela passa de um inteiro.",
+      "intent": "explanation",
+      "blockKeys": ["video-17-conferir"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-17-conferir"]
+      }
+    }
+  ]
+}

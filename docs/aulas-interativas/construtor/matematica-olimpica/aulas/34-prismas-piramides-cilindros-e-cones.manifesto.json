@@ -1,0 +1,225 @@
+{
+  "version": 5,
+  "courseSlug": "matematica-olimpica-construtor",
+  "lessonSlug": "matematica-olimpica-construtor-34-prismas-piramides-cilindros-e-cones",
+  "title": "Prismas, pirâmides, cilindros e cones",
+  "blocks": [
+    {
+      "key": "video-34-ideia",
+      "plannedVideo": "Título: Faces, arestas e vértices\n\nFala integral e direção visual no roteiro 34-prismas-piramides-cilindros-e-cones.roteiro.md, Parte 1."
+    },
+    {
+      "key": "video-34-ideia-1",
+      "plannedVideo": "Título: O sólido aberto e o nome da base\n\nFala integral e direção visual no roteiro 34-prismas-piramides-cilindros-e-cones.roteiro.md, Parte 2."
+    },
+    {
+      "key": "faca-voce",
+      "content": {
+        "kind": "interactive",
+        "title": "Faça você",
+        "instructions": "Agora é a sua vez: faça como no vídeo e depois um caso novo.",
+        "hints": [],
+        "required": true,
+        "activity": {
+          "type": "faisca-game",
+          "momentos": [
+            {
+              "key": "como-no-video",
+              "title": "Como no vídeo",
+              "rever": "No vídeo: gire o sólido para contar também as faces de trás.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Gire o sólido e toque em cada face, até nas que ficam atrás.",
+                "hints": ["Use os botões de girar. Face marcada ganha um número."],
+                "config": {
+                  "mechanic": "aula_con_ano",
+                  "tema": "#0b7a54",
+                  "quadro": {
+                    "tipo": "solido",
+                    "forma": "prisma3"
+                  },
+                  "painel": {
+                    "titulo": "O sólido",
+                    "linhas": ["Faces: []", "Arestas: []", "Vértices: []"]
+                  },
+                  "lacunas": [
+                    {
+                      "max": 2
+                    },
+                    {
+                      "max": 2
+                    },
+                    {
+                      "max": 2
+                    }
+                  ],
+                  "pede": "Quantas faces você marcou?",
+                  "depois": {
+                    "pergunta": "Que sólido é esse? Olhe para as duas bases.",
+                    "cartas": ["Pirâmide de base triangular", "Prisma de base triangular", "Cubo"]
+                  },
+                  "plano": ["Marcar as faces", "Contar o resto", "Dar o nome"]
+                },
+                "solution": {
+                  "mechanic": "aula_con_ano",
+                  "acerto": "Todas as faces têm número.",
+                  "registro": [
+                    {
+                      "certo": 5,
+                      "outro": "Veja o maior número que apareceu nas faces."
+                    },
+                    {
+                      "certo": 9,
+                      "erros": [
+                        {
+                          "valor": 6,
+                          "fala": "Faltaram as três que ligam as duas bases."
+                        },
+                        {
+                          "valor": 5,
+                          "fala": "Essas são as faces. A aresta é a linha onde duas faces se encontram."
+                        }
+                      ],
+                      "outro": "Conte 3 numa base, 3 na outra e as que ligam as duas."
+                    },
+                    {
+                      "certo": 6,
+                      "erros": [
+                        {
+                          "valor": 3,
+                          "fala": "Esses são os de uma base. A outra também tem."
+                        }
+                      ],
+                      "outro": "Vértice é a ponta. Conte as pontas das duas bases."
+                    }
+                  ],
+                  "depois": {
+                    "certa": 1,
+                    "porques": [
+                      "A pirâmide termina numa ponta só. Este tem duas bases iguais.",
+                      "",
+                      "O cubo tem seis faces quadradas."
+                    ]
+                  },
+                  "explanation": "Isso! Prisma de base triangular: 5 faces, 9 arestas e 6 vértices."
+                }
+              }
+            },
+            {
+              "key": "outro-caso",
+              "title": "Agora outro caso",
+              "rever": "No vídeo: seis quadrados não bastam: ao dobrar, cada face precisa do seu lugar.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Qual destes moldes fecha um cubo? Escolha um e toque em Dobrar.",
+                "hints": ["Imagine a fileira dando a volta. Onde ficam as duas tampas?"],
+                "config": {
+                  "mechanic": "aula_con_ano",
+                  "tema": "#0b7a54",
+                  "quadro": {
+                    "tipo": "moldes",
+                    "moldes": [
+                      [[0, 1], [1, 1], [2, 1], [3, 1], [1, 0], [2, 0]],
+                      [[0, 1], [1, 1], [2, 1], [3, 1], [1, 0], [2, 2]],
+                      [[0, 0], [1, 0], [2, 0], [0, 1], [1, 1], [2, 1]]
+                    ]
+                  },
+                  "painel": {
+                    "titulo": "Os moldes",
+                    "linhas": ["Todos têm 6 quadrados.", "Só um fecha."]
+                  },
+                  "depois": {
+                    "pergunta": "Por que os outros não fecham?",
+                    "cartas": [
+                      "Têm quadrados de menos",
+                      "Duas faces caem no mesmo lugar",
+                      "Os quadrados são grandes demais"
+                    ]
+                  },
+                  "plano": ["Dobrar os moldes", "Dizer por quê"]
+                },
+                "solution": {
+                  "mechanic": "aula_con_ano",
+                  "acerto": "Esse fechou.",
+                  "depois": {
+                    "certa": 1,
+                    "porques": [
+                      "Conte: todos têm seis quadrados.",
+                      "",
+                      "Os quadrados são todos do mesmo tamanho. Dobre outro molde e veja."
+                    ]
+                  },
+                  "explanation": "Isso! Quando duas faces caem juntas, sobra um buraco do outro lado."
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "key": "video-34-conferir",
+      "plannedVideo": "Título: Olho no engano: seis quadrados podem não fechar\n\nFala integral e direção visual no roteiro 34-prismas-piramides-cilindros-e-cones.roteiro.md, Parte 3."
+    }
+  ],
+  "sections": [
+    {
+      "key": "ideia",
+      "title": "Faces, arestas e vértices",
+      "objective": "Contar faces, arestas e vértices de um sólido, girando para ver as partes escondidas, reconhecer prismas, pirâmides, cilindros e cones e dizer se um molde fecha um cubo.",
+      "intent": "explanation",
+      "blockKeys": ["video-34-ideia"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-34-ideia"]
+      }
+    },
+    {
+      "key": "ideia-1",
+      "title": "O sólido aberto e o nome da base",
+      "objective": "Contar faces, arestas e vértices de um sólido, girando para ver as partes escondidas, reconhecer prismas, pirâmides, cilindros e cones e dizer se um molde fecha um cubo.",
+      "intent": "explanation",
+      "blockKeys": ["video-34-ideia-1"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-34-ideia-1"]
+      }
+    },
+    {
+      "key": "faca-voce",
+      "title": "Faça você",
+      "objective": "Contar faces, arestas e vértices de um sólido, girando para ver as partes escondidas, reconhecer prismas, pirâmides, cilindros e cones e dizer se um molde fecha um cubo.",
+      "intent": "application",
+      "blockKeys": ["faca-voce"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["faca-voce"]
+      }
+    },
+    {
+      "key": "conferir",
+      "title": "Olho no engano: seis quadrados podem não fechar",
+      "objective": "Contar faces, arestas e vértices de um sólido, girando para ver as partes escondidas, reconhecer prismas, pirâmides, cilindros e cones e dizer se um molde fecha um cubo.",
+      "intent": "explanation",
+      "blockKeys": ["video-34-conferir"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-34-conferir"]
+      }
+    }
+  ]
+}

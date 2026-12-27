@@ -1,0 +1,234 @@
+{
+  "version": 5,
+  "courseSlug": "matematica-olimpica-construtor",
+  "lessonSlug": "matematica-olimpica-construtor-32-espelhar-e-deslizar",
+  "title": "Espelhar e deslizar",
+  "blocks": [
+    {
+      "key": "video-32-ideia",
+      "plannedVideo": "Título: A outra metade no espelho\n\nFala integral e direção visual no roteiro 32-espelhar-e-deslizar.roteiro.md, Parte 1."
+    },
+    {
+      "key": "video-32-ideia-1",
+      "plannedVideo": "Título: Deslizar sem girar\n\nFala integral e direção visual no roteiro 32-espelhar-e-deslizar.roteiro.md, Parte 2."
+    },
+    {
+      "key": "faca-voce",
+      "content": {
+        "kind": "interactive",
+        "title": "Faça você",
+        "instructions": "Agora é a sua vez: faça como no vídeo e depois um caso novo.",
+        "hints": [],
+        "required": true,
+        "activity": {
+          "type": "faisca-game",
+          "momentos": [
+            {
+              "key": "como-no-video",
+              "title": "Como no vídeo",
+              "rever": "No vídeo: cada casa fica do outro lado com a mesma distância do espelho.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Complete a borboleta do outro lado do espelho, casa por casa.",
+                "hints": ["Conte quantas casas separam cada quadradinho da linha do espelho."],
+                "config": {
+                  "mechanic": "aula_con_ano",
+                  "tema": "#0b7a54",
+                  "quadro": {
+                    "tipo": "ano",
+                    "quadro": {
+                      "tipo": "malha",
+                      "modo": "espelho",
+                      "colunas": 8,
+                      "linhas": 5,
+                      "eixo": "v",
+                      "modelo": [0, 1, 8, 9, 10, 11, 18, 19, 25, 26, 27, 33, 34]
+                    }
+                  },
+                  "painel": {
+                    "titulo": "O espelho",
+                    "linhas": ["A linha do meio é o espelho."]
+                  },
+                  "depois": {
+                    "pergunta": "Uma casa encostada no espelho. Onde fica a do outro lado?",
+                    "cartas": [
+                      "Encostada no espelho também",
+                      "Na beirada da malha",
+                      "Do mesmo lado"
+                    ]
+                  },
+                  "plano": ["Completar o desenho", "Dizer a regra"]
+                },
+                "solution": {
+                  "mechanic": "aula_con_ano",
+                  "acerto": "A borboleta tem as duas asas.",
+                  "depois": {
+                    "certa": 0,
+                    "porques": [
+                      "",
+                      "Isso seria copiar para o lado. No espelho, o desenho vira.",
+                      "O espelho leva cada casa para o outro lado da linha."
+                    ]
+                  },
+                  "explanation": "Isso! Perto do espelho de um lado, perto do espelho do outro."
+                }
+              }
+            },
+            {
+              "key": "outro-caso",
+              "title": "Agora outro caso",
+              "rever": "No vídeo: ao deslizar, a figura muda de lugar, sem girar e sem virar.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Deslize a figura: 4 casas para a direita e 1 para baixo.",
+                "hints": ["Escolha um quadradinho e ande com ele. Os outros vão junto."],
+                "config": {
+                  "mechanic": "aula_con_ano",
+                  "tema": "#0b7a54",
+                  "quadro": {
+                    "tipo": "ano",
+                    "quadro": {
+                      "tipo": "malha",
+                      "modo": "deslizar",
+                      "colunas": 9,
+                      "linhas": 5,
+                      "modelo": [10, 19, 28, 29],
+                      "desloca": [4, 1]
+                    }
+                  },
+                  "painel": {
+                    "titulo": "O deslize",
+                    "linhas": ["4 para a direita", "1 para baixo"]
+                  },
+                  "depois": {
+                    "pergunta": "O que mudou na figura?",
+                    "cartas": ["O tamanho dos lados", "Só o lugar", "O lado para onde ela olha"]
+                  },
+                  "plano": ["Deslizar a figura", "Dizer o que mudou"]
+                },
+                "solution": {
+                  "mechanic": "aula_con_ano",
+                  "acerto": "A figura chegou ao lugar.",
+                  "depois": {
+                    "certa": 1,
+                    "porques": [
+                      "Conte os quadradinhos: são os mesmos de antes.",
+                      "",
+                      "Ela continua virada para o mesmo lado. Compare as duas."
+                    ]
+                  },
+                  "explanation": "Só o lugar! Os lados e os cantos continuam iguais."
+                }
+              }
+            },
+            {
+              "key": "desafio",
+              "title": "Agora um desafio",
+              "rever": "No vídeo: quem espelha fica virado, e quem desliza continua olhando para o mesmo lado.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Veja o antes e o depois de cada bandeira. Ela espelhou ou deslizou?",
+                "hints": ["Siga a ponta da bandeira: ela aponta para o mesmo lado?"],
+                "config": {
+                  "mechanic": "aula_con_ano",
+                  "tema": "#0b7a54",
+                  "quadro": {
+                    "tipo": "movimentos",
+                    "casos": [1, 0, 1, 0]
+                  },
+                  "painel": {
+                    "titulo": "Antes e depois",
+                    "linhas": ["Olhe para a ponta da bandeira."]
+                  },
+                  "depois": {
+                    "pergunta": "O que não muda em nenhum dos dois movimentos?",
+                    "cartas": ["O lugar", "O tamanho da figura", "O lado da ponta"]
+                  },
+                  "plano": ["Dizer o movimento", "Achar o que não muda"]
+                },
+                "solution": {
+                  "mechanic": "aula_con_ano",
+                  "acerto": "Você reconheceu os quatro.",
+                  "depois": {
+                    "certa": 1,
+                    "porques": [
+                      "Nos dois casos, a figura foi para outro lugar.",
+                      "",
+                      "Na que espelhou, a ponta trocou de lado."
+                    ]
+                  },
+                  "explanation": "Isso! Espelhar e deslizar não mudam o tamanho nem os cantos."
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "key": "video-32-conferir",
+      "plannedVideo": "Título: Olho no engano: copiar para o lado não é espelhar\n\nFala integral e direção visual no roteiro 32-espelhar-e-deslizar.roteiro.md, Parte 3."
+    }
+  ],
+  "sections": [
+    {
+      "key": "ideia",
+      "title": "A outra metade no espelho",
+      "objective": "Completar um desenho pelo espelho, casa por casa, deslizar uma figura sem girar e dizer qual dos dois movimentos aconteceu.",
+      "intent": "explanation",
+      "blockKeys": ["video-32-ideia"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-32-ideia"]
+      }
+    },
+    {
+      "key": "ideia-1",
+      "title": "Deslizar sem girar",
+      "objective": "Completar um desenho pelo espelho, casa por casa, deslizar uma figura sem girar e dizer qual dos dois movimentos aconteceu.",
+      "intent": "explanation",
+      "blockKeys": ["video-32-ideia-1"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-32-ideia-1"]
+      }
+    },
+    {
+      "key": "faca-voce",
+      "title": "Faça você",
+      "objective": "Completar um desenho pelo espelho, casa por casa, deslizar uma figura sem girar e dizer qual dos dois movimentos aconteceu.",
+      "intent": "application",
+      "blockKeys": ["faca-voce"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["faca-voce"]
+      }
+    },
+    {
+      "key": "conferir",
+      "title": "Olho no engano: copiar para o lado não é espelhar",
+      "objective": "Completar um desenho pelo espelho, casa por casa, deslizar uma figura sem girar e dizer qual dos dois movimentos aconteceu.",
+      "intent": "explanation",
+      "blockKeys": ["video-32-conferir"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-32-conferir"]
+      }
+    }
+  ]
+}

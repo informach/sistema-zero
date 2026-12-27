@@ -1,0 +1,218 @@
+{
+  "version": 5,
+  "courseSlug": "matematica-olimpica-construtor",
+  "lessonSlug": "matematica-olimpica-construtor-28-dois-numeros-para-um-lugar",
+  "title": "Dois números para um lugar",
+  "blocks": [
+    {
+      "key": "video-28-ideia",
+      "plannedVideo": "Título: Primeiro para a direita, depois para cima\n\nFala integral e direção visual no roteiro 28-dois-numeros-para-um-lugar.roteiro.md, Parte 1."
+    },
+    {
+      "key": "video-28-ideia-1",
+      "plannedVideo": "Título: Mudar de um ponto para outro\n\nFala integral e direção visual no roteiro 28-dois-numeros-para-um-lugar.roteiro.md, Parte 2."
+    },
+    {
+      "key": "faca-voce",
+      "content": {
+        "kind": "interactive",
+        "title": "Faça você",
+        "instructions": "Agora é a sua vez: faça como no vídeo e depois um caso novo.",
+        "hints": [],
+        "required": true,
+        "activity": {
+          "type": "faisca-game",
+          "momentos": [
+            {
+              "key": "como-no-video",
+              "title": "Como no vídeo",
+              "rever": "No vídeo: primeiro ande para a direita, depois para cima.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Ache na malha o ponto (4, 1). Depois, o (1, 4) e o (6, 3).",
+                "hints": ["O primeiro número anda para a direita. O segundo sobe."],
+                "config": {
+                  "mechanic": "aula_con_ano",
+                  "tema": "#1b5cf3",
+                  "quadro": {
+                    "tipo": "mapa",
+                    "estilo": "pontos",
+                    "modo": "achar",
+                    "colunas": 8,
+                    "linhas": 6,
+                    "lugares": [],
+                    "pedidos": [[4, 1], [1, 4], [6, 3]]
+                  },
+                  "painel": {
+                    "titulo": "Procure",
+                    "linhas": ["1. (4, 1)", "2. (1, 4)", "3. (6, 3)"]
+                  },
+                  "depois": {
+                    "pergunta": "(4, 1) e (1, 4) usam os mesmos números. São o mesmo lugar?",
+                    "cartas": [
+                      "São, porque os números são iguais",
+                      "Não: a ordem muda o lugar",
+                      "Só às vezes"
+                    ]
+                  },
+                  "plano": ["Achar os pontos", "Comparar os pontos"]
+                },
+                "solution": {
+                  "mechanic": "aula_con_ano",
+                  "acerto": "Os três pontos estão marcados.",
+                  "depois": {
+                    "certa": 1,
+                    "porques": [
+                      "Olhe a malha: os dois pontos estão longe um do outro.",
+                      "",
+                      "Com 4 e 1 trocados, o lugar muda sempre. Olhe a malha."
+                    ]
+                  },
+                  "explanation": "Isso! O primeiro número anda para a direita e o segundo sobe."
+                }
+              }
+            },
+            {
+              "key": "outro-caso",
+              "title": "Agora outro caso",
+              "rever": "No vídeo: para mudar de lugar, conte quanto anda para a direita e quanto sobe.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Leve o robô do ponto (1, 1) ao ponto (6, 4). Ele começa olhando para cima.",
+                "hints": ["Conte quanto falta para cima e quanto falta para a direita."],
+                "config": {
+                  "mechanic": "aula_con_ano",
+                  "tema": "#1b5cf3",
+                  "quadro": {
+                    "tipo": "mapa",
+                    "estilo": "pontos",
+                    "modo": "montar",
+                    "colunas": 8,
+                    "linhas": 6,
+                    "lugares": [
+                      {
+                        "nome": "bandeira",
+                        "desenho": "bandeira",
+                        "onde": [6, 4]
+                      }
+                    ],
+                    "inicio": {
+                      "onde": [1, 1],
+                      "olha": 0
+                    },
+                    "destino": [6, 4]
+                  },
+                  "painel": {
+                    "titulo": "De (1, 1) a (6, 4)",
+                    "linhas": ["Para a direita: []", "Para cima: []"]
+                  },
+                  "lacunas": [
+                    {
+                      "max": 2
+                    },
+                    {
+                      "max": 2
+                    }
+                  ],
+                  "pede": "Quantos passos para a direita separam os dois pontos?",
+                  "plano": ["Levar o robô", "Contar os passos"]
+                },
+                "solution": {
+                  "mechanic": "aula_con_ano",
+                  "acerto": "O robô chegou ao (6, 4).",
+                  "registro": [
+                    {
+                      "certo": 5,
+                      "erros": [
+                        {
+                          "valor": 6,
+                          "fala": "O robô saiu do 1, e não do 0."
+                        }
+                      ],
+                      "outro": "Do 1 até o 6, quantos passos?"
+                    },
+                    {
+                      "certo": 3,
+                      "erros": [
+                        {
+                          "valor": 4,
+                          "fala": "O robô saiu do 1, e não do 0."
+                        }
+                      ],
+                      "outro": "Do 1 até o 4, quantos passos?"
+                    }
+                  ],
+                  "explanation": "Isso! 5 para a direita e 3 para cima levam do (1, 1) ao (6, 4)."
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "key": "video-28-conferir",
+      "plannedVideo": "Título: Olho no engano: trocar a ordem dos números\n\nFala integral e direção visual no roteiro 28-dois-numeros-para-um-lugar.roteiro.md, Parte 3."
+    }
+  ],
+  "sections": [
+    {
+      "key": "ideia",
+      "title": "Primeiro para a direita, depois para cima",
+      "objective": "Achar e escrever um ponto da malha com dois números, na ordem certa, e contar os passos que levam de um ponto a outro.",
+      "intent": "explanation",
+      "blockKeys": ["video-28-ideia"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-28-ideia"]
+      }
+    },
+    {
+      "key": "ideia-1",
+      "title": "Mudar de um ponto para outro",
+      "objective": "Achar e escrever um ponto da malha com dois números, na ordem certa, e contar os passos que levam de um ponto a outro.",
+      "intent": "explanation",
+      "blockKeys": ["video-28-ideia-1"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-28-ideia-1"]
+      }
+    },
+    {
+      "key": "faca-voce",
+      "title": "Faça você",
+      "objective": "Achar e escrever um ponto da malha com dois números, na ordem certa, e contar os passos que levam de um ponto a outro.",
+      "intent": "application",
+      "blockKeys": ["faca-voce"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["faca-voce"]
+      }
+    },
+    {
+      "key": "conferir",
+      "title": "Olho no engano: trocar a ordem dos números",
+      "objective": "Achar e escrever um ponto da malha com dois números, na ordem certa, e contar os passos que levam de um ponto a outro.",
+      "intent": "explanation",
+      "blockKeys": ["video-28-conferir"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-28-conferir"]
+      }
+    }
+  ]
+}

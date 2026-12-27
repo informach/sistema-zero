@@ -73,8 +73,10 @@ describe('a receita para explicar um bloco', () => {
         const dita = fala(metade)
         for (const b of poe(metade)) {
           const bloco = blocoDe(b)
+          // O ícone do Andar mostra duas pegadas. "Pezinhos" também identifica o próprio desenho.
+          const descricao = bloco === 'Andar' ? dita.replace(/\bpezinhos\b/g, 'pegadas') : dita
           for (const palavra of [bloco, BLOCOS[bloco].figura])
-            if (!dita.includes(palavra))
+            if (!descricao.includes(palavra))
               faltas.push(`${nome} (${m + 1}): ${bloco} sem “${palavra}”`)
         }
       }

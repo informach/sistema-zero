@@ -99,6 +99,16 @@ MP-28: a prévia somente leitura (`application/studio/hosting-rule-preview.ts`, 
 `scripts/multiplayer/preview-hosting-rule.ts` na raiz, corpo em `scripts/preview-hosting-rule.ts`) roda a
 mesma `HostedPlayService` com a regra ligada sobre cada jogo do Mural, por conexões
 `default_transaction_read_only`. Teste: `tests/unit/hosting-rule-preview.test.ts`.
+MP-61: a virada da regra (`observed` → `enforced`) não grava nada; o cuidado é a decisão. O plano
+(`application/studio/hosting-rule-migration.ts`) corta a prévia em lotes com a impressão digital de
+cada jogo e um hash; conferir um lote relê os jogos dele e devolve `PLAN_STALE` se dono, fonte,
+estado no Mural ou T + 12 meses mudaram (o recibo do lote sai do livro). A virada só está liberada
+com todos os lotes do mesmo plano conferidos na última hora. As leituras somente leitura moram em
+`scripts/hosting-rule-sources.ts` (a prévia usa as mesmas); comandos `plano`/`conferir` em
+`scripts/hosting-rule-migration-cli.ts` (raiz: `scripts/multiplayer/hosting-rule-migration.ts`) e o
+ensaio integral em `scripts/rehearse-migration.ts` (Postgres local descartável). Testes:
+`tests/unit/hosting-rule-migration.test.ts` e `tests/db/hosting-rule-migration-rehearsal.test.ts`
+(`ci-banco`, com `ACCESS_RIGHTS_TEST_DATABASE_URL`). Runbook: `docs/operacao/multiplayer/migracao.md`.
 
 ## Os modelos do Molda e as ideias do Pensa com as marcas (19/12/2026, galerias da Faísca, migration 0345)
 

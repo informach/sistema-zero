@@ -185,9 +185,13 @@ mock.module('@/server/members', () => ({
     }),
   getTeacherThreadsUnreadReadonly: () => resposta('unread', { count: 1 }),
   listCatalog: () => resposta('catalog', { courses: [{ courseId: 'c1', courseSlug: 'curso' }] }),
-  listSavedCoursesReadonly: () => resposta('saved', { courses: [{ courseId: 'c1' }] }),
+  listSavedCoursesReadonly: async () => {
+    await esperaDaLista
+    return resposta('saved', { courses: [{ courseId: 'c1' }] })
+  },
   getMyCourse: (slug: string, options?: { parents: boolean }) => {
     detalhe = { slug, parents: options?.parents }
+    aoLerDetalhe?.()
     return resposta('detail', null)
   },
   getCourseNextStepReadonly: () => resposta('nextStep', null),
@@ -346,7 +350,11 @@ async function inicio(): Promise<Home> {
 
 let cursosPais: unknown[] = []
 let detalhe: unknown
+let esperaDaLista: Promise<void> | undefined
+let aoLerDetalhe: (() => void) | undefined
 function reset() {
+  esperaDaLista = undefined
+  aoLerDetalhe = undefined
   cursosPais = []
   detalhe = null
   falhar.clear()
@@ -617,6 +625,10 @@ test('o Hub distingue bloqueio explícito, erro de sessão e indisponibilidade p
 test('duas compras para responsáveis sem filhos aparecem e a aula em andamento usa a vitrine correta', async () => {
   reset()
   criancas = []
+  // A lista só responde quando a retomada começa. Serializar essas leituras trava a prova.
+  esperaDaLista = new Promise<void>((resolve) => {
+    aoLerDetalhe = resolve
+  })
   const item = {
     accessReason: 'direct-purchase',
     courseId: 'pais',

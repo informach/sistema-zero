@@ -1,0 +1,232 @@
+{
+  "version": 5,
+  "courseSlug": "matematica-olimpica-construtor",
+  "lessonSlug": "matematica-olimpica-construtor-26-a-escala-do-mapa",
+  "title": "A escala do mapa",
+  "blocks": [
+    {
+      "key": "video-26-ideia",
+      "plannedVideo": "Título: Cada centímetro do mapa vale muito mais\n\nFala integral e direção visual no roteiro 26-a-escala-do-mapa.roteiro.md, Parte 1."
+    },
+    {
+      "key": "video-26-ideia-1",
+      "plannedVideo": "Título: De centímetros para metros\n\nFala integral e direção visual no roteiro 26-a-escala-do-mapa.roteiro.md, Parte 2."
+    },
+    {
+      "key": "faca-voce",
+      "content": {
+        "kind": "interactive",
+        "title": "Faça você",
+        "instructions": "Agora é a sua vez: faça como no vídeo e depois um caso novo.",
+        "hints": [],
+        "required": true,
+        "activity": {
+          "type": "faisca-game",
+          "momentos": [
+            {
+              "key": "como-no-video",
+              "title": "Como no vídeo",
+              "rever": "No vídeo: cada centímetro do mapa vale muitos centímetros de verdade.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Leve a régua até o começo do segmento.",
+                "hints": [
+                  "Ponha o 0 da régua no começo do segmento.",
+                  "Cada cm do mapa vale 2000 cm de verdade. E 100 cm = 1 m."
+                ],
+                "config": {
+                  "mechanic": "aula_con_escala",
+                  "momento": 1,
+                  "escala": 2000,
+                  "cm": 3,
+                  "cartas": [2, 3, 4],
+                  "lacunas": [4, 4],
+                  "plano": ["Medir no mapa", "Cada cm vale 2000", "Passar a metros"],
+                  "tema": "#1b5cf3"
+                },
+                "solution": {
+                  "mechanic": "aula_con_escala",
+                  "medida": {
+                    "certo": 3,
+                    "erros": [
+                      {
+                        "valor": 2,
+                        "fala": "O segmento passa do 2. Olhe na régua onde ele termina."
+                      },
+                      {
+                        "valor": 4,
+                        "fala": "O segmento termina antes do 4. Olhe na régua."
+                      }
+                    ]
+                  },
+                  "registro": [
+                    {
+                      "certo": 6000,
+                      "outro": "Olhe o contador: três cm de 2000 cm cada."
+                    },
+                    {
+                      "certo": 60,
+                      "erros": [
+                        {
+                          "valor": 6000,
+                          "fala": "Isso está em centímetros. A pergunta pede metros."
+                        },
+                        {
+                          "valor": 600,
+                          "fala": "1 m tem 100 cm, não 10."
+                        },
+                        {
+                          "valor": 6,
+                          "fala": "1 m tem 100 cm, não 1000."
+                        }
+                      ],
+                      "outro": "Cada 100 cm é 1 m. Quantos 100 cabem em 6000?"
+                    }
+                  ],
+                  "falas": [
+                    "Leve a régua até o começo do segmento.",
+                    "O 0 está no começo. Quanto mede o segmento no mapa?",
+                    "Isso: 3 cm. Cada cm do mapa vale 2000 cm de verdade. Toque em cada cm.",
+                    "Três cm: complete o registro. Quantos cm de verdade?",
+                    "Isso: 6000 cm. Agora passe para metros: 100 cm = 1 m."
+                  ],
+                  "explanation": "Isso! 3 × 2000 cm = 6000 cm, que são 60 m."
+                }
+              }
+            },
+            {
+              "key": "outro-caso",
+              "title": "Agora outro caso",
+              "rever": "No vídeo: cem centímetros fazem um metro.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Agora a escala é 1 : 4000. Meça o segmento com a régua.",
+                "hints": [
+                  "Meça, conte os cm e passe para metros: 100 cm = 1 m.",
+                  "Com 1 : 4000, cada cm do mapa vale 4000 cm de verdade."
+                ],
+                "config": {
+                  "mechanic": "aula_con_escala",
+                  "momento": 2,
+                  "escala": 4000,
+                  "cm": 4,
+                  "cartas": [3, 4, 5],
+                  "lacunas": [5],
+                  "plano": ["Medir no mapa", "Cada cm vale 4000", "Passar a metros"],
+                  "tema": "#1b5cf3"
+                },
+                "solution": {
+                  "mechanic": "aula_con_escala",
+                  "medida": {
+                    "certo": 4,
+                    "erros": [
+                      {
+                        "valor": 3,
+                        "fala": "O segmento passa do 3. Olhe na régua onde ele termina."
+                      },
+                      {
+                        "valor": 5,
+                        "fala": "O segmento termina antes do 5. Olhe na régua."
+                      }
+                    ]
+                  },
+                  "registro": [
+                    {
+                      "certo": 160,
+                      "erros": [
+                        {
+                          "valor": 16000,
+                          "fala": "Isso está em centímetros. A pergunta pede metros."
+                        },
+                        {
+                          "valor": 1600,
+                          "fala": "1 m tem 100 cm, não 10."
+                        },
+                        {
+                          "valor": 16,
+                          "fala": "1 m tem 100 cm, não 1000."
+                        }
+                      ],
+                      "outro": "Primeiro os centímetros de verdade. Depois, cada 100 cm é 1 m."
+                    }
+                  ],
+                  "falas": [
+                    "Agora a escala é 1 : 4000. Meça o segmento com a régua.",
+                    "O 0 está no começo. Quanto mede o segmento no mapa?",
+                    "Isso: 4 cm. Cada cm do mapa vale 4000 cm de verdade. Toque em cada cm.",
+                    "Agora passe para metros: 100 cm = 1 m. Quantos metros?"
+                  ],
+                  "explanation": "Isso! 4 × 4000 cm = 16000 cm, que são 160 m."
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "key": "video-26-conferir",
+      "plannedVideo": "Título: Olho no engano: um metro não tem dez centímetros\n\nFala integral e direção visual no roteiro 26-a-escala-do-mapa.roteiro.md, Parte 3."
+    }
+  ],
+  "sections": [
+    {
+      "key": "ideia",
+      "title": "Cada centímetro do mapa vale muito mais",
+      "objective": "Medir um trecho no mapa a partir do zero da régua, usar a escala para saber quanto ele vale de verdade e passar de centímetros para metros.",
+      "intent": "explanation",
+      "blockKeys": ["video-26-ideia"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-26-ideia"]
+      }
+    },
+    {
+      "key": "ideia-1",
+      "title": "De centímetros para metros",
+      "objective": "Medir um trecho no mapa a partir do zero da régua, usar a escala para saber quanto ele vale de verdade e passar de centímetros para metros.",
+      "intent": "explanation",
+      "blockKeys": ["video-26-ideia-1"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-26-ideia-1"]
+      }
+    },
+    {
+      "key": "faca-voce",
+      "title": "Faça você",
+      "objective": "Medir um trecho no mapa a partir do zero da régua, usar a escala para saber quanto ele vale de verdade e passar de centímetros para metros.",
+      "intent": "application",
+      "blockKeys": ["faca-voce"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["faca-voce"]
+      }
+    },
+    {
+      "key": "conferir",
+      "title": "Olho no engano: um metro não tem dez centímetros",
+      "objective": "Medir um trecho no mapa a partir do zero da régua, usar a escala para saber quanto ele vale de verdade e passar de centímetros para metros.",
+      "intent": "explanation",
+      "blockKeys": ["video-26-conferir"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-26-conferir"]
+      }
+    }
+  ]
+}

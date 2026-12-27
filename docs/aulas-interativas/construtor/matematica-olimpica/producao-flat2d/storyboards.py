@@ -102,9 +102,34 @@ def carregar():
     return aulas
 
 
-def componente(mecanica):
-    achados = sorted(JOGOS.glob(f'k*-{mecanica.replace("aula_con_", "")}.tsx'))
+def componente(config):
+    """O arquivo que desenha a tela do momento. A mecânica `aula_con_ano` tem um quadro por tipo, em `con-quadros.tsx`."""
+    if config['mechanic'] == 'aula_con_ano':
+        tipo = config['quadro']['tipo']
+        if tipo == 'ano':
+            nome = componente_da_lista(JOGOS / 'aula-exp-ano.tsx', config['quadro']['quadro']['tipo'])
+            return f'{nome[1]} · {nome[0]}' if nome else 'aula-exp-ano.tsx'
+        nome = componente_da_lista(JOGOS / 'con-quadros.tsx', tipo)
+        return f'{nome[1]} · {nome[0]}'
+    achados = sorted(JOGOS.glob(f'k*-{config["mechanic"].replace("aula_con_", "")}.tsx'))
     return achados[0].name if achados else '(sem componente)'
+
+
+def componente_da_lista(arquivo, tipo):
+    """(componente, arquivo) do quadro `tipo` na lista de quadros de `arquivo`, seguindo os imports dele."""
+    codigo = arquivo.read_text(encoding='utf-8')
+    m = re.search(rf"^\s+'?{re.escape(tipo)}'?: (\w+),", codigo, re.M)
+    if not m:
+        return None
+    for nomes, caminho in re.findall(r"import \{([^}]*)\} from '\./([\w-]+)'", codigo):
+        if re.search(rf'\b{m.group(1)}\b', nomes):
+            return m.group(1), f'{caminho}.tsx'
+    return m.group(1), arquivo.name
+
+
+def aulas_com_tres_ideias(aulas):
+    ns = [str(a['numero']) for a in aulas if len(a['partes']) == 4]
+    return ' e '.join([', '.join(ns[:-1]), ns[-1]]) if len(ns) > 1 else ''.join(ns)
 
 
 def lista(itens):
@@ -137,7 +162,7 @@ def readme(aulas, clipes, fontes):
         '| `../vozes/zappy-videos.elevenlabs.txt`, `../vozes/dede-videos.elevenlabs.txt`, `../vozes/debinha-videos.elevenlabs.txt` | As falas do Zappy, do Dedé e da Debinha nos vídeos, cada uma na voz de quem fala, uma por bloco, na ordem dos clipes |',
         '',
         '## A fonte: fala e folha juntas\n',
-        'A fala e a folha do storyboard nascem juntas, frase a frase, em [`construtor_video/`](../../../../aulas-interativas-tecnico/matematica-olimpica/producao/construtor_video/__init__.py) (`m1.py` aulas 1 a 5, `m2.py` 6 a 10, `m3.py` 11 a 15, `m4.py` 16 a 20, `m5.py` 21 a 25). Cada segmento `F(...)` é um trecho da fala com a direção de voz e a linha da folha; a âncora é a primeira frase do trecho (ou a indicada), por isso nunca descola da fala. Os figurinos e os cenários têm a descrição na própria fonte (`FIGURINOS`, `CENARIOS`). O gerador monta a fala, o Na tela, os roteiros (`../aulas/NN-*.roteiro.md`), o `.elevenlabs.txt` e os manifestos. Para mudar uma frase ou uma cena:\n',
+        'A fala e a folha do storyboard nascem juntas, frase a frase, em [`construtor_video/`](../../../../aulas-interativas-tecnico/matematica-olimpica/producao/construtor_video/__init__.py) (`m1.py` a `m9.py`, uma por módulo, cinco aulas em cada; os nomes e a ordem ficam em `MODULOS`). Cada segmento `F(...)` é um trecho da fala com a direção de voz e a linha da folha; a âncora é a primeira frase do trecho (ou a indicada), por isso nunca descola da fala. Os figurinos e os cenários têm a descrição na própria fonte (`FIGURINOS`, `CENARIOS`). O gerador monta a fala, o Na tela, os roteiros (`../aulas/NN-*.roteiro.md`), o `.elevenlabs.txt` e os manifestos. Para mudar uma frase ou uma cena:\n',
         '```powershell',
         '# 1. editar o segmento em docs/aulas-interativas-tecnico/matematica-olimpica/producao/construtor_video/mN.py',
         'python docs/aulas-interativas-tecnico/matematica-olimpica/producao/construtor_video/checar.py      # a fonte contra o jogo',
@@ -148,12 +173,12 @@ def readme(aulas, clipes, fontes):
         '# só conferir, sem escrever:',
         'python docs/aulas-interativas-tecnico/matematica-olimpica/producao/gerar_conteudo.py --faixa construtor --check',
         '```\n',
-        'O `--faixa construtor` regera só o Construtor (curso-editorial, roteiros, falas e manifestos), roda o `faca-voce-construtor.ts`, atualiza a linha do Construtor no `catalogo-cursos.json` e formata os JSON. Não toca nas outras faixas, na apostila, no README do curso, no `modulos.md` nem no `fontes.md`. Se a frase mudada é citada no Rever do jogo (`packages/core/src/activity-games/explorador/k1-aulas.ts` a `k5-aulas.ts`), o `checar.py` acusa: troque o Rever lá e rode o `--faixa construtor` de novo.\n',
+        'O `--faixa construtor` regera só o Construtor (curso-editorial, roteiros, falas e manifestos), roda o `faca-voce-construtor.ts`, atualiza a linha do Construtor no `catalogo-cursos.json` e formata os JSON. Atualiza também o `modulos.md` e a lista de aulas do README do curso. Não toca nas outras faixas, na apostila nem no `fontes.md`. Se a frase mudada é citada no Rever do jogo (`packages/core/src/activity-games/explorador/construtor-ano-1.ts` a `construtor-ano-3.ts`), o `checar.py` acusa: troque o Rever lá e rode o `--faixa construtor` de novo.\n',
         '## Como cada clipe funciona\n',
         '- **Abertura do curso**: o primeiro clipe da aula 1 abre o curso antes da história: a Helena se apresenta e diz do que é o curso, o Zappy aparece e fala uma frase, a Helena conta três coisas que a pessoa vai fazer (cada uma em desenho quando é falada), diz como as aulas funcionam e pergunta “Vamos começar?”; a abertura sai e a história da aula 1 começa.',
-        '- **Clipe 1 (`video-N-ideia`)**: uma situação do dia a dia de quem tem 9 ou 10 anos, com o Dedé ou a Debinha (gincana, treino, feira de ciências, cozinha, excursão, videogame), a pergunta, a pausa, o caso resolvido passo a passo naquela situação, a ideia numa frase e, quando ajuda, uma analogia desenhada de 2 a 3 s. É a ideia do momento 1 do Faça você, num caso diferente do dele.',
-        '- **Clipe 2 (`video-N-ideia-1` nas aulas 1 a 15, `video-N-aplicar` nas 16 a 25)**: a ideia do momento 2, com duas estratégias comparadas (em geral a do Dedé e a da Debinha) e a pergunta sobre qual funciona melhor e por quê. No fim, o **plano** do jogo dito em voz e mostrado no cartão do plano com as mesmas palavras do jogo, e o caso do momento 1 no visual do jogo, parado na pergunta. O vídeo nunca mostra a resposta do Faça você.',
-        '- **Clipe 3 (`video-N-conferir`, aulas 1 a 15, depois do Faça você)**: "Olho no engano". O Dedé ou a Debinha cometem o engano típico da aula (o mesmo que o jogo corrige), quem assiste tenta descobrir na pausa, a Helena explica sem julgar e o clipe termina num pedido para explicar em voz alta ou mostrar com um gesto. Fecha a aula com "Quando terminar, clique em Concluir aula.". Nas aulas 16 a 25, o Faça você fecha a aula.',
+        '- **Primeiro clipe (`video-N-ideia`)**: uma situação do dia a dia de quem tem 9 ou 10 anos, com o Dedé ou a Debinha (gincana, treino, feira de ciências, cozinha, excursão, videogame), a pergunta, a pausa, o caso resolvido passo a passo naquela situação, a ideia numa frase e, quando ajuda, uma analogia desenhada de 2 a 3 s. É a ideia do momento 1 do Faça você, num caso diferente do dele.',
+        f'- **Clipe antes do jogo (`video-N-ideia-1`; nas aulas {aulas_com_tres_ideias(aulas)}, que têm três ideias, `video-N-ideia-2`)**: a ideia seguinte, com um caso novo ou duas estratégias comparadas (em geral a do Dedé e a da Debinha). No fim, o **plano** do jogo dito em voz e mostrado no cartão do plano com as mesmas palavras do jogo, e o caso do momento 1 no visual do jogo, parado na pergunta. O vídeo nunca mostra a resposta do Faça você.',
+        '- **Último clipe (`video-N-conferir`, depois do Faça você, em todas as aulas)**: "Olho no engano". O Dedé ou a Debinha cometem o engano típico da aula (o mesmo que o jogo corrige), quem assiste tenta descobrir na pausa, a Helena explica sem julgar e o clipe termina num pedido para explicar em voz alta ou mostrar com um gesto. Fecha a aula com "Quando terminar, clique em Concluir aula.".',
         '- **Pausa de participação**: cada `[short pause]` da fala é uma pausa de 3 s na edição. A imagem fica parada, a Helena fica em `escuta` com a boca em repouso, e nada se revela antes do fim. Na geração do ElevenLabs a tag marca o lugar; o silêncio de 3 s é ajustado na montagem. Entre os clipes, `[long pause]`, com uns 3 s para o corte.',
         '- **Professora**: Helena em todos os clipes, com o figurino `helena-aula`. Entra no começo, sai do quadro nos planos `detalhe`, `superior` e `comparacao` (só a voz conduz) e volta no convite final.',
         f'- **Crianças**: Dedé e Debinha criança atuam na cena e, em {len(com_criancas)} clipes (no máximo um por aula; tabela abaixo), dizem uma frase curta com a própria voz, de até dez palavras: o que querem, sentem ou estão fazendo, ou uma opinião que a cena vai conferir, nunca a resposta. Nunca falam no clipe em que o Zappy fala, na abertura do curso nem na pausa, e a Helena não repete nem conta o que eles disseram. No resto do tempo, quando a Helena conta o que um deles pensou, a criança reage com pose e expressão (e, no engano, um balão de pensamento com a conta errada).',
@@ -186,12 +211,12 @@ def readme(aulas, clipes, fontes):
     for cen in sorted(uso_cen, key=lambda c: (-len(uso_cen[c]), c)):
         md.append(f'| `{cen}` | {", ".join(uso_cen[cen])} | {CENARIOS[cen]} |')
     md += ['', '### O palco do jogo em cada aula\n',
-           f'O fim do clipe 2 mostra o caso do momento 1 com a cara do jogo que vem logo depois, e o cartão do plano com os passos do jogo, para o "Como no vídeo" ser reconhecível. Redesenhar em vetor, no traço da aula, a partir dos componentes em `packages/member-shell/src/components/activity-library/games/explorador/`. Nunca mostrar botões, teclado, registro preenchido, dicas ou o resultado.\n',
+           f'O fim do clipe que vem antes do jogo mostra o caso do momento 1 com a cara do jogo que vem logo depois, e o cartão do plano com os passos do jogo, para o "Como no vídeo" ser reconhecível. Redesenhar em vetor, no traço da aula, a partir dos componentes em `packages/member-shell/src/components/activity-library/games/explorador/`. Nunca mostrar botões, teclado, registro preenchido, dicas ou o resultado.\n',
            '| Aula | Componente | Plano (cartão) | O caso parado na tela |', '| --- | --- | --- | --- |']
     for a in aulas:
         m1 = a['jogo']['momentos'][0]['interaction']
-        clipe = fontes[a['numero']][1]
-        md.append(f'| {a["numero"]} | `{componente(m1["config"]["mechanic"])}` | {" · ".join(m1["config"].get("plano", []))} | {clipe["terminaEm"]} |')
+        clipe = fontes[a['numero']][-2]
+        md.append(f'| {a["numero"]} | `{componente(m1["config"])}` | {" · ".join(m1["config"].get("plano", []))} | {clipe["terminaEm"]} |')
     md += ['', '## Objetos e diagramas\n',
            'Todos faltam no acervo, menos os numerais. Objetos grandes, contorno firme, números grandes; a cor nunca é a única pista (o pedaço que sai também fica cinza, o trecho aceso também ganha o número, o proibido também tem o cadeado).\n']
     for a in aulas:
@@ -212,7 +237,7 @@ def readme(aulas, clipes, fontes):
            '1. As poses e os conjuntos de expressão que faltam (os mesmos da Faísca e do Explorador).',
            f'2. Os cenários mais usados ({", ".join(f"`{c}`" for c in principais)}: {cobertos} dos {n_clipes} clipes), o `palco-do-jogo` com os {len(aulas)} casos e o cartão do plano (um componente só, com três linhas).',
            '3. Os figurinos de escola (`dede-escola`, `debinha-escola`) e os de casa; depois os de cena.',
-           '4. Uma aula piloto inteira: a 4 (frações do resto), com a cozinha e objetos simples, para testar a voz, as pausas de 3 s, o cartão do plano, o vídeo depois do Faça você a troca das vozes do Zappy, do Dedé e da Debinha e o tempo dos gestos antes das outras 24.']
+           f'4. Uma aula piloto inteira: a 16 (frações), com a cozinha e objetos simples, para testar a voz, as pausas de 3 s, o cartão do plano, o vídeo depois do Faça você, a troca das vozes do Zappy, do Dedé e da Debinha e o tempo dos gestos antes das outras {len(aulas) - 1}.']
     return '\n'.join(md) + '\n'
 
 
@@ -225,11 +250,13 @@ def montar_arquivos():
         n = a['numero']
         fonte = CONSTRUTOR_VIDEO[n]['clipes']
         fontes[n] = fonte
-        m1, m2 = (m['interaction'] for m in a['jogo']['momentos'])
+        m1, *outros = (m['interaction'] for m in a['jogo']['momentos'])
         plano = ' · '.join(m1['config'].get('plano', []))
-        ordem = 'vídeos 1 e 2, Faça você e vídeo 3 (o engano comum, que fecha a aula)' if n <= 15 else 'vídeos 1 e 2 e Faça você (que fecha a aula)'
+        antes = len(fonte) - 1
+        ordem = f'vídeos 1 {"e 2" if antes == 2 else f"a {antes}"}, Faça você e vídeo {antes + 1} (o engano comum, que fecha a aula)'
+        depois = ' '.join(m['prompt'] for m in outros)
         md = [f'# Aula {n} · {a["titulo"]}\n',
-              f'{a["objetivo"]} · Faça você: {m1["prompt"]} Depois, outro caso: {m2["prompt"]} · Plano do jogo: {plano} · Ordem: {ordem}.\n',
+              f'{a["objetivo"]} · Faça você: {m1["prompt"]} Depois, outros casos: {depois} · Plano do jogo: {plano} · Ordem: {ordem}.\n',
               f'Fala completa e Na tela: [roteiro da aula](../aulas/{n:02d}-{a["id"]}.roteiro.md). As âncoras abaixo são trechos literais dessa fala; o tempo de cada uma vem do áudio gerado. Nas pausas, a imagem fica parada, a Helena fica em `escuta` com a boca em repouso e nada se revela. Nos planos `detalhe`, `superior` e `comparacao`, a Helena sai do quadro e só a voz conduz.\n']
         for parte, key, c in zip(a['partes'], chaves(n), fonte):
             chave = f'video-{n}-{key}'

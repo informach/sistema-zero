@@ -223,25 +223,18 @@ const CADE = {
     'Escolha o pássaro embaixo do palco. Ele precisa do Ao tocar dele, com o Pular embaixo.',
     { does: 'jump', who: 'pronta:passaro', when: 'tocar' },
   ),
-  some: bloco(
+  some: naBandeira(
     'passaro-some',
     'O pássaro some quando o jogo começa.',
-    'O bloco Aparecer mora na gaveta roxa, a da carinha. Toque no olho dele e escolha o olho riscado.',
-    { blockType: 'sz_cv_mostrar', withinBlock: COMECAR, fields: { MODO: 'sumir' } },
+    'Confira se o Começar tem o pássaro. Toque no olho do Aparecer e escolha o olho riscado.',
+    { does: 'hide', who: 'pronta:passaro', when: 'comecar' },
   ),
-  volta: bloco(
+  volta: naBandeira(
     'passaro-volta',
     'O pássaro some, espera e aparece.',
-    'A ordem é: sumir, Esperar e, no fim, outro Aparecer com o olho aberto.',
-    {
-      blockType: 'sz_cv_mostrar',
-      withinBlock: COMECAR,
-      fields: { MODO: 'sumir' },
-      beforePattern: {
-        blockType: 'sz_cv_esperar',
-        beforePattern: { blockType: 'sz_cv_mostrar', fields: { MODO: 'aparecer' } },
-      },
-    },
+    'No Começar do pássaro, coloque Sumir, Esperar e outro Aparecer com o olho aberto, nessa ordem.',
+    { does: 'hide', who: 'pronta:passaro', when: 'comecar' },
+    { does: 'return-after-wait', who: 'pronta:passaro', when: 'comecar' },
   ),
   cara: noToque(
     'passaro-faz-carinha',
@@ -255,8 +248,11 @@ const CADE = {
     naBandeira(
       'aparece-em-outro-lugar',
       'O pássaro aparece em outro lugar.',
-      'Ponha um Andar entre o Esperar e o último Aparecer.',
+      'Segure o Andar pelas pegadas. Arraste até encaixar entre o Esperar e o último Aparecer.',
+      { does: 'hide', who: 'pronta:passaro', when: 'comecar' },
       { does: 'walk', who: 'pronta:passaro', when: 'comecar' },
+      { does: 'return-after-wait', who: 'pronta:passaro', when: 'comecar' },
+      { does: 'return-elsewhere', who: 'pronta:passaro', when: 'comecar' },
     ),
   ),
 }

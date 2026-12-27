@@ -266,7 +266,7 @@ class ClipeRobo(Clipe):
                     p.pop('ate', None)
                 c.usa.append(juntas[chave]['id'])
 
-    def emendar(self):
+    def emendar(self, repetir=REPETE, grupo=None):
         """O projeto tem teto de objetos: a mão, os contornos e as bolinhas de uma cena são a mesma peça, que espera fora do quadro
         até a vez seguinte. Cada mudança cabe entre dois quadros do filme, e ninguém vê a peça no caminho."""
         pecas, vistas = self.r['pecas'], {c['alvo'] for c in self.r['camera']}
@@ -275,10 +275,11 @@ class ClipeRobo(Clipe):
         for p in pecas:
             if p['arte'] == 'explorador-cv-mao':
                 p['arte'] = 'explorador-cv-robo-mao'
-        for p in sorted((p for p in pecas if p['id'].startswith(REPETE) and p['id'] not in vistas and 'de' in p), key=lambda p: p['de']):
+        for p in sorted((p for p in pecas if p['id'].startswith(repetir) and p['id'] not in vistas and 'de' in p), key=lambda p: p['de']):
             trilho = p.get('mover', [])
             acaba = trilho[-1]['em'] + trilho[-1]['duracao'] if p['id'].startswith('mao') else p.get('ate', 999)
-            lista = filas.setdefault((p['arte'], p['escala'], p['id'].rsplit('-', 1)[1]), [])
+            cena = p['id'].rsplit('-', 1)[1]
+            lista = filas.setdefault((p['arte'], p['escala'], grupo(p, cena) if grupo else cena), [])
             fila = next((f for f in lista if f['acaba'] <= p['de'] + .001), None)
             if not fila:
                 lista.append(dict(peca=p, acaba=acaba, x=p['x']))

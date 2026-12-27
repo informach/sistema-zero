@@ -11,7 +11,7 @@ import {
   Selo,
 } from '@sistemazero/member-shell/components/kids'
 import { Eye, Sparkles, Target } from 'lucide-react'
-import Link from 'next/link'
+import Link from '@/components/kids/learning-link'
 import { estrelasDoCurso } from '@/lib/faisca-stars'
 import type { HomeAction } from '@/lib/home-model'
 import { aulaDoCurso, type DadosDoInicio } from '@/lib/inicio'

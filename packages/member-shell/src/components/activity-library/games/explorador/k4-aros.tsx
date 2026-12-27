@@ -1,6 +1,6 @@
 'use client'
 
-import { K4_REGIOES_AROS } from '@sistemazero/core/activity-games/explorador/k4'
+import { regioesDosAros } from '@sistemazero/core/activity-games/explorador/k4'
 import { useState } from 'react'
 import { useFaiscaDrag } from '../faisca-game-kit'
 import { arrastavel } from './a3-comum'
@@ -65,6 +65,9 @@ export function ArosGame({
   const tema = temaAula(config.tema)
   const { a, b, ab, lacunas } = config
   const completo = lacunas.length === 3
+  const nomes = config.nomes
+  const [nomeA, nomeB] = nomes ?? ['A', 'B']
+  const regioes = regioesDosAros(config)
   const [sel, setSel] = useState(false)
   const meio = play.regiao === 1
   const desejada = meio ? lacunaDesejada(lacunas, play.registro, marks) : null
@@ -87,7 +90,13 @@ export function ArosGame({
   function tocaRegiao(k: number) {
     if (parado) return
     if (!meio) return poe(k)
-    onSay(['Só A: usa A e não usa B.', 'A e B: usa os dois.', 'Só B: usa B e não usa A.'][k] ?? '')
+    onSay(
+      [
+        `Só ${nomeA}: usa ${nomeA} e não usa ${nomeB}.`,
+        nomes ? 'No meio: usa os dois.' : 'A e B: usa os dois.',
+        `Só ${nomeB}: usa ${nomeB} e não usa ${nomeA}.`,
+      ][k] ?? '',
+    )
   }
   const drag = useFaiscaDrag((_item, alvo) => {
     if (alvo.startsWith('regiao-')) poe(Number(alvo.slice(7)))
@@ -99,8 +108,8 @@ export function ArosGame({
     registro.feita(1) && completo ? String(registro.valor(1)) : !completo && meio ? '?' : '',
   ]
   const dados = [
-    { n: a, txt: 'usam A', cor: AZUL },
-    { n: b, txt: 'usam B', cor: '#c95f17' },
+    { n: a, txt: `usam ${nomeA}`, cor: AZUL },
+    { n: b, txt: `usam ${nomeB}`, cor: '#c95f17' },
     { n: ab, txt: 'usam os dois', cor: '#5b3fa6' },
   ]
   const cartao = arrastavel(drag.bind('cartao', parado || meio), {
@@ -147,14 +156,18 @@ export function ArosGame({
           <circle cx={AX} cy={CY} r={R} fill="none" stroke={AZUL} strokeWidth="10" />
           <circle cx={BX} cy={CY} r={R} fill="none" stroke={LAR} strokeWidth="10" />
           <g fontFamily="Baloo 2, sans-serif" fontWeight="800" fontSize="40" textAnchor="middle">
-            <circle cx={AX - 128} cy={CY - 124} r="28" fill={AZUL} />
-            <text x={AX - 128} y={CY - 110} fill="#ffffff">
-              A
-            </text>
-            <circle cx={BX + 128} cy={CY - 124} r="28" fill={LAR} />
-            <text x={BX + 128} y={CY - 110} fill="#ffffff">
-              B
-            </text>
+            {nomes ? null : (
+              <>
+                <circle cx={AX - 128} cy={CY - 124} r="28" fill={AZUL} />
+                <text x={AX - 128} y={CY - 110} fill="#ffffff">
+                  A
+                </text>
+                <circle cx={BX + 128} cy={CY - 124} r="28" fill={LAR} />
+                <text x={BX + 128} y={CY - 110} fill="#ffffff">
+                  B
+                </text>
+              </>
+            )}
           </g>
         </g>
       </svg>
@@ -183,7 +196,7 @@ export function ArosGame({
       {REG.map(([x, w], k) => {
         const ruim = marks.has(`regiao-${k}`)
         const quer = !meio && sel && !parado
-        const rot = K4_REGIOES_AROS[k] ?? ''
+        const rot = regioes[k] ?? ''
         return (
           <button
             key={rot}
@@ -241,7 +254,7 @@ export function ArosGame({
           </span>
           <button
             type="button"
-            aria-label={`Cartão: ${ab} usam A e B`}
+            aria-label={`Cartão: ${ab} usam ${nomeA} e ${nomeB}`}
             aria-pressed={sel}
             disabled={parado}
             onClick={drag.tap(() => {
@@ -259,7 +272,7 @@ export function ArosGame({
             <span className="flex flex-col items-start" style={{ gap: 2 }}>
               <Icone />
               <span style={{ ...NUNITO, fontSize: 19, color: TINTA, whiteSpace: 'nowrap' }}>
-                usam A e B
+                {nomes ? 'usam os dois' : 'usam A e B'}
               </span>
             </span>
           </button>
@@ -268,7 +281,7 @@ export function ArosGame({
       {meio && completo && !(registro.feita(0) && registro.feita(1)) ? (
         <>
           <LinhaK4 x={640} y={190}>
-            {titulo('só A', AZUL)}
+            {titulo(`só ${nomeA}`, AZUL)}
             <span style={{ fontSize: 36 }}>
               = {a} − {ab} =
             </span>
@@ -278,12 +291,12 @@ export function ArosGame({
               digitos={lacunas[0] ?? 2}
               tema={tema}
               inline
-              rotulo="Só A"
+              rotulo={`Só ${nomeA}`}
             />
           </LinhaK4>
           {registro.feita(0) ? (
             <LinhaK4 x={640} y={270}>
-              {titulo('só B', '#c95f17')}
+              {titulo(`só ${nomeB}`, '#c95f17')}
               <span style={{ fontSize: 36 }}>
                 = {b} − {ab} =
               </span>
@@ -293,7 +306,7 @@ export function ArosGame({
                 digitos={lacunas[1] ?? 1}
                 tema={tema}
                 inline
-                rotulo="Só B"
+                rotulo={`Só ${nomeB}`}
               />
             </LinhaK4>
           ) : null}
