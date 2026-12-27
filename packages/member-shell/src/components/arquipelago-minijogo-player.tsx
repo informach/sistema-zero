@@ -144,7 +144,10 @@ export function ArquipelagoMinijogoPlayer({
     >
       <header className="flex shrink-0 flex-wrap items-center justify-between gap-2">
         {kids ? <Voltar como="button" rotulo="Voltar" onClick={onClose} /> : null}
-        <h2 className={kids ? 'min-w-0 flex-1 truncate font-bold' : 'font-bold'} title={dados?.titulo}>
+        <h2
+          className={kids ? 'min-w-0 flex-1 truncate font-bold' : 'font-bold'}
+          title={dados?.titulo}
+        >
           {dados?.titulo ?? 'Abrindo minijogo'}
         </h2>
         {kids ? (
