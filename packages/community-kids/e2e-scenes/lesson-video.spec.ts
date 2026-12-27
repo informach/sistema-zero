@@ -65,8 +65,15 @@ test('a atividade abre depois de ver o vídeo uma vez', async ({ page }, info) =
   await fonts(page)
   const aviso = page.getByRole('heading', { name: 'Primeiro, assista ao vídeo' })
   await expect(aviso).toBeVisible()
+  // O pacote do jogo só carrega quando o vídeo começa. Pausar no início mantém
+  // o jogo montado e a trava ativa mesmo se a máquina demorar a carregar a cena.
+  const ampliar = page.getByRole('button', { name: 'Ampliar jogo', includeHidden: true })
+  await expect(ampliar).toHaveCount(0)
+  await play(page)
+  await expect.poll(() => videoTime(page)).toBeGreaterThan(0.5)
+  await page.locator('video').evaluate((video: HTMLVideoElement) => video.pause())
+  await expect(aviso).toBeVisible()
   // O jogo está atrás do véu e inerte: o clique no botão de ampliar cai no aviso.
-  const ampliar = page.getByRole('button', { name: 'Ampliar jogo' })
   expect(await ampliar.evaluate((el) => el.closest('[inert]') !== null)).toBe(true)
   const alvo = await ampliar.boundingBox()
   if (!alvo) throw new Error('Botão sem caixa')
