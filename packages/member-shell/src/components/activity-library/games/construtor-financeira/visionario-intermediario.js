@@ -3,7 +3,6 @@ import { M, mil, num, pct } from './arquiteto-intermediario-calculos'
 import { nomeDoDiario, tituloDoDiario } from './edicoes'
 import { chaveDoRegistro } from './guardado'
 import { EXPERIMENTOS_VI, GRAFICOS_VI, OUTROS_TESTES_VI } from './visionario-intermediario-casos'
-import defaultPractice from './visionario-pratica.json'
 export const stylesVI = `.endActions{display:grid;grid-template-columns:1fr 1fr;gap:9px}#play .endActions button{font-size:15px;padding:7px;min-height:45px;width:100%;margin:0}#work .goods .goodsRemove{padding:0;background:none;border:0;box-shadow:none;min-width:0;min-height:0}#work .goods .goodsRemove:hover{transform:translateY(-3px)}
 #library.vision .viWarn{background:#fff0d6!important;color:#8a3300!important}
 #previewNote{overflow-wrap:anywhere}
@@ -481,7 +480,7 @@ function barrasVi(rows, tip, fmt) {
 
 // As propostas e textos livres ficam na aba do estudante, separados das respostas avaliadas.
 export function mountNotebook({
-  practice = defaultPractice,
+  practice,
   mountStudy,
   current,
   $,
@@ -1342,6 +1341,7 @@ export function mountNotebook({
   }
 
   const study = mountStudy?.({
+    midQuestions: host.edicao.perguntas,
     DIARIO,
     $,
     btn,

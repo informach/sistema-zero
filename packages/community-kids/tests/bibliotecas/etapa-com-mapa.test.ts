@@ -11,7 +11,7 @@ import {
 import { VILA_MISSOES, vilaTitle } from '@sistemazero/core/activity-games/vila'
 import type { LearnerTrackItemView } from '@sistemazero/core/band-tracks'
 import { etapaTemMapa, provaDaEtapa } from '../../src/components/kids/bibliotecas/etapa-com-mapa'
-import { catalogues } from '../../src/components/kids/construtor/matematica/niveis'
+import { catalogues } from '../support/catalogos-matematica'
 
 /** A etapa biblioteca da trilha abre o mesmo mapa da página Bibliotecas, nunca o formulário. */
 const atividades = (titulos: readonly string[]) =>

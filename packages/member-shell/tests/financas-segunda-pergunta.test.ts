@@ -65,9 +65,7 @@ const FAIXAS = [
 
 for (const [tier, jogos, gabarito] of FAIXAS)
   test(`${tier} · a segunda pergunta mostra o enunciado e as decisões`, async () => {
-    const { mountFinance } = await import(
-      '../src/components/activity-library/games/construtor-financeira/board.js'
-    )
+    const { mountFinance } = await import('./support/montar-financas')
     const respostas = gabarito as unknown as { rounds: { accepted: number[][] }[] }[]
     const falhas: string[] = []
     let rodadas = 0

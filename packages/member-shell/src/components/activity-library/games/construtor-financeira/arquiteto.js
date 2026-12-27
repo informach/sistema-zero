@@ -1,8 +1,3 @@
-import {
-  arquitetoGames,
-  realizadorGames,
-  visionarioGames,
-} from '@sistemazero/core/activity-games/arquiteto-financas'
 import { libraryLearnerName } from '@sistemazero/core/activity-library/learner-names'
 import { adultoDasMaiores, diarioDeTestes, testesGuardados } from '../moldura-das-financas/diario'
 import { graficoDeJuros, leituraDeJuros } from '../moldura-das-financas/juros'
@@ -154,7 +149,7 @@ export const arquitetoStyles = `/* Arquiteto · cartões em relevo, números e t
 export function mountArquiteto(element, host, ART, baseStyles, escapeText) {
   const realizador = host.tier === 'realizador'
   const vision = realizador || host.tier === 'visionario'
-  const games = realizador ? realizadorGames : vision ? visionarioGames : arquitetoGames
+  const games = host.edicao.jogos
   const DATA = games.map((g) => [g.title, g.img, g.original || g.words[0], g.skill])
   const vocab = [null, ...games.map((g) => g.words)]
   const life = new AbortController()

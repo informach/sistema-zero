@@ -4,9 +4,7 @@ import { nomeDoDiario, tituloDoDiario } from './edicoes'
 import { chaveDoRegistro } from './guardado'
 import { EXPERIMENTOS_RA, FONTES_RA, METAS_RA } from './realizador-avancado-casos'
 import { EXPERIMENTOS_VA, METAS_VA } from './visionario-avancado-casos'
-import practice from './visionario-avancado-pratica.json'
 
-const { filmLines, quizVA } = practice
 const roundVA = (x) => Math.round(x * 100) / 100
 export const stylesVA = `
 @media(max-width:740px){#library .trialKeys [data-do=readTestVI][aria-pressed=true]::after{content:"Parar"}}
@@ -425,6 +423,8 @@ export function mountAdvanced({
   resetReason,
   ART,
 }) {
+  const practice = host.edicao.filme
+  const { filmLines, quizVA } = practice
   const DIARIO = nomeDoDiario(host)
   const TITULO_DO_DIARIO = tituloDoDiario(host)
   const DATA = games.map((g) => [g.title, g.img, null, g.original, g.skill])
@@ -582,6 +582,7 @@ export function mountAdvanced({
   })
   const xclose = () => btn('close', ico('X'), 'cross', title('Fechar'))
   const adult = mountAdultAdvanced?.({
+    practice: host.edicao.avancado,
     DIARIO,
     naAula: host.screen === 'field',
     $,

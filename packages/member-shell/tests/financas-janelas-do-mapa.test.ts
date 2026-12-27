@@ -35,9 +35,7 @@ const JANELAS = {
 } as const satisfies Partial<Record<FinanceEdition, readonly string[]>>
 
 async function abrir(tier: FinanceEdition, acao: string) {
-  const { mountFinance } = await import(
-    '../src/components/activity-library/games/construtor-financeira/board.js'
-  )
+  const { mountFinance } = await import('./support/montar-financas')
   const element = document.createElement('div')
   document.body.append(element)
   const chamadas: string[] = []

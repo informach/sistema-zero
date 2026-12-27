@@ -1,10 +1,6 @@
 import type { ActivityCataloguePage } from '@sistemazero/core/activity-attempts'
-import {
-  FAISCA_TRAILS,
-  type FaiscaGameMechanic,
-  type FaiscaTrail,
-  type FaiscaTrailStop,
-} from '@sistemazero/core/activity-games'
+import type { FaiscaGameMechanic, FaiscaTrailStop } from '@sistemazero/core/activity-games'
+import { FAISCA_TRAILS, type FaiscaTrail } from '@sistemazero/core/activity-games/trilhas'
 export type Item = Pick<
   ActivityCataloguePage['items'][number],
   'activityId' | 'revisionId' | 'title'

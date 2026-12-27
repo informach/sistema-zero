@@ -4,31 +4,50 @@ import {
   type ActivityCatalogueCursor,
   type ActivityCataloguePage,
   ActivityCataloguePageSchema,
-} from '@sistemazero/core/activity-attempts'
+} from '@sistemazero/core/activity-attempts/catalogue-page'
+import { carregarEdicao } from '@sistemazero/core/activity-games/edicoes-financas'
 import {
   libraryItemsPageQuery,
   useCataloguePage,
 } from '@sistemazero/member-shell/components/activity-library/catalogue-page'
 import { EsperaDaFaixa } from '@sistemazero/member-shell/components/estados/estados-da-faixa'
-import { type ReactNode, useCallback, useEffect, useMemo } from 'react'
+import dynamic from 'next/dynamic'
+import { type ReactNode, Suspense, useCallback, useEffect, useMemo } from 'react'
 import { adiantar } from '@/components/kids/bibliotecas/adiantado'
 import { useAvaliacoes } from '@/components/kids/bibliotecas/avaliacoes'
 import { BibliotecaSemMapa } from '@/components/kids/bibliotecas/biblioteca-sem-mapa'
-import { MapaDaVila } from '@/components/kids/bibliotecas/mapa-da-vila'
 import type { PropsDoMapaDasBibliotecas } from '@/components/kids/bibliotecas/mapa-das-bibliotecas'
-import { MapaDasFinancas } from '@/components/kids/bibliotecas/mapa-das-financas'
 import { MapaDasMissoes } from '@/components/kids/bibliotecas/mapa-das-missoes'
 import { ordemDosJogos } from '@/components/kids/computacao/catalogo'
-import { MapaComputacao } from '@/components/kids/computacao/mapa'
 import { financeLibrary, financeSize } from '@/components/kids/construtor/financeira-progress'
-import { ConstructorMap } from '@/components/kids/construtor/matematica/mapa'
+
 import {
   isConstructorLibrary,
   possibleConstructorLibrary,
-} from '@/components/kids/construtor/matematica/tentativas'
+} from '@/components/kids/construtor/matematica/niveis'
 import { vilaTier } from '@/components/kids/explorador/vila-progress'
 import { enderecoDaAtividade, origemDoMapa } from '@/components/kids/explorador/volta-ao-mapa'
 import { faiscaTrilhaDaBiblioteca } from '@/lib/faisca-biblioteca'
+
+const MapaDaVila = dynamic(
+  () => import('@/components/kids/bibliotecas/mapa-da-vila').then((m) => m.MapaDaVila),
+  { loading: () => <EsperaDaFaixa ferramenta="mapa" /> },
+)
+
+const MapaDasFinancas = dynamic(
+  () => import('@/components/kids/bibliotecas/mapa-das-financas').then((m) => m.MapaDasFinancas),
+  { loading: () => <EsperaDaFaixa ferramenta="mapa" /> },
+)
+
+const MapaComputacao = dynamic(
+  () => import('@/components/kids/computacao/mapa').then((m) => m.MapaComputacao),
+  { loading: () => <EsperaDaFaixa ferramenta="mapa" /> },
+)
+
+const ConstructorMap = dynamic(
+  () => import('@/components/kids/construtor/matematica/mapa').then((m) => m.ConstructorMap),
+  { loading: () => <EsperaDaFaixa ferramenta="mapa" /> },
+)
 
 const activityKey = (item: { activityId: string }) => item.activityId
 export function LibraryActivities({
@@ -84,7 +103,13 @@ export function LibraryActivities({
   const vila = items && vilaTier(items)
   const construtor = items && possibleConstructorLibrary(items)
   const finance = items && financeLibrary(items)
-  // O acervo vem de 20 em 20: a trilha de Matemática do Explorador tem 32 paradas.
+  // Inicie também o conteúdo da edição reconhecida enquanto o mapa carrega.
+  // A leitura no mapa usa a mesma promessa e trata a falha.
+  useEffect(() => {
+    if (finance && items?.length === financeSize(finance) && !catalog.page?.hasMore)
+      void carregarEdicao(finance).catch(() => undefined)
+  }, [finance, items?.length, catalog.page?.hasMore])
+  // Mapas maiores que uma página precisam do catálogo completo.
   const pending =
     (!!finance || !!vila || construtor || !!trilha) && catalog.page?.hasMore && !catalog.error
   useEffect(() => {
@@ -101,15 +126,17 @@ export function LibraryActivities({
     new Set(items.map((i) => i.title)).size === items.length
   )
     return (
-      <MapaDasFinancas
-        key={subjectKey + libraryId}
-        {...daBiblioteca}
-        tier={finance}
-        subjectKey={subjectKey}
-        items={items}
-        jogo={jogo}
-        origin={origem}
-      />
+      <Suspense fallback={<EsperaDaFaixa ferramenta="mapa" />}>
+        <MapaDasFinancas
+          key={subjectKey + libraryId}
+          {...daBiblioteca}
+          tier={finance}
+          subjectKey={subjectKey}
+          items={items}
+          jogo={jogo}
+          origin={origem}
+        />
+      </Suspense>
     )
   if (items && !catalog.page?.hasMore && isConstructorLibrary(items))
     return (

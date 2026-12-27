@@ -29,13 +29,23 @@ import {
   TelaDoJogo,
 } from '@sistemazero/ui/kids/jogo'
 import { Map as Mapa, Play, RotateCcw } from 'lucide-react'
+import dynamic from 'next/dynamic'
 import Link from 'next/link'
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { ChamarAdulto } from '../moldura/chamar-adulto'
 import { AdultoDoJogo } from './adulto-do-jogo'
-import { DemonstracaoDoJogo } from './demonstracao'
+
 import { roteiroDaDemonstracao } from './demonstracoes'
 import { ComAsCores, jogoNaTrilha } from './na-trilha'
+
+const DemonstracaoDoJogo = dynamic(
+  () => import('./demonstracao').then((m) => m.DemonstracaoDoJogo),
+  {
+    loading: () => (
+      <Espera className="kz-abrindo-desafio" titulo="Abrindo o exemplo" ouvir={null} />
+    ),
+  },
+)
 
 /** O que o botão da abertura faz. */
 export type AcaoDaAbertura =

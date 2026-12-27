@@ -1,6 +1,6 @@
 'use client'
 
-import { ActivityAssessmentCandidatesSchema } from '@sistemazero/core/activity-learning'
+import { ActivityAssessmentCandidatesSchema } from '@sistemazero/core/activity-learning/candidates'
 import { sessionFetch } from '@sistemazero/member-shell/lib/session-fetch'
 import { useEffect, useState } from 'react'
 

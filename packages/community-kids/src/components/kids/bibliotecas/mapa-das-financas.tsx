@@ -1,6 +1,7 @@
 'use client'
 
 import type { ActivityCataloguePage } from '@sistemazero/core/activity-attempts'
+import { carregarEdicao } from '@sistemazero/core/activity-games/edicoes-financas'
 import {
   guardarEstrelas,
   objetivoMostrado,
@@ -16,7 +17,7 @@ import { Placa, Voltar } from '@sistemazero/member-shell/components/kids'
 import { ZappyOuvirButton } from '@sistemazero/member-shell/components/zappy-ouvir-button'
 import { BarraDoJogo, LugarDoJogo, ParaOAdulto, TelaDoJogo } from '@sistemazero/ui/kids/jogo'
 import { useRouter } from 'next/navigation'
-import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
+import { use, useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { openGame } from '../construtor/abrir-jogo'
 import { chaveDoProjeto, financeEdition, financeNumber } from '../construtor/financeira-progress'
 import { enderecoDaAtividade } from '../explorador/volta-ao-mapa'
@@ -49,7 +50,8 @@ export function MapaDasFinancas({
   jogo?: number | null
 }) {
   const { libraryId } = biblioteca
-  const { faixa, nivel, jogos: textos } = financeEdition(tier)
+  const { faixa, nivel } = financeEdition(tier)
+  const textos = use(carregarEdicao(tier))
   const realizador = faixa === 'realizador'
   const projectKey = chaveDoProjeto(subjectKey, libraryId)
   const router = useRouter()

@@ -3,7 +3,7 @@
 import {
   ACTIVITY_LIBRARY_ITEMS_PAGE_LIMIT,
   type ActivityCatalogueCursor,
-} from '@sistemazero/core/activity-attempts'
+} from '@sistemazero/core/activity-attempts/catalogue-page'
 import { useCallback, useEffect, useRef, useState } from 'react'
 
 export type CataloguePage<T, M = undefined, C = ActivityCatalogueCursor> = {

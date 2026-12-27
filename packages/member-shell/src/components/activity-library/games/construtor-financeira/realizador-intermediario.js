@@ -1,7 +1,6 @@
 import { libraryLearnerName } from '@sistemazero/core/activity-library/learner-names'
 import { M } from './arquiteto-intermediario-calculos'
 import { PERCURSOS } from './percursos'
-import midQuestions from './realizador-intermediario-pratica.json'
 export const stylesRI = `.riMini,.riBrief,.riCompare{font-weight:800;color:#173e8d;background:#edf4ff;border-radius:16px;border:1px solid #b5cdfb;padding:11px 14px;line-height:1.3;font-size:16px}
 .riMini,.riCompare>div{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
 .riMini b{flex-basis:100%}
@@ -110,6 +109,7 @@ export const stylesRI = `.riMini,.riBrief,.riCompare{font-weight:800;color:#173e
 }
 `
 export function mountStudy({
+  midQuestions,
   DIARIO,
   $,
   btn,
