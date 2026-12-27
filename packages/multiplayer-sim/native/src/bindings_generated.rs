@@ -1631,6 +1631,14 @@ pub enum EntityDefinitionController {
     Free3d,
     #[serde(rename="tile-platformer")]
     TilePlatformer,
+    #[serde(rename="tile-one-way")]
+    TileOneWay,
+    #[serde(rename="tile-water")]
+    TileWater,
+    #[serde(rename="tile-ladder")]
+    TileLadder,
+    #[serde(rename="tile-zone")]
+    TileZone,
 }
 #[derive(Debug,Clone,Copy,PartialEq,Serialize,Deserialize)]
 pub enum EntityFieldExpressionKind {

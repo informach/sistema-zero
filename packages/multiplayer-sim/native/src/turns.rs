@@ -2,7 +2,7 @@
 use super::{
     bindings_generated as b,
     error::{ensure, Error, Result},
-    model::{Atom, Data, EventKind},
+    model::{Atom, Data, EventKind, TileInput},
     program::{nullable, Program},
 };
 /// Fixed reactions do not play a turn, mutate game fields or consume a random stream.
@@ -36,6 +36,12 @@ pub fn release(program: &Program, data: &mut Data, player: u8) -> Result<()> {
         }
         let definition = program.definition(&entity.definition)?;
         if definition.controller == b::EntityDefinitionController::None {
+            continue;
+        }
+        // O corpo de peças guarda o controle: a soltura é o controle neutro (sem andar, sem cima
+        // ou baixo e com o pulo solto, que corta a subida como na campanha).
+        if definition.controller == b::EntityDefinitionController::TilePlatformer {
+            entity.tile_input = Some(TileInput::default());
             continue;
         }
         let motion = super::controllers::motion(

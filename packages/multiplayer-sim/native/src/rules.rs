@@ -3,7 +3,7 @@ use super::{
     bindings_generated as b,
     budget::Budget,
     error::{Error, Result, ensure},
-    model::{Atom, Data, Entity, EventKind, Handle, finite},
+    model::{Atom, Data, Entity, EventKind, Handle, TileInput, finite},
     program::{Program, nullable},
 };
 use b::{EntityTarget as T, RuleEffect as F, RuleExpression as E};
@@ -718,6 +718,7 @@ impl Evaluator<'_> {
                                 velocity: [0.0; 3],
                                 angular_velocity: [0.0; 3],
                                 fields,
+                                tile_input: None,
                             });
                             self.data.emit(
                                 EventKind::Spawn,
@@ -795,24 +796,32 @@ impl Evaluator<'_> {
                             let jump = self.expr(&v.jump, c, 1)?;
                             self.public(&jump, c)?;
                             let jump = jump.atom.boolean()?;
-                            // O chão também é um contato medido: teleportada depois da medição, a
-                            // entidade não está apoiada no chão antigo.
-                            let grounded =
-                                self.data.contacts_current(h) && self.contacts.grounded(h);
-                            let motion = super::controllers::motion(
-                                *self.program.rules.dimension,
-                                controller,
-                                &settings,
-                                axes,
-                                jump,
-                                grounded,
-                                previous,
-                            )?;
-                            let entity = self.data.entity_mut(h.id)?;
-                            entity.velocity = motion.velocity;
-                            if let Some(rotation) = motion.rotation {
-                                entity.rotation = rotation;
-                                entity.angular_velocity = [0.0; 3];
+                            // O corpo de peças guarda o controle (eixos e pulo segurado): o passo
+                            // do resolvedor mede o aperto, o buffer e o corte do pulo e decide a
+                            // velocidade a cada passo, como a campanha (`tiles2d.rs`).
+                            if controller == b::EntityDefinitionController::TilePlatformer {
+                                let input = TileInput::new(axes, jump)?;
+                                self.data.entity_mut(h.id)?.tile_input = Some(input);
+                            } else {
+                                // O chão também é um contato medido: teleportada depois da
+                                // medição, a entidade não está apoiada no chão antigo.
+                                let grounded =
+                                    self.data.contacts_current(h) && self.contacts.grounded(h);
+                                let motion = super::controllers::motion(
+                                    *self.program.rules.dimension,
+                                    controller,
+                                    &settings,
+                                    axes,
+                                    jump,
+                                    grounded,
+                                    previous,
+                                )?;
+                                let entity = self.data.entity_mut(h.id)?;
+                                entity.velocity = motion.velocity;
+                                if let Some(rotation) = motion.rotation {
+                                    entity.rotation = rotation;
+                                    entity.angular_velocity = [0.0; 3];
+                                }
                             }
                         }
                         F::SetScoreEffect(v) => {

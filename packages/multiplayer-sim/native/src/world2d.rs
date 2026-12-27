@@ -6,7 +6,7 @@ use super::{
     model::{Data, Handle},
     program::Program,
     rules::Contacts,
-    tiles2d::{Aabb, TileBody},
+    tiles2d::{cell_of, Aabb, TileBody, TileWorld},
 };
 use rapier2d::prelude::*;
 use serde::{Deserialize, Serialize};
@@ -21,12 +21,40 @@ pub struct World2D {
     pub grounded: BTreeSet<Handle>,
     /// Corpos de peças (`tile-platformer`, `tiles2d.rs`): a pose deles é decidida aqui, em f64.
     pub tiles: BTreeMap<u32, TileBody>,
-    /// As caixas sólidas paradas (corpos estáticos não-sensores), refeitas a cada `sync`.
+    /// Os contatos dos corpos de peças com as peças do mapa no último `advance` (MP-35, peças da
+    /// campanha): com uma caixa sólida, só a cabeçada (a célula que ele bateu subindo); com uma
+    /// zona (água, escada, plataforma de passar por baixo, espinhos), a célula do CENTRO dele, como
+    /// a campanha lê a peça do herói. Valem no lugar dos contatos do Rapier com essas peças.
+    pub tile_contacts: BTreeSet<(Handle, Handle)>,
+    /// As entidades que são peças do mapa para os corpos de peças (as caixas sólidas paradas e as
+    /// zonas), refeitas a cada `sync`; guardadas para o `refresh_contacts` depois de um restore.
+    pub tile_pieces: BTreeSet<Handle>,
+    /// As caixas sólidas paradas (corpos estáticos não-sensores), refeitas a cada `sync`, e a
+    /// entidade de cada uma (na mesma ordem).
     #[serde(skip)]
     solids: Vec<Aabb>,
+    #[serde(skip)]
+    solid_handles: Vec<Handle>,
+    /// As zonas das peças (`tile-one-way`, `tile-water`, `tile-ladder`, `tile-zone`), na pose de
+    /// cada uma, com a entidade; e as caixas de cada tipo para o resolvedor.
+    #[serde(skip)]
+    zones: Vec<(Handle, Aabb)>,
+    #[serde(skip)]
+    one_way: Vec<Aabb>,
+    #[serde(skip)]
+    water: Vec<Aabb>,
+    #[serde(skip)]
+    ladder: Vec<Aabb>,
     /// As caixas cinemáticas não-sensoras (a plataforma), relativas à pose do corpo no `sync`.
     #[serde(skip)]
     movers: Vec<(RigidBodyHandle, Aabb)>,
+}
+fn pair(a: Handle, b: Handle) -> (Handle, Handle) {
+    if a < b {
+        (a, b)
+    } else {
+        (b, a)
+    }
 }
 
 impl World2D {
@@ -42,7 +70,14 @@ impl World2D {
             contacts: BTreeSet::new(),
             grounded: BTreeSet::new(),
             tiles: BTreeMap::new(),
+            tile_contacts: BTreeSet::new(),
+            tile_pieces: BTreeSet::new(),
             solids: Vec::new(),
+            solid_handles: Vec::new(),
+            zones: Vec::new(),
+            one_way: Vec::new(),
+            water: Vec::new(),
+            ladder: Vec::new(),
             movers: Vec::new(),
         }
     }
@@ -52,6 +87,8 @@ impl World2D {
         Some([p.x as f64, p.y as f64])
     }
     pub fn advance(&mut self) {
+        // Os contatos das peças valem para os dois passos do tick (a campanha lê a cada passo).
+        let mut touched = BTreeSet::new();
         for _ in 0..limits::PHYSICS_SUBSTEPS {
             // A ordem da campanha: o herói anda e bate nas peças, depois o cenário anda e leva
             // quem está em cima dele.
@@ -62,9 +99,30 @@ impl World2D {
                     .iter()
                     .map(|(h, local)| local.moved(self.translation(*h).unwrap_or([0.0, 0.0])))
                     .collect::<Vec<_>>();
+                let world = TileWorld {
+                    solids: &self.solids,
+                    one_way: &self.one_way,
+                    water: &self.water,
+                    ladder: &self.ladder,
+                    movers: &movers,
+                };
                 for (id, tile) in self.tiles.iter_mut() {
-                    if let Some(index) = tile.step(&self.solids, &movers) {
+                    let outcome = tile.step(&world);
+                    if let Some(index) = outcome.landed {
                         riders.push((*id, self.movers[index].0));
+                    }
+                    if let Some(cell) = outcome.bump {
+                        for (index, solid) in self.solids.iter().enumerate() {
+                            if solid.contains(cell) {
+                                touched.insert(pair(tile.handle, self.solid_handles[index]));
+                            }
+                        }
+                    }
+                    let here = cell_of(tile.position);
+                    for (handle, zone) in &self.zones {
+                        if zone.contains(here) {
+                            touched.insert(pair(tile.handle, *handle));
+                        }
                     }
                     if let Some(body) = self
                         .entities
@@ -103,6 +161,7 @@ impl World2D {
                 }
             }
         }
+        self.tile_contacts = touched;
         self.refresh_contacts();
     }
     fn handle(&self, collider: ColliderHandle) -> Option<Handle> {
@@ -142,11 +201,20 @@ impl World2D {
                 }
             }
         }
-        // O chão de um corpo de peças é o do resolvedor dele (com o coiote da campanha), não a
-        // normal de um contato do Rapier.
+        // Um corpo de peças encosta nas peças do mapa só como a campanha lê (a cabeçada numa caixa
+        // sólida, o centro numa zona): os contatos do Rapier com elas saem e entram os do resolvedor.
+        if !self.tiles.is_empty() {
+            let tiles = self.tiles.values().map(|t| t.handle).collect::<BTreeSet<_>>();
+            let pieces = &self.tile_pieces;
+            contacts.retain(|(a, b)| {
+                !((tiles.contains(a) && pieces.contains(b)) || (tiles.contains(b) && pieces.contains(a)))
+            });
+            contacts.extend(self.tile_contacts.iter().copied());
+        }
+        // O chão de um corpo de peças é o do resolvedor dele, não a normal de um contato do Rapier.
         for tile in self.tiles.values() {
             grounded.remove(&tile.handle);
-            if tile.jump_ready() {
+            if tile.on_ground {
                 grounded.insert(tile.handle);
             }
         }
@@ -181,7 +249,13 @@ impl World2D {
         self.tiles
             .retain(|id, tile| data.entity(*id).is_some_and(|e| e.handle == tile.handle));
         self.solids.clear();
+        self.solid_handles.clear();
+        self.zones.clear();
+        self.one_way.clear();
+        self.water.clear();
+        self.ladder.clear();
         self.movers.clear();
+        self.tile_pieces.clear();
         // Só as regras com corpo de peças pagam a conta das caixas.
         let tile_rules = program
             .rules
@@ -295,30 +369,54 @@ impl World2D {
                     half: box_half,
                     gravity: 0.0,
                     fall: 0.0,
+                    walk: 0.0,
+                    jump: 0.0,
                     on_ground: false,
                     coyote: 0.0,
+                    buffer: 0.0,
+                    held: false,
+                    input: super::model::TileInput::default(),
                 });
                 state.position = [e.position[0], e.position[1]];
                 state.velocity = [e.velocity[0], e.velocity[1]];
                 state.half = box_half;
                 state.gravity = super::tiles2d::GRAVITY * d.physics.gravity_scale;
                 state.fall = d.physics.max_speed;
+                state.walk = d.physics.move_speed;
+                state.jump = d.physics.jump_speed;
+                state.input = e.tile_input.unwrap_or_default();
             } else if tile_rules
-                && !d.physics.sensor
                 && matches!(
                     d.body_kind,
                     b::EntityDefinitionBodyKind::Static | b::EntityDefinitionBodyKind::Kinematic
                 )
             {
-                let handle = *self.entities.get(&e.handle.id).ok_or(Error::Invalid)?;
-                for attachment in &d.colliders {
-                    let Some(local) = box_bounds(program, e, attachment)? else {
-                        continue;
-                    };
-                    if d.body_kind == b::EntityDefinitionBodyKind::Static {
-                        self.solids.push(local.moved([e.position[0], e.position[1]]));
-                    } else {
-                        self.movers.push((handle, local));
+                let zone = is_tile_zone(d.controller);
+                let solid = !zone && !d.physics.sensor;
+                if zone || solid {
+                    let handle = *self.entities.get(&e.handle.id).ok_or(Error::Invalid)?;
+                    for attachment in &d.colliders {
+                        let Some(local) = box_bounds(program, e, attachment)? else {
+                            continue;
+                        };
+                        let placed = local.moved([e.position[0], e.position[1]]);
+                        match d.controller {
+                            b::EntityDefinitionController::TileOneWay => self.one_way.push(placed),
+                            b::EntityDefinitionController::TileWater => self.water.push(placed),
+                            b::EntityDefinitionController::TileLadder => self.ladder.push(placed),
+                            _ => {}
+                        }
+                        if zone {
+                            self.zones.push((e.handle, placed));
+                        } else if d.body_kind == b::EntityDefinitionBodyKind::Static {
+                            self.solids.push(placed);
+                            self.solid_handles.push(e.handle);
+                        } else {
+                            self.movers.push((handle, local));
+                        }
+                    }
+                    if zone || d.body_kind == b::EntityDefinitionBodyKind::Static {
+                        self.tile_pieces.insert(e.handle);
                     }
                 }
             }
@@ -384,7 +482,10 @@ impl World2D {
                     && program.definition(&e.definition)?.controller
                         == b::EntityDefinitionController::TilePlatformer
                     && tile.position.iter().chain(&tile.velocity).all(|v| v.is_finite())
-                    && tile.coyote.is_finite(),
+                    && [tile.coyote, tile.buffer, tile.walk, tile.jump]
+                        .iter()
+                        .all(|v| v.is_finite())
+                    && tile.input.validate().is_ok(),
             )?;
         }
         for (id, handle) in &self.entities {
@@ -398,6 +499,16 @@ impl World2D {
         }
         Ok(())
     }
+}
+/// As zonas das peças da campanha (MP-35): estáticas, sensoras e de caixas (`Program::validate`).
+pub fn is_tile_zone(controller: b::EntityDefinitionController) -> bool {
+    matches!(
+        controller,
+        b::EntityDefinitionController::TileOneWay
+            | b::EntityDefinitionController::TileWater
+            | b::EntityDefinitionController::TileLadder
+            | b::EntityDefinitionController::TileZone
+    )
 }
 /// A caixa (meia largura, meia altura) do corpo de peças: um colisor de caixa no centro, sem giro
 /// (`Program::validate` recusa o resto).

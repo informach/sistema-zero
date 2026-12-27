@@ -106,6 +106,7 @@ fn public_data(program: &Program, state: b::PublicState) -> Result<Data> {
                     velocity: *e.velocity,
                     angular_velocity: *e.angular_velocity,
                     fields,
+                    tile_input: None,
                 }),
             })
         })

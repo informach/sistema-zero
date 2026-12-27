@@ -101,6 +101,33 @@ pub struct Entity {
     pub velocity: [f64; 3],
     pub angular_velocity: [f64; 3],
     pub fields: BTreeMap<String, Atom>,
+    /// O último controle de um corpo de peças (`tile-platformer`); `None` nos outros controles.
+    pub tile_input: Option<TileInput>,
+}
+/// O controle de um corpo de peças (as peças da campanha na MP-35, 27/12/2026): andar (-1 a 1),
+/// cima/baixo (-1 a 1, para cima positivo) e correr (0 ou 1) nos eixos, e o pulo SEGURADO. O passo
+/// do resolvedor (`tiles2d.rs`) lê o controle a cada passo de física e mede ali o aperto (a borda do
+/// pulo segurado), o buffer e o corte do pulo, como a campanha lê as teclas a cada passo fixo.
+#[derive(Debug, Clone, Copy, Default, PartialEq, Serialize, Deserialize)]
+pub struct TileInput {
+    pub axes: [f64; 3],
+    pub jump: bool,
+}
+impl TileInput {
+    pub fn new(axes: [f64; 3], jump: bool) -> Result<Self> {
+        let input = Self { axes, jump };
+        input.validate()?;
+        Ok(input)
+    }
+    pub fn validate(&self) -> Result<()> {
+        ensure(
+            self.axes[0].is_finite()
+                && self.axes[0].abs() <= 1.0
+                && self.axes[1].is_finite()
+                && self.axes[1].abs() <= 1.0
+                && (self.axes[2] == 0.0 || self.axes[2] == 1.0),
+        )
+    }
 }
 #[derive(Debug, Clone, Serialize, Deserialize)]
 pub struct Slot {
