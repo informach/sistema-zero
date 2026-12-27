@@ -603,7 +603,8 @@ function chaoECerca() {
         range(c)
           .map((x) => y * c + x)
           .filter((k) => !fora.includes(k) && !tapete.includes(k))
-    window.pintar = (k) => {
+    // Não pode se chamar `pintar`: é o nome de quem desenha a tela (`tela.js`), no mesmo escopo.
+    window.pintarChao = (k) => {
       const lista = m ? livres(Math.floor(k / c)) : [k],
         tudo = lista.every((t) => s.a.includes(t))
       s.a = tudo ? s.a.filter((t) => !lista.includes(t)) : [...new Set([...s.a, ...lista])]
@@ -621,7 +622,7 @@ function chaoECerca() {
               ? '<div class=cell style="background:' + gold + '"></div>'
               : btn(
                   '',
-                  'pintar(' + k + ')',
+                  'pintarChao(' + k + ')',
                   a.includes(k),
                   'aria-label="Fileira ' +
                     (Math.floor(k / c) + 1) +
@@ -1258,17 +1259,17 @@ function clubes() {
         svg(
           360,
           190,
-          pt(130, 95, 88, '#def6ed') +
+          // Os totais incluem a interseção. Dentro das partes exclusivas pareceriam
+          // contar só as crianças que fazem um dos esportes.
+          tx(95, 23, 'Bola: ' + bola, 22) +
+            tx(261, 23, 'Natação: ' + nada, 22) +
+            pt(140, 110, 76, '#def6ed') +
             '<g fill-opacity=".6">' +
-            pt(230, 95, 88, '#d9e6ff') +
+            pt(220, 110, 76, '#d9e6ff') +
             '</g>' +
-            pt(130, 95, 88, 'none') +
-            tx(92, 82, 'Bola', 20) +
-            tx(92, 112, bola, 28) +
-            tx(268, 82, 'Natação', 20) +
-            tx(268, 112, nada, 28) +
-            tx(180, 82, 'Os dois', 15) +
-            tx(180, 112, i === 84 ? dois : '?', 28),
+            pt(140, 110, 76, 'none') +
+            tx(180, 103, 'Os dois', 16) +
+            tx(180, 134, i === 84 ? dois : '?', 28),
         ),
     }
   return {
@@ -2107,7 +2108,7 @@ function render() {
   board.className = 'board' + (cardMode ? ' cardFace' : '')
   board.innerHTML = jogo.tela
   board.querySelectorAll('button').forEach((el) => {
-    if (/^(toggle|pintar|ligar)\(/.test(el.getAttribute('onclick')))
+    if (/^(toggle|pintarChao|ligar)\(/.test(el.getAttribute('onclick')))
       el.setAttribute('aria-pressed', el.classList.contains('on') || el.classList.contains('hit'))
   })
   const escolhida = cardMode ? choice : picked

@@ -548,56 +548,165 @@ export function QuadroMedidas({ q, v, travado, parado, marks, mudar }: PropsDoQu
 
 const PESO = [1000, 100, 10, 1] as const
 const COR_DA_CASA = ['#a78bfa', '#f472b6', '#38bdf8', '#fbbf24'] as const
+// Uma centena tem dez linhas de dez. O cubo mostra a mesma placa em dez camadas.
+function PecaDecimal({ casa }: Readonly<{ casa: number }>) {
+  const cor = COR_DA_CASA[casa]
+  const malha = Array.from(
+    { length: 9 },
+    (_, i) => `M${10 * i + 10} 0v100M0 ${10 * i + 10}h100`,
+  ).join('')
+  const cubo = casa === 0
+  const bloco = cubo ? 52 : 44
+  if (casa < 2)
+    return (
+      <svg
+        aria-hidden="true"
+        width={bloco}
+        height={bloco}
+        viewBox={cubo ? '-3 -35 140 140' : '-3 -3 106 106'}
+        stroke={COR.tinta}
+        strokeWidth="3"
+        strokeLinejoin="round"
+        fill={cor}
+      >
+        {cubo && (
+          <>
+            <path d="M0 0L32 -32H132L100 0Z" fill="#d9ceff" />
+            <path d="M100 0L132 -32V68L100 100Z" fill="#8561d1" />
+            <path
+              d={Array.from(
+                { length: 9 },
+                (_, i) =>
+                  `M${10 * i + 10} 0l32 -32M100 ${10 * i + 10}l32 -32M${3.2 * (i + 1)} -${3.2 * (i + 1)}h100v100`,
+              ).join('')}
+              strokeWidth="1.25"
+              fill="none"
+            />
+          </>
+        )}
+        <rect width="100" height="100" rx="2" />
+        <path d={malha} strokeWidth="1.45" fill="none" />
+      </svg>
+    )
+  return casa === 2 ? (
+    <svg aria-hidden="true" width="13" height="75" viewBox="0 0 13 75">
+      <rect
+        x="1"
+        y="1"
+        width="11"
+        height="73"
+        rx="2"
+        fill={cor}
+        stroke={COR.tinta}
+        strokeWidth="1.8"
+      />
+      <path
+        d={Array.from({ length: 9 }, (_, i) => `M1 ${1 + (i + 1) * 7.3}h11`).join('')}
+        stroke={COR.tinta}
+        strokeWidth="1.1"
+      />
+    </svg>
+  ) : (
+    <svg aria-hidden="true" width="19" height="19">
+      <rect
+        x="1"
+        y="1"
+        width="17"
+        height="17"
+        rx="3"
+        stroke={COR.tinta}
+        strokeWidth="2"
+        fill={cor}
+      />
+    </svg>
+  )
+}
 function Material({ casa, n }: Readonly<{ casa: number; n: number }>) {
-  const cor = COR_DA_CASA[casa] ?? '#fbbf24'
-  const [w, h] = [
-    [40, 40],
-    [36, 36],
-    [11, 62],
-    [19, 19],
-  ][casa] as [number, number]
   return (
     <span
-      className="flex flex-wrap content-start justify-center gap-1"
-      style={{ minHeight: 132 }}
+      className="flex w-full flex-wrap content-start justify-center gap-1"
+      style={{ minHeight: 94 }}
       aria-hidden="true"
     >
       {Array.from({ length: n }, (_, i) => (
         // biome-ignore lint/suspicious/noArrayIndexKey: peças iguais
-        <svg key={i} width={w} height={h} viewBox={`0 0 ${w} ${h}`}>
-          <rect
-            x="1"
-            y="1"
-            width={w - 2}
-            height={h - 2}
-            rx="3"
-            fill={cor}
-            stroke={COR.tinta}
-            strokeWidth="1.8"
-          />
-          {casa === 2 ? (
-            <path
-              d={Array.from({ length: 9 }, (_, k) => `M1 ${(k + 1) * 6.1}h9`).join('')}
-              stroke={COR.tinta}
-              strokeWidth=".8"
-            />
-          ) : null}
-          {casa < 2 ? (
-            <path
-              d={Array.from(
-                { length: 4 },
-                (_, k) => `M${((k + 1) * w) / 5} 1v${h - 2}M1 ${((k + 1) * h) / 5}h${w - 2}`,
-              ).join('')}
-              stroke={COR.tinta}
-              strokeWidth=".7"
-            />
-          ) : null}
-          {casa === 0 ? (
-            <path d={`M1 1l${w - 2} ${h - 2}`} stroke="#fff" strokeWidth="2.5" />
-          ) : null}
-        </svg>
+        <PecaDecimal key={i} casa={casa} />
       ))}
     </span>
+  )
+}
+// Na montagem livre, manter as casas em uma linha até no celular. As trocas com
+// números de dois dígitos e os botões de abrir só entram nas contas armadas.
+function MontarNumero({ q, v, travado, parado, marks, mudar }: PropsDoQuadro<'blocos'>) {
+  return (
+    <div className="@container w-full max-w-3xl mx-auto">
+      <div
+        className="grid items-stretch gap-1.5 @lg:gap-3"
+        style={{ gridTemplateColumns: `repeat(${q.casas},minmax(0,1fr))` }}
+      >
+        {CASAS_DO_ANO.map((nome, i) => {
+          if (i < 4 - q.casas) return null
+          const n = v[i] ?? 0
+          return (
+            <div
+              key={nome}
+              className="flex min-w-0 flex-col items-center gap-1 px-1 py-2 @lg:gap-2 @lg:py-3"
+              style={{ ...cartao, ...(marks.has(`casa-${i}`) ? { boxShadow: ANEL_ACESO } : {}) }}
+            >
+              <span style={{ ...BALOO, color: COR.tinta, fontSize: 'clamp(12px,3.9cqw,22px)' }}>
+                {nome}
+              </span>
+              <span
+                style={{
+                  ...BALOO,
+                  fontSize: 21,
+                  background: COR_DA_CASA[i],
+                  color: COR.tinta,
+                  padding: '0 5px',
+                  borderRadius: 9,
+                }}
+              >
+                {PESO[i]}
+              </span>
+              <Material casa={i} n={n} />
+              <div
+                role="group"
+                aria-label={nome}
+                className="mt-auto flex flex-col items-center gap-1.5"
+              >
+                {!parado && (
+                  <Botao
+                    label={`Pôr: ${nome}`}
+                    disabled={travado || n >= 9}
+                    onClick={() => mudar(troca(v, i, n + 1))}
+                    style={{ minWidth: 56 }}
+                  >
+                    +
+                  </Botao>
+                )}
+                <output
+                  aria-label={`${nome}: ${n}`}
+                  style={{ ...BALOO, fontSize: 34, lineHeight: 1.25, color: COR.tinta }}
+                >
+                  {n}
+                </output>
+                {!parado && (
+                  <Botao
+                    label={`Tirar: ${nome}`}
+                    claro
+                    disabled={travado || !n}
+                    onClick={() => mudar(troca(v, i, n - 1))}
+                    style={{ minWidth: 56 }}
+                  >
+                    −
+                  </Botao>
+                )}
+              </div>
+            </div>
+          )
+        })}
+      </div>
+    </div>
   )
 }
 function ContaArmada({
@@ -663,7 +772,27 @@ function ContaArmada({
     </div>
   )
 }
-export function QuadroBlocos({ q, v, travado, parado, marks, mudar }: PropsDoQuadro<'blocos'>) {
+export function QuadroBlocos({
+  q,
+  v,
+  travado,
+  parado,
+  marks,
+  mudar,
+  dizer,
+}: PropsDoQuadro<'blocos'>) {
+  if (!q.conta)
+    return (
+      <MontarNumero
+        dizer={dizer}
+        q={q}
+        v={v}
+        travado={travado}
+        parado={parado}
+        marks={marks}
+        mudar={mudar}
+      />
+    )
   const primeira = 4 - q.casas
   const trocar = (i: number) => mudar(v.map((n, j) => (j === i ? n - 10 : j === i - 1 ? n + 1 : n)))
   const abrir = (i: number) => mudar(v.map((n, j) => (j === i ? n - 1 : j === i + 1 ? n + 10 : n)))
@@ -1174,14 +1303,70 @@ export function QuadroPintar({ q, v, travado, marks, mudar }: PropsDoQuadro<'pin
 
 // ── Separar, ordenar e pistas ───────────────────────────────────────────────────────────────
 
+// A leitura usa a pista original. Só desenhe compras cujas quantidades cabem na fileira.
+function CompraIlustrada({ pista }: Readonly<{ pista: string }>) {
+  const compra = /^1 caderno e ([1-3]) lápis: (\d+) reais\.$/.exec(pista)
+  if (!compra) return <>{pista}</>
+  return (
+    <>
+      <span className="sr-only">{pista}</span>
+      <span aria-hidden="true" className="flex items-center gap-1">
+        <Caderno lado={42} /> +
+        <span className="flex w-[108px]">
+          {['a', 'b', 'c'].slice(0, Number(compra[1])).map((k) => (
+            <FiguraDoAno key={k} nome="lapis" lado={36} />
+          ))}
+        </span>
+        <span className="whitespace-nowrap">= R$ {compra[2]}</span>
+      </span>
+    </>
+  )
+}
+function Caderno({ lado }: Readonly<{ lado: number }>) {
+  return (
+    <svg width={lado} height={lado} viewBox="0 0 100 100" aria-hidden="true">
+      <rect
+        x="19"
+        y="7"
+        width="67"
+        height="86"
+        rx="8"
+        fill="#fff"
+        stroke="#1f3059"
+        strokeWidth="5"
+      />
+      <rect
+        x="19"
+        y="6"
+        width="67"
+        height="79"
+        rx="8"
+        fill="#4365db"
+        stroke="#1f3059"
+        strokeWidth="5"
+      />
+      <rect x="35" y="21" width="38" height="24" rx="5" fill="#fff" />
+      <path d="M43 30h23m-23 7h15" stroke="#9cb1ea" strokeWidth="4" strokeLinecap="round" />
+      <path
+        d="M11 21h15M11 37h15M11 53h15M11 69h15"
+        stroke="#1f3059"
+        strokeWidth="7"
+        strokeLinecap="round"
+      />
+      <path d="m60 57 8 7 12-16v21l-11 8-12-12Z" fill="#ffce49" />
+    </svg>
+  )
+}
+
 export function Pistas({
   pistas,
   compacto = false,
-}: Readonly<{ pistas: readonly string[]; compacto?: boolean }>) {
+  compras = false,
+}: Readonly<{ pistas: readonly string[]; compacto?: boolean; compras?: boolean }>) {
   // O palco encolhe em tela baixa: o Ouvir cresce na mesma medida e fica com 56 px no dedo.
   return (
     <div
-      className="flex w-full max-w-[46rem] items-center gap-3 p-3"
+      className={cn('flex w-full max-w-[46rem] items-center gap-3 p-3', compras && 'flex-wrap')}
       style={
         {
           ...cartao,
@@ -1196,8 +1381,14 @@ export function Pistas({
             key={pista}
             style={{ ...BALOO, fontWeight: 700, fontSize: 21, lineHeight: 1.25, color: COR.tinta }}
           >
-            {pistas.length > 1 ? `${i + 1}. ` : ''}
-            {pista}
+            {compras ? (
+              <CompraIlustrada pista={pista} />
+            ) : (
+              <>
+                {pistas.length > 1 ? `${i + 1}. ` : ''}
+                {pista}
+              </>
+            )}
           </li>
         ))}
       </ol>
@@ -1211,6 +1402,12 @@ export function Pistas({
   )
 }
 export function QuadroSeparar({ q, v, travado, parado, marks, mudar }: PropsDoQuadro<'separar'>) {
+  const compras =
+    q.itens.length === 2 &&
+    q.itens.some((i) => i.texto === 'caderno') &&
+    q.itens.some((i) => i.texto === 'lápis') &&
+    q.destinos.length === 3 &&
+    q.destinos.every((i) => i.texto?.endsWith(' reais'))
   const [mao, pegar] = useState<number | null>(null)
   const levar = (i: number, destino: number) => {
     if (travado) return
@@ -1234,8 +1431,9 @@ export function QuadroSeparar({ q, v, travado, parado, marks, mudar }: PropsDoQu
         className={cn('cursor-pointer border-0 p-2', marks.has(`item-${i}`) && 'fg-wrong')}
         style={{
           ...drag.bind(String(i), travado).style,
-          minWidth: 76,
+          minWidth: compras ? 58 : 76,
           minHeight: 64,
+          padding: compras ? 4 : undefined,
           borderRadius: 18,
           touchAction: 'none',
           background: naMao ? COR.amareloClaro : '#fff',
@@ -1248,6 +1446,18 @@ export function QuadroSeparar({ q, v, travado, parado, marks, mudar }: PropsDoQu
       >
         {q.notas ? (
           <span style={{ ...BALOO, fontSize: 19, color: COR.tinta }}>{item.texto}</span>
+        ) : compras ? (
+          <span
+            className="flex flex-col items-center"
+            style={{ ...BALOO, color: COR.tinta, fontSize: compras && v[i] !== -1 ? 14 : 17 }}
+          >
+            {item.texto === 'caderno' ? (
+              <Caderno lado={44} />
+            ) : (
+              <FiguraDoAno nome="lapis" lado={44} />
+            )}
+            {item.texto}
+          </span>
         ) : (
           <DesenhoDoItem item={item} lado={64} />
         )}
@@ -1257,7 +1467,7 @@ export function QuadroSeparar({ q, v, travado, parado, marks, mudar }: PropsDoQu
   const soltos = v.flatMap((d, i) => (d < 0 ? [i] : []))
   return (
     <div className="flex w-full flex-col items-center gap-4">
-      {q.pistas ? <Pistas pistas={q.pistas} /> : null}
+      {q.pistas ? <Pistas pistas={q.pistas} compacto={compras} compras={compras} /> : null}
       {q.notas ? (
         <div
           className="flex gap-2"
@@ -1300,9 +1510,11 @@ export function QuadroSeparar({ q, v, travado, parado, marks, mudar }: PropsDoQu
             data-fg-drop={d}
             // Cinco lugares em fila (anteontem… depois de amanhã) cabem no tablet em pé.
             className={
-              q.destinos.length > 4 || q.notas
-                ? 'flex min-w-32 flex-1 flex-col items-center gap-2 p-2'
-                : 'flex min-w-44 flex-1 flex-col items-center gap-2 p-2'
+              compras
+                ? 'flex min-w-0 flex-1 flex-col items-center gap-1 p-1'
+                : q.destinos.length > 4 || q.notas
+                  ? 'flex min-w-32 flex-1 flex-col items-center gap-2 p-2'
+                  : 'flex min-w-44 flex-1 flex-col items-center gap-2 p-2'
             }
             style={{
               maxWidth: 330,
@@ -1319,7 +1531,7 @@ export function QuadroSeparar({ q, v, travado, parado, marks, mudar }: PropsDoQu
               className="flex min-h-14 w-full cursor-pointer items-center justify-center border-0 p-2"
               style={{ borderRadius: 18, background: mao === null ? 'transparent' : COR.ilhaClara }}
             >
-              {q.notas ? (
+              {q.notas || compras ? (
                 <span style={{ ...BALOO, fontSize: 19, color: COR.tinta, lineHeight: 1.1 }}>
                   {destino.texto}
                 </span>

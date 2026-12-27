@@ -120,7 +120,8 @@ def prepare():
                 if not any(item['slug'] == slug for item in items):
                     items.append({'kind': 'library', 'slug': slug})
         tracks.append({
-            'key': course['slug'], 'name': f"Matemática · {next(c['nome'] for c in read(COMMON / 'catalogo-cursos.json') if c['band'] == profile)}",
+            # A faixa é um campo da trilha (`ageBand`) e não entra no nome.
+            'key': course['slug'], 'name': 'Matemática' if course['ageBand'] else f"Matemática · {next(c['nome'] for c in read(COMMON / 'catalogo-cursos.json') if c['band'] == profile)}",
             'ageBand': course['ageBand'], 'audience': 'adult' if profile in ('pais', 'professores') else 'kids',
             'areaSlug': 'matematica' if course['ageBand'] else None, 'items': items,
         })

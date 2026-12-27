@@ -67,6 +67,13 @@ def speech(text):
 def make_part(key,title_,text,visual=None):
     return dict(key=key,titulo=title_,fala=speech(text),naTela=visual or 'Ilustrar as relações e destacar os dados do exemplo, sem acrescentar informação à pergunta.')
 
+def com_resposta(texto,resposta):
+    """A resolução de um exemplo sempre diz a resposta: “só caberiam 5 peças” explica, mas não responde. O número não
+    conta como dito quando vem com π (36π não é 36)."""
+    junto=lambda s:re.sub(r'(?<=\d)\.(?=\d{3}\b)','',s.lower().replace('−','-'))
+    r=str(resposta).strip().rstrip('.')
+    dito=re.search(r'(?<![\w,/])'+re.escape(junto(r))+r'(?![\wπ,/]\S|[\wπ])',junto(texto))
+    return texto if dito else texto.rstrip()+' Resposta: '+r+'.'
 def make_course(band):
     meta=deepcopy(BANDS[band]);meta.update(band=band,slug='matematica-olimpica-'+band,estado='autoria-local',pasta=str(folder(band).relative_to(ROOT)).replace('\\','/'))
     lessons=[]
@@ -93,12 +100,13 @@ def make_course(band):
                 # Exemplos autorais novos evitam depender de figuras ausentes na gravação.
                 topic=SKILL_TOPIC[k][(ix-1)%len(SKILL_TOPIC[k])]
                 ex=problem(topic,0 if band=='explorador' or ix<=2 else 2 if ix==5 and band in ['inventor','arquiteto','visionario','realizador'] else 1,ix+7)
-                example=dict(pergunta=ex['prompt'],resolucao=ex['solution'],origem='autoral-novo',topic=topic)
+                # O Explorador fica como está enquanto as aulas dele passam pela revisão (dezembro de 2026).
+                example=dict(pergunta=ex['prompt'],resolucao=ex['solution'] if band=='explorador' else com_resposta(ex['solution'],ex['answer']),origem='autoral-novo',topic=topic)
                 intro=source['introduction'] if band!='explorador' else ['Eu vou mostrar uma maneira de começar.','Agora vamos conferir uma relação.','Olhe o que a pergunta pede.','Compare este novo caso.','Você pode mostrar como pensou.'][ix-1]
                 text=intro+' '+('Observe um exemplo. ')+example['pergunta']+' '+example['resolucao']
                 if valid:
                     it=valid[0]
-                    extra=dict(pergunta=it['prompt'],resolucao=it['explanation'],origem='acervo-local:'+source['id']+':'+it['id'])
+                    extra=dict(pergunta=it['prompt'],resolucao=com_resposta(it['explanation'],it['answer'] if 'answer' in it else str(it['grading']['value']).replace('.',',')),origem='acervo-local:'+source['id']+':'+it['id'])
                     # Adultos usam exemplos novos e contextos neutros, não a troca mecânica de nomes.
                     if band not in ['realizador','explorador']:text+=' Agora compare outro caso. '+extra['pergunta']+' '+extra['resolucao']
                     else:extra=None

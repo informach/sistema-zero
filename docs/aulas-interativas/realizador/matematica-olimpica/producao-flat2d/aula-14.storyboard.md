@@ -6,7 +6,7 @@ Fala completa e Na tela: [roteiro da aula](../aulas/14-tempo-e-medidas.roteiro.m
 
 ## Clipe video-14-ideia · A hora tem sessenta minutos
 
-Duração estimada: 119 s (pela fala, com as pausas) · Elenco: Helena, André · Cenário: `loja-de-materiais` · Figurino: Helena `helena-aula`, André `andre-trabalho`
+Duração estimada: 118 s (pela fala, com as pausas) · Elenco: Helena, André · Cenário: `loja-de-materiais` · Figurino: Helena `helena-aula`, André `andre-trabalho`
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -15,7 +15,7 @@ Duração estimada: 119 s (pela fala, com as pausas) · Elenco: Helena, André �
 | 3 | “Se faz tempo que você não faz conta com horas: uma hora tem sessenta minutos, e a calculadora conta em base dez.” | detalhe | Um relógio com o ponteiro dos minutos fazendo a volta inteira: “60 min = 1 h”; ao lado, a calculadora com “base 10” riscado sobre os minutos. | só a voz da Helena | comprovante | retomar o pré-requisito |
 | 4 | “Na linha do tempo: das treze e cinquenta até a hora cheia são dez minutos; dali até as dezessete, três horas inteiras; e faltam vinte minutos.” | detalhe | Linha do tempo de 13h50 a 17h20, com três arcos: “10”, “3 h” e “20”. | só a voz da Helena | relógio | mostrar o método |
 | 5 | “Escrevendo: duração igual a minutos até a hora cheia, mais sessenta vezes as horas inteiras, mais os minutos que faltam.” | detalhe | Embaixo dos arcos: d = (até a hora cheia) + 60 · h + (o que falta) = 10 + 180 + 20 = 210 min; sob o 60, “minutos de uma hora”. | só a voz da Helena | linha | notação com significado |
-| 6 | “Por que vale: na hora cheia, os minutos zeram, e dali em diante cada hora vale sessenta minutos.” | detalhe | O ponto da hora cheia ganha contorno: “:00”; ao lado, a condição “mesmo dia”. | só a voz da Helena | notação | justificar e dizer a condição |
+| 6 | “Por que vale: na hora cheia, os minutos zeram, e dali em diante cada hora vale sessenta minutos.” | detalhe | O ponto da hora cheia ganha contorno: “:00”; ao lado, “entrada e saída no mesmo dia”. | só a voz da Helena | notação | justificar e dizer a condição |
 | 7 | “Uma decisão da Débora: a consulta dela é às nove e quarenta, e ela precisa sair às onze e cinco para voltar ao escritório.” | detalhe | O quadro de decisão aparece com as três áreas fixas; em Situação: “consulta 9h40; sair 11h05; quanto tempo?”. | Helena `apontar-d` (atencao); André `repouso` | linha | apresentar a situação |
 | 8 | “Três caminhos: ir até as dez, somar a hora inteira e o resto; fazer onze vírgula zero cinco menos nove vírgula quarenta; ou ver quanto a consulta costuma durar.” | detalhe | Em Caminhos: “Até 10h, a hora inteira e o resto”; “11,05 − 9,40 na calculadora”; “Quanto a consulta costuma durar”. **pausa de 3 s** | Helena `escuta` (curiosa); André `pensar` | tudo | escolher o caminho |
 | 9 | “O da hora cheia: vinte minutos até as dez, sessenta até as onze e mais cinco, oitenta e cinco minutos.” | detalhe | O primeiro caminho ganha contorno; em Razão: “na hora cheia os minutos zeram; a calculadora conta em base 10”. | Helena `apresentar` (satisfeita); André `repouso` | caminhos | dar a razão |

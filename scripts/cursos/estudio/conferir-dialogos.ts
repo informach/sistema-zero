@@ -33,6 +33,41 @@ for (const row of rows) {
   const clip = project.motion.animations.find((a: { id: string }) => a.id === board.animationId)
   const elenco = board.guests ?? []
   const receita = JSON.parse(read(row.file))
+  // No gesto em dois toques, a mesma mão sai da peça antes de indicar a caixa.
+  // Verifique os quadros montados, já com as pausas de participação.
+  const ponteiros = new Set<string>(
+    (receita.pecas ?? [])
+      .filter((p: { arte: string }) => p.arte === 'clube-detetive-dedo')
+      .map((p: { id: string }) => 'node-' + p.id),
+  )
+  if (ponteiros.size > 1) {
+    // Quando as duas telas estão lado a lado, cada uma demonstra o mesmo toque.
+    const ids = new Set(receita.pecas.map((p: { id: string }) => p.id))
+    const comparacao = ids.has('tela-mesa') && ids.has('tela-celular')
+    const tracks = clip.tracks.filter(
+      (t: { targetId: string; property: string }) =>
+        ponteiros.has(t.targetId) && t.property === 'opacity',
+    )
+    if (tracks.length > 1) {
+      const recorte = { ...clip, tracks }
+      for (let i = 0; i < clip.frames; i++) {
+        const pose = evaluateAnimation(recorte, i)
+        const ativos = [...ponteiros].filter((id) => (pose.get(id)?.opacity ?? 0) > 50)
+        if (
+          comparacao &&
+          ativos.length === 2 &&
+          ativos.some(
+            (id) => id.endsWith('-mesa') && ativos.includes(id.replace(/-mesa$/, '-celular')),
+          )
+        )
+          continue
+        if (ativos.length > 1)
+          throw Error(
+            `${row.id} · dois ponteiros em ${(i / clip.fps).toFixed(2)} s · ${ativos.join(', ')}`,
+          )
+      }
+    }
+  }
   const previstos = (receita.dialogos ?? []).filter((d: { regravacao?: boolean }) => !d.regravacao)
   const falantes = elenco
     .flatMap((g: { actor: string; lines: unknown[] }) => g.lines.map(() => g.actor))

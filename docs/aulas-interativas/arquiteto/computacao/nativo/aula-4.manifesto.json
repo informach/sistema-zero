@@ -9,8 +9,820 @@
       "plannedVideo": "Título: Perguntas que abrem ramos\n\nModelar decisões com uma árvore e deslocamentos com um grafo, comparando caminhos possíveis.\n\nVídeo ainda não gravado. Fala integral: computacao-arquiteto-a04-p01"
     },
     {
+      "key": "fala-crie",
+      "content": {
+        "kind": "dialogue",
+        "pose": "speaking",
+        "text": "Monte as duas perguntas do totem e teste com três visitantes."
+      }
+    },
+    {
       "key": "video-2",
       "plannedVideo": "Título: Pontos e ligações\n\nModelar decisões com uma árvore e deslocamentos com um grafo, comparando caminhos possíveis.\n\nVídeo ainda não gravado. Fala integral: computacao-arquiteto-a04-p02"
+    },
+    {
+      "key": "crie",
+      "content": {
+        "kind": "studio",
+        "purpose": "experiment",
+        "level": "avancado-2d",
+        "allowedModes": ["blocks", "bridge"],
+        "allowLevelReveal": false,
+        "allowBlocks": [
+          "sz_css_body_background",
+          "sz_css_body_text_color",
+          "sz_css_border_radius",
+          "sz_css_decl",
+          "sz_css_font_size",
+          "sz_css_padding",
+          "sz_css_rule",
+          "sz_css_text_color",
+          "sz_frame_appearance",
+          "sz_frame_start",
+          "sz_frame_structure",
+          "sz_html_h3",
+          "sz_html_p",
+          "sz_js_function",
+          "sz_js_if_else",
+          "sz_js_return",
+          "sz_js_set_property",
+          "sz_val_arg",
+          "sz_val_call_function",
+          "sz_val_compare",
+          "sz_val_text"
+        ],
+        "initialProject": {
+          "formatVersion": 2,
+          "projectTools": [],
+          "id": "01MAW4ZV7JM77WSN17QAPWSZE0",
+          "name": "O totem da feira",
+          "createdAt": 1798388575475,
+          "updatedAt": 1798388575475,
+          "mode": "blocks",
+          "files": {
+            "index.html": "<!doctype html>\n<html lang=\"pt-BR\">\n  <head>\n    <meta charset=\"UTF-8\" />\n    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\" />\n    <title>O totem da feira</title>\n    <link rel=\"stylesheet\" href=\"style.css\" />\n  </head>\n  <body>\n    <h3 id=\"caso0\">Sem oficina</h3>\n    <p id=\"linha0\">Teste o programa</p>\n    <h3 id=\"caso1\">Com som</h3>\n    <p id=\"linha1\">Teste o programa</p>\n    <h3 id=\"caso2\">Sem som</h3>\n    <p id=\"linha2\">Teste o programa</p>\n    <script src=\"script.js\"></script>\n  </body>\n</html>\n",
+            "style.css": "body {\n  margin: 0;\n  padding: 18px;\n  background: #e9eef6;\n  color: #0f1a33;\n  font-family: system-ui, sans-serif;\n}\n\nh3 {\n  margin: 0 0 6px;\n  font-size: 16px;\n}\n\np {\n  margin: 0 0 16px;\n  padding: 12px;\n  background: #fff;\n  border-radius: 12px;\n  color: #1b5cf3;\n  font-weight: 700;\n}\n",
+            "script.js": "(function __szProjectRun() {\n  // Ao iniciar\n  function visitante(oficina, som) {\n    if (oficina === \"não\") {\n      return \"Pátio\";\n    } else {\n      if (som === \"sim\") {\n        return \"Estúdio\";\n      }\n    }\n    return \"Escolha um destino\";\n  }\n  {\n    const el = document.getElementById(\"linha0\");\n    if (el) el.textContent = visitante(\"não\", \"não\");\n  }\n  {\n    const el = document.getElementById(\"linha1\");\n    if (el) el.textContent = visitante(\"sim\", \"sim\");\n  }\n  {\n    const el = document.getElementById(\"linha2\");\n    if (el) el.textContent = visitante(\"sim\", \"não\");\n  }\n  // Quando acontecer\n  // Enquanto estiver rodando\n})();\n"
+          },
+          "extraFiles": [],
+          "assets": [],
+          "ir": {
+            "version": 2,
+            "html": [
+              {
+                "type": "element",
+                "tag": "h3",
+                "id": "caso0",
+                "text": "Sem oficina",
+                "__id": "example_html_0"
+              },
+              {
+                "type": "element",
+                "tag": "p",
+                "id": "linha0",
+                "text": "Teste o programa",
+                "__id": "example_html_1"
+              },
+              {
+                "type": "element",
+                "tag": "h3",
+                "id": "caso1",
+                "text": "Com som",
+                "__id": "example_html_2"
+              },
+              {
+                "type": "element",
+                "tag": "p",
+                "id": "linha1",
+                "text": "Teste o programa",
+                "__id": "example_html_3"
+              },
+              {
+                "type": "element",
+                "tag": "h3",
+                "id": "caso2",
+                "text": "Sem som",
+                "__id": "example_html_4"
+              },
+              {
+                "type": "element",
+                "tag": "p",
+                "id": "linha2",
+                "text": "Teste o programa",
+                "__id": "example_html_5"
+              }
+            ],
+            "css": [
+              {
+                "selector": "body",
+                "declarations": {
+                  "margin": "0",
+                  "padding": "18px",
+                  "background": "#e9eef6",
+                  "color": "#0f1a33",
+                  "font-family": "system-ui, sans-serif"
+                },
+                "__id": "example_css_0"
+              },
+              {
+                "selector": "h3",
+                "declarations": {
+                  "margin": "0 0 6px",
+                  "font-size": "16px"
+                },
+                "__id": "example_css_1"
+              },
+              {
+                "selector": "p",
+                "declarations": {
+                  "margin": "0 0 16px",
+                  "padding": "12px",
+                  "background": "#fff",
+                  "border-radius": "12px",
+                  "color": "#1b5cf3",
+                  "font-weight": "700"
+                },
+                "__id": "example_css_2"
+              }
+            ],
+            "behavior": {
+              "start": [
+                {
+                  "type": "funcDecl",
+                  "name": "visitante",
+                  "params": ["oficina", "som"],
+                  "body": [
+                    {
+                      "type": "if",
+                      "cond": {
+                        "type": "binop",
+                        "op": "===",
+                        "left": {
+                          "type": "var",
+                          "name": "oficina",
+                          "__id": "example_start_0_body_0_cond_left"
+                        },
+                        "right": {
+                          "type": "str",
+                          "value": "não",
+                          "__id": "example_start_0_body_0_cond_right"
+                        },
+                        "__id": "example_start_0_body_0_cond"
+                      },
+                      "then": [
+                        {
+                          "type": "return",
+                          "value": {
+                            "type": "str",
+                            "value": "Pátio",
+                            "__id": "example_start_0_body_0_then_0_value"
+                          },
+                          "__id": "example_start_0_body_0_then_0"
+                        }
+                      ],
+                      "else": [
+                        {
+                          "type": "if",
+                          "cond": {
+                            "type": "binop",
+                            "op": "===",
+                            "left": {
+                              "type": "var",
+                              "name": "som",
+                              "__id": "example_start_0_body_0_else_0_cond_left"
+                            },
+                            "right": {
+                              "type": "str",
+                              "value": "sim",
+                              "__id": "example_start_0_body_0_else_0_cond_right"
+                            },
+                            "__id": "example_start_0_body_0_else_0_cond"
+                          },
+                          "then": [
+                            {
+                              "type": "return",
+                              "value": {
+                                "type": "str",
+                                "value": "Estúdio",
+                                "__id": "example_start_0_body_0_else_0_then_0_value"
+                              },
+                              "__id": "example_start_0_body_0_else_0_then_0"
+                            }
+                          ],
+                          "__id": "example_start_0_body_0_else_0"
+                        }
+                      ],
+                      "__id": "example_start_0_body_0"
+                    },
+                    {
+                      "type": "return",
+                      "value": {
+                        "type": "str",
+                        "value": "Escolha um destino",
+                        "__id": "example_start_0_body_1_value"
+                      },
+                      "__id": "example_start_0_body_1"
+                    }
+                  ],
+                  "__id": "example_start_0"
+                },
+                {
+                  "type": "setText",
+                  "targetId": "linha0",
+                  "value": {
+                    "type": "call",
+                    "name": "visitante",
+                    "args": [
+                      {
+                        "type": "str",
+                        "value": "não",
+                        "__id": "example_start_1_value_args_0"
+                      },
+                      {
+                        "type": "str",
+                        "value": "não",
+                        "__id": "example_start_1_value_args_1"
+                      }
+                    ],
+                    "__id": "example_start_1_value"
+                  },
+                  "__id": "example_start_1"
+                },
+                {
+                  "type": "setText",
+                  "targetId": "linha1",
+                  "value": {
+                    "type": "call",
+                    "name": "visitante",
+                    "args": [
+                      {
+                        "type": "str",
+                        "value": "sim",
+                        "__id": "example_start_2_value_args_0"
+                      },
+                      {
+                        "type": "str",
+                        "value": "sim",
+                        "__id": "example_start_2_value_args_1"
+                      }
+                    ],
+                    "__id": "example_start_2_value"
+                  },
+                  "__id": "example_start_2"
+                },
+                {
+                  "type": "setText",
+                  "targetId": "linha2",
+                  "value": {
+                    "type": "call",
+                    "name": "visitante",
+                    "args": [
+                      {
+                        "type": "str",
+                        "value": "sim",
+                        "__id": "example_start_3_value_args_0"
+                      },
+                      {
+                        "type": "str",
+                        "value": "não",
+                        "__id": "example_start_3_value_args_1"
+                      }
+                    ],
+                    "__id": "example_start_3_value"
+                  },
+                  "__id": "example_start_3"
+                }
+              ],
+              "events": [],
+              "loops": []
+            },
+            "extensions": []
+          },
+          "blocksState": {
+            "blocks": {
+              "languageVersion": 0,
+              "blocks": [
+                {
+                  "type": "sz_frame_structure",
+                  "inputs": {
+                    "CHILDREN": {
+                      "block": {
+                        "type": "sz_html_h3",
+                        "id": "example_html_0",
+                        "fields": {
+                          "TEXT": "Sem oficina"
+                        },
+                        "data": "{\"id\":\"caso0\"}",
+                        "next": {
+                          "block": {
+                            "type": "sz_html_p",
+                            "id": "example_html_1",
+                            "fields": {
+                              "TEXT": "Teste o programa"
+                            },
+                            "data": "{\"id\":\"linha0\"}",
+                            "next": {
+                              "block": {
+                                "type": "sz_html_h3",
+                                "id": "example_html_2",
+                                "fields": {
+                                  "TEXT": "Com som"
+                                },
+                                "data": "{\"id\":\"caso1\"}",
+                                "next": {
+                                  "block": {
+                                    "type": "sz_html_p",
+                                    "id": "example_html_3",
+                                    "fields": {
+                                      "TEXT": "Teste o programa"
+                                    },
+                                    "data": "{\"id\":\"linha1\"}",
+                                    "next": {
+                                      "block": {
+                                        "type": "sz_html_h3",
+                                        "id": "example_html_4",
+                                        "fields": {
+                                          "TEXT": "Sem som"
+                                        },
+                                        "data": "{\"id\":\"caso2\"}",
+                                        "next": {
+                                          "block": {
+                                            "type": "sz_html_p",
+                                            "id": "example_html_5",
+                                            "fields": {
+                                              "TEXT": "Teste o programa"
+                                            },
+                                            "data": "{\"id\":\"linha2\"}"
+                                          }
+                                        }
+                                      }
+                                    }
+                                  }
+                                }
+                              }
+                            }
+                          }
+                        }
+                      }
+                    }
+                  },
+                  "x": 18,
+                  "y": 1050
+                },
+                {
+                  "type": "sz_frame_appearance",
+                  "inputs": {
+                    "CHILDREN": {
+                      "block": {
+                        "type": "sz_css_body_background",
+                        "fields": {
+                          "COLOR": "#e9eef6"
+                        },
+                        "id": "example_css_0",
+                        "next": {
+                          "block": {
+                            "type": "sz_css_body_text_color",
+                            "fields": {
+                              "COLOR": "#0f1a33"
+                            },
+                            "next": {
+                              "block": {
+                                "type": "sz_css_padding",
+                                "fields": {
+                                  "SELECTOR": "body",
+                                  "VALUE": 18
+                                },
+                                "next": {
+                                  "block": {
+                                    "type": "sz_css_rule",
+                                    "fields": {
+                                      "SELECTOR": "body"
+                                    },
+                                    "inputs": {
+                                      "CHILDREN": {
+                                        "block": {
+                                          "type": "sz_css_decl",
+                                          "fields": {
+                                            "PROP": "margin",
+                                            "VALUE": "0"
+                                          },
+                                          "next": {
+                                            "block": {
+                                              "type": "sz_css_decl",
+                                              "fields": {
+                                                "PROP": "font-family",
+                                                "VALUE": "system-ui, sans-serif"
+                                              }
+                                            }
+                                          }
+                                        }
+                                      }
+                                    },
+                                    "next": {
+                                      "block": {
+                                        "type": "sz_css_font_size",
+                                        "fields": {
+                                          "SELECTOR": "h3",
+                                          "VALUE": 16
+                                        },
+                                        "id": "example_css_1",
+                                        "next": {
+                                          "block": {
+                                            "type": "sz_css_rule",
+                                            "fields": {
+                                              "SELECTOR": "h3"
+                                            },
+                                            "inputs": {
+                                              "CHILDREN": {
+                                                "block": {
+                                                  "type": "sz_css_decl",
+                                                  "fields": {
+                                                    "PROP": "margin",
+                                                    "VALUE": "0 0 6px"
+                                                  }
+                                                }
+                                              }
+                                            },
+                                            "next": {
+                                              "block": {
+                                                "type": "sz_css_padding",
+                                                "fields": {
+                                                  "SELECTOR": "p",
+                                                  "VALUE": 12
+                                                },
+                                                "id": "example_css_2",
+                                                "next": {
+                                                  "block": {
+                                                    "type": "sz_css_text_color",
+                                                    "fields": {
+                                                      "SELECTOR": "p",
+                                                      "COLOR": "#1b5cf3"
+                                                    },
+                                                    "next": {
+                                                      "block": {
+                                                        "type": "sz_css_border_radius",
+                                                        "fields": {
+                                                          "SELECTOR": "p",
+                                                          "VALUE": 12
+                                                        },
+                                                        "next": {
+                                                          "block": {
+                                                            "type": "sz_css_rule",
+                                                            "fields": {
+                                                              "SELECTOR": "p"
+                                                            },
+                                                            "inputs": {
+                                                              "CHILDREN": {
+                                                                "block": {
+                                                                  "type": "sz_css_decl",
+                                                                  "fields": {
+                                                                    "PROP": "margin",
+                                                                    "VALUE": "0 0 16px"
+                                                                  },
+                                                                  "next": {
+                                                                    "block": {
+                                                                      "type": "sz_css_decl",
+                                                                      "fields": {
+                                                                        "PROP": "background",
+                                                                        "VALUE": "#fff"
+                                                                      },
+                                                                      "next": {
+                                                                        "block": {
+                                                                          "type": "sz_css_decl",
+                                                                          "fields": {
+                                                                            "PROP": "font-weight",
+                                                                            "VALUE": "700"
+                                                                          }
+                                                                        }
+                                                                      }
+                                                                    }
+                                                                  }
+                                                                }
+                                                              }
+                                                            }
+                                                          }
+                                                        }
+                                                      }
+                                                    }
+                                                  }
+                                                }
+                                              }
+                                            }
+                                          }
+                                        }
+                                      }
+                                    }
+                                  }
+                                }
+                              }
+                            }
+                          }
+                        }
+                      }
+                    }
+                  },
+                  "x": 18,
+                  "y": 1850
+                },
+                {
+                  "type": "sz_frame_start",
+                  "inputs": {
+                    "CHILDREN": {
+                      "block": {
+                        "type": "sz_js_function",
+                        "id": "example_start_0",
+                        "fields": {
+                          "NAME": "visitante"
+                        },
+                        "inputs": {
+                          "BODY": {
+                            "block": {
+                              "type": "sz_js_if_else",
+                              "id": "example_start_0_body_0",
+                              "inputs": {
+                                "THEN": {
+                                  "block": {
+                                    "type": "sz_js_return",
+                                    "id": "example_start_0_body_0_then_0",
+                                    "inputs": {
+                                      "VALUE": {
+                                        "block": {
+                                          "type": "sz_val_text",
+                                          "fields": {
+                                            "TEXT": "Pátio"
+                                          },
+                                          "id": "example_start_0_body_0_then_0_value"
+                                        }
+                                      }
+                                    }
+                                  }
+                                },
+                                "ELSE": {
+                                  "block": {
+                                    "type": "sz_js_if_else",
+                                    "id": "example_start_0_body_0_else_0",
+                                    "inputs": {
+                                      "THEN": {
+                                        "block": {
+                                          "type": "sz_js_return",
+                                          "id": "example_start_0_body_0_else_0_then_0",
+                                          "inputs": {
+                                            "VALUE": {
+                                              "block": {
+                                                "type": "sz_val_text",
+                                                "fields": {
+                                                  "TEXT": "Estúdio"
+                                                },
+                                                "id": "example_start_0_body_0_else_0_then_0_value"
+                                              }
+                                            }
+                                          }
+                                        }
+                                      },
+                                      "COND": {
+                                        "block": {
+                                          "type": "sz_val_compare",
+                                          "fields": {
+                                            "OP": "==="
+                                          },
+                                          "inputs": {
+                                            "LEFT": {
+                                              "block": {
+                                                "type": "sz_val_arg",
+                                                "fields": {
+                                                  "NAME": "som"
+                                                },
+                                                "id": "example_start_0_body_0_else_0_cond_left"
+                                              }
+                                            },
+                                            "RIGHT": {
+                                              "block": {
+                                                "type": "sz_val_text",
+                                                "fields": {
+                                                  "TEXT": "sim"
+                                                },
+                                                "id": "example_start_0_body_0_else_0_cond_right"
+                                              }
+                                            }
+                                          },
+                                          "id": "example_start_0_body_0_else_0_cond"
+                                        }
+                                      }
+                                    }
+                                  }
+                                },
+                                "COND": {
+                                  "block": {
+                                    "type": "sz_val_compare",
+                                    "fields": {
+                                      "OP": "==="
+                                    },
+                                    "inputs": {
+                                      "LEFT": {
+                                        "block": {
+                                          "type": "sz_val_arg",
+                                          "fields": {
+                                            "NAME": "oficina"
+                                          },
+                                          "id": "example_start_0_body_0_cond_left"
+                                        }
+                                      },
+                                      "RIGHT": {
+                                        "block": {
+                                          "type": "sz_val_text",
+                                          "fields": {
+                                            "TEXT": "não"
+                                          },
+                                          "id": "example_start_0_body_0_cond_right"
+                                        }
+                                      }
+                                    },
+                                    "id": "example_start_0_body_0_cond"
+                                  }
+                                }
+                              },
+                              "extraState": {
+                                "hasElse": true
+                              },
+                              "next": {
+                                "block": {
+                                  "type": "sz_js_return",
+                                  "id": "example_start_0_body_1",
+                                  "inputs": {
+                                    "VALUE": {
+                                      "block": {
+                                        "type": "sz_val_text",
+                                        "fields": {
+                                          "TEXT": "Escolha um destino"
+                                        },
+                                        "id": "example_start_0_body_1_value"
+                                      }
+                                    }
+                                  }
+                                }
+                              }
+                            }
+                          }
+                        },
+                        "extraState": {
+                          "params": [
+                            {
+                              "name": "oficina",
+                              "id": "p0"
+                            },
+                            {
+                              "name": "som",
+                              "id": "p1"
+                            }
+                          ]
+                        },
+                        "next": {
+                          "block": {
+                            "type": "sz_js_set_property",
+                            "id": "example_start_1",
+                            "fields": {
+                              "PROP": "textContent",
+                              "TARGET_KIND": "id",
+                              "TARGET": "linha0"
+                            },
+                            "inputs": {
+                              "VALUE": {
+                                "block": {
+                                  "type": "sz_val_call_function",
+                                  "fields": {
+                                    "NAME": "visitante"
+                                  },
+                                  "inputs": {
+                                    "ARG0": {
+                                      "block": {
+                                        "type": "sz_val_text",
+                                        "fields": {
+                                          "TEXT": "não"
+                                        },
+                                        "id": "example_start_1_value_args_0"
+                                      }
+                                    },
+                                    "ARG1": {
+                                      "block": {
+                                        "type": "sz_val_text",
+                                        "fields": {
+                                          "TEXT": "não"
+                                        },
+                                        "id": "example_start_1_value_args_1"
+                                      }
+                                    }
+                                  },
+                                  "extraState": {
+                                    "items": 2
+                                  },
+                                  "id": "example_start_1_value"
+                                }
+                              }
+                            },
+                            "next": {
+                              "block": {
+                                "type": "sz_js_set_property",
+                                "id": "example_start_2",
+                                "fields": {
+                                  "PROP": "textContent",
+                                  "TARGET_KIND": "id",
+                                  "TARGET": "linha1"
+                                },
+                                "inputs": {
+                                  "VALUE": {
+                                    "block": {
+                                      "type": "sz_val_call_function",
+                                      "fields": {
+                                        "NAME": "visitante"
+                                      },
+                                      "inputs": {
+                                        "ARG0": {
+                                          "block": {
+                                            "type": "sz_val_text",
+                                            "fields": {
+                                              "TEXT": "sim"
+                                            },
+                                            "id": "example_start_2_value_args_0"
+                                          }
+                                        },
+                                        "ARG1": {
+                                          "block": {
+                                            "type": "sz_val_text",
+                                            "fields": {
+                                              "TEXT": "sim"
+                                            },
+                                            "id": "example_start_2_value_args_1"
+                                          }
+                                        }
+                                      },
+                                      "extraState": {
+                                        "items": 2
+                                      },
+                                      "id": "example_start_2_value"
+                                    }
+                                  }
+                                },
+                                "next": {
+                                  "block": {
+                                    "type": "sz_js_set_property",
+                                    "id": "example_start_3",
+                                    "fields": {
+                                      "PROP": "textContent",
+                                      "TARGET_KIND": "id",
+                                      "TARGET": "linha2"
+                                    },
+                                    "inputs": {
+                                      "VALUE": {
+                                        "block": {
+                                          "type": "sz_val_call_function",
+                                          "fields": {
+                                            "NAME": "visitante"
+                                          },
+                                          "inputs": {
+                                            "ARG0": {
+                                              "block": {
+                                                "type": "sz_val_text",
+                                                "fields": {
+                                                  "TEXT": "sim"
+                                                },
+                                                "id": "example_start_3_value_args_0"
+                                              }
+                                            },
+                                            "ARG1": {
+                                              "block": {
+                                                "type": "sz_val_text",
+                                                "fields": {
+                                                  "TEXT": "não"
+                                                },
+                                                "id": "example_start_3_value_args_1"
+                                              }
+                                            }
+                                          },
+                                          "extraState": {
+                                            "items": 2
+                                          },
+                                          "id": "example_start_3_value"
+                                        }
+                                      }
+                                    }
+                                  }
+                                }
+                              }
+                            }
+                          }
+                        }
+                      }
+                    }
+                  },
+                  "x": 18,
+                  "y": 18
+                }
+              ]
+            }
+          },
+          "installedExtensions": []
+        }
+      }
     },
     {
       "key": "faca-voce",
@@ -136,13 +948,67 @@
       "title": "Pontos e ligações",
       "objective": "Modelar decisões com uma árvore e deslocamentos com um grafo, comparando caminhos possíveis.",
       "intent": "explanation",
-      "blockKeys": ["video-2"],
-      "workspaceKey": null,
+      "blockKeys": ["fala-crie", "video-2", "crie"],
+      "workspaceKey": "crie",
       "externalTool": null,
       "pendingMedia": [],
       "completion": {
         "version": 1,
-        "blockIds": ["video-2"]
+        "blockIds": ["video-2"],
+        "projectChecks": [
+          {
+            "id": "arquiteto-crie-1",
+            "label": "Sem oficina vai para o Pátio",
+            "hint": "Quem não tem oficina precisa responder à segunda pergunta?",
+            "rule": {
+              "type": "functionReturns",
+              "name": "visitante",
+              "cases": [
+                {
+                  "args": ["não", "não"],
+                  "expected": "Pátio"
+                },
+                {
+                  "args": ["não", "sim"],
+                  "expected": "Pátio"
+                }
+              ]
+            },
+            "optional": true
+          },
+          {
+            "id": "arquiteto-crie-2",
+            "label": "Oficina com som vai para o Estúdio",
+            "hint": "O Estúdio tem isolamento de som.",
+            "rule": {
+              "type": "functionReturns",
+              "name": "visitante",
+              "cases": [
+                {
+                  "args": ["sim", "sim"],
+                  "expected": "Estúdio"
+                }
+              ]
+            },
+            "optional": true
+          },
+          {
+            "id": "arquiteto-crie-3",
+            "label": "Oficina sem som vai para a Bancada",
+            "hint": "Falta o último senão. O que mostrar para quem tem oficina e não precisa de som?",
+            "rule": {
+              "type": "functionReturns",
+              "name": "visitante",
+              "cases": [
+                {
+                  "args": ["sim", "não"],
+                  "expected": "Bancada"
+                }
+              ]
+            },
+            "optional": true
+          }
+        ]
       }
     },
     {

@@ -233,6 +233,19 @@ const verificacao = (passou: boolean) => ({
 })
 
 describe('a resposta da verificação', () => {
+  test('na prática opcional, o avanço livre não esconde o desafio que falta', () => {
+    for (const faixa of ['arquiteto', 'visionario', 'realizador'] as const) {
+      const objectives = verificacao(false).objectives.map((o) => ({ ...o, optional: true }))
+      expect(respostaDoProjeto(faixa, { passed: true, objectives })).toEqual({
+        titulo: 'Prática opcional · 1 de 3',
+        porque: 'Olhe o bloco "perto da porta".',
+      })
+      for (const objetivo of objectives) objetivo.passed = true
+      expect(respostaDoProjeto(faixa, { passed: true, objectives }).titulo).toBe(
+        'Prática concluída!',
+      )
+    }
+  })
   test('cada faixa ouve o resultado do jeito dela', () => {
     expect(casosQueBatem(verificacao(false))).toEqual({ certos: 1, total: 2 })
     expect(AGE_BANDS.map((faixa) => respostaDoProjeto(faixa, verificacao(true)).titulo)).toEqual([

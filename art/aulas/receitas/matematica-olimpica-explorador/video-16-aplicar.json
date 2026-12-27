@@ -1,0 +1,1243 @@
+{
+  "versao": 1,
+  "cenario": "clube-sala",
+  "esperaViva": true,
+  "atores": [
+    {
+      "id": "helena",
+      "x": 229,
+      "y": 147,
+      "escala": 1.14
+    },
+    {
+      "id": "debinha-crianca",
+      "x": 1650,
+      "y": 207,
+      "escala": 1.12,
+      "de": "a cestinha da"
+    },
+    {
+      "id": "zappy",
+      "x": 951,
+      "y": 111,
+      "escala": 0.61,
+      "de": {
+        "fala": "seiscentos gramas",
+        "offset": 0.88,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": "primeiro a mesma"
+    }
+  ],
+  "pecas": [
+    {
+      "arte": "clube-detetive-unidade-feijao",
+      "id": "quilo",
+      "x": 809,
+      "y": 332,
+      "escala": 1.12,
+      "ate": "a cestinha da"
+    },
+    {
+      "arte": "clube-detetive-unidade-ideia-anterior",
+      "id": "ideia-anterior",
+      "x": 629.5,
+      "y": 171,
+      "escala": 1,
+      "ate": "a cestinha da"
+    },
+    {
+      "arte": "clube-detetive-unidade-frutas",
+      "id": "frutas",
+      "x": 1083,
+      "y": 342,
+      "escala": 1,
+      "de": "já pôs",
+      "ate": "primeiro a mesma"
+    },
+    {
+      "arte": "clube-detetive-unidade-bike",
+      "id": "bike",
+      "x": 503,
+      "y": 344,
+      "escala": 1,
+      "de": "a cestinha da",
+      "ate": "primeiro a mesma"
+    },
+    {
+      "arte": "clube-detetive-unidade-limite-bike",
+      "id": "limite-bike",
+      "x": 567.5,
+      "y": 190,
+      "escala": 1,
+      "de": "aguenta um quilo",
+      "ate": "primeiro a mesma"
+    },
+    {
+      "arte": "clube-detetive-unidade-ja-bike",
+      "id": "ja-bike",
+      "x": 1063.0,
+      "y": 596,
+      "escala": 1,
+      "de": "seiscentos gramas",
+      "ate": "primeiro a mesma"
+    },
+    {
+      "arte": "clube-detetive-unidade-limite-em-kg",
+      "id": "limite-em-kg",
+      "x": 814.0,
+      "y": 211,
+      "escala": 1,
+      "de": "primeiro a mesma",
+      "ate": {
+        "fala": "um quilo são",
+        "offset": 0.85,
+        "vez": 2,
+        "fim": false
+      }
+    },
+    {
+      "arte": "clube-detetive-unidade-limite-em-g",
+      "id": "limite-em-g",
+      "x": 651.5,
+      "y": 211,
+      "escala": 1,
+      "de": {
+        "fala": "um quilo são",
+        "offset": 0.85,
+        "vez": 2,
+        "fim": false
+      },
+      "ate": "e dois quilos"
+    },
+    {
+      "arte": "clube-detetive-unidade-dez",
+      "id": "dez",
+      "x": 400,
+      "y": 419,
+      "escala": 1,
+      "de": "cada espaço",
+      "ate": "e dois quilos"
+    },
+    {
+      "arte": "clube-detetive-unidade-frutas",
+      "id": "fruteira",
+      "x": 782,
+      "y": 416,
+      "escala": 1.63,
+      "de": "primeiro a mesma",
+      "ate": "cada espaço"
+    },
+    {
+      "arte": "clube-detetive-unidade-peso-das-frutas",
+      "id": "peso-das-frutas",
+      "x": 824.0,
+      "y": 635,
+      "escala": 1,
+      "de": "primeiro a mesma",
+      "ate": "cada espaço"
+    },
+    {
+      "arte": "clube-detetive-unidade-verde",
+      "id": "fruta-0",
+      "x": 416,
+      "y": 435,
+      "escala": 1,
+      "de": {
+        "fala": "as frutas já",
+        "offset": 0.0,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": "e dois quilos"
+    },
+    {
+      "arte": "clube-detetive-unidade-verde",
+      "id": "fruta-1",
+      "x": 526,
+      "y": 435,
+      "escala": 1,
+      "de": {
+        "fala": "as frutas já",
+        "offset": 0.23,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": "e dois quilos"
+    },
+    {
+      "arte": "clube-detetive-unidade-verde",
+      "id": "fruta-2",
+      "x": 636,
+      "y": 435,
+      "escala": 1,
+      "de": {
+        "fala": "as frutas já",
+        "offset": 0.46,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": "e dois quilos"
+    },
+    {
+      "arte": "clube-detetive-unidade-verde",
+      "id": "fruta-3",
+      "x": 746,
+      "y": 435,
+      "escala": 1,
+      "de": {
+        "fala": "as frutas já",
+        "offset": 0.6900000000000001,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": "e dois quilos"
+    },
+    {
+      "arte": "clube-detetive-unidade-verde",
+      "id": "fruta-4",
+      "x": 856,
+      "y": 435,
+      "escala": 1,
+      "de": {
+        "fala": "as frutas já",
+        "offset": 0.92,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": "e dois quilos"
+    },
+    {
+      "arte": "clube-detetive-unidade-verde",
+      "id": "fruta-5",
+      "x": 966,
+      "y": 435,
+      "escala": 1,
+      "de": {
+        "fala": "as frutas já",
+        "offset": 1.1500000000000001,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": "e dois quilos"
+    },
+    {
+      "arte": "clube-detetive-unidade-cem",
+      "id": "cem",
+      "x": 363.0,
+      "y": 588,
+      "escala": 1,
+      "de": {
+        "fala": "cada espaço",
+        "offset": 1.04,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": "as frutas já"
+    },
+    {
+      "arte": "clube-detetive-unidade-mel",
+      "id": "novo-0",
+      "x": 1076,
+      "y": 435,
+      "escala": 1,
+      "de": "setecentos oitocentos",
+      "ate": "e dois quilos"
+    },
+    {
+      "arte": "clube-detetive-unidade-mel",
+      "id": "novo-1",
+      "x": 1186,
+      "y": 435,
+      "escala": 1,
+      "de": "oitocentos",
+      "ate": "e dois quilos"
+    },
+    {
+      "arte": "clube-detetive-unidade-mel",
+      "id": "novo-2",
+      "x": 1296,
+      "y": 435,
+      "escala": 1,
+      "de": "novecentos",
+      "ate": "e dois quilos"
+    },
+    {
+      "arte": "clube-detetive-unidade-mel",
+      "id": "novo-3",
+      "x": 1406,
+      "y": 435,
+      "escala": 1,
+      "de": "mil mais quatro",
+      "ate": "e dois quilos"
+    },
+    {
+      "arte": "clube-detetive-unidade-total-0",
+      "id": "total-0",
+      "x": 810.0,
+      "y": 631,
+      "escala": 1,
+      "de": {
+        "fala": "as frutas já",
+        "offset": 1.04,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": "setecentos oitocentos"
+    },
+    {
+      "arte": "clube-detetive-unidade-total-1",
+      "id": "total-1",
+      "x": 810.0,
+      "y": 631,
+      "escala": 1,
+      "de": "setecentos oitocentos",
+      "ate": "oitocentos"
+    },
+    {
+      "arte": "clube-detetive-unidade-total-2",
+      "id": "total-2",
+      "x": 810.0,
+      "y": 631,
+      "escala": 1,
+      "de": "oitocentos",
+      "ate": "novecentos"
+    },
+    {
+      "arte": "clube-detetive-unidade-total-3",
+      "id": "total-3",
+      "x": 810.0,
+      "y": 631,
+      "escala": 1,
+      "de": "novecentos",
+      "ate": "mil mais quatro"
+    },
+    {
+      "arte": "clube-detetive-unidade-total-4",
+      "id": "total-4",
+      "x": 810.0,
+      "y": 631,
+      "escala": 1,
+      "de": "mil mais quatro",
+      "ate": "mais quatro espaços"
+    },
+    {
+      "arte": "clube-detetive-unidade-ja-ocupado",
+      "id": "ja-ocupado",
+      "x": 589.0,
+      "y": 613,
+      "escala": 1,
+      "de": "mais quatro espaços",
+      "ate": "e dois quilos"
+    },
+    {
+      "arte": "clube-detetive-unidade-resposta",
+      "id": "resposta",
+      "x": 1146.0,
+      "y": 613,
+      "escala": 1,
+      "de": "cabem mais",
+      "ate": "e dois quilos"
+    },
+    {
+      "arte": "clube-detetive-unidade-mil",
+      "id": "um-mil",
+      "x": 474,
+      "y": 363,
+      "escala": 1,
+      "de": "mil mais mil",
+      "ate": "agora é a sua"
+    },
+    {
+      "arte": "clube-detetive-unidade-mil",
+      "id": "dois-mil",
+      "x": 474,
+      "y": 518,
+      "escala": 1,
+      "de": "mais mil dois",
+      "ate": "agora é a sua"
+    },
+    {
+      "arte": "clube-detetive-unidade-limite-dois",
+      "id": "limite-dois",
+      "x": 791.0,
+      "y": 206,
+      "escala": 1,
+      "de": "e dois quilos",
+      "ate": "dois mil gramas"
+    },
+    {
+      "arte": "clube-detetive-unidade-dois-quilos",
+      "id": "dois-quilos",
+      "x": 634.0,
+      "y": 206,
+      "escala": 1,
+      "de": "dois mil gramas",
+      "ate": "agora é a sua"
+    },
+    {
+      "arte": "clube-detetive-unidade-tela-6",
+      "id": "tela-6",
+      "x": 384,
+      "y": 264,
+      "escala": 1,
+      "de": "agora é a sua",
+      "ate": "na outra rodada",
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-unidade-tela-2",
+      "id": "tela-2",
+      "x": 384,
+      "y": 264,
+      "escala": 1,
+      "de": "na outra rodada",
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-unidade-conversao-6",
+      "id": "conversao-6",
+      "x": 997,
+      "y": 469,
+      "escala": 1,
+      "de": "agora é a sua",
+      "ate": "a linha vermelha",
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-unidade-conversao-2",
+      "id": "conversao-2",
+      "x": 997,
+      "y": 469,
+      "escala": 1,
+      "de": "na outra rodada",
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-unidade-botoes",
+      "id": "botoes",
+      "x": 987,
+      "y": 538,
+      "escala": 1,
+      "de": "mil e toque no cartão",
+      "ate": "a linha vermelha",
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-unidade-opcoes",
+      "id": "opcoes",
+      "x": 997,
+      "y": 464,
+      "escala": 1,
+      "de": "a linha vermelha",
+      "ate": "chegou e agora",
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-unidade-linha-limite",
+      "id": "linha-limite",
+      "x": 1434,
+      "y": 282,
+      "escala": 1,
+      "de": "a linha vermelha",
+      "ate": "na outra rodada"
+    },
+    {
+      "arte": "clube-detetive-unidade-caixa-acesa",
+      "id": "caixa-acesa",
+      "x": 647,
+      "y": 524,
+      "escala": 1,
+      "de": "a linha vermelha",
+      "ate": "chegou e agora"
+    },
+    {
+      "arte": "clube-detetive-unidade-quanto",
+      "id": "quanto",
+      "x": 997,
+      "y": 469,
+      "escala": 1,
+      "de": "chegou e agora",
+      "ate": "na outra rodada",
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-unidade-seta",
+      "id": "seta",
+      "x": 1090.0,
+      "y": 324,
+      "escala": 1,
+      "de": "agora é a sua",
+      "ate": "na outra rodada",
+      "mover": [
+        {
+          "em": {
+            "fala": "ele vai para",
+            "offset": 0,
+            "vez": 1,
+            "fim": false
+          },
+          "x": 1186.0,
+          "y": 324,
+          "duracao": 0.34,
+          "arco": 0
+        },
+        {
+          "em": {
+            "fala": "que está na caixa",
+            "offset": 0.42,
+            "vez": 1,
+            "fim": false
+          },
+          "x": 1090.0,
+          "y": 324,
+          "duracao": 0.34,
+          "arco": 0
+        },
+        {
+          "em": {
+            "fala": "use os pesos",
+            "offset": 0.91,
+            "vez": 1,
+            "fim": false
+          },
+          "x": 1186.0,
+          "y": 324,
+          "duracao": 0.34,
+          "arco": 0
+        },
+        {
+          "em": {
+            "fala": "use os pesos",
+            "offset": 1.89,
+            "vez": 1,
+            "fim": false
+          },
+          "x": 1282.0,
+          "y": 324,
+          "duracao": 0.34,
+          "arco": 0
+        },
+        {
+          "em": {
+            "fala": "use os pesos",
+            "offset": 2.88,
+            "vez": 1,
+            "fim": false
+          },
+          "x": 1378.0,
+          "y": 324,
+          "duracao": 0.34,
+          "arco": 0
+        },
+        {
+          "em": {
+            "fala": "se passar",
+            "offset": 0.21,
+            "vez": 1,
+            "fim": false
+          },
+          "x": 1474.0,
+          "y": 324,
+          "duracao": 0.34,
+          "arco": 0
+        },
+        {
+          "em": {
+            "fala": "o peso volta",
+            "offset": 0.42,
+            "vez": 1,
+            "fim": false
+          },
+          "x": 1378.0,
+          "y": 324,
+          "duracao": 0.34,
+          "arco": 0
+        },
+        {
+          "em": {
+            "fala": "um mais leve",
+            "offset": 0.34,
+            "vez": 1,
+            "fim": false
+          },
+          "x": 1426.0,
+          "y": 324,
+          "duracao": 0.34,
+          "arco": 0
+        }
+      ]
+    },
+    {
+      "arte": "clube-detetive-unidade-ponteiro-5650",
+      "id": "leitura-0",
+      "x": 1026.0,
+      "y": 279,
+      "escala": 1,
+      "de": "agora é a sua",
+      "ate": {
+        "fala": "ele vai para",
+        "offset": 0,
+        "vez": 1,
+        "fim": false
+      },
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-unidade-ponteiro-5750",
+      "id": "leitura-1",
+      "x": 1122.0,
+      "y": 279,
+      "escala": 1,
+      "de": {
+        "fala": "ele vai para",
+        "offset": 0,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": {
+        "fala": "que está na caixa",
+        "offset": 0.42,
+        "vez": 1,
+        "fim": false
+      },
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-unidade-ponteiro-5650",
+      "id": "leitura-2",
+      "x": 1026.0,
+      "y": 279,
+      "escala": 1,
+      "de": {
+        "fala": "que está na caixa",
+        "offset": 0.42,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": {
+        "fala": "use os pesos",
+        "offset": 0.91,
+        "vez": 1,
+        "fim": false
+      },
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-unidade-ponteiro-5750",
+      "id": "leitura-3",
+      "x": 1122.0,
+      "y": 279,
+      "escala": 1,
+      "de": {
+        "fala": "use os pesos",
+        "offset": 0.91,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": {
+        "fala": "use os pesos",
+        "offset": 1.89,
+        "vez": 1,
+        "fim": false
+      },
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-unidade-ponteiro-5850",
+      "id": "leitura-4",
+      "x": 1218.0,
+      "y": 279,
+      "escala": 1,
+      "de": {
+        "fala": "use os pesos",
+        "offset": 1.89,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": {
+        "fala": "use os pesos",
+        "offset": 2.88,
+        "vez": 1,
+        "fim": false
+      },
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-unidade-ponteiro-5950",
+      "id": "leitura-5",
+      "x": 1314.0,
+      "y": 279,
+      "escala": 1,
+      "de": {
+        "fala": "use os pesos",
+        "offset": 2.88,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": {
+        "fala": "se passar",
+        "offset": 0.21,
+        "vez": 1,
+        "fim": false
+      },
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-unidade-ponteiro-6050",
+      "id": "leitura-6",
+      "x": 1356,
+      "y": 279,
+      "escala": 1,
+      "de": {
+        "fala": "se passar",
+        "offset": 0.21,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": {
+        "fala": "o peso volta",
+        "offset": 0.42,
+        "vez": 1,
+        "fim": false
+      },
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-unidade-ponteiro-5950",
+      "id": "leitura-7",
+      "x": 1314.0,
+      "y": 279,
+      "escala": 1,
+      "de": {
+        "fala": "o peso volta",
+        "offset": 0.42,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": {
+        "fala": "um mais leve",
+        "offset": 0.34,
+        "vez": 1,
+        "fim": false
+      },
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-unidade-ponteiro-6000",
+      "id": "leitura-8",
+      "x": 1356,
+      "y": 279,
+      "escala": 1,
+      "de": {
+        "fala": "um mais leve",
+        "offset": 0.34,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": "na outra rodada",
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-unidade-ponteiro-1700",
+      "id": "leitura-9",
+      "x": 1074.0,
+      "y": 279,
+      "escala": 1,
+      "de": "na outra rodada",
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-dedo",
+      "id": "p-um",
+      "x": 1047,
+      "y": 636,
+      "escala": 1,
+      "de": "toque no peso de cem",
+      "ate": {
+        "fala": "ele vai para",
+        "offset": 0.23,
+        "vez": 1,
+        "fim": false
+      },
+      "frente": true,
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-unidade-centena",
+      "id": "exemplo",
+      "x": 660,
+      "y": 599,
+      "escala": 1,
+      "de": {
+        "fala": "ele vai para",
+        "offset": 0,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": {
+        "fala": "que está na caixa",
+        "offset": 0.42,
+        "vez": 1,
+        "fim": false
+      },
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-dedo",
+      "id": "p-tirar",
+      "x": 645,
+      "y": 628,
+      "escala": 1,
+      "de": "toque no peso que",
+      "ate": {
+        "fala": "que está na caixa",
+        "offset": 0.64,
+        "vez": 1,
+        "fim": false
+      },
+      "frente": true,
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-dedo",
+      "id": "p-cem-0",
+      "x": 1047,
+      "y": 636,
+      "escala": 1,
+      "de": {
+        "fala": "use os pesos",
+        "offset": 0.47000000000000003,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": {
+        "fala": "use os pesos",
+        "offset": 1.12,
+        "vez": 1,
+        "fim": false
+      },
+      "frente": true,
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-unidade-centena",
+      "id": "dentro-0",
+      "x": 660,
+      "y": 599,
+      "escala": 1,
+      "de": {
+        "fala": "use os pesos",
+        "offset": 0.91,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": "na outra rodada",
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-dedo",
+      "id": "p-cem-1",
+      "x": 1047,
+      "y": 636,
+      "escala": 1,
+      "de": {
+        "fala": "use os pesos",
+        "offset": 1.45,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": {
+        "fala": "use os pesos",
+        "offset": 2.1,
+        "vez": 1,
+        "fim": false
+      },
+      "frente": true,
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-unidade-centena",
+      "id": "dentro-1",
+      "x": 724,
+      "y": 599,
+      "escala": 1,
+      "de": {
+        "fala": "use os pesos",
+        "offset": 1.89,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": "na outra rodada",
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-dedo",
+      "id": "p-cem-2",
+      "x": 1047,
+      "y": 636,
+      "escala": 1,
+      "de": {
+        "fala": "use os pesos",
+        "offset": 2.44,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": {
+        "fala": "use os pesos",
+        "offset": 3.09,
+        "vez": 1,
+        "fim": false
+      },
+      "frente": true,
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-unidade-centena",
+      "id": "dentro-2",
+      "x": 788,
+      "y": 599,
+      "escala": 1,
+      "de": {
+        "fala": "use os pesos",
+        "offset": 2.88,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": "na outra rodada",
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-dedo",
+      "id": "tentativa",
+      "x": 1047,
+      "y": 636,
+      "escala": 1,
+      "de": "se passar",
+      "ate": {
+        "fala": "se passar",
+        "offset": 0.6,
+        "vez": 1,
+        "fim": false
+      },
+      "frente": true,
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-unidade-centena",
+      "id": "passou",
+      "x": 852,
+      "y": 599,
+      "escala": 1,
+      "de": {
+        "fala": "se passar",
+        "offset": 0.21,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": {
+        "fala": "o peso volta",
+        "offset": 0.42,
+        "vez": 1,
+        "fim": false
+      },
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-dedo",
+      "id": "leve",
+      "x": 1287,
+      "y": 632,
+      "escala": 1,
+      "de": "experimente um",
+      "ate": {
+        "fala": "um mais leve",
+        "offset": 0.64,
+        "vez": 1,
+        "fim": false
+      },
+      "frente": true,
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-unidade-metade",
+      "id": "cinquenta",
+      "x": 852,
+      "y": 599,
+      "escala": 1,
+      "de": {
+        "fala": "um mais leve",
+        "offset": 0.34,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": "na outra rodada",
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-unidade-pesos-novos",
+      "id": "pesos-novos",
+      "x": 649,
+      "y": 584,
+      "escala": 1,
+      "de": "só os pesos que você",
+      "ate": {
+        "fala": "toque no cartão",
+        "offset": 0,
+        "vez": 2,
+        "fim": false
+      },
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-unidade-escolha",
+      "id": "escolha",
+      "x": 985,
+      "y": 535,
+      "escala": 1,
+      "de": {
+        "fala": "toque no cartão",
+        "offset": 0,
+        "vez": 2,
+        "fim": false
+      },
+      "ate": "na outra rodada",
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-unidade-saco",
+      "id": "saco",
+      "x": 521,
+      "y": 578,
+      "escala": 1,
+      "de": "já tem mil e setecentos",
+      "ate": "qual é o primeiro",
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-unidade-comece",
+      "id": "comece",
+      "x": 996,
+      "y": 463,
+      "escala": 1,
+      "de": "troque os quilos",
+      "seca": true
+    }
+  ],
+  "camera": [
+    {
+      "alvo": "limite-em-kg",
+      "plano": "detalhe",
+      "zoom": 1.35,
+      "centroX": 965,
+      "centroY": 501,
+      "entradaS": 0,
+      "saidaS": 0,
+      "de": "primeiro a mesma",
+      "ate": {
+        "fala": "um quilo são",
+        "offset": 0.85,
+        "vez": 2,
+        "fim": false
+      },
+      "compor": [
+        {
+          "ids": ["helena", "debinha-crianca", "zappy"],
+          "ocultar": true,
+          "firme": true
+        }
+      ]
+    },
+    {
+      "alvo": "limite-em-g",
+      "plano": "detalhe",
+      "zoom": 1.35,
+      "centroX": 965,
+      "centroY": 501,
+      "entradaS": 0,
+      "saidaS": 0,
+      "de": {
+        "fala": "um quilo são",
+        "offset": 0.85,
+        "vez": 2,
+        "fim": false
+      },
+      "ate": "e dois quilos",
+      "compor": [
+        {
+          "ids": ["helena", "debinha-crianca", "zappy"],
+          "ocultar": true,
+          "firme": true
+        }
+      ]
+    },
+    {
+      "alvo": "tela-6",
+      "plano": "detalhe",
+      "zoom": 1.44,
+      "centroX": 960,
+      "centroY": 540,
+      "entradaS": 0,
+      "saidaS": 0,
+      "de": "agora é a sua",
+      "ate": "na outra rodada",
+      "compor": [
+        {
+          "ids": ["helena", "debinha-crianca", "zappy"],
+          "ocultar": true,
+          "firme": true
+        }
+      ]
+    },
+    {
+      "alvo": "tela-2",
+      "plano": "detalhe",
+      "zoom": 1.41,
+      "centroX": 960,
+      "centroY": 540,
+      "entradaS": 0,
+      "saidaS": 0,
+      "de": "na outra rodada",
+      "compor": [
+        {
+          "ids": ["helena", "debinha-crianca", "zappy"],
+          "ocultar": true,
+          "firme": true
+        }
+      ]
+    }
+  ],
+  "gestos": [
+    {
+      "ator": "debinha-crianca",
+      "em": "quantos gramas ainda",
+      "pose": "pensar",
+      "segundos": 5.06,
+      "junto": true
+    },
+    {
+      "ator": "helena",
+      "em": "quantos gramas ainda",
+      "pose": "escuta",
+      "segundos": 5.03,
+      "junto": true
+    },
+    {
+      "ator": "debinha-crianca",
+      "em": "troque tudo",
+      "pose": "apresentar",
+      "segundos": 2.56,
+      "alvo": "dois-mil"
+    }
+  ],
+  "situacoes": [
+    {
+      "acao": "A cesta aguenta um quilo.",
+      "ilustracao": "bike"
+    },
+    {
+      "acao": "Frutas de seiscentos gramas.",
+      "ilustracao": "frutas"
+    },
+    {
+      "acao": "Quatro espaços completam mil.",
+      "ilustracao": "novo-3"
+    },
+    {
+      "acao": "Duas barras para dois quilos.",
+      "ilustracao": "dois-mil"
+    },
+    {
+      "acao": "A caixa com o saco e os cartões.",
+      "ilustracao": "tela-6"
+    },
+    {
+      "acao": "O toque no peso de dentro desfaz.",
+      "ilustracao": "p-tirar"
+    },
+    {
+      "acao": "O ponteiro passa da linha e o peso volta.",
+      "ilustracao": "passou"
+    },
+    {
+      "acao": "Somar só os pesos colocados.",
+      "ilustracao": "pesos-novos"
+    },
+    {
+      "acao": "A segunda caixa começa com outra quantidade.",
+      "ilustracao": "tela-2"
+    }
+  ],
+  "dialogos": [
+    {
+      "ator": "zappy",
+      "fala": "Como faço a conta se um está em quilos e o outro em gramas?",
+      "tomada": "fala-zappy-exp-mat-16",
+      "retiming": [
+        [0, 0],
+        [0.47, 0.11],
+        [0.62, 0.53],
+        [0.91, 0.91],
+        [2.62, 2.71],
+        [2.92, 2.88],
+        [3.66, 3.66],
+        [4.56, 4.56]
+      ]
+    }
+  ],
+  "som": {
+    "ambiente": "jardim",
+    "volume": 0.38,
+    "efeitos": [
+      {
+        "em": "setecentos oitocentos",
+        "efeito": "madeira",
+        "volume": 0.102
+      },
+      {
+        "em": "oitocentos",
+        "efeito": "madeira",
+        "volume": 0.102
+      },
+      {
+        "em": "novecentos",
+        "efeito": "madeira",
+        "volume": 0.102
+      },
+      {
+        "em": "mil mais quatro",
+        "efeito": "madeira",
+        "volume": 0.102
+      }
+    ]
+  },
+  "tratamentoVoz": {
+    "sha256": "e625d0cd62ad75a7d09aaacbe2333f71f722c0ca6eb0bf905ba2fe6f236a2b93",
+    "tempos": [
+      [0, 0],
+      [0.18, 0.11],
+      [0.83, 0.83],
+      [11.28, 11.33],
+      [11.86, 11.84],
+      [15.74, 15.73],
+      [15.98, 16.02],
+      [16.44, 16.44],
+      [38.74, 39.06],
+      [38.83, 39.16],
+      [39.18, 39.2],
+      [39.45, 39.45],
+      [79.07, 79.5],
+      [79.1, 79.63],
+      [79.65, 79.65],
+      [83.33, 83.33],
+      [84.15, 84.04],
+      [84.62, 84.62],
+      [94.94, 95.35],
+      [95, 95.5],
+      [95.56, 95.56],
+      [96.75, 96.65],
+      [97.11, 97.11]
+    ]
+  }
+}

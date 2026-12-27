@@ -25,7 +25,7 @@ Duração estimada: 117 s (pela fala, com as pausas) · Elenco: Helena, André �
 
 ## Clipe video-65-aplicar · Andar na reta ou substituir
 
-Duração estimada: 119 s (pela fala, com as pausas) · Elenco: Helena, André, Débora · Cenário: `mesa-de-estudo` · Figurino: Helena `helena-aula`, André `andre`, Débora `debora`
+Duração estimada: 120 s (pela fala, com as pausas) · Elenco: Helena, André, Débora · Cenário: `mesa-de-estudo` · Figurino: Helena `helena-aula`, André `andre`, Débora `debora`
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -34,9 +34,9 @@ Duração estimada: 119 s (pela fala, com as pausas) · Elenco: Helena, André, 
 | 3 | “O André substituiu: t mais t mais dois t é quatro t, igual a vinte e oito, então t é sete.” | comparacao | Metade direita, a mesma reta de partida: t + t + 2t = 4t = 28 ⇒ t = 7. | só a voz da Helena | passeio da Débora | mostrar o método 2 |
 | 4 | “O que cada método mostra que o outro não mostra?” | comparacao | As duas metades paradas, lado a lado. **pausa de 3 s** | Helena `escuta` (curiosa); André `pensar`; Débora `pensar` | tudo | comparar métodos |
 | 5 | “O passeio da Débora mostra o ponto chegando ao plano, mas só serve com t inteiro e pequeno.” | comparacao | Embaixo da Débora, o rótulo “Mostra o ponto chegando”; embaixo do André, “Qualquer t, de uma vez”. | só a voz da Helena | os dois métodos | comparar métodos |
-| 6 | “No quadro de decisão, duas torneiras enchem uma caixa-d’água de cento e oitenta litros, com sete e treze litros por minuto.” | detalhe | Quadro de decisão. Situação: “Caixa de 180 L; torneiras de 7 e de 13 L por minuto.” Caminhos: “180 ÷ 13, a maior”; “Somar as duas em t minutos”; “Ver o preço da água”. Razão: vazia. | André `pensar`; Débora `pensar` | quadro | pôr a decisão à prova |
+| 6 | “No quadro, a mesma equação: torneiras de sete e de treze litros por minuto enchem uma caixa de cento e oitenta.” | detalhe | Quadro de decisão. Situação: “Caixa de 180 L; torneiras de 7 e de 13 L por minuto.” Caminhos: “180 ÷ 13, a maior”; “Somar as duas em t minutos”; “Ver o preço da água”. Razão: vazia. | André `pensar`; Débora `pensar` | quadro | pôr a decisão à prova |
 | 7 | “Qual caminho dá o tempo para encher?” | detalhe | Os três caminhos pulsam, um de cada vez. **pausa de 3 s** | Helena `escuta` (curiosa); André `pensar`; Débora `pensar` | tudo | passar a vez |
-| 8 | “Somar as duas: vinte t igual a cento e oitenta, nove minutos.” | detalhe | Na área Razão: 7t + 13t = 20t = 180 ⇒ t = 9; “180 ÷ 13” riscado. | Débora `apontar-d` | quadro | nomear a razão |
+| 8 | “Somar as duas, no mesmo t: vinte t igual a cento e oitenta, nove minutos.” | detalhe | Na área Razão: 7t + 13t = 20t = 180 ⇒ t = 9, com “o mesmo t” sob as duas parcelas, como em t + t + 2t = 28; “180 ÷ 13” riscado. | Débora `apontar-d` | quadro | nomear a razão |
 | 9 | “Agora é a sua vez.” | medio (fusao) | Fusão para o palco do jogo da aula 65; o cartão do plano aparece à direita com três linhas, acesas uma de cada vez: “Substituir”, “Achar t”, “Conferir no desenho”. | Helena `apresentar` (curiosa) | palco | ponte |
 | 10 | “No jogo, P anda na reta t vezes um, dois, três, e o plano é x mais y mais z igual a dezoito.” | conjunto | Visual do jogo: os eixos em perspectiva, o plano x + y + z = 18 e a reta t · (1, 2, 3) com P na origem. | Helena `apontar-d` (atencao) | desenho | apresentar o caso |
 | 11 | “Faça a sua aposta: o t que leva P ao plano é igual a dezoito, perto de nove, ou abaixo de cinco?” | conjunto | P não sai da origem. **pausa de 3 s** | Helena `escuta` (curiosa) | tudo | passar a vez |

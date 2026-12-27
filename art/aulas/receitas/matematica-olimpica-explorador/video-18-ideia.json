@@ -1,0 +1,907 @@
+{
+  "versao": 1,
+  "cenario": "clube-sala",
+  "esperaViva": true,
+  "atores": [
+    {
+      "id": "helena",
+      "x": 229,
+      "y": 147,
+      "escala": 1.14
+    },
+    {
+      "id": "debinha-crianca",
+      "x": 1653,
+      "y": 207,
+      "escala": 1.13,
+      "de": "a debinha a montar"
+    }
+  ],
+  "pecas": [
+    {
+      "arte": "clube-detetive-retangulos-jardim",
+      "id": "jardim",
+      "x": 429,
+      "y": 246,
+      "escala": 1,
+      "de": "a debinha a montar",
+      "ate": "cada pedaço"
+    },
+    {
+      "arte": "clube-detetive-retangulos-coelho",
+      "id": "coelho",
+      "x": 541,
+      "y": 487,
+      "escala": 0.77,
+      "de": "a debinha a montar",
+      "ate": "cada pedaço",
+      "mover": [
+        {
+          "em": "para o coelho",
+          "x": 694,
+          "y": 416,
+          "duracao": 0.64,
+          "arco": 105
+        }
+      ]
+    },
+    {
+      "arte": "clube-detetive-retangulos-placa",
+      "id": "grama-0",
+      "x": 982,
+      "y": 408,
+      "escala": 1,
+      "de": {
+        "fala": "ela tem",
+        "offset": 0.0,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": "cada pedaço"
+    },
+    {
+      "arte": "clube-detetive-retangulos-placa",
+      "id": "grama-1",
+      "x": 1112,
+      "y": 408,
+      "escala": 1,
+      "de": {
+        "fala": "ela tem",
+        "offset": 0.18,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": "cada pedaço"
+    },
+    {
+      "arte": "clube-detetive-retangulos-placa",
+      "id": "grama-2",
+      "x": 1242,
+      "y": 408,
+      "escala": 1,
+      "de": {
+        "fala": "ela tem",
+        "offset": 0.36,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": "cada pedaço"
+    },
+    {
+      "arte": "clube-detetive-retangulos-placa",
+      "id": "grama-3",
+      "x": 982,
+      "y": 541,
+      "escala": 1,
+      "de": {
+        "fala": "ela tem",
+        "offset": 0.54,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": "cada pedaço"
+    },
+    {
+      "arte": "clube-detetive-retangulos-placa",
+      "id": "grama-4",
+      "x": 1112,
+      "y": 541,
+      "escala": 1,
+      "de": {
+        "fala": "ela tem",
+        "offset": 0.72,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": "cada pedaço"
+    },
+    {
+      "arte": "clube-detetive-retangulos-placa",
+      "id": "grama-5",
+      "x": 1242,
+      "y": 541,
+      "escala": 1,
+      "de": {
+        "fala": "ela tem",
+        "offset": 0.8999999999999999,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": "cada pedaço"
+    },
+    {
+      "arte": "clube-detetive-retangulos-uma",
+      "id": "uma",
+      "x": 797,
+      "y": 336,
+      "escala": 1,
+      "de": "cada pedaço",
+      "ate": "vamos fazer",
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-retangulos-uma-lado-0",
+      "id": "uma-lado-0",
+      "x": 797,
+      "y": 336,
+      "escala": 1,
+      "de": "cobre um lado",
+      "ate": "vamos fazer",
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-retangulos-uma-lado-1",
+      "id": "uma-lado-1",
+      "x": 797,
+      "y": 336,
+      "escala": 1,
+      "de": "a cerca vai",
+      "ate": "vamos fazer",
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-retangulos-uma-lado-2",
+      "id": "uma-lado-2",
+      "x": 797,
+      "y": 336,
+      "escala": 1,
+      "de": "só por",
+      "ate": "vamos fazer",
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-retangulos-uma-lado-3",
+      "id": "uma-lado-3",
+      "x": 797,
+      "y": 336,
+      "escala": 1,
+      "de": "essa volta",
+      "ate": "vamos fazer",
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-retangulos-nome",
+      "id": "nome",
+      "x": 735.0,
+      "y": 718,
+      "escala": 1,
+      "de": "chama contorno",
+      "ate": "vamos fazer"
+    },
+    {
+      "arte": "clube-detetive-retangulos-longa",
+      "id": "longa",
+      "x": 614,
+      "y": 288,
+      "escala": 1,
+      "de": "uma fila comprida",
+      "ate": "se eu virar",
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-retangulos-curta",
+      "id": "curta",
+      "x": 776,
+      "y": 590,
+      "escala": 1,
+      "de": "duas filas mais",
+      "ate": "se eu virar",
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-retangulos-seis",
+      "id": "seis",
+      "x": 1304.5,
+      "y": 303,
+      "escala": 1,
+      "de": "uma fila de seis",
+      "ate": "se eu virar"
+    },
+    {
+      "arte": "clube-detetive-retangulos-tres",
+      "id": "tres",
+      "x": 1154.5,
+      "y": 605,
+      "escala": 1,
+      "de": "ou duas filas",
+      "ate": "se eu virar"
+    },
+    {
+      "arte": "clube-detetive-retangulos-outros",
+      "id": "outros",
+      "x": 1154.5,
+      "y": 718,
+      "escala": 1,
+      "de": {
+        "fala": "ou duas filas",
+        "offset": 0.46,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": "se eu virar"
+    },
+    {
+      "arte": "clube-detetive-retangulos-virar",
+      "id": "virar",
+      "x": 960,
+      "y": 513,
+      "escala": 1,
+      "de": "se eu virar",
+      "ate": "na fila comprida",
+      "seca": true,
+      "mover": [
+        {
+          "em": "virar o",
+          "x": 960,
+          "y": 513,
+          "duracao": 1.39,
+          "arco": 0,
+          "graus": 90
+        }
+      ]
+    },
+    {
+      "arte": "clube-detetive-retangulos-fila",
+      "id": "fila",
+      "x": 487,
+      "y": 446,
+      "escala": 1,
+      "de": "na fila comprida",
+      "ate": "e nas duas",
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-retangulos-fila-lado-0",
+      "id": "fila-lado-0",
+      "x": 487,
+      "y": 446,
+      "escala": 1,
+      "de": "conto seis",
+      "ate": "e nas duas",
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-retangulos-fila-lado-1",
+      "id": "fila-lado-1",
+      "x": 487,
+      "y": 446,
+      "escala": 1,
+      "de": "um do lado",
+      "ate": "e nas duas",
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-retangulos-fila-lado-2",
+      "id": "fila-lado-2",
+      "x": 487,
+      "y": 446,
+      "escala": 1,
+      "de": "seis embaixo",
+      "ate": "e nas duas",
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-retangulos-fila-lado-3",
+      "id": "fila-lado-3",
+      "x": 487,
+      "y": 446,
+      "escala": 1,
+      "de": "um do outro",
+      "ate": "e nas duas",
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-retangulos-fila-numero-0",
+      "id": "fila-numero-0",
+      "x": 799.0,
+      "y": 364,
+      "escala": 1,
+      "de": "conto seis",
+      "ate": "e nas duas"
+    },
+    {
+      "arte": "clube-detetive-retangulos-fila-numero-1",
+      "id": "fila-numero-1",
+      "x": 1208,
+      "y": 480.5,
+      "escala": 1,
+      "de": "um do lado",
+      "ate": "e nas duas"
+    },
+    {
+      "arte": "clube-detetive-retangulos-fila-numero-2",
+      "id": "fila-numero-2",
+      "x": 799.0,
+      "y": 597,
+      "escala": 1,
+      "de": "seis embaixo",
+      "ate": "e nas duas"
+    },
+    {
+      "arte": "clube-detetive-retangulos-fila-numero-3",
+      "id": "fila-numero-3",
+      "x": 390,
+      "y": 480.5,
+      "escala": 1,
+      "de": "um do outro",
+      "ate": "e nas duas"
+    },
+    {
+      "arte": "clube-detetive-retangulos-catorze",
+      "id": "catorze",
+      "x": 1310.5,
+      "y": 464,
+      "escala": 1,
+      "de": "catorze",
+      "ate": "e nas duas"
+    },
+    {
+      "arte": "clube-detetive-retangulos-dupla",
+      "id": "dupla",
+      "x": 616,
+      "y": 398,
+      "escala": 1,
+      "de": "e nas duas",
+      "ate": "a grama é",
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-retangulos-dupla-lado-0",
+      "id": "dupla-lado-0",
+      "x": 616,
+      "y": 398,
+      "escala": 1,
+      "de": "três em cima",
+      "ate": "a grama é",
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-retangulos-dupla-lado-1",
+      "id": "dupla-lado-1",
+      "x": 616,
+      "y": 398,
+      "escala": 1,
+      "de": "dois do lado",
+      "ate": "a grama é",
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-retangulos-dupla-lado-2",
+      "id": "dupla-lado-2",
+      "x": 616,
+      "y": 398,
+      "escala": 1,
+      "de": "três embaixo",
+      "ate": "a grama é",
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-retangulos-dupla-lado-3",
+      "id": "dupla-lado-3",
+      "x": 616,
+      "y": 398,
+      "escala": 1,
+      "de": "dois do outro",
+      "ate": "a grama é",
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-retangulos-dupla-numero-0",
+      "id": "dupla-numero-0",
+      "x": 770.5,
+      "y": 316,
+      "escala": 1,
+      "de": "três em cima",
+      "ate": "a grama é"
+    },
+    {
+      "arte": "clube-detetive-retangulos-dupla-numero-1",
+      "id": "dupla-numero-1",
+      "x": 1022,
+      "y": 494.0,
+      "escala": 1,
+      "de": "dois do lado",
+      "ate": "a grama é"
+    },
+    {
+      "arte": "clube-detetive-retangulos-dupla-numero-2",
+      "id": "dupla-numero-2",
+      "x": 770.5,
+      "y": 672,
+      "escala": 1,
+      "de": "três embaixo",
+      "ate": "a grama é"
+    },
+    {
+      "arte": "clube-detetive-retangulos-dupla-numero-3",
+      "id": "dupla-numero-3",
+      "x": 519,
+      "y": 494.0,
+      "escala": 1,
+      "de": "dois do outro",
+      "ate": "a grama é"
+    },
+    {
+      "arte": "clube-detetive-retangulos-dez",
+      "id": "dez",
+      "x": 1212.5,
+      "y": 476,
+      "escala": 1,
+      "de": "são dez",
+      "ate": "a grama é"
+    },
+    {
+      "arte": "clube-detetive-retangulos-comparar-um",
+      "id": "comparar-um",
+      "x": 520,
+      "y": 298,
+      "escala": 1,
+      "de": "a grama é",
+      "ate": "comece lá",
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-retangulos-comparar-dois",
+      "id": "comparar-dois",
+      "x": 664,
+      "y": 554,
+      "escala": 1,
+      "de": "a grama é",
+      "ate": "comece lá",
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-retangulos-antes",
+      "id": "antes",
+      "x": 1240.5,
+      "y": 309,
+      "escala": 1,
+      "de": "a grama é",
+      "ate": "comece lá"
+    },
+    {
+      "arte": "clube-detetive-retangulos-depois",
+      "id": "depois",
+      "x": 1240.5,
+      "y": 618,
+      "escala": 1,
+      "de": "a grama é",
+      "ate": "comece lá",
+      "pulsar": ["menos cerca"]
+    },
+    {
+      "arte": "clube-detetive-retangulos-toca",
+      "id": "toca",
+      "x": 675,
+      "y": 322,
+      "escala": 1,
+      "de": "comece lá",
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-retangulos-coelho",
+      "id": "feliz",
+      "x": 853,
+      "y": 382,
+      "escala": 0.81,
+      "de": "comece lá",
+      "mover": [
+        {
+          "em": "tem dez",
+          "x": 900,
+          "y": 382,
+          "duracao": 0.68,
+          "arco": 59
+        }
+      ]
+    },
+    {
+      "arte": "clube-detetive-retangulos-pingo",
+      "id": "canto-0",
+      "x": 677,
+      "y": 324,
+      "escala": 1,
+      "de": "no cantinho",
+      "ate": "a volta completa",
+      "junto": true
+    },
+    {
+      "arte": "clube-detetive-retangulos-pingo",
+      "id": "canto-1",
+      "x": 1196,
+      "y": 324,
+      "escala": 1,
+      "de": {
+        "fala": "toda com a debinha",
+        "offset": 1.23,
+        "vez": 1,
+        "fim": true
+      },
+      "ate": "a volta completa",
+      "junto": true
+    },
+    {
+      "arte": "clube-detetive-retangulos-pingo",
+      "id": "canto-2",
+      "x": 1196,
+      "y": 670,
+      "escala": 1,
+      "de": {
+        "fala": "toda com a debinha",
+        "offset": 1.99,
+        "vez": 1,
+        "fim": true
+      },
+      "ate": "a volta completa",
+      "junto": true
+    },
+    {
+      "arte": "clube-detetive-retangulos-pingo",
+      "id": "canto-3",
+      "x": 677,
+      "y": 670,
+      "escala": 1,
+      "de": {
+        "fala": "toda com a debinha",
+        "offset": 3.06,
+        "vez": 1,
+        "fim": true
+      },
+      "ate": "a volta completa",
+      "junto": true
+    },
+    {
+      "arte": "clube-detetive-dedo",
+      "id": "percurso",
+      "x": 641,
+      "y": 335,
+      "escala": 1,
+      "de": "no cantinho",
+      "ate": "a volta completa",
+      "mover": [
+        {
+          "em": {
+            "fala": "toda com a debinha",
+            "offset": 0.16,
+            "vez": 1,
+            "fim": true
+          },
+          "x": 1160,
+          "y": 335,
+          "duracao": 1.03,
+          "arco": 0
+        },
+        {
+          "em": {
+            "fala": "toda com a debinha",
+            "offset": 1.23,
+            "vez": 1,
+            "fim": true
+          },
+          "x": 1160,
+          "y": 681,
+          "duracao": 0.71,
+          "arco": 0
+        },
+        {
+          "em": {
+            "fala": "toda com a debinha",
+            "offset": 1.99,
+            "vez": 1,
+            "fim": true
+          },
+          "x": 641,
+          "y": 681,
+          "duracao": 1.03,
+          "arco": 0
+        },
+        {
+          "em": {
+            "fala": "toda com a debinha",
+            "offset": 3.06,
+            "vez": 1,
+            "fim": true
+          },
+          "x": 641,
+          "y": 335,
+          "duracao": 0.71,
+          "arco": 0
+        }
+      ],
+      "junto": true,
+      "frente": true
+    },
+    {
+      "arte": "clube-detetive-retangulos-resultado",
+      "id": "resultado",
+      "x": 866.0,
+      "y": 739,
+      "escala": 1,
+      "de": "a volta completa"
+    }
+  ],
+  "camera": [
+    {
+      "alvo": "helena",
+      "plano": "medio-da-professora",
+      "zoom": 2.22,
+      "centroX": 951,
+      "centroY": 307,
+      "entradaS": 0,
+      "saidaS": 0,
+      "ate": "a debinha a montar",
+      "compor": [
+        {
+          "ids": ["helena"],
+          "dx": 722,
+          "dy": -66,
+          "escala": 1
+        }
+      ]
+    },
+    {
+      "alvo": "longa",
+      "plano": "detalhe",
+      "zoom": 1.28,
+      "centroX": 962,
+      "centroY": 543,
+      "entradaS": 0,
+      "saidaS": 0,
+      "de": "eu testo",
+      "ate": "se eu virar",
+      "compor": [
+        {
+          "ids": ["helena", "debinha-crianca"],
+          "ocultar": true,
+          "firme": true
+        }
+      ]
+    },
+    {
+      "alvo": "fila",
+      "plano": "detalhe",
+      "zoom": 1.37,
+      "centroX": 955,
+      "centroY": 530,
+      "entradaS": 0,
+      "saidaS": 0,
+      "de": "na fila comprida",
+      "ate": "e nas duas",
+      "compor": [
+        {
+          "ids": ["helena", "debinha-crianca"],
+          "ocultar": true,
+          "firme": true
+        }
+      ]
+    },
+    {
+      "alvo": "dupla",
+      "plano": "detalhe",
+      "zoom": 1.46,
+      "centroX": 960,
+      "centroY": 538,
+      "entradaS": 0,
+      "saidaS": 0,
+      "de": "e nas duas",
+      "ate": "a grama é",
+      "compor": [
+        {
+          "ids": ["helena", "debinha-crianca"],
+          "ocultar": true,
+          "firme": true
+        }
+      ]
+    }
+  ],
+  "gestos": [
+    {
+      "ator": "helena",
+      "em": "a debinha a montar",
+      "pose": "apresentar",
+      "segundos": 2.22,
+      "alvo": "coelho"
+    },
+    {
+      "ator": "debinha-crianca",
+      "em": "seis placas quadradas",
+      "pose": "apresentar",
+      "segundos": 2.1,
+      "alvo": "grama-2"
+    },
+    {
+      "ator": "helena",
+      "em": "cada pedaço",
+      "pose": "apresentar",
+      "segundos": 2.8,
+      "alvo": "uma"
+    },
+    {
+      "ator": "debinha-crianca",
+      "em": "só por",
+      "pose": "pensar",
+      "segundos": 2.33
+    },
+    {
+      "ator": "helena",
+      "em": "mesma quantidade",
+      "pose": "escuta",
+      "segundos": 4.34,
+      "junto": true
+    },
+    {
+      "ator": "debinha-crianca",
+      "em": "vão gastar",
+      "pose": "pensar",
+      "segundos": 4.7,
+      "junto": true
+    },
+    {
+      "ator": "debinha-crianca",
+      "em": "a volta continua",
+      "pose": "apresentar",
+      "segundos": 1.26,
+      "alvo": "virar"
+    },
+    {
+      "ator": "debinha-crianca",
+      "em": "mas com duas",
+      "pose": "apresentar",
+      "segundos": 2.76,
+      "alvo": "depois"
+    },
+    {
+      "ator": "debinha-crianca",
+      "em": {
+        "fala": "toda com a debinha",
+        "offset": 0.16,
+        "vez": 1,
+        "fim": true
+      },
+      "pose": "apresentar",
+      "alvo": "canto-0",
+      "junto": true
+    },
+    {
+      "ator": "debinha-crianca",
+      "em": {
+        "fala": "toda com a debinha",
+        "offset": 1.23,
+        "vez": 1,
+        "fim": true
+      },
+      "pose": "apresentar",
+      "alvo": "canto-1",
+      "junto": true
+    },
+    {
+      "ator": "debinha-crianca",
+      "em": {
+        "fala": "toda com a debinha",
+        "offset": 1.99,
+        "vez": 1,
+        "fim": true
+      },
+      "pose": "apresentar",
+      "alvo": "canto-2",
+      "junto": true
+    },
+    {
+      "ator": "debinha-crianca",
+      "em": {
+        "fala": "toda com a debinha",
+        "offset": 3.06,
+        "vez": 1,
+        "fim": true
+      },
+      "pose": "apresentar",
+      "alvo": "canto-3",
+      "junto": true
+    },
+    {
+      "ator": "debinha-crianca",
+      "em": {
+        "fala": "toda com a debinha",
+        "offset": 3.82,
+        "vez": 1,
+        "fim": true
+      },
+      "pose": "apresentar",
+      "segundos": 1.13,
+      "alvo": "toca",
+      "junto": true
+    },
+    {
+      "ator": "helena",
+      "em": "desenhe no",
+      "pose": "escuta",
+      "segundos": 6.66,
+      "junto": true
+    }
+  ],
+  "situacoes": [
+    {
+      "acao": "A Debinha prepara o quintal do coelho.",
+      "ilustracao": "jardim"
+    },
+    {
+      "acao": "Um lado da placa recebe um pedaço de cerca.",
+      "ilustracao": "uma"
+    },
+    {
+      "acao": "Girar a cerca não altera a volta.",
+      "ilustracao": "virar"
+    },
+    {
+      "acao": "Contar cada lado do primeiro cercado.",
+      "ilustracao": "fila"
+    },
+    {
+      "acao": "Agora contar os quatro lados do outro.",
+      "ilustracao": "dupla"
+    },
+    {
+      "acao": "A mesma grama com menos cerca.",
+      "ilustracao": "depois"
+    },
+    {
+      "acao": "Acompanhar a volta completa com Debinha.",
+      "ilustracao": "percurso"
+    }
+  ],
+  "dialogos": [],
+  "som": {
+    "ambiente": "jardim",
+    "volume": 0.38,
+    "efeitos": []
+  },
+  "tratamentoVoz": {
+    "sha256": "5864340938c1ebe768cb505bdedb8eda9c5e448de67f4bcf0a5be407f303b60d",
+    "tempos": [
+      [0, 0],
+      [0.25, 0.05],
+      [0.29, 0.39],
+      [0.47, 0.44],
+      [0.68, 0.68],
+      [7.07, 6.93],
+      [7.61, 7.61],
+      [8.7, 8.68],
+      [8.99, 8.71],
+      [9.02, 8.98],
+      [9.39, 9.39],
+      [12.31, 12.04],
+      [12.91, 12.91],
+      [13.6, 13.01],
+      [13.71, 13.71],
+      [15, 15],
+      [15.72, 15.42],
+      [16.08, 16.08],
+      [23.87, 23.87],
+      [23.96, 24.39],
+      [24.46, 24.41],
+      [24.99, 24.99],
+      [57.74, 57.98],
+      [58.07, 58.07]
+    ]
+  }
+}

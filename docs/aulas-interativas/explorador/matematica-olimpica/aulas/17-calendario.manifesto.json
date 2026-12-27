@@ -34,7 +34,7 @@
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
-                "prompt": "O evento dura 90 minutos. Toque em +15 min até ele acabar.",
+                "prompt": "A sessão começa às 9h45 e dura 90 minutos. Toque em +15 min até o fim.",
                 "hints": [
                   "Ande de 15 em 15 minutos.",
                   "Olhe a linha das 10h: conte só o que vem depois."
@@ -54,7 +54,7 @@
                   "whys": [
                     {
                       "value": 90,
-                      "text": "90 é o evento todo, começando às 9h45."
+                      "text": "90 minutos é a sessão toda. Conte apenas os trechos cor-de-rosa, depois das 10h."
                     },
                     {
                       "value": 15,
@@ -106,7 +106,7 @@
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
-                "prompt": "Hoje é sexta. Leve cada conta ao dia da semana certo.",
+                "prompt": "O Dedé começa na sexta. Toque em um cartão e depois no dia da semana em que ele chega.",
                 "hints": [
                   "A semana tem 7 dias: daqui a 7 dias é sexta de novo.",
                   "Oito é 7 mais 1: um dia depois da sexta."
@@ -139,7 +139,7 @@
                     ],
                     "unico": true
                   },
-                  "depois": "Outra: anteontem foi domingo. Que dia será depois de amanhã?",
+                  "depois": "Agora é a vez da Debinha. Ela diz que anteontem foi domingo. Que dia será depois de amanhã?",
                   "cartas": ["terça", "quarta", "quinta"]
                 },
                 "solution": {
@@ -167,7 +167,7 @@
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
-                "prompt": "Quantos dias tem cada mês? Leve cada um ao seu lugar.",
+                "prompt": "Toque no mês e depois no grupo com o número de dias dele.",
                 "hints": [
                   "Só quatro meses têm 30 dias: abril, junho, setembro e novembro.",
                   "Fevereiro é o mês mais curto."
@@ -205,7 +205,7 @@
                       }
                     ]
                   },
-                  "depois": "Hoje é 28 de março. A festa é daqui a 4 dias. Que dia é a festa?",
+                  "depois": "Hoje é 28 de março. A festa é daqui a 4 dias. Março tem 31 dias. Quando é a festa?",
                   "cartas": ["31 de março", "32 de março", "1º de abril"]
                 },
                 "solution": {

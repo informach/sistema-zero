@@ -11,7 +11,7 @@ Duração estimada: 116 s (pela fala, com as pausas) · Elenco: Helena, Débora 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |
 | 1 | “A Débora abre o cofre do escritório.” | conjunto | Escritório de contabilidade; Débora diante do cofre, com a marca do botão para cima. Helena à esquerda. | Helena `apresentar` (curiosa); Débora `repouso` | cofre | situar |
-| 2 | “Depois de dezenove cliques no mesmo sentido, para onde aponta a marca?” | medio | O botão do cofre em detalhe, com a marca para cima e uma seta curva de “+ 1/4”. | Helena `apontar-d` (atencao); Débora `pensar` | cofre | abrir a questão |
+| 2 | “Depois de dezenove cliques no sentido do relógio, para onde aponta a marca?” | medio | O botão do cofre em detalhe, com a marca para cima e uma seta curva de “+ 1/4” no sentido do relógio. | Helena `apontar-d` (atencao); Débora `pensar` | cofre | abrir a questão |
 | 3 | “Quatro cliques fazem uma volta inteira, e uma volta inteira leva a marca de volta ao começo.” | detalhe | A marca gira de quarto em quarto; a cada 4 cliques, volta para cima e uma ficha “1 volta” aparece; quatro fichas. | só a voz da Helena | cofre | mostrar o que se conserva |
 | 4 | “Se faz tempo que você não faz divisão com resto: dezenove dividido por quatro dá quatro e sobram três, porque quatro vezes quatro é dezesseis.” | detalhe | Embaixo: 19 = 4 · 4 + 3; sob o primeiro 4, “clique por volta”; sob o segundo, “voltas”; sob o 3, “sobram”. | só a voz da Helena | roda | retomar o pré-requisito |
 | 5 | “Em geral: n cliques são quatro vezes q, mais r, com r de zero a três.” | detalhe | n = 4q + r, com 0 ≤ r < 4; a roda gira três quartos a partir de cima e para à esquerda. | só a voz da Helena | notação | notação com significado |
@@ -50,7 +50,7 @@ Duração estimada: 104 s (pela fala, com as pausas) · Elenco: Helena, André, 
 
 ## Clipe video-16-conferir · Conferir a solução: o resto zero
 
-Duração estimada: 86 s (pela fala, com as pausas) · Elenco: Helena, André, Débora · Cenário: `escritorio-da-debora` · Figurino: Helena `helena-aula`, André `andre`, Débora `debora-trabalho`
+Duração estimada: 88 s (pela fala, com as pausas) · Elenco: Helena, André, Débora · Cenário: `escritorio-da-debora` · Figurino: Helena `helena-aula`, André `andre`, Débora `debora-trabalho`
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -60,8 +60,8 @@ Duração estimada: 86 s (pela fala, com as pausas) · Elenco: Helena, André, D
 | 4 | “A linha quatro.” | detalhe | A linha 4 ganha contorno; ao lado, a roda do rodízio com quatro posições: sete voltas inteiras e a seta parada na posição de hoje. | Helena `apresentar` (atencao); André `repouso`; Débora `pensar` | linhas | explicar sem julgar e nomear a condição |
 | 5 | “Quem conta a partir de hoje chama hoje de posição zero; o resto diz quantas posições andar.” | detalhe | Embaixo das linhas: “hoje = posição 0; resto r = andar r posições”. | só a voz da Helena | linhas | dizer a regra |
 | 6 | “A Débora reescreveu a linha quatro: resto zero, o café volta para ela.” | conjunto | Débora risca a linha 4 e escreve “Resto 0: volta à 1ª, eu.”; André confere. | Helena `apresentar` (satisfeita); André `repouso`; Débora `apontar-d` | quadro | reescrever com a condição |
-| 7 | “Diga em voz alta de quem será o café daqui a vinte e nove dias.” | medio | A solução reescrita parada, com a roda do rodízio ao lado. **pausa de 3 s** | Helena `escuta` (atencao); André `repouso`; Débora `repouso` | tudo | passar a vez |
+| 7 | “Diga em voz alta de quem será o café daqui a vinte e nove dias de trabalho.” | medio | A solução reescrita parada, com a roda do rodízio ao lado. **pausa de 3 s** | Helena `escuta` (atencao); André `repouso`; Débora `repouso` | tudo | passar a vez |
 
-**Último quadro:** a solução da Débora com a linha quatro reescrita e a roda do rodízio ao lado, enquanto quem assiste diz de quem é o café daqui a vinte e nove dias.
+**Último quadro:** a solução da Débora com a linha quatro reescrita e a roda do rodízio ao lado, enquanto quem assiste diz de quem é o café daqui a vinte e nove dias de trabalho.
 
 **Acervo usado:** `helena`, `andre`, `debora`, cenário `escritorio-da-debora`, objetos `quadro-do-rodizio`, `solucao-em-linhas`, `roda-do-rodizio`. O que falta desenhar está no [README](README.md).

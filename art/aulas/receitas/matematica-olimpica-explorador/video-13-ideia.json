@@ -1,0 +1,292 @@
+{
+  "versao": 1,
+  "cenario": "clube-sala",
+  "esperaViva": true,
+  "atores": [
+    {
+      "id": "helena",
+      "x": 231,
+      "y": 150,
+      "escala": 1.14
+    },
+    {
+      "id": "dede-crianca",
+      "x": 1675,
+      "y": 200,
+      "escala": 1.09,
+      "de": "vai guardar"
+    }
+  ],
+  "pecas": [
+    {
+      "arte": "clube-detetive-caixas-prateleira",
+      "id": "prateleira",
+      "x": 449,
+      "y": 487,
+      "escala": 1,
+      "de": "vai guardar"
+    },
+    {
+      "arte": "clube-detetive-caixas-bola-1",
+      "id": "bola-1",
+      "x": 579,
+      "y": 216,
+      "escala": 0.96,
+      "de": "vai guardar",
+      "mover": [
+        {
+          "em": "uma bola nesta",
+          "x": 474,
+          "y": 583,
+          "duracao": 0.83,
+          "arco": 60
+        }
+      ]
+    },
+    {
+      "arte": "clube-detetive-caixas-bola-2",
+      "id": "bola-2",
+      "x": 788,
+      "y": 216,
+      "escala": 0.96,
+      "de": "vai guardar",
+      "mover": [
+        {
+          "em": "uma nesta e",
+          "x": 894,
+          "y": 583,
+          "duracao": 0.83,
+          "arco": 60
+        }
+      ]
+    },
+    {
+      "arte": "clube-detetive-caixas-bola-3",
+      "id": "bola-3",
+      "x": 997,
+      "y": 216,
+      "escala": 0.96,
+      "de": "vai guardar",
+      "mover": [
+        {
+          "em": "e uma nesta",
+          "x": 1314,
+          "y": 583,
+          "duracao": 0.83,
+          "arco": 60
+        }
+      ]
+    },
+    {
+      "arte": "clube-detetive-caixas-bola-4",
+      "id": "bola-4",
+      "x": 1206,
+      "y": 216,
+      "escala": 0.96,
+      "de": "vai guardar",
+      "mover": [
+        {
+          "em": "se eu guardar",
+          "x": 602,
+          "y": 583,
+          "duracao": 0.83,
+          "arco": 60
+        },
+        {
+          "em": "eu trocar",
+          "x": 1185,
+          "y": 583,
+          "duracao": 1.26,
+          "arco": 264
+        }
+      ]
+    },
+    {
+      "arte": "clube-detetive-caixas-brilho",
+      "id": "sobra",
+      "x": 1326,
+      "y": 196,
+      "escala": 0.93,
+      "de": "quarta bola",
+      "ate": "se eu guardar"
+    },
+    {
+      "arte": "clube-detetive-caixas-brilho",
+      "id": "brilho",
+      "x": 679,
+      "y": 444,
+      "escala": 1,
+      "de": "olha só",
+      "ate": "eu trocar"
+    },
+    {
+      "arte": "clube-detetive-caixas-brilho",
+      "id": "mudou",
+      "x": 1304,
+      "y": 444,
+      "escala": 1,
+      "de": "mudou a caixa",
+      "ate": "mostre nos dedos"
+    }
+  ],
+  "camera": [
+    {
+      "alvo": "helena",
+      "plano": "medio-da-professora",
+      "zoom": 2.22,
+      "centroX": 951,
+      "centroY": 307,
+      "entradaS": 0,
+      "saidaS": 0,
+      "ate": "vai guardar",
+      "compor": [
+        {
+          "ids": ["helena"],
+          "dx": 722,
+          "dy": -66,
+          "escala": 1
+        }
+      ]
+    },
+    {
+      "alvo": "prateleira",
+      "plano": "detalhe",
+      "zoom": 1.48,
+      "centroX": 960,
+      "centroY": 488,
+      "entradaS": 0,
+      "saidaS": 0,
+      "de": {
+        "fala": "vamos tentar",
+        "offset": 0.17,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": "mostre nos dedos",
+      "compor": [
+        {
+          "ids": ["helena", "dede-crianca"],
+          "ocultar": true,
+          "firme": true
+        }
+      ]
+    }
+  ],
+  "gestos": [
+    {
+      "ator": "dede-crianca",
+      "em": "será que ele",
+      "pose": "pensar",
+      "segundos": 3.34
+    },
+    {
+      "ator": "helena",
+      "em": "sem pôr",
+      "pose": "escuta",
+      "segundos": 1.86
+    },
+    {
+      "ator": "helena",
+      "em": "mostre nos dedos",
+      "pose": "escuta",
+      "segundos": 5.6,
+      "junto": true
+    },
+    {
+      "ator": "dede-crianca",
+      "em": {
+        "fala": "a gente tinha",
+        "offset": 0.27,
+        "vez": 1,
+        "fim": true
+      },
+      "pose": "mostrar-tres",
+      "segundos": 4.22,
+      "junto": true
+    },
+    {
+      "ator": "helena",
+      "em": "uma caixa vai",
+      "pose": "apresentar",
+      "segundos": 2.11
+    }
+  ],
+  "situacoes": [
+    {
+      "acao": "As três caixas têm espaço para comparar.",
+      "ilustracao": "prateleira"
+    },
+    {
+      "acao": "Cada caixa recebe uma bola.",
+      "ilustracao": "bola-3"
+    },
+    {
+      "acao": "A quarta muda de caixa.",
+      "ilustracao": "bola-4"
+    },
+    {
+      "acao": "Duas continuam juntas, mesmo depois da troca.",
+      "ilustracao": "mudou"
+    }
+  ],
+  "dialogos": [],
+  "som": {
+    "ambiente": "jardim",
+    "volume": 0.38,
+    "efeitos": [
+      {
+        "em": {
+          "fala": "uma bola nesta",
+          "offset": 0.84,
+          "vez": 1,
+          "fim": false
+        },
+        "efeito": "madeira",
+        "volume": 0.115
+      },
+      {
+        "em": {
+          "fala": "uma nesta e",
+          "offset": 0.84,
+          "vez": 1,
+          "fim": false
+        },
+        "efeito": "madeira",
+        "volume": 0.115
+      },
+      {
+        "em": {
+          "fala": "e uma nesta",
+          "offset": 0.84,
+          "vez": 1,
+          "fim": false
+        },
+        "efeito": "madeira",
+        "volume": 0.115
+      },
+      {
+        "em": {
+          "fala": "se eu guardar",
+          "offset": 0.84,
+          "vez": 1,
+          "fim": false
+        },
+        "efeito": "madeira",
+        "volume": 0.115
+      }
+    ]
+  },
+  "tratamentoVoz": {
+    "sha256": "33c35a2f89c3ba738a6b7a10f8cd462fa31d88ce0c7967e52c9c374e11bcca1d",
+    "tempos": [
+      [0, 0],
+      [0.22, 0.57],
+      [0.39, 1.05],
+      [1.2, 1.2],
+      [23.33, 23.33],
+      [23.65, 24.02],
+      [23.89, 24.32],
+      [24.63, 24.63]
+    ]
+  }
+}

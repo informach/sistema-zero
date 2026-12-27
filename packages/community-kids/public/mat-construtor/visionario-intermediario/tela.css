@@ -1934,9 +1934,6 @@ body #board .digitPadVm button:last-child {
   flex-direction: column;
   align-items: center;
 }
-#board .netOptions button.on svg {
-  color: white;
-}
 #board .netOptions + .model {
   max-height: 145px;
 }

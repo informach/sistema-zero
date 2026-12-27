@@ -156,7 +156,7 @@ test('E15 M1: encher caixa por caixa, a sobra vai para a 7ª; 6 aponta a sobra; 
   await game.tap('Caixa 2')
   expect(game.said.at(-1)).toBe('Termine de encher a caixa que você começou.')
   for (const k of [1, 2, 4, 5, 6]) await game.tap(`Caixa ${k}`)
-  expect(game.said.at(-1)).toBe('Sobrou uma. E ela?')
+  expect(game.said.at(-1)).toBe('Falta uma peça. Toque em outra caixa vazia.')
   await game.tap('Peça solta')
   expect(game.decided()).toBe(1)
   expect(await game.check()).toMatchObject({ marks: ['etapa-2'] })
@@ -171,11 +171,13 @@ test('E15 M1: encher caixa por caixa, a sobra vai para a 7ª; 6 aponta a sobra; 
 test('E15 M2: 17 em caixas de 3; sobram 2; a 6ª não fica cheia; 5 vence', async () => {
   const game = await mount(momento(15, 2))
   for (const k of [1, 2, 3, 4, 5]) await game.tap(`Caixa ${k}`)
-  expect(game.said.at(-1)).toBe('Sobraram 2. E elas?')
+  expect(game.said.at(-1)).toBe('Faltam 2 peças. Toque em outra caixa vazia.')
   await game.tap('Caixa 6')
   expect(await game.check()).toMatchObject({ marks: ['etapa-2'] })
   await game.carta(6)
-  expect(await game.check()).toMatchObject({ feedback: 'A 6ª não fica cheia: só tem 2.' })
+  expect(await game.check()).toMatchObject({
+    feedback: 'A caixa com 2 peças ainda tem um lugar vazio. Conte só as cheias.',
+  })
   await game.carta(5)
   expect(await game.check()).toMatchObject({ result: 'passed' })
   await game.close()

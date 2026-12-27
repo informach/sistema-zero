@@ -11860,7 +11860,7 @@
           "alvo": "dede-arquiteto"
         },
         {
-          "ancora": "Só que a turma tem sessenta alunos, e cada um votou uma vez.",
+          "ancora": "Só que a turma tem sessenta alunos, e todos votaram.",
           "plano": "detalhe",
           "alvo": "hipotese"
         },
@@ -11911,13 +11911,13 @@
           "pose": "repouso"
         },
         {
-          "ancora": "Só que a turma tem sessenta alunos, e cada um votou uma vez.",
+          "ancora": "Só que a turma tem sessenta alunos, e todos votaram.",
           "alvo": "hipotese",
           "mecanismo": "aparecer",
-          "detalhe": "Na área Problema, “turma: 60”, ao lado do 72."
+          "detalhe": "Na área Problema, “turma: 60, todos votaram”, ao lado do 72."
         },
         {
-          "ancora": "Só que a turma tem sessenta alunos, e cada um votou uma vez.",
+          "ancora": "Só que a turma tem sessenta alunos, e todos votaram.",
           "alvo": "dede-arquiteto",
           "pose": "pensar"
         },
@@ -11941,7 +11941,7 @@
           "detalhe": "Na área Teste, dois aros que se cruzam, com o guarda-sol sobre um e a montanha sobre o outro; doze bolinhas entram no meio."
         },
         {
-          "ancora": "Os doze do meio estão dentro dos quarenta e dois e também dentro dos trinta.",
+          "ancora": "Os doze do meio votaram nos dois: estão dentro dos quarenta e dois e também dentro dos trinta.",
           "alvo": "regioes",
           "mecanismo": "contar",
           "detalhe": "As bolinhas do meio piscam uma vez dentro de cada aro; as três regiões acendem com 30, 12 e 18; um 60 aparece embaixo."
@@ -13745,7 +13745,7 @@
     {
       "clipe": "video-33-ideia",
       "aula": 33,
-      "titulo": "Dois litros e mil e trezentos",
+      "titulo": "Dois litros e mil trezentos e cinquenta",
       "duracaoEstimadaS": 91,
       "elenco": ["helena", "dede-arquiteto", "debinha-arquiteto"],
       "figurino": {

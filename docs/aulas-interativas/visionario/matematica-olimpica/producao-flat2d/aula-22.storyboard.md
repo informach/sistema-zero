@@ -6,12 +6,12 @@ Fala completa e Na tela: [roteiro da aula](../aulas/22-invariantes.roteiro.md). 
 
 ## Clipe video-22-ideia · O saldo que nunca zera
 
-Duração estimada: 107 s (pela fala, com as pausas) · Elenco: Helena, Dedé Visionário, Debinha Visionário, Zappy · Cenário: `quarto-da-debinha-visionario` · Figurino: Helena `helena-aula`, Dedé Visionário `dede-visionario`, Debinha Visionário `debinha-visionario`
+Duração estimada: 108 s (pela fala, com as pausas) · Elenco: Helena, Dedé Visionário, Debinha Visionário, Zappy · Cenário: `quarto-da-debinha-visionario` · Figurino: Helena `helena-aula`, Dedé Visionário `dede-visionario`, Debinha Visionário `debinha-visionario`
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |
 | 1 | “No app de bicicletas da cidade, a Debinha tem quinze créditos.” | conjunto | Quarto da Debinha; no celular dela, o app de bicicletas com o saldo “15 créditos”; Dedé sentado na cama. Helena à esquerda. | Helena `apresentar` (curiosa); Debinha `sentado`; Dedé `sentado` | celular | situar |
-| 2 | “O Dedé anotou o saldo: quinze, treze, onze, treze, nove, sete.” | detalhe | O histórico cresce número a número: 15, 13, 11, 13, 9, 7. | Dedé `contar-dedos` | celular | testar |
+| 2 | “O Dedé anotou o saldo: quinze, treze, onze, treze, onze, nove, sete.” | detalhe | O histórico cresce número a número: 15, 13, 11, 13, 11, 9, 7. | Dedé `contar-dedos` | celular | testar |
 | 3 | “O que todos os saldos têm em comum?” | detalhe | Nada se mexe; o histórico parado. **pausa de 3 s** | Helena `escuta` (curiosa); Debinha `pensar` | tudo | procurar o padrão |
 | 4 | “Todos deixam sobra um na divisão por dois.” | detalhe | Embaixo do histórico, n = 2q + r com 0 ≤ r < 2; sob n, “saldo”; sob q, “pares de créditos”; sob r, “sobra”; ao lado, 15 créditos agrupados em 7 pares e 1 sobrando. | só a voz da Helena | histórico | notação com significado |
 | 5 | “Uma jogada qualquer faz n mais ou menos dois, que é dois vezes q mais ou menos um, mais r: o r não mexe.” | detalhe | n ± 2 = 2(q ± 1) + r; o r fica com contorno; um par entra e sai do desenho sem tocar a sobra; o 0 aparece com r = 0. | só a voz da Helena | notação | provar para qualquer jogada |

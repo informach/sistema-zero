@@ -155,6 +155,17 @@ article {
   cursor: pointer;
   touch-action: manipulation;
 }
+/* Fita e régua: cada espaço tem a largura da escala desenhada junto, mesmo menor que o toque padrão. */
+.do-jogo .strip button {
+  min-width: 0;
+  padding-inline: 0;
+}
+/* Quatro caixas lado a lado no tablet em pé: a folga encolhe para o nome caber na coluna. */
+@media (max-width: 960px) {
+  .do-jogo .board .box {
+    padding-inline: 4px;
+  }
+}
 .do-jogo button:active:not(:disabled) {
   transform: translateY(2px);
 }

@@ -93,17 +93,19 @@ export function Festa({
   pose = 'celebrating',
   figura,
   ouvir,
+  ouvirComTexto = false,
   ...resto
 }: SemVoz<ComponentProps<typeof FestaBase>, 'figura' | 'figuraEhZappy'> & {
   pose?: ZappyExpression
   figura?: ReactNode
+  ouvirComTexto?: boolean
 }) {
   return (
     <FestaBase
       {...resto}
       figura={figura ?? <Zappy pose={pose} />}
       figuraEhZappy={!figura}
-      ouvir={<Voz frases={ouvir} />}
+      ouvir={ouvir?.length ? <ZappyOuvirButton textos={ouvir} compacto={!ouvirComTexto} /> : null}
     />
   )
 }

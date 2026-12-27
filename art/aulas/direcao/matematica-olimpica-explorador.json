@@ -5849,17 +5849,17 @@
       "clipe": "video-13-ideia",
       "aula": 13,
       "titulo": "Mais bolas do que caixas",
-      "duracaoEstimadaS": 46,
+      "duracaoEstimadaS": 48,
       "elenco": ["helena", "dede-crianca"],
       "figurino": {
         "helena": "helena-aula",
         "dede-crianca": "dede-casa"
       },
       "cenario": "quarto-do-dede",
-      "objetos": ["caixa-de-brinquedo", "bola", "analogia-sofa"],
+      "objetos": ["caixa-de-brinquedo", "bola", "quarta-bola"],
       "planos": [
         {
-          "ancora": "O Dedé vai guardar quatro bolas em três caixas.",
+          "ancora": "Oi!",
           "plano": "conjunto",
           "alvo": "cena",
           "transicao": "continuidade"
@@ -5871,13 +5871,13 @@
           "transicao": "continuidade"
         },
         {
-          "ancora": "É como quatro amigos querendo sentar num sofá de três lugares: alguém vai dividir o lugar.",
+          "ancora": "E se eu trocar essa bola de caixa?",
           "plano": "proximo",
-          "alvo": "quadro-analogia",
+          "alvo": "quarta-bola",
           "transicao": "continuidade"
         },
         {
-          "ancora": "Mostre com os dedos: três caixas, e uma bola a mais.",
+          "ancora": "Mostre nos dedos, junto com o Dedé. Quantas caixas a gente tinha?",
           "plano": "conjunto",
           "alvo": "cena",
           "transicao": "continuidade"
@@ -5885,19 +5885,19 @@
       ],
       "eventos": [
         {
-          "ancora": "O Dedé vai guardar quatro bolas em três caixas.",
+          "ancora": "Oi!",
           "alvo": "cena",
           "mecanismo": "aparecer",
           "detalhe": "Quarto do Dedé; três caixas abertas em fila e quatro bolas no chão. Helena à esquerda."
         },
         {
-          "ancora": "O Dedé vai guardar quatro bolas em três caixas.",
+          "ancora": "Oi!",
           "alvo": "helena",
           "pose": "apresentar",
           "expressao": "curiosa"
         },
         {
-          "ancora": "O Dedé vai guardar quatro bolas em três caixas.",
+          "ancora": "Oi!",
           "alvo": "dede-crianca",
           "pose": "repouso"
         },
@@ -5934,26 +5934,27 @@
           "detalhe": "A quarta bola pulsa fora das caixas."
         },
         {
-          "ancora": "Então alguma caixa vai ficar com duas.",
+          "ancora": "Se eu guardar a última aqui, olha só!",
           "alvo": "quarta-bola",
           "mecanismo": "mover",
           "detalhe": "A quarta bola entra numa caixa qualquer, que ganha contorno.",
           "manterOrigemVisivel": true
         },
         {
-          "ancora": "É como quatro amigos querendo sentar num sofá de três lugares: alguém vai dividir o lugar.",
-          "alvo": "quadro-analogia",
-          "mecanismo": "analogia",
-          "detalhe": "Desenho de 2 a 3 s: quatro amigos e um sofá de três lugares, dois deles apertados num lugar."
+          "ancora": "E se eu trocar essa bola de caixa?",
+          "alvo": "quarta-bola",
+          "mecanismo": "mover",
+          "detalhe": "A quarta bola sai da primeira caixa e pousa ao lado da bola na última caixa.",
+          "manterOrigemVisivel": true
         },
         {
-          "ancora": "É como quatro amigos querendo sentar num sofá de três lugares: alguém vai dividir o lugar.",
+          "ancora": "E se eu trocar essa bola de caixa?",
           "alvo": "helena",
           "pose": "repouso",
           "expressao": "satisfeita"
         },
         {
-          "ancora": "Mostre com os dedos: três caixas, e uma bola a mais.",
+          "ancora": "Mostre nos dedos, junto com o Dedé. Quantas caixas a gente tinha?",
           "alvo": "helena",
           "pose": "escuta",
           "expressao": "atencao",
@@ -5968,23 +5969,23 @@
           }
         },
         {
-          "ancora": "Mostre com os dedos: três caixas, e uma bola a mais.",
+          "ancora": "Mostre nos dedos, junto com o Dedé. Quantas caixas a gente tinha?",
           "alvo": "dede-crianca",
           "pose": "contar-dedos",
           "expressao": "satisfeita",
           "junto": true
         }
       ],
-      "terminaEm": "três caixas com uma bola cada e a quarta bola esperando, enquanto quem assiste mostra nos dedos",
+      "terminaEm": "Dedé mostra nos dedos quantas caixas há, com duas bolas juntas na última",
       "origem": "docs/aulas-interativas/explorador/matematica-olimpica/producao-flat2d/cenas.json",
-      "direcao": "três caixas com uma bola cada e a quarta bola esperando, enquanto quem assiste mostra nos dedos",
+      "direcao": "Dedé mostra nos dedos quantas caixas há, com duas bolas juntas na última",
       "locutor": "helena"
     },
     {
       "clipe": "video-13-ideia-1",
       "aula": 13,
       "titulo": "O caso mais azarado",
-      "duracaoEstimadaS": 64,
+      "duracaoEstimadaS": 96,
       "elenco": ["helena", "debinha-crianca"],
       "figurino": {
         "helena": "helena-aula",
@@ -5994,7 +5995,7 @@
       "objetos": ["gaveta-de-meias", "meia-azul", "meia-branca", "caixas-do-jogo", "peca-do-jogo"],
       "planos": [
         {
-          "ancora": "Quando tem mais bolas do que caixas, alguma caixa fica com duas.",
+          "ancora": "O Dedé guardou quatro bolas em três caixas.",
           "plano": "medio-da-professora",
           "alvo": "ideia-da-parte-1",
           "transicao": "continuidade"
@@ -6006,7 +6007,7 @@
           "transicao": "continuidade"
         },
         {
-          "ancora": "Para ter certeza, pense no caso mais azarado.",
+          "ancora": "Vamos imaginar que ela tirou duas cores diferentes.",
           "plano": "detalhe",
           "alvo": "gaveta",
           "transicao": "continuidade"
@@ -6024,21 +6025,27 @@
           "transicao": "continuidade"
         },
         {
-          "ancora": "Será que dá?",
+          "ancora": "Se você colocar uma em cada caixa, vai sobrar peça?",
           "plano": "conjunto",
           "alvo": "caixas",
+          "transicao": "continuidade"
+        },
+        {
+          "ancora": "Sobrou uma!",
+          "plano": "detalhe",
+          "alvo": "peca",
           "transicao": "continuidade"
         }
       ],
       "eventos": [
         {
-          "ancora": "Quando tem mais bolas do que caixas, alguma caixa fica com duas.",
+          "ancora": "O Dedé guardou quatro bolas em três caixas.",
           "alvo": "ideia-da-parte-1",
           "mecanismo": "aparecer",
           "detalhe": "O desenho da ideia da parte 1, pequeno, ao lado da Helena."
         },
         {
-          "ancora": "Quando tem mais bolas do que caixas, alguma caixa fica com duas.",
+          "ancora": "O Dedé guardou quatro bolas em três caixas.",
           "alvo": "helena",
           "pose": "apresentar",
           "expressao": "satisfeita"
@@ -6047,7 +6054,7 @@
           "ancora": "A luz do quarto da Debinha apagou, e ela precisa pegar meias na gaveta sem enxergar.",
           "alvo": "cena",
           "mecanismo": "aparecer",
-          "detalhe": "Quarto à noite, em tons azulados sem escurecer o conteúdo; Debinha de pijama diante da gaveta aberta. Helena à esquerda, iluminada."
+          "detalhe": "Quarto à noite, em tons azulados sem escurecer o conteúdo; Debinha ao lado da gaveta aberta. Helena à esquerda, iluminada."
         },
         {
           "ancora": "A luz do quarto da Debinha apagou, e ela precisa pegar meias na gaveta sem enxergar.",
@@ -6080,7 +6087,7 @@
           "pose": "pensar"
         },
         {
-          "ancora": "Para ter certeza, pense no caso mais azarado.",
+          "ancora": "Vamos imaginar que ela tirou duas cores diferentes.",
           "alvo": "gaveta",
           "mecanismo": "aparecer",
           "detalhe": "Um ponto de interrogação desenhado sobre a gaveta."
@@ -6113,7 +6120,7 @@
           "ancora": "Agora é a sua vez.",
           "alvo": "palco-do-jogo",
           "mecanismo": "troca-estado",
-          "detalhe": "Fusão para o palco do jogo da aula 13: cinco caixas vazias e seis peças fora delas."
+          "detalhe": "Fusão para o palco do jogo da aula 13: cinco caixas e seis peças. O dedo marca a primeira peça e a primeira caixa."
         },
         {
           "ancora": "Agora é a sua vez.",
@@ -6122,13 +6129,13 @@
           "expressao": "curiosa"
         },
         {
-          "ancora": "Será que dá?",
+          "ancora": "Se você colocar uma em cada caixa, vai sobrar peça?",
           "alvo": "caixas",
           "mecanismo": "lugar-vazio",
-          "detalhe": "Nenhuma peça entra nas caixas."
+          "detalhe": "Uma peça em cada caixa. A última espera."
         },
         {
-          "ancora": "Será que dá?",
+          "ancora": "Se você colocar uma em cada caixa, vai sobrar peça?",
           "alvo": "helena",
           "pose": "escuta",
           "expressao": "curiosa",
@@ -6140,18 +6147,45 @@
             "revelar": false,
             "somDeResposta": false
           }
+        },
+        {
+          "ancora": "Sobrou uma!",
+          "alvo": "peca",
+          "mecanismo": "mover",
+          "detalhe": "A última peça brilha e uma caixa recebe a segunda peça.",
+          "manterOrigemVisivel": true
+        },
+        {
+          "ancora": "Na outra rodada, são quatro caixas.",
+          "alvo": "pecas",
+          "mecanismo": "mover",
+          "detalhe": "Duas voltas nas quatro caixas. O contador sobe a cada peça.",
+          "manterOrigemVisivel": true
+        },
+        {
+          "ancora": "Agora coloque só mais uma peça em qualquer caixa. O que acontece lá dentro?",
+          "alvo": "helena",
+          "pose": "escuta",
+          "pausaS": 3,
+          "espera": {
+            "apos": "fim-da-ancora",
+            "camara": "fixa",
+            "boca": "rest",
+            "revelar": false,
+            "somDeResposta": false
+          }
         }
       ],
-      "terminaEm": "as cinco caixas vazias do jogo e as seis peças fora delas, sem nenhuma guardada",
+      "terminaEm": "os cartões da segunda rodada, sem revelar o menor total",
       "origem": "docs/aulas-interativas/explorador/matematica-olimpica/producao-flat2d/cenas.json",
-      "direcao": "as cinco caixas vazias do jogo e as seis peças fora delas, sem nenhuma guardada",
+      "direcao": "os cartões da segunda rodada, sem revelar o menor total",
       "locutor": "helena"
     },
     {
       "clipe": "video-13-conferir",
       "aula": 13,
       "titulo": "Olho no engano: deu certo não é certeza",
-      "duracaoEstimadaS": 46,
+      "duracaoEstimadaS": 47,
       "elenco": ["helena", "dede-crianca"],
       "figurino": {
         "helena": "helena-aula",
@@ -6185,13 +6219,13 @@
           "transicao": "corte"
         },
         {
-          "ancora": "Pode dar certo é quando às vezes dá e às vezes não.",
+          "ancora": "Com duas, ele pode dar sorte.",
           "plano": "medio-da-professora",
           "alvo": "cena",
           "transicao": "continuidade"
         },
         {
-          "ancora": "Diga em voz alta: pode dar certo com duas meias. Com certeza dá certo com três.",
+          "ancora": "E agora, diga em voz alta. Para ter certeza de formar um par, quantas meias o Dedé precisa tirar?",
           "plano": "comparacao",
           "alvo": "jogadas",
           "transicao": "corte"
@@ -6202,7 +6236,7 @@
           "ancora": "Agora é o Dedé que tira meias da mesma gaveta, no escuro.",
           "alvo": "cena",
           "mecanismo": "aparecer",
-          "detalhe": "O mesmo quarto à noite; Dedé de pijama diante da gaveta. Helena à esquerda, iluminada."
+          "detalhe": "A mesma gaveta à noite, ao lado do Dedé. Helena à esquerda, iluminada."
         },
         {
           "ancora": "Agora é o Dedé que tira meias da mesma gaveta, no escuro.",
@@ -6253,18 +6287,18 @@
           "detalhe": "Lado a lado, na mesma escala: a jogada do Dedé com duas azuis e outra jogada possível com uma azul e uma branca."
         },
         {
-          "ancora": "Pode dar certo é quando às vezes dá e às vezes não.",
+          "ancora": "Com duas, ele pode dar sorte.",
           "alvo": "helena",
           "pose": "apresentar",
           "expressao": "satisfeita"
         },
         {
-          "ancora": "Pode dar certo é quando às vezes dá e às vezes não.",
+          "ancora": "Com duas, ele pode dar sorte.",
           "alvo": "dede-crianca",
           "pose": "surpresa"
         },
         {
-          "ancora": "Diga em voz alta: pode dar certo com duas meias. Com certeza dá certo com três.",
+          "ancora": "E agora, diga em voz alta. Para ter certeza de formar um par, quantas meias o Dedé precisa tirar?",
           "alvo": "helena",
           "pose": "escuta",
           "expressao": "atencao",
@@ -6278,26 +6312,26 @@
           }
         }
       ],
-      "terminaEm": "as duas jogadas lado a lado, uma com par e outra sem, enquanto quem assiste explica",
+      "terminaEm": "a terceira meia azul revelada e as duas meias de mesma cor destacadas",
       "origem": "docs/aulas-interativas/explorador/matematica-olimpica/producao-flat2d/cenas.json",
-      "direcao": "as duas jogadas lado a lado, uma com par e outra sem, enquanto quem assiste explica",
+      "direcao": "a terceira meia azul revelada e as duas meias de mesma cor destacadas",
       "locutor": "helena"
     },
     {
       "clipe": "video-14-ideia",
       "aula": 14,
       "titulo": "Um desenho, um número",
-      "duracaoEstimadaS": 45,
+      "duracaoEstimadaS": 54,
       "elenco": ["helena", "dede-crianca"],
       "figurino": {
         "helena": "helena-aula",
         "dede-crianca": "dede-detetive"
       },
       "cenario": "quarto-do-dede",
-      "objetos": ["bilhete-secreto", "simbolo-coracao", "numeral-grande", "analogia-apelido"],
+      "objetos": ["bilhete-secreto", "simbolo-coracao", "numeral-grande", "bolinhas"],
       "planos": [
         {
-          "ancora": "O Dedé achou um bilhete secreto.",
+          "ancora": "Oi!",
           "plano": "conjunto",
           "alvo": "cena",
           "transicao": "continuidade"
@@ -6309,9 +6343,9 @@
           "transicao": "continuidade"
         },
         {
-          "ancora": "É como um apelido: o desenho é o apelido de um número, e o apelido não muda no meio da conversa.",
+          "ancora": "Vamos conferir?",
           "plano": "proximo",
-          "alvo": "quadro-analogia",
+          "alvo": "bilhete",
           "transicao": "continuidade"
         },
         {
@@ -6323,19 +6357,19 @@
       ],
       "eventos": [
         {
-          "ancora": "O Dedé achou um bilhete secreto.",
+          "ancora": "Oi!",
           "alvo": "cena",
           "mecanismo": "aparecer",
-          "detalhe": "Dedé com lupa e um bilhete na mão, no quarto. Helena à esquerda."
+          "detalhe": "Helena cumprimenta no centro. Abre o plano para Dedé e o bilhete."
         },
         {
-          "ancora": "O Dedé achou um bilhete secreto.",
+          "ancora": "Oi!",
           "alvo": "helena",
           "pose": "apresentar",
           "expressao": "curiosa"
         },
         {
-          "ancora": "O Dedé achou um bilhete secreto.",
+          "ancora": "Oi!",
           "alvo": "dede-crianca",
           "pose": "repouso"
         },
@@ -6366,14 +6400,14 @@
           "ocorrencia": 1
         },
         {
-          "ancora": "Primeiro eu tiro o dois dos dois lados.",
+          "ancora": "Olha as dez bolinhas.",
           "alvo": "dois",
           "mecanismo": "mover",
           "detalhe": "O 2 e duas bolinhas do 10 somem juntos; fica 8 do outro lado.",
           "manterOrigemVisivel": true
         },
         {
-          "ancora": "Dois corações iguais que dão oito: quatro e quatro.",
+          "ancora": "Como os corações são iguais, eu divido as oito bolinhas em dois grupos iguais.",
           "alvo": "coracoes",
           "mecanismo": "separar-juntar",
           "detalhe": "As oito bolinhas se separam em dois grupos de quatro, um embaixo de cada coração."
@@ -6385,13 +6419,14 @@
           "detalhe": "Um 4 aparece dentro de cada coração."
         },
         {
-          "ancora": "É como um apelido: o desenho é o apelido de um número, e o apelido não muda no meio da conversa.",
-          "alvo": "quadro-analogia",
-          "mecanismo": "analogia",
-          "detalhe": "Desenho de 2 a 3 s: um coração com um crachá escrito 4."
+          "ancora": "Vamos conferir?",
+          "alvo": "bilhete",
+          "mecanismo": "contar",
+          "detalhe": "Recompor quatro, quatro e duas bolinhas na conta original.",
+          "manterOrigemVisivel": true
         },
         {
-          "ancora": "É como um apelido: o desenho é o apelido de um número, e o apelido não muda no meio da conversa.",
+          "ancora": "Vamos conferir?",
           "alvo": "helena",
           "pose": "repouso",
           "expressao": "satisfeita"
@@ -6434,7 +6469,7 @@
       "clipe": "video-14-aplicar",
       "aula": 14,
       "titulo": "Comece pela pista mais simples",
-      "duracaoEstimadaS": 66,
+      "duracaoEstimadaS": 168,
       "elenco": ["helena", "debinha-crianca"],
       "figurino": {
         "helena": "helena-aula",
@@ -6481,9 +6516,21 @@
           "transicao": "continuidade"
         },
         {
-          "ancora": "Quanto vale cada peça?",
-          "plano": "conjunto",
-          "alvo": "balanca",
+          "ancora": "Toque num cubinho amarelo do lado das peças roxas.",
+          "plano": "detalhe",
+          "alvo": "cubinhos",
+          "transicao": "continuidade"
+        },
+        {
+          "ancora": "No desafio das compras, um caderno e um lápis custam nove reais. Um caderno e três lápis custam quinze reais. Compare as duas compras. O que veio a mais na segunda?",
+          "plano": "comparacao",
+          "alvo": "compras",
+          "transicao": "corte"
+        },
+        {
+          "ancora": "Dois lápis a mais!",
+          "plano": "detalhe",
+          "alvo": "lapis",
           "transicao": "continuidade"
         }
       ],
@@ -6566,7 +6613,7 @@
           "manterOrigemVisivel": true
         },
         {
-          "ancora": "O sol vale quatro e a nuvem vale três, nas duas pistas.",
+          "ancora": "Vamos conferir a segunda pista?",
           "alvo": "debinha-crianca",
           "pose": "comemorar"
         },
@@ -6589,10 +6636,67 @@
           "expressao": "curiosa"
         },
         {
-          "ancora": "Quanto vale cada peça?",
+          "ancora": "Toque num cubinho amarelo do lado das peças roxas.",
+          "alvo": "cubinhos",
+          "mecanismo": "mover",
+          "detalhe": "Um cubinho sai de cada lado. A balança inclina e volta ao equilíbrio.",
+          "manterOrigemVisivel": true
+        },
+        {
+          "ancora": "Continue tirando um de cada lado, até ficarem só as duas peças roxas desse lado. Quantos cubinhos sobraram do outro lado?",
           "alvo": "helena",
           "pose": "escuta",
-          "expressao": "curiosa",
+          "pausaS": 3,
+          "espera": {
+            "apos": "fim-da-ancora",
+            "camara": "fixa",
+            "boca": "rest",
+            "revelar": false,
+            "somDeResposta": false
+          }
+        },
+        {
+          "ancora": "Dez!",
+          "alvo": "peca",
+          "mecanismo": "contorno",
+          "detalhe": "Mostrar as opções abaixo da balança e realçar uma única peça roxa.",
+          "ocorrencia": 1
+        },
+        {
+          "ancora": "Na outra rodada, a estrela esconde um número e a lua esconde outro.",
+          "alvo": "estrelas",
+          "mecanismo": "contorno",
+          "detalhe": "Contorno nas duas estrelas e depois na lua. Mostrar os cartões na base."
+        },
+        {
+          "ancora": "No desafio das compras, um caderno e um lápis custam nove reais. Um caderno e três lápis custam quinze reais. Compare as duas compras. O que veio a mais na segunda?",
+          "alvo": "helena",
+          "pose": "escuta",
+          "pausaS": 3,
+          "espera": {
+            "apos": "fim-da-ancora",
+            "camara": "fixa",
+            "boca": "rest",
+            "revelar": false,
+            "somDeResposta": false
+          }
+        },
+        {
+          "ancora": "Dois lápis a mais!",
+          "alvo": "lapis",
+          "mecanismo": "contorno",
+          "detalhe": "Destacar os dois lápis extras e os dois preços."
+        },
+        {
+          "ancora": "Toque no lápis e depois no preço dele.",
+          "alvo": "precos",
+          "mecanismo": "contorno",
+          "detalhe": "Indicar os objetos, os preços e o botão no rodapé, sem marcar resultados."
+        },
+        {
+          "ancora": "No fim, a compra muda! Agora são dois cadernos e um lápis. Qual preço vai entrar duas vezes?",
+          "alvo": "helena",
+          "pose": "escuta",
           "pausaS": 3,
           "espera": {
             "apos": "fim-da-ancora",
@@ -6603,16 +6707,16 @@
           }
         }
       ],
-      "terminaEm": "a balança do jogo reta, com as duas peças iguais e os seis cubinhos de um lado e dezesseis do outro, nada retirado",
+      "terminaEm": "dois cadernos e um lápis na última pergunta, sem indicar o cartão correto",
       "origem": "docs/aulas-interativas/explorador/matematica-olimpica/producao-flat2d/cenas.json",
-      "direcao": "a balança do jogo reta, com as duas peças iguais e os seis cubinhos de um lado e dezesseis do outro, nada retirado",
+      "direcao": "dois cadernos e um lápis na última pergunta, sem indicar o cartão correto",
       "locutor": "helena"
     },
     {
       "clipe": "video-15-ideia",
       "aula": 15,
       "titulo": "A sobra também precisa de lugar",
-      "duracaoEstimadaS": 46,
+      "duracaoEstimadaS": 44,
       "elenco": ["helena", "dede-crianca", "zappy"],
       "figurino": {
         "helena": "helena-aula",
@@ -6623,11 +6727,11 @@
         "carrinho-de-brinquedo",
         "garagem-de-quatro-vagas",
         "numeral-grande",
-        "analogia-carros-do-passeio"
+        "vagas-vazias"
       ],
       "planos": [
         {
-          "ancora": "O Dedé quer guardar dez carrinhos em garagens de brinquedo, e em cada garagem cabem quatro.",
+          "ancora": "Oi!",
           "plano": "conjunto",
           "alvo": "cena",
           "transicao": "continuidade"
@@ -6639,9 +6743,9 @@
           "transicao": "continuidade"
         },
         {
-          "ancora": "É como um passeio de carro: se sobra uma pessoa, precisa de mais um carro, mesmo que ele vá meio vazio.",
+          "ancora": "Repare na última garagem.",
           "plano": "proximo",
-          "alvo": "quadro-analogia",
+          "alvo": "vagas",
           "transicao": "continuidade"
         },
         {
@@ -6653,24 +6757,24 @@
       ],
       "eventos": [
         {
-          "ancora": "O Dedé quer guardar dez carrinhos em garagens de brinquedo, e em cada garagem cabem quatro.",
+          "ancora": "Oi!",
           "alvo": "cena",
           "mecanismo": "aparecer",
           "detalhe": "Dedé no tapete com dez carrinhos e garagens de quatro vagas. Helena à esquerda."
         },
         {
-          "ancora": "O Dedé quer guardar dez carrinhos em garagens de brinquedo, e em cada garagem cabem quatro.",
+          "ancora": "Oi!",
           "alvo": "helena",
           "pose": "apresentar",
           "expressao": "curiosa"
         },
         {
-          "ancora": "O Dedé quer guardar dez carrinhos em garagens de brinquedo, e em cada garagem cabem quatro.",
+          "ancora": "Oi!",
           "alvo": "dede-crianca",
           "pose": "sentado"
         },
         {
-          "ancora": "Quantas garagens ele precisa para guardar todos?",
+          "ancora": "De quantas garagens ele precisa para guardar todos?",
           "alvo": "helena",
           "pose": "escuta",
           "expressao": "curiosa",
@@ -6684,7 +6788,7 @@
           }
         },
         {
-          "ancora": "Quantas garagens ele precisa para guardar todos?",
+          "ancora": "De quantas garagens ele precisa para guardar todos?",
           "alvo": "dede-crianca",
           "pose": "pensar"
         },
@@ -6696,7 +6800,7 @@
           "manterOrigemVisivel": true
         },
         {
-          "ancora": "Então duas garagens bastam, né?",
+          "ancora": "Pronto! Duas garagens já dão, né?",
           "alvo": "zappy",
           "pose": "falando"
         },
@@ -6719,13 +6823,13 @@
           "manterOrigemVisivel": true
         },
         {
-          "ancora": "É como um passeio de carro: se sobra uma pessoa, precisa de mais um carro, mesmo que ele vá meio vazio.",
-          "alvo": "quadro-analogia",
-          "mecanismo": "analogia",
-          "detalhe": "Desenho de 2 a 3 s: dois carros cheios e um terceiro com uma pessoa só."
+          "ancora": "Repare na última garagem.",
+          "alvo": "vagas",
+          "mecanismo": "contorno",
+          "detalhe": "Detalhe das duas vagas ocupadas e das duas livres da última garagem."
         },
         {
-          "ancora": "É como um passeio de carro: se sobra uma pessoa, precisa de mais um carro, mesmo que ele vá meio vazio.",
+          "ancora": "Repare na última garagem.",
           "alvo": "helena",
           "pose": "repouso",
           "expressao": "satisfeita"
@@ -6762,7 +6866,7 @@
       "clipe": "video-15-aplicar",
       "aula": 15,
       "titulo": "A pergunta decide a sobra",
-      "duracaoEstimadaS": 57,
+      "duracaoEstimadaS": 101,
       "elenco": ["helena", "debinha-crianca"],
       "figurino": {
         "helena": "helena-aula",
@@ -6772,19 +6876,19 @@
       "objetos": ["adesivo", "envelope", "numeral-grande", "caixas-do-jogo", "peca-do-jogo"],
       "planos": [
         {
-          "ancora": "Para guardar todos os carrinhos, a sobra ganhou uma garagem.",
+          "ancora": "O Dedé guardou dez carrinhos.",
           "plano": "medio-da-professora",
           "alvo": "ideia-da-parte-1",
           "transicao": "continuidade"
         },
         {
-          "ancora": "A Debinha tem dez adesivos e quer dar quatro para cada amiga, num envelope.",
+          "ancora": "Vamos experimentar com os dez adesivos da Debinha.",
           "plano": "conjunto",
           "alvo": "cena",
           "transicao": "continuidade"
         },
         {
-          "ancora": "Um envelope com quatro, outro com quatro: oito adesivos.",
+          "ancora": "Quatro no primeiro envelope e quatro no segundo.",
           "plano": "detalhe",
           "alvo": "envelopes",
           "transicao": "continuidade"
@@ -6802,44 +6906,44 @@
           "transicao": "continuidade"
         },
         {
-          "ancora": "Quantas caixas você precisa para guardar todas?",
-          "plano": "conjunto",
+          "ancora": "Toque numa caixa vazia.",
+          "plano": "detalhe",
           "alvo": "caixas",
           "transicao": "continuidade"
         }
       ],
       "eventos": [
         {
-          "ancora": "Para guardar todos os carrinhos, a sobra ganhou uma garagem.",
+          "ancora": "O Dedé guardou dez carrinhos.",
           "alvo": "ideia-da-parte-1",
           "mecanismo": "aparecer",
           "detalhe": "O desenho da ideia da parte 1, pequeno, ao lado da Helena."
         },
         {
-          "ancora": "Para guardar todos os carrinhos, a sobra ganhou uma garagem.",
+          "ancora": "O Dedé guardou dez carrinhos.",
           "alvo": "helena",
           "pose": "apresentar",
           "expressao": "satisfeita"
         },
         {
-          "ancora": "A Debinha tem dez adesivos e quer dar quatro para cada amiga, num envelope.",
+          "ancora": "Vamos experimentar com os dez adesivos da Debinha.",
           "alvo": "cena",
           "mecanismo": "aparecer",
           "detalhe": "Debinha à mesa com dez adesivos e envelopes. Helena à esquerda."
         },
         {
-          "ancora": "A Debinha tem dez adesivos e quer dar quatro para cada amiga, num envelope.",
+          "ancora": "Vamos experimentar com os dez adesivos da Debinha.",
           "alvo": "helena",
           "pose": "apresentar",
           "expressao": "curiosa"
         },
         {
-          "ancora": "A Debinha tem dez adesivos e quer dar quatro para cada amiga, num envelope.",
+          "ancora": "Vamos experimentar com os dez adesivos da Debinha.",
           "alvo": "debinha-crianca",
           "pose": "sentado"
         },
         {
-          "ancora": "Quantas amigas ganham um envelope com quatro?",
+          "ancora": "Quantas amigas vão ganhar adesivos?",
           "alvo": "helena",
           "pose": "escuta",
           "expressao": "curiosa",
@@ -6853,12 +6957,12 @@
           }
         },
         {
-          "ancora": "Quantas amigas ganham um envelope com quatro?",
+          "ancora": "Quantas amigas vão ganhar adesivos?",
           "alvo": "debinha-crianca",
           "pose": "pensar"
         },
         {
-          "ancora": "Um envelope com quatro, outro com quatro: oito adesivos.",
+          "ancora": "Quatro no primeiro envelope e quatro no segundo.",
           "alvo": "envelopes",
           "mecanismo": "contar",
           "detalhe": "Dois envelopes se enchem, quatro adesivos de cada vez; os dois que sobram ficam na mesa.",
@@ -6890,16 +6994,34 @@
           "expressao": "curiosa"
         },
         {
-          "ancora": "Quantas caixas você precisa para guardar todas?",
+          "ancora": "Toque numa caixa vazia.",
           "alvo": "caixas",
-          "mecanismo": "lugar-vazio",
-          "detalhe": "Nenhuma caixa se enche."
+          "mecanismo": "mover",
+          "detalhe": "O dedo toca uma caixa, entram cinco e o monte diminui. A próxima recebe o toque.",
+          "manterOrigemVisivel": true
         },
         {
-          "ancora": "Quantas caixas você precisa para guardar todas?",
+          "ancora": "Quando aparecerem os cartões, escolha quantas caixas você usou.",
+          "alvo": "sobra",
+          "mecanismo": "contorno",
+          "detalhe": "Seis cheias, uma com uma peça e uma vazia. Apontar a sobra e os cartões sem escolher."
+        },
+        {
+          "ancora": "Na segunda rodada, são dezessete peças.",
+          "alvo": "caixas-de-tres",
+          "mecanismo": "troca-estado",
+          "detalhe": "Outras caixas com três lugares. Os toques guardam todas as peças. Surge a pergunta sobre as cheias."
+        },
+        {
+          "ancora": "Esta caixa ficou com duas peças. Ela entra na conta das caixas cheias?",
+          "alvo": "incompleta",
+          "mecanismo": "contorno",
+          "detalhe": "Destacar a caixa com duas peças e o espaço em branco."
+        },
+        {
+          "ancora": "Esta caixa ficou com duas peças. Ela entra na conta das caixas cheias?",
           "alvo": "helena",
           "pose": "escuta",
-          "expressao": "curiosa",
           "pausaS": 3,
           "espera": {
             "apos": "fim-da-ancora",
@@ -6910,16 +7032,16 @@
           }
         }
       ],
-      "terminaEm": "as caixas vazias do jogo e as trinta e uma peças fora delas, nenhuma guardada",
+      "terminaEm": "o jogo com a caixa incompleta, uma cheia e uma vazia para comparar, sem marcar a resposta",
       "origem": "docs/aulas-interativas/explorador/matematica-olimpica/producao-flat2d/cenas.json",
-      "direcao": "as caixas vazias do jogo e as trinta e uma peças fora delas, nenhuma guardada",
+      "direcao": "o jogo com a caixa incompleta, uma cheia e uma vazia para comparar, sem marcar a resposta",
       "locutor": "helena"
     },
     {
       "clipe": "video-16-ideia",
       "aula": 16,
       "titulo": "Um quilo são mil gramas",
-      "duracaoEstimadaS": 48,
+      "duracaoEstimadaS": 60,
       "elenco": ["helena", "dede-crianca"],
       "figurino": {
         "helena": "helena-aula",
@@ -6931,31 +7053,31 @@
         "pacote-de-arroz",
         "etiqueta-de-peso",
         "balanca-de-ponteiro",
-        "analogia-real-e-centavos"
+        "quadro-de-cem-gramas"
       ],
       "planos": [
         {
-          "ancora": "Na feira, o Dedé quer saber qual pacote pesa mais: o de feijão, que tem um quilo, ou o de arroz, que tem oitocentos gramas.",
+          "ancora": "Oi!",
           "plano": "conjunto",
           "alvo": "cena",
           "transicao": "continuidade"
         },
         {
-          "ancora": "Cuidado: quilo e grama são unidades diferentes.",
+          "ancora": "Espera, Dedé!",
           "plano": "detalhe",
           "alvo": "unidades",
           "transicao": "continuidade"
         },
         {
-          "ancora": "Agora dá para comparar: mil gramas é mais que oitocentos.",
+          "ancora": "Vamos pesar o arroz.",
           "plano": "comparacao",
           "alvo": "pacotes",
           "transicao": "corte"
         },
         {
-          "ancora": "É como um real e cem centavos: um número pequeno numa unidade grande pode valer muito.",
+          "ancora": "Do oitocentos até o mil, vamos contar de cem em cem.",
           "plano": "proximo",
-          "alvo": "quadro-analogia",
+          "alvo": "diferenca",
           "transicao": "continuidade"
         },
         {
@@ -6967,19 +7089,19 @@
       ],
       "eventos": [
         {
-          "ancora": "Na feira, o Dedé quer saber qual pacote pesa mais: o de feijão, que tem um quilo, ou o de arroz, que tem oitocentos gramas.",
+          "ancora": "Oi!",
           "alvo": "cena",
           "mecanismo": "aparecer",
-          "detalhe": "Banca da feira; Dedé segura um pacote em cada mão, com etiquetas grandes: 1 kg e 800 g. Helena à esquerda."
+          "detalhe": "Banca da feira; dois pacotes diante do Dedé, com etiquetas grandes: 1 kg e 800 g. Helena à esquerda."
         },
         {
-          "ancora": "Na feira, o Dedé quer saber qual pacote pesa mais: o de feijão, que tem um quilo, ou o de arroz, que tem oitocentos gramas.",
+          "ancora": "Oi!",
           "alvo": "helena",
           "pose": "apresentar",
           "expressao": "curiosa"
         },
         {
-          "ancora": "Na feira, o Dedé quer saber qual pacote pesa mais: o de feijão, que tem um quilo, ou o de arroz, que tem oitocentos gramas.",
+          "ancora": "Oi!",
           "alvo": "dede-crianca",
           "pose": "repouso"
         },
@@ -6995,14 +7117,12 @@
             "boca": "rest",
             "revelar": false,
             "somDeResposta": false
-          },
-          "ocorrencia": 2
+          }
         },
         {
           "ancora": "Qual pacote pesa mais?",
           "alvo": "dede-crianca",
-          "pose": "pensar",
-          "ocorrencia": 2
+          "pose": "pensar"
         },
         {
           "ancora": "O arroz, porque oitocentos é muito mais que um!",
@@ -7010,7 +7130,7 @@
           "pose": "falando"
         },
         {
-          "ancora": "Cuidado: quilo e grama são unidades diferentes.",
+          "ancora": "Espera, Dedé!",
           "alvo": "unidades",
           "mecanismo": "contorno",
           "detalhe": "As etiquetas lado a lado; o kg e o g ganham contorno."
@@ -7022,19 +7142,20 @@
           "detalhe": "A etiqueta de 1 kg vira 1000 g."
         },
         {
-          "ancora": "Agora dá para comparar: mil gramas é mais que oitocentos.",
+          "ancora": "Vamos pesar o arroz.",
           "alvo": "pacotes",
           "mecanismo": "comparar",
           "detalhe": "Os dois pacotes numa balança de ponteiro, um de cada vez, na mesma escala."
         },
         {
-          "ancora": "É como um real e cem centavos: um número pequeno numa unidade grande pode valer muito.",
-          "alvo": "quadro-analogia",
-          "mecanismo": "analogia",
-          "detalhe": "Desenho de 2 a 3 s: uma moeda de um real e cem moedinhas de um centavo, com um sinal de igual."
+          "ancora": "Do oitocentos até o mil, vamos contar de cem em cem.",
+          "alvo": "diferenca",
+          "mecanismo": "contar",
+          "detalhe": "Dois saltos de cem na escala da balança. Destacar a diferença de duzentos gramas.",
+          "manterOrigemVisivel": true
         },
         {
-          "ancora": "É como um real e cem centavos: um número pequeno numa unidade grande pode valer muito.",
+          "ancora": "Do oitocentos até o mil, vamos contar de cem em cem.",
           "alvo": "helena",
           "pose": "repouso",
           "expressao": "satisfeita"
@@ -7071,7 +7192,7 @@
       "clipe": "video-16-aplicar",
       "aula": 16,
       "titulo": "Quanto ainda cabe",
-      "duracaoEstimadaS": 62,
+      "duracaoEstimadaS": 119,
       "elenco": ["helena", "debinha-crianca", "zappy"],
       "figurino": {
         "helena": "helena-aula",
@@ -7118,9 +7239,9 @@
           "transicao": "continuidade"
         },
         {
-          "ancora": "Primeiro: seis quilos são quantos gramas?",
-          "plano": "conjunto",
-          "alvo": "caixa",
+          "ancora": "Conte de mil em mil e toque no cartão que mostra seis quilos em gramas.",
+          "plano": "detalhe",
+          "alvo": "cartoes",
           "transicao": "continuidade"
         }
       ],
@@ -7176,7 +7297,7 @@
           "pose": "pensar"
         },
         {
-          "ancora": "Como tira seiscentos gramas de um quilo só?",
+          "ancora": "Como faço a conta se um está em quilos e o outro em gramas?",
           "alvo": "zappy",
           "pose": "falando"
         },
@@ -7187,7 +7308,7 @@
           "detalhe": "A etiqueta da cestinha passa de 1 kg para 1000 g."
         },
         {
-          "ancora": "Agora, do seiscentos até o mil, de cem em cem: setecentos, oitocentos, novecentos, mil.",
+          "ancora": "Cada espaço nesta barra vale cem gramas.",
           "alvo": "barra-de-mil",
           "mecanismo": "barra",
           "detalhe": "Uma barra de 1000 dividida em pedaços de 100; seis pedaços já cheios; os quatro que faltam acendem na contagem."
@@ -7204,7 +7325,7 @@
           "pose": "comemorar"
         },
         {
-          "ancora": "E se a cestinha aguentasse dois quilos?",
+          "ancora": "E dois quilos, quanto é?",
           "alvo": "duas-barras",
           "mecanismo": "separar-juntar",
           "detalhe": "Uma segunda barra de 1000 g se junta à primeira; a etiqueta 2 kg vira 2000 g."
@@ -7228,10 +7349,54 @@
           "expressao": "curiosa"
         },
         {
-          "ancora": "Primeiro: seis quilos são quantos gramas?",
+          "ancora": "Conte de mil em mil e toque no cartão que mostra seis quilos em gramas.",
+          "alvo": "cartoes",
+          "mecanismo": "contorno",
+          "detalhe": "Mostrar os três cartões. Corte para os pesos e a linha vermelha."
+        },
+        {
+          "ancora": "Toque no peso de cem gramas.",
+          "alvo": "peso",
+          "mecanismo": "mover",
+          "detalhe": "Um toque acrescenta cem e move o ponteiro. Tocar no peso de dentro desfaz.",
+          "manterOrigemVisivel": true
+        },
+        {
+          "ancora": "Use os pesos de cem e de cinquenta até chegar bem na linha.",
+          "alvo": "ponteiro",
+          "mecanismo": "mover",
+          "detalhe": "Três pesos de cem. Tentar mais cem, voltar, completar com cinquenta.",
+          "manterOrigemVisivel": true
+        },
+        {
+          "ancora": "Chegou! E agora, você conta o que já estava na caixa ou só os pesos que colocou?",
           "alvo": "helena",
           "pose": "escuta",
-          "expressao": "curiosa",
+          "pausaS": 3,
+          "espera": {
+            "apos": "fim-da-ancora",
+            "camara": "fixa",
+            "boca": "rest",
+            "revelar": false,
+            "somDeResposta": false
+          }
+        },
+        {
+          "ancora": "Só os pesos que você colocou!",
+          "alvo": "acrescimo",
+          "mecanismo": "contorno",
+          "detalhe": "Realçar só os pesos e depois o conjunto de cartões."
+        },
+        {
+          "ancora": "Na outra rodada, a caixa aguenta dois quilos e já tem mil e setecentos gramas. Qual é o primeiro passo?",
+          "alvo": "outra-caixa",
+          "mecanismo": "troca-estado",
+          "detalhe": "Segunda caixa com o saco e as opções de conversão."
+        },
+        {
+          "ancora": "Na outra rodada, a caixa aguenta dois quilos e já tem mil e setecentos gramas. Qual é o primeiro passo?",
+          "alvo": "helena",
+          "pose": "escuta",
           "pausaS": 3,
           "espera": {
             "apos": "fim-da-ancora",
@@ -7242,16 +7407,16 @@
           }
         }
       ],
-      "terminaEm": "a caixa do jogo com a linha vermelha do limite e o ponteiro parado antes dela, nenhum peso posto",
+      "terminaEm": "os cartões da segunda caixa sem resposta, depois de mostrar como jogar na primeira",
       "origem": "docs/aulas-interativas/explorador/matematica-olimpica/producao-flat2d/cenas.json",
-      "direcao": "a caixa do jogo com a linha vermelha do limite e o ponteiro parado antes dela, nenhum peso posto",
+      "direcao": "os cartões da segunda caixa sem resposta, depois de mostrar como jogar na primeira",
       "locutor": "helena"
     },
     {
       "clipe": "video-17-ideia",
       "aula": 17,
       "titulo": "Até a hora cheia, e depois o resto",
-      "duracaoEstimadaS": 56,
+      "duracaoEstimadaS": 72,
       "elenco": ["helena", "dede-crianca"],
       "figurino": {
         "helena": "helena-aula",
@@ -7261,25 +7426,25 @@
       "objetos": ["relogio-de-ponteiros", "linha-do-tempo", "bloco-de-quinze-minutos", "televisao"],
       "planos": [
         {
-          "ancora": "O desenho animado favorito do Dedé começa às duas e quarenta e cinco e dura meia hora.",
+          "ancora": "Oi!",
           "plano": "conjunto",
           "alvo": "cena",
           "transicao": "continuidade"
         },
         {
-          "ancora": "Vamos pôr numa linha.",
+          "ancora": "Primeiro eu ando até a hora cheia.",
           "plano": "detalhe",
           "alvo": "linha-do-tempo",
           "transicao": "continuidade"
         },
         {
-          "ancora": "Para medir um tempo que passa da hora cheia, ande até ela e depois conte o resto.",
+          "ancora": "Uma volta inteira do ponteiro grande leva sessenta minutos.",
           "plano": "conjunto",
           "alvo": "relogio",
           "transicao": "continuidade"
         },
         {
-          "ancora": "Faça no ar, com o dedo, a volta de quinze minutos do ponteiro grande: um quarto do relógio.",
+          "ancora": "Faça junto com o Dedé. Aponte o dedo para o doze e desenhe no ar uma curva até o três.",
           "plano": "detalhe",
           "alvo": "quarto-de-volta",
           "transicao": "continuidade"
@@ -7287,24 +7452,24 @@
       ],
       "eventos": [
         {
-          "ancora": "O desenho animado favorito do Dedé começa às duas e quarenta e cinco e dura meia hora.",
+          "ancora": "Oi!",
           "alvo": "cena",
           "mecanismo": "aparecer",
           "detalhe": "Dedé sentado no tapete diante da televisão; um relógio de ponteiros na parede marca 2h45. Helena à esquerda."
         },
         {
-          "ancora": "O desenho animado favorito do Dedé começa às duas e quarenta e cinco e dura meia hora.",
+          "ancora": "Oi!",
           "alvo": "helena",
           "pose": "apresentar",
           "expressao": "curiosa"
         },
         {
-          "ancora": "O desenho animado favorito do Dedé começa às duas e quarenta e cinco e dura meia hora.",
+          "ancora": "Oi!",
           "alvo": "dede-crianca",
           "pose": "sentado"
         },
         {
-          "ancora": "Quanto tempo do desenho passa depois das três horas?",
+          "ancora": "Quantos minutos de desenho a gente vai assistir depois das três horas?",
           "alvo": "helena",
           "pose": "escuta",
           "expressao": "curiosa",
@@ -7318,57 +7483,57 @@
           }
         },
         {
-          "ancora": "Quanto tempo do desenho passa depois das três horas?",
+          "ancora": "Quantos minutos de desenho a gente vai assistir depois das três horas?",
           "alvo": "dede-crianca",
           "pose": "pensar"
         },
         {
-          "ancora": "Vamos pôr numa linha.",
+          "ancora": "Primeiro eu ando até a hora cheia.",
           "alvo": "linha-do-tempo",
           "mecanismo": "barra",
           "detalhe": "Uma linha do tempo aparece com a marca das 3h; um bloco de 15 minutos vai de 2h45 até 3h."
         },
         {
-          "ancora": "Uma hora tem sessenta minutos, e meia hora tem trinta.",
+          "ancora": "Veja a linha do tempo.",
           "alvo": "segundo-bloco",
           "mecanismo": "barra",
           "detalhe": "Um segundo bloco de 15 minutos aparece depois da marca das 3h."
         },
         {
-          "ancora": "Quinze minutos do desenho passam depois das três.",
+          "ancora": "O ponteiro grande vai do doze até o três.",
           "alvo": "segundo-bloco",
           "mecanismo": "contorno",
           "detalhe": "O segundo bloco ganha contorno."
         },
         {
-          "ancora": "Para medir um tempo que passa da hora cheia, ande até ela e depois conte o resto.",
+          "ancora": "Uma volta inteira do ponteiro grande leva sessenta minutos.",
           "alvo": "relogio",
           "mecanismo": "troca-estado",
-          "detalhe": "Volta ao tapete; o relógio marca 3h15 e o desenho termina."
+          "detalhe": "Volta ao tapete; o relógio marca 3h15 e mostra a volta inteira e um quarto dela."
         },
         {
-          "ancora": "Para medir um tempo que passa da hora cheia, ande até ela e depois conte o resto.",
+          "ancora": "Uma volta inteira do ponteiro grande leva sessenta minutos.",
           "alvo": "helena",
           "pose": "apresentar",
           "expressao": "satisfeita"
         },
         {
-          "ancora": "Para medir um tempo que passa da hora cheia, ande até ela e depois conte o resto.",
+          "ancora": "Uma volta inteira do ponteiro grande leva sessenta minutos.",
           "alvo": "dede-crianca",
           "pose": "comemorar"
         },
         {
-          "ancora": "Faça no ar, com o dedo, a volta de quinze minutos do ponteiro grande: um quarto do relógio.",
+          "ancora": "Faça junto com o Dedé. Aponte o dedo para o doze e desenhe no ar uma curva até o três.",
           "alvo": "quarto-de-volta",
           "mecanismo": "contorno",
-          "detalhe": "O relógio desenhado com um quarto da volta destacado."
+          "detalhe": "Dedé acompanha a curva com o dedo, do doze até o três."
         },
         {
-          "ancora": "Faça no ar, com o dedo, a volta de quinze minutos do ponteiro grande: um quarto do relógio.",
+          "ancora": "Faça junto com o Dedé. Aponte o dedo para o doze e desenhe no ar uma curva até o três.",
           "alvo": "helena",
           "pose": "escuta",
           "expressao": "atencao",
-          "pausaS": 3,
+          "pausaS": 4,
           "junto": true,
           "espera": {
             "apos": "fim-da-ancora",
@@ -7379,7 +7544,7 @@
           }
         },
         {
-          "ancora": "Faça no ar, com o dedo, a volta de quinze minutos do ponteiro grande: um quarto do relógio.",
+          "ancora": "Faça junto com o Dedé. Aponte o dedo para o doze e desenhe no ar uma curva até o três.",
           "alvo": "dede-crianca",
           "pose": "apontar-d",
           "expressao": "satisfeita",
@@ -7395,7 +7560,7 @@
       "clipe": "video-17-ideia-1",
       "aula": 17,
       "titulo": "A volta da semana e os meses",
-      "duracaoEstimadaS": 56,
+      "duracaoEstimadaS": 78,
       "elenco": ["helena", "dede-crianca"],
       "figurino": {
         "helena": "helena-aula",
@@ -7405,19 +7570,19 @@
       "objetos": ["roda-da-semana", "calendario", "cartao-de-mes"],
       "planos": [
         {
-          "ancora": "Hoje é terça, e o Dedé vai ao parque daqui a oito dias.",
+          "ancora": "Já contamos minutos.",
           "plano": "conjunto",
           "alvo": "cena",
           "transicao": "continuidade"
         },
         {
-          "ancora": "A semana tem sete dias.",
+          "ancora": "O Dedé começa na terça.",
           "plano": "detalhe",
           "alvo": "pino",
           "transicao": "continuidade"
         },
         {
-          "ancora": "O ano tem doze meses, e eles não são todos iguais.",
+          "ancora": "Na hora de marcar um passeio, a gente olha o mês também.",
           "plano": "detalhe",
           "alvo": "meses-de-30",
           "transicao": "continuidade"
@@ -7429,7 +7594,7 @@
           "transicao": "continuidade"
         },
         {
-          "ancora": "Diga em voz alta os sete dias da semana, começando no domingo.",
+          "ancora": "Vamos voltar à roda da semana. Qual é o dia depois de domingo?",
           "plano": "conjunto",
           "alvo": "cena",
           "transicao": "continuidade"
@@ -7437,19 +7602,19 @@
       ],
       "eventos": [
         {
-          "ancora": "Hoje é terça, e o Dedé vai ao parque daqui a oito dias.",
+          "ancora": "Já contamos minutos.",
           "alvo": "cena",
           "mecanismo": "aparecer",
           "detalhe": "Dedé no quarto diante de uma roda com os sete dias da semana; um pino está na terça. Helena à esquerda."
         },
         {
-          "ancora": "Hoje é terça, e o Dedé vai ao parque daqui a oito dias.",
+          "ancora": "Já contamos minutos.",
           "alvo": "helena",
           "pose": "apresentar",
           "expressao": "curiosa"
         },
         {
-          "ancora": "Hoje é terça, e o Dedé vai ao parque daqui a oito dias.",
+          "ancora": "Já contamos minutos.",
           "alvo": "dede-crianca",
           "pose": "repouso"
         },
@@ -7473,21 +7638,21 @@
           "pose": "pensar"
         },
         {
-          "ancora": "A semana tem sete dias.",
+          "ancora": "O Dedé começa na terça.",
           "alvo": "pino",
           "mecanismo": "trajeto",
           "detalhe": "O pino dá a volta na roda, casa por casa, e para outra vez na terça.",
           "manterOrigemVisivel": true
         },
         {
-          "ancora": "De oito dias, falta andar um: quarta.",
+          "ancora": "Para chegar a oito dias, falta mais um passo.",
           "alvo": "pino",
           "mecanismo": "mover",
           "detalhe": "O pino anda mais uma casa e para na quarta.",
           "manterOrigemVisivel": true
         },
         {
-          "ancora": "O ano tem doze meses, e eles não são todos iguais.",
+          "ancora": "Na hora de marcar um passeio, a gente olha o mês também.",
           "alvo": "meses-de-30",
           "mecanismo": "contorno",
           "detalhe": "Doze cartões de mês numa grade; os quatro de 30 dias acendem na ordem da fala."
@@ -7511,7 +7676,7 @@
           "expressao": "satisfeita"
         },
         {
-          "ancora": "Diga em voz alta os sete dias da semana, começando no domingo.",
+          "ancora": "Vamos voltar à roda da semana. Qual é o dia depois de domingo?",
           "alvo": "helena",
           "pose": "escuta",
           "expressao": "atencao",
@@ -7525,16 +7690,16 @@
           }
         }
       ],
-      "terminaEm": "a roda da semana parada, enquanto quem assiste diz os sete dias",
+      "terminaEm": "a roda da semana com um pino no domingo, antes de falar os sete dias",
       "origem": "docs/aulas-interativas/explorador/matematica-olimpica/producao-flat2d/cenas.json",
-      "direcao": "a roda da semana parada, enquanto quem assiste diz os sete dias",
+      "direcao": "a roda da semana com um pino no domingo, antes de falar os sete dias",
       "locutor": "helena"
     },
     {
       "clipe": "video-17-aplicar",
       "aula": 17,
       "titulo": "A casa de partida não conta",
-      "duracaoEstimadaS": 61,
+      "duracaoEstimadaS": 150,
       "elenco": ["helena", "debinha-crianca"],
       "figurino": {
         "helena": "helena-aula",
@@ -7544,7 +7709,7 @@
       "objetos": ["calendario-de-parede", "pino", "arco-de-salto", "linha-do-tempo-do-jogo"],
       "planos": [
         {
-          "ancora": "Para medir um tempo, a gente anda até a hora cheia e depois conta o resto.",
+          "ancora": "No relógio, contamos os minutos que passam.",
           "plano": "medio-da-professora",
           "alvo": "ideia-da-parte-1",
           "transicao": "continuidade"
@@ -7568,27 +7733,27 @@
           "transicao": "continuidade"
         },
         {
-          "ancora": "Agora é a sua vez, com um relógio.",
+          "ancora": "Agora é a sua vez!",
           "plano": "medio-da-professora",
           "alvo": "palco-do-jogo",
           "transicao": "continuidade"
         },
         {
-          "ancora": "Quanto tempo do evento passa depois das dez?",
-          "plano": "conjunto",
+          "ancora": "Toque em mais quinze minutos.",
+          "plano": "detalhe",
           "alvo": "linha-do-tempo",
           "transicao": "continuidade"
         }
       ],
       "eventos": [
         {
-          "ancora": "Para medir um tempo, a gente anda até a hora cheia e depois conta o resto.",
+          "ancora": "No relógio, contamos os minutos que passam.",
           "alvo": "ideia-da-parte-1",
           "mecanismo": "aparecer",
           "detalhe": "O desenho da ideia da parte 1, pequeno, ao lado da Helena."
         },
         {
-          "ancora": "Para medir um tempo, a gente anda até a hora cheia e depois conta o resto.",
+          "ancora": "No relógio, contamos os minutos que passam.",
           "alvo": "helena",
           "pose": "apresentar",
           "expressao": "satisfeita"
@@ -7676,22 +7841,56 @@
           "pose": "comemorar"
         },
         {
-          "ancora": "Agora é a sua vez, com um relógio.",
+          "ancora": "Agora é a sua vez!",
           "alvo": "palco-do-jogo",
           "mecanismo": "troca-estado",
-          "detalhe": "Fusão para o palco do jogo da aula 17: a linha do tempo começando às 9h45, com a marca das 10h."
+          "detalhe": "Linha da sessão e botões do jogo."
         },
         {
-          "ancora": "Agora é a sua vez, com um relógio.",
+          "ancora": "Agora é a sua vez!",
           "alvo": "helena",
           "pose": "apresentar",
           "expressao": "curiosa"
         },
         {
-          "ancora": "Quanto tempo do evento passa depois das dez?",
+          "ancora": "Toque em mais quinze minutos.",
+          "alvo": "linha-do-tempo",
+          "mecanismo": "contar",
+          "detalhe": "Seis toques em +15 min. Distinguir o amarelo dos cinco trechos cor-de-rosa. Mostrar os cartões.",
+          "manterOrigemVisivel": true
+        },
+        {
+          "ancora": "Agora a festa é no dia doze.",
+          "alvo": "calendario-do-jogo",
+          "mecanismo": "trajeto",
+          "detalhe": "O marcador percorre o calendário e troca de linha. O bolo fica no dia doze.",
+          "manterOrigemVisivel": true
+        },
+        {
+          "ancora": "No desafio da semana, o Dedé começa na sexta.",
+          "alvo": "semana",
+          "mecanismo": "mover",
+          "detalhe": "Sete dias no grupo da sexta, demais cartões e botão Conferir na posição do jogo.",
+          "manterOrigemVisivel": true
+        },
+        {
+          "ancora": "A Debinha tem outra pista.",
+          "alvo": "antes-de-hoje",
+          "mecanismo": "trajeto",
+          "detalhe": "Linha com anteontem, ontem, hoje, amanhã e depois de amanhã, partindo de domingo.",
+          "manterOrigemVisivel": true
+        },
+        {
+          "ancora": "No último desafio, toque no mês e depois no grupo com o número de dias dele.",
+          "alvo": "meses",
+          "mecanismo": "mover",
+          "detalhe": "Abril vai para trinta dias. Mostrar os grupos e o local de Conferir.",
+          "manterOrigemVisivel": true
+        },
+        {
+          "ancora": "A festa é quatro dias depois de vinte e oito de março. Março termina no dia trinta e um. Qual é o primeiro dia que você conta?",
           "alvo": "helena",
           "pose": "escuta",
-          "expressao": "curiosa",
           "pausaS": 3,
           "espera": {
             "apos": "fim-da-ancora",
@@ -7702,16 +7901,16 @@
           }
         }
       ],
-      "terminaEm": "a linha do tempo do jogo com o começo às 9h45 e a marca das 10h, sem nenhum bloco andado",
+      "terminaEm": "a virada do mês de março, sem revelar o cartão correto",
       "origem": "docs/aulas-interativas/explorador/matematica-olimpica/producao-flat2d/cenas.json",
-      "direcao": "a linha do tempo do jogo com o começo às 9h45 e a marca das 10h, sem nenhum bloco andado",
+      "direcao": "a virada do mês de março, sem revelar o cartão correto",
       "locutor": "helena"
     },
     {
       "clipe": "video-18-ideia",
       "aula": 18,
       "titulo": "Testar todas antes de escolher",
-      "duracaoEstimadaS": 55,
+      "duracaoEstimadaS": 79,
       "elenco": ["helena", "debinha-crianca"],
       "figurino": {
         "helena": "helena-aula",
@@ -7721,7 +7920,7 @@
       "objetos": ["placa-de-grama", "cercadinho", "coelho", "tabela-de-escolhas", "numeral-grande"],
       "planos": [
         {
-          "ancora": "A Debinha vai montar um cercadinho para o coelho com seis placas quadradas de grama.",
+          "ancora": "Oi!",
           "plano": "conjunto",
           "alvo": "cena",
           "transicao": "continuidade"
@@ -7733,13 +7932,13 @@
           "transicao": "corte"
         },
         {
-          "ancora": "Testei todas, então posso dizer: duas filas de três é o que gasta menos cerca.",
+          "ancora": "A grama é a mesma.",
           "plano": "comparacao",
           "alvo": "retangulos",
           "transicao": "corte"
         },
         {
-          "ancora": "Desenhe no ar o contorno do cercadinho de duas filas de três.",
+          "ancora": "Comece lá em cima, no cantinho da esquerda. Desenhe no ar a volta toda com a Debinha.",
           "plano": "conjunto",
           "alvo": "cena",
           "transicao": "continuidade"
@@ -7747,35 +7946,35 @@
       ],
       "eventos": [
         {
-          "ancora": "A Debinha vai montar um cercadinho para o coelho com seis placas quadradas de grama.",
+          "ancora": "Oi!",
           "alvo": "cena",
           "mecanismo": "aparecer",
-          "detalhe": "Quintal; Debinha com seis placas de grama e um coelho ao lado. Helena à esquerda."
+          "detalhe": "Helena no centro no oi. Abre para Debinha, o coelho e seis placas."
         },
         {
-          "ancora": "A Debinha vai montar um cercadinho para o coelho com seis placas quadradas de grama.",
+          "ancora": "Oi!",
           "alvo": "helena",
           "pose": "apresentar",
           "expressao": "curiosa"
         },
         {
-          "ancora": "A Debinha vai montar um cercadinho para o coelho com seis placas quadradas de grama.",
+          "ancora": "Oi!",
           "alvo": "debinha-crianca",
           "pose": "repouso"
         },
         {
-          "ancora": "Ela quer gastar o mínimo de cerca em volta.",
+          "ancora": "Cada pedaço de cerca cobre um lado da placa.",
           "alvo": "cerca",
           "mecanismo": "aparecer",
-          "detalhe": "Um rolo de cerca aparece ao lado da Debinha."
+          "detalhe": "Aproxime a placa, destaque um lado e depois a volta por fora."
         },
         {
-          "ancora": "Ela quer gastar o mínimo de cerca em volta.",
+          "ancora": "Cada pedaço de cerca cobre um lado da placa.",
           "alvo": "debinha-crianca",
           "pose": "pensar"
         },
         {
-          "ancora": "Que formato de cercadinho usa menos cerca?",
+          "ancora": "Vamos fazer um retângulo. Será que uma fila comprida e duas filas mais curtas vão gastar a mesma quantidade de cerca?",
           "alvo": "helena",
           "pose": "escuta",
           "expressao": "curiosa",
@@ -7789,7 +7988,7 @@
           }
         },
         {
-          "ancora": "Que formato de cercadinho usa menos cerca?",
+          "ancora": "Vamos fazer um retângulo. Será que uma fila comprida e duas filas mais curtas vão gastar a mesma quantidade de cerca?",
           "alvo": "debinha-crianca",
           "pose": "pensar"
         },
@@ -7801,24 +8000,24 @@
           "manterOrigemVisivel": true
         },
         {
-          "ancora": "Agora conto a cerca em volta de cada um.",
+          "ancora": "Na fila comprida, conto seis em cima, um do lado, seis embaixo e um do outro lado.",
           "alvo": "contornos",
           "mecanismo": "contar",
           "detalhe": "O contorno de cada retângulo acende pedaço por pedaço; o 14 e o 10 ficam ao lado de cada um.",
           "manterOrigemVisivel": true
         },
         {
-          "ancora": "Testei todas, então posso dizer: duas filas de três é o que gasta menos cerca.",
+          "ancora": "A grama é a mesma.",
           "alvo": "retangulos",
           "mecanismo": "comparar",
           "detalhe": "Os dois cercadinhos lado a lado, na mesma escala, com 14 e 10."
         },
         {
-          "ancora": "Desenhe no ar o contorno do cercadinho de duas filas de três.",
+          "ancora": "Comece lá em cima, no cantinho da esquerda. Desenhe no ar a volta toda com a Debinha.",
           "alvo": "helena",
           "pose": "escuta",
           "expressao": "atencao",
-          "pausaS": 3,
+          "pausaS": 4,
           "junto": true,
           "espera": {
             "apos": "fim-da-ancora",
@@ -7829,7 +8028,7 @@
           }
         },
         {
-          "ancora": "Desenhe no ar o contorno do cercadinho de duas filas de três.",
+          "ancora": "Comece lá em cima, no cantinho da esquerda. Desenhe no ar a volta toda com a Debinha.",
           "alvo": "debinha-crianca",
           "pose": "apontar-d",
           "expressao": "satisfeita",
@@ -7845,7 +8044,7 @@
       "clipe": "video-18-aplicar",
       "aula": 18,
       "titulo": "Será que existe uma melhor?",
-      "duracaoEstimadaS": 54,
+      "duracaoEstimadaS": 108,
       "elenco": ["helena", "dede-crianca"],
       "figurino": {
         "helena": "helena-aula",
@@ -7855,7 +8054,7 @@
       "objetos": ["placa-de-grama", "cercadinho", "tabela-de-escolhas", "quadradinho-do-jogo"],
       "planos": [
         {
-          "ancora": "Para achar a melhor forma, a gente testa todas.",
+          "ancora": "Lembra da cerca do coelho?",
           "plano": "medio-da-professora",
           "alvo": "ideia-da-parte-1",
           "transicao": "continuidade"
@@ -7891,19 +8090,25 @@
           "transicao": "corte"
         },
         {
-          "ancora": "Por isso eu guardo cada escolha numa tabela e só paro quando testei todas.",
+          "ancora": "Eu guardo cada escolha numa lista.",
           "plano": "superior",
           "alvo": "tabela",
           "transicao": "corte"
         },
         {
-          "ancora": "Agora é a sua vez, com doze quadradinhos.",
+          "ancora": "No jogo, você começa com uma linha de doze quadradinhos.",
           "plano": "medio-da-professora",
           "alvo": "palco-do-jogo",
           "transicao": "continuidade"
         },
         {
-          "ancora": "Qual deles tem o menor contorno?",
+          "ancora": "Toque no mais.",
+          "plano": "superior",
+          "alvo": "lista",
+          "transicao": "corte"
+        },
+        {
+          "ancora": "E se sobrar um quadradinho? Dá para guardar assim?",
           "plano": "conjunto",
           "alvo": "quadradinhos",
           "transicao": "continuidade"
@@ -7911,13 +8116,13 @@
       ],
       "eventos": [
         {
-          "ancora": "Para achar a melhor forma, a gente testa todas.",
+          "ancora": "Lembra da cerca do coelho?",
           "alvo": "ideia-da-parte-1",
           "mecanismo": "aparecer",
           "detalhe": "O desenho da ideia da parte 1, pequeno, ao lado da Helena."
         },
         {
-          "ancora": "Para achar a melhor forma, a gente testa todas.",
+          "ancora": "Lembra da cerca do coelho?",
           "alvo": "helena",
           "pose": "apresentar",
           "expressao": "satisfeita"
@@ -7977,26 +8182,50 @@
           "detalhe": "Os dois retângulos lado a lado, na mesma escala."
         },
         {
-          "ancora": "Por isso eu guardo cada escolha numa tabela e só paro quando testei todas.",
+          "ancora": "Eu guardo cada escolha numa lista.",
           "alvo": "tabela",
           "mecanismo": "copiar",
           "detalhe": "Uma tabela com cada retângulo testado ao lado do seu contorno: uma fila de oito, 18; duas filas de quatro, 12.",
           "manterOrigemVisivel": true
         },
         {
-          "ancora": "Agora é a sua vez, com doze quadradinhos.",
+          "ancora": "No jogo, você começa com uma linha de doze quadradinhos.",
           "alvo": "palco-do-jogo",
           "mecanismo": "troca-estado",
-          "detalhe": "Fusão para o palco do jogo da aula 18: doze quadradinhos soltos e a tabela vazia."
+          "detalhe": "Mostrar Guardar e a primeira linha na lista. Seguir a volta amarela até o contador terminar."
         },
         {
-          "ancora": "Agora é a sua vez, com doze quadradinhos.",
+          "ancora": "No jogo, você começa com uma linha de doze quadradinhos.",
           "alvo": "helena",
           "pose": "apresentar",
           "expressao": "curiosa"
         },
         {
-          "ancora": "Qual deles tem o menor contorno?",
+          "ancora": "Toque no mais.",
+          "alvo": "lista",
+          "mecanismo": "troca-estado",
+          "detalhe": "Toque no mais, reorganize os doze e guarde a segunda forma."
+        },
+        {
+          "ancora": "Use o mais ou o menos para mudar as linhas.",
+          "alvo": "sobra",
+          "mecanismo": "troca-estado",
+          "detalhe": "Com cinco linhas mostre as duas sobras tracejadas e os controles."
+        },
+        {
+          "ancora": "Se o retângulo só virou de lado, ele não entra duas vezes na lista.",
+          "alvo": "escolhas",
+          "mecanismo": "comparar",
+          "detalhe": "Gire uma das formas já guardadas. Sinalize a coluna de contornos. Preserve a última escolha."
+        },
+        {
+          "ancora": "Na outra rodada, são dezesseis quadradinhos.",
+          "alvo": "quadrado",
+          "mecanismo": "aparecer",
+          "detalhe": "Mostre a segunda rodada e um pequeno quadrado de exemplo."
+        },
+        {
+          "ancora": "E se sobrar um quadradinho? Dá para guardar assim?",
           "alvo": "helena",
           "pose": "escuta",
           "expressao": "curiosa",
@@ -8010,16 +8239,16 @@
           }
         }
       ],
-      "terminaEm": "os doze quadradinhos do jogo soltos, sem nenhum retângulo guardado",
+      "terminaEm": "a sobra na rodada de dezesseis e o controle das linhas",
       "origem": "docs/aulas-interativas/explorador/matematica-olimpica/producao-flat2d/cenas.json",
-      "direcao": "os doze quadradinhos do jogo soltos, sem nenhum retângulo guardado",
+      "direcao": "a sobra na rodada de dezesseis e o controle das linhas",
       "locutor": "helena"
     },
     {
       "clipe": "video-19-ideia",
       "aula": 19,
       "titulo": "Quanto vale cada casa",
-      "duracaoEstimadaS": 64,
+      "duracaoEstimadaS": 78,
       "elenco": ["helena", "dede-crianca"],
       "figurino": {
         "helena": "helena-aula",
@@ -8032,11 +8261,11 @@
         "caixa-de-cem-figurinhas",
         "quadro-de-casas",
         "numeral-grande",
-        "analogia-moedas"
+        "analogia-onze"
       ],
       "planos": [
         {
-          "ancora": "O Dedé juntou figurinhas: uma caixa com cem, três pacotes com dez e mais duas soltas.",
+          "ancora": "Oi!",
           "plano": "conjunto",
           "alvo": "cena",
           "transicao": "continuidade"
@@ -8048,13 +8277,13 @@
           "transicao": "continuidade"
         },
         {
-          "ancora": "É como dinheiro: uma nota de dez e uma moeda de um têm o mesmo algarismo, e valem diferente.",
+          "ancora": "Veja o número onze.",
           "plano": "proximo",
           "alvo": "quadro-analogia",
           "transicao": "continuidade"
         },
         {
-          "ancora": "Mostre nos dedos quantos pacotes de dez estão fora da caixa de cem.",
+          "ancora": "Mostre junto com o Dedé, nos dedos, quantos pacotes de dez estão fora da caixa de cem.",
           "plano": "conjunto",
           "alvo": "quadro-de-casas",
           "transicao": "continuidade"
@@ -8062,19 +8291,19 @@
       ],
       "eventos": [
         {
-          "ancora": "O Dedé juntou figurinhas: uma caixa com cem, três pacotes com dez e mais duas soltas.",
+          "ancora": "Oi!",
           "alvo": "cena",
           "mecanismo": "aparecer",
-          "detalhe": "Dedé no quarto, diante de uma caixa de cem, três pacotes de dez e duas figurinhas soltas. Helena à esquerda."
+          "detalhe": "Começar com a Helena no centro. Abrir para o Dedé diante de uma caixa de cem, três pacotes de dez e duas figurinhas soltas. Helena à esquerda."
         },
         {
-          "ancora": "O Dedé juntou figurinhas: uma caixa com cem, três pacotes com dez e mais duas soltas.",
+          "ancora": "Oi!",
           "alvo": "helena",
           "pose": "apresentar",
           "expressao": "curiosa"
         },
         {
-          "ancora": "O Dedé juntou figurinhas: uma caixa com cem, três pacotes com dez e mais duas soltas.",
+          "ancora": "Oi!",
           "alvo": "dede-crianca",
           "pose": "repouso"
         },
@@ -8123,25 +8352,25 @@
           "detalhe": "O 3 ganha contorno e os três pacotes de dez acendem embaixo dele."
         },
         {
-          "ancora": "Dez unidades enchem uma dezena, e dez dezenas enchem uma centena.",
+          "ancora": "Vou juntar dez figurinhas soltas num pacote.",
           "alvo": "quadro-de-casas",
           "mecanismo": "separar-juntar",
           "detalhe": "Dez soltas viram um pacote; dez pacotes viram uma caixa."
         },
         {
-          "ancora": "É como dinheiro: uma nota de dez e uma moeda de um têm o mesmo algarismo, e valem diferente.",
+          "ancora": "Veja o número onze.",
           "alvo": "quadro-analogia",
           "mecanismo": "analogia",
-          "detalhe": "Desenho de 2 a 3 s: uma nota de dez reais ao lado de uma moeda de um real."
+          "detalhe": "Desenho de 2 a 3 s: o número 11. Um pacote de dez sob o primeiro 1 e uma figurinha sob o segundo."
         },
         {
-          "ancora": "É como dinheiro: uma nota de dez e uma moeda de um têm o mesmo algarismo, e valem diferente.",
+          "ancora": "Veja o número onze.",
           "alvo": "helena",
           "pose": "repouso",
           "expressao": "satisfeita"
         },
         {
-          "ancora": "Mostre nos dedos quantos pacotes de dez estão fora da caixa de cem.",
+          "ancora": "Mostre junto com o Dedé, nos dedos, quantos pacotes de dez estão fora da caixa de cem.",
           "alvo": "helena",
           "pose": "escuta",
           "expressao": "atencao",
@@ -8156,7 +8385,7 @@
           }
         },
         {
-          "ancora": "Mostre nos dedos quantos pacotes de dez estão fora da caixa de cem.",
+          "ancora": "Mostre junto com o Dedé, nos dedos, quantos pacotes de dez estão fora da caixa de cem.",
           "alvo": "dede-crianca",
           "pose": "contar-dedos",
           "expressao": "satisfeita",
@@ -8172,11 +8401,12 @@
       "clipe": "video-19-aplicar",
       "aula": 19,
       "titulo": "Qual número é maior",
-      "duracaoEstimadaS": 77,
-      "elenco": ["helena", "debinha-crianca", "zappy"],
+      "duracaoEstimadaS": 169,
+      "elenco": ["helena", "debinha-crianca", "zappy", "dede-crianca"],
       "figurino": {
         "helena": "helena-aula",
-        "debinha-crianca": "debinha-casa"
+        "debinha-crianca": "debinha-casa",
+        "dede-crianca": "dede-casa"
       },
       "cenario": "sala-mesa",
       "objetos": [
@@ -8188,7 +8418,7 @@
       ],
       "planos": [
         {
-          "ancora": "A casa em que o algarismo está diz quanto ele vale.",
+          "ancora": "Lembra das figurinhas do Dedé?",
           "plano": "medio-da-professora",
           "alvo": "ideia-da-parte-1",
           "transicao": "continuidade"
@@ -8206,13 +8436,19 @@
           "transicao": "continuidade"
         },
         {
-          "ancora": "Agora é a sua vez, com o número duzentos e quarenta e três.",
+          "ancora": "No jogo, monte duzentos e quarenta e três.",
           "plano": "medio-da-professora",
           "alvo": "palco-do-jogo",
           "transicao": "continuidade"
         },
         {
-          "ancora": "Quantas peças de cada tipo você vai pôr?",
+          "ancora": "A barrinha azul vale dez e o quadradinho amarelo vale um.",
+          "plano": "detalhe",
+          "alvo": "pecas",
+          "transicao": "continuidade"
+        },
+        {
+          "ancora": "Qual casa vai ficar vazia?",
           "plano": "conjunto",
           "alvo": "pecas",
           "transicao": "continuidade"
@@ -8220,13 +8456,13 @@
       ],
       "eventos": [
         {
-          "ancora": "A casa em que o algarismo está diz quanto ele vale.",
+          "ancora": "Lembra das figurinhas do Dedé?",
           "alvo": "ideia-da-parte-1",
           "mecanismo": "aparecer",
           "detalhe": "O desenho da ideia da parte 1, pequeno, ao lado da Helena."
         },
         {
-          "ancora": "A casa em que o algarismo está diz quanto ele vale.",
+          "ancora": "Lembra das figurinhas do Dedé?",
           "alvo": "helena",
           "pose": "apresentar",
           "expressao": "satisfeita"
@@ -8268,7 +8504,7 @@
           "pose": "pensar"
         },
         {
-          "ancora": "O dezoito tem um oito no fim. Ele ganha?",
+          "ancora": "O trezentos e dezoito tem um oito no fim. Ele ganha?",
           "alvo": "zappy",
           "pose": "falando"
         },
@@ -8284,43 +8520,61 @@
           "pose": "pensando"
         },
         {
-          "ancora": "Agora as dezenas: oito dezenas são mais que uma.",
+          "ancora": "Vamos para as dezenas.",
           "alvo": "dezenas",
           "mecanismo": "comparar",
           "detalhe": "As dezenas acendem; o 381 cresce um pouco."
         },
         {
-          "ancora": "E se eu juntar dez centenas?",
+          "ancora": "Agora, imagine um álbum inteiro com cem figurinhas.",
           "alvo": "casa-do-milhar",
           "mecanismo": "separar-juntar",
           "detalhe": "Dez placas de cem se juntam num bloco de mil; a quarta casa aparece à esquerda."
         },
         {
-          "ancora": "Em mil e quarenta, há um milhar e quatro dezenas.",
+          "ancora": "E se eu juntar mais quatro pacotes de dez?",
           "alvo": "quadro-de-casas",
           "mecanismo": "lugar-vazio",
           "detalhe": "O 1040 no quadro de quatro casas; os dois zeros piscam nas casas vazias."
         },
         {
-          "ancora": "E depois do cento e noventa e nove?",
+          "ancora": "Vamos ver outra troca.",
           "alvo": "quadro-de-casas",
           "mecanismo": "separar-juntar",
-          "detalhe": "No quadro, o 199 ganha uma peça solta; as dez soltas viram um pacote, e os dez pacotes viram uma caixa: 200."
+          "detalhe": "Dedé volta com a coleção. No quadro, o 199 ganha uma peça solta; as dez soltas viram um pacote, e os dez pacotes viram uma caixa: 200."
         },
         {
-          "ancora": "Agora é a sua vez, com o número duzentos e quarenta e três.",
+          "ancora": "No jogo, monte duzentos e quarenta e três.",
           "alvo": "palco-do-jogo",
           "mecanismo": "troca-estado",
-          "detalhe": "Fusão para o palco do jogo da aula 19: o quadro de casas vazio e as peças de cem, de dez e de um."
+          "detalhe": "Fusão para o palco do jogo da aula 19: quadro do jogo e dois toques no mais da centena."
         },
         {
-          "ancora": "Agora é a sua vez, com o número duzentos e quarenta e três.",
+          "ancora": "No jogo, monte duzentos e quarenta e três.",
           "alvo": "helena",
           "pose": "apresentar",
           "expressao": "curiosa"
         },
         {
-          "ancora": "Quantas peças de cada tipo você vai pôr?",
+          "ancora": "A barrinha azul vale dez e o quadradinho amarelo vale um.",
+          "alvo": "pecas",
+          "mecanismo": "aparecer",
+          "detalhe": "Sinalizar mais, menos e Conferir. Mostrar o formato das respostas sem escolher."
+        },
+        {
+          "ancora": "Na outra rodada, toque nos números do menor para o maior.",
+          "alvo": "ordem",
+          "mecanismo": "comparar",
+          "detalhe": "Mostrar os quatro cartões e a ordem começando em 325. Destacar onde conferir e retomar a ideia das trocas."
+        },
+        {
+          "ancora": "No desafio, o cubo roxo vale mil.",
+          "alvo": "milhar",
+          "mecanismo": "aparecer",
+          "detalhe": "Quadro de quatro casas. Mostrar o cubo do milhar. Deixar a composição para a criança."
+        },
+        {
+          "ancora": "Qual casa vai ficar vazia?",
           "alvo": "helena",
           "pose": "escuta",
           "expressao": "curiosa",
@@ -8334,9 +8588,9 @@
           }
         }
       ],
-      "terminaEm": "o quadro de casas do jogo vazio, com as peças de cem, de dez e de um fora dele",
+      "terminaEm": "o quadro de quatro casas do desafio e o zero das dezenas",
       "origem": "docs/aulas-interativas/explorador/matematica-olimpica/producao-flat2d/cenas.json",
-      "direcao": "o quadro de casas do jogo vazio, com as peças de cem, de dez e de um fora dele",
+      "direcao": "o quadro de quatro casas do desafio e o zero das dezenas",
       "locutor": "helena"
     },
     {

@@ -647,7 +647,7 @@ const tempo = defineExplorador(
         const total = passo * fim
         if (r === null)
           return xnotYet(
-            `${total} minutos: o evento acabou às ${aulaHora(inicio + total)}. Quanto tempo passa das ${aulaHora(marco)}?`,
+            `A sessão terminou às ${aulaHora(inicio + total)}. Quantos minutos de sessão vieram depois das ${aulaHora(marco)}?`,
             'Andou tudo; falta a carta.',
             ['etapa-2'],
           )

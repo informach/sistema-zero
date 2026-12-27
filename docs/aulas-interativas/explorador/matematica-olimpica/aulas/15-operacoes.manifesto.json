@@ -30,9 +30,9 @@
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
-                "prompt": "Toque nas caixas até guardar todas as peças.",
+                "prompt": "Toque em uma caixa de cada vez. Quantas caixas você usou para guardar as 31 peças?",
                 "hints": [
-                  "Toque numa caixa vazia: ela enche com 5.",
+                  "Toque em uma caixa vazia. Entram até 5 peças.",
                   "A sobra também precisa de caixa."
                 ],
                 "config": {
@@ -53,7 +53,7 @@
                     },
                     {
                       "value": 8,
-                      "text": "A 8ª ficou vazia."
+                      "text": "Uma caixa vazia não conta. Procure a que tem só uma peça."
                     }
                   ],
                   "explanation": "Isso! 6 caixas guardam 30. A peça que sobrou precisa da caixa 7."
@@ -67,9 +67,9 @@
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
-                "prompt": "Agora caixas de 3. Guarde as peças e descubra quantas caixas ficam cheias.",
+                "prompt": "Guarde as 17 peças. Cabem 3 em cada caixa. Quantas caixas ficaram cheias?",
                 "hints": [
-                  "Toque nas caixas até acabar as peças.",
+                  "Toque em uma caixa de cada vez até guardar tudo.",
                   "Conte só as caixas com 3 peças."
                 ],
                 "config": {
@@ -87,7 +87,7 @@
                   "whys": [
                     {
                       "value": 6,
-                      "text": "A 6ª não fica cheia: só tem 2."
+                      "text": "A caixa com 2 peças ainda tem um lugar vazio. Conte só as cheias."
                     },
                     {
                       "value": 2,

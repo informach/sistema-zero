@@ -2968,7 +2968,7 @@
     {
       "key": "educacao-financeira-faisca",
       "profile": "faisca",
-      "title": "Educação financeira • Faísca: Dinheiro nas pequenas escolhas",
+      "title": "Educação Financeira",
       "audience": "kids",
       "ageBand": "faisca",
       "items": [
@@ -2997,7 +2997,7 @@
     {
       "key": "educacao-financeira-explorador",
       "profile": "explorador",
-      "title": "Educação financeira • Explorador: Descobrindo o dinheiro",
+      "title": "Educação Financeira",
       "audience": "kids",
       "ageBand": "explorador",
       "items": [
@@ -3026,7 +3026,7 @@
     {
       "key": "educacao-financeira-construtor",
       "profile": "construtor",
-      "title": "Educação financeira • Construtor: Planejar, comparar e cuidar",
+      "title": "Educação Financeira",
       "audience": "kids",
       "ageBand": "construtor",
       "items": [
@@ -3055,7 +3055,7 @@
     {
       "key": "educacao-financeira-inventor",
       "profile": "inventor",
-      "title": "Educação financeira • Inventor: Entendendo as escolhas financeiras",
+      "title": "Educação Financeira",
       "audience": "kids",
       "ageBand": "inventor",
       "items": [
@@ -3084,7 +3084,7 @@
     {
       "key": "educacao-financeira-arquiteto",
       "profile": "arquiteto",
-      "title": "Educação financeira • Arquiteto: Analisando dinheiro e investimentos",
+      "title": "Educação Financeira",
       "audience": "kids",
       "ageBand": "arquiteto",
       "items": [
@@ -3113,7 +3113,7 @@
     {
       "key": "educacao-financeira-visionario",
       "profile": "visionario",
-      "title": "Educação financeira • Visionário: Decidir com números e contexto",
+      "title": "Educação Financeira",
       "audience": "kids",
       "ageBand": "visionario",
       "items": [
@@ -3142,7 +3142,7 @@
     {
       "key": "educacao-financeira-realizador",
       "profile": "realizador",
-      "title": "Educação financeira • Realizador: Estudar e resolver problemas financeiros",
+      "title": "Educação Financeira",
       "audience": "kids",
       "ageBand": "realizador",
       "items": [

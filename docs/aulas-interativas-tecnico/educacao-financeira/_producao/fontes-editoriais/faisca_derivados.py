@@ -127,9 +127,6 @@ for path, texto in capturas.items():
 catalogo_path = COMMON / '_producao/catalogo-nativo.json'
 geral = json.loads(catalogo_path.read_text(encoding='utf-8'))
 geral['courses'] = [catalogo['courses'][0] if c['profile'] == FAIXA else c for c in geral['courses']]
-for trilha in geral['tracks']:
-    if trilha['profile'] == FAIXA:
-        trilha['title'] = curso['name']
 gravar(catalogo_path, dump(geral))
 
 perfil = next(p for p in PROFILES if p['slug'] == FAIXA)

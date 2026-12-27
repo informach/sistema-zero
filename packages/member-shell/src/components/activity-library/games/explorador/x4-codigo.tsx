@@ -4,7 +4,7 @@ import { useState } from 'react'
 import { useFaiscaDrag } from '../faisca-game-kit'
 import { useTemporizadores } from './a1-pecas'
 import { arrastavel, pos } from './a3-comum'
-import { BALOO, NUNITO } from './m1-pecas'
+import { BALOO, NUNITO, useRetrato } from './m1-pecas'
 import type { ExploradorGameProps } from './tipos'
 import { AreaX4, CartasX4, LARANJA, Rotulo, TREME_X4, X4_COR } from './x4-pecas'
 
@@ -113,6 +113,7 @@ function Balanca({
 }: ExploradorGameProps<'aula_exp_codigo'>) {
   const decide = onDecide ?? onPlay
   const parado = disabled || mode === 'still'
+  const [ref, retrato] = useRetrato(740)
   const soltas = config.soltas ?? 0
   const total = config.total ?? 0
   const cada = (total - soltas) / 2
@@ -237,186 +238,223 @@ function Balanca({
   const resto = L ? `+ ${L} ` : ''
 
   return (
-    <AreaX4 tema={T} label="A balança das peças">
-      <svg
-        width="1152"
-        height="552"
-        viewBox="0 0 1152 552"
-        aria-hidden="true"
-        className="absolute inset-0"
-      >
-        <path d="M576 88 V 362" stroke={T.stepCru} strokeWidth="20" strokeLinecap="round" />
-        <path d="M524 388 H 628 L 600 356 H 552 Z" fill={T.stepCru} />
-      </svg>
-      <div data-fg-drop="balanca" aria-hidden="true" style={pos(110, 150, 960, 340)} />
-      {[140, 852].map((x, i) => (
-        <div key={x}>
-          <div
-            data-fg-drop={i ? 'foraR' : 'foraL'}
-            aria-hidden="true"
-            style={{
-              ...pos(x, 516, 196, 132),
-              borderRadius: 22,
-              background: '#fff',
-              boxShadow: `inset 0 0 0 3px ${T.edge}`,
-            }}
-          />
-          <Rotulo cor={T.deep} style={{ ...pos(x, 490, 196), textAlign: 'center', fontSize: 18 }}>
-            tirados
-          </Rotulo>
-        </div>
-      ))}
-      {[
-        { x: 120, y: Y.L - 228, lado: 'L' as const },
-        { x: 660, y: Y.R - 228, lado: 'R' as const },
-      ].map((p, i) => (
-        <div
-          key={p.x}
+    <div ref={ref} className="w-full min-w-0">
+      <AreaX4 tema={T} label="A balança das peças">
+        <svg
+          width="1152"
+          height="552"
+          viewBox="0 0 1152 552"
           aria-hidden="true"
-          className={marks.has(`prato-${i}`) ? 'fg-wrong' : undefined}
-          style={{
-            ...pos(p.x, p.y, 420, 250),
-            zIndex: 5,
-            pointerEvents: 'none',
-            transition: 'top .35s ease',
-          }}
+          className="absolute inset-0"
         >
-          <svg width="420" height="250" viewBox="0 0 420 250" aria-hidden="true">
-            <path d="M210 0 L 10 228 M210 0 L 410 228" stroke="#d9946b" strokeWidth="4" />
-            <path d="M0 228 Q 210 262 420 228 Z" fill="#f6cdb3" />
-            <path d="M0 228 L 420 228" stroke={T.stepCru} strokeWidth="7" strokeLinecap="round" />
-          </svg>
-        </div>
-      ))}
-      <div
-        aria-hidden="true"
-        style={{
-          ...pos(320, 191, 560, 18),
-          borderRadius: 9,
-          background: T.main,
-          boxShadow: `inset 0 -5px 0 ${T.stepCru}`,
-          transform: `rotate(${ang}deg)`,
-          transition: 'transform .35s ease',
-          zIndex: 6,
-        }}
-      />
-      <span
-        aria-hidden="true"
-        style={{
-          ...pos(586, 186, 28, 28),
-          borderRadius: '50%',
-          background: X4_COR.amarelo,
-          border: '4px solid #b98100',
-          boxSizing: 'border-box',
-          zIndex: 7,
-        }}
-      />
-      <div
-        role="img"
-        aria-label={`Peça mais peça ${resto}${d === e ? 'igual a' : 'diferente de'} ${R}`}
-        style={{
-          ...pos(430, 122, 340, 52),
-          ...BALOO,
-          borderRadius: 18,
-          background: '#fff',
-          boxShadow: `0 0 0 3px ${T.edge}`,
-          display: 'flex',
-          alignItems: 'center',
-          justifyContent: 'center',
-          gap: 10,
-          zIndex: 7,
-          fontSize: 34,
-          color: T.deep,
-        }}
-      >
-        <span style={PECA_Q}>{reparte ? cada : '?'}</span>
-        <span>+</span>
-        <span style={PECA_Q}>{reparte ? cada : '?'}</span>
-        <span>
-          {resto}
-          {d === e ? '=' : '≠'} {R}
-        </span>
-      </div>
-
-      {[0, 1].map((k) => (
-        <button
-          key={`c${k}`}
-          type="button"
-          aria-label="Peça escondida"
-          disabled={parado}
-          onClick={() =>
-            onSay(
-              fase === 'tirar'
-                ? 'As peças ficam na balança. Tire só os cubinhos.'
-                : 'Quanto vale cada peça? Escolha um cartão.',
-            )
-          }
-          className="border-0 bg-transparent p-0"
-          style={{
-            ...pos(140 + k * 104, Y.L - 100, 96, 96),
-            zIndex: 20,
-            borderRadius: 14,
-            transition: 'top .35s ease',
-          }}
-        >
-          <Caixa texto={reparte ? String(cada) : '?'} />
-        </button>
-      ))}
-      {itens.map((item) => {
-        const bound = drag.bind(item.id, !mexe)
-        const fora = item.lado === 'foraL' || item.lado === 'foraR'
-        const ladoTreme =
-          (treme === 'L' && item.lado === 'L') || (treme === 'R' && item.lado === 'R')
-        const props = arrastavel(bound, {
-          ...pos(item.x, item.y, 56, 56),
-          zIndex: 20,
-          border: 0,
-          padding: 0,
-          background: 'transparent',
-          borderRadius: 14,
-          cursor: mexe ? 'grab' : 'default',
-          transition: 'left .35s ease, top .35s ease',
-          animation: ladoTreme ? TREME_X4 : undefined,
-        })
-        return (
-          <button
-            key={item.id}
-            type="button"
-            aria-label={
-              fora
-                ? 'Cubinho tirado, toque para devolver'
-                : item.lado === 'L'
-                  ? 'Cubinho do lado das peças'
-                  : `Cubinho do lado do ${total}`
-            }
-            disabled={parado}
-            onClick={drag.tap(() => tocar(item))}
-            onPointerDown={props.onPointerDown}
-            onPointerMove={props.onPointerMove}
-            onPointerUp={props.onPointerUp}
-            onPointerCancel={props.onPointerCancel}
-            style={props.style}
+          <path d="M576 88 V 362" stroke={T.stepCru} strokeWidth="20" strokeLinecap="round" />
+          <path d="M524 388 H 628 L 600 356 H 552 Z" fill={T.stepCru} />
+        </svg>
+        <div data-fg-drop="balanca" aria-hidden="true" style={pos(110, 150, 960, 340)} />
+        {[140, 852].map((x, i) => (
+          <div key={x}>
+            <div
+              data-fg-drop={i ? 'foraR' : 'foraL'}
+              aria-hidden="true"
+              style={{
+                ...pos(x, 516, 196, 132),
+                borderRadius: 22,
+                background: '#fff',
+                boxShadow: `inset 0 0 0 3px ${T.edge}`,
+              }}
+            />
+            <Rotulo cor={T.deep} style={{ ...pos(x, 490, 196), textAlign: 'center', fontSize: 18 }}>
+              tirados
+            </Rotulo>
+          </div>
+        ))}
+        {[
+          { x: 120, y: Y.L - 228, lado: 'L' as const },
+          { x: 660, y: Y.R - 228, lado: 'R' as const },
+        ].map((p, i) => (
+          <div
+            key={p.x}
+            aria-hidden="true"
+            className={marks.has(`prato-${i}`) ? 'fg-wrong' : undefined}
+            style={{
+              ...pos(p.x, p.y, 420, 250),
+              zIndex: 5,
+              pointerEvents: 'none',
+              transition: 'top .35s ease',
+            }}
           >
-            <Cubo cor={item.cor} />
-          </button>
-        )
-      })}
-      {fase === 'cartas' ? (
-        <CartasX4
-          opcoes={config.cartas ?? []}
-          escolha={play.resposta}
-          marks={marks}
-          certa={reparte}
-          disabled={parado}
-          tema={T}
-          largura={120}
-          altura={106}
-          gap={16}
-          onPick={(resposta) => decide({ ...play, resposta })}
-          style={pos(404, 524)}
+            <svg width="420" height="250" viewBox="0 0 420 250" aria-hidden="true">
+              <path d="M210 0 L 10 228 M210 0 L 410 228" stroke="#d9946b" strokeWidth="4" />
+              <path d="M0 228 Q 210 262 420 228 Z" fill="#f6cdb3" />
+              <path d="M0 228 L 420 228" stroke={T.stepCru} strokeWidth="7" strokeLinecap="round" />
+            </svg>
+          </div>
+        ))}
+        <div
+          aria-hidden="true"
+          style={{
+            ...pos(320, 191, 560, 18),
+            borderRadius: 9,
+            background: T.main,
+            boxShadow: `inset 0 -5px 0 ${T.stepCru}`,
+            transform: `rotate(${ang}deg)`,
+            transition: 'transform .35s ease',
+            zIndex: 6,
+          }}
         />
+        <span
+          aria-hidden="true"
+          style={{
+            ...pos(586, 186, 28, 28),
+            borderRadius: '50%',
+            background: X4_COR.amarelo,
+            border: '4px solid #b98100',
+            boxSizing: 'border-box',
+            zIndex: 7,
+          }}
+        />
+        <div
+          role="img"
+          aria-label={`Peça mais peça ${resto}${d === e ? 'igual a' : 'diferente de'} ${R}`}
+          style={{
+            ...pos(430, 122, 340, 52),
+            ...BALOO,
+            borderRadius: 18,
+            background: '#fff',
+            boxShadow: `0 0 0 3px ${T.edge}`,
+            display: 'flex',
+            alignItems: 'center',
+            justifyContent: 'center',
+            gap: 10,
+            zIndex: 7,
+            fontSize: 34,
+            color: T.deep,
+          }}
+        >
+          <span style={PECA_Q}>{reparte ? cada : '?'}</span>
+          <span>+</span>
+          <span style={PECA_Q}>{reparte ? cada : '?'}</span>
+          <span>
+            {resto}
+            {d === e ? '=' : '≠'} {R}
+          </span>
+        </div>
+
+        {[0, 1].map((k) => (
+          <button
+            key={`c${k}`}
+            type="button"
+            aria-label="Peça escondida"
+            disabled={parado}
+            onClick={() =>
+              onSay(
+                fase === 'tirar'
+                  ? 'As peças ficam na balança. Tire só os cubinhos.'
+                  : 'Quanto vale cada peça? Escolha um cartão.',
+              )
+            }
+            className="border-0 bg-transparent p-0"
+            style={{
+              ...pos(140 + k * 104, Y.L - 100, 96, 96),
+              zIndex: 20,
+              borderRadius: 14,
+              transition: 'top .35s ease',
+            }}
+          >
+            <Caixa texto={reparte ? String(cada) : '?'} />
+          </button>
+        ))}
+        {itens.map((item) => {
+          const bound = drag.bind(item.id, !mexe)
+          const fora = item.lado === 'foraL' || item.lado === 'foraR'
+          const ladoTreme =
+            (treme === 'L' && item.lado === 'L') || (treme === 'R' && item.lado === 'R')
+          const props = arrastavel(bound, {
+            ...pos(item.x, item.y, 56, 56),
+            zIndex: 20,
+            border: 0,
+            padding: 0,
+            background: 'transparent',
+            borderRadius: 14,
+            cursor: mexe ? 'grab' : 'default',
+            transition: 'left .35s ease, top .35s ease',
+            animation: ladoTreme ? TREME_X4 : undefined,
+          })
+          return (
+            <button
+              key={item.id}
+              type="button"
+              aria-label={
+                fora
+                  ? 'Cubinho tirado, toque para devolver'
+                  : item.lado === 'L'
+                    ? 'Cubinho do lado das peças'
+                    : `Cubinho do lado do ${total}`
+              }
+              disabled={parado}
+              onClick={drag.tap(() => tocar(item))}
+              onPointerDown={props.onPointerDown}
+              onPointerMove={props.onPointerMove}
+              onPointerUp={props.onPointerUp}
+              onPointerCancel={props.onPointerCancel}
+              style={props.style}
+            >
+              <Cubo cor={item.cor} />
+            </button>
+          )
+        })}
+        {fase === 'cartas' ? (
+          <CartasX4
+            opcoes={config.cartas ?? []}
+            escolha={play.resposta}
+            marks={marks}
+            certa={reparte}
+            disabled={parado}
+            tema={T}
+            largura={120}
+            altura={106}
+            gap={16}
+            onPick={(resposta) => decide({ ...play, resposta })}
+            style={pos(404, 524)}
+          />
+        ) : null}
+      </AreaX4>
+      {retrato && !parado && fase === 'tirar' ? (
+        <div className="mt-2 grid grid-cols-2 gap-3">
+          {(['L', 'R'] as const).map((lado) => (
+            <button
+              type="button"
+              key={lado}
+              aria-label={
+                lado === 'L' ? 'Tirar um cubinho da esquerda' : 'Tirar um cubinho da direita'
+              }
+              onClick={() => tirar(lado)}
+              className="flex min-h-14 items-center justify-center gap-1 rounded-2xl border-0"
+              style={{
+                ...BALOO,
+                background: T.light,
+                color: T.deep,
+                fontSize: 22,
+                boxShadow: '0 4px 0 ' + T.edge,
+              }}
+            >
+              Tirar 1{' '}
+              <span
+                aria-hidden="true"
+                style={{
+                  display: 'inline-block',
+                  width: 25,
+                  height: 25,
+                  background: X4_COR.amarelo,
+                  border: '2px solid ' + T.deep,
+                  borderRadius: 6,
+                }}
+              />
+            </button>
+          ))}
+        </div>
       ) : null}
-    </AreaX4>
+    </div>
   )
 }
 

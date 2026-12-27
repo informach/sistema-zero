@@ -1,0 +1,1900 @@
+{
+  "versao": 1,
+  "cenario": "clube-sala",
+  "esperaViva": true,
+  "atores": [
+    {
+      "id": "helena",
+      "x": 233,
+      "y": 150,
+      "escala": 1.11
+    },
+    {
+      "id": "debinha-crianca",
+      "x": 1663,
+      "y": 191,
+      "escala": 1.13,
+      "de": "a luz do"
+    }
+  ],
+  "pecas": [
+    {
+      "arte": "clube-detetive-caixas-prateleira",
+      "id": "prateleira",
+      "x": 449,
+      "y": 397,
+      "escala": 1,
+      "ate": "a luz do"
+    },
+    {
+      "arte": "clube-detetive-caixas-bola-1",
+      "id": "bola-1",
+      "x": 474,
+      "y": 493,
+      "escala": 0.96,
+      "ate": "a luz do"
+    },
+    {
+      "arte": "clube-detetive-caixas-bola-2",
+      "id": "bola-2",
+      "x": 894,
+      "y": 493,
+      "escala": 0.96,
+      "ate": "a luz do"
+    },
+    {
+      "arte": "clube-detetive-caixas-bola-3",
+      "id": "bola-3",
+      "x": 1314,
+      "y": 493,
+      "escala": 0.96,
+      "ate": "a luz do"
+    },
+    {
+      "arte": "clube-detetive-caixas-bola-4",
+      "id": "bola-4",
+      "x": 1185,
+      "y": 493,
+      "escala": 0.96,
+      "ate": "a luz do"
+    },
+    {
+      "arte": "clube-detetive-caixas-quarto",
+      "id": "quarto",
+      "x": 413,
+      "y": 200,
+      "escala": 1,
+      "de": "a luz do",
+      "ate": "a primeira meia"
+    },
+    {
+      "arte": "clube-detetive-caixas-duvida",
+      "id": "duvida",
+      "x": 894,
+      "y": 251,
+      "escala": 1,
+      "de": {
+        "fala": "vamos imaginar",
+        "offset": 0.24,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": "a primeira meia"
+    },
+    {
+      "arte": "clube-detetive-caixas-quadro",
+      "id": "quadro",
+      "x": 409,
+      "y": 221,
+      "escala": 1,
+      "de": "a primeira meia",
+      "ate": "a terceira",
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-caixas-meia-azul",
+      "id": "primeira",
+      "x": 621,
+      "y": 314,
+      "escala": 1.62,
+      "de": "a primeira meia",
+      "ate": "a terceira"
+    },
+    {
+      "arte": "clube-detetive-caixas-meia-branca",
+      "id": "segunda",
+      "x": 1012,
+      "y": 314,
+      "escala": 1.62,
+      "de": "a segunda sai",
+      "ate": "a terceira"
+    },
+    {
+      "arte": "clube-detetive-caixas-quadro",
+      "id": "escolhas",
+      "x": 409,
+      "y": 221,
+      "escala": 1,
+      "de": "a terceira",
+      "ate": "agora é a sua vez",
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-caixas-meia-azul",
+      "id": "esq-0",
+      "x": 466,
+      "y": 260,
+      "escala": 0.72,
+      "de": "a terceira",
+      "ate": "agora é a sua vez",
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-caixas-meia-branca",
+      "id": "dir-0",
+      "x": 597,
+      "y": 260,
+      "escala": 0.72,
+      "de": "a terceira",
+      "ate": "agora é a sua vez",
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-caixas-meia-azul",
+      "id": "opcao-0",
+      "x": 726,
+      "y": 260,
+      "escala": 0.72,
+      "de": "seja azul",
+      "ate": "agora é a sua vez"
+    },
+    {
+      "arte": "clube-detetive-caixas-seta",
+      "id": "seta-0",
+      "x": 512,
+      "y": 428,
+      "escala": 0.99,
+      "de": {
+        "fala": "combina com",
+        "offset": 0.0,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": "agora é a sua vez"
+    },
+    {
+      "arte": "clube-detetive-caixas-meia-azul",
+      "id": "par-0-0",
+      "x": 518,
+      "y": 494,
+      "escala": 0.78,
+      "de": {
+        "fala": "combina com",
+        "offset": 0.0,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": "agora é a sua vez"
+    },
+    {
+      "arte": "clube-detetive-caixas-meia-azul",
+      "id": "par-0-1",
+      "x": 662,
+      "y": 494,
+      "escala": 0.78,
+      "de": {
+        "fala": "combina com",
+        "offset": 0.0,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": "agora é a sua vez"
+    },
+    {
+      "arte": "clube-detetive-caixas-par",
+      "id": "par-ok-0",
+      "x": 471,
+      "y": 687,
+      "escala": 1,
+      "de": "com três meias",
+      "ate": "agora é a sua vez"
+    },
+    {
+      "arte": "clube-detetive-caixas-meia-azul",
+      "id": "esq-1",
+      "x": 1056,
+      "y": 260,
+      "escala": 0.72,
+      "de": "a terceira",
+      "ate": "agora é a sua vez",
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-caixas-meia-branca",
+      "id": "dir-1",
+      "x": 1187,
+      "y": 260,
+      "escala": 0.72,
+      "de": "a terceira",
+      "ate": "agora é a sua vez",
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-caixas-meia-branca",
+      "id": "opcao-1",
+      "x": 1316,
+      "y": 260,
+      "escala": 0.72,
+      "de": "ou branca",
+      "ate": "agora é a sua vez"
+    },
+    {
+      "arte": "clube-detetive-caixas-seta",
+      "id": "seta-1",
+      "x": 1102,
+      "y": 428,
+      "escala": 0.99,
+      "de": {
+        "fala": "combina com",
+        "offset": 0.31,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": "agora é a sua vez"
+    },
+    {
+      "arte": "clube-detetive-caixas-meia-branca",
+      "id": "par-1-0",
+      "x": 1108,
+      "y": 494,
+      "escala": 0.78,
+      "de": {
+        "fala": "combina com",
+        "offset": 0.31,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": "agora é a sua vez"
+    },
+    {
+      "arte": "clube-detetive-caixas-meia-branca",
+      "id": "par-1-1",
+      "x": 1252,
+      "y": 494,
+      "escala": 0.78,
+      "de": {
+        "fala": "combina com",
+        "offset": 0.31,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": "agora é a sua vez"
+    },
+    {
+      "arte": "clube-detetive-caixas-par",
+      "id": "par-ok-1",
+      "x": 1061,
+      "y": 687,
+      "escala": 1,
+      "de": "com três meias",
+      "ate": "agora é a sua vez"
+    },
+    {
+      "arte": "clube-detetive-caixas-ou",
+      "id": "ou",
+      "x": 910,
+      "y": 333,
+      "escala": 1,
+      "de": "ou branca",
+      "ate": "agora é a sua vez"
+    },
+    {
+      "arte": "clube-detetive-caixas-cinco",
+      "id": "cinco",
+      "x": 384,
+      "y": 230,
+      "escala": 1,
+      "de": "agora é a sua vez",
+      "ate": "na outra rodada",
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-caixas-bandeja",
+      "id": "base-cinco",
+      "x": 665,
+      "y": 550,
+      "escala": 1,
+      "de": "agora é a sua vez",
+      "ate": "na outra rodada",
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-caixas-ficha-0",
+      "id": "cinco-ficha-1-livre",
+      "x": 694,
+      "y": 604,
+      "escala": 0.72,
+      "de": "agora é a sua vez",
+      "ate": "uma caixa vazia",
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-caixas-ficha-0",
+      "id": "cinco-ficha-1",
+      "x": 694,
+      "y": 604,
+      "escala": 0.51,
+      "de": "uma caixa vazia",
+      "ate": "na outra rodada",
+      "seca": true,
+      "mover": [
+        {
+          "em": "uma caixa vazia",
+          "x": 497,
+          "y": 386,
+          "duracao": 0.34,
+          "arco": 39
+        }
+      ]
+    },
+    {
+      "arte": "clube-detetive-caixas-ficha-1",
+      "id": "cinco-ficha-2-livre",
+      "x": 786,
+      "y": 604,
+      "escala": 0.72,
+      "de": "agora é a sua vez",
+      "ate": {
+        "fala": "se você colocar",
+        "offset": 0.18,
+        "vez": 1,
+        "fim": false
+      },
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-caixas-ficha-1",
+      "id": "cinco-ficha-2",
+      "x": 786,
+      "y": 604,
+      "escala": 0.51,
+      "de": {
+        "fala": "se você colocar",
+        "offset": 0.18,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": "na outra rodada",
+      "seca": true,
+      "mover": [
+        {
+          "em": {
+            "fala": "se você colocar",
+            "offset": 0.18,
+            "vez": 1,
+            "fim": false
+          },
+          "x": 701,
+          "y": 386,
+          "duracao": 0.34,
+          "arco": 39
+        }
+      ]
+    },
+    {
+      "arte": "clube-detetive-caixas-ficha-2",
+      "id": "cinco-ficha-3-livre",
+      "x": 878,
+      "y": 604,
+      "escala": 0.72,
+      "de": "agora é a sua vez",
+      "ate": {
+        "fala": "se você colocar",
+        "offset": 0.64,
+        "vez": 1,
+        "fim": false
+      },
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-caixas-ficha-2",
+      "id": "cinco-ficha-3",
+      "x": 878,
+      "y": 604,
+      "escala": 0.51,
+      "de": {
+        "fala": "se você colocar",
+        "offset": 0.64,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": "na outra rodada",
+      "seca": true,
+      "mover": [
+        {
+          "em": {
+            "fala": "se você colocar",
+            "offset": 0.64,
+            "vez": 1,
+            "fim": false
+          },
+          "x": 905,
+          "y": 386,
+          "duracao": 0.34,
+          "arco": 39
+        }
+      ]
+    },
+    {
+      "arte": "clube-detetive-caixas-ficha-3",
+      "id": "cinco-ficha-4-livre",
+      "x": 970,
+      "y": 604,
+      "escala": 0.72,
+      "de": "agora é a sua vez",
+      "ate": {
+        "fala": "se você colocar",
+        "offset": 1.1,
+        "vez": 1,
+        "fim": false
+      },
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-caixas-ficha-3",
+      "id": "cinco-ficha-4",
+      "x": 970,
+      "y": 604,
+      "escala": 0.51,
+      "de": {
+        "fala": "se você colocar",
+        "offset": 1.1,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": "na outra rodada",
+      "seca": true,
+      "mover": [
+        {
+          "em": {
+            "fala": "se você colocar",
+            "offset": 1.1,
+            "vez": 1,
+            "fim": false
+          },
+          "x": 1109,
+          "y": 386,
+          "duracao": 0.34,
+          "arco": 39
+        }
+      ]
+    },
+    {
+      "arte": "clube-detetive-caixas-ficha-4",
+      "id": "cinco-ficha-5-livre",
+      "x": 1062,
+      "y": 604,
+      "escala": 0.72,
+      "de": "agora é a sua vez",
+      "ate": {
+        "fala": "se você colocar",
+        "offset": 1.56,
+        "vez": 1,
+        "fim": false
+      },
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-caixas-ficha-4",
+      "id": "cinco-ficha-5",
+      "x": 1062,
+      "y": 604,
+      "escala": 0.51,
+      "de": {
+        "fala": "se você colocar",
+        "offset": 1.56,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": "na outra rodada",
+      "seca": true,
+      "mover": [
+        {
+          "em": {
+            "fala": "se você colocar",
+            "offset": 1.56,
+            "vez": 1,
+            "fim": false
+          },
+          "x": 1313,
+          "y": 386,
+          "duracao": 0.34,
+          "arco": 39
+        }
+      ]
+    },
+    {
+      "arte": "clube-detetive-caixas-ficha-5",
+      "id": "cinco-ficha-6-livre",
+      "x": 1154,
+      "y": 604,
+      "escala": 0.72,
+      "de": "agora é a sua vez",
+      "ate": "qualquer caixa para",
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-caixas-ficha-5",
+      "id": "cinco-ficha-6",
+      "x": 1154,
+      "y": 604,
+      "escala": 0.51,
+      "de": "qualquer caixa para",
+      "ate": "na outra rodada",
+      "seca": true,
+      "mover": [
+        {
+          "em": "qualquer caixa para",
+          "x": 555,
+          "y": 386,
+          "duracao": 0.34,
+          "arco": 39
+        }
+      ]
+    },
+    {
+      "arte": "clube-detetive-caixas-n-0",
+      "id": "cinco-placa-1-0",
+      "x": 522,
+      "y": 459,
+      "escala": 1,
+      "de": "agora é a sua vez",
+      "ate": {
+        "fala": "uma caixa vazia",
+        "offset": 0.34,
+        "vez": 1,
+        "fim": false
+      },
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-caixas-n-1",
+      "id": "cinco-placa-1-1",
+      "x": 522,
+      "y": 459,
+      "escala": 1,
+      "de": {
+        "fala": "uma caixa vazia",
+        "offset": 0.34,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": {
+        "fala": "qualquer caixa para",
+        "offset": 0.34,
+        "vez": 1,
+        "fim": false
+      },
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-caixas-n-2",
+      "id": "cinco-placa-1-2",
+      "x": 522,
+      "y": 459,
+      "escala": 1,
+      "de": {
+        "fala": "qualquer caixa para",
+        "offset": 0.34,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": "na outra rodada",
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-caixas-n-0",
+      "id": "cinco-placa-2-0",
+      "x": 726,
+      "y": 459,
+      "escala": 1,
+      "de": "agora é a sua vez",
+      "ate": {
+        "fala": "se você colocar",
+        "offset": 0.52,
+        "vez": 1,
+        "fim": false
+      },
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-caixas-n-1",
+      "id": "cinco-placa-2-1",
+      "x": 726,
+      "y": 459,
+      "escala": 1,
+      "de": {
+        "fala": "se você colocar",
+        "offset": 0.52,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": "na outra rodada",
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-caixas-n-0",
+      "id": "cinco-placa-3-0",
+      "x": 930,
+      "y": 459,
+      "escala": 1,
+      "de": "agora é a sua vez",
+      "ate": {
+        "fala": "se você colocar",
+        "offset": 0.98,
+        "vez": 1,
+        "fim": false
+      },
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-caixas-n-1",
+      "id": "cinco-placa-3-1",
+      "x": 930,
+      "y": 459,
+      "escala": 1,
+      "de": {
+        "fala": "se você colocar",
+        "offset": 0.98,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": "na outra rodada",
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-caixas-n-0",
+      "id": "cinco-placa-4-0",
+      "x": 1134,
+      "y": 459,
+      "escala": 1,
+      "de": "agora é a sua vez",
+      "ate": {
+        "fala": "se você colocar",
+        "offset": 1.4400000000000002,
+        "vez": 1,
+        "fim": false
+      },
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-caixas-n-1",
+      "id": "cinco-placa-4-1",
+      "x": 1134,
+      "y": 459,
+      "escala": 1,
+      "de": {
+        "fala": "se você colocar",
+        "offset": 1.4400000000000002,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": "na outra rodada",
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-caixas-n-0",
+      "id": "cinco-placa-5-0",
+      "x": 1338,
+      "y": 459,
+      "escala": 1,
+      "de": "agora é a sua vez",
+      "ate": {
+        "fala": "se você colocar",
+        "offset": 1.9000000000000001,
+        "vez": 1,
+        "fim": false
+      },
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-caixas-n-1",
+      "id": "cinco-placa-5-1",
+      "x": 1338,
+      "y": 459,
+      "escala": 1,
+      "de": {
+        "fala": "se você colocar",
+        "offset": 1.9000000000000001,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": "na outra rodada",
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-caixas-quatro",
+      "id": "quatro",
+      "x": 384,
+      "y": 230,
+      "escala": 1,
+      "de": "na outra rodada",
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-caixas-bandeja",
+      "id": "base-quatro",
+      "x": 665,
+      "y": 550,
+      "escala": 1,
+      "de": "na outra rodada",
+      "ate": {
+        "fala": "essa caixa fica",
+        "offset": 0.53,
+        "vez": 1,
+        "fim": false
+      },
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-caixas-ficha-0",
+      "id": "quatro-ficha-1-livre",
+      "x": 678,
+      "y": 571,
+      "escala": 0.6,
+      "de": "na outra rodada",
+      "ate": {
+        "fala": "desta vez",
+        "offset": 0.26,
+        "vez": 1,
+        "fim": false
+      },
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-caixas-ficha-0",
+      "id": "quatro-ficha-1",
+      "x": 678,
+      "y": 571,
+      "escala": 0.51,
+      "de": {
+        "fala": "desta vez",
+        "offset": 0.26,
+        "vez": 1,
+        "fim": false
+      },
+      "seca": true,
+      "mover": [
+        {
+          "em": {
+            "fala": "desta vez",
+            "offset": 0.26,
+            "vez": 1,
+            "fim": false
+          },
+          "x": 545,
+          "y": 386,
+          "duracao": 0.34,
+          "arco": 39
+        }
+      ]
+    },
+    {
+      "arte": "clube-detetive-caixas-ficha-1",
+      "id": "quatro-ficha-2-livre",
+      "x": 750,
+      "y": 571,
+      "escala": 0.6,
+      "de": "na outra rodada",
+      "ate": {
+        "fala": "desta vez",
+        "offset": 0.87,
+        "vez": 1,
+        "fim": false
+      },
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-caixas-ficha-1",
+      "id": "quatro-ficha-2",
+      "x": 750,
+      "y": 571,
+      "escala": 0.51,
+      "de": {
+        "fala": "desta vez",
+        "offset": 0.87,
+        "vez": 1,
+        "fim": false
+      },
+      "seca": true,
+      "mover": [
+        {
+          "em": {
+            "fala": "desta vez",
+            "offset": 0.87,
+            "vez": 1,
+            "fim": false
+          },
+          "x": 785,
+          "y": 386,
+          "duracao": 0.34,
+          "arco": 39
+        }
+      ]
+    },
+    {
+      "arte": "clube-detetive-caixas-ficha-2",
+      "id": "quatro-ficha-3-livre",
+      "x": 822,
+      "y": 571,
+      "escala": 0.6,
+      "de": "na outra rodada",
+      "ate": {
+        "fala": "desta vez",
+        "offset": 1.48,
+        "vez": 1,
+        "fim": false
+      },
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-caixas-ficha-2",
+      "id": "quatro-ficha-3",
+      "x": 822,
+      "y": 571,
+      "escala": 0.51,
+      "de": {
+        "fala": "desta vez",
+        "offset": 1.48,
+        "vez": 1,
+        "fim": false
+      },
+      "seca": true,
+      "mover": [
+        {
+          "em": {
+            "fala": "desta vez",
+            "offset": 1.48,
+            "vez": 1,
+            "fim": false
+          },
+          "x": 1025,
+          "y": 386,
+          "duracao": 0.34,
+          "arco": 39
+        }
+      ]
+    },
+    {
+      "arte": "clube-detetive-caixas-ficha-3",
+      "id": "quatro-ficha-4-livre",
+      "x": 894,
+      "y": 571,
+      "escala": 0.6,
+      "de": "na outra rodada",
+      "ate": {
+        "fala": "desta vez",
+        "offset": 2.09,
+        "vez": 1,
+        "fim": false
+      },
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-caixas-ficha-3",
+      "id": "quatro-ficha-4",
+      "x": 894,
+      "y": 571,
+      "escala": 0.51,
+      "de": {
+        "fala": "desta vez",
+        "offset": 2.09,
+        "vez": 1,
+        "fim": false
+      },
+      "seca": true,
+      "mover": [
+        {
+          "em": {
+            "fala": "desta vez",
+            "offset": 2.09,
+            "vez": 1,
+            "fim": false
+          },
+          "x": 1265,
+          "y": 386,
+          "duracao": 0.34,
+          "arco": 39
+        }
+      ]
+    },
+    {
+      "arte": "clube-detetive-caixas-ficha-4",
+      "id": "quatro-ficha-5-livre",
+      "x": 966,
+      "y": 571,
+      "escala": 0.6,
+      "de": "na outra rodada",
+      "ate": {
+        "fala": "desta vez",
+        "offset": 2.7,
+        "vez": 1,
+        "fim": false
+      },
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-caixas-ficha-4",
+      "id": "quatro-ficha-5",
+      "x": 966,
+      "y": 571,
+      "escala": 0.51,
+      "de": {
+        "fala": "desta vez",
+        "offset": 2.7,
+        "vez": 1,
+        "fim": false
+      },
+      "seca": true,
+      "mover": [
+        {
+          "em": {
+            "fala": "desta vez",
+            "offset": 2.7,
+            "vez": 1,
+            "fim": false
+          },
+          "x": 603,
+          "y": 386,
+          "duracao": 0.34,
+          "arco": 39
+        }
+      ]
+    },
+    {
+      "arte": "clube-detetive-caixas-ficha-5",
+      "id": "quatro-ficha-6-livre",
+      "x": 1038,
+      "y": 571,
+      "escala": 0.6,
+      "de": "na outra rodada",
+      "ate": {
+        "fala": "desta vez",
+        "offset": 3.3099999999999996,
+        "vez": 1,
+        "fim": false
+      },
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-caixas-ficha-5",
+      "id": "quatro-ficha-6",
+      "x": 1038,
+      "y": 571,
+      "escala": 0.51,
+      "de": {
+        "fala": "desta vez",
+        "offset": 3.3099999999999996,
+        "vez": 1,
+        "fim": false
+      },
+      "seca": true,
+      "mover": [
+        {
+          "em": {
+            "fala": "desta vez",
+            "offset": 3.3099999999999996,
+            "vez": 1,
+            "fim": false
+          },
+          "x": 843,
+          "y": 386,
+          "duracao": 0.34,
+          "arco": 39
+        }
+      ]
+    },
+    {
+      "arte": "clube-detetive-caixas-ficha-0",
+      "id": "quatro-ficha-7-livre",
+      "x": 1110,
+      "y": 571,
+      "escala": 0.6,
+      "de": "na outra rodada",
+      "ate": {
+        "fala": "desta vez",
+        "offset": 3.92,
+        "vez": 1,
+        "fim": false
+      },
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-caixas-ficha-0",
+      "id": "quatro-ficha-7",
+      "x": 1110,
+      "y": 571,
+      "escala": 0.51,
+      "de": {
+        "fala": "desta vez",
+        "offset": 3.92,
+        "vez": 1,
+        "fim": false
+      },
+      "seca": true,
+      "mover": [
+        {
+          "em": {
+            "fala": "desta vez",
+            "offset": 3.92,
+            "vez": 1,
+            "fim": false
+          },
+          "x": 1083,
+          "y": 386,
+          "duracao": 0.34,
+          "arco": 39
+        }
+      ]
+    },
+    {
+      "arte": "clube-detetive-caixas-ficha-1",
+      "id": "quatro-ficha-8-livre",
+      "x": 1182,
+      "y": 571,
+      "escala": 0.6,
+      "de": "na outra rodada",
+      "ate": {
+        "fala": "desta vez",
+        "offset": 4.529999999999999,
+        "vez": 1,
+        "fim": false
+      },
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-caixas-ficha-1",
+      "id": "quatro-ficha-8",
+      "x": 1182,
+      "y": 571,
+      "escala": 0.51,
+      "de": {
+        "fala": "desta vez",
+        "offset": 4.529999999999999,
+        "vez": 1,
+        "fim": false
+      },
+      "seca": true,
+      "mover": [
+        {
+          "em": {
+            "fala": "desta vez",
+            "offset": 4.529999999999999,
+            "vez": 1,
+            "fim": false
+          },
+          "x": 1323,
+          "y": 386,
+          "duracao": 0.34,
+          "arco": 39
+        }
+      ]
+    },
+    {
+      "arte": "clube-detetive-caixas-ficha-2",
+      "id": "quatro-ficha-9-livre",
+      "x": 678,
+      "y": 647,
+      "escala": 0.6,
+      "de": "na outra rodada",
+      "ate": {
+        "fala": "essa caixa fica",
+        "offset": 0.23,
+        "vez": 1,
+        "fim": false
+      },
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-caixas-ficha-2",
+      "id": "quatro-ficha-9",
+      "x": 678,
+      "y": 647,
+      "escala": 0.51,
+      "de": {
+        "fala": "essa caixa fica",
+        "offset": 0.23,
+        "vez": 1,
+        "fim": false
+      },
+      "seca": true,
+      "mover": [
+        {
+          "em": {
+            "fala": "essa caixa fica",
+            "offset": 0.23,
+            "vez": 1,
+            "fim": false
+          },
+          "x": 575,
+          "y": 328,
+          "duracao": 0.34,
+          "arco": 39
+        }
+      ]
+    },
+    {
+      "arte": "clube-detetive-caixas-n-0",
+      "id": "quatro-placa-1-0",
+      "x": 570,
+      "y": 459,
+      "escala": 1,
+      "de": "na outra rodada",
+      "ate": {
+        "fala": "desta vez",
+        "offset": 0.6000000000000001,
+        "vez": 1,
+        "fim": false
+      },
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-caixas-n-1",
+      "id": "quatro-placa-1-1",
+      "x": 570,
+      "y": 459,
+      "escala": 1,
+      "de": {
+        "fala": "desta vez",
+        "offset": 0.6000000000000001,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": {
+        "fala": "desta vez",
+        "offset": 3.04,
+        "vez": 1,
+        "fim": false
+      },
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-caixas-n-2",
+      "id": "quatro-placa-1-2",
+      "x": 570,
+      "y": 459,
+      "escala": 1,
+      "de": {
+        "fala": "desta vez",
+        "offset": 3.04,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": {
+        "fala": "essa caixa fica",
+        "offset": 0.5700000000000001,
+        "vez": 1,
+        "fim": false
+      },
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-caixas-n-3",
+      "id": "quatro-placa-1-3",
+      "x": 570,
+      "y": 459,
+      "escala": 1,
+      "de": {
+        "fala": "essa caixa fica",
+        "offset": 0.5700000000000001,
+        "vez": 1,
+        "fim": false
+      },
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-caixas-n-0",
+      "id": "quatro-placa-2-0",
+      "x": 810,
+      "y": 459,
+      "escala": 1,
+      "de": "na outra rodada",
+      "ate": {
+        "fala": "desta vez",
+        "offset": 1.21,
+        "vez": 1,
+        "fim": false
+      },
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-caixas-n-1",
+      "id": "quatro-placa-2-1",
+      "x": 810,
+      "y": 459,
+      "escala": 1,
+      "de": {
+        "fala": "desta vez",
+        "offset": 1.21,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": {
+        "fala": "desta vez",
+        "offset": 3.6499999999999995,
+        "vez": 1,
+        "fim": false
+      },
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-caixas-n-2",
+      "id": "quatro-placa-2-2",
+      "x": 810,
+      "y": 459,
+      "escala": 1,
+      "de": {
+        "fala": "desta vez",
+        "offset": 3.6499999999999995,
+        "vez": 1,
+        "fim": false
+      },
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-caixas-n-0",
+      "id": "quatro-placa-3-0",
+      "x": 1050,
+      "y": 459,
+      "escala": 1,
+      "de": "na outra rodada",
+      "ate": {
+        "fala": "desta vez",
+        "offset": 1.82,
+        "vez": 1,
+        "fim": false
+      },
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-caixas-n-1",
+      "id": "quatro-placa-3-1",
+      "x": 1050,
+      "y": 459,
+      "escala": 1,
+      "de": {
+        "fala": "desta vez",
+        "offset": 1.82,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": {
+        "fala": "desta vez",
+        "offset": 4.26,
+        "vez": 1,
+        "fim": false
+      },
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-caixas-n-2",
+      "id": "quatro-placa-3-2",
+      "x": 1050,
+      "y": 459,
+      "escala": 1,
+      "de": {
+        "fala": "desta vez",
+        "offset": 4.26,
+        "vez": 1,
+        "fim": false
+      },
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-caixas-n-0",
+      "id": "quatro-placa-4-0",
+      "x": 1290,
+      "y": 459,
+      "escala": 1,
+      "de": "na outra rodada",
+      "ate": {
+        "fala": "desta vez",
+        "offset": 2.4299999999999997,
+        "vez": 1,
+        "fim": false
+      },
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-caixas-n-1",
+      "id": "quatro-placa-4-1",
+      "x": 1290,
+      "y": 459,
+      "escala": 1,
+      "de": {
+        "fala": "desta vez",
+        "offset": 2.4299999999999997,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": {
+        "fala": "desta vez",
+        "offset": 4.869999999999999,
+        "vez": 1,
+        "fim": false
+      },
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-caixas-n-2",
+      "id": "quatro-placa-4-2",
+      "x": 1290,
+      "y": 459,
+      "escala": 1,
+      "de": {
+        "fala": "desta vez",
+        "offset": 4.869999999999999,
+        "vez": 1,
+        "fim": false
+      },
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-dedo",
+      "id": "escolha",
+      "x": 679,
+      "y": 627,
+      "escala": 1,
+      "de": "toque em uma",
+      "ate": "e depois em",
+      "frente": true,
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-dedo",
+      "id": "destino",
+      "x": 502,
+      "y": 350,
+      "escala": 1,
+      "de": "e depois em",
+      "ate": "se você colocar",
+      "frente": true,
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-dedo",
+      "id": "livre",
+      "x": 1132,
+      "y": 625,
+      "escala": 1,
+      "de": {
+        "fala": "sobrou uma",
+        "offset": 0.22,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": "qualquer caixa para",
+      "frente": true,
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-dedo",
+      "id": "primeira-caixa",
+      "x": 502,
+      "y": 345,
+      "escala": 1,
+      "de": "qualquer caixa para",
+      "ate": "guardar essa",
+      "frente": true,
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-caixas-ficha-3",
+      "id": "resto-9",
+      "x": 750,
+      "y": 647,
+      "escala": 0.6,
+      "de": "na outra rodada",
+      "ate": {
+        "fala": "essa caixa fica",
+        "offset": 0.53,
+        "vez": 1,
+        "fim": false
+      },
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-caixas-ficha-4",
+      "id": "resto-10",
+      "x": 822,
+      "y": 647,
+      "escala": 0.6,
+      "de": "na outra rodada",
+      "ate": {
+        "fala": "essa caixa fica",
+        "offset": 0.53,
+        "vez": 1,
+        "fim": false
+      },
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-caixas-ficha-5",
+      "id": "resto-11",
+      "x": 894,
+      "y": 647,
+      "escala": 0.6,
+      "de": "na outra rodada",
+      "ate": {
+        "fala": "essa caixa fica",
+        "offset": 0.53,
+        "vez": 1,
+        "fim": false
+      },
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-caixas-contador-0",
+      "id": "contador-0",
+      "x": 1305,
+      "y": 572,
+      "escala": 1,
+      "de": "na outra rodada",
+      "ate": {
+        "fala": "desta vez",
+        "offset": 0.6,
+        "vez": 1,
+        "fim": false
+      },
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-caixas-contador-1",
+      "id": "contador-1",
+      "x": 1305,
+      "y": 572,
+      "escala": 1,
+      "de": {
+        "fala": "desta vez",
+        "offset": 0.6,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": {
+        "fala": "desta vez",
+        "offset": 1.21,
+        "vez": 1,
+        "fim": false
+      },
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-caixas-contador-2",
+      "id": "contador-2",
+      "x": 1305,
+      "y": 572,
+      "escala": 1,
+      "de": {
+        "fala": "desta vez",
+        "offset": 1.21,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": {
+        "fala": "desta vez",
+        "offset": 1.8199999999999998,
+        "vez": 1,
+        "fim": false
+      },
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-caixas-contador-3",
+      "id": "contador-3",
+      "x": 1305,
+      "y": 572,
+      "escala": 1,
+      "de": {
+        "fala": "desta vez",
+        "offset": 1.8199999999999998,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": {
+        "fala": "desta vez",
+        "offset": 2.43,
+        "vez": 1,
+        "fim": false
+      },
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-caixas-contador-4",
+      "id": "contador-4",
+      "x": 1305,
+      "y": 572,
+      "escala": 1,
+      "de": {
+        "fala": "desta vez",
+        "offset": 2.43,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": {
+        "fala": "desta vez",
+        "offset": 3.04,
+        "vez": 1,
+        "fim": false
+      },
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-caixas-contador-5",
+      "id": "contador-5",
+      "x": 1305,
+      "y": 572,
+      "escala": 1,
+      "de": {
+        "fala": "desta vez",
+        "offset": 3.04,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": {
+        "fala": "desta vez",
+        "offset": 3.65,
+        "vez": 1,
+        "fim": false
+      },
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-caixas-contador-6",
+      "id": "contador-6",
+      "x": 1305,
+      "y": 572,
+      "escala": 1,
+      "de": {
+        "fala": "desta vez",
+        "offset": 3.65,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": {
+        "fala": "desta vez",
+        "offset": 4.26,
+        "vez": 1,
+        "fim": false
+      },
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-caixas-contador-7",
+      "id": "contador-7",
+      "x": 1305,
+      "y": 572,
+      "escala": 1,
+      "de": {
+        "fala": "desta vez",
+        "offset": 4.26,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": {
+        "fala": "desta vez",
+        "offset": 4.869999999999999,
+        "vez": 1,
+        "fim": false
+      },
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-caixas-contador-8",
+      "id": "contador-8",
+      "x": 1305,
+      "y": 572,
+      "escala": 1,
+      "de": {
+        "fala": "desta vez",
+        "offset": 4.869999999999999,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": {
+        "fala": "essa caixa fica",
+        "offset": 0.53,
+        "vez": 1,
+        "fim": false
+      },
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-dedo",
+      "id": "veja-contador",
+      "x": 1345,
+      "y": 659,
+      "escala": 1,
+      "de": "olhe o contador",
+      "ate": "agora coloque",
+      "frente": true,
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-dedo",
+      "id": "ultima-peca",
+      "x": 654,
+      "y": 667,
+      "escala": 1,
+      "de": "só mais uma",
+      "ate": "em qualquer caixa o que",
+      "frente": true,
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-dedo",
+      "id": "receber",
+      "x": 549,
+      "y": 327,
+      "escala": 1,
+      "de": "em qualquer caixa o que",
+      "ate": {
+        "fala": "o que acontece",
+        "offset": 0.75,
+        "vez": 1,
+        "fim": false
+      },
+      "frente": true,
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-caixas-escolher",
+      "id": "escolher",
+      "x": 580,
+      "y": 541,
+      "escala": 1,
+      "de": {
+        "fala": "essa caixa fica",
+        "offset": 0.65,
+        "vez": 1,
+        "fim": false
+      },
+      "pulsar": ["nos cartões"]
+    }
+  ],
+  "camera": [
+    {
+      "alvo": "quarto",
+      "plano": "detalhe",
+      "zoom": 1.46,
+      "centroX": 960,
+      "centroY": 512,
+      "entradaS": 0,
+      "saidaS": 0,
+      "de": "vamos imaginar",
+      "ate": "a primeira meia",
+      "compor": [
+        {
+          "ids": ["helena", "debinha-crianca"],
+          "ocultar": true,
+          "firme": true
+        }
+      ]
+    },
+    {
+      "alvo": "quadro",
+      "plano": "detalhe",
+      "zoom": 1.44,
+      "centroX": 960,
+      "centroY": 518,
+      "entradaS": 0,
+      "saidaS": 0,
+      "de": "a primeira meia",
+      "ate": "a terceira",
+      "compor": [
+        {
+          "ids": ["helena", "debinha-crianca"],
+          "ocultar": true,
+          "firme": true
+        }
+      ]
+    },
+    {
+      "alvo": "escolhas",
+      "plano": "detalhe",
+      "zoom": 1.54,
+      "centroX": 960,
+      "centroY": 521,
+      "entradaS": 0,
+      "saidaS": 0,
+      "de": "a terceira",
+      "ate": "para ter certeza pense",
+      "compor": [
+        {
+          "ids": ["helena", "debinha-crianca"],
+          "ocultar": true,
+          "firme": true
+        }
+      ]
+    },
+    {
+      "alvo": "cinco",
+      "plano": "detalhe",
+      "zoom": 1.48,
+      "centroX": 960,
+      "centroY": 520,
+      "entradaS": 0,
+      "saidaS": 0,
+      "de": "agora é a sua vez",
+      "ate": "na outra rodada",
+      "compor": [
+        {
+          "ids": ["helena", "debinha-crianca"],
+          "ocultar": true,
+          "firme": true
+        }
+      ]
+    },
+    {
+      "alvo": "quatro",
+      "plano": "detalhe",
+      "zoom": 1.48,
+      "centroX": 960,
+      "centroY": 520,
+      "entradaS": 0,
+      "saidaS": 0,
+      "de": "na outra rodada",
+      "compor": [
+        {
+          "ids": ["helena", "debinha-crianca"],
+          "ocultar": true,
+          "firme": true
+        }
+      ]
+    }
+  ],
+  "gestos": [
+    {
+      "ator": "helena",
+      "em": "duas bolas tiveram",
+      "pose": "apresentar",
+      "segundos": 1.96
+    },
+    {
+      "ator": "debinha-crianca",
+      "em": "meias na gaveta",
+      "pose": "apresentar",
+      "segundos": 1.86,
+      "alvo": "quarto"
+    },
+    {
+      "ator": "debinha-crianca",
+      "em": "quantas meias",
+      "pose": "pensar",
+      "segundos": 3.83
+    },
+    {
+      "ator": "helena",
+      "em": "ter certeza de pegar",
+      "pose": "escuta",
+      "segundos": 2.26
+    },
+    {
+      "ator": "debinha-crianca",
+      "em": {
+        "fala": "para ter certeza pense",
+        "offset": 0.34,
+        "vez": 1,
+        "fim": false
+      },
+      "pose": "comemorar",
+      "segundos": 2.12
+    },
+    {
+      "ator": "helena",
+      "em": "espalhar o máximo",
+      "pose": "apresentar",
+      "segundos": 1.9
+    }
+  ],
+  "situacoes": [
+    {
+      "acao": "Debinha encontra duas cores na gaveta.",
+      "ilustracao": "quarto"
+    },
+    {
+      "acao": "Uma terceira meia de qualquer cor forma um par.",
+      "ilustracao": "opcao-1"
+    },
+    {
+      "acao": "Toque na peça e na caixa.",
+      "ilustracao": "destino"
+    },
+    {
+      "acao": "A peça que sobrou também entra.",
+      "ilustracao": "cinco-ficha-6"
+    },
+    {
+      "acao": "Duas peças em cada caixa.",
+      "ilustracao": "contador-8"
+    },
+    {
+      "acao": "A terceira peça aciona a pergunta sobre o menor total.",
+      "ilustracao": "escolher"
+    }
+  ],
+  "dialogos": [],
+  "som": {
+    "ambiente": "jardim",
+    "volume": 0.38,
+    "efeitos": [
+      {
+        "em": {
+          "fala": "uma caixa vazia",
+          "offset": 0.36,
+          "vez": 1,
+          "fim": false
+        },
+        "efeito": "madeira",
+        "volume": 0.12
+      },
+      {
+        "em": {
+          "fala": "qualquer caixa para",
+          "offset": 0.36,
+          "vez": 1,
+          "fim": false
+        },
+        "efeito": "madeira",
+        "volume": 0.12
+      },
+      {
+        "em": {
+          "fala": "desta vez",
+          "offset": 0.62,
+          "vez": 1,
+          "fim": false
+        },
+        "efeito": "madeira",
+        "volume": 0.12
+      },
+      {
+        "em": {
+          "fala": "essa caixa fica",
+          "offset": 0.59,
+          "vez": 1,
+          "fim": false
+        },
+        "efeito": "madeira",
+        "volume": 0.12
+      }
+    ]
+  },
+  "tratamentoVoz": {
+    "sha256": "9a0a6fc4fe2ccb75478b6b0cb314b59ce7adffd16603d34dc786d359b901b97e",
+    "tempos": [
+      [14.54, 14.54],
+      [14.87, 15.35],
+      [15.16, 15.66],
+      [15.68, 15.7],
+      [16.43, 16.53],
+      [16.52, 16.96],
+      [17.33, 17.35],
+      [17.74, 17.74],
+      [36.91, 36.91],
+      [37.36, 38.1],
+      [38.44, 38.44],
+      [49.5, 49.66],
+      [49.87, 49.99],
+      [50.4, 50.4],
+      [52.5, 52.78],
+      [52.99, 52.99],
+      [73.28, 73.35],
+      [73.67, 73.37],
+      [73.72, 73.46],
+      [74.12, 74.12],
+      [77.44, 77.56],
+      [77.91, 77.93],
+      [78.02, 78.02]
+    ]
+  }
+}

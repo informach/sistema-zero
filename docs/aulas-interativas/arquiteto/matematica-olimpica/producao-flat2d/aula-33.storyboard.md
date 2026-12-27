@@ -4,7 +4,7 @@ Passar as duas medidas para a mesma unidade antes de subtrair, conferir a conver
 
 Fala completa e Na tela: [roteiro da aula](../aulas/33-medidas-unidades.roteiro.md). As âncoras abaixo são trechos literais dessa fala; o tempo de cada uma vem do áudio gerado. Nas pausas, a imagem fica parada, a Helena fica em `escuta` com a boca em repouso e nada se revela. Nos planos `detalhe`, `superior` e `comparacao`, a Helena sai do quadro e só a voz conduz.
 
-## Clipe video-33-ideia · Dois litros e mil e trezentos
+## Clipe video-33-ideia · Dois litros e mil trezentos e cinquenta
 
 Duração estimada: 91 s (pela fala, com as pausas) · Elenco: Helena, Dedé Arquiteto, Debinha Arquiteto · Cenário: `cozinha-de-casa` · Figurino: Helena `helena-aula`, Dedé Arquiteto `dede-arquiteto`, Debinha Arquiteto `debinha-arquiteto`
 

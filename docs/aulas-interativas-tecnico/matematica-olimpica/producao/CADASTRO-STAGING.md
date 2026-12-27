@@ -40,3 +40,11 @@ A prova de navegador real é `python docs/aulas-interativas-tecnico/matematica-o
 A publicação foi expressamente autorizada pela titular e usa a política de homologação já integrada na plataforma. Executar `bun docs/aulas-interativas-tecnico/matematica-olimpica/producao/publicar-staging.ts <ação>` com `activities`, `courses`, `libraries` e `tracks`. Publicar as atividades antes das bibliotecas e conferir as referências antes das trilhas. IDs de operação e recibos por atividade permitem retomada sem duplicação.
 
 Depois, executar `cadastrar-staging.ts audit`, `registrar-cadastro.py` e `conferir-publicacao-staging.py`. O último requer a sessão real do Admin em Chrome/CDP. Vídeos planejados continuam pendentes e não são tratados como aulas gravadas. O estado atual está no [relatório de publicação](../pesquisa/PUBLICACAO-STAGING.md).
+
+## Apostilas e atividades trocadas em 27/12/2026
+
+Na aula 1, a apostila (PDF e Word) foi trocada pela atual em sete cursos: Construtor, Inventor, Arquiteto, Visionário, Realizador, pais e professores. O caderno de atividades (PDF e Word) foi trocado pelo atual nos cinco cursos de alunos, do Construtor ao Realizador. Só os anexos mudaram na aula publicada; o rascunho, com os vídeos ainda planejados, voltou a ser o de antes, com os anexos novos.
+
+- **Como trocar de novo:** o rascunho destas aulas tem vídeo planejado e não passa na publicação. Traga o publicado para o rascunho, troque os anexos mantendo o `id` e o rótulo, publique e devolva o rascunho guardado (`structure`, `block`, `planned-videos` e `attachments`).
+- **Faísca e Explorador:** sem apostila e sem atividades na aula. A apostila das duas faixas é para a área dos pais. O bloco de apoios do Explorador saiu da aula 1.
+- **Antes de enviar o caderno de atividades:** rode `bun gerar.ts` em `caderno-de-desafios/` e compare com o PDF. Pergunta de jogo que muda depois da impressão deixa o caderno antigo. Os desenhos também: refaça as fotos (`fotos.mjs`) e compare com as anteriores.

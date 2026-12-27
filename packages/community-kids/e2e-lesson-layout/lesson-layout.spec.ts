@@ -68,8 +68,20 @@ test('compact objectives preserve creation height and expanded overflow remains 
   // Ao lado da aula, três linhas: o título com a conta, a barra do que já passou e o botão de verificar.
   expect((await objectives.boundingBox())!.height).toBeLessThan(200)
   const viewport = tool.locator('.isolate.overflow-hidden').first()
+  // Com duas colunas a mesa acompanha a janela (26rem a 36rem). Ao expandir,
+  // o editor continua com o espaço de trabalho inteiro, mesmo com a lista aberta.
+  const blocos = viewport.locator('.blocklySvg').first()
+  await expect(blocos).toBeVisible({ timeout: 30_000 })
+  for (const [height, esperado] of [
+    [800, 416],
+    [1200, 576],
+    [900, 432],
+  ] as const) {
+    await page.setViewportSize({ width: 1440, height })
+    await expect.poll(async () => (await viewport.boundingBox())?.height).toBe(esperado)
+    await expect(blocos).toBeVisible()
+  }
   const normalHeight = (await viewport.boundingBox())!.height
-  expect(normalHeight).toBeGreaterThanOrEqual(576)
   await toggle.click()
   await expect(objectives.getByText('Revele o personagem tocado.')).toBeVisible()
   expect((await viewport.boundingBox())!.height).toBe(normalHeight)
