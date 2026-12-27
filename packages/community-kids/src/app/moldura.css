@@ -1198,3 +1198,17 @@
     padding-inline: 0;
   }
 }
+
+/* O aviso ocupa o espaço da lista de jogos mesmo quando o link abre fora da galeria. */
+.kz-galeria.kz-galeria--aviso {
+  min-height: min(94dvh, 62rem);
+  padding-block-start: calc(var(--fx-vao) * 1.65);
+}
+.kz-galeria--aviso > .kz-no-lugar {
+  padding: 0;
+  overflow: visible;
+}
+.kz-galeria--aviso > .kz-no-lugar > .kz-carta {
+  max-width: none;
+  align-self: stretch;
+}

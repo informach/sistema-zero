@@ -130,6 +130,7 @@ export function AltoDaGaleria({
   faixa,
   titulo,
   daCrianca = false,
+  semPlaca = false,
   frases = [],
   voltar,
   acoes,
@@ -143,6 +144,8 @@ export function AltoDaGaleria({
   titulo?: string
   /** O título é o nome de uma criação: o Ouvir não o lê. */
   daCrianca?: boolean
+  /** Na entrada de Criar da Faísca, só o título e a leitura. */
+  semPlaca?: boolean
   /** O que o Ouvir lê depois do título. Nunca o nome de uma criação. */
   frases?: readonly (string | null | undefined | false)[]
   voltar?: ReactNode
@@ -164,12 +167,16 @@ export function AltoDaGaleria({
     <header ref={ref} tabIndex={focar ? -1 : undefined} className="kz-galeria__alto">
       <div className="kz-linha">
         {voltar}
-        <Placa
-          nome={dito}
-          lugar={faixa === 'faisca' ? undefined : `no ${nome}`}
-          cor={cor}
-          icone={icone}
-        />
+        {semPlaca ? (
+          <h1 className="kz-titulo">{dito}</h1>
+        ) : (
+          <Placa
+            nome={dito}
+            lugar={faixa === 'faisca' ? undefined : `no ${nome}`}
+            cor={cor}
+            icone={icone}
+          />
+        )}
         <Dizer frases={[!daCrianca && dito, ...frases]} />
       </div>
       <div className="kz-galeria__lado">
