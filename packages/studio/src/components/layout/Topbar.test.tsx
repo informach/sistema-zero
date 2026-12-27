@@ -869,6 +869,19 @@ describe('A barra da Faísca', () => {
     ))
   }
 
+  it('muda o nome na janela e descarta a segunda edição ao cancelar', async () => {
+    naFaisca(1600)
+    fireEvent.click(screen.getByRole('button', { name: 'Meu jogo' }))
+    const caixa = within(await screen.findByRole('dialog', { name: 'Que nome ele vai ter?' }))
+    fireEvent.change(caixa.getByLabelText('Nome do jogo'), { target: { value: 'Gato na Lua' } })
+    fireEvent.submit(caixa.getByRole('button', { name: 'Guardar o nome' }).closest('form')!)
+    fireEvent.click(screen.getByRole('button', { name: 'Gato na Lua' }))
+    fireEvent.change(screen.getByLabelText('Nome do jogo'), { target: { value: 'Outro nome' } })
+    fireEvent.click(screen.getByRole('button', { name: 'Agora não' }))
+    expect(screen.getByRole('button', { name: 'Gato na Lua' })).toBeTruthy()
+    expect(screen.queryByRole('dialog')).toBeNull()
+  })
+
   it('é a do design system, com o Desfazer por extenso e sem "Mais opções"', () => {
     naFaisca(1600)
     expect(document.querySelector('.kz-editor') !== null).toBe(true)

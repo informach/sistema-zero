@@ -1,6 +1,6 @@
 import type { AgeBand } from '@sistemazero/core/age-bands'
 import type { PensaBoardDocument, PensaBoardNode } from '@sistemazero/core/pensa'
-import { Botao, Campo, Linha, Lista } from '@sistemazero/ui/kids'
+import { Botao, Campo, Linha, Lista, Procurar, usePecasDoKids } from '@sistemazero/ui/kids'
 import { LayoutGrid } from 'lucide-react'
 import { filtrarRegistros } from './BoardCanvas'
 import { freeBoardArt } from './faisca/model'
@@ -47,12 +47,13 @@ export function IdeiasEmLista({
   vazio: string
   onSelect(id: string): void
 }) {
+  const kids = usePecasDoKids()
   const art = freeBoardArt(doc)
   const nodes = filtrarRegistros(doc, filter, art)
   if (!nodes.length)
     return <p className="kz-apoio">{doc.nodes.length ? 'Nada com esse nome por aqui.' : vazio}</p>
   return (
-    <Lista className="pz-lista">
+    <Lista className="pz-lista" emPar={kids}>
       {nodes.map((node) => (
         <UmaIdeia
           key={node.id}
@@ -112,10 +113,18 @@ export function QuadroEmLista({
   onProcurar: (texto: string) => void
   onVerQuadro: () => void
 }) {
+  const kids = usePecasDoKids()
   return (
-    <section className="pz-em-lista" aria-label="Ideias em lista">
+    <section className="pz-em-lista" data-kids={kids || undefined} aria-label="Ideias em lista">
       <header>
-        <CampoDeEncontrar procurado={lista.filter} onProcurar={onProcurar} />
+        {kids ? (
+          <>
+            <h2 className="kz-secao">Ver lista</h2>
+            <Procurar rotulo="Encontrar" valor={lista.filter} onMudar={onProcurar} />
+          </>
+        ) : (
+          <CampoDeEncontrar procurado={lista.filter} onProcurar={onProcurar} />
+        )}
         <Botao papel="outro" icone={LayoutGrid} onClick={onVerQuadro}>
           Ver quadro
         </Botao>

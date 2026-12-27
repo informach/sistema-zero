@@ -96,6 +96,30 @@ describe('a meta do quiz em respostas certas', () => {
   })
 })
 
+test('Faísca mantém as figuras e identifica a resposta certa na revisão', async () => {
+  servidor(() => Response.json(corrigido(1)))
+  const comFiguras = {
+    ...quiz,
+    questions: quiz.questions.map((q) => ({
+      ...q,
+      choices: [
+        { id: 'sim', label: '![Andar](/api/lesson-visuals/andar.svg) Andar' },
+        { id: 'nao', label: '![Voar](/api/lesson-visuals/voar.svg) Voar' },
+      ],
+    })),
+  } as QuizBlock
+  naAula('faisca', <LessonQuiz blockId="quiz" content={comFiguras} quizState={null} />)
+  fireEvent.click(botao('Começar'))
+  for (const seguir of ['Próxima pergunta', 'Próxima pergunta', 'Responder']) {
+    expect(document.querySelectorAll('.kz-escolhas--foto img')).toHaveLength(2)
+    fireEvent.click(screen.getByRole('radio', { name: /Voar/ }))
+    fireEvent.click(botao(seguir))
+  }
+  await screen.findByText('Quase lá!')
+  expect(screen.getAllByRole('radio', { name: 'Andar, resposta certa' })).toHaveLength(3)
+  expect(document.querySelectorAll('.kz-revisao-ilustrada [aria-checked="true"]')).toHaveLength(3)
+})
+
 describe.each([...AGE_BANDS])('o quiz: %s', (faixa) => {
   const porAcertos = AGE_BANDS.indexOf(faixa) < AGE_BANDS.indexOf('inventor')
 

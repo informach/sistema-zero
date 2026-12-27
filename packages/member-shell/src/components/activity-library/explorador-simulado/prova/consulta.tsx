@@ -2,7 +2,8 @@
 
 import { Botao, Janela, Ladrilho } from '@sistemazero/ui/kids'
 import { Frases, Pilha, Teclas, Visor } from '@sistemazero/ui/kids/jogo'
-import { ArrowLeft, BookOpen, Calculator } from 'lucide-react'
+import { ArrowLeft, BookOpen, Calculator, Delete } from 'lucide-react'
+import { useState } from 'react'
 import { TECLAS_DA_CALCULADORA, teclarNaCalculadora } from '../modelo-realizador'
 import type { CartaoDaConsulta } from '../modelo-visionario'
 
@@ -75,36 +76,65 @@ export function FolhaDeConsulta({
 /** Cinco colunas: os números de um lado, as contas do outro e o "=" na linha inteira. */
 const ORDEM = '789÷(456×)123−%0,⌫+C='
 const SINAIS = '÷×−+='
-const TECLAS = [...ORDEM].flatMap((tecla) =>
-  TECLAS_DA_CALCULADORA.filter((t) => t.tecla === tecla).map(({ aria }) => ({
-    id: tecla,
-    rotulo: aria,
-    conteudo: tecla,
-    tipo: SINAIS.includes(tecla) ? ('sinal' as const) : undefined,
-    larga: tecla === '=',
-  })),
-)
+const teclado = (ordem: string) =>
+  [...ordem].flatMap((tecla) =>
+    TECLAS_DA_CALCULADORA.filter((t) => t.tecla === tecla).map(({ aria }) => ({
+      id: tecla,
+      rotulo: aria,
+      conteudo: tecla,
+      tipo: SINAIS.includes(tecla) ? ('sinal' as const) : undefined,
+      larga: tecla === '=' && ordem === ORDEM,
+    })),
+  )
+
+const TECLAS = teclado(ORDEM)
+const TECLAS_SONDAGEM = teclado('789÷456×123−0,=+')
 
 /** A calculadora do Realizador: na gaveta da prova e ao lado das perguntas da sondagem. */
 export function CalculadoraDaProva({
   visor,
   onVisor,
   onCalculou,
-}: Omit<CalculadoraDaConsulta, 'onCalculou'> & Partial<Pick<CalculadoraDaConsulta, 'onCalculou'>>) {
+  sondagem = false,
+}: { sondagem?: boolean } & Omit<CalculadoraDaConsulta, 'onCalculou'> &
+  Partial<Pick<CalculadoraDaConsulta, 'onCalculou'>>) {
+  const [conta, setConta] = useState('')
+  function teclar(tecla: string) {
+    const reiniciar = sondagem && conta && /^[0-9,]$/.test(tecla)
+    const { visor: novo, calculou } = teclarNaCalculadora(reiniciar ? '' : visor, tecla)
+    setConta(sondagem && calculou ? visor : '')
+    onVisor(novo)
+    if (calculou) onCalculou?.()
+  }
   return (
-    <div role="group" aria-label="Calculadora" data-calculadora="" className="kz-folhas__pilha">
-      <Visor aDireita aria-live="polite" data-visor-da-calculadora="">
-        {visor || '0'}
-      </Visor>
+    <div
+      role="group"
+      aria-label="Calculadora"
+      data-calculadora={sondagem ? 'sondagem' : 'prova'}
+      className="kz-folhas__pilha"
+    >
+      <div className="kz-linha">
+        {sondagem && (
+          <button
+            type="button"
+            className="kz-tecla shrink-0"
+            aria-label="Apagar o último dígito"
+            onClick={() => teclar('⌫')}
+          >
+            <Delete aria-hidden="true" />
+          </button>
+        )}
+        <div className="min-w-0 flex-1">
+          <Visor aDireita aria-live="polite" data-visor-da-calculadora="">
+            {conta ? `${conta.replaceAll(/([÷×+−])/g, ' $1 ')} = ${visor}` : visor || '0'}
+          </Visor>
+        </div>
+      </div>
       <Teclas
-        colunas={5}
+        colunas={sondagem ? 4 : 5}
         rotulo="Teclas da calculadora"
-        teclas={TECLAS}
-        onTecla={(tecla) => {
-          const { visor: novo, calculou } = teclarNaCalculadora(visor, tecla)
-          onVisor(novo)
-          if (calculou) onCalculou?.()
-        }}
+        teclas={sondagem ? TECLAS_SONDAGEM : TECLAS}
+        onTecla={teclar}
       />
     </div>
   )

@@ -108,6 +108,13 @@ describe('fora do acesso da conta', () => {
 })
 
 describe('de outra faixa', () => {
+  test('a Faísca volta às ferramentas dela quando a novidade ainda não abriu', () => {
+    render(<FerramentaDeOutraFaixa ferramenta="molda" opensAt="explorador" />, {
+      wrapper: naFaixa('faisca'),
+    })
+    expect(screen.getByRole('heading', { name: 'Esta espera você crescer!' })).toBeTruthy()
+    expect(screen.getByRole('link', { name: 'Ver as minhas' }).getAttribute('href')).toBe('/criar')
+  })
   test('o nome da faixa e, até o Explorador, o Molda como saída', () => {
     render(<FerramentaDeOutraFaixa ferramenta="estudio" opensAt="construtor" moldaAberto />, {
       wrapper: naFaixa('explorador'),
@@ -128,10 +135,15 @@ describe('de outra faixa', () => {
 
 test('o Estúdio sem blocos leva aos cursos', () => {
   for (const [faixa, botao] of [
+    ['faisca', 'Ir para a aula'],
     ['explorador', 'Ver os cursos'],
     ['construtor', 'Ir para as trilhas'],
+    ['realizador', 'Ir para as trilhas'],
   ] as const) {
     render(<EstudioSemBlocos />, { wrapper: naFaixa(faixa) })
+    expect(screen.getByRole('heading', { level: 1 }).textContent).toBe(
+      faixa === 'faisca' ? 'Criar' : 'Meus jogos',
+    )
     expect(screen.getByRole('link', { name: botao }).getAttribute('href')).toBe('/trilhas')
     cleanup()
   }

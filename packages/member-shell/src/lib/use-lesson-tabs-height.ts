@@ -26,7 +26,8 @@ export function useLessonTabsHeight(ref: RefObject<HTMLElement | null>) {
       )
     publicar()
     const observador = new ResizeObserver(publicar)
-    observador.observe(barra)
+    // A rotação pode alterar apenas o preenchimento, sem mudar o conteúdo.
+    observador.observe(barra, { box: 'border-box' })
     return () => {
       observador.disconnect()
       raiz.style.removeProperty('--sz-lesson-tabs-height')

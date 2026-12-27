@@ -1,4 +1,5 @@
 import type { AgeBand } from '@sistemazero/core/age-bands'
+import { videoCoverageAnswers } from '@sistemazero/core/learning'
 import { chaveDeVoz, roteiroDoZappy } from '@sistemazero/core/learning/scene'
 import { CertificateBlockView } from '@sistemazero/member-shell/components/certificate-block'
 import { Botao } from '@sistemazero/member-shell/components/kids'
@@ -6,6 +7,7 @@ import type { LessonGame } from '@sistemazero/member-shell/components/lesson-pla
 import { LessonPlayerProvider } from '@sistemazero/member-shell/components/lesson-player-context'
 import { LessonSections } from '@sistemazero/member-shell/components/lesson-sections'
 import { LessonQuiz } from '@sistemazero/member-shell/components/lesson-ui/quiz'
+import videoGateVoice from '@sistemazero/member-shell/lib/zappy-video-gate-voice.json'
 import { PathnameContext } from 'next/dist/shared/lib/hooks-client-context.shared-runtime'
 import type { ReactNode } from 'react'
 import { AltoDaAula } from '../../src/components/kids/aula/alto'
@@ -18,6 +20,7 @@ import { FocusModeToggle } from '../../src/components/kids/focus-mode-toggle'
 import { KidsLessonBlocks } from '../../src/components/kids/kids-lesson-blocks'
 import { KidsLessonCopy } from '../../src/components/kids/kids-lesson-copy'
 import { MainContainer } from '../../src/components/kids/main-container'
+import { KidsMascotAnimated } from '../../src/components/kids/mascot-animated'
 import { AjudaDaAula } from '../../src/components/kids/moldura/ajuda-da-aula'
 import { RetomarKids } from '../../src/components/kids/moldura/esperas'
 import { FaixaDaAula } from '../../src/components/kids/moldura/faixa'
@@ -189,6 +192,15 @@ const aulasDoCurso = [
   ['O placar que sobe e desce de verdade', { completed: false, locked: true }],
 ] as const
 
+const idadeDaFaixa = {
+  faisca: 6,
+  explorador: 8,
+  construtor: 10,
+  inventor: 12,
+  arquiteto: 14,
+  visionario: 16,
+  realizador: 19,
+}
 const lista = {
   curso: {
     title: curso.titulo,
@@ -268,7 +280,15 @@ export function PedacoDaAula({
             <CertificateBlockView blockId="fim" content={{ kind: 'certificate' }} />
           ) : (
             <div className="h-[calc(100dvh-8rem)] w-[min(26rem,100%)] overflow-y-auto">
-              <ListaDeAulas {...lista} onFechar={() => {}} />
+              <ListaDeAulas
+                {...lista}
+                quem={{
+                  name: faixa === 'realizador' ? 'Débora' : 'Debinha',
+                  age: idadeDaFaixa[faixa],
+                  avatarUrl: null,
+                }}
+                onFechar={() => {}}
+              />
             </div>
           )}
         </LessonPlayerProvider>
@@ -322,7 +342,51 @@ const naParte = (sectionId: string) => ({ sectionId }) as LessonDetailView['lear
 /** `video`: a primeira parte, com um vídeo; `ultima`: a que termina a aula. */
 function aulaDa(cena: string): LessonDetailView {
   if (cena === 'ultima') return { ...lesson, learningProgress: naParte('parte-3') }
-  if (cena !== 'video') return lesson
+  if (cena === 'breve' || cena === 'material') {
+    const breve = cena === 'breve'
+    const content = breve
+      ? { kind: 'coming_soon' }
+      : {
+          kind: 'materials',
+          items: [
+            { id: 'passos', kind: 'file', attachmentId: 'guia', label: 'Passo a passo do projeto' },
+            {
+              id: 'livro',
+              kind: 'link',
+              url: 'https://exemplo.test/livro',
+              label: 'Material do curso',
+            },
+          ],
+        }
+    const bloco = { id: cena, kind: content.kind, sortOrder: 0, content }
+    const pendencia = breve ? 'Espere a aula ficar pronta.' : 'Abra o livro.'
+    return {
+      ...lesson,
+      blocks: breve ? [bloco] : [...lesson.blocks, bloco],
+      sections: partes.map((parte, i) =>
+        i === 1 ? { ...parte, blockIds: breve ? [cena] : ['fala-2', cena] } : parte,
+      ),
+      sectionProgress: {
+        ...sectionProgress,
+        sections: sectionProgress.sections.map((parte, i) =>
+          i === 1
+            ? {
+                ...parte,
+                pendingItems: [
+                  {
+                    kind: breve ? 'LESSON_COMING_SOON' : 'MATERIAL_GATE_NOT_ACCESSED',
+                    text: pendencia,
+                  },
+                ],
+              }
+            : i === 2
+              ? { ...parte, status: 'locked' }
+              : parte,
+        ),
+      },
+    } as unknown as LessonDetailView
+  }
+  if (!['video', 'antes', 'faca'].includes(cena)) return lesson
   const video = {
     id: 'video-1',
     kind: 'video',
@@ -334,6 +398,55 @@ function aulaDa(cena: string): LessonDetailView {
       posterUrl: arte('c-estrelas'),
       durationSeconds: 90,
     },
+  }
+  if (cena === 'antes' || cena === 'faca') {
+    const antes = cena === 'antes'
+    const experimento = {
+      id: 'salto',
+      kind: 'interactive',
+      sortOrder: 1,
+      content: {
+        kind: 'interactive',
+        title: 'O salto',
+        instructions: 'Mexa no impulso.',
+        hints: [],
+        required: true,
+        activity: { type: 'experimentation', scene: 'impulse' },
+      },
+    }
+    const pendingItems = antes
+      ? [{ kind: 'VIDEO_GATE_NOT_WATCHED', text: 'Veja o vídeo até o fim (você já viu 40%)' }]
+      : [{ kind: 'LEARNING_GATE_INCOMPLETE', text: 'Termine o experimento.' }]
+    return {
+      ...lesson,
+      videoBeforeActivity: true,
+      blocks: [{ ...video, blockRevision: 'r1' }, experimento],
+      learningProgress: {
+        sectionId: 'parte-2',
+        blocks: [
+          {
+            blockId: video.id,
+            revision: 'r1',
+            hintsUsed: 0,
+            attemptsCount: 0,
+            result: null,
+            answers: videoCoverageAnswers({ duration: 90, ranges: [[0, antes ? 36 : 90]] }),
+            positionSeconds: null,
+            updatedAt: '2026-01-01T00:00:00.000Z',
+          },
+        ],
+      },
+      sections: partes.map((parte, i) => ({
+        ...parte,
+        blockIds: i === 1 ? [video.id, experimento.id] : [],
+      })),
+      sectionProgress: {
+        ...sectionProgress,
+        sections: sectionProgress.sections.map((parte, i) =>
+          i === 1 ? { ...parte, pendingItems } : i === 2 ? { ...parte, status: 'locked' } : parte,
+        ),
+      },
+    } as unknown as LessonDetailView
   }
   return {
     ...lesson,
@@ -362,6 +475,10 @@ function DentroDaAula({ faixa, cena }: { faixa: AgeBand; cena: string }): ReactN
             initialPositionSeconds: null,
             creatorBand: faixa,
             creatorZappyVoice: true,
+            videoGateMascot: (
+              <KidsMascotAnimated expression="happy" className="size-20 sm:size-24" />
+            ),
+            videoGateAudioUrl: videoGateVoice.url,
             renderHelpForm: (form) => <AjudaDaAula form={form} />,
           }}
         >
@@ -369,8 +486,8 @@ function DentroDaAula({ faixa, cena }: { faixa: AgeBand; cena: string }): ReactN
             <AltoDaAula
               curso={curso}
               aula={NOME}
-              partes={estadosDasPartes(aula.sections, lesson.sectionProgress, posicao)}
-              percentual={partesFeitas(lesson.sectionProgress, posicao)}
+              partes={estadosDasPartes(aula.sections, aula.sectionProgress, posicao)}
+              percentual={partesFeitas(aula.sectionProgress, posicao)}
               estrelas={1}
               moedas={120}
               aulas={{ aberta: !outlineCollapsed, onAbrir: toggleOutline }}

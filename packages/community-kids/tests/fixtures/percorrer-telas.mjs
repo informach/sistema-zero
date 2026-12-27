@@ -53,9 +53,11 @@ function medir() {
   }
   const nomeDe = (el) =>
     `${el.tagName} ${(el.getAttribute('aria-label') ?? el.textContent).slice(0, 40)}`
-  const passa = [...caixa.querySelectorAll('*')]
-    .filter(visivel)
-    .find((el) => !el.closest('svg') && el.getBoundingClientRect().right > innerWidth + 1)
+  const passa = [...caixa.querySelectorAll('*')].filter(visivel).find((el) => {
+    if (el.closest('svg')) return false
+    const { left, right } = el.getBoundingClientRect()
+    return left < -1 || right > innerWidth + 1
+  })
   return {
     sobra: document.documentElement.scrollWidth - document.documentElement.clientWidth,
     passa: passa ? nomeDe(passa) : null,
@@ -90,6 +92,7 @@ async function conferir(page) {
 export async function percorrerTelas({ page, origin, artifacts }, roteiros) {
   const falhas = []
   page.setDefaultTimeout(8000)
+  page.setDefaultNavigationTimeout(30000)
   for (const [faixa, tela, cena, nome, toques] of roteiros) {
     if (!pedido.faixa(faixa) || !pedido.tela(tela) || !pedido.nome(nome)) continue
     for (const { nome: medida, ...tamanho } of MEDIDAS) {

@@ -1,9 +1,16 @@
 import { janelaDoJogo } from '@sistemazero/ui/kids/moldura'
 import { DO_JOGO } from './regras'
 
-/** As janelas com dois lados para comparar ou um laboratório dentro. As outras são gavetas. */
+/** Laboratórios e tabelas precisam de espaço mesmo quando abertos dentro de uma atividade. */
 const LARGAS =
   '.vGrid, .planGrid, .theater, #seats, .sourcesLab, .trial, .docsV, .riBank, .sheetR, .pixBox, table'
+function larguraDaJanela(janela: HTMLElement) {
+  if (janela.classList.contains('painelMapa')) return 'inteira'
+  if (janela.classList.contains('confirmacaoMapa')) return 'comum'
+  if (janela.classList.contains('listaMapa') || janela.querySelector(LARGAS)) return 'larga'
+  return 'gaveta'
+}
+
 const CAMPO = 'textarea, select, input:not([type=checkbox], [type=radio], [type=range])'
 
 /** Os títulos pequenos vêm em maiúsculas: "MEU PERCURSO · 3 DE 144" vira "Meu percurso · 3 de 144". */
@@ -16,11 +23,15 @@ function semGritar(texto: string): string {
 
 const oX = '.cross[data-do=close]'
 const papelDo = (botao: Element) =>
-  !botao.classList.contains('primary')
-    ? 'branco'
-    : /^(Conferir|Verificar)/.test(botao.textContent?.trim() ?? '')
-      ? 'terminar'
-      : 'seguir'
+  botao.matches(
+    '[data-do="confirmClearR"], [data-do="confirmClear"], [data-do="resetFilm"], [data-do="confirmResetVI"]',
+  )
+    ? 'tirar'
+    : !botao.classList.contains('primary')
+      ? 'branco'
+      : /^(Conferir|Verificar)/.test(botao.textContent?.trim() ?? '')
+        ? 'terminar'
+        : 'seguir'
 
 /** Os botões do pé ganham a peça; o resto do miolo segue as regras do palco. */
 function vestir(janela: HTMLElement) {
@@ -52,7 +63,7 @@ function montar(janela: HTMLElement): string {
     ? Array.from(cabeca.querySelectorAll('button')).filter((botao) => !botao.matches(oX))
     : []
   const { classe, html } = janelaDoJogo({
-    largura: janela.querySelector(LARGAS) ? 'larga' : 'gaveta',
+    largura: larguraDaJanela(janela),
     titulo: ' ',
     frase: sobra ? semGritar(sobra.textContent ?? '') : undefined,
     fechar: { 'data-do': 'close' },
@@ -71,7 +82,7 @@ function montar(janela: HTMLElement): string {
   if (!miolo || !vaga || !vago) return classe
   titulo.classList.add('kz-secao')
   vago.replaceWith(titulo)
-  if (figura) titulo.before(figura)
+  if (figura && !janela.matches('.painelMapa, .listaMapa')) titulo.before(figura)
   // Aqui fora as regras do palco não chegam: o botão de ouvir ganha a peça dele.
   for (const botao of ouvir)
     botao.className = botao.textContent?.trim() ? 'kz-ouvir' : 'kz-ouvir kz-ouvir--redondo'

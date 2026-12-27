@@ -966,7 +966,7 @@ export function mountVisionario({
           ' por R$ 90.'
         : 'Divulgação · R$ 90 para cartazes e kits.'
       vOpen(
-        'project',
+        'project painelMapa',
         'Simulador do festival',
         intro +
           `<p class="vPrompt">O espaço custa R$ 300 e a divulgação, R$ 90. Guarde pelo menos <b>R$ 100</b> após os custos, com ingresso de até <b>R$ 12</b>. O local comporta 100 pessoas.</p>
@@ -988,7 +988,7 @@ export function mountVisionario({
         return `<div class="vTest"><h3>Cenário ${'AB'[i]}</h3><p>${v[0]} pessoas × ${M(v[1])} por ingresso</p><p>Custo variável · ${M(v[2])} por pessoa</p><strong>Saldo · ${M(a.net)}</strong><p>Com ${v[0] - f.lost} pagantes · <b id="after${i}">${M(a.stress)}</b></p><div class="lossV" aria-hidden="true"><i></i></div><div class="vTip" role="status" id="stress${i}"></div>${btn('restoreV:' + i, 'Ajustar cenário', '')} </div>`
       })
       vOpen(
-        'project',
+        'project painelMapa',
         'Comparar cenários',
         intro +
           `<p class="vPrompt">O ingresso pode custar até R$ 12. Qual cenário preserva os R$ 100 mesmo se o público cair?</p>${views.length ? '<div class="lossRow"><label for="loss">Queda de público</label><input id="loss" type="range" min="5" max="20" step="5" value="' + f.lost + '"><output for="loss" id="lostAmount"></output></div>' : ''}<div class="vGrid">${views.join('')}${views.length < 2 ? '<div class="vTest blank">' + pic('graph') + '<b>' + (!views.length ? 'Guarde dois cenários.' : 'Mude um dado e guarde outro cenário.') + '</b>' + btn('sheet:0', 'Voltar à simulação', 'primary') + '</div>' : ''}</div>${views.length === 2 ? vInfo(deltasV(f.tests)) : ''}<div class="vFoot">${btn('sheet:0', 'Nova simulação', '')}${views.length === 2 ? btn('sheet:2', 'Escrever parecer ' + ico('ArrowRight'), 'primary') : ''}</div>`,
@@ -1037,7 +1037,7 @@ export function mountVisionario({
         return
       }
       vOpen(
-        'project',
+        'project painelMapa',
         'Parecer para a escola',
         intro +
           `<div class="vChoose"><label>Para quem?<select id="recV">${types.map((a, i) => '<option value="' + i + '">' + a + '</option>').join('')}</select></label><label>Qual proposta defender?<select id="selV"><option value="0">Cenário A</option><option value="1">Cenário B</option></select></label></div><div id="vProof"></div>

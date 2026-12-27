@@ -16,6 +16,7 @@ import {
   vilaPasso,
   vilaSegredo,
 } from '@sistemazero/core/activity-games/vila-recados'
+import { fiosDosPares } from '../moldura-das-financas/quadro'
 import { abrirTela } from '../moldura-das-financas/tela'
 import { advancedStyles } from './advanced-styles'
 import figures from './art.json'
@@ -2198,10 +2199,16 @@ export function mountVila(element, host) {
         )
       }
       head = flag(stamp ? 'Correio da vila' : 'Placas da vila', 'blue') + small('Toque ou arraste')
-      out = col(
-        row(plate(stamp ? 1 : 0), plate(stamp ? 0 : 1)),
-        row(dest(+reverse), dest(+!reverse)),
-      )
+      const fichas = stamp ? [1, 0] : [0, 1]
+      const ordem = [+reverse, +!reverse]
+      const placas = row(...fichas.map(plate))
+      const frases = row(...ordem.map(dest))
+      if (quadro && !tutorial && !stamp) {
+        const fios = fiosDosPares({ fichas, destinos: ordem.map((i) => w.links[i]) })
+        out = `<div class="vila-pares">${placas}${fios}${frases}</div>`
+      } else {
+        out = col(placas, frases)
+      }
       task =
         sel >= 0
           ? 'Agora escolha o destino.'

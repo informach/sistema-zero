@@ -1,5 +1,5 @@
 import { afterEach, expect, mock, test } from 'bun:test'
-import { cleanup, fireEvent, screen } from '@testing-library/react'
+import { cleanup, fireEvent, screen, within } from '@testing-library/react'
 import { forwardRef, type ReactNode } from 'react'
 import {
   simuladoDoRealizadorDeTeste,
@@ -396,6 +396,15 @@ test('a sondagem: o objetivo, as seis perguntas, a sugestão marcada e a escolha
   expect(screen.getByText('Não é nota e não vai para ninguém')).toBeTruthy()
   fireEvent.click(screen.getByRole('button', { name: 'Por interesse, para ir longe' }))
   fireEvent.click(screen.getByRole('button', { name: 'Começar as perguntas' }))
+  const calculadora = screen.getByRole('group', { name: 'Calculadora' })
+  for (const name of ['1', '2', 'dividir', '3', 'igual']) {
+    fireEvent.click(within(calculadora).getByRole('button', { name }))
+  }
+  expect(within(calculadora).getByText('12 ÷ 3 = 4')).toBeTruthy()
+  fireEvent.click(within(calculadora).getByRole('button', { name: '5' }))
+  expect(calculadora.querySelector('[data-visor-da-calculadora]')?.textContent).toBe('5')
+  fireEvent.click(within(calculadora).getByRole('button', { name: 'Apagar o último dígito' }))
+  expect(calculadora.querySelector('[data-visor-da-calculadora]')?.textContent).toBe('0')
   // As seis certas (a sexta é a do objetivo: o padrão).
   for (const certa of ['R$ 20,00', '45 minutos', 'R$ 20', 'R$ 70', 'R$ 29', '31']) {
     fireEvent.click(await screen.findByRole('button', { name: certa }))

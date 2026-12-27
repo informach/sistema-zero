@@ -2266,9 +2266,11 @@ function calculator() {
     trace = ''
   const ops = ['+', '−', '×', '÷']
   el.innerHTML =
-    '<div class="calcTop"><b>Calculadora</b><button aria-label="Fechar">' +
+    '<div class="calcTop"><span aria-hidden="true">' +
+    ui.calculator +
+    '</span><h2>Calculadora</h2><button aria-label="Fechar">' +
     ui.x +
-    '</button></div><div class="readCalc"><span></span><output aria-live="polite">0</output></div><div class="keysCalc">' +
+    '</button></div><div class="calcBody"><div class="readCalc"><span></span><output aria-live="polite">0</output></div><div class="keysCalc">' +
     [
       'C',
       '±',
@@ -2300,8 +2302,13 @@ function calculator() {
           '</button>',
       )
       .join('') +
-    '</div>' +
-    (get('num') && !win && !library.open ? '<button id="insertCalc">Usar na resposta</button>' : '')
+    '</div></div>' +
+    (get('num') && !win && !library.open
+      ? '<button id="insertCalc">' + ui.check + 'Usar na resposta</button>'
+      : '') +
+    '<button id="backCalc">' +
+    ui['arrow-right'] +
+    'Voltar ao jogo</button>'
   document.body.append(el)
   const display = () => {
     el.querySelector('output').textContent = v.replace('.', ',')
@@ -2347,7 +2354,7 @@ function calculator() {
     }
     display()
   }
-  el.querySelector('.calcTop button').onclick = () => el.close()
+  el.querySelector('.calcTop button').onclick = get('backCalc').onclick = () => el.close()
   el.querySelector('.keysCalc').onclick = (e) => {
     if (e.target.tagName === 'BUTTON') press(e.target.textContent)
   }
@@ -2358,7 +2365,7 @@ function calculator() {
       e.key
     if (
       /^[0-9+×÷=−%,⌫C]$/.test(key) &&
-      !(e.key === 'Enter' && e.target.matches('#insertCalc,.calcTop button'))
+      !(e.key === 'Enter' && e.target.matches('#insertCalc,#backCalc,.calcTop button'))
     ) {
       e.preventDefault()
       press(key)

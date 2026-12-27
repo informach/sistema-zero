@@ -14,6 +14,7 @@ const tela = {
   /** O que o botão principal diz: `{ nome, papel, icone }`. */
   acao: null,
   conferindo: false,
+  impedimento: null,
   /** Depois da terceira estrela: a festa no lugar do palco. */
   fim: false,
   aviso: null,
@@ -45,11 +46,28 @@ const rodadaAberta = () =>
   doConstrutor ? round : rodadasDoJogo().findIndex((ids) => ids.includes(id))
 // Um lugar por assunto do mapa, para a pessoa ver que mudou de ilha.
 const FUNDOS = ['lab', 'praca', 'oficina', 'feira', 'sala']
-const lugarDoJogo = () => FUNDOS[Math.floor((game * FUNDOS.length) / games.length)]
+// Alguns jogos têm cenário próprio, mesmo quando mudam de posição no mapa.
+const cenarios = new Map([
+  ['A mesa de pesquisa', 'sala'],
+  ['O mosaico de duas cores', 'atelie'],
+  ['O peso escondido', 'feira'],
+  ['Balança de valores', 'lab'],
+  ['Dados e amostras', 'lab'],
+  ['Oficina de peças', 'atelie'],
+  ['Equações em teste', 'lab'],
+  ['Dados e chances', 'lab'],
+  ['Oficina de sólidos', 'oficina'],
+  ['Equações e sistemas', 'lab'],
+  ['Oficina 3D', 'oficina'],
+  ['Leitura de dados', 'lab'],
+])
+const lugarDoJogo = () =>
+  cenarios.get(games[game][0]) ?? FUNDOS[Math.floor((game * FUNDOS.length) / games.length)]
 
 const ouvir = (onclick) => (narracao ? { liga: { id: 'audio', onclick } } : undefined)
 const VOLTAR_AO_MAPA = {
   nome: 'Voltar ao mapa',
+  nomeCurto: 'Mapa',
   papel: 'outro',
   icone: 'mapa',
   liga: { onclick: 'menu()' },
@@ -63,6 +81,7 @@ function peDoJogo() {
         VOLTAR_AO_MAPA,
         {
           nome: 'Jogar de novo',
+          nomeCurto: 'De novo',
           papel: 'outro',
           icone: 'recomecar',
           liga: { onclick: 'jogarDeNovo()' },
@@ -148,7 +167,17 @@ function peDoJogo() {
                 },
               ]
             : []),
-          ...(tela.acao ? [{ ...tela.acao, liga: { id: 'check', onclick: 'verify()' } }] : []),
+          ...(tela.resposta?.rever
+            ? [
+                {
+                  nome: 'Tentar de novo',
+                  papel: 'denovo',
+                  liga: { id: 'check', onclick: 'reverResposta()' },
+                },
+              ]
+            : tela.acao
+              ? [{ ...tela.acao, liga: { id: 'check', onclick: 'verify()' } }]
+              : []),
         ],
   }
 }
@@ -184,14 +213,14 @@ function apoiosDaBarra() {
 const ganhou = () => (doConstrutor ? won : win)
 const respostaDita = () => tela.resposta?.texto ?? ''
 
-/** O nome do botão principal nesta hora. Depois do acerto ele é amarelo e leva adiante. */
+/** O nome do botão principal nesta hora. Depois do acerto ele leva adiante. */
 function dizerAcao(nome) {
   tela.acao = ganhou()
-    ? { nome, papel: 'seguir' }
+    ? { nome, papel: nome === 'Próxima rodada' ? 'terminar' : 'seguir' }
     : { nome, papel: doConstrutor && trial ? 'outro' : 'terminar' }
   pintar()
 }
-/** Para onde o botão amarelo leva: outra etapa, outra rodada ou a pergunta do fim. */
+/** Para onde o botão leva: outra etapa, outra rodada ou a pergunta do fim. */
 function seguinte() {
   if (lastStep()) return 'Desafio final'
   const etapas = all(game)
@@ -200,6 +229,7 @@ function seguinte() {
 }
 /** Enquanto a resposta vai e volta, ninguém mexe no jogo. */
 function travar(sim) {
+  if (sim) tela.resposta = null
   tela.conferindo = palco.inert = sim
   pintar()
 }
@@ -213,7 +243,14 @@ const jeitoDoZappy = () =>
 /** Põe na tela o que mudou. O palco fica como está: quem mexe nele é o jogo. */
 function pintar() {
   if (game < 0 || get('play').hidden) return
+  if (tela.impedimento) return mostrarImpedimento(tela.impedimento)
   const { exemplo, resposta } = tela
+  const falha = resposta?.tipo === 'falha' && !exemplo
+  const recado = tela.conferindo ? 'Estou conferindo.' : falha ? resposta.texto : null
+  const aviso =
+    falha && resposta.semInternet
+      ? '<svg aria-hidden="true" class="sem-internet" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="m2 2 20 20M8.5 5.3A16 16 0 0 1 22 9M2 9a16 16 0 0 1 3-2m8 3a11 11 0 0 1 5.5 2.4m-13 0A11 11 0 0 1 9 10.5M9 16a5 5 0 0 1 5-0.7M12 20h.01"/></svg>'
+      : ''
   moldura.por(
     get('tela'),
     moldura.tela({
@@ -236,6 +273,7 @@ function pintar() {
             fim: {
               cena: moldura.imagens.cena,
               ouvir: ouvir('lerFim()'),
+              frase: tela.fraseFinal,
               carta: doConstrutor
                 ? undefined
                 : [
@@ -258,13 +296,14 @@ function pintar() {
           : {
               fala: {
                 zappy: exemplo ? moldura.imagens.zappy.speaking : jeitoDoZappy(),
-                pergunta: `<span id="normal" tabindex="-1">${limpo(exemplo ? exemplo.fala : perguntaDaTela())}</span>`,
-                resposta: exemplo
-                  ? null
-                  : resposta && {
-                      tipo: resposta.tipo,
-                      texto: `<span id="feedback">${limpo(resposta.texto)}</span>`,
-                    },
+                pergunta: `<span id="normal" tabindex="-1"${falha ? ' data-falha' : ''}${recado ? ' role="status"' : ''}>${limpo(exemplo ? exemplo.fala : (recado ?? perguntaDaTela()))}</span>`,
+                resposta:
+                  exemplo || recado
+                    ? null
+                    : resposta && {
+                        tipo: resposta.tipo,
+                        texto: `<span id="feedback">${limpo(resposta.texto)}</span>`,
+                      },
                 ouvir: ouvir('speak()'),
               },
               lugar: lugarDoJogo(),
@@ -278,7 +317,10 @@ function pintar() {
     }),
   )
   const vaga = get('tela').querySelector('article[data-fica]')
-  if (vaga && vaga !== palco) vaga.replaceWith(palco)
+  if (vaga && vaga !== palco) {
+    palco.hidden = false
+    vaga.replaceWith(palco)
+  }
 }
 
 /** A primeira vez no jogo: o convite, e o exemplo numa tela pequena. */
@@ -314,6 +356,17 @@ function msg(texto, como = 0) {
       ? null
       : { tipo: como === true || como === 2 ? 'certa' : 'quase', texto }
   pintar()
+}
+// Voltar à montagem não apaga o que a criança fez nem reenvia uma resposta sem alterações.
+function reverResposta() {
+  if (!tela.resposta?.rever) return
+  tela.resposta = null
+  pintar()
+  const resposta = [...palco.querySelectorAll('input:not(:disabled), textarea:not(:disabled)')]
+    .filter((el) => el.getClientRects().length)
+    .at(-1)
+  const onde = resposta ?? palco.querySelector('button:enabled') ?? get('normal')
+  onde?.focus()
 }
 function pedirDica() {
   if (doConstrutor) {
@@ -464,6 +517,7 @@ function anotarPasso() {
     const digitando = document.activeElement?.matches?.('input, textarea')
     if (!digitando || !ultimo.digitando) passos.push(ultimo.texto)
     agora.digitando = digitando
+    if (tela.resposta?.rever) tela.resposta = null
     tela.aviso = null
   } else return
   ultimo = agora
@@ -538,17 +592,149 @@ function menu() {
 }
 /** Um jogo vai aparecer: a festa do fim e o exemplo saem, e o palco volta. */
 function abrirTela() {
+  tela.impedimento = null
   Object.assign(tela, { resposta: null, fim: false, aviso: null, conferindo: false })
   if (!get('play').hidden) return pintar()
   get('play').hidden = false
-  send({ type: 'jogo' })
   pintar()
+  send({ type: 'jogo' })
+}
+
+// O palco continua montado para que a volta ao mapa não destrua o que foi feito.
+function mostrarImpedimento(tipo) {
+  const mudou = tipo === 'mudou'
+  const crianca = ['Construtor', 'Inventor'].includes(moldura.onde.faixa)
+  const titulo = mudou ? 'Este jogo foi trocado por um novo' : 'Este jogo ainda não abre'
+  const motivo = mudou
+    ? 'As suas estrelas continuam guardadas.'
+    : crianca
+      ? 'Chame um adulto para ver isso com você.'
+      : 'Ele não está liberado para você agora.'
+  tela.leituraDoImpedimento = `${titulo}. ${motivo}`
+  const acoes = []
+  if (!mudou && crianca)
+    acoes.push({
+      nome: 'Chamar um adulto',
+      papel: 'adulto',
+      icone: 'adulto',
+      liga: { onclick: 'chamarNoJogo()' },
+    })
+  acoes.push(
+    mudou ? { ...VOLTAR_AO_MAPA, nome: 'Ir para o mapa', papel: 'seguir' } : VOLTAR_AO_MAPA,
+  )
+  if (get('tela').contains(palco)) {
+    palco.hidden = true
+    get('play').append(palco)
+  }
+  moldura.por(
+    get('tela'),
+    moldura.tela({
+      onde: moldura.onde,
+      nome: games[game][0],
+      lugar: lugarDoJogo(),
+      voltar: { liga: { id: 'back', onclick: 'menu()' }, rotulo: 'Voltar ao mapa' },
+      adulto: {
+        liga: { id: 'adultButton', onclick: 'adult()' },
+        registro: moldura.onde.faixa === 'Realizador',
+      },
+      impedimento: {
+        titulo,
+        motivo,
+        zappy: moldura.imagens.zappy.thinking,
+        acoes,
+        ouvir: ouvir('lerImpedimento()'),
+      },
+    }),
+  )
+}
+function lerImpedimento() {
+  if (tela.impedimento) send({ type: 'narrate', text: tela.leituraDoImpedimento })
+}
+function chamarNoJogo() {
+  abrirJanela({
+    titulo: 'Chame um adulto',
+    simbolo: { rosto: moldura.imagens.helena },
+    conteudo: [{ cru: '<p>Um adulto vai ver com você.</p>' }],
+    acoes: [
+      {
+        nome: 'Um adulto está aqui',
+        papel: 'seguir',
+        icone: 'adulto',
+        liga: { onclick: 'library.close()' },
+      },
+    ],
+  })
+}
+const VERSAO_NOVA = {
+  icone: 'info',
+  texto: 'Este jogo ganhou uma versão nova. Você continua nesta, com tudo o que já fez.',
+}
+const versoesVistas = new Set()
+function avisarDaVersao() {
+  if (versoesVistas.has(game)) return
+  versoesVistas.add(game)
+  const aviso = { ...VERSAO_NOVA }
+  tela.aviso = aviso
+  pintar()
+  setTimeout(() => {
+    if (tela.aviso !== aviso) return
+    tela.aviso = null
+    pintar()
+  }, 6000)
 }
 /** O que chega da plataforma depois da primeira mensagem. */
 function receber({ data }) {
-  if (data?.type === 'jogar') abrirJogo(data.jogo + 1)
-  else if (data?.type === 'storageUnavailable') storageUnavailable()
-  else if (data?.type !== 'janela') result(data)
+  if (data?.type === 'voltar') return menu()
+  if (data?.type === 'janela') {
+    // A partir do mapa não existe rodada aberta. A ficha consulta o pedido,
+    // ou a última parada visitada, sem criar uma nova tentativa.
+    if (!get('play').hidden) return
+    const indice = data.jogo ?? book.recent?.[0]
+    game = Number.isInteger(indice) && games[indice] ? indice : 0
+    try {
+      if (data.qual === 'adult') return adult()
+      if (data.qual === 'journal' && !doConstrutor) return diary()
+    } catch (erro) {
+      console.error(erro)
+    }
+    send({ type: 'janela', aberta: false })
+    return
+  }
+  if (data?.type === 'jogar') {
+    try {
+      abrirJogo(data.jogo + 1)
+    } catch (erro) {
+      get('play').hidden = true
+      console.error(erro)
+      send({ type: 'falhou' })
+    }
+  } else if (data?.type === 'storageUnavailable') storageUnavailable()
+  else if (data?.error && tela.conferindo) {
+    if (data.impedimento === 'mudou' || data.impedimento === 'fechado') {
+      tela.impedimento = data.impedimento
+      travar(false)
+      get('back')?.focus()
+      return
+    }
+    // Um envio sem confirmação não corrige a rodada. A resposta e a montagem ficam para o reenvio.
+    tela.resposta = {
+      tipo: 'falha',
+      semInternet: navigator.onLine === false,
+      texto:
+        navigator.onLine === false
+          ? 'Estamos sem internet. A sua resposta continua aqui.'
+          : 'Não consegui guardar. Toque em Conferir de novo.',
+    }
+    travar(false)
+  } else {
+    const rever = tela.conferindo && data?.passed === false && !data.error
+    result(data)
+    if (rever && tela.resposta?.tipo === 'quase' && !ganhou()) {
+      tela.resposta.rever = true
+      pintar()
+    }
+    if (data?.novaVersao && !data.error && !tela.fim) avisarDaVersao()
+  }
 }
 const abrirJogo = (numero) => {
   const jogo = numero - 1
@@ -706,7 +892,7 @@ function diary() {
     frase: games[game][0],
     simbolo: { icone: 'diario', cor: 'laranja' },
     conteudo: [
-      ...(typeof brief === 'function' && !tela.fim
+      ...(typeof brief === 'function' && !get('play').hidden && !tela.fim
         ? [{ cru: `<div class="do-jogo">${brief()}</div>` }]
         : []),
       { cru: `<div id="records" class="do-jogo">${snapshots()}</div>` },
@@ -791,6 +977,8 @@ function exportMemo() {
 function mostrarFim() {
   if (!doConstrutor) book.notes[game] ??= {}
   if (library.open) library.close()
+  // No Construtor a explicação do último acerto fica sob as estrelas.
+  tela.fraseFinal = doConstrutor && tela.resposta?.tipo === 'certa' ? tela.resposta.texto : ''
   Object.assign(tela, { fim: true, resposta: null, aviso: null })
   pintar()
   prepararPonte()
@@ -811,7 +999,7 @@ function jogarDeNovo() {
 function lerFim() {
   send({
     type: 'narrate',
-    text: `Você fez o jogo todo! ${get('ponte')?.innerText ?? ''}`.slice(0, 2000),
+    text: `Você fez o jogo todo! ${get('ponte')?.innerText ?? tela.fraseFinal}`.slice(0, 2000),
   })
 }
 

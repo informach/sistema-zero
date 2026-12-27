@@ -307,6 +307,18 @@ await runFamiliaComponentBrowser(
             assert.equal(await todos.locator('tbody tr').count(), 1)
             await page.getByRole('searchbox', { name: 'Buscar curso' }).fill('')
             await main.getByRole('heading', { name: 'Continue assistindo' }).waitFor()
+            // Um endereço do catálogo antigo não pode deixar a aba Todos vazia.
+            await page.goto(`${origin}/aprender?acesso=bloqueados&nivel=iniciante-2d`)
+            await todos.getByText('Sem acesso').waitFor()
+            const meus = todos.getByRole('button', { name: 'Meus cursos', exact: true })
+            await meus.click()
+            await page.getByRole('searchbox', { name: 'Buscar curso' }).fill('vilao')
+            await todos.getByLabel('Ordem').selectOption('az')
+            await page.reload()
+            await main.getByRole('heading', { name: 'Resultados para “vilao”' }).waitFor()
+            assert.equal(await meus.getAttribute('aria-pressed'), 'true')
+            assert.equal(await todos.getByLabel('Ordem').inputValue(), 'az')
+            assert.equal(await todos.locator('tbody tr').count(), 1)
             await page.goto(`${origin}${caminho}`)
             await main.getByRole('heading', { name: 'Continue assistindo' }).waitFor()
           }

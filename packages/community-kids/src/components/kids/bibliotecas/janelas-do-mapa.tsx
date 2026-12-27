@@ -5,6 +5,7 @@ import {
   Botao,
   desde,
   Festa,
+  Figura,
   type Ganho,
   Ganhos,
   Janela,
@@ -25,6 +26,7 @@ import {
 } from 'lucide-react'
 import Link from 'next/link'
 import { KidsConfetti } from '../kids-confetti'
+import { Familia } from '../moldura/familia'
 
 const COMO_USAR = [
   {
@@ -100,6 +102,7 @@ export function FimDoMapa({
   voltar: { href: string; label: string }
   onFechar: () => void
 }) {
+  const faisca = faixa === 'faisca'
   const jovem = desde(faixa, 'arquiteto')
   const frase = jovem ? `${onde}.` : 'Você passou por todos os lugares.'
   const estrelas = paradas * 3
@@ -123,10 +126,21 @@ export function FimDoMapa({
     <Festa
       cor="azul"
       titulo="Você terminou o mapa inteiro!"
-      figura={<Zappy pose="celebrating" />}
-      ouvir={['Você terminou o mapa inteiro!', frase]}
+      className="kz-festa-do-mapa"
+      foraFecha
+      figura={
+        faisca ? (
+          <span className="kz-festa-quadro">
+            <Familia arte="familia" faixa={faixa} />
+            <Figura>
+              <Zappy pose="celebrating" />
+            </Figura>
+          </span>
+        ) : undefined
+      }
+      ouvir={faisca ? ['Você terminou o mapa inteiro!'] : ['Você terminou o mapa inteiro!', frase]}
       efeito={<KidsConfetti />}
-      resumo={<Ganhos itens={numeros} emQuadros />}
+      resumo={faisca ? undefined : <Ganhos itens={numeros} emQuadros />}
       onFechar={onFechar}
       acoes={(fechar) => (
         <>
@@ -139,7 +153,7 @@ export function FimDoMapa({
         </>
       )}
     >
-      {frase}
+      {faisca ? null : frase}
     </Festa>
   )
 }

@@ -538,7 +538,8 @@ function quickSave() {
   msg('Teste guardado. Mude uma condição e compare os resultados no diário.', 2)
 }
 function fitBoard() {
-  const stage = document.querySelector('article')
+  const stage = document.querySelector('#play article')
+  if (!stage) return
   if (!win && !review && stage.scrollHeight - stage.clientHeight > 1)
     get('play').classList.add('dense')
 }
@@ -917,11 +918,6 @@ function mainQuestion() {
   const parts = asked().split(/(?<=[.?!:])\s+/)
   return parts.findLast((t) => t.endsWith('?')) ?? parts.at(-1)
 }
-window.addEventListener('resize', () => {
-  if (!get('play').hidden) {
-    updateSpeech()
-  }
-})
 // —— Peças dos quadros das rodadas novas ——
 /** Os números da pergunta, na ordem. “1.000” é mil. */
 const lidos = (q = D.q) =>

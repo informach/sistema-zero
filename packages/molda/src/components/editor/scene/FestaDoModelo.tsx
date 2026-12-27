@@ -11,11 +11,13 @@ const jogo = INVENTOR_SCENE_COPY.conferir
 
 /** "Seu modelo ficou pronto!", com a foto da mesa como ela está. */
 export function FestaDoModelo({
+  festaCurta = false,
   foto,
   enviado,
   aoContinuar,
   aoSair,
 }: {
+  festaCurta?: boolean
   /** `null` quando o palco não pôde fotografar. */
   foto: string | null
   /** O bloco da aula mandou o modelo para a equipe. */
@@ -26,6 +28,8 @@ export function FestaDoModelo({
 }): JSX.Element {
   return (
     <JanelaDoZappy
+      festaCurta={festaCurta}
+      semX={festaCurta}
       titulo={copy.title}
       frase={enviado ? copy.sent : aoSair ? copy.saved : copy.savedInLesson}
       jeito="celebrating"
@@ -66,6 +70,7 @@ export function ModeloNoJogo({
 }): JSX.Element {
   return (
     <JanelaDoZappy
+      somenteFoto
       titulo={foi ? jogo.foi : jogo.guardou}
       frase={foi ? jogo.foiCamera(camera) : jogo.guardouComo}
       jeito="celebrating"

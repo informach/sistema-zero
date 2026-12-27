@@ -210,7 +210,12 @@ impl Simulation {
     fn reset_turn(&mut self) -> Result<()> {
         let phase = self.program.phase(&self.data.phase)?;
         if *phase.mode == b::RuleMode::TurnBased {
-            self.data.current_player = self.data.players.iter().copied().next();
+            let first = self.data.players.iter().copied().next();
+            // A rodada nova (ou a fase nova) também tira a vez de quem estava com ela.
+            if let Some(previous) = self.data.current_player.filter(|p| Some(*p) != first) {
+                super::turns::release(&self.program, &mut self.data, previous)?;
+            }
+            self.data.current_player = first;
             self.data.turn_deadline = if self.data.current_player.is_some() {
                 Some(
                     self.data

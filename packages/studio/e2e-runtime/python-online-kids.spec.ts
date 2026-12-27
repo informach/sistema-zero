@@ -4,6 +4,7 @@ import { basename, dirname, join, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { type Browser, expect, type Frame, type Page, test } from '@playwright/test'
 import { build, type PreviewServer, preview } from 'vite'
+import { enterKidsCode } from '../e2e/fixtures/kids-code-entry'
 import { enterSchoolTablet, type SchoolTabletPupil } from '../e2e/fixtures/school-tablet-entry'
 import { PYTHON_PGZERO_AUTHORING_COLORS } from './fixtures/multiplayer-python-authoring/program'
 
@@ -195,11 +196,7 @@ async function childJoins(browser: Browser, host: Person, code: string) {
   const invited = page.getByRole('heading', { name: 'Você recebeu um convite para jogar' })
   await expect(invited).toBeVisible({ timeout: 30_000 })
   await page.getByRole('link', { name: 'Entrar com a minha conta' }).click()
-  await page.getByRole('link', { name: /Eu sou criador\(a\)/ }).click()
-  await page.getByLabel('Código de acesso').fill(child.code)
-  const enter = page.getByRole('button', { name: 'Entrar', exact: true })
-  await expect(enter).toBeEnabled({ timeout: 30_000 })
-  await enter.click()
+  await enterKidsCode(page, child.code, 'click')
   await page.waitForURL(`${child.origin}/sala`, { timeout: 30_000 })
   const ask = page.getByRole('button', { name: 'Pedir para entrar' })
   await expect(ask).toBeEnabled({ timeout: 30_000 })

@@ -492,6 +492,26 @@ function stageOf(view: FaiscaBoardView) {
   }
 }
 
+/** A festa mostra o que a criança pôs em cada um dos três momentos. */
+export function ResumoDaHistoria({ view }: { view: FaiscaBoardView }) {
+  const { quem, primeiro, depois, final } = view.items
+  const passos = [primeiro, depois, final]
+  if (!passos.every((item) => item && faiscaItemHasArt(item))) return <StageArt view={view} />
+  const { placeArt, preview } = stageOf(view)
+  return (
+    <span className="pz-resumo" role="img" aria-label={`O palco começa com ${preview}`}>
+      {passos.map((item) =>
+        item ? (
+          <span key={item.nodeId}>
+            {placeArt ? <img src={placeArt} alt="" /> : null}
+            <ItemArt item={item} who={quem} />
+          </span>
+        ) : null,
+      )}
+    </span>
+  )
+}
+
 /** Quem brinca, no lugar da história. */
 export function StageArt({ view }: { view: FaiscaBoardView }) {
   const { preview, placeArt, actorArt } = stageOf(view)

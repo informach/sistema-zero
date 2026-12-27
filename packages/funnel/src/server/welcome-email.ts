@@ -118,9 +118,9 @@ export function makeSendWelcome(deps: WelcomeEmailDeps): (lead: Lead) => Promise
         keyPrefix = 'welcome'
         action = 'Criar senha e entrar'
         // A conta nova nasce SEM perfil: primeiro "Adicionar uma criança" (Minha família, no Família),
-        // depois o aparelho. O Família só gera o código; a criança o digita em "Eu sou criador(a)".
+        // depois o aparelho. O código gerado no Família é usado no Kids.
         guidance =
-          'Crie sua senha e entre no Sistema Zero Família. Em Minha família, clique em Adicionar uma criança, preencha os dados e clique em Criar o perfil. Na página da criança, abra Limites e aparelhos e clique em Autorizar aparelho. Dê um nome ao aparelho, escolha o prazo e clique em Gerar código. O Família mostra um código: no computador da criança, abra o Sistema Zero Kids, clique em Eu sou criador(a) e digite esse código. Depois disso ela entra pelo próprio perfil.'
+          'Crie sua senha e entre no Sistema Zero Família. Em Minha família, clique em Adicionar uma criança, preencha os dados e clique em Criar o perfil. Na página da criança, abra Limites e aparelhos e clique em Autorizar aparelho. Dê um nome ao aparelho, escolha o prazo e clique em Gerar código. No aparelho da criança, abra o Sistema Zero Kids. Se aparecerem perfis, toque em “Tenho um código”. Digite o código do aparelho e toque em “Entrar”. Depois disso ela entra pelo próprio perfil.'
         variables = { nome: firstName, link }
       } else {
         templateKey = isKids ? 'kids-new-access' : 'new-access'
@@ -128,7 +128,7 @@ export function makeSendWelcome(deps: WelcomeEmailDeps): (lead: Lead) => Promise
         keyPrefix = 'new-access'
         action = 'Abrir Minha família'
         guidance =
-          'Entre no Sistema Zero Família com o código enviado ao seu e-mail ou com sua senha. Em Minha família, clique em Limites e aparelhos no cartão da criança (ou em Adicionar uma criança, se ela ainda não tem perfil) e confira se o computador dela está liberado. No computador autorizado, ela entra pelo próprio perfil e começa o Desafio.'
+          'Entre no Sistema Zero Família com o código enviado ao seu e-mail ou com sua senha. Em Minha família, abra o perfil da criança ou escolha Adicionar uma criança. Em Limites e aparelhos, confira se o computador dela está liberado. No computador autorizado, ela entra pelo próprio perfil e começa o Desafio.'
         variables = { nome: firstName, link }
       }
 

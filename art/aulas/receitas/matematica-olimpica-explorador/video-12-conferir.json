@@ -1,0 +1,465 @@
+{
+  "versao": 1,
+  "cenario": "clube-sala",
+  "esperaViva": true,
+  "atores": [
+    {
+      "id": "helena",
+      "x": 218,
+      "y": 146,
+      "escala": 1.13
+    },
+    {
+      "id": "dede-crianca",
+      "x": 1686,
+      "y": 206,
+      "escala": 1.07,
+      "ate": {
+        "fala": "dessa vez não",
+        "offset": 0.24,
+        "vez": 1,
+        "fim": false
+      }
+    },
+    {
+      "id": "debinha-crianca",
+      "x": 1658,
+      "y": 193,
+      "escala": 1.12,
+      "de": "o lugar da figura e a quantidade"
+    }
+  ],
+  "pecas": [
+    {
+      "arte": "clube-detetive-trem-cartao",
+      "id": "cartao",
+      "x": 440,
+      "y": 128,
+      "escala": 1,
+      "ate": {
+        "fala": "dessa vez não",
+        "offset": 0.24,
+        "vez": 1,
+        "fim": false
+      }
+    },
+    {
+      "arte": "clube-detetive-trem-pos-1",
+      "id": "pos-1",
+      "x": 507,
+      "y": 179,
+      "escala": 0.9,
+      "ate": {
+        "fala": "dessa vez não",
+        "offset": 0.24,
+        "vez": 1,
+        "fim": false
+      }
+    },
+    {
+      "arte": "clube-detetive-trem-fila-1",
+      "id": "fila-1",
+      "x": 642,
+      "y": 173,
+      "escala": 0.79,
+      "ate": {
+        "fala": "dessa vez não",
+        "offset": 0.24,
+        "vez": 1,
+        "fim": false
+      }
+    },
+    {
+      "arte": "clube-detetive-trem-pos-2",
+      "id": "pos-2",
+      "x": 507,
+      "y": 321,
+      "escala": 0.9,
+      "ate": {
+        "fala": "dessa vez não",
+        "offset": 0.24,
+        "vez": 1,
+        "fim": false
+      }
+    },
+    {
+      "arte": "clube-detetive-trem-fila-2",
+      "id": "fila-2",
+      "x": 642,
+      "y": 315,
+      "escala": 0.79,
+      "ate": {
+        "fala": "dessa vez não",
+        "offset": 0.24,
+        "vez": 1,
+        "fim": false
+      }
+    },
+    {
+      "arte": "clube-detetive-trem-pos-3",
+      "id": "pos-3",
+      "x": 507,
+      "y": 463,
+      "escala": 0.9,
+      "ate": {
+        "fala": "dessa vez não",
+        "offset": 0.24,
+        "vez": 1,
+        "fim": false
+      }
+    },
+    {
+      "arte": "clube-detetive-trem-fila-3",
+      "id": "fila-3",
+      "x": 642,
+      "y": 457,
+      "escala": 0.79,
+      "ate": {
+        "fala": "dessa vez não",
+        "offset": 0.24,
+        "vez": 1,
+        "fim": false
+      }
+    },
+    {
+      "arte": "clube-detetive-trem-pos-4",
+      "id": "pos-4",
+      "x": 507,
+      "y": 605,
+      "escala": 0.9,
+      "de": {
+        "fala": "de dois em dois",
+        "offset": 0.0,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": {
+        "fala": "dessa vez não",
+        "offset": 0.24,
+        "vez": 1,
+        "fim": false
+      }
+    },
+    {
+      "arte": "clube-detetive-trem-fila-4",
+      "id": "fila-4",
+      "x": 642,
+      "y": 599,
+      "escala": 0.79,
+      "de": {
+        "fala": "de dois em dois",
+        "offset": 0.0,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": {
+        "fala": "dessa vez não",
+        "offset": 0.24,
+        "vez": 1,
+        "fim": false
+      }
+    },
+    {
+      "arte": "clube-detetive-trem-pos-5",
+      "id": "pos-5",
+      "x": 507,
+      "y": 747,
+      "escala": 0.9,
+      "de": {
+        "fala": "de dois em dois",
+        "offset": 0.47,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": {
+        "fala": "dessa vez não",
+        "offset": 0.24,
+        "vez": 1,
+        "fim": false
+      }
+    },
+    {
+      "arte": "clube-detetive-trem-fila-5",
+      "id": "fila-5",
+      "x": 642,
+      "y": 741,
+      "escala": 0.79,
+      "de": {
+        "fala": "de dois em dois",
+        "offset": 0.47,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": {
+        "fala": "dessa vez não",
+        "offset": 0.24,
+        "vez": 1,
+        "fim": false
+      }
+    },
+    {
+      "arte": "clube-detetive-trem-ultima",
+      "id": "ultima",
+      "x": 475,
+      "y": 721,
+      "escala": 1,
+      "de": "essa tem cinco",
+      "ate": {
+        "fala": "dessa vez não",
+        "offset": 0.24,
+        "vez": 1,
+        "fim": false
+      }
+    },
+    {
+      "arte": "clube-detetive-trem-pergunta",
+      "id": "pergunta",
+      "x": 1324,
+      "y": 577,
+      "escala": 1,
+      "de": "essa tem cinco",
+      "ate": {
+        "fala": "dessa vez não",
+        "offset": 0.24,
+        "vez": 1,
+        "fim": false
+      }
+    },
+    {
+      "arte": "clube-detetive-trem-ampliada",
+      "id": "ampliada",
+      "x": 392,
+      "y": 230,
+      "escala": 1,
+      "de": {
+        "fala": "dessa vez não",
+        "offset": 0.24,
+        "vez": 1,
+        "fim": false
+      },
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-trem-pos-5",
+      "id": "lugar",
+      "x": 506,
+      "y": 375,
+      "escala": 1.23,
+      "de": {
+        "fala": "dessa vez não",
+        "offset": 0.24,
+        "vez": 1,
+        "fim": false
+      },
+      "seca": true,
+      "pulsar": [
+        "o número da figura",
+        {
+          "fala": "lugar cinco",
+          "offset": 0.32,
+          "vez": 1,
+          "fim": false
+        }
+      ]
+    },
+    {
+      "arte": "clube-detetive-trem-fila-5",
+      "id": "dez-blocos",
+      "x": 451,
+      "y": 544,
+      "escala": 1.02,
+      "de": {
+        "fala": "dessa vez não",
+        "offset": 0.24,
+        "vez": 1,
+        "fim": false
+      },
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-trem-duvida",
+      "id": "duvida",
+      "x": 1015,
+      "y": 371,
+      "escala": 1,
+      "de": "a quantidade de bloquinhos",
+      "ate": "dois quatro seis"
+    },
+    {
+      "arte": "clube-detetive-trem-par-0",
+      "id": "par-0",
+      "x": 459,
+      "y": 670,
+      "escala": 1,
+      "de": "dois quatro seis",
+      "ate": "o lugar da figura e a quantidade"
+    },
+    {
+      "arte": "clube-detetive-trem-par-1",
+      "id": "par-1",
+      "x": 663,
+      "y": 670,
+      "escala": 1,
+      "de": "quatro seis",
+      "ate": "o lugar da figura e a quantidade"
+    },
+    {
+      "arte": "clube-detetive-trem-par-2",
+      "id": "par-2",
+      "x": 867,
+      "y": 670,
+      "escala": 1,
+      "de": "seis oito",
+      "ate": "o lugar da figura e a quantidade"
+    },
+    {
+      "arte": "clube-detetive-trem-par-3",
+      "id": "par-3",
+      "x": 1071,
+      "y": 670,
+      "escala": 1,
+      "de": "oito dez",
+      "ate": "o lugar da figura e a quantidade"
+    },
+    {
+      "arte": "clube-detetive-trem-par-4",
+      "id": "par-4",
+      "x": 1275,
+      "y": 670,
+      "escala": 1,
+      "de": "dez a figura",
+      "ate": "o lugar da figura e a quantidade"
+    },
+    {
+      "arte": "clube-detetive-trem-dez",
+      "id": "dez",
+      "x": 949,
+      "y": 365,
+      "escala": 1,
+      "de": "a figura cinco tem",
+      "pulsar": [
+        {
+          "fala": "dez bloquinhos",
+          "offset": 0,
+          "vez": 2,
+          "fim": false
+        }
+      ]
+    }
+  ],
+  "camera": [
+    {
+      "alvo": "ampliada",
+      "plano": "detalhe",
+      "zoom": 1.38,
+      "centroX": 960,
+      "centroY": 515,
+      "entradaS": 0,
+      "saidaS": 0,
+      "de": {
+        "fala": "dessa vez não",
+        "offset": 0.27,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": "o lugar da figura e a quantidade",
+      "compor": [
+        {
+          "ids": ["helena", "dede-crianca", "debinha-crianca"],
+          "ocultar": true,
+          "firme": true
+        }
+      ]
+    }
+  ],
+  "gestos": [
+    {
+      "ator": "dede-crianca",
+      "em": "essa tem cinco",
+      "pose": "apresentar",
+      "segundos": 3.24,
+      "alvo": "fila-5"
+    },
+    {
+      "ator": "dede-crianca",
+      "em": "o dedé acertou",
+      "pose": "pensar",
+      "segundos": 1.08
+    },
+    {
+      "ator": "helena",
+      "em": "o dedé acertou",
+      "pose": "escuta",
+      "segundos": 0.92
+    },
+    {
+      "ator": "debinha-crianca",
+      "em": "o lugar da figura e a quantidade",
+      "pose": "apresentar",
+      "segundos": 2.53,
+      "alvo": "dez"
+    },
+    {
+      "ator": "helena",
+      "em": "diga em voz",
+      "pose": "escuta",
+      "segundos": 4.22
+    },
+    {
+      "ator": "debinha-crianca",
+      "em": {
+        "fala": "lugar cinco",
+        "offset": 0.32,
+        "vez": 1,
+        "fim": false
+      },
+      "pose": "comemorar",
+      "segundos": 1.72
+    }
+  ],
+  "situacoes": [
+    {
+      "acao": "A quinta figura recebe a pergunta.",
+      "ilustracao": "ultima"
+    },
+    {
+      "acao": "O número no círculo diz a posição.",
+      "ilustracao": "lugar"
+    },
+    {
+      "acao": "As cinco duplas totalizam dez vagões.",
+      "ilustracao": "par-4"
+    },
+    {
+      "acao": "Lugar cinco e dez bloquinhos lado a lado.",
+      "ilustracao": "dez"
+    }
+  ],
+  "dialogos": [
+    {
+      "ator": "dede-crianca",
+      "fala": "Essa tem cinco bloquinhos, porque é a figura cinco!",
+      "tomada": "fala-dede-exp-mat-12",
+      "retiming": [[0, 0], [2.64, 2.64], [2.88, 2.85], [3.12, 3.33], [3.52, 3.52]]
+    }
+  ],
+  "som": {
+    "ambiente": "jardim",
+    "volume": 0.38,
+    "efeitos": []
+  },
+  "tratamentoVoz": {
+    "sha256": "47763785b22200589f7071fee4a92ee8c96d40414b7770d66524d6d5c2dcdb2f",
+    "tempos": [
+      [6.5, 6.5],
+      [7.3, 7.05],
+      [7.4, 7.52],
+      [7.46, 7.94],
+      [8.11, 8.13],
+      [8.73, 8.84],
+      [9.61, 9.77],
+      [10.08, 10.08]
+    ],
+    "silenciar": [[9.29, 9.73]]
+  }
+}

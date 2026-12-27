@@ -56,6 +56,13 @@ export function Curso(dados: DadosDoCurso) {
   const alto = (
     <AltoDaPagina
       titulo={course.title}
+      tituloDeCurso={
+        faixa === 'faisca' && course.title.length > 24
+          ? course.title.length > 32
+            ? 'longo'
+            : 'medio'
+          : undefined
+      }
       frase={lugar}
       fala={[`${course.title}.`, course.subtitle ?? '']}
       voltar={voltar}
@@ -81,6 +88,7 @@ export function Curso(dados: DadosDoCurso) {
       modulos={modulos}
       partes={partes}
       capa={course.coverImageUrl}
+      area={naTrilha?.areaSlug ?? null}
       comecou={comecou}
       viewerId={dados.viewerId}
       vista={dados.vista}
@@ -100,7 +108,7 @@ export function Curso(dados: DadosDoCurso) {
           faixa={faixa}
           course={course}
           voltar={voltar}
-          lugar={lugar}
+          lugar={faixa === 'arquiteto' ? (naTrilha?.nome ?? null) : lugar}
           areaSlug={naTrilha?.areaSlug ?? null}
           agora={agora}
           partes={partes}
@@ -128,7 +136,9 @@ export function Curso(dados: DadosDoCurso) {
       ) : (
         lista
       )}
-      {jovem ? null : <Premios premios={premiosDoCurso(course)} terminou={!agora} />}
+      {jovem || (faixa === 'faisca' && agora) ? null : (
+        <Premios premios={premiosDoCurso(course)} terminou={!agora} />
+      )}
     </>
   )
 }

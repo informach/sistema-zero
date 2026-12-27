@@ -5,10 +5,18 @@ import {
   home,
   newFace,
 } from '@sistemazero/core/character-face'
-import { FaceChoices, FaceOptions, labels, type Tab } from '@sistemazero/ui/character-face'
+import {
+  FaceActions,
+  FaceChoices,
+  FaceOptions,
+  FaceSaveError,
+  labels,
+  type Tab,
+} from '@sistemazero/ui/character-face'
 import { useCreatorPresentation } from '@sistemazero/ui/creator-presentation'
+import { usePecasDoKids } from '@sistemazero/ui/kids'
 import { Dizer } from '@sistemazero/ui/kids/galeria'
-import { Check, Maximize2, RotateCcw, RotateCw, Smile, Trash2, X } from 'lucide-react'
+import { Maximize2, Minimize2, RotateCcw, RotateCw, Smile, X } from 'lucide-react'
 import { type JSX, type PointerEvent, useEffect, useId, useMemo, useRef, useState } from 'react'
 import { activeShapesOf, flattenActiveOf } from '../../core/assetEdit'
 import {
@@ -52,10 +60,12 @@ function FaceDialog({ asset, close }: { asset: AnimatedSpriteAsset; close: () =>
   const { editor } = useEditorStores()
   const animationId = useSession((s) => s.animationId)
   const frameIndex = useSession((s) => s.frameIndex)
+  const kids = usePecasDoKids()
   const band = useCreatorPresentation()?.band
   const young = band === 'faisca' || band === 'explorador'
   const [tab, select] = useState<Tab>('Estilos')
   const [emotion, test] = useState<Expression>('normal')
+  const [failed, setFailed] = useState<'remove' | 'save' | null>(null)
   const [face, set] = useState(() => asset.carinha ?? newFace())
 
   const { frameWidth: w, frameHeight: h } = asset
@@ -79,6 +89,7 @@ function FaceDialog({ asset, close }: { asset: AnimatedSpriteAsset; close: () =>
     if (next) updated.carinha = next
     else delete updated.carinha
     if (current.commit(updated)) close()
+    else if (kids) setFailed(next ? 'save' : 'remove')
   }
   function move(event: PointerEvent<HTMLButtonElement>) {
     const rect = event.currentTarget.getBoundingClientRect()
@@ -100,12 +111,15 @@ function FaceDialog({ asset, close }: { asset: AnimatedSpriteAsset; close: () =>
       ref={dialog}
       aria-labelledby={title}
       data-band={band}
+      data-kids={kids || undefined}
       className="pin-faces"
-      onCancel={close}
+      onCancel={(event) => {
+        if (event.target === event.currentTarget) close()
+      }}
       onKeyDown={(e) => e.stopPropagation()}
     >
       <header>
-        <Smile />
+        {(!kids || band === 'faisca') && <Smile />}
         <h2 id={title}>Carinhas</h2>
         {young && <Dizer frases={[hint]} />}
         <button type="button" aria-label="Fechar" onClick={close}>
@@ -140,41 +154,89 @@ function FaceDialog({ asset, close }: { asset: AnimatedSpriteAsset; close: () =>
               }}
             >
               {body}
+              {kids && tab !== 'Desenhar' && (
+                <span
+                  aria-hidden
+                  className="pf-guide"
+                  style={{
+                    left: `${face.x * 100}%`,
+                    top: `${face.y * 100}%`,
+                    width: `${(face.size * 100 * Math.min(w, h)) / w}%`,
+                    height: `${(face.size * 100 * Math.min(w, h)) / h}%`,
+                    transform: `translate(-50%, -50%) rotate(${face.angle}deg)`,
+                  }}
+                />
+              )}
               <img alt={`Prévia · ${labels[emotion]}`} src={faceUrl(face, emotion, w, h)} />
             </button>
           </div>
-          <div className="pf-tools">
-            <label title="Tamanho">
-              <Maximize2 size={18} />
-              <input
-                aria-label="Tamanho"
-                type="range"
-                min={8}
-                max={150}
-                value={Math.round(face.size * 100)}
-                onChange={(e) => set({ ...face, size: +e.target.value / 100 })}
-              />
-            </label>
-            <label title="Girar">
-              <RotateCw size={18} />
-              <input
-                aria-label="Girar"
-                type="range"
-                min={-180}
-                max={180}
-                value={face.angle}
-                onChange={(e) => set({ ...face, angle: +e.target.value })}
-              />
-            </label>
-            <button
-              type="button"
-              title="Centralizar e voltar ao tamanho inicial"
-              aria-label="Repor posição"
-              onClick={() => set({ ...face, ...home })}
-            >
-              <RotateCcw size={19} />
-            </button>
-          </div>
+          {kids && band === 'faisca' ? (
+            <div className="pf-steps">
+              <button
+                type="button"
+                disabled={face.size >= 1.5}
+                onClick={() => set({ ...face, size: Math.min(1.5, face.size + 0.08) })}
+              >
+                <Maximize2 size={20} />
+                Maior
+              </button>
+              <button
+                type="button"
+                disabled={face.size <= 0.08}
+                onClick={() => set({ ...face, size: Math.max(0.08, face.size - 0.08) })}
+              >
+                <Minimize2 size={20} />
+                Menor
+              </button>
+              <button
+                type="button"
+                onClick={() =>
+                  set({ ...face, angle: face.angle > 165 ? face.angle - 345 : face.angle + 15 })
+                }
+              >
+                <RotateCw size={20} />
+                Girar
+              </button>
+              <button type="button" onClick={() => set({ ...face, ...home })}>
+                <RotateCcw size={20} />
+                Repor posição
+              </button>
+            </div>
+          ) : (
+            <div className="pf-tools">
+              <label title="Tamanho">
+                {kids ? <span>Tamanho</span> : <Maximize2 size={18} />}
+                <input
+                  aria-label="Tamanho"
+                  type="range"
+                  min={8}
+                  max={150}
+                  value={Math.round(face.size * 100)}
+                  onChange={(e) => set({ ...face, size: +e.target.value / 100 })}
+                />
+              </label>
+              <label title="Girar">
+                {kids ? <span>Girar</span> : <RotateCw size={18} />}
+                <input
+                  aria-label="Girar"
+                  type="range"
+                  min={-180}
+                  max={180}
+                  value={face.angle}
+                  onChange={(e) => set({ ...face, angle: +e.target.value })}
+                />
+              </label>
+              <button
+                type="button"
+                title="Centralizar e voltar ao tamanho inicial"
+                aria-label="Repor posição"
+                onClick={() => set({ ...face, ...home })}
+              >
+                <RotateCcw size={19} />
+                {kids && <span>Repor posição</span>}
+              </button>
+            </div>
+          )}
           <FaceChoices face={face} emotion={emotion} test={test} band={band} />
         </section>
         <FaceOptions
@@ -187,21 +249,19 @@ function FaceDialog({ asset, close }: { asset: AnimatedSpriteAsset; close: () =>
           hint={hint}
         />
       </div>
-      <footer>
-        {asset.carinha && (
-          <button type="button" aria-label="Tirar carinha" onClick={() => save()}>
-            <Trash2 size={18} />
-            Tirar
-          </button>
-        )}
-        <button type="button" onClick={close}>
-          Agora não
-        </button>
-        <button type="button" className="pf-save" onClick={() => save(face)}>
-          <Check size={20} />
-          Pronto
-        </button>
-      </footer>
+      <FaceActions
+        band={band}
+        remove={asset.carinha ? () => save() : undefined}
+        close={close}
+        save={() => save(face)}
+      />
+      {failed && (
+        <FaceSaveError
+          band={band}
+          dismiss={() => setFailed(null)}
+          retry={() => save(failed === 'remove' ? undefined : face)}
+        />
+      )}
     </dialog>
   )
 }

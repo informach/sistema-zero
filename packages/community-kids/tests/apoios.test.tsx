@@ -82,6 +82,11 @@ test('Faísca: o Ouvir já vem ligado e a falha devolve a escolha', async () => 
     </PlatformSupports>,
   )
   fireEvent.click(view.getByRole('button', { name: 'Apoios' }))
+  expect(view.getAllByRole('switch')[0]).toBe(
+    view.getByRole('switch', { name: 'Botão para ouvir' }),
+  )
+  expect(view.getByRole('switch', { name: 'Palavras junto aos desenhos' })).toBeTruthy()
+  expect(view.queryByText('Os botões ficam maiores.')).toBeNull()
   expect(view.getByRole('switch', { name: 'Botão para ouvir' }).getAttribute('aria-checked')).toBe(
     'true',
   )

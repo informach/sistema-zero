@@ -138,6 +138,7 @@ test('as 24 jogadas passam no avaliador, incluindo os três ganhos e as três co
   for (const k of [0, 1, 2]) {
     expect(verify(4, 0, { picks: [k + 2, 1] })).toBe('passed')
     expect(verify(6, 2, { picks: [k, 1] })).toBe('passed')
+    expect(verify(6, 2, { picks: [k, 1], view: 1, seen: 3 })).toBe('passed')
   }
   expect(verify(0, 0, { list: [1, 2, 0] })).toBe('not_yet')
   expect(verify(1, 1, { marked: [0, 1, 3], picks: [6] })).toBe('not_yet')

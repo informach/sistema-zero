@@ -11,6 +11,7 @@ export type Quadro = {
   foco: number
   nota: string
   valores?: number[]
+  alertas?: readonly string[]
   base?: number
   robo?: number
   codigo?: string
@@ -128,6 +129,7 @@ export function simularPulso(c: Cenario, p: Plano): Quadro[] {
           i,
           {
             valores: [22, 30, 41],
+            alertas: [...alertas],
             limite,
             codigo: v + (b ? ' < ' : ' ≤ ') + limite + ' → ' + (avisar ? 'sim' : 'não'),
           },

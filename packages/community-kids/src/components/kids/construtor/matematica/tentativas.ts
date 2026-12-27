@@ -6,7 +6,10 @@ import {
   type RecordActivityInteractionCommand,
 } from '@sistemazero/core/activity-attempts'
 import { poseDasCelulas } from '@sistemazero/core/activity-pieces/montagem'
-import { createActivityPlayerApi } from '@sistemazero/member-shell/components/activity-library/activity-player-api'
+import {
+  ActivityRequestError,
+  createActivityPlayerApi,
+} from '@sistemazero/member-shell/components/activity-library/activity-player-api'
 import { sessionFetch as fetch } from '@sistemazero/member-shell/lib/session-fetch'
 import { oQueJaFez, pedir } from '../../bibliotecas/adiantado'
 import architectAdvanced from './arquiteto-avancado.json'
@@ -267,6 +270,15 @@ export function answerState(view: View, input: Answer, cases = basic): State {
       throw Error()
   }
 }
+/** Só uma resposta explícita do serviço pode encerrar a rodada. Falhas de rede admitem reenvio. */
+export function impedimentoDoJogo(erro: unknown) {
+  if (!(erro instanceof ActivityRequestError)) return null
+  if (erro.code === 'ACTIVITY_ACCESS_DENIED') return 'fechado'
+  if (erro.code === 'ACTIVITY_REVISION_WITHDRAWN' || erro.code === 'ACTIVITY_REVISION_NOT_CURRENT')
+    return 'mudou'
+  return null
+}
+
 export async function connect(library: string, items: readonly Item[], signal: AbortSignal) {
   const level = constructorLevel(items)
   const cases: typeof basic = level === 'basico' ? basic : catalogues[level]
@@ -300,7 +312,12 @@ export async function connect(library: string, items: readonly Item[], signal: A
       if (!item) return
       const attempt = opened.get(item.activityId)
       if (!attempt) return
-      const view = await api.get(attempt)
+      // Uma partida retirada não impede que o restante do mapa abra.
+      const view = await api.get(attempt).catch((erro: unknown) => {
+        if (impedimentoDoJogo(erro)) return null
+        throw erro
+      })
+      if (!view) return
       if (view.attempt.revisionId !== item.revisionId) return
       views.set(item.activityId, view)
       cases.forEach((_, n) => {
@@ -331,7 +348,14 @@ export async function connect(library: string, items: readonly Item[], signal: A
           origin: { kind: 'family_library', libraryLicenseId: license.libraryLicenseId },
         }),
       })
-      if (!response.ok) throw Error()
+      if (!response.ok) {
+        const code = (await response.json().catch(() => null))?.error?.code
+        throw new ActivityRequestError(
+          response.status,
+          typeof code === 'string' ? code : '',
+          'Não deu para abrir o jogo.',
+        )
+      }
       const body = await response.json()
       attempt = String(body.attempt.id)
       opened.set(item.activityId, attempt)
@@ -348,8 +372,7 @@ export async function connect(library: string, items: readonly Item[], signal: A
     if (
       view.attempt.libraryId !== library ||
       view.attempt.revisionId !== item.revisionId ||
-      view.attempt.sharedSessionId ||
-      view.revisionWithdrawn
+      view.attempt.sharedSessionId
     )
       throw Error()
     return view
@@ -359,6 +382,10 @@ export async function connect(library: string, items: readonly Item[], signal: A
     const item = catalog.get(keys[input.id] ?? '')
     if (!item || signal.aborted) throw Error()
     let view = await open(item)
+    // Uma revisão retirada que bloqueia execução é recusada pelo serviço (410). As demais
+    // continuam apenas na própria tentativa, na mesma edição e com o mesmo catálogo.
+    if (view.attempt.state === 'blocked_by_policy')
+      throw new ActivityRequestError(410, 'ACTIVITY_REVISION_WITHDRAWN', 'Jogo substituído.')
     const { id } = view.attempt
     if (view.attempt.state === 'paused') view = await api.resume(id, view.attempt.version)
     const { id: stepId, prior, interaction } = stepOf(view, input.id, cases)
@@ -510,6 +537,7 @@ export async function connect(library: string, items: readonly Item[], signal: A
     return {
       passed,
       feedback: labFeedback ?? result?.feedback,
+      novaVersao: view.revisionWithdrawn,
       lab: state.kind === 'lab' ? id : undefined,
     }
   }

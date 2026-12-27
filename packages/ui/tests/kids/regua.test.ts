@@ -1,6 +1,7 @@
 import { describe, expect, test } from 'bun:test'
 import { join } from 'node:path'
 import {
+  ACABAMENTOS,
   CORES,
   desde,
   ESTADOS,
@@ -20,6 +21,10 @@ describe('a régua das sete faixas', () => {
   test('o regua.css está em dia com o regua.ts (`bun run regua:gen`)', async () => {
     const noDisco = await Bun.file(join(import.meta.dir, '../../src/kids/regua.css')).text()
     expect(noDisco.replaceAll('\r\n', '\n')).toBe(reguaCss())
+  })
+
+  test('a janela usa o véu das propostas mesmo quando há outra janela atrás', () => {
+    expect(ACABAMENTOS['janela-veu']).toBe(ESTADOS.veu)
   })
 
   test('as cores com função são as do design system', async () => {

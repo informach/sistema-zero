@@ -14,7 +14,7 @@ afterAll(async () => {
   if (ligouOHappyDom) await GlobalRegistrator.unregister()
 })
 
-async function abrir(tier: FinanceEdition, progresso: object = {}, jogo = 1) {
+async function abrir(tier: FinanceEdition, progresso: object = {}, jogo = 1, level = 0) {
   const { mountFinance } = await import(
     '../src/components/activity-library/games/construtor-financeira/board.js'
   )
@@ -24,7 +24,7 @@ async function abrir(tier: FinanceEdition, progresso: object = {}, jogo = 1) {
     tier,
     screen: 'attempt',
     game: jogo,
-    level: 0,
+    level,
     progress: { done: {}, draft: {}, last: jogo, rounds: {}, ...progresso },
     speak: () => {},
     stop: () => {},
@@ -36,6 +36,7 @@ async function abrir(tier: FinanceEdition, progresso: object = {}, jogo = 1) {
     texto,
     naAbertura: () => !!raiz.querySelector('.kz-telinha'),
     titulo: () => texto('.kz-telinha .kz-nome'),
+    cor: () => raiz.querySelector('.kz-nomes-das-rodadas')?.getAttribute('style'),
     rodadas: () =>
       Array.from(raiz.querySelectorAll('.kz-nomes-das-rodadas li b'), (b) => liso(b.textContent)),
     toque: (acao: string) => raiz.querySelector<HTMLElement>(`[data-do="${acao}"]`)?.click(),
@@ -116,3 +117,83 @@ test('fechar uma tela antiga não muda a escala da tela atual', async () => {
   atual.abort()
   expect(escalaDoDinheiro()).toBe(1)
 })
+
+const fecharMes = ['Fechar o mês', 'Repartir o saldo', 'Uma conta mudou']
+for (const [tier, nomes] of [
+  ['basico', ['O caixa dos sucos', 'Outro dia de venda', 'Uma nota esquecida']],
+  ['inventor', ['O caixa de março', 'Os ingressos do clube', 'A conta de maio']],
+  ['arquiteto', fecharMes],
+  ['visionario', fecharMes],
+  ['realizador', fecharMes],
+] as const) {
+  test(`${tier} · a abertura do caixa mostra o assunto de cada rodada e a cor da matéria`, async () => {
+    const tela = await abrir(tier, {}, 4)
+    try {
+      expect(tela.rodadas()).toEqual([...nomes])
+      expect(tela.cor()).toContain('var(--kz-verde)')
+    } finally {
+      tela.fechar()
+    }
+  })
+}
+
+test('o caixa do festival refaz o extrato ao marcar e desmarcar recibos', async () => {
+  const tela = await abrir('inventor', {}, 4)
+  try {
+    tela.toque('endDemo')
+    const saldo = () => tela.texto('.extrato .saldo strong')
+    expect(saldo()).toBe('R$ 0')
+    tela.toque('flip:0')
+    tela.toque('flip:1')
+    expect(saldo()).toBe('R$ 170')
+    expect(tela.texto('.listaRecibos [aria-pressed=true]')).toContain('Entradas de março')
+    tela.toque('flip:1')
+    expect(saldo()).toBe('R$ 350')
+    tela.toque('flip:0')
+    expect(saldo()).toBe('R$ 0')
+  } finally {
+    tela.fechar()
+  }
+})
+
+for (const [tier, total, livre] of [
+  ['arquiteto', '150', '120'],
+  ['visionario', '750', '600'],
+  ['realizador', '1.500', '1.200'],
+] as const) {
+  test(`${tier} · o movimento mostra o total e só o saldo livre muda ao separar material`, async () => {
+    const tela = await abrir(tier, { done: { '4-0': 1 } }, 4, 1)
+    try {
+      expect(tela.texto('.movimento')).toContain(`Saldo do mês R$ ${total}`)
+      expect(tela.texto('.sumline')).toContain(`R$ ${total}`)
+      tela.toque('inc:0:1')
+      expect(tela.texto('.movimento')).toContain(`Saldo do mês R$ ${total}`)
+      expect(tela.texto('.sumline')).toContain(`R$ ${livre}`)
+    } finally {
+      tela.fechar()
+    }
+  })
+}
+
+for (const [tier, valor] of [
+  ['arquiteto', '242'],
+  ['visionario', '2.420'],
+  ['realizador', '968'],
+] as const) {
+  test(`${tier} · o gráfico acompanha o mês escolhido e usa a escala da atividade`, async () => {
+    const tela = await abrir(
+      tier,
+      { draft: { '10-0': { play: { values: [1], reason: -1, trials: [], guess: -1 } } } },
+      10,
+    )
+    try {
+      expect(tela.texto('.legendaJuros')).toBe(`Meta de R$ ${valor}`)
+      expect(tela.texto('.leituraJuros')).toContain('Base do mês 1')
+      tela.toque('inc:0:1')
+      expect(tela.texto('.leituraJuros')).toContain('Base do mês 2')
+      expect(tela.texto('.leituraJuros')).toContain(`Saldo final R$ ${valor}`)
+    } finally {
+      tela.fechar()
+    }
+  })
+}

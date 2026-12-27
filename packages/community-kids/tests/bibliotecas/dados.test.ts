@@ -10,7 +10,11 @@ import {
   partesDoMapa,
 } from '../../src/components/kids/bibliotecas/dados'
 import { andamentoDaTentativa } from '../../src/components/kids/bibliotecas/estrelas'
-import { jogoDoPar, juntarPares } from '../../src/components/kids/bibliotecas/mapa-das-missoes'
+import {
+  faltamParaOBau,
+  jogoDoPar,
+  juntarPares,
+} from '../../src/components/kids/bibliotecas/mapa-das-missoes'
 import { MAPAS } from '../../src/components/kids/bibliotecas/mapas'
 import { vizinhasDaBiblioteca } from '../../src/components/kids/bibliotecas/vizinhas'
 
@@ -175,6 +179,18 @@ describe('as paradas de dois jogos da Faísca', () => {
     expect(
       juntarPares({ jogos: dezessete({ 2: { estrelas: null } }), ultimo: null }).jogos[0],
     ).toMatchObject({ estrelas: null })
+  })
+
+  test('o baú indica as paradas pendentes, sem incluir a si próprio nem uma rodada em andamento', () => {
+    const jogos = dezessete().map((j, i) => ({ ...j, estrelas: i < 10 ? 3 : 0 }))
+    const faltam = () =>
+      faltamParaOBau(juntarPares({ jogos, ultimo: null }).jogos).map((j) => j.numero)
+    expect(faltam()).toEqual([6, 7, 8])
+    jogos[10] = { ...jogos[10]!, rodada: 1 }
+    jogos[12] = { ...jogos[12]!, estrelas: 3 }
+    expect(faltam()).toEqual([8])
+    jogos[14] = { ...jogos[14]!, estrelas: 3 }
+    expect(faltam()).toEqual([])
   })
 
   test('o toque abre o jogo que está no meio ou o primeiro que falta', () => {

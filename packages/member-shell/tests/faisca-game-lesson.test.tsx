@@ -7,6 +7,7 @@ import {
 } from '@sistemazero/core/learning'
 import { renderToStaticMarkup } from 'react-dom/server'
 import { InteractiveLessonBlock } from '../src/components/learning-activity'
+import { partirSecao } from '../src/lib/lesson-split'
 
 /** O "Faça você" das aulas da Faísca: dois momentos do jogo da Faísca dentro da aula. */
 function rodada(start: number, options: number[], answer: number) {
@@ -52,6 +53,16 @@ function marcacao(content: unknown) {
 }
 
 describe('o jogo da Faísca dentro da aula', () => {
+  test('separa o vídeo e o jogo quando há os dois, sem criar uma coluna vazia na atividade avulsa', () => {
+    const video = { id: 'video', kind: 'video' }
+    const jogo = { id: 'faca', kind: 'interactive', content: publicInteractiveBlock(completo) }
+    expect(partirSecao({ blocks: [video, jogo] })).toEqual({
+      contentIds: ['video'],
+      toolIds: ['faca'],
+      podeDividir: true,
+    })
+    expect(partirSecao({ blocks: [jogo] }).podeDividir).toBe(false)
+  })
   test('mostra o primeiro momento com a barra dos dois momentos e o Rever', () => {
     const html = marcacao(publicInteractiveBlock(completo))
     expect(html).toContain('data-chip="faisca-game"')
@@ -64,6 +75,44 @@ describe('o jogo da Faísca dentro da aula', () => {
     // Sem o botão genérico de conferir: a rodada confere sozinha, como na biblioteca.
     expect(html).not.toContain('Conferir minha descoberta')
     expect(html).not.toContain('Gabarito secreto!')
+  })
+
+  test('a mesa da Faísca identifica os quatro ninhos vazios e mantém os alvos de arrastar', () => {
+    const html = marcacao(
+      publicInteractiveBlock({
+        ...completo,
+        activity: {
+          type: 'faisca-game',
+          momentos: [
+            {
+              key: 'como-no-video',
+              title: 'Como no vídeo',
+              interaction: {
+                version: 1,
+                kind: 'faisca_game',
+                prompt: 'Leve cada passarinho para um ninho.',
+                hints: ['Leve um de cada vez.'],
+                config: {
+                  mechanic: 'ninhos',
+                  birds: 4,
+                  nests: 4,
+                  question: 'nos_ninhos',
+                  options: [3, 4, 5],
+                },
+                solution: { mechanic: 'ninhos', answer: 4, explanation: 'Um para cada ninho.' },
+              },
+            },
+          ],
+        },
+      }),
+    )
+    expect(html).toContain('data-ninhos="4"')
+    expect(html).toContain('data-ninhos-aula')
+    expect(html).toContain('Conferir')
+    expect(html).toContain('Recomeçar')
+    expect(html.match(/data-ocupado="false"/g)).toHaveLength(4)
+    for (let i = 0; i < 4; i++) expect(html).toContain(`data-fg-drop="ninho-${i}"`)
+    expect(html).toContain('data-fg-drop="chao"')
   })
 
   test('o bloco com a solução não chega ao player', () => {

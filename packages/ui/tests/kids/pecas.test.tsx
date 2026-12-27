@@ -546,10 +546,10 @@ describe('Apoios', () => {
   test('a voz lê as mesmas quatro opções que a janela mostra', () => {
     expect(falaDosApoios('faisca')).toEqual([
       'Apoios.',
+      'Botão para ouvir: O Zappy lê para você.',
       'Botões maiores: Os botões ficam maiores.',
       'Menos movimento: As coisas param de mexer.',
-      'Palavras junto aos ícones: O nome aparece embaixo das figuras.',
-      'Botão para ouvir: O Zappy lê para você.',
+      'Palavras junto aos desenhos: O nome aparece embaixo das figuras.',
     ])
     expect(falaDosApoios('explorador')[0]).toBe('Para ficar mais fácil.')
     expect(falaDosApoios('arquiteto')[1]).toContain('Aumenta botões')

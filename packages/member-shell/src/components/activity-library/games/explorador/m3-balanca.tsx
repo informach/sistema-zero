@@ -5,6 +5,7 @@ import {
   exploradorPesosCubes,
   exploradorPesosOpen,
 } from '@sistemazero/core/activity-games/explorador/m3'
+import { ArrowDown, Box } from 'lucide-react'
 import { type CSSProperties, type ReactNode, useState } from 'react'
 import { cn } from '../../../../lib/cn'
 import { useFaiscaDrag } from '../faisca-game-kit'
@@ -109,6 +110,90 @@ const LARGO: Geo = {
   statusDy: 44,
   statusFonte: 28,
 }
+// A balança de mesa da rodada dos sacos. A 600 px o alvo ainda tem mais de 44 px.
+const MESA: Geo = {
+  ...LARGO,
+  W: 760,
+  H: 354,
+  px: 380,
+  py: 20,
+  braco: 200,
+  fundo: 180,
+  prato: 300,
+  cubo: 58,
+  passo: 60,
+  dirX: -149,
+  esqX: 68,
+  escX: -118,
+  saco: [90, 102],
+  sacoPasso: 92,
+  mini: 16,
+  miniPasso: [19, 18],
+  miniDx: 27,
+  miniDy: 27,
+}
+
+function BalancaDeMesa({ g, ang }: Readonly<{ g: Geo; ang: number }>) {
+  const fator = g.prato / 360
+  const y = g.py + g.fundo + 64 * fator
+  const altura = g.H - y
+  return (
+    <svg
+      width={g.W}
+      height={g.H}
+      viewBox={`0 0 ${g.W} ${g.H}`}
+      aria-hidden="true"
+      style={{ position: 'absolute', inset: 0 }}
+    >
+      <g transform={`translate(${g.px} ${y})`}>
+        <path d={`M0 -4 L${altura * 0.58} ${altura * 0.86}H${-altura * 0.58}Z`} fill="#46536e" />
+        <rect
+          x={-altura}
+          y={altura * 0.8}
+          width={2 * altura}
+          height={altura * 0.2}
+          rx={altura * 0.1}
+          fill="#26324c"
+        />
+        <path
+          d={`M${-g.braco} 0H${g.braco}`}
+          stroke="#46536e"
+          strokeWidth={22 * fator}
+          strokeLinecap="round"
+          style={{ transform: `rotate(${ang}deg)`, transition: 'transform .45s ease' }}
+        />
+        {[-1, 1].map((lado) => (
+          <g
+            key={lado}
+            style={{
+              transform: `translate(${lado * g.braco}px, ${lado * g.braco * Math.sin((ang * Math.PI) / 180)}px)`,
+              transition: 'transform .45s ease',
+            }}
+          >
+            <g transform={`scale(${fator})`}>
+              <path d="M0 0V-26" stroke="#46536e" strokeWidth="18" strokeLinecap="round" />
+              <path
+                d="M-172 -58h344q-6 44 -56 44h-232q-50 0 -56 -44z"
+                fill={ang === 0 ? '#1b5cf3' : '#b85c00'}
+              />
+              <rect
+                x="-180"
+                y="-64"
+                width="360"
+                height="14"
+                rx="7"
+                fill={ang === 0 ? '#6e9bff' : '#ffab4f'}
+              />
+            </g>
+          </g>
+        ))}
+        <circle r={21 * fator} fill="#ffc02e" />
+        <circle r={9 * fator} fill="#b98100" />
+      </g>
+    </svg>
+  )
+}
+
 function retrato(config: Config): Geo {
   const direita =
     config.stage === 'desenho' ? (config.basket ?? 0) : Math.max(config.rightCubes ?? 0, 1)
@@ -180,6 +265,14 @@ export function CuboM3({ size = CUBO }: Readonly<{ size?: number }>) {
     </svg>
   )
 }
+function CuboDaMesa({ size }: Readonly<{ size: number }>) {
+  return (
+    <svg width={size} height={size} viewBox="0 0 38 38" aria-hidden="true">
+      <rect x="3" y="3" width="32" height="34" rx="6" fill="#ffb02e" />
+      <rect x="3" y="3" width="32" height="8" rx="4" fill="#ffd27a" />
+    </svg>
+  )
+}
 function Fantasma({ size = CUBO }: Readonly<{ size?: number }>) {
   return (
     <svg width={size} height={size} viewBox="0 0 56 56" aria-hidden="true">
@@ -220,33 +313,29 @@ function Saco({ aberto, w = 116, h = 138 }: Readonly<{ aberto: boolean; w?: numb
           />
         </>
       ) : (
-        <>
+        <g transform="translate(50 114) scale(.94)">
           <path
-            d="M22 44 Q 4 112 50 116 Q 96 112 78 44 Z"
-            fill="#d9a066"
-            stroke="#7a4f22"
-            strokeWidth="3.5"
-            strokeLinejoin="round"
+            d="M-44 0C-66 -50 -44 -82 -20 -90H20C44 -82 66 -50 44 0Q0 8 -44 0z"
+            fill="#d9a766"
           />
-          <path
-            d="M34 44 L 28 16 Q 50 26 72 16 L 66 44 Z"
-            fill="#c98f55"
-            stroke="#7a4f22"
-            strokeWidth="3.5"
-            strokeLinejoin="round"
-          />
-          <path d="M30 44 H 70" stroke={M3_COR.ilha} strokeWidth="6" strokeLinecap="round" />
+          <path d="M20 -90C44 -82 66 -50 44 0Q34 2 22 3C40 -40 34 -74 8 -90z" fill="#c48f4c" />
+          <path d="M-22 -92Q0 -120 22 -92z" fill="#e6bd85" />
+          <rect x="-24" y="-98" width="48" height="12" rx="6" fill="#a5662a" />
+          <circle cx="0" cy="-42" r="22" fill="#fff6e2" />
           <text
-            x="50"
-            y="92"
+            x="0"
+            y="-32"
             textAnchor="middle"
-            style={{ fontFamily: M3_TEXTO.fontFamily, fontWeight: 800, fontSize: 34, fill: '#fff' }}
-            stroke="#0f1a33"
-            strokeWidth="1.5"
+            style={{
+              fontFamily: M3_TEXTO.fontFamily,
+              fontWeight: 800,
+              fontSize: 28,
+              fill: '#7a4a21',
+            }}
           >
             ?
           </text>
-        </>
+        </g>
       )}
     </svg>
   )
@@ -331,6 +420,14 @@ export function PesosGame({
   const total = exploradorPesosCubes(config, play)
   const usados = play.fill.reduce((a, b) => a + b, 0)
   const [t0, t1] = play.taken
+  const retirados =
+    t0 !== t1
+      ? `Saíram ${t0} ≠ ${t1}`
+      : t0 === 0
+        ? 'Nenhum saiu ainda'
+        : t0 === 1
+          ? 'Saiu 1 de cada lado'
+          : `Saíram ${t0} de cada lado`
   const esquerda = (config.leftCubes ?? 0) - t0
   const direita = (config.rightCubes ?? 0) - t1
   const fora = t0 > t1 ? 'L' : t1 > t0 ? 'R' : null
@@ -453,6 +550,13 @@ export function PesosGame({
   )
 
   // ── O desenho (com as medidas do canvas, ou em retrato) ──
+  const mesa =
+    config.stage === 'objeto' &&
+    config.hidden === 'saco' &&
+    config.count <= 2 &&
+    (config.leftCubes ?? 0) <= 3 &&
+    (config.rightCubes ?? 0) <= 15
+  const Cubo = mesa ? CuboDaMesa : CuboM3
   const status = dif === 0
   const desenhar = (g: Geo) => {
     const dy = g.braco * Math.sin((ang * Math.PI) / 180)
@@ -609,7 +713,7 @@ export function PesosGame({
           prato.L - g.passo * (k + 1),
           g.cubo,
           g.cubo,
-          <CuboM3 size={g.cubo} />,
+          <Cubo size={g.cubo} />,
           {
             label: 'Cubo da esquerda',
             onTap: () => tirarUm('L'),
@@ -621,7 +725,7 @@ export function PesosGame({
         const fantasma = k >= direita - fantasmas
         if (fantasma) peca(`d${k}`, p.x, p.y, g.cubo, g.cubo, <Fantasma size={g.cubo} />)
         else
-          peca(`d${k}`, p.x, p.y, g.cubo, g.cubo, <CuboM3 size={g.cubo} />, {
+          peca(`d${k}`, p.x, p.y, g.cubo, g.cubo, <Cubo size={g.cubo} />, {
             label: 'Cubo da direita',
             onTap: aberto
               ? () => onSay(`Toque ${nome.num} para pôr um cubo dentro.`)
@@ -634,103 +738,109 @@ export function PesosGame({
     const esc = g.prato / 320
     return (
       <M3Quadro largura={g.W} altura={g.H} className="mx-auto">
-        <svg
-          aria-hidden="true"
-          width={g.W}
-          height={g.H}
-          viewBox={`0 0 ${g.W} ${g.H}`}
-          style={{ position: 'absolute', inset: 0 }}
-        >
-          <path
-            d={`M${g.px} ${g.py + 10} L ${g.px} ${g.posteFim}`}
-            stroke={M3_COR.escura}
-            strokeWidth={g.poste}
-            strokeLinecap="round"
-          />
-          <path
-            d={`M${g.px - g.baseMeia[0]} ${g.baseY[1]} L ${g.px + g.baseMeia[0]} ${g.baseY[1]} L ${g.px + g.baseMeia[1]} ${g.baseY[0]} L ${g.px - g.baseMeia[1]} ${g.baseY[0]} Z`}
-            style={{ fill: M3_COR.escura }}
-          />
-        </svg>
-        {(['L', 'R'] as const).map((lado) => (
-          <div
-            key={lado}
-            aria-hidden="true"
-            data-fg-drop={lado === 'R' && config.stage === 'desenho' ? 'prato' : undefined}
-            style={{
-              position: 'absolute',
-              left: ponta[lado].x - g.prato / 2,
-              top: ponta[lado].y,
-              width: g.prato,
-              height: g.fundo + 22,
-              zIndex: 5,
-              transition: 'left .45s ease, top .45s ease',
-            }}
-          >
+        {mesa ? (
+          <BalancaDeMesa g={g} ang={ang} />
+        ) : (
+          <>
             <svg
-              width={g.prato}
-              height={g.fundo + 22}
-              viewBox={`0 0 ${g.prato} ${g.fundo + 22}`}
               aria-hidden="true"
+              width={g.W}
+              height={g.H}
+              viewBox={`0 0 ${g.W} ${g.H}`}
+              style={{ position: 'absolute', inset: 0 }}
             >
               <path
-                d={`M${g.prato / 2} 0 L ${12 * esc} ${g.fundo} M${g.prato / 2} 0 L ${g.prato - 12 * esc} ${g.fundo}`}
-                stroke="#8b6cc4"
-                strokeWidth={esc < 1 ? 3 : 4}
-              />
-              <path
-                d={`M0 ${g.fundo} Q ${g.prato / 2} ${g.fundo + 40 * esc} ${g.prato} ${g.fundo} Z`}
-                style={{ fill: M3_COR.lilas }}
-              />
-              <path
-                d={`M0 ${g.fundo} L ${g.prato} ${g.fundo}`}
+                d={`M${g.px} ${g.py + 10} L ${g.px} ${g.posteFim}`}
                 stroke={M3_COR.escura}
-                strokeWidth={esc < 1 ? 5 : 7}
+                strokeWidth={g.poste}
                 strokeLinecap="round"
               />
+              <path
+                d={`M${g.px - g.baseMeia[0]} ${g.baseY[1]} L ${g.px + g.baseMeia[0]} ${g.baseY[1]} L ${g.px + g.baseMeia[1]} ${g.baseY[0]} L ${g.px - g.baseMeia[1]} ${g.baseY[0]} Z`}
+                style={{ fill: M3_COR.escura }}
+              />
             </svg>
-          </div>
-        ))}
-        <div
-          aria-hidden="true"
-          style={{
-            position: 'absolute',
-            left: g.px - g.bracoMeio,
-            top: g.py - g.bracoAltura / 2,
-            width: 2 * g.bracoMeio,
-            height: g.bracoAltura,
-            borderRadius: g.bracoAltura / 2,
-            background: '#8b6cc4',
-            boxShadow: `inset 0 -${Math.round(g.bracoAltura / 3.6)}px 0 #6b4f9e`,
-            transform: `rotate(${ang.toFixed(1)}deg)`,
-            transition: 'transform .45s ease',
-            zIndex: 6,
-          }}
-        />
-        <span
-          aria-hidden="true"
-          style={{
-            position: 'absolute',
-            left: g.px - g.pivo / 2,
-            top: g.py - g.pivo / 2,
-            width: g.pivo,
-            height: g.pivo,
-            borderRadius: '50%',
-            background: M3_COR.amarelo,
-            border: `${g.pivo > 20 ? 4 : 3}px solid ${M3_COR.amareloEscuro}`,
-            boxSizing: 'border-box',
-            zIndex: 7,
-          }}
-        />
+            {(['L', 'R'] as const).map((lado) => (
+              <div
+                key={lado}
+                aria-hidden="true"
+                data-fg-drop={lado === 'R' && config.stage === 'desenho' ? 'prato' : undefined}
+                style={{
+                  position: 'absolute',
+                  left: ponta[lado].x - g.prato / 2,
+                  top: ponta[lado].y,
+                  width: g.prato,
+                  height: g.fundo + 22,
+                  zIndex: 5,
+                  transition: 'left .45s ease, top .45s ease',
+                }}
+              >
+                <svg
+                  width={g.prato}
+                  height={g.fundo + 22}
+                  viewBox={`0 0 ${g.prato} ${g.fundo + 22}`}
+                  aria-hidden="true"
+                >
+                  <path
+                    d={`M${g.prato / 2} 0 L ${12 * esc} ${g.fundo} M${g.prato / 2} 0 L ${g.prato - 12 * esc} ${g.fundo}`}
+                    stroke="#8b6cc4"
+                    strokeWidth={esc < 1 ? 3 : 4}
+                  />
+                  <path
+                    d={`M0 ${g.fundo} Q ${g.prato / 2} ${g.fundo + 40 * esc} ${g.prato} ${g.fundo} Z`}
+                    style={{ fill: M3_COR.lilas }}
+                  />
+                  <path
+                    d={`M0 ${g.fundo} L ${g.prato} ${g.fundo}`}
+                    stroke={M3_COR.escura}
+                    strokeWidth={esc < 1 ? 5 : 7}
+                    strokeLinecap="round"
+                  />
+                </svg>
+              </div>
+            ))}
+            <div
+              aria-hidden="true"
+              style={{
+                position: 'absolute',
+                left: g.px - g.bracoMeio,
+                top: g.py - g.bracoAltura / 2,
+                width: 2 * g.bracoMeio,
+                height: g.bracoAltura,
+                borderRadius: g.bracoAltura / 2,
+                background: '#8b6cc4',
+                boxShadow: `inset 0 -${Math.round(g.bracoAltura / 3.6)}px 0 #6b4f9e`,
+                transform: `rotate(${ang.toFixed(1)}deg)`,
+                transition: 'transform .45s ease',
+                zIndex: 6,
+              }}
+            />
+            <span
+              aria-hidden="true"
+              style={{
+                position: 'absolute',
+                left: g.px - g.pivo / 2,
+                top: g.py - g.pivo / 2,
+                width: g.pivo,
+                height: g.pivo,
+                borderRadius: '50%',
+                background: M3_COR.amarelo,
+                border: `${g.pivo > 20 ? 4 : 3}px solid ${M3_COR.amareloEscuro}`,
+                boxSizing: 'border-box',
+                zIndex: 7,
+              }}
+            />
+          </>
+        )}
         <span
           role="status"
-          className={cn(tremendo('balanca') && 'fg-wrong')}
+          className={cn(mesa && 'sr-only', tremendo('balanca') && 'fg-wrong')}
           style={{
             ...M3_TEXTO,
             position: 'absolute',
             left: g.px - 100,
             top: g.py - g.statusDy,
-            width: 200,
+            width: mesa ? 1 : 200,
             textAlign: 'center',
             fontSize: g.statusFonte,
             color: status ? M3_COR.verdeEscuro : M3_COR.vermelho,
@@ -743,16 +853,23 @@ export function PesosGame({
       </M3Quadro>
     )
   }
+  const vertical = retrato(config)
   const balanca = (
     <>
-      <div className="w-full min-w-0 @max-[599px]/m3:hidden">{desenhar(LARGO)}</div>
+      <div className="w-full min-w-0 @max-[599px]/m3:hidden">{desenhar(mesa ? MESA : LARGO)}</div>
       <div className="hidden w-full @max-[599px]/m3:block" data-m3-retrato="">
-        {desenhar(retrato(config))}
+        {desenhar(mesa ? { ...vertical, H: vertical.H + 40 } : vertical)}
       </div>
     </>
   )
 
   // ── Embaixo da balança ──
+  const selo = (
+    <span role="status" className="kz-selo" style={{ background: '#fff', color: 'var(--sz-ink)' }}>
+      <Box size={22} aria-hidden="true" />
+      {retirados}
+    </span>
+  )
   let baixo: ReactNode = null
   if (config.stage === 'objeto' && !aberto) {
     const bandeja = (lado: 'L' | 'R') => (
@@ -768,21 +885,19 @@ export function PesosGame({
         <div
           className={cn(
             'grid h-20 w-[104px] place-items-center rounded-[22px] bg-white @max-[599px]/m3:h-16 @max-[599px]/m3:w-[72px]',
-            fora === lado && tremendo('balanca') && 'fg-wrong',
+            tremendo('balanca') && 'fg-wrong',
           )}
           style={{ boxShadow: `inset 0 0 0 3px ${M3_COR.lilas}` }}
         >
-          {fora === lado ? (
-            <button
-              type="button"
-              aria-label="Cubo fora da balança, toque para devolver"
-              disabled={disabled}
-              onClick={devolver}
-              className="grid size-16 place-items-center rounded-2xl border-0 bg-transparent p-0 @max-[599px]/m3:size-14"
-            >
-              <CuboM3 />
-            </button>
-          ) : null}
+          <button
+            type="button"
+            aria-label="Cubo fora da balança, toque para devolver"
+            disabled={disabled}
+            onClick={devolver}
+            className="grid size-16 place-items-center rounded-2xl border-0 bg-transparent p-0 @max-[599px]/m3:size-14"
+          >
+            <Cubo size={CUBO} />
+          </button>
         </div>
       </div>
     )
@@ -791,53 +906,26 @@ export function PesosGame({
         className="grid w-full grid-cols-[auto_minmax(0,1fr)_auto] items-end gap-3"
         style={{ maxWidth: LARGO.W }}
       >
-        {bandeja('L')}
-        <div className="flex justify-center">
+        {fora === 'L' ? bandeja('L') : <span />}
+        <div className="flex flex-wrap items-center justify-center gap-3">
           <M3Botao
-            label="Tirar dos dois"
+            label="Tirar dos dois lados"
             onClick={tirarDois}
             disabled={disabled}
-            tom="cheio"
-            className="min-h-[76px] flex-wrap"
+            style={{ fontSize: 'clamp(17px, 3.4cqi, 24px)' }}
+            className="min-h-14 flex-wrap px-4"
           >
-            <svg
-              width="54"
-              height="36"
-              viewBox="0 0 54 36"
+            <ArrowDown
+              className="hidden @[440px]/m3:block"
+              size={28}
+              strokeWidth={3}
               aria-hidden="true"
-              className="hidden @[520px]/m3:block"
-            >
-              <rect
-                x="2"
-                y="6"
-                width="22"
-                height="22"
-                rx="5"
-                fill="#ffc02e"
-                stroke="#0f1a33"
-                strokeWidth="2.5"
-              />
-              <rect
-                x="30"
-                y="6"
-                width="22"
-                height="22"
-                rx="5"
-                fill="#ffc02e"
-                stroke="#0f1a33"
-                strokeWidth="2.5"
-              />
-              <path
-                d="M6 32 L 20 2 M34 32 L 48 2"
-                stroke="#cf3f36"
-                strokeWidth="3.5"
-                strokeLinecap="round"
-              />
-            </svg>
-            Tirar dos dois
+            />
+            Tirar dos dois lados
           </M3Botao>
+          {selo}
         </div>
-        {bandeja('R')}
+        {fora === 'R' ? bandeja('R') : <span />}
       </div>
     )
   } else if (config.stage === 'desenho') {
@@ -955,7 +1043,7 @@ export function PesosGame({
   }
 
   return (
-    <M3Cena>
+    <M3Cena sobreCenario={mesa}>
       {/* Na tela larga, a dica e a cesta ficam ao lado da balança: embaixo, tudo encolhia para caber. */}
       <div
         className={cn(
@@ -965,6 +1053,7 @@ export function PesosGame({
       >
         {balanca}
         {baixo}
+        {config.stage === 'objeto' && aberto ? selo : null}
       </div>
     </M3Cena>
   )

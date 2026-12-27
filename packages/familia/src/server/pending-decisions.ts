@@ -1,4 +1,5 @@
 import 'server-only'
+import { createGuardianAccess } from '@sistemazero/member-shell/routes/multiplayer-guardian-access'
 import { attentionItems } from '@/app/(app)/minha-familia/_components/attention-list'
 import {
   parentDirectoryEnrichmentTargets,
@@ -23,6 +24,7 @@ import {
 import { multiplayerControlsOffered } from '@/server/multiplayer-controls'
 import { readParentLearnerDirectory } from '@/server/parent-learner-directory'
 import { getSession } from '@/server/session'
+import { shell } from '@/server/shell-context'
 
 /** Os aparelhos de cada filho que pedem uma decisão, na frase da área da família. */
 export async function aparelhosPendentes(
@@ -94,7 +96,7 @@ export async function readPendingDecisions(request: Request): Promise<PendingDec
   const children = criancas.map((child) => ({ id: child.id, name: child.name }))
   const now = Date.now()
   const jogos = multiplayerControlsOffered()
-    ? (await import('@/server/shell')).shell.routes.multiplayer.guardianAdmissions.GET
+    ? createGuardianAccess(shell).guardianAdmissions.GET
     : null
   const [aparelhos, ...porFilho] = await Promise.all([
     aparelhosPendentes(children).catch(() => []),

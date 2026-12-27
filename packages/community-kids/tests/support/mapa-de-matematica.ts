@@ -46,12 +46,14 @@ export function abrirMapa(
   document.documentElement.dataset.band = faixaDaMatematica(nivel)
   document.body.innerHTML = lido('tela.html')
   const ouvintes: ((evento: unknown) => void)[] = []
+  const aoRedimensionar: ((evento: unknown) => void)[] = []
   const plataforma = {}
   const janela = Object.assign(Object.create(window), {
     parent: plataforma,
     innerWidth: 1366,
     addEventListener: (tipo: string, ouvinte: (evento: unknown) => void) => {
       if (tipo === 'message') ouvintes.push(ouvinte)
+      if (tipo === 'resize') aoRedimensionar.push(ouvinte)
     },
   })
   // O navegador deixa chamar pelo nome o que tem `id`, e `window` é a própria janela do jogo.
@@ -86,6 +88,10 @@ export function abrirMapa(
   return {
     correr,
     recados,
+    redimensionar: (largura: number) => {
+      janela.innerWidth = largura
+      for (const ouvir of aoRedimensionar) ouvir(new Event('resize'))
+    },
     /** O que a plataforma diz depois da primeira mensagem. */
     dizer: (data: Record<string, unknown>) => porta.onmessage?.({ data }),
   }

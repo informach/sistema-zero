@@ -2,8 +2,7 @@
 
 import { applyCatalogSort } from '@sistemazero/member-shell/lib/catalog-sort'
 import { BookOpen, Search, SearchX } from 'lucide-react'
-import { useRouter, useSearchParams } from 'next/navigation'
-import { useCallback, useEffect, useMemo, useState } from 'react'
+import { useCallback, useMemo, useState } from 'react'
 import { PageBand, PageBody, type PartTone } from '@/components/community/page'
 import {
   AcaoDoCurso,
@@ -25,13 +24,12 @@ import {
   cursosParaVoce,
   type FiltroDeAcesso,
   filtrarPorAcesso,
-  filtroDeAcesso,
-  ordemDosCursos,
+  filtrarPorBusca,
   tonsDosCursos,
 } from '@/lib/aprender-cursos'
 import { cn } from '@/lib/cn'
 import { type LearnCourse, savedShelf } from '@/lib/learn-shelves'
-import { useCatalogFilters } from '@/lib/use-catalog-filters'
+import { useFiltrosDosCursos } from '@/lib/use-catalog-filters'
 
 const FILTROS: readonly { value: FiltroDeAcesso; label: string }[] = [
   { value: 'todos', label: 'Todos' },
@@ -44,19 +42,11 @@ const FILTROS: readonly { value: FiltroDeAcesso; label: string }[] = [
  * abas, "Continue assistindo" (o curso largo com a anotação e o da coluna), "Meus cursos"
  * em capas, "Trilhas para você", "Minha lista" e "A trilha das crianças" lado a lado e a tabela
  * "Todos os cursos" com os filtros em linha. A busca, o acesso e a ordem moram na URL
- * (`?q=&acesso=&ordem=`, o hook `useCatalogFilters`); com uma busca, os blocos de cima saem e fica
+ * (`?q=&acesso=&ordem=`, o hook `useFiltrosDosCursos`); com uma busca, os blocos de cima saem e fica
  * a tabela. A falha de cada leitura aparece no lugar dela, nunca como lista vazia.
  */
 export function LearnCatalog({ data }: { data: AprenderData }) {
-  const searchParams = useSearchParams()
-  const router = useRouter()
-  // O endereço de antes da "Minha lista" (`?aba=minha-lista`, o "Ver tudo" do Início) vira o
-  // filtro "Na minha lista" da tabela.
-  const abaAntiga = searchParams.get('aba') === 'minha-lista' && !searchParams.get('acesso')
-  useEffect(() => {
-    if (abaAntiga) router.replace('/aprender?acesso=lista#todos-os-cursos', { scroll: false })
-  }, [abaAntiga, router])
-  const { filters, filtered, setFilter, clearFilters } = useCatalogFilters(data.courses)
+  const { pronto, q, acesso, ordem, setFilter, clearFilters } = useFiltrosDosCursos()
   const [savedIds, setSavedIds] = useState<string[]>(() =>
     (data.saved ?? []).map((ref) => ref.courseId),
   )
@@ -77,13 +67,11 @@ export function LearnCatalog({ data }: { data: AprenderData }) {
       ),
     [savedIds, data.courses],
   )
-  const acesso = filtroDeAcesso(searchParams.get('acesso'), searchParams.get('aba'))
-  const ordem = ordemDosCursos(searchParams.get('ordem'))
-  const linhas = useMemo(
-    () => applyCatalogSort(filtrarPorAcesso(filtered, acesso, salvos), ordem),
-    [filtered, acesso, salvos, ordem],
-  )
-  const busca = filters.q.trim()
+  const busca = q.trim()
+  const linhas = useMemo(() => {
+    const visiveis = filtrarPorAcesso(data.courses, acesso, salvos)
+    return applyCatalogSort(filtrarPorBusca(visiveis, busca), ordem)
+  }, [data.courses, acesso, salvos, busca, ordem])
   const vazio = data.catalogo === 'ok' && data.paraResponsaveis === 'ok' && !data.courses.length
 
   return (
@@ -93,11 +81,7 @@ export function LearnCatalog({ data }: { data: AprenderData }) {
         icon={BookOpen}
         kicker="Aprender"
         title="Cursos e trilhas"
-        lead={
-          data.emAndamento.length
-            ? 'Continue de onde parou ou escolha algo novo para aprender.'
-            : 'Escolha um curso para começar ou explore as trilhas.'
-        }
+        compact
         below={
           <div className="flex w-full min-w-0 max-w-[18rem] flex-col gap-1.5">
             <label htmlFor="buscar-curso" className="font-extrabold text-[0.85rem]">
@@ -107,10 +91,11 @@ export function LearnCatalog({ data }: { data: AprenderData }) {
               <Search className="size-5 shrink-0" aria-hidden />
               <input
                 id="buscar-curso"
+                disabled={!pronto}
                 type="search"
-                value={filters.q}
+                value={q}
                 onChange={(event) => setFilter('q', event.target.value)}
-                placeholder="Nome do curso ou tema"
+                placeholder="Nome do curso"
                 className="min-h-11 min-w-0 flex-1 self-stretch bg-transparent font-semibold text-[0.85rem] text-foreground outline-none placeholder:text-muted-foreground"
               />
             </div>
@@ -162,6 +147,7 @@ export function LearnCatalog({ data }: { data: AprenderData }) {
             busca={busca}
             acesso={acesso}
             ordem={ordem}
+            pronto={pronto}
             setFilter={setFilter}
             clearFilters={clearFilters}
             primeiro={data.emAndamento[0]?.course.courseId ?? null}
@@ -180,6 +166,7 @@ function TodosOsCursos({
   busca,
   acesso,
   ordem,
+  pronto,
   setFilter,
   clearFilters,
   primeiro,
@@ -190,6 +177,7 @@ function TodosOsCursos({
   busca: string
   acesso: FiltroDeAcesso
   ordem: 'recentes' | 'az'
+  pronto: boolean
   setFilter: (name: 'q' | 'acesso' | 'ordem', value: string) => void
   clearFilters: () => void
   /** O curso de "Continue assistindo": o "Continuar" dele é o botão cheio da tabela. */
@@ -215,6 +203,7 @@ function TodosOsCursos({
               <button
                 key={filtro.value}
                 type="button"
+                disabled={!pronto}
                 aria-pressed={acesso === filtro.value}
                 onClick={() => setFilter('acesso', filtro.value === 'todos' ? '' : filtro.value)}
                 className="sz-filtro min-h-11 text-[0.85rem]"
@@ -231,6 +220,7 @@ function TodosOsCursos({
           </label>
           <select
             id="ordem-dos-cursos"
+            disabled={!pronto}
             value={ordem}
             onChange={(event) => setFilter('ordem', event.target.value)}
             className="min-h-11 rounded-[12px] border-[1.5px] border-(--linha-forte) bg-card px-3 font-semibold text-[0.85rem]"
@@ -253,6 +243,7 @@ function TodosOsCursos({
           </p>
           <button
             type="button"
+            disabled={!pronto}
             onClick={clearFilters}
             className={cn('sz-btn-outline', BOTAO_PEQUENO)}
           >

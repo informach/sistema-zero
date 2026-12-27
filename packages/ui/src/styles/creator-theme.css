@@ -2227,7 +2227,7 @@ input[type="password"]::-webkit-strong-password-auto-fill-button {
 }
 
 /* Toast — contraste garantido em ambos os modos */
-[data-sonner-toast] {
+[data-sonner-toast]:not(.kz-aviso-no-canto) {
   background: var(--popover) !important;
   color: var(--popover-foreground) !important;
   border: 1px solid var(--border) !important;

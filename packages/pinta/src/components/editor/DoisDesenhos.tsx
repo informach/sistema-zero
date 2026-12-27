@@ -30,6 +30,8 @@ export default function DoisDesenhos({
   return (
     <Janela
       titulo={C.titulo}
+      aEsquerda={false}
+      semX={!!aoVerTodos}
       frase={C.frase}
       ouvir={<Dizer frases={[C.titulo, C.frase]} />}
       largura={outro ? 'larga' : 'comum'}

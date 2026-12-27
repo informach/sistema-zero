@@ -88,8 +88,10 @@ const LETRA_DAS_RESPOSTAS: Partial<Record<Nome, number>> = {
   visionario: 10.6,
   realizador: 10.6,
 }
+/** A altura de cada coluna de respostas, em milímetros. No Realizador há mais contas que não quebram de linha. */
+const ALTURA_DAS_RESPOSTAS: Partial<Record<Nome, number>> = { realizador: 232 }
 /** As respostas em páginas de duas colunas: cada página leva o que cabe, medido pelo texto. */
-function gruposDeRespostas(aulas: AulaDoAluno[], letra: number) {
+function gruposDeRespostas(aulas: AulaDoAluno[], letra: number, cabe: number) {
   const grupos: [number, number][] = []
   const linha = letra * 1.38 * 0.3528 // em milímetros
   const letras = 580 / letra // por linha, numa coluna de 87 mm
@@ -100,7 +102,7 @@ function gruposDeRespostas(aulas: AulaDoAluno[], letra: number) {
     const linhas = a.vez.reduce((s, v) => s + Math.ceil(tamanho(v.r) / letras), 0)
     const altura = 9 + linhas * linha
     // O alto da primeira página leva também o recado de antes das respostas.
-    if (usado + altura > (grupos.length > 1 ? 238 : 212)) {
+    if (usado + altura > (grupos.length > 1 ? cabe : 212)) {
       coluna++
       usado = 0
     }
@@ -114,12 +116,28 @@ function gruposDeRespostas(aulas: AulaDoAluno[], letra: number) {
   }
   return grupos
 }
-/** O índice, com os módulos repartidos em páginas de até 36 aulas. */
+/** O índice, com os módulos repartidos em páginas de até 33 aulas. A mais cheia fica a menos cheia possível. */
 function paginasDoIndice(livro: Livro) {
+  type Modulos = Livro['modulos']
   if (livro.diario) return [livro.modulos]
-  const paginas = Math.ceil(livro.total / 36)
-  const por = Math.ceil(livro.modulos.length / paginas)
-  return Array.from({ length: paginas }, (_, i) => livro.modulos.slice(i * por, (i + 1) * por))
+  // Cada aula ocupa uma linha, e o nome do módulo, uma e meia. A última página leva também a linha das respostas.
+  const cheia = (ms: Modulos, ultima: boolean) =>
+    ms.reduce((s, m) => s + m.ate - m.de + 2.5, ultima ? 1.5 : 0)
+  const reparte = (ms: Modulos, paginas: number): { folhas: Modulos[]; maior: number } => {
+    if (paginas === 1) return { folhas: [ms], maior: cheia(ms, true) }
+    return ms
+      .slice(0, ms.length - paginas + 1)
+      .map((_, i) => {
+        const resto = reparte(ms.slice(i + 1), paginas - 1)
+        const folha = ms.slice(0, i + 1)
+        return {
+          folhas: [folha, ...resto.folhas],
+          maior: Math.max(cheia(folha, false), resto.maior),
+        }
+      })
+      .reduce((melhor, x) => (x.maior < melhor.maior ? x : melhor))
+  }
+  return reparte(livro.modulos, Math.ceil(livro.total / 33)).folhas
 }
 
 function paginasDaAula(livro: Livro, nome: Nome, a: Aula, n: number, cores: string, id: string) {
@@ -212,6 +230,7 @@ for (const nome of nomes) {
   const fim = gruposDeRespostas(
     alunos.map((x) => x.a),
     letra,
+    ALTURA_DAS_RESPOSTAS[nome] ?? 238,
   ).map(([x, y], i) =>
     pagina(
       '',

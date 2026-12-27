@@ -8,6 +8,7 @@ import {
   cursosParaVoce,
   estadoDoPasso,
   filtrarPorAcesso,
+  filtrarPorBusca,
   filtroDeAcesso,
   gomosDaAula,
   linhaDaNota,
@@ -104,6 +105,16 @@ describe('Aprender', () => {
     ])
     expect(filtrarPorAcesso(CURSOS, 'liberados', salvos).some((c) => !c.hasAccess)).toBe(false)
     expect(filtrarPorAcesso(CURSOS, 'todos', salvos)).toHaveLength(CURSOS.length)
+  })
+
+  test('a busca aceita palavras sem acentos e respeita o acesso selecionado', () => {
+    const meus = filtrarPorAcesso(CURSOS, 'liberados', new Set())
+    expect(filtrarPorBusca(meus, ' VILAO ').map((c) => c.courseSlug)).toEqual([
+      'transformando-o-vilao-em-aliado',
+    ])
+    expect(filtrarPorBusca(meus, 'Criar jogos com a família')).toHaveLength(0)
+    expect(filtrarPorBusca(meus, '  ')).toEqual(meus)
+    expect(filtrarPorBusca(meus, 'quiz')).toHaveLength(1)
   })
 
   test('o andamento de cada curso: travado, concluído, em andamento ou a começar', () => {

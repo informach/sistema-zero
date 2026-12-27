@@ -39,6 +39,7 @@ export function QuadroMudou({
       frase={frase}
       ouvir={<Dizer frases={[titulo, frase]} />}
       largura="larga"
+      aEsquerda={false}
       alerta
       presa
       semX

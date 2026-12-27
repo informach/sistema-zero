@@ -141,6 +141,7 @@ await runKidsComponentBrowser(
     async api(request, url, send) {
       if (request.method === 'POST') posts.push({ path: url.pathname, body: await bodyOf(request) })
       const attempt = `/api/bibliotecas/tentativas/${id.attempt}`
+      if (url.pathname === attempt) return send(view())
       if (url.pathname === `${attempt}/projetos/${id.build}`)
         return send({ revision: 1, project: JSON.parse(PROJECT), text: PROJECT })
       if (url.pathname === `${attempt}/participation-records`) {
@@ -217,6 +218,45 @@ await runKidsComponentBrowser(
     await page.getByText(/Você concluiu esta atividade/).waitFor()
     await capture('player-concluida')
 
+    for (const faixa of [
+      'faisca',
+      'explorador',
+      'construtor',
+      'inventor',
+      'arquiteto',
+      'visionario',
+      'realizador',
+    ]) {
+      played = false
+      closed = false
+      completed = false
+      posts.length = 0
+      const jovem = ['arquiteto', 'visionario', 'realizador'].includes(faixa)
+      const acao = jovem ? 'Testar' : 'Jogar'
+      await page.goto(`${base}/bibliotecas?faixa=${faixa}`)
+      await page.getByRole('button', { name: /Contar:/ }).click()
+      await page.getByLabel(/Conte o que você criou/).fill('Fiz o personagem pular mais alto.')
+      await page.getByRole('button', { name: 'Terminei de contar' }).click()
+      const dialogo = page.getByRole('dialog')
+      await dialogo
+        .getByText(jovem ? 'Falta testar uma vez' : 'Falta só jogar uma vez', { exact: true })
+        .waitFor()
+      assert.equal(completed, false)
+      for (const width of [320, 390, 834, 1440]) {
+        await page.setViewportSize({ width, height: width <= 390 ? 700 : 900 })
+        assert.equal(
+          await dialogo.evaluate((el) => el.scrollWidth <= el.clientWidth),
+          true,
+          `Janela de ${faixa} com ${width}px`,
+        )
+      }
+      await dialogo.getByRole('button', { name: acao, exact: true }).click()
+      await page.getByRole('button', { name: /Joguei esta versão|Testei esta versão/ }).click()
+      await page.getByRole('button', { name: 'Concluir atividade', exact: true }).click()
+      await dialogo.getByRole('button', { name: 'Voltar ao mapa' }).waitFor()
+      assert.equal(completed, true)
+      assert.equal(await dialogo.getByRole('button', { name: /Ver meu/ }).count(), 0)
+    }
     console.log(
       'OK: player (etapas, partida com revisão, contar e concluir sem XP), em cinco larguras sem rolagem lateral.',
     )

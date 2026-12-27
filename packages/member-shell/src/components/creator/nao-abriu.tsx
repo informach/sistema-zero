@@ -1,5 +1,6 @@
 'use client'
 
+import { useChamarAdulto } from '@sistemazero/ui/kids'
 import { ArrowLeft, Blocks } from 'lucide-react'
 import type { ReactNode } from 'react'
 import { type FerramentaDoEstado, NaoAbriuDaFaixa } from '../estados/estados-da-faixa'
@@ -132,13 +133,17 @@ export function MissaoNaoAbriu({
  * conta não tem a ferramenta. O motivo vem do servidor, já na voz da criança.
  */
 export function MissaoDeOutraPessoa({
+  ocupada = false,
   motivo,
   aoVoltar,
 }: {
   motivo: string | null
+  ocupada?: boolean
   aoVoltar: () => void
 }) {
-  const frase = 'No plano você vê o que é seu.'
+  const frase = ocupada
+    ? 'Outra pessoa da equipe já está fazendo. No plano você vê o que é seu.'
+    : 'No plano você vê o que é seu.'
   return (
     <NoLugar
       titulo={motivo?.trim() || 'Essa missão é de outra pessoa da equipe.'}
@@ -151,14 +156,19 @@ export function MissaoDeOutraPessoa({
 
 /** O jogo do plano foi feito em outro aparelho: dá para buscar na conta. */
 export function JogoEmOutroAparelho({
+  faisca = false,
   aoBuscar,
   aoVoltar,
 }: {
+  faisca?: boolean
   aoBuscar: () => void
   aoVoltar: () => void
 }) {
-  const titulo = 'Este jogo não está neste aparelho'
-  const frase = 'Seu plano continua guardado. Vamos buscar o jogo na sua conta?'
+  const chamarAdulto = useChamarAdulto()
+  const titulo = faisca ? 'Este jogo não está aqui' : 'Este jogo não está neste aparelho'
+  const frase = faisca
+    ? 'Ele está guardado. Vamos buscar?'
+    : 'Seu plano continua guardado. Vamos buscar o jogo na sua conta?'
   return (
     <NoLugar
       titulo={titulo}
@@ -169,7 +179,7 @@ export function JogoEmOutroAparelho({
           <Botao papel="denovo" grande onClick={aoBuscar}>
             Buscar o jogo
           </Botao>
-          <VoltarParaOPlano onClick={aoVoltar} />
+          {faisca && chamarAdulto ? chamarAdulto({}) : <VoltarParaOPlano onClick={aoVoltar} />}
         </>
       }
     />

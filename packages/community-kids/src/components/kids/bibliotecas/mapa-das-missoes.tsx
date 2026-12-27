@@ -1,8 +1,8 @@
 'use client'
 
 import { activityLearnerTitle } from '@sistemazero/core/activity-library/activity-title'
-import { Botao, Janela } from '@sistemazero/member-shell/components/kids'
-import { Map as Mapa } from 'lucide-react'
+import { Botao, Cartao, Janela } from '@sistemazero/member-shell/components/kids'
+import { Play } from 'lucide-react'
 import Link from 'next/link'
 import { type ComponentProps, useMemo, useState } from 'react'
 import { type FaiscaParada, faiscaTrilhaDasParadas, type Item } from '@/lib/faisca-biblioteca'
@@ -70,7 +70,7 @@ export function jogoDoPar(jogos: readonly ParadaDoJogo[], parada: number): numbe
 }
 
 /** As paradas que ainda não têm nenhuma estrela: com elas o baú fica fechado. */
-const faltamParaOBau = (jogos: readonly ParadaDoJogo[]) =>
+export const faltamParaOBau = (jogos: readonly ParadaDoJogo[]) =>
   jogos
     .slice(0, BAU - 1)
     .flatMap((j, i) => (j.estrelas === 0 && j.rodada == null ? [{ ...j, numero: i + 1 }] : []))
@@ -117,6 +117,8 @@ export function MapaDasMissoes({
     return { como: Link, prefetch: false, href: item ? href(item) : '' }
   }
   const primeiraQueFalta = faltam[0]
+  const tituloDoBau =
+    faltam.length === 1 ? 'Falta 1 parada para abrir' : `Faltam ${faltam.length} paradas para abrir`
   return (
     <>
       <BibliotecaComMapa
@@ -139,24 +141,43 @@ export function MapaDasMissoes({
       ) : null}
       {bau && primeiraQueFalta ? (
         <Janela
-          titulo="O baú ainda está fechado"
-          frase="Ganhe uma estrela em cada parada para abrir o baú."
+          titulo={tituloDoBau}
+          figura={
+            <img
+              src="/kids/bau-da-faisca.webp"
+              alt=""
+              className="size-[min(220px,23dvh)] object-contain"
+            />
+          }
           ouvir={[
-            'O baú ainda está fechado.',
+            tituloDoBau,
             'Ganhe uma estrela em cada parada para abrir o baú.',
+            ...faltam.map(({ numero, nome }) => `Parada ${numero}. ${nome}.`),
           ]}
           onFechar={() => setBau(false)}
-          acoes={(fechar) => (
-            <>
-              <Botao {...ligacao(primeiraQueFalta.numero)} papel="seguir">
-                Ir para a parada {primeiraQueFalta.numero}
-              </Botao>
-              <Botao papel="outro" icone={Mapa} onClick={fechar}>
-                Ver o mapa
-              </Botao>
-            </>
-          )}
-        />
+          acoes={
+            <Botao {...ligacao(primeiraQueFalta.numero)} grande papel="seguir" icone={Play}>
+              Ir para a parada {primeiraQueFalta.numero}
+            </Botao>
+          }
+        >
+          <ul className="flex flex-wrap justify-center gap-3">
+            {faltam.map(({ numero, nome }) => (
+              <li key={numero}>
+                <Cartao
+                  solto
+                  {...ligacao(numero)}
+                  className="flex h-full w-36 max-w-full flex-col items-center justify-center gap-2 p-3 text-center"
+                >
+                  <span className="kz-titulo grid size-[min(76px,16vw)] place-items-center rounded-full bg-(--kz-verde) text-white">
+                    {numero}
+                  </span>
+                  <span className="kz-apoio">{nome}</span>
+                </Cartao>
+              </li>
+            ))}
+          </ul>
+        </Janela>
       ) : null}
     </>
   )

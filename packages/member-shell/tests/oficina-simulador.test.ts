@@ -154,3 +154,8 @@ test('O exemplo monta o plano da cena, uma escolha por quadro, e para antes do r
       expect(quadros.map((q) => q.texto)).not.toContain(resultado)
     }
 })
+
+test('o painel de vagas só revela o saldo de cada turno depois do respectivo cálculo', () => {
+  expect(simularOficina(cena(3), [1, 1]).map((q) => q.saldos)).toEqual([[1], [1, 0]])
+  expect(simularOficina(cena(3), [0, 1]).map((q) => q.saldos)).toEqual([[11], [11, 8]])
+})

@@ -153,10 +153,10 @@ describe('a gaveta Trazer do Pinta e do Molda (Cena Viva, 16/12/2026)', () => {
     // Sobe por cima do palco, não dentro do painel de arrumação.
     expect(gaveta.closest('.sz-pro-stage') !== null).toBe(true)
     expect(gaveta.closest('[data-sz-cena-arrumacao]') === null).toBe(true)
-    expect(document.querySelector('.sz-cena-gaveta') !== null).toBe(true)
-    // Sem texto para ler: o cartão só tem a figura (o nome é só para o leitor de tela).
+    expect(gaveta.querySelector('[data-sz-cena-gaveta]') !== null).toBe(true)
+    // A figura e o nome ficam juntos e segurar continua lendo o nome no aparelho.
     const dragao = await screen.findByRole('button', { name: 'dragao verde' })
-    expect(dragao.textContent).toBe('')
+    expect(dragao.textContent).toBe('dragao verde')
     expect(screen.queryByRole('button', { name: 'por do sol' }) === null).toBe(true)
     expect(screen.queryByRole('button', { name: 'grama' }) === null).toBe(true)
     fireEvent.click(dragao)
@@ -364,7 +364,7 @@ describe('a gaveta Trazer do Pinta e do Molda (Cena Viva, 16/12/2026)', () => {
     fireEvent.click(await screen.findByRole('button', { name: 'Pôr um personagem' }))
     fireEvent.click(screen.getByRole('button', { name: 'Trazer do Molda' }))
     await screen.findByRole('dialog', { name: 'Quem vai entrar na mesa?' })
-    expect(document.querySelector('.sz-cena-gaveta--molda') !== null).toBe(true)
+    expect(document.querySelector('[data-sz-cena-gaveta="molda"]') !== null).toBe(true)
     expect(screen.queryByRole('button', { name: 'grama do molda' }) === null).toBe(true)
     expect(screen.queryByRole('button', { name: 'ceu azul' }) === null).toBe(true)
     fireEvent.click(await screen.findByRole('button', { name: 'foguete' }))

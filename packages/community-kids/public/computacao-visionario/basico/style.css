@@ -699,3 +699,63 @@ details b {
 .route g[data-route]:hover path {
   stroke: #e0910c;
 }
+
+.medidas-portaria .bar {
+  width: 16%;
+}
+.medidas-portaria .bar i {
+  background: var(--kz-azul);
+}
+.medidas-portaria .bar:nth-child(even) i {
+  background: var(--kz-amarelo);
+}
+.medidas-portaria .bar b,
+.medidas-portaria .bar span {
+  white-space: nowrap;
+}
+.fila-turno > strong {
+  padding: 0.5em 0.7em;
+  border-radius: var(--fx-raio);
+  background: var(--col);
+  color: var(--kz-branco);
+  font-size: 1.2em;
+}
+.pessoas-fila {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.6em;
+}
+.pessoas-fila > div {
+  display: grid;
+  grid-template-rows: 1fr auto auto;
+  gap: 0.3em;
+  overflow-wrap: anywhere;
+}
+.pessoas-fila span {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  align-content: end;
+  justify-items: center;
+  gap: 0.35em;
+  color: var(--kz-azul);
+}
+.pessoas-fila .equipe span {
+  color: var(--kz-verde);
+}
+.pessoas-fila .saldo span {
+  color: var(--kz-amarelo);
+}
+.pessoas-fila i {
+  display: block;
+  width: min(100%, 1.9em);
+  aspect-ratio: 3 / 4;
+  background:
+    radial-gradient(circle at 50% 25%, #734128 21%, transparent 23%),
+    radial-gradient(ellipse at 50% 100%, currentColor 39%, transparent 41%);
+}
+@media (width < 32rem) {
+  .medidas-portaria .chart,
+  .pessoas-fila {
+    font-size: 0.85rem;
+  }
+}

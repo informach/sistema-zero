@@ -1,3 +1,13 @@
+## Regras do Multiplayer: o corpo de peças `tile-platformer` (26/12/2026)
+
+Lote C2 do passo 3 (`docs/qa/multiplayer/PASSO3-KERNEL-CONTATO-TURNOS-C2-20261226.md`). O controlador
+`tile-platformer` é o herói da aventura do Jogo 2D Avançado: o kernel o resolve contra as caixas
+paradas com o resolvedor de peças da campanha (`multiplayer-sim/native/src/tiles2d.rs`). O
+`validateRules` (`multiplayer/rules.ts`) tem a MESMA régua do `Program::validate` do kernel: 2D,
+corpo cinemático, uma caixa no centro sem giro e de até `TILE_BODY_MAX_HALF_EXTENT` (8) células por
+lado; onde ele existe, todo colisor não sensor de corpo estático ou cinemático é caixa. Mudou uma das
+duas pontas: mude a outra e rode `multiplayer-sim/tests/tile-contact.test.ts`.
+
 # CLAUDE.md — @sistemazero/core
 
 ## As bibliotecas e os simulados depois da revisão (25/12/2026)

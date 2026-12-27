@@ -59,8 +59,33 @@
     background: var(--sz-card);
     color: var(--sz-ink);
   }
+  /* O aviso de erro pode ocupar duas linhas sem empurrar Tela cheia para fora do palco. */
+  .sz-jogo__linha > [data-sz-selo-do-jogo] {
+    min-width: 0;
+  }
   .sz-jogo__linha .kz-selo {
-    white-space: nowrap;
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+  .sz-jogo__linha > .sz-jogo__acoes {
+    flex: none;
+  }
+  /* A aba já identifica o jogo. Na tela estreita sobra espaço para o estado e os comandos. */
+  @container sz-jogo (width < 23rem) {
+    .sz-jogo-escuro > .sz-jogo__linha > .kz-nome {
+      display: none;
+    }
+  }
+  /* A gaveta de problemas também pode estar aberta no telefone. */
+  @container sz-jogo (height < 480px) {
+    .sz-jogo > .sz-conferir {
+      overflow-y: auto;
+      max-height: clamp(56px, 22cqh, 105px);
+      padding: 3px;
+    }
+  }
+  .sz-jogo > .sz-jogo__quadro > .sz-jogo__aviso {
+    align-items: safe center;
   }
   .sz-jogo__acoes {
     display: flex;
@@ -183,9 +208,13 @@
     }
   }
   /* A arrumação da tela no Estúdio de código: três desenhos, sem palavra. */
+  [data-band] .sz-pro-row__more > button,
   .sz-arrumar.kz-abas > button {
-    width: 2.5rem;
-    min-height: 2.25rem;
+    min-width: var(--fx-toque);
+    min-height: var(--fx-toque);
+  }
+  .sz-arrumar.kz-abas > button {
+    width: var(--fx-toque);
     padding: 0;
   }
   .sz-arrumar.kz-abas > button > svg {
@@ -342,6 +371,20 @@
     height: 2.75rem;
     background: var(--sz-card);
     color: inherit;
+  }
+  @media (width < 440px) {
+    /* Deixa a aba visível e mantém o nome completo da ação para leitores de tela. */
+    .sz-gaveta__abrir.kz-painel-botao {
+      width: var(--fx-toque);
+      padding-inline: 0;
+    }
+    .sz-gaveta__abrir.kz-painel-botao > span {
+      position: absolute;
+      overflow: hidden;
+      width: 1px;
+      height: 1px;
+      clip-path: inset(50%);
+    }
   }
   .sz-gaveta__abrir.kz-painel-botao[aria-expanded="true"] {
     box-shadow:
@@ -921,6 +964,32 @@
     height: clamp(min(var(--sz-jogo-inteiro), 280px), 100cqh - 426px, var(--sz-jogo-inteiro));
   }
 
+  /* No telefone, a barra da aula e os objetivos deixam pouca altura. O palco e os
+     cartões rolam juntos. Não encolher a prévia para reservar espaço para os cartões. */
+  @media (width < 40rem) {
+    .sz-jogo[data-palco="explorador"] {
+      overflow-y: auto;
+    }
+    .sz-jogo[data-palco="explorador"] > .sz-cena-palco {
+      flex: none;
+      min-height: 200px;
+    }
+    .sz-jogo[data-palco="explorador"] > .sz-cena-arrumacao-slot {
+      flex: 1 0 auto;
+      overflow: visible;
+    }
+    /* Na aula curta, o lembrete sem mudanças pendentes fica logo abaixo do palco.
+       Quando há algo a testar, o aviso amarelo continua antes dos comandos. */
+    @container sz-jogo (height < 23rem) {
+      .sz-jogo[data-palco="explorador"] > .sz-jogo__lembrete[data-mudancas="0"] {
+        order: 1;
+      }
+      .sz-jogo[data-palco="explorador"] > .sz-cena-arrumacao-slot {
+        order: 2;
+      }
+    }
+  }
+
   /* Tela deitada e baixa, com o jogo numa parte só dele: quem entra e os cenários vão para o lado, e
      o palco fica com a altura toda. */
   @media not ((height < 30rem) and (orientation: landscape) and (width >= 40rem)) {
@@ -1481,14 +1550,15 @@
     display: grid;
     overflow: auto;
     padding: var(--fx-vao);
-    background: rgb(15 26 51 / 0.66);
+    background: var(--kz-janela-veu);
   }
   .sz-deite > .kz-recado {
     width: min(41.25rem, 100%);
     margin: auto;
   }
   .sz-deite .kz-ladrilho {
-    --kz-lado: 6rem;
+    --kz-lado: 9.4375rem;
+    border-radius: 2.8125rem;
   }
   @container sz-jogo (width < 440px) {
     .sz-trazer-jogo__painel {

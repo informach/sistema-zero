@@ -183,20 +183,12 @@ const small = (html: string) =>
   `<p class="mut" style="margin:0 0 8px;font-family:${FONT};font-size:13px;line-height:20px;color:${MUTED};">${html}</p>`
 const divider = `<hr class="dvd" style="border:0;border-top:1px solid ${BORDER};margin:28px 0 20px;">`
 
-// ── Acesso infantil por aparelho (10/10/2026) ─────────────────────────────────
-// A criança entra pelo próprio perfil num computador que o responsável autorizou
-// em Minha família, no Sistema Zero Família. Os rótulos em negrito são os da tela do Família, e a
-// criança digita o código do Família em "Eu sou criador(a)" no Kids (antes, community-kids:
-// `app/(auth)/login/page.tsx`, `app/pais/parents-client.tsx`,
-// `app/pais/_components/child-card.tsx` e `components/kids/study-device-manager.tsx`).
-// A conta pode nascer sem perfil, por isso "Adicionar criança" vem antes de
-// "Limites e aparelhos". Desde 11/10/2026 cada criança tem uma página própria:
-// salvar uma criança nova já abre a página dela, onde fica "Autorizar aparelho".
-
-/** Preparação do computador, em texto puro (WhatsApp) e em HTML (e-mail). */
+// Os dois canais usam o mesmo roteiro. Só os rótulos ganham destaque no e-mail.
+const DEVICE_SETUP_HTML =
+  'Depois de entrar, abra <strong>Minha família</strong>. Se precisar criar o perfil, toque em <strong>Adicionar uma criança</strong>. Se a criança já tem perfil, abra o dela. Na página da criança, abra <strong>Limites e aparelhos</strong> e toque em <strong>Autorizar aparelho</strong>. Dê um nome ao aparelho, escolha o prazo e toque em <strong>Gerar código</strong>. No aparelho da criança, abra o Sistema Zero Kids. Se aparecerem perfis, toque em <strong>Tenho um código</strong>. Digite o código do aparelho e toque em <strong>Entrar</strong>. A criança pode entrar pelo próprio perfil, sem sua senha nem o código do seu e-mail.'
 const DEVICE_SETUP = {
-  text: 'Depois de entrar, abra Minha família. Se precisar criar o perfil, clique em Adicionar uma criança. Se a criança já tem perfil, clique em Limites e aparelhos no cartão dela. Na página da criança, clique em Autorizar aparelho. Dê um nome ao aparelho, escolha o prazo e clique em Gerar código. O Família mostra um código: no computador do seu filho, abra o Sistema Zero Kids, clique em Eu sou criador(a) e digite esse código. Depois disso ele entra pelo próprio perfil, sem a sua senha e sem o código do seu e-mail.',
-  html: 'Depois de entrar, abra <strong>Minha família</strong>. Se precisar criar o perfil, clique em <strong>Adicionar uma criança</strong>. Se a criança já tem perfil, clique em <strong>Limites e aparelhos</strong> no cartão dela. Na página da criança, clique em <strong>Autorizar aparelho</strong>. Dê um nome ao aparelho, escolha o prazo e clique em <strong>Gerar código</strong>. O Família mostra um código: no computador do seu filho, abra o Sistema Zero Kids, clique em <strong>Eu sou criador(a)</strong> e digite esse código. Depois disso ele entra pelo próprio perfil, sem a sua senha e sem o código do seu e-mail.',
+  html: DEVICE_SETUP_HTML,
+  text: DEVICE_SETUP_HTML.replaceAll(/<\/?strong>/g, ''),
 }
 
 /** Conta que já existia: a autorização feita antes continua valendo. */
@@ -302,10 +294,10 @@ export const seeds = [
           'Olá, {{nome}}! Mudamos a forma de entrar na plataforma. Agora seu filho entra pelo próprio perfil, sem usar a sua senha nem o código que chega ao seu e-mail.',
         ),
         p(
-          'Para isso, você prepara o computador dele uma vez. Entre no Sistema Zero Família e, em <strong>Minha família</strong>, clique em <strong>Limites e aparelhos</strong> no cartão da criança. Na página dela, clique em <strong>Autorizar aparelho</strong>. Dê um nome ao aparelho, escolha o prazo e clique em <strong>Gerar código</strong>. O Família mostra um código para a criança digitar no computador dela.',
+          'Para isso, você prepara o computador dele uma vez. Entre no Sistema Zero Família e, em <strong>Minha família</strong>, abra o perfil da criança. Em <strong>Limites e aparelhos</strong>, clique em <strong>Autorizar aparelho</strong>. Dê um nome ao aparelho, escolha o prazo e clique em <strong>Gerar código</strong>. O Família mostra um código para a criança digitar no computador dela.',
         ),
         p(
-          'Nesse computador, a criança abre o Sistema Zero Kids, clica em <strong>Eu sou criador(a)</strong> e digita o código. Irmãos no mesmo computador recebem cada um a sua autorização, na página de cada criança.',
+          'No aparelho da criança, abra o Sistema Zero Kids. Se aparecerem perfis, toque em <strong>Tenho um código</strong>. Digite o código do aparelho e toque em <strong>Entrar</strong>. Irmãos no mesmo computador recebem cada um a sua autorização, na página de cada criança.',
         ),
         p('Os perfis, as criações e o progresso continuam guardados. Ninguém precisa recomeçar.'),
         ctaButton('Abrir Minha família', '{{link}}'),
@@ -327,9 +319,9 @@ export const seeds = [
     variables: ['nome', 'link'],
     body: [
       'Olá, {{nome}}! Mudamos a forma de entrar na plataforma. Agora seu filho entra pelo próprio perfil, sem usar a sua senha nem o código que chega ao seu e-mail.',
-      'Você prepara o computador dele uma vez: entre no Sistema Zero Família pelo link abaixo, clique em Limites e aparelhos no cartão da criança, em Minha família, e, na página dela, em Autorizar aparelho. Dê um nome ao aparelho, escolha o prazo e clique em Gerar código. O Família mostra um código para a criança digitar no computador dela.',
+      'Você prepara o computador dele uma vez: entre no Sistema Zero Família pelo link abaixo, abra Minha família e escolha o perfil da criança. Em Limites e aparelhos, clique em Autorizar aparelho. Dê um nome ao aparelho, escolha o prazo e clique em Gerar código. O Família mostra um código para a criança digitar no computador dela.',
       '{{link}}',
-      'Nesse computador, a criança abre o Sistema Zero Kids, clica em Eu sou criador(a) e digita o código. Os perfis, as criações e o progresso continuam guardados.',
+      'No aparelho da criança, abra o Sistema Zero Kids. Se aparecerem perfis, toque em Tenho um código. Digite o código do aparelho e toque em Entrar. Os perfis, as criações e o progresso continuam guardados.',
     ].join('\n\n'),
   },
   // Compra de curso PARA PAIS (10/12/2026): quem compra assiste no próprio Família (Para pais), sem

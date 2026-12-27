@@ -4,10 +4,10 @@ import { desde } from '@sistemazero/member-shell/components/kids'
 import { useNarracaoZappy } from '@sistemazero/member-shell/components/use-narracao-zappy'
 import { useRouter } from 'next/navigation'
 import { useEffect, useState } from 'react'
+import { EstadoDoMapa } from '@/components/kids/bibliotecas/estado-do-mapa'
 import type { DaBiblioteca } from '@/components/kids/bibliotecas/mapa-das-missoes'
 import { BibliotecaNoQuadro, useQuadro } from '@/components/kids/bibliotecas/quadro/quadro'
 import { enderecoDaTentativa } from '@/components/kids/explorador/volta-ao-mapa'
-import { MapaNaoAbriu } from '@/components/kids/moldura/nao-abriu'
 import {
   faixaDaMatematica,
   gameDocument,
@@ -15,7 +15,7 @@ import {
   mathLibraryName,
   nivelDaMatematica,
 } from './tela'
-import { connect, constructorLevel } from './tentativas'
+import { connect, constructorLevel, impedimentoDoJogo } from './tentativas'
 
 export function ConstructorMap({
   libraryId: library,
@@ -134,11 +134,12 @@ export function ConstructorMap({
           if (result.lab) labs.set(data.id, result.lab)
           channel.port1.postMessage({
             passed: result.passed,
+            novaVersao: result.novaVersao,
             feedback: result.feedback,
             lab: !!result.lab,
           })
-        } catch {
-          channel.port1.postMessage({ error: true })
+        } catch (erro) {
+          channel.port1.postMessage({ error: true, impedimento: impedimentoDoJogo(erro) })
         } finally {
           busy = false
         }
@@ -194,9 +195,13 @@ export function ConstructorMap({
   ])
   if (failure)
     return (
-      <MapaNaoAbriu
-        voltar={voltar.href}
-        tentarDeNovo={() => {
+      <EstadoDoMapa
+        titulo={mathLibraryName(level).title}
+        faixa={faixaDaMatematica(level)}
+        nivel={nivelDaMatematica(level)}
+        materia="matematica"
+        voltar={voltar}
+        falha={() => {
           fail(false)
           reload((n) => n + 1)
         }}

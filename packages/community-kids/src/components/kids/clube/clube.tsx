@@ -80,6 +80,9 @@ export function Clube({
     ...abertos.filter((item) => item.id !== channel?.id),
   ]
   const podeAqui = ondeComecar[0]?.id === channel?.id && ondeComecar.length > 0
+  // Sem conversas, a ação principal já aparece junto da mensagem de vazio.
+  const comAcaoNoVazio =
+    podeAqui && estado.feed.state === 'ready' && estado.feed.threads.length === 0
   const sino = (
     <SinoDoClube
       viewerId={context.viewerId}
@@ -105,20 +108,22 @@ export function Clube({
       >
         {crianca ? sino : <AvisosDaEquipe />}
       </AltoDaPagina>
-      <CartaoDoZappy
-        id="clube-respeito"
-        titulo={respeito}
-        frase={equipe}
-        ouvir={crianca ? [respeito, equipe] : null}
-      >
-        {crianca ? <AvisosDaEquipe /> : null}
-        <Combinados viewerId={context.viewerId} />
-        {!crianca && ondeComecar.length > 0 ? (
-          <Botao papel="seguir" icone={Plus} onClick={() => setNova('escrever')}>
-            Começar conversa
-          </Botao>
-        ) : null}
-      </CartaoDoZappy>
+      {comAcaoNoVazio && !crianca ? null : (
+        <CartaoDoZappy
+          id="clube-respeito"
+          titulo={respeito}
+          frase={equipe}
+          ouvir={crianca ? [respeito, equipe] : null}
+        >
+          {crianca ? <AvisosDaEquipe /> : null}
+          <Combinados viewerId={context.viewerId} />
+          {!crianca && ondeComecar.length > 0 ? (
+            <Botao papel="seguir" icone={Plus} onClick={() => setNova('escrever')}>
+              Começar conversa
+            </Botao>
+          ) : null}
+        </CartaoDoZappy>
+      )}
       {crianca ? (
         <section
           ref={assuntos}
@@ -133,7 +138,8 @@ export function Clube({
         </section>
       ) : (
         <div className="flex flex-wrap items-center justify-between gap-3">
-          <AbasDosAssuntos navigation={navigation} />
+          {channels.length > 1 ? <AbasDosAssuntos navigation={navigation} /> : null}
+          {comAcaoNoVazio ? <Combinados viewerId={context.viewerId} /> : null}
           {sino}
         </div>
       )}
@@ -156,7 +162,7 @@ export function Clube({
       {crianca && podeAqui && estado.feed.state === 'ready' && estado.feed.threads.length > 0 ? (
         <ComecarUmaConversa voz={voz} onNova={setNova} />
       ) : null}
-      {crianca ? null : <CombinadosNoFim />}
+      {crianca || comAcaoNoVazio ? null : <CombinadosNoFim />}
       {nova ? (
         <JanelaDaConversaNova
           estado={estado}

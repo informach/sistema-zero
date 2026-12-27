@@ -20,10 +20,44 @@ pub fn revision(data: &mut Data) -> Result<()> {
     }
     Ok(())
 }
+/// Quem perde a vez solta o controle (lote C2 do passo 3, 26/12/2026). Fora da vez a entrada é
+/// recusada, INCLUSIVE a soltura da seta; sem isto a velocidade que o controle gravou ficava e o
+/// personagem seguia andando a vez inteira do outro. O kernel aplica nas entidades da vaga, com o
+/// controle delas, a mesma entrada neutra que a soltura mandaria (eixos zero, sem pulo): o andar
+/// para e o que é da física (a queda, o pulo no ar) continua.
+pub fn release(program: &Program, data: &mut Data, player: u8) -> Result<()> {
+    let dimension = *program.rules.dimension;
+    for slot in &mut data.slots {
+        let Some(entity) = slot.entity.as_mut() else {
+            continue;
+        };
+        if entity.owner != Some(player) {
+            continue;
+        }
+        let definition = program.definition(&entity.definition)?;
+        if definition.controller == b::EntityDefinitionController::None {
+            continue;
+        }
+        let motion = super::controllers::motion(
+            dimension,
+            definition.controller,
+            &definition.physics,
+            [0.0; 3],
+            false,
+            false,
+            entity.velocity,
+        )?;
+        entity.velocity = motion.velocity;
+    }
+    Ok(())
+}
 pub fn set(program: &Program, data: &mut Data, player: Option<u8>) -> Result<()> {
     let phase = program.phase(&data.phase)?;
     ensure(*phase.mode == b::RuleMode::TurnBased)?;
     ensure(player.is_none_or(|p| data.players.contains(&p)))?;
+    if let Some(previous) = data.current_player.filter(|p| Some(*p) != player) {
+        release(program, data, previous)?;
+    }
     data.current_player = player;
     data.turn_deadline = player
         .map(|_| {

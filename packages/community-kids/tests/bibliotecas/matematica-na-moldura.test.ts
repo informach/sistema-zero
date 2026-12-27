@@ -31,6 +31,36 @@ const comAjuda =
   "typeof exemploVisto === 'function' ? !!book.aid?.[id] : typeof helped === 'undefined' ? !!S.helped : helped"
 
 describe.each(niveis)('Matemática, %s', (nivel) => {
+  test('a ficha do adulto e o diário abrem antes da primeira rodada e preservam o mapa', () => {
+    const { dizer, correr, recados } = abrirMapa(nivel)
+    dizer({ type: 'janela', qual: 'adult', jogo: 1 })
+    const titulo = () => document.querySelector('dialog[open] h2')?.textContent
+    expect(titulo()).toBe(nivel.startsWith('realizador') ? 'Meu registro' : 'Para o adulto')
+    correr('library.close()')
+    if (!correr('doConstrutor')) {
+      dizer({ type: 'janela', qual: 'journal' })
+      expect(titulo()).toBe('Diário de testes')
+      correr('library.close()')
+    }
+    expect(ultimoTipo(recados)).toBe('mapa')
+    dizer({ type: 'jogar', jogo: 0 })
+    expect(ultimoTipo(recados)).toBe('jogo')
+    dizer({ type: 'voltar' })
+    expect(ultimoTipo(recados)).toBe('mapa')
+  })
+
+  test('continua na rodada ao girar o celular e mudar de largura', () => {
+    const mapa = abrirMapa(nivel)
+    abrirRodada(mapa, 0)
+    const jogo = nomeNaBarra()
+    expect(jogo).toBeTruthy()
+    for (const largura of [320, 844, 390, 1440]) {
+      mapa.redimensionar(largura)
+      expect(nomeNaBarra()).toBe(jogo)
+      expect(ultimoTipo(mapa.recados)).toBe('jogo')
+    }
+  })
+
   test('conta as paradas para o mapa da plataforma e fica escondido', () => {
     const { correr, recados } = abrirMapa(nivel)
     const mapa = recados.find(({ type }) => type === 'mapa')

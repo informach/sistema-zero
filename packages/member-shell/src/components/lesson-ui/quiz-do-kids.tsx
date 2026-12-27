@@ -15,6 +15,7 @@ import {
 import { Check, Clock, List, Play, RotateCcw, Target, Zap } from 'lucide-react'
 import { type KeyboardEvent, type ReactNode, useRef } from 'react'
 import { badgeInfo, isStreakBadge } from '../../lib/badge-info'
+import { figuraDaAlternativa } from '../../lib/figura-da-alternativa'
 import { renderInline, renderMarkdown } from '../../lib/markdown'
 import { acertosDaMeta, acertosDaNota, contaPorAcertos } from '../../lib/meta-do-quiz'
 import type { QuizAttemptResultView, QuizQuestion } from '../../lib/types'
@@ -155,6 +156,15 @@ export interface AlternativaDoQuiz {
   resposta?: 'certa' | 'quase'
 }
 
+/** Só troca a lista por cartões se o autor ilustrou todas as alternativas. */
+export function figurasDoQuiz(pergunta: QuizQuestion): AlternativaDoQuiz[] | null {
+  const opcoes = pergunta.choices.map(({ id, label }) => {
+    const { figura, texto } = figuraDaAlternativa(label)
+    return { id, figura, texto: renderInline(texto || figura?.alt || '', { plainLinks: true }) }
+  })
+  return opcoes.length && opcoes.every(({ figura }) => figura) ? opcoes : null
+}
+
 /** Uma embaixo da outra ou, quando têm figura, em cartões grandes. As setas do teclado escolhem. */
 export function AlternativasDoQuiz({
   rotulo,
@@ -223,6 +233,11 @@ export function AlternativasDoQuiz({
             aria-checked={id === escolhida}
             aria-disabled={desligadas}
             tabIndex={i === marcada ? 0 : -1}
+            aria-label={
+              resposta && figura
+                ? `${figura.alt || letraDaAlternativa(i)}, ${resposta === 'certa' ? 'resposta certa' : 'sua resposta, tente de novo'}`
+                : undefined
+            }
             data-resposta={resposta}
             data-figura={figura ? true : undefined}
             className="kz-carta kz-escolha kz-escolha--resposta"
@@ -295,9 +310,20 @@ export function ResultadoDoQuiz({
       ? 'Quiz concluído!'
       : `Quiz concluído com ${nota}%!`
   const frase = conta ?? (resultado ? 'Mandou bem demais!' : null)
+  const revisaoPrimeiro =
+    passou && daFaixa(player) === 'faisca' && perguntas.some((p) => figurasDoQuiz(p))
+  const revisao = resultado ? (
+    <Revisao
+      perguntas={perguntas}
+      respostas={respostas}
+      resultado={resultado}
+      linkDaAjuda={linkDaAjuda}
+    />
+  ) : null
   const ganhos = resultado?.gamification
   return (
     <div className="grid gap-[calc(var(--fx-vao)*0.6)]" role="status" aria-live="polite">
+      {revisaoPrimeiro ? revisao : null}
       <Cartao className={passou ? 'kz-quiz-alto' : 'kz-quiz-alto bg-(--kz-quase-suave)'}>
         <Figura vezes={1.25}>
           {/* O Zappy só festeja quem acabou de passar. Reabrindo a aula, ele fica parado. */}
@@ -345,14 +371,7 @@ export function ResultadoDoQuiz({
           vez.
         </p>
       ) : null}
-      {resultado ? (
-        <Revisao
-          perguntas={perguntas}
-          respostas={respostas}
-          resultado={resultado}
-          linkDaAjuda={linkDaAjuda}
-        />
-      ) : null}
+      {revisaoPrimeiro ? null : revisao}
     </div>
   )
 }
@@ -365,6 +384,7 @@ function Revisao({
 }: Pick<Parameters<typeof ResultadoDoQuiz>[0], 'perguntas' | 'respostas' | 'linkDaAjuda'> & {
   resultado: QuizAttemptResultView
 }) {
+  const faisca = daFaixa(useLessonPlayer()) === 'faisca'
   const correcoes = new Map(resultado.questions.map((uma) => [uma.questionId, uma]))
   return (
     <ul className="kz-quiz-revisao">
@@ -379,6 +399,44 @@ function Revisao({
               <span key={escolha.id}>{renderInline(escolha.label, linkDaAjuda)} </span>
             ))
         const marcada = respostas[pergunta.id]
+        const figuras = faisca ? figurasDoQuiz(pergunta) : null
+        if (figuras)
+          return (
+            <li key={pergunta.id} className="kz-revisao-ilustrada">
+              <h4 className="kz-nome m-0">{renderInline(pergunta.prompt, linkDaAjuda)}</h4>
+              <div className="kz-quiz-porque" data-certa={certa || undefined}>
+                <ZappyDaCasa jeito={certa ? 'happy' : 'thinking'} />
+                <div>
+                  <b>{certa ? 'Isso!' : 'Quase!'}</b>
+                  {porque ? (
+                    <div className="lesson-prose">{renderMarkdown(porque, linkDaAjuda)}</div>
+                  ) : null}
+                </div>
+                {porque ? (
+                  <ZappyOuvirButton
+                    compacto
+                    textos={[falaDaExplicacaoDoQuiz(porque)]}
+                    audioUrl={correcao.explanationAudioUrl}
+                    rotulo={`Ouvir a explicação da pergunta ${i + 1}`}
+                  />
+                ) : null}
+              </div>
+              <AlternativasDoQuiz
+                rotulo={pergunta.prompt}
+                opcoes={figuras.map((opcao) => ({
+                  ...opcao,
+                  resposta: correcao.correctChoiceIds.includes(opcao.id)
+                    ? 'certa'
+                    : marcada === opcao.id
+                      ? 'quase'
+                      : undefined,
+                }))}
+                escolhida={marcada}
+                desligadas
+                onEscolher={() => {}}
+              />
+            </li>
+          )
         return (
           <Cartao key={pergunta.id} como="li">
             <Ladrilho icone={certa ? Check : RotateCcw} cor={certa ? 'verde' : 'laranja'} />

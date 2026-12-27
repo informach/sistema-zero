@@ -1,7 +1,7 @@
 import { mostrarBalao } from '../jogo/balao-a-vista'
 import { caberNaTelinha } from '../jogo/caber-na-telinha'
 import { janelaDoJogo, TITULO_DA_JANELA } from './janela'
-import { aberturaComExemplo, telaDoJogo } from './pecas'
+import { aberturaComExemplo, alternativasDoJogo, telaDoJogo } from './pecas'
 import { porNaTela } from './por-na-tela'
 
 /**
@@ -16,6 +16,7 @@ const moldura = {
   titulo: TITULO_DA_JANELA,
   por: porNaTela,
   abertura: aberturaComExemplo,
+  alternativas: alternativasDoJogo,
   caber: caberNaTelinha,
   mostrar: mostrarBalao,
 }

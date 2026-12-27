@@ -78,3 +78,57 @@
   max-height: 55vh;
   overflow: auto;
 }
+
+.mld-face-pieces[data-kids] {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 10rem), 1fr));
+  width: 100%;
+  gap: var(--fx-vao);
+  padding: 0.5rem;
+  max-height: 50dvh;
+}
+.mld-face-pieces[data-kids] button {
+  display: grid;
+  place-items: center;
+  gap: 0.5rem;
+  border: var(--fx-contorno) solid var(--sz-line);
+  border-radius: var(--fx-raio);
+  box-shadow: 0 var(--fx-relevo) var(--sz-card-step);
+  background: var(--sz-card);
+  font-size: var(--fx-apoio);
+  font-weight: 850;
+  overflow-wrap: anywhere;
+}
+.mld-face-pieces[data-kids] button:is(:hover, :focus-visible) {
+  border-color: var(--kz-azul);
+}
+.mld-face-hint,
+.mld-face-cancel,
+.mld-face-shape {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  width: 100%;
+}
+.mld-face-shape {
+  background: var(--sz-ground);
+  border-radius: var(--fx-raio);
+  min-height: 5.5rem;
+}
+.mld-face-shape [fill]:not([fill="none"]) {
+  fill: currentColor;
+  stroke: color-mix(in oklab, currentColor 55%, var(--sz-ink));
+  stroke-width: 0.25;
+}
+@media (width < 40rem) {
+  .mld-face-pieces[data-kids] {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.65rem;
+  }
+  .mld-face-pieces[data-kids] button {
+    padding: 0.25rem;
+    min-width: 0;
+    font-size: 0.875rem;
+  }
+}

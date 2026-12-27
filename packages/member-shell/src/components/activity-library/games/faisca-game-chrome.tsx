@@ -7,6 +7,7 @@ import {
   type FaiscaGamePlayOf,
 } from '@sistemazero/core/activity-games'
 import type { AgeBand } from '@sistemazero/core/age-bands'
+import { desde } from '@sistemazero/ui/kids'
 import {
   type ApoioDoJogo,
   BarraDoJogo,
@@ -224,22 +225,65 @@ export function AdultoDoJogo({
   )
 }
 
+/** Só oferece ficar aqui quando a rodada ainda tem um rascunho local recuperável. */
+export function ConflitoDoJogo({
+  faixa,
+  ocupado,
+  onSeguir,
+  onFicar,
+}: Readonly<{
+  faixa: AgeBand | null | undefined
+  ocupado: boolean
+  onSeguir: () => void
+  onFicar?: () => void
+}>) {
+  const titulo =
+    faixa && desde(faixa, 'arquiteto')
+      ? 'Este jogo avançou em outro aparelho'
+      : 'Você jogou em outro lugar'
+  const frase =
+    faixa === 'faisca'
+      ? 'Vamos seguir de onde parou lá?'
+      : 'O que você fez lá está guardado. Vamos seguir de lá?'
+  return (
+    <Janela
+      semX
+      soPede
+      pose="happy"
+      titulo={titulo}
+      frase={frase}
+      ouvir={[`${titulo}.`, frase]}
+      onFechar={() => {}}
+      acoes={
+        <>
+          <Botao
+            papel="seguir"
+            icone={ArrowRight}
+            ocupado={ocupado && 'Abrindo'}
+            onClick={onSeguir}
+          >
+            Seguir de lá
+          </Botao>
+          {faixa === 'faisca' && onFicar ? (
+            <Botao papel="outro" disabled={ocupado} onClick={onFicar}>
+              Ficar aqui
+            </Botao>
+          ) : null}
+        </>
+      }
+    />
+  )
+}
+
 type Aviso = Readonly<{
   titulo: string
   frase: string
   pose?: 'thinking' | 'sleeping' | 'happy'
-  /** Só a versão nova e o outro aparelho não têm X: há uma decisão a tomar. */
+  /** A versão nova e a pausa não têm X: há uma decisão a tomar. */
   semX?: boolean
 }>
 
 const AVISOS = {
-  /** A mesma partida andou em outro aparelho ou em outra aba. */
-  outroLugar: {
-    titulo: 'Você jogou em outro lugar',
-    frase: 'O que você fez lá está guardado. Vamos seguir de lá?',
-    pose: 'happy',
-    semX: true,
-  },
   descansando: {
     titulo: 'O jogo está descansando',
     frase: 'O que você já fez está guardado.',

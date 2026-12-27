@@ -95,7 +95,7 @@ function restore() {
       !distinct(v.marked, { 4: 4, 9: 3, 16: 4, 22: 5 }[m] ?? 0)
     )
       continue
-    const views = m === 15 ? 3 : [5, 9, 11].includes(m) ? 2 : 1
+    const views = m === 15 ? 3 : [5, 9, 11, 20].includes(m) ? 2 : 1
     if (!integer(v.view, 0, views - 1) || !integer(v.seen, 1, (1 << views) - 1)) continue
     const clean = {
       ...fresh(),
@@ -718,6 +718,38 @@ function poster(theme = 0, legend = 'Pessoas na fila', unit = '5 min', limit = '
     '</div>'
   )
 }
+// A unidade só muda a leitura do modelo. A cor e a ressalva continuam no trabalho.
+function filaDoTurno(cor, ressalva) {
+  const pessoas = (total, titulo, texto, tom) =>
+    '<div class="' +
+    tom +
+    '"><span aria-hidden="true">' +
+    '<i></i>'.repeat(total) +
+    '</span><b>' +
+    titulo +
+    '</b><small>' +
+    texto +
+    '</small></div>'
+  const figuras =
+    s.view === 0
+      ? '<div class="pessoas-fila">' +
+        pessoas(6, 'Entram', '2 na fila e 4 chegadas', 'entrada') +
+        pessoas(3, 'A equipe atende', '3 pessoas por turno', 'equipe') +
+        pessoas(3, 'Sobram', '3 pessoas na fila', 'saldo') +
+        '</div>'
+      : chart([5, 10, 15, 20], turns, -1, 20, ' min')
+  return (
+    '<div class="poster fila-turno c' +
+    Math.max(0, cor) +
+    '"><strong>' +
+    (s.view === 0 ? 'Como a fila anda em um turno' : 'Tempo acumulado ao fim de cada turno') +
+    '</strong>' +
+    figuras +
+    '<small>Cada turno dura cinco minutos.</small>' +
+    (ressalva ? note(ressalva) : '') +
+    '</div>'
+  )
+}
 const pauses = (marks) => [0, ...marks.map((i) => (i + 1) * 10).sort((a, b) => a - b), 60]
 const longest = (marks) => {
   const t = pauses(marks)
@@ -784,14 +816,11 @@ function later(m, a, b, c) {
       )
     case 17:
       return block(
-        heading('chart-no-axes-column', 'Espera média', 'Minutos') +
-          table(
-            ['Dia', '14 h', '18 h'],
-            [
-              ['Sexta', 6, 10],
-              ['Sábado', 5, 9],
-            ],
-          ) +
+        heading('chart-no-axes-column', 'Espera média, registro da portaria', 'Minutos') +
+          '<div class="medidas-portaria">' +
+          chart([6, 10, 5, 9], ['Sex 14 h', 'Sex 18 h', 'Sáb 14 h', 'Sáb 18 h'], -1, 10, ' min') +
+          '</div>' +
+          card('megaphone', 'Marca Veloz · Publicidade', '“De 10 para 5 minutos com nosso app!”') +
           contrast(17),
         option(0, 'Qual horário comparar?', ['14 h', '18 h']) +
           option(
@@ -836,9 +865,14 @@ function later(m, a, b, c) {
       )
     case 20:
       return block(
-        poster(Math.max(a, 0), 'Pessoas na fila', '5 min', captions[b]),
-        option(0, 'Cor do infográfico', themes) +
-          option(1, 'Ressalva para os visitantes', captions, 'vertical'),
+        filaDoTurno(a, captions[b]),
+        group(
+          'Unidade das figuras',
+          choice('tab:0', 'Pessoas na fila', s.view === 0) +
+            choice('tab:1', 'Minutos', s.view === 1),
+        ) +
+          option(0, 'Cor', themes) +
+          option(1, 'Ressalva', captions, 'vertical'),
       )
     case 21:
       return block(
@@ -1416,6 +1450,7 @@ function simulador() {
 
 // O que este nível tem de seu na tela comum (`computacao-comum/tela.js`).
 Object.assign(nivel, {
+  lugar: () => ({ 5: 'cinema', 6: 'praca' })[id] ?? 'lab',
   cor: () => 'c' + color(studio?.owner ?? id),
   classe: () => 'g' + id + ' m' + mode(),
   noPalco: () => [

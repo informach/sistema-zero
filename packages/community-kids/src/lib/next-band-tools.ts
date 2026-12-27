@@ -44,11 +44,11 @@ function joinPt(items: readonly string[]): string {
  * a consulta que falhou conta como tem, para um soluço não sumir com o aviso). Sem faixa à frente
  * ou sem nada novo nela para esta família → `null`.
  */
-export function nextBandToolsLine(
+export function nextBandToolsNotice(
   tools: LearnerToolsView | null,
   bandName: (band: NonNullable<LearnerToolsView['band']>) => string,
   owns: (product: CreativeToolId) => boolean,
-): string | null {
+) {
   const next = tools?.upcoming[0]
   if (!next) return null
   const order: CreatorCapability[] = [
@@ -60,5 +60,10 @@ export function nextBandToolsLine(
     .filter((capability) => PRODUCTS[capability].some(owns))
     .map((capability) => ADDS[capability])
   if (adds.length === 0) return null
-  return `Na faixa ${bandName(next.band)} chegam mais coisas: ${joinPt(adds)}.`
+  const descricao = joinPt(adds)
+  return {
+    faixa: next.band,
+    titulo: `Na faixa ${bandName(next.band)} chegam mais coisas`,
+    frase: `${descricao.charAt(0).toUpperCase()}${descricao.slice(1)}.`,
+  }
 }

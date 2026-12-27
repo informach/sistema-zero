@@ -393,3 +393,55 @@ output {
     padding: 0.45rem 0.5rem;
   }
 }
+
+.lista-presenca {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.6em;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.lista-presenca li {
+  display: flex;
+  align-items: center;
+  gap: 0.45em;
+  padding: 0.6em;
+  min-width: 0;
+  overflow-wrap: anywhere;
+  font-weight: 700;
+  border: 2px solid var(--sz-line);
+  border-radius: var(--fx-raio);
+}
+.lista-presenca [data-campo-lista="mantido"] {
+  border-color: var(--kz-azul);
+}
+.lista-presenca [data-campo-lista="removido"] {
+  border-style: dashed;
+  color: var(--sz-ink-muted);
+}
+@media (width < 32rem) {
+  .lista-presenca {
+    gap: 0.35rem;
+  }
+  .lista-presenca li {
+    font-size: 0.875rem;
+    gap: 0.2rem;
+    padding: 0.4rem 0.25rem;
+  }
+}
+.lista-presenca .sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+.arena .board:has(.lista-presenca) > .titulo {
+  background: var(--kz-roxo);
+  color: var(--kz-branco);
+  margin: -1rem -1rem 0;
+  border-radius: var(--fx-raio-carta) var(--fx-raio-carta) 0 0;
+  padding: 0.7em 1rem;
+}

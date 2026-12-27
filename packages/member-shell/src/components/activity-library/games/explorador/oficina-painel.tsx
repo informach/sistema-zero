@@ -13,7 +13,10 @@ import { Fila } from './oficina-fila'
 import { Agenda } from './oficina-projeto'
 import { type Cenario, emFila, type Plano, type Quadro } from './oficina-simulador'
 
+import { VagasPorTurno } from './quadros-da-aula'
+
 function Grafico({ c, q, retorno }: { c: Cenario; q: Quadro; retorno: boolean }) {
+  if (c.cena === 'saldo') return <VagasPorTurno saldos={q.saldos} />
   if (q.robo !== undefined) {
     const pista = c.cena === 'sensor'
     return (
@@ -63,7 +66,7 @@ function Grafico({ c, q, retorno }: { c: Cenario; q: Quadro; retorno: boolean })
         {
           ocupacao: 7,
           pico: 6,
-          saldo: 11,
+
           custo: 64,
           parada: 6,
           turno: 52,
@@ -112,7 +115,7 @@ type Props = {
 export function PainelOficina({ c, p, q, passo, contador, total, demo, fim, erro }: Props) {
   const projeto = fim && c.cena === 'agenda'
   return (
-    <div className="ea-painel">
+    <div className="ea-painel" data-cena={c.cena}>
       <div className="ea-led">
         {fim ? <BadgeCheck /> : <CalendarDays />}
         {demo

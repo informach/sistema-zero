@@ -15,6 +15,7 @@ await fingirNavegacao({
   usePathname: () => caminho,
   useRouter: () => ({ refresh() {}, push() {}, replace() {}, prefetch() {} }),
 })
+const { EstadoDoMapa } = await import('../src/components/kids/bibliotecas/estado-do-mapa')
 const { EsperaKids } = await import('../src/components/kids/moldura/esperas')
 const { EstadosDaFaixaKids } = await import('../src/components/kids/moldura/estados-da-faixa-kids')
 const { FaixaDaAula } = await import('../src/components/kids/moldura/faixa')
@@ -96,6 +97,31 @@ describe('a espera das sete faixas', () => {
     expect(temBotao('Chamar um adulto')).toBe(true)
   })
 
+  test('a espera do jogo reinicia o relógio e deixa voltar ao mapa local', () => {
+    const voltar = mock(() => {})
+    const cena = (vez: number) =>
+      naFaixa(
+        'construtor',
+        <EsperaKids
+          key={vez}
+          ferramenta="jogo"
+          novaTentativa={vez > 0}
+          cor="verde"
+          capa="/ilustra/fin-feira.webp"
+          aoVoltar={voltar}
+        />,
+      )
+    const { rerender } = render(cena(0))
+    demorar()
+    expect(estado()).toBe('demorando')
+    rerender(cena(1))
+    expect(estado()).toBe('esperando')
+    expect(relogios.some(({ ms }) => ms === 8000)).toBe(true)
+    demorar()
+    fireEvent.click(screen.getByRole('button', { name: 'Voltar' }))
+    expect(voltar).toHaveBeenCalledTimes(1)
+  })
+
   test('depois de 8 s, do Construtor em diante a saída é Voltar', () => {
     for (const band of ['construtor', 'inventor', 'visionario'] as const) {
       render(naFaixa(band, <EsperaDaFaixa />))
@@ -127,6 +153,27 @@ describe('a espera das sete faixas', () => {
   test('sem o provedor (o Família), a espera que ele já tinha', () => {
     render(<EsperaDaFaixa ferramenta="pinta" padrao={<p>Carregando o Pinta…</p>} />)
     expect(screen.getByText('Carregando o Pinta…')).toBeTruthy()
+  })
+
+  test('na abertura do Pinta, mantém a galeria e a volta durante a demora', () => {
+    for (const band of AGE_BANDS) {
+      render(
+        <PlatformSupports viewerId="ana" band={band} readOnly>
+          {naFaixa(band, <EmbeddedAppLoadingBody label="Carregando o Pinta…" ferramenta="pinta" />)}
+        </PlatformSupports>,
+      )
+      const alto = screen.getByRole('heading', { level: 1 })
+      expect(alto.textContent).toBe(band === 'faisca' ? 'Criar' : 'Meus desenhos')
+      expect(screen.getByRole('status').querySelector('.kz-ladrilho') !== null).toBe(
+        band !== 'faisca',
+      )
+      expect(screen.getByRole('link').getAttribute('href')).toBe('/criar')
+      demorar()
+      expect(estado()).toBe('demorando')
+      expect(screen.getByRole('heading', { level: 1 })).toBe(alto)
+      expect(temBotao('Tentar de novo')).toBe(true)
+      cleanup()
+    }
   })
 
   test('no servidor a espera da rota já é a cena', () => {
@@ -204,4 +251,47 @@ describe('a página chegando', () => {
       '/cursos/sapo',
     )
   })
+})
+
+describe('moldura enquanto o mapa abre', () => {
+  const voltar = { href: '/trilhas/jogos', label: 'Voltar para a trilha' }
+  for (const faixa of AGE_BANDS) {
+    const dados = { faixa, voltar, nivel: 'basico', titulo: 'Mapa de atividades' } as const
+    test(`${faixa} mantém a saída, o mar da matéria e o aviso de demora`, () => {
+      const { container } = render(naFaixa(faixa, <EstadoDoMapa {...dados} materia="matematica" />))
+      expect(container.querySelector('.kz-mar')?.getAttribute('data-materia')).toBe('matematica')
+      expect(screen.getByRole('status').textContent).toContain('Abrindo o mapa')
+      expect(container.querySelector('a')?.getAttribute('href')).toBe(voltar.href)
+      demorar()
+      expect(container.textContent).toContain('Suas estrelas estão guardadas.')
+      expect(temBotao('Tentar de novo')).toBe(true)
+      expect(container.querySelectorAll('a[href="/trilhas/jogos"]')).toHaveLength(2)
+    })
+    test(`${faixa} pode repetir a leitura do mapa depois de uma falha`, () => {
+      const tentar = mock(() => {})
+      const { container } = render(
+        naFaixa(faixa, <EstadoDoMapa {...dados} materia="computacao" falha={tentar} />),
+      )
+      expect(container.querySelector('.kz-mar')?.getAttribute('data-materia')).toBe('computacao')
+      expect(container.textContent).toContain('O mapa não abriu agora')
+      fireEvent.click(screen.getByRole('button', { name: 'Tentar de novo' }))
+      expect(tentar).toHaveBeenCalledTimes(1)
+    })
+  }
+})
+
+test('a espera do editor identifica o projeto, permite voltar e não lê o nome em voz alta', () => {
+  const voltar = mock(() => {})
+  render(
+    naFaixa(
+      'construtor',
+      <EsperaDaFaixa ferramenta="estudio" projeto={{ nome: 'Chuva de pedras', voltar }} />,
+    ),
+  )
+  expect(screen.getByRole('heading', { name: 'Chuva de pedras' })).toBeTruthy()
+  const status = screen.getByRole('status')
+  expect(status.textContent).toContain('Abrindo o Estúdio')
+  expect(status.textContent).not.toContain('Chuva de pedras')
+  fireEvent.click(screen.getByRole('button', { name: 'Voltar para Meus jogos' }))
+  expect(voltar).toHaveBeenCalledTimes(1)
 })

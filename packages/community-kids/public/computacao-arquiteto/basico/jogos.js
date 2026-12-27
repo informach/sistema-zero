@@ -1180,6 +1180,7 @@ function describe() {
 const SIMULADORES = { 0: 'fila', 2: 'vagas' }
 const { anotacao } = nivel
 Object.assign(nivel, {
+  lugar: () => ({ 4: 'festival' })[id] ?? 'lab',
   classe: () => 'mission h' + id + ' r' + r,
   noPalco: () =>
     s.tested && (id === 0 || (id === 2 && r > 0))

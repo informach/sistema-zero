@@ -108,7 +108,6 @@ export function KidsHandoffButton({
           setOpen(true)
         }}
       >
-        {/* As estrelinhas da entrada da criança ("Eu sou criador(a)"), não o chapéu de formatura. */}
         <Sparkles className="size-4 shrink-0" aria-hidden="true" />
         {shortLabel ? (
           <>

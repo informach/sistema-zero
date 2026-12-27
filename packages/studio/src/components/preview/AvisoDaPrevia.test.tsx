@@ -3,24 +3,14 @@ import { PecasDoKids } from '@sistemazero/ui/kids'
 import { cleanup, fireEvent, render, screen } from '@testing-library/react'
 import type { ProRunState } from '../../state/proRun'
 import { STANDALONE_CONFIG, StudioConfigProvider } from '../../studio/config'
-import { AvisoDaPrevia } from './AvisoDaPrevia'
+import { JogoTravado } from './AvisoDaPrevia'
 import { ProStageState } from './ProStageState'
 
 afterEach(cleanup)
 
 const nada = () => {}
 const parar = mock(nada)
-const travou = (
-  <AvisoDaPrevia
-    urgente
-    titulo="O jogo parece travado"
-    texto="Os seus blocos estão guardados."
-    acoes={[
-      { rotulo: 'Parar', papel: 'tirar', onClick: parar },
-      { rotulo: 'Continuar esperando', papel: 'outro', onClick: nada },
-    ]}
-  />
-)
+const travou = <JogoTravado parar={parar} esperar={nada} />
 
 test('no Kids e fora dele o recado e os botões são os mesmos', () => {
   for (const tela of [<PecasDoKids key="kids">{travou}</PecasDoKids>, travou]) {

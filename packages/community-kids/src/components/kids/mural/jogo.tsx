@@ -56,7 +56,9 @@ export function JogoDoMural({
     <>
       <AltoDaPagina
         titulo={thread.title}
-        fala={['Toque em Jogar. Depois, diga o que achou.']}
+        fala={[
+          discussion.onReact ? 'Toque em Jogar. Depois, diga o que achou.' : 'Toque em Jogar.',
+        ]}
         voltar={{ label: 'Voltar para o Mural', onClick: discussion.onBackFromThread }}
         levaOFoco
       />

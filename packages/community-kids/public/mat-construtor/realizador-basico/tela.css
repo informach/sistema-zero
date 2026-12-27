@@ -1829,24 +1829,6 @@ body dialog,
 body .viz {
   box-shadow: none;
 }
-#calcR button {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 8px;
-  border: 1px solid var(--lineR);
-  border-radius: 10px;
-  background: #fff;
-  color: #263449;
-  font:
-    750 15px / 1.25 Nunito,
-    sans-serif;
-  box-shadow: 0 1px 2px #23344906;
-  min-height: 40px;
-  padding: 8px 13px;
-  transform: none;
-  letter-spacing: normal;
-}
 #tray svg,
 #calcR svg {
   width: 19px;
@@ -1950,9 +1932,6 @@ body #play .side #answer #num::placeholder {
   font-size: 17px;
   color: #6b778a;
 }
-#calcR #insertCalc:hover {
-  background: #1648c6;
-}
 body #play #board .layerGrid {
   grid-template-columns: repeat(2, minmax(0, 1fr));
   max-width: 316px;
@@ -1989,78 +1968,143 @@ body #play #board .layerGrid {
   border: 1px solid #82c8b8;
 }
 body #calcR {
-  color: #152134;
-  border: 1px solid #d7e0ee;
-  background: white;
-  box-shadow: 0 15px 70px #101b3840;
-  border-radius: 20px;
-  margin: auto;
-}
-body #calcR {
-  padding: 18px;
-  width: min(92vw, 346px);
-  max-height: 94dvh;
-  font-size: 18px;
+  --calc-gap: clamp(8px, 1.55dvh, calc(var(--fx-vao) * 0.7));
+  --calc-pad: clamp(10px, 3dvh, calc(var(--fx-vao) * 1.2));
+  box-sizing: border-box;
+  inset: 0 0 0 auto;
+  margin: 0;
+  width: min(540px, 100%);
+  height: 100dvh;
+  max-height: none;
+  max-width: none;
   overflow: auto;
+  overscroll-behavior: contain;
+  padding: var(--calc-pad);
+  color: var(--sz-ink);
+  background: var(--sz-surface, var(--sz-card));
+  border: none;
+  border-radius: var(--fx-raio-janela) 0 0 var(--fx-raio-janela);
+  font: inherit;
 }
-body dialog::backdrop {
-  background: #13254666;
-  backdrop-filter: blur(3px);
-}
-.calcTop {
-  justify-content: space-between;
-}
-#calcR .calcTop button {
-  padding: 6px;
-  min-height: 34px;
-}
-.readCalc {
+body #calcR[open] {
   display: flex;
   flex-direction: column;
-  gap: 4px;
-  padding: 13px;
-  border-radius: 12px;
-  text-align: right;
-  background: #f0f4fb;
-  overflow-wrap: anywhere;
-  margin: 12px 0;
-  font-size: 15px;
-  color: #4b5e7d;
+  gap: var(--calc-gap);
 }
-.readCalc span {
-  min-height: 20px;
+body #calcR > * {
+  flex-shrink: 0;
 }
-.readCalc output {
-  font-size: 26px;
-  color: #101e36;
+body #calcR::backdrop {
+  background: var(--kz-painel-veu);
+}
+#calcR button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-width: 44px;
+  min-height: var(--fx-toque);
+  padding: 4px;
+  border: none;
+  border-radius: var(--fx-raio);
+  background: var(--sz-card);
+  color: var(--sz-action);
+  box-shadow: var(--contorno), var(--relevo);
+  font: inherit;
   font-weight: 800;
 }
-.keysCalc {
+#calcR button:disabled {
+  opacity: 0.55;
+}
+#calcR button:enabled:hover {
+  background: var(--kz-acao-suave, var(--sz-ground));
+}
+#calcR button:focus-visible {
+  outline: 3px solid var(--sz-action);
+  outline-offset: 2px;
+}
+#calcR .calcTop {
+  gap: 10px;
+}
+#calcR .calcTop h2 {
+  flex: 1;
+  font-size: 1.3rem;
+  margin: 0;
+}
+#calcR .calcTop > span {
+  display: grid;
+  place-items: center;
+  width: 2rem;
+  height: 2rem;
+  background: var(--sz-action);
+  color: white;
+  border-radius: calc(var(--fx-raio) * 0.65);
+}
+#calcR .calcTop button {
+  color: var(--sz-ink);
+}
+#calcR .calcBody {
+  display: grid;
+  gap: var(--calc-gap);
+  padding: var(--calc-gap);
+  background: var(--sz-ground);
+  border-radius: var(--fx-raio-carta);
+}
+#calcR .readCalc {
+  background: var(--sz-card);
+  padding: 0.4em 0.8em;
+  text-align: right;
+  overflow-wrap: anywhere;
+  border-radius: var(--fx-raio);
+  color: var(--sz-ink-muted);
+}
+#calcR .readCalc span {
+  display: block;
+  min-height: 1.3em;
+}
+#calcR output {
+  display: block;
+  font-size: 1.75rem;
+  line-height: 1.2;
+  color: var(--sz-ink);
+  font-weight: 800;
+}
+#calcR .keysCalc {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 7px;
+  gap: clamp(7px, 1.35dvh, 12px);
 }
 #calcR .keysCalc button {
-  font-size: 20px;
-  min-height: clamp(40px, 6vh, 56px);
+  font-size: 1.35em;
+  min-height: max(44px, var(--fx-toque) * 1.1);
+  color: var(--sz-ink);
 }
-#calcR .keysCalc .op {
-  background: #eaf1ff;
-  color: #174ec4;
+#calcR .keysCalc :is(.op, .eq, :nth-child(-n + 3)) {
+  color: var(--sz-action);
 }
-#calcR .keysCalc button:hover {
-  background: #dce8ff;
+#calcR #backCalc {
+  margin-top: auto;
 }
-#calcR .keysCalc .eq,
-#calcR #insertCalc {
-  background: #1b5cf3;
-  color: white;
-  border: 0;
+#calcR #backCalc svg {
+  transform: rotate(180deg);
 }
-#calcR #insertCalc {
-  width: 100%;
-  margin-top: 14px;
-  min-height: 44px;
+@media (max-height: 600px) {
+  body #calcR {
+    --calc-pad: 8px;
+    --calc-gap: 6px;
+  }
+  #calcR .readCalc {
+    padding-block: 2px;
+    font-size: 0.85rem;
+  }
+  #calcR output {
+    font-size: 1.4rem;
+  }
+  #calcR .keysCalc button,
+  #calcR button {
+    font-size: 1rem;
+    min-height: 44px;
+  }
 }
 body #play #board .sqV {
   background: #bbd7ff;
@@ -2184,7 +2228,7 @@ body #play .side #answer .fromPanel {
   flex: 0 0 auto;
 }
 body #play .side #tray #viewTest {
-  min-height: 40px;
+  min-height: 44px;
   font-size: 14px;
   border: 1px solid #c2d4f6;
   color: #184db4;

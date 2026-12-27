@@ -894,7 +894,7 @@ export function mountNotebook({
  <div class="vSteps" role="group" aria-label="Etapas do projeto">${['Simular', 'Comparar', 'Comunicar'].map((a, i) => btn('sheet:' + i, i + 1 + ' · ' + a, step === i ? 'primary' : '', pr(step === i) + (i === 2 && f.tests.length < 2 ? ' disabled title="Guarde duas propostas antes de comunicar"' : ''))).join('')}</div>`
     if (!step) {
       vOpen(
-        'project',
+        'project painelMapa',
         adult ? 'Feira do bairro' : 'Feira da escola',
         intro +
           `<p class="vPrompt">A ${adult ? 'equipe' : 'turma'} vai vender uma coletânea de contos. Há <b>R$ 390</b> para imprimir. Cada livro deve custar até <b>R$ 10</b> ao leitor. A meta é sobrar <b>R$ 100</b> após os custos.</p>
@@ -926,7 +926,7 @@ export function mountNotebook({
         return `<div class="vTest"><h3>Proposta ${'AB'[i]}</h3><p>${v[0]} livros a ${M(v[1])} · procura de ${v[2]}</p><p>Custo inicial de ${M(a.cost)} · saldo de ${M(a.net)}</p><strong id="after${i}"></strong><small id="stocks${i}"></small><div class="lossV" aria-hidden="true"><i></i></div><small id="req${i}"></small><div class="vTip" role="status" id="stress${i}"></div><div class="planVI">${btn('restoreV:' + i, 'Ajustar ' + 'AB'[i], '') + (!a.issues.length && v[2] - a.min <= 25 ? btn('limitTest:' + i, 'Testar limite ' + 'AB'[i], '', title('Testar limite ' + 'AB'[i] + ' · Simular a maior queda permitida')) : '')}</div></div>`
       })
       vOpen(
-        'project',
+        'project painelMapa',
         'Comparar propostas',
         intro +
           `<p class="vPrompt">O limite de impressão é R$ 390 e o preço máximo é R$ 10. Que proposta ainda deixa R$ 100 se a procura cair?</p>${views.length ? '<div class="lossRow"><label for="loss">Queda na procura</label><div class="lossAdjust">' + btn('lossVI:-1', ico('Minus'), '', title('Diminuir a queda em uma pessoa')) + '<input id="loss" type="range" min="0" max="25" step="1" value="' + f.lost + '">' + btn('lossVI:1', ico('Plus'), '', title('Aumentar a queda em uma pessoa')) + '</div><output for="loss" id="lostAmount"></output><strong id="lossLabel" role="status"></strong></div>' : ''}<div class="vGrid">${views.join('')}${views.length < 2 ? '<div class="vTest blank">' + pic('graph') + '<b>' + (!views.length ? 'Guarde duas propostas.' : 'Mude um dado e guarde outra proposta.') + '</b>' + btn('sheet:0', 'Voltar à simulação', 'primary') + '</div>' : ''}</div>${views.length === 2 ? '<div id="deltaVI" class="vTip" role="status"></div>' : ''}<div class="vFoot">${btn('sheet:0', 'Voltar à planilha', '')}${views.length === 2 ? (adult ? btn('csvRI', 'Baixar planilha') : '') + btn('sheet:2', 'Escrever parecer ' + ico('ArrowRight'), 'primary') : ''}</div>`,
@@ -973,7 +973,7 @@ export function mountNotebook({
       if (f.tests.length !== 2) return project(1)
       const notes = recordKeys().map((k) => [k, book.entries[k]])
       vOpen(
-        'project',
+        'project painelMapa',
         adult ? 'Parecer para o coletivo' : 'Parecer para a escola',
         intro +
           `<div class="vChoose"><label>Para quem?<select id="recV">${types.map((a, i) => '<option value="' + i + '">' + a + '</option>').join('')}</select></label><label>Qual proposta defender?<select id="selV"><option value="0">Proposta A</option><option value="1">Proposta B</option></select></label></div><div id="vProof"></div>
@@ -1230,7 +1230,7 @@ export function mountNotebook({
   function noteListVI() {
     const ids = recordKeys()
     vOpen(
-      'finder',
+      'finder listaMapa',
       'Meus registros',
       `<div class="vHead">${pic('book')}<div><small>${host.screen === 'field' ? 'CADERNO DE INVESTIGAÇÃO' : 'Diário de testes'}</small><h2 tabindex="-1">Meus registros</h2></div>${xclose()}</div>
  <p>${ids.length ? 'Escolha uma anotação para rever a estrela e seus testes.' : `Abra uma atividade e use o ${TITULO_DO_DIARIO} para registrar um teste, uma previsão ou uma explicação.`}</p>
@@ -1320,7 +1320,7 @@ export function mountNotebook({
   function fairResetVI() {
     const f = getFair()
     vOpen(
-      'project',
+      'project confirmacaoMapa',
       'Reiniciar projeto',
       '<div class="vHead">' +
         pic('book') +

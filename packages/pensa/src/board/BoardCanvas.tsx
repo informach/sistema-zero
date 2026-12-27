@@ -1,6 +1,6 @@
 import type { AgeBand } from '@sistemazero/core/age-bands'
 import type { PensaBoardDocument, PensaBoardNode } from '@sistemazero/core/pensa'
-import { BotaoDeDesenho, Desenho } from '@sistemazero/ui/kids'
+import { BotaoDeDesenho, Desenho, usePecasDoKids } from '@sistemazero/ui/kids'
 import { CircleMinus, CirclePlus, Maximize2 } from 'lucide-react'
 import { type PointerEvent, useEffect, useId, useLayoutEffect, useRef, useState } from 'react'
 import { freeBoardArt } from './faisca/model'
@@ -74,6 +74,11 @@ export function BoardCanvas({
   const [arrasto, setArrasto] = useState<Arrasto | null>(null)
   const [traco, setTraco] = useState<Ponto[]>([])
   const [zoom, setZoom] = useState(1)
+  // A folha inteira recebe scale(). Na escala de abertura até uma ideia de uma linha
+  // precisa de 44 px. "Ver tudo" ainda pode reduzir o quadro além dessa escala.
+  const alturaDeToque = usePecasDoKids()
+    ? Math.ceil(44 / Math.max(zoom, MENOR_AO_ABRIR))
+    : undefined
   const pega = useRef<{ ponteiro: number; x: number; y: number } | null>(null)
   const arrastou = useRef(false)
   const art = freeBoardArt(doc)
@@ -182,6 +187,7 @@ export function BoardCanvas({
                       top: caixa.y,
                       width: caixa.largura,
                       height: ehCartao(node) ? undefined : caixa.altura,
+                      minHeight: ehCartao(node) ? alturaDeToque : undefined,
                     }}
                     aria-label={
                       tipo ? `${TIPOS[tipo].nome}${resolvida ? ' resolvida' : ''}: ${nome}` : nome

@@ -11,11 +11,12 @@ import {
   isFaiscaGameAnswered,
   leituraDasCartas,
 } from '@sistemazero/core/activity-games'
-import { Palco, TelaDoJogo } from '@sistemazero/ui/kids/jogo'
+import { Palco, PeDoJogo, TelaDoJogo } from '@sistemazero/ui/kids/jogo'
 import { ArrowLeft, Check, Lightbulb, RotateCcw, ToyBrick } from 'lucide-react'
 import { type CSSProperties, useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { cn } from '../../../lib/cn'
-import { AvisoCurto } from '../../kids'
+import { RespostaNoPe } from '../../atividade/resposta-no-pe'
+import { AvisoCurto, Botao, BotaoComFigura, FaixaDeResposta, usePecasDoKids } from '../../kids'
 import { ZappyStill } from '../../lesson-ui/mascot'
 import { ZappyOuvirButton } from '../../zappy-ouvir-button'
 import { AreaDoJogo } from './area-do-jogo'
@@ -119,6 +120,7 @@ export type GameStageProps = Readonly<{
   /** A jogada que decide: guarda e confere já. */
   onDecide: (state: ActivityFaiscaGameState) => void
   /** A tela da biblioteca no Kids. Sem ela, o jogo está dentro de uma aula. */
+  naAula?: boolean
   tela?: TelaDoPlayer
 }>
 export function FaiscaGameStage(props: GameStageProps) {
@@ -145,6 +147,7 @@ function GameStage({
   onReset,
   onCheck,
   onDecide,
+  naAula = false,
   tela,
 }: GameStageProps) {
   const [said, falar] = useState<string | null>(null)
@@ -248,7 +251,14 @@ function GameStage({
     : segundaDoAno
       ? { feita: falaDaRodada(prompt), pergunta: segundaDoAno }
       : (pedidoDoExplorador(config, state, prompt, pedidos) ?? segundoPedido)
-  const pergunta = etapa?.pergunta ?? falaDaRodada(prompt)
+  // Os ninhos têm dois gestos. A pergunta de contagem entra junto com as cartas.
+  const montandoNinhos =
+    config.mechanic === 'ninhos' &&
+    state.play.mechanic === 'ninhos' &&
+    state.play.nestOf.filter((n) => n !== null).length < Math.min(config.birds, config.nests)
+  const pergunta =
+    etapa?.pergunta ??
+    falaDaRodada(montandoNinhos ? prompt.replace(/([.!])\s+Quantos? [^?]+\?$/u, '$1') : prompt)
   const dito = said === pergunta ? null : said
   const devolvido = checked && retorno && retorno !== pergunta ? falaDaRodada(retorno) : null
   const recado = toy ? (dito ?? asked) : (dito ?? devolvido)
@@ -315,20 +325,55 @@ function GameStage({
   useEffect(() => {
     if (checked && !passed && result?.recordedAt) devolvida.current = { jogada, em: Date.now() }
   }, [checked, passed, result?.recordedAt, jogada])
+  // Na biblioteca a criança pode ouvir e trocar a carta antes de confirmar.
+  const escolherCarta = tela?.desafio && config.mechanic === 'pergunta'
+  // Nos ninhos da aula, deixa a criança rever a contagem antes de enviar.
+  const contarNaAula = naAula && config.mechanic === 'ninhos'
+  const kids = usePecasDoKids()
+  // Na aula de correspondência um a um, a montagem vem antes da carta de contagem.
+  // Preserve os ninhos preenchidos e só envie quando houver uma resposta à pergunta.
+  const faltaUmPassarinho =
+    kids &&
+    contarNaAula &&
+    config.mechanic === 'ninhos' &&
+    !config.perNest &&
+    !config.theme &&
+    config.birds === config.nests &&
+    state.play.mechanic === 'ninhos' &&
+    state.play.nestOf.filter((n) => n === null).length === 1
+  const reverNinho = faltaUmPassarinho && tipo === 'quase' && Boolean(dito)
+  // Nessas oficinas, Testar percorre a simulação. Só Conferir envia o plano.
+  // Uma nova escolha invalida o teste anterior, inclusive ao desfazer.
+  const simularNaAula =
+    kids &&
+    naAula &&
+    ((config.mechanic === 'aula_aq_computacao' && config.cena === 'arvore') ||
+      (config.mechanic === 'aula_vs_computacao' && config.cena === 'limiar') ||
+      (config.mechanic === 'aula_rl_computacao' && config.cena === 'saldo'))
+  const [teste, setTeste] = useState<string | null>(null)
+  const confirmarNaAula = contarNaAula || simularNaAula
+  const confirmar = escolherCarta || confirmarNaAula
   /** Cada mudança do jogo: a que decide já confere (no brinquedo do cartão, nada confere). */
   function play(next: ActivityFaiscaGameState, decided = false) {
     // A mesma resposta de novo, depois de devolvida: confere outra vez, em vez de só apagar o recado.
     // Nos jogos com Conferir nada mudou: o recado fica, e o botão é que confere de novo.
+    if (simularNaAula) setTeste(decided ? JSON.stringify(next) : null)
     const deNovo = fixa && devolvida.current?.jogada === jogada && JSON.stringify(next) === jogada
-    if (deNovo && faiscaGameHasCheckButton(config)) return
+    if (deNovo && (confirmar || faiscaGameHasCheckButton(config))) return
     if (deNovo && checked && Date.now() - (devolvida.current?.em ?? 0) < 1200) return
     setSaid(null)
     setAntes(null)
-    if (!delayed && !toy && (decided || deNovo || faiscaGameDecides(config, state, next)))
+    if (
+      !confirmar &&
+      !delayed &&
+      !toy &&
+      (decided || deNovo || faiscaGameDecides(config, state, next))
+    )
       onDecide(next)
     else onChange(next)
   }
   const temConferir =
+    confirmar ||
     delayed ||
     (faiscaGameHasCheckButton(config) && !(config.mechanic === 'aula_exp_ano' && segundoGesto))
   function pedirDica() {
@@ -344,12 +389,17 @@ function GameStage({
     setSaid((segundoGesto ? hints : dicas)[index] ?? null, 'dica')
   }
   function recomecar() {
+    setTeste(null)
     setSaid(null)
     setView('cartao')
     onReset()
   }
   function conferir() {
     // Ligado sempre: antes da jogada ele diz o que falta.
+    if (faltaUmPassarinho) {
+      setSaid('Um passarinho ainda está sem ninho.', 'quase')
+      return
+    }
     if (fixa && !isFaiscaGameAnswered(config, state)) setSaid(faltaNoJogo(config, state), 'quase')
     else if (canCheck) onCheck()
   }
@@ -485,6 +535,13 @@ function GameStage({
     const dicaAberta = tipo === 'dica' && said !== null
     return (
       <TelaDoJogo
+        data-mecanica={config.mechanic}
+        data-controles-compactos={
+          escolherCarta ||
+          ['balanca', 'pesos', 'ninhos', 'cobrir', 'mercado'].includes(config.mechanic) ||
+          undefined
+        }
+        data-historia={escolherCarta || undefined}
         aria-label="Jogo"
         barra={tela.barra(verComo)}
         fala={
@@ -504,32 +561,36 @@ function GameStage({
           </BalaoDaRodada>
         }
         pe={
-          <PeDaRodada
-            dica={
-              delayed || !hints.length
-                ? null
-                : {
-                    aberta: dicaAberta,
-                    onClick: () => (dicaAberta ? setSaid(null) : pedirDica()),
-                  }
-            }
-            recomecar={() => {
-              if (tela.comDesfazer) setAntes(state)
-              recomecar()
-            }}
-            verComo={verComo}
-            desligado={locked}
-            acao={
-              <AcaoDaRodada
-                tela={tela}
-                passou={passed || readOnly}
-                quase={quase && !dito}
-                onTentar={largar}
-                desligado={disabled || toy}
-                onConferir={temConferir ? conferir : undefined}
-              />
-            }
-          />
+          passed && escolherCarta ? (
+            <PeDoJogo acao={tela.adiante} />
+          ) : (
+            <PeDaRodada
+              dica={
+                delayed || !hints.length
+                  ? null
+                  : {
+                      aberta: dicaAberta,
+                      onClick: () => (dicaAberta ? setSaid(null) : pedirDica()),
+                    }
+              }
+              recomecar={() => {
+                if (tela.comDesfazer) setAntes(state)
+                recomecar()
+              }}
+              verComo={verComo}
+              desligado={locked}
+              acao={
+                <AcaoDaRodada
+                  tela={tela}
+                  passou={passed || readOnly}
+                  quase={quase && !dito}
+                  onTentar={largar}
+                  desligado={disabled || toy}
+                  onConferir={temConferir ? conferir : undefined}
+                />
+              }
+            />
+          )
         }
       >
         <Palco
@@ -554,7 +615,13 @@ function GameStage({
             )
           }
         >
-          <AreaDoJogo congelada={passed}>{pecas}</AreaDoJogo>
+          {/* A balança e o encaixe já medem as peças pela largura disponível (M3Quadro).
+              As cartas se reorganizam por largura, sem encolher os botões de áudio. */}
+          {config.mechanic === 'pesos' || config.mechanic === 'cobrir' || escolherCarta ? (
+            <div className="fg-stage w-full min-w-0">{pecas}</div>
+          ) : (
+            <AreaDoJogo congelada={passed}>{pecas}</AreaDoJogo>
+          )}
           {passed ? <EstrelasQueSobem /> : null}
         </Palco>
       </TelaDoJogo>
@@ -604,7 +671,7 @@ function GameStage({
                 {pergunta}
               </p>
               <div role="status" data-resposta={resposta}>
-                {recado && <p>{recado}</p>}
+                {recado && !reverNinho && <p>{recado}</p>}
               </div>
             </div>
           ) : (
@@ -651,44 +718,79 @@ function GameStage({
         </p>
       )}
       {!readOnly && !passed ? (
-        <div className="fg-controles flex items-center justify-center gap-2.5 sm:gap-4">
-          {!delayed && hints.length ? (
+        confirmarNaAula ? (
+          <div
+            className="fg-controles flex flex-wrap items-center justify-center gap-3"
+            data-ninhos-aula={contarNaAula || undefined}
+            data-simulacao-aula={simularNaAula || undefined}
+          >
+            {!delayed && hints.length ? (
+              <BotaoComFigura acao="dica" disabled={disabled} onClick={pedirDica} />
+            ) : null}
+            <BotaoComFigura acao="recomecar" disabled={disabled} onClick={recomecar} />
+            {reverNinho ? (
+              <RespostaNoPe dentroDoBloco>
+                <FaixaDeResposta
+                  certa={false}
+                  titulo={`Quase! ${dito}`}
+                  ouvir={<ZappyOuvirButton compacto textos={[`Quase! ${dito}`]} />}
+                  acao={
+                    <Botao papel="denovo" onClick={() => setSaid(null)}>
+                      Tentar de novo
+                    </Botao>
+                  }
+                />
+              </RespostaNoPe>
+            ) : (
+              <Botao
+                papel="terminar"
+                disabled={disabled || !canCheck || (simularNaAula && teste !== jogada)}
+                onClick={conferir}
+              >
+                Conferir
+              </Botao>
+            )}
+          </div>
+        ) : (
+          <div className="fg-controles flex items-center justify-center gap-2.5 sm:gap-4">
+            {!delayed && hints.length ? (
+              <GameButton
+                label="Dica"
+                tone="amber"
+                className={CONTROLE}
+                disabled={disabled}
+                onClick={pedirDica}
+              >
+                <Lightbulb className="size-9 sm:size-10" aria-hidden="true" />
+              </GameButton>
+            ) : null}
             <GameButton
-              label="Dica"
-              tone="amber"
+              label="Recomeçar"
+              tone="rose"
               className={CONTROLE}
               disabled={disabled}
-              onClick={pedirDica}
+              onClick={recomecar}
             >
-              <Lightbulb className="size-9 sm:size-10" aria-hidden="true" />
+              <RotateCcw className="size-9 sm:size-10" aria-hidden="true" />
             </GameButton>
-          ) : null}
-          <GameButton
-            label="Recomeçar"
-            tone="rose"
-            className={CONTROLE}
-            disabled={disabled}
-            onClick={recomecar}
-          >
-            <RotateCcw className="size-9 sm:size-10" aria-hidden="true" />
-          </GameButton>
-          {temConferir ? (
-            <GameButton
-              label="Conferir"
-              tone="ilha"
-              disabled={fixa ? disabled || toy : !canCheck || toy}
-              onClick={conferir}
-              className="sz-display min-h-20 min-w-0 flex-1 rounded-[1.6rem] px-4 text-3xl max-[480px]:px-2 max-[480px]:text-[1.4rem] sm:min-h-24 sm:max-w-[24rem] sm:rounded-[2rem] sm:px-8 sm:text-[2.5rem]"
-            >
-              <Check
-                className="size-9 shrink-0 max-[480px]:size-7 sm:size-11"
-                strokeWidth={3}
-                aria-hidden="true"
-              />{' '}
-              Conferir
-            </GameButton>
-          ) : null}
-        </div>
+            {temConferir ? (
+              <GameButton
+                label="Conferir"
+                tone="ilha"
+                disabled={fixa ? disabled || toy : !canCheck || toy}
+                onClick={conferir}
+                className="sz-display min-h-20 min-w-0 flex-1 rounded-[1.6rem] px-4 text-3xl max-[480px]:px-2 max-[480px]:text-[1.4rem] sm:min-h-24 sm:max-w-[24rem] sm:rounded-[2rem] sm:px-8 sm:text-[2.5rem]"
+              >
+                <Check
+                  className="size-9 shrink-0 max-[480px]:size-7 sm:size-11"
+                  strokeWidth={3}
+                  aria-hidden="true"
+                />{' '}
+                Conferir
+              </GameButton>
+            ) : null}
+          </div>
+        )
       ) : null}
       {delayed && result ? (
         <p role="status" className="text-center font-semibold">

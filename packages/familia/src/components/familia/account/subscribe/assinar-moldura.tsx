@@ -2,7 +2,7 @@ import { SystemLogo } from '@sistemazero/ui/system-logo'
 import { ArrowLeft } from 'lucide-react'
 import Link from 'next/link'
 
-/** O cabeçalho branco com a logo e "Voltar sem assinar", e o título da página. */
+/** O cabeçalho branco com a logo e "Voltar", e o título da página. */
 export function AssinarMoldura({ volta, children }: { volta: string; children: React.ReactNode }) {
   return (
     <>
@@ -16,7 +16,7 @@ export function AssinarMoldura({ volta, children }: { volta: string; children: R
           />
           <Link prefetch={false} href={volta} className="sz-btn-quiet ml-auto min-h-11">
             <ArrowLeft aria-hidden className="size-4" />
-            <span>Voltar sem assinar</span>
+            <span>Voltar</span>
           </Link>
         </div>
       </header>
@@ -25,9 +25,9 @@ export function AssinarMoldura({ volta, children }: { volta: string; children: R
         className="mx-auto flex w-full max-w-[64rem] flex-col gap-6 px-4 py-8 sm:px-8"
       >
         <div className="flex flex-col gap-1.5">
-          <p className="sz-kicker text-(--parte-conta)">Assinatura</p>
-          <h1 className="sz-h1">Assinar o pacote da família</h1>
-          <p className="sz-lead">Um pacote só, para os adultos e as crianças da casa.</p>
+          <p className="sz-kicker text-(--parte-conta)">Conta</p>
+          <h1 className="sz-h1">Assinatura da família</h1>
+          <p className="sz-lead">Estude no Família e adicione as crianças ao Kids quando quiser.</p>
         </div>
         {children}
       </main>

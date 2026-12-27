@@ -7,10 +7,12 @@ import type { ParadaDoJogo } from '../dados'
  * Do jogo para a plataforma:
  * - `mapa`: abriu ou voltou ao mapa, e as paradas estão assim;
  * - `jogo`: um jogo está na tela;
+ * - `falhou`: houve um erro ao montar a partida;
  * - `janela`: uma janela do jogo abriu ou fechou.
  *
  * Da plataforma para o jogo:
  * - `jogar`: abra este jogo (de 0 em diante, como no `jogos.js`);
+ * - `voltar`: cancele a abertura e retorne ao mapa;
  * - `janela`: abra o adulto ou o diário por cima do mapa.
  */
 export interface ContaDoJogo {
@@ -22,8 +24,12 @@ export type JanelaDoMapa = 'adult' | 'journal'
 export type RecadoDoJogo =
   | ({ type: 'mapa' } & ContaDoJogo)
   | { type: 'jogo' }
+  | { type: 'falhou' }
   | { type: 'janela'; aberta: boolean }
-export type RecadoAoJogo = { type: 'jogar'; jogo: number } | { type: 'janela'; qual: JanelaDoMapa }
+export type RecadoAoJogo =
+  | { type: 'voltar' }
+  | { type: 'jogar'; jogo: number }
+  | { type: 'janela'; qual: JanelaDoMapa; jogo?: number }
 
 const texto = (valor: unknown) => (typeof valor === 'string' && valor ? valor : undefined)
 const inteiro = (valor: unknown, de: number, ate: number) =>
@@ -31,11 +37,11 @@ const inteiro = (valor: unknown, de: number, ate: number) =>
     ? (valor as number)
     : null
 
-/** Lê o recado do jogo; o que não é um dos três devolve `null` e fica para quem cuida da matéria. */
+/** Lê o recado do jogo; o que não é um deles devolve `null` e fica para quem cuida da matéria. */
 export function lerRecado(dados: unknown): RecadoDoJogo | null {
   if (!dados || typeof dados !== 'object') return null
   const { type, aberta, paradas, ultima } = dados as Record<string, unknown>
-  if (type === 'jogo') return { type }
+  if (type === 'jogo' || type === 'falhou') return { type }
   if (type === 'janela') return { type, aberta: aberta === true }
   if (type !== 'mapa' || !Array.isArray(paradas)) return null
   return {

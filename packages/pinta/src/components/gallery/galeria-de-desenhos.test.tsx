@@ -330,7 +330,7 @@ describe('os desenhos da lista', () => {
     clicar('Mudar o nome de nave')
     const nome = await janela()
     fireEvent.change(within(nome).getByRole('textbox'), { target: { value: 'Foguete' } })
-    naJanela(nome, 'Guardar o nome')
+    naJanela(nome, 'Guardar')
     await screen.findByRole('button', { name: 'Abrir foguete' })
     clicar('Fazer uma cópia de foguete')
     await screen.findByRole('button', { name: 'Abrir foguete-2' })

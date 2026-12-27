@@ -1,5 +1,6 @@
 import { creationEditorBand, FAIXA_NA_AULA } from '@sistemazero/core/creations/named-versions'
 import { useCreatorPresentation } from '@sistemazero/ui/creator-presentation'
+import { usePecasDoKids } from '@sistemazero/ui/kids'
 import type { UseStore } from 'idb-keyval'
 import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react'
 import { COPY } from '../../../core/copy'
@@ -21,6 +22,7 @@ import type { SceneExitMode } from './SceneExitControl'
 import type { RestoreSceneProject } from './SceneProjectRestore'
 import { SceneStart } from './SceneStart'
 import { SceneWorkshop } from './SceneWorkshop'
+import { VoltaDoModelo } from './Sem3D'
 
 /** Abre a oficina 3D no banco do perfil, com leitura compatível dos arquivos existentes. */
 export function SceneWorkshopHost({
@@ -54,6 +56,7 @@ export function SceneWorkshopHost({
 }) {
   // A aula interativa fornece o contexto da faixa. Na visualização sem edição,
   // mantemos a oficina comum, mesmo com a experiência por faixa habilitada.
+  const kids = usePecasDoKids()
   const band = useCreatorPresentation()?.band
   const aula = useMoldaFaixaNaAulaValue()
   const telaDaFaixa = exitable || (FAIXA_NA_AULA.liga && aula.naAula)
@@ -179,54 +182,63 @@ export function SceneWorkshopHost({
       data-molda-theme={theme}
       className="flex min-h-0 flex-1 flex-col bg-mld-bg text-mld-text"
     >
-      {id === null ? (
-        <SceneStart
-          persistence={scope.persistence}
-          onCreate={create}
-          onOpen={choose}
-          onRestore={restore}
-          viewportFactory={viewportFactory}
-        />
-      ) : current && faixa ? (
-        <FaiscaSceneWorkshop
-          key={current.id}
-          band={faixa}
-          editor={current.editor}
-          storage={current.editor.storage}
-          recovery={current.editor.recovery}
-          viewportFactory={viewportFactory}
-          theme={theme}
-          // No bloco de aula não há saída: o bloco mora na aula (sem Voltar nem "Minhas criações").
-          onExit={exitable ? leave : undefined}
-          listen={listen}
-          {...((faixa === 'inventor' || faixa === 'arquiteto' || faixa === 'visionario') && exitable
-            ? { onRestore: restore }
-            : {})}
-          {...(resyncToStudio ? { resyncToStudio, canResyncToStudio } : {})}
-        />
-      ) : current ? (
-        <SceneWorkshop
-          key={current.id}
-          editor={current.editor}
-          storage={current.editor.storage}
-          recovery={current.editor.recovery}
-          viewportFactory={viewportFactory}
-          theme={theme}
-          onExit={exitable ? leave : undefined}
-          {...(resyncToStudio ? { resyncToStudio, canResyncToStudio } : {})}
-        />
-      ) : failed ? (
-        <div className="space-y-4 p-6">
-          <p role="alert" tabIndex={-1}>
-            {COPY.scene.openError}
+      <VoltaDoModelo.Provider
+        value={
+          current && kids && exitable && !viewportFactory
+            ? { editor: current.editor, voltar: () => choose(null) }
+            : null
+        }
+      >
+        {id === null ? (
+          <SceneStart
+            persistence={scope.persistence}
+            onCreate={create}
+            onOpen={choose}
+            onRestore={restore}
+            viewportFactory={viewportFactory}
+          />
+        ) : current && faixa ? (
+          <FaiscaSceneWorkshop
+            key={current.id}
+            band={faixa}
+            editor={current.editor}
+            storage={current.editor.storage}
+            recovery={current.editor.recovery}
+            viewportFactory={viewportFactory}
+            theme={theme}
+            // No bloco de aula não há saída: o bloco mora na aula (sem Voltar nem "Minhas criações").
+            onExit={exitable ? leave : undefined}
+            listen={listen}
+            {...((faixa === 'inventor' || faixa === 'arquiteto' || faixa === 'visionario') &&
+            exitable
+              ? { onRestore: restore }
+              : {})}
+            {...(resyncToStudio ? { resyncToStudio, canResyncToStudio } : {})}
+          />
+        ) : current ? (
+          <SceneWorkshop
+            key={current.id}
+            editor={current.editor}
+            storage={current.editor.storage}
+            recovery={current.editor.recovery}
+            viewportFactory={viewportFactory}
+            theme={theme}
+            onExit={exitable ? leave : undefined}
+            {...(resyncToStudio ? { resyncToStudio, canResyncToStudio } : {})}
+          />
+        ) : failed ? (
+          <div className="space-y-4 p-6">
+            <p role="alert" tabIndex={-1}>
+              {COPY.scene.openError}
+            </p>
+            {exitable && <Button onClick={() => choose(null)}>{COPY.scene.exit.open}</Button>}
+          </div>
+        ) : (
+          <p role="status" className="p-6">
+            {COPY.scene.starting}
           </p>
-          {exitable && <Button onClick={() => choose(null)}>{COPY.scene.exit.open}</Button>}
-        </div>
-      ) : (
-        <p role="status" className="p-6">
-          {COPY.scene.starting}
-        </p>
-      )}
+        )}
+      </VoltaDoModelo.Provider>
     </div>
   )
 }

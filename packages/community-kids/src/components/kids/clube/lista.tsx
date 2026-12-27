@@ -232,6 +232,7 @@ function Vazio({
 }) {
   return (
     <Recado
+      daPagina
       titulo={titulo}
       figura={<Familia arte={arte} faixa={useFaixa()} />}
       ouvir={[`${titulo}.`, frase]}

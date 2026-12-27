@@ -365,7 +365,7 @@ function CenaDaPergunta({
 
 /**
  * Faísca · a pergunta com três cartas: o desenho grande em cima e três cartas desenhadas embaixo,
- * cada uma com o seu Ouvir. Tocar numa carta já responde.
+ * cada uma com legenda e seu próprio botão de áudio.
  */
 export function Pergunta({
   config,
@@ -385,7 +385,10 @@ export function Pergunta({
           {config.cartas.map(({ fala, desenho }, i) => {
             const escolhida = play.carta === i
             return (
-              <div key={fala} className="flex min-w-0 flex-col items-center gap-2">
+              <div
+                key={fala}
+                className="fg-carta-historia relative flex min-w-0 flex-col items-center gap-2"
+              >
                 <button
                   type="button"
                   aria-pressed={escolhida}
@@ -400,7 +403,10 @@ export function Pergunta({
                     escolhida && marks.has(`carta-${i}`) && 'fg-wrong border-rose-400',
                   )}
                 >
-                  <Desenho d={desenho} carta />
+                  <span className="fg-desenho-historia contents">
+                    <Desenho d={desenho} carta />
+                  </span>
+                  <span className="fg-legenda-historia hidden">{fala}</span>
                 </button>
                 <span onClickCapture={() => setOuvida(i)}>
                   <ZappyOuvirButton

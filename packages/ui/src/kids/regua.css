@@ -61,13 +61,21 @@
   --kz-etapa-aro: #d7dfeb;
   --kz-etapa-feita: #7a4a00;
   --kz-trilha-traco: #c9d5e6;
-  --kz-janela-veu: rgb(15 26 51 / 0.66);
+  --kz-grade-blocos: #c3cee1;
+  --kz-janela-veu: #5d6880;
+  --kz-painel-veu: rgb(15 26 51 / 0.62);
   --kz-janela-degrau: #26324c;
   --kz-vidro-fino: rgb(255 255 255 / 0.1);
   --kz-vidro: rgb(255 255 255 / 0.2);
   --kz-vidro-forte: rgb(255 255 255 / 0.25);
   --kz-vidro-estrela: rgb(255 255 255 / 0.7);
   --kz-trilha-sombra: rgb(15 23 42 / 0.06);
+  --kz-arquipelago-noite: #0e1430;
+  --kz-arquipelago-ceu: #16244f;
+  --kz-arquipelago-horizonte: #24407a;
+  --kz-arquipelago-luz: #ffd56b;
+  --kz-arquipelago-recado: #dfe7fb;
+  --kz-arquipelago-barra: #ffffff2e;
   --kz-entrada-sombra: rgb(0 0 0 / 0.22);
 }
 :root,

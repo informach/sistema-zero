@@ -107,6 +107,8 @@ function load(
     dispatched,
     createAudio: () => new (win.Audio as typeof FakeAudio)(),
     createAudioContext: <T>() => new (win.AudioContext as new () => T)(),
+    pontos: (estrelas: unknown) =>
+      (win.__szCenaVivaReport as (info: unknown) => void)({ acao: 'placar', estrelas }),
     reportGroupClick: (x: number, y: number) =>
       (win.__szReportGroupClick as (x: number, y: number) => void)(x, y),
     reportGameReady: () => (win.__szReportGameReady as () => void)(),
@@ -670,4 +672,16 @@ describe('inputBridge — ciclo de vida do áudio do host', () => {
     await Promise.resolve()
     expect(playing.resumptions).toBe(1)
   })
+})
+
+it('o placar da Cena Viva envia apenas a contagem após gesto, sem confirmar o exercício', () => {
+  const bridge = load({ runtime: buildInputBridgeRuntime('https://aula.example') })
+  bridge.pontos(1)
+  expect(bridge.sent).toEqual([])
+  bridge.fire('pointerup', { isTrusted: true })
+  for (const invalido of [-1, 1.5, NaN, '2', null]) bridge.pontos(invalido)
+  bridge.pontos(2)
+  expect(bridge.sent).toEqual([
+    { message: { type: 'sz:cena-viva-placar', estrelas: 2 }, targetOrigin: 'https://aula.example' },
+  ])
 })

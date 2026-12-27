@@ -1,10 +1,11 @@
 import type { ReactNode } from 'react'
-import { AvisoCurto } from '../avisos'
+import { AvisoCurto, Recado } from '../avisos'
 import { Placa } from '../biblioteca'
 import { Balao } from '../fala'
 import { AberturaDoJogo, NomesDasRodadas, Telinha } from '../jogo/abertura'
 import { FimDoJogo } from '../jogo/fim'
 import type { LugarDoPalco } from '../jogo/fundos'
+import { Alternativas } from '../jogo/prova'
 import {
   type ApoioDoJogo,
   BarraDoJogo,
@@ -115,6 +116,14 @@ export type Jogo = {
   }
   /** O lugar desenhado atrás das peças. */
   lugar?: LugarDoPalco
+  /** A partida não pode seguir. A placa, o fundo e a volta ao mapa continuam no lugar. */
+  impedimento?: {
+    titulo: string
+    motivo: string
+    zappy: string
+    ouvir?: BotaoDeOuvir
+    acoes: readonly BotaoDoJogo[]
+  }
   /** As peças do jogo. */
   palco?: string
   /** No lugar das peças, a festa do fim. */
@@ -149,11 +158,13 @@ const OFim = ({ cena, frase, ouvir, carta }: FimDeUmJogo) => (
 )
 
 const AAbertura = ({
+  cor,
   abertura: { nomes, telinha, acao, chamando, mao },
   convite,
   feitas,
   lugar,
 }: {
+  cor: CorDeFuncao
   abertura: AberturaDeUmJogo
   convite: ReactNode
   feitas?: readonly boolean[]
@@ -179,7 +190,7 @@ const AAbertura = ({
     {nomes ? (
       <div className="kz-carta kz-folha">
         <h2 className="kz-nome">{`São ${nomes.length} rodadas`}</h2>
-        <NomesDasRodadas nomes={nomes} feitas={feitas} />
+        <NomesDasRodadas cor={cor} nomes={nomes} feitas={feitas} />
       </div>
     ) : null}
   </AberturaDoJogo>
@@ -196,6 +207,7 @@ export function TelaDeUmJogo({
   adulto,
   fala,
   lugar,
+  impedimento,
   palco,
   fim,
   abertura,
@@ -209,6 +221,8 @@ export function TelaDeUmJogo({
 }: Jogo) {
   const { abrir, fechada } = rodadas ?? {}
   const [materia, cor] = MATERIA[onde.materia]
+  const lerNaBarra = ['Arquiteto', 'Visionário', 'Realizador'].includes(onde.faixa)
+  const ler = impedimento?.ouvir ? <BotaoOuvir {...impedimento.ouvir} /> : null
   const apoio: ApoioDoJogo | undefined = apoios.length
     ? (lugar) =>
         apoios.map((botao) => (
@@ -282,6 +296,7 @@ export function TelaDeUmJogo({
               disabled={adulto.desligado}
             />
           ) : null}
+          {lerNaBarra ? ler : null}
         </BarraDoJogo>
       }
       fala={abertura ? null : balao}
@@ -307,11 +322,33 @@ export function TelaDeUmJogo({
     >
       {fim ? <OFim {...fim} /> : null}
       {abertura ? (
-        <AAbertura abertura={abertura} convite={balao} feitas={rodadas?.feitas} lugar={lugar} />
+        <AAbertura
+          cor={cor}
+          abertura={abertura}
+          convite={balao}
+          feitas={rodadas?.feitas}
+          lugar={lugar}
+        />
       ) : null}
-      {palco === undefined ? null : (
+      {impedimento ? (
+        <Palco lugar={lugar}>
+          <div className="kz-no-lugar kz-impedimento">
+            <Recado
+              falha
+              titulo={impedimento.titulo}
+              figura={<img src={impedimento.zappy} alt="" />}
+              figuraEhZappy
+              ouvir={lerNaBarra ? null : ler}
+              acoes={impedimento.acoes.map((botao) => <UmBotao key={botao.nome} botao={botao} />)}
+            >
+              {impedimento.motivo}
+            </Recado>
+          </div>
+        </Palco>
+      ) : palco === undefined ? null : (
         <Palco
           lugar={lugar}
+          className={aviso?.icone === 'info' ? 'kz-palco--novidade' : undefined}
           solto={solto}
           aviso={
             aviso ? (
@@ -333,3 +370,29 @@ export function TelaDeUmJogo({
 
 /** A mesma tela, em texto, para o `innerHTML` do jogo. */
 export const telaDoJogo = (jogo: Jogo) => emTexto(<TelaDeUmJogo {...jogo} />)
+
+/** A mesma lista da prova para quem recebe os cliques no palco do jogo. */
+export const alternativasDoJogo = (
+  rotulo: string,
+  respostas: readonly string[],
+  escolhida: number,
+  acao: (indice: number) => string,
+  className?: string,
+) =>
+  emTexto(
+    <Alternativas
+      className={className}
+      rotulo={rotulo}
+      itens={respostas.map((conteudo, i) => {
+        const letra = String.fromCharCode(65 + i)
+        return {
+          id: letra,
+          letra,
+          conteudo,
+          rotulo: `${letra}: ${conteudo}`,
+          escolhida: i === escolhida,
+          acao: acao(i),
+        }
+      })}
+    />,
+  )

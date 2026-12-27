@@ -1,5 +1,7 @@
 import type { Bloco, JanelaDoJogo } from '@sistemazero/ui/kids/moldura'
 
+import { verbeteDoCaderno } from './verbete'
+
 const VOLTAR = {
   nome: 'Voltar ao jogo',
   papel: 'outro',
@@ -20,9 +22,12 @@ export const cadernoDePalavras =
   (palavra: readonly string[]) =>
   (falando: boolean): JanelaDoJogo => ({
     titulo: 'Caderno de palavras',
-    simbolo: { icone: 'caderno', cor: 'roxo' },
+    simbolo: { icone: 'caderno', cor: 'laranja' },
     fechar: { 'data-do': 'close' },
-    conteudo: aPalavra(palavra, falando),
+    conteudo: [
+      { cru: verbeteDoCaderno(palavra) },
+      { ouvir: { 'data-do': 'readWord' }, estado: falando ? 'falando' : 'parado' },
+    ],
     acoes: [VOLTAR],
   })
 

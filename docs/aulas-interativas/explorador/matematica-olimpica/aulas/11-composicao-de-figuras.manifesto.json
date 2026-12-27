@@ -30,10 +30,10 @@
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
-                "prompt": "Encaixe as peças no retângulo até cobrir tudo.",
+                "prompt": "Toque numa peça e depois num espaço vazio. Cubra todo o retângulo.",
                 "hints": [
-                  "Toque numa peça e depois num quadradinho. Toque de novo na peça para girar.",
-                  "Ficou algum buraco? Uma peça passou da borda?"
+                  "Para virar a peça, toque nela e depois em Girar.",
+                  "Se precisar recomeçar, toque numa peça do retângulo e depois na bandeja."
                 ],
                 "config": {
                   "mechanic": "aula_exp_area",
@@ -85,10 +85,10 @@
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
-                "prompt": "Quantos quadradinhos tem o retângulo todo?",
+                "prompt": "Quantos quadradinhos há ao todo, incluindo os laranjas?",
                 "hints": [
                   "Conte os quadradinhos de uma linha. Quantas linhas iguais a ela há?",
-                  "Tirar o pedaço diminui o que sobra."
+                  "Quando o laranja sair, conte só os quadradinhos que ficaram."
                 ],
                 "config": {
                   "mechanic": "aula_exp_area",
@@ -119,7 +119,7 @@
                       "marca": "linhas"
                     }
                   ],
-                  "proximo": "Isso, 42! Agora tire o pedaço: arraste para fora ou toque nele.",
+                  "proximo": "Isso, 42! Agora toque no pedaço laranja para tirar.",
                   "sobra": 36,
                   "whysSobra": [
                     {

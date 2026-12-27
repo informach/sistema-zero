@@ -66,6 +66,7 @@ test('pedido válido abre acompanhamento sem preparar família, inclusive sem le
     meUnavailable = unavailable
     const html = await renderPage(orderId.toUpperCase())
     expect(html).toContain('Conferindo o seu pedido…')
+    expect(html).not.toContain('Voltar sem assinar')
     expect(html).not.toContain('Preparar sua família')
     expect(html).not.toContain('synthetic@example.invalid')
     expect(html).not.toContain(orderId)
@@ -110,10 +111,10 @@ test('pedido na URL não ultrapassa a guarda regular própria da página', async
   }
 })
 
-test('fora da moldura: "Voltar sem assinar" vai ao `de`, ao Referer da mesma origem ou a Compras', async () => {
+test('fora da moldura: "Voltar" vai ao `de`, ao Referer da mesma origem ou a Compras', async () => {
   cabecalhos = {}
   let html = await renderPage()
-  expect(html).toContain('Voltar sem assinar')
+  expect(html).toContain('Voltar')
   expect(html).toContain('href="/conta/compras"')
   expect(html).not.toContain('Partes da conta')
   html = await renderPage(undefined, '/pacote?curso=curso-x')

@@ -1,7 +1,7 @@
 {
-  "documentos": 13,
-  "paginasPDF": 1159,
-  "paginasWord": 1159,
+  "documentos": 10,
+  "paginasPDF": 507,
+  "paginasWord": 507,
   "errors": 0,
   "resultados": [
     {
@@ -83,19 +83,6 @@
       }
     },
     {
-      "arquivo": "docs/aulas-interativas/arquiteto/matematica-olimpica/materiais/apostila.pdf",
-      "pdf": {
-        "paginas": 161,
-        "menorIntervaloRodapePt": 46.42,
-        "errors": []
-      },
-      "word": {
-        "paginas": 161,
-        "menorIntervaloRodapePt": 105.15,
-        "errors": []
-      }
-    },
-    {
       "arquivo": "docs/aulas-interativas/arquiteto/matematica-olimpica/simulados/cadernos-de-prova.pdf",
       "pdf": {
         "paginas": 51,
@@ -122,19 +109,6 @@
       }
     },
     {
-      "arquivo": "docs/aulas-interativas/visionario/matematica-olimpica/materiais/apostila.pdf",
-      "pdf": {
-        "paginas": 197,
-        "menorIntervaloRodapePt": 50.87,
-        "errors": []
-      },
-      "word": {
-        "paginas": 197,
-        "menorIntervaloRodapePt": 105.15,
-        "errors": []
-      }
-    },
-    {
       "arquivo": "docs/aulas-interativas/visionario/matematica-olimpica/simulados/cadernos-de-prova.pdf",
       "pdf": {
         "paginas": 51,
@@ -157,19 +131,6 @@
       "word": {
         "paginas": 87,
         "menorIntervaloRodapePt": 291.07,
-        "errors": []
-      }
-    },
-    {
-      "arquivo": "docs/aulas-interativas/realizador/matematica-olimpica/materiais/apostila.pdf",
-      "pdf": {
-        "paginas": 294,
-        "menorIntervaloRodapePt": 12.71,
-        "errors": []
-      },
-      "word": {
-        "paginas": 294,
-        "menorIntervaloRodapePt": 98.8,
         "errors": []
       }
     }

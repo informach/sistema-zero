@@ -355,8 +355,8 @@ export function FaiscaSceneWorkshop({
         if (!resyncToStudio) return 'saved'
         const linked = canResyncToStudio ? await canResyncToStudio(state.savedAsset.id) : true
         if (!linked) return 'saved'
-        await studioSync.flush(state.savedAsset)
-        return 'sent'
+        const pronto = await studioSync.prepareExit(state.savedAsset, { requireSync: true })
+        return pronto ? 'sent' : 'failed'
       } catch {
         return 'failed'
       }
@@ -764,6 +764,7 @@ export function FaiscaSceneWorkshop({
           {carinhas.janela}
           {party !== false ? (
             <FestaDoModelo
+              festaCurta={band === 'faisca' && Boolean(onExit)}
               foto={party}
               enviado={Boolean(aula.aoTerminar)}
               aoContinuar={() => setParty(false)}

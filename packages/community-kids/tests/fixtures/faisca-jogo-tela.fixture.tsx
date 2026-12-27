@@ -388,6 +388,7 @@ for (const status of [503, 409]) {
     if (status === 409) {
       // A mesma partida andou em outro lugar: a decisão vem antes de sair.
       const aviso = await screen.findByRole('dialog', { name: 'Você jogou em outro lugar' })
+      expect(within(aviso).getByText('Vamos seguir de onde parou lá?')).toBeTruthy()
       expect(within(aviso).getByRole('button', { name: 'Seguir de lá' })).toBeTruthy()
       expect(Boolean(screen.queryByRole('dialog', { name: /Quer parar agora/ }))).toBe(false)
       expect(drafts).toHaveLength(1)
@@ -421,4 +422,110 @@ test('enquanto a resposta não volta, o Zappy diz que está conferindo', async (
   expect(screen.queryAllByText(barquinho.rounds[0]?.prompt ?? '').length).toBeGreaterThan(0)
   responder(Response.json(gameView(1)))
   await waitFor(() => expect(screen.queryByText('Estou conferindo.') === null).toBe(true))
+})
+
+function trocarRodada(titulo: string, prompt: string, config: unknown) {
+  const view = gameView(0)
+  return {
+    ...view,
+    activityTitle: titulo,
+    content: {
+      ...view.content,
+      title: titulo,
+      steps: content.steps.map((step) => ({
+        ...step,
+        workspace: {
+          ...step.workspace,
+          interaction: { ...step.workspace.interaction, prompt, config },
+        },
+      })),
+    },
+  }
+}
+
+test('no desafio a criança pode trocar a carta antes de conferir', async () => {
+  const desenho = { tipo: 'figuras', itens: [{ figura: 'moeda-de-um' }] }
+  const view = trocarRodada('Desafio final de Matemática', 'Quantas moedas?', {
+    mechanic: 'pergunta',
+    cena: { quadros: [desenho] },
+    cartas: ['Uma moeda', 'Duas moedas', 'Três moedas'].map((fala) => ({ fala, desenho })),
+  })
+  const calls = network(() => Response.json(view))
+  render(<AttemptPlayer attemptId={PLAYER_IDS.attempt} />)
+  const uma = await screen.findByRole('button', { name: 'Uma moeda' })
+  const duas = screen.getByRole('button', { name: 'Duas moedas' })
+  fireEvent.click(uma)
+  expect(uma.getAttribute('aria-pressed')).toBe('true')
+  fireEvent.click(duas)
+  expect(duas.getAttribute('aria-pressed')).toBe('true')
+  expect(uma.getAttribute('aria-pressed')).toBe('false')
+  const envios = () =>
+    calls.filter(
+      (c) => c.url.endsWith('/interactions') && (c.body as { action: string }).action === 'submit',
+    )
+  expect(envios()).toHaveLength(0)
+  fireEvent.click(screen.getByRole('button', { name: 'Conferir' }))
+  await waitFor(() => expect(envios()).toHaveLength(1))
+  expect(envios()[0]?.body).toMatchObject({ state: { play: { carta: 1 } } })
+})
+
+test('ninhos apresenta a contagem só depois de preencher as quatro casas', async () => {
+  const ninho = FAISCA_BASICO_ACTIVITIES[0]
+  const rodada = ninho?.rounds[0]
+  if (!ninho || !rodada) throw Error('Sem ninhos no catálogo')
+  const view = trocarRodada(ninho.title, rodada.prompt, rodada.config)
+  network(() => Response.json(view))
+  render(<AttemptPlayer attemptId={PLAYER_IDS.attempt} />)
+  await screen.findByRole('button', { name: 'Passarinho 1' })
+  expect(screen.queryByText(/Quantos passarinhos estão/)).toBeNull()
+  for (let i = 1; i <= 4; i++) {
+    fireEvent.click(screen.getByRole('button', { name: 'Passarinho ' + i }))
+    fireEvent.click(screen.getByRole('button', { name: 'Ninho ' + i + ', vazio' }))
+  }
+  expect(screen.getByText(/Quantos passarinhos estão/)).toBeTruthy()
+  expect(screen.getByRole('button', { name: '4' })).toBeTruthy()
+})
+
+test('o desafio retoma a história pendente e só recomeça com confirmação e versão da tentativa', async () => {
+  const { AberturaDoJogoDaTrilha } = await import('../../src/components/kids/jogos/abertura')
+  const view = gameView(2)
+  const desafio = { ...view.content, title: 'Desafio final de Matemática' }
+  const calls = network((c) => Response.json(c.method === 'GET' ? view : gameView(0)))
+  const continuar = mock(() => {})
+  const navegar = mock((_id: string) => {})
+  render(
+    <AberturaDoJogoDaTrilha
+      mecanica="pergunta"
+      content={desafio}
+      recado={null}
+      voltar={{ href: '/trilhas', label: 'Voltar ao mapa' }}
+      acao={{
+        tipo: 'continuar',
+        tentativa: PLAYER_IDS.attempt,
+        onClick: continuar,
+        aoRecomecar: navegar,
+      }}
+    />,
+  )
+  const janela = await screen.findByText('Você parou na história 3')
+  const dialogo = janela.closest('dialog')
+  if (!dialogo) throw Error('Faltou a janela para retomar')
+  const clicar = (texto: string) => fireEvent.click(within(dialogo).getByText(texto))
+  clicar('Continuar')
+  expect(continuar).toHaveBeenCalledTimes(1)
+  clicar('Começar de novo')
+  clicar('Voltar')
+  expect(calls.filter((c) => c.method === 'POST')).toHaveLength(0)
+  clicar('Começar de novo')
+  clicar('Sim, começar de novo')
+  await waitFor(() => expect(navegar).toHaveBeenCalledWith(PLAYER_IDS.attempt))
+  expect(calls.filter((c) => c.method === 'POST')).toEqual([
+    expect.objectContaining({
+      url: attemptUrl + '/restarts',
+      body: expect.objectContaining({
+        expectedVersion: view.attempt.version,
+        reason: 'learner_restart',
+      }),
+    }),
+  ])
 })

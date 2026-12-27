@@ -1,7 +1,10 @@
 'use client'
 
 import { Botao, Campo, Escolhas, Janela } from '@sistemazero/member-shell/components/kids'
-import { VoiceInputButton } from '@sistemazero/member-shell/components/voice-input/voice-input-button'
+import {
+  VistaDaGravacao,
+  VoiceInputButton,
+} from '@sistemazero/member-shell/components/voice-input/voice-input-button'
 import {
   Blocks,
   BookOpen,
@@ -23,6 +26,7 @@ import { comoOpcoes, type RespostaComFigura } from '../convivio/respostas'
 import { ChamarAdulto } from '../moldura/chamar-adulto'
 import { useCrianca, useFaixa, useJovem } from '../moldura/faixa'
 import { Familia } from '../moldura/familia'
+import { GravandoPedido } from '../moldura/gravando'
 import { RECADOS } from './assuntos'
 import { motivoDaFalha, type RascunhoDoPedido, type RespostaDoPedido } from './pedido'
 
@@ -125,7 +129,7 @@ export function JanelaPedirAjuda({
   return (
     <Janela
       aEsquerda
-      className="kz-ajuda"
+      className="kz-ajuda kz-ajuda--pedido"
       simbolo={<Familia arte="rosto-helena" faixa={faixa} className="kz-ajuda__rosto" />}
       titulo={titulo}
       frase={RESPONDE}
@@ -134,7 +138,9 @@ export function JanelaPedirAjuda({
       presa={enviando}
       acoes={botoes}
     >
-      {inventor ? <EmTresPartes {...campos} /> : <PerguntaAberta {...campos} />}
+      <VistaDaGravacao.Provider value={GravandoPedido}>
+        {inventor ? <EmTresPartes {...campos} /> : <PerguntaAberta {...campos} />}
+      </VistaDaGravacao.Provider>
     </Janela>
   )
 }
@@ -176,7 +182,7 @@ function ComFigura({
   return (
     <Janela
       aEsquerda
-      className="kz-ajuda"
+      className="kz-ajuda kz-ajuda--pedido"
       largura={faisca ? 'comum' : 'larga'}
       simbolo={<Familia arte="rosto-helena" faixa={faixa} className="kz-ajuda__rosto" />}
       titulo={titulo}
@@ -199,53 +205,55 @@ function ComFigura({
         desligada={desligado}
         className={faisca ? 'kz-ajuda__figuras' : 'w-full grid-cols-2 sm:grid-cols-3'}
       />
-      {faisca ? (
-        <>
-          {/* A Faísca ainda não escreve: o que ela falou aparece escrito, para um adulto conferir. */}
-          {rascunho.conto ? (
-            <Campo
-              {...campo}
-              id={id}
-              className="w-full"
-              value={rascunho.conto}
-              readOnly={desligado}
-              onChange={(evento: React.ChangeEvent<HTMLTextAreaElement>) =>
-                mudar({ conto: evento.target.value })
-              }
-            />
-          ) : null}
-          {voz ? (
-            <VoiceInputButton
-              teamMessage
-              destaque
-              label="Falar para a equipe"
-              viewerId={viewerId}
-              value={rascunho.conto}
-              maxLength={campo.maxLength}
-              onChange={(conto) => mudar({ conto })}
-              onSpoken={() => mudar({ falado: true })}
-              onBusyChange={onOcupado}
-              textareaId={id}
-              disabled={desligado}
-            />
-          ) : null}
-        </>
-      ) : (
-        <CampoComFala
-          paraEquipe
-          rotulo={campo.rotulo}
-          exemplo={voz ? 'Escreva ou fale' : 'Escreva aqui'}
-          linhas={campo.linhas}
-          maximo={campo.maxLength}
-          valor={rascunho.conto}
-          onMudar={(conto) => mudar({ conto })}
-          onFalou={() => mudar({ falado: true })}
-          onOcupado={onOcupado}
-          viewerId={viewerId}
-          voz={voz}
-          desligado={desligado}
-        />
-      )}
+      <VistaDaGravacao.Provider value={GravandoPedido}>
+        {faisca ? (
+          <>
+            {/* A Faísca ainda não escreve: o que ela falou aparece escrito, para um adulto conferir. */}
+            {rascunho.conto ? (
+              <Campo
+                {...campo}
+                id={id}
+                className="w-full"
+                value={rascunho.conto}
+                readOnly={desligado}
+                onChange={(evento: React.ChangeEvent<HTMLTextAreaElement>) =>
+                  mudar({ conto: evento.target.value })
+                }
+              />
+            ) : null}
+            {voz ? (
+              <VoiceInputButton
+                teamMessage
+                destaque
+                label="Falar para a equipe"
+                viewerId={viewerId}
+                value={rascunho.conto}
+                maxLength={campo.maxLength}
+                onChange={(conto) => mudar({ conto })}
+                onSpoken={() => mudar({ falado: true })}
+                onBusyChange={onOcupado}
+                textareaId={id}
+                disabled={desligado}
+              />
+            ) : null}
+          </>
+        ) : (
+          <CampoComFala
+            paraEquipe
+            rotulo={campo.rotulo}
+            exemplo={voz ? 'Escreva ou fale' : 'Escreva aqui'}
+            linhas={campo.linhas}
+            maximo={campo.maxLength}
+            valor={rascunho.conto}
+            onMudar={(conto) => mudar({ conto })}
+            onFalou={() => mudar({ falado: true })}
+            onOcupado={onOcupado}
+            viewerId={viewerId}
+            voz={voz}
+            desligado={desligado}
+          />
+        )}
+      </VistaDaGravacao.Provider>
     </Janela>
   )
 }

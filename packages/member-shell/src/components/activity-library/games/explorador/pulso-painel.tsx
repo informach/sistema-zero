@@ -11,7 +11,10 @@ import {
 import { PainelFinal } from './pulso-projeto'
 import type { Cenario, Plano, Quadro } from './pulso-simulador'
 
+import { Canteiros } from './quadros-da-aula'
+
 function Grafico({ q, c }: { q: Quadro; c: Cenario }) {
+  if (c.cena === 'limiar' && q.valores) return <Canteiros umidade={q.valores} alertas={q.alertas} />
   if (q.robo !== undefined)
     return (
       <div
@@ -185,7 +188,7 @@ type Props = {
 export function PainelPulso({ c, p, q, contador, total, demo, fim, erro }: Props) {
   const projeto = fim && c.cena === 'painel'
   return (
-    <div className="ea-painel">
+    <div className="ea-painel" data-cena={c.cena}>
       <div className="ea-led">
         {fim ? <BadgeCheck /> : <Sprout />}
         {demo

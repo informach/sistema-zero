@@ -1,5 +1,5 @@
 /* Gerado por packages/ui/scripts/lesson-theme.mjs. Não editar.
- * Fontes SHA-256: b3fb9a18276cc47a24a6d2f6301fe60904dd522fc4f0329ee532c4bdee548af4
+ * Fontes SHA-256: d4e0470c4f79e39b25af87cfada415e7965b0356b9edb5627e6bf99528976086
  */
 @import "tailwindcss";
 @import "./lesson-navigation.css";
@@ -4247,7 +4247,7 @@ body[data-print="game-card"] .game-card-print :where(.sz-community-chrome) {
 }
 
 /* Toast — contraste garantido em ambos os modos */
-:where(body:has(.sz-lesson-ui)) [data-sonner-toast] {
+:where(body:has(.sz-lesson-ui)) [data-sonner-toast]:not(.kz-aviso-no-canto) {
   background: var(--popover) !important;
   color: var(--popover-foreground) !important;
   border: 1px solid var(--border) !important;

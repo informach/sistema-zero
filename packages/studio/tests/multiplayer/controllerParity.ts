@@ -4,18 +4,24 @@
  * (`stepCampaign` do motor real), com as MESMAS fases e as MESMAS entradas.
  *
  * - CAMPANHA: o runtime real do Jogo 2D Avançado (`playCampaign`), teclas pelo caminho de verdade
- *   (tecla → ação), relógio fixo de 60 Hz, dois passos por tick do kernel.
+ *   (tecla → ação), relógio fixo de 60 Hz, dois passos por tick do kernel. O tick de abertura da
+ *   sala (sem entrada) também anda dois passos na campanha: as duas pontas partem do mesmo instante
+ *   e andam o mesmo número de passos (sem isto a campanha ficava um tick atrás do kernel).
  * - KERNEL: o WASM qualificado (`createSimulation`), as regras da aventura compiladas a partir da
  *   mesma fase, entrada `aventura-andar(x, pulo)` a cada tick (como o adaptador manda), sem rede.
  * - ROTEIRO: parado, andar, encostar numa parede, pular segurando o pulo até o ápice e subir num
  *   degrau, descer do degrau, cair de uma borda para o chão de baixo e parar.
  * - MEDIDA: o canto do herói em px da fase (o que a tela desenha), a cada tick.
- * - TOLERÂNCIA: 1 px da fase em x e em y, em TODOS os ticks. Decidida antes da medida: abaixo de
- *   um pixel a criança não vê diferença; o que passar disso é diferença de controle.
+ * - TOLERÂNCIA: 1 px da fase em x e em y, em TODOS os ticks de TODOS os trechos, o controle e o
+ *   contato. Decidida antes da medida (lote C): abaixo de um pixel a criança não vê diferença.
+ *
+ * O herói da aventura é um corpo de peças (`tile-platformer`): o kernel resolve o contato com as
+ * peças pelo mesmo resolvedor da campanha (lote C2 do passo 3, `multiplayer-sim/native/src/
+ * tiles2d.rs`), então pouso, borda e quina também entram no 1 px.
  *
  * O roteiro segura o pulo até depois do ápice (o corte do pulo não existe no kernel), aperta o
- * pulo com o herói no chão (sem coiote nem buffer) e não usa correr, água nem escada: essas
- * diferenças estão em `CAMPAIGN_KERNEL_DIFFERENCES` e as peças que as usam são recusadas.
+ * pulo com o herói no chão (sem buffer) e não usa correr, água nem escada: essas diferenças estão
+ * em `CAMPAIGN_KERNEL_DIFFERENCES` e as peças que as usam são recusadas.
  */
 import type { MultiplayerMode, PlayerSlot } from '@sistemazero/core/multiplayer'
 import { createSimulation } from '../../../multiplayer-sim/src/session'
@@ -79,10 +85,9 @@ interface Step {
 export interface ParitySegment {
   readonly name: string
   /**
-   * `controle`: o que o controle decide (andar, pulo, parede, o voo do pulo andando): 1 px em todo
-   * tick. `contato`: a passagem do ar para o chão ou do chão para o ar perto de uma quina, onde os
-   * dois resolvedores de colisão são diferentes (ver `CONTROLLER_CONTACT_DIFFERENCES`): medido e
-   * relatado, com o fim do trecho conferido; não entra no 1 px.
+   * `controle`: o que o controle decide (andar, pulo, parede, o voo do pulo andando). `contato`: a
+   * passagem do ar para o chão ou do chão para o ar perto de uma quina (pouso, borda, quina). Os
+   * dois tipos têm de ficar a 1 px em todo tick; o tipo só separa as linhas do recibo.
    */
   readonly kind: 'controle' | 'contato'
   /** O herói da fase, em tiles (canto superior esquerdo), como no bloco de fase. */
@@ -155,24 +160,6 @@ export const PARITY_SEGMENTS: readonly ParitySegment[] = [
   },
 ]
 
-/**
- * Por que o contato não entra no 1 px: as duas pontas resolvem colisão de jeitos diferentes, e
- * nenhuma regra compilada muda isso (medido em `controller-parity.test.ts`).
- * - Campanha: o resolvedor de peças empurra pelo eixo de menor sobreposição e só enxerga a peça
- *   de baixo depois de 1 px (`y + h - 1`): parado, o herói afunda até 0,87 px e acumula até
- *   ~35 px/s de queda que ninguém vê; ao sair da borda ele já cai com essa velocidade. Na emenda
- *   de duas peças o chão às vezes empurra o herói até 1 px para a frente, e na quina ele sobe
- *   quando falta menos de um passo para passar do topo.
- * - Kernel: todo corpo tem CCD; num pouso rápido o CCD para o corpo no instante do toque e o
- *   resto do passo não anda (até 1 passo de física de andar, ~1,4 px).
- */
-export const CONTROLLER_CONTACT_DIFFERENCES: readonly string[] = [
-  'Zona morta de 1 px do resolvedor de peças da campanha: o herói parado afunda até 0,87 px e sai da borda já caindo (até ~35 px/s).',
-  'Emenda de peças: o chão da campanha às vezes empurra o herói até 1 px para a frente.',
-  'Quina: a campanha sobe o herói pela quina quando falta menos de um passo para passar do topo; o kernel só depois de passar.',
-  'Pouso rápido no kernel: o CCD para o corpo no toque e o resto do passo não anda (até ~1,4 px).',
-]
-
 export interface ControllerParitySample {
   readonly tick: number
   readonly campaign: readonly [number, number]
@@ -191,7 +178,7 @@ export interface ControllerParitySegmentReport {
   readonly samples: readonly ControllerParitySample[]
   /** Quanto a campanha andou: sem isto, a paridade poderia passar com o herói parado. */
   readonly travelledPx: number
-  /** O último ponto das duas pontas: no contato, as duas têm de terminar no mesmo chão. */
+  /** O último ponto das duas pontas. */
   readonly end: {
     readonly campaign: readonly [number, number]
     readonly kernel: readonly [number, number]
@@ -218,13 +205,12 @@ export async function measureControllerParity(
 ): Promise<ControllerParityReport> {
   const segments: ControllerParitySegmentReport[] = []
   for (const segment of PARITY_SEGMENTS) segments.push(await measureSegment(kernel, mode, segment))
-  const controlled = segments.filter((segment) => segment.kind === 'controle')
   return {
     mode,
     tolerancePx: CONTROLLER_PARITY_TOLERANCE_PX,
     passed: segments.every((segment) => segment.passed),
-    maxDx: Math.max(...controlled.map((segment) => segment.maxDx)),
-    maxDy: Math.max(...controlled.map((segment) => segment.maxDy)),
+    maxDx: Math.max(...segments.map((segment) => segment.maxDx)),
+    maxDy: Math.max(...segments.map((segment) => segment.maxDy)),
     segments,
   }
 }
@@ -256,8 +242,6 @@ async function measureSegment(
     Math.max(...campaign.map((p) => Math.abs(p[1] - campaign[0]![1]))),
   )
   const end = { campaign: campaign[campaign.length - 1]!, kernel: machine[machine.length - 1]! }
-  // No contato, as duas pontas terminam paradas no mesmo chão (a mesma altura, 1 px).
-  const sameGround = Math.abs(end.campaign[1] - end.kernel[1]) <= CONTROLLER_PARITY_TOLERANCE_PX
   return {
     name: segment.name,
     kind: segment.kind,
@@ -267,9 +251,8 @@ async function measureSegment(
     worst,
     passed:
       travelledPx > PX &&
-      (segment.kind === 'controle'
-        ? maxDx <= CONTROLLER_PARITY_TOLERANCE_PX && maxDy <= CONTROLLER_PARITY_TOLERANCE_PX
-        : sameGround),
+      maxDx <= CONTROLLER_PARITY_TOLERANCE_PX &&
+      maxDy <= CONTROLLER_PARITY_TOLERANCE_PX,
     samples,
     travelledPx,
     end,
@@ -296,6 +279,8 @@ async function campaignTrajectory(
     },
   })
   try {
+    // O tick de abertura: o kernel anda os dois passos dele sem entrada (`kernelTrajectory`).
+    run.run(2)
     const out: [number, number][] = []
     let right = false
     let left = false

@@ -88,6 +88,32 @@ describe('entrada da criança', () => {
     fireEvent.click(screen.getByRole('button', { name: 'Tentar de novo' }))
     expect((screen.getByLabelText('Seu número secreto') as HTMLInputElement).value).toBe('')
   })
+  test('Voltar do PIN limpa os números e devolve o foco ao perfil sem trocar de página', async () => {
+    install(() => Response.json({ ok: true }))
+    await act(async () => {
+      render(
+        <StudentEntry
+          profiles={profiles.map((p) => ({ ...p, pinRequired: true }))}
+          destination="/cursos/cade/aulas/1"
+          familia="https://familia.example/login"
+        />,
+      )
+    })
+    const perfil = () => screen.getByRole('button', { name: /André/ })
+    fireEvent.click(perfil())
+    fireEvent.click(screen.getByRole('button', { name: '1' }))
+    fireEvent.click(screen.getByRole('button', { name: 'Voltar' }))
+    expect(document.activeElement).toBe(perfil())
+    expect(screen.getByRole('link', { name: /Sou responsável/ }).getAttribute('href')).toBe(
+      'https://familia.example/login',
+    )
+    fireEvent.click(perfil())
+    expect(
+      (screen.getByLabelText('Seu número secreto', { selector: 'input' }) as HTMLInputElement)
+        .value,
+    ).toBe('')
+  })
+
   test('o teclado da tela digita e apaga, e tentativas demais pedem para esperar', async () => {
     install((path) =>
       path.endsWith('prepare')
@@ -173,6 +199,24 @@ describe('entrada da criança', () => {
     expect(await screen.findByRole('alert')).toBeTruthy()
     expect(paths).toEqual([`/api/profiles/${profileId}/select`])
     expect(Boolean(screen.queryByLabelText('Código de acesso'))).toBe(false)
+  })
+
+  test('no aparelho novo, só aceita o código quando a entrada está pronta', async () => {
+    const preparo = Promise.withResolvers<Response>()
+    install(() => preparo.promise)
+    render(<StudentEntry profiles={[]} />)
+    const campo = screen.getByRole('textbox', { name: 'Código de acesso' })
+    const entrar = screen.getByRole('button', { name: 'Entrar' })
+    expect(campo.hasAttribute('disabled')).toBe(true)
+    expect(entrar.hasAttribute('disabled')).toBe(true)
+    await act(async () => {
+      preparo.resolve(Response.json({ ok: true }))
+    })
+    expect(campo.hasAttribute('disabled')).toBe(false)
+    expect(document.activeElement).toBe(campo)
+    expect(entrar.hasAttribute('disabled')).toBe(true)
+    fireEvent.change(campo, { target: { value: 'ABCDE-FGHJK' } })
+    expect(entrar.hasAttribute('disabled')).toBe(false)
   })
 
   test('navegador novo pede o código de acesso, sem e-mail ou senha do responsável', async () => {

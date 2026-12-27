@@ -49,7 +49,7 @@ export function OutraVersao({
   onTrocar: () => void
   onFechar: () => void
 }) {
-  const { kids, primeiras, faisca } = useFaixaDaAtividade()
+  const { kids, primeiras, faisca, faixa } = useFaixaDaAtividade()
   const chamar = useChamarAdulto()
   const { rascunho } = useLessonCopy()
   const [escolhida, setEscolhida] = useState<'daqui' | 'outra'>(primeiras ? 'daqui' : 'outra')
@@ -82,27 +82,50 @@ export function OutraVersao({
       />
     )
   const trazer = !primeiras && escolhida === 'outra'
-  const titulo = primeiras ? `Este ${coisa} mudou em outro computador` : rascunho.outraVersaoTitulo
+  const titulo = faisca
+    ? 'Qual destes é o seu?'
+    : primeiras
+      ? `Este ${coisa} mudou em outro computador`
+      : rascunho.outraVersaoTitulo
+  const nomes: [string, string] = faisca ? ['Este', 'Este outro'] : ['O daqui', 'O outro']
+  const frases = faisca
+    ? []
+    : primeiras
+      ? ESCOLHER
+      : [
+          'Trazer troca as duas de lugar: a de agora fica guardada aqui, e você pode voltar para ela do mesmo jeito.',
+        ]
   return (
     <Pergunta
       titulo={titulo}
-      frases={primeiras ? ESCOLHER : [rascunho.outraVersaoExplica]}
+      larga={
+        faixa === 'inventor' ||
+        faixa === 'arquiteto' ||
+        faixa === 'visionario' ||
+        faixa === 'realizador'
+      }
+      aEsquerda={false}
+      frases={frases}
       lidas={
-        primeiras ? [`${titulo}.`, ESCOLHER[0], 'O daqui ou o outro?', ESCOLHER[1]] : undefined
+        faisca
+          ? [titulo, ...nomes]
+          : primeiras
+            ? [`${titulo}.`, ESCOLHER[0], 'O daqui ou o outro?', ESCOLHER[1]]
+            : undefined
       }
       falha={aviso}
       onFechar={onFechar}
       nao={primeiras ? null : undefined}
       outra={faisca ? chamar?.({}) : null}
       acao={{
-        rotulo: trazer ? rascunho.trazer : 'Usar este',
+        rotulo: faisca ? 'É este' : trazer ? rascunho.trazer : 'Usar este',
         icone: trazer ? Download : Check,
         fazendo: trocando && 'Trazendo',
         onClick: escolhida === 'outra' ? onTrocar : onFechar,
       }}
     >
       <Escolhas
-        rotulo={ESCOLHER[0]}
+        rotulo={faisca ? titulo : ESCOLHER[0]}
         colunas={2}
         className="w-full"
         escolhidas={[escolhida]}
@@ -110,8 +133,8 @@ export function OutraVersao({
         desligada={trocando}
         opcoes={(['daqui', 'outra'] as const).map((id) => ({
           id,
-          texto: id === 'daqui' ? 'O daqui' : 'O outro',
-          frase: hora(versoes[id]),
+          texto: id === 'daqui' ? nomes[0] : nomes[1],
+          frase: faisca ? null : hora(versoes[id]),
           foto: <Foto src={versoes[id].capa} icone={icone} className="aspect-video" />,
         }))}
       />

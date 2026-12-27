@@ -186,54 +186,72 @@ function Visual({ c, p, q, passo }: { c: Cenario; p: Plano; q: Quadro; passo: nu
     )
   if (id === 'grafo') return <Rotas q={q} />
   if (id === 'arvore')
-    // Cada pergunta tem o seu Sim e o seu Não, e a segunda pergunta fica abaixo do ramo do Sim da
-    // primeira, sem linha passando por cima do texto.
     return (
       <svg
         className="ea-mapa"
-        viewBox="0 0 360 164"
+        viewBox="0 0 800 450"
         role="img"
-        aria-label="Oficina? Não leva ao primeiro lugar. Sim leva à pergunta Com som?: Sim ao segundo lugar, Não ao terceiro."
+        aria-label="Tem oficina? Não leva ao primeiro lugar. Sim leva à pergunta Tem som? Sim ao segundo lugar, não ao terceiro."
       >
         <path
-          d="M150 26H59V124M150 26H250V66M250 88V94M175 94H302M175 94V124M302 94V124"
+          d="M400 96L170 190M400 96L560 170M560 238L420 340M560 238L690 340"
+          stroke="#46536e"
+          strokeWidth="6"
           fill="none"
-          stroke="#6fc4fb"
-          strokeWidth="4"
         />
-        <text x="150" y="18" fill="white" textAnchor="middle">
-          Oficina?
-        </text>
-        <text x="250" y="83" fill="white" textAnchor="middle">
-          Com som?
-        </text>
-        {(
-          [
-            ['Não', 67, 70],
-            ['Sim', 258, 52],
-            ['Sim', 183, 116],
-            ['Não', 310, 116],
-          ] as const
-        ).map(([s, x, y]) => (
-          <text key={`${s}-${x}`} x={x} y={y} fill="white">
-            {s}
+        <g textAnchor="middle" fontWeight="900" fontSize="34">
+          <rect x="262" y="26" width="276" height="72" rx="20" fill="#1b5cf3" />
+          <text x="400" y="74" fill="white">
+            Tem oficina?
           </text>
-        ))}
-        {[59, 175, 302].map((x, i) => (
-          <g key={'ramo' + String(i)} transform={'translate(' + x + ' 130)'}>
-            <rect
-              width="104"
-              height="33"
-              rx="10"
-              x="-52"
-              y="-6"
-              fill={i === q.foco ? '#ffdc67' : '#dceafb'}
-            />
-            <text y="16" textAnchor="middle" fill="#132d4d">
-              {q.itens[i]}
-            </text>
-          </g>
-        ))}
+          <rect x="450" y="170" width="220" height="68" rx="20" fill="#6836c9" />
+          <text x="560" y="216" fill="white">
+            Tem som?
+          </text>
+          {(
+            [
+              ['não', 282, 145],
+              ['sim', 495, 134],
+              ['sim', 490, 289],
+              ['não', 628, 289],
+            ] as const
+          ).map(([t, x, y]) => (
+            <g key={x} transform={`translate(${x} ${y})`}>
+              <rect x="-36" y="-20" width="72" height="40" rx="20" fill="white" />
+              <text fontSize="26" y="9" fill="#0f1a33">
+                {t}
+              </text>
+            </g>
+          ))}
+          {(
+            [
+              [170, 190],
+              [420, 340],
+              [690, 340],
+            ] as const
+          ).map(([x, y], i) => {
+            const item = q.itens[i]
+            const vazio = !item || item === '…'
+            const foco = q.foco === i
+            return (
+              <g key={x} transform={`translate(${x} ${y})`}>
+                <rect
+                  x="-92"
+                  width="184"
+                  height="68"
+                  rx="16"
+                  fill={vazio ? 'white' : foco ? '#ffdc67' : '#0b7a54'}
+                  stroke={vazio ? '#8294b3' : 'none'}
+                  strokeWidth="4"
+                  strokeDasharray="10 8"
+                />
+                <text fontSize="30" y="45" fill={vazio || foco ? '#0f1a33' : 'white'}>
+                  {vazio ? '?' : item}
+                </text>
+              </g>
+            )
+          })}
+        </g>
       </svg>
     )
   if (id === 'bairro')
@@ -335,7 +353,7 @@ export function PainelEstacao({
 }) {
   const jogo = fim && (c.cena === 'resgate' || c.cena === 'projeto')
   return (
-    <div className="ea-painel">
+    <div className="ea-painel" data-cena={c.cena}>
       <div className="ea-led">
         <TrainFront />
         {demo

@@ -161,11 +161,12 @@ export function M3Quadro({
 export function M3Cena({
   children,
   className,
-}: Readonly<{ children: ReactNode; className?: string }>) {
+  sobreCenario = false,
+}: Readonly<{ children: ReactNode; className?: string; sobreCenario?: boolean }>) {
   return (
     <div
       className={cn('@container/m3 relative isolate rounded-[28px] p-3', className)}
-      style={{ background: M3_COR.fundo }}
+      style={{ background: sobreCenario ? 'transparent' : M3_COR.fundo }}
     >
       <M3Estilos />
       {children}

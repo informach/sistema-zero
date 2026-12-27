@@ -96,6 +96,49 @@
   height: 1.35em;
 }
 
+/* A faixa da aula é medida com o rodapé. Mesmo sem rede, Sair e os controles continuam disponíveis. */
+body:has(.kz-internet--aula) .kz-internet:not(.kz-internet--aula) {
+  display: none;
+}
+.sz-lesson-nav-immersive:has(.kz-internet--aula) {
+  background: var(--kz-quase-suave);
+}
+.sz-lesson-nav-immersive .kz-internet--aula {
+  margin: 0 auto;
+  max-width: 80rem;
+  padding: 0;
+  border-radius: 0;
+  box-shadow: none;
+}
+@media (width < 40rem) {
+  .kz-internet--aula .kz-internet__texto > * {
+    font-size: var(--fx-apoio);
+    line-height: 1.25;
+  }
+  .kz-internet--aula > .kz-ladrilho {
+    display: none;
+  }
+}
+@media (width < 25rem) {
+  .sz-lesson-nav-inner:has(.kz-botao.sz-lesson-nav-next[aria-busy="true"]) {
+    flex-wrap: wrap;
+  }
+  .sz-lesson-nav-inner .sz-lesson-nav-next[aria-busy="true"] {
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+}
+
+/* O Estúdio na coluna da atividade. O modo expandido tem sua própria altura. */
+.kz-estudio-na-aula {
+  height: clamp(24rem, 54dvh, 32rem);
+}
+@media (width >= 68rem) {
+  .kz-estudio-na-aula {
+    height: clamp(36rem, 64dvh, 40rem);
+  }
+}
+
 /* ── O pé ── */
 .sz-lesson-sections .sz-lesson-nav-immersive:has(.kz-botao) {
   border-top: 2px solid var(--sz-line);
@@ -124,6 +167,19 @@
   }
   .sz-lesson-nav-inner:has(.kz-botao) > div:last-child {
     min-width: 0;
+  }
+}
+
+/* O desenho repete a instrução. Preserve o texto e a leitura em voz alta. */
+@media (width < 23rem) {
+  .sz-lesson-nav-inner .kz-falta:has(> .kz-ouvir) > .kz-ladrilho {
+    display: none;
+  }
+  .sz-lesson-nav-inner .kz-falta:has(> .kz-ouvir) > .kz-falta__texto {
+    font-size: var(--fx-apoio);
+  }
+  .kids-aula .sz-lesson-video-gate-card .kz-botao--grande {
+    padding-inline: 0.6em;
   }
 }
 
@@ -360,13 +416,83 @@ body:has(.kz-aula-resposta) .sz-lesson-nav-immersive {
     0 0 0 var(--fx-contorno) var(--sz-line),
     0 var(--fx-relevo) 0 var(--fx-contorno) var(--sz-card-step);
 }
+/* O aviso define a altura enquanto a atividade está bloqueada. O editor permanece
+   montado e recupera a altura natural quando o vídeo libera a atividade. */
+.kids-aula .sz-lesson-video-gate-host > [inert] {
+  contain: size;
+  overflow: clip;
+  min-height: 0;
+}
+.kids-aula .sz-lesson-sections .sz-lesson-video-gate {
+  align-items: center;
+  padding: calc(var(--fx-vao) * 0.8);
+}
+.kids-aula .sz-lesson-sections .sz-lesson-video-gate-card {
+  max-width: 30rem;
+  padding: calc(var(--fx-vao) * 0.9);
+  gap: calc(var(--fx-vao) * 0.5);
+  color: var(--sz-ink);
+}
+.kids-aula .sz-lesson-video-gate-mascot > * {
+  width: calc(var(--fx-zappy) * 1.2);
+  height: calc(var(--fx-zappy) * 1.2);
+}
+.kids-aula .sz-lesson-sections .sz-lesson-video-gate-title {
+  min-width: 0;
+  color: inherit;
+  font-size: var(--fx-secao);
+  font-weight: 900;
+  text-wrap: balance;
+}
+.kids-aula .sz-lesson-sections .sz-lesson-video-gate-text {
+  max-width: none;
+  color: inherit;
+  font-size: var(--fx-texto);
+  line-height: 1.35;
+  font-weight: 800;
+}
 .kids-aula .sz-lesson-sections .sz-lesson-block {
   padding: var(--sz-activity-card-padding);
 }
-.kids-aula .sz-lesson-sections .sz-lesson-block:has(.sz-lesson-materials[data-kids]) {
+.kids-aula
+  .sz-lesson-sections
+  .sz-lesson-block:has(.sz-lesson-materials[data-kids], .kz-aula-em-breve) {
   background: transparent;
   box-shadow: none;
   padding: 0;
+}
+
+/* A revisão já nomeia a etapa e apresenta a cena e as alternativas em cartões. */
+[data-band="explorador"] .sz-lesson-immersive:has([data-sz-previsao]) {
+  max-width: 65rem;
+}
+[data-band="explorador"] .sz-lesson-sections .sz-lesson-block:has([data-sz-previsao]) {
+  background: transparent;
+  box-shadow: none;
+  padding: 0;
+}
+[data-band="explorador"] .kz-rotulo:has(~ [data-sz-previsao]) {
+  display: none;
+}
+
+.kids-aula .sz-lesson-sections[data-layout="reading"]:has(.kz-aula-em-breve) {
+  max-width: 57.5rem;
+}
+.kids-aula .sz-lesson-sections[data-layout="reading"]:has(.sz-lesson-materials[data-kids]) {
+  max-width: 65rem;
+}
+.kids-aula .sz-lesson-block:has(.kz-aula-em-breve:only-child):only-child {
+  display: grid;
+  place-items: center;
+  min-height: calc(100dvh - 2 * var(--fx-toque) - 7rem);
+}
+.kz-aula-em-breve {
+  width: 100%;
+}
+.kz-aula-em-breve > img {
+  width: min(100%, calc(var(--fx-zappy) * 2.8));
+  height: auto;
+  object-fit: contain;
 }
 .sz-lesson-materials[data-kids] {
   container: materiais / inline-size;
@@ -481,4 +607,314 @@ body:has(.kz-aula-resposta) .sz-lesson-nav-immersive {
   .sz-lesson-material-cta {
   translate: 0 var(--fx-relevo);
   box-shadow: 0 0 0 var(--fx-contorno) var(--sz-line);
+}
+
+/* Faça você e jogo da biblioteca. O alvo do toque ocupa a casa inteira, inclusive vazia. */
+:is(.sz-faisca-faca, .kz-jogo[data-mecanica="ninhos"]) [data-ninhos="4"] {
+  gap: calc(var(--fx-vao) * 0.5);
+}
+:is(.sz-faisca-faca, .kz-jogo[data-mecanica="ninhos"]) [data-ninhos="4"] > :first-child {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: calc(var(--fx-vao) * 0.45);
+  width: 100%;
+}
+:is(.sz-faisca-faca, .kz-jogo[data-mecanica="ninhos"]) [data-ninhos="4"] [data-ocupado] {
+  position: relative;
+  justify-content: center;
+  height: clamp(6.5rem, 12vh, 8rem);
+  border-radius: var(--fx-raio-carta);
+  background: var(--sz-ground);
+  border: 3px dashed var(--sz-ink-muted);
+}
+:is(.sz-faisca-faca, .kz-jogo[data-mecanica="ninhos"]) [data-ninhos="4"] [data-ocupado="true"] {
+  background: color-mix(in srgb, var(--kz-verde) 13%, var(--sz-card));
+  border: 4px solid var(--kz-verde);
+}
+:is(.sz-faisca-faca, .kz-jogo[data-mecanica="ninhos"]) [data-ninhos="4"] [data-ocupado] > div {
+  position: absolute;
+  top: 0;
+  margin: 0;
+  height: 62%;
+}
+:is(.sz-faisca-faca, .kz-jogo[data-mecanica="ninhos"]) [data-ninhos="4"] [data-fg-drop^="ninho-"] {
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  width: 100%;
+  height: 100%;
+  border-radius: inherit;
+}
+:is(.sz-faisca-faca, .kz-jogo[data-mecanica="ninhos"])
+  [data-ninhos="4"]
+  [data-fg-drop^="ninho-"]
+  > svg {
+  width: min(95%, 7rem);
+  height: 65%;
+}
+:is(.sz-faisca-faca, .kz-jogo[data-mecanica="ninhos"]) [data-ninhos="4"] [data-fg-drop="chao"] {
+  background: var(--sz-ground);
+  gap: calc(var(--fx-vao) * 0.4);
+}
+:is(.sz-faisca-faca, .kz-jogo[data-mecanica="ninhos"])
+  [data-ninhos="4"]
+  [data-fg-drop="chao"]
+  > button {
+  background: var(--sz-card);
+  border-radius: var(--fx-raio-carta);
+  box-shadow: 0 4px var(--sz-ink-muted);
+}
+:is(.sz-faisca-faca, .kz-jogo[data-mecanica="ninhos"])
+  [data-ninhos="4"]
+  [data-fg-drop="chao"]
+  > button[aria-pressed="true"] {
+  outline: 4px solid var(--sz-action);
+}
+
+/* No jogo há espaço para quatro casas lado a lado quando o menu fica à esquerda.
+   A aula compartilha a tela com o vídeo, por isso conserva as duas colunas. */
+.kz-jogo[data-mecanica="ninhos"] [data-ninhos="4"] [data-ocupado] > div {
+  pointer-events: none;
+}
+.kz-jogo[data-mecanica="ninhos"] [data-ninhos="4"] [data-ocupado] > div > button {
+  pointer-events: auto;
+}
+.kz-jogo[data-mecanica="ninhos"] [data-ninhos="4"] [data-fg-drop="chao"] {
+  padding: clamp(8px, 1.4vh, 16px);
+  gap: clamp(8px, 1vw, 16px);
+}
+@media (min-width: 1024px) {
+  .kz-jogo[data-mecanica="ninhos"] [data-ninhos="4"] > :first-child {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+  .kz-jogo[data-mecanica="ninhos"] [data-ninhos="4"] [data-ocupado] {
+    height: clamp(7rem, 19vh, 12rem);
+  }
+  .kz-jogo[data-mecanica="ninhos"] [data-ninhos="4"] [data-fg-drop^="ninho-"] > svg {
+    width: min(95%, 11rem);
+  }
+  .kz-jogo[data-mecanica="ninhos"] [data-ninhos="4"] button[aria-pressed],
+  .kz-jogo[data-mecanica="ninhos"] [data-ninhos="4"] button[aria-pressed] > svg {
+    width: clamp(4rem, 10vh, 7rem);
+    height: clamp(4rem, 10vh, 7rem);
+  }
+}
+
+/* O resultado fica no lugar do Estúdio, com a capa do projeto se o aparelho a guardou. */
+.kz-resultado-do-projeto {
+  position: relative;
+  display: grid;
+  align-items: center;
+  gap: var(--fx-vao);
+  padding: calc(var(--fx-toque) + var(--fx-vao)) var(--fx-vao) var(--fx-vao);
+  overflow-wrap: anywhere;
+}
+.kz-resultado-do-projeto > * {
+  min-width: 0;
+}
+/* Em telas curtas a miniatura não pode empurrar a ação para baixo da barra fixa. */
+@media (width < 40rem) and (height < 48rem) {
+  .kz-resultado-do-projeto > .kz-foto,
+  .kz-resultado-do-projeto .kz-janela__figura {
+    display: none;
+  }
+  .kz-resultado-do-projeto {
+    padding-inline: 0;
+  }
+}
+@media (width >= 68rem) {
+  .kids-aula .sz-lesson-immersive[data-layout="reading"]:has(.kz-resultado-do-projeto) {
+    max-width: 65rem;
+  }
+  .kz-resultado-do-projeto:has(> .kz-foto) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* A escolha inteira continua visível quando a coluna da experiência encolhe. */
+.kz-colisao {
+  display: grid;
+  gap: var(--fx-vao);
+  container-type: inline-size;
+}
+.kz-colisao fieldset {
+  min-width: 0;
+}
+.kz-colisao legend {
+  font-weight: 800;
+  margin-block-end: 0.5rem;
+}
+.kz-colisao fieldset > div,
+.kz-colisao__acoes {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.6rem;
+}
+.kz-colisao button {
+  white-space: normal;
+  min-width: 0;
+  height: auto;
+  min-height: 2.75rem;
+}
+.kz-colisao [aria-pressed="true"] {
+  outline: 0.1875rem solid var(--sz-action);
+  outline-offset: 0.0625rem;
+}
+.kz-colisao [aria-pressed="true"]:focus-visible {
+  outline-color: var(--sz-ink);
+  outline-offset: 0.25rem;
+}
+@container (width < 23rem) {
+  .kz-colisao fieldset > div,
+  .kz-colisao__acoes {
+    grid-template-columns: 1fr;
+  }
+}
+
+.kz-quiz-revisao > .kz-revisao-ilustrada {
+  flex-direction: column;
+  align-items: stretch;
+  padding-inline: 0;
+}
+.kz-revisao-ilustrada .kz-quiz-porque {
+  display: flex;
+  align-items: center;
+  gap: calc(var(--fx-vao) * 0.5);
+}
+.kz-quiz-revisao .kz-revisao-ilustrada .kz-quiz-porque > div {
+  flex: 1;
+  min-width: 0;
+}
+.kz-revisao-ilustrada .kz-quiz-porque > :first-child {
+  width: clamp(2.5rem, 9vw, 5rem);
+  flex: none;
+}
+.kz-revisao-ilustrada .kz-escolhas--foto img {
+  max-height: none;
+}
+
+.sz-lesson-sections:has(.kz-revisao-ilustrada) {
+  max-width: 75rem;
+}
+.kz-revisao-ilustrada .kz-quiz-porque[data-certa] {
+  background: color-mix(in srgb, var(--kz-verde) 12%, var(--sz-card));
+}
+.kz-revisao-ilustrada .kz-quiz-porque .lesson-prose {
+  color: var(--sz-ink);
+  font-size: var(--fx-texto);
+  font-weight: 800;
+}
+.kz-revisao-ilustrada .kz-quiz-porque .lesson-prose > p {
+  margin: 0;
+}
+.kz-revisao-ilustrada .kz-escolha__pe .kz-letra {
+  display: none;
+}
+.kz-revisao-ilustrada .kz-escolha__pe {
+  justify-content: center;
+}
+@media (width < 24rem) {
+  .kz-revisao-ilustrada .kz-quiz-porque {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 0.25rem;
+    padding: 0.5rem;
+  }
+  .kz-revisao-ilustrada .kz-quiz-porque > :first-child {
+    justify-self: center;
+    grid-column: 2;
+    grid-row: 1;
+  }
+  .kz-quiz-revisao .kz-revisao-ilustrada .kz-quiz-porque > div:nth-child(2) {
+    grid-column: 1;
+    grid-row: 1 / 3;
+  }
+  .kz-revisao-ilustrada .kz-quiz-porque > :last-child:not(:nth-child(2)) {
+    justify-self: center;
+  }
+}
+
+@media (width < 24rem) {
+  [data-band="faisca"] .kz-escolhas--foto .kz-escolha__pe {
+    flex-direction: column;
+    gap: 0.25rem;
+    text-align: center;
+  }
+}
+
+/* Na coluna da aula, o palco e os números precedem as escolhas. */
+.kz-experimento {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: calc(var(--fx-vao) * 0.6);
+  container: experimento / inline-size;
+  font-size: var(--fx-texto);
+  color: var(--sz-ink);
+}
+.kz-experimento__cena {
+  width: 100%;
+  display: block;
+  border-radius: var(--fx-raio);
+}
+.kz-experimento__numeros,
+.kz-experimento__acoes,
+.kz-experimento__linha,
+.kz-experimento__resposta {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: calc(var(--fx-vao) * 0.45);
+}
+.kz-experimento__numeros span {
+  background: var(--sz-ground);
+  font-weight: 800;
+  border-radius: var(--fx-raio);
+  padding: 0.45em 0.8em;
+}
+.kz-experimento__linha [aria-pressed="true"] {
+  outline: 3px solid var(--sz-action);
+  outline-offset: 1px;
+}
+.kz-experimento__linha [aria-pressed="true"]:focus-visible {
+  outline-color: var(--sz-ink);
+  outline-offset: 4px;
+}
+.kz-experimento .kz-botao {
+  white-space: normal;
+  min-height: max(44px, var(--fx-toque));
+  height: auto;
+  min-width: 0;
+  padding-inline: 0.8em;
+  max-width: 100%;
+}
+.kz-experimento__acoes {
+  justify-content: center;
+}
+.kz-experimento__resposta {
+  padding: var(--fx-vao);
+  border-radius: var(--fx-raio);
+  background: var(--kz-quase-suave);
+}
+.kz-experimento__resposta[data-acerto="true"] {
+  background: var(--kz-certo-suave);
+}
+.kz-experimento summary {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  cursor: pointer;
+  text-decoration: underline;
+}
+.kz-experimento .kz-colisao {
+  gap: calc(var(--fx-vao) * 0.55);
+}
+@container experimento (width >= 35rem) {
+  .kz-experimento .kz-colisao fieldset {
+    display: flow-root;
+  }
+  .kz-experimento .kz-colisao legend {
+    float: left;
+    width: 28%;
+    padding-block: 0.6em;
+  }
 }

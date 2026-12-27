@@ -133,7 +133,11 @@ que nunca mandou movimento, regras sem movimento e o lobby.
 (`docs/operacao/multiplayer/pacote-local.md`), o `--gravar` atualiza o SHA-256 dos artefatos no
 próprio manifesto 1.0.0. Cortar um 1.0.1 exigiria um manifesto novo em `multiplayer-sim/releases`
 (com `previous` e evidência dos três sistemas), no pacote do kernel em que o lote C2 trabalha.
-Não cortei. O `versao.json` regenerado não muda; os bytes do pacote estão no manifesto regravado.
+Não cortei. O `versao.json` regenerado não muda com este lote: o kernel dele é o `ede89f6d…`, que
+o lote C2 trouxe pela staging. Os bytes novos do pacote ficaram no manifesto regravado, depois de
+juntar a staging com o kernel `ede89f6d…`. O artefato `pacote-local` passou a ter SHA-256
+`842bed0010fb9cd1fe34efad707de0c718e87ed24e48b114ce62fc8dce1099a9` e 5.290.056 bytes; o
+`navegador` não mudou.
 
 ## 3. O roteiro da prova sem `--from-source`
 

@@ -5,11 +5,13 @@ import {
 } from '@sistemazero/core/activity-games/arquiteto-financas'
 import { libraryLearnerName } from '@sistemazero/core/activity-library/learner-names'
 import { adultoDasMaiores, diarioDeTestes, testesGuardados } from '../moldura-das-financas/diario'
-import { palcoDoQuadro, telaDoQuadro } from '../moldura-das-financas/quadro'
+import { graficoDeJuros, leituraDeJuros } from '../moldura-das-financas/juros'
+import { escolhasDaRodada, palcoDoQuadro, telaDoQuadro } from '../moldura-das-financas/quadro'
+import { movimentoDoMes, quadroDeValores } from '../moldura-das-financas/recibos'
 import { abrirTela } from '../moldura-das-financas/tela'
 import IC from '../vila/icons.json'
 import { M, mil, model, num, pct, readData } from './arquiteto-calculos'
-import { nomeDoDiario, ondeFica } from './edicoes'
+import { cenaDaParada, nomeDoDiario, ondeFica } from './edicoes'
 import { usarEscalaDoJogo } from './escala-do-dinheiro'
 import {
   faltaNaMesa,
@@ -190,6 +192,9 @@ export function mountArquiteto(element, host, ART, baseStyles, escapeText) {
   let marks = []
   // O valor em reais sem o símbolo, na escala do jogo (as contas que dividem reais por reais).
   const reaisSemSimbolo = (x) => M(x).replace(/^-?R\$ /, (s) => (s.startsWith('-') ? '-' : ''))
+  const movimentos = [40, 240, -100, -30]
+  const repartir = () =>
+    !field && !demo && n === 4 && r === 1 && m.kind === 'lab' && phase === 'work'
   function equation() {
     // O laboratório com conta própria já traz a conta por extenso.
     if (m.propria) return [m.explain(S)]
@@ -207,7 +212,12 @@ export function mountArquiteto(element, host, ART, baseStyles, escapeText) {
         return [
           n === 43
             ? M(1200) + ' − ' + M(750) + (r ? ' − ' + M(60) : '') + ' = ' + M(cap)
-            : M(40) + ' + ' + M(240) + ' − ' + M(100) + (r ? ' − ' + M(30) : '') + ' = ' + M(cap),
+            : movimentos
+                .slice(0, r ? 4 : 3)
+                .map((valor, i) => (valor < 0 ? ' − ' : i ? ' + ' : '') + M(Math.abs(valor)))
+                .join('') +
+              ' = ' +
+              M(cap),
           M(cap) + ' − ' + M(x) + ' − ' + M(y) + ' = ' + M(cap - x - y),
         ]
       }
@@ -562,6 +572,22 @@ export function mountArquiteto(element, host, ART, baseStyles, escapeText) {
   // Na segunda pergunta, o caso continua à vista (24/12/2026): o enunciado, o que a pessoa decidiu e o
   // resultado. Sem isso, a conta pedia números que já tinham saído da tela. A pergunta fica no balão.
   function casesCard() {
+    if (!field && n === 4 && r === 1 && phase === 'why' && m.kind === 'lab') {
+      const total = movimentos.reduce((soma, valor) => soma + valor, 0)
+      const [material, transporte] = m.values(S)
+      return (
+        quadroDeValores(
+          'O que você montou',
+          ['Saldo do mês', 'Material', 'Transporte'],
+          [total, -material, -transporte],
+          'Livre',
+          M,
+        ) +
+        '<p>' +
+        escapeText(m.q) +
+        '</p>'
+      )
+    }
     const pair = m.kind === 'pair',
       right = (t) => '<b>' + ico('Check') + t + '</b>',
       text = (t) => '<p>' + t + '</p>'
@@ -954,6 +980,11 @@ export function mountArquiteto(element, host, ART, baseStyles, escapeText) {
       '</small></div>'
     )
   }
+  const mostrandoJuros = () => !field && !demo && phase === 'work' && n === 10 && r === 0
+  const graficoDoMes = () => {
+    const saldos = m.controls[0].values.map((_, i) => m.read([i])[3][1])
+    return graficoDeJuros(saldos, S[0], M, saldos[2])
+  }
   function labView() {
     const [x, y] = m.values(S)
     let [out, desc, a, b] = m.read(S)
@@ -1144,6 +1175,18 @@ export function mountArquiteto(element, host, ART, baseStyles, escapeText) {
         (r ? ico('ArrowRight') + '<b>Mês 2<br>' + (escondido ? '?' : M(220.5)) + '</b>' : '') +
         '</div>' +
         bars
+    if (mostrandoJuros()) {
+      return [
+        `<div class="controlsA">${cards}</div>${leituraDeJuros(x, a[2], M(b[1] - a[1]), b[2])}`,
+        more,
+      ]
+    }
+    if (repartir()) {
+      return [
+        `<div class="controlsA">${cards}</div><div class="sumline" role="status">${out}</div>`,
+        more,
+      ]
+    }
     const body =
       '<div class="controlsA">' +
       cards +
@@ -1404,6 +1447,8 @@ export function mountArquiteto(element, host, ART, baseStyles, escapeText) {
     phase === 'why' ? evidence() : phase === 'win' && fala.segunda() ? summary() : board
   const noExemplo = (extra) => '<div class="demoDetail" inert>' + extra + '</div>'
   function lado(extra) {
+    if (!field && phase === 'why' && !(realizador && tools.proofDue()))
+      return escolhasDaRodada(m.ask, reasons(), reason)
     const wonNow = phase === 'win',
       isWhy = phase === 'why'
     return isWhy && realizador && tools.proofDue()
@@ -1445,7 +1490,9 @@ export function mountArquiteto(element, host, ART, baseStyles, escapeText) {
       caderno: 'diario',
       registro: realizador,
       rodada: r,
-      nomesDasRodadas: levels,
+      ...cenaDaParada(host.tier, n, levels),
+      ...(m.kind === 'link' ? { lugar: 'praca' } : {}),
+      ...(n === 10 && r === 0 && m.kind === 'lab' ? { lugar: 'lab' } : {}),
       estrelas: range3.map((i) => won(n, i)),
       exemplo: demo && {
         passo: stage + 1,
@@ -1469,10 +1516,38 @@ export function mountArquiteto(element, host, ART, baseStyles, escapeText) {
   function pintarQuadro(board, extra) {
     const ganhou = phase === 'win',
       segunda = phase === 'why'
+    if (mostrandoJuros()) {
+      quadro.pintar(
+        emVolta(),
+        palcoDoQuadro({
+          fase: phase,
+          parado: false,
+          mesa: graficoDoMes(),
+          rotulo: 'Experimente',
+          lado: lado(board + extra),
+        }),
+      )
+      return
+    }
+    if (repartir()) {
+      const resumo = movimentoDoMes(host.tier, movimentos, M)
+      quadro.pintar(
+        emVolta(),
+        `<div id="inside" class="mes">
+          <div class="side">${resumo}</div>
+          <div id="work" data-phase="work"><h2>Reparta o saldo</h2>${lado(board + extra)}</div>
+        </div>`,
+      )
+      return
+    }
     quadro.pintar(
       emVolta(),
       palcoDoQuadro({
         fase: phase,
+        pares:
+          !demo && phase === 'work' && m.kind === 'link'
+            ? { fichas: m.ids, destinos: S }
+            : undefined,
         parado: !segunda && (ganhou || demo),
         mesa: mesa(board),
         rotulo: demo
@@ -1484,7 +1559,9 @@ export function mountArquiteto(element, host, ART, baseStyles, escapeText) {
               : segunda
                 ? realizador && tools.proofDue()
                   ? 'Verificar o caso'
-                  : 'Segunda pergunta'
+                  : n === 4 && r === 1
+                    ? 'O que muda?'
+                    : 'Segunda pergunta'
                 : levels[r],
         lado: demo ? '<h2>' + m.goal + '</h2>' + noExemplo(extra) : lado(extra),
       }),
@@ -2485,8 +2562,11 @@ export function mountArquiteto(element, host, ART, baseStyles, escapeText) {
     S[i] = +el.value
     const tmp = document.createElement('div')
     tmp.innerHTML = labView()[0]
-    const old = $('work')
+    const old = mostrandoJuros() ? $('inside') : $('work')
+    if (mostrandoJuros()) tmp.insertAdjacentHTML('beforeend', graficoDoMes())
     for (const q of [
+      '.graficoJuros',
+      '.leituraJuros',
       '.aVisual',
       '.bill',
       '.timecase',

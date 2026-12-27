@@ -289,7 +289,11 @@ test('a biblioteca dos jogos vira o mapa: 13 paradas na ordem do caminho, com as
         `/bibliotecas/atividade/${id(number)}?revisao=${PLAYER_IDS.revision}&biblioteca=${PLAYER_IDS.library}`,
     ),
   )
-  expect(screen.getByRole('heading', { level: 1, name: 'A Ilha dos Bichinhos' })).toBeTruthy()
+  const ilha = screen.getByRole('region', { name: 'A Ilha dos Bichinhos' })
+  expect(within(ilha).getByRole('heading', { level: 1, name: 'Matemática' })).toBeTruthy()
+  expect(within(ilha).getByText('Próxima parada: A balança das maçãs')).toBeTruthy()
+  expect(within(ilha).getByText('2 de 13 paradas')).toBeTruthy()
+  expect(within(ilha).getByRole('img', { name: '2 de 3 estrelas nesta parada' })).toBeTruthy()
   expect(screen.getByRole('img', { name: '8 de 39 estrelas' })).toBeTruthy()
   expect(
     screen.getByRole('link', { name: 'Voltar para as bibliotecas' }).getAttribute('href'),
@@ -397,6 +401,16 @@ test('em Finanças a parada abre o jogo que falta dos dois, e o baú espera as o
     [2, 3, 5, 7, 9, 11, 13, 15].map((n) => `/bibliotecas/atividade/${id(n)}`),
   )
   fireEvent.click(todas[8] as HTMLElement)
-  const bau = screen.getByRole('dialog', { name: 'O baú ainda está fechado' })
-  expect(within(bau).getByRole('link', { name: 'Ir para a parada 2' })).toBeTruthy()
+  const bau = screen.getByRole('dialog', { name: 'Faltam 7 paradas para abrir' })
+  // Cada cartão leva à primeira atividade de sua parada. O botão principal abre a primeira pendente.
+  const atalhos = within(bau).getAllByRole('listitem')
+  expect(
+    atalhos.map((item) => within(item).getByRole('link').getAttribute('href')?.split('?')[0]),
+  ).toEqual([3, 5, 7, 9, 11, 13, 15].map((n) => `/bibliotecas/atividade/${id(n)}`))
+  expect(
+    within(bau)
+      .getByRole('link', { name: 'Ir para a parada 2' })
+      .getAttribute('href')
+      ?.split('?')[0],
+  ).toBe(`/bibliotecas/atividade/${id(3)}`)
 })

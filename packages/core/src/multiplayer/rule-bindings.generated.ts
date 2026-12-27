@@ -1,4 +1,4 @@
-// Gerado por gen-bindings.ts. Schema 3d9912442d35dc4c33fafa02ed393c084fb802cc5cec3d439b96060302c4e777; gerador 4923b7403e9d9c170ef2bbb08cfa9cd1d7fdc4d243ab9c548632f57e6384a94a. Não editar.
+// Gerado por gen-bindings.ts. Schema 906ccd76b7a3a1b1c49f95087a54ad085b40cea04fad6d72c5decc2cff648789; gerador 4923b7403e9d9c170ef2bbb08cfa9cd1d7fdc4d243ab9c548632f57e6384a94a. Não editar.
 import {
   copyRuleWireJson,
   inspectRuleWireShape,
@@ -6,7 +6,7 @@ import {
   type RuleShapeResult,
   type RuleWireSchema,
 } from './rule-wire'
-export const RULES_SCHEMA_HASH = '3d9912442d35dc4c33fafa02ed393c084fb802cc5cec3d439b96060302c4e777'
+export const RULES_SCHEMA_HASH = '906ccd76b7a3a1b1c49f95087a54ad085b40cea04fad6d72c5decc2cff648789'
 export const RULES_GENERATOR_HASH =
   '4923b7403e9d9c170ef2bbb08cfa9cd1d7fdc4d243ab9c548632f57e6384a94a'
 export const KERNEL_ABI = {
@@ -157,7 +157,14 @@ export type EntityDefinition = {
   readonly id: RuleId
   readonly owner: 'world' | 'player'
   readonly bodyKind: 'none' | 'static' | 'kinematic' | 'dynamic'
-  readonly controller: 'none' | 'drawing' | 'top-down' | 'platformer' | 'vehicle' | 'free-3d'
+  readonly controller:
+    | 'none'
+    | 'drawing'
+    | 'top-down'
+    | 'platformer'
+    | 'vehicle'
+    | 'free-3d'
+    | 'tile-platformer'
   readonly maxInstances: number
   readonly fields: ReadonlyArray<SharedFieldDefinition>
   readonly physics: PhysicsSettings
@@ -837,7 +844,17 @@ const definitions: Readonly<Record<string, RuleWireSchema>> = {
       id: { $ref: '#/$defs/RuleId' },
       owner: { enum: ['world', 'player'] },
       bodyKind: { enum: ['none', 'static', 'kinematic', 'dynamic'] },
-      controller: { enum: ['none', 'drawing', 'top-down', 'platformer', 'vehicle', 'free-3d'] },
+      controller: {
+        enum: [
+          'none',
+          'drawing',
+          'top-down',
+          'platformer',
+          'vehicle',
+          'free-3d',
+          'tile-platformer',
+        ],
+      },
       maxInstances: { type: 'integer', minimum: 1, maximum: 128 },
       fields: {
         type: 'array',

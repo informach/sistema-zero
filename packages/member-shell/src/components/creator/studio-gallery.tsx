@@ -2,6 +2,7 @@
 
 import type { StudioEditorProps } from '@sistemazero/studio'
 import { lazy, Suspense } from 'react'
+import { EsperaDaFaixa } from '../estados/estados-da-faixa'
 import { EmbeddedAppLoadingBody } from './embedded-app-loading'
 
 export * from '@sistemazero/studio/gallery'
@@ -15,7 +16,15 @@ const Editor = lazy(async () => ({
 export function StudioEditor(props: StudioEditorProps) {
   return (
     <Suspense
-      fallback={<EmbeddedAppLoadingBody label="Carregando o Estúdio…" ferramenta="estudio" />}
+      fallback={
+        <EsperaDaFaixa
+          ferramenta="estudio"
+          projeto={
+            props.onExit ? { nome: props.initialProject.name, voltar: props.onExit } : undefined
+          }
+          padrao={<EmbeddedAppLoadingBody label="Carregando o Estúdio…" ferramenta="estudio" />}
+        />
+      }
     >
       <Editor {...props} />
     </Suspense>

@@ -318,3 +318,28 @@ describe('a aula trancada', () => {
       expect(trancada(faixa, false).slice(1)).toEqual(['Voltar ao curso', '/cursos/x'])
   })
 })
+
+test('Faísca mostra seis cartões, permite ver todos e sempre inclui a aula atual', () => {
+  const dados = dadosDoCurso('faisca', 'modulos')
+  const view = curso('faisca', 'modulos')
+  const aulas = () => view.getByRole('region', { name: 'As aulas' }).querySelectorAll('li')
+  expect(aulas()).toHaveLength(6)
+  fireEvent.click(view.getByRole('button', { name: 'Ver mais' }))
+  expect(aulas()).toHaveLength(dados.course.progress.totalLessons)
+  expect(view.queryByRole('button', { name: 'Ver mais' })).toBeNull()
+  view.unmount()
+  const avancado = curso('faisca', 'modulos', {
+    course: {
+      ...dados.course,
+      modules: dados.course.modules.map((m, i) => ({
+        ...m,
+        lessons: m.lessons.map((l, j) => ({
+          ...l,
+          completed: i < 2,
+          locked: i > 2 || (i === 2 && j > 0),
+        })),
+      })),
+    },
+  })
+  expect(avancado.container.querySelector('li[aria-current="step"]')).toBeTruthy()
+})

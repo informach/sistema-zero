@@ -55,7 +55,7 @@ export type Texto = {
   f?: 'titulo'
 }
 export const txt = (x: number, y: number, s: string | number, o: Texto = {}) =>
-  `<text x="${x}" y="${y}" text-anchor="${o.a ?? 'middle'}" font-family="${o.f ? 'Baloo 2' : 'Nunito'}" font-weight="${o.p ?? 800}" font-size="${o.t ?? 18}" fill="${cor(o.c ?? 'noite')}">${notacao(String(s), o.t ?? 18)}</text>`
+  `<text x="${x}" y="${y}" text-anchor="${o.a ?? 'middle'}" font-family="${o.f ? 'Baloo 2' : 'Nunito'}, Arial, sans-serif" font-weight="${o.p ?? 800}" font-size="${o.t ?? 18}" fill="${cor(o.c ?? 'noite')}">${notacao(String(s), o.t ?? 18)}</text>`
 export const linhas = (x: number, y: number, ls: string[], o: Texto = {}) =>
   ls.map((l, i) => txt(x, y + i * (o.t ?? 18) * 1.25, l, o)).join('')
 

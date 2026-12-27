@@ -25,6 +25,7 @@ pub mod visibility;
 pub mod wire;
 #[cfg(test)]
 mod wire_tests;
+pub mod tiles2d;
 pub mod world;
 pub mod world2d;
 pub mod world3d;

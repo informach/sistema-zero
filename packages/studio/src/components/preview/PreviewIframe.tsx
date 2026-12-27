@@ -6,8 +6,6 @@ import {
   isClassicShellReady,
 } from '@sistemazero/core/studio/classic-shell'
 import { CLASSIC_GAME_FRAME_ALLOW } from '@sistemazero/core/studio/frame-permissions'
-import { IconeParar } from '@sistemazero/ui/kids'
-import { Clock } from 'lucide-react'
 import type { JSX } from 'react'
 import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react'
 import { useShallow } from 'zustand/react/shallow'
@@ -85,7 +83,7 @@ import { useStudioConfig } from '../../studio/config'
 import { useT } from '../../studio/i18n'
 import { useStudioExecution } from '../../studio/observation'
 import { carregarModuloDeCenas3D, type ModuloDeCenas3D } from '../../three/scene3dResources'
-import { AvisoDaPrevia } from './AvisoDaPrevia'
+import { AvisoDaPrevia, JogoTravado } from './AvisoDaPrevia'
 import { validateIsolatedPreviewUrl } from './playerOriginAdapter'
 import { createRunPreparation } from './prepareRun'
 import {
@@ -2004,32 +2002,12 @@ export function PreviewIframe(): JSX.Element {
         />
       )}
       {previewStalled && !previewPaused && (
-        <AvisoDaPrevia
-          urgente
-          titulo="O jogo parece travado"
-          texto={
-            faisca || explorador
-              ? 'Os seus blocos estão guardados.'
-              : 'Pode ser uma repetição que não termina. Os seus blocos estão guardados.'
-          }
-          acoes={[
-            // O mesmo Parar da barra: também cancela um Rodar que ainda está gravando.
-            {
-              rotulo: 'Parar',
-              papel: 'tirar',
-              icone: IconeParar,
-              onClick: () => runActions.stop(),
-            },
-            {
-              rotulo: 'Continuar esperando',
-              papel: 'outro',
-              icone: Clock,
-              onClick: () => {
-                lastHeartbeatRef.current = Date.now()
-                setPreviewStalled(false)
-              },
-            },
-          ]}
+        <JogoTravado
+          parar={() => runActions.stop()}
+          esperar={() => {
+            lastHeartbeatRef.current = Date.now()
+            setPreviewStalled(false)
+          }}
         />
       )}
     </div>

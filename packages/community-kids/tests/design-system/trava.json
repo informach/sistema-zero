@@ -70,7 +70,7 @@
       "janela": 1
     },
     "packages/member-shell/src/components/arquipelago-porta.tsx": {
-      "cor": 5
+      "cor": 4
     },
     "packages/member-shell/src/components/arquipelago-quarto-dialog.tsx": {
       "janela": 1
@@ -91,10 +91,6 @@
       "janela": 1
     },
     "packages/member-shell/src/components/lesson-ui/celebration.tsx": {
-      "classe": 1,
-      "janela": 1
-    },
-    "packages/member-shell/src/components/lesson-ui/mural-celebration.tsx": {
       "classe": 1,
       "janela": 1
     },

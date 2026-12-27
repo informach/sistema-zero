@@ -23,9 +23,11 @@ export const NOME_EM_BRANCO = 'Escreva ou escolha um nome.'
 export function JanelaDoNome({
   ferramenta,
   comSugestoes,
+  comCancelar = false,
   titulo,
   frase,
   figura,
+  figuraAcima = false,
   tema,
   atual = null,
   primeiros = [],
@@ -46,9 +48,12 @@ export function JanelaDoNome({
 }: {
   ferramenta: FerramentaDeCriar
   comSugestoes: boolean
+  comCancelar?: boolean
   titulo: string
   frase?: ReactNode
   figura?: ReactNode
+  /** Na Faísca, a capa fica em cima e o Falar acompanha o campo. */
+  figuraAcima?: boolean
   tema: TemaDeNome
   /** O nome de hoje, no "Mudar o nome". Sem ele a criação é nova. */
   atual?: string | null
@@ -115,11 +120,13 @@ export function JanelaDoNome({
     }
     onGuardar(limpo)
   }
+  const ladoALado = Boolean(atual && comCancelar && !comSugestoes && figura && !figuraAcima)
   return (
     <Janela
+      aEsquerda={ladoALado}
       titulo={titulo}
       frase={frase}
-      figura={figura ? <span className="kz-janela__foto">{figura}</span> : undefined}
+      figura={!ladoALado && figura ? <span className="kz-janela__foto">{figura}</span> : undefined}
       figuraEhZappy={false}
       onFechar={onFechar}
       // As sugestões são da plataforma; o que a criança escreveu não vai ao serviço de voz.
@@ -135,7 +142,7 @@ export function JanelaDoNome({
         }}
       >
         {passo ? <QualPasso atual={passo[0]} total={passo[1]} /> : null}
-        {comSugestoes ? (
+        {comSugestoes && !(atual && erro) ? (
           <fieldset aria-label="Sugestões de nome" className="kz-sugestoes">
             {(parecidos ?? doTema).map((sugestao) => (
               <button
@@ -161,6 +168,7 @@ export function JanelaDoNome({
             </Botao>
           </fieldset>
         ) : null}
+        {ladoALado ? <span className="kz-janela__foto">{figura}</span> : null}
         <Campo
           ref={campo}
           rotulo={rotulo}
@@ -171,7 +179,7 @@ export function JanelaDoNome({
           enterKeyHint="done"
           erro={erro ?? undefined}
           lado={
-            comSugestoes && falar
+            (comSugestoes || figuraAcima) && falar
               ? falar({
                   rotulo: 'Falar o nome',
                   onTexto: (texto) => escolher(limparNome(texto, max)),
@@ -182,7 +190,16 @@ export function JanelaDoNome({
         />
         {children}
         {falhou ? <AvisoDeFalha>{falhou}</AvisoDeFalha> : null}
-        {atual ? (
+        {atual && comCancelar ? (
+          <div className="kz-acoes">
+            <Botao papel="terminar" grande icone={icone} type="submit">
+              {botao}
+            </Botao>
+            <Botao papel="outro" grande onClick={onFechar}>
+              Agora não
+            </Botao>
+          </div>
+        ) : atual ? (
           <Botao papel="terminar" icone={icone} type="submit" cheio>
             {botao}
           </Botao>

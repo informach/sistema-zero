@@ -10,7 +10,7 @@ if (!root) throw new Error('Raiz da prova ausente.')
 createRoot(root).render(
   <>
     <PageBand
-      title="Assinar o pacote da família"
+      title="Assinatura da família"
       lead="Um pacote só, para os adultos e as crianças da casa."
     />
     <PageBody>

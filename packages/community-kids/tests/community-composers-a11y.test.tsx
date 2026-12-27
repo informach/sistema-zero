@@ -12,6 +12,9 @@ await fingirNavegacao({ useRouter: () => ({ push }) })
 const { RecadoAberto } = await import('../src/components/kids/recados/conversa')
 const { KidsSpaceViewClient } = await import('../src/components/kids/kids-space-view-client')
 
+const { combinadosDoClubeKey } = await import('../src/components/kids/clube/combinados')
+const marca = combinadosDoClubeKey('profile-1')
+
 const Clube = () => (
   <KidsSpaceViewClient
     slug="clube"
@@ -82,52 +85,28 @@ function installFetch() {
   )
 }
 
-beforeEach(installFetch)
+beforeEach(() => {
+  installFetch()
+  localStorage.setItem(marca, '1')
+})
 afterEach(() => {
+  localStorage.removeItem(marca)
   globalThis.fetch = originalFetch
 })
 
 /** Rede de segurança para os dois fetches e o diálogo, não orçamento de latência. */
 const ESPERA = { timeout: 5_000 } as const
 
-/**
- * ⚠️⚠️ O teto do `bun:test` (o 3º argumento de `test`) é o que MANDA — e foi o
- * que me escapou por três idas.
- *
- * O padrão do bun é 5 s. Enquanto eu subia o teto do `findBy` da
- * testing-library, o RUNNER matava o caso antes: as falhas em 5001, 5003 e
- * 5004 ms que eu lia como "meu teto estourou" eram sempre `Test ... timed out
- * after 5000ms`. Teto de biblioteca acima do teto do runner é decoração.
- *
- * Os dois precisam andar juntos: o do runner cobre o CASO inteiro, o do
- * `findBy` cobre UMA espera dentro dele.
- */
-/**
- * ⚠️ ACIMA do `ESPERA_EDITOR` de propósito, e isto é sobre DIAGNÓSTICO, não sobre folga.
- *
- * Os dois valiam 30 s, então quando o campo não aparecia quem disparava primeiro era o teto do
- * runner, e a única coisa no log era `timed out after 30000ms` — sem dizer o que faltou. Em
- * 13/09/2026 este caso caiu assim no CI e passou na re-rodada sem que nada mudasse: ou seja, o
- * duplo do editor aplica de forma INTERMITENTE no Linux, e o log não permitia distinguir "o
- * duplo não valeu e o TipTap real nunca nomeou o campo" de "o composer nem abriu".
- *
- * Com o teto do caso maior, quem estoura primeiro é o `findBy` da testing-library, que nomeia o
- * papel e o nome acessível procurados e despeja o DOM. Nada espera mais tempo do que antes — só
- * a mensagem muda, e é ela que decide qual dos dois consertos é o certo.
- */
+// O prazo do caso inclui o carregamento do canal e a espera pelo editor.
 const TETO_DO_CASO_MS = 45_000
-
-/**
- * ⚠️ Teto SEPARADO e generoso só para o campo do editor, e a razão é honesta:
- * se por qualquer motivo o duplo acima não valer (chaves do `mock.module`
- * divergem entre plataformas — no Windows o mock pega nas duas posições, no
- * Linux não), quem renderiza é o TipTap de verdade, e a inicialização dele sob
- * CPU disputada já estourou 1 s e 5 s no CI. Com o duplo valendo isto resolve em
- * milissegundos e o número nunca é alcançado; sem ele, o teste ainda diz a
- * verdade em vez de reprovar por relógio. Três tentativas anteriores tentaram
- * escolher UM dos dois mundos — esta cobre os dois.
- */
 const ESPERA_EDITOR = { timeout: 30_000 } as const
+
+async function abrirNovaConversa() {
+  render(<Clube />, { wrapper: naFaixa('construtor') })
+  // A lista vazia substitui o botão inicial por outro com o mesmo nome.
+  await screen.findByText('Nenhuma conversa ainda', {}, ESPERA)
+  fireEvent.click(screen.getByRole('button', { name: 'Começar conversa' }))
+}
 
 describe('nomes acessíveis dos compositores da comunidade', () => {
   test(
@@ -171,15 +150,7 @@ describe('nomes acessíveis dos compositores da comunidade', () => {
   test(
     'o título da nova conversa tem label persistente',
     async () => {
-      render(<Clube />, {
-        wrapper: naFaixa('construtor'),
-      })
-
-      fireEvent.click(await screen.findByRole('button', { name: 'Começar conversa' }, ESPERA))
-      // ⚠️ indBy (assíncrono), como o irmão logo abaixo: o conteúdo do diálogo não
-      // está no DOM no mesmo tique do clique. Com getBy síncrono o teste passava na
-      // máquina rápida e reprovava no CI (2 de 3 runs em 18/08) — flake por corrida.
-      // O prazo é o do EDITOR: o título nasce no mesmo diálogo que ele (ver o caso do corpo).
+      await abrirNovaConversa()
       expect(
         await screen.findByRole('textbox', { name: 'Título da conversa' }, ESPERA_EDITOR),
       ).toBeTruthy()
@@ -190,11 +161,7 @@ describe('nomes acessíveis dos compositores da comunidade', () => {
   test(
     'o corpo da nova conversa expõe o editor rico como campo nomeado',
     async () => {
-      render(<Clube />, {
-        wrapper: naFaixa('construtor'),
-      })
-
-      fireEvent.click(await screen.findByRole('button', { name: 'Começar conversa' }, ESPERA))
+      await abrirNovaConversa()
       expect(
         await screen.findByRole('textbox', { name: 'Mensagem da conversa' }, ESPERA_EDITOR),
       ).toBeTruthy()

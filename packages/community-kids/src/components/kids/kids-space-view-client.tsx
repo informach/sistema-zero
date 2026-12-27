@@ -197,7 +197,8 @@ export function KidsSpaceViewClient({
           setForbidden(true)
           return
         }
-        toast.error(e.message ?? 'Não consegui abrir este espaço.')
+        // A página de erro já traz a explicação e as duas saídas.
+        setUnavailable(true)
       } finally {
         if (alive) setLoading(false)
       }

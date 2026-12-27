@@ -5,7 +5,12 @@ export type Cenario = PropsOficina['config']
 export type Plano = readonly number[]
 export const emFila = (c: Cenario) => c.cena === 'sequencia' || c.cena === 'rede'
 export const nomeBloco = (c: Cenario, p: Plano, i: number) => c.grupos[i]?.opcoes[p[i] ?? -1] ?? '…'
+export const TURNOS = [
+  { nome: 'Manhã', lugares: 6, reservas: 5 },
+  { nome: 'Tarde', lugares: 4, reservas: 4 },
+] as const
 export type Quadro = {
+  saldos?: readonly number[]
   texto: string
   itens: string[]
   nota: string
@@ -282,10 +287,12 @@ export function simularOficina(c: Cenario, p: Plano): Quadro[] {
       }
       return quadros
     }
-    case 'saldo':
-      return [6, 4].map((n, i) => {
-        const r = i ? 4 : 5
-        const saldo = a ? n - r : n + r
+    case 'saldo': {
+      const saldos = TURNOS.map(({ lugares, reservas }) =>
+        a ? lugares - reservas : lugares + reservas,
+      )
+      return TURNOS.map(({ lugares: n, reservas: r }, i) => {
+        const saldo = saldos[i]!
         return q(
           (i ? 'Tarde' : 'Manhã') + ' • ' + n + (a ? ' − ' : ' + ') + r + ' = ' + saldo,
           ['Lugares • ' + n, 'Reservas • ' + r, 'Saldo • ' + saldo],
@@ -295,9 +302,10 @@ export function simularOficina(c: Cenario, p: Plano): Quadro[] {
               ? 'Manhã • 1 livre. Tarde • 0 livres. Você escolheu ' + nomes[1]!.toLowerCase() + '.'
               : 'Há uma vaga livre.',
           2,
-          { barras: [n, r, saldo] },
+          { barras: [n, r, saldo], saldos: saldos.slice(0, i + 1) },
         )
       })
+    }
     case 'limite': {
       let saldo = 1
       const itens: string[] = []

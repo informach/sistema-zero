@@ -28,6 +28,16 @@ export function nomeDaPeca(rotulo: string): string {
     .replaceAll('_', ' ')
 }
 
+/** No painel, a criança já vê o nome completo da peça de apoio na lista abaixo. */
+export function lugarDaPeca(apoio: string): string {
+  const nome = apoio.toLowerCase()
+  const tipo = nome.split(' ')[0] ?? ''
+  if (['mesa', 'estante', 'prateleira', 'escrivaninha', 'cômoda', 'bancada'].includes(tipo))
+    return `Está em cima da ${tipo}.`
+  if (['baú', 'armário', 'balcão', 'aparador'].includes(tipo)) return `Está em cima do ${tipo}.`
+  return `Está em cima de ${nome}.`
+}
+
 /** Onde a peça na mão vai. */
 export function ondeVai(onde: MoradaPiece['mount']): string {
   if (onde === 'wall') return 'Essa vai na parede. Toque no lugar.'

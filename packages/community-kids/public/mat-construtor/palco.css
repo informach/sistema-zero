@@ -29,6 +29,9 @@
   min-width: 0;
   height: max(100%, 33rem);
 }
+#tela:has(.kz-impedimento) {
+  height: 100%;
+}
 #tela > .kz-jogo {
   height: 100%;
 }
@@ -334,6 +337,7 @@ article {
   translate: 0 -100%;
 }
 #maisEmbaixo > button {
+  min-height: 2.75rem;
   margin-block-end: 0.75rem;
   padding: 0.5em 1em;
   border: 0;
@@ -382,5 +386,79 @@ article {
 @media (prefers-reduced-motion: reduce) {
   .do-jogo button:active {
     transform: none;
+  }
+}
+
+/* Ao reduzir o espaço entre as casas, preserve a altura do alvo tocável. */
+body #play #board .matrix button,
+body #play #board .field input,
+body #play #answer > input:not([type="checkbox"], [type="radio"]),
+body #play #answer > button {
+  min-height: 2.75rem;
+}
+
+/* Com o celular deitado, encurte as margens e deixe as teclas em linhas
+   diferentes antes de reduzir a área que recebe o dedo. */
+@media (height < 32rem) {
+  body #play #board .slotKeys > button,
+  body #play #board .viz .flex > button,
+  body #play.assembling #board .viz .flex > button {
+    min-width: 2.75rem;
+    min-height: 2.75rem;
+  }
+}
+
+/* Uma falha de envio mantém a montagem no palco e usa o aviso do balão da faixa. */
+.kz-balao__caixa:has(#normal[data-falha]) {
+  background: var(--kz-quase-suave);
+}
+#normal[data-falha] {
+  display: flex;
+  align-items: center;
+  gap: 0.7em;
+}
+#normal .sem-internet {
+  width: var(--fx-icone);
+  height: var(--fx-icone);
+  color: var(--kz-quase-texto);
+  flex: none;
+  margin-inline-start: auto;
+}
+
+/* As camadas de três colunas passam para a linha seguinte antes de encolher as casas. */
+body #play #board .flex:has(> .layer) {
+  flex-wrap: wrap;
+}
+body #play #board .flex > .layer:has(.lattice[style="--n:3"]) {
+  flex: 0 0 8.75rem;
+  min-width: 8.75rem;
+}
+body #play #board .layerGrid:has(.lattice[style="--n:3"]) {
+  grid-template-columns: repeat(auto-fit, minmax(8.75rem, 1fr));
+}
+body #play #board .layer .lattice[style="--n:3"] {
+  width: 8.75rem;
+  max-width: none;
+  gap: 0.25rem;
+}
+body #play #board .viz .flex > button {
+  min-height: 2.75rem;
+}
+
+/* Na linha de seis posições o espaço entre teclas cede primeiro. */
+body #play #board .viz > .lattice[style="--n:6"] {
+  width: min(100%, 17.75rem);
+  max-width: none;
+  gap: 0.25rem;
+}
+@media (width < 24rem) {
+  body #play article:has(.viz > .lattice[style="--n:6"]),
+  body #play #board:has(.viz > .lattice[style="--n:6"]),
+  body #play #board .viz:has(> .lattice[style="--n:6"]) {
+    padding-inline: 0.125rem;
+  }
+  body #play #board .viz > .lattice[style="--n:6"] {
+    width: min(100%, 17.125rem);
+    gap: 0.125rem;
   }
 }

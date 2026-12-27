@@ -271,7 +271,15 @@
           "enum": ["none", "static", "kinematic", "dynamic"]
         },
         "controller": {
-          "enum": ["none", "drawing", "top-down", "platformer", "vehicle", "free-3d"]
+          "enum": [
+            "none",
+            "drawing",
+            "top-down",
+            "platformer",
+            "vehicle",
+            "free-3d",
+            "tile-platformer"
+          ]
         },
         "maxInstances": {
           "type": "integer",

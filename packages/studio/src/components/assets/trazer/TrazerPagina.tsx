@@ -12,6 +12,7 @@ import { useMoldaImporter } from '../importers/useMoldaImporter'
 import { usePintaImporter } from '../importers/usePintaImporter'
 import { EstadoDaGaleria, RevisaoDaCriacao, textosDaGaleria } from '../pecasDaGaleria'
 import { EmptyHint } from '../tabs/common'
+import { DesenhoNoJogo } from './DesenhoNoJogo'
 import { BarraDoTrazer, FiltroDeTipo, Miniatura, SeloDoItem, tipoComDetalhe } from './TrazerPecas'
 import {
   assetDoItem,
@@ -68,6 +69,8 @@ function PaginaDoPinta({
   onImported,
 }: TrazerPaginaProps): JSX.Element {
   const t = useT()
+  const kids = usePecasDoKids()
+  const [trazido, setTrazido] = useState<ItemTrazer | null>(null)
   const pinta = usePintaImporter({ onClose: onBack, onImported, cenario })
   const desenhos = useMemo(
     () =>
@@ -87,7 +90,10 @@ function PaginaDoPinta({
     const rodar = async (options?: { refresh?: boolean }) => {
       if (!desenho) return
       const fim = await pinta.add(desenho, undefined, options)
-      if (fim === 'ok') onBrought(item.name)
+      if (fim === 'ok') {
+        if (kids && !cenario) setTrazido(item)
+        else onBrought(item.name)
+      }
     }
     if (cenario || (estado === 'fora' && desenho?.role === 'background'))
       return {
@@ -127,6 +133,14 @@ function PaginaDoPinta({
     return t(`trazer.dica.${item.tipo}`)
   }
 
+  if (trazido)
+    return (
+      <DesenhoNoJogo
+        desenho={trazido}
+        continuar={() => onBrought(trazido.name)}
+        trazerOutro={() => setTrazido(null)}
+      />
+    )
   return (
     <PaginaLayout
       fonte="pinta"

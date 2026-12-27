@@ -60,8 +60,6 @@ function usePreencher(
   const extra = useRef({ janela: '', px: 0 })
   useLayoutEffect(() => {
     const medir = () => {
-      // Com a rodada ganha, a área fica como estava, sem pular.
-      if (congelado) return
       const box = painel.current
       const inner = dentro.current
       const tela = box?.closest('.kz-jogo')
@@ -70,6 +68,8 @@ function usePreencher(
       const largura = box.clientWidth
       if (largura <= 0 || !inner.offsetHeight) return
       const janela = `${window.innerWidth}x${window.innerHeight}`
+      // Ganhar não muda a escala. Girar o aparelho ainda precisa recalcular o tabuleiro.
+      if (congelado && extra.current.janela === janela) return
       if (extra.current.janela !== janela) extra.current = { janela, px: 0 }
       const caixa = box.getBoundingClientRect()
       const fundo = tela.getBoundingClientRect().bottom

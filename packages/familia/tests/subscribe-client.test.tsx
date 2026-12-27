@@ -392,6 +392,28 @@ describe('a tela de assinar o pacote', () => {
     })
   }
 
+  test('pedido em análise mostra um único total e permite acompanhar sem pagar de novo', async () => {
+    install({
+      '/assinatura/estado': () =>
+        Response.json(
+          orderView({
+            charges: [],
+            saleTotalCents: 29700,
+            newMoneyCents: 29700,
+            appliedCreditCents: 0,
+          }),
+        ),
+    })
+    renderClient({ initialOrderId: orderId })
+    expect(
+      (await screen.findByRole('link', { name: 'Acompanhar em Compras' })).getAttribute('href'),
+    ).toBe('/conta/compras')
+    expect(screen.queryByText('Valor do pedido')).toBeNull()
+    expect(screen.getByText('Valor da cobrança')).toBeTruthy()
+    expect(screen.queryByText('Fazer um pedido novo')).toBeNull()
+    expect(posts('/pedido')).toHaveLength(0)
+  })
+
   test('pagamento confirmado não pede outro pagamento durante a liberação', async () => {
     install({
       '/assinatura/estado': () =>
@@ -400,6 +422,8 @@ describe('a tela de assinar o pacote', () => {
     renderClient({ initialOrderId: orderId })
     expect(await screen.findByText('Pagamento confirmado')).toBeTruthy()
     expect(screen.getByText('Valor pago')).toBeTruthy()
+    expect(screen.getByText('Valor do pedido')).toBeTruthy()
+    expect(screen.getByText('Crédito do curso avulso')).toBeTruthy()
     expect(screen.queryByText('A pagar')).toBeNull()
   })
 
@@ -428,6 +452,8 @@ describe('a tela de assinar o pacote', () => {
     expect(await screen.findByText('Assinatura liberada')).toBeTruthy()
     expect(screen.queryByText('A pagar')).toBeNull()
     expect(screen.getByText('Valor pago')).toBeTruthy()
+    expect(screen.getByText('Valor do pedido')).toBeTruthy()
+    expect(screen.getByText('Crédito do curso avulso')).toBeTruthy()
     expect(posts('/estado')[0]?.body).toEqual({ orderId })
     expect(posts('/cotacao')).toHaveLength(0)
     expect(calls.some(({ path }) => path.endsWith('/card-config'))).toBe(false)

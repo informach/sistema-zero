@@ -136,6 +136,7 @@ export interface UseVoiceRecorder {
   start: () => void
   stop: () => void
   cancel: () => void
+  restart: () => void
 }
 
 export function useVoiceRecorder({
@@ -438,5 +439,15 @@ export function useVoiceRecorder({
     }
   }, [halt, interrupt])
 
-  return { supported, state, seconds, level, problem, start, stop, cancel }
+  // Só se repete a gravação em curso, com um novo toque. O onstop da tentativa
+  // anterior pode vir depois do novo onstart: finish ignora uma sessão já encerrada.
+  const restart = useCallback(() => {
+    const atual = session.current
+    if (atual?.recorder?.state !== 'recording' || atual.done) return
+    halt(false)
+    finish(atual)
+    start()
+  }, [finish, halt, start])
+
+  return { supported, state, seconds, level, problem, start, stop, cancel, restart }
 }

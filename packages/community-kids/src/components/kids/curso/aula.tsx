@@ -8,20 +8,48 @@ import {
   Selo,
 } from '@sistemazero/member-shell/components/kids'
 import { ZappyOuvirButton } from '@sistemazero/member-shell/components/zappy-ouvir-button'
-import { Check, Clock, Lock, Play } from 'lucide-react'
+import {
+  Bell,
+  Blocks,
+  Calculator,
+  Check,
+  CircleHelp,
+  Clock,
+  Coins,
+  Copy,
+  Film,
+  Lock,
+  Map as Mapa,
+  Pencil,
+  Percent,
+  Play,
+  Puzzle,
+  Route,
+  Search,
+  Star,
+  Wallet,
+} from 'lucide-react'
 import Link from 'next/link'
+import { areaDaTrilha } from '@/lib/aprender'
 import { cn } from '@/lib/cn'
 import type { AulaDoCurso } from '@/lib/curso'
 import { estrelasDoCurso } from '@/lib/faisca-stars'
 import type { ParteDaAula } from '@/lib/partes-da-aula'
-import { capaDoCurso } from './capa'
+import { arteDoCurso, capaDoCurso, miniaturaDaFaisca } from './capa'
+
+const desenhosPorMateria = new Map([
+  ['educacao-financeira', [Coins, Wallet, Pencil, Search, Percent, Calculator]],
+  ['matematica', [Calculator, Blocks, Puzzle, Pencil]],
+  ['computacao', [Mapa, Route, Copy, Bell, CircleHelp, Film]],
+])
 
 const minutos = (n: number | null) => (n ? (n === 1 ? '1 minuto' : `${n} minutos`) : null)
 
 /** O visto da feita, o play da de agora ou o número. O estado também vai escrito. */
-function Marca({ aula }: { aula: AulaDoCurso }) {
+function Marca({ aula, estrela }: { aula: AulaDoCurso; estrela?: boolean }) {
   if (aula.estado === 'feita') return <Ladrilho icone={Check} cor="amarelo" />
   if (aula.estado === 'agora') return <Ladrilho icone={Play} cor="verde" />
+  if (estrela) return <Ladrilho icone={Star} cor="cinza" />
   return (
     <span aria-hidden className="kz-aula-numero">
       {aula.numero}
@@ -84,12 +112,14 @@ export function AulaEmCartao({
   aula,
   raiz,
   capa,
+  area,
   partes,
   comEstrelas,
 }: {
   aula: AulaDoCurso
   raiz: string
   capa: string | null
+  area: string | null
   /** Só na aula de agora. */
   partes: readonly ParteDaAula[]
   /** Na Faísca, quanto já foi feito são estrelas, sem frase. */
@@ -105,14 +135,25 @@ export function AulaEmCartao({
         : partes.length
           ? `Parte ${Math.min(partesFeitas + 1, partes.length)} de ${partes.length}`
           : minutos(aula.minutos)
+  const materia = areaDaTrilha(area)
+  const icone = desenhosPorMateria.get(area ?? '')?.[aula.numero - 1] ?? materia.icone
+  const imagem =
+    capa ??
+    (comEstrelas
+      ? capaDoCurso(miniaturaDaFaisca(aula.titulo, area) ?? arteDoCurso('faisca', area, null))
+      : null)
   const cartaz = {
     foto: (
       <Foto
-        src={capaDoCurso(capa)}
-        className={cn(estado === 'trancada' && 'opacity-45 grayscale')}
+        src={imagem}
+        figura={<Ladrilho cor={materia.cor} icone={icone} />}
+        className={cn(
+          !imagem && `kz-aula-foto--${materia.cor}`,
+          !comEstrelas && estado === 'trancada' && imagem && 'opacity-45 grayscale',
+        )}
       />
     ),
-    marca: <Marca aula={aula} />,
+    marca: <Marca aula={aula} estrela={comEstrelas} />,
     nome: aula.titulo,
     frase: comEstrelas ? null : frase,
     lado: (

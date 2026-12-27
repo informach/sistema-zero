@@ -11,7 +11,7 @@ import { quoteView } from './fixtures/family-subscribe.ts'
 // para quem paga e para o outro adulto (as rotas da família, sem "Trocar o cartão" para quem não
 // paga), "De onde vem a vaga", as crianças extras com a inclusão, o crédito, as bolsas e o
 // histórico com "Quem pagou", e a falha parcial (cada parte diz que não deu, nenhuma vira zero);
-// no Assinar, fora da moldura, com "Voltar sem assinar"; no Pacote, com e sem "Só este curso".
+// no Assinar, fora da moldura, com "Voltar"; no Pacote, com e sem "Só este curso".
 // Letra de no mínimo 15 px, alvos de 44 px e a página sem rolagem para o lado. As fotos ficam em
 // `.cache/familia-mesa/conta/`, ao lado das fotos das pranchas abertas no mesmo navegador.
 const MARIANA = '66666666-aaaa-4666-8666-666666666666'
@@ -339,7 +339,7 @@ const TELAS_DA_PROVA = [
   ['compras-outro-adulto', '/conta/compras', 'Compras e assinatura', 'outro-adulto'],
   ['compras-com-extra', '/conta/compras', 'Compras e assinatura', 'com-extra'],
   ['compras-falha', '/conta/compras', 'Compras e assinatura', 'falha'],
-  ['assinar', '/conta/assinar', 'Assinar o pacote da família'],
+  ['assinar', '/conta/assinar', 'Assinatura da família'],
   ['pacote', '/pacote', 'Este curso faz parte do pacote da família'],
   ['pacote-geral', '/pacote?variacao=geral', 'Isto faz parte do pacote da família'],
 ]
@@ -558,7 +558,7 @@ await runFamiliaComponentBrowser(
           // Fora da moldura: sem o menu nem o bloco das crianças.
           assert.equal(await page.getByRole('navigation', { name: 'Crianças' }).count(), 0)
           assert.equal(
-            await page.getByRole('link', { name: 'Voltar sem assinar' }).getAttribute('href'),
+            await page.getByRole('link', { name: 'Voltar', exact: true }).getAttribute('href'),
             '/conta/compras',
           )
           await main.getByText('Pacote da família por 12 meses', { exact: true }).first().waitFor()

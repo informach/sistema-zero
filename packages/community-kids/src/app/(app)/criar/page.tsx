@@ -14,7 +14,7 @@ import { NumerosDaPagina } from '@/components/kids/moldura/numeros-da-pagina'
 import { bandName } from '@/lib/band-tracks'
 import { readCreationsGrid } from '@/lib/home-data-read'
 import { comunidadeContinuarUrl } from '@/lib/links'
-import { nextBandToolsLine } from '@/lib/next-band-tools'
+import { nextBandToolsNotice } from '@/lib/next-band-tools'
 import { getCreativeTools } from '@/server/creative-tools'
 import { getCriacoesPorFerramenta } from '@/server/criacoes-por-ferramenta'
 import { getCreationArchive } from '@/server/home-data'
@@ -86,7 +86,7 @@ export default async function CriarPage() {
         etiquetas={duvidas}
         comZappy={learner?.capabilities.includes('ai')}
         comPonte={faixa === 'inventor' && learner?.capabilities.includes('bridge')}
-        proximaFaixa={nextBandToolsLine(
+        proximaFaixa={nextBandToolsNotice(
           learner,
           nomeDaFaixa,
           (produto) => tools.find((tool) => tool.id === produto)?.owned !== false,

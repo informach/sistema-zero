@@ -10,6 +10,37 @@
  * Tudo em `@layer components`: a utilitária de quem chama só posiciona a peça na tela.
  */
 @layer components {
+  /* Confirmações curtas no canto da tela. O Sonner cuida do tempo e da pilha. */
+  .kz-aviso-no-canto {
+    display: flex;
+    align-items: center;
+    gap: 0.65em;
+    width: max-content;
+    /* A pilha mede o texto quando chega. Conservar a quebra também ao girar o celular. */
+    max-width: 100%;
+    min-height: max(3.25rem, var(--fx-toque));
+    padding: 0.5em 1.125rem 0.5em 1em;
+    border-radius: var(--fx-raio);
+    background: var(--kz-noite);
+    color: #fff;
+    font-family: var(--font-family-sans);
+    font-weight: 800;
+    font-size: var(--fx-texto);
+    line-height: 1.3;
+  }
+  .kz-aviso-no-canto [data-icon] {
+    display: flex;
+    flex: none;
+  }
+  .kz-aviso-no-canto [data-icon] > svg {
+    width: 1.2em;
+    height: 1.2em;
+  }
+  .kz-aviso-no-canto [data-content] {
+    min-width: 0;
+    overflow-wrap: anywhere;
+  }
+
   /* ── Letra ── */
   .kz-titulo,
   .kz-secao,
@@ -406,7 +437,8 @@
     background: var(--kz-amarelo);
     color: var(--sz-ink);
   }
-  .kz-selo--premio {
+  .kz-selo--premio,
+  .kz-selo--aqui {
     background: var(--kz-quase-suave);
     color: var(--kz-quase-texto);
   }
@@ -481,6 +513,9 @@
     width: 58%;
     height: 58%;
     stroke-width: 1.8;
+  }
+  .kz-nota-em-estrelas > :not([data-cheia]) > svg {
+    fill: none;
   }
   .kz-nota-em-estrelas > [data-cheia] {
     color: var(--kz-amarelo-degrau);
@@ -1014,12 +1049,109 @@
     padding: calc(var(--fx-vao) * 0.4);
     border-radius: var(--fx-raio-carta);
   }
+  .kz-trazer-criacao {
+    display: grid;
+    justify-items: center;
+    gap: var(--fx-vao);
+    text-align: center;
+  }
+  .kz-trazer-criacao__grade {
+    display: grid;
+    width: 100%;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: calc(var(--fx-vao) * 0.6);
+  }
+  .kz-trazer-criacao__grade .kz-botao {
+    color: var(--sz-ink);
+    white-space: normal;
+    min-width: 0;
+    padding: calc(var(--fx-vao) * 0.5);
+    overflow-wrap: anywhere;
+  }
+  .kz-trazer-criacao__figura {
+    display: grid;
+    place-items: center;
+    position: relative;
+    height: clamp(4rem, 16dvh, 10rem);
+    margin-bottom: calc(var(--fx-vao) * 0.3);
+  }
+  .kz-trazer-criacao__figura img {
+    width: 100%;
+    height: 100%;
+    min-height: 0;
+    object-fit: contain;
+  }
+  .kz-trazer-criacao__figura > svg:only-child {
+    width: var(--fx-toque);
+    height: var(--fx-toque);
+  }
+  .kz-trazer-criacao__figura > svg:not(:only-child) {
+    position: absolute;
+    top: 0;
+    right: 0;
+    color: var(--kz-verde);
+    background: var(--sz-card);
+    border-radius: 50%;
+  }
+  @media (width < 40rem) {
+    .kz-trazer-criacao__grade .kz-botao {
+      padding-inline: calc(var(--fx-vao) * 0.2);
+      font-size: var(--fx-apoio);
+    }
+    .kz-trazer-criacao__figura {
+      height: clamp(3.5rem, 9dvh, 6rem);
+    }
+    .kz-trazer-criacao__grade {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+  .kz-janela.kz-modelos-do-jogo {
+    padding-block: calc(var(--fx-vao) * 0.55);
+  }
+  .kz-modelos-do-jogo .kz-janela__miolo {
+    gap: calc(var(--fx-vao) * 0.45);
+  }
+  /* As quatro prévias da Cena Viva são paisagens e dividem o espaço com o botão Começar. */
+  .kz-modelos-do-jogo .kz-escolha > .kz-foto {
+    aspect-ratio: 2 / 1;
+    max-height: max(6rem, 16dvh);
+  }
+  .kz-modelos-do-jogo .kz-janela__miolo[data-alinhado="esquerda"] .kz-acoes {
+    justify-content: center;
+  }
+  .kz-modelos-do-jogo .kz-escolha__texto {
+    text-align: center;
+  }
+  .kz-modelos-do-explorador .kz-escolhas--foto {
+    gap: calc(var(--fx-vao) * 0.5);
+  }
+  .kz-modelos-do-explorador .kz-escolha__texto {
+    text-align: center;
+  }
+  /* Duas fileiras de modelos e o botão de escolha, mesmo no notebook. */
+  @media (width >= 56rem) and (height < 66rem) {
+    .kz-modelos-do-explorador .kz-escolha > .kz-foto {
+      max-height: max(6rem, calc(50dvh - 20rem));
+    }
+    .kz-janela.kz-modelos-do-explorador {
+      padding-block: calc(var(--fx-vao) * 0.6);
+    }
+    .kz-modelos-do-explorador .kz-janela__miolo {
+      gap: calc(var(--fx-vao) * 0.45);
+    }
+  }
   .kz-escolhas--foto .kz-ladrilho {
     position: absolute;
     top: calc(var(--fx-vao) * 0.65);
     inset-inline-end: calc(var(--fx-vao) * 0.65);
   }
   @media (width >= 40rem) {
+    /* A janela centraliza as frases. A grade de fotos ocupa toda a largura disponível,
+       mesmo quando o desenho tem só uma cor ou uma grade, sem largura intrínseca. */
+    .kz-janela__miolo > .kz-escolhas--foto {
+      align-self: stretch;
+      min-width: 0;
+    }
     .kz-escolhas--foto {
       grid-template-columns: repeat(3, minmax(0, 1fr));
     }
@@ -1143,7 +1275,7 @@
   /* Perguntas rápidas, uma por linha, com as respostas curtas ao lado. */
   .kz-perguntas-rapidas {
     display: grid;
-    gap: calc(var(--fx-vao) * 0.4);
+    gap: calc(var(--fx-vao) * 0.35);
     margin: 0;
     padding: 0;
     list-style: none;
@@ -1153,9 +1285,9 @@
     flex-wrap: wrap;
     align-items: center;
     gap: calc(var(--fx-vao) * 0.4) calc(var(--fx-vao) * 0.6);
-    padding: calc(var(--fx-vao) * 0.4) calc(var(--fx-vao) * 0.5);
+    padding: 0.4em 0.4em 0.4em 0.9em;
     border-radius: var(--fx-raio);
-    background: var(--sz-ground-alt);
+    background: var(--sz-ground);
     font-weight: 800;
     font-size: var(--fx-texto);
   }
@@ -1171,6 +1303,22 @@
     margin: 0;
     padding: 0;
     border: 0;
+  }
+
+  .kz-perguntas-rapidas .kz-botao {
+    min-height: max(44px, var(--fx-toque) * 0.85);
+    padding: 0 0.9em;
+    color: var(--sz-ink);
+    font-size: var(--fx-apoio);
+  }
+  .kz-avaliacao-resumo {
+    --kz-estrela-lado: 1em;
+    width: 100%;
+    padding: calc(var(--fx-vao) * 0.6);
+    border-radius: var(--fx-raio);
+    background: var(--sz-ground);
+    text-align: start;
+    overflow-wrap: anywhere;
   }
 
   /* ── Os cartões lado a lado ── */
@@ -2907,6 +3055,53 @@
   }
 
   /* ── Filtro e procurar, no alto de uma lista ── */
+  /* O título curto do seletor cabe ao lado do Ouvir nas telas de 390px. */
+  @media (23.75rem <= width < 30rem) {
+    .kz-janela:has(.kz-niveis-do-mapa) .kz-janela__titulo:first-child:has(> .kz-ouvir) {
+      flex-wrap: nowrap;
+      padding-inline: calc(var(--fx-toque) + 4px);
+    }
+    .kz-janela:has(.kz-niveis-do-mapa) .kz-janela__titulo:first-child:has(> .kz-ouvir) > .kz-secao {
+      flex: 0 1 auto;
+      order: 0;
+    }
+  }
+  .kz-niveis-do-mapa {
+    display: grid;
+    width: 100%;
+    gap: 14px;
+    margin-top: 14px;
+    list-style: none;
+    padding: 0;
+  }
+  .kz-niveis-do-mapa .kz-botao {
+    min-height: calc(var(--fx-toque-g) + 4px);
+    color: var(--sz-ink);
+    text-align: left;
+  }
+  .kz-niveis-do-mapa .kz-botao > span {
+    display: flex;
+    align-items: center;
+    gap: 0.6em;
+    width: 100%;
+  }
+  .kz-niveis-do-mapa b {
+    flex: 1;
+    font-family: var(--font-display, inherit);
+    font-size: var(--fx-cartao);
+  }
+  .kz-niveis-do-mapa__pontos {
+    display: flex;
+    gap: 4px;
+    width: 44px;
+  }
+  .kz-niveis-do-mapa__pontos i {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: var(--sz-action);
+  }
+
   .kz-filtro {
     display: flex;
     min-width: 0;
@@ -3409,6 +3604,16 @@
   .kz-janela::backdrop {
     background: var(--kz-janela-veu);
   }
+  .kz-mural-da-aula__capa {
+    width: min(420px, 100% - 2 * var(--fx-toque));
+    aspect-ratio: 16 / 9;
+    object-fit: cover;
+    border-radius: calc(var(--fx-raio-carta) * 0.7);
+    box-shadow:
+      0 0 0 5px var(--sz-surface),
+      0 0 0 8px var(--kz-rosa);
+    margin-block: 8px;
+  }
   .kz-janela--larga {
     width: min(var(--fx-janela-g), 100vw - 1.75rem);
   }
@@ -3457,18 +3662,19 @@
     padding-inline: calc(var(--fx-toque) + 4px);
     text-wrap: balance;
   }
-  /* No celular, com símbolo e Ouvir, a pergunta fica na linha de baixo com a largura toda. */
+  /* No celular a pergunta ocupa uma linha inteira abaixo do Ouvir e do X. */
   @media (width < 30rem) {
-    .kz-janela__titulo:has(> :first-child:not(.kz-secao)):has(> .kz-ouvir) {
+    .kz-janela__titulo:is(:first-child, :has(> :first-child:not(.kz-secao))):has(> .kz-ouvir) {
       flex-wrap: wrap;
       justify-content: center;
       padding-inline: 0;
     }
     .kz-janela__miolo[data-alinhado="esquerda"]
-      .kz-janela__titulo:has(> :first-child:not(.kz-secao)):has(> .kz-ouvir) {
+      .kz-janela__titulo:is(:first-child, :has(> :first-child:not(.kz-secao))):has(> .kz-ouvir) {
       justify-content: start;
     }
-    .kz-janela__titulo:has(> :first-child:not(.kz-secao)):has(> .kz-ouvir) > .kz-secao {
+    .kz-janela__titulo:is(:first-child, :has(> :first-child:not(.kz-secao))):has(> .kz-ouvir)
+      > .kz-secao {
       flex: 1 0 100%;
       order: 1;
     }
@@ -3633,6 +3839,34 @@
   }
 
   /* ── No lugar do que ainda não abriu: uma espera ou um recado, no meio dele ── */
+  .kz-abrindo-projeto {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    height: 100%;
+    min-height: 0;
+    background: var(--sz-ground);
+    color: var(--sz-ink);
+  }
+  .kz-abrindo-projeto > .kz-no-lugar {
+    min-height: 0;
+  }
+  .kz-abrindo-projeto .kz-barra {
+    gap: calc(var(--fx-vao) * 0.6);
+    padding: calc(var(--fx-vao) * 0.5) var(--fx-vao);
+  }
+  :is(
+      [data-band="construtor"],
+      [data-band="inventor"],
+      [data-band="explorador"],
+      [data-band="faisca"]
+    )
+    .kz-abrindo-projeto
+    .kz-no-lugar
+    > .kz-espera {
+    align-self: stretch;
+    max-width: 68.75rem;
+  }
   .kz-no-lugar {
     display: grid;
     flex: 1;
@@ -3645,6 +3879,25 @@
   .kz-no-lugar > .kz-carta {
     width: 100%;
     max-width: 62rem;
+  }
+  .kz-palco__frente:has(> .kz-impedimento) {
+    min-height: 0;
+  }
+  .kz-no-lugar.kz-impedimento {
+    min-height: 0;
+    padding-inline: 0;
+  }
+  .kz-impedimento > .kz-recado {
+    max-width: 57.5rem;
+  }
+  @media (width < 40rem) and (height < 40rem) {
+    .kz-impedimento > .kz-recado {
+      gap: calc(var(--fx-vao) * 0.6);
+      padding: var(--fx-vao);
+    }
+    .kz-impedimento .kz-recado .kz-figura {
+      --kz-vezes: 0.85;
+    }
   }
   /* A aula retomando: sair e o nome dela em cima, e a espera na área toda. */
   .kz-retomada {
@@ -4305,6 +4558,24 @@
     max-width: 100%;
     margin-top: auto;
   }
+  /* Com Ouvir e Fechar ao lado, a ação do aviso ganha a própria linha. */
+  @media (width < 40rem) {
+    .kz-pe-da-tela > .kz-aviso {
+      min-width: 0;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      padding: 0.5rem;
+      overflow-wrap: anywhere;
+    }
+    .kz-pe-da-tela > .kz-aviso > span {
+      flex: 1;
+      min-width: 0;
+    }
+    .kz-pe-da-tela > .kz-aviso > button {
+      flex-basis: 100%;
+      margin-inline-end: 0;
+    }
+  }
   .kz-pe-da-tela > .kz-carta {
     flex-wrap: wrap;
     padding: 0.5rem;
@@ -4407,10 +4678,31 @@
     width: 100%;
     text-align: start;
   }
+  @media (width >= 32rem) {
+    .kz-nome-novo:has(> .kz-janela__foto) {
+      grid-template-columns: min(23%, 8rem) minmax(0, 1fr);
+      align-items: center;
+    }
+    .kz-nome-novo > .kz-janela__foto {
+      aspect-ratio: 1;
+    }
+    .kz-nome-novo:has(> .kz-janela__foto) > .kz-acoes {
+      grid-column: 1 / -1;
+      justify-content: flex-end;
+    }
+  }
+  @media (width < 32rem) {
+    .kz-nome-novo > .kz-janela__foto {
+      width: min(32%, 6rem);
+      justify-self: center;
+    }
+  }
   .kz-nome-novo > .kz-acoes {
     justify-content: center;
   }
   .kz-solte {
+    align-self: stretch;
+    min-width: 0;
     display: grid;
     justify-items: center;
     gap: calc(var(--fx-vao) * 0.5);
@@ -4524,21 +4816,62 @@
     height: 100%;
     object-fit: cover;
   }
+  .kz-janela__frase:has(> .sr-only:only-child) {
+    position: absolute;
+  }
+  .kz-janela__foto--projeto {
+    width: min(15.25rem, 100% - 2 * var(--fx-toque));
+    aspect-ratio: 8 / 7;
+  }
+  .kz-janela__foto--projeto > img {
+    object-fit: contain;
+  }
+  .kz-janela__foto--projeto ~ .kz-janela__frase {
+    max-width: 34ch;
+  }
   .kz-janela__pronta {
     display: flex;
     align-items: flex-end;
     justify-content: center;
     gap: calc(var(--fx-vao) * 0.8);
-    max-width: 100%;
+    width: 100%;
   }
   .kz-janela__pronta > .kz-janela__foto {
-    flex: 0 1 18rem;
+    flex: 0 1 calc(var(--fx-janela) * 0.5);
+    min-width: 0;
+    aspect-ratio: 3 / 2;
     border: 5px solid var(--kz-amarelo);
   }
-  .kz-janela__pronta > :last-child {
-    flex: none;
-    width: 4rem;
+  .kz-janela__pronta > .kz-janela__foto > img {
+    object-fit: contain;
+  }
+  .kz-janela__pronta > .kz-figura {
+    width: min(24%, var(--fx-zappy));
     height: auto;
+    aspect-ratio: 1;
+  }
+  @media (width < 40rem) {
+    .kz-janela__frase:has(> .sr-only:only-child) {
+      position: absolute;
+    }
+    .kz-janela__foto--projeto {
+      width: min(15.25rem, 100% - 2 * var(--fx-toque));
+      aspect-ratio: 8 / 7;
+    }
+    .kz-janela__foto--projeto > img {
+      object-fit: contain;
+    }
+    .kz-janela__foto--projeto ~ .kz-janela__frase {
+      max-width: 34ch;
+    }
+    .kz-janela:has(.kz-janela__fechar) .kz-janela__pronta {
+      padding-top: calc(var(--fx-toque) * 0.5);
+    }
+    .kz-janela__pronta + .kz-janela__titulo {
+      max-width: 100%;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
   }
   .kz-opcoes-da-criacao {
     display: grid;
@@ -4916,6 +5249,20 @@
       padding-inline: 0.5em;
       font-size: 1.0625rem;
       line-height: 1.1;
+    }
+  }
+
+  /* Na aula expandida, preservar a legenda de envio ao lado dos três controles. */
+  @container kz-editor (width < 23rem) {
+    .kz-editor__da-aula {
+      gap: 4px;
+    }
+    .kz-editor__da-aula > .kz-botao--projeto {
+      padding-inline: 4px;
+      font-size: 0.9375rem;
+    }
+    .kz-editor__da-aula > .kz-botao--projeto > svg {
+      display: none;
     }
   }
 
@@ -5683,6 +6030,11 @@
     --kz-lado: calc(var(--fx-ladrilho) * 0.85);
   }
   @media (width < 40rem) {
+    /* Anterior, a figura e Ouvir dividem a linha com a instrução no celular. */
+    .kz-falta:not([data-caminho]) .kz-falta__texto {
+      min-width: 0;
+      overflow-wrap: anywhere;
+    }
     .kz-falta__passos {
       --kz-lado: calc(var(--fx-ladrilho) * 0.8);
       flex: 0 1 auto;
@@ -6238,6 +6590,15 @@
     z-index: 45;
     display: flex;
     max-width: 100vw;
+  }
+  /* Sem o lugar marcado pela ferramenta, o contêiner de consulta não tem largura intrínseca. */
+  @media (width >= 40rem) {
+    .kz-lugar-do-painel--preso > .kz-painel {
+      width: min(27rem, 100vw);
+    }
+    .kz-lugar-do-painel--preso > .kz-painel--largo {
+      width: min(39.5rem, 100vw);
+    }
   }
   .kz-lugar-do-painel > .kz-painel {
     align-self: stretch;
@@ -7891,7 +8252,7 @@
     list-style: none;
   }
   .kz-menu__dentro .kz-menu__item {
-    min-height: max(40px, calc(var(--fx-toque) - 8px));
+    min-height: max(44px, calc(var(--fx-toque) - 8px));
     font-size: var(--fx-apoio);
   }
   /* A barra do celular: o quadrado em cima do nome. */
@@ -7931,7 +8292,8 @@
   @media (width < 40rem) {
     .kz-menu--barra > .kz-menu__item:is(:nth-child(n + 6), :has(~ :nth-child(6))) {
       justify-content: flex-start;
-      min-width: min-content;
+      min-width: 44px;
+      flex-basis: min-content;
       padding-inline: 1px;
       font-size: 0.75rem;
       line-height: 1.15;
@@ -8175,6 +8537,90 @@
     cursor: default;
   }
 
+  /* A unidade é uma maçã. Os pratos ficam sobre as extremidades da haste (210 e 690 de 900).
+     Em pé aproximamos os pratos e reduzimos a quantidade de maçãs por fileira. */
+  .kz-balanca-macas {
+    container-type: inline-size;
+  }
+  .kz-macas {
+    position: relative;
+    padding-top: 3.25em;
+    width: 12.857em;
+    font-size: clamp(44px, 7.77cqi, 67px / var(--fg-escala, 1));
+    min-width: 8.1em;
+    max-width: 100%;
+  }
+  .kz-macas:has(button:nth-child(7)) {
+    padding-top: 4.25em;
+  }
+  .kz-macas:has(button:nth-child(10)) {
+    padding-top: 5.25em;
+  }
+  @media (width < 25rem) {
+    .kz-balanca-macas .kz-macas {
+      min-width: 5.9em;
+      font-size: calc(2.75rem / var(--fg-escala, 1));
+      padding-top: 3.25em;
+    }
+    .kz-balanca-macas .kz-macas:has(button:nth-child(5)) {
+      padding-top: 4.25em;
+    }
+    .kz-balanca-macas .kz-macas:has(button:nth-child(7)) {
+      padding-top: 5.25em;
+    }
+    .kz-balanca-macas .kz-macas:has(button:nth-child(9)) {
+      padding-top: 6.25em;
+    }
+    .kz-balanca-macas .kz-macas-prato {
+      width: 2.65em;
+    }
+  }
+  .kz-macas > svg {
+    display: block;
+    height: 2.4em;
+    width: 100%;
+    overflow: visible;
+  }
+  .kz-macas-prato {
+    display: flex;
+    flex-wrap: wrap;
+    align-content: flex-end;
+    justify-content: center;
+    gap: 0.03em;
+    position: absolute;
+    bottom: 2.8em;
+    width: 3.72em;
+    min-height: 2.1em;
+    padding-inline: 0.12em;
+    padding-bottom: 0.06em;
+    border: 0.07em solid var(--sz-line);
+    border-bottom: 0.13em solid var(--kz-azul);
+    border-radius: 0 0 0.75em 0.75em;
+    background: var(--sz-card);
+  }
+  .kz-macas-prato::after {
+    position: absolute;
+    top: calc(100% + 0.13em);
+    width: 0.26em;
+    height: 0.5em;
+    background: var(--sz-ink-muted);
+    content: "";
+  }
+  .kz-macas-prato[data-fg-drop="left"] {
+    left: 23.33%;
+    translate: -50% 0;
+  }
+  .kz-macas-prato[data-fg-drop="right"] {
+    right: 23.33%;
+    translate: 50% 0;
+  }
+  .kz-macas-prato > button,
+  .kz-macas-prato > button > svg {
+    width: 1em;
+    height: 1em;
+    font-size: inherit;
+  }
+
   .kz-palco {
     position: relative;
     display: flex;
@@ -8205,6 +8651,9 @@
     padding: 0;
   }
 
+  .kz-jogo__nome-curto {
+    display: none;
+  }
   .kz-pe-do-jogo {
     position: relative;
     display: flex;
@@ -8315,6 +8764,16 @@
     .kz-pe-do-jogo[data-em-pilha] > .kz-botao,
     .kz-pe-do-jogo[data-em-pilha] > .kz-pe-do-jogo__acao {
       flex-basis: 100%;
+    }
+    .kz-jogo__nome-longo {
+      display: none;
+    }
+    .kz-jogo__nome-curto {
+      display: inline;
+    }
+    .kz-jogo:has(.kz-fim) > .kz-pe-do-jogo > .kz-pe-do-jogo__acao {
+      flex-basis: 100%;
+      order: -1;
     }
     .kz-pe-do-jogo[data-em-pilha] > .kz-pe-do-jogo__acao {
       order: -1;
@@ -8456,6 +8915,12 @@
     }
   }
   @container kz-jogo (width < 40rem) {
+    .kz-conta-do-mapa {
+      flex-wrap: wrap;
+      justify-content: center;
+      max-width: 100%;
+      row-gap: 0.125rem;
+    }
     .kz-conta-do-mapa:not([data-band="faisca"] *) > .kz-conta-do-mapa__materia {
       display: inline;
     }
@@ -8789,6 +9254,21 @@
   .kz-abertura__acao {
     position: relative;
   }
+  /* Dentro do quadro o jogo pode ser maior que a tela. A ação acompanha a rolagem
+     e conserva o próprio espaço no fim. Em quadros muito baixos o pé pode ocupar
+     mais de uma linha, então a página inteira precisa continuar rolando. */
+  body[data-sz-kids] > main .kz-abertura__acao {
+    position: sticky;
+    z-index: 2;
+    bottom: calc(var(--fx-vao) * 0.5);
+  }
+  @media (height >= 32rem), (width >= 40rem) and (height >= 22rem) {
+    body[data-sz-kids] > main .kz-jogo > .kz-pe-do-jogo {
+      position: sticky;
+      z-index: 2;
+      bottom: 0;
+    }
+  }
   .kz-abertura__mao {
     position: absolute;
     top: 50%;
@@ -8862,6 +9342,10 @@
   .kz-nomes-das-rodadas b {
     flex: 1;
     min-width: 0;
+  }
+  .kz-nomes-das-rodadas .kz-passos__bola--cheia {
+    background: var(--kz-cor);
+    color: var(--kz-tinta);
   }
   .kz-nomes-das-rodadas > [data-feita] > .kz-passos__bola {
     background: var(--kz-verde);
@@ -9019,6 +9503,17 @@
     width: max-content;
     max-width: calc(100% - var(--fx-vao));
     translate: -50% 0;
+  }
+
+  /* Se a pergunta ocupar o celular inteiro, o aviso de versão ficaria fora da tela. */
+  @media (width < 40rem) {
+    .kz-palco--novidade > .kz-aviso {
+      position: fixed;
+      top: auto;
+      bottom: var(--fx-vao);
+      pointer-events: none;
+      font-size: var(--fx-apoio);
+    }
   }
 
   .kz-linhas-do-adulto {
@@ -9324,6 +9819,66 @@
   .kz-folha--conversa > :is(.kz-topico, .kz-pilulas, .kz-frases) {
     width: 100%;
     text-align: start;
+  }
+
+  /* A ilustração ocupa 120 px na prancha da segunda volta. Em telas estreitas,
+     a régua da faixa deixa espaço para a lista de questões pendentes. */
+  .kz-segunda-volta > .kz-segunda-volta__figura {
+    width: 7.5rem;
+    height: 7.5rem;
+  }
+  @container kz-jogo (width < 40rem) {
+    .kz-segunda-volta > .kz-segunda-volta__figura {
+      width: var(--fx-zappy);
+      height: var(--fx-zappy);
+    }
+  }
+
+  /* Sondagem. A pergunta divide a linha com a calculadora só no computador. */
+  [data-sondagem-do-realizador] .kz-sondagem__objetivos {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .kz-sondagem__objetivos .kz-escolha {
+    min-height: calc(var(--fx-toque) + 1.875rem);
+  }
+  @container kz-jogo (width < 40rem) {
+    [data-sondagem-do-realizador] .kz-sondagem__objetivos {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+  .kz-sondagem__pergunta[data-divisao="abertura"] {
+    grid-template-columns: minmax(0, 2fr) minmax(18rem, 1fr);
+  }
+  .kz-sondagem__pergunta .kz-alternativa__letra {
+    border-radius: calc(var(--fx-raio) * 0.5);
+    background: var(--kz-acao-suave);
+    color: var(--sz-action);
+  }
+  .kz-sondagem__pergunta [aria-pressed="true"] > .kz-alternativa__letra {
+    background: var(--sz-action);
+    color: #fff;
+  }
+  [data-sondagem-do-realizador] [data-sugerida] {
+    background: var(--kz-acao-suave);
+    box-shadow:
+      inset 0 0 0 var(--fx-contorno) var(--sz-action),
+      0 var(--fx-relevo) 0 var(--sz-action-step);
+  }
+  [data-calculadora="sondagem"] .kz-teclas {
+    gap: calc(var(--fx-vao) * 0.32);
+  }
+  [data-calculadora="sondagem"] :is(.kz-tecla, .kz-visor) {
+    min-width: var(--fx-toque);
+    background: var(--sz-ground);
+    box-shadow: none;
+  }
+  [data-calculadora="sondagem"] .kz-tecla[data-tipo="sinal"] {
+    background: var(--sz-action);
+    color: #fff;
+  }
+  [data-calculadora="sondagem"] .kz-tecla[data-tecla="="] {
+    background: var(--kz-verde);
+    color: #fff;
   }
 
   /* A figura da questão e o papel transparente de rabiscar. */

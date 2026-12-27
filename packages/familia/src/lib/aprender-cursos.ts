@@ -180,6 +180,19 @@ export function filtrarPorAcesso<T extends { courseId: string; hasAccess: boolea
   return [...courses]
 }
 
+function paraBusca(texto: string) {
+  return texto.normalize('NFD').replace(/\p{M}/gu, '').toLowerCase()
+}
+
+export function filtrarPorBusca(cursos: LearnCourse[], busca: string): LearnCourse[] {
+  const termo = paraBusca(busca.trim())
+  if (!termo) return cursos
+  return cursos.filter(
+    (curso) =>
+      paraBusca(curso.title).includes(termo) || paraBusca(curso.subtitle ?? '').includes(termo),
+  )
+}
+
 /** A ordem de "Todos os cursos": Mais recentes (o padrão da prancha) ou A a Z. */
 export type OrdemDosCursos = 'recentes' | 'az'
 
