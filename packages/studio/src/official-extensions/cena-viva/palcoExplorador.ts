@@ -96,7 +96,7 @@ body{margin:0;background:#fff;color:var(--sz-ink);font-family:Nunito,system-ui,s
 .sz-palco__b::before{width:22px;height:22px}
 .sz-palco__estrelas svg{width:24px;height:24px}
 }
-@media (max-width:479px){
+@media (width < 480px){
 .sz-palco__estrelas{position:absolute;z-index:3;top:${CENA_BARRA_EXPLORADOR_PX + 8}px;right:${CENA_FOLGA_EXPLORADOR_PX + 8}px;height:auto;padding:3px 10px 3px 6px;border-radius:999px;background:#fff}
 }
 /* A prévia na aula expandida mede 280 a 330 px de altura mesmo no computador.
@@ -111,7 +111,7 @@ body{margin:0;background:#fff;color:var(--sz-ink);font-family:Nunito,system-ui,s
 .sz-palco__estrelas>div{flex-direction:column}
 .sz-palco__avisos{order:3;max-width:28%;align-content:flex-start}
 }
-@media (max-width:420px){
+@media (width < 480px){
 .sz-palco__b{gap:5px;padding:0 8px;font-size:18px}
 .sz-palco__b::before{width:22px;height:22px}
 }

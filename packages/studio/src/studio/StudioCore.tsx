@@ -2,7 +2,7 @@ import {
   CreatorPresentationActionsProvider,
   CreatorPresentationProvider,
 } from '@sistemazero/ui/creator-presentation'
-import { usePecasDoKids } from '@sistemazero/ui/kids'
+import { LugarDaFerramenta, usePecasDoKids } from '@sistemazero/ui/kids'
 import type { JSX } from 'react'
 import {
   lazy,
@@ -170,7 +170,9 @@ function StudioNoIdioma(props: StudioCoreProps): JSX.Element {
           <StudioStoresContext.Provider value={stores}>
             <StudioRuntimeEnvironmentProvider value={props.runtimeEnvironment ?? null}>
               <StudioCodeObservationProvider value={codeObservation}>
-                <StudioCoreBody {...props} />
+                <LugarDaFerramenta>
+                  <StudioCoreBody {...props} />
+                </LugarDaFerramenta>
               </StudioCodeObservationProvider>
             </StudioRuntimeEnvironmentProvider>
           </StudioStoresContext.Provider>
