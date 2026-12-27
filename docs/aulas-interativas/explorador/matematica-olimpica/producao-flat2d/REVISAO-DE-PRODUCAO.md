@@ -2,7 +2,7 @@
 
 ## Revisão geral para 7 e 8 anos
 
-A fonte das falas é `docs/aulas-interativas-tecnico/matematica-olimpica/producao/explorador_video/`. Os 79 clipes das 32 aulas passaram pela conferência de roteiro, pausas, vozes e âncoras. A conferência após a aula 25 registra 167 convites à participação. Os testes dos jogos passaram nos 24 arquivos da faixa. A validação visual e o teste de interação de cada aula aparecem abaixo conforme a produção avança.
+A fonte das falas é `docs/aulas-interativas-tecnico/matematica-olimpica/producao/explorador_video/`. Os 79 clipes das 32 aulas passaram pela conferência de roteiro, pausas, vozes e âncoras. A conferência após a aula 28 registra 167 convites à participação. Os testes dos jogos passaram nos 24 arquivos da faixa. A validação visual e o teste de interação de cada aula aparecem abaixo conforme a produção avança.
 
 - Removemos a leitura dos comandos de navegação. Depois de esperar a resposta, a professora confirma uma descoberta ou dá a primeira pista para jogar.
 - Uma pergunta sobre o 132 agora distingue as dezenas soltas das que já entraram na centena. Para doze flores, a criança mostra três grupos de quatro com três dedos.
@@ -29,7 +29,8 @@ Para alterar uma animação na fonte, use o gerador da aula em `scripts/cursos/e
 | 19 | `matematica_milhar_explorador.py` | 20 | `matematica_reta_explorador.py` |
 | 21 | `matematica_troca_explorador.py` | 22 | `matematica_fileiras_explorador.py` |
 | 23 | `matematica_repartir_explorador.py` | 24 | `matematica_fracoes_explorador.py` |
-| 25 | `matematica_solidos_explorador.py` | | |
+| 25 | `matematica_solidos_explorador.py` | 26 | `matematica_planas_explorador.py` |
+| 27 | `matematica_espelho_explorador.py` | 28 | `matematica_horas_explorador.py` |
 
 ## Aula 1 · Contar, comparar e transformar quantidades
 
@@ -184,3 +185,21 @@ Para alterar uma animação na fonte, use o gerador da aula em `scripts/cursos/e
 - Na rampa a bola gira, a caixa desliza e a lata muda de comportamento quando deitada. A Debinha aponta a tampa e um dedo percorre seu contorno. O Zappy pergunta pelo cubo. A retomada distingue as faces planas da superfície curva da esfera.
 - Os seis quadrados da rede se fecham e abrem. No cubo montado um ponto percorre a aresta até o vértice. O jogo mostra como formar pares com dois toques, trocar o objeto e conferir. A segunda rodada pede o papel aberto. Melhorei dado, lata e bola. Os lugares recebem um item por vez, inclusive pelo toque no espaço vazio sob a figura.
 - Ouvi os 3 min 44 s do MP4. Conferi as 91 legendas, os 3,26 s de silêncio no corte, −18,4 LUFS, dois EdSVG extraídos e 87 quadros do Zappy. Passaram os sete testes de lógica e interação e os cenários de toque e correção nas duas rodadas em 390 e 1280 px.
+
+## Aula 26 · Figuras planas e figuras congruentes
+
+- A folha testa os cantos do quadrado do Dedé. O dedo desenha a figura na pausa. Dois trilhos se prolongam e as laterais do trapézio se encontram. A Debinha compara os triângulos por rotação e sobreposição. O Zappy pergunta pelo maior.
+- No jogo, os dois grupos ficam lado a lado. As respostas trazem os desenhos. Mostrei o triângulo invertido e o contorno do quadrado. A segunda rodada tem uma demonstração de quatro casas para a direita, começando na vizinha da azul. Mostrei o toque para apagar e o jogo agora sinaliza a casa errada com um X.
+- Passaram os sete testes de lógica e interação e os seis cenários em 390 e 1280 px das aulas 24 a 26. Ouvi os 3 min 45 s do MP4. Conferi 92 legendas, −18,4 LUFS, 3,33 s de silêncio na emenda e, nos dois EdSVG extraídos, 65 quadros do Dedé e 102 do Zappy.
+
+## Aula 27 · Espelho, dobra e deslize
+
+- Conte da linha para fora nos dois sentidos. A asa que desliza fica diferente do reflexo. Debinha demonstra como juntar as mãos. Para sustentar o contato sem o som de batida, use `palmas-juntas` com a duração em segundos, incluindo a volta ao repouso. O teste de gesto verifica todos os quadros de contato.
+- A folha dobra, as duas camadas aparecem de perfil e a abertura revela os dois furos. A criança vê como pintar e apagar, prever o sentido da seta e incluir os pontos escuros na contagem. O jogo mostra uma seta diante do espelho e marca com X os furos incorretos. Sete testes de lógica e interação e duas resoluções por toque com correções, a 390 e 1280 px.
+- Ouvi os 3 min 11 s do MP4, conferi 79 legendas, 3,27 s de silêncio no corte, −18,4 LUFS, os dois EdSVG extraídos e 112 quadros de diálogo de Zappy e Dedé.
+
+## Aula 28 · Horas, minutos e segundos
+
+- Usei o início do desenho do Dedé para contar os risquinhos e depois os grupos de cinco. A Debinha pergunta pela hora de telefonar. O ponteiro anda até completar a hora e volta no exemplo do filme. Mostrei o fim de um minuto no contador.
+- O jogo mantém os algarismos visíveis e usa menos espaço vertical no celular. Mostrei as três rodadas, com o toque em mais e menos cinco minutos, o avanço no digital e as duas primeiras voltas de cinco minutos do desafio. Sete testes de lógica e interação e três rodadas por toque com erros e correções a 390 e 1280 px. O gerador rejeita desenhos diferentes com o mesmo nome.
+- Ouvi os 3 min 44 s do MP4 e conferi 91 legendas, 3,27 s de silêncio no corte, −18,3 LUFS, os dois EdSVG extraídos e 165 quadros de diálogo de Zappy e Debinha.

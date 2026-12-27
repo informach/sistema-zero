@@ -4614,16 +4614,16 @@
         {
           "key": "ideia",
           "titulo": "Olhe os lados, não a posição",
-          "fala": "[upbeat, welcoming voice] O Dedé pendurou na parede um quadrado de papel, só que de ponta para cima. [interested, animated voice] Olha, agora ele virou um balão! [curious] Será que ele ainda é um quadrado? [short pause] [confident, clear, unhurried voice] Vamos conferir: quatro lados do mesmo tamanho e quatro cantos retos, como o canto de uma folha. [pleased, lively voice] Continua sendo um quadrado. Olhe os lados e os cantos, não a posição. [engaging, energetic, conversational voice] Cada canto da figura se chama vértice. O quadrado tem quatro lados e quatro vértices. Com três lados, é o triângulo. Com quatro cantos retos e dois tamanhos de lado, é o retângulo. Lados paralelos são como dois trilhos: nunca se encontram. O paralelogramo tem dois pares. O trapézio tem só um. [upbeat, encouraging voice] Desenhe no ar, com o dedo, um quadrado de ponta para cima. [short pause] Mesmo de ponta para cima, ele continua sendo um quadrado.",
+          "fala": "[upbeat, welcoming voice] Oi! O Dedé recortou um quadrado de papel. Agora, olha como ele pendurou na parede. Com uma ponta pra cima! [interested, animated voice] Olha, agora ele virou um balão! [curious] Será que ele ainda é um quadrado? [short pause] [confident, clear, unhurried voice] Vamos conferir. Siga o contorno comigo. Um, dois, três, quatro lados. Todos têm o mesmo tamanho. E os cantos? Vou encostar o cantinho de uma folha aqui. Encaixou! E cabe direitinho nos outros três cantos também. São quatro cantos retos. [pleased, lively voice] Continua sendo um quadrado. Olhe os lados e os cantos, não a posição. [engaging, energetic, conversational voice] Cada canto da figura se chama vértice. O quadrado tem quatro lados e quatro vértices. Junte três lados retos e feche a figura. É um triângulo. Agora, veja esse retângulo. Ele tem quatro cantos retos. Aqui tem dois lados compridos e dois curtos. Lembra do quadrado? Ele também é um retângulo, com os quatro lados iguais. Imagine dois trilhos retos. Mesmo que a gente continue os trilhos, eles nunca se encontram. São paralelos. Veja o paralelogramo. Em cima e embaixo, um par de lados paralelos. Nas laterais, mais um par. E no trapézio? Aqui, só os lados de cima e de baixo são paralelos. Se eu prolongar os outros dois, eles se encontram. [upbeat, encouraging voice] Desenhe no ar, com o dedo, um quadrado de ponta para cima. [short pause] Mesmo de ponta para cima, ele continua sendo um quadrado.",
           "naTela": [
             [
-              "O Dedé pendurou na parede um quadrado de papel, só que de ponta para cima.",
+              "Oi!",
               "Dedé no quarto olhando um quadrado de papel girado, com um canto para cima. Helena à esquerda"
             ],
             ["Olha, agora ele virou um balão!", "Dedé fala, apontando a figura; nada mais se mexe"],
             ["Será que ele ainda é um quadrado?", "pausa de 3 s: nada se mexe"],
             [
-              "Vamos conferir: quatro lados do mesmo tamanho e quatro cantos retos, como o canto de uma folha.",
+              "Vamos conferir.",
               "cada lado acende na contagem; uma folha encosta em cada canto e bate certinho"
             ],
             [
@@ -4635,11 +4635,11 @@
               "os quatro cantos ganham um ponto, um de cada vez"
             ],
             [
-              "Com três lados, é o triângulo.",
+              "Junte três lados retos e feche a figura.",
               "o triângulo e o retângulo aparecem, com os lados acesos e os nomes"
             ],
             [
-              "Lados paralelos são como dois trilhos: nunca se encontram.",
+              "Imagine dois trilhos retos.",
               "os lados paralelos de cada figura acendem na mesma cor, com trilhos ao lado"
             ],
             [
@@ -4651,10 +4651,10 @@
         {
           "key": "aplicar",
           "titulo": "Figuras congruentes",
-          "fala": "[thoughtful] Girar uma figura não muda os lados nem os cantos dela. [upbeat, welcoming voice] A Debinha recortou três triângulos de papel quadriculado. [curious] Quais dois triângulos são iguaizinhos? [short pause] [confident, clear, unhurried voice] Conto os quadradinhos de cada lado. Depois giro um triângulo e ponho em cima do outro: bateu certinho. [pleased, lively voice] Figuras iguais em lados e cantos são congruentes. [curious] O maior tem o mesmo jeitinho. Ele também é? [engaging, energetic, conversational voice] Não, Zappy: os cantos são iguais, mas os lados são maiores. Congruente é igual nos dois. [upbeat, encouraging voice] Agora é a sua vez: separe as figuras pela quantidade de lados, mesmo as que estão viradas. [curious] Por onde você começa a contar os lados? [short pause] [upbeat, encouraging voice] Escolha um canto. Quando voltar a ele, pare de contar.",
+          "fala": "[thoughtful] Lembra do quadrado do Dedé? Mesmo girando, ele continua com os mesmos lados e os mesmos cantos. [upbeat, welcoming voice] A Debinha recortou três triângulos de papel quadriculado. [curious] Quais dois triângulos são iguaizinhos? [short pause] [confident, clear, unhurried voice] No primeiro, vou medir os dois lados que formam o canto reto. Um, dois, três quadradinhos de largura. E um, dois de altura. O terceiro está virado. Se eu girar, também tem três de largura e dois de altura. Vamos colocar um em cima do outro? Encaixou sem faltar nem sobrar papel! [pleased, lively voice] Mesmo formato e mesmo tamanho. Dizemos que as figuras são congruentes. [curious] O maior tem o mesmo jeitinho. Ele também é? [engaging, energetic, conversational voice] Olha o que acontece, Zappy. O papel do meio sobra dos lados! O formato é o mesmo, mas o tamanho é diferente. Então o maior não é congruente com os outros dois. [upbeat, encouraging voice] No jogo, toque numa figura e depois no grupo com a quantidade de lados dela. Esse triângulo está de cabeça pra baixo. Um, dois, três lados! Toco nele e depois em três lados. [engaging, energetic, conversational voice] Comece a contar num canto. Quando voltar a ele, pare. Depois de separar todas as figuras, toque em Conferir. A pergunta é sobre lados paralelos. Procure a figura com um par só. Na outra rodada, copie a figura azul quatro casas pra direita. Comece no quadradinho azul de cima. Não conte o azul. Pule pra casa ao lado. Uma, duas, três, quatro! Toque só nessa quarta casa. Se pintar no lugar errado, toque de novo pra apagar. [curious] Agora olhe o azul logo abaixo. Em qual casa da segunda linha você vai tocar? [short pause] [upbeat, encouraging voice] Conte quatro casas pra direita, na mesma linha. Faça isso pra cada quadradinho azul. Depois de conferir, pense no nome das figuras com o mesmo formato e tamanho.",
           "naTela": [
             [
-              "Girar uma figura não muda os lados nem os cantos dela.",
+              "Lembra do quadrado do Dedé?",
               "o desenho da ideia da parte 1, pequeno, ao lado da Helena"
             ],
             [
@@ -4663,26 +4663,34 @@
             ],
             ["Quais dois triângulos são iguaizinhos?", "pausa de 3 s: nada se mexe"],
             [
-              "Conto os quadradinhos de cada lado.",
+              "No primeiro, vou medir os dois lados que formam o canto reto.",
               "os lados acendem na contagem; um triângulo gira e cobre o outro"
             ],
-            [
-              "Figuras iguais em lados e cantos são congruentes.",
-              "os dois triângulos iguais ganham a mesma cor"
-            ],
+            ["Mesmo formato e mesmo tamanho.", "os dois triângulos iguais ganham a mesma cor"],
             [
               "O maior tem o mesmo jeitinho. Ele também é?",
               "o Zappy aparece na ponta da mesa, longe dos triângulos, e fala"
             ],
             [
-              "Não, Zappy: os cantos são iguais, mas os lados são maiores.",
+              "Olha o que acontece, Zappy.",
               "o triângulo maior cobre o menor e sobra papel em volta"
             ],
             [
-              "Agora é a sua vez: separe as figuras pela quantidade de lados, mesmo as que estão viradas.",
+              "No jogo, toque numa figura e depois no grupo com a quantidade de lados dela.",
               "fusão para o palco do jogo da aula 26: cinco figuras misturadas e duas caixas"
             ],
-            ["Por onde você começa a contar os lados?", "pausa de 3 s: nenhuma figura sai do lugar"]
+            [
+              "Comece a contar num canto.",
+              "percorrer o quadrado e comparar trapézio, paralelogramo e retângulo"
+            ],
+            [
+              "Na outra rodada, copie a figura azul quatro casas pra direita.",
+              "percorrer quatro casas à direita na primeira linha. Pintar a quarta e desfazer um toque extra"
+            ],
+            [
+              "Agora olhe o azul logo abaixo. Em qual casa da segunda linha você vai tocar?",
+              "pausa de 3 s: ficar na malha com a primeira casa da cópia pintada"
+            ]
           ]
         }
       ],
@@ -4722,22 +4730,22 @@
         {
           "key": "ideia",
           "titulo": "O outro lado do espelho",
-          "fala": "[upbeat, welcoming voice] A Debinha pintou meia borboleta num papel quadriculado e quer a outra metade. [curious] Esta asa termina a três casas da linha. Onde ela termina do outro lado? [short pause] [confident, clear, unhurried voice] Conto da linha até a asa: uma, duas, três. Do outro lado, conto três também. [pleased, lively voice] É a mesma distância, do outro lado da linha. A borboleta ficou inteira! [curious] Então é só copiar igualzinho do lado? [engaging, energetic, conversational voice] Quase, Zappy: o espelho troca a esquerda pela direita. Copiar igual, sem virar, é deslizar. É como olhar uma árvore numa poça de água: do outro lado da borda, tudo aparece virado. [upbeat, encouraging voice] Encoste as palmas das mãos: uma é o espelho da outra. [short pause] Uma palma fica de frente para a outra.",
+          "fala": "[upbeat, welcoming voice] Oi! A Debinha pintou metade de uma borboleta. Olha a linha rosa no meio do papel. Imagine que ela é um espelho em pé. [curious] Olhe a pontinha da asa lá em cima. Onde fica essa ponta no espelho? [short pause] [confident, clear, unhurried voice] Vou contar nessa fileira, da linha rosa até a pontinha azul. Uma, duas, três casas. Volto pra linha e conto pro outro lado. Uma, duas, três! É aqui! Agora, olhe a casa azul que encosta na linha rosa. Do outro lado, ela vai encostar na linha também. [pleased, lively voice] Para cada casa azul, procure a mesma distância, do outro lado da linha. Olha só! A borboleta ficou inteira! [curious] Então é só copiar igualzinho do lado? [engaging, energetic, conversational voice] Quase, Zappy! Veja a asa da esquerda. A ponta está longe da linha rosa. Se eu só deslizar a asa pro lado, a ponta vai ficar perto da linha. Viu? Não ficou igual ao espelho. No espelho em pé, a asa fica virada pro outro lado e a ponta continua longe da linha. Já a água de uma poça parece um espelho deitado. Repare na árvore. No reflexo, a copa da árvore aparece embaixo. [upbeat, encouraging voice] Faça como a Debinha. Junte as palmas das mãos, como se uma fosse o espelho da outra. [short pause] Uma palma fica de frente para a outra.",
           "naTela": [
             [
-              "A Debinha pintou meia borboleta num papel quadriculado e quer a outra metade.",
+              "Oi!",
               "Debinha no quarto com um papel quadriculado: meia borboleta à esquerda de uma linha rosa. Helena à esquerda"
             ],
             [
-              "Esta asa termina a três casas da linha. Onde ela termina do outro lado?",
+              "Olhe a pontinha da asa lá em cima. Onde fica essa ponta no espelho?",
               "pausa de 3 s: nada se mexe"
             ],
             [
-              "Conto da linha até a asa: uma, duas, três.",
+              "Vou contar nessa fileira, da linha rosa até a pontinha azul.",
               "as casas acendem da linha para a esquerda e depois da linha para a direita"
             ],
             [
-              "É a mesma distância, do outro lado da linha.",
+              "Para cada casa azul, procure a mesma distância, do outro lado da linha.",
               "as casas da outra metade se pintam, uma a uma"
             ],
             [
@@ -4745,15 +4753,15 @@
               "o Zappy aparece ao lado do papel, longe da borboleta, e fala"
             ],
             [
-              "Quase, Zappy: o espelho troca a esquerda pela direita.",
+              "Quase, Zappy!",
               "lado a lado: a asa no espelho, virada, e a asa deslizada, na mesma posição"
             ],
             [
-              "É como olhar uma árvore numa poça de água: do outro lado da borda, tudo aparece virado.",
+              "Já a água de uma poça parece um espelho deitado.",
               "desenho de 2 a 3 s: uma árvore e o reflexo dela numa poça"
             ],
             [
-              "Encoste as palmas das mãos: uma é o espelho da outra.",
+              "Faça como a Debinha. Junte as palmas das mãos, como se uma fosse o espelho da outra.",
               "pausa de 3 s: volta ao quarto; a borboleta inteira, parada"
             ]
           ]
@@ -4761,14 +4769,14 @@
         {
           "key": "aplicar",
           "titulo": "O papel dobrado",
-          "fala": "[thoughtful] No espelho, cada casa fica à mesma distância da linha. [upbeat, welcoming voice] O Dedé dobrou um papel ao meio e fez um furo. [interested, animated voice] Vou abrir para ver! [curious] Quantos furos vão aparecer no papel aberto? [short pause] [confident, clear, unhurried voice] O papel dobrado tem duas camadas. O furo passa pelas duas camadas. [pleased, lively voice] Aberto, aparecem dois furos, um de cada lado da dobra, à mesma distância. [engaging, energetic, conversational voice] A dobra funciona como o espelho. Essa linha se chama eixo de simetria. [upbeat, encouraging voice] Agora é a sua vez: a linha rosa é o espelho. Pinte o outro lado da figura. [curious] Qual casa da figura está mais perto da linha? [short pause] [upbeat, encouraging voice] Observe a distância até a linha e procure a mesma distância do outro lado.",
+          "fala": "[thoughtful] Lembra da borboleta da Debinha? Cada pontinha da asa ficou à mesma distância da linha rosa. Hoje essa linha vai ser a dobra de um papel. [upbeat, welcoming voice] O Dedé dobrou a folha ao meio e fez um furo longe da dobra. [interested, animated voice] Vou abrir para ver! [curious] Quantos furos vão aparecer no papel aberto? [short pause] [confident, clear, unhurried voice] Vamos olhar de lado. O papel dobrado tem duas camadas, uma em cima da outra. O furo passa pelas duas camadas. [pleased, lively voice] Abrindo o papel, aparecem dois furos! Estão na mesma fileira. Olha a distância até a dobra. Duas casas de um lado e duas casas do outro. [engaging, energetic, conversational voice] A dobra funciona como o espelho. Essa linha se chama eixo de simetria. [upbeat, encouraging voice] No jogo, primeiro complete o desenho no espelho. Comece na fileira de cima. A casa azul que encosta na linha rosa tem uma parceira bem do outro lado. Toque pra pintar. Toque de novo se quiser apagar. [engaging, energetic, conversational voice] Faça o mesmo com as outras casas azuis, sempre na mesma fileira. Toque em Conferir. Depois, veja a seta apontando pra esquerda. Imagine essa seta no espelho em pé. Pra onde a ponta vai ficar virada? Na outra rodada, o papel foi dobrado e furado em dois lugares. Os pontinhos escuros já estão aí. Toque do outro lado da dobra pra marcar os furos que faltam. [curious] Olhando o ponto de baixo, em qual casa você vai tocar do outro lado? [short pause] [upbeat, encouraging voice] Conte da dobra até o ponto e repita a contagem do outro lado. Depois de conferir, conte todos os furos do papel aberto. Lembre de contar os escuros também!",
           "naTela": [
             [
-              "No espelho, cada casa fica à mesma distância da linha.",
+              "Lembra da borboleta da Debinha?",
               "o desenho da ideia da parte 1, pequeno, ao lado da Helena"
             ],
             [
-              "O Dedé dobrou um papel ao meio e fez um furo.",
+              "O Dedé dobrou a folha ao meio e fez um furo longe da dobra.",
               "Dedé à mesa com um papel dobrado e um furador; um furo no papel. Helena à esquerda"
             ],
             [
@@ -4776,22 +4784,27 @@
               "Dedé fala, com as mãos no papel ainda dobrado; nada mais se mexe"
             ],
             ["Quantos furos vão aparecer no papel aberto?", "pausa de 3 s: nada se mexe"],
+            ["Vamos olhar de lado.", "o papel de perfil: as duas camadas e o furo atravessando"],
             [
-              "O papel dobrado tem duas camadas.",
-              "o papel de perfil: as duas camadas e o furo atravessando"
-            ],
-            [
-              "Aberto, aparecem dois furos, um de cada lado da dobra, à mesma distância.",
+              "Abrindo o papel, aparecem dois furos!",
               "o papel se abre; os dois furos acendem e as casas até a dobra são contadas"
             ],
             ["A dobra funciona como o espelho.", "o papel aberto, com a dobra acesa"],
             [
-              "Agora é a sua vez: a linha rosa é o espelho.",
+              "No jogo, primeiro complete o desenho no espelho.",
               "fusão para o palco do jogo da aula 27: a malha com a figura azul de um lado da linha"
             ],
             [
-              "Qual casa da figura está mais perto da linha?",
-              "pausa de 3 s: nenhuma casa pintada do outro lado"
+              "Faça o mesmo com as outras casas azuis, sempre na mesma fileira.",
+              "completar a malha e localizar a seta. As duas direções aparecem sem escolher"
+            ],
+            [
+              "Na outra rodada, o papel foi dobrado e furado em dois lugares.",
+              "dois furos escuros à esquerda da linha tracejada"
+            ],
+            [
+              "Olhando o ponto de baixo, em qual casa você vai tocar do outro lado?",
+              "pausa de 3 s: realçar a fileira, sem dar a resposta"
             ]
           ]
         }
@@ -4833,16 +4846,16 @@
         {
           "key": "ideia",
           "titulo": "Dois ponteiros, duas contagens",
-          "fala": "[upbeat, welcoming voice] O Dedé quer saber que horas são para não perder o desenho animado. [curious] Qual ponteiro você olha primeiro? [short pause] [engaging, energetic, conversational voice] O pequeno. O ponteiro pequeno diz a hora, e o grande conta os minutos. O pequeno passou do quatro: são quatro horas e alguma coisa. [confident, clear, unhurried voice] O grande anda cinco minutos de um número para o outro. Do doze até o um, cinco. Até o dois, dez. [pleased, lively voice] São quatro horas e dez minutos. No relógio digital aparece assim: quatro, dois pontinhos, dez. [curious] O ponteiro está no dois. Não são dois minutos? [engaging, energetic, conversational voice] Não, Zappy: aquele dois é das horas. Para os minutos, conto de cinco em cinco. [upbeat, encouraging voice] Conte comigo, de cinco em cinco, até o número seis do relógio. [short pause] Cinco, dez, quinze, vinte, vinte e cinco, trinta minutos.",
+          "fala": "[upbeat, welcoming voice] Oi! O desenho do Dedé começa às quatro e meia. Será que já começou? Vamos descobrir que horas são. [curious] Qual dos dois ponteiros mostra as horas? [short pause] [engaging, energetic, conversational voice] O pequeno. O ponteiro pequeno diz a hora, e o grande conta os minutos. Olha o pequeno, azul escuro. Já passou do quatro e ainda não chegou ao cinco. Então são quatro horas e mais alguns minutos. [confident, clear, unhurried voice] Agora siga o grande, laranja. Cada risquinho vale um minuto. Comece no doze, que é o zero. Até o número um, conte os risquinhos. Um, dois, três, quatro, cinco! De um número para o outro são cinco minutos. E do um até o dois, mais cinco. Cinco mais cinco, dez. [pleased, lively voice] São quatro horas e dez minutos. No relógio digital aparece assim: quatro, dois pontinhos, dez. [curious] O ponteiro está no dois. Não são dois minutos? [engaging, energetic, conversational voice] Seriam duas horas se o pequeno apontasse pro dois, Zappy. Quem está ali é o grande. Ele já andou dois grupos de cinco minutos. [upbeat, encouraging voice] E o desenho do Dedé? Quatro e meia é o mesmo que quatro e trinta. Aponte na tela. Onde o ponteiro grande vai estar quando o desenho começar? [short pause] Vamos contar desde o doze. Cinco, dez, quinze, vinte, vinte e cinco, trinta! No seis! Então, às quatro e dez, o desenho ainda não começou.",
           "naTela": [
             [
-              "O Dedé quer saber que horas são para não perder o desenho animado.",
+              "Oi!",
               "Dedé no tapete olhando um relógio de ponteiros que marca 4 horas e 10 minutos. Helena à esquerda"
             ],
-            ["Qual ponteiro você olha primeiro?", "pausa de 3 s: nada se mexe"],
+            ["Qual dos dois ponteiros mostra as horas?", "pausa de 3 s: nada se mexe"],
             ["O pequeno.", "o ponteiro pequeno acende, um pouco depois do 4"],
             [
-              "O grande anda cinco minutos de um número para o outro.",
+              "Agora siga o grande, laranja.",
               "o caminho do ponteiro grande acende em dois arcos, com o 5 e o 10"
             ],
             ["São quatro horas e dez minutos.", "um relógio digital aparece ao lado marcando 4:10"],
@@ -4851,22 +4864,22 @@
               "o Zappy aparece no canto do tapete, longe do relógio, e fala"
             ],
             [
-              "Não, Zappy: aquele dois é das horas.",
+              "Seriam duas horas se o pequeno apontasse pro dois, Zappy.",
               "em volta do relógio aparecem 5, 10, 15, ao lado do 1, do 2 e do 3"
             ],
             [
-              "Conte comigo, de cinco em cinco, até o número seis do relógio.",
-              "pausa de 3 s: volta à sala; o relógio parado, com os minutos em volta"
+              "E o desenho do Dedé? Quatro e meia é o mesmo que quatro e trinta. Aponte na tela. Onde o ponteiro grande vai estar quando o desenho começar?",
+              "pausa de 3 s: o relógio em 4:10 aguarda o palpite. Dedé aponta o mostrador"
             ]
           ]
         },
         {
           "key": "aplicar",
           "titulo": "Quanto falta para a hora",
-          "fala": "[thoughtful] No relógio, os minutos contam de cinco em cinco. [upbeat, welcoming voice] São duas e quarenta. A Debinha vai ligar para a avó às três horas. [curious] Falta muito para as três? Quantos minutos faltam? [short pause] [confident, clear, unhurried voice] Uma hora tem 60 minutos. Já passaram quarenta. De quarenta até sessenta: dez, vinte. [pleased, lively voice] Faltam vinte minutos. [engaging, energetic, conversational voice] E para saber quando uma coisa começou, eu volto no relógio. Acabou às cinco e durou vinte minutos? Volto vinte: começou às quatro e quarenta. E cada minuto tem sessenta segundos. Um segundo passa rápido: é o tempo de uma palma. [upbeat, encouraging voice] Agora é a sua vez: o relógio marca três horas. Leve os ponteiros até três e vinte e cinco. [curious] Em qual número o ponteiro grande vai parar? [short pause] [upbeat, encouraging voice] Comece no doze e conte de cinco em cinco.",
+          "fala": "[thoughtful] Lembra do ponteiro grande? De um número para o outro passam cinco minutos. [upbeat, welcoming voice] São duas e quarenta. A Debinha vai ligar para a avó às três horas. [curious] Falta muito para as três? Quantos minutos faltam? [short pause] [confident, clear, unhurried voice] Uma hora tem sessenta minutos. Olha o ponteiro grande no oito. Já passaram quarenta minutos. Vamos até o doze. Do oito até o dez, passaram mais dez minutos. E do dez até o doze, mais dez. Chegamos às três horas! [pleased, lively voice] Dez mais dez dá vinte. Faltam vinte minutos. [engaging, energetic, conversational voice] E para saber quando uma coisa começou, eu volto no relógio. Um filme acabou às cinco em ponto. Durou vinte minutos. Olhe o ponteiro grande voltando. Dez minutos antes, eram quatro e cinquenta. Volto mais dez e chego às quatro e quarenta. Foi aí que o filme começou! E num minuto inteiro cabem sessenta segundos. Veja o contador. Cinquenta e oito, cinquenta e nove, sessenta! Completou um minuto. [upbeat, encouraging voice] No jogo, faça o relógio marcar três e vinte e cinco. Ele começa às três em ponto. Toque em mais cinco minutos. Veja o ponteiro grande andar até o um. Se passar do lugar, toque em menos cinco minutos pra voltar. [engaging, energetic, conversational voice] Quando terminar, toque em Conferir e responda à pergunta. Na segunda rodada, os ponteiros ficam parados. Olhe a hora que eles mostram. Use os botões pra mudar o relógio digital até os dois marcarem a mesma hora. Depois, pense em quanto falta pra próxima hora. No desafio, o filme acabou às quatro e dez. Durou cinquenta minutos. Use o botão de menos cinco minutos pra voltar. Conte quanto já voltou. Cinco, dez. Continue até voltar cinquenta minutos. [curious] Depois vem uma pergunta sobre segundos. Quantos segundos tem um minuto mesmo? [short pause] [upbeat, encouraging voice] Sessenta segundos! Veja quantos já passaram e conte os que faltam pra chegar a sessenta.",
           "naTela": [
             [
-              "No relógio, os minutos contam de cinco em cinco.",
+              "Lembra do ponteiro grande?",
               "o desenho da ideia da parte 1, pequeno, ao lado da Helena"
             ],
             [
@@ -4876,28 +4889,39 @@
             ["Falta muito para as três?", "Debinha fala, olhando o relógio; nada mais se mexe"],
             ["Quantos minutos faltam?", "pausa de 3 s: nada se mexe"],
             [
-              "Uma hora tem 60 minutos.",
+              "Uma hora tem sessenta minutos.",
               "uma linha do tempo de 0 a 60; quarenta já cheios, dois saltos de dez até o 60"
             ],
-            ["Faltam vinte minutos.", "o 20 aparece sobre os dois saltos"],
+            ["Dez mais dez dá vinte.", "o 20 aparece sobre os dois saltos"],
             [
               "E para saber quando uma coisa começou, eu volto no relógio.",
               "na linha do tempo, um pino sai das 5 horas e volta dois saltos de dez, até 4h40"
             ],
             [
-              "E cada minuto tem sessenta segundos.",
-              "o ponteiro dos segundos dá uma volta; ao lado, duas mãos batem uma palma"
+              "E num minuto inteiro cabem sessenta segundos.",
+              "contador nos últimos três segundos, sem acelerar o ponteiro do relógio"
             ],
             [
-              "Agora é a sua vez: o relógio marca três horas.",
+              "No jogo, faça o relógio marcar três e vinte e cinco.",
               "fusão para o palco do jogo da aula 28: o relógio de ponteiros em 3 horas"
             ],
-            ["Em qual número o ponteiro grande vai parar?", "pausa de 3 s: os ponteiros não andam"]
+            [
+              "Quando terminar, toque em Conferir e responda à pergunta.",
+              "conferir, pergunta e painel de 10 horas com o primeiro avanço no digital"
+            ],
+            [
+              "No desafio, o filme acabou às quatro e dez.",
+              "partir de 4:10 e voltar duas vezes até 4:00. Mostrar 10 dos 50 minutos, sem resolver"
+            ],
+            [
+              "Depois vem uma pergunta sobre segundos. Quantos segundos tem um minuto mesmo?",
+              "pausa de 3 s: relógio de segundos. Aguardar a resposta"
+            ]
           ]
         }
       ],
       "unidades": [],
-      "objetivo": "Ler o relógio de ponteiros e o digital e achar quanto falta para uma hora completa.",
+      "objetivo": "Ler as horas nos dois relógios, contar quanto falta e voltar no tempo para descobrir quando um filme começou.",
       "id": "horas-e-minutos",
       "titulo": "Horas, minutos e segundos",
       "teoria": "O ponteiro pequeno diz a hora, e o grande conta os minutos. De um número para o outro, o grande anda 5 minutos. O relógio digital mostra a hora e os minutos separados por dois pontos. Uma hora tem 60 minutos e um minuto tem 60 segundos. Para saber quanto falta, complete até 60.",
@@ -4922,7 +4946,7 @@
         "participacao": "Completar um passo curto, com plano visível. Oferecer leitura compartilhada, áudio e resposta por fala ou desenho.",
         "retirada": "Mudar um dado ou uma condição e convidar a escolher o próximo passo. Retirar pistas matemáticas gradualmente, mantendo apoio de acesso.",
         "evidencia": "Resolver um caso novo e mostrar a estratégia. Copiar o exemplo não comprova compreensão nem transferência automática.",
-        "objetivoDaAula": "Ler o relógio de ponteiros e o digital e achar quanto falta para uma hora completa.",
+        "objetivoDaAula": "Ler as horas nos dois relógios, contar quanto falta e voltar no tempo para descobrir quando um filme começou.",
         "formaDeRegistro": "Fala, desenho, apontamento ou escrita conforme o objetivo; acesso e pista registrados separadamente."
       }
     },

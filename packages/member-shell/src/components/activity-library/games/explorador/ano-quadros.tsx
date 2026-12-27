@@ -198,12 +198,12 @@ function Mostrador({
     const r = ((graus - 90) * Math.PI) / 180
     return [150 + raio * Math.cos(r), 150 + raio * Math.sin(r)] as const
   }
-  const [hx, hy] = ponta((minutos % 720) / 2, 72)
-  const [mx, my] = ponta((minutos % 60) * 6, 108)
+  const [hx, hy] = ponta((minutos % 720) / 2, 61)
+  const [mx, my] = ponta((minutos % 60) * 6, 86)
   return (
     <svg
       viewBox="0 0 300 300"
-      className="h-auto w-[17rem] max-w-full"
+      className="h-auto w-[12rem] max-w-full sm:w-[17rem]"
       role="img"
       aria-label="Relógio de ponteiros"
     >
@@ -269,12 +269,12 @@ function Digital({ hora, titulo }: Readonly<{ hora: string; titulo: string }>) {
         aria-label={`${titulo}: ${hora}`}
         style={{
           ...BALOO,
-          fontSize: 56,
+          fontSize: 'clamp(34px, 8vw, 56px)',
           letterSpacing: 3,
           color: '#a7f3d0',
           background: '#13233f',
           borderRadius: 18,
-          padding: '14px 26px',
+          padding: 'clamp(6px, 2vw, 14px) 26px',
         }}
       >
         {hora}
@@ -288,9 +288,9 @@ export function QuadroRelogio({ q, v, travado, parado, marks, mudar }: PropsDoQu
   const acesa = marks.has('hora') ? 'hora' : marks.has('minuto') ? 'minuto' : null
   const digital = q.modo === 'digital'
   return (
-    <div className="flex flex-wrap items-center justify-center gap-6">
+    <div className="flex flex-wrap items-center justify-center gap-2 sm:gap-6">
       <Mostrador minutos={digital ? q.alvo : agora} acesa={acesa} />
-      <div className="flex flex-col items-center gap-4">
+      <div className="flex flex-col items-center gap-2 sm:gap-4">
         {digital ? <Digital hora={relogioDigital(agora)} titulo="Relógio digital" /> : null}
         {!digital && q.mostraAlvo ? (
           <Digital hora={relogioDigital(q.alvo)} titulo="Faça marcar" />
@@ -1566,7 +1566,9 @@ export function Pistas({
   )
 }
 export function QuadroSeparar({ q, v, travado, parado, marks, mudar }: PropsDoQuadro<'separar'>) {
+  const lados = q.destinos.length === 2 && q.destinos.every((d) => d.texto?.endsWith(' lados'))
   const solidos = q.unico && q.destinos.every((destino) => destino.figura && destino.texto)
+  const compacto = solidos || lados
   const compras =
     q.itens.length === 2 &&
     q.itens.some((i) => i.texto === 'caderno') &&
@@ -1596,9 +1598,9 @@ export function QuadroSeparar({ q, v, travado, parado, marks, mudar }: PropsDoQu
         className={cn('cursor-pointer border-0 p-2', marks.has(`item-${i}`) && 'fg-wrong')}
         style={{
           ...drag.bind(String(i), travado).style,
-          minWidth: solidos ? 52 : compras ? 58 : 76,
+          minWidth: compacto ? 52 : compras ? 58 : 76,
           minHeight: 64,
-          padding: compras || solidos ? 4 : undefined,
+          padding: compras || compacto ? 4 : undefined,
           borderRadius: 18,
           touchAction: 'none',
           background: naMao ? COR.amareloClaro : '#fff',
@@ -1624,7 +1626,7 @@ export function QuadroSeparar({ q, v, travado, parado, marks, mudar }: PropsDoQu
             {item.texto}
           </span>
         ) : (
-          <DesenhoDoItem item={item} lado={solidos ? 54 : 64} />
+          <DesenhoDoItem item={item} lado={compacto ? 54 : 64} />
         )}
       </button>
     )
@@ -1669,11 +1671,13 @@ export function QuadroSeparar({ q, v, travado, parado, marks, mudar }: PropsDoQu
       ) : null}
       <div
         className={
-          solidos
-            ? q.destinos.length === 4
-              ? 'grid w-full grid-cols-2 gap-2 sm:grid-cols-4'
-              : 'grid w-full grid-cols-3 gap-1'
-            : 'flex w-full flex-wrap items-stretch justify-center gap-3'
+          lados
+            ? 'grid w-full max-w-[668px] grid-cols-2 gap-2'
+            : solidos
+              ? q.destinos.length === 4
+                ? 'grid w-full grid-cols-2 gap-2 sm:grid-cols-4'
+                : 'grid w-full grid-cols-3 gap-1'
+              : 'flex w-full flex-wrap items-stretch justify-center gap-3'
         }
       >
         {q.destinos.map((destino, d) => (
@@ -1683,7 +1687,7 @@ export function QuadroSeparar({ q, v, travado, parado, marks, mudar }: PropsDoQu
             data-fg-drop={d}
             // Cinco lugares em fila (anteontem… depois de amanhã) cabem no tablet em pé.
             className={
-              solidos
+              compacto
                 ? 'relative flex min-w-0 flex-1 flex-col items-center justify-start gap-1 p-1'
                 : compras
                   ? 'flex min-w-0 flex-1 flex-col items-center gap-1 p-1'
@@ -1706,7 +1710,7 @@ export function QuadroSeparar({ q, v, travado, parado, marks, mudar }: PropsDoQu
               className={cn(
                 'flex min-h-14 w-full cursor-pointer items-center justify-center border-0 p-2',
                 // O espaço vazio sob o desenho também recebe o objeto selecionado.
-                solidos &&
+                compacto &&
                   mao !== null &&
                   !v.includes(d) &&
                   "after:absolute after:inset-0 after:content-['']",
@@ -1732,7 +1736,7 @@ export function QuadroSeparar({ q, v, travado, parado, marks, mudar }: PropsDoQu
             <div
               className={cn(
                 'flex flex-wrap items-center justify-center gap-2',
-                solidos ? 'min-h-16' : 'min-h-20',
+                compacto ? 'min-h-16' : 'min-h-20',
               )}
             >
               {v.flatMap((onde, i) => (onde === d ? [peca(i)] : []))}
@@ -2002,7 +2006,23 @@ export function QuadroMalha({ q, v, travado, marks, mudar }: PropsDoQuadro<'malh
                 background: cheio && !furo ? cor : 'transparent',
               }}
             >
-              {cheio && furo ? (
+              {posto && marks.has(`malha-${i}`) ? (
+                <svg
+                  aria-hidden="true"
+                  className="w-1/2 rounded-full"
+                  style={{ background: COR.vermelho }}
+                  viewBox="0 0 24 24"
+                >
+                  <path
+                    d="M5 5L19 19M5 19L19 5"
+                    fill="none"
+                    stroke="white"
+                    strokeWidth="4"
+                    strokeLinecap="round"
+                  />
+                </svg>
+              ) : null}
+              {cheio && furo && !marks.has(`malha-${i}`) ? (
                 <span
                   style={{
                     width: '55%',

@@ -10741,7 +10741,7 @@
       "clipe": "video-26-ideia",
       "aula": 26,
       "titulo": "Olhe os lados, não a posição",
-      "duracaoEstimadaS": 61,
+      "duracaoEstimadaS": 98,
       "elenco": ["helena", "dede-crianca"],
       "figurino": {
         "helena": "helena-aula",
@@ -10759,19 +10759,19 @@
       ],
       "planos": [
         {
-          "ancora": "O Dedé pendurou na parede um quadrado de papel, só que de ponta para cima.",
+          "ancora": "Oi!",
           "plano": "conjunto",
           "alvo": "cena",
           "transicao": "continuidade"
         },
         {
-          "ancora": "Vamos conferir: quatro lados do mesmo tamanho e quatro cantos retos, como o canto de uma folha.",
+          "ancora": "Vamos conferir.",
           "plano": "detalhe",
           "alvo": "quadrado",
           "transicao": "continuidade"
         },
         {
-          "ancora": "Lados paralelos são como dois trilhos: nunca se encontram.",
+          "ancora": "Imagine dois trilhos retos.",
           "plano": "comparacao",
           "alvo": "paralelogramo-e-trapezio",
           "transicao": "corte"
@@ -10785,19 +10785,19 @@
       ],
       "eventos": [
         {
-          "ancora": "O Dedé pendurou na parede um quadrado de papel, só que de ponta para cima.",
+          "ancora": "Oi!",
           "alvo": "cena",
           "mecanismo": "aparecer",
           "detalhe": "Dedé no quarto olhando um quadrado de papel girado, com um canto para cima. Helena à esquerda."
         },
         {
-          "ancora": "O Dedé pendurou na parede um quadrado de papel, só que de ponta para cima.",
+          "ancora": "Oi!",
           "alvo": "helena",
           "pose": "apresentar",
           "expressao": "curiosa"
         },
         {
-          "ancora": "O Dedé pendurou na parede um quadrado de papel, só que de ponta para cima.",
+          "ancora": "Oi!",
           "alvo": "dede-crianca",
           "pose": "repouso"
         },
@@ -10832,7 +10832,7 @@
           "pose": "pensar"
         },
         {
-          "ancora": "Vamos conferir: quatro lados do mesmo tamanho e quatro cantos retos, como o canto de uma folha.",
+          "ancora": "Vamos conferir.",
           "alvo": "quadrado",
           "mecanismo": "contar",
           "detalhe": "Cada lado acende na contagem; uma folha encosta em cada canto e bate certinho.",
@@ -10853,13 +10853,13 @@
           "detalhe": "Os quatro cantos ganham um ponto, um de cada vez."
         },
         {
-          "ancora": "Com três lados, é o triângulo.",
+          "ancora": "Junte três lados retos e feche a figura.",
           "alvo": "triangulo-e-retangulo",
           "mecanismo": "aparecer",
           "detalhe": "O triângulo e o retângulo aparecem, com os lados acesos e os nomes."
         },
         {
-          "ancora": "Lados paralelos são como dois trilhos: nunca se encontram.",
+          "ancora": "Imagine dois trilhos retos.",
           "alvo": "paralelogramo-e-trapezio",
           "mecanismo": "comparar",
           "detalhe": "Os lados paralelos de cada figura acendem na mesma cor, com trilhos ao lado."
@@ -10896,7 +10896,7 @@
       "clipe": "video-26-aplicar",
       "aula": 26,
       "titulo": "Figuras congruentes",
-      "duracaoEstimadaS": 52,
+      "duracaoEstimadaS": 126,
       "elenco": ["helena", "debinha-crianca", "zappy"],
       "figurino": {
         "helena": "helena-aula",
@@ -10906,7 +10906,7 @@
       "objetos": ["papel-quadriculado", "figura-recortada", "figuras-do-jogo"],
       "planos": [
         {
-          "ancora": "Girar uma figura não muda os lados nem os cantos dela.",
+          "ancora": "Lembra do quadrado do Dedé?",
           "plano": "medio-da-professora",
           "alvo": "ideia-da-parte-1",
           "transicao": "continuidade"
@@ -10918,7 +10918,7 @@
           "transicao": "continuidade"
         },
         {
-          "ancora": "Conto os quadradinhos de cada lado.",
+          "ancora": "No primeiro, vou medir os dois lados que formam o canto reto.",
           "plano": "detalhe",
           "alvo": "triangulos",
           "transicao": "continuidade"
@@ -10930,33 +10930,39 @@
           "transicao": "continuidade"
         },
         {
-          "ancora": "Não, Zappy: os cantos são iguais, mas os lados são maiores.",
+          "ancora": "Olha o que acontece, Zappy.",
           "plano": "comparacao",
           "alvo": "triangulo-maior",
           "transicao": "corte"
         },
         {
-          "ancora": "Agora é a sua vez: separe as figuras pela quantidade de lados, mesmo as que estão viradas.",
+          "ancora": "No jogo, toque numa figura e depois no grupo com a quantidade de lados dela.",
           "plano": "medio-da-professora",
           "alvo": "palco-do-jogo",
           "transicao": "continuidade"
         },
         {
-          "ancora": "Por onde você começa a contar os lados?",
+          "ancora": "Comece a contar num canto.",
+          "plano": "detalhe",
+          "alvo": "lados",
+          "transicao": "continuidade"
+        },
+        {
+          "ancora": "Agora olhe o azul logo abaixo. Em qual casa da segunda linha você vai tocar?",
           "plano": "conjunto",
-          "alvo": "figuras",
+          "alvo": "malha",
           "transicao": "continuidade"
         }
       ],
       "eventos": [
         {
-          "ancora": "Girar uma figura não muda os lados nem os cantos dela.",
+          "ancora": "Lembra do quadrado do Dedé?",
           "alvo": "ideia-da-parte-1",
           "mecanismo": "aparecer",
           "detalhe": "O desenho da ideia da parte 1, pequeno, ao lado da Helena."
         },
         {
-          "ancora": "Girar uma figura não muda os lados nem os cantos dela.",
+          "ancora": "Lembra do quadrado do Dedé?",
           "alvo": "helena",
           "pose": "apresentar",
           "expressao": "satisfeita"
@@ -10998,14 +11004,14 @@
           "pose": "pensar"
         },
         {
-          "ancora": "Conto os quadradinhos de cada lado.",
+          "ancora": "No primeiro, vou medir os dois lados que formam o canto reto.",
           "alvo": "triangulos",
           "mecanismo": "mover",
           "detalhe": "Os lados acendem na contagem; um triângulo gira e cobre o outro.",
           "manterOrigemVisivel": true
         },
         {
-          "ancora": "Figuras iguais em lados e cantos são congruentes.",
+          "ancora": "Mesmo formato e mesmo tamanho.",
           "alvo": "triangulos-iguais",
           "mecanismo": "contorno",
           "detalhe": "Os dois triângulos iguais ganham a mesma cor."
@@ -11016,30 +11022,43 @@
           "pose": "falando"
         },
         {
-          "ancora": "Não, Zappy: os cantos são iguais, mas os lados são maiores.",
+          "ancora": "Olha o que acontece, Zappy.",
           "alvo": "triangulo-maior",
           "mecanismo": "comparar",
           "detalhe": "O triângulo maior cobre o menor e sobra papel em volta."
         },
         {
-          "ancora": "Não, Zappy: os cantos são iguais, mas os lados são maiores.",
+          "ancora": "Olha o que acontece, Zappy.",
           "alvo": "zappy",
           "pose": "pensando"
         },
         {
-          "ancora": "Agora é a sua vez: separe as figuras pela quantidade de lados, mesmo as que estão viradas.",
+          "ancora": "No jogo, toque numa figura e depois no grupo com a quantidade de lados dela.",
           "alvo": "palco-do-jogo",
           "mecanismo": "troca-estado",
           "detalhe": "Fusão para o palco do jogo da aula 26: cinco figuras misturadas e duas caixas."
         },
         {
-          "ancora": "Agora é a sua vez: separe as figuras pela quantidade de lados, mesmo as que estão viradas.",
+          "ancora": "No jogo, toque numa figura e depois no grupo com a quantidade de lados dela.",
           "alvo": "helena",
           "pose": "apresentar",
           "expressao": "curiosa"
         },
         {
-          "ancora": "Por onde você começa a contar os lados?",
+          "ancora": "Comece a contar num canto.",
+          "alvo": "lados",
+          "mecanismo": "comparar",
+          "detalhe": "Percorrer o quadrado e comparar trapézio, paralelogramo e retângulo."
+        },
+        {
+          "ancora": "Na outra rodada, copie a figura azul quatro casas pra direita.",
+          "alvo": "casas",
+          "mecanismo": "mover",
+          "detalhe": "Percorrer quatro casas à direita na primeira linha. Pintar a quarta e desfazer um toque extra.",
+          "manterOrigemVisivel": true
+        },
+        {
+          "ancora": "Agora olhe o azul logo abaixo. Em qual casa da segunda linha você vai tocar?",
           "alvo": "helena",
           "pose": "escuta",
           "expressao": "curiosa",
@@ -11053,16 +11072,16 @@
           }
         }
       ],
-      "terminaEm": "as cinco figuras do jogo misturadas, longe das duas caixas",
+      "terminaEm": "a figura azul e a primeira casa da cópia, com a segunda linha em destaque",
       "origem": "docs/aulas-interativas/explorador/matematica-olimpica/producao-flat2d/cenas.json",
-      "direcao": "as cinco figuras do jogo misturadas, longe das duas caixas",
+      "direcao": "a figura azul e a primeira casa da cópia, com a segunda linha em destaque",
       "locutor": "helena"
     },
     {
       "clipe": "video-27-ideia",
       "aula": 27,
       "titulo": "O outro lado do espelho",
-      "duracaoEstimadaS": 53,
+      "duracaoEstimadaS": 94,
       "elenco": ["helena", "debinha-crianca", "zappy"],
       "figurino": {
         "helena": "helena-aula",
@@ -11077,13 +11096,13 @@
       ],
       "planos": [
         {
-          "ancora": "A Debinha pintou meia borboleta num papel quadriculado e quer a outra metade.",
+          "ancora": "Oi!",
           "plano": "conjunto",
           "alvo": "cena",
           "transicao": "continuidade"
         },
         {
-          "ancora": "Esta asa termina a três casas da linha. Onde ela termina do outro lado?",
+          "ancora": "Olhe a pontinha da asa lá em cima. Onde fica essa ponta no espelho?",
           "plano": "superior",
           "alvo": "malha",
           "transicao": "corte"
@@ -11095,19 +11114,19 @@
           "transicao": "continuidade"
         },
         {
-          "ancora": "Quase, Zappy: o espelho troca a esquerda pela direita.",
+          "ancora": "Quase, Zappy!",
           "plano": "comparacao",
           "alvo": "espelho-e-deslize",
           "transicao": "corte"
         },
         {
-          "ancora": "É como olhar uma árvore numa poça de água: do outro lado da borda, tudo aparece virado.",
+          "ancora": "Já a água de uma poça parece um espelho deitado.",
           "plano": "proximo",
           "alvo": "quadro-analogia",
           "transicao": "continuidade"
         },
         {
-          "ancora": "Encoste as palmas das mãos: uma é o espelho da outra.",
+          "ancora": "Faça como a Debinha. Junte as palmas das mãos, como se uma fosse o espelho da outra.",
           "plano": "conjunto",
           "alvo": "borboleta",
           "transicao": "continuidade"
@@ -11115,24 +11134,24 @@
       ],
       "eventos": [
         {
-          "ancora": "A Debinha pintou meia borboleta num papel quadriculado e quer a outra metade.",
+          "ancora": "Oi!",
           "alvo": "cena",
           "mecanismo": "aparecer",
           "detalhe": "Debinha no quarto com um papel quadriculado: meia borboleta à esquerda de uma linha rosa. Helena à esquerda."
         },
         {
-          "ancora": "A Debinha pintou meia borboleta num papel quadriculado e quer a outra metade.",
+          "ancora": "Oi!",
           "alvo": "helena",
           "pose": "apresentar",
           "expressao": "curiosa"
         },
         {
-          "ancora": "A Debinha pintou meia borboleta num papel quadriculado e quer a outra metade.",
+          "ancora": "Oi!",
           "alvo": "debinha-crianca",
           "pose": "repouso"
         },
         {
-          "ancora": "Esta asa termina a três casas da linha. Onde ela termina do outro lado?",
+          "ancora": "Olhe a pontinha da asa lá em cima. Onde fica essa ponta no espelho?",
           "alvo": "helena",
           "pose": "escuta",
           "pausaS": 3,
@@ -11145,14 +11164,14 @@
           }
         },
         {
-          "ancora": "Conto da linha até a asa: uma, duas, três.",
+          "ancora": "Vou contar nessa fileira, da linha rosa até a pontinha azul.",
           "alvo": "casas",
           "mecanismo": "contar",
           "detalhe": "As casas acendem da linha para a esquerda e depois da linha para a direita.",
           "manterOrigemVisivel": true
         },
         {
-          "ancora": "É a mesma distância, do outro lado da linha.",
+          "ancora": "Para cada casa azul, procure a mesma distância, do outro lado da linha.",
           "alvo": "segunda-metade",
           "mecanismo": "copiar",
           "detalhe": "As casas da outra metade se pintam, uma a uma.",
@@ -11164,30 +11183,30 @@
           "pose": "falando"
         },
         {
-          "ancora": "Quase, Zappy: o espelho troca a esquerda pela direita.",
+          "ancora": "Quase, Zappy!",
           "alvo": "espelho-e-deslize",
           "mecanismo": "comparar",
           "detalhe": "Lado a lado: a asa no espelho, virada, e a asa deslizada, na mesma posição."
         },
         {
-          "ancora": "Quase, Zappy: o espelho troca a esquerda pela direita.",
+          "ancora": "Quase, Zappy!",
           "alvo": "zappy",
           "pose": "pensando"
         },
         {
-          "ancora": "É como olhar uma árvore numa poça de água: do outro lado da borda, tudo aparece virado.",
+          "ancora": "Já a água de uma poça parece um espelho deitado.",
           "alvo": "quadro-analogia",
           "mecanismo": "analogia",
           "detalhe": "Desenho de 2 a 3 s: uma árvore e o reflexo dela numa poça."
         },
         {
-          "ancora": "É como olhar uma árvore numa poça de água: do outro lado da borda, tudo aparece virado.",
+          "ancora": "Já a água de uma poça parece um espelho deitado.",
           "alvo": "helena",
           "pose": "repouso",
           "expressao": "satisfeita"
         },
         {
-          "ancora": "Encoste as palmas das mãos: uma é o espelho da outra.",
+          "ancora": "Faça como a Debinha. Junte as palmas das mãos, como se uma fosse o espelho da outra.",
           "alvo": "helena",
           "pose": "escuta",
           "expressao": "atencao",
@@ -11202,7 +11221,7 @@
           }
         },
         {
-          "ancora": "Encoste as palmas das mãos: uma é o espelho da outra.",
+          "ancora": "Faça como a Debinha. Junte as palmas das mãos, como se uma fosse o espelho da outra.",
           "alvo": "debinha-crianca",
           "pose": "palma",
           "expressao": "satisfeita",
@@ -11218,7 +11237,7 @@
       "clipe": "video-27-aplicar",
       "aula": 27,
       "titulo": "O papel dobrado",
-      "duracaoEstimadaS": 52,
+      "duracaoEstimadaS": 113,
       "elenco": ["helena", "dede-crianca"],
       "figurino": {
         "helena": "helena-aula",
@@ -11228,19 +11247,19 @@
       "objetos": ["papel-dobrado", "furador", "malha-quadriculada", "linha-de-espelho"],
       "planos": [
         {
-          "ancora": "No espelho, cada casa fica à mesma distância da linha.",
+          "ancora": "Lembra da borboleta da Debinha?",
           "plano": "medio-da-professora",
           "alvo": "ideia-da-parte-1",
           "transicao": "continuidade"
         },
         {
-          "ancora": "O Dedé dobrou um papel ao meio e fez um furo.",
+          "ancora": "O Dedé dobrou a folha ao meio e fez um furo longe da dobra.",
           "plano": "conjunto",
           "alvo": "cena",
           "transicao": "continuidade"
         },
         {
-          "ancora": "O papel dobrado tem duas camadas.",
+          "ancora": "Vamos olhar de lado.",
           "plano": "detalhe",
           "alvo": "camadas",
           "transicao": "continuidade"
@@ -11252,45 +11271,51 @@
           "transicao": "continuidade"
         },
         {
-          "ancora": "Agora é a sua vez: a linha rosa é o espelho.",
+          "ancora": "No jogo, primeiro complete o desenho no espelho.",
           "plano": "medio-da-professora",
           "alvo": "palco-do-jogo",
           "transicao": "continuidade"
         },
         {
-          "ancora": "Qual casa da figura está mais perto da linha?",
+          "ancora": "Faça o mesmo com as outras casas azuis, sempre na mesma fileira.",
+          "plano": "detalhe",
+          "alvo": "seta",
+          "transicao": "continuidade"
+        },
+        {
+          "ancora": "Olhando o ponto de baixo, em qual casa você vai tocar do outro lado?",
           "plano": "conjunto",
-          "alvo": "malha",
+          "alvo": "furos",
           "transicao": "continuidade"
         }
       ],
       "eventos": [
         {
-          "ancora": "No espelho, cada casa fica à mesma distância da linha.",
+          "ancora": "Lembra da borboleta da Debinha?",
           "alvo": "ideia-da-parte-1",
           "mecanismo": "aparecer",
           "detalhe": "O desenho da ideia da parte 1, pequeno, ao lado da Helena."
         },
         {
-          "ancora": "No espelho, cada casa fica à mesma distância da linha.",
+          "ancora": "Lembra da borboleta da Debinha?",
           "alvo": "helena",
           "pose": "apresentar",
           "expressao": "satisfeita"
         },
         {
-          "ancora": "O Dedé dobrou um papel ao meio e fez um furo.",
+          "ancora": "O Dedé dobrou a folha ao meio e fez um furo longe da dobra.",
           "alvo": "cena",
           "mecanismo": "aparecer",
           "detalhe": "Dedé à mesa com um papel dobrado e um furador; um furo no papel. Helena à esquerda."
         },
         {
-          "ancora": "O Dedé dobrou um papel ao meio e fez um furo.",
+          "ancora": "O Dedé dobrou a folha ao meio e fez um furo longe da dobra.",
           "alvo": "helena",
           "pose": "apresentar",
           "expressao": "curiosa"
         },
         {
-          "ancora": "O Dedé dobrou um papel ao meio e fez um furo.",
+          "ancora": "O Dedé dobrou a folha ao meio e fez um furo longe da dobra.",
           "alvo": "dede-crianca",
           "pose": "sentado"
         },
@@ -11325,13 +11350,13 @@
           "pose": "pensar"
         },
         {
-          "ancora": "O papel dobrado tem duas camadas.",
+          "ancora": "Vamos olhar de lado.",
           "alvo": "camadas",
           "mecanismo": "separar-juntar",
           "detalhe": "O papel de perfil: as duas camadas e o furo atravessando."
         },
         {
-          "ancora": "Aberto, aparecem dois furos, um de cada lado da dobra, à mesma distância.",
+          "ancora": "Abrindo o papel, aparecem dois furos!",
           "alvo": "papel-aberto",
           "mecanismo": "troca-estado",
           "detalhe": "O papel se abre; os dois furos acendem e as casas até a dobra são contadas."
@@ -11343,19 +11368,31 @@
           "expressao": "satisfeita"
         },
         {
-          "ancora": "Agora é a sua vez: a linha rosa é o espelho.",
+          "ancora": "No jogo, primeiro complete o desenho no espelho.",
           "alvo": "palco-do-jogo",
           "mecanismo": "troca-estado",
           "detalhe": "Fusão para o palco do jogo da aula 27: a malha com a figura azul de um lado da linha."
         },
         {
-          "ancora": "Agora é a sua vez: a linha rosa é o espelho.",
+          "ancora": "No jogo, primeiro complete o desenho no espelho.",
           "alvo": "helena",
           "pose": "apresentar",
           "expressao": "curiosa"
         },
         {
-          "ancora": "Qual casa da figura está mais perto da linha?",
+          "ancora": "Faça o mesmo com as outras casas azuis, sempre na mesma fileira.",
+          "alvo": "seta",
+          "mecanismo": "aparecer",
+          "detalhe": "Completar a malha e localizar a seta. As duas direções aparecem sem escolher."
+        },
+        {
+          "ancora": "Na outra rodada, o papel foi dobrado e furado em dois lugares.",
+          "alvo": "furos",
+          "mecanismo": "aparecer",
+          "detalhe": "Dois furos escuros à esquerda da linha tracejada."
+        },
+        {
+          "ancora": "Olhando o ponto de baixo, em qual casa você vai tocar do outro lado?",
           "alvo": "helena",
           "pose": "escuta",
           "expressao": "curiosa",
@@ -11369,16 +11406,16 @@
           }
         }
       ],
-      "terminaEm": "a malha do jogo com a figura azul de um lado da linha rosa e o outro lado vazio",
+      "terminaEm": "o papel aberto com dois pontos escuros do lado esquerdo e a dobra tracejada",
       "origem": "docs/aulas-interativas/explorador/matematica-olimpica/producao-flat2d/cenas.json",
-      "direcao": "a malha do jogo com a figura azul de um lado da linha rosa e o outro lado vazio",
+      "direcao": "o papel aberto com dois pontos escuros do lado esquerdo e a dobra tracejada",
       "locutor": "helena"
     },
     {
       "clipe": "video-28-ideia",
       "aula": 28,
       "titulo": "Dois ponteiros, duas contagens",
-      "duracaoEstimadaS": 58,
+      "duracaoEstimadaS": 95,
       "elenco": ["helena", "dede-crianca", "zappy"],
       "figurino": {
         "helena": "helena-aula",
@@ -11393,7 +11430,7 @@
       ],
       "planos": [
         {
-          "ancora": "O Dedé quer saber que horas são para não perder o desenho animado.",
+          "ancora": "Oi!",
           "plano": "conjunto",
           "alvo": "cena",
           "transicao": "continuidade"
@@ -11418,13 +11455,13 @@
           "transicao": "continuidade"
         },
         {
-          "ancora": "Não, Zappy: aquele dois é das horas.",
+          "ancora": "Seriam duas horas se o pequeno apontasse pro dois, Zappy.",
           "plano": "detalhe",
           "alvo": "minutos-em-volta",
           "transicao": "continuidade"
         },
         {
-          "ancora": "Conte comigo, de cinco em cinco, até o número seis do relógio.",
+          "ancora": "E o desenho do Dedé? Quatro e meia é o mesmo que quatro e trinta. Aponte na tela. Onde o ponteiro grande vai estar quando o desenho começar?",
           "plano": "conjunto",
           "alvo": "relogio",
           "transicao": "continuidade"
@@ -11432,24 +11469,24 @@
       ],
       "eventos": [
         {
-          "ancora": "O Dedé quer saber que horas são para não perder o desenho animado.",
+          "ancora": "Oi!",
           "alvo": "cena",
           "mecanismo": "aparecer",
           "detalhe": "Dedé no tapete olhando um relógio de ponteiros que marca 4 horas e 10 minutos. Helena à esquerda."
         },
         {
-          "ancora": "O Dedé quer saber que horas são para não perder o desenho animado.",
+          "ancora": "Oi!",
           "alvo": "helena",
           "pose": "apresentar",
           "expressao": "curiosa"
         },
         {
-          "ancora": "O Dedé quer saber que horas são para não perder o desenho animado.",
+          "ancora": "Oi!",
           "alvo": "dede-crianca",
           "pose": "sentado"
         },
         {
-          "ancora": "Qual ponteiro você olha primeiro?",
+          "ancora": "Qual dos dois ponteiros mostra as horas?",
           "alvo": "helena",
           "pose": "escuta",
           "expressao": "curiosa",
@@ -11463,7 +11500,7 @@
           }
         },
         {
-          "ancora": "Qual ponteiro você olha primeiro?",
+          "ancora": "Qual dos dois ponteiros mostra as horas?",
           "alvo": "dede-crianca",
           "pose": "pensar"
         },
@@ -11475,7 +11512,7 @@
           "ocorrencia": 1
         },
         {
-          "ancora": "O grande anda cinco minutos de um número para o outro.",
+          "ancora": "Agora siga o grande, laranja.",
           "alvo": "ponteiro-grande",
           "mecanismo": "contar",
           "detalhe": "O caminho do ponteiro grande acende em dois arcos, com o 5 e o 10.",
@@ -11493,18 +11530,18 @@
           "pose": "falando"
         },
         {
-          "ancora": "Não, Zappy: aquele dois é das horas.",
+          "ancora": "Seriam duas horas se o pequeno apontasse pro dois, Zappy.",
           "alvo": "minutos-em-volta",
           "mecanismo": "aparecer",
           "detalhe": "Em volta do relógio aparecem 5, 10, 15, ao lado do 1, do 2 e do 3."
         },
         {
-          "ancora": "Não, Zappy: aquele dois é das horas.",
+          "ancora": "Seriam duas horas se o pequeno apontasse pro dois, Zappy.",
           "alvo": "zappy",
           "pose": "pensando"
         },
         {
-          "ancora": "Conte comigo, de cinco em cinco, até o número seis do relógio.",
+          "ancora": "E o desenho do Dedé? Quatro e meia é o mesmo que quatro e trinta. Aponte na tela. Onde o ponteiro grande vai estar quando o desenho começar?",
           "alvo": "helena",
           "pose": "escuta",
           "expressao": "atencao",
@@ -11519,23 +11556,23 @@
           }
         },
         {
-          "ancora": "Conte comigo, de cinco em cinco, até o número seis do relógio.",
+          "ancora": "E o desenho do Dedé? Quatro e meia é o mesmo que quatro e trinta. Aponte na tela. Onde o ponteiro grande vai estar quando o desenho começar?",
           "alvo": "dede-crianca",
-          "pose": "contar-dedos",
+          "pose": "apontar-d",
           "expressao": "satisfeita",
           "junto": true
         }
       ],
-      "terminaEm": "o relógio em 4 horas e 10 minutos, com os dois saltos de cinco acesos, enquanto quem assiste aponta",
+      "terminaEm": "o relógio em 4 horas e 10 minutos, enquanto a criança prevê a posição do ponteiro grande às 4:30",
       "origem": "docs/aulas-interativas/explorador/matematica-olimpica/producao-flat2d/cenas.json",
-      "direcao": "o relógio em 4 horas e 10 minutos, com os dois saltos de cinco acesos, enquanto quem assiste aponta",
+      "direcao": "o relógio em 4 horas e 10 minutos, enquanto a criança prevê a posição do ponteiro grande às 4:30",
       "locutor": "helena"
     },
     {
       "clipe": "video-28-aplicar",
       "aula": 28,
       "titulo": "Quanto falta para a hora",
-      "duracaoEstimadaS": 58,
+      "duracaoEstimadaS": 129,
       "elenco": ["helena", "debinha-crianca"],
       "figurino": {
         "helena": "helena-aula",
@@ -11545,7 +11582,7 @@
       "objetos": ["relogio-digital", "linha-do-tempo", "numeral-grande", "relogio-do-jogo"],
       "planos": [
         {
-          "ancora": "No relógio, os minutos contam de cinco em cinco.",
+          "ancora": "Lembra do ponteiro grande?",
           "plano": "medio-da-professora",
           "alvo": "ideia-da-parte-1",
           "transicao": "continuidade"
@@ -11557,19 +11594,25 @@
           "transicao": "continuidade"
         },
         {
-          "ancora": "Uma hora tem 60 minutos.",
+          "ancora": "Uma hora tem sessenta minutos.",
           "plano": "detalhe",
           "alvo": "linha-do-tempo",
           "transicao": "continuidade"
         },
         {
-          "ancora": "Agora é a sua vez: o relógio marca três horas.",
+          "ancora": "No jogo, faça o relógio marcar três e vinte e cinco.",
           "plano": "medio-da-professora",
           "alvo": "palco-do-jogo",
           "transicao": "continuidade"
         },
         {
-          "ancora": "Em qual número o ponteiro grande vai parar?",
+          "ancora": "Quando terminar, toque em Conferir e responda à pergunta.",
+          "plano": "detalhe",
+          "alvo": "dois-relogios",
+          "transicao": "continuidade"
+        },
+        {
+          "ancora": "Depois vem uma pergunta sobre segundos. Quantos segundos tem um minuto mesmo?",
           "plano": "conjunto",
           "alvo": "relogio",
           "transicao": "continuidade"
@@ -11577,13 +11620,13 @@
       ],
       "eventos": [
         {
-          "ancora": "No relógio, os minutos contam de cinco em cinco.",
+          "ancora": "Lembra do ponteiro grande?",
           "alvo": "ideia-da-parte-1",
           "mecanismo": "aparecer",
           "detalhe": "O desenho da ideia da parte 1, pequeno, ao lado da Helena."
         },
         {
-          "ancora": "No relógio, os minutos contam de cinco em cinco.",
+          "ancora": "Lembra do ponteiro grande?",
           "alvo": "helena",
           "pose": "apresentar",
           "expressao": "satisfeita"
@@ -11636,19 +11679,19 @@
           "pose": "pensar"
         },
         {
-          "ancora": "Uma hora tem 60 minutos.",
+          "ancora": "Uma hora tem sessenta minutos.",
           "alvo": "linha-do-tempo",
           "mecanismo": "barra",
           "detalhe": "Uma linha do tempo de 0 a 60; quarenta já cheios, dois saltos de dez até o 60."
         },
         {
-          "ancora": "Faltam vinte minutos.",
+          "ancora": "Dez mais dez dá vinte.",
           "alvo": "resposta",
           "mecanismo": "aparecer",
           "detalhe": "O 20 aparece sobre os dois saltos."
         },
         {
-          "ancora": "Faltam vinte minutos.",
+          "ancora": "Dez mais dez dá vinte.",
           "alvo": "debinha-crianca",
           "pose": "comemorar"
         },
@@ -11660,26 +11703,39 @@
           "manterOrigemVisivel": true
         },
         {
-          "ancora": "E cada minuto tem sessenta segundos.",
+          "ancora": "E num minuto inteiro cabem sessenta segundos.",
           "alvo": "ponteiro-dos-segundos",
           "mecanismo": "mover",
-          "detalhe": "O ponteiro dos segundos dá uma volta; ao lado, duas mãos batem uma palma.",
+          "detalhe": "Contador nos últimos três segundos, sem acelerar o ponteiro do relógio.",
           "manterOrigemVisivel": true
         },
         {
-          "ancora": "Agora é a sua vez: o relógio marca três horas.",
+          "ancora": "No jogo, faça o relógio marcar três e vinte e cinco.",
           "alvo": "palco-do-jogo",
           "mecanismo": "troca-estado",
           "detalhe": "Fusão para o palco do jogo da aula 28: o relógio de ponteiros em 3 horas."
         },
         {
-          "ancora": "Agora é a sua vez: o relógio marca três horas.",
+          "ancora": "No jogo, faça o relógio marcar três e vinte e cinco.",
           "alvo": "helena",
           "pose": "apresentar",
           "expressao": "curiosa"
         },
         {
-          "ancora": "Em qual número o ponteiro grande vai parar?",
+          "ancora": "Quando terminar, toque em Conferir e responda à pergunta.",
+          "alvo": "dois-relogios",
+          "mecanismo": "comparar",
+          "detalhe": "Conferir, pergunta e painel de 10 horas com o primeiro avanço no digital."
+        },
+        {
+          "ancora": "No desafio, o filme acabou às quatro e dez.",
+          "alvo": "volta-no-tempo",
+          "mecanismo": "trajeto",
+          "detalhe": "Partir de 4:10 e voltar duas vezes até 4:00. Mostrar 10 dos 50 minutos, sem resolver.",
+          "manterOrigemVisivel": true
+        },
+        {
+          "ancora": "Depois vem uma pergunta sobre segundos. Quantos segundos tem um minuto mesmo?",
           "alvo": "helena",
           "pose": "escuta",
           "expressao": "curiosa",
@@ -11693,9 +11749,9 @@
           }
         }
       ],
-      "terminaEm": "o relógio do jogo marcando 3 horas em ponto, com os ponteiros parados",
+      "terminaEm": "o contador de segundos aguardando a lembrança da duração de um minuto",
       "origem": "docs/aulas-interativas/explorador/matematica-olimpica/producao-flat2d/cenas.json",
-      "direcao": "o relógio do jogo marcando 3 horas em ponto, com os ponteiros parados",
+      "direcao": "o contador de segundos aguardando a lembrança da duração de um minuto",
       "locutor": "helena"
     },
     {

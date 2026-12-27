@@ -561,7 +561,7 @@ export const X5_AULAS: AulasExploradorDoGrupo = {
   // E26 · Figuras planas e figuras iguais
   26: [
     {
-      prompt: 'Separe as figuras pela quantidade de lados.',
+      prompt: 'Toque na figura e depois em 3 lados ou 4 lados.',
       hints: [
         'Passe o dedo em volta e conte os lados.',
         'Lados paralelos são como trilhos: nunca se encontram.',
@@ -582,7 +582,7 @@ export const X5_AULAS: AulasExploradorDoGrupo = {
         'Isso! O trapézio tem só um par de lados paralelos. O paralelogramo e o retângulo têm dois.',
         {
           certo: [1, 0, 1, 1, 0],
-          depois: 'Qual tem só um par de lados paralelos?',
+          depois: 'Qual figura tem só um par de lados paralelos?',
           cartas: [
             ['trapézio', ''],
             ['paralelogramo', 'Ele tem dois pares de lados paralelos.'],
@@ -592,12 +592,12 @@ export const X5_AULAS: AulasExploradorDoGrupo = {
       ),
     },
     {
-      prompt: 'Copie a figura azul 4 casas para a direita, sem mudar nada nela.',
+      prompt: 'Copie a figura azul 4 casas para a direita. Toque para pintar ou apagar.',
       hints: [
-        'Escolha uma casa azul e conte 4 para a direita. Faça o mesmo com as outras.',
+        'Comece na casa azul de cima. A casa branca ao lado é a primeira. Conte até 4 e pinte só a quarta.',
         'O tamanho e os cantos continuam iguais.',
       ],
-      rever: 'No vídeo: figuras iguais em lados e cantos são congruentes.',
+      rever: 'No vídeo: mesmo formato e mesmo tamanho. Dizemos que as figuras são congruentes.',
       ...rodadaDoAno(
         {
           tipo: 'malha',
@@ -609,7 +609,7 @@ export const X5_AULAS: AulasExploradorDoGrupo = {
         },
         'Isso! Mesmos lados e mesmos cantos: as figuras são congruentes.',
         {
-          depois: 'As duas têm lados e cantos iguais. Como se chamam?',
+          depois: 'As duas figuras têm o mesmo formato e tamanho. Como se chamam?',
           cartas: [
             ['congruentes', ''],
             ['paralelas', 'Paralelos são os lados que nunca se encontram.'],
@@ -621,9 +621,9 @@ export const X5_AULAS: AulasExploradorDoGrupo = {
   // E27 · Espelho, dobra e deslize
   27: [
     {
-      prompt: 'A linha rosa é o espelho. Pinte o outro lado.',
+      prompt: 'A linha rosa é o espelho. Toque para pintar o reflexo da figura azul.',
       hints: [
-        'Conte quantas casas há entre o azul e a linha. Do outro lado é igual.',
+        'Na mesma fileira, conte da linha rosa até a casa azul. Conte o mesmo tanto do outro lado.',
         'No espelho, o que está perto da linha continua perto.',
       ],
       rever: 'No vídeo: a mesma distância, do outro lado da linha.',
@@ -638,7 +638,7 @@ export const X5_AULAS: AulasExploradorDoGrupo = {
         },
         'Isso! O espelho troca a esquerda pela direita. A linha é o eixo de simetria.',
         {
-          depois: 'Uma seta aponta para a esquerda. No espelho, para onde ela aponta?',
+          depois: 'A seta aponta para a esquerda. No espelho em pé, para onde ela aponta?',
           cartas: [
             ['para a direita', ''],
             ['para a esquerda', 'O espelho em pé troca esquerda e direita.'],
@@ -647,7 +647,7 @@ export const X5_AULAS: AulasExploradorDoGrupo = {
       ),
     },
     {
-      prompt: 'O papel foi dobrado na linha e furado. Marque os furos do outro lado.',
+      prompt: 'Toque no papel para marcar os furos do outro lado da dobra rosa.',
       hints: [
         'Dobrar é como o espelho: conte as casas até a linha.',
         'Cada furo atravessou as duas camadas do papel.',
@@ -667,7 +667,7 @@ export const X5_AULAS: AulasExploradorDoGrupo = {
           depois: 'Foram 2 furos no papel dobrado. Quantos há no papel aberto?',
           cartas: [
             ['2', 'O papel estava com duas camadas.'],
-            ['3', 'Cada furo aparece duas vezes. Conte os dois.'],
+            ['3', 'Conte todos os furos dos dois lados da dobra.'],
             ['4', ''],
           ],
         },
@@ -707,9 +707,9 @@ export const X5_AULAS: AulasExploradorDoGrupo = {
       prompt: 'Leia os ponteiros e acerte o relógio digital.',
       hints: [
         'O ponteiro pequeno já passou do 10. O grande está no 9: conte de 5 em 5.',
-        'Conte do ponteiro grande até o 12.',
+        'Deixe as horas no 10. Toque em + 5 min e conte de 5 em 5 até o 9.',
       ],
-      rever: 'No vídeo: uma hora tem 60 minutos.',
+      rever: 'No vídeo: uma hora tem sessenta minutos.',
       ...rodadaDoAno(
         {
           tipo: 'relogio',
@@ -735,7 +735,7 @@ export const X5_AULAS: AulasExploradorDoGrupo = {
       nome: DESAFIO,
       prompt: 'O filme acabou às 4:10 e durou 50 minutos. Volte o relógio até a hora do começo.',
       hints: [
-        'Volte 10 minutos: são 4 horas. De 50, faltam voltar 40.',
+        'Toque duas vezes em − 5 min. São 4 horas. Você já voltou 10 dos 50 minutos.',
         'Das 4 horas, volte 40 minutos.',
       ],
       rever: 'No vídeo: para saber quando uma coisa começou, eu volto no relógio.',

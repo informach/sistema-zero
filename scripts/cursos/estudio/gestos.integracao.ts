@@ -151,3 +151,37 @@ for (const e of catalog().filter((e) => e.c.clipe === 'olitef-explorador-fundame
     },
   )
 }
+
+const espelho = catalog().find((e) => e.id === 'matematica-olimpica-explorador/video-27-ideia')!
+const pastaEspelho = paths(espelho, false).folder
+test.skipIf(!pastaEspelho)('Espelho · mãos juntas e silenciosas durante a imitação', () => {
+  const project = JSON.parse(read(join(pastaEspelho!, espelho.c.clipe + '.edisvg')))
+  const clip = project.motion.animations[0]
+  const nodes = new Map()
+  function walk(n: any) {
+    nodes.set(n.name, n)
+    n.children?.forEach(walk)
+  }
+  project.artboards[0].scene.nodes.forEach(walk)
+  const g = JSON.parse(read(join(pastaEspelho!, 'gestos.json'))).find(
+    (e: any) => e.pose === 'palmas-juntas',
+  )
+  expect(g.seconds).toBeGreaterThan(3.5)
+  const sons = JSON.parse(read(join(pastaEspelho!, 'sons.json')))
+  expect(sons.some((e: any) => e.efeito === 'palma')).toBe(false)
+  for (let frame = g.quadro; frame < (g.at + g.seconds - 0.44) * clip.fps; frame++) {
+    const state = evaluateAnimation(clip, frame)
+    for (const s of [-1, 1]) {
+      const get = (name: string) => nodes.get([g.actor, name, s === 1 ? 'd' : 'e'].join('-'))
+      const arm = get('braco')
+      const upper = 10 - s * state.get(arm.id).rotation
+      const lower = upper - 5 - s * state.get(get('antebraco').id).rotation
+      const hand = state.get(get('palma').id)
+      const pos = sweep(s * (arm.transform.px - 240), upper, lower)
+      expect(hand.opacity).toBe(100)
+      expect(hand.rotation).toBeCloseTo(lower, 3)
+      expect(pos.wrist).toBeCloseTo(10, 3)
+      expect(pos.height).toBeCloseTo(33, 3)
+    }
+  }
+})
