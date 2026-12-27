@@ -57,6 +57,14 @@ const EMAIL = /[^\s@]+@[^\s@]+\.[^\s@]+/
 const URL_WITH_QUERY = /^[a-z][a-z0-9+.-]*:\/\/[^\s?#]+[?#]/i
 const HEX_DIGEST = /^[a-f0-9]{64}$/
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i
+/**
+ * MP-59/63: o SHA do commit que o contêiner roda (`RAILWAY_GIT_COMMIT_SHA`, público no GitHub) sai
+ * no campo `commit`, para a conferência do deploy pelo `app.started`. Exceção estreita: só esse
+ * campo e só a forma exata do SHA-1 do git (40 hexadecimais minúsculos); em qualquer outro campo,
+ * 40 caracteres sem separador continuam com cara de segredo (`OPAQUE_SECRET`).
+ */
+const GIT_COMMIT_SHA = /^[0-9a-f]{40}$/
+const PUBLIC_COMMIT_KEY = 'commit'
 const MAX_STRING = 200
 const MAX_DEPTH = 4
 const MAX_ENTRIES = 50
@@ -74,11 +82,14 @@ function redactRecord(record: Record<string, unknown>, depth: number): Record<st
       out['…'] = 'truncado'
       break
     }
-    out[key] = SAFE_KEYS.has(key)
-      ? redactValue(value, depth, true)
-      : sensitiveKey(key)
-        ? REDACTED
-        : redactValue(value, depth, false)
+    out[key] =
+      key === PUBLIC_COMMIT_KEY && typeof value === 'string' && GIT_COMMIT_SHA.test(value)
+        ? value
+        : SAFE_KEYS.has(key)
+          ? redactValue(value, depth, true)
+          : sensitiveKey(key)
+            ? REDACTED
+            : redactValue(value, depth, false)
   }
   return out
 }

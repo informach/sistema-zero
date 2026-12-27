@@ -13,11 +13,11 @@ import {
 } from '../src/components/kids/construtor/matematica/jogos-do-ano'
 import identidades from '../src/components/kids/construtor/matematica/jogos-do-ano.json'
 import {
-  catalogues,
   constructorLevel,
   isConstructorLibrary,
   possibleConstructorLibrary,
 } from '../src/components/kids/construtor/matematica/niveis'
+import { catalogues } from './support/catalogos-matematica'
 
 const NIVEIS = ['basico', 'intermediario', 'avancado'] as const
 type Nivel = (typeof NIVEIS)[number]

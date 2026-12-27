@@ -19,9 +19,7 @@ for (const [tier, game, level] of [
   ['realizador', 29, 0],
 ] as const) {
   test(`${tier} · os fios seguem a ordem das fichas, a troca e o desfazer`, async () => {
-    const { mountFinance } = await import(
-      '../src/components/activity-library/games/construtor-financeira/board.js'
-    )
+    const { mountFinance } = await import('./support/montar-financas')
     const element = document.createElement('div')
     document.body.append(element)
     const board = mountFinance(element, {

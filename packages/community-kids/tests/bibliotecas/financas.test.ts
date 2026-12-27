@@ -1,13 +1,14 @@
 import { describe, expect, test } from 'bun:test'
+import { carregarEdicao } from '@sistemazero/core/activity-games/edicoes-financas'
 import {
   VILA_AVANCADO,
   VILA_INTERMEDIARIO,
   VILA_MISSOES,
 } from '@sistemazero/core/activity-games/vila'
 import type { FinanceEdition } from '@sistemazero/member-shell/components/activity-library/games/construtor-financeira/screen'
+import { adultoDaVila } from '../../src/components/kids/bibliotecas/adulto-da-vila'
 import {
   adultoDasFinancas,
-  adultoDaVila,
   paraQueServe,
 } from '../../src/components/kids/bibliotecas/adulto-das-financas'
 import {
@@ -69,10 +70,10 @@ describe('o desenho de Educação financeira', () => {
 
 describe('as estrelas', () => {
   const missao = (title: string) => ({ activityId: 'a', title })
-  test('só valem na edição delas', () => {
+  test('só valem na edição delas', async () => {
     const basico = 'Compras no mercado · Finanças do Realizador · Básico'
-    const [titulo] = financeEdition('realizador').jogos.map((j) => j.title)
-    const [outro] = financeEdition('realizador-intermediario').jogos.map((j) => j.title)
+    const [titulo] = (await carregarEdicao('realizador')).map((j) => j.title)
+    const [outro] = (await carregarEdicao('realizador-intermediario')).map((j) => j.title)
     const daqui = `${titulo} · Finanças do Realizador · Básico`
     const deLa = `${outro} · Finanças do Realizador · Intermediário`
     expect(financeNumber(daqui)).toBe(1)
@@ -126,11 +127,16 @@ test('cada edição tem no mapa as ferramentas dela', () => {
 
 describe('"Para o adulto"', () => {
   const daVila = (['basico', 'intermediario', 'avancado'] as const).map(adultoDaVila)
-  const doResto = EDICOES.filter((t) => !t.startsWith('realizador')).map((tier) => {
-    const { faixa, jogos } = financeEdition(tier)
-    return adultoDasFinancas(faixa, jogos)
-  })
-  test('diz o que cada parada treina e a conversa, sem travessão nem "pais"', () => {
+  const abrirTextos = async () =>
+    Promise.all(
+      EDICOES.filter((t) => !t.startsWith('realizador')).map(async (tier) => {
+        const { faixa } = financeEdition(tier)
+        const jogos = await carregarEdicao(tier)
+        return adultoDasFinancas(faixa, jogos)
+      }),
+    )
+  test('diz o que cada parada treina e a conversa, sem travessão nem "pais"', async () => {
+    const doResto = await abrirTextos()
     for (const texto of [...daVila, ...doResto]) {
       expect(texto.paradas.every((p) => p.nome && p.treina)).toBe(true)
       const tudo = JSON.stringify(texto)

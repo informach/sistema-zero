@@ -51,9 +51,9 @@ import {
   Star,
   VolumeX,
 } from 'lucide-react'
-import Link from 'next/link'
 import { useRouter } from 'next/navigation'
 import { useEffect, useMemo, useRef, useState } from 'react'
+import Link from '@/components/kids/learning-link'
 import { useFaixaVisual } from '../moldura/faixa'
 import {
   acaoDoConvite,

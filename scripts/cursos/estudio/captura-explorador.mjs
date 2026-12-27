@@ -83,6 +83,140 @@ const CURSOS = {
       },
     ],
   },
+  'guarda-estrelas': {
+    pronto: 'conheca-o-jogo',
+    partes: ['passo-1', 'passo-2', 'passo-3', 'passo-4', 'passo-5', 'do-seu-jeito'],
+    segunda: ['passo-3', 'passo-4', 'passo-5', 'do-seu-jeito'],
+    comEnvio: 'do-seu-jeito',
+    gavetas: ['Quando', 'Som', 'Cena'],
+    programas: [],
+    toques: {
+      parte: 'passo-1',
+      passos: [
+        { quem: 'estrela' },
+        {
+          gaveta: 'Quando',
+          bloco: 'sz_frame_cv_tocar',
+          nome: 'um-0',
+          foto: 'Quando-estrela',
+        },
+        { gaveta: 'Cena', bloco: 'sz_cv_acrescentar_estrelas', nome: 'um-1' },
+        { quem: 'pássaro' },
+        {
+          gaveta: 'Quando',
+          bloco: 'sz_frame_cv_tocar',
+          nome: 'dois-2',
+          foto: 'Quando-passaro',
+        },
+        { gaveta: 'Cena', bloco: 'sz_cv_retirar_estrelas', nome: 'dois-3' },
+        {
+          menu: 'perda',
+          bloco: 'sz_cv_retirar_estrelas',
+          escolhe: 1,
+          nome: 'perde-3',
+        },
+        {
+          menu: 'volta',
+          bloco: 'sz_cv_retirar_estrelas',
+          escolhe: 0,
+          nome: 'volta-3',
+        },
+        { quem: 'gato' },
+        {
+          gaveta: 'Quando',
+          bloco: 'sz_frame_cv_comecar',
+          nome: 'tres-4',
+          foto: 'Quando-gato',
+        },
+        { gaveta: 'Cena', bloco: 'sz_cv_iniciar_estrelas', nome: 'tres-5' },
+        {
+          menu: 'inicio',
+          bloco: 'sz_cv_iniciar_estrelas',
+          escolhe: 1,
+          nome: 'uma-5',
+        },
+        { quem: 'gato' },
+        { gaveta: 'Quando', bloco: 'sz_frame_cv_juntar', nome: 'quatro-6' },
+        {
+          menu: 'meta',
+          bloco: 'sz_frame_cv_juntar',
+          campo: 1,
+          escolhe: 2,
+          nome: 'tres-6',
+        },
+        { gaveta: 'Som', bloco: 'sz_cv_som', nome: 'quatro-7' },
+        { selecionar: true, bloco: 'sz_cv_som' },
+        { gaveta: 'Cena', bloco: 'sz_cv_fim', nome: 'cinco-8' },
+        { quem: 'gato' },
+        { gaveta: 'Quando', bloco: 'sz_frame_cv_tocar', nome: 'extra-9' },
+        { gaveta: 'Cena', bloco: 'sz_cv_reiniciar_estrelas', nome: 'extra-10' },
+      ],
+    },
+  },
+  'o-peixe-vai-e-volta': {
+    pronto: 'conheca-o-jogo',
+    partes: ['passo-1', 'passo-2', 'passo-3', 'passo-4', 'do-seu-jeito'],
+    segunda: ['passo-3', 'passo-4', 'do-seu-jeito'],
+    comEnvio: 'do-seu-jeito',
+    gavetas: ['Quando', 'Mover', 'Som', 'Jeito', 'Repetir e decidir'],
+    programas: [],
+    toques: {
+      parte: 'passo-1',
+      passos: [
+        { gaveta: 'Quando', bloco: 'sz_frame_cv_comecar', nome: 'um-0' },
+        { gaveta: 'Repetir e decidir', bloco: 'sz_cv_repetir', nome: 'um-1' },
+        { gaveta: 'Mover', bloco: 'sz_cv_andar', nome: 'um-2', medir: 'ida' },
+        { gaveta: 'Mover', bloco: 'sz_cv_andar', nome: 'dois-3' },
+        {
+          menu: 'seta',
+          bloco: 'sz_cv_andar',
+          escolhe: 1,
+          nome: 'volta-3',
+          inserir: 'sz_cv_andar',
+          indice: 0,
+          medir: 'dupla',
+        },
+        {
+          gaveta: 'Jeito',
+          bloco: 'sz_cv_virar',
+          nome: 'tres-4',
+          inserir: 'sz_cv_andar',
+          indice: 0,
+          medir: 'vira',
+        },
+        {
+          gaveta: 'Jeito',
+          bloco: 'sz_cv_virar',
+          nome: 'tres-5',
+          inserir: 'sz_cv_andar',
+          indice: 1,
+          medir: 'nado',
+        },
+        { gaveta: 'Som', bloco: 'sz_cv_nota', nome: 'quatro-6' },
+        { gaveta: 'Som', bloco: 'sz_cv_nota', nome: 'quatro-7' },
+        { menu: 'sino', bloco: 'sz_cv_nota', escolhe: 2, nome: 'azul-7' },
+        { menu: 'vezes', bloco: 'sz_cv_repetir', escolhe: 1, nome: 'mais-1' },
+        { gaveta: 'Jeito', bloco: 'sz_cv_desenho', nome: 'pose-8' },
+        {
+          menu: 'pose',
+          bloco: 'sz_cv_desenho',
+          escolhe: 1,
+          nome: 'cauda-8',
+          inserir: 'sz_cv_andar',
+          indice: 0,
+          medir: 'muda',
+        },
+        {
+          gaveta: 'Jeito',
+          bloco: 'sz_cv_desenho',
+          nome: 'pose-9',
+          inserir: 'sz_cv_andar',
+          indice: 1,
+          medir: 'alterna',
+        },
+      ],
+    },
+  },
   'cade-o-passaro': {
     pronto: 'conheca-o-jogo',
     partes: ['passo-1', 'passo-2', 'passo-3', 'passo-4', 'do-seu-jeito'],
@@ -388,7 +522,10 @@ async function porToques(curso, { parte, passos }) {
       continue
     }
     if (passo.menu) {
-      const campo = naMesa.last().locator('.blocklyDropdownField').first()
+      const campo = naMesa
+        .last()
+        .locator('.blocklyDropdownField')
+        .nth(passo.campo ?? 0)
       pecas[`campo-${passo.menu}`] = await lugar(campo)
       await campo.tap()
       await p.waitForTimeout(450)
@@ -412,7 +549,9 @@ async function porToques(curso, { parte, passos }) {
     await p.touchscreen.tap(600, 780)
     await p.waitForTimeout(400)
     if (passo.inserir) {
-      const abaixo = p.locator(`${MESA} g.${passo.inserir}:not(.blocklyFlyout *)`).last()
+      const abaixo = p
+        .locator(`${MESA} g.${passo.inserir}:not(.blocklyFlyout *)`)
+        .nth(passo.indice ?? -1)
       const de = await lugar(naMesa.last().locator('.blocklyPath').first())
       const ate = await lugar(abaixo.locator('.blocklyPath').first())
       pecas[`origem-${passo.nome}`] = de
@@ -430,6 +569,11 @@ async function porToques(curso, { parte, passos }) {
       await p.screenshot({ path: `${saida}.png` })
       const fim = await lugar(naMesa.last().locator('.blocklyPath').first())
       if (Math.abs(fim.y - fy + 34) > 4) throw Error(`Confira o encaixe de ${passo.nome}`)
+    }
+    if (passo.medir) {
+      const volta = p.locator(`${MESA} g.sz_cv_repetir:not(.blocklyFlyout *)`).first()
+      pecas[`repetir-${passo.medir}`] = await soEle(p, volta)
+      pecas[`numero-${passo.medir}`] = await lugar(volta.locator('.blocklyDropdownField').first())
     }
     pecas.entrada ??= await lugar(naMesa.last().locator('.blocklyPath').first())
     pecas[`bloco-${passo.nome}-${passo.bloco}`] = await soEle(p, naMesa.last())

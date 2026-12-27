@@ -174,9 +174,7 @@ const edicoes = [
 ] as const
 for (const [tier, jogos] of edicoes)
   test(`${tier} · o cifrão fica colado no valor em toda a tela`, async () => {
-    const { mountFinance } = await import(
-      '../src/components/activity-library/games/construtor-financeira/board.js'
-    )
+    const { mountFinance } = await import('./support/montar-financas')
     const falhas: string[] = []
     let valores = 0
     // Um jogo a cada cinco, com as três rodadas: passa por todos os tipos de mesa.

@@ -6,20 +6,16 @@ import {
   ActivityRequestError,
   createActivityPlayerApi,
 } from '@sistemazero/member-shell/components/activity-library/activity-player-api'
-import {
-  ActivityStudioPlayStage,
-  ActivityStudioWorkspace,
-} from '@sistemazero/member-shell/components/activity-library/activity-studio-workspace'
 import { acharOutraProva } from '@sistemazero/member-shell/components/activity-library/outra-prova'
 import { EsperaDaFaixa } from '@sistemazero/member-shell/components/estados/estados-da-faixa'
 import { Placa, Voltar } from '@sistemazero/member-shell/components/kids'
+import { useLearningEntry } from '@sistemazero/member-shell/components/learning-entry'
 import { BarraDoJogo, TelaDoJogo } from '@sistemazero/ui/kids/jogo'
+import dynamic from 'next/dynamic'
 import Link from 'next/link'
 import { useRouter } from 'next/navigation'
-import { useCallback, useEffect, useMemo, useState } from 'react'
-import { FinanceAttempt } from '@/components/kids/construtor/financeira'
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { financeGame } from '@/components/kids/construtor/financeira-progress'
-import { VilaAttempt } from '@/components/kids/explorador/vila'
 import { vilaGame } from '@/components/kids/explorador/vila-progress'
 import {
   enderecoDaTentativa,
@@ -32,9 +28,37 @@ import { partidaDoJogo } from '@/components/kids/jogos/partida'
 import { AtividadeNaoAbriu } from '@/components/kids/moldura/nao-abriu'
 import { usePlatformBand } from '@/components/kids/platform-supports'
 import { faixaDoSimuladoNaTela } from '@/components/kids/simulado/faixa'
-import { SimuladoNaTentativa } from '@/components/kids/simulado/tela'
 import { SimuladoTrocado } from '@/components/kids/simulado/trocado'
 import { bandTheme } from '@/lib/band-visual'
+
+// Cada faixa só baixa o que a atividade aberta usa.
+const loading = () => <EsperaDaFaixa ferramenta="atividade" />
+const ActivityStudioPlayStage = dynamic(
+  () =>
+    import('@sistemazero/member-shell/components/activity-library/activity-studio-workspace').then(
+      (m) => m.ActivityStudioPlayStage,
+    ),
+  { loading },
+)
+const ActivityStudioWorkspace = dynamic(
+  () =>
+    import('@sistemazero/member-shell/components/activity-library/activity-studio-workspace').then(
+      (m) => m.ActivityStudioWorkspace,
+    ),
+  { loading },
+)
+const FinanceAttempt = dynamic(
+  () => import('@/components/kids/construtor/financeira').then((m) => m.FinanceAttempt),
+  { loading },
+)
+const VilaAttempt = dynamic(
+  () => import('@/components/kids/explorador/vila').then((m) => m.VilaAttempt),
+  { loading },
+)
+const SimuladoNaTentativa = dynamic(
+  () => import('@/components/kids/simulado/tela').then((m) => m.SimuladoNaTentativa),
+  { loading },
+)
 
 /** Player da tentativa no Kids, sobre o BFF `/api/bibliotecas`. */
 export function AttemptPlayer({
@@ -58,16 +82,25 @@ export function AttemptPlayer({
   const api = useMemo(() => createActivityPlayerApi('/api/bibliotecas'), [])
   const [view, setView] = useState<ActivityPlayerView | null>(null)
   const [failure, setFailure] = useState<{ motivo: string | null } | null>(null)
+  const entry = useLearningEntry()
+  const reading = useRef<AbortController | null>(null)
   const load = useCallback(async () => {
+    reading.current?.abort()
+    const controller = new AbortController()
+    reading.current = controller
     setFailure(null)
     try {
-      setView(await api.get(attemptId))
+      const next = await (entry?.attempt(attemptId, viewerId, controller.signal) ??
+        api.get(attemptId, controller.signal))
+      if (!controller.signal.aborted) setView(next)
     } catch (error) {
+      if (controller.signal.aborted) return
       setFailure({ motivo: error instanceof ActivityRequestError ? error.message : null })
     }
-  }, [api, attemptId])
+  }, [api, attemptId, viewerId, entry])
   useEffect(() => {
     void load()
+    return () => reading.current?.abort()
   }, [load])
   const origin = origemDaAtividade(from)
   const courseBack = voltaDeAprender(origin)
@@ -99,6 +132,10 @@ export function AttemptPlayer({
     )
   }
   const daBiblioteca = voltaDaAtividade(view.attempt.libraryId, origin)
+  function openAttempt(id: string, level?: number) {
+    entry?.startAttempt(id, (signal) => api.get(id, signal))
+    router.push(enderecoDaTentativa(id, origin, level))
+  }
   const player = (
     voltar: { href: string; label: string },
     game?: Parameters<typeof ActivityPlayer>[0]['game'],
@@ -116,7 +153,7 @@ export function AttemptPlayer({
       }}
       workspace={ActivityStudioWorkspace}
       playStage={ActivityStudioPlayStage}
-      onRestarted={(next) => router.push(enderecoDaTentativa(next, from))}
+      onRestarted={(next) => openAttempt(next)}
       comoConferiu={comoConferiu}
       game={game}
     />
@@ -129,8 +166,7 @@ export function AttemptPlayer({
       view.attempt.state,
     )
   // O segundo botão do resultado, em todas as faixas: a mesma prova de novo ou a outra forma dela.
-  const outraProva = () =>
-    acharOutraProva(api, view.attempt, (id) => router.push(enderecoDaTentativa(id, origin, 0)))
+  const outraProva = () => acharOutraProva(api, view.attempt, (id) => openAttempt(id, 0))
   const ehSimulado = faixaDoSimuladoNaTela(view.content)
   // A prova que o servidor fechou porque saiu outra no lugar: não há o que responder nela.
   if (ehSimulado && view.attempt.state === 'blocked_by_policy')

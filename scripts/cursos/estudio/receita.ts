@@ -152,6 +152,7 @@ export const recipe = z.strictObject({
               'vento',
               'palma-do-jogo',
               'sino-do-jogo',
+              'sino-sol-do-jogo',
               'bichinho-do-jogo',
             ]),
             volume: z.number().min(0).max(1),
@@ -227,6 +228,7 @@ export const recipe = z.strictObject({
                 'surpresa',
                 'comemorar',
                 'pular',
+                'passo-e-volta',
                 'bater-asas',
                 'pulo-com-a-mao',
                 'vestir-meia',
@@ -992,6 +994,11 @@ export function prepare(e: Entry, r: Recipe, out: string, draft: boolean) {
       // Os pés voltam ao chão antes de os braços descerem.
       if (g.pose === 'pular' && (!g.segundos || g.segundos < 0.55))
         throw Error('Reserve ao menos 0,55 s para o gesto pular')
+      if (g.pose === 'passo-e-volta') {
+        if (!g.segundos || g.segundos < 1.6 || g.ator === 'zappy')
+          throw Error('O passo de ida e volta precisa de pernas e pelo menos 1,6 s')
+        check(t, t + g.segundos, g.ator, g.junto)
+      }
       if (g.pose === 'palmas-juntas') {
         if (!g.segundos || g.segundos < 1)
           throw Error('Reserve ao menos um segundo para juntar as palmas')

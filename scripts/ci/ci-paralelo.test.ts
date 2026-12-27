@@ -105,6 +105,34 @@ test('cada passo de prova do job único roda exatamente uma vez, numa parte ci-*
   expect(aggregator.steps.map(stepKey)).toEqual([...GATES, PARTS_GATE])
 })
 
+test.each([
+  'studio-e2e-chromium',
+  'multiplayer-online-browser',
+  'multiplayer-python-browser',
+])('%s recebe o Pyodide da mesma revisão antes de montar a distribuição', (name) => {
+  const sandbox = jobs['ci-sandbox']!
+  const browser = jobs[name]!
+  expect(needsOf(browser)).toContain('ci-sandbox')
+  const artifact = {
+    // biome-ignore lint/suspicious/noTemplateCurlyInString: Expressão do GitHub Actions.
+    name: 'studio-python-vendor-${{ github.sha }}',
+    path: '.cache/studio-python-runtime/vendor',
+  }
+  const upload = sandbox.steps.find((step) => step.with?.name === artifact.name)
+  expect(upload?.uses).toBe('actions/upload-artifact@v4')
+  expect(upload?.with).toMatchObject({ ...artifact, 'if-no-files-found': 'error' })
+  const download = browser.steps.findIndex((step) => step.with?.name === artifact.name)
+  const script =
+    name === 'studio-e2e-chromium'
+      ? 'playwright.lg04.config.ts'
+      : 'multiplayer-python-authoring/release.ts'
+  const build = browser.steps.findIndex((step) => step.run?.includes(script))
+  expect(download).toBeGreaterThanOrEqual(0)
+  expect(build).toBeGreaterThan(download)
+  expect(browser.steps[download]!.uses).toBe('actions/download-artifact@v4')
+  expect(browser.steps[download]!.with).toMatchObject(artifact)
+})
+
 test('as partes não esperam o typecheck; só as que leem o kernel esperam o produtor dele', () => {
   for (const part of parts) {
     const job = jobs[part]!
@@ -189,7 +217,9 @@ const CHAINS: string[][] = [
   ],
   [
     'Construir imagem do Studio Pro',
+    'Restaurar dependências do manifesto do Pyodide',
     'Preparar e verificar biblioteca padrão Python hermética',
+    'Compartilhar os arquivos verificados do Pyodide',
     'Provar objetivos Python com programas reais no sandbox sem rede',
     'Provar objetivos Jogo 3D e three.js no sandbox sem rede',
     'Preservar evidências dos objetivos Python e 3D',

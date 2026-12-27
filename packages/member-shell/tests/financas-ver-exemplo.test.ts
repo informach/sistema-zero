@@ -41,9 +41,7 @@ const edicoes = [
 for (const [tier, games] of edicoes)
   for (const [gi, game] of games.entries())
     test(`${tier} ${gi + 1} · o Ver exemplo de cada rodada vai do primeiro passo à fala final`, async () => {
-      const { mountFinance } = await import(
-        '../src/components/activity-library/games/construtor-financeira/board.js'
-      )
+      const { mountFinance } = await import('./support/montar-financas')
       const falhas: string[] = []
       for (const [ri] of game.rounds.entries()) {
         const element = document.createElement('div')

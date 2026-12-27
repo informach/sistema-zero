@@ -166,8 +166,15 @@ describe('motor da Cena Viva', () => {
     expect(cenaVivaRuntime.startsWith(base)).toBe(true)
     // - 78.469: rostos 2D nas duas poses das nove figuras e do Zappy (24/12/2026).
     //   O motor compõe os SVGs sob demanda. Teto de 79.300 (1,1%).
+    // - 80.885 (27/12/2026). As duas poses do peixe e a lagoa que cobre o trajeto inteiro
+    //   acrescentam 2.416 caracteres de SVG. Mantemos a folga de 831 e medimos a arte à parte.
+    const fishAndPond = CENA_READY_ART.filter((a) => a.id === 'peixe' || a.id === 'lagoa')
+      .flatMap((a) => (a.svg2 ? [a.svg, a.svg2] : [a.svg]))
+      .reduce((sum, svg) => sum + cenaRuntimeArtUrl(svg).length, 0)
+    expect(fishAndPond).toBeLessThanOrEqual(3_838)
     const layer = cenaVivaRuntime.length - gameTwoDRuntime.length
-    expect(layer).toBeLessThanOrEqual(79_300)
+    expect(layer - fishAndPond).toBeLessThanOrEqual(77_878)
+    expect(layer).toBeLessThanOrEqual(81_716)
     expect(layer).toBeGreaterThanOrEqual(19_000)
   })
 

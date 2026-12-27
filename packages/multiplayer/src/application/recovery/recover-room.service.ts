@@ -1,3 +1,4 @@
+import type { RoomCloseReason } from '@sistemazero/core/multiplayer/room-close-reasons'
 import type { CheckpointBlobStore } from '../../domain/ports/checkpoint-blob-store.port'
 import { RoomRefusal } from '../../domain/room-refusal'
 import type {
@@ -74,7 +75,7 @@ export class RoomRecoveryService {
       return { status: 'closed', generation: claim.generation, cursor: claim.cursor }
     }
     let { opened } = claim
-    const closed = async (reason: string): Promise<RecoveryResult> => {
+    const closed = async (reason: RoomCloseReason): Promise<RecoveryResult> => {
       await this.deps.store.failRecovery(opened.roomId, opened.generation, reason)
       log('room.recovery_closed', { roomId, reason })
       return { status: 'closed', generation: opened.generation, cursor: claim.durableCursor }

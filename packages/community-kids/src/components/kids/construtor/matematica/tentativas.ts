@@ -12,22 +12,26 @@ import {
 } from '@sistemazero/member-shell/components/activity-library/activity-player-api'
 import { sessionFetch as fetch } from '@sistemazero/member-shell/lib/session-fetch'
 import { oQueJaFez, pedir } from '../../bibliotecas/adiantado'
-import architectAdvanced from './arquiteto-avancado.json'
-import architect from './arquiteto-basico.json'
-import architectIntermediate from './arquiteto-intermediario.json'
-import advanced from './avancado.json'
-import basic from './casos.json'
-import intermediate from './intermediario.json'
-import inventor from './inventor.json'
-import inventorAdvanced from './inventor-avancado.json'
-import inventorIntermediate from './inventor-intermediario.json'
-import { catalogues, constructorLevel } from './niveis'
-import realizadorAdvanced from './realizador-avancado.json'
-import realizador from './realizador-basico.json'
-import realizadorIntermediate from './realizador-intermediario.json'
-import visionaryAdvanced from './visionario-avancado.json'
-import visionary from './visionario-basico.json'
-import visionaryIntermediate from './visionario-intermediario.json'
+import type basic from './casos.json'
+import { constructorLevel, type NivelDeMatematica, nivelDoCaso } from './niveis'
+
+const carregar: Record<NivelDeMatematica, () => Promise<{ default: typeof basic }>> = {
+  basico: () => import('./casos.json'),
+  'realizador-basico': () => import('./realizador-basico.json'),
+  'realizador-intermediario': () => import('./realizador-intermediario.json'),
+  'realizador-avancado': () => import('./realizador-avancado.json'),
+  'visionario-basico': () => import('./visionario-basico.json'),
+  'visionario-intermediario': () => import('./visionario-intermediario.json'),
+  'visionario-avancado': () => import('./visionario-avancado.json'),
+  'arquiteto-avancado': () => import('./arquiteto-avancado.json'),
+  'arquiteto-basico': () => import('./arquiteto-basico.json'),
+  'arquiteto-intermediario': () => import('./arquiteto-intermediario.json'),
+  'inventor-avancado': () => import('./inventor-avancado.json'),
+  'inventor-intermediario': () => import('./inventor-intermediario.json'),
+  inventor: () => import('./inventor.json'),
+  intermediario: () => import('./intermediario.json'),
+  avancado: () => import('./avancado.json'),
+}
 
 export { constructorLevel, isConstructorLibrary, possibleConstructorLibrary } from './niveis'
 
@@ -44,25 +48,11 @@ type Answer = {
 }
 const active = new Set(['created', 'in_progress', 'paused', 'ready_for_review'])
 const api = createActivityPlayerApi('/api/bibliotecas')
-function transferCatalogue(cases: typeof basic) {
-  for (const catalogue of [
-    architect,
-    architectIntermediate,
-    architectAdvanced,
-    realizador,
-    realizadorIntermediate,
-    realizadorAdvanced,
-    visionary,
-    visionaryIntermediate,
-    visionaryAdvanced,
-    inventor,
-    inventorIntermediate,
-    inventorAdvanced,
-  ]) {
-    if (cases === catalogue) return catalogue
-  }
+function transferCatalogue(cases: typeof basic, level: NivelDeMatematica) {
+  if (level !== 'basico' && level !== 'avancado' && level !== 'intermediario')
+    return cases as ((typeof basic)[number] & { transferencia?: boolean })[]
 }
-function stepOf(view: View, n: number, cases = basic) {
+function stepOf(view: View, n: number, cases: typeof basic) {
   const c = cases[n]
   if (!c || view.attempt.activityId !== c.id) throw Error()
   const step = view.content.steps[c.etapa]
@@ -75,7 +65,12 @@ function stepOf(view: View, n: number, cases = basic) {
   }
 }
 // O navegador não informa resultado, identidade de tentativa nem chave de alternativa.
-export function answerState(view: View, input: Answer, cases = basic): State {
+export function answerState(
+  view: View,
+  input: Answer,
+  cases: typeof basic,
+  level = nivelDoCaso(cases[0]?.id ?? ''),
+): State {
   const { interaction, prior } = stepOf(view, input.id, cases)
   const { answer, pieces } = input
   switch (interaction.kind) {
@@ -107,7 +102,7 @@ export function answerState(view: View, input: Answer, cases = basic): State {
     case 'justification':
       return { kind: 'justification', answer }
     case 'pieces': {
-      if (transferCatalogue(cases)) {
+      if (transferCatalogue(cases, level)) {
         const { challenge } = interaction.config
         if (challenge.tipo !== 'malha-espaco') throw Error()
         // O tabuleiro numera as casas por coluna, depois por linha e por camada.
@@ -138,9 +133,9 @@ export function answerState(view: View, input: Answer, cases = basic): State {
         return { kind: 'pieces', arrangement: { tipo: 'malha', poses } }
       }
       const poses = Object.fromEntries(
-        (cases === advanced
+        (level === 'avancado'
           ? ['p1', 'p2', 'p3', 'p4', 'p5']
-          : cases === basic
+          : level === 'basico'
             ? ['p1', 'p2', 'p3']
             : ['p1', 'p2', 'p3', 'p4']
         ).map((key, j) => {
@@ -150,8 +145,8 @@ export function answerState(view: View, input: Answer, cases = basic): State {
           return [
             key,
             {
-              x: (anchor % 3) - (cases === basic && j === 2 ? 2 : 0),
-              y: (Math.floor(anchor / 3) % 2) - (cases === intermediate && j === 0 ? 1 : 0),
+              x: (anchor % 3) - (level === 'basico' && j === 2 ? 2 : 0),
+              y: (Math.floor(anchor / 3) % 2) - (level === 'intermediario' && j === 0 ? 1 : 0),
               z: Math.floor(anchor / 6),
               o: 0,
             },
@@ -164,9 +159,9 @@ export function answerState(view: View, input: Answer, cases = basic): State {
       // A rodada trabalha o caso inicial. O registro de reflexão e a transferência pertencem ao laboratório.
       const config = interaction.config
       const labAnswer =
-        cases === intermediate && input.id === 283 ? String(Number(answer) / 100) : answer
+        level === 'intermediario' && input.id === 283 ? String(Number(answer) / 100) : answer
       const saved = prior?.state.kind === 'lab' ? prior.state : null
-      const catalogue = transferCatalogue(cases)
+      const catalogue = transferCatalogue(cases, level)
       if (catalogue) {
         const transfer = catalogue[input.id]?.transferencia
         const initial = transfer ? config.transfer.initialState : config.initialState
@@ -190,10 +185,10 @@ export function answerState(view: View, input: Answer, cases = basic): State {
           explanation: saved?.explanation ?? '',
         }
       }
-      if (saved && cases === basic) return { ...saved, answer }
+      if (saved && level === 'basico') return { ...saved, answer }
       if (saved && (saved.observation || saved.explanation || saved.transferAnswer)) return saved
       const toolState = { ...config.initialState }
-      if (cases === advanced && input.model) {
+      if (level === 'avancado' && input.model) {
         const { n, a } = input.model
         if (input.id === 75) {
           // A ferramenta nativa usa seis colunas, inclusive para a região 3×3 ou 4×4.
@@ -205,7 +200,7 @@ export function answerState(view: View, input: Answer, cases = basic): State {
           })
         } else if (input.id === 76) toolState.commands = a.map((j) => 'ENSW'[j])
       }
-      if (cases === intermediate && input.model) {
+      if (level === 'intermediario' && input.model) {
         const { n, m, k, a, stack } = input.model
         switch (input.id) {
           case 273:
@@ -281,12 +276,12 @@ export function impedimentoDoJogo(erro: unknown) {
 
 export async function connect(library: string, items: readonly Item[], signal: AbortSignal) {
   const level = constructorLevel(items)
-  const cases: typeof basic = level === 'basico' ? basic : catalogues[level]
-  const keys = cases.map((c) => c.id)
-  const [access, history] = await Promise.all([
+  const [access, history, { default: cases }] = await Promise.all([
     pedir(oQueJaFez.acesso(library), { cache: 'no-store', signal }),
     pedir(oQueJaFez.tentativas(library), { cache: 'no-store', signal }),
+    carregar[level](),
   ])
+  const keys = cases.map((c) => c.id)
   if (!access.ok || !history.ok) throw Error()
   const license = LearnerLibraryAccessSchema.parse(await access.json())
   if (license.libraryId !== library) throw Error()
@@ -389,17 +384,17 @@ export async function connect(library: string, items: readonly Item[], signal: A
     const { id } = view.attempt
     if (view.attempt.state === 'paused') view = await api.resume(id, view.attempt.version)
     const { id: stepId, prior, interaction } = stepOf(view, input.id, cases)
-    const state = answerState(view, input, cases)
+    const state = answerState(view, input, cases, level)
     let labFeedback: string | undefined
     if (
-      (cases === visionary ||
-        cases === visionaryIntermediate ||
-        cases === visionaryAdvanced ||
-        cases === architect ||
-        cases === architectIntermediate ||
-        cases === architectAdvanced ||
-        cases === inventorIntermediate ||
-        cases === inventorAdvanced) &&
+      (level === 'visionario-basico' ||
+        level === 'visionario-intermediario' ||
+        level === 'visionario-avancado' ||
+        level === 'arquiteto-basico' ||
+        level === 'arquiteto-intermediario' ||
+        level === 'arquiteto-avancado' ||
+        level === 'inventor-intermediario' ||
+        level === 'inventor-avancado') &&
       interaction.kind === 'lab' &&
       state.kind === 'lab'
     ) {
@@ -416,7 +411,7 @@ export async function connect(library: string, items: readonly Item[], signal: A
         transfer ? state.transferAnswer : state.answer,
       )
       if (
-        cases === inventorAdvanced &&
+        level === 'inventor-avancado' &&
         launch.family === 'L02' &&
         launch.mode === 'argumentar-referencias'
       ) {
@@ -442,7 +437,7 @@ export async function connect(library: string, items: readonly Item[], signal: A
         )
           return { passed: false }
       } else if (
-        (cases === architectAdvanced || cases === visionaryAdvanced) &&
+        (level === 'arquiteto-avancado' || level === 'visionario-avancado') &&
         result.correct === null
       ) {
         // Nos laboratórios abertos, registrar a autoavaliação não valida a prova.
@@ -452,7 +447,7 @@ export async function connect(library: string, items: readonly Item[], signal: A
     }
     if (signal.aborted) throw Error()
     if (
-      transferCatalogue(cases) &&
+      transferCatalogue(cases, level) &&
       prior?.result === 'passed' &&
       state.kind === 'numeric' &&
       prior.state.kind === 'numeric'
@@ -473,19 +468,22 @@ export async function connect(library: string, items: readonly Item[], signal: A
         !state.order.every(
           (v, j) =>
             v === old[j] ||
-            (((cases === intermediate && [58, 78, 102, 219, 255].includes(input.id)) ||
-              (cases === advanced && [18, 73].includes(input.id)) ||
-              (cases === inventorIntermediate && [254, 296, 306, 397].includes(input.id))) &&
+            (((level === 'intermediario' && [58, 78, 102, 219, 255].includes(input.id)) ||
+              (level === 'avancado' && [18, 73].includes(input.id)) ||
+              (level === 'inventor-intermediario' && [254, 296, 306, 397].includes(input.id))) &&
               j < 2 &&
               old.slice(0, 2).includes(v)) ||
             // As duas contas do meio não dependem uma da outra.
-            (cases === inventorAdvanced &&
+            (level === 'inventor-avancado' &&
               input.id === 259 &&
               (j === 1 || j === 2) &&
               old.slice(1, 3).includes(v)) ||
             // No jogo Pares inevitáveis, verificação e resolução dependem
             // da representação, mas não uma da outra.
-            (cases === inventorAdvanced && input.id === 50 && j >= 2 && old.slice(2).includes(v)),
+            (level === 'inventor-avancado' &&
+              input.id === 50 &&
+              j >= 2 &&
+              old.slice(2).includes(v)),
         )
       )
         return { passed: false }

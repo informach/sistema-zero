@@ -1,5 +1,4 @@
 import { M } from './arquiteto-intermediario-calculos'
-import practice from './realizador-avancado-pratica.json'
 export const stylesRA = `.dualRA,.jumpRA,.rkey{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
 .dualRA{margin-bottom:6px}
 .dualRA small{margin-right:auto;color:inherit}
@@ -80,7 +79,6 @@ export const stylesRA = `.dualRA,.jumpRA,.rkey{display:flex;align-items:center;g
 }
 .reasonTools:not(:has(button:not([hidden]))){display:none!important}
 `
-const { quizVA, nativeRI } = practice
 const range = (k) => Array.from({ length: k }, (_, j) => j)
 const roundVA = (x) =>
   (Math.sign(x) * Math.round((Math.abs(x) + Number.EPSILON * Math.max(1, Math.abs(x)) * 4) * 100)) /
@@ -146,6 +144,7 @@ function calcRA(anchor, input) {
 }
 
 export function mountAdultAdvanced({
+  practice: { quizVA, nativeRI },
   DIARIO,
   naAula,
   $,

@@ -1,6 +1,7 @@
 'use client'
 
 import type { ActivityPlayerView } from '@sistemazero/core/activity-attempts'
+import { regraDaRodada } from '@sistemazero/core/activity-games/regras-financas'
 import { activityLearnerTitle } from '@sistemazero/core/activity-library/activity-title'
 import { anotacoesDaAba } from '@sistemazero/member-shell/components/activity-library/games/construtor-financeira/guardado'
 import type { FinanceEdition } from '@sistemazero/member-shell/components/activity-library/games/construtor-financeira/screen'
@@ -19,7 +20,7 @@ import { sessionFetch } from '@sistemazero/member-shell/lib/session-fetch'
 import { NotebookPen } from 'lucide-react'
 import Link from 'next/link'
 import { useEffect, useState } from 'react'
-import { financeEdition, financeProgress } from '../construtor/financeira-progress'
+import { financeProgress } from '../construtor/financeira-progress'
 import { enderecoDaTentativa } from '../explorador/volta-ao-mapa'
 import { type Missao, tentativas } from './estrelas'
 import { mesmaMissao } from './financas-do-mapa'
@@ -80,15 +81,14 @@ async function aosPoucos<T, R>(itens: readonly T[], ler: (item: T) => Promise<R>
 
 /** A previsão e os testes que a conta guarda com a tentativa. */
 export function anotacoesDaConta(tier: FinanceEdition, jogo: number, view: ActivityPlayerView) {
-  const { rounds = [] } = financeEdition(tier).jogos[jogo - 1] ?? {}
   const { draft } = financeProgress(view)
   let testes = 0
-  const linhas = rounds.flatMap(({ forecast }, rodada) => {
+  const linhas = view.content.steps.flatMap((_, rodada) => {
     const play = draft[`${jogo}-${rodada}`]?.play
     // Só o Construtor não tem caderno de testes.
     if (!play || play.mechanic === 'fin_construtor') return []
     testes += play.trials?.length ?? 0
-    const previsao = play.guess && forecast?.[play.guess]
+    const previsao = play.guess && regraDaRodada(tier, jogo, rodada + 1).forecast?.[play.guess]
     return previsao ? [`Minha previsão: ${previsao}`] : []
   })
   if (testes) linhas.push(testes === 1 ? '1 teste guardado' : `${testes} testes guardados`)

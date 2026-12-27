@@ -1,12 +1,4 @@
 import {
-  advancedDemos,
-  advancedGames,
-  constructorDemos as basicDemos,
-  constructorGames as basicGames,
-  intermediateDemos,
-  intermediateGames,
-} from '@sistemazero/core/activity-games/construtor-financas'
-import {
   CASO_DA_BASE,
   CASO_DA_COLECAO,
   CASO_DAS_PARTES,
@@ -17,12 +9,6 @@ import {
   CASO_DO_TROCO,
   CASO_DOS_RECIBOS,
 } from '@sistemazero/core/activity-games/exemplos-financas'
-import {
-  inventorAdvancedGames,
-  inventorDemos,
-  inventorGames,
-  inventorIntermediateGames,
-} from '@sistemazero/core/activity-games/inventor-financas'
 import { libraryLearnerName } from '@sistemazero/core/activity-library/learner-names'
 import {
   cadernoDePalavras,
@@ -127,7 +113,7 @@ function linhaDoPreco(precos) {
     '</svg>'
   )
 }
-function model(n, r, s = basicGames[n - 1].rounds[r]) {
+function model(n, s) {
   const v = { ...s.visual }
   if (v.offers) v.cost = (i, x) => (x ? v.offers[i][1] * x + v.offers[i][2] : 0)
   return { ...s, visual: v, calc: (values) => calculate(n, s, v, values) }
@@ -298,24 +284,7 @@ export function mountFinance(element, host) {
   const inventor = research || host.tier === 'inventor'
   const advanced = inventor || host.tier === 'avancado'
   const intermediate = advanced || host.tier === 'intermediario'
-  const games = advancedInventor
-    ? inventorAdvancedGames
-    : investigating
-      ? inventorIntermediateGames
-      : inventor
-        ? inventorGames
-        : advanced
-          ? advancedGames
-          : intermediate
-            ? intermediateGames
-            : basicGames
-  const demoLines = inventor
-    ? inventorDemos
-    : advanced
-      ? advancedDemos
-      : intermediate
-        ? intermediateDemos
-        : basicDemos
+  const { jogos: games, exemplos: demoLines } = host.edicao
   const DATA = games.map((g) => [g.title, g.img])
   const scenes = games.map((g) => g.scenes)
   const life = new AbortController()
@@ -537,7 +506,7 @@ export function mountFinance(element, host) {
           ? advancedModel(scene, n, r)
           : intermediate
             ? intermediateModel(scene)
-            : model(n, r, scene)
+            : model(n, scene)
   }
   function enter(j, i) {
     silence()

@@ -188,7 +188,7 @@ Repita esta conferência a cada curso, mesmo que ele já tenha passado antes. Aj
 
 ## Como gravar o próximo curso
 
-As gravações de O robô explorador e [Cadê o pássaro?](REVISAO-PASSARO.md) são os modelos de produção. Confira antes de gravar se a arte, a câmera, a mão e o ritmo seguem o roteiro e a tela atual do Estúdio. Todos os comandos partem da raiz.
+As gravações de O robô explorador, [Cadê o pássaro?](REVISAO-PASSARO.md), [O peixe vai e volta](REVISAO-PEIXE.md) e [Guarda-estrelas](REVISAO-GUARDA-ESTRELAS.md) são os modelos de produção. Confira antes de gravar se a arte, a câmera, a mão e o ritmo seguem o roteiro e a tela atual do Estúdio. Todos os comandos partem da raiz.
 
 1. Tela do editor: suba o player com \`PORT=5209 bun packages/community-kids/e2e-scenes/fixtures/aula-cena-viva/serve.ts\`. Depois, \`captura-explorador.mjs\` extrai as gavetas, os blocos, os menus, o palco e as janelas, e \`arte_explorador.py\` grava as peças SVG e as medidas (\`explorador-medidas.json\`).
 2. Grave as falas de [vozes](../vozes/) e alinhe cada tomada com \`alinha.py\`, com um corte em cada pausa e com \`--soltar\`, que devolve à palavra o som que o alinhador marcou como silêncio (sem ele a boca fecha antes da hora). Confira o "Oi!" do começo: se ele sair com menos de 0,2 s, corte a tomada logo depois dele.

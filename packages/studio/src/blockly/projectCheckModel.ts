@@ -534,26 +534,26 @@ export function projectCheckAuthoring(workspace: unknown) {
       (!Number.isInteger(rule.count) || rule.count < 0 || rule.count > 200_000)
     )
       errors.push('A quantidade precisa ser um número inteiro entre zero e 200000.')
+    // O chapéu de uma extensão abre a sequência por next, sem conexão previous.
+    // Exija que o comando pertença a esse chapéu e tenha um encaixe compatível.
+    const canPrecede = (following: ServerBlockCatalogEntry) => {
+      if (viaExtension && extensionFrames.includes(block))
+        return followers(block).includes(following)
+      return (
+        block.connections.previous !== undefined &&
+        following.connections.previous !== undefined &&
+        compatible(block.connections.previous, following.connections.previous) &&
+        sameSequence(following)
+      )
+    }
     if (rule.beforeBlock) {
       const following = byType.get(rule.beforeBlock)
-      if (
-        !following ||
-        block.connections.previous === undefined ||
-        following.connections.previous === undefined ||
-        !compatible(block.connections.previous, following.connections.previous) ||
-        !sameSequence(following)
-      )
+      if (!following || !canPrecede(following))
         errors.push('A ordem precisa comparar dois comandos compatíveis na mesma sequência.')
     }
     if (rule.beforePattern) {
       const following = byType.get(rule.beforePattern.blockType)
-      if (
-        !following ||
-        block.connections.previous === undefined ||
-        following.connections.previous === undefined ||
-        !compatible(block.connections.previous, following.connections.previous) ||
-        !sameSequence(following)
-      )
+      if (!following || !canPrecede(following))
         errors.push('A ordem precisa comparar dois comandos compatíveis na mesma sequência.')
       else
         errors.push(

@@ -404,8 +404,7 @@ export const cenaEngineSource = `
       case 'retirarEstrelas': {
         var amount = Number(arg), minimum = step.m === 'iniciarEstrelas' ? 0 : 1;
         if (!isFinite(amount) || amount % 1 !== 0 || amount < minimum || amount > MAX_STARS) return 0;
-        S.counterControls = true;
-        if (step.m === 'iniciarEstrelas') { S.initialStars = amount; changeStars(amount, false, thread); }
+        if (step.m === 'iniciarEstrelas') { S.counterControls = true; S.initialStars = amount; changeStars(amount, false, thread); }
         else changeStars(S.stars + (step.m === 'retirarEstrelas' ? -amount : amount), step.m === 'acrescentarEstrelas', thread);
         return 0;
       }

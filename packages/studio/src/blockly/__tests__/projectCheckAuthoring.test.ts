@@ -1025,6 +1025,21 @@ describe('objetivos embaixo dos chapéus de extensão (Cena Viva)', () => {
     ).toEqual([])
     // O próprio chapéu também é um objetivo ("Faça o gato reagir quando você tocar nele").
     expect(authoring.issues({ type: 'usesBlock', blockType: 'sz_frame_cv_tocar' })).toEqual([])
+    const tocou = {
+      type: 'usesBlock',
+      blockType: 'sz_frame_cv_tocar',
+    } as const
+    expect(authoring.issues({ ...tocou, beforeBlock: 'sz_cv_andar' })).toEqual([])
+    expect(
+      authoring.issues({
+        ...tocou,
+        beforePattern: { blockType: 'sz_cv_pular' },
+      }),
+    ).toEqual([])
+    for (const blockType of ['sz_frame_cv_comecar', 'sz_val_number']) {
+      expect(authoring.issues({ ...tocou, beforeBlock: blockType }).length).toBeGreaterThan(0)
+      expect(authoring.issues({ ...tocou, beforePattern: { blockType } }).length).toBeGreaterThan(0)
+    }
     // Com área do núcleo, não: os chapéus não são a área "Ao iniciar".
     expect(authoring.issues({ ...andar, area: 'start' }).length).toBeGreaterThan(0)
     // Sem a extensão instalada, o bloco nem está disponível.

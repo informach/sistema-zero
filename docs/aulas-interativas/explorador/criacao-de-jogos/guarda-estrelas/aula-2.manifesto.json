@@ -1356,30 +1356,38 @@
         "projectChecks": [
           {
             "id": "estrela-aumenta-parte-4",
-            "label": "O toque na estrela aumenta o placar.",
-            "hint": "Escolha a estrela embaixo do palco. Ponha o Ao tocar e, embaixo, o Mais estrelas.",
+            "label": "O toque na estrela dá uma estrela.",
+            "hint": "Escolha a estrela embaixo do palco. Ponha o Ao tocar e, embaixo, o Mais estrelas com o número 1.",
             "rule": {
-              "type": "cenaVivaResult",
-              "tap": {
-                "who": "pronta:estrela",
-                "steps": [
-                  {
-                    "does": "star",
-                    "who": "pronta:estrela",
-                    "when": "tocar"
-                  }
-                ]
+              "type": "usesBlock",
+              "blockType": "sz_frame_cv_tocar",
+              "fields": {
+                "QUEM": "pronta:estrela"
+              },
+              "beforePattern": {
+                "blockType": "sz_cv_acrescentar_estrelas",
+                "fields": {
+                  "N": "1"
+                }
               }
             }
           },
           {
             "id": "passaro-diminui-parte-4",
             "label": "O toque no pássaro diminui o placar.",
-            "hint": "Escolha o pássaro embaixo do palco. Ele precisa do Ao tocar dele, com o Menos estrelas embaixo.",
+            "hint": "Escolha o pássaro embaixo do palco. Ele precisa do Ao tocar dele, com o Menos estrelas embaixo. Deixe o número 1.",
             "rule": {
               "type": "usesBlock",
-              "blockType": "sz_cv_retirar_estrelas",
-              "withinBlock": "sz_frame_cv_tocar"
+              "blockType": "sz_frame_cv_tocar",
+              "fields": {
+                "QUEM": "pronta:passaro"
+              },
+              "beforePattern": {
+                "blockType": "sz_cv_retirar_estrelas",
+                "fields": {
+                  "N": "1"
+                }
+              }
             }
           },
           {
@@ -1388,10 +1396,15 @@
             "hint": "Escolha o gato. Ponha o Começar e o Começar com. Troque o número para uma estrela.",
             "rule": {
               "type": "usesBlock",
-              "blockType": "sz_cv_iniciar_estrelas",
-              "withinBlock": "sz_frame_cv_comecar",
-              "fieldOptions": {
-                "N": ["1", "2"]
+              "blockType": "sz_frame_cv_comecar",
+              "fields": {
+                "QUEM": "pronta:gato"
+              },
+              "beforePattern": {
+                "blockType": "sz_cv_iniciar_estrelas",
+                "fields": {
+                  "N": "1"
+                }
               }
             }
           }
@@ -1427,30 +1440,56 @@
         "projectChecks": [
           {
             "id": "estrela-aumenta-parte-5",
-            "label": "O toque na estrela aumenta o placar.",
-            "hint": "Escolha a estrela embaixo do palco. Ponha o Ao tocar e, embaixo, o Mais estrelas.",
+            "label": "O toque na estrela dá uma estrela.",
+            "hint": "Escolha a estrela embaixo do palco. Ponha o Ao tocar e, embaixo, o Mais estrelas com o número 1.",
             "rule": {
-              "type": "cenaVivaResult",
-              "tap": {
-                "who": "pronta:estrela",
-                "steps": [
-                  {
-                    "does": "star",
-                    "who": "pronta:estrela",
-                    "when": "tocar"
-                  }
-                ]
+              "type": "usesBlock",
+              "blockType": "sz_frame_cv_tocar",
+              "fields": {
+                "QUEM": "pronta:estrela"
+              },
+              "beforePattern": {
+                "blockType": "sz_cv_acrescentar_estrelas",
+                "fields": {
+                  "N": "1"
+                }
               }
             }
           },
           {
             "id": "passaro-diminui-parte-5",
             "label": "O toque no pássaro diminui o placar.",
-            "hint": "Escolha o pássaro embaixo do palco. Ele precisa do Ao tocar dele, com o Menos estrelas embaixo.",
+            "hint": "Escolha o pássaro embaixo do palco. Ele precisa do Ao tocar dele, com o Menos estrelas embaixo. Deixe o número 1.",
             "rule": {
               "type": "usesBlock",
-              "blockType": "sz_cv_retirar_estrelas",
-              "withinBlock": "sz_frame_cv_tocar"
+              "blockType": "sz_frame_cv_tocar",
+              "fields": {
+                "QUEM": "pronta:passaro"
+              },
+              "beforePattern": {
+                "blockType": "sz_cv_retirar_estrelas",
+                "fields": {
+                  "N": "1"
+                }
+              }
+            }
+          },
+          {
+            "id": "placar-comeca-com-parte-5",
+            "label": "O placar já começa com estrela.",
+            "hint": "Escolha o gato. Ponha o Começar e o Começar com. Troque o número para uma estrela.",
+            "rule": {
+              "type": "usesBlock",
+              "blockType": "sz_frame_cv_comecar",
+              "fields": {
+                "QUEM": "pronta:gato"
+              },
+              "beforePattern": {
+                "blockType": "sz_cv_iniciar_estrelas",
+                "fields": {
+                  "N": "1"
+                }
+              }
             }
           },
           {
@@ -1461,6 +1500,7 @@
               "type": "usesBlock",
               "blockType": "sz_frame_cv_juntar",
               "fields": {
+                "QUEM": "pronta:gato",
                 "N": "3"
               }
             }
@@ -1471,8 +1511,12 @@
             "hint": "O Juntar mora na gaveta amarela, a da bandeira. Ponha o Som embaixo dele.",
             "rule": {
               "type": "usesBlock",
-              "blockType": "sz_cv_som",
-              "withinBlock": "sz_frame_cv_juntar"
+              "blockType": "sz_frame_cv_juntar",
+              "fields": {
+                "QUEM": "pronta:gato",
+                "N": "3"
+              },
+              "beforeBlock": "sz_cv_som"
             }
           }
         ]
@@ -1492,6 +1536,60 @@
         "blockIds": ["video-parte-6"],
         "projectChecks": [
           {
+            "id": "estrela-aumenta-parte-6",
+            "label": "O toque na estrela dá uma estrela.",
+            "hint": "Escolha a estrela embaixo do palco. Ponha o Ao tocar e, embaixo, o Mais estrelas com o número 1.",
+            "rule": {
+              "type": "usesBlock",
+              "blockType": "sz_frame_cv_tocar",
+              "fields": {
+                "QUEM": "pronta:estrela"
+              },
+              "beforePattern": {
+                "blockType": "sz_cv_acrescentar_estrelas",
+                "fields": {
+                  "N": "1"
+                }
+              }
+            }
+          },
+          {
+            "id": "passaro-diminui-parte-6",
+            "label": "O toque no pássaro diminui o placar.",
+            "hint": "Escolha o pássaro embaixo do palco. Ele precisa do Ao tocar dele, com o Menos estrelas embaixo. Deixe o número 1.",
+            "rule": {
+              "type": "usesBlock",
+              "blockType": "sz_frame_cv_tocar",
+              "fields": {
+                "QUEM": "pronta:passaro"
+              },
+              "beforePattern": {
+                "blockType": "sz_cv_retirar_estrelas",
+                "fields": {
+                  "N": "1"
+                }
+              }
+            }
+          },
+          {
+            "id": "placar-comeca-com-parte-6",
+            "label": "O placar já começa com estrela.",
+            "hint": "Escolha o gato. Ponha o Começar e o Começar com. Troque o número para uma estrela.",
+            "rule": {
+              "type": "usesBlock",
+              "blockType": "sz_frame_cv_comecar",
+              "fields": {
+                "QUEM": "pronta:gato"
+              },
+              "beforePattern": {
+                "blockType": "sz_cv_iniciar_estrelas",
+                "fields": {
+                  "N": "1"
+                }
+              }
+            }
+          },
+          {
             "id": "meta-de-tres-parte-6",
             "label": "A meta do jogo é três.",
             "hint": "Toque no número do Juntar e escolha três.",
@@ -1499,6 +1597,7 @@
               "type": "usesBlock",
               "blockType": "sz_frame_cv_juntar",
               "fields": {
+                "QUEM": "pronta:gato",
                 "N": "3"
               }
             }
@@ -1509,8 +1608,12 @@
             "hint": "O Juntar mora na gaveta amarela, a da bandeira. Ponha o Som embaixo dele.",
             "rule": {
               "type": "usesBlock",
-              "blockType": "sz_cv_som",
-              "withinBlock": "sz_frame_cv_juntar"
+              "blockType": "sz_frame_cv_juntar",
+              "fields": {
+                "QUEM": "pronta:gato",
+                "N": "3"
+              },
+              "beforeBlock": "sz_cv_som"
             }
           },
           {
@@ -1519,8 +1622,15 @@
             "hint": "O Fim mora na gaveta verde, a da estrela. Ele fica embaixo do Som do gato.",
             "rule": {
               "type": "usesBlock",
-              "blockType": "sz_cv_fim",
-              "withinBlock": "sz_frame_cv_juntar"
+              "blockType": "sz_frame_cv_juntar",
+              "fields": {
+                "QUEM": "pronta:gato",
+                "N": "3"
+              },
+              "beforePattern": {
+                "blockType": "sz_cv_som",
+                "beforeBlock": "sz_cv_fim"
+              }
             }
           }
         ]
@@ -1541,30 +1651,51 @@
         "projectChecks": [
           {
             "id": "estrela-aumenta-parte-7",
-            "label": "O toque na estrela aumenta o placar.",
-            "hint": "Escolha a estrela embaixo do palco. Ponha o Ao tocar e, embaixo, o Mais estrelas.",
+            "label": "O toque na estrela dá uma estrela.",
+            "hint": "Escolha a estrela embaixo do palco. Ponha o Ao tocar e, embaixo, o Mais estrelas com o número 1.",
             "rule": {
-              "type": "cenaVivaResult",
-              "tap": {
-                "who": "pronta:estrela",
-                "steps": [
-                  {
-                    "does": "star",
-                    "who": "pronta:estrela",
-                    "when": "tocar"
-                  }
-                ]
+              "type": "usesBlock",
+              "blockType": "sz_frame_cv_tocar",
+              "fields": {
+                "QUEM": "pronta:estrela"
+              },
+              "beforePattern": {
+                "blockType": "sz_cv_acrescentar_estrelas",
+                "fields": {
+                  "N": "1"
+                }
               }
             }
           },
           {
-            "id": "passaro-diminui-parte-7",
-            "label": "O toque no pássaro diminui o placar.",
-            "hint": "Escolha o pássaro embaixo do palco. Ele precisa do Ao tocar dele, com o Menos estrelas embaixo.",
+            "id": "perda-escolhida",
+            "label": "O pássaro tira estrelas.",
+            "hint": "Confira se o Menos estrelas está no Ao tocar do pássaro.",
             "rule": {
               "type": "usesBlock",
-              "blockType": "sz_cv_retirar_estrelas",
-              "withinBlock": "sz_frame_cv_tocar"
+              "blockType": "sz_frame_cv_tocar",
+              "fields": {
+                "QUEM": "pronta:passaro"
+              },
+              "beforeBlock": "sz_cv_retirar_estrelas"
+            }
+          },
+          {
+            "id": "inicio-escolhido",
+            "label": "O gato dá uma ou duas estrelas no começo.",
+            "hint": "No Começar com do gato, escolha 1 ou 2. Com 3 o placar já estaria cheio.",
+            "rule": {
+              "type": "usesBlock",
+              "blockType": "sz_frame_cv_comecar",
+              "fields": {
+                "QUEM": "pronta:gato"
+              },
+              "beforePattern": {
+                "blockType": "sz_cv_iniciar_estrelas",
+                "fieldOptions": {
+                  "N": ["1", "2"]
+                }
+              }
             }
           },
           {
@@ -1575,6 +1706,7 @@
               "type": "usesBlock",
               "blockType": "sz_frame_cv_juntar",
               "fields": {
+                "QUEM": "pronta:gato",
                 "N": "3"
               }
             }
@@ -1585,8 +1717,15 @@
             "hint": "O Fim mora na gaveta verde, a da estrela. Ele fica embaixo do Som do gato.",
             "rule": {
               "type": "usesBlock",
-              "blockType": "sz_cv_fim",
-              "withinBlock": "sz_frame_cv_juntar"
+              "blockType": "sz_frame_cv_juntar",
+              "fields": {
+                "QUEM": "pronta:gato",
+                "N": "3"
+              },
+              "beforePattern": {
+                "blockType": "sz_cv_som",
+                "beforeBlock": "sz_cv_fim"
+              }
             }
           },
           {
@@ -1595,8 +1734,11 @@
             "hint": "Escolha o gato. O bloco Estrelas do começo fica embaixo do Ao tocar dele.",
             "rule": {
               "type": "usesBlock",
-              "blockType": "sz_cv_reiniciar_estrelas",
-              "withinBlock": "sz_frame_cv_tocar"
+              "blockType": "sz_frame_cv_tocar",
+              "fields": {
+                "QUEM": "pronta:gato"
+              },
+              "beforeBlock": "sz_cv_reiniciar_estrelas"
             },
             "optional": true
           }

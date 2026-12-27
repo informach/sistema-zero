@@ -1,5 +1,6 @@
 import { createHash, randomUUID } from 'node:crypto'
 import { MULTIPLAYER_LIMITS_V1 } from '@sistemazero/core/multiplayer'
+import type { RoomCloseReason } from '@sistemazero/core/multiplayer/room-close-reasons'
 import { type RoomOrigin, roomOriginAuthor } from '@sistemazero/core/multiplayer/room-origin'
 import { and, asc, eq, inArray, lte, ne, sql } from 'drizzle-orm'
 import { z } from 'zod'
@@ -822,7 +823,7 @@ export class RoomService {
     }
   }
 
-  private closeLocked(context: RoomTransaction, room: Room, reason: string, now: Date) {
+  private closeLocked(context: RoomTransaction, room: Room, reason: RoomCloseReason, now: Date) {
     return closeLockedRoom(context, room, reason, now)
   }
 

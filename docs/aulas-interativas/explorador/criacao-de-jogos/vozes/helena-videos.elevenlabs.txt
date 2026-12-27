@@ -214,7 +214,7 @@
 
 [upbeat, welcoming voice] Oi! Eu sou a Helena. O Zappy está animado. Hoje tem música, e eu vou dançar!
 
-[engaging, energetic, conversational voice] Você vai montar um peixe que nada para lá e para cá e termina com uma música.
+[engaging, energetic, conversational voice] Você vai ensinar um peixe a nadar de um lado para o outro e a tocar uma música no final.
 
 [upbeat, encouraging voice] Vamos começar?
 
@@ -228,17 +228,17 @@
 
 [interested, animated voice] O peixe do jogo faz uma dança parecida.
 
-[upbeat, encouraging voice] Toque na bandeira verde. Conte nos dedos quantas vezes o peixe vai e volta.
+[upbeat, encouraging voice] Quando ele nadar, conte nos dedos quantas vezes ele vai e volta. Toque na bandeira verde e escute a música no final.
 
 [long pause]
 
-[pleased, lively voice] Este é o nosso peixe. A mesa está vazia, e ele está paradinho na lagoa. Ele vai começar a nadar junto com o jogo.
+[pleased, lively voice] Na dança, o peixe foi e voltou duas vezes. Vamos começar com a ida. A mesa está vazia, e ele está paradinho na lagoa. Ele vai começar a nadar junto com o jogo.
 
 [confident, clear, unhurried voice] Por isso, eu abro a gaveta amarela, a da bandeira. Toco no Começar, o da bandeirinha verde. O peixe já vem dentro dele.
 
 [interested, animated voice] Agora vem um bloco novo, que faz as coisas acontecerem de novo!
 
-[confident, clear, unhurried voice] Ele mora na gaveta laranja, a das setas que dão a volta. Este bloco, com as mesmas setas, é o Repetir. Eu toco nele, e ele encaixa embaixo do Começar. Olha o formato dele: tem um espaço vazio no meio. O que a gente põe aqui dentro acontece de novo. E este número diz quantas vezes. Ele já veio no dois. O que o peixe vai repetir é andar. Eu abro a gaveta azul, a da seta. Toco no Andar, o das duas pegadas, e ele entra sozinho no espaço vazio. Está escrito assim: ande uma casa para a direita, e faça isso duas vezes.
+[confident, clear, unhurried voice] Ele mora na gaveta laranja, a das setas que dão a volta. Este bloco, com as mesmas setas, é o Repetir. Eu toco nele, e ele encaixa embaixo do Começar. Olha o formato dele: tem um espaço vazio no meio. O que a gente põe aqui dentro acontece de novo. E este número diz quantas vezes. Ele já veio no dois. O que o peixe vai repetir é andar. Eu abro a gaveta azul, a da seta. Toco no Andar, o das duas pegadas, e ele entra sozinho no espaço vazio. Olhe a seta. Uma casa para a direita. O dois lá em cima manda fazer isso duas vezes.
 
 [curious] Quantas casas o peixe vai andar?
 
@@ -262,15 +262,15 @@
 
 [interested, animated voice] A volta também precisa repetir. Então ela vai para dentro do Repetir!
 
-[confident, clear, unhurried voice] Eu ponho o dedo neste bloco, seguro e levo até embaixo do outro Andar. Quando ele chega lá dentro, eu solto. Encaixou! Vou apertar Rodar de novo.
+[confident, clear, unhurried voice] Eu seguro o segundo Andar pelas pegadas e arrasto para cima, até embaixo do primeiro Andar. Quando ele chega lá dentro, eu solto. Encaixou! Vou apertar Rodar de novo.
 
 [pleased, lively voice] Vai e volta... vai e volta!
 
-[upbeat, encouraging voice] Agora é a sua vez! Abra a gaveta azul, a da seta. Toque no Andar, o das pegadas. Toque na seta deste bloco. Escolha a seta para a esquerda. Aperte Rodar, o botão verde. Ele volta uma vez só. Leve o bloco com o dedo para dentro do Repetir, embaixo do outro Andar. Rode outra vez. O peixe foi e voltou duas vezes? Toque em Verificar projeto.
+[upbeat, encouraging voice] Agora é a sua vez! Abra a gaveta azul, a da seta. Toque no Andar, o das pegadas. Toque na seta deste bloco. Escolha a seta para a esquerda. Aperte Rodar, o botão verde. Veja quantas vezes ele volta. Segure o segundo Andar pelas pegadas. Arraste para dentro do Repetir e solte embaixo do primeiro Andar. Rode outra vez. O peixe foi e voltou duas vezes? Toque em Verificar projeto.
 
 [long pause]
 
-[pleased, lively voice] Oi! O nosso peixe já vai e volta.
+[pleased, lively voice] Oi! Lembra do Repetir? A gente pôs dois blocos Andar dentro dele. Olhe o peixe indo e voltando!
 
 [curious] Olhe bem para a volta. O que está engraçado?
 
@@ -278,11 +278,11 @@
 
 [confident, clear, unhurried voice] Eu abro a gaveta roxa, a da carinha. Este bloco, com duas setas, uma para cada lado, é o Virar. Quando o peixe chega nele, ele se vira para o outro lado. Eu toco no bloco, e ele vai para o fim da fila, do lado de fora. O lugar dele é entre a ida e a volta. Eu levo com o dedo e solto embaixo do primeiro Andar. Agora está assim: vai, vira e volta.
 
-[thoughtful] Só que, no fim, ele está virado para a esquerda. Para ir de novo, ele precisa virar mais uma vez.
+[thoughtful] Vou testar. Repare no focinho do peixe quando ele voltar. Ele voltou de frente! Mas olhe só, ainda está olhando para a esquerda. Para ir de novo, ele precisa virar mais uma vez.
 
-[confident, clear, unhurried voice] Eu volto à gaveta roxa e toco em outro Virar. Levo este para dentro também, embaixo do segundo Andar. Vou apertar Rodar.
+[confident, clear, unhurried voice] Eu volto à gaveta roxa e toco em outro Virar. Levo este para dentro também, embaixo do segundo Andar. Vou apertar Rodar de novo.
 
-[pleased, lively voice] Vai... vira... volta... e vira!
+[pleased, lively voice] Vai, vira, volta e vira!
 
 [upbeat, encouraging voice] Agora é a sua vez! Abra a gaveta roxa, a da carinha. Toque no Virar, o das duas setas. Leve o Virar com o dedo para baixo do primeiro Andar. Abra a gaveta roxa outra vez. Toque em mais um Virar. Leve este para baixo do segundo Andar. Aperte Rodar, o botão verde. O peixe se vira antes de voltar? Toque em Verificar projeto.
 
@@ -290,19 +290,19 @@
 
 [pleased, lively voice] O nosso peixe já sabe nadar. Falta a música do final!
 
-[confident, clear, unhurried voice] Para tocar uma música, eu abro a gaveta rosa, a da música. Este bloco, com a notinha e um sino, é o Tocar. Ele toca uma nota. Cada cor de sino tem uma nota diferente. Eu toco no bloco, e ele encaixa embaixo do Repetir, do lado de fora. Eu abro a gaveta rosa outra vez e toco em mais um. Agora são dois sinos. Os dois estão vermelhos: é a mesma nota duas vezes. Eu toco no segundo sino, e aparecem três: o vermelho, o amarelo e o azul. Eu vou escolher o azul. No seu jogo, você escolhe a cor que achar mais bonita!
+[confident, clear, unhurried voice] Para tocar uma música, eu abro a gaveta rosa, a da música. Este bloco, com a notinha e um sino, é o Tocar. Ele toca uma nota. Cada cor de sino tem uma nota diferente. Eu toco no bloco, e ele encaixa embaixo do Repetir, do lado de fora. Eu abro a gaveta rosa outra vez e toco em mais um. Agora são dois sinos. Os dois estão vermelhos: é a mesma nota duas vezes. Eu toco no segundo sino, e aparecem três: o vermelho, o amarelo e o azul. Vou escolher o azul. Ouça como os dois sons ficam diferentes!
 
 [curious] Os sinos ficaram do lado de fora do Repetir. Quantas vezes a música vai tocar?
 
 [confident, clear, unhurried voice] Vou apertar Rodar. Escute até o fim!
 
-[pleased, lively voice] Uma vez só! O que está dentro do Repetir acontece de novo. O que está fora acontece uma vez.
+[pleased, lively voice] Uma vez só! O que está dentro do Repetir acontece de novo. Os sinos vêm depois do Repetir. Por isso a gente só ouve a música no fim.
 
 [upbeat, encouraging voice] Agora é a sua vez! Abra a gaveta rosa, a da música. Toque no Tocar, o da notinha com o sino. Agora, abra a gaveta rosa de novo. Toque em mais um Tocar. Toque no segundo sino. Escolha outra cor: pode ser o azul, como o meu, ou o amarelo. Aperte Rodar, o botão verde, e escute. A música tocou só no final? Toque em Verificar projeto.
 
 [long pause]
 
-[pleased, lively voice] O seu peixe vai, vira, volta e toca uma música! Agora você vai mudar o nado. Olhe primeiro como eu faço.
+[pleased, lively voice] O seu peixe vai, vira, volta e vira de novo. E a música só toca no fim! Agora você vai mudar o nado. Olhe primeiro como eu faço.
 
 [confident, clear, unhurried voice] Este é o número do Repetir. Ele está no dois. Eu toco nele e escolho o três.
 
@@ -314,9 +314,9 @@
 
 [reassuring, encouraging voice] Eu mudei uma coisa só. Assim, dá para ver o que cada mudança faz.
 
-[interested, animated voice] No seu jogo, você escolhe o que mudar: o número do Repetir, as casas do Andar ou a cor dos sinos.
+[interested, animated voice] No seu jogo, você escolhe o que mudar: quantas voltas ele dá, quantas casas ele anda ou a cor de um sino.
 
-[reassuring, encouraging voice] Se quiser um desafio extra, faça o peixe mudar de desenho enquanto nada. O bloco Trocar pose mora na gaveta roxa, a da carinha.
+[reassuring, encouraging voice] E tem um desafio extra. Dá pra fazer o peixe mexer a cauda a cada volta! Na gaveta roxa, a da carinha, eu toco no Trocar pose. Toco no peixinho do bloco e escolho o segundo desenho. Veja a cauda! Levo esse bloco para baixo do primeiro Andar. Pego outro Trocar pose na gaveta roxa. Deixo o primeiro desenho e levo o bloco para baixo do segundo Andar. Olhe a cauda quando o peixe vira!
 
 [upbeat, encouraging voice] Agora é a sua vez! Escolha o que você quer mudar. Mude uma coisa só. Pode ser a mesma que eu mudei ou outra. Aperte Rodar para ver a diferença. Quando gostar do resultado, toque em Enviar meu projeto, lá em cima. Se quiser, conte como foi montar o seu jogo. Depois, toque em Enviar.
 
@@ -330,17 +330,17 @@
 
 [upbeat, encouraging voice] Vamos começar?
 
-[interested, animated voice] O Dedé vai jogar três bolas na cesta. Cada acerto vale uma estrela de papel. Acertou a primeira: uma estrela! Acertou outra: agora são duas.
+[interested, animated voice] O Dedé vai jogar três bolas na cesta. Cada acerto vale uma estrela de papel. Se errar, ele devolve uma. Acertou a primeira: uma estrela! Acertou outra: agora são duas.
 
-[thoughtful] Errou a terceira. Quando erra, ele devolve uma estrela.
+[thoughtful] A terceira passou do lado! Agora ele precisa devolver uma.
 
-[curious] Com quantas ele ficou?
+[curious] Com quantas estrelas ele vai ficar?
 
 [pleased, lively voice] Com uma! Ele tinha duas e devolveu uma.
 
 [interested, animated voice] O placar do jogo faz a mesma conta.
 
-[upbeat, encouraging voice] Toque na bandeira verde. Depois, toque na estrela e no pássaro e olhe o placar.
+[upbeat, encouraging voice] Toque na bandeira verde. Toque na estrela. Olha o placar subindo! Agora, toque no pássaro. Desceu! Sua vez de tentar juntar três estrelas!
 
 [long pause]
 
@@ -356,11 +356,11 @@
 
 [long pause]
 
-[pleased, lively voice] O nosso placar só sobe. Assim, ganhar fica fácil demais!
+[pleased, lively voice] Até aqui, cada toque na estrela faz o placar subir. Assim, ganhar fica fácil demais!
 
 [interested, animated voice] O pássaro pode atrapalhar! Boa ideia! A regra nova é esta: tocou no pássaro, perdeu uma estrela.
 
-[confident, clear, unhurried voice] Eu toco no pássaro, embaixo do palco. Agora os blocos são dele. Abro a gaveta amarela, a da bandeira. Toco no Ao tocar, o da mãozinha, e começa um grupo só do pássaro. Volto à gaveta verde, a da estrela. Este bloco, com a estrela e o sinal de menos, é o Menos estrelas. Ele tira estrelas do placar. O número dele também é o um: tira uma. Eu toco no bloco, e ele encaixa no grupo do pássaro. Agora são dois grupos: a estrela põe uma, e o pássaro tira uma. Vou apertar Rodar. Toco na estrela uma, duas vezes. Tenho duas estrelas.
+[confident, clear, unhurried voice] Eu toco no pássaro, embaixo do palco. Agora os blocos são dele. Abro a gaveta amarela, a da bandeira. Toco no Ao tocar, o da mãozinha, e começa um grupo só do pássaro. Volto à gaveta verde, a da estrela. Este bloco, com a estrela e o sinal de menos, é o Menos estrelas. Ele tira estrelas do placar. O número dele também é o um: tira uma. Eu toco no bloco, e ele encaixa no grupo do pássaro. Agora são dois grupos: a estrela põe uma, e o pássaro tira uma. Vou apertar Rodar. Toco na estrela uma vez. Mais uma. Agora tenho duas estrelas.
 
 [curious] Se eu tocar no pássaro agora, com quantas eu fico?
 

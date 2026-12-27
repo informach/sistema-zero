@@ -35,7 +35,7 @@ export default async function TentativaPage({
     <div className="contents" data-ouvir="sempre">
       <AttemptPlayer
         level={rodada && /^[123]$/.test(rodada) ? Number(rodada) - 1 : undefined}
-        key={attemptId}
+        key={`${session.id}:${attemptId}`}
         attemptId={attemptId}
         from={origin}
         viewerId={session.id}

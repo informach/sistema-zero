@@ -36,8 +36,8 @@ import {
   Trophy,
   Zap,
 } from 'lucide-react'
-import Link from 'next/link'
 import { type ReactNode, useCallback, useEffect, useId, useState } from 'react'
+import Link from '@/components/kids/learning-link'
 import { apiGet } from '@/lib/api'
 import { tierInfo } from '@/lib/league-info'
 import type { GamificationDelta } from '@/lib/types'

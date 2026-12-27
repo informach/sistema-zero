@@ -19,6 +19,7 @@ import {
   JourneyExecutionSchema,
   LearningContextSchema,
 } from '../learning-context'
+import { ActivityAttemptStateSchema } from './card'
 import { ACTIVITY_CATALOGUE_PAGE_LIMIT, ActivityCatalogueQuerySchema } from './catalogue-page'
 
 /**
@@ -36,23 +37,7 @@ export const FLEXIBLE_ACTIVITY_ATTEMPT_POLICY_VERSION = 'sz-activity-attempt-v3'
 // Janela de retomada da página inicial. O mapa completo usa o progresso por biblioteca.
 export const RECENT_ACTIVITY_ATTEMPTS_LIMIT = 50
 
-export const ACTIVITY_ATTEMPT_STATES = [
-  'created',
-  'in_progress',
-  'paused',
-  'ready_for_review',
-  'completed',
-  'closed_pending_validation',
-  'abandoned',
-  'blocked_by_policy',
-] as const
-export const ActivityAttemptStateSchema = z.enum(ACTIVITY_ATTEMPT_STATES)
-export type ActivityAttemptState = z.infer<typeof ActivityAttemptStateSchema>
-/** Estados em que a criança ainda trabalha (retomar, salvar, conferir, declarar). */
-export const OPEN_ATTEMPT_STATES = ['created', 'in_progress', 'paused', 'ready_for_review'] as const
-export const isOpenAttemptState = (state: ActivityAttemptState) =>
-  (OPEN_ATTEMPT_STATES as readonly string[]).includes(state)
-
+export * from './card'
 export const ActivityStageSchema = z.enum(['explore', 'create', 'test', 'play', 'close'])
 export type ActivityStage = z.infer<typeof ActivityStageSchema>
 export const CompletionModeSchema = z.enum(['independent', 'with_support'])
@@ -770,24 +755,6 @@ export const ActivityPlayerViewSchema = z
   })
   .readonly()
 export type ActivityPlayerView = z.infer<typeof ActivityPlayerViewSchema>
-
-export const ActivityAttemptCardSchema = z
-  .strictObject({
-    attemptId: IdentityUuidSchema,
-    activityId: IdentityUuidSchema,
-    libraryId: IdentityUuidSchema,
-    activityTitle: z.string(),
-    state: ActivityAttemptStateSchema,
-    sharedSessionId: IdentityUuidSchema.nullable(),
-    updatedAt: InstantSchema,
-    /**
-     * A forma que a pessoa fez. Só vem no histórico de uma atividade (`history=true`), que quem
-     * pede já sabe ler: esta ficha é fechada, e um app antigo recusaria o campo novo.
-     */
-    variantId: IdentityUuidSchema.optional(),
-  })
-  .readonly()
-export type ActivityAttemptCard = z.infer<typeof ActivityAttemptCardSchema>
 
 export const LearnerLibraryCardSchema = z
   .strictObject({

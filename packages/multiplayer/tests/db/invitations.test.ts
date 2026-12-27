@@ -783,7 +783,7 @@ dbTest(
     expect(await store.left(room.roomId, child.subjectId)).toBe(true)
     expect((await notify(coGuardian, [child.subjectId])).reached).toEqual([])
     // Sala fechada não é avisada.
-    await store.close(room.roomId, room.generation, 'teste')
+    await store.close(room.roomId, room.generation, 'host-closed')
     expect((await notify(host.accountId, [])).reached).toEqual([])
   },
 )

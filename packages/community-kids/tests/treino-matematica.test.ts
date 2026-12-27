@@ -9,8 +9,9 @@ import {
 import { libraryLearnerName } from '@sistemazero/core/activity-library'
 import { chaveDoJogo } from '@sistemazero/member-shell/components/activity-library/explorador-simulado/treino-computacao'
 import doAno from '../src/components/kids/construtor/matematica/jogos-do-ano.json'
-import { catalogues, constructorLevel } from '../src/components/kids/construtor/matematica/niveis'
+import { constructorLevel } from '../src/components/kids/construtor/matematica/niveis'
 import { jogosDeMatematica } from '../src/lib/simulado-treino'
+import { catalogues } from './support/catalogos-matematica'
 
 const uuid = (prefix: string, n: number) =>
   `${prefix.padEnd(8, '0')}-0000-4000-8000-${String(n).padStart(12, '0')}`

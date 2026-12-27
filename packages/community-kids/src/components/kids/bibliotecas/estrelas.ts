@@ -1,10 +1,10 @@
 'use client'
 
+import type { ActivityPlayerView } from '@sistemazero/core/activity-attempts'
 import {
   type ActivityAttemptCard,
   ActivityAttemptCardSchema,
-  type ActivityPlayerView,
-} from '@sistemazero/core/activity-attempts'
+} from '@sistemazero/core/activity-attempts/card'
 import { activityLearnerTitle } from '@sistemazero/core/activity-library/activity-title'
 import { sessionFetch } from '@sistemazero/member-shell/lib/session-fetch'
 import { useEffect, useState } from 'react'

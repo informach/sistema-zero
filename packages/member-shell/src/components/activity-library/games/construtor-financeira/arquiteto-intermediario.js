@@ -1,11 +1,3 @@
-import {
-  arquitetoAdvancedGames,
-  arquitetoIntermediateGames,
-  realizadorAdvancedGames,
-  realizadorIntermediateGames,
-  visionarioAdvancedGames,
-  visionarioIntermediateGames,
-} from '@sistemazero/core/activity-games/arquiteto-financas'
 import { libraryLearnerName } from '@sistemazero/core/activity-library/learner-names'
 import { adultoDasMaiores, diarioDeTestes, testesGuardados } from '../moldura-das-financas/diario'
 import { escolhasDaRodada, palcoDoQuadro, telaDoQuadro } from '../moldura-das-financas/quadro'
@@ -33,13 +25,11 @@ import { mountAdultAdvanced, stylesRA } from './realizador-avancado'
 import { EXPERIMENTOS_RA } from './realizador-avancado-casos'
 import { mountStudy, stylesRI } from './realizador-intermediario'
 import { CASOS_DO_REALIZADOR } from './realizador-intermediario-casos'
-import adultCases from './realizador-intermediario-cenarios.json'
 import { mountEvidence } from './realizador-intermediario-evidencias'
 import { visionStyles } from './visionario'
 import { investigationIndex, mountAdvanced, stylesVA } from './visionario-avancado'
 import { EXPERIMENTOS_VA } from './visionario-avancado-casos'
 import { chartVi, experimentVI, mountNotebook, stylesVI } from './visionario-intermediario'
-import defaultCases from './visionario-pratica.json'
 
 const same = (a, b) => a.join() === b.join()
 const styles = `
@@ -161,7 +151,7 @@ const styles = `
 export function mountInvestigation(element, host, images, baseStyles, escapeText) {
   const adultAdvanced = host.tier === 'realizador-avancado'
   const realizador = adultAdvanced || host.tier === 'realizador-intermediario'
-  const practice = realizador ? adultCases : defaultCases
+  const practice = host.edicao.casos
   const visionAdvanced = adultAdvanced || host.tier === 'visionario-avancado'
   const advanced = visionAdvanced || host.tier === 'arquiteto-avancado'
   const vision = realizador || visionAdvanced || host.tier === 'visionario-intermediario'
@@ -171,17 +161,7 @@ export function mountInvestigation(element, host, images, baseStyles, escapeText
     host.tier === 'visionario-intermediario' ||
     (host.tier === 'realizador-intermediario' && CASOS_DO_REALIZADOR)
   let bonus = false
-  const games = adultAdvanced
-    ? realizadorAdvancedGames
-    : realizador
-      ? realizadorIntermediateGames
-      : visionAdvanced
-        ? visionarioAdvancedGames
-        : vision
-          ? visionarioIntermediateGames
-          : advanced
-            ? arquitetoAdvancedGames
-            : arquitetoIntermediateGames
+  const games = host.edicao.jogos
   const DATA = games.map((g) => [g.title, g.img, g.words[0], g.original, g.skill])
   const vocab = [null, ...games.map((g) => g.words)]
   const evidenceSets = [null, ...games.map((g) => g.sources)]

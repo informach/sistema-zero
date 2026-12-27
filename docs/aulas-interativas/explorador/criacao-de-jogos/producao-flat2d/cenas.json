@@ -4049,7 +4049,7 @@
       "clipe": "criacao-de-jogos-explorador-a03-p01",
       "aula": 3,
       "titulo": "De novo e uma vez só",
-      "duracaoEstimadaS": 60,
+      "duracaoEstimadaS": 69,
       "elenco": ["helena", "zappy", "dede-crianca", "debinha-crianca"],
       "cenario": "sala-de-dancar",
       "objetos": ["palco-lagoa", "desenho-da-palma", "passos-da-danca", "botao-rodar", "peixe"],
@@ -4067,7 +4067,7 @@
           "plano": "conjunto"
         },
         {
-          "ancora": "Você vai montar um peixe que nada para lá e para cá e termina com uma música.",
+          "ancora": "Você vai ensinar um peixe a nadar de um lado para o outro e a tocar uma música no final.",
           "plano": "conjunto"
         },
         {
@@ -4095,12 +4095,12 @@
           "plano": "conjunto"
         },
         {
-          "ancora": "Toque na bandeira verde.",
+          "ancora": "Quando ele nadar, conte nos dedos quantas vezes ele vai e volta.",
           "plano": "detalhe",
           "alvo": "botao-rodar"
         },
         {
-          "ancora": "Conte nos dedos quantas vezes o peixe vai e volta.",
+          "ancora": "Toque na bandeira verde e escute a música no final.",
           "plano": "detalhe",
           "alvo": "peixe"
         }
@@ -4133,12 +4133,12 @@
           "pose": "falando"
         },
         {
-          "ancora": "Você vai montar um peixe que nada para lá e para cá e termina com uma música.",
+          "ancora": "Você vai ensinar um peixe a nadar de um lado para o outro e a tocar uma música no final.",
           "alvo": "helena",
           "pose": "apresentar"
         },
         {
-          "ancora": "Você vai montar um peixe que nada para lá e para cá e termina com uma música.",
+          "ancora": "Você vai ensinar um peixe a nadar de um lado para o outro e a tocar uma música no final.",
           "alvo": "palco-lagoa",
           "mecanismo": "aparecer",
           "detalhe": "O palco da lagoa entra ao lado da Helena, com o peixe."
@@ -4222,23 +4222,23 @@
           "detalhe": "As pegadas se copiam. O desenho da palma continua um só."
         },
         {
-          "ancora": "Toque na bandeira verde.",
+          "ancora": "Quando ele nadar, conte nos dedos quantas vezes ele vai e volta.",
           "alvo": "helena",
           "pose": "escuta",
-          "pausaS": 1.5,
+          "pausaS": 5.5,
           "junto": true
         },
         {
-          "ancora": "Toque na bandeira verde.",
+          "ancora": "Quando ele nadar, conte nos dedos quantas vezes ele vai e volta.",
           "alvo": "botao-rodar",
           "mecanismo": "contorno-progressivo",
-          "detalhe": "O jogo pronto em cheio. A mão toca na bandeira verde. Tempo de ver: 1,5 s sem fala."
+          "detalhe": "A mão toca na bandeira. O peixe vai e volta duas vezes e toca duas notas no fim. Tempo de ver: 5,5 s sem fala."
         },
         {
-          "ancora": "Conte nos dedos quantas vezes o peixe vai e volta.",
+          "ancora": "Toque na bandeira verde e escute a música no final.",
           "alvo": "peixe",
           "mecanismo": "contorno-progressivo",
-          "detalhe": "O jogo pronto roda: o peixe vai e volta duas vezes e toca as duas notas no fim."
+          "detalhe": "A câmera volta à bandeira e mostra onde a criança pode repetir o jogo."
         }
       ],
       "terminaEm": "o peixe parado na lagoa e o contorno em Rodar"
@@ -4247,7 +4247,7 @@
       "clipe": "criacao-de-jogos-explorador-a03-p02",
       "aula": 3,
       "titulo": "O bloco que repete",
-      "duracaoEstimadaS": 129,
+      "duracaoEstimadaS": 134,
       "elenco": ["helena"],
       "cenario": "estudio-cena-viva",
       "objetos": [
@@ -4265,7 +4265,7 @@
       ],
       "planos": [
         {
-          "ancora": "Este é o nosso peixe. A mesa está vazia, e ele está paradinho na lagoa.",
+          "ancora": "Na dança, o peixe foi e voltou duas vezes. Vamos começar com a ida. A mesa está vazia, e ele está paradinho na lagoa.",
           "plano": "detalhe",
           "alvo": "palco-lagoa"
         },
@@ -4315,7 +4315,7 @@
           "alvo": "gaveta-mover"
         },
         {
-          "ancora": "Está escrito assim: ande uma casa para a direita, e faça isso duas vezes.",
+          "ancora": "Olhe a seta. Uma casa para a direita. O dois lá em cima manda fazer isso duas vezes.",
           "plano": "detalhe",
           "alvo": "bloco-repetir"
         },
@@ -4336,7 +4336,7 @@
         },
         {
           "ancora": "duas!",
-          "ocorrencia": 3,
+          "ocorrencia": 4,
           "plano": "proximo",
           "alvo": "peixe"
         },
@@ -4398,7 +4398,7 @@
       ],
       "eventos": [
         {
-          "ancora": "Este é o nosso peixe. A mesa está vazia, e ele está paradinho na lagoa.",
+          "ancora": "Na dança, o peixe foi e voltou duas vezes. Vamos começar com a ida. A mesa está vazia, e ele está paradinho na lagoa.",
           "alvo": "palco-lagoa",
           "mecanismo": "contorno-progressivo",
           "detalhe": "O Estúdio com a mesa vazia. No palco, o peixe ganha um contorno."
@@ -4479,7 +4479,7 @@
           "detalhe": "A mão toca no bloco Andar. O Andar entra no espaço de dentro do Repetir. A câmera mostra a gaveta e a mesa juntas. Tempo de ver: 1,2 s sem fala."
         },
         {
-          "ancora": "Está escrito assim: ande uma casa para a direita, e faça isso duas vezes.",
+          "ancora": "Olhe a seta. Uma casa para a direita. O dois lá em cima manda fazer isso duas vezes.",
           "alvo": "bloco-repetir",
           "mecanismo": "contorno-progressivo",
           "detalhe": "O Andar ganha um contorno e, depois, o número 2 do Repetir."
@@ -4520,7 +4520,7 @@
         },
         {
           "ancora": "duas!",
-          "ocorrencia": 3,
+          "ocorrencia": 4,
           "alvo": "helena",
           "pose": "escuta",
           "pausaS": 1.5,
@@ -4528,7 +4528,7 @@
         },
         {
           "ancora": "duas!",
-          "ocorrencia": 3,
+          "ocorrencia": 4,
           "alvo": "peixe",
           "mecanismo": "mover",
           "detalhe": "O peixe anda outra casa. O Andar acende de novo. Tempo de ver: 1,5 s sem fala."
@@ -4620,7 +4620,7 @@
       "clipe": "criacao-de-jogos-explorador-a03-p03",
       "aula": 3,
       "titulo": "Vai e volta",
-      "duracaoEstimadaS": 113,
+      "duracaoEstimadaS": 108,
       "elenco": ["helena"],
       "cenario": "estudio-cena-viva",
       "objetos": [
@@ -4681,7 +4681,7 @@
           "alvo": "peixe"
         },
         {
-          "ancora": "Eu ponho o dedo neste bloco, seguro e levo até embaixo do outro Andar.",
+          "ancora": "Eu seguro o segundo Andar pelas pegadas e arrasto para cima, até embaixo do primeiro Andar.",
           "plano": "detalhe",
           "alvo": "bloco-andar-de-volta"
         },
@@ -4732,12 +4732,12 @@
           "alvo": "menu-de-setas"
         },
         {
-          "ancora": "Aperte Rodar, o botão verde. Ele volta uma vez só.",
+          "ancora": "Aperte Rodar, o botão verde. Veja quantas vezes ele volta.",
           "plano": "detalhe",
           "alvo": "botao-rodar"
         },
         {
-          "ancora": "Leve o bloco com o dedo para dentro do Repetir, embaixo do outro Andar.",
+          "ancora": "Segure o segundo Andar pelas pegadas. Arraste para dentro do Repetir e solte embaixo do primeiro Andar.",
           "plano": "detalhe",
           "alvo": "bloco-andar-de-volta"
         },
@@ -4778,42 +4778,28 @@
         },
         {
           "ancora": "A seta deste Andar aponta para a direita.",
-          "alvo": "helena",
-          "pose": "escuta",
-          "pausaS": 1.5,
-          "junto": true
-        },
-        {
-          "ancora": "A seta deste Andar aponta para a direita.",
           "alvo": "seta-do-andar",
           "mecanismo": "contorno-progressivo",
-          "detalhe": "A seta do segundo Andar ganha um contorno. Ela aponta para a direita. Tempo de ver: 1,5 s sem fala."
+          "detalhe": "A seta do segundo Andar ganha um contorno. Ela aponta para a direita."
         },
         {
           "ancora": "Para voltar, eu toco na seta e escolho a que aponta para a esquerda.",
           "alvo": "helena",
           "pose": "escuta",
-          "pausaS": 2.5,
+          "pausaS": 0.9,
           "junto": true
         },
         {
           "ancora": "Para voltar, eu toco na seta e escolho a que aponta para a esquerda.",
           "alvo": "menu-de-setas",
           "mecanismo": "contorno-progressivo",
-          "detalhe": "A mão toca na seta do segundo Andar. O menu abre, ela toca na seta para a esquerda, e o bloco muda. Tempo de ver: 2,5 s sem fala."
-        },
-        {
-          "ancora": "Repare onde este bloco ficou: embaixo do Repetir, do lado de fora.",
-          "alvo": "helena",
-          "pose": "escuta",
-          "pausaS": 2.5,
-          "junto": true
+          "detalhe": "A mão toca na seta do segundo Andar. O menu abre, ela toca na seta para a esquerda, e o bloco muda. Tempo de ver: 0,9 s sem fala."
         },
         {
           "ancora": "Repare onde este bloco ficou: embaixo do Repetir, do lado de fora.",
           "alvo": "bloco-andar-de-volta",
           "mecanismo": "contorno-progressivo",
-          "detalhe": "O segundo Andar ganha um contorno. O espaço de dentro do Repetir ganha outro. Tempo de ver: 2,5 s sem fala."
+          "detalhe": "O segundo Andar ganha um contorno. O espaço de dentro do Repetir ganha outro."
         },
         {
           "ancora": "Do lado de fora, quantas vezes o peixe vai voltar?",
@@ -4841,17 +4827,17 @@
           "detalhe": "O peixe parado uma casa depois da casa em que começou. As duas casas ganham um contorno."
         },
         {
-          "ancora": "Eu ponho o dedo neste bloco, seguro e levo até embaixo do outro Andar.",
+          "ancora": "Eu seguro o segundo Andar pelas pegadas e arrasto para cima, até embaixo do primeiro Andar.",
           "alvo": "helena",
           "pose": "escuta",
-          "pausaS": 2.5,
+          "pausaS": 0.85,
           "junto": true
         },
         {
-          "ancora": "Eu ponho o dedo neste bloco, seguro e levo até embaixo do outro Andar.",
+          "ancora": "Eu seguro o segundo Andar pelas pegadas e arrasto para cima, até embaixo do primeiro Andar.",
           "alvo": "bloco-andar-de-volta",
           "mecanismo": "contorno-progressivo",
-          "detalhe": "O dedo segura o segundo Andar e leva devagar até o espaço de dentro, embaixo do primeiro. Tempo de ver: 2,5 s sem fala."
+          "detalhe": "O dedo segura o segundo Andar e leva devagar até o espaço de dentro, embaixo do primeiro. Tempo de ver: 0,85 s sem fala."
         },
         {
           "ancora": "Quando ele chega lá dentro, eu solto. Encaixou!",
@@ -4930,27 +4916,27 @@
           "detalhe": "A mão toca na seta para a esquerda, e o bloco muda."
         },
         {
-          "ancora": "Aperte Rodar, o botão verde. Ele volta uma vez só.",
+          "ancora": "Aperte Rodar, o botão verde. Veja quantas vezes ele volta.",
           "alvo": "helena",
           "pose": "escuta",
           "pausaS": 3,
           "junto": true
         },
         {
-          "ancora": "Aperte Rodar, o botão verde. Ele volta uma vez só.",
+          "ancora": "Aperte Rodar, o botão verde. Veja quantas vezes ele volta.",
           "alvo": "botao-rodar",
           "mecanismo": "contorno-progressivo",
           "detalhe": "A mão toca em Rodar, o botão verde em cima do palco. O peixe anda duas casas e volta uma. Tempo de ver: 3 s sem fala."
         },
         {
-          "ancora": "Leve o bloco com o dedo para dentro do Repetir, embaixo do outro Andar.",
+          "ancora": "Segure o segundo Andar pelas pegadas. Arraste para dentro do Repetir e solte embaixo do primeiro Andar.",
           "alvo": "helena",
           "pose": "escuta",
           "pausaS": 1.2,
           "junto": true
         },
         {
-          "ancora": "Leve o bloco com o dedo para dentro do Repetir, embaixo do outro Andar.",
+          "ancora": "Segure o segundo Andar pelas pegadas. Arraste para dentro do Repetir e solte embaixo do primeiro Andar.",
           "alvo": "bloco-andar-de-volta",
           "mecanismo": "contorno-progressivo",
           "detalhe": "O dedo leva o bloco para dentro do Repetir e solta. Ele encaixa. Tempo de ver: 1,2 s sem fala."
@@ -4994,7 +4980,7 @@
       "clipe": "criacao-de-jogos-explorador-a03-p04",
       "aula": 3,
       "titulo": "A virada",
-      "duracaoEstimadaS": 106,
+      "duracaoEstimadaS": 118,
       "elenco": ["helena", "dede-crianca"],
       "cenario": "estudio-cena-viva",
       "objetos": [
@@ -5013,7 +4999,7 @@
           "plano": "medio-da-professora"
         },
         {
-          "ancora": "O nosso peixe já vai e volta.",
+          "ancora": "Lembra do Repetir? A gente pôs dois blocos Andar dentro dele. Olhe o peixe indo e voltando!",
           "plano": "proximo",
           "alvo": "peixe"
         },
@@ -5056,6 +5042,11 @@
           "alvo": "bloco-repetir"
         },
         {
+          "ancora": "Vou testar. Repare no focinho do peixe quando ele voltar.",
+          "plano": "detalhe",
+          "alvo": "botao-rodar"
+        },
+        {
           "ancora": "Eu volto à gaveta roxa e toco em outro Virar.",
           "plano": "detalhe",
           "alvo": "gaveta-jeito"
@@ -5066,30 +5057,12 @@
           "alvo": "bloco-virar"
         },
         {
-          "ancora": "Vou apertar Rodar.",
+          "ancora": "Vou apertar Rodar de novo.",
           "plano": "detalhe",
           "alvo": "botao-rodar"
         },
         {
-          "ancora": "Vai...",
-          "ocorrencia": 4,
-          "plano": "proximo",
-          "alvo": "peixe"
-        },
-        {
-          "ancora": "vira...",
-          "ocorrencia": 3,
-          "plano": "proximo",
-          "alvo": "peixe"
-        },
-        {
-          "ancora": "volta...",
-          "ocorrencia": 5,
-          "plano": "proximo",
-          "alvo": "peixe"
-        },
-        {
-          "ancora": "e vira!",
+          "ancora": "Vai, vira, volta e vira!",
           "plano": "proximo",
           "alvo": "peixe"
         },
@@ -5151,7 +5124,7 @@
           "pose": "aceno"
         },
         {
-          "ancora": "O nosso peixe já vai e volta.",
+          "ancora": "Lembra do Repetir? A gente pôs dois blocos Andar dentro dele. Olhe o peixe indo e voltando!",
           "alvo": "peixe",
           "mecanismo": "mover",
           "detalhe": "O Estúdio com o programa pronto. O peixe vai e volta."
@@ -5211,6 +5184,19 @@
           "detalhe": "Os três blocos de dentro ganham um contorno, um de cada vez, na ordem em que são falados."
         },
         {
+          "ancora": "Vou testar. Repare no focinho do peixe quando ele voltar.",
+          "alvo": "helena",
+          "pose": "escuta",
+          "pausaS": 1.8,
+          "junto": true
+        },
+        {
+          "ancora": "Vou testar. Repare no focinho do peixe quando ele voltar.",
+          "alvo": "botao-rodar",
+          "mecanismo": "contorno-progressivo",
+          "detalhe": "A mão toca em Rodar, o botão verde em cima do palco. Rodar. O peixe vira para voltar. Congele no fim da primeira volta, com o focinho para a esquerda. Tempo de ver: 1,8 s sem fala."
+        },
+        {
           "ancora": "Eu volto à gaveta roxa e toco em outro Virar.",
           "alvo": "gaveta-jeito",
           "mecanismo": "contorno-progressivo",
@@ -5230,68 +5216,30 @@
           "detalhe": "O dedo leva o segundo Virar e solta no fim, dentro do Repetir. Ele encaixa. Tempo de ver: 1,2 s sem fala."
         },
         {
-          "ancora": "Vou apertar Rodar.",
+          "ancora": "Vou apertar Rodar de novo.",
           "alvo": "helena",
           "pose": "escuta",
-          "pausaS": 0.5,
+          "pausaS": 0.25,
           "junto": true
         },
         {
-          "ancora": "Vou apertar Rodar.",
+          "ancora": "Vou apertar Rodar de novo.",
           "alvo": "botao-rodar",
           "mecanismo": "contorno-progressivo",
-          "detalhe": "A mão toca em Rodar, o botão verde em cima do palco. O jogo liga. Tempo de ver: 0,5 s sem fala."
+          "detalhe": "A mão toca em Rodar, o botão verde em cima do palco. O jogo liga. Tempo de ver: 0,25 s sem fala."
         },
         {
-          "ancora": "Vai...",
-          "ocorrencia": 4,
+          "ancora": "Vai, vira, volta e vira!",
           "alvo": "helena",
           "pose": "escuta",
-          "pausaS": 0.5,
+          "pausaS": 1.8,
           "junto": true
         },
         {
-          "ancora": "Vai...",
-          "ocorrencia": 4,
+          "ancora": "Vai, vira, volta e vira!",
           "alvo": "peixe",
           "mecanismo": "mover",
-          "detalhe": "O peixe anda para a direita. Tempo de ver: 0,5 s sem fala."
-        },
-        {
-          "ancora": "vira...",
-          "ocorrencia": 3,
-          "alvo": "helena",
-          "pose": "escuta",
-          "pausaS": 0.5,
-          "junto": true
-        },
-        {
-          "ancora": "vira...",
-          "ocorrencia": 3,
-          "alvo": "peixe",
-          "mecanismo": "mover",
-          "detalhe": "O peixe se vira para a esquerda. Tempo de ver: 0,5 s sem fala."
-        },
-        {
-          "ancora": "volta...",
-          "ocorrencia": 5,
-          "alvo": "helena",
-          "pose": "escuta",
-          "pausaS": 0.5,
-          "junto": true
-        },
-        {
-          "ancora": "volta...",
-          "ocorrencia": 5,
-          "alvo": "peixe",
-          "mecanismo": "mover",
-          "detalhe": "O peixe anda para a esquerda, de frente. Tempo de ver: 0,5 s sem fala."
-        },
-        {
-          "ancora": "e vira!",
-          "alvo": "peixe",
-          "mecanismo": "mover",
-          "detalhe": "O peixe se vira para a direita e recomeça."
+          "detalhe": "O peixe nada, vira, volta de frente, vira outra vez e repete a sequência. Tempo de ver: 1,8 s sem fala."
         },
         {
           "ancora": "Agora é a sua vez!",
@@ -5373,7 +5321,7 @@
           "ancora": "O peixe se vira antes de voltar?",
           "alvo": "peixe",
           "mecanismo": "contorno-progressivo",
-          "detalhe": "O peixe virado para a esquerda, no meio da volta. Tempo de ver: 1,5 s sem fala."
+          "detalhe": "Em câmera lenta, o focinho vira para a esquerda antes da volta. Tempo de ver: 1,5 s sem fala."
         },
         {
           "ancora": "Toque em Verificar projeto.",
@@ -5388,7 +5336,7 @@
       "clipe": "criacao-de-jogos-explorador-a03-p05",
       "aula": 3,
       "titulo": "A música do final",
-      "duracaoEstimadaS": 112,
+      "duracaoEstimadaS": 114,
       "elenco": ["helena"],
       "cenario": "estudio-cena-viva",
       "objetos": [
@@ -5437,7 +5385,7 @@
           "alvo": "menu-de-notas"
         },
         {
-          "ancora": "Eu vou escolher o azul. No seu jogo, você escolhe a cor que achar mais bonita!",
+          "ancora": "Vou escolher o azul. Ouça como os dois sons ficam diferentes!",
           "plano": "detalhe",
           "alvo": "menu-de-notas"
         },
@@ -5451,7 +5399,7 @@
           "alvo": "botao-rodar"
         },
         {
-          "ancora": "Uma vez só! O que está dentro do Repetir acontece de novo. O que está fora acontece uma vez.",
+          "ancora": "Uma vez só! O que está dentro do Repetir acontece de novo. Os sinos vêm depois do Repetir. Por isso a gente só ouve a música no fim.",
           "plano": "detalhe",
           "alvo": "mesa"
         },
@@ -5557,10 +5505,17 @@
           "detalhe": "A mão toca no segundo sino. O menu abre, e cada sino ganha um contorno quando é falado."
         },
         {
-          "ancora": "Eu vou escolher o azul. No seu jogo, você escolhe a cor que achar mais bonita!",
+          "ancora": "Vou escolher o azul. Ouça como os dois sons ficam diferentes!",
+          "alvo": "helena",
+          "pose": "escuta",
+          "pausaS": 1.1,
+          "junto": true
+        },
+        {
+          "ancora": "Vou escolher o azul. Ouça como os dois sons ficam diferentes!",
           "alvo": "menu-de-notas",
           "mecanismo": "contorno-progressivo",
-          "detalhe": "A mão toca no sino azul. O menu fecha, e o bloco mostra o sino azul."
+          "detalhe": "A mão toca no sino azul. O menu fecha. O destaque passa do sino vermelho para o azul e escutamos as notas. Tempo de ver: 1,1 s sem fala."
         },
         {
           "ancora": "Os sinos ficaram do lado de fora do Repetir. Quantas vezes a música vai tocar?",
@@ -5582,14 +5537,14 @@
           "detalhe": "A mão toca em Rodar, o botão verde em cima do palco. O peixe vai e volta duas vezes. No fim, os dois sinos tocam. Tempo de ver: 5 s sem fala."
         },
         {
-          "ancora": "Uma vez só! O que está dentro do Repetir acontece de novo. O que está fora acontece uma vez.",
+          "ancora": "Uma vez só! O que está dentro do Repetir acontece de novo. Os sinos vêm depois do Repetir. Por isso a gente só ouve a música no fim.",
           "alvo": "helena",
           "pose": "escuta",
           "pausaS": 1.2,
           "junto": true
         },
         {
-          "ancora": "Uma vez só! O que está dentro do Repetir acontece de novo. O que está fora acontece uma vez.",
+          "ancora": "Uma vez só! O que está dentro do Repetir acontece de novo. Os sinos vêm depois do Repetir. Por isso a gente só ouve a música no fim.",
           "alvo": "mesa",
           "mecanismo": "contorno-progressivo",
           "detalhe": "Os blocos de dentro ganham um contorno e, depois, os dois sinos de fora. Tempo de ver: 1,2 s sem fala."
@@ -5634,14 +5589,14 @@
           "ancora": "Escolha outra cor: pode ser o azul, como o meu, ou o amarelo.",
           "alvo": "helena",
           "pose": "escuta",
-          "pausaS": 2.5,
+          "pausaS": 0.9,
           "junto": true
         },
         {
           "ancora": "Escolha outra cor: pode ser o azul, como o meu, ou o amarelo.",
           "alvo": "menu-de-notas",
           "mecanismo": "contorno-progressivo",
-          "detalhe": "A mão toca no azul, e o bloco muda. O amarelo aparece por um instante, sem a mão. Tempo de ver: 2,5 s sem fala."
+          "detalhe": "A mão toca no azul, e o bloco muda. As duas opções acendem antes da escolha. Tempo de ver: 0,9 s sem fala."
         },
         {
           "ancora": "Aperte Rodar, o botão verde, e escute.",
@@ -5682,14 +5637,17 @@
       "clipe": "criacao-de-jogos-explorador-a03-p06",
       "aula": 3,
       "titulo": "O nado do seu jeito",
-      "duracaoEstimadaS": 100,
-      "elenco": ["helena", "dede-crianca", "debinha-crianca"],
+      "duracaoEstimadaS": 125,
+      "elenco": ["helena"],
       "cenario": "estudio-cena-viva",
       "objetos": [
         "peixe",
         "numero-do-repetir",
         "botao-rodar",
         "mesa",
+        "gaveta-jeito",
+        "menu-de-poses",
+        "bloco-trocar-pose",
         "botao-enviar",
         "janela-do-envio",
         "pergunta-do-envio",
@@ -5698,7 +5656,7 @@
       ],
       "planos": [
         {
-          "ancora": "O seu peixe vai, vira, volta e toca uma música!",
+          "ancora": "O seu peixe vai, vira, volta e vira de novo. E a música só toca no fim!",
           "plano": "proximo",
           "alvo": "peixe"
         },
@@ -5727,9 +5685,34 @@
           "alvo": "peixe"
         },
         {
-          "ancora": "No seu jogo, você escolhe o que mudar: o número do Repetir, as casas do Andar ou a cor dos sinos.",
+          "ancora": "No seu jogo, você escolhe o que mudar: quantas voltas ele dá, quantas casas ele anda ou a cor de um sino.",
           "plano": "detalhe",
           "alvo": "mesa"
+        },
+        {
+          "ancora": "Na gaveta roxa, a da carinha, eu toco no Trocar pose.",
+          "plano": "detalhe",
+          "alvo": "gaveta-jeito"
+        },
+        {
+          "ancora": "Toco no peixinho do bloco e escolho o segundo desenho. Veja a cauda!",
+          "plano": "detalhe",
+          "alvo": "menu-de-poses"
+        },
+        {
+          "ancora": "Levo esse bloco para baixo do primeiro Andar.",
+          "plano": "detalhe",
+          "alvo": "bloco-trocar-pose"
+        },
+        {
+          "ancora": "Pego outro Trocar pose na gaveta roxa. Deixo o primeiro desenho e levo o bloco para baixo do segundo Andar.",
+          "plano": "detalhe",
+          "alvo": "bloco-trocar-pose"
+        },
+        {
+          "ancora": "Olhe a cauda quando o peixe vira!",
+          "plano": "detalhe",
+          "alvo": "botao-rodar"
         },
         {
           "ancora": "Agora é a sua vez!",
@@ -5773,7 +5756,7 @@
       ],
       "eventos": [
         {
-          "ancora": "O seu peixe vai, vira, volta e toca uma música!",
+          "ancora": "O seu peixe vai, vira, volta e vira de novo. E a música só toca no fim!",
           "alvo": "peixe",
           "mecanismo": "mover",
           "detalhe": "O Estúdio com o jogo inteiro. O peixe nada e toca os sinos."
@@ -5788,14 +5771,14 @@
           "ancora": "Eu toco nele e escolho o três.",
           "alvo": "helena",
           "pose": "escuta",
-          "pausaS": 2.5,
+          "pausaS": 0.7,
           "junto": true
         },
         {
           "ancora": "Eu toco nele e escolho o três.",
           "alvo": "numero-do-repetir",
           "mecanismo": "contorno-progressivo",
-          "detalhe": "A mão toca no número. O menu abre, ela toca no 3, e o bloco mostra o 3. Tempo de ver: 2,5 s sem fala."
+          "detalhe": "A mão toca no número. O menu abre, ela toca no 3, e o bloco mostra o 3. Tempo de ver: 0,7 s sem fala."
         },
         {
           "ancora": "Com o três, o que vai mudar no nado?",
@@ -5823,23 +5806,60 @@
           "detalhe": "O peixe parado na casa em que começou."
         },
         {
-          "ancora": "No seu jogo, você escolhe o que mudar: o número do Repetir, as casas do Andar ou a cor dos sinos.",
+          "ancora": "No seu jogo, você escolhe o que mudar: quantas voltas ele dá, quantas casas ele anda ou a cor de um sino.",
           "alvo": "helena",
           "pose": "escuta",
-          "pausaS": 2.5,
+          "pausaS": 0.7,
           "junto": true
         },
         {
-          "ancora": "No seu jogo, você escolhe o que mudar: o número do Repetir, as casas do Andar ou a cor dos sinos.",
+          "ancora": "No seu jogo, você escolhe o que mudar: quantas voltas ele dá, quantas casas ele anda ou a cor de um sino.",
           "alvo": "mesa",
           "mecanismo": "contorno-progressivo",
-          "detalhe": "O número do Repetir, o número do Andar e os sinos ganham um contorno, um de cada vez. Ninguém toca neles. Tempo de ver: 2,5 s sem fala."
+          "detalhe": "O número do Repetir, o número do Andar e os sinos ganham um contorno, um de cada vez. Ninguém toca neles. Tempo de ver: 0,7 s sem fala."
+        },
+        {
+          "ancora": "Na gaveta roxa, a da carinha, eu toco no Trocar pose.",
+          "alvo": "gaveta-jeito",
+          "mecanismo": "contorno-progressivo",
+          "detalhe": "A mão toca na gaveta roxa, Jeito, na coluna da esquerda. A figura dela (carinha) ganha um contorno, e a gaveta abre e mostra os blocos."
+        },
+        {
+          "ancora": "Toco no peixinho do bloco e escolho o segundo desenho. Veja a cauda!",
+          "alvo": "menu-de-poses",
+          "mecanismo": "contorno-progressivo",
+          "detalhe": "A mão toca no peixe e compara as duas poses antes de escolher a segunda."
+        },
+        {
+          "ancora": "Levo esse bloco para baixo do primeiro Andar.",
+          "alvo": "bloco-trocar-pose",
+          "mecanismo": "contorno-progressivo",
+          "detalhe": "A mão arrasta o bloco e solta entre o primeiro Andar e o Virar."
+        },
+        {
+          "ancora": "Pego outro Trocar pose na gaveta roxa. Deixo o primeiro desenho e levo o bloco para baixo do segundo Andar.",
+          "alvo": "bloco-trocar-pose",
+          "mecanismo": "contorno-progressivo",
+          "detalhe": "A mão pega outro bloco e o arrasta para depois do segundo Andar."
+        },
+        {
+          "ancora": "Olhe a cauda quando o peixe vira!",
+          "alvo": "helena",
+          "pose": "escuta",
+          "pausaS": 5.5,
+          "junto": true
+        },
+        {
+          "ancora": "Olhe a cauda quando o peixe vira!",
+          "alvo": "botao-rodar",
+          "mecanismo": "contorno-progressivo",
+          "detalhe": "A mão toca em Rodar, o botão verde em cima do palco. O palco bem de perto. A cada virada, o peixe muda de pose. Tempo de ver: 5,5 s sem fala."
         },
         {
           "ancora": "Agora é a sua vez!",
           "alvo": "mesa",
           "mecanismo": "contorno-progressivo",
-          "detalhe": "O número do Repetir volta para o 2."
+          "detalhe": "A mesa volta ao começo da parte, sem os dois Trocar pose e com o número 2."
         },
         {
           "ancora": "Escolha o que você quer mudar.",
@@ -5902,25 +5922,15 @@
           "ancora": "Este nado quem criou foi você!",
           "alvo": "helena",
           "pose": "comemorar"
-        },
-        {
-          "ancora": "Este nado quem criou foi você!",
-          "alvo": "dede-crianca",
-          "pose": "comemorar"
-        },
-        {
-          "ancora": "Este nado quem criou foi você!",
-          "alvo": "debinha-crianca",
-          "pose": "comemorar"
         }
       ],
-      "terminaEm": "a Helena, o Dedé e a Debinha comemorando, de frente para a câmera"
+      "terminaEm": "Helena comemora de frente para a câmera"
     },
     {
       "clipe": "criacao-de-jogos-explorador-a04-p01",
       "aula": 4,
       "titulo": "O número que sobe e desce",
-      "duracaoEstimadaS": 49,
+      "duracaoEstimadaS": 56,
       "elenco": ["helena", "zappy", "dede-crianca"],
       "cenario": "patio-do-clube",
       "objetos": [
@@ -5953,7 +5963,7 @@
           "plano": "conjunto"
         },
         {
-          "ancora": "O Dedé vai jogar três bolas na cesta. Cada acerto vale uma estrela de papel.",
+          "ancora": "O Dedé vai jogar três bolas na cesta. Cada acerto vale uma estrela de papel. Se errar, ele devolve uma.",
           "plano": "conjunto"
         },
         {
@@ -5965,11 +5975,11 @@
           "plano": "conjunto"
         },
         {
-          "ancora": "Errou a terceira. Quando erra, ele devolve uma estrela.",
+          "ancora": "A terceira passou do lado! Agora ele precisa devolver uma.",
           "plano": "conjunto"
         },
         {
-          "ancora": "Com quantas ele ficou?",
+          "ancora": "Com quantas estrelas ele vai ficar?",
           "plano": "conjunto"
         },
         {
@@ -5987,7 +5997,12 @@
           "alvo": "botao-rodar"
         },
         {
-          "ancora": "Depois, toque na estrela e no pássaro e olhe o placar.",
+          "ancora": "Toque na estrela. Olha o placar subindo!",
+          "plano": "detalhe",
+          "alvo": "palco-praia"
+        },
+        {
+          "ancora": "Agora, toque no pássaro. Desceu! Sua vez de tentar juntar três estrelas!",
           "plano": "detalhe",
           "alvo": "palco-praia"
         }
@@ -6037,12 +6052,12 @@
           "pausaS": 1
         },
         {
-          "ancora": "O Dedé vai jogar três bolas na cesta. Cada acerto vale uma estrela de papel.",
+          "ancora": "O Dedé vai jogar três bolas na cesta. Cada acerto vale uma estrela de papel. Se errar, ele devolve uma.",
           "alvo": "dede-crianca",
           "pose": "apresentar"
         },
         {
-          "ancora": "O Dedé vai jogar três bolas na cesta. Cada acerto vale uma estrela de papel.",
+          "ancora": "O Dedé vai jogar três bolas na cesta. Cada acerto vale uma estrela de papel. Se errar, ele devolve uma.",
           "alvo": "mural-de-estrelas",
           "mecanismo": "contorno-progressivo",
           "detalhe": "O Dedé com três bolas, na frente da cesta. Um mural com três lugares vazios."
@@ -6070,18 +6085,18 @@
           "detalhe": "A segunda bola entra, e a segunda estrela gruda."
         },
         {
-          "ancora": "Errou a terceira. Quando erra, ele devolve uma estrela.",
+          "ancora": "A terceira passou do lado! Agora ele precisa devolver uma.",
           "alvo": "dede-crianca",
           "pose": "surpresa"
         },
         {
-          "ancora": "Errou a terceira. Quando erra, ele devolve uma estrela.",
+          "ancora": "A terceira passou do lado! Agora ele precisa devolver uma.",
           "alvo": "estrela-que-sai",
           "mecanismo": "mover",
-          "detalhe": "A bola passa ao lado da cesta. Uma estrela sai do mural, mas o lugar dela continua desenhado."
+          "detalhe": "A bola passa ao lado da cesta. As duas estrelas ficam no mural até a criança responder."
         },
         {
-          "ancora": "Com quantas ele ficou?",
+          "ancora": "Com quantas estrelas ele vai ficar?",
           "alvo": "helena",
           "pose": "escuta",
           "pausaS": 3
@@ -6095,7 +6110,7 @@
           "ancora": "Com uma! Ele tinha duas e devolveu uma.",
           "alvo": "mural-de-estrelas",
           "mecanismo": "contorno-progressivo",
-          "detalhe": "A estrela que ficou ganha um contorno."
+          "detalhe": "Uma estrela sai do mural. A estrela que ficou ganha um contorno."
         },
         {
           "ancora": "O placar do jogo faz a mesma conta.",
@@ -6117,10 +6132,16 @@
           "detalhe": "A mão toca na bandeira verde, em cima do palco. Tempo de ver: 1,5 s sem fala."
         },
         {
-          "ancora": "Depois, toque na estrela e no pássaro e olhe o placar.",
+          "ancora": "Toque na estrela. Olha o placar subindo!",
           "alvo": "palco-praia",
           "mecanismo": "contorno-progressivo",
-          "detalhe": "A mão toca na estrela, e o placar sobe. Toca no pássaro, e ele desce."
+          "detalhe": "A mão toca na estrela e o placar sobe."
+        },
+        {
+          "ancora": "Agora, toque no pássaro. Desceu! Sua vez de tentar juntar três estrelas!",
+          "alvo": "palco-praia",
+          "mecanismo": "contorno-progressivo",
+          "detalhe": "A mão toca no pássaro. O placar desce e a bandeira volta a ficar em destaque."
         }
       ],
       "terminaEm": "o placar vazio e o contorno em Rodar"
@@ -6129,7 +6150,7 @@
       "clipe": "criacao-de-jogos-explorador-a04-p02",
       "aula": 4,
       "titulo": "Mais uma estrela",
-      "duracaoEstimadaS": 104,
+      "duracaoEstimadaS": 99,
       "elenco": ["helena"],
       "cenario": "estudio-cena-viva",
       "objetos": [
@@ -6304,16 +6325,9 @@
         },
         {
           "ancora": "Ele põe estrelas no placar. O número diz quantas. Ele veio com o um: põe uma.",
-          "alvo": "helena",
-          "pose": "escuta",
-          "pausaS": 2.5,
-          "junto": true
-        },
-        {
-          "ancora": "Ele põe estrelas no placar. O número diz quantas. Ele veio com o um: põe uma.",
           "alvo": "gaveta-cena",
           "mecanismo": "contorno-progressivo",
-          "detalhe": "Dentro do bloco Mais estrelas, na gaveta, o número 1 ganha um contorno. Tempo de ver: 2,5 s sem fala."
+          "detalhe": "Dentro do bloco Mais estrelas, na gaveta, o número 1 ganha um contorno."
         },
         {
           "ancora": "Eu toco no bloco, e ele encaixa embaixo do Ao tocar.",
@@ -6330,16 +6344,9 @@
         },
         {
           "ancora": "Eu aperto Rodar, o botão verde com a bandeira, em cima do jogo.",
-          "alvo": "helena",
-          "pose": "escuta",
-          "pausaS": 1.5,
-          "junto": true
-        },
-        {
-          "ancora": "Eu aperto Rodar, o botão verde com a bandeira, em cima do jogo.",
           "alvo": "botao-rodar",
           "mecanismo": "contorno-progressivo",
-          "detalhe": "A mão toca em Rodar, o botão verde em cima do palco. O jogo liga, com o placar vazio. Tempo de ver: 1,5 s sem fala."
+          "detalhe": "A mão toca em Rodar, o botão verde em cima do palco. O jogo liga, com o placar vazio."
         },
         {
           "ancora": "Se eu tocar duas vezes na estrela, como o placar vai ficar?",
@@ -6349,16 +6356,9 @@
         },
         {
           "ancora": "Um toque: uma estrela.",
-          "alvo": "helena",
-          "pose": "escuta",
-          "pausaS": 1,
-          "junto": true
-        },
-        {
-          "ancora": "Um toque: uma estrela.",
           "alvo": "placar-de-estrelas",
           "mecanismo": "mover",
-          "detalhe": "A mão toca na estrela do palco. Uma estrela do placar acende. Tempo de ver: 1 s sem fala."
+          "detalhe": "A mão toca na estrela do palco. Uma estrela do placar acende."
         },
         {
           "ancora": "Outro toque: duas!",
@@ -6447,7 +6447,7 @@
       "clipe": "criacao-de-jogos-explorador-a04-p03",
       "aula": 4,
       "titulo": "O pássaro pega uma",
-      "duracaoEstimadaS": 99,
+      "duracaoEstimadaS": 101,
       "elenco": ["helena", "debinha-crianca"],
       "cenario": "estudio-cena-viva",
       "objetos": [
@@ -6464,7 +6464,7 @@
       ],
       "planos": [
         {
-          "ancora": "O nosso placar só sobe. Assim, ganhar fica fácil demais!",
+          "ancora": "Até aqui, cada toque na estrela faz o placar subir. Assim, ganhar fica fácil demais!",
           "plano": "proximo",
           "alvo": "placar-de-estrelas"
         },
@@ -6518,7 +6518,7 @@
           "alvo": "botao-rodar"
         },
         {
-          "ancora": "Toco na estrela uma, duas vezes. Tenho duas estrelas.",
+          "ancora": "Toco na estrela uma vez. Mais uma. Agora tenho duas estrelas.",
           "plano": "proximo",
           "alvo": "placar-de-estrelas"
         },
@@ -6589,7 +6589,7 @@
       ],
       "eventos": [
         {
-          "ancora": "O nosso placar só sobe. Assim, ganhar fica fácil demais!",
+          "ancora": "Até aqui, cada toque na estrela faz o placar subir. Assim, ganhar fica fácil demais!",
           "alvo": "placar-de-estrelas",
           "mecanismo": "mover",
           "detalhe": "O Estúdio com os blocos da estrela. Três toques, e o placar se enche."
@@ -6668,7 +6668,7 @@
           "detalhe": "A mão toca em Rodar, o botão verde em cima do palco. O jogo liga, com o placar vazio. Tempo de ver: 1 s sem fala."
         },
         {
-          "ancora": "Toco na estrela uma, duas vezes. Tenho duas estrelas.",
+          "ancora": "Toco na estrela uma vez. Mais uma. Agora tenho duas estrelas.",
           "alvo": "placar-de-estrelas",
           "mecanismo": "mover",
           "detalhe": "A mão toca duas vezes na estrela do palco. Duas estrelas do placar acendem."

@@ -3,20 +3,21 @@
 import {
   type ActivityAttemptCard,
   ActivityAttemptCardSchema,
-  type LearnerLibraryAccessSchema,
-} from '@sistemazero/core/activity-attempts'
+} from '@sistemazero/core/activity-attempts/card'
+import type { LearnerLibraryAccessSchema } from '@sistemazero/core/activity-attempts/catalogue-page'
 import type { LearnerActivityContent } from '@sistemazero/core/activity-library'
-import { EsperaDoSimulado } from '@sistemazero/member-shell/components/activity-library/explorador-simulado/simulado-do-explorador'
+
 import {
   proximaProva,
   rotuloDaProxima,
 } from '@sistemazero/member-shell/components/activity-library/outra-prova'
 import { EsperaDaFaixa } from '@sistemazero/member-shell/components/estados/estados-da-faixa'
+import { readSheet, useLearningEntry } from '@sistemazero/member-shell/components/learning-entry'
 import { sessionFetch as fetch } from '@sistemazero/member-shell/lib/session-fetch'
+import dynamic from 'next/dynamic'
 import { useRouter } from 'next/navigation'
 import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react'
 import { FichaDaAtividade } from '@/components/kids/bibliotecas/ficha-da-atividade'
-import { VilaSheet } from '@/components/kids/explorador/vila'
 import { vilaGame } from '@/components/kids/explorador/vila-progress'
 import {
   enderecoDaTentativa,
@@ -28,8 +29,25 @@ import { mecanicaDoJogo } from '@/components/kids/jogos/na-trilha'
 import { KidsBand } from '@/components/kids/kids-band'
 import { AltoDaPagina } from '@/components/kids/moldura/alto-da-pagina'
 import { AtividadeNaoAbriu } from '@/components/kids/moldura/nao-abriu'
-import { faixaDoSimuladoNaTela } from '@/components/kids/simulado/faixa'
-import { SimuladoNaFicha } from '@/components/kids/simulado/tela'
+import type { faixaDoSimuladoNaTela } from '@/components/kids/simulado/faixa'
+
+// Cada faixa só baixa o que a atividade aberta usa.
+const loading = () => <EsperaDaFaixa ferramenta="atividade" />
+const EsperaDoSimulado = dynamic(
+  () =>
+    import(
+      '@sistemazero/member-shell/components/activity-library/explorador-simulado/simulado-do-explorador'
+    ).then((m) => m.EsperaDoSimulado),
+  { loading },
+)
+const VilaSheet = dynamic(
+  () => import('@/components/kids/explorador/vila').then((m) => m.VilaSheet),
+  { loading },
+)
+const SimuladoNaFicha = dynamic(
+  () => import('@/components/kids/simulado/tela').then((m) => m.SimuladoNaFicha),
+  { loading },
+)
 
 type Sheet = {
   activityId: string
@@ -41,6 +59,7 @@ type Sheet = {
   content: LearnerActivityContent
 }
 type HomeData = {
+  faixaDaProva: ReturnType<typeof faixaDoSimuladoNaTela> | null
   attempts: {
     attemptId: string
     activityId: string
@@ -61,6 +80,8 @@ export function ActivitySheet(props: {
   from?: string
 }) {
   const router = useRouter()
+  const entry = useLearningEntry()
+  const reading = useRef<AbortController | null>(null)
   const sequence = useRef(0)
   const origin = origemDaAtividade(props.from)
   const scope = `${props.subjectKey}:${props.activityId}:${props.revisionId}:${props.libraryId}:${props.initialVariantId ?? ''}:${origin ?? ''}`
@@ -113,6 +134,9 @@ export function ActivitySheet(props: {
 
   const load = useCallback(async () => {
     const ticket = ++sequence.current
+    reading.current?.abort()
+    const controller = new AbortController()
+    reading.current = controller
     setRead((old) =>
       old.scope === scope
         ? { ...old, failure: null }
@@ -123,37 +147,55 @@ export function ActivitySheet(props: {
         setRead({ scope, sheet: null, home: null, failure: { motivo } })
     }
     try {
-      const query = variantId ? `?variantId=${variantId}` : ''
-      const [sheetResponse, attemptsResponse] = await Promise.all([
-        fetch(`/api/bibliotecas/fichas/${props.activityId}/${props.revisionId}${query}`, {
-          cache: 'no-store',
-        }),
-        // Com `history`, vêm também as entregas, da mais nova para a mais antiga.
-        fetch(`/api/bibliotecas/tentativas?activityId=${props.activityId}&history=true`, {
-          cache: 'no-store',
-        }),
-      ])
+      const target = {
+        activityId: props.activityId,
+        revisionId: props.revisionId,
+        libraryId: props.libraryId,
+        variantId,
+      }
+      const [sheetResponse, attemptsResponse] = await (entry?.sheet(
+        target,
+        props.subjectKey,
+        controller.signal,
+      ) ?? readSheet(target, controller.signal))
       const sheetBody = (await sheetResponse.json().catch(() => null)) as
         | (Sheet & { error?: { message?: string } })
         | null
       if (!sheetResponse.ok || !sheetBody?.content) return falhou(sheetBody?.error?.message ?? null)
       if (!attemptsResponse.ok) return falhou(null)
-      const attempts = ActivityAttemptCardSchema.array().parse(await attemptsResponse.json())
+      // As regras dos simulados só entram na ficha de uma avaliação.
+      const [historico, simulado] = await Promise.all([
+        attemptsResponse.json(),
+        sheetBody.content.interactionPolicy?.mode === 'assessment'
+          ? import('@/components/kids/simulado/faixa')
+          : null,
+      ])
+      const attempts = ActivityAttemptCardSchema.array().parse(historico)
+      const faixaDaProva = simulado?.faixaDoSimuladoNaTela(sheetBody.content) ?? null
       if (
         !current.current.mounted ||
         ticket !== sequence.current ||
         current.current.scope !== scope
       )
         return
-      setRead({ scope, sheet: sheetBody, home: { attempts }, failure: null })
+      setRead({ scope, sheet: sheetBody, home: { attempts, faixaDaProva }, failure: null })
     } catch {
       falhou(null)
     }
-  }, [scope, props.activityId, props.revisionId, variantId])
+  }, [
+    scope,
+    props.activityId,
+    props.revisionId,
+    variantId,
+    props.libraryId,
+    props.subjectKey,
+    entry,
+  ])
   useEffect(() => {
     void load()
     return () => {
       sequence.current++
+      reading.current?.abort()
     }
   }, [load])
 
@@ -181,6 +223,16 @@ export function ActivitySheet(props: {
   const content = sheet.content
   const variantPending = variantId !== null && content.variantId !== variantId
 
+  function openAttempt(id: string, level?: number) {
+    entry?.startAttempt(id, async (signal) => {
+      const { createActivityPlayerApi } = await import(
+        '@sistemazero/member-shell/components/activity-library/activity-player-api'
+      )
+      return createActivityPlayerApi('/api/bibliotecas').get(id, signal)
+    })
+    router.push(enderecoDaTentativa(id, origin, level))
+  }
+
   async function start(level?: number, forma = variantPending ? null : content.variantId) {
     if (!license || !forma || !current.current.mounted || current.current.scope !== scope) return
     const epoch = ++current.current.epoch,
@@ -194,6 +246,9 @@ export function ActivitySheet(props: {
       !request.signal.aborted
     setMutation({ scope, busy: true, message: null })
     try {
+      // Só a partida usa os validadores dos laboratórios. Carregá-los junto com
+      // o POST. Se o pacote faltar, abrir pelo id e reler, sem repetir o POST.
+      const schemas = import('@sistemazero/core/activity-attempts').catch(() => null)
       const response = await fetch('/api/bibliotecas/tentativas', {
         method: 'POST',
         signal: request.signal,
@@ -212,6 +267,20 @@ export function ActivitySheet(props: {
       if (!isCurrent()) return
       if (!response.ok || !body?.attempt)
         throw new Error(body?.error?.message ?? 'Não deu para começar agora.')
+      // O POST já entrega a visão autorizada, com validação do BFF. Uma resposta
+      // parcial (ou de outra revisão) continua exigindo a leitura de entrada.
+      const created = (await schemas)?.ActivityPlayerViewSchema.safeParse(body)
+      if (!isCurrent()) return
+      if (
+        created?.success &&
+        created.data.attempt.activityId === props.activityId &&
+        created.data.attempt.revisionId === props.revisionId &&
+        created.data.attempt.libraryId === props.libraryId &&
+        created.data.attempt.variantId === forma
+      ) {
+        const initial = created.data
+        entry?.startAttempt(initial.attempt.id, () => Promise.resolve(initial))
+      }
       router.push(enderecoDaTentativa(body.attempt.id, origin, level))
     } catch (error) {
       if (isCurrent())
@@ -233,7 +302,7 @@ export function ActivitySheet(props: {
   // a prova entregue abre o resultado (uma tentativa só conta). Começar abre a primeira forma da
   // prova. Depois da entrega, o segundo botão abre a mesma prova ("Fazer de novo") ou a outra ("Fazer
   // outra prova").
-  const faixaDaProva = faixaDoSimuladoNaTela(content)
+  const { faixaDaProva } = home
   if (faixaDaProva) {
     const podeComecar = !!license && !sheet.withdrawn
     // Com uma prova aberta, o topo diz o nome dela, que pode ser a segunda forma.
@@ -252,12 +321,12 @@ export function ActivitySheet(props: {
     const acao = open
       ? {
           rotulo: 'Continuar',
-          onClick: () => router.push(enderecoDaTentativa(open.attemptId, origin, 0)),
+          onClick: () => openAttempt(open.attemptId, 0),
         }
       : entregue
         ? {
             rotulo: 'Ver o resultado',
-            onClick: () => router.push(enderecoDaTentativa(entregue.attemptId, origin)),
+            onClick: () => openAttempt(entregue.attemptId),
           }
         : podeComecar
           ? {
@@ -304,9 +373,7 @@ export function ActivitySheet(props: {
             ? 'Esta missão não está disponível agora. Volte ao mapa.'
             : null)
         }
-        start={(level) =>
-          open ? router.push(enderecoDaTentativa(open.attemptId, origin, level)) : void start(level)
-        }
+        start={(level) => (open ? openAttempt(open.attemptId, level) : void start(level))}
       />
     )
   // Os jogos em que cada rodada é uma etapa abrem com a telinha "Veja como joga" e o "Vamos!".
@@ -323,7 +390,7 @@ export function ActivitySheet(props: {
           tipo: 'continuar',
           tentativa: open.attemptId,
           aoRecomecar: (id) => router.replace(enderecoDaTentativa(id, origin)),
-          onClick: () => router.push(enderecoDaTentativa(open.attemptId, origin)),
+          onClick: () => openAttempt(open.attemptId),
         }
       : sheet.withdrawn
         ? { tipo: 'mudou' }
@@ -364,7 +431,7 @@ export function ActivitySheet(props: {
         open
           ? {
               tipo: 'continuar',
-              onClick: () => router.push(enderecoDaTentativa(open.attemptId, origin)),
+              onClick: () => openAttempt(open.attemptId),
             }
           : sheet.withdrawn
             ? { tipo: 'mudou' }

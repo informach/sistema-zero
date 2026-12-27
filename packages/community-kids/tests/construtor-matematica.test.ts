@@ -92,12 +92,16 @@ test('os 25 jogos cobrem as 137 etapas uma vez e a montagem é conferida pelo av
             attempt: { activityId: cases[n]!.id },
             content: variant,
           } as unknown as ActivityPlayerView
-          const state = answerState(view, {
-            id: n,
-            answer: n === 0 ? '12' : 'Contar de 5 em 5: 5, 10, 15, 20',
-            pieces: [[0, 1, 3, 4, 10], [9], [2, 5, 6, 7, 8, 11]],
-            helped: false,
-          })
+          const state = answerState(
+            view,
+            {
+              id: n,
+              answer: n === 0 ? '12' : 'Contar de 5 em 5: 5, 10, 15, 20',
+              pieces: [[0, 1, 3, 4, 10], [9], [2, 5, 6, 7, 8, 11]],
+              helped: false,
+            },
+            cases,
+          )
           expect(evaluateActivityInteraction(step.workspace.interaction, state).result).toBe(
             'passed',
           )

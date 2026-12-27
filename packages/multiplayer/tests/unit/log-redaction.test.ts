@@ -85,6 +85,22 @@ describe('redação dos registros (MP-55)', () => {
     expect(JSON.stringify(out)).not.toContain('senha')
   })
 
+  test('o SHA do commit (público, do GitHub) sai no campo commit; 40 hex em outro campo, não', () => {
+    // A conferência do deploy (MP-59, `infraestrutura.md`) lê o `commit` do `app.started`.
+    const sha = '30bd0702bf3f0c1b2a4d5e6f708192a3b4c5d6e7'
+    expect(redactLogDetails({ commit: sha, release: 'deploy-1' })).toEqual({
+      commit: sha,
+      release: 'deploy-1',
+    })
+    // A exceção é estreita: só o campo `commit`, só o SHA de 40 hexadecimais minúsculos.
+    expect(redactLogDetails({ secretCommit: sha })?.secretCommit).toBe(REDACTED)
+    expect(redactLogDetails({ value: sha })?.value).toBe(REDACTED)
+    expect(redactLogDetails({ commit: newInvitationCode() })?.commit).toBe(REDACTED)
+    expect(redactLogDetails({ commit: sha.toUpperCase() })?.commit).toBe(REDACTED)
+    expect(redactLogDetails({ commit: `${sha}0` })?.commit).toBe(REDACTED)
+    expect(redactLogDetails({ nested: { commit: sha } })).toEqual({ nested: { commit: sha } })
+  })
+
   test('texto longo, objeto fundo e lista enorme são cortados sem quebrar', () => {
     let deep: Record<string, unknown> = { leaf: 1 }
     for (let index = 0; index < 10; index++) deep = { inner: deep }

@@ -1,18 +1,16 @@
 import type { ActivityPlayerView } from '@sistemazero/core/activity-attempts'
 import {
-  VILA_AVANCADO,
-  VILA_INTERMEDIARIO,
-  VILA_MISSOES,
+  missoesDaVila,
   type VilaTier,
   vilaTitle,
-} from '@sistemazero/core/activity-games/vila'
+} from '@sistemazero/core/activity-games/vila-regras'
 import type { LearnerActivityContent } from '@sistemazero/core/activity-library'
 import type { VilaProgress } from '@sistemazero/member-shell/components/activity-library/games/vila/screen'
 
 const NIVEIS = [
-  ['basico', VILA_MISSOES],
-  ['intermediario', VILA_INTERMEDIARIO],
-  ['avancado', VILA_AVANCADO],
+  ['basico', missoesDaVila.basico],
+  ['intermediario', missoesDaVila.intermediario],
+  ['avancado', missoesDaVila.avancado],
 ] as const
 // O nome da missão vale com e sem o "· Vila das Moedas": o cadastro antigo repetia o nome da
 // biblioteca em cada missão, e nenhum nome se repete entre os três níveis.
