@@ -16,7 +16,7 @@
       "tipo": "biblioteca",
       "slug": "matematica-construtor-basico",
       "dificuldade": "basic",
-      "atividades": 120,
+      "atividades": 134,
       "criterio": "Acerto com apoio é registro de aprendizagem; conferir também outro caso sem pista, com apoios de acesso preservados."
     },
     {
@@ -24,7 +24,7 @@
       "tipo": "biblioteca",
       "slug": "matematica-construtor-intermediario",
       "dificuldade": "intermediate",
-      "atividades": 162,
+      "atividades": 176,
       "criterio": "Acerto com apoio é registro de aprendizagem; conferir também outro caso sem pista, com apoios de acesso preservados."
     },
     {
@@ -32,7 +32,7 @@
       "tipo": "biblioteca",
       "slug": "matematica-construtor-avancado",
       "dificuldade": "advanced",
-      "atividades": 77,
+      "atividades": 91,
       "criterio": "Acerto com apoio é registro de aprendizagem; conferir também outro caso sem pista, com apoios de acesso preservados."
     },
     {

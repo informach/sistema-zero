@@ -10,7 +10,7 @@ export const MIRIM_2_FASE_2: ProvaDoConstrutor = {
   questoes: [
     {
       tema: 'Converter horas, dias e escalas',
-      aula: 2,
+      aula: 41,
       treino: { nivel: 'intermediario', jogo: 22, caso: 'tempo-e-medidas-2#7' },
       enunciado:
         'Uma viagem de navio durou 3 dias e 5 horas. Quantas horas a viagem durou ao todo?',
@@ -34,7 +34,7 @@ export const MIRIM_2_FASE_2: ProvaDoConstrutor = {
     },
     {
       tema: 'Trocas na conta de somar e subtrair',
-      aula: 19,
+      aula: 4,
       treino: {
         nivel: 'intermediario',
         jogo: 20,
@@ -62,7 +62,7 @@ export const MIRIM_2_FASE_2: ProvaDoConstrutor = {
     },
     {
       tema: 'Multiplicar decompondo',
-      aula: 20,
+      aula: 6,
       treino: { nivel: 'basico', jogo: 20, caso: 'mo.construtor.multiplicar-decompor.basic.3' },
       enunciado:
         'No teatro há 23 fileiras com 46 cadeiras em cada uma. Quantas cadeiras há no teatro?',
@@ -86,7 +86,7 @@ export const MIRIM_2_FASE_2: ProvaDoConstrutor = {
     },
     {
       tema: 'A unidade de medida importa',
-      aula: 22,
+      aula: 36,
       treino: { nivel: 'intermediario', jogo: 24, caso: 'tempo-e-medidas-5#1' },
       enunciado:
         'Uma saca com 5 kg de arroz vai ser dividida em pacotes de 250 g. Quantos pacotes dá para encher?',
@@ -114,8 +114,8 @@ export const MIRIM_2_FASE_2: ProvaDoConstrutor = {
     },
     {
       tema: 'Escolher a operação e conferir',
-      aula: 18,
-      treino: { nivel: 'intermediario', jogo: 2, caso: 'balancas-4#5' },
+      aula: 9,
+      treino: { nivel: 'intermediario', jogo: 27, caso: 'mo.construtor.jogo.intermediate.27#3' },
       enunciado:
         'O álbum tem 240 figurinhas. Debinha já colou 96. Cada pacote traz 6 figurinhas, e nenhuma sai repetida. Quantos pacotes faltam para completar o álbum?',
       figura: {
@@ -142,7 +142,7 @@ export const MIRIM_2_FASE_2: ProvaDoConstrutor = {
     },
     {
       tema: 'Pistas e um contraexemplo',
-      aula: 12,
+      aula: 40,
       treino: { nivel: 'avancado', jogo: 25, caso: 'mo.construtor.area.advanced.1' },
       enunciado:
         'Dedé disse: “Todo número de dois algarismos cujos algarismos somam 9 é ímpar.” Qual é o menor número que mostra que ele errou?',
@@ -173,7 +173,7 @@ export const MIRIM_2_FASE_2: ProvaDoConstrutor = {
     },
     {
       tema: 'O número escondido no código',
-      aula: 17,
+      aula: 14,
       treino: { nivel: 'intermediario', jogo: 3, caso: 'balancas-5#6' },
       enunciado: 'Figuras iguais valem números iguais. Olhe as três contas. Quanto vale o sol?',
       figura: {
@@ -195,39 +195,39 @@ export const MIRIM_2_FASE_2: ProvaDoConstrutor = {
       },
     },
     {
-      tema: 'Lados, cantos e polígonos',
-      aula: 25,
-      treino: { nivel: 'basico', jogo: 25, caso: 'mo.construtor.poligonos.basic.3' },
+      tema: 'Quanto a temperatura mudou no dia',
+      aula: 44,
+      treino: { nivel: 'avancado', jogo: 39, caso: 'mo.construtor.jogo.advanced.39#3' },
       enunciado:
-        'Uma diagonal liga dois cantos que não são vizinhos. Quantas diagonais tem um hexágono, o polígono de 6 lados?',
+        'Na quinta, a temperatura mudou o dobro do que mudou na terça. Qual foi a temperatura máxima da quinta?',
       figura: {
-        desenho: 'co2-poligono',
-        titulo: 'O hexágono',
+        desenho: 'cano-temperaturas',
+        titulo: 'O tempo na semana',
         descricao:
-          'Um hexágono com os 6 cantos marcados e uma diagonal tracejada de exemplo. Ao lado, a pergunta: quantas diagonais.',
+          'Um quadro com a máxima e a mínima de quatro dias. Segunda: máxima 22 graus, mínima 14. Terça: 19 e 13. Quarta: 27 e 16. Quinta: máxima com ponto de interrogação, mínima 11.',
         valores: {
-          lados: 6,
-          diagonais: [[0, 2]],
-          legenda: 'tracejada:',
-          legenda2: 'uma diagonal',
-          pergunta: 'diagonais: ?',
+          titulo: 'O tempo na semana',
+          dias: ['segunda', 'terça', 'quarta', 'quinta'],
+          maximas: [22, 19, 27, '?'],
+          minimas: [14, 13, 16, 11],
+          legenda: 'mudança do dia: da mínima até a máxima',
         },
       },
       comoPensar:
-        'De cada canto saem 3 diagonais: ele não se liga a si mesmo nem aos 2 vizinhos. São 6 cantos com 3 cada, 18, mas assim cada diagonal foi contada pelas duas pontas: 18 dividido por 2 dá 9.',
-      alternativas: ['6', '18', '9', '3', '15'],
+        'Na terça, a temperatura foi de 13 a 19 graus: mudou 6. Na quinta mudou o dobro: 12 graus. Ela começou em 11, e 11 + 12 = 23 graus.',
+      alternativas: ['17 °C', '38 °C', '23 °C', '22 °C', '12 °C'],
       certa: 2,
       porques: {
-        '0': '6 são os lados: eles ligam cantos vizinhos.',
-        '1': 'Contou 3 por canto, mas assim cada diagonal entrou duas vezes, uma por ponta.',
-        '3': '3 são só as diagonais que saem de um canto.',
-        '4': 'Você contou também os seis lados. Diagonais ligam apenas cantos que não são vizinhos.',
+        '0': 'Usou a mesma mudança da terça, 6 graus. Na quinta mudou o dobro.',
+        '1': 'Dobrou a máxima da terça. O dobro é da mudança, não da temperatura.',
+        '3': 'Dobrou a mínima da quinta. O dobro é da mudança da terça.',
+        '4': '12 graus é quanto a temperatura mudou. Falta somar com a mínima.',
       },
     },
     {
       tema: 'Frações equivalentes na reta',
-      aula: 4,
-      treino: { nivel: 'intermediario', jogo: 23, caso: 'mo.construtor.regua.intermediate.3' },
+      aula: 17,
+      treino: { nivel: 'basico', jogo: 28, caso: 'mo.construtor.jogo.basic.28#1' },
       enunciado:
         'A reta de 0 a 1 está dividida em 12 partes iguais. Contando a partir do 0, em qual tracinho fica o ¾?',
       figura: {
@@ -250,7 +250,7 @@ export const MIRIM_2_FASE_2: ProvaDoConstrutor = {
     },
     {
       tema: 'Partilha com o dobro, em barras',
-      aula: 5,
+      aula: 24,
       treino: { nivel: 'intermediario', jogo: 3, caso: 'mo.construtor.igualdade.intermediate.2' },
       enunciado:
         'Debinha, Dedé e Helena dividiram 140 figurinhas. Dedé ficou com o dobro de Debinha. Helena ficou com 20 a mais que Dedé. Quantas ficaram com Helena?',
@@ -279,7 +279,7 @@ export const MIRIM_2_FASE_2: ProvaDoConstrutor = {
     },
     {
       tema: 'O que se conserva ao girar e espelhar',
-      aula: 7,
+      aula: 33,
       treino: { nivel: 'intermediario', jogo: 12, caso: 'orientacao-espacial-3#7' },
       enunciado:
         'O cartão mostra 1986 com algarismos de relógio digital. Debinha gira o cartão meia volta. O traço do 1 continua valendo 1. Que número ela lê?',
@@ -303,7 +303,7 @@ export const MIRIM_2_FASE_2: ProvaDoConstrutor = {
     },
     {
       tema: 'Porcentagem de uma base que muda',
-      aula: 13,
+      aula: 23,
       treino: {
         nivel: 'intermediario',
         jogo: 25,
@@ -335,7 +335,7 @@ export const MIRIM_2_FASE_2: ProvaDoConstrutor = {
     },
     {
       tema: 'O bloco escondido: menos cubos para duas vistas',
-      aula: 6,
+      aula: 35,
       treino: { nivel: 'avancado', jogo: 10, caso: 'mo.construtor.cubos.advanced.1' },
       enunciado:
         'Veja as torres de frente e de lado. Elas começam no chão, sem espaços entre os cubos. Qual é o menor número de cubos possível?',
@@ -359,7 +359,7 @@ export const MIRIM_2_FASE_2: ProvaDoConstrutor = {
     },
     {
       tema: 'Caminhos que evitam uma esquina',
-      aula: 10,
+      aula: 29,
       treino: { nivel: 'intermediario', jogo: 7, caso: 'mo.construtor.caminhos.intermediate.1' },
       enunciado:
         'Andando só para a direita ou para cima pelas ruas, sem passar pela esquina fechada, quantos caminhos diferentes levam da casa à escola?',
@@ -383,7 +383,7 @@ export const MIRIM_2_FASE_2: ProvaDoConstrutor = {
     },
     {
       tema: 'Pior caso com duas exigências',
-      aula: 15,
+      aula: 10,
       treino: { nivel: 'intermediario', jogo: 19, caso: 'mo.construtor.gavetas.intermediate.4' },
       enunciado:
         'Na caixa há 7 bolas vermelhas, 4 azuis e 3 verdes. Sem olhar, quantas bolas preciso tirar para ter certeza de pegar 2 vermelhas e 1 azul?',

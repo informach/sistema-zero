@@ -22,9 +22,9 @@
 
 [warm, clear voice, reading options slowly] A, 15. B, 10. C, 30. D, 35. E, 65.
 
-[warm, playful voice] Da casa até a escola, andando só para a direita ou para cima pelas ruas, quantos caminhos diferentes existem?
+[warm, playful voice] A papelaria recebeu 288 lápis e vai guardar 12 em cada estojo. Quantos estojos ela consegue encher?
 
-[warm, clear voice, reading options slowly] A, 10. B, 6. C, 4. D, 12. E, 9.
+[warm, clear voice, reading options slowly] A, 24. B, 20. C, 204. D, 276. E, 22.
 
 [warm, playful voice] Quantos números de 1 a 30 não são múltiplos de 3?
 
@@ -34,9 +34,9 @@
 
 [warm, clear voice, reading options slowly] A, 8. B, 3. C, 6. D, 2. E, 4.
 
-[warm, playful voice] Na caixa há 5 bolas vermelhas, 4 azuis e 3 verdes. Sem olhar, quantas bolas você precisa tirar para ter certeza de 3 da mesma cor?
+[warm, playful voice] Um jogo custa R$ 51,00 à vista ou 4 parcelas de R$ 13,50. Quanto a mais paga quem escolhe as parcelas?
 
-[warm, clear voice, reading options slowly] A, 3. B, 10. C, 12. D, 7. E, 6.
+[warm, clear voice, reading options slowly] A, R$ 54,00. B, R$ 37,50. C, R$ 1,00. D, R$ 3,00. E, R$ 1,50.
 
 [warm, playful voice] Na turma, 15 alunos gostam de futebol, 12 de vôlei e 5 dos dois. Todos gostam de pelo menos um. Quantos alunos tem a turma?
 
@@ -86,9 +86,9 @@
 
 [warm, clear voice, reading options slowly] A, 16. B, 10. C, 4. D, 7. E, 8.
 
-[warm, playful voice] Uma diagonal liga dois cantos que não são vizinhos. Quantas diagonais tem um hexágono, o polígono de 6 lados?
+[warm, playful voice] Na quinta, a temperatura mudou o dobro do que mudou na terça. Qual foi a temperatura máxima da quinta?
 
-[warm, clear voice, reading options slowly] A, 6. B, 18. C, 9. D, 3. E, 15.
+[warm, clear voice, reading options slowly] A, 17 °C. B, 38 °C. C, 23 °C. D, 22 °C. E, 12 °C.
 
 [warm, playful voice] A reta de 0 a 1 está dividida em 12 partes iguais. Contando a partir do 0, em qual tracinho fica o ¾?
 
@@ -138,9 +138,9 @@
 
 [warm, clear voice, reading options slowly] A, 14. B, 60. C, 25. D, 70. E, 80.
 
-[warm, playful voice] Na vista de cima, cada número diz quantos cubos há na torre. Quantos cubos é preciso tirar para nenhuma torre ficar com mais de 2?
+[warm, playful voice] O barco foi pintado na malha. Quantos quadradinhos tem a área dele?
 
-[warm, clear voice, reading options slowly] A, 3. B, 2. C, 13. D, 10. E, 6.
+[warm, clear voice, reading options slowly] A, 7. B, 9. C, 5. D, 6. E, 4.
 
 [warm, playful voice] Pinte só os quadradinhos que faltam para espelhar o desenho na linha tracejada. Quantos ficarão pintados ao todo?
 
@@ -166,9 +166,9 @@
 
 [warm, clear voice, reading options slowly] A, 1, 3 e 2. B, 2, 3 e 1. C, 1, 1 e 2. D, 3, 2 e 1. E, 2, 4 e 3.
 
-[warm, playful voice] Na turma de 30 alunos, 18 têm cachorro, 10 têm gato e 6 têm os dois. Quantos alunos não têm nem cachorro nem gato?
+[warm, playful voice] Três turmas juntaram 2986, 4007 e 1995 tampinhas. A meta da escola é 9000. Quantas tampinhas ainda faltam para a meta?
 
-[warm, clear voice, reading options slowly] A, 2. B, 22. C, 12. D, 4. E, 8.
+[warm, clear voice, reading options slowly] A, 26. B, 19. C, 8988. D, 1012. E, 12.
 
 [warm, playful voice] Debinha é a 6ª da frente para trás. Helena é a 4ª de trás para a frente. Entre as duas há 3 pessoas. Quantas pessoas há na fila?
 
@@ -186,9 +186,9 @@
 
 [warm, clear voice, reading options slowly] A, 3. B, 13. C, 7. D, 10. E, 11.
 
-[warm, playful voice] O cadeado tem 2 rodinhas, cada uma com os números de 1 a 5. Quantas senhas diferentes têm pelo menos um 5?
+[warm, playful voice] O robô está na casa C5, olhando para cima do mapa. Ele segue os comandos do quadro, em ordem. Em que casa ele para?
 
-[warm, clear voice, reading options slowly] A, 9. B, 10. C, 16. D, 5. E, 25.
+[warm, clear voice, reading options slowly] A, F4. B, D4. C, E4. D, F3. E, E5.
 
 [warm, playful voice] Os algarismos de um número somam 10, e nenhum algarismo se repete. Qual é o maior número assim?
 
@@ -234,9 +234,9 @@
 
 [warm, clear voice, reading options slowly] A, 8. B, 9. C, 19. D, 11. E, 15.
 
-[warm, playful voice] A tabela mostra quantas maçãs cada um colheu. Se juntarem tudo e repartirem igualmente, com quantas maçãs cada um fica?
+[warm, playful voice] Debinha perguntou a cada colega da turma qual fruta prefere. Cada um respondeu uma vez. O que a pesquisa dela mostra?
 
-[warm, clear voice, reading options slowly] A, 9. B, 6. C, 24. D, 5. E, 7.
+[warm, clear voice, reading options slowly] A, As crianças do Brasil preferem manga. B, Na turma, a manga foi a mais escolhida. C, Metade da turma escolheu manga. D, Quem escolheu uva não gosta de banana. E, Na turma, 4 colegas responderam.
 
 [warm, playful voice] Uma foto de 10 cm por 15 cm foi ampliada sem deformar. O lado menor passou a medir 20 cm. Quanto mede agora o lado maior?
 
@@ -278,9 +278,9 @@
 
 [warm, clear voice, reading options slowly] A, 1/2. B, 5/8. C, 3/8. D, 2/8. E, 5/3.
 
-[warm, playful voice] Debinha disse: “Quando multiplico dois números, o resultado sempre fica maior que cada um deles.” Qual conta mostra que ela está errada?
+[warm, playful voice] No mapa, cada 2 centímetros valem 5 quilômetros de verdade. Quantos quilômetros tem a estrada inteira, da cidade até a praia?
 
-[warm, clear voice, reading options slowly] A, 3 vezes 4. B, 6 vezes 6. C, 10 vezes 2. D, 7 vezes 1. E, 2 vezes 9.
+[warm, clear voice, reading options slowly] A, 12 km. B, 60 km. C, 15 km. D, 30 km. E, 24 km.
 
 [warm, playful voice] Qual é o menor número de crianças de um grupo para ter certeza de que pelo menos 3 delas nasceram no mesmo dia da semana?
 
@@ -306,6 +306,6 @@
 
 [warm, clear voice, reading options slowly] A, 14. B, 6. C, 15. D, 13. E, 10.
 
-[warm, playful voice] Dedé vai pintar o mapa: regiões que têm fronteira não podem ter a mesma cor. Qual é o menor número de cores de que ele precisa?
+[warm, playful voice] Na loja, a placa diz: “Todas as caixas azuis têm um brinquedo.” Zappy descobriu que a placa está errada. O que dá para ter certeza?
 
-[warm, clear voice, reading options slowly] A, 2. B, 3. C, 4. D, 5. E, 6.
+[warm, clear voice, reading options slowly] A, Nenhuma caixa azul tem brinquedo. B, Só uma caixa azul está sem brinquedo. C, Pelo menos uma caixa azul está sem brinquedo. D, As caixas vermelhas têm brinquedo. E, Toda caixa com brinquedo é azul.

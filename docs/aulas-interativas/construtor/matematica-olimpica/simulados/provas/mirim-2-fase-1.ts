@@ -1,10 +1,9 @@
 import type { ProvaDoConstrutor } from './tipos'
 
 /**
- * Mirim 2 · 1ª fase do Construtor (versão 2): as 15 questões autorais do canvas do simulado do
- * Construtor (9 e 10 anos), uma por tema do curso, do mais fácil ao mais difícil, em 3 trechos de
- * 5. A aula é o jogo do Básico do Construtor que a correção abre. A certa aparece três vezes em
- * cada letra.
+ * Mirim 2 · 1ª fase do Construtor (versão 3): 15 questões autorais para 9 e 10 anos, do mais fácil
+ * ao mais difícil, em 3 trechos de 5. A aula é a do curso de 45 aulas que ensina o tema, e o treino,
+ * o jogo que a correção abre. A certa aparece três vezes em cada letra.
  */
 export const MIRIM_2_FASE_1: ProvaDoConstrutor = {
   arquivo: 'mirim-2-fase-1',
@@ -13,7 +12,7 @@ export const MIRIM_2_FASE_1: ProvaDoConstrutor = {
   questoes: [
     {
       tema: 'Valor de cada casa, com troca',
-      aula: 1,
+      aula: 2,
       treino: { nivel: 'basico', jogo: 17, caso: 'mo.construtor.decimal.basic.4' },
       enunciado:
         'No quadro há 3 fichas no milhar, 12 na centena, nenhuma na dezena e 5 na unidade. Que número o quadro mostra?',
@@ -37,7 +36,7 @@ export const MIRIM_2_FASE_1: ProvaDoConstrutor = {
     },
     {
       tema: 'Fração de um inteiro',
-      aula: 4,
+      aula: 16,
       treino: { nivel: 'basico', jogo: 4, caso: 'mo.construtor.fracoes.basic.3' },
       enunciado:
         'A barra tem 12 quadradinhos. Pintaram ¾ da barra. Quantos quadradinhos ficaram sem pintar?',
@@ -61,7 +60,7 @@ export const MIRIM_2_FASE_1: ProvaDoConstrutor = {
     },
     {
       tema: 'Padrão que cresce',
-      aula: 3,
+      aula: 12,
       treino: { nivel: 'avancado', jogo: 16, caso: 'padroes-iniciais-4#3' },
       enunciado:
         'Com palitos, a figura cresce: 1 quadrado usa 4 palitos, 2 quadrados usam 7 e 3 usam 10. Quantos palitos tem a 10ª figura?',
@@ -85,7 +84,7 @@ export const MIRIM_2_FASE_1: ProvaDoConstrutor = {
     },
     {
       tema: 'Contorno não é superfície',
-      aula: 8,
+      aula: 38,
       treino: { nivel: 'intermediario', jogo: 13, caso: 'mo.construtor.perimetro.intermediate.4' },
       enunciado:
         'A figura em forma de L foi feita com quadradinhos de 1 cm. Quantos centímetros tem o contorno dela?',
@@ -119,7 +118,7 @@ export const MIRIM_2_FASE_1: ProvaDoConstrutor = {
     },
     {
       tema: 'Ler o gráfico antes de calcular',
-      aula: 11,
+      aula: 43,
       treino: { nivel: 'basico', jogo: 11, caso: 'mo.construtor.dados.basic.3' },
       enunciado:
         'O gráfico mostra o esporte preferido da turma. Quantos alunos a mais escolheram futebol do que vôlei?',
@@ -148,7 +147,7 @@ export const MIRIM_2_FASE_1: ProvaDoConstrutor = {
     },
     {
       tema: 'Porcentagem sobre uma base',
-      aula: 13,
+      aula: 23,
       treino: {
         nivel: 'intermediario',
         jogo: 25,
@@ -174,32 +173,32 @@ export const MIRIM_2_FASE_1: ProvaDoConstrutor = {
       comoPensar: '25% é um quarto. Um quarto de 40 é 10. Na promoção: 40 − 10 = 30 reais.',
     },
     {
-      tema: 'Caminhos possíveis',
-      aula: 10,
-      treino: { nivel: 'intermediario', jogo: 7, caso: 'mo.construtor.caminhos.intermediate.2' },
+      tema: 'Dividir por número de dois algarismos',
+      aula: 8,
+      treino: { nivel: 'basico', jogo: 26, caso: 'mo.construtor.jogo.basic.26#1' },
       enunciado:
-        'Da casa até a escola, andando só para a direita ou para cima pelas ruas, quantos caminhos diferentes existem?',
+        'A papelaria recebeu 288 lápis e vai guardar 12 em cada estojo. Quantos estojos ela consegue encher?',
       figura: {
-        desenho: 'co-caminhos',
-        titulo: 'A malha das ruas',
+        desenho: 'cano-estojos',
+        titulo: 'Os lápis e os estojos',
         descricao:
-          'Uma malha de ruas com 3 quadras para a direita e 2 para cima. A casa fica embaixo, à esquerda, e a escola em cima, à direita. Só vale andar para a direita ou para cima.',
-        valores: { colunas: 3, linhas: 2 },
+          'Uma caixa com 288 lápis. Uma seta leva a dois estojos, cada um com 12 lápis, e reticências. Embaixo, a pergunta: estojos cheios, quantos?',
+        valores: { total: '288 lápis', grupo: 12, pergunta: 'estojos cheios: ?' },
       },
-      alternativas: ['10', '6', '4', '12', '9'],
+      alternativas: ['24', '20', '204', '276', '22'],
       certa: 0,
       porques: {
-        1: '6 são só os caminhos que começam para a direita.',
-        2: '4 são só os caminhos que começam subindo.',
-        3: '12 são as esquinas da malha.',
-        4: 'Faltou um. Conte pelas esquinas.',
+        1: 'Com 20 estojos, você guardou 240 lápis. Ainda sobram 48 na caixa.',
+        2: 'Pôs um zero no meio. 200 estojos guardariam 2400 lápis.',
+        3: 'Tirou 12 de 288: guardou um estojo só.',
+        4: 'Com 22 estojos, você guardou 264 lápis. Os 24 que sobram enchem mais 2.',
       },
       comoPensar:
-        'Escreva em cada esquina quantos caminhos chegam: cada uma soma a de baixo com a da esquerda. A escola fica com 10.',
+        'Pense em grupos de 10 estojos: 10 guardam 120 lápis e 20 guardam 240. Sobram 48. De 12 em 12, são mais 4 estojos: 20 + 4 = 24.',
     },
     {
       tema: 'Contar pelo que falta',
-      aula: 9,
+      aula: 12,
       treino: { nivel: 'avancado', jogo: 17, caso: 'mo.construtor.ciclo.advanced.4' },
       enunciado: 'Quantos números de 1 a 30 não são múltiplos de 3?',
       figura: {
@@ -221,7 +220,7 @@ export const MIRIM_2_FASE_1: ProvaDoConstrutor = {
     },
     {
       tema: 'Igualdade na balança',
-      aula: 5,
+      aula: 13,
       treino: { nivel: 'intermediario', jogo: 3, caso: 'mo.construtor.igualdade.intermediate.1' },
       enunciado:
         'Na balança, 3 caixas iguais e 4 bolinhas pesam o mesmo que 1 caixa e 12 bolinhas. Quantas bolinhas pesa cada caixa?',
@@ -244,32 +243,38 @@ export const MIRIM_2_FASE_1: ProvaDoConstrutor = {
         'Tire 1 caixa e 4 bolinhas dos dois lados: sobram 2 caixas de um lado e 8 bolinhas do outro. Cada caixa pesa 4.',
     },
     {
-      tema: 'Garantir no pior caso',
-      aula: 15,
-      treino: { nivel: 'intermediario', jogo: 19, caso: 'mo.construtor.gavetas.intermediate.3' },
+      tema: 'Parcelas e preço à vista',
+      aula: 22,
+      treino: { nivel: 'intermediario', jogo: 33, caso: 'mo.construtor.jogo.intermediate.33#1' },
       enunciado:
-        'Na caixa há 5 bolas vermelhas, 4 azuis e 3 verdes. Sem olhar, quantas bolas você precisa tirar para ter certeza de 3 da mesma cor?',
+        'Um jogo custa R$ 51,00 à vista ou 4 parcelas de R$ 13,50. Quanto a mais paga quem escolhe as parcelas?',
       figura: {
-        desenho: 'co-caixa-bolas',
-        titulo: 'A caixa de bolas',
+        desenho: 'cano-parcelas',
+        titulo: 'O preço do jogo',
         descricao:
-          'Uma caixa com 12 bolas: 5 vermelhas, 4 azuis e 3 verdes. Ao lado, a legenda com as três cores. Em cima: sem olhar dentro da caixa.',
-        valores: { cores: ['vermelhas', 'azuis', 'verdes'], quantidades: [5, 4, 3] },
+          'Uma etiqueta amarela: à vista, R$ 51,00. Ao lado, a palavra ou e quatro folhas de calendário, do 1º ao 4º mês, cada uma com R$ 13,50.',
+        valores: {
+          item: 'jogo de tabuleiro',
+          vista: 'R$ 51,00',
+          parcelas: 4,
+          valor: 'R$ 13,50',
+          pergunta: 'em parcelas, quanto a mais?',
+        },
       },
-      alternativas: ['3', '10', '12', '7', '6'],
+      alternativas: ['R$ 54,00', 'R$ 37,50', 'R$ 1,00', 'R$ 3,00', 'R$ 1,50'],
       certa: 3,
       porques: {
-        0: 'Com 3, podem sair cores diferentes.',
-        1: 'Com 10 dá certo, mas dá com menos.',
-        2: 'Tirou todas. Dá com menos.',
-        4: 'Com 6, podem sair 2 de cada cor.',
+        0: 'R$ 54,00 é o total das parcelas. Falta comparar com o preço à vista.',
+        1: 'Comparou o preço à vista com uma parcela só. São 4 parcelas.',
+        2: 'Juntou só os reais: 4 vezes 13 dá 52. Faltaram os 50 centavos de cada parcela.',
+        4: 'Contou os 50 centavos uma vez só. Eles aparecem nas 4 parcelas.',
       },
       comoPensar:
-        'No pior caso saem 2 de cada cor: 6 bolas sem 3 iguais. A 7ª completa 3 de alguma cor.',
+        'Primeiro, junte as 4 parcelas: 4 vezes 13 reais são 52 reais, e 4 vezes 50 centavos são 2 reais. O total é 54 reais. Depois, compare: 54 − 51 = 3 reais a mais.',
     },
     {
       tema: 'Conjuntos que se sobrepõem',
-      aula: 16,
+      aula: 15,
       treino: { nivel: 'intermediario', jogo: 19, caso: 'mo.construtor.conjuntos.intermediate.1' },
       enunciado:
         'Na turma, 15 alunos gostam de futebol, 12 de vôlei e 5 dos dois. Todos gostam de pelo menos um. Quantos alunos tem a turma?',
@@ -293,7 +298,7 @@ export const MIRIM_2_FASE_1: ProvaDoConstrutor = {
     },
     {
       tema: 'Dividir e interpretar o resto',
-      aula: 21,
+      aula: 7,
       treino: { nivel: 'basico', jogo: 21, caso: 'mo.construtor.divisao-euclidiana.basic.2' },
       enunciado:
         'Cada van leva no máximo 8 crianças. Quantas vans são necessárias para levar 50 crianças ao passeio?',
@@ -316,7 +321,7 @@ export const MIRIM_2_FASE_1: ProvaDoConstrutor = {
     },
     {
       tema: 'Proporção numa receita',
-      aula: 14,
+      aula: 25,
       treino: { nivel: 'basico', jogo: 14, caso: 'mo.construtor.proporcao.basic.2' },
       enunciado:
         'Para 4 bolos, Debinha usa 6 ovos. Do mesmo jeito, quantos ovos ela usa para 10 bolos?',
@@ -338,7 +343,7 @@ export const MIRIM_2_FASE_1: ProvaDoConstrutor = {
     },
     {
       tema: 'Intervalos de tempo',
-      aula: 23,
+      aula: 41,
       treino: { nivel: 'intermediario', jogo: 21, caso: 'mo.construtor.calendario.intermediate.2' },
       enunciado: 'O filme começou às 14h50 e durou 1 hora e 35 minutos. A que horas ele terminou?',
       figura: {
@@ -360,7 +365,7 @@ export const MIRIM_2_FASE_1: ProvaDoConstrutor = {
     },
     {
       tema: 'Saber que não existe melhor',
-      aula: 24,
+      aula: 39,
       treino: { nivel: 'basico', jogo: 24, caso: 'mo.construtor.extremos.basic.4' },
       enunciado:
         'Use as cartas 1, 2, 3 e 4 sem repetir nenhuma. Forme dois números de dois algarismos. Qual é a maior soma possível?',

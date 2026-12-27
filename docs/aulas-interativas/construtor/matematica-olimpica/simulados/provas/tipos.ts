@@ -19,10 +19,10 @@ export type ValorDoDesenho =
 type Base = Readonly<{
   /** O tema, em palavras do adulto (aparece no relatório). */
   tema: string
-  /** A aula do curso do Construtor (1–25) que ensina o tema. */
+  /** A aula do curso do Construtor (1–45) que ensina o tema. */
   aula: number
-  /** O jogo que treina o mesmo assunto, em qualquer nível; sem ele, vale o jogo do Básico da aula. */
-  treino?: TreinoDaQuestao
+  /** O jogo que treina o mesmo assunto, em qualquer nível. O número do jogo não é o da aula. */
+  treino: TreinoDaQuestao
   enunciado: string
   figura: Readonly<{
     desenho: string

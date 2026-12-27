@@ -1,5 +1,5 @@
 /**
- * Gera as quatro provas do Construtor na versão 2 (o simulado do canvas do Construtor):
+ * Gera as quatro provas do Construtor (o simulado do canvas do Construtor, com as 45 aulas):
  * `importacao/*.vN.json`, `*.vN.privado.json` (o gabarito editorial) e as falas do Zappy em
  * `../vozes/simulados-construtor.elevenlabs.txt`. As questões ficam em `provas/*.ts`: de escolha
  * (cinco alternativas e o branco) ou de número (o teclado da tela; a pulada vai em branco).
@@ -44,7 +44,7 @@ const PROVAS: readonly ProvaDoConstrutor[] = [
   CANGURU_P,
   ADAPTADO_CANGURU_E,
 ].filter((prova) => prova.questoes.length > 0)
-const versao = (prova: ProvaDoConstrutor) => (prova.arquivo === 'mirim-2-fase-2' ? 3 : 2)
+const versao = (prova: ProvaDoConstrutor) => (prova.arquivo === 'mirim-2-fase-2' ? 4 : 3)
 const ehNumero = (q: QuestaoDaProva): q is QuestaoDeNumero => q.tipo === 'numero'
 const LETRAS = ['a', 'b', 'c', 'd', 'e'] as const
 const BRANCO = 'Deixar esta questão em branco'
@@ -94,7 +94,8 @@ function conferir(prova: ProvaDoConstrutor): string[] {
   prova.questoes.forEach((q: QuestaoDaProva, i) => {
     const onde = `${prova.arquivo} · questão ${i + 1}`
     if (palavras(q.enunciado) > 30) erros.push(`${onde}: enunciado com mais de 30 palavras.`)
-    if (q.aula < 1 || q.aula > 25) erros.push(`${onde}: aula fora do curso (1–25).`)
+    if (q.aula < 1 || q.aula > 45) erros.push(`${onde}: aula fora do curso (1–45).`)
+    if (!q.treino) erros.push(`${onde}: falta o jogo que treina o assunto.`)
     if (ehNumero(q)) conferirNumero(q, onde, erros)
     else {
       escolhas++
@@ -373,7 +374,7 @@ saidas.push([
         arquivos: [`${prova.arquivo}.v${versao(prova)}.json`],
         substitui: [
           `${prova.arquivo}.json`,
-          ...(versao(prova) === 3 ? [`${prova.arquivo}.v2.json`] : []),
+          ...Array.from({ length: versao(prova) - 2 }, (_, i) => `${prova.arquivo}.v${i + 2}.json`),
         ],
         atividades: molde.activities.map(({ sourceNamespace, key }) => ({
           namespace: sourceNamespace,

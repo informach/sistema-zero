@@ -100,6 +100,15 @@ export const PROVAS_DO_REALIZADOR = [
   'realizador/olimpica-canguru-s',
 ] as const
 
+/** O arquivo da versão vigente, como o gerador do Construtor escreve em `composicao.json`. */
+function arquivoVigenteDoConstrutor(prova: string): string {
+  const composicao = JSON.parse(
+    readFileSync(resolve(PASTA_DO_CONSTRUTOR, '../composicao.json'), 'utf8'),
+  ) as ReadonlyArray<{ arquivos: readonly string[] }>
+  const arquivos = composicao.flatMap((item) => item.arquivos)
+  return arquivos.find((arquivo) => arquivo.startsWith(`${prova}.v`)) ?? `${prova}.json`
+}
+
 /**
  * O caminho do manifesto vigente da prova, se existir. As do
  * Construtor vêm com o prefixo `construtor/`.
@@ -129,10 +138,7 @@ export function manifestoDoSimulado(prova: string): string | null {
   )
     return null
   const caminho = construtor
-    ? resolve(
-        PASTA_DO_CONSTRUTOR,
-        `${prova.slice('construtor/'.length)}.v${prova === 'construtor/mirim-2-fase-2' ? 3 : 2}.json`,
-      )
+    ? resolve(PASTA_DO_CONSTRUTOR, arquivoVigenteDoConstrutor(prova.slice('construtor/'.length)))
     : inventor
       ? resolve(PASTA_DO_INVENTOR, `${prova.slice('inventor/'.length)}.v2.json`)
       : arquiteto

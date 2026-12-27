@@ -301,8 +301,8 @@ baixo), como o Criar; só a criação aberta recolhe. Quem diz é o `galleryNav`
   (`&entregue=1`, `&tela=ficha`, `&pular=1`; aceita `mirim-1-fase-2` e `adaptado-canguru-p` quando o
   `.v2.json` existir). Construtor: `/?simulado=construtor/mirim-2-fase-1` (e
   `construtor/mirim-2-fase-2`, `construtor/canguru-p`, `construtor/adaptado-canguru-e`, lidos de
-  `docs/aulas-interativas/construtor/matematica-olimpica/simulados/importacao/<prova>.v2.json`
-  quando existir) e `construtor/exemplo` (a prova pequena dos testes, com escolha e número).
+  `docs/aulas-interativas/construtor/matematica-olimpica/simulados/importacao/`, na versão vigente
+  do `composicao.json`) e `construtor/exemplo` (a prova pequena dos testes, com escolha e número).
 - Testes: `tests/explorador-simulado.test.ts` (detector e busca), `tests/simulado-explorador-tela.test.tsx`
   (tentativa e ficha, processo isolado), `tests/construtor-simulado.test.ts` (detector, `jogoPedido`,
   a busca do Básico do Construtor, o `jogos.js` abrindo o jogo pedido) e

@@ -246,7 +246,7 @@ let ultimoNivel: keyof typeof faiscaManifests = 'basico'
 // O Simulado do Explorador (`?simulado=mirim-1-fase-1`, também `mirim-1-fase-2` e
 // `adaptado-canguru-p` quando o `.v2.json` existir) e o do Construtor
 // (`?simulado=construtor/mirim-2-fase-1`, `construtor/mirim-2-fase-2`, `construtor/canguru-p` e
-// `construtor/adaptado-canguru-e` quando o `.v2.json` existir; `construtor/exemplo` é a prova
+// `construtor/adaptado-canguru-e`, na versão vigente do `composicao.json`; `construtor/exemplo` é a prova
 // pequena dos testes, com escolha e número) e o do Inventor (`?simulado=inventor/obmep-1-fase-1`,
 // `inventor/obmep-1-fase-2`, `inventor/canguru-e` e `inventor/adaptado-canguru-b` quando o
 // `.v2.json` existir; `inventor/exemplo` é a prova pequena dos testes, com escolha, número e uma
@@ -292,8 +292,9 @@ async function rotaDoSimulado(
     )
   }
 }
+// As figuras das provas pedem 'Baloo 2' pelo nome, como o next/font entrega no aplicativo.
 const fontCss =
-  '@font-face{font-family:PreviewNunito;src:url(/nunito.woff2);font-weight:200 900;font-display:swap}@font-face{font-family:PreviewBaloo;src:url(/baloo.woff2);font-weight:400 800;font-display:swap}:root{--font-nunito:PreviewNunito;--font-baloo:PreviewBaloo}'
+  '@font-face{font-family:PreviewNunito;src:url(/nunito.woff2);font-weight:200 900;font-display:swap}@font-face{font-family:PreviewBaloo;src:url(/baloo.woff2);font-weight:400 800;font-display:swap}@font-face{font-family:"Baloo 2";src:url(/baloo.woff2);font-weight:400 800;font-display:swap}:root{--font-nunito:PreviewNunito;--font-baloo:PreviewBaloo}'
 
 const server = Bun.serve({
   hostname: '127.0.0.1',

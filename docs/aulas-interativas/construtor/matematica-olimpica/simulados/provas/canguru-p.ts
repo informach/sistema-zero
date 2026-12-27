@@ -1,7 +1,7 @@
 import type { ProvaDoConstrutor } from './tipos'
 
 /**
- * Canguru P do Construtor (versão 2), no padrão do canvas do simulado do Construtor: 24 questões
+ * Canguru P do Construtor (versão 3), no padrão do canvas do simulado do Construtor: 24 questões
  * autorais em 3 blocos de 8 (3, 4 e 5 pontos), todas com figura e correção sem álgebra. A criança
  * não vê pontos nem desconto; ficam no relatório. Os temas seguem o canvas: o que a 1ª fase já
  * cobre sobe um degrau numa situação nova; as três caixas com o dobro e os sinais que tocam juntos
@@ -18,7 +18,7 @@ export const CANGURU_P: ProvaDoConstrutor = {
     // 1–8 · 3 pontos
     {
       tema: 'Quantas dezenas cabem num número',
-      aula: 19,
+      aula: 2,
       treino: { nivel: 'basico', jogo: 17, caso: 'mo.construtor.decimal.basic.4' },
       pontos: 3,
       enunciado: 'No cofre há 2350 reais. Quantas notas de 10 reais formam esse mesmo valor?',
@@ -42,7 +42,7 @@ export const CANGURU_P: ProvaDoConstrutor = {
     },
     {
       tema: 'A régua que não começa no zero',
-      aula: 22,
+      aula: 36,
       treino: { nivel: 'basico', jogo: 22, caso: 'mo.construtor.regua.basic.3' },
       pontos: 3,
       enunciado:
@@ -67,7 +67,7 @@ export const CANGURU_P: ProvaDoConstrutor = {
     },
     {
       tema: 'Ler o relógio e somar minutos',
-      aula: 2,
+      aula: 41,
       treino: { nivel: 'basico', jogo: 2, caso: 'mo.construtor.relogio.basic.2' },
       pontos: 3,
       enunciado:
@@ -92,7 +92,7 @@ export const CANGURU_P: ProvaDoConstrutor = {
     },
     {
       tema: 'Padrão que se repete em ciclos',
-      aula: 3,
+      aula: 11,
       treino: { nivel: 'intermediario', jogo: 16, caso: 'padroes-iniciais-3#4' },
       pontos: 3,
       enunciado:
@@ -121,7 +121,7 @@ export const CANGURU_P: ProvaDoConstrutor = {
     },
     {
       tema: 'Ler a escala do gráfico',
-      aula: 11,
+      aula: 43,
       treino: { nivel: 'basico', jogo: 11, caso: 'mo.construtor.dados.basic.1' },
       pontos: 3,
       enunciado:
@@ -152,39 +152,50 @@ export const CANGURU_P: ProvaDoConstrutor = {
         'As linhas vão de 5 em 5. Março 15, abril 25, maio 10 e junho 20. Juntos: 15 + 25 + 10 + 20 = 70 livros.',
     },
     {
-      tema: 'A vista de cima diz a altura das torres',
-      aula: 6,
-      treino: { nivel: 'intermediario', jogo: 15, caso: 'laboratorio.l19.pecas-e-faces-ocultas' },
+      tema: 'Área com metades de quadradinho',
+      aula: 37,
+      treino: { nivel: 'basico', jogo: 8, caso: 'mo.construtor.area.basic.4' },
       pontos: 3,
-      enunciado:
-        'Na vista de cima, cada número diz quantos cubos há na torre. Quantos cubos é preciso tirar para nenhuma torre ficar com mais de 2?',
+      enunciado: 'O barco foi pintado na malha. Quantos quadradinhos tem a área dele?',
       figura: {
-        desenho: 'vistas',
-        titulo: 'A vista de cima das torres',
+        desenho: 'cano-malha-metades',
+        titulo: 'O barco na malha',
         descricao:
-          'A vista de cima de seis torres de cubos, em duas fileiras. Na de trás: 3, 1 e 2 cubos. Na da frente: 2, 4 e 1.',
+          'Um barco pintado numa malha quadriculada. O casco tem 4 quadradinhos inteiros e uma metade em cada ponta. A vela tem 1 quadradinho inteiro e 2 metades.',
         valores: {
-          torres: [
-            [3, 1, 2],
-            [2, 4, 1],
+          colunas: 8,
+          linhas: 5,
+          inteiros: [
+            [3, 2],
+            [2, 3],
+            [3, 3],
+            [4, 3],
+            [5, 3],
           ],
+          metades: [
+            [3, 1, 3],
+            [4, 2, 3],
+            [1, 3, 1],
+            [6, 3, 0],
+          ],
+          legenda: 'área: quantos quadradinhos?',
         },
       },
-      alternativas: ['3', '2', '13', '10', '6'],
+      alternativas: ['7', '9', '5', '6', '4'],
       certa: 0,
       porques: {
-        1: 'Contou as torres altas. A torre de 4 precisa perder 2 cubos.',
-        2: '13 são todos os cubos da construção.',
-        3: '10 são os cubos que ficam.',
-        4: '6 é o número de torres.',
+        1: 'Contou cada metade como um quadradinho inteiro. Duas metades valem um.',
+        2: 'Contou só os inteiros. As metades também fazem parte da área.',
+        3: 'Juntou só um par de metades. São 4 metades, e elas formam 2 pares.',
+        4: '4 são as metades. Faltaram os quadradinhos inteiros.',
       },
       comoPensar:
-        'Só as torres de 3 e de 4 passam de 2. A de 3 perde 1 cubo e a de 4 perde 2: 1 + 2 = 3 cubos.',
+        'São 5 quadradinhos inteiros e 4 metades. Duas metades fazem um inteiro, então 4 metades fazem 2. A área é 5 + 2 = 7 quadradinhos.',
     },
     {
       tema: 'Completar pela simetria',
-      aula: 7,
-      treino: { nivel: 'basico', jogo: 14, caso: 'mo.construtor.proporcao.basic.3' },
+      aula: 32,
+      treino: { nivel: 'basico', jogo: 37, caso: 'mo.construtor.jogo.basic.37#1' },
       pontos: 3,
       enunciado:
         'Pinte só os quadradinhos que faltam para espelhar o desenho na linha tracejada. Quantos ficarão pintados ao todo?',
@@ -220,7 +231,7 @@ export const CANGURU_P: ProvaDoConstrutor = {
     },
     {
       tema: 'A peça que completa a figura',
-      aula: 6,
+      aula: 33,
       treino: {
         nivel: 'intermediario',
         jogo: 15,
@@ -266,7 +277,7 @@ export const CANGURU_P: ProvaDoConstrutor = {
     // 9–16 · 4 pontos
     {
       tema: 'Folha dobrada e furada',
-      aula: 7,
+      aula: 32,
       treino: { nivel: 'intermediario', jogo: 14, caso: 'composicao-de-figuras-3#2' },
       pontos: 4,
       enunciado:
@@ -291,7 +302,7 @@ export const CANGURU_P: ProvaDoConstrutor = {
     },
     {
       tema: 'O caminho mais rápido',
-      aula: 10,
+      aula: 29,
       treino: { nivel: 'intermediario', jogo: 9, caso: 'caminhos-2#1' },
       pontos: 4,
       enunciado:
@@ -319,7 +330,7 @@ export const CANGURU_P: ProvaDoConstrutor = {
     },
     {
       tema: 'Combinações pela árvore',
-      aula: 9,
+      aula: 5,
       treino: { nivel: 'basico', jogo: 9, caso: 'mo.construtor.contagem.basic.2' },
       pontos: 4,
       enunciado:
@@ -344,7 +355,7 @@ export const CANGURU_P: ProvaDoConstrutor = {
     },
     {
       tema: 'A construção vista de trás',
-      aula: 6,
+      aula: 35,
       treino: {
         nivel: 'intermediario',
         jogo: 15,
@@ -377,33 +388,37 @@ export const CANGURU_P: ProvaDoConstrutor = {
         'De frente aparecem 2, 3 e 1. Quem olha por trás vê os mesmos lugares na ordem contrária: 1, 3 e 2. Em cada lugar vale a torre mais alta.',
     },
     {
-      tema: 'Quem não está em nenhum grupo',
-      aula: 16,
-      treino: { nivel: 'avancado', jogo: 21, caso: 'mo.construtor.conjuntos.advanced.1' },
+      tema: 'Somar perto de números redondos',
+      aula: 3,
+      treino: { nivel: 'basico', jogo: 19, caso: 'mo.construtor.trocas-posicionais.basic.1' },
       pontos: 4,
       enunciado:
-        'Na turma de 30 alunos, 18 têm cachorro, 10 têm gato e 6 têm os dois. Quantos alunos não têm nem cachorro nem gato?',
+        'Três turmas juntaram 2986, 4007 e 1995 tampinhas. A meta da escola é 9000. Quantas tampinhas ainda faltam para a meta?',
       figura: {
-        desenho: 'cop-venn',
-        titulo: 'Os dois grupos da turma',
+        desenho: 'co2-cartoes',
+        titulo: 'As tampinhas das três turmas',
         descricao:
-          'Um retângulo, a turma de 30, com dois círculos que se cruzam: cachorro e gato. Fora dos círculos, um ponto de interrogação. Embaixo: cachorro 18, gato 10, os dois 6.',
-        valores: { nomes: ['cachorro', 'gato'], totais: [18, 10], ambos: 6, total: 30 },
+          'Três cartões: turma A, 2986; turma B, 4007; turma C, 1995. Embaixo: para chegar a 9000 faltam quantas?',
+        valores: {
+          valores: ['2986', '4007', '1995'],
+          legendas: ['turma A', 'turma B', 'turma C'],
+          pergunta: 'para 9000 faltam: ?',
+        },
       },
-      alternativas: ['2', '22', '12', '4', '8'],
+      alternativas: ['26', '19', '8988', '1012', '12'],
       certa: 4,
       porques: {
-        0: 'Tirou 18 e 10 de 30: os 6 que têm os dois foram tirados duas vezes.',
-        1: '22 são os que têm cachorro ou gato.',
-        2: '12 são os que têm só cachorro.',
-        3: '4 são os que têm só gato.',
+        0: 'Somou 14, 7 e 5. A turma B passou 7 do número redondo: esses 7 ajudam.',
+        1: 'Faltam 14 numa turma e 5 na outra, mas as 7 que passaram na turma B ajudam.',
+        2: '8988 é o total das três turmas. A pergunta é quanto falta para 9000.',
+        3: 'Na soma, uma troca ficou para trás. O total passa de 8900.',
       },
       comoPensar:
-        'Só cachorro: 18 − 6 = 12. Só gato: 10 − 6 = 4. Com os 6 dos dois, são 12 + 4 + 6 = 22 com bicho. Sem nenhum: 30 − 22 = 8.',
+        'Pense antes: 3000 + 4000 + 2000 = 9000. Para 3000 faltam 14, para 2000 faltam 5, e a turma B passou 7 de 4000. 14 + 5 = 19, e 19 − 7 = 12. Confira: o total é 8988, e 8988 + 12 = 9000.',
     },
     {
       tema: 'A fila contada dos dois lados',
-      aula: 12,
+      aula: 40,
       treino: { nivel: 'intermediario', jogo: 11, caso: 'mo.construtor.fila.intermediate.2' },
       pontos: 4,
       enunciado:
@@ -428,7 +443,7 @@ export const CANGURU_P: ProvaDoConstrutor = {
     },
     {
       tema: 'De um mês para o outro',
-      aula: 23,
+      aula: 42,
       treino: { nivel: 'basico', jogo: 23, caso: 'mo.construtor.calendario.basic.4' },
       pontos: 4,
       enunciado:
@@ -453,7 +468,7 @@ export const CANGURU_P: ProvaDoConstrutor = {
     },
     {
       tema: 'Trocar na balança',
-      aula: 5,
+      aula: 13,
       treino: { nivel: 'intermediario', jogo: 1, caso: 'balancas-2#5' },
       pontos: 4,
       enunciado:
@@ -487,7 +502,7 @@ export const CANGURU_P: ProvaDoConstrutor = {
     // 17–24 · 5 pontos
     {
       tema: 'Garantir uma de cada no pior caso',
-      aula: 15,
+      aula: 10,
       treino: { nivel: 'intermediario', jogo: 19, caso: 'mo.construtor.gavetas.intermediate.4' },
       pontos: 5,
       enunciado:
@@ -515,33 +530,47 @@ export const CANGURU_P: ProvaDoConstrutor = {
         'No pior caso saem primeiro as 6 de morango e as 4 de uva: 10 balas, nenhuma de limão. A 11ª só pode ser de limão.',
     },
     {
-      tema: 'Contar pelo que falta',
-      aula: 9,
-      treino: { nivel: 'intermediario', jogo: 4, caso: 'mo.construtor.contagem.intermediate.3' },
+      tema: 'Virar e andar no mapa',
+      aula: 27,
+      treino: { nivel: 'avancado', jogo: 13, caso: 'investigacao.orientacao-espacial#3' },
       pontos: 5,
       enunciado:
-        'O cadeado tem 2 rodinhas, cada uma com os números de 1 a 5. Quantas senhas diferentes têm pelo menos um 5?',
+        'O robô está na casa C5, olhando para cima do mapa. Ele segue os comandos do quadro, em ordem. Em que casa ele para?',
       figura: {
-        desenho: 'cop-cadeado',
-        titulo: 'O cadeado de duas rodinhas',
+        desenho: 'cano-mapa-comandos',
+        titulo: 'O mapa e os comandos do robô',
         descricao:
-          'Um cadeado com 2 rodinhas, cada uma com os números 1, 2, 3, 4 e 5. Ao lado: senha, ponto de interrogação, ponto de interrogação.',
-        valores: { numeros: [1, 2, 3, 4, 5], rodinhas: 2 },
+          'Um mapa com colunas de A a G e linhas de 1 a 5, com a linha 1 em cima. O robô está na casa C5, com a seta para cima. Os comandos: anda 3, vira à direita, anda 2, vira à direita, anda 2, vira à esquerda, anda 1.',
+        valores: {
+          colunas: 7,
+          linhas: 5,
+          robo: [2, 4],
+          comandos: [
+            'anda 3',
+            'vira à direita',
+            'anda 2',
+            'vira à direita',
+            'anda 2',
+            'vira à esquerda',
+            'anda 1',
+          ],
+          legenda: 'a seta diz para onde ele olha',
+        },
       },
-      alternativas: ['9', '10', '16', '5', '25'],
+      alternativas: ['F4', 'D4', 'E4', 'F3', 'E5'],
       certa: 0,
       porques: {
-        1: 'Contou o 55 duas vezes: ele começa e termina com 5.',
-        2: '16 são as senhas sem nenhum 5.',
-        3: 'Contou só as que começam com 5.',
-        4: '25 são todas as senhas.',
+        1: 'No fim, o robô olha para baixo do mapa. A esquerda dele aponta para o lado direito do desenho.',
+        2: 'Parou antes do último comando. Falta andar 1 casa.',
+        3: 'Na descida, contou a casa onde ele já estava. De E2, andar 2 leva a E4.',
+        4: 'Esqueceu a última virada e continuou descendo.',
       },
       comoPensar:
-        'São 5 vezes 5 = 25 senhas. Sem nenhum 5, cada rodinha fica com 4 números: 4 vezes 4 = 16. Com pelo menos um 5: 25 − 16 = 9.',
+        'Siga com o dedo. De C5, 3 para cima: C2. Vira à direita e anda 2: E2. Vira à direita de novo e agora olha para baixo; anda 2: E4. A esquerda de quem desce é o lado direito do mapa; anda 1: F4.',
     },
     {
       tema: 'Provar que é o maior',
-      aula: 24,
+      aula: 39,
       treino: { nivel: 'basico', jogo: 24, caso: 'mo.construtor.extremos.basic.4' },
       pontos: 5,
       enunciado:
@@ -566,7 +595,8 @@ export const CANGURU_P: ProvaDoConstrutor = {
     },
     {
       tema: 'O código da conta armada',
-      aula: 17,
+      aula: 14,
+      treino: { nivel: 'intermediario', jogo: 3, caso: 'balancas-5#6' },
       pontos: 5,
       enunciado:
         'Na conta do quadro, a estrela e a lua são algarismos diferentes. Quanto vale a estrela mais a lua?',
@@ -590,7 +620,7 @@ export const CANGURU_P: ProvaDoConstrutor = {
     },
     {
       tema: 'Sinais que tocam juntos',
-      aula: 3,
+      aula: 12,
       treino: { nivel: 'avancado', jogo: 17, caso: 'mo.construtor.ciclo.advanced.3' },
       pontos: 5,
       enunciado:
@@ -615,8 +645,8 @@ export const CANGURU_P: ProvaDoConstrutor = {
     },
     {
       tema: 'Três caixas com o dobro, em barras',
-      aula: 18,
-      treino: { nivel: 'basico', jogo: 18, caso: 'mo.construtor.operacoes.basic.3' },
+      aula: 24,
+      treino: { nivel: 'avancado', jogo: 34, caso: 'mo.construtor.jogo.advanced.34#1' },
       pontos: 5,
       enunciado:
         'Debinha guardou 42 lápis em três caixas. A do meio tem o dobro da menor, e a maior tem o dobro da do meio. Quantos lápis há na maior?',
@@ -640,8 +670,8 @@ export const CANGURU_P: ProvaDoConstrutor = {
     },
     {
       tema: 'Montar o cubo pela planificação',
-      aula: 6,
-      treino: { nivel: 'basico', jogo: 6, caso: 'mo.construtor.oficina-pecas.basic#1' },
+      aula: 34,
+      treino: { nivel: 'intermediario', jogo: 38, caso: 'mo.construtor.jogo.intermediate.38#1' },
       pontos: 5,
       enunciado: 'Com esta planificação, monta-se um cubo. Que número fica na face oposta ao 1?',
       figura: {
@@ -674,7 +704,7 @@ export const CANGURU_P: ProvaDoConstrutor = {
     },
     {
       tema: 'O quadro sem figura repetida',
-      aula: 12,
+      aula: 40,
       treino: { nivel: 'intermediario', jogo: 19, caso: 'mo.construtor.dados.intermediate.1' },
       pontos: 5,
       enunciado:
