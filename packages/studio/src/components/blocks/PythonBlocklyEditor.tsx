@@ -5,6 +5,7 @@ import { AvisoDaArea, Button } from '#ui'
 import { type OrganizerWorkspace, patchContextMenuWords } from '../../blockly/contextMenuWords'
 import { installCornerSpacer } from '../../blockly/cornerSpacer'
 import { blocklyPortalsInside } from '../../blockly/dialogPortals'
+import { registerDrawerCategory } from '../../blockly/drawerCategory'
 import { jsonPlainCopy, jsonStringify } from '../../blockly/jsonPlainCopy'
 import { withWorkspaceLoad } from '../../blockly/loadFence'
 import { loadWorkspaceState } from '../../blockly/loadWorkspaceState'
@@ -124,6 +125,7 @@ import {
 import { useUIStore } from '../../state/uiStore'
 import { useStudioConfig } from '../../studio/config'
 import { useT } from '../../studio/i18n'
+import { useStudioLayout } from '../../studio/layoutContext'
 import { useStudioExecution } from '../../studio/observation'
 import { useStudioPortalContainer } from '../../studio/portal-container'
 import { useStudioRuntimeEnvironment } from '../../studio/runtime-environment'
@@ -155,6 +157,7 @@ export interface PythonBlocklyEditorProps {
   palette: PythonPaletteSelection
   /** Installed and approved modules that are not shadowed by project files. */
   officialModules?: ReadonlySet<string>
+  compactBlocks?: boolean
   sourceCursor?: { source: string; offset: number; nonce: number }
   onSelectRange?: (range: PythonSourceRange) => void
   onWorkspaceReady?: (workspace: Blockly.WorkspaceSvg | null) => void
@@ -285,6 +288,9 @@ export function PythonBlocklyEditor(props: PythonBlocklyEditorProps) {
   const selectionNonce = useHighlightStore((state) => state.selectionNonce)
   const focusedTutorNonce = useRef<number | null>(null)
   const container = useRef<HTMLElement>(null)
+  // O Blockly fixa a orientação na criação. A troca tablet/celular passa pela
+  // mesma desmontagem (com flush do rascunho) que a troca de arquivo.
+  const { isCompact } = useStudioLayout()
   const callbacks = useRef(props)
   // Dentro de um diálogo modal do host, os portais do Blockly abrem dentro dele (ver
   // `blocklyPortalsInside`).
@@ -362,13 +368,14 @@ export function PythonBlocklyEditor(props: PythonBlocklyEditorProps) {
     // As palavras de criança no menu (e o "Arrumar blocos" nativo fora, como no JavaScript).
     patchContextMenuWords()
     // "Procurar um bloco" é a categoria de busca do Estúdio, com o resolvedor do Python.
+    registerDrawerCategory()
     registerPtSearchCategory()
     registerMoreBlocksItem()
     // Paleta em COLUNA no computador, como no JavaScript (pedido dela, 11/2026: as categorias
     // em faixa no computador eram estranhas); faixa só no celular, pela largura do editor. Numa
     // aba escondida do estreito o editor mede 0: aí vale a largura da janela.
     const width = element.clientWidth || window.innerWidth
-    const horizontal = width < STUDIO_COMPACT_MAX_PX
+    const horizontal = isCompact || width < STUDIO_COMPACT_MAX_PX
     element.parentElement?.setAttribute(
       'data-sz-toolbox-layout',
       horizontal ? 'horizontal' : 'vertical',
@@ -399,7 +406,7 @@ export function PythonBlocklyEditor(props: PythonBlocklyEditorProps) {
       zoom: {
         controls: true,
         wheel: true,
-        startScale: horizontal ? 0.8 : 1,
+        startScale: props.compactBlocks ? 0.55 : horizontal ? 0.8 : 1,
         minScale: 0.4,
         maxScale: 1.8,
       },
@@ -1239,6 +1246,8 @@ export function PythonBlocklyEditor(props: PythonBlocklyEditorProps) {
     }
   }, [
     projectId,
+    isCompact,
+    props.compactBlocks,
     props.path,
     props.codecs,
     props.officialModules,

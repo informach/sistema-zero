@@ -222,6 +222,71 @@
     height: 1.25rem;
   }
 
+  /* No Pro, o estado e os controles de arrumação passam juntos para duas linhas
+     quando o palco encolhe. O nome do estado não fica espremido entre os ícones. */
+  .sz-pro-stage.sz-jogo > .sz-jogo__linha {
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+  .sz-pro-stage.sz-jogo .sz-jogo__linha > [data-sz-selo-do-jogo] {
+    flex: none;
+    max-width: 100%;
+  }
+  .sz-pro-stage.sz-jogo .sz-jogo__acoes {
+    flex-wrap: wrap;
+    max-width: 100%;
+  }
+
+  @container sz-jogo (width < 27rem) {
+    .sz-pro-stage.sz-jogo .sz-jogo__acoes {
+      gap: 4px;
+    }
+    .sz-pro-stage.sz-jogo .sz-arrumar.kz-abas {
+      gap: 0;
+      padding: 2px;
+    }
+  }
+
+  /* Quatro abas de texto também cabem no telefone estreito. */
+  @container kz-abas-da-tela (width < 24rem) {
+    [data-sz-kids] .kz-abas-da-tela > .kz-abas:has(> button:nth-child(4)) {
+      grid-auto-columns: minmax(0, 1fr);
+      gap: 2px;
+    }
+    [data-sz-kids] .kz-abas-da-tela > .kz-abas:has(> button:nth-child(4)) > button {
+      min-width: 0;
+      padding-inline: 2px;
+      font-size: clamp(0.75rem, 3.7cqw, 1rem);
+      white-space: normal;
+      overflow-wrap: anywhere;
+    }
+  }
+
+  /* O Python clássico usa a gaveta só para saída. No telefone ela é uma aba
+     inteira. Problemas e ferramentas de investigação mantêm a altura normal. */
+  [data-sz-kids] .sz-classic-dock[data-variant="drawer"][data-python-messages] {
+    > .sz-pro-dock__body {
+      height: clamp(4rem, 8dvh, 6rem);
+    }
+    .sz-console {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      align-items: stretch;
+    }
+    .sz-console__tools {
+      grid-column: 2;
+      grid-row: 1;
+      border-bottom: none;
+      color: var(--sz-ink);
+    }
+    .sz-console__log {
+      grid-column: 1;
+      grid-row: 1;
+      align-content: safe center;
+      font-size: var(--fx-letra);
+    }
+  }
+
   /* ── A lista de conferência (Construtor e Inventor) e as partes do projeto (Inventor) ── */
   .sz-conferir {
     display: flex;
@@ -1580,5 +1645,29 @@
     .sz-jogo__bandeja {
       grid-template-columns: repeat(3, minmax(0, 1fr));
     }
+  }
+}
+
+/* Na Faísca, a mesa embutida mantém Apoios, Ouvir e Desfazer visíveis.
+ * A largura disponível já desconta a moldura da aula e a do cartão.
+ * Reserve também 44 px para editar o nome do projeto entre os comandos. */
+@container kz-editor (width < 22rem) {
+  .kz-estudio-na-aula [data-sz-faisca] .kz-editor .kz-barra {
+    --fx-toque: 44px;
+    --fx-ouvir: 44px;
+    --fx-vao: 12px;
+    gap: 5px;
+    padding-inline: 6px;
+  }
+  .kz-estudio-na-aula [data-sz-faisca] .kz-editor__fim {
+    flex-shrink: 0;
+  }
+}
+
+@container kz-editor (width < 15.5rem) {
+  .kz-estudio-na-aula [data-sz-faisca] .kz-editor .kz-barra {
+    --fx-vao: 10px;
+    gap: 3px;
+    padding-inline: 2px;
   }
 }

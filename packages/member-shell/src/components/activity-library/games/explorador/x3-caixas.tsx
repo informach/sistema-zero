@@ -7,7 +7,7 @@ import {
 } from '@sistemazero/core/activity-games/explorador/x3'
 import { useState } from 'react'
 import { cn } from '../../../../lib/cn'
-import { BALOO, em } from './m1-pecas'
+import { BALOO, em, useRetrato } from './m1-pecas'
 import type { ExploradorGameProps } from './tipos'
 import {
   useX3Arrasto,
@@ -51,20 +51,28 @@ export function CaixasGame({
   const decide = onDecide ?? onPlay
   const parado = disabled || mode === 'still'
   const { caixas: nb, limite, pecas: np } = config
+  const [ref, retrato] = useRetrato(740)
+  const colunas = retrato ? Math.ceil(nb / 2) : nb
+  const largura = retrato ? 700 : 1152
   const w = nb >= 5 ? 180 : 200
   const gap = nb >= 5 ? 24 : 40
-  const x0 = (1152 - (nb * w + (nb - 1) * gap)) / 2
-  const bx = (b: number) => x0 + b * (w + gap)
+  const bx = (b: number) => {
+    const qtd = b < colunas ? colunas : nb - colunas
+    return (largura - qtd * w - (qtd - 1) * gap) / 2 + (b % colunas) * (w + gap)
+  }
+  const by = (b: number) => (retrato ? 20 + Math.floor(b / colunas) * 230 : BOX_Y)
   const umaFila = np <= 8
-  const ps = umaFila ? 72 : 60
-  const passoX = umaFila ? 92 : 72
-  const porFila = umaFila ? np : 8
+  const ps = retrato ? 84 : umaFila ? 72 : 60
+  const passoX = retrato ? 104 : umaFila ? 92 : 72
+  const porFila = retrato ? Math.min(6, np) : umaFila ? np : 8
   const larguraFila = porFila * passoX - (passoX - ps)
-  const fila0 = 576 - larguraFila / 2
+  const fila0 = largura / 2 - larguraFila / 2
   const casaPeca = (i: number) =>
-    umaFila
-      ? { x: fila0 + i * passoX, y: 322 }
-      : { x: fila0 + (i % 8) * passoX, y: 308 + Math.floor(i / 8) * 76 }
+    retrato
+      ? { x: fila0 + (i % porFila) * passoX, y: 519 + Math.floor(i / porFila) * 104 }
+      : umaFila
+        ? { x: fila0 + i * passoX, y: 322 }
+        : { x: fila0 + (i % 8) * passoX, y: 308 + Math.floor(i / 8) * 76 }
 
   const pior = nb * limite
   const garante = pior + 1
@@ -128,7 +136,7 @@ export function CaixasGame({
     const cy = p.y + dy + ps / 2
     for (let b = 0; b < nb; b++) {
       const x = bx(b)
-      if (cx > x - 10 && cx < x + w + 10 && cy > 18 && cy < 248) return b
+      if (cx > x - 10 && cx < x + w + 10 && cy > by(b) - 20 && cy < by(b) + BOX_H + 40) return b
     }
     return null
   }
@@ -143,174 +151,190 @@ export function CaixasGame({
   const bandejaW = larguraFila + 48
 
   return (
-    <X3Prancha tema={T}>
-      <span
-        aria-hidden="true"
-        style={{
-          ...em(bandejaX, 284, bandejaW, umaFila ? 150 : 176),
-          boxSizing: 'border-box',
-          borderRadius: 28,
-          background: T.bg,
-          border: `3px solid ${T.light}`,
-          opacity: pergunta ? 0 : 1,
-        }}
-      />
-      {conta.map((n, b) => {
-        const x = bx(b)
-        const ruim = marks.has(`caixa-${b}`) && cheias.includes(b)
-        const menor = marks.has('espalhar') && cheias.length > 0 && n < limite
-        const cheia = n > limite
-        const esc = w / 200
-        const bolas = play.postas.filter((p) => p.caixa === b)
-        return (
-          <button
-            // biome-ignore lint/suspicious/noArrayIndexKey: as caixas são fixas
-            key={b}
-            type="button"
-            data-fg-alvo={aceso === b ? '' : undefined}
-            aria-label={`Caixa ${b + 1}, com ${n}`}
-            disabled={parado}
-            onClick={() => tocarCaixa(b)}
-            className={cn('border-0 bg-transparent p-0', ruim && 'fg-wrong')}
-            style={{ ...em(x, BOX_Y, w, BOX_H), cursor: parado ? 'default' : 'pointer', zIndex: 6 }}
-          >
-            <svg
-              width={w}
-              height={BOX_H}
-              viewBox={`0 0 200 ${BOX_H}`}
-              preserveAspectRatio="none"
-              aria-hidden="true"
-              style={em(0, 0)}
-            >
-              <path
-                d="M14 30 L34 8 H166 L186 30 Z"
-                fill={ruim ? X3_COR.vermelhoClaro : T.light}
-                stroke={T.step}
-                strokeWidth="4"
-                strokeLinejoin="round"
-              />
-              <rect
-                x="14"
-                y="30"
-                width="172"
-                height="132"
-                rx="14"
-                fill={ruim ? X3_COR.vermelhoClaro : menor ? X3_COR.creme : '#fff'}
-                stroke={
-                  ruim
-                    ? X3_COR.vermelho
-                    : menor
-                      ? X3_COR.amareloForte
-                      : cheia
-                        ? X3_COR.verde
-                        : T.main
-                }
-                strokeWidth={ruim || menor || cheia ? 7 : 4}
-              />
-            </svg>
-            {bolas.map((p, j) => (
-              <span
-                key={p.peca}
-                aria-hidden="true"
-                className="fg-x3-chega rounded-full"
-                style={{
-                  ...em(
-                    Math.round(w / 2 - 52 * esc - 4 + (j % 2) * 58 * esc),
-                    150 - 8 - (Math.floor(j / 2) + 1) * 52,
-                    48,
-                    48,
-                  ),
-                  background: CORES[p.peca % 6],
-                  boxShadow: `inset 0 -6px 0 ${SOMBRAS[p.peca % 6]}, inset 0 5px 0 rgba(255,255,255,.4)`,
-                }}
-              />
-            ))}
-          </button>
-        )
-      })}
-      {conta.map((n, b) => {
-        const cheia = n > limite
-        return (
-          <span
-            // biome-ignore lint/suspicious/noArrayIndexKey: as caixas são fixas
-            key={b}
-            aria-hidden="true"
-            className="grid place-items-center"
-            style={{
-              ...em(bx(b) + w / 2 - 28, BOX_Y + BOX_H + 6, 56, 40),
-              ...BALOO,
-              borderRadius: 14,
-              background: cheia ? X3_COR.verde : T.light,
-              color: cheia ? '#fff' : T.deep,
-              fontSize: 28,
-              zIndex: 6,
-            }}
-          >
-            {n}
-          </span>
-        )
-      })}
-      {pergunta
-        ? null
-        : livres.map((i) => {
-            const p = casaPeca(i)
-            const arrastando = drag.arrasto?.item === `peca-${i}`
-            const brilha = total === pior && i === primeiraLivre && !arrastando
-            return (
-              <button
-                key={i}
-                type="button"
-                aria-label="Peça"
-                aria-pressed={sel === i}
-                disabled={parado}
-                {...drag.bind(`peca-${i}`, parado)}
-                onClick={drag.toque(() => tocarPeca(i))}
-                className={cn('rounded-full border-0 p-0', brilha && 'fg-x3-brilha')}
-                style={{
-                  ...em(p.x, p.y, ps, ps),
-                  background: CORES[i % 6],
-                  boxShadow: `inset 0 -7px 0 ${SOMBRAS[i % 6]}, inset 0 6px 0 rgba(255,255,255,.4)${sel === i ? `, 0 0 0 5px ${X3_COR.tinta}` : ''}`,
-                  touchAction: 'none',
-                  cursor: 'grab',
-                  zIndex: arrastando ? 50 : 20,
-                  transform: arrastando
-                    ? `translate(${drag.arrasto?.dx ?? 0}px, ${drag.arrasto?.dy ?? 0}px) scale(1.1)`
-                    : undefined,
-                  transition: arrastando ? 'none' : 'left .2s ease, top .2s ease',
-                }}
-              />
-            )
-          })}
-      {config.cartas && !pergunta ? (
-        <X3Contador
-          rotulo="postas"
-          valor={String(total)}
-          x={920}
-          y={308}
-          w={190}
-          h={130}
-          tema={T}
+    <div ref={ref} className="w-full min-w-0">
+      <X3Prancha tema={T} largura={largura} altura={retrato ? (umaFila ? 671 : 891) : undefined}>
+        <span
+          aria-hidden="true"
+          style={{
+            ...em(
+              bandejaX,
+              retrato ? 494 : 284,
+              bandejaW,
+              retrato ? (umaFila ? 134 : 238) : umaFila ? 150 : 176,
+            ),
+            boxSizing: 'border-box',
+            borderRadius: 28,
+            background: T.bg,
+            border: `3px solid ${T.light}`,
+            opacity: pergunta ? 0 : 1,
+          }}
         />
-      ) : null}
-      {pergunta && config.cartas ? (
-        <>
-          <X3Rotulo x={196} y={306} tamanho={30} cor={T.deep}>
-            Qual é o menor total?
-          </X3Rotulo>
-          <X3Cartas
-            opcoes={config.cartas}
-            escolha={play.resposta}
-            marks={marks}
-            certa={passou}
-            disabled={parado}
-            onPick={(resposta) => decide({ ...play, resposta })}
+        {conta.map((n, b) => {
+          const x = bx(b)
+          const ruim = marks.has(`caixa-${b}`) && cheias.includes(b)
+          const menor = marks.has('espalhar') && cheias.length > 0 && n < limite
+          const cheia = n > limite
+          const esc = w / 200
+          const bolas = play.postas.filter((p) => p.caixa === b)
+          return (
+            <button
+              // biome-ignore lint/suspicious/noArrayIndexKey: as caixas são fixas
+              key={b}
+              type="button"
+              data-fg-alvo={aceso === b ? '' : undefined}
+              aria-label={`Caixa ${b + 1}, com ${n}`}
+              disabled={parado || pergunta}
+              onClick={() => tocarCaixa(b)}
+              className={cn('border-0 bg-transparent p-0', ruim && 'fg-wrong')}
+              style={{
+                ...em(x, by(b), w, BOX_H),
+                cursor: parado ? 'default' : 'pointer',
+                zIndex: 6,
+              }}
+            >
+              <svg
+                width={w}
+                height={BOX_H}
+                viewBox={`0 0 200 ${BOX_H}`}
+                preserveAspectRatio="none"
+                aria-hidden="true"
+                style={em(0, 0)}
+              >
+                <path
+                  d="M14 30 L34 8 H166 L186 30 Z"
+                  fill={ruim ? X3_COR.vermelhoClaro : T.light}
+                  stroke={T.step}
+                  strokeWidth="4"
+                  strokeLinejoin="round"
+                />
+                <rect
+                  x="14"
+                  y="30"
+                  width="172"
+                  height="132"
+                  rx="14"
+                  fill={ruim ? X3_COR.vermelhoClaro : menor ? X3_COR.creme : '#fff'}
+                  stroke={
+                    ruim
+                      ? X3_COR.vermelho
+                      : menor
+                        ? X3_COR.amareloForte
+                        : cheia
+                          ? X3_COR.verde
+                          : T.main
+                  }
+                  strokeWidth={ruim || menor || cheia ? 7 : 4}
+                />
+              </svg>
+              {bolas.map((p, j) => (
+                <span
+                  key={p.peca}
+                  aria-hidden="true"
+                  className="fg-x3-chega rounded-full"
+                  style={{
+                    ...em(
+                      Math.round(w / 2 - 52 * esc - 4 + (j % 2) * 58 * esc),
+                      150 - 8 - (Math.floor(j / 2) + 1) * 52,
+                      48,
+                      48,
+                    ),
+                    background: CORES[p.peca % 6],
+                    boxShadow: `inset 0 -6px 0 ${SOMBRAS[p.peca % 6]}, inset 0 5px 0 rgba(255,255,255,.4)`,
+                  }}
+                />
+              ))}
+            </button>
+          )
+        })}
+        {conta.map((n, b) => {
+          const cheia = n > limite
+          return (
+            <span
+              // biome-ignore lint/suspicious/noArrayIndexKey: as caixas são fixas
+              key={b}
+              aria-hidden="true"
+              className="grid place-items-center"
+              style={{
+                ...em(bx(b) + w / 2 - 28, by(b) + BOX_H + 6, 56, 40),
+                ...BALOO,
+                borderRadius: 14,
+                background: cheias.includes(b) ? X3_COR.vermelho : cheia ? X3_COR.verde : T.light,
+                color: cheia ? '#fff' : T.deep,
+                fontSize: retrato ? 35 : 28,
+                zIndex: 6,
+              }}
+            >
+              {n}
+            </span>
+          )
+        })}
+        {pergunta
+          ? null
+          : livres.map((i) => {
+              const p = casaPeca(i)
+              const arrastando = drag.arrasto?.item === `peca-${i}`
+              const brilha = total === pior && i === primeiraLivre && !arrastando
+              return (
+                <button
+                  key={i}
+                  type="button"
+                  aria-label="Peça"
+                  aria-pressed={sel === i}
+                  disabled={parado}
+                  {...drag.bind(`peca-${i}`, parado)}
+                  onClick={drag.toque(() => tocarPeca(i))}
+                  className={cn('rounded-full border-0 p-0', brilha && 'fg-x3-brilha')}
+                  style={{
+                    ...em(p.x, p.y, ps, ps),
+                    background: CORES[i % 6],
+                    boxShadow: `inset 0 -7px 0 ${SOMBRAS[i % 6]}, inset 0 6px 0 rgba(255,255,255,.4)${sel === i ? `, 0 0 0 5px ${X3_COR.tinta}` : ''}`,
+                    touchAction: 'none',
+                    cursor: 'grab',
+                    zIndex: arrastando ? 50 : 20,
+                    transform: arrastando
+                      ? `translate(${drag.arrasto?.dx ?? 0}px, ${drag.arrasto?.dy ?? 0}px) scale(1.1)`
+                      : undefined,
+                    transition: arrastando ? 'none' : 'left .2s ease, top .2s ease',
+                  }}
+                />
+              )
+            })}
+        {config.cartas && !pergunta ? (
+          <X3Contador
+            rotulo="postas"
+            valor={String(total)}
+            x={retrato ? 255 : 920}
+            y={retrato ? 744 : 308}
+            w={190}
+            h={130}
             tema={T}
-            x={196}
-            y={358}
-            rotulo={`Qual é o menor total de peças que garante pelo menos ${limite + 1} em uma mesma caixa?`}
           />
-        </>
-      ) : null}
-    </X3Prancha>
+        ) : null}
+        {pergunta && config.cartas ? (
+          <>
+            <X3Rotulo
+              x={retrato ? 130 : 196}
+              y={retrato ? 552 : 306}
+              tamanho={retrato ? 41 : 30}
+              cor={T.deep}
+            >
+              Qual é o menor total?
+            </X3Rotulo>
+            <X3Cartas
+              opcoes={config.cartas}
+              escolha={play.resposta}
+              marks={marks}
+              certa={passou}
+              disabled={parado}
+              onPick={(resposta) => decide({ ...play, resposta })}
+              tema={T}
+              x={retrato ? 137 : 196}
+              y={retrato ? 635 : 358}
+              rotulo={`Qual é o menor total de peças que garante pelo menos ${limite + 1} em uma mesma caixa?`}
+            />
+          </>
+        ) : null}
+      </X3Prancha>
+    </div>
   )
 }

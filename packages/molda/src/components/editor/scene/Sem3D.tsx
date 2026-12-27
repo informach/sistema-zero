@@ -37,7 +37,7 @@ function FalhaAoAbrir({ children }: { children: ReactNode }) {
   return (
     <Janela
       titulo={titulo}
-      figura={<ZappyDaCasa jeito="thinking" />}
+      className="mld-sem-3d"
       frase={frase}
       alerta
       ouvir={<Dizer frases={[titulo, frase]} />}
@@ -48,11 +48,16 @@ function FalhaAoAbrir({ children }: { children: ReactNode }) {
         </Botao>
       }
     >
-      {modelo.thumb ? (
-        <span className="kz-janela__foto">
-          <img src={modelo.thumb} alt={modelo.name} />
+      <div className="mld-sem-3d__modelo">
+        <span className="kz-figura" aria-hidden>
+          <ZappyDaCasa jeito="thinking" />
         </span>
-      ) : null}
+        {modelo.thumb ? (
+          <span className="kz-janela__foto">
+            <img src={modelo.thumb} alt={modelo.name} />
+          </span>
+        ) : null}
+      </div>
     </Janela>
   )
 }

@@ -16,7 +16,7 @@ export interface TreeViewNode {
   children: TreeViewNode[]
 }
 
-export function buildTreeView(tree: ProjectTree): TreeViewNode[] {
+export function buildTreeView(tree: ProjectTree, entrypoint?: string): TreeViewNode[] {
   const nodes = new Map<string, TreeViewNode>()
 
   const ensure = (path: string, kind: 'file' | 'dir'): TreeViewNode => {
@@ -49,9 +49,13 @@ export function buildTreeView(tree: ProjectTree): TreeViewNode[] {
   }
 
   const sortRec = (list: TreeViewNode[]): void => {
-    list.sort((a, b) =>
-      a.kind !== b.kind ? (a.kind === 'dir' ? -1 : 1) : a.name.localeCompare(b.name),
-    )
+    list.sort((a, b) => {
+      if (a.kind !== b.kind) return a.kind === 'dir' ? -1 : 1
+      // No Kids a primeira linha de arquivo mostra onde o jogo começa.
+      if (a.path === entrypoint) return -1
+      if (b.path === entrypoint) return 1
+      return a.name.localeCompare(b.name)
+    })
     for (const child of list) sortRec(child.children)
   }
   sortRec(roots)
