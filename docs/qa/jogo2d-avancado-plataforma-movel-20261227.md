@@ -105,4 +105,17 @@ Iguais nos três modos (cooperação, turnos e ação).
 
 ## CI
 
-(preenchido no fim)
+`qa/jogo2d-plataforma-movel-20261227` em `8be9670f19` (a correção `26852ae79f` com a origin/staging
+`85a3262748` juntada por merge, sem conflito; os gerados conferem de novo depois da junção). O CI
+focado foi cancelado e o completo rodou: run `52154712006`.
+
+- 1ª tentativa: 40 jobs verdes, entre eles `ci-estudio` (o teste novo, a `controller-parity` com os
+  oito trechos, o Reino Zero Pro e o `adapter-support.json`), `multiplayer-kernel`,
+  `multiplayer-online-*`, `multiplayer-python-browser` e os e2e do Estúdio. Reprovaram, sem relação
+  com a mudança: `desktop-windows` ("Browser worker requires Node.js 22 or newer" no runner),
+  `ci-pacotes` (dois testes do community-kids; na staging `2357aa8c4a`, run `52154917463`, o mesmo job
+  reprovou no community-kids), `ci-multiplayer` (dois testes de drenagem e réplicas da MP-24) e
+  `studio-e2e-chromium-1` (o servidor do e2e não subiu: HTTP 503 ao baixar o Pyodide; o mesmo job da
+  staging no run `52154917463` reprovou igual, HTTP 403 no `pyodide.mjs`). No mesmo job o caso do
+  Cadê Todo Mundo (Jogo 2D) passou na repetição (flaky).
+- Rerun dos que falharam: **os quatro verdes; run concluído com sucesso (45 verdes, 1 pulado)**.
