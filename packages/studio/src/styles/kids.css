@@ -964,6 +964,32 @@
     height: clamp(min(var(--sz-jogo-inteiro), 280px), 100cqh - 426px, var(--sz-jogo-inteiro));
   }
 
+  /* No telefone, a barra da aula e os objetivos deixam pouca altura. O palco e os
+     cartões rolam juntos. Não encolher a prévia para reservar espaço para os cartões. */
+  @media (width < 40rem) {
+    .sz-jogo[data-palco="explorador"] {
+      overflow-y: auto;
+    }
+    .sz-jogo[data-palco="explorador"] > .sz-cena-palco {
+      flex: none;
+      min-height: 200px;
+    }
+    .sz-jogo[data-palco="explorador"] > .sz-cena-arrumacao-slot {
+      flex: 1 0 auto;
+      overflow: visible;
+    }
+    /* Na aula curta, o lembrete sem mudanças pendentes fica logo abaixo do palco.
+       Quando há algo a testar, o aviso amarelo continua antes dos comandos. */
+    @container sz-jogo (height < 23rem) {
+      .sz-jogo[data-palco="explorador"] > .sz-jogo__lembrete[data-mudancas="0"] {
+        order: 1;
+      }
+      .sz-jogo[data-palco="explorador"] > .sz-cena-arrumacao-slot {
+        order: 2;
+      }
+    }
+  }
+
   /* Tela deitada e baixa, com o jogo numa parte só dele: quem entra e os cenários vão para o lado, e
      o palco fica com a altura toda. */
   @media not ((height < 30rem) and (orientation: landscape) and (width >= 40rem)) {

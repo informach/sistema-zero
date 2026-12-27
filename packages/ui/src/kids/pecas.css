@@ -5224,6 +5224,20 @@
     }
   }
 
+  /* Na aula expandida, preservar a legenda de envio ao lado dos três controles. */
+  @container kz-editor (width < 23rem) {
+    .kz-editor__da-aula {
+      gap: 4px;
+    }
+    .kz-editor__da-aula > .kz-botao--projeto {
+      padding-inline: 4px;
+      font-size: 0.9375rem;
+    }
+    .kz-editor__da-aula > .kz-botao--projeto > svg {
+      display: none;
+    }
+  }
+
   /* ── A loja: moedas, famílias, peças e amostras (Meu personagem e Meu quarto) ── */
   .kz-moedas {
     display: inline-flex;
