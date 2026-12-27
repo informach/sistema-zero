@@ -2,6 +2,15 @@
 // `computacao-comum/tela.js`; dados, imagens e o canal privado vêm do Kids.
 const { games, stampNames, words, msg } = roteiro
 
+roteiro.evidence = [
+  ['Dar uma ordem de cada vez e ver o que ela faz.'],
+  ['Reconhecer um caminho mesmo quando as cores do mapa mudam.'],
+  ['Escolher os comandos que cada máquina entende.'],
+  ['Distinguir as peças que podemos tocar dos programas que usamos.'],
+  ['Representar e guardar informações em diferentes formatos.'],
+  ['Usar a legenda para descobrir o que um número representa.'],
+]
+
 // ── Os desenhos ──
 const svg = (v, stuff, cl = '') =>
   '<svg aria-hidden="true" viewBox="' +

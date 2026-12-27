@@ -69,6 +69,34 @@ describe.each(niveis)('Computação, %s %s', (faixa, nivel) => {
       expect(tela.page.querySelector('dialog[open]')).toBeNull()
     })
   }
+  test('a orientação da rodada respeita a faixa e conserva o progresso', async () => {
+    const tela = await abrir(faixa, nivel, 0, 1)
+    const antes = palco(tela)
+    await tocar(tela, 'adult')
+    const janela = tela.page.querySelector('dialog[open]')
+    expect(titulo(tela)).toBe(faixa === 'realizador' ? 'Meu registro' : 'Para o adulto')
+    if (faixa === 'faisca') {
+      expect(doTipo(tela, 'janela').at(-1)).toMatchObject({ aberta: true, central: true })
+      expect(janela?.classList.contains('kz-janela--larga')).toBe(true)
+      expect(
+        janela?.querySelectorAll('.kz-janela__miolo > .kz-linhas-do-adulto > li'),
+      ).toHaveLength(4)
+      expect(janela?.textContent).toContain('O que a criança aprende')
+      expect(janela?.textContent).toContain('1 rodada feita de 3')
+    } else {
+      expect(janela?.classList.contains('kz-janela--gaveta')).toBe(true)
+      if (faixa !== 'realizador') {
+        expect(janela?.querySelector('.kz-linhas-do-adulto')?.textContent).toContain(
+          'O que se aprende',
+        )
+        expect(janela?.textContent).toContain('Na BNCC')
+      }
+    }
+    expect(janela?.textContent).toContain('Voltar ao jogo')
+    await tocar(tela, 'close')
+    expect(palco(tela)).toBe(antes)
+  })
+
   test('cancelar a abertura devolve o mapa e permite tentar de novo', async () => {
     const tela = await abrir(faixa, nivel)
     tela.responder({ type: 'jogar', jogo: 0 })

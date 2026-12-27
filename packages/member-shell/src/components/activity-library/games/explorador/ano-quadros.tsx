@@ -713,33 +713,27 @@ function ContaArmada({
   conta,
   v,
   casas,
-  parado,
 }: Readonly<{
   conta: Readonly<{ a: number; b: number; op: '+' | '-' }>
   v: readonly number[]
   casas: number
-  parado: boolean
 }>) {
   const linha = (n: number) => String(n).padStart(casas, ' ').split('')
   const total = conta.op === '+' ? conta.a + conta.b : conta.a - conta.b
   const pronta = v.every((d) => d < 10) && valorDosBlocos(v) === total
-  // Embaixo do traço mora o resultado. Na conta de menos o quadro começa com o número inteiro, e no
-  // cartão nada se mexe: ali fica o “?” até a conta dar certo. Na de mais, cada casa entra pronta.
-  const resultado = pronta
-    ? linha(total)
-    : conta.op === '-' || parado
-      ? linha(0).map((d) => (d === '0' ? '?' : d))
-      : v.slice(4 - casas).map((d) => (d > 9 ? '?' : String(d)))
+  // Se as unidades ainda têm um grupo de dez, a dezena também vai mudar.
+  const resultado = pronta ? linha(total) : linha(0).map(() => '?')
   const celula: CSSProperties = {
     ...BALOO,
-    fontSize: 36,
-    width: 38,
+    fontSize: 'clamp(24px,6cqw,36px)',
+    lineHeight: 1.2,
+    width: 'clamp(28px,7cqw,38px)',
     textAlign: 'center',
     color: COR.tinta,
   }
   return (
     <div
-      className="p-4"
+      className="shrink-0 p-2 @2xl:p-4"
       style={cartao}
       role="img"
       aria-label={`Conta armada: ${conta.a} ${conta.op === '+' ? 'mais' : 'menos'} ${conta.b}`}
@@ -793,39 +787,70 @@ export function QuadroBlocos({
         mudar={mudar}
       />
     )
+  const somar = q.conta.op === '+'
   const primeira = 4 - q.casas
   const trocar = (i: number) => mudar(v.map((n, j) => (j === i ? n - 10 : j === i - 1 ? n + 1 : n)))
   const abrir = (i: number) => mudar(v.map((n, j) => (j === i ? n - 1 : j === i + 1 ? n + 10 : n)))
   return (
-    <div className="flex flex-wrap items-center justify-center gap-4">
-      {q.conta ? <ContaArmada conta={q.conta} v={v} casas={q.casas} parado={parado} /> : null}
-      <div className="flex flex-wrap justify-center gap-3">
-        {CASAS_DO_ANO.map((nome, i) => {
-          if (i < primeira) return null
-          const n = v[i] ?? 0
-          const abre = i < 3 && n > 0 && (v[i + 1] ?? 0) < 10
-          // Na conta de menos, a casa que acabou de receber dez abre a próxima (203 − 85).
-          const troca10 = i > primeira && n >= 10 && !(abre && q.conta?.op === '-')
-          return (
-            <div
-              key={nome}
-              className="flex w-52 flex-col items-center gap-2 p-3"
-              style={{ ...cartao, ...(marks.has(`casa-${i}`) ? { boxShadow: ANEL_ACESO } : {}) }}
-            >
-              <span style={{ ...BALOO, fontSize: 22, color: COR.tinta }}>{nome}</span>
-              <Material casa={i} n={n} />
-              {parado ? (
-                <span style={{ ...BALOO, fontSize: 30, color: COR.tinta }}>{n}</span>
-              ) : (
-                <>
-                  <Contador
-                    nome={nome}
-                    valor={n}
-                    min={0}
-                    max={19}
-                    disabled={travado}
-                    onChange={(novo) => mudar(troca(v, i, novo))}
-                  />
+    <div className="@container w-full max-w-3xl mx-auto">
+      <div className="flex flex-col items-center justify-center gap-2 @2xl:flex-row @2xl:gap-4">
+        <ContaArmada conta={q.conta} v={v} casas={q.casas} />
+        <div
+          className="grid w-full min-w-0 max-w-[28rem] gap-1.5 @lg:gap-3"
+          style={{ gridTemplateColumns: `repeat(${q.casas},minmax(0,1fr))` }}
+        >
+          {CASAS_DO_ANO.map((nome, i) => {
+            if (i < primeira) return null
+            const n = v[i] ?? 0
+            const abre = !somar && i < 3 && n > 0 && (v[i + 1] ?? 0) < 10
+            // Só na soma. Na subtração, trocar logo após abrir desfaria o passo anterior.
+            const troca10 = somar && i > primeira && n >= 10
+            return (
+              <div
+                key={nome}
+                className="@container flex min-w-0 flex-col items-center gap-2 px-1 py-3"
+                style={{ ...cartao, ...(marks.has(`casa-${i}`) ? { boxShadow: ANEL_ACESO } : {}) }}
+              >
+                <span style={{ ...BALOO, fontSize: 'clamp(14px,16cqw,22px)', color: COR.tinta }}>
+                  {nome}
+                </span>
+                <Material casa={i} n={n} />
+                <div className="mt-auto flex w-full flex-col @[126px]:flex-row items-center justify-center gap-0.5">
+                  {!parado && !somar && (
+                    <Botao
+                      label={`Tirar: ${nome}`}
+                      claro
+                      disabled={travado || !n}
+                      onClick={() => mudar(troca(v, i, n - 1))}
+                      style={{ minWidth: 42, padding: 0 }}
+                    >
+                      −
+                    </Botao>
+                  )}
+                  <output
+                    aria-label={`${nome}: ${n}`}
+                    style={{
+                      ...BALOO,
+                      fontSize: 'clamp(25px,18cqw,34px)',
+                      minWidth: 34,
+                      textAlign: 'center',
+                      color: COR.tinta,
+                    }}
+                  >
+                    {n}
+                  </output>
+                  {!parado && !somar && (
+                    <Botao
+                      label={`Pôr: ${nome}`}
+                      disabled={travado || n >= 19}
+                      onClick={() => mudar(troca(v, i, n + 1))}
+                      style={{ minWidth: 42, padding: 0 }}
+                    >
+                      +
+                    </Botao>
+                  )}
+                </div>
+                {!parado && (
                   <div className="flex min-h-14 gap-2">
                     {troca10 ? (
                       <Botao
@@ -833,7 +858,9 @@ export function QuadroBlocos({
                         disabled={travado || (v[i - 1] ?? 0) > 18}
                         onClick={() => trocar(i)}
                         style={{
-                          fontSize: 19,
+                          fontSize: 'clamp(14px,13cqw,18px)',
+                          maxWidth: '100cqw',
+                          padding: '0 6px',
                           background: COR.verde,
                           boxShadow: `0 5px 0 ${COR.verdeEscuro}`,
                         }}
@@ -846,17 +873,21 @@ export function QuadroBlocos({
                         claro
                         disabled={travado}
                         onClick={() => abrir(i)}
-                        style={{ fontSize: 19 }}
+                        style={{
+                          fontSize: 'clamp(14px,14cqw,19px)',
+                          padding: '0 4px',
+                          maxWidth: '100cqw',
+                        }}
                       >
                         Abrir 1 →
                       </Botao>
                     ) : null}
                   </div>
-                </>
-              )}
-            </div>
-          )
-        })}
+                )}
+              </div>
+            )
+          })}
+        </div>
       </div>
     </div>
   )
