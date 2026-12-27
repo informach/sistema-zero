@@ -3668,16 +3668,22 @@
   }
   /* No celular a pergunta ocupa uma linha inteira abaixo do Ouvir e do X. */
   @media (width < 30rem) {
-    .kz-janela__titulo:is(:first-child, :has(> :first-child:not(.kz-secao))):has(> .kz-ouvir) {
+    .kz-janela__titulo:is(:first-child, :has(> :first-child:not(.kz-secao))):has(> .kz-ouvir):not(
+        :has(> .kz-janela__foto)
+      ) {
       flex-wrap: wrap;
       justify-content: center;
       padding-inline: 0;
     }
     .kz-janela__miolo[data-alinhado="esquerda"]
-      .kz-janela__titulo:is(:first-child, :has(> :first-child:not(.kz-secao))):has(> .kz-ouvir) {
+      .kz-janela__titulo:is(:first-child, :has(> :first-child:not(.kz-secao))):has(> .kz-ouvir):not(
+        :has(> .kz-janela__foto)
+      ) {
       justify-content: start;
     }
-    .kz-janela__titulo:is(:first-child, :has(> :first-child:not(.kz-secao))):has(> .kz-ouvir)
+    .kz-janela__titulo:is(:first-child, :has(> :first-child:not(.kz-secao))):has(> .kz-ouvir):not(
+        :has(> .kz-janela__foto)
+      )
       > .kz-secao {
       flex: 1 0 100%;
       order: 1;
@@ -4900,6 +4906,22 @@
       flex-wrap: wrap;
       justify-content: center;
     }
+  }
+  .kz-janela__titulo > .kz-janela__foto {
+    width: min(5.75rem, 30%);
+    flex: none;
+  }
+  @media (width < 30rem) {
+    .kz-janela__titulo:has(> .kz-janela__foto) {
+      gap: calc(var(--fx-vao) * 0.5);
+    }
+    .kz-janela__titulo:has(> .kz-ouvir) > .kz-janela__foto {
+      width: 23%;
+    }
+  }
+  .kz-janela__foto + .kz-secao {
+    min-width: 0;
+    overflow-wrap: anywhere;
   }
   .kz-opcoes-da-criacao {
     display: grid;

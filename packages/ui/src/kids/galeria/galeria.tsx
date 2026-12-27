@@ -679,7 +679,7 @@ export function Galeria(props: PropsDaGaleria) {
             opcoesDoItem(g, daJanela, opcoes?.(daJanela) ?? {}, faixa !== 'faisca')
           }
           aoEscolher={g.escolher}
-          comFrases={faixa !== 'faisca'}
+          faixa={faixa}
           onFechar={() => g.setJanela(null)}
         />
       ) : null}
