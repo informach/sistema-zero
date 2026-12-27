@@ -9,6 +9,7 @@ import {
   type GrantEvidence,
 } from '../../domain/access-rights/access-facts'
 import { type Course, isCourseAccessible } from '../../domain/course/course'
+import { courseServesSession } from '../../domain/course/course-distribution'
 import { EntitlementAggregate } from '../../domain/entitlement/entitlement.aggregate'
 import { AccessDeniedError } from '../../domain/entitlement/entitlement.errors'
 import { independentCourseAccessReason } from '../../domain/entitlement/independent-course-access'
@@ -26,6 +27,18 @@ import {
   readProfileRecordedLicense,
 } from './profile-recorded-license'
 import { resolveRecordedLearningOrigin } from './recorded-learning-origin'
+
+function isKidsCourse(course: Course) {
+  return (
+    course.audience === 'kids' &&
+    !isParentsCourse(course) &&
+    courseServesSession(course, {
+      subjectKind: 'learner_profile',
+      app: 'kids',
+      schoolStaff: false,
+    })
+  )
+}
 
 /** Guarda V1 preservada durante a sombra. Origem comercial factual e sujeito de estudo têm funções distintas. */
 export class LearnerLegacyRecordedAccessService {
@@ -117,7 +130,10 @@ export class LearnerLegacyRecordedAccessService {
       ...(evidence !== null && (!supplemental || evidence.length > 0)
         ? {
             supplemental,
-            includesJourney: evidence.some(({ grant }) => grant.resource.kind === 'journey'),
+            includesCourseCatalog: evidence.some(
+              ({ grant }) =>
+                grant.resource.kind === 'journey' || grant.resource.kind === 'digital_catalog',
+            ),
             profileCourseIds: [
               ...new Set(
                 evidence.flatMap((item) =>
@@ -126,8 +142,7 @@ export class LearnerLegacyRecordedAccessService {
               ),
             ],
             profileLicense: (course: Course) => {
-              if (supplemental && (course.audience !== 'kids' || isParentsCourse(course)))
-                return null
+              if (supplemental && !isKidsCourse(course)) return null
               const covered = profileCourseCoverage(
                 profileId,
                 course,
@@ -140,7 +155,7 @@ export class LearnerLegacyRecordedAccessService {
                   ids: covered.coverage.sourceGrantIds,
                   seal: seal(evidence, covered.coverage.sourceGrantIds),
                 })
-              return supplemental && covered?.resource.kind === 'course'
+              return supplemental && covered?.directCourse
                 ? { ...covered, independent: true }
                 : covered
             },
@@ -211,9 +226,8 @@ export class LearnerLegacyRecordedAccessService {
       course = structuredClone(courseInput)
     if (
       context.kind !== 'learner_profile' ||
-      course.audience !== 'kids' ||
+      !isKidsCourse(course) ||
       course.modality !== 'recorded' ||
-      isParentsCourse(course) ||
       !isCourseAccessible(course.status)
     )
       throw new AccessDeniedError()
