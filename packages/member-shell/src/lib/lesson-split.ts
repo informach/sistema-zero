@@ -52,6 +52,8 @@ export const SPLIT_COMFORT_WIDTH_PX = 1080
  * no limiar do conforto, e é ele que o teste cobra.
  */
 export const SPLIT_DEFAULT_SIZE = 50
+/** No Kids a coluna do editor é 1,2 vez a da orientação nos sete protótipos. */
+export const KIDS_LESSON_CONTENT_SIZE = 100 / 2.2
 
 export type LessonSplit = {
   /** A divisória existe E arrasta de verdade nesta largura. */

@@ -23,7 +23,7 @@ import {
 } from '@sistemazero/core/learning'
 import type { LiveSectionControl } from '@sistemazero/core/live'
 import { Button } from '@sistemazero/ui/button'
-import { usePecasDoKids } from '@sistemazero/ui/kids'
+import { desde, usePecasDoKids } from '@sistemazero/ui/kids'
 import { Check, ExternalLink, List, Lock } from 'lucide-react'
 import {
   createContext,
@@ -45,6 +45,7 @@ import { lessonGalleryWorks } from '../lib/lesson-gallery-works'
 import {
   ehEditorDeSecao,
   ehPreviaDeLivro,
+  KIDS_LESSON_CONTENT_SIZE,
   partirSecao,
   resolveLessonSplit,
   SPLIT_DEFAULT_SIZE,
@@ -73,7 +74,12 @@ import {
   useLessonPlayer,
 } from './lesson-player-context'
 import { useLessonPreview } from './lesson-preview-context'
-import { BotaoAnterior, BotaoDeAjuda, BotaoProxima } from './lesson-section-nav'
+import {
+  AvisoDoEstudioOffline,
+  BotaoAnterior,
+  BotaoDeAjuda,
+  BotaoProxima,
+} from './lesson-section-nav'
 import { LessonSectionStatus, textoDoItem } from './lesson-section-status'
 import {
   LessonVideoFloatContext,
@@ -347,6 +353,7 @@ const NOVA_TENTATIVA_MS = 500
 
 /** Chave do layout guardado. Mudou o `defaultSize` dos painéis? SUBA a versão. */
 const SPLIT_LAYOUT_KEY = 'sz:lesson-split:v4'
+const KIDS_SPLIT_LAYOUT_KEY = 'sz:kids:lesson-split:v5'
 
 /** Measure on attachment, including content mounted after a deferred child. The
  * observer follows sidebar and viewport changes; SSR starts in the compact mode. */
@@ -1491,16 +1498,23 @@ function LessonSectionsContent({
     )
   // No Kids, o que falta divide a linha com os botões.
   const statusNaLinha = immersive && pecasDoKids
+  // A transmissão continua com a mesma divisão da sala ao vivo.
+  const colunasKids = statusNaLinha && !floatingStage
+  const chaveDaDivisao = colunasKids ? KIDS_SPLIT_LAYOUT_KEY : SPLIT_LAYOUT_KEY
+  const tamanhoDaOrientacao = colunasKids ? KIDS_LESSON_CONTENT_SIZE : SPLIT_DEFAULT_SIZE
   // A próxima parte ainda não foi aberta pela professora: o botão fica travado E diz por quê.
   const esperaAProfessora = esperaAProfessoraAgora
   const esperaId = `${lesson.id}-espera-professora`
+  const faixaDoEstudio =
+    statusNaLinha && player?.creatorBand !== 'faisca' ? player?.creatorBand : null
+  const blocosDoEstudio = ativos.filter((bloco) => bloco.kind === 'studio').map((bloco) => bloco.id)
   const nextButton = (
     <BotaoProxima
       rotulo={copy.secoes.proxima}
       guardando={
         navigating === null
           ? null
-          : navigating === 'jogo'
+          : navigating === 'jogo' && !(faixaDoEstudio && desde(faixaDoEstudio, 'arquiteto'))
             ? copy.secoes.guardandoJogo
             : copy.secoes.guardandoTrabalho
       }
@@ -1736,9 +1750,8 @@ function LessonSectionsContent({
                 // e ele é gravado na MONTAGEM, sem ninguém arrastar (o estado nasce `[]`, o
                 // primeiro layout já difere e cai no autosave). Ou seja: o padrão anterior
                 // está no localStorage de todo mundo que abriu uma aula. Mudou o padrão?
-                // Suba a versão, senão o valor novo é letra morta. Os painéis nascem 50/50
-                // desde a `v4` (eram 30/70, e a parte com vídeo abria com o vídeo espremido).
-                autoSaveId={player?.viewerId ? `${SPLIT_LAYOUT_KEY}:${player.viewerId}` : null}
+                // Suba só a versão do ambiente que mudou. A aula do Kids tem sua própria chave.
+                autoSaveId={player?.viewerId ? `${chaveDaDivisao}:${player.viewerId}` : null}
                 className={cn(
                   // A lib injeta `display:flex; height:100%; overflow:hidden` INLINE. A página
                   // de aula é fluxo de documento (quem rola é a janela) e os painéis têm popover
@@ -1750,7 +1763,7 @@ function LessonSectionsContent({
                 <Panel
                   id="lesson-content"
                   order={1}
-                  defaultSize={SPLIT_DEFAULT_SIZE}
+                  defaultSize={tamanhoDaOrientacao}
                   minSize={contentMinimum}
                   maxSize={100 - toolMinimum}
                   className={cn(
@@ -1882,7 +1895,7 @@ function LessonSectionsContent({
                 <Panel
                   id="lesson-tool"
                   order={2}
-                  defaultSize={SPLIT_DEFAULT_SIZE}
+                  defaultSize={100 - tamanhoDaOrientacao}
                   minSize={toolMinimum}
                   maxSize={100 - contentMinimum}
                   className={cn(
@@ -1960,6 +1973,15 @@ function LessonSectionsContent({
                     : 'flex flex-wrap items-center justify-between gap-3 pt-5',
                 )}
               >
+                {faixaDoEstudio &&
+                player?.lessonDrafts?.studio?.supported &&
+                blocosDoEstudio.length > 0 ? (
+                  <AvisoDoEstudioOffline
+                    faixa={faixaDoEstudio}
+                    canal={player.lessonDrafts.studio}
+                    blocos={blocosDoEstudio}
+                  />
+                ) : null}
                 {immersive && helpForm}
                 {immersive && (helpNotice || navigationError) ? (
                   <div className="mx-auto w-full max-w-7xl space-y-1 pb-2">

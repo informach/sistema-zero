@@ -96,6 +96,49 @@
   height: 1.35em;
 }
 
+/* A faixa da aula é medida com o rodapé. Mesmo sem rede, Sair e os controles continuam disponíveis. */
+body:has(.kz-internet--aula) .kz-internet:not(.kz-internet--aula) {
+  display: none;
+}
+.sz-lesson-nav-immersive:has(.kz-internet--aula) {
+  background: var(--kz-quase-suave);
+}
+.sz-lesson-nav-immersive .kz-internet--aula {
+  margin: 0 auto;
+  max-width: 80rem;
+  padding: 0;
+  border-radius: 0;
+  box-shadow: none;
+}
+@media (width < 40rem) {
+  .kz-internet--aula .kz-internet__texto > * {
+    font-size: var(--fx-apoio);
+    line-height: 1.25;
+  }
+  .kz-internet--aula > .kz-ladrilho {
+    display: none;
+  }
+}
+@media (width < 25rem) {
+  .sz-lesson-nav-inner:has(.kz-botao.sz-lesson-nav-next[aria-busy="true"]) {
+    flex-wrap: wrap;
+  }
+  .sz-lesson-nav-inner .sz-lesson-nav-next[aria-busy="true"] {
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+}
+
+/* O Estúdio na coluna da atividade. O modo expandido tem sua própria altura. */
+.kz-estudio-na-aula {
+  height: clamp(24rem, 54dvh, 32rem);
+}
+@media (width >= 68rem) {
+  .kz-estudio-na-aula {
+    height: clamp(24rem, 46dvh, 29rem);
+  }
+}
+
 /* ── O pé ── */
 .sz-lesson-sections .sz-lesson-nav-immersive:has(.kz-botao) {
   border-top: 2px solid var(--sz-line);

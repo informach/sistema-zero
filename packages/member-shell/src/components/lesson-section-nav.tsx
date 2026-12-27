@@ -3,7 +3,11 @@
 import type { AgeBand } from '@sistemazero/core/age-bands'
 import { Button } from '@sistemazero/ui/button'
 import { Botao, BotaoComFigura, desde, usePecasDoKids } from '@sistemazero/ui/kids'
-import { ArrowLeft, ArrowRight, CircleHelp, MessageCircle } from 'lucide-react'
+import { ArrowLeft, ArrowRight, CircleHelp, Cloud, MessageCircle, WifiOff } from 'lucide-react'
+import { useCallback, useSyncExternalStore } from 'react'
+import type { LessonDraftChannel } from '../lib/lesson-draft-cloud'
+import { Ladrilho } from './kids'
+import { ZappyOuvirButton } from './zappy-ouvir-button'
 
 /**
  * Os três botões do pé da aula. No Kids são as peças do design system; no Família, na Escola e no
@@ -81,7 +85,12 @@ export function BotaoProxima({
     onClick,
   }
   return usePecasDoKids() ? (
-    <Botao papel="terminar" icone={guardando ? null : ArrowRight} iconeNoFim {...comum}>
+    <Botao
+      papel="terminar"
+      icone={guardando ? Cloud : ArrowRight}
+      iconeNoFim={!guardando}
+      {...comum}
+    >
       {guardando ?? rotulo}
     </Botao>
   ) : (
@@ -93,5 +102,47 @@ export function BotaoProxima({
         </>
       )}
     </Button>
+  )
+}
+
+const semAviso = () => false
+
+/** Só a fila de um Estúdio desta parte pode confirmar que a cópia ficou neste aparelho. */
+export function AvisoDoEstudioOffline({
+  faixa,
+  canal,
+  blocos,
+}: {
+  faixa: AgeBand
+  canal: LessonDraftChannel
+  blocos: readonly string[]
+}) {
+  const assinar = useCallback((avisar: () => void) => canal.subscribe(avisar), [canal])
+  const local = useSyncExternalStore(
+    assinar,
+    () =>
+      blocos.some((id) => {
+        const estado = canal.getState(id)
+        return estado.status === 'offline' && !estado.outdated && !estado.migrating
+      }),
+    semAviso,
+  )
+  if (!local) return null
+  const titulo = desde(faixa, 'arquiteto')
+    ? 'A internet caiu. O seu projeto está guardado neste aparelho.'
+    : 'A internet caiu. O seu jogo está guardado neste aparelho.'
+  const frase =
+    faixa === 'explorador'
+      ? 'Você pode continuar mexendo.'
+      : 'Você pode continuar. Quando ela voltar, ele vai para a sua conta.'
+  return (
+    <section className="kz-internet kz-internet--aula" role="status">
+      <Ladrilho icone={WifiOff} cor="noite" />
+      <span className="kz-internet__texto">
+        <b className="kz-nome">{titulo}</b>
+        <span className="kz-apoio">{frase}</span>
+      </span>
+      <ZappyOuvirButton textos={[titulo, frase]} compacto />
+    </section>
   )
 }

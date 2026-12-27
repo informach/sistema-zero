@@ -1537,6 +1537,7 @@ function LessonStudioBlockView({
   // Na barra do design system, o selo e os botões da aula moram nela: uma barra só na tela toda.
   const naBarra = kids && expanded && ready
   const naoGuardou = draftState?.outdated || draftState?.status === 'error'
+  const seloNoEditor = kids && ready && !expanded && !naoGuardou && !isProLesson
   const doHost = kids
     ? {
         menu: null,
@@ -1552,6 +1553,7 @@ function LessonStudioBlockView({
           },
         ),
         actions: naBarra ? acoes : null,
+        lessonStatus: seloNoEditor ? guardado : null,
       }
     : null
 
@@ -1584,7 +1586,7 @@ function LessonStudioBlockView({
         >
           <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
             {(kids && rotulo) || <h3 className="sz-display text-base">{estudio.titulo}</h3>}
-            {guardado}
+            {seloNoEditor ? null : guardado}
           </div>
           <div className="flex flex-wrap items-center gap-2">{acoes}</div>
         </div>
@@ -1646,7 +1648,9 @@ function LessonStudioBlockView({
             ? 'min-h-[min(36rem,80dvh)] flex-1'
             : fillHeight
               ? 'min-h-[min(24rem,50dvh)] flex-1'
-              : 'h-[36rem] shrink-0 lg:h-[40rem]',
+              : kids
+                ? 'kz-estudio-na-aula shrink-0'
+                : 'h-[36rem] shrink-0 lg:h-[40rem]',
         )}
       >
         {ready && HostDaBarra ? (

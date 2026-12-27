@@ -219,11 +219,13 @@ export function BarraDaFaixa({
         nome={nome}
         onMudarNome={onMudarNome}
         campoDoNome="Nome do projeto"
-        // Dentro da aula, com os botões dela fora daqui, quem diz é a linha desses botões.
+        // Ao expandir, a barra também assume os botões de envio da aula.
         guardado={
           onSair || host?.actions ? (
             <EstadoDoJogo erro={guardar.erro} pendente={guardar.pendente} conta={conta} />
-          ) : undefined
+          ) : (
+            host?.lessonStatus
+          )
         }
         meio={rodar}
         daAula={host?.actions}
