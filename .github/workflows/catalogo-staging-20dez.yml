@@ -10,7 +10,7 @@ concurrency:
   cancel-in-progress: false
 jobs:
   catalogo:
-    if: github.actor_id == '25484941' && github.actor == github.triggering_actor && github.repository == 'informach/sistema-zero' && github.ref == 'refs/heads/ops/catalogo-staging-20dez' && github.run_attempt == 1 && github.event.before == 'd1cf39af52d8e4cf7561550a1f9f809d94dd81d4'
+    if: github.actor_id == '25484941' && github.actor == github.triggering_actor && github.repository == 'informach/sistema-zero' && github.ref == 'refs/heads/ops/catalogo-staging-20dez' && github.run_attempt == 1 && github.event.before == '4d77bdd238d401b0506830b293fb1e9a5aae7bfd'
     runs-on: ubuntu-24.04
     timeout-minutes: 15
     steps:
@@ -27,27 +27,21 @@ jobs:
       - uses: actions/checkout@v5
         with:
           path: antes
-          ref: b041f4f50e29b7aa02a1dc1026cea524ea391905
+          ref: 91dfa5f3bb51f5a0254de83e516287e2be9af260
           persist-credentials: false
           sparse-checkout-cone-mode: false
           sparse-checkout: |
-            /docs/aulas-interativas/explorador/matematica-olimpica/aulas/18-extremos.manifesto.json
-            /docs/aulas-interativas/explorador/matematica-olimpica/aulas/19-numeros-ate-o-milhar.manifesto.json
-            /docs/aulas-interativas/explorador/matematica-olimpica/aulas/20-reta-dos-numeros.manifesto.json
-            /docs/aulas-interativas/explorador/matematica-olimpica/aulas/21-somar-e-tirar-com-troca.manifesto.json
+            /docs/aulas-interativas/explorador/matematica-olimpica/aulas/22-grupos-iguais-e-tabuada.manifesto.json
       - uses: actions/checkout@v5
         with:
           path: novo
-          ref: a67baacd9358dc4a7350969e7265ad199f6c43ea
+          ref: 2254a573aaa811b75f6afe12bdd1c420b95d709b
           persist-credentials: false
           sparse-checkout-cone-mode: false
           sparse-checkout: |
-            /docs/aulas-interativas/explorador/matematica-olimpica/aulas/18-extremos.manifesto.json
-            /docs/aulas-interativas/explorador/matematica-olimpica/aulas/19-numeros-ate-o-milhar.manifesto.json
-            /docs/aulas-interativas/explorador/matematica-olimpica/aulas/20-reta-dos-numeros.manifesto.json
-            /docs/aulas-interativas/explorador/matematica-olimpica/aulas/21-somar-e-tirar-com-troca.manifesto.json
+            /docs/aulas-interativas/explorador/matematica-olimpica/aulas/22-grupos-iguais-e-tabuada.manifesto.json
       - uses: ./.github/actions/setup-railway
-      - name: Conferir as aulas 18 a 21 de Matemática do Explorador em staging
+      - name: Conferir a aula 22 de Matemática do Explorador em staging
         env:
           RAILWAY_TOKEN: ${{ secrets.RAILWAY_TOKEN }}
           RAILWAY_SSH_PRIVATE_KEY: ${{ secrets.RAILWAY_SSH_PRIVATE_KEY }}
@@ -121,7 +115,7 @@ jobs:
            const sha=x=>new Bun.CryptoHasher('sha256').update(clean(x)).digest('hex')
            const video=b=>b.content.kind==='video'
            const fixed=x=>({...x,plannedVideos:[],blocks:x.blocks.map(b=>video(b)?{...b,content:{kind:'video'}}:b)})
-           check(["matematica-olimpica-explorador-18-extremos", "matematica-olimpica-explorador-19-numeros-ate-o-milhar", "matematica-olimpica-explorador-20-reta-dos-numeros", "matematica-olimpica-explorador-21-somar-e-tirar-com-troca"].includes(lesson)&&slug===lesson.split('-').slice(0,3).join('-'),'alvo')
+           check(["matematica-olimpica-explorador-22-grupos-iguais-e-tabuada"].includes(lesson)&&slug===lesson.split('-').slice(0,3).join('-'),'alvo')
            const found=(await call('/courses?q='+slug+'&limit=100&offset=0')).items.filter(c=>c.slug===slug)
            check(found.length===1,'curso')
            const c=await call('/courses/'+found[0].id)
@@ -206,7 +200,7 @@ jobs:
            check(next.blocks.length===qty+1&&videos.length===qty&&next.blocks.every((b,i)=>i===end?b.content.kind==='interactive':video(b)),'estrutura')
            check(same(fixed(was),fixed(pub))||same(fixed(next),fixed(pub)),'publico')
            const allowed=structuredClone(was)
-           const fields={"matematica-olimpica-explorador-18-extremos": [["blocks", 2, "content", "activity", "momentos", 0, "interaction", "prompt"], ["blocks", 2, "content", "activity", "momentos", 1, "rever"], ["blocks", 2, "content", "activity", "momentos", 1, "interaction", "prompt"], ["blocks", 2, "content", "activity", "momentos", 1, "interaction", "hints", 0], ["blocks", 2, "content", "activity", "momentos", 1, "interaction", "hints", 1]], "matematica-olimpica-explorador-19-numeros-ate-o-milhar": [["blocks", 2, "content", "activity", "momentos", 0, "interaction", "prompt"], ["blocks", 2, "content", "activity", "momentos", 0, "interaction", "hints", 0], ["blocks", 2, "content", "activity", "momentos", 1, "interaction", "prompt"], ["blocks", 2, "content", "activity", "momentos", 2, "interaction", "prompt"]], "matematica-olimpica-explorador-20-reta-dos-numeros": [["blocks", 2, "content", "activity", "momentos", 0, "interaction", "prompt"], ["blocks", 2, "content", "activity", "momentos", 1, "interaction", "prompt"], ["blocks", 2, "content", "activity", "momentos", 2, "rever"], ["blocks", 2, "content", "activity", "momentos", 2, "interaction", "prompt"]], "matematica-olimpica-explorador-21-somar-e-tirar-com-troca": [["blocks", 2, "content", "activity", "momentos", 0, "interaction", "prompt"], ["blocks", 2, "content", "activity", "momentos", 1, "interaction", "prompt"], ["blocks", 2, "content", "activity", "momentos", 1, "interaction", "hints", 0], ["blocks", 2, "content", "activity", "momentos", 2, "interaction", "prompt"], ["blocks", 2, "content", "activity", "momentos", 2, "interaction", "solution", "porItem", 1]]}[lesson]
+           const fields={"matematica-olimpica-explorador-22-grupos-iguais-e-tabuada": [["blocks", 2, "content", "activity", "momentos", 0, "interaction", "prompt"], ["blocks", 2, "content", "activity", "momentos", 1, "interaction", "prompt"], ["blocks", 2, "content", "activity", "momentos", 1, "interaction", "hints", 1], ["blocks", 2, "content", "activity", "momentos", 2, "interaction", "prompt"]]}[lesson]
            for(const keys of fields){
              const get=(root)=>keys.slice(0,-1).reduce((r,k)=>r[k],root)
              const key=keys.at(-1)
@@ -270,7 +264,7 @@ jobs:
              return {error:stage,tokens,detail:/^[a-z]{3,26}$/.test(e.message)?e.message:e.message.match(/ (\d{3}) /)?.[1]??e.name}}
           }
           const phase='publicar'
-          const paths=["docs/aulas-interativas/explorador/matematica-olimpica/aulas/18-extremos.manifesto.json", "docs/aulas-interativas/explorador/matematica-olimpica/aulas/19-numeros-ate-o-milhar.manifesto.json", "docs/aulas-interativas/explorador/matematica-olimpica/aulas/20-reta-dos-numeros.manifesto.json", "docs/aulas-interativas/explorador/matematica-olimpica/aulas/21-somar-e-tirar-com-troca.manifesto.json"]
+          const paths=["docs/aulas-interativas/explorador/matematica-olimpica/aulas/22-grupos-iguais-e-tabuada.manifesto.json"]
           const rows=[]
           for(const file of paths){
            const old=read('antes/'+file),current=read('novo/'+file)
