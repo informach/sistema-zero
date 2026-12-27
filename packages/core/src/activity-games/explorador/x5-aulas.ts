@@ -621,9 +621,9 @@ export const X5_AULAS: AulasExploradorDoGrupo = {
   // E27 · Espelho, dobra e deslize
   27: [
     {
-      prompt: 'A linha rosa é o espelho. Pinte o outro lado.',
+      prompt: 'A linha rosa é o espelho. Toque para pintar o reflexo da figura azul.',
       hints: [
-        'Conte quantas casas há entre o azul e a linha. Do outro lado é igual.',
+        'Na mesma fileira, conte da linha rosa até a casa azul. Conte o mesmo tanto do outro lado.',
         'No espelho, o que está perto da linha continua perto.',
       ],
       rever: 'No vídeo: a mesma distância, do outro lado da linha.',
@@ -638,7 +638,7 @@ export const X5_AULAS: AulasExploradorDoGrupo = {
         },
         'Isso! O espelho troca a esquerda pela direita. A linha é o eixo de simetria.',
         {
-          depois: 'Uma seta aponta para a esquerda. No espelho, para onde ela aponta?',
+          depois: 'A seta aponta para a esquerda. No espelho em pé, para onde ela aponta?',
           cartas: [
             ['para a direita', ''],
             ['para a esquerda', 'O espelho em pé troca esquerda e direita.'],
@@ -647,7 +647,7 @@ export const X5_AULAS: AulasExploradorDoGrupo = {
       ),
     },
     {
-      prompt: 'O papel foi dobrado na linha e furado. Marque os furos do outro lado.',
+      prompt: 'Toque no papel para marcar os furos do outro lado da dobra rosa.',
       hints: [
         'Dobrar é como o espelho: conte as casas até a linha.',
         'Cada furo atravessou as duas camadas do papel.',
@@ -667,7 +667,7 @@ export const X5_AULAS: AulasExploradorDoGrupo = {
           depois: 'Foram 2 furos no papel dobrado. Quantos há no papel aberto?',
           cartas: [
             ['2', 'O papel estava com duas camadas.'],
-            ['3', 'Cada furo aparece duas vezes. Conte os dois.'],
+            ['3', 'Conte todos os furos dos dois lados da dobra.'],
             ['4', ''],
           ],
         },

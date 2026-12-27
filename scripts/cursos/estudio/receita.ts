@@ -246,6 +246,7 @@ export const recipe = z.strictObject({
                 'dar-mao-e',
                 'pressionar',
                 'abracar',
+                'palmas-juntas',
               ].includes(v),
             'Pose não cadastrada',
           ),
@@ -991,6 +992,11 @@ export function prepare(e: Entry, r: Recipe, out: string, draft: boolean) {
       // Os pés voltam ao chão antes de os braços descerem.
       if (g.pose === 'pular' && (!g.segundos || g.segundos < 0.55))
         throw Error('Reserve ao menos 0,55 s para o gesto pular')
+      if (g.pose === 'palmas-juntas') {
+        if (!g.segundos || g.segundos < 1)
+          throw Error('Reserve ao menos um segundo para juntar as palmas')
+        check(t - 0.41, t + g.segundos, g.ator, g.junto)
+      }
       if (g.pose === 'palma') cue('palma', t, r.som.palma, g.junto)
       if (['bater-asas', 'pulo-com-a-mao', 'vestir-meia', 'calcar-tenis'].includes(g.pose)) {
         if (!g.segundos || g.segundos < 1)

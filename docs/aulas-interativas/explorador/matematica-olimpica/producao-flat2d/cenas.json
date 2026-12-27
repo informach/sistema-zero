@@ -9494,7 +9494,7 @@
       "clipe": "video-27-ideia",
       "aula": 27,
       "titulo": "O outro lado do espelho",
-      "duracaoEstimadaS": 53,
+      "duracaoEstimadaS": 94,
       "elenco": ["helena", "debinha-crianca", "zappy"],
       "figurino": {
         "helena": "helena-aula",
@@ -9509,12 +9509,12 @@
       ],
       "planos": [
         {
-          "ancora": "A Debinha pintou meia borboleta num papel quadriculado e quer a outra metade.",
+          "ancora": "Oi!",
           "plano": "conjunto",
           "alvo": "cena"
         },
         {
-          "ancora": "Esta asa termina a três casas da linha. Onde ela termina do outro lado?",
+          "ancora": "Olhe a pontinha da asa lá em cima. Onde fica essa ponta no espelho?",
           "plano": "superior",
           "alvo": "malha"
         },
@@ -9524,18 +9524,18 @@
           "alvo": "zappy"
         },
         {
-          "ancora": "Quase, Zappy: o espelho troca a esquerda pela direita.",
+          "ancora": "Quase, Zappy!",
           "plano": "comparacao",
           "alvo": "espelho-e-deslize"
         },
         {
-          "ancora": "É como olhar uma árvore numa poça de água: do outro lado da borda, tudo aparece virado.",
+          "ancora": "Já a água de uma poça parece um espelho deitado.",
           "plano": "proximo",
           "alvo": "quadro-analogia",
           "transicao": "corte"
         },
         {
-          "ancora": "Encoste as palmas das mãos: uma é o espelho da outra.",
+          "ancora": "Faça como a Debinha. Junte as palmas das mãos, como se uma fosse o espelho da outra.",
           "plano": "conjunto",
           "alvo": "borboleta",
           "transicao": "corte"
@@ -9543,36 +9543,36 @@
       ],
       "eventos": [
         {
-          "ancora": "A Debinha pintou meia borboleta num papel quadriculado e quer a outra metade.",
+          "ancora": "Oi!",
           "alvo": "cena",
           "mecanismo": "aparecer",
           "detalhe": "Debinha no quarto com um papel quadriculado: meia borboleta à esquerda de uma linha rosa. Helena à esquerda."
         },
         {
-          "ancora": "A Debinha pintou meia borboleta num papel quadriculado e quer a outra metade.",
+          "ancora": "Oi!",
           "alvo": "helena",
           "pose": "apresentar",
           "expressao": "curiosa"
         },
         {
-          "ancora": "A Debinha pintou meia borboleta num papel quadriculado e quer a outra metade.",
+          "ancora": "Oi!",
           "alvo": "debinha-crianca",
           "pose": "repouso"
         },
         {
-          "ancora": "Esta asa termina a três casas da linha. Onde ela termina do outro lado?",
+          "ancora": "Olhe a pontinha da asa lá em cima. Onde fica essa ponta no espelho?",
           "alvo": "helena",
           "pose": "escuta",
           "pausaS": 3
         },
         {
-          "ancora": "Conto da linha até a asa: uma, duas, três.",
+          "ancora": "Vou contar nessa fileira, da linha rosa até a pontinha azul.",
           "alvo": "casas",
           "mecanismo": "contar",
           "detalhe": "As casas acendem da linha para a esquerda e depois da linha para a direita."
         },
         {
-          "ancora": "É a mesma distância, do outro lado da linha.",
+          "ancora": "Para cada casa azul, procure a mesma distância, do outro lado da linha.",
           "alvo": "segunda-metade",
           "mecanismo": "copiar",
           "detalhe": "As casas da outra metade se pintam, uma a uma."
@@ -9583,30 +9583,30 @@
           "pose": "falando"
         },
         {
-          "ancora": "Quase, Zappy: o espelho troca a esquerda pela direita.",
+          "ancora": "Quase, Zappy!",
           "alvo": "espelho-e-deslize",
           "mecanismo": "comparar",
           "detalhe": "Lado a lado: a asa no espelho, virada, e a asa deslizada, na mesma posição."
         },
         {
-          "ancora": "Quase, Zappy: o espelho troca a esquerda pela direita.",
+          "ancora": "Quase, Zappy!",
           "alvo": "zappy",
           "pose": "pensando"
         },
         {
-          "ancora": "É como olhar uma árvore numa poça de água: do outro lado da borda, tudo aparece virado.",
+          "ancora": "Já a água de uma poça parece um espelho deitado.",
           "alvo": "quadro-analogia",
           "mecanismo": "analogia",
           "detalhe": "Desenho de 2 a 3 s: uma árvore e o reflexo dela numa poça."
         },
         {
-          "ancora": "É como olhar uma árvore numa poça de água: do outro lado da borda, tudo aparece virado.",
+          "ancora": "Já a água de uma poça parece um espelho deitado.",
           "alvo": "helena",
           "pose": "repouso",
           "expressao": "satisfeita"
         },
         {
-          "ancora": "Encoste as palmas das mãos: uma é o espelho da outra.",
+          "ancora": "Faça como a Debinha. Junte as palmas das mãos, como se uma fosse o espelho da outra.",
           "alvo": "helena",
           "pose": "escuta",
           "expressao": "atencao",
@@ -9614,7 +9614,7 @@
           "junto": true
         },
         {
-          "ancora": "Encoste as palmas das mãos: uma é o espelho da outra.",
+          "ancora": "Faça como a Debinha. Junte as palmas das mãos, como se uma fosse o espelho da outra.",
           "alvo": "debinha-crianca",
           "pose": "palma",
           "expressao": "satisfeita",
@@ -9627,7 +9627,7 @@
       "clipe": "video-27-aplicar",
       "aula": 27,
       "titulo": "O papel dobrado",
-      "duracaoEstimadaS": 52,
+      "duracaoEstimadaS": 113,
       "elenco": ["helena", "dede-crianca"],
       "figurino": {
         "helena": "helena-aula",
@@ -9637,17 +9637,17 @@
       "objetos": ["papel-dobrado", "furador", "malha-quadriculada", "linha-de-espelho"],
       "planos": [
         {
-          "ancora": "No espelho, cada casa fica à mesma distância da linha.",
+          "ancora": "Lembra da borboleta da Debinha?",
           "plano": "medio",
           "alvo": "ideia-da-parte-1"
         },
         {
-          "ancora": "O Dedé dobrou um papel ao meio e fez um furo.",
+          "ancora": "O Dedé dobrou a folha ao meio e fez um furo longe da dobra.",
           "plano": "conjunto",
           "alvo": "cena"
         },
         {
-          "ancora": "O papel dobrado tem duas camadas.",
+          "ancora": "Vamos olhar de lado.",
           "plano": "detalhe",
           "alvo": "camadas"
         },
@@ -9657,44 +9657,49 @@
           "alvo": "cena"
         },
         {
-          "ancora": "Agora é a sua vez: a linha rosa é o espelho.",
+          "ancora": "No jogo, primeiro complete o desenho no espelho.",
           "plano": "medio",
           "alvo": "palco-do-jogo",
           "transicao": "fusao"
         },
         {
-          "ancora": "Qual casa da figura está mais perto da linha?",
+          "ancora": "Faça o mesmo com as outras casas azuis, sempre na mesma fileira.",
+          "plano": "detalhe",
+          "alvo": "seta"
+        },
+        {
+          "ancora": "Olhando o ponto de baixo, em qual casa você vai tocar do outro lado?",
           "plano": "conjunto",
-          "alvo": "malha"
+          "alvo": "furos"
         }
       ],
       "eventos": [
         {
-          "ancora": "No espelho, cada casa fica à mesma distância da linha.",
+          "ancora": "Lembra da borboleta da Debinha?",
           "alvo": "ideia-da-parte-1",
           "mecanismo": "aparecer",
           "detalhe": "O desenho da ideia da parte 1, pequeno, ao lado da Helena."
         },
         {
-          "ancora": "No espelho, cada casa fica à mesma distância da linha.",
+          "ancora": "Lembra da borboleta da Debinha?",
           "alvo": "helena",
           "pose": "apresentar",
           "expressao": "satisfeita"
         },
         {
-          "ancora": "O Dedé dobrou um papel ao meio e fez um furo.",
+          "ancora": "O Dedé dobrou a folha ao meio e fez um furo longe da dobra.",
           "alvo": "cena",
           "mecanismo": "aparecer",
           "detalhe": "Dedé à mesa com um papel dobrado e um furador; um furo no papel. Helena à esquerda."
         },
         {
-          "ancora": "O Dedé dobrou um papel ao meio e fez um furo.",
+          "ancora": "O Dedé dobrou a folha ao meio e fez um furo longe da dobra.",
           "alvo": "helena",
           "pose": "apresentar",
           "expressao": "curiosa"
         },
         {
-          "ancora": "O Dedé dobrou um papel ao meio e fez um furo.",
+          "ancora": "O Dedé dobrou a folha ao meio e fez um furo longe da dobra.",
           "alvo": "dede-crianca",
           "pose": "sentado"
         },
@@ -9722,13 +9727,13 @@
           "pose": "pensar"
         },
         {
-          "ancora": "O papel dobrado tem duas camadas.",
+          "ancora": "Vamos olhar de lado.",
           "alvo": "camadas",
           "mecanismo": "separar-juntar",
           "detalhe": "O papel de perfil: as duas camadas e o furo atravessando."
         },
         {
-          "ancora": "Aberto, aparecem dois furos, um de cada lado da dobra, à mesma distância.",
+          "ancora": "Abrindo o papel, aparecem dois furos!",
           "alvo": "papel-aberto",
           "mecanismo": "troca-estado",
           "detalhe": "O papel se abre; os dois furos acendem e as casas até a dobra são contadas."
@@ -9740,26 +9745,38 @@
           "expressao": "satisfeita"
         },
         {
-          "ancora": "Agora é a sua vez: a linha rosa é o espelho.",
+          "ancora": "No jogo, primeiro complete o desenho no espelho.",
           "alvo": "palco-do-jogo",
           "mecanismo": "troca-estado",
           "detalhe": "Fusão para o palco do jogo da aula 27: a malha com a figura azul de um lado da linha."
         },
         {
-          "ancora": "Agora é a sua vez: a linha rosa é o espelho.",
+          "ancora": "No jogo, primeiro complete o desenho no espelho.",
           "alvo": "helena",
           "pose": "apresentar",
           "expressao": "curiosa"
         },
         {
-          "ancora": "Qual casa da figura está mais perto da linha?",
+          "ancora": "Faça o mesmo com as outras casas azuis, sempre na mesma fileira.",
+          "alvo": "seta",
+          "mecanismo": "aparecer",
+          "detalhe": "Completar a malha e localizar a seta. As duas direções aparecem sem escolher."
+        },
+        {
+          "ancora": "Na outra rodada, o papel foi dobrado e furado em dois lugares.",
+          "alvo": "furos",
+          "mecanismo": "aparecer",
+          "detalhe": "Dois furos escuros à esquerda da linha tracejada."
+        },
+        {
+          "ancora": "Olhando o ponto de baixo, em qual casa você vai tocar do outro lado?",
           "alvo": "helena",
           "pose": "escuta",
           "expressao": "curiosa",
           "pausaS": 3
         }
       ],
-      "terminaEm": "a malha do jogo com a figura azul de um lado da linha rosa e o outro lado vazio"
+      "terminaEm": "o papel aberto com dois pontos escuros do lado esquerdo e a dobra tracejada"
     },
     {
       "clipe": "video-28-ideia",

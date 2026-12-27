@@ -723,14 +723,18 @@ export async function montar(id: string, plan?: Plan, previousDir?: string) {
           fromClap = fromLift = false
           continue
         }
+        // A mesma mão da palma, sustentada até a preparação para o repouso.
+        const hold = event.pose === 'palmas-juntas' ? event.seconds! - 0.55 : 0
         const pose = armPose(
-          event.pose === 'comemorar' || event.pose === 'pular'
-            ? 'maos-ao-alto'
-            : event.pose === 'mao-direita'
-              ? 'repouso'
-              : event.pose === 'dar-mao-d'
-                ? 'apontar-e'
-                : event.pose,
+          hold
+            ? 'palma'
+            : event.pose === 'comemorar' || event.pose === 'pular'
+              ? 'maos-ao-alto'
+              : event.pose === 'mao-direita'
+                ? 'repouso'
+                : event.pose === 'dar-mao-d'
+                  ? 'apontar-e'
+                  : event.pose,
           side,
           arm.transform.px,
           person,
@@ -837,8 +841,8 @@ export async function montar(id: string, plan?: Plan, previousDir?: string) {
             [clapTime(-2), angle(0.46)],
             [clapTime(-1), angle(0.76)],
             [t, pose.palmRotation],
-            [t + 0.13, pose.palmRotation],
-            [clapTime(7), spread],
+            [t + hold + 0.13, pose.palmRotation],
+            [clapTime(7) + hold, spread],
           ])
         } else if (['alto', 'dois', 'tres', 'quatro'].includes(hand)) {
           const palm = node(person + '-' + hand + '-' + side)
@@ -865,8 +869,8 @@ export async function montar(id: string, plan?: Plan, previousDir?: string) {
               [clapTime(-2), wide * 0.54 + target * 0.46],
               [clapTime(-1), wide * 0.24 + target * 0.76],
               [t, target],
-              [t + 0.13, target],
-              [clapTime(7), wide],
+              [t + hold + 0.13, target],
+              [clapTime(7) + hold, wide],
             ])
             if (i) elbow = wide
             else shoulder = wide

@@ -30,9 +30,9 @@
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
-                "prompt": "A linha rosa é o espelho. Pinte o outro lado.",
+                "prompt": "A linha rosa é o espelho. Toque para pintar o reflexo da figura azul.",
                 "hints": [
-                  "Conte quantas casas há entre o azul e a linha. Do outro lado é igual.",
+                  "Na mesma fileira, conte da linha rosa até a casa azul. Conte o mesmo tanto do outro lado.",
                   "No espelho, o que está perto da linha continua perto."
                 ],
                 "config": {
@@ -45,7 +45,7 @@
                     "modelo": [2, 3, 10, 18, 25, 26],
                     "eixo": "v"
                   },
-                  "depois": "Uma seta aponta para a esquerda. No espelho, para onde ela aponta?",
+                  "depois": "A seta aponta para a esquerda. No espelho em pé, para onde ela aponta?",
                   "cartas": ["para a direita", "para a esquerda"]
                 },
                 "solution": {
@@ -63,7 +63,7 @@
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
-                "prompt": "O papel foi dobrado na linha e furado. Marque os furos do outro lado.",
+                "prompt": "Toque no papel para marcar os furos do outro lado da dobra rosa.",
                 "hints": [
                   "Dobrar é como o espelho: conte as casas até a linha.",
                   "Cada furo atravessou as duas camadas do papel."
@@ -86,7 +86,7 @@
                   "resposta": 2,
                   "porques": [
                     "O papel estava com duas camadas.",
-                    "Cada furo aparece duas vezes. Conte os dois.",
+                    "Conte todos os furos dos dois lados da dobra.",
                     ""
                   ],
                   "explanation": "Isso! Cada furo aparece duas vezes: 2 furos viram 4."

@@ -2006,8 +2006,13 @@ export function QuadroMalha({ q, v, travado, marks, mudar }: PropsDoQuadro<'malh
                 background: cheio && !furo ? cor : 'transparent',
               }}
             >
-              {posto && !furo && marks.has(`malha-${i}`) ? (
-                <svg aria-hidden="true" className="w-1/2" viewBox="0 0 24 24">
+              {posto && marks.has(`malha-${i}`) ? (
+                <svg
+                  aria-hidden="true"
+                  className="w-1/2 rounded-full"
+                  style={{ background: COR.vermelho }}
+                  viewBox="0 0 24 24"
+                >
                   <path
                     d="M5 5L19 19M5 19L19 5"
                     fill="none"
@@ -2017,7 +2022,7 @@ export function QuadroMalha({ q, v, travado, marks, mudar }: PropsDoQuadro<'malh
                   />
                 </svg>
               ) : null}
-              {cheio && furo ? (
+              {cheio && furo && !marks.has(`malha-${i}`) ? (
                 <span
                   style={{
                     width: '55%',
