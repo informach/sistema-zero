@@ -47,8 +47,10 @@ const INK = '#0f1a33'
 
 const CAT =
   '<circle cx="0" cy="6" r="30" fill="#ffb347"/><path d="M-26-10l6-26 16 16M26-10l-6-26-16 16" fill="#ffb347"/><g id="cara"><circle cx="-3" cy="2" r="5" fill="#0f1a33"/><circle cx="16" cy="2" r="5" fill="#0f1a33"/><path d="M2 16q6 6 12 0" stroke="#0f1a33" stroke-width="3" fill="none"/></g>'
-const FISH =
-  '<g transform="scale(-0.9 0.9)"><path d="M-34 0c12-18 40-18 50 0-10 18-38 18-50 0z" fill="#4fc3f7"/><path d="M16 0l16-14v28z" fill="#4fc3f7"/><g id="cara"><circle cx="-18" cy="-3" r="4" fill="#0f1a33"/></g></g>'
+// O centro de cada pose e o grupo cara ficam no mesmo lugar para Virar e Carinha.
+const fish = (tail: string) =>
+  `<g transform="scale(-0.98 0.98)"><g stroke="#153c70" stroke-width="2.5" stroke-linejoin="round"><path d="${tail}" fill="#ffaf32"/><path d="M-12-14Q-5-29 12-23L7-11" fill="#ffaf32"/><path d="M-34 0C-32-19-7-27 16-5Q21 0 16 5C-6 26-32 19-34 0Z" fill="#47c3fa"/></g><path d="M-31 3Q-11 12 12 5Q-14 26-31 3" fill="#c9f4ff"/><path d="M-6-15Q2-7-4 0L9-3Q5-10-6-15" fill="#1378c1"/><path d="M-7 3Q1-2 6 2Q3 14-7 3" fill="#ffb437" stroke="#153c70" stroke-width="2"/><g id="cara"><circle cx="-19" cy="-5" r="7" fill="#fff"/><circle cx="-21" cy="-5" r="4.8" fill="#0f1a33"/><circle cx="-22" cy="-7" r="1.6" fill="#fff"/><path d="M-30 3Q-26 9-21 4" fill="none" stroke="#0f1a33" stroke-width="2" stroke-linecap="round"/></g></g>`
+const FISH = fish('M10 0Q38-31 34-11L31 0Q41 30 10 0Z')
 const STAR =
   '<g transform="scale(0.9)"><path d="M0-30l8.7 17.6 19.5 2.8-14.1 13.7 3.3 19.4L0 14.4l-17.4 9.1 3.3-19.4L-28.2-9.6l19.5-2.8z" fill="#ffd34d" stroke="#e0a800" stroke-width="2"/><g id="cara"><circle cx="1" cy="-1" r="3" fill="#0f1a33"/><circle cx="10" cy="-1" r="3" fill="#0f1a33"/></g></g>'
 const LAMP =
@@ -58,8 +60,7 @@ const LAMP =
 // lâmpada brilha.
 const CAT_2 =
   '<circle cx="0" cy="6" r="30" fill="#ffb347"/><path d="M-26-10l6-26 16 16M26-10l-6-26-16 16" fill="#ffb347"/><g id="cara"><path d="M-8 2h10M11 2h10" stroke="#0f1a33" stroke-width="3" stroke-linecap="round"/><path d="M2 16q6 6 12 0" stroke="#0f1a33" stroke-width="3" fill="none"/></g>'
-const FISH_2 =
-  '<g transform="scale(-0.9 0.9)"><path d="M-34 0c12-18 40-18 50 0-10 18-38 18-50 0z" fill="#4fc3f7"/><path d="M16 0l18-4-6 22z" fill="#4fc3f7"/><g id="cara"><circle cx="-18" cy="-3" r="4" fill="#0f1a33"/></g></g>'
+const FISH_2 = fish('M10 0Q22-11 35-7L31 5Q31 29 10 0Z')
 const STAR_2 = `<g transform="rotate(36)">${STAR}</g>`
 const LAMP_2 = `${LAMP}<path d="M-30-6h-8M30-6h8M0-34v-6M-22-26l-6-6M22-26l6-6" stroke="#ffd34d" stroke-width="4" stroke-linecap="round"/>`
 
@@ -189,9 +190,18 @@ export const CENA_READY_ART: readonly CenaReadyArt[] = [
     label: 'lagoa',
     kind: 'scene',
     svg: scene(
-      '#bfe6ff',
-      '#6cbf5a',
-      '<ellipse cx="590" cy="480" rx="320" ry="70" fill="#4fb3e8"/><ellipse cx="470" cy="470" rx="38" ry="12" fill="#3f9f3f"/><ellipse cx="700" cy="492" rx="30" ry="10" fill="#3f9f3f"/>',
+      '#d0efff',
+      '#76cb80',
+      // A terceira fileira inteira precisa de água para o peixe nadar entre as casas.
+      '<path d="M0 225Q142 70 375 183Q561 67 850 180Q1080 76 1180 172V265H0Z" fill="#93d6b8"/>' +
+        '<path d="M0 170Q184 222 435 198T887 211Q1055 151 1180 216V310H0Z" fill="#71bd68"/>' +
+        '<path d="M0 278Q167 226 470 249T955 249Q1094 229 1180 280V527Q1028 583 790 562T313 568Q99 589 0 538Z" fill="#9beade" stroke="#d9fbdc" stroke-width="10"/>' +
+        '<path d="M0 313Q254 265 572 295T1180 320V476Q942 533 542 504T0 510Z" fill="#67d7d3"/>' +
+        '<path d="M135 318h58m71 137h52m148-128h58m319 154h76m78-169h61m-535 214h103" fill="none" stroke="#d6fff5" stroke-width="8" stroke-linecap="round"/>' +
+        '<path d="M32 481C32 456 168 456 168 481C168 503 61 507 36 488L89 480Z M1020 268C1020 244 1154 244 1154 268C1154 282 1094 294 1038 280L1084 270Z" fill="#399f63"/>' +
+        '<path d="M110 475Q83 475 81 449L97 454Q96 438 110 430Q124 440 123 454L139 449Q137 475 110 475" fill="#fa7795"/>' +
+        '<path d="M68 238V152M96 242V183M1090 207V122M1121 210V146" stroke="#468c53" stroke-width="8"/>' +
+        '<path d="M68 170V130M96 182V163M1090 132V95M1121 157V127" stroke="#99613d" stroke-width="18" stroke-linecap="round"/>',
     ),
   },
 ]

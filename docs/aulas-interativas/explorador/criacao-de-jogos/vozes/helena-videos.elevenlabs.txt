@@ -214,7 +214,7 @@
 
 [upbeat, welcoming voice] Oi! Eu sou a Helena. O Zappy está animado. Hoje tem música, e eu vou dançar!
 
-[engaging, energetic, conversational voice] Você vai montar um peixe que nada para lá e para cá e termina com uma música.
+[engaging, energetic, conversational voice] Você vai ensinar um peixe a nadar de um lado para o outro e a tocar uma música no final.
 
 [upbeat, encouraging voice] Vamos começar?
 
@@ -228,17 +228,17 @@
 
 [interested, animated voice] O peixe do jogo faz uma dança parecida.
 
-[upbeat, encouraging voice] Toque na bandeira verde. Conte nos dedos quantas vezes o peixe vai e volta.
+[upbeat, encouraging voice] Quando ele nadar, conte nos dedos quantas vezes ele vai e volta. Toque na bandeira verde e escute a música no final.
 
 [long pause]
 
-[pleased, lively voice] Este é o nosso peixe. A mesa está vazia, e ele está paradinho na lagoa. Ele vai começar a nadar junto com o jogo.
+[pleased, lively voice] Na dança, o peixe foi e voltou duas vezes. Vamos começar com a ida. A mesa está vazia, e ele está paradinho na lagoa. Ele vai começar a nadar junto com o jogo.
 
 [confident, clear, unhurried voice] Por isso, eu abro a gaveta amarela, a da bandeira. Toco no Começar, o da bandeirinha verde. O peixe já vem dentro dele.
 
 [interested, animated voice] Agora vem um bloco novo, que faz as coisas acontecerem de novo!
 
-[confident, clear, unhurried voice] Ele mora na gaveta laranja, a das setas que dão a volta. Este bloco, com as mesmas setas, é o Repetir. Eu toco nele, e ele encaixa embaixo do Começar. Olha o formato dele: tem um espaço vazio no meio. O que a gente põe aqui dentro acontece de novo. E este número diz quantas vezes. Ele já veio no dois. O que o peixe vai repetir é andar. Eu abro a gaveta azul, a da seta. Toco no Andar, o das duas pegadas, e ele entra sozinho no espaço vazio. Está escrito assim: ande uma casa para a direita, e faça isso duas vezes.
+[confident, clear, unhurried voice] Ele mora na gaveta laranja, a das setas que dão a volta. Este bloco, com as mesmas setas, é o Repetir. Eu toco nele, e ele encaixa embaixo do Começar. Olha o formato dele: tem um espaço vazio no meio. O que a gente põe aqui dentro acontece de novo. E este número diz quantas vezes. Ele já veio no dois. O que o peixe vai repetir é andar. Eu abro a gaveta azul, a da seta. Toco no Andar, o das duas pegadas, e ele entra sozinho no espaço vazio. Olhe a seta. Uma casa para a direita. O dois lá em cima manda fazer isso duas vezes.
 
 [curious] Quantas casas o peixe vai andar?
 
@@ -262,11 +262,11 @@
 
 [interested, animated voice] A volta também precisa repetir. Então ela vai para dentro do Repetir!
 
-[confident, clear, unhurried voice] Eu ponho o dedo neste bloco, seguro e levo até embaixo do outro Andar. Quando ele chega lá dentro, eu solto. Encaixou! Vou apertar Rodar de novo.
+[confident, clear, unhurried voice] Eu seguro o segundo Andar pelas pegadas e arrasto para cima, até embaixo do primeiro Andar. Quando ele chega lá dentro, eu solto. Encaixou! Vou apertar Rodar de novo.
 
 [pleased, lively voice] Vai e volta... vai e volta!
 
-[upbeat, encouraging voice] Agora é a sua vez! Abra a gaveta azul, a da seta. Toque no Andar, o das pegadas. Toque na seta deste bloco. Escolha a seta para a esquerda. Aperte Rodar, o botão verde. Ele volta uma vez só. Leve o bloco com o dedo para dentro do Repetir, embaixo do outro Andar. Rode outra vez. O peixe foi e voltou duas vezes? Toque em Verificar projeto.
+[upbeat, encouraging voice] Agora é a sua vez! Abra a gaveta azul, a da seta. Toque no Andar, o das pegadas. Toque na seta deste bloco. Escolha a seta para a esquerda. Aperte Rodar, o botão verde. Veja quantas vezes ele volta. Segure o segundo Andar pelas pegadas. Arraste para dentro do Repetir e solte embaixo do primeiro Andar. Rode outra vez. O peixe foi e voltou duas vezes? Toque em Verificar projeto.
 
 [long pause]
 

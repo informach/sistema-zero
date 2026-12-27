@@ -8,6 +8,7 @@ export const lengths = {
   'palma-do-jogo': 0.26,
   // O bloco Tocar do jogo: a nota Dó num sino.
   'sino-do-jogo': 0.44,
+  'sino-sol-do-jogo': 0.44,
   // O bloco Som do jogo com o bichinho: sobe de uma vez e segura uma nota.
   'bichinho-do-jogo': 0.36,
   abelha: 0.78,
@@ -86,8 +87,8 @@ export function samples(event: Sound) {
       const s = t < 0.038 ? t : t - 0.038
       low += 0.32 * (n - low)
       a = (1.4 * low + Math.sin(tau * (t < 0.038 ? 1280 : 760) * s)) * Math.exp(-s * 81)
-    } else if (efeito === 'sino-do-jogo') {
-      const w = tau * 523.25 * t
+    } else if (efeito === 'sino-do-jogo' || efeito === 'sino-sol-do-jogo') {
+      const w = tau * (efeito === 'sino-do-jogo' ? 523.25 : 783.99) * t
       a =
         (Math.sin(w) + 0.42 * Math.sin(2 * w) + 0.24 * Math.sin(3.01 * w)) *
         Math.min(1, t * 400) *
@@ -185,6 +186,7 @@ export function samples(event: Sound) {
         palma: 0.24,
         'palma-do-jogo': 0.24,
         'sino-do-jogo': 0.12,
+        'sino-sol-do-jogo': 0.12,
         'bichinho-do-jogo': 0.074,
         abelha: 0.039,
         jardim: 0.013,

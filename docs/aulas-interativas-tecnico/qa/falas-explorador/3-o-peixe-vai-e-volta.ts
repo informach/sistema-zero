@@ -47,7 +47,7 @@ export const oPeixeVaiEVolta: FalasDoCurso = {
       partes: [
         ...abertura('O Zappy está animado.', 'Hoje tem música, e eu vou dançar!'),
         ...promessa(
-          'Você vai montar um peixe que nada para lá e para cá e termina com uma música.',
+          'Você vai ensinar um peixe a nadar de um lado para o outro e a tocar uma música no final.',
           'palco-lagoa',
           'O palco da lagoa entra ao lado da Helena, com o peixe.',
         ),
@@ -93,15 +93,15 @@ export const oPeixeVaiEVolta: FalasDoCurso = {
         'O peixe do jogo faz uma dança parecida.',
         ANIMA,
         ve(
-          'Toque na bandeira verde.',
+          'Quando ele nadar, conte nos dedos quantas vezes ele vai e volta.',
           'botao-rodar',
-          'O jogo pronto em cheio. A mão toca na bandeira verde.',
-          1.5,
+          'A mão toca na bandeira. O peixe vai e volta duas vezes e toca duas notas no fim.',
+          5.5,
         ),
         ve(
-          'Conte nos dedos quantas vezes o peixe vai e volta.',
+          'Toque na bandeira verde e escute a música no final.',
           'peixe',
-          'O jogo pronto roda: o peixe vai e volta duas vezes e toca as duas notas no fim.',
+          'A câmera volta à bandeira e mostra onde a criança pode repetir o jogo.',
         ),
       ],
     },
@@ -109,7 +109,7 @@ export const oPeixeVaiEVolta: FalasDoCurso = {
       'O bloco que repete',
       ALEGRE,
       ve(
-        'Este é o nosso peixe. A mesa está vazia, e ele está paradinho na lagoa.',
+        'Na dança, o peixe foi e voltou duas vezes. Vamos começar com a ida. A mesa está vazia, e ele está paradinho na lagoa.',
         'palco-lagoa',
         'O Estúdio com a mesa vazia. No palco, o peixe ganha um contorno.',
       ),
@@ -152,7 +152,7 @@ export const oPeixeVaiEVolta: FalasDoCurso = {
         NOVO,
       ),
       ve(
-        'Está escrito assim: ande uma casa para a direita, e faça isso duas vezes.',
+        'Olhe a seta. Uma casa para a direita. O dois lá em cima manda fazer isso duas vezes.',
         'bloco-repetir',
         'O Andar ganha um contorno e, depois, o número 2 do Repetir.',
       ),
@@ -215,19 +215,17 @@ export const oPeixeVaiEVolta: FalasDoCurso = {
         'A seta deste Andar aponta para a direita.',
         'seta-do-andar',
         'A seta do segundo Andar ganha um contorno. Ela aponta para a direita.',
-        1.5,
       ),
       muda(
         'Para voltar, eu toco na seta e escolho a que aponta para a esquerda.',
         'menu-de-setas',
         'A mão toca na seta do segundo Andar. O menu abre, ela toca na seta para a esquerda, e o bloco muda.',
-        2.5,
+        0.9,
       ),
       ve(
         'Repare onde este bloco ficou: embaixo do Repetir, do lado de fora.',
         'bloco-andar-de-volta',
         'O segundo Andar ganha um contorno. O espaço de dentro do Repetir ganha outro.',
-        2.5,
       ),
       CURIOSA,
       pensa(
@@ -250,10 +248,10 @@ export const oPeixeVaiEVolta: FalasDoCurso = {
       'A volta também precisa repetir. Então ela vai para dentro do Repetir!',
       CALMA,
       ve(
-        'Eu ponho o dedo neste bloco, seguro e levo até embaixo do outro Andar.',
+        'Eu seguro o segundo Andar pelas pegadas e arrasto para cima, até embaixo do primeiro Andar.',
         'bloco-andar-de-volta',
         'O dedo segura o segundo Andar e leva devagar até o espaço de dentro, embaixo do primeiro.',
-        2.5,
+        0.85,
       ),
       ve(
         'Quando ele chega lá dentro, eu solto. Encaixou!',
@@ -276,12 +274,12 @@ export const oPeixeVaiEVolta: FalasDoCurso = {
           'A mão toca na seta para a esquerda, e o bloco muda.',
         ),
         rodar(
-          'Aperte Rodar, o botão verde. Ele volta uma vez só.',
+          'Aperte Rodar, o botão verde. Veja quantas vezes ele volta.',
           'O peixe anda duas casas e volta uma.',
           3,
         ),
         ve(
-          'Leve o bloco com o dedo para dentro do Repetir, embaixo do outro Andar.',
+          'Segure o segundo Andar pelas pegadas. Arraste para dentro do Repetir e solte embaixo do primeiro Andar.',
           'bloco-andar-de-volta',
           'O dedo leva o bloco para dentro do Repetir e solta. Ele encaixa.',
           NOVO,
