@@ -69,11 +69,20 @@ Recibo: `docs/qa/multiplayer/PASSO3-FISICA-LOTE-C-20261225.md`. O que não pode 
   240 Hz) segue só para o herói dinâmico das regras da MP-35. Mudou `campaignPhysics.ts`,
   `runtime.ts` (colisão de peças) ou o kernel: rode `game2dAdvancedPhysics.test.ts` e
   `tests/multiplayer/controller-parity.test.ts`.
-- **`controller-parity` no harness** (Jogo 2D Avançado, três modos): os sete trechos (controle e
-  contato: pouso, borda, quina) a 1 px em todo tick. A campanha anda o tick de abertura da sala
-  (dois passos sem tecla) como o kernel; sem isso as duas pontas ficam um tick fora de fase. Entra
-  na evidência do `adapter-support.json`. O motor individual NÃO muda para isso: quem reproduz a
-  campanha é o kernel.
+- **`controller-parity` no harness** (Jogo 2D Avançado, três modos): os oito trechos (controle;
+  contato: pouso, borda, quina; e a carona na plataforma móvel) a 1 px em todo tick. A campanha
+  anda o tick de abertura da sala (dois passos sem tecla) como o kernel; sem isso as duas pontas
+  ficam um tick fora de fase. Entra na evidência do `adapter-support.json`. O motor individual NÃO
+  muda para isso: quem reproduz a campanha é o kernel. O trecho `plataforma-movel` (tipo
+  `carona`) mede o herói EM RELAÇÃO à plataforma: o caminho dela é diferença declarada
+  (`CAMPAIGN_KERNEL_DIFFERENCES`: seno na campanha, vai e volta constante no kernel).
+- **A plataforma móvel da campanha segura quem está em cima** (27/12, recibo
+  `docs/qa/jogo2d-avancado-plataforma-movel-20261227.md`). O contato de `proStepCampaignEntity`
+  (`runtime/campaign.ts`) põe o pé no TOPO (`y = topo − h`), como as peças sólidas resolvem.
+  Antes ele só zerava `vy` e levava o deslocamento: a gravidade de cada passo (g·dt² ≈ 0,14 px)
+  se acumulava, o pé saía da faixa de 4 px e o herói caía através da tábua ~1 s depois do pouso.
+  Não alargue a faixa nem empurre o herói fora do contato: `campaignMovingPlatform.test.ts` mede
+  o pé no topo quadro a quadro por 4 s.
 - **A fase é do kernel.** A porta nativa (`runtime/multiplayerHost.ts`, só a variante Multiplayer)
   tem `campaign.show(index)`: a aventura local para e a tela desenha o cenário da fase confirmada;
   a ponte põe cada réplica na fase dela (`campaignPhase`, chamado antes das réplicas). O motor

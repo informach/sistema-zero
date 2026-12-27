@@ -17,14 +17,29 @@ def palavras(fala):
     return re.findall(r'\w+', fala.lower())
 
 
+def ajustar(palavras, pontos):
+    """Mesma interpolação das marcas de boca em voz.ts, sem esticar a gravação."""
+    def tempo(t):
+        for (a, b), (c, d) in zip(pontos, pontos[1:]):
+            if a <= t <= c:
+                return b + (t - a) * (d - b) / (c - a)
+        return t
+    for p in palavras:
+        p[1:] = [tempo(t) for t in p[1:]]
+
+
 class Relogio:
-    def __init__(self, arquivo, parte, clipe, zappy=None):
+    def __init__(self, arquivo, parte, clipe, zappy=None, ajuste=None, tomada='zappy', marcas=None):
         tempos = json.loads((Path(__file__).parent / arquivo).read_text(encoding='utf8'))
         self.w = [list(p) for p in tempos[str(parte)]['palavras']]
         self.fim = tempos[str(parte)]['fim']
+        if ajuste:
+            ajustar(self.w, ajuste.get('tempos', []))
         if zappy:
             i, j = self.acha(zappy)
-            z = tempos['zappy']
+            z = tempos[tomada]
+            if marcas:
+                ajustar(z['palavras'], marcas)
             a, b = self.w[i][1], self.w[j][2]
             corta_a, corta_b = max(a - .09, (self.w[i - 1][2] + a) / 2), min(b + .09, (b + self.w[j + 1][1]) / 2)
             anda = z['fim'] - (corta_b - corta_a)

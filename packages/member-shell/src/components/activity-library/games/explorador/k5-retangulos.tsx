@@ -1,6 +1,7 @@
 'use client'
 
 import {
+  aulaConMedida,
   aulaConRetanguloLacuna,
   aulaConRetangulosAMedir,
 } from '@sistemazero/core/activity-games/explorador/k5'
@@ -44,6 +45,7 @@ export function RetangulosGame({
   const parado = disabled || mode === 'still'
   const tema = temaAula(config.tema)
   const n = config.quadradinhos
+  const medida = aulaConMedida(config)
   const total = aulaRetangulos(n).length
   const medir = aulaConRetangulosAMedir(config)
   const todos = [...config.prontos, ...play.lista]
@@ -84,8 +86,8 @@ export function RetangulosGame({
   const sobra = (linhas: number) => `Com ${linhas} linhas sobram quadradinhos: não fecha retângulo.`
   function mudar(delta: number) {
     if (parado) return
-    if (fase === 'medir') return onSay('Agora meça o contorno com o teclado.')
-    if (fase === 'escolher') return onSay('Toque na lista no retângulo de menor contorno.')
+    if (fase === 'medir') return onSay(`Agora meça o ${medida} com o teclado.`)
+    if (fase === 'escolher') return onSay(`Toque na lista no retângulo de menor ${medida}.`)
     const linhas = l + delta
     if (linhas < 1) return onSay('Precisa de pelo menos 1 linha.')
     if (linhas > config.linhasMax) return onSay('Com mais linhas, só gira os que já viu.')
@@ -101,7 +103,7 @@ export function RetangulosGame({
     if (fase !== 'listar')
       return onSay(
         fase === 'medir'
-          ? 'Todos já estão na lista. Agora meça o contorno.'
+          ? `Todos já estão na lista. Agora meça o ${medida}.`
           : 'Todos já estão na lista.',
       )
     if (!fecha(l)) {
@@ -126,7 +128,7 @@ export function RetangulosGame({
   }
   function tocaLinha(i: number) {
     if (parado) return
-    if (fase === 'medir') return onSay('Antes, meça todos os contornos.')
+    if (fase === 'medir') return onSay(`Antes, meça todos os ${medida}s.`)
     decide({ ...play, escolha: i })
   }
 
@@ -253,7 +255,7 @@ export function RetangulosGame({
           color: K5_COR.cinza,
         }}
       >
-        {atual ? `contorno de ${atual[0]} × ${atual[1]}` : `${n} quadradinhos`}
+        {atual ? `${medida} de ${atual[0]} × ${atual[1]}` : `${n} quadradinhos`}
       </span>
 
       {Array.from({ length: n }, (_, i) => {
@@ -324,7 +326,7 @@ export function RetangulosGame({
           zIndex: 3,
         }}
       >
-        contorno
+        {medida}
       </span>
       {todos.map((q, i) => {
         const pronto = i < config.prontos.length
@@ -341,7 +343,7 @@ export function RetangulosGame({
           <div key={`${q[0]}x${q[1]}`}>
             <button
               type="button"
-              aria-label={`${q[0]} por ${q[1]}${ok ? `, contorno ${contorno}` : ''}`}
+              aria-label={`${q[0]} por ${q[1]}${ok ? `, ${medida} ${contorno}` : ''}`}
               aria-pressed={on}
               disabled={parado}
               onClick={() => tocaLinha(i)}

@@ -21,6 +21,7 @@ import { ZappyStill } from '../../lesson-ui/mascot'
 import { ZappyOuvirButton } from '../../zappy-ouvir-button'
 import { AreaDoJogo } from './area-do-jogo'
 import { DecisaoStage } from './decisao-stage'
+import { semQuebra, useEtapaDoCon } from './explorador/con-etapa'
 import {
   avancouNoExplorador,
   marcasQueAbrem,
@@ -89,6 +90,7 @@ const PLANO_EM_ESCOLHAS: ReadonlySet<string> = new Set([
  */
 export function avancouNaAula(mechanic: string, marks: readonly string[]): boolean {
   if (EM_DUAS_PARTES.has(mechanic)) return marks.includes('etapa-2') && !marks.includes('ajustar')
+  if (mechanic === 'aula_con_ano') return marks.includes('avancou')
   if (PLANO_EM_ESCOLHAS.has(mechanic))
     return marks.includes('avancou') || marks.some((m) => /^passo-[1-9]\d*$/.test(m))
   return false
@@ -181,7 +183,10 @@ function GameStage({
     config.mechanic === 'aula_financas' ||
     config.mechanic === 'aula_exp_financas' ||
     config.mechanic === 'aula_exp_ano' ||
+    config.mechanic === 'aula_con_ano' ||
     config.mechanic === 'aula_ct_financas'
+  /** O conteúdo do ano do Construtor anda em etapas próprias (`useEtapaDoCon`). */
+  const doCon = useEtapaDoCon(config, state, delayed ? undefined : result)
   /**
    * A parte aberta pela última conferência (a segunda pergunta, o porquê) não fecha quando a criança
    * pede a dica: a dica apaga o resultado, mas a jogada é a mesma.
@@ -198,7 +203,7 @@ function GameStage({
     [],
   )
   const segundoGesto =
-    aulaPorEtapas && (result?.marks?.includes('etapa-2') || partes.includes('etapa-2'))
+    aulaPorEtapas && !doCon && (result?.marks?.includes('etapa-2') || partes.includes('etapa-2'))
   const prever =
     config.mechanic === 'aula_ct_financas' &&
     config.previsao &&
@@ -210,13 +215,13 @@ function GameStage({
     config.mechanic === 'aula_ct_financas' && result?.marks?.includes('revisar')
       ? config.revisao?.pergunta
       : undefined
+  /** A pergunta do segundo gesto. No jogo do Construtor ela vem com os cartões, e quem a põe no balão é o `doCon`. */
+  const depois = 'depois' in config && typeof config.depois === 'string' ? config.depois : undefined
   const asked =
     toy && card
       ? card.toyPrompt
       : falaDaRodada(
-          prever ??
-            mudar ??
-            (segundoGesto && 'depois' in config ? (config.depois ?? prompt) : prompt),
+          doCon?.pergunta ?? prever ?? mudar ?? (segundoGesto ? (depois ?? prompt) : prompt),
         )
   const passed = !delayed && result?.result === 'passed'
   const checked = !delayed && (result?.result === 'passed' || result?.result === 'not_yet')
@@ -232,8 +237,7 @@ function GameStage({
     (avancouNaAula(config.mechanic, result?.marks ?? []) ||
       avancouNoExplorador(result?.marks ?? [], pedidos.porque !== null))
   // No jogo do ano, a dica da segunda pergunta é outra: a do quadro já não serve.
-  const noAno =
-    doAno && state.play.mechanic === 'aula_exp_ano' && 'depois' in config && config.depois
+  const noAno = doAno && state.play.mechanic === 'aula_exp_ano' && depois
   const segundaDoAno =
     noAno &&
     (segundoGesto || (state.play.mechanic === 'aula_exp_ano' && state.play.resposta !== null))
@@ -287,6 +291,7 @@ function GameStage({
   const marks = new Set(
     !delayed && result?.result === 'not_yet' ? (result.marks ?? []) : delayed ? [] : partes,
   )
+  if (!passed) for (const mark of doCon?.marks ?? []) marks.add(mark)
   if (aulaPorEtapas && passed) {
     marks.add('concluida')
     if (config.mechanic === 'aula_ct_financas' && config.previsao) {
@@ -375,10 +380,18 @@ function GameStage({
   const temConferir =
     confirmar ||
     delayed ||
-    (faiscaGameHasCheckButton(config) && !(config.mechanic === 'aula_exp_ano' && segundoGesto))
+    (faiscaGameHasCheckButton(config) &&
+      !(config.mechanic === 'aula_exp_ano' && segundoGesto) &&
+      // A estimativa, o registro e as cartas conferem no próprio toque.
+      (!doCon || doCon.etapa === 'quadro'))
   function pedirDica() {
+    // As dicas do momento falam do quadro; nas outras etapas a dica é a da etapa.
+    if (doCon?.dica) {
+      setSaid(doCon.dica, 'dica')
+      return
+    }
     const index =
-      aulaPorEtapas && 'depois' in config && config.depois
+      aulaPorEtapas && !doCon && depois
         ? segundoGesto
           ? result?.marks?.includes('revisada') && hints.length > 2
             ? 2
@@ -679,7 +692,7 @@ function GameStage({
               {config.mechanic === 'aula_ct_financas' && !passed && balloon !== asked && (
                 <span className="mb-2 block text-base font-bold text-slate-700">{asked}</span>
               )}
-              {balloon}
+              {config.mechanic === 'aula_con_ano' ? semQuebra(balloon) : balloon}
             </p>
           )}
           <ZappyOuvirButton

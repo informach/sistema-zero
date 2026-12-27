@@ -31,15 +31,13 @@ import { CommerceLessonBlock } from './commerce/commerce-card'
 import { ConhecaBlockView } from './conheca/conheca-block'
 import { DialogueBlockView } from './dialogue-block'
 import { EbookBlockView } from './ebook/ebook-block'
+import { MoldaBlockView, PintaBlockView, StudioBlockView } from './lesson-editors'
 import { InteractiveLessonBlock } from './lesson-interactive'
 import { useLessonPlayer } from './lesson-player-context'
 import { LessonVideo } from './lesson-video'
 import { MaterialsBlockView } from './materials-block'
-import { MoldaBlockView } from './molda/molda-block'
 import { PensaBlockView } from './pensa/pensa-block'
-import { PintaBlockView } from './pinta/pinta-block'
 import { QuizBlockView } from './quiz-block'
-import { StudioBlockView } from './studio/studio-block'
 
 /**
  * Renderer dos blocos de aula (união discriminada por `kind`). O `content` chega

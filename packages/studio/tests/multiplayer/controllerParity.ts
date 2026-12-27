@@ -10,8 +10,13 @@
  * - KERNEL: o WASM qualificado (`createSimulation`), as regras da aventura compiladas a partir da
  *   mesma fase, entrada `aventura-andar(x, pulo)` a cada tick (como o adaptador manda), sem rede.
  * - ROTEIRO: parado, andar, encostar numa parede, pular segurando o pulo até o ápice e subir num
- *   degrau, descer do degrau, cair de uma borda para o chão de baixo e parar.
- * - MEDIDA: o canto do herói em px da fase (o que a tela desenha), a cada tick.
+ *   degrau, descer do degrau, cair de uma borda para o chão de baixo e parar; e ficar em pé e andar
+ *   em cima da plataforma móvel enquanto ela anda.
+ * - MEDIDA: o canto do herói em px da fase (o que a tela desenha), a cada tick. No trecho da
+ *   plataforma móvel, o canto do herói em relação ao canto da plataforma: o caminho da plataforma é
+ *   uma diferença declarada (`CAMPAIGN_KERNEL_DIFFERENCES`: no kernel ela vai e volta em velocidade
+ *   constante, na campanha segue um seno), e o que o trecho mede é a carona (o pé no topo e o herói
+ *   levado com ela, sem afundar nem escorregar).
  * - TOLERÂNCIA: 1 px da fase em x e em y, em TODOS os ticks de TODOS os trechos, o controle e o
  *   contato. Decidida antes da medida (lote C): abaixo de um pixel a criança não vê diferença.
  *
@@ -32,6 +37,7 @@ import {
   CAMPAIGN_MOVE_ACTION,
   withCampaignStages,
 } from '../../src/official-extensions/multiplayer/adapters/game2dAdvancedCampaign'
+import { CAMPAIGN_PLATFORM_DEFINITION } from '../../src/official-extensions/multiplayer/adapters/game2dAdvancedCampaignIds'
 import {
   CAMPAIGN_SIZES_PX,
   GAME_2D_ADVANCED_PIXELS_PER_UNIT,
@@ -86,12 +92,20 @@ export interface ParitySegment {
   readonly name: string
   /**
    * `controle`: o que o controle decide (andar, pulo, parede, o voo do pulo andando). `contato`: a
-   * passagem do ar para o chão ou do chão para o ar perto de uma quina (pouso, borda, quina). Os
-   * dois tipos têm de ficar a 1 px em todo tick; o tipo só separa as linhas do recibo.
+   * passagem do ar para o chão ou do chão para o ar perto de uma quina (pouso, borda, quina).
+   * `carona`: o herói em cima da plataforma móvel, medido em relação a ela. Os três tipos têm de
+   * ficar a 1 px em todo tick; o tipo só separa as linhas do recibo.
    */
-  readonly kind: 'controle' | 'contato'
+  readonly kind: 'controle' | 'contato' | 'carona'
   /** O herói da fase, em tiles (canto superior esquerdo), como no bloco de fase. */
   readonly hero: readonly [number, number]
+  /** A plataforma móvel do trecho, em tiles (canto superior esquerdo), com os campos do bloco. */
+  readonly platform?: {
+    readonly x: number
+    readonly y: number
+    readonly speed: number
+    readonly range: number
+  }
   readonly script: readonly Step[]
 }
 
@@ -158,6 +172,17 @@ export const PARITY_SEGMENTS: readonly ParitySegment[] = [
     hero: [10, 5],
     script: script([5, 0], [22, 1], [30, 1, 18], [10, 0]),
   },
+  // Em pé na plataforma móvel sobre o vão, andar para a direita e voltar em cima dela e ficar
+  // parado mais dois segundos (o defeito da campanha derrubava o herói ~1 s depois do pouso). O
+  // herói nasce com o pé no topo (15 px de altura: 5 + 1/16 tiles), então as duas pontas o
+  // apoiam desde o primeiro passo.
+  {
+    name: 'plataforma-movel',
+    kind: 'carona',
+    hero: [31, 5 + 1 / 16],
+    platform: { x: 31, y: 6, speed: 1, range: 48 },
+    script: script([5, 0], [5, 1], [5, -1], [60, 0]),
+  },
 ]
 
 export interface ControllerParitySample {
@@ -194,8 +219,34 @@ export interface ControllerParityReport {
   readonly segments: readonly ControllerParitySegmentReport[]
 }
 
-function stageWithHero(hero: readonly [number, number]): GameKitCampaignStage {
-  return { ...PARITY_STAGE, entities: [{ kind: 'hero', id: 'inicio', x: hero[0], y: hero[1] }] }
+/** O id da plataforma móvel do trecho, na fase e no relatório. */
+const PARITY_PLATFORM_ID = 'tabua'
+
+function stageFor(segment: ParitySegment): GameKitCampaignStage {
+  const entities: GameKitCampaignStage['entities'] = [
+    { kind: 'hero', id: 'inicio', x: segment.hero[0], y: segment.hero[1] },
+  ]
+  if (segment.platform) {
+    const { x, y, speed, range } = segment.platform
+    entities.push({ kind: 'movingPlatform', id: PARITY_PLATFORM_ID, x, y, props: { speed, range } })
+  }
+  return { ...PARITY_STAGE, entities }
+}
+
+/** Uma ponta do trecho a cada tick: o canto do herói e, se o trecho tem, o da plataforma. */
+interface Trajectory {
+  readonly hero: [number, number][]
+  readonly platform: [number, number][] | null
+}
+
+/** O que se compara a cada tick: o canto do herói, ou o canto dele em relação à plataforma. */
+function measured(trajectory: Trajectory): [number, number][] {
+  const platform = trajectory.platform
+  if (!platform) return trajectory.hero
+  return trajectory.hero.map((hero, tick) => [
+    hero[0] - platform[tick]![0],
+    hero[1] - platform[tick]![1],
+  ])
 }
 
 /** Mede a paridade num modo (as regras da criança mudam só o modo da fase). */
@@ -220,9 +271,10 @@ async function measureSegment(
   mode: MultiplayerMode,
   segment: ParitySegment,
 ): Promise<ControllerParitySegmentReport> {
-  const stage = stageWithHero(segment.hero)
-  const campaign = await campaignTrajectory(stage, segment.script)
-  const machine = await kernelTrajectory(kernel, stage, segment.script, mode)
+  const stage = stageFor(segment)
+  const campaignRun = await campaignTrajectory(stage, segment.script)
+  const campaign = measured(campaignRun)
+  const machine = measured(await kernelTrajectory(kernel, stage, segment.script, mode))
   let maxDx = 0
   let maxDy = 0
   let worst: ControllerParitySample | null = null
@@ -237,9 +289,11 @@ async function measureSegment(
     maxDx = Math.max(maxDx, dx)
     maxDy = Math.max(maxDy, dy)
   }
+  // O quanto o herói andou na fase (na carona, é a plataforma que o leva).
+  const path = campaignRun.hero
   const travelledPx = Math.max(
-    Math.max(...campaign.map((p) => Math.abs(p[0] - campaign[0]![0]))),
-    Math.max(...campaign.map((p) => Math.abs(p[1] - campaign[0]![1]))),
+    Math.max(...path.map((p) => Math.abs(p[0] - path[0]![0]))),
+    Math.max(...path.map((p) => Math.abs(p[1] - path[0]![1]))),
   )
   const end = { campaign: campaign[campaign.length - 1]!, kernel: machine[machine.length - 1]! }
   return {
@@ -263,7 +317,7 @@ async function measureSegment(
 async function campaignTrajectory(
   stage: GameKitCampaignStage,
   script: readonly Step[],
-): Promise<[number, number][]> {
+): Promise<Trajectory> {
   const run = await playCampaign({
     build(api) {
       api.defineCampaign({
@@ -282,6 +336,8 @@ async function campaignTrajectory(
     // O tick de abertura: o kernel anda os dois passos dele sem entrada (`kernelTrajectory`).
     run.run(2)
     const out: [number, number][] = []
+    const platformOut: [number, number][] = []
+    const hasPlatform = stage.entities.some((entity) => entity.kind === 'movingPlatform')
     let right = false
     let left = false
     let jump = false
@@ -300,9 +356,13 @@ async function campaignTrajectory(
       const hero = run.snap().hero
       if (!hero) throw new Error('a campanha não tem herói')
       out.push([hero.x, hero.y])
+      if (hasPlatform) {
+        const platform = run.entity(PARITY_PLATFORM_ID)
+        platformOut.push([platform.x, platform.y])
+      }
     }
     if (run.avisos.length) throw new Error(`a campanha avisou: ${run.avisos.join(' | ')}`)
-    return out
+    return { hero: out, platform: hasPlatform ? platformOut : null }
   } finally {
     run.dispose()
   }
@@ -314,7 +374,7 @@ async function kernelTrajectory(
   stage: GameKitCampaignStage,
   script: readonly Step[],
   mode: MultiplayerMode,
-): Promise<[number, number][]> {
+): Promise<Trajectory> {
   const compiled = await withCampaignStages(authorRulesFor(mode), {
     campaign: { id: 'paridade', firstStage: stage.id },
     stages: [stage],
@@ -346,6 +406,16 @@ async function kernelTrajectory(
     })
     simulation.stepFrame(frame([]))
     const out: [number, number][] = []
+    const platformOut: [number, number][] = []
+    const hasPlatform = stage.entities.some((entity) => entity.kind === 'movingPlatform')
+    /** O canto (px da fase) de uma entidade do kernel com o tamanho da campanha. */
+    const corner = (
+      position: readonly number[],
+      size: { w: number; h: number },
+    ): [number, number] => [
+      (position[0]! - layout.offsetX) * PX - size.w / 2,
+      (stage.height - position[1]!) * PX - size.h / 2,
+    ]
     for (const [index, step] of script.entries()) {
       const epoch = simulation.state.seatEpochs.find((item) => item.playerSlot === slot)?.epoch ?? 1
       simulation.stepFrame(
@@ -364,12 +434,16 @@ async function kernelTrajectory(
         (entity) => entity.definitionId === CAMPAIGN_HERO_DEFINITION && entity.ownerSlot === slot,
       )
       if (!hero) throw new Error('o kernel não tem o herói da vaga 1')
-      out.push([
-        (hero.position[0] - layout.offsetX) * PX - CAMPAIGN_SIZES_PX.hero.w / 2,
-        (stage.height - hero.position[1]) * PX - CAMPAIGN_SIZES_PX.hero.h / 2,
-      ])
+      out.push(corner(hero.position, CAMPAIGN_SIZES_PX.hero))
+      if (hasPlatform) {
+        const platform = simulation.state.entities.find(
+          (entity) => entity.definitionId === CAMPAIGN_PLATFORM_DEFINITION,
+        )
+        if (!platform) throw new Error('o kernel não tem a plataforma móvel')
+        platformOut.push(corner(platform.position, CAMPAIGN_SIZES_PX.movingPlatform))
+      }
     }
-    return out
+    return { hero: out, platform: hasPlatform ? platformOut : null }
   } finally {
     simulation.dispose()
   }

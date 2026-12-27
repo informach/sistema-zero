@@ -40,10 +40,12 @@ const TOQUES: Record<number, (string | number[])[]> = {
   2: [
     ...DO_CACHORRO,
     'campo-som',
-    'item-som-0',
+    'item-som-2',
     'botao-rodar',
     CACHORRO,
     ...DO_CACHORRO,
+    'campo-som',
+    'item-som-2',
     'botao-rodar',
     CACHORRO,
     'botao-verificar',
@@ -75,8 +77,14 @@ describe('Cadê o pássaro?, aula 1 · da narração até o toque no player', ()
     const peca = (id: string) => lista.find((p) => p.id.startsWith(id))!
     const [antes, volta] = [peca('ator-passaro-pronto'), peca('ator-passaro-volta')]
     expect([volta.x, volta.y]).toEqual([antes.x, antes.y])
-    const bandeira = lista.filter((p) => p.id.startsWith('toque')).at(-1)!
-    expect(volta.de!).toBeGreaterThan(bandeira.de! + 1)
+    const [bandeira, cao, ave] = lista.filter((p) => p.id.startsWith('toque')).slice(-3)
+    expect(volta.de!).toBeGreaterThan(bandeira!.de! + 1)
+    expect(cao!.de!).toBeGreaterThan(volta.de!)
+    expect(ave!.de!).toBeGreaterThan(cao!.de!)
+    const salto = (volta as Peca & { mover: { em: number; y: number }[] }).mover
+    expect(salto[0]!.em).toBeGreaterThan(ave!.de!)
+    expect(Math.min(...salto.map((p) => p.y))).toBeLessThan(volta.y - 50)
+    expect(salto.at(-1)!.y).toBeCloseTo(volta.y, 1)
   })
   for (const [n, alvos] of Object.entries(TOQUES))
     test(`parte ${n} · toques na ordem e dentro dos controles`, () => {
