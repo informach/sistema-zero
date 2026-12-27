@@ -2,6 +2,7 @@ import {
   BoxGeometry,
   BufferGeometry,
   CylinderGeometry,
+  DataTexture,
   DoubleSide,
   Float32BufferAttribute,
   Group,
@@ -9,6 +10,8 @@ import {
   LineSegments,
   Mesh,
   MeshBasicMaterial,
+  RepeatWrapping,
+  SRGBColorSpace,
 } from 'three'
 import type { Vec3 } from '../core/model'
 
@@ -32,8 +35,31 @@ export const TURNTABLE_TABLE_COLORS = {
 const THICKNESS = 0.4
 const CELL = 2
 
+// A partir do Explorador, uma casa de cada cor. A textura cobre as mesmas
+// casas que as coordenadas, mesmo quando a mesa cresce com o modelo.
+export const CHECKERED_TABLE_COLORS = {
+  light: 0xe3eff1,
+  dark: 0xcde4e8,
+  sideX: 0x82b6c1,
+  sideZ: 0x9dcbd2,
+} as const
+
+function checkeredTop(size: number) {
+  const rgba = (color: number) => [color >> 16, (color >> 8) & 255, color & 255, 255]
+  const light = rgba(CHECKERED_TABLE_COLORS.light)
+  const dark = rgba(CHECKERED_TABLE_COLORS.dark)
+  const map = new DataTexture(new Uint8Array([...light, ...dark, ...dark, ...light]), 2, 2)
+  map.colorSpace = SRGBColorSpace
+  map.wrapS = map.wrapT = RepeatWrapping
+  const repeats = size / (CELL * 2)
+  map.repeat.set(repeats, repeats)
+  map.needsUpdate = true
+  return new MeshBasicMaterial({ map })
+}
+
 export class SceneTurntableTable {
   readonly root = new Group()
+  private checkered = false
   private half: number | null = null
 
   constructor() {
@@ -50,26 +76,30 @@ export class SceneTurntableTable {
     return this.root.getObjectByName('molda-turntable-flag') ?? null
   }
 
-  update(half: number | null): void {
-    if (half === this.half) return
+  update(half: number | null, checkered = false): void {
+    if (half === this.half && checkered === this.checkered) return
+    this.checkered = checkered
     this.clear()
     this.half = half
     this.root.visible = half !== null
     if (half === null) return
     const size = half * 2
+    const colors = checkered ? CHECKERED_TABLE_COLORS : TURNTABLE_TABLE_COLORS
     const side = (color: number) => new MeshBasicMaterial({ color })
     // BoxGeometry: +x, −x, +y, −y, +z, −z.
     const slab = new Mesh(new BoxGeometry(size, THICKNESS, size), [
-      side(TURNTABLE_TABLE_COLORS.sideX),
-      side(TURNTABLE_TABLE_COLORS.sideX),
-      side(TURNTABLE_TABLE_COLORS.top),
-      side(TURNTABLE_TABLE_COLORS.sideX),
-      side(TURNTABLE_TABLE_COLORS.sideZ),
-      side(TURNTABLE_TABLE_COLORS.sideZ),
+      side(colors.sideX),
+      side(colors.sideX),
+      checkered ? checkeredTop(size) : side(TURNTABLE_TABLE_COLORS.top),
+      side(colors.sideX),
+      side(colors.sideZ),
+      side(colors.sideZ),
     ])
     // Um fio abaixo do chão: a sombra das peças (que mora em y ≈ 0) fica por cima do tampo.
     slab.position.set(0, -THICKNESS / 2 - 0.004, 0)
     slab.name = 'molda-turntable-slab'
+    this.root.add(slab)
+    if (checkered) return
     const positions: number[] = []
     for (let line = -half + CELL; line < half; line += CELL)
       positions.push(line, 0, -half, line, 0, half, -half, 0, line, half, 0, line)
@@ -101,7 +131,7 @@ export class SceneTurntableTable {
       new MeshBasicMaterial({ color: TURNTABLE_TABLE_COLORS.flag, side: DoubleSide }),
     )
     flag.add(pole, cloth)
-    this.root.add(slab, lines, flag)
+    this.root.add(lines, flag)
   }
 
   private clear(): void {
@@ -110,7 +140,11 @@ export class SceneTurntableTable {
       if (!('geometry' in item) || !item.geometry) return
       item.geometry.dispose()
       const material = item.material
-      if (Array.isArray(material)) for (const entry of material) entry.dispose()
+      if (Array.isArray(material))
+        for (const entry of material) {
+          if (entry instanceof MeshBasicMaterial) entry.map?.dispose()
+          entry.dispose()
+        }
       else material.dispose()
     })
     this.root.clear()

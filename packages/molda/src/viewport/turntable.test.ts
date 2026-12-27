@@ -98,3 +98,25 @@ test('a mesa e a bandeirinha: o canto fixo e nada fora da mesa', () => {
   expect(table.flag).toBe(null)
   table.dispose()
 })
+
+test('a mesa quadriculada acompanha as casas e libera a textura ao voltar à Faísca', () => {
+  const table = new SceneTurntableTable()
+  table.update(5, true)
+  const slab = table.root.getObjectByName('molda-turntable-slab') as import('three').Mesh<
+    import('three').BoxGeometry,
+    import('three').MeshBasicMaterial[]
+  >
+  const map = slab.material[2]?.map
+  expect(map?.repeat.toArray()).toEqual([2.5, 2.5])
+  expect(table.flag).toBeNull()
+  let released = 0
+  map?.addEventListener('dispose', () => {
+    released++
+  })
+  table.update(5, true)
+  expect(released).toBe(0)
+  table.update(5)
+  expect(released).toBe(1)
+  expect(table.flag?.position.toArray()).toEqual([5, 0, 5])
+  table.dispose()
+})

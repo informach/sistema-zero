@@ -148,9 +148,9 @@ export function FaiscaSceneStage({
   }, [viewport, inventor, quad])
   useEffect(() => {
     // A parada liga a mesa presa; a vista reta olha a mesma mesa (a ordem importa: primeiro a mesa).
-    if (view === 'mesa') viewport?.setTurntableStop?.(stop)
+    if (view === 'mesa') viewport?.setTurntableStop?.(stop, band !== 'faisca')
     else viewport?.setView(view)
-  }, [viewport, stop, view])
+  }, [viewport, stop, view, band])
   useEffect(() => {
     // Só quem pede (o Visionário) troca a projeção; as outras faixas seguem ortográficas.
     if (projection) viewport?.setProjection?.(projection)

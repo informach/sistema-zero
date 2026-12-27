@@ -213,14 +213,14 @@ function apoiosDaBarra() {
 const ganhou = () => (doConstrutor ? won : win)
 const respostaDita = () => tela.resposta?.texto ?? ''
 
-/** O nome do botão principal nesta hora. Depois do acerto ele é amarelo e leva adiante. */
+/** O nome do botão principal nesta hora. Depois do acerto ele leva adiante. */
 function dizerAcao(nome) {
   tela.acao = ganhou()
-    ? { nome, papel: 'seguir' }
+    ? { nome, papel: nome === 'Próxima rodada' ? 'terminar' : 'seguir' }
     : { nome, papel: doConstrutor && trial ? 'outro' : 'terminar' }
   pintar()
 }
-/** Para onde o botão amarelo leva: outra etapa, outra rodada ou a pergunta do fim. */
+/** Para onde o botão leva: outra etapa, outra rodada ou a pergunta do fim. */
 function seguinte() {
   if (lastStep()) return 'Desafio final'
   const etapas = all(game)

@@ -539,7 +539,7 @@
     font-size: 1.16em;
   }
   .ea:has(> .ea-corpo) .ea-cab button {
-    min-height: 40px;
+    min-height: 44px;
     padding-block: 6px;
   }
   .ea-mesa .ea-contexto {
@@ -548,7 +548,7 @@
     line-height: 1.35;
   }
   .ea-mesa .ea-previsao summary {
-    min-height: 40px;
+    min-height: 44px;
   }
   .ea-mesa .ea-mapa {
     max-height: 184px;
@@ -562,4 +562,21 @@
   .ea-comandos .ea-blocos[data-curtas] > div > b {
     flex: 0 0 32%;
   }
+}
+
+.ea .ea-painel:is([data-cena="arvore"], [data-cena="saldo"], [data-cena="limiar"]) {
+  background: #eaf1ff;
+  color: var(--sz-ink, #0f1a33);
+  gap: 0.5rem;
+  padding: 0.5rem;
+  box-shadow: none;
+}
+.ea
+  .ea-painel:is([data-cena="arvore"], [data-cena="saldo"], [data-cena="limiar"])
+  :is(.ea-led, .ea-leitura, .ea-leitura strong, .ea-leitura small) {
+  color: inherit;
+}
+.ea .ea-painel:is([data-cena="arvore"], [data-cena="saldo"], [data-cena="limiar"]) .ea-mapa {
+  width: 100%;
+  max-height: min(32vh, 360px);
 }

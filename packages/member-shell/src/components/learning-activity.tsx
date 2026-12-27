@@ -10,6 +10,7 @@ import {
   projectPlayComplete,
 } from '@sistemazero/core/learning'
 import { Button } from '@sistemazero/ui/button'
+import { usePecasDoKids } from '@sistemazero/ui/kids'
 import { CheckCircle2, Gamepad2, Hand, Lightbulb } from 'lucide-react'
 import { useEffect, useId, useRef, useState } from 'react'
 import type { LessonBlockView } from '../lib/types'
@@ -65,6 +66,7 @@ function Activity({
   content: PublicInteractiveBlock
   previewContent?: InteractiveBlock
 }) {
+  const kids = usePecasDoKids()
   const player = useLessonPlayer()
   const execution = useLearningExecution()
   const rehearsal = useLessonPreview()
@@ -270,6 +272,14 @@ function Activity({
   const set = (value: LearningAnswers) => change(value)
   /** O jogo da Faísca (seção "Faça você"): a rodada tem Zappy, dica e conferência próprios. */
   const faisca = a.type === 'faisca-game'
+  const facaVoce =
+    faisca &&
+    !(
+      kids &&
+      a.momentos.some(({ interaction }) =>
+        /^aula_(exp|ct|iv|aq|vs|rl)_/.test(interaction.config.mechanic),
+      )
+    )
   const header = (
     <div className="space-y-2">
       {/* ⚠️ O chip diz o que FAZER, não se a atividade é obrigatória: isso já tem linha
@@ -277,10 +287,12 @@ function Activity({
             "Atividade concluída"), e o texto antigo daqui era a segunda cópia dela. */}
       <p
         className="sz-lesson-chip inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-primary"
-        data-chip={a.type === 'project-play' ? 'project-play' : faisca ? 'faisca-game' : 'html'}
+        data-chip={
+          facaVoce ? 'faisca-game' : a.type === 'project-play' || faisca ? 'project-play' : 'html'
+        }
       >
-        {faisca ? <Hand size={14} aria-hidden /> : <Gamepad2 size={14} aria-hidden />}
-        {faisca ? 'Faça você' : 'Jogue'}
+        {facaVoce ? <Hand size={14} aria-hidden /> : <Gamepad2 size={14} aria-hidden />}
+        {facaVoce ? 'Faça você' : 'Jogue'}
       </p>
       {/* "Faça você" já está no chip: o título igual fica só para o leitor de tela. */}
       <h3

@@ -126,6 +126,31 @@ export const TELA_DAS_FINANCAS = `
   .painelMapa .vSteps button { flex: 1 1 5em; overflow-wrap: anywhere; }
 }
 .kz-janela__miolo > .kz-ouvir { align-self: flex-start; }
+.verbete-do-caderno {
+  display: grid;
+  width: 100%;
+  gap: calc(var(--fx-vao) * .6);
+  overflow-wrap: anywhere;
+}
+.exemplo-do-caderno, .fluxo-do-saldo {
+  padding: calc(var(--fx-vao) * .75);
+  border-radius: var(--fx-raio-carta);
+  background: var(--sz-ground);
+}
+.fluxo-do-saldo {
+  display: flex;
+  align-items: center;
+  justify-content: space-evenly;
+  background: color-mix(in srgb, var(--kz-verde) 12%, var(--sz-card));
+}
+.fluxo-do-saldo > span {
+  display: grid;
+  justify-items: center;
+  gap: .5rem;
+  font-size: var(--fx-apoio);
+}
+.fluxo-do-saldo .kz-ladrilho { --kz-lado: clamp(2.5rem, 13vw, 3.75rem); }
+.fluxo-do-saldo > svg { width: min(1.5rem, 5vw); }
 .palavra { display: flex; flex-direction: column; gap: 0.35em; }
 
 @media (prefers-reduced-motion: reduce) {

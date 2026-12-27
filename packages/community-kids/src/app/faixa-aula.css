@@ -321,3 +321,11 @@
     gap: 0.625rem;
   }
 }
+
+.sz-faisca-faca .fg-stage .fg-controles[data-simulacao-aula] button {
+  width: auto;
+  height: auto;
+  min-height: var(--fx-toque, 44px);
+  padding: 0.5rem 0.875rem;
+  font-size: var(--fx-texto, 1rem);
+}

@@ -15,7 +15,7 @@ import { Palco, PeDoJogo, TelaDoJogo } from '@sistemazero/ui/kids/jogo'
 import { ArrowLeft, Check, Lightbulb, RotateCcw, ToyBrick } from 'lucide-react'
 import { type CSSProperties, useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { cn } from '../../../lib/cn'
-import { AvisoCurto, Botao, BotaoComFigura } from '../../kids'
+import { AvisoCurto, Botao, BotaoComFigura, usePecasDoKids } from '../../kids'
 import { ZappyStill } from '../../lesson-ui/mascot'
 import { ZappyOuvirButton } from '../../zappy-ouvir-button'
 import { AreaDoJogo } from './area-do-jogo'
@@ -327,12 +327,24 @@ function GameStage({
   // Na biblioteca a criança pode ouvir e trocar a carta antes de confirmar.
   const escolherCarta = tela?.desafio && config.mechanic === 'pergunta'
   // Nos ninhos da aula, deixa a criança rever a contagem antes de enviar.
-  const confirmarNaAula = naAula && config.mechanic === 'ninhos'
+  const contarNaAula = naAula && config.mechanic === 'ninhos'
+  // Nessas oficinas, Testar percorre a simulação. Só Conferir envia o plano.
+  // Uma nova escolha invalida o teste anterior, inclusive ao desfazer.
+  const kids = usePecasDoKids()
+  const simularNaAula =
+    kids &&
+    naAula &&
+    ((config.mechanic === 'aula_aq_computacao' && config.cena === 'arvore') ||
+      (config.mechanic === 'aula_vs_computacao' && config.cena === 'limiar') ||
+      (config.mechanic === 'aula_rl_computacao' && config.cena === 'saldo'))
+  const [teste, setTeste] = useState<string | null>(null)
+  const confirmarNaAula = contarNaAula || simularNaAula
   const confirmar = escolherCarta || confirmarNaAula
   /** Cada mudança do jogo: a que decide já confere (no brinquedo do cartão, nada confere). */
   function play(next: ActivityFaiscaGameState, decided = false) {
     // A mesma resposta de novo, depois de devolvida: confere outra vez, em vez de só apagar o recado.
     // Nos jogos com Conferir nada mudou: o recado fica, e o botão é que confere de novo.
+    if (simularNaAula) setTeste(decided ? JSON.stringify(next) : null)
     const deNovo = fixa && devolvida.current?.jogada === jogada && JSON.stringify(next) === jogada
     if (deNovo && (confirmar || faiscaGameHasCheckButton(config))) return
     if (deNovo && checked && Date.now() - (devolvida.current?.em ?? 0) < 1200) return
@@ -364,6 +376,7 @@ function GameStage({
     setSaid((segundoGesto ? hints : dicas)[index] ?? null, 'dica')
   }
   function recomecar() {
+    setTeste(null)
     setSaid(null)
     setView('cartao')
     onReset()
@@ -691,13 +704,18 @@ function GameStage({
         confirmarNaAula ? (
           <div
             className="fg-controles flex flex-wrap items-center justify-center gap-3"
-            data-ninhos-aula=""
+            data-ninhos-aula={contarNaAula || undefined}
+            data-simulacao-aula={simularNaAula || undefined}
           >
             {!delayed && hints.length ? (
               <BotaoComFigura acao="dica" disabled={disabled} onClick={pedirDica} />
             ) : null}
             <BotaoComFigura acao="recomecar" disabled={disabled} onClick={recomecar} />
-            <Botao papel="terminar" disabled={disabled || !canCheck} onClick={conferir}>
+            <Botao
+              papel="terminar"
+              disabled={disabled || !canCheck || (simularNaAula && teste !== jogada)}
+              onClick={conferir}
+            >
               Conferir
             </Botao>
           </div>
