@@ -189,7 +189,7 @@ for (const tier of ['basico', 'intermediario', 'avancado'] as const) {
     library: {
       slug,
       title:
-        'Educação financeira • Construtor • ' +
+        'Educação financeira · Construtor · ' +
         (advanced ? 'Avançado' : intermediate ? 'Intermediário' : 'Básico'),
       description:
         '44 atividades para planejar, comparar e explicar decisões. Três estrelas por atividade, com exemplos, pistas e novas tentativas.',

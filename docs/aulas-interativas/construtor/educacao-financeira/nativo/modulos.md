@@ -1,8 +1,8 @@
 # Educação financeira • Construtor: Planejar, comparar e cuidar
 
-**Título do curso:** Educação financeira • Construtor: Planejar, comparar e cuidar
+**Título do curso:** Planejar, comparar e cuidar
 
-**Descrição curta:** Aprender educação financeira com explicações em vídeo e prática progressiva.
+**Descrição curta:** Anote o que entra e o que sai, confira os descontos e planeje suas compras.
 
 **Descrição longa:** Explicações, exemplos e retomadas adaptados ao perfil pedagógico. A apostila é consulta opcional. O estudo não promete uma pontuação na olimpíada.
 

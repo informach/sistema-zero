@@ -196,7 +196,7 @@ const manifest = ActivityManifestSchema.parse({
   contentVersion: 1,
   library: {
     slug: key,
-    title: 'Computação • Inventor • Avançado',
+    title: 'Computação · Inventor · Avançado',
     description:
       'Horta em Rede para 11 e 12 anos. Programe a chuva e a rega, transmita mensagens, investigue o destino dos sensores e produza um boletim acessível.',
     curriculumFramework: 'BNCC',

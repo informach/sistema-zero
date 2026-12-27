@@ -1,8 +1,8 @@
 # Educação financeira • Arquiteto: Analisando dinheiro e investimentos
 
-**Título do curso:** Educação financeira • Arquiteto: Analisando dinheiro e investimentos
+**Título do curso:** Analisando dinheiro e investimentos
 
-**Descrição curta:** Aprender educação financeira com explicações em vídeo e prática progressiva.
+**Descrição curta:** Compare poupança, títulos e ações pelo risco, pelo prazo e pelo que sobra de verdade.
 
 **Descrição longa:** Explicações, exemplos e retomadas adaptados ao perfil pedagógico. A apostila é consulta opcional. O estudo não promete uma pontuação na olimpíada.
 

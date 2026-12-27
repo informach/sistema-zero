@@ -192,7 +192,7 @@ const manifest = ActivityManifestSchema.parse({
   contentVersion: 1,
   library: {
     slug: key,
-    title: 'Computação • Arquiteto • Básico',
+    title: 'Computação · Arquiteto · Básico',
     description:
       'Festival em Código para 13 e 14 anos. Programe reservas, teste regras, proteja os dados da turma e negocie horários.',
     curriculumFramework: 'BNCC',

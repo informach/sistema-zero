@@ -1,8 +1,8 @@
 # Educação financeira • Visionário: Decidir com números e contexto
 
-**Título do curso:** Educação financeira • Visionário: Decidir com números e contexto
+**Título do curso:** Decidir com números e contexto
 
-**Descrição curta:** Aprender educação financeira com explicações em vídeo e prática progressiva.
+**Descrição curta:** Calcule os juros, entenda as notícias da economia e decida sem se deixar pressionar.
 
 **Descrição longa:** Explicações, exemplos e retomadas adaptados ao perfil pedagógico. A apostila é consulta opcional. O estudo não promete uma pontuação na olimpíada.
 

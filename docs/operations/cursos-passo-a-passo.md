@@ -112,6 +112,9 @@ Dois caminhos com o mesmo resultado: o script `scripts/cursos/cadastrar-curso.ts
 1. **Curso.** Criar o curso (ou abrir o que já existe: os cursos antigos da Jornada do Criador
    nasceram do seed da Jornada, que saiu no lote FK de 07/12/2026, com módulo e aulas reservados).
    - Preencher com o `modulos.md`: título, subtítulo, descrição, capa, nível e trilha.
+     O título é só o nome próprio do curso ("O clube das invenções"), nas quatro áreas: a matéria já é o
+     nome da trilha, e a faixa tem campo próprio. O subtítulo é uma frase daquele curso, nunca uma frase
+     geral repetida em todas as faixas (decisão de 27/12/2026).
    - Em "Ferramentas que este curso libera no Estúdio", marcar os blocos do `blocos.json`.
 2. **Módulos e aulas.** No editor do curso, um módulo por linha do `modulos.md`, com o resumo, e as
    aulas na ordem.

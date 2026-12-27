@@ -234,7 +234,7 @@ const manifest = ActivityManifestSchema.parse({
   contentVersion: 1,
   library: {
     slug: key,
-    title: 'Computação • Explorador • Avançado',
+    title: 'Computação · Explorador · Avançado',
     description:
       'Parque das Descobertas para crianças de 7 e 8 anos. Sete missões sobre repetição com condição, decomposição, formatos de arquivo, pesquisa, privacidade e como conferir o que o computador sugere.',
     curriculumFramework: 'BNCC',

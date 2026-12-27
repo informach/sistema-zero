@@ -1,8 +1,8 @@
 # Educação financeira • Realizador: Estudar e resolver problemas financeiros
 
-**Título do curso:** Educação financeira • Realizador: Estudar e resolver problemas financeiros
+**Título do curso:** Estudar e resolver problemas financeiros
 
-**Descrição curta:** Aprender educação financeira com explicações em vídeo e prática progressiva.
+**Descrição curta:** Organize as contas do mês, compare parcelas e investimentos e confira cada resposta.
 
 **Descrição longa:** Explicações, exemplos e retomadas adaptados ao perfil pedagógico. A apostila é consulta opcional. O estudo não promete uma pontuação na olimpíada.
 

@@ -154,7 +154,7 @@ const manifest = ActivityManifestSchema.parse({
   contentVersion: 1,
   library: {
     slug: key,
-    title: 'Computação • Arquiteto • Avançado',
+    title: 'Computação · Arquiteto · Avançado',
     description:
       'Mostra em Movimento para 13 e 14 anos. Coordene rotas e bilheterias, programe funções, analise dados públicos e proponha melhorias de acesso.',
     curriculumFramework: 'BNCC',

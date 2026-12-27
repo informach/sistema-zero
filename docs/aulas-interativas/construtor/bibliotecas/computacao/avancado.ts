@@ -383,7 +383,7 @@ const manifest = ActivityManifestSchema.parse({
   contentVersion: 1,
   library: {
     slug: key,
-    title: 'Computação • Construtor • Avançado',
+    title: 'Computação · Construtor · Avançado',
     description:
       'Feira em Cena para 9 e 10 anos. Programe um mosaico, organize a recepção, compare fontes e crie um guia acessível.',
     curriculumFramework: 'BNCC',

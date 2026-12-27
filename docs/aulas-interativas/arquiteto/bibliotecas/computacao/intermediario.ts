@@ -318,7 +318,7 @@ const manifest = ActivityManifestSchema.parse({
   contentVersion: 1,
   library: {
     slug: key,
-    title: 'Computação • Arquiteto • Intermediário',
+    title: 'Computação · Arquiteto · Intermediário',
     description:
       'Estúdio em Rede para 13 e 14 anos. Programe a entrada, ordene reservas, simule uma rede e crie uma campanha com fontes e créditos.',
     curriculumFramework: 'BNCC',

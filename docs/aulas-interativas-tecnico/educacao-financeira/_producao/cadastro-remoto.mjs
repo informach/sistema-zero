@@ -405,7 +405,7 @@ export async function run(p) {
         course = await call('/courses', 'POST', {
           slug: c.slug,
           title: c.title,
-          subtitle: 'Educação financeira com explicações em vídeo e prática progressiva.',
+          subtitle: c.subtitle,
           description:
             'Preparação adaptada ao perfil pedagógico. Curso em produção: vídeos planejados, ainda não gravados. Uso de revisão em staging.',
           status: 'draft',

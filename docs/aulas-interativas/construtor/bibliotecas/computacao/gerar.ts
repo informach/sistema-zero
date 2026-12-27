@@ -166,7 +166,7 @@ const manifest = ActivityManifestSchema.parse({
   contentVersion: 1,
   library: {
     slug: key,
-    title: 'Computação • Construtor • Básico',
+    title: 'Computação · Construtor · Básico',
     description:
       'Feira das Invenções para 9 e 10 anos. Organize as bancas, teste uma cabine de fotos, compare fontes e monte um manual ilustrado.',
     curriculumFramework: 'BNCC',

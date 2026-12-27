@@ -174,7 +174,7 @@ for (const { nivel, games, slugs, areas, difficulty, titulo, description } of ni
     contentVersion: 1,
     library: {
       slug: key,
-      title: 'Computação • Faísca • ' + titulo,
+      title: 'Computação · Faísca · ' + titulo,
       description,
       curriculumFramework: 'BNCC',
       learner: libraryLearnerName(key),

@@ -1,8 +1,8 @@
 # Educação financeira • Faísca: Dinheiro nas pequenas escolhas
 
-**Título do curso:** Educação financeira • Faísca: Dinheiro nas pequenas escolhas
+**Título do curso:** Dinheiro nas pequenas escolhas
 
-**Descrição curta:** Aprender educação financeira com explicações em vídeo e prática progressiva.
+**Descrição curta:** Faça compras com fichas, compare preços e guarde um pouco para depois.
 
 **Descrição longa:** Explicações, exemplos e retomadas adaptados ao perfil pedagógico. O estudo não promete uma pontuação na olimpíada.
 

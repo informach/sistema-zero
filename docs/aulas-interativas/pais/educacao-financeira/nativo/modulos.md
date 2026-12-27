@@ -2,7 +2,7 @@
 
 **Título do curso:** Educação financeira • Acompanhar a aprendizagem financeira
 
-**Descrição curta:** Aprender educação financeira com explicações em vídeo e prática progressiva.
+**Descrição curta:** Educação financeira com explicações em vídeo e prática progressiva.
 
 **Descrição longa:** Base comum até o Ensino Médio e formação específica do papel.
 

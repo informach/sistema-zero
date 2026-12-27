@@ -1,8 +1,8 @@
 # Educação financeira • Explorador: Descobrindo o dinheiro
 
-**Título do curso:** Educação financeira • Explorador: Descobrindo o dinheiro
+**Título do curso:** Descobrindo o dinheiro
 
-**Descrição curta:** Aprender educação financeira com explicações em vídeo e prática progressiva.
+**Descrição curta:** Confira o troco, compare preços e descubra por que o dinheiro guardado pode crescer.
 
 **Descrição longa:** Explicações, exemplos e retomadas adaptados ao perfil pedagógico. A apostila é consulta opcional. O estudo não promete uma pontuação na olimpíada.
 
