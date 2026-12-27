@@ -23,7 +23,7 @@ Para alterar uma animação na fonte, use o gerador da aula em `scripts/cursos/e
 | 4 | `barras_explorador.py` | 10 | `bairro_explorador.py` |
 | 5 | `regua_explorador.py` | 11 | `area_explorador.py` |
 | 6 | `caminhos_explorador.py` | 12 | `matematica_trem_explorador.py` |
-| 13 | `matematica_caixas_explorador.py` | | |
+| 13 | `matematica_caixas_explorador.py` | 14 | `matematica_codigo_explorador.py` |
 
 ## Aula 1 · Contar, comparar e transformar quantidades
 
@@ -106,3 +106,9 @@ Para alterar uma animação na fonte, use o gerador da aula em `scripts/cursos/e
 - A quarta bola muda de caixa e continua dividindo o espaço. Dedé mostra três dedos. Na gaveta da Debinha, os dois caminhos da terceira meia formam um par. A rodada com quatro caixas inclui o contador e os cartões, sem escolher a resposta pela criança.
 - As caixas ocupam duas linhas no celular. A pista ensina a mover a última peça. Testados recuperação de erro, distribuição, alternativas 8 e 12 e acerto com 9. Passaram 19 testes da lógica, o teste do componente e dois percursos de navegador em 390 e 1280.
 - Ouvi o MP4 completo. Após separar os dois toques, confirmei áudio e legendas idênticos. Duração de 3min10s, −18,3 LUFS, 67 legendas e 3,18 e 3,23 s de silêncio entre as partes. Conferi a troca da Helena com o Dedé e os três EdSVG no ZIP reaberto. A checagem de ponteiros detectou o erro na primeira montagem da parte 2 em 78,63 s e passou na entrega.
+
+## Aula 14 · Códigos e números escondidos
+
+- O bilhete do Dedé mostra por que tirar duas bolinhas e repartir as oito restantes. A Debinha recebe duas pistas. O valor do sol aparece nas duas antes de calcular o da nuvem.
+- A balança inclina ao retirar um cubo e volta ao equilíbrio quando sai o par. No celular, também é possível usar Tirar 1 de cada lado. A estrela repete o valor nas duas pistas. As compras destacam só os dois lápis extras e o desafio final troca a quantidade de cadernos.
+- Percursos com erro e nova tentativa em 390 e 1280 px. Ouvi o MP4 inteiro, conferi os dois projetos do ZIP e as 82 legendas. Corte em 55,83 s com 3,22 s de silêncio. Duração de 3 min 34 s, áudio a −18,4 LUFS.

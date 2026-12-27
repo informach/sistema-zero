@@ -29,7 +29,7 @@ export const X4_AULAS: AulasExploradorDoGrupo = {
       },
     },
     {
-      prompt: 'Cada símbolo esconde um número. Leve um cartão para a estrela.',
+      prompt: 'Toque no valor de uma estrela. Depois, descubra o valor da lua.',
       hints: [
         'Comece pela pista 1: nela só há estrelas.',
         'Um símbolo vale o mesmo nas duas pistas. Depois, a lua.',
@@ -46,7 +46,7 @@ export const X4_AULAS: AulasExploradorDoGrupo = {
     // Pergunta clássica da OBMEP: duas compras parecidas.
     {
       nome: DESAFIO,
-      prompt: 'Quanto custa cada um? Leia as duas compras e leve cada coisa ao seu preço.',
+      prompt: 'Compare as compras. Toque em cada objeto e depois no preço dele.',
       hints: [
         'Compare as compras: o que a segunda tem a mais?',
         'São 2 lápis a mais e 6 reais a mais. Quanto custa um lápis?',

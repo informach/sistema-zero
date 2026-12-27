@@ -5401,17 +5401,17 @@
       "clipe": "video-14-ideia",
       "aula": 14,
       "titulo": "Um desenho, um número",
-      "duracaoEstimadaS": 45,
+      "duracaoEstimadaS": 54,
       "elenco": ["helena", "dede-crianca"],
       "figurino": {
         "helena": "helena-aula",
         "dede-crianca": "dede-detetive"
       },
       "cenario": "quarto-do-dede",
-      "objetos": ["bilhete-secreto", "simbolo-coracao", "numeral-grande", "analogia-apelido"],
+      "objetos": ["bilhete-secreto", "simbolo-coracao", "numeral-grande", "bolinhas"],
       "planos": [
         {
-          "ancora": "O Dedé achou um bilhete secreto.",
+          "ancora": "Oi!",
           "plano": "conjunto",
           "alvo": "cena"
         },
@@ -5421,9 +5421,9 @@
           "alvo": "pista"
         },
         {
-          "ancora": "É como um apelido: o desenho é o apelido de um número, e o apelido não muda no meio da conversa.",
+          "ancora": "Vamos conferir?",
           "plano": "proximo",
-          "alvo": "quadro-analogia",
+          "alvo": "bilhete",
           "transicao": "corte"
         },
         {
@@ -5435,19 +5435,19 @@
       ],
       "eventos": [
         {
-          "ancora": "O Dedé achou um bilhete secreto.",
+          "ancora": "Oi!",
           "alvo": "cena",
           "mecanismo": "aparecer",
-          "detalhe": "Dedé com lupa e um bilhete na mão, no quarto. Helena à esquerda."
+          "detalhe": "Helena cumprimenta no centro. Abre o plano para Dedé e o bilhete."
         },
         {
-          "ancora": "O Dedé achou um bilhete secreto.",
+          "ancora": "Oi!",
           "alvo": "helena",
           "pose": "apresentar",
           "expressao": "curiosa"
         },
         {
-          "ancora": "O Dedé achou um bilhete secreto.",
+          "ancora": "Oi!",
           "alvo": "dede-crianca",
           "pose": "repouso"
         },
@@ -5469,13 +5469,13 @@
           "pausaS": 3
         },
         {
-          "ancora": "Primeiro eu tiro o dois dos dois lados.",
+          "ancora": "Olha as dez bolinhas.",
           "alvo": "dois",
           "mecanismo": "mover",
           "detalhe": "O 2 e duas bolinhas do 10 somem juntos; fica 8 do outro lado."
         },
         {
-          "ancora": "Dois corações iguais que dão oito: quatro e quatro.",
+          "ancora": "Como os corações são iguais, eu divido as oito bolinhas em dois grupos iguais.",
           "alvo": "coracoes",
           "mecanismo": "separar-juntar",
           "detalhe": "As oito bolinhas se separam em dois grupos de quatro, um embaixo de cada coração."
@@ -5487,13 +5487,13 @@
           "detalhe": "Um 4 aparece dentro de cada coração."
         },
         {
-          "ancora": "É como um apelido: o desenho é o apelido de um número, e o apelido não muda no meio da conversa.",
-          "alvo": "quadro-analogia",
-          "mecanismo": "analogia",
-          "detalhe": "Desenho de 2 a 3 s: um coração com um crachá escrito 4."
+          "ancora": "Vamos conferir?",
+          "alvo": "bilhete",
+          "mecanismo": "contar",
+          "detalhe": "Recompor quatro, quatro e duas bolinhas na conta original."
         },
         {
-          "ancora": "É como um apelido: o desenho é o apelido de um número, e o apelido não muda no meio da conversa.",
+          "ancora": "Vamos conferir?",
           "alvo": "helena",
           "pose": "repouso",
           "expressao": "satisfeita"
@@ -5526,7 +5526,7 @@
       "clipe": "video-14-aplicar",
       "aula": 14,
       "titulo": "Comece pela pista mais simples",
-      "duracaoEstimadaS": 66,
+      "duracaoEstimadaS": 168,
       "elenco": ["helena", "debinha-crianca"],
       "figurino": {
         "helena": "helena-aula",
@@ -5569,9 +5569,19 @@
           "transicao": "fusao"
         },
         {
-          "ancora": "Quanto vale cada peça?",
-          "plano": "conjunto",
-          "alvo": "balanca"
+          "ancora": "Toque num cubinho amarelo do lado das peças roxas.",
+          "plano": "detalhe",
+          "alvo": "cubinhos"
+        },
+        {
+          "ancora": "No desafio das compras, um caderno e um lápis custam nove reais. Um caderno e três lápis custam quinze reais. Compare as duas compras. O que veio a mais na segunda?",
+          "plano": "comparacao",
+          "alvo": "compras"
+        },
+        {
+          "ancora": "Dois lápis a mais!",
+          "plano": "detalhe",
+          "alvo": "lapis"
         }
       ],
       "eventos": [
@@ -5645,7 +5655,7 @@
           "detalhe": "O 4 do sol desce para a segunda pista; três bolinhas aparecem embaixo da nuvem, uma a cada número."
         },
         {
-          "ancora": "O sol vale quatro e a nuvem vale três, nas duas pistas.",
+          "ancora": "Vamos conferir a segunda pista?",
           "alvo": "debinha-crianca",
           "pose": "comemorar"
         },
@@ -5668,14 +5678,55 @@
           "expressao": "curiosa"
         },
         {
-          "ancora": "Quanto vale cada peça?",
+          "ancora": "Toque num cubinho amarelo do lado das peças roxas.",
+          "alvo": "cubinhos",
+          "mecanismo": "mover",
+          "detalhe": "Um cubinho sai de cada lado. A balança inclina e volta ao equilíbrio."
+        },
+        {
+          "ancora": "Continue tirando um de cada lado, até ficarem só as duas peças roxas desse lado. Quantos cubinhos sobraram do outro lado?",
           "alvo": "helena",
           "pose": "escuta",
-          "expressao": "curiosa",
+          "pausaS": 3
+        },
+        {
+          "ancora": "Dez!",
+          "alvo": "peca",
+          "mecanismo": "contorno",
+          "detalhe": "Mostrar as opções abaixo da balança e realçar uma única peça roxa."
+        },
+        {
+          "ancora": "Na outra rodada, a estrela esconde um número e a lua esconde outro.",
+          "alvo": "estrelas",
+          "mecanismo": "contorno",
+          "detalhe": "Contorno nas duas estrelas e depois na lua. Mostrar os cartões na base."
+        },
+        {
+          "ancora": "No desafio das compras, um caderno e um lápis custam nove reais. Um caderno e três lápis custam quinze reais. Compare as duas compras. O que veio a mais na segunda?",
+          "alvo": "helena",
+          "pose": "escuta",
+          "pausaS": 3
+        },
+        {
+          "ancora": "Dois lápis a mais!",
+          "alvo": "lapis",
+          "mecanismo": "contorno",
+          "detalhe": "Destacar os dois lápis extras e os dois preços."
+        },
+        {
+          "ancora": "Toque no lápis e depois no preço dele.",
+          "alvo": "precos",
+          "mecanismo": "contorno",
+          "detalhe": "Indicar os objetos, os preços e o botão no rodapé, sem marcar resultados."
+        },
+        {
+          "ancora": "No fim, a compra muda! Agora são dois cadernos e um lápis. Qual preço vai entrar duas vezes?",
+          "alvo": "helena",
+          "pose": "escuta",
           "pausaS": 3
         }
       ],
-      "terminaEm": "a balança do jogo reta, com as duas peças iguais e os seis cubinhos de um lado e dezesseis do outro, nada retirado"
+      "terminaEm": "dois cadernos e um lápis na última pergunta, sem indicar o cartão correto"
     },
     {
       "clipe": "video-15-ideia",

@@ -1,0 +1,1055 @@
+{
+  "versao": 1,
+  "cenario": "clube-sala",
+  "esperaViva": true,
+  "atores": [
+    {
+      "id": "helena",
+      "x": 234,
+      "y": 150,
+      "escala": 1.12
+    },
+    {
+      "id": "debinha-crianca",
+      "x": 1637,
+      "y": 203,
+      "escala": 1.1,
+      "de": "a debinha recebeu"
+    }
+  ],
+  "pecas": [
+    {
+      "arte": "clube-detetive-codigo-coracao",
+      "id": "anterior",
+      "x": 762,
+      "y": 266,
+      "escala": 2.31,
+      "ate": "a debinha recebeu"
+    },
+    {
+      "arte": "clube-detetive-codigo-codigo-anterior",
+      "id": "codigo-anterior",
+      "x": 833.28,
+      "y": 312.28,
+      "escala": 1.76,
+      "ate": "a debinha recebeu"
+    },
+    {
+      "arte": "clube-detetive-codigo-carta",
+      "id": "carta",
+      "x": 636,
+      "y": 287,
+      "escala": 1.18,
+      "de": "a debinha recebeu",
+      "ate": "primeira pista"
+    },
+    {
+      "arte": "clube-detetive-codigo-bilhete",
+      "id": "bilhete",
+      "x": 404,
+      "y": 211,
+      "escala": 1,
+      "de": "primeira pista",
+      "ate": "agora é a sua vez",
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-codigo-sol",
+      "id": "sol-1",
+      "x": 582,
+      "y": 263,
+      "escala": 1,
+      "de": "primeira pista",
+      "ate": "agora é a sua vez"
+    },
+    {
+      "arte": "clube-detetive-codigo-sol",
+      "id": "segundo-1",
+      "x": 891,
+      "y": 263,
+      "escala": 1,
+      "de": "primeira pista",
+      "ate": "agora é a sua vez"
+    },
+    {
+      "arte": "clube-detetive-codigo-soma-1",
+      "id": "soma-1",
+      "x": 754.76,
+      "y": 287.76,
+      "escala": 0.92,
+      "de": "primeira pista",
+      "ate": "agora é a sua vez"
+    },
+    {
+      "arte": "clube-detetive-codigo-igual-1",
+      "id": "igual-1",
+      "x": 1089.76,
+      "y": 287.76,
+      "escala": 0.92,
+      "de": "primeira pista",
+      "ate": "agora é a sua vez"
+    },
+    {
+      "arte": "clube-detetive-codigo-total-1",
+      "id": "total-1",
+      "x": 1224.76,
+      "y": 287.76,
+      "escala": 0.92,
+      "de": "primeira pista",
+      "ate": "agora é a sua vez"
+    },
+    {
+      "arte": "clube-detetive-codigo-realce",
+      "id": "pista-1",
+      "x": 534,
+      "y": 250,
+      "escala": 1,
+      "de": {
+        "fala": "pela que só",
+        "offset": 0.24,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": "agora a segunda",
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-codigo-sol",
+      "id": "sol-2",
+      "x": 582,
+      "y": 482,
+      "escala": 1,
+      "de": "segunda pista sol",
+      "ate": "agora é a sua vez"
+    },
+    {
+      "arte": "clube-detetive-codigo-nuvem",
+      "id": "segundo-2",
+      "x": 891,
+      "y": 493,
+      "escala": 1,
+      "de": "segunda pista sol",
+      "ate": "agora é a sua vez"
+    },
+    {
+      "arte": "clube-detetive-codigo-soma-2",
+      "id": "soma-2",
+      "x": 754.76,
+      "y": 506.76,
+      "escala": 0.92,
+      "de": "segunda pista sol",
+      "ate": "agora é a sua vez"
+    },
+    {
+      "arte": "clube-detetive-codigo-igual-2",
+      "id": "igual-2",
+      "x": 1089.76,
+      "y": 506.76,
+      "escala": 0.92,
+      "de": "segunda pista sol",
+      "ate": "agora é a sua vez"
+    },
+    {
+      "arte": "clube-detetive-codigo-total-2",
+      "id": "total-2",
+      "x": 1224.76,
+      "y": 506.76,
+      "escala": 0.92,
+      "de": "segunda pista sol",
+      "ate": "agora é a sua vez"
+    },
+    {
+      "arte": "clube-detetive-codigo-realce",
+      "id": "pista-2",
+      "x": 534,
+      "y": 469,
+      "escala": 1,
+      "de": "agora a segunda",
+      "ate": "cinco seis",
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-codigo-interno-0",
+      "id": "interno-0",
+      "x": 623.76,
+      "y": 306.76,
+      "escala": 0.67,
+      "de": "então o sol",
+      "ate": "agora é a sua vez"
+    },
+    {
+      "arte": "clube-detetive-codigo-interno-1",
+      "id": "interno-1",
+      "x": 932.76,
+      "y": 306.76,
+      "escala": 0.67,
+      "de": "então o sol",
+      "ate": "agora é a sua vez"
+    },
+    {
+      "arte": "clube-detetive-codigo-interno-2",
+      "id": "interno-2",
+      "x": 623.76,
+      "y": 525.76,
+      "escala": 0.67,
+      "de": "pista o sol",
+      "ate": "agora é a sua vez"
+    },
+    {
+      "arte": "clube-detetive-codigo-interno-3",
+      "id": "interno-3",
+      "x": 932.76,
+      "y": 525.76,
+      "escala": 0.67,
+      "de": "a nuvem vale",
+      "ate": "agora é a sua vez"
+    },
+    {
+      "arte": "clube-detetive-codigo-bolinha",
+      "id": "passo-0",
+      "x": 905,
+      "y": 676,
+      "escala": 0.68,
+      "de": "cinco seis",
+      "ate": "vamos conferir"
+    },
+    {
+      "arte": "clube-detetive-codigo-bolinha",
+      "id": "passo-1",
+      "x": 961,
+      "y": 676,
+      "escala": 0.68,
+      "de": "seis sete",
+      "ate": "vamos conferir"
+    },
+    {
+      "arte": "clube-detetive-codigo-bolinha",
+      "id": "passo-2",
+      "x": 1017,
+      "y": 676,
+      "escala": 0.68,
+      "de": "sete a nuvem",
+      "ate": "vamos conferir"
+    },
+    {
+      "arte": "clube-detetive-codigo-balanca",
+      "id": "balanca",
+      "x": 384,
+      "y": 245,
+      "escala": 1,
+      "de": "agora é a sua vez",
+      "ate": "na outra rodada",
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-codigo-pratos-0",
+      "id": "pratos-0",
+      "x": 384,
+      "y": 245,
+      "escala": 1,
+      "de": "agora é a sua vez",
+      "ate": "peças roxas a balança",
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-codigo-pratos-1",
+      "id": "pratos-1",
+      "x": 384,
+      "y": 245,
+      "escala": 1,
+      "de": "peças roxas a balança",
+      "ate": "do outro lado viu",
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-codigo-pratos-2",
+      "id": "pratos-2",
+      "x": 384,
+      "y": 245,
+      "escala": 1,
+      "de": "do outro lado viu",
+      "ate": {
+        "fala": "continue tirando",
+        "offset": 0.33,
+        "vez": 1,
+        "fim": false
+      },
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-codigo-pratos-3",
+      "id": "pratos-3",
+      "x": 384,
+      "y": 245,
+      "escala": 1,
+      "de": {
+        "fala": "continue tirando",
+        "offset": 0.33,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": {
+        "fala": "continue tirando",
+        "offset": 0.81,
+        "vez": 1,
+        "fim": false
+      },
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-codigo-pratos-4",
+      "id": "pratos-4",
+      "x": 384,
+      "y": 245,
+      "escala": 1,
+      "de": {
+        "fala": "continue tirando",
+        "offset": 0.81,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": {
+        "fala": "continue tirando",
+        "offset": 1.29,
+        "vez": 1,
+        "fim": false
+      },
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-codigo-pratos-5",
+      "id": "pratos-5",
+      "x": 384,
+      "y": 245,
+      "escala": 1,
+      "de": {
+        "fala": "continue tirando",
+        "offset": 1.29,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": {
+        "fala": "continue tirando",
+        "offset": 1.77,
+        "vez": 1,
+        "fim": false
+      },
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-codigo-pratos-6",
+      "id": "pratos-6",
+      "x": 384,
+      "y": 245,
+      "escala": 1,
+      "de": {
+        "fala": "continue tirando",
+        "offset": 1.77,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": {
+        "fala": "continue tirando",
+        "offset": 2.25,
+        "vez": 1,
+        "fim": false
+      },
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-codigo-pratos-7",
+      "id": "pratos-7",
+      "x": 384,
+      "y": 245,
+      "escala": 1,
+      "de": {
+        "fala": "continue tirando",
+        "offset": 2.25,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": {
+        "fala": "continue tirando",
+        "offset": 2.73,
+        "vez": 1,
+        "fim": false
+      },
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-codigo-pratos-8",
+      "id": "pratos-8",
+      "x": 384,
+      "y": 245,
+      "escala": 1,
+      "de": {
+        "fala": "continue tirando",
+        "offset": 2.73,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": {
+        "fala": "continue tirando",
+        "offset": 3.21,
+        "vez": 1,
+        "fim": false
+      },
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-codigo-pratos-9",
+      "id": "pratos-9",
+      "x": 384,
+      "y": 245,
+      "escala": 1,
+      "de": {
+        "fala": "continue tirando",
+        "offset": 3.21,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": {
+        "fala": "continue tirando",
+        "offset": 3.69,
+        "vez": 1,
+        "fim": false
+      },
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-codigo-pratos-10",
+      "id": "pratos-10",
+      "x": 384,
+      "y": 245,
+      "escala": 1,
+      "de": {
+        "fala": "continue tirando",
+        "offset": 3.69,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": {
+        "fala": "continue tirando",
+        "offset": 4.17,
+        "vez": 1,
+        "fim": false
+      },
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-codigo-pratos-11",
+      "id": "pratos-11",
+      "x": 384,
+      "y": 245,
+      "escala": 1,
+      "de": {
+        "fala": "continue tirando",
+        "offset": 4.17,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": {
+        "fala": "continue tirando",
+        "offset": 4.65,
+        "vez": 1,
+        "fim": false
+      },
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-codigo-pratos-12",
+      "id": "pratos-12",
+      "x": 384,
+      "y": 245,
+      "escala": 1,
+      "de": {
+        "fala": "continue tirando",
+        "offset": 4.65,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": "na outra rodada",
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-dedo",
+      "id": "tira-esq",
+      "x": 816,
+      "y": 478,
+      "escala": 1,
+      "de": "toque num cubinho amarelo",
+      "ate": "peças roxas a balança",
+      "frente": true,
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-dedo",
+      "id": "tira-dir",
+      "x": 1184,
+      "y": 449,
+      "escala": 1,
+      "de": "agora toque",
+      "ate": "do outro lado viu",
+      "frente": true,
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-codigo-uma-peca",
+      "id": "uma-peca",
+      "x": 493,
+      "y": 461,
+      "escala": 1,
+      "de": "quanto vale uma peça",
+      "ate": "na outra rodada"
+    },
+    {
+      "arte": "clube-detetive-codigo-cartoes",
+      "id": "cartoes",
+      "x": 740,
+      "y": 641,
+      "escala": 1,
+      "de": "toque no cartão que mostra",
+      "ate": "quanto vale uma peça"
+    },
+    {
+      "arte": "clube-detetive-codigo-simbolos",
+      "id": "simbolos",
+      "x": 384,
+      "y": 245,
+      "escala": 1,
+      "de": "na outra rodada",
+      "ate": "no desafio das compras",
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-codigo-duas-pistas-0",
+      "id": "duas-pistas-0",
+      "x": 384,
+      "y": 245,
+      "escala": 1,
+      "de": "na outra rodada",
+      "ate": "o número aparece",
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-codigo-duas-pistas-1",
+      "id": "duas-pistas-1",
+      "x": 384,
+      "y": 245,
+      "escala": 1,
+      "de": "o número aparece",
+      "ate": "no desafio das compras",
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-codigo-fileira",
+      "id": "fileira",
+      "x": 491,
+      "y": 253,
+      "escala": 1,
+      "de": "comece pelas duas",
+      "ate": "toque no cartão que vale"
+    },
+    {
+      "arte": "clube-detetive-dedo",
+      "id": "leva-seis",
+      "x": 997,
+      "y": 723,
+      "escala": 1,
+      "de": {
+        "fala": "cartão que vale",
+        "offset": 0.39,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": "o número aparece",
+      "frente": true,
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-codigo-fileira",
+      "id": "procura-lua",
+      "x": 491,
+      "y": 433,
+      "escala": 1,
+      "de": "use a segunda",
+      "ate": "no desafio das compras"
+    },
+    {
+      "arte": "clube-detetive-codigo-nota",
+      "id": "nota",
+      "x": 414,
+      "y": 238,
+      "escala": 1,
+      "de": "no desafio das compras",
+      "ate": "toque no lápis",
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-codigo-compra-1",
+      "id": "compra-1",
+      "x": 550,
+      "y": 317,
+      "escala": 1.23,
+      "de": "um caderno e um",
+      "ate": "toque no lápis"
+    },
+    {
+      "arte": "clube-detetive-codigo-compra-2",
+      "id": "compra-2",
+      "x": 550,
+      "y": 467,
+      "escala": 1.23,
+      "de": "um caderno e três",
+      "ate": "toque no lápis"
+    },
+    {
+      "arte": "clube-detetive-codigo-dois-lapis",
+      "id": "dois-lapis",
+      "x": 820,
+      "y": 462,
+      "escala": 1.23,
+      "de": {
+        "fala": "dois lápis a mais",
+        "offset": 0.29,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": "toque no lápis"
+    },
+    {
+      "arte": "clube-detetive-codigo-valores",
+      "id": "valores",
+      "x": 1014,
+      "y": 310,
+      "escala": 1.23,
+      "de": "veja quanto",
+      "ate": "toque no lápis"
+    },
+    {
+      "arte": "clube-detetive-codigo-diferenca",
+      "id": "diferenca",
+      "x": 536,
+      "y": 632,
+      "escala": 1,
+      "de": "esse dinheiro",
+      "ate": "toque no lápis"
+    },
+    {
+      "arte": "clube-detetive-codigo-divide",
+      "id": "divide",
+      "x": 1158,
+      "y": 643,
+      "escala": 1,
+      "de": "divida essa diferença",
+      "ate": "toque no lápis"
+    },
+    {
+      "arte": "clube-detetive-codigo-papelaria",
+      "id": "papelaria",
+      "x": 384,
+      "y": 220,
+      "escala": 1,
+      "de": "toque no lápis",
+      "ate": "no fim a compra",
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-codigo-etiqueta-0",
+      "id": "etiqueta-0",
+      "x": 839,
+      "y": 404,
+      "escala": 1,
+      "de": "toque no lápis",
+      "ate": "no fim a compra",
+      "mover": [
+        {
+          "em": {
+            "fala": "no preço dele",
+            "offset": 0.17,
+            "vez": 2,
+            "fim": false
+          },
+          "x": 906,
+          "y": 577,
+          "duracao": 0.48,
+          "arco": -48
+        }
+      ]
+    },
+    {
+      "arte": "clube-detetive-dedo",
+      "id": "destino-0",
+      "x": 908,
+      "y": 615,
+      "escala": 1,
+      "de": {
+        "fala": "no preço dele",
+        "offset": 0,
+        "vez": 2,
+        "fim": false
+      },
+      "ate": {
+        "fala": "no preço dele",
+        "offset": 0.37,
+        "vez": 2,
+        "fim": false
+      },
+      "frente": true,
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-codigo-etiqueta-1",
+      "id": "etiqueta-1",
+      "x": 967,
+      "y": 404,
+      "escala": 1,
+      "de": "toque no lápis",
+      "ate": "no fim a compra",
+      "mover": [
+        {
+          "em": {
+            "fala": "no preço dele",
+            "offset": 0.17,
+            "vez": 1,
+            "fim": false
+          },
+          "x": 541,
+          "y": 577,
+          "duracao": 0.48,
+          "arco": -48
+        }
+      ]
+    },
+    {
+      "arte": "clube-detetive-dedo",
+      "id": "destino-1",
+      "x": 543,
+      "y": 615,
+      "escala": 1,
+      "de": {
+        "fala": "no preço dele",
+        "offset": 0,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": {
+        "fala": "no preço dele",
+        "offset": 0.37,
+        "vez": 1,
+        "fim": false
+      },
+      "frente": true,
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-dedo",
+      "id": "pegue-lapis",
+      "x": 971,
+      "y": 427,
+      "escala": 1,
+      "de": "toque no lápis",
+      "ate": "e depois no preço",
+      "frente": true,
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-codigo-precos",
+      "id": "precos",
+      "x": 405,
+      "y": 519,
+      "escala": 1,
+      "de": "e depois no preço",
+      "ate": "use a primeira"
+    },
+    {
+      "arte": "clube-detetive-codigo-conta-um",
+      "id": "conta-um",
+      "x": 568,
+      "y": 240,
+      "escala": 1,
+      "de": "use a primeira",
+      "ate": "toque no caderno"
+    },
+    {
+      "arte": "clube-detetive-dedo",
+      "id": "pegue-caderno",
+      "x": 840,
+      "y": 427,
+      "escala": 1,
+      "de": "toque no caderno",
+      "ate": "e no preço dele",
+      "frente": true,
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-codigo-precos",
+      "id": "precos-caderno",
+      "x": 405,
+      "y": 519,
+      "escala": 1,
+      "de": "e no preço dele",
+      "ate": "toque em conferir"
+    },
+    {
+      "arte": "clube-detetive-dedo",
+      "id": "confira",
+      "x": 1016,
+      "y": 774,
+      "escala": 1,
+      "de": "toque em conferir",
+      "ate": "no fim a compra",
+      "frente": true,
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-codigo-novo",
+      "id": "novo",
+      "x": 410,
+      "y": 240,
+      "escala": 1,
+      "de": "no fim a compra",
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-codigo-dobro",
+      "id": "dobro",
+      "x": 526,
+      "y": 308,
+      "escala": 1,
+      "de": {
+        "fala": "o do caderno",
+        "offset": 0.22,
+        "vez": 1,
+        "fim": false
+      }
+    },
+    {
+      "arte": "clube-detetive-codigo-totais",
+      "id": "totais",
+      "x": 587,
+      "y": 596,
+      "escala": 1,
+      "de": "junte o preço"
+    }
+  ],
+  "camera": [
+    {
+      "alvo": "bilhete",
+      "plano": "detalhe",
+      "zoom": 1.49,
+      "centroX": 960,
+      "centroY": 514,
+      "entradaS": 0,
+      "saidaS": 0,
+      "de": "primeira pista",
+      "ate": "comece pela pista",
+      "compor": [
+        {
+          "ids": ["helena", "debinha-crianca"],
+          "ocultar": true,
+          "firme": true
+        }
+      ]
+    },
+    {
+      "alvo": "balanca",
+      "plano": "detalhe",
+      "zoom": 1.46,
+      "centroX": 960,
+      "centroY": 530,
+      "entradaS": 0,
+      "saidaS": 0,
+      "de": "agora é a sua vez",
+      "ate": "na outra rodada",
+      "compor": [
+        {
+          "ids": ["helena", "debinha-crianca"],
+          "ocultar": true,
+          "firme": true
+        }
+      ]
+    },
+    {
+      "alvo": "simbolos",
+      "plano": "detalhe",
+      "zoom": 1.46,
+      "centroX": 960,
+      "centroY": 530,
+      "entradaS": 0,
+      "saidaS": 0,
+      "de": "na outra rodada",
+      "ate": "no desafio das compras",
+      "compor": [
+        {
+          "ids": ["helena", "debinha-crianca"],
+          "ocultar": true,
+          "firme": true
+        }
+      ]
+    },
+    {
+      "alvo": "nota",
+      "plano": "detalhe",
+      "zoom": 1.52,
+      "centroX": 960,
+      "centroY": 508,
+      "entradaS": 0,
+      "saidaS": 0,
+      "de": "no desafio das compras",
+      "ate": "toque no lápis",
+      "compor": [
+        {
+          "ids": ["helena", "debinha-crianca"],
+          "ocultar": true,
+          "firme": true
+        }
+      ]
+    },
+    {
+      "alvo": "papelaria",
+      "plano": "detalhe",
+      "zoom": 1.41,
+      "centroX": 960,
+      "centroY": 534,
+      "entradaS": 0,
+      "saidaS": 0,
+      "de": "toque no lápis",
+      "ate": "no fim a compra",
+      "compor": [
+        {
+          "ids": ["helena", "debinha-crianca"],
+          "ocultar": true,
+          "firme": true
+        }
+      ]
+    }
+  ],
+  "gestos": [
+    {
+      "ator": "debinha-crianca",
+      "em": "oba mais",
+      "pose": "comemorar",
+      "segundos": 2.24
+    },
+    {
+      "ator": "helena",
+      "em": "oba mais",
+      "pose": "escuta",
+      "segundos": 2.34
+    },
+    {
+      "ator": "debinha-crianca",
+      "em": "comece pela pista",
+      "pose": "apresentar",
+      "segundos": 2.67
+    },
+    {
+      "ator": "debinha-crianca",
+      "em": "qual preço vai",
+      "pose": "pensar",
+      "segundos": 1.68
+    },
+    {
+      "ator": "helena",
+      "em": "junte o preço",
+      "pose": "escuta",
+      "segundos": 3.85
+    }
+  ],
+  "situacoes": [
+    {
+      "acao": "A primeira pista só tem sóis.",
+      "ilustracao": "bilhete"
+    },
+    {
+      "acao": "Mais três até sete.",
+      "ilustracao": "passo-2"
+    },
+    {
+      "acao": "A balança inclina.",
+      "ilustracao": "pratos-1"
+    },
+    {
+      "acao": "Restam dez cubinhos e duas peças.",
+      "ilustracao": "pratos-12"
+    },
+    {
+      "acao": "O seis preenche as três estrelas.",
+      "ilustracao": "duas-pistas-1"
+    },
+    {
+      "acao": "A segunda compra acrescenta dois lápis.",
+      "ilustracao": "dois-lapis"
+    },
+    {
+      "acao": "Conferir está no rodapé.",
+      "ilustracao": "confira"
+    },
+    {
+      "acao": "A compra final troca os objetos de lugar e de quantidade.",
+      "ilustracao": "novo"
+    }
+  ],
+  "dialogos": [
+    {
+      "ator": "debinha-crianca",
+      "fala": "Oba, mais um código para eu descobrir!",
+      "tomada": "fala-debinha-exp-mat-14",
+      "retiming": [
+        [0, 0],
+        [0.16, 0.1],
+        [0.23, 0.66],
+        [0.89, 0.92],
+        [1.2, 1.41],
+        [1.74, 1.47],
+        [1.94, 1.96],
+        [2.22, 2.32],
+        [2.39, 3.1],
+        [3.28, 3.28]
+      ]
+    }
+  ],
+  "som": {
+    "ambiente": "jardim",
+    "volume": 0.38,
+    "efeitos": [
+      {
+        "em": "peças roxas a balança",
+        "efeito": "madeira",
+        "volume": 0.115
+      },
+      {
+        "em": "do outro lado viu",
+        "efeito": "madeira",
+        "volume": 0.115
+      },
+      {
+        "em": {
+          "fala": "continue tirando",
+          "offset": 4.65,
+          "vez": 1,
+          "fim": false
+        },
+        "efeito": "madeira",
+        "volume": 0.115
+      }
+    ]
+  },
+  "tratamentoVoz": {
+    "sha256": "f48d71011785b263c9c1b4f93f45519aebfdb642f9f14aa99d0aedc8a05bf9d5",
+    "tempos": [
+      [8.02, 8.02],
+      [8.48, 8.28],
+      [8.97, 8.97],
+      [29.87, 29.87],
+      [30.45, 30.67],
+      [30.68, 31.44],
+      [31.7, 31.54],
+      [32.18, 32.18],
+      [139.09, 139.16],
+      [139.54, 139.22],
+      [139.84, 139.84]
+    ]
+  }
+}
