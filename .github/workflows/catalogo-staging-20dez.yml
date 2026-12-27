@@ -10,7 +10,7 @@ concurrency:
   cancel-in-progress: false
 jobs:
   catalogo:
-    if: github.actor_id == '25484941' && github.actor == github.triggering_actor && github.repository == 'informach/sistema-zero' && github.ref == 'refs/heads/ops/catalogo-staging-20dez' && github.run_attempt == 1 && github.event.before == 'ccf5029a2acbc2a0e963e4a836777b3820c7b231'
+    if: github.actor_id == '25484941' && github.actor == github.triggering_actor && github.repository == 'informach/sistema-zero' && github.ref == 'refs/heads/ops/catalogo-staging-20dez' && github.run_attempt == 1 && github.event.before == '04a1dd5c9649919832f1047bc7f3aa27172aaa6a'
     runs-on: ubuntu-24.04
     timeout-minutes: 15
     steps:
@@ -24,8 +24,28 @@ jobs:
             scripts/ci
             scripts/release
             scripts/cursos/remoto
+      - uses: actions/checkout@v5
+        with:
+          path: antes
+          ref: 78d6b76251feb4dc418b9e1586fb312e5cc2bbc7
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /docs/aulas-interativas/arquiteto/computacao/nativo/aula-4.manifesto.json
+            /docs/aulas-interativas/realizador/computacao/nativo/aula-3.manifesto.json
+            /docs/aulas-interativas/visionario/computacao/nativo/aula-1.manifesto.json
+      - uses: actions/checkout@v5
+        with:
+          path: novo
+          ref: 48eacfe6ce489727de1f85abcc273c60ba371ee2
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /docs/aulas-interativas/arquiteto/computacao/nativo/aula-4.manifesto.json
+            /docs/aulas-interativas/realizador/computacao/nativo/aula-3.manifesto.json
+            /docs/aulas-interativas/visionario/computacao/nativo/aula-1.manifesto.json
       - uses: ./.github/actions/setup-railway
-      - name: Conferir três práticas de Computação sem editar em staging
+      - name: Conferir estúdio opcional em três aulas de Computação em staging
         env:
           RAILWAY_TOKEN: ${{ secrets.RAILWAY_TOKEN }}
           RAILWAY_SSH_PRIVATE_KEY: ${{ secrets.RAILWAY_SSH_PRIVATE_KEY }}
@@ -97,12 +117,14 @@ jobs:
            const clean=x=>JSON.stringify(x,(k,v)=>v&&typeof v==='object'&&!Array.isArray(v)?Object.fromEntries(Object.entries(v).sort(([a],[b])=>a.localeCompare(b))):v)
            const same=(a,b)=>clean(a)===clean(b)
            const sha=x=>new Bun.CryptoHasher('sha256').update(clean(x)).digest('hex')
+           const video=b=>b.content.kind==='video'
+           const fixed=x=>({...x,plannedVideos:[],blocks:x.blocks.map(b=>video(b)?{...b,content:{kind:'video'}}:b)})
            check(["computacao-arquiteto-aula-4", "computacao-realizador-aula-3", "computacao-visionario-aula-1"].includes(lesson)&&slug===lesson.split('-').slice(0,2).join('-'),'alvo')
            const found=(await call('/courses?q='+slug+'&limit=100&offset=0')).items.filter(c=>c.slug===slug)
            check(found.length===1,'curso')
            const c=await call('/courses/'+found[0].id)
            const marks=await call('/courses/'+c.id+'/band-markings')
-           check(c.status==='published'&&c.slug===slug&&c.audience==='kids'&&marks.ageBand===slug.split('-')[1],'faixa')
+           check(c.status==='published'&&c.slug===slug&&c.audience==='kids'&&marks.ageBand===lesson.split('-')[1],'faixa')
            const ll=c.modules.flatMap(m=>m.lessons).filter(t=>t.slug===lesson)
            check(ll.length===1&&ll[0].isPublished,'aula')
            const path='/lessons/'+ll[0].id+'/draft'
@@ -111,16 +133,85 @@ jobs:
            const pub=await live(),base=d.document
            stage='conferir'
            check(!d.canUndoRestore&&d.revision,'edicao')
+           const draft=structuredClone(base),visible=structuredClone(pub)
+           const videos=pub.blocks.filter(video),ids=[]
+           check(videos.length===base.plannedVideos.length&&videos.length&&videos.every(b=>b.content.provider==='vimeo'&&b.content.durationSeconds===2&&new URL(b.content.src).origin==='https://player.vimeo.com'),'videos')
+           check(!pub.plannedVideos.length&&base.plannedVideos.every(x=>!x.videoId)&&base.blocks.filter(video).every(b=>!b.content.src),'planejados')
 
-           const report=x=>{
-           const studio=x.blocks.filter(b=>b.content.kind==='studio')
-           const fala=x.blocks.find(b=>b.content.kind==='dialogue')
-           return {studios:studio.length,project:studio.length===1&&sha(studio[0].content.initialProject)===current.project,dialogue:fala?.content.text===current.text,video:x.blocks.filter(b=>b.content.kind==='video').length}
+           const project=doc=>{
+             const id=(kind,key)=>{
+              const h=new Bun.CryptoHasher('sha256').update('sz-learning-v1:'+ll[0].id+':'+kind+':'+key).digest('hex')
+              return h.slice(0,8)+'-'+h.slice(8,12)+'-5'+h.slice(13,16)+'-a'+h.slice(17,20)+'-'+h.slice(20,32)
+             }
+             const bId=k=>id('block',k),sId=k=>id('section',k)
+             const out={...base,title:doc.title,blocks:[],sections:[],plannedVideos:[]}
+             for(const {key,plannedVideo,content} of doc.blocks){
+              const id=bId(key)
+              if(plannedVideo){
+               out.plannedVideos.push({blockId:id,instructions:plannedVideo,videoId:null})
+               out.blocks.push({id,content:{kind:'video',provider:'vimeo',src:''}})
+              }else{
+               const x=structuredClone(content)
+               if(x.kind==='materials'&&key==='consulta'&&lesson==='educacao-financeira-explorador-aula-1'){
+                const source=base.blocks.find(b=>b.id===id)
+                const shown=pub.blocks.find(b=>b.id===id)
+                check(x.items.length===0&&source?.content?.kind==='materials'&&same(source,shown)&&same({...source.content,items:[]},x),'apostila')
+                x.items=structuredClone(source.content.items)
+               }
+               if(x.kind==='pinta'){
+                const original=base.blocks.find(b=>b.id===id)?.content
+                check(original?.initialAsset&&original.kind==='pinta'&&slug==='meu-jogo-de-explorador','arte')
+                x.initialAsset=original.initialAsset
+               }
+               if(x.projectExamples)x.projectExamples.sections=Object.fromEntries(Object.entries(x.projectExamples.sections).map(([k,v])=>[sId(k),v]))
+               out.blocks.push({id,content:x})
+              }
+             }
+             for(const {key,blockKeys,workspaceKey,completion,...s} of doc.sections){
+              check(!s.pendingMedia.length&&!completion?.materialItems,'estrutura')
+              out.sections.push({...s,id:sId(key),blockIds:blockKeys.map(bId),workspaceBlockId:workspaceKey?bId(workspaceKey):null,...(completion?{completion:{...completion,blockIds:completion.blockIds.map(bId)}}:{})})
+             }
+             return out
            }
-           return {published:report(pub),draft:report(base)}
-           }catch(e){return {error:stage}}
+           stage='revisoes'
+           const was=project(old),next=project(current)
+           const diagnose=(x,y)=>{
+            if(same(x,y))return 'ok'
+            if(!x||!y||typeof x!=='object'||typeof y!=='object')return 'valor'
+            const k=[...new Set([...Object.keys(x),...Object.keys(y)])].find(k=>!same(x[k],y[k]))
+            if(k===undefined)return 'tipo'
+            return (/^[a-zA-Z0-9]{1,28}$/.test(k)?k:'id')+'.'+diagnose(x[k],y[k])
+           }
+           const metrics={v:videos.length,ids:new Set(videos.map(b=>b.content.src)).size,n:next.plannedVideos.length,rasc:diagnose(was,base),novo:diagnose(next,base),visivel:diagnose(fixed(base),fixed(pub)),publico:same(fixed(next),fixed(pub))}
+           const sql=new Bun.SQL(process.env.DATABASE_URL)
+           try{
+            const existing=await sql.begin('read only',tx=>tx`select id,kind from members.lesson_blocks where lesson_id=${ll[0].id}::uuid`)
+            metrics.tipos=base.blocks.map(b=>existing.find(x=>x.id===b.id)?.kind??'-')
+           }finally{await sql.close()}
+           const snapshot=sha([base,pub,d.revision])
+           const target='/lessons/'+ll[0].id
+           const prev=await call(target+'/import-preview','POST',{mode:'preserve',document:current})
+           check(prev.fingerprint===d.revision,'previa')
+           metrics.retirar=prev.blocks.filter(b=>b.action==='remove'||b.action==='retire').length
+           metrics.secoes=prev.removedSections.length
+           if(phase==='ler')return {...metrics,snapshot}
+           throw Error('leitura')
+           }catch(e){const msg=String(e.message)
+             const tokens=Array.from(new Set(msg.match(/(?:[A-Z][A-Z_]{4,}|[Aa]postila|arquivo|[Vv]ídeo|materia(?:is|l)|[Bb]loco|[Aa]nexo|certificado|[Rr]evisão|[Ss]eção|c[oó]digo|[Cc]urso|[Ll]ivro|[Aa]ula|[Aa]utor|qualifica[çc]|[Rr]ascunho|publicar|[Cc]onflito|[Tt]ipo|[Vv]inculad|[Hh]istórico|[Pp]rogresso|[Oo]brigatóri|[Qq]uiz|[Vv]ersão|[Ee]strutura|[Mm]ídia|[Rr]emov|[Tt]rocar|[Dd]uplicad|[Cc]ampo|[Ee]xcede|[Rr]eferência)/gu)??[])).slice(0,17)
+             return {error:stage,tokens,detail:/^[a-z]{3,26}$/.test(e.message)?e.message:e.message.match(/ (\d{3}) /)?.[1]??e.name}}
           }
-          console.log('MA27 computacao-arquiteto-aula-4',JSON.stringify(course({"lesson": "computacao-arquiteto-aula-4", "slug": "computacao-arquiteto", "current": {"project": "5f9da4249df89225f78bdb5dd0ab4c1057b2b13f41384d5237c9e4fc8cedcb38", "text": "Monte as duas perguntas do totem e teste com tr\u00eas visitantes."}})))
-          console.log('MA27 computacao-realizador-aula-3',JSON.stringify(course({"lesson": "computacao-realizador-aula-3", "slug": "computacao-realizador", "current": {"project": "3b6a7e285ece38ddda56768f7bce00e79b91195bd6ff5ec7d06b576f3afbb121", "text": "Monte a regra do saldo e teste nos dois turnos."}})))
-          console.log('MA27 computacao-visionario-aula-1',JSON.stringify(course({"lesson": "computacao-visionario-aula-1", "slug": "computacao-visionario", "current": {"project": "881004fc11c4b77fe7c7a4a8bc3bbffbb8d42dd811d8cd2946f88a4eb06a9590", "text": "Monte a fun\u00e7\u00e3o do alerta e teste com 22%, 30% e 41%."}})))
+          const phase='ler'
+          const paths=["docs/aulas-interativas/arquiteto/computacao/nativo/aula-4.manifesto.json", "docs/aulas-interativas/realizador/computacao/nativo/aula-3.manifesto.json", "docs/aulas-interativas/visionario/computacao/nativo/aula-1.manifesto.json"]
+          const rows=[]
+          for(const file of paths){
+           const old=read('antes/'+file),current=read('novo/'+file)
+           const slug=current.courseSlug,lesson=current.lessonSlug
+           if([current,old].some(x=>x.courseSlug!==slug||x.lessonSlug!==lesson))throw Error('alvo')
+           const row={slug,lesson,old,current}
+           const {snapshot,...result}=course({...row,phase:'ler'})
+           console.log('MA27 comparar',slug,lesson,JSON.stringify(result))
+           if(result.error)process.exitCode=1
+           else if(result.novo!=='ok'||!result.publico)rows.push({...row,proof:snapshot})
+          }
+          console.log('MA27 total',paths.length,rows.length)
           NODE
