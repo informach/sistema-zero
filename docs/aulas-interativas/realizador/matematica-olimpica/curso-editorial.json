@@ -233,7 +233,7 @@
           "explicacao": "O dobro é duas vezes a quantidade: o dobro de 6 é 12. A metade é dividir em duas partes iguais: a metade de 10 é 5. Grupos iguais podem ser contados de 2 em 2, de 5 em 5 ou de 10 em 10.",
           "exemplo": {
             "pergunta": "Forme o maior número de três algarismos usando uma vez cada um: 0, 3, 4.",
-            "resolucao": "A maior ordem recebe 4, depois 3; zero fica na unidade.",
+            "resolucao": "A maior ordem recebe 4, depois 3; zero fica na unidade. Resposta: 430.",
             "origem": "autoral-novo",
             "topic": "decimal"
           },
@@ -710,7 +710,7 @@
           "explicacao": "O dado é um cubo, a bola é uma esfera, a lata é um cilindro e o chapéu de festa é um cone. Esses sólidos ocupam espaço. Os que têm partes redondas podem rolar; os que só têm partes planas não rolam.",
           "exemplo": {
             "pergunta": "Uma seta aponta para cima. Quantos quartos de volta no mesmo sentido a trazem à direção inicial?",
-            "resolucao": "Quatro quartos de volta completam uma volta.",
+            "resolucao": "Quatro quartos de volta completam uma volta. Resposta: 4.",
             "origem": "autoral-novo",
             "topic": "transformacoes"
           },
@@ -1480,7 +1480,7 @@
           "explicacao": "Numa malha, cada casa tem uma coluna (letra) e uma linha (número). Um caminho é uma lista de passos: 2 para a direita, 1 para cima. Contar os passos com cuidado leva à casa certa.",
           "exemplo": {
             "pergunta": "Uma seta aponta para cima. Quantos quartos de volta no mesmo sentido a trazem à direção inicial?",
-            "resolucao": "Quatro quartos de volta completam uma volta.",
+            "resolucao": "Quatro quartos de volta completam uma volta. Resposta: 4.",
             "origem": "autoral-novo",
             "topic": "transformacoes"
           },
@@ -1995,7 +1995,7 @@
           "explicacao": "Um gráfico de barras mostra a tabela em desenho: cada barra é uma linha da tabela e a altura é o valor. Barras mais altas significam mais; a diferença de altura é a diferença de valor.",
           "exemplo": {
             "pergunta": "As medidas são 2, 4 e 9. Qual é a mediana?",
-            "resolucao": "Os valores estão em ordem; a mediana é o central.",
+            "resolucao": "Os valores estão em ordem; a mediana é o central. Resposta: 4.",
             "origem": "autoral-novo",
             "topic": "dados"
           },
@@ -2012,7 +2012,7 @@
           "explicacao": "Quando falta um número na tabela, os totais ajudam: o que falta é o total menos o que já está lá. Uma tabela com regra (como preço por quantidade) se completa seguindo a regra.",
           "exemplo": {
             "pergunta": "As medidas são 3, 5 e 10. Qual é a mediana?",
-            "resolucao": "Os valores estão em ordem; a mediana é o central.",
+            "resolucao": "Os valores estão em ordem; a mediana é o central. Resposta: 5.",
             "origem": "autoral-novo",
             "topic": "dados"
           },
@@ -3211,7 +3211,7 @@
           "explicacao": "Se há mais objetos que grupos, algum grupo recebe pelo menos dois. Para provar o mínimo, construa primeiro uma distribuição que ainda evita o resultado e acrescente um objeto.",
           "exemplo": {
             "pergunta": "Você distribui 6 peças em 5 caixas. Qual é a menor quantidade que alguma caixa certamente terá, ou mais?",
-            "resolucao": "Se cada caixa tivesse no máximo uma, só caberiam 5 peças.",
+            "resolucao": "Se cada caixa tivesse no máximo uma, só caberiam 5 peças. Resposta: 2.",
             "origem": "autoral-novo",
             "topic": "gavetas"
           },
@@ -3228,7 +3228,7 @@
           "explicacao": "Os grupos nem sempre vêm prontos. Pares de soma fixa, restos de divisão ou intervalos podem funcionar como caixas. Justifique tanto a garantia quanto o exemplo que mostra que menos não basta.",
           "exemplo": {
             "pergunta": "Você distribui 7 peças em 6 caixas. Qual é a menor quantidade que alguma caixa certamente terá, ou mais?",
-            "resolucao": "Se cada caixa tivesse no máximo uma, só caberiam 6 peças.",
+            "resolucao": "Se cada caixa tivesse no máximo uma, só caberiam 6 peças. Resposta: 2.",
             "origem": "autoral-novo",
             "topic": "gavetas"
           },
@@ -3245,7 +3245,7 @@
           "explicacao": "A repetição fica garantida quando há mais objetos do que categorias disponíveis.",
           "exemplo": {
             "pergunta": "Qual é a menor quantidade de peças que garante pelo menos quatro numa mesma caixa, usando 2 caixas?",
-            "resolucao": "Sem quatro, cabem no máximo três por caixa: 6; mais uma garante quatro.",
+            "resolucao": "Sem quatro, cabem no máximo três por caixa: 6; mais uma garante quatro. Resposta: 7.",
             "origem": "autoral-novo",
             "topic": "gavetas"
           },
@@ -3262,7 +3262,7 @@
           "explicacao": "Para provar o mínimo, monte a distribuição que adia a repetição pelo maior tempo possível.",
           "exemplo": {
             "pergunta": "Qual é a menor quantidade de peças que garante pelo menos quatro numa mesma caixa, usando 3 caixas?",
-            "resolucao": "Sem quatro, cabem no máximo três por caixa: 9; mais uma garante quatro.",
+            "resolucao": "Sem quatro, cabem no máximo três por caixa: 9; mais uma garante quatro. Resposta: 10.",
             "origem": "autoral-novo",
             "topic": "gavetas"
           },
@@ -3333,7 +3333,7 @@
         {
           "key": "ideia",
           "titulo": "A hora tem sessenta minutos",
-          "fala": "[upbeat, welcoming voice] O André registrou o turno de sábado na loja: entrou às treze e cinquenta e saiu às dezessete e vinte. Quanto tempo trabalhou, em minutos? [thoughtful] Na calculadora, dezessete vírgula vinte menos treze vírgula cinquenta dá três vírgula setenta. Três horas e setenta minutos não existe. [confident, clear, unhurried voice] Se faz tempo que você não faz conta com horas: uma hora tem sessenta minutos, e a calculadora conta em base dez. Ela empresta uma unidade como se a hora tivesse dez dezenas de minutos. [engaging, energetic, conversational voice] Na linha do tempo: das treze e cinquenta até a hora cheia são dez minutos; dali até as dezessete, três horas inteiras; e faltam vinte minutos. [confident, clear, unhurried voice] Escrevendo: duração igual a minutos até a hora cheia, mais sessenta vezes as horas inteiras, mais os minutos que faltam. Aqui, dez, mais cento e oitenta, mais vinte: duzentos e dez minutos. [thoughtful] Por que vale: na hora cheia, os minutos zeram, e dali em diante cada hora vale sessenta minutos. A conta vale dentro do mesmo dia; passou da meia-noite, o relógio recomeça. [engaging, energetic, conversational voice] Uma decisão da Débora: a consulta dela é às nove e quarenta, e ela precisa sair às onze e cinco para voltar ao escritório. [curious] Três caminhos: ir até as dez, somar a hora inteira e o resto; fazer onze vírgula zero cinco menos nove vírgula quarenta; ou ver quanto a consulta costuma durar. Qual responde? [short pause] [pleased, lively voice] O da hora cheia: vinte minutos até as dez, sessenta até as onze e mais cinco, oitenta e cinco minutos. A calculadora trataria os minutos como decimais. [upbeat, encouraging voice] Calcule em voz alta quanto dura um turno das sete e quarenta às doze e dez. [short pause] Agora clique em Próxima parte.",
+          "fala": "[upbeat, welcoming voice] O André registrou o turno de sábado na loja: entrou às treze e cinquenta e saiu às dezessete e vinte. Quanto tempo trabalhou, em minutos? [thoughtful] Na calculadora, dezessete vírgula vinte menos treze vírgula cinquenta dá três vírgula setenta. Três horas e setenta minutos não existe. [confident, clear, unhurried voice] Se faz tempo que você não faz conta com horas: uma hora tem sessenta minutos, e a calculadora conta em base dez. Ela empresta uma unidade como se a hora tivesse dez dezenas de minutos. [engaging, energetic, conversational voice] Na linha do tempo: das treze e cinquenta até a hora cheia são dez minutos; dali até as dezessete, três horas inteiras; e faltam vinte minutos. [confident, clear, unhurried voice] Escrevendo: duração igual a minutos até a hora cheia, mais sessenta vezes as horas inteiras, mais os minutos que faltam. Aqui, dez, mais cento e oitenta, mais vinte: duzentos e dez minutos. [thoughtful] Por que vale: na hora cheia, os minutos zeram, e dali em diante cada hora vale sessenta minutos. Aqui, a entrada e a saída são no mesmo dia. [engaging, energetic, conversational voice] Uma decisão da Débora: a consulta dela é às nove e quarenta, e ela precisa sair às onze e cinco para voltar ao escritório. [curious] Três caminhos: ir até as dez, somar a hora inteira e o resto; fazer onze vírgula zero cinco menos nove vírgula quarenta; ou ver quanto a consulta costuma durar. Qual responde? [short pause] [pleased, lively voice] O da hora cheia: vinte minutos até as dez, sessenta até as onze e mais cinco, oitenta e cinco minutos. A calculadora trataria os minutos como decimais. [upbeat, encouraging voice] Calcule em voz alta quanto dura um turno das sete e quarenta às doze e dez. [short pause] Agora clique em Próxima parte.",
           "naTela": [
             [
               "O André registrou o turno de sábado na loja: entrou às treze e cinquenta e saiu às dezessete e vinte.",
@@ -3357,7 +3357,7 @@
             ],
             [
               "Por que vale: na hora cheia, os minutos zeram, e dali em diante cada hora vale sessenta minutos.",
-              "o ponto da hora cheia ganha contorno: “:00”; ao lado, a condição “mesmo dia”"
+              "o ponto da hora cheia ganha contorno: “:00”; ao lado, “entrada e saída no mesmo dia”"
             ],
             [
               "Uma decisão da Débora: a consulta dela é às nove e quarenta, e ela precisa sair às onze e cinco para voltar ao escritório.",
@@ -3835,15 +3835,15 @@
         {
           "key": "ideia",
           "titulo": "A volta inteira não muda nada",
-          "fala": "[upbeat, welcoming voice] A Débora abre o cofre do escritório. O botão do segredo tem uma marca e gira um quarto de volta a cada clique. [curious] Depois de dezenove cliques no mesmo sentido, para onde aponta a marca? [engaging, energetic, conversational voice] Quatro cliques fazem uma volta inteira, e uma volta inteira leva a marca de volta ao começo. Então quatro, oito, doze e dezesseis cliques deixam a marca para cima. [confident, clear, unhurried voice] Se faz tempo que você não faz divisão com resto: dezenove dividido por quatro dá quatro e sobram três, porque quatro vezes quatro é dezesseis. Em geral: n cliques são quatro vezes q, mais r, com r de zero a três. Os q são as voltas inteiras; o r, os quartos que sobram. Aqui sobram três: a marca aponta para a esquerda. [thoughtful] Por que vale: cada volta inteira devolve a marca ao mesmo lugar, então só os quartos que sobram mudam a posição. A condição é o resto menor que quatro, o tamanho de uma volta. [engaging, energetic, conversational voice] Uma decisão do mesmo tipo, com o relógio: um plantão começa às nove da manhã e dura cinquenta horas. [curious] Três caminhos: tirar os dias inteiros e somar às nove o que sobra; contar só os dias, dois, e dizer que termina às nove de novo; ou perguntar à chefia. Qual responde a que horas termina? [short pause] [pleased, lively voice] O primeiro: cinquenta horas são dois dias inteiros e mais duas horas. Os dias inteiros devolvem o relógio às nove; as duas horas que sobram levam às onze. [upbeat, encouraging voice] Diga em voz alta a que horas terminaria um plantão de sessenta horas, começando às nove. [short pause] Agora clique em Próxima parte.",
+          "fala": "[upbeat, welcoming voice] A Débora abre o cofre do escritório. O botão do segredo tem uma marca e gira um quarto de volta a cada clique. [curious] Depois de dezenove cliques no sentido do relógio, para onde aponta a marca? [engaging, energetic, conversational voice] Quatro cliques fazem uma volta inteira, e uma volta inteira leva a marca de volta ao começo. Então quatro, oito, doze e dezesseis cliques deixam a marca para cima. [confident, clear, unhurried voice] Se faz tempo que você não faz divisão com resto: dezenove dividido por quatro dá quatro e sobram três, porque quatro vezes quatro é dezesseis. Em geral: n cliques são quatro vezes q, mais r, com r de zero a três. Os q são as voltas inteiras; o r, os quartos que sobram. Aqui sobram três: a marca aponta para a esquerda. [thoughtful] Por que vale: cada volta inteira devolve a marca ao mesmo lugar, então só os quartos que sobram mudam a posição. A condição é o resto menor que quatro, o tamanho de uma volta. [engaging, energetic, conversational voice] Uma decisão do mesmo tipo, com o relógio: um plantão começa às nove da manhã e dura cinquenta horas. [curious] Três caminhos: tirar os dias inteiros e somar às nove o que sobra; contar só os dias, dois, e dizer que termina às nove de novo; ou perguntar à chefia. Qual responde a que horas termina? [short pause] [pleased, lively voice] O primeiro: cinquenta horas são dois dias inteiros e mais duas horas. Os dias inteiros devolvem o relógio às nove; as duas horas que sobram levam às onze. [upbeat, encouraging voice] Diga em voz alta a que horas terminaria um plantão de sessenta horas, começando às nove. [short pause] Agora clique em Próxima parte.",
           "naTela": [
             [
               "A Débora abre o cofre do escritório.",
               "escritório de contabilidade; Débora diante do cofre, com a marca do botão para cima. Helena à esquerda"
             ],
             [
-              "Depois de dezenove cliques no mesmo sentido, para onde aponta a marca?",
-              "o botão do cofre em detalhe, com a marca para cima e uma seta curva de “+ 1/4”"
+              "Depois de dezenove cliques no sentido do relógio, para onde aponta a marca?",
+              "o botão do cofre em detalhe, com a marca para cima e uma seta curva de “+ 1/4” no sentido do relógio"
             ],
             [
               "Quatro cliques fazem uma volta inteira, e uma volta inteira leva a marca de volta ao começo.",
@@ -3929,7 +3929,7 @@
         {
           "key": "conferir",
           "titulo": "Conferir a solução: o resto zero",
-          "fala": "[upbeat, welcoming voice] No escritório, o café da tarde segue um rodízio de quatro colegas, e a Débora é a primeira da lista. Hoje é o dia dela. Ela quer marcar na agenda de quem será o café daqui a vinte e oito dias. [engaging, energetic, conversational voice] Ela escreveu em linhas. Um: dados, rodízio de quatro, hoje é a primeira. Dois: método, tirar as rodadas inteiras de quatro. Três: conta, vinte e oito é quatro vezes sete, resto zero. Quatro: resto zero é a posição zero, que não existe; então o café é da quarta pessoa. [curious] Procure a linha que não se sustenta. [short pause] [reassuring, encouraging voice] A linha quatro. O resto conta quantos passos andar a partir de hoje: resto zero é não andar nada, voltar ao começo. Sete rodadas inteiras devolvem o café à Débora. [confident, clear, unhurried voice] Quem conta a partir de hoje chama hoje de posição zero; o resto diz quantas posições andar. Resto zero é o mesmo lugar do começo, como a seta que volta para cima. [pleased, lively voice] A Débora reescreveu a linha quatro: resto zero, o café volta para ela. [upbeat, encouraging voice] Diga em voz alta de quem será o café daqui a vinte e nove dias. [short pause] Quando terminar, clique em Concluir aula.",
+          "fala": "[upbeat, welcoming voice] No escritório, o café da tarde segue um rodízio de quatro colegas, e a Débora é a primeira da lista. Hoje é o dia dela. Ela quer marcar na agenda de quem será o café daqui a vinte e oito dias de trabalho. [engaging, energetic, conversational voice] Ela escreveu em linhas. Um: dados, rodízio de quatro, hoje é a primeira. Dois: método, tirar as rodadas inteiras de quatro. Três: conta, vinte e oito é quatro vezes sete, resto zero. Quatro: resto zero é a posição zero, que não existe; então o café é da quarta pessoa. [curious] Procure a linha que não se sustenta. [short pause] [reassuring, encouraging voice] A linha quatro. O resto conta quantos passos andar a partir de hoje: resto zero é não andar nada, voltar ao começo. Sete rodadas inteiras devolvem o café à Débora. [confident, clear, unhurried voice] Quem conta a partir de hoje chama hoje de posição zero; o resto diz quantas posições andar. Resto zero é o mesmo lugar do começo, como a seta que volta para cima. [pleased, lively voice] A Débora reescreveu a linha quatro: resto zero, o café volta para ela. [upbeat, encouraging voice] Diga em voz alta de quem será o café daqui a vinte e nove dias de trabalho. [short pause] Quando terminar, clique em Concluir aula.",
           "naTela": [
             [
               "No escritório, o café da tarde segue um rodízio de quatro colegas, e a Débora é a primeira da lista.",
@@ -3956,7 +3956,7 @@
               "Débora risca a linha 4 e escreve “Resto 0: volta à 1ª, eu.”; André confere"
             ],
             [
-              "Diga em voz alta de quem será o café daqui a vinte e nove dias.",
+              "Diga em voz alta de quem será o café daqui a vinte e nove dias de trabalho.",
               "pausa de 3 s: a solução reescrita parada, com a roda do rodízio ao lado"
             ]
           ]
@@ -3968,7 +3968,7 @@
           "explicacao": "Na reflexão, cada ponto e sua imagem ficam em lados opostos do eixo, à mesma distância. A figura pode mudar de orientação sem mudar de tamanho.",
           "exemplo": {
             "pergunta": "Uma seta aponta para cima. Quantos quartos de volta no mesmo sentido a trazem à direção inicial?",
-            "resolucao": "Quatro quartos de volta completam uma volta.",
+            "resolucao": "Quatro quartos de volta completam uma volta. Resposta: 4.",
             "origem": "autoral-novo",
             "topic": "transformacoes"
           },
@@ -3985,7 +3985,7 @@
           "explicacao": "Uma translação desloca todos os pontos da mesma maneira. Uma rotação gira ao redor de um centro. Uma reflexão inverte a orientação em relação ao eixo. Todas preservam distâncias.",
           "exemplo": {
             "pergunta": "Uma seta aponta para cima. Quantos quartos de volta no mesmo sentido a trazem à direção inicial?",
-            "resolucao": "Quatro quartos de volta completam uma volta.",
+            "resolucao": "Quatro quartos de volta completam uma volta. Resposta: 4.",
             "origem": "autoral-novo",
             "topic": "transformacoes"
           },
@@ -5234,7 +5234,7 @@
           "explicacao": "Uma razão compara duas quantidades pela divisão. Antes de calcular, pergunte: o que está sendo comparado com o quê?",
           "exemplo": {
             "pergunta": "Para cada 5 peças claras há 3 escuras. Se há 10 claras, quantas escuras mantêm a razão?",
-            "resolucao": "Dobrar uma quantidade exige dobrar a outra para conservar a razão.",
+            "resolucao": "Dobrar uma quantidade exige dobrar a outra para conservar a razão. Resposta: 6.",
             "origem": "autoral-novo",
             "topic": "proporcao"
           },
@@ -5251,7 +5251,7 @@
           "explicacao": "Duas grandezas são diretamente proporcionais quando dobrar uma dobra a outra. A taxa unitária, quanto vale uma unidade, resolve quase tudo.",
           "exemplo": {
             "pergunta": "Para cada 6 peças claras há 4 escuras. Se há 12 claras, quantas escuras mantêm a razão?",
-            "resolucao": "Dobrar uma quantidade exige dobrar a outra para conservar a razão.",
+            "resolucao": "Dobrar uma quantidade exige dobrar a outra para conservar a razão. Resposta: 8.",
             "origem": "autoral-novo",
             "topic": "proporcao"
           },
@@ -5724,7 +5724,7 @@
           "explicacao": "Um número par pode ser separado em duplas sem sobra. Um ímpar deixa uma unidade. Somar dois ímpares junta as duas sobras e produz um par.",
           "exemplo": {
             "pergunta": "Qual é o resto de 15 na divisão por 2?",
-            "resolucao": "Um número ímpar deixa resto um ao ser repartido em pares.",
+            "resolucao": "Um número ímpar deixa resto um ao ser repartido em pares. Resposta: 1.",
             "origem": "autoral-novo",
             "topic": "paridade"
           },
@@ -5741,7 +5741,7 @@
           "explicacao": "Um invariante é algo que a operação não muda. Se o estado desejado tem uma propriedade incompatível com o início, a operação não consegue alcançá-lo.",
           "exemplo": {
             "pergunta": "Qual é o resto de 17 na divisão por 2?",
-            "resolucao": "Um número ímpar deixa resto um ao ser repartido em pares.",
+            "resolucao": "Um número ímpar deixa resto um ao ser repartido em pares. Resposta: 1.",
             "origem": "autoral-novo",
             "topic": "paridade"
           },
@@ -6394,7 +6394,7 @@
         {
           "key": "ideia-1",
           "titulo": "A pasta que fecha o bloco",
-          "fala": "[upbeat, welcoming voice] No escritório, a Débora arquiva as notas em pastas de cinco cores que se repetem: vermelha, azul, verde, amarela e cinza. A nota cinquenta e cinco vai em qual pasta? [engaging, energetic, conversational voice] O André conta de cinco em cinco nos dedos até chegar a cinquenta e cinco. A contagem para no fim de um bloco, então a nota vai na última cor, a cinza. A Débora divide: cinquenta e cinco é cinco vezes onze, mais zero. Resto zero não é posição zero: é a última do bloco. A nota fecha o décimo primeiro bloco e vai na cinza. [curious] E a nota quinhentos e um? Qual dos dois métodos você usaria? [short pause] [reassuring, encouraging voice] Contar de cinco em cinco até lá leva cem passos. Pelo resto, quinhentos e um é cinco vezes cem, mais um: a vermelha, direto. [pleased, lively voice] A contagem mostra cada bloco e não erra, mas cresce com a posição. O resto chega direto, desde que o padrão comece na posição um e o resto zero conte como a última cor. [upbeat, encouraging voice] Agora é a sua vez. O plano tem quatro passos: o bloco, pular blocos, a sobra e o mesmo símbolo. [engaging, energetic, conversational voice] Estrela, círculo, quadrado, e a pergunta é a posição vinte e cinco. [curious] Antes de pular, aposte: de vinte e seis a trinta, quantas posições têm o mesmo símbolo do vinte e cinco? [short pause] [upbeat, encouraging voice] Para descobrir, clique em Próxima parte.",
+          "fala": "[upbeat, welcoming voice] No escritório, a Débora arquiva as notas em pastas de cinco cores que se repetem: vermelha, azul, verde, amarela e cinza. A nota cinquenta e cinco vai em qual pasta? [engaging, energetic, conversational voice] O André conta de cinco em cinco nos dedos até chegar a cinquenta e cinco. A contagem para no fim de um bloco, então a nota vai na última cor, a cinza. A Débora divide: cinquenta e cinco é cinco vezes onze, mais zero. Resto zero não é posição zero: é a última do bloco. A nota fecha o décimo primeiro bloco e vai na cinza. [curious] E a nota quinhentos e um? Qual dos dois métodos você usaria? [short pause] [reassuring, encouraging voice] Contar de cinco em cinco leva cem passos só para chegar ao quinhentos. Pelo resto, quinhentos e um é cinco vezes cem, mais um: a vermelha, direto. [pleased, lively voice] A contagem mostra cada bloco e não erra, mas cresce com a posição. O resto chega direto, desde que o padrão comece na posição um e o resto zero conte como a última cor. [upbeat, encouraging voice] Agora é a sua vez. O plano tem quatro passos: o bloco, pular blocos, a sobra e o mesmo símbolo. [engaging, energetic, conversational voice] Estrela, círculo, quadrado, e a pergunta é a posição vinte e cinco. [curious] Antes de pular, aposte: de vinte e seis a trinta, quantas posições têm o mesmo símbolo do vinte e cinco? [short pause] [upbeat, encouraging voice] Para descobrir, clique em Próxima parte.",
           "naTela": [
             [
               "No escritório, a Débora arquiva as notas em pastas de cinco cores que se repetem: vermelha, azul, verde, amarela e cinza.",
@@ -6413,7 +6413,7 @@
               "pausa de 3 s: as duas metades paradas; embaixo, “nota 501?”"
             ],
             [
-              "Contar de cinco em cinco até lá leva cem passos.",
+              "Contar de cinco em cinco leva cem passos só para chegar ao quinhentos.",
               "na esquerda, a contagem se alonga para fora do quadro; na direita, 501 = 5 · 100 + 1 e “resto 1 → vermelha”"
             ],
             [
@@ -6904,7 +6904,7 @@
         {
           "key": "ideia-1",
           "titulo": "Um ponto no meio ou um canto só",
-          "fala": "[upbeat, welcoming voice] Estudando para o concurso, a Débora e o André pegam uma questão: quanto somam os ângulos internos de um polígono de nove lados? [engaging, energetic, conversational voice] O André marca um ponto no meio e liga aos nove cantos: nove triângulos, nove vezes cento e oitenta. Os ângulos em volta do ponto não são cantos do polígono: ele tira trezentos e sessenta, e fica mil duzentos e sessenta. A Débora fica num canto só: de lá saem seis diagonais e sete triângulos. Sete vezes cento e oitenta: mil duzentos e sessenta, o mesmo número. [curious] Num polígono com um canto para dentro, como uma bancada em L, qual dos dois métodos ainda funciona? [short pause] [reassuring, encouraging voice] O ponto do André precisa enxergar todos os cantos, e no L esse ponto não existe. A conta da Débora vale em qualquer polígono simples, sem lados que se cruzem: são sempre n menos dois triângulos, escolhendo bem as diagonais. [pleased, lively voice] O ponto no meio é um bom jeito de ver a figura. A conta da Débora vale mais longe e mostra o que muda a cada lado a mais. [upbeat, encouraging voice] Agora é a sua vez. O plano tem três passos: diagonais de um canto, contar triângulos e cento e oitenta cada. [engaging, energetic, conversational voice] O polígono tem sete lados: é o heptágono, com o canto amarelo em cima. [curious] Antes de traçar, aposte: quantos triângulos saem de um canto do heptágono? [short pause] [upbeat, encouraging voice] Para descobrir, clique em Próxima parte.",
+          "fala": "[upbeat, welcoming voice] Estudando para o concurso, a Débora e o André pegam uma questão: quanto somam os ângulos internos de um polígono de nove lados? [engaging, energetic, conversational voice] O André marca um ponto no meio e liga aos nove cantos: nove triângulos, nove vezes cento e oitenta. Os ângulos em volta do ponto não são cantos do polígono: ele tira trezentos e sessenta, e fica mil duzentos e sessenta. A Débora fica num canto só: de lá saem seis diagonais e sete triângulos. Sete vezes cento e oitenta: mil duzentos e sessenta, o mesmo número. [curious] Num polígono com cantos para dentro, como uma bancada em U, qual dos dois métodos ainda funciona? [short pause] [reassuring, encouraging voice] O ponto do André precisa enxergar todos os cantos, e no U esse ponto não existe: de um braço, não se vê a ponta do outro. A conta da Débora vale em qualquer polígono simples, sem lados que se cruzem: são sempre n menos dois triângulos, escolhendo bem as diagonais. [pleased, lively voice] O ponto no meio é um bom jeito de ver a figura. A conta da Débora vale mais longe e mostra o que muda a cada lado a mais. [upbeat, encouraging voice] Agora é a sua vez. O plano tem três passos: diagonais de um canto, contar triângulos e cento e oitenta cada. [engaging, energetic, conversational voice] O polígono tem sete lados: é o heptágono, com o canto amarelo em cima. [curious] Antes de traçar, aposte: quantos triângulos saem de um canto do heptágono? [short pause] [upbeat, encouraging voice] Para descobrir, clique em Próxima parte.",
           "naTela": [
             [
               "Estudando para o concurso, a Débora e o André pegam uma questão: quanto somam os ângulos internos de um polígono de nove lados?",
@@ -6919,12 +6919,12 @@
               "na metade direita, na mesma altura, o eneágono da Débora com seis diagonais de um canto e sete triângulos; embaixo, (9 − 2) · 180° = 1260°"
             ],
             [
-              "Num polígono com um canto para dentro, como uma bancada em L, qual dos dois métodos ainda funciona?",
-              "pausa de 3 s: as duas metades paradas; embaixo, o contorno de uma bancada em L, com o canto para dentro"
+              "Num polígono com cantos para dentro, como uma bancada em U, qual dos dois métodos ainda funciona?",
+              "pausa de 3 s: as duas metades paradas; embaixo, o contorno de uma bancada em U, com os dois cantos para dentro"
             ],
             [
-              "O ponto do André precisa enxergar todos os cantos, e no L esse ponto não existe.",
-              "na esquerda, o ponto no L com uma linha que sai da figura e um X; na direita, o L dividido em triângulos por diagonais bem escolhidas"
+              "O ponto do André precisa enxergar todos os cantos, e no U esse ponto não existe: de um braço, não se vê a ponta do outro.",
+              "na esquerda, o ponto num braço do U, com uma linha que sai da figura até a ponta do outro braço e um X; na direita, o U dividido em seis triângulos por diagonais bem escolhidas"
             ],
             [
               "O ponto no meio é um bom jeito de ver a figura.",
@@ -7007,7 +7007,7 @@
           "explicacao": "Triângulos com os mesmos ângulos são semelhantes: os lados correspondentes têm a mesma razão k. Alturas e perímetros escalam por k; áreas escalam por k².",
           "exemplo": {
             "pergunta": "Qual é a área dividida por π de um círculo de raio 6?",
-            "resolucao": "A=πr²=36π.",
+            "resolucao": "A=πr²=36π. Resposta: 36.",
             "origem": "autoral-novo",
             "topic": "circulo"
           },
@@ -7461,7 +7461,7 @@
         {
           "key": "conferir",
           "titulo": "Conferir a solução: as duplas do rodízio",
-          "fala": "[upbeat, welcoming voice] No grupo de entregas do fim de semana, são cinco entregadores, e o André quer montar a escala com duplas diferentes, sem repetir dupla. [confident, clear, unhurried voice] Cinco jeitos e depois quatro: vinte duplas, e monto a escala do mês. [engaging, energetic, conversational voice] Ele escreveu em linhas. Um: escolho o primeiro da dupla, cinco jeitos. Dois: escolho o parceiro, quatro jeitos. Três: cinco vezes quatro, vinte. Quatro: são vinte duplas diferentes. [curious] Pense na dupla do André com um colega: quantas vezes ela entra na conta? Procure a linha que não se sustenta. [short pause] [reassuring, encouraging voice] A dupla do André com um colega aparece duas vezes: André e colega, e colega e André. A linha três contou cada dupla duas vezes, porque numa dupla a ordem não importa. [confident, clear, unhurried voice] O produto em etapas conta pares com ordem. Quando a ordem não importa, cada dupla aparece duas vezes: vinte dividido por dois, dez duplas. [pleased, lively voice] O André reescreveu a linha três: cinco vezes quatro conta cada dupla duas vezes; dividido por dois, dez duplas. [upbeat, encouraging voice] Diga em voz alta como contar as duplas de seis entregadores, sem contar nenhuma duas vezes. [short pause] Quando terminar, clique em Concluir aula.",
+          "fala": "[upbeat, welcoming voice] No grupo de entregas do fim de semana, são cinco entregadores, e o André quer montar a escala com duplas diferentes, sem repetir dupla. [confident, clear, unhurried voice] Cinco jeitos e depois quatro: vinte duplas, e monto a escala do mês. [engaging, energetic, conversational voice] Ele escreveu em linhas. Um: escolho o primeiro da dupla, cinco jeitos. Dois: escolho o parceiro, quatro jeitos. Três: cinco vezes quatro, vinte duplas. Quatro: a escala tem vinte duplas diferentes. [curious] Pense na dupla do André com um colega: quantas vezes ela entra na conta? Procure a linha que não se sustenta. [short pause] [reassuring, encouraging voice] A dupla do André com um colega aparece duas vezes: André e colega, e colega e André. A linha três contou cada dupla duas vezes, porque numa dupla a ordem não importa. [confident, clear, unhurried voice] O produto em etapas conta pares com ordem. Quando a ordem não importa, cada dupla aparece duas vezes: vinte dividido por dois, dez duplas. [pleased, lively voice] O André reescreveu a linha três: cinco vezes quatro conta cada dupla duas vezes; dividido por dois, dez duplas. [upbeat, encouraging voice] Diga em voz alta como contar as duplas de seis entregadores, sem contar nenhuma duas vezes. [short pause] Quando terminar, clique em Concluir aula.",
           "naTela": [
             [
               "No grupo de entregas do fim de semana, são cinco entregadores, e o André quer montar a escala com duplas diferentes, sem repetir dupla.",
@@ -7473,7 +7473,7 @@
             ],
             [
               "Ele escreveu em linhas.",
-              "solução em linhas numeradas, uma de cada vez: 1. “1º da dupla: 5 jeitos.” 2. “Parceiro: 4 jeitos.” 3. “5 · 4 = 20.” 4. “20 duplas diferentes.”"
+              "solução em linhas numeradas, uma de cada vez: 1. “1º da dupla: 5 jeitos.” 2. “Parceiro: 4 jeitos.” 3. “5 · 4 = 20 duplas.” 4. “A escala tem 20 duplas diferentes.”"
             ],
             [
               "Pense na dupla do André com um colega: quantas vezes ela entra na conta?",
@@ -7769,7 +7769,7 @@
           "explicacao": "Em sorteios sucessivos, a reposição importa. Se a primeira peça não retorna, o total e as quantidades disponíveis mudam. Liste resultados com cuidado antes de calcular chances.",
           "exemplo": {
             "pergunta": "Uma urna tem 6 peças A e 4 peças B, todas com igual chance de retirada. Qual é a chance de A, como fração?",
-            "resolucao": "Casos favoráveis=6; possíveis=10; chance=6/10.",
+            "resolucao": "Casos favoráveis=6; possíveis=10; chance=6/10. Resposta: 3/5.",
             "origem": "autoral-novo",
             "topic": "probabilidade"
           },
@@ -7786,7 +7786,7 @@
           "explicacao": "Quando os casos são igualmente prováveis, compare favoráveis com o total de resultados possíveis.",
           "exemplo": {
             "pergunta": "Uma urna tem 2 peças A e 5 peças B. Retiram-se duas sem reposição. Qual é a chance de ambas serem A?",
-            "resolucao": "Primeira A: 2/7. Segunda A, após A: 1/6. Multiplique.",
+            "resolucao": "Primeira A: 2/7. Segunda A, após A: 1/6. Multiplique. Resposta: 1/21.",
             "origem": "autoral-novo",
             "topic": "probabilidade"
           },
@@ -7803,7 +7803,7 @@
           "explicacao": "Em várias etapas, atualize o espaço de possibilidades e observe se uma retirada é devolvida.",
           "exemplo": {
             "pergunta": "Uma urna tem 3 peças A e 6 peças B. Retiram-se duas sem reposição. Qual é a chance de ambas serem A?",
-            "resolucao": "Primeira A: 3/9. Segunda A, após A: 2/8. Multiplique.",
+            "resolucao": "Primeira A: 3/9. Segunda A, após A: 2/8. Multiplique. Resposta: 1/12.",
             "origem": "autoral-novo",
             "topic": "probabilidade"
           },
@@ -8306,7 +8306,7 @@
           "explicacao": "Quando os dois lados são potências da mesma base positiva e diferente de 1, iguala-se os expoentes: 2ˣ = 32 dá x = 5. O logaritmo é o expoente: log₂ 32 = 5. Propriedades, para a e b positivos: log(ab) = log a + log b, log(aⁿ) = n log a.",
           "exemplo": {
             "pergunta": "Calcule a raiz quadrada principal de 36.",
-            "resolucao": "6²=36; a raiz principal é não negativa.",
+            "resolucao": "6²=36; a raiz principal é não negativa. Resposta: 6.",
             "origem": "autoral-novo",
             "topic": "potencias"
           },
@@ -9003,7 +9003,7 @@
           "explicacao": "Duas figuras são semelhantes quando têm a mesma forma: os ângulos são iguais e todos os lados correspondentes guardam a mesma razão. Somar a mesma quantidade a cada lado não preserva a forma.",
           "exemplo": {
             "pergunta": "Uma figura tem um lado de 5 cm e é ampliada por fator 3. Quanto mede o lado correspondente?",
-            "resolucao": "Medidas correspondentes são multiplicadas pelo fator três.",
+            "resolucao": "Medidas correspondentes são multiplicadas pelo fator três. Resposta: 15.",
             "origem": "autoral-novo",
             "topic": "semelhanca"
           },
@@ -9020,7 +9020,7 @@
           "explicacao": "Emparelhe os lados correspondentes antes de escrever a proporção. Perímetros e alturas seguem a mesma razão dos lados.",
           "exemplo": {
             "pergunta": "Uma figura tem um lado de 6 cm e é ampliada por fator 3. Quanto mede o lado correspondente?",
-            "resolucao": "Medidas correspondentes são multiplicadas pelo fator três.",
+            "resolucao": "Medidas correspondentes são multiplicadas pelo fator três. Resposta: 18.",
             "origem": "autoral-novo",
             "topic": "semelhanca"
           },
@@ -11067,7 +11067,7 @@
           "explicacao": "Num triângulo retângulo, para um ângulo agudo θ: sen θ = oposto/hipotenusa, cos θ = adjacente/hipotenusa, tg θ = oposto/adjacente. Esses números dependem só do ângulo, não do tamanho do triângulo.",
           "exemplo": {
             "pergunta": "Num triângulo retângulo, os catetos são 15 e 20. Qual é o seno do ângulo oposto ao cateto 15?",
-            "resolucao": "A hipotenusa é 5a. Seno=oposto/hipotenusa=3/5.",
+            "resolucao": "A hipotenusa é 25. Seno=oposto/hipotenusa=15/25=3/5.",
             "origem": "autoral-novo",
             "topic": "trigonometria"
           },
@@ -11084,7 +11084,7 @@
           "explicacao": "O quadrado cortado pela diagonal dá 45°: sen = cos = √2/2. O triângulo equilátero cortado pela altura dá 30° e 60°: sen 30° = 1/2, cos 30° = √3/2. Esses valores resolvem muitos problemas sem calculadora.",
           "exemplo": {
             "pergunta": "Num triângulo retângulo, os catetos são 18 e 24. Qual é o seno do ângulo oposto ao cateto 18?",
-            "resolucao": "A hipotenusa é 5a. Seno=oposto/hipotenusa=3/5.",
+            "resolucao": "A hipotenusa é 30. Seno=oposto/hipotenusa=18/30=3/5.",
             "origem": "autoral-novo",
             "topic": "trigonometria"
           },
@@ -11327,7 +11327,7 @@
           "explicacao": "Quando todos os resultados são igualmente prováveis, a probabilidade é o número de casos favoráveis dividido pelo total. O cuidado está em listar o espaço amostral certo: (cara, coroa) e (coroa, cara) são resultados diferentes.",
           "exemplo": {
             "pergunta": "Um dado justo foi lançado e sabemos que saiu número par. Qual é a probabilidade de ter saído 6?",
-            "resolucao": "O novo universo é {2,4,6}, três possibilidades equiprováveis.",
+            "resolucao": "O novo universo é {2,4,6}, três possibilidades equiprováveis. Resposta: 1/3.",
             "origem": "autoral-novo",
             "topic": "condicional"
           },
@@ -11344,7 +11344,7 @@
           "explicacao": "Quando os resultados são muitos, conta-se com combinatória: favoráveis e possíveis pela mesma regra. É essencial contar os dois com o mesmo critério, com ordem ou sem ordem nos dois.",
           "exemplo": {
             "pergunta": "Um dado justo foi lançado e sabemos que saiu número par. Qual é a probabilidade de ter saído 6?",
-            "resolucao": "O novo universo é {2,4,6}, três possibilidades equiprováveis.",
+            "resolucao": "O novo universo é {2,4,6}, três possibilidades equiprováveis. Resposta: 1/3.",
             "origem": "autoral-novo",
             "topic": "condicional"
           },
@@ -14029,7 +14029,7 @@
         {
           "key": "ideia",
           "titulo": "Escolhas que revelam a regra",
-          "fala": "[upbeat, welcoming voice] No escritório de contabilidade, a Débora repara que o sistema cobra a taxa de dois lotes de notas juntos somando a taxa de cada lote. Um lote sozinho paga sete reais. [confident, clear, unhurried voice] Se faz tempo que você não vê função: f de x é a saída quando a entrada é x, aqui a taxa de x lotes. A regra do sistema se escreve f de x mais y igual a f de x mais f de y, e f de um é sete. [engaging, energetic, conversational voice] A Débora fez uma tabela e escolheu entradas que ela já tinha: com x e y iguais a um, sai f de dois, sete mais sete, catorze. Com x igual a dois e y igual a um, sai f de três, catorze mais sete, vinte e um. [curious] E se ela escolher x igual a zero e y igual a um, o que a tabela ganha? [short pause] [thoughtful] Só f de zero, que é zero, porque f de zero mais um é f de zero mais f de um. É verdade, mas não aproxima de nenhum valor novo. A escolha que revela usa saídas que a tabela já tem. Repetindo, cada passo soma f de um mais uma vez. Por isso f de n é n vezes f de um, para n inteiro positivo: f de seis é seis vezes sete, quarenta e dois. Para entradas que não são inteiras, a regra sozinha não garante isso: é preciso uma condição a mais, como a função ser contínua. [upbeat, encouraging voice] Explique em voz alta por que f de n é n vezes f de um, e para quais entradas isso está garantido. [short pause] Agora clique em Próxima parte.",
+          "fala": "[upbeat, welcoming voice] No escritório de contabilidade, a Débora repara que o sistema cobra a taxa de dois lotes de notas juntos somando a taxa de cada lote. Um lote sozinho paga sete reais. [confident, clear, unhurried voice] Se faz tempo que você não vê função: f de x é a saída quando a entrada é x, aqui a taxa de x lotes. A regra do sistema se escreve f de x mais y igual a f de x mais f de y, e f de um é sete. [engaging, energetic, conversational voice] A Débora fez uma tabela e escolheu entradas que ela já tinha: com x e y iguais a um, sai f de dois, sete mais sete, catorze. Com x igual a dois e y igual a um, sai f de três, catorze mais sete, vinte e um. [curious] E se ela escolher x igual a zero e y igual a um, o que a tabela ganha? [short pause] [thoughtful] Só f de zero, que é zero, porque f de zero mais um é f de zero mais f de um. É verdade, mas não aproxima de nenhum valor novo. A escolha que revela usa saídas que a tabela já tem. Repetindo, cada passo soma f de um mais uma vez. Por isso f de n é n vezes f de um, para n inteiro positivo: f de seis é seis vezes sete, quarenta e dois. Nas frações também vale: f de meio é metade de f de um. Para todos os reais, falta uma condição, como ser contínua. [upbeat, encouraging voice] Explique em voz alta por que f de n é n vezes f de um, e para quais entradas isso está garantido. [short pause] Agora clique em Próxima parte.",
           "naTela": [
             [
               "No escritório de contabilidade, a Débora repara que o sistema cobra a taxa de dois lotes de notas juntos somando a taxa de cada lote.",
@@ -14053,7 +14053,7 @@
             ],
             [
               "Repetindo, cada passo soma f de um mais uma vez.",
-              "f(n) = f(n − 1) + f(1) = … = n · f(1); f(6) = 6 × 7 = 42; a legenda: n inteiro positivo; para entradas reais, falta uma hipótese"
+              "f(n) = f(n − 1) + f(1) = … = n · f(1); f(6) = 6 × 7 = 42; a legenda: n inteiro positivo; ao lado, f(½) + f(½) = f(1) ⇒ f(½) = 3,5; para todos os reais, falta uma hipótese"
             ],
             [
               "Explique em voz alta por que f de n é n vezes f de um, e para quais entradas isso está garantido.",
@@ -14194,7 +14194,7 @@
         {
           "key": "aplicar",
           "titulo": "Andar na reta ou substituir",
-          "fala": "[upbeat, welcoming voice] Na mesa de estudo, a Débora traz uma questão de simulado: a reta t vezes um, um, dois fura o plano x mais y mais z igual a vinte e oito. Qual é o t? [engaging, energetic, conversational voice] A Débora andou na reta, um t de cada vez: a soma das coordenadas dá quatro, oito, doze, até chegar a vinte e oito, em t igual a sete. [confident, clear, unhurried voice] O André substituiu: t mais t mais dois t é quatro t, igual a vinte e oito, então t é sete. [curious] Os dois acharam sete. O que cada método mostra que o outro não mostra? [short pause] [pleased, lively voice] O passeio da Débora mostra o ponto chegando ao plano, mas só serve com t inteiro e pequeno. A substituição do André vale para qualquer t real. [thoughtful] No quadro de decisão, duas torneiras enchem uma caixa-d’água de cento e oitenta litros, com sete e treze litros por minuto. Os caminhos: dividir só pela maior; somar as duas em t minutos; ou ver o preço da água. [curious] Qual caminho dá o tempo para encher? [short pause] [pleased, lively voice] Somar as duas: vinte t igual a cento e oitenta, nove minutos. Dividir só pela maior esquece a outra torneira. [upbeat, encouraging voice] Agora é a sua vez. O plano tem três passos: primeiro, substituir; depois, achar t; e, por fim, conferir no desenho. [engaging, energetic, conversational voice] No jogo, P anda na reta t vezes um, dois, três, e o plano é x mais y mais z igual a dezoito. [curious] Faça a sua aposta: o t que leva P ao plano é igual a dezoito, perto de nove, ou abaixo de cinco? [short pause] [upbeat, encouraging voice] Para descobrir, clique em Próxima parte.",
+          "fala": "[upbeat, welcoming voice] Na mesa de estudo, a Débora traz uma questão de simulado: a reta t vezes um, um, dois fura o plano x mais y mais z igual a vinte e oito. Qual é o t? [engaging, energetic, conversational voice] A Débora andou na reta, um t de cada vez: a soma das coordenadas dá quatro, oito, doze, até chegar a vinte e oito, em t igual a sete. [confident, clear, unhurried voice] O André substituiu: t mais t mais dois t é quatro t, igual a vinte e oito, então t é sete. [curious] Os dois acharam sete. O que cada método mostra que o outro não mostra? [short pause] [pleased, lively voice] O passeio da Débora mostra o ponto chegando ao plano, mas só serve com t inteiro e pequeno. A substituição do André vale para qualquer t real. [thoughtful] No quadro, a mesma equação: torneiras de sete e de treze litros por minuto enchem uma caixa de cento e oitenta. Os caminhos: dividir só pela maior; somar as duas em t minutos; ou ver o preço da água. [curious] Qual caminho dá o tempo para encher? [short pause] [pleased, lively voice] Somar as duas, no mesmo t: vinte t igual a cento e oitenta, nove minutos. Dividir só pela maior esquece a outra. [upbeat, encouraging voice] Agora é a sua vez. O plano tem três passos: primeiro, substituir; depois, achar t; e, por fim, conferir no desenho. [engaging, energetic, conversational voice] No jogo, P anda na reta t vezes um, dois, três, e o plano é x mais y mais z igual a dezoito. [curious] Faça a sua aposta: o t que leva P ao plano é igual a dezoito, perto de nove, ou abaixo de cinco? [short pause] [upbeat, encouraging voice] Para descobrir, clique em Próxima parte.",
           "naTela": [
             [
               "Na mesa de estudo, a Débora traz uma questão de simulado: a reta t vezes um, um, dois fura o plano x mais y mais z igual a vinte e oito.",
@@ -14217,7 +14217,7 @@
               "embaixo da Débora, o rótulo “Mostra o ponto chegando”; embaixo do André, “Qualquer t, de uma vez”"
             ],
             [
-              "No quadro de decisão, duas torneiras enchem uma caixa-d’água de cento e oitenta litros, com sete e treze litros por minuto.",
+              "No quadro, a mesma equação: torneiras de sete e de treze litros por minuto enchem uma caixa de cento e oitenta.",
               "quadro de decisão. Situação: “Caixa de 180 L; torneiras de 7 e de 13 L por minuto.” Caminhos: “180 ÷ 13, a maior”; “Somar as duas em t minutos”; “Ver o preço da água”. Razão: vazia"
             ],
             [
@@ -14225,8 +14225,8 @@
               "pausa de 3 s: os três caminhos pulsam, um de cada vez"
             ],
             [
-              "Somar as duas: vinte t igual a cento e oitenta, nove minutos.",
-              "na área Razão: 7t + 13t = 20t = 180 ⇒ t = 9; “180 ÷ 13” riscado"
+              "Somar as duas, no mesmo t: vinte t igual a cento e oitenta, nove minutos.",
+              "na área Razão: 7t + 13t = 20t = 180 ⇒ t = 9, com “o mesmo t” sob as duas parcelas, como em t + t + 2t = 28; “180 ÷ 13” riscado"
             ],
             [
               "Agora é a sua vez.",
@@ -14541,7 +14541,7 @@
         {
           "key": "ideia",
           "titulo": "Entre dois quadrados",
-          "fala": "[upbeat, welcoming voice] No condomínio, a Débora ganhou trinta metros quadrados de grama em placas para um canteiro quadrado, e quer saber quanto mede o lado. [confident, clear, unhurried voice] O lado é a raiz de trinta. Ela testou quadrados: cinco por cinco dá vinte e cinco, que cabe; seis por seis dá trinta e seis, que passa. [curious] Então a raiz de trinta fica entre quais inteiros? [short pause] [thoughtful] Entre cinco e seis. Por que vale sempre: entre números maiores ou iguais a zero, quem tem o quadrado maior é maior. Se a ao quadrado é menor ou igual a n, e n é menor que a mais um ao quadrado, a raiz de n fica entre a e a mais um. A raiz fica entre os lados dos quadrados vizinhos. [confident, clear, unhurried voice] Na calculadora, a raiz de trinta dá cinco vírgula quatro e pouco; os quadrados vizinhos dão o mesmo intervalo, com prova. [thoughtful] No quadro de decisão, a Débora precisa de uma lona quadrada que cubra pelo menos vinte e oito metros quadrados da varanda, e a loja só vende lado de metro inteiro. Os caminhos: arredondar a raiz para o inteiro mais perto; olhar os quadrados vizinhos; ou perguntar o preço do metro. [curious] Qual caminho garante que a lona cobre a varanda? [short pause] [pleased, lively voice] Os quadrados vizinhos: cinco por cinco dá vinte e cinco, e não cobre; seis por seis dá trinta e seis, e cobre. A raiz de vinte e oito é cinco vírgula três e pouco, e arredondar dá cinco, que fica curto. [upbeat, encouraging voice] Explique em voz alta por que a raiz de trinta não é cinco nem seis. [short pause] Agora clique em Próxima parte.",
+          "fala": "[upbeat, welcoming voice] No condomínio, a Débora ganhou trinta metros quadrados de grama em placas para um canteiro quadrado, e quer saber quanto mede o lado. [confident, clear, unhurried voice] O lado é a raiz de trinta. Ela testou quadrados: cinco por cinco dá vinte e cinco, que cabe; seis por seis dá trinta e seis, que passa. [curious] Então a raiz de trinta fica entre quais inteiros? [short pause] [thoughtful] Entre cinco e seis. Por que vale sempre: entre números maiores ou iguais a zero, quem tem o quadrado maior é maior. Se a ao quadrado é menor ou igual a n, e n é menor que a mais um ao quadrado, a raiz de n fica entre a e a mais um. A raiz fica entre os lados dos quadrados vizinhos. [confident, clear, unhurried voice] Na calculadora, a raiz de trinta dá cinco vírgula quatro e pouco; os quadrados vizinhos dão o mesmo intervalo, com prova. [thoughtful] No quadro de decisão, a Débora precisa de uma lona quadrada que cubra pelo menos vinte e oito metros quadrados da varanda, e a loja só vende lado de metro inteiro. Os caminhos: arredondar a raiz para o inteiro mais perto; olhar os quadrados vizinhos; ou perguntar o preço do metro. [curious] Qual caminho garante que a lona cobre a varanda? [short pause] [pleased, lively voice] Os quadrados vizinhos: cinco por cinco dá vinte e cinco, e não cobre; seis por seis dá trinta e seis, e cobre. A raiz de vinte e oito é quase cinco vírgula três, e arredondar dá cinco, que fica curto. [upbeat, encouraging voice] Explique em voz alta por que a raiz de trinta não é cinco nem seis. [short pause] Agora clique em Próxima parte.",
           "naTela": [
             [
               "No condomínio, a Débora ganhou trinta metros quadrados de grama em placas para um canteiro quadrado, e quer saber quanto mede o lado.",
@@ -14573,7 +14573,7 @@
             ],
             [
               "Os quadrados vizinhos: cinco por cinco dá vinte e cinco, e não cobre; seis por seis dá trinta e seis, e cobre.",
-              "na área Razão: 25 < 28 < 36; lado 6 cobre; “arredondar: 5” riscado"
+              "na área Razão: 25 < 28 < 36; lado 6 cobre; √28 ≈ 5,29, “arredondar: 5” riscado"
             ],
             [
               "Explique em voz alta por que a raiz de trinta não é cinco nem seis.",

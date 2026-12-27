@@ -1,6 +1,6 @@
 # Matemática do Realizador em flat 2D: o acervo da produção
 
-Curso **Matemática olímpica para retomar e avançar** (Realizador, 18 anos ou mais): 68 aulas, 183 clipes, cerca de 322 minutos de vídeo (19325 s estimados pela fala, com as 422 pausas de participação; o tempo real vem do áudio gerado). O contrato de produção é o [Storyboard para produção no EdiSVG](../../../../propostas/aulas-animadas-2026-12-21/STORYBOARD-EDISVG.md); a direção visual é a da [proposta de aulas animadas](../../../../propostas/aulas-animadas-2026-12-21/index.html), na linguagem Entender para aplicar (situação real, dado, decisão e aplicação). O review pedagógico e o que mudou estão em [REVIEW.md](REVIEW.md). Este README é escrito pelo `storyboards.py`: as tabelas saem da fonte.
+Curso **Matemática olímpica para retomar e avançar** (Realizador, 18 anos ou mais): 68 aulas, 183 clipes, cerca de 322 minutos de vídeo (19335 s estimados pela fala, com as 422 pausas de participação; o tempo real vem do áudio gerado). O contrato de produção é o [Storyboard para produção no EdiSVG](../../../../propostas/aulas-animadas-2026-12-21/STORYBOARD-EDISVG.md); a direção visual é a da [proposta de aulas animadas](../../../../propostas/aulas-animadas-2026-12-21/index.html), na linguagem Entender para aplicar (situação real, dado, decisão e aplicação). O review pedagógico e o que mudou estão em [REVIEW.md](REVIEW.md). Este README é escrito pelo `storyboards.py`: as tabelas saem da fonte.
 
 | Arquivo | O que tem |
 | --- | --- |

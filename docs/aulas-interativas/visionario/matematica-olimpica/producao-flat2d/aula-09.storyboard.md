@@ -47,16 +47,16 @@ Duração estimada: 118 s (pela fala, com as pausas) · Elenco: Helena, Dedé Vi
 
 ## Clipe video-9-conferir · Prova ou contraexemplo: um par a cada três
 
-Duração estimada: 97 s (pela fala, com as pausas) · Elenco: Helena, Dedé Visionário, Debinha Visionário · Cenário: `sala-do-ensino-medio` · Figurino: Helena `helena-aula`, Dedé Visionário `dede-visionario-escola`, Debinha Visionário `debinha-visionario-escola`
+Duração estimada: 103 s (pela fala, com as pausas) · Elenco: Helena, Dedé Visionário, Debinha Visionário · Cenário: `sala-do-ensino-medio` · Figurino: Helena `helena-aula`, Dedé Visionário `dede-visionario-escola`, Debinha Visionário `debinha-visionario-escola`
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |
 | 1 | “No clube de olimpíada, a Debinha estuda a paridade das sequências em que cada termo é a soma dos dois anteriores.” | conjunto | Sala do Ensino Médio; Debinha ao quadro branco com 1, 1, 2, 3, 5, 8 e as letras I, I, P, I, I, P embaixo; Dedé na carteira. Helena à esquerda. | Helena `apresentar` (curiosa); Debinha `repouso`; Dedé `sentado` | quadro | situar |
 | 2 | “Ela escreveu a prova em linhas.” | detalhe | Prova em linhas numeradas, uma de cada vez: 1. aₙ₊₂ = aₙ₊₁ + aₙ. 2. I + I = P; I + P = I. 3. A paridade: I, I, P, I, I, P, … 4. Logo, em toda sequência da regra, um termo a cada três é par. | só a voz da Helena | quadro | mostrar o argumento |
 | 3 | “Que começo derruba a linha quatro?” | detalhe | As quatro linhas paradas. **pausa de 3 s** | Helena `escuta` (curiosa); Debinha `repouso`; Dedé `pensar` | tudo | procurar o contraexemplo |
-| 4 | “Dois e quatro, por exemplo: dois, quatro, seis, dez, dezesseis.” | detalhe | Ao lado das linhas: 2, 4, 6, 10, 16 com P, P, P, P, P embaixo, em vermelho. | só a voz da Helena | linhas | mostrar o contraexemplo |
-| 5 | “As linhas um e dois estão certas.” | detalhe | A linha 3 ganha contorno; ao lado, “começa com I e I”; embaixo, “P + P = P”. | só a voz da Helena | linhas 1 e 2 | nomear a condição |
-| 6 | “A Debinha reescreveu a linha três: se a um e a dois não são os dois pares, a paridade repete um bloco de três com um par só.” | conjunto | Debinha risca a linha 3 e escreve “3. Se a₁ e a₂ não são os dois pares, o bloco de três tem um par só; se são, todos são pares.”; Dedé confere. | Helena `apresentar` (satisfeita); Debinha `apontar-d`; Dedé `repouso` | quadro | corrigir |
+| 4 | “Dois e quatro, por exemplo: dois, quatro, seis, dez, dezesseis.” | detalhe | Ao lado das linhas: 2, 4, 6, 10, 16 com P, P, P, P, P embaixo, em vermelho; a linha 4 ganha um X. | só a voz da Helena | linhas | mostrar o contraexemplo |
+| 5 | “As linhas um e dois estão certas.” | detalhe | Uma seta volta da linha 4 para a linha 3, que ganha contorno; ao lado, “começa com I e I”; embaixo, “P + P = P”. | só a voz da Helena | linhas 1 e 2 | nomear a condição |
+| 6 | “A Debinha reescreveu a linha três: se a um e a dois não são os dois pares, a paridade repete um bloco de três com um par só.” | conjunto | Debinha risca a linha 3 e escreve “3. Se a₁ e a₂ não são os dois pares, o bloco de três tem um par só; se são, todos são pares.”; na linha 4, acrescenta “se a₁ e a₂ não são os dois pares”; Dedé confere. | Helena `apresentar` (satisfeita); Debinha `apontar-d`; Dedé `repouso` | quadro | corrigir |
 | 7 | “Complete em voz alta: com a um par e a dois ímpar, em que posições ficam os termos pares?” | medio | A cena parada na prova corrigida. **pausa de 3 s** | Helena `escuta` (atencao); Debinha `repouso`; Dedé `repouso` | tudo | passar a vez |
 
 **Último quadro:** a prova da Debinha com a linha três reescrita e as duas sequências de paridade ao lado, enquanto quem assiste completa em voz alta.

@@ -1,6 +1,6 @@
 # Matemática do Visionário em flat 2D: o acervo da produção
 
-Curso **Matemática para pensar longe** (Visionário, 15 a 17 anos, Ensino Médio): 42 aulas, 107 clipes, cerca de 181 minutos de vídeo (10862 s estimados pela fala, com as 224 pausas de participação; o tempo real vem do áudio gerado). O contrato de produção é o [Storyboard para produção no EdiSVG](../../../../propostas/aulas-animadas-2026-12-21/STORYBOARD-EDISVG.md); a direção visual é a da [proposta de aulas animadas](../../../../propostas/aulas-animadas-2026-12-21/index.html), na linguagem Laboratório de ideias. O review pedagógico e o que mudou estão em [REVIEW.md](REVIEW.md). Este README é escrito pelo `storyboards.py`: as tabelas saem da fonte.
+Curso **Matemática para pensar longe** (Visionário, 15 a 17 anos, Ensino Médio): 42 aulas, 107 clipes, cerca de 181 minutos de vídeo (10878 s estimados pela fala, com as 224 pausas de participação; o tempo real vem do áudio gerado). O contrato de produção é o [Storyboard para produção no EdiSVG](../../../../propostas/aulas-animadas-2026-12-21/STORYBOARD-EDISVG.md); a direção visual é a da [proposta de aulas animadas](../../../../propostas/aulas-animadas-2026-12-21/index.html), na linguagem Laboratório de ideias. O review pedagógico e o que mudou estão em [REVIEW.md](REVIEW.md). Este README é escrito pelo `storyboards.py`: as tabelas saem da fonte.
 
 | Arquivo | O que tem |
 | --- | --- |

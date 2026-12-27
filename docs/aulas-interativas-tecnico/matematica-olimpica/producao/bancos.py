@@ -191,7 +191,7 @@ def problem(topic,level,v):
         if level==1:return N(topic,'Dois lançamentos independentes de uma moeda justa são feitos. Qual é a chance de pelo menos uma cara?',Fraction(3,4),'O contrário é nenhuma cara, com chance 1/4. Logo, 1−1/4=3/4.')
         return J(topic,'Num lançamento de dado justo, A é sair par e B é sair múltiplo de três. Eles são independentes? E são disjuntos? Justifique.','P(A)=1/2; P(B)=1/3; interseção={6}, chance 1/6, igual ao produto. São independentes e não disjuntos, pois 6 pertence a ambos.',['Calcula marginais e interseção.','Usa o critério de independência.','Distingue disjunção.'])
     if topic=='trigonometria':
-        if level==0:return N(topic,f'Num triângulo retângulo, os catetos são {3*a} e {4*a}. Qual é o seno do ângulo oposto ao cateto {3*a}?',Fraction(3,5),'A hipotenusa é 5a. Seno=oposto/hipotenusa=3/5.')
+        if level==0:return N(topic,f'Num triângulo retângulo, os catetos são {3*a} e {4*a}. Qual é o seno do ângulo oposto ao cateto {3*a}?',Fraction(3,5),f'A hipotenusa é {5*a}. Seno=oposto/hipotenusa={3*a}/{5*a}=3/5.')
         if level==1:return N(topic,f'Um triângulo tem lados {2*a} e {2*b} formando ângulo de 30°. Qual é a área?',a*b,f'A=ab·senθ/2; aqui ({2*a})×({2*b})×(1/2)/2={a*b}.')
         return J(topic,'Dois lados de um triângulo medem 5 e 7. Qual é a maior área possível? Justifique e diga quando ocorre.','A=5·7·senθ/2≤35/2. O máximo é 17,5, quando o ângulo entre os lados é 90°.',['Usa o ângulo entre os lados.','Demonstra um limite superior.','Exibe a configuração que atinge o limite.'])
     if topic=='espacial':

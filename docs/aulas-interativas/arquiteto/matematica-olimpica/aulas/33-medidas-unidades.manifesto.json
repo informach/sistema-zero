@@ -6,7 +6,7 @@
   "blocks": [
     {
       "key": "video-33-ideia",
-      "plannedVideo": "Título: Dois litros e mil e trezentos\n\nFala integral e direção visual no roteiro 33-medidas-unidades.roteiro.md, Parte 1."
+      "plannedVideo": "Título: Dois litros e mil trezentos e cinquenta\n\nFala integral e direção visual no roteiro 33-medidas-unidades.roteiro.md, Parte 1."
     },
     {
       "key": "video-33-aplicar",
@@ -252,7 +252,7 @@
   "sections": [
     {
       "key": "ideia",
-      "title": "Dois litros e mil e trezentos",
+      "title": "Dois litros e mil trezentos e cinquenta",
       "objective": "Passar as duas medidas para a mesma unidade antes de subtrair, conferir a conversão pela ordem de grandeza e achar quanto ainda cabe completando até o limite e conferindo pela soma.",
       "intent": "explanation",
       "blockKeys": ["video-33-ideia"],
