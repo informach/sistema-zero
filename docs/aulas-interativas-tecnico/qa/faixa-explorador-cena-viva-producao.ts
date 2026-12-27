@@ -139,7 +139,7 @@ function readmeDaProducao(): string {
   const planos = CLIPES.reduce((s, c) => s + c.linhas.length, 0)
   return `# Criação de Jogos · Explorador · produção em flat 2D
 
-Os oito roteiros foram reescritos em 24/12/2026, com tudo explicado passo a passo. **O robô explorador foi remontado em 26/12/2026 com o roteiro novo, a tela nova do Estúdio e o ritmo de conversa (8 min 58 s). A aula 1 de Cadê o pássaro? foi regravada em 27/12 com o jogo atual e três partes.** O resto da trilha espera a gravação. Aqui está tudo o que ela pede: ${CLIPES.length} clipes em ${planos} planos, com o tempo estimado pela fala. Comece pelo [guia de produção e revisão](../../../../../scripts/cursos/estudio/REVISAO-DAS-AULAS.md) e pelo [contrato de storyboard](../../../../propostas/aulas-animadas-2026-12-21/STORYBOARD-EDISVG.md).
+Os oito roteiros foram reescritos em 24/12/2026, com tudo explicado passo a passo. **O robô explorador foi remontado em 26/12/2026 com o roteiro novo, a tela nova do Estúdio e o ritmo de conversa (8 min 58 s). As duas aulas de Cadê o pássaro? foram montadas em 27/12, com três partes cada. O desafio extra ensina a arrastar o bloco depois do toque.** O resto da trilha espera a gravação. Aqui está tudo o que ela pede: ${CLIPES.length} clipes em ${planos} planos, com o tempo estimado pela fala. Comece pelo [guia de produção e revisão](../../../../../scripts/cursos/estudio/REVISAO-DAS-AULAS.md) e pelo [contrato de storyboard](../../../../propostas/aulas-animadas-2026-12-21/STORYBOARD-EDISVG.md).
 
 ${tabelaDosVideos()}
 

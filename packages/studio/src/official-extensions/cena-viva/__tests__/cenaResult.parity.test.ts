@@ -106,6 +106,7 @@ function engine(source: string) {
   if (!api) throw new Error('O motor da Cena Viva não registrou a API ao iniciar.')
   let deeds: string[] = []
   const at = new Map<string, string>()
+  const hidden = new Map<string, { cell: string; waited: boolean }>()
   let light = true
   api.usarPalco({
     mount: (info) => {
@@ -116,6 +117,22 @@ function engine(source: string) {
       const cell = `${col},${row}`
       if (at.get(String(who)) !== cell) deeds.push(`walk ${who}`)
       at.set(String(who), cell)
+    },
+    agindo: (who, action) => {
+      const state = hidden.get(String(who))
+      if (state && action === 'esperar') state.waited = true
+    },
+    visible: (who, visible) => {
+      const id = String(who)
+      const previous = hidden.get(id)
+      if (!visible && !previous) {
+        hidden.set(id, { cell: at.get(id)!, waited: false })
+        deeds.push(`hide ${id}`)
+      } else if (visible && previous) {
+        if (previous.waited) deeds.push(`return-after-wait ${id}`)
+        if (previous.cell !== at.get(id)) deeds.push(`return-elsewhere ${id}`)
+        hidden.delete(id)
+      }
     },
     jump: (who) => deeds.push(`jump ${who}`) && 0,
     sound: (who) => deeds.push(`sound ${who}`) && 0,
@@ -195,6 +212,14 @@ const script = (quando: string, quem: string, com: string, body: string) =>
 describe('a conferência vê a mesma partida que o palco', () => {
   test('os programas das aulas e as bordas do palco', () => {
     for (const source of [
+      scene([
+        script(
+          'comecar',
+          'gato',
+          '',
+          'eu.mostrar("sumir"); eu.esperar(3); eu.andar("direita", 1); eu.mostrar("aparecer");',
+        ),
+      ]),
       scene([script('comecar', 'gato', '', 'eu.andar("direita", 5); eu.pular();')]),
       scene([script('comecar', 'gato', '', 'eu.pular(); eu.andar("esquerda", 3);')]),
       scene([

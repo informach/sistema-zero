@@ -164,7 +164,7 @@
 
 [interested, animated voice] Agora o pássaro vai brincar de esconder: o jogo começa, e ele some!
 
-[confident, clear, unhurried voice] Eu toco no pássaro, embaixo do palco. Abro a gaveta amarela, a da bandeira. Desta vez, eu quero o Começar, o da bandeirinha verde. Ele não espera toque nenhum. Ele começa junto com o jogo. Eu toco nele, e ele vai para a mesa. Para esconder, a gaveta é a roxa, a da carinha. Este bloco, com um olho, é o Aparecer. Eu toco nele, e ele encaixa embaixo do Começar. O olho está aberto: quer dizer que todo mundo vê o pássaro. Mas eu quero esconder. Eu toco no olho, e aparecem dois: o aberto e o riscado. O olho riscado esconde. Eu escolho ele, e o nome do bloco muda para Sumir. Vou apertar Rodar. Fique de olho no pássaro!
+[confident, clear, unhurried voice] Eu toco no pássaro, embaixo do palco. Abro a gaveta amarela, a da bandeira. Desta vez, eu quero o Começar, o da bandeirinha verde. Ele não espera toque nenhum. Ele começa junto com o jogo. Eu toco nele, e ele vai para a mesa. Para esconder, a gaveta é a roxa, a da carinha. Este bloco, com um olho, é o Aparecer. Eu toco nele, e ele encaixa embaixo do Começar. O olho está aberto: quer dizer que todo mundo vê o pássaro. Mas eu quero esconder. Eu toco no olho, e aparecem dois: o aberto e o riscado. O olho riscado esconde. Eu escolho ele, e o nome do bloco muda para Sumir. Fique de olho no pássaro! Vou apertar Rodar.
 
 [pleased, lively voice] Sumiu!
 
@@ -184,9 +184,9 @@
 
 [thoughtful] Mas, se ele voltar na mesma hora, ninguém percebe que ele se escondeu. Antes, ele precisa esperar um pouquinho.
 
-[confident, clear, unhurried voice] Eu toco no bloco Sumir, lá na mesa. Assim, os próximos blocos vão para este grupo. Agora, a gaveta laranja, a das setas que dão a volta. Este bloco, com o relógio, é o Esperar. Eu toco nele, e ele encaixa embaixo do Sumir. Quando o jogo chega aqui, ele para um pouco antes do próximo bloco. Agora, sim, o bloco que mostra o pássaro. Eu volto à gaveta roxa, a da carinha. E toco no Aparecer, o do olho. Este fica com o olho aberto mesmo. Olha a ordem, de cima para baixo: some, espera e aparece. Vou apertar Rodar. Sumiu...
+[confident, clear, unhurried voice] Eu toco no bloco Sumir, lá na mesa. Assim, o próximo bloco vai para este grupo. Agora, a gaveta laranja, a das setas que dão a volta. Este bloco, com o relógio, é o Esperar. Eu toco nele, e ele encaixa embaixo do Sumir. Quando o jogo chega aqui, ele para um pouco antes do próximo bloco. Agora, sim, o bloco que mostra o pássaro. Eu volto à gaveta roxa, a da carinha. E toco no Aparecer, o do olho. Este fica com o olho aberto mesmo. Olha a ordem, de cima para baixo: some, espera e aparece. Olhe bem para o pássaro. Vou apertar Rodar.
 
-[pleased, lively voice] Apareceu!
+[pleased, lively voice] Ele sumiu e já apareceu! Foi bem rapidinho!
 
 [upbeat, encouraging voice] Agora é a sua vez! Toque no bloco Sumir, lá na mesa. Abra a gaveta laranja, a das setas que dão a volta. Toque no Esperar, o do relógio. Abra a gaveta roxa, a da carinha. Toque no Aparecer, o do olho aberto. Aperte Rodar, o botão verde. O pássaro sumiu e voltou? Toque em Verificar projeto.
 
@@ -204,7 +204,7 @@
 
 [pleased, lively voice] Demorou mais! E, quando eu toco nele, olha a cara de susto.
 
-[reassuring, encouraging voice] Se quiser um desafio extra, faça o pássaro voltar em outro lugar. É só pôr um Andar entre o Esperar e o Aparecer.
+[reassuring, encouraging voice] Se quiser um desafio extra, faça o pássaro voltar em outro lugar. Olhe como eu faço. Toco no Esperar. Abro a gaveta azul, a da seta. Aqui está o Andar, com os pezinhos. Toco no Andar. Ele vai lá para o fim. Mas eu quero que ele ande enquanto está escondido. Então seguro o Andar pelos pezinhos, arrasto para cima e solto entre Esperar e Aparecer. Vamos testar. Aperto Rodar. Olha só! Ele voltou uma casa para a direita. Essa mudança é só se você quiser. Vamos voltar ao seu jogo.
 
 [upbeat, encouraging voice] Agora é a sua vez! Toque no Pular do pássaro, lá na mesa. Abra a gaveta roxa, a da carinha. Toque na Carinha, a do rostinho feliz. Agora, toque no rostinho do bloco. Escolha a carinha que você quiser: pode ser a surpresa, como a minha, ou outra. Aperte Rodar e espere o pássaro voltar. Depois, toque nele para ver a carinha! Quando gostar do resultado, toque em Enviar meu projeto, lá em cima. Se quiser, conte como foi montar o seu jogo. Depois, toque em Enviar.
 

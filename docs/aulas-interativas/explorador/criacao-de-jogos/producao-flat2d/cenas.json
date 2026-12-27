@@ -3037,7 +3037,7 @@
           "alvo": "bloco-sumir"
         },
         {
-          "ancora": "Vou apertar Rodar. Fique de olho no pássaro!",
+          "ancora": "Fique de olho no pássaro! Vou apertar Rodar.",
           "plano": "detalhe",
           "alvo": "botao-rodar"
         },
@@ -3204,14 +3204,14 @@
           "detalhe": "A mão toca no olho riscado. O menu fecha. O bloco troca o nome para Sumir, que ganha um contorno. Tempo de ver: 2,5 s sem fala."
         },
         {
-          "ancora": "Vou apertar Rodar. Fique de olho no pássaro!",
+          "ancora": "Fique de olho no pássaro! Vou apertar Rodar.",
           "alvo": "helena",
           "pose": "escuta",
           "pausaS": 2,
           "junto": true
         },
         {
-          "ancora": "Vou apertar Rodar. Fique de olho no pássaro!",
+          "ancora": "Fique de olho no pássaro! Vou apertar Rodar.",
           "alvo": "botao-rodar",
           "mecanismo": "contorno-progressivo",
           "detalhe": "A mão toca em Rodar, o botão verde em cima do palco. O jogo liga, e o pássaro some. Tempo de ver: 2 s sem fala."
@@ -3321,7 +3321,7 @@
       "clipe": "criacao-de-jogos-explorador-a02-p05",
       "aula": 2,
       "titulo": "E aparece de novo",
-      "duracaoEstimadaS": 96,
+      "duracaoEstimadaS": 100,
       "elenco": ["helena"],
       "cenario": "estudio-cena-viva",
       "objetos": [
@@ -3346,7 +3346,7 @@
           "plano": "conjunto"
         },
         {
-          "ancora": "Eu toco no bloco Sumir, lá na mesa. Assim, os próximos blocos vão para este grupo.",
+          "ancora": "Eu toco no bloco Sumir, lá na mesa. Assim, o próximo bloco vai para este grupo.",
           "plano": "detalhe",
           "alvo": "bloco-sumir"
         },
@@ -3386,17 +3386,12 @@
           "alvo": "grupo-comecar"
         },
         {
-          "ancora": "Vou apertar Rodar.",
+          "ancora": "Olhe bem para o pássaro. Vou apertar Rodar.",
           "plano": "detalhe",
           "alvo": "botao-rodar"
         },
         {
-          "ancora": "Sumiu...",
-          "plano": "proximo",
-          "alvo": "passaro"
-        },
-        {
-          "ancora": "Apareceu!",
+          "ancora": "Ele sumiu e já apareceu! Foi bem rapidinho!",
           "plano": "proximo",
           "alvo": "passaro"
         },
@@ -3460,7 +3455,7 @@
           "pausaS": 3
         },
         {
-          "ancora": "Eu toco no bloco Sumir, lá na mesa. Assim, os próximos blocos vão para este grupo.",
+          "ancora": "Eu toco no bloco Sumir, lá na mesa. Assim, o próximo bloco vai para este grupo.",
           "alvo": "bloco-sumir",
           "mecanismo": "contorno-progressivo",
           "detalhe": "A mão toca no Sumir, e o grupo do pássaro ganha um contorno."
@@ -3522,36 +3517,23 @@
           "detalhe": "Os três blocos ganham um contorno, um de cada vez, na ordem em que são falados. Tempo de ver: 1,2 s sem fala."
         },
         {
-          "ancora": "Vou apertar Rodar.",
+          "ancora": "Olhe bem para o pássaro. Vou apertar Rodar.",
           "alvo": "helena",
           "pose": "escuta",
-          "pausaS": 0.5,
+          "pausaS": 1.4,
           "junto": true
         },
         {
-          "ancora": "Vou apertar Rodar.",
+          "ancora": "Olhe bem para o pássaro. Vou apertar Rodar.",
           "alvo": "botao-rodar",
           "mecanismo": "contorno-progressivo",
-          "detalhe": "A mão toca em Rodar, o botão verde em cima do palco. O jogo liga. Tempo de ver: 0,5 s sem fala."
+          "detalhe": "A mão toca em Rodar, o botão verde em cima do palco. O pássaro some por meio segundo e volta à mesma casa. Tempo de ver: 1,4 s sem fala."
         },
         {
-          "ancora": "Sumiu...",
-          "alvo": "helena",
-          "pose": "escuta",
-          "pausaS": 1,
-          "junto": true
-        },
-        {
-          "ancora": "Sumiu...",
+          "ancora": "Ele sumiu e já apareceu! Foi bem rapidinho!",
           "alvo": "passaro",
           "mecanismo": "mover",
-          "detalhe": "O pássaro some. A casa fica vazia por um tempo. Tempo de ver: 1 s sem fala."
-        },
-        {
-          "ancora": "Apareceu!",
-          "alvo": "passaro",
-          "mecanismo": "mover",
-          "detalhe": "O pássaro volta na mesma casa."
+          "detalhe": "O pássaro de volta na mesma casa."
         },
         {
           "ancora": "Agora é a sua vez!",
@@ -3628,7 +3610,7 @@
       "clipe": "criacao-de-jogos-explorador-a02-p06",
       "aula": 2,
       "titulo": "O susto do seu jeito",
-      "duracaoEstimadaS": 123,
+      "duracaoEstimadaS": 155,
       "elenco": ["helena", "dede-crianca", "debinha-crianca"],
       "cenario": "estudio-cena-viva",
       "objetos": [
@@ -3639,6 +3621,8 @@
         "bloco-carinha",
         "menu-de-esperar",
         "botao-rodar",
+        "grupo-comecar",
+        "gaveta-mover",
         "mesa",
         "botao-enviar",
         "janela-do-envio",
@@ -3702,6 +3686,41 @@
         },
         {
           "ancora": "Demorou mais! E, quando eu toco nele, olha a cara de susto.",
+          "plano": "proximo",
+          "alvo": "passaro"
+        },
+        {
+          "ancora": "Toco no Esperar.",
+          "plano": "detalhe",
+          "alvo": "grupo-comecar"
+        },
+        {
+          "ancora": "Abro a gaveta azul, a da seta.",
+          "plano": "detalhe",
+          "alvo": "gaveta-mover"
+        },
+        {
+          "ancora": "Aqui está o Andar, com os pezinhos.",
+          "plano": "detalhe",
+          "alvo": "gaveta-mover"
+        },
+        {
+          "ancora": "Toco no Andar. Ele vai lá para o fim.",
+          "plano": "detalhe",
+          "alvo": "gaveta-mover"
+        },
+        {
+          "ancora": "Mas eu quero que ele ande enquanto está escondido. Então seguro o Andar pelos pezinhos, arrasto para cima e solto entre Esperar e Aparecer.",
+          "plano": "detalhe",
+          "alvo": "grupo-comecar"
+        },
+        {
+          "ancora": "Vamos testar. Aperto Rodar.",
+          "plano": "detalhe",
+          "alvo": "botao-rodar"
+        },
+        {
+          "ancora": "Olha só! Ele voltou uma casa para a direita.",
           "plano": "proximo",
           "alvo": "passaro"
         },
@@ -3864,6 +3883,62 @@
           "alvo": "passaro",
           "mecanismo": "mover",
           "detalhe": "A mão toca no pássaro. Ele pula e fica com o rosto surpreso."
+        },
+        {
+          "ancora": "Toco no Esperar.",
+          "alvo": "grupo-comecar",
+          "mecanismo": "contorno-progressivo",
+          "detalhe": "A mão toca no relógio do Esperar."
+        },
+        {
+          "ancora": "Abro a gaveta azul, a da seta.",
+          "alvo": "gaveta-mover",
+          "mecanismo": "contorno-progressivo",
+          "detalhe": "A mão toca na gaveta azul, Mover, na coluna da esquerda. A figura dela (seta) ganha um contorno, e a gaveta abre e mostra os blocos."
+        },
+        {
+          "ancora": "Aqui está o Andar, com os pezinhos.",
+          "alvo": "gaveta-mover",
+          "mecanismo": "contorno-progressivo",
+          "detalhe": "Dentro da gaveta aberta, só o bloco Andar ganha um contorno, com o desenho dele bem de perto. A mão não toca em nada."
+        },
+        {
+          "ancora": "Toco no Andar. Ele vai lá para o fim.",
+          "alvo": "gaveta-mover",
+          "mecanismo": "contorno-progressivo",
+          "detalhe": "A mão toca no bloco Andar. Encaixa depois de Aparecer. A câmera mostra a gaveta e a mesa juntas."
+        },
+        {
+          "ancora": "Mas eu quero que ele ande enquanto está escondido. Então seguro o Andar pelos pezinhos, arrasto para cima e solto entre Esperar e Aparecer.",
+          "alvo": "helena",
+          "pose": "escuta",
+          "pausaS": 1.2,
+          "junto": true
+        },
+        {
+          "ancora": "Mas eu quero que ele ande enquanto está escondido. Então seguro o Andar pelos pezinhos, arrasto para cima e solto entre Esperar e Aparecer.",
+          "alvo": "grupo-comecar",
+          "mecanismo": "contorno-progressivo",
+          "detalhe": "A mão segura o Andar pelas pegadas e arrasta para cima até a emenda embaixo de Esperar. O Aparecer desce. Tempo de ver: 1,2 s sem fala."
+        },
+        {
+          "ancora": "Vamos testar. Aperto Rodar.",
+          "alvo": "helena",
+          "pose": "escuta",
+          "pausaS": 3,
+          "junto": true
+        },
+        {
+          "ancora": "Vamos testar. Aperto Rodar.",
+          "alvo": "botao-rodar",
+          "mecanismo": "contorno-progressivo",
+          "detalhe": "A mão toca em Rodar, o botão verde em cima do palco. O pássaro some por dois segundos e anda uma casa antes de aparecer. Tempo de ver: 3 s sem fala."
+        },
+        {
+          "ancora": "Olha só! Ele voltou uma casa para a direita.",
+          "alvo": "passaro",
+          "mecanismo": "mover",
+          "detalhe": "O contorno mostra a casa de antes e depois a nova, uma casa para a direita."
         },
         {
           "ancora": "Agora é a sua vez!",
