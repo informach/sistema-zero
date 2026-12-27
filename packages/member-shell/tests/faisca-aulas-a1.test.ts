@@ -21,7 +21,7 @@ test('Aulas da Faísca 1–4: os momentos jogam só com toques, num DOM isolado'
     ])
     const output = `${out}${err}`.slice(-16_000)
     expect(code, output).toBe(0)
-    expect(output).toMatch(/\b5 pass\b/)
+    expect(output).toMatch(/\b6 pass\b/)
     expect(output).toMatch(/\b0 fail\b/)
   } finally {
     clearTimeout(timer)

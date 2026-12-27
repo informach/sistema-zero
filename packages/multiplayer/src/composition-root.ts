@@ -538,6 +538,8 @@ export function createApplication(
       ? new NodeRegistry({ store: presence, secret: env.MP_NODE_REGISTRY_KEY, allowLoopback })
       : null
   const release = env.MP_RELEASE ?? env.RAILWAY_DEPLOYMENT_ID ?? 'local'
+  // MP-59: o commit deste contêiner, para a verificação do deploy conferir o código que roda.
+  const commit = env.RAILWAY_GIT_COMMIT_SHA ?? null
   let binding: (() => string) | undefined
   let heartbeat: NodeHeartbeat | undefined
   let started = false
@@ -879,6 +881,7 @@ export function createApplication(
         node: processId,
         binding: binding?.() ?? null,
         release,
+        commit,
         state: draining ? 'draining' : 'ready',
         ready: accepting(),
         rooms: (await gateway?.localRooms()) ?? [],
@@ -1294,6 +1297,7 @@ export function createApplication(
         port: env.PORT,
         processId,
         release,
+        commit,
         activeRooms: activeCapacity.activeRooms,
         capacityBasis: activeCapacity.basis,
       })

@@ -19,6 +19,7 @@ import { PlatformSupports } from '../../src/components/kids/platform-supports'
 import { agenda, DIA, encontro } from './oficinas-de-mentira'
 import { type CenaDoProjeto, PROJETO } from './projeto-de-mentira'
 import { AULA, type CenaDaSala, CRIANCA, sala } from './sala-de-mentira'
+import { transmitirNaProva } from './video-da-oficina'
 
 /**
  * As oficinas nas sete faixas, sozinhas: `?faixa=<faixa>&tela=<agenda|sala|projeto>&cena=<cheia|…>`. As telas
@@ -43,7 +44,8 @@ const AGENDA = [
   encontro('regra', -DIA, { title: 'Primeira regra do jogo', occurrenceState: 'ended' }),
 ]
 
-const cenaDaSala = (cena === 'caiu' ? 'aberta' : cena) as CenaDaSala
+if (cena === 'video') transmitirNaProva()
+const cenaDaSala = (cena === 'caiu' || cena === 'video' ? 'aberta' : cena) as CenaDaSala
 let aparelho: string | undefined
 let entrouEm = 0
 

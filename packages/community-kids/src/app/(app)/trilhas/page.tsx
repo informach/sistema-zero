@@ -14,9 +14,16 @@ export const dynamic = 'force-dynamic'
 /** Aprender: lê as trilhas, os pedidos e os cursos da pessoa, e entrega à tela. */
 export default async function TrilhasPage() {
   if (!(await getSession())) redirect('/login')
-  // Sem faixa conhecida, a tela é a do meio.
-  const faixa = (await getKidsPlatformContext()).presentationBand ?? 'construtor'
-  const [trilhas, catalogo, colecao, paraFazer] = await Promise.all([
+  // Só os pedidos da família dependem da faixa. As leituras independentes
+  // começam assim que a sessão é confirmada.
+  const porFaixa = getKidsPlatformContext().then(async ({ presentationBand }) => {
+    const faixa = presentationBand ?? 'construtor'
+    const paraFazer = await readKidsParaFazer({ withFamily: faixa !== 'realizador' }).catch(
+      () => null,
+    )
+    return { faixa, paraFazer }
+  })
+  const [trilhas, catalogo, colecao, { faixa, paraFazer }] = await Promise.all([
     bandTracksReadonly(),
     ageBandsReadonly(),
     shell.gateway
@@ -25,7 +32,7 @@ export default async function TrilhasPage() {
         query: { audience: 'kids' },
       })
       .catch(() => null),
-    readKidsParaFazer({ withFamily: faixa !== 'realizador' }).catch(() => null),
+    porFaixa,
   ])
   if (!trilhas) throw new Error('Não foi possível abrir as trilhas agora. Tente de novo.')
   // A coleção só serve para a aula que a escola pediu abrir em casa: curso mora dentro da trilha.

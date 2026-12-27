@@ -17,14 +17,16 @@ export function profileCourseCoverage(
   for (const resource of resources) {
     const coverage = licenseCoverage({ profileId, resource, action }, evidence, at)
     if (coverage.state === 'unavailable') throw new LearningIdentityUnavailableError()
-    if (coverage.state === 'covered')
+    if (coverage.state === 'covered') {
+      // A consulta por curso também encontra o catálogo. Só a licença do curso é individual.
+      const directCourse = coverage.grants.some((item) => item.grant.resource.kind === 'course')
       return {
         resource,
         coverage,
-        independent:
-          INDEPENDENT_JOURNEY_COURSES.has(course.slug) &&
-          coverage.grants.some((item) => item.grant.resource.kind === 'course'),
+        directCourse,
+        independent: INDEPENDENT_JOURNEY_COURSES.has(course.slug) && directCourse,
       }
+    }
   }
   return null
 }

@@ -2,7 +2,7 @@
 
 ## Revisão geral para 7 e 8 anos
 
-A fonte das falas é `docs/aulas-interativas-tecnico/matematica-olimpica/producao/explorador_video/`. Os 79 clipes das 32 aulas passaram pela conferência de roteiro, pausas, vozes e âncoras. A conferência após a aula 27 registra 167 convites à participação. Os testes dos jogos passaram nos 24 arquivos da faixa. A validação visual e o teste de interação de cada aula aparecem abaixo conforme a produção avança.
+A fonte das falas é `docs/aulas-interativas-tecnico/matematica-olimpica/producao/explorador_video/`. Os 79 clipes das 32 aulas passaram pela conferência de roteiro, pausas, vozes e âncoras. A conferência após a aula 32 registra 167 convites à participação. Os testes dos jogos passaram nos 24 arquivos da faixa. A validação visual e o teste de interação de cada aula aparecem abaixo conforme a produção avança.
 
 - Removemos a leitura dos comandos de navegação. Depois de esperar a resposta, a professora confirma uma descoberta ou dá a primeira pista para jogar.
 - Uma pergunta sobre o 132 agora distingue as dezenas soltas das que já entraram na centena. Para doze flores, a criança mostra três grupos de quatro com três dedos.
@@ -30,7 +30,9 @@ Para alterar uma animação na fonte, use o gerador da aula em `scripts/cursos/e
 | 21 | `matematica_troca_explorador.py` | 22 | `matematica_fileiras_explorador.py` |
 | 23 | `matematica_repartir_explorador.py` | 24 | `matematica_fracoes_explorador.py` |
 | 25 | `matematica_solidos_explorador.py` | 26 | `matematica_planas_explorador.py` |
-| 27 | `matematica_espelho_explorador.py` | | |
+| 27 | `matematica_espelho_explorador.py` | 28 | `matematica_horas_explorador.py` |
+| 29 | `matematica_medidas_explorador.py` | 30 | `matematica_chance_explorador.py` |
+| 31 | `matematica_sucos_explorador.py` | 32 | `matematica_pistas_explorador.py` |
 
 ## Aula 1 · Contar, comparar e transformar quantidades
 
@@ -197,3 +199,35 @@ Para alterar uma animação na fonte, use o gerador da aula em `scripts/cursos/e
 - Conte da linha para fora nos dois sentidos. A asa que desliza fica diferente do reflexo. Debinha demonstra como juntar as mãos. Para sustentar o contato sem o som de batida, use `palmas-juntas` com a duração em segundos, incluindo a volta ao repouso. O teste de gesto verifica todos os quadros de contato.
 - A folha dobra, as duas camadas aparecem de perfil e a abertura revela os dois furos. A criança vê como pintar e apagar, prever o sentido da seta e incluir os pontos escuros na contagem. O jogo mostra uma seta diante do espelho e marca com X os furos incorretos. Sete testes de lógica e interação e duas resoluções por toque com correções, a 390 e 1280 px.
 - Ouvi os 3 min 11 s do MP4, conferi 79 legendas, 3,27 s de silêncio no corte, −18,4 LUFS, os dois EdSVG extraídos e 112 quadros de diálogo de Zappy e Dedé.
+
+## Aula 28 · Horas, minutos e segundos
+
+- Usei o início do desenho do Dedé para contar os risquinhos e depois os grupos de cinco. A Debinha pergunta pela hora de telefonar. O ponteiro anda até completar a hora e volta no exemplo do filme. Mostrei o fim de um minuto no contador.
+- O jogo mantém os algarismos visíveis e usa menos espaço vertical no celular. Mostrei as três rodadas, com o toque em mais e menos cinco minutos, o avanço no digital e as duas primeiras voltas de cinco minutos do desafio. Sete testes de lógica e interação e três rodadas por toque com erros e correções a 390 e 1280 px. O gerador rejeita desenhos diferentes com o mesmo nome.
+- Ouvi os 3 min 44 s do MP4 e conferi 91 legendas, 3,27 s de silêncio no corte, −18,3 LUFS, os dois EdSVG extraídos e 165 quadros de diálogo de Zappy e Debinha.
+
+## Aula 29 · Litro, quilo e metro
+
+- O mesmo copo enche cinco vezes. A cada despejo a água sobe 200 mL. A maçã e a melancia vão para a balança. O pacote mostra o peso em gramas e o sódio em uma porção em miligramas.
+- A Debinha compara quatro fitas de 25 cm com o metro. O Zappy pergunta pela formiga. A régua mostra o zero e a contagem de cinco intervalos em close. O lápis aparece em outra escala.
+- A jarra e a fita da atividade mostram o total. O desafio usa ilustrações de objetos e instrumentos nos dois lados. Testei excesso, retirada, troca de pares e as três perguntas a 390 e 1280 px. Passaram sete testes de lógica e interação.
+- Ouvi os 3 min 46 s do MP4 e conferi 93 legendas, 3,23 s de silêncio no corte, −18,3 LUFS, os dois EdSVG extraídos e 88 quadros do Zappy.
+
+## Aula 30 · Vai sair? A chance
+
+- A Debinha tira a bola azul e mostra três dedos com a criança na contagem. A vermelha passa de fora para dentro do saco de Dedé. A comparação termina com uma vermelha e cem verdes, todas visíveis.
+- O jogo limita o total, mostra quanto já entrou, explica o empate e deixa corrigir com o menos e o mais. Mostrei os controles no lugar e o efeito de tirar uma verde. Sete testes de lógica e interação e duas rodadas com erros e correções a 390 e 1280 px.
+- Ouvi os 3 min 03 s do MP4 e conferi 77 legendas, 3,23 s de silêncio no corte, −18,2 LUFS, os dois EdSVG extraídos e 132 quadros de diálogo de Debinha e Zappy.
+
+## Aula 31 · A pesquisa da turma
+
+- Cada voto da turma passa do cartão para o risquinho e depois para a coluna do suco. A Debinha mostra três dedos. Na pesquisa do Dedé, a diferença aparece nos quadradinhos que sobram depois de formar pares. A tabela mostra as mesmas seis pessoas em dois turnos.
+- Corrigi a quantidade de cartões da atividade para treze na orientação de cena. Marcar a maçã e subir a coluna são ações distintas. Cada voto conserva sua altura no gráfico. Mostrei o mais, o menos, Conferir e a nova tabela sem dar a solução. Sete testes de lógica e interação e dois testes por toque a 390 e 1280 px, com excesso de votos, troca de coluna e correção de turno.
+- Ouvi os 3 min 37 s do MP4 e conferi 91 legendas, 3,28 s de silêncio no corte, −18,4 LUFS, os dois EdSVG extraídos e 72 quadros de diálogo do Zappy.
+
+## Aula 32 · Pistas, pares e verdade
+
+- As caixas se abrem depois da tabela. Dedé aponta a pista. O décimo boneco forma o quinto par sem cobrir o nono. Debinha abre as mãos em close e encosta as palmas sem som de batida. Retirei uma inspiração na pausa anterior ao primeiro par.
+- O teste dos três potes mostra as placas verdadeiras em cada hipótese. Mostrei os quatro jogos sem entregar as soluções. Corrigi a referência a Júlio, dei nome aos bichos e desenhei as três caixas da última rodada. O botão de voz compacto preserva espaço para as pistas.
+- Sete testes de lógica e interação e as quatro rodadas com erros e correções a 390 e 1280 px passaram. A verificação de tipos de member-shell passou. Ouvi os 4 min 43 s do MP4 e conferi 117 legendas, 3,28 s e 3,31 s de silêncio nos cortes, −18,3 LUFS, os três EdSVG extraídos e 61 quadros de diálogo do Zappy.
+- Fechamento de 27/12. Conferi os 32 MP4 da entrega em 1080p30, áudio e vídeo com duração compatível, VTT e ZIP contra os projetos de origem com conferir_cortes.py. Nenhuma pendência nessa conferência. A publicação depende da edição final.

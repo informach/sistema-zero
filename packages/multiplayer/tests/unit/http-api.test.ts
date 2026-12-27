@@ -577,6 +577,18 @@ describe('HTTP das salas', () => {
   })
 })
 
+/** MP-59: o que um ambiente implantado (`APP_ENV`) exige além do token: Redis dos nós e bucket. */
+const DEPLOYED_DURABILITY = Object.freeze({
+  MP_REDIS_URL: 'redis://default:segredo@redis.railway.internal:6379',
+  MP_NODE_REGISTRY_KEY: 'r'.repeat(32),
+  MP_NODE_ADDRESS: 'auto',
+  MP_CHECKPOINT_R2_BUCKET: 'sz-multiplayer-checkpoints-staging',
+  R2_ACCOUNT_ID: 'conta',
+  R2_ACCESS_KEY_ID: 'chave',
+  R2_SECRET_ACCESS_KEY: 'segredo',
+  MP_JOURNAL_KEYS: `k1:${Buffer.alloc(32, 7).toString('base64')}`,
+})
+
 describe('configuração', () => {
   test('em produção o token interno e o ambiente são obrigatórios; o banco é só o do serviço', () => {
     expect(() => loadEnv({ NODE_ENV: 'production', MP_DATABASE_URL: 'postgres://x' })).toThrow(
@@ -589,6 +601,7 @@ describe('configuração', () => {
         APP_ENV: 'staging',
         MP_DATABASE_URL: 'postgres://x',
         INTERNAL_API_TOKEN: TOKEN,
+        ...DEPLOYED_DURABILITY,
       }).PORT,
     ).toBe(3019)
   })
@@ -620,6 +633,7 @@ describe('configuração da foto do Mundo 3D', () => {
       NODE_ENV: 'production',
       APP_ENV: 'staging',
       INTERNAL_API_TOKEN: 't'.repeat(32),
+      ...DEPLOYED_DURABILITY,
       MP_WORLD_MAP_SECRET: secret,
     }
     expect(() =>

@@ -62,6 +62,10 @@ export function productionApplicationIds(env) {
     helpdesk: env.HELPDESK_SERVICE_ID,
     'helpdesk-app': env.HELPDESK_APP_SERVICE_ID,
     'live-recorder': env.LIVE_RECORDER_SERVICE_ID,
+    // MP-60: o serviço de salas só entra na lista fechada com o id da produção na variável de
+    // repositório `RAILWAY_PRODUCTION_MULTIPLAYER_SERVICE_ID` (o serviço já provisionado). Vazia, ele
+    // nem existe para a onda: `selectProductionServices` recusa o nome.
+    ...(env.MULTIPLAYER_SERVICE_ID ? { multiplayer: env.MULTIPLAYER_SERVICE_ID } : {}),
   }
   if (
     Object.values(ids).some(

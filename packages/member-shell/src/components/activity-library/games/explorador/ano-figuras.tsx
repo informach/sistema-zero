@@ -95,6 +95,21 @@ const letra = (d: string) => (
 )
 const plana = (d: string, cor: string) => <path d={d} fill={cor} {...traco} />
 
+function caixaComTampa(cor: string) {
+  return (
+    <g {...traco}>
+      <path d="M11 34H89V83Q89 90 81 90H19Q11 90 11 83Z" fill={cor} />
+      <path d="M11 37H89V48H11Z" fill={TINTA} stroke="none" opacity=".18" />
+      <path d="M7 26L21 11H79L93 26Z" fill={cor} />
+      <path d="M12 25L23 13H77L88 25Z" fill="white" stroke="none" opacity=".38" />
+      <rect x="5" y="25" width="90" height="16" rx="5" fill={cor} />
+      <path d="M14 31H52" stroke="white" strokeWidth="3" opacity=".6" />
+      <rect x="34" y="53" width="32" height="15" rx="6" fill="#fff" />
+      <path d="M44 60H56" strokeWidth="4" />
+    </g>
+  )
+}
+
 const DESENHOS: Readonly<Record<AnoFigura, ReactNode>> = {
   cubo: bloco(56, 56, 22, [AZUL, AZUL_CLARO, AZUL_ESCURO]),
   paralelepipedo: bloco(70, 38, 20, ['#22c55e', '#86efac', '#15803d']),
@@ -177,6 +192,9 @@ const DESENHOS: Readonly<Record<AnoFigura, ReactNode>> = {
   pentagono: plana('M50 10l40 30-15 47H25L10 40z', '#2dd4bf'),
   hexagono: plana('M28 14h44l22 36-22 36H28L6 50z', '#f87171'),
   circulo: <circle cx="50" cy="50" r="38" fill="#fde047" {...traco} />,
+  'caixa-vermelha': caixaComTampa('#ff6769'),
+  'caixa-azul': caixaComTampa('#46a8ff'),
+  'caixa-verde': caixaComTampa('#40ca83'),
   caixa: (
     <>
       {bloco(64, 42, 20, ['#d6a15f', '#f0cd9b', '#a8733a'])}
@@ -412,6 +430,72 @@ const DESENHOS: Readonly<Record<AnoFigura, ReactNode>> = {
   'camisa-vermelha': camisa('#ef4444'),
   'camisa-amarela': camisa('#facc15'),
   // O espelho em pé, de corpo inteiro.
+  sala: (
+    <g {...traco}>
+      <path d="M6 11H94V57L50 94L6 57Z" fill="#c7ecff" />
+      <path d="M6 57H94L99 90H1Z" fill="#ffca80" />
+      <path d="M26 57L18 90M50 57V90M74 57L82 90M5 72H95M50 11V57" fill="none" stroke="#c38045" />
+      <rect x="14" y="20" width="27" height="26" fill={AZUL_CLARO} />
+      <path d="M27 20V46M14 33H41" stroke="white" />
+      <path d="M61 57V19H84V57Z" fill={AZUL} />
+      <circle cx="78" cy="40" r="2" fill="#fff" />
+      <path d="M14 76H86M23 68L14 76L23 84M77 68L86 76L77 84" strokeWidth="5" fill="none" />
+    </g>
+  ),
+  corrida: (
+    <g {...traco}>
+      <path d="M70 86V8" strokeWidth="5" />
+      <path d="M70 10H97V37H70Z" fill="#fff" />
+      <path
+        d="M70 10h9v9h-9zM88 10h9v9h-9zM79 19h9v9h-9zM70 28h9v9h-9zM88 28h9v9h-9z"
+        stroke="none"
+        fill={TINTA}
+      />
+      <path d="M4 88H96M31 57L23 72L8 67M31 57L49 66L56 83" fill="none" strokeWidth="8" />
+      <path d="M12 43L25 30L43 35L52 46L62 36" fill="none" strokeWidth="6" />
+      <path d="M38 34L29 54" stroke="#ee6153" strokeWidth="16" />
+      <circle cx="47" cy="17" r="10" fill="#ffca80" />
+    </g>
+  ),
+  regua: (
+    <g {...traco} transform="rotate(-39 50 50)">
+      <rect x="0" y="30" width="100" height="40" rx="5" fill="#ffcf3b" />
+      <path
+        d="M10 31v16M20 31v10M30 31v16M40 31v10M50 31v16M60 31v10M70 31v16M80 31v10M90 31v16"
+        fill="none"
+      />
+      <circle cx="12" cy="58" r="4" fill="#fff" />
+    </g>
+  ),
+  trena: (
+    <g {...traco}>
+      <path d="M7 66H82V85H7Z" fill="#ffda47" />
+      <path d="M6 64V91M16 66v9M25 66v6M34 66v9M43 66v6" fill="none" />
+      <rect x="56" y="9" width="25" height="19" rx="6" fill={TINTA} />
+      <rect x="41" y="17" width="55" height="67" rx="16" fill="#f98d3f" />
+      <circle cx="68" cy="48" r="18" fill={AZUL} />
+      <circle cx="68" cy="48" r="9" fill="#fff" />
+    </g>
+  ),
+  balanca: (
+    <g {...traco}>
+      <path d="M6 15H94Q87 35 56 35V43H44V35Q13 35 6 15Z" fill="#bfd6f5" />
+      <path d="M11 91L21 48Q22 39 33 39H67Q78 39 79 48L89 91Z" fill="#f45e62" />
+      <circle cx="50" cy="65" r="21" fill="#fff" />
+      <path d="M36 60l4 1M50 49v4M64 60l-4 1M50 68L42 55" fill="none" />
+      <circle cx="50" cy="68" r="3" fill={TINTA} />
+    </g>
+  ),
+  relogio: (
+    <g {...traco}>
+      <circle cx="50" cy="50" r="45" fill={AZUL} />
+      <circle cx="50" cy="50" r="38" fill="#fff" />
+      <path d="M50 17v5M50 78v5M17 50h5M78 50h5" fill="none" strokeWidth="4" />
+      <path d="M50 50L70 30" strokeWidth="5" stroke="#ff8427" />
+      <path d="M50 50L33 40" strokeWidth="7" />
+      <circle cx="50" cy="50" r="4" fill={TINTA} />
+    </g>
+  ),
   espelho: (
     <>
       <path d="M22 96l8-12M78 96l-8-12" fill="none" {...traco} strokeWidth={6} />
@@ -463,6 +547,9 @@ export const ANO_NOME: Readonly<Record<AnoFigura, string>> = {
   pentagono: 'figura de 5 lados',
   hexagono: 'figura de 6 lados',
   circulo: 'figura redonda',
+  'caixa-vermelha': 'caixa vermelha',
+  'caixa-azul': 'caixa azul',
+  'caixa-verde': 'caixa verde',
   caixa: 'caixa de papelão',
   dado: 'dado',
   lata: 'lata',
@@ -502,6 +589,12 @@ export const ANO_NOME: Readonly<Record<AnoFigura, string>> = {
   'camisa-vermelha': 'camisa vermelha',
   'camisa-amarela': 'camisa amarela',
   espelho: 'espelho em pé',
+  sala: 'chão da sala',
+  corrida: 'corrida',
+  regua: 'régua',
+  trena: 'trena',
+  balanca: 'balança',
+  relogio: 'relógio',
 }
 
 export function FiguraDoAno({

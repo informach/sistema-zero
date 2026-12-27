@@ -67,6 +67,15 @@ function remoteJwks(url: string): ReturnType<typeof createRemoteJWKSet> {
   return jwks
 }
 
+// A sonda usa a mesma instância de verificação das sessões, sem token,
+// cookies ou acesso a dados de uma conta. Não antecipa uma nova rotação.
+export async function preloadSessionKeys() {
+  const url = getEnv().JWT_JWKS_URL
+  if (!url) return
+  const keys = remoteJwks(url)
+  if (!keys.fresh) await keys.reload()
+}
+
 /**
  * Chave de verificação escolhida pelo `alg` do token (espelha a jwt.strategy do
  * gateway): HS* → segredo compartilhado (dev/local); assimétrico → JWKS do auth

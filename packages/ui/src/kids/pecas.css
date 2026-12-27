@@ -5920,6 +5920,35 @@
       bottom: calc(var(--fx-vao) * -0.8);
     }
   }
+  /* O palco do quarto precisa de espaço entre as duas barras mesmo com a Grade na segunda linha. */
+  @container kz-montar (width < 56rem) {
+    .kz-montar[data-montando="quarto"] .kz-montar__palco {
+      height: clamp(17rem, 50dvh, 36rem);
+    }
+  }
+  @container kz-montar (width < 40rem) {
+    .kz-montar[data-montando="quarto"] .kz-montar__em-cima > .kz-lembrete {
+      flex-wrap: nowrap;
+      gap: 0.375rem;
+      padding: 0.5rem;
+      font-size: 0.9375rem;
+    }
+    .kz-montar[data-montando="quarto"] .kz-montar__em-cima > .kz-lembrete > .kz-botao {
+      padding-inline: 0.625rem;
+    }
+  }
+  @container kz-montar (width < 23rem) {
+    .kz-montar[data-montando="quarto"] .kz-montar__em-cima > .kz-lembrete > :first-child {
+      display: none;
+    }
+    .kz-montar[data-montando="quarto"] .kz-montar__em-cima {
+      gap: 0.375rem;
+    }
+    .kz-montar[data-montando="quarto"] .kz-montar__em-cima .kz-abas button {
+      padding-inline: 0.28em;
+      font-size: 0.875rem;
+    }
+  }
   /* No quarto lado a lado, reserve o meio da cena para os móveis. Em telas baixas,
      os controles ficam junto às bordas para deixar o centro livre. */
   @container kz-montar (width >= 56rem) {

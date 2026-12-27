@@ -32,7 +32,7 @@
                 "kind": "faisca_game",
                 "prompt": "Encha a jarra até a marca de 1 litro.",
                 "hints": [
-                  "Ponha copos até a água chegar na linha vermelha.",
+                  "Toque no + para pôr um copo. Se passar da linha vermelha, toque no − para tirar.",
                   "Some os mL dos copos que você pôs."
                 ],
                 "config": {
@@ -120,7 +120,7 @@
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
-                "prompt": "Com o que eu meço? Leve cada medida ao instrumento certo.",
+                "prompt": "Toque no que vai medir. Depois, toque no instrumento que vai usar.",
                 "hints": [
                   "Uma coisa curta cabe na régua. O chão da sala é comprido.",
                   "O peso vai na balança. O tempo aparece no relógio."
@@ -131,30 +131,38 @@
                     "tipo": "separar",
                     "itens": [
                       {
-                        "texto": "o chão da sala"
+                        "texto": "o chão da sala",
+                        "figura": "sala"
                       },
                       {
-                        "texto": "o peso da maçã"
+                        "texto": "o peso da maçã",
+                        "figura": "maca"
                       },
                       {
-                        "texto": "um lápis"
+                        "texto": "um lápis",
+                        "figura": "lapis"
                       },
                       {
-                        "texto": "o tempo da corrida"
+                        "texto": "o tempo da corrida",
+                        "figura": "corrida"
                       }
                     ],
                     "destinos": [
                       {
-                        "texto": "régua"
+                        "texto": "régua",
+                        "figura": "regua"
                       },
                       {
-                        "texto": "trena"
+                        "texto": "trena",
+                        "figura": "trena"
                       },
                       {
-                        "texto": "balança"
+                        "texto": "balança",
+                        "figura": "balanca"
                       },
                       {
-                        "texto": "relógio"
+                        "texto": "relógio",
+                        "figura": "relogio"
                       }
                     ],
                     "unico": true
@@ -166,8 +174,8 @@
                   "mechanic": "aula_exp_ano",
                   "certo": [1, 2, 0, 3],
                   "porItem": [
-                    "A régua é curta demais para a sala.",
-                    "Peso não se mede com régua. Que instrumento pesa?",
+                    "Qual instrumento tem uma fita comprida para medir o chão?",
+                    "Qual instrumento mostra o peso da maçã?",
                     "O lápis é curto. Qual instrumento é do tamanho dele?",
                     "Tempo se mede em minutos e segundos."
                   ],

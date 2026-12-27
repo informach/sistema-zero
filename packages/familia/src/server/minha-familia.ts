@@ -5,7 +5,6 @@ import {
   GuardianManagementViewSchema,
 } from '@sistemazero/core/family-identity/guardian-management'
 import {
-  ParentChildBandsSchema,
   type ParentDashboard,
   ParentDashboardSchema,
 } from '@sistemazero/core/family-identity/parent-dashboard'
@@ -23,6 +22,7 @@ import { permissoesDaGuarda, TODAS_AS_PERMISSOES } from '@/lib/crianca-data'
 import { FALHOU, lido, type Read } from '@/lib/home-data'
 import type { AdultoDaCasa, VisaoCrianca, VisaoGeral } from '@/lib/minha-familia'
 import type { PendingDecision } from '@/lib/pending-decisions'
+import { readChildBands } from '@/server/child-bands'
 import { listFamilyGrantsReadonly } from '@/server/family-access'
 import { guardianManagement } from '@/server/guardian-management'
 import { getProfileAllowanceReadonly, listChildAvatarsReadonly } from '@/server/members'
@@ -31,7 +31,6 @@ import { requireParentGateAccountOnly } from '@/server/parent-gate'
 import { readParentLearnerDirectory } from '@/server/parent-learner-directory'
 import { lerRota, readPendingDecisions } from '@/server/pending-decisions'
 import { readChildrenSchoolsReadonly } from '@/server/school-routes'
-import { shell } from '@/server/shell-context'
 
 /**
  * A visão geral de Minha família (Mesa da família, lote 3, 16/12/2026), lida no servidor e em
@@ -74,18 +73,6 @@ async function readStats(
   const parsed = ChildrenStatsSchema.safeParse(body)
   if (!parsed.success) return FALHOU
   return lido(new Map(parsed.data.children.map((child) => [child.profileId.toLowerCase(), child])))
-}
-
-async function readBands(ids: readonly string[]) {
-  const bands = await shell.members
-    .getChildBandsReadonly([...ids])
-    .then((response) =>
-      response.status === 200 ? ParentChildBandsSchema.safeParse(response.body) : null,
-    )
-    .catch(() => null)
-  return new Map(
-    bands?.success ? bands.data.bands.map((fact) => [fact.profileId.toLowerCase(), fact.band]) : [],
-  )
 }
 
 async function readLimit(
@@ -234,7 +221,7 @@ export async function readFamilyOverview(
     photoIds.length ? listChildAvatarsReadonly(photoIds).catch(() => null) : null,
     grantIds.length ? listFamilyGrantsReadonly(grantIds).catch(() => null) : Promise.resolve(null),
     ids.length ? readChildrenSchoolsReadonly(ids).catch(() => ({})) : Promise.resolve({}),
-    ids.length ? readBands(ids) : Promise.resolve(new Map()),
+    ids.length ? readChildBands(...ids) : Promise.resolve(new Map()),
     ids.length ? readStats(request, routes).catch(() => FALHOU) : Promise.resolve(FALHOU),
     Promise.all(
       decidem.map(async (id) => [id, await readLimit(request, routes, id)] as const),

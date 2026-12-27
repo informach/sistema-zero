@@ -707,9 +707,9 @@ export const X5_AULAS: AulasExploradorDoGrupo = {
       prompt: 'Leia os ponteiros e acerte o relógio digital.',
       hints: [
         'O ponteiro pequeno já passou do 10. O grande está no 9: conte de 5 em 5.',
-        'Conte do ponteiro grande até o 12.',
+        'Deixe as horas no 10. Toque em + 5 min e conte de 5 em 5 até o 9.',
       ],
-      rever: 'No vídeo: uma hora tem 60 minutos.',
+      rever: 'No vídeo: uma hora tem sessenta minutos.',
       ...rodadaDoAno(
         {
           tipo: 'relogio',
@@ -735,7 +735,7 @@ export const X5_AULAS: AulasExploradorDoGrupo = {
       nome: DESAFIO,
       prompt: 'O filme acabou às 4:10 e durou 50 minutos. Volte o relógio até a hora do começo.',
       hints: [
-        'Volte 10 minutos: são 4 horas. De 50, faltam voltar 40.',
+        'Toque duas vezes em − 5 min. São 4 horas. Você já voltou 10 dos 50 minutos.',
         'Das 4 horas, volte 40 minutos.',
       ],
       rever: 'No vídeo: para saber quando uma coisa começou, eu volto no relógio.',
@@ -765,7 +765,7 @@ export const X5_AULAS: AulasExploradorDoGrupo = {
     {
       prompt: 'Encha a jarra até a marca de 1 litro.',
       hints: [
-        'Ponha copos até a água chegar na linha vermelha.',
+        'Toque no + para pôr um copo. Se passar da linha vermelha, toque no − para tirar.',
         'Some os mL dos copos que você pôs.',
       ],
       rever: 'No vídeo: litro e mililitro medem o que cabe.',
@@ -818,7 +818,7 @@ export const X5_AULAS: AulasExploradorDoGrupo = {
     // O instrumento e a unidade de cada medida (EF02MA16, EF03MA18 e 19).
     {
       nome: DESAFIO,
-      prompt: 'Com o que eu meço? Leve cada medida ao instrumento certo.',
+      prompt: 'Toque no que vai medir. Depois, toque no instrumento que vai usar.',
       hints: [
         'Uma coisa curta cabe na régua. O chão da sala é comprido.',
         'O peso vai na balança. O tempo aparece no relógio.',
@@ -827,16 +827,26 @@ export const X5_AULAS: AulasExploradorDoGrupo = {
       ...rodadaDoAno(
         {
           tipo: 'separar',
-          itens: textos('o chão da sala', 'o peso da maçã', 'um lápis', 'o tempo da corrida'),
-          destinos: textos('régua', 'trena', 'balança', 'relógio'),
+          itens: [
+            { texto: 'o chão da sala', figura: 'sala' },
+            { texto: 'o peso da maçã', figura: 'maca' },
+            { texto: 'um lápis', figura: 'lapis' },
+            { texto: 'o tempo da corrida', figura: 'corrida' },
+          ],
+          destinos: [
+            { texto: 'régua', figura: 'regua' },
+            { texto: 'trena', figura: 'trena' },
+            { texto: 'balança', figura: 'balanca' },
+            { texto: 'relógio', figura: 'relogio' },
+          ],
           unico: true,
         },
         'Isso! O lápis é curto: régua e centímetros. A sala é comprida: trena e metros.',
         {
           certo: [1, 2, 0, 3],
           porItem: [
-            'A régua é curta demais para a sala.',
-            'Peso não se mede com régua. Que instrumento pesa?',
+            'Qual instrumento tem uma fita comprida para medir o chão?',
+            'Qual instrumento mostra o peso da maçã?',
             'O lápis é curto. Qual instrumento é do tamanho dele?',
             'Tempo se mede em minutos e segundos.',
           ],
@@ -853,10 +863,10 @@ export const X5_AULAS: AulasExploradorDoGrupo = {
   // E30 · Vai sair? A chance
   30: [
     {
-      prompt: 'Ponha 6 bolas no saco. Azul precisa ter mais chance de sair que vermelho.',
+      prompt: 'Ponha 6 bolas no saco. A azul precisa ter mais chance de sair do que a vermelha.',
       hints: [
         'Mais bolas de uma cor, mais chance dela.',
-        'Ainda há uma bola vermelha no saco? Ela pode sair?',
+        'Se empatar, tire uma vermelha com o menos e ponha uma azul com o mais.',
       ],
       rever: 'No vídeo: mais chance não quer dizer certeza.',
       ...rodadaDoAno(
@@ -873,7 +883,7 @@ export const X5_AULAS: AulasExploradorDoGrupo = {
       ),
     },
     {
-      prompt: 'Ponha 5 bolas no saco. Tem de ser impossível sair verde.',
+      prompt: 'Ponha 5 bolas no saco. Precisa ser impossível tirar uma verde.',
       hints: [
         'Impossível: não há nenhuma daquela cor.',
         'Que cores estão no saco? Pode sair alguma outra?',
@@ -889,7 +899,7 @@ export const X5_AULAS: AulasExploradorDoGrupo = {
         },
         'Isso! Sem verde no saco, só pode sair azul ou amarelo: é certo.',
         {
-          depois: 'E sair uma bola que não seja verde?',
+          depois: 'Com o saco que você fez, tirar uma azul ou amarela…',
           cartas: [
             ['é certo', ''],
             ['talvez', 'Há alguma verde no saco para atrapalhar?'],
@@ -902,9 +912,9 @@ export const X5_AULAS: AulasExploradorDoGrupo = {
   // E31 · A pesquisa da turma
   31: [
     {
-      prompt: 'Conte as respostas da turma e monte o gráfico.',
+      prompt: 'Marque cada fruta. Para cada cartão, toque no mais da fruta no gráfico.',
       hints: [
-        'Toque numa resposta para marcar que já contou.',
+        'Se contou duas vezes, toque no menos da mesma fruta.',
         'Olhe a coluna da maçã e a da uva. Quanto uma passa da outra?',
       ],
       rever: 'No vídeo: conte cada resposta uma vez só.',
@@ -959,9 +969,9 @@ export const X5_AULAS: AulasExploradorDoGrupo = {
   // E32 · Pistas, pares e verdade
   32: [
     {
-      prompt: 'Leia as pistas e descubra o bicho de cada criança.',
+      prompt: 'Use as pistas. Toque no nome e depois no bicho de cada pessoa.',
       hints: [
-        'Comece pela pista que diz tudo sobre uma criança.',
+        'Qual pista já aponta para um único bicho?',
         'Qual pista você conseguiu usar sem olhar as outras?',
       ],
       rever: 'No vídeo: a pista que só deixa um lugar vem primeiro.',
@@ -969,7 +979,11 @@ export const X5_AULAS: AulasExploradorDoGrupo = {
         {
           tipo: 'separar',
           itens: textos('Debinha', 'Dedé', 'Júlio'),
-          destinos: figuras('gato', 'cachorro', 'peixe'),
+          destinos: [
+            { figura: 'gato', texto: 'gato' },
+            { figura: 'cachorro', texto: 'cachorro' },
+            { figura: 'peixe', texto: 'peixe' },
+          ],
           pistas: ['O bicho da Debinha mora na água.', 'O bicho do Dedé não é o gato.'],
           unico: true,
         },
@@ -990,8 +1004,8 @@ export const X5_AULAS: AulasExploradorDoGrupo = {
       ),
     },
     {
-      prompt: 'Junte as meias em pares.',
-      hints: ['Toque em Formar par até não dar mais.', 'Sobrou uma sem par?'],
+      prompt: 'Toque em Formar par até não dar mais. Depois, toque em Conferir.',
+      hints: ['Cada par junta duas meias.', 'Sobrou uma sem par?'],
       rever: 'No vídeo: número par não deixa ninguém sozinho.',
       ...rodadaDoAno(
         { tipo: 'pares', figura: 'meia', quantos: 13 },
@@ -1008,7 +1022,7 @@ export const X5_AULAS: AulasExploradorDoGrupo = {
     // Linhas e colunas sem repetir (pergunta clássica do Canguru).
     {
       nome: DESAFIO,
-      prompt: 'Complete o quadro. Em cada linha e em cada coluna, cada figura aparece uma vez só.',
+      prompt: 'Toque numa figura e na casa vazia. Não repita figuras na mesma linha ou coluna.',
       hints: [
         'Procure uma linha ou uma coluna em que só falte uma figura.',
         'A primeira coluna já tem sol e lua. O que falta nela?',
@@ -1039,11 +1053,11 @@ export const X5_AULAS: AulasExploradorDoGrupo = {
       ...rodadaDoAno(
         {
           tipo: 'mostra',
-          itens: textos(
-            'Vermelha: a bola não está aqui.',
-            'Azul: a bola está aqui.',
-            'Verde: a bola não está na azul.',
-          ),
+          itens: [
+            { figura: 'caixa-vermelha', texto: 'Vermelha: a bola não está aqui.' },
+            { figura: 'caixa-azul', texto: 'Azul: a bola está aqui.' },
+            { figura: 'caixa-verde', texto: 'Verde: a bola não está na azul.' },
+          ],
         },
         'Isso! Com a bola na vermelha, só a placa verde é verdadeira.',
         {

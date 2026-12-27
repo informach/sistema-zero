@@ -125,6 +125,16 @@ const EnvSchema = z
     /** A release que este nó roda (padrão: o deploy do Railway). */
     MP_RELEASE: pendingAsAbsent(z.string().min(1).max(128)),
     RAILWAY_DEPLOYMENT_ID: z.string().trim().min(1).max(128).optional(),
+    /**
+     * MP-59: o commit que este contêiner roda (o Railway injeta no deploy de origem GitHub). Só o
+     * SHA completo: com ele, a verificação do deploy confere o código DENTRO do contêiner
+     * (`/internal/v1/node` e o `app.started`), não só o pedido de deploy. Ausente, o nó diz `null`
+     * e a verificação reprova.
+     */
+    RAILWAY_GIT_COMMIT_SHA: z
+      .string()
+      .regex(/^[a-f0-9]{40}$/, 'RAILWAY_GIT_COMMIT_SHA precisa ser o SHA completo do commit')
+      .optional(),
     /** Quanto as salas sem durabilidade seguem na drenagem antes de fechar (ms). */
     MP_DRAIN_GRACE_MS: z.coerce.number().int().min(0).max(600_000).default(20_000),
     /**
@@ -209,6 +219,22 @@ const EnvSchema = z
   .refine((env) => env.NODE_ENV !== 'production' || Boolean(env.APP_ENV), {
     message: 'Em produção é obrigatório: APP_ENV',
     path: ['APP_ENV'],
+  })
+  /*
+   * MP-59: num ambiente implantado (staging ou produção, sempre com duas réplicas ou mais), o nó só
+   * sobe com o Redis dos nós e o bucket dos checkpoints. Sem o Redis, cada réplica é a única rota e
+   * a sala aberta numa não é achada pela outra; sem o bucket, a drenagem de um deploy fecha a sala
+   * em vez de retomá-la. As duas configurações aceitariam clientes que perdem a sala. As chaves que
+   * cada um exige (registro, endereço, R2 e diário) já são conferidas acima.
+   */
+  .refine((env) => !env.APP_ENV || Boolean(env.MP_REDIS_URL), {
+    message: 'Em staging e produção é obrigatório: MP_REDIS_URL (o registro dos nós das réplicas)',
+    path: ['MP_REDIS_URL'],
+  })
+  .refine((env) => !env.APP_ENV || Boolean(env.MP_CHECKPOINT_R2_BUCKET), {
+    message:
+      'Em staging e produção é obrigatório: MP_CHECKPOINT_R2_BUCKET (a retomada das salas na drenagem)',
+    path: ['MP_CHECKPOINT_R2_BUCKET'],
   })
 
 export type Env = z.infer<typeof EnvSchema>

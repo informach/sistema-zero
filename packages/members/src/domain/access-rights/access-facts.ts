@@ -83,14 +83,14 @@ export function familyCourseSupplements(
         allocation === null
       )
 
-    // Apenas o componente de Jornada comprado e atribuído nesta família. O catálogo
-    // digital, fontes em sombra e concessões gerais da equipe não são uma vaga paga.
+    // A vaga paga cobre a Jornada e, quando contratado, o catálogo digital da família.
+    // A Jornada sozinha não cobre cursos exclusivos do Kids. Não inferir um item do outro.
     return (
       familyId !== null &&
       grant.source.kind === 'purchase' &&
       grant.policyVersion === PURCHASE_FULFILLMENT_POLICY &&
-      grant.resource.kind === 'journey' &&
-      grant.resource.audience === 'kids' &&
+      ((grant.resource.kind === 'journey' && grant.resource.audience === 'kids') ||
+        grant.resource.kind === 'digital_catalog') &&
       grant.beneficiary.kind === 'family' &&
       grant.beneficiary.familyId === familyId &&
       allocation?.profileId === profileId &&
