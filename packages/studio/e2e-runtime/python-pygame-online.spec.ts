@@ -67,10 +67,7 @@ test.beforeAll(async () => {
 })
 
 test.afterAll(async () => {
-  if (server)
-    await new Promise<void>((done, reject) =>
-      server.httpServer.close((error) => (error ? reject(error) : done())),
-    )
+  if (server) await server.close()
   if (
     root &&
     dirname(resolve(root)) === resolve(tmpdir()) &&

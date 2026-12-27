@@ -422,7 +422,7 @@ export function GaleriaDeJogos({
         aoComecar={comecarDoZero}
         trazer={jovem ? arquivo() : null}
         outroCaminho={desde(faixa, 'inventor') ? arquivo(true) : undefined}
-        arte={<ArteDoEstudio nome={faixa === 'inventor' ? 'm-carro' : 'c-sapo'} />}
+        arte={<ArteDoEstudio nome="c-sapo2" />}
         aoContinuar={(alvo) => {
           const jogo = porId.get(alvo.id)
           return jogo && jogaAqui(jogo) ? (

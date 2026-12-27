@@ -99,6 +99,12 @@ export const ANO_FIGURAS = [
   'camisa-vermelha',
   'camisa-amarela',
   'espelho',
+  'sala',
+  'corrida',
+  'regua',
+  'trena',
+  'balanca',
+  'relogio',
 ] as const
 export type AnoFigura = (typeof ANO_FIGURAS)[number]
 

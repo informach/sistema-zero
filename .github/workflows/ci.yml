@@ -1558,7 +1558,9 @@ jobs:
   community-kids-scenes:
     name: community-kids-scenes
     runs-on: ubuntu-24.04
-    timeout-minutes: 45
+    # A execução 52148368245 atingiu 45 min no caso 405 de 437, contando a instalação.
+    # Reservar margem para a suíte completa sem aumentar o limite de cada teste.
+    timeout-minutes: 65
     env:
       NODE_OPTIONS: --max-old-space-size=8192
     steps:

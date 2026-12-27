@@ -64,10 +64,10 @@ import {
   videoGateFor,
 } from '../lib/video-gate'
 import { MaterialsBookPreview } from './ebook/materials-book-preview'
-import { InteractiveLessonBlock } from './learning-activity'
 import { useLessonCopy } from './lesson-copy-context'
 import { LessonGalleryDelivery } from './lesson-gallery-delivery'
 import { LessonGalleryWorks } from './lesson-gallery-works'
+import { InteractiveLessonBlock } from './lesson-interactive'
 import {
   LessonPlayerProvider,
   type LessonVideoControls,
@@ -1218,7 +1218,15 @@ function LessonSectionsContent({
               previewContent={block.content}
             />
           ) : block.kind === 'interactive' ? (
-            <InteractiveLessonBlock block={block} />
+            <InteractiveLessonBlock
+              block={block}
+              waitForVideo={
+                videoGate.locked &&
+                videoGate.watchedFraction === 0 &&
+                playingVideoId !== videoGate.videoBlockId &&
+                cenasAtivas.includes(block.id)
+              }
+            />
           ) : (
             renderBlocks([block])
           )}

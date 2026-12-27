@@ -92,3 +92,52 @@ visita sem cache ao Família, o navegador informou 233 KiB transferidos
 para a maior folha de estilos que bloqueia a pintura. Ao avaliar uma
 separação dos estilos, conferir também as telas com Estúdio, Pinta e Molda
 incorporados. O CSS atual gera utilitários usados pelos três editores.
+
+## Preparação das telas iniciais e medição após a troca de réplica
+
+No Kids em `a2f6ded0dc`, a primeira navegação autenticada para Trilhas
+levou 5,49 s. Desses, 3,46 s foram registrados no serviço. A consulta das
+chaves públicas chegou perto do final desse intervalo e levou 2 ms no
+Gateway. A mediana das oito navegações seguintes foi 1,45 s.
+
+O primeiro pedido de saúde do Kids e do Família em staging prepara o login,
+o conjunto público de chaves de verificação já usado pela sessão, o Início e
+a tela de Trilhas ou Minha família. A tentativa tem um limite de 10 segundos.
+A preparação não valida nenhuma pessoa e não executa os componentes protegidos.
+As leituras dos perfis só começam com a sessão real. Em Trilhas, apenas os
+pedidos dependentes da faixa esperam pela identificação dela.
+
+No log de cada réplica, confira os campos de `kids.login_warmup` ou
+`familia.login_warmup`. As durações `pagesMs`, `loginMs` e `keysMs` se
+sobrepõem. Um valor negativo indica falha, e `pagesMs` nulo indica que o
+adaptador do standalone está ausente. Com `ready=false` a aplicação ainda
+funciona pelo carregamento normal. Ao trocar o Next, confira se as entradas
+do App Router continuam em `.next/server/app/(app)` e se o carregador de
+layouts e páginas continua compatível com `boot-check.mjs`. Confirme em
+uma réplica recém-publicada. O teste do launcher cobre o contrato simulado.
+
+Para reverter a preparação, alterar apenas o código da sonda e o adaptador.
+Não desabilitar os controles de sessão, a rotação de chaves ou o proxy.
+
+## Atualização de 27/12 — entrada na aula
+
+Na página Minha família, o menu e o resumo reaproveitam a leitura de faixas na
+mesma requisição para a mesma lista de perfis. Uma nova requisição volta a
+verificar a sessão e a permissão de progresso.
+
+No Kids, conferir o caminho Aprender → Matemática Olímpica da Faísca → aula 2.
+O curso e a aula iniciam as leituras independentes junto com a moldura.
+O player importa as atividades interativas sob demanda. Em uma parte que exige
+assistir primeiro, o início do vídeo já pode carregar a prática sob o aviso.
+Pausar e retomar conserva o que está montado. A exigência de vídeo e a
+conferência das respostas continuam no servidor. Na primeira prática há quatro
+pedras no lago e duas no carrinho. Todas têm o mesmo cinza, inclusive ao mudar
+de lugar. A dica distingue o grupo pelo contorno.
+
+Para homologar uma família antiga, usar uma vaga de assinatura realmente
+atribuída ao perfil, com catálogo digital familiar vigente. Conferir lista,
+curso e aula, inclusive curso exclusivo do Kids. Jornada sem catálogo cobre
+somente o curso compartilhado. Cortesia de curso continua individual. Verificar
+a recusa para outro perfil, outra família, fonte revogada e vaga vencida ou
+encerrada. A assinatura familiar não abre o destino Escola. O ajuste não
+requer nova licença, alteração de preço ou migração.

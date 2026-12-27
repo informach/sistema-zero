@@ -412,6 +412,7 @@ export function Galeria(props: PropsDaGaleria) {
   const abertura = regras.emTabela ? (
     <Destaque
       id={`${continuarId}-abertura`}
+      className="kz-galeria__capa"
       cor={assunto.cor}
       placas={
         <Selo icone={Flag}>
@@ -778,17 +779,21 @@ function BarraDeProcurar({
           onMudar={procurar.setBusca}
         />
       ) : null}
-      {filtros.map(({ id, rotulo, opcoes }) => (
-        <Filtro
-          key={id}
-          rotulo={rotulo}
-          opcoes={opcoes}
-          aberta={procurar.escolhas[id] ?? opcoes[0]?.id ?? ''}
-          onAbrir={(opcao) => procurar.escolher(id, opcao)}
-        />
-      ))}
       {ordem.length ? (
         <Filtro rotulo="Ordem" opcoes={ordem} aberta={procurar.ordem} onAbrir={procurar.setOrdem} />
+      ) : null}
+      {filtros.length ? (
+        <div className="kz-galeria__filtros">
+          {filtros.map(({ id, rotulo, opcoes }) => (
+            <Filtro
+              key={id}
+              rotulo={rotulo}
+              opcoes={opcoes}
+              aberta={procurar.escolhas[id] ?? opcoes[0]?.id ?? ''}
+              onAbrir={(opcao) => procurar.escolher(id, opcao)}
+            />
+          ))}
+        </div>
       ) : null}
       {aoLado}
     </div>

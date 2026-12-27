@@ -32,7 +32,13 @@ export default async function CoursePage({
   searchParams: Promise<{ de?: string }>
 }) {
   const [{ slug }, { de }] = await Promise.all([params, searchParams])
-  const { status, body: course } = await getMyCourse(slug)
+  // O contexto já é lido na moldura. Só a consulta da trilha e dos blocos usa o curso.
+  const [{ status, body: course }, plataforma, preferencias, session] = await Promise.all([
+    getMyCourse(slug),
+    getKidsPlatformContext(),
+    getPlatformPreferences(),
+    getSession(),
+  ])
   if (status === 404 || status === 403) notFound()
   if (status !== 200 || !course) throw new Error('Falha ao carregar o curso')
   if (course.viewMode === 'content_preview')
@@ -43,20 +49,18 @@ export default async function CoursePage({
     )
   if (course.viewMode !== 'study') throw new Error('Resposta de curso inválida.')
 
-  const [plataforma, preferencias, session, naTrilha] = await Promise.all([
-    getKidsPlatformContext(),
-    getPlatformPreferences(),
-    getSession(),
-    lugarNaTrilha(de, course.slug),
-  ])
   if (!session) throw new Error('Sessão indisponível. Abra a página novamente.')
   // Sem faixa conhecida, a tela é a do meio.
   const faixa = plataforma.presentationBand ?? 'construtor'
   const voltar = resolveCourseBack(de)
-  const [partes, relembrar, noMural] = await Promise.all([
+  const posicao = lugarNaTrilha(de, course.slug)
+  const [partes, relembrar, naTrilha, noMural] = await Promise.all([
     partesDaAulaDeAgora(faixa, course),
     trilhasParaRelembrar(faixa),
-    noMuralDoCurso({ course, faixa, voltar, areaSlug: naTrilha?.areaSlug ?? null }),
+    posicao,
+    posicao.then((lugar) =>
+      noMuralDoCurso({ course, faixa, voltar, areaSlug: lugar?.areaSlug ?? null }),
+    ),
   ])
   return (
     <KidsBand tone="creme" innerClassName="flex flex-col gap-(--fx-vao)">

@@ -1,0 +1,562 @@
+{
+  "versao": 1,
+  "cenario": "clube-sala",
+  "esperaViva": true,
+  "atores": [
+    {
+      "id": "helena",
+      "x": 229,
+      "y": 147,
+      "escala": 1.14
+    },
+    {
+      "id": "debinha-crianca",
+      "x": 1590,
+      "y": 217,
+      "escala": 1.09,
+      "de": "a debinha pôs"
+    }
+  ],
+  "pecas": [
+    {
+      "arte": "clube-detetive-chance-saco",
+      "id": "saco",
+      "x": 528,
+      "y": 104,
+      "escala": 3.6,
+      "de": "a debinha pôs",
+      "ate": "é como olhar"
+    },
+    {
+      "arte": "clube-detetive-chance-bola-am",
+      "id": "sorteio-0",
+      "x": 756.0,
+      "y": 409.0,
+      "escala": 1.68,
+      "de": "a debinha pôs",
+      "ate": "é como olhar",
+      "mover": [
+        {
+          "em": "misturar bem",
+          "x": 986,
+          "y": 409,
+          "duracao": 0.53,
+          "arco": 64
+        },
+        {
+          "em": {
+            "fala": "misturar bem",
+            "offset": 0.56,
+            "vez": 1,
+            "fim": false
+          },
+          "x": 756,
+          "y": 409,
+          "duracao": 0.57,
+          "arco": -32
+        },
+        {
+          "em": "misturar de novo",
+          "x": 986,
+          "y": 409,
+          "duracao": 0.61,
+          "arco": 52
+        }
+      ],
+      "frente": true
+    },
+    {
+      "arte": "clube-detetive-chance-bola-am",
+      "id": "sorteio-1",
+      "x": 986.0,
+      "y": 409.0,
+      "escala": 1.68,
+      "de": "a debinha pôs",
+      "ate": "é como olhar",
+      "mover": [
+        {
+          "em": "misturar bem",
+          "x": 756,
+          "y": 639,
+          "duracao": 0.53,
+          "arco": 64
+        },
+        {
+          "em": {
+            "fala": "misturar bem",
+            "offset": 0.56,
+            "vez": 1,
+            "fim": false
+          },
+          "x": 986,
+          "y": 409,
+          "duracao": 0.57,
+          "arco": -32
+        },
+        {
+          "em": "misturar de novo",
+          "x": 756,
+          "y": 639,
+          "duracao": 0.61,
+          "arco": 52
+        }
+      ],
+      "frente": true
+    },
+    {
+      "arte": "clube-detetive-chance-bola-am",
+      "id": "sorteio-2",
+      "x": 756.0,
+      "y": 639.0,
+      "escala": 1.68,
+      "de": "a debinha pôs",
+      "ate": "é como olhar",
+      "mover": [
+        {
+          "em": "misturar bem",
+          "x": 986,
+          "y": 639,
+          "duracao": 0.53,
+          "arco": 64
+        },
+        {
+          "em": {
+            "fala": "misturar bem",
+            "offset": 0.56,
+            "vez": 1,
+            "fim": false
+          },
+          "x": 756,
+          "y": 639,
+          "duracao": 0.57,
+          "arco": -32
+        },
+        {
+          "em": "misturar de novo",
+          "x": 986,
+          "y": 639,
+          "duracao": 0.61,
+          "arco": 52
+        }
+      ],
+      "frente": true
+    },
+    {
+      "arte": "clube-detetive-chance-bola-az",
+      "id": "sorteio-3",
+      "x": 986.0,
+      "y": 639.0,
+      "escala": 1.68,
+      "de": "a debinha pôs",
+      "ate": "é como olhar",
+      "mover": [
+        {
+          "em": "misturar bem",
+          "x": 756,
+          "y": 409,
+          "duracao": 0.53,
+          "arco": 64
+        },
+        {
+          "em": {
+            "fala": "misturar bem",
+            "offset": 0.56,
+            "vez": 1,
+            "fim": false
+          },
+          "x": 986,
+          "y": 639,
+          "duracao": 0.57,
+          "arco": -32
+        },
+        {
+          "em": {
+            "fala": "debinha tirou",
+            "offset": 0.29,
+            "vez": 1,
+            "fim": false
+          },
+          "x": 1272,
+          "y": 400,
+          "duracao": 0.71,
+          "arco": 163
+        },
+        {
+          "em": "vou devolver",
+          "x": 986,
+          "y": 639,
+          "duracao": 1.13,
+          "arco": 214
+        },
+        {
+          "em": "misturar de novo",
+          "x": 756,
+          "y": 409,
+          "duracao": 0.61,
+          "arco": 52
+        }
+      ],
+      "frente": true
+    },
+    {
+      "arte": "clube-detetive-chance-bola-am",
+      "id": "opcao-0",
+      "x": 298.0,
+      "y": 487.0,
+      "escala": 1.68,
+      "de": "amarela ou azul",
+      "ate": "olhe quantas"
+    },
+    {
+      "arte": "clube-detetive-chance-bola-az",
+      "id": "opcao-1",
+      "x": 1444.0,
+      "y": 487.0,
+      "escala": 1.68,
+      "de": {
+        "fala": "amarela ou azul",
+        "offset": 0.8,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": "olhe quantas"
+    },
+    {
+      "arte": "clube-detetive-chance-conta-0",
+      "id": "conta-0",
+      "x": 740,
+      "y": 393,
+      "escala": 1,
+      "de": {
+        "fala": "uma duas",
+        "offset": 0,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": "vamos ver o"
+    },
+    {
+      "arte": "clube-detetive-chance-conta-1",
+      "id": "conta-1",
+      "x": 970,
+      "y": 393,
+      "escala": 1,
+      "de": "duas três",
+      "ate": "vamos ver o"
+    },
+    {
+      "arte": "clube-detetive-chance-conta-2",
+      "id": "conta-2",
+      "x": 740,
+      "y": 623,
+      "escala": 1,
+      "de": {
+        "fala": "duas três",
+        "offset": 0.76,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": "vamos ver o"
+    },
+    {
+      "arte": "clube-detetive-chance-conta-3",
+      "id": "conta-3",
+      "x": 970,
+      "y": 623,
+      "escala": 1,
+      "de": "uma só",
+      "ate": "vamos ver o"
+    },
+    {
+      "arte": "clube-detetive-chance-ceu",
+      "id": "ceu",
+      "x": 487,
+      "y": 161,
+      "escala": 1,
+      "de": "é como olhar",
+      "ate": "voltando ao saco"
+    },
+    {
+      "arte": "clube-detetive-chance-saco",
+      "id": "quatro",
+      "x": 528,
+      "y": 104,
+      "escala": 3.6,
+      "de": "voltando ao saco"
+    },
+    {
+      "arte": "clube-detetive-chance-bola-az",
+      "id": "contar-0",
+      "x": 756.0,
+      "y": 409.0,
+      "escala": 1.68,
+      "de": "voltando ao saco"
+    },
+    {
+      "arte": "clube-detetive-chance-bola-am",
+      "id": "contar-1",
+      "x": 986.0,
+      "y": 409.0,
+      "escala": 1.68,
+      "de": "voltando ao saco"
+    },
+    {
+      "arte": "clube-detetive-chance-retorno-1",
+      "id": "retorno-1",
+      "x": 970,
+      "y": 393,
+      "escala": 1,
+      "de": {
+        "fala": "três amarelas",
+        "offset": 0,
+        "vez": 2,
+        "fim": false
+      }
+    },
+    {
+      "arte": "clube-detetive-chance-bola-am",
+      "id": "contar-2",
+      "x": 756.0,
+      "y": 639.0,
+      "escala": 1.68,
+      "de": "voltando ao saco"
+    },
+    {
+      "arte": "clube-detetive-chance-retorno-2",
+      "id": "retorno-2",
+      "x": 740,
+      "y": 623,
+      "escala": 1,
+      "de": {
+        "fala": "três amarelas",
+        "offset": 0,
+        "vez": 2,
+        "fim": false
+      }
+    },
+    {
+      "arte": "clube-detetive-chance-bola-am",
+      "id": "contar-3",
+      "x": 986.0,
+      "y": 639.0,
+      "escala": 1.68,
+      "de": "voltando ao saco"
+    },
+    {
+      "arte": "clube-detetive-chance-retorno-3",
+      "id": "retorno-3",
+      "x": 970,
+      "y": 623,
+      "escala": 1,
+      "de": {
+        "fala": "três amarelas",
+        "offset": 0,
+        "vez": 2,
+        "fim": false
+      }
+    }
+  ],
+  "camera": [
+    {
+      "alvo": "helena",
+      "plano": "medio-da-professora",
+      "zoom": 2.22,
+      "centroX": 951,
+      "centroY": 307,
+      "entradaS": 0,
+      "saidaS": 0,
+      "ate": "a debinha pôs",
+      "compor": [
+        {
+          "ids": ["helena"],
+          "dx": 722,
+          "dy": -66,
+          "escala": 1
+        }
+      ]
+    },
+    {
+      "alvo": "saco",
+      "plano": "detalhe",
+      "zoom": 1.16,
+      "centroX": 960,
+      "centroY": 519,
+      "entradaS": 0,
+      "saidaS": 0,
+      "de": "vamos conferir as",
+      "ate": "vamos ver o",
+      "compor": [
+        {
+          "ids": ["helena", "debinha-crianca"],
+          "ocultar": true,
+          "firme": true
+        }
+      ]
+    }
+  ],
+  "gestos": [
+    {
+      "ator": "debinha-crianca",
+      "em": "ela vai misturar",
+      "pose": "apresentar",
+      "segundos": 2.71,
+      "alvo": "saco"
+    },
+    {
+      "ator": "helena",
+      "em": "que cor tem",
+      "pose": "escuta",
+      "segundos": 4.82,
+      "junto": true
+    },
+    {
+      "ator": "debinha-crianca",
+      "em": "que cor tem",
+      "pose": "pensar",
+      "segundos": 4.82,
+      "junto": true
+    },
+    {
+      "ator": "debinha-crianca",
+      "em": {
+        "fala": "vamos ver",
+        "offset": 1.26,
+        "vez": 1,
+        "fim": false
+      },
+      "pose": "e-agora",
+      "segundos": 9.17
+    },
+    {
+      "ator": "helena",
+      "em": "eu tirei",
+      "pose": "escuta",
+      "segundos": 1.45
+    },
+    {
+      "ator": "helena",
+      "em": "que surpresa",
+      "pose": "surpresa",
+      "segundos": 1.19
+    },
+    {
+      "ator": "helena",
+      "em": "mais chance não",
+      "pose": "pensar",
+      "segundos": 1.99
+    },
+    {
+      "ator": "helena",
+      "em": "o céu cheio",
+      "pose": "apresentar",
+      "segundos": 2.34,
+      "alvo": "ceu"
+    },
+    {
+      "ator": "debinha-crianca",
+      "em": "mas pode não",
+      "pose": "pensar",
+      "segundos": 1.8
+    },
+    {
+      "ator": "helena",
+      "em": "mostre nos dedos",
+      "pose": "escuta",
+      "segundos": 6.58,
+      "junto": true
+    },
+    {
+      "ator": "debinha-crianca",
+      "em": {
+        "fala": "estão lá dentro",
+        "offset": -0.27,
+        "vez": 1,
+        "fim": false
+      },
+      "pose": "mostrar-tres",
+      "segundos": 4.92,
+      "junto": true
+    }
+  ],
+  "situacoes": [
+    {
+      "acao": "Reunir as quatro bolas.",
+      "ilustracao": "saco"
+    },
+    {
+      "acao": "Ver duas possibilidades.",
+      "ilustracao": "opcao-1"
+    },
+    {
+      "acao": "Contar as amarelas.",
+      "ilustracao": "conta-2"
+    },
+    {
+      "acao": "Acompanhar a bola que sai do saco e volta.",
+      "ilustracao": "sorteio-3"
+    },
+    {
+      "acao": "Comparar chance de chuva e certeza.",
+      "ilustracao": "ceu"
+    },
+    {
+      "acao": "Contar nos dedos com Debinha.",
+      "ilustracao": "quatro"
+    }
+  ],
+  "dialogos": [
+    {
+      "ator": "debinha-crianca",
+      "fala": "Eu tirei a azul!",
+      "tomada": "fala-debinha-exp-mat-30",
+      "retiming": [[0, 0], [0.57, 0.56], [0.6, 0.62], [1.19, 0.67], [1.38, 1.42], [1.68, 1.68]]
+    }
+  ],
+  "som": {
+    "ambiente": "jardim",
+    "volume": 0.38,
+    "efeitos": [
+      {
+        "em": {
+          "fala": "uma duas",
+          "offset": 0,
+          "vez": 1,
+          "fim": false
+        },
+        "efeito": "madeira",
+        "volume": 0.11
+      },
+      {
+        "em": "duas três",
+        "efeito": "madeira",
+        "volume": 0.11
+      },
+      {
+        "em": {
+          "fala": "duas três",
+          "offset": 0.76,
+          "vez": 1,
+          "fim": false
+        },
+        "efeito": "madeira",
+        "volume": 0.11
+      },
+      {
+        "em": "uma só",
+        "efeito": "madeira",
+        "volume": 0.11
+      }
+    ]
+  },
+  "tratamentoVoz": {
+    "sha256": "a8b61c7721f8286d0381f361dd20742c11b37cfcbf4e3e657e9d2c4da4089e10",
+    "tempos": [
+      [33.49, 33.49],
+      [33.6, 33.72],
+      [34.33, 33.76],
+      [34.56, 34.55],
+      [34.6, 34.72],
+      [34.86, 34.86]
+    ]
+  }
+}

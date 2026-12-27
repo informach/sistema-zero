@@ -30,7 +30,7 @@
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
-                "prompt": "Separe as figuras pela quantidade de lados.",
+                "prompt": "Toque na figura e depois em 3 lados ou 4 lados.",
                 "hints": [
                   "Passe o dedo em volta e conte os lados.",
                   "Lados paralelos são como trilhos: nunca se encontram."
@@ -67,7 +67,7 @@
                       }
                     ]
                   },
-                  "depois": "Qual tem só um par de lados paralelos?",
+                  "depois": "Qual figura tem só um par de lados paralelos?",
                   "cartas": ["trapézio", "paralelogramo", "retângulo"]
                 },
                 "solution": {
@@ -86,13 +86,13 @@
             {
               "key": "outro-caso",
               "title": "Agora outro caso",
-              "rever": "No vídeo: figuras iguais em lados e cantos são congruentes.",
+              "rever": "No vídeo: mesmo formato e mesmo tamanho. Dizemos que as figuras são congruentes.",
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
-                "prompt": "Copie a figura azul 4 casas para a direita, sem mudar nada nela.",
+                "prompt": "Copie a figura azul 4 casas para a direita. Toque para pintar ou apagar.",
                 "hints": [
-                  "Escolha uma casa azul e conte 4 para a direita. Faça o mesmo com as outras.",
+                  "Comece na casa azul de cima. A casa branca ao lado é a primeira. Conte até 4 e pinte só a quarta.",
                   "O tamanho e os cantos continuam iguais."
                 ],
                 "config": {
@@ -105,7 +105,7 @@
                     "modelo": [1, 9, 17, 18],
                     "desloca": [4, 0]
                   },
-                  "depois": "As duas têm lados e cantos iguais. Como se chamam?",
+                  "depois": "As duas figuras têm o mesmo formato e tamanho. Como se chamam?",
                   "cartas": ["congruentes", "paralelas"]
                 },
                 "solution": {
