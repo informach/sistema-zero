@@ -1,0 +1,114 @@
+name: Validar as sete faixas incluindo o Three.js fixado pelo Estúdio
+on:
+  push:
+    branches: ['ops/catalogo-staging-20dez']
+    paths: ['.github/workflows/catalogo-staging-20dez.yml']
+permissions:
+  contents: read
+concurrency:
+  group: kids-cobertura-com-three-28
+  cancel-in-progress: false
+jobs:
+  catalogo:
+    if: github.actor_id == '25484941' && github.actor == github.triggering_actor && github.repository == 'informach/sistema-zero' && github.ref == 'refs/heads/ops/catalogo-staging-20dez' && github.run_attempt == 1 && github.event.before == 'a810390d8e1e0d367e0c0af648e3507abf28b938'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 22
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          ref: a4826145b57a67a43839ef4a0aeb847acf99b605
+          persist-credentials: false
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: '1.3.11'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - run: bun install --frozen-lockfile
+      - name: Preparar o Chromium
+        working-directory: packages/community-kids
+        run: bunx playwright install --with-deps chromium
+      - name: Abrir os exercícios no player do Kids sem alterar progresso
+        working-directory: packages/community-kids
+        run: |
+          git grep -nE 'SZGame3D\\?\.|SZGame3D\[|SZGame3D\(' -- ../studio/src/runtime ../studio/src/components/preview ../studio/src/official-extensions/game-2d | cut -c1-168 | head -45 | sed 's/^/GAME28 /' || true
+          node --input-type=module <<'NODE'
+          import fs from 'node:fs'
+          const client='e2e-scenes/fixtures/faca-voce-client.tsx'
+          let code=fs.readFileSync(client,'utf8').replace('function FacaVoceFixture() {','function FacaVoceFixture({content: item=content,faixa: band=faixa}={}) {')
+          const start=code.indexOf('function FacaVoceFixture(')
+          const stop=code.indexOf('createRoot(root).render(')
+          code=code.slice(0,start)+code.slice(start,stop).replace('bandVisual(faixa)','bandVisual(band)').replace('publicInteractiveBlock(content)','publicInteractiveBlock(item)').replace('previewContent={content}','previewContent={item}')+'const app = createRoot(root)\n'+code.slice(stop).replace('createRoot(root).render(','app.render(')
+          fs.writeFileSync(client,code)
+          NODE
+          cat >> e2e-scenes/fixtures/faca-voce-client.tsx <<'ADAPTER'
+          import {flushSync} from 'react-dom'
+          window.mountLesson=(item,band,key)=>{
+            flushSync(()=>app.render(<PecasDoKids><LessonCopyProvider value={KIDS_LESSON_COPY}><FacaVoceFixture key={key} content={item} faixa={band}/></LessonCopyProvider></PecasDoKids>))
+          }
+          ADAPTER
+          cat > e2e-scenes/praticas28.spec.ts <<'SPEC'
+          import {expect,test} from '@playwright/test'
+          import {readFileSync,globSync} from 'node:fs'
+          test('renderização de cada exercício das sete faixas',async({browser})=>{
+            test.setTimeout(300000)
+            const dir='../../docs/aulas-interativas'
+            const all=globSync('**/*.manifesto.json',{cwd:dir}).sort()
+            let fail=0,opened=0
+            for(const band of ['faisca','explorador','construtor','inventor','arquiteto','visionario','realizador']){
+              const width=['faisca','explorador','construtor'].includes(band)?390:1280
+              const page=await browser.newPage({viewport:{width,height:840},hasTouch:true})
+              const errors=[]
+              page.on('pageerror',e=>errors.push((e.stack??e.message).slice(0,510)))
+              page.on('requestfailed',r=>{const u=new URL(r.url()); if(u.hostname==='esm.sh')console.log('MODULO28',u.pathname,r.failure()?.errorText)})
+              await page.route('**/*',route=>{
+                const u=new URL(route.request().url())
+                if(u.hostname==='127.0.0.1'||(u.origin==='https://esm.sh'&&(u.pathname==='/three@0.184.0'||u.pathname.startsWith('/three@0.184.0/'))))return route.continue()
+                return route.abort()
+              })
+              await page.goto('/faca-voce')
+              await page.waitForFunction(()=>typeof window.mountLesson==='function')
+              const times=[],kinds={}
+              let missed=0
+              for(const file of all.filter(p=>p.split('/')[0]===band)){
+                const lesson=JSON.parse(readFileSync(dir+'/'+file,'utf8'))
+                for(const {content:item} of lesson.blocks??[]){
+                  if(item?.kind!=='interactive')continue
+                  kinds[item.activity.type]=(kinds[item.activity.type]??0)+1
+                  const key=++opened
+                  const result=await page.evaluate(async ({item,band,key})=>{
+                    const t=performance.now()
+                    try{window.mountLesson(item,band,key)}catch(e){return {ok:false,error:e.message.slice(0,110)}}
+                    await new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r)))
+                    const mount=Math.round(performance.now()-t)
+                    if(item.activity.type==='project-play'&&!item.activity.project.installedExtensions.some(e=>e.id==='game-3d'))await new Promise(r=>setTimeout(r,550))
+                    const body=document.querySelector('.sz-lesson-block')
+                    const ok=Boolean(body && body.getBoundingClientRect().height>0 && body.querySelector('button,canvas,svg,input,iframe,textarea,[role="button"]'))
+                    return {ok,ms:mount,length:body?.textContent?.length}
+                  },{item,band,key})
+                  if(item.activity.type==='project-play'&&item.activity.project.installedExtensions.some(e=>e.id==='game-3d')){
+                    let ready=false
+                    for(let i=0;i<70&&!ready;i++){
+                      await page.waitForTimeout(150)
+                      ready=(await Promise.all(page.frames().slice(1).map(f=>f.evaluate(()=>Boolean(window.SZGame3D&&document.querySelector('canvas'))).catch(()=>false)))).some(Boolean)
+                    }
+                    if(!ready)errors.push('quadro 3D sem motor ou sem canvas')
+                  }
+                  if(item.activity.type==='project-play'&&band==='construtor'){
+                    console.log('JOGO28',file,item.activity.project.installedExtensions,JSON.stringify(await page.frames().slice(1).map(f=>f.evaluate(()=>({game:typeof window.SZGame3D,game2:typeof window.SZGame2D,canvas:document.querySelectorAll('canvas').length,failed:document.body.innerText?.includes('não deu')})).catch(()=>null)).reduce(async(a,p)=>[...await a,await p],Promise.resolve([]))))
+                  }
+                  if(!result.ok||errors.length){
+                    if(missed<14)console.log('FALHA28',file,JSON.stringify(result),JSON.stringify(errors.slice(0,2)))
+                    fail++;missed++;errors.length=0
+                  }else times.push(result.ms)
+                }
+              }
+              times.sort((a,b)=>a-b)
+              console.log('PRATICAS28',JSON.stringify({band,width,kinds,abriram:times.length,missed,mediana:times[Math.floor(times.length/2)],p95:times[Math.floor(times.length*.95)]}))
+              await page.close()
+            }
+            expect(opened).toBeGreaterThan(500)
+            expect(fail).toBe(0)
+          })
+          SPEC
+          bun run e2e:scenes 'praticas28.spec.ts'
