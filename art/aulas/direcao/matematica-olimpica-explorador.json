@@ -9685,7 +9685,7 @@
       "clipe": "video-23-ideia",
       "aula": 23,
       "titulo": "O mesmo tanto para cada um",
-      "duracaoEstimadaS": 62,
+      "duracaoEstimadaS": 99,
       "elenco": ["helena", "debinha-crianca"],
       "figurino": {
         "helena": "helena-aula",
@@ -9695,25 +9695,25 @@
       "objetos": ["biscoito", "prato", "numeral-grande", "sinal-de-dividir", "analogia-cartas"],
       "planos": [
         {
-          "ancora": "A Debinha quer pôr quinze biscoitos em três pratos, sem que um tenha mais que o outro.",
+          "ancora": "Oi!",
           "plano": "conjunto",
           "alvo": "cena",
           "transicao": "continuidade"
         },
         {
-          "ancora": "Um para cada prato, e de novo, até acabar.",
+          "ancora": "Eu coloco um no primeiro prato, um no segundo e um no terceiro.",
           "plano": "detalhe",
           "alvo": "biscoitos",
           "transicao": "continuidade"
         },
         {
-          "ancora": "É como dar as cartas de um jogo: uma para cada, até o monte acabar.",
+          "ancora": "É como dar as cartas de um jogo.",
           "plano": "proximo",
           "alvo": "quadro-analogia",
           "transicao": "continuidade"
         },
         {
-          "ancora": "Mostre nos dedos quantos biscoitos ficaram em cada prato.",
+          "ancora": "Volte aos biscoitos. Olhe um prato só. Mostre nos dedos quantos biscoitos ficaram nesse prato.",
           "plano": "conjunto",
           "alvo": "pratos",
           "transicao": "continuidade"
@@ -9721,19 +9721,19 @@
       ],
       "eventos": [
         {
-          "ancora": "A Debinha quer pôr quinze biscoitos em três pratos, sem que um tenha mais que o outro.",
+          "ancora": "Oi!",
           "alvo": "cena",
           "mecanismo": "aparecer",
           "detalhe": "Debinha à mesa com quinze biscoitos e três pratos vazios. Helena à esquerda."
         },
         {
-          "ancora": "A Debinha quer pôr quinze biscoitos em três pratos, sem que um tenha mais que o outro.",
+          "ancora": "Oi!",
           "alvo": "helena",
           "pose": "apresentar",
           "expressao": "curiosa"
         },
         {
-          "ancora": "A Debinha quer pôr quinze biscoitos em três pratos, sem que um tenha mais que o outro.",
+          "ancora": "Oi!",
           "alvo": "debinha-crianca",
           "pose": "sentado"
         },
@@ -9757,18 +9757,17 @@
           "pose": "pensar"
         },
         {
-          "ancora": "Um para cada prato, e de novo, até acabar.",
+          "ancora": "Eu coloco um no primeiro prato, um no segundo e um no terceiro.",
           "alvo": "biscoitos",
           "mecanismo": "mover",
           "detalhe": "Os biscoitos vão um a um aos pratos, volta por volta, até a mesa ficar vazia.",
           "manterOrigemVisivel": true
         },
         {
-          "ancora": "Cinco em cada prato.",
+          "ancora": "Cinco em cada prato!",
           "alvo": "pratos",
           "mecanismo": "aparecer",
-          "detalhe": "O 5 aparece em cada prato; embaixo, 15 ÷ 3 = 5.",
-          "ocorrencia": 1
+          "detalhe": "O 5 aparece em cada prato; embaixo, 15 ÷ 3 = 5."
         },
         {
           "ancora": "Repartir é dar o mesmo tanto para cada um.",
@@ -9777,31 +9776,31 @@
           "detalhe": "Um dos três pratos ganha contorno."
         },
         {
-          "ancora": "O vezes confere: três pratos de cinco juntam quinze de novo.",
+          "ancora": "Vamos conferir?",
           "alvo": "pratos",
           "mecanismo": "separar-juntar",
           "detalhe": "Os três pratos se juntam; ao lado, 3 × 5 = 15."
         },
         {
-          "ancora": "E se fossem dezesseis biscoitos?",
+          "ancora": "Olha, chegou mais um biscoito!",
           "alvo": "biscoito-que-sobra",
           "mecanismo": "contorno",
           "detalhe": "Um biscoito a mais aparece ao lado dos três pratos e fica de fora, com contorno."
         },
         {
-          "ancora": "É como dar as cartas de um jogo: uma para cada, até o monte acabar.",
+          "ancora": "É como dar as cartas de um jogo.",
           "alvo": "quadro-analogia",
           "mecanismo": "analogia",
           "detalhe": "Desenho de 2 a 3 s: cartas indo, uma a uma, para três lugares na mesa."
         },
         {
-          "ancora": "É como dar as cartas de um jogo: uma para cada, até o monte acabar.",
+          "ancora": "É como dar as cartas de um jogo.",
           "alvo": "helena",
           "pose": "repouso",
           "expressao": "satisfeita"
         },
         {
-          "ancora": "Mostre nos dedos quantos biscoitos ficaram em cada prato.",
+          "ancora": "Volte aos biscoitos. Olhe um prato só. Mostre nos dedos quantos biscoitos ficaram nesse prato.",
           "alvo": "helena",
           "pose": "escuta",
           "expressao": "atencao",
@@ -9816,7 +9815,7 @@
           }
         },
         {
-          "ancora": "Mostre nos dedos quantos biscoitos ficaram em cada prato.",
+          "ancora": "Volte aos biscoitos. Olhe um prato só. Mostre nos dedos quantos biscoitos ficaram nesse prato.",
           "alvo": "debinha-crianca",
           "pose": "contar-dedos",
           "expressao": "satisfeita",
@@ -9832,7 +9831,7 @@
       "clipe": "video-23-aplicar",
       "aula": 23,
       "titulo": "Metade, dobro e triplo",
-      "duracaoEstimadaS": 61,
+      "duracaoEstimadaS": 157,
       "elenco": ["helena", "dede-crianca", "zappy"],
       "figurino": {
         "helena": "helena-aula",
@@ -9842,7 +9841,7 @@
       "objetos": ["carrinho-de-brinquedo", "caixa-de-brinquedo", "numeral-grande", "maca", "prato"],
       "planos": [
         {
-          "ancora": "Repartir em três partes iguais dá a terça parte.",
+          "ancora": "Lembra dos quinze biscoitos?",
           "plano": "medio-da-professora",
           "alvo": "ideia-da-parte-1",
           "transicao": "continuidade"
@@ -9854,7 +9853,7 @@
           "transicao": "continuidade"
         },
         {
-          "ancora": "Metade é repartir em duas partes iguais: quatro para cá, quatro para lá.",
+          "ancora": "Para achar a metade, faço dois grupos iguais.",
           "plano": "detalhe",
           "alvo": "carrinhos",
           "transicao": "continuidade"
@@ -9866,7 +9865,7 @@
           "transicao": "continuidade"
         },
         {
-          "ancora": "É o contrário, Zappy: o dobro de oito são oito e mais oito, dezesseis.",
+          "ancora": "Para achar o dobro, a gente junta, Zappy.",
           "plano": "detalhe",
           "alvo": "grupos-de-oito",
           "transicao": "continuidade"
@@ -9878,33 +9877,39 @@
           "transicao": "corte"
         },
         {
-          "ancora": "E você também pode inventar um problema para a conta: diga o total e quem vai repartir igual.",
+          "ancora": "Você também pode inventar um problema para a conta.",
           "plano": "detalhe",
           "alvo": "historia-da-conta",
           "transicao": "continuidade"
         },
         {
-          "ancora": "Agora é a sua vez: reparta doze maçãs em três pratos iguais.",
+          "ancora": "No jogo, divida doze maçãs entre três pratos.",
           "plano": "medio-da-professora",
           "alvo": "palco-do-jogo",
           "transicao": "continuidade"
         },
         {
-          "ancora": "Quantas maçãs vão ficar em cada prato?",
-          "plano": "conjunto",
+          "ancora": "Olhe o botão mais um para cada.",
+          "plano": "detalhe",
           "alvo": "pratos",
+          "transicao": "continuidade"
+        },
+        {
+          "ancora": "Qual número mostra quantos amigos vão receber? O vinte ou o quatro?",
+          "plano": "conjunto",
+          "alvo": "amigos",
           "transicao": "continuidade"
         }
       ],
       "eventos": [
         {
-          "ancora": "Repartir em três partes iguais dá a terça parte.",
+          "ancora": "Lembra dos quinze biscoitos?",
           "alvo": "ideia-da-parte-1",
           "mecanismo": "aparecer",
           "detalhe": "O desenho da ideia da parte 1, pequeno, ao lado da Helena."
         },
         {
-          "ancora": "Repartir em três partes iguais dá a terça parte.",
+          "ancora": "Lembra dos quinze biscoitos?",
           "alvo": "helena",
           "pose": "apresentar",
           "expressao": "satisfeita"
@@ -9946,7 +9951,7 @@
           "pose": "pensar"
         },
         {
-          "ancora": "Metade é repartir em duas partes iguais: quatro para cá, quatro para lá.",
+          "ancora": "Para achar a metade, faço dois grupos iguais.",
           "alvo": "carrinhos",
           "mecanismo": "separar-juntar",
           "detalhe": "Os oito carrinhos se separam em dois grupos de quatro."
@@ -9957,14 +9962,14 @@
           "pose": "falando"
         },
         {
-          "ancora": "É o contrário, Zappy: o dobro de oito são oito e mais oito, dezesseis.",
+          "ancora": "Para achar o dobro, a gente junta, Zappy.",
           "alvo": "grupos-de-oito",
           "mecanismo": "copiar",
           "detalhe": "Um segundo grupo de oito aparece ao lado, com o 16; depois um terceiro, com o 24.",
           "manterOrigemVisivel": true
         },
         {
-          "ancora": "É o contrário, Zappy: o dobro de oito são oito e mais oito, dezesseis.",
+          "ancora": "Para achar o dobro, a gente junta, Zappy.",
           "alvo": "zappy",
           "pose": "celebrando"
         },
@@ -9975,25 +9980,56 @@
           "detalhe": "Lado a lado: oito virando quatro e quatro; oito e oito virando dezesseis."
         },
         {
-          "ancora": "E você também pode inventar um problema para a conta: diga o total e quem vai repartir igual.",
+          "ancora": "Você também pode inventar um problema para a conta.",
           "alvo": "historia-da-conta",
           "mecanismo": "aparecer",
           "detalhe": "A conta 8 ÷ 2 vira a história dos carrinhos repartidos em dois grupos."
         },
         {
-          "ancora": "Agora é a sua vez: reparta doze maçãs em três pratos iguais.",
+          "ancora": "No jogo, divida doze maçãs entre três pratos.",
           "alvo": "palco-do-jogo",
           "mecanismo": "troca-estado",
-          "detalhe": "Fusão para o palco do jogo da aula 23: doze maçãs e três pratos vazios."
+          "detalhe": "Fusão para o palco do jogo da aula 23: doze maçãs e três pratos com o sinal de mais."
         },
         {
-          "ancora": "Agora é a sua vez: reparta doze maçãs em três pratos iguais.",
+          "ancora": "No jogo, divida doze maçãs entre três pratos.",
           "alvo": "helena",
           "pose": "apresentar",
           "expressao": "curiosa"
         },
         {
-          "ancora": "Quantas maçãs vão ficar em cada prato?",
+          "ancora": "Olhe o botão mais um para cada.",
+          "alvo": "pratos",
+          "mecanismo": "troca-estado",
+          "detalhe": "Distribuir, mostrar o erro, tirar uma e completar o prato com menos."
+        },
+        {
+          "ancora": "Quando acabarem as maçãs e os pratos estiverem iguais, toque em Conferir.",
+          "alvo": "terca",
+          "mecanismo": "contorno",
+          "detalhe": "Conferir a distribuição e destacar um prato."
+        },
+        {
+          "ancora": "Depois, divida as catorze estrelas em dois pratos iguais.",
+          "alvo": "dobro",
+          "mecanismo": "comparar",
+          "detalhe": "Mostrar a divisão em dois e comparar com dois grupos de catorze."
+        },
+        {
+          "ancora": "No desafio, monte o triplo de quatro.",
+          "alvo": "resto",
+          "mecanismo": "contar",
+          "detalhe": "Usar os dois controles. Mostrar as fileiras e a pergunta do resto.",
+          "manterOrigemVisivel": true
+        },
+        {
+          "ancora": "No final, crie uma história para vinte dividido por quatro.",
+          "alvo": "historia",
+          "mecanismo": "aparecer",
+          "detalhe": "Mostrar o início da história. Distinguir o total e os amigos."
+        },
+        {
+          "ancora": "Qual número mostra quantos amigos vão receber? O vinte ou o quatro?",
           "alvo": "helena",
           "pose": "escuta",
           "expressao": "curiosa",
@@ -10007,9 +10043,9 @@
           }
         }
       ],
-      "terminaEm": "as doze maçãs do jogo fora dos três pratos vazios",
+      "terminaEm": "o problema de vinte dividido por quatro, com o total para descobrir por amigo",
       "origem": "docs/aulas-interativas/explorador/matematica-olimpica/producao-flat2d/cenas.json",
-      "direcao": "as doze maçãs do jogo fora dos três pratos vazios",
+      "direcao": "o problema de vinte dividido por quatro, com o total para descobrir por amigo",
       "locutor": "helena"
     },
     {

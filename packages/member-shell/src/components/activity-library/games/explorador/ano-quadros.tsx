@@ -1281,26 +1281,59 @@ export function QuadroPartes({ q, v, travado, parado, marks, mudar }: PropsDoQua
       >
         <Monte q={q} n={resto} />
       </div>
-      <div className="flex flex-wrap justify-center gap-3">
+      <div className="flex w-full flex-wrap items-stretch justify-center gap-2">
         {v.map((n, i) => (
           <div
             // biome-ignore lint/suspicious/noArrayIndexKey: partes na ordem
             key={i}
-            className="flex w-36 flex-col items-center gap-2 p-2"
-            style={{ ...cartao, ...(marks.has(`parte-${i}`) ? { boxShadow: ANEL_ACESO } : {}) }}
+            className="@container flex min-w-0 max-w-40 flex-col items-center gap-2 p-1.5"
+            style={{
+              ...cartao,
+              width:
+                q.partes <= 3
+                  ? `calc((100% - ${8 * (q.partes - 1)}px)/${q.partes})`
+                  : 'min(9rem,46%)',
+              ...(marks.has(`parte-${i}`) ? { boxShadow: ANEL_ACESO } : {}),
+            }}
           >
             <button
               type="button"
               aria-label={`Pôr uma na parte ${i + 1} (tem ${n})`}
               disabled={travado || resto < 1}
               onClick={() => mudar(troca(v, i, n + 1))}
-              className="flex w-full cursor-pointer items-center justify-center border-0 p-1"
-              style={{ minHeight: 92, borderRadius: 16, background: COR.fundo3 }}
+              className="flex w-full cursor-pointer items-center justify-center border-0 p-1.5"
+              style={{
+                aspectRatio: '1',
+                minHeight: 70,
+                borderRadius: '50%',
+                background: COR.fundo3,
+                boxShadow: `inset 0 0 0 3px ${COR.azulLinha}, inset 0 0 0 7px white, inset 0 0 0 9px ${COR.azulLinha}`,
+              }}
             >
-              <Monte q={q} n={n} lado={n > 9 ? 24 : 30} />
+              {n === 0 ? (
+                <span aria-hidden="true" style={{ ...BALOO, fontSize: 34, color: COR.ilha }}>
+                  +
+                </span>
+              ) : (
+                <span className="flex w-[84%] flex-wrap justify-center" aria-hidden="true">
+                  {Array.from({ length: n }, (_, k) => (
+                    <FiguraDoAno
+                      // biome-ignore lint/suspicious/noArrayIndexKey: peças idênticas
+                      key={k}
+                      nome={q.figura}
+                      lado={36}
+                      style={{
+                        width: `min(38px, ${100 / Math.max(2, Math.ceil(Math.sqrt(q.total / q.partes)), Math.ceil(Math.sqrt(n)))}%)`,
+                        height: 'auto',
+                      }}
+                    />
+                  ))}
+                </span>
+              )}
             </button>
             {parado ? null : (
               <Botao
+                style={{ minWidth: 46, padding: '0 4px', minHeight: 46 }}
                 label={`Tirar uma da parte ${i + 1}`}
                 claro
                 disabled={travado || n < 1}

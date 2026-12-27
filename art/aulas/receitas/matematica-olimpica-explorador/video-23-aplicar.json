@@ -1,0 +1,2415 @@
+{
+  "versao": 1,
+  "cenario": "clube-sala",
+  "esperaViva": true,
+  "atores": [
+    {
+      "id": "helena",
+      "x": 229,
+      "y": 147,
+      "escala": 1.14
+    },
+    {
+      "id": "dede-crianca",
+      "x": 1674,
+      "y": 211,
+      "escala": 1.05,
+      "de": "o dedé tem"
+    },
+    {
+      "id": "zappy",
+      "x": 1460,
+      "y": 82,
+      "escala": 0.63,
+      "de": {
+        "fala": "e o dobro também",
+        "offset": -0.6,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": "olhe os oito"
+    }
+  ],
+  "pecas": [
+    {
+      "arte": "clube-detetive-repartir-prato",
+      "id": "relembre-prato-0",
+      "x": 449,
+      "y": 414,
+      "escala": 1,
+      "de": "a debinha dividiu",
+      "ate": "o dedé tem",
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-repartir-biscoito",
+      "id": "relembre-doce-0-0",
+      "x": 531,
+      "y": 461,
+      "escala": 0.79,
+      "de": "a debinha dividiu",
+      "ate": "o dedé tem",
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-repartir-biscoito",
+      "id": "relembre-doce-0-1",
+      "x": 619,
+      "y": 461,
+      "escala": 0.79,
+      "de": "a debinha dividiu",
+      "ate": "o dedé tem",
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-repartir-biscoito",
+      "id": "relembre-doce-0-2",
+      "x": 495,
+      "y": 546,
+      "escala": 0.79,
+      "de": "a debinha dividiu",
+      "ate": "o dedé tem",
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-repartir-biscoito",
+      "id": "relembre-doce-0-3",
+      "x": 655,
+      "y": 546,
+      "escala": 0.79,
+      "de": "a debinha dividiu",
+      "ate": "o dedé tem",
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-repartir-biscoito",
+      "id": "relembre-doce-0-4",
+      "x": 575,
+      "y": 608,
+      "escala": 0.79,
+      "de": "a debinha dividiu",
+      "ate": "o dedé tem",
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-repartir-prato",
+      "id": "relembre-prato-1",
+      "x": 799,
+      "y": 414,
+      "escala": 1,
+      "de": "a debinha dividiu",
+      "ate": "o dedé tem",
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-repartir-biscoito",
+      "id": "relembre-doce-1-0",
+      "x": 881,
+      "y": 461,
+      "escala": 0.79,
+      "de": "a debinha dividiu",
+      "ate": "o dedé tem",
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-repartir-biscoito",
+      "id": "relembre-doce-1-1",
+      "x": 969,
+      "y": 461,
+      "escala": 0.79,
+      "de": "a debinha dividiu",
+      "ate": "o dedé tem",
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-repartir-biscoito",
+      "id": "relembre-doce-1-2",
+      "x": 845,
+      "y": 546,
+      "escala": 0.79,
+      "de": "a debinha dividiu",
+      "ate": "o dedé tem",
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-repartir-biscoito",
+      "id": "relembre-doce-1-3",
+      "x": 1005,
+      "y": 546,
+      "escala": 0.79,
+      "de": "a debinha dividiu",
+      "ate": "o dedé tem",
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-repartir-biscoito",
+      "id": "relembre-doce-1-4",
+      "x": 925,
+      "y": 608,
+      "escala": 0.79,
+      "de": "a debinha dividiu",
+      "ate": "o dedé tem",
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-repartir-prato",
+      "id": "relembre-prato-2",
+      "x": 1149,
+      "y": 414,
+      "escala": 1,
+      "de": "a debinha dividiu",
+      "ate": "o dedé tem",
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-repartir-biscoito",
+      "id": "relembre-doce-2-0",
+      "x": 1231,
+      "y": 461,
+      "escala": 0.79,
+      "de": "a debinha dividiu",
+      "ate": "o dedé tem",
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-repartir-biscoito",
+      "id": "relembre-doce-2-1",
+      "x": 1319,
+      "y": 461,
+      "escala": 0.79,
+      "de": "a debinha dividiu",
+      "ate": "o dedé tem",
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-repartir-biscoito",
+      "id": "relembre-doce-2-2",
+      "x": 1195,
+      "y": 546,
+      "escala": 0.79,
+      "de": "a debinha dividiu",
+      "ate": "o dedé tem",
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-repartir-biscoito",
+      "id": "relembre-doce-2-3",
+      "x": 1355,
+      "y": 546,
+      "escala": 0.79,
+      "de": "a debinha dividiu",
+      "ate": "o dedé tem",
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-repartir-biscoito",
+      "id": "relembre-doce-2-4",
+      "x": 1275,
+      "y": 608,
+      "escala": 0.79,
+      "de": "a debinha dividiu",
+      "ate": "o dedé tem",
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-repartir-um-terco",
+      "id": "um-terco",
+      "x": 715.0,
+      "y": 245,
+      "escala": 1,
+      "de": "cinco biscoitos em",
+      "ate": "o dedé tem"
+    },
+    {
+      "arte": "clube-detetive-repartir-caixa",
+      "id": "caixa",
+      "x": 475,
+      "y": 391,
+      "escala": 1,
+      "de": "o dedé tem",
+      "ate": "olhe os oito"
+    },
+    {
+      "arte": "clube-detetive-repartir-tapete",
+      "id": "tapete",
+      "x": 1005,
+      "y": 399,
+      "escala": 1,
+      "de": "o dedé tem",
+      "ate": "olhe os oito"
+    },
+    {
+      "arte": "clube-detetive-repartir-carro-0",
+      "id": "brinquedo-0",
+      "x": 459,
+      "y": 267,
+      "escala": 0.72,
+      "de": "o dedé tem",
+      "ate": "olhe os oito",
+      "mover": [
+        {
+          "em": "um carrinho na",
+          "x": 555,
+          "y": 535,
+          "duracao": 0.62,
+          "arco": 37
+        }
+      ]
+    },
+    {
+      "arte": "clube-detetive-repartir-carro-0",
+      "id": "brinquedo-1",
+      "x": 585,
+      "y": 267,
+      "escala": 0.72,
+      "de": "o dedé tem",
+      "ate": "olhe os oito",
+      "mover": [
+        {
+          "em": "um no tapete",
+          "x": 1085,
+          "y": 535,
+          "duracao": 0.62,
+          "arco": 37
+        }
+      ]
+    },
+    {
+      "arte": "clube-detetive-repartir-carro-1",
+      "id": "brinquedo-2",
+      "x": 711,
+      "y": 267,
+      "escala": 0.72,
+      "de": "o dedé tem",
+      "ate": "olhe os oito",
+      "mover": [
+        {
+          "em": {
+            "fala": "vou fazer assim",
+            "offset": 0.0,
+            "vez": 1,
+            "fim": false
+          },
+          "x": 709,
+          "y": 535,
+          "duracao": 0.62,
+          "arco": 37
+        }
+      ]
+    },
+    {
+      "arte": "clube-detetive-repartir-carro-1",
+      "id": "brinquedo-3",
+      "x": 837,
+      "y": 267,
+      "escala": 0.72,
+      "de": "o dedé tem",
+      "ate": "olhe os oito",
+      "mover": [
+        {
+          "em": {
+            "fala": "vou fazer assim",
+            "offset": 0.31,
+            "vez": 1,
+            "fim": false
+          },
+          "x": 1239,
+          "y": 535,
+          "duracao": 0.62,
+          "arco": 37
+        }
+      ]
+    },
+    {
+      "arte": "clube-detetive-repartir-carro-2",
+      "id": "brinquedo-4",
+      "x": 963,
+      "y": 267,
+      "escala": 0.72,
+      "de": "o dedé tem",
+      "ate": "olhe os oito",
+      "mover": [
+        {
+          "em": {
+            "fala": "vou fazer assim",
+            "offset": 0.62,
+            "vez": 1,
+            "fim": false
+          },
+          "x": 555,
+          "y": 641,
+          "duracao": 0.62,
+          "arco": 37
+        }
+      ]
+    },
+    {
+      "arte": "clube-detetive-repartir-carro-2",
+      "id": "brinquedo-5",
+      "x": 1089,
+      "y": 267,
+      "escala": 0.72,
+      "de": "o dedé tem",
+      "ate": "olhe os oito",
+      "mover": [
+        {
+          "em": {
+            "fala": "vou fazer assim",
+            "offset": 0.9299999999999999,
+            "vez": 1,
+            "fim": false
+          },
+          "x": 1085,
+          "y": 641,
+          "duracao": 0.62,
+          "arco": 37
+        }
+      ]
+    },
+    {
+      "arte": "clube-detetive-repartir-carro-3",
+      "id": "brinquedo-6",
+      "x": 1215,
+      "y": 267,
+      "escala": 0.72,
+      "de": "o dedé tem",
+      "ate": "olhe os oito",
+      "mover": [
+        {
+          "em": {
+            "fala": "vou fazer assim",
+            "offset": 1.24,
+            "vez": 1,
+            "fim": false
+          },
+          "x": 709,
+          "y": 641,
+          "duracao": 0.62,
+          "arco": 37
+        }
+      ]
+    },
+    {
+      "arte": "clube-detetive-repartir-carro-3",
+      "id": "brinquedo-7",
+      "x": 1341,
+      "y": 267,
+      "escala": 0.72,
+      "de": "o dedé tem",
+      "ate": "olhe os oito",
+      "mover": [
+        {
+          "em": {
+            "fala": "vou fazer assim",
+            "offset": 1.55,
+            "vez": 1,
+            "fim": false
+          },
+          "x": 1239,
+          "y": 641,
+          "duracao": 0.62,
+          "arco": 37
+        }
+      ]
+    },
+    {
+      "arte": "clube-detetive-repartir-meio-0",
+      "id": "meio-0",
+      "x": 612.5,
+      "y": 267,
+      "escala": 1,
+      "de": "quatro na caixa",
+      "ate": "olhe os oito"
+    },
+    {
+      "arte": "clube-detetive-repartir-meio-1",
+      "id": "meio-1",
+      "x": 1144.5,
+      "y": 267,
+      "escala": 1,
+      "de": "quatro no tapete",
+      "ate": "olhe os oito"
+    },
+    {
+      "arte": "clube-detetive-repartir-carro-0",
+      "id": "oito-0",
+      "x": 489,
+      "y": 266,
+      "escala": 0.65,
+      "de": "olhe os oito",
+      "ate": "então a metade",
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-repartir-carro-1",
+      "id": "oito-1",
+      "x": 607,
+      "y": 266,
+      "escala": 0.65,
+      "de": "olhe os oito",
+      "ate": "então a metade",
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-repartir-carro-2",
+      "id": "oito-2",
+      "x": 725,
+      "y": 266,
+      "escala": 0.65,
+      "de": "olhe os oito",
+      "ate": "então a metade",
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-repartir-carro-3",
+      "id": "oito-3",
+      "x": 843,
+      "y": 266,
+      "escala": 0.65,
+      "de": "olhe os oito",
+      "ate": "então a metade",
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-repartir-carro-0",
+      "id": "oito-4",
+      "x": 961,
+      "y": 266,
+      "escala": 0.65,
+      "de": "olhe os oito",
+      "ate": "então a metade",
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-repartir-carro-1",
+      "id": "oito-5",
+      "x": 1079,
+      "y": 266,
+      "escala": 0.65,
+      "de": "olhe os oito",
+      "ate": "então a metade",
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-repartir-carro-2",
+      "id": "oito-6",
+      "x": 1197,
+      "y": 266,
+      "escala": 0.65,
+      "de": "olhe os oito",
+      "ate": "então a metade",
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-repartir-carro-3",
+      "id": "oito-7",
+      "x": 1315,
+      "y": 266,
+      "escala": 0.65,
+      "de": "olhe os oito",
+      "ate": "então a metade",
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-repartir-carro-0",
+      "id": "dobro-0",
+      "x": 489,
+      "y": 399,
+      "escala": 0.65,
+      "de": "mais oito bem",
+      "ate": "então a metade",
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-repartir-carro-1",
+      "id": "dobro-1",
+      "x": 607,
+      "y": 399,
+      "escala": 0.65,
+      "de": "mais oito bem",
+      "ate": "então a metade",
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-repartir-carro-2",
+      "id": "dobro-2",
+      "x": 725,
+      "y": 399,
+      "escala": 0.65,
+      "de": "mais oito bem",
+      "ate": "então a metade",
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-repartir-carro-3",
+      "id": "dobro-3",
+      "x": 843,
+      "y": 399,
+      "escala": 0.65,
+      "de": "mais oito bem",
+      "ate": "então a metade",
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-repartir-carro-0",
+      "id": "dobro-4",
+      "x": 961,
+      "y": 399,
+      "escala": 0.65,
+      "de": "mais oito bem",
+      "ate": "então a metade",
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-repartir-carro-1",
+      "id": "dobro-5",
+      "x": 1079,
+      "y": 399,
+      "escala": 0.65,
+      "de": "mais oito bem",
+      "ate": "então a metade",
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-repartir-carro-2",
+      "id": "dobro-6",
+      "x": 1197,
+      "y": 399,
+      "escala": 0.65,
+      "de": "mais oito bem",
+      "ate": "então a metade",
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-repartir-carro-3",
+      "id": "dobro-7",
+      "x": 1315,
+      "y": 399,
+      "escala": 0.65,
+      "de": "mais oito bem",
+      "ate": "então a metade",
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-repartir-carro-0",
+      "id": "triplo-0",
+      "x": 489,
+      "y": 532,
+      "escala": 0.65,
+      "de": "dezesseis mais oito",
+      "ate": "então a metade",
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-repartir-carro-1",
+      "id": "triplo-1",
+      "x": 607,
+      "y": 532,
+      "escala": 0.65,
+      "de": "dezesseis mais oito",
+      "ate": "então a metade",
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-repartir-carro-2",
+      "id": "triplo-2",
+      "x": 725,
+      "y": 532,
+      "escala": 0.65,
+      "de": "dezesseis mais oito",
+      "ate": "então a metade",
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-repartir-carro-3",
+      "id": "triplo-3",
+      "x": 843,
+      "y": 532,
+      "escala": 0.65,
+      "de": "dezesseis mais oito",
+      "ate": "então a metade",
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-repartir-carro-0",
+      "id": "triplo-4",
+      "x": 961,
+      "y": 532,
+      "escala": 0.65,
+      "de": "dezesseis mais oito",
+      "ate": "então a metade",
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-repartir-carro-1",
+      "id": "triplo-5",
+      "x": 1079,
+      "y": 532,
+      "escala": 0.65,
+      "de": "dezesseis mais oito",
+      "ate": "então a metade",
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-repartir-carro-2",
+      "id": "triplo-6",
+      "x": 1197,
+      "y": 532,
+      "escala": 0.65,
+      "de": "dezesseis mais oito",
+      "ate": "então a metade",
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-repartir-carro-3",
+      "id": "triplo-7",
+      "x": 1315,
+      "y": 532,
+      "escala": 0.65,
+      "de": "dezesseis mais oito",
+      "ate": "então a metade",
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-repartir-dobrar",
+      "id": "dobrar",
+      "x": 709.5,
+      "y": 697,
+      "escala": 1,
+      "de": "oito mais oito dezesseis",
+      "ate": "dezesseis mais oito"
+    },
+    {
+      "arte": "clube-detetive-repartir-triplicar",
+      "id": "triplicar",
+      "x": 614.0,
+      "y": 697,
+      "escala": 1,
+      "de": "mais oito vinte",
+      "ate": "então a metade"
+    },
+    {
+      "arte": "clube-detetive-repartir-metade",
+      "id": "metade",
+      "x": 719.5,
+      "y": 344,
+      "escala": 1,
+      "de": "então a metade",
+      "ate": "você também"
+    },
+    {
+      "arte": "clube-detetive-repartir-duas-vezes",
+      "id": "duas-vezes",
+      "x": 687.0,
+      "y": 555,
+      "escala": 1,
+      "de": "e o dobro junta",
+      "ate": "você também"
+    },
+    {
+      "arte": "clube-detetive-repartir-carro-0",
+      "id": "colegas-0",
+      "x": 489,
+      "y": 396,
+      "escala": 0.65,
+      "de": "você também",
+      "ate": "no jogo",
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-repartir-carro-1",
+      "id": "colegas-1",
+      "x": 607,
+      "y": 396,
+      "escala": 0.65,
+      "de": "você também",
+      "ate": "no jogo",
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-repartir-carro-2",
+      "id": "colegas-2",
+      "x": 725,
+      "y": 396,
+      "escala": 0.65,
+      "de": "você também",
+      "ate": "no jogo",
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-repartir-carro-3",
+      "id": "colegas-3",
+      "x": 843,
+      "y": 396,
+      "escala": 0.65,
+      "de": "você também",
+      "ate": "no jogo",
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-repartir-carro-0",
+      "id": "colegas-4",
+      "x": 961,
+      "y": 396,
+      "escala": 0.65,
+      "de": "você também",
+      "ate": "no jogo",
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-repartir-carro-1",
+      "id": "colegas-5",
+      "x": 1079,
+      "y": 396,
+      "escala": 0.65,
+      "de": "você também",
+      "ate": "no jogo",
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-repartir-carro-2",
+      "id": "colegas-6",
+      "x": 1197,
+      "y": 396,
+      "escala": 0.65,
+      "de": "você também",
+      "ate": "no jogo",
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-repartir-carro-3",
+      "id": "colegas-7",
+      "x": 1315,
+      "y": 396,
+      "escala": 0.65,
+      "de": "você também",
+      "ate": "no jogo",
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-repartir-quatro-a",
+      "id": "quatro-a",
+      "x": 467,
+      "y": 373,
+      "escala": 1,
+      "de": "entre dois amigos",
+      "ate": "no jogo"
+    },
+    {
+      "arte": "clube-detetive-repartir-quatro-b",
+      "id": "quatro-b",
+      "x": 963,
+      "y": 373,
+      "escala": 1,
+      "de": "entre dois amigos",
+      "ate": "no jogo"
+    },
+    {
+      "arte": "clube-detetive-repartir-inventar",
+      "id": "inventar",
+      "x": 735.0,
+      "y": 583,
+      "escala": 1,
+      "de": "dividiu oito",
+      "ate": "no jogo"
+    },
+    {
+      "arte": "clube-detetive-repartir-jogo",
+      "id": "jogo",
+      "x": 420,
+      "y": 221,
+      "escala": 1,
+      "de": "no jogo",
+      "ate": "depois divida",
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-repartir-passo-0",
+      "id": "passo-0",
+      "x": 420,
+      "y": 221,
+      "escala": 1,
+      "de": "no jogo",
+      "ate": {
+        "fala": "toque em cada prato",
+        "offset": 0.48,
+        "vez": 1,
+        "fim": false
+      },
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-repartir-passo-1",
+      "id": "passo-1",
+      "x": 420,
+      "y": 221,
+      "escala": 1,
+      "de": {
+        "fala": "toque em cada prato",
+        "offset": 0.48,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": {
+        "fala": "toque em cada prato",
+        "offset": 1.27,
+        "vez": 1,
+        "fim": false
+      },
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-repartir-passo-2",
+      "id": "passo-2",
+      "x": 420,
+      "y": 221,
+      "escala": 1,
+      "de": {
+        "fala": "toque em cada prato",
+        "offset": 1.27,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": {
+        "fala": "toque em cada prato",
+        "offset": 2.0300000000000002,
+        "vez": 1,
+        "fim": false
+      },
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-repartir-passo-3",
+      "id": "passo-3",
+      "x": 420,
+      "y": 221,
+      "escala": 1,
+      "de": {
+        "fala": "toque em cada prato",
+        "offset": 2.0300000000000002,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": {
+        "fala": "com um toque",
+        "offset": 0.69,
+        "vez": 1,
+        "fim": false
+      },
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-repartir-passo-4",
+      "id": "passo-4",
+      "x": 420,
+      "y": 221,
+      "escala": 1,
+      "de": {
+        "fala": "com um toque",
+        "offset": 0.69,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": {
+        "fala": "com um toque",
+        "offset": 2.02,
+        "vez": 1,
+        "fim": false
+      },
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-repartir-passo-5",
+      "id": "passo-5",
+      "x": 420,
+      "y": 221,
+      "escala": 1,
+      "de": {
+        "fala": "com um toque",
+        "offset": 2.02,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": {
+        "fala": "se colocar demais",
+        "offset": 0.22999999999999998,
+        "vez": 1,
+        "fim": false
+      },
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-repartir-passo-6",
+      "id": "passo-6",
+      "x": 420,
+      "y": 221,
+      "escala": 1,
+      "de": {
+        "fala": "se colocar demais",
+        "offset": 0.22999999999999998,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": {
+        "fala": "se colocar demais",
+        "offset": 0.8300000000000001,
+        "vez": 1,
+        "fim": false
+      },
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-repartir-passo-7",
+      "id": "passo-7",
+      "x": 420,
+      "y": 221,
+      "escala": 1,
+      "de": {
+        "fala": "se colocar demais",
+        "offset": 0.8300000000000001,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": {
+        "fala": "se colocar demais",
+        "offset": 1.39,
+        "vez": 1,
+        "fim": false
+      },
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-repartir-passo-8",
+      "id": "passo-8",
+      "x": 420,
+      "y": 221,
+      "escala": 1,
+      "de": {
+        "fala": "se colocar demais",
+        "offset": 1.39,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": {
+        "fala": "toque no menos",
+        "offset": 0.51,
+        "vez": 1,
+        "fim": false
+      },
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-repartir-passo-9",
+      "id": "passo-9",
+      "x": 420,
+      "y": 221,
+      "escala": 1,
+      "de": {
+        "fala": "toque no menos",
+        "offset": 0.51,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": {
+        "fala": "depois no prato",
+        "offset": 0.62,
+        "vez": 1,
+        "fim": false
+      },
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-repartir-passo-10",
+      "id": "passo-10",
+      "x": 420,
+      "y": 221,
+      "escala": 1,
+      "de": {
+        "fala": "depois no prato",
+        "offset": 0.62,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": "depois divida",
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-dedo",
+      "id": "toque-0",
+      "x": 663,
+      "y": 427,
+      "escala": 1,
+      "de": {
+        "fala": "toque em cada prato",
+        "offset": 0.3,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": {
+        "fala": "toque em cada prato",
+        "offset": 0.75,
+        "vez": 1,
+        "fim": false
+      },
+      "frente": true,
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-dedo",
+      "id": "toque-1",
+      "x": 908,
+      "y": 427,
+      "escala": 1,
+      "de": {
+        "fala": "toque em cada prato",
+        "offset": 1.09,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": {
+        "fala": "toque em cada prato",
+        "offset": 1.54,
+        "vez": 1,
+        "fim": false
+      },
+      "frente": true,
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-dedo",
+      "id": "toque-2",
+      "x": 1153,
+      "y": 427,
+      "escala": 1,
+      "de": {
+        "fala": "toque em cada prato",
+        "offset": 1.85,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": {
+        "fala": "toque em cada prato",
+        "offset": 2.3000000000000003,
+        "vez": 1,
+        "fim": false
+      },
+      "frente": true,
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-dedo",
+      "id": "toque-3",
+      "x": 908,
+      "y": 632,
+      "escala": 1,
+      "de": {
+        "fala": "com um toque",
+        "offset": 0.51,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": {
+        "fala": "com um toque",
+        "offset": 0.96,
+        "vez": 1,
+        "fim": false
+      },
+      "frente": true,
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-dedo",
+      "id": "toque-4",
+      "x": 908,
+      "y": 632,
+      "escala": 1,
+      "de": {
+        "fala": "com um toque",
+        "offset": 1.84,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": {
+        "fala": "com um toque",
+        "offset": 2.29,
+        "vez": 1,
+        "fim": false
+      },
+      "frente": true,
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-dedo",
+      "id": "toque-5",
+      "x": 663,
+      "y": 427,
+      "escala": 1,
+      "de": {
+        "fala": "se colocar demais",
+        "offset": 0.05,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": {
+        "fala": "se colocar demais",
+        "offset": 0.5,
+        "vez": 1,
+        "fim": false
+      },
+      "frente": true,
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-dedo",
+      "id": "toque-6",
+      "x": 908,
+      "y": 427,
+      "escala": 1,
+      "de": {
+        "fala": "se colocar demais",
+        "offset": 0.65,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": {
+        "fala": "se colocar demais",
+        "offset": 1.1,
+        "vez": 1,
+        "fim": false
+      },
+      "frente": true,
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-dedo",
+      "id": "toque-7",
+      "x": 663,
+      "y": 427,
+      "escala": 1,
+      "de": {
+        "fala": "se colocar demais",
+        "offset": 1.21,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": {
+        "fala": "se colocar demais",
+        "offset": 1.66,
+        "vez": 1,
+        "fim": false
+      },
+      "frente": true,
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-dedo",
+      "id": "toque-8",
+      "x": 663,
+      "y": 555,
+      "escala": 1,
+      "de": {
+        "fala": "toque no menos",
+        "offset": 0.33,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": {
+        "fala": "toque no menos",
+        "offset": 0.78,
+        "vez": 1,
+        "fim": false
+      },
+      "frente": true,
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-dedo",
+      "id": "toque-9",
+      "x": 1153,
+      "y": 427,
+      "escala": 1,
+      "de": {
+        "fala": "depois no prato",
+        "offset": 0.44,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": {
+        "fala": "depois no prato",
+        "offset": 0.89,
+        "vez": 1,
+        "fim": false
+      },
+      "frente": true,
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-repartir-dar",
+      "id": "dar",
+      "x": 783,
+      "y": 596,
+      "escala": 1,
+      "de": "olhe o botão",
+      "ate": "com um toque"
+    },
+    {
+      "arte": "clube-detetive-dedo",
+      "id": "conferir",
+      "x": 991,
+      "y": 730,
+      "escala": 1,
+      "de": {
+        "fala": "toque em conferir para",
+        "offset": 0.22,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": {
+        "fala": "toque em conferir para",
+        "offset": 0.9,
+        "vez": 1,
+        "fim": false
+      },
+      "frente": true,
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-repartir-uma-terca",
+      "id": "uma-terca",
+      "x": 607,
+      "y": 325,
+      "escala": 1,
+      "de": "para achar a terça",
+      "ate": "depois divida"
+    },
+    {
+      "arte": "clube-detetive-repartir-estrelas",
+      "id": "estrelas",
+      "x": 420,
+      "y": 221,
+      "escala": 1,
+      "de": "depois divida",
+      "ate": "ela pede",
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-repartir-estrelas-rodada-0",
+      "id": "estrelas-rodada-0",
+      "x": 420,
+      "y": 221,
+      "escala": 1,
+      "de": "depois divida",
+      "ate": {
+        "fala": "divida as catorze",
+        "offset": 0.37,
+        "vez": 1,
+        "fim": false
+      },
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-repartir-estrelas-rodada-1",
+      "id": "estrelas-rodada-1",
+      "x": 420,
+      "y": 221,
+      "escala": 1,
+      "de": {
+        "fala": "divida as catorze",
+        "offset": 0.37,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": {
+        "fala": "divida as catorze",
+        "offset": 0.84,
+        "vez": 1,
+        "fim": false
+      },
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-dedo",
+      "id": "juntos-1",
+      "x": 908,
+      "y": 633,
+      "escala": 1,
+      "de": {
+        "fala": "divida as catorze",
+        "offset": 0.27,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": {
+        "fala": "divida as catorze",
+        "offset": 0.5,
+        "vez": 1,
+        "fim": false
+      },
+      "frente": true,
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-repartir-estrelas-rodada-2",
+      "id": "estrelas-rodada-2",
+      "x": 420,
+      "y": 221,
+      "escala": 1,
+      "de": {
+        "fala": "divida as catorze",
+        "offset": 0.84,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": {
+        "fala": "divida as catorze",
+        "offset": 1.31,
+        "vez": 1,
+        "fim": false
+      },
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-dedo",
+      "id": "juntos-2",
+      "x": 908,
+      "y": 633,
+      "escala": 1,
+      "de": {
+        "fala": "divida as catorze",
+        "offset": 0.74,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": {
+        "fala": "divida as catorze",
+        "offset": 0.97,
+        "vez": 1,
+        "fim": false
+      },
+      "frente": true,
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-repartir-estrelas-rodada-3",
+      "id": "estrelas-rodada-3",
+      "x": 420,
+      "y": 221,
+      "escala": 1,
+      "de": {
+        "fala": "divida as catorze",
+        "offset": 1.31,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": {
+        "fala": "divida as catorze",
+        "offset": 1.7799999999999998,
+        "vez": 1,
+        "fim": false
+      },
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-dedo",
+      "id": "juntos-3",
+      "x": 908,
+      "y": 633,
+      "escala": 1,
+      "de": {
+        "fala": "divida as catorze",
+        "offset": 1.21,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": {
+        "fala": "divida as catorze",
+        "offset": 1.44,
+        "vez": 1,
+        "fim": false
+      },
+      "frente": true,
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-repartir-estrelas-rodada-4",
+      "id": "estrelas-rodada-4",
+      "x": 420,
+      "y": 221,
+      "escala": 1,
+      "de": {
+        "fala": "divida as catorze",
+        "offset": 1.7799999999999998,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": {
+        "fala": "divida as catorze",
+        "offset": 2.25,
+        "vez": 1,
+        "fim": false
+      },
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-dedo",
+      "id": "juntos-4",
+      "x": 908,
+      "y": 633,
+      "escala": 1,
+      "de": {
+        "fala": "divida as catorze",
+        "offset": 1.6799999999999997,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": {
+        "fala": "divida as catorze",
+        "offset": 1.9099999999999997,
+        "vez": 1,
+        "fim": false
+      },
+      "frente": true,
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-repartir-estrelas-rodada-5",
+      "id": "estrelas-rodada-5",
+      "x": 420,
+      "y": 221,
+      "escala": 1,
+      "de": {
+        "fala": "divida as catorze",
+        "offset": 2.25,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": {
+        "fala": "divida as catorze",
+        "offset": 2.7199999999999998,
+        "vez": 1,
+        "fim": false
+      },
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-dedo",
+      "id": "juntos-5",
+      "x": 908,
+      "y": 633,
+      "escala": 1,
+      "de": {
+        "fala": "divida as catorze",
+        "offset": 2.15,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": {
+        "fala": "divida as catorze",
+        "offset": 2.38,
+        "vez": 1,
+        "fim": false
+      },
+      "frente": true,
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-repartir-estrelas-rodada-6",
+      "id": "estrelas-rodada-6",
+      "x": 420,
+      "y": 221,
+      "escala": 1,
+      "de": {
+        "fala": "divida as catorze",
+        "offset": 2.7199999999999998,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": {
+        "fala": "divida as catorze",
+        "offset": 3.19,
+        "vez": 1,
+        "fim": false
+      },
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-dedo",
+      "id": "juntos-6",
+      "x": 908,
+      "y": 633,
+      "escala": 1,
+      "de": {
+        "fala": "divida as catorze",
+        "offset": 2.6199999999999997,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": {
+        "fala": "divida as catorze",
+        "offset": 2.8499999999999996,
+        "vez": 1,
+        "fim": false
+      },
+      "frente": true,
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-repartir-estrelas-rodada-7",
+      "id": "estrelas-rodada-7",
+      "x": 420,
+      "y": 221,
+      "escala": 1,
+      "de": {
+        "fala": "divida as catorze",
+        "offset": 3.19,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": "ela pede",
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-dedo",
+      "id": "juntos-7",
+      "x": 908,
+      "y": 633,
+      "escala": 1,
+      "de": {
+        "fala": "divida as catorze",
+        "offset": 3.09,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": {
+        "fala": "divida as catorze",
+        "offset": 3.32,
+        "vez": 1,
+        "fim": false
+      },
+      "frente": true,
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-dedo",
+      "id": "dobro-pergunta",
+      "x": 1008,
+      "y": 730,
+      "escala": 1,
+      "de": {
+        "fala": "depois de conferir ela",
+        "offset": 0.24,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": {
+        "fala": "depois de conferir ela",
+        "offset": 0.69,
+        "vez": 1,
+        "fim": false
+      },
+      "frente": true,
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-repartir-catorze",
+      "id": "catorze",
+      "x": 459,
+      "y": 367,
+      "escala": 1,
+      "de": "ela pede",
+      "ate": "no desafio"
+    },
+    {
+      "arte": "clube-detetive-repartir-catorze",
+      "id": "outras",
+      "x": 990,
+      "y": 367,
+      "escala": 1,
+      "de": "pense em dois grupos",
+      "ate": "no desafio"
+    },
+    {
+      "arte": "clube-detetive-repartir-quatorze",
+      "id": "quatorze",
+      "x": 696.0,
+      "y": 640,
+      "escala": 1,
+      "de": "pense em dois grupos",
+      "ate": "no desafio"
+    },
+    {
+      "arte": "clube-detetive-repartir-grupos",
+      "id": "grupos",
+      "x": 420,
+      "y": 221,
+      "escala": 1,
+      "de": "no desafio",
+      "ate": "no final crie",
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-repartir-grupo-0",
+      "id": "grupo-0",
+      "x": 420,
+      "y": 221,
+      "escala": 1,
+      "de": "no desafio",
+      "ate": {
+        "fala": "use o mais de grupos",
+        "offset": 0.52,
+        "vez": 1,
+        "fim": false
+      },
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-repartir-grupo-1",
+      "id": "grupo-1",
+      "x": 420,
+      "y": 221,
+      "escala": 1,
+      "de": {
+        "fala": "use o mais de grupos",
+        "offset": 0.52,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": {
+        "fala": "use o mais de grupos",
+        "offset": 1.3399999999999999,
+        "vez": 1,
+        "fim": false
+      },
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-dedo",
+      "id": "aumenta-1",
+      "x": 827,
+      "y": 617,
+      "escala": 1,
+      "de": {
+        "fala": "use o mais de grupos",
+        "offset": 0.38,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": {
+        "fala": "use o mais de grupos",
+        "offset": 0.71,
+        "vez": 1,
+        "fim": false
+      },
+      "frente": true,
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-repartir-grupo-2",
+      "id": "grupo-2",
+      "x": 420,
+      "y": 221,
+      "escala": 1,
+      "de": {
+        "fala": "use o mais de grupos",
+        "offset": 1.3399999999999999,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": {
+        "fala": "use o mais de grupos",
+        "offset": 2.16,
+        "vez": 1,
+        "fim": false
+      },
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-dedo",
+      "id": "aumenta-2",
+      "x": 827,
+      "y": 617,
+      "escala": 1,
+      "de": {
+        "fala": "use o mais de grupos",
+        "offset": 1.1999999999999997,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": {
+        "fala": "use o mais de grupos",
+        "offset": 1.5299999999999998,
+        "vez": 1,
+        "fim": false
+      },
+      "frente": true,
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-repartir-grupo-3",
+      "id": "grupo-3",
+      "x": 420,
+      "y": 221,
+      "escala": 1,
+      "de": {
+        "fala": "use o mais de grupos",
+        "offset": 2.16,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": {
+        "fala": "em cada grupo deixe",
+        "offset": 0.36,
+        "vez": 1,
+        "fim": false
+      },
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-dedo",
+      "id": "aumenta-3",
+      "x": 827,
+      "y": 617,
+      "escala": 1,
+      "de": {
+        "fala": "use o mais de grupos",
+        "offset": 2.02,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": {
+        "fala": "use o mais de grupos",
+        "offset": 2.35,
+        "vez": 1,
+        "fim": false
+      },
+      "frente": true,
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-repartir-grupo-4",
+      "id": "grupo-4",
+      "x": 420,
+      "y": 221,
+      "escala": 1,
+      "de": {
+        "fala": "em cada grupo deixe",
+        "offset": 0.36,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": {
+        "fala": "em cada grupo deixe",
+        "offset": 0.96,
+        "vez": 1,
+        "fim": false
+      },
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-dedo",
+      "id": "aumenta-4",
+      "x": 1161,
+      "y": 617,
+      "escala": 1,
+      "de": {
+        "fala": "em cada grupo deixe",
+        "offset": 0.21999999999999997,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": {
+        "fala": "em cada grupo deixe",
+        "offset": 0.55,
+        "vez": 1,
+        "fim": false
+      },
+      "frente": true,
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-repartir-grupo-5",
+      "id": "grupo-5",
+      "x": 420,
+      "y": 221,
+      "escala": 1,
+      "de": {
+        "fala": "em cada grupo deixe",
+        "offset": 0.96,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": {
+        "fala": "em cada grupo deixe",
+        "offset": 1.56,
+        "vez": 1,
+        "fim": false
+      },
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-dedo",
+      "id": "aumenta-5",
+      "x": 1161,
+      "y": 617,
+      "escala": 1,
+      "de": {
+        "fala": "em cada grupo deixe",
+        "offset": 0.82,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": {
+        "fala": "em cada grupo deixe",
+        "offset": 1.15,
+        "vez": 1,
+        "fim": false
+      },
+      "frente": true,
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-repartir-grupo-6",
+      "id": "grupo-6",
+      "x": 420,
+      "y": 221,
+      "escala": 1,
+      "de": {
+        "fala": "em cada grupo deixe",
+        "offset": 1.56,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": "no final crie",
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-dedo",
+      "id": "aumenta-6",
+      "x": 1161,
+      "y": 617,
+      "escala": 1,
+      "de": {
+        "fala": "em cada grupo deixe",
+        "offset": 1.42,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": {
+        "fala": "em cada grupo deixe",
+        "offset": 1.75,
+        "vez": 1,
+        "fim": false
+      },
+      "frente": true,
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-dedo",
+      "id": "pergunta",
+      "x": 1009,
+      "y": 734,
+      "escala": 1,
+      "de": {
+        "fala": "depois de conferir imagine",
+        "offset": 0.12,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": {
+        "fala": "depois de conferir imagine",
+        "offset": 0.5700000000000001,
+        "vez": 1,
+        "fim": false
+      },
+      "frente": true,
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-repartir-outra",
+      "id": "outra",
+      "x": 722,
+      "y": 228,
+      "escala": 1,
+      "de": "imagine que você",
+      "ate": "no final crie",
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-repartir-opcoes",
+      "id": "opcoes",
+      "x": 555,
+      "y": 689,
+      "escala": 1,
+      "de": "imagine que você",
+      "ate": "no final crie",
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-repartir-historia",
+      "id": "historia",
+      "x": 420,
+      "y": 216,
+      "escala": 1,
+      "de": "no final crie",
+      "ate": "escolha quem vai",
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-repartir-escolher",
+      "id": "escolher",
+      "x": 420,
+      "y": 216,
+      "escala": 1,
+      "de": "escolha quem vai",
+      "ate": "e o que vai repartir",
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-dedo",
+      "id": "nome",
+      "x": 650,
+      "y": 578,
+      "escala": 1,
+      "de": "quem vai repartir",
+      "ate": "e o que vai repartir",
+      "frente": true,
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-repartir-total",
+      "id": "total",
+      "x": 420,
+      "y": 216,
+      "escala": 1,
+      "de": "e o que vai repartir",
+      "ate": {
+        "fala": "e o que vai repartir",
+        "offset": 0.85,
+        "vez": 1,
+        "fim": false
+      },
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-dedo",
+      "id": "vinte",
+      "x": 1174,
+      "y": 582,
+      "escala": 1,
+      "de": {
+        "fala": "e o que vai repartir",
+        "offset": 0.27,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": {
+        "fala": "e o que vai repartir",
+        "offset": 0.75,
+        "vez": 1,
+        "fim": false
+      },
+      "frente": true,
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-repartir-objeto",
+      "id": "objeto",
+      "x": 420,
+      "y": 216,
+      "escala": 1,
+      "de": {
+        "fala": "e o que vai repartir",
+        "offset": 0.85,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": "termine perguntando",
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-dedo",
+      "id": "figurinhas",
+      "x": 644,
+      "y": 581,
+      "escala": 1,
+      "de": {
+        "fala": "termine perguntando",
+        "offset": -0.63,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": {
+        "fala": "termine perguntando",
+        "offset": -0.06000000000000005,
+        "vez": 1,
+        "fim": false
+      },
+      "frente": true,
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-repartir-amigos",
+      "id": "amigos",
+      "x": 420,
+      "y": 216,
+      "escala": 1,
+      "de": "termine perguntando",
+      "ate": {
+        "fala": "reparta vinte",
+        "offset": 1.75,
+        "vez": 1,
+        "fim": false
+      },
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-repartir-amigos-quatro",
+      "id": "amigos-quatro",
+      "x": 538,
+      "y": 541,
+      "escala": 1,
+      "de": "reparta vinte",
+      "ate": {
+        "fala": "reparta vinte",
+        "offset": 1.75,
+        "vez": 1,
+        "fim": false
+      }
+    },
+    {
+      "arte": "clube-detetive-dedo",
+      "id": "escolhe-amigos",
+      "x": 704,
+      "y": 583,
+      "escala": 1,
+      "de": {
+        "fala": "reparta vinte",
+        "offset": 1.1,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": {
+        "fala": "reparta vinte",
+        "offset": 1.7000000000000002,
+        "vez": 1,
+        "fim": false
+      },
+      "frente": true,
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-repartir-perguntar",
+      "id": "perguntar",
+      "x": 420,
+      "y": 216,
+      "escala": 1,
+      "de": {
+        "fala": "reparta vinte",
+        "offset": 1.75,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": "quando a história",
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-dedo",
+      "id": "pergunta-final",
+      "x": 704,
+      "y": 583,
+      "escala": 1,
+      "de": {
+        "fala": "quando a história",
+        "offset": -0.65,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": {
+        "fala": "quando a história",
+        "offset": -0.040000000000000036,
+        "vez": 1,
+        "fim": false
+      },
+      "frente": true,
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-repartir-conclusao",
+      "id": "conclusao",
+      "x": 420,
+      "y": 216,
+      "escala": 1,
+      "de": "quando a história",
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-dedo",
+      "id": "conferir-historia",
+      "x": 1001,
+      "y": 721,
+      "escala": 1,
+      "de": {
+        "fala": "toque em conferir e escolha",
+        "offset": 0.21,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": {
+        "fala": "toque em conferir e escolha",
+        "offset": 1.06,
+        "vez": 1,
+        "fim": false
+      },
+      "frente": true,
+      "seca": true
+    }
+  ],
+  "camera": [
+    {
+      "alvo": "helena",
+      "plano": "medio-da-professora",
+      "zoom": 2.22,
+      "centroX": 951,
+      "centroY": 307,
+      "entradaS": 0,
+      "saidaS": 0,
+      "ate": "a debinha dividiu",
+      "compor": [
+        {
+          "ids": ["helena"],
+          "dx": 722,
+          "dy": -66,
+          "escala": 1
+        }
+      ]
+    },
+    {
+      "alvo": "caixa",
+      "plano": "detalhe",
+      "zoom": 1.44,
+      "centroX": 960,
+      "centroY": 526,
+      "entradaS": 0,
+      "saidaS": 0,
+      "de": {
+        "fala": "para achar a metade",
+        "offset": 0.3,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": "a metade de oito",
+      "compor": [
+        {
+          "ids": ["helena", "dede-crianca", "zappy"],
+          "ocultar": true,
+          "firme": true
+        }
+      ]
+    },
+    {
+      "alvo": "oito-0",
+      "plano": "detalhe",
+      "zoom": 1.42,
+      "centroX": 960,
+      "centroY": 518,
+      "entradaS": 0,
+      "saidaS": 0,
+      "de": "olhe os oito",
+      "ate": "então a metade",
+      "compor": [
+        {
+          "ids": ["helena", "dede-crianca", "zappy"],
+          "ocultar": true,
+          "firme": true
+        }
+      ]
+    },
+    {
+      "alvo": "jogo",
+      "plano": "detalhe",
+      "zoom": 1.4,
+      "centroX": 960,
+      "centroY": 516,
+      "entradaS": 0,
+      "saidaS": 0,
+      "de": "toque em cada prato",
+      "ate": "depois divida",
+      "compor": [
+        {
+          "ids": ["helena", "dede-crianca", "zappy"],
+          "ocultar": true,
+          "firme": true
+        }
+      ]
+    },
+    {
+      "alvo": "estrelas",
+      "plano": "detalhe",
+      "zoom": 1.38,
+      "centroX": 960,
+      "centroY": 516,
+      "entradaS": 0,
+      "saidaS": 0,
+      "de": "depois divida",
+      "ate": "ela pede",
+      "compor": [
+        {
+          "ids": ["helena", "dede-crianca", "zappy"],
+          "ocultar": true,
+          "firme": true
+        }
+      ]
+    },
+    {
+      "alvo": "grupos",
+      "plano": "detalhe",
+      "zoom": 1.42,
+      "centroX": 960,
+      "centroY": 525,
+      "entradaS": 0,
+      "saidaS": 0,
+      "de": "no desafio",
+      "ate": "no final crie",
+      "compor": [
+        {
+          "ids": ["helena", "dede-crianca", "zappy"],
+          "ocultar": true,
+          "firme": true
+        }
+      ]
+    }
+  ],
+  "gestos": [
+    {
+      "ator": "helena",
+      "em": "quantos carrinhos vão",
+      "pose": "escuta",
+      "segundos": 4.55,
+      "junto": true
+    },
+    {
+      "ator": "dede-crianca",
+      "em": "quantos carrinhos vão",
+      "pose": "pensar",
+      "segundos": 4.56,
+      "junto": true
+    },
+    {
+      "ator": "helena",
+      "em": "e o dobro também",
+      "pose": "escuta",
+      "segundos": 2.11
+    },
+    {
+      "ator": "dede-crianca",
+      "em": "quantos carrinhos cada",
+      "pose": "pensar",
+      "segundos": 1.71
+    },
+    {
+      "ator": "helena",
+      "em": "qual número",
+      "pose": "escuta",
+      "segundos": 6.7,
+      "junto": true
+    },
+    {
+      "ator": "dede-crianca",
+      "em": "quantos amigos",
+      "pose": "pensar",
+      "segundos": 6.2,
+      "junto": true
+    }
+  ],
+  "situacoes": [
+    {
+      "acao": "Conferir a terça parte.",
+      "ilustracao": "relembre-prato-0"
+    },
+    {
+      "acao": "Repartir os oito carrinhos entre caixa e tapete.",
+      "ilustracao": "caixa"
+    },
+    {
+      "acao": "Juntar duas coleções iguais.",
+      "ilustracao": "dobro-0"
+    },
+    {
+      "acao": "Acrescentar mais uma.",
+      "ilustracao": "triplo-0"
+    },
+    {
+      "acao": "Contar a metade.",
+      "ilustracao": "quatro-a"
+    },
+    {
+      "acao": "Distribuir as maçãs.",
+      "ilustracao": "jogo"
+    },
+    {
+      "acao": "Acionar o botão de distribuir uma por prato.",
+      "ilustracao": "dar"
+    },
+    {
+      "acao": "Contar só um prato.",
+      "ilustracao": "uma-terca"
+    },
+    {
+      "acao": "Comparar metade e dobro.",
+      "ilustracao": "catorze"
+    },
+    {
+      "acao": "Montar três fileiras.",
+      "ilustracao": "grupos"
+    },
+    {
+      "acao": "Imaginar a sobra.",
+      "ilustracao": "outra"
+    },
+    {
+      "acao": "Distinguir o total e a quantidade de amigos.",
+      "ilustracao": "amigos"
+    }
+  ],
+  "dialogos": [
+    {
+      "ator": "zappy",
+      "fala": "E o dobro, também reparte?",
+      "tomada": "fala-zappy-exp-mat-23",
+      "retiming": [
+        [0, 0],
+        [0.11, 0.06],
+        [0.19, 0.27],
+        [0.41, 0.33],
+        [1.02, 1],
+        [1.25, 1.19],
+        [2.44, 2.44]
+      ]
+    }
+  ],
+  "som": {
+    "ambiente": "jardim",
+    "volume": 0.38,
+    "efeitos": []
+  },
+  "tratamentoVoz": {
+    "sha256": "cc4520422d5cc35463e7f0221242f129d7ac8ba9229c366b05b6fc7c148dd1cf",
+    "tempos": [
+      [13.5, 13.5],
+      [14.21, 14.28],
+      [14.29, 14.71],
+      [15.04, 15.07],
+      [16.44, 16.44],
+      [17.3, 16.92],
+      [17.42, 17.15],
+      [17.48, 17.4],
+      [17.49, 17.49],
+      [29.2, 29.2],
+      [29.7, 29.79],
+      [29.73, 30.19],
+      [29.76, 30.28],
+      [30.35, 30.36],
+      [30.81, 30.81]
+    ]
+  }
+}

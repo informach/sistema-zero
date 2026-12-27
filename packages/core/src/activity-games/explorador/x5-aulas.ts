@@ -342,8 +342,8 @@ export const X5_AULAS: AulasExploradorDoGrupo = {
   // E23 · Repartir em partes iguais
   23: [
     {
-      prompt: 'Reparta 12 maçãs em 3 pratos iguais.',
-      hints: ['Dê uma maçã para cada prato, até acabar.', 'Olhe quantas maçãs há num prato só.'],
+      prompt: 'Divida 12 maçãs igualmente entre os 3 pratos.',
+      hints: ['Toque em cada prato ou use + 1 para cada.', 'Olhe quantas maçãs há num prato só.'],
       rever: 'No vídeo: repartir é dar o mesmo tanto para cada um.',
       ...rodadaDoAno(
         { tipo: 'partes', figura: 'maca', total: 12, partes: 3 },
@@ -359,8 +359,11 @@ export const X5_AULAS: AulasExploradorDoGrupo = {
       ),
     },
     {
-      prompt: 'Reparta 14 estrelas em 2 partes iguais.',
-      hints: ['Dê uma para cada parte, até acabar.', 'O dobro é duas vezes o mesmo tanto.'],
+      prompt: 'Divida as 14 estrelas igualmente entre os 2 pratos.',
+      hints: [
+        'Toque em + 1 para cada até repartir todas as estrelas.',
+        'O dobro é duas vezes o mesmo tanto.',
+      ],
       rever: 'No vídeo: a metade reparte em dois, e o dobro junta dois iguais.',
       ...rodadaDoAno(
         { tipo: 'partes', figura: 'estrela', total: 14, partes: 2 },
@@ -388,7 +391,8 @@ export const X5_AULAS: AulasExploradorDoGrupo = {
         { tipo: 'grupos', figura: 'maca', grupos: 3, cada: 4, mexe: 'ambos' },
         'Isso! 3 pratos com 4 usam 12 maçãs. De 14, sobram 2: o resto é 2.',
         {
-          depois: 'O triplo de 4 é 12. E 14 maçãs em 3 pratos iguais? Qual é o resto?',
+          depois:
+            'Você já repartiu 12 maçãs em 3 grupos iguais. Se fossem 14 maçãs inteiras, quantas sobrariam?',
           cartas: [
             ['0', '14 tem 2 a mais que 12. Essas ficam de fora.'],
             ['2', ''],
@@ -400,7 +404,7 @@ export const X5_AULAS: AulasExploradorDoGrupo = {
     // Inventar o problema (a BNCC pede resolver e elaborar), com os pedaços na tela.
     {
       nome: CRIE_O_SEU,
-      prompt: 'Invente um problema para a conta 20 dividido por 4.',
+      prompt: 'Monte uma história para 20 dividido por 4. Escolha uma parte por vez.',
       hints: ['Primeiro, o total que vai ser repartido.', 'Pergunte quanto cada um ganha.'],
       rever: 'No vídeo: você também pode inventar um problema para a conta.',
       ...rodadaDoAno(
