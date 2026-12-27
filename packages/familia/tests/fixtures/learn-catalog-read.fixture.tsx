@@ -15,6 +15,14 @@ mock.module('next/navigation', () => ({
   },
 }))
 let mode: 'failed' | 'throws' | 'empty' | 'started' = 'failed'
+let aoLerFamilia: (() => void) | undefined
+let esperaDoCatalogo: Promise<void> | undefined
+mock.module('@/server/family-children', () => ({
+  readFrameChildren: async () => {
+    aoLerFamilia?.()
+    return { temCrianca: false, criancas: [] }
+  },
+}))
 const course = {
   courseId: '11111111-1111-4111-8111-111111111111',
   courseSlug: 'curso',
@@ -45,6 +53,7 @@ mock.module('@/server/members', () => ({
     },
   }),
   listCatalog: async () => {
+    await esperaDoCatalogo
     if (mode === 'throws') throw new Error('transport unavailable')
     return mode === 'failed'
       ? { status: 503, body: null }
@@ -74,6 +83,10 @@ test('catálogo vazio confirmado mantém o estado vazio', async () => {
 
 test('retomada conserva a primeira aula acessada ao casar Meus cursos com catálogo', async () => {
   mode = 'started'
+  // A leitura da família não deve ficar na fila atrás do catálogo.
+  esperaDoCatalogo = new Promise<void>((resolve) => {
+    aoLerFamilia = resolve
+  })
   const html = renderToStaticMarkup(await CatalogPage())
   expect(html).toContain('Continue assistindo')
   expect(html).toContain('Meu primeiro jogo')
