@@ -165,4 +165,38 @@ A configuração do serviço não mudou.
 
 ## Provas
 
-Os resultados dos testes locais e do CI estão abaixo.
+Local (Bun 1.3.11, um arquivo por vez):
+
+- `studio/.../labOnline.test.ts`: com o `labOnline.ts` de `f8a63395d8`, o teste "MP-24…" **falha**
+  (o estado fica `{generation: 1, code: '….1'}` depois da admissão na geração 2); com a correção,
+  27 de 27 passam;
+- `member-shell/tests/multiplayer-online-adapter.test.ts`: com o adaptador de `f8a63395d8`, o teste
+  "MP-24…" **falha** (`generation` ausente); com a correção, 11 de 11 passam;
+- `multiplayer-python/tests/pacote.test.ts`: 5 de 5;
+- a `Sala` Python com kernel falso (script no scratchpad): ok;
+- Biome nos arquivos TypeScript mexidos: limpo;
+- `bun packages/multiplayer-python/scripts/gerar.ts` e
+  `bun scripts/multiplayer/release-artifacts.ts --python <CPython 3.14.2> --gravar`, depois de juntar
+  a staging com o kernel `ede89f6d…`.
+
+CI completo (`ci.yml`) na ref `qa/multiplayer-lotef-20261226-a`, SHA
+`cd0fdc796aa2322ffae509b9d80b27171b5f93dd`, run `52132141687`:
+
+- os três `multiplayer-pacote-local` (Ubuntu, Windows e macOS) passaram:
+  - `test_quem_cai_sem_avisar_para_de_andar_e_o_lugar_fica` ok;
+  - as 9 paridades (com o passo `soltar`) ok;
+- os quatro `typecheck`, `ci-pacotes`, `ci-demais` e `ci-sandbox` passaram;
+- na primeira tentativa, o checkout do `multiplayer-kernel` e o do `ci-banco` foram cancelados depois
+  de 20 a 45 min sem terminar (infraestrutura do runner). Os jobs que esperam o kernel caíram junto
+  (sem o artefato `multiplayer-kernel-<sha>`: `studio-e2e-*`, `multiplayer-*-browser`,
+  `multiplayer-dispositivos` e `multiplayer-online-modos`; `ci-estudio` e `ci-multiplayer` foram
+  pulados);
+- `community-kids-scenes` falha igual na origin/staging `8a5959826a` (run `52126491237`, os mesmos
+  dois testes `livres-novas.spec.ts` "dino · experiencia-gravidade"), fora deste lote.
+
+O commit deste recibo muda só este arquivo. O CI completo do SHA final roda na ref
+`qa/multiplayer-lotef-20261226-b` (o resultado vai no relatório da entrega).
+
+O teste Python do servidor não foi rodado contra o código antigo: precisa do wasmtime, que só o CI
+tem. A regra da `Sala` foi conferida localmente com o kernel falso, e a paridade a compara com a
+sala online.
