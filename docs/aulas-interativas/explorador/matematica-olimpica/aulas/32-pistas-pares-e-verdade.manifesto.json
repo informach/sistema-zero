@@ -34,9 +34,9 @@
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
-                "prompt": "Leia as pistas e descubra o bicho de cada criança.",
+                "prompt": "Use as pistas. Toque no nome e depois no bicho de cada pessoa.",
                 "hints": [
-                  "Comece pela pista que diz tudo sobre uma criança.",
+                  "Qual pista já aponta para um único bicho?",
                   "Qual pista você conseguiu usar sem olhar as outras?"
                 ],
                 "config": {
@@ -56,13 +56,16 @@
                     ],
                     "destinos": [
                       {
-                        "figura": "gato"
+                        "figura": "gato",
+                        "texto": "gato"
                       },
                       {
-                        "figura": "cachorro"
+                        "figura": "cachorro",
+                        "texto": "cachorro"
                       },
                       {
-                        "figura": "peixe"
+                        "figura": "peixe",
+                        "texto": "peixe"
                       }
                     ],
                     "pistas": ["O bicho da Debinha mora na água.", "O bicho do Dedé não é o gato."],
@@ -92,8 +95,8 @@
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
-                "prompt": "Junte as meias em pares.",
-                "hints": ["Toque em Formar par até não dar mais.", "Sobrou uma sem par?"],
+                "prompt": "Toque em Formar par até não dar mais. Depois, toque em Conferir.",
+                "hints": ["Cada par junta duas meias.", "Sobrou uma sem par?"],
                 "config": {
                   "mechanic": "aula_exp_ano",
                   "quadro": {
@@ -119,7 +122,7 @@
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
-                "prompt": "Complete o quadro. Em cada linha e em cada coluna, cada figura aparece uma vez só.",
+                "prompt": "Toque numa figura e na casa vazia. Não repita figuras na mesma linha ou coluna.",
                 "hints": [
                   "Procure uma linha ou uma coluna em que só falte uma figura.",
                   "A primeira coluna já tem sol e lua. O que falta nela?"
@@ -156,12 +159,15 @@
                     "tipo": "mostra",
                     "itens": [
                       {
+                        "figura": "caixa-vermelha",
                         "texto": "Vermelha: a bola não está aqui."
                       },
                       {
+                        "figura": "caixa-azul",
                         "texto": "Azul: a bola está aqui."
                       },
                       {
+                        "figura": "caixa-verde",
                         "texto": "Verde: a bola não está na azul."
                       }
                     ]

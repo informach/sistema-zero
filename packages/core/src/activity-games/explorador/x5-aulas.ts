@@ -969,9 +969,9 @@ export const X5_AULAS: AulasExploradorDoGrupo = {
   // E32 · Pistas, pares e verdade
   32: [
     {
-      prompt: 'Leia as pistas e descubra o bicho de cada criança.',
+      prompt: 'Use as pistas. Toque no nome e depois no bicho de cada pessoa.',
       hints: [
-        'Comece pela pista que diz tudo sobre uma criança.',
+        'Qual pista já aponta para um único bicho?',
         'Qual pista você conseguiu usar sem olhar as outras?',
       ],
       rever: 'No vídeo: a pista que só deixa um lugar vem primeiro.',
@@ -979,7 +979,11 @@ export const X5_AULAS: AulasExploradorDoGrupo = {
         {
           tipo: 'separar',
           itens: textos('Debinha', 'Dedé', 'Júlio'),
-          destinos: figuras('gato', 'cachorro', 'peixe'),
+          destinos: [
+            { figura: 'gato', texto: 'gato' },
+            { figura: 'cachorro', texto: 'cachorro' },
+            { figura: 'peixe', texto: 'peixe' },
+          ],
           pistas: ['O bicho da Debinha mora na água.', 'O bicho do Dedé não é o gato.'],
           unico: true,
         },
@@ -1000,8 +1004,8 @@ export const X5_AULAS: AulasExploradorDoGrupo = {
       ),
     },
     {
-      prompt: 'Junte as meias em pares.',
-      hints: ['Toque em Formar par até não dar mais.', 'Sobrou uma sem par?'],
+      prompt: 'Toque em Formar par até não dar mais. Depois, toque em Conferir.',
+      hints: ['Cada par junta duas meias.', 'Sobrou uma sem par?'],
       rever: 'No vídeo: número par não deixa ninguém sozinho.',
       ...rodadaDoAno(
         { tipo: 'pares', figura: 'meia', quantos: 13 },
@@ -1018,7 +1022,7 @@ export const X5_AULAS: AulasExploradorDoGrupo = {
     // Linhas e colunas sem repetir (pergunta clássica do Canguru).
     {
       nome: DESAFIO,
-      prompt: 'Complete o quadro. Em cada linha e em cada coluna, cada figura aparece uma vez só.',
+      prompt: 'Toque numa figura e na casa vazia. Não repita figuras na mesma linha ou coluna.',
       hints: [
         'Procure uma linha ou uma coluna em que só falte uma figura.',
         'A primeira coluna já tem sol e lua. O que falta nela?',
@@ -1049,11 +1053,11 @@ export const X5_AULAS: AulasExploradorDoGrupo = {
       ...rodadaDoAno(
         {
           tipo: 'mostra',
-          itens: textos(
-            'Vermelha: a bola não está aqui.',
-            'Azul: a bola está aqui.',
-            'Verde: a bola não está na azul.',
-          ),
+          itens: [
+            { figura: 'caixa-vermelha', texto: 'Vermelha: a bola não está aqui.' },
+            { figura: 'caixa-azul', texto: 'Azul: a bola está aqui.' },
+            { figura: 'caixa-verde', texto: 'Verde: a bola não está na azul.' },
+          ],
         },
         'Isso! Com a bola na vermelha, só a placa verde é verdadeira.',
         {

@@ -2,7 +2,7 @@
 
 ## Revisão geral para 7 e 8 anos
 
-A fonte das falas é `docs/aulas-interativas-tecnico/matematica-olimpica/producao/explorador_video/`. Os 79 clipes das 32 aulas passaram pela conferência de roteiro, pausas, vozes e âncoras. A conferência após a aula 31 registra 167 convites à participação. Os testes dos jogos passaram nos 24 arquivos da faixa. A validação visual e o teste de interação de cada aula aparecem abaixo conforme a produção avança.
+A fonte das falas é `docs/aulas-interativas-tecnico/matematica-olimpica/producao/explorador_video/`. Os 79 clipes das 32 aulas passaram pela conferência de roteiro, pausas, vozes e âncoras. A conferência após a aula 32 registra 167 convites à participação. Os testes dos jogos passaram nos 24 arquivos da faixa. A validação visual e o teste de interação de cada aula aparecem abaixo conforme a produção avança.
 
 - Removemos a leitura dos comandos de navegação. Depois de esperar a resposta, a professora confirma uma descoberta ou dá a primeira pista para jogar.
 - Uma pergunta sobre o 132 agora distingue as dezenas soltas das que já entraram na centena. Para doze flores, a criança mostra três grupos de quatro com três dedos.
@@ -32,7 +32,7 @@ Para alterar uma animação na fonte, use o gerador da aula em `scripts/cursos/e
 | 25 | `matematica_solidos_explorador.py` | 26 | `matematica_planas_explorador.py` |
 | 27 | `matematica_espelho_explorador.py` | 28 | `matematica_horas_explorador.py` |
 | 29 | `matematica_medidas_explorador.py` | 30 | `matematica_chance_explorador.py` |
-| 31 | `matematica_sucos_explorador.py` | | |
+| 31 | `matematica_sucos_explorador.py` | 32 | `matematica_pistas_explorador.py` |
 
 ## Aula 1 · Contar, comparar e transformar quantidades
 
@@ -224,3 +224,10 @@ Para alterar uma animação na fonte, use o gerador da aula em `scripts/cursos/e
 - Cada voto da turma passa do cartão para o risquinho e depois para a coluna do suco. A Debinha mostra três dedos. Na pesquisa do Dedé, a diferença aparece nos quadradinhos que sobram depois de formar pares. A tabela mostra as mesmas seis pessoas em dois turnos.
 - Corrigi a quantidade de cartões da atividade para treze na orientação de cena. Marcar a maçã e subir a coluna são ações distintas. Cada voto conserva sua altura no gráfico. Mostrei o mais, o menos, Conferir e a nova tabela sem dar a solução. Sete testes de lógica e interação e dois testes por toque a 390 e 1280 px, com excesso de votos, troca de coluna e correção de turno.
 - Ouvi os 3 min 37 s do MP4 e conferi 91 legendas, 3,28 s de silêncio no corte, −18,4 LUFS, os dois EdSVG extraídos e 72 quadros de diálogo do Zappy.
+
+## Aula 32 · Pistas, pares e verdade
+
+- As caixas se abrem depois da tabela. Dedé aponta a pista. O décimo boneco forma o quinto par sem cobrir o nono. Debinha abre as mãos em close e encosta as palmas sem som de batida. Retirei uma inspiração na pausa anterior ao primeiro par.
+- O teste dos três potes mostra as placas verdadeiras em cada hipótese. Mostrei os quatro jogos sem entregar as soluções. Corrigi a referência a Júlio, dei nome aos bichos e desenhei as três caixas da última rodada. O botão de voz compacto preserva espaço para as pistas.
+- Sete testes de lógica e interação e as quatro rodadas com erros e correções a 390 e 1280 px passaram. A verificação de tipos de member-shell passou. Ouvi os 4 min 43 s do MP4 e conferi 117 legendas, 3,28 s e 3,31 s de silêncio nos cortes, −18,3 LUFS, os três EdSVG extraídos e 61 quadros de diálogo do Zappy.
+- Fechamento de 27/12. Conferi os 32 MP4 da entrega em 1080p30, áudio e vídeo com duração compatível, VTT e ZIP contra os projetos de origem com conferir_cortes.py. Nenhuma pendência nessa conferência. A publicação depende da edição final.
