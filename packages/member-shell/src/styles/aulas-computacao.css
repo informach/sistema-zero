@@ -1,0 +1,25 @@
+@import "./faisca-aula-computacao.css";
+@import "./faisca-aula-exp-computacao.css";
+@import "./faisca-aula-rl-computacao.css";
+@import "./faisca-aula-vs-computacao.css";
+@import "./faisca-aula-aq-computacao.css";
+@import "./faisca-aula-iv-computacao.css";
+@import "./faisca-aula-ct-computacao.css";
+
+/* Mesma superfície de leitura nas simulações de árvore, saldo e limiar. */
+.ea .ea-painel:is([data-cena="arvore"], [data-cena="saldo"], [data-cena="limiar"]) {
+  background: var(--sz-parte-aprender-suave, #eaf1ff);
+  color: var(--sz-ink, #0f1a33);
+  gap: 0.5rem;
+  padding: 0.5rem;
+  box-shadow: none;
+}
+.ea
+  .ea-painel:is([data-cena="arvore"], [data-cena="saldo"], [data-cena="limiar"])
+  :is(.ea-led, .ea-led span, .ea-leitura, .ea-leitura strong, .ea-leitura small) {
+  color: inherit;
+}
+.ea .ea-painel:is([data-cena="arvore"], [data-cena="saldo"], [data-cena="limiar"]) .ea-mapa {
+  width: 100%;
+  max-height: min(32vh, 360px);
+}

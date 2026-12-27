@@ -269,18 +269,22 @@ export function MapaDasBibliotecas({
       <div className="min-w-0 flex-1 basis-60">
         <p className="kz-secao">Próxima parada: {nomeDoConvite}</p>
         <div className="flex flex-wrap items-center gap-2">
-          <span aria-hidden="true" className="flex text-(--kz-amarelo)">
+          <span
+            role="img"
+            aria-label={`${agora.estrelas ?? 0} de 3 estrelas nesta parada`}
+            className="flex text-(--kz-amarelo)"
+          >
             {[1, 2, 3].map((i) => (
-              <Star
-                key={i}
-                fill={i <= (agora.estrelas || (feitas ? 3 : 0)) ? 'currentColor' : 'none'}
-              />
+              <Star key={i} fill={i <= (agora.estrelas ?? 0) ? 'currentColor' : 'none'} />
             ))}
           </span>
           <span className="kz-apoio">{progresso}</span>
         </div>
       </div>
-      <ZappyOuvirButton textos={[`Próxima parada: ${nomeDoConvite}`, progresso]} compacto />
+      <ZappyOuvirButton
+        textos={[`Próxima parada: ${nomeDoConvite}`, progresso, `${estrelas} de ${total} estrelas`]}
+        compacto
+      />
       <Botao {...daParada(agora)} papel="seguir" grande icone={Play}>
         {acao}
       </Botao>
@@ -416,7 +420,16 @@ export function MapaDasBibliotecas({
             rotulo="Este mapa"
             voltar={<Voltar como={Link} href={voltar.href} rotulo={voltar.label} />}
             placa={placa(destaque ? daMateria : titulo)}
-            rodadas={destaque ? <span className="sm:hidden kz-apoio">{daMateria}</span> : conta}
+            rodadas={
+              destaque ? (
+                <>
+                  <span className="sm:hidden kz-apoio">{daMateria}</span>
+                  <span className="kz-so-leitor">{conta}</span>
+                </>
+              ) : (
+                conta
+              )
+            }
           >
             {celular ? null : daBarra}
             {adulto ? <ParaOAdulto registro={realizador} onClick={adulto} /> : null}
