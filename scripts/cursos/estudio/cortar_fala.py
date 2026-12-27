@@ -22,6 +22,8 @@ def main():
     if not 0 < ate < de:
         raise SystemExit('--tira precisa de começo:fim')
     catalogo = 'catalogo-faisca.json' if os.environ.get('EDISVG_SOMENTE_FAISCA') == '1' else 'catalogo.json'
+    if os.environ.get('EDISVG_SOMENTE_EXPLORADOR') == '1':
+        catalogo = 'catalogo-explorador.json'
     fala = next(c for c in json.loads((work / catalogo).read_text('utf8')) if c['id'] == o.clipe)
     curso, clipe = o.clipe.split('/')
     direcao = json.loads((work.parents[1] / f'art/aulas/direcao/{curso}.json').read_text('utf8'))

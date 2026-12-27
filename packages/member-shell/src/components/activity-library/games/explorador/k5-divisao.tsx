@@ -9,6 +9,7 @@ import {
   indiceDe,
   K5_COR,
   LacunaK5,
+  milhar,
   PainelK5,
   TextoK5,
   TREME_K5,
@@ -21,9 +22,9 @@ import type { ExploradorGameProps } from './tipos'
 /**
  * Aula 21 · Dividir em etapas (protótipo `C21-Divisao`). O estoque com o número grande e as fichas
  * por ordem (mil, cem, dez, um), três botões (100, 10 e 1 grupo do divisor), os contadores
- * “grupos” e “restam” e a lista das etapas, cada uma reconstruindo o dividendo (“1125 − 700 =
+ * “grupos” e “restam” e a lista das etapas, cada uma reconstruindo o dividendo (“1.125 − 700 =
  * 425”). Só o maior grupo que cabe: os outros tremem com o porquê. Momento 1: o registro
- * “1125 = 7 × ☐☐☐ + ☐” abre quando nenhum grupo cabe mais. Momento 2: só o resto, que dá para
+ * “1.125 = 7 × ☐☐☐ + ☐” abre quando nenhum grupo cabe mais. Momento 2: só o resto, que dá para
  * tocar e digitar a qualquer hora. Com `semAntecipar` (o Arquiteto) e o registro dos grupos, o
  * contador mostra quantas tiradas houve de cada tamanho até a lacuna dos grupos ficar certa: o total
  * de grupos é a criança que compõe (o zero de uma etapa vazia fica à vista).
@@ -64,7 +65,9 @@ export function DivisaoGame({
     resta: false,
   })
   const timers = useTemporizadores()
-  const passo = resta < d ? 2 : resta < 100 * d ? 1 : 0
+  // O plano tem três passos. Sem grupo de 100 que caiba, o primeiro é o de 10.
+  const maiorGrupo = config.dividendo >= 100 * d ? 100 : 10
+  const passo = resta < d ? 2 : resta < maiorGrupo * d ? 1 : 0
 
   const teclado = useTeclado({
     onSay,
@@ -130,10 +133,12 @@ export function DivisaoGame({
   const etapasVistas = play.tiradas
     .map((g, i) => {
       const antes = aulaDivisaoResta(config, play.tiradas.slice(0, i))
-      return { g, txt: `${antes} − ${g * d} = ${antes - g * d}` }
+      return { g, txt: `${milhar(antes)} − ${milhar(g * d)} = ${milhar(antes - g * d)}` }
     })
     .slice(-7)
-  const regIni = comGrupos ? `${config.dividendo} = ${d} ×` : `${config.dividendo} ÷ ${d}: resto`
+  const regIni = comGrupos
+    ? `${milhar(config.dividendo)} = ${d} ×`
+    : `${milhar(config.dividendo)} ÷ ${d}: resto`
   const restoX = comGrupos ? 1012 : 846
   const restaRuim = treme.resta
 
@@ -177,9 +182,16 @@ export function DivisaoGame({
         </span>
         <span
           className="absolute"
-          style={{ ...BALOO, left: 18, top: 36, width: 170, fontSize: 72, lineHeight: 1.2 }}
+          style={{
+            ...BALOO,
+            left: 18,
+            top: resta >= 1000 ? 42 : 36,
+            width: 176,
+            fontSize: resta >= 1000 ? 64 : 72,
+            lineHeight: 1.2,
+          }}
         >
-          {resta}
+          {milhar(resta)}
         </span>
         <div className="absolute flex" style={{ left: 196, top: 14, gap: 2 }}>
           {ORDENS.map((lab, i) => (
@@ -235,7 +247,7 @@ export function DivisaoGame({
             }}
           >
             <span style={{ ...NUNITO, fontSize: 17, color: K5_COR.tinta }}>{nome}</span>
-            <span style={{ ...BALOO, fontSize: 30, color: tema.main }}>({usa})</span>
+            <span style={{ ...BALOO, fontSize: 30, color: tema.main }}>({milhar(usa)})</span>
           </button>
         )
       })}
@@ -295,7 +307,7 @@ export function DivisaoGame({
       >
         <span style={{ ...NUNITO, fontSize: 18, color: tema.deep }}>restam</span>
         <span style={{ ...BALOO, fontSize: 50, lineHeight: 1.1, color: K5_COR.tinta }}>
-          {resta}
+          {milhar(resta)}
         </span>
       </div>
 

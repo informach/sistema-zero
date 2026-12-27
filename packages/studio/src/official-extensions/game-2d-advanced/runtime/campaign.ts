@@ -418,7 +418,11 @@ ${gameKitCampaignEventsRuntime}
         var feet = heroOnPlatform.y + heroOnPlatform.h;
         var overlaps = heroOnPlatform.x + heroOnPlatform.w > entity.prevX && heroOnPlatform.x < entity.prevX + entity.w;
         if (num(heroOnPlatform.vy, 0) >= 0 && Math.abs(feet - oldTop) <= 4 && overlaps) {
-          heroOnPlatform.x += entity.x - entity.prevX; heroOnPlatform.y += entity.y - entity.prevY;
+          // ⚠️ O contato RESOLVE a posição: o pé vai para o topo, como as peças sólidas fazem.
+          // Só zerar vy e levar o deslocamento deixava o pé onde a gravidade do passo o pôs
+          // (g·dt², ~0,14 px por passo): o herói afundava até sair da faixa de 4 px e caía
+          // através da plataforma ~1 s depois de pousar.
+          heroOnPlatform.x += entity.x - entity.prevX; heroOnPlatform.y = entity.y - heroOnPlatform.h;
           heroOnPlatform.onGround = true; heroOnPlatform.vy = 0;
         }
       }

@@ -32,7 +32,9 @@ import {
 import { BALOO, COR, SOMBRA_BOTAO, SOMBRA_CERTO, SOMBRA_ERRADO } from './m1-pecas'
 import type { ExploradorGameProps } from './tipos'
 
-const QUADROS: Readonly<{ [T in QuadroDoAno['tipo']]: (props: PropsDoQuadro<T>) => ReactNode }> = {
+export const QUADROS_DO_ANO: Readonly<{
+  [T in QuadroDoAno['tipo']]: (props: PropsDoQuadro<T>) => ReactNode
+}> = {
   relogio: QuadroRelogio,
   medidas: QuadroMedidas,
   blocos: QuadroBlocos,
@@ -83,7 +85,9 @@ export function AulaExpAno({
     Boolean(cartas) &&
     mode === 'play' &&
     (quadro.tipo === 'mostra' || feito || marks.has('etapa-2') || play.resposta !== null)
-  const Quadro = QUADROS[quadro.tipo] as (props: PropsDoQuadro<QuadroDoAno['tipo']>) => ReactNode
+  const Quadro = QUADROS_DO_ANO[quadro.tipo] as (
+    props: PropsDoQuadro<QuadroDoAno['tipo']>,
+  ) => ReactNode
   // No cartão parado, a figura traz os dados da pergunta; o quadro vazio diria “zero”.
   const cena = mode === 'still' ? config.cena : undefined
   if (cena && 'fileiras' in cena) return <CenaDoCartao cena={cena} />

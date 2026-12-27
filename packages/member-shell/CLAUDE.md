@@ -1,5 +1,16 @@
 # CLAUDE.md — @sistemazero/member-shell
 
+## O conteúdo do ano do Construtor (27/12/2026)
+
+- `games/explorador/aula-con-ano.tsx` desenha a mecânica `aula_con_ano`: o plano no alto, o material à esquerda
+  (`con-quadros.tsx` escolhe o quadro) e, à direita, o painel com o registro parcial, o teclado e as cartas.
+  Os quadros ficam em `con-{numeros,partes,mapa,malha,solidos,dados}.tsx`, com as peças de `con-pecas.tsx`.
+- **A etapa** vem da conferência e some da tela a cada toque: quem a guarda é `useEtapaDoCon` (`con-etapa.ts`), chamado
+  pelo `faisca-game-stage.tsx`. O quadro sozinho, sem ele, volta às cartas da estimativa.
+- Todo botão tem nome próprio, e arrastar sempre tem o caminho por toque. O teste
+  `tests/aula-con-ano.test.ts` joga as rodadas inteiras só com toques, com um erro no registro e um nas cartas.
+- Ver no navegador: `/faca-voce?curso=construtor&aula=1…45&momento=1…3` (`community-kids/e2e-scenes/fixtures/serve.ts`).
+
 ## A arte dos jogos das bibliotecas e o Saquinho (24/12/2026)
 
 Pedido dela: figuras fracas viraram flat 2D da família (cor chapada, sombra, brilho, rosto quando cabe) e

@@ -8,6 +8,21 @@ export * from './decides'
 export * from './decisoes'
 export { rotaComputacao } from './explorador/aula-computacao'
 export {
+  type ConfigDoCon,
+  dicaDaEtapa,
+  type EtapaDoCon,
+  etapaDoCon,
+  etapasDoCon,
+  type JogadaDoCon,
+  jogadaCertaDoCon,
+  LACUNA_DO_CON,
+  type LacunaDoCon,
+  MARCAS_DE_ETAPA,
+  perguntaDoCon,
+  type SolucaoDoCon,
+  valorNaLacuna,
+} from './explorador/aula-con-ano'
+export {
   CASAS_DO_ANO,
   type CenaDoAno,
   casasNoLugar,
@@ -17,6 +32,8 @@ export {
   relogioDigital,
   valorDosBlocos,
 } from './explorador/aula-exp-ano'
+export * from './explorador/con-ano-regras'
+export * from './explorador/con-ano-schemas'
 export {
   type DesenhoDaPergunta,
   FIGURAS_DA_PERGUNTA,

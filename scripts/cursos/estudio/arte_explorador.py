@@ -90,7 +90,8 @@ def gerar(slug, pecas):
             A.da_tela(inteiro, c, m, caixa=(x - 8, c['y'], c['x'] + c['w'] - x + 8, c['h']), depois=anel)
         elif nome.startswith('arrumacao-'):
             # O painel não traz o fundo dele: sem isso, o nome do personagem de antes aparece por baixo do novo.
-            fundo = f'<rect x="{A.n(c["x"])}" y="{A.n(c["y"])}" width="{A.n(c["w"])}" height="{A.n(c["h"])}" fill="#1b2547"/>'
+            cor = '#fff' if novo else '#1b2547'
+            fundo = f'<rect x="{A.n(c["x"])}" y="{A.n(c["y"])}" width="{A.n(c["w"])}" height="{A.n(c["h"])}" fill="{cor}"/>'
             A.da_tela(inteiro, c, m, antes=fundo)
         elif nome == 'envio' and novo:
             # A sombra da janela passa um pouco da borda de baixo.

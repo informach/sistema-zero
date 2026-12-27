@@ -141,3 +141,20 @@ somente o curso compartilhado. Cortesia de curso continua individual. Verificar
 a recusa para outro perfil, outra família, fonte revogada e vaga vencida ou
 encerrada. A assinatura familiar não abre o destino Escola. O ajuste não
 requer nova licença, alteração de preço ou migração.
+
+### Abertura e recuperação da prática na aula 2
+
+Medir em contexto novo o toque em Continuar até os controles habilitados da
+aula, separando a retomada, o vídeo e a prática. Verificar na rede que entrar
+na aula de vídeo não baixa os editores do Estúdio, Pinta e Molda. Abrir também
+uma parte de cada ferramenta, conferir o conteúdo do professor e reabrir o
+rascunho. A leitura atual do progresso da conta continua obrigatória.
+
+Em QA, durante o último movimento das pedras, devolver duas respostas HTTP 503
+com código `LEARNING_IDENTITY_UNAVAILABLE` apenas no navegador de teste. Esperar
+uma única repetição automática. Recarregar a página, voltar à prática e usar
+**Tentar salvar novamente**. A mesma jogada deve receber a confirmação real do
+servidor com o mesmo ID e permitir o próximo caso. Negativas 401 e 403 não
+devem disparar repetição automática. Alterar a jogada inicia outra tentativa.
+Em uma jogada que já pede conferência, sem rascunho anterior em voo, deve
+haver apenas o envio da tentativa, sem gravar o mesmo toque em separado.

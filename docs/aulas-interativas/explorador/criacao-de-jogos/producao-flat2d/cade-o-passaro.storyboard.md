@@ -6,7 +6,7 @@ Fala: [roteiro](../roteiros/cade-o-passaro.md). Voz da Helena: [helena-videos.el
 
 ## Clipe criacao-de-jogos-explorador-a02-p01 · Cada um do seu jeito
 
-Duração estimada: 57 s (pela fala) · Elenco: Helena, Zappy, Dedé criança, Debinha criança · Cenário: `sala-do-clube`
+Duração estimada: 56 s (pela fala) · Elenco: Helena, Zappy, Dedé criança, Debinha criança · Cenário: `sala-do-clube`
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -21,13 +21,13 @@ Duração estimada: 57 s (pela fala) · Elenco: Helena, Zappy, Dedé criança, D
 | 9 | “Eu toco no sapato, e o Dedé pula!” | conjunto | A mão toca na plaquinha do sapato. O Dedé pula. A Debinha continua parada. | Helena `apontar-e`; Dedé criança `pular` | cenário | uma resposta |
 | 10 | “E se eu tocar na mão aberta, quem responde?” | conjunto | A mão para perto da plaquinha da mão aberta, sem tocar. As crianças esperam. **Pausa de 3 s.** | Helena `escuta` | tudo | dar tempo de pensar |
 | 11 | “A Debinha! Ela bate palma, e o Dedé fica quieto.” | conjunto | A mão toca na plaquinha. A Debinha bate palma. O Dedé fica parado e sorri. | Debinha criança `palma`; Dedé criança `repouso` | cenário | só um responde |
-| 12 | “Toque na bandeira verde” | detalhe | O palco do jogo pronto. A mão toca na bandeira verde, e o pássaro some. **Tempo de ver: 1 s sem fala.** | Helena `escuta` | Estúdio | ligar a fala ao que está na tela |
+| 12 | “Toque na bandeira verde” | detalhe | O palco do jogo pronto. A mão toca na bandeira verde, e o pássaro some. | só a voz da Helena | Estúdio | ligar a fala ao que está na tela |
 | 13 | “e espere o pássaro voltar.” | detalhe | O palco só com o cachorro. O pássaro aparece de novo na mesma casa. | só a voz da Helena | Estúdio | ligar a fala ao que está na tela |
-| 14 | “Depois, toque no cachorro e no pássaro.” | detalhe | Um contorno passa pelo cachorro e pelo pássaro. | só a voz da Helena | Estúdio | ligar a fala ao que está na tela |
+| 14 | “Depois, toque no cachorro e no pássaro.” | detalhe | A mão toca no cachorro, que faz o som de bichinho, e depois no pássaro, que pula e volta ao chão. | só a voz da Helena | Estúdio | ligar a fala ao que está na tela |
 
 **Voz do Zappy:** “Eu adoro brincar de esconder!” A Helena grava o clipe inteiro, com esta frase; na montagem, a voz dele entra no lugar.
 
-**Termina em:** o jogo pronto, com um contorno no cachorro e outro no pássaro.
+**Termina em:** o jogo pronto, com os dois personagens depois do toque.
 
 **Acervo usado:** `palco-floresta`, `plaquinha-do-sapato`, `plaquinha-da-mao`, `botao-rodar`.
 
@@ -38,7 +38,7 @@ Duração estimada: 139 s (pela fala) · Elenco: Helena · Cenário: `estudio-ce
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |
 | 1 | “Vamos montar o nosso jogo! A mesa está vazia, e no palco estão o cachorro e o pássaro.” | detalhe | O Estúdio com a mesa vazia. No palco, o cachorro e o pássaro ganham um contorno, um de cada vez. | só a voz da Helena | Estúdio | ligar a fala ao que está na tela |
-| 2 | “Eu toco no cachorro, aqui embaixo do palco. O contorno amarelo mostra que agora é ele.” | detalhe | Embaixo do palco, na fileira Personagens, a mão toca no cachorro. A miniatura ganha o contorno dourado. | só a voz da Helena | Estúdio | ligar a fala ao que está na tela |
+| 2 | “Eu toco no cachorro, aqui embaixo do palco. O contorno azul mostra que agora é ele.” | detalhe | Embaixo do palco, na fileira Personagens, a mão toca no cachorro. A miniatura ganha o contorno dourado. | só a voz da Helena | Estúdio | ligar a fala ao que está na tela |
 | 3 | “Agora eu abro a gaveta amarela, a da bandeira.” | detalhe | A mão toca na gaveta amarela, Quando, na coluna da esquerda. A figura dela (bandeira) ganha um contorno, e a gaveta abre e mostra os blocos. | só a voz da Helena | Estúdio | abrir a gaveta |
 | 4 | “Este bloco, com a mãozinha, é o Ao tocar.” | detalhe | Dentro da gaveta aberta, só o bloco Ao tocar ganha um contorno, com o desenho dele bem de perto. A mão não toca em nada. | só a voz da Helena | Estúdio | mostrar o desenho e o nome do bloco |
 | 5 | “Ele fica esperando. Quando alguém toca no personagem, ele começa.” | detalhe | O bloco Ao tocar continua em destaque na gaveta. A mãozinha dele balança, sem ninguém tocar. | só a voz da Helena | Estúdio | dizer o que o bloco faz |
