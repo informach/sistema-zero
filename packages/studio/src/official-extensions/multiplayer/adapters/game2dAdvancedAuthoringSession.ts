@@ -17,6 +17,7 @@ import type {
 } from '../../game-2d-advanced/runtimeContract'
 import { PresentationError } from '../adapter-runtime-contract'
 import { createGame2dAdvancedAdapter } from './game2dAdvanced'
+import { CAMPAIGN_HERO_DEFINITION } from './game2dAdvancedCampaignIds'
 import { GAME_2D_ADVANCED_PRESENTATION } from './game2dAdvancedPhysics'
 import {
   createGame2dAdvancedRuntimeBridge,
@@ -119,6 +120,10 @@ function composeSession(options: Game2dAdvancedAuthoringSessionOptions, claimOpe
         rules,
         ownSlot: context.playerSlot,
         ...(options.onControlsActive ? { onControlsActive: options.onControlsActive } : {}),
+        // A aventura (MP-35): o herói da vaga é o da aventura; as teclas valem sem o vínculo.
+        controlsWithoutBinding: rules.entities.some(
+          (definition) => definition.id === CAMPAIGN_HERO_DEFINITION,
+        ),
         pose(view) {
           const kind = view.presentation.kind
           const size = typeof kind === 'number' ? appearance[kind] : undefined

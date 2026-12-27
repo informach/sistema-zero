@@ -42,7 +42,11 @@ function participant(entities: ReturnType<typeof entity>[], slot: 1 | 2 = 1) {
 }
 
 /** A ponte de réplicas e a porta do motor, de mentira, só para observar a composição. */
-function setup(ownSlot: 1 | 2 = 1, restartEndsNativeBindings?: boolean) {
+function setup(
+  ownSlot: 1 | 2 = 1,
+  restartEndsNativeBindings?: boolean,
+  controlsWithoutBinding?: boolean,
+) {
   const log: string[] = []
   const replicas = new Map<number, LocalEntityHandle>()
   const lifecycle = new Set<(event: RuntimeLifecycleEvent) => void>()
@@ -117,6 +121,7 @@ function setup(ownSlot: 1 | 2 = 1, restartEndsNativeBindings?: boolean) {
     pose: (view: AuthorizedEntityView) => ({ x: view.position[0] }),
     onControlsActive: (active) => controls.push(active),
     restartEndsNativeBindings,
+    controlsWithoutBinding,
   })
   return {
     log,
@@ -214,6 +219,22 @@ describe('vínculo nativo comum aos motores', () => {
     composed.presentation.usePlayerControls(meu)
     input('sem-comecar')
     composed.start()
+    input('valendo')
+    composed.runtime.stop()
+    input('pausado')
+    composed.runtime.resume()
+    input('de-novo')
+    expect(received).toEqual(['valendo', 'de-novo'])
+  })
+
+  test('na aventura (MP-35), as teclas valem sem o vínculo: o herói da vaga é o da aventura', () => {
+    const { composed, input, controls } = setup(1, undefined, true)
+    const received: unknown[] = []
+    composed.runtime.subscribeInput((value) => received.push(value))
+    composed.runtime.validateState?.(participant([entity(1, 1)]))
+    input('antes')
+    composed.start()
+    expect(controls).toEqual([true])
     input('valendo')
     composed.runtime.stop()
     input('pausado')

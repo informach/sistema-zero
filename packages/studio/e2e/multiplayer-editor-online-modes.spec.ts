@@ -495,21 +495,33 @@ test('2D Avançado: a aventura na sala online tem a cabeçada, a escada e a águ
     await a.page.waitForTimeout(ms)
     await a.page.keyboard.up(key)
   }
-  await online(a.page).locator('iframe[data-online-screen]').click()
-  // A cabeçada: o herói nasce debaixo de um bloco de prêmio e pula no lugar (espaço).
-  await hold('Space', 400)
-  await reached(1)
-  // A escada encostada na parede da esquerda: anda até a parede e sobe (seta de cima).
-  await hold('ArrowLeft', 1_500)
-  await hold('ArrowUp', 2_500)
-  await reached(2)
-  // A água à direita: anda até dentro dela e nada para cima até a superfície.
-  await hold('ArrowRight', 3_000)
-  await hold('ArrowUp', 3_000)
-  await reached(3)
-  await expect
-    .poll(async () => (await coins(screenA)) === (await coins(screenB)), { timeout: 10_000 })
-    .toBe(true)
-  await online(a.page).getByRole('button', { name: 'Encerrar a sala' }).click()
-  await expectPhase(a, 'closed')
+  // A sala fecha também quando um passo falha: uma sala esquecida ocupa a capacidade do serviço e
+  // recusa as salas dos casos seguintes.
+  let closed = false
+  try {
+    await online(a.page).locator('iframe[data-online-screen]').click()
+    // A cabeçada: o herói nasce debaixo de um bloco de prêmio e pula no lugar (espaço).
+    await hold('Space', 400)
+    await reached(1)
+    // A escada encostada na parede da esquerda: anda até a parede e sobe (seta de cima).
+    await hold('ArrowLeft', 1_500)
+    await hold('ArrowUp', 2_500)
+    await reached(2)
+    // A água à direita: anda até dentro dela e nada para cima até a superfície.
+    await hold('ArrowRight', 3_000)
+    await hold('ArrowUp', 3_000)
+    await reached(3)
+    await expect
+      .poll(async () => (await coins(screenA)) === (await coins(screenB)), { timeout: 10_000 })
+      .toBe(true)
+    await online(a.page).getByRole('button', { name: 'Encerrar a sala' }).click()
+    await expectPhase(a, 'closed')
+    closed = true
+  } finally {
+    if (!closed)
+      await online(a.page)
+        .getByRole('button', { name: 'Encerrar a sala' })
+        .click({ timeout: 5_000 })
+        .catch(() => {})
+  }
 })
