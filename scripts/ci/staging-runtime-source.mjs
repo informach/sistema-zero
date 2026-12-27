@@ -3,13 +3,16 @@ import { pathToFileURL } from 'node:url'
 import { githubPages } from './github-promoted-pr.mjs'
 import { productionCiJobs } from './production-release.mjs'
 
+// Sem nome repetido: `multiplayer-kernel` já vem das provas de produção (MP-60).
 export const stagingRuntimeCiJobs = Object.freeze([
-  ...productionCiJobs,
-  'arquipelago',
-  'studio-python-extensions',
-  'members-image',
-  'molda-cenarios-e2e',
-  'multiplayer-kernel',
+  ...new Set([
+    ...productionCiJobs,
+    'arquipelago',
+    'studio-python-extensions',
+    'members-image',
+    'molda-cenarios-e2e',
+    'multiplayer-kernel',
+  ]),
 ])
 
 /** Manual staging accepts a fully qualified internal candidate before the app wave.

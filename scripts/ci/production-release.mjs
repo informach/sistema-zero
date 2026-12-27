@@ -23,7 +23,43 @@ const shaPattern = /^[a-f0-9]{40}$/
 // Match the canonical per-deployment build/retirement budget. The outer wave
 // remains bounded below the workflow's 180 minutes.
 export const PRODUCTION_APPLICATION_TIMEOUT_MS = 60 * 60 * 1000
-export const productionCiJobs = Object.freeze([
+/**
+ * MP-60: as provas do Multiplayer que uma release de produção exige, cada uma com os jobs do
+ * `ci.yml` que a produzem (na mesma tentativa do PR promovido). Prova sem job verde não existe:
+ * pulado, cancelado, em andamento, repetido ou de outro run reprova.
+ */
+export const productionMultiplayerProofs = Object.freeze({
+  // Protocolo, regras, cliente e os contratos HTTP/HMAC entre o serviço, a borda e o Members (MP-56).
+  'multiplayer-contracts': Object.freeze(['ci-multiplayer', 'ci-pacotes']),
+  // Direitos, cotas e as 10 000 intercalações das salas no Postgres real (MP-09/11/56).
+  'multiplayer-sql-rights': Object.freeze(['ci-banco', 'ci-multiplayer']),
+  // Socket pela borda, várias réplicas, drenagem, cerca e retomada pelo diário (MP-20/23/24).
+  'multiplayer-wss-recovery': Object.freeze(['ci-multiplayer']),
+  // Kernel reproduzível da fonte, lock e ABI, e a paridade entre os hosts (MP-01/05/06/07).
+  'multiplayer-kernel-parity': Object.freeze(['multiplayer-kernel', 'ci-multiplayer']),
+  // As telas nos três navegadores: online, modos, Python e aparelhos (MP-21/22/45/57).
+  'multiplayer-browser-matrix': Object.freeze([
+    'multiplayer-online-browser',
+    'multiplayer-online-modos',
+    'multiplayer-python-browser',
+    'multiplayer-dispositivos',
+  ]),
+  // O pacote local com as wheels reais nos três sistemas (MP-49).
+  'multiplayer-native-matrix': Object.freeze([
+    'multiplayer-pacote-local-ubuntu-24.04',
+    'multiplayer-pacote-local-windows-latest',
+    'multiplayer-pacote-local-macos-latest',
+  ]),
+  // Artefatos do lançamento iguais ao manifesto, do mesmo lock, com licenças, dependências e a
+  // varredura de segredos (MP-53), montados no job do pacote local de cada sistema.
+  'multiplayer-artifact-integrity': Object.freeze([
+    'multiplayer-pacote-local-ubuntu-24.04',
+    'multiplayer-pacote-local-windows-latest',
+    'multiplayer-pacote-local-macos-latest',
+  ]),
+})
+
+const legacyProductionCiJobs = [
   'ci',
   'desktop-windows',
   'studio-storage-macos',
@@ -45,7 +81,31 @@ export const productionCiJobs = Object.freeze([
   'studio-e2e-webkit-2',
   'studio-e2e-webkit-3',
   'studio-e2e-webkit-4',
+]
+
+export const productionCiJobs = Object.freeze([
+  ...new Set([...legacyProductionCiJobs, ...Object.values(productionMultiplayerProofs).flat()]),
 ])
+
+/**
+ * MP-60: os jobs exigidos de UMA tentativa do CI. Cada nome precisa aparecer uma vez, concluído com
+ * sucesso e no mesmo run; o que falta diz também as provas do Multiplayer que ficaram sem job.
+ */
+export function qualifyProductionRelease({ runId, jobs }) {
+  const failedJobs = productionCiJobs.filter((name) => {
+    const matches = jobs.filter((job) => job.name === name)
+    return (
+      matches.length !== 1 ||
+      matches[0].status !== 'completed' ||
+      matches[0].conclusion !== 'success' ||
+      matches[0].run_id !== runId
+    )
+  })
+  const missingProofs = Object.entries(productionMultiplayerProofs)
+    .filter(([, required]) => required.some((name) => failedJobs.includes(name)))
+    .map(([proof]) => proof)
+  return { allowed: failedJobs.length === 0, failedJobs, missingProofs }
+}
 
 /** No Railway provider is touched until the promoted tree, CI attempt and PR plan are proven. */
 export async function resolveProductionSource(sha, get) {
@@ -88,16 +148,15 @@ export async function resolveProductionSource(sha, get) {
   )
     throw new Error('Última tentativa CI do PR não está verde')
   const jobs = await pages(get, `/actions/runs/${run.id}/attempts/${run.run_attempt}/jobs`, 'jobs')
-  for (const name of productionCiJobs) {
-    const matches = jobs.filter((job) => job.name === name)
-    if (
-      matches.length !== 1 ||
-      matches[0].status !== 'completed' ||
-      matches[0].conclusion !== 'success' ||
-      matches[0].run_id !== run.id
+  const qualification = qualifyProductionRelease({ runId: run.id, jobs })
+  if (!qualification.allowed)
+    throw new Error(
+      `Jobs da mesma tentativa CI não foram qualificados: ${qualification.failedJobs.join(', ')}${
+        qualification.missingProofs.length
+          ? ` (provas do Multiplayer ausentes: ${qualification.missingProofs.join(', ')})`
+          : ''
+      }`,
     )
-      throw new Error('Nove jobs da mesma tentativa CI não foram qualificados')
-  }
   const name = `railway-production-plan-${pr.head.sha}`
   const artifacts = await pages(get, `/actions/artifacts?name=${name}`, 'artifacts')
   for (const artifact of artifacts
@@ -235,9 +294,13 @@ export async function runProductionRelease(input, ports) {
   // Keep the whole-wave deadline authoritative even after a long backend barrier.
   const appDeadline = Math.min(deadline, ports.now() + PRODUCTION_APPLICATION_TIMEOUT_MS)
   const commercialBackends = new Set(['catalog', 'payments', 'referrals'])
+  // MP-60: o serviço de salas lê o Members novo (quem hospeda, direitos, avisos) e a borda e os apps
+  // novos falam com ele: sobe depois da barreira do Members e é retirado antes deles.
+  const roomServices = new Set(['multiplayer'])
   const phases = [
     apps.filter((name) => commercialBackends.has(name)),
-    apps.filter((name) => !commercialBackends.has(name)),
+    apps.filter((name) => roomServices.has(name)),
+    apps.filter((name) => !commercialBackends.has(name) && !roomServices.has(name)),
   ]
   // The Admin must not send community filters to a previous backend version.
   // Retire old commercial readers/writers before starting dependent applications.
