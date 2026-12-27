@@ -2,7 +2,7 @@
 
 ## Revisão geral para 7 e 8 anos
 
-A fonte das falas é `docs/aulas-interativas-tecnico/matematica-olimpica/producao/explorador_video/`. Os 79 clipes das 32 aulas passaram pela conferência de roteiro, pausas, vozes e âncoras. A conferência após a aula 18 registra 167 convites à participação. Os testes dos jogos passaram nos 24 arquivos da faixa. A validação visual e o teste de interação de cada aula aparecem abaixo conforme a produção avança.
+A fonte das falas é `docs/aulas-interativas-tecnico/matematica-olimpica/producao/explorador_video/`. Os 79 clipes das 32 aulas passaram pela conferência de roteiro, pausas, vozes e âncoras. A conferência após a aula 19 registra 167 convites à participação. Os testes dos jogos passaram nos 24 arquivos da faixa. A validação visual e o teste de interação de cada aula aparecem abaixo conforme a produção avança.
 
 - Removemos a leitura dos comandos de navegação. Depois de esperar a resposta, a professora confirma uma descoberta ou dá a primeira pista para jogar.
 - Uma pergunta sobre o 132 agora distingue as dezenas soltas das que já entraram na centena. Para doze flores, a criança mostra três grupos de quatro com três dedos.
@@ -26,6 +26,7 @@ Para alterar uma animação na fonte, use o gerador da aula em `scripts/cursos/e
 | 13 | `matematica_caixas_explorador.py` | 14 | `matematica_codigo_explorador.py` |
 | 15 | `matematica_guardar_explorador.py` | 16 | `matematica_unidade_explorador.py` |
 | 17 | `matematica_tempo_explorador.py` | 18 | `matematica_retangulos_explorador.py` |
+| 19 | `matematica_milhar_explorador.py` | | |
 
 ## Aula 1 · Contar, comparar e transformar quantidades
 
@@ -138,3 +139,9 @@ Para alterar uma animação na fonte, use o gerador da aula em `scripts/cursos/e
 - Uma placa, um lado, uma peça da cerca. A volta aparece na ordem da contagem e a Debinha acompanha o gesto. O Dedé guarda a primeira ideia e testa uma segunda. Na tela do jogo, a demonstração passa por Guardar, mudar linhas, reconhecer as sobras e identificar um retângulo já guardado que só virou de lado.
 - A lista indica quantas formas faltam. No celular fica abaixo dos controles. A marca amarela percorre os lados e a lista conserva o total enquanto a contagem avança. Testes em 390 e 1280 px cobrem as duas rodadas, duplicata, rotação, sobras, escolha antes da hora, erro e conclusão. Passaram também os 29 testes de lógica e de interface do grupo.
 - Revi a articulação do Dedé e separei os toques em menos e mais. Conferi os dois EdSVG no pacote extraído, inclusive os 83 quadros da fala do Dedé. Ouvi os 2 min 58 s do MP4. Há 69 legendas, 3,23 s livres no corte e áudio em −18,3 LUFS.
+
+## Aula 19 · Números até o milhar
+
+- A mesma coleção mostra o valor de cada casa. No 11, um pacote e uma solta explicam como os dois algarismos iguais podem ter valores diferentes. Zappy se refere ao 318 completo. O vídeo acompanha os dez álbuns de cem e depois mostra as duas trocas do 199 para o 200.
+- No jogo, a placa tem dez por dez quadradinhos e o cubo mostra dez camadas. A montagem mantém as casas alinhadas no celular. Os controles de cada algarismo vão de 0 a 9. Abrir peças e trocar dez continuam nas contas armadas. O vídeo completa a montagem de 243 e a ordenação antes de indicar Conferir. As respostas das perguntas de cada rodada ficam para a criança.
+- Passaram as três rodadas com erro e correção em 390 e 1280 px, os sete testes de conteúdo e interação do grupo e a verificação de tipos do member-shell. Ouvi os 4 min 17 s e conferi os dois projetos extraídos, os 119 quadros da fala do Zappy, as 100 legendas e os 3,28 s livres para o corte. Áudio em −18,3 LUFS.
