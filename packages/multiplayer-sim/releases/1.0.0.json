@@ -13,12 +13,12 @@
   },
   "previous": null,
   "kernelHashes": {
-    "current": "ede89f6d5abeb3efc5518562296ee0cbecd2c95d43698189fbc2d747b700a02e",
+    "current": "a6b955bce657e2eda97a5f8eeabeea00551d7e9a741e452504d9f8ee33a8dfce",
     "retained": []
   },
   "lock": {
-    "compatibilityLockSha256": "d6a5cfadc0b2658f4bbec82dc39314b196af104c7ea51a8ee78a5859ef3fd103",
-    "wasmHash": "ede89f6d5abeb3efc5518562296ee0cbecd2c95d43698189fbc2d747b700a02e",
+    "compatibilityLockSha256": "ee10caba36f6a069035abd5f70bb2feb707a7087d1994013d6753de6f3df302d",
+    "wasmHash": "a6b955bce657e2eda97a5f8eeabeea00551d7e9a741e452504d9f8ee33a8dfce",
     "sdk": "0.18.10",
     "transport": "0.18.5",
     "wasmtime": "51.0.0",
@@ -64,14 +64,14 @@
     {
       "target": "navegador",
       "url": "navegador/sistemazero-multiplayer-navegador-1.0.0.zip",
-      "sha256": "db9ef3a6d53a8ec646f2e09e9c121b920cc538716a6cac46bce61432e11c9d1a",
-      "bytes": 5704113
+      "sha256": "6dee6ff5bcc2412facc862039a2d6fed7bccf58a17428248221a27455b77da23",
+      "bytes": 5725979
     },
     {
       "target": "pacote-local",
       "url": "pacote-local/sistemazero-multiplayer-pacote-local-1.0.0.zip",
-      "sha256": "842bed0010fb9cd1fe34efad707de0c718e87ed24e48b114ce62fc8dce1099a9",
-      "bytes": 5290056
+      "sha256": "fff6f42983ec600856bfc885cb98959bd4bc11bbc485d902f4bf8b7fe933d719",
+      "bytes": 5311648
     }
   ]
 }
