@@ -55,7 +55,20 @@ await runKidsComponentBrowser(
           assert.ok(m.base <= m.limite + 1, `${onde} mão saiu do botão`)
         }
       }
-      await page.getByRole('button', { name: 'Vamos!', exact: true }).click()
+      const vamos = page.getByRole('button', { name: 'Vamos!', exact: true })
+      await page.keyboard.press('Tab')
+      await vamos.focus()
+      const foco = await vamos.evaluate((botao) => {
+        const estilo = getComputedStyle(botao)
+        return {
+          visivel: botao.matches(':focus-visible'),
+          contorno: parseFloat(estilo.outlineWidth),
+          pulso: botao.getAnimations().some((a) => a.animationName === 'kz-chama'),
+        }
+      })
+      assert.ok(foco.visivel && foco.contorno > 0 && !foco.pulso, 'O pulso escondeu o foco')
+      if (materia === 0) await page.keyboard.press('Enter')
+      else await vamos.click()
       assert.equal(await page.locator('#root').getAttribute('data-iniciou'), 'sim')
     }
     await page.emulateMedia({ reducedMotion: 'reduce' })

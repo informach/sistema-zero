@@ -9450,7 +9450,8 @@
     }
   }
   @media (prefers-reduced-motion: no-preference) {
-    .kz-abertura__acao[data-chamando] > .kz-botao {
+    /* O pulso usa o contorno. Com teclado, mantenha o anel de foco da faixa. */
+    .kz-abertura__acao[data-chamando] > .kz-botao:not(:focus-visible) {
       animation: kz-chama 1.3s ease-in-out infinite;
     }
     .kz-abertura__mao {
