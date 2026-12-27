@@ -235,7 +235,7 @@ describe('a conferência vê a mesma partida que o palco', () => {
       expect(compare(source)).toBe(true)
   })
 
-  test('240 programas sorteados', () => {
+  describe('240 programas sorteados', () => {
     let seed = 20261223
     const pick = <T>(list: readonly T[]): T => {
       seed = (Math.imul(seed, 1103515245) + 12345) & 0x7fffffff
@@ -307,8 +307,8 @@ describe('a conferência vê a mesma partida que o palco', () => {
     }
     const lines = (who: string, depth = 0): string =>
       Array.from({ length: pick([1, 2, 3]) }, () => line(who, depth)).join(' ')
-    let compared = 0
-    for (let i = 0; i < 240; i++) {
+    // Sorteie uma vez, em ordem. Cada lote roda sozinho sem depender dos testes anteriores.
+    const programs = Array.from({ length: 240 }, () => {
       const scripts = ['gato', 'estrela'].flatMap((who) =>
         (['comecar', 'tocar', 'encostar', 'juntar', 'acender', 'sinal'] as const)
           .filter((event) => event === 'comecar' || pick([true, false]))
@@ -327,8 +327,13 @@ describe('a conferência vê a mesma partida que o palco', () => {
             ),
           ),
       )
-      if (compare(scene(scripts, pick(['2d', '3d'])))) compared += 1
+      return scene(scripts, pick(['2d', '3d']))
+    })
+    for (let start = 0; start < programs.length; start += 60) {
+      test(`programas ${start + 1} a ${start + 60}`, () => {
+        const batch = programs.slice(start, start + 60)
+        expect(batch.filter((source) => compare(source)).length).toBeGreaterThan(50)
+      })
     }
-    expect(compared).toBeGreaterThan(200)
   })
 })
