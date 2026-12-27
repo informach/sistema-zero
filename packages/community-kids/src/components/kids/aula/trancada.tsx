@@ -2,7 +2,7 @@
 
 import { Botao, desde, Foto, Ladrilho, Recado } from '@sistemazero/member-shell/components/kids'
 import { Lock, Play } from 'lucide-react'
-import Link from 'next/link'
+import Link from '@/components/kids/learning-link'
 import type { AulaDoCurso } from '@/lib/curso'
 import { capaDoCurso } from '../curso/capa'
 import { AltoDaPagina } from '../moldura/alto-da-pagina'
