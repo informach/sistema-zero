@@ -1162,6 +1162,16 @@
   }
 }
 
+/* O rodapé acompanha a borda da janela mesmo quando há poucos cubos no prato. */
+.kz-jogo[data-mecanica="pesos"] {
+  min-height: 100dvh;
+}
+@media (width < 64rem) {
+  .kz-jogo[data-mecanica="pesos"] {
+    min-height: calc(100dvh - var(--kids-topo) - var(--kids-barra));
+  }
+}
+
 /* O quadro do Explorador precisa de 310 px para os três cubos de cada prato. */
 @media (width < 25rem) {
   .kz-jogo[data-mecanica="pesos"] .kz-palco {
