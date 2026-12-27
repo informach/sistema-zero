@@ -44,6 +44,7 @@ O conteúdo completo de ensino foi escrito para os vídeos. A prática principal
 - [Inventário das fontes](pesquisa/fontes.json).
 - [Programa cumulativo Canguru → cursos e retomadas](programa-para-curso.csv).
 - [O que falta nas aulas, do Construtor ao Realizador](O-QUE-FALTA-2026-12-27.md) (comparação com a BNCC e as provas).
+- [Plano de aulas do Construtor: de 25 para 45](../../aulas-interativas/construtor/matematica-olimpica/PLANO-DE-AULAS-2026-12-27.md) (proposta, à espera da aprovação).
 - [Aula → prática nos três níveis](matriz-de-cobertura.csv).
 - [Bibliotecas por faixa](pesquisa/resumo-bibliotecas.json).
 - [Verificação matemática e editorial](pesquisa/verificacao-editorial.json).
