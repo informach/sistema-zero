@@ -25,6 +25,7 @@
     "Validate Python performance and reproduction instruments",
     "Verificar cancelamento Python por RPC no runtime real",
     "Preparar e verificar biblioteca padrão Python hermética",
+    "Compartilhar os arquivos verificados do Pyodide",
     "Provar objetivos Python com programas reais no sandbox sem rede",
     "Provar objetivos Jogo 3D e three.js no sandbox sem rede",
     "Preservar evidências dos objetivos Python e 3D",
