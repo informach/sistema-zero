@@ -39,6 +39,8 @@ import { startSplitBalancer } from '../helpers/split-balancer'
 const enabled = Boolean(process.env.MP_TEST_DATABASE_URL && process.env.MP_TEST_REDIS_URL)
 const NODE_SCRIPT = resolve(import.meta.dir, '../fixtures/multiplayer-node-process.ts')
 const REGISTRY_KEY = 'segredo-do-registro-dos-nos-de-teste-0001'
+/** MP-59: cada release do ensaio roda um commit (o N e o N-1 do rollout). */
+const COMMIT_OF_RELEASE: Record<string, string> = { n: 'a'.repeat(40), 'n-1': 'b'.repeat(40) }
 
 interface NodeProcess {
   name: string
@@ -56,6 +58,7 @@ interface NodeStatus {
   node: string
   binding: string | null
   release: string
+  commit: string | null
   state: string
   ready: boolean
   rooms: string[]
@@ -201,6 +204,8 @@ describe.skipIf(!enabled)('6.6 (MP-24): várias réplicas, roteamento e drenagem
         MP_NODE_REGISTRY_KEY: REGISTRY_KEY,
         MP_NODE_ADDRESS: `http://127.0.0.1:${port}`,
         MP_RELEASE: options.release,
+        // MP-59: o commit que o contêiner roda (o Railway injeta no deploy de origem GitHub).
+        RAILWAY_GIT_COMMIT_SHA: COMMIT_OF_RELEASE[options.release] ?? COMMIT_OF_RELEASE.n,
         MP_DRAIN_GRACE_MS: '2000',
         MP_TEST_PUBLICATION_ID: publicationId,
         ...(options.clockOffsetMs
@@ -308,6 +313,14 @@ describe.skipIf(!enabled)('6.6 (MP-24): várias réplicas, roteamento e drenagem
     await rig?.dispose()
     if (checkpointDir) await rm(checkpointDir, { recursive: true, force: true })
   }, 60_000)
+
+  test('MP-59: cada nó diz, de dentro do processo, o commit que roda', async () => {
+    const a = nodes.get('a')
+    const b = nodes.get('b')
+    if (!a || !b) throw new Error('nós fora')
+    expect((await status(a)).commit).toBe(COMMIT_OF_RELEASE.n)
+    expect((await status(b)).commit).toBe(COMMIT_OF_RELEASE['n-1'])
+  })
 
   test('a conexão resolve o processo dono, não uma réplica aleatória', async () => {
     const b = nodes.get('b')
