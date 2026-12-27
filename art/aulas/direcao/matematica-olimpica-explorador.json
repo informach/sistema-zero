@@ -12793,7 +12793,7 @@
       "clipe": "video-32-ideia",
       "aula": 32,
       "titulo": "A pista que vem primeiro",
-      "duracaoEstimadaS": 55,
+      "duracaoEstimadaS": 86,
       "elenco": ["helena", "dede-crianca"],
       "figurino": {
         "helena": "helena-aula",
@@ -12809,7 +12809,7 @@
       ],
       "planos": [
         {
-          "ancora": "O Dedé escondeu um carrinho, uma bola e um pião em três caixas: vermelha, azul e verde.",
+          "ancora": "Oi!",
           "plano": "conjunto",
           "alvo": "cena",
           "transicao": "continuidade"
@@ -12827,7 +12827,7 @@
           "transicao": "continuidade"
         },
         {
-          "ancora": "Aponte com o dedo a pista que veio primeiro.",
+          "ancora": "Aponte com o dedo a pista que já dizia o lugar de um brinquedo.",
           "plano": "conjunto",
           "alvo": "pistas",
           "transicao": "continuidade"
@@ -12835,19 +12835,19 @@
       ],
       "eventos": [
         {
-          "ancora": "O Dedé escondeu um carrinho, uma bola e um pião em três caixas: vermelha, azul e verde.",
+          "ancora": "Oi!",
           "alvo": "cena",
           "mecanismo": "aparecer",
           "detalhe": "Dedé com lupa, no quarto, diante das três caixas fechadas. Helena à esquerda."
         },
         {
-          "ancora": "O Dedé escondeu um carrinho, uma bola e um pião em três caixas: vermelha, azul e verde.",
+          "ancora": "Oi!",
           "alvo": "helena",
           "pose": "apresentar",
           "expressao": "curiosa"
         },
         {
-          "ancora": "O Dedé escondeu um carrinho, uma bola e um pião em três caixas: vermelha, azul e verde.",
+          "ancora": "Oi!",
           "alvo": "dede-crianca",
           "pose": "repouso"
         },
@@ -12871,25 +12871,25 @@
           }
         },
         {
-          "ancora": "A do carrinho.",
+          "ancora": "Eu começo pela do carrinho.",
           "alvo": "pista-forte",
           "mecanismo": "contorno",
           "detalhe": "O cartão do carrinho acende; na tabela, a casa carrinho e vermelha ganha um visto, e o resto da linha e da coluna, um xis."
         },
         {
-          "ancora": "Agora a bola: a vermelha já tem dono, e a azul não pode.",
+          "ancora": "Agora a bola.",
           "alvo": "linha-da-bola",
           "mecanismo": "lugar-vazio",
           "detalhe": "Na linha da bola, duas casas ganham xis e a verde ganha um visto."
         },
         {
-          "ancora": "E o pião fica na azul.",
+          "ancora": "Qual caixa ficou livre?",
           "alvo": "caixas",
           "mecanismo": "troca-estado",
           "detalhe": "As três caixas se abrem com os brinquedos dentro."
         },
         {
-          "ancora": "E o pião fica na azul.",
+          "ancora": "Qual caixa ficou livre?",
           "alvo": "dede-crianca",
           "pose": "comemorar"
         },
@@ -12906,7 +12906,7 @@
           "expressao": "satisfeita"
         },
         {
-          "ancora": "Aponte com o dedo a pista que veio primeiro.",
+          "ancora": "Aponte com o dedo a pista que já dizia o lugar de um brinquedo.",
           "alvo": "helena",
           "pose": "escuta",
           "expressao": "atencao",
@@ -12921,7 +12921,7 @@
           }
         },
         {
-          "ancora": "Aponte com o dedo a pista que veio primeiro.",
+          "ancora": "Aponte com o dedo a pista que já dizia o lugar de um brinquedo.",
           "alvo": "dede-crianca",
           "pose": "apontar-d",
           "expressao": "satisfeita",
@@ -12937,7 +12937,7 @@
       "clipe": "video-32-ideia-1",
       "aula": 32,
       "titulo": "Par ou ímpar",
-      "duracaoEstimadaS": 51,
+      "duracaoEstimadaS": 70,
       "elenco": ["helena", "debinha-crianca", "zappy"],
       "figurino": {
         "helena": "helena-aula",
@@ -12947,7 +12947,7 @@
       "objetos": ["pessoa-de-papel", "numeral-grande", "fila-de-pares", "analogia-sapatos"],
       "planos": [
         {
-          "ancora": "Uma boa pista tira lugares até sobrar um só.",
+          "ancora": "Lembra do mistério das caixas?",
           "plano": "medio-da-professora",
           "alvo": "ideia-da-parte-1",
           "transicao": "continuidade"
@@ -12959,13 +12959,13 @@
           "transicao": "continuidade"
         },
         {
-          "ancora": "Um par, dois pares, três, quatro.",
+          "ancora": "Vamos juntar dois de cada vez.",
           "plano": "detalhe",
           "alvo": "bonecos",
           "transicao": "continuidade"
         },
         {
-          "ancora": "Nove é ímpar: sobra um sozinho.",
+          "ancora": "Nove é ímpar, porque sobrou um.",
           "plano": "comparacao",
           "alvo": "par-e-impar",
           "transicao": "corte"
@@ -12983,13 +12983,13 @@
           "transicao": "continuidade"
         },
         {
-          "ancora": "É como sapatos: em número par, cada pé tem o seu companheiro.",
+          "ancora": "É como arrumar os sapatos.",
           "plano": "proximo",
           "alvo": "quadro-analogia",
           "transicao": "continuidade"
         },
         {
-          "ancora": "Junte os dedos de uma mão com os da outra: dez dedos, cinco pares.",
+          "ancora": "Abra as duas mãos. Agora encoste uma na outra, dedo com dedo. Quantos pares de dedos você formou?",
           "plano": "conjunto",
           "alvo": "pares",
           "transicao": "continuidade"
@@ -12997,13 +12997,13 @@
       ],
       "eventos": [
         {
-          "ancora": "Uma boa pista tira lugares até sobrar um só.",
+          "ancora": "Lembra do mistério das caixas?",
           "alvo": "ideia-da-parte-1",
           "mecanismo": "aparecer",
           "detalhe": "O desenho da ideia da parte 1, pequeno, ao lado da Helena."
         },
         {
-          "ancora": "Uma boa pista tira lugares até sobrar um só.",
+          "ancora": "Lembra do mistério das caixas?",
           "alvo": "helena",
           "pose": "apresentar",
           "expressao": "satisfeita"
@@ -13045,13 +13045,13 @@
           "pose": "pensar"
         },
         {
-          "ancora": "Um par, dois pares, três, quatro.",
+          "ancora": "Vamos juntar dois de cada vez.",
           "alvo": "bonecos",
           "mecanismo": "separar-juntar",
           "detalhe": "Os bonecos se juntam dois a dois; o nono fica sozinho."
         },
         {
-          "ancora": "Nove é ímpar: sobra um sozinho.",
+          "ancora": "Nove é ímpar, porque sobrou um.",
           "alvo": "par-e-impar",
           "mecanismo": "comparar",
           "detalhe": "O 9 aparece com o boneco sozinho aceso; ao lado, o 8, com quatro duplas."
@@ -13074,19 +13074,19 @@
           "pose": "celebrando"
         },
         {
-          "ancora": "É como sapatos: em número par, cada pé tem o seu companheiro.",
+          "ancora": "É como arrumar os sapatos.",
           "alvo": "quadro-analogia",
           "mecanismo": "analogia",
           "detalhe": "Desenho de 2 a 3 s: três pares de sapatos e um pé sozinho."
         },
         {
-          "ancora": "É como sapatos: em número par, cada pé tem o seu companheiro.",
+          "ancora": "É como arrumar os sapatos.",
           "alvo": "helena",
           "pose": "repouso",
           "expressao": "satisfeita"
         },
         {
-          "ancora": "Junte os dedos de uma mão com os da outra: dez dedos, cinco pares.",
+          "ancora": "Abra as duas mãos. Agora encoste uma na outra, dedo com dedo. Quantos pares de dedos você formou?",
           "alvo": "helena",
           "pose": "escuta",
           "expressao": "atencao",
@@ -13101,7 +13101,7 @@
           }
         },
         {
-          "ancora": "Junte os dedos de uma mão com os da outra: dez dedos, cinco pares.",
+          "ancora": "Abra as duas mãos. Agora encoste uma na outra, dedo com dedo. Quantos pares de dedos você formou?",
           "alvo": "debinha-crianca",
           "pose": "palma",
           "expressao": "satisfeita",
@@ -13117,7 +13117,7 @@
       "clipe": "video-32-aplicar",
       "aula": 32,
       "titulo": "Quem fala a verdade",
-      "duracaoEstimadaS": 78,
+      "duracaoEstimadaS": 143,
       "elenco": ["helena", "dede-crianca", "debinha-crianca"],
       "figurino": {
         "helena": "helena-aula",
@@ -13160,9 +13160,15 @@
           "transicao": "continuidade"
         },
         {
-          "ancora": "Agora é a sua vez, com duas pistas e três bichos: gato, cachorro e peixe.",
+          "ancora": "No jogo, a Debinha, o Dedé e o Júlio têm um bicho cada um.",
           "plano": "medio-da-professora",
           "alvo": "palco-do-jogo",
+          "transicao": "continuidade"
+        },
+        {
+          "ancora": "Depois vêm as meias.",
+          "plano": "detalhe",
+          "alvo": "meias",
           "transicao": "continuidade"
         },
         {
@@ -13227,26 +13233,26 @@
           }
         },
         {
-          "ancora": "Eu testo um pote de cada vez.",
+          "ancora": "Vamos testar um pote de cada vez.",
           "alvo": "teste",
           "mecanismo": "lugar-vazio",
           "detalhe": "O botão aparece, transparente, no pote amarelo; as placas amarela e azul ganham um visto, a roxa um xis, e o teste sai da tabela."
         },
         {
-          "ancora": "Botão no roxo: a azul e a roxa são verdadeiras.",
+          "ancora": "E se o botão estiver no roxo?",
           "alvo": "teste",
           "mecanismo": "mover",
           "detalhe": "O botão transparente passa ao pote roxo; as placas azul e roxa ganham um visto, a amarela um xis, e o teste sai da tabela.",
           "manterOrigemVisivel": true
         },
         {
-          "ancora": "Botão no azul: só a placa roxa é verdadeira.",
+          "ancora": "Falta testar o azul.",
           "alvo": "pote-azul",
           "mecanismo": "troca-estado",
           "detalhe": "O botão transparente passa ao pote azul; só a placa roxa ganha um visto; o pote se abre com o botão dentro."
         },
         {
-          "ancora": "Botão no azul: só a placa roxa é verdadeira.",
+          "ancora": "Falta testar o azul.",
           "alvo": "debinha-crianca",
           "pose": "comemorar"
         },
@@ -13257,16 +13263,34 @@
           "expressao": "satisfeita"
         },
         {
-          "ancora": "Agora é a sua vez, com duas pistas e três bichos: gato, cachorro e peixe.",
+          "ancora": "No jogo, a Debinha, o Dedé e o Júlio têm um bicho cada um.",
           "alvo": "palco-do-jogo",
           "mecanismo": "troca-estado",
-          "detalhe": "Fusão para o palco do jogo da aula 32: a Debinha, o Dedé e o Júlio de um lado e os três bichos do outro."
+          "detalhe": "Fusão para o palco do jogo da aula 32: as pistas, os nomes e os três bichos. Indicar o nome, a região dos bichos e Conferir."
         },
         {
-          "ancora": "Agora é a sua vez, com duas pistas e três bichos: gato, cachorro e peixe.",
+          "ancora": "No jogo, a Debinha, o Dedé e o Júlio têm um bicho cada um.",
           "alvo": "helena",
           "pose": "apresentar",
           "expressao": "curiosa"
+        },
+        {
+          "ancora": "Depois vêm as meias.",
+          "alvo": "meias",
+          "mecanismo": "separar-juntar",
+          "detalhe": "Apenas o primeiro par se forma."
+        },
+        {
+          "ancora": "No quadro, escolha uma figura aqui embaixo.",
+          "alvo": "quadro",
+          "mecanismo": "contorno",
+          "detalhe": "Sinalizar a escolha de figura e o quadro vazio sem completar a solução."
+        },
+        {
+          "ancora": "No último desafio, leia as placas das caixas.",
+          "alvo": "caixas",
+          "mecanismo": "contorno",
+          "detalhe": "As caixas da atividade e o retorno às pistas."
         },
         {
           "ancora": "Qual pista você usa primeiro?",

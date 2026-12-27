@@ -1,0 +1,768 @@
+{
+  "versao": 1,
+  "cenario": "clube-sala",
+  "esperaViva": true,
+  "atores": [
+    {
+      "id": "helena",
+      "x": 229,
+      "y": 147,
+      "escala": 1.14
+    },
+    {
+      "id": "debinha-crianca",
+      "x": 1651,
+      "y": 214,
+      "escala": 1.1,
+      "de": "a debinha tem"
+    },
+    {
+      "id": "zappy",
+      "x": 978,
+      "y": 4,
+      "escala": 0.65,
+      "de": {
+        "fala": "e se chegar",
+        "offset": -0.32,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": "é como arrumar"
+    }
+  ],
+  "pecas": [
+    {
+      "arte": "clube-detetive-pistas-aberta-0",
+      "id": "ultima-0",
+      "x": 510,
+      "y": 508,
+      "escala": 2.64,
+      "ate": "a debinha tem"
+    },
+    {
+      "arte": "clube-detetive-pistas-obj-0",
+      "id": "brinquedo-0",
+      "x": 549,
+      "y": 314,
+      "escala": 1.86,
+      "ate": "a debinha tem"
+    },
+    {
+      "arte": "clube-detetive-pistas-aberta-1",
+      "id": "ultima-1",
+      "x": 827,
+      "y": 508,
+      "escala": 2.64,
+      "ate": "a debinha tem"
+    },
+    {
+      "arte": "clube-detetive-pistas-obj-2",
+      "id": "brinquedo-1",
+      "x": 866,
+      "y": 314,
+      "escala": 1.86,
+      "ate": "a debinha tem"
+    },
+    {
+      "arte": "clube-detetive-pistas-aberta-2",
+      "id": "ultima-2",
+      "x": 1144,
+      "y": 508,
+      "escala": 2.64,
+      "ate": "a debinha tem"
+    },
+    {
+      "arte": "clube-detetive-pistas-obj-1",
+      "id": "brinquedo-2",
+      "x": 1183,
+      "y": 314,
+      "escala": 1.86,
+      "ate": "a debinha tem"
+    },
+    {
+      "arte": "clube-detetive-pistas-par",
+      "id": "quinta",
+      "x": 1286,
+      "y": 401,
+      "escala": 1,
+      "de": "ganha dupla",
+      "ate": "é como arrumar"
+    },
+    {
+      "arte": "clube-detetive-pistas-par",
+      "id": "dupla-0",
+      "x": 410,
+      "y": 401,
+      "escala": 1,
+      "de": {
+        "fala": "um par dois",
+        "offset": 0.3,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": "é como arrumar"
+    },
+    {
+      "arte": "clube-detetive-pistas-pessoa",
+      "id": "pessoa-0",
+      "x": 435,
+      "y": 243,
+      "escala": 1,
+      "de": "a debinha tem",
+      "ate": "é como arrumar",
+      "mover": [
+        {
+          "em": "um par dois",
+          "x": 417,
+          "y": 431,
+          "duracao": 0.55,
+          "arco": 66
+        }
+      ]
+    },
+    {
+      "arte": "clube-detetive-pistas-pessoa",
+      "id": "pessoa-1",
+      "x": 553,
+      "y": 243,
+      "escala": 1,
+      "de": "a debinha tem",
+      "ate": "é como arrumar",
+      "mover": [
+        {
+          "em": "um par dois",
+          "x": 514,
+          "y": 431,
+          "duracao": 0.55,
+          "arco": 66
+        }
+      ]
+    },
+    {
+      "arte": "clube-detetive-pistas-par",
+      "id": "dupla-2",
+      "x": 629,
+      "y": 401,
+      "escala": 1,
+      "de": {
+        "fala": "dois pares",
+        "offset": 0.3,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": "é como arrumar"
+    },
+    {
+      "arte": "clube-detetive-pistas-pessoa",
+      "id": "pessoa-2",
+      "x": 671,
+      "y": 243,
+      "escala": 1,
+      "de": "a debinha tem",
+      "ate": "é como arrumar",
+      "mover": [
+        {
+          "em": "dois pares",
+          "x": 636,
+          "y": 431,
+          "duracao": 0.55,
+          "arco": 66
+        }
+      ]
+    },
+    {
+      "arte": "clube-detetive-pistas-pessoa",
+      "id": "pessoa-3",
+      "x": 789,
+      "y": 243,
+      "escala": 1,
+      "de": "a debinha tem",
+      "ate": "é como arrumar",
+      "mover": [
+        {
+          "em": "dois pares",
+          "x": 733,
+          "y": 431,
+          "duracao": 0.55,
+          "arco": 66
+        }
+      ]
+    },
+    {
+      "arte": "clube-detetive-pistas-par",
+      "id": "dupla-4",
+      "x": 848,
+      "y": 401,
+      "escala": 1,
+      "de": {
+        "fala": "três pares quatro",
+        "offset": 0.3,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": "é como arrumar"
+    },
+    {
+      "arte": "clube-detetive-pistas-pessoa",
+      "id": "pessoa-4",
+      "x": 907,
+      "y": 243,
+      "escala": 1,
+      "de": "a debinha tem",
+      "ate": "é como arrumar",
+      "mover": [
+        {
+          "em": "três pares quatro",
+          "x": 855,
+          "y": 431,
+          "duracao": 0.55,
+          "arco": 66
+        }
+      ]
+    },
+    {
+      "arte": "clube-detetive-pistas-pessoa",
+      "id": "pessoa-5",
+      "x": 1025,
+      "y": 243,
+      "escala": 1,
+      "de": "a debinha tem",
+      "ate": "é como arrumar",
+      "mover": [
+        {
+          "em": "três pares quatro",
+          "x": 952,
+          "y": 431,
+          "duracao": 0.55,
+          "arco": 66
+        }
+      ]
+    },
+    {
+      "arte": "clube-detetive-pistas-par",
+      "id": "dupla-6",
+      "x": 1067,
+      "y": 401,
+      "escala": 1,
+      "de": {
+        "fala": "quatro pares",
+        "offset": 0.3,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": "é como arrumar"
+    },
+    {
+      "arte": "clube-detetive-pistas-pessoa",
+      "id": "pessoa-6",
+      "x": 1143,
+      "y": 243,
+      "escala": 1,
+      "de": "a debinha tem",
+      "ate": "é como arrumar",
+      "mover": [
+        {
+          "em": "quatro pares",
+          "x": 1074,
+          "y": 431,
+          "duracao": 0.55,
+          "arco": 66
+        }
+      ]
+    },
+    {
+      "arte": "clube-detetive-pistas-pessoa",
+      "id": "pessoa-7",
+      "x": 1261,
+      "y": 243,
+      "escala": 1,
+      "de": "a debinha tem",
+      "ate": "é como arrumar",
+      "mover": [
+        {
+          "em": "quatro pares",
+          "x": 1171,
+          "y": 431,
+          "duracao": 0.55,
+          "arco": 66
+        }
+      ]
+    },
+    {
+      "arte": "clube-detetive-pistas-pessoa",
+      "id": "pessoa-8",
+      "x": 1379,
+      "y": 243,
+      "escala": 1,
+      "de": "a debinha tem",
+      "ate": "é como arrumar",
+      "mover": [
+        {
+          "em": "e sobrou",
+          "x": 1293,
+          "y": 431,
+          "duracao": 0.57,
+          "arco": 29
+        }
+      ]
+    },
+    {
+      "arte": "clube-detetive-pistas-impar",
+      "id": "impar",
+      "x": 717.0,
+      "y": 712,
+      "escala": 1,
+      "de": "nove é ímpar",
+      "ate": "olhe só os"
+    },
+    {
+      "arte": "clube-detetive-pistas-sozinho",
+      "id": "sozinho",
+      "x": 1279,
+      "y": 406,
+      "escala": 1,
+      "de": "e sobrou",
+      "ate": "olhe só os"
+    },
+    {
+      "arte": "clube-detetive-pistas-oito",
+      "id": "oito",
+      "x": 676.5,
+      "y": 713,
+      "escala": 1,
+      "de": "olhe só os",
+      "ate": "e se chegar"
+    },
+    {
+      "arte": "clube-detetive-pistas-quatro-pares",
+      "id": "quatro-pares",
+      "x": 398,
+      "y": 386,
+      "escala": 1,
+      "de": "olhe só os",
+      "ate": "e se chegar"
+    },
+    {
+      "arte": "clube-detetive-pistas-novo",
+      "id": "novo",
+      "x": 1390,
+      "y": 195,
+      "escala": 1,
+      "de": "boa zappy",
+      "ate": "é como arrumar",
+      "mover": [
+        {
+          "em": "o que estava",
+          "x": 1390,
+          "y": 431,
+          "duracao": 1.14,
+          "arco": 0
+        }
+      ]
+    },
+    {
+      "arte": "clube-detetive-pistas-dez",
+      "id": "dez",
+      "x": 779.0,
+      "y": 719,
+      "escala": 1,
+      "de": "dez é par",
+      "ate": "é como arrumar"
+    },
+    {
+      "arte": "clube-detetive-pistas-par",
+      "id": "sapatos-0",
+      "x": 446,
+      "y": 359,
+      "escala": 1.25,
+      "de": "é como arrumar",
+      "ate": "abra as duas"
+    },
+    {
+      "arte": "clube-detetive-pistas-sapato-0",
+      "id": "pe-0",
+      "x": 458,
+      "y": 430,
+      "escala": 1,
+      "de": "é como arrumar",
+      "ate": "abra as duas"
+    },
+    {
+      "arte": "clube-detetive-pistas-sapato-0",
+      "id": "pe-1",
+      "x": 573,
+      "y": 430,
+      "escala": 1,
+      "de": "é como arrumar",
+      "ate": "abra as duas"
+    },
+    {
+      "arte": "clube-detetive-pistas-par",
+      "id": "sapatos-2",
+      "x": 717,
+      "y": 359,
+      "escala": 1.25,
+      "de": "é como arrumar",
+      "ate": "abra as duas"
+    },
+    {
+      "arte": "clube-detetive-pistas-sapato-1",
+      "id": "pe-2",
+      "x": 729,
+      "y": 430,
+      "escala": 1,
+      "de": "é como arrumar",
+      "ate": "abra as duas"
+    },
+    {
+      "arte": "clube-detetive-pistas-sapato-1",
+      "id": "pe-3",
+      "x": 844,
+      "y": 430,
+      "escala": 1,
+      "de": "é como arrumar",
+      "ate": "abra as duas"
+    },
+    {
+      "arte": "clube-detetive-pistas-par",
+      "id": "sapatos-4",
+      "x": 988,
+      "y": 359,
+      "escala": 1.25,
+      "de": "é como arrumar",
+      "ate": "abra as duas"
+    },
+    {
+      "arte": "clube-detetive-pistas-sapato-2",
+      "id": "pe-4",
+      "x": 1000,
+      "y": 430,
+      "escala": 1,
+      "de": "é como arrumar",
+      "ate": "abra as duas"
+    },
+    {
+      "arte": "clube-detetive-pistas-sapato-2",
+      "id": "pe-5",
+      "x": 1115,
+      "y": 430,
+      "escala": 1,
+      "de": "é como arrumar",
+      "ate": "abra as duas"
+    },
+    {
+      "arte": "clube-detetive-pistas-sapato-3",
+      "id": "pe-6",
+      "x": 1271,
+      "y": 430,
+      "escala": 1,
+      "de": "só mais um sapato",
+      "ate": "abra as duas"
+    },
+    {
+      "arte": "clube-detetive-pistas-solto",
+      "id": "solto",
+      "x": 1259,
+      "y": 406,
+      "escala": 1,
+      "de": "vai ficar um",
+      "ate": "abra as duas"
+    },
+    {
+      "arte": "clube-detetive-pistas-par",
+      "id": "fila-0",
+      "x": 485,
+      "y": 254,
+      "escala": 0.82,
+      "de": "abra as duas"
+    },
+    {
+      "arte": "clube-detetive-pistas-pessoa",
+      "id": "fim-0-0",
+      "x": 491,
+      "y": 280,
+      "escala": 0.82,
+      "de": "abra as duas"
+    },
+    {
+      "arte": "clube-detetive-pistas-pessoa",
+      "id": "fim-0-1",
+      "x": 571,
+      "y": 280,
+      "escala": 0.82,
+      "de": "abra as duas"
+    },
+    {
+      "arte": "clube-detetive-pistas-par",
+      "id": "fila-1",
+      "x": 670,
+      "y": 254,
+      "escala": 0.82,
+      "de": "abra as duas"
+    },
+    {
+      "arte": "clube-detetive-pistas-pessoa",
+      "id": "fim-1-0",
+      "x": 676,
+      "y": 280,
+      "escala": 0.82,
+      "de": "abra as duas"
+    },
+    {
+      "arte": "clube-detetive-pistas-pessoa",
+      "id": "fim-1-1",
+      "x": 756,
+      "y": 280,
+      "escala": 0.82,
+      "de": "abra as duas"
+    },
+    {
+      "arte": "clube-detetive-pistas-par",
+      "id": "fila-2",
+      "x": 855,
+      "y": 254,
+      "escala": 0.82,
+      "de": "abra as duas"
+    },
+    {
+      "arte": "clube-detetive-pistas-pessoa",
+      "id": "fim-2-0",
+      "x": 861,
+      "y": 280,
+      "escala": 0.82,
+      "de": "abra as duas"
+    },
+    {
+      "arte": "clube-detetive-pistas-pessoa",
+      "id": "fim-2-1",
+      "x": 941,
+      "y": 280,
+      "escala": 0.82,
+      "de": "abra as duas"
+    },
+    {
+      "arte": "clube-detetive-pistas-par",
+      "id": "fila-3",
+      "x": 485,
+      "y": 434,
+      "escala": 0.82,
+      "de": "abra as duas"
+    },
+    {
+      "arte": "clube-detetive-pistas-pessoa",
+      "id": "fim-3-0",
+      "x": 491,
+      "y": 460,
+      "escala": 0.82,
+      "de": "abra as duas"
+    },
+    {
+      "arte": "clube-detetive-pistas-pessoa",
+      "id": "fim-3-1",
+      "x": 571,
+      "y": 460,
+      "escala": 0.82,
+      "de": "abra as duas"
+    },
+    {
+      "arte": "clube-detetive-pistas-par",
+      "id": "fila-4",
+      "x": 670,
+      "y": 434,
+      "escala": 0.82,
+      "de": "abra as duas"
+    },
+    {
+      "arte": "clube-detetive-pistas-pessoa",
+      "id": "fim-4-0",
+      "x": 676,
+      "y": 460,
+      "escala": 0.82,
+      "de": "abra as duas"
+    },
+    {
+      "arte": "clube-detetive-pistas-novo",
+      "id": "fim-4-1",
+      "x": 756,
+      "y": 460,
+      "escala": 0.82,
+      "de": "abra as duas"
+    },
+    {
+      "arte": "clube-detetive-pistas-cinco-duplas",
+      "id": "cinco-duplas",
+      "x": 511.5,
+      "y": 613,
+      "escala": 1,
+      "de": "cinco pares e"
+    }
+  ],
+  "camera": [
+    {
+      "alvo": "debinha-crianca",
+      "plano": "proximo",
+      "zoom": 1.71,
+      "centroX": 960,
+      "centroY": 418,
+      "entradaS": 0,
+      "saidaS": 0,
+      "de": "abra as duas",
+      "compor": [
+        {
+          "ids": ["debinha-crianca"],
+          "dx": -438,
+          "dy": -63,
+          "escala": 1
+        }
+      ]
+    }
+  ],
+  "gestos": [
+    {
+      "ator": "helena",
+      "em": "todos vão ter",
+      "pose": "escuta",
+      "segundos": 4.61,
+      "junto": true
+    },
+    {
+      "ator": "debinha-crianca",
+      "em": "todos vão ter",
+      "pose": "pensar",
+      "segundos": 4.7,
+      "junto": true
+    },
+    {
+      "ator": "helena",
+      "em": "e se chegar",
+      "pose": "escuta",
+      "segundos": 2.08
+    },
+    {
+      "ator": "debinha-crianca",
+      "em": "abra as duas",
+      "pose": "e-agora",
+      "segundos": 1.33,
+      "junto": true
+    },
+    {
+      "ator": "debinha-crianca",
+      "em": "uma na outra",
+      "pose": "palmas-juntas",
+      "segundos": 9.4,
+      "junto": true
+    }
+  ],
+  "situacoes": [
+    {
+      "acao": "Relembrar o mistério.",
+      "ilustracao": "brinquedo-1"
+    },
+    {
+      "acao": "Contar nove bonecos.",
+      "ilustracao": "pessoa-8"
+    },
+    {
+      "acao": "Formar o terceiro par.",
+      "ilustracao": "dupla-4"
+    },
+    {
+      "acao": "Identificar a sobra.",
+      "ilustracao": "sozinho"
+    },
+    {
+      "acao": "Separar os oito.",
+      "ilustracao": "quatro-pares"
+    },
+    {
+      "acao": "Testar a chegada de mais um.",
+      "ilustracao": "novo"
+    },
+    {
+      "acao": "Perceber o sapato sem par.",
+      "ilustracao": "solto"
+    },
+    {
+      "acao": "Encostar as mãos e contar pares.",
+      "ilustracao": "cinco-duplas"
+    }
+  ],
+  "dialogos": [
+    {
+      "ator": "zappy",
+      "fala": "E se chegar mais um boneco?",
+      "tomada": "fala-zappy-exp-mat-32",
+      "retiming": [
+        [0, 0],
+        [0.25, 0.28],
+        [0.42, 0.3],
+        [0.78, 0.74],
+        [1.09, 1.12],
+        [1.57, 1.14],
+        [1.7, 1.3],
+        [1.83, 1.33],
+        [2.05, 2.05],
+        [2.4, 2.4]
+      ]
+    }
+  ],
+  "som": {
+    "ambiente": "jardim",
+    "volume": 0.38,
+    "efeitos": [
+      {
+        "em": {
+          "fala": "um par dois",
+          "offset": 0.42,
+          "vez": 1,
+          "fim": false
+        },
+        "efeito": "madeira",
+        "volume": 0.11
+      },
+      {
+        "em": {
+          "fala": "dois pares",
+          "offset": 0.42,
+          "vez": 1,
+          "fim": false
+        },
+        "efeito": "madeira",
+        "volume": 0.11
+      },
+      {
+        "em": {
+          "fala": "três pares quatro",
+          "offset": 0.42,
+          "vez": 1,
+          "fim": false
+        },
+        "efeito": "madeira",
+        "volume": 0.11
+      },
+      {
+        "em": {
+          "fala": "quatro pares",
+          "offset": 0.42,
+          "vez": 1,
+          "fim": false
+        },
+        "efeito": "madeira",
+        "volume": 0.11
+      }
+    ]
+  },
+  "tratamentoVoz": {
+    "sha256": "fc82eb5ba85462c870662f90311e073f3b8949d3d1b182c9d490618bff4e83fd",
+    "tempos": [
+      [13, 13],
+      [13.56, 13.34],
+      [13.67, 13.63],
+      [13.84, 13.84],
+      [14.74, 14.74],
+      [15.37, 15.413],
+      [15.81, 15.81]
+    ],
+    "silenciar": [[15.05, 15.385]]
+  }
+}

@@ -19,7 +19,9 @@ import {
 } from '@sistemazero/studio'
 import { prepareProjectForHost } from '@sistemazero/studio/project-validation'
 import { Button } from '@sistemazero/ui/button'
+import { AbasDaTela, Botao, Voltar } from '@sistemazero/ui/kids'
 import { useBodyScrollLock } from '@sistemazero/ui/scroll-lock'
+import { Code2, Lightbulb, Target } from 'lucide-react'
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { apiSend } from '../lib/api'
 import { challengeDraftScope } from '../lib/arquipelago-challenge'
@@ -117,6 +119,7 @@ export function ArquipelagoChallengeDialog({
   const [portalContainer, setPortalContainer] = useState<HTMLDialogElement | null>(null)
   const [missaoRecolhida, setMissaoRecolhida] = useState(() => lerMarca(CHAVE_MISSAO_RECOLHIDA))
   // No celular a Missão é a primeira aba; o Estúdio fica montado embaixo dela.
+  const kids = audience === 'kids'
   const [aba, setAba] = useState<'missao' | 'estudio'>('missao')
   const [balao, setBalao] = useState(() => !lerMarca(CHAVE_BALAO_VISTO))
 
@@ -287,36 +290,62 @@ export function ArquipelagoChallengeDialog({
       }}
     >
       <header className="flex flex-wrap items-center gap-3 border-b border-border p-3">
-        <Button variant="outline" disabled={busy} onClick={() => void finish()}>
-          Voltar ao jogo
-        </Button>
-        <h1 className="min-w-0 flex-1 font-semibold">{desafio.titulo}</h1>
+        {kids ? (
+          <Voltar
+            como="button"
+            rotulo="Voltar ao jogo"
+            disabled={busy}
+            onClick={() => void finish()}
+          />
+        ) : (
+          <Button variant="outline" disabled={busy} onClick={() => void finish()}>
+            Voltar ao jogo
+          </Button>
+        )}
+        <h1 className="min-w-0 flex-1 basis-40 truncate font-semibold" title={desafio.titulo}>
+          {desafio.titulo}
+        </h1>
         <span className="text-sm text-muted-foreground">Rascunho guardado neste navegador</span>
       </header>
-      <div role="group" aria-label="Mostrar" className="flex border-b border-border lg:hidden">
-        {(
-          [
-            ['missao', 'Missão'],
-            ['estudio', 'Estúdio'],
-          ] as const
-        ).map(([id, rotulo]) => (
-          <button
-            key={id}
-            type="button"
-            aria-pressed={aba === id}
-            aria-controls={id === 'missao' ? 'arq-missao' : 'arq-estudio'}
-            className={cn(
-              'min-h-11 flex-1 border-b-2 px-3 text-sm font-semibold',
-              aba === id
-                ? 'border-primary text-foreground'
-                : 'border-transparent text-muted-foreground',
-            )}
-            onClick={() => setAba(id)}
-          >
-            {rotulo}
-          </button>
-        ))}
-      </div>
+      {kids ? (
+        <div className="shrink-0 lg:hidden">
+          <AbasDaTela<'missao' | 'estudio'>
+            rotulo="Mostrar"
+            aberta={aba}
+            onAbrir={setAba}
+            abas={[
+              { id: 'missao', nome: 'Missão', icone: Target },
+              { id: 'estudio', nome: 'Estúdio', icone: Code2 },
+            ]}
+            ids={(id) => ({ aba: `aba-${id}`, painel: `arq-${id}` })}
+          />
+        </div>
+      ) : (
+        <div role="group" aria-label="Mostrar" className="flex border-b border-border lg:hidden">
+          {(
+            [
+              ['missao', 'Missão'],
+              ['estudio', 'Estúdio'],
+            ] as const
+          ).map(([id, rotulo]) => (
+            <button
+              key={id}
+              type="button"
+              aria-pressed={aba === id}
+              aria-controls={id === 'missao' ? 'arq-missao' : 'arq-estudio'}
+              className={cn(
+                'min-h-11 flex-1 border-b-2 px-3 text-sm font-semibold',
+                aba === id
+                  ? 'border-primary text-foreground'
+                  : 'border-transparent text-muted-foreground',
+              )}
+              onClick={() => setAba(id)}
+            >
+              {rotulo}
+            </button>
+          ))}
+        </div>
+      )}
       {error && (
         <p role="alert" className="p-3 text-sm text-destructive">
           {error}
@@ -363,9 +392,15 @@ export function ArquipelagoChallengeDialog({
               )}
               <div className="flex flex-col gap-2">
                 <p>Aqui está o pedido. Monte o projeto e clique em Verificar projeto.</p>
-                <Button variant="outline" size="sm" className="self-start" onClick={fecharBalao}>
-                  Entendi
-                </Button>
+                {kids ? (
+                  <Botao papel="outro" className="self-start" onClick={fecharBalao}>
+                    Entendi
+                  </Botao>
+                ) : (
+                  <Button variant="outline" size="sm" className="self-start" onClick={fecharBalao}>
+                    Entendi
+                  </Button>
+                )}
               </div>
             </div>
           )}
@@ -433,7 +468,16 @@ export function ArquipelagoChallengeDialog({
                   {d.text}
                 </p>
               ))}
-              {openHints < hints.length ? (
+              {openHints >= hints.length ? null : kids ? (
+                <Botao
+                  papel="outro"
+                  icone={Lightbulb}
+                  className="self-start"
+                  onClick={() => setOpenHints((n) => Math.min(n + 1, hints.length))}
+                >
+                  {openHints === 0 ? 'Ver uma dica' : 'Ver outra dica'}
+                </Botao>
+              ) : (
                 <Button
                   variant="outline"
                   size="sm"
@@ -442,7 +486,7 @@ export function ArquipelagoChallengeDialog({
                 >
                   {openHints === 0 ? 'Ver uma dica' : 'Ver outra dica'}
                 </Button>
-              ) : null}
+              )}
             </section>
           )}
         </aside>
@@ -462,11 +506,17 @@ export function ArquipelagoChallengeDialog({
             {prepared && pythonWaiting ? (
               <div role="status" className="flex flex-col items-start gap-3 p-6">
                 <span>{runtime.error ?? 'Preparando o ambiente Python…'}</span>
-                {runtime.error && (
-                  <Button variant="outline" onClick={runtime.retry}>
-                    Tentar de novo
-                  </Button>
-                )}
+                {runtime.error ? (
+                  kids ? (
+                    <Botao papel="denovo" onClick={runtime.retry}>
+                      Tentar de novo
+                    </Botao>
+                  ) : (
+                    <Button variant="outline" onClick={runtime.retry}>
+                      Tentar de novo
+                    </Button>
+                  )
+                ) : null}
               </div>
             ) : prepared ? (
               <StudioLesson
@@ -526,9 +576,20 @@ export function ArquipelagoChallengeDialog({
             </span>
           )}
         </div>
-        <Button disabled={busy || !ready || pythonWaiting} onClick={() => void verify()}>
-          {busy ? 'Aguarde…' : 'Verificar projeto'}
-        </Button>
+        {kids ? (
+          <Botao
+            papel="projeto"
+            ocupado={busy && 'Aguarde…'}
+            disabled={busy || !ready || pythonWaiting}
+            onClick={() => void verify()}
+          >
+            Verificar projeto
+          </Botao>
+        ) : (
+          <Button disabled={busy || !ready || pythonWaiting} onClick={() => void verify()}>
+            {busy ? 'Aguarde…' : 'Verificar projeto'}
+          </Button>
+        )}
       </footer>
     </dialog>
   )
