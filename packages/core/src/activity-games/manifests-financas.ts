@@ -252,7 +252,7 @@ export function createFaiscaFinancasBasicoManifest(): ActivityManifest {
     contentVersion: FAISCA_FINANCAS_BASICO_CONTENT_VERSION,
     library: {
       slug: FAISCA_FINANCAS_BASICO_LIBRARY_KEY,
-      title: 'Educação financeira • Faísca • Básico',
+      title: 'Educação financeira · Faísca · Básico',
       description:
         '9 jogos de dinheiro para 5 e 6 anos, com três rodadas cada: pagar, escolher, guardar e planejar com moedinhas, e o baú do Desafio da Faísca. Situações do dia a dia, com a voz do Zappy e sem precisar ler.',
       curriculumFramework: null,

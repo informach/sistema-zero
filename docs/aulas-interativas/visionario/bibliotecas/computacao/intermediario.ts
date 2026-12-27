@@ -225,7 +225,7 @@ const manifest = ActivityManifestSchema.parse({
   contentVersion: 1,
   library: {
     slug: key,
-    title: 'Computação • Visionário • Intermediário',
+    title: 'Computação · Visionário · Intermediário',
     description:
       'Cidade em Movimento para 15 a 17 anos. Teste um serviço de bicicletas, compare custos, analise dados de mobilidade e modere uma comunidade simulada.',
     curriculumFramework: 'BNCC',

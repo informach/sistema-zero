@@ -204,7 +204,7 @@ const manifest = ActivityManifestSchema.parse({
   contentVersion: 1,
   library: {
     slug: key,
-    title: 'Computação • Explorador • Básico',
+    title: 'Computação · Explorador · Básico',
     description:
       'Vila dos Comandos para crianças de 7 e 8 anos. Seis missões para experimentar instruções, criar mapas e desenhos, usar o tablet e interpretar dados.',
     curriculumFramework: 'BNCC',

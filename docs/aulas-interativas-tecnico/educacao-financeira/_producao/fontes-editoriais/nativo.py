@@ -8,6 +8,22 @@ from projeto import REPO,COMMON,TARGETS
 NS='informach.educacao-financeira'
 TIERS={'basico':'basic','intermediario':'intermediate','avancado':'advanced'}
 AGES={'faisca':(5,6,0,1),'explorador':(7,8,2,3),'construtor':(9,10,4,5),'inventor':(11,12,6,7),'arquiteto':(13,14,8,9),'visionario':(15,17,10,12),'realizador':(18,24,0,12)}
+# O nome do curso no cadastro é só o próprio ("Descobrindo o dinheiro"): a matéria é da trilha e a faixa tem campo.
+# Cada faixa tem a sua frase curta, nunca uma só para todas.
+SUBTITULOS={
+    'faisca': 'Faça compras com fichas, compare preços e guarde um pouco para depois.',
+    'explorador': 'Confira o troco, compare preços e descubra por que o dinheiro guardado pode crescer.',
+    'construtor': 'Anote o que entra e o que sai, confira os descontos e planeje suas compras.',
+    'inventor': 'Confira promoções, entenda parcelas e juros e saiba o que perguntar antes de decidir.',
+    'arquiteto': 'Compare poupança, títulos e ações pelo risco, pelo prazo e pelo que sobra de verdade.',
+    'visionario': 'Calcule os juros, entenda as notícias da economia e decida sem se deixar pressionar.',
+    'realizador': 'Organize as contas do mês, compare parcelas e investimentos e confira cada resposta.',
+}
+SUBTITULO_GERAL='Educação financeira com explicações em vídeo e prática progressiva.'
+
+
+def nome_do_curso(c, band):
+    return c['name'].split(': ', 1)[1] if band in AGES else c['name']
 
 def read(path):return json.loads(path.read_text(encoding='utf-8'))
 def save(path,value):path.parent.mkdir(parents=True,exist_ok=True);path.write_text(json.dumps(value,ensure_ascii=False,indent=2),encoding='utf-8',newline='\n')
@@ -260,7 +276,7 @@ def final_activity(data):
     if not young:
         content['learning']['skillKeys'] = list(dict.fromkeys(
             'educacao-financeira-' + question['macro'].lower() for question in data['questions']))
-    title = 'Educação financeira • ' + PROFILE_NAMES[band] + (' • Pequenas escolhas' if young else ' • Revisão final')
+    title = 'Educação financeira · ' + PROFILE_NAMES[band] + (' · Desafio final' if young else ' · Simulado final')
     return library_manifest(slug, title, [activity], version=activity['contentVersion'])
 
 
@@ -293,7 +309,7 @@ def courses(catalog):
             manifest=dict(version=5,courseSlug=slug,lessonSlug=slug+'-aula-'+str(li),title=l['title'],blocks=blocks,sections=sections)
             if band in ('faisca', 'explorador', 'construtor', 'inventor', 'arquiteto', 'visionario', 'realizador'): incluir_pratica(manifest,li,band)
             path=folder/'nativo'/f'aula-{li}.manifesto.json';save(path,manifest);native.append(path.relative_to(REPO).as_posix())
-        md=['# '+c['name'],'','**Título do curso:** '+c['name'],'','**Descrição curta:** Aprender educação financeira com explicações em vídeo e prática progressiva.','','**Descrição longa:** '+('Base comum até o Ensino Médio e formação específica do papel.' if c.get('foundationModule') else 'Explicações, exemplos e retomadas adaptados ao perfil pedagógico.'+('' if band=='faisca' else ' A apostila é consulta opcional.')+' O estudo não promete uma pontuação na olimpíada.'),'','## Módulo 1 · Fundamentos de educação financeira','','**Resumo:** Conhecer as relações, observar exemplos e preparar a aplicação em situações novas.','']
+        md=['# '+c['name'],'','**Título do curso:** '+nome_do_curso(c,band),'','**Descrição curta:** '+SUBTITULOS.get(band,SUBTITULO_GERAL),'','**Descrição longa:** '+('Base comum até o Ensino Médio e formação específica do papel.' if c.get('foundationModule') else 'Explicações, exemplos e retomadas adaptados ao perfil pedagógico.'+('' if band=='faisca' else ' A apostila é consulta opcional.')+' O estudo não promete uma pontuação na olimpíada.'),'','## Módulo 1 · Fundamentos de educação financeira','','**Resumo:** Conhecer as relações, observar exemplos e preparar a aplicação em situações novas.','']
         for li,l in enumerate(lessons,1):
             if c.get('foundationModule') and li==15:md += ['','## Módulo 2 · '+('Acompanhamento em família' if band.endswith('responsaveis') else 'Ensino e mediação'),'','**Resumo:** Aplicar os fundamentos ao papel, com apoios e avaliação coerentes.','']
             md += ['### Aula '+str(li)+'. '+l['title'],'']
@@ -308,7 +324,7 @@ def courses(catalog):
         save(folder/'nativo/curso.json',dict(schemaVersion=1,courseSlug=slug,learner='parents' if band=='realizador-responsaveis' else 'child',lessonFiles=[Path(p).name for p in native]))
         source=Path(os.path.relpath(COMMON/'orientacoes/01-Estudo-das-fontes.md',folder)).as_posix()
         (folder/'fontes.md').write_text('# Fontes internas de produção\n\n[Estudo e limites das fontes]('+source+'). A correspondência por parte de vídeo está no JSON canônico de roteiro. Este arquivo é da equipe.\n',encoding='utf-8',newline='\n')
-        catalog['courses'].append(dict(profile=band,slug=slug,title=c['name'],folder=(folder/'nativo').relative_to(REPO).as_posix(),audience='adult' if band=='realizador-educadores' else 'kids',learner='parents' if band=='realizador-responsaveis' else 'child',ageBand=band if band in AGES else None,lessons=native,videoParts=video_parts,videoState='planned-not-recorded'))
+        catalog['courses'].append(dict(profile=band,slug=slug,title=nome_do_curso(c,band),subtitle=SUBTITULOS.get(band,SUBTITULO_GERAL),folder=(folder/'nativo').relative_to(REPO).as_posix(),audience='adult' if band=='realizador-educadores' else 'kids',learner='parents' if band=='realizador-responsaveis' else 'child',ageBand=band if band in AGES else None,lessons=native,videoParts=video_parts,videoState='planned-not-recorded'))
 
 def generate():
     catalog=dict(schemaVersion=1,namespace=NS,state='portable-source-registration-separate',courses=[],libraries=[],tracks=[])
@@ -347,7 +363,7 @@ def generate():
                 for a in [a for a in data['activities'] if a['difficultyWithinBand']==tier]:
                     q=dict(responseType='justification',prompt=a['prompt'],correctAnswer=a['expectedAnswer'],explanation=a['explanation'],rubric=a['rubric'])
                     entries.append(entry(a['key'],a['title'],a['objective'],band,tier,[(a['key'],interaction(q,'mediacao',band))]))
-                slug='educacao-financeira-'+band+'-'+tier;files=library(folder,slug,'Educação financeira • '+('Famílias' if band.endswith('responsaveis') else 'Educadores')+' • '+{'basico':'Básico','intermediario':'Intermediário','avancado':'Avançado'}[tier],entries);catalog['libraries'].append(dict(profile=band,tier=tier,slug=slug,activities=len(entries),files=files))
+                slug='educacao-financeira-'+band+'-'+tier;files=library(folder,slug,'Educação financeira · '+('Famílias' if band.endswith('responsaveis') else 'Educadores')+' · '+{'basico':'Básico','intermediario':'Intermediário','avancado':'Avançado'}[tier],entries);catalog['libraries'].append(dict(profile=band,tier=tier,slug=slug,activities=len(entries),files=files))
         assessment = folder/'avaliacao'/('desafio-final.json' if band=='faisca' else 'simulado.json')
         if assessment.exists():
             manifest = final_activity(read(assessment))

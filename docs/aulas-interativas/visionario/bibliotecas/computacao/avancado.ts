@@ -203,7 +203,7 @@ const manifest = ActivityManifestSchema.parse({
   contentVersion: 1,
   library: {
     slug: key,
-    title: 'Computação • Visionário • Avançado',
+    title: 'Computação · Visionário · Avançado',
     description:
       'Mostra Sustentável para 15 a 17 anos. Programe um robô, avalie limites da automação e defenda uma proposta com dados em uma exposição digital.',
     curriculumFramework: 'BNCC',

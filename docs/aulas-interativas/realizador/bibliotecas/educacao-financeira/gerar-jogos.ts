@@ -341,7 +341,7 @@ for (const tier of ['basico', 'intermediario', 'avancado'] as const) {
     contentVersion: 3,
     library: {
       slug,
-      title: 'Educação financeira • Realizador • ' + label,
+      title: 'Educação financeira · Realizador · ' + label,
       description:
         '48 atividades para investigar escolhas financeiras. Três estrelas por atividade, com demonstrações, caderno e comparação de resultados.',
       curriculumFramework: null,
