@@ -47,4 +47,4 @@ Na aula 1, a apostila (PDF e Word) foi trocada pela atual em sete cursos: Constr
 
 - **Como trocar de novo:** o rascunho destas aulas tem vídeo planejado e não passa na publicação. Traga o publicado para o rascunho, troque os anexos mantendo o `id` e o rótulo, publique e devolva o rascunho guardado (`structure`, `block`, `planned-videos` e `attachments`).
 - **Faísca e Explorador:** sem apostila e sem atividades na aula. A apostila das duas faixas é para a área dos pais. O bloco de apoios do Explorador saiu da aula 1.
-- **Antes de enviar o caderno de atividades:** rode `bun gerar.ts` em `caderno-de-desafios/` e compare com o PDF. Pergunta de jogo que muda depois da impressão deixa o caderno antigo.
+- **Antes de enviar o caderno de atividades:** rode `bun gerar.ts` em `caderno-de-desafios/` e compare com o PDF. Pergunta de jogo que muda depois da impressão deixa o caderno antigo. Os desenhos também: refaça as fotos (`fotos.mjs`) e compare com as anteriores.
