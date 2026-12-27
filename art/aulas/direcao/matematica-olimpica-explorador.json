@@ -8597,7 +8597,7 @@
       "clipe": "video-20-ideia",
       "aula": 20,
       "titulo": "Saltos na reta dos números",
-      "duracaoEstimadaS": 59,
+      "duracaoEstimadaS": 90,
       "elenco": ["helena", "debinha-crianca"],
       "figurino": {
         "helena": "helena-aula",
@@ -8607,13 +8607,13 @@
       "objetos": ["reta-no-chao", "bandeirinha", "numeral-grande", "analogia-escada"],
       "planos": [
         {
-          "ancora": "A Debinha brinca numa reta desenhada no chão da praça, com uma bandeirinha sem número.",
+          "ancora": "Oi!",
           "plano": "conjunto",
           "alvo": "cena",
           "transicao": "continuidade"
         },
         {
-          "ancora": "Do zero até a bandeirinha, ela deu dois saltos de cem e cinco saltos de dez.",
+          "ancora": "O pino da Debinha vai do zero até a bandeira.",
           "plano": "detalhe",
           "alvo": "saltos",
           "transicao": "continuidade"
@@ -8625,7 +8625,7 @@
           "transicao": "continuidade"
         },
         {
-          "ancora": "Os saltos contam o número: cem, duzentos.",
+          "ancora": "Os saltos contam o número.",
           "plano": "detalhe",
           "alvo": "saltos",
           "transicao": "continuidade"
@@ -8637,7 +8637,7 @@
           "transicao": "continuidade"
         },
         {
-          "ancora": "Com o dedo no ar, dê os dois saltos grandes e os cinco pequenos.",
+          "ancora": "Volte ao zero com a Debinha. Com o dedo no ar, siga os dois saltos grandes e os cinco pequenos até a bandeira.",
           "plano": "conjunto",
           "alvo": "saltos",
           "transicao": "continuidade"
@@ -8645,24 +8645,24 @@
       ],
       "eventos": [
         {
-          "ancora": "A Debinha brinca numa reta desenhada no chão da praça, com uma bandeirinha sem número.",
+          "ancora": "Oi!",
           "alvo": "cena",
           "mecanismo": "aparecer",
-          "detalhe": "Uma reta no chão, do 0 ao 500, com marcas de cem em cem; a Debinha no zero e uma bandeirinha adiante. Helena à esquerda."
+          "detalhe": "Helena ao centro na abertura. Reta no chão da praça partindo do zero. O pino da Debinha está no início e a bandeira fica adiante. Helena à esquerda."
         },
         {
-          "ancora": "A Debinha brinca numa reta desenhada no chão da praça, com uma bandeirinha sem número.",
+          "ancora": "Oi!",
           "alvo": "helena",
           "pose": "apresentar",
           "expressao": "curiosa"
         },
         {
-          "ancora": "A Debinha brinca numa reta desenhada no chão da praça, com uma bandeirinha sem número.",
+          "ancora": "Oi!",
           "alvo": "debinha-crianca",
           "pose": "repouso"
         },
         {
-          "ancora": "Do zero até a bandeirinha, ela deu dois saltos de cem e cinco saltos de dez.",
+          "ancora": "O pino da Debinha vai do zero até a bandeira.",
           "alvo": "saltos",
           "mecanismo": "trajeto",
           "detalhe": "Dois arcos grandes e cinco pequenos aparecem sobre a reta, um a um, até a bandeirinha.",
@@ -8688,27 +8688,26 @@
           "pose": "pensar"
         },
         {
-          "ancora": "Os saltos contam o número: cem, duzentos.",
+          "ancora": "Os saltos contam o número.",
           "alvo": "saltos",
           "mecanismo": "contar",
           "detalhe": "Cada arco acende na sua vez, com o número da chegada embaixo.",
           "manterOrigemVisivel": true
         },
         {
-          "ancora": "Duzentos e cinquenta!",
+          "ancora": "Achamos o número da bandeira!",
           "alvo": "bandeirinha",
           "mecanismo": "aparecer",
-          "detalhe": "O 250 aparece na bandeirinha.",
-          "ocorrencia": 1
+          "detalhe": "O 250 aparece na bandeirinha."
         },
         {
-          "ancora": "Para a direita, o número aumenta: é somar.",
+          "ancora": "Quando o pino vai para a direita, o número aumenta.",
           "alvo": "setas",
           "mecanismo": "aparecer",
           "detalhe": "Duas setas na reta, uma para cada lado, com os sinais de mais e de menos."
         },
         {
-          "ancora": "Do duzentos e cinquenta, volto trinta: três saltos de dez para a esquerda.",
+          "ancora": "Estou no duzentos e cinquenta.",
           "alvo": "saltos-de-volta",
           "mecanismo": "trajeto",
           "detalhe": "Três arcos pequenos voltam do 250 ao 220.",
@@ -8727,11 +8726,11 @@
           "expressao": "satisfeita"
         },
         {
-          "ancora": "Com o dedo no ar, dê os dois saltos grandes e os cinco pequenos.",
+          "ancora": "Volte ao zero com a Debinha. Com o dedo no ar, siga os dois saltos grandes e os cinco pequenos até a bandeira.",
           "alvo": "helena",
           "pose": "escuta",
           "expressao": "atencao",
-          "pausaS": 3,
+          "pausaS": 6,
           "junto": true,
           "espera": {
             "apos": "fim-da-ancora",
@@ -8742,7 +8741,7 @@
           }
         },
         {
-          "ancora": "Com o dedo no ar, dê os dois saltos grandes e os cinco pequenos.",
+          "ancora": "Volte ao zero com a Debinha. Com o dedo no ar, siga os dois saltos grandes e os cinco pequenos até a bandeira.",
           "alvo": "debinha-crianca",
           "pose": "apontar-d",
           "expressao": "satisfeita",
@@ -8758,7 +8757,7 @@
       "clipe": "video-20-aplicar",
       "aula": 20,
       "titulo": "Perto de qual centena",
-      "duracaoEstimadaS": 63,
+      "duracaoEstimadaS": 145,
       "elenco": ["helena", "dede-crianca", "zappy"],
       "figurino": {
         "helena": "helena-aula",
@@ -8768,7 +8767,7 @@
       "objetos": ["pote-de-botoes", "reta-numerica", "numeral-grande", "pino-do-jogo"],
       "planos": [
         {
-          "ancora": "Na reta, os saltos mostram onde cada número mora.",
+          "ancora": "Lembra da reta da Debinha?",
           "plano": "medio-da-professora",
           "alvo": "ideia-da-parte-1",
           "transicao": "continuidade"
@@ -8798,13 +8797,19 @@
           "transicao": "continuidade"
         },
         {
-          "ancora": "Agora é a sua vez: o pino está no zero e precisa chegar ao trezentos e quarenta.",
+          "ancora": "Agora é a sua vez.",
           "plano": "medio-da-professora",
           "alvo": "palco-do-jogo",
           "transicao": "continuidade"
         },
         {
-          "ancora": "Quantos saltos de cem dá para dar sem passar?",
+          "ancora": "Para os saltos pequenos, toque no dez com a seta para a direita.",
+          "plano": "detalhe",
+          "alvo": "saltos",
+          "transicao": "continuidade"
+        },
+        {
+          "ancora": "Para somar vinte e nove, qual salto grande eu posso dar antes de voltar um?",
           "plano": "conjunto",
           "alvo": "pino",
           "transicao": "continuidade"
@@ -8812,13 +8817,13 @@
       ],
       "eventos": [
         {
-          "ancora": "Na reta, os saltos mostram onde cada número mora.",
+          "ancora": "Lembra da reta da Debinha?",
           "alvo": "ideia-da-parte-1",
           "mecanismo": "aparecer",
           "detalhe": "O desenho da ideia da parte 1, pequeno, ao lado da Helena."
         },
         {
-          "ancora": "Na reta, os saltos mostram onde cada número mora.",
+          "ancora": "Lembra da reta da Debinha?",
           "alvo": "helena",
           "pose": "apresentar",
           "expressao": "satisfeita"
@@ -8841,7 +8846,7 @@
           "pose": "sentado"
         },
         {
-          "ancora": "São quase duzentos ou quase trezentos botões?",
+          "ancora": "Duzentos e oitenta fica mais perto de duzentos ou de trezentos?",
           "alvo": "helena",
           "pose": "escuta",
           "expressao": "curiosa",
@@ -8855,7 +8860,7 @@
           }
         },
         {
-          "ancora": "São quase duzentos ou quase trezentos botões?",
+          "ancora": "Duzentos e oitenta fica mais perto de duzentos ou de trezentos?",
           "alvo": "dede-crianca",
           "pose": "pensar"
         },
@@ -8866,7 +8871,7 @@
           "detalhe": "O 280 na reta entre 200 e 300; um arco curto de 20 e um comprido de 80."
         },
         {
-          "ancora": "Vinte é mais perto.",
+          "ancora": "Vinte passos é bem menos que oitenta.",
           "alvo": "trezentos",
           "mecanismo": "contorno",
           "detalhe": "O 300 acende."
@@ -8890,19 +8895,40 @@
           "expressao": "satisfeita"
         },
         {
-          "ancora": "Agora é a sua vez: o pino está no zero e precisa chegar ao trezentos e quarenta.",
+          "ancora": "Agora é a sua vez.",
           "alvo": "palco-do-jogo",
           "mecanismo": "troca-estado",
-          "detalhe": "Fusão para o palco do jogo da aula 20: a reta de 0 a 500 com o pino no zero."
+          "detalhe": "Fusão para o palco do jogo da aula 20: a reta com o pino no zero. Acompanhar os três toques e o novo valor a cada salto."
         },
         {
-          "ancora": "Agora é a sua vez: o pino está no zero e precisa chegar ao trezentos e quarenta.",
+          "ancora": "Agora é a sua vez.",
           "alvo": "helena",
           "pose": "apresentar",
           "expressao": "curiosa"
         },
         {
-          "ancora": "Quantos saltos de cem dá para dar sem passar?",
+          "ancora": "Para os saltos pequenos, toque no dez com a seta para a direita.",
+          "alvo": "saltos",
+          "mecanismo": "trajeto",
+          "detalhe": "Mostrar cada toque, o excesso, a volta até 340 e as opções de distância.",
+          "manterOrigemVisivel": true
+        },
+        {
+          "ancora": "Na outra rodada, o número da bandeira é segredo.",
+          "alvo": "bandeira",
+          "mecanismo": "trajeto",
+          "detalhe": "Mostrar a bandeira e os controles. Esperar o pino chegar e o aviso aparecer.",
+          "manterOrigemVisivel": true
+        },
+        {
+          "ancora": "No desafio, repita a conta do quarenta e cinco mais dezenove.",
+          "alvo": "desafio",
+          "mecanismo": "trajeto",
+          "detalhe": "Usar as setas de 20 e 1. Mostrar a nova conta separada da anterior.",
+          "manterOrigemVisivel": true
+        },
+        {
+          "ancora": "Para somar vinte e nove, qual salto grande eu posso dar antes de voltar um?",
           "alvo": "helena",
           "pose": "escuta",
           "expressao": "curiosa",
@@ -8916,9 +8942,9 @@
           }
         }
       ],
-      "terminaEm": "a reta do jogo de 0 a 500 com o pino parado no zero",
+      "terminaEm": "a conta do novo desafio e o primeiro salto, com a resposta para a criança",
       "origem": "docs/aulas-interativas/explorador/matematica-olimpica/producao-flat2d/cenas.json",
-      "direcao": "a reta do jogo de 0 a 500 com o pino parado no zero",
+      "direcao": "a conta do novo desafio e o primeiro salto, com a resposta para a criança",
       "locutor": "helena"
     },
     {

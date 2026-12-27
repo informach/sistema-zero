@@ -1,7 +1,7 @@
 """Explorador, módulos 5 a 7: aulas 19 a 25 (números até o milhar, reta, contas com troca, vezes, repartir, partes, sólidos).
 
 O conteúdo da BNCC do 2º e do 3º ano e da prova que as aulas 1 a 18 não ensinavam (direção de 24/12/2026)."""
-from . import C, V, X, Z, Zp
+from . import C, F, V, X, Z, Zp
 from .pecas import analogia, detalhe, gesto, nomear, passar, ponte, prever, retomar, situar
 
 H, D, B = 'helena', 'dede-crianca', 'debinha-crianca'
@@ -53,31 +53,34 @@ AULAS = {
    C('Saltos na reta dos números', [H, B], 'praca', {B: 'debinha-jardineira'},
      ['reta-no-chao', 'bandeirinha', 'numeral-grande', 'analogia-escada'],
      'a reta com os dois saltos grandes e os cinco pequenos marcados, enquanto quem assiste salta com o dedo', [
-    situar('A Debinha brinca numa reta desenhada no chão da praça, com uma bandeirinha sem número.', 'Uma reta no chão, do 0 ao 500, com marcas de cem em cem; a Debinha no zero e uma bandeirinha adiante.', 'b:repouso', 'reta'),
-    detalhe('e', 'Do zero até a bandeirinha, ela deu dois saltos de cem e cinco saltos de dez.', 'Dois arcos grandes e cinco pequenos aparecem sobre a reta, um a um, até a bandeirinha.', 'reta', 'mostrar os saltos', 'trajeto', 'saltos'),
+    situar('Oi! Vem brincar com a Debinha na praça? Ela desenhou uma linha reta no chão. Cada risquinho marca um número. Aqui está o zero. Ali tem uma bandeirinha.', 'Helena ao centro na abertura. Reta no chão da praça partindo do zero. O pino da Debinha está no início e a bandeira fica adiante.', 'b:repouso', 'reta'),
+    detalhe('e', 'O pino da Debinha vai do zero até a bandeira. Primeiro, dois saltos grandes, de cem em cem. Depois, cinco saltos pequenos, de dez em dez.', 'Dois arcos grandes e cinco pequenos aparecem sobre a reta, um a um, até a bandeirinha.', 'reta', 'mostrar os saltos', 'trajeto', 'saltos'),
     prever('Que número está na bandeirinha?', 'b'),
-    detalhe('n', 'Os saltos contam o número: cem, duzentos. Depois, dez em dez: duzentos e dez, vinte, trinta, quarenta, cinquenta.', 'Cada arco acende na sua vez, com o número da chegada embaixo.', 'reta', 'contar junto', 'contar', 'saltos'),
-    detalhe('p', 'Duzentos e cinquenta!', 'O 250 aparece na bandeirinha.', 'saltos', 'mostrar o resultado', 'aparecer', 'bandeirinha'),
-    detalhe('e', 'Para a direita, o número aumenta: é somar. Para a esquerda, ele diminui: é tirar.', 'Duas setas na reta, uma para cada lado, com os sinais de mais e de menos.', 'bandeirinha', 'ligar a direção à conta', 'aparecer', 'setas'),
-    detalhe('e', 'Do duzentos e cinquenta, volto trinta: três saltos de dez para a esquerda. Chego ao duzentos e vinte.', 'Três arcos pequenos voltam do 250 ao 220.', 'reta', 'tirar na reta', 'trajeto', 'saltos-de-volta'),
+    detalhe('n', 'Os saltos contam o número. Vamos voltar ao zero e acompanhar o pino. Cem, duzentos. Agora, de dez em dez. Duzentos e dez, duzentos e vinte, duzentos e trinta, duzentos e quarenta, duzentos e cinquenta.', 'Cada arco acende na sua vez, com o número da chegada embaixo.', 'reta', 'contar junto', 'contar', 'saltos'),
+    detalhe('p', 'Achamos o número da bandeira!', 'O 250 aparece na bandeirinha.', 'saltos', 'mostrar o resultado', 'aparecer', 'bandeirinha'),
+    detalhe('e', 'Quando o pino vai para a direita, o número aumenta. A gente soma. Para a esquerda, o número diminui. A gente tira.', 'Duas setas na reta, uma para cada lado, com os sinais de mais e de menos.', 'bandeirinha', 'ligar a direção à conta', 'aparecer', 'setas'),
+    detalhe('e', 'Estou no duzentos e cinquenta. Quero tirar trinta. Vou dar três saltos de dez para a esquerda. Duzentos e quarenta, duzentos e trinta, duzentos e vinte.', 'Três arcos pequenos voltam do 250 ao 220.', 'reta', 'tirar na reta', 'trajeto', 'saltos-de-volta'),
     analogia('É como uma escada: subir aumenta, descer diminui, e cada degrau conta.', 'uma escada com um número em cada degrau.'),
-    gesto('Com o dedo no ar, dê os dois saltos grandes e os cinco pequenos.', 'Volta à praça; a reta e os saltos parados.', 'apontar-d', 'saltos'),
+    F('u', 'Volte ao zero com a Debinha. Com o dedo no ar, siga os dois saltos grandes e os cinco pequenos até a bandeira.', 'conjunto', 'Acompanhar os sete saltos com a Debinha e um dedo na reta da praça.', 'h:escuta/atencao', 'reta', 'passar a vez', alvo='saltos', pausa=6, junto='apontar-d', transicao='corte'),
     X('u', 'Dois de cem e cinco de dez. Chegamos a duzentos e cinquenta.'),
    ]),
    C('Perto de qual centena', [H, D, Zp], 'sala-tapete', {D: 'dede-casa'},
      ['pote-de-botoes', 'reta-numerica', 'numeral-grande', 'pino-do-jogo'],
-     'a reta do jogo de 0 a 500 com o pino parado no zero', [
-    retomar('Na reta, os saltos mostram onde cada número mora.'),
+     'a conta do novo desafio e o primeiro salto, com a resposta para a criança', [
+    retomar('Lembra da reta da Debinha? Cada número tem o seu lugar. Hoje vamos descobrir quais ficam pertinho um do outro.'),
     situar('O Dedé contou duzentos e oitenta botões e quer dizer isso de um jeito rápido.', 'Dedé no tapete com um pote de botões; o 280 aparece em cima do pote.', 'd:sentado', 'pote'),
-    prever('São quase duzentos ou quase trezentos botões?', 'd'),
+    prever('Duzentos e oitenta fica mais perto de duzentos ou de trezentos?', 'd'),
     detalhe('n', 'Olhe na reta. Do duzentos e oitenta até o trezentos faltam vinte. De volta até o duzentos são oitenta.', 'O 280 na reta entre 200 e 300; um arco curto de 20 e um comprido de 80.', 'reta', 'medir as distâncias', 'comparar', 'distancias'),
-    detalhe('p', 'Vinte é mais perto. São quase trezentos botões: isso é estimar.', 'O 300 acende.', 'distâncias', 'mostrar o resultado', 'contorno', 'trezentos'),
-    detalhe('e', 'A reta ajuda até na conta de cabeça. Quarenta e cinco mais dezenove: salto vinte e volto um.', 'Um salto grande do 45 ao 65 e um passinho de volta ao 64.', 'reta', 'usar a reta na conta', 'trajeto', 'salto-e-volta'),
+    detalhe('p', 'Vinte passos é bem menos que oitenta. Então, duzentos e oitenta fica mais perto de trezentos. Dá para dizer que são quase trezentos botões. Isso é fazer uma estimativa.', 'O 300 acende.', 'distâncias', 'mostrar o resultado', 'contorno', 'trezentos'),
+    detalhe('e', 'A reta ajuda até na conta de cabeça. Quarenta e cinco mais dezenove. Salto vinte e volto um. Olhe só! Começo no quarenta e cinco. Mais vinte, chego ao sessenta e cinco. Mas eu queria somar dezenove. Andei um a mais! Volto um e chego ao sessenta e quatro.', 'Um salto grande do 45 ao 65 e um passinho de volta ao 64.', 'reta', 'usar a reta na conta', 'trajeto', 'salto-e-volta'),
     Z('Por que não dar dezenove saltinhos de um?', 'conjunto', 'O Zappy aparece na beira do tapete, longe da reta, e fala.', '', 'reta', 'fazer a pergunta de quem assiste'),
     nomear('Daria certo, Zappy, mas demora mais. Primeiro os saltos grandes, depois os pequenos.', 'A reta parada, com o salto grande e o passinho.'),
-    ponte(20, 'Agora é a sua vez: o pino está no zero e precisa chegar ao trezentos e quarenta.', 'a reta de 0 a 500 com o pino no zero.'),
-    passar('Quantos saltos de cem dá para dar sem passar?', 'O pino não anda.', 'pino'),
-    X('u', 'Veja onde o pino cai depois de cada salto grande.'),
+    ponte(20, 'Agora é a sua vez. Leve o pino do zero até trezentos e quarenta. Toque no cem com a seta para a direita. O pino chega ao cem. Mais dois toques e ele chega ao trezentos.', 'a reta com o pino no zero. Acompanhar os três toques e o novo valor a cada salto.'),
+    detalhe('e', 'Para os saltos pequenos, toque no dez com a seta para a direita. Se passar, volte com a seta para a esquerda. Quando chegar, toque em Conferir. Escolha o número mais perto de trezentos e quarenta.', 'Mostrar cada toque, o excesso, a volta até 340 e as opções de distância.', 'reta', 'corrigir um salto', 'trajeto', 'saltos'),
+    detalhe('e', 'Na outra rodada, o número da bandeira é segredo. Conte os saltos de cem, depois os de dez. Quando aparecer Cheguei, toque em Conferir e escolha o número que você descobriu.', 'Mostrar a bandeira e os controles. Esperar o pino chegar e o aviso aparecer.', 'reta', 'contar saltos', 'trajeto', 'bandeira'),
+    detalhe('e', 'No desafio, repita a conta do quarenta e cinco mais dezenove. Na reta, avance vinte e volte um. Toque em Conferir. Agora a pergunta muda! É quarenta e cinco mais vinte e nove.', 'Usar as setas de 20 e 1. Mostrar a nova conta separada da anterior.', 'reta', 'aplicar a estratégia', 'trajeto', 'desafio'),
+    passar('Para somar vinte e nove, qual salto grande eu posso dar antes de voltar um?', 'Um salto sem valor e um passo de volta.', 'pino'),
+    X('u', 'Um salto de trinta! Comece no quarenta e cinco, some trinta e volte um. Agora escolha o resultado.'),
    ]),
   ]),
 

@@ -77,7 +77,7 @@ export const X5_AULAS: AulasExploradorDoGrupo = {
   // E20 · A reta dos números
   20: [
     {
-      prompt: 'Use as setas de 100 e de 10 para levar o pino até 340.',
+      prompt: 'Leve o pino até 340 com as setas de 100 e de 10. Toque em Conferir.',
       hints: [
         'A seta para a direita soma. Se passar de 340, volte com a seta para a esquerda.',
         'Compare a distância de 340 até 300 com a de 340 até 400.',
@@ -105,7 +105,7 @@ export const X5_AULAS: AulasExploradorDoGrupo = {
       ),
     },
     {
-      prompt: 'Leve o pino até a bandeira. Conte os saltos.',
+      prompt: 'Leve o pino até a bandeira. Conte os saltos e toque em Conferir.',
       hints: ['Some os saltos de 100 que você deu.', 'Agora junte os saltos de 10.'],
       rever: 'No vídeo: os saltos contam o número.',
       ...rodadaDoAno(
@@ -133,9 +133,9 @@ export const X5_AULAS: AulasExploradorDoGrupo = {
     // A conta de cabeça na reta (EF03MA04 e 05).
     {
       nome: DESAFIO,
-      prompt: 'Faça 45 mais 19 na reta. Dica: salte 20 e volte 1.',
+      prompt: 'Quanto é 45 mais 19? Use as setas de 20 e de 1. Toque em Conferir.',
       hints: ['Um salto de 20 sai do 45 e chega ao 65.', 'Você andou 1 a mais que 19. Volte 1.'],
-      rever: 'No vídeo: quarenta e cinco mais dezenove: salto vinte e volto um.',
+      rever: 'No vídeo: salto vinte e volto um.',
       ...rodadaDoAno(
         {
           tipo: 'reta',

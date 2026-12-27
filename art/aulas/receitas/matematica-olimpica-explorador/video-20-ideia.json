@@ -1,0 +1,1331 @@
+{
+  "versao": 1,
+  "cenario": "clube-sala",
+  "esperaViva": true,
+  "atores": [
+    {
+      "id": "helena",
+      "x": 229,
+      "y": 147,
+      "escala": 1.14
+    },
+    {
+      "id": "debinha-crianca",
+      "x": 1662,
+      "y": 198,
+      "escala": 1.11,
+      "de": "debinha na praça"
+    }
+  ],
+  "pecas": [
+    {
+      "arte": "clube-detetive-reta-praca",
+      "id": "praca",
+      "x": 380,
+      "y": 228,
+      "escala": 1,
+      "de": "debinha na praça",
+      "ate": "vamos voltar ao"
+    },
+    {
+      "arte": "clube-detetive-reta-reta",
+      "id": "reta",
+      "x": 390,
+      "y": 605,
+      "escala": 1,
+      "de": "uma linha reta",
+      "ate": "é como uma escada"
+    },
+    {
+      "arte": "clube-detetive-reta-bandeira",
+      "id": "alvo",
+      "x": 1248.0,
+      "y": 490,
+      "escala": 0.85,
+      "de": "ali tem",
+      "ate": "quando o pino"
+    },
+    {
+      "arte": "clube-detetive-reta-salto",
+      "id": "ida-arco-0",
+      "x": 452.0,
+      "y": 517,
+      "escala": 1,
+      "de": {
+        "fala": "primeiro dois",
+        "offset": 0.35,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": "vamos voltar ao",
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-reta-salto",
+      "id": "ida-arco-1",
+      "x": 772.0,
+      "y": 517,
+      "escala": 1,
+      "de": {
+        "fala": "primeiro dois",
+        "offset": 1.64,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": "vamos voltar ao",
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-reta-passo",
+      "id": "ida-arco-2",
+      "x": 1092.0,
+      "y": 611,
+      "escala": 1,
+      "de": {
+        "fala": "cinco saltos pequenos",
+        "offset": 0.0,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": "vamos voltar ao",
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-reta-passo",
+      "id": "ida-arco-3",
+      "x": 1124.0,
+      "y": 611,
+      "escala": 1,
+      "de": {
+        "fala": "cinco saltos pequenos",
+        "offset": 0.56,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": "vamos voltar ao",
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-reta-passo",
+      "id": "ida-arco-4",
+      "x": 1156.0,
+      "y": 611,
+      "escala": 1,
+      "de": {
+        "fala": "cinco saltos pequenos",
+        "offset": 1.12,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": "vamos voltar ao",
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-reta-passo",
+      "id": "ida-arco-5",
+      "x": 1188.0,
+      "y": 611,
+      "escala": 1,
+      "de": {
+        "fala": "cinco saltos pequenos",
+        "offset": 1.6800000000000002,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": "vamos voltar ao",
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-reta-passo",
+      "id": "ida-arco-6",
+      "x": 1220.0,
+      "y": 611,
+      "escala": 1,
+      "de": {
+        "fala": "cinco saltos pequenos",
+        "offset": 2.24,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": "vamos voltar ao",
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-reta-pino",
+      "id": "inicio",
+      "x": 430,
+      "y": 580,
+      "escala": 0.64,
+      "de": "o pino da debinha",
+      "ate": "vamos voltar ao",
+      "mover": [
+        {
+          "em": {
+            "fala": "primeiro dois",
+            "offset": 0.35,
+            "vez": 1,
+            "fim": false
+          },
+          "x": 750.0,
+          "y": 580,
+          "duracao": 0.81,
+          "arco": 127
+        },
+        {
+          "em": {
+            "fala": "primeiro dois",
+            "offset": 1.64,
+            "vez": 1,
+            "fim": false
+          },
+          "x": 1070.0,
+          "y": 580,
+          "duracao": 0.81,
+          "arco": 127
+        },
+        {
+          "em": {
+            "fala": "cinco saltos pequenos",
+            "offset": 0.0,
+            "vez": 1,
+            "fim": false
+          },
+          "x": 1102.0,
+          "y": 580,
+          "duracao": 0.395,
+          "arco": 40
+        },
+        {
+          "em": {
+            "fala": "cinco saltos pequenos",
+            "offset": 0.56,
+            "vez": 1,
+            "fim": false
+          },
+          "x": 1134.0,
+          "y": 580,
+          "duracao": 0.395,
+          "arco": 40
+        },
+        {
+          "em": {
+            "fala": "cinco saltos pequenos",
+            "offset": 1.12,
+            "vez": 1,
+            "fim": false
+          },
+          "x": 1166.0,
+          "y": 580,
+          "duracao": 0.395,
+          "arco": 40
+        },
+        {
+          "em": {
+            "fala": "cinco saltos pequenos",
+            "offset": 1.6800000000000002,
+            "vez": 1,
+            "fim": false
+          },
+          "x": 1198.0,
+          "y": 580,
+          "duracao": 0.395,
+          "arco": 40
+        },
+        {
+          "em": {
+            "fala": "cinco saltos pequenos",
+            "offset": 2.24,
+            "vez": 1,
+            "fim": false
+          },
+          "x": 1230.0,
+          "y": 580,
+          "duracao": 0.395,
+          "arco": 40
+        }
+      ]
+    },
+    {
+      "arte": "clube-detetive-reta-salto",
+      "id": "contar-arco-0",
+      "x": 452.0,
+      "y": 517,
+      "escala": 1,
+      "de": {
+        "fala": "cem duzentos",
+        "offset": 0.01,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": "quando o pino",
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-reta-salto",
+      "id": "contar-arco-1",
+      "x": 772.0,
+      "y": 517,
+      "escala": 1,
+      "de": {
+        "fala": "duzentos agora",
+        "offset": 0.01,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": "quando o pino",
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-reta-passo",
+      "id": "contar-arco-2",
+      "x": 1092.0,
+      "y": 611,
+      "escala": 1,
+      "de": {
+        "fala": "duzentos e dez duzentos",
+        "offset": 0.01,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": "quando o pino",
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-reta-passo",
+      "id": "contar-arco-3",
+      "x": 1124.0,
+      "y": 611,
+      "escala": 1,
+      "de": {
+        "fala": "dez duzentos e vinte",
+        "offset": 0.36,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": "quando o pino",
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-reta-passo",
+      "id": "contar-arco-4",
+      "x": 1156.0,
+      "y": 611,
+      "escala": 1,
+      "de": {
+        "fala": "vinte duzentos e trinta",
+        "offset": 0.36,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": "quando o pino",
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-reta-passo",
+      "id": "contar-arco-5",
+      "x": 1188.0,
+      "y": 611,
+      "escala": 1,
+      "de": {
+        "fala": "trinta duzentos e quarenta",
+        "offset": 0.36,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": "quando o pino",
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-reta-passo",
+      "id": "contar-arco-6",
+      "x": 1220.0,
+      "y": 611,
+      "escala": 1,
+      "de": {
+        "fala": "quarenta duzentos e cinquenta",
+        "offset": 0.36,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": "quando o pino",
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-reta-pino",
+      "id": "conta",
+      "x": 430,
+      "y": 580,
+      "escala": 0.64,
+      "de": "vamos voltar ao",
+      "ate": "quando o pino",
+      "mover": [
+        {
+          "em": {
+            "fala": "cem duzentos",
+            "offset": 0.01,
+            "vez": 1,
+            "fim": false
+          },
+          "x": 750.0,
+          "y": 580,
+          "duracao": 0.81,
+          "arco": 127
+        },
+        {
+          "em": {
+            "fala": "duzentos agora",
+            "offset": 0.01,
+            "vez": 1,
+            "fim": false
+          },
+          "x": 1070.0,
+          "y": 580,
+          "duracao": 0.81,
+          "arco": 127
+        },
+        {
+          "em": {
+            "fala": "duzentos e dez duzentos",
+            "offset": 0.01,
+            "vez": 1,
+            "fim": false
+          },
+          "x": 1102.0,
+          "y": 580,
+          "duracao": 0.395,
+          "arco": 40
+        },
+        {
+          "em": {
+            "fala": "dez duzentos e vinte",
+            "offset": 0.36,
+            "vez": 1,
+            "fim": false
+          },
+          "x": 1134.0,
+          "y": 580,
+          "duracao": 0.395,
+          "arco": 40
+        },
+        {
+          "em": {
+            "fala": "vinte duzentos e trinta",
+            "offset": 0.36,
+            "vez": 1,
+            "fim": false
+          },
+          "x": 1166.0,
+          "y": 580,
+          "duracao": 0.395,
+          "arco": 40
+        },
+        {
+          "em": {
+            "fala": "trinta duzentos e quarenta",
+            "offset": 0.36,
+            "vez": 1,
+            "fim": false
+          },
+          "x": 1198.0,
+          "y": 580,
+          "duracao": 0.395,
+          "arco": 40
+        },
+        {
+          "em": {
+            "fala": "quarenta duzentos e cinquenta",
+            "offset": 0.36,
+            "vez": 1,
+            "fim": false
+          },
+          "x": 1230.0,
+          "y": 580,
+          "duracao": 0.395,
+          "arco": 40
+        }
+      ]
+    },
+    {
+      "arte": "clube-detetive-reta-valor-100",
+      "id": "valor-100",
+      "x": 681.0,
+      "y": 306,
+      "escala": 1,
+      "de": {
+        "fala": "cem duzentos",
+        "offset": 0.01,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": {
+        "fala": "duzentos agora",
+        "offset": 0.01,
+        "vez": 1,
+        "fim": false
+      },
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-reta-valor-200",
+      "id": "valor-200",
+      "x": 1001.0,
+      "y": 306,
+      "escala": 1,
+      "de": {
+        "fala": "duzentos agora",
+        "offset": 0.01,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": {
+        "fala": "duzentos e dez duzentos",
+        "offset": 0.01,
+        "vez": 1,
+        "fim": false
+      },
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-reta-valor-210",
+      "id": "valor-210",
+      "x": 1033.0,
+      "y": 306,
+      "escala": 1,
+      "de": {
+        "fala": "duzentos e dez duzentos",
+        "offset": 0.01,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": {
+        "fala": "dez duzentos e vinte",
+        "offset": 0.36,
+        "vez": 1,
+        "fim": false
+      },
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-reta-valor-220",
+      "id": "valor-220",
+      "x": 1065.0,
+      "y": 306,
+      "escala": 1,
+      "de": {
+        "fala": "dez duzentos e vinte",
+        "offset": 0.36,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": {
+        "fala": "vinte duzentos e trinta",
+        "offset": 0.36,
+        "vez": 1,
+        "fim": false
+      },
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-reta-valor-230",
+      "id": "valor-230",
+      "x": 1097.0,
+      "y": 306,
+      "escala": 1,
+      "de": {
+        "fala": "vinte duzentos e trinta",
+        "offset": 0.36,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": {
+        "fala": "trinta duzentos e quarenta",
+        "offset": 0.36,
+        "vez": 1,
+        "fim": false
+      },
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-reta-valor-240",
+      "id": "valor-240",
+      "x": 1129.0,
+      "y": 306,
+      "escala": 1,
+      "de": {
+        "fala": "trinta duzentos e quarenta",
+        "offset": 0.36,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": {
+        "fala": "quarenta duzentos e cinquenta",
+        "offset": 0.36,
+        "vez": 1,
+        "fim": false
+      },
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-reta-valor-250",
+      "id": "valor-250",
+      "x": 1161.0,
+      "y": 306,
+      "escala": 1,
+      "de": {
+        "fala": "quarenta duzentos e cinquenta",
+        "offset": 0.36,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": "quando o pino",
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-reta-direita",
+      "id": "direita",
+      "x": 1031,
+      "y": 313,
+      "escala": 1,
+      "de": "quando o pino",
+      "ate": "para a esquerda o número"
+    },
+    {
+      "arte": "clube-detetive-reta-esquerda",
+      "id": "esquerda",
+      "x": 940,
+      "y": 313,
+      "escala": 1,
+      "de": "para a esquerda o número",
+      "ate": "estou no"
+    },
+    {
+      "arte": "clube-detetive-reta-pino",
+      "id": "direcoes",
+      "x": 1230.0,
+      "y": 580,
+      "escala": 0.64,
+      "de": "quando o pino",
+      "ate": "estou no",
+      "seca": true,
+      "mover": [
+        {
+          "em": "vai para a direita",
+          "x": 1390.0,
+          "y": 580,
+          "duracao": 1.22,
+          "arco": 54
+        },
+        {
+          "em": "para a esquerda o número",
+          "x": 1230.0,
+          "y": 580,
+          "duracao": 1.22,
+          "arco": 54
+        }
+      ]
+    },
+    {
+      "arte": "clube-detetive-reta-pino",
+      "id": "recuar",
+      "x": 1230.0,
+      "y": 580,
+      "escala": 0.64,
+      "de": "estou no",
+      "ate": "é como uma escada",
+      "seca": true,
+      "mover": [
+        {
+          "em": {
+            "fala": "esquerda duzentos e quarenta",
+            "offset": 0.6,
+            "vez": 1,
+            "fim": false
+          },
+          "x": 1198.0,
+          "y": 580,
+          "duracao": 0.61,
+          "arco": 51
+        },
+        {
+          "em": {
+            "fala": "quarenta duzentos e trinta",
+            "offset": 0.6,
+            "vez": 1,
+            "fim": false
+          },
+          "x": 1166.0,
+          "y": 580,
+          "duracao": 0.61,
+          "arco": 51
+        },
+        {
+          "em": {
+            "fala": "trinta duzentos e vinte",
+            "offset": 0.6,
+            "vez": 1,
+            "fim": false
+          },
+          "x": 1134.0,
+          "y": 580,
+          "duracao": 0.61,
+          "arco": 51
+        }
+      ]
+    },
+    {
+      "arte": "clube-detetive-reta-menos-0",
+      "id": "menos-0",
+      "x": 1151.0,
+      "y": 315,
+      "escala": 1,
+      "de": "estou no",
+      "ate": {
+        "fala": "esquerda duzentos e quarenta",
+        "offset": 0.6,
+        "vez": 1,
+        "fim": false
+      },
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-reta-menos-1",
+      "id": "menos-1",
+      "x": 1119.0,
+      "y": 315,
+      "escala": 1,
+      "de": {
+        "fala": "esquerda duzentos e quarenta",
+        "offset": 0.6,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": {
+        "fala": "quarenta duzentos e trinta",
+        "offset": 0.6,
+        "vez": 1,
+        "fim": false
+      },
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-reta-voltar",
+      "id": "regresso-1",
+      "x": 1220.0,
+      "y": 611,
+      "escala": 1,
+      "de": {
+        "fala": "esquerda duzentos e quarenta",
+        "offset": 0.6,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": "é como uma escada",
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-reta-menos-2",
+      "id": "menos-2",
+      "x": 1087.0,
+      "y": 315,
+      "escala": 1,
+      "de": {
+        "fala": "quarenta duzentos e trinta",
+        "offset": 0.6,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": {
+        "fala": "trinta duzentos e vinte",
+        "offset": 0.6,
+        "vez": 1,
+        "fim": false
+      },
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-reta-voltar",
+      "id": "regresso-2",
+      "x": 1188.0,
+      "y": 611,
+      "escala": 1,
+      "de": {
+        "fala": "quarenta duzentos e trinta",
+        "offset": 0.6,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": "é como uma escada",
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-reta-menos-3",
+      "id": "menos-3",
+      "x": 1055.0,
+      "y": 315,
+      "escala": 1,
+      "de": {
+        "fala": "trinta duzentos e vinte",
+        "offset": 0.6,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": "é como uma escada",
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-reta-voltar",
+      "id": "regresso-3",
+      "x": 1156.0,
+      "y": 611,
+      "escala": 1,
+      "de": {
+        "fala": "trinta duzentos e vinte",
+        "offset": 0.6,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": "é como uma escada",
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-reta-tirar",
+      "id": "tirar",
+      "x": 630.5,
+      "y": 314,
+      "escala": 1,
+      "de": "quero tirar",
+      "ate": "é como uma escada"
+    },
+    {
+      "arte": "clube-detetive-reta-escada",
+      "id": "escada",
+      "x": 455,
+      "y": 339,
+      "escala": 1,
+      "de": "é como uma escada",
+      "ate": "volte ao zero"
+    },
+    {
+      "arte": "clube-detetive-reta-pino",
+      "id": "degraus",
+      "x": 729,
+      "y": 610,
+      "escala": 0.64,
+      "de": "é como uma escada",
+      "ate": "volte ao zero",
+      "mover": [
+        {
+          "em": "subir aumenta",
+          "x": 925,
+          "y": 510,
+          "duracao": 0.52,
+          "arco": 34
+        },
+        {
+          "em": {
+            "fala": "subir aumenta",
+            "offset": 0.57,
+            "vez": 1,
+            "fim": false
+          },
+          "x": 1121,
+          "y": 410,
+          "duracao": 0.45,
+          "arco": 39
+        },
+        {
+          "em": "descer diminui",
+          "x": 925,
+          "y": 510,
+          "duracao": 0.51,
+          "arco": 40
+        },
+        {
+          "em": {
+            "fala": "descer diminui",
+            "offset": 0.61,
+            "vez": 1,
+            "fim": false
+          },
+          "x": 729,
+          "y": 610,
+          "duracao": 0.51,
+          "arco": 40
+        }
+      ]
+    },
+    {
+      "arte": "clube-detetive-reta-praca",
+      "id": "volta-praca",
+      "x": 380,
+      "y": 228,
+      "escala": 1,
+      "de": "volte ao zero"
+    },
+    {
+      "arte": "clube-detetive-reta-reta",
+      "id": "volta-reta",
+      "x": 390,
+      "y": 605,
+      "escala": 1,
+      "de": "volte ao zero"
+    },
+    {
+      "arte": "clube-detetive-reta-bandeira",
+      "id": "chegada",
+      "x": 1248.0,
+      "y": 490,
+      "escala": 0.85,
+      "de": "volte ao zero"
+    },
+    {
+      "arte": "clube-detetive-reta-salto",
+      "id": "gesto-arco-0",
+      "x": 452.0,
+      "y": 517,
+      "escala": 1,
+      "de": {
+        "fala": "pequenos até a bandeira",
+        "offset": 0.26,
+        "vez": 1,
+        "fim": true
+      },
+      "seca": true,
+      "junto": true
+    },
+    {
+      "arte": "clube-detetive-reta-salto",
+      "id": "gesto-arco-1",
+      "x": 772.0,
+      "y": 517,
+      "escala": 1,
+      "de": {
+        "fala": "pequenos até a bandeira",
+        "offset": 1.5,
+        "vez": 1,
+        "fim": true
+      },
+      "seca": true,
+      "junto": true
+    },
+    {
+      "arte": "clube-detetive-reta-passo",
+      "id": "gesto-arco-2",
+      "x": 1092.0,
+      "y": 611,
+      "escala": 1,
+      "de": {
+        "fala": "pequenos até a bandeira",
+        "offset": 2.85,
+        "vez": 1,
+        "fim": true
+      },
+      "seca": true,
+      "junto": true
+    },
+    {
+      "arte": "clube-detetive-reta-passo",
+      "id": "gesto-arco-3",
+      "x": 1124.0,
+      "y": 611,
+      "escala": 1,
+      "de": {
+        "fala": "pequenos até a bandeira",
+        "offset": 3.46,
+        "vez": 1,
+        "fim": true
+      },
+      "seca": true,
+      "junto": true
+    },
+    {
+      "arte": "clube-detetive-reta-passo",
+      "id": "gesto-arco-4",
+      "x": 1156.0,
+      "y": 611,
+      "escala": 1,
+      "de": {
+        "fala": "pequenos até a bandeira",
+        "offset": 4.07,
+        "vez": 1,
+        "fim": true
+      },
+      "seca": true,
+      "junto": true
+    },
+    {
+      "arte": "clube-detetive-reta-passo",
+      "id": "gesto-arco-5",
+      "x": 1188.0,
+      "y": 611,
+      "escala": 1,
+      "de": {
+        "fala": "pequenos até a bandeira",
+        "offset": 4.68,
+        "vez": 1,
+        "fim": true
+      },
+      "seca": true,
+      "junto": true
+    },
+    {
+      "arte": "clube-detetive-reta-passo",
+      "id": "gesto-arco-6",
+      "x": 1220.0,
+      "y": 611,
+      "escala": 1,
+      "de": {
+        "fala": "pequenos até a bandeira",
+        "offset": 5.29,
+        "vez": 1,
+        "fim": true
+      },
+      "seca": true,
+      "junto": true
+    },
+    {
+      "arte": "clube-detetive-dedo",
+      "id": "seguir",
+      "x": 406,
+      "y": 647,
+      "escala": 1,
+      "de": "com o dedo",
+      "ate": {
+        "fala": "dois de cem",
+        "offset": 0.35,
+        "vez": 1,
+        "fim": false
+      },
+      "frente": true,
+      "junto": true,
+      "mover": [
+        {
+          "em": {
+            "fala": "pequenos até a bandeira",
+            "offset": 0.26,
+            "vez": 1,
+            "fim": true
+          },
+          "x": 726.0,
+          "y": 647,
+          "duracao": 0.81,
+          "arco": 127
+        },
+        {
+          "em": {
+            "fala": "pequenos até a bandeira",
+            "offset": 1.5,
+            "vez": 1,
+            "fim": true
+          },
+          "x": 1046.0,
+          "y": 647,
+          "duracao": 0.81,
+          "arco": 127
+        },
+        {
+          "em": {
+            "fala": "pequenos até a bandeira",
+            "offset": 2.85,
+            "vez": 1,
+            "fim": true
+          },
+          "x": 1078.0,
+          "y": 647,
+          "duracao": 0.395,
+          "arco": 40
+        },
+        {
+          "em": {
+            "fala": "pequenos até a bandeira",
+            "offset": 3.46,
+            "vez": 1,
+            "fim": true
+          },
+          "x": 1110.0,
+          "y": 647,
+          "duracao": 0.395,
+          "arco": 40
+        },
+        {
+          "em": {
+            "fala": "pequenos até a bandeira",
+            "offset": 4.07,
+            "vez": 1,
+            "fim": true
+          },
+          "x": 1142.0,
+          "y": 647,
+          "duracao": 0.395,
+          "arco": 40
+        },
+        {
+          "em": {
+            "fala": "pequenos até a bandeira",
+            "offset": 4.68,
+            "vez": 1,
+            "fim": true
+          },
+          "x": 1174.0,
+          "y": 647,
+          "duracao": 0.395,
+          "arco": 40
+        },
+        {
+          "em": {
+            "fala": "pequenos até a bandeira",
+            "offset": 5.29,
+            "vez": 1,
+            "fim": true
+          },
+          "x": 1206.0,
+          "y": 647,
+          "duracao": 0.395,
+          "arco": 40
+        }
+      ]
+    },
+    {
+      "arte": "clube-detetive-reta-final",
+      "id": "final",
+      "x": 1062.5,
+      "y": 329,
+      "escala": 1,
+      "de": {
+        "fala": "dois de cem",
+        "offset": 0.35,
+        "vez": 1,
+        "fim": false
+      }
+    }
+  ],
+  "camera": [
+    {
+      "alvo": "helena",
+      "plano": "medio-da-professora",
+      "zoom": 2.22,
+      "centroX": 951,
+      "centroY": 307,
+      "entradaS": 0,
+      "saidaS": 0,
+      "ate": "debinha na praça",
+      "compor": [
+        {
+          "ids": ["helena"],
+          "dx": 722,
+          "dy": -66,
+          "escala": 1
+        }
+      ]
+    },
+    {
+      "alvo": "reta",
+      "plano": "detalhe",
+      "zoom": 1.51,
+      "centroX": 956,
+      "centroY": 534,
+      "entradaS": 0,
+      "saidaS": 0,
+      "de": "vamos voltar ao",
+      "ate": "é como uma escada",
+      "compor": [
+        {
+          "ids": ["helena", "debinha-crianca"],
+          "ocultar": true,
+          "firme": true
+        }
+      ]
+    }
+  ],
+  "gestos": [
+    {
+      "ator": "helena",
+      "em": "aqui está o zero",
+      "pose": "apresentar",
+      "segundos": 1.48,
+      "alvo": "reta"
+    },
+    {
+      "ator": "debinha-crianca",
+      "em": "ali tem",
+      "pose": "apresentar",
+      "segundos": 1.97,
+      "alvo": "alvo"
+    },
+    {
+      "ator": "helena",
+      "em": "que número está",
+      "pose": "escuta",
+      "segundos": 4.3,
+      "junto": true
+    },
+    {
+      "ator": "debinha-crianca",
+      "em": "que número está",
+      "pose": "pensar",
+      "segundos": 4.16,
+      "junto": true
+    },
+    {
+      "ator": "debinha-crianca",
+      "em": {
+        "fala": "pequenos até a bandeira",
+        "offset": 0.26,
+        "vez": 1,
+        "fim": true
+      },
+      "pose": "apresentar",
+      "alvo": "gesto-arco-0",
+      "junto": true
+    },
+    {
+      "ator": "debinha-crianca",
+      "em": {
+        "fala": "pequenos até a bandeira",
+        "offset": 1.5,
+        "vez": 1,
+        "fim": true
+      },
+      "pose": "apresentar",
+      "alvo": "gesto-arco-1",
+      "junto": true
+    },
+    {
+      "ator": "debinha-crianca",
+      "em": {
+        "fala": "pequenos até a bandeira",
+        "offset": 2.85,
+        "vez": 1,
+        "fim": true
+      },
+      "pose": "apresentar",
+      "alvo": "gesto-arco-2",
+      "junto": true
+    },
+    {
+      "ator": "debinha-crianca",
+      "em": {
+        "fala": "pequenos até a bandeira",
+        "offset": 3.46,
+        "vez": 1,
+        "fim": true
+      },
+      "pose": "apresentar",
+      "alvo": "gesto-arco-3",
+      "junto": true
+    },
+    {
+      "ator": "debinha-crianca",
+      "em": {
+        "fala": "pequenos até a bandeira",
+        "offset": 4.07,
+        "vez": 1,
+        "fim": true
+      },
+      "pose": "apresentar",
+      "alvo": "gesto-arco-4",
+      "junto": true
+    },
+    {
+      "ator": "debinha-crianca",
+      "em": {
+        "fala": "pequenos até a bandeira",
+        "offset": 4.68,
+        "vez": 1,
+        "fim": true
+      },
+      "pose": "apresentar",
+      "alvo": "gesto-arco-5",
+      "junto": true
+    },
+    {
+      "ator": "debinha-crianca",
+      "em": {
+        "fala": "pequenos até a bandeira",
+        "offset": 5.29,
+        "vez": 1,
+        "fim": true
+      },
+      "pose": "apresentar",
+      "segundos": 1.38,
+      "alvo": "gesto-arco-6",
+      "junto": true
+    },
+    {
+      "ator": "helena",
+      "em": "até a bandeira dois de cem",
+      "pose": "escuta",
+      "segundos": 6.59,
+      "junto": true
+    }
+  ],
+  "situacoes": [
+    {
+      "acao": "Debinha desenha na praça.",
+      "ilustracao": "praca"
+    },
+    {
+      "acao": "Localizar o zero e a bandeira.",
+      "ilustracao": "alvo"
+    },
+    {
+      "acao": "Dois saltos grandes e cinco pequenos.",
+      "ilustracao": "inicio"
+    },
+    {
+      "acao": "Marcar o valor de cada salto.",
+      "ilustracao": "conta"
+    },
+    {
+      "acao": "A direita aumenta, a esquerda diminui.",
+      "ilustracao": "direcoes"
+    },
+    {
+      "acao": "Voltar três casas de dez.",
+      "ilustracao": "recuar"
+    },
+    {
+      "acao": "Subir e descer um degrau de cada vez.",
+      "ilustracao": "degraus"
+    },
+    {
+      "acao": "Fazer o percurso com a Debinha.",
+      "ilustracao": "seguir"
+    }
+  ],
+  "dialogos": [],
+  "som": {
+    "ambiente": "jardim",
+    "volume": 0.38,
+    "efeitos": []
+  },
+  "tratamentoVoz": {
+    "sha256": "b5b145d3a84c365278dc3ddf270c930203f79a0a1baffa77c82609eae7010727",
+    "tempos": [
+      [0, 0],
+      [0.25, 0.045],
+      [0.39, 0.39],
+      [5.5, 5.3],
+      [5.6, 5.6],
+      [7.44, 7.3],
+      [8.41, 8.41],
+      [8.81, 8.68],
+      [9.4, 9.4],
+      [19.71, 19.71],
+      [19.98, 20.38],
+      [20.02, 20.56],
+      [20.12, 20.87],
+      [20.44, 20.89],
+      [21.09, 21.1],
+      [21.89, 21.89],
+      [37.64, 37.64],
+      [38.47, 37.93],
+      [38.56, 38.56],
+      [69.77, 69.79],
+      [70.23, 69.83],
+      [70.32, 70.17],
+      [70.35, 70.24],
+      [70.93, 70.93]
+    ]
+  }
+}

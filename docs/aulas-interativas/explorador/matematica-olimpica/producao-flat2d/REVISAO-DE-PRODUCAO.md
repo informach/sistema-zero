@@ -2,7 +2,7 @@
 
 ## Revisão geral para 7 e 8 anos
 
-A fonte das falas é `docs/aulas-interativas-tecnico/matematica-olimpica/producao/explorador_video/`. Os 79 clipes das 32 aulas passaram pela conferência de roteiro, pausas, vozes e âncoras. A conferência após a aula 19 registra 167 convites à participação. Os testes dos jogos passaram nos 24 arquivos da faixa. A validação visual e o teste de interação de cada aula aparecem abaixo conforme a produção avança.
+A fonte das falas é `docs/aulas-interativas-tecnico/matematica-olimpica/producao/explorador_video/`. Os 79 clipes das 32 aulas passaram pela conferência de roteiro, pausas, vozes e âncoras. A conferência após a aula 20 registra 167 convites à participação. Os testes dos jogos passaram nos 24 arquivos da faixa. A validação visual e o teste de interação de cada aula aparecem abaixo conforme a produção avança.
 
 - Removemos a leitura dos comandos de navegação. Depois de esperar a resposta, a professora confirma uma descoberta ou dá a primeira pista para jogar.
 - Uma pergunta sobre o 132 agora distingue as dezenas soltas das que já entraram na centena. Para doze flores, a criança mostra três grupos de quatro com três dedos.
@@ -26,7 +26,7 @@ Para alterar uma animação na fonte, use o gerador da aula em `scripts/cursos/e
 | 13 | `matematica_caixas_explorador.py` | 14 | `matematica_codigo_explorador.py` |
 | 15 | `matematica_guardar_explorador.py` | 16 | `matematica_unidade_explorador.py` |
 | 17 | `matematica_tempo_explorador.py` | 18 | `matematica_retangulos_explorador.py` |
-| 19 | `matematica_milhar_explorador.py` | | |
+| 19 | `matematica_milhar_explorador.py` | 20 | `matematica_reta_explorador.py` |
 
 ## Aula 1 · Contar, comparar e transformar quantidades
 
@@ -145,3 +145,9 @@ Para alterar uma animação na fonte, use o gerador da aula em `scripts/cursos/e
 - A mesma coleção mostra o valor de cada casa. No 11, um pacote e uma solta explicam como os dois algarismos iguais podem ter valores diferentes. Zappy se refere ao 318 completo. O vídeo acompanha os dez álbuns de cem e depois mostra as duas trocas do 199 para o 200.
 - No jogo, a placa tem dez por dez quadradinhos e o cubo mostra dez camadas. A montagem mantém as casas alinhadas no celular. Os controles de cada algarismo vão de 0 a 9. Abrir peças e trocar dez continuam nas contas armadas. O vídeo completa a montagem de 243 e a ordenação antes de indicar Conferir. As respostas das perguntas de cada rodada ficam para a criança.
 - Passaram as três rodadas com erro e correção em 390 e 1280 px, os sete testes de conteúdo e interação do grupo e a verificação de tipos do member-shell. Ouvi os 4 min 17 s e conferi os dois projetos extraídos, os 119 quadros da fala do Zappy, as 100 legendas e os 3,28 s livres para o corte. Áudio em −18,3 LUFS.
+
+## Aula 20 · A reta dos números e a conta de cabeça
+
+- A Debinha acompanha os sete saltos. O Zappy espera a pergunta antes de responder. A compensação de 45 + 19 prepara a criança para escolher o caminho de 45 + 29. A seta mostra por que se volta uma unidade.
+- O jogo diferencia os saltos de dez e de um. O marcador mostra a posição e a bandeira oculta o número no desafio. O vídeo localiza as setas e Conferir. Testes em 390 e 1280 px cobrem ultrapassar, voltar, errar e corrigir nas três rodadas. Passaram os sete testes do grupo.
+- Ouvi os 3 min 44 s do MP4 e conferi os dois EdSVG extraídos, incluindo os 84 quadros da fala do Zappy. São 88 legendas, 3,26 s para o corte e áudio em −18,4 LUFS.
