@@ -4,6 +4,17 @@ import { createPinnedThreeModuleResolver } from '../../studio-runtime/runtime/ch
 import runtime from '../../studio-runtime/runtime/package.json' with { type: 'json' }
 import type { AtalhosDoEnsaio } from './fixtures/client'
 
+// A confirmação ocupa o lugar do editor. O aviso permanente continua no editor oculto.
+async function conferirEnvioDoProjeto(page: Page) {
+  const painel = page.getByRole('region', { name: 'Projeto enviado!', exact: true })
+  await expect(painel.getByRole('heading', { name: 'Projeto enviado!', exact: true })).toBeVisible({
+    timeout: 30_000,
+  })
+  await painel.getByRole('button', { name: 'Voltar ao editor' }).click()
+  await expect(painel).toHaveCount(0)
+  await expect(page.getByText(/^Projeto enviado!/)).toBeVisible({ timeout: 30_000 })
+}
+
 async function abrirOPinta(page: Page) {
   await expect(page.getByRole('button', { name: 'Enviar meu desenho' })).toBeVisible({
     timeout: 30_000,
@@ -113,9 +124,7 @@ test('o desenho do Pinta da aula entra no jogo do Estúdio', async ({ page }) =>
   await expect(page.getByText('2 de 2 cumpridos')).toBeVisible({ timeout: 180_000 })
   await page.getByRole('button', { name: 'Enviar meu projeto' }).click()
   await page.getByRole('dialog').getByRole('button', { name: 'Enviar', exact: true }).click()
-  // O aviso do envio COMEÇA com a frase; o texto da aula também a cita (sem âncora o
-  // localizador acha os dois e reprova no modo estrito). Vale também para "Desenho enviado!".
-  await expect(page.getByText(/^Projeto enviado!/)).toBeVisible({ timeout: 30_000 })
+  await conferirEnvioDoProjeto(page)
   await page.screenshot({ path: '.cache/art-slots-05.png' })
 
   // 6. Redesenhar: um dente a mais, Enviar de novo, e o jogo traz a chave nova ao abrir a aula.
@@ -190,6 +199,11 @@ test('o envio que cai não perde nada, o reenvio entra e recomeçar avisa antes 
   )
   await page.getByRole('button', { name: 'Enviar de novo' }).click()
   await page.getByRole('dialog').getByRole('button', { name: 'Reenviar', exact: true }).click()
+  const falha = page.getByRole('region', { name: 'Não foi possível enviar o projeto', exact: true })
+  await expect(falha.getByRole('button', { name: 'Tentar de novo' })).toBeVisible({
+    timeout: 30_000,
+  })
+  await falha.getByRole('button', { name: 'Voltar ao editor' }).click()
   await expect(page.getByText(/^Não foi possível enviar o projeto\./)).toBeVisible({
     timeout: 30_000,
   })
@@ -209,6 +223,7 @@ test('o envio que cai não perde nada, o reenvio entra e recomeçar avisa antes 
   await page.getByRole('button', { name: 'Enviar de novo' }).click()
   await page.getByRole('dialog').getByRole('button', { name: 'Reenviar', exact: true }).click()
   expect((await reenvio).ok()).toBe(true)
+  await conferirEnvioDoProjeto(page)
   await expect(page.getByText(/^Não foi possível enviar o projeto\./)).toHaveCount(0)
 
   // 6. Recomeçar: o projeto inicial volta, e o desenho da vaga continua nos materiais.
@@ -392,7 +407,7 @@ test('a peça do Molda da aula entra no jogo do Estúdio', async ({ page }) => {
     kind: 'model3d',
     dataUrl: peca?.dataUrl,
   })
-  await expect(page.getByText(/^Projeto enviado!/)).toBeVisible({ timeout: 30_000 })
+  await conferirEnvioDoProjeto(page)
   expect(errors).toEqual([])
 })
 
@@ -581,6 +596,6 @@ test('a nave desenhada no Pinta da aula entra animada no jogo', async ({ page })
     dataUrl: nave?.dataUrl,
     sprite: nave?.sprite,
   })
-  await expect(page.getByText(/^Projeto enviado!/)).toBeVisible({ timeout: 30_000 })
+  await conferirEnvioDoProjeto(page)
   expect(errors).toEqual([])
 })
