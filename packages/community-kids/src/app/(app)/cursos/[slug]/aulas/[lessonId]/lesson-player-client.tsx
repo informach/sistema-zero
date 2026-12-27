@@ -560,9 +560,9 @@ function ResumedLessonPlayer({
               completionMessage={completionMessage}
               onSectionChange={aoTrocarSecao}
               orientacaoDoProjeto={
-                planoAtual.length ||
-                (comDiario && parteAtual?.completion?.projectChecks?.length) ||
-                (construtor && ultimaVerificacao) ? (
+                // Uma parte só com extras já tem orientação e dicas no Estúdio. O
+                // diário acompanha o plano de objetivos obrigatórios da parte.
+                planoAtual.length || (construtor && ultimaVerificacao) ? (
                   <>
                     {explorador ? <ExploradorPlano passos={planoAtual} /> : null}
                     {comDiario ? (

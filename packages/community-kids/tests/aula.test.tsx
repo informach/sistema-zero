@@ -238,7 +238,7 @@ describe('a resposta da verificação', () => {
       const objectives = verificacao(false).objectives.map((o) => ({ ...o, optional: true }))
       expect(respostaDoProjeto(faixa, { passed: true, objectives })).toEqual({
         titulo: 'Prática opcional · 1 de 3',
-        porque: objectives[1]?.hint,
+        porque: 'Olhe o bloco "perto da porta".',
       })
       for (const objetivo of objectives) objetivo.passed = true
       expect(respostaDoProjeto(faixa, { passed: true, objectives }).titulo).toBe(
