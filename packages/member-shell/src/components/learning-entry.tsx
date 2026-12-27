@@ -37,6 +37,7 @@ export function readSheet({ activityId, revisionId, variantId }: Sheet, signal: 
 const lessonKey = ({ courseSlug, id }: Lesson) => JSON.stringify(['lesson', courseSlug, id])
 const sheetKey = ({ activityId, revisionId, libraryId, variantId }: Sheet) =>
   JSON.stringify(['sheet', activityId, revisionId, libraryId, variantId])
+const libraryKey = (id: string) => JSON.stringify(['library', id])
 const attemptKey = (id: string) => JSON.stringify(['attempt', id])
 const uuid = /^[0-9a-f]{8}-(?:[0-9a-f]{4}-){3}[0-9a-f]{12}$/i
 
@@ -46,6 +47,7 @@ export function createLearningEntry(viewerId: string) {
   type Reading =
     | { kind: 'lesson'; data: ReturnType<typeof readLesson> }
     | { kind: 'sheet'; data: ReturnType<typeof readSheet> }
+    | { kind: 'library'; data: Promise<Response> }
     | { kind: 'attempt'; data: Promise<ActivityPlayerView> }
   let current: {
     key: string
@@ -134,6 +136,14 @@ export function createLearningEntry(viewerId: string) {
   return {
     cancel,
     navigate,
+    startLibrary(id: string, request: (signal: AbortSignal) => Promise<Response>) {
+      if (uuid.test(id))
+        begin(libraryKey(id), (signal) => ({ kind: 'library', data: request(signal) }))
+    },
+    library(id: string, viewer: string, signal: AbortSignal) {
+      const pending = take(libraryKey(id), viewer, signal)
+      return pending?.kind === 'library' ? pending.data : undefined
+    },
     startAttempt(id: string, request: (signal: AbortSignal) => Promise<ActivityPlayerView>) {
       if (uuid.test(id))
         begin(attemptKey(id), (signal) => ({ kind: 'attempt', data: request(signal) }))
