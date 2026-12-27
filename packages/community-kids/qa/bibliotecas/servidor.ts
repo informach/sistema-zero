@@ -294,6 +294,8 @@ async function api(request: Request, url: URL, sessao: Map<string, Tentativa>) {
       attempts: [...sessao.values()].map(cartao),
     })
   }
+  // Os catálogos desta bancada não têm o slug público das bibliotecas irmãs.
+  if (tipo === 'vizinhas') return json({ niveis: [], final: null })
   if (tipo === 'acesso') {
     const b = bibliotecas.find((each) => each.libraryId === id)
     return b ? json(daBiblioteca(b)) : json({ error: { code: 'NOT_FOUND' } }, 404)

@@ -415,3 +415,34 @@ export const libraryLearnerName = (slug: string): LibraryLearnerPresentation | n
   nomes[slug] ?? null
 /** Todos os endereços com nome (o conferidor dos manifestos usa). */
 export const LIBRARY_LEARNER_SLUGS: readonly string[] = Object.keys(nomes)
+
+/** Quem é irmã de quem está escrito no endereço fixo: `matematica-construtor-basico`. */
+export function relatedLearnerLibraries(
+  bibliotecas: readonly { libraryId: string; slug?: string }[],
+  libraryId: string,
+) {
+  const atual = bibliotecas.find((b) => b.libraryId === libraryId)
+  const [, familia, materia, faixa] =
+    /^(([a-z-]+)-([a-z]+))-(?:basico|intermediario|avancado)$/.exec(atual?.slug ?? '') ?? []
+  if (!familia) return { niveis: [], final: null }
+  const comSlug = (slug: string) => bibliotecas.find((b) => b.slug === slug)
+  const niveis = LIBRARY_LEVELS.flatMap((id) => {
+    const irma = comSlug(`${familia}-${id}`)
+    return irma ? [{ id, libraryId: irma.libraryId }] : []
+  })
+  const prova =
+    materia === 'computacao'
+      ? comSlug(`${familia}-simulado-final`)
+      : materia === 'educacao-financeira'
+        ? comSlug(`${familia}-avaliacao`)
+        : bibliotecas.find((b) => b.slug?.startsWith('avaliacao-') && b.slug.endsWith(`-${faixa}`))
+  return {
+    niveis: niveis.length > 1 ? niveis : [],
+    final: prova
+      ? {
+          revisao: materia === 'educacao-financeira',
+          libraryId: prova.libraryId,
+        }
+      : null,
+  }
+}

@@ -30,3 +30,8 @@ export const ActivityAttemptCardSchema = z
   })
   .readonly()
 export type ActivityAttemptCard = z.infer<typeof ActivityAttemptCardSchema>
+
+/** Estados em que a criança ainda trabalha (retomar, salvar, conferir, declarar). */
+export const OPEN_ATTEMPT_STATES = ['created', 'in_progress', 'paused', 'ready_for_review'] as const
+export const isOpenAttemptState = (state: ActivityAttemptState) =>
+  (OPEN_ATTEMPT_STATES as readonly string[]).includes(state)

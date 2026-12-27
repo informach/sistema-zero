@@ -3,11 +3,10 @@
 import {
   type ActivityAttemptCard,
   ActivityAttemptCardSchema,
-  ActivityPlayerViewSchema,
-  type LearnerLibraryAccessSchema,
-} from '@sistemazero/core/activity-attempts'
+} from '@sistemazero/core/activity-attempts/card'
+import type { LearnerLibraryAccessSchema } from '@sistemazero/core/activity-attempts/catalogue-page'
 import type { LearnerActivityContent } from '@sistemazero/core/activity-library'
-import { createActivityPlayerApi } from '@sistemazero/member-shell/components/activity-library/activity-player-api'
+
 import {
   proximaProva,
   rotuloDaProxima,
@@ -30,7 +29,7 @@ import { mecanicaDoJogo } from '@/components/kids/jogos/na-trilha'
 import { KidsBand } from '@/components/kids/kids-band'
 import { AltoDaPagina } from '@/components/kids/moldura/alto-da-pagina'
 import { AtividadeNaoAbriu } from '@/components/kids/moldura/nao-abriu'
-import { faixaDoSimuladoNaTela } from '@/components/kids/simulado/faixa'
+import type { faixaDoSimuladoNaTela } from '@/components/kids/simulado/faixa'
 
 // Cada faixa só baixa o que a atividade aberta usa.
 const loading = () => <EsperaDaFaixa ferramenta="atividade" />
@@ -60,6 +59,7 @@ type Sheet = {
   content: LearnerActivityContent
 }
 type HomeData = {
+  faixaDaProva: ReturnType<typeof faixaDoSimuladoNaTela> | null
   attempts: {
     attemptId: string
     activityId: string
@@ -163,14 +163,22 @@ export function ActivitySheet(props: {
         | null
       if (!sheetResponse.ok || !sheetBody?.content) return falhou(sheetBody?.error?.message ?? null)
       if (!attemptsResponse.ok) return falhou(null)
-      const attempts = ActivityAttemptCardSchema.array().parse(await attemptsResponse.json())
+      // As regras dos simulados só entram na ficha de uma avaliação.
+      const [historico, simulado] = await Promise.all([
+        attemptsResponse.json(),
+        sheetBody.content.interactionPolicy?.mode === 'assessment'
+          ? import('@/components/kids/simulado/faixa')
+          : null,
+      ])
+      const attempts = ActivityAttemptCardSchema.array().parse(historico)
+      const faixaDaProva = simulado?.faixaDoSimuladoNaTela(sheetBody.content) ?? null
       if (
         !current.current.mounted ||
         ticket !== sequence.current ||
         current.current.scope !== scope
       )
         return
-      setRead({ scope, sheet: sheetBody, home: { attempts }, failure: null })
+      setRead({ scope, sheet: sheetBody, home: { attempts, faixaDaProva }, failure: null })
     } catch {
       falhou(null)
     }
@@ -216,7 +224,12 @@ export function ActivitySheet(props: {
   const variantPending = variantId !== null && content.variantId !== variantId
 
   function openAttempt(id: string, level?: number) {
-    entry?.startAttempt(id, (signal) => createActivityPlayerApi('/api/bibliotecas').get(id, signal))
+    entry?.startAttempt(id, async (signal) => {
+      const { createActivityPlayerApi } = await import(
+        '@sistemazero/member-shell/components/activity-library/activity-player-api'
+      )
+      return createActivityPlayerApi('/api/bibliotecas').get(id, signal)
+    })
     router.push(enderecoDaTentativa(id, origin, level))
   }
 
@@ -233,6 +246,9 @@ export function ActivitySheet(props: {
       !request.signal.aborted
     setMutation({ scope, busy: true, message: null })
     try {
+      // Só a partida usa os validadores dos laboratórios. Carregá-los junto com
+      // o POST. Se o pacote faltar, abrir pelo id e reler, sem repetir o POST.
+      const schemas = import('@sistemazero/core/activity-attempts').catch(() => null)
       const response = await fetch('/api/bibliotecas/tentativas', {
         method: 'POST',
         signal: request.signal,
@@ -253,9 +269,10 @@ export function ActivitySheet(props: {
         throw new Error(body?.error?.message ?? 'Não deu para começar agora.')
       // O POST já entrega a visão autorizada, com validação do BFF. Uma resposta
       // parcial (ou de outra revisão) continua exigindo a leitura de entrada.
-      const created = ActivityPlayerViewSchema.safeParse(body)
+      const created = (await schemas)?.ActivityPlayerViewSchema.safeParse(body)
+      if (!isCurrent()) return
       if (
-        created.success &&
+        created?.success &&
         created.data.attempt.activityId === props.activityId &&
         created.data.attempt.revisionId === props.revisionId &&
         created.data.attempt.libraryId === props.libraryId &&
@@ -285,7 +302,7 @@ export function ActivitySheet(props: {
   // a prova entregue abre o resultado (uma tentativa só conta). Começar abre a primeira forma da
   // prova. Depois da entrega, o segundo botão abre a mesma prova ("Fazer de novo") ou a outra ("Fazer
   // outra prova").
-  const faixaDaProva = faixaDoSimuladoNaTela(content)
+  const { faixaDaProva } = home
   if (faixaDaProva) {
     const podeComecar = !!license && !sheet.withdrawn
     // Com uma prova aberta, o topo diz o nome dela, que pode ser a segunda forma.

@@ -34,7 +34,10 @@ for (const rota of rotas) {
     let total = 0
     for (const [nome, uso] of Object.entries(bloco.inputs)) {
       total += uso.bytesInOutput
-      if (acervo.test(nome)) indevidos.add(nome)
+      // A validação da partida usa o registro de laboratórios. Mapas e
+      // fichas comuns só precisam dos esquemas pequenos do catálogo.
+      if (acervo.test(nome) || (!rota.startsWith('tentativa/') && nome.includes('/activity-labs/')))
+        indevidos.add(nome)
     }
     for (const ref of bloco.imports) {
       if (ref.external || ref.kind === 'dynamic-import') continue

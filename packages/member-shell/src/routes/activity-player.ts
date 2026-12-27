@@ -47,6 +47,7 @@ import {
   RealizadorPlacementSchema,
 } from '@sistemazero/core/activity-learning'
 import { LearnerActivityContentSchema } from '@sistemazero/core/activity-library'
+import { relatedLearnerLibraries } from '@sistemazero/core/activity-library/learner-names'
 import { IdentityUuidSchema } from '@sistemazero/core/identity'
 import { createLogger } from '@sistemazero/core/logging'
 import {
@@ -453,6 +454,47 @@ export function createActivityPlayerRoutes(deps: {
               query,
             ),
           'activity.suggestions_failed',
+        )
+      },
+    },
+    /** Para a troca de nível do mapa. O navegador não precisa receber o catálogo
+     * inteiro nem ler de novo todas as tentativas para montar esses atalhos. */
+    neighbors: {
+      async GET(request: Request, { params }: Params<{ libraryId: string }>) {
+        const denied = await child(false)
+        if (denied) return denied
+        const { libraryId } = await params
+        if (!uuid(libraryId)) return failure('NOT_FOUND', 'Biblioteca não encontrada.', 404)
+        return guarded(
+          request,
+          async () => {
+            const disponiveis: { libraryId: string; slug?: string }[] = []
+            const visitados = new Set<string>()
+            let after: string | undefined
+            // O cursor é do Members, sempre vinculado à sessão. Limite de segurança
+            // acima das sete páginas de todo o catálogo publicado.
+            for (let i = 0; i < 10; i++) {
+              const result = await call(request, '/members/activity-libraries', 'GET', undefined, {
+                limit: '20',
+                ...(after ? { after } : {}),
+              })
+              if (result.status >= 400) return upstreamError(result)
+              const pagina = LearnerLibraryPageSchema.safeParse(result.body)
+              if (!pagina.success) return UNAVAILABLE()
+              for (const { libraryId, slug } of pagina.data.items)
+                disponiveis.push({ libraryId, slug })
+              const atalhos = relatedLearnerLibraries(disponiveis, libraryId.toLowerCase())
+              if (!pagina.data.hasMore || (atalhos.niveis.length === 3 && atalhos.final))
+                return reply(atalhos)
+              const cursor = pagina.data.nextCursor
+              if (cursor?.kind !== 'libraries' || cursor.libraryId !== null) return UNAVAILABLE()
+              after = JSON.stringify(cursor)
+              if (visitados.has(after)) return UNAVAILABLE()
+              visitados.add(after)
+            }
+            return UNAVAILABLE()
+          },
+          'activity.neighbors_failed',
         )
       },
     },
