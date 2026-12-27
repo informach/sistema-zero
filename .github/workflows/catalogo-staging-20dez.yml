@@ -10,7 +10,7 @@ concurrency:
   cancel-in-progress: false
 jobs:
   catalogo:
-    if: github.actor_id == '25484941' && github.actor == github.triggering_actor && github.repository == 'informach/sistema-zero' && github.ref == 'refs/heads/ops/catalogo-staging-20dez' && github.run_attempt == 1 && github.event.before == '0870156d07599399e11ec9f020f576f1958bbb3a'
+    if: github.actor_id == '25484941' && github.actor == github.triggering_actor && github.repository == 'informach/sistema-zero' && github.ref == 'refs/heads/ops/catalogo-staging-20dez' && github.run_attempt == 1 && github.event.before == '9744b60ab27d73d330b85b91e62e625d9c894c80'
     runs-on: ubuntu-24.04
     timeout-minutes: 15
     steps:
@@ -121,6 +121,13 @@ jobs:
            const e=process.env
            const ready=!!(e.R2_PRIVATE_BUCKET&&e.R2_ACCOUNT_ID&&e.R2_ACCESS_KEY_ID&&e.R2_SECRET_ACCESS_KEY&&Bun.S3Client)
            const metrics={v:videos.length,p:base.plannedVideos.length,planned:pub.plannedVideos.length,matching:same(fixed(base),fixed(pub)),atts:atts.length,old:refs('old'),new:refs('new'),same:same(base.attachments,atts),ready}
+           const signature=x=>x.blocks.map(b=>b.content.kind)
+           metrics.diff=[...new Set([...Object.keys(pub),...Object.keys(base)])].filter(k=>!same(pub[k],base[k]))
+           metrics.bl=signature(base)
+           metrics.live=signature(pub)
+           metrics.media=videos.map(v=>[v.content.provider,v.content.durationSeconds])
+           metrics.att=atts.map(a=>[a.sizeBytes,/^r2priv:/.test(a.url),a.url.startsWith('r2priv:'+prefix),a.url.split('/').at(-1).match(/^(?:atividades|apostila)\.(?:pdf|docx)$/)?.[0]??'-',a.url.match(/[0-9a-f]{64}/)?.[0]?.slice(0,9)])
+
            if(!ready||!metrics.old.every(n=>n===1))return metrics
            const s3=new Bun.S3Client({endpoint:'https://'+e.R2_ACCOUNT_ID+'.r2.cloudflarestorage.com',bucket:e.R2_PRIVATE_BUCKET,accessKeyId:e.R2_ACCESS_KEY_ID,secretAccessKey:e.R2_SECRET_ACCESS_KEY,region:'auto'})
            stage='privado'
@@ -140,6 +147,7 @@ jobs:
           const data={slug,lesson,current:files}
           const original=course({...data,phase:'ler'})
           const {snapshot,...summary}=original
-          console.log('MA27 material',JSON.stringify(summary))
+          console.log('MA27 material',JSON.stringify({...summary,att:undefined}))
+          console.log('MA27 docs',JSON.stringify(summary.att))
           if(summary.error)throw Error('sem leitura')
           NODE
