@@ -21,6 +21,8 @@ import {
  * - Em turnos (`turn-based`): o servidor passa a vez (90 ticks por vez); quem segura a seta só anda
  *   na própria vez e fica parado na vez da outra pessoa, também quando a vez passa com a seta
  *   apertada e o personagem andando, e as duas telas mostram a mesma vez.
+ * - A aventura do Jogo 2D Avançado (MP-35, peças da campanha): a cabeçada no bloco de prêmio, a
+ *   escada e a água, com as teclas da campanha, contam as moedas nas duas telas.
  */
 const repo = fileURLToPath(new URL('../../../', import.meta.url))
 const stack = `http://127.0.0.1:${process.env.MP_ONLINE_STACK_PORT ?? 5412}`
@@ -447,3 +449,64 @@ for (const [engineIndex, engine] of ENGINES.entries()) {
     await expectPhase(a, 'closed')
   })
 }
+
+/**
+ * A aventura do Jogo 2D Avançado na sala online (MP-35, peças da campanha): quem abriu joga com as
+ * teclas da campanha e o kernel do servidor resolve as peças. A cabeçada no bloco de prêmio, a
+ * moeda do topo da escada (só se alcança subindo) e a da superfície da água (só se alcança nadando)
+ * contam nas duas telas, que mostram o mesmo número.
+ */
+test('2D Avançado: a aventura na sala online tem a cabeçada, a escada e a água da campanha', async ({
+  browser,
+  browserName,
+}) => {
+  test.setTimeout(480_000)
+  const adventure: Engine = {
+    name: 'Aventura',
+    fixture: 'multiplayer-editor-lab-adventure',
+    webgl: false,
+    heroX: () => 0,
+  }
+  const { a, screenA, screenB } = await startRoom(
+    browser,
+    adventure,
+    'competitive-action',
+    pairOf(ENGINES.length, 0, browserName),
+  )
+  const coins = (frame: Frame) =>
+    frame.evaluate(() =>
+      Number(
+        (window as unknown as { mp: { sharedValue(field: string): unknown } }).mp.sharedValue(
+          'aventura-moedas',
+        ),
+      ),
+    )
+  const reached = async (minimum: number) => {
+    for (const frame of [screenA, screenB])
+      await expect
+        .poll(() => coins(frame), { timeout: 30_000, intervals: [200] })
+        .toBeGreaterThanOrEqual(minimum)
+  }
+  const hold = async (key: string, ms: number) => {
+    await a.page.keyboard.down(key)
+    await a.page.waitForTimeout(ms)
+    await a.page.keyboard.up(key)
+  }
+  await online(a.page).locator('iframe[data-online-screen]').click()
+  // A cabeçada: o herói nasce debaixo de um bloco de prêmio e pula no lugar (espaço).
+  await hold('Space', 400)
+  await reached(1)
+  // A escada encostada na parede da esquerda: anda até a parede e sobe (seta de cima).
+  await hold('ArrowLeft', 1_500)
+  await hold('ArrowUp', 2_500)
+  await reached(2)
+  // A água à direita: anda até dentro dela e nada para cima até a superfície.
+  await hold('ArrowRight', 3_000)
+  await hold('ArrowUp', 3_000)
+  await reached(3)
+  await expect
+    .poll(async () => (await coins(screenA)) === (await coins(screenB)), { timeout: 10_000 })
+    .toBe(true)
+  await online(a.page).getByRole('button', { name: 'Encerrar a sala' }).click()
+  await expectPhase(a, 'closed')
+})

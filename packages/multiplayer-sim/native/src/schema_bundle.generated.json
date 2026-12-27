@@ -320,7 +320,11 @@
           "platformer",
           "vehicle",
           "free-3d",
-          "tile-platformer"
+          "tile-platformer",
+          "tile-one-way",
+          "tile-water",
+          "tile-ladder",
+          "tile-zone"
         ]
       },
       "fields": {
