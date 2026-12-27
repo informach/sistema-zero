@@ -360,6 +360,25 @@ export function Galeria(props: PropsDaGaleria) {
     )
   }
 
+  // Na cópia do Explorador o menu e o alto da ferramenta continuam disponíveis.
+  if (faixa === 'explorador' && g.copiando)
+    return moldura(
+      <>
+        <AltoDaGaleria
+          ferramenta={ferramenta}
+          faixa={faixa}
+          voltar={voltarParaCriar}
+          apoios={apoios}
+        />
+        <Espera
+          titulo="Fazendo a cópia"
+          cor={assunto.cor}
+          figura={visiveis.find((item) => item.id === g.copiando)?.figura}
+          zappy={<ZappyDaCasa jeito="thinking" />}
+        />
+      </>,
+    )
+
   const vazia = visiveis.length === 0
   const ultimo = jovem ? null : (visiveis.find((item) => !item.antiga) ?? null)
   const osComecos = (
@@ -472,6 +491,9 @@ export function Galeria(props: PropsDaGaleria) {
       ? lista.length
       : regras.porVez
   const mostradas = lista.length > cabem ? lista.slice(0, cabem) : lista
+  const tituloDaLista = procurar.procurando
+    ? `${lista.length} ${lista.length === 1 ? assunto.um : assunto.varios} com “${procurar.termo}”`
+    : frases.todos
   const nada = procurar.procurando && lista.length === 0
   // No Estúdio a conta fica sempre à vista; nas outras, só procurando. Só o que muda é anunciado.
   const conta =
@@ -616,14 +638,12 @@ export function Galeria(props: PropsDaGaleria) {
             <section className="kz-galeria__grupo" aria-label={frases.todos}>
               {nada ? null : (
                 <div className="kz-linha kz-galeria__titulo">
-                  <h2 className="kz-secao">
-                    {procurar.procurando
-                      ? `${lista.length} ${lista.length === 1 ? assunto.um : assunto.varios} com “${procurar.termo}”`
-                      : frases.todos}
-                  </h2>
-                  {procurar.procurando ? null : (
-                    <Dizer frases={[frases.todos]} rotulo={`Ouvir ${frases.todos}`} />
-                  )}
+                  <h2 className="kz-secao">{tituloDaLista}</h2>
+                  <Dizer
+                    frases={[tituloDaLista]}
+                    rotulo={`Ouvir ${tituloDaLista}`}
+                    daCrianca={procurar.procurando}
+                  />
                   {regras.ordens.length && !procurar.procurando ? (
                     <span className="kz-solto">
                       <Filtro
@@ -639,7 +659,7 @@ export function Galeria(props: PropsDaGaleria) {
               {criacoes}
               {verMais}
             </section>
-            {fim}
+            {procurar.procurando ? null : fim}
             <AtalhoDaCaixa g={g} ferramenta={ferramenta} />
           </>
         ),

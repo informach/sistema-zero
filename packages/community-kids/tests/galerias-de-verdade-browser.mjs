@@ -135,6 +135,25 @@ const TELAS = [
   ],
 
   ['estudio', 'cheia', 'Estudio', [...CRIANCAS, 'construtor', 'realizador'], null, LARGURAS],
+  ...['GalBusca', 'GalSemBusca'].map((nome) => [
+    'estudio',
+    'muitos',
+    nome,
+    ['explorador'],
+    async (p) => {
+      const busca = p.getByRole('searchbox')
+      const arquivo = botao(p, /Tem um jogo num arquivo/)
+      await arquivo.waitFor()
+      await busca.fill('robô')
+      await botao(p, /Ouvir 2 jogos com/).waitFor()
+      if (nome === 'GalSemBusca') {
+        await busca.fill('dinossauro')
+        await botao(p, 'Ver todos').waitFor()
+      }
+      if (await arquivo.isVisible()) throw new Error('A importação ficou no meio da busca')
+    },
+    LARGURAS,
+  ]),
   ['estudio', 'vazia', 'EstudioVazio', ['explorador', 'realizador']],
   ['estudio', 'cheia', 'EstudioOnde', ['faisca'], abrir(ONDE, /^Criar um jogo/)],
   ['estudio', 'cheia', 'EstudioOnde', ['explorador'], abrir(ONDE, /^Começar do zero/), LARGURAS],

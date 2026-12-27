@@ -66,6 +66,41 @@ describe('o jogo da Faísca dentro da aula', () => {
     expect(html).not.toContain('Gabarito secreto!')
   })
 
+  test('a mesa da Faísca identifica os quatro ninhos vazios e mantém os alvos de arrastar', () => {
+    const html = marcacao(
+      publicInteractiveBlock({
+        ...completo,
+        activity: {
+          type: 'faisca-game',
+          momentos: [
+            {
+              key: 'como-no-video',
+              title: 'Como no vídeo',
+              interaction: {
+                version: 1,
+                kind: 'faisca_game',
+                prompt: 'Leve cada passarinho para um ninho.',
+                hints: ['Leve um de cada vez.'],
+                config: {
+                  mechanic: 'ninhos',
+                  birds: 4,
+                  nests: 4,
+                  question: 'nos_ninhos',
+                  options: [3, 4, 5],
+                },
+                solution: { mechanic: 'ninhos', answer: 4, explanation: 'Um para cada ninho.' },
+              },
+            },
+          ],
+        },
+      }),
+    )
+    expect(html).toContain('data-ninhos="4"')
+    expect(html.match(/data-ocupado="false"/g)).toHaveLength(4)
+    for (let i = 0; i < 4; i++) expect(html).toContain(`data-fg-drop="ninho-${i}"`)
+    expect(html).toContain('data-fg-drop="chao"')
+  })
+
   test('o bloco com a solução não chega ao player', () => {
     expect(marcacao(completo)).toContain('precisa de uma configuração válida')
   })

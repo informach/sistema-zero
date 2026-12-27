@@ -1023,6 +1023,19 @@
   }
 }
 
+/* Enquanto a cópia é feita, o Explorador continua na galeria, entre as duas barras. */
+.kids-shell-row .kz-galeria[data-band="explorador"]:has(> .kz-espera) {
+  min-height: 100dvh;
+}
+@media (width < 64rem) {
+  .kids-shell-row .kz-galeria[data-band="explorador"]:has(> .kz-espera) {
+    min-height: calc(100dvh - var(--kids-topo) - var(--kids-barra));
+  }
+}
+.kz-galeria[data-band="explorador"] > .kz-espera .kz-espera__titulo {
+  flex-direction: column;
+}
+
 /* O topo fica no lugar durante a abertura do editor e quando a galeria ainda está fechada. */
 .kz-porta-galeria {
   height: 100%;

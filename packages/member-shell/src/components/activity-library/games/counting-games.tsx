@@ -126,13 +126,17 @@ function NinhosClassic({
   const ground = play.nestOf.flatMap((nest, index) => (nest === null ? [index] : []))
   const placed = play.nestOf.filter((nest) => nest !== null).length
   return (
-    <div className="flex flex-col items-center gap-6">
+    <div className="flex flex-col items-center gap-6" data-ninhos={config.nests}>
       <div className="flex flex-wrap justify-center gap-4">
         {Array.from({ length: config.nests }, (_, nest) => {
           const owner = play.nestOf.indexOf(nest)
           return (
-            // biome-ignore lint/suspicious/noArrayIndexKey: o número é a identidade do ninho
-            <div key={nest} className="flex flex-col items-center gap-1">
+            <div
+              // biome-ignore lint/suspicious/noArrayIndexKey: o número é a identidade do ninho
+              key={nest}
+              className="flex flex-col items-center gap-1"
+              data-ocupado={owner !== -1}
+            >
               <div className="relative z-10 -mb-5 flex h-16 items-end">
                 {owner !== -1 ? bird(owner) : null}
               </div>

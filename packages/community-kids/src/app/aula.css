@@ -595,3 +595,56 @@ body:has(.kz-aula-resposta) .sz-lesson-nav-immersive {
   translate: 0 var(--fx-relevo);
   box-shadow: 0 0 0 var(--fx-contorno) var(--sz-line);
 }
+
+/* Faça você da Faísca. O alvo do toque ocupa a casa inteira, inclusive quando o ninho está vazio. */
+.sz-faisca-faca [data-ninhos="4"] {
+  gap: calc(var(--fx-vao) * 0.5);
+}
+.sz-faisca-faca [data-ninhos="4"] > :first-child {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: calc(var(--fx-vao) * 0.45);
+  width: 100%;
+}
+.sz-faisca-faca [data-ninhos="4"] [data-ocupado] {
+  position: relative;
+  justify-content: center;
+  height: clamp(6.5rem, 12vh, 8rem);
+  border-radius: var(--fx-raio-carta);
+  background: var(--sz-ground);
+  border: 3px dashed var(--sz-ink-muted);
+}
+.sz-faisca-faca [data-ninhos="4"] [data-ocupado="true"] {
+  background: color-mix(in srgb, var(--kz-verde) 13%, var(--sz-card));
+  border: 4px solid var(--kz-verde);
+}
+.sz-faisca-faca [data-ninhos="4"] [data-ocupado] > div {
+  position: absolute;
+  top: 0;
+  margin: 0;
+  height: 62%;
+}
+.sz-faisca-faca [data-ninhos="4"] [data-fg-drop^="ninho-"] {
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  width: 100%;
+  height: 100%;
+  border-radius: inherit;
+}
+.sz-faisca-faca [data-ninhos="4"] [data-fg-drop^="ninho-"] > svg {
+  width: min(95%, 7rem);
+  height: 65%;
+}
+.sz-faisca-faca [data-ninhos="4"] [data-fg-drop="chao"] {
+  background: var(--sz-ground);
+  gap: calc(var(--fx-vao) * 0.4);
+}
+.sz-faisca-faca [data-ninhos="4"] [data-fg-drop="chao"] > button {
+  background: var(--sz-card);
+  border-radius: var(--fx-raio-carta);
+  box-shadow: 0 4px var(--sz-ink-muted);
+}
+.sz-faisca-faca [data-ninhos="4"] [data-fg-drop="chao"] > button[aria-pressed="true"] {
+  outline: 4px solid var(--sz-action);
+}

@@ -185,6 +185,7 @@ async function estudio(cena: string, faixa: AgeBand): Promise<ReactNode> {
     'Festa dos peixes',
     'Pulo do sapo',
     'Corre, robô!',
+    ...(cena === 'muitos' ? Array.from({ length: 14 }, (_, i) => `Ilha ${i + 1}`) : []),
     'Jogo velho',
   ]
   const ids = nomes.map((_, i) => `01J0000000000000000000GA${String(i).padStart(2, '0')}`)
