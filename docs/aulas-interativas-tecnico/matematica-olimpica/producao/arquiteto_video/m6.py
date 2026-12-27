@@ -92,7 +92,7 @@ AULAS = {
   rever=('No vídeo: antes de subtrair, as duas medidas precisam estar na mesma unidade.',
          'No vídeo: complete até o limite em saltos redondos e confira somando.'),
   clipes=[
-   C('Dois litros e mil e trezentos', [H, D, B], 'cozinha-de-casa', {D: 'dede-arquiteto', B: 'debinha-arquiteto'},
+   C('Dois litros e mil trezentos e cinquenta', [H, D, B], 'cozinha-de-casa', {D: 'dede-arquiteto', B: 'debinha-arquiteto'},
      ['garrafa', 'jarra-medidora', 'quadro-de-investigacao', 'solucao-em-linhas', 'formula-com-legenda'],
      'o quadro de investigação com a conversão e a garrafa até a marca, parados, enquanto quem assiste diz quanto vale um quilo em gramas e por quê', [
     F('w', 'Para o treino, o Dedé enche uma garrafa de dois litros. Ela já tem mil trezentos e cinquenta mililitros de água.', 'conjunto', 'Cozinha; na bancada, uma garrafa de 2 L com a marca 1350 mL; ao lado, a jarra medidora. Dedé segura a garrafa, Debinha observa; Helena à esquerda.', 'h:apresentar/curiosa d:repouso b:repouso', 'garrafa', 'situar', 'aparecer', 'cena'),

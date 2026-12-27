@@ -48,13 +48,13 @@ Duração estimada: 89 s (pela fala, com as pausas) · Elenco: Helena, André, D
 
 ## Clipe video-30-conferir · Conferir a solução: as duplas do rodízio
 
-Duração estimada: 82 s (pela fala, com as pausas) · Elenco: Helena, André, Débora · Cenário: `apartamento-do-andre` · Figurino: Helena `helena-aula`, André `andre`, Débora `debora`
+Duração estimada: 84 s (pela fala, com as pausas) · Elenco: Helena, André, Débora · Cenário: `apartamento-do-andre` · Figurino: Helena `helena-aula`, André `andre`, Débora `debora`
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |
 | 1 | “No grupo de entregas do fim de semana, são cinco entregadores, e o André quer montar a escala com duplas diferentes, sem repetir dupla.” | conjunto | Quarto e sala do André; ele com o celular, a escala do grupo de entregas aberta e cinco nomes desenhados como avatares; Débora sentada ao lado. Helena à esquerda. | Helena `apresentar` (curiosa); André `repouso`; Débora `sentado` | celular | situar |
 | 2 | “Cinco jeitos e depois quatro: vinte duplas, e monto a escala do mês.” | conjunto | André fala, com o celular na mão; nada mais se mexe. | André `falando`; Helena `escuta` (curiosa); Débora `sentado` | celular | o plano do André |
-| 3 | “Ele escreveu em linhas.” | detalhe | Solução em linhas numeradas, uma de cada vez: 1. “1º da dupla: 5 jeitos.” 2. “Parceiro: 4 jeitos.” 3. “5 · 4 = 20.” 4. “20 duplas diferentes.” | só a voz da Helena | celular | mostrar a solução em linhas |
+| 3 | “Ele escreveu em linhas.” | detalhe | Solução em linhas numeradas, uma de cada vez: 1. “1º da dupla: 5 jeitos.” 2. “Parceiro: 4 jeitos.” 3. “5 · 4 = 20 duplas.” 4. “A escala tem 20 duplas diferentes.” | só a voz da Helena | celular | mostrar a solução em linhas |
 | 4 | “Pense na dupla do André com um colega: quantas vezes ela entra na conta?” | detalhe | Nada se mexe; as quatro linhas paradas. **pausa de 3 s** | Helena `escuta` (curiosa); André `pensar`; Débora `repouso` | tudo | procurar a linha |
 | 5 | “A dupla do André com um colega aparece duas vezes: André e colega, e colega e André.” | detalhe | A linha 3 ganha contorno; ao lado, os pares “André, colega” e “colega, André” se sobrepõem e viram uma dupla só. | Helena `apresentar` (atencao); André `pensar`; Débora `repouso` | linhas 1, 2 e 4 | explicar sem julgar e nomear a condição |
 | 6 | “O produto em etapas conta pares com ordem.” | detalhe | Embaixo: “com ordem: 5 · 4 = 20”; “sem ordem: 20 ÷ 2 = 10”; a lista das dez duplas aparece. | só a voz da Helena | linhas | nomear a condição |

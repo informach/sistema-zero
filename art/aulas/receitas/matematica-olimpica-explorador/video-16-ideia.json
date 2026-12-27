@@ -1,0 +1,530 @@
+{
+  "versao": 1,
+  "cenario": "clube-sala",
+  "esperaViva": true,
+  "atores": [
+    {
+      "id": "helena",
+      "x": 229,
+      "y": 147,
+      "escala": 1.14
+    },
+    {
+      "id": "dede-crianca",
+      "x": 1650,
+      "y": 203,
+      "escala": 1.11,
+      "de": "à feira com"
+    }
+  ],
+  "pecas": [
+    {
+      "arte": "clube-detetive-unidade-feira",
+      "id": "feira",
+      "x": 430,
+      "y": 135,
+      "escala": 1,
+      "de": "à feira com",
+      "ate": "vamos pesar"
+    },
+    {
+      "arte": "clube-detetive-unidade-feijao",
+      "id": "feijao",
+      "x": 560,
+      "y": 242,
+      "escala": 1,
+      "de": "olhe estes",
+      "ate": "vamos pesar"
+    },
+    {
+      "arte": "clube-detetive-unidade-arroz",
+      "id": "arroz",
+      "x": 1087,
+      "y": 242,
+      "escala": 1,
+      "de": "olhe estes",
+      "ate": "vamos pesar",
+      "pulsar": [
+        {
+          "fala": "o arroz porque",
+          "offset": 0.47,
+          "vez": 1,
+          "fim": false
+        }
+      ]
+    },
+    {
+      "arte": "clube-detetive-unidade-feijao-kg",
+      "id": "feijao-kg",
+      "x": 521.0,
+      "y": 722,
+      "escala": 1,
+      "de": "pesa um quilo",
+      "ate": {
+        "fala": "um quilo são mil",
+        "offset": 0.78,
+        "vez": 1,
+        "fim": false
+      }
+    },
+    {
+      "arte": "clube-detetive-unidade-feijao-g",
+      "id": "feijao-g",
+      "x": 521.0,
+      "y": 722,
+      "escala": 1,
+      "de": {
+        "fala": "um quilo são mil",
+        "offset": 0.78,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": "vamos pesar"
+    },
+    {
+      "arte": "clube-detetive-unidade-arroz-g",
+      "id": "arroz-g",
+      "x": 1048.0,
+      "y": 722,
+      "escala": 1,
+      "de": "pesa oitocentos",
+      "ate": "vamos pesar"
+    },
+    {
+      "arte": "clube-detetive-unidade-foco-0",
+      "id": "foco-0",
+      "x": 679,
+      "y": 727,
+      "escala": 1,
+      "de": "aqui quilo",
+      "ate": "ali grama"
+    },
+    {
+      "arte": "clube-detetive-unidade-foco-1",
+      "id": "foco-1",
+      "x": 1255,
+      "y": 727,
+      "escala": 1,
+      "de": "ali grama",
+      "ate": "para comparar"
+    },
+    {
+      "arte": "clube-detetive-unidade-balanca",
+      "id": "balanca",
+      "x": 400,
+      "y": 598,
+      "escala": 1,
+      "de": "vamos pesar",
+      "ate": "do oitocentos até"
+    },
+    {
+      "arte": "clube-detetive-unidade-arroz",
+      "id": "pesar-arroz",
+      "x": 1260,
+      "y": 261,
+      "escala": 1,
+      "de": "vamos pesar",
+      "ate": "vamos pôr",
+      "mover": [
+        {
+          "em": {
+            "fala": "vamos pesar",
+            "offset": 0.06,
+            "vez": 1,
+            "fim": false
+          },
+          "x": 830,
+          "y": 261,
+          "duracao": 0.93,
+          "arco": 64
+        },
+        {
+          "em": "agora no lugar",
+          "x": 1280,
+          "y": 261,
+          "duracao": 1,
+          "arco": 53
+        }
+      ]
+    },
+    {
+      "arte": "clube-detetive-unidade-feijao",
+      "id": "pesar-feijao",
+      "x": 438,
+      "y": 261,
+      "escala": 1,
+      "de": "vamos pôr",
+      "ate": "do oitocentos até",
+      "mover": [
+        {
+          "em": "vamos pôr",
+          "x": 830,
+          "y": 261,
+          "duracao": 0.89,
+          "arco": 77
+        }
+      ]
+    },
+    {
+      "arte": "clube-detetive-unidade-ponteiro",
+      "id": "ponteiro",
+      "x": 536,
+      "y": 650,
+      "escala": 1,
+      "de": "vamos pesar",
+      "ate": "do oitocentos até",
+      "mover": [
+        {
+          "em": {
+            "fala": "vamos pesar",
+            "offset": 0.87,
+            "vez": 1,
+            "fim": false
+          },
+          "x": 1176,
+          "y": 650,
+          "duracao": 0.67,
+          "arco": 0
+        },
+        {
+          "em": {
+            "fala": "agora no lugar",
+            "offset": 0.32,
+            "vez": 1,
+            "fim": false
+          },
+          "x": 536,
+          "y": 650,
+          "duracao": 0.62,
+          "arco": 0
+        },
+        {
+          "em": {
+            "fala": "vamos pôr",
+            "offset": 0.87,
+            "vez": 1,
+            "fim": false
+          },
+          "x": 1336,
+          "y": 650,
+          "duracao": 0.65,
+          "arco": 0
+        }
+      ]
+    },
+    {
+      "arte": "clube-detetive-unidade-marca-arroz",
+      "id": "marca-arroz",
+      "x": 1079.0,
+      "y": 821,
+      "escala": 1,
+      "de": "parou no",
+      "ate": "agora no lugar"
+    },
+    {
+      "arte": "clube-detetive-unidade-marca-feijao",
+      "id": "marca-feijao",
+      "x": 1228.0,
+      "y": 821,
+      "escala": 1,
+      "de": "o ponteiro chegou",
+      "ate": "do oitocentos até"
+    },
+    {
+      "arte": "clube-detetive-unidade-linha",
+      "id": "linha",
+      "x": 410,
+      "y": 228,
+      "escala": 1,
+      "de": "do oitocentos até",
+      "ate": "diga em voz",
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-unidade-passo-0",
+      "id": "passo-0",
+      "x": 431.0,
+      "y": 586,
+      "escala": 1,
+      "de": "do oitocentos até",
+      "ate": "diga em voz"
+    },
+    {
+      "arte": "clube-detetive-unidade-passo-1",
+      "id": "passo-1",
+      "x": 822.0,
+      "y": 586,
+      "escala": 1,
+      "de": "novecentos",
+      "ate": "diga em voz"
+    },
+    {
+      "arte": "clube-detetive-unidade-salto",
+      "id": "pulo-1",
+      "x": 572,
+      "y": 376,
+      "escala": 1,
+      "de": "novecentos",
+      "ate": "diga em voz"
+    },
+    {
+      "arte": "clube-detetive-unidade-passo-2",
+      "id": "passo-2",
+      "x": 1213.0,
+      "y": 586,
+      "escala": 1,
+      "de": {
+        "fala": "mil o feijão",
+        "offset": 0,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": "diga em voz"
+    },
+    {
+      "arte": "clube-detetive-unidade-salto",
+      "id": "pulo-2",
+      "x": 963,
+      "y": 376,
+      "escala": 1,
+      "de": {
+        "fala": "mil o feijão",
+        "offset": 0,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": "diga em voz"
+    },
+    {
+      "arte": "clube-detetive-unidade-diferenca",
+      "id": "diferenca",
+      "x": 810.0,
+      "y": 247,
+      "escala": 1,
+      "de": "duzentos gramas",
+      "ate": "diga em voz"
+    },
+    {
+      "arte": "clube-detetive-unidade-feijao",
+      "id": "feijao-final",
+      "x": 799,
+      "y": 382,
+      "escala": 1.22,
+      "de": "diga em voz"
+    },
+    {
+      "arte": "clube-detetive-unidade-equivalencia",
+      "id": "equivalencia",
+      "x": 622.0,
+      "y": 218,
+      "escala": 1,
+      "de": "diga em voz"
+    }
+  ],
+  "camera": [
+    {
+      "alvo": "helena",
+      "plano": "medio-da-professora",
+      "zoom": 2.22,
+      "centroX": 951,
+      "centroY": 307,
+      "entradaS": 0,
+      "saidaS": 0,
+      "ate": "à feira com",
+      "compor": [
+        {
+          "ids": ["helena"],
+          "dx": 722,
+          "dy": -66,
+          "escala": 1
+        }
+      ]
+    },
+    {
+      "alvo": "feira",
+      "plano": "detalhe",
+      "zoom": 1.34,
+      "centroX": 960,
+      "centroY": 498,
+      "entradaS": 0,
+      "saidaS": 0,
+      "de": "repare nas letras",
+      "ate": "vamos pesar",
+      "compor": [
+        {
+          "ids": ["helena", "dede-crianca"],
+          "ocultar": true,
+          "firme": true
+        }
+      ]
+    },
+    {
+      "alvo": "balanca",
+      "plano": "detalhe",
+      "zoom": 1.29,
+      "centroX": 960,
+      "centroY": 560,
+      "entradaS": 0,
+      "saidaS": 0,
+      "de": "vamos pesar",
+      "ate": "do oitocentos até",
+      "compor": [
+        {
+          "ids": ["helena", "dede-crianca"],
+          "ocultar": true,
+          "firme": true
+        }
+      ]
+    },
+    {
+      "alvo": "linha",
+      "plano": "detalhe",
+      "zoom": 1.47,
+      "centroX": 960,
+      "centroY": 524,
+      "entradaS": 0,
+      "saidaS": 0,
+      "de": "do oitocentos até",
+      "ate": "diga em voz",
+      "compor": [
+        {
+          "ids": ["helena", "dede-crianca"],
+          "ocultar": true,
+          "firme": true
+        }
+      ]
+    }
+  ],
+  "gestos": [
+    {
+      "ator": "helena",
+      "em": "qual pacote",
+      "pose": "escuta",
+      "segundos": 4.25,
+      "junto": true
+    },
+    {
+      "ator": "dede-crianca",
+      "em": "qual pacote",
+      "pose": "pensar",
+      "segundos": 4.15,
+      "junto": true
+    },
+    {
+      "ator": "dede-crianca",
+      "em": {
+        "fala": "o arroz porque",
+        "offset": 0.24,
+        "vez": 1,
+        "fim": false
+      },
+      "pose": "apresentar",
+      "segundos": 2.73,
+      "alvo": "arroz"
+    },
+    {
+      "ator": "helena",
+      "em": "diga em voz",
+      "pose": "escuta",
+      "segundos": 5.8,
+      "junto": true
+    },
+    {
+      "ator": "dede-crianca",
+      "em": {
+        "fala": "um quilo mil gramas",
+        "offset": 0.12,
+        "vez": 1,
+        "fim": true
+      },
+      "pose": "comemorar",
+      "segundos": 3.06,
+      "junto": true
+    }
+  ],
+  "situacoes": [
+    {
+      "acao": "Os dois produtos aparecem na banca.",
+      "ilustracao": "feira"
+    },
+    {
+      "acao": "Dedé escolhe o arroz.",
+      "ilustracao": "arroz"
+    },
+    {
+      "acao": "O mesmo pacote em gramas.",
+      "ilustracao": "feijao-g"
+    },
+    {
+      "acao": "O ponteiro se move até oitocentos.",
+      "ilustracao": "marca-arroz"
+    },
+    {
+      "acao": "Sem o arroz, pesamos só o feijão.",
+      "ilustracao": "marca-feijao"
+    },
+    {
+      "acao": "Dois saltos de cem gramas.",
+      "ilustracao": "diferenca"
+    },
+    {
+      "acao": "Dois nomes para o mesmo peso.",
+      "ilustracao": "equivalencia"
+    }
+  ],
+  "dialogos": [
+    {
+      "ator": "dede-crianca",
+      "fala": "O arroz, porque oitocentos é muito mais que um!",
+      "tomada": "fala-dede-exp-mat-16",
+      "retiming": [[0, 0], [0.39, 0.79], [0.87, 0.88], [1.16, 1.16]]
+    }
+  ],
+  "som": {
+    "ambiente": "jardim",
+    "volume": 0.38,
+    "efeitos": [
+      {
+        "em": "novecentos",
+        "efeito": "madeira",
+        "volume": 0.094
+      },
+      {
+        "em": {
+          "fala": "mil o feijão",
+          "offset": 0,
+          "vez": 1,
+          "fim": false
+        },
+        "efeito": "madeira",
+        "volume": 0.094
+      }
+    ]
+  },
+  "tratamentoVoz": {
+    "sha256": "790a1568c1a77a6fd8916e2f813766f32ccc462d749a82aff5d97fc133c44392",
+    "tempos": [
+      [0, 0],
+      [0.24, 0.79],
+      [0.42, 1.01],
+      [0.86, 1.04],
+      [1.09, 1.11],
+      [2.36, 2.8],
+      [2.42, 2.95],
+      [2.97, 3],
+      [3.43, 3.43],
+      [11.1, 11.06],
+      [11.7, 11.74],
+      [12, 12.4],
+      [12.65, 12.69],
+      [15.02, 15.07],
+      [15.57, 15.48],
+      [15.94, 15.94],
+      [33.63, 34.12],
+      [33.69, 34.36],
+      [34.41, 34.41],
+      [45.88, 46.01],
+      [46.29, 46.29]
+    ]
+  }
+}

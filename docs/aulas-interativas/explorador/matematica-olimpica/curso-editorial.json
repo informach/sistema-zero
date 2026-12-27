@@ -3088,33 +3088,27 @@
         {
           "key": "ideia",
           "titulo": "Um desenho, um número",
-          "fala": "[upbeat, welcoming voice] O Dedé achou um bilhete secreto. Nele, cada desenho esconde um número. [engaging, energetic, conversational voice] O bilhete diz: coração, mais coração, mais dois, dá dez. [curious] Quanto vale um coração? [short pause] [engaging, energetic, conversational voice] Primeiro eu tiro o dois dos dois lados. Sobra: coração mais coração dá oito. [confident, clear, unhurried voice] Dois corações iguais que dão oito: quatro e quatro. [pleased, lively voice] O coração vale quatro, e vale quatro em qualquer lugar do bilhete. [engaging, energetic, conversational voice] É como um apelido: o desenho é o apelido de um número, e o apelido não muda no meio da conversa. [upbeat, encouraging voice] Mostre nos dedos quanto vale um coração. [short pause] Quatro! Cada coração vale quatro.",
+          "fala": "[upbeat, welcoming voice] Oi! Vem ver o bilhete secreto que o Dedé achou! Nele, cada desenho esconde um número. [engaging, energetic, conversational voice] O bilhete diz: coração, mais coração, mais dois, dá dez. [curious] Quanto vale um coração? [short pause] [engaging, energetic, conversational voice] Olha as dez bolinhas. Duas são as que aparecem depois dos corações. Primeiro eu tiro o dois dos dois lados. Sobram oito bolinhas para os dois corações. [confident, clear, unhurried voice] Como os corações são iguais, eu divido as oito bolinhas em dois grupos iguais. Quatro aqui e quatro ali. [pleased, lively voice] O coração vale quatro, e vale quatro em qualquer lugar do bilhete. [engaging, energetic, conversational voice] Vamos conferir? Quatro mais quatro dá oito. Com as duas bolinhas de volta, dá dez! [upbeat, encouraging voice] Mostre nos dedos quanto vale um coração. [short pause] Quatro! Cada coração vale quatro.",
           "naTela": [
-            [
-              "O Dedé achou um bilhete secreto.",
-              "Dedé com lupa e um bilhete na mão, no quarto. Helena à esquerda"
-            ],
+            ["Oi!", "Helena cumprimenta no centro. Abre o plano para Dedé e o bilhete"],
             [
               "O bilhete diz: coração, mais coração, mais dois, dá dez.",
               "o bilhete em close: dois corações, o número 2 e o 10, com bolinhas desenhadas embaixo de cada parte"
             ],
             ["Quanto vale um coração?", "pausa de 3 s: nada se mexe"],
             [
-              "Primeiro eu tiro o dois dos dois lados.",
+              "Olha as dez bolinhas.",
               "o 2 e duas bolinhas do 10 somem juntos; fica 8 do outro lado"
             ],
             [
-              "Dois corações iguais que dão oito: quatro e quatro.",
+              "Como os corações são iguais, eu divido as oito bolinhas em dois grupos iguais.",
               "as oito bolinhas se separam em dois grupos de quatro, um embaixo de cada coração"
             ],
             [
               "O coração vale quatro, e vale quatro em qualquer lugar do bilhete.",
               "um 4 aparece dentro de cada coração"
             ],
-            [
-              "É como um apelido: o desenho é o apelido de um número, e o apelido não muda no meio da conversa.",
-              "desenho de 2 a 3 s: um coração com um crachá escrito 4"
-            ],
+            ["Vamos conferir?", "recompor quatro, quatro e duas bolinhas na conta original"],
             [
               "Mostre nos dedos quanto vale um coração.",
               "pausa de 3 s: volta ao bilhete; os corações pulsam"
@@ -3124,7 +3118,7 @@
         {
           "key": "aplicar",
           "titulo": "Comece pela pista mais simples",
-          "fala": "[thoughtful] Num código, o mesmo desenho vale sempre o mesmo número. [upbeat, welcoming voice] A Debinha recebeu outro código, com duas pistas. [interested, animated voice] Oba, mais um código para eu descobrir! [engaging, energetic, conversational voice] Primeira pista: sol mais sol dá oito. Segunda pista: sol mais nuvem dá sete. [curious] Por qual pista dá para começar? [short pause] [engaging, energetic, conversational voice] Pela que só tem um tipo de desenho. Dois sóis iguais dão oito, então o sol vale quatro. [confident, clear, unhurried voice] Agora a segunda pista: o sol vale quatro. Quatro mais quanto dá sete? Cinco, seis, sete: a nuvem vale três. [pleased, lively voice] O sol vale quatro e a nuvem vale três, nas duas pistas. [engaging, energetic, conversational voice] Comece pela pista mais simples e leve o que descobriu para as outras. [upbeat, encouraging voice] Agora é a sua vez, numa balança. As duas peças são iguais, e com mais seis cubinhos elas pesam o mesmo que dezesseis cubinhos. [curious] Quanto vale cada peça? [short pause] [upbeat, encouraging voice] Comece pelos seis cubinhos que você já conhece.",
+          "fala": "[thoughtful] Num código, o mesmo desenho vale sempre o mesmo número. [upbeat, welcoming voice] A Debinha recebeu outro código, com duas pistas. [interested, animated voice] Oba, mais um código para eu descobrir! [engaging, energetic, conversational voice] Primeira pista: sol mais sol dá oito. Segunda pista: sol mais nuvem dá sete. [curious] Por qual pista dá para começar? [short pause] [engaging, energetic, conversational voice] Pela que só tem um tipo de desenho. Dois sóis iguais dão oito, então o sol vale quatro. [confident, clear, unhurried voice] Agora a segunda pista: o sol vale quatro. Quatro mais quanto dá sete? Cinco, seis, sete: a nuvem vale três. [pleased, lively voice] Vamos conferir a segunda pista? Quatro mais três dá sete! [engaging, energetic, conversational voice] Comece pela pista mais simples e leve o que descobriu para as outras. [upbeat, encouraging voice] Agora é a sua vez, numa balança. As duas peças são iguais, e com mais seis cubinhos elas pesam o mesmo que dezesseis cubinhos. [engaging, energetic, conversational voice] Toque num cubinho amarelo do lado das peças roxas. A balança inclinou! Agora toque num cubinho do outro lado. Viu como ela ficou reta outra vez? [curious] Continue tirando um de cada lado, até ficarem só as duas peças roxas desse lado. Quantos cubinhos sobraram do outro lado? [short pause] [confident, clear, unhurried voice] Dez! Esse é o peso das duas peças juntas. Divida os dez cubinhos em dois grupos iguais. Toque no cartão que mostra quanto vale uma peça só. [engaging, energetic, conversational voice] Na outra rodada, a estrela esconde um número e a lua esconde outro. Comece pelas duas estrelas que juntas valem doze. Toque no cartão que vale uma estrela. O número aparece em todas elas. Use a segunda pista e toque no valor da lua. [curious] No desafio das compras, um caderno e um lápis custam nove reais. Um caderno e três lápis custam quinze reais. Compare as duas compras. O que veio a mais na segunda? [short pause] [confident, clear, unhurried voice] Dois lápis a mais! Veja quanto o preço aumentou. Esse dinheiro a mais paga os dois lápis. Para descobrir o preço de um só, divida essa diferença em duas partes iguais. [upbeat, encouraging voice] Toque no lápis e depois no preço dele. Use a primeira compra para descobrir o preço do caderno. Toque no caderno e no preço dele. Toque em Conferir. [curious] No fim, a compra muda! Agora são dois cadernos e um lápis. Qual preço vai entrar duas vezes? [short pause] [upbeat, encouraging voice] O do caderno! Junte o preço de dois cadernos e o de um lápis e escolha o total.",
           "naTela": [
             [
               "Num código, o mesmo desenho vale sempre o mesmo número.",
@@ -3134,10 +3128,7 @@
               "A Debinha recebeu outro código, com duas pistas.",
               "Debinha no quarto com um bilhete de duas linhas. Helena à esquerda"
             ],
-            [
-              "Oba, mais um código para eu descobrir!",
-              "Debinha fala, segurando o bilhete com as duas mãos; nada mais se mexe"
-            ],
+            ["Oba, mais um código para eu descobrir!", "Debinha fala ao lado do bilhete"],
             [
               "Primeira pista: sol mais sol dá oito.",
               "as duas pistas aparecem no bilhete, uma de cada vez"
@@ -3152,7 +3143,7 @@
               "o 4 do sol desce para a segunda pista; três bolinhas aparecem embaixo da nuvem, uma a cada número"
             ],
             [
-              "O sol vale quatro e a nuvem vale três, nas duas pistas.",
+              "Vamos conferir a segunda pista?",
               "as duas pistas com os números dentro dos desenhos"
             ],
             [
@@ -3163,7 +3154,32 @@
               "Agora é a sua vez, numa balança.",
               "fusão para o palco do jogo da aula 14: a balança com duas peças iguais e seis cubinhos de um lado e dezesseis do outro"
             ],
-            ["Quanto vale cada peça?", "pausa de 3 s: nenhum cubinho sai da balança"]
+            [
+              "Toque num cubinho amarelo do lado das peças roxas.",
+              "um cubinho sai de cada lado. A balança inclina e volta ao equilíbrio"
+            ],
+            [
+              "Continue tirando um de cada lado, até ficarem só as duas peças roxas desse lado. Quantos cubinhos sobraram do outro lado?",
+              "pausa de 3 s: retirar os outros cinco pares. Esperar com dez cubinhos visíveis"
+            ],
+            ["Dez!", "mostrar as opções abaixo da balança e realçar uma única peça roxa"],
+            [
+              "Na outra rodada, a estrela esconde um número e a lua esconde outro.",
+              "contorno nas duas estrelas e depois na lua. Mostrar os cartões na base"
+            ],
+            [
+              "No desafio das compras, um caderno e um lápis custam nove reais. Um caderno e três lápis custam quinze reais. Compare as duas compras. O que veio a mais na segunda?",
+              "pausa de 3 s: duas compras alinhadas. Aguardar a comparação"
+            ],
+            ["Dois lápis a mais!", "destacar os dois lápis extras e os dois preços"],
+            [
+              "Toque no lápis e depois no preço dele.",
+              "indicar os objetos, os preços e o botão no rodapé, sem marcar resultados"
+            ],
+            [
+              "No fim, a compra muda! Agora são dois cadernos e um lápis. Qual preço vai entrar duas vezes?",
+              "pausa de 3 s: dois cadernos e um lápis sem valores marcados"
+            ]
           ]
         }
       ],
@@ -3209,19 +3225,19 @@
         {
           "key": "ideia",
           "titulo": "A sobra também precisa de lugar",
-          "fala": "[upbeat, welcoming voice] O Dedé quer guardar dez carrinhos em garagens de brinquedo, e em cada garagem cabem quatro. [curious] Quantas garagens ele precisa para guardar todos? [short pause] [confident, clear, unhurried voice] Uma garagem cheia guarda quatro. Duas guardam oito. [curious] Então duas garagens bastam, né? [engaging, energetic, conversational voice] Olha só, Zappy: sobraram dois carrinhos. Eles também precisam ficar guardados. [pleased, lively voice] Então são três garagens: duas cheias e uma com dois carrinhos. [engaging, energetic, conversational voice] É como um passeio de carro: se sobra uma pessoa, precisa de mais um carro, mesmo que ele vá meio vazio. [upbeat, encouraging voice] Mostre nos dedos quantas garagens o Dedé usou. [short pause] Três garagens. A última ficou com dois carrinhos.",
+          "fala": "[upbeat, welcoming voice] Oi! Vem ajudar o Dedé a guardar dez carrinhos. Em cada garagem de brinquedo cabem quatro carrinhos. [curious] De quantas garagens ele precisa para guardar todos? [short pause] [confident, clear, unhurried voice] Uma garagem cheia guarda quatro. Duas guardam oito. [curious] Pronto! Duas garagens já dão, né? [engaging, energetic, conversational voice] Olha só, Zappy: sobraram dois carrinhos. Eles também precisam ficar guardados. [pleased, lively voice] Então são três garagens: duas cheias e uma com dois carrinhos. [engaging, energetic, conversational voice] Repare na última garagem. Tem duas vagas livres, mas a gente usou essa garagem também. [upbeat, encouraging voice] Mostre nos dedos quantas garagens o Dedé usou. [short pause] Três garagens. A última ficou com dois carrinhos.",
           "naTela": [
             [
-              "O Dedé quer guardar dez carrinhos em garagens de brinquedo, e em cada garagem cabem quatro.",
+              "Oi!",
               "Dedé no tapete com dez carrinhos e garagens de quatro vagas. Helena à esquerda"
             ],
-            ["Quantas garagens ele precisa para guardar todos?", "pausa de 3 s: nada se mexe"],
+            ["De quantas garagens ele precisa para guardar todos?", "pausa de 3 s: nada se mexe"],
             [
               "Uma garagem cheia guarda quatro.",
               "duas garagens se enchem, quatro carrinhos de cada vez; o 4 e o 8 aparecem"
             ],
             [
-              "Então duas garagens bastam, né?",
+              "Pronto! Duas garagens já dão, né?",
               "o Zappy aparece no canto do tapete, longe das garagens e dos carrinhos de fora, e fala"
             ],
             [
@@ -3233,8 +3249,8 @@
               "os dois carrinhos entram numa terceira garagem"
             ],
             [
-              "É como um passeio de carro: se sobra uma pessoa, precisa de mais um carro, mesmo que ele vá meio vazio.",
-              "desenho de 2 a 3 s: dois carros cheios e um terceiro com uma pessoa só"
+              "Repare na última garagem.",
+              "detalhe das duas vagas ocupadas e das duas livres da última garagem"
             ],
             [
               "Mostre nos dedos quantas garagens o Dedé usou.",
@@ -3245,19 +3261,19 @@
         {
           "key": "aplicar",
           "titulo": "A pergunta decide a sobra",
-          "fala": "[thoughtful] Para guardar todos os carrinhos, a sobra ganhou uma garagem. [upbeat, welcoming voice] A Debinha tem dez adesivos e quer dar quatro para cada amiga, num envelope. [curious] Quantas amigas ganham um envelope com quatro? [short pause] [confident, clear, unhurried voice] Um envelope com quatro, outro com quatro: oito adesivos. Sobram dois. [engaging, energetic, conversational voice] Dois adesivos não completam um envelope de quatro. Por isso, duas amigas ganham envelope, e os dois que sobraram ficam com a Debinha. Com os carrinhos, a sobra pediu mais uma garagem. Com os adesivos, a sobra não forma outro envelope. Quem decide é a pergunta. [upbeat, encouraging voice] Agora é a sua vez. São trinta e uma peças, e cabem cinco em cada caixa. [curious] Quantas caixas você precisa para guardar todas? [short pause] [upbeat, encouraging voice] Encha uma caixa de cada vez e veja se ainda sobram peças.",
+          "fala": "[thoughtful] O Dedé guardou dez carrinhos. Dois ficaram na última garagem. A gente usou três garagens, mesmo sem encher a última. [upbeat, welcoming voice] Vamos experimentar com os dez adesivos da Debinha. Ela vai dar um envelope para cada amiga. Só pode entregar o envelope se tiver quatro adesivos. [curious] Quantas amigas vão ganhar adesivos? [short pause] [confident, clear, unhurried voice] Quatro no primeiro envelope e quatro no segundo. Já usamos oito adesivos. Sobram dois. [engaging, energetic, conversational voice] Dois adesivos não completam um envelope de quatro. Por isso, duas amigas ganham envelope, e os dois que sobraram ficam com a Debinha. Com os carrinhos, a sobra pediu mais uma garagem. Com os adesivos, a sobra não forma outro envelope. Quem decide é a pergunta. [upbeat, encouraging voice] Agora é a sua vez. Na primeira rodada, guarde as trinta e uma peças. Cabem cinco em cada caixa. [engaging, energetic, conversational voice] Toque numa caixa vazia. Olha, entraram cinco peças de uma vez! Continue tocando nas caixas vazias até guardar tudo. Quando aparecerem os cartões, escolha quantas caixas você usou. Conte até a que ficou com uma peça só. [confident, clear, unhurried voice] Na segunda rodada, são dezessete peças. Agora cabem três em cada caixa. Guarde todas, do mesmo jeito. Mas atenção! A pergunta mudou. Quantas caixas ficaram cheias? [curious] Esta caixa ficou com duas peças. Ela entra na conta das caixas cheias? [short pause] [upbeat, encouraging voice] Não! Ainda cabe mais uma peça ali. Conte só as caixas que têm três peças e toque no cartão com esse número.",
           "naTela": [
             [
-              "Para guardar todos os carrinhos, a sobra ganhou uma garagem.",
+              "O Dedé guardou dez carrinhos.",
               "o desenho da ideia da parte 1, pequeno, ao lado da Helena"
             ],
             [
-              "A Debinha tem dez adesivos e quer dar quatro para cada amiga, num envelope.",
+              "Vamos experimentar com os dez adesivos da Debinha.",
               "Debinha à mesa com dez adesivos e envelopes. Helena à esquerda"
             ],
-            ["Quantas amigas ganham um envelope com quatro?", "pausa de 3 s: nada se mexe"],
+            ["Quantas amigas vão ganhar adesivos?", "pausa de 3 s: nada se mexe"],
             [
-              "Um envelope com quatro, outro com quatro: oito adesivos.",
+              "Quatro no primeiro envelope e quatro no segundo.",
               "dois envelopes se enchem, quatro adesivos de cada vez; os dois que sobram ficam na mesa"
             ],
             [
@@ -3273,8 +3289,20 @@
               "fusão para o palco do jogo da aula 15: as caixas vazias e as peças"
             ],
             [
-              "Quantas caixas você precisa para guardar todas?",
-              "pausa de 3 s: nenhuma caixa se enche"
+              "Toque numa caixa vazia.",
+              "o dedo toca uma caixa, entram cinco e o monte diminui. A próxima recebe o toque"
+            ],
+            [
+              "Quando aparecerem os cartões, escolha quantas caixas você usou.",
+              "seis cheias, uma com uma peça e uma vazia. Apontar a sobra e os cartões sem escolher"
+            ],
+            [
+              "Na segunda rodada, são dezessete peças.",
+              "outras caixas com três lugares. Os toques guardam todas as peças. Surge a pergunta sobre as cheias"
+            ],
+            [
+              "Esta caixa ficou com duas peças. Ela entra na conta das caixas cheias?",
+              "pausa de 3 s: destacar a caixa com duas peças e o espaço em branco"
             ]
           ]
         }
@@ -3321,29 +3349,26 @@
         {
           "key": "ideia",
           "titulo": "Um quilo são mil gramas",
-          "fala": "[upbeat, welcoming voice] Na feira, o Dedé quer saber qual pacote pesa mais: o de feijão, que tem um quilo, ou o de arroz, que tem oitocentos gramas. [curious] Qual pacote pesa mais? [short pause] [interested, animated voice] O arroz, porque oitocentos é muito mais que um! [thoughtful] Cuidado: quilo e grama são unidades diferentes. [engaging, energetic, conversational voice] Um quilo são mil gramas. [pleased, lively voice] Agora dá para comparar: mil gramas é mais que oitocentos. O feijão pesa mais. [engaging, energetic, conversational voice] É como um real e cem centavos: um número pequeno numa unidade grande pode valer muito. [upbeat, encouraging voice] Diga em voz alta: um quilo, mil gramas. [short pause] Um quilo e mil gramas são dois jeitos de dizer o mesmo peso.",
+          "fala": "[upbeat, welcoming voice] Oi! Hoje eu vim à feira com o Dedé. Olhe estes dois pacotes. O de feijão pesa um quilo. O de arroz pesa oitocentos gramas. [curious] Qual pacote pesa mais? [short pause] [interested, animated voice] O arroz, porque oitocentos é muito mais que um! [thoughtful] Espera, Dedé! Repare nas letras. Aqui, quilo. Ali, grama. Para comparar, a gente precisa usar a mesma unidade. [engaging, energetic, conversational voice] Um quilo são mil gramas. [pleased, lively voice] Vamos pesar o arroz. O ponteiro parou no oitocentos. Agora, no lugar do arroz, vamos pôr o feijão. Olha só! O ponteiro chegou ao mil. [engaging, energetic, conversational voice] Do oitocentos até o mil, vamos contar de cem em cem. Novecentos, mil! O feijão pesa duzentos gramas a mais que o arroz. [upbeat, encouraging voice] Diga em voz alta: um quilo, mil gramas. [short pause] Um quilo e mil gramas são dois jeitos de dizer o mesmo peso.",
           "naTela": [
             [
-              "Na feira, o Dedé quer saber qual pacote pesa mais: o de feijão, que tem um quilo, ou o de arroz, que tem oitocentos gramas.",
-              "banca da feira; Dedé segura um pacote em cada mão, com etiquetas grandes: 1 kg e 800 g. Helena à esquerda"
+              "Oi!",
+              "banca da feira; dois pacotes diante do Dedé, com etiquetas grandes: 1 kg e 800 g. Helena à esquerda"
             ],
             ["Qual pacote pesa mais?", "pausa de 3 s: nada se mexe"],
             [
               "O arroz, porque oitocentos é muito mais que um!",
-              "Dedé fala, erguendo o pacote de arroz; nada mais se mexe"
+              "Dedé aponta para o pacote de arroz; nada mais se mexe"
             ],
-            [
-              "Cuidado: quilo e grama são unidades diferentes.",
-              "as etiquetas lado a lado; o kg e o g ganham contorno"
-            ],
+            ["Espera, Dedé!", "as etiquetas lado a lado; o kg e o g ganham contorno"],
             ["Um quilo são mil gramas.", "a etiqueta de 1 kg vira 1000 g"],
             [
-              "Agora dá para comparar: mil gramas é mais que oitocentos.",
+              "Vamos pesar o arroz.",
               "os dois pacotes numa balança de ponteiro, um de cada vez, na mesma escala"
             ],
             [
-              "É como um real e cem centavos: um número pequeno numa unidade grande pode valer muito.",
-              "desenho de 2 a 3 s: uma moeda de um real e cem moedinhas de um centavo, com um sinal de igual"
+              "Do oitocentos até o mil, vamos contar de cem em cem.",
+              "dois saltos de cem na escala da balança. Destacar a diferença de duzentos gramas"
             ],
             [
               "Diga em voz alta: um quilo, mil gramas.",
@@ -3354,7 +3379,7 @@
         {
           "key": "aplicar",
           "titulo": "Quanto ainda cabe",
-          "fala": "[thoughtful] Um quilo são mil gramas. [upbeat, welcoming voice] A cestinha da bicicleta da Debinha aguenta um quilo, e ela já pôs seiscentos gramas de frutas. [curious] Quantos gramas ainda cabem na cestinha? [short pause] Como tira seiscentos gramas de um quilo só? [engaging, energetic, conversational voice] Boa pergunta, Zappy! Primeiro, a mesma unidade: um quilo são mil gramas. [confident, clear, unhurried voice] Agora, do seiscentos até o mil, de cem em cem: setecentos, oitocentos, novecentos, mil. Quatro de cem. [pleased, lively voice] Cabem mais quatrocentos gramas. [engaging, energetic, conversational voice] E se a cestinha aguentasse dois quilos? Mil, e mais mil: dois mil gramas. Troque tudo para gramas e complete o que falta até o limite. [upbeat, encouraging voice] Agora é a sua vez. A caixa aguenta seis quilos e já tem cinco mil seiscentos e cinquenta gramas. [curious] Primeiro: seis quilos são quantos gramas? [short pause] [upbeat, encouraging voice] Conte de mil em mil. Depois compare com o peso que já está na caixa.",
+          "fala": "[thoughtful] Um quilo são mil gramas. [upbeat, welcoming voice] A cestinha da bicicleta da Debinha aguenta um quilo, e ela já pôs seiscentos gramas de frutas. [curious] Quantos gramas ainda cabem na cestinha? [short pause] Como faço a conta se um está em quilos e o outro em gramas? [engaging, energetic, conversational voice] Boa pergunta, Zappy! Primeiro, a mesma unidade: um quilo são mil gramas. [confident, clear, unhurried voice] Cada espaço nesta barra vale cem gramas. As frutas já ocupam seis espaços. Vamos completar até mil? Setecentos, oitocentos, novecentos, mil! Mais quatro espaços de cem. [pleased, lively voice] Cabem mais quatrocentos gramas. [engaging, energetic, conversational voice] E dois quilos, quanto é? Mil, mais mil. Dois mil gramas. Troque tudo para gramas e complete o que falta até o limite. [upbeat, encouraging voice] Agora é a sua vez. A caixa aguenta seis quilos e já tem cinco mil seiscentos e cinquenta gramas. [engaging, energetic, conversational voice] Conte de mil em mil e toque no cartão que mostra seis quilos em gramas. A linha vermelha mostra o limite. [confident, clear, unhurried voice] Toque no peso de cem gramas. Ele vai para a caixa e o ponteiro avança. Se quiser tirar, toque no peso que está na caixa. [engaging, energetic, conversational voice] Use os pesos de cem e de cinquenta até chegar bem na linha. Se passar, o peso volta. Experimente um mais leve. [curious] Chegou! E agora, você conta o que já estava na caixa ou só os pesos que colocou? [short pause] [pleased, lively voice] Só os pesos que você colocou! Some esses pesos e toque no cartão que mostra a soma. [curious] Na outra rodada, a caixa aguenta dois quilos e já tem mil e setecentos gramas. Qual é o primeiro passo? [short pause] [upbeat, encouraging voice] Troque os quilos por gramas. Depois, complete até a linha e descubra quanto você acrescentou.",
           "naTela": [
             [
               "Um quilo são mil gramas.",
@@ -3366,17 +3391,17 @@
             ],
             ["Quantos gramas ainda cabem na cestinha?", "pausa de 3 s: nada se mexe"],
             [
-              "Como tira seiscentos gramas de um quilo só?",
+              "Como faço a conta se um está em quilos e o outro em gramas?",
               "o Zappy aparece na beira da cestinha, longe das frutas, e fala"
             ],
             ["Boa pergunta, Zappy!", "a etiqueta da cestinha passa de 1 kg para 1000 g"],
             [
-              "Agora, do seiscentos até o mil, de cem em cem: setecentos, oitocentos, novecentos, mil.",
+              "Cada espaço nesta barra vale cem gramas.",
               "uma barra de 1000 dividida em pedaços de 100; seis pedaços já cheios; os quatro que faltam acendem na contagem"
             ],
             ["Cabem mais quatrocentos gramas.", "o 400 aparece sobre os quatro pedaços"],
             [
-              "E se a cestinha aguentasse dois quilos?",
+              "E dois quilos, quanto é?",
               "uma segunda barra de 1000 g se junta à primeira; a etiqueta 2 kg vira 2000 g"
             ],
             ["Troque tudo para gramas e complete o que falta até o limite.", "a barra parada"],
@@ -3385,8 +3410,25 @@
               "fusão para o palco do jogo da aula 16: a caixa na balança, com a linha vermelha do limite"
             ],
             [
-              "Primeiro: seis quilos são quantos gramas?",
-              "pausa de 3 s: nenhum peso entra na caixa"
+              "Conte de mil em mil e toque no cartão que mostra seis quilos em gramas.",
+              "mostrar os três cartões. Corte para os pesos e a linha vermelha"
+            ],
+            [
+              "Toque no peso de cem gramas.",
+              "um toque acrescenta cem e move o ponteiro. Tocar no peso de dentro desfaz"
+            ],
+            [
+              "Use os pesos de cem e de cinquenta até chegar bem na linha.",
+              "três pesos de cem. Tentar mais cem, voltar, completar com cinquenta"
+            ],
+            [
+              "Chegou! E agora, você conta o que já estava na caixa ou só os pesos que colocou?",
+              "pausa de 3 s: saco de um lado e pesos do outro. Os três cartões ficam à vista"
+            ],
+            ["Só os pesos que você colocou!", "realçar só os pesos e depois o conjunto de cartões"],
+            [
+              "Na outra rodada, a caixa aguenta dois quilos e já tem mil e setecentos gramas. Qual é o primeiro passo?",
+              "pausa de 3 s: segunda caixa com o saco e as opções de conversão"
             ]
           ]
         }
@@ -3433,49 +3475,55 @@
         {
           "key": "ideia",
           "titulo": "Até a hora cheia, e depois o resto",
-          "fala": "[upbeat, welcoming voice] O desenho animado favorito do Dedé começa às duas e quarenta e cinco e dura meia hora. [curious] Quanto tempo do desenho passa depois das três horas? [short pause] [engaging, energetic, conversational voice] Vamos pôr numa linha. Primeiro eu ando até a hora cheia: das duas e quarenta e cinco até as três faltam quinze minutos. [confident, clear, unhurried voice] Uma hora tem sessenta minutos, e meia hora tem trinta. Quinze já foram antes das três, então sobram quinze depois. [pleased, lively voice] Quinze minutos do desenho passam depois das três. [engaging, energetic, conversational voice] Para medir um tempo que passa da hora cheia, ande até ela e depois conte o resto. [upbeat, encouraging voice] Faça no ar, com o dedo, a volta de quinze minutos do ponteiro grande: um quarto do relógio. [short pause] Um quarto de volta. Passaram quinze minutos.",
+          "fala": "[upbeat, welcoming voice] Oi! Vem ver o desenho favorito do Dedé. Começa às duas e quarenta e cinco e dura meia hora. Meia hora são trinta minutos. [curious] Quantos minutos de desenho a gente vai assistir depois das três horas? [short pause] [engaging, energetic, conversational voice] Primeiro eu ando até a hora cheia. Acompanhe o ponteiro grande. Das duas e quarenta e cinco até as três, ele sai do nove e vai até o doze. Passaram quinze minutos. [confident, clear, unhurried voice] Veja a linha do tempo. Dos trinta minutos do desenho, quinze já passaram antes das três. Sobram quinze para depois das três. [pleased, lively voice] O ponteiro grande vai do doze até o três. São mais quinze minutos. O desenho termina às três e quinze! [engaging, energetic, conversational voice] Uma volta inteira do ponteiro grande leva sessenta minutos. Em quinze minutos, ele dá um quarto de volta. [upbeat, encouraging voice] Faça junto com o Dedé. Aponte o dedo para o doze e desenhe no ar uma curva até o três. [short pause] Um quarto de volta. Passaram quinze minutos.",
           "naTela": [
             [
-              "O desenho animado favorito do Dedé começa às duas e quarenta e cinco e dura meia hora.",
+              "Oi!",
               "Dedé sentado no tapete diante da televisão; um relógio de ponteiros na parede marca 2h45. Helena à esquerda"
             ],
-            ["Quanto tempo do desenho passa depois das três horas?", "pausa de 3 s: nada se mexe"],
             [
-              "Vamos pôr numa linha.",
+              "Quantos minutos de desenho a gente vai assistir depois das três horas?",
+              "pausa de 3 s: nada se mexe"
+            ],
+            [
+              "Primeiro eu ando até a hora cheia.",
               "uma linha do tempo aparece com a marca das 3h; um bloco de 15 minutos vai de 2h45 até 3h"
             ],
             [
-              "Uma hora tem sessenta minutos, e meia hora tem trinta.",
+              "Veja a linha do tempo.",
               "um segundo bloco de 15 minutos aparece depois da marca das 3h"
             ],
-            ["Quinze minutos do desenho passam depois das três.", "o segundo bloco ganha contorno"],
+            ["O ponteiro grande vai do doze até o três.", "o segundo bloco ganha contorno"],
             [
-              "Para medir um tempo que passa da hora cheia, ande até ela e depois conte o resto.",
-              "volta ao tapete; o relógio marca 3h15 e o desenho termina"
+              "Uma volta inteira do ponteiro grande leva sessenta minutos.",
+              "volta ao tapete; o relógio marca 3h15 e mostra a volta inteira e um quarto dela"
             ],
             [
-              "Faça no ar, com o dedo, a volta de quinze minutos do ponteiro grande: um quarto do relógio.",
-              "pausa de 3 s: o relógio desenhado com um quarto da volta destacado"
+              "Faça junto com o Dedé. Aponte o dedo para o doze e desenhe no ar uma curva até o três.",
+              "pausa de 4 s: Dedé acompanha a curva com o dedo, do doze até o três"
             ]
           ]
         },
         {
           "key": "ideia-1",
           "titulo": "A volta da semana e os meses",
-          "fala": "[upbeat, welcoming voice] Hoje é terça, e o Dedé vai ao parque daqui a oito dias. [curious] Em que dia da semana vai cair? [short pause] [confident, clear, unhurried voice] A semana tem sete dias. Então, daqui a sete dias, cai no mesmo dia da semana: terça de novo. [pleased, lively voice] De oito dias, falta andar um: quarta. O passeio cai na quarta. [engaging, energetic, conversational voice] O ano tem doze meses, e eles não são todos iguais. Abril, junho, setembro e novembro têm trinta dias. Fevereiro tem vinte e oito, e às vezes vinte e nove. Os outros têm trinta e um. Quando um mês acaba, o outro começa no dia primeiro. [upbeat, encouraging voice] Diga em voz alta os sete dias da semana, começando no domingo. [short pause] Domingo, segunda, terça, quarta, quinta, sexta e sábado. Depois volta o domingo.",
+          "fala": "[upbeat, welcoming voice] Já contamos minutos. Agora vamos contar dias. Hoje é terça e o Dedé vai ao parque daqui a oito dias. [curious] Em que dia da semana vai cair? [short pause] [confident, clear, unhurried voice] O Dedé começa na terça. Amanhã é quarta. Esse é o primeiro passo. A semana tem sete dias. Olhe a volta completa. Daqui a sete dias, cai no mesmo dia da semana. Terça de novo! [pleased, lively voice] Para chegar a oito dias, falta mais um passo. Quarta! O passeio cai na quarta. [engaging, energetic, conversational voice] Na hora de marcar um passeio, a gente olha o mês também. O ano tem doze meses. Quantos dias cabem em cada um? Abril, junho, setembro e novembro têm trinta dias. Fevereiro tem vinte e oito, e às vezes vinte e nove. Os outros têm trinta e um. Quando um mês acaba, o outro começa no dia primeiro. Depois de trinta de abril vem primeiro de maio. [upbeat, encouraging voice] Vamos voltar à roda da semana. Qual é o dia depois de domingo? [short pause] Segunda! Vamos juntos? Domingo, segunda, terça, quarta, quinta, sexta e sábado. Depois volta o domingo.",
           "naTela": [
             [
-              "Hoje é terça, e o Dedé vai ao parque daqui a oito dias.",
+              "Já contamos minutos.",
               "Dedé no quarto diante de uma roda com os sete dias da semana; um pino está na terça. Helena à esquerda"
             ],
             ["Em que dia da semana vai cair?", "pausa de 3 s: nada se mexe"],
             [
-              "A semana tem sete dias.",
+              "O Dedé começa na terça.",
               "o pino dá a volta na roda, casa por casa, e para outra vez na terça"
             ],
-            ["De oito dias, falta andar um: quarta.", "o pino anda mais uma casa e para na quarta"],
             [
-              "O ano tem doze meses, e eles não são todos iguais.",
+              "Para chegar a oito dias, falta mais um passo.",
+              "o pino anda mais uma casa e para na quarta"
+            ],
+            [
+              "Na hora de marcar um passeio, a gente olha o mês também.",
               "doze cartões de mês numa grade; os quatro de 30 dias acendem na ordem da fala"
             ],
             [
@@ -3487,7 +3535,7 @@
               "a folha do dia 30 de abril vira, e aparece 1º de maio"
             ],
             [
-              "Diga em voz alta os sete dias da semana, começando no domingo.",
+              "Vamos voltar à roda da semana. Qual é o dia depois de domingo?",
               "pausa de 3 s: volta ao quarto; a roda parada"
             ]
           ]
@@ -3495,10 +3543,10 @@
         {
           "key": "aplicar",
           "titulo": "A casa de partida não conta",
-          "fala": "[thoughtful] Para medir um tempo, a gente anda até a hora cheia e depois conta o resto. [upbeat, welcoming voice] A Debinha está contando os dias para o aniversário dela. [interested, animated voice] Oba, o meu aniversário está chegando! [engaging, energetic, conversational voice] Hoje é dia cinco, e o aniversário é no dia oito. [curious] Quantos dias faltam? [short pause] [confident, clear, unhurried voice] Vamos andar uma casa por dia: seis, sete, oito. Três movimentos. [engaging, energetic, conversational voice] A casa de hoje não conta, porque a Debinha já está nela. É como no jogo de tabuleiro: a casa onde o pino está não é um movimento. [pleased, lively voice] Faltam três dias para o aniversário! [upbeat, encouraging voice] Agora é a sua vez, com um relógio. O evento começa às nove e quarenta e cinco e dura noventa minutos. [curious] Quanto tempo do evento passa depois das dez? [short pause] [upbeat, encouraging voice] Descubra quanto tempo passou até as dez. O resto vem depois.",
+          "fala": "[thoughtful] No relógio, contamos os minutos que passam. E no calendário? Vamos contar os dias. [upbeat, welcoming voice] A Debinha está contando os dias para o aniversário dela. [interested, animated voice] Oba, o meu aniversário está chegando! [engaging, energetic, conversational voice] Hoje é dia cinco, e o aniversário é no dia oito. [curious] Quantos dias faltam? [short pause] [confident, clear, unhurried voice] Vamos andar uma casa por dia: seis, sete, oito. Três movimentos. [engaging, energetic, conversational voice] A casa de hoje não conta, porque a Debinha já está nela. É como no jogo de tabuleiro: a casa onde o pino está não é um movimento. [pleased, lively voice] Faltam três dias para o aniversário! [upbeat, encouraging voice] Agora é a sua vez! Na primeira rodada, a sessão começa às nove e quarenta e cinco e dura noventa minutos. [engaging, energetic, conversational voice] Toque em mais quinze minutos. A bolinha chegou às dez. Continue tocando até completar os noventa minutos. A pergunta é sobre o tempo depois das dez. Some só os trechos cor-de-rosa e toque no resultado. Agora a festa é no dia doze. Comece no dia três. Toque em mais um dia. O primeiro passo leva ao dia quatro. Continue até o bolo. Toque no número de passos que você deu. No desafio da semana, o Dedé começa na sexta. Toque no cartão que diz daqui a sete dias. A semana dá uma volta inteira. Toque na sexta. Para oito e nove dias, ande mais um ou dois passos. Quando colocar todos os cartões, toque em Conferir. [confident, clear, unhurried voice] A Debinha tem outra pista. Para ela, anteontem foi domingo. Anteontem é dois dias antes de hoje. Parta do domingo e avance dois dias para descobrir que dia é hoje. Depois de amanhã fica mais dois passos à frente. Escolha o dia. [engaging, energetic, conversational voice] No último desafio, toque no mês e depois no grupo com o número de dias dele. Faça isso com todos os meses e toque em Conferir. [curious] A festa é quatro dias depois de vinte e oito de março. Março termina no dia trinta e um. Qual é o primeiro dia que você conta? [short pause] [upbeat, encouraging voice] Dia vinte e nove! Complete os quatro passos. Lembre que, depois do último dia de março, começa outro mês. Escolha a data da festa.",
           "naTela": [
             [
-              "Para medir um tempo, a gente anda até a hora cheia e depois conta o resto.",
+              "No relógio, contamos os minutos que passam.",
               "o desenho da ideia da parte 1, pequeno, ao lado da Helena"
             ],
             [
@@ -3520,13 +3568,30 @@
             ],
             ["A casa de hoje não conta, porque a Debinha já está nela.", "o dia 5 fica cinza"],
             ["Faltam três dias para o aniversário!", "a Debinha comemora diante do calendário"],
+            ["Agora é a sua vez!", "linha da sessão e botões do jogo"],
             [
-              "Agora é a sua vez, com um relógio.",
-              "fusão para o palco do jogo da aula 17: a linha do tempo começando às 9h45, com a marca das 10h"
+              "Toque em mais quinze minutos.",
+              "seis toques em +15 min. Distinguir o amarelo dos cinco trechos cor-de-rosa. Mostrar os cartões"
             ],
             [
-              "Quanto tempo do evento passa depois das dez?",
-              "pausa de 3 s: nenhum bloco de 15 minutos andado"
+              "Agora a festa é no dia doze.",
+              "o marcador percorre o calendário e troca de linha. O bolo fica no dia doze"
+            ],
+            [
+              "No desafio da semana, o Dedé começa na sexta.",
+              "sete dias no grupo da sexta, demais cartões e botão Conferir na posição do jogo"
+            ],
+            [
+              "A Debinha tem outra pista.",
+              "linha com anteontem, ontem, hoje, amanhã e depois de amanhã, partindo de domingo"
+            ],
+            [
+              "No último desafio, toque no mês e depois no grupo com o número de dias dele.",
+              "abril vai para trinta dias. Mostrar os grupos e o local de Conferir"
+            ],
+            [
+              "A festa é quatro dias depois de vinte e oito de março. Março termina no dia trinta e um. Qual é o primeiro dia que você conta?",
+              "pausa de 3 s: a partida no dia 28 e as datas seguintes, sem resolver o último passo"
             ]
           ]
         }
@@ -3573,42 +3638,39 @@
         {
           "key": "ideia",
           "titulo": "Testar todas antes de escolher",
-          "fala": "[upbeat, welcoming voice] A Debinha vai montar um cercadinho para o coelho com seis placas quadradas de grama. [engaging, energetic, conversational voice] Ela quer gastar o mínimo de cerca em volta. [curious] Que formato de cercadinho usa menos cerca? [short pause] [engaging, energetic, conversational voice] Eu testo todas as formas de juntar as seis placas num retângulo: uma fila de seis, ou duas filas de três. [confident, clear, unhurried voice] Agora conto a cerca em volta de cada um. A fila de seis precisa de catorze pedaços. As duas filas de três precisam de dez. Essa volta inteira se chama contorno. [pleased, lively voice] Testei todas, então posso dizer: duas filas de três é o que gasta menos cerca. [upbeat, encouraging voice] Desenhe no ar o contorno do cercadinho de duas filas de três. [short pause] A volta completa tem dez pedacinhos de cerca.",
+          "fala": "[upbeat, welcoming voice] Oi! Vem ajudar a Debinha a montar um cercadinho para o coelho? Ela tem seis placas quadradas de grama. [engaging, energetic, conversational voice] Cada pedaço de cerca cobre um lado da placa. A cerca vai só por fora. Essa volta inteira se chama contorno. [curious] Vamos fazer um retângulo. Será que uma fila comprida e duas filas mais curtas vão gastar a mesma quantidade de cerca? [short pause] [engaging, energetic, conversational voice] Eu testo todas as formas de juntar as seis placas num retângulo: uma fila de seis, ou duas filas de três. Se eu virar o cercadinho de lado, a volta continua igual. [confident, clear, unhurried voice] Na fila comprida, conto seis em cima, um do lado, seis embaixo e um do outro lado. São catorze pedaços! E nas duas filas? Três em cima, dois do lado, três embaixo e dois do outro lado. São dez! [pleased, lively voice] A grama é a mesma. Mas com duas filas de três a Debinha usa menos cerca. [upbeat, encouraging voice] Comece lá em cima, no cantinho da esquerda. Desenhe no ar a volta toda com a Debinha. [short pause] A volta completa tem dez pedacinhos de cerca.",
           "naTela": [
+            ["Oi!", "Helena no centro no oi. Abre para Debinha, o coelho e seis placas"],
             [
-              "A Debinha vai montar um cercadinho para o coelho com seis placas quadradas de grama.",
-              "quintal; Debinha com seis placas de grama e um coelho ao lado. Helena à esquerda"
+              "Cada pedaço de cerca cobre um lado da placa.",
+              "aproxime a placa, destaque um lado e depois a volta por fora"
             ],
             [
-              "Ela quer gastar o mínimo de cerca em volta.",
-              "um rolo de cerca aparece ao lado da Debinha"
+              "Vamos fazer um retângulo. Será que uma fila comprida e duas filas mais curtas vão gastar a mesma quantidade de cerca?",
+              "pausa de 3 s: nada se mexe"
             ],
-            ["Que formato de cercadinho usa menos cerca?", "pausa de 3 s: nada se mexe"],
             [
               "Eu testo todas as formas de juntar as seis placas num retângulo: uma fila de seis, ou duas filas de três.",
               "vista de cima: os dois retângulos de grama aparecem, um de cada vez, e vão para uma tabela"
             ],
             [
-              "Agora conto a cerca em volta de cada um.",
+              "Na fila comprida, conto seis em cima, um do lado, seis embaixo e um do outro lado.",
               "o contorno de cada retângulo acende pedaço por pedaço; o 14 e o 10 ficam ao lado de cada um"
             ],
+            ["A grama é a mesma.", "os dois cercadinhos lado a lado, na mesma escala, com 14 e 10"],
             [
-              "Testei todas, então posso dizer: duas filas de três é o que gasta menos cerca.",
-              "os dois cercadinhos lado a lado, na mesma escala, com 14 e 10"
-            ],
-            [
-              "Desenhe no ar o contorno do cercadinho de duas filas de três.",
-              "pausa de 3 s: volta ao quintal; o coelho dentro do cercadinho"
+              "Comece lá em cima, no cantinho da esquerda. Desenhe no ar a volta toda com a Debinha.",
+              "pausa de 4 s: volta ao quintal; o coelho dentro do cercadinho"
             ]
           ]
         },
         {
           "key": "aplicar",
           "titulo": "Será que existe uma melhor?",
-          "fala": "[thoughtful] Para achar a melhor forma, a gente testa todas. [upbeat, welcoming voice] O Dedé também quer um cercadinho, com oito placas de grama. [thoughtful] Ele montou uma fila de oito e contou dezoito pedaços de cerca. [interested, animated voice] Achei, esse é o meu cercadinho! [curious] Será que existe outra escolha melhor? [short pause] [engaging, energetic, conversational voice] Ainda falta testar: duas filas de quatro. Em volta, doze pedaços de cerca. [pleased, lively voice] Doze é menos que dezoito! A escolha que funcionou primeiro não era a melhor. [engaging, energetic, conversational voice] Por isso eu guardo cada escolha numa tabela e só paro quando testei todas. [upbeat, encouraging voice] Agora é a sua vez, com doze quadradinhos. Que retângulos dá para fazer? [curious] Qual deles tem o menor contorno? [short pause] [upbeat, encouraging voice] Faça um retângulo de cada vez e compare as voltas inteiras.",
+          "fala": "[thoughtful] Lembra da cerca do coelho? A gente contou os pedaços da volta por fora para descobrir qual retângulo usava menos cerca. [upbeat, welcoming voice] O Dedé também quer um cercadinho, com oito placas de grama. [thoughtful] Ele montou uma fila de oito e contou dezoito pedaços de cerca. [interested, animated voice] Achei, esse é o meu cercadinho! [curious] Será que existe outra escolha melhor? [short pause] [engaging, energetic, conversational voice] Ainda falta testar: duas filas de quatro. Em volta, doze pedaços de cerca. [pleased, lively voice] Doze é menos que dezoito! A escolha que funcionou primeiro não era a melhor. [engaging, energetic, conversational voice] Eu guardo cada escolha numa lista. Assim fica fácil comparar os contornos. [upbeat, encouraging voice] No jogo, você começa com uma linha de doze quadradinhos. Toque em Guardar. A linha amarela dá a volta por fora. O número na lista mostra o tamanho do contorno. [engaging, energetic, conversational voice] Toque no mais. Agora são duas linhas de seis. Toque em Guardar de novo. A lista tem dois retângulos. Falta descobrir mais um! Use o mais ou o menos para mudar as linhas. Olhe o que acontece com cinco linhas. Sobraram dois quadradinhos! Esse não vale. [confident, clear, unhurried voice] Se o retângulo só virou de lado, ele não entra duas vezes na lista. Quando tiver três diferentes, compare os números e toque no retângulo com o menor contorno. [engaging, energetic, conversational voice] Na outra rodada, são dezesseis quadradinhos. Um quadrado também é um retângulo. Ele tem os quatro lados iguais. [curious] E se sobrar um quadradinho? Dá para guardar assim? [short pause] [upbeat, encouraging voice] Não! Mude as linhas até encaixar todos. Guarde os três retângulos e escolha o de menor contorno.",
           "naTela": [
             [
-              "Para achar a melhor forma, a gente testa todas.",
+              "Lembra da cerca do coelho?",
               "o desenho da ideia da parte 1, pequeno, ao lado da Helena"
             ],
             [
@@ -3630,14 +3692,30 @@
             ],
             ["Doze é menos que dezoito!", "os dois retângulos lado a lado, na mesma escala"],
             [
-              "Por isso eu guardo cada escolha numa tabela e só paro quando testei todas.",
+              "Eu guardo cada escolha numa lista.",
               "uma tabela com cada retângulo testado ao lado do seu contorno: uma fila de oito, 18; duas filas de quatro, 12"
             ],
             [
-              "Agora é a sua vez, com doze quadradinhos.",
-              "fusão para o palco do jogo da aula 18: doze quadradinhos soltos e a tabela vazia"
+              "No jogo, você começa com uma linha de doze quadradinhos.",
+              "mostrar Guardar e a primeira linha na lista. Seguir a volta amarela até o contador terminar"
             ],
-            ["Qual deles tem o menor contorno?", "pausa de 3 s: nenhum retângulo montado"]
+            ["Toque no mais.", "toque no mais, reorganize os doze e guarde a segunda forma"],
+            [
+              "Use o mais ou o menos para mudar as linhas.",
+              "com cinco linhas mostre as duas sobras tracejadas e os controles"
+            ],
+            [
+              "Se o retângulo só virou de lado, ele não entra duas vezes na lista.",
+              "gire uma das formas já guardadas. Sinalize a coluna de contornos. Preserve a última escolha"
+            ],
+            [
+              "Na outra rodada, são dezesseis quadradinhos.",
+              "mostre a segunda rodada e um pequeno quadrado de exemplo"
+            ],
+            [
+              "E se sobrar um quadradinho? Dá para guardar assim?",
+              "pausa de 3 s: mostre três linhas de cinco e uma sobra"
+            ]
           ]
         }
       ],

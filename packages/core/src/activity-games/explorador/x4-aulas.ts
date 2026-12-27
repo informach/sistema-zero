@@ -29,7 +29,7 @@ export const X4_AULAS: AulasExploradorDoGrupo = {
       },
     },
     {
-      prompt: 'Cada símbolo esconde um número. Leve um cartão para a estrela.',
+      prompt: 'Toque no valor de uma estrela. Depois, descubra o valor da lua.',
       hints: [
         'Comece pela pista 1: nela só há estrelas.',
         'Um símbolo vale o mesmo nas duas pistas. Depois, a lua.',
@@ -46,7 +46,7 @@ export const X4_AULAS: AulasExploradorDoGrupo = {
     // Pergunta clássica da OBMEP: duas compras parecidas.
     {
       nome: DESAFIO,
-      prompt: 'Quanto custa cada um? Leia as duas compras e leve cada coisa ao seu preço.',
+      prompt: 'Compare as compras. Toque em cada objeto e depois no preço dele.',
       hints: [
         'Compare as compras: o que a segunda tem a mais?',
         'São 2 lápis a mais e 6 reais a mais. Quanto custa um lápis?',
@@ -80,8 +80,8 @@ export const X4_AULAS: AulasExploradorDoGrupo = {
   // E15 · Guardar em caixas
   15: [
     {
-      prompt: 'Toque nas caixas até guardar todas as peças.',
-      hints: ['Toque numa caixa vazia: ela enche com 5.', 'A sobra também precisa de caixa.'],
+      prompt: 'Toque em uma caixa de cada vez. Quantas caixas você usou para guardar as 31 peças?',
+      hints: ['Toque em uma caixa vazia. Entram até 5 peças.', 'A sobra também precisa de caixa.'],
       rever: 'No vídeo: sobraram dois carrinhos. Eles também precisam ficar guardados.',
       config: {
         mechanic: 'aula_exp_guardar',
@@ -96,14 +96,17 @@ export const X4_AULAS: AulasExploradorDoGrupo = {
         caixas: 7,
         whys: [
           { value: 6, text: 'A peça que sobrou também precisa de caixa.' },
-          { value: 8, text: 'A 8ª ficou vazia.' },
+          { value: 8, text: 'Uma caixa vazia não conta. Procure a que tem só uma peça.' },
         ],
         explanation: 'Isso! 6 caixas guardam 30. A peça que sobrou precisa da caixa 7.',
       },
     },
     {
-      prompt: 'Agora caixas de 3. Guarde as peças e descubra quantas caixas ficam cheias.',
-      hints: ['Toque nas caixas até acabar as peças.', 'Conte só as caixas com 3 peças.'],
+      prompt: 'Guarde as 17 peças. Cabem 3 em cada caixa. Quantas caixas ficaram cheias?',
+      hints: [
+        'Toque em uma caixa de cada vez até guardar tudo.',
+        'Conte só as caixas com 3 peças.',
+      ],
       rever:
         'No vídeo: com os adesivos, a sobra não forma outro envelope. Quem decide é a pergunta.',
       config: {
@@ -119,7 +122,7 @@ export const X4_AULAS: AulasExploradorDoGrupo = {
         mechanic: 'aula_exp_guardar',
         caixas: 5,
         whys: [
-          { value: 6, text: 'A 6ª não fica cheia: só tem 2.' },
+          { value: 6, text: 'A caixa com 2 peças ainda tem um lugar vazio. Conte só as cheias.' },
           { value: 2, text: '2 são as peças que sobram.' },
         ],
         explanation: 'Isso! 5 caixas de 3 são 15. As 2 que sobram não enchem outra.',
@@ -196,7 +199,7 @@ export const X4_AULAS: AulasExploradorDoGrupo = {
   // E17 · A linha do tempo
   17: [
     {
-      prompt: 'O evento dura 90 minutos. Toque em +15 min até ele acabar.',
+      prompt: 'A sessão começa às 9h45 e dura 90 minutos. Toque em +15 min até o fim.',
       hints: ['Ande de 15 em 15 minutos.', 'Olhe a linha das 10h: conte só o que vem depois.'],
       rever: 'No vídeo: primeiro eu ando até a hora cheia.',
       config: {
@@ -212,7 +215,10 @@ export const X4_AULAS: AulasExploradorDoGrupo = {
         mechanic: 'aula_exp_tempo',
         resposta: 75,
         whys: [
-          { value: 90, text: '90 é o evento todo, começando às 9h45.' },
+          {
+            value: 90,
+            text: '90 minutos é a sessão toda. Conte apenas os trechos cor-de-rosa, depois das 10h.',
+          },
           { value: 15, text: '15 é antes das 10h.' },
         ],
         explanation: 'Isso! 15 minutos até as 10h. Depois das 10h, 90 menos 15: 75 minutos.',
@@ -244,7 +250,8 @@ export const X4_AULAS: AulasExploradorDoGrupo = {
     // Os dias da semana (EF02MA18) e a pergunta de ontem e anteontem do Canguru.
     {
       nome: DESAFIO,
-      prompt: 'Hoje é sexta. Leve cada conta ao dia da semana certo.',
+      prompt:
+        'O Dedé começa na sexta. Toque em um cartão e depois no dia da semana em que ele chega.',
       hints: [
         'A semana tem 7 dias: daqui a 7 dias é sexta de novo.',
         'Oito é 7 mais 1: um dia depois da sexta.',
@@ -265,7 +272,8 @@ export const X4_AULAS: AulasExploradorDoGrupo = {
             'A semana tem 7 dias. Em 7 dias ela dá a volta toda.',
             'Sete dias voltam para a sexta. Faltam mais 2.',
           ],
-          depois: 'Outra: anteontem foi domingo. Que dia será depois de amanhã?',
+          depois:
+            'Agora é a vez da Debinha. Ela diz que anteontem foi domingo. Que dia será depois de amanhã?',
           cartas: [
             ['terça', 'Terça é hoje. Ande mais dois dias.'],
             ['quarta', 'Quarta é amanhã. Ande mais um dia.'],
@@ -277,7 +285,7 @@ export const X4_AULAS: AulasExploradorDoGrupo = {
     // Os meses e as datas (EF02MA18).
     {
       nome: OUTRO_DESAFIO,
-      prompt: 'Quantos dias tem cada mês? Leve cada um ao seu lugar.',
+      prompt: 'Toque no mês e depois no grupo com o número de dias dele.',
       hints: [
         'Só quatro meses têm 30 dias: abril, junho, setembro e novembro.',
         'Fevereiro é o mês mais curto.',
@@ -299,7 +307,8 @@ export const X4_AULAS: AulasExploradorDoGrupo = {
             'Junho é um dos quatro meses de 30 dias.',
             'Dezembro não está entre os quatro meses de 30 dias.',
           ],
-          depois: 'Hoje é 28 de março. A festa é daqui a 4 dias. Que dia é a festa?',
+          depois:
+            'Hoje é 28 de março. A festa é daqui a 4 dias. Março tem 31 dias. Quando é a festa?',
           cartas: [
             ['31 de março', 'De 28 até 31 são só 3 dias. Falta um.'],
             ['32 de março', 'Março tem 31 dias. Depois dele vem abril.'],
@@ -312,7 +321,8 @@ export const X4_AULAS: AulasExploradorDoGrupo = {
   // E18 · O menor contorno
   18: [
     {
-      prompt: 'Mude as linhas e guarde cada retângulo que fechar.',
+      prompt:
+        'Toque em Guardar. Use o + para mudar as linhas. Guarde 3 retângulos diferentes e toque no de menor contorno.',
       hints: [
         'Mude as linhas uma de cada vez.',
         'Guarde cada retângulo novo.',
@@ -327,13 +337,14 @@ export const X4_AULAS: AulasExploradorDoGrupo = {
       },
     },
     {
-      prompt: 'Agora são 16 quadradinhos. Guarde cada retângulo que fechar.',
+      prompt:
+        'Agora são 16 quadradinhos. Guarde 3 retângulos diferentes e toque no de menor contorno.',
       hints: [
-        'Teste todas as linhas.',
-        'Só guarde os que fecham retângulo.',
+        'Se ficar um quadradinho de fora, mude as linhas.',
+        'Um quadrado também é um retângulo.',
         'Compare os números do contorno.',
       ],
-      rever: 'No vídeo: eu guardo cada escolha numa tabela e só paro quando testei todas.',
+      rever: 'No vídeo: eu guardo cada escolha numa lista.',
       config: { mechanic: 'aula_exp_retangulos', momento: 2, quadradinhos: 16, linhasMax: 8 },
       solution: {
         mechanic: 'aula_exp_retangulos',

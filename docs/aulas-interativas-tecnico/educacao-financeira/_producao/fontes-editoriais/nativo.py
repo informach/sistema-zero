@@ -361,7 +361,7 @@ def generate():
     for c in catalog['courses']:
         items=[dict(kind='course',slug=c['slug'])]+[dict(kind='library',slug=x['slug']) for x in catalog['libraries'] if x['profile']==c['profile']]
         audience='adult' if c['learner']=='parents' else c['audience']
-        catalog['tracks'].append(dict(key='educacao-financeira-'+c['profile'],profile=c['profile'],title=c['title'],audience=audience,ageBand=c['ageBand'],items=items))
+        catalog['tracks'].append(dict(key='educacao-financeira-'+c['profile'],profile=c['profile'],title='Educação Financeira' if c['ageBand'] else c['title'],audience=audience,ageBand=c['ageBand'],items=items))
     save(COMMON/'_producao/catalogo-nativo.json',catalog)
     print('Contratos nativos:',len(catalog['courses']),'cursos,',len(catalog['libraries']),'bibliotecas,',len(catalog['tracks']),'trilhas.')
 

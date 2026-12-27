@@ -405,3 +405,29 @@
     }
   }
 }
+
+/* A ficha da biblioteca usa a régua da janela grande, limitada a 760 px. */
+.kz-janela--larga:has(.adulto-do-mapa) {
+  --fx-janela-g: 47.5rem;
+}
+.adulto-do-mapa {
+  display: block;
+  padding: 0.8em 1em;
+  border-radius: var(--fx-raio);
+  background: var(--kz-guardado-suave);
+  color: var(--kz-guardado-texto);
+}
+.kz-janela__miolo:has(.adulto-do-mapa) {
+  --fx-vao: 0.875rem;
+}
+.kz-janela__miolo:has(.adulto-do-mapa) > .kz-recolhivel {
+  --sz-card: var(--sz-ground);
+  --fx-contorno: 0px;
+  --fx-relevo: 0px;
+  --fx-raio-carta: var(--fx-raio);
+  --fx-letra: var(--fx-texto);
+}
+.kz-janela__miolo:has(.adulto-do-mapa) > .kz-recolhivel p {
+  font-size: var(--fx-apoio);
+  line-height: 1.45;
+}

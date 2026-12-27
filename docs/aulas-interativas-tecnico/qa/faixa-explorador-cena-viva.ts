@@ -1458,7 +1458,7 @@ export function trilhaDaFaixa() {
     publico: 'kids',
     faixa: 'explorador',
     area: 'criacao-de-jogos',
-    nome: 'Criação de Jogos · Explorador',
+    nome: 'Criação de Jogos',
     objetivo:
       'Criar jogos curtos com uma regra e um final: planejar caminhos, repetir grupos de passos, contar pontos, decidir com uma pergunta, fazer personagens conversarem e usar a altura na mesa 3D.',
     metas: [

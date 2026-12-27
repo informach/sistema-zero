@@ -6632,7 +6632,7 @@
       "clipe": "video-14-ideia",
       "aula": 14,
       "titulo": "A hora tem sessenta minutos",
-      "duracaoEstimadaS": 119,
+      "duracaoEstimadaS": 118,
       "elenco": ["helena", "andre"],
       "figurino": {
         "helena": "helena-aula",
@@ -6720,7 +6720,7 @@
           "ancora": "Por que vale: na hora cheia, os minutos zeram, e dali em diante cada hora vale sessenta minutos.",
           "alvo": "notacao",
           "mecanismo": "contorno",
-          "detalhe": "O ponto da hora cheia ganha contorno: “:00”; ao lado, a condição “mesmo dia”."
+          "detalhe": "O ponto da hora cheia ganha contorno: “:00”; ao lado, “entrada e saída no mesmo dia”."
         },
         {
           "ancora": "Uma decisão da Débora: a consulta dela é às nove e quarenta, e ela precisa sair às onze e cinco para voltar ao escritório.",
@@ -7644,7 +7644,7 @@
           "alvo": "cena"
         },
         {
-          "ancora": "Depois de dezenove cliques no mesmo sentido, para onde aponta a marca?",
+          "ancora": "Depois de dezenove cliques no sentido do relógio, para onde aponta a marca?",
           "plano": "medio",
           "alvo": "roda"
         },
@@ -7678,19 +7678,19 @@
           "pose": "repouso"
         },
         {
-          "ancora": "Depois de dezenove cliques no mesmo sentido, para onde aponta a marca?",
+          "ancora": "Depois de dezenove cliques no sentido do relógio, para onde aponta a marca?",
           "alvo": "roda",
           "mecanismo": "aparecer",
-          "detalhe": "O botão do cofre em detalhe, com a marca para cima e uma seta curva de “+ 1/4”."
+          "detalhe": "O botão do cofre em detalhe, com a marca para cima e uma seta curva de “+ 1/4” no sentido do relógio."
         },
         {
-          "ancora": "Depois de dezenove cliques no mesmo sentido, para onde aponta a marca?",
+          "ancora": "Depois de dezenove cliques no sentido do relógio, para onde aponta a marca?",
           "alvo": "helena",
           "pose": "apontar-d",
           "expressao": "atencao"
         },
         {
-          "ancora": "Depois de dezenove cliques no mesmo sentido, para onde aponta a marca?",
+          "ancora": "Depois de dezenove cliques no sentido do relógio, para onde aponta a marca?",
           "alvo": "debora",
           "pose": "pensar"
         },
@@ -7974,7 +7974,7 @@
       "clipe": "video-16-conferir",
       "aula": 16,
       "titulo": "Conferir a solução: o resto zero",
-      "duracaoEstimadaS": 86,
+      "duracaoEstimadaS": 88,
       "elenco": ["helena", "andre", "debora"],
       "figurino": {
         "helena": "helena-aula",
@@ -8000,7 +8000,7 @@
           "alvo": "solucao-em-linhas"
         },
         {
-          "ancora": "Diga em voz alta de quem será o café daqui a vinte e nove dias.",
+          "ancora": "Diga em voz alta de quem será o café daqui a vinte e nove dias de trabalho.",
           "plano": "medio",
           "alvo": "solucao-em-linhas"
         }
@@ -8108,24 +8108,24 @@
           "pose": "apontar-d"
         },
         {
-          "ancora": "Diga em voz alta de quem será o café daqui a vinte e nove dias.",
+          "ancora": "Diga em voz alta de quem será o café daqui a vinte e nove dias de trabalho.",
           "alvo": "helena",
           "pose": "escuta",
           "expressao": "atencao",
           "pausaS": 3
         },
         {
-          "ancora": "Diga em voz alta de quem será o café daqui a vinte e nove dias.",
+          "ancora": "Diga em voz alta de quem será o café daqui a vinte e nove dias de trabalho.",
           "alvo": "andre",
           "pose": "repouso"
         },
         {
-          "ancora": "Diga em voz alta de quem será o café daqui a vinte e nove dias.",
+          "ancora": "Diga em voz alta de quem será o café daqui a vinte e nove dias de trabalho.",
           "alvo": "debora",
           "pose": "repouso"
         }
       ],
-      "terminaEm": "a solução da Débora com a linha quatro reescrita e a roda do rodízio ao lado, enquanto quem assiste diz de quem é o café daqui a vinte e nove dias"
+      "terminaEm": "a solução da Débora com a linha quatro reescrita e a roda do rodízio ao lado, enquanto quem assiste diz de quem é o café daqui a vinte e nove dias de trabalho"
     },
     {
       "clipe": "video-17-ideia",
@@ -12554,7 +12554,7 @@
       "clipe": "video-26-ideia-1",
       "aula": 26,
       "titulo": "A pasta que fecha o bloco",
-      "duracaoEstimadaS": 99,
+      "duracaoEstimadaS": 101,
       "elenco": ["helena", "andre", "debora"],
       "figurino": {
         "helena": "helena-aula",
@@ -12651,7 +12651,7 @@
           "pose": "pensar"
         },
         {
-          "ancora": "Contar de cinco em cinco até lá leva cem passos.",
+          "ancora": "Contar de cinco em cinco leva cem passos só para chegar ao quinhentos.",
           "alvo": "conta-do-resto",
           "mecanismo": "troca-estado",
           "detalhe": "Na esquerda, a contagem se alonga para fora do quadro; na direita, 501 = 5 · 100 + 1 e “resto 1 → vermelha”."
@@ -13552,7 +13552,7 @@
       "clipe": "video-28-ideia-1",
       "aula": 28,
       "titulo": "Um ponto no meio ou um canto só",
-      "duracaoEstimadaS": 102,
+      "duracaoEstimadaS": 106,
       "elenco": ["helena", "andre", "debora"],
       "figurino": {
         "helena": "helena-aula",
@@ -13626,33 +13626,33 @@
           "detalhe": "Na metade direita, na mesma altura, o eneágono da Débora com seis diagonais de um canto e sete triângulos; embaixo, (9 − 2) · 180° = 1260°."
         },
         {
-          "ancora": "Num polígono com um canto para dentro, como uma bancada em L, qual dos dois métodos ainda funciona?",
+          "ancora": "Num polígono com cantos para dentro, como uma bancada em U, qual dos dois métodos ainda funciona?",
           "alvo": "dois-metodos",
           "mecanismo": "lugar-vazio",
-          "detalhe": "As duas metades paradas; embaixo, o contorno de uma bancada em L, com o canto para dentro."
+          "detalhe": "As duas metades paradas; embaixo, o contorno de uma bancada em U, com os dois cantos para dentro."
         },
         {
-          "ancora": "Num polígono com um canto para dentro, como uma bancada em L, qual dos dois métodos ainda funciona?",
+          "ancora": "Num polígono com cantos para dentro, como uma bancada em U, qual dos dois métodos ainda funciona?",
           "alvo": "helena",
           "pose": "escuta",
           "expressao": "curiosa",
           "pausaS": 3
         },
         {
-          "ancora": "Num polígono com um canto para dentro, como uma bancada em L, qual dos dois métodos ainda funciona?",
+          "ancora": "Num polígono com cantos para dentro, como uma bancada em U, qual dos dois métodos ainda funciona?",
           "alvo": "andre",
           "pose": "pensar"
         },
         {
-          "ancora": "Num polígono com um canto para dentro, como uma bancada em L, qual dos dois métodos ainda funciona?",
+          "ancora": "Num polígono com cantos para dentro, como uma bancada em U, qual dos dois métodos ainda funciona?",
           "alvo": "debora",
           "pose": "pensar"
         },
         {
-          "ancora": "O ponto do André precisa enxergar todos os cantos, e no L esse ponto não existe.",
+          "ancora": "O ponto do André precisa enxergar todos os cantos, e no U esse ponto não existe: de um braço, não se vê a ponta do outro.",
           "alvo": "eneagono-de-um-canto",
           "mecanismo": "troca-estado",
-          "detalhe": "Na esquerda, o ponto no L com uma linha que sai da figura e um X; na direita, o L dividido em triângulos por diagonais bem escolhidas."
+          "detalhe": "Na esquerda, o ponto num braço do U, com uma linha que sai da figura até a ponta do outro braço e um X; na direita, o U dividido em seis triângulos por diagonais bem escolhidas."
         },
         {
           "ancora": "O ponto no meio é um bom jeito de ver a figura.",
@@ -14731,7 +14731,7 @@
       "clipe": "video-30-conferir",
       "aula": 30,
       "titulo": "Conferir a solução: as duplas do rodízio",
-      "duracaoEstimadaS": 82,
+      "duracaoEstimadaS": 84,
       "elenco": ["helena", "andre", "debora"],
       "figurino": {
         "helena": "helena-aula",
@@ -14806,7 +14806,7 @@
           "ancora": "Ele escreveu em linhas.",
           "alvo": "solucao-em-linhas",
           "mecanismo": "aparecer",
-          "detalhe": "Solução em linhas numeradas, uma de cada vez: 1. “1º da dupla: 5 jeitos.” 2. “Parceiro: 4 jeitos.” 3. “5 · 4 = 20.” 4. “20 duplas diferentes.”"
+          "detalhe": "Solução em linhas numeradas, uma de cada vez: 1. “1º da dupla: 5 jeitos.” 2. “Parceiro: 4 jeitos.” 3. “5 · 4 = 20 duplas.” 4. “A escala tem 20 duplas diferentes.”"
         },
         {
           "ancora": "Pense na dupla do André com um colega: quantas vezes ela entra na conta?",
@@ -28814,7 +28814,7 @@
           "ancora": "Repetindo, cada passo soma f de um mais uma vez.",
           "alvo": "formula-com-legenda",
           "mecanismo": "aparecer",
-          "detalhe": "f(n) = f(n − 1) + f(1) = … = n · f(1); f(6) = 6 × 7 = 42; a legenda: n inteiro positivo; para entradas reais, falta uma hipótese."
+          "detalhe": "f(n) = f(n − 1) + f(1) = … = n · f(1); f(6) = 6 × 7 = 42; a legenda: n inteiro positivo; ao lado, f(½) + f(½) = f(1) ⇒ f(½) = 3,5; para todos os reais, falta uma hipótese."
         },
         {
           "ancora": "Explique em voz alta por que f de n é n vezes f de um, e para quais entradas isso está garantido.",
@@ -29167,7 +29167,7 @@
       "clipe": "video-65-aplicar",
       "aula": 65,
       "titulo": "Andar na reta ou substituir",
-      "duracaoEstimadaS": 119,
+      "duracaoEstimadaS": 120,
       "elenco": ["helena", "andre", "debora"],
       "figurino": {
         "helena": "helena-aula",
@@ -29194,7 +29194,7 @@
           "alvo": "metodo-da-debora"
         },
         {
-          "ancora": "No quadro de decisão, duas torneiras enchem uma caixa-d’água de cento e oitenta litros, com sete e treze litros por minuto.",
+          "ancora": "No quadro, a mesma equação: torneiras de sete e de treze litros por minuto enchem uma caixa de cento e oitenta.",
           "plano": "detalhe",
           "alvo": "quadro-de-decisao"
         },
@@ -29269,18 +29269,18 @@
           "detalhe": "Embaixo da Débora, o rótulo “Mostra o ponto chegando”; embaixo do André, “Qualquer t, de uma vez”."
         },
         {
-          "ancora": "No quadro de decisão, duas torneiras enchem uma caixa-d’água de cento e oitenta litros, com sete e treze litros por minuto.",
+          "ancora": "No quadro, a mesma equação: torneiras de sete e de treze litros por minuto enchem uma caixa de cento e oitenta.",
           "alvo": "quadro-de-decisao",
           "mecanismo": "aparecer",
           "detalhe": "Quadro de decisão. Situação: “Caixa de 180 L; torneiras de 7 e de 13 L por minuto.” Caminhos: “180 ÷ 13, a maior”; “Somar as duas em t minutos”; “Ver o preço da água”. Razão: vazia."
         },
         {
-          "ancora": "No quadro de decisão, duas torneiras enchem uma caixa-d’água de cento e oitenta litros, com sete e treze litros por minuto.",
+          "ancora": "No quadro, a mesma equação: torneiras de sete e de treze litros por minuto enchem uma caixa de cento e oitenta.",
           "alvo": "andre",
           "pose": "pensar"
         },
         {
-          "ancora": "No quadro de decisão, duas torneiras enchem uma caixa-d’água de cento e oitenta litros, com sete e treze litros por minuto.",
+          "ancora": "No quadro, a mesma equação: torneiras de sete e de treze litros por minuto enchem uma caixa de cento e oitenta.",
           "alvo": "debora",
           "pose": "pensar"
         },
@@ -29308,13 +29308,13 @@
           "pose": "pensar"
         },
         {
-          "ancora": "Somar as duas: vinte t igual a cento e oitenta, nove minutos.",
+          "ancora": "Somar as duas, no mesmo t: vinte t igual a cento e oitenta, nove minutos.",
           "alvo": "quadro-de-decisao",
           "mecanismo": "aparecer",
-          "detalhe": "Na área Razão: 7t + 13t = 20t = 180 ⇒ t = 9; “180 ÷ 13” riscado."
+          "detalhe": "Na área Razão: 7t + 13t = 20t = 180 ⇒ t = 9, com “o mesmo t” sob as duas parcelas, como em t + t + 2t = 28; “180 ÷ 13” riscado."
         },
         {
-          "ancora": "Somar as duas: vinte t igual a cento e oitenta, nove minutos.",
+          "ancora": "Somar as duas, no mesmo t: vinte t igual a cento e oitenta, nove minutos.",
           "alvo": "debora",
           "pose": "apontar-d"
         },
@@ -30164,7 +30164,7 @@
           "ancora": "Os quadrados vizinhos: cinco por cinco dá vinte e cinco, e não cobre; seis por seis dá trinta e seis, e cobre.",
           "alvo": "quadro-de-decisao",
           "mecanismo": "aparecer",
-          "detalhe": "Na área Razão: 25 < 28 < 36; lado 6 cobre; “arredondar: 5” riscado."
+          "detalhe": "Na área Razão: 25 < 28 < 36; lado 6 cobre; √28 ≈ 5,29, “arredondar: 5” riscado."
         },
         {
           "ancora": "Os quadrados vizinhos: cinco por cinco dá vinte e cinco, e não cobre; seis por seis dá trinta e seis, e cobre.",

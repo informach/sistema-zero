@@ -53,6 +53,22 @@ describe.each(niveis)('Computação, %s %s', (faixa, nivel) => {
     expect(tela.page.querySelector('main')?.hidden).toBe(true)
   })
 
+  if (faixa !== 'realizador' && faixa !== 'faisca') {
+    test('Para o adulto abre no centro do mapa com a primeira parada expandida', async () => {
+      const tela = await abrir(faixa, nivel)
+      tela.responder({ type: 'janela', qual: 'adult' })
+      await tela.esperar()
+      const janela = tela.page.querySelector('dialog[open]')
+      expect(janela?.classList.contains('kz-janela--larga')).toBe(true)
+      expect(janela?.textContent).toContain('O que cada parada treina')
+      expect(janela?.querySelector('details[open] summary')?.textContent).toBe(
+        `1. ${nomes(tela)[0]}`,
+      )
+      expect(janela?.textContent).not.toMatch(/undefined|NaN/)
+      await tocar(tela, 'close')
+      expect(tela.page.querySelector('dialog[open]')).toBeNull()
+    })
+  }
   test('cancelar a abertura devolve o mapa e permite tentar de novo', async () => {
     const tela = await abrir(faixa, nivel)
     tela.responder({ type: 'jogar', jogo: 0 })

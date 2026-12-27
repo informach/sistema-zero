@@ -24,7 +24,7 @@
 
 **Forma de registro:** Fala, desenho, apontamento ou escrita conforme o objetivo; acesso e pista registrados separadamente.
 
-## Parte 1 · Dois litros e mil e trezentos
+## Parte 1 · Dois litros e mil trezentos e cinquenta
 
 **Clipe:** `video-33-ideia`
 

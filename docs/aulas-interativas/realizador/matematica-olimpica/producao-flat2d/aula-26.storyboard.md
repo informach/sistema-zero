@@ -27,7 +27,7 @@ Duração estimada: 114 s (pela fala, com as pausas) · Elenco: Helena, André �
 
 ## Clipe video-26-ideia-1 · A pasta que fecha o bloco
 
-Duração estimada: 99 s (pela fala, com as pausas) · Elenco: Helena, André, Débora · Cenário: `escritorio-da-debora` · Figurino: Helena `helena-aula`, André `andre`, Débora `debora-trabalho`
+Duração estimada: 101 s (pela fala, com as pausas) · Elenco: Helena, André, Débora · Cenário: `escritorio-da-debora` · Figurino: Helena `helena-aula`, André `andre`, Débora `debora-trabalho`
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -35,7 +35,7 @@ Duração estimada: 99 s (pela fala, com as pausas) · Elenco: Helena, André, D
 | 2 | “O André conta de cinco em cinco nos dedos até chegar a cinquenta e cinco.” | comparacao | Na metade esquerda, a contagem do André: blocos de cinco pastas se acendendo um a um até a nota 55, que cai na cinza. | só a voz da Helena | armário | mostrar o método 1 |
 | 3 | “A Débora divide: cinquenta e cinco é cinco vezes onze, mais zero.” | comparacao | Na metade direita, na mesma altura: 55 = 5 · 11 + 0 e “resto 0 → a última cor, cinza”. | só a voz da Helena | contagem do André | mostrar o método 2 |
 | 4 | “E a nota quinhentos e um?” | comparacao | As duas metades paradas; embaixo, “nota 501?”. **pausa de 3 s** | Helena `escuta` (curiosa); André `pensar`; Débora `pensar` | tudo | testar o alcance |
-| 5 | “Contar de cinco em cinco até lá leva cem passos.” | comparacao | Na esquerda, a contagem se alonga para fora do quadro; na direita, 501 = 5 · 100 + 1 e “resto 1 → vermelha”. | só a voz da Helena | metades | mostrar o alcance |
+| 5 | “Contar de cinco em cinco leva cem passos só para chegar ao quinhentos.” | comparacao | Na esquerda, a contagem se alonga para fora do quadro; na direita, 501 = 5 · 100 + 1 e “resto 1 → vermelha”. | só a voz da Helena | metades | mostrar o alcance |
 | 6 | “A contagem mostra cada bloco e não erra, mas cresce com a posição.” | comparacao | Embaixo da esquerda, o rótulo “Mostra cada bloco”; embaixo da direita, “Chega direto, se o padrão começa no 1”. | Helena `apresentar` (atencao); André `repouso`; Débora `repouso` | os dois métodos | comparar os métodos |
 | 7 | “Agora é a sua vez.” | medio (fusao) | Fusão para o palco do jogo da aula 26; o cartão do plano aparece à direita com quatro linhas, acesas uma de cada vez: “O bloco”, “Pular blocos”, “A sobra”, “Mesmo símbolo”. | Helena `apresentar` (curiosa) | palco | ponte |
 | 8 | “Estrela, círculo, quadrado, e a pergunta é a posição vinte e cinco.” | conjunto | Visual do jogo: a fila com estrela, círculo, quadrado repetidos, o cartão da posição 25 coberto ao longe e a régua até o 30. | Helena `apontar-d` (atencao) | fila | apresentar o caso |

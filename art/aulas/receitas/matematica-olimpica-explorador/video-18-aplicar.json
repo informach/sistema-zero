@@ -1,0 +1,1762 @@
+{
+  "versao": 1,
+  "cenario": "clube-sala",
+  "esperaViva": true,
+  "atores": [
+    {
+      "id": "helena",
+      "x": 229,
+      "y": 147,
+      "escala": 1.14
+    },
+    {
+      "id": "dede-crianca",
+      "x": 1654,
+      "y": 198,
+      "escala": 1.13,
+      "de": "o dedé também"
+    }
+  ],
+  "pecas": [
+    {
+      "arte": "clube-detetive-retangulos-lembrar",
+      "id": "lembrar",
+      "x": 685,
+      "y": 326,
+      "escala": 1,
+      "de": "a gente contou",
+      "ate": "o dedé também",
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-retangulos-coelho",
+      "id": "coelho",
+      "x": 865,
+      "y": 369,
+      "escala": 0.85,
+      "de": "a gente contou",
+      "ate": "o dedé também"
+    },
+    {
+      "arte": "clube-detetive-retangulos-volta",
+      "id": "volta",
+      "x": 870.5,
+      "y": 740,
+      "escala": 1,
+      "de": "por fora para",
+      "ate": "o dedé também"
+    },
+    {
+      "arte": "clube-detetive-retangulos-oito",
+      "id": "oito",
+      "x": 471,
+      "y": 305,
+      "escala": 1,
+      "de": "com oito",
+      "ate": "eu guardo",
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-retangulos-oito-lado-0",
+      "id": "oito-lado-0",
+      "x": 471,
+      "y": 305,
+      "escala": 1,
+      "de": "ele montou",
+      "ate": "eu guardo",
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-retangulos-oito-lado-1",
+      "id": "oito-lado-1",
+      "x": 471,
+      "y": 305,
+      "escala": 1,
+      "de": {
+        "fala": "ele montou",
+        "offset": 0.71,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": "eu guardo",
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-retangulos-oito-lado-2",
+      "id": "oito-lado-2",
+      "x": 471,
+      "y": 305,
+      "escala": 1,
+      "de": {
+        "fala": "ele montou",
+        "offset": 0.99,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": "eu guardo",
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-retangulos-oito-lado-3",
+      "id": "oito-lado-3",
+      "x": 471,
+      "y": 305,
+      "escala": 1,
+      "de": "e contou",
+      "ate": "eu guardo",
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-retangulos-primeiro",
+      "id": "primeiro",
+      "x": 1345.5,
+      "y": 318,
+      "escala": 1,
+      "de": "dezoito pedaços",
+      "ate": "eu guardo"
+    },
+    {
+      "arte": "clube-detetive-retangulos-quatro",
+      "id": "quatro",
+      "x": 674,
+      "y": 536,
+      "escala": 1,
+      "de": "duas filas de quatro",
+      "ate": "eu guardo",
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-retangulos-quatro-lado-0",
+      "id": "quatro-lado-0",
+      "x": 674,
+      "y": 536,
+      "escala": 1,
+      "de": "em volta doze",
+      "ate": "eu guardo",
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-retangulos-quatro-lado-1",
+      "id": "quatro-lado-1",
+      "x": 674,
+      "y": 536,
+      "escala": 1,
+      "de": {
+        "fala": "em volta doze",
+        "offset": 0.25,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": "eu guardo",
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-retangulos-quatro-lado-2",
+      "id": "quatro-lado-2",
+      "x": 674,
+      "y": 536,
+      "escala": 1,
+      "de": {
+        "fala": "em volta doze",
+        "offset": 0.54,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": "eu guardo",
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-retangulos-quatro-lado-3",
+      "id": "quatro-lado-3",
+      "x": 674,
+      "y": 536,
+      "escala": 1,
+      "de": {
+        "fala": "em volta doze",
+        "offset": 0.83,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": "eu guardo",
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-retangulos-segundo",
+      "id": "segundo",
+      "x": 1345.5,
+      "y": 600,
+      "escala": 1,
+      "de": "doze pedaços",
+      "ate": "eu guardo",
+      "pulsar": ["doze é menos"]
+    },
+    {
+      "arte": "clube-detetive-retangulos-tabela",
+      "id": "tabela",
+      "x": 456,
+      "y": 277,
+      "escala": 1,
+      "de": "eu guardo",
+      "ate": "no jogo"
+    },
+    {
+      "arte": "clube-detetive-retangulos-base",
+      "id": "base",
+      "x": 384,
+      "y": 264,
+      "escala": 1,
+      "de": "no jogo",
+      "ate": "um quadrado também",
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-retangulos-jogo",
+      "id": "jogo",
+      "x": 384,
+      "y": 264,
+      "escala": 1,
+      "de": "no jogo",
+      "ate": {
+        "fala": "toque em guardar a linha",
+        "offset": 0.64,
+        "vez": 1,
+        "fim": false
+      },
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-retangulos-guardou",
+      "id": "guardou",
+      "x": 384,
+      "y": 264,
+      "escala": 1,
+      "de": {
+        "fala": "toque em guardar a linha",
+        "offset": 0.64,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": {
+        "fala": "toque no mais",
+        "offset": 0.72,
+        "vez": 1,
+        "fim": false
+      },
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-retangulos-mudou",
+      "id": "mudou",
+      "x": 384,
+      "y": 264,
+      "escala": 1,
+      "de": {
+        "fala": "toque no mais",
+        "offset": 0.72,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": {
+        "fala": "toque em guardar de novo",
+        "offset": 0.78,
+        "vez": 1,
+        "fim": false
+      },
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-retangulos-guardou-dois",
+      "id": "guardou-dois",
+      "x": 384,
+      "y": 264,
+      "escala": 1,
+      "de": {
+        "fala": "toque em guardar de novo",
+        "offset": 0.78,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": {
+        "fala": "para mudar as linhas",
+        "offset": 0.07,
+        "vez": 1,
+        "fim": false
+      },
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-retangulos-tres-linhas",
+      "id": "tres-linhas",
+      "x": 384,
+      "y": 264,
+      "escala": 1,
+      "de": {
+        "fala": "para mudar as linhas",
+        "offset": 0.07,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": {
+        "fala": "para mudar as linhas",
+        "offset": 0.82,
+        "vez": 1,
+        "fim": false
+      },
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-retangulos-quatro-linhas",
+      "id": "quatro-linhas",
+      "x": 384,
+      "y": 264,
+      "escala": 1,
+      "de": {
+        "fala": "para mudar as linhas",
+        "offset": 0.82,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": {
+        "fala": "olhe o que",
+        "offset": 0.76,
+        "vez": 1,
+        "fim": false
+      },
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-retangulos-sobra",
+      "id": "sobra",
+      "x": 384,
+      "y": 264,
+      "escala": 1,
+      "de": {
+        "fala": "olhe o que",
+        "offset": 0.76,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": {
+        "fala": "só virou",
+        "offset": 0.28,
+        "vez": 1,
+        "fim": false
+      },
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-retangulos-girou",
+      "id": "girou",
+      "x": 384,
+      "y": 264,
+      "escala": 1,
+      "de": {
+        "fala": "só virou",
+        "offset": 0.28,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": "na outra rodada",
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-retangulos-dezesseis",
+      "id": "dezesseis",
+      "x": 384,
+      "y": 264,
+      "escala": 1,
+      "de": "na outra rodada",
+      "ate": "um quadrado também",
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-retangulos-sobra-um",
+      "id": "sobra-um",
+      "x": 384,
+      "y": 264,
+      "escala": 1,
+      "de": "e se sobrar",
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-dedo",
+      "id": "salvar",
+      "x": 834,
+      "y": 328,
+      "escala": 1,
+      "de": "toque em guardar a linha",
+      "ate": {
+        "fala": "a linha amarela",
+        "offset": 0.1,
+        "vez": 1,
+        "fim": false
+      },
+      "frente": true,
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-dedo",
+      "id": "numero",
+      "x": 1378,
+      "y": 412,
+      "escala": 1,
+      "de": "o número na lista",
+      "ate": "toque no mais",
+      "frente": true,
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-dedo",
+      "id": "mais",
+      "x": 662,
+      "y": 328,
+      "escala": 1,
+      "de": "toque no mais",
+      "ate": "agora são duas",
+      "frente": true,
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-dedo",
+      "id": "salvar-dois",
+      "x": 834,
+      "y": 328,
+      "escala": 1,
+      "de": "toque em guardar de novo",
+      "ate": "a lista tem",
+      "frente": true,
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-retangulos-um-borda-0",
+      "id": "um-borda-0",
+      "x": 423,
+      "y": 542,
+      "escala": 1,
+      "de": {
+        "fala": "toque em guardar a linha",
+        "offset": 0.735,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": {
+        "fala": "toque em guardar a linha",
+        "offset": 3.7100000000000004,
+        "vez": 1,
+        "fim": false
+      },
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-retangulos-um-borda-1",
+      "id": "um-borda-1",
+      "x": 469,
+      "y": 542,
+      "escala": 1,
+      "de": {
+        "fala": "toque em guardar a linha",
+        "offset": 0.8300000000000001,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": {
+        "fala": "toque em guardar a linha",
+        "offset": 3.7100000000000004,
+        "vez": 1,
+        "fim": false
+      },
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-retangulos-um-borda-2",
+      "id": "um-borda-2",
+      "x": 515,
+      "y": 542,
+      "escala": 1,
+      "de": {
+        "fala": "toque em guardar a linha",
+        "offset": 0.925,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": {
+        "fala": "toque em guardar a linha",
+        "offset": 3.7100000000000004,
+        "vez": 1,
+        "fim": false
+      },
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-retangulos-um-borda-3",
+      "id": "um-borda-3",
+      "x": 561,
+      "y": 542,
+      "escala": 1,
+      "de": {
+        "fala": "toque em guardar a linha",
+        "offset": 1.02,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": {
+        "fala": "toque em guardar a linha",
+        "offset": 3.7100000000000004,
+        "vez": 1,
+        "fim": false
+      },
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-retangulos-um-borda-4",
+      "id": "um-borda-4",
+      "x": 607,
+      "y": 542,
+      "escala": 1,
+      "de": {
+        "fala": "toque em guardar a linha",
+        "offset": 1.115,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": {
+        "fala": "toque em guardar a linha",
+        "offset": 3.7100000000000004,
+        "vez": 1,
+        "fim": false
+      },
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-retangulos-um-borda-5",
+      "id": "um-borda-5",
+      "x": 653,
+      "y": 542,
+      "escala": 1,
+      "de": {
+        "fala": "toque em guardar a linha",
+        "offset": 1.21,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": {
+        "fala": "toque em guardar a linha",
+        "offset": 3.7100000000000004,
+        "vez": 1,
+        "fim": false
+      },
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-retangulos-um-borda-6",
+      "id": "um-borda-6",
+      "x": 699,
+      "y": 542,
+      "escala": 1,
+      "de": {
+        "fala": "toque em guardar a linha",
+        "offset": 1.3050000000000002,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": {
+        "fala": "toque em guardar a linha",
+        "offset": 3.7100000000000004,
+        "vez": 1,
+        "fim": false
+      },
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-retangulos-um-borda-7",
+      "id": "um-borda-7",
+      "x": 745,
+      "y": 542,
+      "escala": 1,
+      "de": {
+        "fala": "toque em guardar a linha",
+        "offset": 1.4,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": {
+        "fala": "toque em guardar a linha",
+        "offset": 3.7100000000000004,
+        "vez": 1,
+        "fim": false
+      },
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-retangulos-um-borda-8",
+      "id": "um-borda-8",
+      "x": 791,
+      "y": 542,
+      "escala": 1,
+      "de": {
+        "fala": "toque em guardar a linha",
+        "offset": 1.495,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": {
+        "fala": "toque em guardar a linha",
+        "offset": 3.7100000000000004,
+        "vez": 1,
+        "fim": false
+      },
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-retangulos-um-borda-9",
+      "id": "um-borda-9",
+      "x": 837,
+      "y": 542,
+      "escala": 1,
+      "de": {
+        "fala": "toque em guardar a linha",
+        "offset": 1.5899999999999999,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": {
+        "fala": "toque em guardar a linha",
+        "offset": 3.7100000000000004,
+        "vez": 1,
+        "fim": false
+      },
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-retangulos-um-borda-10",
+      "id": "um-borda-10",
+      "x": 883,
+      "y": 542,
+      "escala": 1,
+      "de": {
+        "fala": "toque em guardar a linha",
+        "offset": 1.685,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": {
+        "fala": "toque em guardar a linha",
+        "offset": 3.7100000000000004,
+        "vez": 1,
+        "fim": false
+      },
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-retangulos-um-borda-11",
+      "id": "um-borda-11",
+      "x": 929,
+      "y": 542,
+      "escala": 1,
+      "de": {
+        "fala": "toque em guardar a linha",
+        "offset": 1.7800000000000002,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": {
+        "fala": "toque em guardar a linha",
+        "offset": 3.7100000000000004,
+        "vez": 1,
+        "fim": false
+      },
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-retangulos-um-borda-12",
+      "id": "um-borda-12",
+      "x": 975,
+      "y": 542,
+      "escala": 1,
+      "de": {
+        "fala": "toque em guardar a linha",
+        "offset": 1.875,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": {
+        "fala": "toque em guardar a linha",
+        "offset": 3.7100000000000004,
+        "vez": 1,
+        "fim": false
+      },
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-retangulos-um-borda-13",
+      "id": "um-borda-13",
+      "x": 929,
+      "y": 588,
+      "escala": 1,
+      "de": {
+        "fala": "toque em guardar a linha",
+        "offset": 1.9700000000000002,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": {
+        "fala": "toque em guardar a linha",
+        "offset": 3.7100000000000004,
+        "vez": 1,
+        "fim": false
+      },
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-retangulos-um-borda-14",
+      "id": "um-borda-14",
+      "x": 883,
+      "y": 588,
+      "escala": 1,
+      "de": {
+        "fala": "toque em guardar a linha",
+        "offset": 2.065,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": {
+        "fala": "toque em guardar a linha",
+        "offset": 3.7100000000000004,
+        "vez": 1,
+        "fim": false
+      },
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-retangulos-um-borda-15",
+      "id": "um-borda-15",
+      "x": 837,
+      "y": 588,
+      "escala": 1,
+      "de": {
+        "fala": "toque em guardar a linha",
+        "offset": 2.16,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": {
+        "fala": "toque em guardar a linha",
+        "offset": 3.7100000000000004,
+        "vez": 1,
+        "fim": false
+      },
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-retangulos-um-borda-16",
+      "id": "um-borda-16",
+      "x": 791,
+      "y": 588,
+      "escala": 1,
+      "de": {
+        "fala": "toque em guardar a linha",
+        "offset": 2.255,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": {
+        "fala": "toque em guardar a linha",
+        "offset": 3.7100000000000004,
+        "vez": 1,
+        "fim": false
+      },
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-retangulos-um-borda-17",
+      "id": "um-borda-17",
+      "x": 745,
+      "y": 588,
+      "escala": 1,
+      "de": {
+        "fala": "toque em guardar a linha",
+        "offset": 2.35,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": {
+        "fala": "toque em guardar a linha",
+        "offset": 3.7100000000000004,
+        "vez": 1,
+        "fim": false
+      },
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-retangulos-um-borda-18",
+      "id": "um-borda-18",
+      "x": 699,
+      "y": 588,
+      "escala": 1,
+      "de": {
+        "fala": "toque em guardar a linha",
+        "offset": 2.445,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": {
+        "fala": "toque em guardar a linha",
+        "offset": 3.7100000000000004,
+        "vez": 1,
+        "fim": false
+      },
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-retangulos-um-borda-19",
+      "id": "um-borda-19",
+      "x": 653,
+      "y": 588,
+      "escala": 1,
+      "de": {
+        "fala": "toque em guardar a linha",
+        "offset": 2.54,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": {
+        "fala": "toque em guardar a linha",
+        "offset": 3.7100000000000004,
+        "vez": 1,
+        "fim": false
+      },
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-retangulos-um-borda-20",
+      "id": "um-borda-20",
+      "x": 607,
+      "y": 588,
+      "escala": 1,
+      "de": {
+        "fala": "toque em guardar a linha",
+        "offset": 2.6350000000000002,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": {
+        "fala": "toque em guardar a linha",
+        "offset": 3.7100000000000004,
+        "vez": 1,
+        "fim": false
+      },
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-retangulos-um-borda-21",
+      "id": "um-borda-21",
+      "x": 561,
+      "y": 588,
+      "escala": 1,
+      "de": {
+        "fala": "toque em guardar a linha",
+        "offset": 2.73,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": {
+        "fala": "toque em guardar a linha",
+        "offset": 3.7100000000000004,
+        "vez": 1,
+        "fim": false
+      },
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-retangulos-um-borda-22",
+      "id": "um-borda-22",
+      "x": 515,
+      "y": 588,
+      "escala": 1,
+      "de": {
+        "fala": "toque em guardar a linha",
+        "offset": 2.825,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": {
+        "fala": "toque em guardar a linha",
+        "offset": 3.7100000000000004,
+        "vez": 1,
+        "fim": false
+      },
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-retangulos-um-borda-23",
+      "id": "um-borda-23",
+      "x": 469,
+      "y": 588,
+      "escala": 1,
+      "de": {
+        "fala": "toque em guardar a linha",
+        "offset": 2.9200000000000004,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": {
+        "fala": "toque em guardar a linha",
+        "offset": 3.7100000000000004,
+        "vez": 1,
+        "fim": false
+      },
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-retangulos-um-borda-24",
+      "id": "um-borda-24",
+      "x": 423,
+      "y": 588,
+      "escala": 1,
+      "de": {
+        "fala": "toque em guardar a linha",
+        "offset": 3.015,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": {
+        "fala": "toque em guardar a linha",
+        "offset": 3.7100000000000004,
+        "vez": 1,
+        "fim": false
+      },
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-retangulos-um-borda-25",
+      "id": "um-borda-25",
+      "x": 423,
+      "y": 542,
+      "escala": 1,
+      "de": {
+        "fala": "toque em guardar a linha",
+        "offset": 3.1100000000000003,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": {
+        "fala": "toque em guardar a linha",
+        "offset": 3.7100000000000004,
+        "vez": 1,
+        "fim": false
+      },
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-retangulos-dois-borda-0",
+      "id": "dois-borda-0",
+      "x": 561,
+      "y": 519,
+      "escala": 1,
+      "de": {
+        "fala": "toque em guardar de novo",
+        "offset": 0.875,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": {
+        "fala": "toque em guardar de novo",
+        "offset": 2.9,
+        "vez": 1,
+        "fim": false
+      },
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-retangulos-dois-borda-1",
+      "id": "dois-borda-1",
+      "x": 607,
+      "y": 519,
+      "escala": 1,
+      "de": {
+        "fala": "toque em guardar de novo",
+        "offset": 0.97,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": {
+        "fala": "toque em guardar de novo",
+        "offset": 2.9,
+        "vez": 1,
+        "fim": false
+      },
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-retangulos-dois-borda-2",
+      "id": "dois-borda-2",
+      "x": 653,
+      "y": 519,
+      "escala": 1,
+      "de": {
+        "fala": "toque em guardar de novo",
+        "offset": 1.065,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": {
+        "fala": "toque em guardar de novo",
+        "offset": 2.9,
+        "vez": 1,
+        "fim": false
+      },
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-retangulos-dois-borda-3",
+      "id": "dois-borda-3",
+      "x": 699,
+      "y": 519,
+      "escala": 1,
+      "de": {
+        "fala": "toque em guardar de novo",
+        "offset": 1.1600000000000001,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": {
+        "fala": "toque em guardar de novo",
+        "offset": 2.9,
+        "vez": 1,
+        "fim": false
+      },
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-retangulos-dois-borda-4",
+      "id": "dois-borda-4",
+      "x": 745,
+      "y": 519,
+      "escala": 1,
+      "de": {
+        "fala": "toque em guardar de novo",
+        "offset": 1.255,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": {
+        "fala": "toque em guardar de novo",
+        "offset": 2.9,
+        "vez": 1,
+        "fim": false
+      },
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-retangulos-dois-borda-5",
+      "id": "dois-borda-5",
+      "x": 791,
+      "y": 519,
+      "escala": 1,
+      "de": {
+        "fala": "toque em guardar de novo",
+        "offset": 1.35,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": {
+        "fala": "toque em guardar de novo",
+        "offset": 2.9,
+        "vez": 1,
+        "fim": false
+      },
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-retangulos-dois-borda-6",
+      "id": "dois-borda-6",
+      "x": 837,
+      "y": 519,
+      "escala": 1,
+      "de": {
+        "fala": "toque em guardar de novo",
+        "offset": 1.445,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": {
+        "fala": "toque em guardar de novo",
+        "offset": 2.9,
+        "vez": 1,
+        "fim": false
+      },
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-retangulos-dois-borda-7",
+      "id": "dois-borda-7",
+      "x": 837,
+      "y": 565,
+      "escala": 1,
+      "de": {
+        "fala": "toque em guardar de novo",
+        "offset": 1.54,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": {
+        "fala": "toque em guardar de novo",
+        "offset": 2.9,
+        "vez": 1,
+        "fim": false
+      },
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-retangulos-dois-borda-8",
+      "id": "dois-borda-8",
+      "x": 791,
+      "y": 611,
+      "escala": 1,
+      "de": {
+        "fala": "toque em guardar de novo",
+        "offset": 1.635,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": {
+        "fala": "toque em guardar de novo",
+        "offset": 2.9,
+        "vez": 1,
+        "fim": false
+      },
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-retangulos-dois-borda-9",
+      "id": "dois-borda-9",
+      "x": 745,
+      "y": 611,
+      "escala": 1,
+      "de": {
+        "fala": "toque em guardar de novo",
+        "offset": 1.73,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": {
+        "fala": "toque em guardar de novo",
+        "offset": 2.9,
+        "vez": 1,
+        "fim": false
+      },
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-retangulos-dois-borda-10",
+      "id": "dois-borda-10",
+      "x": 699,
+      "y": 611,
+      "escala": 1,
+      "de": {
+        "fala": "toque em guardar de novo",
+        "offset": 1.825,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": {
+        "fala": "toque em guardar de novo",
+        "offset": 2.9,
+        "vez": 1,
+        "fim": false
+      },
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-retangulos-dois-borda-11",
+      "id": "dois-borda-11",
+      "x": 653,
+      "y": 611,
+      "escala": 1,
+      "de": {
+        "fala": "toque em guardar de novo",
+        "offset": 1.9200000000000002,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": {
+        "fala": "toque em guardar de novo",
+        "offset": 2.9,
+        "vez": 1,
+        "fim": false
+      },
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-retangulos-dois-borda-12",
+      "id": "dois-borda-12",
+      "x": 607,
+      "y": 611,
+      "escala": 1,
+      "de": {
+        "fala": "toque em guardar de novo",
+        "offset": 2.015,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": {
+        "fala": "toque em guardar de novo",
+        "offset": 2.9,
+        "vez": 1,
+        "fim": false
+      },
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-retangulos-dois-borda-13",
+      "id": "dois-borda-13",
+      "x": 561,
+      "y": 611,
+      "escala": 1,
+      "de": {
+        "fala": "toque em guardar de novo",
+        "offset": 2.1100000000000003,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": {
+        "fala": "toque em guardar de novo",
+        "offset": 2.9,
+        "vez": 1,
+        "fim": false
+      },
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-retangulos-dois-borda-14",
+      "id": "dois-borda-14",
+      "x": 561,
+      "y": 565,
+      "escala": 1,
+      "de": {
+        "fala": "toque em guardar de novo",
+        "offset": 2.205,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": {
+        "fala": "toque em guardar de novo",
+        "offset": 2.9,
+        "vez": 1,
+        "fim": false
+      },
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-retangulos-dois-borda-15",
+      "id": "dois-borda-15",
+      "x": 561,
+      "y": 519,
+      "escala": 1,
+      "de": {
+        "fala": "toque em guardar de novo",
+        "offset": 2.3,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": {
+        "fala": "toque em guardar de novo",
+        "offset": 2.9,
+        "vez": 1,
+        "fim": false
+      },
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-dedo",
+      "id": "indica-mais",
+      "x": 662,
+      "y": 328,
+      "escala": 1,
+      "de": "use o mais",
+      "ate": "ou o menos",
+      "frente": true,
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-dedo",
+      "id": "indica-menos",
+      "x": 482,
+      "y": 328,
+      "escala": 1,
+      "de": "ou o menos",
+      "ate": {
+        "fala": "para mudar as linhas",
+        "offset": -0.32,
+        "vez": 1,
+        "fim": false
+      },
+      "frente": true,
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-dedo",
+      "id": "linhas-0",
+      "x": 662,
+      "y": 328,
+      "escala": 1,
+      "de": {
+        "fala": "para mudar as linhas",
+        "offset": -0.15,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": {
+        "fala": "para mudar as linhas",
+        "offset": 0.36,
+        "vez": 1,
+        "fim": false
+      },
+      "frente": true,
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-dedo",
+      "id": "linhas-1",
+      "x": 662,
+      "y": 328,
+      "escala": 1,
+      "de": {
+        "fala": "para mudar as linhas",
+        "offset": 0.6,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": {
+        "fala": "para mudar as linhas",
+        "offset": 1.1099999999999999,
+        "vez": 1,
+        "fim": false
+      },
+      "frente": true,
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-dedo",
+      "id": "linhas-2",
+      "x": 662,
+      "y": 328,
+      "escala": 1,
+      "de": {
+        "fala": "olhe o que",
+        "offset": 0.54,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": {
+        "fala": "olhe o que",
+        "offset": 1.05,
+        "vez": 1,
+        "fim": false
+      },
+      "frente": true,
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-dedo",
+      "id": "linhas-3",
+      "x": 662,
+      "y": 328,
+      "escala": 1,
+      "de": {
+        "fala": "só virou",
+        "offset": 0.060000000000000026,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": {
+        "fala": "só virou",
+        "offset": 0.5700000000000001,
+        "vez": 1,
+        "fim": false
+      },
+      "frente": true,
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-dedo",
+      "id": "sobraram",
+      "x": 704,
+      "y": 546,
+      "escala": 1,
+      "de": "sobraram dois",
+      "ate": "esse não vale",
+      "frente": true,
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-dedo",
+      "id": "mesmo",
+      "x": 1090,
+      "y": 546,
+      "escala": 1,
+      "de": "ele não entra",
+      "ate": "quando tiver",
+      "frente": true,
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-retangulos-lista",
+      "id": "lista",
+      "x": 1358,
+      "y": 319,
+      "escala": 1,
+      "de": "compare os números",
+      "ate": "na outra rodada"
+    },
+    {
+      "arte": "clube-detetive-retangulos-total",
+      "id": "total",
+      "x": 1041,
+      "y": 278,
+      "escala": 1,
+      "de": "quando tiver",
+      "ate": "compare os números"
+    },
+    {
+      "arte": "clube-detetive-retangulos-exemplo",
+      "id": "exemplo",
+      "x": 753,
+      "y": 328,
+      "escala": 1,
+      "de": "um quadrado também",
+      "ate": "e se sobrar"
+    },
+    {
+      "arte": "clube-detetive-dedo",
+      "id": "um-fora",
+      "x": 744,
+      "y": 555,
+      "escala": 1,
+      "de": "e se sobrar",
+      "ate": "dá para guardar",
+      "frente": true,
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-retangulos-trocar",
+      "id": "trocar",
+      "x": 496,
+      "y": 274,
+      "escala": 1,
+      "de": "mude as linhas até",
+      "ate": "guarde os três"
+    },
+    {
+      "arte": "clube-detetive-retangulos-fechar",
+      "id": "fechar",
+      "x": 1042,
+      "y": 277,
+      "escala": 1,
+      "de": "guarde os três"
+    }
+  ],
+  "camera": [
+    {
+      "alvo": "helena",
+      "plano": "medio-da-professora",
+      "zoom": 2.22,
+      "centroX": 951,
+      "centroY": 307,
+      "entradaS": 0,
+      "saidaS": 0,
+      "ate": "a gente contou",
+      "compor": [
+        {
+          "ids": ["helena"],
+          "dx": 722,
+          "dy": -66,
+          "escala": 1
+        }
+      ]
+    },
+    {
+      "alvo": "tabela",
+      "plano": "detalhe",
+      "zoom": 1.51,
+      "centroX": 960,
+      "centroY": 540,
+      "entradaS": 0,
+      "saidaS": 0,
+      "de": "eu guardo",
+      "ate": "no jogo",
+      "compor": [
+        {
+          "ids": ["helena", "dede-crianca"],
+          "ocultar": true,
+          "firme": true
+        }
+      ]
+    },
+    {
+      "alvo": "base",
+      "plano": "detalhe",
+      "zoom": 1.48,
+      "centroX": 960,
+      "centroY": 540,
+      "entradaS": 0,
+      "saidaS": 0,
+      "de": "no jogo",
+      "ate": "um quadrado também",
+      "compor": [
+        {
+          "ids": ["helena", "dede-crianca"],
+          "ocultar": true,
+          "firme": true
+        }
+      ]
+    },
+    {
+      "alvo": "sobra-um",
+      "plano": "detalhe",
+      "zoom": 1.4,
+      "centroX": 960,
+      "centroY": 540,
+      "entradaS": 0,
+      "saidaS": 0,
+      "de": "e se sobrar",
+      "compor": [
+        {
+          "ids": ["helena", "dede-crianca"],
+          "ocultar": true,
+          "firme": true
+        }
+      ]
+    }
+  ],
+  "gestos": [
+    {
+      "ator": "helena",
+      "em": "a gente contou",
+      "pose": "apresentar",
+      "segundos": 3.73,
+      "alvo": "lembrar"
+    },
+    {
+      "ator": "dede-crianca",
+      "em": "achei",
+      "pose": "apresentar",
+      "segundos": 2.72,
+      "alvo": "primeiro"
+    },
+    {
+      "ator": "helena",
+      "em": "será que existe",
+      "pose": "escuta",
+      "segundos": 4.52,
+      "junto": true
+    },
+    {
+      "ator": "dede-crianca",
+      "em": {
+        "fala": "será que existe",
+        "offset": 0.36,
+        "vez": 1,
+        "fim": false
+      },
+      "pose": "pensar",
+      "segundos": 3.67,
+      "junto": true
+    },
+    {
+      "ator": "dede-crianca",
+      "em": "não era a",
+      "pose": "comemorar",
+      "segundos": 1.41
+    },
+    {
+      "ator": "helena",
+      "em": "um quadrado também",
+      "pose": "apresentar",
+      "segundos": 2.8,
+      "alvo": "exemplo"
+    },
+    {
+      "ator": "dede-crianca",
+      "em": "quatro lados",
+      "pose": "pensar",
+      "segundos": 1.27
+    }
+  ],
+  "situacoes": [
+    {
+      "acao": "Retomar a volta do coelho.",
+      "ilustracao": "lembrar"
+    },
+    {
+      "acao": "O Dedé conta dezoito.",
+      "ilustracao": "oito"
+    },
+    {
+      "acao": "Ele testa uma segunda forma.",
+      "ilustracao": "quatro"
+    },
+    {
+      "acao": "Comparar as duas voltas.",
+      "ilustracao": "tabela"
+    },
+    {
+      "acao": "Localizar Guardar.",
+      "ilustracao": "jogo"
+    },
+    {
+      "acao": "Acompanhar o amarelo até fechar o contorno.",
+      "ilustracao": "guardou"
+    },
+    {
+      "acao": "O botão mais muda as linhas.",
+      "ilustracao": "mudou"
+    },
+    {
+      "acao": "Restam duas peças fora.",
+      "ilustracao": "sobra"
+    },
+    {
+      "acao": "Não duplicar a mesma forma.",
+      "ilustracao": "girou"
+    },
+    {
+      "acao": "Reconhecer o quadrado.",
+      "ilustracao": "exemplo"
+    },
+    {
+      "acao": "Decidir o que fazer quando sobra um quadradinho.",
+      "ilustracao": "sobra-um"
+    }
+  ],
+  "dialogos": [
+    {
+      "ator": "dede-crianca",
+      "fala": "Achei, esse é o meu cercadinho!",
+      "tomada": "fala-dede-exp-mat-18",
+      "retiming": [
+        [0, 0],
+        [1.23, 0.03],
+        [1.3, 1.18],
+        [1.45, 1.48],
+        [1.48, 1.56],
+        [1.52, 1.65],
+        [1.68, 1.89],
+        [2.06, 2.77],
+        [3.04, 3.04]
+      ]
+    }
+  ],
+  "som": {
+    "ambiente": "jardim",
+    "volume": 0.38,
+    "efeitos": [
+      {
+        "em": {
+          "fala": "toque em guardar a linha",
+          "offset": 0.64,
+          "vez": 1,
+          "fim": false
+        },
+        "efeito": "madeira",
+        "volume": 0.105
+      },
+      {
+        "em": {
+          "fala": "toque no mais",
+          "offset": 0.72,
+          "vez": 1,
+          "fim": false
+        },
+        "efeito": "madeira",
+        "volume": 0.105
+      },
+      {
+        "em": {
+          "fala": "toque em guardar de novo",
+          "offset": 0.78,
+          "vez": 1,
+          "fim": false
+        },
+        "efeito": "madeira",
+        "volume": 0.105
+      },
+      {
+        "em": {
+          "fala": "para mudar as linhas",
+          "offset": 0.07,
+          "vez": 1,
+          "fim": false
+        },
+        "efeito": "madeira",
+        "volume": 0.072
+      },
+      {
+        "em": {
+          "fala": "para mudar as linhas",
+          "offset": 0.82,
+          "vez": 1,
+          "fim": false
+        },
+        "efeito": "madeira",
+        "volume": 0.072
+      },
+      {
+        "em": {
+          "fala": "olhe o que",
+          "offset": 0.76,
+          "vez": 1,
+          "fim": false
+        },
+        "efeito": "madeira",
+        "volume": 0.072
+      },
+      {
+        "em": {
+          "fala": "só virou",
+          "offset": 0.28,
+          "vez": 1,
+          "fim": false
+        },
+        "efeito": "madeira",
+        "volume": 0.072
+      }
+    ]
+  },
+  "tratamentoVoz": {
+    "sha256": "8f729913b2c1ae115ccea832e151ada37f7f707ef2fd6158b49081f16b96dd6d",
+    "tempos": [
+      [16.47, 16.47],
+      [16.94, 16.75],
+      [17.53, 17.53],
+      [18.49, 18.32],
+      [18.93, 19.22],
+      [19.01, 19.65],
+      [19.05, 19.76],
+      [19.46, 19.77],
+      [20.21, 20.21],
+      [21.17, 21.32],
+      [21.8, 21.8],
+      [32.72, 32.72],
+      [33.2, 33.09],
+      [33.48, 33.12],
+      [33.55, 33.54],
+      [35.46, 35.59],
+      [35.7, 35.61],
+      [36.05, 36.05],
+      [41.71, 41.6],
+      [41.99, 41.99],
+      [42.42, 42.55],
+      [43.12, 43.12],
+      [60.84, 60.84],
+      [61.46, 61.2],
+      [61.62, 61.62],
+      [84.35, 84.4],
+      [84.36, 84.79],
+      [84.42, 85.06],
+      [85.12, 85.12],
+      [87.47, 87.55],
+      [87.88, 87.88]
+    ]
+  }
+}

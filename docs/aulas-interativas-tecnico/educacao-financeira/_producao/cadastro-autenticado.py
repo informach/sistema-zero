@@ -86,7 +86,7 @@ def run(context,action):
             receipt=CACHE/'tracks'/(t['key']+'.json')
             if receipt.exists():continue
             track=dict(name=t['title'],objective='Aprender os fundamentos em vídeo, praticar com dificuldade progressiva e revisar as decisões.',audience=t['audience'],ageBand=t['ageBand'],areaSlug='educacao-financeira' if t['ageBand'] else None,goals=['Compreender antes de responder.','Relacionar dados, regras e decisões.','Rever os pontos que ainda precisam de apoio.'],items=[dict(kind=x['kind'],id=(courses if x['kind']=='course' else libraries)[x['slug']],challenge=False) for x in t['items']])
-            existing=next((x for x in matrix['tracks'] if x['name']==track['name'] and x['audience']==track['audience']),None)
+            existing=next((x for x in matrix['tracks'] if x['audience']==track['audience'] and x['ageBand']==track['ageBand'] and (x['areaSlug']==track['areaSlug'] if track['ageBand'] else x['name']==track['name'])),None)
             if existing:
                 result=call('/api/members/faixas/trilhas/'+existing['id'])
                 assert result['status']=='draft' and [dict(kind=i['kind'],id=i['id'],challenge=i['challenge']) for i in result['items']]==track['items'],'Trilha existente divergente'

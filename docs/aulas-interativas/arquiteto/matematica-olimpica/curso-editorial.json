@@ -180,7 +180,7 @@
             "topic": "decimal"
           },
           "segundoExemplo": {
-            "pergunta": "Lia tem 4 pacotes com 10 figurinhas e mais 3 figurinhas soltas. Quantas figurinhas ela tem?",
+            "pergunta": "Debinha tem 4 pacotes com 10 figurinhas e mais 3 figurinhas soltas. Quantas figurinhas ela tem?",
             "resolucao": "4 dezenas e 3 unidades: 43.",
             "origem": "acervo-local:contar-e-comparar-1:contar-e-comparar-1-1"
           },
@@ -238,7 +238,7 @@
           "explicacao": "O dobro é duas vezes a quantidade: o dobro de 6 é 12. A metade é dividir em duas partes iguais: a metade de 10 é 5. Grupos iguais podem ser contados de 2 em 2, de 5 em 5 ou de 10 em 10.",
           "exemplo": {
             "pergunta": "Forme o maior número de três algarismos usando uma vez cada um: 0, 3, 4.",
-            "resolucao": "A maior ordem recebe 4, depois 3; zero fica na unidade.",
+            "resolucao": "A maior ordem recebe 4, depois 3; zero fica na unidade. Resposta: 430.",
             "origem": "autoral-novo",
             "topic": "decimal"
           },
@@ -1239,13 +1239,13 @@
           "explicacao": "Se há mais objetos que grupos, algum grupo recebe pelo menos dois. Para provar o mínimo, construa primeiro uma distribuição que ainda evita o resultado e acrescente um objeto.",
           "exemplo": {
             "pergunta": "Você distribui 6 peças em 5 caixas. Qual é a menor quantidade que alguma caixa certamente terá, ou mais?",
-            "resolucao": "Se cada caixa tivesse no máximo uma, só caberiam 5 peças.",
+            "resolucao": "Se cada caixa tivesse no máximo uma, só caberiam 5 peças. Resposta: 2.",
             "origem": "autoral-novo",
             "topic": "gavetas"
           },
           "segundoExemplo": {
             "pergunta": "Cinco marcadores são guardados em quatro caixas. Qual afirmação é garantida?",
-            "resolucao": "Se cada caixa tivesse no máximo um, caberiam só quatro marcadores. O quinto força uma repetição.",
+            "resolucao": "Se cada caixa tivesse no máximo um, caberiam só quatro marcadores. O quinto força uma repetição. Resposta: Uma caixa tem pelo menos dois.",
             "origem": "acervo-local:gavetas-1:gavetas-1-1"
           },
           "referenciaLocal": "packages/core/src/missao-saber/snapshot/teaching/gavetas.json#gavetas-1",
@@ -1260,13 +1260,13 @@
           "explicacao": "Os grupos nem sempre vêm prontos. Pares de soma fixa, restos de divisão ou intervalos podem funcionar como caixas. Justifique tanto a garantia quanto o exemplo que mostra que menos não basta.",
           "exemplo": {
             "pergunta": "Você distribui 7 peças em 6 caixas. Qual é a menor quantidade que alguma caixa certamente terá, ou mais?",
-            "resolucao": "Se cada caixa tivesse no máximo uma, só caberiam 6 peças.",
+            "resolucao": "Se cada caixa tivesse no máximo uma, só caberiam 6 peças. Resposta: 2.",
             "origem": "autoral-novo",
             "topic": "gavetas"
           },
           "segundoExemplo": {
             "pergunta": "Cartões de 1 a 8 formam quatro pares cuja soma é 9. Qual é o menor número de cartões distintos suficiente para garantir um par de soma 9?",
-            "resolucao": "Os pares são (1,8), (2,7), (3,6), (4,5). Quatro escolhas podem pegar só um de cada par; cinco forçam um par completo.",
+            "resolucao": "Os pares são (1,8), (2,7), (3,6), (4,5). Quatro escolhas podem pegar só um de cada par; cinco forçam um par completo. Resposta: 5.",
             "origem": "acervo-local:gavetas-2:gavetas-2-1"
           },
           "referenciaLocal": "packages/core/src/missao-saber/snapshot/teaching/gavetas.json#gavetas-2",
@@ -1281,13 +1281,13 @@
           "explicacao": "A repetição fica garantida quando há mais objetos do que categorias disponíveis.",
           "exemplo": {
             "pergunta": "Qual é a menor quantidade de peças que garante pelo menos quatro numa mesma caixa, usando 2 caixas?",
-            "resolucao": "Sem quatro, cabem no máximo três por caixa: 6; mais uma garante quatro.",
+            "resolucao": "Sem quatro, cabem no máximo três por caixa: 6; mais uma garante quatro. Resposta: 7.",
             "origem": "autoral-novo",
             "topic": "gavetas"
           },
           "segundoExemplo": {
             "pergunta": "13 cartões são distribuídos em 12 caixas. Qual é o menor valor possível para a quantidade de cartões na caixa mais cheia?",
-            "resolucao": "Dividimos e arredondamos para cima: alguma caixa atinge pelo menos o teto da média.",
+            "resolucao": "Dividimos e arredondamos para cima: alguma caixa atinge pelo menos o teto da média. Resposta: 2.",
             "origem": "acervo-local:gavetas-3:gavetas-3-1"
           },
           "referenciaLocal": "packages/core/src/missao-saber/snapshot/teaching/gavetas.json#gavetas-3",
@@ -1302,13 +1302,13 @@
           "explicacao": "Para provar o mínimo, monte a distribuição que adia a repetição pelo maior tempo possível.",
           "exemplo": {
             "pergunta": "Qual é a menor quantidade de peças que garante pelo menos quatro numa mesma caixa, usando 3 caixas?",
-            "resolucao": "Sem quatro, cabem no máximo três por caixa: 9; mais uma garante quatro.",
+            "resolucao": "Sem quatro, cabem no máximo três por caixa: 9; mais uma garante quatro. Resposta: 10.",
             "origem": "autoral-novo",
             "topic": "gavetas"
           },
           "segundoExemplo": {
             "pergunta": "25 cartões são distribuídos em 8 caixas. Qual é o menor valor possível para a quantidade de cartões na caixa mais cheia?",
-            "resolucao": "Dividimos e arredondamos para cima: alguma caixa atinge pelo menos o teto da média.",
+            "resolucao": "Dividimos e arredondamos para cima: alguma caixa atinge pelo menos o teto da média. Resposta: 4.",
             "origem": "acervo-local:gavetas-4:gavetas-4-1"
           },
           "referenciaLocal": "packages/core/src/missao-saber/snapshot/teaching/gavetas.json#gavetas-4",
@@ -1329,7 +1329,7 @@
           },
           "segundoExemplo": {
             "pergunta": "37 cartões são distribuídos em 9 caixas. Qual é o menor valor possível para a quantidade de cartões na caixa mais cheia?",
-            "resolucao": "Dividimos e arredondamos para cima: alguma caixa atinge pelo menos o teto da média.",
+            "resolucao": "Dividimos e arredondamos para cima: alguma caixa atinge pelo menos o teto da média. Resposta: 5.",
             "origem": "acervo-local:gavetas-5:gavetas-5-1"
           },
           "referenciaLocal": "packages/core/src/missao-saber/snapshot/teaching/gavetas.json#gavetas-5",
@@ -1564,7 +1564,7 @@
           },
           "segundoExemplo": {
             "pergunta": "Um número de dois algarismos é igual a 4 vezes a soma de seus algarismos. Se o algarismo das dezenas é 1, qual é o número?",
-            "resolucao": "10 + b = 4(1 + b) dá 10 + b = 4 + 4b, b = 2.",
+            "resolucao": "10 + b = 4(1 + b) dá 10 + b = 4 + 4b, b = 2. Resposta: 12.",
             "origem": "acervo-local:estruturas-numericas-4:estruturas-numericas-4-1"
           },
           "referenciaLocal": "packages/core/src/missao-saber/snapshot/teaching/estruturas-numericas.json#estruturas-numericas-4",
@@ -1991,7 +1991,7 @@
           "explicacao": "Um número par pode ser separado em duplas sem sobra. Um ímpar deixa uma unidade. Somar dois ímpares junta as duas sobras e produz um par.",
           "exemplo": {
             "pergunta": "Qual é o resto de 15 na divisão por 2?",
-            "resolucao": "Um número ímpar deixa resto um ao ser repartido em pares.",
+            "resolucao": "Um número ímpar deixa resto um ao ser repartido em pares. Resposta: 1.",
             "origem": "autoral-novo",
             "topic": "paridade"
           },
@@ -2012,7 +2012,7 @@
           "explicacao": "Um invariante é algo que a operação não muda. Se o estado desejado tem uma propriedade incompatível com o início, a operação não consegue alcançá-lo.",
           "exemplo": {
             "pergunta": "Qual é o resto de 17 na divisão por 2?",
-            "resolucao": "Um número ímpar deixa resto um ao ser repartido em pares.",
+            "resolucao": "Um número ímpar deixa resto um ao ser repartido em pares. Resposta: 1.",
             "origem": "autoral-novo",
             "topic": "paridade"
           },
@@ -2259,7 +2259,7 @@
           },
           "segundoExemplo": {
             "pergunta": "Um número somado ao seu dobro dá 27. Qual equação descreve essa frase, chamando o número de x?",
-            "resolucao": "O dobro de x é 2x; a soma do número com o dobro é x + 2x, e isso vale 27.",
+            "resolucao": "O dobro de x é 2x; a soma do número com o dobro é x + 2x, e isso vale 27. Resposta: x + 2x = 27.",
             "origem": "acervo-local:equacoes-1:equacoes-1-1"
           },
           "referenciaLocal": "packages/core/src/missao-saber/snapshot/teaching/equacoes.json#equacoes-1",
@@ -2596,13 +2596,13 @@
           "explicacao": "Quando os dois lados são potências da mesma base positiva e diferente de 1, iguala-se os expoentes: 2ˣ = 32 dá x = 5. O logaritmo é o expoente: log₂ 32 = 5. Propriedades, para a e b positivos: log(ab) = log a + log b, log(aⁿ) = n log a.",
           "exemplo": {
             "pergunta": "Calcule a raiz quadrada principal de 36.",
-            "resolucao": "6²=36; a raiz principal é não negativa.",
+            "resolucao": "6²=36; a raiz principal é não negativa. Resposta: 6.",
             "origem": "autoral-novo",
             "topic": "potencias"
           },
           "segundoExemplo": {
             "pergunta": "Resolva 3ˣ⁺¹ = 81.",
-            "resolucao": "81 = 3⁴, então x + 1 = 4.",
+            "resolucao": "81 = 3⁴, então x + 1 = 4. Resposta: 3.",
             "origem": "acervo-local:equacoes-em-4:equacoes-em-4-1"
           },
           "referenciaLocal": "packages/core/src/missao-saber/snapshot/teaching/equacoes-em.json#equacoes-em-4",
@@ -2858,7 +2858,7 @@
           },
           "segundoExemplo": {
             "pergunta": "Uma loja dá 25% de desconto em um tênis de R$ 200; outra dá R$ 40 de desconto no mesmo tênis. Qual oferta é melhor?",
-            "resolucao": "25% de 200 = 50, mais que 40.",
+            "resolucao": "25% de 200 = 50, mais que 40. Resposta: A primeira: R$ 50 de desconto.",
             "origem": "acervo-local:porcentagem-n2-4:porcentagem-n2-4-1"
           },
           "referenciaLocal": "packages/core/src/missao-saber/snapshot/teaching/porcentagem-n2.json#porcentagem-n2-4",
@@ -3049,7 +3049,7 @@
           "explicacao": "Uma razão compara duas quantidades pela divisão. Antes de calcular, pergunte: o que está sendo comparado com o quê?",
           "exemplo": {
             "pergunta": "Para cada 5 peças claras há 3 escuras. Se há 10 claras, quantas escuras mantêm a razão?",
-            "resolucao": "Dobrar uma quantidade exige dobrar a outra para conservar a razão.",
+            "resolucao": "Dobrar uma quantidade exige dobrar a outra para conservar a razão. Resposta: 6.",
             "origem": "autoral-novo",
             "topic": "proporcao"
           },
@@ -3070,7 +3070,7 @@
           "explicacao": "Duas grandezas são diretamente proporcionais quando dobrar uma dobra a outra. A taxa unitária, quanto vale uma unidade, resolve quase tudo.",
           "exemplo": {
             "pergunta": "Para cada 6 peças claras há 4 escuras. Se há 12 claras, quantas escuras mantêm a razão?",
-            "resolucao": "Dobrar uma quantidade exige dobrar a outra para conservar a razão.",
+            "resolucao": "Dobrar uma quantidade exige dobrar a outra para conservar a razão. Resposta: 8.",
             "origem": "autoral-novo",
             "topic": "proporcao"
           },
@@ -3139,7 +3139,7 @@
           },
           "segundoExemplo": {
             "pergunta": "R$ 350 serão divididos entre duas pessoas na razão 2 : 5. Quanto recebe quem tem a parte maior?",
-            "resolucao": "São 7 partes; 350 ÷ 7 = 50; a parte maior tem 5 × 50 = 250.",
+            "resolucao": "São 7 partes; 350 ÷ 7 = 50; a parte maior tem 5 × 50 = 250. Resposta: R$ 250.",
             "origem": "acervo-local:proporcao-5:proporcao-5-1"
           },
           "referenciaLocal": "packages/core/src/missao-saber/snapshot/teaching/proporcao.json#proporcao-5",
@@ -3640,7 +3640,7 @@
           },
           "segundoExemplo": {
             "pergunta": "O simétrico do ponto (3, −2) em relação ao eixo x é:",
-            "resolucao": "A reflexão no eixo x mantém x e troca o sinal de y.",
+            "resolucao": "A reflexão no eixo x mantém x e troca o sinal de y. Resposta: (3, 2).",
             "origem": "acervo-local:coordenadas-4:coordenadas-4-1"
           },
           "referenciaLocal": "packages/core/src/missao-saber/snapshot/teaching/coordenadas.json#coordenadas-4",
@@ -3661,7 +3661,7 @@
           },
           "segundoExemplo": {
             "pergunta": "Os pontos (1, 2), (3, 6) e (5, 10) estão alinhados?",
-            "resolucao": "De um ponto para o outro, x aumenta 2 e y aumenta 4, sempre na mesma proporção: a inclinação entre pares consecutivos é 4 ÷ 2 = 2 nos dois trechos; a reta é y = 2x.",
+            "resolucao": "De um ponto para o outro, x aumenta 2 e y aumenta 4, sempre na mesma proporção: a inclinação entre pares consecutivos é 4 ÷ 2 = 2 nos dois trechos; a reta é y = 2x. Resposta: Sim: x sobe 2 e y sobe 4 a cada passo.",
             "origem": "acervo-local:coordenadas-5:coordenadas-5-1"
           },
           "referenciaLocal": "packages/core/src/missao-saber/snapshot/teaching/coordenadas.json#coordenadas-5",
@@ -3825,13 +3825,13 @@
           "explicacao": "Duas figuras são semelhantes quando têm a mesma forma: os ângulos são iguais e todos os lados correspondentes guardam a mesma razão. Somar a mesma quantidade a cada lado não preserva a forma.",
           "exemplo": {
             "pergunta": "Uma figura tem um lado de 5 cm e é ampliada por fator 3. Quanto mede o lado correspondente?",
-            "resolucao": "Medidas correspondentes são multiplicadas pelo fator três.",
+            "resolucao": "Medidas correspondentes são multiplicadas pelo fator três. Resposta: 15.",
             "origem": "autoral-novo",
             "topic": "semelhanca"
           },
           "segundoExemplo": {
             "pergunta": "Dois retângulos têm lados 4 cm por 6 cm e 6 cm por 9 cm. Eles são semelhantes?",
-            "resolucao": "Semelhança exige razão constante entre lados correspondentes: 6 ÷ 4 = 1,5 e 9 ÷ 6 = 1,5.",
+            "resolucao": "Semelhança exige razão constante entre lados correspondentes: 6 ÷ 4 = 1,5 e 9 ÷ 6 = 1,5. Resposta: Sim, porque 6 ÷ 4 = 9 ÷ 6 = 1,5.",
             "origem": "acervo-local:semelhanca-1:semelhanca-1-1"
           },
           "referenciaLocal": "packages/core/src/missao-saber/snapshot/teaching/semelhanca.json#semelhanca-1",
@@ -3846,7 +3846,7 @@
           "explicacao": "Emparelhe os lados correspondentes antes de escrever a proporção. Perímetros e alturas seguem a mesma razão dos lados.",
           "exemplo": {
             "pergunta": "Uma figura tem um lado de 6 cm e é ampliada por fator 3. Quanto mede o lado correspondente?",
-            "resolucao": "Medidas correspondentes são multiplicadas pelo fator três.",
+            "resolucao": "Medidas correspondentes são multiplicadas pelo fator três. Resposta: 18.",
             "origem": "autoral-novo",
             "topic": "semelhanca"
           },
@@ -3911,7 +3911,7 @@
           },
           "segundoExemplo": {
             "pergunta": "Para garantir que dois triângulos são semelhantes, basta que:",
-            "resolucao": "Dois ângulos iguais determinam o terceiro: os triângulos têm a mesma forma.",
+            "resolucao": "Dois ângulos iguais determinam o terceiro: os triângulos têm a mesma forma. Resposta: Dois ângulos de um sejam iguais a dois ângulos do outro.",
             "origem": "acervo-local:semelhanca-5:semelhanca-5-1"
           },
           "referenciaLocal": "packages/core/src/missao-saber/snapshot/teaching/semelhanca.json#semelhanca-5",
@@ -4093,7 +4093,7 @@
           },
           "segundoExemplo": {
             "pergunta": "Em um triângulo retângulo, a hipotenusa é:",
-            "resolucao": "A hipotenusa fica de frente para o ângulo reto e é o maior lado.",
+            "resolucao": "A hipotenusa fica de frente para o ângulo reto e é o maior lado. Resposta: O lado oposto ao ângulo reto, sempre o maior.",
             "origem": "acervo-local:pitagoras-1:pitagoras-1-1"
           },
           "referenciaLocal": "packages/core/src/missao-saber/snapshot/teaching/pitagoras.json#pitagoras-1",
@@ -4177,7 +4177,7 @@
           },
           "segundoExemplo": {
             "pergunta": "Um triângulo tem lados 7, 8 e 12. Ele é:",
-            "resolucao": "49 + 64 = 113, menor que 144: o ângulo oposto ao 12 é obtuso.",
+            "resolucao": "49 + 64 = 113, menor que 144: o ângulo oposto ao 12 é obtuso. Resposta: Obtusângulo, pois 7² + 8² < 12².",
             "origem": "acervo-local:pitagoras-5:pitagoras-5-1"
           },
           "referenciaLocal": "packages/core/src/missao-saber/snapshot/teaching/pitagoras.json#pitagoras-5",
@@ -4373,7 +4373,7 @@
           "explicacao": "Triângulos com os mesmos ângulos são semelhantes: os lados correspondentes têm a mesma razão k. Alturas e perímetros escalam por k; áreas escalam por k².",
           "exemplo": {
             "pergunta": "Qual é a área dividida por π de um círculo de raio 6?",
-            "resolucao": "A=πr²=36π.",
+            "resolucao": "A=πr²=36π. Resposta: 36.",
             "origem": "autoral-novo",
             "topic": "circulo"
           },
@@ -4442,7 +4442,7 @@
           },
           "segundoExemplo": {
             "pergunta": "Para provar que os ângulos da base de um triângulo isósceles são iguais, traça-se a bissetriz do ângulo do vértice e usa-se:",
-            "resolucao": "Lados iguais, ângulo bissectado igual, lado comum: LAL.",
+            "resolucao": "Lados iguais, ângulo bissectado igual, lado comum: LAL. Resposta: Congruência LAL entre os dois triângulos formados.",
             "origem": "acervo-local:geometria-plana-5:geometria-plana-5-1"
           },
           "referenciaLocal": "packages/core/src/missao-saber/snapshot/teaching/geometria-plana.json#geometria-plana-5",
@@ -4656,7 +4656,7 @@
           },
           "segundoExemplo": {
             "pergunta": "Qual é o volume de um cilindro de raio 2 e altura 5, em termos de π? Responda o coeficiente de π.",
-            "resolucao": "π × 4 × 5 = 20π.",
+            "resolucao": "π × 4 × 5 = 20π. Resposta: 20.",
             "origem": "acervo-local:espaco-3:espaco-3-1"
           },
           "referenciaLocal": "packages/core/src/missao-saber/snapshot/teaching/espaco.json#espaco-3",
@@ -5139,13 +5139,13 @@
           "explicacao": "Em sorteios sucessivos, a reposição importa. Se a primeira peça não retorna, o total e as quantidades disponíveis mudam. Liste resultados com cuidado antes de calcular chances.",
           "exemplo": {
             "pergunta": "Uma urna tem 6 peças A e 4 peças B, todas com igual chance de retirada. Qual é a chance de A, como fração?",
-            "resolucao": "Casos favoráveis=6; possíveis=10; chance=6/10.",
+            "resolucao": "Casos favoráveis=6; possíveis=10; chance=6/10. Resposta: 3/5.",
             "origem": "autoral-novo",
             "topic": "probabilidade"
           },
           "segundoExemplo": {
             "pergunta": "Uma moeda equilibrada é lançada duas vezes. Quantas sequências de resultados são possíveis?",
-            "resolucao": "As sequências são cara-cara, cara-coroa, coroa-cara e coroa-coroa: quatro.",
+            "resolucao": "As sequências são cara-cara, cara-coroa, coroa-cara e coroa-coroa: quatro. Resposta: 4.",
             "origem": "acervo-local:probabilidade-2:probabilidade-2-1"
           },
           "referenciaLocal": "packages/core/src/missao-saber/snapshot/teaching/probabilidade.json#probabilidade-2",
@@ -5160,13 +5160,13 @@
           "explicacao": "Quando os casos são igualmente prováveis, compare favoráveis com o total de resultados possíveis.",
           "exemplo": {
             "pergunta": "Uma urna tem 2 peças A e 5 peças B. Retiram-se duas sem reposição. Qual é a chance de ambas serem A?",
-            "resolucao": "Primeira A: 2/7. Segunda A, após A: 1/6. Multiplique.",
+            "resolucao": "Primeira A: 2/7. Segunda A, após A: 1/6. Multiplique. Resposta: 1/21.",
             "origem": "autoral-novo",
             "topic": "probabilidade"
           },
           "segundoExemplo": {
             "pergunta": "Uma sacola tem 3 fichas azuis e 5 amarelas, todas com a mesma chance. Qual é a probabilidade de retirar azul?",
-            "resolucao": "Em casos equiprováveis, a probabilidade é favoráveis dividido pelo total.",
+            "resolucao": "Em casos equiprováveis, a probabilidade é favoráveis dividido pelo total. Resposta: 3/8.",
             "origem": "acervo-local:probabilidade-3:probabilidade-3-1"
           },
           "referenciaLocal": "packages/core/src/missao-saber/snapshot/teaching/probabilidade.json#probabilidade-3",
@@ -5181,13 +5181,13 @@
           "explicacao": "Em várias etapas, atualize o espaço de possibilidades e observe se uma retirada é devolvida.",
           "exemplo": {
             "pergunta": "Uma urna tem 3 peças A e 6 peças B. Retiram-se duas sem reposição. Qual é a chance de ambas serem A?",
-            "resolucao": "Primeira A: 3/9. Segunda A, após A: 2/8. Multiplique.",
+            "resolucao": "Primeira A: 3/9. Segunda A, após A: 2/8. Multiplique. Resposta: 1/12.",
             "origem": "autoral-novo",
             "topic": "probabilidade"
           },
           "segundoExemplo": {
             "pergunta": "Uma sacola tem 5 fichas azuis e 7 amarelas, todas com a mesma chance. Qual é a probabilidade de retirar azul?",
-            "resolucao": "Em casos equiprováveis, a probabilidade é favoráveis dividido pelo total.",
+            "resolucao": "Em casos equiprováveis, a probabilidade é favoráveis dividido pelo total. Resposta: 5/12.",
             "origem": "acervo-local:probabilidade-4:probabilidade-4-1"
           },
           "referenciaLocal": "packages/core/src/missao-saber/snapshot/teaching/probabilidade.json#probabilidade-4",
@@ -5208,7 +5208,7 @@
           },
           "segundoExemplo": {
             "pergunta": "Uma sacola tem 7 fichas azuis e 9 amarelas, todas com a mesma chance. Qual é a probabilidade de retirar azul?",
-            "resolucao": "Em casos equiprováveis, a probabilidade é favoráveis dividido pelo total.",
+            "resolucao": "Em casos equiprováveis, a probabilidade é favoráveis dividido pelo total. Resposta: 7/16.",
             "origem": "acervo-local:probabilidade-5:probabilidade-5-1"
           },
           "referenciaLocal": "packages/core/src/missao-saber/snapshot/teaching/probabilidade.json#probabilidade-5",
@@ -5373,7 +5373,7 @@
           },
           "segundoExemplo": {
             "pergunta": "Em uma ilha, cavaleiros sempre falam a verdade e escudeiros sempre mentem. Alguém diz: 'Eu sou escudeiro'. O que podemos concluir?",
-            "resolucao": "Se fosse cavaleiro, a frase seria falsa, e ele mentiria; se fosse escudeiro, seria verdadeira, e ele diria a verdade. As duas hipóteses caem, então ninguém da ilha pode dizer isso.",
+            "resolucao": "Se fosse cavaleiro, a frase seria falsa, e ele mentiria; se fosse escudeiro, seria verdadeira, e ele diria a verdade. As duas hipóteses caem, então ninguém da ilha pode dizer isso. Resposta: Ninguém da ilha diria essa frase.",
             "origem": "acervo-local:logica-n2-1:logica-n2-1-1"
           },
           "referenciaLocal": "packages/core/src/missao-saber/snapshot/teaching/logica-n2.json#logica-n2-1",
@@ -5393,8 +5393,8 @@
             "topic": "logica"
           },
           "segundoExemplo": {
-            "pergunta": "Três amigos, Caio, Duda e Eli, têm um cachorro, um gato e um peixe, um animal cada. Caio não tem o gato, Duda tem o peixe. Quem tem o gato?",
-            "resolucao": "Duda tem o peixe; Caio não tem o gato, então tem o cachorro; sobra o gato para Eli.",
+            "pergunta": "Três pessoas, Dedé, Debinha e Júlio, têm um cachorro, um gato e um peixe, um animal cada. Dedé não tem o gato, Debinha tem o peixe. Quem tem o gato?",
+            "resolucao": "Debinha tem o peixe; Dedé não tem o gato, então tem o cachorro; sobra o gato para Júlio.",
             "origem": "acervo-local:logica-n2-2:logica-n2-2-1"
           },
           "referenciaLocal": "packages/core/src/missao-saber/snapshot/teaching/logica-n2.json#logica-n2-2",
@@ -5624,7 +5624,7 @@
           },
           "segundoExemplo": {
             "pergunta": "Em uma lousa estão os números de 1 a 10. A cada passo, apagam-se dois números a e b e escreve-se a + b. O que não muda a cada passo?",
-            "resolucao": "Trocar a e b por a + b mantém a soma total, que é sempre 55.",
+            "resolucao": "Trocar a e b por a + b mantém a soma total, que é sempre 55. Resposta: A soma de todos os números na lousa.",
             "origem": "acervo-local:invariantes-1:invariantes-1-1"
           },
           "referenciaLocal": "packages/core/src/missao-saber/snapshot/teaching/invariantes.json#invariantes-1",
@@ -5645,7 +5645,7 @@
           },
           "segundoExemplo": {
             "pergunta": "Um tabuleiro 8 × 8 perdeu duas casas de cantos opostos. É possível cobri-lo com 31 dominós de 1 × 2?",
-            "resolucao": "Os cantos opostos têm a mesma cor, então restam 32 casas de uma cor e 30 da outra. Cada dominó cobre uma casa de cada cor, e 31 dominós cobririam 31 de cada.",
+            "resolucao": "Os cantos opostos têm a mesma cor, então restam 32 casas de uma cor e 30 da outra. Cada dominó cobre uma casa de cada cor, e 31 dominós cobririam 31 de cada. Resposta: Não: os dois cantos retirados têm a mesma cor.",
             "origem": "acervo-local:invariantes-2:invariantes-2-1"
           },
           "referenciaLocal": "packages/core/src/missao-saber/snapshot/teaching/invariantes.json#invariantes-2",
@@ -5704,7 +5704,7 @@
           },
           "segundoExemplo": {
             "pergunta": "Na lousa estão escritos 10 sinais de mais e 15 sinais de menos. A cada passo, apagam-se dois sinais: iguais viram um mais, diferentes viram um menos. Qual sinal resta no fim?",
-            "resolucao": "Dois menos viram um mais (menos diminui 2); dois mais viram um mais (menos não muda); um de cada vira menos (menos não muda). O número de sinais de menos nunca muda de paridade: começa em 15, ímpar, e termina em 1.",
+            "resolucao": "Dois menos viram um mais (menos diminui 2); dois mais viram um mais (menos não muda); um de cada vira menos (menos não muda). O número de sinais de menos nunca muda de paridade: começa em 15, ímpar, e termina em 1. Resposta: Menos, porque os sinais de menos seguem em número ímpar.",
             "origem": "acervo-local:invariantes-5:invariantes-5-1"
           },
           "referenciaLocal": "packages/core/src/missao-saber/snapshot/teaching/invariantes.json#invariantes-5",
@@ -6287,7 +6287,7 @@
         {
           "key": "ideia",
           "titulo": "Praia ou serra",
-          "fala": "[upbeat, welcoming voice] Para escolher o destino da viagem de formatura, a turma votou: quarenta e dois querem praia, trinta querem serra, e doze aceitam os dois. [confident, clear, unhurried voice] Quarenta e dois mais trinta: setenta e dois votos, fechou. [thoughtful] Só que a turma tem sessenta alunos, e cada um votou uma vez. [curious] De onde vieram os doze votos a mais? [short pause] [engaging, energetic, conversational voice] A Debinha desenhou dois aros que se cruzam, praia e serra. Quem aceita os dois fica no meio, dentro dos dois aros. [confident, clear, unhurried voice] Os doze do meio estão dentro dos quarenta e dois e também dentro dos trinta. Só praia são trinta, só serra são dezoito, e o meio tem doze: sessenta. Na notação de conjuntos, quem está em A ou em B é o número de A, mais o de B, menos o de quem está em A e em B. O menos tira a segunda contagem do meio. [upbeat, encouraging voice] Diga em voz alta por que o meio entra uma vez só na conta. [short pause] Agora clique em Próxima parte.",
+          "fala": "[upbeat, welcoming voice] Para escolher o destino da viagem de formatura, a turma votou: quarenta e dois querem praia, trinta querem serra, e doze aceitam os dois. [confident, clear, unhurried voice] Quarenta e dois mais trinta: setenta e dois votos, fechou. [thoughtful] Só que a turma tem sessenta alunos, e todos votaram. [curious] De onde vieram os doze votos a mais? [short pause] [engaging, energetic, conversational voice] A Debinha desenhou dois aros que se cruzam, praia e serra. Quem aceita os dois fica no meio, dentro dos dois aros. [confident, clear, unhurried voice] Os doze do meio votaram nos dois: estão dentro dos quarenta e dois e também dentro dos trinta. Só praia são trinta, só serra são dezoito, e o meio tem doze: sessenta. Na notação de conjuntos, quem está em A ou em B é o número de A, mais o de B, menos o de quem está em A e em B. O menos tira a segunda contagem do meio. [upbeat, encouraging voice] Diga em voz alta por que o meio entra uma vez só na conta. [short pause] Agora clique em Próxima parte.",
           "naTela": [
             [
               "Para escolher o destino da viagem de formatura, a turma votou: quarenta e dois querem praia, trinta querem serra, e doze aceitam os dois.",
@@ -6298,8 +6298,8 @@
               "Dedé fala, diante do quadro branco; na área Hipótese do quadro de investigação: 42 + 30 = 72; nada mais se mexe"
             ],
             [
-              "Só que a turma tem sessenta alunos, e cada um votou uma vez.",
-              "na área Problema, “turma: 60”, ao lado do 72"
+              "Só que a turma tem sessenta alunos, e todos votaram.",
+              "na área Problema, “turma: 60, todos votaram”, ao lado do 72"
             ],
             [
               "De onde vieram os doze votos a mais?",
@@ -6310,7 +6310,7 @@
               "na área Teste, dois aros que se cruzam, com o guarda-sol sobre um e a montanha sobre o outro; doze bolinhas entram no meio"
             ],
             [
-              "Os doze do meio estão dentro dos quarenta e dois e também dentro dos trinta.",
+              "Os doze do meio votaram nos dois: estão dentro dos quarenta e dois e também dentro dos trinta.",
               "as bolinhas do meio piscam uma vez dentro de cada aro; as três regiões acendem com 30, 12 e 18; um 60 aparece embaixo"
             ],
             [
@@ -7050,7 +7050,7 @@
       "partes": [
         {
           "key": "ideia",
-          "titulo": "Dois litros e mil e trezentos",
+          "titulo": "Dois litros e mil trezentos e cinquenta",
           "fala": "[upbeat, welcoming voice] Para o treino, o Dedé enche uma garrafa de dois litros. Ela já tem mil trezentos e cinquenta mililitros de água. [confident, clear, unhurried voice] Moleza: é só fazer mil trezentos e cinquenta menos dois. [engaging, energetic, conversational voice] O Dedé escreveu em linhas, e a conta deu mil trezentos e quarenta e oito. Então ainda cabem mil trezentos e quarenta e oito mililitros. [curious] Confira pela ordem de grandeza. Uma garrafa que já passou de um litro ainda recebe mais de um litro? [short pause] [reassuring, encouraging voice] Não cabe: a garrafa ficaria com mais de dois litros. O erro está na linha dois, que tira dois litros de mililitros, como se fossem a mesma coisa. [confident, clear, unhurried voice] A Debinha trocou tudo para mililitros. Um litro são mil mililitros, então dois litros são dois vezes mil. Antes de subtrair, as duas medidas precisam estar na mesma unidade: dois mil menos mil trezentos e cinquenta, seiscentos e cinquenta mililitros. [thoughtful] A ordem de grandeza confere a conta: seiscentos e cinquenta é pouco mais de meio litro, e a garrafa tinha pouco mais de um. E cada grandeza tem a sua troca: comprimento, massa e capacidade não se convertem uma na outra. [upbeat, encouraging voice] Explique em voz alta, para o Dedé, por que a linha dois mistura unidades. [short pause] Agora clique em Próxima parte.",
           "naTela": [
             [

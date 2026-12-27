@@ -1,0 +1,1033 @@
+{
+  "versao": 1,
+  "cenario": "clube-sala",
+  "esperaViva": true,
+  "atores": [
+    {
+      "id": "helena",
+      "x": 229,
+      "y": 147,
+      "escala": 1.14
+    },
+    {
+      "id": "dede-crianca",
+      "x": 1616,
+      "y": 209,
+      "escala": 1.11,
+      "de": "o desenho favorito"
+    }
+  ],
+  "pecas": [
+    {
+      "arte": "clube-detetive-tempo-tv",
+      "id": "tv",
+      "x": 454,
+      "y": 288,
+      "escala": 0.86,
+      "de": "o desenho favorito",
+      "ate": {
+        "fala": "primeiro eu",
+        "offset": 0.34,
+        "vez": 1,
+        "fim": false
+      }
+    },
+    {
+      "arte": "clube-detetive-tempo-passaro",
+      "id": "passaro",
+      "x": 522,
+      "y": 414,
+      "escala": 1,
+      "de": "o desenho favorito",
+      "ate": {
+        "fala": "primeiro eu",
+        "offset": 0.34,
+        "vez": 1,
+        "fim": false
+      },
+      "mover": [
+        {
+          "em": "começa às",
+          "x": 744,
+          "y": 397,
+          "duracao": 3.31,
+          "arco": 76
+        }
+      ]
+    },
+    {
+      "arte": "clube-detetive-tempo-face",
+      "id": "mostrador",
+      "x": 1031,
+      "y": 272,
+      "escala": 0.64,
+      "de": "começa às",
+      "ate": {
+        "fala": "primeiro eu",
+        "offset": 0.34,
+        "vez": 1,
+        "fim": false
+      }
+    },
+    {
+      "arte": "clube-detetive-tempo-curto",
+      "id": "inicio-curto",
+      "x": 1223,
+      "y": 464,
+      "escala": 0.64,
+      "de": "começa às",
+      "ate": {
+        "fala": "primeiro eu",
+        "offset": 0.34,
+        "vez": 1,
+        "fim": false
+      },
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-tempo-grande",
+      "id": "inicio-grande",
+      "x": 1223,
+      "y": 464,
+      "escala": 0.64,
+      "de": "começa às",
+      "ate": {
+        "fala": "primeiro eu",
+        "offset": 0.34,
+        "vez": 1,
+        "fim": false
+      },
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-tempo-hora",
+      "id": "hora",
+      "x": 1063.0,
+      "y": 671,
+      "escala": 1,
+      "de": "começa às",
+      "ate": {
+        "fala": "primeiro eu",
+        "offset": 0.34,
+        "vez": 1,
+        "fim": false
+      }
+    },
+    {
+      "arte": "clube-detetive-tempo-duracao",
+      "id": "duracao",
+      "x": 542.0,
+      "y": 671,
+      "escala": 1,
+      "de": "são trinta",
+      "ate": {
+        "fala": "primeiro eu",
+        "offset": 0.34,
+        "vez": 1,
+        "fim": false
+      }
+    },
+    {
+      "arte": "clube-detetive-tempo-face",
+      "id": "face-inicio",
+      "x": 497,
+      "y": 219,
+      "escala": 1,
+      "de": {
+        "fala": "primeiro eu",
+        "offset": 0.34,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": "veja a linha",
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-tempo-grande",
+      "id": "grande-inicio",
+      "x": 797,
+      "y": 519,
+      "escala": 1,
+      "de": {
+        "fala": "primeiro eu",
+        "offset": 0.34,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": "veja a linha",
+      "seca": true,
+      "mover": [
+        {
+          "em": {
+            "fala": "ele sai do",
+            "offset": 0.92,
+            "vez": 1,
+            "fim": false
+          },
+          "x": 797,
+          "y": 519,
+          "duracao": 1.35,
+          "arco": 0,
+          "graus": 90
+        }
+      ]
+    },
+    {
+      "arte": "clube-detetive-tempo-curto",
+      "id": "curto-inicio",
+      "x": 797,
+      "y": 519,
+      "escala": 1,
+      "de": {
+        "fala": "primeiro eu",
+        "offset": 0.34,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": "veja a linha",
+      "seca": true,
+      "mover": [
+        {
+          "em": {
+            "fala": "ele sai do",
+            "offset": 0.92,
+            "vez": 1,
+            "fim": false
+          },
+          "x": 797,
+          "y": 519,
+          "duracao": 1.35,
+          "arco": 0,
+          "graus": 7.5
+        }
+      ]
+    },
+    {
+      "arte": "clube-detetive-tempo-partida",
+      "id": "partida",
+      "x": 1130.5,
+      "y": 364,
+      "escala": 1,
+      "de": {
+        "fala": "primeiro eu",
+        "offset": 0.34,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": {
+        "fala": "ele sai do",
+        "offset": 2.27,
+        "vez": 1,
+        "fim": false
+      }
+    },
+    {
+      "arte": "clube-detetive-tempo-cheia",
+      "id": "cheia",
+      "x": 1130.5,
+      "y": 364,
+      "escala": 1,
+      "de": {
+        "fala": "ele sai do",
+        "offset": 2.27,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": "veja a linha"
+    },
+    {
+      "arte": "clube-detetive-tempo-quinze",
+      "id": "quinze",
+      "x": 1122.0,
+      "y": 553,
+      "escala": 1,
+      "de": "doze passaram quinze",
+      "ate": "veja a linha"
+    },
+    {
+      "arte": "clube-detetive-tempo-linha",
+      "id": "linha",
+      "x": 405,
+      "y": 230,
+      "escala": 1,
+      "de": "veja a linha",
+      "ate": "o ponteiro grande vai"
+    },
+    {
+      "arte": "clube-detetive-tempo-trinta",
+      "id": "trinta",
+      "x": 800.0,
+      "y": 256,
+      "escala": 1,
+      "de": "dos trinta",
+      "ate": "o ponteiro grande vai"
+    },
+    {
+      "arte": "clube-detetive-tempo-bloco-0",
+      "id": "bloco-0",
+      "x": 527.5,
+      "y": 387,
+      "escala": 1,
+      "de": "quinze já",
+      "ate": "o ponteiro grande vai"
+    },
+    {
+      "arte": "clube-detetive-tempo-bloco-1",
+      "id": "bloco-1",
+      "x": 970.5,
+      "y": 387,
+      "escala": 1,
+      "de": "sobram quinze",
+      "ate": "o ponteiro grande vai"
+    },
+    {
+      "arte": "clube-detetive-tempo-face",
+      "id": "face-fim",
+      "x": 497,
+      "y": 219,
+      "escala": 1,
+      "de": "o ponteiro grande vai",
+      "ate": "uma volta inteira",
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-tempo-grande",
+      "id": "grande-fim",
+      "x": 797,
+      "y": 519,
+      "escala": 1,
+      "de": "o ponteiro grande vai",
+      "ate": "uma volta inteira",
+      "seca": true,
+      "mover": [
+        {
+          "em": "o ponteiro grande vai",
+          "x": 797,
+          "y": 519,
+          "duracao": 0.05,
+          "arco": 0,
+          "graus": 90
+        },
+        {
+          "em": {
+            "fala": "o ponteiro grande vai",
+            "offset": 1.48,
+            "vez": 1,
+            "fim": false
+          },
+          "x": 797,
+          "y": 519,
+          "duracao": 1.35,
+          "arco": 0,
+          "graus": 180
+        }
+      ]
+    },
+    {
+      "arte": "clube-detetive-tempo-curto",
+      "id": "curto-fim",
+      "x": 797,
+      "y": 519,
+      "escala": 1,
+      "de": "o ponteiro grande vai",
+      "ate": "uma volta inteira",
+      "seca": true,
+      "mover": [
+        {
+          "em": "o ponteiro grande vai",
+          "x": 797,
+          "y": 519,
+          "duracao": 0.05,
+          "arco": 0,
+          "graus": 7.5
+        },
+        {
+          "em": {
+            "fala": "o ponteiro grande vai",
+            "offset": 1.48,
+            "vez": 1,
+            "fim": false
+          },
+          "x": 797,
+          "y": 519,
+          "duracao": 1.35,
+          "arco": 0,
+          "graus": 15.0
+        }
+      ]
+    },
+    {
+      "arte": "clube-detetive-tempo-tres-horas",
+      "id": "tres-horas",
+      "x": 1130.5,
+      "y": 364,
+      "escala": 1,
+      "de": "o ponteiro grande vai",
+      "ate": {
+        "fala": "o ponteiro grande vai",
+        "offset": 2.83,
+        "vez": 1,
+        "fim": false
+      }
+    },
+    {
+      "arte": "clube-detetive-tempo-termina",
+      "id": "termina",
+      "x": 1130.5,
+      "y": 364,
+      "escala": 1,
+      "de": {
+        "fala": "o ponteiro grande vai",
+        "offset": 2.83,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": "uma volta inteira"
+    },
+    {
+      "arte": "clube-detetive-tempo-mais-quinze",
+      "id": "mais-quinze",
+      "x": 1122.0,
+      "y": 553,
+      "escala": 1,
+      "de": "são mais quinze",
+      "ate": "uma volta inteira"
+    },
+    {
+      "arte": "clube-detetive-tempo-face",
+      "id": "participar",
+      "x": 710,
+      "y": 186,
+      "escala": 1,
+      "de": "uma volta inteira",
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-tempo-doze",
+      "id": "volta-grande",
+      "x": 1010,
+      "y": 486,
+      "escala": 1,
+      "de": "uma volta inteira",
+      "ate": "em quinze minutos",
+      "seca": true,
+      "mover": [
+        {
+          "em": {
+            "fala": "uma volta inteira",
+            "offset": 0.13,
+            "vez": 1,
+            "fim": false
+          },
+          "x": 1010,
+          "y": 486,
+          "duracao": 3.34,
+          "arco": 0,
+          "graus": 360
+        }
+      ]
+    },
+    {
+      "arte": "clube-detetive-tempo-inteira",
+      "id": "inteira",
+      "x": 710,
+      "y": 186,
+      "escala": 1,
+      "de": "uma volta inteira",
+      "ate": "em quinze minutos"
+    },
+    {
+      "arte": "clube-detetive-tempo-doze",
+      "id": "quarto-grande",
+      "x": 1010,
+      "y": 486,
+      "escala": 1,
+      "de": "em quinze minutos",
+      "ate": "faça junto",
+      "seca": true,
+      "mover": [
+        {
+          "em": {
+            "fala": "em quinze minutos",
+            "offset": 0.14,
+            "vez": 1,
+            "fim": false
+          },
+          "x": 1010,
+          "y": 486,
+          "duracao": 2.12,
+          "arco": 0,
+          "graus": 90
+        }
+      ]
+    },
+    {
+      "arte": "clube-detetive-tempo-quarto",
+      "id": "modelo",
+      "x": 990,
+      "y": 200,
+      "escala": 1,
+      "de": "em quinze minutos",
+      "ate": "faça junto"
+    },
+    {
+      "arte": "clube-detetive-tempo-hora-inteira",
+      "id": "hora-inteira",
+      "x": 850.0,
+      "y": 803,
+      "escala": 1,
+      "de": "uma volta inteira",
+      "ate": "em quinze minutos"
+    },
+    {
+      "arte": "clube-detetive-tempo-um-quarto",
+      "id": "um-quarto",
+      "x": 850.0,
+      "y": 803,
+      "escala": 1,
+      "de": "em quinze minutos",
+      "ate": "faça junto"
+    },
+    {
+      "arte": "clube-detetive-tempo-ponto",
+      "id": "trilha-0",
+      "x": 999.0,
+      "y": 208.0,
+      "escala": 1,
+      "de": {
+        "fala": "uma curva até o três",
+        "offset": 0.27,
+        "vez": 1,
+        "fim": true
+      },
+      "junto": true
+    },
+    {
+      "arte": "clube-detetive-tempo-ponto",
+      "id": "trilha-1",
+      "x": 1051.09,
+      "y": 213.13,
+      "escala": 1,
+      "de": {
+        "fala": "uma curva até o três",
+        "offset": 0.66,
+        "vez": 1,
+        "fim": true
+      },
+      "junto": true
+    },
+    {
+      "arte": "clube-detetive-tempo-ponto",
+      "id": "trilha-2",
+      "x": 1101.18,
+      "y": 228.32,
+      "escala": 1,
+      "de": {
+        "fala": "uma curva até o três",
+        "offset": 1.05,
+        "vez": 1,
+        "fim": true
+      },
+      "junto": true
+    },
+    {
+      "arte": "clube-detetive-tempo-ponto",
+      "id": "trilha-3",
+      "x": 1147.34,
+      "y": 253.0,
+      "escala": 1,
+      "de": {
+        "fala": "uma curva até o três",
+        "offset": 1.44,
+        "vez": 1,
+        "fim": true
+      },
+      "junto": true
+    },
+    {
+      "arte": "clube-detetive-tempo-ponto",
+      "id": "trilha-4",
+      "x": 1187.8,
+      "y": 286.2,
+      "escala": 1,
+      "de": {
+        "fala": "uma curva até o três",
+        "offset": 1.83,
+        "vez": 1,
+        "fim": true
+      },
+      "junto": true
+    },
+    {
+      "arte": "clube-detetive-tempo-ponto",
+      "id": "trilha-5",
+      "x": 1221.0,
+      "y": 326.66,
+      "escala": 1,
+      "de": {
+        "fala": "uma curva até o três",
+        "offset": 2.22,
+        "vez": 1,
+        "fim": true
+      },
+      "junto": true
+    },
+    {
+      "arte": "clube-detetive-tempo-ponto",
+      "id": "trilha-6",
+      "x": 1245.68,
+      "y": 372.82,
+      "escala": 1,
+      "de": {
+        "fala": "uma curva até o três",
+        "offset": 2.61,
+        "vez": 1,
+        "fim": true
+      },
+      "junto": true
+    },
+    {
+      "arte": "clube-detetive-tempo-ponto",
+      "id": "trilha-7",
+      "x": 1260.87,
+      "y": 422.91,
+      "escala": 1,
+      "de": {
+        "fala": "uma curva até o três",
+        "offset": 3.0,
+        "vez": 1,
+        "fim": true
+      },
+      "junto": true
+    },
+    {
+      "arte": "clube-detetive-tempo-ponto",
+      "id": "trilha-8",
+      "x": 1266.0,
+      "y": 475.0,
+      "escala": 1,
+      "de": {
+        "fala": "uma curva até o três",
+        "offset": 3.39,
+        "vez": 1,
+        "fim": true
+      },
+      "junto": true
+    },
+    {
+      "arte": "clube-detetive-tempo-doze",
+      "id": "minutos",
+      "x": 1010,
+      "y": 486,
+      "escala": 1,
+      "de": "faça junto",
+      "seca": true,
+      "mover": [
+        {
+          "em": {
+            "fala": "uma curva até o três",
+            "offset": 0.25,
+            "vez": 1,
+            "fim": true
+          },
+          "x": 1010,
+          "y": 486,
+          "duracao": 3.15,
+          "arco": 0,
+          "graus": 90
+        }
+      ],
+      "junto": true
+    },
+    {
+      "arte": "clube-detetive-tempo-tres",
+      "id": "horas",
+      "x": 1010,
+      "y": 486,
+      "escala": 1,
+      "de": "faça junto",
+      "seca": true,
+      "mover": [
+        {
+          "em": {
+            "fala": "uma curva até o três",
+            "offset": 0.25,
+            "vez": 1,
+            "fim": true
+          },
+          "x": 1010,
+          "y": 486,
+          "duracao": 3.15,
+          "arco": 0,
+          "graus": 7.5
+        }
+      ],
+      "junto": true
+    },
+    {
+      "arte": "clube-detetive-dedo",
+      "id": "dedo-do-dede",
+      "x": 958,
+      "y": 214,
+      "escala": 1,
+      "de": "aponte o dedo",
+      "ate": "um quarto de volta passaram",
+      "mover": [
+        {
+          "em": {
+            "fala": "uma curva até o três",
+            "offset": 0.27,
+            "vez": 1,
+            "fim": true
+          },
+          "x": 1010.0899999999999,
+          "y": 219.13,
+          "duracao": 0.37,
+          "arco": 0
+        },
+        {
+          "em": {
+            "fala": "uma curva até o três",
+            "offset": 0.66,
+            "vez": 1,
+            "fim": true
+          },
+          "x": 1060.18,
+          "y": 234.32,
+          "duracao": 0.37,
+          "arco": 0
+        },
+        {
+          "em": {
+            "fala": "uma curva até o três",
+            "offset": 1.05,
+            "vez": 1,
+            "fim": true
+          },
+          "x": 1106.34,
+          "y": 259.0,
+          "duracao": 0.37,
+          "arco": 0
+        },
+        {
+          "em": {
+            "fala": "uma curva até o três",
+            "offset": 1.44,
+            "vez": 1,
+            "fim": true
+          },
+          "x": 1146.8,
+          "y": 292.2,
+          "duracao": 0.37,
+          "arco": 0
+        },
+        {
+          "em": {
+            "fala": "uma curva até o três",
+            "offset": 1.83,
+            "vez": 1,
+            "fim": true
+          },
+          "x": 1180.0,
+          "y": 332.66,
+          "duracao": 0.37,
+          "arco": 0
+        },
+        {
+          "em": {
+            "fala": "uma curva até o três",
+            "offset": 2.22,
+            "vez": 1,
+            "fim": true
+          },
+          "x": 1204.68,
+          "y": 378.82,
+          "duracao": 0.37,
+          "arco": 0
+        },
+        {
+          "em": {
+            "fala": "uma curva até o três",
+            "offset": 2.61,
+            "vez": 1,
+            "fim": true
+          },
+          "x": 1219.87,
+          "y": 428.91,
+          "duracao": 0.37,
+          "arco": 0
+        },
+        {
+          "em": {
+            "fala": "uma curva até o três",
+            "offset": 3.0,
+            "vez": 1,
+            "fim": true
+          },
+          "x": 1225.0,
+          "y": 481.0,
+          "duracao": 0.37,
+          "arco": 0
+        }
+      ],
+      "junto": true,
+      "frente": true
+    },
+    {
+      "arte": "clube-detetive-tempo-confirmou",
+      "id": "confirmou",
+      "x": 850.0,
+      "y": 803,
+      "escala": 1,
+      "de": "um quarto de volta passaram"
+    }
+  ],
+  "camera": [
+    {
+      "alvo": "face-inicio",
+      "plano": "detalhe",
+      "zoom": 1.46,
+      "centroX": 960,
+      "centroY": 521,
+      "entradaS": 0,
+      "saidaS": 0,
+      "de": {
+        "fala": "primeiro eu",
+        "offset": 0.34,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": "veja a linha",
+      "compor": [
+        {
+          "ids": ["helena", "dede-crianca"],
+          "ocultar": true,
+          "firme": true
+        }
+      ]
+    },
+    {
+      "alvo": "linha",
+      "plano": "detalhe",
+      "zoom": 1.44,
+      "centroX": 960,
+      "centroY": 497,
+      "entradaS": 0,
+      "saidaS": 0,
+      "de": "veja a linha",
+      "ate": "o ponteiro grande vai",
+      "compor": [
+        {
+          "ids": ["helena", "dede-crianca"],
+          "ocultar": true,
+          "firme": true
+        }
+      ]
+    },
+    {
+      "alvo": "face-fim",
+      "plano": "detalhe",
+      "zoom": 1.46,
+      "centroX": 960,
+      "centroY": 521,
+      "entradaS": 0,
+      "saidaS": 0,
+      "de": "o ponteiro grande vai",
+      "ate": "uma volta inteira",
+      "compor": [
+        {
+          "ids": ["helena", "dede-crianca"],
+          "ocultar": true,
+          "firme": true
+        }
+      ]
+    }
+  ],
+  "gestos": [
+    {
+      "ator": "helena",
+      "em": "quantos minutos de",
+      "pose": "escuta",
+      "segundos": 6.51,
+      "junto": true
+    },
+    {
+      "ator": "dede-crianca",
+      "em": "quantos minutos de",
+      "pose": "pensar",
+      "segundos": 6.51,
+      "junto": true
+    },
+    {
+      "ator": "dede-crianca",
+      "em": {
+        "fala": "uma curva até o três",
+        "offset": 0.27,
+        "vez": 1,
+        "fim": true
+      },
+      "pose": "apresentar",
+      "alvo": "trilha-0",
+      "junto": true
+    },
+    {
+      "ator": "dede-crianca",
+      "em": {
+        "fala": "uma curva até o três",
+        "offset": 0.66,
+        "vez": 1,
+        "fim": true
+      },
+      "pose": "apresentar",
+      "alvo": "trilha-1",
+      "junto": true
+    },
+    {
+      "ator": "dede-crianca",
+      "em": {
+        "fala": "uma curva até o três",
+        "offset": 1.05,
+        "vez": 1,
+        "fim": true
+      },
+      "pose": "apresentar",
+      "alvo": "trilha-2",
+      "junto": true
+    },
+    {
+      "ator": "dede-crianca",
+      "em": {
+        "fala": "uma curva até o três",
+        "offset": 1.44,
+        "vez": 1,
+        "fim": true
+      },
+      "pose": "apresentar",
+      "alvo": "trilha-3",
+      "junto": true
+    },
+    {
+      "ator": "dede-crianca",
+      "em": {
+        "fala": "uma curva até o três",
+        "offset": 1.83,
+        "vez": 1,
+        "fim": true
+      },
+      "pose": "apresentar",
+      "alvo": "trilha-4",
+      "junto": true
+    },
+    {
+      "ator": "dede-crianca",
+      "em": {
+        "fala": "uma curva até o três",
+        "offset": 2.22,
+        "vez": 1,
+        "fim": true
+      },
+      "pose": "apresentar",
+      "alvo": "trilha-5",
+      "junto": true
+    },
+    {
+      "ator": "dede-crianca",
+      "em": {
+        "fala": "uma curva até o três",
+        "offset": 2.61,
+        "vez": 1,
+        "fim": true
+      },
+      "pose": "apresentar",
+      "alvo": "trilha-6",
+      "junto": true
+    },
+    {
+      "ator": "dede-crianca",
+      "em": {
+        "fala": "uma curva até o três",
+        "offset": 3.0,
+        "vez": 1,
+        "fim": true
+      },
+      "pose": "apresentar",
+      "alvo": "trilha-7",
+      "junto": true
+    },
+    {
+      "ator": "dede-crianca",
+      "em": {
+        "fala": "uma curva até o três",
+        "offset": 3.39,
+        "vez": 1,
+        "fim": true
+      },
+      "pose": "apresentar",
+      "segundos": 1.25,
+      "alvo": "trilha-8",
+      "junto": true
+    },
+    {
+      "ator": "helena",
+      "em": "aponte o dedo",
+      "pose": "escuta",
+      "segundos": 7.86,
+      "junto": true
+    }
+  ],
+  "situacoes": [
+    {
+      "acao": "O passarinho atravessa a tela.",
+      "ilustracao": "tv"
+    },
+    {
+      "acao": "A sessão começa às duas e quarenta e cinco.",
+      "ilustracao": "partida"
+    },
+    {
+      "acao": "O ponteiro vai do nove ao doze.",
+      "ilustracao": "cheia"
+    },
+    {
+      "acao": "Distinguir os dois intervalos de quinze.",
+      "ilustracao": "bloco-1"
+    },
+    {
+      "acao": "O desenho termina às três e quinze.",
+      "ilustracao": "termina"
+    },
+    {
+      "acao": "Acompanhar o dedo do doze ao três.",
+      "ilustracao": "dedo-do-dede"
+    }
+  ],
+  "dialogos": [],
+  "som": {
+    "ambiente": "jardim",
+    "volume": 0.38,
+    "efeitos": []
+  },
+  "tratamentoVoz": {
+    "sha256": "6d8c2517263dc14b8c1c4b63dbfd1a0e3fed08ee915689ea5913bc4259a481b5",
+    "tempos": [
+      [0, 0],
+      [0.21, 0.09],
+      [0.68, 0.71],
+      [1.17, 1.17],
+      [13.01, 13],
+      [13.64, 13.57],
+      [14.1, 14.1],
+      [16.98, 17.18],
+      [17.51, 17.56],
+      [17.82, 17.82],
+      [41.19, 41.2],
+      [41.74, 41.26],
+      [41.84, 41.84],
+      [52.89, 53.17],
+      [53.3, 53.33],
+      [53.77, 53.73],
+      [54.15, 54.13],
+      [54.83, 54.83]
+    ]
+  }
+}

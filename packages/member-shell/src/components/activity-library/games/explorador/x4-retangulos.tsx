@@ -8,7 +8,7 @@ import {
 import { useEffect, useRef, useState } from 'react'
 import { useTemporizadores } from './a1-pecas'
 import { pos } from './a3-comum'
-import { BALOO, NUNITO } from './m1-pecas'
+import { BALOO, NUNITO, useRetrato } from './m1-pecas'
 import type { ExploradorGameProps } from './tipos'
 import { AreaX4, BotaoX4, TREME_X4, VINHO, X4_COR } from './x4-pecas'
 
@@ -22,7 +22,7 @@ import { AreaX4, BotaoX4, TREME_X4, VINHO, X4_COR } from './x4-pecas'
 
 const T = VINHO
 /** O ritmo do contador do contorno (um lado de quadradinho por passo). */
-const PASSO_CONTORNO = 55
+const PASSO_CONTORNO = 95
 
 type Ret = readonly [number, number]
 
@@ -38,6 +38,10 @@ export function RetangulosGame({
 }: ExploradorGameProps<'aula_exp_retangulos'>) {
   const decide = onDecide ?? onPlay
   const parado = disabled || mode === 'still'
+  const [painel, estreito] = useRetrato(740)
+  const lx = estreito ? 44 : 676
+  const ly = estreito ? 654 : 128
+  const larguraLista = estreito ? 604 : 476
   const n = config.quadradinhos
   const l = play.linhas
   const lista = play.lista
@@ -140,233 +144,258 @@ export function RetangulosGame({
   } as const
 
   return (
-    <AreaX4 tema={T} label="Os retângulos dos quadradinhos">
-      <span aria-hidden="true" style={{ ...pos(48, 150), ...NUNITO, fontSize: 24, color: T.deep }}>
-        linhas
-      </span>
-      <button
-        type="button"
-        aria-label="Uma linha a menos"
-        disabled={parado}
-        onClick={() => mudar(-1)}
-        className="transition active:translate-y-1"
-        style={{ ...pos(136, 128, 76, 76), ...botaoMenor }}
-      >
-        −
-      </button>
-      <span
-        role="status"
-        aria-label={`${l} ${l === 1 ? 'linha' : 'linhas'}`}
-        style={{
-          ...pos(222, 128, 84, 76),
-          ...BALOO,
-          borderRadius: 22,
-          background: T.main,
-          color: '#fff',
-          display: 'grid',
-          placeItems: 'center',
-          fontSize: 50,
-        }}
-      >
-        {l}
-      </span>
-      <button
-        type="button"
-        aria-label="Uma linha a mais"
-        disabled={parado}
-        onClick={() => mudar(1)}
-        className="transition active:translate-y-1"
-        style={{ ...pos(316, 128, 76, 76), ...botaoMenor }}
-      >
-        +
-      </button>
-      <BotaoX4
+    <div ref={painel} className="w-full min-w-0">
+      <AreaX4
+        largura={estreito ? 644 : undefined}
+        altura={estreito ? 1078 : undefined}
         tema={T}
-        label="Guardar"
-        disabled={parado}
-        onClick={guardar}
-        style={{ ...pos(424, 128, 220, 76), fontSize: 32, borderRadius: 24 }}
+        label="Os retângulos dos quadradinhos"
       >
-        <svg width="30" height="30" viewBox="0 0 24 24" aria-hidden="true">
-          <path d="M5 3h11l3 3v15H5z" fill="#fff" />
-          <rect x="8" y="3" width="7" height="5" fill={T.mainCru} />
-          <rect x="8" y="13" width="8" height="5" rx="1" fill={T.mainCru} />
-        </svg>
-        Guardar
-      </BotaoX4>
-
-      {Array.from({ length: n }, (_, i) => {
-        const col = Math.floor(i / R)
-        const row = i % R
-        const fora = col >= cheias
-        return (
-          <span
-            // biome-ignore lint/suspicious/noArrayIndexKey: os quadradinhos são iguais
-            key={i}
-            aria-hidden="true"
-            data-sobra={fora ? '1' : undefined}
-            style={{
-              ...pos(ox + col * z, oy + row * z, z, z),
-              boxSizing: 'border-box',
-              borderRadius: 6,
-              background: fora ? X4_COR.vermelhoClaro : X4_COR.rosa,
-              border: fora ? `3px dashed ${X4_COR.vermelho}` : `2px solid ${T.stepCru}`,
-              transition: 'left .35s ease, top .35s ease',
-              zIndex: 3,
-              animation: fora && treme === 'sobra' ? TREME_X4 : undefined,
-            }}
-          />
-        )
-      })}
-      {bordas.map((b) => (
-        <span
-          key={`${b.x}-${b.y}-${b.w}`}
-          aria-hidden="true"
-          style={{
-            ...pos(b.x, b.y, b.w, b.h),
-            borderRadius: 4,
-            background: X4_COR.amarelo,
-            boxShadow: '0 0 0 2px #b98100',
-            zIndex: 4,
-          }}
-        />
-      ))}
-      {conta ? (
         <span
           aria-hidden="true"
+          style={{ ...pos(48, 150), ...NUNITO, fontSize: 24, color: T.deep }}
+        >
+          linhas
+        </span>
+        <button
+          type="button"
+          aria-label="Uma linha a menos"
+          disabled={parado}
+          onClick={() => mudar(-1)}
+          className="transition active:translate-y-1"
+          style={{ ...pos(136, 128, 76, 76), ...botaoMenor }}
+        >
+          −
+        </button>
+        <span
+          role="status"
+          aria-label={`${l} ${l === 1 ? 'linha' : 'linhas'}`}
           style={{
-            ...pos(52, 594, 590),
+            ...pos(222, 128, 84, 76),
             ...BALOO,
-            textAlign: 'center',
-            fontSize: 34,
-            lineHeight: 1.1,
-            color: T.main,
+            borderRadius: 22,
+            background: T.main,
+            color: '#fff',
+            display: 'grid',
+            placeItems: 'center',
+            fontSize: 50,
           }}
         >
-          contorno: {conta.k}
+          {l}
         </span>
-      ) : null}
+        <button
+          type="button"
+          aria-label="Uma linha a mais"
+          disabled={parado}
+          onClick={() => mudar(1)}
+          className="transition active:translate-y-1"
+          style={{ ...pos(316, 128, 76, 76), ...botaoMenor }}
+        >
+          +
+        </button>
+        <BotaoX4
+          tema={T}
+          label="Guardar"
+          disabled={parado}
+          onClick={guardar}
+          style={{ ...pos(424, 128, 220, 76), fontSize: 32, borderRadius: 24 }}
+        >
+          <svg width="30" height="30" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M5 3h11l3 3v15H5z" fill="#fff" />
+            <rect x="8" y="3" width="7" height="5" fill={T.mainCru} />
+            <rect x="8" y="13" width="8" height="5" rx="1" fill={T.mainCru} />
+          </svg>
+          Guardar
+        </BotaoX4>
 
-      <div
-        aria-hidden="true"
-        style={{
-          ...pos(676, 128, 476, 520),
-          borderRadius: 26,
-          background: '#fff',
-          boxShadow: `0 0 0 3px ${T.edge}`,
-        }}
-      />
-      <span aria-hidden="true" style={{ ...pos(700, 136), ...NUNITO, fontSize: 22, color: T.deep }}>
-        lista
-      </span>
-      <span
-        aria-hidden="true"
-        style={{
-          ...pos(1010, 136, 120),
-          ...NUNITO,
-          fontSize: 18,
-          color: T.deep,
-          textAlign: 'right',
-        }}
-      >
-        contorno
-      </span>
-      {lista.map((q, i) => {
-        const [r, c] = q
-        const p = aulaContorno(q)
-        const m = Math.min(150 / c, (alturaLinha - 40) / r, 30)
-        const w = c * m
-        const h = r * m
-        const mx = 16 + (150 - w) / 2
-        const my = (alturaLinha - h) / 2
-        const on = play.escolha === i
-        const ok = on && disabled && p === menor
-        const mk = treme === i || (on && marks.has(`linha-${i}`))
-        const mostra = conta?.i === i ? conta.k : p
-        return (
-          <button
-            key={`${r}x${c}`}
-            type="button"
-            aria-label={`${r} por ${c}, contorno ${p}`}
-            aria-pressed={on}
-            disabled={parado}
-            onClick={() => decide({ ...play, escolha: i })}
-            className="fg-pop"
+        {Array.from({ length: n }, (_, i) => {
+          const col = Math.floor(i / R)
+          const row = i % R
+          const fora = col >= cheias
+          return (
+            <span
+              // biome-ignore lint/suspicious/noArrayIndexKey: os quadradinhos são iguais
+              key={i}
+              aria-hidden="true"
+              data-sobra={fora ? '1' : undefined}
+              style={{
+                ...pos(ox + col * z, oy + row * z, z, z),
+                boxSizing: 'border-box',
+                borderRadius: 6,
+                background: fora ? X4_COR.vermelhoClaro : X4_COR.rosa,
+                border: fora ? `3px dashed ${X4_COR.vermelho}` : `2px solid ${T.stepCru}`,
+                transition: 'left .35s ease, top .35s ease',
+                zIndex: 3,
+                animation: fora && treme === 'sobra' ? TREME_X4 : undefined,
+              }}
+            />
+          )
+        })}
+        {bordas.map((b) => (
+          <span
+            key={`${b.x}-${b.y}-${b.w}`}
+            aria-hidden="true"
             style={{
-              ...pos(692, 170 + i * passo, 444, alturaLinha),
-              border: 0,
-              padding: 0,
-              borderRadius: 22,
-              cursor: 'pointer',
-              background: ok ? X4_COR.verdeClaro : mk ? X4_COR.vermelhoClaro : '#fff',
-              boxShadow: ok
-                ? `0 0 0 4px ${X4_COR.verde}`
-                : mk
-                  ? `0 0 0 4px ${X4_COR.vermelho}`
-                  : on
-                    ? `0 0 0 4px ${T.main}`
-                    : `0 0 0 2px ${T.edge}`,
-              animation: mk ? TREME_X4 : undefined,
+              ...pos(b.x, b.y, b.w, b.h),
+              borderRadius: 4,
+              background: X4_COR.amarelo,
+              boxShadow: '0 0 0 2px #b98100',
+              zIndex: 4,
+            }}
+          />
+        ))}
+        {!conta && !fecha(l) && (
+          <span
+            style={{
+              ...pos(52, 594, 590),
+              ...BALOO,
+              textAlign: 'center',
+              fontSize: 28,
+              color: T.deep,
             }}
           >
-            {Array.from({ length: r * c }, (_, j) => (
+            Sobrou! Mude as linhas.
+          </span>
+        )}
+        {conta ? (
+          <span
+            aria-hidden="true"
+            style={{
+              ...pos(52, 594, 590),
+              ...BALOO,
+              textAlign: 'center',
+              fontSize: 34,
+              lineHeight: 1.1,
+              color: T.main,
+            }}
+          >
+            contorno: {conta.k}
+          </span>
+        ) : null}
+
+        <div
+          aria-hidden="true"
+          style={{
+            ...pos(lx, ly, larguraLista, 520),
+            borderRadius: 26,
+            background: '#fff',
+            boxShadow: `0 0 0 3px ${T.edge}`,
+          }}
+        />
+        <span
+          aria-hidden="true"
+          style={{ ...pos(lx + 18, ly + 4), ...NUNITO, fontSize: 22, color: T.deep }}
+        >
+          Lista · {lista.length} de {todos}
+        </span>
+        <span
+          aria-hidden="true"
+          style={{
+            ...pos(lx + larguraLista - 166, ly + 4, 136),
+            ...NUNITO,
+            fontSize: 23,
+            color: T.deep,
+            textAlign: 'right',
+          }}
+        >
+          Contorno
+        </span>
+        {lista.map((q, i) => {
+          const [r, c] = q
+          const p = aulaContorno(q)
+          const m = Math.min(150 / c, (alturaLinha - 40) / r, 30)
+          const w = c * m
+          const h = r * m
+          const mx = 16 + (150 - w) / 2
+          const my = (alturaLinha - h) / 2
+          const on = play.escolha === i
+          const ok = on && disabled && p === menor
+          const mk = treme === i || (on && marks.has(`linha-${i}`))
+          return (
+            <button
+              key={`${r}x${c}`}
+              type="button"
+              aria-label={`${r} por ${c}, contorno ${p}`}
+              aria-pressed={on}
+              disabled={parado}
+              onClick={() => decide({ ...play, escolha: i })}
+              className="fg-pop"
+              style={{
+                ...pos(lx + 16, ly + 48 + i * passo, larguraLista - 32, alturaLinha),
+                border: 0,
+                padding: 0,
+                borderRadius: 22,
+                cursor: 'pointer',
+                background: ok ? X4_COR.verdeClaro : mk ? X4_COR.vermelhoClaro : '#fff',
+                boxShadow: ok
+                  ? `0 0 0 4px ${X4_COR.verde}`
+                  : mk
+                    ? `0 0 0 4px ${X4_COR.vermelho}`
+                    : on
+                      ? `0 0 0 4px ${T.main}`
+                      : `0 0 0 2px ${T.edge}`,
+                animation: mk ? TREME_X4 : undefined,
+              }}
+            >
+              {Array.from({ length: r * c }, (_, j) => (
+                <span
+                  // biome-ignore lint/suspicious/noArrayIndexKey: os quadradinhos da miniatura
+                  key={j}
+                  aria-hidden="true"
+                  className="absolute"
+                  style={{
+                    left: Math.round(mx + (j % c) * m),
+                    top: Math.round(my + Math.floor(j / c) * m),
+                    width: Math.ceil(m),
+                    height: Math.ceil(m),
+                    boxSizing: 'border-box',
+                    background: X4_COR.rosa,
+                    border: `1.5px solid ${T.stepCru}`,
+                  }}
+                />
+              ))}
               <span
-                // biome-ignore lint/suspicious/noArrayIndexKey: os quadradinhos da miniatura
-                key={j}
                 aria-hidden="true"
                 className="absolute"
                 style={{
-                  left: Math.round(mx + (j % c) * m),
-                  top: Math.round(my + Math.floor(j / c) * m),
-                  width: Math.ceil(m),
-                  height: Math.ceil(m),
-                  boxSizing: 'border-box',
-                  background: X4_COR.rosa,
-                  border: `1.5px solid ${T.stepCru}`,
+                  ...BALOO,
+                  left: estreito ? 216 : 181,
+                  top: alturaLinha / 2 - 30,
+                  width: estreito ? 170 : 128,
+                  textAlign: 'center',
+                  fontSize: estreito ? 34 : 26,
+                  lineHeight: 1.15,
+                  color: X4_COR.tinta,
                 }}
-              />
-            ))}
-            <span
-              aria-hidden="true"
-              className="absolute"
-              style={{
-                ...BALOO,
-                left: 196,
-                top: alturaLinha / 2 - 30,
-                width: 128,
-                textAlign: 'center',
-                fontSize: 26,
-                lineHeight: 1.15,
-                color: X4_COR.tinta,
-              }}
-            >
-              {/* O sinal de vezes só chega na aula 22. */}
-              {r === 1 ? '1 linha' : `${r} linhas`}
-              <br />
-              de {c}
-            </span>
-            <span
-              aria-hidden="true"
-              className="absolute"
-              style={{
-                ...BALOO,
-                right: 16,
-                top: alturaLinha / 2 - 40,
-                width: 100,
-                height: 80,
-                borderRadius: 20,
-                background: '#fde1ee',
-                display: 'grid',
-                placeItems: 'center',
-                fontSize: 50,
-                color: T.main,
-              }}
-            >
-              {mostra}
-            </span>
-          </button>
-        )
-      })}
-    </AreaX4>
+              >
+                {/* O sinal de vezes só chega na aula 22. */}
+                {r === 1 ? '1 linha' : `${r} linhas`}
+                <br />
+                de {c}
+              </span>
+              <span
+                aria-hidden="true"
+                className="absolute"
+                style={{
+                  ...BALOO,
+                  right: 16,
+                  top: alturaLinha / 2 - 40,
+                  width: 100,
+                  height: 80,
+                  borderRadius: 20,
+                  background: '#fde1ee',
+                  display: 'grid',
+                  placeItems: 'center',
+                  fontSize: 50,
+                  color: T.main,
+                }}
+              >
+                {p}
+              </span>
+            </button>
+          )
+        })}
+      </AreaX4>
+    </div>
   )
 }

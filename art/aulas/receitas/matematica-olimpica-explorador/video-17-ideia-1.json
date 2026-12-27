@@ -1,0 +1,698 @@
+{
+  "versao": 1,
+  "cenario": "clube-sala",
+  "esperaViva": true,
+  "atores": [
+    {
+      "id": "helena",
+      "x": 229,
+      "y": 147,
+      "escala": 1.14
+    },
+    {
+      "id": "dede-crianca",
+      "x": 1650,
+      "y": 205,
+      "escala": 1.11,
+      "de": "agora vamos"
+    }
+  ],
+  "pecas": [
+    {
+      "arte": "clube-detetive-tempo-roda",
+      "id": "semana",
+      "x": 430,
+      "y": 142,
+      "escala": 1,
+      "de": "agora vamos",
+      "ate": "na hora de marcar"
+    },
+    {
+      "arte": "clube-detetive-tempo-pino",
+      "id": "parque",
+      "x": 1070.46,
+      "y": 506.38,
+      "escala": 0.79,
+      "de": "hoje é terça",
+      "ate": "na hora de marcar",
+      "mover": [
+        {
+          "em": "amanhã é quarta",
+          "x": 994.18,
+          "y": 602.04,
+          "duracao": 0.53,
+          "arco": 0
+        },
+        {
+          "em": {
+            "fala": "olhe a volta",
+            "offset": 0.23,
+            "vez": 1,
+            "fim": false
+          },
+          "x": 871.82,
+          "y": 602.04,
+          "duracao": 0.53,
+          "arco": 0
+        },
+        {
+          "em": {
+            "fala": "olhe a volta",
+            "offset": 1.04,
+            "vez": 1,
+            "fim": false
+          },
+          "x": 795.54,
+          "y": 506.38,
+          "duracao": 0.53,
+          "arco": 0
+        },
+        {
+          "em": {
+            "fala": "olhe a volta",
+            "offset": 1.85,
+            "vez": 1,
+            "fim": false
+          },
+          "x": 822.76,
+          "y": 387.09,
+          "duracao": 0.53,
+          "arco": 0
+        },
+        {
+          "em": {
+            "fala": "olhe a volta",
+            "offset": 2.66,
+            "vez": 1,
+            "fim": false
+          },
+          "x": 933.0,
+          "y": 334.0,
+          "duracao": 0.53,
+          "arco": 0
+        },
+        {
+          "em": {
+            "fala": "olhe a volta",
+            "offset": 3.47,
+            "vez": 1,
+            "fim": false
+          },
+          "x": 1043.24,
+          "y": 387.09,
+          "duracao": 0.53,
+          "arco": 0
+        },
+        {
+          "em": {
+            "fala": "olhe a volta",
+            "offset": 4.280000000000001,
+            "vez": 1,
+            "fim": false
+          },
+          "x": 1070.46,
+          "y": 506.38,
+          "duracao": 0.53,
+          "arco": 0
+        },
+        {
+          "em": "quarta o passeio",
+          "x": 994.18,
+          "y": 602.04,
+          "duracao": 0.53,
+          "arco": 0
+        }
+      ]
+    },
+    {
+      "arte": "clube-detetive-tempo-parque",
+      "id": "arvore",
+      "x": 852,
+      "y": 369,
+      "escala": 1,
+      "de": "vai ao parque",
+      "ate": {
+        "fala": "o dedé começa",
+        "offset": 0.35,
+        "vez": 1,
+        "fim": false
+      }
+    },
+    {
+      "arte": "clube-detetive-tempo-oito-dias",
+      "id": "oito-dias",
+      "x": 836.0,
+      "y": 532,
+      "escala": 1,
+      "de": "daqui a oito",
+      "ate": {
+        "fala": "o dedé começa",
+        "offset": 0.35,
+        "vez": 1,
+        "fim": false
+      }
+    },
+    {
+      "arte": "clube-detetive-tempo-passo-0",
+      "id": "passo-0",
+      "x": 904.0,
+      "y": 449,
+      "escala": 1,
+      "de": {
+        "fala": "o dedé começa",
+        "offset": 0.35,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": "amanhã é quarta",
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-tempo-passo-1",
+      "id": "passo-1",
+      "x": 904.0,
+      "y": 449,
+      "escala": 1,
+      "de": "amanhã é quarta",
+      "ate": {
+        "fala": "olhe a volta",
+        "offset": 0.23,
+        "vez": 1,
+        "fim": false
+      },
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-tempo-passo-2",
+      "id": "passo-2",
+      "x": 904.0,
+      "y": 449,
+      "escala": 1,
+      "de": {
+        "fala": "olhe a volta",
+        "offset": 0.23,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": {
+        "fala": "olhe a volta",
+        "offset": 1.04,
+        "vez": 1,
+        "fim": false
+      },
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-tempo-passo-3",
+      "id": "passo-3",
+      "x": 904.0,
+      "y": 449,
+      "escala": 1,
+      "de": {
+        "fala": "olhe a volta",
+        "offset": 1.04,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": {
+        "fala": "olhe a volta",
+        "offset": 1.85,
+        "vez": 1,
+        "fim": false
+      },
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-tempo-passo-4",
+      "id": "passo-4",
+      "x": 904.0,
+      "y": 449,
+      "escala": 1,
+      "de": {
+        "fala": "olhe a volta",
+        "offset": 1.85,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": {
+        "fala": "olhe a volta",
+        "offset": 2.66,
+        "vez": 1,
+        "fim": false
+      },
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-tempo-passo-5",
+      "id": "passo-5",
+      "x": 904.0,
+      "y": 449,
+      "escala": 1,
+      "de": {
+        "fala": "olhe a volta",
+        "offset": 2.66,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": {
+        "fala": "olhe a volta",
+        "offset": 3.47,
+        "vez": 1,
+        "fim": false
+      },
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-tempo-passo-6",
+      "id": "passo-6",
+      "x": 904.0,
+      "y": 449,
+      "escala": 1,
+      "de": {
+        "fala": "olhe a volta",
+        "offset": 3.47,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": {
+        "fala": "olhe a volta",
+        "offset": 4.280000000000001,
+        "vez": 1,
+        "fim": false
+      },
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-tempo-passo-7",
+      "id": "passo-7",
+      "x": 904.0,
+      "y": 449,
+      "escala": 1,
+      "de": {
+        "fala": "olhe a volta",
+        "offset": 4.280000000000001,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": "quarta o passeio",
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-tempo-passo-8",
+      "id": "passo-8",
+      "x": 904.0,
+      "y": 449,
+      "escala": 1,
+      "de": "quarta o passeio",
+      "ate": "na hora de marcar",
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-tempo-agenda",
+      "id": "agenda",
+      "x": 397,
+      "y": 215,
+      "escala": 1,
+      "de": "na hora de marcar",
+      "ate": "quando um mês",
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-tempo-mes-0",
+      "id": "mes-0",
+      "x": 412,
+      "y": 290,
+      "escala": 1,
+      "de": "os outros têm",
+      "ate": "quando um mês"
+    },
+    {
+      "arte": "clube-detetive-tempo-mes-1",
+      "id": "mes-1",
+      "x": 698,
+      "y": 290,
+      "escala": 1,
+      "de": "fevereiro tem",
+      "ate": "quando um mês"
+    },
+    {
+      "arte": "clube-detetive-tempo-mes-2",
+      "id": "mes-2",
+      "x": 984,
+      "y": 290,
+      "escala": 1,
+      "de": "os outros têm",
+      "ate": "quando um mês"
+    },
+    {
+      "arte": "clube-detetive-tempo-mes-3",
+      "id": "mes-3",
+      "x": 1270,
+      "y": 290,
+      "escala": 1,
+      "de": "abril junho",
+      "ate": "quando um mês"
+    },
+    {
+      "arte": "clube-detetive-tempo-mes-4",
+      "id": "mes-4",
+      "x": 412,
+      "y": 490,
+      "escala": 1,
+      "de": "os outros têm",
+      "ate": "quando um mês"
+    },
+    {
+      "arte": "clube-detetive-tempo-mes-5",
+      "id": "mes-5",
+      "x": 698,
+      "y": 490,
+      "escala": 1,
+      "de": "junho",
+      "ate": "quando um mês"
+    },
+    {
+      "arte": "clube-detetive-tempo-mes-6",
+      "id": "mes-6",
+      "x": 984,
+      "y": 490,
+      "escala": 1,
+      "de": "os outros têm",
+      "ate": "quando um mês"
+    },
+    {
+      "arte": "clube-detetive-tempo-mes-7",
+      "id": "mes-7",
+      "x": 1270,
+      "y": 490,
+      "escala": 1,
+      "de": "os outros têm",
+      "ate": "quando um mês"
+    },
+    {
+      "arte": "clube-detetive-tempo-mes-8",
+      "id": "mes-8",
+      "x": 412,
+      "y": 690,
+      "escala": 1,
+      "de": "setembro",
+      "ate": "quando um mês"
+    },
+    {
+      "arte": "clube-detetive-tempo-mes-9",
+      "id": "mes-9",
+      "x": 698,
+      "y": 690,
+      "escala": 1,
+      "de": "os outros têm",
+      "ate": "quando um mês"
+    },
+    {
+      "arte": "clube-detetive-tempo-mes-10",
+      "id": "mes-10",
+      "x": 984,
+      "y": 690,
+      "escala": 1,
+      "de": "novembro",
+      "ate": "quando um mês"
+    },
+    {
+      "arte": "clube-detetive-tempo-mes-11",
+      "id": "mes-11",
+      "x": 1270,
+      "y": 690,
+      "escala": 1,
+      "de": "os outros têm",
+      "ate": "quando um mês"
+    },
+    {
+      "arte": "clube-detetive-tempo-hoje",
+      "id": "hoje",
+      "x": 484,
+      "y": 343,
+      "escala": 1.51,
+      "de": "quando um mês",
+      "ate": "vamos voltar"
+    },
+    {
+      "arte": "clube-detetive-tempo-flecha",
+      "id": "flecha",
+      "x": 889,
+      "y": 422,
+      "escala": 1,
+      "de": "o outro começa",
+      "ate": "vamos voltar"
+    },
+    {
+      "arte": "clube-detetive-tempo-depois",
+      "id": "depois",
+      "x": 1058,
+      "y": 343,
+      "escala": 1.51,
+      "de": "no dia primeiro",
+      "ate": "vamos voltar"
+    },
+    {
+      "arte": "clube-detetive-tempo-roda",
+      "id": "volta",
+      "x": 430,
+      "y": 142,
+      "escala": 1,
+      "de": "vamos voltar"
+    },
+    {
+      "arte": "clube-detetive-tempo-pino",
+      "id": "recitar",
+      "x": 933.0,
+      "y": 334.0,
+      "escala": 0.79,
+      "de": "vamos voltar",
+      "mover": [
+        {
+          "em": {
+            "fala": "segunda vamos juntos",
+            "offset": 0.16,
+            "vez": 1,
+            "fim": false
+          },
+          "x": 1043.24,
+          "y": 387.09,
+          "duracao": 0.43,
+          "arco": 0
+        },
+        {
+          "em": "vamos juntos",
+          "x": 933.0,
+          "y": 334.0,
+          "duracao": 0.51,
+          "arco": 0
+        },
+        {
+          "em": "segunda terça",
+          "x": 1043.24,
+          "y": 387.09,
+          "duracao": 0.35,
+          "arco": 0
+        },
+        {
+          "em": "terça quarta",
+          "x": 1070.46,
+          "y": 506.38,
+          "duracao": 0.35,
+          "arco": 0
+        },
+        {
+          "em": "quarta quinta",
+          "x": 994.18,
+          "y": 602.04,
+          "duracao": 0.35,
+          "arco": 0
+        },
+        {
+          "em": "quinta sexta",
+          "x": 871.82,
+          "y": 602.04,
+          "duracao": 0.35,
+          "arco": 0
+        },
+        {
+          "em": "sexta e sábado",
+          "x": 795.54,
+          "y": 506.38,
+          "duracao": 0.35,
+          "arco": 0
+        },
+        {
+          "em": "sábado depois",
+          "x": 822.76,
+          "y": 387.09,
+          "duracao": 0.35,
+          "arco": 0
+        },
+        {
+          "em": "volta o domingo",
+          "x": 933.0,
+          "y": 334.0,
+          "duracao": 0.35,
+          "arco": 0
+        }
+      ]
+    }
+  ],
+  "camera": [
+    {
+      "alvo": "helena",
+      "plano": "medio-da-professora",
+      "zoom": 2.22,
+      "centroX": 951,
+      "centroY": 307,
+      "entradaS": 0,
+      "saidaS": 0,
+      "ate": "agora vamos",
+      "compor": [
+        {
+          "ids": ["helena"],
+          "dx": 722,
+          "dy": -66,
+          "escala": 1
+        }
+      ]
+    },
+    {
+      "alvo": "semana",
+      "plano": "detalhe",
+      "zoom": 1.24,
+      "centroX": 960,
+      "centroY": 502,
+      "entradaS": 0,
+      "saidaS": 0,
+      "de": {
+        "fala": "o dedé começa",
+        "offset": 0.35,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": "na hora de marcar",
+      "compor": [
+        {
+          "ids": ["helena", "dede-crianca"],
+          "ocultar": true,
+          "firme": true
+        }
+      ]
+    },
+    {
+      "alvo": "agenda",
+      "plano": "detalhe",
+      "zoom": 1.41,
+      "centroX": 960,
+      "centroY": 501,
+      "entradaS": 0,
+      "saidaS": 0,
+      "de": "na hora de marcar",
+      "ate": "quando um mês",
+      "compor": [
+        {
+          "ids": ["helena", "dede-crianca"],
+          "ocultar": true,
+          "firme": true
+        }
+      ]
+    }
+  ],
+  "gestos": [
+    {
+      "ator": "helena",
+      "em": "em que dia",
+      "pose": "escuta",
+      "segundos": 4.35,
+      "junto": true
+    },
+    {
+      "ator": "dede-crianca",
+      "em": "em que dia",
+      "pose": "pensar",
+      "segundos": 4.22,
+      "junto": true
+    },
+    {
+      "ator": "helena",
+      "em": "depois de trinta",
+      "pose": "apresentar",
+      "segundos": 1.43,
+      "alvo": "hoje"
+    },
+    {
+      "ator": "helena",
+      "em": "qual é o dia",
+      "pose": "escuta",
+      "segundos": 4.46,
+      "junto": true
+    },
+    {
+      "ator": "dede-crianca",
+      "em": "qual é o dia",
+      "pose": "pensar",
+      "segundos": 4.22,
+      "junto": true
+    }
+  ],
+  "situacoes": [
+    {
+      "acao": "Oito dias até o passeio.",
+      "ilustracao": "parque"
+    },
+    {
+      "acao": "Sete passos voltam à terça.",
+      "ilustracao": "passo-7"
+    },
+    {
+      "acao": "O oitavo leva à quarta.",
+      "ilustracao": "passo-8"
+    },
+    {
+      "acao": "Meses agrupados pelo número de dias.",
+      "ilustracao": "agenda"
+    },
+    {
+      "acao": "Primeiro de maio.",
+      "ilustracao": "depois"
+    },
+    {
+      "acao": "Nomear os dias seguindo o pino.",
+      "ilustracao": "recitar"
+    }
+  ],
+  "dialogos": [],
+  "som": {
+    "ambiente": "jardim",
+    "volume": 0.38,
+    "efeitos": []
+  },
+  "tratamentoVoz": {
+    "sha256": "eaa8bc6ab26d1ae95bb4ecafeab08a3a5c357e7638f134b9846f70729624c1f2",
+    "tempos": [
+      [0, 0],
+      [3.55, 3.53],
+      [4.54, 3.99],
+      [4.59, 4.29],
+      [4.62, 4.41],
+      [4.82, 4.83],
+      [4.98, 4.98],
+      [6.83, 6.8],
+      [7.03, 7.2],
+      [7.14, 8.08],
+      [7.18, 8.24],
+      [7.22, 8.36],
+      [7.51, 8.65],
+      [7.55, 8.77],
+      [8.83, 8.83],
+      [57.26, 57.25],
+      [57.78, 57.83],
+      [58.76, 58.76],
+      [59.23, 59.57],
+      [59.91, 59.96],
+      [60.55, 60.55]
+    ]
+  }
+}

@@ -29,6 +29,9 @@ import {
 import { ClassicStage } from '../preview/ClassicStage'
 import { ClassicDock } from './ClassicDock'
 
+// Na primeira abertura o React carrega o módulo do painel sob demanda.
+const primeiraAbertura = { timeout: 4000 }
+
 /**
  * A gaveta do clássico e o caminho único do erro (redesenho de 11/2026, D4): a gaveta começa
  * fechada só com as abas e os contadores; o erro do jogo aparece no palco ("Opa, o jogo parou"),
@@ -230,7 +233,11 @@ describe('a aba Desempenho (proposta aprovada em 20/11/2026)', () => {
     )
     render(wrap(<ClassicDock />))
     fireEvent.click(screen.getByRole('tab', { name: 'Desempenho' }))
-    const medir = await screen.findByRole('switch', { name: 'Medir o desempenho' })
+    const medir = await screen.findByRole(
+      'switch',
+      { name: 'Medir o desempenho' },
+      primeiraAbertura,
+    )
     expect(medir.getAttribute('aria-checked')).toBe('false')
     fireEvent.click(medir)
     expect(stores.ui.getState().measuring).toBe(true)
@@ -656,6 +663,8 @@ describe('Meus testes no Python (proposta aprovada em 20/11/2026)', () => {
     expect(
       await screen.findByText(
         'Nenhum teste ainda. Um teste chama uma função sua e confere se ela responde o que você queria.',
+        {},
+        primeiraAbertura,
       ),
     ).toBeTruthy()
     fireEvent.click(screen.getByRole('button', { name: '+ Novo teste' }))
@@ -778,7 +787,11 @@ describe('a aba Quatro jogadores (laboratório do Multiplayer, só a equipe)', (
     )
     expect(tabNames().at(-1)).toBe('Quatro jogadores')
     fireEvent.click(screen.getByRole('tab', { name: 'Quatro jogadores' }))
-    const open = await screen.findByRole('button', { name: 'Abrir as quatro telas' })
+    const open = await screen.findByRole(
+      'button',
+      { name: 'Abrir as quatro telas' },
+      primeiraAbertura,
+    )
     expect(open.hasAttribute('disabled')).toBe(false)
     expect(screen.getByText(/Só a equipe vê este teste/)).toBeTruthy()
   })
@@ -835,7 +848,9 @@ describe('a aba Jogar junto da criança (MP-45)', () => {
     expect(tabNames().at(-1)).toBe('Jogar junto')
     expect(tabNames().includes('Quatro jogadores')).toBe(false)
     fireEvent.click(screen.getByRole('tab', { name: 'Jogar junto' }))
-    expect(await screen.findByRole('heading', { name: 'Jogar com amigos' })).toBeTruthy()
+    expect(
+      await screen.findByRole('heading', { name: 'Jogar com amigos' }, primeiraAbertura),
+    ).toBeTruthy()
     expect(screen.queryByRole('button', { name: 'Abrir as quatro telas' }) === null).toBe(true)
   })
 })
