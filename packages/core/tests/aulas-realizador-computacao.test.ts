@@ -173,7 +173,9 @@ test('Rever oferece um lembrete próprio em cada prática, com texto disponível
   const voz = readFileSync(pasta + '../vozes/zappy-atividades.elevenlabs.txt', 'utf8')
   const lembretes = new Set<string>()
   for (const file of curso.lessonFiles) {
-    const bloco = JSON.parse(readFileSync(pasta + file, 'utf8')).blocks[2].content
+    const bloco = JSON.parse(readFileSync(pasta + file, 'utf8')).blocks.find(
+      (b: { key: string }) => b.key === 'faca-voce',
+    ).content
     for (const m of bloco.activity.momentos) {
       const { config, prompt, hints } = m.interaction
       expect([config.quadro, config.historia, prompt, ...hints]).not.toContain(m.rever)

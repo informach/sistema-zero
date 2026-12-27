@@ -22,6 +22,16 @@ export function respostaDoProjeto(
 ): { titulo: string; porque: string | null } {
   const { passed } = resposta
   const obrigatorios = resposta.objectives.filter((objetivo) => !objetivo.optional)
+  // Sem obrigatórios, "passed" só informa que a prática não impede o avanço.
+  if (obrigatorios.length === 0 && resposta.objectives.length > 0) {
+    const extras = resposta.objectives
+    const proximo = extras.find((objetivo) => !objetivo.passed)
+    const feitos = extras.filter((objetivo) => objetivo.passed).length
+    return {
+      titulo: proximo ? `Prática opcional · ${feitos} de ${extras.length}` : 'Prática concluída!',
+      porque: proximo ? proximo.hint || proximo.label : 'Você acertou todos os desafios extras.',
+    }
+  }
   const falta = obrigatorios.find((objetivo) => !objetivo.passed)
   if (!desde(faixa, 'construtor')) {
     const feito = obrigatorios.filter((objetivo) => objetivo.passed).at(-1)

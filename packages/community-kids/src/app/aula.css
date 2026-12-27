@@ -152,14 +152,26 @@ body:has(.kz-internet--aula) .kz-internet:not(.kz-internet--aula) {
   background: var(--sz-action);
 }
 
-/* Na aula com o Estúdio ao lado, as duas colunas ocupam 1320 px em uma
- * tela de 1440 px. A régua da faixa define o espaço acima do título. */
-@media (width >= 80rem) {
+/* O alto e as margens da mesa seguem a prancha de aula em cada largura.
+ * No celular ficam os 16 px da moldura. O divisor continua ajustável. */
+.kids-aula:has(.kz-estudio-na-aula) {
+  padding-top: calc(var(--fx-vao) * 0.7);
+}
+.kids-aula:has(.kz-estudio-na-aula) :has(> .kz-aula-alto) {
+  row-gap: calc(var(--fx-vao) * 0.7);
+}
+@media (31.25rem <= width < 56.25rem) {
+  .kids-aula:has(.kz-estudio-na-aula) {
+    --kids-lesson-gutter: 1.75rem;
+    padding-inline: var(--kids-lesson-gutter);
+  }
+}
+@media (width >= 56.25rem) {
   .kids-aula:has(.kz-estudio-na-aula) {
     --kids-lesson-gutter: 3.75rem;
-    padding-top: calc(var(--fx-vao) * 0.8);
   }
-
+}
+@media (width >= 80rem) {
   /* Na Faísca, o ícone mantém as ações em uma linha. O texto do botão
    * continua disponível para o leitor de tela e para a visita guiada. */
   .sz-lesson-block:has(.kz-estudio-na-aula [data-sz-faisca]) :has(> [data-sz-ampliar-editor]) {
