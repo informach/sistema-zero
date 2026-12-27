@@ -31,6 +31,26 @@ test('a capa do Kids libera os controles e preserva o vídeo e as legendas ao re
   expect(video.querySelector('track')?.getAttribute('srclang')).toBe('pt-BR')
 })
 
+test('se o navegador recusar a reprodução, o teclado continua no vídeo com os controles', async () => {
+  const view = render(
+    <PecasDoKids>
+      <LessonNativeVideo content={{ ...content, captions: [] }} />
+    </PecasDoKids>,
+  )
+  const video = view.container.querySelector('video')!
+  video.play = mock(async () => {
+    throw new DOMException('Reprodução bloqueada', 'NotAllowedError')
+  })
+  const capa = view.getByRole('button', { name: 'Reproduzir vídeo' })
+  capa.focus()
+  expect(video.getAttribute('tabindex')).toBe('-1')
+  fireEvent.click(capa)
+  await Promise.resolve()
+  expect(document.activeElement).toBe(video)
+  expect(video.controls).toBe(true)
+  expect(video.hasAttribute('tabindex')).toBe(false)
+})
+
 test('sem capa ou fora do Kids, o vídeo abre com os controles nativos', () => {
   const video = <LessonNativeVideo content={{ ...content, captions: [] }} />
   const view = render(

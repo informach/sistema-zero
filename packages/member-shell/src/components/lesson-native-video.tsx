@@ -47,6 +47,8 @@ export function LessonNativeVideo({ content }: { content: VideoBlock }) {
         void requestLessonMediaFocus(audioOwner.current)
         player?.onVideoPlayingChange?.(true)
       }}
+      // O clique transfere o foco antes de o React exibir os controles nativos.
+      tabIndex={showCover ? -1 : undefined}
       controls={!showCover}
       // Sem isto o Safari do iPhone ARRANCA o vídeo para a tela cheia nativa no
       // play, tirando a criança da aula (e da lista de seções) sem ela pedir.
