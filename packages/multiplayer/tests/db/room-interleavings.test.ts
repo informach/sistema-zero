@@ -407,7 +407,7 @@ async function runScenario(rig: MultiplayerRig, index: number, tally: Interleavi
         const closed = await w.stores[room.process].close(
           w.roomIds.get(room.key)!,
           room.generation,
-          'mp56-fim',
+          'host-closed',
         )
         if (!closed) throw new Error(`a sala ${room.key} não fechou no fim do cenário`)
       }

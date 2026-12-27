@@ -1,4 +1,5 @@
 import type { ProfileRevocation } from '@sistemazero/core/multiplayer/profile-revocation'
+import type { RoomCloseReason } from '@sistemazero/core/multiplayer/room-close-reasons'
 import {
   type SubjectPurgeCommand,
   SubjectPurgeCommandSchema,
@@ -50,7 +51,7 @@ import { closeLockedRoom } from '../rooms/close-room'
 import { SECOND_SWEEP_AFTER_MS } from './retention-policy'
 
 /** O motivo gravado na sala fechada pela exclusão (`rooms.close_reason`). */
-export const PURGE_CLOSE_REASON = 'account-purged'
+export const PURGE_CLOSE_REASON = 'account-purged' satisfies RoomCloseReason
 /**
  * Quem desfez o vínculo de confiança na exclusão: o próprio sistema (o id nulo). O vínculo exige
  * quem desfez; quem o criou ou a criança podem ser justamente quem saiu.

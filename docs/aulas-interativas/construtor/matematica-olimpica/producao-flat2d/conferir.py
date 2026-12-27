@@ -3,7 +3,7 @@ dos manifestos, sem precisar do bun).
 
     python docs/aulas-interativas/construtor/matematica-olimpica/producao-flat2d/conferir.py
 
-1. Os roteiros têm 65 clipes (3 nas aulas 1 a 15, 2 nas aulas 16 a 25), todos no cenas.json, e só eles.
+1. Os roteiros têm os clipes da fonte (3 por aula, 4 nas que têm três ideias), todos no cenas.json, e só eles.
 2. Toda âncora do cenas.json (planos e eventos) e do storyboard existe literalmente na fala do clipe.
 3. A fala de cada roteiro é igual ao .elevenlabs.txt (partes separadas por [long pause]), com uma tag de voz
    no começo de cada parte, e igual à fala montada da fonte (`construtor_video/`).
@@ -16,8 +16,8 @@ dos manifestos, sem precisar do bun).
 7. Elenco Helena, Dedé e Debinha e, quando tem função, o Zappy; Dedé ou Debinha em todo clipe; as
    vozes pelo contrato comum (`zappy_no_video.py`: o Zappy fala com a voz dele, uma frase inteira, nunca na
    pausa; o Dedé ou a Debinha dizem uma frase curta, nunca no clipe do Zappy, na abertura nem na pausa).
-8. Os manifestos aposentam os vídeos 3 a 6 antigos das aulas 1 a 15 (retireBlockKeys) sem tê-los nos blocos,
-   e cada aula tem as seções na ordem certa.
+8. Os manifestos aposentam o que a fonte manda (`aposentados`) sem tê-lo nos blocos, e cada aula tem as
+   seções na ordem certa: as ideias, o Faça você e o "Olho no engano".
 9. Os storyboards, o cenas.json, o README e as falas do Zappy, do Dedé e da Debinha em `../vozes/` estão em dia
    com storyboards.py.
 """
@@ -64,8 +64,9 @@ def main():
     por_clipe = {c['clipe']: c for c in cenas['clipes']}
 
     # 1. clipes
-    if len(clipes) != 65:
-        erro(f'esperava 65 clipes nos roteiros, achei {len(clipes)}')
+    esperados = sum(len(v['clipes']) for v in CONSTRUTOR_VIDEO.values())
+    if len(clipes) != esperados:
+        erro(f'esperava {esperados} clipes nos roteiros, achei {len(clipes)}')
     for chave in clipes:
         if chave not in por_clipe:
             erro(f'{chave}: está no roteiro e falta no cenas.json')
@@ -159,7 +160,7 @@ def main():
             if chave in blocos:
                 erro(f'{roteiro.name}: {chave} aposentado e ainda nos blocos')
         secoes = [s['key'] for s in manifesto['sections']]
-        esperado = ['ideia', 'ideia-1', 'faca-voce', 'conferir'] if n <= 15 else ['ideia', 'aplicar', 'faca-voce']
+        esperado = [*chaves(n)[:-1], 'faca-voce', 'conferir']
         if secoes != esperado:
             erro(f'{roteiro.name}: seções {secoes}, esperava {esperado}')
     problemas, _ = checar.conferir(sorted(jogo), jogo)

@@ -1,6 +1,8 @@
 'use client'
 import type { ActivityCataloguePage } from '@sistemazero/core/activity-attempts'
+import { createActivityPlayerApi } from '@sistemazero/member-shell/components/activity-library/activity-player-api'
 import { desde } from '@sistemazero/member-shell/components/kids'
+import { useLearningEntry } from '@sistemazero/member-shell/components/learning-entry'
 import { useNarracaoZappy } from '@sistemazero/member-shell/components/use-narracao-zappy'
 import { useRouter } from 'next/navigation'
 import { useEffect, useState } from 'react'
@@ -36,6 +38,7 @@ export function ConstructorMap({
   const level = constructorLevel(items)
   const band = mathBand(level)
   const router = useRouter()
+  const entry = useLearningEntry()
   const { falar, parar, hospedada, temVoz } = useNarracaoZappy()
   const narracao = hospedada && temVoz
   const estado = useQuadro()
@@ -118,7 +121,12 @@ export function ConstructorMap({
         }
         if (data.type === 'lab') {
           const id = labs.get(data.id)
-          if (id) router.push(enderecoDaTentativa(id, origin))
+          if (id) {
+            entry?.startAttempt(id, (signal) =>
+              createActivityPlayerApi('/api/bibliotecas').get(id, signal),
+            )
+            router.push(enderecoDaTentativa(id, origin))
+          }
           return
         }
         if (
@@ -182,6 +190,7 @@ export function ConstructorMap({
     subject,
     retry,
     router,
+    entry,
     level,
     band,
     falar,

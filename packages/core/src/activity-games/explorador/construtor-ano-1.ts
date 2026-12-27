@@ -800,9 +800,35 @@ export const CONSTRUTOR_ANO_1: AulasExploradorDoGrupo = {
   15: [
     antes3(16, 1, {
       rever: 'No vídeo: quem faz as duas coisas fica no meio, dentro dos dois aros.',
+      config: {
+        nomes: ['skate', 'patins'],
+        plano: ['Os dois juntos', 'Só skate e só patins', 'Todos'],
+      },
+      solution: {
+        registro: [
+          {
+            certo: 10,
+            erros: [{ valor: 13, fala: '13 conta também os do meio. Só skate é sem eles.' }],
+            outro: 'Confira: de quem usa skate, tire os que estão no meio.',
+          },
+          {
+            certo: 8,
+            erros: [{ valor: 11, fala: '11 conta também os do meio. Só patins é sem eles.' }],
+            outro: 'Confira: de quem usa patins, tire os que estão no meio.',
+          },
+          {
+            certo: 21,
+            erros: [
+              { valor: 24, fala: 'Os do meio foram contados duas vezes.' },
+              { valor: 18, fala: 'Faltou o meio: os que usam os dois.' },
+            ],
+            outro: 'Some as três regiões: só skate, o meio e só patins.',
+          },
+        ],
+      },
     }),
     novo3({
-      prompt: 'Leve cada criança ao lugar dela. Olhe o que ela faz no cartão.',
+      prompt: 'Ponha cada criança no desenho dos aros. Olhe o que ela faz no cartão.',
       hints: [
         'Quem faz os dois fica no meio. Quem não faz nenhum fica fora dos aros.',
         'Toque no cartão e depois no lugar.',
@@ -831,10 +857,10 @@ export const CONSTRUTOR_ANO_1: AulasExploradorDoGrupo = {
         },
         lacunas: [{ max: 2 }, { max: 2 }],
         pede: 'Quantas fazem pelo menos um dos dois?',
-        plano: ['Levar ao lugar certo', 'Contar os grupos'],
+        plano: ['Pôr nos aros', 'Contar os grupos'],
       },
       solution: {
-        acerto: 'Cada criança está no lugar dela.',
+        acerto: 'Os cartões estão certos.',
         registro: [
           {
             certo: 8,

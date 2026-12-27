@@ -128,7 +128,7 @@ export function DivisaoGame({
   }
 
   const digitos = String(resta).padStart(4, '0').split('').map(Number)
-  const cores = [tema.main, '#1b5cf3', '#0b7a54', '#e8a317']
+  const cores = ['#7a3ff2', '#1b5cf3', '#0b7a54', '#e8a317']
   const lead = String(resta).length
   const etapasVistas = play.tiradas
     .map((g, i) => {

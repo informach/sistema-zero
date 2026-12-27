@@ -1,22 +1,9 @@
-import architectAdvanced from './arquiteto-avancado.json'
-import architect from './arquiteto-basico.json'
-import architectIntermediate from './arquiteto-intermediario.json'
-import advanced from './avancado.json'
 import {
   isConstructorBasicItem,
   isConstructorBasicLibrary,
   TOTAL_ATIVIDADES_BASICAS,
 } from './catalogo-basico'
-import intermediate from './intermediario.json'
-import inventor from './inventor.json'
-import inventorAdvanced from './inventor-avancado.json'
-import inventorIntermediate from './inventor-intermediario.json'
-import realizadorAdvanced from './realizador-avancado.json'
-import realizador from './realizador-basico.json'
-import realizadorIntermediate from './realizador-intermediario.json'
-import visionaryAdvanced from './visionario-avancado.json'
-import visionary from './visionario-basico.json'
-import visionaryIntermediate from './visionario-intermediario.json'
+import idsPorNivel from './ids-matematica.generated.json'
 
 /**
  * Qual mapa de Matemática (do Construtor ao Realizador) uma biblioteca abre. Só dados: a página da
@@ -24,27 +11,15 @@ import visionaryIntermediate from './visionario-intermediario.json'
  * atividade, nunca pelo título: o título é o nome que a criança lê.
  */
 type Item = { activityId: string }
-export const catalogues = {
-  'realizador-basico': realizador,
-  'realizador-intermediario': realizadorIntermediate,
-  'realizador-avancado': realizadorAdvanced,
-  'visionario-basico': visionary,
-  'visionario-intermediario': visionaryIntermediate,
-  'visionario-avancado': visionaryAdvanced,
-  'arquiteto-avancado': architectAdvanced,
-  'arquiteto-basico': architect,
-  'arquiteto-intermediario': architectIntermediate,
-  'inventor-avancado': inventorAdvanced,
-  'inventor-intermediario': inventorIntermediate,
-  inventor,
-  intermediario: intermediate,
-  avancado: advanced,
-}
-// A ordem de registro também define a ordem de reconhecimento. Indexe cada acervo uma vez.
-const levels = (Object.keys(catalogues) as (keyof typeof catalogues)[]).map((level) => ({
+
+export type NivelDeMatematica = keyof typeof idsPorNivel | 'basico'
+const levels = (Object.keys(idsPorNivel) as (keyof typeof idsPorNivel)[]).map((level) => ({
   level,
-  ids: new Set(catalogues[level].map((c) => c.id)),
+  ids: new Set(idsPorNivel[level]),
 }))
+export function nivelDoCaso(id: string): NivelDeMatematica {
+  return levels.find(({ ids }) => ids.has(id))?.level ?? 'basico'
+}
 export function constructorLevel(items: readonly Item[]) {
   for (const { level, ids } of levels) {
     if (

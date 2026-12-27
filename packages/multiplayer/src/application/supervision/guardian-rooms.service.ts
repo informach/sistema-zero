@@ -3,6 +3,7 @@ import {
   type GuardianPlayingRoom,
   type GuardianRooms,
 } from '@sistemazero/core/multiplayer/guardian-rooms'
+import type { RoomCloseReason } from '@sistemazero/core/multiplayer/room-close-reasons'
 import { and, asc, desc, eq, inArray, isNull, ne } from 'drizzle-orm'
 import { z } from 'zod'
 import type { MultiplayerActor } from '../../domain/actor'
@@ -28,7 +29,7 @@ type Room = typeof rooms.$inferSelect
 /** Salas que ainda contam: tudo que não fechou (a reservada só enquanto a posse vale). */
 const NOT_CLOSED = ['reserved', 'lobby', 'running', 'recovering', 'draining'] as const
 /** O motivo gravado na sala que o responsável encerrou (`rooms.close_reason`). */
-export const GUARDIAN_CLOSE_REASON = 'guardian-closed'
+export const GUARDIAN_CLOSE_REASON = 'guardian-closed' satisfies RoomCloseReason
 
 const refuse = (code: ConstructorParameters<typeof RoomRefusal>[0]): never => {
   throw new RoomRefusal(code)

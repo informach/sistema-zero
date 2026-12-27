@@ -1,3 +1,4 @@
+import type { RoomCloseReason } from '@sistemazero/core/multiplayer/room-close-reasons'
 import { and, eq, gt, inArray, lte, or } from 'drizzle-orm'
 import { rooms } from './schema'
 import { normalizedUuid, type RoomTransaction } from './transaction'
@@ -28,7 +29,7 @@ export class RoomRepository {
     from: typeof rooms.$inferSelect.status
     to: typeof rooms.$inferSelect.status
     now: Date
-    closeReason?: string
+    closeReason?: RoomCloseReason
     /** O processo dono renova a posse junto com a transição. */
     leaseUntil?: Date
   }) {

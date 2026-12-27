@@ -4,7 +4,6 @@ import { nomeDoDiario } from './edicoes'
 import { chaveDoRegistro } from './guardado'
 import { PERCURSOS } from './percursos'
 import { PRATICA_R as practiceR, FONTES_R as refsV, TESTES_R as testsV } from './realizador-casos'
-import { planRead, quizHint, quizVA } from './realizador-pratica.json'
 export const realizadorStyles = `#library #testNotice,#library #quizReply{padding:10px 12px;border-radius:13px;background:#e8effe;color:#164398;line-height:1.3;font-size:16px;font-weight:850}
 #library .good,#library #testNotice.good,#library #quizReply.good{background:#ddf9ee;color:#045d42}
 #library .quizVA{display:grid;gap:10px}
@@ -115,6 +114,7 @@ export function mountRealizador({
   feedback,
   resetReason,
 }) {
+  const { planRead, quizHint, quizVA } = host.edicao.basico
   const DIARIO = nomeDoDiario(host)
   const DATA = games.map((g) => [g.title, g.img, null, g.original, g.skill])
   const forecasts = games.map((g) => g.rounds[1].forecast)

@@ -143,7 +143,8 @@ export function createActivityPlayerApi(base: string) {
   const post = (url: string, body: unknown) =>
     request(url, { method: 'POST', body: JSON.stringify(body) }, view)
   return {
-    get: (attemptId: string) => request(attempt(attemptId), { method: 'GET' }, view),
+    get: (attemptId: string, signal?: AbortSignal) =>
+      request(attempt(attemptId), { method: 'GET', signal }, view),
     /** As formas da atividade nesta edição. */
     sheet: (activityId: string, revisionId: string) =>
       request(`${base}/fichas/${activityId}/${revisionId}`, { method: 'GET' }, (body) =>

@@ -54,9 +54,7 @@ async function abrir(
   level: number,
   submit?: () => Promise<Resposta>,
 ) {
-  const { mountFinance } = await import(
-    '../src/components/activity-library/games/construtor-financeira/board.js'
-  )
+  const { mountFinance } = await import('./support/montar-financas')
   const element = document.createElement('div')
   document.body.append(element)
   const board = mountFinance(element, {
@@ -174,9 +172,7 @@ for (const [tier, catalogo, jogos] of [
   ['inventor-avancado', inventorAdvancedCatalogue, inventorAdvancedGames],
 ] as const)
   test(`${tier} · na segunda pergunta, o balão mostra a feita, a de agora e o recado, até o fim`, async () => {
-    const { mountFinance } = await import(
-      '../src/components/activity-library/games/construtor-financeira/board.js'
-    )
+    const { mountFinance } = await import('./support/montar-financas')
     const falhas: string[] = []
     let conferidas = 0
     for (const [g, jogo] of catalogo.entries())
@@ -270,9 +266,7 @@ for (const [tier, catalogo, jogos] of [
   }, 120_000)
 
 test('Inventor intermediário 42 e 43 · "Mês a mês" abre também na segunda pergunta', async () => {
-  const { mountFinance } = await import(
-    '../src/components/activity-library/games/construtor-financeira/board.js'
-  )
+  const { mountFinance } = await import('./support/montar-financas')
   for (const jogo of [42, 43]) {
     const values = inventorIntermediateCatalogue[jogo - 1]?.rounds[2]?.solution.accepted[0]
     const element = document.createElement('div')

@@ -1,0 +1,263 @@
+{
+  "version": 5,
+  "courseSlug": "matematica-olimpica-construtor",
+  "lessonSlug": "matematica-olimpica-construtor-41-horas-minutos-e-segundos",
+  "title": "Horas, minutos e segundos",
+  "blocks": [
+    {
+      "key": "video-41-ideia",
+      "plannedVideo": "Título: Primeiro até a hora cheia\n\nFala integral e direção visual no roteiro 41-horas-minutos-e-segundos.roteiro.md, Parte 1."
+    },
+    {
+      "key": "video-41-ideia-1",
+      "plannedVideo": "Título: Segundos, e o que passa do horário\n\nFala integral e direção visual no roteiro 41-horas-minutos-e-segundos.roteiro.md, Parte 2."
+    },
+    {
+      "key": "faca-voce",
+      "content": {
+        "kind": "interactive",
+        "title": "Faça você",
+        "instructions": "Agora é a sua vez: faça como no vídeo e depois um caso novo.",
+        "hints": [],
+        "required": true,
+        "activity": {
+          "type": "faisca-game",
+          "momentos": [
+            {
+              "key": "como-no-video",
+              "title": "Como no vídeo",
+              "rever": "No vídeo: o ponteiro pequeno mostra a hora, e o grande, os minutos.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Acerte o relógio em 7 horas e 35 minutos.",
+                "hints": ["Cada número do relógio vale 5 minutos para o ponteiro grande."],
+                "config": {
+                  "mechanic": "aula_con_ano",
+                  "tema": "#b5470a",
+                  "quadro": {
+                    "tipo": "ano",
+                    "quadro": {
+                      "tipo": "relogio",
+                      "modo": "ponteiros",
+                      "inicio": 420,
+                      "alvo": 455,
+                      "passo": 5,
+                      "mostraAlvo": false
+                    }
+                  },
+                  "painel": {
+                    "titulo": "De 7h35 às 8h",
+                    "linhas": ["Faltam [] minutos", "para as 8 horas.", "2 minutos = [] segundos"]
+                  },
+                  "lacunas": [
+                    {
+                      "max": 3
+                    },
+                    {
+                      "max": 3
+                    }
+                  ],
+                  "pede": "Quantos minutos faltam para as 8 horas?",
+                  "plano": ["Acertar o relógio", "Contar o tempo"]
+                },
+                "solution": {
+                  "mechanic": "aula_con_ano",
+                  "acerto": "O relógio marca 7h35.",
+                  "registro": [
+                    {
+                      "certo": 25,
+                      "erros": [
+                        {
+                          "valor": 65,
+                          "fala": "A hora tem 60 minutos, e não 100."
+                        },
+                        {
+                          "valor": 35,
+                          "fala": "35 são os minutos que já passaram."
+                        }
+                      ],
+                      "outro": "Conte de 5 em 5, do 7 até o 12 do relógio."
+                    },
+                    {
+                      "certo": 120,
+                      "erros": [
+                        {
+                          "valor": 200,
+                          "fala": "O minuto tem 60 segundos, e não 100."
+                        }
+                      ],
+                      "outro": "Cada minuto tem 60 segundos."
+                    }
+                  ],
+                  "explanation": "Isso! 35 + 25 = 60 minutos. E 2 minutos são 120 segundos."
+                }
+              }
+            },
+            {
+              "key": "outro-caso",
+              "title": "Agora outro caso",
+              "rever": "No vídeo: ande primeiro até a hora cheia.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Quanto dura a sessão? Ande pela linha até a bandeira.",
+                "hints": ["Ande de 10 em 10 até as 9h. Depois use o +1 hora."],
+                "config": {
+                  "mechanic": "aula_con_duracao",
+                  "momento": 1,
+                  "hora": 8,
+                  "inicio": 20,
+                  "fim": 130,
+                  "ate": 150,
+                  "trechos": true,
+                  "lacunas": [3],
+                  "plano": ["Até a hora cheia", "Horas inteiras", "Minutos que faltam"],
+                  "tema": "#b5470a"
+                },
+                "solution": {
+                  "mechanic": "aula_con_duracao",
+                  "minutos": 110,
+                  "registro": [
+                    {
+                      "certo": 110,
+                      "erros": [
+                        {
+                          "valor": 190,
+                          "fala": "Isso conta a hora como 100 minutos. Uma hora tem 60."
+                        }
+                      ],
+                      "outro": "Some os três trechos da linha."
+                    }
+                  ],
+                  "realce": [
+                    {
+                      "lacuna": 0,
+                      "valor": 190,
+                      "marca": "hora"
+                    },
+                    {
+                      "lacuna": 0,
+                      "marca": "trechos"
+                    }
+                  ],
+                  "explanation": "Isso! 40 + 60 + 10 = 110 minutos, de 8h20 até 10h10."
+                }
+              }
+            },
+            {
+              "key": "desafio",
+              "title": "Agora um desafio",
+              "rever": "No vídeo: primeiro ande até o horário marcado, depois conte o que passa dele.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Uma aula começa às 14h50. Quantos minutos dela passam das 15h?",
+                "hints": ["Primeiro até as 15h.", "Depois conte o que passa das 15h."],
+                "config": {
+                  "mechanic": "aula_con_tempo",
+                  "momento": 2,
+                  "inicio": 890,
+                  "passo": 10,
+                  "blocos": 10,
+                  "marco": 900,
+                  "nome": "aula",
+                  "lacunas": [
+                    {
+                      "caixas": 2,
+                      "max": 3
+                    }
+                  ],
+                  "plano": ["Até as 15h", "O que passa das 15h"],
+                  "tema": "#b5470a"
+                },
+                "solution": {
+                  "mechanic": "aula_con_tempo",
+                  "registro": [
+                    {
+                      "certo": 90,
+                      "erros": [
+                        {
+                          "valor": 100,
+                          "fala": "100 é a aula toda."
+                        },
+                        {
+                          "valor": 10,
+                          "fala": "10 é antes das 15h."
+                        }
+                      ],
+                      "outro": "Conte só os pedaços depois da linha das 15h."
+                    }
+                  ],
+                  "explanation": "Isso! 10 minutos até as 15h. Depois: 100 − 10 = 90 minutos."
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "key": "video-41-conferir",
+      "plannedVideo": "Título: Olho no engano: setenta minutos passam de uma hora\n\nFala integral e direção visual no roteiro 41-horas-minutos-e-segundos.roteiro.md, Parte 3."
+    }
+  ],
+  "sections": [
+    {
+      "key": "ideia",
+      "title": "Primeiro até a hora cheia",
+      "objective": "Ler as horas no relógio de ponteiros, calcular uma duração andando até a hora cheia, descobrir quanto passa de um horário e trocar minutos por segundos.",
+      "intent": "explanation",
+      "blockKeys": ["video-41-ideia"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-41-ideia"]
+      }
+    },
+    {
+      "key": "ideia-1",
+      "title": "Segundos, e o que passa do horário",
+      "objective": "Ler as horas no relógio de ponteiros, calcular uma duração andando até a hora cheia, descobrir quanto passa de um horário e trocar minutos por segundos.",
+      "intent": "explanation",
+      "blockKeys": ["video-41-ideia-1"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-41-ideia-1"]
+      }
+    },
+    {
+      "key": "faca-voce",
+      "title": "Faça você",
+      "objective": "Ler as horas no relógio de ponteiros, calcular uma duração andando até a hora cheia, descobrir quanto passa de um horário e trocar minutos por segundos.",
+      "intent": "application",
+      "blockKeys": ["faca-voce"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["faca-voce"]
+      }
+    },
+    {
+      "key": "conferir",
+      "title": "Olho no engano: setenta minutos passam de uma hora",
+      "objective": "Ler as horas no relógio de ponteiros, calcular uma duração andando até a hora cheia, descobrir quanto passa de um horário e trocar minutos por segundos.",
+      "intent": "explanation",
+      "blockKeys": ["video-41-conferir"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-41-conferir"]
+      }
+    }
+  ]
+}

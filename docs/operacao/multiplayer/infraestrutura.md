@@ -93,11 +93,15 @@ Teste: `packages/multiplayer/tests/unit/deployed-config.test.ts`.
 
 ## Conferir o deploy (commit dentro do contêiner)
 
-- Nos logs de cada réplica do deploy novo, o `app.started` traz `commit` (o SHA) e `release` (o id do
-  deploy). As duas réplicas precisam dizer o SHA pedido.
+- Nos logs de cada réplica do deploy novo, o `app.started` traz `commit` (o SHA), `release` (o id do
+  deploy) e `processId` (o id da réplica). As duas réplicas precisam dizer o SHA pedido, com
+  `processId` diferentes. Antes da correção da MP-63 o redator dos registros escondia o SHA
+  (`commit="[redigido]"`); desde ela, o campo `commit` sai quando é um SHA de 40 hexadecimais.
 - Dentro do contêiner (`railway ssh` no serviço), sem imprimir o token:
-  `bun -e "const r=await fetch('http://127.0.0.1:'+process.env.PORT+'/internal/v1/node',{headers:{'x-internal-token':process.env.INTERNAL_API_TOKEN}});const j=await r.json();console.log(j.commit,j.state,j.ready,j.capacity)"`
-  Esperado: o SHA pedido, `ready true`. `commit null` reprova (deploy que não veio do GitHub).
+  `bun -e "const r=await fetch('http://127.0.0.1:'+process.env.PORT+'/internal/v1/node',{headers:{'x-internal-token':process.env.INTERNAL_API_TOKEN}});const j=await r.json();console.log(j.processId,j.commit,j.state,j.ready,j.capacity)"`
+  Esperado: o `processId` do `app.started` daquela réplica, o SHA pedido, `ready true`.
+  `commit null` reprova (deploy que não veio do GitHub). O id da réplica também vem em `node`
+  (o mesmo valor); não existe campo `nodeId`.
 - Borda pública, sem conta (fumaça de 27/12/2026 15:47 UTC): upgrade sem bilhete → 401; bilhete falso
   → 401; origem fora da lista ou sem origem → 403; `/readyz` da borda 200. Com conta de teste, a prova
   longa é a do recibo [MP-20/24](../../qa/multiplayer/MP-20-24-STAGING-20261225.md)

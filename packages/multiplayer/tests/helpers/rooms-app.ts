@@ -51,17 +51,19 @@ export const TEST_ORIGIN = 'https://kids.staging.sistemazero.test'
  * testes da sala falam direto com o serviço fazendo o papel da borda; a passagem pela borda de
  * verdade está em `tests/integration/gateway-wss.test.ts`.
  */
-export function gatewayProofHeaders(ticket: string, at = Date.now()): Record<string, string> {
+export function gatewayProofHeaders(
+  ticket: string,
+  at = Date.now(),
+  /** MP-63: o token interno da borda que assina (o padrão é o dos testes). */
+  token = INTERNAL_TOKEN,
+): Record<string, string> {
   const [payload = ''] = ticket.split('.')
   const { jti } = JSON.parse(Buffer.from(payload, 'base64url').toString('utf8')) as { jti: string }
   return {
     [UPGRADE_PROOF_HEADERS.ticket]: ticket,
     [UPGRADE_PROOF_HEADERS.origin]: TEST_ORIGIN,
     [UPGRADE_PROOF_HEADERS.at]: String(at),
-    [UPGRADE_PROOF_HEADERS.proof]: signUpgradeProof(
-      { jti, origin: TEST_ORIGIN, at },
-      INTERNAL_TOKEN,
-    ),
+    [UPGRADE_PROOF_HEADERS.proof]: signUpgradeProof({ jti, origin: TEST_ORIGIN, at }, token),
   }
 }
 
@@ -190,6 +192,8 @@ export interface RoomsHarness {
   kernelHash: string
   publications: ManifestPublications
   artifacts: RegisteredArtifacts
+  /** O `INTERNAL_API_TOKEN` deste processo (MP-63: muda numa rotação). */
+  internalToken: string
   dispose(): Promise<void>
 }
 
@@ -214,6 +218,11 @@ export async function startRooms(
     checkpoints?: CheckpointBlobStore
     /** O anel de chaves do diário (`MP_JOURNAL_KEYS`); o padrão é uma chave de teste. */
     journalKeys?: string
+    /**
+     * MP-63: o `INTERNAL_API_TOKEN` do processo (a rotação do bilhete do socket); o padrão é o
+     * `INTERNAL_TOKEN` dos testes.
+     */
+    internalToken?: string
     /** MP-22: o CPython 3.14.2 do analisador Python (`MP_PYTHON_EXECUTABLE`). */
     pythonExecutable?: string
     /** Mundo 3D: o studio-runtime (de mentira, nos testes) e o segredo próprio da foto. */
@@ -257,7 +266,7 @@ export async function startRooms(
       HOST: '127.0.0.1',
       MP_DATABASE_URL: rig.db.databaseUrl,
       DATABASE_POOL_MAX: 4,
-      INTERNAL_API_TOKEN: INTERNAL_TOKEN,
+      INTERNAL_API_TOKEN: options.internalToken ?? INTERNAL_TOKEN,
       MP_JOURNAL_KEYS: options.journalKeys ?? journalRing('k-teste'),
       // Réplica única (sem Redis): só os padrões do env das réplicas (6.6).
       MP_REDIS_NAMESPACE: 'mp',
@@ -319,6 +328,7 @@ export async function startRooms(
     kernelHash: kernel.hash,
     publications,
     artifacts,
+    internalToken: options.internalToken ?? INTERNAL_TOKEN,
     async dispose() {
       try {
         await app.stop()
@@ -345,7 +355,7 @@ export async function post<T = Record<string, unknown>>(
     method: 'POST',
     headers: {
       'content-type': 'application/json',
-      'x-internal-token': INTERNAL_TOKEN,
+      'x-internal-token': harness.internalToken,
       'x-auth-user-id': actor.subjectId,
       'x-auth-user-role': actor.role,
       'x-auth-user-status': 'active',
@@ -403,7 +413,11 @@ export class Player {
     )
     if (connected.status !== 201) throw new Error(`conexão recusada: ${connected.body.error?.code}`)
     const client = createTransportClient(this.harness.endpoint, {
-      headers: gatewayProofHeaders(connected.body.upgradeTicket),
+      headers: gatewayProofHeaders(
+        connected.body.upgradeTicket,
+        Date.now(),
+        this.harness.internalToken,
+      ),
     })
     const room = await client.consumeSeatReservation(
       connected.body.seat as Parameters<typeof client.consumeSeatReservation>[0],

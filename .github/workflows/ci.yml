@@ -809,6 +809,13 @@ jobs:
         run: bun run verify:rpc
         timeout-minutes: 2
 
+      # O build confere todos os tamanhos e hashes, inclusive após restaurar o cache.
+      - name: Restaurar dependências do manifesto do Pyodide
+        uses: actions/cache@v4
+        with:
+          path: .cache/studio-python-runtime/vendor
+          key: studio-python-vendor-v1-${{ hashFiles('packages/studio/src/runtime/python/vendor-manifest.json') }}
+
       - name: Preparar e verificar biblioteca padrão Python hermética
         env:
           STUDIO_PYTHON_BUILD_TEST_VENDOR_DIRECTORY: .cache/studio-python-runtime/vendor
@@ -816,6 +823,17 @@ jobs:
           bun packages/studio/scripts/build-python-runtime.ts
           bun test ./packages/studio/scripts/python/prepare-stdlib.test.ts
           bun test ./packages/studio/scripts/python/provided-modules.test.ts
+
+      # O servidor da prova do Pinta confere novamente tamanho e SHA-256 do manifesto.
+      - name: Compartilhar os arquivos verificados do Pyodide
+        uses: actions/upload-artifact@v4
+        with:
+          name: studio-python-vendor-${{ github.sha }}
+          path: .cache/studio-python-runtime/vendor
+          if-no-files-found: error
+          include-hidden-files: true
+          retention-days: 7
+          overwrite: true
 
       - name: Provar objetivos Python com programas reais no sandbox sem rede
         timeout-minutes: 8
@@ -1589,7 +1607,7 @@ jobs:
 
   studio-e2e-chromium:
     name: studio-e2e-chromium-${{ matrix.shard }}
-    needs: [multiplayer-kernel]
+    needs: [multiplayer-kernel, ci-sandbox]
     if: ${{ !cancelled() }}
     runs-on: ubuntu-24.04
     # A execução 51314097972 atingiu 40 min após 155/156 casos na parte 3.
@@ -1674,6 +1692,13 @@ jobs:
         env:
           E2E_PREBUILT: '1'
         run: bunx playwright test --project=chromium --shard=${{ matrix.shard }}/${{ matrix.shardCount }}
+
+      - name: Reutilizar o Pyodide verificado nesta execução
+        if: matrix.shard == 1 && needs.ci-sandbox.result == 'success'
+        uses: actions/download-artifact@v4
+        with:
+          name: studio-python-vendor-${{ github.sha }}
+          path: .cache/studio-python-runtime/vendor
 
       - name: Pinta e Studio — jogar, reabrir e atualizar a publicação
         if: matrix.shard == 1
@@ -1886,7 +1911,7 @@ jobs:
   # Linux: o runner macOS não tem Docker para a sala.
   multiplayer-online-browser:
     name: multiplayer-online-browser
-    needs: [multiplayer-kernel]
+    needs: [multiplayer-kernel, ci-sandbox]
     if: ${{ !cancelled() }}
     runs-on: ubuntu-24.04
     # O Turtle e o Pygame Zero (MP-22) montam a distribuição Python das provas e rodam nos três
@@ -2022,6 +2047,13 @@ jobs:
 
       # A release de QA que declara o Multiplayer (só aprovação de qualificação, nunca o catálogo do
       # produto), a mesma do laboratório do Turtle; o servidor de provas confere o SHA explícito.
+      - name: Reutilizar o Pyodide verificado nesta execução
+        if: needs.ci-sandbox.result == 'success'
+        uses: actions/download-artifact@v4
+        with:
+          name: studio-python-vendor-${{ github.sha }}
+          path: .cache/studio-python-runtime/vendor
+
       - name: Release de QA do Python com o Multiplayer
         working-directory: packages/studio
         run: |
@@ -2219,7 +2251,7 @@ jobs:
   # sala online). Fica à parte do `multiplayer-online-browser`, que já usa os 75 minutos dele.
   multiplayer-python-browser:
     name: multiplayer-python-browser
-    needs: [multiplayer-kernel]
+    needs: [multiplayer-kernel, ci-sandbox]
     if: ${{ !cancelled() }}
     runs-on: ubuntu-24.04
     timeout-minutes: 90
@@ -2264,6 +2296,13 @@ jobs:
 
       # A release de QA que declara o Multiplayer e as marcas dos cinco motores (só aprovação de
       # qualificação, nunca o catálogo do produto); o servidor de provas confere o SHA explícito.
+      - name: Reutilizar o Pyodide verificado nesta execução
+        if: needs.ci-sandbox.result == 'success'
+        uses: actions/download-artifact@v4
+        with:
+          name: studio-python-vendor-${{ github.sha }}
+          path: .cache/studio-python-runtime/vendor
+
       - name: Release de QA do Python com o Multiplayer
         working-directory: packages/studio
         run: |

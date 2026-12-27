@@ -5,6 +5,7 @@ import {
   type MultiplayerErrorCode,
   validateRules,
 } from '@sistemazero/core/multiplayer'
+import type { RoomCloseReason } from '@sistemazero/core/multiplayer/room-close-reasons'
 import {
   RoomJournalWriter,
   VolatileDurability,
@@ -104,7 +105,7 @@ export class RoomRuntimeFactory {
   }
 
   async #assemble(opened: OpenedRoom, openedAt: number): Promise<RoomRuntime> {
-    const refuse = async (code: MultiplayerErrorCode, reason: string): Promise<never> => {
+    const refuse = async (code: MultiplayerErrorCode, reason: RoomCloseReason): Promise<never> => {
       await this.deps.store.close(opened.roomId, opened.generation, reason).catch(() => false)
       throw new RoomRefusal(code)
     }
@@ -116,7 +117,8 @@ export class RoomRuntimeFactory {
     })
     if (!artifact.ok) return refuse('OWNERSHIP_UNRESOLVED', 'rules-unavailable')
     const verdict = rulesVerdict(artifact.rules, opened.rulesHash)
-    if (verdict !== 'ok') return refuse('RULES_INVALID', `rules-${verdict}`)
+    if (verdict !== 'ok')
+      return refuse('RULES_INVALID', verdict === 'invalid' ? 'rules-invalid' : 'rules-mismatch')
     // A cópia conferida do jogo fica no armazenamento privado ANTES de a sala abrir: a retomada
     // em outro processo não depende da memória deste.
     try {

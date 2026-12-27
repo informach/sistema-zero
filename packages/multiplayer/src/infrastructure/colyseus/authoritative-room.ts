@@ -5,6 +5,7 @@ import {
   type PlayerSlot,
 } from '@sistemazero/core/multiplayer'
 import { type RoomReactionEvent, reactionAllowedAt } from '@sistemazero/core/multiplayer/reactions'
+import type { RoomCloseReason } from '@sistemazero/core/multiplayer/room-close-reasons'
 import { roomOriginAuthor } from '@sistemazero/core/multiplayer/room-origin'
 import {
   parseRoomClientMessage,
@@ -1489,7 +1490,7 @@ export function createAuthoritativeRoomClass(deps: AuthoritativeRoomDeps) {
     }
 
     /** Fim da sala: para o tick, solta o kernel, tira todos e devolve slot e vaga no banco. */
-    async #end(reason: string, closeCode: number, owned: boolean) {
+    async #end(reason: RoomCloseReason, closeCode: number, owned: boolean) {
       if (this.#ending) return
       this.#ending = true
       const runtime = this.#runtime
@@ -1648,7 +1649,7 @@ export function createAuthoritativeRoomClass(deps: AuthoritativeRoomDeps) {
     }
 
     /** O serviço manda encerrar (desligamento ou fim pedido por quem hospeda). */
-    async shutdown(reason: string) {
+    async shutdown(reason: RoomCloseReason) {
       await this.#end(reason, ROOM_CLOSE_CODES.ended, true)
     }
 

@@ -879,6 +879,8 @@ export function createApplication(
       },
       status: async () => ({
         node: processId,
+        // MP-63: o mesmo nome do registro `app.started` (a conferência do deploy junta os dois).
+        processId,
         binding: binding?.() ?? null,
         release,
         commit,

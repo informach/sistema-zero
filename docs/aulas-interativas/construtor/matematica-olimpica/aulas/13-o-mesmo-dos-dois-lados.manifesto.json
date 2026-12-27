@@ -1,0 +1,224 @@
+{
+  "version": 5,
+  "courseSlug": "matematica-olimpica-construtor",
+  "lessonSlug": "matematica-olimpica-construtor-13-o-mesmo-dos-dois-lados",
+  "title": "O mesmo dos dois lados",
+  "blocks": [
+    {
+      "key": "video-13-ideia",
+      "plannedVideo": "Título: Tirar o mesmo dos dois lados\n\nFala integral e direção visual no roteiro 13-o-mesmo-dos-dois-lados.roteiro.md, Parte 1."
+    },
+    {
+      "key": "video-13-ideia-1",
+      "plannedVideo": "Título: Multiplicar os dois lados\n\nFala integral e direção visual no roteiro 13-o-mesmo-dos-dois-lados.roteiro.md, Parte 2."
+    },
+    {
+      "key": "faca-voce",
+      "content": {
+        "kind": "interactive",
+        "title": "Faça você",
+        "instructions": "Agora é a sua vez: faça como no vídeo e depois um caso novo.",
+        "hints": [],
+        "required": true,
+        "activity": {
+          "type": "faisca-game",
+          "momentos": [
+            {
+              "key": "como-no-video",
+              "title": "Como no vídeo",
+              "rever": "No vídeo: tirar o mesmo dos dois lados mantém a balança reta.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "As caixas são iguais. Tire o mesmo dos dois lados.",
+                "hints": ["Tire uma pequena de um lado e uma do outro, até sobrar só as caixas."],
+                "config": {
+                  "mechanic": "aula_con_balanca",
+                  "momento": 1,
+                  "quantas": 2,
+                  "soltas": 2,
+                  "direita": 12,
+                  "lacunas": [2, 2],
+                  "plano": ["Tirar dos dois lados", "Repartir", "Conferir"],
+                  "tema": "#6637ca"
+                },
+                "solution": {
+                  "mechanic": "aula_con_balanca",
+                  "valor": 5,
+                  "registro": [
+                    {
+                      "certo": 10,
+                      "erros": [
+                        {
+                          "valor": 14,
+                          "fala": "Tiramos 2: é menos, não mais."
+                        }
+                      ],
+                      "outro": "Conte as pequenas que ficaram à direita."
+                    },
+                    {
+                      "certo": 5,
+                      "erros": [
+                        {
+                          "valor": 10,
+                          "fala": "10 é para as duas caixas juntas."
+                        }
+                      ],
+                      "outro": "Reparta os 10 em 2 montes iguais."
+                    }
+                  ],
+                  "realce": [
+                    {
+                      "lacuna": 0,
+                      "marca": "direita"
+                    },
+                    {
+                      "lacuna": 1,
+                      "marca": "direita"
+                    }
+                  ],
+                  "explanation": "Isso! Tirando 2 dos dois lados, sobram 10. 10 ÷ 2 = 5: cada caixa vale 5."
+                }
+              }
+            },
+            {
+              "key": "outro-caso",
+              "title": "Agora outro caso",
+              "rever": "No vídeo: multiplicar os dois lados pelo mesmo número também deixa a balança reta.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "1 caixa vale 5 pesinhos. Chegue a 3 caixas e 2 pesinhos no prato da esquerda.",
+                "hints": [
+                  "Multiplique as caixas dos dois lados por 3.",
+                  "Depois ponha 2 pesinhos em cada lado."
+                ],
+                "config": {
+                  "mechanic": "aula_con_ano",
+                  "tema": "#6637ca",
+                  "quadro": {
+                    "tipo": "pratos",
+                    "caixa": 5,
+                    "vezes": 3,
+                    "mais": 2
+                  },
+                  "painel": {
+                    "titulo": "A balança reta",
+                    "linhas": [
+                      "1 caixa = 5 pesinhos",
+                      "3 caixas = [] pesinhos",
+                      "3 caixas e 2 pesinhos = []"
+                    ]
+                  },
+                  "lacunas": [
+                    {
+                      "max": 3
+                    },
+                    {
+                      "max": 3
+                    }
+                  ],
+                  "pede": "A balança ficou reta. Quanto valem 3 caixas?",
+                  "plano": ["Mudar os dois lados", "Contar os pesinhos"]
+                },
+                "solution": {
+                  "mechanic": "aula_con_ano",
+                  "acerto": "Os dois pratos pesam o mesmo.",
+                  "registro": [
+                    {
+                      "certo": 15,
+                      "erros": [
+                        {
+                          "valor": 8,
+                          "fala": "É 3 vezes 5, e não 3 mais 5."
+                        },
+                        {
+                          "valor": 17,
+                          "fala": "Aí já entraram os 2 pesinhos. Aqui são só as caixas."
+                        }
+                      ],
+                      "outro": "Cada caixa vale 5. São 3 caixas."
+                    },
+                    {
+                      "certo": 17,
+                      "erros": [
+                        {
+                          "valor": 15,
+                          "fala": "Falta contar os 2 pesinhos soltos."
+                        }
+                      ],
+                      "outro": "Ponha 2 no que valem as 3 caixas."
+                    }
+                  ],
+                  "explanation": "Isso! 3 caixas valem 15, e com 2 pesinhos a mais ficam 17 de cada lado."
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "key": "video-13-conferir",
+      "plannedVideo": "Título: Olho no engano: tirar de um lado só\n\nFala integral e direção visual no roteiro 13-o-mesmo-dos-dois-lados.roteiro.md, Parte 3."
+    }
+  ],
+  "sections": [
+    {
+      "key": "ideia",
+      "title": "Tirar o mesmo dos dois lados",
+      "objective": "Manter uma igualdade tirando, pondo ou multiplicando o mesmo dos dois lados, descobrir o valor de uma peça escondida e conferir na balança do começo.",
+      "intent": "explanation",
+      "blockKeys": ["video-13-ideia"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-13-ideia"]
+      }
+    },
+    {
+      "key": "ideia-1",
+      "title": "Multiplicar os dois lados",
+      "objective": "Manter uma igualdade tirando, pondo ou multiplicando o mesmo dos dois lados, descobrir o valor de uma peça escondida e conferir na balança do começo.",
+      "intent": "explanation",
+      "blockKeys": ["video-13-ideia-1"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-13-ideia-1"]
+      }
+    },
+    {
+      "key": "faca-voce",
+      "title": "Faça você",
+      "objective": "Manter uma igualdade tirando, pondo ou multiplicando o mesmo dos dois lados, descobrir o valor de uma peça escondida e conferir na balança do começo.",
+      "intent": "application",
+      "blockKeys": ["faca-voce"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["faca-voce"]
+      }
+    },
+    {
+      "key": "conferir",
+      "title": "Olho no engano: tirar de um lado só",
+      "objective": "Manter uma igualdade tirando, pondo ou multiplicando o mesmo dos dois lados, descobrir o valor de uma peça escondida e conferir na balança do começo.",
+      "intent": "explanation",
+      "blockKeys": ["video-13-conferir"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-13-conferir"]
+      }
+    }
+  ]
+}

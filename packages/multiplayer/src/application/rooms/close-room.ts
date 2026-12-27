@@ -1,4 +1,5 @@
 import { randomUUID } from 'node:crypto'
+import type { RoomCloseReason } from '@sistemazero/core/multiplayer/room-close-reasons'
 import { EventRepository } from '../../infrastructure/persistence/drizzle/event.repository'
 import { RoomRepository } from '../../infrastructure/persistence/drizzle/room.repository'
 import type { rooms } from '../../infrastructure/persistence/drizzle/schema'
@@ -15,7 +16,7 @@ import type { RoomTransaction } from '../../infrastructure/persistence/drizzle/t
 export async function closeLockedRoom(
   context: RoomTransaction,
   room: typeof rooms.$inferSelect,
-  reason: string,
+  reason: RoomCloseReason,
   now: Date,
 ) {
   const closed = await new RoomRepository(context).transition({

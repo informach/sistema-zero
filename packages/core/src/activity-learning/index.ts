@@ -39,16 +39,19 @@ import {
   ActivityErrorKindSchema,
 } from '../activity-interactions/question-schemas'
 import { IdentityUuidSchema } from '../identity'
+import {
+  type ActivityAssessmentMode,
+  ActivityAssessmentModeSchema,
+  type AssessmentNovelty,
+  AssessmentNoveltySchema,
+} from './candidates'
 import { REALIZADOR_OBJECTIVES, REALIZADOR_TRACKS } from './realizador-placement'
 
 /** These observations describe tasks, never a clinical diagnosis or a mastery certification. */
 export const ACTIVITY_LEARNING_NOTICE =
   'Participar, concluir e acertar são registros diferentes. Este acompanhamento mostra o que foi observado nas atividades; não certifica domínio nem faz diagnóstico clínico.'
 
-export const AssessmentNoveltySchema = z.enum(['fresh', 'mixed', 'practice'])
-export type AssessmentNovelty = z.infer<typeof AssessmentNoveltySchema>
-export const ActivityAssessmentModeSchema = z.enum(['diagnostic', 'exam', 'assessment'])
-export type ActivityAssessmentMode = z.infer<typeof ActivityAssessmentModeSchema>
+export * from './candidates'
 
 /** Semantic families, not household identities. Opening an attempt counts as exposure. */
 export function activityAssessmentNovelty(
@@ -1578,31 +1581,6 @@ export function activityAssessmentResultsRevision(input: {
     })(),
   })
 }
-
-export const ActivityAssessmentCandidateSchema = z.strictObject({
-  activityId: IdentityUuidSchema,
-  revisionId: IdentityUuidSchema,
-  variantId: IdentityUuidSchema,
-  libraryId: IdentityUuidSchema,
-  title: z.string().max(300),
-  mode: ActivityAssessmentModeSchema,
-  items: count,
-  skillCount: count,
-  estimatedMinutes: count,
-  novelty: AssessmentNoveltySchema,
-})
-export type ActivityAssessmentCandidate = z.infer<typeof ActivityAssessmentCandidateSchema>
-export const ActivityAssessmentCandidatesSchema = z
-  .strictObject({
-    items: z.array(ActivityAssessmentCandidateSchema).max(50),
-    next: IdentityUuidSchema.nullable(),
-  })
-  .refine(
-    (page) =>
-      new Set(page.items.map((item) => item.activityId)).size === page.items.length &&
-      (page.next === null || page.next === page.items.at(-1)?.activityId),
-    'A continuação deve pertencer ao último item desta página.',
-  )
 
 export const ActivityAssessmentCandidatesQuerySchema = z.strictObject({
   libraryId: IdentityUuidSchema,

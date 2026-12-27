@@ -5,7 +5,8 @@
 
 Roda antes do `gerar_conteudo.py --faixa construtor`; o `conferir.py` da pasta `producao-flat2d/` confere depois
 os arquivos gerados. Aqui:
-1. cada aula tem objetivo e 3 clipes (aulas 1 a 15) ou 2 (aulas 16 a 25); o último segmento é o convite certo
+1. cada aula tem objetivo, resumo, engano e verificação, e de 3 a 4 clipes (duas ou três ideias e o engano comum); o
+   último segmento é o convite certo
    (“Agora clique em Próxima parte.”, “Para descobrir, clique em Próxima parte.” no clipe que vem antes do jogo,
    “Quando terminar, clique em Concluir aula.” no engano que fecha a aula);
 2. a âncora de cada linha está no trecho, há no mínimo duas pausas por clipe, a última linha é uma pausa e o
@@ -18,11 +19,11 @@ os arquivos gerados. Aqui:
    no clipe do Zappy; o primeiro clipe do curso abre com a Helena, o Zappy e “Vamos começar?”;
 4. a fala não tem algarismos (número se escreve por extenso, para a voz), travessão, “criança”, “aperte”,
    “pause o vídeo”;
-5. nenhum clipe diz a resposta do Faça você (os números da tabela RESPOSTAS, de 11 para cima, por extenso),
-   a não ser um dado do próprio caso do momento 1;
+5. nenhum clipe diz a resposta do Faça você (os números que o jogo pede, de 11 para cima, por extenso, lidos da
+   solução de cada momento), a não ser um dado do próprio caso do momento 1 ou o que está em LIBERADOS;
 6. o clipe que vem antes do jogo mostra o plano do momento 1 com as mesmas palavras do jogo (entre aspas) e
    termina no palco do jogo;
-7. o “rever” de cada momento (packages/core/src/activity-games/explorador/k1-aulas.ts a k5-aulas.ts) começa com
+7. o “rever” de cada momento (packages/core/src/activity-games/explorador/construtor-ano-1.ts a -3.ts) começa com
    “No vídeo: ”, cada frase dele é dita nos vídeos que vêm ANTES do jogo e ele não traz a resposta.
 """
 import json
@@ -35,7 +36,7 @@ from pathlib import Path
 AQUI = Path(__file__).resolve().parent
 ROOT = AQUI.parents[4]
 sys.path.insert(0, str(AQUI.parent))
-from construtor_video import CENARIOS, CONSTRUTOR_VIDEO, FIGURINOS, H, chaves, montar  # noqa: E402
+from construtor_video import CENARIOS, CONSTRUTOR_VIDEO, FIGURINOS, H, TITULOS, montar  # noqa: E402
 from vozes_no_video import ABERTURA_S, VOZ_S, conferir_aula, conferir_clipe, tem_voz  # noqa: E402
 
 POSES = ['repouso', 'apontar-e', 'apontar-d', 'apresentar', 'palma', 'maos-ao-alto', 'escuta', 'pensar', 'contar-dedos', 'surpresa', 'comemorar', 'sentado', 'agachado', 'olhos-fechados', 'falando']
@@ -47,17 +48,32 @@ QUEM = {'h': 'helena', 'd': 'dede-crianca', 'b': 'debinha-crianca', 'z': 'zappy'
 # Teto de um clipe, pela fala (2,4 palavras por segundo) e com as pausas.
 MAXIMO_S = 90
 
-# As respostas de cada momento do Faça você (momento 1, momento 2), lidas do catálogo AULAS_CONSTRUTOR: o
-# resultado e os valores do registro parcial que a criança completa. Os de 11 para cima não podem ser ditos nos
-# vídeos (por extenso); nenhum pode aparecer em algarismos no Rever.
-RESPOSTAS = {
-    1: ([430], [540]), 2: ([110], [100]), 3: ([2], [0]), 4: ([6, 2, 4], [8]), 5: ([10, 5], [4]),
-    6: ([12, 24], [12]), 7: ([3, 0], [2]), 8: ([35, 29], [36]), 9: ([10, 9], [15]), 10: ([4, 6, 10], [3, 6, 10, 15]),
-    11: ([4], [6]), 12: ([], []), 13: ([40, 240, 60, 180], [480, 120, 360]), 14: ([6000, 60], [12000, 120]),
-    15: ([6, 7], [12, 13]), 16: ([10, 8, 21], [10, 7, 22]), 17: ([5], [8, 5, 18]), 18: ([6, 30, 7], [7, 42, 8]),
-    19: ([2250], [1757]), 20: ([390], [408]), 21: ([160, 5], [158, 2]), 22: ([6000, 350], [3000, 525]),
-    23: ([15, 75], [10, 90]), 24: ([14], [20]), 25: ([7, 1260], [5, 900]),
+# Números que são resposta de alguma lacuna e mesmo assim podem ser ditos no vídeo, com o motivo: partes de uma conta que
+# aparecem em qualquer exemplo (dezenas redondas) ou o nome de uma casa. As potências de dez já ficam de fora.
+LIBERADOS = {
+    6: {200, 60, 30, 300, 40},  # os pedaços redondos do retângulo; a soma continua proibida
 }
+
+
+def _certos(valor):
+    """Os números que a solução de um momento pede (os `certo` do registro e das lacunas)."""
+    out = []
+    if isinstance(valor, dict):
+        for k, v in valor.items():
+            if k == 'certo' and isinstance(v, (int, float)) and not isinstance(v, bool):
+                out.append(v)
+            elif k != 'erros':
+                out += _certos(v)
+    elif isinstance(valor, list):
+        for v in valor:
+            out += _certos(v)
+    return out
+
+
+def respostas_da_aula(numero, momentos):
+    certos = [int(x) for m in momentos for x in _certos(m.get('solution')) if float(x).is_integer()]
+    return sorted({x for x in certos if x not in LIBERADOS.get(numero, ()) and not re.fullmatch(r'10*', str(x))})
+
 
 UNIDADES = ['zero', 'um', 'dois', 'três', 'quatro', 'cinco', 'seis', 'sete', 'oito', 'nove', 'dez', 'onze', 'doze', 'treze',
             'catorze', 'quinze', 'dezesseis', 'dezessete', 'dezoito', 'dezenove']
@@ -72,16 +88,29 @@ def dados_na_tela(m1):
     mostra em blocos. Desde a revisão do Faça você (22/12/2026) o pedido não repete o dado que a tela mostra, e o vídeo
     pode dizer esse dado."""
     cfg = m1['config']
-    dados = {int(x) for x in re.findall(r'\d+', m1['prompt'])}
-    for v in cfg.values():
-        for x in v if isinstance(v, list) else [v]:
-            if isinstance(x, (int, float)) and not isinstance(x, bool) and float(x).is_integer():
-                dados.add(int(x))
+    # O ponto separa os milhares e a vírgula, os centavos: lidos inteiros e em pedaços.
+    dados = {int(x) for x in re.findall(r'\d+', m1['prompt'].replace('.', ''))}
+
+    def andar(v):
+        if isinstance(v, dict):
+            for k, x in v.items():
+                if k not in ('registro', 'lacunas'):
+                    andar(x)
+        elif isinstance(v, list):
+            for x in v:
+                andar(x)
+        elif isinstance(v, str):
+            dados.update(int(x) for x in re.findall(r'\d+', v.replace('.', '')))
+        elif isinstance(v, (int, float)) and not isinstance(v, bool) and float(v).is_integer():
+            dados.add(int(v))
+
+    andar(cfg)
     pergunta = (cfg.get('previsao') or {}).get('pergunta', '')
     dados |= {int(x) for x in re.findall(r'\d+', pergunta)}
     if cfg.get('mechanic') == 'aula_con_tempo' and 'passo' in cfg and 'blocos' in cfg:
         dados.add(cfg['passo'] * cfg['blocos'])
     return dados
+
 
 def extenso(n):
     if n < 20:
@@ -122,21 +151,26 @@ def diz_o_numero(texto, n):
     return False
 
 
+def contem_por_extenso(texto, n):
+    """O número n aparece por extenso no texto, inteiro ou como parte de um maior."""
+    return any(re.search(rf'(?<![\wà-ú]){re.escape(f)}(?![\wà-ú])', texto.lower()) for f in formas(n))
+
+
 def normal(texto):
     return unicodedata.normalize('NFC', re.sub(r'\s+', ' ', re.sub(r'\[[^\]]*\]', ' ', texto))).strip().lower()
 
 
 def catalogo():
-    codigo = ("import { AULAS_CONSTRUTOR } from './packages/core/src/activity-games/aulas-construtor';"
-              "console.log(JSON.stringify(AULAS_CONSTRUTOR))")
+    codigo = ("import { AULAS_CONSTRUTOR_ANO } from './packages/core/src/activity-games/aulas-construtor-ano';"
+              "console.log(JSON.stringify(AULAS_CONSTRUTOR_ANO))")
     saida = subprocess.run(['bun', '-e', codigo], cwd=ROOT, capture_output=True, text=True, encoding='utf-8', check=True)
     return {int(k): v for k, v in json.loads(saida.stdout).items()}
 
 
-def convite_esperado(numero, indice, total):
+def convite_esperado(indice, total):
     if indice == total - 1:
-        return 'Quando terminar, clique em Concluir aula.' if numero <= 15 else 'Para descobrir, clique em Próxima parte.'
-    if indice == 1:
+        return 'Quando terminar, clique em Concluir aula.'
+    if indice == total - 2:
         return 'Para descobrir, clique em Próxima parte.'
     return 'Agora clique em Próxima parte.'
 
@@ -149,14 +183,20 @@ def conferir(aulas, jogo):
         if not v:
             erros.append(f'aula {n}: falta na fonte')
             continue
-        if not v.get('objetivo'):
-            erros.append(f'aula {n}: sem objetivo')
+        for campo in ('objetivo', 'teoria', 'erro', 'experiencia', 'verificacao', 'prerequisitos'):
+            if not v.get(campo):
+                erros.append(f'aula {n}: sem {campo}')
         clipes = v['clipes']
-        if len(clipes) != len(chaves(n)):
-            erros.append(f'aula {n}: {len(clipes)} clipes, esperava {len(chaves(n))}')
-        m1, m2 = jogo[n]
-        dados_m1 = dados_na_tela(m1)
-        respostas = [x for par in RESPOSTAS[n] for x in par]
+        if not 3 <= len(clipes) <= 4:
+            erros.append(f'aula {n}: {len(clipes)} clipes; são duas ou três ideias e o engano comum')
+        if clipes and not clipes[-1]['titulo'].startswith('Olho no engano: '):
+            erros.append(f'aula {n}: o último clipe é o “Olho no engano: …”')
+        momentos = jogo[n]
+        m1 = momentos[0]
+        ultimo_antes = len(clipes) - 2
+        respostas = respostas_da_aula(n, momentos)
+        # O pedido também traz número por extenso ("Monte nas casas o número duzentos e cinco mil e quarenta").
+        dados_m1 = dados_na_tela(m1) | {x for x in respostas if x >= 11 and contem_por_extenso(m1['prompt'], x)}
         antes_do_jogo = ''
         montados = []
         for i, c in enumerate(clipes):
@@ -167,7 +207,7 @@ def conferir(aulas, jogo):
                 erros.append(f'{nome}: {e}')
                 continue
             texto = normal(fala)
-            if i < 2:
+            if i <= ultimo_antes:
                 antes_do_jogo += ' ' + texto
             resumo.append((n, i + 1, len(texto.split()), sum(l['pausaS'] or 0 for l in linhas)))
             segundos = round(len(texto.split()) / 2.4) + sum(l['pausaS'] or 0 for l in linhas)
@@ -178,7 +218,7 @@ def conferir(aulas, jogo):
                 erros.append(f'{nome}: {segundos} s estimados; o máximo deste clipe é {teto} s (uma ideia por clipe)')
             # 1. convite
             ultimo = c['segmentos'][-1]
-            esperado = convite_esperado(n, i, len(clipes))
+            esperado = convite_esperado(i, len(clipes))
             if ultimo['linha'] is not None or ultimo['texto'] != esperado:
                 erros.append(f'{nome}: o último segmento precisa ser X(..., "{esperado}")')
             # 2. pausas
@@ -227,7 +267,7 @@ def conferir(aulas, jogo):
                 if x >= 11 and x not in dados_m1 and diz_o_numero(texto, x):
                     erros.append(f'{nome}: diz a resposta do Faça você ({extenso(x)})')
             # 6. plano e palco no clipe antes do jogo
-            if i == 1:
+            if i == ultimo_antes:
                 imagens = ' '.join(l['imagem'] for l in linhas)
                 for passo in m1['config'].get('plano', []):
                     if f'“{passo}”' not in imagens:
@@ -236,7 +276,7 @@ def conferir(aulas, jogo):
                     erros.append(f'{nome}: não termina no palco do jogo (linha com alvo palco-do-jogo e fusão)')
         erros += conferir_aula(n, montados)
         # 7. rever
-        for k, m in enumerate((m1, m2), 1):
+        for k, m in enumerate(momentos, 1):
             rever = m['rever']
             if not rever.startswith('No vídeo: '):
                 erros.append(f'aula {n}, momento {k}: rever sem “No vídeo: ”')
@@ -252,7 +292,7 @@ def conferir(aulas, jogo):
 
 
 def main():
-    aulas = sorted(CONSTRUTOR_VIDEO)
+    aulas = list(range(1, len(TITULOS) + 1))
     if len(sys.argv) > 1:
         a, _, b = sys.argv[1].partition('-')
         aulas = list(range(int(a), int(b or a) + 1))

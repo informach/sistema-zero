@@ -86,6 +86,9 @@ def normalize(c):
    if e.get('mecanismo') in ('trajeto','copiar','mover','contar'):
     e['manterOrigemVisivel']=True
 somente_faisca=os.environ.get('EDISVG_SOMENTE_FAISCA')=='1'
+somente_explorador=os.environ.get('EDISVG_SOMENTE_EXPLORADOR')=='1'
+if somente_explorador and (somente_faisca or os.environ.get('EDISVG_CURSO_PAIS')):
+ raise SystemExit('Escolha apenas uma faixa de produção.')
 def rever_elenco(p):
  # As etiquetas desenhadas em curvas no SVG também precisam de revisão visual.
  nome=re.search(r'\b(?:Lia|Léo|Ana|Beto|Caio)\b',read(p))
@@ -96,6 +99,7 @@ def rever_elenco(p):
 for faixa,folder,edits in [*(('faisca',*item) for item in infantil.items()),('faisca','criacao-de-jogos',None),
                            *(('explorador',area,None) for area in ('criacao-de-jogos','computacao','matematica-olimpica','educacao-financeira'))]:
  if somente_faisca and faixa!='faisca':continue
+ if somente_explorador and faixa!='explorador':continue
  jogos=folder=='criacao-de-jogos'
  path=base/faixa/folder/'producao-flat2d/cenas.json'
  if faixa=='explorador':
@@ -124,10 +128,10 @@ for faixa,folder,edits in [*(('faisca',*item) for item in infantil.items()),('fa
   c['locutor']='helena'
   normalize(c)
  write(doc['clipes'],doc['curso'],'aluno',faixa)
-if somente_faisca:
+if somente_faisca or somente_explorador:
  cache=root/'.cache/estudio-aulas'
  cache.mkdir(parents=True,exist_ok=True)
- publish_json(cache/'catalogo-faisca.json',catalog)
+ publish_json(cache/('catalogo-explorador.json' if somente_explorador else 'catalogo-faisca.json'),catalog)
  raise SystemExit(0)
 def parent_scripts(d):
  if d.name=='computacao':

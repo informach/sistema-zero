@@ -1,0 +1,283 @@
+{
+  "version": 5,
+  "courseSlug": "matematica-olimpica-construtor",
+  "lessonSlug": "matematica-olimpica-construtor-19-numeros-com-virgula",
+  "title": "Números com vírgula",
+  "blocks": [
+    {
+      "key": "video-19-ideia",
+      "plannedVideo": "Título: Décimos e centésimos de um real\n\nFala integral e direção visual no roteiro 19-numeros-com-virgula.roteiro.md, Parte 1."
+    },
+    {
+      "key": "video-19-ideia-1",
+      "plannedVideo": "Título: Entre o dois e o três\n\nFala integral e direção visual no roteiro 19-numeros-com-virgula.roteiro.md, Parte 2."
+    },
+    {
+      "key": "faca-voce",
+      "content": {
+        "kind": "interactive",
+        "title": "Faça você",
+        "instructions": "Agora é a sua vez: faça como no vídeo e depois um caso novo.",
+        "hints": [],
+        "required": true,
+        "activity": {
+          "type": "faisca-game",
+          "momentos": [
+            {
+              "key": "como-no-video",
+              "title": "Como no vídeo",
+              "rever": "No vídeo: antes da vírgula ficam os inteiros. Depois dela, os décimos e os centésimos.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Junte moedas até dar R$ 2,45.",
+                "hints": ["Comece pelos reais inteiros. Depois os 45 centavos."],
+                "config": {
+                  "mechanic": "aula_con_ano",
+                  "tema": "#b5470a",
+                  "quadro": {
+                    "tipo": "dinheiro",
+                    "modo": "montar",
+                    "pecas": [100, 50, 25, 10, 5],
+                    "alvo": 245
+                  },
+                  "painel": {
+                    "titulo": "Casa por casa",
+                    "linhas": ["R$ 2,45 são", "[] inteiros,", "[] décimos e", "[] centésimos"]
+                  },
+                  "lacunas": [
+                    {
+                      "max": 2
+                    },
+                    {
+                      "max": 2
+                    },
+                    {
+                      "max": 2
+                    }
+                  ],
+                  "pede": "Leia o 2,45. Quantos reais inteiros são?",
+                  "plano": ["Juntar as moedas", "Ler casa por casa"]
+                },
+                "solution": {
+                  "mechanic": "aula_con_ano",
+                  "acerto": "Deu R$ 2,45 certinho.",
+                  "registro": [
+                    {
+                      "certo": 2,
+                      "outro": "Olhe o que está antes da vírgula."
+                    },
+                    {
+                      "certo": 4,
+                      "erros": [
+                        {
+                          "valor": 45,
+                          "fala": "45 são os centésimos todos. O décimo é só a primeira casa."
+                        }
+                      ],
+                      "outro": "O décimo é a primeira casa depois da vírgula."
+                    },
+                    {
+                      "certo": 5,
+                      "erros": [
+                        {
+                          "valor": 45,
+                          "fala": "As 4 dezenas de centavos já viraram décimos. Quanto resta?"
+                        }
+                      ],
+                      "outro": "O centésimo é a segunda casa depois da vírgula."
+                    }
+                  ],
+                  "explanation": "Isso! 2 inteiros, 4 décimos e 5 centésimos. Um décimo de real são 10 centavos."
+                }
+              }
+            },
+            {
+              "key": "outro-caso",
+              "title": "Agora outro caso",
+              "rever": "No vídeo: cada inteiro da reta se corta em dez partes, e cada parte é um décimo.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Leve a bandeira ao 3,4. Escolha primeiro o corte da reta.",
+                "hints": ["Do 3 ao 4, corte em décimos. Depois ande 4 deles."],
+                "config": {
+                  "mechanic": "aula_con_ano",
+                  "tema": "#b5470a",
+                  "quadro": {
+                    "tipo": "posicoes",
+                    "desenho": "reta",
+                    "de": 3,
+                    "ate": 5,
+                    "linhas": [
+                      {
+                        "rotulo": "3,4",
+                        "n": 34,
+                        "d": 10,
+                        "cortes": [2, 4, 10]
+                      }
+                    ]
+                  },
+                  "painel": {
+                    "titulo": "Na reta",
+                    "linhas": ["O 3,4 fica entre o 3 e o 4."]
+                  },
+                  "depois": {
+                    "pergunta": "Olhe para os décimos. Qual é maior: 2,6 ou 2,35?",
+                    "cartas": [
+                      "2,35, porque 35 é maior que 6",
+                      "2,6, porque 6 décimos são mais que 3",
+                      "São iguais"
+                    ]
+                  },
+                  "plano": ["Achar na reta", "Comparar pela casa"]
+                },
+                "solution": {
+                  "mechanic": "aula_con_ano",
+                  "acerto": "A bandeira está no 3,4.",
+                  "depois": {
+                    "certa": 1,
+                    "porques": [
+                      "35 centésimos são 3 décimos e meio. No outro há 6 décimos.",
+                      "",
+                      "Compare a primeira casa depois da vírgula: 6 e 3."
+                    ]
+                  },
+                  "explanation": "Isso! Primeiro compare os inteiros, depois os décimos, depois os centésimos."
+                }
+              }
+            },
+            {
+              "key": "desafio",
+              "title": "Agora um desafio",
+              "rever": "No vídeo: oito décimos e oitenta centésimos são a mesma quantidade.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Toque nos números em ordem, do menor para o maior.",
+                "hints": [
+                  "Olhe primeiro o que está antes da vírgula.",
+                  "0,8 também pode ser escrito 0,80."
+                ],
+                "config": {
+                  "mechanic": "aula_con_ano",
+                  "tema": "#b5470a",
+                  "quadro": {
+                    "tipo": "fila",
+                    "sentido": "crescente",
+                    "itens": [
+                      {
+                        "rotulo": "1,2",
+                        "valor": 120
+                      },
+                      {
+                        "rotulo": "0,75",
+                        "valor": 75
+                      },
+                      {
+                        "rotulo": "1,05",
+                        "valor": 105
+                      },
+                      {
+                        "rotulo": "0,8",
+                        "valor": 80
+                      }
+                    ]
+                  },
+                  "painel": {
+                    "titulo": "Compare",
+                    "linhas": ["Primeiro os inteiros,", "depois os décimos."]
+                  },
+                  "depois": {
+                    "pergunta": "Por que 1,2 é maior que 1,05?",
+                    "cartas": [
+                      "2 décimos são mais que 0 décimos",
+                      "1,2 tem menos algarismos",
+                      "5 é maior que 2"
+                    ]
+                  },
+                  "plano": ["Pôr em ordem", "Dizer por quê"]
+                },
+                "solution": {
+                  "mechanic": "aula_con_ano",
+                  "acerto": "A fila está em ordem.",
+                  "depois": {
+                    "certa": 0,
+                    "porques": [
+                      "",
+                      "A quantidade de algarismos não decide. Olhe a casa dos décimos.",
+                      "O 5 está nos centésimos, e o 2, nos décimos. Que casa vale mais?"
+                    ]
+                  },
+                  "explanation": "Isso! 1,20 e 1,05: na casa dos décimos, 2 é mais que 0."
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "key": "video-19-conferir",
+      "plannedVideo": "Título: Olho no engano: ler os centésimos como inteiros\n\nFala integral e direção visual no roteiro 19-numeros-com-virgula.roteiro.md, Parte 3."
+    }
+  ],
+  "sections": [
+    {
+      "key": "ideia",
+      "title": "Décimos e centésimos de um real",
+      "objective": "Ler e montar números com vírgula em inteiros, décimos e centésimos, achar um deles na reta e comparar dois números casa por casa.",
+      "intent": "explanation",
+      "blockKeys": ["video-19-ideia"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-19-ideia"]
+      }
+    },
+    {
+      "key": "ideia-1",
+      "title": "Entre o dois e o três",
+      "objective": "Ler e montar números com vírgula em inteiros, décimos e centésimos, achar um deles na reta e comparar dois números casa por casa.",
+      "intent": "explanation",
+      "blockKeys": ["video-19-ideia-1"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-19-ideia-1"]
+      }
+    },
+    {
+      "key": "faca-voce",
+      "title": "Faça você",
+      "objective": "Ler e montar números com vírgula em inteiros, décimos e centésimos, achar um deles na reta e comparar dois números casa por casa.",
+      "intent": "application",
+      "blockKeys": ["faca-voce"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["faca-voce"]
+      }
+    },
+    {
+      "key": "conferir",
+      "title": "Olho no engano: ler os centésimos como inteiros",
+      "objective": "Ler e montar números com vírgula em inteiros, décimos e centésimos, achar um deles na reta e comparar dois números casa por casa.",
+      "intent": "explanation",
+      "blockKeys": ["video-19-conferir"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-19-conferir"]
+      }
+    }
+  ]
+}

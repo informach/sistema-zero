@@ -10,12 +10,13 @@ import {
   vilaEmSilencio,
 } from '@sistemazero/member-shell/components/activity-library/games/vila/preferencias'
 import { EsperaDaFaixa } from '@sistemazero/member-shell/components/estados/estados-da-faixa'
-import Link from 'next/link'
+import { useLearningEntry } from '@sistemazero/member-shell/components/learning-entry'
 import { useRouter } from 'next/navigation'
 import { useEffect, useMemo, useState } from 'react'
+import Link from '@/components/kids/learning-link'
 import { vilaNumber } from '../explorador/vila-progress'
 import { enderecoDaAtividade } from '../explorador/volta-ao-mapa'
-import { adultoDaVila } from './adulto-das-financas'
+import { adultoDaVila } from './adulto-da-vila'
 import { AdultoDoMapa } from './adulto-do-mapa'
 import { BibliotecaComMapa, nomeDoMapa } from './biblioteca-com-mapa'
 import { type Missao, useEstrelas } from './estrelas'
@@ -41,6 +42,7 @@ export function MapaDaVila({
 }) {
   const { libraryId } = biblioteca
   const router = useRouter()
+  const entry = useLearningEntry()
   const missoes = useMemo(
     () => [...items].sort((a, b) => (vilaNumber(a.title) ?? 0) - (vilaNumber(b.title) ?? 0)),
     [items],
@@ -57,8 +59,11 @@ export function MapaDaVila({
   // A missão pedida no endereço troca de lugar com o mapa: o voltar dela não a reabre.
   const pedida = jogo === null ? '' : endereco(jogo)
   useEffect(() => {
-    if (pedida) router.replace(pedida)
-  }, [pedida, router])
+    if (pedida) {
+      entry?.navigate(pedida)
+      router.replace(pedida)
+    }
+  }, [pedida, router, entry])
   if (pedida) return <EsperaDaFaixa ferramenta="jogo" />
   return (
     <>

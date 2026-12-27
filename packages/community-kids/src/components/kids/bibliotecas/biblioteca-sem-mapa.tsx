@@ -2,7 +2,7 @@
 
 import type { ActivityCataloguePage } from '@sistemazero/core/activity-attempts'
 import type { AgeBand } from '@sistemazero/core/age-bands'
-import { DEFAULT_LEARNING_AREAS } from '@sistemazero/core/band-authoring'
+import { DEFAULT_LEARNING_AREAS } from '@sistemazero/core/band-authoring/areas'
 import type { useCataloguePage } from '@sistemazero/member-shell/components/activity-library/catalogue-page'
 import { EsperaDaFaixa } from '@sistemazero/member-shell/components/estados/estados-da-faixa'
 import { Balao, Botao, passo, Recado } from '@sistemazero/member-shell/components/kids'

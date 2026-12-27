@@ -1,0 +1,334 @@
+{
+  "version": 5,
+  "courseSlug": "matematica-olimpica-construtor",
+  "lessonSlug": "matematica-olimpica-construtor-36-a-unidade-importa-quilo-litro-e-metro",
+  "title": "A unidade importa: quilo, litro e metro",
+  "blocks": [
+    {
+      "key": "video-36-ideia",
+      "plannedVideo": "Título: Tudo na mesma unidade\n\nFala integral e direção visual no roteiro 36-a-unidade-importa-quilo-litro-e-metro.roteiro.md, Parte 1."
+    },
+    {
+      "key": "video-36-ideia-1",
+      "plannedVideo": "Título: Completar até o limite\n\nFala integral e direção visual no roteiro 36-a-unidade-importa-quilo-litro-e-metro.roteiro.md, Parte 2."
+    },
+    {
+      "key": "faca-voce",
+      "content": {
+        "kind": "interactive",
+        "title": "Faça você",
+        "instructions": "Agora é a sua vez: faça como no vídeo e depois um caso novo.",
+        "hints": [],
+        "required": true,
+        "activity": {
+          "type": "faisca-game",
+          "momentos": [
+            {
+              "key": "como-no-video",
+              "title": "Como no vídeo",
+              "rever": "No vídeo: antes de comparar, ponha tudo na mesma unidade: um quilo são mil gramas.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Primeiro, tudo em gramas: 6 kg são quantos gramas?",
+                "hints": [
+                  "1 kg são 1000 g.",
+                  "Ponha pesos até o ponteiro chegar na linha vermelha."
+                ],
+                "config": {
+                  "mechanic": "aula_con_unidade",
+                  "momento": 1,
+                  "kg": 6,
+                  "ja": 5650,
+                  "escala": 5000,
+                  "pesos": [100, 50],
+                  "conta": true,
+                  "lacunas": [
+                    {
+                      "caixas": 4,
+                      "max": 4
+                    },
+                    {
+                      "caixas": 3,
+                      "max": 4
+                    }
+                  ],
+                  "plano": ["Tudo em gramas", "Completar até o limite", "Quanto falta"],
+                  "tema": "#6637ca"
+                },
+                "solution": {
+                  "mechanic": "aula_con_unidade",
+                  "registro": [
+                    {
+                      "certo": 6000,
+                      "erros": [
+                        {
+                          "valor": 60,
+                          "fala": "1 kg são 1000 g. 60 g não chega nem a 1 kg."
+                        },
+                        {
+                          "valor": 600,
+                          "fala": "1 kg são 1000 g. 600 g não chega nem a 1 kg."
+                        },
+                        {
+                          "valor": 6,
+                          "fala": "6 é em quilos. Aqui vai em gramas: 1 kg são 1000 g."
+                        }
+                      ],
+                      "outro": "Lembre: 1 kg são 1000 g."
+                    },
+                    {
+                      "certo": 350,
+                      "erros": [
+                        {
+                          "valor": 5994,
+                          "fala": "6 está em quilos e 5650 em gramas."
+                        },
+                        {
+                          "valor": 5644,
+                          "fala": "6 está em quilos e 5650 em gramas."
+                        }
+                      ],
+                      "outro": "Some os pesos que você pôs na caixa."
+                    }
+                  ],
+                  "explanation": "Isso! 6000 − 5650 = 350. A caixa ainda recebe 350 g."
+                }
+              }
+            },
+            {
+              "key": "outro-caso",
+              "title": "Agora outro caso",
+              "rever": "No vídeo: um litro são mil mililitros.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Encha a jarra até 2 litros, sem passar.",
+                "hints": ["1 litro são 1.000 mL.", "Dois copos de 500 mL fazem 1 litro."],
+                "config": {
+                  "mechanic": "aula_con_ano",
+                  "tema": "#6637ca",
+                  "quadro": {
+                    "tipo": "ano",
+                    "quadro": {
+                      "tipo": "medidas",
+                      "desenho": "jarra",
+                      "alvo": 2000,
+                      "rotulo": "2 litros",
+                      "pecas": [
+                        {
+                          "valor": 500,
+                          "rotulo": "500 mL"
+                        },
+                        {
+                          "valor": 250,
+                          "rotulo": "250 mL"
+                        }
+                      ],
+                      "ate": 6
+                    }
+                  },
+                  "painel": {
+                    "titulo": "As jarras",
+                    "linhas": [
+                      "2 litros = [] mL",
+                      "Outra jarra igual tem",
+                      "1.250 mL. Faltam [] mL."
+                    ]
+                  },
+                  "lacunas": [
+                    {
+                      "max": 5
+                    },
+                    {
+                      "max": 5
+                    }
+                  ],
+                  "pede": "Quantos mililitros são 2 litros?",
+                  "plano": ["Encher a jarra", "Escrever em mL"]
+                },
+                "solution": {
+                  "mechanic": "aula_con_ano",
+                  "acerto": "A jarra chegou aos 2 litros.",
+                  "registro": [
+                    {
+                      "certo": 2000,
+                      "erros": [
+                        {
+                          "valor": 200,
+                          "fala": "1 litro são 1.000 mL. 200 mL são só um copo."
+                        },
+                        {
+                          "valor": 20,
+                          "fala": "1 litro são 1.000 mL. 20 mL são duas colheres."
+                        }
+                      ],
+                      "outro": "1 litro são 1.000 mL. E 2 litros?"
+                    },
+                    {
+                      "certo": 750,
+                      "erros": [
+                        {
+                          "valor": 850,
+                          "fala": "1.250 mais 850 passa de 2.000."
+                        },
+                        {
+                          "valor": 1750,
+                          "fala": "1.250 mais 1.750 passa de 2.000."
+                        }
+                      ],
+                      "outro": "Complete de 1.250 até 2.000."
+                    }
+                  ],
+                  "explanation": "Isso! 2 litros são 2.000 mL, e de 1.250 até 2.000 faltam 750."
+                }
+              }
+            },
+            {
+              "key": "crie-o-seu",
+              "title": "Agora crie o seu",
+              "rever": "No vídeo: antes de comparar, ponha tudo na mesma unidade: um quilo são mil gramas.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Invente um problema de medida. Toque em cada espaço para escolher.",
+                "hints": ["Passe os quilos para gramas antes de fazer a conta."],
+                "config": {
+                  "mechanic": "aula_con_ano",
+                  "tema": "#6637ca",
+                  "quadro": {
+                    "tipo": "inventar",
+                    "partes": [
+                      {
+                        "opcoes": ["A mochila", "A sacola", "A caixa"]
+                      },
+                      {
+                        "texto": "de"
+                      },
+                      {
+                        "opcoes": ["Dedé", "Debinha", "Júlio"]
+                      },
+                      {
+                        "texto": "aguenta"
+                      },
+                      {
+                        "numero": {
+                          "min": 2,
+                          "max": 8,
+                          "passo": 1
+                        }
+                      },
+                      {
+                        "texto": "quilos e já tem"
+                      },
+                      {
+                        "numero": {
+                          "min": 500,
+                          "max": 1900,
+                          "passo": 100
+                        }
+                      },
+                      {
+                        "texto": "gramas dentro."
+                      }
+                    ],
+                    "conta": {
+                      "op": "-",
+                      "a": 0,
+                      "b": 1,
+                      "fator": 1000
+                    }
+                  },
+                  "painel": {
+                    "titulo": "Quanto falta",
+                    "linhas": ["Ainda cabem", "[] gramas"]
+                  },
+                  "lacunas": [
+                    {
+                      "max": 5,
+                      "daConta": true
+                    }
+                  ],
+                  "pede": "Quantos gramas ainda cabem?",
+                  "plano": ["Inventar o problema", "Resolver"]
+                },
+                "solution": {
+                  "mechanic": "aula_con_ano",
+                  "acerto": "O problema está pronto.",
+                  "registro": [
+                    {
+                      "outro": "Cada quilo são 1.000 gramas. Passe para gramas e tire o que já está dentro."
+                    }
+                  ],
+                  "explanation": "Certo! Você pôs tudo em gramas antes de fazer a conta."
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "key": "video-36-conferir",
+      "plannedVideo": "Título: Olho no engano: o quilo que sumiu\n\nFala integral e direção visual no roteiro 36-a-unidade-importa-quilo-litro-e-metro.roteiro.md, Parte 3."
+    }
+  ],
+  "sections": [
+    {
+      "key": "ideia",
+      "title": "Tudo na mesma unidade",
+      "objective": "Pôr medidas na mesma unidade antes de comparar ou de fazer a conta, descobrir quanto falta para um limite e conferir se a medida faz sentido.",
+      "intent": "explanation",
+      "blockKeys": ["video-36-ideia"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-36-ideia"]
+      }
+    },
+    {
+      "key": "ideia-1",
+      "title": "Completar até o limite",
+      "objective": "Pôr medidas na mesma unidade antes de comparar ou de fazer a conta, descobrir quanto falta para um limite e conferir se a medida faz sentido.",
+      "intent": "explanation",
+      "blockKeys": ["video-36-ideia-1"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-36-ideia-1"]
+      }
+    },
+    {
+      "key": "faca-voce",
+      "title": "Faça você",
+      "objective": "Pôr medidas na mesma unidade antes de comparar ou de fazer a conta, descobrir quanto falta para um limite e conferir se a medida faz sentido.",
+      "intent": "application",
+      "blockKeys": ["faca-voce"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["faca-voce"]
+      }
+    },
+    {
+      "key": "conferir",
+      "title": "Olho no engano: o quilo que sumiu",
+      "objective": "Pôr medidas na mesma unidade antes de comparar ou de fazer a conta, descobrir quanto falta para um limite e conferir se a medida faz sentido.",
+      "intent": "explanation",
+      "blockKeys": ["video-36-conferir"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-36-conferir"]
+      }
+    }
+  ]
+}

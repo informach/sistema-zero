@@ -1,68 +1,66 @@
-# Aula 4 · Frações com um inteiro de referência
+# Aula 4 · Tirar com troca
 
-Achar uma fração de uma quantidade dizendo qual é o inteiro em cada passo, inclusive quando o que sobrou vira o novo inteiro. · Faça você: Corte a barra em duas partes iguais e use uma delas. Depois, outro caso: Agora outra barra: use a metade e, depois, um terço do que restou. · Plano do jogo: Usar a metade · Terço do resto · Contar o que sobra · Ordem: vídeos 1 e 2, Faça você e vídeo 3 (o engano comum, que fecha a aula).
+Subtrair números de até quatro algarismos trocando uma ficha da casa da esquerda quando falta, inclusive passando por uma casa vazia, e conferir somando. · Faça você: Comece pelas unidades: 6 − 6. Escreva o resultado embaixo da conta. Depois, outros casos: Agora sem ajuda por coluna. Troque no quadro e escreva o resultado. Invente uma história de perder pontos. Toque em cada espaço para escolher. · Plano do jogo: Trocar quando falta · Tirar por ordem · Conferir somando · Ordem: vídeos 1 e 2, Faça você e vídeo 3 (o engano comum, que fecha a aula).
 
-Fala completa e Na tela: [roteiro da aula](../aulas/04-fracoes.roteiro.md). As âncoras abaixo são trechos literais dessa fala; o tempo de cada uma vem do áudio gerado. Nas pausas, a imagem fica parada, a Helena fica em `escuta` com a boca em repouso e nada se revela. Nos planos `detalhe`, `superior` e `comparacao`, a Helena sai do quadro e só a voz conduz.
+Fala completa e Na tela: [roteiro da aula](../aulas/04-tirar-com-troca.roteiro.md). As âncoras abaixo são trechos literais dessa fala; o tempo de cada uma vem do áudio gerado. Nas pausas, a imagem fica parada, a Helena fica em `escuta` com a boca em repouso e nada se revela. Nos planos `detalhe`, `superior` e `comparacao`, a Helena sai do quadro e só a voz conduz.
 
-## Clipe video-4-ideia · Metade de quê?
+## Clipe video-4-ideia · Trocar quando falta
 
-Duração estimada: 69 s (pela fala, com as pausas) · Elenco: Helena, Dedé criança, Debinha criança · Cenário: `mesa-da-cozinha` · Figurino: Helena `helena-aula`, Dedé criança `dede-casa`, Debinha criança `debinha-casa`
-
-| # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
-| --- | --- | --- | --- | --- | --- | --- |
-| 1 | “O Dedé e a Debinha ganharam uma barra de chocolate cada um, e cada um comeu metade da sua.” | conjunto | Mesa da cozinha; Dedé com uma barra pequena de 8 quadradinhos e Debinha com uma barra comprida de 18. Helena à esquerda. | Helena `apresentar` (curiosa); Dedé `sentado`; Debinha `sentado` | barras | situar |
-| 2 | “Então os dois comeram a mesma quantidade?” | conjunto | Nada se mexe. **pausa de 3 s** | Helena `escuta` (curiosa); Dedé `pensar`; Debinha `pensar` | tudo | prever |
-| 3 | “Vamos cortar cada barra em duas partes iguais.” | comparacao | As duas barras, uma sobre a outra, na mesma escala; uma linha corta cada uma ao meio e uma metade de cada fica cinza, com 4 e 9 embaixo. | só a voz da Helena | barras | contar junto |
-| 4 | “A metade da Debinha é bem maior, porque a barra inteira dela era maior.” | comparacao | As duas metades lado a lado; o contorno de cada barra inteira pulsa. | só a voz da Helena | metades | nomear a ideia |
-| 5 | “Um terço funciona do mesmo jeito: corte o inteiro em três partes iguais e pegue uma.” | detalhe | A barra da Debinha, inteira de novo, ganha dois cortes que fazem três partes de 6; uma parte acende. | só a voz da Helena | barra do Dedé | mostrar outra fração |
-| 6 | “É como meio copo: meio copo de um copo grande enche muito mais do que meio copinho de café.” | proximo (corte) | Desenho de 2 a 3 s: um copo grande e um copinho de café, os dois pela metade, lado a lado. | Helena `repouso` (satisfeita) | nada da cena principal | analogia |
-| 7 | “Com as mãos, mostre o tamanho da metade da barra do Dedé e, depois, o da metade da barra da Debinha.” | conjunto (corte) | Volta às duas barras inteiras, paradas, uma sobre a outra. **pausa de 3 s** | Helena `escuta` (atencao); Dedé `repouso`; Debinha `repouso` | tudo | passar a vez |
-
-**Último quadro:** as duas barras inteiras, paradas, enquanto quem assiste mostra com as mãos o tamanho de cada metade.
-
-**Acervo usado:** `helena`, `dede-crianca`, `debinha-crianca`, cenário `mesa-da-cozinha`, objetos `barra-de-chocolate`, `linha-de-corte`, `numeral-grande`, `analogia-copo-e-copinho`. O que falta desenhar está no [README](README.md).
-
-## Clipe video-4-ideia-1 · O resto vira o novo inteiro
-
-Duração estimada: 78 s (pela fala, com as pausas) · Elenco: Helena, Dedé criança, Debinha criança, Zappy · Cenário: `mesa-da-cozinha` · Figurino: Helena `helena-aula`, Dedé criança `dede-cozinha`, Debinha criança `debinha-cozinha`
+Duração estimada: 85 s (pela fala, com as pausas) · Elenco: Helena, Dedé criança, Debinha criança · Cenário: `sala-tapete` · Figurino: Helena `helena-aula`, Dedé criança `dede-casa`, Debinha criança `debinha-jardineira`
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |
-| 1 | “A Debinha e o Dedé estão fazendo um bolo, e ela tem quinze morangos.” | conjunto | Cozinha; Debinha e Dedé de avental; uma travessa com 15 morangos em três fileiras de 5. Helena à esquerda. | Helena `apresentar` (curiosa); Debinha `repouso`; Dedé `repouso` | travessa | situar |
-| 2 | “Primeiro, ela usa um terço dos morangos no bolo.” | detalhe | Os 15 morangos se separam em três grupos iguais de 5; um grupo vai para a forma do bolo. | só a voz da Helena | morangos | primeiro passo |
-| 3 | “Depois, ela usa metade do que sobrou para fazer suco.” | detalhe | Os 10 morangos que ficaram na travessa ganham contorno. | só a voz da Helena | forma do bolo | segundo passo |
-| 4 | “Ué, metade de quais morangos?” | detalhe | O Zappy aparece no canto da cozinha, longe da travessa, e fala. | Zappy `falando` | travessa | fazer a pergunta de quem assiste |
-| 5 | “Dos quinze do começo ou dos que sobraram?” | detalhe | Nada se mexe; o contorno dos 10 continua. **pausa de 3 s** | só a voz da Helena (`escuta`) | tudo | prever |
-| 6 | “Dos que sobraram.” | detalhe | Os 10 se separam em dois grupos de 5; um grupo vai para o liquidificador e 5 ficam na travessa. | só a voz da Helena | travessa | mostrar o resultado |
-| 7 | “A Debinha registrou desenhando uma barra e pintando cada parte.” | comparacao | Lado a lado: a barra de 15 quadradinhos da Debinha, com 5 pintados de vermelho e 5 de laranja, e a folha do Dedé com as três linhas de conta. | só a voz da Helena | registros | comparar estratégias |
-| 8 | “Os dois registros funcionam, porque os dois marcam qual é o inteiro em cada passo.” | conjunto | Volta à cozinha: Debinha mostra a barra pintada e Dedé, a folha; os dois sorriem. | Helena `apresentar` (satisfeita); Debinha `comemorar`; Dedé `comemorar` | registros | nomear a ideia |
-| 9 | “Agora é a sua vez, com uma barra.” | medio (fusao) | Fusão para o palco do jogo da aula 4; o cartão do plano aparece à direita com três linhas, acesas uma de cada vez: “Usar a metade”, “Terço do resto”, “Contar o que sobra”. | Helena `apresentar` (curiosa) | palco | ponte |
-| 10 | “A barra tem doze peças.” | conjunto | Visual do jogo: a barra de 12 peças inteira, sem nenhum corte. | Helena `apontar-d` (atencao) | barra | apresentar o caso |
-| 11 | “Quantas peças sobram no fim?” | conjunto | Nenhum corte aparece. **pausa de 3 s** | Helena `escuta` (curiosa) | tudo | passar a vez |
+| 1 | “A Debinha tem trezentos e cinquenta e dois pontos num jogo de tabuleiro: três fichas azuis de cem, cinco verdes de dez e duas amarelas de um.” | conjunto | Sala; Dedé e Debinha no tapete com um tabuleiro; na frente dela, 3 fichas azuis, 5 verdes e 2 amarelas, com 100, 10 e 1 ao lado. Helena à esquerda. | Helena `apresentar` (curiosa); Dedé `sentado`; Debinha `sentado` | tabuleiro | situar |
+| 2 | “Ela caiu na casa do pedágio e perdeu cento e vinte e sete.” | detalhe | Um quadro de três colunas, centenas, dezenas e unidades, com 3 azuis, 5 verdes e 2 amarelas; embaixo, o 127 com o sinal de menos. | só a voz da Helena | quadro | apresentar os dados |
+| 3 | “Nas unidades, ela precisa tirar sete, mas só tem duas. E agora?” | detalhe | A coluna das unidades ganha contorno, com as 2 amarelas. **pausa de 3 s** | só a voz da Helena (`escuta`) | tudo | prever |
+| 4 | “Quando falta numa casa, troque uma ficha da casa da esquerda por dez fichas menores, e só depois tire.” | detalhe | Uma ficha verde sai da coluna das dezenas, vira dez amarelas e cai nas unidades: agora são 4 verdes e 12 amarelas. | só a voz da Helena | centenas | mostrar a troca |
+| 5 | “Agora dá: doze menos sete, cinco.” | detalhe | As fichas perdidas saem coluna por coluna, das unidades para a esquerda; ficam 2, 2 e 5, e o numeral 225 aparece. | só a voz da Helena | colunas já feitas | contar junto |
+| 6 | “E se ela tivesse perdido cento e trinta e oito? Em qual casa seria a troca?” | conjunto | Volta ao tapete com as fichas do começo: 3 azuis, 5 verdes e 2 amarelas; Debinha pensa. **pausa de 3 s** | Helena `escuta` (curiosa); Debinha `pensar`; Dedé `repouso` | tudo | prever |
+| 7 | “Nas unidades de novo: de duas amarelas não dá para tirar oito.” | detalhe | A coluna das unidades acende com 2 e 8; depois a das dezenas, com 4 e 3. | só a voz da Helena | centenas | responder |
+| 8 | “Abra e feche as mãos, junto com a Debinha, para mostrar uma ficha de dez virando dez fichas de um.” | conjunto | Uma ficha verde pulsa ao lado de dez amarelas, paradas. **pausa de 3 s** | Helena `escuta` (atencao); Debinha `repouso`; Dedé `repouso` | tudo | passar a vez |
 
-**Voz do Zappy:** “Ué, metade de quais morangos?” A Helena grava o clipe inteiro, com esta frase; na montagem, a voz dele entra no lugar.
+**Último quadro:** o quadro de ordens com 2, 2 e 5 e o numeral 225, enquanto quem assiste mostra a troca com as mãos.
 
-**Último quadro:** a barra de 12 peças do jogo inteira, sem nenhum corte, e o cartão do plano ao lado.
+**Acervo usado:** `helena`, `dede-crianca`, `debinha-crianca`, cenário `sala-tapete`, objetos `tabuleiro`, `ficha-azul`, `ficha-verde`, `ficha-amarela`, `quadro-de-ordens`, `numeral-grande`. O que falta desenhar está no [README](README.md).
 
-**Acervo usado:** `helena`, `dede-crianca`, `debinha-crianca`, `zappy`, cenário `mesa-da-cozinha`, objetos `morango`, `travessa`, `forma-de-bolo`, `liquidificador`, `barra-de-quadradinhos`, `folha-de-contas`, `cartao-do-plano`, `barra-do-jogo`. O que falta desenhar está no [README](README.md).
+## Clipe video-4-ideia-1 · A casa vazia, e a soma que confere
 
-## Clipe video-4-conferir · Olho no engano: o terço era do resto
-
-Duração estimada: 54 s (pela fala, com as pausas) · Elenco: Helena, Dedé criança, Debinha criança · Cenário: `quarto-do-dede` · Figurino: Helena `helena-aula`, Dedé criança `dede-casa`, Debinha criança `debinha-casa`
+Duração estimada: 74 s (pela fala, com as pausas) · Elenco: Helena, Dedé criança, Debinha criança, Zappy · Cenário: `sala-tapete` · Figurino: Helena `helena-aula`, Dedé criança `dede-casa`, Debinha criança `debinha-jardineira`
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |
-| 1 | “O Dedé ganhou trinta figurinhas novas e colou metade no álbum.” | conjunto | Quarto do Dedé; ele à escrivaninha com o álbum aberto e um monte de figurinhas; Debinha em pé ao lado. Helena à esquerda. | Helena `apresentar` (curiosa); Dedé `sentado`; Debinha `repouso` | álbum | situar |
-| 2 | “Depois, ele quis dar um terço do que sobrou para a Debinha.” | conjunto | Dedé olha o monte de figurinhas que sobrou; Debinha espera ao lado. | Dedé `pensar`; Debinha `repouso` | álbum | o segundo passo |
-| 3 | “Um terço de trinta é dez: toma, Debinha!” | conjunto | Dedé fala; um balão de pensamento sobre ele com 30 e uma seta para 10; dez figurinhas se separam do monte. | Dedé `falando`; Debinha `repouso` | álbum | mostrar o engano |
-| 4 | “O Dedé separou a quantidade certa?” | conjunto | Nada se mexe. **pausa de 3 s** | Helena `escuta` (curiosa); Dedé `repouso`; Debinha `pensar` | tudo | prever |
-| 5 | “Não separou.” | detalhe | As 15 figurinhas que sobraram ganham contorno; as 15 coladas ficam cinza no álbum. | só a voz da Helena | álbum | explicar o engano |
-| 6 | “Quinze em três grupos iguais dá cinco em cada.” | detalhe | As 15 se separam em três grupos de 5; um grupo desliza para o lado da Debinha. | só a voz da Helena | grupos | contar junto |
-| 7 | “Por isso, a cada passo, pergunte de novo: qual é o inteiro agora?” | medio | O balão do Dedé some; ele faz cara de descoberta e a Debinha sorri. | Helena `apresentar` (satisfeita); Dedé `surpresa`; Debinha `comemorar` | grupos | nomear a ideia |
-| 8 | “Explique em voz alta, como se fosse para o Dedé, por que o terço não era de trinta.” | medio | A cena parada nos três grupos de cinco. **pausa de 3 s** | Helena `escuta` (atencao); Dedé `repouso`; Debinha `repouso` | tudo | passar a vez |
+| 1 | “Na rodada seguinte, a Debinha tem trezentos e quatro pontos, sem nenhuma ficha de dez, e perde cento e dezesseis.” | conjunto | O quadro de ordens com 3 azuis, a coluna das dezenas vazia e 4 amarelas; embaixo, o 116. Dedé e Debinha no tapete; Helena à esquerda. | Helena `apresentar` (curiosa); Dedé `sentado`; Debinha `pensar` | quadro | situar |
+| 2 | “Nas unidades, de quatro não dá para tirar seis.” | detalhe | A coluna das unidades, com 4 amarelas, ganha contorno. | só a voz da Helena | o resto do quadro | mostrar o problema |
+| 3 | “Então eu troco uma ficha da casa das dezenas!” | detalhe | O Zappy aparece no canto do quadro, longe das colunas, e fala. | Zappy `falando` | quadro | tentar o engano comum |
+| 4 | “Olha só, Zappy: a casa das dezenas está vazia. De onde vem a troca?” | detalhe | A coluna das dezenas, vazia, pulsa. **pausa de 3 s** | só a voz da Helena (`escuta`) | tudo | prever |
+| 5 | “Vem das centenas.” | detalhe | Uma azul vira dez verdes; depois uma verde vira dez amarelas; o quadro fica com 2 azuis, 9 verdes e 14 amarelas. | só a voz da Helena | o resto do quadro | mostrar a troca em cadeia |
+| 6 | “Agora tire casa por casa: catorze menos seis, oito; nove menos um, oito; dois menos um, um.” | detalhe | As fichas perdidas saem coluna por coluna; ficam 1, 8 e 8, e o numeral 188 aparece. | só a voz da Helena | colunas já feitas | contar junto |
+| 7 | “O Dedé confere de outro jeito: some o que sobrou com o que saiu.” | comparacao | Lado a lado: a conta de menos da Debinha, 304 − 116 = 188, e a de mais do Dedé, 188 + 116 = 304. | só a voz da Helena | as duas contas | conferir |
+| 8 | “Agora é a sua vez, com milhares.” | medio (fusao) | Fusão para o palco do jogo da aula 4; o cartão do plano aparece à direita com três linhas, acesas uma de cada vez: “Trocar quando falta”, “Tirar por ordem”, “Conferir somando”. | Helena `apresentar` (curiosa) | palco | ponte |
+| 9 | “Quatro mil e seis menos mil setecentos e cinquenta e seis: quanto dá?” | conjunto | Visual do jogo: o quadro de ordens com 4 fichas de milhar, as colunas das centenas e das dezenas vazias e 6 fichas de unidade; ao lado, a conta armada 4006 − 1756, sem resultado. Nenhuma ficha se mexe. **pausa de 3 s** | Helena `escuta` (curiosa) | tudo | passar a vez |
 
-**Voz do Dedé:** “Um terço de trinta é dez: toma, Debinha!” A Helena grava o clipe inteiro, com esta frase; na montagem, a voz dele entra no lugar.
+**Voz do Zappy:** “Então eu troco uma ficha da casa das dezenas!” A Helena grava o clipe inteiro, com esta frase; na montagem, a voz dele entra no lugar.
 
-**Último quadro:** as quinze figurinhas que sobraram em três grupos de cinco, enquanto quem assiste explica em voz alta.
+**Último quadro:** o quadro de ordens do jogo com 4006 em fichas e a conta 4006 menos 1756 sem resultado, com o cartão do plano ao lado.
 
-**Acervo usado:** `helena`, `dede-crianca`, `debinha-crianca`, cenário `quarto-do-dede`, objetos `figurinha`, `album`, `balao-de-pensamento`, `numeral-grande`. O que falta desenhar está no [README](README.md).
+**Acervo usado:** `helena`, `dede-crianca`, `debinha-crianca`, `zappy`, cenário `sala-tapete`, objetos `ficha-azul`, `ficha-verde`, `ficha-amarela`, `quadro-de-ordens`, `conta-armada`, `cartao-do-plano`, `quadro-do-jogo`. O que falta desenhar está no [README](README.md).
+
+## Clipe video-4-conferir · Olho no engano: virar a conta da casa
+
+Duração estimada: 69 s (pela fala, com as pausas) · Elenco: Helena, Dedé criança · Cenário: `quarto-do-dede` · Figurino: Helena `helena-aula`, Dedé criança `dede-casa`
+
+| # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
+| --- | --- | --- | --- | --- | --- | --- |
+| 1 | “O livro do Dedé tem quinhentas e vinte e três páginas, e ele já leu duzentas e sessenta e oito.” | conjunto | Dedé na cama com um livro bem grosso, com o marcador perto do meio; em cima, 523 e 268. Helena à esquerda. | Helena `apresentar` (curiosa); Dedé `sentado` | livro | situar |
+| 2 | “Nas unidades, três menos oito não dava.” | detalhe | A conta armada 523 − 268; em cada coluna, uma setinha virada de baixo para cima; embaixo aparecem 5, 4 e 3, da direita para a esquerda. | Dedé `pensar` | conta | mostrar o engano |
+| 3 | “Faltam trezentas e quarenta e cinco páginas!” | conjunto | Dedé fala e mostra a conta; nada mais se mexe. | Dedé `falando` | livro | mostrar o engano |
+| 4 | “Como você descobre se ele acertou?” | conjunto | Nada se mexe. **pausa de 3 s** | Helena `escuta` (curiosa); Dedé `repouso` | tudo | prever |
+| 5 | “Somando de volta.” | comparacao | Ao lado, 345 + 268 = 613, com o 613 maior que o livro inteiro, 523. | Dedé `surpresa` | conta | conferir |
+| 6 | “Ele tirou o de cima do de baixo.” | detalhe | As setinhas somem; uma dezena vira dez unidades e uma centena vira dez dezenas; embaixo aparecem 5, 5 e 2. | só a voz da Helena | parcelas | corrigir |
+| 7 | “Explique em voz alta para o Dedé por que não dá para virar a conta de uma casa.” | medio | A cena parada na conta certa, com 255 + 268 = 523 ao lado. **pausa de 3 s** | Helena `escuta` (atencao); Dedé `repouso` | tudo | passar a vez |
+
+**Voz do Dedé:** “Faltam trezentas e quarenta e cinco páginas!” A Helena grava o clipe inteiro, com esta frase; na montagem, a voz dele entra no lugar.
+
+**Último quadro:** a conta certa, 523 − 268 = 255, com a soma que confere ao lado, enquanto quem assiste explica em voz alta.
+
+**Acervo usado:** `helena`, `dede-crianca`, cenário `quarto-do-dede`, objetos `livro-grosso`, `conta-armada`, `quadro-de-ordens`, `numeral-grande`. O que falta desenhar está no [README](README.md).

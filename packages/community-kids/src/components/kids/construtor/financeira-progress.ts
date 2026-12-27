@@ -1,92 +1,24 @@
 import type { ActivityPlayerView } from '@sistemazero/core/activity-attempts'
+import type { FinanceTier } from '@sistemazero/core/activity-games/construtor-financas'
+import { EDICOES, ondeFica } from '@sistemazero/core/activity-games/edicoes-financas'
 import {
-  arquitetoAdvancedGames,
-  arquitetoGames,
-  arquitetoIntermediateGames,
+  quantidadeDeJogos,
+  titulosDeFinancas,
+} from '@sistemazero/core/activity-games/regras-financas'
+import {
   arquitetoTitle,
-  realizadorAdvancedGames,
-  realizadorGames,
-  realizadorIntermediateGames,
-  realizadorTitle,
-  visionarioAdvancedGames,
-  visionarioGames,
-  visionarioIntermediateGames,
-  visionarioTitle,
-} from '@sistemazero/core/activity-games/arquiteto-financas'
-import {
-  advancedGames,
-  constructorGames,
   constructorTitle,
-  type FinanceTier,
-  intermediateGames,
-} from '@sistemazero/core/activity-games/construtor-financas'
-import {
-  inventorAdvancedGames,
-  inventorGames,
-  inventorIntermediateGames,
   inventorTitle,
-} from '@sistemazero/core/activity-games/inventor-financas'
+  realizadorTitle,
+  visionarioTitle,
+} from '@sistemazero/core/activity-games/titulos-financas'
 import type { LearnerActivityContent } from '@sistemazero/core/activity-library'
 import type { AgeBand } from '@sistemazero/core/age-bands/vocabulary'
-import type {
-  FinanceEdition,
-  FinanceProgress,
-} from '@sistemazero/member-shell/components/activity-library/games/construtor-financeira/screen'
+import type { FinanceProgress } from '@sistemazero/member-shell/components/activity-library/games/construtor-financeira/screen'
 
-/** O que o mapa e os jogos leem de um jogo de Educação financeira, igual do Construtor ao Realizador. */
-export interface JogoDeFinancas {
-  title: string
-  /** O assunto, onde o título é o de uma situação (do Arquiteto Intermediário em diante). */
-  original?: string
-  skill?: string
-  objective?: string
-  words: readonly string[]
-  rounds: readonly { h: string; ask?: string; forecast?: readonly string[] }[]
-}
+export type { JogoDeFinancas } from '@sistemazero/core/activity-games/edicoes-financas'
+
 export type FaixaDeFinancas = Exclude<AgeBand, 'faisca' | 'explorador'>
-interface Edicao {
-  faixa: FaixaDeFinancas
-  nivel: FinanceTier
-  jogos: readonly JogoDeFinancas[]
-}
-
-const EDICOES: Record<FinanceEdition, Edicao> = {
-  basico: { faixa: 'construtor', nivel: 'basico', jogos: constructorGames },
-  intermediario: { faixa: 'construtor', nivel: 'intermediario', jogos: intermediateGames },
-  avancado: { faixa: 'construtor', nivel: 'avancado', jogos: advancedGames },
-  inventor: { faixa: 'inventor', nivel: 'basico', jogos: inventorGames },
-  'inventor-intermediario': {
-    faixa: 'inventor',
-    nivel: 'intermediario',
-    jogos: inventorIntermediateGames,
-  },
-  'inventor-avancado': { faixa: 'inventor', nivel: 'avancado', jogos: inventorAdvancedGames },
-  arquiteto: { faixa: 'arquiteto', nivel: 'basico', jogos: arquitetoGames },
-  'arquiteto-intermediario': {
-    faixa: 'arquiteto',
-    nivel: 'intermediario',
-    jogos: arquitetoIntermediateGames,
-  },
-  'arquiteto-avancado': { faixa: 'arquiteto', nivel: 'avancado', jogos: arquitetoAdvancedGames },
-  visionario: { faixa: 'visionario', nivel: 'basico', jogos: visionarioGames },
-  'visionario-intermediario': {
-    faixa: 'visionario',
-    nivel: 'intermediario',
-    jogos: visionarioIntermediateGames,
-  },
-  'visionario-avancado': {
-    faixa: 'visionario',
-    nivel: 'avancado',
-    jogos: visionarioAdvancedGames,
-  },
-  realizador: { faixa: 'realizador', nivel: 'basico', jogos: realizadorGames },
-  'realizador-intermediario': {
-    faixa: 'realizador',
-    nivel: 'intermediario',
-    jogos: realizadorIntermediateGames,
-  },
-  'realizador-avancado': { faixa: 'realizador', nivel: 'avancado', jogos: realizadorAdvancedGames },
-}
 // Do Inventor em diante o Básico não leva nível no título nem na configuração do jogo.
 const acimaDoBasico = (nivel: FinanceTier) => (nivel === 'basico' ? undefined : nivel)
 const NO_CATALOGO: Record<FaixaDeFinancas, (nome: string, nivel: FinanceTier) => string> = {
@@ -97,16 +29,17 @@ const NO_CATALOGO: Record<FaixaDeFinancas, (nome: string, nivel: FinanceTier) =>
   realizador: (nome, nivel) => realizadorTitle(nome, acimaDoBasico(nivel)),
 }
 
+// A identificação da biblioteca não deve importar as cenas dos jogos.
 const titles = new Map(
-  (Object.entries(EDICOES) as [FinanceEdition, Edicao][]).flatMap(
-    ([tier, { faixa, nivel, jogos }]) =>
-      jogos.map(
-        ({ title }, i) => [NO_CATALOGO[faixa](title, nivel), { game: i + 1, tier }] as const,
-      ),
-  ),
+  EDICOES.flatMap((tier) => {
+    const { faixa, nivel } = ondeFica(tier)
+    return titulosDeFinancas(tier).map(
+      (title, i) => [NO_CATALOGO[faixa](title, nivel), { game: i + 1, tier }] as const,
+    )
+  }),
 )
-export const financeEdition = (tier: FinanceEdition) => EDICOES[tier]
-export const financeSize = (tier: FinanceEdition) => EDICOES[tier].jogos.length
+export const financeEdition = ondeFica
+export const financeSize = quantidadeDeJogos
 export const financeNumber = (title: string) => titles.get(title)?.game
 export const financeTier = (title: string) => titles.get(title)?.tier
 /** Onde o projeto e os registros desta pessoa, nesta biblioteca, ficam guardados na aba. */
@@ -123,7 +56,7 @@ export function financeGame(content: LearnerActivityContent) {
   const game = financeNumber(content.title)
   const tier = financeTier(content.title)
   if (!game || !tier) return
-  const { faixa, nivel } = EDICOES[tier]
+  const { faixa, nivel } = ondeFica(tier)
   for (const [index, { workspace }] of content.steps.entries()) {
     if (workspace.kind !== 'interactive' || workspace.interaction.kind !== 'faisca_game') return
     const c = workspace.interaction.config
@@ -148,7 +81,7 @@ export function financeProgress(view: ActivityPlayerView) {
   const game = financeGame(view.content)
   const tier = financeTier(view.content.title)
   if (!game || !tier) return progress
-  const expected = mecanica(EDICOES[tier].faixa)
+  const expected = mecanica(ondeFica(tier).faixa)
   progress.last = game
   let touched = -1
   for (const [level, step] of view.content.steps.entries()) {

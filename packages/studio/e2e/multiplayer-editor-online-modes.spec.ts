@@ -350,7 +350,7 @@ for (const [engineIndex, engine] of ENGINES.entries()) {
       await screenA.waitForFunction(
         (own) => {
           const scope = window as unknown as {
-            __amostras: { t: number; turn: number | null }[]
+            __amostras: { t: number; turn: number | null; x: number }[]
             __apertou: number | null
           }
           // Só as amostras desde o aperto (as de antes são da vez anterior de quem abriu).
@@ -360,10 +360,13 @@ for (const [engineIndex, engine] of ENGINES.entries()) {
             (sample) => sample.t >= pressed && sample.turn === own,
           )
           const last = scope.__amostras.at(-1)
-          return Boolean(first && last && last.turn === own && last.t - first.t > 600)
+          // A primeira amostra da vez pode chegar tarde em 3D. Assim que houver avanço
+          // e meio segundo de percurso, iniciar a troca sem esperar outro ciclo de sondagem.
+          if (!first || !last || last.turn !== own) return false
+          return last.x > first.x && performance.now() - first.t >= 500
         },
         slots[0],
-        { timeout: 30_000, polling: 250 },
+        { timeout: 30_000, polling: 'raf' },
       )
       await a.page.keyboard.up('ArrowRight')
       keys.right = false

@@ -1,20 +1,8 @@
-[pleased, lively voice] Pronto: a viagem dura uma hora e setenta minutos!
+[pleased, lively voice] O meu começa com nove, então eu ganhei!
 
 [long pause]
 
-[pleased, lively voice] Deu certinho, então volta para o começo: é azul!
-
-[long pause]
-
-[pleased, lively voice] Um terço de trinta é dez: toma, Debinha!
-
-[long pause]
-
-[pleased, lively voice] Achei: duas abóboras pesam dezessete quilos!
-
-[long pause]
-
-[pleased, lively voice] Fácil, vou precisar de onze mudas!
+[pleased, lively voice] Faltam trezentas e quarenta e cinco páginas!
 
 [long pause]
 
@@ -22,15 +10,47 @@
 
 [long pause]
 
-[curious] Será que eu esqueci algum caminho?
+[pleased, lively voice] Duzentos mais doze: são duzentas e doze cadeiras!
 
 [long pause]
 
-[pleased, lively voice] A mediana é catorze, que está no meio da lista!
+[pleased, lively voice] Um e dois, então são só doze caixas!
 
 [long pause]
 
-[pleased, lively voice] A quadra está fechada, então está chovendo!
+[pleased, lively voice] Para garantir, cada balde precisa de cinco bolinhas!
+
+[long pause]
+
+[pleased, lively voice] São dez saltos: quarenta mais cinco, quarenta e cinco!
+
+[long pause]
+
+[pleased, lively voice] Então vieram só dezenove sementes!
+
+[long pause]
+
+[pleased, lively voice] Um terço de trinta é dez: toma, Debinha!
+
+[long pause]
+
+[pleased, lively voice] Mexi igual nos dois: continua a mesma quantidade!
+
+[long pause]
+
+[pleased, lively voice] Doze é mais que três: o meu ganhou!
+
+[long pause]
+
+[pleased, lively voice] Deu um vírgula sessenta metros!
+
+[long pause]
+
+[pleased, lively voice] Pronto! Esse real que sobrou vai para o cofrinho.
+
+[long pause]
+
+[pleased, lively voice] Então são dois limões a mais: seis!
 
 [long pause]
 
@@ -38,24 +58,40 @@
 
 [long pause]
 
-[confident, clear, unhurried voice] Para garantir, cada balde precisa de cinco bolinhas!
+[pleased, lively voice] A sorveteria está à direita, então vire à direita!
 
 [long pause]
 
-[pleased, lively voice] Oito mais seis: catorze colegas leram nas férias!
+[curious] Será que eu esqueci algum caminho?
 
 [long pause]
 
-[pleased, lively voice] Detetive não abre o saquinho, descobre pela balança!
+[pleased, lively voice] Somei dois em cada lado, ficou o dobro!
 
 [long pause]
 
-[thoughtful] Ih, me perdi na quinta fileira!
+[pleased, lively voice] Copiei e colei: já tenho o par!
 
 [long pause]
 
-[pleased, lively voice] Fácil: é só fazer oitenta menos trinta e cinco!
+[pleased, lively voice] Tem seis quadrados, então fecha um cubo!
 
 [long pause]
 
-[pleased, lively voice] Achei dois jeitos, então não tem mais nenhum!
+[pleased, lively voice] Fácil, vou precisar de onze mudas!
+
+[long pause]
+
+[pleased, lively voice] Doze quadrados na beirada: doze metros de tela!
+
+[long pause]
+
+[pleased, lively voice] Se não são todas, nenhuma está acesa!
+
+[long pause]
+
+[pleased, lively voice] São uma hora e setenta minutos de ônibus!
+
+[long pause]
+
+[pleased, lively voice] Sábado foi o mais quente, então mudou mais!

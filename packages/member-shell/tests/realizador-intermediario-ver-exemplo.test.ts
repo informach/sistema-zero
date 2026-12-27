@@ -17,9 +17,7 @@ afterAll(async () => {
 })
 
 test('realizador-intermediario · o Ver exemplo de cada rodada vai do primeiro passo à fala final', async () => {
-  const { mountFinance } = await import(
-    '../src/components/activity-library/games/construtor-financeira/board.js'
-  )
+  const { mountFinance } = await import('./support/montar-financas')
   const falhas: string[] = []
   let rodadas = 0
   for (const [gi, game] of realizadorIntermediateGames.entries())

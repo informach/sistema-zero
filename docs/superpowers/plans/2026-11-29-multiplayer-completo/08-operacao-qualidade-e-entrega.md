@@ -172,11 +172,15 @@ test('release com UI verde e paridade ausente não qualifica', () => {
 
 ## MP-61 · Ensaio integral da migração e comunicação do legado
 
+**Estado (27/12/2026):** ensaio integral feito no Postgres real do CI; runbook, plano com hash e critérios go/no-go em [`migracao.md`](../../../operacao/multiplayer/migracao.md); [recibo do ensaio](../../../qa/multiplayer/ensaio-legado.md). A migração real (a virada em produção) pertence à MP-62, parada.
+
+**Decisões da dona (23/12 e 27/12/2026):** o legado são os jogos INDIVIDUAIS já publicados no Mural (hospedagem T + 12 meses); o Multiplayer nunca foi para produção e não há legado multiplayer. Não há pagantes reais (só a dona e a família dela, em teste; as crianças são testadoras convidadas): sem transição comercial, sem aviso e sem proposta; a regra entra direto. A comunicação ao responsável fica preparada em documento e nunca é enviada; só seria usada se houvesse clientes antes da abertura. Nada de ninguém é apagado. Como a regra não grava nada, a "migração" é a virada `observed` → `enforced`, e o plano protege a decisão (o retrato aprovado), não dados.
+
 **Depende de:** MP-28, MP-55, MP-59, MP-60. **Produz:** runbook ensaiado, plano hashado e critérios go/no-go da migração real.
 
-**Arquivos:** criar `scripts/multiplayer/rehearse-migration.ts`, `docs/qa/multiplayer/ensaio-legado.md`, `docs/operacao/multiplayer/migracao.md`; integrar verificadores MP-10/28.
+**Arquivos:** criar `scripts/multiplayer/rehearse-migration.ts`, `docs/qa/multiplayer/ensaio-legado.md`, `docs/operacao/multiplayer/migracao.md`; integrar verificadores MP-10/28. (Feito: o inventário da MP-10 não está na staging; o verificador integrado é a prévia da MP-28, cujas leituras foram extraídas para `packages/members/scripts/hosting-rule-sources.ts`.)
 
-- [ ] Criar teste da validação de plano alterado:
+- [x] Criar teste da validação de plano alterado (`packages/members/tests/unit/hosting-rule-migration.test.ts`; reprovou sem o módulo e sem a comparação das impressões):
 
 ```ts
 test('hash diferente exige novo plano, não aplica lote antigo', async () => {
@@ -186,9 +190,9 @@ test('hash diferente exige novo plano, não aplica lote antigo', async () => {
 })
 ```
 
-- [ ] Rodar teste e ensaiar cópia anonimizada/representativa com snapshots de antes/depois. Classificar fontes comerciais conhecidas, órfãos e ambíguos. Medir locks, duração, lag de outbox e necessidade de pausar somente escritas afetadas, não o Mural inteiro.
-- [ ] Preparar comunicação ao responsável, termos/política versionados e datas absolutas sem enviá-los por ferramenta durante este planejamento. Ativação da transição legada só com decisão comercial registrada; novas publicações seguem política já informada no fluxo. Não comunicar perda imediata para compra antiga ainda vigente.
-- [ ] Executar abort/restart/rollback do lote, verificar igualdade de fontes/capas/URLs e compras, além de segunda passagem idempotente. Guardar recibos redigidos e plano sem credencial, limpar QA e registrar MP-61; comitar.
+- [x] Rodar teste e ensaiar cópia anonimizada/representativa com snapshots de antes/depois. Classificar fontes comerciais conhecidas, órfãos e ambíguos. Medir locks, duração, lag de outbox e necessidade de pausar somente escritas afetadas, não o Mural inteiro.
+- [x] Preparar comunicação ao responsável, termos/política versionados e datas absolutas sem enviá-los por ferramenta durante este planejamento. (Preparada em `migracao.md`, nunca enviada; sem clientes, não há decisão comercial a registrar e a regra entra direto.) Ativação da transição legada só com decisão comercial registrada; novas publicações seguem política já informada no fluxo. Não comunicar perda imediata para compra antiga ainda vigente.
+- [x] Executar abort/restart/rollback do lote, verificar igualdade de fontes/capas/URLs e compras, além de segunda passagem idempotente. Guardar recibos redigidos e plano sem credencial, limpar QA e registrar MP-61; comitar.
 
 ## MP-62 · Rollout completo e rollback ensaiado
 
@@ -216,7 +220,7 @@ test('SUCCESS do provider não prova que o código esperado está rodando', () =
 
 **Arquivos:** criar `docs/operacao/multiplayer/{incidentes,suporte,rotacao-chaves,atualizacoes,exclusao}.md`; atualizar README dos novos pacotes e [documentação do produto](../../../estudio-evolucao/multiplayer/README.md) para distinguir implementado de proposto somente depois das evidências.
 
-- [ ] Criar teste de integridade de runbook/links/comandos:
+- [x] Criar teste de integridade de runbook/links/comandos:
 
 ```ts
 test('todo motivo de encerramento tem orientação operacional e de usuário', () => {
@@ -227,10 +231,10 @@ test('todo motivo de encerramento tem orientação operacional e de usuário', (
 })
 ```
 
-`CLOSE_REASONS` vem de Core, não lista copiada que pode omitir erro novo.
-- [ ] Rodar teste; documentar sala presa, autor ausente, pai revogou, direito pago divergente, processo morto, Redis/DB indisponível, shader/asset falhando, dispositivo perdido e denúncia. Suporte não pede token, senha, código-fonte privado ou contato direto entre criança e estranho.
-- [ ] Treinar operação para consultar correlationId, distinguir autor/host/visitante/patrocinador e encerrar escopo correto. Definir proprietário de alerta/on-call no inventário interno real e canais de escalonamento. Atualização de Colyseus/Rapier/Wasmtime repete locks, replay, native/browser e certidão de capacidade afetada.
-- [ ] Fazer simulação de incidente e rotação kid com salas vivas e dispositivos antigos; comprovar que token revogado não volta. Revisar linguagem sem travessão, privacidade e acessibilidade. Registrar MP-63 e comitar.
+`CLOSE_REASONS` vem de Core, não lista copiada que pode omitir erro novo. Feito em 27/12/2026: `ROOM_CLOSE_REASONS` novo no Core (o serviço tipa todo fechamento por ela) e `packages/multiplayer/tests/unit/runbooks.test.ts` sobre todas as listas de motivos do Core e os códigos do socket ([recibo](../../../qa/multiplayer/MP-63-RUNBOOKS-20261227.md)).
+- [x] Rodar teste; documentar sala presa, autor ausente, pai revogou, direito pago divergente, processo morto, Redis/DB indisponível, shader/asset falhando, dispositivo perdido e denúncia. Suporte não pede token, senha, código-fonte privado ou contato direto entre criança e estranho. Feito em `docs/operacao/multiplayer/incidentes.md` e `suporte.md` (teste: antes 1 pass e 8 fail, depois 9 pass).
+- [ ] Treinar operação para consultar correlationId, distinguir autor/host/visitante/patrocinador e encerrar escopo correto. Definir proprietário de alerta/on-call no inventário interno real e canais de escalonamento. Atualização de Colyseus/Rapier/Wasmtime repete locks, replay, native/browser e certidão de capacidade afetada. Em 27/12/2026: correlationId, papéis e escopos em `incidentes.md`, atualização em `atualizacoes.md` e chaves em `rotacao-chaves.md`; o dono do alerta e do plantão está registrado por papel (responsável pela operação da plataforma). Falta registrar no inventário interno real quem ocupa o papel e o canal (MP-62).
+- [ ] Fazer simulação de incidente e rotação kid com salas vivas e dispositivos antigos; comprovar que token revogado não volta. Revisar linguagem sem travessão, privacidade e acessibilidade. Registrar MP-63 e comitar. Em 27/12/2026, no ambiente descartável do CI: `packages/multiplayer/tests/integration/rotacao-e-incidente.test.ts` (token interno e anel do diário girados com a sala jogando; revogação com a sala jogando; o bilhete do aparelho antigo não volta). A repetição na staging e no ambiente da abertura e a revisão de acessibilidade pertencem à MP-62.
 
 ## MP-64 · Aceite integrado da versão completa
 

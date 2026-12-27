@@ -1,0 +1,221 @@
+{
+  "version": 5,
+  "courseSlug": "matematica-olimpica-construtor",
+  "lessonSlug": "matematica-olimpica-construtor-08-dividir-por-numero-de-dois-algarismos",
+  "title": "Dividir por número de dois algarismos",
+  "blocks": [
+    {
+      "key": "video-8-ideia",
+      "plannedVideo": "Título: Pensar antes de dividir\n\nFala integral e direção visual no roteiro 08-dividir-por-numero-de-dois-algarismos.roteiro.md, Parte 1."
+    },
+    {
+      "key": "video-8-ideia-1",
+      "plannedVideo": "Título: Quando ainda sobra alguma coisa\n\nFala integral e direção visual no roteiro 08-dividir-por-numero-de-dois-algarismos.roteiro.md, Parte 2."
+    },
+    {
+      "key": "faca-voce",
+      "content": {
+        "kind": "interactive",
+        "title": "Faça você",
+        "instructions": "Agora é a sua vez: faça como no vídeo e depois um caso novo.",
+        "hints": [],
+        "required": true,
+        "activity": {
+          "type": "faisca-game",
+          "momentos": [
+            {
+              "key": "como-no-video",
+              "title": "Como no vídeo",
+              "rever": "No vídeo: pense quantos grupos de dez cabem e só depois tire de um em um.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "480 figurinhas em pacotes de 15. Quantos pacotes? Comece pelos grupos de 10.",
+                "hints": [
+                  "10 pacotes de 15 usam 150 figurinhas. Quantas vezes cabe?",
+                  "Quando 150 não couber mais, tire de 15 em 15."
+                ],
+                "config": {
+                  "mechanic": "aula_con_divisao",
+                  "momento": 1,
+                  "dividendo": 480,
+                  "divisor": 15,
+                  "lacunas": [
+                    {
+                      "caixas": 2,
+                      "max": 3
+                    },
+                    {
+                      "caixas": 1,
+                      "max": 2
+                    }
+                  ],
+                  "plano": ["Grupos de dez", "Grupos de um", "O que sobra"],
+                  "tema": "#0b7a54",
+                  "semAntecipar": true
+                },
+                "solution": {
+                  "mechanic": "aula_con_divisao",
+                  "registro": [
+                    {
+                      "certo": 32,
+                      "erros": [
+                        {
+                          "valor": 5,
+                          "fala": "Foram 5 toques, mas cada toque do meio são 10 grupos."
+                        },
+                        {
+                          "valor": 320,
+                          "fala": "320 pacotes de 15 passam muito de 480. Confira os zeros."
+                        },
+                        {
+                          "valor": 450,
+                          "fala": "450 são as figurinhas que os grupos de dez usaram."
+                        }
+                      ],
+                      "outro": "Some os grupos de cada etapa."
+                    },
+                    {
+                      "certo": 0,
+                      "outro": "Olhe o estoque: ficou alguma figurinha fora?"
+                    }
+                  ],
+                  "explanation": "Isso! 480 = 15 × 32, e não sobra nenhuma. São 32 pacotes."
+                }
+              }
+            },
+            {
+              "key": "outro-caso",
+              "title": "Agora outro caso",
+              "rever": "No vídeo: o que sobra é sempre menor que o grupo.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "1.000 lápis em caixas de 24. Tire os grupos e descubra quantos sobram.",
+                "hints": [
+                  "10 caixas de 24 usam 240 lápis. Tire de 240 em 240 enquanto der.",
+                  "O que sobra é sempre menor que 24."
+                ],
+                "config": {
+                  "mechanic": "aula_con_divisao",
+                  "momento": 1,
+                  "dividendo": 1000,
+                  "divisor": 24,
+                  "lacunas": [
+                    {
+                      "caixas": 2,
+                      "max": 3
+                    },
+                    {
+                      "caixas": 2,
+                      "max": 3
+                    }
+                  ],
+                  "plano": ["Grupos de dez", "Grupos de um", "O que sobra"],
+                  "tema": "#0b7a54",
+                  "semAntecipar": true
+                },
+                "solution": {
+                  "mechanic": "aula_con_divisao",
+                  "registro": [
+                    {
+                      "certo": 41,
+                      "erros": [
+                        {
+                          "valor": 5,
+                          "fala": "Foram 5 toques, mas cada toque do meio são 10 grupos."
+                        },
+                        {
+                          "valor": 410,
+                          "fala": "410 caixas de 24 passam muito de 1.000. Confira os zeros."
+                        },
+                        {
+                          "valor": 960,
+                          "fala": "960 são os lápis que os grupos de dez usaram."
+                        }
+                      ],
+                      "outro": "Some os grupos de cada etapa."
+                    },
+                    {
+                      "certo": 16,
+                      "erros": [
+                        {
+                          "valor": 40,
+                          "fala": "Com 40 ainda cabe mais uma caixa de 24."
+                        }
+                      ],
+                      "outro": "O que sobra é o que ficou no estoque no fim."
+                    }
+                  ],
+                  "explanation": "1.000 = 24 × 41 + 16. São 41 caixas cheias, e sobram 16 lápis."
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "key": "video-8-conferir",
+      "plannedVideo": "Título: Olho no engano: o zero que sumiu\n\nFala integral e direção visual no roteiro 08-dividir-por-numero-de-dois-algarismos.roteiro.md, Parte 3."
+    }
+  ],
+  "sections": [
+    {
+      "key": "ideia",
+      "title": "Pensar antes de dividir",
+      "objective": "Dividir por um número de dois algarismos, estimando antes entre quais dezenas a resposta fica e tirando grupos de dez e de um até a sobra ficar menor que o grupo.",
+      "intent": "explanation",
+      "blockKeys": ["video-8-ideia"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-8-ideia"]
+      }
+    },
+    {
+      "key": "ideia-1",
+      "title": "Quando ainda sobra alguma coisa",
+      "objective": "Dividir por um número de dois algarismos, estimando antes entre quais dezenas a resposta fica e tirando grupos de dez e de um até a sobra ficar menor que o grupo.",
+      "intent": "explanation",
+      "blockKeys": ["video-8-ideia-1"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-8-ideia-1"]
+      }
+    },
+    {
+      "key": "faca-voce",
+      "title": "Faça você",
+      "objective": "Dividir por um número de dois algarismos, estimando antes entre quais dezenas a resposta fica e tirando grupos de dez e de um até a sobra ficar menor que o grupo.",
+      "intent": "application",
+      "blockKeys": ["faca-voce"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["faca-voce"]
+      }
+    },
+    {
+      "key": "conferir",
+      "title": "Olho no engano: o zero que sumiu",
+      "objective": "Dividir por um número de dois algarismos, estimando antes entre quais dezenas a resposta fica e tirando grupos de dez e de um até a sobra ficar menor que o grupo.",
+      "intent": "explanation",
+      "blockKeys": ["video-8-conferir"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-8-conferir"]
+      }
+    }
+  ]
+}

@@ -400,19 +400,8 @@ export async function readHome(
   const request = typeof requestOf === 'function' ? await requestOf() : requestOf
   const routes: Rotas = (await import('@/server/parent-reads')).parentReads
 
-  const [
-    threads,
-    unread,
-    adultCatalog,
-    saved,
-    directory,
-    tracks,
-    rhythm,
-    community,
-    decisions,
-    parentCollection,
-    parentCatalog,
-  ] = await Promise.all([
+  // Recados, catálogo e comunidade não bloqueiam a retomada nem as leituras dos filhos.
+  const complementos = Promise.all([
     ler(listTeacherThreadsReadonly, (reply) => {
       const body = ok200(reply)
       return Array.isArray(body?.threads) ? lido(body.threads) : FALHOU
@@ -429,30 +418,26 @@ export async function readHome(
       const body = ok200(reply)
       return Array.isArray(body?.courses) ? lido(body.courses) : FALHOU
     }),
-    readFamilyChildren(session).catch(() => null),
-    // As trilhas do adulto (Realizador e livres): o próximo curso segue a ordem delas.
-    ler(
-      () => shell.members.bandTracksReadonly(),
-      (view) => (view ? lido(view) : FALHOU),
-    ),
     readRhythm(),
     readCommunity(now).catch(() => FALHOU),
     ler(
       () => readPendingDecisions(request),
       (result): Read<PendingDecisions> => (result ? lido(result) : FALHOU),
     ),
-    listParentCourses().catch(() => null),
     listParentCatalog().catch(() => null),
+  ])
+  const [directory, tracks, parentCollection] = await Promise.all([
+    readFamilyChildren(session).catch(() => null),
+    // As trilhas do adulto (Realizador e livres): o próximo curso segue a ordem delas.
+    ler(
+      () => shell.members.bandTracksReadonly(),
+      (view) => (view ? lido(view) : FALHOU),
+    ),
+    listParentCourses().catch(() => null),
   ])
   const parents = parentCollection?.status === 200 ? studyCoursesOf(parentCollection.body) : null
   const myCourses = withParentCourses(adultCourses, parents ?? [])
   const parentIds = new Set(myCourses.slice(adultCourses.length).map((item) => item.courseId))
-  const catalog =
-    adultCatalog.state === 'ok' &&
-    parentCatalog?.status === 200 &&
-    Array.isArray(parentCatalog.body?.courses)
-      ? lido(withParentCourses(adultCatalog.value, parentCatalog.body.courses))
-      : FALHOU
   const profiles = directory ?? []
   const temCrianca = profiles.length > 0
 
@@ -470,6 +455,7 @@ export async function readHome(
     vagaParaCrianca,
     semCrianca,
     muralSemCurso,
+    [threads, unread, adultCatalog, saved, rhythm, community, decisions, parentCatalog],
   ] = await Promise.all([
     continuationRead,
     temCrianca && parents !== null && myCourses.length === 0
@@ -536,7 +522,14 @@ export async function readHome(
           cursoEmAndamento(lida) ? null : readMural(session?.id ?? null, now).catch(() => FALHOU),
         )
       : Promise.resolve(null),
+    complementos,
   ])
+  const catalog =
+    adultCatalog.state === 'ok' &&
+    parentCatalog?.status === 200 &&
+    Array.isArray(parentCatalog.body?.courses)
+      ? lido(withParentCourses(adultCatalog.value, parentCatalog.body.courses))
+      : FALHOU
 
   return {
     kind: 'inicio',

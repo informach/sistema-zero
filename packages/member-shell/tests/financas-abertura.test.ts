@@ -15,9 +15,7 @@ afterAll(async () => {
 })
 
 async function abrir(tier: FinanceEdition, progresso: object = {}, jogo = 1, level = 0) {
-  const { mountFinance } = await import(
-    '../src/components/activity-library/games/construtor-financeira/board.js'
-  )
+  const { mountFinance } = await import('./support/montar-financas')
   const element = document.createElement('div')
   document.body.append(element)
   const board = mountFinance(element, {

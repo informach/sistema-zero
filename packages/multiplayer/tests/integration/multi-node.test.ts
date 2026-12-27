@@ -58,6 +58,8 @@ interface NodeProcess {
 
 interface NodeStatus {
   node: string
+  /** MP-63: o mesmo id do `processId` do `app.started`. */
+  processId: string
   binding: string | null
   release: string
   commit: string | null
@@ -322,6 +324,16 @@ describe.skipIf(!enabled)('6.6 (MP-24): várias réplicas, roteamento e drenagem
     if (!a || !b) throw new Error('nós fora')
     expect((await status(a)).commit).toBe(COMMIT_N)
     expect((await status(b)).commit).toBe(COMMIT_N_1)
+  })
+
+  test('MP-63: cada nó diz o processId do app.started, e as réplicas se distinguem por ele', async () => {
+    const a = await status(nodes.get('a')!)
+    const b = await status(nodes.get('b')!)
+    // O mesmo nome do registro `app.started` (que a conferência do deploy lê junto do commit).
+    expect(a.processId).toMatch(/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/)
+    expect(a.processId).toBe(a.node)
+    expect(b.processId).toBe(b.node)
+    expect(a.processId).not.toBe(b.processId)
   })
 
   test('a conexão resolve o processo dono, não uma réplica aleatória', async () => {

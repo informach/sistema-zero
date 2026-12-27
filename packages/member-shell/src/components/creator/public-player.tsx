@@ -572,7 +572,8 @@ function PublicPlayerForProject({
         >
           {author ? (
             <>
-              feito por <span className="max-w-32 truncate font-bold text-foreground">{author}</span> ·
+              feito por{' '}
+              <span className="max-w-32 truncate font-bold text-foreground">{author}</span> ·
             </>
           ) : (
             'feito no '

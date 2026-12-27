@@ -14,6 +14,7 @@ import {
   type AdminUsage,
   type AdminUsageQuery,
 } from '@sistemazero/core/multiplayer/admin-rooms'
+import type { RoomCloseReason } from '@sistemazero/core/multiplayer/room-close-reasons'
 import { and, asc, desc, eq, inArray, type SQL, sql } from 'drizzle-orm'
 import { z } from 'zod'
 import type { MultiplayerActor } from '../../domain/actor'
@@ -36,7 +37,7 @@ import { closeLockedRoom } from '../rooms/close-room'
 const READERS = new Set<string>(TEAM_ROLES)
 const MODERATORS = new Set<string>(TEAM_ADMIN_ROLES)
 /** O motivo gravado na sala que a equipe encerrou (`rooms.close_reason`). */
-export const ADMIN_CLOSE_REASON = 'admin-closed'
+export const ADMIN_CLOSE_REASON = 'admin-closed' satisfies RoomCloseReason
 export const FUSO = 'America/Sao_Paulo'
 const uuid = z.uuid()
 type Room = typeof rooms.$inferSelect

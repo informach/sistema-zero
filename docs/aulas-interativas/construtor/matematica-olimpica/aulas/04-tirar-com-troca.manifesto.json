@@ -1,0 +1,285 @@
+{
+  "version": 5,
+  "courseSlug": "matematica-olimpica-construtor",
+  "lessonSlug": "matematica-olimpica-construtor-04-tirar-com-troca",
+  "title": "Tirar com troca",
+  "blocks": [
+    {
+      "key": "video-4-ideia",
+      "plannedVideo": "Título: Trocar quando falta\n\nFala integral e direção visual no roteiro 04-tirar-com-troca.roteiro.md, Parte 1."
+    },
+    {
+      "key": "video-4-ideia-1",
+      "plannedVideo": "Título: A casa vazia, e a soma que confere\n\nFala integral e direção visual no roteiro 04-tirar-com-troca.roteiro.md, Parte 2."
+    },
+    {
+      "key": "faca-voce",
+      "content": {
+        "kind": "interactive",
+        "title": "Faça você",
+        "instructions": "Agora é a sua vez: faça como no vídeo e depois um caso novo.",
+        "hints": [],
+        "required": true,
+        "activity": {
+          "type": "faisca-game",
+          "momentos": [
+            {
+              "key": "como-no-video",
+              "title": "Como no vídeo",
+              "rever": "No vídeo: quando falta numa casa, troque uma ficha da casa da esquerda por dez fichas menores, e só depois tire.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Comece pelas unidades: 6 − 6. Escreva o resultado embaixo da conta.",
+                "hints": [
+                  "Comece pelas unidades. Se em cima tem menos, troque 1 ficha da ordem de cima."
+                ],
+                "config": {
+                  "mechanic": "aula_con_trocas",
+                  "momento": 1,
+                  "a": 4006,
+                  "b": 1756,
+                  "lacunas": [1, 1, 1, 1, 4],
+                  "plano": ["Trocar quando falta", "Tirar por ordem", "Conferir somando"],
+                  "tema": "#1b5cf3",
+                  "semAntecipar": true
+                },
+                "solution": {
+                  "mechanic": "aula_con_trocas",
+                  "registro": [
+                    {
+                      "certo": 0
+                    },
+                    {
+                      "certo": 5
+                    },
+                    {
+                      "certo": 2
+                    },
+                    {
+                      "certo": 2
+                    },
+                    {
+                      "certo": 4006,
+                      "erros": [
+                        {
+                          "valor": 494,
+                          "fala": "Para conferir, some: 2250 mais 1756."
+                        }
+                      ],
+                      "outro": "Some ordem por ordem, das unidades. Quando passa de 9, troque 10 por 1 da ordem de cima."
+                    }
+                  ],
+                  "explanation": "Isso! 4006 − 1756 = 2250, e 2250 + 1756 volta a 4006."
+                }
+              }
+            },
+            {
+              "key": "outro-caso",
+              "title": "Agora outro caso",
+              "rever": "No vídeo: some o que sobrou com o que saiu. Se voltar ao começo, a conta está certa.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Agora sem ajuda por coluna. Troque no quadro e escreva o resultado.",
+                "hints": [
+                  "Nas unidades, 5 − 8 não dá. Dezenas e centenas estão vazias: comece pelo milhar."
+                ],
+                "config": {
+                  "mechanic": "aula_con_trocas",
+                  "momento": 2,
+                  "a": 3005,
+                  "b": 1248,
+                  "lacunas": [4, 4],
+                  "plano": ["Trocar quando falta", "Tirar por ordem", "Conferir somando"],
+                  "tema": "#1b5cf3"
+                },
+                "solution": {
+                  "mechanic": "aula_con_trocas",
+                  "registro": [
+                    {
+                      "certo": 1757,
+                      "erros": [
+                        {
+                          "valor": 2243,
+                          "fala": "Em cada ordem você tirou o menor do maior. Quando falta, troque."
+                        },
+                        {
+                          "valor": 1767,
+                          "fala": "Depois de trocar, a ordem de cima fica com uma a menos."
+                        },
+                        {
+                          "valor": 1857,
+                          "fala": "Depois de trocar, a ordem de cima fica com uma a menos."
+                        }
+                      ],
+                      "outro": "Confira ordem por ordem, das unidades para a esquerda. Quando falta, troque."
+                    },
+                    {
+                      "certo": 3005,
+                      "erros": [
+                        {
+                          "valor": 509,
+                          "fala": "Para conferir, some o resultado com o que foi tirado."
+                        }
+                      ],
+                      "outro": "Some ordem por ordem, das unidades. Quando passa de 9, troque 10 por 1 da ordem de cima."
+                    }
+                  ],
+                  "explanation": "Isso! 3005 − 1248 = 1757, e 1757 + 1248 volta a 3005."
+                }
+              }
+            },
+            {
+              "key": "crie-o-seu",
+              "title": "Agora crie o seu",
+              "rever": "No vídeo: numa história de perder, o que sobra é o que tinha menos o que saiu.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Invente uma história de perder pontos. Toque em cada espaço para escolher.",
+                "hints": [
+                  "Quem perde não pode perder mais do que tinha.",
+                  "Depois faça a conta de menos."
+                ],
+                "config": {
+                  "mechanic": "aula_con_ano",
+                  "tema": "#1b5cf3",
+                  "quadro": {
+                    "tipo": "inventar",
+                    "partes": [
+                      {
+                        "texto": "No jogo,"
+                      },
+                      {
+                        "opcoes": ["Dedé", "Debinha", "Zappy"]
+                      },
+                      {
+                        "texto": "tinha"
+                      },
+                      {
+                        "numero": {
+                          "min": 1000,
+                          "max": 6000,
+                          "passo": 500
+                        }
+                      },
+                      {
+                        "texto": "pontos."
+                      },
+                      {
+                        "opcoes": ["Caiu na lama", "Bateu no muro", "Perdeu a chave"]
+                      },
+                      {
+                        "texto": "e perdeu"
+                      },
+                      {
+                        "numero": {
+                          "min": 250,
+                          "max": 3000,
+                          "passo": 250
+                        }
+                      },
+                      {
+                        "texto": "pontos."
+                      }
+                    ],
+                    "conta": {
+                      "op": "-",
+                      "a": 0,
+                      "b": 1
+                    }
+                  },
+                  "painel": {
+                    "titulo": "A resposta",
+                    "linhas": ["Com quantos pontos ficou?", "[]"]
+                  },
+                  "lacunas": [
+                    {
+                      "max": 4,
+                      "daConta": true
+                    }
+                  ],
+                  "pede": "Agora resolva a sua história.",
+                  "plano": ["Inventar a história", "Resolver"]
+                },
+                "solution": {
+                  "mechanic": "aula_con_ano",
+                  "acerto": "A história está pronta.",
+                  "registro": [
+                    {
+                      "outro": "Tire os pontos perdidos dos que havia. Confira somando de volta."
+                    }
+                  ],
+                  "explanation": "Você inventou e resolveu! Somando de volta, chega aos pontos do começo."
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "key": "video-4-conferir",
+      "plannedVideo": "Título: Olho no engano: virar a conta da casa\n\nFala integral e direção visual no roteiro 04-tirar-com-troca.roteiro.md, Parte 3."
+    }
+  ],
+  "sections": [
+    {
+      "key": "ideia",
+      "title": "Trocar quando falta",
+      "objective": "Subtrair números de até quatro algarismos trocando uma ficha da casa da esquerda quando falta, inclusive passando por uma casa vazia, e conferir somando.",
+      "intent": "explanation",
+      "blockKeys": ["video-4-ideia"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-4-ideia"]
+      }
+    },
+    {
+      "key": "ideia-1",
+      "title": "A casa vazia, e a soma que confere",
+      "objective": "Subtrair números de até quatro algarismos trocando uma ficha da casa da esquerda quando falta, inclusive passando por uma casa vazia, e conferir somando.",
+      "intent": "explanation",
+      "blockKeys": ["video-4-ideia-1"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-4-ideia-1"]
+      }
+    },
+    {
+      "key": "faca-voce",
+      "title": "Faça você",
+      "objective": "Subtrair números de até quatro algarismos trocando uma ficha da casa da esquerda quando falta, inclusive passando por uma casa vazia, e conferir somando.",
+      "intent": "application",
+      "blockKeys": ["faca-voce"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["faca-voce"]
+      }
+    },
+    {
+      "key": "conferir",
+      "title": "Olho no engano: virar a conta da casa",
+      "objective": "Subtrair números de até quatro algarismos trocando uma ficha da casa da esquerda quando falta, inclusive passando por uma casa vazia, e conferir somando.",
+      "intent": "explanation",
+      "blockKeys": ["video-4-conferir"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-4-conferir"]
+      }
+    }
+  ]
+}

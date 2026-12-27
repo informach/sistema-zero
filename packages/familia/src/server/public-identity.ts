@@ -3,6 +3,7 @@ import {
   type AdultPublicIdentityView,
   AdultPublicIdentityViewSchema,
 } from '@sistemazero/core/family-membership'
+import { cache } from 'react'
 import { shell } from '@/server/shell-context'
 
 /**
@@ -11,7 +12,7 @@ import { shell } from '@/server/shell-context'
  * chama segue sem decidir nada por ele (o layout não manda para as boas-vindas, o Início não
  * esconde nada).
  */
-export async function readPublicIdentityReadonly(): Promise<AdultPublicIdentityView | null> {
+async function readPublicIdentity(): Promise<AdultPublicIdentityView | null> {
   const result = await shell.gateway
     .gatewayFetchReadonly<unknown>('/auth/me/public-identity', {
       signal: AbortSignal.timeout(2500),
@@ -21,3 +22,7 @@ export async function readPublicIdentityReadonly(): Promise<AdultPublicIdentityV
   const parsed = AdultPublicIdentityViewSchema.safeParse(result.body)
   return parsed.success ? parsed.data : null
 }
+
+// Layout e Início sem filhos leem a mesma identidade. React descarta o resultado ao fim
+// da requisição, inclusive quando o Auth falha. Não compartilhar dados entre contas.
+export const readPublicIdentityReadonly = cache(readPublicIdentity)

@@ -12,7 +12,7 @@ import {
   visionarioConfig,
   visionarioPlay,
   visionarioSolution,
-} from './arquiteto-financas'
+} from './arquiteto-regras'
 import {
   FAISCA_THREE_ORDERS,
   type FaiscaGridCell,
@@ -47,7 +47,7 @@ import {
   constructorPlay,
   constructorSolution,
   initialConstructorPlay,
-} from './construtor-financas'
+} from './construtor-regras'
 import { decisaoValida, jogadaDecisao } from './decisoes'
 import {
   EXPLORADOR_CONFIGS,
@@ -84,7 +84,7 @@ import {
   inventorIssue,
   inventorPlay,
   inventorSolution,
-} from './inventor-financas'
+} from './inventor-regras'
 import {
   etapaDoPlano,
   jogadaDoPlano,
@@ -94,7 +94,7 @@ import {
   prontoNoPlano,
   regraDoPlano,
 } from './planejamento'
-import { emptyVilaPlay, vilaBoard, vilaConfig, vilaPlay, vilaSolution } from './vila'
+import { emptyVilaPlay, vilaBoard, vilaConfig, vilaPlay, vilaSolution } from './vila-regras'
 
 export type ExploradorShape = (typeof EXPLORADOR_SHAPES)[number]
 export type ExploradorArrow = (typeof EXPLORADOR_ARROWS)[number]

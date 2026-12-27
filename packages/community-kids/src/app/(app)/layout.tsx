@@ -2,6 +2,7 @@ import { TRACK_REWARD_CELEBRATION_DAYS } from '@sistemazero/core/age-bands'
 import type { CreativeToolId } from '@sistemazero/core/journey'
 import { PintaAccountSession } from '@sistemazero/member-shell/components/creator/pinta-account-session'
 import { ImpersonationBanner } from '@sistemazero/member-shell/components/impersonation-banner'
+import { LearningEntryProvider } from '@sistemazero/member-shell/components/learning-entry'
 import { VozDaAplicacao } from '@sistemazero/member-shell/components/voz-da-aplicacao'
 import { AcessoSchema } from '@sistemazero/member-shell/lib/arquipelago-contracts'
 import { isPrivilegedRole } from '@sistemazero/member-shell/lib/studio-tier'
@@ -305,7 +306,9 @@ export default async function AppLayout({ children }: { children: React.ReactNod
                         <KidsLessonCopy>
                           <PintaAccountSession audience="kids" session={session}>
                             {/* Os estados de espera e de falha no jeito da faixa (16/12/2026). */}
-                            <EstadosDaFaixaKids>{children}</EstadosDaFaixaKids>
+                            <LearningEntryProvider viewerId={session.act ? null : session.id}>
+                              <EstadosDaFaixaKids>{children}</EstadosDaFaixaKids>
+                            </LearningEntryProvider>
                           </PintaAccountSession>
                         </KidsLessonCopy>
                       </PlatformFrame>
