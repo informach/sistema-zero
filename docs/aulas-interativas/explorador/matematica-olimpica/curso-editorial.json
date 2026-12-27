@@ -2852,10 +2852,10 @@
         {
           "key": "ideia",
           "titulo": "Mais bolas do que caixas",
-          "fala": "[upbeat, welcoming voice] O Dedé vai guardar quatro bolas em três caixas. [curious] Será que ele consegue guardar sem pôr duas bolas na mesma caixa? [short pause] [confident, clear, unhurried voice] Vamos tentar espalhar o máximo: uma bola nesta caixa, uma nesta e uma nesta. [engaging, energetic, conversational voice] Agora sobrou a quarta bola, e não tem mais caixa vazia. [pleased, lively voice] Então alguma caixa vai ficar com duas. Não tem como fugir. [engaging, energetic, conversational voice] É como quatro amigos querendo sentar num sofá de três lugares: alguém vai dividir o lugar. [upbeat, encouraging voice] Mostre com os dedos: três caixas, e uma bola a mais. [short pause] Três caixas e quatro bolas. Uma caixa vai ter que receber duas.",
+          "fala": "[upbeat, welcoming voice] Oi! Hoje o Dedé vai guardar quatro bolas em três caixas. [curious] Será que ele consegue guardar sem pôr duas bolas na mesma caixa? [short pause] [confident, clear, unhurried voice] Vamos tentar espalhar o máximo: uma bola nesta caixa, uma nesta e uma nesta. [engaging, energetic, conversational voice] Agora sobrou a quarta bola, e não tem mais caixa vazia. [pleased, lively voice] Se eu guardar a última aqui, olha só! Duas bolas juntas. [engaging, energetic, conversational voice] E se eu trocar essa bola de caixa? Mudou a caixa, mas ainda tem duas bolas juntas! [upbeat, encouraging voice] Mostre nos dedos, junto com o Dedé. Quantas caixas a gente tinha? [short pause] Três caixas e quatro bolas. Uma caixa vai ter que receber duas.",
           "naTela": [
             [
-              "O Dedé vai guardar quatro bolas em três caixas.",
+              "Oi!",
               "quarto do Dedé; três caixas abertas em fila e quatro bolas no chão. Helena à esquerda"
             ],
             [
@@ -2871,15 +2871,15 @@
               "a quarta bola pulsa fora das caixas"
             ],
             [
-              "Então alguma caixa vai ficar com duas.",
+              "Se eu guardar a última aqui, olha só!",
               "a quarta bola entra numa caixa qualquer, que ganha contorno"
             ],
             [
-              "É como quatro amigos querendo sentar num sofá de três lugares: alguém vai dividir o lugar.",
-              "desenho de 2 a 3 s: quatro amigos e um sofá de três lugares, dois deles apertados num lugar"
+              "E se eu trocar essa bola de caixa?",
+              "a quarta bola sai da primeira caixa e pousa ao lado da bola na última caixa"
             ],
             [
-              "Mostre com os dedos: três caixas, e uma bola a mais.",
+              "Mostre nos dedos, junto com o Dedé. Quantas caixas a gente tinha?",
               "pausa de 3 s: volta ao quarto; as caixas paradas"
             ]
           ]
@@ -2887,22 +2887,22 @@
         {
           "key": "ideia-1",
           "titulo": "O caso mais azarado",
-          "fala": "[thoughtful] Quando tem mais bolas do que caixas, alguma caixa fica com duas. [upbeat, welcoming voice] A luz do quarto da Debinha apagou, e ela precisa pegar meias na gaveta sem enxergar. Na gaveta tem meias azuis e meias brancas, todas misturadas. [curious] Quantas meias ela precisa tirar para ter certeza de pegar duas da mesma cor? [short pause] [engaging, energetic, conversational voice] Para ter certeza, pense no caso mais azarado. [confident, clear, unhurried voice] A primeira meia sai azul. A segunda sai branca: ainda não tem par. [pleased, lively voice] A terceira, seja azul ou branca, combina com uma delas. Com três meias, o par está garantido. [engaging, energetic, conversational voice] Para ter certeza, pense no pior caso: espalhar o máximo antes de repetir. [upbeat, encouraging voice] Agora é a sua vez. São seis peças e cinco caixas. Tente não deixar duas peças na mesma caixa. [curious] Será que dá? [short pause] [upbeat, encouraging voice] Experimente colocar uma peça em cada caixa. Observe o que acontece com a última.",
+          "fala": "[thoughtful] O Dedé guardou quatro bolas em três caixas. Duas bolas tiveram que ficar juntas. [upbeat, welcoming voice] A luz do quarto da Debinha apagou, e ela precisa pegar meias na gaveta sem enxergar. Na gaveta tem meias azuis e meias brancas, todas misturadas. [curious] Quantas meias ela precisa tirar para ter certeza de pegar duas da mesma cor? [short pause] [engaging, energetic, conversational voice] Vamos imaginar que ela tirou duas cores diferentes. [confident, clear, unhurried voice] A primeira meia sai azul. A segunda sai branca: ainda não tem par. [pleased, lively voice] A terceira, seja azul ou branca, combina com uma delas. Com três meias, o par está garantido. [engaging, energetic, conversational voice] Para ter certeza, pense no pior caso: espalhar o máximo antes de repetir. [upbeat, encouraging voice] Agora é a sua vez. No jogo, são seis peças e cinco caixas. Toque em uma peça e depois em uma caixa vazia. [curious] Se você colocar uma em cada caixa, vai sobrar peça? [short pause] [confident, clear, unhurried voice] Sobrou uma! Toque em qualquer caixa para guardar essa também. [engaging, energetic, conversational voice] Na outra rodada, são quatro caixas. Desta vez, coloque duas peças em cada uma. Olhe o contador. Ele mostra quantas você já guardou. [curious] Agora coloque só mais uma peça em qualquer caixa. O que acontece lá dentro? [short pause] [upbeat, encouraging voice] Essa caixa fica com três! Conte todas as peças que você guardou. Nos cartões, toque no menor total que garante três peças numa mesma caixa.",
           "naTela": [
             [
-              "Quando tem mais bolas do que caixas, alguma caixa fica com duas.",
+              "O Dedé guardou quatro bolas em três caixas.",
               "o desenho da ideia da parte 1, pequeno, ao lado da Helena"
             ],
             [
               "A luz do quarto da Debinha apagou, e ela precisa pegar meias na gaveta sem enxergar.",
-              "quarto à noite, em tons azulados sem escurecer o conteúdo; Debinha de pijama diante da gaveta aberta. Helena à esquerda, iluminada"
+              "quarto à noite, em tons azulados sem escurecer o conteúdo; Debinha ao lado da gaveta aberta. Helena à esquerda, iluminada"
             ],
             [
               "Quantas meias ela precisa tirar para ter certeza de pegar duas da mesma cor?",
               "pausa de 3 s: nada se mexe"
             ],
             [
-              "Para ter certeza, pense no caso mais azarado.",
+              "Vamos imaginar que ela tirou duas cores diferentes.",
               "um ponto de interrogação desenhado sobre a gaveta"
             ],
             [
@@ -2915,41 +2915,47 @@
             ],
             [
               "Para ter certeza, pense no pior caso: espalhar o máximo antes de repetir.",
-              "a Debinha comemora com o par na mão"
+              "Debinha comemora ao lado dos dois pares possíveis"
             ],
             [
               "Agora é a sua vez.",
-              "fusão para o palco do jogo da aula 13: cinco caixas vazias e seis peças fora delas"
+              "fusão para o palco do jogo da aula 13: cinco caixas e seis peças. O dedo marca a primeira peça e a primeira caixa"
             ],
-            ["Será que dá?", "pausa de 3 s: nenhuma peça entra nas caixas"]
+            [
+              "Se você colocar uma em cada caixa, vai sobrar peça?",
+              "pausa de 3 s: uma peça em cada caixa. A última espera"
+            ],
+            ["Sobrou uma!", "a última peça brilha e uma caixa recebe a segunda peça"],
+            [
+              "Na outra rodada, são quatro caixas.",
+              "duas voltas nas quatro caixas. O contador sobe a cada peça"
+            ],
+            [
+              "Agora coloque só mais uma peça em qualquer caixa. O que acontece lá dentro?",
+              "pausa de 3 s: o dedo indica a peça e a caixa com duas. O tabuleiro espera a resposta antes de receber a peça"
+            ]
           ]
         },
         {
           "key": "conferir",
           "titulo": "Olho no engano: deu certo não é certeza",
-          "fala": "[upbeat, welcoming voice] Agora é o Dedé que tira meias da mesma gaveta, no escuro. [thoughtful] Ele tirou duas, e as duas saíram azuis. [interested, animated voice] Duas meias já garantem um par! [curious] Duas meias garantem? [short pause] [reassuring, encouraging voice] Dessa vez deu certo, mas não é certeza. Se a segunda saísse branca, ainda não teria par. [engaging, energetic, conversational voice] Pode dar certo é quando às vezes dá e às vezes não. Ter certeza é dar certo até no caso mais azarado. [upbeat, encouraging voice] Diga em voz alta: pode dar certo com duas meias. Com certeza dá certo com três. [short pause] Com três meias e só duas cores, uma cor vai aparecer de novo.",
+          "fala": "[upbeat, welcoming voice] Agora é o Dedé que tira meias da mesma gaveta, no escuro. [thoughtful] Ele tirou duas, e as duas saíram azuis. [interested, animated voice] Duas meias já garantem um par! [curious] Duas meias garantem? [short pause] [reassuring, encouraging voice] Dessa vez deu certo, mas não é certeza. Se a segunda saísse branca, ainda não teria par. [engaging, energetic, conversational voice] Com duas, ele pode dar sorte. Mas, se saírem cores diferentes, a próxima meia vai combinar com uma delas. [upbeat, encouraging voice] E agora, diga em voz alta. Para ter certeza de formar um par, quantas meias o Dedé precisa tirar? [short pause] Três! Com três meias e só duas cores, uma cor vai aparecer de novo.",
           "naTela": [
             [
               "Agora é o Dedé que tira meias da mesma gaveta, no escuro.",
-              "o mesmo quarto à noite; Dedé de pijama diante da gaveta. Helena à esquerda, iluminada"
+              "a mesma gaveta à noite, ao lado do Dedé. Helena à esquerda, iluminada"
             ],
             ["Ele tirou duas, e as duas saíram azuis.", "duas meias azuis saem da gaveta"],
-            [
-              "Duas meias já garantem um par!",
-              "Dedé fala, erguendo as duas meias azuis; nada mais se mexe"
-            ],
+            ["Duas meias já garantem um par!", "Dedé aponta para o par azul enquanto fala"],
             ["Duas meias garantem?", "pausa de 3 s: nada se mexe"],
             [
               "Dessa vez deu certo, mas não é certeza.",
               "lado a lado, na mesma escala: a jogada do Dedé com duas azuis e outra jogada possível com uma azul e uma branca"
             ],
+            ["Com duas, ele pode dar sorte.", "o Dedé faz cara de descoberta"],
             [
-              "Pode dar certo é quando às vezes dá e às vezes não.",
-              "o Dedé faz cara de descoberta"
-            ],
-            [
-              "Diga em voz alta: pode dar certo com duas meias. Com certeza dá certo com três.",
-              "pausa de 3 s: as duas jogadas paradas"
+              "E agora, diga em voz alta. Para ter certeza de formar um par, quantas meias o Dedé precisa tirar?",
+              "pausa de 3 s: uma meia azul, uma branca e a interrogação no lugar da terceira"
             ]
           ]
         }

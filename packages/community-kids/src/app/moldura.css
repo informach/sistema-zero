@@ -282,6 +282,12 @@
   .kz-festa-quadro .kz-familia {
     height: calc(var(--fx-espera) * 0.85);
   }
+  [data-band="faisca"] .kz-festa-aniversario .kz-familia {
+    height: calc(var(--fx-espera) * 0.74);
+  }
+  [data-band="faisca"] .kz-festa-aniversario .kz-acoes > .kz-botao {
+    min-width: min(100%, 21.875rem);
+  }
   [data-band="faisca"] .kz-festa-do-mapa .kz-festa__miolo {
     max-width: 64rem;
   }

@@ -5008,17 +5008,17 @@
       "clipe": "video-13-ideia",
       "aula": 13,
       "titulo": "Mais bolas do que caixas",
-      "duracaoEstimadaS": 46,
+      "duracaoEstimadaS": 48,
       "elenco": ["helena", "dede-crianca"],
       "figurino": {
         "helena": "helena-aula",
         "dede-crianca": "dede-casa"
       },
       "cenario": "quarto-do-dede",
-      "objetos": ["caixa-de-brinquedo", "bola", "analogia-sofa"],
+      "objetos": ["caixa-de-brinquedo", "bola", "quarta-bola"],
       "planos": [
         {
-          "ancora": "O Dedé vai guardar quatro bolas em três caixas.",
+          "ancora": "Oi!",
           "plano": "conjunto",
           "alvo": "cena"
         },
@@ -5028,13 +5028,13 @@
           "alvo": "bolas"
         },
         {
-          "ancora": "É como quatro amigos querendo sentar num sofá de três lugares: alguém vai dividir o lugar.",
+          "ancora": "E se eu trocar essa bola de caixa?",
           "plano": "proximo",
-          "alvo": "quadro-analogia",
+          "alvo": "quarta-bola",
           "transicao": "corte"
         },
         {
-          "ancora": "Mostre com os dedos: três caixas, e uma bola a mais.",
+          "ancora": "Mostre nos dedos, junto com o Dedé. Quantas caixas a gente tinha?",
           "plano": "conjunto",
           "alvo": "cena",
           "transicao": "corte"
@@ -5042,19 +5042,19 @@
       ],
       "eventos": [
         {
-          "ancora": "O Dedé vai guardar quatro bolas em três caixas.",
+          "ancora": "Oi!",
           "alvo": "cena",
           "mecanismo": "aparecer",
           "detalhe": "Quarto do Dedé; três caixas abertas em fila e quatro bolas no chão. Helena à esquerda."
         },
         {
-          "ancora": "O Dedé vai guardar quatro bolas em três caixas.",
+          "ancora": "Oi!",
           "alvo": "helena",
           "pose": "apresentar",
           "expressao": "curiosa"
         },
         {
-          "ancora": "O Dedé vai guardar quatro bolas em três caixas.",
+          "ancora": "Oi!",
           "alvo": "dede-crianca",
           "pose": "repouso"
         },
@@ -5083,25 +5083,25 @@
           "detalhe": "A quarta bola pulsa fora das caixas."
         },
         {
-          "ancora": "Então alguma caixa vai ficar com duas.",
+          "ancora": "Se eu guardar a última aqui, olha só!",
           "alvo": "quarta-bola",
           "mecanismo": "mover",
           "detalhe": "A quarta bola entra numa caixa qualquer, que ganha contorno."
         },
         {
-          "ancora": "É como quatro amigos querendo sentar num sofá de três lugares: alguém vai dividir o lugar.",
-          "alvo": "quadro-analogia",
-          "mecanismo": "analogia",
-          "detalhe": "Desenho de 2 a 3 s: quatro amigos e um sofá de três lugares, dois deles apertados num lugar."
+          "ancora": "E se eu trocar essa bola de caixa?",
+          "alvo": "quarta-bola",
+          "mecanismo": "mover",
+          "detalhe": "A quarta bola sai da primeira caixa e pousa ao lado da bola na última caixa."
         },
         {
-          "ancora": "É como quatro amigos querendo sentar num sofá de três lugares: alguém vai dividir o lugar.",
+          "ancora": "E se eu trocar essa bola de caixa?",
           "alvo": "helena",
           "pose": "repouso",
           "expressao": "satisfeita"
         },
         {
-          "ancora": "Mostre com os dedos: três caixas, e uma bola a mais.",
+          "ancora": "Mostre nos dedos, junto com o Dedé. Quantas caixas a gente tinha?",
           "alvo": "helena",
           "pose": "escuta",
           "expressao": "atencao",
@@ -5109,20 +5109,20 @@
           "junto": true
         },
         {
-          "ancora": "Mostre com os dedos: três caixas, e uma bola a mais.",
+          "ancora": "Mostre nos dedos, junto com o Dedé. Quantas caixas a gente tinha?",
           "alvo": "dede-crianca",
           "pose": "contar-dedos",
           "expressao": "satisfeita",
           "junto": true
         }
       ],
-      "terminaEm": "três caixas com uma bola cada e a quarta bola esperando, enquanto quem assiste mostra nos dedos"
+      "terminaEm": "Dedé mostra nos dedos quantas caixas há, com duas bolas juntas na última"
     },
     {
       "clipe": "video-13-ideia-1",
       "aula": 13,
       "titulo": "O caso mais azarado",
-      "duracaoEstimadaS": 64,
+      "duracaoEstimadaS": 96,
       "elenco": ["helena", "debinha-crianca"],
       "figurino": {
         "helena": "helena-aula",
@@ -5132,7 +5132,7 @@
       "objetos": ["gaveta-de-meias", "meia-azul", "meia-branca", "caixas-do-jogo", "peca-do-jogo"],
       "planos": [
         {
-          "ancora": "Quando tem mais bolas do que caixas, alguma caixa fica com duas.",
+          "ancora": "O Dedé guardou quatro bolas em três caixas.",
           "plano": "medio",
           "alvo": "ideia-da-parte-1"
         },
@@ -5142,7 +5142,7 @@
           "alvo": "cena"
         },
         {
-          "ancora": "Para ter certeza, pense no caso mais azarado.",
+          "ancora": "Vamos imaginar que ela tirou duas cores diferentes.",
           "plano": "detalhe",
           "alvo": "gaveta"
         },
@@ -5158,20 +5158,25 @@
           "transicao": "fusao"
         },
         {
-          "ancora": "Será que dá?",
+          "ancora": "Se você colocar uma em cada caixa, vai sobrar peça?",
           "plano": "conjunto",
           "alvo": "caixas"
+        },
+        {
+          "ancora": "Sobrou uma!",
+          "plano": "detalhe",
+          "alvo": "peca"
         }
       ],
       "eventos": [
         {
-          "ancora": "Quando tem mais bolas do que caixas, alguma caixa fica com duas.",
+          "ancora": "O Dedé guardou quatro bolas em três caixas.",
           "alvo": "ideia-da-parte-1",
           "mecanismo": "aparecer",
           "detalhe": "O desenho da ideia da parte 1, pequeno, ao lado da Helena."
         },
         {
-          "ancora": "Quando tem mais bolas do que caixas, alguma caixa fica com duas.",
+          "ancora": "O Dedé guardou quatro bolas em três caixas.",
           "alvo": "helena",
           "pose": "apresentar",
           "expressao": "satisfeita"
@@ -5180,7 +5185,7 @@
           "ancora": "A luz do quarto da Debinha apagou, e ela precisa pegar meias na gaveta sem enxergar.",
           "alvo": "cena",
           "mecanismo": "aparecer",
-          "detalhe": "Quarto à noite, em tons azulados sem escurecer o conteúdo; Debinha de pijama diante da gaveta aberta. Helena à esquerda, iluminada."
+          "detalhe": "Quarto à noite, em tons azulados sem escurecer o conteúdo; Debinha ao lado da gaveta aberta. Helena à esquerda, iluminada."
         },
         {
           "ancora": "A luz do quarto da Debinha apagou, e ela precisa pegar meias na gaveta sem enxergar.",
@@ -5206,7 +5211,7 @@
           "pose": "pensar"
         },
         {
-          "ancora": "Para ter certeza, pense no caso mais azarado.",
+          "ancora": "Vamos imaginar que ela tirou duas cores diferentes.",
           "alvo": "gaveta",
           "mecanismo": "aparecer",
           "detalhe": "Um ponto de interrogação desenhado sobre a gaveta."
@@ -5238,7 +5243,7 @@
           "ancora": "Agora é a sua vez.",
           "alvo": "palco-do-jogo",
           "mecanismo": "troca-estado",
-          "detalhe": "Fusão para o palco do jogo da aula 13: cinco caixas vazias e seis peças fora delas."
+          "detalhe": "Fusão para o palco do jogo da aula 13: cinco caixas e seis peças. O dedo marca a primeira peça e a primeira caixa."
         },
         {
           "ancora": "Agora é a sua vez.",
@@ -5247,26 +5252,44 @@
           "expressao": "curiosa"
         },
         {
-          "ancora": "Será que dá?",
+          "ancora": "Se você colocar uma em cada caixa, vai sobrar peça?",
           "alvo": "caixas",
           "mecanismo": "lugar-vazio",
-          "detalhe": "Nenhuma peça entra nas caixas."
+          "detalhe": "Uma peça em cada caixa. A última espera."
         },
         {
-          "ancora": "Será que dá?",
+          "ancora": "Se você colocar uma em cada caixa, vai sobrar peça?",
           "alvo": "helena",
           "pose": "escuta",
           "expressao": "curiosa",
           "pausaS": 3
+        },
+        {
+          "ancora": "Sobrou uma!",
+          "alvo": "peca",
+          "mecanismo": "mover",
+          "detalhe": "A última peça brilha e uma caixa recebe a segunda peça."
+        },
+        {
+          "ancora": "Na outra rodada, são quatro caixas.",
+          "alvo": "pecas",
+          "mecanismo": "mover",
+          "detalhe": "Duas voltas nas quatro caixas. O contador sobe a cada peça."
+        },
+        {
+          "ancora": "Agora coloque só mais uma peça em qualquer caixa. O que acontece lá dentro?",
+          "alvo": "helena",
+          "pose": "escuta",
+          "pausaS": 3
         }
       ],
-      "terminaEm": "as cinco caixas vazias do jogo e as seis peças fora delas, sem nenhuma guardada"
+      "terminaEm": "os cartões da segunda rodada, sem revelar o menor total"
     },
     {
       "clipe": "video-13-conferir",
       "aula": 13,
       "titulo": "Olho no engano: deu certo não é certeza",
-      "duracaoEstimadaS": 46,
+      "duracaoEstimadaS": 47,
       "elenco": ["helena", "dede-crianca"],
       "figurino": {
         "helena": "helena-aula",
@@ -5296,12 +5319,12 @@
           "alvo": "jogadas"
         },
         {
-          "ancora": "Pode dar certo é quando às vezes dá e às vezes não.",
+          "ancora": "Com duas, ele pode dar sorte.",
           "plano": "medio",
           "alvo": "cena"
         },
         {
-          "ancora": "Diga em voz alta: pode dar certo com duas meias. Com certeza dá certo com três.",
+          "ancora": "E agora, diga em voz alta. Para ter certeza de formar um par, quantas meias o Dedé precisa tirar?",
           "plano": "comparacao",
           "alvo": "jogadas"
         }
@@ -5311,7 +5334,7 @@
           "ancora": "Agora é o Dedé que tira meias da mesma gaveta, no escuro.",
           "alvo": "cena",
           "mecanismo": "aparecer",
-          "detalhe": "O mesmo quarto à noite; Dedé de pijama diante da gaveta. Helena à esquerda, iluminada."
+          "detalhe": "A mesma gaveta à noite, ao lado do Dedé. Helena à esquerda, iluminada."
         },
         {
           "ancora": "Agora é o Dedé que tira meias da mesma gaveta, no escuro.",
@@ -5354,25 +5377,25 @@
           "detalhe": "Lado a lado, na mesma escala: a jogada do Dedé com duas azuis e outra jogada possível com uma azul e uma branca."
         },
         {
-          "ancora": "Pode dar certo é quando às vezes dá e às vezes não.",
+          "ancora": "Com duas, ele pode dar sorte.",
           "alvo": "helena",
           "pose": "apresentar",
           "expressao": "satisfeita"
         },
         {
-          "ancora": "Pode dar certo é quando às vezes dá e às vezes não.",
+          "ancora": "Com duas, ele pode dar sorte.",
           "alvo": "dede-crianca",
           "pose": "surpresa"
         },
         {
-          "ancora": "Diga em voz alta: pode dar certo com duas meias. Com certeza dá certo com três.",
+          "ancora": "E agora, diga em voz alta. Para ter certeza de formar um par, quantas meias o Dedé precisa tirar?",
           "alvo": "helena",
           "pose": "escuta",
           "expressao": "atencao",
           "pausaS": 3
         }
       ],
-      "terminaEm": "as duas jogadas lado a lado, uma com par e outra sem, enquanto quem assiste explica"
+      "terminaEm": "a terceira meia azul revelada e as duas meias de mesma cor destacadas"
     },
     {
       "clipe": "video-14-ideia",

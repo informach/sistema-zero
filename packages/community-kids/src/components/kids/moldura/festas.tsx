@@ -2,7 +2,6 @@
 
 import {
   AGE_BAND_DEFINITIONS,
-  type AgeBand,
   type BandCelebrationView,
   type TrackRewardView,
 } from '@sistemazero/core/age-bands'
@@ -85,17 +84,24 @@ export function FestaDaFaixaNova({
   const jovem = useJovem()
   const faixa = chegada.band
   const aniversario = chegada.source === 'age'
-  const [parabens, setParabens] = useState(faixa === 'explorador' && aniversario)
+  const [parabens, setParabens] = useState(
+    (faixa === 'faisca' || faixa === 'explorador') && aniversario,
+  )
   const rotulo = nomeDaFaixa ?? AGE_BAND_DEFINITIONS[faixa].defaultName
   const presente = chegada.coins
   const medalha = temMedalha(faixa) ? <MedalhaDaFaixa faixa={faixa} /> : undefined
 
-  // No Explorador o presente abre a festa da faixa. Fechar aqui não perde nada: ele já está na conta.
+  // Nas duas primeiras faixas o presente abre a festa. Fechar aqui não perde nada: ele já está na conta.
   if (parabens) {
-    const frase = 'Você fez aniversário. Tem um presente esperando por você.'
+    const frase =
+      faixa === 'faisca'
+        ? 'Tem um presente esperando por você.'
+        : 'Você fez aniversário. Tem um presente esperando por você.'
     return (
       <Festa
         key="aniversario"
+        className="kz-festa-aniversario"
+        ouvirComTexto={faixa === 'faisca'}
         titulo={nome ? `Parabéns, ${nome}!` : 'Parabéns!'}
         cor="rosa"
         figura={
@@ -193,7 +199,7 @@ export function FestaDaFaixaNova({
       cor="roxo"
       figura={medalha}
       ouvir={[`${saudacao}!`, frase, ...contas.map((conta) => `${conta.nome}. ${conta.frase}`)]}
-      efeito={<KidsConfetti />}
+      efeito={<KidsConfetti sound={faixa !== 'faisca' || !aniversario} />}
       resumo={
         <>
           {presente > 0 ? (
