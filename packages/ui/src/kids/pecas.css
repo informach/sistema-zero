@@ -3620,6 +3620,10 @@
   .kz-janela--inteira {
     width: min(var(--fx-janela-x), 100vw - 1.75rem);
   }
+  /* A gaveta fica ao lado da atividade. A janela central cobre a cena inteira. */
+  .kz-janela--gaveta::backdrop {
+    background: var(--kz-painel-veu);
+  }
   .kz-janela--gaveta {
     width: min(33.75rem, 100vw);
     height: 100dvh;
@@ -3664,19 +3668,39 @@
   }
   /* No celular a pergunta ocupa uma linha inteira abaixo do Ouvir e do X. */
   @media (width < 30rem) {
-    .kz-janela__titulo:is(:first-child, :has(> :first-child:not(.kz-secao))):has(> .kz-ouvir) {
+    .kz-janela__titulo:is(:first-child, :has(> :first-child:not(.kz-secao))):has(> .kz-ouvir):not(
+        :has(> .kz-janela__foto)
+      ) {
       flex-wrap: wrap;
       justify-content: center;
       padding-inline: 0;
     }
     .kz-janela__miolo[data-alinhado="esquerda"]
-      .kz-janela__titulo:is(:first-child, :has(> :first-child:not(.kz-secao))):has(> .kz-ouvir) {
+      .kz-janela__titulo:is(:first-child, :has(> :first-child:not(.kz-secao))):has(> .kz-ouvir):not(
+        :has(> .kz-janela__foto)
+      ) {
       justify-content: start;
     }
-    .kz-janela__titulo:is(:first-child, :has(> :first-child:not(.kz-secao))):has(> .kz-ouvir)
+    .kz-janela__titulo:is(:first-child, :has(> :first-child:not(.kz-secao))):has(> .kz-ouvir):not(
+        :has(> .kz-janela__foto)
+      )
       > .kz-secao {
       flex: 1 0 100%;
       order: 1;
+    }
+    /* Mesmo com o Ouvir oculto nos Apoios, o X continua na primeira linha. */
+    .kz-janela__fechar + .kz-janela__miolo
+      > .kz-janela__titulo:first-child:has(> .kz-secao:first-child + .kz-ouvir) {
+      display: grid;
+      grid-template-rows: minmax(var(--fx-ouvir), auto) auto;
+      grid-template-columns: minmax(0, 1fr);
+      justify-items: center;
+    }
+    .kz-janela__miolo[data-alinhado="esquerda"] > .kz-janela__titulo:first-child {
+      justify-items: start;
+    }
+    .kz-janela__titulo:first-child > .kz-secao:first-child {
+      grid-row: 2;
     }
   }
   /* Com a figura em cima, o X já não está na linha do título. */
@@ -3722,6 +3746,16 @@
   @media (width < 40rem) {
     .kz-janela {
       padding-inline: calc(var(--fx-vao) * 0.9);
+    }
+    .kz-janela--gaveta {
+      height: auto;
+      max-height: 92dvh;
+      margin: auto 0 0;
+      padding-bottom: max(calc(var(--fx-vao) * 1.3), env(safe-area-inset-bottom));
+      border-radius: var(--fx-raio-janela) var(--fx-raio-janela) 0 0;
+    }
+    .kz-janela--gaveta > .kz-janela__miolo {
+      min-height: 0;
     }
     .kz-janela .kz-acoes {
       width: 100%;
@@ -4872,6 +4906,27 @@
       flex-wrap: wrap;
       justify-content: center;
     }
+  }
+  .kz-janela__titulo > .kz-janela__foto {
+    width: min(5.75rem, 30%);
+    flex: none;
+  }
+  @media (width < 30rem) {
+    .kz-janela__titulo:has(> .kz-janela__foto) {
+      gap: calc(var(--fx-vao) * 0.5);
+    }
+    .kz-janela__titulo:has(> .kz-ouvir) > .kz-janela__foto {
+      width: 23%;
+    }
+  }
+  @media (width >= 40rem) {
+    [data-band="explorador"] .kz-janela__titulo > .kz-janela__foto {
+      width: 9.5rem;
+    }
+  }
+  .kz-janela__foto + .kz-secao {
+    min-width: 0;
+    overflow-wrap: anywhere;
   }
   .kz-opcoes-da-criacao {
     display: grid;
@@ -9269,11 +9324,16 @@
       bottom: 0;
     }
   }
+  /* A mão termina dentro do botão, inclusive quando ele gruda no pé do
+   * quadro. O gesto vai para dentro, sem aumentar a área de rolagem. */
   .kz-abertura__mao {
+    --kz-lado: min(var(--fx-ladrilho), 16%);
     position: absolute;
-    top: 50%;
-    left: calc(50% + 5.5rem);
-    width: var(--fx-ladrilho);
+    bottom: 0;
+    left: min(50% + 6rem, 100% - var(--kz-lado));
+    width: var(--kz-lado);
+    aspect-ratio: 1;
+    line-height: 0;
     pointer-events: none;
   }
   .kz-telinha {
@@ -9431,7 +9491,8 @@
     }
   }
   @media (prefers-reduced-motion: no-preference) {
-    .kz-abertura__acao[data-chamando] > .kz-botao {
+    /* O pulso usa o contorno. Com teclado, mantenha o anel de foco da faixa. */
+    .kz-abertura__acao[data-chamando] > .kz-botao:not(:focus-visible) {
       animation: kz-chama 1.3s ease-in-out infinite;
     }
     .kz-abertura__mao {
@@ -9548,6 +9609,29 @@
     width: calc(var(--fx-ladrilho) * 1.4);
     height: auto;
     border-radius: 999px;
+  }
+
+  /* Faísca usa a mesma ficha de quatro orientações no jogo em quadro e no player. */
+  [data-band="faisca"] .kz-janela--larga:has(.kz-janela__rosto) {
+    --fx-janela-g: 55rem;
+  }
+  [data-band="faisca"] .kz-janela--larga .kz-linhas-do-adulto {
+    gap: clamp(0.625rem, 2dvh, 1.125rem);
+    overflow-wrap: anywhere;
+  }
+  [data-band="faisca"] .kz-janela--larga .kz-linhas-do-adulto > li > .kz-ladrilho {
+    display: none;
+  }
+  [data-band="faisca"] .kz-janela--larga:has(.kz-janela__rosto) .kz-acoes > .kz-botao {
+    width: 100%;
+  }
+  @media (width >= 48rem) {
+    [data-band="faisca"] .kz-janela--larga .kz-janela__rosto {
+      width: 7.5rem;
+    }
+    [data-band="faisca"] .kz-janela--larga .kz-janela__titulo:has(.kz-janela__rosto) .kz-secao {
+      font-size: 2.5rem;
+    }
   }
 
   .kz-turma {
@@ -10574,21 +10658,19 @@ html[data-sz-ouvir="false"] .kz-ouvir:not(.kz-ouvir--apoios) {
 @keyframes kz-chama {
   0%,
   100% {
-    scale: 1;
     outline: 0 solid rgb(255 192 46 / 0.55);
   }
   50% {
-    scale: 1.025;
     outline: 12px solid rgb(255 192 46 / 0);
   }
 }
 @keyframes kz-aponta {
   0%,
   100% {
-    transform: translate(10px, 10px);
+    transform: none;
   }
   50% {
-    transform: none;
+    transform: translate(-8px, -8px);
   }
 }
 @keyframes kz-aparece {

@@ -4,9 +4,13 @@
 
 **Descrição curta:** Aprenda a desenhar o problema, perceber padrões e explicar suas descobertas.
 
-**Descrição longa:** Mirim 1; Canguru P somente para matrícula no 3º ano. Escolher uma estratégia, mostrar a contagem e explicar com fala, desenho ou apontamento. Todo o conteúdo necessário é ensinado nos vídeos; a apostila é apoio opcional.
+**Descrição longa:** Um muro de bloquinhos tem peças escondidas atrás. Como saber quantas são? Conte em grupos, procure o que se repete e siga as pistas para resolver problemas com números, formas, medidas e horas. Em cada aula, assista aos vídeos e pratique na tela. Você pode ouvir as instruções. O curso também prepara para a Olimpíada Mirim da OBMEP e, no 3º ano, para o Canguru de Matemática.
 
 **Para quem:** Explorador, 7–8 anos.
+
+**Provas (só para a equipe):** Mirim 1; Canguru P somente para matrícula no 3º ano.
+
+**O que observar (só para a equipe):** Escolher uma estratégia, mostrar a contagem e explicar com fala, desenho ou apontamento.
 
 ## Módulo 1 · Contar, comparar e transformar quantidades
 

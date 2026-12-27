@@ -25,6 +25,7 @@ import { useEditorHistory, usePendingEditorEdits } from '../../state/studioStore
 import { useUIStore } from '../../state/uiStore'
 import { useStudioConfig } from '../../studio/config'
 import { useStudioLayout } from '../../studio/layoutContext'
+import { useTelaDoKids } from '../../studio/useTelaDoKids'
 
 const SourceEditor = lazy(() =>
   import('../../components/code/PythonSourceEditor').then((module) => ({
@@ -71,9 +72,13 @@ function PythonClassicProjectWorkspace({
     nonce: number
   }>()
   const nonce = useRef(0)
+  // A Ponte do Kids reserva espaço para a paleta e os blocos ao lado do código.
+  // A mesma divisão é restaurada ao sair do palco ampliado.
+  const kids = useTelaDoKids()
+  const bridge = kids ? [47, 30, 23] : [35, 35, 30]
   const stage = useClassicStage(
     mode === 'bridge'
-      ? { normal: [35, 35, 30], large: [25, 25, 50] }
+      ? { normal: bridge, large: [25, 25, 50] }
       : { normal: [65, 35], large: [50, 50] },
     showPreview,
   )
@@ -179,6 +184,7 @@ function PythonClassicProjectWorkspace({
   ) : path.endsWith('.py') ? (
     <PythonBlocklyEditor
       {...blockly}
+      compactBlocks={kids && mode === 'bridge'}
       path={path}
       files={pythonFiles}
       onChangeFile={changeFile}
@@ -239,7 +245,9 @@ function PythonClassicProjectWorkspace({
             <Panel
               id="python-blocks"
               order={1}
-              defaultSize={mode === 'bridge' ? (showPreview ? 35 : 50) : showPreview ? 65 : 100}
+              defaultSize={
+                mode === 'bridge' ? (showPreview ? bridge[0] : 50) : showPreview ? 65 : 100
+              }
               minSize={20}
             >
               {visual}
@@ -250,7 +258,7 @@ function PythonClassicProjectWorkspace({
                 <Panel
                   id="python-source"
                   order={2}
-                  defaultSize={showPreview ? 35 : 50}
+                  defaultSize={showPreview ? bridge[1] : 50}
                   minSize={20}
                 >
                   {source}
@@ -263,7 +271,7 @@ function PythonClassicProjectWorkspace({
                 <Panel
                   id="python-preview"
                   order={3}
-                  defaultSize={mode === 'bridge' ? 30 : 35}
+                  defaultSize={mode === 'bridge' ? bridge[2] : 35}
                   minSize={20}
                 >
                   {preview}

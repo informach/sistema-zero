@@ -1,3 +1,4 @@
+import assert from 'node:assert/strict'
 import { conferirTelas } from './fixtures/conferir-telas.mjs'
 import { runKidsComponentBrowser } from './fixtures/kids-component-browser.mjs'
 
@@ -44,7 +45,28 @@ const TELAS = [
         .first()
         .click(),
   ],
-  ['estudio', 'cheia', 'GalMais', FAIXAS, botao('Mais opções de O robô e o sapo')],
+  [
+    'estudio',
+    'cheia',
+    'GalMais',
+    FAIXAS,
+    async (p) => {
+      const abrir = p.getByRole('button', { name: 'Mais opções de O robô e o sapo' }).first()
+      const faixa = new URL(p.url()).searchParams.get('faixa')
+      const janela = !DESDE_CONSTRUTOR.includes(faixa) || p.viewportSize().width < 640
+      await abrir.click()
+      const menu = p.getByRole('dialog')
+      await menu.getByRole('button', { name: /^Fazer uma cópia/ }).waitFor()
+      assert.equal(await menu.locator('.kz-janela__foto').count(), janela ? 1 : 0)
+      if (janela) {
+        assert.equal(await menu.getByRole('heading').innerText(), 'O robô e o sapo')
+        await p.keyboard.press('Escape')
+        await menu.waitFor({ state: 'hidden' })
+        assert.ok(await abrir.evaluate((el) => el === document.activeElement))
+        await abrir.click()
+      }
+    },
+  ],
   ['pinta', 'cheia', 'GalNome', DESDE_CONSTRUTOR, botao('Mudar o nome de O castelo')],
   [
     'pinta',

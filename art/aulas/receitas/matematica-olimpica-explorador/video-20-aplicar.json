@@ -1,0 +1,1832 @@
+{
+  "versao": 1,
+  "cenario": "clube-sala",
+  "esperaViva": true,
+  "atores": [
+    {
+      "id": "helena",
+      "x": 229,
+      "y": 147,
+      "escala": 1.14
+    },
+    {
+      "id": "dede-crianca",
+      "x": 1662,
+      "y": 218,
+      "escala": 1.1,
+      "de": "o dedé contou",
+      "ate": "agora é a sua vez"
+    },
+    {
+      "id": "zappy",
+      "x": 1654,
+      "y": 250,
+      "escala": 0.82,
+      "de": {
+        "fala": "por que não dar",
+        "offset": -0.58,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": "agora é a sua vez"
+    }
+  ],
+  "pecas": [
+    {
+      "arte": "clube-detetive-reta-reta",
+      "id": "reta",
+      "x": 390,
+      "y": 531,
+      "escala": 1,
+      "de": "cada número tem",
+      "ate": "o dedé contou"
+    },
+    {
+      "arte": "clube-detetive-reta-pino",
+      "id": "lembrar",
+      "x": 430,
+      "y": 506,
+      "escala": 0.64,
+      "de": "cada número tem",
+      "ate": "o dedé contou",
+      "mover": [
+        {
+          "em": "hoje vamos",
+          "x": 1070,
+          "y": 506,
+          "duracao": 1.03,
+          "arco": 152
+        },
+        {
+          "em": "quais ficam",
+          "x": 1230,
+          "y": 506,
+          "duracao": 1.1,
+          "arco": 72
+        }
+      ]
+    },
+    {
+      "arte": "clube-detetive-reta-pote",
+      "id": "pote",
+      "x": 769,
+      "y": 272,
+      "escala": 0.96,
+      "de": "o dedé contou",
+      "ate": {
+        "fala": "olhe na reta",
+        "offset": 0.31,
+        "vez": 1,
+        "fim": false
+      }
+    },
+    {
+      "arte": "clube-detetive-reta-duzentos",
+      "id": "duzentos",
+      "x": 472.0,
+      "y": 462,
+      "escala": 1,
+      "de": "perto de duzentos",
+      "ate": {
+        "fala": "olhe na reta",
+        "offset": 0.31,
+        "vez": 1,
+        "fim": false
+      }
+    },
+    {
+      "arte": "clube-detetive-reta-trezentos",
+      "id": "trezentos",
+      "x": 1222.0,
+      "y": 462,
+      "escala": 1,
+      "de": "ou de trezentos",
+      "ate": {
+        "fala": "olhe na reta",
+        "offset": 0.31,
+        "vez": 1,
+        "fim": false
+      }
+    },
+    {
+      "arte": "clube-detetive-reta-distancia",
+      "id": "distancia",
+      "x": 420,
+      "y": 599,
+      "escala": 1,
+      "de": {
+        "fala": "olhe na reta",
+        "offset": 0.31,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": "a reta ajuda"
+    },
+    {
+      "arte": "clube-detetive-reta-pino",
+      "id": "local",
+      "x": 1208,
+      "y": 560,
+      "escala": 0.72,
+      "de": {
+        "fala": "olhe na reta",
+        "offset": 0.31,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": "a reta ajuda"
+    },
+    {
+      "arte": "clube-detetive-reta-ponto",
+      "id": "ponto",
+      "x": 1153.5,
+      "y": 416,
+      "escala": 1,
+      "de": {
+        "fala": "olhe na reta",
+        "offset": 0.31,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": "a reta ajuda"
+    },
+    {
+      "arte": "clube-detetive-reta-curto",
+      "id": "curto",
+      "x": 1234,
+      "y": 559,
+      "escala": 1,
+      "de": "até o trezentos",
+      "ate": "a reta ajuda"
+    },
+    {
+      "arte": "clube-detetive-reta-longo",
+      "id": "longo",
+      "x": 482,
+      "y": 442,
+      "escala": 1,
+      "de": "de volta até",
+      "ate": "a reta ajuda"
+    },
+    {
+      "arte": "clube-detetive-reta-vinte",
+      "id": "vinte",
+      "x": 1347.5,
+      "y": 422,
+      "escala": 1,
+      "de": "faltam vinte",
+      "ate": "a reta ajuda"
+    },
+    {
+      "arte": "clube-detetive-reta-oitenta",
+      "id": "oitenta",
+      "x": 745.5,
+      "y": 300,
+      "escala": 1,
+      "de": "são oitenta",
+      "ate": "a reta ajuda"
+    },
+    {
+      "arte": "clube-detetive-reta-perto",
+      "id": "perto",
+      "x": 1340,
+      "y": 678,
+      "escala": 1,
+      "de": "então duzentos",
+      "ate": "a reta ajuda"
+    },
+    {
+      "arte": "clube-detetive-reta-aproximar",
+      "id": "aproximar",
+      "x": 731.5,
+      "y": 769,
+      "escala": 1,
+      "de": "dá para dizer",
+      "ate": "a reta ajuda"
+    },
+    {
+      "arte": "clube-detetive-reta-conta",
+      "id": "conta",
+      "x": 390,
+      "y": 628,
+      "escala": 1,
+      "de": "a reta ajuda",
+      "ate": "agora é a sua vez"
+    },
+    {
+      "arte": "clube-detetive-reta-enunciado",
+      "id": "enunciado",
+      "x": 721.5,
+      "y": 207,
+      "escala": 1,
+      "de": "quarenta e cinco mais dezenove salto",
+      "ate": "agora é a sua vez"
+    },
+    {
+      "arte": "clube-detetive-reta-mais-vinte",
+      "id": "mais-vinte",
+      "x": 612,
+      "y": 519,
+      "escala": 1,
+      "de": "mais vinte chego",
+      "ate": "agora é a sua vez"
+    },
+    {
+      "arte": "clube-detetive-reta-voltar",
+      "id": "voltar",
+      "x": 1220,
+      "y": 634,
+      "escala": 1,
+      "de": "volto um e chego",
+      "ate": "agora é a sua vez"
+    },
+    {
+      "arte": "clube-detetive-reta-pino",
+      "id": "atalho",
+      "x": 590,
+      "y": 603,
+      "escala": 0.64,
+      "de": "começo no",
+      "ate": "agora é a sua vez",
+      "mover": [
+        {
+          "em": "mais vinte chego",
+          "x": 1230,
+          "y": 603,
+          "duracao": 1.23,
+          "arco": 147
+        },
+        {
+          "em": "volto um e chego",
+          "x": 1198,
+          "y": 603,
+          "duracao": 0.74,
+          "arco": 46
+        }
+      ]
+    },
+    {
+      "arte": "clube-detetive-reta-adicionar",
+      "id": "adicionar",
+      "x": 737.0,
+      "y": 358,
+      "escala": 1,
+      "de": "mais vinte chego",
+      "ate": "agora é a sua vez"
+    },
+    {
+      "arte": "clube-detetive-reta-um",
+      "id": "um",
+      "x": 1019.0,
+      "y": 358,
+      "escala": 1,
+      "de": "andei um a mais",
+      "ate": "agora é a sua vez"
+    },
+    {
+      "arte": "clube-detetive-reta-chegou",
+      "id": "chegou",
+      "x": 1166.5,
+      "y": 791,
+      "escala": 1,
+      "de": "ao sessenta e quatro",
+      "ate": "agora é a sua vez"
+    },
+    {
+      "arte": "clube-detetive-reta-jogar",
+      "id": "jogar",
+      "x": 410,
+      "y": 247,
+      "escala": 1,
+      "de": "agora é a sua vez",
+      "ate": "escolha o número mais perto",
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-reta-meta",
+      "id": "meta",
+      "x": 861.0,
+      "y": 128,
+      "escala": 1,
+      "de": "agora é a sua vez",
+      "ate": "escolha o número mais perto"
+    },
+    {
+      "arte": "clube-detetive-reta-pino",
+      "id": "reta-um-pino",
+      "x": 439.0,
+      "y": 374,
+      "escala": 0.48,
+      "de": "agora é a sua vez",
+      "ate": "escolha o número mais perto",
+      "seca": true,
+      "mover": [
+        {
+          "em": "seta para a direita o pino",
+          "x": 639.0,
+          "y": 374,
+          "duracao": 0.31,
+          "arco": 0
+        },
+        {
+          "em": "mais dois toques",
+          "x": 839.0,
+          "y": 374,
+          "duracao": 0.31,
+          "arco": 0
+        },
+        {
+          "em": {
+            "fala": "mais dois toques",
+            "offset": 1.13,
+            "vez": 1,
+            "fim": false
+          },
+          "x": 1039.0,
+          "y": 374,
+          "duracao": 0.31,
+          "arco": 0
+        },
+        {
+          "em": {
+            "fala": "toque no dez",
+            "offset": 0.16,
+            "vez": 1,
+            "fim": false
+          },
+          "x": 1059.0,
+          "y": 374,
+          "duracao": 0.31,
+          "arco": 0
+        },
+        {
+          "em": {
+            "fala": "toque no dez",
+            "offset": 0.77,
+            "vez": 1,
+            "fim": false
+          },
+          "x": 1079.0,
+          "y": 374,
+          "duracao": 0.31,
+          "arco": 0
+        },
+        {
+          "em": {
+            "fala": "toque no dez",
+            "offset": 1.38,
+            "vez": 1,
+            "fim": false
+          },
+          "x": 1099.0,
+          "y": 374,
+          "duracao": 0.31,
+          "arco": 0
+        },
+        {
+          "em": {
+            "fala": "toque no dez",
+            "offset": 1.99,
+            "vez": 1,
+            "fim": false
+          },
+          "x": 1119.0,
+          "y": 374,
+          "duracao": 0.31,
+          "arco": 0
+        },
+        {
+          "em": {
+            "fala": "toque no dez",
+            "offset": 2.6,
+            "vez": 1,
+            "fim": false
+          },
+          "x": 1139.0,
+          "y": 374,
+          "duracao": 0.31,
+          "arco": 0
+        },
+        {
+          "em": {
+            "fala": "volte com a seta",
+            "offset": 0.34,
+            "vez": 1,
+            "fim": false
+          },
+          "x": 1119.0,
+          "y": 374,
+          "duracao": 0.31,
+          "arco": 0
+        }
+      ]
+    },
+    {
+      "arte": "clube-detetive-reta-reta-um-n-0",
+      "id": "reta-um-n-0",
+      "x": 407.0,
+      "y": 270,
+      "escala": 1,
+      "de": "agora é a sua vez",
+      "ate": "seta para a direita o pino",
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-reta-reta-um-n-1",
+      "id": "reta-um-n-1",
+      "x": 607.0,
+      "y": 270,
+      "escala": 1,
+      "de": "seta para a direita o pino",
+      "ate": "mais dois toques",
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-dedo",
+      "id": "reta-um-toque-1",
+      "x": 830,
+      "y": 569,
+      "escala": 1,
+      "de": {
+        "fala": "seta para a direita o pino",
+        "offset": -0.08,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": {
+        "fala": "seta para a direita o pino",
+        "offset": 0.225,
+        "vez": 1,
+        "fim": false
+      },
+      "frente": true,
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-reta-reta-um-n-2",
+      "id": "reta-um-n-2",
+      "x": 807.0,
+      "y": 270,
+      "escala": 1,
+      "de": "mais dois toques",
+      "ate": {
+        "fala": "mais dois toques",
+        "offset": 1.13,
+        "vez": 1,
+        "fim": false
+      },
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-dedo",
+      "id": "reta-um-toque-2",
+      "x": 830,
+      "y": 569,
+      "escala": 1,
+      "de": {
+        "fala": "mais dois toques",
+        "offset": -0.08,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": {
+        "fala": "mais dois toques",
+        "offset": 0.225,
+        "vez": 1,
+        "fim": false
+      },
+      "frente": true,
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-reta-reta-um-n-3",
+      "id": "reta-um-n-3",
+      "x": 1007.0,
+      "y": 270,
+      "escala": 1,
+      "de": {
+        "fala": "mais dois toques",
+        "offset": 1.13,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": {
+        "fala": "toque no dez",
+        "offset": 0.16,
+        "vez": 1,
+        "fim": false
+      },
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-dedo",
+      "id": "reta-um-toque-3",
+      "x": 830,
+      "y": 569,
+      "escala": 1,
+      "de": {
+        "fala": "mais dois toques",
+        "offset": 1.0499999999999998,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": {
+        "fala": "mais dois toques",
+        "offset": 1.355,
+        "vez": 1,
+        "fim": false
+      },
+      "frente": true,
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-reta-reta-um-n-4",
+      "id": "reta-um-n-4",
+      "x": 1027.0,
+      "y": 270,
+      "escala": 1,
+      "de": {
+        "fala": "toque no dez",
+        "offset": 0.16,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": {
+        "fala": "toque no dez",
+        "offset": 0.77,
+        "vez": 1,
+        "fim": false
+      },
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-dedo",
+      "id": "reta-um-toque-4",
+      "x": 1128,
+      "y": 569,
+      "escala": 1,
+      "de": {
+        "fala": "toque no dez",
+        "offset": 0.08,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": {
+        "fala": "toque no dez",
+        "offset": 0.385,
+        "vez": 1,
+        "fim": false
+      },
+      "frente": true,
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-reta-reta-um-n-5",
+      "id": "reta-um-n-5",
+      "x": 1047.0,
+      "y": 270,
+      "escala": 1,
+      "de": {
+        "fala": "toque no dez",
+        "offset": 0.77,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": {
+        "fala": "toque no dez",
+        "offset": 1.38,
+        "vez": 1,
+        "fim": false
+      },
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-dedo",
+      "id": "reta-um-toque-5",
+      "x": 1128,
+      "y": 569,
+      "escala": 1,
+      "de": {
+        "fala": "toque no dez",
+        "offset": 0.6900000000000001,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": {
+        "fala": "toque no dez",
+        "offset": 0.995,
+        "vez": 1,
+        "fim": false
+      },
+      "frente": true,
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-reta-reta-um-n-6",
+      "id": "reta-um-n-6",
+      "x": 1067.0,
+      "y": 270,
+      "escala": 1,
+      "de": {
+        "fala": "toque no dez",
+        "offset": 1.38,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": {
+        "fala": "toque no dez",
+        "offset": 1.99,
+        "vez": 1,
+        "fim": false
+      },
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-dedo",
+      "id": "reta-um-toque-6",
+      "x": 1128,
+      "y": 569,
+      "escala": 1,
+      "de": {
+        "fala": "toque no dez",
+        "offset": 1.2999999999999998,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": {
+        "fala": "toque no dez",
+        "offset": 1.605,
+        "vez": 1,
+        "fim": false
+      },
+      "frente": true,
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-reta-reta-um-n-7",
+      "id": "reta-um-n-7",
+      "x": 1087.0,
+      "y": 270,
+      "escala": 1,
+      "de": {
+        "fala": "toque no dez",
+        "offset": 1.99,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": {
+        "fala": "toque no dez",
+        "offset": 2.6,
+        "vez": 1,
+        "fim": false
+      },
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-dedo",
+      "id": "reta-um-toque-7",
+      "x": 1128,
+      "y": 569,
+      "escala": 1,
+      "de": {
+        "fala": "toque no dez",
+        "offset": 1.91,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": {
+        "fala": "toque no dez",
+        "offset": 2.215,
+        "vez": 1,
+        "fim": false
+      },
+      "frente": true,
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-reta-reta-um-n-8",
+      "id": "reta-um-n-8",
+      "x": 1107.0,
+      "y": 270,
+      "escala": 1,
+      "de": {
+        "fala": "toque no dez",
+        "offset": 2.6,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": {
+        "fala": "volte com a seta",
+        "offset": 0.34,
+        "vez": 1,
+        "fim": false
+      },
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-dedo",
+      "id": "reta-um-toque-8",
+      "x": 1128,
+      "y": 569,
+      "escala": 1,
+      "de": {
+        "fala": "toque no dez",
+        "offset": 2.52,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": {
+        "fala": "toque no dez",
+        "offset": 2.825,
+        "vez": 1,
+        "fim": false
+      },
+      "frente": true,
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-reta-reta-um-n-9",
+      "id": "reta-um-n-9",
+      "x": 1087.0,
+      "y": 270,
+      "escala": 1,
+      "de": {
+        "fala": "volte com a seta",
+        "offset": 0.34,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": "escolha o número mais perto",
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-dedo",
+      "id": "reta-um-toque-9",
+      "x": 979,
+      "y": 569,
+      "escala": 1,
+      "de": {
+        "fala": "volte com a seta",
+        "offset": 0.26,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": {
+        "fala": "volte com a seta",
+        "offset": 0.5650000000000001,
+        "vez": 1,
+        "fim": false
+      },
+      "frente": true,
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-dedo",
+      "id": "conferir",
+      "x": 1020,
+      "y": 672,
+      "escala": 1,
+      "de": "toque em conferir escolha",
+      "ate": "escolha o número mais perto",
+      "frente": true,
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-reta-pergunta",
+      "id": "pergunta",
+      "x": 480,
+      "y": 348,
+      "escala": 1,
+      "de": "escolha o número mais perto",
+      "ate": "na outra rodada",
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-reta-bandeira-jogo",
+      "id": "bandeira-jogo",
+      "x": 410,
+      "y": 247,
+      "escala": 1,
+      "de": "na outra rodada",
+      "ate": "e escolha o número que",
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-reta-pino",
+      "id": "segredo-pino",
+      "x": 439.0,
+      "y": 374,
+      "escala": 0.48,
+      "de": "na outra rodada",
+      "ate": "e escolha o número que",
+      "seca": true,
+      "mover": [
+        {
+          "em": {
+            "fala": "na outra rodada",
+            "offset": 0.41,
+            "vez": 1,
+            "fim": false
+          },
+          "x": 539.0,
+          "y": 374,
+          "duracao": 0.31,
+          "arco": 0
+        },
+        {
+          "em": {
+            "fala": "na outra rodada",
+            "offset": 1.035,
+            "vez": 1,
+            "fim": false
+          },
+          "x": 639.0,
+          "y": 374,
+          "duracao": 0.31,
+          "arco": 0
+        },
+        {
+          "em": {
+            "fala": "na outra rodada",
+            "offset": 1.66,
+            "vez": 1,
+            "fim": false
+          },
+          "x": 739.0,
+          "y": 374,
+          "duracao": 0.31,
+          "arco": 0
+        },
+        {
+          "em": {
+            "fala": "na outra rodada",
+            "offset": 2.285,
+            "vez": 1,
+            "fim": false
+          },
+          "x": 839.0,
+          "y": 374,
+          "duracao": 0.31,
+          "arco": 0
+        },
+        {
+          "em": {
+            "fala": "na outra rodada",
+            "offset": 2.91,
+            "vez": 1,
+            "fim": false
+          },
+          "x": 939.0,
+          "y": 374,
+          "duracao": 0.31,
+          "arco": 0
+        },
+        {
+          "em": {
+            "fala": "na outra rodada",
+            "offset": 3.535,
+            "vez": 1,
+            "fim": false
+          },
+          "x": 1039.0,
+          "y": 374,
+          "duracao": 0.31,
+          "arco": 0
+        },
+        {
+          "em": {
+            "fala": "saltos de cem depois",
+            "offset": 0.69,
+            "vez": 1,
+            "fim": false
+          },
+          "x": 1049.0,
+          "y": 374,
+          "duracao": 0.31,
+          "arco": 0
+        },
+        {
+          "em": {
+            "fala": "saltos de cem depois",
+            "offset": 1.06,
+            "vez": 1,
+            "fim": false
+          },
+          "x": 1059.0,
+          "y": 374,
+          "duracao": 0.31,
+          "arco": 0
+        },
+        {
+          "em": {
+            "fala": "saltos de cem depois",
+            "offset": 1.43,
+            "vez": 1,
+            "fim": false
+          },
+          "x": 1069.0,
+          "y": 374,
+          "duracao": 0.31,
+          "arco": 0
+        },
+        {
+          "em": {
+            "fala": "saltos de cem depois",
+            "offset": 1.7999999999999998,
+            "vez": 1,
+            "fim": false
+          },
+          "x": 1079.0,
+          "y": 374,
+          "duracao": 0.31,
+          "arco": 0
+        },
+        {
+          "em": {
+            "fala": "saltos de cem depois",
+            "offset": 2.17,
+            "vez": 1,
+            "fim": false
+          },
+          "x": 1089.0,
+          "y": 374,
+          "duracao": 0.31,
+          "arco": 0
+        },
+        {
+          "em": {
+            "fala": "saltos de cem depois",
+            "offset": 2.54,
+            "vez": 1,
+            "fim": false
+          },
+          "x": 1099.0,
+          "y": 374,
+          "duracao": 0.31,
+          "arco": 0
+        },
+        {
+          "em": {
+            "fala": "saltos de cem depois",
+            "offset": 2.9099999999999997,
+            "vez": 1,
+            "fim": false
+          },
+          "x": 1109.0,
+          "y": 374,
+          "duracao": 0.31,
+          "arco": 0
+        },
+        {
+          "em": {
+            "fala": "saltos de cem depois",
+            "offset": 3.28,
+            "vez": 1,
+            "fim": false
+          },
+          "x": 1119.0,
+          "y": 374,
+          "duracao": 0.31,
+          "arco": 0
+        }
+      ]
+    },
+    {
+      "arte": "clube-detetive-dedo",
+      "id": "segredo-toque-1",
+      "x": 830,
+      "y": 623,
+      "escala": 1,
+      "de": {
+        "fala": "na outra rodada",
+        "offset": 0.32999999999999996,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": {
+        "fala": "na outra rodada",
+        "offset": 0.635,
+        "vez": 1,
+        "fim": false
+      },
+      "frente": true,
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-dedo",
+      "id": "segredo-toque-2",
+      "x": 830,
+      "y": 623,
+      "escala": 1,
+      "de": {
+        "fala": "na outra rodada",
+        "offset": 0.955,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": {
+        "fala": "na outra rodada",
+        "offset": 1.26,
+        "vez": 1,
+        "fim": false
+      },
+      "frente": true,
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-dedo",
+      "id": "segredo-toque-3",
+      "x": 830,
+      "y": 623,
+      "escala": 1,
+      "de": {
+        "fala": "na outra rodada",
+        "offset": 1.5799999999999998,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": {
+        "fala": "na outra rodada",
+        "offset": 1.885,
+        "vez": 1,
+        "fim": false
+      },
+      "frente": true,
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-dedo",
+      "id": "segredo-toque-4",
+      "x": 830,
+      "y": 623,
+      "escala": 1,
+      "de": {
+        "fala": "na outra rodada",
+        "offset": 2.205,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": {
+        "fala": "na outra rodada",
+        "offset": 2.5100000000000002,
+        "vez": 1,
+        "fim": false
+      },
+      "frente": true,
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-dedo",
+      "id": "segredo-toque-5",
+      "x": 830,
+      "y": 623,
+      "escala": 1,
+      "de": {
+        "fala": "na outra rodada",
+        "offset": 2.83,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": {
+        "fala": "na outra rodada",
+        "offset": 3.1350000000000002,
+        "vez": 1,
+        "fim": false
+      },
+      "frente": true,
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-dedo",
+      "id": "segredo-toque-6",
+      "x": 830,
+      "y": 623,
+      "escala": 1,
+      "de": {
+        "fala": "na outra rodada",
+        "offset": 3.455,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": {
+        "fala": "na outra rodada",
+        "offset": 3.7600000000000002,
+        "vez": 1,
+        "fim": false
+      },
+      "frente": true,
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-dedo",
+      "id": "segredo-toque-7",
+      "x": 1128,
+      "y": 623,
+      "escala": 1,
+      "de": {
+        "fala": "saltos de cem depois",
+        "offset": 0.61,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": {
+        "fala": "saltos de cem depois",
+        "offset": 0.9149999999999999,
+        "vez": 1,
+        "fim": false
+      },
+      "frente": true,
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-dedo",
+      "id": "segredo-toque-8",
+      "x": 1128,
+      "y": 623,
+      "escala": 1,
+      "de": {
+        "fala": "saltos de cem depois",
+        "offset": 0.9800000000000001,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": {
+        "fala": "saltos de cem depois",
+        "offset": 1.2850000000000001,
+        "vez": 1,
+        "fim": false
+      },
+      "frente": true,
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-dedo",
+      "id": "segredo-toque-9",
+      "x": 1128,
+      "y": 623,
+      "escala": 1,
+      "de": {
+        "fala": "saltos de cem depois",
+        "offset": 1.3499999999999999,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": {
+        "fala": "saltos de cem depois",
+        "offset": 1.655,
+        "vez": 1,
+        "fim": false
+      },
+      "frente": true,
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-dedo",
+      "id": "segredo-toque-10",
+      "x": 1128,
+      "y": 623,
+      "escala": 1,
+      "de": {
+        "fala": "saltos de cem depois",
+        "offset": 1.7199999999999998,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": {
+        "fala": "saltos de cem depois",
+        "offset": 2.025,
+        "vez": 1,
+        "fim": false
+      },
+      "frente": true,
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-dedo",
+      "id": "segredo-toque-11",
+      "x": 1128,
+      "y": 623,
+      "escala": 1,
+      "de": {
+        "fala": "saltos de cem depois",
+        "offset": 2.09,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": {
+        "fala": "saltos de cem depois",
+        "offset": 2.395,
+        "vez": 1,
+        "fim": false
+      },
+      "frente": true,
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-dedo",
+      "id": "segredo-toque-12",
+      "x": 1128,
+      "y": 623,
+      "escala": 1,
+      "de": {
+        "fala": "saltos de cem depois",
+        "offset": 2.46,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": {
+        "fala": "saltos de cem depois",
+        "offset": 2.765,
+        "vez": 1,
+        "fim": false
+      },
+      "frente": true,
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-dedo",
+      "id": "segredo-toque-13",
+      "x": 1128,
+      "y": 623,
+      "escala": 1,
+      "de": {
+        "fala": "saltos de cem depois",
+        "offset": 2.8299999999999996,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": {
+        "fala": "saltos de cem depois",
+        "offset": 3.135,
+        "vez": 1,
+        "fim": false
+      },
+      "frente": true,
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-dedo",
+      "id": "segredo-toque-14",
+      "x": 1128,
+      "y": 623,
+      "escala": 1,
+      "de": {
+        "fala": "saltos de cem depois",
+        "offset": 3.1999999999999997,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": {
+        "fala": "saltos de cem depois",
+        "offset": 3.505,
+        "vez": 1,
+        "fim": false
+      },
+      "frente": true,
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-reta-falta",
+      "id": "falta",
+      "x": 810,
+      "y": 521,
+      "escala": 1,
+      "de": "na outra rodada",
+      "ate": {
+        "fala": "quando aparecer",
+        "offset": 0.89,
+        "vez": 1,
+        "fim": false
+      },
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-reta-aviso",
+      "id": "aviso",
+      "x": 810,
+      "y": 521,
+      "escala": 1,
+      "de": {
+        "fala": "quando aparecer",
+        "offset": 0.89,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": "e escolha o número que",
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-reta-verde",
+      "id": "verde",
+      "x": 1134,
+      "y": 277,
+      "escala": 1,
+      "de": {
+        "fala": "quando aparecer",
+        "offset": 0.89,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": "e escolha o número que",
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-dedo",
+      "id": "conferir-bandeira",
+      "x": 1020,
+      "y": 728,
+      "escala": 1,
+      "de": "toque em conferir e escolha",
+      "ate": "e escolha o número que",
+      "frente": true,
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-reta-segredo",
+      "id": "segredo",
+      "x": 480,
+      "y": 348,
+      "escala": 1,
+      "de": "e escolha o número que",
+      "ate": "no desafio",
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-reta-mental",
+      "id": "mental",
+      "x": 410,
+      "y": 247,
+      "escala": 1,
+      "de": "no desafio",
+      "ate": "agora a pergunta",
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-reta-somar",
+      "id": "somar",
+      "x": 742.5,
+      "y": 128,
+      "escala": 1,
+      "de": "no desafio",
+      "ate": "agora a pergunta"
+    },
+    {
+      "arte": "clube-detetive-reta-pino",
+      "id": "desafio-pino",
+      "x": 605.67,
+      "y": 374,
+      "escala": 0.48,
+      "de": "no desafio",
+      "ate": "agora a pergunta",
+      "seca": true,
+      "mover": [
+        {
+          "em": "avance vinte",
+          "x": 1272.33,
+          "y": 374,
+          "duracao": 0.31,
+          "arco": 0
+        },
+        {
+          "em": "volte um toque",
+          "x": 1239.0,
+          "y": 374,
+          "duracao": 0.31,
+          "arco": 0
+        }
+      ]
+    },
+    {
+      "arte": "clube-detetive-reta-desafio-n-0",
+      "id": "desafio-n-0",
+      "x": 573.67,
+      "y": 270,
+      "escala": 1,
+      "de": "no desafio",
+      "ate": "avance vinte",
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-reta-desafio-n-1",
+      "id": "desafio-n-1",
+      "x": 1240.33,
+      "y": 270,
+      "escala": 1,
+      "de": "avance vinte",
+      "ate": "volte um toque",
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-dedo",
+      "id": "desafio-toque-1",
+      "x": 830,
+      "y": 569,
+      "escala": 1,
+      "de": {
+        "fala": "avance vinte",
+        "offset": -0.08,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": {
+        "fala": "avance vinte",
+        "offset": 0.225,
+        "vez": 1,
+        "fim": false
+      },
+      "frente": true,
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-reta-desafio-n-2",
+      "id": "desafio-n-2",
+      "x": 1207.0,
+      "y": 270,
+      "escala": 1,
+      "de": "volte um toque",
+      "ate": "agora a pergunta",
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-dedo",
+      "id": "desafio-toque-2",
+      "x": 979,
+      "y": 569,
+      "escala": 1,
+      "de": {
+        "fala": "volte um toque",
+        "offset": -0.08,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": {
+        "fala": "volte um toque",
+        "offset": 0.225,
+        "vez": 1,
+        "fim": false
+      },
+      "frente": true,
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-dedo",
+      "id": "conferir-desafio",
+      "x": 1020,
+      "y": 672,
+      "escala": 1,
+      "de": "toque em conferir agora",
+      "ate": "agora a pergunta",
+      "frente": true,
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-reta-nova-conta",
+      "id": "nova-conta",
+      "x": 698.0,
+      "y": 233,
+      "escala": 1,
+      "de": "agora a pergunta"
+    },
+    {
+      "arte": "clube-detetive-reta-pulo",
+      "id": "pulo",
+      "x": 558,
+      "y": 531,
+      "escala": 1,
+      "de": "para somar vinte"
+    },
+    {
+      "arte": "clube-detetive-reta-inicio-conta",
+      "id": "inicio-conta",
+      "x": 483.5,
+      "y": 712,
+      "escala": 1,
+      "de": "para somar vinte"
+    },
+    {
+      "arte": "clube-detetive-reta-tirar-um",
+      "id": "tirar-um",
+      "x": 1354.5,
+      "y": 497,
+      "escala": 1,
+      "de": "antes de voltar"
+    },
+    {
+      "arte": "clube-detetive-reta-pensar",
+      "id": "pensar",
+      "x": 825.5,
+      "y": 377,
+      "escala": 1,
+      "de": "qual salto grande",
+      "ate": {
+        "fala": "um salto de trinta",
+        "offset": 0.36,
+        "vez": 1,
+        "fim": false
+      },
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-reta-salto-trinta",
+      "id": "salto-trinta",
+      "x": 825.5,
+      "y": 377,
+      "escala": 1,
+      "de": {
+        "fala": "um salto de trinta",
+        "offset": 0.36,
+        "vez": 1,
+        "fim": false
+      },
+      "seca": true
+    }
+  ],
+  "camera": [
+    {
+      "alvo": "helena",
+      "plano": "medio-da-professora",
+      "zoom": 2.22,
+      "centroX": 951,
+      "centroY": 307,
+      "entradaS": 0,
+      "saidaS": 0,
+      "ate": "cada número tem",
+      "compor": [
+        {
+          "ids": ["helena"],
+          "dx": 722,
+          "dy": -66,
+          "escala": 1
+        }
+      ]
+    },
+    {
+      "alvo": "distancia",
+      "plano": "detalhe",
+      "zoom": 1.35,
+      "centroX": 951,
+      "centroY": 536,
+      "entradaS": 0,
+      "saidaS": 0,
+      "de": {
+        "fala": "olhe na reta",
+        "offset": 0.31,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": "a reta ajuda",
+      "compor": [
+        {
+          "ids": ["helena", "dede-crianca", "zappy"],
+          "ocultar": true,
+          "firme": true
+        }
+      ]
+    },
+    {
+      "alvo": "conta",
+      "plano": "detalhe",
+      "zoom": 1.18,
+      "centroX": 954,
+      "centroY": 530,
+      "entradaS": 0,
+      "saidaS": 0,
+      "de": "a reta ajuda",
+      "ate": {
+        "fala": "por que não dar",
+        "offset": -0.58,
+        "vez": 1,
+        "fim": false
+      },
+      "compor": [
+        {
+          "ids": ["helena", "dede-crianca", "zappy"],
+          "ocultar": true,
+          "firme": true
+        }
+      ]
+    },
+    {
+      "alvo": "helena",
+      "plano": "proximo",
+      "zoom": 1.04,
+      "centroX": 960,
+      "centroY": 536,
+      "entradaS": 0,
+      "saidaS": 0,
+      "de": {
+        "fala": "por que não dar",
+        "offset": -0.58,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": "agora é a sua vez",
+      "compor": [
+        {
+          "ids": ["dede-crianca"],
+          "ocultar": true,
+          "firme": true
+        }
+      ]
+    },
+    {
+      "alvo": "jogar",
+      "plano": "detalhe",
+      "zoom": 1.52,
+      "centroX": 960,
+      "centroY": 501,
+      "entradaS": 0,
+      "saidaS": 0,
+      "de": "agora é a sua vez",
+      "ate": "escolha o número mais perto",
+      "compor": [
+        {
+          "ids": ["helena", "dede-crianca", "zappy"],
+          "ocultar": true,
+          "firme": true
+        }
+      ]
+    },
+    {
+      "alvo": "bandeira-jogo",
+      "plano": "detalhe",
+      "zoom": 1.5,
+      "centroX": 960,
+      "centroY": 536,
+      "entradaS": 0,
+      "saidaS": 0,
+      "de": "na outra rodada",
+      "ate": "e escolha o número que",
+      "compor": [
+        {
+          "ids": ["helena", "dede-crianca", "zappy"],
+          "ocultar": true,
+          "firme": true
+        }
+      ]
+    },
+    {
+      "alvo": "mental",
+      "plano": "detalhe",
+      "zoom": 1.52,
+      "centroX": 960,
+      "centroY": 501,
+      "entradaS": 0,
+      "saidaS": 0,
+      "de": "no desafio",
+      "ate": "agora a pergunta",
+      "compor": [
+        {
+          "ids": ["helena", "dede-crianca", "zappy"],
+          "ocultar": true,
+          "firme": true
+        }
+      ]
+    }
+  ],
+  "gestos": [
+    {
+      "ator": "dede-crianca",
+      "em": "botões e quer",
+      "pose": "apresentar",
+      "segundos": 1.88,
+      "alvo": "pote"
+    },
+    {
+      "ator": "helena",
+      "em": "oitenta fica mais perto de duzentos",
+      "pose": "escuta",
+      "segundos": 6.3,
+      "junto": true
+    },
+    {
+      "ator": "dede-crianca",
+      "em": "ou de trezentos",
+      "pose": "pensar",
+      "segundos": 3.55,
+      "junto": true
+    },
+    {
+      "ator": "helena",
+      "em": "daria certo",
+      "pose": "apresentar",
+      "segundos": 2.41
+    },
+    {
+      "ator": "helena",
+      "em": "qual salto grande",
+      "pose": "escuta",
+      "segundos": 5.91,
+      "junto": true
+    },
+    {
+      "ator": "helena",
+      "em": "some trinta",
+      "pose": "apresentar",
+      "segundos": 2.26,
+      "alvo": "salto-trinta"
+    }
+  ],
+  "situacoes": [
+    {
+      "acao": "Uma coleção de botões.",
+      "ilustracao": "pote"
+    },
+    {
+      "acao": "Vinte até trezentos.",
+      "ilustracao": "curto"
+    },
+    {
+      "acao": "Oitenta até duzentos.",
+      "ilustracao": "longo"
+    },
+    {
+      "acao": "Avançar vinte e voltar um.",
+      "ilustracao": "atalho"
+    },
+    {
+      "acao": "Mostrar cada toque e o pino na reta.",
+      "ilustracao": "jogar"
+    },
+    {
+      "acao": "Escolha a centena mais próxima.",
+      "ilustracao": "pergunta"
+    },
+    {
+      "acao": "A bandeira fica verde.",
+      "ilustracao": "aviso"
+    },
+    {
+      "acao": "Apontar as setas de vinte e um.",
+      "ilustracao": "mental"
+    },
+    {
+      "acao": "O segundo problema pede vinte e nove.",
+      "ilustracao": "nova-conta"
+    },
+    {
+      "acao": "Indicar a compensação e deixar a resposta para a criança.",
+      "ilustracao": "salto-trinta"
+    }
+  ],
+  "dialogos": [
+    {
+      "ator": "zappy",
+      "fala": "Por que não dar dezenove saltinhos de um?",
+      "tomada": "fala-zappy-exp-mat-20",
+      "retiming": [
+        [0, 0],
+        [0.09, 0.04],
+        [0.26, 0.33],
+        [0.35, 0.36],
+        [0.94, 0.94],
+        [1.47, 1.64],
+        [1.73, 1.7],
+        [2.83, 2.83]
+      ]
+    }
+  ],
+  "som": {
+    "ambiente": "jardim",
+    "volume": 0.38,
+    "efeitos": []
+  },
+  "tratamentoVoz": {
+    "sha256": "bfa6b21467a3fab0511cc9056feb3f3afd852365ca894820dbda4a59c0901ced",
+    "tempos": [
+      [13.13, 13.13],
+      [14, 13.54],
+      [14.1, 14.04],
+      [14.7, 14.7],
+      [16.25, 16.3],
+      [16.29, 16.78],
+      [16.9, 16.89],
+      [17.04, 17.04],
+      [45.19, 45.19],
+      [45.3, 45.63],
+      [45.34, 46.11],
+      [46.14, 46.14],
+      [46.39, 46.39],
+      [46.79, 46.61],
+      [47.18, 47.18],
+      [48.07, 48.22],
+      [48.58, 48.58],
+      [50.56, 50.74],
+      [51.12, 51.12],
+      [56.5, 56.5],
+      [56.9, 57.21],
+      [56.97, 57.55],
+      [57.01, 57.76],
+      [57.88, 57.77],
+      [57.92, 57.92],
+      [58.64, 58.81],
+      [58.88, 58.88],
+      [59.82, 59.85],
+      [60.13, 60.17],
+      [87.35, 87.5],
+      [87.9, 87.9],
+      [90.76, 90.98],
+      [91.35, 91.35]
+    ]
+  }
+}

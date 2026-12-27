@@ -727,7 +727,9 @@ const extra: Record<string, Record<string, string[]>> = {
       'INSTITUTIONS_BASE_URL',
       'INSTITUTIONS_INTERNAL_TOKEN',
     ],
-    messaging: [],
+    // O número fica no painel. Preservar o filtro enquanto o remetente de teste
+    // estiver conectado evita liberar a fila compartilhada para outros destinatários.
+    messaging: ['WA_TEST_RECIPIENT'],
     'marketing-app': [],
     helpdesk: [
       // Proposta Família (07/12/2026): criadas só no staging; produção quando a direção pedir.

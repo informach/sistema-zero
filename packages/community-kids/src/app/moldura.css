@@ -282,6 +282,12 @@
   .kz-festa-quadro .kz-familia {
     height: calc(var(--fx-espera) * 0.85);
   }
+  [data-band="faisca"] .kz-festa-aniversario .kz-familia {
+    height: calc(var(--fx-espera) * 0.74);
+  }
+  [data-band="faisca"] .kz-festa-aniversario .kz-acoes > .kz-botao {
+    min-width: min(100%, 21.875rem);
+  }
   [data-band="faisca"] .kz-festa-do-mapa .kz-festa__miolo {
     max-width: 64rem;
   }
@@ -916,11 +922,20 @@
   position: relative;
   z-index: 60;
 }
+/* Em telas sem menu lateral, o painel abre até a borda do aparelho.
+   Ao fechar, a partida volta ao espaço entre as barras de navegação. */
+@media (width < 64rem) {
+  .kz-quadro-do-jogo--na-frente {
+    position: fixed;
+    inset: 0;
+    height: 100dvh;
+  }
+}
 .kz-atras-da-janela {
   position: fixed;
   inset: 0;
   z-index: 59;
-  background: var(--kz-janela-veu);
+  background: var(--kz-painel-veu);
 }
 
 @layer components {

@@ -11,6 +11,7 @@ import {
   IconRefresh,
   IconStop,
   IconWindow,
+  Menu,
 } from '#ui'
 import type { ProLayoutTier } from '../../../components/layout/layoutBreakpoints'
 import { RodarEParar } from '../../../components/layout/topbar/RodarEParar'
@@ -89,7 +90,40 @@ export function ProStage({
         className="sz-pro-stage sz-jogo flex h-full min-h-0 flex-col"
       >
         <CabecalhoDoJogo subject={subject} mudou={stale} cheia={tela.active} onCheia={alternarTela}>
-          {phone ? null : (
+          {phone ? null : compact ? (
+            <Menu
+              trigger={<Desenho icone={Columns2} />}
+              label={t('pro.layout.label')}
+              triggerClassName="sz-code-btn"
+              sections={[
+                {
+                  id: 'layout',
+                  items: segment.map(({ id, key, icone }) => ({
+                    id,
+                    label: t(key),
+                    icon: <Desenho icone={icone} />,
+                    active: layout === id,
+                    onSelect: () => onArrange(id),
+                  })),
+                },
+                ...(canReload
+                  ? [
+                      {
+                        id: 'preview',
+                        items: [
+                          {
+                            id: 'reload',
+                            label: t('run.reload'),
+                            icon: <Desenho icone={RefreshCw} />,
+                            onSelect: atualizar,
+                          },
+                        ],
+                      },
+                    ]
+                  : []),
+              ]}
+            />
+          ) : (
             <fieldset className="sz-modos kz-abas sz-arrumar">
               <legend className="sr-only">{t('pro.layout.label')}</legend>
               {segment.map(({ id, key, icone }) => (
@@ -106,7 +140,7 @@ export function ProStage({
               ))}
             </fieldset>
           )}
-          {canReload ? (
+          {canReload && (phone || !compact) ? (
             <BotaoDeDesenho menor icone={RefreshCw} rotulo={t('run.reload')} onClick={atualizar} />
           ) : null}
         </CabecalhoDoJogo>

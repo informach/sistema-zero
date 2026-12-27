@@ -44,6 +44,12 @@ export async function readFreeToolAccessFactsOn(
       selection.catalogAudience,
     )
   let observed: EntitlementState[] = []
+  const legacyProfile =
+    selection.catalogAudience === 'kids' &&
+    context.identity.kind === 'learner_profile' &&
+    !context.requiresProfileAllocation
+      ? context.identity.profileId
+      : undefined
   const access =
     payer === null
       ? null
@@ -59,7 +65,7 @@ export async function readFreeToolAccessFactsOn(
             },
           },
           () => new Date(window.assertCurrent()),
-        ).executeQualified(payer, [ref])
+        ).executeQualified(payer, [ref], legacyProfile)
   window.assertCurrent()
   let licenseOwned =
     commercialExempt ||

@@ -6,7 +6,9 @@
     {
       "profile": "faisca",
       "slug": "educacao-financeira-faisca",
-      "title": "Educação financeira • Faísca: Dinheiro nas pequenas escolhas",
+      "title": "Dinheiro nas pequenas escolhas",
+      "subtitle": "Faça compras com fichas, compare preços e guarde um pouco para depois.",
+      "description": "O que dá para comprar com as fichas que você tem? Acompanhe a Helena e o Zappy para comparar preços, fazer escolhas e descobrir como guardar para depois. Em cada aula, assista a dois vídeos e brinque na tela. Você pode ouvir as instruções sem precisar ler.",
       "folder": "docs/aulas-interativas/faisca/educacao-financeira/nativo",
       "audience": "kids",
       "learner": "child",
@@ -122,7 +124,9 @@
     {
       "profile": "explorador",
       "slug": "educacao-financeira-explorador",
-      "title": "Educação financeira • Explorador: Descobrindo o dinheiro",
+      "title": "Descobrindo o dinheiro",
+      "subtitle": "Confira o troco, compare preços e descubra por que o dinheiro guardado pode crescer.",
+      "description": "O pão custa 6 reais, e você paga com uma nota de 10. Quanto volta de troco? Comece pelas moedas e pelas cédulas e descubra como funcionam o Pix, os descontos, os juros, a poupança e a bolsa. Em cada aula, assista aos vídeos e pratique na tela. Você pode ouvir as instruções. No 3º ano, o curso também prepara para a OLITEF, a olimpíada de educação financeira.",
       "folder": "docs/aulas-interativas/explorador/educacao-financeira/nativo",
       "audience": "kids",
       "learner": "child",
@@ -491,7 +495,9 @@
     {
       "profile": "construtor",
       "slug": "educacao-financeira-construtor",
-      "title": "Educação financeira • Construtor: Planejar, comparar e cuidar",
+      "title": "Planejar, comparar e cuidar",
+      "subtitle": "Anote o que entra e o que sai, confira os descontos e planeje suas compras.",
+      "description": "A loja dá 10% de desconto e, na outra semana, mais 10%. No fim, são 20%? Faça as contas e descubra. Aprenda a planejar uma compra, a entender juros e parcelas e a conhecer a poupança, os títulos e a bolsa. Em cada aula, assista a dois vídeos e pratique na tela. O curso também prepara para a OLITEF, a olimpíada de educação financeira.",
       "folder": "docs/aulas-interativas/construtor/educacao-financeira/nativo",
       "audience": "kids",
       "learner": "child",
@@ -726,7 +732,9 @@
     {
       "profile": "inventor",
       "slug": "educacao-financeira-inventor",
-      "title": "Educação financeira • Inventor: Entendendo as escolhas financeiras",
+      "title": "Entendendo as escolhas financeiras",
+      "subtitle": "Confira promoções, entenda parcelas e juros e saiba o que perguntar antes de decidir.",
+      "description": "O anúncio diz “só hoje!”, e o relógio está piscando. Mas qual loja é mais barata com o frete na conta? Compare ofertas, veja para onde vai cada parte da prestação e entenda as notícias sobre juros e preços. Depois, conheça a renda fixa, as ações e os fundos. Em cada aula, assista a dois vídeos e pratique na tela. O curso também prepara para a OLITEF, a olimpíada de educação financeira.",
       "folder": "docs/aulas-interativas/inventor/educacao-financeira/nativo",
       "audience": "kids",
       "learner": "child",
@@ -961,7 +969,9 @@
     {
       "profile": "arquiteto",
       "slug": "educacao-financeira-arquiteto",
-      "title": "Educação financeira • Arquiteto: Analisando dinheiro e investimentos",
+      "title": "Analisando dinheiro e investimentos",
+      "subtitle": "Compare poupança, títulos e ações pelo risco, pelo prazo e pelo que sobra de verdade.",
+      "description": "O seu dinheiro rendeu, mas o preço do que você queria também subiu. Você ganhou ou não? Calcule juros e inflação, compare investimentos pelo risco e pelo prazo e confira o que sobra depois das taxas. Em cada aula, assista a dois vídeos e pratique na tela. O curso também prepara para a OLITEF, a olimpíada de educação financeira.",
       "folder": "docs/aulas-interativas/arquiteto/educacao-financeira/nativo",
       "audience": "kids",
       "learner": "child",
@@ -1213,7 +1223,9 @@
     {
       "profile": "visionario",
       "slug": "educacao-financeira-visionario",
-      "title": "Educação financeira • Visionário: Decidir com números e contexto",
+      "title": "Decidir com números e contexto",
+      "subtitle": "Calcule os juros, entenda as notícias da economia e decida sem se deixar pressionar.",
+      "description": "Receber R$ 700 hoje ou R$ 960 ao longo de dois anos: qual proposta vale mais? Aprenda a comparar valores em datas diferentes, a ler as notícias sobre juros e inflação e a analisar títulos do Tesouro, ações e fundos. Em cada aula, assista a dois vídeos e pratique na tela. O curso também prepara para a OLITEF, a olimpíada de educação financeira.",
       "folder": "docs/aulas-interativas/visionario/educacao-financeira/nativo",
       "audience": "kids",
       "learner": "child",
@@ -1465,7 +1477,9 @@
     {
       "profile": "realizador",
       "slug": "educacao-financeira-realizador",
-      "title": "Educação financeira • Realizador: Estudar e resolver problemas financeiros",
+      "title": "Estudar e resolver problemas financeiros",
+      "subtitle": "Organize as contas do mês, compare parcelas e investimentos e confira cada resposta.",
+      "description": "A parcela cabe no mês. Mas quanto a compra custa no total? Organize entradas e saídas, compare o preço à vista com o parcelado e entenda a poupança, os títulos, as ações e os fundos. Em cada aula, assista a dois vídeos e pratique na tela, no seu ritmo. Para quem vai participar da OLITEF, a olimpíada de educação financeira, o curso também prepara para a prova.",
       "folder": "docs/aulas-interativas/realizador/educacao-financeira/nativo",
       "audience": "kids",
       "learner": "child",
@@ -1717,7 +1731,9 @@
     {
       "profile": "realizador-responsaveis",
       "slug": "educacao-financeira-realizador-responsaveis",
-      "title": "Educação financeira • Acompanhar a aprendizagem financeira",
+      "title": "Acompanhar a aprendizagem financeira",
+      "subtitle": "Entenda o seu dinheiro e converse sobre ele em casa, do jeito de cada idade.",
+      "description": "A mesada acabou no sábado. Na quarta, veio o pedido: “só dessa vez, me dá o dinheiro do brinquedo?”. O que você responde? Nas 14 primeiras aulas, organize o seu próprio dinheiro: orçamento, parcelas, juros e investimentos, com uma ideia para levar para casa em cada aula. Nas seis últimas, veja como lidar com mesada, pedidos no mercado, compras em jogos e promessas de ganho fácil. No fim, faça um simulado.",
       "folder": "docs/aulas-interativas/pais/educacao-financeira/nativo",
       "audience": "kids",
       "learner": "parents",
@@ -2184,7 +2200,9 @@
     {
       "profile": "realizador-educadores",
       "slug": "educacao-financeira-realizador-educadores",
-      "title": "Educação financeira • Ensinar educação financeira",
+      "title": "Ensinar educação financeira",
+      "subtitle": "Planeje aulas sobre dinheiro para cada idade, sem expor a vida de nenhuma família.",
+      "description": "A turma copiou a fórmula do quadro e acertou a lista inteira. Na prova, quase todo mundo errou. O que faltou? Nas 14 primeiras aulas, revise orçamento, juros, inflação e investimentos, com uma ideia para levar para a sala em cada aula. Nas seis últimas, aprenda a planejar, a adaptar para cada idade, a criar problemas, a dar pistas sem entregar a resposta e a avaliar. O curso também ajuda a preparar a turma para a OLITEF, a olimpíada de educação financeira. No fim, faça um simulado.",
       "folder": "docs/aulas-interativas/professores/educacao-financeira/nativo",
       "audience": "adult",
       "learner": "child",
@@ -2968,7 +2986,7 @@
     {
       "key": "educacao-financeira-faisca",
       "profile": "faisca",
-      "title": "Educação financeira • Faísca: Dinheiro nas pequenas escolhas",
+      "title": "Educação Financeira",
       "audience": "kids",
       "ageBand": "faisca",
       "items": [
@@ -2997,7 +3015,7 @@
     {
       "key": "educacao-financeira-explorador",
       "profile": "explorador",
-      "title": "Educação financeira • Explorador: Descobrindo o dinheiro",
+      "title": "Educação Financeira",
       "audience": "kids",
       "ageBand": "explorador",
       "items": [
@@ -3026,7 +3044,7 @@
     {
       "key": "educacao-financeira-construtor",
       "profile": "construtor",
-      "title": "Educação financeira • Construtor: Planejar, comparar e cuidar",
+      "title": "Educação Financeira",
       "audience": "kids",
       "ageBand": "construtor",
       "items": [
@@ -3055,7 +3073,7 @@
     {
       "key": "educacao-financeira-inventor",
       "profile": "inventor",
-      "title": "Educação financeira • Inventor: Entendendo as escolhas financeiras",
+      "title": "Educação Financeira",
       "audience": "kids",
       "ageBand": "inventor",
       "items": [
@@ -3084,7 +3102,7 @@
     {
       "key": "educacao-financeira-arquiteto",
       "profile": "arquiteto",
-      "title": "Educação financeira • Arquiteto: Analisando dinheiro e investimentos",
+      "title": "Educação Financeira",
       "audience": "kids",
       "ageBand": "arquiteto",
       "items": [
@@ -3113,7 +3131,7 @@
     {
       "key": "educacao-financeira-visionario",
       "profile": "visionario",
-      "title": "Educação financeira • Visionário: Decidir com números e contexto",
+      "title": "Educação Financeira",
       "audience": "kids",
       "ageBand": "visionario",
       "items": [
@@ -3142,7 +3160,7 @@
     {
       "key": "educacao-financeira-realizador",
       "profile": "realizador",
-      "title": "Educação financeira • Realizador: Estudar e resolver problemas financeiros",
+      "title": "Educação Financeira",
       "audience": "kids",
       "ageBand": "realizador",
       "items": [
@@ -3171,7 +3189,7 @@
     {
       "key": "educacao-financeira-realizador-responsaveis",
       "profile": "realizador-responsaveis",
-      "title": "Educação financeira • Acompanhar a aprendizagem financeira",
+      "title": "Educação Financeira · Pais e responsáveis",
       "audience": "adult",
       "ageBand": null,
       "items": [
@@ -3196,7 +3214,7 @@
     {
       "key": "educacao-financeira-realizador-educadores",
       "profile": "realizador-educadores",
-      "title": "Educação financeira • Ensinar educação financeira",
+      "title": "Educação Financeira · Professores e educadores",
       "audience": "adult",
       "ageBand": null,
       "items": [

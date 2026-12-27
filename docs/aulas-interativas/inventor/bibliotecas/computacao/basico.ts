@@ -182,7 +182,7 @@ const manifest = ActivityManifestSchema.parse({
   contentVersion: 1,
   library: {
     slug: key,
-    title: 'Computação • Inventor • Básico',
+    title: 'Computação · Inventor · Básico',
     description:
       'Rali Lunar para 11 e 12 anos. Programe e depure um placar, reconstrua uma foto enviada em pacotes e teste ideias com colegas simulados.',
     curriculumFramework: 'BNCC',

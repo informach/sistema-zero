@@ -43,7 +43,8 @@ export function AdultoDoJogo({
     : []
   const itens: LinhaDoAdulto[] = [
     {
-      titulo: 'O que se aprende',
+      titulo:
+        parada?.trail.perfil === 'explorador' ? 'O que se aprende' : 'O que a criança aprende',
       texto: `${treina}.${pagina ? ` ${emCasa}` : ''}`,
       icone: Target,
       cor: 'roxo',

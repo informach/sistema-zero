@@ -1,10 +1,10 @@
 # Educação financeira • Ensinar educação financeira
 
-**Título do curso:** Educação financeira • Ensinar educação financeira
+**Título do curso:** Ensinar educação financeira
 
-**Descrição curta:** Aprender educação financeira com explicações em vídeo e prática progressiva.
+**Descrição curta:** Planeje aulas sobre dinheiro para cada idade, sem expor a vida de nenhuma família.
 
-**Descrição longa:** Base comum até o Ensino Médio e formação específica do papel.
+**Descrição longa:** A turma copiou a fórmula do quadro e acertou a lista inteira. Na prova, quase todo mundo errou. O que faltou? Nas 14 primeiras aulas, revise orçamento, juros, inflação e investimentos, com uma ideia para levar para a sala em cada aula. Nas seis últimas, aprenda a planejar, a adaptar para cada idade, a criar problemas, a dar pistas sem entregar a resposta e a avaliar. O curso também ajuda a preparar a turma para a OLITEF, a olimpíada de educação financeira. No fim, faça um simulado.
 
 ## Módulo 1 · Fundamentos de educação financeira
 

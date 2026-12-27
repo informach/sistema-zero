@@ -4,9 +4,13 @@
 
 **Descrição curta:** Aprofunde suas estratégias e aprenda a construir soluções e demonstrações.
 
-**Descrição longa:** OBMEP 3; Canguru J no 1º–2º anos e S no 3º ano. Generalizar, demonstrar, escolher um método econômico e transferir para situações inéditas. Todo o conteúdo necessário é ensinado nos vídeos; a apostila é apoio opcional.
+**Descrição longa:** O padrão funcionou nas cinco primeiras vezes. Como ter certeza de que funciona sempre? Aprenda a construir demonstrações e a resolver problemas de funções, geometria, contagem e chances. Em cada aula, assista aos vídeos e pratique na tela. O curso também prepara para a OBMEP e para o Canguru de Matemática.
 
 **Para quem:** Visionário, 15–17 anos.
+
+**Provas (só para a equipe):** OBMEP 3; Canguru J no 1º–2º anos e S no 3º ano.
+
+**O que observar (só para a equipe):** Generalizar, demonstrar, escolher um método econômico e transferir para situações inéditas.
 
 ## Módulo 1 · Contar, comparar e transformar quantidades
 

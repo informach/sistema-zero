@@ -48,6 +48,39 @@ const rules = {
   compilerVersion: MULTIPLAYER_COMPILER_VERSION,
 }
 const compiled = { ...configuration, rules, rulesHash: manifest.rulesHash, manifest }
+/** A troca de motor (versão 2) da configuração da fixture para o outro motor 2D JavaScript. */
+const target = { ...configuration.engine, engineId: 'game-2d-advanced' }
+const emptyIds = {
+  entities: [],
+  instances: [],
+  actions: [],
+  globals: [],
+  objectives: [],
+  phases: [],
+  teams: [],
+  assets: [],
+}
+const switched = {
+  version: 2,
+  minimumPlayers: configuration.minimumPlayers,
+  engine: target,
+  engineSwitch: {
+    version: 1,
+    from: configuration.engine,
+    to: target,
+    ids: {
+      ...emptyIds,
+      slots: [
+        [1, 1],
+        [2, 2],
+        [3, 3],
+        [4, 4],
+      ],
+    },
+    removed: emptyIds,
+    previous: compiled,
+  },
+}
 const parses = (multiplayer: unknown) =>
   StudioProjectDocumentSchema.safeParse({ ...document, multiplayer }).success
 
@@ -113,6 +146,89 @@ describe('registro Multiplayer no documento v3', () => {
   })
 })
 
+describe('a troca de motor (versão 2 do registro)', () => {
+  const swap = (change: Record<string, unknown>) => ({
+    ...switched,
+    engineSwitch: { ...switched.engineSwitch, ...change },
+  })
+
+  test('aceita o mapa coerente, com o anterior guardado ou já desfeito, e a versão 1 continua igual', () => {
+    const { previous: _previous, ...undone } = switched.engineSwitch
+    // O anterior pode ser ele mesmo uma troca, sem o anterior dele.
+    const nestedOk = swap({
+      previous: {
+        ...switched,
+        engine: configuration.engine,
+        engineSwitch: { ...undone, from: target, to: configuration.engine },
+      },
+    })
+    const nested = swap({
+      previous: {
+        ...switched,
+        engine: configuration.engine,
+        engineSwitch: { ...switched.engineSwitch, from: target, to: configuration.engine },
+      },
+    })
+    for (const record of [
+      switched,
+      nestedOk,
+      swap({ ids: { ...switched.engineSwitch.ids, entities: [['heroi', 'heroi']] } }),
+      swap({ removed: { ...emptyIds, entities: ['aventura-moeda'], instances: [7] } }),
+      { ...switched, engineSwitch: undone },
+    ]) {
+      const parsed = StudioProjectDocumentSchema.parse({ ...document, multiplayer: record })
+      expect(parsed.multiplayer).toEqual(record as never)
+    }
+    // O anterior de um anterior não existe: um passo só de desfazer.
+    expect(parses(nested)).toBe(false)
+    expect(studioProjectMultiplayerIssue({ multiplayer: nested })).toEqual({
+      code: 'invalid-document',
+      path: '$.multiplayer.engineSwitch.previous.engineSwitch.previous',
+    })
+    expect(studioProjectMultiplayerIssue({ multiplayer: switched })).toBeNull()
+    expect(
+      StudioProjectDocumentSchema.parse({ ...document, multiplayer: compiled }).multiplayer,
+    ).toEqual(compiled as never)
+  })
+
+  test('recusa a troca incoerente ou com dado que não pertence a ela', () => {
+    const python = { engineId: 'python-turtle', language: 'python', engineVersion: '1.0.0' }
+    for (const record of [
+      { ...switched, engineSwitch: undefined },
+      { ...configuration, engineSwitch: switched.engineSwitch },
+      { ...switched, version: 1 },
+      swap({ to: configuration.engine }),
+      swap({ from: target }),
+      swap({ from: python, previous: { ...configuration, engine: python } }),
+      swap({ previous: { ...compiled, engine: target, manifest: undefined } }),
+      swap({
+        previous: { ...configuration, minimumPlayers: configuration.minimumPlayers === 4 ? 2 : 4 },
+      }),
+      swap({
+        ids: {
+          ...switched.engineSwitch.ids,
+          entities: [
+            ['heroi', 'heroi'],
+            ['heroi', 'heroi'],
+          ],
+        },
+      }),
+      swap({ ids: { ...switched.engineSwitch.ids, entities: [['heroi', 'Herói']] } }),
+      swap({ ids: { ...switched.engineSwitch.ids, slots: [[1, 2]] } }),
+      swap({
+        ids: { ...switched.engineSwitch.ids, entities: [['heroi', 'heroi']] },
+        removed: { ...emptyIds, entities: ['heroi'] },
+      }),
+      swap({ removed: { ...emptyIds, entities: ['moeda', 'moeda'] } }),
+      swap({ version: 2 }),
+      swap({ accountId: 'conta' }),
+      swap({ ids: { ...switched.engineSwitch.ids, roomId: [] } }),
+      { ...switched, inviteToken: 'segredo' },
+    ])
+      expect(parses(record), JSON.stringify(record).slice(0, 200)).toBe(false)
+  })
+})
+
 describe('versões do registro', () => {
   const issue = (multiplayer: unknown) => studioProjectMultiplayerIssue({ multiplayer })
 
@@ -127,7 +243,25 @@ describe('versões do registro', () => {
 
   test('cada versão mais nova é formato futuro, mesmo com outra parte inválida', () => {
     for (const [record, path] of [
-      [{ version: 2, formatoNovo: true }, '$.multiplayer.version'],
+      [{ version: 3, formatoNovo: true }, '$.multiplayer.version'],
+      [
+        { ...switched, engineSwitch: { ...switched.engineSwitch, version: 2 } },
+        '$.multiplayer.engineSwitch.version',
+      ],
+      [
+        {
+          ...switched,
+          engineSwitch: {
+            ...switched.engineSwitch,
+            previous: { ...compiled, rules: { ...rules, abiVersion: 2 } },
+          },
+        },
+        '$.multiplayer.engineSwitch.previous.rules.abiVersion',
+      ],
+      [
+        { ...switched, engineSwitch: { ...switched.engineSwitch, previous: { version: 3 } } },
+        '$.multiplayer.engineSwitch.previous.version',
+      ],
       [
         { ...compiled, manifest: { ...manifest, formatVersion: 2 } },
         '$.multiplayer.manifest.formatVersion',

@@ -69,6 +69,8 @@ export function AulaExpAno({
   onSay,
 }: ExploradorGameProps<'aula_exp_ano'>) {
   const { quadro, cartas } = config
+  const precos =
+    quadro.tipo === 'separar' && cartas?.length === 3 && cartas.every((c) => /^\d+ reais$/.test(c))
   const feito = marks.has('concluida')
   const segunda =
     Boolean(cartas) &&
@@ -111,13 +113,13 @@ export function AulaExpAno({
                 style={{
                   ...BALOO,
                   lineHeight: 1.1,
-                  minWidth: 130,
-                  minHeight: 84,
+                  minWidth: precos ? 76 : 130,
+                  minHeight: precos ? 67 : 84,
                   maxWidth: 280,
-                  padding: '10px 20px',
+                  padding: precos ? '7px' : '10px 20px',
                   border: 0,
                   borderRadius: 24,
-                  fontSize: texto.length > 14 ? 24 : 34,
+                  fontSize: precos ? 20 : texto.length > 14 ? 24 : 34,
                   cursor: 'pointer',
                   color: COR.tinta,
                   background: boa

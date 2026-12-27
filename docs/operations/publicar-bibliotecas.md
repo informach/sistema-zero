@@ -14,6 +14,16 @@ leva só as telas: **texto e questão novos aparecem depois de importar e public
 3. O Admin da staging está aberto e logado no Chrome com a extensão do Claude. A senha é digitada pela
    pessoa, nunca pelo agente.
 
+## O nome da biblioteca
+
+São dois, e cada um tem o seu lugar (decisão de 27/12/2026):
+
+- **Título interno** (`library.title`, só a equipe lê): `Matéria · Faixa · Nível`, sempre com o ponto do
+  meio. O nível é Básico, Intermediário, Avançado, Desafio final (Faísca) ou Simulado final. Exemplo:
+  "Computação · Explorador · Básico". As provas reservadas seguem com "Avaliação reservada · …".
+- **Nome que a criança lê** (`library.learner`): o próprio, como "O Dia da Feira", em
+  `packages/core/src/activity-library/learner-names.ts`.
+
 ## Como publicar muitas de uma vez
 
 São milhares de atividades, e o gateway aceita 20 publicações por minuto: conte umas 3 horas e meia para

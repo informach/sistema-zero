@@ -154,7 +154,7 @@ for (const [nivel, lib] of Object.entries(levels)) {
     contentVersion: 1,
     library: {
       slug: key,
-      title: 'Computação • Realizador • ' + lib.level,
+      title: 'Computação · Realizador · ' + lib.level,
       description: lib.title + '. ' + lib.goal,
       curriculumFramework: 'BNCC',
       learner: libraryLearnerName(key),

@@ -47,7 +47,7 @@ bun $A/questoes.ts explorador 9-16   # as perguntas sem o gabarito, para outra p
 
 Depois de imprimir, olhe todas as páginas. A conferência automática pega texto fora da página, desenho pequeno e linha sobre texto, mas não pega um desenho errado.
 
-O que a leitura das aulas mostrou de errado ou confuso nas falas, faixa por faixa, está em [REVISAR-NOS-ROTEIROS.md](REVISAR-NOS-ROTEIROS.md). A apostila já está certa nesses pontos; a fala ainda não mudou.
+O que a leitura das aulas mostrou de errado ou confuso nas falas, faixa por faixa, está em [REVISAR-NOS-ROTEIROS.md](REVISAR-NOS-ROTEIROS.md). Os erros foram corrigidos em 27/12/2026; a lista guarda o que ainda pede revisão.
 
 **Regras das provas citadas nas apostilas** (consulta em 25/12/2026, nos sites oficiais; o regulamento de 2027 não apareceu em nenhum dos dois). Quando sair um regulamento novo, confira estes números e troque o ano no texto das aulas 7 (família) e 6 (quem ensina):
 

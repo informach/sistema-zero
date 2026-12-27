@@ -3,7 +3,7 @@ from pathlib import Path
 import json
 import re
 import copy
-from linguagem import COURSE_INTROS
+from linguagem import COURSE_DESCRICOES, COURSE_INTROS
 
 ROOT = Path(__file__).resolve().parents[4]
 COMMON = ROOT / 'docs/aulas-interativas-tecnico/matematica-olimpica'
@@ -49,7 +49,7 @@ def prepare():
             'learner': 'parents' if course['band'] == 'pais' else 'child',
             'ageBand': None if mediation else course['band'], 'modules': modules,
             'subtitle': COURSE_INTROS[course['band']],
-            'description': course['provas'] + ' ' + COURSE_INTROS[course['band']] + ' Os vídeos estão em produção. Em staging, você já pode conferir a organização e os materiais preparados.',
+            'description': COURSE_DESCRICOES[course['band']],
         })
         for kind in ('bibliotecas', 'simulados', 'desafios'):
             pasta = folder.parent / 'bibliotecas/matematica-olimpica' if kind == 'bibliotecas' else folder / kind
@@ -120,7 +120,8 @@ def prepare():
                 if not any(item['slug'] == slug for item in items):
                     items.append({'kind': 'library', 'slug': slug})
         tracks.append({
-            'key': course['slug'], 'name': f"Matemática · {next(c['nome'] for c in read(COMMON / 'catalogo-cursos.json') if c['band'] == profile)}",
+            # A faixa é um campo da trilha (`ageBand`) e não entra no nome.
+            'key': course['slug'], 'name': 'Matemática' if course['ageBand'] else f"Matemática · {next(c['nome'] for c in read(COMMON / 'catalogo-cursos.json') if c['band'] == profile)}",
             'ageBand': course['ageBand'], 'audience': 'adult' if profile in ('pais', 'professores') else 'kids',
             'areaSlug': 'matematica' if course['ageBand'] else None, 'items': items,
         })

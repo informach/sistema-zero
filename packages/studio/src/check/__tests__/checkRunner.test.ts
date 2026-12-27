@@ -20,11 +20,19 @@ import { fileURLToPath } from 'node:url'
 import {
   type ExecutionObjectiveRequest,
   type ExecutionObservation,
+  isLearningManifest,
   judgeExecutionObservation,
+  validateLessonSections,
 } from '@sistemazero/core/learning'
+import {
+  prepareStudioSectionObjectives,
+  studioSectionCompletionIssues,
+} from '../../blockly/projectCheckAuthoring'
 import { createEmptyProject } from '../../core/project'
 import { generateProjectFiles } from '../../generators/project'
+import { SZIRV2Schema } from '../../ir/schema'
 import { platformerExample } from '../../official-extensions/game-2d/examples/foundations'
+import { buildProjectFromIR } from '../../projects/projectFromIR'
 import { createCheckScope, prepareClassicCheckDocument } from '../serverCheck'
 
 const RUNNER = resolve(import.meta.dir, '../../../../studio-runtime/runtime/check-objectives.mjs')
@@ -311,5 +319,78 @@ describe.skipIf(!available)('o executor roda o jogo e confere', () => {
         expect(result[id]?.passed).toBe(true)
       expect(result.incorrect?.passed).toBe(false)
     }, 120_000)
+  }
+})
+describe('Computação · prática opcional de cada faixa na aula', () => {
+  for (const [faixa, numero, nome] of [
+    ['arquiteto', 4, 'visitante'],
+    ['visionario', 1, 'alerta'],
+    ['realizador', 3, 'pedido'],
+  ] as const) {
+    const arquivo = resolve(
+      import.meta.dir,
+      `../../../../../docs/aulas-interativas/${faixa}/computacao/nativo/aula-${numero}.manifesto.json`,
+    )
+    function pratica() {
+      const aula: unknown = JSON.parse(readFileSync(arquivo, 'utf8'))
+      if (!isLearningManifest(aula)) throw new Error('Manifesto inválido')
+      const partes = aula.sections.map((s) => ({
+        ...s,
+        id: s.key,
+        blockIds: s.blockKeys,
+        workspaceBlockId: s.workspaceKey,
+      }))
+      const blocos = aula.blocks.map((b) => {
+        const content = 'content' in b ? b.content : { kind: 'video' as const }
+        return { id: b.key, kind: content.kind, content }
+      })
+      expect(validateLessonSections(partes, blocos)).toBeNull()
+      expect(studioSectionCompletionIssues(partes, blocos)).toEqual([])
+      const parte = partes[1]
+      const mesa = blocos.find((b) => b.id === parte?.workspaceBlockId)?.content
+      if (mesa?.kind !== 'studio') throw new Error('Estúdio ausente')
+      expect(mesa.purpose).toBe('experiment')
+      expect(parte?.blockIds).toEqual(['fala-crie', 'video-2', 'crie'])
+      expect(partes.map((s) => s.completion?.blockIds)).toEqual([
+        ['video-1'],
+        ['video-2'],
+        ['faca-voce'],
+      ])
+      const checks = (parte?.completion?.projectChecks ?? []).filter(
+        (c) => c.programmingLanguage !== 'python',
+      )
+      expect(checks.map((o) => o.optional)).toEqual([true, true, true])
+      const projeto = mesa.initialProject
+      if (!projeto || typeof projeto !== 'object' || !('ir' in projeto))
+        throw new Error('Projeto ausente')
+      return { projeto, checks, ir: SZIRV2Schema.parse(projeto.ir) }
+    }
+    test(`${faixa} mantém os vídeos e a prática obrigatória`, () => {
+      pratica()
+    })
+    test.skipIf(!available)(
+      `${faixa} identifica o caso pendente e aceita a correção`,
+      async () => {
+        const { projeto, checks, ir } = pratica()
+        const funcao = ir.behavior.start.find((s) => s.type === 'funcDecl' && s.name === nome)
+        const regra = funcao?.type === 'funcDecl' ? funcao.body[0] : undefined
+        if (regra?.type !== 'if' || regra.cond.type !== 'binop') throw new Error('Regra ausente')
+        if (faixa === 'arquiteto') {
+          const som = regra.else?.[0]
+          if (som?.type !== 'if') throw new Error('Pergunta sobre o som ausente')
+          som.else = [{ type: 'return', value: { type: 'str', value: 'Bancada' } }]
+        } else {
+          regra.cond.op = faixa === 'visionario' ? '<' : '>'
+        }
+        const conferir = async (trabalho: unknown) => {
+          const { executionChecks } = prepareStudioSectionObjectives(checks, trabalho, projeto)
+          const resultados = await check(trabalho, executionChecks)
+          return checks.map((c) => resultados[c.id]?.passed)
+        }
+        expect(await conferir(projeto)).toEqual([true, true, false])
+        expect(await conferir(buildProjectFromIR(nome, ir))).toEqual([true, true, true])
+      },
+      180_000,
+    )
   }
 })

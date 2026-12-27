@@ -12,7 +12,7 @@ import { useState } from 'react'
 import { ChamarAdulto } from '../moldura/chamar-adulto'
 import { useCrianca, useFaixa, useJovem } from '../moldura/faixa'
 import { Familia } from '../moldura/familia'
-import { CampoComFala } from './campo-com-fala'
+import { useCampoComFala } from './campo-com-fala'
 import { comoOpcoes, QUEM_INCOMODOU, QUEM_PERGUNTA, type RespostaComFigura } from './respostas'
 import type { EstadoDoEspaco } from './tipos'
 
@@ -118,6 +118,16 @@ function ContarComFigura({
   const [conto, setConto] = useState('')
   const [falando, setFalando] = useState(false)
 
+  const { campo, falar } = useCampoComFala({
+    rotulo: 'Conte do seu jeito, se quiser',
+    linhas: 2,
+    valor: conto,
+    onMudar: setConto,
+    onOcupado: setFalando,
+    viewerId,
+    voz: !faisca && voz,
+    desligado: travado,
+  })
   const motivos = faisca ? QUEM_INCOMODOU : DO_EXPLORADOR
   const escolhido = motivos.find(({ id }) => id === motivo)
   const titulo = faisca ? 'Que bom que você veio contar' : 'O que incomodou você?'
@@ -145,6 +155,7 @@ function ContarComFigura({
       presa={ocupado}
       acoes={
         <>
+          {falar}
           <Botao
             papel={falhou ? 'denovo' : 'terminar'}
             icone={falhou ? undefined : Send}
@@ -176,20 +187,7 @@ function ContarComFigura({
         emLinha={!faisca}
         className={faisca ? 'w-full grid-cols-2 sm:grid-cols-4' : 'w-full'}
       />
-      {faisca ? (
-        <p className="kz-janela__frase w-full text-center">{frase}</p>
-      ) : (
-        <CampoComFala
-          rotulo="Conte do seu jeito, se quiser"
-          linhas={2}
-          valor={conto}
-          onMudar={setConto}
-          onOcupado={setFalando}
-          viewerId={viewerId}
-          voz={voz}
-          desligado={travado}
-        />
-      )}
+      {faisca ? <p className="kz-janela__frase w-full text-center">{frase}</p> : campo}
     </Janela>
   )
 }

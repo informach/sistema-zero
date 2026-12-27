@@ -30,7 +30,7 @@
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
-                "prompt": "38 mais 25. Há 13 unidades juntas. Troque 10 delas por 1 dezena.",
+                "prompt": "38 mais 25. Troque 10 das 13 unidades por 1 dezena. Depois toque em Conferir.",
                 "hints": [
                   "Toque em Trocar 10, embaixo das unidades.",
                   "Agora leia as dezenas e as unidades da conta."
@@ -70,9 +70,9 @@
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
-                "prompt": "De 52, tire 27. Abra 1 dezena para poder tirar 7 unidades.",
+                "prompt": "52 menos 27. Abra 1 dezena. Use o menos para tirar 7 unidades e 2 dezenas.",
                 "hints": [
-                  "Toque em Abrir 1 nas dezenas. Depois tire 7 unidades e 2 dezenas.",
+                  "Toque em Abrir 1. Tire uma peça por toque no menos. Se tirar demais, use o mais.",
                   "Para conferir, junte de novo o que ficou e o que saiu."
                 ],
                 "config": {
@@ -110,7 +110,7 @@
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
-                "prompt": "Invente um problema de compra para a conta 45 menos 18.",
+                "prompt": "Monte uma história de compra para 45 menos 18. Escolha um pedaço por vez.",
                 "hints": [
                   "O número maior vem primeiro: é o dinheiro que a pessoa tinha.",
                   "Quem compra gasta, e o dinheiro diminui."
@@ -159,7 +159,7 @@
                   "mechanic": "aula_exp_ano",
                   "porItem": [
                     "",
-                    "Com 18 reais, não dá para tirar 45.",
+                    "A história começa com o valor que vem antes do menos.",
                     "Quem vende recebe dinheiro. A conta é de menos.",
                     "",
                     "O preço é o número que vem depois do menos.",

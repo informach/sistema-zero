@@ -431,7 +431,7 @@ export function createFaiscaFinancasAvancadoManifest() {
     contentVersion: 3,
     library: {
       slug: key,
-      title: 'Educação financeira • Faísca • Avançado',
+      title: 'Educação financeira · Faísca · Avançado',
       description:
         'Moedinhas e planos. Compare compras, prazos e combinados em oito paradas e um baú, com três rodadas por jogo.',
       curriculumFramework: null,

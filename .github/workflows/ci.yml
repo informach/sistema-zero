@@ -1507,6 +1507,7 @@ jobs:
         if: matrix.parte == 3
         run: |
           node packages/community-kids/tests/explorador-bibliotecas-browser.mjs
+          node packages/community-kids/tests/desafio-final-browser.mjs
           node packages/community-kids/tests/criar-browser.mjs
           node packages/community-kids/tests/galerias-browser.mjs
           node packages/community-kids/tests/ajuda-ao-lado-browser.mjs

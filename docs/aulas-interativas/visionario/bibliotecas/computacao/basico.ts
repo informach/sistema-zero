@@ -189,7 +189,7 @@ const manifest = ActivityManifestSchema.parse({
   contentVersion: 1,
   library: {
     slug: key,
-    title: 'Computação • Visionário • Básico',
+    title: 'Computação · Visionário · Básico',
     description:
       'Festival em Dados para 15 a 17 anos. Modele uma fila, teste programas, confronte fontes e produza um infográfico sobre o festival.',
     curriculumFramework: 'BNCC',

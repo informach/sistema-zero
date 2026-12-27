@@ -5,7 +5,7 @@ import { VoiceInputButton } from '@sistemazero/member-shell/components/voice-inp
 import { useId } from 'react'
 
 /** Contar com as próprias palavras, escrevendo ou, quando a família liga a voz, falando. */
-export function CampoComFala({
+export function useCampoComFala({
   rotulo,
   valor,
   onMudar,
@@ -36,8 +36,8 @@ export function CampoComFala({
   desligado?: boolean
 }) {
   const id = useId()
-  return (
-    <>
+  return {
+    campo: (
       <Campo
         className="w-full"
         id={id}
@@ -49,19 +49,30 @@ export function CampoComFala({
         readOnly={desligado}
         onChange={(evento: React.ChangeEvent<HTMLTextAreaElement>) => onMudar(evento.target.value)}
       />
-      {voz ? (
-        <VoiceInputButton
-          teamMessage={paraEquipe}
-          viewerId={viewerId}
-          value={valor}
-          maxLength={maximo}
-          onChange={onMudar}
-          onSpoken={() => onFalou?.()}
-          onBusyChange={onOcupado}
-          textareaId={id}
-          disabled={desligado}
-        />
-      ) : null}
+    ),
+    falar: voz ? (
+      <VoiceInputButton
+        teamMessage={paraEquipe}
+        viewerId={viewerId}
+        value={valor}
+        maxLength={maximo}
+        onChange={onMudar}
+        onSpoken={() => onFalou?.()}
+        onBusyChange={onOcupado}
+        textareaId={id}
+        disabled={desligado}
+      />
+    ) : null,
+  }
+}
+
+/** No formulário comum, Falar fica logo depois da caixa de texto. */
+export function CampoComFala(props: Parameters<typeof useCampoComFala>[0]) {
+  const { campo, falar } = useCampoComFala(props)
+  return (
+    <>
+      {campo}
+      {falar}
     </>
   )
 }

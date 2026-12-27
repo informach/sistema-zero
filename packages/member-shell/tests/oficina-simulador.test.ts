@@ -20,7 +20,9 @@ function cena(n: number, j = 0) {
     '/../../../docs/aulas-interativas/realizador/computacao/nativo/aula-' +
     n +
     '.manifesto.json'
-  const b = JSON.parse(readFileSync(path, 'utf8')).blocks[2].content
+  const b = JSON.parse(readFileSync(path, 'utf8')).blocks.find(
+    (bloco: { key: string }) => bloco.key === 'faca-voce',
+  ).content
   if (!isInteractiveBlock(b) || b.activity.type !== 'faisca-game') throw Error(path)
   const c = b.activity.momentos[j]!.interaction.config
   if (c.mechanic !== 'aula_rl_computacao') throw Error('cena')

@@ -276,3 +276,98 @@
   stroke: var(--kz-grade-blocos);
   stroke-width: 1.7px;
 }
+
+/* Uma aula aberta no tablet conserva a mesma mesa e o histórico ao girar o
+ * aparelho. A paleta vertical criada pelo Blockly também precisa caber nessa
+ * coluna. Em aberturas no celular a paleta já nasce horizontal. */
+.kz-estudio-na-aula [data-sz-toolbox-layout="vertical"] {
+  container: sz-paleta-da-aula / inline-size;
+}
+@container sz-paleta-da-aula (width < 32rem) {
+  .kz-estudio-na-aula [data-sz-kids] [data-sz-toolbox-layout="vertical"] .blocklyToolbox {
+    min-width: 0;
+    max-width: max(6.5rem, 32cqw);
+  }
+  .kz-estudio-na-aula [data-sz-kids] .blocklyToolbox > .blocklyToolboxCategoryGroup {
+    padding-inline: 2px;
+  }
+  .kz-estudio-na-aula
+    [data-sz-kids]
+    .blocklyToolbox
+    .blocklyToolboxCategory[data-sz-gaveta]:not(.sz-cv-gaveta) {
+    flex-direction: column;
+    gap: 4px;
+  }
+  .kz-estudio-na-aula
+    [data-sz-kids]
+    .blocklyToolboxCategory[data-sz-gaveta]:not(.sz-cv-gaveta)::before {
+    order: -2;
+  }
+  .kz-estudio-na-aula
+    [data-sz-kids]
+    .blocklyToolboxCategory[data-sz-gaveta]:not(.sz-cv-gaveta)::after {
+    order: -1;
+    margin: -2.25rem 0 0;
+  }
+  .kz-estudio-na-aula
+    [data-sz-kids]
+    .blocklyToolbox
+    .blocklyToolboxCategory:not(.sz-cv-gaveta)
+    .blocklyToolboxCategoryLabel {
+    padding: 0;
+    overflow-wrap: anywhere;
+    text-align: center;
+    font-size: 0.8125rem;
+  }
+  .kz-estudio-na-aula
+    [data-sz-kids]
+    .blocklyToolboxCategory[data-sz-gaveta]
+    > .blocklyTreeRowContentContainer {
+    width: 100%;
+  }
+}
+
+/* Na mesa embutida do celular, guardar uma faixa para zoom, lixeira e Rodar.
+ * As cinco ações continuam acessíveis sem tapar a pilha que está em edição. */
+@media (width < 32rem) {
+  .kz-estudio-na-aula [data-sz-kids] [data-sz-toolbox-layout]:has(+ .sz-mesa) {
+    height: calc(100% - 3.875rem);
+  }
+  .kz-estudio-na-aula [data-sz-kids] [data-sz-toolbox-layout] + .sz-mesa .sz-mesa__botoes {
+    inset: auto auto 10px 6px;
+    display: flex;
+    gap: 5px;
+  }
+  .kz-estudio-na-aula [data-sz-explorador] .sz-mesa__dica {
+    right: 6px;
+    bottom: 4rem;
+    max-height: calc(100% - 4.5rem);
+    overflow: auto;
+    padding: 4px;
+  }
+  .kz-estudio-na-aula [data-sz-faisca] .sz-pro-fab {
+    width: var(--fx-toque);
+    padding: 0;
+    justify-content: center;
+  }
+  .kz-estudio-na-aula [data-sz-kids] .sz-mesa__botoes > .kz-quadrado,
+  .kz-estudio-na-aula [data-sz-kids] [data-sz-overlay-tab="editor"] > .sz-jogo__rodar {
+    min-width: 44px;
+    width: 44px;
+    height: 44px;
+    min-height: 44px;
+    padding: 0;
+  }
+  .kz-estudio-na-aula [data-sz-kids] [data-sz-overlay-tab="editor"] > .sz-jogo__rodar {
+    right: 6px;
+    bottom: 10px;
+  }
+  .kz-estudio-na-aula [data-sz-faisca] .sz-pro-fab > span,
+  .kz-estudio-na-aula [data-sz-kids] [data-sz-overlay-tab="editor"] > .sz-jogo__rodar > span {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+}

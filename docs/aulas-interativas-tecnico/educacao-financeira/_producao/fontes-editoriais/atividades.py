@@ -302,7 +302,7 @@ def generate():
         route={a['topic']:(l['key'],a['key']) for l in c['lessons'] for a in l['parts']}
         parts_by_topic={a['topic']:a for l in c['lessons'] for a in l['parts']}
         for tier in ['basico','intermediario','avancado']:
-            lib=dict(key=f"olitef-{p['slug']}-{tier}-autoral",name=f"Educação financeira • {p['name']} • "+{'basico':'Básico','intermediario':'Intermediário','avancado':'Avançado'}[tier],internalAlignment='OLITEF2027',ageBand=p['slug'],difficultyWithinBand=tier,state='autoria-local-nao-publicada',activities=[])
+            lib=dict(key=f"olitef-{p['slug']}-{tier}-autoral",name=f"Educação financeira · {p['name']} · "+{'basico':'Básico','intermediario':'Intermediário','avancado':'Avançado'}[tier],internalAlignment='OLITEF2027',ageBand=p['slug'],difficultyWithinBand=tier,state='autoria-local-nao-publicada',activities=[])
             for order,key in enumerate(route,1):
                 t=TOPICS[key];part=parts_by_topic[key];act=dict(key=f"{lib['key']}-{key}",title=part['title'],concept=key,macro=t['macro'],objective=part['objective'],prerequisiteVideoPart=route[key][1],supports=p['support'],questions=[])
                 for v in range(2):

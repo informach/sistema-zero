@@ -71,7 +71,7 @@ Cada frase é dita com a voz de quem fala. A Helena grava o clipe inteiro com a 
 | `video-16-aplicar` | Zappy | “Como tira seiscentos gramas de um quilo só?” | fazer a pergunta de quem assiste |
 | `video-17-aplicar` | Debinha | “Oba, o meu aniversário está chegando!” | mostrar o que ela sente |
 | `video-18-aplicar` | Dedé | “Achei, esse é o meu cercadinho!” | mostrar a pressa |
-| `video-19-aplicar` | Zappy | “O dezoito tem um oito no fim. Ele ganha?” | fazer a pergunta de quem assiste |
+| `video-19-aplicar` | Zappy | “O trezentos e dezoito tem um oito no fim. Ele ganha?” | fazer a pergunta de quem assiste |
 | `video-20-aplicar` | Zappy | “Por que não dar dezenove saltinhos de um?” | fazer a pergunta de quem assiste |
 | `video-21-aplicar` | Dedé | “Só tenho três soltos, como tiro oito?” | mostrar a dúvida da cena |
 | `video-22-ideia` | Zappy | “E se um vaso tiver só duas flores?” | propor o caso de fronteira |

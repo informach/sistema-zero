@@ -184,7 +184,7 @@
             "topic": "decimal"
           },
           "segundoExemplo": {
-            "pergunta": "Lia tem 4 pacotes com 10 figurinhas e mais 3 figurinhas soltas. Quantas figurinhas ela tem?",
+            "pergunta": "Debinha tem 4 pacotes com 10 figurinhas e mais 3 figurinhas soltas. Quantas figurinhas ela tem?",
             "resolucao": "4 dezenas e 3 unidades: 43.",
             "origem": "acervo-local:contar-e-comparar-1:contar-e-comparar-1-1"
           },
@@ -242,7 +242,7 @@
           "explicacao": "O dobro é duas vezes a quantidade: o dobro de 6 é 12. A metade é dividir em duas partes iguais: a metade de 10 é 5. Grupos iguais podem ser contados de 2 em 2, de 5 em 5 ou de 10 em 10.",
           "exemplo": {
             "pergunta": "Forme o maior número de três algarismos usando uma vez cada um: 0, 3, 4.",
-            "resolucao": "A maior ordem recebe 4, depois 3; zero fica na unidade.",
+            "resolucao": "A maior ordem recebe 4, depois 3; zero fica na unidade. Resposta: 430.",
             "origem": "autoral-novo",
             "topic": "decimal"
           },
@@ -691,7 +691,7 @@
         {
           "key": "conferir",
           "titulo": "Prova ou contraexemplo: o aniversário que anda um dia",
-          "fala": "[upbeat, welcoming voice] O aniversário do Dedé caiu numa quarta-feira este ano. [confident, clear, unhurried voice] Quero prever o dia dos próximos aniversários sem abrir o calendário. [engaging, energetic, conversational voice] Ele escreveu em linhas. Um: um ano tem trezentos e sessenta e cinco dias. Dois: trezentos e sessenta e cinco é sete vezes cinquenta e dois, mais um. Três: blocos de sete dias não mudam o dia da semana, e sobra um. Quatro: então, todo ano, o aniversário anda exatamente um dia da semana. [curious] Procure um ano em que a linha quatro falha. [short pause] [reassuring, encouraging voice] Se um vinte e nove de fevereiro fica entre um aniversário e o próximo, são trezentos e sessenta e seis dias: sete vezes cinquenta e dois, mais dois. O aniversário anda dois dias. [confident, clear, unhurried voice] A linha um usou, sem dizer, que o intervalo não passa por um vinte e nove de fevereiro. O argumento vale nesse domínio, e o resto da divisão por sete faz o resto do trabalho. [pleased, lively voice] O Dedé reescreveu a linha um: um ano tem trezentos e sessenta e cinco dias, ou trezentos e sessenta e seis se passar por um vinte e nove de fevereiro. [upbeat, encouraging voice] Enuncie em voz alta a linha quatro corrigida, com a condição. [short pause] Quando terminar, clique em Concluir aula.",
+          "fala": "[upbeat, welcoming voice] O aniversário do Dedé caiu numa quarta-feira este ano. [confident, clear, unhurried voice] Quero prever o dia dos próximos aniversários sem abrir o calendário. [engaging, energetic, conversational voice] Ele escreveu em linhas. Um: um ano tem trezentos e sessenta e cinco dias. Dois: trezentos e sessenta e cinco é sete vezes cinquenta e dois, mais um. Três: blocos de sete dias não mudam o dia da semana, e sobra um. Quatro: então, todo ano, o aniversário anda exatamente um dia da semana. [curious] Procure um ano em que a linha quatro falha. [short pause] [reassuring, encouraging voice] Se um vinte e nove de fevereiro fica entre um aniversário e o próximo, são trezentos e sessenta e seis dias: sete vezes cinquenta e dois, mais dois. O aniversário anda dois dias, e a linha quatro cai. [confident, clear, unhurried voice] Mas o furo está antes, na linha um: ela usou, sem dizer, que o intervalo não passa por um vinte e nove de fevereiro. O argumento vale nesse domínio, e o resto da divisão por sete faz o resto do trabalho. [pleased, lively voice] O Dedé reescreveu a linha um: um ano tem trezentos e sessenta e cinco dias, ou trezentos e sessenta e seis se passar por um vinte e nove de fevereiro. [upbeat, encouraging voice] Com a linha um corrigida, a linha quatro também muda. Enuncie em voz alta a linha quatro, com a condição. [short pause] Quando terminar, clique em Concluir aula.",
           "naTela": [
             [
               "O aniversário do Dedé caiu numa quarta-feira este ano.",
@@ -711,18 +711,18 @@
             ],
             [
               "Se um vinte e nove de fevereiro fica entre um aniversário e o próximo, são trezentos e sessenta e seis dias: sete vezes cinquenta e dois, mais dois.",
-              "ao lado da linha 1, o 29 de fevereiro acende no calendário; embaixo, 366 = 7 · 52 + 2 e “anda 2 dias”"
+              "o 29 de fevereiro acende no calendário; embaixo, 366 = 7 · 52 + 2 e “anda 2 dias”; a linha 4 ganha um X"
             ],
             [
-              "A linha um usou, sem dizer, que o intervalo não passa por um vinte e nove de fevereiro.",
-              "a linha 1 ganha contorno e o rótulo “sem 29 de fevereiro no caminho”"
+              "Mas o furo está antes, na linha um: ela usou, sem dizer, que o intervalo não passa por um vinte e nove de fevereiro.",
+              "uma seta volta da linha 4 para a linha 1, que ganha contorno e o rótulo “sem 29 de fevereiro no caminho”"
             ],
             [
               "O Dedé reescreveu a linha um: um ano tem trezentos e sessenta e cinco dias, ou trezentos e sessenta e seis se passar por um vinte e nove de fevereiro.",
               "Dedé risca a linha 1 e escreve “365 dias, ou 366 se passar por um 29 de fevereiro.”; Debinha confere"
             ],
             [
-              "Enuncie em voz alta a linha quatro corrigida, com a condição.",
+              "Com a linha um corrigida, a linha quatro também muda.",
               "pausa de 3 s: a prova reescrita parada, com as duas contas embaixo"
             ]
           ]
@@ -997,7 +997,7 @@
           "explicacao": "Uma razão compara duas quantidades pela divisão. Antes de calcular, pergunte: o que está sendo comparado com o quê?",
           "exemplo": {
             "pergunta": "Para cada 5 peças claras há 3 escuras. Se há 10 claras, quantas escuras mantêm a razão?",
-            "resolucao": "Dobrar uma quantidade exige dobrar a outra para conservar a razão.",
+            "resolucao": "Dobrar uma quantidade exige dobrar a outra para conservar a razão. Resposta: 6.",
             "origem": "autoral-novo",
             "topic": "proporcao"
           },
@@ -1018,7 +1018,7 @@
           "explicacao": "Duas grandezas são diretamente proporcionais quando dobrar uma dobra a outra. A taxa unitária, quanto vale uma unidade, resolve quase tudo.",
           "exemplo": {
             "pergunta": "Para cada 6 peças claras há 4 escuras. Se há 12 claras, quantas escuras mantêm a razão?",
-            "resolucao": "Dobrar uma quantidade exige dobrar a outra para conservar a razão.",
+            "resolucao": "Dobrar uma quantidade exige dobrar a outra para conservar a razão. Resposta: 8.",
             "origem": "autoral-novo",
             "topic": "proporcao"
           },
@@ -1087,7 +1087,7 @@
           },
           "segundoExemplo": {
             "pergunta": "R$ 350 serão divididos entre duas pessoas na razão 2 : 5. Quanto recebe quem tem a parte maior?",
-            "resolucao": "São 7 partes; 350 ÷ 7 = 50; a parte maior tem 5 × 50 = 250.",
+            "resolucao": "São 7 partes; 350 ÷ 7 = 50; a parte maior tem 5 × 50 = 250. Resposta: R$ 250.",
             "origem": "acervo-local:proporcao-5:proporcao-5-1"
           },
           "referenciaLocal": "packages/core/src/missao-saber/snapshot/teaching/proporcao.json#proporcao-5",
@@ -1334,7 +1334,7 @@
           },
           "segundoExemplo": {
             "pergunta": "Um número de dois algarismos é igual a 4 vezes a soma de seus algarismos. Se o algarismo das dezenas é 1, qual é o número?",
-            "resolucao": "10 + b = 4(1 + b) dá 10 + b = 4 + 4b, b = 2.",
+            "resolucao": "10 + b = 4(1 + b) dá 10 + b = 4 + 4b, b = 2. Resposta: 12.",
             "origem": "acervo-local:estruturas-numericas-4:estruturas-numericas-4-1"
           },
           "referenciaLocal": "packages/core/src/missao-saber/snapshot/teaching/estruturas-numericas.json#estruturas-numericas-4",
@@ -1578,13 +1578,13 @@
           "explicacao": "Quando os dois lados são potências da mesma base positiva e diferente de 1, iguala-se os expoentes: 2ˣ = 32 dá x = 5. O logaritmo é o expoente: log₂ 32 = 5. Propriedades, para a e b positivos: log(ab) = log a + log b, log(aⁿ) = n log a.",
           "exemplo": {
             "pergunta": "Calcule a raiz quadrada principal de 36.",
-            "resolucao": "6²=36; a raiz principal é não negativa.",
+            "resolucao": "6²=36; a raiz principal é não negativa. Resposta: 6.",
             "origem": "autoral-novo",
             "topic": "potencias"
           },
           "segundoExemplo": {
             "pergunta": "Resolva 3ˣ⁺¹ = 81.",
-            "resolucao": "81 = 3⁴, então x + 1 = 4.",
+            "resolucao": "81 = 3⁴, então x + 1 = 4. Resposta: 3.",
             "origem": "acervo-local:equacoes-em-4:equacoes-em-4-1"
           },
           "referenciaLocal": "packages/core/src/missao-saber/snapshot/teaching/equacoes-em.json#equacoes-em-4",
@@ -2269,7 +2269,7 @@
         {
           "key": "conferir",
           "titulo": "Prova ou contraexemplo: um par a cada três",
-          "fala": "[upbeat, welcoming voice] No clube de olimpíada, a Debinha estuda a paridade das sequências em que cada termo é a soma dos dois anteriores. [engaging, energetic, conversational voice] Ela escreveu a prova em linhas. Linha um: a índice n mais dois é a índice n mais um mais a índice n. Linha dois: ímpar mais ímpar é par, e ímpar mais par é ímpar. Linha três: a paridade segue ímpar, ímpar, par, e o bloco se repete. Linha quatro: logo, em toda sequência dessa regra, um termo a cada três é par. [curious] Que começo derruba a linha quatro? [short pause] [reassuring, encouraging voice] Dois e quatro, por exemplo: dois, quatro, seis, dez, dezesseis. Todos os termos são pares, e não um a cada três. [thoughtful] As linhas um e dois estão certas. A linha três começou, sem dizer, por dois ímpares. Par mais par dá par, e aí a sequência fica par para sempre. A conclusão vale quando a um e a dois não são os dois pares. [pleased, lively voice] A Debinha reescreveu a linha três: se a um e a dois não são os dois pares, a paridade repete um bloco de três com um par só. Se forem os dois pares, todos os termos são pares. [upbeat, encouraging voice] Complete em voz alta: com a um par e a dois ímpar, em que posições ficam os termos pares? [short pause] Quando terminar, clique em Concluir aula.",
+          "fala": "[upbeat, welcoming voice] No clube de olimpíada, a Debinha estuda a paridade das sequências em que cada termo é a soma dos dois anteriores. [engaging, energetic, conversational voice] Ela escreveu a prova em linhas. Linha um: a índice n mais dois é a índice n mais um mais a índice n. Linha dois: ímpar mais ímpar é par, e ímpar mais par é ímpar. Linha três: a paridade segue ímpar, ímpar, par, e o bloco se repete. Linha quatro: logo, em toda sequência dessa regra, um termo a cada três é par. [curious] Que começo derruba a linha quatro? [short pause] [reassuring, encouraging voice] Dois e quatro, por exemplo: dois, quatro, seis, dez, dezesseis. Todos os termos são pares, e não um a cada três: a linha quatro cai. [thoughtful] As linhas um e dois estão certas. O furo está na linha três: ela começou, sem dizer, por dois ímpares. Par mais par dá par, e aí a sequência fica par para sempre. A conclusão vale quando a um e a dois não são os dois pares. [pleased, lively voice] A Debinha reescreveu a linha três: se a um e a dois não são os dois pares, a paridade repete um bloco de três com um par só. Se forem os dois pares, todos os termos são pares. A linha quatro ganha a mesma condição. [upbeat, encouraging voice] Complete em voz alta: com a um par e a dois ímpar, em que posições ficam os termos pares? [short pause] Quando terminar, clique em Concluir aula.",
           "naTela": [
             [
               "No clube de olimpíada, a Debinha estuda a paridade das sequências em que cada termo é a soma dos dois anteriores.",
@@ -2282,15 +2282,15 @@
             ["Que começo derruba a linha quatro?", "pausa de 3 s: as quatro linhas paradas"],
             [
               "Dois e quatro, por exemplo: dois, quatro, seis, dez, dezesseis.",
-              "ao lado das linhas: 2, 4, 6, 10, 16 com P, P, P, P, P embaixo, em vermelho"
+              "ao lado das linhas: 2, 4, 6, 10, 16 com P, P, P, P, P embaixo, em vermelho; a linha 4 ganha um X"
             ],
             [
               "As linhas um e dois estão certas.",
-              "a linha 3 ganha contorno; ao lado, “começa com I e I”; embaixo, “P + P = P”"
+              "uma seta volta da linha 4 para a linha 3, que ganha contorno; ao lado, “começa com I e I”; embaixo, “P + P = P”"
             ],
             [
               "A Debinha reescreveu a linha três: se a um e a dois não são os dois pares, a paridade repete um bloco de três com um par só.",
-              "Debinha risca a linha 3 e escreve “3. Se a₁ e a₂ não são os dois pares, o bloco de três tem um par só; se são, todos são pares.”; Dedé confere"
+              "Debinha risca a linha 3 e escreve “3. Se a₁ e a₂ não são os dois pares, o bloco de três tem um par só; se são, todos são pares.”; na linha 4, acrescenta “se a₁ e a₂ não são os dois pares”; Dedé confere"
             ],
             [
               "Complete em voz alta: com a um par e a dois ímpar, em que posições ficam os termos pares?",
@@ -2391,7 +2391,7 @@
           },
           "segundoExemplo": {
             "pergunta": "Um salário sobe R$ 100 por ano; outro sobe 5% ao ano. Os dois começam em R$ 2.000. Depois de muitos anos:",
-            "resolucao": "5% de 2.000 é 100 no primeiro ano; depois o percentual incide sobre valores maiores.",
+            "resolucao": "5% de 2.000 é 100 no primeiro ano; depois o percentual incide sobre valores maiores. Resposta: O que sobe 5% será maior, porque cresce como PG.",
             "origem": "acervo-local:recorrencias-5:recorrencias-5-1"
           },
           "referenciaLocal": "packages/core/src/missao-saber/snapshot/teaching/recorrencias.json#recorrencias-5",
@@ -3385,13 +3385,13 @@
           "explicacao": "Se há mais objetos que grupos, algum grupo recebe pelo menos dois. Para provar o mínimo, construa primeiro uma distribuição que ainda evita o resultado e acrescente um objeto.",
           "exemplo": {
             "pergunta": "Você distribui 6 peças em 5 caixas. Qual é a menor quantidade que alguma caixa certamente terá, ou mais?",
-            "resolucao": "Se cada caixa tivesse no máximo uma, só caberiam 5 peças.",
+            "resolucao": "Se cada caixa tivesse no máximo uma, só caberiam 5 peças. Resposta: 2.",
             "origem": "autoral-novo",
             "topic": "gavetas"
           },
           "segundoExemplo": {
             "pergunta": "Cinco marcadores são guardados em quatro caixas. Qual afirmação é garantida?",
-            "resolucao": "Se cada caixa tivesse no máximo um, caberiam só quatro marcadores. O quinto força uma repetição.",
+            "resolucao": "Se cada caixa tivesse no máximo um, caberiam só quatro marcadores. O quinto força uma repetição. Resposta: Uma caixa tem pelo menos dois.",
             "origem": "acervo-local:gavetas-1:gavetas-1-1"
           },
           "referenciaLocal": "packages/core/src/missao-saber/snapshot/teaching/gavetas.json#gavetas-1",
@@ -3406,13 +3406,13 @@
           "explicacao": "Os grupos nem sempre vêm prontos. Pares de soma fixa, restos de divisão ou intervalos podem funcionar como caixas. Justifique tanto a garantia quanto o exemplo que mostra que menos não basta.",
           "exemplo": {
             "pergunta": "Você distribui 7 peças em 6 caixas. Qual é a menor quantidade que alguma caixa certamente terá, ou mais?",
-            "resolucao": "Se cada caixa tivesse no máximo uma, só caberiam 6 peças.",
+            "resolucao": "Se cada caixa tivesse no máximo uma, só caberiam 6 peças. Resposta: 2.",
             "origem": "autoral-novo",
             "topic": "gavetas"
           },
           "segundoExemplo": {
             "pergunta": "Cartões de 1 a 8 formam quatro pares cuja soma é 9. Qual é o menor número de cartões distintos suficiente para garantir um par de soma 9?",
-            "resolucao": "Os pares são (1,8), (2,7), (3,6), (4,5). Quatro escolhas podem pegar só um de cada par; cinco forçam um par completo.",
+            "resolucao": "Os pares são (1,8), (2,7), (3,6), (4,5). Quatro escolhas podem pegar só um de cada par; cinco forçam um par completo. Resposta: 5.",
             "origem": "acervo-local:gavetas-2:gavetas-2-1"
           },
           "referenciaLocal": "packages/core/src/missao-saber/snapshot/teaching/gavetas.json#gavetas-2",
@@ -3427,13 +3427,13 @@
           "explicacao": "A repetição fica garantida quando há mais objetos do que categorias disponíveis.",
           "exemplo": {
             "pergunta": "Qual é a menor quantidade de peças que garante pelo menos quatro numa mesma caixa, usando 2 caixas?",
-            "resolucao": "Sem quatro, cabem no máximo três por caixa: 6; mais uma garante quatro.",
+            "resolucao": "Sem quatro, cabem no máximo três por caixa: 6; mais uma garante quatro. Resposta: 7.",
             "origem": "autoral-novo",
             "topic": "gavetas"
           },
           "segundoExemplo": {
             "pergunta": "13 cartões são distribuídos em 12 caixas. Qual é o menor valor possível para a quantidade de cartões na caixa mais cheia?",
-            "resolucao": "Dividimos e arredondamos para cima: alguma caixa atinge pelo menos o teto da média.",
+            "resolucao": "Dividimos e arredondamos para cima: alguma caixa atinge pelo menos o teto da média. Resposta: 2.",
             "origem": "acervo-local:gavetas-3:gavetas-3-1"
           },
           "referenciaLocal": "packages/core/src/missao-saber/snapshot/teaching/gavetas.json#gavetas-3",
@@ -3448,13 +3448,13 @@
           "explicacao": "Para provar o mínimo, monte a distribuição que adia a repetição pelo maior tempo possível.",
           "exemplo": {
             "pergunta": "Qual é a menor quantidade de peças que garante pelo menos quatro numa mesma caixa, usando 3 caixas?",
-            "resolucao": "Sem quatro, cabem no máximo três por caixa: 9; mais uma garante quatro.",
+            "resolucao": "Sem quatro, cabem no máximo três por caixa: 9; mais uma garante quatro. Resposta: 10.",
             "origem": "autoral-novo",
             "topic": "gavetas"
           },
           "segundoExemplo": {
             "pergunta": "25 cartões são distribuídos em 8 caixas. Qual é o menor valor possível para a quantidade de cartões na caixa mais cheia?",
-            "resolucao": "Dividimos e arredondamos para cima: alguma caixa atinge pelo menos o teto da média.",
+            "resolucao": "Dividimos e arredondamos para cima: alguma caixa atinge pelo menos o teto da média. Resposta: 4.",
             "origem": "acervo-local:gavetas-4:gavetas-4-1"
           },
           "referenciaLocal": "packages/core/src/missao-saber/snapshot/teaching/gavetas.json#gavetas-4",
@@ -3475,7 +3475,7 @@
           },
           "segundoExemplo": {
             "pergunta": "37 cartões são distribuídos em 9 caixas. Qual é o menor valor possível para a quantidade de cartões na caixa mais cheia?",
-            "resolucao": "Dividimos e arredondamos para cima: alguma caixa atinge pelo menos o teto da média.",
+            "resolucao": "Dividimos e arredondamos para cima: alguma caixa atinge pelo menos o teto da média. Resposta: 5.",
             "origem": "acervo-local:gavetas-5:gavetas-5-1"
           },
           "referenciaLocal": "packages/core/src/missao-saber/snapshot/teaching/gavetas.json#gavetas-5",
@@ -3681,7 +3681,7 @@
           "explicacao": "Triângulos com os mesmos ângulos são semelhantes: os lados correspondentes têm a mesma razão k. Alturas e perímetros escalam por k; áreas escalam por k².",
           "exemplo": {
             "pergunta": "Qual é a área dividida por π de um círculo de raio 6?",
-            "resolucao": "A=πr²=36π.",
+            "resolucao": "A=πr²=36π. Resposta: 36.",
             "origem": "autoral-novo",
             "topic": "circulo"
           },
@@ -3750,7 +3750,7 @@
           },
           "segundoExemplo": {
             "pergunta": "Para provar que os ângulos da base de um triângulo isósceles são iguais, traça-se a bissetriz do ângulo do vértice e usa-se:",
-            "resolucao": "Lados iguais, ângulo bissectado igual, lado comum: LAL.",
+            "resolucao": "Lados iguais, ângulo bissectado igual, lado comum: LAL. Resposta: Congruência LAL entre os dois triângulos formados.",
             "origem": "acervo-local:geometria-plana-5:geometria-plana-5-1"
           },
           "referenciaLocal": "packages/core/src/missao-saber/snapshot/teaching/geometria-plana.json#geometria-plana-5",
@@ -3936,13 +3936,13 @@
           "explicacao": "Duas figuras são semelhantes quando têm a mesma forma: os ângulos são iguais e todos os lados correspondentes guardam a mesma razão. Somar a mesma quantidade a cada lado não preserva a forma.",
           "exemplo": {
             "pergunta": "Uma figura tem um lado de 5 cm e é ampliada por fator 3. Quanto mede o lado correspondente?",
-            "resolucao": "Medidas correspondentes são multiplicadas pelo fator três.",
+            "resolucao": "Medidas correspondentes são multiplicadas pelo fator três. Resposta: 15.",
             "origem": "autoral-novo",
             "topic": "semelhanca"
           },
           "segundoExemplo": {
             "pergunta": "Dois retângulos têm lados 4 cm por 6 cm e 6 cm por 9 cm. Eles são semelhantes?",
-            "resolucao": "Semelhança exige razão constante entre lados correspondentes: 6 ÷ 4 = 1,5 e 9 ÷ 6 = 1,5.",
+            "resolucao": "Semelhança exige razão constante entre lados correspondentes: 6 ÷ 4 = 1,5 e 9 ÷ 6 = 1,5. Resposta: Sim, porque 6 ÷ 4 = 9 ÷ 6 = 1,5.",
             "origem": "acervo-local:semelhanca-1:semelhanca-1-1"
           },
           "referenciaLocal": "packages/core/src/missao-saber/snapshot/teaching/semelhanca.json#semelhanca-1",
@@ -3957,7 +3957,7 @@
           "explicacao": "Emparelhe os lados correspondentes antes de escrever a proporção. Perímetros e alturas seguem a mesma razão dos lados.",
           "exemplo": {
             "pergunta": "Uma figura tem um lado de 6 cm e é ampliada por fator 3. Quanto mede o lado correspondente?",
-            "resolucao": "Medidas correspondentes são multiplicadas pelo fator três.",
+            "resolucao": "Medidas correspondentes são multiplicadas pelo fator três. Resposta: 18.",
             "origem": "autoral-novo",
             "topic": "semelhanca"
           },
@@ -4022,7 +4022,7 @@
           },
           "segundoExemplo": {
             "pergunta": "Para garantir que dois triângulos são semelhantes, basta que:",
-            "resolucao": "Dois ângulos iguais determinam o terceiro: os triângulos têm a mesma forma.",
+            "resolucao": "Dois ângulos iguais determinam o terceiro: os triângulos têm a mesma forma. Resposta: Dois ângulos de um sejam iguais a dois ângulos do outro.",
             "origem": "acervo-local:semelhanca-5:semelhanca-5-1"
           },
           "referenciaLocal": "packages/core/src/missao-saber/snapshot/teaching/semelhanca.json#semelhanca-5",
@@ -4209,7 +4209,7 @@
           },
           "segundoExemplo": {
             "pergunta": "Em um triângulo retângulo, a hipotenusa é:",
-            "resolucao": "A hipotenusa fica de frente para o ângulo reto e é o maior lado.",
+            "resolucao": "A hipotenusa fica de frente para o ângulo reto e é o maior lado. Resposta: O lado oposto ao ângulo reto, sempre o maior.",
             "origem": "acervo-local:pitagoras-1:pitagoras-1-1"
           },
           "referenciaLocal": "packages/core/src/missao-saber/snapshot/teaching/pitagoras.json#pitagoras-1",
@@ -4293,7 +4293,7 @@
           },
           "segundoExemplo": {
             "pergunta": "Um triângulo tem lados 7, 8 e 12. Ele é:",
-            "resolucao": "49 + 64 = 113, menor que 144: o ângulo oposto ao 12 é obtuso.",
+            "resolucao": "49 + 64 = 113, menor que 144: o ângulo oposto ao 12 é obtuso. Resposta: Obtusângulo, pois 7² + 8² < 12².",
             "origem": "acervo-local:pitagoras-5:pitagoras-5-1"
           },
           "referenciaLocal": "packages/core/src/missao-saber/snapshot/teaching/pitagoras.json#pitagoras-5",
@@ -4777,7 +4777,7 @@
           },
           "segundoExemplo": {
             "pergunta": "Qual é o volume de um cilindro de raio 2 e altura 5, em termos de π? Responda o coeficiente de π.",
-            "resolucao": "π × 4 × 5 = 20π.",
+            "resolucao": "π × 4 × 5 = 20π. Resposta: 20.",
             "origem": "acervo-local:espaco-3:espaco-3-1"
           },
           "referenciaLocal": "packages/core/src/missao-saber/snapshot/teaching/espaco.json#espaco-3",
@@ -4985,13 +4985,13 @@
           "explicacao": "Num triângulo retângulo, para um ângulo agudo θ: sen θ = oposto/hipotenusa, cos θ = adjacente/hipotenusa, tg θ = oposto/adjacente. Esses números dependem só do ângulo, não do tamanho do triângulo.",
           "exemplo": {
             "pergunta": "Num triângulo retângulo, os catetos são 15 e 20. Qual é o seno do ângulo oposto ao cateto 15?",
-            "resolucao": "A hipotenusa é 5a. Seno=oposto/hipotenusa=3/5.",
+            "resolucao": "A hipotenusa é 25. Seno=oposto/hipotenusa=15/25=3/5.",
             "origem": "autoral-novo",
             "topic": "trigonometria"
           },
           "segundoExemplo": {
             "pergunta": "Num triângulo retângulo de catetos 3 e 4, o seno do ângulo oposto ao cateto 3 é:",
-            "resolucao": "Hipotenusa 5; seno = oposto/hipotenusa.",
+            "resolucao": "Hipotenusa 5; seno = oposto/hipotenusa. Resposta: 3/5.",
             "origem": "acervo-local:trigonometria-1:trigonometria-1-1"
           },
           "referenciaLocal": "packages/core/src/missao-saber/snapshot/teaching/trigonometria.json#trigonometria-1",
@@ -5006,7 +5006,7 @@
           "explicacao": "O quadrado cortado pela diagonal dá 45°: sen = cos = √2/2. O triângulo equilátero cortado pela altura dá 30° e 60°: sen 30° = 1/2, cos 30° = √3/2. Esses valores resolvem muitos problemas sem calculadora.",
           "exemplo": {
             "pergunta": "Num triângulo retângulo, os catetos são 18 e 24. Qual é o seno do ângulo oposto ao cateto 18?",
-            "resolucao": "A hipotenusa é 5a. Seno=oposto/hipotenusa=3/5.",
+            "resolucao": "A hipotenusa é 30. Seno=oposto/hipotenusa=18/30=3/5.",
             "origem": "autoral-novo",
             "topic": "trigonometria"
           },
@@ -5029,7 +5029,7 @@
           },
           "segundoExemplo": {
             "pergunta": "Num triângulo, dois lados medem 5 e 8 e o ângulo entre eles é 60°. Quanto mede o terceiro lado?",
-            "resolucao": "a² = 25 + 64 − 2 × 5 × 8 × 1/2 = 49.",
+            "resolucao": "a² = 25 + 64 − 2 × 5 × 8 × 1/2 = 49. Resposta: 7.",
             "origem": "acervo-local:trigonometria-3:trigonometria-3-1"
           },
           "referenciaLocal": "packages/core/src/missao-saber/snapshot/teaching/trigonometria.json#trigonometria-3",
@@ -5248,7 +5248,7 @@
           "explicacao": "Quando todos os resultados são igualmente prováveis, a probabilidade é o número de casos favoráveis dividido pelo total. O cuidado está em listar o espaço amostral certo: (cara, coroa) e (coroa, cara) são resultados diferentes.",
           "exemplo": {
             "pergunta": "Um dado justo foi lançado e sabemos que saiu número par. Qual é a probabilidade de ter saído 6?",
-            "resolucao": "O novo universo é {2,4,6}, três possibilidades equiprováveis.",
+            "resolucao": "O novo universo é {2,4,6}, três possibilidades equiprováveis. Resposta: 1/3.",
             "origem": "autoral-novo",
             "topic": "condicional"
           },
@@ -5269,7 +5269,7 @@
           "explicacao": "Quando os resultados são muitos, conta-se com combinatória: favoráveis e possíveis pela mesma regra. É essencial contar os dois com o mesmo critério, com ordem ou sem ordem nos dois.",
           "exemplo": {
             "pergunta": "Um dado justo foi lançado e sabemos que saiu número par. Qual é a probabilidade de ter saído 6?",
-            "resolucao": "O novo universo é {2,4,6}, três possibilidades equiprováveis.",
+            "resolucao": "O novo universo é {2,4,6}, três possibilidades equiprováveis. Resposta: 1/3.",
             "origem": "autoral-novo",
             "topic": "condicional"
           },
@@ -5296,7 +5296,7 @@
           },
           "segundoExemplo": {
             "pergunta": "A probabilidade de chover em cada um de dois dias é 30%, de forma independente. Qual é a probabilidade de não chover em nenhum dos dois? Responda em porcentagem.",
-            "resolucao": "0,7 × 0,7 = 0,49.",
+            "resolucao": "0,7 × 0,7 = 0,49. Resposta: 49.",
             "origem": "acervo-local:probabilidade-em-3:probabilidade-em-3-1"
           },
           "referenciaLocal": "packages/core/src/missao-saber/snapshot/teaching/probabilidade-em.json#probabilidade-em-3",
@@ -5510,7 +5510,7 @@
           },
           "segundoExemplo": {
             "pergunta": "Sabendo que A é verdadeira e B é falsa, a proposição 'A e B' é:",
-            "resolucao": "'E' exige as duas verdadeiras.",
+            "resolucao": "'E' exige as duas verdadeiras. Resposta: Falsa.",
             "origem": "acervo-local:logica-em-1:logica-em-1-1"
           },
           "referenciaLocal": "packages/core/src/missao-saber/snapshot/teaching/logica-em.json#logica-em-1",
@@ -5531,7 +5531,7 @@
           },
           "segundoExemplo": {
             "pergunta": "A negação de 'todos os alunos passaram' é:",
-            "resolucao": "Para desmentir 'todos', basta um que não passou.",
+            "resolucao": "Para desmentir 'todos', basta um que não passou. Resposta: Algum aluno não passou.",
             "origem": "acervo-local:logica-em-2:logica-em-2-1"
           },
           "referenciaLocal": "packages/core/src/missao-saber/snapshot/teaching/logica-em.json#logica-em-2",
@@ -5568,8 +5568,8 @@
             "topic": "logica"
           },
           "segundoExemplo": {
-            "pergunta": "Três amigos, Ana, Bruno e Caio, têm um gato, um cão e um peixe, um animal cada. Ana não tem o gato. Bruno tem o peixe. Quem tem o gato?",
-            "resolucao": "Bruno tem o peixe; Ana não tem o gato; sobra Caio.",
+            "pergunta": "Três pessoas, Debinha, Dedé e Júlio, têm um gato, um cão e um peixe, um animal cada. Debinha não tem o gato. Dedé tem o peixe. Quem tem o gato?",
+            "resolucao": "Dedé tem o peixe; Debinha não tem o gato; sobra Júlio.",
             "origem": "acervo-local:logica-em-4:logica-em-4-1"
           },
           "referenciaLocal": "packages/core/src/missao-saber/snapshot/teaching/logica-em.json#logica-em-4",
@@ -5590,7 +5590,7 @@
           },
           "segundoExemplo": {
             "pergunta": "'Se estudo, passo. Passei. Logo, estudei.' Esse argumento:",
-            "resolucao": "Passar pode ter outra causa.",
+            "resolucao": "Passar pode ter outra causa. Resposta: É inválido: afirma o consequente.",
             "origem": "acervo-local:logica-em-5:logica-em-5-1"
           },
           "referenciaLocal": "packages/core/src/missao-saber/snapshot/teaching/logica-em.json#logica-em-5",
@@ -5641,15 +5641,15 @@
         {
           "key": "ideia",
           "titulo": "O saldo que nunca zera",
-          "fala": "[upbeat, welcoming voice] No app de bicicletas da cidade, a Debinha tem quinze créditos. Cada viagem curta gasta dois, e cada recarga dá dois. Ela quer zerar o saldo antes de trocar de plano. [engaging, energetic, conversational voice] O Dedé anotou o saldo: quinze, treze, onze, treze, nove, sete. [curious] O que todos os saldos têm em comum? [short pause] [confident, clear, unhurried voice] Todos deixam sobra um na divisão por dois. Na notação, n é igual a dois q mais r: n é o saldo, q é quantos pares de créditos cabem, e r é a sobra, zero ou um. [pleased, lively voice] Uma jogada qualquer faz n mais ou menos dois, que é dois vezes q mais ou menos um, mais r: o r não mexe. A jogada mexe só em pares, então o resto da divisão por dois nunca muda. E o zero tem sobra zero. [curious] E se uma recarga desse três créditos? [thoughtful] Boa, Zappy. Aí o r mudaria, e o argumento cairia: o invariante depende de cada jogada permitida. Com jogadas de mais ou menos k, o que fica é a sobra na divisão por k. No quadro: se uma jogada conserva a sobra por dois, ela conserva a sobra por quatro. [engaging, energetic, conversational voice] Mais quatro confirma: quinze e dezenove deixam sobra um por dois e três por quatro. Mais dois derruba: dezessete deixa sobra um por quatro. A condição que salva: a jogada soma ou tira um múltiplo de quatro. [upbeat, encouraging voice] Explique em voz alta por que a Debinha nunca zera o saldo. [short pause] Agora clique em Próxima parte.",
+          "fala": "[upbeat, welcoming voice] No app de bicicletas da cidade, a Debinha tem quinze créditos. Cada viagem curta gasta dois, e cada recarga dá dois. Ela quer zerar o saldo antes de trocar de plano. [engaging, energetic, conversational voice] O Dedé anotou o saldo: quinze, treze, onze, treze, onze, nove, sete. [curious] O que todos os saldos têm em comum? [short pause] [confident, clear, unhurried voice] Todos deixam sobra um na divisão por dois. Na notação, n é igual a dois q mais r: n é o saldo, q é quantos pares de créditos cabem, e r é a sobra, zero ou um. [pleased, lively voice] Uma jogada qualquer faz n mais ou menos dois, que é dois vezes q mais ou menos um, mais r: o r não mexe. A jogada mexe só em pares, então o resto da divisão por dois nunca muda. E o zero tem sobra zero. [curious] E se uma recarga desse três créditos? [thoughtful] Boa, Zappy. Aí o r mudaria, e o argumento cairia: o invariante depende de cada jogada permitida. Com jogadas de mais ou menos k, o que fica é a sobra na divisão por k. No quadro: se uma jogada conserva a sobra por dois, ela conserva a sobra por quatro. [engaging, energetic, conversational voice] Mais quatro confirma: quinze e dezenove deixam sobra um por dois e três por quatro. Mais dois derruba: dezessete deixa sobra um por quatro. A condição que salva: a jogada soma ou tira um múltiplo de quatro. [upbeat, encouraging voice] Explique em voz alta por que a Debinha nunca zera o saldo. [short pause] Agora clique em Próxima parte.",
           "naTela": [
             [
               "No app de bicicletas da cidade, a Debinha tem quinze créditos.",
               "quarto da Debinha; no celular dela, o app de bicicletas com o saldo “15 créditos”; Dedé sentado na cama. Helena à esquerda"
             ],
             [
-              "O Dedé anotou o saldo: quinze, treze, onze, treze, nove, sete.",
-              "o histórico cresce número a número: 15, 13, 11, 13, 9, 7"
+              "O Dedé anotou o saldo: quinze, treze, onze, treze, onze, nove, sete.",
+              "o histórico cresce número a número: 15, 13, 11, 13, 11, 9, 7"
             ],
             [
               "O que todos os saldos têm em comum?",
@@ -5776,7 +5776,7 @@
           },
           "segundoExemplo": {
             "pergunta": "Em uma lousa estão os números de 1 a 10. A cada passo, apagam-se dois números a e b e escreve-se a + b. O que não muda a cada passo?",
-            "resolucao": "Trocar a e b por a + b mantém a soma total, que é sempre 55.",
+            "resolucao": "Trocar a e b por a + b mantém a soma total, que é sempre 55. Resposta: A soma de todos os números na lousa.",
             "origem": "acervo-local:invariantes-1:invariantes-1-1"
           },
           "referenciaLocal": "packages/core/src/missao-saber/snapshot/teaching/invariantes.json#invariantes-1",
@@ -5797,7 +5797,7 @@
           },
           "segundoExemplo": {
             "pergunta": "Um tabuleiro 8 × 8 perdeu duas casas de cantos opostos. É possível cobri-lo com 31 dominós de 1 × 2?",
-            "resolucao": "Os cantos opostos têm a mesma cor, então restam 32 casas de uma cor e 30 da outra. Cada dominó cobre uma casa de cada cor, e 31 dominós cobririam 31 de cada.",
+            "resolucao": "Os cantos opostos têm a mesma cor, então restam 32 casas de uma cor e 30 da outra. Cada dominó cobre uma casa de cada cor, e 31 dominós cobririam 31 de cada. Resposta: Não: os dois cantos retirados têm a mesma cor.",
             "origem": "acervo-local:invariantes-2:invariantes-2-1"
           },
           "referenciaLocal": "packages/core/src/missao-saber/snapshot/teaching/invariantes.json#invariantes-2",
@@ -5856,7 +5856,7 @@
           },
           "segundoExemplo": {
             "pergunta": "Na lousa estão escritos 10 sinais de mais e 15 sinais de menos. A cada passo, apagam-se dois sinais: iguais viram um mais, diferentes viram um menos. Qual sinal resta no fim?",
-            "resolucao": "Dois menos viram um mais (menos diminui 2); dois mais viram um mais (menos não muda); um de cada vira menos (menos não muda). O número de sinais de menos nunca muda de paridade: começa em 15, ímpar, e termina em 1.",
+            "resolucao": "Dois menos viram um mais (menos diminui 2); dois mais viram um mais (menos não muda); um de cada vira menos (menos não muda). O número de sinais de menos nunca muda de paridade: começa em 15, ímpar, e termina em 1. Resposta: Menos, porque os sinais de menos seguem em número ímpar.",
             "origem": "acervo-local:invariantes-5:invariantes-5-1"
           },
           "referenciaLocal": "packages/core/src/missao-saber/snapshot/teaching/invariantes.json#invariantes-5",
@@ -6042,7 +6042,7 @@
           },
           "segundoExemplo": {
             "pergunta": "A recíproca de 'se um número é múltiplo de 4, então é par' é:",
-            "resolucao": "A recíproca troca hipótese e conclusão.",
+            "resolucao": "A recíproca troca hipótese e conclusão. Resposta: Se um número é par, então é múltiplo de 4.",
             "origem": "acervo-local:argumentacao-em-1:argumentacao-em-1-1"
           },
           "referenciaLocal": "packages/core/src/missao-saber/snapshot/teaching/argumentacao-em.json#argumentacao-em-1",
@@ -6063,7 +6063,7 @@
           },
           "segundoExemplo": {
             "pergunta": "Para provar que n² + n é par para todo inteiro n, a divisão em casos adequada é:",
-            "resolucao": "n(n + 1) é o produto de consecutivos; em cada caso de paridade um fator é par.",
+            "resolucao": "n(n + 1) é o produto de consecutivos; em cada caso de paridade um fator é par. Resposta: n par ou n ímpar.",
             "origem": "acervo-local:argumentacao-em-2:argumentacao-em-2-1"
           },
           "referenciaLocal": "packages/core/src/missao-saber/snapshot/teaching/argumentacao-em.json#argumentacao-em-2",
@@ -6105,7 +6105,7 @@
           },
           "segundoExemplo": {
             "pergunta": "Uma solução resolve x² = 5x dividindo os dois lados por x e conclui x = 5. O erro é:",
-            "resolucao": "x² − 5x = x(x − 5) = 0 dá x = 0 ou x = 5.",
+            "resolucao": "x² − 5x = x(x − 5) = 0 dá x = 0 ou x = 5. Resposta: Dividir por x, que pode ser zero; perdeu-se x = 0.",
             "origem": "acervo-local:argumentacao-em-4:argumentacao-em-4-1"
           },
           "referenciaLocal": "packages/core/src/missao-saber/snapshot/teaching/argumentacao-em.json#argumentacao-em-4",

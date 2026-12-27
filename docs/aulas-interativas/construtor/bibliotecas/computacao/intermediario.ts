@@ -287,7 +287,7 @@ const manifest = ActivityManifestSchema.parse({
   contentVersion: 1,
   library: {
     slug: key,
-    title: 'Computação • Construtor • Intermediário',
+    title: 'Computação · Construtor · Intermediário',
     description:
       'Oficina da Feira para 9 e 10 anos. Programe uma esteira, trace caminhos, transmita desenhos e organize o uso dos equipamentos.',
     curriculumFramework: 'BNCC',

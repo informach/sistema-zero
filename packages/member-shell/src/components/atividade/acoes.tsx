@@ -38,7 +38,11 @@ export function AcoesDaAtividade({
       rotulo: cheia ? 'Reduzir' : 'Expandir',
       icone: cheia ? Minimize2 : Maximize2,
       // O vídeo flutuante da aula nunca cobre a saída; num editor ele nasce embaixo.
-      saida: cheia ? { [EXPANDED_EXIT_ATTR]: EXPANDED_EXIT_EDITOR } : {},
+      saida: cheia
+        ? { [EXPANDED_EXIT_ATTR]: EXPANDED_EXIT_EDITOR }
+        : kids
+          ? { 'data-sz-ampliar-editor': '', title: 'Expandir' }
+          : {},
       ...ampliar,
     },
   ]

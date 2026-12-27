@@ -19,6 +19,7 @@ Use este guia ao iniciar uma aula, ao revisar o trabalho de outra pessoa e antes
 - [ ] Quando a criança pode escolher, diga isso com todas as letras: “Eu vou deixar nesta casa, mas, no seu jogo, você pode escolher a casa que quiser.” Mostre na tela todas as opções que valem, depois de provar no jogo que valem. Na “sua vez”, repita a mesma escolha da demonstração e lembre que pode ser ela ou outra. Diga o que fazer se não funcionar. O desafio extra vem depois, separado e com “se quiser”.
 - [ ] Abra a atividade sem rever o vídeo. Teste em tela pequena e por toque, incluindo uma escolha errada, nova tentativa, acerto, conclusão e retomada. Verifique o que o sistema aceita, a mensagem que devolve e quando permite avançar. O vídeo não pode comemorar um acerto que a criança ainda não fez.
 - [ ] Veja as ilustrações no tamanho em que aparecem no jogo. Cubra as palavras e confira se reconhece objeto, ação e resultado. Revise também a arte da atividade. Exemplos que já exigiram correção incluem a semente na mão, a bola que parecia furada e as abas da caixa que pareciam orelhas.
+- [ ] Em ações de dois toques, o dedo sai da peça antes de indicar o destino. Confira os dois instantes e a passagem entre eles. Dois ponteiros juntos podem sugerir um toque simultâneo. Para a mão amarela do Explorador, `conferir-dialogos.ts` verifica a sobreposição também no pacote reaberto.
 
 ## 3. Palco e controles de Criação de Jogos
 

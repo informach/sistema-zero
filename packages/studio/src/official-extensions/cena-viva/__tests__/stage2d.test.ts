@@ -75,6 +75,10 @@ describe('palco 2D da Cena Viva', () => {
     await wait(50)
     // O "começar" ganhou uma estrela: o placar acende uma das três.
     expect(byLabel('Placar: 1 de 3 estrelas')).not.toBeNull()
+    expect(reports.filter((info) => info.acao === 'placar')).toEqual([
+      { acao: 'placar', estrelas: 0 },
+      { acao: 'placar', estrelas: 1 },
+    ])
   })
 
   test('a fileira, o + e as cenas moram no Estúdio: o palco do jogo não tem botões de arrumar', () => {
@@ -87,10 +91,11 @@ describe('palco 2D da Cena Viva', () => {
     expect(bar?.style.height).toBe('100px')
   })
 
-  test('o Parar avisa o Estúdio', () => {
+  test('o placar abre zerado e o Parar avisa o Estúdio', () => {
     boot()
+    expect(reports).toEqual([{ acao: 'placar', estrelas: 0 }])
     byLabel('Parar')?.click()
-    expect(reports).toEqual([{ acao: 'parar' }])
+    expect(reports).toEqual([{ acao: 'placar', estrelas: 0 }, { acao: 'parar' }])
   })
 
   test('o documento que nasceu de arrumar o palco abre parado; o Rodar roda', async () => {

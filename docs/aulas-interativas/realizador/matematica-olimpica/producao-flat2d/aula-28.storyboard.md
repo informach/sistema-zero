@@ -29,15 +29,15 @@ Duração estimada: 116 s (pela fala, com as pausas) · Elenco: Helena, André �
 
 ## Clipe video-28-ideia-1 · Um ponto no meio ou um canto só
 
-Duração estimada: 102 s (pela fala, com as pausas) · Elenco: Helena, André, Débora · Cenário: `mesa-de-estudo` · Figurino: Helena `helena-aula`, André `andre`, Débora `debora`
+Duração estimada: 106 s (pela fala, com as pausas) · Elenco: Helena, André, Débora · Cenário: `mesa-de-estudo` · Figurino: Helena `helena-aula`, André `andre`, Débora `debora`
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |
 | 1 | “Estudando para o concurso, a Débora e o André pegam uma questão: quanto somam os ângulos internos de um polígono de nove lados?” | conjunto | Mesa de estudo à noite; André e Débora sentados com a apostila do concurso aberta na questão do polígono de nove lados. Helena à esquerda. | Helena `apresentar` (curiosa); André `sentado`; Débora `sentado` | apostila | situar |
 | 2 | “O André marca um ponto no meio e liga aos nove cantos: nove triângulos, nove vezes cento e oitenta.” | comparacao | Na metade esquerda, o eneágono do André com um ponto no meio e nove triângulos; embaixo, 9 · 180° − 360° = 1260°. | só a voz da Helena | apostila | mostrar o método 1 |
 | 3 | “A Débora fica num canto só: de lá saem seis diagonais e sete triângulos.” | comparacao | Na metade direita, na mesma altura, o eneágono da Débora com seis diagonais de um canto e sete triângulos; embaixo, (9 − 2) · 180° = 1260°. | só a voz da Helena | método do André | mostrar o método 2 |
-| 4 | “Num polígono com um canto para dentro, como uma bancada em L, qual dos dois métodos ainda funciona?” | comparacao | As duas metades paradas; embaixo, o contorno de uma bancada em L, com o canto para dentro. **pausa de 3 s** | Helena `escuta` (curiosa); André `pensar`; Débora `pensar` | tudo | testar o alcance |
-| 5 | “O ponto do André precisa enxergar todos os cantos, e no L esse ponto não existe.” | comparacao | Na esquerda, o ponto no L com uma linha que sai da figura e um X; na direita, o L dividido em triângulos por diagonais bem escolhidas. | só a voz da Helena | metades | mostrar o limite do método 1 |
+| 4 | “Num polígono com cantos para dentro, como uma bancada em U, qual dos dois métodos ainda funciona?” | comparacao | As duas metades paradas; embaixo, o contorno de uma bancada em U, com os dois cantos para dentro. **pausa de 3 s** | Helena `escuta` (curiosa); André `pensar`; Débora `pensar` | tudo | testar o alcance |
+| 5 | “O ponto do André precisa enxergar todos os cantos, e no U esse ponto não existe: de um braço, não se vê a ponta do outro.” | comparacao | Na esquerda, o ponto num braço do U, com uma linha que sai da figura até a ponta do outro braço e um X; na direita, o U dividido em seis triângulos por diagonais bem escolhidas. | só a voz da Helena | metades | mostrar o limite do método 1 |
 | 6 | “O ponto no meio é um bom jeito de ver a figura.” | comparacao | Embaixo da esquerda, o rótulo “Bom para ver a figura”; embaixo da direita, “Vale em qualquer polígono simples”. | Helena `apresentar` (atencao); André `repouso`; Débora `repouso` | os dois métodos | comparar os métodos |
 | 7 | “Agora é a sua vez.” | medio (fusao) | Fusão para o palco do jogo da aula 28; o cartão do plano aparece à direita com três linhas, acesas uma de cada vez: “Diagonais de um canto”, “Contar triângulos”, “180 cada”. | Helena `apresentar` (curiosa) | palco | ponte |
 | 8 | “O polígono tem sete lados: é o heptágono, com o canto amarelo em cima.” | conjunto | Visual do jogo: o heptágono com os cantos marcados e o canto de cima em amarelo; nenhuma diagonal. | Helena `apontar-d` (atencao) | polígono | apresentar o caso |

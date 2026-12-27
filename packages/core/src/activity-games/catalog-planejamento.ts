@@ -2499,7 +2499,7 @@ export function createFaiscaFinancasIntermediarioManifest() {
     contentVersion: 3,
     library: {
       slug: key,
-      title: 'Educação financeira • Faísca • Intermediário',
+      title: 'Educação financeira · Faísca · Intermediário',
       description:
         'Moedinhas e escolhas. Oito paradas, dezesseis atividades e um baú para brincar de pagar, escolher, guardar e planejar. Cada jogo tem três rodadas.',
       curriculumFramework: null,

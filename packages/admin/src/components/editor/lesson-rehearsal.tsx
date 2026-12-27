@@ -12,6 +12,7 @@ import {
   type LearningAnswers,
   type LearningResult,
   type LessonDraftDocument,
+  requiredProjectChecks,
   type SectionPendingItem,
   sectionProgressView,
 } from '@sistemazero/core/learning'
@@ -118,13 +119,14 @@ export function LessonRehearsal({
   const pending = new Map<string, SectionPendingItem[]>()
   for (const s of document.sections) {
     const missing: SectionPendingItem[] = []
+    const hasRequiredProject = requiredProjectChecks(s.completion?.projectChecks).length > 0
     for (const id of s.completion?.blockIds ?? [])
       if (!state.completedBlocks.has(id))
         missing.push({
           kind: 'LEARNING_GATE_INCOMPLETE',
           text: 'Termine o que esta parte pede',
         })
-    if (s.completion?.projectChecks?.length && !state.completedProjects.has(s.id))
+    if (hasRequiredProject && !state.completedProjects.has(s.id))
       missing.push({
         kind: 'project-check',
         text: 'Confira o objetivo desta parte no seu projeto',
@@ -134,7 +136,7 @@ export function LessonRehearsal({
     if (
       !s.completion ||
       (!s.completion.blockIds.length &&
-        !s.completion.projectChecks?.length &&
+        !hasRequiredProject &&
         !s.completion.platformAction &&
         !s.completion.submissionUpToDate)
     )
@@ -373,7 +375,7 @@ export function LessonRehearsal({
               )
             }
             const required = new Set(
-              criteria.filter((criterion) => !criterion.optional).map((criterion) => criterion.id),
+              requiredProjectChecks(criteria).map((criterion) => criterion.id),
             )
             if (
               required.size > 0 &&

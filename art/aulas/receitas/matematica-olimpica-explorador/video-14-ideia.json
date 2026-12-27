@@ -1,0 +1,637 @@
+{
+  "versao": 1,
+  "cenario": "clube-sala",
+  "esperaViva": true,
+  "atores": [
+    {
+      "id": "helena",
+      "x": 231,
+      "y": 150,
+      "escala": 1.13
+    },
+    {
+      "id": "dede-crianca",
+      "x": 1596,
+      "y": 201,
+      "escala": 1.09,
+      "de": "o dedé achou"
+    }
+  ],
+  "pecas": [
+    {
+      "arte": "clube-detetive-codigo-carta",
+      "id": "carta",
+      "x": 604,
+      "y": 265,
+      "escala": 1.3,
+      "de": "o dedé achou",
+      "ate": "o bilhete diz"
+    },
+    {
+      "arte": "clube-detetive-codigo-bilhete",
+      "id": "bilhete",
+      "x": 404,
+      "y": 211,
+      "escala": 1,
+      "de": "o bilhete diz",
+      "ate": "mostre nos dedos",
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-codigo-coracao",
+      "id": "segredo-0",
+      "x": 496,
+      "y": 347,
+      "escala": 1,
+      "de": "coração mais coração",
+      "ate": "mostre nos dedos"
+    },
+    {
+      "arte": "clube-detetive-codigo-coracao",
+      "id": "segredo-1",
+      "x": 744,
+      "y": 347,
+      "escala": 1,
+      "de": "mais coração mais",
+      "ate": "mostre nos dedos"
+    },
+    {
+      "arte": "clube-detetive-codigo-soma",
+      "id": "soma",
+      "x": 653.88,
+      "y": 377.88,
+      "escala": 0.71,
+      "de": "mais coração mais",
+      "ate": "mostre nos dedos"
+    },
+    {
+      "arte": "clube-detetive-codigo-igual",
+      "id": "igual",
+      "x": 1124.4,
+      "y": 371.4,
+      "escala": 0.8,
+      "de": "dá dez quanto",
+      "ate": "mostre nos dedos"
+    },
+    {
+      "arte": "clube-detetive-codigo-mais-inicio",
+      "id": "mais-inicio",
+      "x": 899.88,
+      "y": 377.88,
+      "escala": 0.71,
+      "de": "mais dois dá",
+      "ate": {
+        "fala": "primeiro eu tiro",
+        "offset": 1.91,
+        "vez": 1,
+        "fim": false
+      }
+    },
+    {
+      "arte": "clube-detetive-codigo-dois-inicio",
+      "id": "dois-inicio",
+      "x": 991,
+      "y": 357,
+      "escala": 1,
+      "de": "mais dois dá",
+      "ate": {
+        "fala": "primeiro eu tiro",
+        "offset": 1.91,
+        "vez": 1,
+        "fim": false
+      }
+    },
+    {
+      "arte": "clube-detetive-codigo-mais-volta",
+      "id": "mais-volta",
+      "x": 899.88,
+      "y": 377.88,
+      "escala": 0.71,
+      "de": "com as duas",
+      "ate": "mostre nos dedos"
+    },
+    {
+      "arte": "clube-detetive-codigo-dois-volta",
+      "id": "dois-volta",
+      "x": 991,
+      "y": 357,
+      "escala": 1,
+      "de": "com as duas",
+      "ate": "mostre nos dedos"
+    },
+    {
+      "arte": "clube-detetive-codigo-dez",
+      "id": "dez",
+      "x": 1272,
+      "y": 357,
+      "escala": 1,
+      "de": "dá dez quanto",
+      "ate": {
+        "fala": "primeiro eu tiro",
+        "offset": 1.91,
+        "vez": 1,
+        "fim": false
+      }
+    },
+    {
+      "arte": "clube-detetive-codigo-oito",
+      "id": "oito",
+      "x": 1272,
+      "y": 357,
+      "escala": 1,
+      "de": "sobram oito",
+      "ate": "com as duas"
+    },
+    {
+      "arte": "clube-detetive-codigo-soma-dez",
+      "id": "soma-dez",
+      "x": 1272,
+      "y": 357,
+      "escala": 1,
+      "de": "com as duas",
+      "ate": "mostre nos dedos"
+    },
+    {
+      "arte": "clube-detetive-codigo-bolinha",
+      "id": "valor-0",
+      "x": 570,
+      "y": 610,
+      "escala": 0.94,
+      "de": {
+        "fala": "olha as dez",
+        "offset": 0.25,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": "mostre nos dedos",
+      "mover": [
+        {
+          "em": {
+            "fala": "eu divido",
+            "offset": 0.0,
+            "vez": 1,
+            "fim": false
+          },
+          "x": 512,
+          "y": 539,
+          "duracao": 0.72,
+          "arco": 52
+        }
+      ]
+    },
+    {
+      "arte": "clube-detetive-codigo-bolinha",
+      "id": "valor-1",
+      "x": 649,
+      "y": 610,
+      "escala": 0.94,
+      "de": {
+        "fala": "olha as dez",
+        "offset": 0.25,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": "mostre nos dedos",
+      "mover": [
+        {
+          "em": {
+            "fala": "eu divido",
+            "offset": 0.23,
+            "vez": 1,
+            "fim": false
+          },
+          "x": 584,
+          "y": 539,
+          "duracao": 0.72,
+          "arco": 52
+        }
+      ]
+    },
+    {
+      "arte": "clube-detetive-codigo-bolinha",
+      "id": "valor-2",
+      "x": 728,
+      "y": 610,
+      "escala": 0.94,
+      "de": {
+        "fala": "olha as dez",
+        "offset": 0.25,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": "mostre nos dedos",
+      "mover": [
+        {
+          "em": {
+            "fala": "eu divido",
+            "offset": 0.46,
+            "vez": 1,
+            "fim": false
+          },
+          "x": 512,
+          "y": 611,
+          "duracao": 0.72,
+          "arco": 52
+        }
+      ]
+    },
+    {
+      "arte": "clube-detetive-codigo-bolinha",
+      "id": "valor-3",
+      "x": 807,
+      "y": 610,
+      "escala": 0.94,
+      "de": {
+        "fala": "olha as dez",
+        "offset": 0.25,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": "mostre nos dedos",
+      "mover": [
+        {
+          "em": {
+            "fala": "eu divido",
+            "offset": 0.6900000000000001,
+            "vez": 1,
+            "fim": false
+          },
+          "x": 584,
+          "y": 611,
+          "duracao": 0.72,
+          "arco": 52
+        }
+      ]
+    },
+    {
+      "arte": "clube-detetive-codigo-bolinha",
+      "id": "valor-4",
+      "x": 886,
+      "y": 610,
+      "escala": 0.94,
+      "de": {
+        "fala": "olha as dez",
+        "offset": 0.25,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": "mostre nos dedos",
+      "mover": [
+        {
+          "em": {
+            "fala": "eu divido",
+            "offset": 0.92,
+            "vez": 1,
+            "fim": false
+          },
+          "x": 760,
+          "y": 539,
+          "duracao": 0.72,
+          "arco": 52
+        }
+      ]
+    },
+    {
+      "arte": "clube-detetive-codigo-bolinha",
+      "id": "valor-5",
+      "x": 965,
+      "y": 610,
+      "escala": 0.94,
+      "de": {
+        "fala": "olha as dez",
+        "offset": 0.25,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": "mostre nos dedos",
+      "mover": [
+        {
+          "em": {
+            "fala": "eu divido",
+            "offset": 1.1500000000000001,
+            "vez": 1,
+            "fim": false
+          },
+          "x": 832,
+          "y": 539,
+          "duracao": 0.72,
+          "arco": 52
+        }
+      ]
+    },
+    {
+      "arte": "clube-detetive-codigo-bolinha",
+      "id": "valor-6",
+      "x": 1044,
+      "y": 610,
+      "escala": 0.94,
+      "de": {
+        "fala": "olha as dez",
+        "offset": 0.25,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": "mostre nos dedos",
+      "mover": [
+        {
+          "em": {
+            "fala": "eu divido",
+            "offset": 1.3800000000000001,
+            "vez": 1,
+            "fim": false
+          },
+          "x": 760,
+          "y": 611,
+          "duracao": 0.72,
+          "arco": 52
+        }
+      ]
+    },
+    {
+      "arte": "clube-detetive-codigo-bolinha",
+      "id": "valor-7",
+      "x": 1123,
+      "y": 610,
+      "escala": 0.94,
+      "de": {
+        "fala": "olha as dez",
+        "offset": 0.25,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": "mostre nos dedos",
+      "mover": [
+        {
+          "em": {
+            "fala": "eu divido",
+            "offset": 1.61,
+            "vez": 1,
+            "fim": false
+          },
+          "x": 832,
+          "y": 611,
+          "duracao": 0.72,
+          "arco": 52
+        }
+      ]
+    },
+    {
+      "arte": "clube-detetive-codigo-amarela",
+      "id": "extra-8",
+      "x": 1202,
+      "y": 610,
+      "escala": 0.94,
+      "de": {
+        "fala": "olha as dez",
+        "offset": 0.25,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": {
+        "fala": "primeiro eu tiro",
+        "offset": 1.91,
+        "vez": 1,
+        "fim": false
+      },
+      "pulsar": ["duas são"]
+    },
+    {
+      "arte": "clube-detetive-codigo-amarela",
+      "id": "volta-8",
+      "x": 994,
+      "y": 564,
+      "escala": 0.94,
+      "de": "com as duas",
+      "ate": "mostre nos dedos"
+    },
+    {
+      "arte": "clube-detetive-codigo-amarela",
+      "id": "extra-9",
+      "x": 1281,
+      "y": 610,
+      "escala": 0.94,
+      "de": {
+        "fala": "olha as dez",
+        "offset": 0.25,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": {
+        "fala": "primeiro eu tiro",
+        "offset": 1.91,
+        "vez": 1,
+        "fim": false
+      },
+      "pulsar": ["duas são"]
+    },
+    {
+      "arte": "clube-detetive-codigo-amarela",
+      "id": "volta-9",
+      "x": 1070,
+      "y": 564,
+      "escala": 0.94,
+      "de": "com as duas",
+      "ate": "mostre nos dedos"
+    },
+    {
+      "arte": "clube-detetive-codigo-corte",
+      "id": "risco-0",
+      "x": 979,
+      "y": 380,
+      "escala": 1,
+      "de": {
+        "fala": "primeiro eu tiro",
+        "offset": 0.37,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": {
+        "fala": "primeiro eu tiro",
+        "offset": 1.91,
+        "vez": 1,
+        "fim": false
+      }
+    },
+    {
+      "arte": "clube-detetive-codigo-corte",
+      "id": "risco-1",
+      "x": 1194,
+      "y": 592,
+      "escala": 1,
+      "de": {
+        "fala": "primeiro eu tiro",
+        "offset": 0.78,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": {
+        "fala": "primeiro eu tiro",
+        "offset": 1.91,
+        "vez": 1,
+        "fim": false
+      }
+    },
+    {
+      "arte": "clube-detetive-codigo-valor-coracao-0",
+      "id": "valor-coracao-0",
+      "x": 520.96,
+      "y": 359.96,
+      "escala": 0.82,
+      "de": "quatro aqui",
+      "ate": "mostre nos dedos"
+    },
+    {
+      "arte": "clube-detetive-codigo-valor-coracao-1",
+      "id": "valor-coracao-1",
+      "x": 768.96,
+      "y": 359.96,
+      "escala": 0.82,
+      "de": "quatro ali",
+      "ate": "mostre nos dedos"
+    },
+    {
+      "arte": "clube-detetive-codigo-coracao",
+      "id": "pergunta",
+      "x": 762,
+      "y": 266,
+      "escala": 2.31,
+      "de": "mostre nos dedos"
+    },
+    {
+      "arte": "clube-detetive-codigo-quatro-final",
+      "id": "quatro-final",
+      "x": 833.28,
+      "y": 312.28,
+      "escala": 1.76,
+      "de": {
+        "fala": "quatro cada coração",
+        "offset": 0.33,
+        "vez": 1,
+        "fim": false
+      }
+    }
+  ],
+  "camera": [
+    {
+      "alvo": "helena",
+      "plano": "medio-da-professora",
+      "zoom": 2.22,
+      "centroX": 951,
+      "centroY": 307,
+      "entradaS": 0,
+      "saidaS": 0,
+      "ate": "o dedé achou",
+      "compor": [
+        {
+          "ids": ["helena"],
+          "dx": 722,
+          "dy": -66,
+          "escala": 1
+        }
+      ]
+    },
+    {
+      "alvo": "bilhete",
+      "plano": "detalhe",
+      "zoom": 1.46,
+      "centroX": 960,
+      "centroY": 516,
+      "entradaS": 0,
+      "saidaS": 0,
+      "de": "o bilhete diz",
+      "ate": "mostre nos dedos",
+      "compor": [
+        {
+          "ids": ["helena", "dede-crianca"],
+          "ocultar": true,
+          "firme": true
+        }
+      ]
+    }
+  ],
+  "gestos": [
+    {
+      "ator": "dede-crianca",
+      "em": "cada desenho",
+      "pose": "apresentar",
+      "segundos": 1.84,
+      "alvo": "carta"
+    },
+    {
+      "ator": "helena",
+      "em": "mostre nos dedos",
+      "pose": "escuta",
+      "segundos": 4.42,
+      "junto": true
+    },
+    {
+      "ator": "dede-crianca",
+      "em": {
+        "fala": "quanto vale um coração",
+        "offset": 0.19,
+        "vez": 2,
+        "fim": true
+      },
+      "pose": "mostrar-quatro",
+      "segundos": 4.57,
+      "junto": true
+    }
+  ],
+  "situacoes": [
+    {
+      "acao": "O selo de coração anuncia o código.",
+      "ilustracao": "carta"
+    },
+    {
+      "acao": "Dois corações e duas bolinhas somam dez.",
+      "ilustracao": "dez"
+    },
+    {
+      "acao": "Retiramos dois de cada lado.",
+      "ilustracao": "risco-1"
+    },
+    {
+      "acao": "Dois grupos de quatro.",
+      "ilustracao": "valor-coracao-1"
+    },
+    {
+      "acao": "Conferência com as duas bolinhas de volta.",
+      "ilustracao": "soma-dez"
+    },
+    {
+      "acao": "Dedé mostra o valor nos dedos.",
+      "ilustracao": "quatro-final"
+    }
+  ],
+  "dialogos": [],
+  "som": {
+    "ambiente": "jardim",
+    "volume": 0.38,
+    "efeitos": [
+      {
+        "em": "quatro aqui",
+        "efeito": "madeira",
+        "volume": 0.115
+      },
+      {
+        "em": "quatro ali",
+        "efeito": "madeira",
+        "volume": 0.115
+      }
+    ]
+  },
+  "tratamentoVoz": {
+    "sha256": "58cc9b44456a90be1ccddf9c845c56e4a00409a5e6488baa03757a930ba66dab",
+    "tempos": [
+      [0, 0],
+      [0.26, 0.06],
+      [0.65, 0.69],
+      [1.2, 1.2],
+      [29.44, 29.44],
+      [29.96, 30.07],
+      [30.14, 30.38],
+      [30.49, 30.53],
+      [31.14, 31.14]
+    ]
+  }
+}

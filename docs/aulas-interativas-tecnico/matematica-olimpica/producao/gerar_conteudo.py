@@ -5,7 +5,7 @@ import csv, hashlib, json, re, sys, unicodedata
 from editorial import BANDS, CURRICULA, THEORY, SUPPLEMENTS
 from pedagogia import FAISCA, PARENTS, TEACHERS
 from bancos import TOPICS, SKILL_TOPIC, problem, J
-from linguagem import adapt_theory, COURSE_INTROS, FAISCA_MODULES
+from linguagem import adapt_theory, COURSE_DESCRICOES, COURSE_INTROS, FAISCA_MODULES
 from didatica import enrich
 
 ROOT=Path(__file__).resolve().parents[4]
@@ -67,6 +67,13 @@ def speech(text):
 def make_part(key,title_,text,visual=None):
     return dict(key=key,titulo=title_,fala=speech(text),naTela=visual or 'Ilustrar as relações e destacar os dados do exemplo, sem acrescentar informação à pergunta.')
 
+def com_resposta(texto,resposta):
+    """A resolução de um exemplo sempre diz a resposta: “só caberiam 5 peças” explica, mas não responde. O número não
+    conta como dito quando vem com π (36π não é 36)."""
+    junto=lambda s:re.sub(r'(?<=\d)\.(?=\d{3}\b)','',s.lower().replace('−','-'))
+    r=str(resposta).strip().rstrip('.')
+    dito=re.search(r'(?<![\w,/])'+re.escape(junto(r))+r'(?![\wπ,/]\S|[\wπ])',junto(texto))
+    return texto if dito else texto.rstrip()+' Resposta: '+r+'.'
 def make_course(band):
     meta=deepcopy(BANDS[band]);meta.update(band=band,slug='matematica-olimpica-'+band,estado='autoria-local',pasta=str(folder(band).relative_to(ROOT)).replace('\\','/'))
     lessons=[]
@@ -93,12 +100,13 @@ def make_course(band):
                 # Exemplos autorais novos evitam depender de figuras ausentes na gravação.
                 topic=SKILL_TOPIC[k][(ix-1)%len(SKILL_TOPIC[k])]
                 ex=problem(topic,0 if band=='explorador' or ix<=2 else 2 if ix==5 and band in ['inventor','arquiteto','visionario','realizador'] else 1,ix+7)
-                example=dict(pergunta=ex['prompt'],resolucao=ex['solution'],origem='autoral-novo',topic=topic)
+                # O Explorador fica como está enquanto as aulas dele passam pela revisão (dezembro de 2026).
+                example=dict(pergunta=ex['prompt'],resolucao=ex['solution'] if band=='explorador' else com_resposta(ex['solution'],ex['answer']),origem='autoral-novo',topic=topic)
                 intro=source['introduction'] if band!='explorador' else ['Eu vou mostrar uma maneira de começar.','Agora vamos conferir uma relação.','Olhe o que a pergunta pede.','Compare este novo caso.','Você pode mostrar como pensou.'][ix-1]
                 text=intro+' '+('Observe um exemplo. ')+example['pergunta']+' '+example['resolucao']
                 if valid:
                     it=valid[0]
-                    extra=dict(pergunta=it['prompt'],resolucao=it['explanation'],origem='acervo-local:'+source['id']+':'+it['id'])
+                    extra=dict(pergunta=it['prompt'],resolucao=com_resposta(it['explanation'],it['answer'] if 'answer' in it else str(it['grading']['value']).replace('.',',')),origem='acervo-local:'+source['id']+':'+it['id'])
                     # Adultos usam exemplos novos e contextos neutros, não a troca mecânica de nomes.
                     if band not in ['realizador','explorador']:text+=' Agora compare outro caso. '+extra['pergunta']+' '+extra['resolucao']
                     else:extra=None
@@ -334,7 +342,8 @@ def export_course(c,so_aulas=False):
     index+=['\n## Materiais\n','- [Apostila em Word](materiais/apostila.docx) · [PDF](materiais/apostila.pdf)','- [Fonte editorial completa](curso-editorial.json)','\n## Estado de produção\n','Conteúdo e manifestos locais. Gravação de voz, vídeos, importação no Admin, ensaio com alunos e publicação não foram executados. As experiências executáveis e os desafios nativos estão no pacote; a matriz distingue cada formato.','\nO certificado, a carga horária oficial e o ministrante não foram inventados. A duração de fala pode ser estimada pelo texto, mas precisa de ensaio na voz selecionada.']
     if c['band']=='faisca':index=[x for x in index if 'materiais/apostila' not in x]
     write(out/'README.md','\n'.join(index)+'\n')
-    modules=[f'# {c["curso"]}\n',f'**Título do curso:** {c["curso"]}\n',f'**Descrição curta:** {COURSE_INTROS[c["band"]]}\n',f'**Descrição longa:** {c["provas"]} {c["evidencia"]} '+('A criança acompanha a explicação nos vídeos e pratica na tela sem precisar ler.' if c['band']=='faisca' else 'Todo o conteúdo necessário é ensinado nos vídeos; a apostila é apoio opcional.')+'\n',f'**Para quem:** {c["nome"]}, {c["idade"]}.\n']
+    modules=[f'# {c["curso"]}\n',f'**Título do curso:** {c["curso"]}\n',f'**Descrição curta:** {COURSE_INTROS[c["band"]]}\n',f'**Descrição longa:** '+COURSE_DESCRICOES[c['band']]+'\n',f'**Para quem:** {c["nome"]}, {c["idade"]}.\n']
+    modules += [f'**Provas (só para a equipe):** {c["provas"]}\n',f'**O que observar (só para a equipe):** {c["evidencia"]}\n']
     for start in range(0,len(c['aulas']),4):
         group=c['aulas'][start:start+4];title_=group[0]['titulo']
         if c['band']=='faisca':title_=['Contar e perceber padrões','Formas, caminhos e medidas','Tempo, pistas e descobertas'][start//4]

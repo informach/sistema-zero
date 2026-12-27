@@ -985,7 +985,7 @@ function show(qual) {
   modal.innerHTML = html
   if (!modal.open) {
     modal.showModal()
-    port.postMessage({ type: 'janela', aberta: true })
+    port.postMessage({ type: 'janela', aberta: true, central: naFaisca && qual === 'adult' })
   }
   modal.scrollTop = rolagem
   if (keyboard && !mesma) modal.querySelector('.kz-janela__fechar').focus({ preventScroll: true })
@@ -1295,6 +1295,26 @@ const linhasDoJogo = (i) => ({
     { titulo: 'Na BNCC', texto: games[i].bncc, icone: 'caderno', cor: 'cinza' },
   ],
 })
+function fichaDaFaisca() {
+  const jogo = games[id]
+  const feitas = data.stars[id]
+  const rodadas = feitas === 1 ? '1 rodada feita de 3' : `${feitas} de 3 rodadas feitas`
+  const tempo = persistent ? ' Se sair no meio, você pode voltar depois.' : ''
+  return {
+    linhas: [
+      { titulo: 'O que a criança aprende', texto: esc(jogo.goal), icone: 'aprender', cor: 'roxo' },
+      { titulo: 'Como ajudar', texto: esc(jogo.adult), icone: 'ajudar', cor: 'rosa' },
+      { titulo: 'O que observar', texto: esc(jogo.see), icone: 'ver', cor: 'azul' },
+      {
+        titulo: 'Rodadas e tempo',
+        texto: `${rodadas}. Cerca de cinco minutos, sem nota.${tempo}`,
+        icone: 'info',
+        cor: 'cinza',
+      },
+    ],
+  }
+}
+
 function paraOAdulto() {
   const outros = games.map((_, i) => i).filter((i) => i !== id)
   const habilidades = {
@@ -1304,18 +1324,51 @@ function paraOAdulto() {
     liga: { 'data-go': 'matrix' },
   }
   const botoes = [...(nivel.adulto.bncc ? [habilidades] : []), ...nivel.adulto.botoes()]
+  // Na Faísca a ficha ocupa o centro da tela. Nas demais faixas,
+  // a gaveta deixa o jogo à vista enquanto o adulto acompanha a rodada.
+  const mapa = id < 0
+  const detalhes = [
+    ...(mapa
+      ? []
+      : [
+          ...(naFaisca ? [{ texto: `Na BNCC · ${esc(games[id].bncc)}` }] : []),
+          { texto: nivel.adulto.ajuda },
+          { recolhido: 'As outras paradas', dentro: outros.map(umaParada) },
+        ]),
+    ...botoes.map((um) => ({ botoes: [um] })),
+    ...nivel.adulto.notas.map((texto) => ({ texto, discreto: true })),
+    {
+      texto:
+        'As estrelas ficam na conta. ' +
+        (persistent
+          ? nivel.adulto.guarda + ' ficam neste navegador.'
+          : nivel.diario
+            ? 'Baixe o diário antes de sair.'
+            : nivel.adulto.guarda + ' duram até fechar a página.'),
+      discreto: true,
+    },
+  ]
+  const faixa = `Para ${idade}. São ${games.length} paradas, com três rodadas em cada uma.`
   return {
     titulo: 'Para o adulto',
-    frase: `Para ${idade}. São ${games.length} paradas, com três rodadas em cada uma.`,
-    simbolo: { rosto: images.helena },
+    largura: mapa || naFaisca ? 'larga' : 'gaveta',
+    simbolo: mapa ? undefined : { rosto: images.helena },
     conteudo: [
-      ...(id < 0 ? [] : [{ titulo: games[id].title }, linhasDoJogo(id)]),
+      ...(mapa
+        ? [
+            {
+              cru: `<span class="adulto-do-mapa"><b>${esc(roteiro.title)}.</b> ${esc(faixa)}</span>`,
+            },
+            { titulo: 'Como acompanhar' },
+            { texto: nivel.adulto.ajuda },
+          ]
+        : [naFaisca ? fichaDaFaisca() : linhasDoJogo(id)]),
       ...(initial.narracao
         ? [
             {
               chave: {
                 nome: 'narrar',
-                rotulo: 'Narrar as rodadas automaticamente',
+                rotulo: mapa ? 'Narração automática' : 'Narrar as rodadas automaticamente',
                 ligada: data.auto,
                 liga: { 'data-go': 'auto' },
               },
@@ -1323,29 +1376,26 @@ function paraOAdulto() {
           ]
         : []),
       ...nivel.adulto.chaves(),
-      { texto: nivel.adulto.ajuda },
-      ...(id < 0
-        ? outros.map(umaParada)
-        : [{ recolhido: 'As outras paradas', dentro: outros.map(umaParada) }]),
-      ...botoes.map((um) => ({ botoes: [um] })),
-      ...nivel.adulto.notas.map((texto) => ({ texto, discreto: true })),
-      {
-        texto:
-          'As estrelas ficam na conta. ' +
-          (persistent
-            ? nivel.adulto.guarda + ' ficam neste navegador.'
-            : nivel.diario
-              ? 'Baixe o diário antes de sair.'
-              : nivel.adulto.guarda + ' duram até fechar a página.'),
-        discreto: true,
-      },
+      ...(mapa
+        ? [{ titulo: 'O que cada parada treina' }, ...outros.map(umaParada), ...detalhes]
+        : [{ recolhido: 'Mais orientações', dentro: detalhes }]),
     ],
   }
 }
-const umaParada = (i) => ({
-  recolhido: `${i + 1}. ${games[i].title}: ${data.stars[i]} de 3 estrelas`,
-  dentro: [linhasDoJogo(i)],
-})
+function umaParada(i) {
+  const nome = `${i + 1}. ${games[i].title}`
+  const saldo = `${data.stars[i]} de 3 estrelas`
+  const ficha = linhasDoJogo(i)
+  if (id >= 0) return { recolhido: `${nome}: ${saldo}`, dentro: [ficha] }
+  return {
+    recolhido: nome,
+    aberto: i === 0,
+    dentro: [
+      ...ficha.linhas.map(({ titulo, texto }) => ({ texto: `<b>${titulo}</b> · ${texto}` })),
+      { texto: saldo, discreto: true },
+    ],
+  }
+}
 
 /** O jogo que o diário mostra. */
 let pagina = 0

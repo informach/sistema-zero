@@ -150,7 +150,7 @@ for (const tier of ['basico', 'intermediario', 'avancado'] as const) {
     library: {
       slug,
       title:
-        'Educação financeira • Explorador • ' +
+        'Educação financeira · Explorador · ' +
         (advanced ? 'Avançado' : middle ? 'Intermediário' : 'Básico'),
       description: advanced
         ? 'Vila das Moedas. 44 missões para explorar, comparar e explicar como uma mudança afeta uma decisão financeira.'
