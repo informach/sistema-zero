@@ -10,7 +10,7 @@ concurrency:
   cancel-in-progress: false
 jobs:
   catalogo:
-    if: github.actor_id == '25484941' && github.actor == github.triggering_actor && github.repository == 'informach/sistema-zero' && github.ref == 'refs/heads/ops/catalogo-staging-20dez' && github.run_attempt == 1 && github.event.before == '4d77bdd238d401b0506830b293fb1e9a5aae7bfd'
+    if: github.actor_id == '25484941' && github.actor == github.triggering_actor && github.repository == 'informach/sistema-zero' && github.ref == 'refs/heads/ops/catalogo-staging-20dez' && github.run_attempt == 1 && github.event.before == '88087a1343cd18b0c824e51e74bfb7fead4521e3'
     runs-on: ubuntu-24.04
     timeout-minutes: 15
     steps:
@@ -24,24 +24,8 @@ jobs:
             scripts/ci
             scripts/release
             scripts/cursos/remoto
-      - uses: actions/checkout@v5
-        with:
-          path: antes
-          ref: 91dfa5f3bb51f5a0254de83e516287e2be9af260
-          persist-credentials: false
-          sparse-checkout-cone-mode: false
-          sparse-checkout: |
-            /docs/aulas-interativas/explorador/matematica-olimpica/aulas/22-grupos-iguais-e-tabuada.manifesto.json
-      - uses: actions/checkout@v5
-        with:
-          path: novo
-          ref: 2254a573aaa811b75f6afe12bdd1c420b95d709b
-          persist-credentials: false
-          sparse-checkout-cone-mode: false
-          sparse-checkout: |
-            /docs/aulas-interativas/explorador/matematica-olimpica/aulas/22-grupos-iguais-e-tabuada.manifesto.json
       - uses: ./.github/actions/setup-railway
-      - name: Conferir a aula 22 de Matemática do Explorador em staging
+      - name: Conferir os títulos publicados em modo de leitura em staging
         env:
           RAILWAY_TOKEN: ${{ secrets.RAILWAY_TOKEN }}
           RAILWAY_SSH_PRIVATE_KEY: ${{ secrets.RAILWAY_SSH_PRIVATE_KEY }}
@@ -100,196 +84,39 @@ jobs:
            }
            return remote(cmd)
           }
-          import {createHash} from 'node:crypto'
 
-          const source=readFileSync('scripts/cursos/remoto/cadastro.mjs','utf8').split('  const canon =')[0]+'  return assess(p,call)\n}\n'+assess.toString()
-          const course=payload=>request(source,async(p,payload)=>run({ambienteId:p.environmentId,ator:p.actorId,payload}),payload)
-          const dirGames=dir+'explorador/criacao-de-jogos/'
-          async function assess(p,call){
-           const {slug,lesson,old,current,phase,proof}=p.payload
-           let stage='início'
-           try{
-           const check=(x,detail)=>{if(!x)throw Error(detail)}
-           const clean=x=>JSON.stringify(x,(k,v)=>v&&typeof v==='object'&&!Array.isArray(v)?Object.fromEntries(Object.entries(v).sort(([a],[b])=>a.localeCompare(b))):v)
-           const same=(a,b)=>clean(a)===clean(b)
-           const sha=x=>new Bun.CryptoHasher('sha256').update(clean(x)).digest('hex')
-           const video=b=>b.content.kind==='video'
-           const fixed=x=>({...x,plannedVideos:[],blocks:x.blocks.map(b=>video(b)?{...b,content:{kind:'video'}}:b)})
-           check(["matematica-olimpica-explorador-22-grupos-iguais-e-tabuada"].includes(lesson)&&slug===lesson.split('-').slice(0,3).join('-'),'alvo')
-           const found=(await call('/courses?q='+slug+'&limit=100&offset=0')).items.filter(c=>c.slug===slug)
-           check(found.length===1,'curso')
-           const c=await call('/courses/'+found[0].id)
-           const marks=await call('/courses/'+c.id+'/band-markings')
-           check(c.status==='published'&&c.slug===slug&&c.audience==='kids'&&marks.ageBand===lesson.split('-')[2],'faixa')
-           const ll=c.modules.flatMap(m=>m.lessons).filter(t=>t.slug===lesson)
-           check(ll.length===1&&ll[0].isPublished,'aula')
-           const path='/lessons/'+ll[0].id+'/draft'
-           const live=async()=>(await call(path+'/published')).document
-           let d=await call(path)
-           const pub=await live(),base=d.document
-           stage='conferir'
-           check(!d.canUndoRestore&&d.revision,'edicao')
-           const draft=structuredClone(base),visible=structuredClone(pub)
-           const videos=pub.blocks.filter(video),ids=[]
-           check(videos.length===base.plannedVideos.length&&videos.length&&videos.every(b=>b.content.provider==='vimeo'&&b.content.durationSeconds===2&&new URL(b.content.src).origin==='https://player.vimeo.com'),'videos')
-           check(!pub.plannedVideos.length&&base.plannedVideos.every(x=>!x.videoId)&&base.blocks.filter(video).every(b=>!b.content.src),'planejados')
-
-           const project=doc=>{
-             const id=(kind,key)=>{
-              const h=new Bun.CryptoHasher('sha256').update('sz-learning-v1:'+ll[0].id+':'+kind+':'+key).digest('hex')
-              return h.slice(0,8)+'-'+h.slice(8,12)+'-5'+h.slice(13,16)+'-a'+h.slice(17,20)+'-'+h.slice(20,32)
-             }
-             const bId=k=>id('block',k),sId=k=>id('section',k)
-             const out={...base,title:doc.title,blocks:[],sections:[],plannedVideos:[]}
-             for(const {key,plannedVideo,content} of doc.blocks){
-              const id=bId(key)
-              if(plannedVideo){
-               out.plannedVideos.push({blockId:id,instructions:plannedVideo,videoId:null})
-               out.blocks.push({id,content:{kind:'video',provider:'vimeo',src:''}})
-              }else{
-               const x=structuredClone(content)
-               if(x.kind==='materials'&&key==='consulta'&&lesson==='educacao-financeira-explorador-aula-1'){
-                const source=base.blocks.find(b=>b.id===id)
-                const shown=pub.blocks.find(b=>b.id===id)
-                check(x.items.length===0&&source?.content?.kind==='materials'&&same(source,shown)&&same({...source.content,items:[]},x),'apostila')
-                x.items=structuredClone(source.content.items)
-               }
-               if(x.kind==='pinta'){
-                const original=base.blocks.find(b=>b.id===id)?.content
-                check(original?.initialAsset&&original.kind==='pinta'&&slug==='meu-jogo-de-explorador','arte')
-                x.initialAsset=original.initialAsset
-               }
-               if(x.projectExamples)x.projectExamples.sections=Object.fromEntries(Object.entries(x.projectExamples.sections).map(([k,v])=>[sId(k),v]))
-               out.blocks.push({id,content:x})
-              }
-             }
-             for(const {key,blockKeys,workspaceKey,completion,...s} of doc.sections){
-              check(!s.pendingMedia.length&&!completion?.materialItems,'estrutura')
-              out.sections.push({...s,id:sId(key),blockIds:blockKeys.map(bId),workspaceBlockId:workspaceKey?bId(workspaceKey):null,...(completion?{completion:{...completion,blockIds:completion.blockIds.map(bId)}}:{})})
-             }
-             return out
-           }
-           stage='revisoes'
-           const was=project(old),next=project(current)
-           const diagnose=(x,y)=>{
-            if(same(x,y))return 'ok'
-            if(!x||!y||typeof x!=='object'||typeof y!=='object')return 'valor'
-            const k=[...new Set([...Object.keys(x),...Object.keys(y)])].find(k=>!same(x[k],y[k]))
-            if(k===undefined)return 'tipo'
-            return (/^[a-zA-Z0-9]{1,28}$/.test(k)?k:'id')+'.'+diagnose(x[k],y[k])
-           }
-           const metrics={v:videos.length,ids:new Set(videos.map(b=>b.content.src)).size,n:next.plannedVideos.length,rasc:diagnose(was,base),novo:diagnose(next,base),visivel:diagnose(fixed(base),fixed(pub)),publico:same(fixed(next),fixed(pub))}
+          async function compare(p,{expected,before,libs}){
            const sql=new Bun.SQL(process.env.DATABASE_URL)
-           try{
-            const existing=await sql.begin('read only',tx=>tx`select id,kind from members.lesson_blocks where lesson_id=${ll[0].id}::uuid`)
-            metrics.tipos=base.blocks.map(b=>existing.find(x=>x.id===b.id)?.kind??'-')
-           }finally{await sql.close()}
-           const snapshot=sha([base,pub])
-           const target='/lessons/'+ll[0].id
-           const prev=await call(target+'/import-preview','POST',{mode:'preserve',document:current})
-           check(prev.fingerprint===d.revision,'previa')
-           metrics.retirar=prev.blocks.filter(b=>b.action==='remove'||b.action==='retire').length
-           metrics.secoes=prev.removedSections.length
-           if(phase==='ler')return {...metrics,snapshot}
-           if(phase==='checar'){check(metrics.novo==='ok'&&metrics.publico,'pendente');return metrics}
-            check(phase==='publicar'&&proof===snapshot,'concorrencia')
-           check(same(base,was)||same(base,next),'originais')
-           const end=2
-           const titulo=false
-           const qty=2
-           check(next.blocks.length===qty+1&&videos.length===qty&&next.blocks.every((b,i)=>i===end?b.content.kind==='interactive':video(b)),'estrutura')
-           check(same(fixed(was),fixed(pub))||same(fixed(next),fixed(pub)),'publico')
-           const allowed=structuredClone(was)
-           const fields={"matematica-olimpica-explorador-22-grupos-iguais-e-tabuada": [["blocks", 2, "content", "activity", "momentos", 0, "interaction", "prompt"], ["blocks", 2, "content", "activity", "momentos", 1, "interaction", "prompt"], ["blocks", 2, "content", "activity", "momentos", 1, "interaction", "hints", 1], ["blocks", 2, "content", "activity", "momentos", 2, "interaction", "prompt"]]}[lesson]
-           for(const keys of fields){
-             const get=(root)=>keys.slice(0,-1).reduce((r,k)=>r[k],root)
-             const key=keys.at(-1)
-             check(typeof get(next)[key]==='string'&&typeof get(allowed)[key]==='string','etapas')
-             get(allowed)[key]=get(next)[key]
+           try{return await sql.begin('read only',async tx=>{
+           const cursos=await tx`select c.slug,c.title,c.subtitle,c.description,c.status,c.audience,t.name,t.status as trail,
+           (select count(*)::int from members.lessons l where l.course_id=c.id and l.archived_at is null and l.is_published) as published,
+           (select count(*)::int from members.lessons l where l.course_id=c.id and l.archived_at is null) as total
+           from members.courses c left join members.editorial_track_items i on i.course_id=c.id left join members.editorial_tracks t on i.track_id=t.id and t.archived_at is null where c.slug in ${tx(expected.map(x=>x.slug))}`
+           const libraries=await tx`select slug,title,state from members.activity_libraries where slug in ${tx(libs.map(x=>x.slug))}`
+           const summary={found:cursos.length,libs:libraries.length,published:0,total:0,ok:0,tracks:0,changed:[],originals:0,verified:0,others:0,off:0}
+           for(const x of expected){
+           const old=before.find(z=>z.slug===x.slug)
+           const arr=cursos.filter(z=>z.slug===x.slug)
+           if(arr.length!==1){summary.changed.push([x.slug,arr.length]);continue}
+           const c=arr[0]
+           if(c.status==='published'&&x.audience===c.audience)summary.ok++
+           if(c.trail==='published')summary.tracks++
+           summary.published+=c.published;summary.total+=c.total
+           const d=['title','subtitle','description','name'].map(k=>c[k]===x[k]?'.':c[k]===old[k]?'a':!c[k]?'-':/staging|em produção|gravação em andamento/i.test(c[k])?'s':'?').join('')
+           if(d!=='....')summary.changed.push([x.slug,d])
            }
-           check(same(allowed,next),'escopo')
-           check(same(pub.blocks.map(b=>b.id),next.blocks.map(b=>b.id)),'blocos')
-           check(metrics.retirar===0&&metrics.secoes===0,'troca')
-           check(metrics.ids===1&&videos.every(v=>same(v.content,videos[0].content)),'midia')
-           const id=new URL(videos[0].content.src).pathname.match(/^\/video\/(\d{6,12})$/)?.[1]
-           check(id,'vimeo')
-           const update=async(change)=>{
-            const r=await call(path,'PATCH',{change,operationId:crypto.randomUUID(),expectedRevision:d.revision})
-            const fresh=await call(path)
-            check(fresh.revision===r.revision,'concorrencia')
-            d=fresh
+           for(const x of libs){
+           const a=libraries.find(y=>y.slug===x.slug)
+           if(a?.state!=='published')summary.off++
+           if(a?.title===x.title)summary.verified++
+           else if(a?.title===x.prev)summary.originals++
+           else summary.others++
            }
-           const apply=async target=>{
-            const order=x=>x.blocks.map(b=>b.id)
-            check(same(order(d.document),order(target)),'ordem')
-            if(!same(d.document.sections,target.sections)){
-              check(titulo,'secao')
-              await update({type:'structure',sections:target.sections})
-            }
-            for(const b of target.blocks){
-             if(!same(b,d.document.blocks.find(x=>x.id===b.id))){
-              check(['interactive','video'].includes(b.content.kind),'tipo')
-              await update({type:'block',block:b})
-             }
-            }
-            if(!same(target.plannedVideos,d.document.plannedVideos))await update({type:'planned-videos',plannedVideos:target.plannedVideos})
-            check(same(d.document,target),'documento')
-           }
-           const goal=structuredClone(pub)
-           if(titulo)goal.sections=next.sections
-           else goal.blocks[end]=next.blocks[end]
-           const expect=structuredClone(goal)
-           goal.plannedVideos=next.plannedVideos.map(v=>{
-            const idx=next.blocks.findIndex(b=>b.id===v.blockId)
-            check(idx>=0&&video(goal.blocks[idx]),'vinculo')
-            return {...v,blockId:goal.blocks[idx].id,videoId:id}
-           })
-           let saved=false
-           const command=()=>({operationId:crypto.randomUUID(),expectedRevision:d.revision,readyVideoIds:[id]})
-           try{
-             stage='preparar';await apply(goal)
-             stage='validar';const issues=await call(path+'/validate','POST',command())
-             check(Array.isArray(issues)&&!issues.length,'editorial')
-             stage='publicar';d=await call(path+'/publish','POST',command());saved=true
-           }finally{
-             const prior=stage;stage='rascunho';await apply(saved?next:base);stage=prior
-           }
-           stage='confirmar'
-           check(same(await live(),expect)&&same((await call(path)).document,next),'final')
-           return {confirmed:true,v:metrics.n}
-
-
-           }catch(e){const msg=String(e.message)
-             const tokens=Array.from(new Set(msg.match(/(?:[A-Z][A-Z_]{4,}|[Aa]postila|arquivo|[Vv]ídeo|materia(?:is|l)|[Bb]loco|[Aa]nexo|certificado|[Rr]evisão|[Ss]eção|c[oó]digo|[Cc]urso|[Ll]ivro|[Aa]ula|[Aa]utor|qualifica[çc]|[Rr]ascunho|publicar|[Cc]onflito|[Tt]ipo|[Vv]inculad|[Hh]istórico|[Pp]rogresso|[Oo]brigatóri|[Qq]uiz|[Vv]ersão|[Ee]strutura|[Mm]ídia|[Rr]emov|[Tt]rocar|[Dd]uplicad|[Cc]ampo|[Ee]xcede|[Rr]eferência)/gu)??[])).slice(0,17)
-             return {error:stage,tokens,detail:/^[a-z]{3,26}$/.test(e.message)?e.message:e.message.match(/ (\d{3}) /)?.[1]??e.name}}
+           return summary
+           })}finally{await sql.close()}
           }
-          const phase='publicar'
-          const paths=["docs/aulas-interativas/explorador/matematica-olimpica/aulas/22-grupos-iguais-e-tabuada.manifesto.json"]
-          const rows=[]
-          for(const file of paths){
-           const old=read('antes/'+file),current=read('novo/'+file)
-           const slug=current.courseSlug,lesson=current.lessonSlug
-           if([current,old].some(x=>x.courseSlug!==slug||x.lessonSlug!==lesson))throw Error('alvo')
-           const row={slug,lesson,old,current}
-           const {snapshot,...result}=course({...row,phase:'ler'})
-           console.log('MA27 comparar',slug,lesson,JSON.stringify(result))
-           if(result.error)process.exitCode=1
-           else if(result.novo!=='ok'||!result.publico)rows.push({...row,proof:snapshot})
-          }
-          if(phase==='publicar'&&!process.exitCode){
-           for(const row of rows.reverse()){
-            const r=course({...row,phase})
-            console.log('MA27 publicar',row.slug,row.lesson,JSON.stringify(r))
-            if(!r.confirmed)process.exitCode=1
-           }
-          }
-          if(!process.exitCode){
-           for(const file of paths){
-            const old=read('antes/'+file),current=read('novo/'+file)
-            const result=course({slug:current.courseSlug,lesson:current.lessonSlug,old,current,phase:'checar'})
-            console.log('MA27 conferir',current.lessonSlug,JSON.stringify(result))
-            if(!result.publico||result.novo!=='ok')process.exitCode=1
-           }
-          }
-          console.log('MA27 total',paths.length,rows.length)
+          const r=request('',compare,{"expected": [{"slug": "educacao-financeira-faisca", "title": "Dinheiro nas pequenas escolhas", "subtitle": "Faça compras com fichas, compare preços e guarde um pouco para depois.", "description": "O que dá para comprar com as fichas que você tem? Acompanhe a Helena e o Zappy para comparar preços, fazer escolhas e descobrir como guardar para depois. Em cada aula, assista a dois vídeos e brinque na tela. Você pode ouvir as instruções sem precisar ler.", "audience": "kids", "name": "Educação Financeira"}, {"slug": "educacao-financeira-explorador", "title": "Descobrindo o dinheiro", "subtitle": "Confira o troco, compare preços e descubra por que o dinheiro guardado pode crescer.", "description": "O pão custa 6 reais, e você paga com uma nota de 10. Quanto volta de troco? Comece pelas moedas e pelas cédulas e descubra como funcionam o Pix, os descontos, os juros, a poupança e a bolsa. Em cada aula, assista aos vídeos e pratique na tela. Você pode ouvir as instruções. No 3º ano, o curso também prepara para a OLITEF, a olimpíada de educação financeira.", "audience": "kids", "name": "Educação Financeira"}, {"slug": "educacao-financeira-construtor", "title": "Planejar, comparar e cuidar", "subtitle": "Anote o que entra e o que sai, confira os descontos e planeje suas compras.", "description": "A loja dá 10% de desconto e, na outra semana, mais 10%. No fim, são 20%? Faça as contas e descubra. Aprenda a planejar uma compra, a entender juros e parcelas e a conhecer a poupança, os títulos e a bolsa. Em cada aula, assista a dois vídeos e pratique na tela. O curso também prepara para a OLITEF, a olimpíada de educação financeira.", "audience": "kids", "name": "Educação Financeira"}, {"slug": "educacao-financeira-inventor", "title": "Entendendo as escolhas financeiras", "subtitle": "Confira promoções, entenda parcelas e juros e saiba o que perguntar antes de decidir.", "description": "O anúncio diz “só hoje!”, e o relógio está piscando. Mas qual loja é mais barata com o frete na conta? Compare ofertas, veja para onde vai cada parte da prestação e entenda as notícias sobre juros e preços. Depois, conheça a renda fixa, as ações e os fundos. Em cada aula, assista a dois vídeos e pratique na tela. O curso também prepara para a OLITEF, a olimpíada de educação financeira.", "audience": "kids", "name": "Educação Financeira"}, {"slug": "educacao-financeira-arquiteto", "title": "Analisando dinheiro e investimentos", "subtitle": "Compare poupança, títulos e ações pelo risco, pelo prazo e pelo que sobra de verdade.", "description": "O seu dinheiro rendeu, mas o preço do que você queria também subiu. Você ganhou ou não? Calcule juros e inflação, compare investimentos pelo risco e pelo prazo e confira o que sobra depois das taxas. Em cada aula, assista a dois vídeos e pratique na tela. O curso também prepara para a OLITEF, a olimpíada de educação financeira.", "audience": "kids", "name": "Educação Financeira"}, {"slug": "educacao-financeira-visionario", "title": "Decidir com números e contexto", "subtitle": "Calcule os juros, entenda as notícias da economia e decida sem se deixar pressionar.", "description": "Receber R$ 700 hoje ou R$ 960 ao longo de dois anos: qual proposta vale mais? Aprenda a comparar valores em datas diferentes, a ler as notícias sobre juros e inflação e a analisar títulos do Tesouro, ações e fundos. Em cada aula, assista a dois vídeos e pratique na tela. O curso também prepara para a OLITEF, a olimpíada de educação financeira.", "audience": "kids", "name": "Educação Financeira"}, {"slug": "educacao-financeira-realizador", "title": "Estudar e resolver problemas financeiros", "subtitle": "Organize as contas do mês, compare parcelas e investimentos e confira cada resposta.", "description": "A parcela cabe no mês. Mas quanto a compra custa no total? Organize entradas e saídas, compare o preço à vista com o parcelado e entenda a poupança, os títulos, as ações e os fundos. Em cada aula, assista a dois vídeos e pratique na tela, no seu ritmo. Para quem vai participar da OLITEF, a olimpíada de educação financeira, o curso também prepara para a prova.", "audience": "kids", "name": "Educação Financeira"}, {"slug": "educacao-financeira-realizador-responsaveis", "title": "Acompanhar a aprendizagem financeira", "subtitle": "Entenda o seu dinheiro e converse sobre ele em casa, do jeito de cada idade.", "description": "A mesada acabou no sábado. Na quarta, veio o pedido: “só dessa vez, me dá o dinheiro do brinquedo?”. O que você responde? Nas 14 primeiras aulas, organize o seu próprio dinheiro: orçamento, parcelas, juros e investimentos, com uma ideia para levar para casa em cada aula. Nas seis últimas, veja como lidar com mesada, pedidos no mercado, compras em jogos e promessas de ganho fácil. No fim, faça um simulado.", "audience": "kids", "name": "Educação Financeira · Pais e responsáveis"}, {"slug": "educacao-financeira-realizador-educadores", "title": "Ensinar educação financeira", "subtitle": "Planeje aulas sobre dinheiro para cada idade, sem expor a vida de nenhuma família.", "description": "A turma copiou a fórmula do quadro e acertou a lista inteira. Na prova, quase todo mundo errou. O que faltou? Nas 14 primeiras aulas, revise orçamento, juros, inflação e investimentos, com uma ideia para levar para a sala em cada aula. Nas seis últimas, aprenda a planejar, a adaptar para cada idade, a criar problemas, a dar pistas sem entregar a resposta e a avaliar. O curso também ajuda a preparar a turma para a OLITEF, a olimpíada de educação financeira. No fim, faça um simulado.", "audience": "adult", "name": "Educação Financeira · Professores e educadores"}, {"slug": "matematica-olimpica-faisca", "title": "Um mundo de descobertas matemáticas", "subtitle": "Descubra quantidades, formas e caminhos com peças, desenhos e pequenas histórias.", "description": "Descubra quantidades, formas e caminhos com peças, desenhos e pequenas histórias. Em cada aula, assista a dois vídeos e experimente o que aprendeu na tela. Você pode ouvir as instruções e mostrar o que descobriu sem precisar ler.", "audience": "kids", "name": "Matemática"}, {"slug": "matematica-olimpica-explorador", "title": "Detetives dos números e das formas", "subtitle": "Aprenda a desenhar o problema, perceber padrões e explicar suas descobertas.", "description": "Um muro de bloquinhos tem peças escondidas atrás. Como saber quantas são? Conte em grupos, procure o que se repete e siga as pistas para resolver problemas com números, formas, medidas e horas. Em cada aula, assista aos vídeos e pratique na tela. Você pode ouvir as instruções. O curso também prepara para a Olimpíada Mirim da OBMEP e, no 3º ano, para o Canguru de Matemática.", "audience": "kids", "name": "Matemática"}, {"slug": "matematica-olimpica-construtor", "title": "Construindo soluções matemáticas", "subtitle": "Use desenhos e números para comparar soluções e enfrentar novos desafios.", "description": "Quantos quadradinhos cobrem um mural inteiro? Dá para saber sem contar um por um. Use desenhos e contas para resolver problemas com frações, porcentagens, área, medidas e as quatro operações, e aprenda a conferir a resposta. Em cada aula, assista aos vídeos e pratique na tela. O curso também prepara para a Olimpíada Mirim da OBMEP e para o Canguru de Matemática.", "audience": "kids", "name": "Matemática"}, {"slug": "matematica-olimpica-inventor", "title": "Estratégias para problemas novos", "subtitle": "Aprenda a escolher estratégias, organizar informações e conferir seus argumentos.", "description": "Uma fita de LED troca de cor a cada segundo, sempre na mesma ordem. Que cor vai estar acesa no segundo 50? Aprenda a achar o padrão e a usar tabelas, barras, frações e figuras para resolver problemas que você nunca viu. Em cada aula, assista aos vídeos e pratique na tela. O curso também prepara para a OBMEP e para o Canguru de Matemática.", "audience": "kids", "name": "Matemática"}, {"slug": "matematica-olimpica-arquiteto", "title": "A arquitetura de uma boa solução", "subtitle": "Conecte álgebra, geometria e contagem para resolver problemas com autonomia.", "description": "Você tem 9 moedas, e cada fase do jogo dá 2 ou tira 2. Dá para chegar a 20? Descubra como mostrar que algo é impossível e use equações, gráficos, geometria e o cálculo de chances para resolver problemas. Em cada aula, assista aos vídeos e pratique na tela. O curso também prepara para a OBMEP e para o Canguru de Matemática.", "audience": "kids", "name": "Matemática"}, {"slug": "matematica-olimpica-visionario", "title": "Matemática para pensar longe", "subtitle": "Aprofunde suas estratégias e aprenda a construir soluções e demonstrações.", "description": "O padrão funcionou nas cinco primeiras vezes. Como ter certeza de que funciona sempre? Aprenda a construir demonstrações e a resolver problemas de funções, geometria, contagem e chances. Em cada aula, assista aos vídeos e pratique na tela. O curso também prepara para a OBMEP e para o Canguru de Matemática.", "audience": "kids", "name": "Matemática"}, {"slug": "matematica-olimpica-realizador", "title": "Matemática olímpica para retomar e avançar", "subtitle": "Retome os fundamentos e avance conforme sua escolaridade e seus objetivos.", "description": "Faz tempo que você não estuda Matemática? O curso retoma as contas, as frações e as medidas e segue até funções, geometria no espaço e demonstrações. Em cada aula, assista aos vídeos e pratique na tela, no seu ritmo. Para quem vai participar da OBMEP ou do Canguru de Matemática, o curso também prepara para a prova.", "audience": "kids", "name": "Matemática"}, {"slug": "apoiar-a-preparacao-matematica", "title": "Como acompanhar a preparação matemática", "subtitle": "Acompanhe a preparação com uma rotina acolhedora e ajudas que preservam a autonomia.", "description": "A escola avisou que vai ter olimpíada de Matemática, e você quer ajudar em casa. E se você não souber resolver os problemas? Não precisa saber. Em oito aulas, aprenda a fazer perguntas sem dar a resposta, a entender o que um erro mostra, a montar uma rotina curta e a chegar com calma ao dia da prova. Em cada aula, assista aos vídeos e pratique na tela. No fim, faça um simulado.", "audience": "kids", "name": "Matemática · Pais e responsáveis"}, {"slug": "ensinar-matematica-olimpica", "title": "Como ensinar matemática para olimpíadas", "subtitle": "Planeje a preparação, observe as dificuldades e ofereça a ajuda de que cada aluno precisa.", "description": "A turma arma a conta de divisão certinha, mas ninguém sabe dizer o que é o resto. Por onde começar? Em dez aulas, aprenda a descobrir de onde cada turma parte, a explicar com material, desenho e conta, a criar problemas em três níveis e a dar pistas sem entregar a resposta. Vale para turmas de 5 a 17 anos, mesmo que você nunca tenha preparado ninguém para a OBMEP ou o Canguru. No fim, faça um simulado.", "audience": "adult", "name": "Matemática · Professores e educadores"}], "before": [{"slug": "educacao-financeira-faisca", "title": "Educação financeira • Faísca: Dinheiro nas pequenas escolhas", "subtitle": null, "description": null, "audience": "kids", "name": "Educação Financeira"}, {"slug": "educacao-financeira-explorador", "title": "Educação financeira • Explorador: Descobrindo o dinheiro", "subtitle": null, "description": null, "audience": "kids", "name": "Educação Financeira"}, {"slug": "educacao-financeira-construtor", "title": "Educação financeira • Construtor: Planejar, comparar e cuidar", "subtitle": null, "description": null, "audience": "kids", "name": "Educação Financeira"}, {"slug": "educacao-financeira-inventor", "title": "Educação financeira • Inventor: Entendendo as escolhas financeiras", "subtitle": null, "description": null, "audience": "kids", "name": "Educação Financeira"}, {"slug": "educacao-financeira-arquiteto", "title": "Educação financeira • Arquiteto: Analisando dinheiro e investimentos", "subtitle": null, "description": null, "audience": "kids", "name": "Educação Financeira"}, {"slug": "educacao-financeira-visionario", "title": "Educação financeira • Visionário: Decidir com números e contexto", "subtitle": null, "description": null, "audience": "kids", "name": "Educação Financeira"}, {"slug": "educacao-financeira-realizador", "title": "Educação financeira • Realizador: Estudar e resolver problemas financeiros", "subtitle": null, "description": null, "audience": "kids", "name": "Educação Financeira"}, {"slug": "educacao-financeira-realizador-responsaveis", "title": "Educação financeira • Acompanhar a aprendizagem financeira", "subtitle": null, "description": null, "audience": "kids", "name": "Educação financeira • Acompanhar a aprendizagem financeira"}, {"slug": "educacao-financeira-realizador-educadores", "title": "Educação financeira • Ensinar educação financeira", "subtitle": null, "description": null, "audience": "adult", "name": "Educação financeira • Ensinar educação financeira"}, {"slug": "matematica-olimpica-faisca", "title": "Um mundo de descobertas matemáticas", "subtitle": "Descubra quantidades, formas e caminhos com peças, desenhos e pequenas histórias.", "description": "Formação de base; sem prova oficial correspondente por escolaridade usual. Descubra quantidades, formas e caminhos com peças, desenhos e pequenas histórias. Os vídeos estão em produção. Em staging, você já pode conferir a organização e os materiais preparados.", "audience": "kids", "name": "Matemática"}, {"slug": "matematica-olimpica-explorador", "title": "Detetives dos números e das formas", "subtitle": "Aprenda a desenhar o problema, perceber padrões e explicar suas descobertas.", "description": "Mirim 1; Canguru P somente para matrícula no 3º ano. Aprenda a desenhar o problema, perceber padrões e explicar suas descobertas. Os vídeos estão em produção. Em staging, você já pode conferir a organização e os materiais preparados.", "audience": "kids", "name": "Matemática"}, {"slug": "matematica-olimpica-construtor", "title": "Construindo soluções matemáticas", "subtitle": "Use desenhos e números para comparar soluções e enfrentar novos desafios.", "description": "Mirim 2; Canguru P no 4º ano e E no 5º ano. Use desenhos e números para comparar soluções e enfrentar novos desafios. Os vídeos estão em produção. Em staging, você já pode conferir a organização e os materiais preparados.", "audience": "kids", "name": "Matemática"}, {"slug": "matematica-olimpica-inventor", "title": "Estratégias para problemas novos", "subtitle": "Aprenda a escolher estratégias, organizar informações e conferir seus argumentos.", "description": "OBMEP 1; Canguru E no 6º ano e B no 7º ano. Aprenda a escolher estratégias, organizar informações e conferir seus argumentos. Os vídeos estão em produção. Em staging, você já pode conferir a organização e os materiais preparados.", "audience": "kids", "name": "Matemática"}, {"slug": "matematica-olimpica-arquiteto", "title": "A arquitetura de uma boa solução", "subtitle": "Conecte álgebra, geometria e contagem para resolver problemas com autonomia.", "description": "OBMEP 2; Canguru B no 8º ano e C no 9º ano. Conecte álgebra, geometria e contagem para resolver problemas com autonomia. Os vídeos estão em produção. Em staging, você já pode conferir a organização e os materiais preparados.", "audience": "kids", "name": "Matemática"}, {"slug": "matematica-olimpica-visionario", "title": "Matemática para pensar longe", "subtitle": "Aprofunde suas estratégias e aprenda a construir soluções e demonstrações.", "description": "OBMEP 3; Canguru J no 1º–2º anos e S no 3º ano. Aprofunde suas estratégias e aprenda a construir soluções e demonstrações. Os vídeos estão em produção. Em staging, você já pode conferir a organização e os materiais preparados.", "audience": "kids", "name": "Matemática"}, {"slug": "matematica-olimpica-realizador", "title": "Matemática olímpica para retomar e avançar", "subtitle": "Retome os fundamentos e avance conforme sua escolaridade e seus objetivos.", "description": "Nível definido pela equivalência escolar e pelas condições do regulamento vigente. Retome os fundamentos e avance conforme sua escolaridade e seus objetivos. Os vídeos estão em produção. Em staging, você já pode conferir a organização e os materiais preparados.", "audience": "kids", "name": "Matemática"}, {"slug": "apoiar-a-preparacao-matematica", "title": "Como acompanhar a preparação matemática", "subtitle": "Acompanhe a preparação com uma rotina acolhedora e ajudas que preservam a autonomia.", "description": "Acompanhamento da preparação; não é curso de aluno. Acompanhe a preparação com uma rotina acolhedora e ajudas que preservam a autonomia. Os vídeos estão em produção. Em staging, você já pode conferir a organização e os materiais preparados.", "audience": "kids", "name": "Matemática · Pais e responsáveis"}, {"slug": "ensinar-matematica-olimpica", "title": "Como ensinar matemática para olimpíadas", "subtitle": "Planeje a preparação, observe as dificuldades e ofereça a ajuda de que cada aluno precisa.", "description": "Acompanhamento da preparação; não é curso de aluno. Planeje a preparação, observe as dificuldades e ofereça a ajuda de que cada aluno precisa. Os vídeos estão em produção. Em staging, você já pode conferir a organização e os materiais preparados.", "audience": "adult", "name": "Matemática · Professores e educadores"}], "libs": [{"slug": "computacao-arquiteto-avancado", "title": "Computação · Arquiteto · Avançado", "prev": "Computação • Arquiteto • Avançado"}, {"slug": "computacao-arquiteto-basico", "title": "Computação · Arquiteto · Básico", "prev": "Computação • Arquiteto • Básico"}, {"slug": "computacao-arquiteto-intermediario", "title": "Computação · Arquiteto · Intermediário", "prev": "Computação • Arquiteto • Intermediário"}, {"slug": "computacao-construtor-avancado", "title": "Computação · Construtor · Avançado", "prev": "Computação • Construtor • Avançado"}, {"slug": "computacao-construtor-basico", "title": "Computação · Construtor · Básico", "prev": "Computação • Construtor • Básico"}, {"slug": "computacao-construtor-intermediario", "title": "Computação · Construtor · Intermediário", "prev": "Computação • Construtor • Intermediário"}, {"slug": "computacao-explorador-avancado", "title": "Computação · Explorador · Avançado", "prev": "Computação • Explorador • Avançado"}, {"slug": "computacao-explorador-basico", "title": "Computação · Explorador · Básico", "prev": "Computação • Explorador • Básico"}, {"slug": "computacao-explorador-intermediario", "title": "Computação · Explorador · Intermediário", "prev": "Computação • Explorador • Intermediário"}, {"slug": "computacao-faisca-avancado", "title": "Computação · Faísca · Avançado", "prev": "Computação • Faísca • Avançado"}, {"slug": "computacao-faisca-basico", "title": "Computação · Faísca · Básico", "prev": "Computação • Faísca • Básico"}, {"slug": "computacao-faisca-intermediario", "title": "Computação · Faísca · Intermediário", "prev": "Computação • Faísca • Intermediário"}, {"slug": "computacao-inventor-avancado", "title": "Computação · Inventor · Avançado", "prev": "Computação • Inventor • Avançado"}, {"slug": "computacao-inventor-basico", "title": "Computação · Inventor · Básico", "prev": "Computação • Inventor • Básico"}, {"slug": "computacao-inventor-intermediario", "title": "Computação · Inventor · Intermediário", "prev": "Computação • Inventor • Intermediário"}, {"slug": "computacao-realizador-avancado", "title": "Computação · Realizador · Avançado", "prev": "Computação • Realizador • Avançado"}, {"slug": "computacao-realizador-basico", "title": "Computação · Realizador · Básico", "prev": "Computação • Realizador • Básico"}, {"slug": "computacao-realizador-intermediario", "title": "Computação · Realizador · Intermediário", "prev": "Computação • Realizador • Intermediário"}, {"slug": "computacao-visionario-avancado", "title": "Computação · Visionário · Avançado", "prev": "Computação • Visionário • Avançado"}, {"slug": "computacao-visionario-basico", "title": "Computação · Visionário · Básico", "prev": "Computação • Visionário • Básico"}, {"slug": "computacao-visionario-intermediario", "title": "Computação · Visionário · Intermediário", "prev": "Computação • Visionário • Intermediário"}, {"slug": "educacao-financeira-arquiteto-avaliacao", "title": "Educação financeira · Arquiteto · Simulado final", "prev": "Educação financeira • Arquiteto • Revisão final"}, {"slug": "educacao-financeira-arquiteto-avancado", "title": "Educação financeira · Arquiteto · Avançado", "prev": "Educação financeira • Arquiteto • Avançado"}, {"slug": "educacao-financeira-arquiteto-basico", "title": "Educação financeira · Arquiteto · Básico", "prev": "Educação financeira • Arquiteto • Básico"}, {"slug": "educacao-financeira-arquiteto-intermediario", "title": "Educação financeira · Arquiteto · Intermediário", "prev": "Educação financeira • Arquiteto • Intermediário"}, {"slug": "educacao-financeira-construtor-avaliacao", "title": "Educação financeira · Construtor · Simulado final", "prev": "Educação financeira • Construtor • Revisão final"}, {"slug": "educacao-financeira-construtor-avancado", "title": "Educação financeira · Construtor · Avançado", "prev": "Educação financeira • Construtor • Avançado"}, {"slug": "educacao-financeira-construtor-basico", "title": "Educação financeira · Construtor · Básico", "prev": "Educação financeira • Construtor • Básico"}, {"slug": "educacao-financeira-construtor-intermediario", "title": "Educação financeira · Construtor · Intermediário", "prev": "Educação financeira • Construtor • Intermediário"}, {"slug": "educacao-financeira-explorador-avaliacao", "title": "Educação financeira · Explorador · Simulado final", "prev": "Educação financeira • Explorador • Revisão final"}, {"slug": "educacao-financeira-explorador-avancado", "title": "Educação financeira · Explorador · Avançado", "prev": "Educação financeira • Explorador • Avançado"}, {"slug": "educacao-financeira-explorador-basico", "title": "Educação financeira · Explorador · Básico", "prev": "Educação financeira • Explorador • Básico"}, {"slug": "educacao-financeira-explorador-intermediario", "title": "Educação financeira · Explorador · Intermediário", "prev": "Educação financeira • Explorador • Intermediário"}, {"slug": "educacao-financeira-faisca-avancado", "title": "Educação financeira · Faísca · Avançado", "prev": "Educação financeira • Faísca • Avançado"}, {"slug": "educacao-financeira-faisca-basico", "title": "Educação financeira · Faísca · Básico", "prev": "Educação financeira • Faísca • Básico"}, {"slug": "educacao-financeira-faisca-desafio", "title": "Educação financeira · Faísca · Desafio final", "prev": "Educação financeira • Faísca • Pequenas escolhas"}, {"slug": "educacao-financeira-faisca-intermediario", "title": "Educação financeira · Faísca · Intermediário", "prev": "Educação financeira • Faísca • Intermediário"}, {"slug": "educacao-financeira-inventor-avaliacao", "title": "Educação financeira · Inventor · Simulado final", "prev": "Educação financeira • Inventor • Revisão final"}, {"slug": "educacao-financeira-inventor-avancado", "title": "Educação financeira · Inventor · Avançado", "prev": "Educação financeira • Inventor • Avançado"}, {"slug": "educacao-financeira-inventor-basico", "title": "Educação financeira · Inventor · Básico", "prev": "Educação financeira • Inventor • Básico"}, {"slug": "educacao-financeira-inventor-intermediario", "title": "Educação financeira · Inventor · Intermediário", "prev": "Educação financeira • Inventor • Intermediário"}, {"slug": "educacao-financeira-realizador-avaliacao", "title": "Educação financeira · Realizador · Simulado final", "prev": "Educação financeira • Realizador • Revisão final"}, {"slug": "educacao-financeira-realizador-avancado", "title": "Educação financeira · Realizador · Avançado", "prev": "Educação financeira • Realizador • Avançado"}, {"slug": "educacao-financeira-realizador-basico", "title": "Educação financeira · Realizador · Básico", "prev": "Educação financeira • Realizador • Básico"}, {"slug": "educacao-financeira-realizador-educadores-avancado", "title": "Educação financeira · Educadores · Avançado", "prev": "Educação financeira • Educadores • Avançado"}, {"slug": "educacao-financeira-realizador-educadores-basico", "title": "Educação financeira · Educadores · Básico", "prev": "Educação financeira • Educadores • Básico"}, {"slug": "educacao-financeira-realizador-educadores-intermediario", "title": "Educação financeira · Educadores · Intermediário", "prev": "Educação financeira • Educadores • Intermediário"}, {"slug": "educacao-financeira-realizador-intermediario", "title": "Educação financeira · Realizador · Intermediário", "prev": "Educação financeira • Realizador • Intermediário"}, {"slug": "educacao-financeira-realizador-responsaveis-avancado", "title": "Educação financeira · Famílias · Avançado", "prev": "Educação financeira • Famílias • Avançado"}, {"slug": "educacao-financeira-realizador-responsaveis-basico", "title": "Educação financeira · Famílias · Básico", "prev": "Educação financeira • Famílias • Básico"}, {"slug": "educacao-financeira-realizador-responsaveis-intermediario", "title": "Educação financeira · Famílias · Intermediário", "prev": "Educação financeira • Famílias • Intermediário"}, {"slug": "educacao-financeira-visionario-avaliacao", "title": "Educação financeira · Visionário · Simulado final", "prev": "Educação financeira • Visionário • Revisão final"}, {"slug": "educacao-financeira-visionario-avancado", "title": "Educação financeira · Visionário · Avançado", "prev": "Educação financeira • Visionário • Avançado"}, {"slug": "educacao-financeira-visionario-basico", "title": "Educação financeira · Visionário · Básico", "prev": "Educação financeira • Visionário • Básico"}, {"slug": "educacao-financeira-visionario-intermediario", "title": "Educação financeira · Visionário · Intermediário", "prev": "Educação financeira • Visionário • Intermediário"}]})
+          const {changed,...report}=r
+          console.log('MA27 catalogo',JSON.stringify(report))
+          for(let i=0;i<changed.length;i+=4)console.log('MA27 editorial',JSON.stringify(changed.slice(i,i+4)))
           NODE
