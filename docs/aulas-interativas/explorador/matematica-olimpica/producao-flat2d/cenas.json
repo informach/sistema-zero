@@ -10679,7 +10679,7 @@
       "clipe": "video-31-ideia",
       "aula": 31,
       "titulo": "Da pergunta ao gráfico",
-      "duracaoEstimadaS": 54,
+      "duracaoEstimadaS": 86,
       "elenco": ["helena", "debinha-crianca"],
       "figurino": {
         "helena": "helena-aula",
@@ -10689,17 +10689,17 @@
       "objetos": ["cartao-de-resposta", "tabela-de-votos", "grafico-de-colunas", "suco"],
       "planos": [
         {
-          "ancora": "A Debinha quer saber qual suco a turma prefere e perguntou a cada pessoa.",
+          "ancora": "Oi!",
           "plano": "conjunto",
           "alvo": "cena"
         },
         {
-          "ancora": "Conte cada resposta uma vez só: contou, marca.",
+          "ancora": "Conte cada resposta uma vez só.",
           "plano": "detalhe",
           "alvo": "cartoes"
         },
         {
-          "ancora": "É como arrumar brinquedos em pilhas: na pilha certa, dá para ver de longe qual tem mais.",
+          "ancora": "É como empilhar bloquinhos do mesmo tamanho, começando no chão.",
           "plano": "proximo",
           "alvo": "quadro-analogia",
           "transicao": "corte"
@@ -10713,19 +10713,19 @@
       ],
       "eventos": [
         {
-          "ancora": "A Debinha quer saber qual suco a turma prefere e perguntou a cada pessoa.",
+          "ancora": "Oi!",
           "alvo": "cena",
           "mecanismo": "aparecer",
           "detalhe": "Debinha na praça com uma prancheta e dez cartões misturados, cada um com um suco: laranja, uva ou limão. Helena à esquerda."
         },
         {
-          "ancora": "A Debinha quer saber qual suco a turma prefere e perguntou a cada pessoa.",
+          "ancora": "Oi!",
           "alvo": "helena",
           "pose": "apresentar",
           "expressao": "curiosa"
         },
         {
-          "ancora": "A Debinha quer saber qual suco a turma prefere e perguntou a cada pessoa.",
+          "ancora": "Oi!",
           "alvo": "debinha-crianca",
           "pose": "repouso"
         },
@@ -10742,37 +10742,37 @@
           "pose": "pensar"
         },
         {
-          "ancora": "Conte cada resposta uma vez só: contou, marca.",
+          "ancora": "Conte cada resposta uma vez só.",
           "alvo": "cartoes",
           "mecanismo": "copiar",
           "detalhe": "Um cartão ganha um visto e um risquinho aparece na linha do suco; depois outro."
         },
         {
-          "ancora": "Laranja, cinco.",
+          "ancora": "Vamos contar os risquinhos?",
           "alvo": "tabela",
           "mecanismo": "contar",
           "detalhe": "Os três totais aparecem na tabela, um de cada vez."
         },
         {
-          "ancora": "Agora o gráfico: uma coluna para cada suco, um quadradinho para cada resposta.",
+          "ancora": "Posso mostrar as mesmas respostas num gráfico.",
           "alvo": "colunas",
           "mecanismo": "barra",
           "detalhe": "As três colunas crescem, quadradinho por quadradinho."
         },
         {
-          "ancora": "A coluna mais alta é a da laranja: é o suco que mais aparece.",
+          "ancora": "Qual suco ganhou?",
           "alvo": "coluna-laranja",
           "mecanismo": "contorno",
           "detalhe": "A coluna da laranja acende, e depois a do limão; o título \"Suco preferido da turma\" aparece em cima."
         },
         {
-          "ancora": "É como arrumar brinquedos em pilhas: na pilha certa, dá para ver de longe qual tem mais.",
+          "ancora": "É como empilhar bloquinhos do mesmo tamanho, começando no chão.",
           "alvo": "quadro-analogia",
           "mecanismo": "analogia",
           "detalhe": "Desenho de 2 a 3 s: três pilhas de blocos de alturas diferentes."
         },
         {
-          "ancora": "É como arrumar brinquedos em pilhas: na pilha certa, dá para ver de longe qual tem mais.",
+          "ancora": "É como empilhar bloquinhos do mesmo tamanho, começando no chão.",
           "alvo": "helena",
           "pose": "repouso",
           "expressao": "satisfeita"
@@ -10799,7 +10799,7 @@
       "clipe": "video-31-aplicar",
       "aula": 31,
       "titulo": "O gráfico responde perguntas",
-      "duracaoEstimadaS": 79,
+      "duracaoEstimadaS": 134,
       "elenco": ["helena", "dede-crianca", "zappy"],
       "figurino": {
         "helena": "helena-aula",
@@ -10814,7 +10814,7 @@
       ],
       "planos": [
         {
-          "ancora": "No gráfico, cada quadradinho é uma resposta.",
+          "ancora": "Lembra da pesquisa de sucos da Debinha?",
           "plano": "medio",
           "alvo": "ideia-da-parte-1"
         },
@@ -10824,12 +10824,12 @@
           "alvo": "cena"
         },
         {
-          "ancora": "Comparo as duas colunas.",
+          "ancora": "Vou juntar as duas colunas, lado a lado.",
           "plano": "comparacao",
           "alvo": "duas-colunas"
         },
         {
-          "ancora": "São quatro a mais.",
+          "ancora": "Quatro pessoas a mais!",
           "plano": "detalhe",
           "alvo": "diferenca"
         },
@@ -10844,7 +10844,7 @@
           "alvo": "colunas"
         },
         {
-          "ancora": "Agora é a sua vez: conte as respostas da turma sobre a fruta preferida e monte o gráfico.",
+          "ancora": "No jogo, a pergunta é sobre a fruta preferida.",
           "plano": "medio",
           "alvo": "palco-do-jogo",
           "transicao": "fusao"
@@ -10857,13 +10857,13 @@
       ],
       "eventos": [
         {
-          "ancora": "No gráfico, cada quadradinho é uma resposta.",
+          "ancora": "Lembra da pesquisa de sucos da Debinha?",
           "alvo": "ideia-da-parte-1",
           "mecanismo": "aparecer",
           "detalhe": "O desenho da ideia da parte 1, pequeno, ao lado da Helena."
         },
         {
-          "ancora": "No gráfico, cada quadradinho é uma resposta.",
+          "ancora": "Lembra da pesquisa de sucos da Debinha?",
           "alvo": "helena",
           "pose": "apresentar",
           "expressao": "satisfeita"
@@ -10886,25 +10886,25 @@
           "pose": "sentado"
         },
         {
-          "ancora": "Quantas pessoas vão a pé a mais do que de bicicleta?",
+          "ancora": "Mais gente vai a pé do que de bicicleta. Mas quantas pessoas a mais?",
           "alvo": "helena",
           "pose": "escuta",
           "expressao": "curiosa",
           "pausaS": 3
         },
         {
-          "ancora": "Quantas pessoas vão a pé a mais do que de bicicleta?",
+          "ancora": "Mais gente vai a pé do que de bicicleta. Mas quantas pessoas a mais?",
           "alvo": "dede-crianca",
           "pose": "pensar"
         },
         {
-          "ancora": "Comparo as duas colunas.",
+          "ancora": "Vou juntar as duas colunas, lado a lado.",
           "alvo": "duas-colunas",
           "mecanismo": "comparar",
           "detalhe": "As duas colunas lado a lado; os quatro quadradinhos que passam acendem na contagem."
         },
         {
-          "ancora": "São quatro a mais.",
+          "ancora": "Quatro pessoas a mais!",
           "alvo": "diferenca",
           "mecanismo": "aparecer",
           "detalhe": "O 4 aparece ao lado da parte que passou."
@@ -10918,7 +10918,7 @@
           "ancora": "Boa, Zappy!",
           "alvo": "colunas",
           "mecanismo": "separar-juntar",
-          "detalhe": "As três colunas se empilham numa só, com o 12 ao lado."
+          "detalhe": "O total se forma com as parcelas sobre as três colunas."
         },
         {
           "ancora": "Boa, Zappy!",
@@ -10926,25 +10926,25 @@
           "pose": "celebrando"
         },
         {
-          "ancora": "E se a pergunta falar também da turma?",
+          "ancora": "E se o Dedé separar as respostas de quem estuda de manhã e de quem estuda à tarde?",
           "alvo": "tabela-de-dupla-entrada",
           "mecanismo": "aparecer",
           "detalhe": "Uma tabela com três linhas (a pé, ônibus, bicicleta) e duas colunas (manhã, tarde): 4 e 2, 1 e 3, 1 e 1. Os nomes das linhas acendem; depois, os das colunas."
         },
         {
-          "ancora": "A pé e de manhã: sigo a linha, sigo a coluna, e elas se encontram no quatro.",
+          "ancora": "Quantas pessoas da manhã vão a pé?",
           "alvo": "encontro",
           "mecanismo": "contorno",
           "detalhe": "A linha a pé e a coluna manhã acendem, e o 4 fica com um contorno."
         },
         {
-          "ancora": "Agora é a sua vez: conte as respostas da turma sobre a fruta preferida e monte o gráfico.",
+          "ancora": "No jogo, a pergunta é sobre a fruta preferida.",
           "alvo": "palco-do-jogo",
           "mecanismo": "troca-estado",
-          "detalhe": "Fusão para o palco do jogo da aula 31: os cartões misturados e as três colunas vazias."
+          "detalhe": "Fusão para o palco do jogo da aula 31: treze cartões, o primeiro visto e o mais da maçã. Mostrar a nova tabela sem a resposta."
         },
         {
-          "ancora": "Agora é a sua vez: conte as respostas da turma sobre a fruta preferida e monte o gráfico.",
+          "ancora": "No jogo, a pergunta é sobre a fruta preferida.",
           "alvo": "helena",
           "pose": "apresentar",
           "expressao": "curiosa"
@@ -10957,7 +10957,7 @@
           "pausaS": 3
         }
       ],
-      "terminaEm": "os doze cartões do jogo misturados e as três colunas vazias"
+      "terminaEm": "os treze cartões do jogo misturados e as três colunas vazias"
     },
     {
       "clipe": "video-32-ideia",

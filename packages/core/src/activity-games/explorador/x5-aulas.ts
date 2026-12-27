@@ -912,9 +912,9 @@ export const X5_AULAS: AulasExploradorDoGrupo = {
   // E31 · A pesquisa da turma
   31: [
     {
-      prompt: 'Conte as respostas da turma e monte o gráfico.',
+      prompt: 'Marque cada fruta. Para cada cartão, toque no mais da fruta no gráfico.',
       hints: [
-        'Toque numa resposta para marcar que já contou.',
+        'Se contou duas vezes, toque no menos da mesma fruta.',
         'Olhe a coluna da maçã e a da uva. Quanto uma passa da outra?',
       ],
       rever: 'No vídeo: conte cada resposta uma vez só.',

@@ -2293,9 +2293,16 @@ export function QuadroSaco({ q, v, travado, parado, marks, mudar }: PropsDoQuadr
   )
 }
 
+const coresPesquisa: Readonly<Record<string, string | undefined>> = {
+  maca: HEX.vermelho,
+  banana: HEX.amarelo,
+  uva: HEX.roxo,
+}
 export function QuadroPesquisa({ q, v, travado, parado, marks, mudar }: PropsDoQuadro<'pesquisa'>) {
   const [contadas, contar] = useState<readonly number[]>([])
-  const teto = Math.max(6, ...v)
+  // Um voto conserva a mesma altura quando outra coluna cresce.
+  const teto = Math.max(6, q.respostas.length, ...v)
+  const cheio = v.reduce((soma, n) => soma + n, 0) >= q.respostas.length
   return (
     <div className="flex w-full flex-wrap items-center justify-center gap-5">
       <div
@@ -2317,23 +2324,36 @@ export function QuadroPesquisa({ q, v, travado, parado, marks, mudar }: PropsDoQ
               aria-pressed={on}
               disabled={travado}
               onClick={() => contar(on ? contadas.filter((n) => n !== i) : [...contadas, i])}
-              className="grid min-h-14 min-w-14 cursor-pointer place-items-center border-0 p-1"
+              className="relative grid min-h-14 min-w-14 cursor-pointer place-items-center border-0 p-1"
               style={{
                 borderRadius: 14,
                 background: on ? COR.verdeClaro : COR.fundo3,
-                opacity: on ? 0.55 : 1,
+                boxShadow: on ? 'inset 0 0 0 3px ' + COR.verdeEscuro : undefined,
               }}
             >
               <DesenhoDoItem item={item.figura ? { figura: item.figura } : item} lado={42} />
+              {on && (
+                <span
+                  aria-hidden="true"
+                  className="absolute -right-1 -top-1 grid size-6 place-items-center rounded-full text-base font-black leading-none text-white"
+                  style={{ background: COR.verdeEscuro }}
+                >
+                  ✓
+                </span>
+              )}
             </button>
           )
         })}
       </div>
-      <div className="flex items-end justify-center gap-3" role="group" aria-label="Gráfico">
+      <div
+        className="flex items-end justify-center gap-1 sm:gap-3"
+        role="group"
+        aria-label="Gráfico"
+      >
         {q.categorias.map((item, i) => (
           <div
             key={nomeDoItem(item)}
-            className="flex flex-col items-center gap-2 p-2"
+            className="flex flex-col items-center gap-1 px-1 py-2 sm:gap-2 sm:px-2"
             style={{
               borderRadius: 18,
               ...(marks.has(`coluna-${i}`) ? { boxShadow: ANEL_ACESO } : {}),
@@ -2343,7 +2363,13 @@ export function QuadroPesquisa({ q, v, travado, parado, marks, mudar }: PropsDoQ
             <div
               aria-hidden="true"
               className="flex flex-col-reverse"
-              style={{ height: 156, width: 62, borderBottom: `5px solid ${COR.tinta}` }}
+              style={{
+                height: 161,
+                width: 62,
+                background: COR.fundo3,
+                borderRadius: '6px 6px 0 0',
+                borderBottom: `5px solid ${COR.tinta}`,
+              }}
             >
               {Array.from({ length: v[i] ?? 0 }, (_, n) => (
                 <span
@@ -2353,7 +2379,7 @@ export function QuadroPesquisa({ q, v, travado, parado, marks, mudar }: PropsDoQ
                     height: 156 / teto - 2,
                     marginTop: 2,
                     borderRadius: 5,
-                    background: Object.values(HEX)[i],
+                    background: coresPesquisa[item.figura ?? ''] ?? Object.values(HEX)[i],
                   }}
                 />
               ))}
@@ -2372,7 +2398,7 @@ export function QuadroPesquisa({ q, v, travado, parado, marks, mudar }: PropsDoQ
                 </Botao>
                 <Botao
                   label={`Pôr na coluna ${nomeDoItem(item)}`}
-                  disabled={travado || (v[i] ?? 0) >= 20}
+                  disabled={travado || cheio}
                   onClick={() => mudar(troca(v, i, (v[i] ?? 0) + 1))}
                   style={{ minWidth: 54, minHeight: 72, padding: 0 }}
                 >
