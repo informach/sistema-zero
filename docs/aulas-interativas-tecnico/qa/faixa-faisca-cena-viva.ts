@@ -944,7 +944,7 @@ export function trilhaDaFaixa() {
     publico: 'kids',
     faixa: 'faisca',
     area: 'criacao-de-jogos',
-    nome: 'Criação de Jogos · Faísca',
+    nome: 'Criação de Jogos',
     objetivo:
       'Criar os primeiros jogos com blocos de figura, sem precisar ler: o personagem anda, reage ao toque, repete, acende a luz e junta estrelas, no palco e na mesa 3D.',
     metas: [

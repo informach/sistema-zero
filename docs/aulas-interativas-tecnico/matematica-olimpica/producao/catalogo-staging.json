@@ -1477,7 +1477,7 @@
   "tracks": [
     {
       "key": "matematica-olimpica-faisca",
-      "name": "Matemática · Faísca",
+      "name": "Matemática",
       "ageBand": "faisca",
       "audience": "kids",
       "areaSlug": "matematica",
@@ -1506,7 +1506,7 @@
     },
     {
       "key": "matematica-olimpica-explorador",
-      "name": "Matemática · Explorador",
+      "name": "Matemática",
       "ageBand": "explorador",
       "audience": "kids",
       "areaSlug": "matematica",
@@ -1543,7 +1543,7 @@
     },
     {
       "key": "matematica-olimpica-construtor",
-      "name": "Matemática · Construtor",
+      "name": "Matemática",
       "ageBand": "construtor",
       "audience": "kids",
       "areaSlug": "matematica",
@@ -1584,7 +1584,7 @@
     },
     {
       "key": "matematica-olimpica-inventor",
-      "name": "Matemática · Inventor",
+      "name": "Matemática",
       "ageBand": "inventor",
       "audience": "kids",
       "areaSlug": "matematica",
@@ -1625,7 +1625,7 @@
     },
     {
       "key": "matematica-olimpica-arquiteto",
-      "name": "Matemática · Arquiteto",
+      "name": "Matemática",
       "ageBand": "arquiteto",
       "audience": "kids",
       "areaSlug": "matematica",
@@ -1666,7 +1666,7 @@
     },
     {
       "key": "matematica-olimpica-visionario",
-      "name": "Matemática · Visionário",
+      "name": "Matemática",
       "ageBand": "visionario",
       "audience": "kids",
       "areaSlug": "matematica",
@@ -1707,7 +1707,7 @@
     },
     {
       "key": "matematica-olimpica-realizador",
-      "name": "Matemática · Realizador",
+      "name": "Matemática",
       "ageBand": "realizador",
       "audience": "kids",
       "areaSlug": "matematica",

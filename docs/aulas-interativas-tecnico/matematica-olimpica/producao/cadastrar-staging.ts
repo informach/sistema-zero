@@ -54,7 +54,7 @@ if (action === 'probe' || action === 'area') {
             serviceSha: result.serviceSha,
             courses: result.courses.items.length,
             tracks: result.matrix.tracks.filter((t: any) =>
-              catalog.tracks.some((x: any) => x.name === t.name),
+              catalog.tracks.some((x: any) => x.name === t.name && x.ageBand === t.ageBand),
             ).length,
           },
     ),
