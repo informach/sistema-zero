@@ -118,3 +118,26 @@ uma réplica recém-publicada. O teste do launcher cobre o contrato simulado.
 
 Para reverter a preparação, alterar apenas o código da sonda e o adaptador.
 Não desabilitar os controles de sessão, a rotação de chaves ou o proxy.
+
+## Atualização de 27/12 — entrada na aula
+
+Na página Minha família, o menu e o resumo reaproveitam a leitura de faixas na
+mesma requisição para a mesma lista de perfis. Uma nova requisição volta a
+verificar a sessão e a permissão de progresso.
+
+No Kids, conferir o caminho Aprender → Matemática Olímpica da Faísca → aula 2.
+O curso e a aula iniciam as leituras independentes junto com a moldura.
+O player importa as atividades interativas sob demanda. Em uma parte que exige
+assistir primeiro, o início do vídeo já pode carregar a prática sob o aviso.
+Pausar e retomar conserva o que está montado. A exigência de vídeo e a
+conferência das respostas continuam no servidor. Na primeira prática há quatro
+pedras no lago e duas no carrinho. Todas têm o mesmo cinza, inclusive ao mudar
+de lugar. A dica distingue o grupo pelo contorno.
+
+Para homologar uma família antiga, usar uma vaga de assinatura realmente
+atribuída ao perfil, com catálogo digital familiar vigente. Conferir lista,
+curso e aula, inclusive curso exclusivo do Kids. Jornada sem catálogo cobre
+somente o curso compartilhado. Cortesia de curso continua individual. Verificar
+a recusa para outro perfil, outra família, fonte revogada e vaga vencida ou
+encerrada. A assinatura familiar não abre o destino Escola. O ajuste não
+requer nova licença, alteração de preço ou migração.

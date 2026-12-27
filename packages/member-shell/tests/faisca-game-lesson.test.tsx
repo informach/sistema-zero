@@ -5,8 +5,9 @@ import {
   isInteractiveBlock,
   publicInteractiveBlock,
 } from '@sistemazero/core/learning'
-import { renderToStaticMarkup } from 'react-dom/server'
+import { renderToReadableStream, renderToStaticMarkup } from 'react-dom/server'
 import { InteractiveLessonBlock } from '../src/components/learning-activity'
+import { InteractiveLessonBlock as Pratica } from '../src/components/lesson-interactive'
 import { partirSecao } from '../src/lib/lesson-split'
 
 /** O "Faça você" das aulas da Faísca: dois momentos do jogo da Faísca dentro da aula. */
@@ -138,4 +139,20 @@ test('Oficina do Bairro também serve às formações com leitura e sem vídeo',
     expect(html).not.toContain('Como no vídeo')
     expect(html).toContain('Agora outro caso')
   }
+})
+
+test('a prática pode aguardar o vídeo e abrir com o conteúdo público da aula', async () => {
+  const block = {
+    id: 'faca',
+    blockRevision: 'r1',
+    kind: 'interactive' as const,
+    sortOrder: 0,
+    content: publicInteractiveBlock(completo),
+  }
+  expect(renderToStaticMarkup(<Pratica block={block} waitForVideo />)).toBe('')
+  const stream = await renderToReadableStream(<Pratica block={block} />)
+  await stream.allReady
+  const html = await new Response(stream).text()
+  expect(html).toContain('Como no vídeo')
+  expect(html).not.toContain('Gabarito secreto!')
 })

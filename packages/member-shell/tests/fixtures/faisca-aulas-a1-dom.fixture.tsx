@@ -110,20 +110,37 @@ test('A01 M2: contar tocando (de novo é recusado); as cartas têm bolinhas', as
 
 test('A02 M1: as duas chegam, a carta 6 abre a etapa 2, duas saem e passa', async () => {
   const game = await mount(momento(2, 1))
+  const conferirPedras = (noCarrinho: number, comDica = false) => {
+    const pedras = game.container.querySelectorAll('button[aria-label^="Pedra "]')
+    expect(pedras).toHaveLength(6)
+    expect(game.container.querySelectorAll('[aria-label="Pedra no carrinho"]')).toHaveLength(
+      noCarrinho,
+    )
+    for (const pedra of pedras) {
+      const corpo = pedra.querySelector('svg path')
+      expect(corpo?.getAttribute('fill')).toBe('#a9b4c8')
+      if (!comDica) expect(corpo?.getAttribute('stroke')).toBe('#6b7891')
+    }
+  }
+  conferirPedras(2)
   await game.tap('Pedra no lago')
   expect(game.said.at(-1)).toBe('Essa já estava no lago. Leve as do carrinho.')
   await game.tap('Pedra no carrinho')
+  conferirPedras(1)
   await game.tap('Pedra no carrinho')
+  conferirPedras(0)
   expect(game.said.at(-1)).toBe('Quantas pedras agora?')
   // As cartas mostram bolinhas (a Faísca não lê algarismos).
   expect(game.container.querySelectorAll('[aria-label="6"] .rounded-full')).toHaveLength(6)
   await game.tap('4')
   expect(await game.check()).toMatchObject({ marks: ['carta-4', 'novas'] })
+  conferirPedras(0, true)
   await game.tap('6')
   expect(await game.check()).toMatchObject({ result: 'not_yet', marks: ['etapa-2'] })
   await game.tap('Pedra no lago', 0)
   expect(game.said.at(-1)).toBe('Saiu uma. Leve mais uma.')
   await game.tap('Pedra no lago', 0)
+  conferirPedras(2)
   expect(await game.check()).toMatchObject({ result: 'passed' })
   await game.close()
 })
