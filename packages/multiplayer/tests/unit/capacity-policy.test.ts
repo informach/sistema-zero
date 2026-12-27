@@ -79,7 +79,17 @@ describe('MP-54: capacidade ativa', () => {
   })
 
   test('com certificado, no máximo 70% da carga sustentável', () => {
-    const certificate = { sustainableRooms: 40, certifiedOn: '2027-01-10', evidence: 'MP-58' }
+    const certificate = {
+      sustainableRooms: 40,
+      certifiedOn: '2027-01-10',
+      evidence: 'MP-58',
+      scope: {
+        kernelSha256: 'e'.repeat(64),
+        kernelProcessesPerNode: 4,
+        replicas: 2,
+        containerLimits: { cpu: null, memoryBytes: null },
+      },
+    }
     expect(resolveActiveCapacity({ configured: undefined, certificate })).toEqual({
       activeRooms: 28,
       basis: 'certified',

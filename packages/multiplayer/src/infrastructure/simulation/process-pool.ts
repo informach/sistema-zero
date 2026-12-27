@@ -44,6 +44,12 @@ export type KernelPoolEvent =
   /** Passo acima de `kernelDeadlineMs` que ainda não acaba a sala (estouro isolado). */
   | { type: 'work-overrun'; room: string; stepMs: number; overruns: number }
 
+/**
+ * Processos de kernel por nó (o limite explícito do pool). Faz parte do escopo do certificado de
+ * carga (MP-60): mudar este número invalida a capacidade certificada.
+ */
+export const KERNEL_PROCESSES_PER_NODE = 4
+
 export interface KernelPoolOptions {
   kernelPath: string
   kernelHash: string
@@ -438,7 +444,7 @@ export class KernelProcessPool {
       options.maxRoomsPerProcess ?? MAX_ROOMS_PER_PROCESS,
       MAX_ROOMS_PER_PROCESS,
     )
-    this.#maxProcesses = options.maxProcesses ?? 4
+    this.#maxProcesses = options.maxProcesses ?? KERNEL_PROCESSES_PER_NODE
   }
 
   /** Quantas salas cabem neste processo do serviço (o registro anuncia a capacidade livre). */
