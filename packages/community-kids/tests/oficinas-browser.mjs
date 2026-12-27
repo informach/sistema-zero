@@ -81,6 +81,30 @@ async function girarNaChamada(page) {
     await barraNoLugar(page)
   }
 }
+async function videosNoLugar(page) {
+  const antes = page.viewportSize()
+  await page.waitForFunction(() => {
+    const videos = [...document.querySelectorAll('.sz-live-stage video')]
+    return videos.length === 6 && videos.every((v) => v.videoWidth > 0)
+  })
+  try {
+    for (const viewport of [antes, { width: 320, height: 640 }]) {
+      await page.setViewportSize(viewport)
+      await barraNoLugar(page)
+      const medidas = await page.evaluate(() => {
+        const caixa = (seletor) => document.querySelector(seletor).getBoundingClientRect()
+        return {
+          nomes: caixa('.sz-live-stage-enlarge').left - caixa('.sz-live-stage-labels').right,
+          cameras: caixa('.sz-live-stage-camera').left - caixa('.sz-live-stage-peers').right,
+        }
+      })
+      assert.ok(medidas.nomes >= 4, 'o botão de ampliar cobre o nome')
+      assert.ok(medidas.cameras >= 4, 'as miniaturas cobrem a câmera de quem apresenta')
+    }
+  } finally {
+    await page.setViewportSize(antes)
+  }
+}
 const ROTEIRO = [
   ['agenda', 'cheia', 'Oficinas', esperar('Vamos fazer um robô')],
   ['agenda', 'marcada', 'OficinasMarcada', esperar('O robô ganha uma missão')],
@@ -91,6 +115,7 @@ const ROTEIRO = [
   ['sala', 'recepcao', 'OficinaRecepcao', esperar('Entrar na oficina')],
   ['sala', 'aberta', 'OficinaPreparar', esperar('Tudo pronto para entrar?')],
   ['sala', 'aberta', 'OficinaAoVivo', depois(entrar, girarNaChamada)],
+  ['sala', 'video', 'OficinaDemonstracao', depois(entrar, videosNoLugar)],
   [
     'sala',
     'aberta',
