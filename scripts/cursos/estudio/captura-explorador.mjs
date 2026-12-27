@@ -352,6 +352,7 @@ async function porToques(curso, { parte, passos }) {
   const pecas = {}
   const p = await pagina({ curso, parte })
   await expandir(p)
+  pecas.cena = await lugar(quadro(p).locator('.sz-palco__cena'))
   await parar(p)
   for (const passo of passos) {
     if (passo.quem) {
@@ -390,6 +391,7 @@ async function porToques(curso, { parte, passos }) {
     await p.waitForTimeout(700)
     await p.touchscreen.tap(600, 780)
     await p.waitForTimeout(400)
+    pecas.entrada ??= await lugar(naMesa.last().locator('.blocklyPath').first())
     pecas[`bloco-${passo.nome}-${passo.bloco}`] = await soEle(p, naMesa.last())
   }
   await p.close()

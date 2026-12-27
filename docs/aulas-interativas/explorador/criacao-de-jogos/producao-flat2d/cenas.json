@@ -2039,7 +2039,7 @@
       "clipe": "criacao-de-jogos-explorador-a02-p01",
       "aula": 2,
       "titulo": "Cada um do seu jeito",
-      "duracaoEstimadaS": 57,
+      "duracaoEstimadaS": 56,
       "elenco": ["helena", "zappy", "dede-crianca", "debinha-crianca"],
       "cenario": "sala-do-clube",
       "objetos": ["palco-floresta", "plaquinha-do-sapato", "plaquinha-da-mao", "botao-rodar"],
@@ -2234,16 +2234,9 @@
         },
         {
           "ancora": "Toque na bandeira verde",
-          "alvo": "helena",
-          "pose": "escuta",
-          "pausaS": 1,
-          "junto": true
-        },
-        {
-          "ancora": "Toque na bandeira verde",
           "alvo": "botao-rodar",
           "mecanismo": "contorno-progressivo",
-          "detalhe": "O palco do jogo pronto. A mão toca na bandeira verde, e o pássaro some. Tempo de ver: 1 s sem fala."
+          "detalhe": "O palco do jogo pronto. A mão toca na bandeira verde, e o pássaro some."
         },
         {
           "ancora": "e espere o pássaro voltar.",
@@ -2255,10 +2248,10 @@
           "ancora": "Depois, toque no cachorro e no pássaro.",
           "alvo": "palco-floresta",
           "mecanismo": "contorno-progressivo",
-          "detalhe": "Um contorno passa pelo cachorro e pelo pássaro."
+          "detalhe": "A mão toca no cachorro, que faz o som de bichinho, e depois no pássaro, que pula e volta ao chão."
         }
       ],
-      "terminaEm": "o jogo pronto, com um contorno no cachorro e outro no pássaro"
+      "terminaEm": "o jogo pronto, com os dois personagens depois do toque"
     },
     {
       "clipe": "criacao-de-jogos-explorador-a02-p02",
@@ -2288,7 +2281,7 @@
           "alvo": "palco-floresta"
         },
         {
-          "ancora": "Eu toco no cachorro, aqui embaixo do palco. O contorno amarelo mostra que agora é ele.",
+          "ancora": "Eu toco no cachorro, aqui embaixo do palco. O contorno azul mostra que agora é ele.",
           "plano": "detalhe",
           "alvo": "cachorro-na-fileira"
         },
@@ -2425,7 +2418,7 @@
           "detalhe": "O Estúdio com a mesa vazia. No palco, o cachorro e o pássaro ganham um contorno, um de cada vez."
         },
         {
-          "ancora": "Eu toco no cachorro, aqui embaixo do palco. O contorno amarelo mostra que agora é ele.",
+          "ancora": "Eu toco no cachorro, aqui embaixo do palco. O contorno azul mostra que agora é ele.",
           "alvo": "cachorro-na-fileira",
           "mecanismo": "contorno-progressivo",
           "detalhe": "Embaixo do palco, na fileira Personagens, a mão toca no cachorro. A miniatura ganha o contorno dourado."
