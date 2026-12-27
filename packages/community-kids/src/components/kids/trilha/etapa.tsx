@@ -21,7 +21,7 @@ import Link from 'next/link'
 import { type MouseEvent, type ReactNode, useState } from 'react'
 import { itemStatus } from '@/lib/band-tracks'
 import { type JanelaDaEtapa, janelaDaEtapa } from '@/lib/etapa'
-import { lerAcervo } from '../bibliotecas/adiantado'
+import { lerMapa } from '../bibliotecas/adiantado'
 import { ChamarAdulto } from '../moldura/chamar-adulto'
 import { useFaixa } from '../moldura/faixa'
 import { PedagogicalDifficultyBadges } from '../pedagogical-difficulty-badges'
@@ -183,7 +183,7 @@ function AbrirEtapa({
               // Só quando a criança confirma. Uma prova única pula o mapa.
               if (item.kind === 'library' && item.library && item.library.total > 1) {
                 const { libraryId } = item.library
-                entry?.startLibrary(libraryId, (signal) => lerAcervo(libraryId, null, signal))
+                entry?.startLibrary(libraryId, (signal) => lerMapa(libraryId, signal))
               }
             }}
           >
