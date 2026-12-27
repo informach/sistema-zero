@@ -65,7 +65,7 @@ export async function readProfileRecordedLicense(
       decision,
       period,
       independent:
-        (restriction === 'family_supplement' && resource.kind === 'course') || coverage.independent,
+        (restriction === 'family_supplement' && coverage.directCourse) || coverage.independent,
     }
   }
   throw new AccessDeniedError()
