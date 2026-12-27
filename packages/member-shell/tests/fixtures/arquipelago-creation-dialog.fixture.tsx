@@ -107,8 +107,8 @@ async function renderDialog(ferramenta: 'pinta' | 'molda' | 'estudio' = 'pinta')
     container.remove()
   }
   async function click(label: string) {
-    const button = [...container.querySelectorAll('button')].find((item) =>
-      item.getAttribute('aria-label') === label || item.textContent?.includes(label),
+    const button = [...container.querySelectorAll('button')].find(
+      (item) => item.getAttribute('aria-label') === label || item.textContent?.includes(label),
     )
     if (!button) throw new Error(`Botão ausente: ${label}`)
     await act(async () => button.click())

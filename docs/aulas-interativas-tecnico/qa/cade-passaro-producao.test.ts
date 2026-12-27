@@ -6,7 +6,7 @@ import { falaLimpa } from './faixa-faisca-cena-viva-videos'
 
 const raiz = resolve(import.meta.dir, '../../..')
 const ler = (caminho: string) => JSON.parse(readFileSync(resolve(raiz, caminho), 'utf8'))
-const aula1 = clipesDoCurso('cade-o-passaro').slice(0, 3)
+const aulas = clipesDoCurso('cade-o-passaro')
 const medidas: Record<string, number[]> = ler('scripts/cursos/estudio/explorador-medidas.json')[
   'cade-o-passaro'
 ]
@@ -36,14 +36,65 @@ const DO_PASSARO = [
   'escolhida-mover',
   'pega-dois-3',
 ]
+const esconder = [
+  'personagem-passaro',
+  'escolhida-quando-passaro',
+  'pega-tres-4',
+  'escolhida-jeito',
+  'pega-tres-5',
+  'campo-olho',
+  'item-olho-1',
+  'botao-rodar',
+]
+const voltar = [
+  'bloco-some-5-sz-cv-mostrar',
+  'escolhida-repetir-e-decidir',
+  'pega-volta-6',
+  'escolhida-jeito',
+  'pega-volta-7',
+  'botao-rodar',
+]
+// Ao encaixar Aparecer a mesa rola, mantendo o bloco novo dentro da área visível.
+const [x, y, w, h] = medidas['cade-o-passaro-bloco-dois-3-sz-cv-pular']!
+const dy =
+  medidas['cade-o-passaro-bloco-volta-7-sz-cv-mostrar']![1]! -
+  medidas['cade-o-passaro-bloco-volta-6-sz-cv-esperar']![1]! -
+  85.1
+const expressao = [
+  [x!, y! + dy, w!, h!],
+  'escolhida-jeito',
+  'pega-cara-8',
+  'campo-cara',
+  'item-cara-3',
+]
 const TOQUES: Record<number, (string | number[])[]> = {
+  4: [CACHORRO, PASSARO, 'botao-rodar', ...esconder, ...esconder, 'botao-verificar'],
+  5: ['botao-rodar', ...voltar, ...voltar, 'botao-verificar'],
+  6: [
+    ...expressao,
+    'campo-espera',
+    'item-espera-2',
+    'botao-rodar',
+    PASSARO,
+    'bloco-longo-6-sz-cv-esperar',
+    'escolhida-mover',
+    'pega-extra-9',
+    'botao-rodar',
+    ...expressao,
+    'botao-rodar',
+    PASSARO,
+    'botao-enviar',
+    'botao-confirmar',
+  ],
   2: [
     ...DO_CACHORRO,
     'campo-som',
-    'item-som-0',
+    'item-som-2',
     'botao-rodar',
     CACHORRO,
     ...DO_CACHORRO,
+    'campo-som',
+    'item-som-2',
     'botao-rodar',
     CACHORRO,
     'botao-verificar',
@@ -62,9 +113,9 @@ const TOQUES: Record<number, (string | number[])[]> = {
   ],
 }
 
-describe('Cadê o pássaro?, aula 1 · da narração até o toque no player', () => {
+describe('Cadê o pássaro?, aulas 1 e 2 · da narração até o toque no player', () => {
   test('cada pergunta de pensar tem pausa, e a resposta vem depois dela', () => {
-    const pausas = aula1
+    const pausas = aulas
       .flatMap((c) => c.linhas)
       .filter((l) => l.poses.some(([, , tempo, comVer]) => tempo === 3 && !comVer))
     expect(pausas.length).toBeGreaterThan(0)
@@ -75,15 +126,50 @@ describe('Cadê o pássaro?, aula 1 · da narração até o toque no player', ()
     const peca = (id: string) => lista.find((p) => p.id.startsWith(id))!
     const [antes, volta] = [peca('ator-passaro-pronto'), peca('ator-passaro-volta')]
     expect([volta.x, volta.y]).toEqual([antes.x, antes.y])
-    const bandeira = lista.filter((p) => p.id.startsWith('toque')).at(-1)!
-    expect(volta.de!).toBeGreaterThan(bandeira.de! + 1)
+    const [bandeira, cao, ave] = lista.filter((p) => p.id.startsWith('toque')).slice(-3)
+    expect(volta.de!).toBeGreaterThan(bandeira!.de! + 1)
+    expect(cao!.de!).toBeGreaterThan(volta.de!)
+    expect(ave!.de!).toBeGreaterThan(cao!.de!)
+    const salto = (volta as Peca & { mover: { em: number; y: number }[] }).mover
+    expect(salto[0]!.em).toBeGreaterThan(ave!.de!)
+    expect(Math.min(...salto.map((p) => p.y))).toBeLessThan(volta.y - 50)
+    expect(salto.at(-1)!.y).toBeCloseTo(volta.y, 1)
+  })
+  test('o pulo termina antes da expressão, e o arraste muda a casa da volta', () => {
+    const lista = pecas(6)
+    for (const cena of [3, 7]) {
+      const retorno = lista.find((p) => p.id === `ator-volta-${cena}`) as Peca & {
+        mover: { em: number; duracao: number }[]
+      }
+      const cara = lista.find((p) => p.id === `ator-surpreso-${cena}`)!
+      const pouso = retorno.mover.at(-1)!
+      expect(cara.de!).toBeGreaterThanOrEqual(pouso.em + pouso.duracao)
+      expect(cara.arte).toEndWith('cade-susto')
+    }
+    const movimento = (id: string) =>
+      (lista.find((p) => p.id === id) as Peca & { mover: { x: number; y: number }[] }).mover
+    const andar = movimento('sai-arrasto-5')
+    const mao = movimento('mao-arrasto-5')
+    expect(andar.at(-1)!.y).toBeLessThan(movimento('bloco-aparecer-5').at(-1)!.y)
+    expect(mao[1]!.x - mao[2]!.x).toBeCloseTo(andar[1]!.x - andar[2]!.x)
+    const posicao = (id: string) => lista.find((p) => p.id === id)!.x
+    expect(posicao('ator-novo-5') - posicao('ator-passaro-5')).toBeCloseTo(PASSARO[2]! * 0.8, 1)
   })
   for (const [n, alvos] of Object.entries(TOQUES))
     test(`parte ${n} · toques na ordem e dentro dos controles`, () => {
       // A tela mora em (700, 124) com escala 0,8, e o círculo do toque tem 120 × 120.
       const pontos = pecas(+n)
         .filter((p) => p.id.startsWith('toque'))
-        .map((p) => [(p.x + 60 * p.escala - 700) / 0.8, (p.y + 60 * p.escala - 124) / 0.8] as const)
+        .flatMap((p) => {
+          // No editável longo, a mesma bolinha volta do lado de fora do quadro a cada toque.
+          const trilho = (p as Peca & { mover?: { x: number; y: number }[] }).mover ?? []
+          return [p, ...trilho]
+            .filter(({ y }) => y < 1400)
+            .map(
+              ({ x, y }) =>
+                [(x + 60 * p.escala - 700) / 0.8, (y + 60 * p.escala - 124) / 0.8] as const,
+            )
+        })
       expect(pontos.length).toBe(alvos.length)
       const fora = alvos.filter((alvo, i) => {
         const [x, y, w, h] = typeof alvo === 'string' ? medidas[`cade-o-passaro-${alvo}`]! : alvo

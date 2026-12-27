@@ -1,0 +1,257 @@
+{
+  "version": 5,
+  "courseSlug": "matematica-olimpica-construtor",
+  "lessonSlug": "matematica-olimpica-construtor-18-fracoes-com-o-mesmo-valor",
+  "title": "Frações com o mesmo valor",
+  "blocks": [
+    {
+      "key": "video-18-ideia",
+      "plannedVideo": "Título: O mesmo pedaço, com outros nomes\n\nFala integral e direção visual no roteiro 18-fracoes-com-o-mesmo-valor.roteiro.md, Parte 1."
+    },
+    {
+      "key": "video-18-ideia-1",
+      "plannedVideo": "Título: Cortar igual para comparar\n\nFala integral e direção visual no roteiro 18-fracoes-com-o-mesmo-valor.roteiro.md, Parte 2."
+    },
+    {
+      "key": "faca-voce",
+      "content": {
+        "kind": "interactive",
+        "title": "Faça você",
+        "instructions": "Agora é a sua vez: faça como no vídeo e depois um caso novo.",
+        "hints": [],
+        "required": true,
+        "activity": {
+          "type": "faisca-game",
+          "momentos": [
+            {
+              "key": "como-no-video",
+              "title": "Como no vídeo",
+              "rever": "No vídeo: para comparar, corte as duas barras do mesmo jeito.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Compare 1/2 com 2/3: corte as barras até os pedaços terem o mesmo tamanho.",
+                "hints": ["Procure um número que sirva para as duas: grupos de 2 e grupos de 3."],
+                "config": {
+                  "mechanic": "aula_con_ano",
+                  "tema": "#b5470a",
+                  "quadro": {
+                    "tipo": "cortar",
+                    "barras": [
+                      {
+                        "n": 1,
+                        "d": 2
+                      },
+                      {
+                        "n": 2,
+                        "d": 3
+                      }
+                    ],
+                    "ate": 5
+                  },
+                  "painel": {
+                    "titulo": "Com pedaços iguais",
+                    "linhas": ["1/2 = []/6", "2/3 = []/6"]
+                  },
+                  "lacunas": [
+                    {
+                      "max": 2
+                    },
+                    {
+                      "max": 2
+                    }
+                  ],
+                  "pede": "Quantos pedaços estão pintados na primeira barra?",
+                  "depois": {
+                    "pergunta": "E agora, qual fração é maior?",
+                    "cartas": ["1/2", "2/3", "São iguais"]
+                  },
+                  "plano": ["Cortar igual", "Contar os pintados", "Comparar"]
+                },
+                "solution": {
+                  "mechanic": "aula_con_ano",
+                  "acerto": "Agora todos os pedaços são sextos.",
+                  "registro": [
+                    {
+                      "certo": 3,
+                      "erros": [
+                        {
+                          "valor": 1,
+                          "fala": "O pintado foi cortado também. Conte os pedaços dele agora."
+                        }
+                      ],
+                      "outro": "Conte os pedaços pintados da primeira barra."
+                    },
+                    {
+                      "certo": 4,
+                      "erros": [
+                        {
+                          "valor": 2,
+                          "fala": "O pintado foi cortado também. Conte os pedaços dele agora."
+                        }
+                      ],
+                      "outro": "Conte os pedaços pintados da segunda barra."
+                    }
+                  ],
+                  "depois": {
+                    "certa": 1,
+                    "porques": [
+                      "1/2 são 3 pedaços, e 2/3 são 4 pedaços do mesmo tamanho.",
+                      "",
+                      "3 pedaços e 4 pedaços do mesmo tamanho não ocupam o mesmo lugar."
+                    ]
+                  },
+                  "explanation": "Isso! 3/6 e 4/6: com pedaços iguais, dá para ver que 2/3 é maior."
+                }
+              }
+            },
+            {
+              "key": "outro-caso",
+              "title": "Agora outro caso",
+              "rever": "No vídeo: um meio, dois quartos e quatro oitavos ocupam o mesmo pedaço da barra.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Toque nas frações em ordem, da menor para a maior.",
+                "hints": ["Pense em todas cortadas em oitavos: 1/4 são 2/8."],
+                "config": {
+                  "mechanic": "aula_con_ano",
+                  "tema": "#b5470a",
+                  "quadro": {
+                    "tipo": "fila",
+                    "sentido": "crescente",
+                    "itens": [
+                      {
+                        "rotulo": "1/2",
+                        "valor": 4,
+                        "barra": [1, 2]
+                      },
+                      {
+                        "rotulo": "3/8",
+                        "valor": 3,
+                        "barra": [3, 8]
+                      },
+                      {
+                        "rotulo": "3/4",
+                        "valor": 6,
+                        "barra": [3, 4]
+                      },
+                      {
+                        "rotulo": "1/4",
+                        "valor": 2,
+                        "barra": [1, 4]
+                      }
+                    ]
+                  },
+                  "painel": {
+                    "titulo": "Tudo em oitavos",
+                    "linhas": ["1/2 = []/8", "3/4 = []/8"]
+                  },
+                  "lacunas": [
+                    {
+                      "max": 2
+                    },
+                    {
+                      "max": 2
+                    }
+                  ],
+                  "pede": "Meia barra são quantos oitavos?",
+                  "plano": ["Pôr em ordem", "Escrever em oitavos"]
+                },
+                "solution": {
+                  "mechanic": "aula_con_ano",
+                  "acerto": "A fila está em ordem.",
+                  "registro": [
+                    {
+                      "certo": 4,
+                      "erros": [
+                        {
+                          "valor": 1,
+                          "fala": "Cada metade tem mais de um oitavo. Corte a barra em 8."
+                        }
+                      ],
+                      "outro": "Corte a barra em 8 e conte a metade."
+                    },
+                    {
+                      "certo": 6,
+                      "erros": [
+                        {
+                          "valor": 3,
+                          "fala": "Cada quarto são dois oitavos. Conte os três quartos."
+                        }
+                      ],
+                      "outro": "Cada quarto são dois oitavos. São três quartos."
+                    }
+                  ],
+                  "explanation": "Isso! 2/8, 3/8, 4/8 e 6/8: em oitavos, a ordem aparece."
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "key": "video-18-conferir",
+      "plannedVideo": "Título: Olho no engano: mais um em cima e mais um embaixo\n\nFala integral e direção visual no roteiro 18-fracoes-com-o-mesmo-valor.roteiro.md, Parte 3."
+    }
+  ],
+  "sections": [
+    {
+      "key": "ideia",
+      "title": "O mesmo pedaço, com outros nomes",
+      "objective": "Reconhecer frações equivalentes cortando a mesma barra em mais partes e comparar duas frações cortando as barras do mesmo jeito.",
+      "intent": "explanation",
+      "blockKeys": ["video-18-ideia"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-18-ideia"]
+      }
+    },
+    {
+      "key": "ideia-1",
+      "title": "Cortar igual para comparar",
+      "objective": "Reconhecer frações equivalentes cortando a mesma barra em mais partes e comparar duas frações cortando as barras do mesmo jeito.",
+      "intent": "explanation",
+      "blockKeys": ["video-18-ideia-1"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-18-ideia-1"]
+      }
+    },
+    {
+      "key": "faca-voce",
+      "title": "Faça você",
+      "objective": "Reconhecer frações equivalentes cortando a mesma barra em mais partes e comparar duas frações cortando as barras do mesmo jeito.",
+      "intent": "application",
+      "blockKeys": ["faca-voce"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["faca-voce"]
+      }
+    },
+    {
+      "key": "conferir",
+      "title": "Olho no engano: mais um em cima e mais um embaixo",
+      "objective": "Reconhecer frações equivalentes cortando a mesma barra em mais partes e comparar duas frações cortando as barras do mesmo jeito.",
+      "intent": "explanation",
+      "blockKeys": ["video-18-conferir"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-18-conferir"]
+      }
+    }
+  ]
+}

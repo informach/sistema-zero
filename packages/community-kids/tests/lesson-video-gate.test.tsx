@@ -229,20 +229,22 @@ afterEach(() => {
 })
 
 describe('assistir ao vídeo antes da atividade', () => {
-  test('tranca a atividade com o aviso do Zappy, e a atividade fica fora do alcance', () => {
+  test('tranca a atividade com o aviso do Zappy, e a atividade fica fora do alcance', async () => {
     render(<Aula aula={jogoPronto} />)
     expect(screen.getByRole('heading', { name: 'Primeiro, assista ao vídeo' })).toBeDefined()
     expect(screen.getByTestId('zappy')).toBeDefined()
-    const ampliar = screen.getByRole('button', { name: 'Ampliar jogo', hidden: true })
+    fireEvent.click(screen.getByRole('button', { name: 'tocar' }))
+    const ampliar = await screen.findByRole('button', { name: 'Ampliar jogo', hidden: true })
     expect(ampliar.closest('[inert]')).not.toBeNull()
     // O vídeo não tranca: é ele que destranca.
     expect(screen.getByRole('button', { name: 'tocar' }).closest('[inert]')).toBeNull()
   })
 
-  test('abre na hora em que o vídeo chega a 95%, com o "Pronto!", sem remontar a atividade', () => {
+  test('abre na hora em que o vídeo chega a 95%, com o "Pronto!", sem remontar a atividade', async () => {
     render(<Aula aula={jogoPronto} />)
-    const atividade = screen.getByRole('button', { name: 'Ampliar jogo', hidden: true })
     act(() => avancar?.(assistiu(0.45)))
+    const atividade = await screen.findByRole('button', { name: 'Ampliar jogo', hidden: true })
+    expect(atividade.closest('[inert]')).not.toBeNull()
     expect(screen.getByText('Você já viu 45% do vídeo')).toBeDefined()
     act(() => avancar?.(assistiu(0.95)))
     expect(screen.queryByRole('heading', { name: 'Primeiro, assista ao vídeo' })).toBeNull()

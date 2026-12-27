@@ -20,6 +20,9 @@ export type CenaDeed =
   | 'sound'
   | 'note'
   | 'face'
+  | 'hide'
+  | 'return-after-wait'
+  | 'return-elsewhere'
   | 'light-on'
   | 'light-off'
   | 'finish'
@@ -33,6 +36,9 @@ export const CENA_DEEDS: readonly CenaDeed[] = [
   'sound',
   'note',
   'face',
+  'hide',
+  'return-after-wait',
+  'return-elsewhere',
   'light-on',
   'light-off',
   'finish',
@@ -189,6 +195,7 @@ interface Actor {
   startRow: number
   level: number
   visible: boolean
+  hiddenFrom?: { col: number; row: number; level: number; waited: boolean }
 }
 
 const STEP_MS = 360
@@ -567,6 +574,17 @@ export function playCenaViva(project: unknown) {
         did('face', thread)
         return 0
       case 'mostrar':
+        // Um Aparecer solto não é uma volta. Guarde a casa de cada personagem até ele reaparecer.
+        if (arg === 'sumir' && a.visible) {
+          a.hiddenFrom = { col: a.col, row: a.row, level: a.level, waited: false }
+          did('hide', thread)
+        } else if (arg !== 'sumir' && a.hiddenFrom) {
+          const from = a.hiddenFrom
+          if (from.waited) did('return-after-wait', thread)
+          if (from.col !== a.col || from.row !== a.row || from.level !== a.level)
+            did('return-elsewhere', thread)
+          delete a.hiddenFrom
+        }
         a.visible = arg !== 'sumir'
         if (a.visible) checkContacts(a.who, signalOf(thread))
         else
@@ -590,6 +608,7 @@ export function playCenaViva(project: unknown) {
         did('note', thread)
         return NOTE_MS
       case 'esperar':
+        if (a.hiddenFrom) a.hiddenFrom.waited = true
         return WAIT_MS[arg ?? ''] ?? 500
       case 'estrela':
         if (stars < MAX_STARS) changeStars(stars + 1, true, thread)

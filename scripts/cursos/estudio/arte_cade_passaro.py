@@ -66,6 +66,14 @@ def contornos():
     k = M['cena'][2]
     contorno('casa', round(A.CASA[0] * k, 2), round(A.CASA[1] * k, 2), 14)
     contorno('plaquinha', QUADRO[2], QUADRO[3], 44)
+    for nome, medida in [('comecar', 'pega-tres-4'), ('aparecer', 'pega-tres-5'), ('sumir', 'bloco-some-5-sz-cv-mostrar'),
+                         ('esperar', 'pega-volta-6'), ('cara', 'pega-cara-8'), ('andar', 'pega-extra-9')]:
+        w, h = lado(medida)
+        contorno(nome, w, round(h - 10, 2), 22)
+    for nome in ('campo-espera', 'item-espera-2', 'botao-enviar', 'botao-confirmar', 'pergunta-do-envio'):
+        contorno(nome, *lado(nome), 23)
+    contorno('bastante', 200, 67, 24)
+    contorno('longo', lado('bloco-longo-6-sz-cv-esperar')[0], 84, 22)
 
 
 def ondas():
@@ -89,6 +97,21 @@ def gerar():
     contornos()
     ondas()
     vaga()
+    # A sombra fica no chão durante o pulo. A ave conserva o desenho do jogo.
+    svg = (A.SAIDA / 'faisca-cv-ator-passaro.svg').read_text(encoding='utf8')
+    sombra, ave = svg.split('>', 1)[1].split('<g ', 1)
+    assert sombra.startswith('<ellipse ')
+    A.grava('cade-sombra', sombra, 110, 114)
+    corpo = '<g ' + ave.split('</svg>')[0]
+    A.grava('cade-ave', corpo, 110, 114)
+    # Mesmos traços e coordenadas de faceParts('passaro', 1, 'surpreso') no runtimeFaces2D.
+    olhos = ('<g transform="translate(10 -4) scale(1.12)" fill="#101d38">'
+             '<path d="M-4 -8Q0 -11 4 -8" stroke="#101d38" stroke-width="2.9" stroke-linecap="round" fill="none"/>'
+             '<circle r="5.7" fill="white"/><circle cx=".7" r="3.2"/><circle cx="-.6" cy="-1.4" r="1.2" fill="white"/></g>')
+    bico = ('<path d="M23 0L38 5L23 16Z" fill="#ffae16"/>'
+            '<path d="M24 5L33 6L24 10" stroke="#101d38" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>')
+    inicio, fim = corpo.index('<path d="M24 0'), corpo.index('<path d="M-22')
+    A.grava('cade-susto', corpo[:inicio] + olhos + bico + corpo[fim:], 110, 114)
 
 
 if __name__ == '__main__':

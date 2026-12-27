@@ -9,6 +9,7 @@ import {
 } from 'node:fs'
 import { homedir } from 'node:os'
 import { join } from 'node:path'
+import { conferirMix } from './conferir-mix'
 import { emendasCortadas } from './emenda'
 import { read, save, sha, work } from './kit'
 import { summary } from './medidas'
@@ -212,6 +213,7 @@ export async function assemble(entries: Entry[], key: Entry) {
   for (const [i, r] of rows.entries()) {
     const file = join(r.filme, 'aula.mp4')
     const length = await validate(file)
+    conferirMix(r.filme, r.parte)
     const folder = 'parte-' + String(i + 1).padStart(2, '0')
     const part = join(stage, folder)
     mkdirSync(part)

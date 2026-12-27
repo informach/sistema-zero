@@ -43,7 +43,7 @@ export const cadeOPassaro: FalasDoCurso = {
     {
       titulo: 'Cada um do seu jeito',
       cenario: 'sala-do-clube',
-      terminaEm: 'o jogo pronto, com um contorno no cachorro e outro no pássaro',
+      terminaEm: 'o jogo pronto, com os dois personagens depois do toque',
       partes: [
         ...abertura('O Zappy também veio.', 'Eu adoro brincar de esconder!'),
         ...promessa(
@@ -109,7 +109,6 @@ export const cadeOPassaro: FalasDoCurso = {
           'Toque na bandeira verde',
           'botao-rodar',
           'O palco do jogo pronto. A mão toca na bandeira verde, e o pássaro some.',
-          1,
         ),
         ve(
           'e espere o pássaro voltar.',
@@ -119,7 +118,7 @@ export const cadeOPassaro: FalasDoCurso = {
         ve(
           'Depois, toque no cachorro e no pássaro.',
           'palco-floresta',
-          'Um contorno passa pelo cachorro e pelo pássaro.',
+          'A mão toca no cachorro, que faz o som de bichinho, e depois no pássaro, que pula e volta ao chão.',
         ),
       ],
     },
@@ -135,7 +134,7 @@ export const cadeOPassaro: FalasDoCurso = {
       CALMA,
       'Cada personagem tem os próprios blocos. Então, antes de montar, eu escolho de quem é a vez.',
       quem(
-        'Eu toco no cachorro, aqui embaixo do palco. O contorno amarelo mostra que agora é ele.',
+        'Eu toco no cachorro, aqui embaixo do palco. O contorno azul mostra que agora é ele.',
         'cachorro',
         'no cachorro',
       ),
@@ -375,7 +374,7 @@ export const cadeOPassaro: FalasDoCurso = {
         'A mão toca no olho riscado. O menu fecha. O bloco troca o nome para Sumir, que ganha um contorno.',
         2.5,
       ),
-      rodar('Vou apertar Rodar. Fique de olho no pássaro!', 'O jogo liga, e o pássaro some.'),
+      rodar('Fique de olho no pássaro! Vou apertar Rodar.', 'O jogo liga, e o pássaro some.'),
       ALEGRE,
       roda('Sumiu!', 'passaro', 'A casa do pássaro fica vazia. O cachorro continua no lugar.'),
       CURIOSA,
@@ -424,7 +423,7 @@ export const cadeOPassaro: FalasDoCurso = {
       'Mas, se ele voltar na mesma hora, ninguém percebe que ele se escondeu. Antes, ele precisa esperar um pouquinho.',
       CALMA,
       ve(
-        'Eu toco no bloco Sumir, lá na mesa. Assim, os próximos blocos vão para este grupo.',
+        'Eu toco no bloco Sumir, lá na mesa. Assim, o próximo bloco vai para este grupo.',
         'bloco-sumir',
         'A mão toca no Sumir, e o grupo do pássaro ganha um contorno.',
       ),
@@ -454,10 +453,17 @@ export const cadeOPassaro: FalasDoCurso = {
         'Os três blocos ganham um contorno, um de cada vez, na ordem em que são falados.',
         NOVO,
       ),
-      rodar('Vou apertar Rodar.', 'O jogo liga.', 0.5),
-      roda('Sumiu...', 'passaro', 'O pássaro some. A casa fica vazia por um tempo.', 1),
+      rodar(
+        'Olhe bem para o pássaro. Vou apertar Rodar.',
+        'O pássaro some por meio segundo e volta à mesma casa.',
+        1.4,
+      ),
       ALEGRE,
-      roda('Apareceu!', 'passaro', 'O pássaro volta na mesma casa.'),
+      roda(
+        'Ele sumiu e já apareceu! Foi bem rapidinho!',
+        'passaro',
+        'O pássaro de volta na mesma casa.',
+      ),
       ...vez(
         'O Esperar e o segundo Aparecer somem. O resto continua na mesa.',
         ve(
@@ -535,7 +541,28 @@ export const cadeOPassaro: FalasDoCurso = {
         'A mão toca no pássaro. Ele pula e fica com o rosto surpreso.',
       ),
       APOIO,
-      'Se quiser um desafio extra, faça o pássaro voltar em outro lugar. É só pôr um Andar entre o Esperar e o Aparecer.',
+      'Se quiser um desafio extra, faça o pássaro voltar em outro lugar. Olhe como eu faço.',
+      ve('Toco no Esperar.', 'grupo-comecar', 'A mão toca no relógio do Esperar.'),
+      abre('Abro a gaveta azul, a da seta.', 'mover'),
+      mostra('Aqui está o Andar, com os pezinhos.', 'Andar'),
+      toca('Toco no Andar. Ele vai lá para o fim.', 'Andar', 'Encaixa depois de Aparecer.'),
+      faz(
+        'Mas eu quero que ele ande enquanto está escondido. Então seguro o Andar pelos pezinhos, arrasto para cima e solto entre Esperar e Aparecer.',
+        'grupo-comecar',
+        'A mão segura o Andar pelas pegadas e arrasta para cima até a emenda embaixo de Esperar. O Aparecer desce.',
+        1.2,
+      ),
+      rodar(
+        'Vamos testar. Aperto Rodar.',
+        'O pássaro some por dois segundos e anda uma casa antes de aparecer.',
+        3,
+      ),
+      roda(
+        'Olha só! Ele voltou uma casa para a direita.',
+        'passaro',
+        'O contorno mostra a casa de antes e depois a nova, uma casa para a direita.',
+      ),
+      'Essa mudança é só se você quiser. Vamos voltar ao seu jogo.',
       ...vez(
         'A Carinha some, e o Esperar volta a mostrar Pouco.',
         ve(

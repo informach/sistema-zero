@@ -1,0 +1,256 @@
+{
+  "version": 5,
+  "courseSlug": "matematica-olimpica-construtor",
+  "lessonSlug": "matematica-olimpica-construtor-40-certezas-contraexemplos-e-o-nao",
+  "title": "Certezas, contraexemplos e o não",
+  "blocks": [
+    {
+      "key": "video-40-ideia",
+      "plannedVideo": "Título: Uma regra que vale para cada um\n\nFala integral e direção visual no roteiro 40-certezas-contraexemplos-e-o-nao.roteiro.md, Parte 1."
+    },
+    {
+      "key": "video-40-ideia-1",
+      "plannedVideo": "Título: Um contraexemplo derruba a frase\n\nFala integral e direção visual no roteiro 40-certezas-contraexemplos-e-o-nao.roteiro.md, Parte 2."
+    },
+    {
+      "key": "video-40-ideia-2",
+      "plannedVideo": "Título: Como se diz o contrário de todo\n\nFala integral e direção visual no roteiro 40-certezas-contraexemplos-e-o-nao.roteiro.md, Parte 3."
+    },
+    {
+      "key": "faca-voce",
+      "content": {
+        "kind": "interactive",
+        "title": "Faça você",
+        "instructions": "Agora é a sua vez: faça como no vídeo e depois um caso novo.",
+        "hints": [],
+        "required": true,
+        "activity": {
+          "type": "faisca-game",
+          "momentos": [
+            {
+              "key": "como-no-video",
+              "title": "Como no vídeo",
+              "rever": "No vídeo: uma regra com todo vale para cada um daquele tipo.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Comece pelo plano: toque na placa e leia a regra.",
+                "hints": [
+                  "Leia a regra: ela fala de todo triângulo.",
+                  "O cartão é um triângulo. O que a regra diz dele?"
+                ],
+                "config": {
+                  "mechanic": "aula_con_pistas",
+                  "momento": 1,
+                  "regra": {
+                    "forma": "triangulo",
+                    "pintura": "listrado"
+                  },
+                  "cartao": "triangulo",
+                  "plano": ["Ler a regra", "Olhar o cartão", "Concluir"],
+                  "tema": "#6637ca"
+                },
+                "solution": {
+                  "mechanic": "aula_con_pistas",
+                  "falas": [
+                    "Comece pelo plano: toque na placa e leia a regra.",
+                    "A regra: todo triângulo é listrado. Agora toque no cartão.",
+                    "O cartão é um triângulo. Como ele é por dentro?",
+                    "Isso! Agora complete o registro: leve o desenho certo para a lacuna."
+                  ],
+                  "conclusao": {
+                    "certa": "listrado",
+                    "erros": [
+                      {
+                        "valor": "liso",
+                        "fala": "Liso não pode: a regra vale para todo triângulo."
+                      },
+                      {
+                        "valor": "nao",
+                        "fala": "Dá para saber, sim. A regra fala de todo triângulo."
+                      }
+                    ]
+                  },
+                  "desenho": {
+                    "certa": "listrado",
+                    "erros": [
+                      {
+                        "valor": "liso",
+                        "fala": "Liso não pode: o cartão é triângulo, e todo triângulo é listrado."
+                      }
+                    ]
+                  },
+                  "explanation": "Isso! A regra vale para todo triângulo: esse cartão é listrado."
+                }
+              }
+            },
+            {
+              "key": "outro-caso",
+              "title": "Agora outro caso",
+              "rever": "No vídeo: basta um exemplo que não combina para derrubar a frase.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Um cartão é listrado. Precisa ser triângulo? Monte cartões e teste a regra.",
+                "hints": [
+                  "Monte cartões listrados de várias formas e veja a tabela.",
+                  "Algum cartão listrado de outra forma quebra a regra?"
+                ],
+                "config": {
+                  "mechanic": "aula_con_pistas",
+                  "momento": 2,
+                  "regra": {
+                    "forma": "triangulo",
+                    "pintura": "listrado"
+                  },
+                  "plano": ["Montar cartões", "Conferir a regra", "Responder"],
+                  "tema": "#6637ca"
+                },
+                "solution": {
+                  "mechanic": "aula_con_pistas",
+                  "falas": [
+                    "Um cartão é listrado. Precisa ser triângulo? Monte cartões e teste a regra.",
+                    "Precisa ser triângulo?"
+                  ],
+                  "resposta": {
+                    "certa": "nao",
+                    "erros": [
+                      {
+                        "valor": "sim",
+                        "fala": "Monte um listrado de outra forma e olhe a tabela: ele quebra a regra?"
+                      }
+                    ]
+                  },
+                  "dica": "Teste outras formas listradas.",
+                  "explanation": "Não precisa! Um listrado pode ser de outra forma e respeitar a regra."
+                }
+              }
+            },
+            {
+              "key": "desafio",
+              "title": "Agora um desafio",
+              "rever": "No vídeo: para negar todo, basta existir pelo menos um que não é.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "“Todo balão é vermelho.” Mude o menor número de balões para a frase ficar falsa.",
+                "hints": ["A frase fala de todos. Quantos precisam falhar?"],
+                "config": {
+                  "mechanic": "aula_con_ano",
+                  "tema": "#6637ca",
+                  "quadro": {
+                    "tipo": "contraexemplo",
+                    "quantos": 6,
+                    "frase": "Todo balão é vermelho."
+                  },
+                  "painel": {
+                    "titulo": "O contrário",
+                    "linhas": ["Se a frase é falsa, o que é verdade?"]
+                  },
+                  "depois": {
+                    "pergunta": "Qual frase diz o contrário de “todo balão é vermelho”?",
+                    "cartas": [
+                      "Nenhum balão é vermelho.",
+                      "Pelo menos um balão não é vermelho.",
+                      "Todo balão é azul."
+                    ]
+                  },
+                  "plano": ["Derrubar a frase", "Dizer o contrário"]
+                },
+                "solution": {
+                  "mechanic": "aula_con_ano",
+                  "acerto": "Um balão só já derrubou a frase.",
+                  "depois": {
+                    "certa": 1,
+                    "porques": [
+                      "Ainda há balões vermelhos aqui, e a primeira frase já é falsa.",
+                      "",
+                      "Você mudou um só, e a primeira frase já ficou falsa."
+                    ]
+                  },
+                  "explanation": "Isso! O contrário de todo é: pelo menos um não é."
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "key": "video-40-conferir",
+      "plannedVideo": "Título: Olho no engano: o contrário não é nenhum\n\nFala integral e direção visual no roteiro 40-certezas-contraexemplos-e-o-nao.roteiro.md, Parte 4."
+    }
+  ],
+  "sections": [
+    {
+      "key": "ideia",
+      "title": "Uma regra que vale para cada um",
+      "objective": "Tirar uma conclusão certa de uma regra com “todo”, derrubar uma frase com um contraexemplo e dizer o contrário de “todo” com “pelo menos um não é”.",
+      "intent": "explanation",
+      "blockKeys": ["video-40-ideia"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-40-ideia"]
+      }
+    },
+    {
+      "key": "ideia-1",
+      "title": "Um contraexemplo derruba a frase",
+      "objective": "Tirar uma conclusão certa de uma regra com “todo”, derrubar uma frase com um contraexemplo e dizer o contrário de “todo” com “pelo menos um não é”.",
+      "intent": "explanation",
+      "blockKeys": ["video-40-ideia-1"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-40-ideia-1"]
+      }
+    },
+    {
+      "key": "ideia-2",
+      "title": "Como se diz o contrário de todo",
+      "objective": "Tirar uma conclusão certa de uma regra com “todo”, derrubar uma frase com um contraexemplo e dizer o contrário de “todo” com “pelo menos um não é”.",
+      "intent": "explanation",
+      "blockKeys": ["video-40-ideia-2"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-40-ideia-2"]
+      }
+    },
+    {
+      "key": "faca-voce",
+      "title": "Faça você",
+      "objective": "Tirar uma conclusão certa de uma regra com “todo”, derrubar uma frase com um contraexemplo e dizer o contrário de “todo” com “pelo menos um não é”.",
+      "intent": "application",
+      "blockKeys": ["faca-voce"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["faca-voce"]
+      }
+    },
+    {
+      "key": "conferir",
+      "title": "Olho no engano: o contrário não é nenhum",
+      "objective": "Tirar uma conclusão certa de uma regra com “todo”, derrubar uma frase com um contraexemplo e dizer o contrário de “todo” com “pelo menos um não é”.",
+      "intent": "explanation",
+      "blockKeys": ["video-40-conferir"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-40-conferir"]
+      }
+    }
+  ]
+}

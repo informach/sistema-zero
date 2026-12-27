@@ -6,6 +6,7 @@ import { pathToFileURL } from 'node:url'
 import sharp from 'sharp'
 import { EDISVG_APP } from '../lib/edisvg'
 import type { Shot } from './camera'
+import { partesDaRevisao } from './entregar-cena-viva'
 import { read, work } from './kit'
 import { matchesBuild, paths, refresh } from './producao'
 import { render } from './render'
@@ -37,7 +38,7 @@ const option = (name: string) =>
 const draft = args.includes('--ensaio')
 const notes = option('notas')
 const directions: Record<string, Record<string, string>> = notes ? JSON.parse(read(notes)) : {}
-const rows = refresh().filter((e) => e.curso === course && e.c.aula === Number(lesson))
+const rows = partesDaRevisao(refresh(), course, Number(lesson))
 if (!rows.length) throw Error('Informe curso e número da aula')
 const video = option('video'),
   old = option('anterior')

@@ -104,6 +104,11 @@ const arosConfig = z
     a: xint(1, 99),
     b: xint(1, 99),
     ab: xint(1, 98),
+    /** O que cada aro reúne ("skate" e "patins"). Sem nomes, valem A e B. */
+    nomes: z
+      .tuple([z.string().min(2).max(10), z.string().min(2).max(10)])
+      .readonly()
+      .optional(),
     lacunas: klacunas,
     ...KIT_CONFIG,
     card: card.optional(),
@@ -130,6 +135,10 @@ const arosSolution = z
 
 /** O nome de cada região dos aros (também o `aria-label` da tela). */
 export const K4_REGIOES_AROS = ['só A', 'A e B', 'só B'] as const
+export const regioesDosAros = ({
+  nomes,
+}: Pick<z.infer<typeof arosConfig>, 'nomes'>): readonly [string, string, string] =>
+  nomes ? [`só ${nomes[0]}`, 'os dois', `só ${nomes[1]}`] : K4_REGIOES_AROS
 
 const aros = defineExplorador(
   { config: arosConfig, play: arosPlay, solution: arosSolution },
@@ -192,12 +201,13 @@ function avaliaAros(
   play: z.infer<typeof arosPlay>,
 ): FaiscaGameEvaluation {
   const { a, b, ab } = config
+  const [nomeA, nomeB] = config.nomes ?? ['A', 'B']
   if (play.regiao === null)
     return xnotYet(`Onde ficam os ${ab} que usam os dois? Toque na região.`, 'Cartão fora.')
   if (play.regiao !== 1)
     return xnotYet(
       'Quem usa os dois fica dentro dos dois aros.',
-      `Cartão em ${K4_REGIOES_AROS[play.regiao]}.`,
+      `Cartão em ${regioesDosAros(config)[play.regiao]}.`,
       [`regiao-${play.regiao}`],
     )
   const conferido = kConfereRegistro(solution.registro, play.registro)
@@ -213,17 +223,19 @@ function avaliaAros(
     )
   if (conferido.indice === 0)
     return xnotYet(
-      `Isso: os ${ab} ficam no meio. Quantos usam só A? ${a} − ${ab}.`,
-      'Meio certo; falta só A.',
+      `Isso: os ${ab} ficam no meio. Quantos usam só ${nomeA}? ${a} − ${ab}.`,
+      `Meio certo; falta só ${nomeA}.`,
       ['etapa-2'],
     )
   if (conferido.indice === 1)
-    return xnotYet(`Isso: ${soA} só A. E só B? ${b} − ${ab}.`, 'Só A certo; falta só B.', [
-      'etapa-2',
-    ])
+    return xnotYet(
+      `Isso: ${soA} só ${nomeA}. E só ${nomeB}? ${b} − ${ab}.`,
+      `Só ${nomeA} certo; falta só ${nomeB}.`,
+      ['etapa-2'],
+    )
   return xnotYet(
-    `Isso: ${soB} só B. Agora todos: ${soA} + ${ab} + ${soB}.`,
-    'Só B certo; falta o total.',
+    `Isso: ${soB} só ${nomeB}. Agora todos: ${soA} + ${ab} + ${soB}.`,
+    `Só ${nomeB} certo; falta o total.`,
     ['etapa-3'],
   )
 }

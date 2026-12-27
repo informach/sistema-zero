@@ -1,0 +1,236 @@
+{
+  "version": 5,
+  "courseSlug": "matematica-olimpica-construtor",
+  "lessonSlug": "matematica-olimpica-construtor-16-fracao-metade-de-que",
+  "title": "Fração: metade de quê?",
+  "blocks": [
+    {
+      "key": "video-16-ideia",
+      "plannedVideo": "Título: Metade de quê?\n\nFala integral e direção visual no roteiro 16-fracao-metade-de-que.roteiro.md, Parte 1."
+    },
+    {
+      "key": "video-16-ideia-1",
+      "plannedVideo": "Título: O resto vira o novo inteiro\n\nFala integral e direção visual no roteiro 16-fracao-metade-de-que.roteiro.md, Parte 2."
+    },
+    {
+      "key": "faca-voce",
+      "content": {
+        "kind": "interactive",
+        "title": "Faça você",
+        "instructions": "Agora é a sua vez: faça como no vídeo e depois um caso novo.",
+        "hints": [],
+        "required": true,
+        "activity": {
+          "type": "faisca-game",
+          "momentos": [
+            {
+              "key": "como-no-video",
+              "title": "Como no vídeo",
+              "rever": "No vídeo: quando a história continua, o resto vira o novo inteiro.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Corte a barra em duas partes iguais e use uma delas.",
+                "hints": [
+                  "Corte a barra no meio e use uma metade. Depois o resto vira o novo inteiro."
+                ],
+                "config": {
+                  "mechanic": "aula_con_fracoes",
+                  "momento": 1,
+                  "pecas": 12,
+                  "tesouras": true,
+                  "lacunas": [1, 1, 1],
+                  "plano": ["Usar a metade", "Terço do resto", "Contar o que sobra"],
+                  "tema": "#b5470a"
+                },
+                "solution": {
+                  "mechanic": "aula_con_fracoes",
+                  "sobram": 4,
+                  "registro": [
+                    {
+                      "certo": 6,
+                      "outro": "Conte as peças de uma metade."
+                    },
+                    {
+                      "certo": 2,
+                      "erros": [
+                        {
+                          "valor": 4,
+                          "fala": "4 é o terço de 12. O inteiro agora é o resto: 6."
+                        }
+                      ],
+                      "outro": "Conte as peças da parte que você usou agora."
+                    },
+                    {
+                      "certo": 4,
+                      "erros": [
+                        {
+                          "valor": 2,
+                          "fala": "Esse é o terço que você usou. Conte as que ficaram."
+                        },
+                        {
+                          "valor": 6,
+                          "fala": "Falta tirar o terço que você usou."
+                        }
+                      ],
+                      "outro": "Conte as peças que não estão cinza."
+                    }
+                  ],
+                  "realce": [
+                    {
+                      "lacuna": 0,
+                      "marca": "usada"
+                    },
+                    {
+                      "lacuna": 1,
+                      "valor": 4,
+                      "marca": "resto"
+                    },
+                    {
+                      "lacuna": 1,
+                      "marca": "terco"
+                    },
+                    {
+                      "lacuna": 2,
+                      "valor": 2,
+                      "marca": "terco"
+                    },
+                    {
+                      "lacuna": 2,
+                      "valor": 6,
+                      "marca": "terco"
+                    },
+                    {
+                      "lacuna": 2,
+                      "marca": "sobra"
+                    }
+                  ],
+                  "explanation": "Isso! Metade de 12 é 6. Um terço de 6 é 2. Sobram 4."
+                }
+              }
+            },
+            {
+              "key": "outro-caso",
+              "title": "Agora outro caso",
+              "rever": "No vídeo: antes de calcular, pergunte: metade de quê?",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Agora outra barra: use a metade e, depois, um terço do que restou.",
+                "hints": ["Primeiro a metade. Depois um terço do que restou, não das 24."],
+                "config": {
+                  "mechanic": "aula_con_fracoes",
+                  "momento": 2,
+                  "pecas": 24,
+                  "tesouras": false,
+                  "lacunas": [2],
+                  "plano": ["Usar a metade", "Terço do resto", "Contar o que sobra"],
+                  "tema": "#b5470a"
+                },
+                "solution": {
+                  "mechanic": "aula_con_fracoes",
+                  "sobram": 8,
+                  "registro": [
+                    {
+                      "certo": 8,
+                      "erros": [
+                        {
+                          "valor": 4,
+                          "fala": "Esse é um terço da barra toda. O terço é do que restou depois da metade."
+                        },
+                        {
+                          "valor": 12,
+                          "fala": "Essa é a metade. Falta usar um terço do resto."
+                        }
+                      ],
+                      "outro": "Conte as peças que não estão cinza."
+                    }
+                  ],
+                  "realce": [
+                    {
+                      "lacuna": 0,
+                      "valor": 4,
+                      "marca": "resto"
+                    },
+                    {
+                      "lacuna": 0,
+                      "valor": 12,
+                      "marca": "terco"
+                    },
+                    {
+                      "lacuna": 0,
+                      "marca": "sobra"
+                    }
+                  ],
+                  "explanation": "Sobram 8! O terço foi do resto, 12 peças, não das 24."
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "key": "video-16-conferir",
+      "plannedVideo": "Título: Olho no engano: o terço era do resto\n\nFala integral e direção visual no roteiro 16-fracao-metade-de-que.roteiro.md, Parte 3."
+    }
+  ],
+  "sections": [
+    {
+      "key": "ideia",
+      "title": "Metade de quê?",
+      "objective": "Achar uma fração de uma quantidade dizendo qual é o inteiro em cada passo, inclusive quando o que sobrou vira o novo inteiro.",
+      "intent": "explanation",
+      "blockKeys": ["video-16-ideia"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-16-ideia"]
+      }
+    },
+    {
+      "key": "ideia-1",
+      "title": "O resto vira o novo inteiro",
+      "objective": "Achar uma fração de uma quantidade dizendo qual é o inteiro em cada passo, inclusive quando o que sobrou vira o novo inteiro.",
+      "intent": "explanation",
+      "blockKeys": ["video-16-ideia-1"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-16-ideia-1"]
+      }
+    },
+    {
+      "key": "faca-voce",
+      "title": "Faça você",
+      "objective": "Achar uma fração de uma quantidade dizendo qual é o inteiro em cada passo, inclusive quando o que sobrou vira o novo inteiro.",
+      "intent": "application",
+      "blockKeys": ["faca-voce"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["faca-voce"]
+      }
+    },
+    {
+      "key": "conferir",
+      "title": "Olho no engano: o terço era do resto",
+      "objective": "Achar uma fração de uma quantidade dizendo qual é o inteiro em cada passo, inclusive quando o que sobrou vira o novo inteiro.",
+      "intent": "explanation",
+      "blockKeys": ["video-16-conferir"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-16-conferir"]
+      }
+    }
+  ]
+}

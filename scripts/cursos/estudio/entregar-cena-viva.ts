@@ -50,6 +50,14 @@ export function separarAulas(slug: string, entries: Entry[]) {
   return aulas
 }
 
+// No catálogo da trilha, "aula" identifica o jogo. Dentro do jogo, o manifesto
+// separa as aulas. A revisão deve abrir a mesma seleção que foi para o ZIP.
+export function partesDaRevisao(entries: Entry[], curso: string, aula: number) {
+  if (entries.some((e) => e.curso === curso))
+    return entries.filter((e) => e.curso === curso && e.c.aula === aula)
+  return separarAulas(curso, entries)[aula - 1] ?? []
+}
+
 if (import.meta.main) {
   const [slug, numero] = process.argv.slice(2)
   if (!slug) throw Error('Informe o curso da Cena Viva e, se quiser, o número da aula')

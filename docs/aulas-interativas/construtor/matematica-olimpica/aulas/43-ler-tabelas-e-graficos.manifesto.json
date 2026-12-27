@@ -1,0 +1,278 @@
+{
+  "version": 5,
+  "courseSlug": "matematica-olimpica-construtor",
+  "lessonSlug": "matematica-olimpica-construtor-43-ler-tabelas-e-graficos",
+  "title": "Ler tabelas e gráficos",
+  "blocks": [
+    {
+      "key": "video-43-ideia",
+      "plannedVideo": "Título: Título, linha e coluna\n\nFala integral e direção visual no roteiro 43-ler-tabelas-e-graficos.roteiro.md, Parte 1."
+    },
+    {
+      "key": "video-43-ideia-1",
+      "plannedVideo": "Título: Gráficos de figuras e de colunas\n\nFala integral e direção visual no roteiro 43-ler-tabelas-e-graficos.roteiro.md, Parte 2."
+    },
+    {
+      "key": "faca-voce",
+      "content": {
+        "kind": "interactive",
+        "title": "Faça você",
+        "instructions": "Agora é a sua vez: faça como no vídeo e depois um caso novo.",
+        "hints": [],
+        "required": true,
+        "activity": {
+          "type": "faisca-game",
+          "momentos": [
+            {
+              "key": "como-no-video",
+              "title": "Como no vídeo",
+              "rever": "No vídeo: leia o título, ache a linha e desça pela coluna.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Quantos livros o 4º ano leu em maio? Toque no número certo da tabela.",
+                "hints": ["Siga a linha do 4º ano até encontrar a coluna de maio."],
+                "config": {
+                  "mechanic": "aula_con_ano",
+                  "tema": "#b5470a",
+                  "quadro": {
+                    "tipo": "ano",
+                    "quadro": {
+                      "tipo": "tabela",
+                      "linhas": [
+                        {
+                          "texto": "3º ano"
+                        },
+                        {
+                          "texto": "4º ano"
+                        },
+                        {
+                          "texto": "5º ano"
+                        }
+                      ],
+                      "colunas": ["março", "abril", "maio"],
+                      "valores": [[12, 18, 15], [20, 14, 26], [16, 22, 19]]
+                    }
+                  },
+                  "painel": {
+                    "titulo": "Livros lidos",
+                    "linhas": ["De abril a maio, o 4º ano", "leu [] livros a mais."]
+                  },
+                  "lacunas": [
+                    {
+                      "max": 3
+                    }
+                  ],
+                  "pede": "Compare abril e maio no 4º ano. Quantos livros a mais?",
+                  "plano": ["Achar o número", "Comparar os meses"]
+                },
+                "solution": {
+                  "mechanic": "aula_con_ano",
+                  "certo": [1, 2],
+                  "acerto": "É aí que a linha encontra a coluna.",
+                  "registro": [
+                    {
+                      "certo": 12,
+                      "erros": [
+                        {
+                          "valor": 40,
+                          "fala": "A pergunta é quantos a mais: tire, não some."
+                        },
+                        {
+                          "valor": 26,
+                          "fala": "26 é o que leu em maio. Quanto passou de abril?"
+                        },
+                        {
+                          "valor": 6,
+                          "fala": "Esse é o que mudou desde março. Olhe a coluna de abril."
+                        }
+                      ],
+                      "outro": "Tire os livros de abril dos livros de maio, na linha do 4º ano."
+                    }
+                  ],
+                  "explanation": "Isso! De 14 em abril para 26 em maio: 12 livros a mais."
+                }
+              }
+            },
+            {
+              "key": "outro-caso",
+              "title": "Agora outro caso",
+              "rever": "No vídeo: antes de contar as figuras, veja quanto vale cada uma.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Monte o gráfico de figuras com os votos da tabela. Cada figura vale 5 votos.",
+                "hints": ["Conte de 5 em 5 até chegar ao número da tabela."],
+                "config": {
+                  "mechanic": "aula_con_ano",
+                  "tema": "#b5470a",
+                  "quadro": {
+                    "tipo": "grafico",
+                    "desenho": "figuras",
+                    "titulo": "A fruta preferida",
+                    "categorias": ["maçã", "banana", "uva", "pera"],
+                    "series": [
+                      {
+                        "nome": "votos",
+                        "valores": [20, 40, 15, 25]
+                      }
+                    ],
+                    "passo": 5,
+                    "max": 40,
+                    "unidade": "votos"
+                  },
+                  "painel": {
+                    "titulo": "Os votos",
+                    "linhas": ["Votos ao todo: []"]
+                  },
+                  "lacunas": [
+                    {
+                      "max": 3
+                    }
+                  ],
+                  "pede": "Quantos votos foram ao todo?",
+                  "plano": ["Montar o gráfico", "Somar os votos"]
+                },
+                "solution": {
+                  "mechanic": "aula_con_ano",
+                  "acerto": "O gráfico bate com a tabela.",
+                  "registro": [
+                    {
+                      "certo": 100,
+                      "erros": [
+                        {
+                          "valor": 20,
+                          "fala": "20 são as figuras. Cada uma vale 5 votos."
+                        }
+                      ],
+                      "outro": "Some os quatro números da tabela."
+                    }
+                  ],
+                  "explanation": "100 votos! São 20 figuras, e cada uma vale 5."
+                }
+              }
+            },
+            {
+              "key": "desafio",
+              "title": "Agora um desafio",
+              "rever": "No vídeo: só diga o que os números mostram.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Agora monte em colunas os alunos de cada oficina.",
+                "hints": ["Cada risco do lado vale 10."],
+                "config": {
+                  "mechanic": "aula_con_ano",
+                  "tema": "#b5470a",
+                  "quadro": {
+                    "tipo": "grafico",
+                    "desenho": "colunas",
+                    "titulo": "Oficinas da escola",
+                    "categorias": ["teatro", "xadrez", "robótica", "coral"],
+                    "series": [
+                      {
+                        "nome": "alunos",
+                        "valores": [30, 20, 60, 40]
+                      }
+                    ],
+                    "passo": 10,
+                    "max": 80,
+                    "unidade": "alunos"
+                  },
+                  "painel": {
+                    "titulo": "As oficinas",
+                    "linhas": ["Olhe o gráfico pronto", "antes de responder."]
+                  },
+                  "depois": {
+                    "pergunta": "Qual frase esses dados garantem?",
+                    "cartas": [
+                      "Todos gostam mais de robótica",
+                      "Robótica tem o dobro de alunos de teatro",
+                      "O xadrez vai acabar no ano que vem"
+                    ]
+                  },
+                  "plano": ["Montar o gráfico", "Escolher a frase"]
+                },
+                "solution": {
+                  "mechanic": "aula_con_ano",
+                  "acerto": "As colunas estão certas.",
+                  "depois": {
+                    "certa": 1,
+                    "porques": [
+                      "Os outros alunos escolheram outra oficina. Os dados não dizem todos.",
+                      "",
+                      "O gráfico mostra este ano. Ele não diz o que vai acontecer."
+                    ]
+                  },
+                  "explanation": "Isso! 60 é o dobro de 30. O gráfico mostra, e a frase só conta o que ele mostra."
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "key": "video-43-conferir",
+      "plannedVideo": "Título: Olho no engano: a figura que vale mais de um\n\nFala integral e direção visual no roteiro 43-ler-tabelas-e-graficos.roteiro.md, Parte 3."
+    }
+  ],
+  "sections": [
+    {
+      "key": "ideia",
+      "title": "Título, linha e coluna",
+      "objective": "Ler uma tabela de dupla entrada, um gráfico de figuras e um gráfico de colunas, e dizer só o que os números mostram.",
+      "intent": "explanation",
+      "blockKeys": ["video-43-ideia"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-43-ideia"]
+      }
+    },
+    {
+      "key": "ideia-1",
+      "title": "Gráficos de figuras e de colunas",
+      "objective": "Ler uma tabela de dupla entrada, um gráfico de figuras e um gráfico de colunas, e dizer só o que os números mostram.",
+      "intent": "explanation",
+      "blockKeys": ["video-43-ideia-1"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-43-ideia-1"]
+      }
+    },
+    {
+      "key": "faca-voce",
+      "title": "Faça você",
+      "objective": "Ler uma tabela de dupla entrada, um gráfico de figuras e um gráfico de colunas, e dizer só o que os números mostram.",
+      "intent": "application",
+      "blockKeys": ["faca-voce"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["faca-voce"]
+      }
+    },
+    {
+      "key": "conferir",
+      "title": "Olho no engano: a figura que vale mais de um",
+      "objective": "Ler uma tabela de dupla entrada, um gráfico de figuras e um gráfico de colunas, e dizer só o que os números mostram.",
+      "intent": "explanation",
+      "blockKeys": ["video-43-conferir"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-43-conferir"]
+      }
+    }
+  ]
+}

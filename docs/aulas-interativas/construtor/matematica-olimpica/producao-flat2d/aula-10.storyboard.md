@@ -1,66 +1,68 @@
-# Aula 10 · Caminhos possíveis, curtos e permitidos
+# Aula 10 · Garantir é pensar no pior caso
 
-Contar os caminhos que só andam para a direita ou para cima pondo um nas bordas e somando, em cada encontro, as entradas de baixo e da esquerda. · Faça você: Primeiro um caminho: leve o lápis até a estrela. Só vale para a direita ou para cima. Depois, outro caso: Toque nos pontos vazios, um de cada vez, e some as entradas. · Plano do jogo: Um caminho · Somar as entradas · Chegar à estrela · Ordem: vídeos 1 e 2, Faça você e vídeo 3 (o engano comum, que fecha a aula).
+Descobrir quantas peças garantem um resultado, montando o pior caso até o limite e pondo mais uma, e explicar por que sorte não é certeza. · Faça você: Monte o pior caso: ponha 3 peças em cada caixa. Depois, outros casos: Agora monte o pior caso nestas caixas, sem deixar 4 numa. · Plano do jogo: Pior caso: 3 em cada · Mais uma · Contar · Ordem: vídeos 1 e 2, Faça você e vídeo 3 (o engano comum, que fecha a aula).
 
-Fala completa e Na tela: [roteiro da aula](../aulas/10-caminhos.roteiro.md). As âncoras abaixo são trechos literais dessa fala; o tempo de cada uma vem do áudio gerado. Nas pausas, a imagem fica parada, a Helena fica em `escuta` com a boca em repouso e nada se revela. Nos planos `detalhe`, `superior` e `comparacao`, a Helena sai do quadro e só a voz conduz.
+Fala completa e Na tela: [roteiro da aula](../aulas/10-garantir-e-pensar-no-pior-caso.roteiro.md). As âncoras abaixo são trechos literais dessa fala; o tempo de cada uma vem do áudio gerado. Nas pausas, a imagem fica parada, a Helena fica em `escuta` com a boca em repouso e nada se revela. Nos planos `detalhe`, `superior` e `comparacao`, a Helena sai do quadro e só a voz conduz.
 
-## Clipe video-10-ideia · Some as entradas
+## Clipe video-10-ideia · Sorte não é certeza
 
-Duração estimada: 79 s (pela fala, com as pausas) · Elenco: Helena, Dedé criança · Cenário: `mapa-do-bairro` · Figurino: Helena `helena-aula`, Dedé criança `dede-passeio`
-
-| # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
-| --- | --- | --- | --- | --- | --- | --- |
-| 1 | “O Dedé vai a pé até a casa da vó, e o bairro dele é todo de quarteirões quadrados.” | conjunto | Rua do bairro de frente; Dedé de boné e mochila acena. Helena à esquerda. | Helena `apresentar` (curiosa); Dedé `repouso` | rua | situar |
-| 2 | “Primeiro, uma esquina perto: um quarteirão para a direita e um para cima.” | superior | Vista de cima do bairro em malha; a casa do Dedé num canto e uma esquina marcada um para a direita e um para cima. | só a voz da Helena | mapa | apresentar o caso |
-| 3 | “Quantos caminhos diferentes levam até lá?” | superior | Nada se mexe. **pausa de 3 s** | só a voz da Helena (`escuta`) | tudo | prever |
-| 4 | “Dois: direita e depois cima, ou cima e depois direita.” | superior | Dois caminhos se desenham, um azul e um laranja. | só a voz da Helena | mapa | mostrar o resultado |
-| 5 | “Agora uma esquina dois para a direita e um para cima.” | superior | A esquina nova pulsa; duas setas entram nela, uma de baixo e uma da esquerda. | só a voz da Helena | mapa | mostrar as entradas |
-| 6 | “Na esquina de baixo chega um caminho só, e na esquina da esquerda chegam os dois de antes.” | superior | Um 1 aparece na esquina de baixo e um 2 na da esquerda; os dois se somam e o 3 aparece na esquina nova. | só a voz da Helena | entradas | contar junto |
-| 7 | “Em cada encontro, some as entradas: a de baixo e a da esquerda.” | superior | Os números 1, 2 e 3 ficam nas esquinas, com as setas de entrada acesas. | só a voz da Helena | mapa | nomear a ideia |
-| 8 | “É como um rio que recebe dois riachos: a água que segue é a dos dois juntos.” | proximo (corte) | Desenho de 2 a 3 s: dois riachos se encontram e formam um rio mais largo. | Helena `repouso` (satisfeita) | nada da cena principal | analogia |
-| 9 | “Com as duas mãos, mostre por onde os caminhos entram numa esquina: uma mão vem de baixo e a outra vem da esquerda.” | conjunto (corte) | Volta ao mapa; a esquina do 3 pulsa com as duas setas. **pausa de 3 s** | Helena `escuta` (atencao); Dedé `repouso` | tudo | passar a vez |
-
-**Último quadro:** o mapa com a esquina do 3 pulsando e as duas setas de entrada, enquanto quem assiste mostra as entradas com as mãos.
-
-**Acervo usado:** `helena`, `dede-crianca`, cenário `mapa-do-bairro`, objetos `quarteirao`, `esquina`, `casa-do-dede`, `caminho-colorido`, `seta-de-entrada`, `numeral-grande`, `analogia-rio-e-riachos`. O que falta desenhar está no [README](README.md).
-
-## Clipe video-10-ideia-1 · As bordas têm um
-
-Duração estimada: 81 s (pela fala, com as pausas) · Elenco: Helena, Dedé criança, Debinha criança · Cenário: `sala-tapete` · Figurino: Helena `helena-aula`, Dedé criança `dede-casa`, Debinha criança `debinha-casa`
+Duração estimada: 72 s (pela fala, com as pausas) · Elenco: Helena, Dedé criança, Zappy · Cenário: `quermesse` · Figurino: Helena `helena-aula`, Dedé criança `dede-junino`
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |
-| 1 | “No jogo de tabuleiro da Debinha, o peão só anda para a direita ou para cima.” | conjunto | Sala; Debinha e Dedé sentados no tapete diante de um tabuleiro quadriculado, com o peão num canto e o castelo uma casa para a direita e três para cima. Helena à esquerda. | Helena `apresentar` (curiosa); Debinha `sentado`; Dedé `sentado` | tabuleiro | situar |
-| 2 | “Quantos caminhos diferentes levam o peão ao castelo?” | conjunto | Nada se mexe. **pausa de 3 s** | Helena `escuta` (curiosa); Debinha `pensar`; Dedé `pensar` | tudo | prever |
-| 3 | “O Dedé desenhou os caminhos, um de cada cor, até não achar mais nenhum.” | superior | Vista de cima do tabuleiro: quatro caminhos coloridos aparecem um a um. | só a voz da Helena | tabuleiro | mostrar a estratégia 1 |
-| 4 | “Será que eu esqueci algum caminho?” | conjunto | Volta ao tapete: Dedé fala, coçando a cabeça; os quatro caminhos coloridos parados no tabuleiro. | Dedé `falando`; Debinha `repouso` | caminhos | mostrar o limite da estratégia 1 |
-| 5 | “A Debinha escreveu números nos pontos.” | superior | Números 1 aparecem em todos os pontos da borda de baixo e da borda da esquerda. | só a voz da Helena | caminhos | mostrar a estratégia 2 |
-| 6 | “Depois, em cada ponto, ela somou as entradas: um mais um, dois; dois mais um, três; três mais um, quatro.” | superior | Os pontos da coluna da direita recebem 2, 3 e 4, um de cada vez, com as setas de entrada acendendo. | só a voz da Helena | bordas | contar junto |
-| 7 | “Quatro caminhos, e a Debinha tem certeza de que nenhum ficou de fora, porque a soma conta todos.” | comparacao | Lado a lado: os quatro caminhos coloridos do Dedé e o 4 da Debinha no castelo. | só a voz da Helena | as duas estratégias | comparar estratégias |
-| 8 | “Agora é a sua vez, com um lápis.” | medio (fusao) | Fusão para o palco do jogo da aula 10; o cartão do plano aparece à direita com três linhas, acesas uma de cada vez: “Um caminho”, “Somar as entradas”, “Chegar à estrela”. | Helena `apresentar` (curiosa) | palco | ponte |
-| 9 | “O lápis sai do canto e vai até a estrela: três para a direita e dois para cima, sempre para a direita ou para cima.” | conjunto | Visual do jogo: a malha de pontos com o lápis no canto de baixo e a estrela três pontos para a direita e dois para cima, sem nenhum número. | Helena `apontar-d` (atencao) | malha | apresentar o caso |
-| 10 | “Quantos caminhos diferentes chegam à estrela?” | conjunto | Nenhum número aparece nos pontos. **pausa de 3 s** | Helena `escuta` (curiosa) | tudo | passar a vez |
+| 1 | “Na quermesse, o Dedé achou uma brincadeira.” | conjunto | Barraca da quermesse; Dedé de camisa xadrez diante de um saco de pano; uma placa mostra três bolinhas da mesma cor. Helena à esquerda. | Helena `apresentar` (curiosa); Dedé `repouso` | barraca | situar |
+| 2 | “Eu tiro três bolinhas e pronto, todas da mesma cor!” | conjunto | O Zappy aparece ao lado da barraca, longe do saco, e fala. | Zappy `falando`; Dedé `surpresa` | saco | dizer o que muita gente pensa |
+| 3 | “Pode acontecer, Zappy, mas aí é sorte.” | medio | Três bolinhas saem do saco: azul, vermelha e azul; o Zappy olha para elas. | Helena `apresentar` (curiosa); Zappy `pensando` | saco | separar sorte de certeza |
+| 4 | “Quantas bolinhas dá para tirar, no máximo, sem ter três da mesma cor?” | conjunto | As bolinhas voltam para o saco; duas fileiras vazias, uma azul e uma vermelha. **pausa de 3 s** | Helena `escuta` (curiosa); Dedé `pensar` | tudo | prever |
+| 5 | “Quatro: duas azuis e duas vermelhas.” | detalhe | Duas bolinhas entram em cada fileira; a quinta entra na azul, volta e entra na vermelha; em cada vez a fileira de três acende. | Dedé `comemorar` | as quatro bolinhas | montar o pior caso |
+| 6 | “Quantas garantiriam?” | detalhe | As fileiras ficam vazias de novo; a placa muda para duas bolinhas iguais. **pausa de 3 s** | Helena `escuta` (curiosa); Dedé `pensar` | tudo | prever |
+| 7 | “O pior caso é uma de cada cor.” | detalhe | Uma azul e uma vermelha entram nas fileiras; a terceira faz par com a azul. | só a voz da Helena | fileiras | mostrar o resultado |
+| 8 | “Volte à brincadeira das três iguais e explique em voz alta para o Dedé por que a quinta bolinha nunca falha.” | conjunto | As fileiras com duas azuis e duas vermelhas, e a quinta bolinha ao lado, sem cor, parada. **pausa de 3 s** | Helena `escuta` (atencao); Dedé `repouso` | tudo | passar a vez |
 
-**Voz do Dedé:** “Será que eu esqueci algum caminho?” A Helena grava o clipe inteiro, com esta frase; na montagem, a voz dele entra no lugar.
+**Voz do Zappy:** “Eu tiro três bolinhas e pronto, todas da mesma cor!” A Helena grava o clipe inteiro, com esta frase; na montagem, a voz dele entra no lugar.
 
-**Último quadro:** a malha de pontos do jogo com o lápis no canto e a estrela três para a direita e dois para cima, sem nenhum número, e o cartão do plano ao lado.
+**Último quadro:** duas azuis, duas vermelhas e a quinta bolinha ao lado, enquanto quem assiste explica em voz alta.
 
-**Acervo usado:** `helena`, `dede-crianca`, `debinha-crianca`, cenário `sala-tapete`, objetos `tabuleiro-quadriculado`, `peao`, `castelo-de-brinquedo`, `caminho-colorido`, `numeral-grande`, `cartao-do-plano`, `malha-do-jogo`, `lapis`, `estrela-do-jogo`. O que falta desenhar está no [README](README.md).
+**Acervo usado:** `helena`, `dede-crianca`, `zappy`, cenário `quermesse`, objetos `saco-de-sorteio`, `bolinha-azul`, `bolinha-vermelha`, `placa-da-brincadeira`. O que falta desenhar está no [README](README.md).
 
-## Clipe video-10-conferir · Olho no engano: aqui não dá para multiplicar
+## Clipe video-10-ideia-1 · Encher até o limite
 
-Duração estimada: 64 s (pela fala, com as pausas) · Elenco: Helena, Dedé criança · Cenário: `mapa-do-bairro` · Figurino: Helena `helena-aula`, Dedé criança `dede-passeio`
+Duração estimada: 76 s (pela fala, com as pausas) · Elenco: Helena, Debinha criança · Cenário: `quarto-da-debinha` · Figurino: Helena `helena-aula`, Debinha criança `debinha-casa`
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |
-| 1 | “Agora o Dedé quer ir até a padaria, que fica dois quarteirões para a direita e dois para cima.” | conjunto | Rua do bairro; Dedé de boné olha a padaria ao longe. Helena à esquerda. | Helena `apresentar` (curiosa); Dedé `apontar-d` | rua | situar |
-| 2 | “Ele lembrou da tabela de pares e fez uma conta de vezes: dois vezes dois, quatro caminhos.” | conjunto | Um balão de pensamento sobre o Dedé com 2 × 2 = 4. | Dedé `pensar` | rua | mostrar o engano |
-| 3 | “Será que são só quatro caminhos?” | conjunto | Nada se mexe. **pausa de 3 s** | Helena `escuta` (curiosa); Dedé `repouso` | tudo | prever |
-| 4 | “Não são.” | superior | Vista de cima: a malha de dois por dois quarteirões, com a casa num canto e a padaria no outro. | só a voz da Helena | mapa | explicar o engano |
-| 5 | “Somando as entradas: as bordas têm um; no meio, um mais um, dois; nas esquinas ao lado da padaria, dois mais um, três; e na padaria, três mais três, seis.” | superior | Os números aparecem nos pontos, um de cada vez: 1 nas bordas, 2 no meio, 3 e 3 ao lado da padaria e 6 na padaria. | só a voz da Helena | números já escritos | contar junto |
-| 6 | “São seis caminhos.” | medio | O balão do Dedé some; os seis caminhos coloridos passam rapidinho pelo mapa e ele faz cara de descoberta. | Helena `apresentar` (satisfeita); Dedé `surpresa` | mapa | nomear a ideia |
-| 7 | “Explique em voz alta, como se fosse para o Dedé, por que dois vezes dois não conta os caminhos até a padaria.” | medio | A cena parada no mapa, com o 6 na padaria. **pausa de 3 s** | Helena `escuta` (atencao); Dedé `repouso` | tudo | passar a vez |
+| 1 | “A Debinha precisa de três peças de montar da mesma cor.” | conjunto | Quarto da Debinha; ela com a mão dentro de um saco de peças de montar; no tapete, um desenho de robô pede três peças iguais. Helena à esquerda. | Helena `apresentar` (curiosa); Debinha `sentado` | tapete | situar |
+| 2 | “Para montar o pior caso, imagine uma caixa para cada cor.” | detalhe | Cinco caixas aparecem, uma de cada vez: azul, verde, amarela, rosa e roxa. | só a voz da Helena | saco | trocar cores por caixas |
+| 3 | “Quantas peças cabem em cada caixa sem nenhuma chegar a três?” | detalhe | As cinco caixas vazias, paradas. **pausa de 3 s** | Helena `escuta` (curiosa); Debinha `pensar` | tudo | prever |
+| 4 | “Duas.” | detalhe | Duas peças entram em cada caixa, uma caixa de cada vez. | só a voz da Helena | tampas | encher até o limite |
+| 5 | “Cinco caixas com duas peças são dez peças, e ainda não há três iguais.” | detalhe | As peças são contadas de duas em duas: 2, 4, 6, 8, 10. | só a voz da Helena | caixas | contar junto |
+| 6 | “E a próxima peça, em que caixa ela precisa cair para dar certo?” | conjunto | Uma peça cinza, sem cor, em cima das cinco caixas. **pausa de 3 s** | Helena `escuta` (curiosa); Debinha `pensar` | tudo | prever |
+| 7 | “Em qualquer uma!” | detalhe | A peça cinza passa por cima de cada caixa e o contador de cada uma mostra 3; embaixo, 10 + 1 = 11. | Debinha `comemorar` | as outras caixas | mostrar o resultado |
+| 8 | “Então, para garantir, monte o pior caso e ponha mais uma.” | medio | Helena ao lado das cinco caixas cheias até o limite e da peça a mais. | Helena `apresentar` (satisfeita); Debinha `repouso` | caixas | nomear a ideia |
+| 9 | “Agora é a sua vez.” | medio (fusao) | Fusão para o palco do jogo da aula 10; o cartão do plano aparece à direita com três linhas, acesas uma de cada vez: “Pior caso: 3 em cada”, “Mais uma”, “Contar”. | Helena `apresentar` (curiosa) | palco | ponte |
+| 10 | “Com duas caixas, quantas peças garantem quatro numa mesma caixa?” | conjunto | Visual do jogo: duas caixas vazias, as peças fora delas e o contador em zero. **pausa de 3 s** | Helena `escuta` (curiosa) | tudo | passar a vez |
 
-**Último quadro:** o mapa com os números das esquinas e o 6 na padaria, enquanto quem assiste explica em voz alta.
+**Último quadro:** as duas caixas do jogo vazias e as peças fora delas, com o cartão do plano ao lado.
 
-**Acervo usado:** `helena`, `dede-crianca`, cenário `mapa-do-bairro`, objetos `quarteirao`, `esquina`, `padaria`, `caminho-colorido`, `balao-de-pensamento`, `numeral-grande`. O que falta desenhar está no [README](README.md).
+**Acervo usado:** `helena`, `debinha-crianca`, cenário `quarto-da-debinha`, objetos `peca-de-montar`, `saco-de-pecas`, `caixa-de-cor`, `cartao-do-plano`, `caixas-do-jogo`. O que falta desenhar está no [README](README.md).
+
+## Clipe video-10-conferir · Olho no engano: encher demais
+
+Duração estimada: 60 s (pela fala, com as pausas) · Elenco: Helena, Dedé criança · Cenário: `quintal-com-cesta` · Figurino: Helena `helena-aula`, Dedé criança `dede-casa`
+
+| # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
+| --- | --- | --- | --- | --- | --- | --- |
+| 1 | “No quintal, o Dedé joga bolinhas para quatro baldes, e toda bolinha cai em algum deles.” | conjunto | Quintal com quatro baldes em fila; Dedé com uma cesta de bolinhas; no quadro de giz, um balde com 5. Helena à esquerda. | Helena `apresentar` (curiosa); Dedé `repouso` | baldes | situar |
+| 2 | “Ele quer saber quantas bolinhas garantem a vitória e começou a encher os baldes na cabeça.” | conjunto | Um balão de pensamento sobre o Dedé, com quatro baldes desenhados, ainda vazios. | Dedé `pensar` | baldes | mostrar o engano |
+| 3 | “Para garantir, cada balde precisa de cinco bolinhas!” | conjunto | Dedé fala; no balão, os quatro baldes ficam com cinco bolinhas cada um, e embaixo aparece 20; nada mais se mexe. | Dedé `falando` | baldes | mostrar o engano |
+| 4 | “Ele precisa mesmo de vinte bolinhas para ganhar?” | conjunto | O balão com 20 parado; nada se mexe. **pausa de 3 s** | Helena `escuta` (curiosa); Dedé `repouso` | tudo | prever |
+| 5 | “Não precisa.” | detalhe | No balão, o primeiro balde com cinco acende e os outros se apagam; depois, os quatro baldes do quintal recebem quatro bolinhas cada um. | só a voz da Helena | baldes | explicar o engano |
+| 6 | “Quatro baldes com quatro bolinhas são dezesseis.” | detalhe | Contagem de quatro em quatro: 4, 8, 12, 16; mais uma bolinha cai, um balde fica com 5, e o número vira 17. | Dedé `comemorar` | os outros baldes | contar junto |
+| 7 | “O limite do pior caso é sempre um a menos que o número pedido.” | medio | O balão do Dedé some; ao lado do quadro com 5 aparece o limite, 4. | Helena `apresentar` (satisfeita); Dedé `surpresa` | baldes | nomear a ideia |
+| 8 | “Explique em voz alta para o Dedé por que o pior caso para em quatro.” | medio | A cena parada nos quatro baldes com quatro bolinhas e a bolinha a mais no alto. **pausa de 3 s** | Helena `escuta` (atencao); Dedé `repouso` | tudo | passar a vez |
+
+**Voz do Dedé:** “Para garantir, cada balde precisa de cinco bolinhas!” A Helena grava o clipe inteiro, com esta frase; na montagem, a voz dele entra no lugar.
+
+**Último quadro:** quatro baldes com quatro bolinhas e a bolinha a mais no alto, enquanto quem assiste explica em voz alta.
+
+**Acervo usado:** `helena`, `dede-crianca`, cenário `quintal-com-cesta`, objetos `balde`, `bolinha-de-pingue-pongue`, `quadro-de-giz`, `balao-de-pensamento`. O que falta desenhar está no [README](README.md).

@@ -1,0 +1,219 @@
+{
+  "version": 5,
+  "courseSlug": "matematica-olimpica-construtor",
+  "lessonSlug": "matematica-olimpica-construtor-44-temperatura-a-mais-alta-e-a-mais-baixa",
+  "title": "Temperatura: a mais alta e a mais baixa",
+  "blocks": [
+    {
+      "key": "video-44-ideia",
+      "plannedVideo": "Título: Ler o termômetro\n\nFala integral e direção visual no roteiro 44-temperatura-a-mais-alta-e-a-mais-baixa.roteiro.md, Parte 1."
+    },
+    {
+      "key": "video-44-ideia-1",
+      "plannedVideo": "Título: A máxima e a mínima de cada dia\n\nFala integral e direção visual no roteiro 44-temperatura-a-mais-alta-e-a-mais-baixa.roteiro.md, Parte 2."
+    },
+    {
+      "key": "faca-voce",
+      "content": {
+        "kind": "interactive",
+        "title": "Faça você",
+        "instructions": "Agora é a sua vez: faça como no vídeo e depois um caso novo.",
+        "hints": [],
+        "required": true,
+        "activity": {
+          "type": "faisca-game",
+          "momentos": [
+            {
+              "key": "como-no-video",
+              "title": "Como no vídeo",
+              "rever": "No vídeo: quanto mais alto o vermelho, mais quente está.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "De manhã fazia 17 °C. À tarde, 31 °C. Leve o termômetro até a tarde.",
+                "hints": ["Suba de 5 em 5 e depois de 1 em 1."],
+                "config": {
+                  "mechanic": "aula_con_ano",
+                  "tema": "#b5470a",
+                  "quadro": {
+                    "tipo": "ano",
+                    "quadro": {
+                      "tipo": "reta",
+                      "min": 0,
+                      "max": 40,
+                      "marcas": 10,
+                      "inicio": 17,
+                      "alvo": 31,
+                      "saltos": [1, 5],
+                      "mostraAlvo": false,
+                      "desenho": "termometro",
+                      "pontos": [
+                        {
+                          "valor": 17,
+                          "nome": "de manhã"
+                        }
+                      ]
+                    }
+                  },
+                  "painel": {
+                    "titulo": "O dia",
+                    "linhas": ["Subiu [] graus."]
+                  },
+                  "lacunas": [
+                    {
+                      "max": 2
+                    }
+                  ],
+                  "pede": "Quantos graus subiu da manhã para a tarde?",
+                  "plano": ["Marcar a tarde", "Achar a diferença"]
+                },
+                "solution": {
+                  "mechanic": "aula_con_ano",
+                  "acerto": "O termômetro marca 31 °C.",
+                  "registro": [
+                    {
+                      "certo": 14,
+                      "erros": [
+                        {
+                          "valor": 48,
+                          "fala": "A pergunta é quanto subiu: tire, não some."
+                        },
+                        {
+                          "valor": 31,
+                          "fala": "31 é a temperatura da tarde. Quanto ela subiu desde a manhã?"
+                        }
+                      ],
+                      "outro": "Conte de 17 até 31."
+                    }
+                  ],
+                  "explanation": "Isso! De 17 a 31 graus, subiu 14."
+                }
+              }
+            },
+            {
+              "key": "outro-caso",
+              "title": "Agora outro caso",
+              "rever": "No vídeo: o dia que mais mudou é o que tem a maior diferença entre as duas colunas.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Monte o gráfico da semana: a mais baixa e a mais alta de cada dia.",
+                "hints": [
+                  "Cada risco vale 3 graus.",
+                  "As duas colunas de cada dia ficam lado a lado."
+                ],
+                "config": {
+                  "mechanic": "aula_con_ano",
+                  "tema": "#b5470a",
+                  "quadro": {
+                    "tipo": "grafico",
+                    "desenho": "colunas",
+                    "titulo": "Temperaturas da semana",
+                    "categorias": ["seg", "ter", "qua", "qui", "sex"],
+                    "series": [
+                      {
+                        "nome": "mais baixa",
+                        "valores": [18, 21, 24, 15, 18]
+                      },
+                      {
+                        "nome": "mais alta",
+                        "valores": [27, 30, 33, 30, 24]
+                      }
+                    ],
+                    "passo": 3,
+                    "max": 36,
+                    "unidade": "°C"
+                  },
+                  "painel": {
+                    "titulo": "A semana",
+                    "linhas": ["Compare as duas colunas", "de cada dia."]
+                  },
+                  "depois": {
+                    "pergunta": "Em que dia a temperatura mais mudou?",
+                    "cartas": ["Quarta", "Quinta", "Sexta"]
+                  },
+                  "plano": ["Montar o gráfico", "Achar o dia"]
+                },
+                "solution": {
+                  "mechanic": "aula_con_ano",
+                  "acerto": "O gráfico da semana está pronto.",
+                  "depois": {
+                    "certa": 1,
+                    "porques": [
+                      "Quarta foi o dia mais quente, mas mudou só 9 graus. Olhe a diferença.",
+                      "",
+                      "Na sexta mudou só 6 graus. Olhe a distância entre as duas colunas."
+                    ]
+                  },
+                  "explanation": "Quinta! De 15 a 30 graus: mudou 15, a maior diferença da semana."
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "key": "video-44-conferir",
+      "plannedVideo": "Título: Olho no engano: o mais quente não é o que mais mudou\n\nFala integral e direção visual no roteiro 44-temperatura-a-mais-alta-e-a-mais-baixa.roteiro.md, Parte 3."
+    }
+  ],
+  "sections": [
+    {
+      "key": "ideia",
+      "title": "Ler o termômetro",
+      "objective": "Ler a temperatura em graus Celsius, comparar lugares e dias, reconhecer a máxima e a mínima e achar o dia em que a temperatura mais mudou.",
+      "intent": "explanation",
+      "blockKeys": ["video-44-ideia"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-44-ideia"]
+      }
+    },
+    {
+      "key": "ideia-1",
+      "title": "A máxima e a mínima de cada dia",
+      "objective": "Ler a temperatura em graus Celsius, comparar lugares e dias, reconhecer a máxima e a mínima e achar o dia em que a temperatura mais mudou.",
+      "intent": "explanation",
+      "blockKeys": ["video-44-ideia-1"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-44-ideia-1"]
+      }
+    },
+    {
+      "key": "faca-voce",
+      "title": "Faça você",
+      "objective": "Ler a temperatura em graus Celsius, comparar lugares e dias, reconhecer a máxima e a mínima e achar o dia em que a temperatura mais mudou.",
+      "intent": "application",
+      "blockKeys": ["faca-voce"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["faca-voce"]
+      }
+    },
+    {
+      "key": "conferir",
+      "title": "Olho no engano: o mais quente não é o que mais mudou",
+      "objective": "Ler a temperatura em graus Celsius, comparar lugares e dias, reconhecer a máxima e a mínima e achar o dia em que a temperatura mais mudou.",
+      "intent": "explanation",
+      "blockKeys": ["video-44-conferir"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-44-conferir"]
+      }
+    }
+  ]
+}

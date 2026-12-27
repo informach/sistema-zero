@@ -1,0 +1,221 @@
+{
+  "version": 5,
+  "courseSlug": "matematica-olimpica-construtor",
+  "lessonSlug": "matematica-olimpica-construtor-20-a-chance-de-acontecer",
+  "title": "A chance de acontecer",
+  "blocks": [
+    {
+      "key": "video-20-ideia",
+      "plannedVideo": "Título: Tudo o que pode sair\n\nFala integral e direção visual no roteiro 20-a-chance-de-acontecer.roteiro.md, Parte 1."
+    },
+    {
+      "key": "video-20-ideia-1",
+      "plannedVideo": "Título: A chance é uma fração\n\nFala integral e direção visual no roteiro 20-a-chance-de-acontecer.roteiro.md, Parte 2."
+    },
+    {
+      "key": "faca-voce",
+      "content": {
+        "kind": "interactive",
+        "title": "Faça você",
+        "instructions": "Agora é a sua vez: faça como no vídeo e depois um caso novo.",
+        "hints": [],
+        "required": true,
+        "activity": {
+          "type": "faisca-game",
+          "momentos": [
+            {
+              "key": "como-no-video",
+              "title": "Como no vídeo",
+              "rever": "No vídeo: tem mais chance o que aparece mais vezes entre tudo o que pode sair.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Encha o saco com 8 bolinhas para a vermelha ter mais chance de sair.",
+                "hints": ["Ponha mais vermelhas do que cada uma das outras cores."],
+                "config": {
+                  "mechanic": "aula_con_ano",
+                  "tema": "#b5470a",
+                  "quadro": {
+                    "tipo": "ano",
+                    "quadro": {
+                      "tipo": "saco",
+                      "cores": ["vermelho", "azul", "amarelo"],
+                      "total": 8,
+                      "regra": "mais",
+                      "cor": 0
+                    }
+                  },
+                  "painel": {
+                    "titulo": "O saco",
+                    "linhas": ["8 bolinhas ao todo.", "A vermelha com mais chance."]
+                  },
+                  "depois": {
+                    "pergunta": "Você tira uma sem olhar. É certeza que sai vermelha?",
+                    "cartas": [
+                      "Sim, porque há mais vermelhas",
+                      "Não: outra cor também pode sair",
+                      "Sim, se mexer bem o saco"
+                    ]
+                  },
+                  "plano": ["Encher o saco", "Pensar na chance"]
+                },
+                "solution": {
+                  "mechanic": "aula_con_ano",
+                  "acerto": "A vermelha tem mais chance.",
+                  "depois": {
+                    "certa": 1,
+                    "porques": [
+                      "Mais chance não é certeza. O que mais há no saco?",
+                      "",
+                      "Mexer não muda o que há no saco."
+                    ]
+                  },
+                  "explanation": "Isso! Ter mais chance não é ter certeza, enquanto houver outra cor no saco."
+                }
+              }
+            },
+            {
+              "key": "outro-caso",
+              "title": "Agora outro caso",
+              "rever": "No vídeo: a chance é uma fração: as partes que servem, entre todas as partes iguais.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "A roleta tem 8 partes iguais. Pinte 5 delas.",
+                "hints": ["Todas as partes têm o mesmo tamanho, então têm a mesma chance."],
+                "config": {
+                  "mechanic": "aula_con_ano",
+                  "tema": "#b5470a",
+                  "quadro": {
+                    "tipo": "ano",
+                    "quadro": {
+                      "tipo": "pintar",
+                      "forma": "roda",
+                      "partes": 8,
+                      "alvo": 5
+                    }
+                  },
+                  "painel": {
+                    "titulo": "A chance",
+                    "linhas": [
+                      "Parar numa parte pintada:",
+                      "[] em []",
+                      "Parar numa sem pintura:",
+                      "[] em 8"
+                    ]
+                  },
+                  "lacunas": [
+                    {
+                      "max": 2
+                    },
+                    {
+                      "max": 2
+                    },
+                    {
+                      "max": 2
+                    }
+                  ],
+                  "pede": "Quantas partes servem para parar na cor?",
+                  "plano": ["Pintar a roleta", "Escrever a chance"]
+                },
+                "solution": {
+                  "mechanic": "aula_con_ano",
+                  "acerto": "A roleta está pintada.",
+                  "registro": [
+                    {
+                      "certo": 5,
+                      "outro": "Conte as partes pintadas."
+                    },
+                    {
+                      "certo": 8,
+                      "erros": [
+                        {
+                          "valor": 3,
+                          "fala": "3 são só as sem pintura. Conte todas as partes."
+                        }
+                      ],
+                      "outro": "Conte todas as partes da roleta."
+                    },
+                    {
+                      "certo": 3,
+                      "erros": [
+                        {
+                          "valor": 5,
+                          "fala": "Essas são as pintadas. Conte as outras."
+                        }
+                      ],
+                      "outro": "Conte as partes que ficaram sem pintura."
+                    }
+                  ],
+                  "explanation": "Isso! 5 em 8 é a fração 5/8. E 3/8 é a chance de parar fora da cor."
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "key": "video-20-conferir",
+      "plannedVideo": "Título: Olho no engano: a moeda não se lembra\n\nFala integral e direção visual no roteiro 20-a-chance-de-acontecer.roteiro.md, Parte 3."
+    }
+  ],
+  "sections": [
+    {
+      "key": "ideia",
+      "title": "Tudo o que pode sair",
+      "objective": "Listar tudo o que pode sair num sorteio, dizer o que tem mais chance, o que é certo e o que é impossível, e escrever a chance como uma fração.",
+      "intent": "explanation",
+      "blockKeys": ["video-20-ideia"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-20-ideia"]
+      }
+    },
+    {
+      "key": "ideia-1",
+      "title": "A chance é uma fração",
+      "objective": "Listar tudo o que pode sair num sorteio, dizer o que tem mais chance, o que é certo e o que é impossível, e escrever a chance como uma fração.",
+      "intent": "explanation",
+      "blockKeys": ["video-20-ideia-1"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-20-ideia-1"]
+      }
+    },
+    {
+      "key": "faca-voce",
+      "title": "Faça você",
+      "objective": "Listar tudo o que pode sair num sorteio, dizer o que tem mais chance, o que é certo e o que é impossível, e escrever a chance como uma fração.",
+      "intent": "application",
+      "blockKeys": ["faca-voce"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["faca-voce"]
+      }
+    },
+    {
+      "key": "conferir",
+      "title": "Olho no engano: a moeda não se lembra",
+      "objective": "Listar tudo o que pode sair num sorteio, dizer o que tem mais chance, o que é certo e o que é impossível, e escrever a chance como uma fração.",
+      "intent": "explanation",
+      "blockKeys": ["video-20-conferir"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-20-conferir"]
+      }
+    }
+  ]
+}

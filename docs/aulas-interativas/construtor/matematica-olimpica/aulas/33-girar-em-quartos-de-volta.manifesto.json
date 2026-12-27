@@ -1,0 +1,247 @@
+{
+  "version": 5,
+  "courseSlug": "matematica-olimpica-construtor",
+  "lessonSlug": "matematica-olimpica-construtor-33-girar-em-quartos-de-volta",
+  "title": "Girar em quartos de volta",
+  "blocks": [
+    {
+      "key": "video-33-ideia",
+      "plannedVideo": "Título: Quatro quartos fazem uma volta\n\nFala integral e direção visual no roteiro 33-girar-em-quartos-de-volta.roteiro.md, Parte 1."
+    },
+    {
+      "key": "video-33-ideia-1",
+      "plannedVideo": "Título: Girar não muda o tamanho\n\nFala integral e direção visual no roteiro 33-girar-em-quartos-de-volta.roteiro.md, Parte 2."
+    },
+    {
+      "key": "video-33-ideia-2",
+      "plannedVideo": "Título: Tirar as voltas inteiras\n\nFala integral e direção visual no roteiro 33-girar-em-quartos-de-volta.roteiro.md, Parte 3."
+    },
+    {
+      "key": "faca-voce",
+      "content": {
+        "kind": "interactive",
+        "title": "Faça você",
+        "instructions": "Agora é a sua vez: faça como no vídeo e depois um caso novo.",
+        "hints": [],
+        "required": true,
+        "activity": {
+          "type": "faisca-game",
+          "momentos": [
+            {
+              "key": "como-no-video",
+              "title": "Como no vídeo",
+              "rever": "No vídeo: quatro quartos fazem uma volta e trazem a seta de volta ao começo.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "A seta gira um quarto para a direita a cada passo, como o ponteiro do relógio. Dê 12 passos.",
+                "hints": ["Gire de quarto em quarto. A cada 4 passos, a seta volta para cima."],
+                "config": {
+                  "mechanic": "aula_con_giros",
+                  "momento": 1,
+                  "alvo": 12,
+                  "registro": [2, 2],
+                  "plano": ["Uma volta tem 4", "Tirar voltas", "O que sobra"],
+                  "tema": "#0b7a54"
+                },
+                "solution": {
+                  "mechanic": "aula_con_giros",
+                  "lacunas": [
+                    {
+                      "certo": 3,
+                      "erros": [
+                        {
+                          "valor": 12,
+                          "fala": "12 são os passos. Cada 4 passos fazem uma volta."
+                        },
+                        {
+                          "valor": 4,
+                          "fala": "4 são os quartos de uma volta. Conte as voltas."
+                        }
+                      ],
+                      "outro": "Conte os grupos de 4 passos: cada grupo é uma volta."
+                    },
+                    {
+                      "certo": 0,
+                      "erros": [
+                        {
+                          "valor": 12,
+                          "fala": "Cada 4 quartos é uma volta e a roda volta ao início."
+                        },
+                        {
+                          "valor": 4,
+                          "fala": "4 quartos fecham mais uma volta. Sobra algum passo?"
+                        }
+                      ],
+                      "outro": "Olhe os grupos: depois de 3 voltas, sobra algum passo?"
+                    }
+                  ],
+                  "proximos": [
+                    "Isso, 3 voltas. E quantos quartos sobram depois delas?",
+                    "Sobram 0 quartos. Para onde a seta aponta?"
+                  ],
+                  "direcao": 0,
+                  "explanation": "Isso! 12 passos = 3 voltas + 0 quartos. A seta volta para cima."
+                }
+              }
+            },
+            {
+              "key": "outro-caso",
+              "title": "Agora outro caso",
+              "rever": "No vídeo: tire as voltas inteiras. Só o que sobra muda a direção.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Agora são 14 passos. Gire a roda. Pode usar +1 volta.",
+                "hints": ["Tire as voltas de 4. Quantos passos ficam fora delas?"],
+                "config": {
+                  "mechanic": "aula_con_giros",
+                  "momento": 2,
+                  "alvo": 14,
+                  "registro": [2],
+                  "plano": ["Uma volta tem 4", "Tirar voltas", "O que sobra"],
+                  "tema": "#0b7a54"
+                },
+                "solution": {
+                  "mechanic": "aula_con_giros",
+                  "lacunas": [
+                    {
+                      "certo": 2,
+                      "erros": [
+                        {
+                          "valor": 14,
+                          "fala": "Cada 4 quartos é uma volta e a roda volta ao início."
+                        },
+                        {
+                          "valor": 3,
+                          "fala": "3 são as voltas inteiras. A pergunta é o que sobra."
+                        },
+                        {
+                          "valor": 4,
+                          "fala": "4 quartos já fecham uma volta. Conte o que sobra."
+                        }
+                      ],
+                      "outro": "Tire as voltas de 4. Conte os passos que ficam fora delas."
+                    }
+                  ],
+                  "explanation": "Isso! 14 passos = 3 voltas + 2 quartos. Sobram 2 quartos."
+                }
+              }
+            },
+            {
+              "key": "desafio",
+              "title": "Agora um desafio",
+              "rever": "No vídeo: deitado ou em pé, o dominó cobre dois quadradinhos.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Cubra o tabuleiro todo com dominós, sem deixar buraco.",
+                "hints": ["Toque numa casa para pôr um dominó. Use girar para pôr em pé."],
+                "config": {
+                  "mechanic": "aula_con_montar",
+                  "momento": 2,
+                  "tabuleiro": [4, 6],
+                  "registro": [2],
+                  "plano": ["Cobrir sem buraco", "Contar os dominós"],
+                  "tema": "#0b7a54"
+                },
+                "solution": {
+                  "mechanic": "aula_con_montar",
+                  "lacunas": [
+                    {
+                      "certo": 12,
+                      "erros": [
+                        {
+                          "valor": 24,
+                          "fala": "24 são os quadradinhos. Cada dominó cobre 2."
+                        }
+                      ],
+                      "outro": "Conte as peças no tabuleiro, uma por uma."
+                    }
+                  ],
+                  "explanation": "12 dominós cobrem os 24 quadradinhos. Girar não muda o tamanho da peça."
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "key": "video-33-conferir",
+      "plannedVideo": "Título: Olho no engano: um clique não é uma volta\n\nFala integral e direção visual no roteiro 33-girar-em-quartos-de-volta.roteiro.md, Parte 4."
+    }
+  ],
+  "sections": [
+    {
+      "key": "ideia",
+      "title": "Quatro quartos fazem uma volta",
+      "objective": "Dizer para onde uma seta aponta depois de vários quartos de volta para a direita, tirando as voltas inteiras, e cobrir um tabuleiro com dominós deitados ou em pé.",
+      "intent": "explanation",
+      "blockKeys": ["video-33-ideia"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-33-ideia"]
+      }
+    },
+    {
+      "key": "ideia-1",
+      "title": "Girar não muda o tamanho",
+      "objective": "Dizer para onde uma seta aponta depois de vários quartos de volta para a direita, tirando as voltas inteiras, e cobrir um tabuleiro com dominós deitados ou em pé.",
+      "intent": "explanation",
+      "blockKeys": ["video-33-ideia-1"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-33-ideia-1"]
+      }
+    },
+    {
+      "key": "ideia-2",
+      "title": "Tirar as voltas inteiras",
+      "objective": "Dizer para onde uma seta aponta depois de vários quartos de volta para a direita, tirando as voltas inteiras, e cobrir um tabuleiro com dominós deitados ou em pé.",
+      "intent": "explanation",
+      "blockKeys": ["video-33-ideia-2"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-33-ideia-2"]
+      }
+    },
+    {
+      "key": "faca-voce",
+      "title": "Faça você",
+      "objective": "Dizer para onde uma seta aponta depois de vários quartos de volta para a direita, tirando as voltas inteiras, e cobrir um tabuleiro com dominós deitados ou em pé.",
+      "intent": "application",
+      "blockKeys": ["faca-voce"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["faca-voce"]
+      }
+    },
+    {
+      "key": "conferir",
+      "title": "Olho no engano: um clique não é uma volta",
+      "objective": "Dizer para onde uma seta aponta depois de vários quartos de volta para a direita, tirando as voltas inteiras, e cobrir um tabuleiro com dominós deitados ou em pé.",
+      "intent": "explanation",
+      "blockKeys": ["video-33-conferir"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-33-conferir"]
+      }
+    }
+  ]
+}

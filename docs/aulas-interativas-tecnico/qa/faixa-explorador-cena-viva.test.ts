@@ -411,6 +411,35 @@ describe('a conferência olha o que acontece no jogo', () => {
     expect(falta(slug, 3, trocar(gabarito(slug, 3), QUATRO, dois))).toBeNull()
   })
 
+  test('esconde-esconde exige o personagem certo e uma mudança real de casa no desafio', () => {
+    const slug = 'cade-o-passaro'
+    for (const parte of [3, 4]) {
+      const outro = trocar(
+        gabarito(slug, parte),
+        /quando: "comecar",\s+quem: "pronta:passaro"/,
+        'quando: "comecar", quem: "pronta:cachorro"',
+      )
+      // Se o cachorro sumir, ele também não recebe o toque. Verifique o objetivo da ave em si.
+      const objetivo = doCurso(slug).passos[parte - 1]!.objetivos.find(
+        (o) => o.id === (parte === 3 ? 'passaro-some' : 'passaro-volta'),
+      )!
+      expect(
+        evaluateStudioProjectStructure(objetivo.rule, projetoCenaViva('prova', slug, outro)),
+      ).toBe(false)
+    }
+    const completo = gabarito(slug, 5)
+    const extra = doCurso(slug).passos[4]!.objetivos.find((o) => o.optional)!
+    const vale = (programa: string) =>
+      evaluateStudioProjectStructure(extra.rule, projetoCenaViva('prova', slug, programa))
+    const andar = 'eu.andar("esquerda", 1);'
+    const aparecer = 'eu.mostrar("aparecer");'
+    const tarde = trocar(trocar(completo, andar, ''), aparecer, aparecer + andar)
+    expect(falta(slug, 5, tarde)).toBeNull()
+    expect(vale(tarde)).toBe(false)
+    expect(vale(trocar(completo, andar, `${andar}eu.andar("direita", 1);`))).toBe(false)
+    expect(vale(trocar(completo, andar, 'eu.andar("direita", 1);'))).toBe(true)
+  })
+
   test('esconde-esconde: sumir sem esperar não vale', () => {
     const slug = 'cade-o-passaro'
     expect(falta(slug, 4, trocar(gabarito(slug, 4), 'eu.esperar(1);', ''))).toBe('passaro-volta')

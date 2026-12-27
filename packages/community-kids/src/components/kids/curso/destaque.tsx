@@ -8,7 +8,7 @@ import {
   Selo,
 } from '@sistemazero/member-shell/components/kids'
 import { BookOpen, Route } from 'lucide-react'
-import Link from 'next/link'
+import Link from '@/components/kids/learning-link'
 import { areaDaTrilha } from '@/lib/aprender'
 import { type AulaDoCurso, contaDeAulas } from '@/lib/curso'
 import type { ParteDaAula } from '@/lib/partes-da-aula'

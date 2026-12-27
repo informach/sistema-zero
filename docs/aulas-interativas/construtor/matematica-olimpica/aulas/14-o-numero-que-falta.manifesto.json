@@ -1,0 +1,272 @@
+{
+  "version": 5,
+  "courseSlug": "matematica-olimpica-construtor",
+  "lessonSlug": "matematica-olimpica-construtor-14-o-numero-que-falta",
+  "title": "O número que falta",
+  "blocks": [
+    {
+      "key": "video-14-ideia",
+      "plannedVideo": "Título: Desfazer a conta\n\nFala integral e direção visual no roteiro 14-o-numero-que-falta.roteiro.md, Parte 1."
+    },
+    {
+      "key": "video-14-ideia-1",
+      "plannedVideo": "Título: Comece pela pista mais simples\n\nFala integral e direção visual no roteiro 14-o-numero-que-falta.roteiro.md, Parte 2."
+    },
+    {
+      "key": "faca-voce",
+      "content": {
+        "kind": "interactive",
+        "title": "Faça você",
+        "instructions": "Agora é a sua vez: faça como no vídeo e depois um caso novo.",
+        "hints": [],
+        "required": true,
+        "activity": {
+          "type": "faisca-game",
+          "momentos": [
+            {
+              "key": "como-no-video",
+              "title": "Como no vídeo",
+              "rever": "No vídeo: para achar o número escondido, desfaça a conta, do fim para o começo.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Debinha deu 28 figurinhas e ganhou 10. Ficou com 64. Desfaça a história.",
+                "hints": ["Volte do fim para o começo. Qual foi a última coisa que aconteceu?"],
+                "config": {
+                  "mechanic": "aula_con_ano",
+                  "tema": "#6637ca",
+                  "quadro": {
+                    "tipo": "maquina",
+                    "passos": [
+                      {
+                        "op": "-",
+                        "n": 28
+                      },
+                      {
+                        "op": "+",
+                        "n": 10
+                      }
+                    ],
+                    "saida": 64
+                  },
+                  "painel": {
+                    "titulo": "O número escondido",
+                    "linhas": ["□ − 28 + 10 = 64", "□ = []"]
+                  },
+                  "lacunas": [
+                    {
+                      "max": 3
+                    }
+                  ],
+                  "pede": "Faça as contas de volta. Com quantas ela começou?",
+                  "plano": ["Desfazer os passos", "Achar o número"]
+                },
+                "solution": {
+                  "mechanic": "aula_con_ano",
+                  "acerto": "O caminho de volta está certo.",
+                  "registro": [
+                    {
+                      "certo": 82,
+                      "erros": [
+                        {
+                          "valor": 46,
+                          "fala": "Aí você repetiu a história. Para voltar, faça o contrário."
+                        },
+                        {
+                          "valor": 54,
+                          "fala": "Falta desfazer as 28 que ela deu."
+                        },
+                        {
+                          "valor": 102,
+                          "fala": "As 10 que ela ganhou precisam sair na volta."
+                        }
+                      ],
+                      "outro": "Tire 10 de 64. Depois ponha 28."
+                    }
+                  ],
+                  "explanation": "Ela tinha 82! Confira indo para a frente: 82 − 28 = 54, e 54 + 10 = 64."
+                }
+              }
+            },
+            {
+              "key": "outro-caso",
+              "title": "Agora outro caso",
+              "rever": "No vídeo: comece pela pista mais simples e confira os valores em todas.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Cada símbolo esconde um número. Quanto vale a estrela? Olhe a pista 1.",
+                "hints": ["Na pista 1 só há estrelas: duas iguais que dão 16."],
+                "config": {
+                  "mechanic": "aula_con_codigo",
+                  "momento": 2,
+                  "pistas": [16, 13],
+                  "lacunas": [2, 2, 2],
+                  "plano": ["Achar a estrela", "Achar a lua", "Conferir a pista 3"],
+                  "tema": "#6637ca"
+                },
+                "solution": {
+                  "mechanic": "aula_con_codigo",
+                  "registro": [
+                    {
+                      "certo": 8
+                    },
+                    {
+                      "certo": 5
+                    },
+                    {
+                      "certo": 18,
+                      "erros": [
+                        {
+                          "valor": 13,
+                          "fala": "São três símbolos: duas luas e uma estrela."
+                        }
+                      ],
+                      "outro": "Use os mesmos valores das outras pistas."
+                    }
+                  ],
+                  "explanation": "Estrela 8 e lua 5 em todas as pistas. A pista 3 dá 18."
+                }
+              }
+            },
+            {
+              "key": "crie-o-seu",
+              "title": "Agora crie o seu",
+              "rever": "No vídeo: quem somou se desfaz tirando.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Invente um número escondido para alguém descobrir.",
+                "hints": ["O resultado precisa ser maior que o número somado."],
+                "config": {
+                  "mechanic": "aula_con_ano",
+                  "tema": "#6637ca",
+                  "quadro": {
+                    "tipo": "inventar",
+                    "partes": [
+                      {
+                        "opcoes": ["Zappy", "Dedé", "Debinha", "Helena"]
+                      },
+                      {
+                        "texto": "pensou num número, somou"
+                      },
+                      {
+                        "numero": {
+                          "min": 5,
+                          "max": 50,
+                          "passo": 5
+                        }
+                      },
+                      {
+                        "texto": "e chegou a"
+                      },
+                      {
+                        "numero": {
+                          "min": 60,
+                          "max": 200,
+                          "passo": 10
+                        }
+                      },
+                      {
+                        "texto": ". Em que número pensou?"
+                      }
+                    ],
+                    "conta": {
+                      "op": "-",
+                      "a": 1,
+                      "b": 0
+                    }
+                  },
+                  "painel": {
+                    "titulo": "O número escondido",
+                    "linhas": ["□ = []"]
+                  },
+                  "lacunas": [
+                    {
+                      "max": 3,
+                      "daConta": true
+                    }
+                  ],
+                  "pede": "Desfaça a sua conta. Qual é o número escondido?",
+                  "plano": ["Esconder o número", "Achar o número"]
+                },
+                "solution": {
+                  "mechanic": "aula_con_ano",
+                  "acerto": "O número está escondido.",
+                  "registro": [
+                    {
+                      "outro": "A história somou. Para voltar, tire o que ela somou."
+                    }
+                  ],
+                  "explanation": "Achou! Some de novo e veja: a história chega ao mesmo resultado."
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "key": "video-14-conferir",
+      "plannedVideo": "Título: Olho no engano: repetir a conta\n\nFala integral e direção visual no roteiro 14-o-numero-que-falta.roteiro.md, Parte 3."
+    }
+  ],
+  "sections": [
+    {
+      "key": "ideia",
+      "title": "Desfazer a conta",
+      "objective": "Achar um número escondido desfazendo as contas do fim para o começo e descobrir os valores de um código, começando pela pista mais simples e conferindo em todas.",
+      "intent": "explanation",
+      "blockKeys": ["video-14-ideia"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-14-ideia"]
+      }
+    },
+    {
+      "key": "ideia-1",
+      "title": "Comece pela pista mais simples",
+      "objective": "Achar um número escondido desfazendo as contas do fim para o começo e descobrir os valores de um código, começando pela pista mais simples e conferindo em todas.",
+      "intent": "explanation",
+      "blockKeys": ["video-14-ideia-1"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-14-ideia-1"]
+      }
+    },
+    {
+      "key": "faca-voce",
+      "title": "Faça você",
+      "objective": "Achar um número escondido desfazendo as contas do fim para o começo e descobrir os valores de um código, começando pela pista mais simples e conferindo em todas.",
+      "intent": "application",
+      "blockKeys": ["faca-voce"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["faca-voce"]
+      }
+    },
+    {
+      "key": "conferir",
+      "title": "Olho no engano: repetir a conta",
+      "objective": "Achar um número escondido desfazendo as contas do fim para o começo e descobrir os valores de um código, começando pela pista mais simples e conferindo em todas.",
+      "intent": "explanation",
+      "blockKeys": ["video-14-conferir"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-14-conferir"]
+      }
+    }
+  ]
+}

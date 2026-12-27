@@ -73,7 +73,7 @@ const aoTeclar = (acao: () => void) => (e: KeyboardEvent) => {
 
 /** O sólido que gira com o dedo ou com as setas; tocar numa face põe o próximo número nela. */
 export function QuadroSolido({ q, v, travado, parado, mudar }: PropsDoCon<'solido'>) {
-  const [giro, girar] = useState<readonly [number, number]>([0.55, -0.45])
+  const [giro, girar] = useState<readonly [number, number]>([0.3, -0.7])
   const arrasto = useRef<{ x: number; y: number; giro: readonly [number, number]; andou: boolean }>(
     null,
   )
@@ -128,7 +128,7 @@ export function QuadroSolido({ q, v, travado, parado, mudar }: PropsDoCon<'solid
       <svg
         width={430}
         height={350}
-        viewBox="-215 -175 430 350"
+        viewBox="-233 -190 466 380"
         onPointerDown={pega}
         onPointerMove={leva}
         onPointerUp={solta}

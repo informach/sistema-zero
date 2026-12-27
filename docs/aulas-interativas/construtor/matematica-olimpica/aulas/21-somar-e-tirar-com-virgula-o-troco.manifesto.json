@@ -1,0 +1,296 @@
+{
+  "version": 5,
+  "courseSlug": "matematica-olimpica-construtor",
+  "lessonSlug": "matematica-olimpica-construtor-21-somar-e-tirar-com-virgula-o-troco",
+  "title": "Somar e tirar com vírgula: o troco",
+  "blocks": [
+    {
+      "key": "video-21-ideia",
+      "plannedVideo": "Título: Vírgula embaixo de vírgula\n\nFala integral e direção visual no roteiro 21-somar-e-tirar-com-virgula-o-troco.roteiro.md, Parte 1."
+    },
+    {
+      "key": "video-21-ideia-1",
+      "plannedVideo": "Título: O troco é o que falta\n\nFala integral e direção visual no roteiro 21-somar-e-tirar-com-virgula-o-troco.roteiro.md, Parte 2."
+    },
+    {
+      "key": "faca-voce",
+      "content": {
+        "kind": "interactive",
+        "title": "Faça você",
+        "instructions": "Agora é a sua vez: faça como no vídeo e depois um caso novo.",
+        "hints": [],
+        "required": true,
+        "activity": {
+          "type": "faisca-game",
+          "momentos": [
+            {
+              "key": "como-no-video",
+              "title": "Como no vídeo",
+              "rever": "No vídeo: vírgula embaixo de vírgula, e cada casa com a sua.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "O lanche custa R$ 3,80 e o suco, R$ 2,65. Junte as fichas e troque.",
+                "hints": [
+                  "Dez décimos viram um inteiro.",
+                  "A vírgula fica sempre depois da casa das unidades."
+                ],
+                "config": {
+                  "mechanic": "aula_con_ano",
+                  "tema": "#a51957",
+                  "quadro": {
+                    "tipo": "fichas",
+                    "maior": 1,
+                    "menor": -2,
+                    "a": 380,
+                    "b": 265
+                  },
+                  "painel": {
+                    "titulo": "A cantina",
+                    "linhas": ["3,80 + 2,65", "= R$ []"]
+                  },
+                  "lacunas": [
+                    {
+                      "max": 6,
+                      "decimais": 2
+                    }
+                  ],
+                  "pede": "Escreva quanto custam os dois juntos, com a vírgula.",
+                  "plano": ["Juntar e trocar", "Escrever a soma"]
+                },
+                "solution": {
+                  "mechanic": "aula_con_ano",
+                  "acerto": "Nenhuma casa ficou com dez fichas.",
+                  "registro": [
+                    {
+                      "certo": 645,
+                      "erros": [
+                        {
+                          "valor": 545,
+                          "fala": "Faltou o inteiro que veio da troca dos décimos."
+                        },
+                        {
+                          "valor": 64500,
+                          "fala": "Falta a vírgula. Ela separa os reais dos centavos."
+                        },
+                        {
+                          "valor": 6450,
+                          "fala": "A vírgula fica depois da casa das unidades."
+                        }
+                      ],
+                      "outro": "Leia as fichas de cada casa, com a vírgula depois das unidades."
+                    }
+                  ],
+                  "explanation": "R$ 6,45! Catorze décimos viraram 1 inteiro e 4 décimos."
+                }
+              }
+            },
+            {
+              "key": "outro-caso",
+              "title": "Agora outro caso",
+              "rever": "No vídeo: o troco é o que falta para chegar do preço até o dinheiro que a pessoa deu.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Dedé paga R$ 6,45 com uma nota de R$ 10,00. Monte o troco.",
+                "hints": ["Complete aos poucos: de 6,45 a 6,50, depois a 7,00, depois a 10,00."],
+                "config": {
+                  "mechanic": "aula_con_ano",
+                  "tema": "#a51957",
+                  "quadro": {
+                    "tipo": "dinheiro",
+                    "modo": "troco",
+                    "pecas": [500, 200, 100, 50, 10, 5],
+                    "alvo": 1000,
+                    "preco": 645
+                  },
+                  "painel": {
+                    "titulo": "O troco",
+                    "linhas": ["10,00 − 6,45", "= R$ []"]
+                  },
+                  "lacunas": [
+                    {
+                      "max": 6,
+                      "decimais": 2
+                    }
+                  ],
+                  "pede": "Quanto deu o troco? Escreva com a vírgula.",
+                  "plano": ["Montar o troco", "Escrever o valor"]
+                },
+                "solution": {
+                  "mechanic": "aula_con_ano",
+                  "acerto": "De R$ 6,45 você chegou a R$ 10,00.",
+                  "registro": [
+                    {
+                      "certo": 355,
+                      "erros": [
+                        {
+                          "valor": 455,
+                          "fala": "6,45 mais 4,55 passa de 10,00. Conte de novo as moedas."
+                        },
+                        {
+                          "valor": 445,
+                          "fala": "6,45 mais 4,45 passa de 10,00. Conte de novo as moedas."
+                        },
+                        {
+                          "valor": 35500,
+                          "fala": "Falta a vírgula. Ela separa os reais dos centavos."
+                        }
+                      ],
+                      "outro": "Some as notas e as moedas do troco."
+                    }
+                  ],
+                  "explanation": "R$ 3,55 de troco! Confira: 6,45 + 3,55 = 10,00."
+                }
+              }
+            },
+            {
+              "key": "crie-o-seu",
+              "title": "Agora crie o seu",
+              "rever": "No vídeo: o troco é o que falta para chegar do preço até o dinheiro que a pessoa deu.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Invente uma compra. Toque em cada espaço para escolher.",
+                "hints": ["Complete do preço até a nota: primeiro os centavos, depois os reais."],
+                "config": {
+                  "mechanic": "aula_con_ano",
+                  "tema": "#a51957",
+                  "quadro": {
+                    "tipo": "inventar",
+                    "partes": [
+                      {
+                        "opcoes": ["Debinha", "Dedé", "Zappy"]
+                      },
+                      {
+                        "texto": "comprou"
+                      },
+                      {
+                        "opcoes": ["um caderno", "um estojo", "um gibi", "uma régua"]
+                      },
+                      {
+                        "texto": "por"
+                      },
+                      {
+                        "numero": {
+                          "min": 250,
+                          "max": 1950,
+                          "passo": 50,
+                          "jeito": "centavos"
+                        }
+                      },
+                      {
+                        "texto": "e pagou com uma nota de"
+                      },
+                      {
+                        "numero": {
+                          "min": 2000,
+                          "max": 5000,
+                          "passo": 3000,
+                          "jeito": "centavos"
+                        }
+                      },
+                      {
+                        "texto": "."
+                      }
+                    ],
+                    "conta": {
+                      "op": "-",
+                      "a": 1,
+                      "b": 0
+                    }
+                  },
+                  "painel": {
+                    "titulo": "O troco",
+                    "linhas": ["Recebeu de volta:", "R$ []"]
+                  },
+                  "lacunas": [
+                    {
+                      "max": 6,
+                      "decimais": 2,
+                      "daConta": true
+                    }
+                  ],
+                  "pede": "Quanto voltou de troco? Escreva com a vírgula.",
+                  "plano": ["Inventar a compra", "Calcular o troco"]
+                },
+                "solution": {
+                  "mechanic": "aula_con_ano",
+                  "acerto": "A compra está pronta.",
+                  "registro": [
+                    {
+                      "outro": "Comece no preço e complete até o valor da nota."
+                    }
+                  ],
+                  "explanation": "Troco certo! Somado ao preço, ele chega ao valor da nota."
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "key": "video-21-conferir",
+      "plannedVideo": "Título: Olho no engano: a vírgula ficou torta\n\nFala integral e direção visual no roteiro 21-somar-e-tirar-com-virgula-o-troco.roteiro.md, Parte 3."
+    }
+  ],
+  "sections": [
+    {
+      "key": "ideia",
+      "title": "Vírgula embaixo de vírgula",
+      "objective": "Somar e subtrair números com vírgula pondo cada casa com a sua, e achar o troco completando ou com a conta de menos.",
+      "intent": "explanation",
+      "blockKeys": ["video-21-ideia"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-21-ideia"]
+      }
+    },
+    {
+      "key": "ideia-1",
+      "title": "O troco é o que falta",
+      "objective": "Somar e subtrair números com vírgula pondo cada casa com a sua, e achar o troco completando ou com a conta de menos.",
+      "intent": "explanation",
+      "blockKeys": ["video-21-ideia-1"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-21-ideia-1"]
+      }
+    },
+    {
+      "key": "faca-voce",
+      "title": "Faça você",
+      "objective": "Somar e subtrair números com vírgula pondo cada casa com a sua, e achar o troco completando ou com a conta de menos.",
+      "intent": "application",
+      "blockKeys": ["faca-voce"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["faca-voce"]
+      }
+    },
+    {
+      "key": "conferir",
+      "title": "Olho no engano: a vírgula ficou torta",
+      "objective": "Somar e subtrair números com vírgula pondo cada casa com a sua, e achar o troco completando ou com a conta de menos.",
+      "intent": "explanation",
+      "blockKeys": ["video-21-conferir"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-21-conferir"]
+      }
+    }
+  ]
+}

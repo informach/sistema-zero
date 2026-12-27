@@ -1,24 +1,20 @@
 #!/usr/bin/env bun
 /**
- * A seção "Faça você" das 25 aulas do curso de matemática do Construtor (canvas de 18/12/2026).
+ * A seção "Faça você" das 45 aulas do curso de matemática do Construtor (plano de 27/12/2026).
  *
- * Roda DEPOIS do `gerar_conteudo.py` (que não escreve mais a pergunta de múltipla escolha do
- * Construtor: as alternativas saíam como "541.0"). Para cada aula: tira o bloco `verificacao` e a
- * seção `revisao` (se ainda existirem) e põe o bloco interativo `faca-voce` (o jogo com os dois
- * momentos do catálogo `AULAS_CONSTRUTOR` do core) com a sua seção (intenção de aplicação,
- * concluída pelo jogo). Nas aulas 1 a 15 a seção entra antes do vídeo 3 (`conferir`, o engano comum
- * que fecha a aula); nas aulas 16 a 25, que têm dois vídeos, depois do vídeo 2. O rascunho que já
- * tinha a pergunta a aposenta por `retireBlockKeys`, e as outras aposentadorias do gerador continuam.
+ * Roda DEPOIS do `gerar_conteudo.py`. Para cada aula, põe o bloco interativo `faca-voce` (o jogo com os
+ * dois ou três momentos do catálogo `AULAS_CONSTRUTOR_ANO` do core) com a sua seção (intenção de
+ * aplicação, concluída pelo jogo), logo antes do último vídeo (`conferir`, o "Olho no engano" que fecha a
+ * aula). O momento com nome próprio ("Agora um desafio", "Agora crie o seu") leva esse nome. As
+ * aposentadorias que o gerador escreveu continuam.
  *
  *   bun docs/aulas-interativas-tecnico/matematica-olimpica/producao/faca-voce-construtor.ts          (escreve)
  *   bun docs/aulas-interativas-tecnico/matematica-olimpica/producao/faca-voce-construtor.ts --check  (confere)
  */
 import { readdirSync, readFileSync, writeFileSync } from 'node:fs'
 import { resolve } from 'node:path'
-import {
-  AULAS_CONSTRUTOR,
-  MOMENTOS_CONSTRUTOR,
-} from '../../../../packages/core/src/activity-games/aulas-construtor'
+import { MOMENTOS_CONSTRUTOR } from '../../../../packages/core/src/activity-games/aulas-construtor'
+import { AULAS_CONSTRUTOR_ANO } from '../../../../packages/core/src/activity-games/aulas-construtor-ano'
 import { isLearningManifest } from '../../../../packages/core/src/learning'
 
 const AULAS = resolve(
@@ -27,7 +23,7 @@ const AULAS = resolve(
 )
 const BLOCO = 'faca-voce'
 const PERGUNTA_ANTIGA = 'verificacao'
-/** A seção do vídeo 3 (aulas 1 a 15): o "Faça você" vem logo antes dela. */
+/** A seção do último vídeo: o "Faça você" vem logo antes dela. */
 const FECHAMENTO = 'conferir'
 
 type Bloco = { key: string; [campo: string]: unknown }
@@ -49,7 +45,7 @@ function inserir<T>(lista: T[], item: T, antes: (atual: T) => boolean): T[] {
 }
 
 export function comFacaVoceConstrutor(manifesto: Manifesto, numero: number): Manifesto {
-  const momentos = AULAS_CONSTRUTOR[numero]
+  const momentos = AULAS_CONSTRUTOR_ANO[numero]
   if (!momentos) throw new Error(`A aula ${numero} não tem os momentos do "Faça você".`)
   const tinhaPergunta =
     manifesto.blocks.some((b) => b.key === PERGUNTA_ANTIGA) ||
@@ -69,8 +65,8 @@ export function comFacaVoceConstrutor(manifesto: Manifesto, numero: number): Man
       activity: {
         type: 'faisca-game',
         momentos: momentos.map((momento, i) => ({
-          key: MOMENTOS_CONSTRUTOR[i]?.key ?? `momento-${i + 1}`,
-          title: MOMENTOS_CONSTRUTOR[i]?.title ?? `Momento ${i + 1}`,
+          key: momento.nome?.key ?? MOMENTOS_CONSTRUTOR[i]?.key ?? `momento-${i + 1}`,
+          title: momento.nome?.title ?? MOMENTOS_CONSTRUTOR[i]?.title ?? `Momento ${i + 1}`,
           rever: momento.rever,
           interaction: {
             version: 1,
@@ -97,8 +93,6 @@ export function comFacaVoceConstrutor(manifesto: Manifesto, numero: number): Man
   }
   const blocks = inserir(blocosAntes, bloco, (b) => Boolean(fechamento?.blockKeys.includes(b.key)))
   const sections = inserir(secoesAntes, secao, (s) => s.key === FECHAMENTO)
-  // As outras aposentadorias (os vídeos 3 a 6 das aulas 1 a 15, que saíram na revisão de 22/12/2026)
-  // vêm do gerador e continuam, depois da pergunta antiga.
   const { retireBlockKeys: antigas = [], ...resto } = manifesto
   const retirar = [
     ...(tinhaPergunta ? [PERGUNTA_ANTIGA] : []),
@@ -120,7 +114,9 @@ function main() {
   const arquivos = readdirSync(AULAS)
     .filter((nome) => nome.endsWith('.manifesto.json'))
     .sort()
-  if (arquivos.length !== 25) throw new Error(`Esperava 25 aulas, achei ${arquivos.length}.`)
+  const total = Object.keys(AULAS_CONSTRUTOR_ANO).length
+  if (arquivos.length !== total)
+    throw new Error(`Esperava ${total} aulas, achei ${arquivos.length}.`)
   const diferentes: string[] = []
   for (const nome of arquivos) {
     const numero = Number(nome.slice(0, 2))
@@ -138,7 +134,7 @@ function main() {
   }
   console.log(
     conferir
-      ? 'As 25 aulas do Construtor têm o "Faça você" do catálogo.'
+      ? `As ${total} aulas do Construtor têm o "Faça você" do catálogo.`
       : `Atualizadas: ${diferentes.length ? diferentes.join(', ') : 'nenhuma'}`,
   )
 }

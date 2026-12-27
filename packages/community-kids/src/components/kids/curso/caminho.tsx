@@ -1,4 +1,4 @@
-import Link from 'next/link'
+import Link from '@/components/kids/learning-link'
 import type { AulaDoCurso, ModuloDoCurso } from '@/lib/curso'
 import { TrailUnitBody } from '../trail-unit-body'
 import { Percurso } from '../trilha/percurso'

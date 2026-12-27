@@ -125,13 +125,13 @@ function Marcas({ tema }: Readonly<{ tema: TemaAula }>) {
       <text x={CX} y={CY - R - 43} textAnchor="middle" {...texto}>
         cima · início
       </text>
-      <text x={CX + R + 32} y={CY + 6} textAnchor="start" {...texto}>
+      <text x={CX + R + 14} y={CY - 16} textAnchor="start" {...texto}>
         direita
       </text>
       <text x={CX} y={CY + R + 48} textAnchor="middle" {...texto}>
         baixo
       </text>
-      <text x={CX - R - 32} y={CY + 6} textAnchor="end" {...texto}>
+      <text x={CX - R - 14} y={CY - 16} textAnchor="end" {...texto}>
         esquerda
       </text>
     </svg>
