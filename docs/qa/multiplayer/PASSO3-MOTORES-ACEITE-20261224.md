@@ -104,7 +104,8 @@ estado real do kernel contém somente o privado da própria vaga`, `members-host
 | `controller-parity` (trajetória contra a campanha) | `tests/multiplayer/controller-parity.test.ts`; `mp35-integration-review.test.ts::o adapter avançado conserva o resultado do replay canônico`: os sete trechos (controle e contato) a 1 px nos três modos ([lote C](PASSO3-FISICA-LOTE-C-20261225.md), [lote C2](PASSO3-KERNEL-CONTATO-TURNOS-C2-20261226.md)) | a |
 | Contato a 1 px (pouso andando, borda, quina) | o herói da aventura é corpo de peças (`tile-platformer`, kernel `ede89f6d…`): o kernel reproduz o resolvedor de peças da campanha; diferença máxima 6·10⁻¹⁴ px ([lote C2](PASSO3-KERNEL-CONTATO-TURNOS-C2-20261226.md)); `multiplayer-sim/tests/tile-contact.test.ts` | a |
 | Estágios da campanha durante a partida (a saída troca a fase em todas as telas) | `game2dAdvancedCampaign.test.ts`; `game2dAdvancedCampaignPresentation.test.ts`; `multiplayerHost.test.ts::a aventura na partida…` ([lote C](PASSO3-FISICA-LOTE-C-20261225.md)) | a |
-| Água, escada, plataforma de passar por baixo, bloco de prêmio, inimigos, guardião, poder e gatilhos na partida | recusados com a fase, o lugar e o que fazer | c |
+| Água, escada, plataforma de passar por baixo, bloco de prêmio, poder, tijolo e gatilhos na partida; buffer, corte e correr | zonas das peças e controle guardado no corpo de peças (kernel `a6b955bc…`); `controller-parity` em quinze trechos a 1 px (máx. 1,4·10⁻¹³ px) nos três modos; `multiplayer-sim/tests/tile-pieces.test.ts`; `adapters/game2dAdvancedCampaign.test.ts`; ensaio online da aventura em `multiplayer-editor-online-modes.spec.ts` ([peças](MP-35-PECAS-20261227.md)) | a |
+| Inimigos (terrestre, voador, com espinhos, casco), guardião e saída que pede o guardião | recusados com a fase, o personagem e o que fazer; pedem kernel novo (andar de chão e pisada no passo, caminho periódico) — plano no [recibo das peças](MP-35-PECAS-20261227.md) | c |
 | Online cooperação nos três navegadores | `multiplayer-editor-online.spec.ts` (`ENGINES`) | a |
 | Online em turnos/ação, reconexão online, fim de direito | `e2e/multiplayer-editor-online-modes.spec.ts` (ação, queda da borda, fim do direito com a tela aberta e turnos, três navegadores; [lote B](PASSO3-ONLINE-LOTE-B-20261225.md)) | a |
 | Toque no navegador | só unidade | b |
@@ -271,6 +272,15 @@ trechos com diferença de 6·10⁻¹⁴ px. Nos turnos (todos os motores), quem 
 o kernel aplica a entrada neutra nas entidades da vaga ao passar a vez, e o ensaio online prova a vez
 passando com a seta apertada. Essas linhas saíram da tabela abaixo.
 
+## Peças da campanha (27/12/2026)
+
+As [peças da MP-35](MP-35-PECAS-20261227.md) (kernel `a6b955bc…`) puseram na aventura da partida a água,
+a escada, a plataforma de passar por baixo, o bloco de prêmio, o poder (com o tijolo que o herói forte
+quebra) e os gatilhos, e o buffer, o corte e o correr do pulo: o corpo de peças guarda o controle e o
+kernel faz o passo do herói da campanha inteiro; a `controller-parity` passa nos quinze trechos com
+diferença máxima de 1,4·10⁻¹³ px e o ensaio online prova a cabeçada, a escada e a água nas duas telas.
+Ficam recusados, com o lugar, os inimigos, o guardião e a saída que pede o guardião (kernel novo).
+
 ## O que falta (passo 3)
 
 | MP | Item | Classe | Estimativa |
@@ -289,7 +299,8 @@ passando com a seta apertada. Essas linhas saíram da tabela abaixo.
 | MP-34 a 38 | ~~Online em turnos e em ação, reconexão online e fim de direito com a tela aberta~~ feito no [lote B](PASSO3-ONLINE-LOTE-B-20261225.md); ~~o defeito do kernel nos turnos~~ corrigido no [lote C2](PASSO3-KERNEL-CONTATO-TURNOS-C2-20261226.md) | — | feito |
 | MP-35 | ~~Contato a 1 px na `controller-parity`~~ feito no [lote C2](PASSO3-KERNEL-CONTATO-TURNOS-C2-20261226.md) | — | feito |
 | MP-35 | ~~A plataforma móvel da campanha individual derruba o herói ~1 s depois do pouso~~ corrigido na campanha em 27/12 ([recibo](../jogo2d-avancado-plataforma-movel-20261227.md)); a `controller-parity` ganhou o trecho da carona | — | feito |
-| MP-35 | Água, escada, plataforma de passar por baixo, bloco de prêmio, inimigos, guardião, poder e gatilhos na aventura da partida | c | 24 h+ |
+| MP-35 | ~~Água, escada, plataforma de passar por baixo, bloco de prêmio, poder e gatilhos; buffer e corte do pulo~~ feitos nas [peças da campanha](MP-35-PECAS-20261227.md) (kernel `a6b955bc…`) | — | feito |
+| MP-35 | Inimigos (terrestre, voador, com espinhos, casco), guardião e saída que pede o guardião na aventura da partida | c | 16–24 h (kernel novo) |
 | MP-35 | Dica própria da aventura recusada na sala online (como `world-budget`) | c | 3 h, depois do lote B |
 | MP-36 a 38 | Cenário do Molda no kernel (colisor de malha, limites v2, módulo das cenas na prévia e na foto) | d (decisão de contrato), depois c | 40 h+ |
 | MP-38 | Ponte do Mundo 3D no kernel (o tabuleiro em arco; hoje recusada sobre a água) | c | 8 h |

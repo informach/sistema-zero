@@ -61,16 +61,32 @@ Recibo: `docs/qa/multiplayer/PASSO3-FISICA-LOTE-C-20261225.md`. O que não pode 
   (`isCampaignRefusal`, `LabProblem('campaign')`). Os nomes e o desenho do mundo (fases a 600 tiles,
   `campaignStageOfX`) moram em `game2dAdvancedCampaignIds.ts`, SEM o índice do Core: a ponte vai ao
   editor.
+- **As peças da campanha entram na partida** (MP-35, 27/12, recibo
+  `docs/qa/multiplayer/MP-35-PECAS-20261227.md`): água, escada, plataforma de passar por baixo,
+  bloco de prêmio, poder e tijolo (com poder), e o buffer, o corte e o correr do pulo. A água, a
+  escada, a plataforma fina e os espinhos são ZONAS (`tile-water`, `tile-ladder`, `tile-one-way`,
+  `tile-zone`, prefixos em `CAMPAIGN_ZONE_PREFIXES`); o bloco de prêmio (e o tijolo, só com poder)
+  é um bloco sólido por peça, tirado pela cabeçada; a forma do herói (`forma`, `protegido-ate`)
+  segue `hurtHeroForm` sem vidas. O andar da aventura é `(x, y, correr, segurando, pulo)`: a ponte
+  usa as teclas da campanha (cima nas setas e W, pular no espaço e no X, correr no Shift e no Z),
+  manda o pulo SEGURADO como contínuo e o aperto como pulso. A tela tira do cenário o bloco que a
+  partida tirou (`campaign.setTile` da porta nativa). Continuam recusados, com o lugar: inimigos,
+  guardião, saída que pede o guardião e gatilhos.
 - **A física é a da campanha, medida.** O herói da aventura é um corpo de peças
   (`tile-platformer`, lote C2 de 26/12, `multiplayer-sim/native/src/tiles2d.rs`): o kernel o
   resolve contra as caixas paradas com o MESMO resolvedor de peças da campanha (60 Hz, sonda de
-  1 px, varredura em meias células, coiote), então o impulso é J = v + g/60
-  (`campaignKernelPhysics().adventureHero`). O `hero` (J = v + g·(1/60 + 1/240)/2, Rapier a
+  1 px, varredura em meias células, coiote) e, desde as peças (27/12), faz o pulo DENTRO do passo,
+  depois da gravidade, como a campanha: o impulso é o dela, J = v
+  (`campaignKernelPhysics().adventureHero`). Correr, água, nado, escada, corte e buffer são
+  constantes do `tiles2d.rs` (px / 16); `game2dAdvancedPhysics.test.ts` confere o texto contra
+  `CAMPAIGN_PHYSICS`. O `hero` (J = v + g·(1/60 + 1/240)/2, Rapier a
   240 Hz) segue só para o herói dinâmico das regras da MP-35. Mudou `campaignPhysics.ts`,
   `runtime.ts` (colisão de peças) ou o kernel: rode `game2dAdvancedPhysics.test.ts` e
   `tests/multiplayer/controller-parity.test.ts`.
-- **`controller-parity` no harness** (Jogo 2D Avançado, três modos): os oito trechos (controle;
-  contato: pouso, borda, quina; e a carona na plataforma móvel) a 1 px em todo tick. A campanha
+- **`controller-parity` no harness** (Jogo 2D Avançado, três modos): os quinze trechos (controle,
+  com corte, buffer e correr; contato: pouso, borda, quina; a carona na plataforma móvel; e as
+  peças: água, escada, plataforma fina e bloco de prêmio, com as moedas iguais nas duas pontas) a
+  1 px em todo tick. A vez dos turnos dura 180 ticks no roteiro (o trecho mais longo cabe nela). A campanha
   anda o tick de abertura da sala (dois passos sem tecla) como o kernel; sem isso as duas pontas
   ficam um tick fora de fase. Entra na evidência do `adapter-support.json`. O motor individual NÃO
   muda para isso: quem reproduz a campanha é o kernel. O trecho `plataforma-movel` (tipo
