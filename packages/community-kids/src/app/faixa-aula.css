@@ -301,6 +301,19 @@
   }
 }
 
+/* O Conferir passa para a faixa de resposta durante a nova tentativa. A coluna
+   lateral de ícones não comporta Dica e Recomeçar com legenda. Mantenha-os abaixo. */
+@media (min-width: 900px) {
+  .sz-faisca-faca .fg-stage:has(> .fg-controles[data-ninhos-aula]) > :nth-child(2),
+  .sz-faisca-faca .fg-stage:has(> .fg-controles[data-ninhos-aula]) > .fg-controles {
+    grid-column: 1 / -1;
+    grid-row: auto;
+  }
+  .sz-faisca-faca .fg-stage:has(> .fg-controles[data-ninhos-aula]) > .fg-controles {
+    flex-direction: row;
+  }
+}
+
 /* A atividade dos ninhos divide a largura com o vídeo em telas grandes. */
 .fg-stage .fg-controles[data-ninhos-aula] button {
   width: auto;

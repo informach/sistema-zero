@@ -15,6 +15,14 @@
     background: var(--sz-menu);
     color: var(--kz-branco);
   }
+  .kz-entrada__link-ajuda {
+    display: inline-flex;
+    align-items: center;
+    min-height: max(44px, var(--fx-toque));
+    max-width: 100%;
+    vertical-align: middle;
+    text-decoration: underline;
+  }
   .kz-entrada__marca {
     display: flex;
     flex: none;

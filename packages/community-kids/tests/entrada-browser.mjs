@@ -52,7 +52,7 @@ await runKidsComponentBrowser(
         amarelos: document.querySelectorAll('.kz-botao--seguir').length,
         pequenos: [
           ...document.querySelectorAll(
-            'button, a.kz-botao, a.kz-entrada__marca, a.kz-entrada__cartao, nav a, summary',
+            'button, a.kz-botao, a.kz-entrada__marca, a.kz-entrada__cartao, a.kz-entrada__link-ajuda, nav a, summary',
           ),
         ]
           .filter((el) => {
@@ -90,6 +90,18 @@ await runKidsComponentBrowser(
           assert.equal(await page.getByRole('link', { name: 'Voltar', exact: true }).count(), 0)
         }
         await conferir(`${tela}-${largura}`)
+        if (tela === 'ajuda') {
+          for (const [pergunta, link] of [
+            ['Como preparo o acesso?', 'Sistema Zero Família'],
+            ['Perdi minha senha de responsável', 'Esqueci minha senha'],
+          ]) {
+            await page.getByText(pergunta, { exact: true }).click()
+            const destino = page.getByRole('link', { name: link, exact: true })
+            await destino.waitFor()
+            assert.ok((await destino.boundingBox()).height >= 44, link)
+          }
+          await conferir(`ajuda-aberta-${largura}`)
+        }
       }
 
     for (const largura of LARGURAS) {

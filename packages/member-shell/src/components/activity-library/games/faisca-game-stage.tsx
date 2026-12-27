@@ -15,7 +15,8 @@ import { Palco, PeDoJogo, TelaDoJogo } from '@sistemazero/ui/kids/jogo'
 import { ArrowLeft, Check, Lightbulb, RotateCcw, ToyBrick } from 'lucide-react'
 import { type CSSProperties, useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { cn } from '../../../lib/cn'
-import { AvisoCurto, Botao, BotaoComFigura, usePecasDoKids } from '../../kids'
+import { RespostaNoPe } from '../../atividade/resposta-no-pe'
+import { AvisoCurto, Botao, BotaoComFigura, FaixaDeResposta, usePecasDoKids } from '../../kids'
 import { ZappyStill } from '../../lesson-ui/mascot'
 import { ZappyOuvirButton } from '../../zappy-ouvir-button'
 import { AreaDoJogo } from './area-do-jogo'
@@ -328,9 +329,21 @@ function GameStage({
   const escolherCarta = tela?.desafio && config.mechanic === 'pergunta'
   // Nos ninhos da aula, deixa a criança rever a contagem antes de enviar.
   const contarNaAula = naAula && config.mechanic === 'ninhos'
+  const kids = usePecasDoKids()
+  // Na aula de correspondência um a um, a montagem vem antes da carta de contagem.
+  // Preserve os ninhos preenchidos e só envie quando houver uma resposta à pergunta.
+  const faltaUmPassarinho =
+    kids &&
+    contarNaAula &&
+    config.mechanic === 'ninhos' &&
+    !config.perNest &&
+    !config.theme &&
+    config.birds === config.nests &&
+    state.play.mechanic === 'ninhos' &&
+    state.play.nestOf.filter((n) => n === null).length === 1
+  const reverNinho = faltaUmPassarinho && tipo === 'quase' && Boolean(dito)
   // Nessas oficinas, Testar percorre a simulação. Só Conferir envia o plano.
   // Uma nova escolha invalida o teste anterior, inclusive ao desfazer.
-  const kids = usePecasDoKids()
   const simularNaAula =
     kids &&
     naAula &&
@@ -383,6 +396,10 @@ function GameStage({
   }
   function conferir() {
     // Ligado sempre: antes da jogada ele diz o que falta.
+    if (faltaUmPassarinho) {
+      setSaid('Um passarinho ainda está sem ninho.', 'quase')
+      return
+    }
     if (fixa && !isFaiscaGameAnswered(config, state)) setSaid(faltaNoJogo(config, state), 'quase')
     else if (canCheck) onCheck()
   }
@@ -654,7 +671,7 @@ function GameStage({
                 {pergunta}
               </p>
               <div role="status" data-resposta={resposta}>
-                {recado && <p>{recado}</p>}
+                {recado && !reverNinho && <p>{recado}</p>}
               </div>
             </div>
           ) : (
@@ -711,13 +728,28 @@ function GameStage({
               <BotaoComFigura acao="dica" disabled={disabled} onClick={pedirDica} />
             ) : null}
             <BotaoComFigura acao="recomecar" disabled={disabled} onClick={recomecar} />
-            <Botao
-              papel="terminar"
-              disabled={disabled || !canCheck || (simularNaAula && teste !== jogada)}
-              onClick={conferir}
-            >
-              Conferir
-            </Botao>
+            {reverNinho ? (
+              <RespostaNoPe dentroDoBloco>
+                <FaixaDeResposta
+                  certa={false}
+                  titulo={`Quase! ${dito}`}
+                  ouvir={<ZappyOuvirButton compacto textos={[`Quase! ${dito}`]} />}
+                  acao={
+                    <Botao papel="denovo" onClick={() => setSaid(null)}>
+                      Tentar de novo
+                    </Botao>
+                  }
+                />
+              </RespostaNoPe>
+            ) : (
+              <Botao
+                papel="terminar"
+                disabled={disabled || !canCheck || (simularNaAula && teste !== jogada)}
+                onClick={conferir}
+              >
+                Conferir
+              </Botao>
+            )}
           </div>
         ) : (
           <div className="fg-controles flex items-center justify-center gap-2.5 sm:gap-4">
