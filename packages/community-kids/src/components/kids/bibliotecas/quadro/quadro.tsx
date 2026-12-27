@@ -31,7 +31,7 @@ export function useQuadro() {
     }, 15000)
     return () => clearTimeout(timer)
   }, [pedido])
-  const [coberta, setCoberta] = useState(false)
+  const [coberta, setCoberta] = useState<boolean | 'central'>(false)
   const [terminou, setTerminou] = useState(false)
   const anterior = useRef<ContaDoJogo | null>(null)
 
@@ -89,7 +89,7 @@ export function useQuadro() {
     } else if (recado.type === 'falhou') {
       pedir((atual) => atual && { ...atual, falhou: true })
     } else if (recado.type === 'janela') {
-      setCoberta(recado.aberta)
+      setCoberta(recado.central ? 'central' : recado.aberta)
       if (!recado.aberta) setTela((antes) => (antes === 'janela' ? 'mapa' : antes))
     } else {
       pedir(null)
@@ -192,8 +192,8 @@ export function BibliotecaNoQuadro({
         title={nome}
         className={cn(
           'kz-quadro-do-jogo',
-          jogando && coberta && 'kz-quadro-do-jogo--na-frente',
-          tela === 'janela' && 'kz-quadro-do-jogo--por-cima',
+          jogando && coberta === true && 'kz-quadro-do-jogo--na-frente',
+          (tela === 'janela' || coberta === 'central') && 'kz-quadro-do-jogo--por-cima',
           !jogando && tela === 'mapa' && 'kz-quadro-do-jogo--escondido',
         )}
       />

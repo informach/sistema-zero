@@ -54,6 +54,23 @@ await runKidsComponentBrowser(
           assert.equal(m.altura, resultado[0].altura, `${onde} rolagem oscilou`)
           assert.ok(m.base <= m.limite + 1, `${onde} mão saiu do botão`)
         }
+        const adulto = page.getByRole('button', { name: 'Para o adulto', exact: true })
+        await adulto.click()
+        const ficha = page.getByRole('dialog', { name: 'Para o adulto' })
+        await ficha.waitFor()
+        assert.equal(await ficha.locator('.kz-linhas-do-adulto > li').count(), 4, onde)
+        assert.ok(await ficha.locator('.kz-janela__rosto').isVisible(), onde)
+        const largura = await ficha.evaluate((el) => {
+          const r = el.getBoundingClientRect()
+          return {
+            centro: Math.abs(r.left + r.right - document.documentElement.clientWidth) < 3,
+            excesso: el.scrollWidth - el.clientWidth,
+          }
+        })
+        assert.ok(largura.centro && largura.excesso === 0, onde)
+        await page.keyboard.press('Escape')
+        await ficha.waitFor({ state: 'hidden' })
+        await adulto.evaluate((el) => el.blur())
       }
       const vamos = page.getByRole('button', { name: 'Vamos!', exact: true })
       await page.keyboard.press('Tab')

@@ -7,7 +7,7 @@ import {
 import type { FaiscaGameMechanic } from '@sistemazero/core/activity-games'
 import type { LearnerActivityContent } from '@sistemazero/core/activity-library'
 import { createActivityPlayerApi } from '@sistemazero/member-shell/components/activity-library/activity-player-api'
-import { AdultoDoJogo as GavetaDoAdulto } from '@sistemazero/member-shell/components/activity-library/games/faisca-game-chrome'
+import { AdultoDoJogo as JanelaDoAdulto } from '@sistemazero/member-shell/components/activity-library/games/faisca-game-chrome'
 import { MaoDaDemonstracao } from '@sistemazero/member-shell/components/activity-library/games/mao-da-demonstracao'
 import {
   Balao,
@@ -373,13 +373,16 @@ export function AberturaDoJogoDaTrilha({
         <ZappyOuvirButton textos={[chama(acao.tipo)]} falarAoAbrir className="!hidden" />
       ) : null}
       {adulto ? (
-        <GavetaDoAdulto onFechar={() => setAdulto(false)}>
+        <JanelaDoAdulto
+          faixa={jogo.parada?.trail.perfil === 'explorador' ? 'explorador' : 'faisca'}
+          onFechar={() => setAdulto(false)}
+        >
           <AdultoDoJogo
             content={content}
             mecanica={mecanica}
             feitas={feitas.filter(Boolean).length}
           />
-        </GavetaDoAdulto>
+        </JanelaDoAdulto>
       ) : null}
     </ComAsCores>
   )

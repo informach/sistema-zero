@@ -7,7 +7,7 @@ import {
   type FaiscaGamePlayOf,
 } from '@sistemazero/core/activity-games'
 import type { AgeBand } from '@sistemazero/core/age-bands'
-import { desde } from '@sistemazero/ui/kids'
+import { desde, FamiliaDaCasa, usePecasDoKids } from '@sistemazero/ui/kids'
 import {
   type ApoioDoJogo,
   BarraDoJogo,
@@ -203,14 +203,17 @@ export function SairDoJogo({
   )
 }
 
-/** "Para o adulto", na abertura e no meio do jogo: a mesma gaveta. */
+/* A mesma ficha acompanha a abertura, as rodadas e o fim da partida. */
 export function AdultoDoJogo({
   children,
   onFechar,
-}: Readonly<{ children: ReactNode; onFechar: () => void }>) {
+  faixa,
+}: Readonly<{ children: ReactNode; onFechar: () => void; faixa: AgeBand | null }>) {
+  const central = usePecasDoKids() && faixa === 'faisca'
   return (
     <Janela
-      largura="gaveta"
+      largura={central ? 'larga' : 'gaveta'}
+      simbolo={<FamiliaDaCasa cena="rosto-helena" />}
       titulo="Para o adulto"
       ouvir={null}
       onFechar={onFechar}

@@ -240,7 +240,7 @@ export function PartidaDoJogo({
           onSair={() => void leave()}
         />
       ) : panel === 'adulto' ? (
-        <AdultoDoJogo onFechar={() => setPanel(null)}>
+        <AdultoDoJogo faixa={game.faixa} onFechar={() => setPanel(null)}>
           {game.adult({ done: roundsDone, total: rounds.length })}
         </AdultoDoJogo>
       ) : versionConflict ? (
