@@ -126,7 +126,8 @@ test('cada edição tem no mapa as ferramentas dela', () => {
 })
 
 describe('"Para o adulto"', () => {
-  const daVila = (['basico', 'intermediario', 'avancado'] as const).map(adultoDaVila)
+  const lerVila = () =>
+    Promise.all((['basico', 'intermediario', 'avancado'] as const).map(adultoDaVila))
   const abrirTextos = async () =>
     Promise.all(
       EDICOES.filter((t) => !t.startsWith('realizador')).map(async (tier) => {
@@ -136,7 +137,7 @@ describe('"Para o adulto"', () => {
       }),
     )
   test('diz o que cada parada treina e a conversa, sem travessão nem "pais"', async () => {
-    const doResto = await abrirTextos()
+    const [daVila, doResto] = await Promise.all([lerVila(), abrirTextos()])
     for (const texto of [...daVila, ...doResto]) {
       expect(texto.paradas.every((p) => p.nome && p.treina)).toBe(true)
       const tudo = JSON.stringify(texto)

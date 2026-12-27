@@ -1,10 +1,4 @@
 import {
-  VILA_AVANCADO,
-  VILA_INTERMEDIARIO,
-  VILA_MISSOES,
-  vilaSteps,
-} from '@sistemazero/core/activity-games/vila'
-import {
   advancedDemos,
   areas as districts,
   intermediateDemos,
@@ -16,6 +10,7 @@ import {
   vilaPasso,
   vilaSegredo,
 } from '@sistemazero/core/activity-games/vila-recados'
+import { vilaSteps } from '@sistemazero/core/activity-games/vila-regras'
 import { fiosDosPares } from '../moldura-das-financas/quadro'
 import { abrirTela } from '../moldura-das-financas/tela'
 import { advancedStyles } from './advanced-styles'
@@ -52,15 +47,13 @@ export function mountVila(element, host) {
   const advanced = host.tier === 'avancado'
   const guided = advanced || host.tier === 'intermediario'
   const D = advanced
-    ? VILA_AVANCADO.map((game) => ({
+    ? host.missoes.map((game) => ({
         ...game,
         rounds: game.rounds.map((scene) =>
           scene.notes ? { ...scene, base: scene.p, p: scene.notes } : scene,
         ),
       }))
-    : guided
-      ? VILA_INTERMEDIARIO
-      : VILA_MISSOES
+    : host.missoes
   const roundNames = advanced
     ? ['Explorar', 'Comparar', 'E se mudar?']
     : ['Experimentar', 'O que mudou?', guided ? 'Explicar' : 'Desafio']

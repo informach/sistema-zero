@@ -8,6 +8,10 @@ const rotas = [
   'atividade/[activityId]/activity-sheet.tsx',
   'tentativa/[attemptId]/attempt-player.tsx',
   '../../../components/kids/jogos/demonstracao.tsx',
+  '../../../components/kids/computacao/mapa.tsx',
+  '../../../components/kids/construtor/matematica/mapa.tsx',
+  '../../../components/kids/bibliotecas/mapa-da-vila.tsx',
+  '../../../components/kids/bibliotecas/mapa-das-financas.tsx',
 ]
 const acervo =
   /(?:activity-games\/(?:[^/]*-cenas|vila-(?:intermediario|avancado))|construtor-financeira\/[^/]+|construtor\/matematica\/(?!ids-)[^/]+)\.json$/
