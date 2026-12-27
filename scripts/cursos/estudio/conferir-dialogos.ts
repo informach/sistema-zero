@@ -4,13 +4,14 @@ import { existsSync, readdirSync } from 'node:fs'
 import { join } from 'node:path'
 import { pathToFileURL } from 'node:url'
 import { EDISVG_APP } from '../lib/edisvg'
+import { partesDaRevisao } from './entregar-cena-viva'
 import { read } from './kit'
 import { paths, report } from './producao'
 import { catalog } from './receita'
 
 const [curso, aula, pacote] = process.argv.slice(2)
 if (!curso || !aula) throw Error('Indique o curso e o número da aula.')
-const rows = catalog().filter((e) => e.curso === curso && e.c.aula === Number(aula))
+const rows = partesDaRevisao(catalog(), curso, Number(aula))
 if (!rows.length) throw Error('Aula ausente no catálogo.')
 const { evaluateAnimation } = await import(
   pathToFileURL(join(EDISVG_APP, '../../packages/edi-motion/src/index.ts')).href
