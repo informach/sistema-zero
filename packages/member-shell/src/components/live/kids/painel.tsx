@@ -2,7 +2,6 @@
 
 import type { LiveRoomView } from '@sistemazero/core/live'
 import { CalendarDays, Download, FileText, LockKeyhole, Pin, Send } from 'lucide-react'
-import { useId } from 'react'
 import type { LiveLessonOutline } from '../../../lib/live/lesson-slot'
 import {
   AvisoDeFalha,
@@ -53,7 +52,6 @@ function Conversa({
   const { Rosto } = useSalaDoKids()
   const conversa = useConversa({ room, canSend: canSendChat, perform, deviceId })
   const { messages, pinned, message, setMessage, closedReason, end, enviar, reservada } = conversa
-  const idDoMotivo = useId()
   if (!admitted)
     return (
       <PainelDoEditor titulo="Conversa da turma" onFechar={onFechar} className={LUGAR}>
@@ -69,44 +67,46 @@ function Conversa({
       onFechar={onFechar}
       className={LUGAR}
       pe={
-        <form className="kz-sala__enviar" onSubmit={(event) => void enviar(event)}>
-          {closedReason ? (
-            <p id={idDoMotivo} className="kz-apoio m-0 basis-full">
-              {closedReason}
-            </p>
-          ) : null}
-          {reservada ? (
-            <Lista>
-              <Interruptor
-                icone={LockKeyhole}
-                cor="roxo"
-                nome="Só para quem conduz"
-                frase="A turma não vê."
-                ligado={reservada.ligada}
-                onMudar={reservada.mudar}
-              />
-            </Lista>
-          ) : null}
-          <Campo
-            rotulo="Sua mensagem"
-            placeholder="Escreva para a turma"
-            className="min-w-0"
-            linhas={2}
-            maxLength={500}
-            value={message}
-            disabled={Boolean(closedReason) || busy}
-            onChange={(event) => setMessage(event.currentTarget.value)}
-          />
-          <Botao
-            type="submit"
-            papel="terminar"
-            icone={Send}
-            className="self-end"
-            disabled={Boolean(closedReason) || busy || !message.trim()}
-          >
-            Enviar
-          </Botao>
-        </form>
+        // A conversa continua montada durante a reconexão, inclusive o rascunho e o destino.
+        closedReason ? (
+          <p role="status" className="kz-apoio m-0">
+            {closedReason}
+          </p>
+        ) : (
+          <form className="kz-sala__enviar" onSubmit={(event) => void enviar(event)}>
+            {reservada ? (
+              <Lista>
+                <Interruptor
+                  icone={LockKeyhole}
+                  cor="roxo"
+                  nome="Só para quem conduz"
+                  frase="A turma não vê."
+                  ligado={reservada.ligada}
+                  onMudar={reservada.mudar}
+                />
+              </Lista>
+            ) : null}
+            <Campo
+              rotulo="Sua mensagem"
+              placeholder="Escreva para a turma"
+              className="min-w-0"
+              linhas={2}
+              maxLength={500}
+              value={message}
+              disabled={busy}
+              onChange={(event) => setMessage(event.currentTarget.value)}
+            />
+            <Botao
+              type="submit"
+              papel="terminar"
+              icone={Send}
+              className="self-end"
+              disabled={busy || !message.trim()}
+            >
+              Enviar
+            </Botao>
+          </form>
+        )
       }
     >
       {pinned.map((item) => (

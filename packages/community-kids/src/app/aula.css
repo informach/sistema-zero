@@ -1054,7 +1054,7 @@ body:has(.kz-aula-resposta) .sz-lesson-nav-immersive {
     grid-template-columns: minmax(0, 1fr) auto;
     align-items: end;
   }
-  .kz-sala__enviar > :is(p, .kz-lista) {
+  .kz-sala__enviar > .kz-lista {
     grid-column: 1 / -1;
   }
   .kz-sala__enviar .kz-botao {
