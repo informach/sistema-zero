@@ -1,4 +1,5 @@
 import { describe, expect, test } from 'bun:test'
+import { PRIMEIRO_JOGO_DO_ANO_NO_CONSTRUTOR } from '@sistemazero/core/activity-games/construtor-biblioteca'
 import { JOGOS_DE_MATEMATICA } from '@sistemazero/core/activity-games/jogos-de-matematica'
 import { etapaTemMapa } from '../src/components/kids/bibliotecas/etapa-com-mapa'
 import { MAPAS } from '../src/components/kids/bibliotecas/mapas'
@@ -7,11 +8,11 @@ import {
   paradasDaBiblioteca,
 } from '../src/components/kids/bibliotecas/proxima-parada'
 import basico from '../src/components/kids/construtor/matematica/casos.json'
+import identidades from '../src/components/kids/construtor/matematica/ids-jogos-do-ano.generated.json'
 import {
   jogosDoAno,
   PRIMEIRO_JOGO_DO_ANO,
 } from '../src/components/kids/construtor/matematica/jogos-do-ano'
-import identidades from '../src/components/kids/construtor/matematica/jogos-do-ano.json'
 import {
   constructorLevel,
   isConstructorLibrary,
@@ -61,6 +62,7 @@ describe.each([...NIVEIS])('os jogos do conteúdo do ano no Construtor, %s', (ni
   })
 
   test('os jogos do ano ficam na ordem do mapa, com um lugar para cada', async () => {
+    expect(PRIMEIRO_JOGO_DO_ANO).toBe(PRIMEIRO_JOGO_DO_ANO_NO_CONSTRUTOR)
     const lidos = jogosDoAno(nivel, [...novos].reverse().concat(quadro))
     expect(lidos.map((i) => i.activityId)).toEqual([...identidades[nivel]])
     const { default: mapas } = await MAPAS.construtor.matematica()

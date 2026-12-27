@@ -4,7 +4,7 @@
  *
  * - a última parte de importação de cada nível (`importacao/matematica-construtor-<nivel>-NN.json`);
  * - as identidades delas em `composicao.json`;
- * - `jogos-do-ano.json` do Kids: a identidade de cada atividade, para o mapa reconhecer a biblioteca.
+ * - `ids-jogos-do-ano.generated.json` do Kids: a identidade de cada atividade, para o mapa reconhecer a biblioteca.
  *   A importação calcula a identidade pela chave (`stableUuid`, em
  *   `activity-manifests.repository.ts`), então ela é a mesma na staging e na produção.
  *
@@ -95,7 +95,7 @@ for (const nivel of ['basico', 'intermediario', 'avancado'] as const) {
 }
 arquivos.set(composicaoEm, formatar(composicaoEm, composicao))
 const noKids = aqui(
-  '../../../../../packages/community-kids/src/components/kids/construtor/matematica/jogos-do-ano.json',
+  '../../../../../packages/community-kids/src/components/kids/construtor/matematica/ids-jogos-do-ano.generated.json',
 )
 arquivos.set(noKids, formatar(noKids, identidades))
 

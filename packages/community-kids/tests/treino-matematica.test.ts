@@ -8,7 +8,7 @@ import {
 } from '@sistemazero/core/activity-games/jogos-de-matematica'
 import { libraryLearnerName } from '@sistemazero/core/activity-library'
 import { chaveDoJogo } from '@sistemazero/member-shell/components/activity-library/explorador-simulado/treino-computacao'
-import doAno from '../src/components/kids/construtor/matematica/jogos-do-ano.json'
+import doAno from '../src/components/kids/construtor/matematica/ids-jogos-do-ano.generated.json'
 import { constructorLevel } from '../src/components/kids/construtor/matematica/niveis'
 import { jogosDeMatematica } from '../src/lib/simulado-treino'
 import { catalogues } from './support/catalogos-matematica'

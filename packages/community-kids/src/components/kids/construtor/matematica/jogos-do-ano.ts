@@ -1,12 +1,12 @@
-import { PRIMEIRO_JOGO_DO_ANO_NO_CONSTRUTOR as PRIMEIRO_JOGO_DO_ANO } from '@sistemazero/core/activity-games/construtor-biblioteca'
-import identidades from './jogos-do-ano.json'
+import identidades from './ids-jogos-do-ano.generated.json'
 
 /**
  * Os 14 jogos do conteúdo do 4º e do 5º ano que cada biblioteca do Construtor ganhou depois dos 25 do
  * quadro. Cada um é uma atividade própria, com a tela dos jogos da trilha, e entra no mapa a partir da
  * parada 26. As identidades vêm do gerador (`gerar-jogos-do-ano.ts`, na pasta da biblioteca).
  */
-export { PRIMEIRO_JOGO_DO_ANO }
+// O número mora no core, com o texto dos jogos; aqui vai solto para a página não baixar os textos.
+export const PRIMEIRO_JOGO_DO_ANO = 26
 
 type Item = { activityId: string }
 const NUMEROS: Readonly<Record<string, ReadonlyMap<string, number>>> = Object.fromEntries(
