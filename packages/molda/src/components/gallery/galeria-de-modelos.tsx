@@ -21,7 +21,7 @@ import {
 } from '@sistemazero/ui/kids/galeria'
 import { useExploradorHost } from '@sistemazero/ui/kids/galeria/host'
 import { nomeDaCopia, type TemaDeNome } from '@sistemazero/ui/kids/galeria/nomes'
-import { Blocks, Copy, Download, Gift, Mountain, Palette, Plus, Upload } from 'lucide-react'
+import { Blocks, Box, Copy, Download, Gift, Mountain, Palette, Plus, Upload } from 'lucide-react'
 import { type JSX, lazy, type ReactNode, Suspense, useEffect, useMemo, useState } from 'react'
 import type { MoldaAssetSummary } from '../../core/assetSummary'
 import { COPY } from '../../core/copy'
@@ -431,7 +431,8 @@ export function GaleriaDeModelos({
         ) : null)}
       {noJogo ? (
         <JanelaDoZappy
-          titulo="Pronto! Ele já está no Estúdio"
+          somenteFoto
+          titulo="Ele já está esperando no Estúdio."
           frase="No jogo da mesa 3D, toque em “Pôr” e depois em “Trazer do Molda”."
           jeito="celebrating"
           foto={noJogo.figura}
@@ -441,7 +442,7 @@ export function GaleriaDeModelos({
               <Botao papel="seguir" grande icone={Blocks} onClick={() => abrirEstudio?.()}>
                 {COPY.gallery.openStudio}
               </Botao>
-              <Botao papel="outro" grande onClick={fechar}>
+              <Botao papel="outro" grande icone={Box} onClick={fechar}>
                 Ficar no Molda
               </Botao>
             </>

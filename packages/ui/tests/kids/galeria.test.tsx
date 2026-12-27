@@ -11,6 +11,7 @@ import {
   type ItemDaGaleria,
   JanelaCheia,
   JanelaDePasso,
+  JanelaDoZappy,
   JanelaNaoCriou,
   PacoteSendoFeito,
   type PropsDaGaleria,
@@ -283,4 +284,24 @@ describe('As escolhas das janelas de criar', () => {
     expect(pacote).toContain('role="progressbar"')
     expect(pacote).toContain('Parar')
   })
+})
+
+test('A festa reserva um lugar para o Zappy e a transferência mostra só a criação', () => {
+  const janela = (somenteFoto: boolean) =>
+    html(
+      <JanelaDoZappy
+        titulo="Modelo pronto"
+        frase="Seu modelo foi guardado."
+        foto={<img src="/modelo.png" alt="Modelo" />}
+        somenteFoto={somenteFoto}
+        onFechar={nada}
+      />,
+    )
+  const festa = janela(false)
+  expect(festa).toContain('kz-janela__pronta')
+  expect(festa).toContain('kz-janela__foto')
+  expect(festa).toContain('kz-figura')
+  const transferencia = janela(true)
+  expect(transferencia).toContain('kz-janela__foto')
+  expect(transferencia).not.toContain('kz-figura')
 })

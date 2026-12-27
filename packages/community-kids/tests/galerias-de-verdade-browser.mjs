@@ -273,7 +273,7 @@ const TELAS = [
     'cheia',
     'MoldaNoJogo',
     ['explorador'],
-    abrir('Pronto! Ele já está no Estúdio', 'Usar num jogo'),
+    abrir('Ele já está esperando no Estúdio.', 'Usar num jogo'),
   ],
   ['molda', 'cheia', 'MoldaOque', ['explorador'], abrir(FAZER, /^Começar do zero/), LARGURAS],
   ['molda', 'cheia', 'MoldaOque', JOVENS, abrir(CRIAR, /^(Criar novo|Novo projeto)/), LARGURAS],
