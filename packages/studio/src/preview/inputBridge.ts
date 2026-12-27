@@ -196,6 +196,12 @@ function buildPreviewControlsRuntime(parentOrigin?: string, projectId?: string):
   window.__szCenaVivaReport = function (info) {
     if (!_szReportOrigin || !info || Date.now() - _szLastTrustedInput > 1500) return;
     var acao = info.acao, out = { type: 'sz:cena-viva', projectId: _szReportProject, acao: acao };
+    if (acao === 'placar') {
+      // A aula usa o número só para orientar o aluno. O placar não concede progresso.
+      if (!Number.isSafeInteger(info.estrelas) || info.estrelas < 0) return;
+      window.parent.postMessage({ type: 'sz:cena-viva-placar', estrelas: info.estrelas }, _szReportOrigin);
+      return;
+    }
     if (acao === 'casa') {
       if (!_szCenaName.test(String(info.quem)) || [0, 1, 2, 3, 4, 5].indexOf(info.coluna) < 0 || [0, 1, 2, 3].indexOf(info.linha) < 0) return;
       out.quem = info.quem; out.coluna = info.coluna; out.linha = info.linha;
