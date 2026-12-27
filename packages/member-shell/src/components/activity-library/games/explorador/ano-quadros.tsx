@@ -2200,13 +2200,33 @@ export function QuadroSaco({ q, v, travado, parado, marks, mudar }: PropsDoQuadr
   )
 }
 
-export function QuadroPesquisa({ q, v, travado, parado, marks, mudar }: PropsDoQuadro<'pesquisa'>) {
+export function QuadroPesquisa({
+  q,
+  v,
+  travado,
+  parado,
+  marks,
+  mudar,
+  compacto = false,
+}: PropsDoQuadro<'pesquisa'> &
+  Readonly<{
+    /** As respostas e o gráfico lado a lado numa área estreita, com o mais em cima do menos. */
+    compacto?: boolean
+  }>) {
   const [contadas, contar] = useState<readonly number[]>([])
   const teto = Math.max(6, ...v)
   return (
-    <div className="flex w-full flex-wrap items-center justify-center gap-5">
+    <div
+      className={cn(
+        'flex w-full items-center justify-center',
+        compacto ? 'gap-3' : 'flex-wrap gap-5',
+      )}
+    >
       <div
-        className="flex max-w-[24rem] flex-wrap justify-center gap-2 p-3"
+        className={cn(
+          'flex flex-wrap justify-center p-3',
+          compacto ? 'max-w-[20rem] gap-1.5' : 'max-w-[24rem] gap-2',
+        )}
         style={cartao}
         role="group"
         aria-label="Respostas da turma"
@@ -2236,11 +2256,15 @@ export function QuadroPesquisa({ q, v, travado, parado, marks, mudar }: PropsDoQ
           )
         })}
       </div>
-      <div className="flex items-end justify-center gap-3" role="group" aria-label="Gráfico">
+      <div
+        className={cn('flex items-end justify-center', compacto ? 'gap-1' : 'gap-3')}
+        role="group"
+        aria-label="Gráfico"
+      >
         {q.categorias.map((item, i) => (
           <div
             key={nomeDoItem(item)}
-            className="flex flex-col items-center gap-2 p-2"
+            className={cn('flex flex-col items-center', compacto ? 'gap-1 p-1' : 'gap-2 p-2')}
             style={{
               borderRadius: 18,
               ...(marks.has(`coluna-${i}`) ? { boxShadow: ANEL_ACESO } : {}),
@@ -2267,13 +2291,15 @@ export function QuadroPesquisa({ q, v, travado, parado, marks, mudar }: PropsDoQ
             </div>
             <DesenhoDoItem item={item} lado={42} />
             {parado ? null : (
-              <div className="flex flex-col-reverse gap-2 sm:flex-row sm:gap-1">
+              <div
+                className={cn('flex flex-col-reverse gap-2', !compacto && 'sm:flex-row sm:gap-1')}
+              >
                 <Botao
                   label={`Tirar da coluna ${nomeDoItem(item)}`}
                   claro
                   disabled={travado || !v[i]}
                   onClick={() => mudar(troca(v, i, (v[i] ?? 0) - 1))}
-                  style={{ minWidth: 54, minHeight: 72, padding: 0 }}
+                  style={{ minWidth: 54, minHeight: compacto ? 54 : 72, padding: 0 }}
                 >
                   −
                 </Botao>
@@ -2281,7 +2307,7 @@ export function QuadroPesquisa({ q, v, travado, parado, marks, mudar }: PropsDoQ
                   label={`Pôr na coluna ${nomeDoItem(item)}`}
                   disabled={travado || (v[i] ?? 0) >= 20}
                   onClick={() => mudar(troca(v, i, (v[i] ?? 0) + 1))}
-                  style={{ minWidth: 54, minHeight: 72, padding: 0 }}
+                  style={{ minWidth: 54, minHeight: compacto ? 54 : 72, padding: 0 }}
                 >
                   +
                 </Botao>

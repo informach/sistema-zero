@@ -1,5 +1,5 @@
 import { AULAS_ARQUITETO } from '@sistemazero/core/activity-games/aulas-arquiteto'
-import { AULAS_CONSTRUTOR } from '@sistemazero/core/activity-games/aulas-construtor'
+import { AULAS_CONSTRUTOR_ANO } from '@sistemazero/core/activity-games/aulas-construtor-ano'
 import { AULAS_EXPLORADOR } from '@sistemazero/core/activity-games/aulas-explorador'
 import { AULAS_FAISCA, MOMENTOS_FAISCA } from '@sistemazero/core/activity-games/aulas-faisca'
 import { AULAS_INVENTOR } from '@sistemazero/core/activity-games/aulas-inventor'
@@ -26,7 +26,7 @@ import { bandVisual } from '../../src/lib/band-visual'
 /**
  * O "Faça você" de uma aula do curso de matemática, com o player e o CSS reais do Kids e a
  * conferência do core no lugar do servidor. Sem login, backend nem dados de alunos. Faísca:
- * `?aula=1…12`; Explorador: `?curso=explorador&aula=1…32`; Construtor: `?curso=construtor&aula=1…25`;
+ * `?aula=1…12`; Explorador: `?curso=explorador&aula=1…32`; Construtor: `?curso=construtor&aula=1…45`;
  * Inventor: `?curso=inventor&aula=1…32`; Arquiteto: `?curso=arquiteto&aula=1…38`;
  * Visionário: `?curso=visionario&aula=1…42`; Realizador: `?curso=realizador&aula=1…68`.
  * Qualquer aula de qualquer faixa também abre pelo manifesto publicado:
@@ -42,7 +42,7 @@ const aula = Number(params.get('aula') ?? '1')
 const CURSOS = {
   faisca: AULAS_FAISCA,
   explorador: AULAS_EXPLORADOR,
-  construtor: AULAS_CONSTRUTOR,
+  construtor: AULAS_CONSTRUTOR_ANO,
   inventor: AULAS_INVENTOR,
   arquiteto: AULAS_ARQUITETO,
   visionario: AULAS_VISIONARIO,

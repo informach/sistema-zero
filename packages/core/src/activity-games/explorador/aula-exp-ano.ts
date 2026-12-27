@@ -1278,4 +1278,10 @@ const logica = defineExplorador(
   },
 )
 
-export { config as anoConfig, logica as anoLogica, play as anoPlay, solution as anoSolution }
+export {
+  config as anoConfig,
+  logica as anoLogica,
+  play as anoPlay,
+  quadro as anoQuadro,
+  solution as anoSolution,
+}
