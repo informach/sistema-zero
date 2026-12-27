@@ -248,6 +248,27 @@ export function FerramentaDeOutraFaixa({
     ? `O ${nome} chega na faixa ${chega}`
     : `O ${nome} ainda não abre na sua faixa`
   const molda = crianca && moldaAberto && ferramenta !== 'molda'
+  if (faixa === 'faisca' && chega && !molda) {
+    const convite = 'Vamos brincar com as suas?'
+    const espera = 'Esta espera você crescer!'
+    return (
+      <Pagina nome="Criar" frase={espera}>
+        <Recado
+          daPagina
+          titulo={espera}
+          pose="happy"
+          ouvir={[espera, convite]}
+          acoes={
+            <Botao como={Link} papel="seguir" icone={Sparkles} href="/criar" prefetch={false}>
+              Ver as minhas
+            </Botao>
+          }
+        >
+          {convite}
+        </Recado>
+      </Pagina>
+    )
+  }
   const texto = molda
     ? 'Até lá, dá para montar em 3D no Molda e pôr no seu jogo.'
     : crianca

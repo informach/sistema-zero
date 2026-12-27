@@ -140,12 +140,18 @@ const porFerramenta: CriacoesPorFerramenta = {
         ],
 }
 
-const PROXIMA: Partial<Record<AgeBand, string>> = {
-  construtor: 'Na faixa Inventor chegam mais coisas: a Ponte, que leva os blocos para o código.',
-  inventor:
-    'Na faixa Arquiteto chegam mais coisas: o Molda profissional e o Estúdio Pro, com código.',
+const PROXIMA: Partial<Record<AgeBand, { faixa: AgeBand; titulo: string; frase: string }>> = {
+  construtor: {
+    faixa: 'inventor',
+    titulo: 'Na faixa Inventor chegam mais coisas',
+    frase: 'A Ponte, que leva os blocos para o código.',
+  },
+  inventor: {
+    faixa: 'arquiteto',
+    titulo: 'Na faixa Arquiteto chegam mais coisas',
+    frase: 'O Estúdio Pro, com código, e o Molda profissional.',
+  },
 }
-
 window.fetch = Object.assign(
   async (pedido: RequestInfo | URL) =>
     String(pedido).includes('/api/live/workspaces')

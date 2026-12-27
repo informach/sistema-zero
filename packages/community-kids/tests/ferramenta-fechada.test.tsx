@@ -108,6 +108,13 @@ describe('fora do acesso da conta', () => {
 })
 
 describe('de outra faixa', () => {
+  test('a Faísca volta às ferramentas dela quando a novidade ainda não abriu', () => {
+    render(<FerramentaDeOutraFaixa ferramenta="molda" opensAt="explorador" />, {
+      wrapper: naFaixa('faisca'),
+    })
+    expect(screen.getByRole('heading', { name: 'Esta espera você crescer!' })).toBeTruthy()
+    expect(screen.getByRole('link', { name: 'Ver as minhas' }).getAttribute('href')).toBe('/criar')
+  })
   test('o nome da faixa e, até o Explorador, o Molda como saída', () => {
     render(<FerramentaDeOutraFaixa ferramenta="estudio" opensAt="construtor" moldaAberto />, {
       wrapper: naFaixa('explorador'),

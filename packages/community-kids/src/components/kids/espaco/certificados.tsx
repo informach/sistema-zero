@@ -297,7 +297,7 @@ function CertificadoAberto({
       await navigator.clipboard.writeText(
         `${window.location.origin}/validar/${encodeURIComponent(item.id)}`,
       )
-      toast.success('Link copiado.')
+      toast.success('Link copiado!', { icon: <Link2 aria-hidden /> })
     } catch {
       toast.error('O link não foi copiado. Tente de novo.')
     }

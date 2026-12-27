@@ -8,7 +8,7 @@ import { BotaoComFigura, usePecasDoKids } from '@sistemazero/ui/kids'
 import { Spinner } from '@sistemazero/ui/spinner'
 import { StarRating, type StarRatingValue } from '@sistemazero/ui/star-rating'
 import { Textarea } from '@sistemazero/ui/textarea'
-import { Share2, Star } from 'lucide-react'
+import { Link2, Share2, Star } from 'lucide-react'
 import { useRouter } from 'next/navigation'
 import { useState } from 'react'
 import { toast } from 'sonner'
@@ -172,7 +172,7 @@ function CourseRatingForTarget({
   async function copyShareUrl() {
     if (!shareUrl) return
     const ok = await copiar(shareUrl)
-    if (ok) toast.success('Link copiado!')
+    if (ok) toast.success('Link copiado!', { icon: <Link2 aria-hidden /> })
     else toast.error('Não foi possível copiar o link.')
   }
 

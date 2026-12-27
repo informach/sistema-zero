@@ -39,8 +39,8 @@ export function Providers({
         expand
         gap={12}
         offset={{
-          right: 'var(--fx-vao)',
-          bottom: 'calc(var(--fx-vao) + var(--kz-pe-dos-avisos, 0px))',
+          right: '2rem',
+          bottom: 'calc(2rem + var(--kz-pe-dos-avisos, 0px))',
         }}
         mobileOffset={{
           left: 12,
