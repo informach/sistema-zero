@@ -5,6 +5,7 @@ import type { StudioProArtifact } from '@sistemazero/core/studio/pro-artifact'
 import type { PythonProjectDocument } from '@sistemazero/studio'
 import { StudioProjectPlayer } from '@sistemazero/studio/player'
 import { prepareProjectForHost } from '@sistemazero/studio/project-validation'
+import { Botao, usePecasDoKids, Voltar } from '@sistemazero/ui/kids'
 import { useBodyScrollLock } from '@sistemazero/ui/scroll-lock'
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { apiSend } from '../lib/api'
@@ -30,6 +31,7 @@ export function ArquipelagoMinijogoPlayer({
   /** The family preview uses its own authenticated, profile-scoped authorization route. */
   environmentUrl?: string
 }) {
+  const kids = usePecasDoKids() && audience === 'kids'
   const dialog = useRef<HTMLDialogElement>(null)
   const [dados, setDados] = useState<{
     titulo: string
@@ -126,6 +128,10 @@ export function ArquipelagoMinijogoPlayer({
       return corpo.artifact as StudioProArtifact
     }
   }, [desafioId, revisao, environmentUrl])
+  function repetir() {
+    setErro(false)
+    setRodada((v) => v + 1)
+  }
   return (
     <dialog
       ref={dialog}
@@ -136,23 +142,25 @@ export function ArquipelagoMinijogoPlayer({
       aria-label={dados?.titulo ?? 'Minijogo'}
       className="fixed inset-0 m-auto flex h-[92dvh] max-h-none w-[96vw] max-w-6xl flex-col gap-3 rounded-2xl border border-border bg-background p-3 text-foreground backdrop:bg-black/70"
     >
-      <header className="flex flex-wrap items-center justify-between gap-2">
-        <h2 className="font-bold">{dados?.titulo ?? 'Abrindo minijogo'}</h2>
-        <div className="flex gap-2">
-          <button
-            type="button"
-            className="sz-btn-gradient min-h-11 px-4"
-            onClick={() => {
-              setErro(false)
-              setRodada((v) => v + 1)
-            }}
-          >
+      <header className="flex shrink-0 flex-wrap items-center justify-between gap-2">
+        {kids ? <Voltar como="button" rotulo="Voltar" onClick={onClose} /> : null}
+        <h2 className={kids ? 'min-w-0 flex-1 truncate font-bold' : 'font-bold'} title={dados?.titulo}>
+          {dados?.titulo ?? 'Abrindo minijogo'}
+        </h2>
+        {kids ? (
+          <Botao papel="denovo" emPeNoCelular onClick={repetir}>
             Jogar de novo
-          </button>
-          <button type="button" className="min-h-11 rounded-xl border px-4" onClick={onClose}>
-            Voltar
-          </button>
-        </div>
+          </Botao>
+        ) : (
+          <div className="flex flex-wrap gap-2">
+            <button type="button" className="sz-btn-gradient min-h-11 px-4" onClick={repetir}>
+              Jogar de novo
+            </button>
+            <button type="button" className="min-h-11 rounded-xl border px-4" onClick={onClose}>
+              Voltar
+            </button>
+          </div>
+        )}
       </header>
       {erro ? (
         <p role="alert">O minijogo não abriu agora. Volte e tente novamente.</p>
