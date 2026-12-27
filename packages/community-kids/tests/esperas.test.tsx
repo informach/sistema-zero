@@ -97,6 +97,31 @@ describe('a espera das sete faixas', () => {
     expect(temBotao('Chamar um adulto')).toBe(true)
   })
 
+  test('a espera do jogo reinicia o relógio e deixa voltar ao mapa local', () => {
+    const voltar = mock(() => {})
+    const cena = (vez: number) =>
+      naFaixa(
+        'construtor',
+        <EsperaKids
+          key={vez}
+          ferramenta="jogo"
+          novaTentativa={vez > 0}
+          cor="verde"
+          capa="/ilustra/fin-feira.webp"
+          aoVoltar={voltar}
+        />,
+      )
+    const { rerender } = render(cena(0))
+    demorar()
+    expect(estado()).toBe('demorando')
+    rerender(cena(1))
+    expect(estado()).toBe('esperando')
+    expect(relogios.some(({ ms }) => ms === 8000)).toBe(true)
+    demorar()
+    fireEvent.click(screen.getByRole('button', { name: 'Voltar' }))
+    expect(voltar).toHaveBeenCalledTimes(1)
+  })
+
   test('depois de 8 s, do Construtor em diante a saída é Voltar', () => {
     for (const band of ['construtor', 'inventor', 'visionario'] as const) {
       render(naFaixa(band, <EsperaDaFaixa />))

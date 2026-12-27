@@ -1212,3 +1212,30 @@
   max-width: none;
   align-self: stretch;
 }
+
+@layer components {
+  /* A feira é uma ilustração recortada. Mostre a barraca inteira mesmo na tela estreita. */
+  .kz-abrindo-financas .kz-espera__figura > img {
+    border: 0;
+    border-radius: 0;
+    object-fit: contain;
+  }
+  :is([data-band="construtor"], [data-band="inventor"]) .kz-abrindo-financas .kz-no-lugar {
+    align-items: stretch;
+    padding-block: calc(var(--fx-vao) * 0.6);
+  }
+  :is([data-band="construtor"], [data-band="inventor"])
+    .kz-abrindo-financas
+    .kz-no-lugar
+    > .kz-carta {
+    max-width: 68.5rem;
+  }
+  @media (width < 30rem) {
+    .kz-abrindo-financas .kz-espera__cena {
+      gap: calc(var(--fx-vao) * 0.5);
+    }
+    .kz-abrindo-financas .kz-espera__cena .kz-figura {
+      --fx-zappy: min(23vw, calc(var(--fx-espera) * 0.62));
+    }
+  }
+}

@@ -57,10 +57,10 @@ let desdeQuando = 0
  * O relógio de uma espera. A rota espera e, em seguida, a própria tela espera o pacote da
  * ferramenta: a segunda entra sem sumir (`jaVista`) e continua contando de onde a primeira estava.
  */
-export function useRelogioDaEspera() {
+export function useRelogioDaEspera(novaTentativa = false) {
   const [{ jaVista, inicio }] = useState(() => ({
-    jaVista: naTela > 0,
-    inicio: naTela > 0 ? desdeQuando : Date.now(),
+    jaVista: !novaTentativa && naTela > 0,
+    inicio: !novaTentativa && naTela > 0 ? desdeQuando : Date.now(),
   }))
   const [demorando, setDemorando] = useState(false)
   useEffect(() => {
@@ -91,7 +91,15 @@ export const DEMORA = {
 } as const
 
 /** Tentar de novo e a saída: chamar um adulto até o Explorador, voltar nas outras faixas. */
-export function Saidas({ tentarDeNovo, voltar }: { tentarDeNovo: () => void; voltar?: string }) {
+export function Saidas({
+  tentarDeNovo,
+  voltar,
+  aoVoltar,
+}: {
+  tentarDeNovo: () => void
+  voltar?: string
+  aoVoltar?: () => void
+}) {
   const crianca = useCrianca()
   return (
     <>
@@ -105,7 +113,7 @@ export function Saidas({ tentarDeNovo, voltar }: { tentarDeNovo: () => void; vol
           Voltar para o curso
         </Botao>
       ) : (
-        <Botao papel="outro" icone={ArrowLeft} onClick={() => window.history.back()}>
+        <Botao papel="outro" icone={ArrowLeft} onClick={aoVoltar ?? (() => window.history.back())}>
           Voltar
         </Botao>
       )}
@@ -122,7 +130,12 @@ function fraseDoJovem(momento: MomentoDaEspera): string | null {
   return FERRAMENTAS.includes(momento) ? 'Seus projetos ficam guardados na sua conta.' : null
 }
 
-type Pedido = Omit<EsperaDaFaixaProps, 'padrao'> & { tentarDeNovo?: () => void }
+type Pedido = Omit<EsperaDaFaixaProps, 'padrao'> & {
+  tentarDeNovo?: () => void
+  aoVoltar?: () => void
+  novaTentativa?: boolean
+  cor?: React.ComponentProps<typeof Espera>['cor']
+}
 
 /** A cena, na tela que abre ou dentro de um bloco da aula (`lugar="parte"`). */
 function EsperaNoLugar({
@@ -131,10 +144,13 @@ function EsperaNoLugar({
   lugar = 'tela',
   galeria,
   capa,
+  novaTentativa,
+  aoVoltar,
+  cor,
   tentarDeNovo = () => window.location.reload(),
 }: Pedido) {
   const jovem = useJovem()
-  const { demorando, jaVista } = useRelogioDaEspera()
+  const { demorando, jaVista } = useRelogioDaEspera(novaTentativa)
   const figura = useFiguraDaEspera(momento, capa)
   const faixa = usePlatformBand()
   const ferramenta =
@@ -171,11 +187,12 @@ function EsperaNoLugar({
   const cena = (
     <Espera
       {...figura}
+      cor={cor ?? figura.cor}
       dentro={lugar === 'parte'}
       jaVista={jaVista}
       titulo={titulo}
       ouvir={texto ? [`${titulo}.`, texto] : [titulo]}
-      acoes={demorando ? <Saidas tentarDeNovo={tentarDeNovo} /> : null}
+      acoes={demorando ? <Saidas tentarDeNovo={tentarDeNovo} aoVoltar={aoVoltar} /> : null}
     >
       {texto}
     </Espera>
