@@ -46,7 +46,7 @@ const FILTROS: readonly { value: FiltroDeAcesso; label: string }[] = [
  * a tabela. A falha de cada leitura aparece no lugar dela, nunca como lista vazia.
  */
 export function LearnCatalog({ data }: { data: AprenderData }) {
-  const { q, acesso, ordem, setFilter, clearFilters } = useFiltrosDosCursos()
+  const { pronto, q, acesso, ordem, setFilter, clearFilters } = useFiltrosDosCursos()
   const [savedIds, setSavedIds] = useState<string[]>(() =>
     (data.saved ?? []).map((ref) => ref.courseId),
   )
@@ -91,6 +91,7 @@ export function LearnCatalog({ data }: { data: AprenderData }) {
               <Search className="size-5 shrink-0" aria-hidden />
               <input
                 id="buscar-curso"
+                disabled={!pronto}
                 type="search"
                 value={q}
                 onChange={(event) => setFilter('q', event.target.value)}
@@ -146,6 +147,7 @@ export function LearnCatalog({ data }: { data: AprenderData }) {
             busca={busca}
             acesso={acesso}
             ordem={ordem}
+            pronto={pronto}
             setFilter={setFilter}
             clearFilters={clearFilters}
             primeiro={data.emAndamento[0]?.course.courseId ?? null}
@@ -164,6 +166,7 @@ function TodosOsCursos({
   busca,
   acesso,
   ordem,
+  pronto,
   setFilter,
   clearFilters,
   primeiro,
@@ -174,6 +177,7 @@ function TodosOsCursos({
   busca: string
   acesso: FiltroDeAcesso
   ordem: 'recentes' | 'az'
+  pronto: boolean
   setFilter: (name: 'q' | 'acesso' | 'ordem', value: string) => void
   clearFilters: () => void
   /** O curso de "Continue assistindo": o "Continuar" dele é o botão cheio da tabela. */
@@ -199,6 +203,7 @@ function TodosOsCursos({
               <button
                 key={filtro.value}
                 type="button"
+                disabled={!pronto}
                 aria-pressed={acesso === filtro.value}
                 onClick={() => setFilter('acesso', filtro.value === 'todos' ? '' : filtro.value)}
                 className="sz-filtro min-h-11 text-[0.85rem]"
@@ -215,6 +220,7 @@ function TodosOsCursos({
           </label>
           <select
             id="ordem-dos-cursos"
+            disabled={!pronto}
             value={ordem}
             onChange={(event) => setFilter('ordem', event.target.value)}
             className="min-h-11 rounded-[12px] border-[1.5px] border-(--linha-forte) bg-card px-3 font-semibold text-[0.85rem]"
@@ -237,6 +243,7 @@ function TodosOsCursos({
           </p>
           <button
             type="button"
+            disabled={!pronto}
             onClick={clearFilters}
             className={cn('sz-btn-outline', BOTAO_PEQUENO)}
           >

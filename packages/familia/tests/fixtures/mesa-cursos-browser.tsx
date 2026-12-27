@@ -3,7 +3,6 @@ import {
   PathnameContext,
   SearchParamsContext,
 } from 'next/dist/shared/lib/hooks-client-context.shared-runtime'
-import { useEffect, useMemo, useState } from 'react'
 import { createRoot } from 'react-dom/client'
 import { LessonPlayer } from '../../src/app/(app)/cursos/[slug]/aulas/[lessonId]/lesson-player-client'
 import { CommunityFrame } from '../../src/components/community/community-frame'
@@ -21,6 +20,7 @@ import {
   trilhaDeExemplo,
   type VariacaoDoAprender,
 } from './aprender-cursos-exemplo'
+import { useRoteadorAprender } from './roteador-aprender'
 
 /**
  * As telas de cursos da Mesa da família (lote 4) com os componentes reais e a moldura: o Aprender
@@ -72,26 +72,7 @@ function Tela({ url }: { url: URL }) {
 }
 
 function Fixture() {
-  const [href, setHref] = useState(() => window.location.pathname + window.location.search)
-  const url = useMemo(() => new URL(href, window.location.origin), [href])
-  // O App Router sincroniza useSearchParams com a API nativa de histórico.
-  useEffect(() => {
-    const original = window.history.replaceState
-    window.history.replaceState = (...args) => {
-      original.apply(window.history, args)
-      setHref(window.location.pathname + window.location.search)
-    }
-    return () => {
-      window.history.replaceState = original
-    }
-  }, [])
-  const router = useMemo(() => {
-    const go = (next: string) => {
-      const target = new URL(next, window.location.href)
-      window.history.replaceState(null, '', target.pathname + target.search + target.hash)
-    }
-    return { back() {}, forward() {}, refresh() {}, prefetch() {}, push: go, replace: go }
-  }, [])
+  const { url, router } = useRoteadorAprender()
   const semCrianca = url.searchParams.get('variacao') === 'sem-crianca'
   return (
     <AppRouterContext.Provider value={router as never}>

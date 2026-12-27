@@ -27,6 +27,10 @@ function atualizarEndereco(campo?: Campo, valor?: string) {
 }
 
 export function useFiltrosDosCursos() {
+  // Antes de o React assumir o formulário, o navegador pode mudar o texto
+  // sem que a lista ou a URL recebam a edição.
+  const [pronto, setPronto] = useState(false)
+  useEffect(() => setPronto(true), [])
   const params = useSearchParams()
   const termo = params.get('q') ?? ''
   const [q, setQ] = useState(termo)
@@ -37,6 +41,7 @@ export function useFiltrosDosCursos() {
   }, [termo])
 
   return {
+    pronto,
     q,
     acesso: filtroDeAcesso(params.get('acesso'), params.get('aba')),
     ordem: ordemDosCursos(params.get('ordem')),
