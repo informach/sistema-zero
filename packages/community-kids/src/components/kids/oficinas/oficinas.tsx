@@ -75,8 +75,8 @@ export function Oficinas({ viewerId, numeros }: { viewerId: string | null; numer
         titulo={titulo}
         frase={frase}
         fala={['Oficinas ao vivo', frase]}
-        voltar={voltar}
-        numeros={numeros}
+        voltar={faixa === 'faisca' ? null : voltar}
+        numeros={faixa === 'inventor' ? numeros : null}
       />
       <LiveCatalog renderLearner={(agenda) => <Agenda agenda={agenda} viewerId={viewerId} />} />
     </>
@@ -113,7 +113,7 @@ export function Agenda({
   return (
     <>
       {proximo ? <Encontro encontro={proximo} /> : null}
-      {faixa === 'inventor' ? <ComoParticipar viewerId={viewerId} /> : null}
+      {faixa === 'inventor' && proximo ? <ComoParticipar viewerId={viewerId} /> : null}
       {meetings.length === 0 && agenda.explore.length === 0 ? (
         <SemOficina agenda={agenda} />
       ) : desde(faixa, 'construtor') ? (
@@ -166,6 +166,7 @@ function SemOficina({ agenda }: { agenda: LearnerCatalogView }) {
   return (
     <Recado
       daPagina
+      className="kz-oficinas-vazio"
       figura={<img src={HELENA} alt="" />}
       titulo={titulo}
       ouvir={[`${titulo}.`, ...(frase ? [frase] : [])]}

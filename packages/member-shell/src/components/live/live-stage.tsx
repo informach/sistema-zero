@@ -209,7 +209,7 @@ export function LiveStage({
           </div>
         )}
         {pip ? (
-          <div className="absolute right-3 bottom-3 w-1/4 min-w-24 overflow-hidden rounded-xl border-2 border-white/70 shadow-lg">
+          <div className="sz-live-stage-camera absolute right-3 bottom-3 w-1/4 min-w-24 overflow-hidden rounded-xl border-2 border-white/70 shadow-lg">
             <Stream
               bare
               stream={pip.stream}
@@ -218,7 +218,7 @@ export function LiveStage({
             />
           </div>
         ) : null}
-        <div className="pointer-events-none absolute top-3 left-3 flex flex-wrap gap-2">
+        <div className="sz-live-stage-labels pointer-events-none absolute top-3 left-3 flex flex-wrap gap-2">
           <span className="rounded-full bg-black/55 px-3 py-1 font-bold text-white text-xs">
             {name}
           </span>
@@ -257,7 +257,7 @@ export function LiveStage({
         ) : null}
         {!enlarged && (classmates.length > 0 || model.localCamera) ? (
           <ul
-            className={`absolute bottom-2 left-2 flex max-w-[70%] gap-1.5 overflow-x-auto rounded-xl bg-black/35 p-1.5 [.sz-lesson-video-float_&]:hidden ${(main && message) || porCima ? 'hidden' : ''}`}
+            className={`sz-live-stage-peers absolute bottom-2 left-2 flex max-w-[70%] gap-1.5 overflow-x-auto rounded-xl bg-black/35 p-1.5 [.sz-lesson-video-float_&]:hidden ${(main && message) || porCima ? 'hidden' : ''}`}
             aria-label="Câmeras da turma"
           >
             {model.localCamera ? (
