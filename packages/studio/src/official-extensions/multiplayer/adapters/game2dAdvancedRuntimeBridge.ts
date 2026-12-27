@@ -287,7 +287,7 @@ export function createGame2dAdvancedRuntimeBridge(
   const campaign = options.campaign
   let campaignStages: ReturnType<Game2dAdvancedCampaignView['stages']> = []
   /** As peças que são blocos da partida (as aparências com `tile`). */
-  const blockTiles = new Set(
+  const blockTiles = new Set<string>(
     options.appearance.flatMap((entry) => (entry.tile ? [entry.tile] : [])),
   )
   /** A fase da aventura que a tela mostra (-1: a partida não está numa fase da aventura). */
