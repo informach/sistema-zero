@@ -140,7 +140,8 @@ const divisaoConfig = z
     mechanic: z.literal('aula_con_divisao'),
     momento,
     dividendo: xint(2, 9999),
-    divisor: xint(2, 9),
+    /** Até dois algarismos (a aula 8 das 45 do Construtor: 480 ÷ 15). */
+    divisor: xint(2, 99),
     /** 2 lacunas: os grupos e o resto; 1: só o resto. */
     lacunas: z.array(klacunaTela).min(1).max(2).readonly(),
     semAntecipar: semAntecipar.optional(),
@@ -650,6 +651,8 @@ const retangulosConfig = z
     linhasMax: xint(2, 8),
     /** Os retângulos que já vêm na lista, com o contorno escrito: [linhas, colunas]. */
     prontos: z.array(retangulo).max(3).readonly(),
+    /** O nome da medida na tela. Quem já aprendeu a palavra lê “perímetro”; sem isto, “contorno”. */
+    medida: z.literal('perímetro').optional(),
     ...KIT_CONFIG,
     /** As experiências das aulas não têm cartão A–E. */
     card: z.never().optional(),
@@ -693,6 +696,9 @@ export function aulaConRetangulosAMedir(config: RetangulosConfig): [number, numb
 export const aulaConRetanguloLacuna = (config: RetangulosConfig, q: readonly [number, number]) =>
   aulaConRetangulosAMedir(config).findIndex((r) => aulaMesmoRetangulo(r, q))
 const dim = ([r, c]: readonly [number, number]) => `${r} × ${c}`
+/** Como a tela chama a volta do retângulo. */
+export const aulaConMedida = (config: Readonly<{ medida?: 'perímetro' }>) =>
+  config.medida ?? 'contorno'
 
 const retangulos = defineExplorador(
   { config: retangulosConfig, play: retangulosPlay, solution: retangulosSolution },
@@ -752,7 +758,8 @@ const retangulos = defineExplorador(
       if (play.registro.some((v) => v !== null) && !completa) return 'Primeiro liste todos.'
       if (play.escolha !== null && play.escolha >= todos.length) return 'Linha desconhecida.'
       const medidos = medir.every((r, j) => valorEm(play.registro, j) === aulaContorno(r))
-      if (play.escolha !== null && completa && !medidos) return 'Antes, meça todos os contornos.'
+      if (play.escolha !== null && completa && !medidos)
+        return `Antes, meça todos os ${aulaConMedida(config)}s.`
       return null
     },
     answered: (_config, play) => play.lista.length > 0,
@@ -760,6 +767,7 @@ const retangulos = defineExplorador(
       const total = aulaRetangulos(config.quadradinhos).length
       const todos = [...config.prontos, ...play.lista]
       const e = play.escolha
+      const medida = aulaConMedida(config)
       let jogo: FaiscaGameEvaluation | null = null
       if (todos.length < total) {
         const ultimo = play.lista.at(-1)
@@ -785,8 +793,8 @@ const retangulos = defineExplorador(
           if (v === null) {
             jogo = xnotYet(
               anterior === null
-                ? `Todos na lista! Agora meça o contorno de ${dim(q)}.`
-                : `Isso: ${anterior}. Agora o contorno de ${dim(q)}.`,
+                ? `Todos na lista! Agora meça o ${medida} de ${dim(q)}.`
+                : `Isso: ${anterior}. Agora o ${medida} de ${dim(q)}.`,
               `Medir ${dim(q)}.`,
               ['etapa-2'],
             )
@@ -806,7 +814,7 @@ const retangulos = defineExplorador(
           const escolhido = e === null ? undefined : todos[e]
           if (!escolhido)
             jogo = xnotYet(
-              'Todos medidos! Qual tem o menor contorno? Toque nele na lista.',
+              `Todos medidos! Qual tem o menor ${medida}? Toque nele na lista.`,
               'Todos medidos.',
               ['etapa-3'],
             )
@@ -814,7 +822,7 @@ const retangulos = defineExplorador(
             jogo = xok(solution.explanation, `Escolheu ${dim(escolhido)}.`)
           else
             jogo = xnotYet(
-              'Compare os números do contorno: tem um menor.',
+              `Compare os números do ${medida}: tem um menor.`,
               `Escolheu ${dim(escolhido)}.`,
               ['etapa-3', `linha-${e}`],
             )

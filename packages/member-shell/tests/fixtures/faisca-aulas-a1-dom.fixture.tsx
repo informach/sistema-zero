@@ -7,7 +7,15 @@ import {
 import { evaluateFaiscaGame } from '@sistemazero/core/activity-games/evaluate'
 import { A1_AULAS } from '@sistemazero/core/activity-games/explorador/a1-aulas'
 import type { AulaFaiscaMomento } from '@sistemazero/core/activity-games/explorador/aulas-tipos'
+import { type InteractiveBlock, publicInteractiveBlock } from '@sistemazero/core/learning'
+import { evaluateLearningNoServidor } from '@sistemazero/core/learning/servidor'
 import { FaiscaGameFields } from '../../src/components/activity-library/games/faisca-game-fields'
+import { InteractiveLessonBlock } from '../../src/components/learning-activity'
+import {
+  type LearningAttemptCommand,
+  type LearningExecutionAdapter,
+  LearningExecutionProvider,
+} from '../../src/components/learning-execution-context'
 
 if (typeof document === 'undefined') GlobalRegistrator.register()
 ;(globalThis as Record<string, unknown>).IS_REACT_ACT_ENVIRONMENT = true
@@ -171,4 +179,124 @@ test('A04 M1: toque é errado (os cartões piscam); palma e a parte que recomeç
   await game.tap('toque na mesa', 0)
   expect(await game.check()).toMatchObject({ result: 'passed' })
   await game.close()
+})
+
+test('Aula gravada: repete a conferência indisponível uma vez e permite tentar de novo sem refazer a jogada', async () => {
+  const content: InteractiveBlock = {
+    kind: 'interactive',
+    title: 'Faça você',
+    instructions: 'Primeiro como no vídeo, depois outro caso.',
+    hints: [],
+    required: true,
+    activity: {
+      type: 'faisca-game',
+      momentos: [momento(1, 1), momento(1, 2)].map((m, i) => ({
+        key: i ? 'outro-caso' : 'como-no-video',
+        title: i ? 'Agora outro caso' : 'Como no vídeo',
+        rever: m.rever,
+        interaction: {
+          version: 1,
+          kind: 'faisca_game',
+          prompt: m.prompt,
+          hints: [...m.hints],
+          config: m.config,
+          solution: m.solution,
+        },
+      })),
+    },
+  }
+  const block = {
+    id: 'faca',
+    kind: 'interactive',
+    sortOrder: 0,
+    blockRevision: 'r1',
+    content: publicInteractiveBlock(content),
+  }
+  const attempts: LearningAttemptCommand[] = []
+  let saves = 0
+  const adapter: LearningExecutionAdapter = {
+    context: 'recorded',
+    viewerId: 'qa',
+    scopeId: 'qa-lesson',
+    progress: [],
+    saveProgress: async () => {
+      saves++
+      throw new Error('Rascunho duplicado')
+    },
+    attempt: async (blockId, input) => {
+      attempts.push(input)
+      if (attempts.length <= 2) throw { status: 503, code: 'LEARNING_IDENTITY_UNAVAILABLE' }
+      if (attempts.length === 3) throw { status: 403, code: 'ACCESS_DENIED' }
+      const result = evaluateLearningNoServidor(content, input.answers)
+      const createdAt = new Date().toISOString()
+      return {
+        attempt: { ...input, blockId, result, createdAt },
+        progress: {
+          ...input,
+          blockId,
+          result,
+          updatedAt: createdAt,
+          attemptsCount: 1,
+          positionSeconds: null,
+        },
+      }
+    },
+  }
+  const container = document.createElement('div')
+  document.body.append(container)
+  const root = createRoot(container)
+  const tap = async (label: string) => {
+    const button = [...container.querySelectorAll('button')].find((b) =>
+      (b.getAttribute('aria-label') ?? b.textContent)?.startsWith(label),
+    )
+    if (!button) throw new Error(`Faltou ${label}: ${container.textContent?.slice(-295)}`)
+    await act(async () => button.click())
+  }
+  const aguardar = async () =>
+    act(async () => {
+      await new Promise((resolve) => setTimeout(resolve, 440))
+    })
+  try {
+    await act(async () =>
+      root.render(
+        <LearningExecutionProvider value={adapter}>
+          <InteractiveLessonBlock block={block} />
+        </LearningExecutionProvider>,
+      ),
+    )
+    for (const i of [1, 2, 3]) {
+      await tap(`Peça ${i}`)
+      await tap(`Lugar ${i}`)
+    }
+    await tap('Lugar 4')
+    await aguardar()
+    expect(attempts).toHaveLength(2)
+    await tap('Tentar salvar novamente')
+    await aguardar()
+    expect(attempts).toHaveLength(3)
+    await act(async () => root.render(null))
+    await act(async () =>
+      root.render(
+        <LearningExecutionProvider value={adapter}>
+          <InteractiveLessonBlock block={block} />
+        </LearningExecutionProvider>,
+      ),
+    )
+    expect(attempts).toHaveLength(3)
+    await tap('Tentar salvar novamente')
+    expect(attempts).toHaveLength(4)
+    expect(
+      attempts.every(
+        (a) =>
+          a.id === attempts[0]?.id &&
+          JSON.stringify(a.answers) === JSON.stringify(attempts[0]?.answers),
+      ),
+    ).toBe(true)
+    expect(saves).toBe(0)
+    expect(container.textContent).not.toContain('Tentar salvar novamente')
+    expect(container.textContent).toContain('Agora outro caso')
+  } finally {
+    await act(async () => root.unmount())
+    container.remove()
+  }
 })
