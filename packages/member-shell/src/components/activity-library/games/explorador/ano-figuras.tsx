@@ -35,7 +35,13 @@ const traco = {
 const oculto = { ...traco, strokeWidth: 2, strokeDasharray: '5 5', fill: 'none' } as const
 
 /** Uma caixa em perspectiva, com as arestas de trás tracejadas (dá para contar as faces). */
-function bloco(w: number, h: number, d: number, cores: readonly [string, string, string]) {
+function bloco(
+  w: number,
+  h: number,
+  d: number,
+  cores: readonly [string, string, string],
+  transparente = true,
+) {
   const x = (100 - w - d) / 2
   const y = (100 - h - d) / 2 + d
   return (
@@ -43,7 +49,9 @@ function bloco(w: number, h: number, d: number, cores: readonly [string, string,
       <path d={`M${x} ${y}l${d} ${-d}h${w}l${-d} ${d}z`} fill={cores[1]} {...traco} />
       <path d={`M${x + w} ${y}l${d} ${-d}v${h}l${-d} ${d}z`} fill={cores[2]} {...traco} />
       <path d={`M${x} ${y}h${w}v${h}h${-w}z`} fill={cores[0]} {...traco} />
-      <path d={`M${x} ${y + h}l${d} ${-d}h${w}M${x + d} ${y + h - d}v${-h}`} {...oculto} />
+      {transparente && (
+        <path d={`M${x} ${y + h}l${d} ${-d}h${w}M${x + d} ${y + h - d}v${-h}`} {...oculto} />
+      )}
     </>
   )
 }
@@ -177,7 +185,11 @@ const DESENHOS: Readonly<Record<AnoFigura, ReactNode>> = {
   ),
   dado: (
     <>
-      {bloco(56, 56, 22, ['#ffffff', '#f1f5f9', '#cbd5e1'])}
+      {bloco(56, 56, 22, ['#ffffff', '#f1f5f9', '#cbd5e1'], false)}
+      <ellipse cx="50" cy="22" rx="6" ry="3.5" fill="#dc2626" />
+      {[36, 50, 64].map((y) => (
+        <ellipse key={y} cx="78" cy={y} rx="3.5" ry="5" fill="#dc2626" />
+      ))}
       {[
         [25, 48],
         [53, 76],
@@ -194,12 +206,23 @@ const DESENHOS: Readonly<Record<AnoFigura, ReactNode>> = {
       <path d="M22 18v64a28 10 0 0 0 56 0V18z" fill="#cbd5e1" {...traco} />
       <path d="M22 36a28 10 0 0 0 56 0v28a28 10 0 0 1-56 0z" fill="#ef4444" {...traco} />
       <ellipse cx="50" cy="18" rx="28" ry="10" fill="#e2e8f0" {...traco} />
+      <ellipse cx="50" cy="18" rx="9" ry="4" fill="none" {...traco} />
+      <path
+        d="M31 48q9 10 21 5t17-2"
+        fill="none"
+        stroke="white"
+        strokeWidth="5"
+        strokeLinecap="round"
+      />
     </>
   ),
   bola: (
     <>
       <circle cx="50" cy="50" r="38" fill="#f8fafc" {...traco} />
-      <path d="M50 34l15 11-6 18H41l-6-18z" fill={TINTA} />
+      <path
+        d="M50 34l15 11-6 18H41l-6-18zM37 15l13 8 13-8q-13-5-26 0M21 28l2 14-10 8q0-12 8-22M79 28l-2 14 10 8q0-12-8-22M21 73l12-3 7 16q-11-3-19-13M79 73l-12-3-7 16q11-3 19-13"
+        fill={TINTA}
+      />
       <path d="M50 34V13M65 45l21-7M59 63l12 18M41 63L29 81M35 45l-21-7" fill="none" {...traco} />
     </>
   ),

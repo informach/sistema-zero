@@ -17,7 +17,9 @@ function Moldura({ alto, children }: { alto: ReactNode; children: ReactNode }) {
   return (
     <div className="flex w-full flex-col gap-(--fx-vao)">
       {alto}
-      <div className="mx-auto flex w-full max-w-400 flex-col gap-(--fx-vao)">{children}</div>
+      <div className="kz-sala__corpo mx-auto flex w-full max-w-400 flex-col gap-(--fx-vao)">
+        {children}
+      </div>
     </div>
   )
 }

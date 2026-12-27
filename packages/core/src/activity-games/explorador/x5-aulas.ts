@@ -444,10 +444,10 @@ export const X5_AULAS: AulasExploradorDoGrupo = {
   // E24 · Metade, terça e quarta parte
   24: [
     {
-      prompt: 'A barra tem 4 partes iguais. Pinte a quarta parte dela.',
+      prompt: 'Toque para pintar a quarta parte da barra. Toque de novo para apagar.',
       hints: [
         'Quarta parte: uma das 4 partes iguais.',
-        'Pense na barra cortada em 2. Um pedaço é maior ou menor que o seu?',
+        'Imagine outra barra igual cortada ao meio. Quantos dos seus pedaços cabem numa metade?',
       ],
       rever: 'No vídeo: o nome da parte diz em quantos pedaços iguais eu cortei.',
       ...rodadaDoAno(
@@ -463,9 +463,9 @@ export const X5_AULAS: AulasExploradorDoGrupo = {
       ),
     },
     {
-      prompt: 'São 10 quadrinhos. Pinte a quinta parte deles.',
+      prompt: 'Pinte a quinta parte dos 10 quadrinhos. Pense em 5 grupos iguais.',
       hints: [
-        'Reparta os 10 em 5 grupos iguais. Quantos há num grupo?',
+        'Cada coluna é um grupo. Conte os quadrinhos de uma coluna.',
         'Décima parte: reparta os 10 em 10 grupos iguais.',
       ],
       rever: 'No vídeo: a parte também pode ser de uma coleção.',
@@ -486,7 +486,7 @@ export const X5_AULAS: AulasExploradorDoGrupo = {
   // E25 · Sólidos e caixas abertas
   25: [
     {
-      prompt: 'Leve cada objeto ao sólido parecido com ele.',
+      prompt: 'Toque no objeto e depois no sólido parecido. Faça um par de cada vez.',
       hints: [
         'Procure a ponta, o círculo e as faces quadradas.',
         'Qual deles só tem faces planas?',
@@ -495,6 +495,7 @@ export const X5_AULAS: AulasExploradorDoGrupo = {
       ...rodadaDoAno(
         {
           tipo: 'separar',
+          unico: true,
           itens: figuras('dado', 'lata', 'chapeu', 'bola'),
           destinos: [
             { figura: 'cilindro', texto: 'cilindro' },
@@ -503,7 +504,7 @@ export const X5_AULAS: AulasExploradorDoGrupo = {
             { figura: 'cone', texto: 'cone' },
           ],
         },
-        'Isso! O cubo só tem faces planas: ele escorrega, mas não rola.',
+        'Isso! O cubo pode deslizar sobre uma face plana. Se virar, ele tomba de uma face para outra.',
         {
           certo: [2, 0, 3, 1],
           porItem: [
@@ -512,17 +513,17 @@ export const X5_AULAS: AulasExploradorDoGrupo = {
             'O chapéu tem um círculo e uma ponta.',
             'A bola é redonda por todos os lados.',
           ],
-          depois: 'Qual destes não rola?',
+          depois: 'Qual deles só tem faces planas?',
           cartas: [
             ['cubo', ''],
-            ['cilindro', 'Deitado, o cilindro rola.'],
-            ['esfera', 'A esfera rola para qualquer lado.'],
+            ['cilindro', 'Deitado, o cilindro rola sobre a parte curva.'],
+            ['esfera', 'A esfera é toda curva. Ela rola para qualquer lado.'],
           ],
         },
       ),
     },
     {
-      prompt: 'Cada caixa foi aberta. Leve cada papel ao sólido que ele forma.',
+      prompt: 'Toque no papel aberto e depois no sólido que ele forma.',
       hints: [
         'Conte os quadrados, os triângulos e os círculos do papel.',
         'Conte os quadrados da caixa aberta do cubo.',
@@ -531,6 +532,7 @@ export const X5_AULAS: AulasExploradorDoGrupo = {
       ...rodadaDoAno(
         {
           tipo: 'separar',
+          unico: true,
           itens: figuras('planta-piramide', 'planta-cubo', 'planta-cilindro'),
           destinos: [
             { figura: 'cubo', texto: 'cubo' },

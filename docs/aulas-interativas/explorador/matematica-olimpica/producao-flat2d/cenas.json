@@ -8610,7 +8610,7 @@
       "clipe": "video-24-ideia",
       "aula": 24,
       "titulo": "Pedaços iguais têm nome",
-      "duracaoEstimadaS": 58,
+      "duracaoEstimadaS": 95,
       "elenco": ["helena", "dede-crianca"],
       "figurino": {
         "helena": "helena-aula",
@@ -8620,7 +8620,7 @@
       "objetos": ["bolo-retangular", "faca-de-bolo", "numeral-grande", "analogia-chocolate"],
       "planos": [
         {
-          "ancora": "O Dedé quer dividir um bolo com mais duas pessoas, e todos vão ganhar o mesmo tanto.",
+          "ancora": "Oi!",
           "plano": "conjunto",
           "alvo": "cena"
         },
@@ -8630,18 +8630,18 @@
           "alvo": "cortes"
         },
         {
-          "ancora": "O dos pedaços iguais.",
+          "ancora": "O segundo!",
           "plano": "detalhe",
           "alvo": "pedacos-iguais"
         },
         {
-          "ancora": "É como uma barra de chocolate: quanto mais gente divide a barra, menor é o pedaço de cada um.",
+          "ancora": "Olhe essas duas barras de chocolate do mesmo tamanho.",
           "plano": "proximo",
           "alvo": "quadro-analogia",
           "transicao": "corte"
         },
         {
-          "ancora": "Aponte com o dedo o pedaço que é a terça parte do bolo.",
+          "ancora": "Voltamos ao bolo do Dedé. Aponte com o dedo uma terça parte dele.",
           "plano": "conjunto",
           "alvo": "pedacos-iguais",
           "transicao": "corte"
@@ -8649,19 +8649,19 @@
       ],
       "eventos": [
         {
-          "ancora": "O Dedé quer dividir um bolo com mais duas pessoas, e todos vão ganhar o mesmo tanto.",
+          "ancora": "Oi!",
           "alvo": "cena",
           "mecanismo": "aparecer",
           "detalhe": "Dedé à mesa diante de um bolo retangular inteiro. Helena à esquerda."
         },
         {
-          "ancora": "O Dedé quer dividir um bolo com mais duas pessoas, e todos vão ganhar o mesmo tanto.",
+          "ancora": "Oi!",
           "alvo": "helena",
           "pose": "apresentar",
           "expressao": "curiosa"
         },
         {
-          "ancora": "O Dedé quer dividir um bolo com mais duas pessoas, e todos vão ganhar o mesmo tanto.",
+          "ancora": "Oi!",
           "alvo": "dede-crianca",
           "pose": "sentado"
         },
@@ -8672,13 +8672,13 @@
           "detalhe": "Dois bolos iguais: um cortado em três pedaços iguais, o outro em três pedaços de tamanhos diferentes."
         },
         {
-          "ancora": "Qual bolo foi cortado do jeito certo?",
+          "ancora": "Se você fosse o Dedé, qual desses bolos escolheria pra dividir?",
           "alvo": "helena",
           "pose": "escuta",
           "pausaS": 3
         },
         {
-          "ancora": "O dos pedaços iguais.",
+          "ancora": "O segundo!",
           "alvo": "pedacos-iguais",
           "mecanismo": "mover",
           "detalhe": "Os três pedaços iguais deslizam um sobre o outro e batem certinho; um deles acende."
@@ -8690,25 +8690,25 @@
           "detalhe": "Três bolos do mesmo tamanho, cortados em 2, 3 e 4; um pedaço de cada acende com o nome."
         },
         {
-          "ancora": "Em cinco, quinta parte.",
+          "ancora": "Em cinco, cada um é a quinta parte.",
           "alvo": "quinta-e-decima",
           "mecanismo": "aparecer",
           "detalhe": "Mais dois bolos do mesmo tamanho, cortados em 5 e em 10."
         },
         {
-          "ancora": "É como uma barra de chocolate: quanto mais gente divide a barra, menor é o pedaço de cada um.",
+          "ancora": "Olhe essas duas barras de chocolate do mesmo tamanho.",
           "alvo": "quadro-analogia",
           "mecanismo": "analogia",
           "detalhe": "Desenho de 2 a 3 s: a mesma barra dividida em dois e em dez pedaços."
         },
         {
-          "ancora": "É como uma barra de chocolate: quanto mais gente divide a barra, menor é o pedaço de cada um.",
+          "ancora": "Olhe essas duas barras de chocolate do mesmo tamanho.",
           "alvo": "helena",
           "pose": "repouso",
           "expressao": "satisfeita"
         },
         {
-          "ancora": "Aponte com o dedo o pedaço que é a terça parte do bolo.",
+          "ancora": "Voltamos ao bolo do Dedé. Aponte com o dedo uma terça parte dele.",
           "alvo": "helena",
           "pose": "escuta",
           "expressao": "atencao",
@@ -8716,7 +8716,7 @@
           "junto": true
         },
         {
-          "ancora": "Aponte com o dedo o pedaço que é a terça parte do bolo.",
+          "ancora": "Voltamos ao bolo do Dedé. Aponte com o dedo uma terça parte dele.",
           "alvo": "dede-crianca",
           "pose": "apontar-d",
           "expressao": "satisfeita",
@@ -8729,7 +8729,7 @@
       "clipe": "video-24-aplicar",
       "aula": 24,
       "titulo": "A parte de uma coleção",
-      "duracaoEstimadaS": 54,
+      "duracaoEstimadaS": 108,
       "elenco": ["helena", "debinha-crianca"],
       "figurino": {
         "helena": "helena-aula",
@@ -8739,7 +8739,7 @@
       "objetos": ["morango", "pote", "numeral-grande", "barra-do-jogo"],
       "planos": [
         {
-          "ancora": "Cortar em três pedaços iguais dá a terça parte.",
+          "ancora": "Lembra do bolo do Dedé?",
           "plano": "medio",
           "alvo": "ideia-da-parte-1"
         },
@@ -8749,7 +8749,7 @@
           "alvo": "cena"
         },
         {
-          "ancora": "Nem precisa cortar.",
+          "ancora": "Não precisa cortar, Debinha!",
           "plano": "detalhe",
           "alvo": "morangos"
         },
@@ -8759,26 +8759,31 @@
           "alvo": "cena"
         },
         {
-          "ancora": "Agora é a sua vez, com uma barra de quatro partes iguais.",
+          "ancora": "No jogo, a barra de chocolate tem quatro partes iguais.",
           "plano": "medio",
           "alvo": "palco-do-jogo",
           "transicao": "fusao"
         },
         {
-          "ancora": "Quantas dessas partes você vai pintar?",
+          "ancora": "Pinte a quarta parte da barra e toque em Conferir.",
+          "plano": "detalhe",
+          "alvo": "barras"
+        },
+        {
+          "ancora": "Quantos quadrinhos tem um desses grupos?",
           "plano": "conjunto",
-          "alvo": "barra"
+          "alvo": "colunas"
         }
       ],
       "eventos": [
         {
-          "ancora": "Cortar em três pedaços iguais dá a terça parte.",
+          "ancora": "Lembra do bolo do Dedé?",
           "alvo": "ideia-da-parte-1",
           "mecanismo": "aparecer",
           "detalhe": "O desenho da ideia da parte 1, pequeno, ao lado da Helena."
         },
         {
-          "ancora": "Cortar em três pedaços iguais dá a terça parte.",
+          "ancora": "Lembra do bolo do Dedé?",
           "alvo": "helena",
           "pose": "apresentar",
           "expressao": "satisfeita"
@@ -8824,7 +8829,7 @@
           "pose": "pensar"
         },
         {
-          "ancora": "Nem precisa cortar.",
+          "ancora": "Não precisa cortar, Debinha!",
           "alvo": "morangos",
           "mecanismo": "separar-juntar",
           "detalhe": "Os vinte morangos se separam em quatro grupos de cinco."
@@ -8842,32 +8847,44 @@
           "expressao": "satisfeita"
         },
         {
-          "ancora": "Agora é a sua vez, com uma barra de quatro partes iguais.",
+          "ancora": "No jogo, a barra de chocolate tem quatro partes iguais.",
           "alvo": "palco-do-jogo",
           "mecanismo": "troca-estado",
-          "detalhe": "Fusão para o palco do jogo da aula 24: a barra com quatro partes iguais, sem pintura."
+          "detalhe": "Fusão para o palco do jogo da aula 24: a barra com quatro partes iguais, pintando e apagando um pedaço."
         },
         {
-          "ancora": "Agora é a sua vez, com uma barra de quatro partes iguais.",
+          "ancora": "No jogo, a barra de chocolate tem quatro partes iguais.",
           "alvo": "helena",
           "pose": "apresentar",
           "expressao": "curiosa"
         },
         {
-          "ancora": "Quantas dessas partes você vai pintar?",
+          "ancora": "Pinte a quarta parte da barra e toque em Conferir.",
+          "alvo": "barras",
+          "mecanismo": "comparar",
+          "detalhe": "Conferir e as duas barras, uma cortada ao meio e outra em quatro."
+        },
+        {
+          "ancora": "Na outra rodada, pinte a quinta parte de dez quadrinhos.",
+          "alvo": "colunas",
+          "mecanismo": "contorno",
+          "detalhe": "Dez quadrinhos. Destacar cada coluna sem pintar."
+        },
+        {
+          "ancora": "Quantos quadrinhos tem um desses grupos?",
           "alvo": "helena",
           "pose": "escuta",
           "expressao": "curiosa",
           "pausaS": 3
         }
       ],
-      "terminaEm": "a barra do jogo com quatro partes iguais, nenhuma pintada"
+      "terminaEm": "os dez quadrinhos em cinco colunas iguais, sem pintura"
     },
     {
       "clipe": "video-25-ideia",
       "aula": 25,
       "titulo": "Rola, escorrega ou tem ponta",
-      "duracaoEstimadaS": 80,
+      "duracaoEstimadaS": 120,
       "elenco": ["helena", "debinha-crianca", "zappy"],
       "figurino": {
         "helena": "helena-aula",
@@ -8884,17 +8901,17 @@
       ],
       "planos": [
         {
-          "ancora": "A Debinha fez uma rampa e juntou uma lata, um chapéu de festa, uma caixa e uma bola.",
+          "ancora": "Oi!",
           "plano": "conjunto",
           "alvo": "cena"
         },
         {
-          "ancora": "A caixa.",
+          "ancora": "A caixa!",
           "plano": "detalhe",
           "alvo": "caixa"
         },
         {
-          "ancora": "A lata lembra o cilindro, e o chapéu, o cone.",
+          "ancora": "A lata em pé desliza.",
           "plano": "comparacao",
           "alvo": "cilindro-e-cone"
         },
@@ -8904,23 +8921,23 @@
           "alvo": "zappy"
         },
         {
-          "ancora": "Essa, Zappy, é o cubo: seis faces quadradas iguais.",
+          "ancora": "Lembra um cubo, Zappy!",
           "plano": "comparacao",
           "alvo": "cubo-e-bloco"
         },
         {
-          "ancora": "O cubo e o bloco retangular são prismas: só têm faces planas, a de cima é igual à de baixo, e as dos lados são retângulos.",
+          "ancora": "Olhe a tampa e o fundo de cada caixa.",
           "plano": "detalhe",
           "alvo": "faces-iguais"
         },
         {
-          "ancora": "A pirâmide é como o telhado de uma torre: embaixo, uma base, e em cima, uma ponta só.",
+          "ancora": "E o telhado da torre?",
           "plano": "proximo",
           "alvo": "quadro-analogia",
           "transicao": "corte"
         },
         {
-          "ancora": "Desenhe no ar, com o dedo, um círculo do cilindro.",
+          "ancora": "Vamos olhar a lata de cima. Desenhe no ar, com o dedo, o círculo da tampa.",
           "plano": "conjunto",
           "alvo": "cilindro-e-cone",
           "transicao": "corte"
@@ -8928,48 +8945,48 @@
       ],
       "eventos": [
         {
-          "ancora": "A Debinha fez uma rampa e juntou uma lata, um chapéu de festa, uma caixa e uma bola.",
+          "ancora": "Oi!",
           "alvo": "cena",
           "mecanismo": "aparecer",
           "detalhe": "Debinha no tapete com uma rampa baixa e os quatro objetos ao lado. Helena à esquerda."
         },
         {
-          "ancora": "A Debinha fez uma rampa e juntou uma lata, um chapéu de festa, uma caixa e uma bola.",
+          "ancora": "Oi!",
           "alvo": "helena",
           "pose": "apresentar",
           "expressao": "curiosa"
         },
         {
-          "ancora": "A Debinha fez uma rampa e juntou uma lata, um chapéu de festa, uma caixa e uma bola.",
+          "ancora": "Oi!",
           "alvo": "debinha-crianca",
           "pose": "sentado"
         },
         {
-          "ancora": "Qual desses objetos não rola de nenhum jeito?",
+          "ancora": "Qual deles desce a rampa escorregando, sem rolar, mesmo se você mudar o lado que fica no chão?",
           "alvo": "helena",
           "pose": "escuta",
           "expressao": "curiosa",
           "pausaS": 3
         },
         {
-          "ancora": "Qual desses objetos não rola de nenhum jeito?",
+          "ancora": "Qual deles desce a rampa escorregando, sem rolar, mesmo se você mudar o lado que fica no chão?",
           "alvo": "debinha-crianca",
           "pose": "pensar"
         },
         {
-          "ancora": "A caixa.",
+          "ancora": "A caixa!",
           "alvo": "caixa",
           "mecanismo": "mover",
           "detalhe": "A caixa escorrega na rampa; as faces planas acendem."
         },
         {
-          "ancora": "Cada forma dessas é um sólido e tem nome.",
+          "ancora": "Esses objetos ocupam espaço.",
           "alvo": "esfera",
           "mecanismo": "copiar",
           "detalhe": "A bola e a esfera lado a lado, com o nome."
         },
         {
-          "ancora": "A lata lembra o cilindro, e o chapéu, o cone.",
+          "ancora": "A lata em pé desliza.",
           "alvo": "cilindro-e-cone",
           "mecanismo": "comparar",
           "detalhe": "O cilindro e o cone ao lado dos objetos; os círculos e a ponta acendem na sua vez."
@@ -8980,31 +8997,31 @@
           "pose": "falando"
         },
         {
-          "ancora": "Essa, Zappy, é o cubo: seis faces quadradas iguais.",
+          "ancora": "Lembra um cubo, Zappy!",
           "alvo": "cubo-e-bloco",
           "mecanismo": "comparar",
           "detalhe": "O cubo e o bloco retangular lado a lado, com as faces acesas e os nomes."
         },
         {
-          "ancora": "O cubo e o bloco retangular são prismas: só têm faces planas, a de cima é igual à de baixo, e as dos lados são retângulos.",
+          "ancora": "Olhe a tampa e o fundo de cada caixa.",
           "alvo": "faces-iguais",
           "mecanismo": "contorno",
           "detalhe": "As faces de cima e de baixo do cubo e do bloco acendem juntas; depois, as dos lados."
         },
         {
-          "ancora": "A pirâmide é como o telhado de uma torre: embaixo, uma base, e em cima, uma ponta só.",
+          "ancora": "E o telhado da torre?",
           "alvo": "quadro-analogia",
           "mecanismo": "analogia",
           "detalhe": "Desenho de 2 a 3 s: uma torre com o telhado em pirâmide."
         },
         {
-          "ancora": "A pirâmide é como o telhado de uma torre: embaixo, uma base, e em cima, uma ponta só.",
+          "ancora": "E o telhado da torre?",
           "alvo": "helena",
           "pose": "repouso",
           "expressao": "satisfeita"
         },
         {
-          "ancora": "Desenhe no ar, com o dedo, um círculo do cilindro.",
+          "ancora": "Vamos olhar a lata de cima. Desenhe no ar, com o dedo, o círculo da tampa.",
           "alvo": "helena",
           "pose": "escuta",
           "expressao": "atencao",
@@ -9012,20 +9029,20 @@
           "junto": true
         },
         {
-          "ancora": "Desenhe no ar, com o dedo, um círculo do cilindro.",
+          "ancora": "Vamos olhar a lata de cima. Desenhe no ar, com o dedo, o círculo da tampa.",
           "alvo": "debinha-crianca",
           "pose": "apontar-d",
           "expressao": "satisfeita",
           "junto": true
         }
       ],
-      "terminaEm": "a lata e o chapéu lado a lado, com os círculos acesos, enquanto quem assiste desenha um círculo no ar"
+      "terminaEm": "a tampa da lata vista de cima, enquanto a Debinha acompanha o desenho do círculo"
     },
     {
       "clipe": "video-25-aplicar",
       "aula": 25,
       "titulo": "A caixa aberta",
-      "duracaoEstimadaS": 69,
+      "duracaoEstimadaS": 118,
       "elenco": ["helena", "dede-crianca"],
       "figurino": {
         "helena": "helena-aula",
@@ -9041,7 +9058,7 @@
       ],
       "planos": [
         {
-          "ancora": "Cubo, cilindro, cone e esfera: cada sólido tem as suas faces.",
+          "ancora": "Lembra do dado?",
           "plano": "medio",
           "alvo": "ideia-da-parte-1"
         },
@@ -9051,41 +9068,46 @@
           "alvo": "cena"
         },
         {
-          "ancora": "Um em cada lado, quatro.",
+          "ancora": "Vamos contar os quadrados da fileira.",
           "plano": "detalhe",
           "alvo": "planificacao"
         },
         {
-          "ancora": "A pirâmide de base quadrada abre num quadrado e quatro triângulos.",
+          "ancora": "E se a gente abrir a pirâmide da torre?",
           "plano": "comparacao",
           "alvo": "planificacoes"
         },
         {
-          "ancora": "Onde duas faces se encontram há uma aresta.",
+          "ancora": "Volte ao cubo.",
           "plano": "detalhe",
           "alvo": "aresta-e-vertice"
         },
         {
-          "ancora": "Agora é a sua vez: há um dado, uma lata, um chapéu e uma bola.",
+          "ancora": "No jogo, toque num objeto e depois no desenho do sólido parecido.",
           "plano": "medio",
           "alvo": "palco-do-jogo",
           "transicao": "fusao"
         },
         {
-          "ancora": "Qual deles tem dois círculos iguais?",
+          "ancora": "Se quiser mudar, toque de novo no objeto e escolha outro sólido.",
+          "plano": "detalhe",
+          "alvo": "pares"
+        },
+        {
+          "ancora": "Qual papel tem dois círculos iguais?",
           "plano": "conjunto",
-          "alvo": "objetos"
+          "alvo": "papeis"
         }
       ],
       "eventos": [
         {
-          "ancora": "Cubo, cilindro, cone e esfera: cada sólido tem as suas faces.",
+          "ancora": "Lembra do dado?",
           "alvo": "ideia-da-parte-1",
           "mecanismo": "aparecer",
           "detalhe": "O desenho da ideia da parte 1, pequeno, ao lado da Helena."
         },
         {
-          "ancora": "Cubo, cilindro, cone e esfera: cada sólido tem as suas faces.",
+          "ancora": "Lembra do dado?",
           "alvo": "helena",
           "pose": "apresentar",
           "expressao": "satisfeita"
@@ -9120,7 +9142,7 @@
           "pose": "pensar"
         },
         {
-          "ancora": "Um em cada lado, quatro.",
+          "ancora": "Vamos contar os quadrados da fileira.",
           "alvo": "planificacao",
           "mecanismo": "contar",
           "detalhe": "Cada quadrado da cruz acende na sua vez, com a contagem até 6."
@@ -9132,38 +9154,50 @@
           "detalhe": "O papelão se dobra e volta a ser cubo, e abre de novo."
         },
         {
-          "ancora": "A pirâmide de base quadrada abre num quadrado e quatro triângulos.",
+          "ancora": "E se a gente abrir a pirâmide da torre?",
           "alvo": "planificacoes",
           "mecanismo": "comparar",
           "detalhe": "As três planificações aparecem lado a lado, uma de cada vez, cada uma com o seu sólido."
         },
         {
-          "ancora": "Onde duas faces se encontram há uma aresta.",
+          "ancora": "Volte ao cubo.",
           "alvo": "aresta-e-vertice",
           "mecanismo": "contorno",
           "detalhe": "No cubo montado, uma aresta e um vértice acendem, um de cada vez."
         },
         {
-          "ancora": "Agora é a sua vez: há um dado, uma lata, um chapéu e uma bola.",
+          "ancora": "No jogo, toque num objeto e depois no desenho do sólido parecido.",
           "alvo": "palco-do-jogo",
           "mecanismo": "troca-estado",
-          "detalhe": "Fusão para o palco do jogo da aula 25: os quatro objetos de um lado e os quatro sólidos do outro."
+          "detalhe": "Fusão para o palco do jogo da aula 25: os objetos em cima e os sólidos embaixo. Destacar o chapéu e o cone."
         },
         {
-          "ancora": "Agora é a sua vez: há um dado, uma lata, um chapéu e uma bola.",
+          "ancora": "No jogo, toque num objeto e depois no desenho do sólido parecido.",
           "alvo": "helena",
           "pose": "apresentar",
           "expressao": "curiosa"
         },
         {
-          "ancora": "Qual deles tem dois círculos iguais?",
+          "ancora": "Se quiser mudar, toque de novo no objeto e escolha outro sólido.",
+          "alvo": "pares",
+          "mecanismo": "troca-estado",
+          "detalhe": "Completar pares e mostrar Conferir e as opções."
+        },
+        {
+          "ancora": "Na segunda rodada, os desenhos de cima são os papéis abertos.",
+          "alvo": "papeis",
+          "mecanismo": "aparecer",
+          "detalhe": "Três papéis e três sólidos."
+        },
+        {
+          "ancora": "Qual papel tem dois círculos iguais?",
           "alvo": "helena",
           "pose": "escuta",
           "expressao": "curiosa",
           "pausaS": 3
         }
       ],
-      "terminaEm": "o dado, a lata, o chapéu e a bola do jogo longe dos quatro sólidos"
+      "terminaEm": "três planificações acima dos três sólidos, ainda sem formar os pares"
     },
     {
       "clipe": "video-26-ideia",

@@ -1,3 +1,4 @@
+import assert from 'node:assert/strict'
 import { runKidsComponentBrowser } from './fixtures/kids-component-browser.mjs'
 import { pecas3dDeMentira } from './fixtures/pecas-3d.mjs'
 import { botao, depois, esperar, percorrerTelas, tocar } from './fixtures/percorrer-telas.mjs'
@@ -127,7 +128,24 @@ const comprar = depois(
 )
 const mudar = depois(mexer, tocar('Girar a peça'))
 const QUARTO = [
-  ['quarto', 'cheia', 'Quarto', noQuarto],
+  [
+    'quarto',
+    'cheia',
+    'Quarto',
+    depois(noQuarto, async (page) => {
+      const paredes = page.getByRole('tab', { name: 'De pé' })
+      if (!(await paredes.count())) return
+      assert.equal(await paredes.getAttribute('aria-selected'), 'true')
+      const grade = botao(page, 'Grade')
+      assert.equal(await grade.getAttribute('aria-pressed'), 'false')
+      await grade.click()
+      assert.equal(await grade.getAttribute('aria-pressed'), 'true')
+      await grade.click()
+      await page.getByRole('tab', { name: 'Cortadas' }).click()
+      await paredes.click()
+      assert.equal(await paredes.getAttribute('aria-selected'), 'true')
+    }),
+  ],
   ['quarto', 'primeira', 'QuartoPrimeiraVez', (p) => p.waitForTimeout(1500)],
   ['quarto', 'cheia', 'QuartoLoja', depois(noQuarto, parte('Móveis'))],
   ['quarto', 'cheia', 'QuartoTema', depois(noQuarto, parte('Tema'))],

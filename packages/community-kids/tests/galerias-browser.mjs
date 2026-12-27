@@ -24,9 +24,28 @@ const DESDE_CONSTRUTOR = FAIXAS.slice(2)
 const botao = (nome) => (p) => p.getByRole('button', { name: nome, exact: true }).first().click()
 
 /** [ferramenta, cena, nome da foto, faixas, toques] */
+async function conferirCapa(page) {
+  const faixa = new URL(page.url()).searchParams.get('faixa')
+  if (!['construtor', 'inventor'].includes(faixa)) return
+  const capa = page.locator('.kz-galeria__capa')
+  const arte = capa.locator('.kz-destaque__arte')
+  const largura = page.viewportSize().width
+  if (largura < 640) {
+    assert.ok(await capa.isVisible())
+    assert.ok(await arte.isHidden(), 'No celular a capa deixa lugar para a lista')
+    return
+  }
+  const [caixa, foto] = await Promise.all([capa.boundingBox(), arte.boundingBox()])
+  assert.ok(caixa && foto && Math.abs(foto.width - caixa.width / 2.7) < 1, 'Proporção da capa')
+  const linha = page.locator('.kz-galeria__procurar')
+  const ordem = await linha.locator(':scope > .kz-filtro').boundingBox()
+  const filtros = await linha.locator('.kz-galeria__filtros').boundingBox()
+  assert.ok(ordem && filtros && ordem.y + ordem.height <= filtros.y, 'Filtros abaixo da ordem')
+}
+
 const TELAS = [
   ['estudio', 'cheia', 'GalEstudio', FAIXAS],
-  ['pinta', 'cheia', 'GalPinta', FAIXAS],
+  ['pinta', 'cheia', 'GalPinta', FAIXAS, conferirCapa],
   ['molda', 'cheia', 'GalMolda', FAIXAS],
   ['pensa', 'cheia', 'GalPensa', FAIXAS],
   ['estudio', 'vazia', 'GalEstudioVazia', FAIXAS],

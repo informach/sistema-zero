@@ -2,7 +2,7 @@
 
 ## Revisão geral para 7 e 8 anos
 
-A fonte das falas é `docs/aulas-interativas-tecnico/matematica-olimpica/producao/explorador_video/`. Os 79 clipes das 32 aulas passaram pela conferência de roteiro, pausas, vozes e âncoras. A conferência após a aula 23 registra 167 convites à participação. Os testes dos jogos passaram nos 24 arquivos da faixa. A validação visual e o teste de interação de cada aula aparecem abaixo conforme a produção avança.
+A fonte das falas é `docs/aulas-interativas-tecnico/matematica-olimpica/producao/explorador_video/`. Os 79 clipes das 32 aulas passaram pela conferência de roteiro, pausas, vozes e âncoras. A conferência após a aula 25 registra 167 convites à participação. Os testes dos jogos passaram nos 24 arquivos da faixa. A validação visual e o teste de interação de cada aula aparecem abaixo conforme a produção avança.
 
 - Removemos a leitura dos comandos de navegação. Depois de esperar a resposta, a professora confirma uma descoberta ou dá a primeira pista para jogar.
 - Uma pergunta sobre o 132 agora distingue as dezenas soltas das que já entraram na centena. Para doze flores, a criança mostra três grupos de quatro com três dedos.
@@ -28,7 +28,8 @@ Para alterar uma animação na fonte, use o gerador da aula em `scripts/cursos/e
 | 17 | `matematica_tempo_explorador.py` | 18 | `matematica_retangulos_explorador.py` |
 | 19 | `matematica_milhar_explorador.py` | 20 | `matematica_reta_explorador.py` |
 | 21 | `matematica_troca_explorador.py` | 22 | `matematica_fileiras_explorador.py` |
-| 23 | `matematica_repartir_explorador.py` | | |
+| 23 | `matematica_repartir_explorador.py` | 24 | `matematica_fracoes_explorador.py` |
+| 25 | `matematica_solidos_explorador.py` | | |
 
 ## Aula 1 · Contar, comparar e transformar quantidades
 
@@ -171,3 +172,15 @@ Para alterar uma animação na fonte, use o gerador da aula em `scripts/cursos/e
 - Os biscoitos chegam aos três pratos um por vez. O décimo sexto mostra o que acontece quando é impossível dar uma volta completa. A Debinha abre uma mão ao contar. Os carrinhos do Dedé mostram metade, dobro e triplo a partir do mesmo oito.
 - No jogo, os pratos têm contorno e sinal de mais. A demonstração corrige 5, 4 e 3 para 4, 4 e 4. A segunda rodada separa a metade de 14 da pergunta sobre o dobro de 14. A terceira retoma as maçãs inteiras para explicar a sobra. A última distingue o total de figurinhas e o número de amigos.
 - Corrigi as entradas de “cada prato” e “para achar a metade” após as pausas. Ouvi os 4 min 16 s do MP4, validei as bordas das 106 legendas, os dois EdSVG extraídos, 72 quadros do Zappy, −18,4 LUFS e 3,25 s livres no corte. Passaram sete testes de lógica e interação e as quatro rodadas em 390 e 1280 px com correções.
+
+## Aula 24 · Partes do inteiro
+
+- O Dedé compara dois cortes do mesmo bolo e aponta uma terça parte. A sobreposição das três fatias mostra por que a divisão é justa. Depois de comparar duas barras do mesmo tamanho, a Debinha pergunta se precisa cortar os morangos. Os vinte morangos vão inteiros aos quatro potes, um por vez.
+- O jogo tem uma marca de seleção além da mudança de cor. A Helena mostra como pintar, apagar e conferir. As colunas da malha separam cinco grupos. Quando a pergunta muda para décima parte, o destaque passa para cada quadrinho.
+- Testadas as duas rodadas em 390 e 1280 px com erros e correções, além dos sete testes de lógica e interação. Ajustei as marcações de voz e ouvi os 3 min 12 s do MP4. Conferi 75 legendas, 3,17 s livres no corte, −18,6 LUFS, dois EdSVG extraídos e 80 quadros da fala da Debinha.
+
+## Aula 25 · Sólidos e a caixa aberta
+
+- Na rampa a bola gira, a caixa desliza e a lata muda de comportamento quando deitada. A Debinha aponta a tampa e um dedo percorre seu contorno. O Zappy pergunta pelo cubo. A retomada distingue as faces planas da superfície curva da esfera.
+- Os seis quadrados da rede se fecham e abrem. No cubo montado um ponto percorre a aresta até o vértice. O jogo mostra como formar pares com dois toques, trocar o objeto e conferir. A segunda rodada pede o papel aberto. Melhorei dado, lata e bola. Os lugares recebem um item por vez, inclusive pelo toque no espaço vazio sob a figura.
+- Ouvi os 3 min 44 s do MP4. Conferi as 91 legendas, os 3,26 s de silêncio no corte, −18,4 LUFS, dois EdSVG extraídos e 87 quadros do Zappy. Passaram os sete testes de lógica e interação e os cenários de toque e correção nas duas rodadas em 390 e 1280 px.

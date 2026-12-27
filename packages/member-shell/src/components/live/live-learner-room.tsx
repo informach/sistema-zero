@@ -1,7 +1,15 @@
 'use client'
 
 import type { LiveRecordingChapter, LiveRecordingVimeo, LiveRoomView } from '@sistemazero/core/live'
-import { type ReactNode, useCallback, useContext, useMemo, useRef, useState } from 'react'
+import {
+  type ReactNode,
+  useCallback,
+  useContext,
+  useMemo,
+  useRef,
+  useState,
+  useSyncExternalStore,
+} from 'react'
 import type {
   LiveLessonOutline,
   LiveLessonSlotProps,
@@ -21,6 +29,16 @@ import { doorCopy, presentLabel, teacherNameOf } from './sala'
 import type { PainelDaSala, TelasDaSala } from './telas-da-sala'
 import { LiveLessonSkeleton } from './use-live-lesson'
 import { useUnread } from './use-sala'
+
+// A conversa cabe ao lado da aula em uma janela larga. A escolha explícita da
+// pessoa prevalece quando ela gira o aparelho ou redimensiona a sala.
+const SALA_LARGA = '(min-width: 75rem) and (min-height: 42rem)'
+function observarSala(mudou: () => void) {
+  const tela = window.matchMedia?.(SALA_LARGA)
+  tela?.addEventListener('change', mudou)
+  return () => tela?.removeEventListener('change', mudou)
+}
+const salaLarga = () => window.matchMedia?.(SALA_LARGA).matches ?? false
 
 /**
  * A sala de quem participa. Desde 14/10/2026 (cursos ao vivo) é o LAYOUT DA AULA GRAVADA: a aula do
@@ -75,8 +93,9 @@ export function LiveLearnerRoom({
   outline: LiveLessonOutline | null
   onOutline(outline: LiveLessonOutline): void
 }) {
-  const [panel, setPanel] = useState<PainelDaSala>(null)
-  const { telas = TELAS_DO_ADULTO } = useLiveRoomOptions()
+  const [escolha, setPanel] = useState<PainelDaSala>()
+  const { telas = TELAS_DO_ADULTO, kids } = useLiveRoomOptions()
+  const larga = useSyncExternalStore(observarSala, salaLarga, () => false)
   const { Moldura, Alto, Erro, Marcado, Porta, Preparar, Recepcao, Encerrado, Fim } = telas
   if (!room) {
     const falha = error ?? connectionError
@@ -111,6 +130,9 @@ export function LiveLearnerRoom({
   )
     return <Preparar {...door} erro={error ?? connectionError} />
   const naChamada = joined && !ended
+  const automatica = escolha === undefined && !!kids && larga && !onsite && state === 'live'
+  const podeMostrar = !kids || (naChamada && admitted)
+  const panel = podeMostrar ? (automatica ? 'chat' : (escolha ?? null)) : null
   // Com a gravação, o vídeo vem primeiro onde a tela pede. As chaves guardam a aula na troca.
   const gravacaoPrimeiro = telas.gravacaoPrimeiro && room.access.canWatchRecording
   const fim = ended ? <Fim key="fim" room={room} teacherName={teacherName} /> : null
@@ -164,6 +186,7 @@ export function LiveLearnerRoom({
             busy={busy}
             ended={ended}
             panel={panel}
+            quieto={automatica}
             onPanel={setPanel}
             teacherName={teacherName}
             perform={perform}
@@ -221,6 +244,7 @@ function LessonRoom({
   busy,
   ended,
   panel,
+  quieto,
   onPanel,
   teacherName,
   perform,
@@ -242,6 +266,7 @@ function LessonRoom({
   busy: boolean
   ended: boolean
   panel: PainelDaSala
+  quieto: boolean
   onPanel(panel: PainelDaSala): void
   teacherName: string | null
   perform(path: string, body: unknown): Promise<boolean>
@@ -463,6 +488,7 @@ function LessonRoom({
         />
       ) : null}
       <Painel
+        quieto={quieto}
         room={room}
         panel={panel}
         onPanel={onPanel}

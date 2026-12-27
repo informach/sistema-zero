@@ -22,6 +22,21 @@ import { COMO_FAZER, enderecoDaExplicacao } from './enderecos'
 
 const NO_EXPLORADOR = 6
 
+/** As capas de Desenhar usam a mesma arte dos desenhos do Pinta. */
+const CAPAS_DO_PINTA = new Map([
+  ['pintar-com-o-balde', 'd-peixe'],
+  ['a-cor-vazou', 'd-estrela'],
+  ['formas', 'd-flor'],
+  ['desenhar-formas', 'd-flor'],
+  ['mover', 'd-gato'],
+  ['mover-uma-parte', 'd-gato'],
+  ['desfazer', 'd-castelo'],
+  ['desfazer-e-refazer', 'd-castelo'],
+  ['versao', 'd-monstro'],
+  ['guardar-uma-versao', 'd-monstro'],
+  ['usar-num-jogo', 'd-fase'],
+])
+
 /** Uma explicação no meio das outras: a figura da ferramenta, o nome e, do Construtor em diante, a frase. */
 function CartaoDaExplicacao({
   item,
@@ -34,6 +49,7 @@ function CartaoDaExplicacao({
   nivel: 'h2' | 'h3'
 }) {
   const crianca = useCrianca()
+  const capa = item.toolRef === 'pinta' ? CAPAS_DO_PINTA.get(item.slug) : undefined
   return (
     <Cartao
       como="li"
@@ -41,7 +57,7 @@ function CartaoDaExplicacao({
       className="relative flex min-w-0 flex-col gap-[0.6em] p-[calc(var(--fx-vao)*.4)]"
     >
       <Foto
-        src={null}
+        src={capa ? `/ilustra/explorador/${capa}.svg` : null}
         icone={Lightbulb}
         figura={item.toolRef ? <ToolArt tool={item.toolRef} className="h-3/5 w-auto" /> : undefined}
         className="aspect-[16/10]"

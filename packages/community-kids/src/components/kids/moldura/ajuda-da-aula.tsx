@@ -217,7 +217,9 @@ export function AjudaDaAula({
       className="kz-ajuda kz-ajuda--aula"
       acoes={
         <>
+          {comMotivos ? <ChamarAdulto grande /> : null}
           <Botao
+            grande
             papel="seguir"
             icone={Send}
             disabled={form.sending || ocupado || !pedido}
@@ -226,12 +228,12 @@ export function AjudaDaAula({
           >
             {comMotivos ? 'Pedir ajuda' : 'Enviar para a equipe'}
           </Botao>
-          {comMotivos ? <ChamarAdulto /> : null}
         </>
       }
     >
       {comMotivos ? (
         <Escolhas
+          emLinha={!faisca}
           rotulo={titulo.replace('?', '')}
           opcoes={motivos.map(({ id, texto, icone, cor }) => ({
             id,
@@ -247,13 +249,13 @@ export function AjudaDaAula({
       {/* A Faísca ainda não escreve: o que ela falou aparece escrito, para um adulto conferir. */}
       {faisca && !form.text ? null : (
         <Campo
-          linhas={3}
+          linhas={comMotivos ? 1 : 2}
           id={`${id}-texto`}
           rotulo={pergunta}
           value={form.text}
           // Sobra espaço para a resposta tocada, que vai junto no mesmo pedido.
           maxLength={7900}
-          placeholder={comMotivos ? 'Escreva aqui ou toque em Falar' : undefined}
+          placeholder={comMotivos && falar ? 'Escreva aqui ou toque em Falar' : undefined}
           disabled={form.sending}
           onChange={(evento: React.ChangeEvent<HTMLTextAreaElement>) =>
             form.setText(evento.target.value)

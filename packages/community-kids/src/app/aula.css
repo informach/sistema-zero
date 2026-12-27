@@ -1009,3 +1009,39 @@ body:has(.kz-aula-resposta) .sz-lesson-nav-immersive {
     padding-block: 0.6em;
   }
 }
+
+/* A conversa divide o espaço com a aula. A transmissão e o projeto continuam
+   montados quando alguém alterna entre a conversa e os materiais. */
+.kz-selo.kz-sala__ao-vivo {
+  background: var(--kz-vermelho);
+  color: white;
+}
+@media (width >= 75rem) and (height >= 42rem) {
+  .kz-sala__corpo:has(> .kz-sala__painel) {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 23.25rem;
+    align-items: start;
+  }
+  .kz-sala__corpo > :not(.kz-sala__painel) {
+    grid-column: 1;
+    min-width: 0;
+  }
+  .kz-sala__corpo > .kz-sala__painel {
+    position: sticky;
+    grid-column: 2;
+    grid-row: 1;
+    inset: 1rem auto auto;
+    width: 100%;
+    height: calc(100dvh - var(--pe) - 8.5rem);
+    margin: 0;
+    padding: 1.125rem;
+    border-radius: var(--fx-raio-carta);
+    box-shadow: 0 var(--fx-relevo) 0 var(--sz-line);
+  }
+  .kz-sala__painel > ol {
+    min-height: 5rem;
+  }
+  .kz-sala__painel .kz-painel__pe {
+    margin-top: auto;
+  }
+}
