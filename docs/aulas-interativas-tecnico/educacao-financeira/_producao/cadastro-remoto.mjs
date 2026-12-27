@@ -406,8 +406,7 @@ export async function run(p) {
           slug: c.slug,
           title: c.title,
           subtitle: c.subtitle,
-          description:
-            'Preparação adaptada ao perfil pedagógico. Curso em produção: vídeos planejados, ainda não gravados. Uso de revisão em staging.',
+          description: c.description,
           status: 'draft',
           audience: c.audience,
           learner: c.learner,

@@ -4,9 +4,13 @@
 
 **Descrição curta:** Descubra quantidades, formas e caminhos com peças, desenhos e pequenas histórias.
 
-**Descrição longa:** Formação de base; sem prova oficial correspondente por escolaridade usual. Mostrar, construir, comparar ou prever, sem exigir escrita convencional nem rapidez. A criança acompanha a explicação nos vídeos e pratica na tela sem precisar ler.
+**Descrição longa:** Descubra quantidades, formas e caminhos com peças, desenhos e pequenas histórias. Em cada aula, assista a dois vídeos e experimente o que aprendeu na tela. Você pode ouvir as instruções e mostrar o que descobriu sem precisar ler.
 
 **Para quem:** Faísca, 5–6 anos.
+
+**Provas (só para a equipe):** Formação de base; sem prova oficial correspondente por escolaridade usual.
+
+**O que observar (só para a equipe):** Mostrar, construir, comparar ou prever, sem exigir escrita convencional nem rapidez.
 
 ## Módulo 1 · Contar e perceber padrões
 

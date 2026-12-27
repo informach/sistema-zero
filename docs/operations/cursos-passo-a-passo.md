@@ -115,6 +115,9 @@ Dois caminhos com o mesmo resultado: o script `scripts/cursos/cadastrar-curso.ts
      O título é só o nome próprio do curso ("O clube das invenções"), nas quatro áreas: a matéria já é o
      nome da trilha, e a faixa tem campo próprio. O subtítulo é uma frase daquele curso, nunca uma frase
      geral repetida em todas as faixas (decisão de 27/12/2026).
+     A descrição abre com um caso que está nas aulas ("O pão custa 6 reais, e você paga com uma nota de 10.
+     Quanto volta de troco?"), diz o que se aprende e como é a aula, e só então cita a olimpíada. Nunca leva
+     recado da equipe: código de prova, "em produção" ou "staging".
    - Em "Ferramentas que este curso libera no Estúdio", marcar os blocos do `blocos.json`.
 2. **Módulos e aulas.** No editor do curso, um módulo por linha do `modulos.md`, com o resumo, e as
    aulas na ordem.

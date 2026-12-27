@@ -4,9 +4,13 @@
 
 **Descrição curta:** Aprenda a escolher estratégias, organizar informações e conferir seus argumentos.
 
-**Descrição longa:** OBMEP 1; Canguru E no 6º ano e B no 7º ano. Escolher representações, testar mais de um caso e escrever justificativas curtas com condições claras. Todo o conteúdo necessário é ensinado nos vídeos; a apostila é apoio opcional.
+**Descrição longa:** Uma fita de LED troca de cor a cada segundo, sempre na mesma ordem. Que cor vai estar acesa no segundo 50? Aprenda a achar o padrão e a usar tabelas, equações, frações e figuras para resolver problemas que você nunca viu. Em cada aula, assista aos vídeos e pratique na tela. O curso também prepara para a OBMEP e para o Canguru de Matemática.
 
 **Para quem:** Inventor, 11–12 anos.
+
+**Provas (só para a equipe):** OBMEP 1; Canguru E no 6º ano e B no 7º ano.
+
+**O que observar (só para a equipe):** Escolher representações, testar mais de um caso e escrever justificativas curtas com condições claras.
 
 ## Módulo 1 · Contar, comparar e transformar quantidades
 

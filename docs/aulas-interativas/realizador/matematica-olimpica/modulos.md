@@ -4,9 +4,13 @@
 
 **Descrição curta:** Retome os fundamentos e avance conforme sua escolaridade e seus objetivos.
 
-**Descrição longa:** Nível definido pela equivalência escolar e pelas condições do regulamento vigente. Interpretar, selecionar um método, justificar e reconhecer limites da resposta, sem usar rapidez como medida de capacidade. Todo o conteúdo necessário é ensinado nos vídeos; a apostila é apoio opcional.
+**Descrição longa:** Faz tempo que você não estuda Matemática? O curso retoma as contas, as frações e as medidas e segue até funções, geometria no espaço e demonstrações. Em cada aula, assista aos vídeos e pratique na tela, no seu ritmo. Para quem vai participar da OBMEP ou do Canguru de Matemática, o curso também prepara para a prova.
 
 **Para quem:** Realizador, 18 anos ou mais (adultos e EJA).
+
+**Provas (só para a equipe):** Nível definido pela equivalência escolar e pelas condições do regulamento vigente.
+
+**O que observar (só para a equipe):** Interpretar, selecionar um método, justificar e reconhecer limites da resposta, sem usar rapidez como medida de capacidade.
 
 ## Módulo 1 · Contar, comparar e transformar quantidades
 

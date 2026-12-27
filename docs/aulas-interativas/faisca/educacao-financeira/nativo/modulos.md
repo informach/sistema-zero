@@ -4,7 +4,7 @@
 
 **Descrição curta:** Faça compras com fichas, compare preços e guarde um pouco para depois.
 
-**Descrição longa:** Explicações, exemplos e retomadas adaptados ao perfil pedagógico. O estudo não promete uma pontuação na olimpíada.
+**Descrição longa:** O que dá para comprar com as fichas que você tem? Acompanhe a Helena e o Zappy para comparar preços, fazer escolhas e descobrir como guardar para depois. Em cada aula, assista a dois vídeos e brinque na tela. Você pode ouvir as instruções sem precisar ler.
 
 ## Módulo 1 · Fundamentos de educação financeira
 

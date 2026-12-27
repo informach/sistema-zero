@@ -4,7 +4,7 @@
 
 **Descrição curta:** Confira promoções, entenda parcelas e juros e saiba o que perguntar antes de decidir.
 
-**Descrição longa:** Explicações, exemplos e retomadas adaptados ao perfil pedagógico. A apostila é consulta opcional. O estudo não promete uma pontuação na olimpíada.
+**Descrição longa:** O anúncio diz “só hoje!”, e o relógio está piscando. Mas qual loja é mais barata com o frete na conta? Compare ofertas, veja para onde vai cada parte da prestação e entenda as notícias sobre juros e preços. Depois, conheça a renda fixa, as ações e os fundos. Em cada aula, assista a dois vídeos e pratique na tela. O curso também prepara para a OLITEF, a olimpíada de educação financeira.
 
 ## Módulo 1 · Fundamentos de educação financeira
 

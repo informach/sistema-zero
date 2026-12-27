@@ -4,7 +4,7 @@
 
 **Descrição curta:** Organize as contas do mês, compare parcelas e investimentos e confira cada resposta.
 
-**Descrição longa:** Explicações, exemplos e retomadas adaptados ao perfil pedagógico. A apostila é consulta opcional. O estudo não promete uma pontuação na olimpíada.
+**Descrição longa:** A parcela cabe no mês. Mas quanto a compra custa no total? Organize entradas e saídas, compare o preço à vista com o parcelado e entenda a poupança, os títulos, as ações e os fundos. Em cada aula, assista a dois vídeos e pratique na tela, no seu ritmo. Para quem vai participar da OLITEF, a olimpíada de educação financeira, o curso também prepara para a prova.
 
 ## Módulo 1 · Fundamentos de educação financeira
 
