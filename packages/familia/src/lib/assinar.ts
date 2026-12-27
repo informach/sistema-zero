@@ -1,7 +1,7 @@
 import { FAMILIA_ROUTES } from '@/lib/familia-routes'
 
 /**
- * "Voltar sem assinar" (Mesa da família, lote 6, prancha `Assinar`): volta para onde a pessoa
+ * "Voltar" (Mesa da família, lote 6, prancha `Assinar`): volta para onde a pessoa
  * estava. Vale o `?de=` (posto por quem leva ao Assinar, `assinarHref`) e, sem ele, o `Referer`
  * da mesma origem; os dois só como caminho interno do app (nada de outro site, de `/api`, do
  * próprio Assinar ou do login). Sem nenhum, Compras. Puro: roda no servidor e nos testes.

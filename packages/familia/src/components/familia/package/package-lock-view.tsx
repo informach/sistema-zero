@@ -48,7 +48,7 @@ export interface PackageLockViewProps {
     /** O curso do adulto: o valor dele pode virar desconto na primeira cobrança do pacote. */
     creditoNoPacote?: boolean
   } | null
-  /** Para onde "Assinar o pacote" leva (com `?de=` para "Voltar sem assinar" voltar aqui). */
+  /** Para onde "Assinar o pacote" leva (com `?de=` para "Voltar" voltar aqui). */
   assinarHref?: string
   /**
    * O primeiro nome do outro adulto da família, quando a leitura dos adultos deu certo ("para

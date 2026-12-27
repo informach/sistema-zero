@@ -247,7 +247,7 @@ assinaturas com "Alterar cartão"/"Cancelar assinatura", do `/conta/assinar` den
   (`compraTemDetalhe`, o detalhe é 404) e com o nome do tipo no lugar da descrição
   (`descricaoDaCompra`, `lib/compras.ts`).
 - **Assinar** (`/conta/assinar`): mora no grupo **`(checkout)`** (`app/(checkout)/layout.tsx`, a
-  mesma guarda do `(app)`, sem a moldura) com `AssinarMoldura` (logo e "Voltar sem assinar"). A volta
+  mesma guarda do `(app)`, sem a moldura) com `AssinarMoldura` (logo e "Voltar"). A volta
   é `voltaDoAssinar` (`lib/assinar.ts`): `?de=` interno, senão o Referer da mesma origem, senão a
   Compras; nunca `//`, `\`, `/api`, `/login` ou o próprio assinar. Quem manda para cá usa
   `assinarHref(de)` (`familia-routes.ts`). A tela tem duas colunas com os passos numerados e o resumo
