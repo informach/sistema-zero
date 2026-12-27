@@ -1,4 +1,17 @@
+import type { ActivityCatalogueCursor } from '@sistemazero/core/activity-attempts/catalogue-page'
+import { libraryItemsPageQuery } from '@sistemazero/member-shell/components/activity-library/catalogue-page'
 import { sessionFetch } from '@sistemazero/member-shell/lib/session-fetch'
+
+export function lerAcervo(
+  libraryId: string,
+  cursor: ActivityCatalogueCursor | null,
+  signal: AbortSignal,
+) {
+  return sessionFetch(`/api/bibliotecas/acervo/${libraryId}?${libraryItemsPageQuery(cursor)}`, {
+    cache: 'no-store',
+    signal,
+  })
+}
 
 const acesso = (libraryId: string) => `/api/bibliotecas/acesso/${libraryId}`
 /** As tentativas desta biblioteca: a conclusão continua contando depois do "Recomeçar". */

@@ -5,7 +5,8 @@ import {
   type FaiscaGamePlay,
   isExploradorGame,
 } from '@sistemazero/core/activity-games'
-import type { ReactNode } from 'react'
+import { lazy, type ReactNode, Suspense } from 'react'
+import { EsperaDaFaixa } from '../../../estados/estados-da-faixa'
 import type { FaiscaRound } from '../faisca-av-kit'
 import type { FaiscaGameMode } from '../faisca-game-kit'
 import { A1_FIGURAS, A1_JOGOS } from './a1-jogos'
@@ -18,7 +19,6 @@ import { AulaCtComputacao } from './aula-ct-computacao'
 import { AulaCtFinancas } from './aula-ct-financas'
 import { AulaExpAno } from './aula-exp-ano'
 import { AulaExpComputacao } from './aula-exp-computacao'
-import { AulaExpFinancas } from './aula-exp-financas'
 import { AulaFinancas } from './aula-financas'
 import { AulaIvComputacao } from './aula-iv-computacao'
 import { AulaRlComputacao } from './aula-rl-computacao'
@@ -44,7 +44,7 @@ import { N3_FIGURAS, N3_JOGOS } from './n3-jogos'
 import { Pergunta } from './pergunta'
 import { Q1_FIGURAS, Q1_JOGOS } from './q1-jogos'
 import { Q2_FIGURAS, Q2_JOGOS } from './q2-jogos'
-import type { ExploradorFiguras, ExploradorJogos } from './tipos'
+import type { ExploradorFiguras, ExploradorGameProps, ExploradorJogos } from './tipos'
 import { V1_FIGURAS, V1_JOGOS } from './v1-jogos'
 import { V2_FIGURAS, V2_JOGOS } from './v2-jogos'
 import { V3_FIGURAS, V3_JOGOS } from './v3-jogos'
@@ -72,6 +72,20 @@ type Common = Readonly<{
   onDecide: (play: FaiscaGamePlay) => void
   round: FaiscaRound
 }>
+
+// As ilustrações da Vila pertencem à aula de Finanças. A demonstração
+// automática de outros jogos também usa este registro.
+const FinancasDaVila = lazy(async () => ({
+  default: (await import('./aula-exp-financas')).AulaExpFinancas,
+}))
+
+function AulaExpFinancas(props: ExploradorGameProps<'aula_exp_financas'>) {
+  return (
+    <Suspense fallback={<EsperaDaFaixa ferramenta="jogo" />}>
+      <FinancasDaVila {...props} />
+    </Suspense>
+  )
+}
 
 const JOGOS: ExploradorJogos = {
   ...M1_JOGOS,

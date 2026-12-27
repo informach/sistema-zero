@@ -6,14 +6,12 @@ import {
   ActivityCataloguePageSchema,
 } from '@sistemazero/core/activity-attempts/catalogue-page'
 import { carregarEdicao } from '@sistemazero/core/activity-games/edicoes-financas'
-import {
-  libraryItemsPageQuery,
-  useCataloguePage,
-} from '@sistemazero/member-shell/components/activity-library/catalogue-page'
+import { useCataloguePage } from '@sistemazero/member-shell/components/activity-library/catalogue-page'
 import { EsperaDaFaixa } from '@sistemazero/member-shell/components/estados/estados-da-faixa'
+import { useLearningEntry } from '@sistemazero/member-shell/components/learning-entry'
 import dynamic from 'next/dynamic'
 import { type ReactNode, Suspense, useCallback, useEffect, useMemo } from 'react'
-import { adiantar } from '@/components/kids/bibliotecas/adiantado'
+import { adiantar, lerAcervo } from '@/components/kids/bibliotecas/adiantado'
 import { useAvaliacoes } from '@/components/kids/bibliotecas/avaliacoes'
 import { BibliotecaSemMapa } from '@/components/kids/bibliotecas/biblioteca-sem-mapa'
 import type { PropsDoMapaDasBibliotecas } from '@/components/kids/bibliotecas/mapa-das-bibliotecas'
@@ -72,6 +70,7 @@ export function LibraryActivities({
   /** O que mostrar se a biblioteca não abrir mapa nenhum; sem isto, a lista das atividades. */
   semMapa?: ReactNode
 }) {
+  const entry = useLearningEntry()
   const origem = trilhaId ? origemDoMapa(trilhaId) : undefined
   const saida = trilhaId
     ? { href: `/trilhas/${trilhaId}`, label: 'Voltar para a trilha' }
@@ -82,14 +81,13 @@ export function LibraryActivities({
   useEffect(() => adiantar(libraryId), [libraryId])
   const load = useCallback(
     async (cursor: ActivityCatalogueCursor | null, signal: AbortSignal) => {
-      const response = await fetch(
-        `/api/bibliotecas/acervo/${libraryId}?${libraryItemsPageQuery(cursor)}`,
-        { cache: 'no-store', signal },
-      )
+      const inicial =
+        trilhaId && !cursor ? entry?.library(libraryId, subjectKey, signal) : undefined
+      const response = await (inicial ?? lerAcervo(libraryId, cursor, signal))
       if (!response.ok) throw new Error('Não deu para abrir a biblioteca agora.')
       return ActivityCataloguePageSchema.parse(await response.json())
     },
-    [libraryId],
+    [entry, libraryId, subjectKey, trilhaId],
   )
   const catalog = useCataloguePage<ActivityCataloguePage['items'][number]>(
     `${subjectKey}:${libraryId}`,
