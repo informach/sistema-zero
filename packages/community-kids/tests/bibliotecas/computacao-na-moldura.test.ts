@@ -53,6 +53,18 @@ describe.each(niveis)('Computação, %s %s', (faixa, nivel) => {
     expect(tela.page.querySelector('main')?.hidden).toBe(true)
   })
 
+  test('cancelar a abertura devolve o mapa e permite tentar de novo', async () => {
+    const tela = await abrir(faixa, nivel)
+    tela.responder({ type: 'jogar', jogo: 0 })
+    tela.responder({ type: 'voltar' })
+    await tela.esperar()
+    expect(tela.page.querySelector('main')?.hidden).toBe(true)
+    expect(doTipo(tela, 'mapa')).toHaveLength(2)
+    tela.responder({ type: 'jogar', jogo: 0 })
+    await tela.esperar()
+    expect(doTipo(tela, 'jogo')).toHaveLength(2)
+  })
+
   test('abre o jogo que a plataforma pede, com um botão principal, e volta ao mapa', async () => {
     const tela = await abrir(faixa, nivel)
     tela.responder({ type: 'jogar', jogo: 1 })

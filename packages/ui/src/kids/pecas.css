@@ -1121,6 +1121,24 @@
   .kz-modelos-do-jogo .kz-escolha__texto {
     text-align: center;
   }
+  .kz-modelos-do-explorador .kz-escolhas--foto {
+    gap: calc(var(--fx-vao) * 0.5);
+  }
+  .kz-modelos-do-explorador .kz-escolha__texto {
+    text-align: center;
+  }
+  /* Duas fileiras de modelos e o botão de escolha, mesmo no notebook. */
+  @media (width >= 56rem) and (height < 66rem) {
+    .kz-modelos-do-explorador .kz-escolha > .kz-foto {
+      max-height: max(6rem, calc(50dvh - 20rem));
+    }
+    .kz-janela.kz-modelos-do-explorador {
+      padding-block: calc(var(--fx-vao) * 0.6);
+    }
+    .kz-modelos-do-explorador .kz-janela__miolo {
+      gap: calc(var(--fx-vao) * 0.45);
+    }
+  }
   .kz-escolhas--foto .kz-ladrilho {
     position: absolute;
     top: calc(var(--fx-vao) * 0.65);
@@ -4654,6 +4672,8 @@
     justify-content: center;
   }
   .kz-solte {
+    align-self: stretch;
+    min-width: 0;
     display: grid;
     justify-items: center;
     gap: calc(var(--fx-vao) * 0.5);

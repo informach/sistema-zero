@@ -596,8 +596,8 @@ function abrirTela() {
   Object.assign(tela, { resposta: null, fim: false, aviso: null, conferindo: false })
   if (!get('play').hidden) return pintar()
   get('play').hidden = false
-  send({ type: 'jogo' })
   pintar()
+  send({ type: 'jogo' })
 }
 
 // O palco continua montado para que a volta ao mapa não destrua o que foi feito.
@@ -684,8 +684,31 @@ function avisarDaVersao() {
 }
 /** O que chega da plataforma depois da primeira mensagem. */
 function receber({ data }) {
-  if (data?.type === 'jogar') abrirJogo(data.jogo + 1)
-  else if (data?.type === 'storageUnavailable') storageUnavailable()
+  if (data?.type === 'voltar') return menu()
+  if (data?.type === 'janela') {
+    // A partir do mapa não existe rodada aberta. A ficha consulta o pedido,
+    // ou a última parada visitada, sem criar uma nova tentativa.
+    if (!get('play').hidden) return
+    const indice = data.jogo ?? book.recent?.[0]
+    game = Number.isInteger(indice) && games[indice] ? indice : 0
+    try {
+      if (data.qual === 'adult') return adult()
+      if (data.qual === 'journal' && !doConstrutor) return diary()
+    } catch (erro) {
+      console.error(erro)
+    }
+    send({ type: 'janela', aberta: false })
+    return
+  }
+  if (data?.type === 'jogar') {
+    try {
+      abrirJogo(data.jogo + 1)
+    } catch (erro) {
+      get('play').hidden = true
+      console.error(erro)
+      send({ type: 'falhou' })
+    }
+  } else if (data?.type === 'storageUnavailable') storageUnavailable()
   else if (data?.error && tela.conferindo) {
     if (data.impedimento === 'mudou' || data.impedimento === 'fechado') {
       tela.impedimento = data.impedimento
@@ -703,7 +726,7 @@ function receber({ data }) {
           : 'Não consegui guardar. Toque em Conferir de novo.',
     }
     travar(false)
-  } else if (data?.type !== 'janela') {
+  } else {
     const rever = tela.conferindo && data?.passed === false && !data.error
     result(data)
     if (rever && tela.resposta?.tipo === 'quase' && !ganhou()) {
@@ -869,7 +892,7 @@ function diary() {
     frase: games[game][0],
     simbolo: { icone: 'diario', cor: 'laranja' },
     conteudo: [
-      ...(typeof brief === 'function' && !tela.fim
+      ...(typeof brief === 'function' && !get('play').hidden && !tela.fim
         ? [{ cru: `<div class="do-jogo">${brief()}</div>` }]
         : []),
       { cru: `<div id="records" class="do-jogo">${snapshots()}</div>` },

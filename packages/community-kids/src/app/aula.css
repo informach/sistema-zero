@@ -462,6 +462,19 @@ body:has(.kz-aula-resposta) .sz-lesson-nav-immersive {
   padding: 0;
 }
 
+/* A revisão já nomeia a etapa e apresenta a cena e as alternativas em cartões. */
+[data-band="explorador"] .sz-lesson-immersive:has([data-sz-previsao]) {
+  max-width: 65rem;
+}
+[data-band="explorador"] .sz-lesson-sections .sz-lesson-block:has([data-sz-previsao]) {
+  background: transparent;
+  box-shadow: none;
+  padding: 0;
+}
+[data-band="explorador"] .kz-rotulo:has(~ [data-sz-previsao]) {
+  display: none;
+}
+
 .kids-aula .sz-lesson-sections[data-layout="reading"]:has(.kz-aula-em-breve) {
   max-width: 57.5rem;
 }

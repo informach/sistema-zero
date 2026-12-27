@@ -555,6 +555,65 @@
     color: var(--kz-branco);
   }
   /* ── As aulas do curso ── */
+  @media (width >= 64rem) {
+    [data-band="faisca"] .kz-curso--medio .kz-titulo {
+      font-size: 2.75rem;
+    }
+    [data-band="faisca"] .kz-curso--longo .kz-titulo {
+      font-size: 2.25rem;
+    }
+    [data-band="faisca"] .kz-cabecalho:has(+ [data-lugar="curso"]) .kz-quadrado {
+      width: 4rem;
+      height: 4rem;
+    }
+    [data-band="faisca"] .kz-destaque[data-lugar="curso"] .kz-destaque__titulo {
+      line-height: 1.08;
+    }
+    :is([data-band="arquiteto"], [data-band="visionario"], [data-band="realizador"])
+      .kz-destaque[data-lugar="curso"]
+      .kz-destaque__titulo {
+      font-size: calc(var(--fx-secao) * 1.15);
+    }
+    /* Na capa sem a saudação, fica o respiro antes do enunciado. */
+    .kz-destaque[data-lugar="curso"] .kz-destaque__texto > .kz-destaque__titulo:first-child {
+      margin-top: calc(var(--fx-vao) * 0.55);
+    }
+    [data-band="faisca"]
+      .kz-destaque[data-lugar="curso"]
+      .kz-destaque__texto
+      > .kz-destaque__titulo:first-child {
+      margin-top: 0;
+    }
+  }
+  .kz-foto.kz-aula-foto--verde {
+    background: color-mix(in srgb, var(--kz-verde) 14%, var(--sz-card));
+  }
+  .kz-foto.kz-aula-foto--roxo {
+    background: color-mix(in srgb, var(--kz-roxo) 14%, var(--sz-card));
+  }
+  .kz-foto.kz-aula-foto--azul {
+    background: color-mix(in srgb, var(--kz-azul) 14%, var(--sz-card));
+  }
+  .kz-cartaz > .kz-foto > .kz-ladrilho {
+    --kz-lado: calc(var(--fx-ladrilho) * 1.35);
+  }
+  .kz-lista.kz-materiais-do-curso {
+    gap: 0;
+  }
+  .kz-materiais-do-curso .kz-item {
+    padding: 0.5em 0;
+    border-radius: 0;
+    box-shadow: none;
+    --kz-lado: calc(var(--fx-ladrilho) * 0.9);
+  }
+  .kz-materiais-do-curso .kz-item .kz-nome {
+    font: inherit;
+    line-height: 1.3;
+    font-weight: 900;
+  }
+  .kz-materiais-do-curso li + li {
+    border-top: 1px solid var(--sz-line);
+  }
   .kz-aula-agora {
     box-shadow:
       0 0 0 3px var(--kz-verde),

@@ -275,7 +275,7 @@ export function ComecarUmJogo({
       <Janela
         titulo={titulo}
         largura={faisca ? 'comum' : 'larga'}
-        className={faisca ? 'kz-modelos-do-jogo' : undefined}
+        className={faisca ? 'kz-modelos-do-jogo' : 'kz-modelos-do-explorador'}
         aEsquerda={faisca}
         ouvir={
           <Dizer

@@ -4,12 +4,14 @@ import {
   type ComponentProps,
   type RefObject,
   useCallback,
+  useEffect,
   useLayoutEffect,
   useRef,
   useState,
 } from 'react'
 import { cn } from '@/lib/cn'
 import { BibliotecaComMapa } from '../biblioteca-com-mapa'
+import { AberturaDoQuadro } from './abertura-do-quadro'
 import { type ContaDoJogo, type JanelaDoMapa, lerRecado, type RecadoAoJogo } from './contrato'
 
 const pronta = ({ paradas }: ContaDoJogo) => paradas.every((p) => p.estrelas === 3 && !p.falta)
@@ -20,6 +22,15 @@ export function useQuadro() {
   const quadro = useRef<HTMLIFrameElement>(null)
   const [conta, setConta] = useState<ContaDoJogo | null>(null)
   const [tela, setTela] = useState<'mapa' | 'jogo' | 'janela'>('mapa')
+  const [pedido, pedir] = useState<{ parada: number; falhou: boolean } | null>(null)
+  const cancelado = useRef(false)
+  useEffect(() => {
+    if (!pedido || pedido.falhou) return
+    const timer = setTimeout(() => {
+      pedir((atual) => (atual === pedido ? { ...pedido, falhou: true } : atual))
+    }, 15000)
+    return () => clearTimeout(timer)
+  }, [pedido])
   const [coberta, setCoberta] = useState(false)
   const [terminou, setTerminou] = useState(false)
   const anterior = useRef<ContaDoJogo | null>(null)
@@ -40,7 +51,11 @@ export function useQuadro() {
     if (document.activeElement !== alvo) alvo.focus({ preventScroll: true })
     if (tela === 'janela' && pendente.current) {
       // showModal precisa encontrar o quadro já visível, inclusive na segunda abertura.
-      porta.current?.postMessage({ type: 'janela', qual: pendente.current } satisfies RecadoAoJogo)
+      porta.current?.postMessage({
+        type: 'janela',
+        qual: pendente.current,
+        jogo: pedido ? pedido.parada - 1 : undefined,
+      } satisfies RecadoAoJogo)
       pendente.current = null
     }
     if (!coberta) return
@@ -50,11 +65,13 @@ export function useQuadro() {
       if (document.activeElement === document.body) alvo.focus({ preventScroll: true })
     })
     return () => cancelAnimationFrame(id)
-  }, [tela, coberta])
+  }, [tela, coberta, pedido])
 
   /** A porta do jogo que acabou de abrir, ou `null` quando ele sai. */
   const ligar = useCallback((nova: MessagePort | null) => {
     porta.current = nova
+    cancelado.current = false
+    pedir(null)
     anterior.current = null
     setConta(null)
     setTela('mapa')
@@ -65,11 +82,18 @@ export function useQuadro() {
   const receber = useCallback((dados: unknown): boolean => {
     const recado = lerRecado(dados)
     if (!recado) return false
-    if (recado.type === 'jogo') setTela('jogo')
-    else if (recado.type === 'janela') {
+    if (recado.type === 'jogo') {
+      if (cancelado.current) return true
+      pedir(null)
+      setTela('jogo')
+    } else if (recado.type === 'falhou') {
+      pedir((atual) => atual && { ...atual, falhou: true })
+    } else if (recado.type === 'janela') {
       setCoberta(recado.aberta)
       if (!recado.aberta) setTela((antes) => (antes === 'janela' ? 'mapa' : antes))
     } else {
+      pedir(null)
+      cancelado.current = false
       setTerminou(Boolean(anterior.current && !pronta(anterior.current) && pronta(recado)))
       anterior.current = recado
       setConta(recado)
@@ -78,15 +102,33 @@ export function useQuadro() {
     return true
   }, [])
   const jogar = useCallback((parada: number) => {
-    setTela('jogo')
+    cancelado.current = false
+    pedir({ parada, falhou: false })
     porta.current?.postMessage({ type: 'jogar', jogo: parada - 1 } satisfies RecadoAoJogo)
+  }, [])
+  const voltar = useCallback(() => {
+    cancelado.current = true
+    pedir(null)
+    porta.current?.postMessage({ type: 'voltar' } satisfies RecadoAoJogo)
   }, [])
   const abrirJanela = useCallback((qual: JanelaDoMapa) => {
     if (document.activeElement instanceof HTMLElement) origem.current = document.activeElement
     pendente.current = qual
     setTela('janela')
   }, [])
-  return { quadro, conta, tela, coberta, terminou, ligar, receber, jogar, abrirJanela }
+  return {
+    quadro,
+    conta,
+    tela,
+    coberta,
+    terminou,
+    ligar,
+    receber,
+    jogar,
+    abrirJanela,
+    pedido,
+    voltar,
+  }
 }
 
 type DoMapa = Omit<
@@ -99,7 +141,7 @@ type DoMapa = Omit<
  * O quadro nunca fica com `display: none`: sem largura, o jogo mediria errado.
  */
 export function BibliotecaNoQuadro({
-  estado: { quadro, conta, tela, coberta, terminou, jogar, abrirJanela },
+  estado: { quadro, conta, tela, coberta, terminou, jogar, abrirJanela, pedido, voltar },
   nome,
   diario,
   semMapa = false,
@@ -112,10 +154,24 @@ export function BibliotecaNoQuadro({
   /** Enquanto os níveis passam para a moldura: o que ainda não passou desenha o próprio mapa. */
   semMapa?: boolean
 }) {
+  const jogo = pedido && conta?.paradas[pedido.parada - 1]
   const jogando = semMapa || tela === 'jogo'
   return (
     <>
-      {jogando ? null : (
+      {!semMapa && pedido && jogo ? (
+        <div inert={tela === 'janela'}>
+          <AberturaDoQuadro
+            adulto={() => abrirJanela('adult')}
+            faixa={mapa.faixa}
+            materia={mapa.materia}
+            nivel={mapa.nivel}
+            jogo={jogo}
+            falhou={pedido.falhou}
+            voltar={voltar}
+            tentar={() => jogar(pedido.parada)}
+          />
+        </div>
+      ) : jogando ? null : (
         <div inert={tela === 'janela'}>
           <BibliotecaComMapa
             {...mapa}

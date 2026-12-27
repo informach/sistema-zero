@@ -18,6 +18,7 @@ export type Volta = { label: string } & (
  */
 export function AltoDaPagina({
   titulo,
+  tituloDeCurso,
   frase,
   fala,
   saudacao,
@@ -30,6 +31,7 @@ export function AltoDaPagina({
 }: {
   /** `null` quando o título mora no destaque da página (a trilha) ou ainda não se sabe. */
   titulo: string | null
+  tituloDeCurso?: 'medio' | 'longo'
   frase?: ReactNode
   /** O que o Ouvir lê. Só frase da plataforma, nunca o que uma criança escreveu. */
   fala: readonly string[] | null
@@ -58,6 +60,7 @@ export function AltoDaPagina({
   )
   return (
     <Cabecalho
+      className={tituloDeCurso && `kz-curso--${tituloDeCurso}`}
       titulo={titulo}
       frase={frase}
       ouvir={fala}

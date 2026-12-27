@@ -409,10 +409,8 @@ function acaoDoPe() {
 /** Põe na tela o que mudou em volta do palco. As peças do jogo ficam como estão. */
 function pintar() {
   if (id < 0) return
-  if (root.hidden) {
-    root.hidden = false
-    port.postMessage({ type: 'jogo' })
-  }
+  const primeiraTela = root.hidden
+  root.hidden = false
   const barra = {
     onde,
     nome: games[id].title,
@@ -423,6 +421,7 @@ function pintar() {
   else pintarRodada(barra)
   const vaga = root.querySelector('[data-fica]')
   if (vaga && vaga !== palco) vaga.replaceWith(palco)
+  if (primeiraTela) port.postMessage({ type: 'jogo' })
 }
 function pintarRodada(barra) {
   const parado = busy || !!pending
@@ -915,9 +914,17 @@ function map() {
 }
 port.onmessage = ({ data: reply }) => {
   if (reply.type === 'jogar') {
-    if (games[reply.jogo]) enter(reply.jogo)
+    try {
+      if (!games[reply.jogo]) throw new Error('Jogo não encontrado')
+      enter(reply.jogo)
+    } catch (erro) {
+      root.hidden = true
+      console.error(erro)
+      port.postMessage({ type: 'falhou' })
+    }
     return
   }
+  if (reply.type === 'voltar') return map()
   if (reply.type === 'janela') {
     if (janelas[reply.qual]) show(reply.qual)
     return

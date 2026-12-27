@@ -7,6 +7,7 @@ import {
   type FiltroDaGaleria,
   Galeria,
   type ItemDaGaleria,
+  JanelaDoZappy,
   type OpcaoDaCriacao,
 } from '@sistemazero/ui/kids/galeria'
 import { useExploradorHost } from '@sistemazero/ui/kids/galeria/host'
@@ -124,13 +125,11 @@ export function GaleriaDeJogos({
   const [jogando, setJogando] = useState<ProjectSummary | null>(null)
   /** O jogo aberto no celular, antes de jogar ou de mudar os blocos. */
   const [noAparelho, setNoAparelho] = useState<ProjectSummary | null>(null)
-  const { trazer, janelas } = useTrazerUmJogo({
-    crianca: !jovem,
-    quemPode,
-    aoChegar: aoMudar,
-    aoAbrir,
-  })
-
+  const [copia, setCopia] = useState<{
+    jogo: ProjectSummary
+    scope: ReturnType<typeof captureProjectStorageScope>
+    fase: 'pergunta' | 'baixando' | 'falhou'
+  } | null>(null)
   // A janela de começar fica pronta antes do primeiro toque.
   useEffect(() => {
     if (!jovem) void comecar().catch(() => undefined)
@@ -160,6 +159,20 @@ export function GaleriaDeJogos({
     ) : (
       <ArteDoEstudio nome={DO_LUGAR[lugares.get(jogo.id) ?? 'palco'].arte} />
     )
+  const { trazer, janelas } = useTrazerUmJogo({
+    crianca: !jovem,
+    quemPode,
+    aoChegar: aoMudar,
+    fotoDoJogo:
+      faixa === 'explorador'
+        ? (id) => {
+            const jogo = porId.get(id)
+            return jogo && figuraDe(jogo)
+          }
+        : undefined,
+    aoAbrir,
+  })
+
   const guardado = (jogo: ProjectSummary): OpcaoDaCriacao => ({
     id: 'guardado',
     icone: Download,
@@ -250,18 +263,25 @@ export function GaleriaDeJogos({
       cor: 'teal',
       nome: 'Baixar',
       frase: 'Com um adulto',
-      aoEscolher: async () => {
-        const [{ loadSanitizedProjectById }, { downloadProjectAsJSON }] = await Promise.all([
-          import('../../state/projectStore'),
-          import('../../export/download'),
-        ])
-        const projeto = await loadSanitizedProjectById(jogo.id)
-        if (!projeto) throw new Error('O jogo não foi lido.')
-        downloadProjectAsJSON(projeto)
+      aoEscolher: () => {
+        const scope = captureProjectStorageScope()
+        if (faixa !== 'explorador') return baixarJogo(jogo.id, scope)
+        setCopia({ jogo, scope, fase: 'pergunta' })
       },
     })
     if (jogo.hasRetainedLegacySource) depois.push(guardado(jogo))
     return { antes, depois }
+  }
+
+  const confirmarCopia = async () => {
+    if (!copia || copia.fase === 'baixando') return
+    setCopia({ ...copia, fase: 'baixando' })
+    try {
+      await baixarJogo(copia.jogo.id, copia.scope)
+      setCopia(null)
+    } catch {
+      setCopia({ ...copia, fase: 'falhou' })
+    }
   }
 
   const doModo = (modo: 'blocks' | 'code') => (id: string) =>
@@ -505,6 +525,39 @@ export function GaleriaDeJogos({
         }
       />
       {janelas}
+      {copia ? (
+        <JanelaDoZappy
+          titulo={
+            copia.fase === 'falhou' ? 'Não deu para baixar agora' : `Baixar “${copia.jogo.name}”`
+          }
+          frase={
+            copia.fase === 'falhou'
+              ? 'Seu jogo continua guardado. Peça para um adulto ajudar.'
+              : 'O arquivo vai para este aparelho. Peça para um adulto ficar junto.'
+          }
+          foto={figuraDe(copia.jogo)}
+          somenteFoto
+          alerta={copia.fase === 'falhou'}
+          presa={copia.fase === 'baixando'}
+          onFechar={() => setCopia(null)}
+          acoes={(fechar) => (
+            <>
+              <Botao
+                papel="seguir"
+                grande
+                icone={Download}
+                ocupado={copia.fase === 'baixando' && 'Baixando'}
+                onClick={confirmarCopia}
+              >
+                {copia.fase === 'falhou' ? 'Tentar de novo' : 'Baixar'}
+              </Botao>
+              <Botao papel="outro" grande disabled={copia.fase === 'baixando'} onClick={fechar}>
+                Agora não
+              </Botao>
+            </>
+          )}
+        />
+      ) : null}
       {comecando && !jovem ? (
         <Suspense fallback={null}>
           <ComecarUmJogo
@@ -541,4 +594,16 @@ export function GaleriaDeJogos({
       ) : null}
     </>
   )
+}
+
+async function baixarJogo(id: string, scope: ReturnType<typeof captureProjectStorageScope>) {
+  const [{ loadSanitizedProjectById }, { downloadProjectAsJSON }] = await Promise.all([
+    import('../../state/projectStore'),
+    import('../../export/download'),
+  ])
+  if (scope !== captureProjectStorageScope()) return
+  const projeto = await loadSanitizedProjectById(id, scope)
+  if (scope !== captureProjectStorageScope()) return
+  if (!projeto) throw new Error('O jogo não foi lido.')
+  downloadProjectAsJSON(projeto)
 }
