@@ -314,6 +314,9 @@ export function QuadroMoldes({ q, v, travado, parado, marks, mudar }: PropsDoCon
     })
     .sort((a, b) => b.fundo - a.fundo)
   const escala = 66 + suave * 46
+  // Os moldes para escolher, todos no mesmo tamanho: o mais comprido e o mais alto cabem inteiros.
+  const cantos = q.moldes.flat()
+  const miniatura = `-2 -2 ${(Math.max(...cantos.map(([x]) => x)) + 1) * 28 + 4} ${(Math.max(...cantos.map(([, y]) => y)) + 1) * 28 + 4}`
   return (
     <div className="flex items-center justify-center gap-5">
       <div className="flex flex-col gap-3" role="group" aria-label="Moldes para escolher">
@@ -349,7 +352,7 @@ export function QuadroMoldes({ q, v, travado, parado, marks, mudar }: PropsDoCon
               }}
             >
               <Numero tamanho={26}>{i + 1}</Numero>
-              <svg width={132} height={92} viewBox="-2 -2 124 88" aria-hidden="true">
+              <svg width={132} height={92} viewBox={miniatura} aria-hidden="true">
                 {m.map(([x, y], k) => (
                   <rect
                     key={`${x}-${y}`}

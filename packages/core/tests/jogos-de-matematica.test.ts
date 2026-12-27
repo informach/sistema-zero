@@ -34,24 +34,34 @@ type Mapa = {
 const json = (caminho: string) => JSON.parse(readFileSync(caminho, 'utf8'))
 const mapaDe = (faixa: string, nivel: string): Mapa =>
   faixa === 'explorador'
-    ? mapaDoExplorador(nivel)
-    : json(resolve(docs, faixa, 'bibliotecas/matematica-olimpica', `mapa-${nivel}.json`))
-/** No Explorador o mapa é a trilha: cada jogo é uma atividade de três rodadas. */
-const mapaDoExplorador = (nivel: string): Mapa => {
-  const trilha = FAISCA_TRAILS.find((t) => t.perfil === 'explorador' && t.level === nivel)
+    ? mapaDaTrilha(faixa, nivel)
+    : {
+        // No Construtor, os jogos do quadro (o arquivo) e, depois deles, os da trilha.
+        jogos: [
+          ...(
+            json(
+              resolve(docs, faixa, 'bibliotecas/matematica-olimpica', `mapa-${nivel}.json`),
+            ) as Mapa
+          ).jogos,
+          ...(faixa === 'construtor' ? mapaDaTrilha(faixa, nivel).jogos : []),
+        ],
+      }
+/** Na trilha, cada jogo é uma atividade de três rodadas. */
+const mapaDaTrilha = (faixa: 'explorador' | 'construtor', nivel: string): Mapa => {
+  const trilha = FAISCA_TRAILS.find((t) => t.perfil === faixa && t.level === nivel)
   return {
     jogos: [...(trilha?.stops ?? [])]
       .sort((a, b) => a.number - b.number)
       .map(({ number, title }) => ({
         numero: number,
         titulo: title,
-        rodadas: [1, 2, 3].map((r) => [{ chave: CHAVE(nivel, number), etapa: r }]),
+        rodadas: [1, 2, 3].map((r) => [{ chave: CHAVE(faixa, nivel, number), etapa: r }]),
       })),
   }
 }
 const NIVEL_NA_CHAVE: Record<string, string> = { basico: 'basic', intermediario: 'intermediate' }
-const CHAVE = (nivel: string, numero: number) =>
-  `mo.explorador.jogo.${NIVEL_NA_CHAVE[nivel] ?? 'advanced'}.${String(numero).padStart(2, '0')}`
+const CHAVE = (faixa: string, nivel: string, numero: number) =>
+  `mo.${faixa}.jogo.${NIVEL_NA_CHAVE[nivel] ?? 'advanced'}.${String(numero).padStart(2, '0')}`
 
 test('os títulos dos jogos são os dos mapas, na ordem', () => {
   for (const faixa of FAIXAS_COM_TREINO)

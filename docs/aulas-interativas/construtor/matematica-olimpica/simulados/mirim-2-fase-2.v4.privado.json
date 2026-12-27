@@ -1,0 +1,205 @@
+{
+  "id": "mirim-2-fase-2",
+  "titulo": "Mirim 2 · 2ª fase",
+  "band": "construtor",
+  "versao": 4,
+  "questoes": 15,
+  "pausas": [5, 10],
+  "items": [
+    {
+      "numero": 1,
+      "tema": "Converter horas, dias e escalas",
+      "aula": 41,
+      "treino": {
+        "nivel": "intermediario",
+        "jogo": 22,
+        "caso": "tempo-e-medidas-2#7"
+      },
+      "prompt": "Uma viagem de navio durou 3 dias e 5 horas. Quantas horas a viagem durou ao todo?",
+      "correctChoice": "C",
+      "answer": "77"
+    },
+    {
+      "numero": 2,
+      "tema": "Trocas na conta de somar e subtrair",
+      "aula": 4,
+      "treino": {
+        "nivel": "intermediario",
+        "jogo": 20,
+        "caso": "mo.construtor.trocas-posicionais.intermediate.1"
+      },
+      "prompt": "A escola juntou 5003 tampinhas e já levou 2748 para a reciclagem. Quantas tampinhas ainda faltam levar?",
+      "correctChoice": "D",
+      "answer": "2255"
+    },
+    {
+      "numero": 3,
+      "tema": "Multiplicar decompondo",
+      "aula": 6,
+      "treino": {
+        "nivel": "basico",
+        "jogo": 20,
+        "caso": "mo.construtor.multiplicar-decompor.basic.3"
+      },
+      "prompt": "No teatro há 23 fileiras com 46 cadeiras em cada uma. Quantas cadeiras há no teatro?",
+      "correctChoice": "E",
+      "answer": "1058"
+    },
+    {
+      "numero": 4,
+      "tema": "A unidade de medida importa",
+      "aula": 36,
+      "treino": {
+        "nivel": "intermediario",
+        "jogo": 24,
+        "caso": "tempo-e-medidas-5#1"
+      },
+      "prompt": "Uma saca com 5 kg de arroz vai ser dividida em pacotes de 250 g. Quantos pacotes dá para encher?",
+      "correctChoice": "A",
+      "answer": "20"
+    },
+    {
+      "numero": 5,
+      "tema": "Escolher a operação e conferir",
+      "aula": 9,
+      "treino": {
+        "nivel": "intermediario",
+        "jogo": 27,
+        "caso": "mo.construtor.jogo.intermediate.27#3"
+      },
+      "prompt": "O álbum tem 240 figurinhas. Debinha já colou 96. Cada pacote traz 6 figurinhas, e nenhuma sai repetida. Quantos pacotes faltam para completar o álbum?",
+      "correctChoice": "B",
+      "answer": "24"
+    },
+    {
+      "numero": 6,
+      "tema": "Pistas e um contraexemplo",
+      "aula": 40,
+      "treino": {
+        "nivel": "avancado",
+        "jogo": 25,
+        "caso": "mo.construtor.area.advanced.1"
+      },
+      "prompt": "Dedé disse: “Todo número de dois algarismos cujos algarismos somam 9 é ímpar.” Qual é o menor número que mostra que ele errou?",
+      "correctChoice": "B",
+      "answer": "18"
+    },
+    {
+      "numero": 7,
+      "tema": "O número escondido no código",
+      "aula": 14,
+      "treino": {
+        "nivel": "intermediario",
+        "jogo": 3,
+        "caso": "balancas-5#6"
+      },
+      "prompt": "Figuras iguais valem números iguais. Olhe as três contas. Quanto vale o sol?",
+      "correctChoice": "E",
+      "answer": "8"
+    },
+    {
+      "numero": 8,
+      "tema": "Quanto a temperatura mudou no dia",
+      "aula": 44,
+      "treino": {
+        "nivel": "avancado",
+        "jogo": 39,
+        "caso": "mo.construtor.jogo.advanced.39#3"
+      },
+      "prompt": "Na quinta, a temperatura mudou o dobro do que mudou na terça. Qual foi a temperatura máxima da quinta?",
+      "correctChoice": "C",
+      "answer": "23 °C"
+    },
+    {
+      "numero": 9,
+      "tema": "Frações equivalentes na reta",
+      "aula": 17,
+      "treino": {
+        "nivel": "basico",
+        "jogo": 28,
+        "caso": "mo.construtor.jogo.basic.28#1"
+      },
+      "prompt": "A reta de 0 a 1 está dividida em 12 partes iguais. Contando a partir do 0, em qual tracinho fica o ¾?",
+      "correctChoice": "E",
+      "answer": "9"
+    },
+    {
+      "numero": 10,
+      "tema": "Partilha com o dobro, em barras",
+      "aula": 24,
+      "treino": {
+        "nivel": "intermediario",
+        "jogo": 3,
+        "caso": "mo.construtor.igualdade.intermediate.2"
+      },
+      "prompt": "Debinha, Dedé e Helena dividiram 140 figurinhas. Dedé ficou com o dobro de Debinha. Helena ficou com 20 a mais que Dedé. Quantas ficaram com Helena?",
+      "correctChoice": "A",
+      "answer": "68"
+    },
+    {
+      "numero": 11,
+      "tema": "O que se conserva ao girar e espelhar",
+      "aula": 33,
+      "treino": {
+        "nivel": "intermediario",
+        "jogo": 12,
+        "caso": "orientacao-espacial-3#7"
+      },
+      "prompt": "O cartão mostra 1986 com algarismos de relógio digital. Debinha gira o cartão meia volta. O traço do 1 continua valendo 1. Que número ela lê?",
+      "correctChoice": "D",
+      "answer": "9861"
+    },
+    {
+      "numero": 12,
+      "tema": "Porcentagem de uma base que muda",
+      "aula": 23,
+      "treino": {
+        "nivel": "intermediario",
+        "jogo": 25,
+        "caso": "mo.construtor.porcentagem.intermediate.3"
+      },
+      "prompt": "Uma camiseta custava 80 reais. O preço subiu 25%. Depois, na promoção, baixou 25% do preço novo. Quanto ela custa agora?",
+      "correctChoice": "C",
+      "answer": "75"
+    },
+    {
+      "numero": 13,
+      "tema": "O bloco escondido: menos cubos para duas vistas",
+      "aula": 35,
+      "treino": {
+        "nivel": "avancado",
+        "jogo": 10,
+        "caso": "mo.construtor.cubos.advanced.1"
+      },
+      "prompt": "Veja as torres de frente e de lado. Elas começam no chão, sem espaços entre os cubos. Qual é o menor número de cubos possível?",
+      "correctChoice": "A",
+      "answer": "7"
+    },
+    {
+      "numero": 14,
+      "tema": "Caminhos que evitam uma esquina",
+      "aula": 29,
+      "treino": {
+        "nivel": "intermediario",
+        "jogo": 7,
+        "caso": "mo.construtor.caminhos.intermediate.1"
+      },
+      "prompt": "Andando só para a direita ou para cima pelas ruas, sem passar pela esquina fechada, quantos caminhos diferentes levam da casa à escola?",
+      "correctChoice": "B",
+      "answer": "11"
+    },
+    {
+      "numero": 15,
+      "tema": "Pior caso com duas exigências",
+      "aula": 10,
+      "treino": {
+        "nivel": "intermediario",
+        "jogo": 19,
+        "caso": "mo.construtor.gavetas.intermediate.4"
+      },
+      "prompt": "Na caixa há 7 bolas vermelhas, 4 azuis e 3 verdes. Sem olhar, quantas bolas preciso tirar para ter certeza de pegar 2 vermelhas e 1 azul?",
+      "correctChoice": "D",
+      "answer": "11"
+    }
+  ]
+}

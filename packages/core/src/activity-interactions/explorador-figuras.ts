@@ -5,6 +5,7 @@ import { ARQUITETO_DESENHOS_CANGURU_C } from './explorador-desenhos-arquiteto-ca
 import { ARQUITETO_DESENHOS_FASE1 } from './explorador-desenhos-arquiteto-fase1'
 import { ARQUITETO_DESENHOS_FASE2 } from './explorador-desenhos-arquiteto-fase2'
 import { EXPLORADOR_DESENHOS_CANGURU } from './explorador-desenhos-canguru'
+import { CONSTRUTOR_DESENHOS_ANO } from './explorador-desenhos-construtor-ano'
 import { CONSTRUTOR_DESENHOS_CANGURU_E } from './explorador-desenhos-construtor-canguru-e'
 import { CONSTRUTOR_DESENHOS_CANGURU_P } from './explorador-desenhos-construtor-canguru-p'
 import { CONSTRUTOR_DESENHOS_FASE1 } from './explorador-desenhos-construtor-fase1'
@@ -38,6 +39,7 @@ export const EXPLORADOR_DESENHOS = [
   ...CONSTRUTOR_DESENHOS_FASE2,
   ...CONSTRUTOR_DESENHOS_CANGURU_P,
   ...CONSTRUTOR_DESENHOS_CANGURU_E,
+  ...CONSTRUTOR_DESENHOS_ANO,
   ...INVENTOR_DESENHOS_FASE1,
   ...INVENTOR_DESENHOS_FASE2,
   ...INVENTOR_DESENHOS_CANGURU_E,

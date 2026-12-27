@@ -1,8 +1,9 @@
 'use client'
 
 import type { CSSProperties, ReactNode } from 'react'
-import { useCallback, useState } from 'react'
+import { useCallback, useContext, useState } from 'react'
 import { cn } from '../../../../lib/cn'
+import { FormatoDoPalco } from '../formato-do-palco'
 import { BALOO, COR, NUNITO, Quadro } from './m1-pecas'
 
 /**
@@ -22,6 +23,8 @@ import { BALOO, COR, NUNITO, Quadro } from './m1-pecas'
 
 export const AULA_LARGURA = 1152
 export const AULA_ALTURA = 552
+/** A altura da faixa do plano, no alto do quadro. */
+const FAIXA_DO_PLANO = 58
 
 // ── Tema ───────────────────────────────────────────────────────────────────────────────────
 export type TemaAula = Readonly<{
@@ -191,6 +194,7 @@ export function QuadroAula<P extends KitJogadaTela>({
   passo,
   onPlay,
   onDecide,
+  medidas: pedidas,
   children,
 }: Readonly<{
   config: KitConfigTela
@@ -200,8 +204,15 @@ export function QuadroAula<P extends KitJogadaTela>({
   passo: number
   onPlay: (play: P) => void
   onDecide?: (play: P) => void
+  /** O tamanho do quadro que se arruma para o palco da biblioteca; ele mostra os passos por conta dele. */
+  medidas?: Readonly<{ largura: number; altura: number }>
   children: ReactNode
 }>) {
+  const naAula = useContext(FormatoDoPalco) === 'aula'
+  // Na biblioteca o palco é baixo: sem a faixa do plano, o quadro fica maior.
+  const corte = config.plano && !naAula && !pedidas ? FAIXA_DO_PLANO : 0
+  const semPlano = Boolean(pedidas) || !naAula
+  const medidas = pedidas ?? { largura: AULA_LARGURA, altura: AULA_ALTURA - corte }
   const tema = temaAula(config.tema)
   const decide = onDecide ?? onPlay
   const previsao = config.previsao
@@ -220,78 +231,91 @@ export function QuadroAula<P extends KitJogadaTela>({
     Boolean(situacao) && !prevendo && (marks.has('situacao') || play.situacaoMetodo != null)
   return (
     <div style={varsTema(tema)}>
-      <Quadro largura={AULA_LARGURA} altura={AULA_ALTURA} fundo={tema.board} borda={false}>
+      {/* No palco da biblioteca, mais largo que o quadro, ele fica no meio. */}
+      <Quadro
+        largura={medidas.largura}
+        altura={medidas.altura}
+        fundo={tema.board}
+        borda={false}
+        className="mx-auto"
+      >
         <div
           aria-hidden="true"
           className="pointer-events-none absolute inset-0"
           style={{ borderRadius: 28, boxShadow: `inset 0 0 0 3px ${tema.edge}`, zIndex: 60 }}
         />
-        {config.plano ? (
-          <PlanoAula
-            passos={config.plano}
-            passo={disabled ? config.plano.length : passo}
-            tema={tema}
-          />
-        ) : null}
-        {prevista !== undefined ? <SeloPrevisao texto={prevista} tema={tema} /> : null}
-        {children}
-        {prevendo && previsao ? (
-          <PrevisaoAula
-            previsao={previsao}
-            tema={tema}
-            onEscolher={(indice) => onPlay({ ...play, previsao: indice })}
-          />
-        ) : null}
-        {porqueAberto && porque ? (
-          <PorqueAula
-            porque={porque}
-            escolha={play.porque ?? null}
-            marks={marks}
-            passou={disabled}
-            prevista={prevista}
-            tema={tema}
-            onEscolher={(indice) => decide({ ...play, porque: indice })}
-          />
-        ) : null}
-        {revisaoAberta && revisao ? (
-          <RevisaoAula
-            revisao={revisao}
-            linha={play.revisaoLinha ?? null}
-            correcao={play.revisaoCorrecao ?? null}
-            marks={marks}
-            passou={disabled}
-            prevista={prevista}
-            tema={tema}
-            onLinha={(indice) => decide({ ...play, revisaoLinha: indice, revisaoCorrecao: null })}
-            onCorrecao={(indice) => decide({ ...play, revisaoCorrecao: indice })}
-          />
-        ) : null}
-        {fronteiraAberta && fronteira ? (
-          <FronteiraAula
-            fronteira={fronteira}
-            caso={play.fronteiraCaso ?? null}
-            condicao={play.fronteiraCondicao ?? null}
-            marks={marks}
-            passou={disabled}
-            prevista={prevista}
-            tema={tema}
-            onCaso={(indice) => decide({ ...play, fronteiraCaso: indice, fronteiraCondicao: null })}
-            onCondicao={(indice) => decide({ ...play, fronteiraCondicao: indice })}
-          />
-        ) : null}
-        {situacaoAberta && situacao ? (
-          <SituacaoAula
-            situacao={situacao}
-            metodo={play.situacaoMetodo ?? null}
-            razao={play.situacaoRazao ?? null}
-            marks={marks}
-            passou={disabled}
-            prevista={prevista}
-            tema={tema}
-            onMetodo={(indice) => decide({ ...play, situacaoMetodo: indice, situacaoRazao: null })}
-            onRazao={(indice) => decide({ ...play, situacaoRazao: indice })}
-          />
-        ) : null}
+        <div className="absolute inset-x-0 bottom-0" style={{ top: -corte }}>
+          {config.plano && !semPlano ? (
+            <PlanoAula
+              passos={config.plano}
+              passo={disabled ? config.plano.length : passo}
+              tema={tema}
+            />
+          ) : null}
+          {prevista !== undefined ? <SeloPrevisao texto={prevista} tema={tema} /> : null}
+          {children}
+          {prevendo && previsao ? (
+            <PrevisaoAula
+              previsao={previsao}
+              tema={tema}
+              onEscolher={(indice) => onPlay({ ...play, previsao: indice })}
+            />
+          ) : null}
+          {porqueAberto && porque ? (
+            <PorqueAula
+              porque={porque}
+              escolha={play.porque ?? null}
+              marks={marks}
+              passou={disabled}
+              prevista={prevista}
+              tema={tema}
+              onEscolher={(indice) => decide({ ...play, porque: indice })}
+            />
+          ) : null}
+          {revisaoAberta && revisao ? (
+            <RevisaoAula
+              revisao={revisao}
+              linha={play.revisaoLinha ?? null}
+              correcao={play.revisaoCorrecao ?? null}
+              marks={marks}
+              passou={disabled}
+              prevista={prevista}
+              tema={tema}
+              onLinha={(indice) => decide({ ...play, revisaoLinha: indice, revisaoCorrecao: null })}
+              onCorrecao={(indice) => decide({ ...play, revisaoCorrecao: indice })}
+            />
+          ) : null}
+          {fronteiraAberta && fronteira ? (
+            <FronteiraAula
+              fronteira={fronteira}
+              caso={play.fronteiraCaso ?? null}
+              condicao={play.fronteiraCondicao ?? null}
+              marks={marks}
+              passou={disabled}
+              prevista={prevista}
+              tema={tema}
+              onCaso={(indice) =>
+                decide({ ...play, fronteiraCaso: indice, fronteiraCondicao: null })
+              }
+              onCondicao={(indice) => decide({ ...play, fronteiraCondicao: indice })}
+            />
+          ) : null}
+          {situacaoAberta && situacao ? (
+            <SituacaoAula
+              situacao={situacao}
+              metodo={play.situacaoMetodo ?? null}
+              razao={play.situacaoRazao ?? null}
+              marks={marks}
+              passou={disabled}
+              prevista={prevista}
+              tema={tema}
+              onMetodo={(indice) =>
+                decide({ ...play, situacaoMetodo: indice, situacaoRazao: null })
+              }
+              onRazao={(indice) => decide({ ...play, situacaoRazao: indice })}
+            />
+          ) : null}
+        </div>
       </Quadro>
     </div>
   )
@@ -309,6 +333,48 @@ const CHECK = (tamanho: number) => (
     />
   </svg>
 )
+
+/** O número de um passo: feito em verde, o de agora em amarelo. */
+function Bolinha({ i, passo, tema }: Readonly<{ i: number; passo: number; tema: TemaAula }>) {
+  const feito = i < passo
+  const agora = i === passo
+  return (
+    <span
+      className="grid shrink-0 place-items-center"
+      style={{
+        ...BALOO,
+        width: 32,
+        height: 32,
+        borderRadius: '50%',
+        fontSize: 18,
+        background: feito ? COR.verde : agora ? '#e8a317' : tema.edge,
+        color: feito ? '#fff' : agora ? '#3a2600' : tema.deep,
+      }}
+    >
+      {feito ? CHECK(18) : i + 1}
+    </span>
+  )
+}
+
+/** Os passos só com os números, para o quadro da biblioteca, que não tem a faixa do plano. */
+export function PassosDoPlano({
+  passos,
+  passo,
+  tema,
+}: Readonly<{ passos: readonly string[]; passo: number; tema: TemaAula }>) {
+  const agora = passos[passo]
+  return (
+    <span
+      role="img"
+      aria-label={agora ? `Passo ${passo + 1} de ${passos.length}: ${agora}` : 'Passos feitos'}
+      className="flex shrink-0 gap-1.5"
+    >
+      {passos.map((texto, i) => (
+        <Bolinha key={texto} i={i} passo={passo} tema={tema} />
+      ))}
+    </span>
+  )
+}
 
 /** O plano curto (2 a 4 passos) no alto do quadro: feitos em verde, o atual em amarelo. */
 export function PlanoAula({
@@ -370,20 +436,7 @@ export function PlanoAula({
               color: feito ? COR.verdeEscuro : COR.tinta,
             }}
           >
-            <span
-              className="grid place-items-center"
-              style={{
-                ...BALOO,
-                width: 32,
-                height: 32,
-                borderRadius: '50%',
-                fontSize: 18,
-                background: feito ? COR.verde : agora ? '#e8a317' : tema.edge,
-                color: feito ? '#fff' : agora ? '#3a2600' : tema.deep,
-              }}
-            >
-              {feito ? CHECK(18) : i + 1}
-            </span>
+            <Bolinha i={i} passo={passo} tema={tema} />
             {texto}
           </span>
         )

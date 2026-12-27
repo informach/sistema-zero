@@ -10,6 +10,7 @@ import {
   vilaEmSilencio,
 } from '@sistemazero/member-shell/components/activity-library/games/vila/preferencias'
 import { EsperaDaFaixa } from '@sistemazero/member-shell/components/estados/estados-da-faixa'
+import { Botao, Janela } from '@sistemazero/member-shell/components/kids'
 import { useLearningEntry } from '@sistemazero/member-shell/components/learning-entry'
 import { useRouter } from 'next/navigation'
 import { useEffect, useMemo, useState } from 'react'
@@ -17,7 +18,7 @@ import Link from '@/components/kids/learning-link'
 import { vilaNumber } from '../explorador/vila-progress'
 import { enderecoDaAtividade } from '../explorador/volta-ao-mapa'
 import { adultoDaVila } from './adulto-da-vila'
-import { AdultoDoMapa } from './adulto-do-mapa'
+import { AdultoDoMapa, type TextoDoAdulto } from './adulto-do-mapa'
 import { BibliotecaComMapa, nomeDoMapa } from './biblioteca-com-mapa'
 import { type Missao, useEstrelas } from './estrelas'
 import type { DaBiblioteca } from './mapa-das-missoes'
@@ -85,12 +86,56 @@ export function MapaDaVila({
         }}
       />
       {adulto ? (
-        <AdultoDoMapa
+        <OrientacoesDaVila
+          key={tier}
+          tier={tier}
           biblioteca={nomeDoMapa('financas', 'explorador', tier)}
-          texto={adultoDaVila(tier)}
           onFechar={() => setAdulto(false)}
         />
       ) : null}
     </>
+  )
+}
+
+function OrientacoesDaVila({
+  tier,
+  biblioteca,
+  onFechar,
+}: {
+  tier: VilaTier
+  biblioteca: string
+  onFechar: () => void
+}) {
+  const [texto, mostrar] = useState<TextoDoAdulto | 'falhou' | null>(null)
+  useEffect(() => {
+    if (texto !== null) return
+    let ativo = true
+    void adultoDaVila(tier).then(
+      (lido) => {
+        if (ativo) mostrar(lido)
+      },
+      () => {
+        if (ativo) mostrar('falhou')
+      },
+    )
+    return () => {
+      ativo = false
+    }
+  }, [tier, texto])
+  if (texto && texto !== 'falhou')
+    return <AdultoDoMapa texto={texto} biblioteca={biblioteca} onFechar={onFechar} />
+  return (
+    <Janela titulo="Para o adulto" ouvir={null} onFechar={onFechar}>
+      {texto === 'falhou' ? (
+        <>
+          <p>Não deu para abrir as orientações.</p>
+          <Botao papel="seguir" onClick={() => mostrar(null)}>
+            Tentar de novo
+          </Botao>
+        </>
+      ) : (
+        <p role="status">Abrindo as orientações…</p>
+      )}
+    </Janela>
   )
 }

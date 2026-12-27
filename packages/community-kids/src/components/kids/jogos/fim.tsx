@@ -169,10 +169,7 @@ export function FimDoJogoDaTrilha({
         </Palco>
       </TelaDoJogo>
       {adulto ? (
-        <JanelaDoAdulto
-          faixa={jogo.parada?.trail.perfil === 'explorador' ? 'explorador' : 'faisca'}
-          onFechar={() => setAdulto(false)}
-        >
+        <JanelaDoAdulto faixa={jogo.faixa} onFechar={() => setAdulto(false)}>
           <AdultoDoJogo content={content} mecanica={mecanica} feitas={content.steps.length} />
         </JanelaDoAdulto>
       ) : null}

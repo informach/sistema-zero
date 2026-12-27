@@ -15,8 +15,15 @@ import {
   valorNaLacuna,
 } from '@sistemazero/core/activity-games'
 import { AULAS_CONSTRUTOR_ANO } from '@sistemazero/core/activity-games/aulas-construtor-ano'
+import { CONSTRUTOR_ANO_AVANCADO_ACTIVITIES } from '@sistemazero/core/activity-games/catalog-construtor-ano-avancado'
+import { CONSTRUTOR_ANO_BASICO_ACTIVITIES } from '@sistemazero/core/activity-games/catalog-construtor-ano-basico'
+import { CONSTRUTOR_ANO_INTERMEDIARIO_ACTIVITIES } from '@sistemazero/core/activity-games/catalog-construtor-ano-intermediario'
 import { evaluateFaiscaGame } from '@sistemazero/core/activity-games/evaluate'
 import { FaiscaGameFields } from '../../src/components/activity-library/games/faisca-game-fields'
+import {
+  type Formato,
+  FormatoDoPalco,
+} from '../../src/components/activity-library/games/formato-do-palco'
 
 if (typeof document === 'undefined') GlobalRegistrator.register()
 ;(globalThis as Record<string, unknown>).IS_REACT_ACT_ENVIRONMENT = true
@@ -24,7 +31,12 @@ const { act } = await import('react')
 const { createRoot } = await import('react-dom/client')
 
 type DoAno = Extract<FaiscaGameConfig, { mechanic: 'aula_con_ano' }>
-type Rodada = Readonly<{ nome: string; config: FaiscaGameConfig; solution: FaiscaGameSolution }>
+type Rodada = Readonly<{
+  nome: string
+  config: FaiscaGameConfig
+  solution: FaiscaGameSolution
+  formato?: Formato
+}>
 
 const RODADAS: Rodada[] = Object.entries(AULAS_CONSTRUTOR_ANO).flatMap(([aula, momentos]) =>
   momentos.flatMap((m, i) =>
@@ -34,12 +46,35 @@ const RODADAS: Rodada[] = Object.entries(AULAS_CONSTRUTOR_ANO).flatMap(([aula, m
   ),
 )
 
+/** Os jogos das bibliotecas, no desenho do palco deitado e, uma rodada sim e outra não, no em pé. */
+const DAS_BIBLIOTECAS = Object.entries({
+  básico: CONSTRUTOR_ANO_BASICO_ACTIVITIES,
+  intermediário: CONSTRUTOR_ANO_INTERMEDIARIO_ACTIVITIES,
+  avançado: CONSTRUTOR_ANO_AVANCADO_ACTIVITIES,
+}).map(([nivel, jogos]) => ({
+  nivel,
+  rodadas: jogos.flatMap((jogo) =>
+    jogo.rounds.flatMap(({ config, solution }, i): Rodada[] =>
+      config.mechanic === 'aula_con_ano'
+        ? [
+            {
+              nome: `${nivel} ${jogo.number}.${i + 1}`,
+              config,
+              solution,
+              formato: i % 2 ? 'emPe' : 'deitado',
+            },
+          ]
+        : [],
+    ),
+  ),
+}))
+
 const CARTAS = '[aria-label="Respostas"]'
 const NUMERO = '[aria-label="Escolha o número"]'
 const TECLADO = '[aria-label="Teclado de números"]'
 
 /** Monta a rodada e joga só com toques, pelos nomes que o leitor de tela diz. */
-async function jogar({ nome, config, solution }: Rodada) {
+async function jogar({ nome, config, solution, formato = 'aula' }: Rodada) {
   if (config.mechanic !== 'aula_con_ano' || solution.mechanic !== 'aula_con_ano')
     throw new Error(`${nome}: outra mecânica`)
   const c = config as DoAno
@@ -69,16 +104,18 @@ async function jogar({ nome, config, solution }: Rodada) {
       render()
     }
     root.render(
-      <FaiscaGameFields
-        id="con"
-        config={config}
-        state={state}
-        disabled={false}
-        marks={marks}
-        onChange={mudou}
-        onDecide={decidiu}
-        onSay={() => {}}
-      />,
+      <FormatoDoPalco.Provider value={formato}>
+        <FaiscaGameFields
+          id="con"
+          config={config}
+          state={state}
+          disabled={false}
+          marks={marks}
+          onChange={mudou}
+          onDecide={decidiu}
+          onSay={() => {}}
+        />
+      </FormatoDoPalco.Provider>,
     )
   }
   await act(async () => render())
@@ -342,7 +379,10 @@ async function jogar({ nome, config, solution }: Rodada) {
       for (const i of alvo.valores) await toque(`Balão ${i + 1}, vermelho`)
       break
     case 'vezes':
-      await vezes(alvo.valores[0] ?? 0, `Juntar mais uma ${q.nome}`)
+      await vezes(
+        alvo.valores[0] ?? 0,
+        `Juntar mais ${q.nome.endsWith('o') ? 'um' : 'uma'} ${q.nome}`,
+      )
       break
     case 'ano':
       // Os quadros do Explorador já jogam só com toques em `aula-exp-ano-dom.fixture.tsx`.
@@ -402,6 +442,15 @@ for (const [de, ate] of [
     })
     const erros: string[] = []
     for (const r of daqui)
+      await jogar(r).catch((e: unknown) => erros.push(e instanceof Error ? e.message : String(e)))
+    expect(erros).toEqual([])
+  }, 60_000)
+
+for (const { nivel, rodadas } of DAS_BIBLIOTECAS)
+  test(`os jogos da biblioteca do ${nivel} jogam só com toques`, async () => {
+    expect(rodadas.length).toBeGreaterThanOrEqual(36)
+    const erros: string[] = []
+    for (const r of rodadas)
       await jogar(r).catch((e: unknown) => erros.push(e instanceof Error ? e.message : String(e)))
     expect(erros).toEqual([])
   }, 60_000)

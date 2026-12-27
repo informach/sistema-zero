@@ -1,10 +1,9 @@
-import {
-  ActivityAttemptCardSchema,
-  type ActivityPlayerView,
-  ActivityPlayerViewSchema,
-  LearnerLibraryAccessSchema,
-  type RecordActivityInteractionCommand,
+import type {
+  ActivityPlayerView,
+  RecordActivityInteractionCommand,
 } from '@sistemazero/core/activity-attempts'
+import { ActivityAttemptCardSchema } from '@sistemazero/core/activity-attempts/card'
+import { LearnerLibraryAccessSchema } from '@sistemazero/core/activity-attempts/catalogue-page'
 import {
   ActivityRequestError,
   createActivityPlayerApi,
@@ -329,6 +328,7 @@ export async function conectar(
         }),
       })
       if (!changed.ok) throw Error()
+      const { ActivityPlayerViewSchema } = await import('@sistemazero/core/activity-attempts')
       view = ActivityPlayerViewSchema.parse(await changed.json())
       validate(view, item)
       if (view.attempt.variantId !== variant.id) throw Error()

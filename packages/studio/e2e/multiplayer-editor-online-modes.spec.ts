@@ -431,8 +431,12 @@ for (const [engineIndex, engine] of ENGINES.entries()) {
       own.every((sample) => sample.turn === slots[0]),
       detail,
     ).toBe(true)
-    const ending = own.filter((sample) => sample.t >= own.at(-1)!.t - 500)
-    expect(ending[0]!.x - ending.at(-1)!.x, detail).toBeGreaterThan(walked * 0.05)
+    // Medir o meio segundo inteiro. No WebKit 3D, a primeira amostra depois do corte
+    // pode chegar já no último quadro da vez. Usar a última no corte ou antes dele,
+    // sempre depois da troca de seta e ainda na própria vez.
+    const last = own.at(-1)!
+    const first = own.reduce((prior, sample) => (sample.t <= last.t - 500 ? sample : prior))
+    expect(first.x - last.x, detail).toBeGreaterThan(walked * 0.05)
     // A vez passou com a seta apertada: na vez da outra pessoa o personagem para. As amostras do
     // primeiro meio segundo ficam de fora (a tela mostra a vez nova com o atraso da rede).
     const handedOver = returning.slice(handover)

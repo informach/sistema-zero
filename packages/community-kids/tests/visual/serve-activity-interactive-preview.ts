@@ -1,11 +1,16 @@
 import { randomUUID } from 'node:crypto'
+import { readFileSync } from 'node:fs'
 import { createRequire } from 'node:module'
 import { resolve } from 'node:path'
 import {
   type ActivityPlayerView,
   RecordActivityInteractionCommandSchema,
 } from '@sistemazero/core/activity-attempts'
-import { FAISCA_TRAILS } from '@sistemazero/core/activity-games'
+import {
+  createFaiscaGameState,
+  FAISCA_TRAILS,
+  jogadaCertaDoCon,
+} from '@sistemazero/core/activity-games'
 import { createFaiscaFinancasAvancadoManifest } from '@sistemazero/core/activity-games/catalog-decisoes'
 import { createFaiscaFinancasIntermediarioManifest } from '@sistemazero/core/activity-games/catalog-planejamento'
 import {
@@ -28,7 +33,10 @@ import {
   diagnoseActivityDraft,
   toLearnerActivityContent,
 } from '@sistemazero/core/activity-library'
-import { materializeActivityManifestContent } from '@sistemazero/core/activity-manifests'
+import {
+  ActivityManifestSchema,
+  materializeActivityManifestContent,
+} from '@sistemazero/core/activity-manifests'
 import tailwind from '@tailwindcss/postcss'
 import {
   manifestoDoSimulado,
@@ -81,6 +89,9 @@ const sessions = new Map<
 // direto na rodada 3 (o cartão).
 // Os 32 jogos do Explorador Básico: `&perfil=explorador` (`?jogo=1` a `?jogo=32`); os do
 // Intermediário: `&perfil=explorador&nivel=intermediario`; Avançado: `&perfil=explorador&nivel=avancado`.
+// Os 14 jogos do conteúdo do ano do Construtor, nos três níveis: `&perfil=construtor` (`?jogo=26` a
+// `?jogo=39`), da última parte de importação de cada biblioteca. `&etapa=quadro|registro|cartas` abre
+// a rodada já nessa etapa, com o que vem antes dela pronto.
 /** O manifesto do Explorador, enquanto os jogos chegam (sem nenhum, o manifesto não fecha). */
 function exploradorManifest(criar: () => ReturnType<typeof createExploradorBasicoManifest>) {
   try {
@@ -89,6 +100,50 @@ function exploradorManifest(criar: () => ReturnType<typeof createExploradorBasic
     return null
   }
 }
+/** A jogada do Construtor até a etapa pedida, já guardada, para ver o teclado e as cartas do fim. */
+function naEtapa(
+  etapa: string | null,
+  stepId: string,
+  definitions: ReadonlyMap<string, ActivityInteractionDefinition>,
+): NonNullable<ActivityPlayerView['interactions']> {
+  const definition = definitions.get(stepId)
+  if (!etapa || definition?.kind !== 'faisca_game') return []
+  const { config, solution } = definition
+  if (config.mechanic !== 'aula_con_ano' || solution.mechanic !== 'aula_con_ano') return []
+  const certa = jogadaCertaDoCon(config, solution)
+  const inicio = createFaiscaGameState(config)
+  if (!certa || inicio.play.mechanic !== 'aula_con_ano') return []
+  const state = {
+    ...inicio,
+    play: {
+      ...inicio.play,
+      antes: certa.antes,
+      valores: etapa === 'quadro' ? inicio.play.valores : certa.valores,
+      registro: etapa === 'cartas' ? certa.registro : inicio.play.registro,
+    },
+  }
+  return [
+    {
+      stepId,
+      state,
+      withSupport: false,
+      recordedAt: new Date().toISOString(),
+      ...evaluateActivityInteraction(definition, state),
+    },
+  ]
+}
+const construtorManifest = (parte: string) =>
+  ActivityManifestSchema.parse(
+    JSON.parse(
+      readFileSync(
+        resolve(
+          workspace,
+          `docs/aulas-interativas/construtor/bibliotecas/matematica-olimpica/importacao/matematica-construtor-${parte}.json`,
+        ),
+        'utf8',
+      ),
+    ),
+  )
 const faiscaManifests = {
   basico: createFaiscaBasicoManifest(),
   intermediario: createFaiscaIntermediarioManifest(),
@@ -96,18 +151,18 @@ const faiscaManifests = {
   explorador: exploradorManifest(createExploradorBasicoManifest),
   'explorador-intermediario': exploradorManifest(createExploradorIntermediarioManifest),
   'explorador-avancado': exploradorManifest(createExploradorAvancadoManifest),
+  construtor: construtorManifest('basico-05'),
+  'construtor-intermediario': construtorManifest('intermediario-06'),
+  'construtor-avancado': construtorManifest('avancado-04'),
   'financas-basico': createFaiscaFinancasBasicoManifest(),
   'financas-avancado': createFaiscaFinancasAvancadoManifest(),
   'financas-intermediario': createFaiscaFinancasIntermediarioManifest(),
 }
 const nivelDa = (url: URL): keyof typeof faiscaManifests => {
   const nivel = url.searchParams.get('nivel')
-  if (url.searchParams.get('perfil') === 'explorador')
-    return nivel === 'intermediario'
-      ? 'explorador-intermediario'
-      : nivel === 'avancado'
-        ? 'explorador-avancado'
-        : 'explorador'
+  const perfil = url.searchParams.get('perfil')
+  if (perfil === 'explorador' || perfil === 'construtor')
+    return nivel === 'intermediario' || nivel === 'avancado' ? `${perfil}-${nivel}` : perfil
   return nivel === 'intermediario' ||
     nivel === 'avancado' ||
     nivel === 'financas-basico' ||
@@ -117,28 +172,21 @@ const nivelDa = (url: URL): keyof typeof faiscaManifests => {
     : 'basico'
 }
 /** A trilha pública de cada chave da prévia (`explorador` é o Básico do perfil Explorador). */
-const trilhaDa = (nivel: keyof typeof faiscaManifests) =>
-  FAISCA_TRAILS.find((trail) =>
-    nivel === 'explorador'
-      ? trail.perfil === 'explorador' && trail.level === 'basico'
-      : nivel === 'explorador-intermediario'
-        ? trail.perfil === 'explorador' && trail.level === 'intermediario'
-        : nivel === 'explorador-avancado'
-          ? trail.perfil === 'explorador' && trail.level === 'avancado'
-          : trail.perfil === 'faisca' && trail.level === nivel,
-  )
+const DO_PERFIL = /^(explorador|construtor)(?:-(.+))?$/
+const trilhaDa = (nivel: keyof typeof faiscaManifests) => {
+  const [, perfil = 'faisca', deQual = perfil === 'faisca' ? nivel : 'basico'] =
+    DO_PERFIL.exec(nivel) ?? []
+  return FAISCA_TRAILS.find((trail) => trail.perfil === perfil && trail.level === deQual)
+}
 const paradasDo = (nivel: keyof typeof faiscaManifests) => trilhaDa(nivel)?.stops.length ?? 13
 function faiscaPublication(number: number, nivel: keyof typeof faiscaManifests = 'basico') {
   const faiscaManifest = faiscaManifests[nivel]
   if (faiscaManifest?.kind !== 'library') return null
   // Pela chave (`….NN`): no Explorador, os jogos podem chegar fora de ordem.
   const suffix = `.${String(number).padStart(2, '0')}`
-  const entry =
-    nivel === 'explorador' ||
-    nivel === 'explorador-intermediario' ||
-    nivel === 'explorador-avancado'
-      ? faiscaManifest.activities.find((item) => item.key.endsWith(suffix))
-      : faiscaManifest.activities[number - 1]
+  const entry = DO_PERFIL.test(nivel)
+    ? faiscaManifest.activities.find((item) => item.key.endsWith(suffix))
+    : faiscaManifest.activities[number - 1]
   if (!entry) return null
   const diagnosis = diagnoseActivityDraft(
     materializeActivityManifestContent(entry.content, () => randomUUID()),
@@ -164,8 +212,9 @@ function trilhaDoNivel(nivel: keyof typeof faiscaManifests) {
       : manifest?.kind === 'library'
         ? manifest.activities.length
         : 0
+  const primeiro = trilhaDa(nivel)?.stops[0]?.number ?? 1
   return Array.from({ length: total }, (_, index) => {
-    const item = faiscaPublication(index + 1, nivel)
+    const item = faiscaPublication(primeiro + index, nivel)
     return {
       activityId: `9b000000-0000-4000-8000-${String(index + 1).padStart(12, '0')}`,
       revisionId: '9e000000-0000-4000-8000-000000000001',
@@ -197,7 +246,7 @@ let ultimoNivel: keyof typeof faiscaManifests = 'basico'
 // O Simulado do Explorador (`?simulado=mirim-1-fase-1`, também `mirim-1-fase-2` e
 // `adaptado-canguru-p` quando o `.v2.json` existir) e o do Construtor
 // (`?simulado=construtor/mirim-2-fase-1`, `construtor/mirim-2-fase-2`, `construtor/canguru-p` e
-// `construtor/adaptado-canguru-e` quando o `.v2.json` existir; `construtor/exemplo` é a prova
+// `construtor/adaptado-canguru-e`, na versão vigente do `composicao.json`; `construtor/exemplo` é a prova
 // pequena dos testes, com escolha e número) e o do Inventor (`?simulado=inventor/obmep-1-fase-1`,
 // `inventor/obmep-1-fase-2`, `inventor/canguru-e` e `inventor/adaptado-canguru-b` quando o
 // `.v2.json` existir; `inventor/exemplo` é a prova pequena dos testes, com escolha, número e uma
@@ -243,8 +292,9 @@ async function rotaDoSimulado(
     )
   }
 }
+// As figuras das provas pedem 'Baloo 2' pelo nome, como o next/font entrega no aplicativo.
 const fontCss =
-  '@font-face{font-family:PreviewNunito;src:url(/nunito.woff2);font-weight:200 900;font-display:swap}@font-face{font-family:PreviewBaloo;src:url(/baloo.woff2);font-weight:400 800;font-display:swap}:root{--font-nunito:PreviewNunito;--font-baloo:PreviewBaloo}'
+  '@font-face{font-family:PreviewNunito;src:url(/nunito.woff2);font-weight:200 900;font-display:swap}@font-face{font-family:PreviewBaloo;src:url(/baloo.woff2);font-weight:400 800;font-display:swap}@font-face{font-family:"Baloo 2";src:url(/baloo.woff2);font-weight:400 800;font-display:swap}:root{--font-nunito:PreviewNunito;--font-baloo:PreviewBaloo}'
 
 const server = Bun.serve({
   hostname: '127.0.0.1',
@@ -385,7 +435,11 @@ const server = Bun.serve({
           done: false,
         })),
         checks: [],
-        interactions: [],
+        interactions: naEtapa(
+          url.searchParams.get('etapa'),
+          content.steps[0]?.id ?? '',
+          definitions,
+        ),
         missing: content.steps.map((step) => ({
           kind: 'interactive_response',
           stepId: step.id,

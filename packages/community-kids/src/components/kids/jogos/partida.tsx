@@ -13,15 +13,14 @@ export function partidaDoJogo(
   { voltar, de, sair }: { voltar: { href: string; label: string }; de?: string; sair: () => void },
 ): FaiscaGameChrome {
   const jogo = jogoNaTrilha(view.activityTitle, mecanica)
-  const explorador = jogo.parada?.trail.perfil === 'explorador'
   return {
-    faixa: explorador ? 'explorador' : 'faisca',
+    faixa: jogo.faixa,
     placa: jogo.placa,
     desafio: jogo.desafio,
     lugar: jogo.lugar,
     exitLabel: voltar.label,
     onExit: sair,
-    exemplo: explorador ? exemploDaRodada : undefined,
+    exemplo: jogo.faixa === 'faisca' ? undefined : exemploDaRodada,
     adult: ({ done }) => <AdultoDoJogo content={view.content} mecanica={mecanica} feitas={done} />,
     finish: (_, { busy, playAgain, error }) => (
       <FimDoJogoDaTrilha

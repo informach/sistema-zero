@@ -1,3 +1,4 @@
+import { paginasDoConstrutor } from './construtor-biblioteca'
 import {
   EXPLORADOR_AVANCADO_PAGINAS,
   EXPLORADOR_BASICO_PAGINAS,
@@ -672,14 +673,20 @@ export const FAISCA_PAGINAS: Readonly<
   'financas-intermediario': PAGINAS_FINANCEIRAS,
 }
 
+const CONSTRUTOR_PAGINAS = {
+  basico: paginasDoConstrutor('basico'),
+  intermediario: paginasDoConstrutor('intermediario'),
+  avancado: paginasDoConstrutor('avancado'),
+}
+
 /**
- * A página de uma parada da trilha, ou `null` fora da trilha. O Explorador (Básico e
- * Intermediário) tem as suas páginas em `explorador-paginas.ts`.
+ * A página de uma parada da trilha, ou `null` fora da trilha. O Explorador tem as suas páginas em
+ * `explorador-paginas.ts`, e as paradas 26 a 39 do Construtor, em `construtor-biblioteca.ts`.
  */
 export function faiscaPagina(
   level: FaiscaPaginaNivel,
   stop: number,
-  perfil: 'faisca' | 'explorador' = 'faisca',
+  perfil: 'faisca' | 'explorador' | 'construtor' = 'faisca',
 ): FaiscaPagina | null {
   if (perfil === 'explorador') {
     if (level === 'basico') return EXPLORADOR_BASICO_PAGINAS[stop] ?? null
@@ -687,5 +694,9 @@ export function faiscaPagina(
     if (level === 'avancado') return EXPLORADOR_AVANCADO_PAGINAS[stop] ?? null
     return null
   }
+  if (perfil === 'construtor')
+    return level === 'basico' || level === 'intermediario' || level === 'avancado'
+      ? (CONSTRUTOR_PAGINAS[level][stop] ?? null)
+      : null
   return FAISCA_PAGINAS[level][stop] ?? null
 }
