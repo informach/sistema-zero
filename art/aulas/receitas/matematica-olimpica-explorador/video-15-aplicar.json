@@ -1,0 +1,2305 @@
+{
+  "versao": 1,
+  "cenario": "clube-sala",
+  "esperaViva": true,
+  "atores": [
+    {
+      "id": "helena",
+      "x": 229,
+      "y": 147,
+      "escala": 1.14
+    },
+    {
+      "id": "debinha-crianca",
+      "x": 1652,
+      "y": 215,
+      "escala": 1.1,
+      "de": "vamos experimentar"
+    }
+  ],
+  "pecas": [
+    {
+      "arte": "clube-detetive-guardar-estacionados",
+      "id": "lembranca",
+      "x": 444,
+      "y": 326,
+      "escala": 1,
+      "ate": "vamos experimentar"
+    },
+    {
+      "arte": "clube-detetive-guardar-ultima",
+      "id": "ultima",
+      "x": 1143,
+      "y": 322,
+      "escala": 1,
+      "de": "dois ficaram",
+      "ate": "a gente usou"
+    },
+    {
+      "arte": "clube-detetive-guardar-papel",
+      "id": "papel",
+      "x": 404,
+      "y": 606,
+      "escala": 1,
+      "de": "vamos experimentar",
+      "ate": "com os carrinhos"
+    },
+    {
+      "arte": "clube-detetive-guardar-envelope",
+      "id": "carta-0",
+      "x": 496,
+      "y": 190,
+      "escala": 1,
+      "de": "um envelope para",
+      "ate": "com os carrinhos"
+    },
+    {
+      "arte": "clube-detetive-guardar-envelope",
+      "id": "carta-1",
+      "x": 909,
+      "y": 190,
+      "escala": 1,
+      "de": "e quatro no",
+      "ate": "com os carrinhos"
+    },
+    {
+      "arte": "clube-detetive-guardar-adesivo-0",
+      "id": "selo-0",
+      "x": 434,
+      "y": 647,
+      "escala": 0.95,
+      "de": "vamos experimentar",
+      "ate": "com os carrinhos",
+      "mover": [
+        {
+          "em": {
+            "fala": "quatro no primeiro",
+            "offset": 0.0,
+            "vez": 1,
+            "fim": false
+          },
+          "x": 555,
+          "y": 307,
+          "duracao": 0.67,
+          "arco": 53
+        }
+      ]
+    },
+    {
+      "arte": "clube-detetive-guardar-adesivo-1",
+      "id": "selo-1",
+      "x": 538,
+      "y": 647,
+      "escala": 0.95,
+      "de": "vamos experimentar",
+      "ate": "com os carrinhos",
+      "mover": [
+        {
+          "em": {
+            "fala": "quatro no primeiro",
+            "offset": 0.12,
+            "vez": 1,
+            "fim": false
+          },
+          "x": 696,
+          "y": 307,
+          "duracao": 0.67,
+          "arco": 53
+        }
+      ]
+    },
+    {
+      "arte": "clube-detetive-guardar-adesivo-2",
+      "id": "selo-2",
+      "x": 642,
+      "y": 647,
+      "escala": 0.95,
+      "de": "vamos experimentar",
+      "ate": "com os carrinhos",
+      "mover": [
+        {
+          "em": {
+            "fala": "quatro no primeiro",
+            "offset": 0.24,
+            "vez": 1,
+            "fim": false
+          },
+          "x": 555,
+          "y": 421,
+          "duracao": 0.67,
+          "arco": 53
+        }
+      ]
+    },
+    {
+      "arte": "clube-detetive-guardar-adesivo-3",
+      "id": "selo-3",
+      "x": 746,
+      "y": 647,
+      "escala": 0.95,
+      "de": "vamos experimentar",
+      "ate": "com os carrinhos",
+      "mover": [
+        {
+          "em": {
+            "fala": "quatro no primeiro",
+            "offset": 0.36,
+            "vez": 1,
+            "fim": false
+          },
+          "x": 696,
+          "y": 421,
+          "duracao": 0.67,
+          "arco": 53
+        }
+      ]
+    },
+    {
+      "arte": "clube-detetive-guardar-adesivo-4",
+      "id": "selo-4",
+      "x": 850,
+      "y": 647,
+      "escala": 0.95,
+      "de": "vamos experimentar",
+      "ate": "com os carrinhos",
+      "mover": [
+        {
+          "em": {
+            "fala": "e quatro no",
+            "offset": 0.0,
+            "vez": 1,
+            "fim": false
+          },
+          "x": 968,
+          "y": 307,
+          "duracao": 0.67,
+          "arco": 53
+        }
+      ]
+    },
+    {
+      "arte": "clube-detetive-guardar-adesivo-5",
+      "id": "selo-5",
+      "x": 954,
+      "y": 647,
+      "escala": 0.95,
+      "de": "vamos experimentar",
+      "ate": "com os carrinhos",
+      "mover": [
+        {
+          "em": {
+            "fala": "e quatro no",
+            "offset": 0.12,
+            "vez": 1,
+            "fim": false
+          },
+          "x": 1109,
+          "y": 307,
+          "duracao": 0.67,
+          "arco": 53
+        }
+      ]
+    },
+    {
+      "arte": "clube-detetive-guardar-adesivo-6",
+      "id": "selo-6",
+      "x": 1058,
+      "y": 647,
+      "escala": 0.95,
+      "de": "vamos experimentar",
+      "ate": "com os carrinhos",
+      "mover": [
+        {
+          "em": {
+            "fala": "e quatro no",
+            "offset": 0.24,
+            "vez": 1,
+            "fim": false
+          },
+          "x": 968,
+          "y": 421,
+          "duracao": 0.67,
+          "arco": 53
+        }
+      ]
+    },
+    {
+      "arte": "clube-detetive-guardar-adesivo-7",
+      "id": "selo-7",
+      "x": 1162,
+      "y": 647,
+      "escala": 0.95,
+      "de": "vamos experimentar",
+      "ate": "com os carrinhos",
+      "mover": [
+        {
+          "em": {
+            "fala": "e quatro no",
+            "offset": 0.36,
+            "vez": 1,
+            "fim": false
+          },
+          "x": 1109,
+          "y": 421,
+          "duracao": 0.67,
+          "arco": 53
+        }
+      ]
+    },
+    {
+      "arte": "clube-detetive-guardar-adesivo-8",
+      "id": "selo-8",
+      "x": 1266,
+      "y": 647,
+      "escala": 0.95,
+      "de": "vamos experimentar",
+      "ate": "com os carrinhos",
+      "mover": [
+        {
+          "em": {
+            "fala": "os dois que sobraram",
+            "offset": 0.1,
+            "vez": 1,
+            "fim": false
+          },
+          "x": 1305,
+          "y": 383,
+          "duracao": 0.65,
+          "arco": 50
+        }
+      ]
+    },
+    {
+      "arte": "clube-detetive-guardar-adesivo-9",
+      "id": "selo-9",
+      "x": 1370,
+      "y": 647,
+      "escala": 0.95,
+      "de": "vamos experimentar",
+      "ate": "com os carrinhos",
+      "mover": [
+        {
+          "em": {
+            "fala": "os dois que sobraram",
+            "offset": 0.25,
+            "vez": 1,
+            "fim": false
+          },
+          "x": 1305,
+          "y": 520,
+          "duracao": 0.65,
+          "arco": 50
+        }
+      ]
+    },
+    {
+      "arte": "clube-detetive-guardar-par",
+      "id": "par",
+      "x": 1252,
+      "y": 624,
+      "escala": 1,
+      "de": "sobram dois",
+      "ate": "por isso"
+    },
+    {
+      "arte": "clube-detetive-guardar-estacionados",
+      "id": "as-tres",
+      "x": 481,
+      "y": 164,
+      "escala": 0.9,
+      "de": "com os carrinhos",
+      "ate": "agora é a sua",
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-guardar-dois-envelopes",
+      "id": "os-dois",
+      "x": 586,
+      "y": 470,
+      "escala": 0.91,
+      "de": "com os adesivos",
+      "ate": "agora é a sua"
+    },
+    {
+      "arte": "clube-detetive-guardar-adesivo-8",
+      "id": "fora-0",
+      "x": 1365,
+      "y": 540,
+      "escala": 0.92,
+      "de": "com os adesivos",
+      "ate": "agora é a sua"
+    },
+    {
+      "arte": "clube-detetive-guardar-adesivo-9",
+      "id": "fora-1",
+      "x": 1365,
+      "y": 659,
+      "escala": 0.92,
+      "de": "com os adesivos",
+      "ate": "agora é a sua"
+    },
+    {
+      "arte": "clube-detetive-guardar-numero-3",
+      "id": "numero-3",
+      "x": 343,
+      "y": 261,
+      "escala": 1,
+      "de": "com os carrinhos",
+      "ate": "agora é a sua"
+    },
+    {
+      "arte": "clube-detetive-guardar-numero-2",
+      "id": "numero-2",
+      "x": 343,
+      "y": 593,
+      "escala": 1,
+      "de": "com os adesivos",
+      "ate": "agora é a sua"
+    },
+    {
+      "arte": "clube-detetive-guardar-jogo",
+      "id": "jogo",
+      "x": 384,
+      "y": 360,
+      "escala": 1,
+      "de": "agora é a sua",
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-guardar-cartas-cinco",
+      "id": "cartas-cinco",
+      "x": 705,
+      "y": 775,
+      "escala": 1,
+      "de": {
+        "fala": "continue tocando",
+        "offset": 3.45,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": "na segunda rodada",
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-guardar-cinco-resto-31",
+      "id": "cinco-resto-31",
+      "x": 396,
+      "y": 378,
+      "escala": 1,
+      "de": "agora é a sua",
+      "ate": {
+        "fala": "toque numa",
+        "offset": 1.43,
+        "vez": 1,
+        "fim": false
+      },
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-guardar-cinco-resto-26",
+      "id": "cinco-resto-26",
+      "x": 396,
+      "y": 378,
+      "escala": 1,
+      "de": {
+        "fala": "toque numa",
+        "offset": 1.43,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": {
+        "fala": "continue tocando",
+        "offset": 0.2,
+        "vez": 1,
+        "fim": false
+      },
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-guardar-cinco-resto-21",
+      "id": "cinco-resto-21",
+      "x": 396,
+      "y": 378,
+      "escala": 1,
+      "de": {
+        "fala": "continue tocando",
+        "offset": 0.2,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": {
+        "fala": "continue tocando",
+        "offset": 0.8500000000000001,
+        "vez": 1,
+        "fim": false
+      },
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-guardar-cinco-resto-16",
+      "id": "cinco-resto-16",
+      "x": 396,
+      "y": 378,
+      "escala": 1,
+      "de": {
+        "fala": "continue tocando",
+        "offset": 0.8500000000000001,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": {
+        "fala": "continue tocando",
+        "offset": 1.5,
+        "vez": 1,
+        "fim": false
+      },
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-guardar-cinco-resto-11",
+      "id": "cinco-resto-11",
+      "x": 396,
+      "y": 378,
+      "escala": 1,
+      "de": {
+        "fala": "continue tocando",
+        "offset": 1.5,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": {
+        "fala": "continue tocando",
+        "offset": 2.1500000000000004,
+        "vez": 1,
+        "fim": false
+      },
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-guardar-cinco-resto-6",
+      "id": "cinco-resto-6",
+      "x": 396,
+      "y": 378,
+      "escala": 1,
+      "de": {
+        "fala": "continue tocando",
+        "offset": 2.1500000000000004,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": {
+        "fala": "continue tocando",
+        "offset": 2.8000000000000003,
+        "vez": 1,
+        "fim": false
+      },
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-guardar-cinco-resto-1",
+      "id": "cinco-resto-1",
+      "x": 396,
+      "y": 378,
+      "escala": 1,
+      "de": {
+        "fala": "continue tocando",
+        "offset": 2.8000000000000003,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": {
+        "fala": "continue tocando",
+        "offset": 3.45,
+        "vez": 1,
+        "fim": false
+      },
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-guardar-cinco-resto-0",
+      "id": "cinco-resto-0",
+      "x": 396,
+      "y": 378,
+      "escala": 1,
+      "de": {
+        "fala": "continue tocando",
+        "offset": 3.45,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": "na segunda rodada",
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-guardar-peca",
+      "id": "cinco-solta-0",
+      "x": 418,
+      "y": 430,
+      "escala": 1,
+      "de": "agora é a sua",
+      "ate": {
+        "fala": "continue tocando",
+        "offset": 3.45,
+        "vez": 1,
+        "fim": false
+      },
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-guardar-peca",
+      "id": "cinco-solta-1",
+      "x": 474,
+      "y": 430,
+      "escala": 1,
+      "de": "agora é a sua",
+      "ate": {
+        "fala": "continue tocando",
+        "offset": 2.8000000000000003,
+        "vez": 1,
+        "fim": false
+      },
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-guardar-peca",
+      "id": "cinco-solta-2",
+      "x": 530,
+      "y": 430,
+      "escala": 1,
+      "de": "agora é a sua",
+      "ate": {
+        "fala": "continue tocando",
+        "offset": 2.8000000000000003,
+        "vez": 1,
+        "fim": false
+      },
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-guardar-peca",
+      "id": "cinco-solta-3",
+      "x": 586,
+      "y": 430,
+      "escala": 1,
+      "de": "agora é a sua",
+      "ate": {
+        "fala": "continue tocando",
+        "offset": 2.8000000000000003,
+        "vez": 1,
+        "fim": false
+      },
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-guardar-peca",
+      "id": "cinco-solta-4",
+      "x": 642,
+      "y": 430,
+      "escala": 1,
+      "de": "agora é a sua",
+      "ate": {
+        "fala": "continue tocando",
+        "offset": 2.8000000000000003,
+        "vez": 1,
+        "fim": false
+      },
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-guardar-peca",
+      "id": "cinco-solta-5",
+      "x": 698,
+      "y": 430,
+      "escala": 1,
+      "de": "agora é a sua",
+      "ate": {
+        "fala": "continue tocando",
+        "offset": 2.8000000000000003,
+        "vez": 1,
+        "fim": false
+      },
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-guardar-peca",
+      "id": "cinco-solta-6",
+      "x": 418,
+      "y": 486,
+      "escala": 1,
+      "de": "agora é a sua",
+      "ate": {
+        "fala": "continue tocando",
+        "offset": 2.1500000000000004,
+        "vez": 1,
+        "fim": false
+      },
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-guardar-peca",
+      "id": "cinco-solta-7",
+      "x": 474,
+      "y": 486,
+      "escala": 1,
+      "de": "agora é a sua",
+      "ate": {
+        "fala": "continue tocando",
+        "offset": 2.1500000000000004,
+        "vez": 1,
+        "fim": false
+      },
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-guardar-peca",
+      "id": "cinco-solta-8",
+      "x": 530,
+      "y": 486,
+      "escala": 1,
+      "de": "agora é a sua",
+      "ate": {
+        "fala": "continue tocando",
+        "offset": 2.1500000000000004,
+        "vez": 1,
+        "fim": false
+      },
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-guardar-peca",
+      "id": "cinco-solta-9",
+      "x": 586,
+      "y": 486,
+      "escala": 1,
+      "de": "agora é a sua",
+      "ate": {
+        "fala": "continue tocando",
+        "offset": 2.1500000000000004,
+        "vez": 1,
+        "fim": false
+      },
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-guardar-peca",
+      "id": "cinco-solta-10",
+      "x": 642,
+      "y": 486,
+      "escala": 1,
+      "de": "agora é a sua",
+      "ate": {
+        "fala": "continue tocando",
+        "offset": 2.1500000000000004,
+        "vez": 1,
+        "fim": false
+      },
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-guardar-peca",
+      "id": "cinco-solta-11",
+      "x": 698,
+      "y": 486,
+      "escala": 1,
+      "de": "agora é a sua",
+      "ate": {
+        "fala": "continue tocando",
+        "offset": 1.5,
+        "vez": 1,
+        "fim": false
+      },
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-guardar-peca",
+      "id": "cinco-solta-12",
+      "x": 418,
+      "y": 542,
+      "escala": 1,
+      "de": "agora é a sua",
+      "ate": {
+        "fala": "continue tocando",
+        "offset": 1.5,
+        "vez": 1,
+        "fim": false
+      },
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-guardar-peca",
+      "id": "cinco-solta-13",
+      "x": 474,
+      "y": 542,
+      "escala": 1,
+      "de": "agora é a sua",
+      "ate": {
+        "fala": "continue tocando",
+        "offset": 1.5,
+        "vez": 1,
+        "fim": false
+      },
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-guardar-peca",
+      "id": "cinco-solta-14",
+      "x": 530,
+      "y": 542,
+      "escala": 1,
+      "de": "agora é a sua",
+      "ate": {
+        "fala": "continue tocando",
+        "offset": 1.5,
+        "vez": 1,
+        "fim": false
+      },
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-guardar-peca",
+      "id": "cinco-solta-15",
+      "x": 586,
+      "y": 542,
+      "escala": 1,
+      "de": "agora é a sua",
+      "ate": {
+        "fala": "continue tocando",
+        "offset": 1.5,
+        "vez": 1,
+        "fim": false
+      },
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-guardar-peca",
+      "id": "cinco-solta-16",
+      "x": 642,
+      "y": 542,
+      "escala": 1,
+      "de": "agora é a sua",
+      "ate": {
+        "fala": "continue tocando",
+        "offset": 0.8500000000000001,
+        "vez": 1,
+        "fim": false
+      },
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-guardar-peca",
+      "id": "cinco-solta-17",
+      "x": 698,
+      "y": 542,
+      "escala": 1,
+      "de": "agora é a sua",
+      "ate": {
+        "fala": "continue tocando",
+        "offset": 0.8500000000000001,
+        "vez": 1,
+        "fim": false
+      },
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-guardar-peca",
+      "id": "cinco-solta-18",
+      "x": 418,
+      "y": 598,
+      "escala": 1,
+      "de": "agora é a sua",
+      "ate": {
+        "fala": "continue tocando",
+        "offset": 0.8500000000000001,
+        "vez": 1,
+        "fim": false
+      },
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-guardar-peca",
+      "id": "cinco-solta-19",
+      "x": 474,
+      "y": 598,
+      "escala": 1,
+      "de": "agora é a sua",
+      "ate": {
+        "fala": "continue tocando",
+        "offset": 0.8500000000000001,
+        "vez": 1,
+        "fim": false
+      },
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-guardar-peca",
+      "id": "cinco-solta-20",
+      "x": 530,
+      "y": 598,
+      "escala": 1,
+      "de": "agora é a sua",
+      "ate": {
+        "fala": "continue tocando",
+        "offset": 0.8500000000000001,
+        "vez": 1,
+        "fim": false
+      },
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-guardar-peca",
+      "id": "cinco-solta-21",
+      "x": 586,
+      "y": 598,
+      "escala": 1,
+      "de": "agora é a sua",
+      "ate": {
+        "fala": "continue tocando",
+        "offset": 0.2,
+        "vez": 1,
+        "fim": false
+      },
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-guardar-peca",
+      "id": "cinco-solta-22",
+      "x": 642,
+      "y": 598,
+      "escala": 1,
+      "de": "agora é a sua",
+      "ate": {
+        "fala": "continue tocando",
+        "offset": 0.2,
+        "vez": 1,
+        "fim": false
+      },
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-guardar-peca",
+      "id": "cinco-solta-23",
+      "x": 698,
+      "y": 598,
+      "escala": 1,
+      "de": "agora é a sua",
+      "ate": {
+        "fala": "continue tocando",
+        "offset": 0.2,
+        "vez": 1,
+        "fim": false
+      },
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-guardar-peca",
+      "id": "cinco-solta-24",
+      "x": 418,
+      "y": 654,
+      "escala": 1,
+      "de": "agora é a sua",
+      "ate": {
+        "fala": "continue tocando",
+        "offset": 0.2,
+        "vez": 1,
+        "fim": false
+      },
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-guardar-peca",
+      "id": "cinco-solta-25",
+      "x": 474,
+      "y": 654,
+      "escala": 1,
+      "de": "agora é a sua",
+      "ate": {
+        "fala": "continue tocando",
+        "offset": 0.2,
+        "vez": 1,
+        "fim": false
+      },
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-guardar-peca",
+      "id": "cinco-solta-26",
+      "x": 530,
+      "y": 654,
+      "escala": 1,
+      "de": "agora é a sua",
+      "ate": {
+        "fala": "toque numa",
+        "offset": 1.43,
+        "vez": 1,
+        "fim": false
+      },
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-guardar-peca",
+      "id": "cinco-solta-27",
+      "x": 586,
+      "y": 654,
+      "escala": 1,
+      "de": "agora é a sua",
+      "ate": {
+        "fala": "toque numa",
+        "offset": 1.43,
+        "vez": 1,
+        "fim": false
+      },
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-guardar-peca",
+      "id": "cinco-solta-28",
+      "x": 642,
+      "y": 654,
+      "escala": 1,
+      "de": "agora é a sua",
+      "ate": {
+        "fala": "toque numa",
+        "offset": 1.43,
+        "vez": 1,
+        "fim": false
+      },
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-guardar-peca",
+      "id": "cinco-solta-29",
+      "x": 698,
+      "y": 654,
+      "escala": 1,
+      "de": "agora é a sua",
+      "ate": {
+        "fala": "toque numa",
+        "offset": 1.43,
+        "vez": 1,
+        "fim": false
+      },
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-guardar-peca",
+      "id": "cinco-solta-30",
+      "x": 418,
+      "y": 710,
+      "escala": 1,
+      "de": "agora é a sua",
+      "ate": {
+        "fala": "toque numa",
+        "offset": 1.43,
+        "vez": 1,
+        "fim": false
+      },
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-guardar-cinco-caixa-0",
+      "id": "cinco-vazia-0",
+      "x": 778,
+      "y": 379,
+      "escala": 1,
+      "de": "agora é a sua",
+      "ate": {
+        "fala": "toque numa",
+        "offset": 1.43,
+        "vez": 1,
+        "fim": false
+      },
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-guardar-cinco-caixa-5",
+      "id": "cinco-guardada-0",
+      "x": 778,
+      "y": 379,
+      "escala": 1,
+      "de": {
+        "fala": "toque numa",
+        "offset": 1.43,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": "na segunda rodada",
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-dedo",
+      "id": "cinco-toque-0",
+      "x": 817,
+      "y": 421,
+      "escala": 1,
+      "de": {
+        "fala": "toque numa",
+        "offset": 0.08999999999999986,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": {
+        "fala": "toque numa",
+        "offset": 1.5899999999999999,
+        "vez": 1,
+        "fim": false
+      },
+      "frente": true,
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-guardar-cinco-caixa-0",
+      "id": "cinco-vazia-1",
+      "x": 964,
+      "y": 379,
+      "escala": 1,
+      "de": "agora é a sua",
+      "ate": {
+        "fala": "continue tocando",
+        "offset": 0.2,
+        "vez": 1,
+        "fim": false
+      },
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-guardar-cinco-caixa-5",
+      "id": "cinco-guardada-1",
+      "x": 964,
+      "y": 379,
+      "escala": 1,
+      "de": {
+        "fala": "continue tocando",
+        "offset": 0.2,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": "na segunda rodada",
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-dedo",
+      "id": "cinco-toque-1",
+      "x": 1003,
+      "y": 421,
+      "escala": 1,
+      "de": {
+        "fala": "continue tocando",
+        "offset": -0.06,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": {
+        "fala": "continue tocando",
+        "offset": 0.36,
+        "vez": 1,
+        "fim": false
+      },
+      "frente": true,
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-guardar-cinco-caixa-0",
+      "id": "cinco-vazia-2",
+      "x": 1150,
+      "y": 379,
+      "escala": 1,
+      "de": "agora é a sua",
+      "ate": {
+        "fala": "continue tocando",
+        "offset": 0.8500000000000001,
+        "vez": 1,
+        "fim": false
+      },
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-guardar-cinco-caixa-5",
+      "id": "cinco-guardada-2",
+      "x": 1150,
+      "y": 379,
+      "escala": 1,
+      "de": {
+        "fala": "continue tocando",
+        "offset": 0.8500000000000001,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": "na segunda rodada",
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-dedo",
+      "id": "cinco-toque-2",
+      "x": 1189,
+      "y": 421,
+      "escala": 1,
+      "de": {
+        "fala": "continue tocando",
+        "offset": 0.5900000000000001,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": {
+        "fala": "continue tocando",
+        "offset": 1.01,
+        "vez": 1,
+        "fim": false
+      },
+      "frente": true,
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-guardar-cinco-caixa-0",
+      "id": "cinco-vazia-3",
+      "x": 1336,
+      "y": 379,
+      "escala": 1,
+      "de": "agora é a sua",
+      "ate": {
+        "fala": "continue tocando",
+        "offset": 1.5,
+        "vez": 1,
+        "fim": false
+      },
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-guardar-cinco-caixa-5",
+      "id": "cinco-guardada-3",
+      "x": 1336,
+      "y": 379,
+      "escala": 1,
+      "de": {
+        "fala": "continue tocando",
+        "offset": 1.5,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": "na segunda rodada",
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-dedo",
+      "id": "cinco-toque-3",
+      "x": 1375,
+      "y": 421,
+      "escala": 1,
+      "de": {
+        "fala": "continue tocando",
+        "offset": 1.24,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": {
+        "fala": "continue tocando",
+        "offset": 1.66,
+        "vez": 1,
+        "fim": false
+      },
+      "frente": true,
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-guardar-cinco-caixa-0",
+      "id": "cinco-vazia-4",
+      "x": 778,
+      "y": 549,
+      "escala": 1,
+      "de": "agora é a sua",
+      "ate": {
+        "fala": "continue tocando",
+        "offset": 2.1500000000000004,
+        "vez": 1,
+        "fim": false
+      },
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-guardar-cinco-caixa-5",
+      "id": "cinco-guardada-4",
+      "x": 778,
+      "y": 549,
+      "escala": 1,
+      "de": {
+        "fala": "continue tocando",
+        "offset": 2.1500000000000004,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": "na segunda rodada",
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-dedo",
+      "id": "cinco-toque-4",
+      "x": 817,
+      "y": 591,
+      "escala": 1,
+      "de": {
+        "fala": "continue tocando",
+        "offset": 1.8900000000000003,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": {
+        "fala": "continue tocando",
+        "offset": 2.3100000000000005,
+        "vez": 1,
+        "fim": false
+      },
+      "frente": true,
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-guardar-cinco-caixa-0",
+      "id": "cinco-vazia-5",
+      "x": 964,
+      "y": 549,
+      "escala": 1,
+      "de": "agora é a sua",
+      "ate": {
+        "fala": "continue tocando",
+        "offset": 2.8000000000000003,
+        "vez": 1,
+        "fim": false
+      },
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-guardar-cinco-caixa-5",
+      "id": "cinco-guardada-5",
+      "x": 964,
+      "y": 549,
+      "escala": 1,
+      "de": {
+        "fala": "continue tocando",
+        "offset": 2.8000000000000003,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": "na segunda rodada",
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-dedo",
+      "id": "cinco-toque-5",
+      "x": 1003,
+      "y": 591,
+      "escala": 1,
+      "de": {
+        "fala": "continue tocando",
+        "offset": 2.54,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": {
+        "fala": "continue tocando",
+        "offset": 2.9600000000000004,
+        "vez": 1,
+        "fim": false
+      },
+      "frente": true,
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-guardar-cinco-caixa-0",
+      "id": "cinco-vazia-6",
+      "x": 1150,
+      "y": 549,
+      "escala": 1,
+      "de": "agora é a sua",
+      "ate": {
+        "fala": "continue tocando",
+        "offset": 3.45,
+        "vez": 1,
+        "fim": false
+      },
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-guardar-cinco-caixa-1",
+      "id": "cinco-guardada-6",
+      "x": 1150,
+      "y": 549,
+      "escala": 1,
+      "de": {
+        "fala": "continue tocando",
+        "offset": 3.45,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": "na segunda rodada",
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-dedo",
+      "id": "cinco-toque-6",
+      "x": 1189,
+      "y": 591,
+      "escala": 1,
+      "de": {
+        "fala": "continue tocando",
+        "offset": 3.1900000000000004,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": {
+        "fala": "continue tocando",
+        "offset": 3.6100000000000003,
+        "vez": 1,
+        "fim": false
+      },
+      "frente": true,
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-guardar-cinco-caixa-0",
+      "id": "cinco-vazia-7",
+      "x": 1336,
+      "y": 549,
+      "escala": 1,
+      "de": "agora é a sua",
+      "ate": "na segunda rodada",
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-guardar-cartas-tres",
+      "id": "cartas-tres",
+      "x": 705,
+      "y": 775,
+      "escala": 1,
+      "de": {
+        "fala": "guarde todas",
+        "offset": 2.8999999999999995,
+        "vez": 1,
+        "fim": false
+      },
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-guardar-tres-resto-17",
+      "id": "tres-resto-17",
+      "x": 396,
+      "y": 378,
+      "escala": 1,
+      "de": "na segunda rodada",
+      "ate": {
+        "fala": "guarde todas",
+        "offset": 0.05,
+        "vez": 1,
+        "fim": false
+      },
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-guardar-tres-resto-14",
+      "id": "tres-resto-14",
+      "x": 396,
+      "y": 378,
+      "escala": 1,
+      "de": {
+        "fala": "guarde todas",
+        "offset": 0.05,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": {
+        "fala": "guarde todas",
+        "offset": 0.62,
+        "vez": 1,
+        "fim": false
+      },
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-guardar-tres-resto-11",
+      "id": "tres-resto-11",
+      "x": 396,
+      "y": 378,
+      "escala": 1,
+      "de": {
+        "fala": "guarde todas",
+        "offset": 0.62,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": {
+        "fala": "guarde todas",
+        "offset": 1.19,
+        "vez": 1,
+        "fim": false
+      },
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-guardar-tres-resto-8",
+      "id": "tres-resto-8",
+      "x": 396,
+      "y": 378,
+      "escala": 1,
+      "de": {
+        "fala": "guarde todas",
+        "offset": 1.19,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": {
+        "fala": "guarde todas",
+        "offset": 1.76,
+        "vez": 1,
+        "fim": false
+      },
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-guardar-tres-resto-5",
+      "id": "tres-resto-5",
+      "x": 396,
+      "y": 378,
+      "escala": 1,
+      "de": {
+        "fala": "guarde todas",
+        "offset": 1.76,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": {
+        "fala": "guarde todas",
+        "offset": 2.3299999999999996,
+        "vez": 1,
+        "fim": false
+      },
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-guardar-tres-resto-2",
+      "id": "tres-resto-2",
+      "x": 396,
+      "y": 378,
+      "escala": 1,
+      "de": {
+        "fala": "guarde todas",
+        "offset": 2.3299999999999996,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": {
+        "fala": "guarde todas",
+        "offset": 2.8999999999999995,
+        "vez": 1,
+        "fim": false
+      },
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-guardar-tres-resto-0",
+      "id": "tres-resto-0",
+      "x": 396,
+      "y": 378,
+      "escala": 1,
+      "de": {
+        "fala": "guarde todas",
+        "offset": 2.8999999999999995,
+        "vez": 1,
+        "fim": false
+      },
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-guardar-peca",
+      "id": "tres-solta-0",
+      "x": 418,
+      "y": 430,
+      "escala": 1,
+      "de": "na segunda rodada",
+      "ate": {
+        "fala": "guarde todas",
+        "offset": 2.8999999999999995,
+        "vez": 1,
+        "fim": false
+      },
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-guardar-peca",
+      "id": "tres-solta-1",
+      "x": 474,
+      "y": 430,
+      "escala": 1,
+      "de": "na segunda rodada",
+      "ate": {
+        "fala": "guarde todas",
+        "offset": 2.8999999999999995,
+        "vez": 1,
+        "fim": false
+      },
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-guardar-peca",
+      "id": "tres-solta-2",
+      "x": 530,
+      "y": 430,
+      "escala": 1,
+      "de": "na segunda rodada",
+      "ate": {
+        "fala": "guarde todas",
+        "offset": 2.3299999999999996,
+        "vez": 1,
+        "fim": false
+      },
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-guardar-peca",
+      "id": "tres-solta-3",
+      "x": 586,
+      "y": 430,
+      "escala": 1,
+      "de": "na segunda rodada",
+      "ate": {
+        "fala": "guarde todas",
+        "offset": 2.3299999999999996,
+        "vez": 1,
+        "fim": false
+      },
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-guardar-peca",
+      "id": "tres-solta-4",
+      "x": 642,
+      "y": 430,
+      "escala": 1,
+      "de": "na segunda rodada",
+      "ate": {
+        "fala": "guarde todas",
+        "offset": 2.3299999999999996,
+        "vez": 1,
+        "fim": false
+      },
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-guardar-peca",
+      "id": "tres-solta-5",
+      "x": 698,
+      "y": 430,
+      "escala": 1,
+      "de": "na segunda rodada",
+      "ate": {
+        "fala": "guarde todas",
+        "offset": 1.76,
+        "vez": 1,
+        "fim": false
+      },
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-guardar-peca",
+      "id": "tres-solta-6",
+      "x": 418,
+      "y": 486,
+      "escala": 1,
+      "de": "na segunda rodada",
+      "ate": {
+        "fala": "guarde todas",
+        "offset": 1.76,
+        "vez": 1,
+        "fim": false
+      },
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-guardar-peca",
+      "id": "tres-solta-7",
+      "x": 474,
+      "y": 486,
+      "escala": 1,
+      "de": "na segunda rodada",
+      "ate": {
+        "fala": "guarde todas",
+        "offset": 1.76,
+        "vez": 1,
+        "fim": false
+      },
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-guardar-peca",
+      "id": "tres-solta-8",
+      "x": 530,
+      "y": 486,
+      "escala": 1,
+      "de": "na segunda rodada",
+      "ate": {
+        "fala": "guarde todas",
+        "offset": 1.19,
+        "vez": 1,
+        "fim": false
+      },
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-guardar-peca",
+      "id": "tres-solta-9",
+      "x": 586,
+      "y": 486,
+      "escala": 1,
+      "de": "na segunda rodada",
+      "ate": {
+        "fala": "guarde todas",
+        "offset": 1.19,
+        "vez": 1,
+        "fim": false
+      },
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-guardar-peca",
+      "id": "tres-solta-10",
+      "x": 642,
+      "y": 486,
+      "escala": 1,
+      "de": "na segunda rodada",
+      "ate": {
+        "fala": "guarde todas",
+        "offset": 1.19,
+        "vez": 1,
+        "fim": false
+      },
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-guardar-peca",
+      "id": "tres-solta-11",
+      "x": 698,
+      "y": 486,
+      "escala": 1,
+      "de": "na segunda rodada",
+      "ate": {
+        "fala": "guarde todas",
+        "offset": 0.62,
+        "vez": 1,
+        "fim": false
+      },
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-guardar-peca",
+      "id": "tres-solta-12",
+      "x": 418,
+      "y": 542,
+      "escala": 1,
+      "de": "na segunda rodada",
+      "ate": {
+        "fala": "guarde todas",
+        "offset": 0.62,
+        "vez": 1,
+        "fim": false
+      },
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-guardar-peca",
+      "id": "tres-solta-13",
+      "x": 474,
+      "y": 542,
+      "escala": 1,
+      "de": "na segunda rodada",
+      "ate": {
+        "fala": "guarde todas",
+        "offset": 0.62,
+        "vez": 1,
+        "fim": false
+      },
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-guardar-peca",
+      "id": "tres-solta-14",
+      "x": 530,
+      "y": 542,
+      "escala": 1,
+      "de": "na segunda rodada",
+      "ate": {
+        "fala": "guarde todas",
+        "offset": 0.05,
+        "vez": 1,
+        "fim": false
+      },
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-guardar-peca",
+      "id": "tres-solta-15",
+      "x": 586,
+      "y": 542,
+      "escala": 1,
+      "de": "na segunda rodada",
+      "ate": {
+        "fala": "guarde todas",
+        "offset": 0.05,
+        "vez": 1,
+        "fim": false
+      },
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-guardar-peca",
+      "id": "tres-solta-16",
+      "x": 642,
+      "y": 542,
+      "escala": 1,
+      "de": "na segunda rodada",
+      "ate": {
+        "fala": "guarde todas",
+        "offset": 0.05,
+        "vez": 1,
+        "fim": false
+      },
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-guardar-tres-caixa-0",
+      "id": "tres-vazia-0",
+      "x": 778,
+      "y": 379,
+      "escala": 1,
+      "de": "na segunda rodada",
+      "ate": {
+        "fala": "guarde todas",
+        "offset": 0.05,
+        "vez": 1,
+        "fim": false
+      },
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-guardar-tres-caixa-3",
+      "id": "tres-guardada-0",
+      "x": 778,
+      "y": 379,
+      "escala": 1,
+      "de": {
+        "fala": "guarde todas",
+        "offset": 0.05,
+        "vez": 1,
+        "fim": false
+      },
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-dedo",
+      "id": "tres-toque-0",
+      "x": 817,
+      "y": 421,
+      "escala": 1,
+      "de": {
+        "fala": "guarde todas",
+        "offset": -0.21000000000000002,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": {
+        "fala": "guarde todas",
+        "offset": 0.21000000000000002,
+        "vez": 1,
+        "fim": false
+      },
+      "frente": true,
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-guardar-tres-caixa-0",
+      "id": "tres-vazia-1",
+      "x": 964,
+      "y": 379,
+      "escala": 1,
+      "de": "na segunda rodada",
+      "ate": {
+        "fala": "guarde todas",
+        "offset": 0.62,
+        "vez": 1,
+        "fim": false
+      },
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-guardar-tres-caixa-3",
+      "id": "tres-guardada-1",
+      "x": 964,
+      "y": 379,
+      "escala": 1,
+      "de": {
+        "fala": "guarde todas",
+        "offset": 0.62,
+        "vez": 1,
+        "fim": false
+      },
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-dedo",
+      "id": "tres-toque-1",
+      "x": 1003,
+      "y": 421,
+      "escala": 1,
+      "de": {
+        "fala": "guarde todas",
+        "offset": 0.36,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": {
+        "fala": "guarde todas",
+        "offset": 0.78,
+        "vez": 1,
+        "fim": false
+      },
+      "frente": true,
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-guardar-tres-caixa-0",
+      "id": "tres-vazia-2",
+      "x": 1150,
+      "y": 379,
+      "escala": 1,
+      "de": "na segunda rodada",
+      "ate": {
+        "fala": "guarde todas",
+        "offset": 1.19,
+        "vez": 1,
+        "fim": false
+      },
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-guardar-tres-caixa-3",
+      "id": "tres-guardada-2",
+      "x": 1150,
+      "y": 379,
+      "escala": 1,
+      "de": {
+        "fala": "guarde todas",
+        "offset": 1.19,
+        "vez": 1,
+        "fim": false
+      },
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-dedo",
+      "id": "tres-toque-2",
+      "x": 1189,
+      "y": 421,
+      "escala": 1,
+      "de": {
+        "fala": "guarde todas",
+        "offset": 0.9299999999999999,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": {
+        "fala": "guarde todas",
+        "offset": 1.3499999999999999,
+        "vez": 1,
+        "fim": false
+      },
+      "frente": true,
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-guardar-tres-caixa-0",
+      "id": "tres-vazia-3",
+      "x": 1336,
+      "y": 379,
+      "escala": 1,
+      "de": "na segunda rodada",
+      "ate": {
+        "fala": "guarde todas",
+        "offset": 1.76,
+        "vez": 1,
+        "fim": false
+      },
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-guardar-tres-caixa-3",
+      "id": "tres-guardada-3",
+      "x": 1336,
+      "y": 379,
+      "escala": 1,
+      "de": {
+        "fala": "guarde todas",
+        "offset": 1.76,
+        "vez": 1,
+        "fim": false
+      },
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-dedo",
+      "id": "tres-toque-3",
+      "x": 1375,
+      "y": 421,
+      "escala": 1,
+      "de": {
+        "fala": "guarde todas",
+        "offset": 1.5,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": {
+        "fala": "guarde todas",
+        "offset": 1.92,
+        "vez": 1,
+        "fim": false
+      },
+      "frente": true,
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-guardar-tres-caixa-0",
+      "id": "tres-vazia-4",
+      "x": 778,
+      "y": 549,
+      "escala": 1,
+      "de": "na segunda rodada",
+      "ate": {
+        "fala": "guarde todas",
+        "offset": 2.3299999999999996,
+        "vez": 1,
+        "fim": false
+      },
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-guardar-tres-caixa-3",
+      "id": "tres-guardada-4",
+      "x": 778,
+      "y": 549,
+      "escala": 1,
+      "de": {
+        "fala": "guarde todas",
+        "offset": 2.3299999999999996,
+        "vez": 1,
+        "fim": false
+      },
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-dedo",
+      "id": "tres-toque-4",
+      "x": 817,
+      "y": 591,
+      "escala": 1,
+      "de": {
+        "fala": "guarde todas",
+        "offset": 2.0699999999999994,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": {
+        "fala": "guarde todas",
+        "offset": 2.4899999999999998,
+        "vez": 1,
+        "fim": false
+      },
+      "frente": true,
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-guardar-tres-caixa-0",
+      "id": "tres-vazia-5",
+      "x": 964,
+      "y": 549,
+      "escala": 1,
+      "de": "na segunda rodada",
+      "ate": {
+        "fala": "guarde todas",
+        "offset": 2.8999999999999995,
+        "vez": 1,
+        "fim": false
+      },
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-guardar-tres-caixa-2",
+      "id": "tres-guardada-5",
+      "x": 964,
+      "y": 549,
+      "escala": 1,
+      "de": {
+        "fala": "guarde todas",
+        "offset": 2.8999999999999995,
+        "vez": 1,
+        "fim": false
+      },
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-dedo",
+      "id": "tres-toque-5",
+      "x": 1003,
+      "y": 591,
+      "escala": 1,
+      "de": {
+        "fala": "guarde todas",
+        "offset": 2.6399999999999997,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": {
+        "fala": "guarde todas",
+        "offset": 3.0599999999999996,
+        "vez": 1,
+        "fim": false
+      },
+      "frente": true,
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-guardar-tres-caixa-0",
+      "id": "tres-vazia-6",
+      "x": 1150,
+      "y": 549,
+      "escala": 1,
+      "de": "na segunda rodada",
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-guardar-opcoes",
+      "id": "opcoes",
+      "x": 979,
+      "y": 760,
+      "escala": 1,
+      "de": "aparecerem os cartões",
+      "ate": "conte até"
+    },
+    {
+      "arte": "clube-detetive-guardar-pista",
+      "id": "uma-so",
+      "x": 1142,
+      "y": 540,
+      "escala": 1,
+      "de": "conte até",
+      "ate": "na segunda rodada"
+    },
+    {
+      "arte": "clube-detetive-guardar-pergunta",
+      "id": "pergunta",
+      "x": 690,
+      "y": 767,
+      "escala": 1,
+      "de": "a pergunta mudou",
+      "ate": "esta caixa"
+    },
+    {
+      "arte": "clube-detetive-guardar-pista",
+      "id": "duas-pecas",
+      "x": 956,
+      "y": 540,
+      "escala": 1,
+      "de": "esta caixa",
+      "ate": "conte só as"
+    },
+    {
+      "arte": "clube-detetive-guardar-lacuna",
+      "id": "lacuna",
+      "x": 1071,
+      "y": 580,
+      "escala": 1,
+      "de": "ainda cabe",
+      "ate": "conte só as"
+    },
+    {
+      "arte": "clube-detetive-guardar-opcoes",
+      "id": "escolha-final",
+      "x": 979,
+      "y": 760,
+      "escala": 1,
+      "de": "toque no cartão"
+    }
+  ],
+  "camera": [
+    {
+      "alvo": "papel",
+      "plano": "detalhe",
+      "zoom": 1.43,
+      "centroX": 960,
+      "centroY": 506,
+      "entradaS": 0,
+      "saidaS": 0,
+      "de": "quatro no primeiro",
+      "ate": "por isso",
+      "compor": [
+        {
+          "ids": ["helena", "debinha-crianca"],
+          "ocultar": true,
+          "firme": true
+        }
+      ]
+    },
+    {
+      "alvo": "as-tres",
+      "plano": "detalhe",
+      "zoom": 1.38,
+      "centroX": 963,
+      "centroY": 511,
+      "entradaS": 0,
+      "saidaS": 0,
+      "de": "com os carrinhos",
+      "ate": "agora é a sua",
+      "compor": [
+        {
+          "ids": ["helena", "debinha-crianca"],
+          "ocultar": true,
+          "firme": true
+        }
+      ]
+    },
+    {
+      "alvo": "jogo",
+      "plano": "detalhe",
+      "zoom": 1.37,
+      "centroX": 960,
+      "centroY": 617,
+      "entradaS": 0,
+      "saidaS": 0,
+      "de": "agora é a sua",
+      "ate": "esta caixa",
+      "compor": [
+        {
+          "ids": ["helena", "debinha-crianca"],
+          "ocultar": true,
+          "firme": true
+        }
+      ]
+    },
+    {
+      "alvo": "tres-guardada-5",
+      "plano": "detalhe",
+      "zoom": 3.48,
+      "centroX": 1056,
+      "centroY": 621,
+      "entradaS": 0,
+      "saidaS": 0,
+      "de": "esta caixa",
+      "ate": "conte só as",
+      "compor": [
+        {
+          "ids": ["helena", "debinha-crianca"],
+          "ocultar": true,
+          "firme": true
+        }
+      ]
+    },
+    {
+      "alvo": "jogo",
+      "plano": "detalhe",
+      "zoom": 1.37,
+      "centroX": 960,
+      "centroY": 617,
+      "entradaS": 0,
+      "saidaS": 0,
+      "de": "conte só as",
+      "compor": [
+        {
+          "ids": ["helena", "debinha-crianca"],
+          "ocultar": true,
+          "firme": true
+        }
+      ]
+    }
+  ],
+  "gestos": [
+    {
+      "ator": "helena",
+      "em": "a gente usou",
+      "pose": "apresentar",
+      "segundos": 2.3
+    },
+    {
+      "ator": "debinha-crianca",
+      "em": "dez adesivos",
+      "pose": "apresentar",
+      "segundos": 2,
+      "alvo": "papel"
+    },
+    {
+      "ator": "helena",
+      "em": "quantas amigas",
+      "pose": "escuta",
+      "segundos": 4.9,
+      "junto": true
+    },
+    {
+      "ator": "debinha-crianca",
+      "em": "quantas amigas",
+      "pose": "pensar",
+      "segundos": 4.7,
+      "junto": true
+    },
+    {
+      "ator": "debinha-crianca",
+      "em": "ficam com a debinha",
+      "pose": "apresentar",
+      "segundos": 1.26,
+      "alvo": "selo-9"
+    }
+  ],
+  "situacoes": [
+    {
+      "acao": "Os carrinhos ocupam três garagens.",
+      "ilustracao": "lembranca"
+    },
+    {
+      "acao": "Cada envelope leva quatro adesivos.",
+      "ilustracao": "selo-7"
+    },
+    {
+      "acao": "Só dois envelopes completos.",
+      "ilustracao": "fora-1"
+    },
+    {
+      "acao": "O toque enche a caixa e diminui o monte.",
+      "ilustracao": "cinco-toque-0"
+    },
+    {
+      "acao": "A caixa que tem uma peça conta.",
+      "ilustracao": "uma-so"
+    },
+    {
+      "acao": "Agora só as cheias.",
+      "ilustracao": "pergunta"
+    },
+    {
+      "acao": "Ainda cabe uma peça.",
+      "ilustracao": "lacuna"
+    },
+    {
+      "acao": "Escolher entre os cartões sem antecipar a resposta.",
+      "ilustracao": "escolha-final"
+    }
+  ],
+  "dialogos": [],
+  "som": {
+    "ambiente": "jardim",
+    "volume": 0.38,
+    "efeitos": []
+  },
+  "tratamentoVoz": {
+    "sha256": "f5c1416ff7a51b13cb46eb032ecd5b51a77a11453aea93e6c5e0aaa014dfdbc3",
+    "tempos": [
+      [52.45, 52.45],
+      [52.97, 52.93],
+      [53.46, 53.31],
+      [53.8, 53.8],
+      [54.71, 54.67],
+      [55.3, 55.06],
+      [55.8, 55.8]
+    ]
+  }
+}

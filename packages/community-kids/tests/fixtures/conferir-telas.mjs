@@ -39,6 +39,7 @@ export async function conferirTelas(
         const medida = await page.evaluate(medir)
         assert.ok(medida.sobra <= 0, `passa ${medida.sobra}px da largura`)
         assert.equal(medida.passa, null, 'um elemento passa da largura')
+        assert.equal(medida.tituloCoberto, false, 'o botão de fechar cobre o título da janela')
         assert.deepEqual(medida.quebradas, [], 'imagem quebrada')
         assert.deepEqual(medida.pequenos, [], 'botão com menos de 44 px')
         assert.ok(medida.amarelos <= amarelos, `${medida.amarelos} botões amarelos`)
@@ -96,6 +97,8 @@ function medir() {
     const { left, right } = el.getBoundingClientRect()
     return (left < -1 || right > innerWidth + 1) && !guardado(el)
   })
+  const fechar = caixa.querySelector('.kz-janela__fechar')?.getBoundingClientRect()
+  const titulo = caixa.querySelector('.kz-janela__titulo > .kz-secao')?.getBoundingClientRect()
   // A bolinha de cor é menor que o dedo, e o toque dela cresce por fora (`::after`).
   const alvo = (el) =>
     Math.max(
@@ -103,6 +106,14 @@ function medir() {
       Number.parseFloat(getComputedStyle(el, '::after').height) || 0,
     )
   return {
+    tituloCoberto: Boolean(
+      fechar &&
+        titulo &&
+        fechar.left < titulo.right &&
+        fechar.right > titulo.left &&
+        fechar.top < titulo.bottom &&
+        fechar.bottom > titulo.top,
+    ),
     sobra: document.documentElement.scrollWidth - document.documentElement.clientWidth,
     passa: passa ? nomeDe(passa) : null,
     quebradas: [...document.images]

@@ -29,7 +29,7 @@ export const X4_AULAS: AulasExploradorDoGrupo = {
       },
     },
     {
-      prompt: 'Cada símbolo esconde um número. Leve um cartão para a estrela.',
+      prompt: 'Toque no valor de uma estrela. Depois, descubra o valor da lua.',
       hints: [
         'Comece pela pista 1: nela só há estrelas.',
         'Um símbolo vale o mesmo nas duas pistas. Depois, a lua.',
@@ -46,7 +46,7 @@ export const X4_AULAS: AulasExploradorDoGrupo = {
     // Pergunta clássica da OBMEP: duas compras parecidas.
     {
       nome: DESAFIO,
-      prompt: 'Quanto custa cada um? Leia as duas compras e leve cada coisa ao seu preço.',
+      prompt: 'Compare as compras. Toque em cada objeto e depois no preço dele.',
       hints: [
         'Compare as compras: o que a segunda tem a mais?',
         'São 2 lápis a mais e 6 reais a mais. Quanto custa um lápis?',
@@ -80,8 +80,8 @@ export const X4_AULAS: AulasExploradorDoGrupo = {
   // E15 · Guardar em caixas
   15: [
     {
-      prompt: 'Toque nas caixas até guardar todas as peças.',
-      hints: ['Toque numa caixa vazia: ela enche com 5.', 'A sobra também precisa de caixa.'],
+      prompt: 'Toque em uma caixa de cada vez. Quantas caixas você usou para guardar as 31 peças?',
+      hints: ['Toque em uma caixa vazia. Entram até 5 peças.', 'A sobra também precisa de caixa.'],
       rever: 'No vídeo: sobraram dois carrinhos. Eles também precisam ficar guardados.',
       config: {
         mechanic: 'aula_exp_guardar',
@@ -96,14 +96,17 @@ export const X4_AULAS: AulasExploradorDoGrupo = {
         caixas: 7,
         whys: [
           { value: 6, text: 'A peça que sobrou também precisa de caixa.' },
-          { value: 8, text: 'A 8ª ficou vazia.' },
+          { value: 8, text: 'Uma caixa vazia não conta. Procure a que tem só uma peça.' },
         ],
         explanation: 'Isso! 6 caixas guardam 30. A peça que sobrou precisa da caixa 7.',
       },
     },
     {
-      prompt: 'Agora caixas de 3. Guarde as peças e descubra quantas caixas ficam cheias.',
-      hints: ['Toque nas caixas até acabar as peças.', 'Conte só as caixas com 3 peças.'],
+      prompt: 'Guarde as 17 peças. Cabem 3 em cada caixa. Quantas caixas ficaram cheias?',
+      hints: [
+        'Toque em uma caixa de cada vez até guardar tudo.',
+        'Conte só as caixas com 3 peças.',
+      ],
       rever:
         'No vídeo: com os adesivos, a sobra não forma outro envelope. Quem decide é a pergunta.',
       config: {
@@ -119,7 +122,7 @@ export const X4_AULAS: AulasExploradorDoGrupo = {
         mechanic: 'aula_exp_guardar',
         caixas: 5,
         whys: [
-          { value: 6, text: 'A 6ª não fica cheia: só tem 2.' },
+          { value: 6, text: 'A caixa com 2 peças ainda tem um lugar vazio. Conte só as cheias.' },
           { value: 2, text: '2 são as peças que sobram.' },
         ],
         explanation: 'Isso! 5 caixas de 3 são 15. As 2 que sobram não enchem outra.',

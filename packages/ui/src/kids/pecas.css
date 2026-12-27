@@ -3678,6 +3678,20 @@
       flex: 1 0 100%;
       order: 1;
     }
+    /* Mesmo com o Ouvir oculto nos Apoios, o X continua na primeira linha. */
+    .kz-janela__fechar + .kz-janela__miolo
+      > .kz-janela__titulo:first-child:has(> .kz-secao:first-child + .kz-ouvir) {
+      display: grid;
+      grid-template-rows: minmax(var(--fx-ouvir), auto) auto;
+      grid-template-columns: minmax(0, 1fr);
+      justify-items: center;
+    }
+    .kz-janela__miolo[data-alinhado="esquerda"] > .kz-janela__titulo:first-child {
+      justify-items: start;
+    }
+    .kz-janela__titulo:first-child > .kz-secao:first-child {
+      grid-row: 2;
+    }
   }
   /* Com a figura em cima, o X já não está na linha do título. */
   .kz-janela__miolo > * + .kz-janela__titulo {

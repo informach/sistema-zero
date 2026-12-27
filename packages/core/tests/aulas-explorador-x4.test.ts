@@ -281,7 +281,7 @@ describe('E15 · Guardar em caixas', () => {
       marks: ['etapa-2', 'carta-6', 'caixa-6'],
     })
     expect(check(m1, { caixas: cheias1, resposta: 8 })).toMatchObject({
-      feedback: 'A 8ª ficou vazia.',
+      feedback: 'Uma caixa vazia não conta. Procure a que tem só uma peça.',
       marks: ['etapa-2', 'carta-8', 'caixa-7'],
     })
   })
@@ -292,7 +292,7 @@ describe('E15 · Guardar em caixas', () => {
       marks: ['etapa-2'],
     })
     expect(check(m2, { caixas: cheias2, resposta: 6 })).toMatchObject({
-      feedback: 'A 6ª não fica cheia: só tem 2.',
+      feedback: 'A caixa com 2 peças ainda tem um lugar vazio. Conte só as cheias.',
       marks: ['etapa-2', 'carta-6', 'caixa-5'],
     })
     expect(check(m2, { caixas: cheias2, resposta: 2 })).toMatchObject({

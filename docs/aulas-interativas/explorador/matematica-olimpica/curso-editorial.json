@@ -3088,33 +3088,27 @@
         {
           "key": "ideia",
           "titulo": "Um desenho, um número",
-          "fala": "[upbeat, welcoming voice] O Dedé achou um bilhete secreto. Nele, cada desenho esconde um número. [engaging, energetic, conversational voice] O bilhete diz: coração, mais coração, mais dois, dá dez. [curious] Quanto vale um coração? [short pause] [engaging, energetic, conversational voice] Primeiro eu tiro o dois dos dois lados. Sobra: coração mais coração dá oito. [confident, clear, unhurried voice] Dois corações iguais que dão oito: quatro e quatro. [pleased, lively voice] O coração vale quatro, e vale quatro em qualquer lugar do bilhete. [engaging, energetic, conversational voice] É como um apelido: o desenho é o apelido de um número, e o apelido não muda no meio da conversa. [upbeat, encouraging voice] Mostre nos dedos quanto vale um coração. [short pause] Quatro! Cada coração vale quatro.",
+          "fala": "[upbeat, welcoming voice] Oi! Vem ver o bilhete secreto que o Dedé achou! Nele, cada desenho esconde um número. [engaging, energetic, conversational voice] O bilhete diz: coração, mais coração, mais dois, dá dez. [curious] Quanto vale um coração? [short pause] [engaging, energetic, conversational voice] Olha as dez bolinhas. Duas são as que aparecem depois dos corações. Primeiro eu tiro o dois dos dois lados. Sobram oito bolinhas para os dois corações. [confident, clear, unhurried voice] Como os corações são iguais, eu divido as oito bolinhas em dois grupos iguais. Quatro aqui e quatro ali. [pleased, lively voice] O coração vale quatro, e vale quatro em qualquer lugar do bilhete. [engaging, energetic, conversational voice] Vamos conferir? Quatro mais quatro dá oito. Com as duas bolinhas de volta, dá dez! [upbeat, encouraging voice] Mostre nos dedos quanto vale um coração. [short pause] Quatro! Cada coração vale quatro.",
           "naTela": [
-            [
-              "O Dedé achou um bilhete secreto.",
-              "Dedé com lupa e um bilhete na mão, no quarto. Helena à esquerda"
-            ],
+            ["Oi!", "Helena cumprimenta no centro. Abre o plano para Dedé e o bilhete"],
             [
               "O bilhete diz: coração, mais coração, mais dois, dá dez.",
               "o bilhete em close: dois corações, o número 2 e o 10, com bolinhas desenhadas embaixo de cada parte"
             ],
             ["Quanto vale um coração?", "pausa de 3 s: nada se mexe"],
             [
-              "Primeiro eu tiro o dois dos dois lados.",
+              "Olha as dez bolinhas.",
               "o 2 e duas bolinhas do 10 somem juntos; fica 8 do outro lado"
             ],
             [
-              "Dois corações iguais que dão oito: quatro e quatro.",
+              "Como os corações são iguais, eu divido as oito bolinhas em dois grupos iguais.",
               "as oito bolinhas se separam em dois grupos de quatro, um embaixo de cada coração"
             ],
             [
               "O coração vale quatro, e vale quatro em qualquer lugar do bilhete.",
               "um 4 aparece dentro de cada coração"
             ],
-            [
-              "É como um apelido: o desenho é o apelido de um número, e o apelido não muda no meio da conversa.",
-              "desenho de 2 a 3 s: um coração com um crachá escrito 4"
-            ],
+            ["Vamos conferir?", "recompor quatro, quatro e duas bolinhas na conta original"],
             [
               "Mostre nos dedos quanto vale um coração.",
               "pausa de 3 s: volta ao bilhete; os corações pulsam"
@@ -3124,7 +3118,7 @@
         {
           "key": "aplicar",
           "titulo": "Comece pela pista mais simples",
-          "fala": "[thoughtful] Num código, o mesmo desenho vale sempre o mesmo número. [upbeat, welcoming voice] A Debinha recebeu outro código, com duas pistas. [interested, animated voice] Oba, mais um código para eu descobrir! [engaging, energetic, conversational voice] Primeira pista: sol mais sol dá oito. Segunda pista: sol mais nuvem dá sete. [curious] Por qual pista dá para começar? [short pause] [engaging, energetic, conversational voice] Pela que só tem um tipo de desenho. Dois sóis iguais dão oito, então o sol vale quatro. [confident, clear, unhurried voice] Agora a segunda pista: o sol vale quatro. Quatro mais quanto dá sete? Cinco, seis, sete: a nuvem vale três. [pleased, lively voice] O sol vale quatro e a nuvem vale três, nas duas pistas. [engaging, energetic, conversational voice] Comece pela pista mais simples e leve o que descobriu para as outras. [upbeat, encouraging voice] Agora é a sua vez, numa balança. As duas peças são iguais, e com mais seis cubinhos elas pesam o mesmo que dezesseis cubinhos. [curious] Quanto vale cada peça? [short pause] [upbeat, encouraging voice] Comece pelos seis cubinhos que você já conhece.",
+          "fala": "[thoughtful] Num código, o mesmo desenho vale sempre o mesmo número. [upbeat, welcoming voice] A Debinha recebeu outro código, com duas pistas. [interested, animated voice] Oba, mais um código para eu descobrir! [engaging, energetic, conversational voice] Primeira pista: sol mais sol dá oito. Segunda pista: sol mais nuvem dá sete. [curious] Por qual pista dá para começar? [short pause] [engaging, energetic, conversational voice] Pela que só tem um tipo de desenho. Dois sóis iguais dão oito, então o sol vale quatro. [confident, clear, unhurried voice] Agora a segunda pista: o sol vale quatro. Quatro mais quanto dá sete? Cinco, seis, sete: a nuvem vale três. [pleased, lively voice] Vamos conferir a segunda pista? Quatro mais três dá sete! [engaging, energetic, conversational voice] Comece pela pista mais simples e leve o que descobriu para as outras. [upbeat, encouraging voice] Agora é a sua vez, numa balança. As duas peças são iguais, e com mais seis cubinhos elas pesam o mesmo que dezesseis cubinhos. [engaging, energetic, conversational voice] Toque num cubinho amarelo do lado das peças roxas. A balança inclinou! Agora toque num cubinho do outro lado. Viu como ela ficou reta outra vez? [curious] Continue tirando um de cada lado, até ficarem só as duas peças roxas desse lado. Quantos cubinhos sobraram do outro lado? [short pause] [confident, clear, unhurried voice] Dez! Esse é o peso das duas peças juntas. Divida os dez cubinhos em dois grupos iguais. Toque no cartão que mostra quanto vale uma peça só. [engaging, energetic, conversational voice] Na outra rodada, a estrela esconde um número e a lua esconde outro. Comece pelas duas estrelas que juntas valem doze. Toque no cartão que vale uma estrela. O número aparece em todas elas. Use a segunda pista e toque no valor da lua. [curious] No desafio das compras, um caderno e um lápis custam nove reais. Um caderno e três lápis custam quinze reais. Compare as duas compras. O que veio a mais na segunda? [short pause] [confident, clear, unhurried voice] Dois lápis a mais! Veja quanto o preço aumentou. Esse dinheiro a mais paga os dois lápis. Para descobrir o preço de um só, divida essa diferença em duas partes iguais. [upbeat, encouraging voice] Toque no lápis e depois no preço dele. Use a primeira compra para descobrir o preço do caderno. Toque no caderno e no preço dele. Toque em Conferir. [curious] No fim, a compra muda! Agora são dois cadernos e um lápis. Qual preço vai entrar duas vezes? [short pause] [upbeat, encouraging voice] O do caderno! Junte o preço de dois cadernos e o de um lápis e escolha o total.",
           "naTela": [
             [
               "Num código, o mesmo desenho vale sempre o mesmo número.",
@@ -3134,10 +3128,7 @@
               "A Debinha recebeu outro código, com duas pistas.",
               "Debinha no quarto com um bilhete de duas linhas. Helena à esquerda"
             ],
-            [
-              "Oba, mais um código para eu descobrir!",
-              "Debinha fala, segurando o bilhete com as duas mãos; nada mais se mexe"
-            ],
+            ["Oba, mais um código para eu descobrir!", "Debinha fala ao lado do bilhete"],
             [
               "Primeira pista: sol mais sol dá oito.",
               "as duas pistas aparecem no bilhete, uma de cada vez"
@@ -3152,7 +3143,7 @@
               "o 4 do sol desce para a segunda pista; três bolinhas aparecem embaixo da nuvem, uma a cada número"
             ],
             [
-              "O sol vale quatro e a nuvem vale três, nas duas pistas.",
+              "Vamos conferir a segunda pista?",
               "as duas pistas com os números dentro dos desenhos"
             ],
             [
@@ -3163,7 +3154,32 @@
               "Agora é a sua vez, numa balança.",
               "fusão para o palco do jogo da aula 14: a balança com duas peças iguais e seis cubinhos de um lado e dezesseis do outro"
             ],
-            ["Quanto vale cada peça?", "pausa de 3 s: nenhum cubinho sai da balança"]
+            [
+              "Toque num cubinho amarelo do lado das peças roxas.",
+              "um cubinho sai de cada lado. A balança inclina e volta ao equilíbrio"
+            ],
+            [
+              "Continue tirando um de cada lado, até ficarem só as duas peças roxas desse lado. Quantos cubinhos sobraram do outro lado?",
+              "pausa de 3 s: retirar os outros cinco pares. Esperar com dez cubinhos visíveis"
+            ],
+            ["Dez!", "mostrar as opções abaixo da balança e realçar uma única peça roxa"],
+            [
+              "Na outra rodada, a estrela esconde um número e a lua esconde outro.",
+              "contorno nas duas estrelas e depois na lua. Mostrar os cartões na base"
+            ],
+            [
+              "No desafio das compras, um caderno e um lápis custam nove reais. Um caderno e três lápis custam quinze reais. Compare as duas compras. O que veio a mais na segunda?",
+              "pausa de 3 s: duas compras alinhadas. Aguardar a comparação"
+            ],
+            ["Dois lápis a mais!", "destacar os dois lápis extras e os dois preços"],
+            [
+              "Toque no lápis e depois no preço dele.",
+              "indicar os objetos, os preços e o botão no rodapé, sem marcar resultados"
+            ],
+            [
+              "No fim, a compra muda! Agora são dois cadernos e um lápis. Qual preço vai entrar duas vezes?",
+              "pausa de 3 s: dois cadernos e um lápis sem valores marcados"
+            ]
           ]
         }
       ],
@@ -3209,19 +3225,19 @@
         {
           "key": "ideia",
           "titulo": "A sobra também precisa de lugar",
-          "fala": "[upbeat, welcoming voice] O Dedé quer guardar dez carrinhos em garagens de brinquedo, e em cada garagem cabem quatro. [curious] Quantas garagens ele precisa para guardar todos? [short pause] [confident, clear, unhurried voice] Uma garagem cheia guarda quatro. Duas guardam oito. [curious] Então duas garagens bastam, né? [engaging, energetic, conversational voice] Olha só, Zappy: sobraram dois carrinhos. Eles também precisam ficar guardados. [pleased, lively voice] Então são três garagens: duas cheias e uma com dois carrinhos. [engaging, energetic, conversational voice] É como um passeio de carro: se sobra uma pessoa, precisa de mais um carro, mesmo que ele vá meio vazio. [upbeat, encouraging voice] Mostre nos dedos quantas garagens o Dedé usou. [short pause] Três garagens. A última ficou com dois carrinhos.",
+          "fala": "[upbeat, welcoming voice] Oi! Vem ajudar o Dedé a guardar dez carrinhos. Em cada garagem de brinquedo cabem quatro carrinhos. [curious] De quantas garagens ele precisa para guardar todos? [short pause] [confident, clear, unhurried voice] Uma garagem cheia guarda quatro. Duas guardam oito. [curious] Pronto! Duas garagens já dão, né? [engaging, energetic, conversational voice] Olha só, Zappy: sobraram dois carrinhos. Eles também precisam ficar guardados. [pleased, lively voice] Então são três garagens: duas cheias e uma com dois carrinhos. [engaging, energetic, conversational voice] Repare na última garagem. Tem duas vagas livres, mas a gente usou essa garagem também. [upbeat, encouraging voice] Mostre nos dedos quantas garagens o Dedé usou. [short pause] Três garagens. A última ficou com dois carrinhos.",
           "naTela": [
             [
-              "O Dedé quer guardar dez carrinhos em garagens de brinquedo, e em cada garagem cabem quatro.",
+              "Oi!",
               "Dedé no tapete com dez carrinhos e garagens de quatro vagas. Helena à esquerda"
             ],
-            ["Quantas garagens ele precisa para guardar todos?", "pausa de 3 s: nada se mexe"],
+            ["De quantas garagens ele precisa para guardar todos?", "pausa de 3 s: nada se mexe"],
             [
               "Uma garagem cheia guarda quatro.",
               "duas garagens se enchem, quatro carrinhos de cada vez; o 4 e o 8 aparecem"
             ],
             [
-              "Então duas garagens bastam, né?",
+              "Pronto! Duas garagens já dão, né?",
               "o Zappy aparece no canto do tapete, longe das garagens e dos carrinhos de fora, e fala"
             ],
             [
@@ -3233,8 +3249,8 @@
               "os dois carrinhos entram numa terceira garagem"
             ],
             [
-              "É como um passeio de carro: se sobra uma pessoa, precisa de mais um carro, mesmo que ele vá meio vazio.",
-              "desenho de 2 a 3 s: dois carros cheios e um terceiro com uma pessoa só"
+              "Repare na última garagem.",
+              "detalhe das duas vagas ocupadas e das duas livres da última garagem"
             ],
             [
               "Mostre nos dedos quantas garagens o Dedé usou.",
@@ -3245,19 +3261,19 @@
         {
           "key": "aplicar",
           "titulo": "A pergunta decide a sobra",
-          "fala": "[thoughtful] Para guardar todos os carrinhos, a sobra ganhou uma garagem. [upbeat, welcoming voice] A Debinha tem dez adesivos e quer dar quatro para cada amiga, num envelope. [curious] Quantas amigas ganham um envelope com quatro? [short pause] [confident, clear, unhurried voice] Um envelope com quatro, outro com quatro: oito adesivos. Sobram dois. [engaging, energetic, conversational voice] Dois adesivos não completam um envelope de quatro. Por isso, duas amigas ganham envelope, e os dois que sobraram ficam com a Debinha. Com os carrinhos, a sobra pediu mais uma garagem. Com os adesivos, a sobra não forma outro envelope. Quem decide é a pergunta. [upbeat, encouraging voice] Agora é a sua vez. São trinta e uma peças, e cabem cinco em cada caixa. [curious] Quantas caixas você precisa para guardar todas? [short pause] [upbeat, encouraging voice] Encha uma caixa de cada vez e veja se ainda sobram peças.",
+          "fala": "[thoughtful] O Dedé guardou dez carrinhos. Dois ficaram na última garagem. A gente usou três garagens, mesmo sem encher a última. [upbeat, welcoming voice] Vamos experimentar com os dez adesivos da Debinha. Ela vai dar um envelope para cada amiga. Só pode entregar o envelope se tiver quatro adesivos. [curious] Quantas amigas vão ganhar adesivos? [short pause] [confident, clear, unhurried voice] Quatro no primeiro envelope e quatro no segundo. Já usamos oito adesivos. Sobram dois. [engaging, energetic, conversational voice] Dois adesivos não completam um envelope de quatro. Por isso, duas amigas ganham envelope, e os dois que sobraram ficam com a Debinha. Com os carrinhos, a sobra pediu mais uma garagem. Com os adesivos, a sobra não forma outro envelope. Quem decide é a pergunta. [upbeat, encouraging voice] Agora é a sua vez. Na primeira rodada, guarde as trinta e uma peças. Cabem cinco em cada caixa. [engaging, energetic, conversational voice] Toque numa caixa vazia. Olha, entraram cinco peças de uma vez! Continue tocando nas caixas vazias até guardar tudo. Quando aparecerem os cartões, escolha quantas caixas você usou. Conte até a que ficou com uma peça só. [confident, clear, unhurried voice] Na segunda rodada, são dezessete peças. Agora cabem três em cada caixa. Guarde todas, do mesmo jeito. Mas atenção! A pergunta mudou. Quantas caixas ficaram cheias? [curious] Esta caixa ficou com duas peças. Ela entra na conta das caixas cheias? [short pause] [upbeat, encouraging voice] Não! Ainda cabe mais uma peça ali. Conte só as caixas que têm três peças e toque no cartão com esse número.",
           "naTela": [
             [
-              "Para guardar todos os carrinhos, a sobra ganhou uma garagem.",
+              "O Dedé guardou dez carrinhos.",
               "o desenho da ideia da parte 1, pequeno, ao lado da Helena"
             ],
             [
-              "A Debinha tem dez adesivos e quer dar quatro para cada amiga, num envelope.",
+              "Vamos experimentar com os dez adesivos da Debinha.",
               "Debinha à mesa com dez adesivos e envelopes. Helena à esquerda"
             ],
-            ["Quantas amigas ganham um envelope com quatro?", "pausa de 3 s: nada se mexe"],
+            ["Quantas amigas vão ganhar adesivos?", "pausa de 3 s: nada se mexe"],
             [
-              "Um envelope com quatro, outro com quatro: oito adesivos.",
+              "Quatro no primeiro envelope e quatro no segundo.",
               "dois envelopes se enchem, quatro adesivos de cada vez; os dois que sobram ficam na mesa"
             ],
             [
@@ -3273,8 +3289,20 @@
               "fusão para o palco do jogo da aula 15: as caixas vazias e as peças"
             ],
             [
-              "Quantas caixas você precisa para guardar todas?",
-              "pausa de 3 s: nenhuma caixa se enche"
+              "Toque numa caixa vazia.",
+              "o dedo toca uma caixa, entram cinco e o monte diminui. A próxima recebe o toque"
+            ],
+            [
+              "Quando aparecerem os cartões, escolha quantas caixas você usou.",
+              "seis cheias, uma com uma peça e uma vazia. Apontar a sobra e os cartões sem escolher"
+            ],
+            [
+              "Na segunda rodada, são dezessete peças.",
+              "outras caixas com três lugares. Os toques guardam todas as peças. Surge a pergunta sobre as cheias"
+            ],
+            [
+              "Esta caixa ficou com duas peças. Ela entra na conta das caixas cheias?",
+              "pausa de 3 s: destacar a caixa com duas peças e o espaço em branco"
             ]
           ]
         }
