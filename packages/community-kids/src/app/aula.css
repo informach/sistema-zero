@@ -135,7 +135,7 @@ body:has(.kz-internet--aula) .kz-internet:not(.kz-internet--aula) {
 }
 @media (width >= 68rem) {
   .kz-estudio-na-aula {
-    height: clamp(24rem, 46dvh, 29rem);
+    height: clamp(36rem, 64dvh, 40rem);
   }
 }
 
