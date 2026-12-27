@@ -92,6 +92,8 @@ function Linha({
   const marco = config.marco ?? inicio + passo
   const antes = (marco - inicio) / passo
   const bw = (LX1 - LX0) / n
+  const painel = useRef<HTMLDivElement>(null)
+  const estreito = useLarguraMedida(painel) < 720
   const passos = play.andou
   const fim = passos >= n || marks.has('etapa-2')
   const [treme, setTreme] = useState<number | null>(null)
@@ -102,7 +104,7 @@ function Linha({
     if (parado) return
     if (passos >= n) {
       onSay(
-        `O evento acabou às ${aulaHora(inicio + passo * n)}. Quanto tempo passa das ${aulaHora(marco)}?`,
+        `A sessão terminou às ${aulaHora(inicio + passo * n)}. Quantos minutos vieram depois das ${aulaHora(marco)}?`,
       )
       return
     }
@@ -126,160 +128,168 @@ function Linha({
   }
 
   return (
-    <AreaX4 tema={T} label="A linha do tempo do evento">
-      <svg
-        width="1152"
-        height="160"
-        viewBox="0 0 1152 160"
-        aria-hidden="true"
-        className="absolute top-0 left-0"
-      >
-        {Array.from({ length: n + 1 }, (_, i) => (
-          <Relogio
-            // biome-ignore lint/suspicious/noArrayIndexKey: um relógio por marca
-            key={i}
-            cx={LX0 + i * bw - 24}
-            cy={70}
-            r={30}
-            minutos={inicio + i * passo}
-          />
-        ))}
-      </svg>
-      {Array.from({ length: n }, (_, i) => {
-        const feito = i < passos
-        const prox = i === passos
-        const mk = treme === i || marks.has(`bloco-${i}`)
-        return (
-          <button
-            // biome-ignore lint/suspicious/noArrayIndexKey: os pedaços são fixos
-            key={i}
-            type="button"
-            aria-label={`Pedaço de ${passo} minutos${feito ? ', já passou' : ''}`}
-            disabled={parado}
-            onClick={() => tocaBloco(i)}
-            style={{
-              ...pos(Math.round(LX0 + i * bw + 3), 232, Math.round(bw - 6), 56),
-              ...BALOO,
-              border: 0,
-              padding: 0,
-              borderRadius: 14,
-              cursor: 'pointer',
-              fontSize: 22,
-              color: i < antes ? T.deep : '#fff',
-              background: feito
-                ? i < antes
-                  ? X4_COR.amarelo
-                  : X4_COR.rosa
-                : prox
-                  ? X4_COR.amareloClaro
-                  : '#f4e6ee',
-              boxShadow: mk
-                ? `0 0 0 4px ${X4_COR.vermelho}`
-                : prox && passos < n
-                  ? `0 0 0 3px ${X4_COR.amarelo}`
-                  : `inset 0 0 0 3px ${T.edge}`,
-              animation: mk ? TREME_X4 : undefined,
-            }}
-          >
-            {feito ? passo : ''}
-          </button>
-        )
-      })}
-      <span
-        aria-hidden="true"
-        style={{
-          ...pos(Math.round(LX0 + antes * bw - 4), 192, 8, 140),
-          borderRadius: 4,
-          zIndex: 4,
-          background: passos >= antes ? X4_COR.amarelo : T.edge,
-          boxShadow: passos >= antes ? '0 0 0 4px rgba(255,192,46,.4)' : 'none',
-        }}
-      />
-      {Array.from({ length: n + 1 }, (_, i) => (
+    <div ref={painel} className="w-full min-w-0">
+      <AreaX4 tema={T} altura={estreito ? 824 : undefined} label="A linha do tempo da sessão">
+        <svg
+          width="1152"
+          height="160"
+          viewBox="0 0 1152 160"
+          aria-hidden="true"
+          className="absolute top-0 left-0"
+        >
+          {Array.from({ length: n + 1 }, (_, i) => (
+            <Relogio
+              // biome-ignore lint/suspicious/noArrayIndexKey: um relógio por marca
+              key={i}
+              cx={LX0 + i * bw - 24}
+              cy={70}
+              r={estreito ? 47 : 32}
+              minutos={inicio + i * passo}
+            />
+          ))}
+        </svg>
+        {Array.from({ length: n }, (_, i) => {
+          const feito = i < passos
+          const prox = i === passos
+          const mk = treme === i || marks.has(`bloco-${i}`)
+          return (
+            <button
+              // biome-ignore lint/suspicious/noArrayIndexKey: os pedaços são fixos
+              key={i}
+              type="button"
+              aria-label={`Pedaço de ${passo} minutos${feito ? ', já passou' : ''}`}
+              disabled={parado}
+              onClick={() => tocaBloco(i)}
+              style={{
+                ...pos(Math.round(LX0 + i * bw + 3), 232, Math.round(bw - 6), 56),
+                ...BALOO,
+                border: 0,
+                padding: 0,
+                borderRadius: 14,
+                cursor: 'pointer',
+                fontSize: estreito ? 42 : 32,
+                color: X4_COR.tinta,
+                background: feito
+                  ? i < antes
+                    ? X4_COR.amarelo
+                    : X4_COR.rosa
+                  : prox
+                    ? X4_COR.amareloClaro
+                    : '#f4e6ee',
+                boxShadow: mk
+                  ? `0 0 0 4px ${X4_COR.vermelho}`
+                  : prox && passos < n
+                    ? `0 0 0 3px ${X4_COR.amarelo}`
+                    : `inset 0 0 0 3px ${T.edge}`,
+                animation: mk ? TREME_X4 : undefined,
+              }}
+            >
+              {feito ? passo : ''}
+            </button>
+          )
+        })}
         <span
-          // biome-ignore lint/suspicious/noArrayIndexKey: um horário por marca
-          key={i}
           aria-hidden="true"
           style={{
-            ...pos(Math.round(LX0 + i * bw - 55), 336, 110),
-            ...BALOO,
-            textAlign: 'center',
-            fontSize: i === antes ? 30 : 24,
-            lineHeight: 1.1,
-            color: i === antes && passos >= antes ? T.main : X4_COR.tinta,
+            ...pos(Math.round(LX0 + antes * bw - 4), 192, 8, 140),
+            borderRadius: 4,
+            zIndex: 4,
+            background: passos >= antes ? X4_COR.amarelo : T.edge,
+            boxShadow: passos >= antes ? '0 0 0 4px rgba(255,192,46,.4)' : 'none',
           }}
-        >
-          {aulaHora(inicio + i * passo)}
-        </span>
-      ))}
-      <span
-        role="img"
-        aria-label={`Marcador às ${aulaHora(inicio + passos * passo)}`}
-        style={{
-          ...pos(Math.round(LX0 + passos * bw - 26), 234, 52, 52),
-          borderRadius: '50%',
-          background: X4_COR.amarelo,
-          boxShadow: '0 0 0 4px #0f1a33',
-          zIndex: 6,
-          pointerEvents: 'none',
-          transition: 'left .25s ease',
-        }}
-      />
-      <BotaoX4
-        tema={T}
-        label={`+${passo} min`}
-        disabled={parado}
-        onClick={andar}
-        style={{ ...pos(80, 420, 250, 100), fontSize: 40 }}
-      >
-        +{passo} min
-      </BotaoX4>
-      <div
-        role="status"
-        aria-label={`${passos * passo} minutos`}
-        style={{
-          ...pos(360, 412, 250, 116),
-          borderRadius: 26,
-          background: '#fff',
-          boxShadow: `0 0 0 3px ${T.edge}`,
-          display: 'flex',
-          flexDirection: 'column',
-          alignItems: 'center',
-          justifyContent: 'center',
-        }}
-      >
-        <span style={{ ...NUNITO, fontSize: 20, color: T.deep }}>minutos</span>
-        <span style={{ ...BALOO, fontSize: 60, color: T.main }}>{passos * passo}</span>
-      </div>
-      {fim ? (
-        <>
+        />
+        {Array.from({ length: n + 1 }, (_, i) => (
           <span
+            // biome-ignore lint/suspicious/noArrayIndexKey: um horário por marca
+            key={i}
             aria-hidden="true"
             style={{
-              ...pos(660, 400, 480),
+              ...pos(Math.round(LX0 + i * bw - 73), 336, 146),
               ...BALOO,
-              fontSize: 30,
+              textAlign: 'center',
+              fontSize: estreito ? 44 : 32,
               lineHeight: 1.1,
-              color: X4_COR.tinta,
+              color: i === antes && passos >= antes ? T.main : X4_COR.tinta,
             }}
           >
-            passa das {aulaHora(marco)}?
+            {aulaHora(inicio + i * passo)}
           </span>
-          <CartasX4
-            opcoes={config.cartas}
-            escolha={play.resposta}
-            marks={marks}
-            certa={certa}
-            disabled={parado}
-            tema={T}
-            largura={140}
-            gap={20}
-            onPick={(resposta) => decide({ ...play, resposta })}
-            style={pos(660, 456)}
-          />
-        </>
-      ) : null}
-    </AreaX4>
+        ))}
+        <span
+          role="img"
+          aria-label={`Marcador às ${aulaHora(inicio + passos * passo)}`}
+          style={{
+            ...pos(Math.round(LX0 + passos * bw - 26), 234, 52, 52),
+            borderRadius: '50%',
+            background: X4_COR.amarelo,
+            boxShadow: '0 0 0 4px #0f1a33',
+            zIndex: 6,
+            pointerEvents: 'none',
+            transition: 'left .25s ease',
+          }}
+        />
+        <BotaoX4
+          tema={T}
+          label={`+${passo} min`}
+          disabled={parado || fim}
+          onClick={andar}
+          style={{
+            ...(estreito ? pos(105, 420, 452, 136) : pos(80, 420, 250, 100)),
+            fontSize: estreito ? 62 : 40,
+          }}
+        >
+          +{passo} min
+        </BotaoX4>
+        <div
+          role="status"
+          aria-label={`${passos * passo} minutos`}
+          style={{
+            ...(estreito ? pos(620, 420, 456, 136) : pos(360, 412, 250, 116)),
+            borderRadius: 26,
+            background: '#fff',
+            boxShadow: `0 0 0 3px ${T.edge}`,
+            display: 'flex',
+            flexDirection: 'column',
+            alignItems: 'center',
+            justifyContent: 'center',
+          }}
+        >
+          <span style={{ ...NUNITO, fontSize: estreito ? 38 : 20, color: T.deep }}>minutos</span>
+          <span style={{ ...BALOO, fontSize: 60, color: T.main }}>{passos * passo}</span>
+        </div>
+        {fim ? (
+          <>
+            <span
+              aria-hidden="true"
+              style={{
+                ...(estreito ? pos(90, 600, 1000) : pos(650, 397, 510)),
+                textAlign: 'center',
+                ...BALOO,
+                fontSize: estreito ? 49 : 31,
+                lineHeight: 1.1,
+                color: X4_COR.tinta,
+              }}
+            >
+              Minutos depois das {aulaHora(marco)}?
+            </span>
+            <CartasX4
+              opcoes={config.cartas}
+              escolha={play.resposta}
+              marks={marks}
+              certa={certa}
+              disabled={parado}
+              tema={T}
+              largura={estreito ? 276 : 140}
+              altura={estreito ? 155 : 110}
+              fonte={estreito ? 78 : 56}
+              gap={estreito ? 48 : 20}
+              onPick={(resposta) => decide({ ...play, resposta })}
+              style={estreito ? pos(138, 690) : pos(660, 456)}
+            />
+          </>
+        ) : null}
+      </AreaX4>
+    </div>
   )
 }
 

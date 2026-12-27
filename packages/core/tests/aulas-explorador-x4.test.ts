@@ -399,11 +399,11 @@ describe('E17 · A linha do tempo', () => {
       feedback: 'Toque em +15 min para andar.',
     })
     expect(check(m1, { andou: 6 })).toMatchObject({
-      feedback: '90 minutos: o evento acabou às 11h15. Quanto tempo passa das 10h?',
+      feedback: 'A sessão terminou às 11h15. Quantos minutos de sessão vieram depois das 10h?',
       marks: ['etapa-2'],
     })
     expect(check(m1, { andou: 6, resposta: 90 })).toMatchObject({
-      feedback: '90 é o evento todo, começando às 9h45.',
+      feedback: '90 minutos é a sessão toda. Conte apenas os trechos cor-de-rosa, depois das 10h.',
       marks: [
         'etapa-2',
         'carta-90',

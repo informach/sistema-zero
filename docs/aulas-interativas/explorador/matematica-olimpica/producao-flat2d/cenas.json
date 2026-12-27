@@ -6331,7 +6331,7 @@
       "clipe": "video-17-ideia",
       "aula": 17,
       "titulo": "Até a hora cheia, e depois o resto",
-      "duracaoEstimadaS": 56,
+      "duracaoEstimadaS": 72,
       "elenco": ["helena", "dede-crianca"],
       "figurino": {
         "helena": "helena-aula",
@@ -6341,108 +6341,108 @@
       "objetos": ["relogio-de-ponteiros", "linha-do-tempo", "bloco-de-quinze-minutos", "televisao"],
       "planos": [
         {
-          "ancora": "O desenho animado favorito do Dedé começa às duas e quarenta e cinco e dura meia hora.",
+          "ancora": "Oi!",
           "plano": "conjunto",
           "alvo": "cena"
         },
         {
-          "ancora": "Vamos pôr numa linha.",
+          "ancora": "Primeiro eu ando até a hora cheia.",
           "plano": "detalhe",
           "alvo": "linha-do-tempo"
         },
         {
-          "ancora": "Para medir um tempo que passa da hora cheia, ande até ela e depois conte o resto.",
+          "ancora": "Uma volta inteira do ponteiro grande leva sessenta minutos.",
           "plano": "conjunto",
           "alvo": "relogio",
           "transicao": "corte"
         },
         {
-          "ancora": "Faça no ar, com o dedo, a volta de quinze minutos do ponteiro grande: um quarto do relógio.",
+          "ancora": "Faça junto com o Dedé. Aponte o dedo para o doze e desenhe no ar uma curva até o três.",
           "plano": "detalhe",
           "alvo": "quarto-de-volta"
         }
       ],
       "eventos": [
         {
-          "ancora": "O desenho animado favorito do Dedé começa às duas e quarenta e cinco e dura meia hora.",
+          "ancora": "Oi!",
           "alvo": "cena",
           "mecanismo": "aparecer",
           "detalhe": "Dedé sentado no tapete diante da televisão; um relógio de ponteiros na parede marca 2h45. Helena à esquerda."
         },
         {
-          "ancora": "O desenho animado favorito do Dedé começa às duas e quarenta e cinco e dura meia hora.",
+          "ancora": "Oi!",
           "alvo": "helena",
           "pose": "apresentar",
           "expressao": "curiosa"
         },
         {
-          "ancora": "O desenho animado favorito do Dedé começa às duas e quarenta e cinco e dura meia hora.",
+          "ancora": "Oi!",
           "alvo": "dede-crianca",
           "pose": "sentado"
         },
         {
-          "ancora": "Quanto tempo do desenho passa depois das três horas?",
+          "ancora": "Quantos minutos de desenho a gente vai assistir depois das três horas?",
           "alvo": "helena",
           "pose": "escuta",
           "expressao": "curiosa",
           "pausaS": 3
         },
         {
-          "ancora": "Quanto tempo do desenho passa depois das três horas?",
+          "ancora": "Quantos minutos de desenho a gente vai assistir depois das três horas?",
           "alvo": "dede-crianca",
           "pose": "pensar"
         },
         {
-          "ancora": "Vamos pôr numa linha.",
+          "ancora": "Primeiro eu ando até a hora cheia.",
           "alvo": "linha-do-tempo",
           "mecanismo": "barra",
           "detalhe": "Uma linha do tempo aparece com a marca das 3h; um bloco de 15 minutos vai de 2h45 até 3h."
         },
         {
-          "ancora": "Uma hora tem sessenta minutos, e meia hora tem trinta.",
+          "ancora": "Veja a linha do tempo.",
           "alvo": "segundo-bloco",
           "mecanismo": "barra",
           "detalhe": "Um segundo bloco de 15 minutos aparece depois da marca das 3h."
         },
         {
-          "ancora": "Quinze minutos do desenho passam depois das três.",
+          "ancora": "O ponteiro grande vai do doze até o três.",
           "alvo": "segundo-bloco",
           "mecanismo": "contorno",
           "detalhe": "O segundo bloco ganha contorno."
         },
         {
-          "ancora": "Para medir um tempo que passa da hora cheia, ande até ela e depois conte o resto.",
+          "ancora": "Uma volta inteira do ponteiro grande leva sessenta minutos.",
           "alvo": "relogio",
           "mecanismo": "troca-estado",
-          "detalhe": "Volta ao tapete; o relógio marca 3h15 e o desenho termina."
+          "detalhe": "Volta ao tapete; o relógio marca 3h15 e mostra a volta inteira e um quarto dela."
         },
         {
-          "ancora": "Para medir um tempo que passa da hora cheia, ande até ela e depois conte o resto.",
+          "ancora": "Uma volta inteira do ponteiro grande leva sessenta minutos.",
           "alvo": "helena",
           "pose": "apresentar",
           "expressao": "satisfeita"
         },
         {
-          "ancora": "Para medir um tempo que passa da hora cheia, ande até ela e depois conte o resto.",
+          "ancora": "Uma volta inteira do ponteiro grande leva sessenta minutos.",
           "alvo": "dede-crianca",
           "pose": "comemorar"
         },
         {
-          "ancora": "Faça no ar, com o dedo, a volta de quinze minutos do ponteiro grande: um quarto do relógio.",
+          "ancora": "Faça junto com o Dedé. Aponte o dedo para o doze e desenhe no ar uma curva até o três.",
           "alvo": "quarto-de-volta",
           "mecanismo": "contorno",
-          "detalhe": "O relógio desenhado com um quarto da volta destacado."
+          "detalhe": "Dedé acompanha a curva com o dedo, do doze até o três."
         },
         {
-          "ancora": "Faça no ar, com o dedo, a volta de quinze minutos do ponteiro grande: um quarto do relógio.",
+          "ancora": "Faça junto com o Dedé. Aponte o dedo para o doze e desenhe no ar uma curva até o três.",
           "alvo": "helena",
           "pose": "escuta",
           "expressao": "atencao",
-          "pausaS": 3,
+          "pausaS": 4,
           "junto": true
         },
         {
-          "ancora": "Faça no ar, com o dedo, a volta de quinze minutos do ponteiro grande: um quarto do relógio.",
+          "ancora": "Faça junto com o Dedé. Aponte o dedo para o doze e desenhe no ar uma curva até o três.",
           "alvo": "dede-crianca",
           "pose": "apontar-d",
           "expressao": "satisfeita",
@@ -6455,7 +6455,7 @@
       "clipe": "video-17-ideia-1",
       "aula": 17,
       "titulo": "A volta da semana e os meses",
-      "duracaoEstimadaS": 56,
+      "duracaoEstimadaS": 78,
       "elenco": ["helena", "dede-crianca"],
       "figurino": {
         "helena": "helena-aula",
@@ -6465,17 +6465,17 @@
       "objetos": ["roda-da-semana", "calendario", "cartao-de-mes"],
       "planos": [
         {
-          "ancora": "Hoje é terça, e o Dedé vai ao parque daqui a oito dias.",
+          "ancora": "Já contamos minutos.",
           "plano": "conjunto",
           "alvo": "cena"
         },
         {
-          "ancora": "A semana tem sete dias.",
+          "ancora": "O Dedé começa na terça.",
           "plano": "detalhe",
           "alvo": "pino"
         },
         {
-          "ancora": "O ano tem doze meses, e eles não são todos iguais.",
+          "ancora": "Na hora de marcar um passeio, a gente olha o mês também.",
           "plano": "detalhe",
           "alvo": "meses-de-30",
           "transicao": "corte"
@@ -6486,7 +6486,7 @@
           "alvo": "calendario"
         },
         {
-          "ancora": "Diga em voz alta os sete dias da semana, começando no domingo.",
+          "ancora": "Vamos voltar à roda da semana. Qual é o dia depois de domingo?",
           "plano": "conjunto",
           "alvo": "cena",
           "transicao": "corte"
@@ -6494,19 +6494,19 @@
       ],
       "eventos": [
         {
-          "ancora": "Hoje é terça, e o Dedé vai ao parque daqui a oito dias.",
+          "ancora": "Já contamos minutos.",
           "alvo": "cena",
           "mecanismo": "aparecer",
           "detalhe": "Dedé no quarto diante de uma roda com os sete dias da semana; um pino está na terça. Helena à esquerda."
         },
         {
-          "ancora": "Hoje é terça, e o Dedé vai ao parque daqui a oito dias.",
+          "ancora": "Já contamos minutos.",
           "alvo": "helena",
           "pose": "apresentar",
           "expressao": "curiosa"
         },
         {
-          "ancora": "Hoje é terça, e o Dedé vai ao parque daqui a oito dias.",
+          "ancora": "Já contamos minutos.",
           "alvo": "dede-crianca",
           "pose": "repouso"
         },
@@ -6523,19 +6523,19 @@
           "pose": "pensar"
         },
         {
-          "ancora": "A semana tem sete dias.",
+          "ancora": "O Dedé começa na terça.",
           "alvo": "pino",
           "mecanismo": "trajeto",
           "detalhe": "O pino dá a volta na roda, casa por casa, e para outra vez na terça."
         },
         {
-          "ancora": "De oito dias, falta andar um: quarta.",
+          "ancora": "Para chegar a oito dias, falta mais um passo.",
           "alvo": "pino",
           "mecanismo": "mover",
           "detalhe": "O pino anda mais uma casa e para na quarta."
         },
         {
-          "ancora": "O ano tem doze meses, e eles não são todos iguais.",
+          "ancora": "Na hora de marcar um passeio, a gente olha o mês também.",
           "alvo": "meses-de-30",
           "mecanismo": "contorno",
           "detalhe": "Doze cartões de mês numa grade; os quatro de 30 dias acendem na ordem da fala."
@@ -6559,20 +6559,20 @@
           "expressao": "satisfeita"
         },
         {
-          "ancora": "Diga em voz alta os sete dias da semana, começando no domingo.",
+          "ancora": "Vamos voltar à roda da semana. Qual é o dia depois de domingo?",
           "alvo": "helena",
           "pose": "escuta",
           "expressao": "atencao",
           "pausaS": 3
         }
       ],
-      "terminaEm": "a roda da semana parada, enquanto quem assiste diz os sete dias"
+      "terminaEm": "a roda da semana com um pino no domingo, antes de falar os sete dias"
     },
     {
       "clipe": "video-17-aplicar",
       "aula": 17,
       "titulo": "A casa de partida não conta",
-      "duracaoEstimadaS": 61,
+      "duracaoEstimadaS": 150,
       "elenco": ["helena", "debinha-crianca"],
       "figurino": {
         "helena": "helena-aula",
@@ -6582,7 +6582,7 @@
       "objetos": ["calendario-de-parede", "pino", "arco-de-salto", "linha-do-tempo-do-jogo"],
       "planos": [
         {
-          "ancora": "Para medir um tempo, a gente anda até a hora cheia e depois conta o resto.",
+          "ancora": "No relógio, contamos os minutos que passam.",
           "plano": "medio",
           "alvo": "ideia-da-parte-1"
         },
@@ -6602,26 +6602,26 @@
           "alvo": "cena"
         },
         {
-          "ancora": "Agora é a sua vez, com um relógio.",
+          "ancora": "Agora é a sua vez!",
           "plano": "medio",
           "alvo": "palco-do-jogo",
           "transicao": "fusao"
         },
         {
-          "ancora": "Quanto tempo do evento passa depois das dez?",
-          "plano": "conjunto",
+          "ancora": "Toque em mais quinze minutos.",
+          "plano": "detalhe",
           "alvo": "linha-do-tempo"
         }
       ],
       "eventos": [
         {
-          "ancora": "Para medir um tempo, a gente anda até a hora cheia e depois conta o resto.",
+          "ancora": "No relógio, contamos os minutos que passam.",
           "alvo": "ideia-da-parte-1",
           "mecanismo": "aparecer",
           "detalhe": "O desenho da ideia da parte 1, pequeno, ao lado da Helena."
         },
         {
-          "ancora": "Para medir um tempo, a gente anda até a hora cheia e depois conta o resto.",
+          "ancora": "No relógio, contamos os minutos que passam.",
           "alvo": "helena",
           "pose": "apresentar",
           "expressao": "satisfeita"
@@ -6701,26 +6701,55 @@
           "pose": "comemorar"
         },
         {
-          "ancora": "Agora é a sua vez, com um relógio.",
+          "ancora": "Agora é a sua vez!",
           "alvo": "palco-do-jogo",
           "mecanismo": "troca-estado",
-          "detalhe": "Fusão para o palco do jogo da aula 17: a linha do tempo começando às 9h45, com a marca das 10h."
+          "detalhe": "Linha da sessão e botões do jogo."
         },
         {
-          "ancora": "Agora é a sua vez, com um relógio.",
+          "ancora": "Agora é a sua vez!",
           "alvo": "helena",
           "pose": "apresentar",
           "expressao": "curiosa"
         },
         {
-          "ancora": "Quanto tempo do evento passa depois das dez?",
+          "ancora": "Toque em mais quinze minutos.",
+          "alvo": "linha-do-tempo",
+          "mecanismo": "contar",
+          "detalhe": "Seis toques em +15 min. Distinguir o amarelo dos cinco trechos cor-de-rosa. Mostrar os cartões."
+        },
+        {
+          "ancora": "Agora a festa é no dia doze.",
+          "alvo": "calendario-do-jogo",
+          "mecanismo": "trajeto",
+          "detalhe": "O marcador percorre o calendário e troca de linha. O bolo fica no dia doze."
+        },
+        {
+          "ancora": "No desafio da semana, o Dedé começa na sexta.",
+          "alvo": "semana",
+          "mecanismo": "mover",
+          "detalhe": "Sete dias no grupo da sexta, demais cartões e botão Conferir na posição do jogo."
+        },
+        {
+          "ancora": "A Debinha tem outra pista.",
+          "alvo": "antes-de-hoje",
+          "mecanismo": "trajeto",
+          "detalhe": "Linha com anteontem, ontem, hoje, amanhã e depois de amanhã, partindo de domingo."
+        },
+        {
+          "ancora": "No último desafio, toque no mês e depois no grupo com o número de dias dele.",
+          "alvo": "meses",
+          "mecanismo": "mover",
+          "detalhe": "Abril vai para trinta dias. Mostrar os grupos e o local de Conferir."
+        },
+        {
+          "ancora": "A festa é quatro dias depois de vinte e oito de março. Março termina no dia trinta e um. Qual é o primeiro dia que você conta?",
           "alvo": "helena",
           "pose": "escuta",
-          "expressao": "curiosa",
           "pausaS": 3
         }
       ],
-      "terminaEm": "a linha do tempo do jogo com o começo às 9h45 e a marca das 10h, sem nenhum bloco andado"
+      "terminaEm": "a virada do mês de março, sem revelar o cartão correto"
     },
     {
       "clipe": "video-18-ideia",

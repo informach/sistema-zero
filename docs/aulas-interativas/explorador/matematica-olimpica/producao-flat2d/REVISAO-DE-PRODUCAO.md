@@ -2,7 +2,7 @@
 
 ## Revisão geral para 7 e 8 anos
 
-A fonte das falas é `docs/aulas-interativas-tecnico/matematica-olimpica/producao/explorador_video/`. Os 79 clipes das 32 aulas passaram pela conferência de roteiro, pausas, vozes e âncoras. A conferência após a aula 16 registra 167 convites à participação. Os testes dos jogos passaram nos 24 arquivos da faixa. A validação visual e o teste de interação de cada aula aparecem abaixo conforme a produção avança.
+A fonte das falas é `docs/aulas-interativas-tecnico/matematica-olimpica/producao/explorador_video/`. Os 79 clipes das 32 aulas passaram pela conferência de roteiro, pausas, vozes e âncoras. A conferência após a aula 17 registra 167 convites à participação. Os testes dos jogos passaram nos 24 arquivos da faixa. A validação visual e o teste de interação de cada aula aparecem abaixo conforme a produção avança.
 
 - Removemos a leitura dos comandos de navegação. Depois de esperar a resposta, a professora confirma uma descoberta ou dá a primeira pista para jogar.
 - Uma pergunta sobre o 132 agora distingue as dezenas soltas das que já entraram na centena. Para doze flores, a criança mostra três grupos de quatro com três dedos.
@@ -25,6 +25,7 @@ Para alterar uma animação na fonte, use o gerador da aula em `scripts/cursos/e
 | 6 | `caminhos_explorador.py` | 12 | `matematica_trem_explorador.py` |
 | 13 | `matematica_caixas_explorador.py` | 14 | `matematica_codigo_explorador.py` |
 | 15 | `matematica_guardar_explorador.py` | 16 | `matematica_unidade_explorador.py` |
+| 17 | `matematica_tempo_explorador.py` | | |
 
 ## Aula 1 · Contar, comparar e transformar quantidades
 
@@ -125,3 +126,9 @@ Para alterar uma animação na fonte, use o gerador da aula em `scripts/cursos/e
 - Na feira, comparar os pacotes na mesma unidade. O ponteiro volta ao zero antes da troca. Dois saltos de 100 g mostram a diferença. No exemplo da bicicleta, completar dez casas de 100 g e dobrar a barra para dois quilos.
 - No jogo, distinguir o peso do saco e quanto se acrescentou. Demonstrar o toque para adicionar e retirar, a devolução ao exceder o limite e o ajuste com 50 g. Deixar o cartão final para a criança. Na tela estreita ficam separados o mostrador, a caixa, a pergunta e os controles.
 - Passaram 29 testes e dois percursos com toque, erro e recuperação em 390 e 1280 px, mais arraste em 1280. Ouvi os 2 min 57 s e conferi 241 quadros de diálogo no ZIP. São 72 legendas, −18,3 LUFS e 3,29 s de silêncio no corte de 62,43 s.
+
+## Aula 17 · Semanas, meses e intervalos de tempo
+
+- O ponteiro acompanha o desenho do Dedé. A linha do tempo separa o que passou antes das três do que ainda falta. A criança acompanha a volta da semana e conta as mudanças de casa até a festa.
+- Separei as pistas de Dedé e Debinha para evitar duas referências incompatíveis de hoje. O jogo destaca os trechos depois das dez e traz a passagem de um mês ao outro. Quatro rodadas, erro, nova tentativa e conclusão conferidos em 390 e 1280 px. 29 testes de lógica e de interface passaram.
+- Ouvi o vídeo completo de 4 min 39 s. Corrigi o alinhamento de aniversário na fala da Debinha. Conferi o diálogo no pacote extraído, os três projetos SVG, as 116 legendas e as duas janelas de corte de 3,10 e 3,36 s. Áudio em −18,3 LUFS.

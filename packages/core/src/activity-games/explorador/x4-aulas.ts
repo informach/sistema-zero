@@ -199,7 +199,7 @@ export const X4_AULAS: AulasExploradorDoGrupo = {
   // E17 · A linha do tempo
   17: [
     {
-      prompt: 'O evento dura 90 minutos. Toque em +15 min até ele acabar.',
+      prompt: 'A sessão começa às 9h45 e dura 90 minutos. Toque em +15 min até o fim.',
       hints: ['Ande de 15 em 15 minutos.', 'Olhe a linha das 10h: conte só o que vem depois.'],
       rever: 'No vídeo: primeiro eu ando até a hora cheia.',
       config: {
@@ -215,7 +215,10 @@ export const X4_AULAS: AulasExploradorDoGrupo = {
         mechanic: 'aula_exp_tempo',
         resposta: 75,
         whys: [
-          { value: 90, text: '90 é o evento todo, começando às 9h45.' },
+          {
+            value: 90,
+            text: '90 minutos é a sessão toda. Conte apenas os trechos cor-de-rosa, depois das 10h.',
+          },
           { value: 15, text: '15 é antes das 10h.' },
         ],
         explanation: 'Isso! 15 minutos até as 10h. Depois das 10h, 90 menos 15: 75 minutos.',
@@ -247,7 +250,8 @@ export const X4_AULAS: AulasExploradorDoGrupo = {
     // Os dias da semana (EF02MA18) e a pergunta de ontem e anteontem do Canguru.
     {
       nome: DESAFIO,
-      prompt: 'Hoje é sexta. Leve cada conta ao dia da semana certo.',
+      prompt:
+        'O Dedé começa na sexta. Toque em um cartão e depois no dia da semana em que ele chega.',
       hints: [
         'A semana tem 7 dias: daqui a 7 dias é sexta de novo.',
         'Oito é 7 mais 1: um dia depois da sexta.',
@@ -268,7 +272,8 @@ export const X4_AULAS: AulasExploradorDoGrupo = {
             'A semana tem 7 dias. Em 7 dias ela dá a volta toda.',
             'Sete dias voltam para a sexta. Faltam mais 2.',
           ],
-          depois: 'Outra: anteontem foi domingo. Que dia será depois de amanhã?',
+          depois:
+            'Agora é a vez da Debinha. Ela diz que anteontem foi domingo. Que dia será depois de amanhã?',
           cartas: [
             ['terça', 'Terça é hoje. Ande mais dois dias.'],
             ['quarta', 'Quarta é amanhã. Ande mais um dia.'],
@@ -280,7 +285,7 @@ export const X4_AULAS: AulasExploradorDoGrupo = {
     // Os meses e as datas (EF02MA18).
     {
       nome: OUTRO_DESAFIO,
-      prompt: 'Quantos dias tem cada mês? Leve cada um ao seu lugar.',
+      prompt: 'Toque no mês e depois no grupo com o número de dias dele.',
       hints: [
         'Só quatro meses têm 30 dias: abril, junho, setembro e novembro.',
         'Fevereiro é o mês mais curto.',
@@ -302,7 +307,8 @@ export const X4_AULAS: AulasExploradorDoGrupo = {
             'Junho é um dos quatro meses de 30 dias.',
             'Dezembro não está entre os quatro meses de 30 dias.',
           ],
-          depois: 'Hoje é 28 de março. A festa é daqui a 4 dias. Que dia é a festa?',
+          depois:
+            'Hoje é 28 de março. A festa é daqui a 4 dias. Março tem 31 dias. Quando é a festa?',
           cartas: [
             ['31 de março', 'De 28 até 31 são só 3 dias. Falta um.'],
             ['32 de março', 'Março tem 31 dias. Depois dele vem abril.'],

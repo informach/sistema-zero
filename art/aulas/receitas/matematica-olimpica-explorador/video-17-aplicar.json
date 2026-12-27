@@ -1,0 +1,1749 @@
+{
+  "versao": 1,
+  "cenario": "clube-sala",
+  "esperaViva": true,
+  "atores": [
+    {
+      "id": "helena",
+      "x": 229,
+      "y": 147,
+      "escala": 1.14
+    },
+    {
+      "id": "debinha-crianca",
+      "x": 1640,
+      "y": 204,
+      "escala": 1.12,
+      "de": "a debinha está"
+    }
+  ],
+  "pecas": [
+    {
+      "arte": "clube-detetive-tempo-face",
+      "id": "retomar",
+      "x": 775,
+      "y": 215,
+      "escala": 0.62,
+      "ate": "a debinha está"
+    },
+    {
+      "arte": "clube-detetive-tempo-tres",
+      "id": "horas",
+      "x": 961,
+      "y": 401,
+      "escala": 0.62,
+      "ate": "a debinha está"
+    },
+    {
+      "arte": "clube-detetive-tempo-doze",
+      "id": "minutos",
+      "x": 961,
+      "y": 401,
+      "escala": 0.62,
+      "ate": "a debinha está"
+    },
+    {
+      "arte": "clube-detetive-tempo-inicio",
+      "id": "inicio",
+      "x": 855.0,
+      "y": 622,
+      "escala": 1,
+      "ate": "a debinha está"
+    },
+    {
+      "arte": "clube-detetive-tempo-folha",
+      "id": "festa",
+      "x": 412,
+      "y": 295,
+      "escala": 1,
+      "de": "a debinha está",
+      "ate": "agora é a sua"
+    },
+    {
+      "arte": "clube-detetive-tempo-bolo",
+      "id": "bolo",
+      "x": 1365,
+      "y": 339,
+      "escala": 0.79,
+      "de": "no dia oito",
+      "ate": "agora é a sua"
+    },
+    {
+      "arte": "clube-detetive-tempo-salto-0",
+      "id": "salto-0",
+      "x": 554,
+      "y": 322,
+      "escala": 1,
+      "de": "seis sete",
+      "ate": "agora é a sua"
+    },
+    {
+      "arte": "clube-detetive-tempo-salto-1",
+      "id": "salto-1",
+      "x": 816,
+      "y": 322,
+      "escala": 1,
+      "de": "sete oito",
+      "ate": "agora é a sua"
+    },
+    {
+      "arte": "clube-detetive-tempo-salto-2",
+      "id": "salto-2",
+      "x": 1078,
+      "y": 322,
+      "escala": 1,
+      "de": "oito três movimentos",
+      "ate": "agora é a sua"
+    },
+    {
+      "arte": "clube-detetive-tempo-pino",
+      "id": "salta",
+      "x": 517,
+      "y": 638,
+      "escala": 0.94,
+      "de": "hoje é dia",
+      "ate": "agora é a sua",
+      "mover": [
+        {
+          "em": "seis sete",
+          "x": 779,
+          "y": 638,
+          "duracao": 0.49,
+          "arco": 62
+        },
+        {
+          "em": "sete oito",
+          "x": 1041,
+          "y": 638,
+          "duracao": 0.49,
+          "arco": 62
+        },
+        {
+          "em": "oito três movimentos",
+          "x": 1303,
+          "y": 638,
+          "duracao": 0.49,
+          "arco": 62
+        }
+      ]
+    },
+    {
+      "arte": "clube-detetive-tempo-cinza",
+      "id": "cinza",
+      "x": 448,
+      "y": 451,
+      "escala": 1,
+      "de": "a casa de hoje",
+      "ate": "agora é a sua"
+    },
+    {
+      "arte": "clube-detetive-tempo-resposta",
+      "id": "resposta",
+      "x": 801.0,
+      "y": 760,
+      "escala": 1,
+      "de": "faltam três",
+      "ate": "agora é a sua"
+    },
+    {
+      "arte": "clube-detetive-tempo-sessao",
+      "id": "sessao",
+      "x": 384,
+      "y": 264,
+      "escala": 1,
+      "de": "agora é a sua",
+      "ate": "agora a festa",
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-tempo-bola",
+      "id": "anda",
+      "x": 438,
+      "y": 380,
+      "escala": 1,
+      "de": "agora é a sua",
+      "ate": "agora a festa",
+      "frente": true,
+      "mover": [
+        {
+          "em": {
+            "fala": "toque em mais quinze",
+            "offset": 1.47,
+            "vez": 1,
+            "fim": false
+          },
+          "x": 601,
+          "y": 380,
+          "duracao": 0.28,
+          "arco": 0
+        },
+        {
+          "em": {
+            "fala": "continue tocando",
+            "offset": 0.28,
+            "vez": 1,
+            "fim": false
+          },
+          "x": 764,
+          "y": 380,
+          "duracao": 0.28,
+          "arco": 0
+        },
+        {
+          "em": {
+            "fala": "continue tocando",
+            "offset": 0.89,
+            "vez": 1,
+            "fim": false
+          },
+          "x": 927,
+          "y": 380,
+          "duracao": 0.28,
+          "arco": 0
+        },
+        {
+          "em": {
+            "fala": "continue tocando",
+            "offset": 1.5,
+            "vez": 1,
+            "fim": false
+          },
+          "x": 1090,
+          "y": 380,
+          "duracao": 0.28,
+          "arco": 0
+        },
+        {
+          "em": {
+            "fala": "continue tocando",
+            "offset": 2.1100000000000003,
+            "vez": 1,
+            "fim": false
+          },
+          "x": 1253,
+          "y": 380,
+          "duracao": 0.28,
+          "arco": 0
+        },
+        {
+          "em": {
+            "fala": "continue tocando",
+            "offset": 2.7199999999999998,
+            "vez": 1,
+            "fim": false
+          },
+          "x": 1416,
+          "y": 380,
+          "duracao": 0.28,
+          "arco": 0
+        }
+      ]
+    },
+    {
+      "arte": "clube-detetive-tempo-mais-0",
+      "id": "mais-0",
+      "x": 473,
+      "y": 383,
+      "escala": 1,
+      "de": {
+        "fala": "toque em mais quinze",
+        "offset": 1.47,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": "agora a festa",
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-dedo",
+      "id": "toque-0",
+      "x": 500,
+      "y": 598,
+      "escala": 1,
+      "de": {
+        "fala": "toque em mais quinze",
+        "offset": 0.3999999999999999,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": {
+        "fala": "toque em mais quinze",
+        "offset": 1.65,
+        "vez": 1,
+        "fim": false
+      },
+      "frente": true,
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-tempo-mais-1",
+      "id": "mais-1",
+      "x": 636,
+      "y": 383,
+      "escala": 1,
+      "de": {
+        "fala": "continue tocando",
+        "offset": 0.28,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": "agora a festa",
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-dedo",
+      "id": "toque-1",
+      "x": 500,
+      "y": 598,
+      "escala": 1,
+      "de": {
+        "fala": "continue tocando",
+        "offset": 0.030000000000000027,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": {
+        "fala": "continue tocando",
+        "offset": 0.46,
+        "vez": 1,
+        "fim": false
+      },
+      "frente": true,
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-tempo-mais-2",
+      "id": "mais-2",
+      "x": 799,
+      "y": 383,
+      "escala": 1,
+      "de": {
+        "fala": "continue tocando",
+        "offset": 0.89,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": "agora a festa",
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-dedo",
+      "id": "toque-2",
+      "x": 500,
+      "y": 598,
+      "escala": 1,
+      "de": {
+        "fala": "continue tocando",
+        "offset": 0.64,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": {
+        "fala": "continue tocando",
+        "offset": 1.07,
+        "vez": 1,
+        "fim": false
+      },
+      "frente": true,
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-tempo-mais-3",
+      "id": "mais-3",
+      "x": 962,
+      "y": 383,
+      "escala": 1,
+      "de": {
+        "fala": "continue tocando",
+        "offset": 1.5,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": "agora a festa",
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-dedo",
+      "id": "toque-3",
+      "x": 500,
+      "y": 598,
+      "escala": 1,
+      "de": {
+        "fala": "continue tocando",
+        "offset": 1.25,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": {
+        "fala": "continue tocando",
+        "offset": 1.68,
+        "vez": 1,
+        "fim": false
+      },
+      "frente": true,
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-tempo-mais-4",
+      "id": "mais-4",
+      "x": 1125,
+      "y": 383,
+      "escala": 1,
+      "de": {
+        "fala": "continue tocando",
+        "offset": 2.1100000000000003,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": "agora a festa",
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-dedo",
+      "id": "toque-4",
+      "x": 500,
+      "y": 598,
+      "escala": 1,
+      "de": {
+        "fala": "continue tocando",
+        "offset": 1.8600000000000003,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": {
+        "fala": "continue tocando",
+        "offset": 2.2900000000000005,
+        "vez": 1,
+        "fim": false
+      },
+      "frente": true,
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-tempo-mais-5",
+      "id": "mais-5",
+      "x": 1288,
+      "y": 383,
+      "escala": 1,
+      "de": {
+        "fala": "continue tocando",
+        "offset": 2.7199999999999998,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": "agora a festa",
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-dedo",
+      "id": "toque-5",
+      "x": 500,
+      "y": 598,
+      "escala": 1,
+      "de": {
+        "fala": "continue tocando",
+        "offset": 2.4699999999999998,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": {
+        "fala": "continue tocando",
+        "offset": 2.9,
+        "vez": 1,
+        "fim": false
+      },
+      "frente": true,
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-tempo-contador-0",
+      "id": "contador-0",
+      "x": 725.5,
+      "y": 629,
+      "escala": 1,
+      "de": "agora é a sua",
+      "ate": {
+        "fala": "toque em mais quinze",
+        "offset": 1.47,
+        "vez": 1,
+        "fim": false
+      },
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-tempo-contador-1",
+      "id": "contador-1",
+      "x": 725.5,
+      "y": 629,
+      "escala": 1,
+      "de": {
+        "fala": "toque em mais quinze",
+        "offset": 1.47,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": {
+        "fala": "continue tocando",
+        "offset": 0.28,
+        "vez": 1,
+        "fim": false
+      },
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-tempo-contador-2",
+      "id": "contador-2",
+      "x": 725.5,
+      "y": 629,
+      "escala": 1,
+      "de": {
+        "fala": "continue tocando",
+        "offset": 0.28,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": {
+        "fala": "continue tocando",
+        "offset": 0.89,
+        "vez": 1,
+        "fim": false
+      },
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-tempo-contador-3",
+      "id": "contador-3",
+      "x": 725.5,
+      "y": 629,
+      "escala": 1,
+      "de": {
+        "fala": "continue tocando",
+        "offset": 0.89,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": {
+        "fala": "continue tocando",
+        "offset": 1.5,
+        "vez": 1,
+        "fim": false
+      },
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-tempo-contador-4",
+      "id": "contador-4",
+      "x": 725.5,
+      "y": 629,
+      "escala": 1,
+      "de": {
+        "fala": "continue tocando",
+        "offset": 1.5,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": {
+        "fala": "continue tocando",
+        "offset": 2.1100000000000003,
+        "vez": 1,
+        "fim": false
+      },
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-tempo-contador-5",
+      "id": "contador-5",
+      "x": 725.5,
+      "y": 629,
+      "escala": 1,
+      "de": {
+        "fala": "continue tocando",
+        "offset": 2.1100000000000003,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": {
+        "fala": "continue tocando",
+        "offset": 2.7199999999999998,
+        "vez": 1,
+        "fim": false
+      },
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-tempo-contador-6",
+      "id": "contador-6",
+      "x": 725.5,
+      "y": 629,
+      "escala": 1,
+      "de": {
+        "fala": "continue tocando",
+        "offset": 2.7199999999999998,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": "agora a festa",
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-tempo-tempo-depois",
+      "id": "tempo-depois",
+      "x": 1002,
+      "y": 544,
+      "escala": 1,
+      "de": {
+        "fala": "continue tocando",
+        "offset": 2.7199999999999998,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": "agora a festa"
+    },
+    {
+      "arte": "clube-detetive-tempo-rosa",
+      "id": "rosa",
+      "x": 627,
+      "y": 370,
+      "escala": 1,
+      "de": "some só os trechos",
+      "ate": "e toque no resultado",
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-tempo-calendario",
+      "id": "calendario",
+      "x": 384,
+      "y": 264,
+      "escala": 1,
+      "de": "agora a festa",
+      "ate": "no desafio da semana",
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-tempo-um-dia",
+      "id": "um-dia",
+      "x": 1051,
+      "y": 332,
+      "escala": 1,
+      "de": "agora a festa",
+      "ate": "no desafio da semana"
+    },
+    {
+      "arte": "clube-detetive-tempo-andou-0",
+      "id": "andou-0",
+      "x": 617,
+      "y": 426,
+      "escala": 1,
+      "de": {
+        "fala": "toque em mais um dia",
+        "offset": 1.1,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": "no desafio da semana",
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-dedo",
+      "id": "dia-0",
+      "x": 1131,
+      "y": 366,
+      "escala": 1,
+      "de": {
+        "fala": "toque em mais um dia",
+        "offset": 0.14000000000000012,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": {
+        "fala": "toque em mais um dia",
+        "offset": 1.1800000000000002,
+        "vez": 1,
+        "fim": false
+      },
+      "frente": true,
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-tempo-andou-1",
+      "id": "andou-1",
+      "x": 699,
+      "y": 426,
+      "escala": 1,
+      "de": {
+        "fala": "continue até o bolo",
+        "offset": -1.16,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": "no desafio da semana",
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-dedo",
+      "id": "dia-1",
+      "x": 1131,
+      "y": 366,
+      "escala": 1,
+      "de": {
+        "fala": "continue até o bolo",
+        "offset": -1.278,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": {
+        "fala": "continue até o bolo",
+        "offset": -1.0799999999999998,
+        "vez": 1,
+        "fim": false
+      },
+      "frente": true,
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-tempo-andou-2",
+      "id": "andou-2",
+      "x": 781,
+      "y": 426,
+      "escala": 1,
+      "de": {
+        "fala": "continue até o bolo",
+        "offset": -0.72,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": "no desafio da semana",
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-dedo",
+      "id": "dia-2",
+      "x": 1131,
+      "y": 366,
+      "escala": 1,
+      "de": {
+        "fala": "continue até o bolo",
+        "offset": -0.838,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": {
+        "fala": "continue até o bolo",
+        "offset": -0.64,
+        "vez": 1,
+        "fim": false
+      },
+      "frente": true,
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-tempo-andou-3",
+      "id": "andou-3",
+      "x": 863,
+      "y": 426,
+      "escala": 1,
+      "de": {
+        "fala": "continue até o bolo",
+        "offset": -0.2799999999999999,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": "no desafio da semana",
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-dedo",
+      "id": "dia-3",
+      "x": 1131,
+      "y": 366,
+      "escala": 1,
+      "de": {
+        "fala": "continue até o bolo",
+        "offset": -0.3979999999999999,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": {
+        "fala": "continue até o bolo",
+        "offset": -0.1999999999999999,
+        "vez": 1,
+        "fim": false
+      },
+      "frente": true,
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-tempo-andou-4",
+      "id": "andou-4",
+      "x": 945,
+      "y": 426,
+      "escala": 1,
+      "de": {
+        "fala": "continue até o bolo",
+        "offset": 0.16000000000000014,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": "no desafio da semana",
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-dedo",
+      "id": "dia-4",
+      "x": 1131,
+      "y": 366,
+      "escala": 1,
+      "de": {
+        "fala": "continue até o bolo",
+        "offset": 0.04200000000000015,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": {
+        "fala": "continue até o bolo",
+        "offset": 0.24000000000000016,
+        "vez": 1,
+        "fim": false
+      },
+      "frente": true,
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-tempo-andou-5",
+      "id": "andou-5",
+      "x": 453,
+      "y": 498,
+      "escala": 1,
+      "de": {
+        "fala": "continue até o bolo",
+        "offset": 0.6000000000000001,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": "no desafio da semana",
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-dedo",
+      "id": "dia-5",
+      "x": 1131,
+      "y": 366,
+      "escala": 1,
+      "de": {
+        "fala": "continue até o bolo",
+        "offset": 0.4820000000000001,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": {
+        "fala": "continue até o bolo",
+        "offset": 0.68,
+        "vez": 1,
+        "fim": false
+      },
+      "frente": true,
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-tempo-andou-6",
+      "id": "andou-6",
+      "x": 535,
+      "y": 498,
+      "escala": 1,
+      "de": {
+        "fala": "continue até o bolo",
+        "offset": 1.0400000000000003,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": "no desafio da semana",
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-dedo",
+      "id": "dia-6",
+      "x": 1131,
+      "y": 366,
+      "escala": 1,
+      "de": {
+        "fala": "continue até o bolo",
+        "offset": 0.9220000000000003,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": {
+        "fala": "continue até o bolo",
+        "offset": 1.1200000000000003,
+        "vez": 1,
+        "fim": false
+      },
+      "frente": true,
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-tempo-andou-7",
+      "id": "andou-7",
+      "x": 617,
+      "y": 498,
+      "escala": 1,
+      "de": {
+        "fala": "continue até o bolo",
+        "offset": 1.4800000000000002,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": "no desafio da semana",
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-dedo",
+      "id": "dia-7",
+      "x": 1131,
+      "y": 366,
+      "escala": 1,
+      "de": {
+        "fala": "continue até o bolo",
+        "offset": 1.362,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": {
+        "fala": "continue até o bolo",
+        "offset": 1.5600000000000003,
+        "vez": 1,
+        "fim": false
+      },
+      "frente": true,
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-tempo-andou-8",
+      "id": "andou-8",
+      "x": 699,
+      "y": 498,
+      "escala": 1,
+      "de": {
+        "fala": "continue até o bolo",
+        "offset": 1.9200000000000002,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": "no desafio da semana",
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-dedo",
+      "id": "dia-8",
+      "x": 1131,
+      "y": 366,
+      "escala": 1,
+      "de": {
+        "fala": "continue até o bolo",
+        "offset": 1.802,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": {
+        "fala": "continue até o bolo",
+        "offset": 2.0,
+        "vez": 1,
+        "fim": false
+      },
+      "frente": true,
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-tempo-pino",
+      "id": "pino-0",
+      "x": 541,
+      "y": 396,
+      "escala": 0.37,
+      "de": "agora a festa",
+      "ate": {
+        "fala": "toque em mais um dia",
+        "offset": 1.1,
+        "vez": 1,
+        "fim": false
+      },
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-tempo-pino",
+      "id": "pino-1",
+      "x": 623,
+      "y": 396,
+      "escala": 0.37,
+      "de": {
+        "fala": "toque em mais um dia",
+        "offset": 1.1,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": {
+        "fala": "continue até o bolo",
+        "offset": -1.16,
+        "vez": 1,
+        "fim": false
+      },
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-tempo-pino",
+      "id": "pino-2",
+      "x": 705,
+      "y": 396,
+      "escala": 0.37,
+      "de": {
+        "fala": "continue até o bolo",
+        "offset": -1.16,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": {
+        "fala": "continue até o bolo",
+        "offset": -0.72,
+        "vez": 1,
+        "fim": false
+      },
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-tempo-pino",
+      "id": "pino-3",
+      "x": 787,
+      "y": 396,
+      "escala": 0.37,
+      "de": {
+        "fala": "continue até o bolo",
+        "offset": -0.72,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": {
+        "fala": "continue até o bolo",
+        "offset": -0.2799999999999999,
+        "vez": 1,
+        "fim": false
+      },
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-tempo-pino",
+      "id": "pino-4",
+      "x": 869,
+      "y": 396,
+      "escala": 0.37,
+      "de": {
+        "fala": "continue até o bolo",
+        "offset": -0.2799999999999999,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": {
+        "fala": "continue até o bolo",
+        "offset": 0.16000000000000014,
+        "vez": 1,
+        "fim": false
+      },
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-tempo-pino",
+      "id": "pino-5",
+      "x": 951,
+      "y": 396,
+      "escala": 0.37,
+      "de": {
+        "fala": "continue até o bolo",
+        "offset": 0.16000000000000014,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": {
+        "fala": "continue até o bolo",
+        "offset": 0.6000000000000001,
+        "vez": 1,
+        "fim": false
+      },
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-tempo-pino",
+      "id": "pino-6",
+      "x": 459,
+      "y": 468,
+      "escala": 0.37,
+      "de": {
+        "fala": "continue até o bolo",
+        "offset": 0.6000000000000001,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": {
+        "fala": "continue até o bolo",
+        "offset": 1.0400000000000003,
+        "vez": 1,
+        "fim": false
+      },
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-tempo-pino",
+      "id": "pino-7",
+      "x": 541,
+      "y": 468,
+      "escala": 0.37,
+      "de": {
+        "fala": "continue até o bolo",
+        "offset": 1.0400000000000003,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": {
+        "fala": "continue até o bolo",
+        "offset": 1.4800000000000002,
+        "vez": 1,
+        "fim": false
+      },
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-tempo-pino",
+      "id": "pino-8",
+      "x": 623,
+      "y": 468,
+      "escala": 0.37,
+      "de": {
+        "fala": "continue até o bolo",
+        "offset": 1.4800000000000002,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": {
+        "fala": "continue até o bolo",
+        "offset": 1.9200000000000002,
+        "vez": 1,
+        "fim": false
+      },
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-tempo-pino",
+      "id": "pino-9",
+      "x": 705,
+      "y": 468,
+      "escala": 0.37,
+      "de": {
+        "fala": "continue até o bolo",
+        "offset": 1.9200000000000002,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": "no desafio da semana",
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-tempo-quantos",
+      "id": "quantos",
+      "x": 1035,
+      "y": 500,
+      "escala": 1,
+      "de": {
+        "fala": "continue até o bolo",
+        "offset": 1.9200000000000002,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": "no desafio da semana"
+    },
+    {
+      "arte": "clube-detetive-tempo-dias",
+      "id": "dias",
+      "x": 384,
+      "y": 264,
+      "escala": 1,
+      "de": "no desafio da semana",
+      "ate": "a debinha tem",
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-tempo-daqui-8",
+      "id": "daqui-8",
+      "x": 560,
+      "y": 303,
+      "escala": 1,
+      "de": "no desafio da semana",
+      "ate": "a debinha tem",
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-tempo-daqui-7",
+      "id": "daqui-7",
+      "x": 829,
+      "y": 303,
+      "escala": 1,
+      "de": "no desafio da semana",
+      "ate": "a debinha tem",
+      "seca": true,
+      "mover": [
+        {
+          "em": "toque na sexta",
+          "x": 456,
+          "y": 505,
+          "duracao": 0.61,
+          "arco": 45
+        }
+      ]
+    },
+    {
+      "arte": "clube-detetive-tempo-daqui-9",
+      "id": "daqui-9",
+      "x": 1098,
+      "y": 303,
+      "escala": 1,
+      "de": "no desafio da semana",
+      "ate": "a debinha tem",
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-dedo",
+      "id": "escolher-sete",
+      "x": 892,
+      "y": 333,
+      "escala": 1,
+      "de": "toque no cartão que",
+      "ate": "a semana dá",
+      "frente": true,
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-dedo",
+      "id": "na-sexta",
+      "x": 531,
+      "y": 459,
+      "escala": 1,
+      "de": {
+        "fala": "toque na sexta",
+        "offset": -0.38,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": {
+        "fala": "toque na sexta",
+        "offset": 0.43,
+        "vez": 1,
+        "fim": false
+      },
+      "frente": true,
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-tempo-confira",
+      "id": "confira",
+      "x": 845,
+      "y": 643,
+      "escala": 1,
+      "de": "quando colocar",
+      "ate": "a debinha tem",
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-tempo-antes",
+      "id": "antes",
+      "x": 384,
+      "y": 264,
+      "escala": 1,
+      "de": "a debinha tem",
+      "ate": "no último desafio",
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-tempo-pino",
+      "id": "semana-nova",
+      "x": 472,
+      "y": 345,
+      "escala": 1,
+      "de": "anteontem foi domingo",
+      "ate": "no último desafio",
+      "mover": [
+        {
+          "em": {
+            "fala": "avance dois dias",
+            "offset": 0.0,
+            "vez": 1,
+            "fim": false
+          },
+          "x": 695,
+          "y": 345,
+          "duracao": 0.51,
+          "arco": 40
+        },
+        {
+          "em": {
+            "fala": "avance dois dias",
+            "offset": 0.81,
+            "vez": 1,
+            "fim": false
+          },
+          "x": 918,
+          "y": 345,
+          "duracao": 0.51,
+          "arco": 40
+        },
+        {
+          "em": {
+            "fala": "mais dois passos",
+            "offset": 0.0,
+            "vez": 1,
+            "fim": false
+          },
+          "x": 1141,
+          "y": 345,
+          "duracao": 0.49,
+          "arco": 40
+        },
+        {
+          "em": {
+            "fala": "mais dois passos",
+            "offset": 0.73,
+            "vez": 1,
+            "fim": false
+          },
+          "x": 1364,
+          "y": 345,
+          "duracao": 0.49,
+          "arco": 40
+        }
+      ]
+    },
+    {
+      "arte": "clube-detetive-tempo-semana-opcoes",
+      "id": "semana-opcoes",
+      "x": 487,
+      "y": 661,
+      "escala": 1,
+      "de": "escolha o dia",
+      "ate": "no último desafio"
+    },
+    {
+      "arte": "clube-detetive-tempo-meses",
+      "id": "meses",
+      "x": 384,
+      "y": 264,
+      "escala": 1,
+      "de": "no último desafio",
+      "ate": "a festa é quatro",
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-tempo-mes-abril",
+      "id": "mes-abril",
+      "x": 418,
+      "y": 303,
+      "escala": 1,
+      "de": "no último desafio",
+      "ate": "a festa é quatro",
+      "seca": true,
+      "mover": [
+        {
+          "em": "no grupo com",
+          "x": 473,
+          "y": 505,
+          "duracao": 0.61,
+          "arco": 45
+        }
+      ]
+    },
+    {
+      "arte": "clube-detetive-tempo-mes-janeiro",
+      "id": "mes-janeiro",
+      "x": 635,
+      "y": 303,
+      "escala": 1,
+      "de": "no último desafio",
+      "ate": "a festa é quatro",
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-tempo-mes-fevereiro",
+      "id": "mes-fevereiro",
+      "x": 852,
+      "y": 303,
+      "escala": 1,
+      "de": "no último desafio",
+      "ate": "a festa é quatro",
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-tempo-mes-junho",
+      "id": "mes-junho",
+      "x": 1069,
+      "y": 303,
+      "escala": 1,
+      "de": "no último desafio",
+      "ate": "a festa é quatro",
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-tempo-mes-dezembro",
+      "id": "mes-dezembro",
+      "x": 1286,
+      "y": 303,
+      "escala": 1,
+      "de": "no último desafio",
+      "ate": "a festa é quatro",
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-dedo",
+      "id": "abril",
+      "x": 455,
+      "y": 332,
+      "escala": 1,
+      "de": "toque no mês",
+      "ate": "e depois no grupo",
+      "frente": true,
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-dedo",
+      "id": "trinta",
+      "x": 516,
+      "y": 457,
+      "escala": 1,
+      "de": "e depois no grupo",
+      "ate": "número de dias",
+      "frente": true,
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-tempo-conferir-meses",
+      "id": "conferir-meses",
+      "x": 843,
+      "y": 643,
+      "escala": 1,
+      "de": {
+        "fala": "toque em conferir",
+        "offset": 0,
+        "vez": 2,
+        "fim": false
+      },
+      "ate": "a festa é quatro",
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-tempo-marco",
+      "id": "marco",
+      "x": 399,
+      "y": 216,
+      "escala": 1,
+      "de": "a festa é quatro"
+    },
+    {
+      "arte": "clube-detetive-tempo-pino",
+      "id": "inicio-marco",
+      "x": 488,
+      "y": 323,
+      "escala": 1,
+      "de": "vinte e oito de março",
+      "mover": [
+        {
+          "em": {
+            "fala": "dia vinte e nove",
+            "offset": 0.15,
+            "vez": 1,
+            "fim": false
+          },
+          "x": 702,
+          "y": 323,
+          "duracao": 0.64,
+          "arco": 58
+        },
+        {
+          "em": "complete os quatro",
+          "x": 916,
+          "y": 323,
+          "duracao": 0.64,
+          "arco": 58
+        },
+        {
+          "em": {
+            "fala": "complete os quatro",
+            "offset": 0.8,
+            "vez": 1,
+            "fim": false
+          },
+          "x": 1130,
+          "y": 323,
+          "duracao": 0.64,
+          "arco": 58
+        },
+        {
+          "em": "começa outro mês",
+          "x": 1344,
+          "y": 323,
+          "duracao": 0.64,
+          "arco": 58
+        }
+      ]
+    },
+    {
+      "arte": "clube-detetive-tempo-datas",
+      "id": "datas",
+      "x": 432,
+      "y": 724,
+      "escala": 1,
+      "de": "lembre que"
+    }
+  ],
+  "camera": [
+    {
+      "alvo": "festa",
+      "plano": "detalhe",
+      "zoom": 1.45,
+      "centroX": 957,
+      "centroY": 507,
+      "entradaS": 0,
+      "saidaS": 0,
+      "de": {
+        "fala": "vamos andar",
+        "offset": 0.31,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": "faltam três",
+      "compor": [
+        {
+          "ids": ["helena", "debinha-crianca"],
+          "ocultar": true,
+          "firme": true
+        }
+      ]
+    },
+    {
+      "alvo": "sessao",
+      "plano": "detalhe",
+      "zoom": 1.48,
+      "centroX": 960,
+      "centroY": 543,
+      "entradaS": 0,
+      "saidaS": 0,
+      "de": "agora é a sua",
+      "ate": "agora a festa",
+      "compor": [
+        {
+          "ids": ["helena", "debinha-crianca"],
+          "ocultar": true,
+          "firme": true
+        }
+      ]
+    },
+    {
+      "alvo": "calendario",
+      "plano": "detalhe",
+      "zoom": 1.48,
+      "centroX": 960,
+      "centroY": 543,
+      "entradaS": 0,
+      "saidaS": 0,
+      "de": "agora a festa",
+      "ate": "no desafio da semana",
+      "compor": [
+        {
+          "ids": ["helena", "debinha-crianca"],
+          "ocultar": true,
+          "firme": true
+        }
+      ]
+    },
+    {
+      "alvo": "dias",
+      "plano": "detalhe",
+      "zoom": 1.48,
+      "centroX": 960,
+      "centroY": 543,
+      "entradaS": 0,
+      "saidaS": 0,
+      "de": "no desafio da semana",
+      "ate": "a debinha tem",
+      "compor": [
+        {
+          "ids": ["helena", "debinha-crianca"],
+          "ocultar": true,
+          "firme": true
+        }
+      ]
+    },
+    {
+      "alvo": "antes",
+      "plano": "detalhe",
+      "zoom": 1.48,
+      "centroX": 960,
+      "centroY": 543,
+      "entradaS": 0,
+      "saidaS": 0,
+      "de": "a debinha tem",
+      "ate": "no último desafio",
+      "compor": [
+        {
+          "ids": ["helena", "debinha-crianca"],
+          "ocultar": true,
+          "firme": true
+        }
+      ]
+    },
+    {
+      "alvo": "meses",
+      "plano": "detalhe",
+      "zoom": 1.48,
+      "centroX": 960,
+      "centroY": 543,
+      "entradaS": 0,
+      "saidaS": 0,
+      "de": "no último desafio",
+      "ate": "a festa é quatro",
+      "compor": [
+        {
+          "ids": ["helena", "debinha-crianca"],
+          "ocultar": true,
+          "firme": true
+        }
+      ]
+    },
+    {
+      "alvo": "marco",
+      "plano": "detalhe",
+      "zoom": 1.41,
+      "centroX": 960,
+      "centroY": 519,
+      "entradaS": 0,
+      "saidaS": 0,
+      "de": "a festa é quatro",
+      "compor": [
+        {
+          "ids": ["helena", "debinha-crianca"],
+          "ocultar": true,
+          "firme": true
+        }
+      ]
+    }
+  ],
+  "gestos": [
+    {
+      "ator": "debinha-crianca",
+      "em": "no dia oito",
+      "pose": "apresentar",
+      "segundos": 1.42,
+      "alvo": "bolo"
+    },
+    {
+      "ator": "helena",
+      "em": "quantos dias faltam",
+      "pose": "escuta",
+      "segundos": 3.42,
+      "junto": true
+    },
+    {
+      "ator": "debinha-crianca",
+      "em": "quantos dias faltam",
+      "pose": "pensar",
+      "segundos": 3.42,
+      "junto": true
+    },
+    {
+      "ator": "debinha-crianca",
+      "em": "faltam três",
+      "pose": "comemorar",
+      "segundos": 2.17
+    }
+  ],
+  "situacoes": [
+    {
+      "acao": "O aniversário da Debinha cai no oito.",
+      "ilustracao": "festa"
+    },
+    {
+      "acao": "Três saltos desde o cinco.",
+      "ilustracao": "salta"
+    },
+    {
+      "acao": "A sessão dura noventa minutos.",
+      "ilustracao": "sessao"
+    },
+    {
+      "acao": "Depois das dez.",
+      "ilustracao": "rosa"
+    },
+    {
+      "acao": "Andar do dia três até a festa.",
+      "ilustracao": "calendario"
+    },
+    {
+      "acao": "Uma semana volta à sexta.",
+      "ilustracao": "na-sexta"
+    },
+    {
+      "acao": "Separar as histórias dos irmãos.",
+      "ilustracao": "antes"
+    },
+    {
+      "acao": "Levar cada mês ao grupo dele.",
+      "ilustracao": "abril"
+    },
+    {
+      "acao": "Começar a contar no dia vinte e nove.",
+      "ilustracao": "marco"
+    }
+  ],
+  "dialogos": [
+    {
+      "ator": "debinha-crianca",
+      "fala": "Oba, o meu aniversário está chegando!",
+      "tomada": "fala-debinha-exp-mat-17",
+      "retiming": [
+        [0, 0],
+        [0.81, 0.07],
+        [0.92, 0.85],
+        [0.95, 0.94],
+        [1.13, 1.13],
+        [1.32, 1.99],
+        [2.64, 2.02],
+        [2.68, 2.27],
+        [2.84, 3.1],
+        [3.36, 3.36]
+      ]
+    }
+  ],
+  "som": {
+    "ambiente": "jardim",
+    "volume": 0.38,
+    "efeitos": []
+  },
+  "tratamentoVoz": {
+    "sha256": "9b2586a5d015cc2c32535300d70ef54d9111637eb6066ba78f59ec82a77681f5",
+    "tempos": [
+      [0, 0],
+      [2.88, 2.88],
+      [3.51, 3.51],
+      [5.7, 5.82],
+      [6.15, 6.12],
+      [8.77, 8.77],
+      [9.07, 9.32],
+      [9.14, 9.97],
+      [10.07, 10.07],
+      [11.82, 11.82],
+      [12.05, 12.05],
+      [15.25, 15.25],
+      [15.64, 15.87],
+      [15.72, 16.34],
+      [16.4, 16.4],
+      [17.16, 17.16],
+      [17.53, 17.57],
+      [17.86, 17.86],
+      [119.44, 119.42],
+      [119.68, 119.72],
+      [120.83, 120.75],
+      [121.06, 121.06]
+    ]
+  }
+}
