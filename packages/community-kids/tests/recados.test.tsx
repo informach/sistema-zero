@@ -263,6 +263,29 @@ describe('um recado aberto', () => {
     expect(view.getByLabelText('Resposta para a equipe')).toBeTruthy()
   })
 
+  test('Faísca abre a mensagem anterior com um toque mesmo ao buscar outra página', async () => {
+    servidor(({ caminho }) => {
+      if (caminho.endsWith('/t1')) {
+        return Response.json(conversa([mensagem('m2', 'teacher', 'Fim')], { nextCursor: 'm2' }))
+      }
+      if (caminho.endsWith('/t1?before=m2')) {
+        return Response.json(
+          conversa([mensagem('m0', 'teacher', 'Começo'), mensagem('m1', 'teacher', 'Meio')]),
+        )
+      }
+      return Response.json({ ok: true })
+    })
+    const view = abrir('faisca')
+    await view.findByText('Fim')
+    tocar(view, 'Ver mensagens antigas')
+    await view.findByText('Meio')
+    sumiu(view, 'Fim')
+    tocar(view, 'Ver mensagens antigas')
+    await view.findByText('Começo')
+    tocar(view, 'Ver a próxima mensagem')
+    await view.findByText('Meio')
+  })
+
   test('Faísca: responde com uma figura, sem escrever, e vê uma mensagem por vez', async () => {
     const depois = conversa([
       mensagem('m0', 'teacher', 'Oi!'),
@@ -282,9 +305,10 @@ describe('um recado aberto', () => {
     expect(view.getByRole('heading', { level: 1 }).textContent).toBe('Helena')
     sumiu(view, 'Oi!')
     tocar(view, 'Ver mensagens antigas')
-    expect(view.getByText('Oi!')).toBeTruthy()
+    await view.findByText('Oi!')
     sumiu(view, 'Adorei o seu jogo.')
     tocar(view, 'Ver a próxima mensagem')
+    await view.findByText('Adorei o seu jogo.')
     expect(view.queryAllByRole('textbox')).toHaveLength(0)
     expect(botao(view, 'Enviar').disabled).toBe(true)
     tocar(view, 'Que legal!')

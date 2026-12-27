@@ -69,6 +69,7 @@ function useConversa(threadId: string) {
       setConversa((atual) =>
         atual ? { ...antes, messages: [...antes.messages, ...atual.messages] } : antes,
       )
+      return antes.messages.at(-1)?.id
     } catch {
       setFalhouAntigas(true)
     } finally {
@@ -275,22 +276,23 @@ function Todas({ conversa, buscando, falhouAntigas, verAntigas }: DasAntigas) {
 function UmaPorVez({ conversa, buscando, falhouAntigas, verAntigas }: DasAntigas) {
   const { messages, nextCursor } = conversa
   const ultima = messages.at(-1)?.id
-  const [naTela, setNaTela] = useState(ultima)
-  // Uma resposta nova passa a ser a mensagem da tela.
-  useEffect(() => setNaTela(ultima), [ultima])
+  // A escolha vale até chegar uma resposta nova. Um efeito de abertura atrasado
+  // não pode desfazer o primeiro toque em “Ver mensagens antigas”.
+  const [escolha, escolher] = useState<{ ultima: string | undefined; id: string }>()
+  const naTela = escolha && escolha.ultima === ultima ? escolha.id : ultima
   const lugar = messages.findIndex(({ id }) => id === naTela)
   const mensagem = messages[lugar]
   if (!mensagem) return null
   const anterior = messages[lugar - 1]
   const seguinte = messages[lugar + 1]
+  async function voltar() {
+    const id = anterior?.id ?? (await verAntigas())
+    // Se a criança já avançou enquanto a página chegava, manter o que ela escolheu.
+    if (id) escolher((atual) => (atual === escolha ? { ultima, id } : atual))
+  }
   return (
     <>
-      {anterior || nextCursor ? (
-        <Antigas
-          buscando={buscando}
-          onVer={() => (anterior ? setNaTela(anterior.id) : void verAntigas())}
-        />
-      ) : null}
+      {anterior || nextCursor ? <Antigas buscando={buscando} onVer={() => void voltar()} /> : null}
       {falhouAntigas ? <AvisoDeFalha>{NAO_VIERAM}</AvisoDeFalha> : null}
       <ul className={LISTA} aria-live="polite">
         <MensagemDoRecado key={mensagem.id} mensagem={mensagem} />
@@ -300,7 +302,7 @@ function UmaPorVez({ conversa, buscando, falhouAntigas, verAntigas }: DasAntigas
           papel="outro"
           icone={ChevronDown}
           className="self-center"
-          onClick={() => setNaTela(seguinte.id)}
+          onClick={() => escolher({ ultima, id: seguinte.id })}
         >
           Ver a próxima mensagem
         </Botao>
