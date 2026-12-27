@@ -1,4 +1,5 @@
 import { afterEach, expect } from 'bun:test'
+import { randomUUID } from 'node:crypto'
 import { mkdtemp, rm } from 'node:fs/promises'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
@@ -16,7 +17,7 @@ import {
 } from '../../src/application/rooms/room-runtime.store'
 import type { HostingDecision, HostingPolicy } from '../../src/domain/ports/hosting-policy.port'
 import { ConstructionTeamPolicy } from '../../src/infrastructure/policy/construction-team.policy'
-import { jtiHash } from '../../src/infrastructure/socket/socket-admission'
+import { jtiHash, SocketAdmission } from '../../src/infrastructure/socket/socket-admission'
 import { FileCheckpointStore } from '../../src/infrastructure/storage/file-checkpoint-store'
 import { dbTest } from '../helpers/db-test'
 import { journalRing } from '../helpers/journal-keys'
@@ -216,9 +217,27 @@ dbTest(
     expect(refusedHandshake(await upgradeWith(b, kept, OLD_TOKEN))).toBe(true)
     expect(refusedHandshake(await upgradeWith(b, kept, NEW_TOKEN))).toBe(true)
     expect(await ticketUsed(rig, kept.upgradeTicket)).toBe(0)
-    // Uma borda que ainda não girou (token antigo) não leva ninguém, mesmo com bilhete novo.
+    // Sem depender do prazo de 15 s do bilhete: para uma reserva válida do processo novo, um
+    // bilhete ainda no prazo mas assinado pela chave antiga é recusado pela borda nova, e uma borda
+    // que ainda não girou (token antigo) não leva ninguém, nem com o bilhete novo.
     const fresh = await keptAdmission(b, new Player(b, two.actor), roomId, 2)
+    const claims = JSON.parse(
+      Buffer.from(fresh.upgradeTicket.split('.')[0] ?? '', 'base64url').toString('utf8'),
+    ) as { sub: string; room: string; gen: number; node: string; sid: string }
+    const oldKey: Admission = {
+      ...fresh,
+      upgradeTicket: new SocketAdmission(OLD_TOKEN).issue({
+        jti: randomUUID(),
+        sub: claims.sub,
+        room: claims.room,
+        gen: claims.gen,
+        node: claims.node,
+        sid: claims.sid,
+      }),
+    }
+    expect(refusedHandshake(await upgradeWith(b, oldKey, NEW_TOKEN))).toBe(true)
     expect(refusedHandshake(await upgradeWith(b, fresh, OLD_TOKEN))).toBe(true)
+    expect(await ticketUsed(rig, oldKey.upgradeTicket)).toBe(0)
     expect(await ticketUsed(rig, fresh.upgradeTicket)).toBe(0)
 
     // O diário depois da rotação sai cifrado pela chave nova.
