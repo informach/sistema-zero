@@ -4,7 +4,7 @@
 
 **Descrição curta:** Conecte álgebra, geometria e contagem para resolver problemas com autonomia.
 
-**Descrição longa:** Você tem 9 moedas, e cada fase do jogo dá 2 ou tira 2. Dá para chegar a 20? Descubra como mostrar que algo é impossível e use equações, gráficos, geometria e probabilidade para resolver problemas. Em cada aula, assista aos vídeos e pratique na tela. O curso também prepara para a OBMEP e para o Canguru de Matemática.
+**Descrição longa:** Você tem 9 moedas, e cada fase do jogo dá 2 ou tira 2. Dá para chegar a 20? Descubra como mostrar que algo é impossível e use equações, gráficos, geometria e o cálculo de chances para resolver problemas. Em cada aula, assista aos vídeos e pratique na tela. O curso também prepara para a OBMEP e para o Canguru de Matemática.
 
 **Para quem:** Arquiteto, 13–14 anos.
 

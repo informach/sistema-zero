@@ -4,7 +4,7 @@
 
 **Descrição curta:** Aprofunde suas estratégias e aprenda a construir soluções e demonstrações.
 
-**Descrição longa:** O padrão funcionou nas cinco primeiras vezes. Como ter certeza de que funciona sempre? Aprenda a construir demonstrações e a resolver problemas de funções, geometria, contagem e probabilidade. Em cada aula, assista aos vídeos e pratique na tela. O curso também prepara para a OBMEP e para o Canguru de Matemática.
+**Descrição longa:** O padrão funcionou nas cinco primeiras vezes. Como ter certeza de que funciona sempre? Aprenda a construir demonstrações e a resolver problemas de funções, geometria, contagem e chances. Em cada aula, assista aos vídeos e pratique na tela. O curso também prepara para a OBMEP e para o Canguru de Matemática.
 
 **Para quem:** Visionário, 15–17 anos.
 

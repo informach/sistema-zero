@@ -4,7 +4,7 @@
 
 **Descrição curta:** Use desenhos e números para comparar soluções e enfrentar novos desafios.
 
-**Descrição longa:** Quantos quadradinhos cobrem um mural inteiro? Dá para saber sem contar um por um. Use desenhos e contas para resolver problemas com frações, porcentagens, área, gráficos e as quatro operações, e aprenda a conferir a resposta. Em cada aula, assista aos vídeos e pratique na tela. O curso também prepara para a Olimpíada Mirim da OBMEP e para o Canguru de Matemática.
+**Descrição longa:** Quantos quadradinhos cobrem um mural inteiro? Dá para saber sem contar um por um. Use desenhos e contas para resolver problemas com frações, porcentagens, área, medidas e as quatro operações, e aprenda a conferir a resposta. Em cada aula, assista aos vídeos e pratique na tela. O curso também prepara para a Olimpíada Mirim da OBMEP e para o Canguru de Matemática.
 
 **Para quem:** Construtor, 9–10 anos.
 

@@ -4,7 +4,7 @@
 
 **Descrição curta:** Aprenda a escolher estratégias, organizar informações e conferir seus argumentos.
 
-**Descrição longa:** Uma fita de LED troca de cor a cada segundo, sempre na mesma ordem. Que cor vai estar acesa no segundo 50? Aprenda a achar o padrão e a usar tabelas, equações, frações e figuras para resolver problemas que você nunca viu. Em cada aula, assista aos vídeos e pratique na tela. O curso também prepara para a OBMEP e para o Canguru de Matemática.
+**Descrição longa:** Uma fita de LED troca de cor a cada segundo, sempre na mesma ordem. Que cor vai estar acesa no segundo 50? Aprenda a achar o padrão e a usar tabelas, barras, frações e figuras para resolver problemas que você nunca viu. Em cada aula, assista aos vídeos e pratique na tela. O curso também prepara para a OBMEP e para o Canguru de Matemática.
 
 **Para quem:** Inventor, 11–12 anos.
 
