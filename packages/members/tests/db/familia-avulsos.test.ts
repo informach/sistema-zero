@@ -17,7 +17,7 @@ test.skipIf(!accessRightsDatabaseUrl)(
       await sql.unsafe(`
       create schema payments; create schema catalog; create schema funil;
       create table payments.payments(id uuid primary key,status text,paid_at timestamptz,subscription_id uuid,amount_in_cents bigint,currency text);
-      create table catalog.products(id uuid primary key,kind text);
+      create table catalog.products(id uuid primary key,kind text,fulfillment jsonb);
       create table catalog.offers(id uuid primary key,slug text,product_id uuid,pricing_mode text);
       create table funil.leads(id uuid primary key,buyer_user_id text);
       create table funil.lead_payments(payment_id uuid primary key,offer_ref text,offer_snapshot jsonb,access_period_months integer,lead_id uuid);`)
@@ -44,7 +44,7 @@ test.skipIf(!accessRightsDatabaseUrl)(
           courseRef: slug,
           accessPolicy: policy,
         }
-        await sql`insert into catalog.products values(${product},'course')`
+        await sql`insert into catalog.products(id,kind) values(${product},'course')`
         await sql`insert into catalog.offers values(${offer},${slug},${product},'one_time')`
         await sql`insert into payments.payments values(${payment},'PAID',${start.toISOString()},null,4700,'BRL')`
         const contract = {
@@ -66,6 +66,8 @@ test.skipIf(!accessRightsDatabaseUrl)(
         values(${id},${buyer},${product},'course','course',${slug},'payment',${payment},'active',${offer},${sql.json(snapshot)},${start.toISOString()},${start.toISOString()}::timestamptz+make_interval(months=>${months}::int),${id},now(),now())`
         return { id, payment, lead, contract }
       }
+      // A existência da matrícula não basta. Uma compra paga pode perder o
+      // acesso antes da hora inclusive se a data foi encurtada por engano.
       const first = await insert('curso-1', 12)
       const short = await insert('curso-2', 1)
       await insert('curso-3', null, 'kids', 'parents')
@@ -73,6 +75,38 @@ test.skipIf(!accessRightsDatabaseUrl)(
       const old = await insert('anterior', null)
       await sql`update members.entitlements set granted_at=now()-interval '7 months' where id=${old.id}`
       await sql`update payments.payments set paid_at=now()-interval '7 months' where id=${old.payment}`
+      for (const status of ['pending', 'revoked', 'expired']) {
+        await sql`update members.entitlements set status=${status} where id=${first.id}`
+        const review = await reconcileCourses(sql, 'local')
+        expect(review).toMatchObject({ revisar: 1, inativasParaRevisar: 1, semMatricula: 0 })
+        await expect(reconcileCourses(sql, 'local', review.digest)).rejects.toThrow('pendências')
+      }
+      await sql`update members.entitlements set status='active', granted_at=now()-interval '2 months',
+        expires_at=now()-interval '1 day' where id=${first.id}`
+      expect(await reconcileCourses(sql, 'local')).toMatchObject({
+        revisar: 1,
+        inativasParaRevisar: 1,
+      })
+      await sql`update members.entitlements set granted_at='2087-08-31T15:00:00Z',
+        expires_at='2088-08-31T15:00:00Z' where id=${first.id}`
+      // Uma recompra com início diferido não pode vencer na data da compra inicial.
+      await sql`update members.entitlements set status='expired', granted_at=now()-interval '8 months',
+        snapshot=snapshot || jsonb_build_object('accessStartsAt',now()-interval '1 month')
+        where id=${first.id}`
+      expect((await reconcileCourses(sql, 'local')).inativasParaRevisar).toBe(1)
+      await sql`update members.entitlements set status='active', granted_at='2087-08-31T15:00:00Z',
+        snapshot=snapshot-'accessStartsAt' where id=${first.id}`
+      const natural = await insert('fim-natural', 1)
+      await sql`update members.entitlements set status='expired',
+        granted_at=now()-interval '2 months',
+        expires_at=now()-interval '1 month' where id=${natural.id}`
+      expect(await reconcileCourses(sql, 'local')).toMatchObject({ encerrada: 1, revisar: 0 })
+      await sql`update members.entitlements set subscription_id='assinatura' where id=${natural.id}`
+      expect((await reconcileCourses(sql, 'local')).semMatricula).toBe(1)
+      await sql`update catalog.products set kind='legado', fulfillment='{"accessType":"course"}'
+        where id=(select product_id from members.entitlements where id=${natural.id})`
+      expect((await reconcileCourses(sql, 'local')).semMatricula).toBe(1)
+      await sql`update members.entitlements set subscription_id=null where id=${natural.id}`
       const plan = await reconcileCourses(sql, 'local')
       expect(plan).toMatchObject({
         applied: false,

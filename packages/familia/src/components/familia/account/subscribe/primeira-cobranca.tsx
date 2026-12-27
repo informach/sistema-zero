@@ -22,7 +22,7 @@ export function ConferirPrimeiraCobranca({ children }: { children: ReactNode }) 
         <p>
           {pendente.status === 'CANCELED'
             ? 'A renovação foi cancelada. Aguarde a resposta sobre a primeira cobrança antes de assinar de novo.'
-            : 'Já recebemos o pedido da sua família. Confira a primeira cobrança antes de tentar assinar de novo.'}
+            : 'Seu pedido já foi recebido. Aguarde a confirmação do pagamento antes de assinar de novo.'}
         </p>
         <Link
           className="sz-btn-outline min-h-11 self-start"

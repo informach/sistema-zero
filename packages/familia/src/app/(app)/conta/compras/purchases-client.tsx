@@ -47,6 +47,7 @@ import {
   rotaDaAssinatura,
 } from '@/lib/compras'
 import { comebackSubscriptionId } from '@/lib/continuity'
+import { FAMILIA_ROUTES } from '@/lib/familia-routes'
 import { formatCentsStr, formatDate } from '@/lib/format'
 import { PACKAGE_LOCK_PATH } from '@/lib/package-lock'
 import {
@@ -324,11 +325,16 @@ export function SubscriptionsSection({
       destaque.pendingOperation ? (
         <div className="flex flex-col gap-3 p-6 md:px-7">
           {conferindo ? (
-            <p role="status">
-              {destaque.status === 'CANCELED'
-                ? 'A renovação foi cancelada. A primeira cobrança ainda está em análise. Acompanhe o resultado no histórico abaixo.'
-                : 'Ainda não recebemos a confirmação do primeiro pagamento. Acompanhe a cobrança no histórico abaixo antes de tentar assinar de novo.'}
-            </p>
+            <div>
+              <p role="status">
+                {destaque.status === 'CANCELED'
+                  ? 'A renovação foi cancelada. A primeira cobrança ainda está em análise. Acompanhe o resultado no histórico abaixo.'
+                  : 'Ainda não recebemos a confirmação do primeiro pagamento. Acompanhe a cobrança no histórico abaixo antes de tentar assinar de novo.'}
+              </p>
+              <Link prefetch={false} className="sz-btn-quiet min-h-11" href={FAMILIA_ROUTES.ajuda}>
+                Preciso de ajuda com a cobrança
+              </Link>
+            </div>
           ) : null}
           <SubscriptionOperationNotice operation={destaque.pendingOperation} />
           {destaque.cancelRequestedAt && destaque.status === 'ACTIVE' ? (

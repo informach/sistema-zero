@@ -8,6 +8,7 @@ import { useState } from 'react'
 import { FAMILIA_ROUTES } from '@/lib/familia-routes'
 import {
   dayText,
+  keepsPolling,
   momentText,
   money,
   type OrderKind,
@@ -46,7 +47,7 @@ export function OrderStatus({
         ? 'A pagar'
         : 'Valor da cobrança'
   const pix = phase === 'pix' ? openPix(order) : null
-  const waiting = phase === 'pix' || phase === 'processing' || phase === 'activating'
+  const waiting = keepsPolling(phase)
   return (
     <section aria-labelledby="pedido-titulo" className="sz-card flex flex-col gap-5 p-6 md:p-8">
       <div className="flex flex-col gap-1.5" role="status" aria-live="polite">
@@ -89,10 +90,12 @@ export function OrderStatus({
       ) : null}
 
       <dl className="flex flex-col gap-2 border-border border-t pt-4">
-        <div className="flex justify-between gap-3">
-          <dt className="text-muted-foreground">Valor do pedido</dt>
-          <dd>{money(order.saleTotalCents)}</dd>
-        </div>
+        {order.saleTotalCents !== order.newMoneyCents || order.appliedCreditCents > 0 ? (
+          <div className="flex justify-between gap-3">
+            <dt className="text-muted-foreground">Valor do pedido</dt>
+            <dd>{money(order.saleTotalCents)}</dd>
+          </div>
+        ) : null}
         {order.appliedCreditCents > 0 ? (
           <div className="flex justify-between gap-3">
             <dt className="text-muted-foreground">Crédito do curso avulso</dt>
@@ -144,6 +147,11 @@ export function OrderStatus({
             {checking ? 'Conferindo…' : phase === 'pix' ? 'Já paguei, conferir' : 'Conferir agora'}
           </Button>
         ) : null}
+        {kind === 'subscription' && (phase === 'processing' || phase === 'activating') ? (
+          <Link className="sz-btn" href={FAMILIA_ROUTES.compras}>
+            Acompanhar em Compras
+          </Link>
+        ) : null}
         {phase === 'done' ? (
           <>
             {kind === 'workshop' || kind === 'workshop-group' ? (
@@ -162,7 +170,7 @@ export function OrderStatus({
                 </Link>
               </>
             )}
-            <Link className="sz-btn sz-btn-outline" href="/conta/compras">
+            <Link className="sz-btn sz-btn-outline" href={FAMILIA_ROUTES.compras}>
               Ver em Compras
             </Link>
           </>
@@ -170,13 +178,13 @@ export function OrderStatus({
         {phase === 'failed' || phase === 'closed' ? (
           <>
             <Button onClick={onRestart}>Fazer um pedido novo</Button>
-            <Link className="sz-btn sz-btn-outline" href="/conta/compras">
+            <Link className="sz-btn sz-btn-outline" href={FAMILIA_ROUTES.compras}>
               Ver em Compras
             </Link>
           </>
         ) : null}
         {phase === 'review' ? (
-          <Link className="sz-btn sz-btn-outline" href="/ajuda">
+          <Link className="sz-btn sz-btn-outline" href={FAMILIA_ROUTES.ajuda}>
             Falar com a gente
           </Link>
         ) : null}

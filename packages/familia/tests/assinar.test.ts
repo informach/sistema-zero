@@ -11,7 +11,7 @@ describe('Assinar fora da moldura (Mesa da família, lote 6)', () => {
     expect(assinarHref('/pacote?curso=x')).toBe('/conta/assinar?de=%2Fpacote%3Fcurso%3Dx')
   })
 
-  test('"Voltar sem assinar" usa o `de` interno', () => {
+  test('"Voltar" usa o `de` interno', () => {
     expect(voltaDoAssinar('/pacote?curso=x', null, null)).toBe('/pacote?curso=x')
     expect(voltaDoAssinar(['/aprender', '/x'], null, null)).toBe('/aprender')
   })

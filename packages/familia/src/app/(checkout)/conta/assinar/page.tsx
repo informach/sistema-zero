@@ -8,7 +8,7 @@ import { readOrderId, readSubscribePlan } from '@/lib/family-subscribe'
 import { readOwnCheckout } from '@/server/own-checkout'
 
 export const dynamic = 'force-dynamic'
-export const metadata = { title: 'Assinar o pacote da família' }
+export const metadata = { title: 'Assinatura da família' }
 
 /**
  * A assinatura do pacote pela conta (proposta Família: "Um único pacote, vendido por duas
@@ -17,7 +17,7 @@ export const metadata = { title: 'Assinar o pacote da família' }
  * acompanhamento de um pedido da própria conta.
  *
  * Mesa da família, lote 6 (prancha `Assinar`): fora da moldura, sem o menu (grupo `(checkout)`,
- * mesmo guarda do `(app)`). "Voltar sem assinar" volta a `?de=` ou ao Referer da mesma origem
+ * mesmo guarda do `(app)`). "Voltar" volta a `?de=` ou ao Referer da mesma origem
  * (`voltaDoAssinar`); sem eles, a Compras.
  */
 export default async function SubscribePage({
