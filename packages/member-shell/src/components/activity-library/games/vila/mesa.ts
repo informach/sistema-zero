@@ -60,6 +60,52 @@ export const MESA_DA_VILA = `
   padding: 0.8em;
 }
 .playing .bench, .screen .bench { min-height: 0; padding: 0.9em; }
+/* As duas colunas e o desenho compartilham os mesmos centros de linha. */
+.vila-pares {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 16% minmax(0, 1.35fr);
+  width: 100%;
+}
+.table .vila-pares > .row {
+  display: grid;
+  grid-template: 1fr 1fr / minmax(0, 1fr);
+  align-items: stretch;
+  gap: 0;
+}
+.table .vila-pares .row > button {
+  width: 100%;
+  max-width: none;
+  min-width: 0;
+  min-height: 4.5em;
+  margin: .35em 0;
+  padding: .6em;
+  gap: .4em;
+  overflow-wrap: anywhere;
+  line-height: 1.15;
+  color: var(--sz-ink);
+  border-radius: var(--fx-raio-carta);
+}
+.table .vila-pares .plate.dim { opacity: 1; }
+.table .vila-pares .tile:not(.attached) { border-style: dashed; }
+.vila-pares .tile b { font-size: 1.15em; line-height: 1.15; }
+.vila-pares .slot { position: absolute; width: 1px; height: 1px; padding: 0; overflow: hidden; clip-path: inset(50%); }
+.vila-pares .fios { position: relative; pointer-events: none; }
+.vila-pares .fios svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  fill: none;
+  stroke: var(--kz-azul);
+  stroke-width: 5;
+}
+.vila-pares .fios [data-fio="1"] { stroke: var(--kz-verde); }
+@container kz-jogo (width >= 40rem) {
+  .table .vila-pares .row > .tile { flex-direction: row; gap: 1em; }
+}
+@container kz-jogo (width < 40rem) {
+  .table .vila-pares .plate { font-size: 1.1em; }
+}
 .table .response {
   align-self: center;
   width: auto;

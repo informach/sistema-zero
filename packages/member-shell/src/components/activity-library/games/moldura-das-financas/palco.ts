@@ -84,6 +84,11 @@ export const TELA_DAS_FINANCAS = `
 }
 /* No celular uma folha fica embaixo da outra e quem rola é a tela inteira, com o pé no fim. */
 @media (width < 40rem) {
+  /* O convite à rolagem ocupa sua própria linha e nunca cobre uma resposta. */
+  #surface { flex-direction: column; }
+  #play { min-height: 0; }
+  #maisEmbaixo { position: static; flex: none; translate: none; padding-top: .4rem; }
+  #maisEmbaixo > button { margin-block-end: .4rem; }
   #tela { display: flex; flex-direction: column; height: auto; min-height: 100%; }
   #tela > .kz-jogo { height: auto; }
   #palco { padding: 0.75rem; overflow: visible; }

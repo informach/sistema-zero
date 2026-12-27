@@ -238,7 +238,7 @@ export function telaDoQuadro(q: QuadroDoJogo): TelaDasFinancas {
 type Ligacoes = { fichas: number[]; destinos: number[] }
 
 /** As duas listas têm linhas iguais. O SVG acompanha a altura das fichas, inclusive com texto ampliado. */
-function fiosDosPares({ fichas, destinos }: Ligacoes): string {
+export function fiosDosPares({ fichas, destinos }: Ligacoes): string {
   const linhas = destinos.map((id, destino) => {
     const origem = fichas.indexOf(id)
     if (origem < 0 || id < 0) return ''
