@@ -7041,7 +7041,7 @@
       "clipe": "video-16-ideia",
       "aula": 16,
       "titulo": "Um quilo são mil gramas",
-      "duracaoEstimadaS": 48,
+      "duracaoEstimadaS": 60,
       "elenco": ["helena", "dede-crianca"],
       "figurino": {
         "helena": "helena-aula",
@@ -7053,31 +7053,31 @@
         "pacote-de-arroz",
         "etiqueta-de-peso",
         "balanca-de-ponteiro",
-        "analogia-real-e-centavos"
+        "quadro-de-cem-gramas"
       ],
       "planos": [
         {
-          "ancora": "Na feira, o Dedé quer saber qual pacote pesa mais: o de feijão, que tem um quilo, ou o de arroz, que tem oitocentos gramas.",
+          "ancora": "Oi!",
           "plano": "conjunto",
           "alvo": "cena",
           "transicao": "continuidade"
         },
         {
-          "ancora": "Cuidado: quilo e grama são unidades diferentes.",
+          "ancora": "Espera, Dedé!",
           "plano": "detalhe",
           "alvo": "unidades",
           "transicao": "continuidade"
         },
         {
-          "ancora": "Agora dá para comparar: mil gramas é mais que oitocentos.",
+          "ancora": "Vamos pesar o arroz.",
           "plano": "comparacao",
           "alvo": "pacotes",
           "transicao": "corte"
         },
         {
-          "ancora": "É como um real e cem centavos: um número pequeno numa unidade grande pode valer muito.",
+          "ancora": "Do oitocentos até o mil, vamos contar de cem em cem.",
           "plano": "proximo",
-          "alvo": "quadro-analogia",
+          "alvo": "diferenca",
           "transicao": "continuidade"
         },
         {
@@ -7089,19 +7089,19 @@
       ],
       "eventos": [
         {
-          "ancora": "Na feira, o Dedé quer saber qual pacote pesa mais: o de feijão, que tem um quilo, ou o de arroz, que tem oitocentos gramas.",
+          "ancora": "Oi!",
           "alvo": "cena",
           "mecanismo": "aparecer",
-          "detalhe": "Banca da feira; Dedé segura um pacote em cada mão, com etiquetas grandes: 1 kg e 800 g. Helena à esquerda."
+          "detalhe": "Banca da feira; dois pacotes diante do Dedé, com etiquetas grandes: 1 kg e 800 g. Helena à esquerda."
         },
         {
-          "ancora": "Na feira, o Dedé quer saber qual pacote pesa mais: o de feijão, que tem um quilo, ou o de arroz, que tem oitocentos gramas.",
+          "ancora": "Oi!",
           "alvo": "helena",
           "pose": "apresentar",
           "expressao": "curiosa"
         },
         {
-          "ancora": "Na feira, o Dedé quer saber qual pacote pesa mais: o de feijão, que tem um quilo, ou o de arroz, que tem oitocentos gramas.",
+          "ancora": "Oi!",
           "alvo": "dede-crianca",
           "pose": "repouso"
         },
@@ -7117,14 +7117,12 @@
             "boca": "rest",
             "revelar": false,
             "somDeResposta": false
-          },
-          "ocorrencia": 2
+          }
         },
         {
           "ancora": "Qual pacote pesa mais?",
           "alvo": "dede-crianca",
-          "pose": "pensar",
-          "ocorrencia": 2
+          "pose": "pensar"
         },
         {
           "ancora": "O arroz, porque oitocentos é muito mais que um!",
@@ -7132,7 +7130,7 @@
           "pose": "falando"
         },
         {
-          "ancora": "Cuidado: quilo e grama são unidades diferentes.",
+          "ancora": "Espera, Dedé!",
           "alvo": "unidades",
           "mecanismo": "contorno",
           "detalhe": "As etiquetas lado a lado; o kg e o g ganham contorno."
@@ -7144,19 +7142,20 @@
           "detalhe": "A etiqueta de 1 kg vira 1000 g."
         },
         {
-          "ancora": "Agora dá para comparar: mil gramas é mais que oitocentos.",
+          "ancora": "Vamos pesar o arroz.",
           "alvo": "pacotes",
           "mecanismo": "comparar",
           "detalhe": "Os dois pacotes numa balança de ponteiro, um de cada vez, na mesma escala."
         },
         {
-          "ancora": "É como um real e cem centavos: um número pequeno numa unidade grande pode valer muito.",
-          "alvo": "quadro-analogia",
-          "mecanismo": "analogia",
-          "detalhe": "Desenho de 2 a 3 s: uma moeda de um real e cem moedinhas de um centavo, com um sinal de igual."
+          "ancora": "Do oitocentos até o mil, vamos contar de cem em cem.",
+          "alvo": "diferenca",
+          "mecanismo": "contar",
+          "detalhe": "Dois saltos de cem na escala da balança. Destacar a diferença de duzentos gramas.",
+          "manterOrigemVisivel": true
         },
         {
-          "ancora": "É como um real e cem centavos: um número pequeno numa unidade grande pode valer muito.",
+          "ancora": "Do oitocentos até o mil, vamos contar de cem em cem.",
           "alvo": "helena",
           "pose": "repouso",
           "expressao": "satisfeita"
@@ -7193,7 +7192,7 @@
       "clipe": "video-16-aplicar",
       "aula": 16,
       "titulo": "Quanto ainda cabe",
-      "duracaoEstimadaS": 62,
+      "duracaoEstimadaS": 119,
       "elenco": ["helena", "debinha-crianca", "zappy"],
       "figurino": {
         "helena": "helena-aula",
@@ -7240,9 +7239,9 @@
           "transicao": "continuidade"
         },
         {
-          "ancora": "Primeiro: seis quilos são quantos gramas?",
-          "plano": "conjunto",
-          "alvo": "caixa",
+          "ancora": "Conte de mil em mil e toque no cartão que mostra seis quilos em gramas.",
+          "plano": "detalhe",
+          "alvo": "cartoes",
           "transicao": "continuidade"
         }
       ],
@@ -7298,7 +7297,7 @@
           "pose": "pensar"
         },
         {
-          "ancora": "Como tira seiscentos gramas de um quilo só?",
+          "ancora": "Como faço a conta se um está em quilos e o outro em gramas?",
           "alvo": "zappy",
           "pose": "falando"
         },
@@ -7309,7 +7308,7 @@
           "detalhe": "A etiqueta da cestinha passa de 1 kg para 1000 g."
         },
         {
-          "ancora": "Agora, do seiscentos até o mil, de cem em cem: setecentos, oitocentos, novecentos, mil.",
+          "ancora": "Cada espaço nesta barra vale cem gramas.",
           "alvo": "barra-de-mil",
           "mecanismo": "barra",
           "detalhe": "Uma barra de 1000 dividida em pedaços de 100; seis pedaços já cheios; os quatro que faltam acendem na contagem."
@@ -7326,7 +7325,7 @@
           "pose": "comemorar"
         },
         {
-          "ancora": "E se a cestinha aguentasse dois quilos?",
+          "ancora": "E dois quilos, quanto é?",
           "alvo": "duas-barras",
           "mecanismo": "separar-juntar",
           "detalhe": "Uma segunda barra de 1000 g se junta à primeira; a etiqueta 2 kg vira 2000 g."
@@ -7350,10 +7349,54 @@
           "expressao": "curiosa"
         },
         {
-          "ancora": "Primeiro: seis quilos são quantos gramas?",
+          "ancora": "Conte de mil em mil e toque no cartão que mostra seis quilos em gramas.",
+          "alvo": "cartoes",
+          "mecanismo": "contorno",
+          "detalhe": "Mostrar os três cartões. Corte para os pesos e a linha vermelha."
+        },
+        {
+          "ancora": "Toque no peso de cem gramas.",
+          "alvo": "peso",
+          "mecanismo": "mover",
+          "detalhe": "Um toque acrescenta cem e move o ponteiro. Tocar no peso de dentro desfaz.",
+          "manterOrigemVisivel": true
+        },
+        {
+          "ancora": "Use os pesos de cem e de cinquenta até chegar bem na linha.",
+          "alvo": "ponteiro",
+          "mecanismo": "mover",
+          "detalhe": "Três pesos de cem. Tentar mais cem, voltar, completar com cinquenta.",
+          "manterOrigemVisivel": true
+        },
+        {
+          "ancora": "Chegou! E agora, você conta o que já estava na caixa ou só os pesos que colocou?",
           "alvo": "helena",
           "pose": "escuta",
-          "expressao": "curiosa",
+          "pausaS": 3,
+          "espera": {
+            "apos": "fim-da-ancora",
+            "camara": "fixa",
+            "boca": "rest",
+            "revelar": false,
+            "somDeResposta": false
+          }
+        },
+        {
+          "ancora": "Só os pesos que você colocou!",
+          "alvo": "acrescimo",
+          "mecanismo": "contorno",
+          "detalhe": "Realçar só os pesos e depois o conjunto de cartões."
+        },
+        {
+          "ancora": "Na outra rodada, a caixa aguenta dois quilos e já tem mil e setecentos gramas. Qual é o primeiro passo?",
+          "alvo": "outra-caixa",
+          "mecanismo": "troca-estado",
+          "detalhe": "Segunda caixa com o saco e as opções de conversão."
+        },
+        {
+          "ancora": "Na outra rodada, a caixa aguenta dois quilos e já tem mil e setecentos gramas. Qual é o primeiro passo?",
+          "alvo": "helena",
+          "pose": "escuta",
           "pausaS": 3,
           "espera": {
             "apos": "fim-da-ancora",
@@ -7364,9 +7407,9 @@
           }
         }
       ],
-      "terminaEm": "a caixa do jogo com a linha vermelha do limite e o ponteiro parado antes dela, nenhum peso posto",
+      "terminaEm": "os cartões da segunda caixa sem resposta, depois de mostrar como jogar na primeira",
       "origem": "docs/aulas-interativas/explorador/matematica-olimpica/producao-flat2d/cenas.json",
-      "direcao": "a caixa do jogo com a linha vermelha do limite e o ponteiro parado antes dela, nenhum peso posto",
+      "direcao": "os cartões da segunda caixa sem resposta, depois de mostrar como jogar na primeira",
       "locutor": "helena"
     },
     {
