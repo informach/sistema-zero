@@ -2,8 +2,7 @@
 
 import { applyCatalogSort } from '@sistemazero/member-shell/lib/catalog-sort'
 import { BookOpen, Search, SearchX } from 'lucide-react'
-import { useRouter, useSearchParams } from 'next/navigation'
-import { useCallback, useEffect, useMemo, useState } from 'react'
+import { useCallback, useMemo, useState } from 'react'
 import { PageBand, PageBody, type PartTone } from '@/components/community/page'
 import {
   AcaoDoCurso,
@@ -25,13 +24,12 @@ import {
   cursosParaVoce,
   type FiltroDeAcesso,
   filtrarPorAcesso,
-  filtroDeAcesso,
-  ordemDosCursos,
+  filtrarPorBusca,
   tonsDosCursos,
 } from '@/lib/aprender-cursos'
 import { cn } from '@/lib/cn'
 import { type LearnCourse, savedShelf } from '@/lib/learn-shelves'
-import { useCatalogFilters } from '@/lib/use-catalog-filters'
+import { useFiltrosDosCursos } from '@/lib/use-catalog-filters'
 
 const FILTROS: readonly { value: FiltroDeAcesso; label: string }[] = [
   { value: 'todos', label: 'Todos' },
@@ -44,19 +42,11 @@ const FILTROS: readonly { value: FiltroDeAcesso; label: string }[] = [
  * abas, "Continue assistindo" (o curso largo com a anotação e o da coluna), "Meus cursos"
  * em capas, "Trilhas para você", "Minha lista" e "A trilha das crianças" lado a lado e a tabela
  * "Todos os cursos" com os filtros em linha. A busca, o acesso e a ordem moram na URL
- * (`?q=&acesso=&ordem=`, o hook `useCatalogFilters`); com uma busca, os blocos de cima saem e fica
+ * (`?q=&acesso=&ordem=`, o hook `useFiltrosDosCursos`); com uma busca, os blocos de cima saem e fica
  * a tabela. A falha de cada leitura aparece no lugar dela, nunca como lista vazia.
  */
 export function LearnCatalog({ data }: { data: AprenderData }) {
-  const searchParams = useSearchParams()
-  const router = useRouter()
-  // O endereço de antes da "Minha lista" (`?aba=minha-lista`, o "Ver tudo" do Início) vira o
-  // filtro "Na minha lista" da tabela.
-  const abaAntiga = searchParams.get('aba') === 'minha-lista' && !searchParams.get('acesso')
-  useEffect(() => {
-    if (abaAntiga) router.replace('/aprender?acesso=lista#todos-os-cursos', { scroll: false })
-  }, [abaAntiga, router])
-  const { filters, filtered, setFilter, clearFilters } = useCatalogFilters(data.courses)
+  const { q, acesso, ordem, setFilter, clearFilters } = useFiltrosDosCursos()
   const [savedIds, setSavedIds] = useState<string[]>(() =>
     (data.saved ?? []).map((ref) => ref.courseId),
   )
@@ -77,13 +67,11 @@ export function LearnCatalog({ data }: { data: AprenderData }) {
       ),
     [savedIds, data.courses],
   )
-  const acesso = filtroDeAcesso(searchParams.get('acesso'), searchParams.get('aba'))
-  const ordem = ordemDosCursos(searchParams.get('ordem'))
-  const linhas = useMemo(
-    () => applyCatalogSort(filtrarPorAcesso(filtered, acesso, salvos), ordem),
-    [filtered, acesso, salvos, ordem],
-  )
-  const busca = filters.q.trim()
+  const busca = q.trim()
+  const linhas = useMemo(() => {
+    const visiveis = filtrarPorAcesso(data.courses, acesso, salvos)
+    return applyCatalogSort(filtrarPorBusca(visiveis, busca), ordem)
+  }, [data.courses, acesso, salvos, busca, ordem])
   const vazio = data.catalogo === 'ok' && data.paraResponsaveis === 'ok' && !data.courses.length
 
   return (
@@ -104,7 +92,7 @@ export function LearnCatalog({ data }: { data: AprenderData }) {
               <input
                 id="buscar-curso"
                 type="search"
-                value={filters.q}
+                value={q}
                 onChange={(event) => setFilter('q', event.target.value)}
                 placeholder="Nome do curso"
                 className="min-h-11 min-w-0 flex-1 self-stretch bg-transparent font-semibold text-[0.85rem] text-foreground outline-none placeholder:text-muted-foreground"
