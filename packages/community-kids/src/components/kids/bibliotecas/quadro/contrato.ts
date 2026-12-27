@@ -25,7 +25,7 @@ export type RecadoDoJogo =
   | ({ type: 'mapa' } & ContaDoJogo)
   | { type: 'jogo' }
   | { type: 'falhou' }
-  | { type: 'janela'; aberta: boolean }
+  | { type: 'janela'; aberta: boolean; central?: true }
 export type RecadoAoJogo =
   | { type: 'voltar' }
   | { type: 'jogar'; jogo: number }
@@ -40,9 +40,14 @@ const inteiro = (valor: unknown, de: number, ate: number) =>
 /** Lê o recado do jogo; o que não é um deles devolve `null` e fica para quem cuida da matéria. */
 export function lerRecado(dados: unknown): RecadoDoJogo | null {
   if (!dados || typeof dados !== 'object') return null
-  const { type, aberta, paradas, ultima } = dados as Record<string, unknown>
+  const { type, aberta, central, paradas, ultima } = dados as Record<string, unknown>
   if (type === 'jogo' || type === 'falhou') return { type }
-  if (type === 'janela') return { type, aberta: aberta === true }
+  if (type === 'janela')
+    return {
+      type,
+      aberta: aberta === true,
+      ...(aberta === true && central === true ? { central: true } : {}),
+    }
   if (type !== 'mapa' || !Array.isArray(paradas)) return null
   return {
     type,

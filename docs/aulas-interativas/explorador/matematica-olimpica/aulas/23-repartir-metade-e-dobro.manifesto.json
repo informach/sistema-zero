@@ -30,9 +30,9 @@
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
-                "prompt": "Reparta 12 maçãs em 3 pratos iguais.",
+                "prompt": "Divida 12 maçãs igualmente entre os 3 pratos.",
                 "hints": [
-                  "Dê uma maçã para cada prato, até acabar.",
+                  "Toque em cada prato ou use + 1 para cada.",
                   "Olhe quantas maçãs há num prato só."
                 ],
                 "config": {
@@ -65,9 +65,9 @@
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
-                "prompt": "Reparta 14 estrelas em 2 partes iguais.",
+                "prompt": "Divida as 14 estrelas igualmente entre os 2 pratos.",
                 "hints": [
-                  "Dê uma para cada parte, até acabar.",
+                  "Toque em + 1 para cada até repartir todas as estrelas.",
                   "O dobro é duas vezes o mesmo tanto."
                 ],
                 "config": {
@@ -114,7 +114,7 @@
                     "cada": 4,
                     "mexe": "ambos"
                   },
-                  "depois": "O triplo de 4 é 12. E 14 maçãs em 3 pratos iguais? Qual é o resto?",
+                  "depois": "Você já repartiu 12 maçãs em 3 grupos iguais. Se fossem 14 maçãs inteiras, quantas sobrariam?",
                   "cartas": ["0", "2", "4"]
                 },
                 "solution": {
@@ -136,7 +136,7 @@
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
-                "prompt": "Invente um problema para a conta 20 dividido por 4.",
+                "prompt": "Monte uma história para 20 dividido por 4. Escolha uma parte por vez.",
                 "hints": [
                   "Primeiro, o total que vai ser repartido.",
                   "Pergunte quanto cada um ganha."

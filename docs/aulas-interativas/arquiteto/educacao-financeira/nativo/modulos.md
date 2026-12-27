@@ -4,7 +4,7 @@
 
 **Descrição curta:** Compare poupança, títulos e ações pelo risco, pelo prazo e pelo que sobra de verdade.
 
-**Descrição longa:** Explicações, exemplos e retomadas adaptados ao perfil pedagógico. A apostila é consulta opcional. O estudo não promete uma pontuação na olimpíada.
+**Descrição longa:** O seu dinheiro rendeu, mas o preço do que você queria também subiu. Você ganhou ou não? Calcule juros e inflação, compare investimentos pelo risco e pelo prazo e confira o que sobra depois das taxas. Em cada aula, assista a dois vídeos e pratique na tela. O curso também prepara para a OLITEF, a olimpíada de educação financeira.
 
 ## Módulo 1 · Fundamentos de educação financeira
 

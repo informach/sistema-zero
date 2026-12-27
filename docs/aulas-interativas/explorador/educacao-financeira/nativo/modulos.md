@@ -4,7 +4,7 @@
 
 **Descrição curta:** Confira o troco, compare preços e descubra por que o dinheiro guardado pode crescer.
 
-**Descrição longa:** Explicações, exemplos e retomadas adaptados ao perfil pedagógico. A apostila é consulta opcional. O estudo não promete uma pontuação na olimpíada.
+**Descrição longa:** O pão custa 6 reais, e você paga com uma nota de 10. Quanto volta de troco? Comece pelas moedas e pelas cédulas e descubra como funcionam o Pix, os descontos, os juros, a poupança e a bolsa. Em cada aula, assista aos vídeos e pratique na tela. Você pode ouvir as instruções. No 3º ano, o curso também prepara para a OLITEF, a olimpíada de educação financeira.
 
 ## Módulo 1 · Fundamentos de educação financeira
 

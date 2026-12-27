@@ -985,7 +985,7 @@ function show(qual) {
   modal.innerHTML = html
   if (!modal.open) {
     modal.showModal()
-    port.postMessage({ type: 'janela', aberta: true })
+    port.postMessage({ type: 'janela', aberta: true, central: naFaisca && qual === 'adult' })
   }
   modal.scrollTop = rolagem
   if (keyboard && !mesma) modal.querySelector('.kz-janela__fechar').focus({ preventScroll: true })
@@ -1295,6 +1295,26 @@ const linhasDoJogo = (i) => ({
     { titulo: 'Na BNCC', texto: games[i].bncc, icone: 'caderno', cor: 'cinza' },
   ],
 })
+function fichaDaFaisca() {
+  const jogo = games[id]
+  const feitas = data.stars[id]
+  const rodadas = feitas === 1 ? '1 rodada feita de 3' : `${feitas} de 3 rodadas feitas`
+  const tempo = persistent ? ' Se sair no meio, você pode voltar depois.' : ''
+  return {
+    linhas: [
+      { titulo: 'O que a criança aprende', texto: esc(jogo.goal), icone: 'aprender', cor: 'roxo' },
+      { titulo: 'Como ajudar', texto: esc(jogo.adult), icone: 'ajudar', cor: 'rosa' },
+      { titulo: 'O que observar', texto: esc(jogo.see), icone: 'ver', cor: 'azul' },
+      {
+        titulo: 'Rodadas e tempo',
+        texto: `${rodadas}. Cerca de cinco minutos, sem nota.${tempo}`,
+        icone: 'info',
+        cor: 'cinza',
+      },
+    ],
+  }
+}
+
 function paraOAdulto() {
   const outros = games.map((_, i) => i).filter((i) => i !== id)
   const habilidades = {
@@ -1304,13 +1324,35 @@ function paraOAdulto() {
     liga: { 'data-go': 'matrix' },
   }
   const botoes = [...(nivel.adulto.bncc ? [habilidades] : []), ...nivel.adulto.botoes()]
-  // No mapa a família consulta as paradas em uma janela central. Durante
-  // a rodada, a gaveta deixa o jogo à vista.
+  // Na Faísca a ficha ocupa o centro da tela. Nas demais faixas,
+  // a gaveta deixa o jogo à vista enquanto o adulto acompanha a rodada.
   const mapa = id < 0
+  const detalhes = [
+    ...(mapa
+      ? []
+      : [
+          ...(naFaisca ? [{ texto: `Na BNCC · ${esc(games[id].bncc)}` }] : []),
+          { texto: nivel.adulto.ajuda },
+          { recolhido: 'As outras paradas', dentro: outros.map(umaParada) },
+        ]),
+    ...botoes.map((um) => ({ botoes: [um] })),
+    ...nivel.adulto.notas.map((texto) => ({ texto, discreto: true })),
+    {
+      texto:
+        'As estrelas ficam na conta. ' +
+        (persistent
+          ? nivel.adulto.guarda + ' ficam neste navegador.'
+          : nivel.diario
+            ? 'Baixe o diário antes de sair.'
+            : nivel.adulto.guarda + ' duram até fechar a página.'),
+      discreto: true,
+    },
+  ]
   const faixa = `Para ${idade}. São ${games.length} paradas, com três rodadas em cada uma.`
   return {
     titulo: 'Para o adulto',
-    ...(mapa ? { largura: 'larga' } : { frase: faixa, simbolo: { rosto: images.helena } }),
+    largura: mapa || naFaisca ? 'larga' : 'gaveta',
+    simbolo: mapa ? undefined : { rosto: images.helena },
     conteudo: [
       ...(mapa
         ? [
@@ -1320,7 +1362,7 @@ function paraOAdulto() {
             { titulo: 'Como acompanhar' },
             { texto: nivel.adulto.ajuda },
           ]
-        : [{ titulo: games[id].title }, linhasDoJogo(id)]),
+        : [naFaisca ? fichaDaFaisca() : linhasDoJogo(id)]),
       ...(initial.narracao
         ? [
             {
@@ -1335,23 +1377,8 @@ function paraOAdulto() {
         : []),
       ...nivel.adulto.chaves(),
       ...(mapa
-        ? [{ titulo: 'O que cada parada treina' }, ...outros.map(umaParada)]
-        : [
-            { texto: nivel.adulto.ajuda },
-            { recolhido: 'As outras paradas', dentro: outros.map(umaParada) },
-          ]),
-      ...botoes.map((um) => ({ botoes: [um] })),
-      ...nivel.adulto.notas.map((texto) => ({ texto, discreto: true })),
-      {
-        texto:
-          'As estrelas ficam na conta. ' +
-          (persistent
-            ? nivel.adulto.guarda + ' ficam neste navegador.'
-            : nivel.diario
-              ? 'Baixe o diário antes de sair.'
-              : nivel.adulto.guarda + ' duram até fechar a página.'),
-        discreto: true,
-      },
+        ? [{ titulo: 'O que cada parada treina' }, ...outros.map(umaParada), ...detalhes]
+        : [{ recolhido: 'Mais orientações', dentro: detalhes }]),
     ],
   }
 }

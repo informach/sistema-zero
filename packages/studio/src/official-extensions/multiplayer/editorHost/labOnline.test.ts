@@ -442,6 +442,59 @@ describe('laboratório online no editor (só a equipe): abrir, entrar, jogar e r
     expect(session.state).toMatchObject({ phase: 'closed', problem: { code: 'ended-by-you' } })
   })
 
+  test('MP-24: depois da retomada a volta segue na geração nova; encerrar e o código usam a nova', async () => {
+    // A sala caiu e voltou noutro processo com a geração 2. A volta pede com a geração que a pessoa
+    // tinha (quem tem lugar ainda passa); a resposta traz a nova, e a velha nunca mais é usada: com
+    // ela, encerrar receberia 409 STALE_GENERATION e a anfitriã ficaria presa na sala.
+    const asked: number[] = []
+    const ends: unknown[] = []
+    let roomGeneration: number | undefined = 1
+    const admitOnce: { current: ((signal: AbortSignal) => Promise<unknown>) | null } = {
+      current: null,
+    }
+    const r = rig({
+      online: {
+        ...rig().deps.online,
+        async admit(input) {
+          asked.push(input.generation)
+          return {
+            seat: { name: 'x', sessionId: 's', roomId: ROOM },
+            upgradeTicket: 't',
+            socketUrl: 'wss://salas.example/ws',
+            ...(roomGeneration === undefined ? {} : { generation: roomGeneration }),
+          }
+        },
+        async close(input) {
+          ends.push({ roomId: input.roomId, generation: input.generation })
+        },
+      },
+      async openSession(input) {
+        admitOnce.current = input.admit
+        await input.admit(input.signal)
+        const fake = fakeSession()
+        r.sessions.push(fake)
+        return fake.session
+      },
+    })
+    const session = createOnlineLabSession(r.deps)
+    await session.open()
+    const fake = r.sessions[0]!
+    fake.room({ hostSlot: 1, you: { slot: 1, seatEpoch: 1 } })
+    expect(session.state.room).toEqual({ roomId: ROOM, generation: 1, code: `${ROOM}.1` })
+    // A retomada: a sessão volta sozinha com uma admissão nova.
+    roomGeneration = 2
+    await admitOnce.current!(new AbortController().signal)
+    expect(session.state.room).toEqual({ roomId: ROOM, generation: 2, code: `${ROOM}.2` })
+    // A volta seguinte já pede com a nova (uma resposta sem geração não a desfaz).
+    roomGeneration = undefined
+    await admitOnce.current!(new AbortController().signal)
+    expect(session.state.room?.generation).toBe(2)
+    expect(asked).toEqual([1, 1, 2])
+    await session.end()
+    expect(ends).toEqual([{ roomId: ROOM, generation: 2 }])
+    expect(session.state).toMatchObject({ phase: 'closed', problem: { code: 'ended-by-you' } })
+  })
+
   test('dois cliques fazem um pedido e a resposta perdida não revive a sala já encerrada', async () => {
     let requests = 0
     let rejectClose: () => void = () => {}

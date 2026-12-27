@@ -1,0 +1,541 @@
+{
+  "versao": 1,
+  "cenario": "clube-sala",
+  "esperaViva": true,
+  "atores": [
+    {
+      "id": "helena",
+      "x": 229,
+      "y": 147,
+      "escala": 1.14
+    },
+    {
+      "id": "dede-crianca",
+      "x": 1674,
+      "y": 223,
+      "escala": 1.05,
+      "de": "ele plantou"
+    },
+    {
+      "id": "zappy",
+      "x": 1506,
+      "y": 37,
+      "escala": 0.56,
+      "de": {
+        "fala": "e se um vaso",
+        "offset": -0.77,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": "pense em três"
+    }
+  ],
+  "pecas": [
+    {
+      "arte": "clube-detetive-fileiras-jardim",
+      "id": "jardim",
+      "x": 390,
+      "y": 428,
+      "escala": 1,
+      "de": "ele plantou",
+      "ate": "pense em três"
+    },
+    {
+      "arte": "clube-detetive-fileiras-vaso",
+      "id": "flores-0",
+      "x": 473,
+      "y": 268,
+      "escala": 0.86,
+      "de": "ele plantou",
+      "ate": "vamos experimentar",
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-fileiras-vaso",
+      "id": "flores-1",
+      "x": 822,
+      "y": 268,
+      "escala": 0.86,
+      "de": "ele plantou",
+      "ate": "vamos experimentar",
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-fileiras-vaso",
+      "id": "flores-2",
+      "x": 1171,
+      "y": 268,
+      "escala": 0.86,
+      "de": "ele plantou",
+      "ate": "vamos experimentar",
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-fileiras-olhar-0",
+      "id": "olhar-0",
+      "x": 457,
+      "y": 260,
+      "escala": 1,
+      "de": "no primeiro",
+      "ate": "somamos"
+    },
+    {
+      "arte": "clube-detetive-fileiras-contar-0",
+      "id": "contar-0",
+      "x": 530.0,
+      "y": 658,
+      "escala": 1,
+      "de": "quatro flores com",
+      "ate": "somamos"
+    },
+    {
+      "arte": "clube-detetive-fileiras-olhar-1",
+      "id": "olhar-1",
+      "x": 806,
+      "y": 260,
+      "escala": 1,
+      "de": "com mais quatro",
+      "ate": "somamos"
+    },
+    {
+      "arte": "clube-detetive-fileiras-contar-1",
+      "id": "contar-1",
+      "x": 879.0,
+      "y": 658,
+      "escala": 1,
+      "de": "já são oito",
+      "ate": "somamos"
+    },
+    {
+      "arte": "clube-detetive-fileiras-olhar-2",
+      "id": "olhar-2",
+      "x": 1155,
+      "y": 260,
+      "escala": 1,
+      "de": "oito mais quatro doze",
+      "ate": "somamos"
+    },
+    {
+      "arte": "clube-detetive-fileiras-contar-2",
+      "id": "contar-2",
+      "x": 1228.0,
+      "y": 658,
+      "escala": 1,
+      "de": "doze somamos",
+      "ate": "somamos"
+    },
+    {
+      "arte": "clube-detetive-fileiras-adicao",
+      "id": "adicao",
+      "x": 634.0,
+      "y": 655,
+      "escala": 1,
+      "de": "somamos",
+      "ate": "o três mostra"
+    },
+    {
+      "arte": "clube-detetive-fileiras-multiplica-0",
+      "id": "multiplica-0",
+      "x": 611.0,
+      "y": 655,
+      "escala": 1,
+      "de": "o três mostra",
+      "ate": "e se um vaso"
+    },
+    {
+      "arte": "clube-detetive-fileiras-multiplica-1",
+      "id": "multiplica-1",
+      "x": 760.0,
+      "y": 655,
+      "escala": 1,
+      "de": "essa cruzinha",
+      "ate": "e se um vaso"
+    },
+    {
+      "arte": "clube-detetive-fileiras-multiplica-2",
+      "id": "multiplica-2",
+      "x": 907.0,
+      "y": 655,
+      "escala": 1,
+      "de": "o quatro mostra",
+      "ate": "e se um vaso"
+    },
+    {
+      "arte": "clube-detetive-fileiras-multiplica-3",
+      "id": "multiplica-3",
+      "x": 1054.5,
+      "y": 655,
+      "escala": 1,
+      "de": "três vezes quatro são",
+      "ate": "e se um vaso"
+    },
+    {
+      "arte": "clube-detetive-fileiras-vaso",
+      "id": "teste-0",
+      "x": 473,
+      "y": 268,
+      "escala": 0.86,
+      "de": "vamos experimentar",
+      "ate": "pense em três",
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-fileiras-vaso",
+      "id": "teste-1",
+      "x": 822,
+      "y": 268,
+      "escala": 0.86,
+      "de": "vamos experimentar",
+      "ate": "pense em três",
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-fileiras-duas",
+      "id": "teste-2",
+      "x": 1171,
+      "y": 268,
+      "escala": 0.86,
+      "de": "vamos experimentar",
+      "ate": "pense em três",
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-fileiras-mudou",
+      "id": "mudou",
+      "x": 1158,
+      "y": 315,
+      "escala": 1,
+      "de": "vamos experimentar",
+      "ate": "vezes conta grupos"
+    },
+    {
+      "arte": "clube-detetive-fileiras-oito",
+      "id": "oito",
+      "x": 670.5,
+      "y": 658,
+      "escala": 1,
+      "de": "zappy quatro",
+      "ate": "mais duas dez"
+    },
+    {
+      "arte": "clube-detetive-fileiras-dez",
+      "id": "dez",
+      "x": 646.5,
+      "y": 658,
+      "escala": 1,
+      "de": "mais duas dez",
+      "ate": "pense em três"
+    },
+    {
+      "arte": "clube-detetive-fileiras-pacote",
+      "id": "doce-0",
+      "x": 467,
+      "y": 259,
+      "escala": 0.92,
+      "de": "pense em três",
+      "ate": "voltamos ao"
+    },
+    {
+      "arte": "clube-detetive-fileiras-pacote",
+      "id": "doce-1",
+      "x": 816,
+      "y": 259,
+      "escala": 0.92,
+      "de": "pense em três",
+      "ate": "voltamos ao"
+    },
+    {
+      "arte": "clube-detetive-fileiras-pacote",
+      "id": "doce-2",
+      "x": 1165,
+      "y": 259,
+      "escala": 0.92,
+      "de": "pense em três",
+      "ate": "voltamos ao"
+    },
+    {
+      "arte": "clube-detetive-fileiras-biscoitos",
+      "id": "biscoitos",
+      "x": 674.5,
+      "y": 664,
+      "escala": 1,
+      "de": "três vezes quatro de novo",
+      "ate": "voltamos ao"
+    },
+    {
+      "arte": "clube-detetive-fileiras-jardim",
+      "id": "volta",
+      "x": 390,
+      "y": 428,
+      "escala": 1,
+      "de": "voltamos ao"
+    },
+    {
+      "arte": "clube-detetive-fileiras-vaso",
+      "id": "volta-vaso-0",
+      "x": 473,
+      "y": 268,
+      "escala": 0.86,
+      "de": "voltamos ao",
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-fileiras-vaso",
+      "id": "volta-vaso-1",
+      "x": 822,
+      "y": 268,
+      "escala": 0.86,
+      "de": "voltamos ao",
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-fileiras-vaso",
+      "id": "volta-vaso-2",
+      "x": 1171,
+      "y": 268,
+      "escala": 0.86,
+      "de": "voltamos ao",
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-fileiras-juntos-0",
+      "id": "juntos-0",
+      "x": 457,
+      "y": 260,
+      "escala": 1,
+      "de": {
+        "fala": "flores de quatro em quatro",
+        "offset": 0.19,
+        "vez": 1,
+        "fim": true
+      },
+      "junto": true
+    },
+    {
+      "arte": "clube-detetive-fileiras-fim-0",
+      "id": "fim-0",
+      "x": 529.5,
+      "y": 657,
+      "escala": 1,
+      "de": {
+        "fala": "flores de quatro em quatro quatro",
+        "offset": -0.39,
+        "vez": 1,
+        "fim": true
+      }
+    },
+    {
+      "arte": "clube-detetive-fileiras-juntos-1",
+      "id": "juntos-1",
+      "x": 806,
+      "y": 260,
+      "escala": 1,
+      "de": {
+        "fala": "flores de quatro em quatro",
+        "offset": 1.05,
+        "vez": 1,
+        "fim": true
+      },
+      "junto": true
+    },
+    {
+      "arte": "clube-detetive-fileiras-fim-1",
+      "id": "fim-1",
+      "x": 878.5,
+      "y": 657,
+      "escala": 1,
+      "de": {
+        "fala": "flores de quatro em quatro quatro",
+        "offset": 0.38,
+        "vez": 1,
+        "fim": true
+      }
+    },
+    {
+      "arte": "clube-detetive-fileiras-juntos-2",
+      "id": "juntos-2",
+      "x": 1155,
+      "y": 260,
+      "escala": 1,
+      "de": {
+        "fala": "flores de quatro em quatro",
+        "offset": 1.91,
+        "vez": 1,
+        "fim": true
+      },
+      "junto": true
+    },
+    {
+      "arte": "clube-detetive-fileiras-fim-2",
+      "id": "fim-2",
+      "x": 1227.5,
+      "y": 657,
+      "escala": 1,
+      "de": {
+        "fala": "flores de quatro em quatro quatro",
+        "offset": 1.15,
+        "vez": 1,
+        "fim": true
+      }
+    }
+  ],
+  "camera": [
+    {
+      "alvo": "helena",
+      "plano": "medio-da-professora",
+      "zoom": 2.22,
+      "centroX": 951,
+      "centroY": 307,
+      "entradaS": 0,
+      "saidaS": 0,
+      "ate": "ele plantou",
+      "compor": [
+        {
+          "ids": ["helena"],
+          "dx": 722,
+          "dy": -66,
+          "escala": 1
+        }
+      ]
+    },
+    {
+      "alvo": "flores-0",
+      "plano": "detalhe",
+      "zoom": 1.41,
+      "centroX": 960,
+      "centroY": 515,
+      "entradaS": 0,
+      "saidaS": 0,
+      "de": {
+        "fala": "cada vaso é",
+        "offset": 0.21,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": "e se um vaso",
+      "compor": [
+        {
+          "ids": ["helena", "dede-crianca", "zappy"],
+          "ocultar": true,
+          "firme": true
+        }
+      ]
+    }
+  ],
+  "gestos": [
+    {
+      "ator": "dede-crianca",
+      "em": "em três vasos",
+      "pose": "apresentar",
+      "segundos": 2.28,
+      "alvo": "flores-2"
+    },
+    {
+      "ator": "helena",
+      "em": "quantas flores são",
+      "pose": "escuta",
+      "segundos": 4.5,
+      "junto": true
+    },
+    {
+      "ator": "dede-crianca",
+      "em": "quantas flores são",
+      "pose": "pensar",
+      "segundos": 4.49,
+      "junto": true
+    },
+    {
+      "ator": "helena",
+      "em": "e se um vaso",
+      "pose": "escuta",
+      "segundos": 2.22
+    },
+    {
+      "ator": "dede-crianca",
+      "em": "se eu contasse",
+      "pose": "pensar",
+      "segundos": 1.79
+    },
+    {
+      "ator": "dede-crianca",
+      "em": "três dedos com",
+      "pose": "mostrar-tres",
+      "segundos": 9.6,
+      "junto": true
+    },
+    {
+      "ator": "helena",
+      "em": "conte as flores",
+      "pose": "escuta",
+      "segundos": 4.7,
+      "junto": true
+    }
+  ],
+  "situacoes": [
+    {
+      "acao": "Cada vaso é um grupo.",
+      "ilustracao": "flores-0"
+    },
+    {
+      "acao": "Contar quatro flores de cada vez.",
+      "ilustracao": "olhar-2"
+    },
+    {
+      "acao": "Somar as três parcelas.",
+      "ilustracao": "adicao"
+    },
+    {
+      "acao": "Entender o sinal de vezes.",
+      "ilustracao": "multiplica-1"
+    },
+    {
+      "acao": "Ver a diferença com duas flores no último vaso.",
+      "ilustracao": "mudou"
+    },
+    {
+      "acao": "Contar quatro biscoitos por pacote.",
+      "ilustracao": "doce-2"
+    },
+    {
+      "acao": "Levantar três dedos com o Dedé.",
+      "ilustracao": "juntos-0"
+    }
+  ],
+  "dialogos": [
+    {
+      "ator": "zappy",
+      "fala": "E se um vaso tiver só duas flores?",
+      "tomada": "fala-zappy-exp-mat-22"
+    }
+  ],
+  "som": {
+    "ambiente": "jardim",
+    "volume": 0.38,
+    "efeitos": []
+  },
+  "tratamentoVoz": {
+    "sha256": "6fa70bb5d8a8ba91f76579db80bc5e53185947a807fdb8009cec3ff9fa273665",
+    "tempos": [
+      [0, 0],
+      [0.25, 0.055],
+      [0.45, 0.41],
+      [0.64, 0.64],
+      [0.93, 1],
+      [1.28, 1.08],
+      [1.96, 1.96],
+      [4.67, 4.67],
+      [5.22, 4.76],
+      [5.42, 5.42],
+      [17.72, 17.72],
+      [18.2, 17.94],
+      [18.51, 18.45],
+      [18.69, 18.69],
+      [34.23, 34.23],
+      [34.47, 34.67],
+      [34.5, 35.11],
+      [34.67, 35.19],
+      [35.21, 35.25],
+      [35.72, 35.72]
+    ]
+  }
+}

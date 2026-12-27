@@ -46,9 +46,12 @@ def main():
     regras = json.loads(roteiro['regrasTexto'])
     kernel = (PASTA / 'sistemazero_multiplayer' / 'kernel' /
               f"multiplayer_sim-{roteiro['kernelHash']}.wasm").read_bytes()
+    # Os canais que o Estúdio gravou na exportação (os mesmos que o servidor da sala usa).
+    partida = json.loads((PASTA / 'sistemazero_multiplayer' / 'partida.json').read_text(encoding='utf-8'))
     sala = Sala(regras=regras, regras_texto=roteiro['regrasTexto'], regras_hash=roteiro['regrasHash'],
                 kernel_bytes=kernel, kernel_hash=roteiro['kernelHash'], simulacao=roteiro['simulacao'],
-                minimo_de_jogadores=2, semente=lambda: roteiro['semente'])
+                minimo_de_jogadores=2, semente=lambda: roteiro['semente'],
+                canais=partida['apresentacao']['channels'])
     vistas = {}
     eventos = {vaga: [] for vaga in VAGAS_DA_VISTA}
     saida = []
@@ -95,6 +98,10 @@ def main():
                 saida.append({'op': op})
             elif op == 'sair':
                 sala.sair(passo['vaga'])
+                saida.append({'op': op})
+            elif op == 'soltar':
+                # A queda sem consentimento (`releaseMovement` da sala online).
+                sala.soltar_movimento(passo['vaga'])
                 saida.append({'op': op})
             elif op == 'comecar':
                 saida.append({'op': op, **registrar(sala.comecar())})

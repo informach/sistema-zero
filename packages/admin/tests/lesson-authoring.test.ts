@@ -188,6 +188,23 @@ function fixture(): LessonDraftDocument<LessonBlockContent> {
   }
 }
 describe('lesson authoring integrity', () => {
+  test('o resumo distingue objetivos obrigatórios e opcionais do Estúdio', () => {
+    const doc = fixture()
+    const part = doc.sections[0]!
+    const goal = part.completion!.projectChecks![0]!
+    const extra = { ...goal, id: 'extra', optional: true as const }
+    const summary = () => sectionCompletionSummary(part, doc.blocks)
+    part.completion = {
+      version: 1,
+      blockIds: ['video'],
+      projectChecks: [extra, { ...extra, id: 'mais' }],
+    }
+    expect(summary()).toBe('Assistir a 95% do vídeo · Prática opcional em Dino (2 objetivos)')
+    part.completion = { version: 1, blockIds: [], projectChecks: [goal, extra] }
+    expect(summary()).toBe('Conferir 1 objetivo em Dino · Prática opcional em Dino (1 objetivo)')
+    part.completion = { version: 1, blockIds: [], projectChecks: [extra] }
+    expect(summary()).toStartWith('Falta definir o avanço')
+  })
   test('moving a project to a new delivery keeps every saved draft structurally complete', () => {
     let document = fixture()
     const project = document.blocks.find((b) => b.id === 'project')!

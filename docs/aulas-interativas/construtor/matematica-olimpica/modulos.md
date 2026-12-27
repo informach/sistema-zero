@@ -4,9 +4,13 @@
 
 **Descrição curta:** Use desenhos e números para comparar soluções e enfrentar novos desafios.
 
-**Descrição longa:** Mirim 2; Canguru P no 4º ano e E no 5º ano. Relacionar duas condições, conferir o resultado e aplicar a ideia em outro problema. Todo o conteúdo necessário é ensinado nos vídeos; a apostila é apoio opcional.
+**Descrição longa:** Quantos quadradinhos cobrem um mural inteiro? Dá para saber sem contar um por um. Use desenhos e contas para resolver problemas com frações, porcentagens, área, medidas e as quatro operações, e aprenda a conferir a resposta. Em cada aula, assista aos vídeos e pratique na tela. O curso também prepara para a Olimpíada Mirim da OBMEP e para o Canguru de Matemática.
 
 **Para quem:** Construtor, 9–10 anos.
+
+**Provas (só para a equipe):** Mirim 2; Canguru P no 4º ano e E no 5º ano.
+
+**O que observar (só para a equipe):** Relacionar duas condições, conferir o resultado e aplicar a ideia em outro problema.
 
 ## Módulo 1 · Contar, comparar e transformar quantidades
 

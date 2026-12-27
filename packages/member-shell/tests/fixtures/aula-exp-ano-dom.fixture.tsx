@@ -116,7 +116,22 @@ async function jogar({ nome, config, solution }: Rodada) {
       for (const [i, p] of quadro.pecas.entries()) await contar(i, p.rotulo)
       break
     case 'blocos':
-      for (let i = 0; i < 4; i++) if (i >= 4 - quadro.casas) await contar(i, CASAS_DO_ANO[i] ?? '')
+      for (let i = 3; i >= 4 - quadro.casas; i--) {
+        const casa = CASAS_DO_ANO[i] ?? ''
+        if (quadro.conta?.op === '+') {
+          if ((v()[i] ?? 0) >= 10)
+            await toque(`Trocar 10 de ${casa} por 1 de ${CASAS_DO_ANO[i - 1]}`)
+        } else if (quadro.conta) {
+          const tirar = Math.floor(quadro.conta.b / 10 ** (3 - i)) % 10
+          if ((v()[i] ?? 0) < tirar) {
+            let origem = i - 1
+            while (origem > 4 - quadro.casas && !v()[origem]) origem--
+            for (let j = origem; j < i; j++)
+              await toque(`Abrir 1 de ${CASAS_DO_ANO[j]} em 10 de ${CASAS_DO_ANO[j + 1]}`)
+          }
+          await vezes(tirar, `Tirar: ${casa}`)
+        } else await contar(i, casa)
+      }
       break
     case 'reta': {
       const saltos = [...quadro.saltos].sort((a, b) => b - a)

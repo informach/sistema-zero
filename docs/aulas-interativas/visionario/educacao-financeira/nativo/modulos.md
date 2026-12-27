@@ -4,7 +4,7 @@
 
 **Descrição curta:** Calcule os juros, entenda as notícias da economia e decida sem se deixar pressionar.
 
-**Descrição longa:** Explicações, exemplos e retomadas adaptados ao perfil pedagógico. A apostila é consulta opcional. O estudo não promete uma pontuação na olimpíada.
+**Descrição longa:** Receber R$ 700 hoje ou R$ 960 ao longo de dois anos: qual proposta vale mais? Aprenda a comparar valores em datas diferentes, a ler as notícias sobre juros e inflação e a analisar títulos do Tesouro, ações e fundos. Em cada aula, assista a dois vídeos e pratique na tela. O curso também prepara para a OLITEF, a olimpíada de educação financeira.
 
 ## Módulo 1 · Fundamentos de educação financeira
 

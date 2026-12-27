@@ -2,6 +2,7 @@ import { PecasDoKids } from '@sistemazero/ui/kids'
 import { createRoot } from 'react-dom/client'
 import { AberturaDoJogoDaTrilha } from '../../src/components/kids/jogos/abertura'
 import { EstadosDaFaixaKids } from '../../src/components/kids/moldura/estados-da-faixa-kids'
+import { FamiliaNaFaixa } from '../../src/components/kids/moldura/familia-na-faixa'
 import { PlatformSupports } from '../../src/components/kids/platform-supports'
 import { PLAYER_IDS, playerView } from './activity-player-view'
 
@@ -16,7 +17,7 @@ const [title, mecanica] = materias[Number(location.search.slice(1))] ?? materias
 const conteudo = playerView().content
 // O modo sem telinha começa direto com a mão chamando para o botão.
 createRoot(root).render(
-  <PecasDoKids>
+  <PecasDoKids familia={(cena) => <FamiliaNaFaixa cena={cena} />}>
     <PlatformSupports band="faisca" viewerId={PLAYER_IDS.profile} readOnly>
       <EstadosDaFaixaKids>
         <main

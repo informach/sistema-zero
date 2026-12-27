@@ -3886,59 +3886,59 @@
         {
           "key": "ideia",
           "titulo": "Saltos na reta dos números",
-          "fala": "[upbeat, welcoming voice] A Debinha brinca numa reta desenhada no chão da praça, com uma bandeirinha sem número. [engaging, energetic, conversational voice] Do zero até a bandeirinha, ela deu dois saltos de cem e cinco saltos de dez. [curious] Que número está na bandeirinha? [short pause] [confident, clear, unhurried voice] Os saltos contam o número: cem, duzentos. Depois, dez em dez: duzentos e dez, vinte, trinta, quarenta, cinquenta. [pleased, lively voice] Duzentos e cinquenta! [engaging, energetic, conversational voice] Para a direita, o número aumenta: é somar. Para a esquerda, ele diminui: é tirar. Do duzentos e cinquenta, volto trinta: três saltos de dez para a esquerda. Chego ao duzentos e vinte. É como uma escada: subir aumenta, descer diminui, e cada degrau conta. [upbeat, encouraging voice] Com o dedo no ar, dê os dois saltos grandes e os cinco pequenos. [short pause] Dois de cem e cinco de dez. Chegamos a duzentos e cinquenta.",
+          "fala": "[upbeat, welcoming voice] Oi! Vem brincar com a Debinha na praça? Ela desenhou uma linha reta no chão. Cada risquinho marca um número. Aqui está o zero. Ali tem uma bandeirinha. [engaging, energetic, conversational voice] O pino da Debinha vai do zero até a bandeira. Primeiro, dois saltos grandes, de cem em cem. Depois, cinco saltos pequenos, de dez em dez. [curious] Que número está na bandeirinha? [short pause] [confident, clear, unhurried voice] Os saltos contam o número. Vamos voltar ao zero e acompanhar o pino. Cem, duzentos. Agora, de dez em dez. Duzentos e dez, duzentos e vinte, duzentos e trinta, duzentos e quarenta, duzentos e cinquenta. [pleased, lively voice] Achamos o número da bandeira! [engaging, energetic, conversational voice] Quando o pino vai para a direita, o número aumenta. A gente soma. Para a esquerda, o número diminui. A gente tira. Estou no duzentos e cinquenta. Quero tirar trinta. Vou dar três saltos de dez para a esquerda. Duzentos e quarenta, duzentos e trinta, duzentos e vinte. É como uma escada: subir aumenta, descer diminui, e cada degrau conta. [upbeat, encouraging voice] Volte ao zero com a Debinha. Com o dedo no ar, siga os dois saltos grandes e os cinco pequenos até a bandeira. [short pause] Dois de cem e cinco de dez. Chegamos a duzentos e cinquenta.",
           "naTela": [
             [
-              "A Debinha brinca numa reta desenhada no chão da praça, com uma bandeirinha sem número.",
-              "uma reta no chão, do 0 ao 500, com marcas de cem em cem; a Debinha no zero e uma bandeirinha adiante. Helena à esquerda"
+              "Oi!",
+              "Helena ao centro na abertura. Reta no chão da praça partindo do zero. O pino da Debinha está no início e a bandeira fica adiante. Helena à esquerda"
             ],
             [
-              "Do zero até a bandeirinha, ela deu dois saltos de cem e cinco saltos de dez.",
+              "O pino da Debinha vai do zero até a bandeira.",
               "dois arcos grandes e cinco pequenos aparecem sobre a reta, um a um, até a bandeirinha"
             ],
             ["Que número está na bandeirinha?", "pausa de 3 s: nada se mexe"],
             [
-              "Os saltos contam o número: cem, duzentos.",
+              "Os saltos contam o número.",
               "cada arco acende na sua vez, com o número da chegada embaixo"
             ],
-            ["Duzentos e cinquenta!", "o 250 aparece na bandeirinha"],
+            ["Achamos o número da bandeira!", "o 250 aparece na bandeirinha"],
             [
-              "Para a direita, o número aumenta: é somar.",
+              "Quando o pino vai para a direita, o número aumenta.",
               "duas setas na reta, uma para cada lado, com os sinais de mais e de menos"
             ],
-            [
-              "Do duzentos e cinquenta, volto trinta: três saltos de dez para a esquerda.",
-              "três arcos pequenos voltam do 250 ao 220"
-            ],
+            ["Estou no duzentos e cinquenta.", "três arcos pequenos voltam do 250 ao 220"],
             [
               "É como uma escada: subir aumenta, descer diminui, e cada degrau conta.",
               "desenho de 2 a 3 s: uma escada com um número em cada degrau"
             ],
             [
-              "Com o dedo no ar, dê os dois saltos grandes e os cinco pequenos.",
-              "pausa de 3 s: volta à praça; a reta e os saltos parados"
+              "Volte ao zero com a Debinha. Com o dedo no ar, siga os dois saltos grandes e os cinco pequenos até a bandeira.",
+              "pausa de 6 s: acompanhar os sete saltos com a Debinha e um dedo na reta da praça"
             ]
           ]
         },
         {
           "key": "aplicar",
           "titulo": "Perto de qual centena",
-          "fala": "[thoughtful] Na reta, os saltos mostram onde cada número mora. [upbeat, welcoming voice] O Dedé contou duzentos e oitenta botões e quer dizer isso de um jeito rápido. [curious] São quase duzentos ou quase trezentos botões? [short pause] [confident, clear, unhurried voice] Olhe na reta. Do duzentos e oitenta até o trezentos faltam vinte. De volta até o duzentos são oitenta. [pleased, lively voice] Vinte é mais perto. São quase trezentos botões: isso é estimar. [engaging, energetic, conversational voice] A reta ajuda até na conta de cabeça. Quarenta e cinco mais dezenove: salto vinte e volto um. [curious] Por que não dar dezenove saltinhos de um? [engaging, energetic, conversational voice] Daria certo, Zappy, mas demora mais. Primeiro os saltos grandes, depois os pequenos. [upbeat, encouraging voice] Agora é a sua vez: o pino está no zero e precisa chegar ao trezentos e quarenta. [curious] Quantos saltos de cem dá para dar sem passar? [short pause] [upbeat, encouraging voice] Veja onde o pino cai depois de cada salto grande.",
+          "fala": "[thoughtful] Lembra da reta da Debinha? Cada número tem o seu lugar. Hoje vamos descobrir quais ficam pertinho um do outro. [upbeat, welcoming voice] O Dedé contou duzentos e oitenta botões e quer dizer isso de um jeito rápido. [curious] Duzentos e oitenta fica mais perto de duzentos ou de trezentos? [short pause] [confident, clear, unhurried voice] Olhe na reta. Do duzentos e oitenta até o trezentos faltam vinte. De volta até o duzentos são oitenta. [pleased, lively voice] Vinte passos é bem menos que oitenta. Então, duzentos e oitenta fica mais perto de trezentos. Dá para dizer que são quase trezentos botões. Isso é fazer uma estimativa. [engaging, energetic, conversational voice] A reta ajuda até na conta de cabeça. Quarenta e cinco mais dezenove. Salto vinte e volto um. Olhe só! Começo no quarenta e cinco. Mais vinte, chego ao sessenta e cinco. Mas eu queria somar dezenove. Andei um a mais! Volto um e chego ao sessenta e quatro. [curious] Por que não dar dezenove saltinhos de um? [engaging, energetic, conversational voice] Daria certo, Zappy, mas demora mais. Primeiro os saltos grandes, depois os pequenos. [upbeat, encouraging voice] Agora é a sua vez. Leve o pino do zero até trezentos e quarenta. Toque no cem com a seta para a direita. O pino chega ao cem. Mais dois toques e ele chega ao trezentos. [engaging, energetic, conversational voice] Para os saltos pequenos, toque no dez com a seta para a direita. Se passar, volte com a seta para a esquerda. Quando chegar, toque em Conferir. Escolha o número mais perto de trezentos e quarenta. Na outra rodada, o número da bandeira é segredo. Conte os saltos de cem, depois os de dez. Quando aparecer Cheguei, toque em Conferir e escolha o número que você descobriu. No desafio, repita a conta do quarenta e cinco mais dezenove. Na reta, avance vinte e volte um. Toque em Conferir. Agora a pergunta muda! É quarenta e cinco mais vinte e nove. [curious] Para somar vinte e nove, qual salto grande eu posso dar antes de voltar um? [short pause] [upbeat, encouraging voice] Um salto de trinta! Comece no quarenta e cinco, some trinta e volte um. Agora escolha o resultado.",
           "naTela": [
             [
-              "Na reta, os saltos mostram onde cada número mora.",
+              "Lembra da reta da Debinha?",
               "o desenho da ideia da parte 1, pequeno, ao lado da Helena"
             ],
             [
               "O Dedé contou duzentos e oitenta botões e quer dizer isso de um jeito rápido.",
               "Dedé no tapete com um pote de botões; o 280 aparece em cima do pote. Helena à esquerda"
             ],
-            ["São quase duzentos ou quase trezentos botões?", "pausa de 3 s: nada se mexe"],
+            [
+              "Duzentos e oitenta fica mais perto de duzentos ou de trezentos?",
+              "pausa de 3 s: nada se mexe"
+            ],
             [
               "Olhe na reta.",
               "o 280 na reta entre 200 e 300; um arco curto de 20 e um comprido de 80"
             ],
-            ["Vinte é mais perto.", "o 300 acende"],
+            ["Vinte passos é bem menos que oitenta.", "o 300 acende"],
             [
               "A reta ajuda até na conta de cabeça.",
               "um salto grande do 45 ao 65 e um passinho de volta ao 64"
@@ -3952,10 +3952,25 @@
               "a reta parada, com o salto grande e o passinho"
             ],
             [
-              "Agora é a sua vez: o pino está no zero e precisa chegar ao trezentos e quarenta.",
-              "fusão para o palco do jogo da aula 20: a reta de 0 a 500 com o pino no zero"
+              "Agora é a sua vez.",
+              "fusão para o palco do jogo da aula 20: a reta com o pino no zero. Acompanhar os três toques e o novo valor a cada salto"
             ],
-            ["Quantos saltos de cem dá para dar sem passar?", "pausa de 3 s: o pino não anda"]
+            [
+              "Para os saltos pequenos, toque no dez com a seta para a direita.",
+              "mostrar cada toque, o excesso, a volta até 340 e as opções de distância"
+            ],
+            [
+              "Na outra rodada, o número da bandeira é segredo.",
+              "mostrar a bandeira e os controles. Esperar o pino chegar e o aviso aparecer"
+            ],
+            [
+              "No desafio, repita a conta do quarenta e cinco mais dezenove.",
+              "usar as setas de 20 e 1. Mostrar a nova conta separada da anterior"
+            ],
+            [
+              "Para somar vinte e nove, qual salto grande eu posso dar antes de voltar um?",
+              "pausa de 3 s: um salto sem valor e um passo de volta"
+            ]
           ]
         }
       ],
@@ -3996,23 +4011,20 @@
         {
           "key": "ideia",
           "titulo": "Dez unidades viram uma dezena",
-          "fala": "[upbeat, welcoming voice] A Debinha tem vinte e sete contas de fazer colar e ganhou mais quinze. [curious] Com quantas contas ela ficou? [short pause] [engaging, energetic, conversational voice] Eu escrevo um número embaixo do outro: unidade embaixo de unidade, dezena embaixo de dezena. [confident, clear, unhurried voice] Começo pelas unidades: sete mais cinco, doze. Doze não cabe numa casa só. [engaging, energetic, conversational voice] Dez unidades viram uma dezena. Fica o dois nas unidades, e a dezena nova vai para a casa das dezenas. [confident, clear, unhurried voice] Agora as dezenas: duas, mais uma, mais a que chegou. Quatro dezenas. [pleased, lively voice] Ela ficou com quarenta e duas contas. [engaging, energetic, conversational voice] É como guardar ovos numa caixa de dez: encheu, a caixa toda passa a contar como uma. [upbeat, encouraging voice] Junte as duas mãos, com os dez dedos: é uma dezena. [short pause] São dez dedos juntos. Uma dezena!",
+          "fala": "[upbeat, welcoming voice] Oi! Olha o que a Debinha está fazendo! Um colar de bolinhas coloridas. Ela tinha vinte e sete bolinhas e ganhou mais quinze. [curious] Com quantas bolinhas ela ficou? [short pause] [engaging, energetic, conversational voice] Vamos montar a conta? Escrevo vinte e sete. Embaixo, quinze. O cinco fica embaixo do sete, na coluna das unidades. O um fica embaixo do dois, na coluna das dezenas. [confident, clear, unhurried voice] Começo pelas unidades. Sete mais cinco, doze. Mas aqui só cabe um algarismo. E agora? [engaging, energetic, conversational voice] Vou separar dez bolinhas e passar um fio por elas. Dez unidades viram uma dezena. Sobram duas soltas. Escrevo o dois aqui. E marco a dezena nova lá em cima, junto das outras dezenas. [confident, clear, unhurried voice] Agora as dezenas: duas, mais uma, mais a que chegou. Quatro dezenas. [pleased, lively voice] Quatro dezenas e duas unidades. A Debinha ficou com quarenta e duas bolinhas! [engaging, energetic, conversational voice] É como encher uma caixa com dez ovos. Uma caixa cheia vale dez ovos. [upbeat, encouraging voice] Mostre as duas mãos bem abertas, como a Debinha. Quantos dedos você vê? [short pause] São dez dedos juntos. Uma dezena!",
           "naTela": [
             [
-              "A Debinha tem vinte e sete contas de fazer colar e ganhou mais quinze.",
+              "Oi!",
               "Debinha no quarto com dois colares de dez e sete contas soltas; ao lado, um colar de dez e cinco soltas. Helena à esquerda"
             ],
-            ["Com quantas contas ela ficou?", "pausa de 3 s: nada se mexe"],
+            ["Com quantas bolinhas ela ficou?", "pausa de 3 s: nada se mexe"],
             [
-              "Eu escrevo um número embaixo do outro: unidade embaixo de unidade, dezena embaixo de dezena.",
+              "Vamos montar a conta?",
               "a conta armada aparece: 27 em cima, 15 embaixo, com as casas alinhadas"
             ],
+            ["Começo pelas unidades.", "as doze contas soltas se juntam embaixo das unidades"],
             [
-              "Começo pelas unidades: sete mais cinco, doze.",
-              "as doze contas soltas se juntam embaixo das unidades"
-            ],
-            [
-              "Dez unidades viram uma dezena.",
+              "Vou separar dez bolinhas e passar um fio por elas.",
               "dez contas soltas viram um colar de dez, que sobe para as dezenas; o 1 aparece em cima delas"
             ],
             [
@@ -4020,15 +4032,15 @@
               "os quatro colares acendem, um de cada vez; o 4 aparece embaixo"
             ],
             [
-              "Ela ficou com quarenta e duas contas.",
+              "Quatro dezenas e duas unidades.",
               "o 42 completo, com os quatro colares e as duas soltas ao lado"
             ],
             [
-              "É como guardar ovos numa caixa de dez: encheu, a caixa toda passa a contar como uma.",
+              "É como encher uma caixa com dez ovos.",
               "desenho de 2 a 3 s: dez ovos entram numa caixa, que se fecha"
             ],
             [
-              "Junte as duas mãos, com os dez dedos: é uma dezena.",
+              "Mostre as duas mãos bem abertas, como a Debinha. Quantos dedos você vê?",
               "pausa de 3 s: volta ao quarto; a conta parada"
             ]
           ]
@@ -4036,14 +4048,14 @@
         {
           "key": "aplicar",
           "titulo": "Abrir uma dezena para poder tirar",
-          "fala": "[thoughtful] Na soma, dez unidades viram uma dezena. Para tirar, às vezes eu faço o contrário. [upbeat, welcoming voice] O Dedé tinha quarenta e três bloquinhos e usou dezoito numa torre. [curious] Só tenho três soltos, como tiro oito? O que ele pode fazer para conseguir tirar oito unidades? [short pause] [engaging, energetic, conversational voice] Ele abre uma dezena. Ela vira dez unidades: agora são treze soltos e três dezenas. [confident, clear, unhurried voice] Treze menos oito, cinco. Três dezenas menos uma, duas. Sobraram vinte e cinco. [pleased, lively voice] Para conferir, eu junto de novo: vinte e cinco mais dezoito dá quarenta e três. A conta de mais confere a conta de menos. [engaging, energetic, conversational voice] E você também pode inventar um problema para a conta: alguém tinha um tanto, e uma parte saiu. [upbeat, encouraging voice] Agora é a sua vez: trinta e oito mais vinte e cinco. Já há treze unidades juntas. [curious] Cabem treze unidades numa casa só? [short pause] [upbeat, encouraging voice] Procure dez unidades que você possa trocar por uma dezena.",
+          "fala": "[thoughtful] Na soma, dez unidades viram uma dezena. Para tirar, às vezes eu faço o contrário. [upbeat, welcoming voice] O Dedé tem quarenta e três bloquinhos. Vai usar dezoito numa torre. Uma barra de dez e oito soltos. [curious] Só tenho três soltos, como tiro oito? Você consegue ajudar o Dedé? Qual barra ele pode abrir? [short pause] [engaging, energetic, conversational voice] Pode ser qualquer uma! Ele abre uma dezena. Os dez bloquinhos se juntam aos três soltos. Agora são treze soltos e três dezenas. O total continua o mesmo. [confident, clear, unhurried voice] Daqui saem oito para a torre. Treze menos oito, cinco. Agora vai uma barra inteira. Três dezenas menos uma, duas. Sobraram vinte e cinco. [pleased, lively voice] Para conferir, eu junto de novo: vinte e cinco mais dezoito dá quarenta e três. A conta de mais confere a conta de menos. [engaging, energetic, conversational voice] Você também pode inventar um problema para a conta. O Dedé tinha quarenta e três bloquinhos. Usou dezoito. Quantos sobraram? [upbeat, encouraging voice] No jogo, vamos começar com trinta e oito mais vinte e cinco. Oito mais cinco dá treze. As treze unidades já estão aqui. [engaging, energetic, conversational voice] Toque em Trocar dez. Dez quadradinhos viram uma barra. Leia a conta, toque em Conferir e escolha o total. Na conta de menos, toque em Abrir um. Olhe os dez quadradinhos que chegaram! Use o botão de menos para tirar uma peça por vez. Se tirar demais, o mais põe de volta. Depois de conferir, escolha a soma que junta o que sobrou com o que saiu. No final, invente uma história de compra para quarenta e cinco menos dezoito. Escolha quem vai comprar. Depois, toque nas palavras para completar cada pedacinho. Para trocar, toque no trecho da história. [curious] Qual valor vem primeiro na história? O dinheiro que a pessoa tinha ou o preço da compra? [short pause] [upbeat, encouraging voice] Comece pelo dinheiro que ela tinha. Depois de montar a história, toque em Conferir e escolha quanto sobrou.",
           "naTela": [
             [
               "Na soma, dez unidades viram uma dezena.",
               "o desenho da ideia da parte 1, pequeno, ao lado da Helena"
             ],
             [
-              "O Dedé tinha quarenta e três bloquinhos e usou dezoito numa torre.",
+              "O Dedé tem quarenta e três bloquinhos.",
               "Dedé à mesa com quatro barras de dez e três bloquinhos soltos; uma torre começada ao lado. Helena à esquerda"
             ],
             [
@@ -4051,15 +4063,15 @@
               "Dedé fala, olhando os três bloquinhos soltos; nada mais se mexe"
             ],
             [
-              "O que ele pode fazer para conseguir tirar oito unidades?",
+              "Você consegue ajudar o Dedé? Qual barra ele pode abrir?",
               "pausa de 3 s: nada se mexe"
             ],
             [
-              "Ele abre uma dezena.",
+              "Pode ser qualquer uma!",
               "uma barra de dez se abre em dez bloquinhos, que se juntam aos três; na conta, o 4 vira 3 e o 3 vira 13"
             ],
             [
-              "Treze menos oito, cinco.",
+              "Daqui saem oito para a torre.",
               "oito bloquinhos e uma barra saem; o 25 aparece embaixo da conta"
             ],
             [
@@ -4067,14 +4079,30 @@
               "o que saiu volta para perto do que ficou; as duas contas lado a lado"
             ],
             [
-              "E você também pode inventar um problema para a conta: alguém tinha um tanto, e uma parte saiu.",
+              "Você também pode inventar um problema para a conta.",
               "a conta 43 − 18 vira a história do Dedé: os bloquinhos na mesa e a torre"
             ],
             [
-              "Agora é a sua vez: trinta e oito mais vinte e cinco.",
-              "fusão para o palco do jogo da aula 21: cinco dezenas e treze unidades, na conta armada"
+              "No jogo, vamos começar com trinta e oito mais vinte e cinco.",
+              "fusão para o palco do jogo da aula 21: cinco dezenas e treze unidades na conta armada"
             ],
-            ["Cabem treze unidades numa casa só?", "pausa de 3 s: nenhuma troca feita"]
+            ["Toque em Trocar dez.", "mostrar a troca, o resultado, Conferir e as opções"],
+            [
+              "Na conta de menos, toque em Abrir um.",
+              "abrir a barra nas dezenas. Tirar uma unidade e repor antes de mostrar os dois sinais de menos"
+            ],
+            [
+              "Depois de conferir, escolha a soma que junta o que sobrou com o que saiu.",
+              "o que saiu e o que ficou apontam para o número inicial"
+            ],
+            [
+              "No final, invente uma história de compra para quarenta e cinco menos dezoito.",
+              "escolher o nome na lista. Mostrar a segunda lacuna e reabrir o primeiro trecho"
+            ],
+            [
+              "Qual valor vem primeiro na história? O dinheiro que a pessoa tinha ou o preço da compra?",
+              "pausa de 3 s: a lacuna do dinheiro inicial e os dois valores possíveis"
+            ]
           ]
         }
       ],
@@ -4115,43 +4143,40 @@
         {
           "key": "ideia",
           "titulo": "Vezes conta grupos iguais",
-          "fala": "[upbeat, welcoming voice] O Dedé plantou três vasos, com quatro flores em cada um. [curious] Quantas flores são ao todo? [short pause] [confident, clear, unhurried voice] Os grupos são iguais, então conto de quatro em quatro: quatro, oito, doze. [pleased, lively voice] São doze flores. Três grupos de quatro: três vezes quatro são doze. [curious] E se um vaso tiver só duas flores? [engaging, energetic, conversational voice] Aí não dá, Zappy: os grupos ficam diferentes. Vezes conta grupos iguais. É como comprar pacotes: todos têm o mesmo tanto, e basta saber quantos pacotes são. [upbeat, encouraging voice] Levante um dedo para cada vaso e conte as flores de quatro em quatro. [short pause] Quatro, oito, doze. Chegamos ao terceiro vaso.",
+          "fala": "[upbeat, welcoming voice] Oi! Vem ver o jardim do Dedé! Ele plantou flores em três vasos. Olhe bem. São quatro flores em cada vaso. [curious] Quantas flores são ao todo? [short pause] [confident, clear, unhurried voice] Cada vaso é um grupo. No primeiro, quatro flores. Com mais quatro, já são oito. Mais quatro, doze! [pleased, lively voice] Somamos quatro mais quatro mais quatro. Tem um jeito mais curto de escrever. O três mostra quantos grupos temos. Essa cruzinha quer dizer vezes. O quatro mostra quantas flores há em cada grupo. Três vezes quatro são doze. [curious] E se um vaso tiver só duas flores? [engaging, energetic, conversational voice] Vamos experimentar, Zappy? Quatro mais quatro, oito. Mais duas, dez! Agora são dez flores. Se eu contasse três vezes quatro, ia contar duas flores a mais! Vezes conta grupos iguais. Pense em três pacotinhos com quatro biscoitos em cada um. Três vezes quatro de novo! [upbeat, encouraging voice] Voltamos ao jardim. Cada vaso tem quatro flores outra vez. Mostre três dedos com o Dedé, um para cada vaso. Conte as flores de quatro em quatro. [short pause] Quatro, oito, doze. Chegamos ao terceiro vaso.",
           "naTela": [
             [
-              "O Dedé plantou três vasos, com quatro flores em cada um.",
+              "Oi!",
               "Dedé no quintal ao lado de três vasos iguais, quatro flores em cada. Helena à esquerda"
             ],
             ["Quantas flores são ao todo?", "pausa de 3 s: nada se mexe"],
-            [
-              "Os grupos são iguais, então conto de quatro em quatro: quatro, oito, doze.",
-              "cada vaso acende na sua vez, com 4, 8 e 12 embaixo"
-            ],
-            ["São doze flores.", "embaixo dos vasos aparece 3 × 4 = 12"],
+            ["Cada vaso é um grupo.", "cada vaso acende na sua vez, com 4, 8 e 12 embaixo"],
+            ["Somamos quatro mais quatro mais quatro.", "embaixo dos vasos aparece 3 × 4 = 12"],
             [
               "E se um vaso tiver só duas flores?",
               "o Zappy aparece ao lado da cerca, longe dos vasos, e fala"
             ],
             [
-              "Aí não dá, Zappy: os grupos ficam diferentes.",
-              "um vaso com duas flores aparece ao lado, com um sinal de diferente; depois some"
+              "Vamos experimentar, Zappy?",
+              "o terceiro vaso fica com duas flores. Somar as quantidades e comparar com o total de antes"
             ],
             [
-              "É como comprar pacotes: todos têm o mesmo tanto, e basta saber quantos pacotes são.",
+              "Pense em três pacotinhos com quatro biscoitos em cada um.",
               "desenho de 2 a 3 s: três pacotes iguais de biscoito, com quatro biscoitos em cada"
             ],
             [
-              "Levante um dedo para cada vaso e conte as flores de quatro em quatro.",
-              "pausa de 3 s: volta ao quintal; os vasos parados"
+              "Voltamos ao jardim. Cada vaso tem quatro flores outra vez. Mostre três dedos com o Dedé, um para cada vaso. Conte as flores de quatro em quatro.",
+              "pausa de 3 s: Dedé mostra três dedos. Os vasos acendem, um por vez"
             ]
           ]
         },
         {
           "key": "aplicar",
           "titulo": "Trocar a ordem não muda o total",
-          "fala": "[thoughtful] Três vezes quatro são três grupos de quatro. [upbeat, welcoming voice] A Debinha tem uma cartela com duas fileiras de seis adesivos. [interested, animated voice] Vou virar a cartela de lado! [curious] Se ela virar a cartela, o total de adesivos muda? [short pause] [confident, clear, unhurried voice] Antes, dois grupos de seis: seis, doze. Virada, seis grupos de dois: dois, quatro, seis, oito, dez, doze. [pleased, lively voice] Deu doze nos dois. Trocar a ordem não muda o total. [engaging, energetic, conversational voice] Quem junta essas contas é a tabuada. Na do três, conto de três em três: três, seis, nove, doze. Na do quatro, de quatro em quatro: quatro, oito, doze, dezesseis. A do dois, a do cinco e a do dez seguem o mesmo jeito. Se você esquecer uma conta, monte os grupos e conte aos saltos. E você também pode inventar um problema para a conta. Duas vezes seis: a Debinha tem duas cartelas, com seis adesivos em cada uma. Quantos adesivos são? [upbeat, encouraging voice] Agora é a sua vez: monte quatro grupos com cinco lápis em cada um. [curious] Quantos lápis vão ser ao todo? [short pause] [upbeat, encouraging voice] Monte os quatro grupos e conte de cinco em cinco.",
+          "fala": "[thoughtful] Lembra dos três vasos do Dedé? Quatro flores em cada um. Três grupos de quatro, ou três vezes quatro. [upbeat, welcoming voice] A Debinha tem uma cartela com duas fileiras de seis adesivos. [interested, animated voice] Vou virar a cartela de lado! [curious] Se ela virar a cartela, o total de adesivos muda? [short pause] [confident, clear, unhurried voice] Vamos contar uma fileira de cada vez. Seis, doze. Agora, vire a cartela, Debinha! Temos seis fileiras com dois adesivos em cada uma. Dois, quatro, seis, oito, dez, doze! [pleased, lively voice] Duas vezes seis e seis vezes dois dão doze. Nenhum adesivo entrou ou saiu. Trocar a ordem não muda o total. [engaging, energetic, conversational voice] A tabuada é uma lista dessas contas. Para fazer a do três, junto três adesivos de cada vez. Uma vez três, três. Duas vezes três, seis. Três vezes três, nove. Quatro vezes três, doze. Na do quatro, junto quatro de cada vez. Quatro, oito, doze, dezesseis. Na do cinco, conte de cinco em cinco. Na do dez, de dez em dez. Se esquecer uma conta, desenhe os grupos e conte. E você também pode inventar um problema para a conta. Duas vezes seis: a Debinha tem duas cartelas, com seis adesivos em cada uma. Quantos adesivos são? [upbeat, encouraging voice] No jogo, cada fileira é um grupo. Vamos montar quatro fileiras com cinco lápis em cada uma. [engaging, energetic, conversational voice] Toque no mais de grupos. Uma fileira, duas, três, quatro. Já tem um lápis em cada uma. Viu onde está escrito em cada grupo? Use o mais desse lado. Dois, três, quatro, cinco! Se passar, use o menos. Toque em Conferir e escolha o total de lápis. Com as estrelas, monte quatro fileiras de três. Depois de conferir, imagine o desenho virando de lado, como a cartela. No final, crie uma história para seis vezes três. Escolha quem tem os potes. Quantos potes são? Quantas coisas vão em cada um? Agora escolha o que vai nos potes. Termine com uma pergunta sobre o total. [curious] Se são seis potes com três coisas em cada um, de quanto em quanto você vai contar? [short pause] [upbeat, encouraging voice] Conte de três em três, uma vez por pote. Toque em Conferir e escolha a resposta da sua história.",
           "naTela": [
             [
-              "Três vezes quatro são três grupos de quatro.",
+              "Lembra dos três vasos do Dedé?",
               "o desenho da ideia da parte 1, pequeno, ao lado da Helena"
             ],
             [
@@ -4164,24 +4189,39 @@
             ],
             ["Se ela virar a cartela, o total de adesivos muda?", "pausa de 3 s: nada se mexe"],
             [
-              "Antes, dois grupos de seis: seis, doze.",
-              "a cartela em pé e deitada, lado a lado; as fileiras acendem na contagem"
+              "Vamos contar uma fileira de cada vez.",
+              "a cartela se vira de lado. As fileiras acendem na contagem antes e depois do giro"
             ],
-            ["Deu doze nos dois.", "embaixo de cada cartela: 2 × 6 = 12 e 6 × 2 = 12"],
             [
-              "Quem junta essas contas é a tabuada.",
-              "as linhas da tabuada do 3 e do 4 aparecem, uma de cada vez, com os saltos; depois a do 2, a do 5 e a do 10"
+              "Duas vezes seis e seis vezes dois dão doze.",
+              "embaixo de cada cartela: 2 × 6 = 12 e 6 × 2 = 12"
             ],
-            ["Se você esquecer uma conta, monte os grupos e conte aos saltos.", "a tabuada parada"],
+            [
+              "A tabuada é uma lista dessas contas.",
+              "fileiras de três e depois de quatro adesivos aparecem com as respectivas multiplicações"
+            ],
+            ["Na do cinco, conte de cinco em cinco.", "a tabuada parada"],
             [
               "E você também pode inventar um problema para a conta.",
               "a conta 2 × 6 vira a história: duas cartelas com seis adesivos"
             ],
             [
-              "Agora é a sua vez: monte quatro grupos com cinco lápis em cada um.",
-              "fusão para o palco do jogo da aula 22: as fileiras vazias e os lápis ao lado"
+              "No jogo, cada fileira é um grupo.",
+              "fusão para o palco do jogo da aula 22: o quadro e os dois controles"
             ],
-            ["Quantos lápis vão ser ao todo?", "pausa de 3 s: nenhum lápis entra nas fileiras"]
+            ["Toque no mais de grupos.", "os dois contadores em ação. Destacar menos"],
+            [
+              "Toque em Conferir e escolha o total de lápis.",
+              "mostrar o botão e passar às estrelas. Girar a figura fora do jogo"
+            ],
+            [
+              "No final, crie uma história para seis vezes três.",
+              "mostrar as escolhas uma de cada vez, sem marcar a resposta final"
+            ],
+            [
+              "Se são seis potes com três coisas em cada um, de quanto em quanto você vai contar?",
+              "pausa de 3 s: seis potes com três conchas em cada"
+            ]
           ]
         }
       ],
@@ -4222,33 +4262,27 @@
         {
           "key": "ideia",
           "titulo": "O mesmo tanto para cada um",
-          "fala": "[upbeat, welcoming voice] A Debinha quer pôr quinze biscoitos em três pratos, sem que um tenha mais que o outro. [curious] Quantos biscoitos vão em cada prato? [short pause] [confident, clear, unhurried voice] Um para cada prato, e de novo, até acabar. Cada volta gasta três biscoitos. [pleased, lively voice] Cinco em cada prato. Quinze dividido em três partes iguais dá cinco. [engaging, energetic, conversational voice] Repartir é dar o mesmo tanto para cada um. E o tanto de um prato é a terça parte de quinze. O vezes confere: três pratos de cinco juntam quinze de novo. E se fossem dezesseis biscoitos? Cinco em cada prato, e sobra um. O que sobra se chama resto. É como dar as cartas de um jogo: uma para cada, até o monte acabar. [upbeat, encouraging voice] Mostre nos dedos quantos biscoitos ficaram em cada prato. [short pause] Cada prato ficou com cinco. O biscoito que sobrou fica de fora.",
+          "fala": "[upbeat, welcoming voice] Oi! Chegou a hora do lanche! A Debinha tem quinze biscoitos e três pratos. Ela quer deixar a mesma quantidade em cada prato. [curious] Quantos biscoitos vão em cada prato? [short pause] [confident, clear, unhurried voice] Eu coloco um no primeiro prato, um no segundo e um no terceiro. Pronto! Usei três biscoitos numa volta. Vou continuar. Mais um em cada prato. Agora cada prato tem dois. Mais uma volta, três. Outra volta, quatro. E com os três últimos? [pleased, lively voice] Cinco em cada prato! Para escrever essa conta, começo com os quinze biscoitos. Esse sinal quer dizer dividido por. Divido pelos três pratos. Quinze dividido por três dá cinco. [engaging, energetic, conversational voice] Repartir é dar o mesmo tanto para cada um. E o tanto de um prato é a terça parte de quinze. Vamos conferir? Três pratos com cinco biscoitos em cada um. Três vezes cinco dá quinze. Olha, chegou mais um biscoito! Agora são dezesseis. Posso colocar esse biscoito inteiro num prato só? Aquele prato ficaria com mais! Como não vamos quebrar os biscoitos, fica um de fora. O que sobra se chama resto. É como dar as cartas de um jogo. Uma para cada pessoa. Se faltar carta para completar outra volta, a gente para. [upbeat, encouraging voice] Volte aos biscoitos. Olhe um prato só. Mostre nos dedos quantos biscoitos ficaram nesse prato. [short pause] Cada prato ficou com cinco. O biscoito que sobrou fica de fora.",
           "naTela": [
-            [
-              "A Debinha quer pôr quinze biscoitos em três pratos, sem que um tenha mais que o outro.",
-              "Debinha à mesa com quinze biscoitos e três pratos vazios. Helena à esquerda"
-            ],
+            ["Oi!", "Debinha à mesa com quinze biscoitos e três pratos vazios. Helena à esquerda"],
             ["Quantos biscoitos vão em cada prato?", "pausa de 3 s: nada se mexe"],
             [
-              "Um para cada prato, e de novo, até acabar.",
+              "Eu coloco um no primeiro prato, um no segundo e um no terceiro.",
               "os biscoitos vão um a um aos pratos, volta por volta, até a mesa ficar vazia"
             ],
-            ["Cinco em cada prato.", "o 5 aparece em cada prato; embaixo, 15 ÷ 3 = 5"],
+            ["Cinco em cada prato!", "o 5 aparece em cada prato; embaixo, 15 ÷ 3 = 5"],
             ["Repartir é dar o mesmo tanto para cada um.", "um dos três pratos ganha contorno"],
+            ["Vamos conferir?", "os três pratos se juntam; ao lado, 3 × 5 = 15"],
             [
-              "O vezes confere: três pratos de cinco juntam quinze de novo.",
-              "os três pratos se juntam; ao lado, 3 × 5 = 15"
-            ],
-            [
-              "E se fossem dezesseis biscoitos?",
+              "Olha, chegou mais um biscoito!",
               "um biscoito a mais aparece ao lado dos três pratos e fica de fora, com contorno"
             ],
             [
-              "É como dar as cartas de um jogo: uma para cada, até o monte acabar.",
+              "É como dar as cartas de um jogo.",
               "desenho de 2 a 3 s: cartas indo, uma a uma, para três lugares na mesa"
             ],
             [
-              "Mostre nos dedos quantos biscoitos ficaram em cada prato.",
+              "Volte aos biscoitos. Olhe um prato só. Mostre nos dedos quantos biscoitos ficaram nesse prato.",
               "pausa de 3 s: volta à mesa; os pratos parados"
             ]
           ]
@@ -4256,10 +4290,10 @@
         {
           "key": "aplicar",
           "titulo": "Metade, dobro e triplo",
-          "fala": "[thoughtful] Repartir em três partes iguais dá a terça parte. [upbeat, welcoming voice] O Dedé tem oito carrinhos e quer guardar a metade numa caixa. [curious] Quantos carrinhos vão para a caixa? [short pause] [confident, clear, unhurried voice] Metade é repartir em duas partes iguais: quatro para cá, quatro para lá. A metade de oito é quatro. [curious] E o dobro, também reparte? [engaging, energetic, conversational voice] É o contrário, Zappy: o dobro de oito são oito e mais oito, dezesseis. O triplo junta três iguais: vinte e quatro. [pleased, lively voice] Então: a metade reparte em dois, e o dobro junta dois iguais. [engaging, energetic, conversational voice] E você também pode inventar um problema para a conta: diga o total e quem vai repartir igual. [upbeat, encouraging voice] Agora é a sua vez: reparta doze maçãs em três pratos iguais. [curious] Quantas maçãs vão ficar em cada prato? [short pause] [upbeat, encouraging voice] Distribua uma maçã por prato e continue até acabar.",
+          "fala": "[thoughtful] Lembra dos quinze biscoitos? A Debinha dividiu em três pratos iguais. Cinco biscoitos em cada prato. Cinco é a terça parte de quinze. [upbeat, welcoming voice] O Dedé tem oito carrinhos e quer guardar a metade numa caixa. [curious] Quantos carrinhos vão para a caixa? [short pause] [confident, clear, unhurried voice] Para achar a metade, faço dois grupos iguais. Um carrinho na caixa e um no tapete. Vou fazer assim com todos. Quatro na caixa, quatro no tapete. A metade de oito é quatro. [curious] E o dobro, também reparte? [engaging, energetic, conversational voice] Para achar o dobro, a gente junta, Zappy. Olhe os oito carrinhos de novo. Agora imagine mais oito, bem aqui. Oito mais oito, dezesseis. Esse é o dobro de oito. E se eu juntar mais um grupo de oito? Dezesseis mais oito, vinte e quatro. Três grupos de oito. É o triplo de oito! [pleased, lively voice] Então: a metade reparte em dois, e o dobro junta dois iguais. [engaging, energetic, conversational voice] Você também pode inventar um problema para a conta. O Dedé dividiu oito carrinhos igualmente entre dois amigos. Quantos carrinhos cada um ganhou? [upbeat, encouraging voice] No jogo, divida doze maçãs entre três pratos. Toque em cada prato para colocar uma maçã. [engaging, energetic, conversational voice] Olhe o botão mais um para cada. Com um toque, vai uma maçã para cada prato! Se colocar demais num prato, toque no menos e depois no prato que tem menos. Quando acabarem as maçãs e os pratos estiverem iguais, toque em Conferir. Para achar a terça parte, conte as maçãs de um prato só. Depois, divida as catorze estrelas em dois pratos iguais. Atenção à pergunta depois de conferir! Ela pede o dobro das catorze estrelas do começo. Pense em dois grupos de catorze. No desafio, monte o triplo de quatro. Use o mais de grupos até chegar a três fileiras. Em cada grupo, deixe quatro maçãs. Depois de conferir, imagine que você tinha catorze maçãs. Quantas ficaram de fora? No final, crie uma história para vinte dividido por quatro. Escolha quem vai repartir e o que vai repartir. Termine perguntando quanto cada amigo ganhou. [curious] Qual número mostra quantos amigos vão receber? O vinte ou o quatro? [short pause] [upbeat, encouraging voice] O quatro! Reparta vinte igualmente entre quatro amigos. Quando a história estiver pronta, toque em Conferir e escolha a resposta.",
           "naTela": [
             [
-              "Repartir em três partes iguais dá a terça parte.",
+              "Lembra dos quinze biscoitos?",
               "o desenho da ideia da parte 1, pequeno, ao lado da Helena"
             ],
             [
@@ -4268,7 +4302,7 @@
             ],
             ["Quantos carrinhos vão para a caixa?", "pausa de 3 s: nada se mexe"],
             [
-              "Metade é repartir em duas partes iguais: quatro para cá, quatro para lá.",
+              "Para achar a metade, faço dois grupos iguais.",
               "os oito carrinhos se separam em dois grupos de quatro"
             ],
             [
@@ -4276,7 +4310,7 @@
               "o Zappy aparece na beira do tapete, longe dos carrinhos, e fala"
             ],
             [
-              "É o contrário, Zappy: o dobro de oito são oito e mais oito, dezesseis.",
+              "Para achar o dobro, a gente junta, Zappy.",
               "um segundo grupo de oito aparece ao lado, com o 16; depois um terceiro, com o 24"
             ],
             [
@@ -4284,16 +4318,36 @@
               "lado a lado: oito virando quatro e quatro; oito e oito virando dezesseis"
             ],
             [
-              "E você também pode inventar um problema para a conta: diga o total e quem vai repartir igual.",
+              "Você também pode inventar um problema para a conta.",
               "a conta 8 ÷ 2 vira a história dos carrinhos repartidos em dois grupos"
             ],
             [
-              "Agora é a sua vez: reparta doze maçãs em três pratos iguais.",
-              "fusão para o palco do jogo da aula 23: doze maçãs e três pratos vazios"
+              "No jogo, divida doze maçãs entre três pratos.",
+              "fusão para o palco do jogo da aula 23: doze maçãs e três pratos com o sinal de mais"
             ],
             [
-              "Quantas maçãs vão ficar em cada prato?",
-              "pausa de 3 s: nenhuma maçã vai para o prato"
+              "Olhe o botão mais um para cada.",
+              "distribuir, mostrar o erro, tirar uma e completar o prato com menos"
+            ],
+            [
+              "Quando acabarem as maçãs e os pratos estiverem iguais, toque em Conferir.",
+              "conferir a distribuição e destacar um prato"
+            ],
+            [
+              "Depois, divida as catorze estrelas em dois pratos iguais.",
+              "mostrar a divisão em dois e comparar com dois grupos de catorze"
+            ],
+            [
+              "No desafio, monte o triplo de quatro.",
+              "usar os dois controles. Mostrar as fileiras e a pergunta do resto"
+            ],
+            [
+              "No final, crie uma história para vinte dividido por quatro.",
+              "mostrar o início da história. Distinguir o total e os amigos"
+            ],
+            [
+              "Qual número mostra quantos amigos vão receber? O vinte ou o quatro?",
+              "pausa de 3 s: a conta e as opções de amigos"
             ]
           ]
         }

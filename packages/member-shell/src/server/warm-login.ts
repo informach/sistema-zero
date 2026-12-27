@@ -6,9 +6,13 @@ import 'server-only'
  * no próprio processo. Nunca repassamos Host, cookies ou cabeçalhos do pedido.
  */
 export function createLoginWarmup(
-  port: string | undefined,
+  area: 'kids' | 'familia',
+  env: Readonly<Record<string, string | undefined>>,
   request: (url: string, init: RequestInit) => Promise<Response> = fetch,
 ) {
+  // Só o build de staging tem esta espera. O primeiro acesso nunca depende da sonda.
+  if (env.NODE_ENV !== 'production' || env.RAILWAY_ENVIRONMENT_NAME !== 'staging') return null
+  const port = env.PORT
   let started: Promise<void> | undefined
   const run = async () => {
     const start = performance.now()
@@ -29,7 +33,7 @@ export function createLoginWarmup(
     } finally {
       console.info(
         JSON.stringify({
-          event: 'familia.login_warmup',
+          event: `${area}.login_warmup`,
           ready,
           elapsedMs: Math.round(performance.now() - start),
         }),

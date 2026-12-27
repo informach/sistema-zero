@@ -111,6 +111,7 @@ function Contador({
   disabled,
   onChange,
   mostra = true,
+  compacto = false,
 }: Readonly<{
   nome: string
   valor: number
@@ -119,12 +120,19 @@ function Contador({
   disabled: boolean
   onChange: (n: number) => void
   mostra?: boolean
+  compacto?: boolean
 }>) {
+  const tamanho = compacto ? { minWidth: 'clamp(42px,14cqw,60px)', padding: '0 4px' } : undefined
   return (
-    <div role="group" aria-label={nome} className="flex items-center gap-2">
+    <div
+      role="group"
+      aria-label={nome}
+      className={compacto ? 'flex items-center gap-1' : 'flex items-center gap-2'}
+    >
       <Botao
         label={`Tirar: ${nome}`}
         claro
+        style={tamanho}
         disabled={disabled || valor <= min}
         onClick={() => onChange(valor - 1)}
       >
@@ -133,13 +141,20 @@ function Contador({
       {mostra ? (
         <output
           aria-label={`${nome}: ${valor}`}
-          style={{ ...BALOO, fontSize: 34, minWidth: 46, textAlign: 'center', color: COR.tinta }}
+          style={{
+            ...BALOO,
+            fontSize: compacto ? 28 : 34,
+            minWidth: compacto ? 31 : 46,
+            textAlign: 'center',
+            color: COR.tinta,
+          }}
         >
           {valor}
         </output>
       ) : null}
       <Botao
         label={`Pôr: ${nome}`}
+        style={tamanho}
         disabled={disabled || valor >= max}
         onClick={() => onChange(valor + 1)}
       >
@@ -713,33 +728,27 @@ function ContaArmada({
   conta,
   v,
   casas,
-  parado,
 }: Readonly<{
   conta: Readonly<{ a: number; b: number; op: '+' | '-' }>
   v: readonly number[]
   casas: number
-  parado: boolean
 }>) {
   const linha = (n: number) => String(n).padStart(casas, ' ').split('')
   const total = conta.op === '+' ? conta.a + conta.b : conta.a - conta.b
   const pronta = v.every((d) => d < 10) && valorDosBlocos(v) === total
-  // Embaixo do traço mora o resultado. Na conta de menos o quadro começa com o número inteiro, e no
-  // cartão nada se mexe: ali fica o “?” até a conta dar certo. Na de mais, cada casa entra pronta.
-  const resultado = pronta
-    ? linha(total)
-    : conta.op === '-' || parado
-      ? linha(0).map((d) => (d === '0' ? '?' : d))
-      : v.slice(4 - casas).map((d) => (d > 9 ? '?' : String(d)))
+  // Se as unidades ainda têm um grupo de dez, a dezena também vai mudar.
+  const resultado = pronta ? linha(total) : linha(0).map(() => '?')
   const celula: CSSProperties = {
     ...BALOO,
-    fontSize: 36,
-    width: 38,
+    fontSize: 'clamp(24px,6cqw,36px)',
+    lineHeight: 1.2,
+    width: 'clamp(28px,7cqw,38px)',
     textAlign: 'center',
     color: COR.tinta,
   }
   return (
     <div
-      className="p-4"
+      className="shrink-0 p-2 @2xl:p-4"
       style={cartao}
       role="img"
       aria-label={`Conta armada: ${conta.a} ${conta.op === '+' ? 'mais' : 'menos'} ${conta.b}`}
@@ -793,39 +802,70 @@ export function QuadroBlocos({
         mudar={mudar}
       />
     )
+  const somar = q.conta.op === '+'
   const primeira = 4 - q.casas
   const trocar = (i: number) => mudar(v.map((n, j) => (j === i ? n - 10 : j === i - 1 ? n + 1 : n)))
   const abrir = (i: number) => mudar(v.map((n, j) => (j === i ? n - 1 : j === i + 1 ? n + 10 : n)))
   return (
-    <div className="flex flex-wrap items-center justify-center gap-4">
-      {q.conta ? <ContaArmada conta={q.conta} v={v} casas={q.casas} parado={parado} /> : null}
-      <div className="flex flex-wrap justify-center gap-3">
-        {CASAS_DO_ANO.map((nome, i) => {
-          if (i < primeira) return null
-          const n = v[i] ?? 0
-          const abre = i < 3 && n > 0 && (v[i + 1] ?? 0) < 10
-          // Na conta de menos, a casa que acabou de receber dez abre a próxima (203 − 85).
-          const troca10 = i > primeira && n >= 10 && !(abre && q.conta?.op === '-')
-          return (
-            <div
-              key={nome}
-              className="flex w-52 flex-col items-center gap-2 p-3"
-              style={{ ...cartao, ...(marks.has(`casa-${i}`) ? { boxShadow: ANEL_ACESO } : {}) }}
-            >
-              <span style={{ ...BALOO, fontSize: 22, color: COR.tinta }}>{nome}</span>
-              <Material casa={i} n={n} />
-              {parado ? (
-                <span style={{ ...BALOO, fontSize: 30, color: COR.tinta }}>{n}</span>
-              ) : (
-                <>
-                  <Contador
-                    nome={nome}
-                    valor={n}
-                    min={0}
-                    max={19}
-                    disabled={travado}
-                    onChange={(novo) => mudar(troca(v, i, novo))}
-                  />
+    <div className="@container w-full max-w-3xl mx-auto">
+      <div className="flex flex-col items-center justify-center gap-2 @2xl:flex-row @2xl:gap-4">
+        <ContaArmada conta={q.conta} v={v} casas={q.casas} />
+        <div
+          className="grid w-full min-w-0 max-w-[28rem] gap-1.5 @lg:gap-3"
+          style={{ gridTemplateColumns: `repeat(${q.casas},minmax(0,1fr))` }}
+        >
+          {CASAS_DO_ANO.map((nome, i) => {
+            if (i < primeira) return null
+            const n = v[i] ?? 0
+            const abre = !somar && i < 3 && n > 0 && (v[i + 1] ?? 0) < 10
+            // Só na soma. Na subtração, trocar logo após abrir desfaria o passo anterior.
+            const troca10 = somar && i > primeira && n >= 10
+            return (
+              <div
+                key={nome}
+                className="@container flex min-w-0 flex-col items-center gap-2 px-1 py-3"
+                style={{ ...cartao, ...(marks.has(`casa-${i}`) ? { boxShadow: ANEL_ACESO } : {}) }}
+              >
+                <span style={{ ...BALOO, fontSize: 'clamp(14px,16cqw,22px)', color: COR.tinta }}>
+                  {nome}
+                </span>
+                <Material casa={i} n={n} />
+                <div className="mt-auto flex w-full flex-col @[126px]:flex-row items-center justify-center gap-0.5">
+                  {!parado && !somar && (
+                    <Botao
+                      label={`Tirar: ${nome}`}
+                      claro
+                      disabled={travado || !n}
+                      onClick={() => mudar(troca(v, i, n - 1))}
+                      style={{ minWidth: 42, padding: 0 }}
+                    >
+                      −
+                    </Botao>
+                  )}
+                  <output
+                    aria-label={`${nome}: ${n}`}
+                    style={{
+                      ...BALOO,
+                      fontSize: 'clamp(25px,18cqw,34px)',
+                      minWidth: 34,
+                      textAlign: 'center',
+                      color: COR.tinta,
+                    }}
+                  >
+                    {n}
+                  </output>
+                  {!parado && !somar && (
+                    <Botao
+                      label={`Pôr: ${nome}`}
+                      disabled={travado || n >= 19}
+                      onClick={() => mudar(troca(v, i, n + 1))}
+                      style={{ minWidth: 42, padding: 0 }}
+                    >
+                      +
+                    </Botao>
+                  )}
+                </div>
+                {!parado && (
                   <div className="flex min-h-14 gap-2">
                     {troca10 ? (
                       <Botao
@@ -833,7 +873,9 @@ export function QuadroBlocos({
                         disabled={travado || (v[i - 1] ?? 0) > 18}
                         onClick={() => trocar(i)}
                         style={{
-                          fontSize: 19,
+                          fontSize: 'clamp(14px,13cqw,18px)',
+                          maxWidth: '100cqw',
+                          padding: '0 6px',
                           background: COR.verde,
                           boxShadow: `0 5px 0 ${COR.verdeEscuro}`,
                         }}
@@ -846,17 +888,21 @@ export function QuadroBlocos({
                         claro
                         disabled={travado}
                         onClick={() => abrir(i)}
-                        style={{ fontSize: 19 }}
+                        style={{
+                          fontSize: 'clamp(14px,14cqw,19px)',
+                          padding: '0 4px',
+                          maxWidth: '100cqw',
+                        }}
                       >
                         Abrir 1 →
                       </Botao>
                     ) : null}
                   </div>
-                </>
-              )}
-            </div>
-          )
-        })}
+                )}
+              </div>
+            )
+          })}
+        </div>
       </div>
     </div>
   )
@@ -970,6 +1016,15 @@ function RetaDeitada({ q, v, travado, parado, marks, mudar }: PropsDoQuadro<'ret
   const salta = marcas.length > 11 ? 2 : 1
   // Na reta curta, compense a redução do SVG em telas estreitas sem aproximar os algarismos.
   const curta = q.min >= 0 && q.max <= 9 && q.marcas >= 1
+  const passo = Math.min(...q.saltos)
+  const subdividir = passo < q.marcas && (q.max - q.min) / passo <= 100
+  const intermediarias = subdividir
+    ? Array.from(
+        { length: Math.floor((q.max - q.min) / passo) },
+        (_, i) => q.min + i * passo,
+      ).filter((n) => (n - q.min) % q.marcas !== 0)
+    : []
+  const chegou = q.mostraAlvo && lugar === q.alvo
   return (
     <div className="@container flex w-full flex-col items-center gap-3">
       <svg
@@ -986,6 +1041,28 @@ function RetaDeitada({ q, v, travado, parado, marks, mudar }: PropsDoQuadro<'ret
           strokeLinecap="round"
           strokeLinejoin="round"
         />
+        {intermediarias.map((n) => (
+          <path
+            key={n}
+            d={`M${x(n)} 131v18`}
+            stroke={COR.tinta}
+            strokeWidth="2.5"
+            strokeLinecap="round"
+          />
+        ))}
+        {subdividir && !q.mostraAlvo && (
+          <g style={{ transform: `translateX(${x(lugar)}px)`, transition: 'transform .35s' }}>
+            <rect x="-49" y="5" width="98" height="59" rx="18" fill={COR.ilha} />
+            <text
+              x="0"
+              y="48"
+              textAnchor="middle"
+              style={{ ...BALOO, fontSize: 39, fill: 'white' }}
+            >
+              {lugar}
+            </text>
+          </g>
+        )}
         {marcas.map((n, i) => (
           <g key={n}>
             <path d={`M${x(n)} 122v36`} stroke={COR.tinta} strokeWidth="5" strokeLinecap="round" />
@@ -996,7 +1073,11 @@ function RetaDeitada({ q, v, travado, parado, marks, mudar }: PropsDoQuadro<'ret
                 textAnchor="middle"
                 style={{
                   ...BALOO,
-                  fontSize: curta ? 'clamp(30px, 96px - 10cqw, 64px)' : 30,
+                  fontSize: curta
+                    ? 'clamp(30px, 96px - 10cqw, 64px)'
+                    : subdividir && marcas.length <= 8
+                      ? 38
+                      : 30,
                   fill: COR.tinta,
                 }}
               >
@@ -1008,8 +1089,8 @@ function RetaDeitada({ q, v, travado, parado, marks, mudar }: PropsDoQuadro<'ret
         {q.mostraAlvo ? (
           <g transform={`translate(${x(q.alvo)} 140)`}>
             <path
-              d="M0 0V-104M2 -102h42l-12 15 12 15H2z"
-              fill={COR.amarelo}
+              d="M0 0V-125M2 -123h68l-16 22 16 22H2z"
+              fill={chegou ? COR.verde : COR.amarelo}
               stroke={COR.tinta}
               strokeWidth="4"
             />
@@ -1018,13 +1099,18 @@ function RetaDeitada({ q, v, travado, parado, marks, mudar }: PropsDoQuadro<'ret
         <g style={{ transform: `translateX(${x(lugar)}px)`, transition: 'transform .35s' }}>
           <path
             d="M0 138l-17-32a19 19 0 1 1 34 0z"
-            fill={marks.has('pino') ? COR.vermelho : COR.ilha}
+            fill={chegou ? COR.verde : marks.has('pino') ? COR.vermelho : COR.ilha}
             stroke="#fff"
             strokeWidth="4"
           />
           <circle cy="96" r="7" fill="#fff" />
         </g>
       </svg>
+      {q.mostraAlvo && !parado && (
+        <output style={{ ...BALOO, color: chegou ? COR.verdeEscuro : COR.tinta, fontSize: 22 }}>
+          {chegou ? 'Cheguei!' : lugar > q.alvo ? 'Passei da bandeira.' : 'Ainda falta.'}
+        </output>
+      )}
       {parado ? null : (
         <div className="flex flex-wrap justify-center gap-3">
           {q.saltos.map((s) => (
@@ -1062,15 +1148,20 @@ export function QuadroGrupos({ q, v, travado, parado, marks, mudar }: PropsDoQua
   return (
     <div className="flex w-full flex-col items-center gap-4">
       <div
-        className="flex min-h-40 flex-wrap items-center justify-center gap-2 p-3"
-        style={{ ...cartao, minWidth: 'min(100%, 22rem)' }}
+        className="@container flex min-h-40 w-full max-w-md items-center justify-center p-2"
+        style={cartao}
       >
-        <div className="flex flex-col gap-2">
+        <div className="flex flex-col items-center gap-2">
+          {!parado && !grupos && q.mexe !== 'cada' && (
+            <p style={{ ...BALOO, fontSize: 21, color: COR.ilhaEscura, textAlign: 'center' }}>
+              Toque no + de {nomeDosGrupos} para começar.
+            </p>
+          )}
           {Array.from({ length: grupos }, (_, g) => (
             <div
               // biome-ignore lint/suspicious/noArrayIndexKey: fileiras iguais
               key={g}
-              className="flex items-center gap-1 px-2"
+              className="flex items-center justify-center gap-0.5 px-2"
               style={{
                 minHeight: lado + 8,
                 minWidth: 70,
@@ -1080,25 +1171,43 @@ export function QuadroGrupos({ q, v, travado, parado, marks, mudar }: PropsDoQua
               }}
             >
               {Array.from({ length: cada }, (_, i) => (
-                // biome-ignore lint/suspicious/noArrayIndexKey: figuras iguais
-                <FiguraDoAno key={i} nome={q.figura} lado={lado} />
+                <FiguraDoAno
+                  // biome-ignore lint/suspicious/noArrayIndexKey: figuras iguais
+                  key={i}
+                  nome={q.figura}
+                  lado={lado}
+                  style={{
+                    width: `min(${lado}px, calc((100cqw - 18px) / ${cada} - 2px))`,
+                    height: 'auto',
+                  }}
+                />
               ))}
             </div>
           ))}
         </div>
       </div>
       {parado ? null : (
-        <div className="flex flex-wrap justify-center gap-5">
+        <div className="@container w-full flex flex-wrap justify-center gap-1">
           {q.mexe !== 'cada' ? (
             <div
-              className="flex flex-col items-center gap-1 p-2"
+              className="flex flex-col items-center gap-1 px-0.5 py-2"
               style={{
                 borderRadius: 18,
                 ...(marks.has('grupos') ? { boxShadow: ANEL_ACESO } : {}),
               }}
             >
-              <Legenda>{nomeDosGrupos}</Legenda>
+              <span
+                style={{
+                  ...NUNITO,
+                  fontSize: 'clamp(15px,5cqw,19px)',
+                  color: COR.cinzaTexto,
+                  textAlign: 'center',
+                }}
+              >
+                {nomeDosGrupos}
+              </span>
               <Contador
+                compacto
                 nome={nomeDosGrupos}
                 valor={grupos}
                 min={0}
@@ -1110,11 +1219,21 @@ export function QuadroGrupos({ q, v, travado, parado, marks, mudar }: PropsDoQua
           ) : null}
           {q.mexe !== 'grupos' ? (
             <div
-              className="flex flex-col items-center gap-1 p-2"
+              className="flex flex-col items-center gap-1 px-0.5 py-2"
               style={{ borderRadius: 18, ...(marks.has('cada') ? { boxShadow: ANEL_ACESO } : {}) }}
             >
-              <Legenda>{nomeDeCada}</Legenda>
+              <span
+                style={{
+                  ...NUNITO,
+                  fontSize: 'clamp(15px,5cqw,19px)',
+                  color: COR.cinzaTexto,
+                  textAlign: 'center',
+                }}
+              >
+                {nomeDeCada}
+              </span>
               <Contador
+                compacto
                 nome={nomeDeCada}
                 valor={cada}
                 min={0}
@@ -1162,26 +1281,59 @@ export function QuadroPartes({ q, v, travado, parado, marks, mudar }: PropsDoQua
       >
         <Monte q={q} n={resto} />
       </div>
-      <div className="flex flex-wrap justify-center gap-3">
+      <div className="flex w-full flex-wrap items-stretch justify-center gap-2">
         {v.map((n, i) => (
           <div
             // biome-ignore lint/suspicious/noArrayIndexKey: partes na ordem
             key={i}
-            className="flex w-36 flex-col items-center gap-2 p-2"
-            style={{ ...cartao, ...(marks.has(`parte-${i}`) ? { boxShadow: ANEL_ACESO } : {}) }}
+            className="@container flex min-w-0 max-w-40 flex-col items-center gap-2 p-1.5"
+            style={{
+              ...cartao,
+              width:
+                q.partes <= 3
+                  ? `calc((100% - ${8 * (q.partes - 1)}px)/${q.partes})`
+                  : 'min(9rem,46%)',
+              ...(marks.has(`parte-${i}`) ? { boxShadow: ANEL_ACESO } : {}),
+            }}
           >
             <button
               type="button"
               aria-label={`Pôr uma na parte ${i + 1} (tem ${n})`}
               disabled={travado || resto < 1}
               onClick={() => mudar(troca(v, i, n + 1))}
-              className="flex w-full cursor-pointer items-center justify-center border-0 p-1"
-              style={{ minHeight: 92, borderRadius: 16, background: COR.fundo3 }}
+              className="flex w-full cursor-pointer items-center justify-center border-0 p-1.5"
+              style={{
+                aspectRatio: '1',
+                minHeight: 70,
+                borderRadius: '50%',
+                background: COR.fundo3,
+                boxShadow: `inset 0 0 0 3px ${COR.azulLinha}, inset 0 0 0 7px white, inset 0 0 0 9px ${COR.azulLinha}`,
+              }}
             >
-              <Monte q={q} n={n} lado={n > 9 ? 24 : 30} />
+              {n === 0 ? (
+                <span aria-hidden="true" style={{ ...BALOO, fontSize: 34, color: COR.ilha }}>
+                  +
+                </span>
+              ) : (
+                <span className="flex w-[84%] flex-wrap justify-center" aria-hidden="true">
+                  {Array.from({ length: n }, (_, k) => (
+                    <FiguraDoAno
+                      // biome-ignore lint/suspicious/noArrayIndexKey: peças idênticas
+                      key={k}
+                      nome={q.figura}
+                      lado={36}
+                      style={{
+                        width: `min(38px, ${100 / Math.max(2, Math.ceil(Math.sqrt(q.total / q.partes)), Math.ceil(Math.sqrt(n)))}%)`,
+                        height: 'auto',
+                      }}
+                    />
+                  ))}
+                </span>
+              )}
             </button>
             {parado ? null : (
               <Botao
+                style={{ minWidth: 46, padding: '0 4px', minHeight: 46 }}
                 label={`Tirar uma da parte ${i + 1}`}
                 claro
                 disabled={travado || n < 1}

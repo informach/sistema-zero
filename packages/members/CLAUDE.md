@@ -49,6 +49,20 @@ do vínculo ou da licença. Revogação e liberação da vaga são conferidas a 
 Na implantação, atualizar o Hub antes do Members. Em caso de reversão, inverter a ordem.
 Provas em `tests/db/profile-hub-access.test.ts` e `tests/unit/access-check-clube.test.ts`.
 
+## Ferramentas Kids das assinaturas anteriores (27/12/2026)
+
+No perfil familiar de origem antiga, a oferta mensal ou anual da Comunidade Kids vigente
+inclui Estúdio, Pinta, Molda e Pensa. Isso vale para aquisição e concessão manual, mesmo se
+o catálogo antigo não gerou um item por ferramenta. O `AccessCheckService` usa a mesma
+oferta verificada das bibliotecas e combina as coberturas sem criar matrículas. A abertura,
+a reserva para salvar e as missões do Estúdio consultam essa regra. Uma revogação ou o
+vencimento encerra a cobertura da assinatura. Um direito independente mantém o próprio prazo.
+
+A chave de cursos isolada não prova a compra da oferta. Perfis que exigem alocação continuam
+dependendo da própria vaga. A faixa, as permissões e o tempo de uso continuam valendo.
+Na promoção da versão, conferir uma oferta anterior à inclusão do Molda e uma revogada.
+Provas em `tests/unit/assinatura-ferramentas.test.ts` e `tests/db/free-tool-reservation-policy.test.ts`.
+
 ## Sala do Multiplayer: extensão que a criança ainda vai ganhar (25/12/2026)
 
 Na abertura, o Multiplayer manda em `extensions` as extensões instaladas no projeto (da cópia que ele

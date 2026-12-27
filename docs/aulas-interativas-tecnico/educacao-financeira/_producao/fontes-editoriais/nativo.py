@@ -18,12 +18,31 @@ SUBTITULOS={
     'arquiteto': 'Compare poupança, títulos e ações pelo risco, pelo prazo e pelo que sobra de verdade.',
     'visionario': 'Calcule os juros, entenda as notícias da economia e decida sem se deixar pressionar.',
     'realizador': 'Organize as contas do mês, compare parcelas e investimentos e confira cada resposta.',
+    'realizador-responsaveis': 'Entenda o seu dinheiro e converse sobre ele em casa, do jeito de cada idade.',
+    'realizador-educadores': 'Planeje aulas sobre dinheiro para cada idade, sem expor a vida de nenhuma família.',
 }
-SUBTITULO_GERAL='Educação financeira com explicações em vídeo e prática progressiva.'
+# A descrição abre com um caso que está nas aulas; nada de recado da equipe ("em produção", "staging").
+DESCRICOES={
+    'faisca': 'O que dá para comprar com as fichas que você tem? Acompanhe a Helena e o Zappy para comparar preços, fazer escolhas e descobrir como guardar para depois. Em cada aula, assista a dois vídeos e brinque na tela. Você pode ouvir as instruções sem precisar ler.',
+    'explorador': 'O pão custa 6 reais, e você paga com uma nota de 10. Quanto volta de troco? Comece pelas moedas e pelas cédulas e descubra como funcionam o Pix, os descontos, os juros, a poupança e a bolsa. Em cada aula, assista aos vídeos e pratique na tela. Você pode ouvir as instruções. No 3º ano, o curso também prepara para a OLITEF, a olimpíada de educação financeira.',
+    'construtor': 'A loja dá 10% de desconto e, na outra semana, mais 10%. No fim, são 20%? Faça as contas e descubra. Aprenda a planejar uma compra, a entender juros e parcelas e a conhecer a poupança, os títulos e a bolsa. Em cada aula, assista a dois vídeos e pratique na tela. O curso também prepara para a OLITEF, a olimpíada de educação financeira.',
+    'inventor': 'O anúncio diz “só hoje!”, e o relógio está piscando. Mas qual loja é mais barata com o frete na conta? Compare ofertas, veja para onde vai cada parte da prestação e entenda as notícias sobre juros e preços. Depois, conheça a renda fixa, as ações e os fundos. Em cada aula, assista a dois vídeos e pratique na tela. O curso também prepara para a OLITEF, a olimpíada de educação financeira.',
+    'arquiteto': 'O seu dinheiro rendeu, mas o preço do que você queria também subiu. Você ganhou ou não? Calcule juros e inflação, compare investimentos pelo risco e pelo prazo e confira o que sobra depois das taxas. Em cada aula, assista a dois vídeos e pratique na tela. O curso também prepara para a OLITEF, a olimpíada de educação financeira.',
+    'visionario': 'Receber R$ 700 hoje ou R$ 960 ao longo de dois anos: qual proposta vale mais? Aprenda a comparar valores em datas diferentes, a ler as notícias sobre juros e inflação e a analisar títulos do Tesouro, ações e fundos. Em cada aula, assista a dois vídeos e pratique na tela. O curso também prepara para a OLITEF, a olimpíada de educação financeira.',
+    'realizador': 'A parcela cabe no mês. Mas quanto a compra custa no total? Organize entradas e saídas, compare o preço à vista com o parcelado e entenda a poupança, os títulos, as ações e os fundos. Em cada aula, assista a dois vídeos e pratique na tela, no seu ritmo. Para quem vai participar da OLITEF, a olimpíada de educação financeira, o curso também prepara para a prova.',
+    'realizador-responsaveis': 'A mesada acabou no sábado. Na quarta, veio o pedido: “só dessa vez, me dá o dinheiro do brinquedo?”. O que você responde? Nas 14 primeiras aulas, organize o seu próprio dinheiro: orçamento, parcelas, juros e investimentos, com uma ideia para levar para casa em cada aula. Nas seis últimas, veja como lidar com mesada, pedidos no mercado, compras em jogos e promessas de ganho fácil. No fim, faça um simulado.',
+    'realizador-educadores': 'A turma copiou a fórmula do quadro e acertou a lista inteira. Na prova, quase todo mundo errou. O que faltou? Nas 14 primeiras aulas, revise orçamento, juros, inflação e investimentos, com uma ideia para levar para a sala em cada aula. Nas seis últimas, aprenda a planejar, a adaptar para cada idade, a criar problemas, a dar pistas sem entregar a resposta e a avaliar. O curso também ajuda a preparar a turma para a OLITEF, a olimpíada de educação financeira. No fim, faça um simulado.',
+}
+
+
+# A trilha leva só a matéria: a faixa tem campo próprio. A de adultos não tem faixa, então diz para quem é.
+def nome_da_trilha(perfil):
+    publico = {'realizador-responsaveis': 'Pais e responsáveis', 'realizador-educadores': 'Professores e educadores'}.get(perfil)
+    return 'Educação Financeira' + (f' · {publico}' if publico else '')
 
 
 def nome_do_curso(c, band):
-    return c['name'].split(': ', 1)[1] if band in AGES else c['name']
+    return c['name'].split(': ' if band in AGES else ' • ', 1)[1]
 
 def read(path):return json.loads(path.read_text(encoding='utf-8'))
 def save(path,value):path.parent.mkdir(parents=True,exist_ok=True);path.write_text(json.dumps(value,ensure_ascii=False,indent=2),encoding='utf-8',newline='\n')
@@ -309,7 +328,7 @@ def courses(catalog):
             manifest=dict(version=5,courseSlug=slug,lessonSlug=slug+'-aula-'+str(li),title=l['title'],blocks=blocks,sections=sections)
             if band in ('faisca', 'explorador', 'construtor', 'inventor', 'arquiteto', 'visionario', 'realizador'): incluir_pratica(manifest,li,band)
             path=folder/'nativo'/f'aula-{li}.manifesto.json';save(path,manifest);native.append(path.relative_to(REPO).as_posix())
-        md=['# '+c['name'],'','**Título do curso:** '+nome_do_curso(c,band),'','**Descrição curta:** '+SUBTITULOS.get(band,SUBTITULO_GERAL),'','**Descrição longa:** '+('Base comum até o Ensino Médio e formação específica do papel.' if c.get('foundationModule') else 'Explicações, exemplos e retomadas adaptados ao perfil pedagógico.'+('' if band=='faisca' else ' A apostila é consulta opcional.')+' O estudo não promete uma pontuação na olimpíada.'),'','## Módulo 1 · Fundamentos de educação financeira','','**Resumo:** Conhecer as relações, observar exemplos e preparar a aplicação em situações novas.','']
+        md=['# '+c['name'],'','**Título do curso:** '+nome_do_curso(c,band),'','**Descrição curta:** '+SUBTITULOS[band],'','**Descrição longa:** '+DESCRICOES[band],'','## Módulo 1 · Fundamentos de educação financeira','','**Resumo:** Conhecer as relações, observar exemplos e preparar a aplicação em situações novas.','']
         for li,l in enumerate(lessons,1):
             if c.get('foundationModule') and li==15:md += ['','## Módulo 2 · '+('Acompanhamento em família' if band.endswith('responsaveis') else 'Ensino e mediação'),'','**Resumo:** Aplicar os fundamentos ao papel, com apoios e avaliação coerentes.','']
             md += ['### Aula '+str(li)+'. '+l['title'],'']
@@ -324,7 +343,7 @@ def courses(catalog):
         save(folder/'nativo/curso.json',dict(schemaVersion=1,courseSlug=slug,learner='parents' if band=='realizador-responsaveis' else 'child',lessonFiles=[Path(p).name for p in native]))
         source=Path(os.path.relpath(COMMON/'orientacoes/01-Estudo-das-fontes.md',folder)).as_posix()
         (folder/'fontes.md').write_text('# Fontes internas de produção\n\n[Estudo e limites das fontes]('+source+'). A correspondência por parte de vídeo está no JSON canônico de roteiro. Este arquivo é da equipe.\n',encoding='utf-8',newline='\n')
-        catalog['courses'].append(dict(profile=band,slug=slug,title=nome_do_curso(c,band),subtitle=SUBTITULOS.get(band,SUBTITULO_GERAL),folder=(folder/'nativo').relative_to(REPO).as_posix(),audience='adult' if band=='realizador-educadores' else 'kids',learner='parents' if band=='realizador-responsaveis' else 'child',ageBand=band if band in AGES else None,lessons=native,videoParts=video_parts,videoState='planned-not-recorded'))
+        catalog['courses'].append(dict(profile=band,slug=slug,title=nome_do_curso(c,band),subtitle=SUBTITULOS[band],description=DESCRICOES[band],folder=(folder/'nativo').relative_to(REPO).as_posix(),audience='adult' if band=='realizador-educadores' else 'kids',learner='parents' if band=='realizador-responsaveis' else 'child',ageBand=band if band in AGES else None,lessons=native,videoParts=video_parts,videoState='planned-not-recorded'))
 
 def generate():
     catalog=dict(schemaVersion=1,namespace=NS,state='portable-source-registration-separate',courses=[],libraries=[],tracks=[])
@@ -377,7 +396,7 @@ def generate():
     for c in catalog['courses']:
         items=[dict(kind='course',slug=c['slug'])]+[dict(kind='library',slug=x['slug']) for x in catalog['libraries'] if x['profile']==c['profile']]
         audience='adult' if c['learner']=='parents' else c['audience']
-        catalog['tracks'].append(dict(key='educacao-financeira-'+c['profile'],profile=c['profile'],title='Educação Financeira' if c['ageBand'] else c['title'],audience=audience,ageBand=c['ageBand'],items=items))
+        catalog['tracks'].append(dict(key='educacao-financeira-'+c['profile'],profile=c['profile'],title=nome_da_trilha(c['profile']),audience=audience,ageBand=c['ageBand'],items=items))
     save(COMMON/'_producao/catalogo-nativo.json',catalog)
     print('Contratos nativos:',len(catalog['courses']),'cursos,',len(catalog['libraries']),'bibliotecas,',len(catalog['tracks']),'trilhas.')
 

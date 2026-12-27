@@ -1,3 +1,4 @@
+import type { AgeBand } from '@sistemazero/core/age-bands'
 import { Archive, Check, Copy, Ellipsis, Pencil } from 'lucide-react'
 import { type ReactNode, useRef, useState } from 'react'
 import { Botao } from '../botao'
@@ -65,31 +66,35 @@ export function opcoesDoItem(
   ]
 }
 
-/** Até o Explorador, as opções abrem numa janela, com a figura e o nome da criação. */
+/** No celular e nas duas primeiras faixas, as opções abrem na janela da criação. */
 export function JanelaDeOpcoes({
   item,
   opcoes,
   aoEscolher,
-  comFrases,
+  faixa,
   onFechar,
 }: {
   item: ItemDaGaleria
   opcoes: readonly OpcaoDaCriacao[]
   aoEscolher: (opcao: OpcaoDaCriacao) => unknown
-  comFrases: boolean
+  faixa: AgeBand
   onFechar: () => void
 }) {
   const chamarAdulto = useChamarAdulto()
+  const comFrases = faixa === 'explorador'
+  const aoLado = faixa !== 'faisca' && !item.antiga
+  const foto = <span className="kz-janela__foto">{item.figura}</span>
   const titulo = item.antiga?.titulo
   const frase = titulo ? 'Ele está guardado inteiro. Escolha o que fazer:' : undefined
   return (
     <Janela
       titulo={titulo ?? item.nome}
       frase={frase}
-      figura={<span className="kz-janela__foto">{item.figura}</span>}
+      figura={aoLado ? null : foto}
+      simbolo={aoLado ? foto : null}
       figuraEhZappy={false}
-      largura={opcoes.length > 3 ? 'larga' : 'comum'}
-      aEsquerda={false}
+      largura={faixa !== 'explorador' && opcoes.length > 3 ? 'larga' : 'comum'}
+      aEsquerda={aoLado}
       onFechar={onFechar}
       ouvir={
         <Dizer
@@ -119,27 +124,32 @@ export function JanelaDeOpcoes({
   )
 }
 
-/** Do Construtor em diante, as mesmas opções num menu pequeno junto do botão. */
+/** Do Construtor em diante o menu fica junto ao botão quando há espaço. */
 function MaisOpcoes({
   g,
-  nome,
+  item,
   opcoes,
 }: {
   g: Galeria
-  nome: string
+  item: ItemDaGaleria
   opcoes: readonly OpcaoDaCriacao[]
 }) {
   const lugar = useRef<HTMLSpanElement>(null)
   const [aberto, setAberto] = useState<HTMLElement | null>(null)
-  const rotulo = `Mais opções de ${nome}`
+  const rotulo = `Mais opções de ${item.nome}`
+  const naJanela = g.janela?.tipo === 'opcoes' && g.janela.id === item.id
   return (
     <span ref={lugar}>
       <BotaoDeDesenho
         icone={Ellipsis}
         rotulo={rotulo}
         aria-haspopup="dialog"
-        aria-expanded={aberto !== null}
-        onClick={() => setAberto(lugar.current)}
+        aria-expanded={naJanela || aberto !== null}
+        onClick={() => {
+          if (window.matchMedia('(width < 40rem)').matches)
+            g.setJanela({ tipo: 'opcoes', id: item.id })
+          else setAberto(lugar.current)
+        }}
       />
       {aberto ? (
         <Suspenso
@@ -232,11 +242,11 @@ const editando = (g: Galeria, item: ItemDaGaleria) =>
   g.regras.nomeNoLugar && g.janela?.tipo === 'nome' && g.janela.id === item.id
 
 function acoesDoItem({ g, ferramenta, opcoes }: PropsDasCriacoes, item: ItemDaGaleria) {
-  if (item.antiga) return <MaisOpcoes g={g} nome={item.nome} opcoes={item.antiga.opcoes} />
+  if (item.antiga) return <MaisOpcoes g={g} item={item} opcoes={item.antiga.opcoes} />
   if (g.regras.acoes === 'a-vista') return <TresAcoes g={g} item={item} />
   if (g.regras.acoes === 'dentro') return null
   return ferramenta === 'estudio' ? (
-    <MaisOpcoes g={g} nome={item.nome} opcoes={opcoesDoItem(g, item, opcoes(item), true)} />
+    <MaisOpcoes g={g} item={item} opcoes={opcoesDoItem(g, item, opcoes(item), true)} />
   ) : null
 }
 

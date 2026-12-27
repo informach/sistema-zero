@@ -126,6 +126,38 @@ class ServidorDaSala(unittest.TestCase):
         finally:
             servidor_da_sala.PRAZO_PARA_VOLTAR = prazo
 
+    def test_quem_cai_sem_avisar_para_de_andar_e_o_lugar_fica(self):
+        # Como a sala online (lote E do passo 3 e lote F): a soltura da seta ia na conexão morta; sem a
+        # sala soltar o movimento, a tartaruga corria sozinha a queda inteira.
+        self.entrar_quatro()
+        self.comecar()
+        primeira = self.conexoes[0]
+        vaga = primeira.vaga
+
+        def altura():
+            estado = self.sala.ler(lambda s: s.sala.estado)
+            tartaruga = next(e for e in estado['entities']
+                             if e['playerBinding'] and e['ownerSlot'] == vaga)
+            return estado['tick'], tartaruga['position'][1]
+
+        estado = ultimo(primeira, self.guardados)
+        partida = altura()[1]
+        seq = (estado['privateState']['lastInputSeq'] or 0) + 1
+        self.assertTrue(primeira.enviar('mp.input', {
+            'seq': seq, 'tick': estado['publicState']['tick'], 'action': 'move', 'values': [0, 1]}))
+        esperar(lambda: altura()[1] > partida + 0.3, mensagem='a tartaruga andando')
+        primeira._fechada = True  # cai sem mp.leave e sem voltar
+        primeira._sock.shutdown(socket.SHUT_RDWR)
+        esperar(lambda: self.sala.ler(lambda s: s.lugares[vaga].escritor is None), mensagem='a queda')
+        tick, _ = altura()
+        esperar(lambda: altura()[0] >= tick + 5, mensagem='a soltura no quadro')
+        tick, parada = altura()
+        esperar(lambda: altura()[0] >= tick + 15, mensagem='meio segundo de partida')
+        self.assertEqual(altura()[1], parada)
+        # O lugar segue guardado (a volta pela mesma chave encontra a vaga).
+        self.assertEqual(self.sala.ler(lambda s: sorted(s.lugares)), [1, 2, 3, 4])
+        self.conexoes.pop(0)
+
     def test_outro_jogo_e_recusado(self):
         conexao = Conexao(self.sala.endereco, jogo='0' * 64, kernel=self.sala.jogo.kernel_hash,
                           chave=chave(1))

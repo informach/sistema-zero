@@ -6,6 +6,7 @@ import {
   familyTierOrigin,
   institutionEntitlementOrigin,
 } from '@sistemazero/core/family-tier'
+import { LEGACY_TOOL_REFS, legacyToolOf } from '../../domain/access-rights/legacy-coverage'
 import { activeKidsCommunityOffer } from '../../domain/entitlement/community-offer'
 import {
   familyTierEntitlementOf,
@@ -20,7 +21,7 @@ import type { HubAccessReadPort } from './hub-access-read.port'
 import type { ProfileScopedAccessService } from './profile-scoped-access.service'
 
 const adultToolRefs = new Set(
-  ['estudio-completo', 'pinta', 'molda', 'pensa'].map((ref) => creativeToolAccessRef(ref, 'adult')),
+  Object.keys(LEGACY_TOOL_REFS).map((ref) => creativeToolAccessRef(ref, 'adult')),
 )
 type AccessOptions = { clube?: boolean; adultTools?: boolean }
 
@@ -153,6 +154,7 @@ export class AccessCheckService {
       }
     const at = this.clock()
     const active = await this.entitlements.listActiveByUser(userId, at)
+    const snapshots = active.map((entry) => entry.toSnapshot())
     const hasMaster = active.some((e) => e.accessType === 'all_courses')
     const hasMasterKids = active.some((e) => e.accessType === 'all_kids_courses')
     // `courseRef` é a chave do recurso; separamos por accessType (curso × comunidade).
@@ -170,11 +172,11 @@ export class AccessCheckService {
       hasMaster,
       hasMasterKids,
       communities,
-      ...familyTierOfEntitlements(active.map((e) => e.toSnapshot())),
+      ...familyTierOfEntitlements(snapshots),
       ...(clube === undefined ? {} : { clube }),
     }
-    const boundaries = active.flatMap((entry) => {
-      const end = entry.toSnapshot().expiresAt
+    const boundaries = snapshots.flatMap((entry) => {
+      const end = entry.expiresAt
       return end !== null ? [end.getTime()] : []
     })
     // Fim do direito de cada ref pedida e concedida: a união das matrículas ativas dela (todas
@@ -182,34 +184,46 @@ export class AccessCheckService {
     // `nextChangeAt`, que é o primeiro vencimento de QUALQUER matrícula da conta.
     const coverage: Record<string, Date | null> = {}
     for (const ref of wanted) {
-      const covering = active
-        .map((entry) => entry.toSnapshot())
-        .filter(
-          (entry) =>
-            entry.courseRef === ref &&
-            (entry.accessType === 'course' || entry.accessType === 'community'),
-        )
+      const covering = snapshots.filter(
+        (entry) =>
+          entry.courseRef === ref &&
+          (entry.accessType === 'course' || entry.accessType === 'community'),
+      )
       if (covering.length === 0) continue
       coverage[ref] = covering.some((entry) => entry.expiresAt === null)
         ? null
         : new Date(Math.max(...covering.map((entry) => (entry.expiresAt as Date).getTime())))
     }
+    // A oferta completa da conta familiar já inclui as oficinas Kids, mesmo se o catálogo
+    // da época não gerou uma linha por ferramenta. Perfis que exigem alocação retornaram acima.
+    const plans =
+      profileId && hasMasterKids
+        ? snapshots.filter(
+            (entry) =>
+              entry.accessType === 'all_kids_courses' &&
+              !entry.sourceId.startsWith('scholarship:') &&
+              familyTierOrigin(familyTierEntitlementOf(entry)) === 'outra',
+          )
+        : []
+    const offer = activeKidsCommunityOffer(plans, at)
+    const addTool = (ref: string, end: Date | null | undefined) => {
+      if (!communities.includes(ref)) communities.push(ref)
+      const current = coverage[ref]
+      if (
+        end !== undefined &&
+        (current === undefined || (current !== null && (end === null || end > current)))
+      ) {
+        coverage[ref] = end
+      }
+    }
+    if (offer) {
+      for (const ref of wanted) if (legacyToolOf(ref)) addTool(ref, offer.expiresAt)
+    }
     if (scoped?.access.communities.length) {
-      // O perfil familiar pode ter produtos antigos e uma vaga comprada. A vaga só
-      // complementa as ferramentas expressamente concedidas ao próprio perfil.
       if (this.clock().getTime() >= scoped.nextChangeAt.getTime())
         throw new LearningIdentityUnavailableError()
       boundaries.push(scoped.nextChangeAt.getTime())
-      for (const ref of scoped.access.communities) {
-        if (!communities.includes(ref)) communities.push(ref)
-        const end = scoped.coverage[ref]
-        const current = coverage[ref]
-        if (
-          end !== undefined &&
-          (current === undefined || (current !== null && (end === null || end > current)))
-        )
-          coverage[ref] = end
-      }
+      for (const ref of scoped.access.communities) addTool(ref, scoped.coverage[ref])
     }
     // A conta adulta usa a própria licença, ou o pacote vigente da família atual.
     // Só complementa o que foi pedido por um consumidor adulto, nunca um perfil ou curso.
@@ -236,18 +250,8 @@ export class AccessCheckService {
     }
     // Não confundir o degrau permissivo de um curso avulso com o plano completo.
     const familyCommunity =
-      profileId &&
-      active.some((entry) => {
-        if (entry.accessType !== 'all_kids_courses') return false
-        const snapshot = entry.toSnapshot()
-        const tier = familyTierEntitlementOf(snapshot)
-        return (
-          familyTierOrigin(tier) === 'outra' &&
-          !snapshot.sourceId.startsWith('scholarship:') &&
-          (activeKidsCommunityOffer([snapshot], at) !== null ||
-            (snapshot.sourceKind === 'manual' && snapshot.offerId === null))
-        )
-      })
+      offer !== null ||
+      plans.some((entry) => entry.sourceKind === 'manual' && entry.offerId === null)
     return {
       ...(familyCommunity ? { familyCommunity: true as const } : {}),
       access,

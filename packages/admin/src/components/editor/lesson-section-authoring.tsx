@@ -25,6 +25,7 @@ import {
   type LessonDraftDocument,
   type LessonDraftIssue,
   type LessonSection,
+  requiredProjectChecks,
   SECTION_INTENT_LABELS,
   SECTION_INTENTS,
   type StudioProjectExampleChange,
@@ -780,7 +781,7 @@ export function LessonSectionAuthoring({
                     const suggestion = suggestedCompletion(doc, section)
                     const noCompletion =
                       !section.completion?.blockIds.length &&
-                      !section.completion?.projectChecks?.length &&
+                      !requiredProjectChecks(section.completion?.projectChecks).length &&
                       !section.completion?.platformAction &&
                       !section.completion?.submissionUpToDate
                     const workspace = blocks.get(section.workspaceBlockId ?? '')
