@@ -6716,7 +6716,7 @@
       "clipe": "video-15-ideia",
       "aula": 15,
       "titulo": "A sobra também precisa de lugar",
-      "duracaoEstimadaS": 46,
+      "duracaoEstimadaS": 44,
       "elenco": ["helena", "dede-crianca", "zappy"],
       "figurino": {
         "helena": "helena-aula",
@@ -6727,11 +6727,11 @@
         "carrinho-de-brinquedo",
         "garagem-de-quatro-vagas",
         "numeral-grande",
-        "analogia-carros-do-passeio"
+        "vagas-vazias"
       ],
       "planos": [
         {
-          "ancora": "O Dedé quer guardar dez carrinhos em garagens de brinquedo, e em cada garagem cabem quatro.",
+          "ancora": "Oi!",
           "plano": "conjunto",
           "alvo": "cena",
           "transicao": "continuidade"
@@ -6743,9 +6743,9 @@
           "transicao": "continuidade"
         },
         {
-          "ancora": "É como um passeio de carro: se sobra uma pessoa, precisa de mais um carro, mesmo que ele vá meio vazio.",
+          "ancora": "Repare na última garagem.",
           "plano": "proximo",
-          "alvo": "quadro-analogia",
+          "alvo": "vagas",
           "transicao": "continuidade"
         },
         {
@@ -6757,24 +6757,24 @@
       ],
       "eventos": [
         {
-          "ancora": "O Dedé quer guardar dez carrinhos em garagens de brinquedo, e em cada garagem cabem quatro.",
+          "ancora": "Oi!",
           "alvo": "cena",
           "mecanismo": "aparecer",
           "detalhe": "Dedé no tapete com dez carrinhos e garagens de quatro vagas. Helena à esquerda."
         },
         {
-          "ancora": "O Dedé quer guardar dez carrinhos em garagens de brinquedo, e em cada garagem cabem quatro.",
+          "ancora": "Oi!",
           "alvo": "helena",
           "pose": "apresentar",
           "expressao": "curiosa"
         },
         {
-          "ancora": "O Dedé quer guardar dez carrinhos em garagens de brinquedo, e em cada garagem cabem quatro.",
+          "ancora": "Oi!",
           "alvo": "dede-crianca",
           "pose": "sentado"
         },
         {
-          "ancora": "Quantas garagens ele precisa para guardar todos?",
+          "ancora": "De quantas garagens ele precisa para guardar todos?",
           "alvo": "helena",
           "pose": "escuta",
           "expressao": "curiosa",
@@ -6788,7 +6788,7 @@
           }
         },
         {
-          "ancora": "Quantas garagens ele precisa para guardar todos?",
+          "ancora": "De quantas garagens ele precisa para guardar todos?",
           "alvo": "dede-crianca",
           "pose": "pensar"
         },
@@ -6800,7 +6800,7 @@
           "manterOrigemVisivel": true
         },
         {
-          "ancora": "Então duas garagens bastam, né?",
+          "ancora": "Pronto! Duas garagens já dão, né?",
           "alvo": "zappy",
           "pose": "falando"
         },
@@ -6823,13 +6823,13 @@
           "manterOrigemVisivel": true
         },
         {
-          "ancora": "É como um passeio de carro: se sobra uma pessoa, precisa de mais um carro, mesmo que ele vá meio vazio.",
-          "alvo": "quadro-analogia",
-          "mecanismo": "analogia",
-          "detalhe": "Desenho de 2 a 3 s: dois carros cheios e um terceiro com uma pessoa só."
+          "ancora": "Repare na última garagem.",
+          "alvo": "vagas",
+          "mecanismo": "contorno",
+          "detalhe": "Detalhe das duas vagas ocupadas e das duas livres da última garagem."
         },
         {
-          "ancora": "É como um passeio de carro: se sobra uma pessoa, precisa de mais um carro, mesmo que ele vá meio vazio.",
+          "ancora": "Repare na última garagem.",
           "alvo": "helena",
           "pose": "repouso",
           "expressao": "satisfeita"
@@ -6866,7 +6866,7 @@
       "clipe": "video-15-aplicar",
       "aula": 15,
       "titulo": "A pergunta decide a sobra",
-      "duracaoEstimadaS": 57,
+      "duracaoEstimadaS": 101,
       "elenco": ["helena", "debinha-crianca"],
       "figurino": {
         "helena": "helena-aula",
@@ -6876,19 +6876,19 @@
       "objetos": ["adesivo", "envelope", "numeral-grande", "caixas-do-jogo", "peca-do-jogo"],
       "planos": [
         {
-          "ancora": "Para guardar todos os carrinhos, a sobra ganhou uma garagem.",
+          "ancora": "O Dedé guardou dez carrinhos.",
           "plano": "medio-da-professora",
           "alvo": "ideia-da-parte-1",
           "transicao": "continuidade"
         },
         {
-          "ancora": "A Debinha tem dez adesivos e quer dar quatro para cada amiga, num envelope.",
+          "ancora": "Vamos experimentar com os dez adesivos da Debinha.",
           "plano": "conjunto",
           "alvo": "cena",
           "transicao": "continuidade"
         },
         {
-          "ancora": "Um envelope com quatro, outro com quatro: oito adesivos.",
+          "ancora": "Quatro no primeiro envelope e quatro no segundo.",
           "plano": "detalhe",
           "alvo": "envelopes",
           "transicao": "continuidade"
@@ -6906,44 +6906,44 @@
           "transicao": "continuidade"
         },
         {
-          "ancora": "Quantas caixas você precisa para guardar todas?",
-          "plano": "conjunto",
+          "ancora": "Toque numa caixa vazia.",
+          "plano": "detalhe",
           "alvo": "caixas",
           "transicao": "continuidade"
         }
       ],
       "eventos": [
         {
-          "ancora": "Para guardar todos os carrinhos, a sobra ganhou uma garagem.",
+          "ancora": "O Dedé guardou dez carrinhos.",
           "alvo": "ideia-da-parte-1",
           "mecanismo": "aparecer",
           "detalhe": "O desenho da ideia da parte 1, pequeno, ao lado da Helena."
         },
         {
-          "ancora": "Para guardar todos os carrinhos, a sobra ganhou uma garagem.",
+          "ancora": "O Dedé guardou dez carrinhos.",
           "alvo": "helena",
           "pose": "apresentar",
           "expressao": "satisfeita"
         },
         {
-          "ancora": "A Debinha tem dez adesivos e quer dar quatro para cada amiga, num envelope.",
+          "ancora": "Vamos experimentar com os dez adesivos da Debinha.",
           "alvo": "cena",
           "mecanismo": "aparecer",
           "detalhe": "Debinha à mesa com dez adesivos e envelopes. Helena à esquerda."
         },
         {
-          "ancora": "A Debinha tem dez adesivos e quer dar quatro para cada amiga, num envelope.",
+          "ancora": "Vamos experimentar com os dez adesivos da Debinha.",
           "alvo": "helena",
           "pose": "apresentar",
           "expressao": "curiosa"
         },
         {
-          "ancora": "A Debinha tem dez adesivos e quer dar quatro para cada amiga, num envelope.",
+          "ancora": "Vamos experimentar com os dez adesivos da Debinha.",
           "alvo": "debinha-crianca",
           "pose": "sentado"
         },
         {
-          "ancora": "Quantas amigas ganham um envelope com quatro?",
+          "ancora": "Quantas amigas vão ganhar adesivos?",
           "alvo": "helena",
           "pose": "escuta",
           "expressao": "curiosa",
@@ -6957,12 +6957,12 @@
           }
         },
         {
-          "ancora": "Quantas amigas ganham um envelope com quatro?",
+          "ancora": "Quantas amigas vão ganhar adesivos?",
           "alvo": "debinha-crianca",
           "pose": "pensar"
         },
         {
-          "ancora": "Um envelope com quatro, outro com quatro: oito adesivos.",
+          "ancora": "Quatro no primeiro envelope e quatro no segundo.",
           "alvo": "envelopes",
           "mecanismo": "contar",
           "detalhe": "Dois envelopes se enchem, quatro adesivos de cada vez; os dois que sobram ficam na mesa.",
@@ -6994,16 +6994,34 @@
           "expressao": "curiosa"
         },
         {
-          "ancora": "Quantas caixas você precisa para guardar todas?",
+          "ancora": "Toque numa caixa vazia.",
           "alvo": "caixas",
-          "mecanismo": "lugar-vazio",
-          "detalhe": "Nenhuma caixa se enche."
+          "mecanismo": "mover",
+          "detalhe": "O dedo toca uma caixa, entram cinco e o monte diminui. A próxima recebe o toque.",
+          "manterOrigemVisivel": true
         },
         {
-          "ancora": "Quantas caixas você precisa para guardar todas?",
+          "ancora": "Quando aparecerem os cartões, escolha quantas caixas você usou.",
+          "alvo": "sobra",
+          "mecanismo": "contorno",
+          "detalhe": "Seis cheias, uma com uma peça e uma vazia. Apontar a sobra e os cartões sem escolher."
+        },
+        {
+          "ancora": "Na segunda rodada, são dezessete peças.",
+          "alvo": "caixas-de-tres",
+          "mecanismo": "troca-estado",
+          "detalhe": "Outras caixas com três lugares. Os toques guardam todas as peças. Surge a pergunta sobre as cheias."
+        },
+        {
+          "ancora": "Esta caixa ficou com duas peças. Ela entra na conta das caixas cheias?",
+          "alvo": "incompleta",
+          "mecanismo": "contorno",
+          "detalhe": "Destacar a caixa com duas peças e o espaço em branco."
+        },
+        {
+          "ancora": "Esta caixa ficou com duas peças. Ela entra na conta das caixas cheias?",
           "alvo": "helena",
           "pose": "escuta",
-          "expressao": "curiosa",
           "pausaS": 3,
           "espera": {
             "apos": "fim-da-ancora",
@@ -7014,9 +7032,9 @@
           }
         }
       ],
-      "terminaEm": "as caixas vazias do jogo e as trinta e uma peças fora delas, nenhuma guardada",
+      "terminaEm": "o jogo com a caixa incompleta, uma cheia e uma vazia para comparar, sem marcar a resposta",
       "origem": "docs/aulas-interativas/explorador/matematica-olimpica/producao-flat2d/cenas.json",
-      "direcao": "as caixas vazias do jogo e as trinta e uma peças fora delas, nenhuma guardada",
+      "direcao": "o jogo com a caixa incompleta, uma cheia e uma vazia para comparar, sem marcar a resposta",
       "locutor": "helena"
     },
     {
