@@ -50,6 +50,8 @@ export interface PropsDosControles {
 }
 
 export interface PropsDoPainel {
+  /** A conversa que abriu com a sala não deve tomar o foco. */
+  quieto?: boolean
   room: LiveRoomView
   panel: PainelDaSala
   onPanel(panel: PainelDaSala): void

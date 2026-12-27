@@ -72,7 +72,7 @@ function BarraDaSala({ room, stale, outline, currentSection }: PropsDoAlto) {
             Reconectando
           </Selo>
         ) : aoVivo ? (
-          <Selo tipo="parou" icone={Video}>
+          <Selo className="kz-sala__ao-vivo" tipo="parou" icone={Video}>
             Ao vivo
           </Selo>
         ) : (

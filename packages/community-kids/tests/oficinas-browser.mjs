@@ -90,7 +90,34 @@ const ROTEIRO = [
     'sala',
     'aberta',
     'OficinaConversa',
-    depois(entrar, tocar(/^Conversa da turma/), esperar('O meu robô já anda!'), painelNoLugar),
+    depois(
+      entrar,
+      async (page) => {
+        const conversa = page.getByRole('button', { name: /^Conversa da turma/ })
+        const larga = await page.evaluate(
+          () => matchMedia('(min-width: 75rem) and (min-height: 42rem)').matches,
+        )
+        assert.equal(await conversa.getAttribute('aria-expanded'), String(larga))
+        if (larga) {
+          const [palco, painel] = await Promise.all([
+            page.locator('.sz-live-stage').boundingBox(),
+            page.locator('.kz-painel').boundingBox(),
+          ])
+          assert.ok(palco && painel && palco.x + palco.width <= painel.x, 'Conversa sobre o palco')
+          const campo = page.locator('.kz-painel textarea')
+          const tamanho = page.viewportSize()
+          await campo.fill('Minha dúvida')
+          await page.setViewportSize({ width: 834, height: 1112 })
+          assert.equal(await campo.inputValue(), 'Minha dúvida')
+          await page.setViewportSize(tamanho)
+          await conversa.click()
+          await page.locator('.kz-painel').waitFor({ state: 'hidden' })
+        }
+        await conversa.click()
+      },
+      esperar('O meu robô já anda!'),
+      painelNoLugar,
+    ),
   ],
   [
     'sala',

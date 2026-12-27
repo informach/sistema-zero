@@ -226,6 +226,7 @@ export function MoradaRoomScene({
   className,
   wallsMode,
   showGrid = true,
+  fundoDiurno,
   placement,
   placingPieceId,
   placingExclude,
@@ -254,6 +255,7 @@ export function MoradaRoomScene({
   /** O modo construção (26/11/2026): paredes levantadas/cortadas/baixas; manda no `cutaway`. */
   wallsMode?: RoomWallsMode
   showGrid?: boolean
+  fundoDiurno?: string
   /** A peça que está sendo posta ou movida (fantasma); com ela, o ponteiro tem alvos. */
   placement?: MoradaPlacement | null
   /** A peça na mão (os alvos do ponteiro existem antes do primeiro fantasma). */
@@ -279,7 +281,9 @@ export function MoradaRoomScene({
   const selected = house.instances.find((i) => i.id === selectedId)
   const piece = selected ? MORADA_CATALOG.pieces[selected.pieceId] : undefined
   const extent = Math.max(...(room?.size ?? [8, 6]))
-  const lighting = lightingPreset(room?.lighting ?? 'dia')
+  const luz = room?.lighting ?? 'dia'
+  const lighting = lightingPreset(luz)
+  const fundo = luz === 'dia' && fundoDiurno ? fundoDiurno : lighting.background
   const mode: RoomWallsMode = wallsMode ?? (cutaway ? 'cut' : 'up')
   // Recorte só da prévia: paredes e porta continuam no documento usado pelo jogo. Com a peça em
   // andamento, a prévia já mostra a parede trocada (a janela no vão novo).
@@ -414,7 +418,7 @@ export function MoradaRoomScene({
       />
       {zoomable ? <ProjectorProbe origin={origin} target={projector} /> : null}
       {photo ? <PhotoProbe target={photo} /> : null}
-      <color attach="background" args={[lighting.background]} />
+      <color attach="background" args={[fundo]} />
       <ambientLight intensity={lighting.ambient.intensity} color={lighting.ambient.color} />
       <directionalLight
         position={lighting.sun.position}

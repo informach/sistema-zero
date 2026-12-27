@@ -2,6 +2,7 @@
 
 import type { AgeBand } from '@sistemazero/core/age-bands'
 import { MORADA_CATALOG } from '@sistemazero/core/morada'
+import { ACABAMENTOS } from '@sistemazero/ui/kids'
 import { faixaDaMesa } from '../kids/faixa'
 import { CenaDoQuarto } from './cena-do-quarto'
 import { controlesDoQuarto } from './controles-do-quarto'
@@ -17,6 +18,7 @@ function CenaDoKids({ quarto, grade }: { quarto: MoradaRoomEditor; grade: boolea
     <div ref={quarto.stageRef} className="absolute inset-0">
       <CenaDoQuarto
         house={draft}
+        fundoDiurno={ACABAMENTOS['quarto-fundo']}
         selectedId={placing ? null : quarto.selectedId}
         onSelect={placing ? undefined : quarto.select}
         onGrab={placing ? undefined : quarto.grab}

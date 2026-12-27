@@ -90,8 +90,9 @@ export function useMoradaRoom({ adult = false }: { adult?: boolean } = {}) {
   const stageRef = useRef<HTMLDivElement>(null)
   const photoRef = useRef<RoomPhoto | null>(null)
   const [history, setHistory] = useState(emptyMoradaHistory)
-  const [wallsMode, setWallsMode] = useState<RoomWallsMode>('cut')
-  const [showGrid, setShowGrid] = useState(true)
+  const [wallsMode, setWallsMode] = useState<RoomWallsMode>(adult ? 'cut' : 'up')
+  // O Kids abre com o quarto à vista. Ao colocar uma peça, a grade aparece mesmo desligada.
+  const [showGrid, setShowGrid] = useState(adult)
   /** As cores copiadas de uma peça, para outra. */
   const [copiedLook, setCopiedLook] = useState<
     (Pick<MoradaInstance, 'colors' | 'materials'> & { from: string }) | null
