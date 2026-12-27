@@ -474,7 +474,21 @@ export function createRailwayPorts(sha, env, identity, options = {}) {
       throw new Error('Primeira implantação do Arquipélago exige revisão do histórico')
   }
   const single = async (service, deadline, baseline = false) => {
-    const rows = await active(service, deadline)
+    let rows = await active(service, deadline)
+    // Durante a troca, o Railway mantém as duas versões ativas por alguns minutos.
+    // Só o diagnóstico de leitura do staging pode aguardar. Nunca escolher uma das duas.
+    if (baseline && targetName === 'staging' && options.waitForStagingSwap === true) {
+      const until = Math.min(deadline, now() + 5 * 60_000)
+      while (
+        rows.length === 2 &&
+        rows.every((row) => ['SUCCESS', 'DEPLOYING', 'REMOVING'].includes(row.status)) &&
+        now() < until
+      ) {
+        await sleep(Math.min(STAGING_DEPLOYMENT_POLL_MS, until - now()))
+        checkTime(deadline)
+        rows = await active(service, deadline)
+      }
+    }
     // A CLI pode ter publicado o artefato anterior de staging por upload, sem metadados Git.
     // Só o preflight readonly aceita essa origem explícita, provando o contexto pela API e
     // pelo SSH. A barreira dos apps e todo artefato novo continuam exigindo o commit versionado.
@@ -953,7 +967,9 @@ if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) 
       ssh = prepareSsh(process.env)
       const result = await runKidsJourneyRollout(
         { mode, sha },
-        createRailwayPorts(sha, process.env, ssh.identity),
+        createRailwayPorts(sha, process.env, ssh.identity, {
+          waitForStagingSwap: mode === 'preflight',
+        }),
       )
       console.log(JSON.stringify({ kind: 'kids-journey-release-barrier', ...result }))
     }
