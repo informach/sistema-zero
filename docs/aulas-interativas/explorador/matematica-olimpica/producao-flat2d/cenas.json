@@ -10074,7 +10074,7 @@
       "clipe": "video-29-ideia",
       "aula": 29,
       "titulo": "Quanto cabe em 1 litro",
-      "duracaoEstimadaS": 56,
+      "duracaoEstimadaS": 96,
       "elenco": ["helena", "dede-crianca"],
       "figurino": {
         "helena": "helena-aula",
@@ -10091,7 +10091,7 @@
       ],
       "planos": [
         {
-          "ancora": "O Dedé vai fazer um litro de suco, mas só tem um copo de duzentos mililitros.",
+          "ancora": "Oi!",
           "plano": "conjunto",
           "alvo": "cena"
         },
@@ -10101,17 +10101,17 @@
           "alvo": "marca-da-jarra"
         },
         {
-          "ancora": "Com o peso é parecido: um quilo são mil gramas.",
+          "ancora": "E pra saber quanto pesa uma maçã?",
           "plano": "comparacao",
           "alvo": "gramas-e-quilos"
         },
         {
-          "ancora": "No rótulo da embalagem está escrito quanto tem.",
+          "ancora": "Olha o pacote de biscoito.",
           "plano": "detalhe",
           "alvo": "pacote-com-rotulo"
         },
         {
-          "ancora": "Diga em voz alta: um litro, mil mililitros.",
+          "ancora": "Vamos voltar à jarra. Diga em voz alta quantos mililitros cabem até a marca de um litro.",
           "plano": "conjunto",
           "alvo": "jarra",
           "transicao": "corte"
@@ -10119,31 +10119,31 @@
       ],
       "eventos": [
         {
-          "ancora": "O Dedé vai fazer um litro de suco, mas só tem um copo de duzentos mililitros.",
+          "ancora": "Oi!",
           "alvo": "cena",
           "mecanismo": "aparecer",
           "detalhe": "Dedé à mesa com uma jarra vazia, com a marca de 1 litro, e um copo com a etiqueta 200 mL. Helena à esquerda."
         },
         {
-          "ancora": "O Dedé vai fazer um litro de suco, mas só tem um copo de duzentos mililitros.",
+          "ancora": "Oi!",
           "alvo": "helena",
           "pose": "apresentar",
           "expressao": "curiosa"
         },
         {
-          "ancora": "O Dedé vai fazer um litro de suco, mas só tem um copo de duzentos mililitros.",
+          "ancora": "Oi!",
           "alvo": "dede-crianca",
           "pose": "sentado"
         },
         {
-          "ancora": "Quantos copos cheios completam a jarra?",
+          "ancora": "Quantas vezes ele precisa encher o copo pra água chegar na marca?",
           "alvo": "helena",
           "pose": "escuta",
           "expressao": "curiosa",
           "pausaS": 3
         },
         {
-          "ancora": "Quantos copos cheios completam a jarra?",
+          "ancora": "Quantas vezes ele precisa encher o copo pra água chegar na marca?",
           "alvo": "dede-crianca",
           "pose": "pensar"
         },
@@ -10154,31 +10154,31 @@
           "detalhe": "A etiqueta 1 L da marca vira 1000 mL."
         },
         {
-          "ancora": "Um copo, duzentos.",
+          "ancora": "O Dedé enche o copo e despeja a água na jarra.",
           "alvo": "copos",
           "mecanismo": "contar",
           "detalhe": "Cada copo entra na jarra; a água sobe e o número muda."
         },
         {
-          "ancora": "Cinco copos enchem a jarra até a marca.",
+          "ancora": "Chegou na marca!",
           "alvo": "copos",
           "mecanismo": "aparecer",
-          "detalhe": "A água encosta na marca; cinco copos vazios ao lado."
+          "detalhe": "A água encosta na marca; cinco marcas de contagem ao lado."
         },
         {
-          "ancora": "Com o peso é parecido: um quilo são mil gramas.",
+          "ancora": "E pra saber quanto pesa uma maçã?",
           "alvo": "gramas-e-quilos",
           "mecanismo": "comparar",
           "detalhe": "Uma maçã e uma melancia, cada uma na sua balança, com g e kg."
         },
         {
-          "ancora": "No rótulo da embalagem está escrito quanto tem.",
+          "ancora": "Olha o pacote de biscoito.",
           "alvo": "pacote-com-rotulo",
           "mecanismo": "contorno",
-          "detalhe": "Um pacote de biscoito de perto: no rótulo, 200 g e, embaixo, sal 90 mg; os dois acendem na sua vez."
+          "detalhe": "Um pacote de biscoito de perto: no rótulo, 200 g e, embaixo, sódio por porção 90 mg; os dois acendem na sua vez."
         },
         {
-          "ancora": "Diga em voz alta: um litro, mil mililitros.",
+          "ancora": "Vamos voltar à jarra. Diga em voz alta quantos mililitros cabem até a marca de um litro.",
           "alvo": "helena",
           "pose": "escuta",
           "expressao": "atencao",
@@ -10186,20 +10186,20 @@
           "junto": true
         },
         {
-          "ancora": "Diga em voz alta: um litro, mil mililitros.",
+          "ancora": "Vamos voltar à jarra. Diga em voz alta quantos mililitros cabem até a marca de um litro.",
           "alvo": "dede-crianca",
           "pose": "comemorar",
           "expressao": "satisfeita",
           "junto": true
         }
       ],
-      "terminaEm": "a jarra cheia até a marca e os cinco copos vazios ao lado, enquanto quem assiste repete"
+      "terminaEm": "a jarra cheia até a marca e as cinco marcas de contagem ao lado, enquanto quem assiste repete"
     },
     {
       "clipe": "video-29-aplicar",
       "aula": 29,
       "titulo": "Do milímetro ao metro",
-      "duracaoEstimadaS": 68,
+      "duracaoEstimadaS": 137,
       "elenco": ["helena", "debinha-crianca", "zappy"],
       "figurino": {
         "helena": "helena-aula",
@@ -10209,7 +10209,7 @@
       "objetos": ["fita", "regua", "formiga", "metro-de-costura", "jarra-do-jogo"],
       "planos": [
         {
-          "ancora": "Um litro são mil mililitros, e um quilo são mil gramas.",
+          "ancora": "Na jarra, um litro é o mesmo que mil mililitros.",
           "plano": "medio",
           "alvo": "ideia-da-parte-1"
         },
@@ -10219,7 +10219,7 @@
           "alvo": "cena"
         },
         {
-          "ancora": "1 metro são 100 centímetros.",
+          "ancora": "Um metro tem cem centímetros.",
           "plano": "detalhe",
           "alvo": "pedacos-de-fita"
         },
@@ -10234,12 +10234,12 @@
           "alvo": "zappy"
         },
         {
-          "ancora": "Fica melhor em milímetros, Zappy: são os risquinhos da régua.",
+          "ancora": "Pra uma formiga, é melhor usar milímetros, Zappy!",
           "plano": "detalhe",
           "alvo": "milimetros"
         },
         {
-          "ancora": "Coisa grande, unidade grande.",
+          "ancora": "Com a mesma régua dá pra medir um lápis em centímetros.",
           "plano": "medio",
           "alvo": "cena"
         },
@@ -10249,26 +10249,31 @@
           "alvo": "instrumentos"
         },
         {
-          "ancora": "Agora é a sua vez: encha a jarra até a marca de um litro.",
+          "ancora": "No jogo, encha a jarra até a marca de um litro.",
           "plano": "medio",
           "alvo": "palco-do-jogo",
           "transicao": "fusao"
         },
         {
-          "ancora": "Qual copo você vai pôr primeiro?",
+          "ancora": "Quando chegar na linha, toque em Conferir e responda à pergunta.",
+          "plano": "detalhe",
+          "alvo": "fitas"
+        },
+        {
+          "ancora": "E pra saber o peso da maçã, qual instrumento você vai escolher?",
           "plano": "conjunto",
-          "alvo": "jarra"
+          "alvo": "instrumentos"
         }
       ],
       "eventos": [
         {
-          "ancora": "Um litro são mil mililitros, e um quilo são mil gramas.",
+          "ancora": "Na jarra, um litro é o mesmo que mil mililitros.",
           "alvo": "ideia-da-parte-1",
           "mecanismo": "aparecer",
           "detalhe": "O desenho da ideia da parte 1, pequeno, ao lado da Helena."
         },
         {
-          "ancora": "Um litro são mil mililitros, e um quilo são mil gramas.",
+          "ancora": "Na jarra, um litro é o mesmo que mil mililitros.",
           "alvo": "helena",
           "pose": "apresentar",
           "expressao": "satisfeita"
@@ -10303,7 +10308,7 @@
           "pose": "pensar"
         },
         {
-          "ancora": "1 metro são 100 centímetros.",
+          "ancora": "Um metro tem cem centímetros.",
           "alvo": "pedacos-de-fita",
           "mecanismo": "contar",
           "detalhe": "Os pedaços se emendam embaixo da fita de 1 metro, com a contagem."
@@ -10320,18 +10325,18 @@
           "pose": "falando"
         },
         {
-          "ancora": "Fica melhor em milímetros, Zappy: são os risquinhos da régua.",
+          "ancora": "Pra uma formiga, é melhor usar milímetros, Zappy!",
           "alvo": "milimetros",
           "mecanismo": "contar",
           "detalhe": "Uma formiga ao lado da régua; os dez risquinhos de um centímetro acendem."
         },
         {
-          "ancora": "Fica melhor em milímetros, Zappy: são os risquinhos da régua.",
+          "ancora": "Pra uma formiga, é melhor usar milímetros, Zappy!",
           "alvo": "zappy",
           "pose": "pensando"
         },
         {
-          "ancora": "Coisa grande, unidade grande.",
+          "ancora": "Com a mesma régua dá pra medir um lápis em centímetros.",
           "alvo": "helena",
           "pose": "apresentar",
           "expressao": "satisfeita"
@@ -10343,26 +10348,38 @@
           "detalhe": "A trena se estica no chão da sala; depois aparecem a balança com uma maçã e o relógio."
         },
         {
-          "ancora": "Agora é a sua vez: encha a jarra até a marca de um litro.",
+          "ancora": "No jogo, encha a jarra até a marca de um litro.",
           "alvo": "palco-do-jogo",
           "mecanismo": "troca-estado",
           "detalhe": "Fusão para o palco do jogo da aula 29: a jarra vazia e os dois tipos de copo."
         },
         {
-          "ancora": "Agora é a sua vez: encha a jarra até a marca de um litro.",
+          "ancora": "No jogo, encha a jarra até a marca de um litro.",
           "alvo": "helena",
           "pose": "apresentar",
           "expressao": "curiosa"
         },
         {
-          "ancora": "Qual copo você vai pôr primeiro?",
+          "ancora": "Quando chegar na linha, toque em Conferir e responda à pergunta.",
+          "alvo": "fitas",
+          "mecanismo": "aparecer",
+          "detalhe": "Conferir, escolher e juntar fitas de 50, 20 e 10 centímetros."
+        },
+        {
+          "ancora": "No desafio, forme pares.",
+          "alvo": "instrumentos",
+          "mecanismo": "aparecer",
+          "detalhe": "Destacar o lápis e a régua em sequência e mostrar o par."
+        },
+        {
+          "ancora": "E pra saber o peso da maçã, qual instrumento você vai escolher?",
           "alvo": "helena",
           "pose": "escuta",
           "expressao": "curiosa",
           "pausaS": 3
         }
       ],
-      "terminaEm": "a jarra do jogo vazia, com a marca de 1 litro e os copos de 500 e de 250 mililitros ao lado"
+      "terminaEm": "as figuras da última rodada com a maçã selecionada e o par do lápis pronto"
     },
     {
       "clipe": "video-30-ideia",

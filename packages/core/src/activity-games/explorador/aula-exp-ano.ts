@@ -691,6 +691,14 @@ function falta(
     }
     case 'medidas': {
       const total = q.pecas.reduce((t, peca, i) => t + peca.valor * (v[i] ?? 0), 0)
+      if ((q.desenho === 'jarra' || q.desenho === 'regua') && total !== q.alvo) {
+        const peca = q.desenho === 'jarra' ? 'um copo' : 'uma fita'
+        const fala =
+          total < q.alvo
+            ? `Falta um pouco. Toque no mais para pôr ${peca}.`
+            : `Passou de ${q.rotulo}. Toque no menos para tirar ${peca}.`
+        return { fala, marks: ['total'] }
+      }
       if (total < q.alvo)
         return { fala: `Ainda não chegou em ${q.rotulo}. Junte mais.`, marks: ['total'] }
       if (total > q.alvo)
