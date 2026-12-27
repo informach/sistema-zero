@@ -543,4 +543,107 @@ export const MESA_DAS_FINANCAS = `
   .cards > button { padding-inline: 0.25rem; }
   .chart2 .axisY { font-size: 0.75rem; }
 }
+/* Ligar pares. A mesma fração de altura nos dois lados mantém os fios no centro de cada opção. */
+#inside[data-pares] {
+  position: relative;
+  grid-template-columns: minmax(0, 1fr) 17% minmax(0, 1.35fr);
+  gap: 0;
+  align-items: stretch;
+  max-width: 70rem;
+}
+#inside[data-pares] :is(#work, .side) { display: contents; }
+#inside[data-pares] :is(.cards, .tickets) {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: repeat(var(--pares), 1fr);
+  gap: 0;
+  width: 100%;
+  height: auto;
+  min-width: 0;
+  align-items: stretch;
+}
+#inside[data-pares] .cards { grid-area: 1 / 1; }
+#inside[data-pares] .tickets { grid-area: 1 / 3; }
+#inside[data-pares] .fios {
+  grid-area: 1 / 2;
+  position: relative;
+  min-width: 0;
+  pointer-events: none;
+}
+#inside[data-pares] .fios > svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  pointer-events: none;
+  fill: none;
+  stroke: var(--sz-action);
+  stroke-width: 5;
+}
+.fios [data-fio="1"] { stroke: var(--kz-verde); }
+.fios [data-fio="2"] { stroke: var(--kz-laranja); }
+#inside[data-pares] :is(.pick, .tickets > button) {
+  display: flex;
+  align-self: stretch;
+  text-align: start;
+  justify-content: center;
+  align-items: stretch;
+  flex-direction: column;
+  position: relative;
+  margin: 0.32rem 0;
+  width: 100%;
+  min-width: 0;
+  min-height: clamp(5rem, 14vh, 8rem);
+  height: auto;
+  max-height: none;
+  padding: calc(var(--fx-vao) * 0.75);
+  gap: 0.2em;
+  font-size: var(--fx-texto);
+  font-weight: 800;
+  line-height: 1.3;
+  color: var(--sz-ink);
+  background: var(--sz-card);
+  border: 0;
+  border-radius: var(--fx-raio-carta);
+  box-shadow: var(--folha);
+  overflow-wrap: anywhere;
+}
+#inside[data-pares] .tickets > button > span { flex: none; }
+#inside[data-pares] .pick > strong { font-size: var(--fx-letra); color: var(--sz-ink); }
+#inside[data-pares] button.pick { padding-inline-start: calc(var(--fx-ladrilho) + var(--fx-vao) * 1.5); }
+#inside[data-pares] .pick > img {
+  position: absolute;
+  margin: 0;
+  left: calc(var(--fx-vao) * 0.75);
+  top: 50%;
+  transform: translateY(-50%);
+  width: var(--fx-ladrilho);
+  height: var(--fx-ladrilho);
+  object-fit: contain;
+}
+#inside[data-pares] .pick > span { font-size: var(--fx-apoio); color: var(--sz-ink-muted); }
+#inside[data-pares] .pick[aria-pressed="true"] {
+  outline: 4px solid var(--sz-action);
+  outline-offset: -3px;
+  background: color-mix(in srgb, var(--sz-action) 8%, var(--sz-card));
+}
+#inside[data-pares] .tickets > button:not(.placed) { outline: 2px dashed var(--sz-ink-muted); outline-offset: -0.55rem; }
+#inside[data-pares] .tickets > button > :is(img, svg) { display: none; }
+#inside[data-pares] :is(.sumline, .meta, .side > h2, button > b, .tickets strong) {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+#inside[data-pares] .side > :not(h2, .meta, .tickets) { grid-column: 1 / -1; }
+@media (width < 40rem) {
+  #inside[data-pares] { grid-template-columns: minmax(0, 1fr) 11% minmax(0, 1.2fr); }
+  #inside[data-pares] :is(.pick, .tickets > button) { padding: 0.75rem; font-size: 0.9375rem; }
+  #inside[data-pares] .pick > img { position: static; transform: none; width: 1.6rem; height: 1.6rem; }
+  #inside[data-pares] .pick > strong { font-size: 1rem; }
+  #inside[data-pares] .pick > span { font-size: 0.875rem; }
+  #inside[data-pares] .fios { stroke-width: 3; }
+}
 `

@@ -1090,6 +1090,7 @@ export function mountFinance(element, host) {
         caderno: inventor ? 'diario' : intermediate ? 'caderno' : undefined,
         rodada: r,
         ...cenaDaParada(host.tier, n, levels),
+        ...(m.kind === 'link' ? { lugar: inventor ? 'praca' : 'sala' } : {}),
         ...(n === 10 && r === 0 && m.kind === 'growth' ? { lugar: 'lab' } : {}),
         estrelas: range3.map((i) => won(n, i)),
         exemplo: demo && {
@@ -1111,6 +1112,10 @@ export function mountFinance(element, host) {
         fim: festa && { temProxima: n < games.length && !host.noNext, proxima: 'Próxima parada' },
       }),
       palcoDoQuadro({
+        pares:
+          !demo && phase === 'work' && m.kind === 'link'
+            ? { fichas: m.ids, destinos: S }
+            : undefined,
         fase: phase,
         parado: !segundaPergunta && (ganhou || demo),
         mesa: caixa?.mesa ?? mesa(board),

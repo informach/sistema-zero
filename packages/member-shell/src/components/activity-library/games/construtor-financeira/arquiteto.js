@@ -1491,6 +1491,7 @@ export function mountArquiteto(element, host, ART, baseStyles, escapeText) {
       registro: realizador,
       rodada: r,
       ...cenaDaParada(host.tier, n, levels),
+      ...(m.kind === 'link' ? { lugar: 'praca' } : {}),
       ...(n === 10 && r === 0 && m.kind === 'lab' ? { lugar: 'lab' } : {}),
       estrelas: range3.map((i) => won(n, i)),
       exemplo: demo && {
@@ -1543,6 +1544,10 @@ export function mountArquiteto(element, host, ART, baseStyles, escapeText) {
       emVolta(),
       palcoDoQuadro({
         fase: phase,
+        pares:
+          !demo && phase === 'work' && m.kind === 'link'
+            ? { fichas: m.ids, destinos: S }
+            : undefined,
         parado: !segunda && (ganhou || demo),
         mesa: mesa(board),
         rotulo: demo

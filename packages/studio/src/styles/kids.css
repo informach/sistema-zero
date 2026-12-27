@@ -202,9 +202,13 @@
     }
   }
   /* A arrumação da tela no Estúdio de código: três desenhos, sem palavra. */
+  [data-band] .sz-pro-row__more > button,
   .sz-arrumar.kz-abas > button {
-    width: 2.5rem;
-    min-height: 2.25rem;
+    min-width: var(--fx-toque);
+    min-height: var(--fx-toque);
+  }
+  .sz-arrumar.kz-abas > button {
+    width: var(--fx-toque);
     padding: 0;
   }
   .sz-arrumar.kz-abas > button > svg {
