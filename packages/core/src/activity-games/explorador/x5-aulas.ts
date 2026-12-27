@@ -11,9 +11,9 @@ export const X5_AULAS: AulasExploradorDoGrupo = {
   // E19 · Números até 1000
   19: [
     {
-      prompt: 'Monte o número 243 com as peças.',
+      prompt: 'Use o + de cada casa para montar 243. Depois, toque em Conferir.',
       hints: [
-        'Comece pelas centenas: quantos cem tem o 243?',
+        'Quantas centenas há no 243? Toque no + da centena uma vez para cada uma.',
         'Veja em que casa está o 4: ele conta dezenas.',
       ],
       rever: 'No vídeo: cada casa vale dez vezes a casa da direita.',
@@ -31,7 +31,7 @@ export const X5_AULAS: AulasExploradorDoGrupo = {
       ),
     },
     {
-      prompt: 'Toque nos números do menor para o maior.',
+      prompt: 'Toque nos números do menor para o maior. Depois, toque em Conferir.',
       hints: [
         'Compare primeiro as centenas.',
         '399 mais 1: 10 unidades viram 1 dezena. E as 10 dezenas, viram o quê?',
@@ -54,7 +54,7 @@ export const X5_AULAS: AulasExploradorDoGrupo = {
     // A casa do milhar (EF02MA01 e EF03MA01).
     {
       nome: DESAFIO,
-      prompt: 'Monte o número mil trezentos e cinco.',
+      prompt: 'Monte mil trezentos e cinco. Deixe o zero nas casas vazias e toque em Conferir.',
       hints: [
         'Mil é 1 na casa do milhar. Trezentos são 3 centenas.',
         'Não há dezenas neste número. A casa delas fica com zero.',

@@ -8248,7 +8248,7 @@
       "clipe": "video-19-ideia",
       "aula": 19,
       "titulo": "Quanto vale cada casa",
-      "duracaoEstimadaS": 64,
+      "duracaoEstimadaS": 78,
       "elenco": ["helena", "dede-crianca"],
       "figurino": {
         "helena": "helena-aula",
@@ -8261,11 +8261,11 @@
         "caixa-de-cem-figurinhas",
         "quadro-de-casas",
         "numeral-grande",
-        "analogia-moedas"
+        "analogia-onze"
       ],
       "planos": [
         {
-          "ancora": "O Dedé juntou figurinhas: uma caixa com cem, três pacotes com dez e mais duas soltas.",
+          "ancora": "Oi!",
           "plano": "conjunto",
           "alvo": "cena",
           "transicao": "continuidade"
@@ -8277,13 +8277,13 @@
           "transicao": "continuidade"
         },
         {
-          "ancora": "É como dinheiro: uma nota de dez e uma moeda de um têm o mesmo algarismo, e valem diferente.",
+          "ancora": "Veja o número onze.",
           "plano": "proximo",
           "alvo": "quadro-analogia",
           "transicao": "continuidade"
         },
         {
-          "ancora": "Mostre nos dedos quantos pacotes de dez estão fora da caixa de cem.",
+          "ancora": "Mostre junto com o Dedé, nos dedos, quantos pacotes de dez estão fora da caixa de cem.",
           "plano": "conjunto",
           "alvo": "quadro-de-casas",
           "transicao": "continuidade"
@@ -8291,19 +8291,19 @@
       ],
       "eventos": [
         {
-          "ancora": "O Dedé juntou figurinhas: uma caixa com cem, três pacotes com dez e mais duas soltas.",
+          "ancora": "Oi!",
           "alvo": "cena",
           "mecanismo": "aparecer",
-          "detalhe": "Dedé no quarto, diante de uma caixa de cem, três pacotes de dez e duas figurinhas soltas. Helena à esquerda."
+          "detalhe": "Começar com a Helena no centro. Abrir para o Dedé diante de uma caixa de cem, três pacotes de dez e duas figurinhas soltas. Helena à esquerda."
         },
         {
-          "ancora": "O Dedé juntou figurinhas: uma caixa com cem, três pacotes com dez e mais duas soltas.",
+          "ancora": "Oi!",
           "alvo": "helena",
           "pose": "apresentar",
           "expressao": "curiosa"
         },
         {
-          "ancora": "O Dedé juntou figurinhas: uma caixa com cem, três pacotes com dez e mais duas soltas.",
+          "ancora": "Oi!",
           "alvo": "dede-crianca",
           "pose": "repouso"
         },
@@ -8352,25 +8352,25 @@
           "detalhe": "O 3 ganha contorno e os três pacotes de dez acendem embaixo dele."
         },
         {
-          "ancora": "Dez unidades enchem uma dezena, e dez dezenas enchem uma centena.",
+          "ancora": "Vou juntar dez figurinhas soltas num pacote.",
           "alvo": "quadro-de-casas",
           "mecanismo": "separar-juntar",
           "detalhe": "Dez soltas viram um pacote; dez pacotes viram uma caixa."
         },
         {
-          "ancora": "É como dinheiro: uma nota de dez e uma moeda de um têm o mesmo algarismo, e valem diferente.",
+          "ancora": "Veja o número onze.",
           "alvo": "quadro-analogia",
           "mecanismo": "analogia",
-          "detalhe": "Desenho de 2 a 3 s: uma nota de dez reais ao lado de uma moeda de um real."
+          "detalhe": "Desenho de 2 a 3 s: o número 11. Um pacote de dez sob o primeiro 1 e uma figurinha sob o segundo."
         },
         {
-          "ancora": "É como dinheiro: uma nota de dez e uma moeda de um têm o mesmo algarismo, e valem diferente.",
+          "ancora": "Veja o número onze.",
           "alvo": "helena",
           "pose": "repouso",
           "expressao": "satisfeita"
         },
         {
-          "ancora": "Mostre nos dedos quantos pacotes de dez estão fora da caixa de cem.",
+          "ancora": "Mostre junto com o Dedé, nos dedos, quantos pacotes de dez estão fora da caixa de cem.",
           "alvo": "helena",
           "pose": "escuta",
           "expressao": "atencao",
@@ -8385,7 +8385,7 @@
           }
         },
         {
-          "ancora": "Mostre nos dedos quantos pacotes de dez estão fora da caixa de cem.",
+          "ancora": "Mostre junto com o Dedé, nos dedos, quantos pacotes de dez estão fora da caixa de cem.",
           "alvo": "dede-crianca",
           "pose": "contar-dedos",
           "expressao": "satisfeita",
@@ -8401,11 +8401,12 @@
       "clipe": "video-19-aplicar",
       "aula": 19,
       "titulo": "Qual número é maior",
-      "duracaoEstimadaS": 77,
-      "elenco": ["helena", "debinha-crianca", "zappy"],
+      "duracaoEstimadaS": 169,
+      "elenco": ["helena", "debinha-crianca", "zappy", "dede-crianca"],
       "figurino": {
         "helena": "helena-aula",
-        "debinha-crianca": "debinha-casa"
+        "debinha-crianca": "debinha-casa",
+        "dede-crianca": "dede-casa"
       },
       "cenario": "sala-mesa",
       "objetos": [
@@ -8417,7 +8418,7 @@
       ],
       "planos": [
         {
-          "ancora": "A casa em que o algarismo está diz quanto ele vale.",
+          "ancora": "Lembra das figurinhas do Dedé?",
           "plano": "medio-da-professora",
           "alvo": "ideia-da-parte-1",
           "transicao": "continuidade"
@@ -8435,13 +8436,19 @@
           "transicao": "continuidade"
         },
         {
-          "ancora": "Agora é a sua vez, com o número duzentos e quarenta e três.",
+          "ancora": "No jogo, monte duzentos e quarenta e três.",
           "plano": "medio-da-professora",
           "alvo": "palco-do-jogo",
           "transicao": "continuidade"
         },
         {
-          "ancora": "Quantas peças de cada tipo você vai pôr?",
+          "ancora": "A barrinha azul vale dez e o quadradinho amarelo vale um.",
+          "plano": "detalhe",
+          "alvo": "pecas",
+          "transicao": "continuidade"
+        },
+        {
+          "ancora": "Qual casa vai ficar vazia?",
           "plano": "conjunto",
           "alvo": "pecas",
           "transicao": "continuidade"
@@ -8449,13 +8456,13 @@
       ],
       "eventos": [
         {
-          "ancora": "A casa em que o algarismo está diz quanto ele vale.",
+          "ancora": "Lembra das figurinhas do Dedé?",
           "alvo": "ideia-da-parte-1",
           "mecanismo": "aparecer",
           "detalhe": "O desenho da ideia da parte 1, pequeno, ao lado da Helena."
         },
         {
-          "ancora": "A casa em que o algarismo está diz quanto ele vale.",
+          "ancora": "Lembra das figurinhas do Dedé?",
           "alvo": "helena",
           "pose": "apresentar",
           "expressao": "satisfeita"
@@ -8497,7 +8504,7 @@
           "pose": "pensar"
         },
         {
-          "ancora": "O dezoito tem um oito no fim. Ele ganha?",
+          "ancora": "O trezentos e dezoito tem um oito no fim. Ele ganha?",
           "alvo": "zappy",
           "pose": "falando"
         },
@@ -8513,43 +8520,61 @@
           "pose": "pensando"
         },
         {
-          "ancora": "Agora as dezenas: oito dezenas são mais que uma.",
+          "ancora": "Vamos para as dezenas.",
           "alvo": "dezenas",
           "mecanismo": "comparar",
           "detalhe": "As dezenas acendem; o 381 cresce um pouco."
         },
         {
-          "ancora": "E se eu juntar dez centenas?",
+          "ancora": "Agora, imagine um álbum inteiro com cem figurinhas.",
           "alvo": "casa-do-milhar",
           "mecanismo": "separar-juntar",
           "detalhe": "Dez placas de cem se juntam num bloco de mil; a quarta casa aparece à esquerda."
         },
         {
-          "ancora": "Em mil e quarenta, há um milhar e quatro dezenas.",
+          "ancora": "E se eu juntar mais quatro pacotes de dez?",
           "alvo": "quadro-de-casas",
           "mecanismo": "lugar-vazio",
           "detalhe": "O 1040 no quadro de quatro casas; os dois zeros piscam nas casas vazias."
         },
         {
-          "ancora": "E depois do cento e noventa e nove?",
+          "ancora": "Vamos ver outra troca.",
           "alvo": "quadro-de-casas",
           "mecanismo": "separar-juntar",
-          "detalhe": "No quadro, o 199 ganha uma peça solta; as dez soltas viram um pacote, e os dez pacotes viram uma caixa: 200."
+          "detalhe": "Dedé volta com a coleção. No quadro, o 199 ganha uma peça solta; as dez soltas viram um pacote, e os dez pacotes viram uma caixa: 200."
         },
         {
-          "ancora": "Agora é a sua vez, com o número duzentos e quarenta e três.",
+          "ancora": "No jogo, monte duzentos e quarenta e três.",
           "alvo": "palco-do-jogo",
           "mecanismo": "troca-estado",
-          "detalhe": "Fusão para o palco do jogo da aula 19: o quadro de casas vazio e as peças de cem, de dez e de um."
+          "detalhe": "Fusão para o palco do jogo da aula 19: quadro do jogo e dois toques no mais da centena."
         },
         {
-          "ancora": "Agora é a sua vez, com o número duzentos e quarenta e três.",
+          "ancora": "No jogo, monte duzentos e quarenta e três.",
           "alvo": "helena",
           "pose": "apresentar",
           "expressao": "curiosa"
         },
         {
-          "ancora": "Quantas peças de cada tipo você vai pôr?",
+          "ancora": "A barrinha azul vale dez e o quadradinho amarelo vale um.",
+          "alvo": "pecas",
+          "mecanismo": "aparecer",
+          "detalhe": "Sinalizar mais, menos e Conferir. Mostrar o formato das respostas sem escolher."
+        },
+        {
+          "ancora": "Na outra rodada, toque nos números do menor para o maior.",
+          "alvo": "ordem",
+          "mecanismo": "comparar",
+          "detalhe": "Mostrar os quatro cartões e a ordem começando em 325. Destacar onde conferir e retomar a ideia das trocas."
+        },
+        {
+          "ancora": "No desafio, o cubo roxo vale mil.",
+          "alvo": "milhar",
+          "mecanismo": "aparecer",
+          "detalhe": "Quadro de quatro casas. Mostrar o cubo do milhar. Deixar a composição para a criança."
+        },
+        {
+          "ancora": "Qual casa vai ficar vazia?",
           "alvo": "helena",
           "pose": "escuta",
           "expressao": "curiosa",
@@ -8563,9 +8588,9 @@
           }
         }
       ],
-      "terminaEm": "o quadro de casas do jogo vazio, com as peças de cem, de dez e de um fora dele",
+      "terminaEm": "o quadro de quatro casas do desafio e o zero das dezenas",
       "origem": "docs/aulas-interativas/explorador/matematica-olimpica/producao-flat2d/cenas.json",
-      "direcao": "o quadro de casas do jogo vazio, com as peças de cem, de dez e de um fora dele",
+      "direcao": "o quadro de quatro casas do desafio e o zero das dezenas",
       "locutor": "helena"
     },
     {
