@@ -65,6 +65,8 @@ export interface EditorActions<T extends EditableDocument = MoldaAsset> {
   setThumb(thumb: string | undefined): void
   undo(): void
   redo(): void
+  /** Só adia um autosave ainda na fila. Retomar ao cancelar a saída ou ao trocar de editor. */
+  holdPendingSave(): (() => void) | null
   flush(): Promise<void>
   dispose(): void
 }
@@ -121,6 +123,7 @@ export function createDocumentEditorStore<T extends EditableDocument>(
   let staged: { before: T; persist: T } | null = null
 
   let timer: ReturnType<typeof setTimeout> | null = null
+  let holding = false
   let inflight: Promise<void> | null = null
 
   const store = createStore<EditorState<T> & EditorActions<T>>((set, get) => {
@@ -133,6 +136,7 @@ export function createDocumentEditorStore<T extends EditableDocument>(
     }
 
     function schedule(): void {
+      if (holding) return
       if (timer) clearTimeout(timer)
       timer = setTimeout(() => {
         timer = null
@@ -300,6 +304,21 @@ export function createDocumentEditorStore<T extends EditableDocument>(
         apply(historyCurrent)
       },
 
+      holdPendingSave() {
+        if (!timer || inflight || holding || get().saveState !== 'dirty') return null
+        clearTimeout(timer)
+        timer = null
+        holding = true
+        let released = false
+        return () => {
+          if (released) return
+          released = true
+          if (!holding) return
+          holding = false
+          if (get().saveState === 'dirty') schedule()
+        }
+      },
+
       async flush() {
         if (timer) {
           clearTimeout(timer)
@@ -312,6 +331,7 @@ export function createDocumentEditorStore<T extends EditableDocument>(
       // trava o store: no StrictMode o React desmonta e remonta o editor com o
       // MESMO store, e um store travado deixaria o salvamento automático morto.
       dispose() {
+        holding = false
         if (timer) {
           clearTimeout(timer)
           timer = null

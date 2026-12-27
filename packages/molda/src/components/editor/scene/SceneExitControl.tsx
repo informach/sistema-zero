@@ -32,7 +32,14 @@ export function useSceneExit({
   const kids = usePecasDoKids()
   const faixa = useCreatorPresentation()?.band
   const session = useMemo(
-    () => ({ editor, onExit, active: false, serial: 0, busy: false }),
+    () => ({
+      editor,
+      onExit,
+      active: false,
+      serial: 0,
+      busy: false,
+      resume: null as (() => void) | null,
+    }),
     [editor, onExit],
   )
   const [state, setState] = useState<{
@@ -50,18 +57,24 @@ export function useSceneExit({
   useLayoutEffect(() => {
     session.active = true
     return () => {
+      session.resume?.()
+      session.resume = null
       session.active = false
       session.serial++
       session.busy = false
     }
   }, [session])
   function close() {
+    session.resume?.()
+    session.resume = null
     session.serial++
     session.busy = false
     setState({ session, open: false, pending: false, error: null })
   }
   async function saveAndLeave() {
     if (session.busy || !session.active) return
+    session.resume?.()
+    session.resume = null
     session.busy = true
     const serial = ++session.serial
     const owns = () => session.active && serial === session.serial
@@ -92,18 +105,31 @@ export function useSceneExit({
     }
   }
   const modelo = current.open && kids ? editor.getState().asset : null
-  const perguntar = modelo && current.error
+  const aguardando = Boolean(session.resume)
+  const perguntar = modelo && (current.error || aguardando)
   const frase = current.error ?? (current.pending ? copy.saving : copy.hint)
   const titulo = perguntar ? 'Quer guardar antes de sair?' : copy.title
   function descartar() {
-    if (!current.error || session.busy) return
+    if ((!current.error && !session.resume) || session.busy || !session.active) return
+    // Outra ação pode ter pedido a gravação enquanto a janela estava aberta.
+    if (session.resume && session.editor.getState().saveState !== 'dirty') {
+      void saveAndLeave()
+      return
+    }
+    session.resume = null
     session.serial++
     session.editor.getState().dispose()
     setState({ session, open: false, pending: false, error: null })
     session.onExit('discard')
   }
+  const sairSemGuardar = (
+    <Botao papel="tirar" icone={LogOut} onClick={descartar}>
+      {copy.discard}
+    </Botao>
+  )
   const acoes = (
     <>
+      {aguardando && faixa !== 'faisca' ? sairSemGuardar : null}
       <Botao
         papel={kids ? 'terminar' : 'seguir'}
         disabled={current.pending}
@@ -114,6 +140,7 @@ export function useSceneExit({
       <Botao papel="outro" icone={null} onClick={close}>
         {copy.stay}
       </Botao>
+      {aguardando && faixa === 'faisca' ? sairSemGuardar : null}
       {current.error ? (
         <>
           <Botao
@@ -126,14 +153,12 @@ export function useSceneExit({
           >
             {COPY.scene.backup}
           </Botao>
-          <Botao papel="tirar" icone={LogOut} onClick={descartar}>
-            {copy.discard}
-          </Botao>
+          {sairSemGuardar}
         </>
       ) : null}
     </>
   )
-  const dialog = !current.open ? null : modelo && current.error ? (
+  const dialog = !current.open ? null : modelo && perguntar ? (
     <Janela
       titulo={titulo}
       figuraEhZappy={false}
@@ -151,13 +176,13 @@ export function useSceneExit({
             ? 'Você mudou o seu modelo.'
             : `${modelo.name} tem mudanças que ainda não foram guardadas.`
       }
-      ouvir={<Dizer daCrianca frases={[titulo, frase]} />}
+      ouvir={<Dizer daCrianca frases={[titulo, current.error]} />}
       semX
-      alerta
+      alerta={Boolean(current.error)}
       onFechar={close}
       acoes={acoes}
     >
-      <p className="kz-apoio">{frase}</p>
+      {current.error ? <p className="kz-apoio">{current.error}</p> : null}
     </Janela>
   ) : (
     <JanelaDoZappy
@@ -168,7 +193,13 @@ export function useSceneExit({
       acoes={acoes}
     />
   )
-  return { leave: () => void saveAndLeave(), dialog }
+  function leave() {
+    if (!session.active || session.busy || session.resume) return
+    if (kids) session.resume = session.editor.getState().holdPendingSave()
+    if (session.resume) setState({ session, open: true, pending: false, error: null })
+    else void saveAndLeave()
+  }
+  return { leave, dialog }
 }
 
 /** Exiting cancels previews only after explicit consent, never merely opening the dialog. */
