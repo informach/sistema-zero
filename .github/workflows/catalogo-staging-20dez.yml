@@ -1,0 +1,113 @@
+name: Conferência das aulas e do player de staging
+on:
+  push:
+    branches: ['ops/catalogo-staging-20dez']
+    paths: ['.github/workflows/catalogo-staging-20dez.yml']
+permissions:
+  contents: read
+concurrency:
+  group: operacao-catalogo-staging-20dez
+  cancel-in-progress: false
+jobs:
+  catalogo:
+    if: github.actor_id == '25484941' && github.actor == github.triggering_actor && github.repository == 'informach/sistema-zero' && github.ref == 'refs/heads/ops/catalogo-staging-20dez' && github.run_attempt == 1 && github.event.before == '428e85512ab5d0bff4b51fa2b0e7eb869f26fc1f'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          ref: 4ab63416a63608aeb8e1f5579cc7eba1d00617d8
+          persist-credentials: false
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: '1.3.11'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - run: bun install --frozen-lockfile
+      - name: Conferir a formatação das alterações
+        id: style
+        continue-on-error: true
+        run: |
+          bunx biome ci --diagnostic-level=error --max-diagnostics=60 'packages/member-shell/src/components/activity-library/games/explorador/a1-chegou.tsx' 'packages/member-shell/tests/fixtures/faisca-aulas-a1-dom.fixture.tsx' 'packages/members/src/application/learning/learner-courses.service.ts' 'packages/members/src/application/learning/learner-legacy-recorded-access.service.ts' 'packages/members/src/application/learning/profile-course-coverage.ts' 'packages/members/src/application/learning/profile-recorded-license.ts' 'packages/members/src/domain/access-rights/access-facts.ts' 'packages/members/tests/unit/learner-legacy-recorded-access.test.ts' 'packages/familia/src/server/minha-familia.ts' 'packages/familia/src/server/family-children.ts' 'packages/community-kids/src/app/(app)/cursos/[slug]/page.tsx' 'packages/community-kids/src/app/(app)/cursos/[slug]/aulas/[lessonId]/page.tsx' 'packages/member-shell/src/components/lesson-blocks.tsx' 'packages/member-shell/src/components/lesson-sections.tsx' 'packages/member-shell/tests/faisca-game-lesson.test.tsx' 'packages/familia/src/server/child-bands.ts' 'packages/member-shell/src/components/lesson-interactive.tsx' 'packages/member-shell/src/components/lesson-editors.tsx' 'packages/member-shell/src/components/lesson-ui/blocks.tsx' 'packages/member-shell/src/components/learning-activity.tsx' 'packages/member-shell/tests/faisca-aulas-a1.test.ts'
+      - name: Conferir as práticas das aulas e a cobertura da assinatura
+        run: |
+          bun --no-env-file test ./packages/core/tests/construtor-conteudo-do-ano.test.ts ./packages/member-shell/tests/aula-con-ano.test.ts ./packages/core/tests/aulas-faisca-a1.test.ts ./packages/core/tests/explorador-conteudo-do-ano.test.ts ./packages/member-shell/tests/aula-exp-ano.test.ts ./packages/member-shell/tests/faisca-game-lesson.test.tsx ./packages/member-shell/tests/faisca-aulas-a1.test.ts ./packages/members/tests/unit/learner-legacy-recorded-access.test.ts ./packages/members/tests/unit/learner-courses.test.ts ./packages/members/tests/unit/learning-course-authorization.test.ts
+      - name: Preparar o Chromium
+        working-directory: packages/community-kids
+        run: bunx playwright install --with-deps chromium
+      - name: Conferir os dois tamanhos no navegador
+        working-directory: packages/community-kids
+        run: |
+          cat >> e2e-scenes/fixtures/faca-voce-client.tsx <<'ADAPTER'
+
+          import { LearningExecutionProvider } from '@sistemazero/member-shell/components/learning-execution-context'
+          function TestarRetomada() {
+            return <main data-sz-faixa={bandVisual(faixa)} className="sz-lesson-sections mx-auto max-w-5xl p-4">
+              <LearningExecutionProvider value={{
+                context: 'recorded',viewerId:'qa',scopeId:'aula2',progress:[],
+                saveProgress:async (blockId,input)=>({...input,blockId,attemptsCount:0,result:null,updatedAt:new Date().toISOString()}),
+                attempt:async (blockId,input)=>{
+                  const ids=JSON.parse(sessionStorage.getItem('envios')||'[]')
+                  ids.push(input.id)
+                  sessionStorage.setItem('envios',JSON.stringify(ids))
+                  if(ids.length===2||ids.length===3) throw {status:503,code:'LEARNING_IDENTITY_UNAVAILABLE',message:'Indisponível'}
+                  const result=evaluateLearningNoServidor(content,input.answers)
+                  const at=new Date().toISOString()
+                  return {attempt:{blockId,...input,result,createdAt:at},progress:{blockId,...input,result,updatedAt:at,attemptsCount:1,positionSeconds:null}}
+                }
+              }}>
+                <InteractiveLessonBlock block={{id:'faca-voce',kind:'interactive',sortOrder:0,blockRevision:'test1',content:publicInteractiveBlock(content)}}/>
+              </LearningExecutionProvider>
+            </main>
+          }
+          ADAPTER
+          sed -i 's|<FacaVoceFixture />|{params.has("retomar") ? <TestarRetomada /> : <FacaVoceFixture />}|' e2e-scenes/fixtures/faca-voce-client.tsx
+          cat > e2e-scenes/conferir-pedras.spec.ts <<'SPEC'
+          import { expect, test } from '@playwright/test'
+          for (const width of [390,1280]) {
+            test('Faísca aula 2 - as pedras são iguais em '+width, async ({browser}) => {
+              const page=await browser.newPage({viewport:{width,height:width===390?844:800},hasTouch:true})
+              const errors:string[]=[]
+              page.on('pageerror',e=>errors.push(e.name))
+              await page.goto('/faca-voce?manifesto=faisca/matematica-olimpica/2&retomar=1')
+              const cart=page.getByRole('button',{name:'Pedra no carrinho'})
+              const lake=page.getByRole('button',{name:'Pedra no lago'})
+              for(const n of [2,1,0]){
+                await expect(cart).toHaveCount(n)
+                await expect(lake).toHaveCount(6-n)
+                const all=page.locator('button[aria-label^="Pedra no "] svg path:first-of-type')
+                await expect(all).toHaveCount(6)
+                const fills=await all.evaluateAll(nodes=>nodes.map(node=>[node.getAttribute('fill'),node.getAttribute('stroke')]))
+                expect(fills).toEqual(Array(6).fill(['#a9b4c8','#6b7891']))
+                if(n)await cart.first().tap()
+              }
+              await expect(page.getByRole('button',{name:'6',exact:true})).toBeVisible()
+              await page.getByRole('button',{name:'6',exact:true}).tap()
+              await expect.poll(()=>page.evaluate(()=>JSON.parse(sessionStorage.getItem('envios')||'[]').length)).toBe(1)
+              await page.waitForTimeout(2000)
+              await lake.first().tap()
+              await expect(cart).toHaveCount(1)
+              await lake.first().tap()
+              const retry=page.getByRole('button',{name:'Tentar salvar novamente'})
+              await expect(retry).toBeVisible()
+              await page.reload()
+              await expect(retry).toBeVisible()
+              await expect(cart).toHaveCount(2)
+              await retry.tap()
+              await expect(page.getByRole('button',{name:'Agora outro caso'})).toBeVisible()
+              const ids=await page.evaluate(()=>JSON.parse(sessionStorage.getItem('envios')||'[]'))
+              expect(ids).toHaveLength(4)
+              expect(new Set(ids.slice(1)).size).toBe(1)
+              expect(ids[0]).not.toBe(ids[1])
+              expect(errors).toEqual([])
+              await page.close()
+            })
+          }
+          SPEC
+          bun run e2e:scenes 'conferir-pedras.spec.ts|explorador-(medidas|chance|horas|espelho|sucos|pistas).spec.ts'
+      - name: Validar tipos do player compartilhado
+        working-directory: packages/member-shell
+        run: node --max-old-space-size=9200 node_modules/typescript/bin/tsc --noEmit --pretty false
+      - if: steps.style.outcome == 'failure'
+        run: exit 1
