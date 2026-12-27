@@ -2,7 +2,7 @@ import { expect, test } from '@playwright/test'
 
 /**
  * As telas livres do Corre Dino e as três experiências novas (02/11/2026) abrem num navegador de
- * verdade: a tela livre aparece (`.sz-scene-prancha` da `Frame`), sem erro na página, e o Zappy fala.
+ * verdade: a tela livre e a ação de recomeçar aparecem sem erro na página.
  * O comportamento de cada tela é dos testes do member-shell; aqui é a montagem real.
  */
 const CASOS: [curso: string, bloco: string][] = [
@@ -45,8 +45,21 @@ for (const largura of [1366, 320]) {
       page.on('pageerror', (erro) => erros.push(erro.message))
       await page.setViewportSize({ width: largura, height: 844 })
       await page.goto(`/?course=${curso}&block=${bloco}&width=900`)
-      await expect(page.locator('.sz-scene-prancha')).toBeVisible()
-      await expect(page.getByRole('button', { name: 'Recomeçar experiência' })).toBeVisible()
+      if (curso === 'dino' && bloco === 'experiencia-gravidade') {
+        // A gravidade usa o experimento interativo do Kids, com leitura da altura do Dino.
+        const dino = page.getByRole('img', { name: /^O Dino a / })
+        await expect(dino).toBeVisible()
+        const gravidade = page.getByRole('group', { name: 'Gravidade' })
+        await gravidade.getByRole('button', { name: 'Desligada', exact: true }).click()
+        await expect(dino).toHaveAccessibleName(/Gravidade desligada/)
+        await page.getByRole('button', { name: 'Pular', exact: true }).click()
+        await expect(dino).toHaveAccessibleName(/^O Dino a [1-9]/)
+        await page.getByRole('button', { name: 'Recomeçar', exact: true }).click()
+        await expect(dino).toHaveAccessibleName(/^O Dino a 0 de altura/)
+      } else {
+        await expect(page.locator('.sz-scene-prancha')).toBeVisible()
+        await expect(page.getByRole('button', { name: 'Recomeçar experiência' })).toBeVisible()
+      }
       const medida = await page.evaluate(() => ({
         conteudo: document.documentElement.scrollWidth,
         janela: innerWidth,
