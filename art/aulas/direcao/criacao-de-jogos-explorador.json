@@ -6243,7 +6243,7 @@
       "clipe": "criacao-de-jogos-explorador-a03-p04",
       "aula": 3,
       "titulo": "A virada",
-      "duracaoEstimadaS": 106,
+      "duracaoEstimadaS": 118,
       "elenco": ["helena", "dede-crianca"],
       "cenario": "estudio-cena-viva",
       "objetos": [
@@ -6263,7 +6263,7 @@
           "transicao": "continuidade"
         },
         {
-          "ancora": "O nosso peixe já vai e volta.",
+          "ancora": "Lembra do Repetir? A gente pôs dois blocos Andar dentro dele. Olhe o peixe indo e voltando!",
           "plano": "proximo",
           "alvo": "peixe",
           "transicao": "continuidade"
@@ -6315,6 +6315,12 @@
           "transicao": "continuidade"
         },
         {
+          "ancora": "Vou testar. Repare no focinho do peixe quando ele voltar.",
+          "plano": "detalhe",
+          "alvo": "botao-rodar",
+          "transicao": "continuidade"
+        },
+        {
           "ancora": "Eu volto à gaveta roxa e toco em outro Virar.",
           "plano": "detalhe",
           "alvo": "gaveta-jeito",
@@ -6327,34 +6333,13 @@
           "transicao": "continuidade"
         },
         {
-          "ancora": "Vou apertar Rodar.",
+          "ancora": "Vou apertar Rodar de novo.",
           "plano": "detalhe",
           "alvo": "botao-rodar",
           "transicao": "continuidade"
         },
         {
-          "ancora": "Vai...",
-          "ocorrencia": 4,
-          "plano": "proximo",
-          "alvo": "peixe",
-          "transicao": "continuidade"
-        },
-        {
-          "ancora": "vira...",
-          "ocorrencia": 3,
-          "plano": "proximo",
-          "alvo": "peixe",
-          "transicao": "continuidade"
-        },
-        {
-          "ancora": "volta...",
-          "ocorrencia": 5,
-          "plano": "proximo",
-          "alvo": "peixe",
-          "transicao": "continuidade"
-        },
-        {
-          "ancora": "e vira!",
+          "ancora": "Vai, vira, volta e vira!",
           "plano": "proximo",
           "alvo": "peixe",
           "transicao": "continuidade"
@@ -6427,7 +6412,7 @@
           "pose": "aceno"
         },
         {
-          "ancora": "O nosso peixe já vai e volta.",
+          "ancora": "Lembra do Repetir? A gente pôs dois blocos Andar dentro dele. Olhe o peixe indo e voltando!",
           "alvo": "peixe",
           "mecanismo": "mover",
           "detalhe": "O Estúdio com o programa pronto. O peixe vai e volta.",
@@ -6502,6 +6487,26 @@
           "detalhe": "Os três blocos de dentro ganham um contorno, um de cada vez, na ordem em que são falados."
         },
         {
+          "ancora": "Vou testar. Repare no focinho do peixe quando ele voltar.",
+          "alvo": "helena",
+          "pose": "escuta",
+          "pausaS": 1.8,
+          "junto": true,
+          "espera": {
+            "apos": "fim-da-ancora",
+            "camara": "fixa",
+            "boca": "rest",
+            "revelar": false,
+            "somDeResposta": false
+          }
+        },
+        {
+          "ancora": "Vou testar. Repare no focinho do peixe quando ele voltar.",
+          "alvo": "botao-rodar",
+          "mecanismo": "contorno-progressivo",
+          "detalhe": "A mão toca em Rodar, o botão verde em cima do palco. Rodar. O peixe vira para voltar. Congele no fim da primeira volta, com o focinho para a esquerda. Tempo de ver: 1,8 s sem fala."
+        },
+        {
           "ancora": "Eu volto à gaveta roxa e toco em outro Virar.",
           "alvo": "gaveta-jeito",
           "mecanismo": "contorno-progressivo",
@@ -6528,10 +6533,10 @@
           "detalhe": "O dedo leva o segundo Virar e solta no fim, dentro do Repetir. Ele encaixa. Tempo de ver: 1,2 s sem fala."
         },
         {
-          "ancora": "Vou apertar Rodar.",
+          "ancora": "Vou apertar Rodar de novo.",
           "alvo": "helena",
           "pose": "escuta",
-          "pausaS": 0.5,
+          "pausaS": 0.25,
           "junto": true,
           "espera": {
             "apos": "fim-da-ancora",
@@ -6542,17 +6547,16 @@
           }
         },
         {
-          "ancora": "Vou apertar Rodar.",
+          "ancora": "Vou apertar Rodar de novo.",
           "alvo": "botao-rodar",
           "mecanismo": "contorno-progressivo",
-          "detalhe": "A mão toca em Rodar, o botão verde em cima do palco. O jogo liga. Tempo de ver: 0,5 s sem fala."
+          "detalhe": "A mão toca em Rodar, o botão verde em cima do palco. O jogo liga. Tempo de ver: 0,25 s sem fala."
         },
         {
-          "ancora": "Vai...",
-          "ocorrencia": 4,
+          "ancora": "Vai, vira, volta e vira!",
           "alvo": "helena",
           "pose": "escuta",
-          "pausaS": 0.5,
+          "pausaS": 1.8,
           "junto": true,
           "espera": {
             "apos": "fim-da-ancora",
@@ -6563,64 +6567,10 @@
           }
         },
         {
-          "ancora": "Vai...",
-          "ocorrencia": 4,
+          "ancora": "Vai, vira, volta e vira!",
           "alvo": "peixe",
           "mecanismo": "mover",
-          "detalhe": "O peixe anda para a direita. Tempo de ver: 0,5 s sem fala.",
-          "manterOrigemVisivel": true
-        },
-        {
-          "ancora": "vira...",
-          "ocorrencia": 3,
-          "alvo": "helena",
-          "pose": "escuta",
-          "pausaS": 0.5,
-          "junto": true,
-          "espera": {
-            "apos": "fim-da-ancora",
-            "camara": "fixa",
-            "boca": "rest",
-            "revelar": false,
-            "somDeResposta": false
-          }
-        },
-        {
-          "ancora": "vira...",
-          "ocorrencia": 3,
-          "alvo": "peixe",
-          "mecanismo": "mover",
-          "detalhe": "O peixe se vira para a esquerda. Tempo de ver: 0,5 s sem fala.",
-          "manterOrigemVisivel": true
-        },
-        {
-          "ancora": "volta...",
-          "ocorrencia": 5,
-          "alvo": "helena",
-          "pose": "escuta",
-          "pausaS": 0.5,
-          "junto": true,
-          "espera": {
-            "apos": "fim-da-ancora",
-            "camara": "fixa",
-            "boca": "rest",
-            "revelar": false,
-            "somDeResposta": false
-          }
-        },
-        {
-          "ancora": "volta...",
-          "ocorrencia": 5,
-          "alvo": "peixe",
-          "mecanismo": "mover",
-          "detalhe": "O peixe anda para a esquerda, de frente. Tempo de ver: 0,5 s sem fala.",
-          "manterOrigemVisivel": true
-        },
-        {
-          "ancora": "e vira!",
-          "alvo": "peixe",
-          "mecanismo": "mover",
-          "detalhe": "O peixe se vira para a direita e recomeça.",
+          "detalhe": "O peixe nada, vira, volta de frente, vira outra vez e repete a sequência. Tempo de ver: 1,8 s sem fala.",
           "manterOrigemVisivel": true
         },
         {
@@ -6731,7 +6681,7 @@
           "ancora": "O peixe se vira antes de voltar?",
           "alvo": "peixe",
           "mecanismo": "contorno-progressivo",
-          "detalhe": "O peixe virado para a esquerda, no meio da volta. Tempo de ver: 1,5 s sem fala."
+          "detalhe": "Em câmera lenta, o focinho vira para a esquerda antes da volta. Tempo de ver: 1,5 s sem fala."
         },
         {
           "ancora": "Toque em Verificar projeto.",
@@ -6749,7 +6699,7 @@
       "clipe": "criacao-de-jogos-explorador-a03-p05",
       "aula": 3,
       "titulo": "A música do final",
-      "duracaoEstimadaS": 112,
+      "duracaoEstimadaS": 114,
       "elenco": ["helena"],
       "cenario": "estudio-cena-viva",
       "objetos": [
@@ -6805,7 +6755,7 @@
           "transicao": "continuidade"
         },
         {
-          "ancora": "Eu vou escolher o azul. No seu jogo, você escolhe a cor que achar mais bonita!",
+          "ancora": "Vou escolher o azul. Ouça como os dois sons ficam diferentes!",
           "plano": "detalhe",
           "alvo": "menu-de-notas",
           "transicao": "continuidade"
@@ -6822,7 +6772,7 @@
           "transicao": "continuidade"
         },
         {
-          "ancora": "Uma vez só! O que está dentro do Repetir acontece de novo. O que está fora acontece uma vez.",
+          "ancora": "Uma vez só! O que está dentro do Repetir acontece de novo. Os sinos vêm depois do Repetir. Por isso a gente só ouve a música no fim.",
           "plano": "detalhe",
           "alvo": "mesa",
           "transicao": "continuidade"
@@ -6947,10 +6897,24 @@
           "detalhe": "A mão toca no segundo sino. O menu abre, e cada sino ganha um contorno quando é falado."
         },
         {
-          "ancora": "Eu vou escolher o azul. No seu jogo, você escolhe a cor que achar mais bonita!",
+          "ancora": "Vou escolher o azul. Ouça como os dois sons ficam diferentes!",
+          "alvo": "helena",
+          "pose": "escuta",
+          "pausaS": 1.1,
+          "junto": true,
+          "espera": {
+            "apos": "fim-da-ancora",
+            "camara": "fixa",
+            "boca": "rest",
+            "revelar": false,
+            "somDeResposta": false
+          }
+        },
+        {
+          "ancora": "Vou escolher o azul. Ouça como os dois sons ficam diferentes!",
           "alvo": "menu-de-notas",
           "mecanismo": "contorno-progressivo",
-          "detalhe": "A mão toca no sino azul. O menu fecha, e o bloco mostra o sino azul."
+          "detalhe": "A mão toca no sino azul. O menu fecha. O destaque passa do sino vermelho para o azul e escutamos as notas. Tempo de ver: 1,1 s sem fala."
         },
         {
           "ancora": "Os sinos ficaram do lado de fora do Repetir. Quantas vezes a música vai tocar?",
@@ -6986,7 +6950,7 @@
           "detalhe": "A mão toca em Rodar, o botão verde em cima do palco. O peixe vai e volta duas vezes. No fim, os dois sinos tocam. Tempo de ver: 5 s sem fala."
         },
         {
-          "ancora": "Uma vez só! O que está dentro do Repetir acontece de novo. O que está fora acontece uma vez.",
+          "ancora": "Uma vez só! O que está dentro do Repetir acontece de novo. Os sinos vêm depois do Repetir. Por isso a gente só ouve a música no fim.",
           "alvo": "helena",
           "pose": "escuta",
           "pausaS": 1.2,
@@ -7000,7 +6964,7 @@
           }
         },
         {
-          "ancora": "Uma vez só! O que está dentro do Repetir acontece de novo. O que está fora acontece uma vez.",
+          "ancora": "Uma vez só! O que está dentro do Repetir acontece de novo. Os sinos vêm depois do Repetir. Por isso a gente só ouve a música no fim.",
           "alvo": "mesa",
           "mecanismo": "contorno-progressivo",
           "detalhe": "Os blocos de dentro ganham um contorno e, depois, os dois sinos de fora. Tempo de ver: 1,2 s sem fala."
@@ -7045,7 +7009,7 @@
           "ancora": "Escolha outra cor: pode ser o azul, como o meu, ou o amarelo.",
           "alvo": "helena",
           "pose": "escuta",
-          "pausaS": 2.5,
+          "pausaS": 0.9,
           "junto": true,
           "espera": {
             "apos": "fim-da-ancora",
@@ -7059,7 +7023,7 @@
           "ancora": "Escolha outra cor: pode ser o azul, como o meu, ou o amarelo.",
           "alvo": "menu-de-notas",
           "mecanismo": "contorno-progressivo",
-          "detalhe": "A mão toca no azul, e o bloco muda. O amarelo aparece por um instante, sem a mão. Tempo de ver: 2,5 s sem fala."
+          "detalhe": "A mão toca no azul, e o bloco muda. As duas opções acendem antes da escolha. Tempo de ver: 0,9 s sem fala."
         },
         {
           "ancora": "Aperte Rodar, o botão verde, e escute.",
@@ -7117,14 +7081,17 @@
       "clipe": "criacao-de-jogos-explorador-a03-p06",
       "aula": 3,
       "titulo": "O nado do seu jeito",
-      "duracaoEstimadaS": 100,
-      "elenco": ["helena", "dede-crianca", "debinha-crianca"],
+      "duracaoEstimadaS": 125,
+      "elenco": ["helena"],
       "cenario": "estudio-cena-viva",
       "objetos": [
         "peixe",
         "numero-do-repetir",
         "botao-rodar",
         "mesa",
+        "gaveta-jeito",
+        "menu-de-poses",
+        "bloco-trocar-pose",
         "botao-enviar",
         "janela-do-envio",
         "pergunta-do-envio",
@@ -7133,7 +7100,7 @@
       ],
       "planos": [
         {
-          "ancora": "O seu peixe vai, vira, volta e toca uma música!",
+          "ancora": "O seu peixe vai, vira, volta e vira de novo. E a música só toca no fim!",
           "plano": "proximo",
           "alvo": "peixe",
           "transicao": "continuidade"
@@ -7168,9 +7135,39 @@
           "transicao": "continuidade"
         },
         {
-          "ancora": "No seu jogo, você escolhe o que mudar: o número do Repetir, as casas do Andar ou a cor dos sinos.",
+          "ancora": "No seu jogo, você escolhe o que mudar: quantas voltas ele dá, quantas casas ele anda ou a cor de um sino.",
           "plano": "detalhe",
           "alvo": "mesa",
+          "transicao": "continuidade"
+        },
+        {
+          "ancora": "Na gaveta roxa, a da carinha, eu toco no Trocar pose.",
+          "plano": "detalhe",
+          "alvo": "gaveta-jeito",
+          "transicao": "continuidade"
+        },
+        {
+          "ancora": "Toco no peixinho do bloco e escolho o segundo desenho. Veja a cauda!",
+          "plano": "detalhe",
+          "alvo": "menu-de-poses",
+          "transicao": "continuidade"
+        },
+        {
+          "ancora": "Levo esse bloco para baixo do primeiro Andar.",
+          "plano": "detalhe",
+          "alvo": "bloco-trocar-pose",
+          "transicao": "continuidade"
+        },
+        {
+          "ancora": "Pego outro Trocar pose na gaveta roxa. Deixo o primeiro desenho e levo o bloco para baixo do segundo Andar.",
+          "plano": "detalhe",
+          "alvo": "bloco-trocar-pose",
+          "transicao": "continuidade"
+        },
+        {
+          "ancora": "Olhe a cauda quando o peixe vira!",
+          "plano": "detalhe",
+          "alvo": "botao-rodar",
           "transicao": "continuidade"
         },
         {
@@ -7223,7 +7220,7 @@
       ],
       "eventos": [
         {
-          "ancora": "O seu peixe vai, vira, volta e toca uma música!",
+          "ancora": "O seu peixe vai, vira, volta e vira de novo. E a música só toca no fim!",
           "alvo": "peixe",
           "mecanismo": "mover",
           "detalhe": "O Estúdio com o jogo inteiro. O peixe nada e toca os sinos.",
@@ -7239,7 +7236,7 @@
           "ancora": "Eu toco nele e escolho o três.",
           "alvo": "helena",
           "pose": "escuta",
-          "pausaS": 2.5,
+          "pausaS": 0.7,
           "junto": true,
           "espera": {
             "apos": "fim-da-ancora",
@@ -7253,7 +7250,7 @@
           "ancora": "Eu toco nele e escolho o três.",
           "alvo": "numero-do-repetir",
           "mecanismo": "contorno-progressivo",
-          "detalhe": "A mão toca no número. O menu abre, ela toca no 3, e o bloco mostra o 3. Tempo de ver: 2,5 s sem fala."
+          "detalhe": "A mão toca no número. O menu abre, ela toca no 3, e o bloco mostra o 3. Tempo de ver: 0,7 s sem fala."
         },
         {
           "ancora": "Com o três, o que vai mudar no nado?",
@@ -7296,10 +7293,10 @@
           "manterOrigemVisivel": true
         },
         {
-          "ancora": "No seu jogo, você escolhe o que mudar: o número do Repetir, as casas do Andar ou a cor dos sinos.",
+          "ancora": "No seu jogo, você escolhe o que mudar: quantas voltas ele dá, quantas casas ele anda ou a cor de um sino.",
           "alvo": "helena",
           "pose": "escuta",
-          "pausaS": 2.5,
+          "pausaS": 0.7,
           "junto": true,
           "espera": {
             "apos": "fim-da-ancora",
@@ -7310,16 +7307,60 @@
           }
         },
         {
-          "ancora": "No seu jogo, você escolhe o que mudar: o número do Repetir, as casas do Andar ou a cor dos sinos.",
+          "ancora": "No seu jogo, você escolhe o que mudar: quantas voltas ele dá, quantas casas ele anda ou a cor de um sino.",
           "alvo": "mesa",
           "mecanismo": "contorno-progressivo",
-          "detalhe": "O número do Repetir, o número do Andar e os sinos ganham um contorno, um de cada vez. Ninguém toca neles. Tempo de ver: 2,5 s sem fala."
+          "detalhe": "O número do Repetir, o número do Andar e os sinos ganham um contorno, um de cada vez. Ninguém toca neles. Tempo de ver: 0,7 s sem fala."
+        },
+        {
+          "ancora": "Na gaveta roxa, a da carinha, eu toco no Trocar pose.",
+          "alvo": "gaveta-jeito",
+          "mecanismo": "contorno-progressivo",
+          "detalhe": "A mão toca na gaveta roxa, Jeito, na coluna da esquerda. A figura dela (carinha) ganha um contorno, e a gaveta abre e mostra os blocos."
+        },
+        {
+          "ancora": "Toco no peixinho do bloco e escolho o segundo desenho. Veja a cauda!",
+          "alvo": "menu-de-poses",
+          "mecanismo": "contorno-progressivo",
+          "detalhe": "A mão toca no peixe e compara as duas poses antes de escolher a segunda."
+        },
+        {
+          "ancora": "Levo esse bloco para baixo do primeiro Andar.",
+          "alvo": "bloco-trocar-pose",
+          "mecanismo": "contorno-progressivo",
+          "detalhe": "A mão arrasta o bloco e solta entre o primeiro Andar e o Virar."
+        },
+        {
+          "ancora": "Pego outro Trocar pose na gaveta roxa. Deixo o primeiro desenho e levo o bloco para baixo do segundo Andar.",
+          "alvo": "bloco-trocar-pose",
+          "mecanismo": "contorno-progressivo",
+          "detalhe": "A mão pega outro bloco e o arrasta para depois do segundo Andar."
+        },
+        {
+          "ancora": "Olhe a cauda quando o peixe vira!",
+          "alvo": "helena",
+          "pose": "escuta",
+          "pausaS": 5.5,
+          "junto": true,
+          "espera": {
+            "apos": "fim-da-ancora",
+            "camara": "fixa",
+            "boca": "rest",
+            "revelar": false,
+            "somDeResposta": false
+          }
+        },
+        {
+          "ancora": "Olhe a cauda quando o peixe vira!",
+          "alvo": "botao-rodar",
+          "mecanismo": "contorno-progressivo",
+          "detalhe": "A mão toca em Rodar, o botão verde em cima do palco. O palco bem de perto. A cada virada, o peixe muda de pose. Tempo de ver: 5,5 s sem fala."
         },
         {
           "ancora": "Agora é a sua vez!",
           "alvo": "mesa",
           "mecanismo": "contorno-progressivo",
-          "detalhe": "O número do Repetir volta para o 2."
+          "detalhe": "A mesa volta ao começo da parte, sem os dois Trocar pose e com o número 2."
         },
         {
           "ancora": "Escolha o que você quer mudar.",
@@ -7403,21 +7444,11 @@
           "ancora": "Este nado quem criou foi você!",
           "alvo": "helena",
           "pose": "comemorar"
-        },
-        {
-          "ancora": "Este nado quem criou foi você!",
-          "alvo": "dede-crianca",
-          "pose": "comemorar"
-        },
-        {
-          "ancora": "Este nado quem criou foi você!",
-          "alvo": "debinha-crianca",
-          "pose": "comemorar"
         }
       ],
-      "terminaEm": "a Helena, o Dedé e a Debinha comemorando, de frente para a câmera",
+      "terminaEm": "Helena comemora de frente para a câmera",
       "origem": "docs/aulas-interativas/explorador/criacao-de-jogos/producao-flat2d/cenas.json",
-      "direcao": "a Helena, o Dedé e a Debinha comemorando, de frente para a câmera",
+      "direcao": "Helena comemora de frente para a câmera",
       "locutor": "helena"
     },
     {

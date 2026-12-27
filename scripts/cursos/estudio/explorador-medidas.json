@@ -281,6 +281,21 @@
     "o-peixe-vai-e-volta-item-vezes-1": [349.0, 312.0, 88, 88],
     "o-peixe-vai-e-volta-item-vezes-2": [447.0, 312.0, 88, 88],
     "o-peixe-vai-e-volta-item-vezes-3": [545.0, 312.0, 88, 88],
-    "o-peixe-vai-e-volta-bloco-mais-1-sz-cv-repetir": [202.0, 205.87, 299.02, 452.8]
+    "o-peixe-vai-e-volta-bloco-mais-1-sz-cv-repetir": [202.0, 205.87, 299.02, 452.8],
+    "o-peixe-vai-e-volta-pega-pose-8": [175.4, 89.57, 279.45, 94.3],
+    "o-peixe-vai-e-volta-bloco-pose-8-sz-cv-desenho": [202.0, 774.47, 286.05, 96.3],
+    "o-peixe-vai-e-volta-campo-pose": [381.25, 784.67, 96.6, 66.7],
+    "o-peixe-vai-e-volta-menu-pose": [322.0, 652.0, 214, 116],
+    "o-peixe-vai-e-volta-item-pose-0": [336.0, 666.0, 88, 88],
+    "o-peixe-vai-e-volta-item-pose-1": [434.0, 666.0, 88, 88],
+    "o-peixe-vai-e-volta-origem-cauda-8": [203.0, 775.47, 284.05, 94.3],
+    "o-peixe-vai-e-volta-repetir-muda": [203.0, 163.67, 396.78, 706.1],
+    "o-peixe-vai-e-volta-numero-muda": [394.22, 172.88, 96.6, 66.7],
+    "o-peixe-vai-e-volta-bloco-cauda-8-sz-cv-desenho": [220.4, 332.87, 286.05, 96.3],
+    "o-peixe-vai-e-volta-pega-pose-9": [175.4, 89.57, 279.45, 94.3],
+    "o-peixe-vai-e-volta-origem-pose-9": [203.0, 775.47, 284.05, 94.3],
+    "o-peixe-vai-e-volta-repetir-alterna": [203.0, 78.57, 396.78, 791.2],
+    "o-peixe-vai-e-volta-numero-alterna": [394.22, 87.77, 96.6, 66.7],
+    "o-peixe-vai-e-volta-bloco-pose-9-sz-cv-desenho": [220.4, 492.72, 286.05, 96.3]
   }
 }

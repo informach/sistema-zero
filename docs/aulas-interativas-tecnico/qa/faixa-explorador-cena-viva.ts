@@ -307,9 +307,13 @@ const PEIXE = {
   ),
   musica: bloco(
     'musica-do-fim',
-    'A música toca depois do Repetir.',
-    'As notas moram na gaveta rosa, a da música. O bloco é o Tocar. Elas ficam embaixo do Repetir, do lado de fora.',
-    { blockType: REPETIR, withinBlock: COMECAR, beforeBlock: 'sz_cv_nota' },
+    'Os dois sinos tocam depois do Repetir.',
+    'Deixe os dois Tocar embaixo do Repetir, do lado de fora. Se faltar um, abra a gaveta rosa e toque no Tocar.',
+    {
+      blockType: REPETIR,
+      withinBlock: COMECAR,
+      beforePattern: { blockType: 'sz_cv_nota', beforeBlock: 'sz_cv_nota' },
+    },
   ),
   duasNotas: naBandeira(
     'duas-notas',

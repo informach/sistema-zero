@@ -460,6 +460,12 @@ describe('a conferência olha o que acontece no jogo', () => {
       '\neu.nota("do");\neu.nota("sol");$1',
     )
     expect(falta(slug, 4, musicaDentro)).toBe('musica-do-fim')
+    const umDentro = trocar(
+      gabarito(slug, 4),
+      /(\s+\}\);)\s+eu\.nota\("do"\);/,
+      '\neu.nota("do");$1',
+    )
+    expect(falta(slug, 4, umDentro)).toBe('musica-do-fim')
   })
 
   test('foguete: o Andar fora do Se não vale, e a ordem dos programas é livre', () => {

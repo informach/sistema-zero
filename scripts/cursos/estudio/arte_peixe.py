@@ -18,6 +18,7 @@ def gerar():
         ('vira', 155, 75),
         ('nota', 303, 85),
         ('sino', 130, 66),
+        ('pose', 284, 86),
     ]:
         A.grava(
             'peixe-foco-' + nome,
