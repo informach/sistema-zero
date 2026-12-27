@@ -35,6 +35,12 @@ DESCRICOES={
 }
 
 
+# A trilha leva só a matéria: a faixa tem campo próprio. A de adultos não tem faixa, então diz para quem é.
+def nome_da_trilha(perfil):
+    publico = {'realizador-responsaveis': 'Pais e responsáveis', 'realizador-educadores': 'Professores e educadores'}.get(perfil)
+    return 'Educação Financeira' + (f' · {publico}' if publico else '')
+
+
 def nome_do_curso(c, band):
     return c['name'].split(': ' if band in AGES else ' • ', 1)[1]
 
@@ -390,7 +396,7 @@ def generate():
     for c in catalog['courses']:
         items=[dict(kind='course',slug=c['slug'])]+[dict(kind='library',slug=x['slug']) for x in catalog['libraries'] if x['profile']==c['profile']]
         audience='adult' if c['learner']=='parents' else c['audience']
-        catalog['tracks'].append(dict(key='educacao-financeira-'+c['profile'],profile=c['profile'],title='Educação Financeira' if c['ageBand'] else c['title'],audience=audience,ageBand=c['ageBand'],items=items))
+        catalog['tracks'].append(dict(key='educacao-financeira-'+c['profile'],profile=c['profile'],title=nome_da_trilha(c['profile']),audience=audience,ageBand=c['ageBand'],items=items))
     save(COMMON/'_producao/catalogo-nativo.json',catalog)
     print('Contratos nativos:',len(catalog['courses']),'cursos,',len(catalog['libraries']),'bibliotecas,',len(catalog['tracks']),'trilhas.')
 

@@ -3189,7 +3189,7 @@
     {
       "key": "educacao-financeira-realizador-responsaveis",
       "profile": "realizador-responsaveis",
-      "title": "Acompanhar a aprendizagem financeira",
+      "title": "Educação Financeira · Pais e responsáveis",
       "audience": "adult",
       "ageBand": null,
       "items": [
@@ -3214,7 +3214,7 @@
     {
       "key": "educacao-financeira-realizador-educadores",
       "profile": "realizador-educadores",
-      "title": "Ensinar educação financeira",
+      "title": "Educação Financeira · Professores e educadores",
       "audience": "adult",
       "ageBand": null,
       "items": [

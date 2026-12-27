@@ -320,7 +320,8 @@ precisa da versão da plataforma de 23/12/2026 no ambiente antes da importação
    - Abrir a trilha Criação de Jogos da faixa Faísca. Se ela não existir: **Nova trilha**, com
      Aplicativo Kids, Área Criação de Jogos e Faixa Faísca, e o nome, a frase e o "Nesta trilha você
      vai" do `trilha.json`. O nome da trilha é só a matéria ("Matemática", "Educação Financeira"): a
-     faixa é um campo da trilha e já aparece na tela (decisão de 27/12/2026).
+     faixa é um campo da trilha e já aparece na tela (decisão de 27/12/2026). A trilha de adultos não tem
+     faixa, então o nome diz para quem ela é: "Educação Financeira · Pais e responsáveis".
    - **Acrescentar curso** na ordem do arquivo; **Subir** e **Descer** acertam a ordem.
    - O item 1 da proposta, "Meu primeiro desenho no Pinta" (`jornada-faisca-extra-2`), entra antes
      dos 7, à mão, depois de receber a faixa Faísca no painel dele.
