@@ -71,6 +71,11 @@ test('cada botão do mapa abre a janela dele, com título, e ela avisa quando fe
     for (const acao of acoes) {
       const { janela, chamadas, raiz, sair } = await abrir(tier, acao)
       const onde = `${tier} ${acao}`
+      // A moldura aplica o tamanho por meio de um MutationObserver.
+      await new Promise((pronto) => setTimeout(pronto, 5))
+      const tamanho = /^(projects|goalsR|routeR)/.test(acao) ? 'inteira' : 'larga'
+      if (!janela.classList.contains(`kz-janela--${tamanho}`))
+        falhas.push(`${onde}: esperava janela ${tamanho}, recebeu ${janela.className}`)
       if (!janela.open) falhas.push(`${onde}: não abriu`)
       if (!janela.querySelector('h2')?.textContent?.trim()) falhas.push(`${onde}: sem título`)
       if (!raiz.querySelector('#play')?.hasAttribute('hidden'))
@@ -89,8 +94,30 @@ test('só o Realizador apaga os dados, nos três níveis', async () => {
   for (const tier of Object.keys(JANELAS) as (keyof typeof JANELAS)[]) {
     const acao = JANELAS[tier].find((a) => a.startsWith('notes'))
     if (!acao) continue
+    const chave = chaveDoRegistro(tier, 'materia.biblioteca')
+    if (chave)
+      sessionStorage.setItem(
+        chave,
+        JSON.stringify({
+          notes: { '1-0': { text: 'Minha anotação', tests: [] } },
+          entries: { '1-0': { text: 'Minha anotação', tests: [] } },
+        }),
+      )
     const { janela, sair } = await abrir(tier, acao)
-    if (janela.querySelector('[data-do^="clear"]')) achados.push(tier)
+    const apagar = janela.querySelector<HTMLButtonElement>('[data-do^="clear"]')
+    if (apagar) {
+      achados.push(tier)
+      await new Promise((pronto) => setTimeout(pronto, 5))
+      if (!chave) throw new Error('Sem chave para os registros')
+      apagar.click()
+      await new Promise((pronto) => setTimeout(pronto, 5))
+      expect(janela.classList.contains('confirmacaoMapa')).toBe(true)
+      expect(janela.querySelector('.kz-botao--tirar')?.textContent).toContain('Apagar dados')
+      janela.querySelector<HTMLButtonElement>('.kz-botao--seguir')?.click()
+      await new Promise((pronto) => setTimeout(pronto, 5))
+      expect(janela.classList.contains('listaMapa')).toBe(true)
+      expect(sessionStorage.getItem(chave)).toContain('Minha anotação')
+    }
     sair()
   }
   expect(achados).toEqual(['realizador', 'realizador-intermediario', 'realizador-avancado'])

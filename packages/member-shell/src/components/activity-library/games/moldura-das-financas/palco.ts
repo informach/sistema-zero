@@ -106,6 +106,19 @@ export const TELA_DAS_FINANCAS = `
   flex-direction: column;
   gap: calc(var(--fx-vao) * 0.6);
   min-width: 0;
+  /* A contenção não pode reduzir o texto da confirmação a uma coluna de uma palavra. */
+  width: 100%;
+}
+.painelMapa .vSteps { gap: calc(var(--fx-vao) * 0.4); flex-wrap: wrap; }
+.painelMapa .vSteps button { flex: none; }
+.painelMapa .vSteps button[aria-pressed="true"] {
+  color: white;
+  background: var(--sz-action);
+  border-color: var(--sz-action);
+  box-shadow: 0 3px var(--sz-action-step);
+}
+@container kz-jogo (max-width: 480px) {
+  .painelMapa .vSteps button { flex: 1 1 5em; overflow-wrap: anywhere; }
 }
 .kz-janela__miolo > .kz-ouvir { align-self: flex-start; }
 .palavra { display: flex; flex-direction: column; gap: 0.35em; }
