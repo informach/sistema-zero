@@ -41,11 +41,10 @@ A publicação foi expressamente autorizada pela titular e usa a política de ho
 
 Depois, executar `cadastrar-staging.ts audit`, `registrar-cadastro.py` e `conferir-publicacao-staging.py`. O último requer a sessão real do Admin em Chrome/CDP. Vídeos planejados continuam pendentes e não são tratados como aulas gravadas. O estado atual está no [relatório de publicação](../pesquisa/PUBLICACAO-STAGING.md).
 
-## Apostilas trocadas em 27/12/2026
+## Apostilas e atividades trocadas em 27/12/2026
 
-A apostila (PDF e Word) da aula 1 foi trocada pela atual em sete cursos: Construtor, Inventor, Arquiteto, Visionário, Realizador, pais e professores. Só os dois anexos mudaram na aula publicada; o rascunho, com os vídeos ainda planejados, voltou a ser o de antes, com os anexos novos.
+Na aula 1, a apostila (PDF e Word) foi trocada pela atual em sete cursos: Construtor, Inventor, Arquiteto, Visionário, Realizador, pais e professores. O caderno de atividades (PDF e Word) foi trocado pelo atual nos cinco cursos de alunos, do Construtor ao Realizador. Só os anexos mudaram na aula publicada; o rascunho, com os vídeos ainda planejados, voltou a ser o de antes, com os anexos novos.
 
-- **Como trocar de novo:** o rascunho destas aulas tem vídeo planejado e não passa na publicação. Traga o publicado para o rascunho, troque os dois anexos mantendo o `id` e o rótulo, publique e devolva o rascunho guardado (`structure`, `block`, `planned-videos` e `attachments`).
-- **Faísca:** sem apostila na aula, como na regra da faixa.
-- **Explorador:** a aula 1 ainda tem a apostila antiga. A nova é para a área dos pais e não vai na aula.
-- **Atividades (PDF e Word):** seguem os arquivos antigos na aula 1.
+- **Como trocar de novo:** o rascunho destas aulas tem vídeo planejado e não passa na publicação. Traga o publicado para o rascunho, troque os anexos mantendo o `id` e o rótulo, publique e devolva o rascunho guardado (`structure`, `block`, `planned-videos` e `attachments`).
+- **Faísca e Explorador:** sem apostila e sem atividades na aula. A apostila das duas faixas é para a área dos pais. O bloco de apoios do Explorador saiu da aula 1.
+- **Antes de enviar o caderno de atividades:** rode `bun gerar.ts` em `caderno-de-desafios/` e compare com o PDF. Pergunta de jogo que muda depois da impressão deixa o caderno antigo.
