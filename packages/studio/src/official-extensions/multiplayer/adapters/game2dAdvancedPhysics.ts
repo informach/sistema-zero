@@ -167,6 +167,7 @@ export const CAMPAIGN_KERNEL_DIFFERENCES: readonly string[] = [
   'Na aventura da partida não há vidas: o herói pequeno que encosta nos espinhos, cai da fase ou fica sem tempo volta ao ponto de retorno dele, com a velocidade que tinha.',
   'Espinhos, queda, tempo da fase, moedas, blocos e poder são lidos pelas regras a cada tick (30 Hz); a campanha lê a cada passo (60 Hz), então o efeito pode sair um passo depois.',
   'Os heróis da partida passam uns pelos outros (na campanha há um herói só).',
+  'Cima e baixo apertados juntos: na campanha o herói para na escada e na água; na partida o eixo vertical vale zero e a gravidade age.',
 ]
 
 /** Unidades e eixos do Jogo 2D Avançado: 16 px por unidade, y para baixo, origem no centro. */

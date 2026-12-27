@@ -16,6 +16,13 @@ export const CAMPAIGN_PRIZE_DEFINITION = 'aventura-premio'
 export const CAMPAIGN_BRICK_DEFINITION = 'aventura-tijolo'
 /** O poder: o cogumelo deixa o herói forte, a estrela, invencível. */
 export const CAMPAIGN_POWER_DEFINITION = 'aventura-poder'
+/** Os gatilhos da fase (uma definição por tamanho: `aventura-gatilho-1`, …). */
+export const CAMPAIGN_TRIGGER_DEFINITION = 'aventura-gatilho'
+export const CAMPAIGN_TRIGGER_FIRED = 'disparado'
+/** A posição do gatilho na lista de todos os gatilhos das fases, na ordem do projeto (de 1). */
+export const CAMPAIGN_TRIGGER_NUMBER = 'numero'
+/** O número do último gatilho disparado: cada mudança chega às telas, que avisam o projeto. */
+export const CAMPAIGN_TRIGGERS_GLOBAL = 'aventura-gatilhos'
 export const CAMPAIGN_COINS_GLOBAL = 'aventura-moedas'
 export const CAMPAIGN_GEMS_GLOBAL = 'aventura-gemas'
 /** O herói volta aqui (o começo da fase ou o último ponto de retorno que ele tocou). */
@@ -77,11 +84,13 @@ export function campaignStageOfX(x: number): number {
 
 /**
  * As definições que a aventura cria e a tela não desenha como réplica: o chão, os espinhos, a
- * água, a escada, a plataforma de passar por baixo e os blocos são do cenário da fase.
+ * água, a escada, a plataforma de passar por baixo e os blocos são do cenário da fase; os gatilhos
+ * não aparecem.
  */
 export function isCampaignScenery(definitionId: string): boolean {
   return (
     definitionId.startsWith('map-') ||
+    definitionId.startsWith(`${CAMPAIGN_TRIGGER_DEFINITION}-`) ||
     Object.values(CAMPAIGN_ZONE_PREFIXES).some((prefix) => definitionId.startsWith(prefix)) ||
     definitionId in CAMPAIGN_TILE_BLOCKS
   )

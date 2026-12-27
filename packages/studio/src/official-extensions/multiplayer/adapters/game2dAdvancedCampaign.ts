@@ -33,9 +33,13 @@
  *   a partida. A saída secreta e o portal levam à fase secreta (`secretStage`), como na campanha.
  * - PLACA: só de desenho; não entra no kernel.
  *
+ * - GATILHOS da fase: uma caixa sensora por gatilho; o primeiro herói que encosta dispara, uma vez
+ *   por entrada na fase, e o número dele vai a todas as telas (`aventura-gatilhos`), que avisam o
+ *   projeto como a campanha (`onCampaignEvent`, pela porta nativa `campaign.emit`).
+ *
  * O que não cabe é RECUSADO com a fase, a peça e o que fazer (`CampaignKernelIssue`): inimigos,
- * guardião, gatilhos, saída que pede o guardião, fases demais e o que passar dos limites do kernel.
- * A recusa nunca muda o projeto.
+ * guardião, saída que pede o guardião, fases demais e o que passar dos limites do kernel. A recusa
+ * nunca muda o projeto.
  */
 import {
   type CollisionAsset,
@@ -80,6 +84,10 @@ import {
   CAMPAIGN_STAGE_STRIDE,
   CAMPAIGN_STAR_FIELD,
   CAMPAIGN_TAKEN_FIELD,
+  CAMPAIGN_TRIGGER_DEFINITION,
+  CAMPAIGN_TRIGGER_FIRED,
+  CAMPAIGN_TRIGGER_NUMBER,
+  CAMPAIGN_TRIGGERS_GLOBAL,
   CAMPAIGN_ZONE_PREFIXES,
   campaignPhaseId,
   campaignStageOffset,
@@ -265,6 +273,22 @@ function heroFits(stage: GameKitCampaignStage, x: number, y: number): boolean {
   return true
 }
 
+/** Efeitos de uma ação ou de um ramo: até 32 (`ActionDefinition.effects`). */
+const MAX_EFFECTS = 32
+/** Muitos efeitos em grupos de até 32, cada grupo num `if` sempre verdadeiro, na mesma ordem. */
+function grouped(effects: Json[]): Json[] {
+  if (effects.length <= MAX_EFFECTS) return effects
+  const groups: Json[] = []
+  for (let start = 0; start < effects.length; start += MAX_EFFECTS)
+    groups.push({
+      kind: 'if',
+      condition: lit(true),
+      onTrue: effects.slice(start, start + MAX_EFFECTS),
+      onFalse: [],
+    })
+  return grouped(groups)
+}
+
 /** Quanto o herói anda no ar antes de passar do fundo da fase: o vão depois de uma fase. */
 export function campaignGapAfter(height: number, physics: Game2dAdvancedKernelPhysics): number {
   const gravity = physics.hero.gravityScale * 9.81
@@ -436,16 +460,6 @@ export async function withCampaignStages(
         )
       }
     }
-    if (stage.triggers.length > 0)
-      issues.push(
-        issue(
-          'CAMPAIGN_TRIGGER_UNSUPPORTED',
-          stage.id,
-          stage.triggers[0]!.kind,
-          'Os gatilhos da fase avisam o jogo de uma tela só e ainda não entram no jogo junto.',
-          `Tire os gatilhos da fase "${stage.id}" para jogar junto.`,
-        ),
-      )
     for (const key of ['nextStage', 'secretStage'] as const) {
       const target = stage[key]
       if (target && !byId.has(target))
@@ -824,6 +838,66 @@ export async function withCampaignStages(
     definitions.push(definition)
   }
 
+  // Os gatilhos da fase: uma caixa sensora por gatilho com área (o de largura ou altura zero nunca
+  // dispara, como na campanha). O número de cada gatilho é a posição dele na lista de todos os
+  // gatilhos das fases, na ordem do projeto: a porta nativa acha o mesmo (`campaign.emit`).
+  const triggerShapes = new Map<string, { id: string; count: number }>()
+  const stageTriggers: { entityId: number; number: number }[][] = stages.map(() => [])
+  let triggerTotal = 0
+  for (const [index, stage] of stages.entries()) {
+    const layout = layouts[index]!
+    for (const trigger of stage.triggers) {
+      triggerTotal++
+      if (!(trigger.w > 0 && trigger.h > 0)) continue
+      const key = `${trigger.w}x${trigger.h}`
+      let shape = triggerShapes.get(key)
+      if (!shape) {
+        shape = { id: `${CAMPAIGN_TRIGGER_DEFINITION}-${triggerShapes.size + 1}`, count: 0 }
+        triggerShapes.set(key, shape)
+        assets.push({
+          kind: 'box',
+          id: `${shape.id}-forma`,
+          halfExtents: [trigger.w / 2, trigger.h / 2, 0],
+        })
+      }
+      shape.count++
+      const entityId = take()
+      stageTriggers[index]!.push({ entityId, number: triggerTotal })
+      initial.push(
+        instance(
+          entityId,
+          shape.id,
+          [layout.offsetX + trigger.x + trigger.w / 2, stage.height - trigger.y - trigger.h / 2],
+          [{ fieldId: CAMPAIGN_TRIGGER_NUMBER, value: triggerTotal }],
+        ),
+      )
+    }
+  }
+  for (const shape of triggerShapes.values())
+    definitions.push({
+      id: shape.id,
+      owner: 'world',
+      bodyKind: 'static',
+      controller: 'none',
+      maxInstances: shape.count,
+      fields: [
+        {
+          id: CAMPAIGN_TRIGGER_FIRED,
+          scope: 'public',
+          valueType: { kind: 'boolean' },
+          initialValue: false,
+        },
+        {
+          id: CAMPAIGN_TRIGGER_NUMBER,
+          scope: 'public',
+          valueType: { kind: 'number', minimum: 0, maximum: triggerTotal },
+          initialValue: 0,
+        },
+      ],
+      physics: body(true),
+      colliders: collider(`${shape.id}-forma`),
+    })
+
   // O chão de todas as fases, em caixas sem atrito; os espinhos, a água, a escada e a plataforma
   // de passar por baixo, em zonas das peças (sensores que o resolvedor do herói lê pela célula).
   const solidTiles = forms ? new Set(['#']) : SOLID_TILES
@@ -973,9 +1047,15 @@ export async function withCampaignStages(
     items.reduce((left, right) => ({ kind: 'binary', op: 'or', left, right }))
   const and = (left: unknown, right: unknown) => ({ kind: 'binary', op: 'and', left, right })
   const not = (value: unknown) => ({ kind: 'unary', op: 'not', value })
-  /** Todos os heróis vão para o começo da fase (a mesma vaga, o mesmo lugar de sempre). */
+  /**
+   * Todos os heróis vão para o começo da fase (a mesma vaga, o mesmo lugar de sempre) e os gatilhos
+   * dela voltam a valer (`proLoadStage` zera os gatilhos disparados).
+   */
   const enter = (layout: CampaignStageLayout) => [
     { kind: 'phase', phaseId: layout.phaseId },
+    ...stageTriggers[layouts.indexOf(layout)]!.map(({ entityId }) =>
+      setField(fixed(entityId), CAMPAIGN_TRIGGER_FIRED, lit(false)),
+    ),
     ...heroIds.flatMap((_, slotIndex) => {
       const spawn = layout.spawns[slotIndex]!
       return [
@@ -1063,6 +1143,13 @@ export async function withCampaignStages(
     valueType: { kind: 'number', minimum: 0, maximum: item.total },
     initialValue: 0,
   }))
+  if (triggerShapes.size)
+    globals.push({
+      id: CAMPAIGN_TRIGGERS_GLOBAL,
+      scope: 'public',
+      valueType: { kind: 'number', minimum: 0, maximum: triggerTotal },
+      initialValue: 0,
+    })
   const addOne = (global: string) => ({
     kind: 'set-global',
     fieldId: global,
@@ -1275,6 +1362,21 @@ export async function withCampaignStages(
     const layout = layouts[index]!
     const own = stageMarks[index]!
     const effects: Json[] = []
+    // Gatilho: o primeiro herói que encosta dispara, uma vez por entrada na fase; o número vai para
+    // todas as telas pelo valor compartilhado e cada tela avisa o projeto (`onCampaignEvent`).
+    for (const { entityId, number } of stageTriggers[index]!)
+      effects.push({
+        kind: 'if',
+        condition: and(
+          not(field(fixed(entityId), CAMPAIGN_TRIGGER_FIRED)),
+          or(heroIds.map((_, slotIndex) => touching(heroTarget(slotIndex), fixed(entityId)))),
+        ),
+        onTrue: [
+          setField(fixed(entityId), CAMPAIGN_TRIGGER_FIRED, lit(true)),
+          { kind: 'set-global', fieldId: CAMPAIGN_TRIGGERS_GLOBAL, value: lit(number) },
+        ],
+        onFalse: [],
+      })
     for (const checkpoint of own.checkpoints) {
       const at = initial.find((entry) => entry.entityId === checkpoint)!.position
       for (const slotIndex of heroIds.keys())
@@ -1307,7 +1409,7 @@ export async function withCampaignStages(
       effects.push({
         kind: 'if',
         condition: reached,
-        onTrue: destination ? enter(destination) : [{ kind: 'result', winner: null }],
+        onTrue: destination ? grouped(enter(destination)) : [{ kind: 'result', winner: null }],
         onFalse: [],
       })
     }
@@ -1342,7 +1444,7 @@ export async function withCampaignStages(
       phaseIds: [layout.phaseId],
       arguments: [],
       condition: lit(true),
-      effects,
+      effects: grouped(effects),
     })
   }
 

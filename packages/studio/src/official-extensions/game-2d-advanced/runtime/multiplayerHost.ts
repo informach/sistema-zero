@@ -288,6 +288,20 @@ export const gameKitMultiplayerHostRuntime = `  (function () {
           stage.tiles[row] = line.slice(0, column) + tile + line.slice(column + 1);
           return true;
         },
+        // O gatilho que a partida disparou (MP-35): os ouvintes do projeto recebem o nome e o gatilho.
+        emit: function (number) {
+          if (disposed || typeof number !== 'number' || number !== (number | 0) || number < 1) return false;
+          var seen = 0;
+          for (var i = 0; i < proCampaign.stageOrder.length; i++) {
+            var stage = proCampaign.stages[proCampaign.stageOrder[i]];
+            if (!stage) continue;
+            if (number > seen + stage.triggers.length) { seen += stage.triggers.length; continue; }
+            var trigger = stage.triggers[number - seen - 1];
+            proEmitCampaign(trigger.kind, { kind: trigger.kind, x: trigger.x, y: trigger.y, w: trigger.w, h: trigger.h, target: trigger.target, value: trigger.value });
+            return true;
+          }
+          return false;
+        },
         hide: function () {
           campaignStage = null;
           if (_multiplayerCampaignView === campaignView) _multiplayerCampaignView = undefined;

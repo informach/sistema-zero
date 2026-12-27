@@ -31,6 +31,7 @@ import {
 } from '../adapter-runtime-contract'
 import {
   CAMPAIGN_STAGE_STRIDE,
+  CAMPAIGN_TRIGGERS_GLOBAL,
   campaignStageIndex,
   campaignStageOfX,
 } from './game2dAdvancedCampaignIds'
@@ -105,6 +106,8 @@ export interface Game2dAdvancedCampaignView {
   show(index: number): boolean
   /** Troca uma peça do cenário da fase mostrada (só `.`, `?` e `B`): o bloco que a partida tirou. */
   setTile?(column: number, row: number, tile: string): boolean
+  /** Avisa o projeto do gatilho de número `number` (de 1, na ordem das fases), como a campanha. */
+  emit?(number: number): boolean
 }
 
 /** Como as teclas viram as ações de entrada das regras. */
@@ -642,6 +645,11 @@ export function createGame2dAdvancedRuntimeBridge(
           return
         case 'result':
           hudText = 'Fim da partida'
+          return
+        case 'shared-value':
+          // O gatilho da aventura que a partida disparou: esta tela avisa o projeto (MP-35).
+          if (effect.subjectId === CAMPAIGN_TRIGGERS_GLOBAL && typeof effect.value === 'number')
+            campaign?.emit?.(effect.value)
           return
         case 'teleport': {
           // Respawn do próprio herói: um tremor de câmera local, uma vez por efeito.

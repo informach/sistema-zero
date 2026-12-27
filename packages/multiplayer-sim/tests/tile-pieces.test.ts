@@ -359,8 +359,8 @@ test('na água: andar a 0,6, afundar devagar, nadar para cima e pular a qualquer
     for (let tick = 0; tick < 10; tick++) drive(game, { y: 1 })
     const high = hero(game).position[1]
     expect(high).toBeGreaterThan(STAND + 1)
-    // Solto: afunda com a gravidade da água (180 px/s², bem menos que a de fora).
-    for (let tick = 0; tick < 6; tick++) drive(game)
+    // Solto: a gravidade da água (180 px/s², bem menos que a de fora) freia a subida e afunda.
+    for (let tick = 0; tick < 20; tick++) drive(game)
     expect(hero(game).velocity[1]).toBeLessThan(0)
     expect(hero(game).velocity[1]).toBeGreaterThan(-(180 / 16) * 0.5)
     // Pular dentro da água, sem chão: o pulo da água.

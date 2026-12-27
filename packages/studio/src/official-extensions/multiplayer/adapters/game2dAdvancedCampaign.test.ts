@@ -21,6 +21,8 @@ import {
   CAMPAIGN_PRIZE_DEFINITION,
   CAMPAIGN_SHIELD_FIELD,
   CAMPAIGN_TAKEN_FIELD,
+  CAMPAIGN_TRIGGER_FIRED,
+  CAMPAIGN_TRIGGERS_GLOBAL,
   type CampaignDeclaration,
   type CampaignKernelLayout,
   campaignPhaseId,
@@ -241,7 +243,6 @@ describe('a aventura vira regras do kernel', () => {
         ['CAMPAIGN_ENTITY_UNSUPPORTED', 'bicho'],
         ['CAMPAIGN_ENTITY_UNSUPPORTED', 'chefe'],
         ['CAMPAIGN_ENTITY_UNSUPPORTED', 'saida'],
-        ['CAMPAIGN_TRIGGER_UNSUPPORTED', 'aviso'],
       ])
       for (const i of enemies.issues) {
         expect(i.stageId).toBe('campo-1')
@@ -526,6 +527,11 @@ describe('a aventura na partida, no kernel qualificado', () => {
         { kind: 'powerup', id: 'cogumelo', x: 14, y: 6 },
         { kind: 'powerup', id: 'estrela', x: 2, y: 6, variant: 'invencivel' },
       ],
+      // Um gatilho sem área (nunca dispara) e um no caminho da estrela (colunas 4 e 5).
+      triggers: [
+        { kind: 'nada', x: 30, y: 6, w: 0, h: 1 },
+        { kind: 'aviso', x: 4, y: 5, w: 2, h: 2, value: 'oi' },
+      ],
     })
     const { room, layout } = await openRoom([pieces])
     const field = (slot: PlayerSlot, id: string) =>
@@ -573,8 +579,19 @@ describe('a aventura na partida, no kernel qualificado', () => {
     }
     expect(back).toBe(true)
     expect(state(room).tick - hurtAt).toBeGreaterThanOrEqual(45)
-    // A estrela (coluna 2): invencível e protegido por 10 s.
+    // O gatilho ainda não disparou.
+    const trigger = () =>
+      state(room).entities.find((e) => e.fields.some((f) => f.fieldId === CAMPAIGN_TRIGGER_FIRED))!
+    const fired = () => trigger().fields.find((f) => f.fieldId === CAMPAIGN_TRIGGER_FIRED)!.value
+    const announced = () =>
+      state(room).globals.find((g) => g.fieldId === CAMPAIGN_TRIGGERS_GLOBAL)!.value
+    expect(fired()).toBe(false)
+    expect(announced()).toBe(0)
+    // A estrela (coluna 2): invencível e protegido por 10 s. No caminho, o gatilho (o segundo da
+    // fase) dispara uma vez.
     await walk(room, 2, -1, () => field(2, CAMPAIGN_FORM_FIELD) === 2)
+    expect(fired()).toBe(true)
+    expect(announced()).toBe(2)
     expect((field(2, CAMPAIGN_SHIELD_FIELD) as number) - state(room).tick).toBeGreaterThan(290)
     // Cada poder é pego uma vez só.
     const taken = state(room)

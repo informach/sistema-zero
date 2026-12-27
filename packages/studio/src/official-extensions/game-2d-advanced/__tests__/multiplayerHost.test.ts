@@ -400,4 +400,34 @@ describe('a aventura na partida (MP-35, lote C)', () => {
     expect(drewPrize()).toBe(true)
     native.dispose()
   })
+
+  test('o gatilho que a partida disparou avisa o projeto como a campanha (MP-35, peças)', async () => {
+    const { h, native } = await adventure()
+    h.api.defineCampaignStage({
+      ...stage('campo-1', 3, 'campo-2'),
+      triggers: [{ kind: 'porta', x: 1, y: 1, w: 1, h: 1 }],
+    })
+    h.api.defineCampaignStage({
+      ...stage('campo-2', 11),
+      triggers: [
+        { kind: 'aviso', x: 2, y: 2, w: 2, h: 1, value: 7 },
+        { kind: 'fim', x: 3, y: 3, w: 1, h: 1, target: 'campo-1' },
+      ],
+    })
+    const heard: unknown[] = []
+    h.api.onCampaignEvent('aviso', (payload: unknown) => heard.push(['aviso', payload]))
+    h.api.onCampaignEvent('fim', (payload: unknown) => heard.push(['fim', payload]))
+    // Os números contam todos os gatilhos das fases, na ordem do projeto: o 2 é o "aviso".
+    expect(native.campaign.emit(2)).toBe(true)
+    expect(native.campaign.emit(3)).toBe(true)
+    expect(native.campaign.emit(4)).toBe(false)
+    expect(native.campaign.emit(0)).toBe(false)
+    expect(native.campaign.emit(1.5)).toBe(false)
+    expect(heard).toEqual([
+      ['aviso', { kind: 'aviso', x: 2, y: 2, w: 2, h: 1, target: '', value: 7 }],
+      ['fim', { kind: 'fim', x: 3, y: 3, w: 1, h: 1, target: 'campo-1', value: undefined }],
+    ])
+    native.dispose()
+    expect(native.campaign.emit(2)).toBe(false)
+  })
 })

@@ -478,4 +478,42 @@ describe('ponte do Jogo 2D Avançado na aventura (MP-35, peças da campanha)', (
     expect(colors()).toContain('#facc15')
     bridge.dispose()
   })
+
+  test('o gatilho que a partida disparou vai ao projeto pela porta da aventura', async () => {
+    const window = createGameKitWindow()
+    const emitted: number[] = []
+    const bridge = createGame2dAdvancedRuntimeBridge({
+      api: window.api,
+      events: window.events,
+      appearance: APPEARANCE,
+      descriptor: GAME_2D_ADVANCED_PRESENTATION,
+      controls: game2dAdvancedControls(campaignRules),
+      campaign: {
+        stages: () => [],
+        show: () => false,
+        emit: (number) => {
+          emitted.push(number)
+          return true
+        },
+      },
+    })
+    await window.run(bridge.projectFactory)
+    const effect = (subjectId: string, value: unknown) =>
+      ({
+        effectId: `e-${emitted.length}`,
+        tick: 1,
+        seatEpoch: null,
+        recipient: null,
+        kind: 'shared-value',
+        subjectId,
+        entityId: null,
+        entityGeneration: null,
+        value,
+      }) as Parameters<typeof bridge.presentEffect>[0]
+    bridge.presentEffect(effect('aventura-gatilhos', 3))
+    bridge.presentEffect(effect('outro-valor', 4))
+    bridge.presentEffect(effect('aventura-gatilhos', 2))
+    expect(emitted).toEqual([3, 2])
+    bridge.dispose()
+  })
 })

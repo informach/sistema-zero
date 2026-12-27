@@ -87,6 +87,12 @@ export interface GameKitNativeCampaign {
    * que a cabeçada tirou na partida (MP-35). Fora da fase ou outra peça, nada muda (`false`).
    */
   setTile(column: number, row: number, tile: string): boolean
+  /**
+   * Avisa o projeto do gatilho que a partida disparou (MP-35): o de número `number`, contado de 1
+   * na lista de todos os gatilhos das fases, na ordem do projeto. Os ouvintes de
+   * `onCampaignEvent` recebem o nome e o gatilho, como na campanha. Sem o gatilho, `false`.
+   */
+  emit(number: number): boolean
   hide(): void
 }
 /** Instalado pelo bootstrap oficial antes do motor e retirado antes do código autoral. */
