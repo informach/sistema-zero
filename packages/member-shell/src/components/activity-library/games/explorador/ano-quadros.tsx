@@ -970,6 +970,15 @@ function RetaDeitada({ q, v, travado, parado, marks, mudar }: PropsDoQuadro<'ret
   const salta = marcas.length > 11 ? 2 : 1
   // Na reta curta, compense a redução do SVG em telas estreitas sem aproximar os algarismos.
   const curta = q.min >= 0 && q.max <= 9 && q.marcas >= 1
+  const passo = Math.min(...q.saltos)
+  const subdividir = passo < q.marcas && (q.max - q.min) / passo <= 100
+  const intermediarias = subdividir
+    ? Array.from(
+        { length: Math.floor((q.max - q.min) / passo) },
+        (_, i) => q.min + i * passo,
+      ).filter((n) => (n - q.min) % q.marcas !== 0)
+    : []
+  const chegou = q.mostraAlvo && lugar === q.alvo
   return (
     <div className="@container flex w-full flex-col items-center gap-3">
       <svg
@@ -986,6 +995,28 @@ function RetaDeitada({ q, v, travado, parado, marks, mudar }: PropsDoQuadro<'ret
           strokeLinecap="round"
           strokeLinejoin="round"
         />
+        {intermediarias.map((n) => (
+          <path
+            key={n}
+            d={`M${x(n)} 131v18`}
+            stroke={COR.tinta}
+            strokeWidth="2.5"
+            strokeLinecap="round"
+          />
+        ))}
+        {subdividir && !q.mostraAlvo && (
+          <g style={{ transform: `translateX(${x(lugar)}px)`, transition: 'transform .35s' }}>
+            <rect x="-49" y="5" width="98" height="59" rx="18" fill={COR.ilha} />
+            <text
+              x="0"
+              y="48"
+              textAnchor="middle"
+              style={{ ...BALOO, fontSize: 39, fill: 'white' }}
+            >
+              {lugar}
+            </text>
+          </g>
+        )}
         {marcas.map((n, i) => (
           <g key={n}>
             <path d={`M${x(n)} 122v36`} stroke={COR.tinta} strokeWidth="5" strokeLinecap="round" />
@@ -996,7 +1027,11 @@ function RetaDeitada({ q, v, travado, parado, marks, mudar }: PropsDoQuadro<'ret
                 textAnchor="middle"
                 style={{
                   ...BALOO,
-                  fontSize: curta ? 'clamp(30px, 96px - 10cqw, 64px)' : 30,
+                  fontSize: curta
+                    ? 'clamp(30px, 96px - 10cqw, 64px)'
+                    : subdividir && marcas.length <= 8
+                      ? 38
+                      : 30,
                   fill: COR.tinta,
                 }}
               >
@@ -1008,8 +1043,8 @@ function RetaDeitada({ q, v, travado, parado, marks, mudar }: PropsDoQuadro<'ret
         {q.mostraAlvo ? (
           <g transform={`translate(${x(q.alvo)} 140)`}>
             <path
-              d="M0 0V-104M2 -102h42l-12 15 12 15H2z"
-              fill={COR.amarelo}
+              d="M0 0V-125M2 -123h68l-16 22 16 22H2z"
+              fill={chegou ? COR.verde : COR.amarelo}
               stroke={COR.tinta}
               strokeWidth="4"
             />
@@ -1018,13 +1053,18 @@ function RetaDeitada({ q, v, travado, parado, marks, mudar }: PropsDoQuadro<'ret
         <g style={{ transform: `translateX(${x(lugar)}px)`, transition: 'transform .35s' }}>
           <path
             d="M0 138l-17-32a19 19 0 1 1 34 0z"
-            fill={marks.has('pino') ? COR.vermelho : COR.ilha}
+            fill={chegou ? COR.verde : marks.has('pino') ? COR.vermelho : COR.ilha}
             stroke="#fff"
             strokeWidth="4"
           />
           <circle cy="96" r="7" fill="#fff" />
         </g>
       </svg>
+      {q.mostraAlvo && !parado && (
+        <output style={{ ...BALOO, color: chegou ? COR.verdeEscuro : COR.tinta, fontSize: 22 }}>
+          {chegou ? 'Cheguei!' : lugar > q.alvo ? 'Passei da bandeira.' : 'Ainda falta.'}
+        </output>
+      )}
       {parado ? null : (
         <div className="flex flex-wrap justify-center gap-3">
           {q.saltos.map((s) => (

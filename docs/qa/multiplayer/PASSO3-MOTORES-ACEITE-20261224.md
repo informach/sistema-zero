@@ -51,7 +51,7 @@ estado real do kernel contém somente o privado da própria vaga`, `members-host
 | Publicar r2 não altera as salas de r1 | `studio-runtime/tests/retained-room-revision.test.ts`; `member-shell/tests/multiplayer-publication-room.test.ts`; `multiplayer/tests/db/publication-artifact-lease.test.ts` | a (código) / d (deploy do Worker) |
 | Publicação de um jogo Multiplayer de verdade | `STUDIO_UNRELEASED_EXTENSION_IDS=['multiplayer']` recusa a publicação; tirar da lista é o lançamento | d |
 | A publicação guarda os hashes de regras, kernel e motor | a sala guarda `rulesHash`/`kernelHash` ao nascer; a publicação não | c (vem junto com o lançamento) |
-| Troca de motor com migração explícita de ids | só o diagnóstico ("o projeto continua abrindo") | c |
+| Troca de motor com migração explícita de ids | 26/12: `studio/src/core/multiplayer-engine-switch.test.ts`; `state/multiplayerEngineSwitchFlows.test.ts`; `core/tests/studio-project-multiplayer.test.ts` ([recibo](MP-31-TROCA-DE-MOTOR-20261226.md)) | a |
 | Parâmetros pedagógicos permitidos | sem contrato | sd (decisão 4) |
 | Fixtures Clássico/Python/Pro; duplicar não herda autoria; só o autor abre | `multiplayerProjectFlows.test.ts`; `publication-origin.test.ts::autor diferente de quem pede recusa…` | a |
 

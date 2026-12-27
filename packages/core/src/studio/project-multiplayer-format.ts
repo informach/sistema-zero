@@ -7,6 +7,17 @@ import { MULTIPLAYER_COMPILER_VERSION } from '../multiplayer/compiler-contract'
 export const STUDIO_PROJECT_MULTIPLAYER_VERSION = 1
 
 /**
+ * A versão do registro depois de uma troca de motor (MP-31): os campos da versão 1 e mais a troca
+ * (`engineSwitch`), com o mapa explícito dos ids e a cópia exata do registro anterior. Um registro
+ * sem troca continua na versão 1, byte a byte igual. Um leitor que só conhece a versão 1 lê esta
+ * como formato futuro ("atualize a página") e preserva os bytes.
+ */
+export const STUDIO_PROJECT_MULTIPLAYER_ENGINE_SWITCH_VERSION = 2
+
+/** A versão do mapa de ids de uma troca de motor. */
+export const STUDIO_PROJECT_MULTIPLAYER_ENGINE_SWITCH_MAP_VERSION = 1
+
+/**
  * Dados de uma sessão de sala (contratos, seção 7). Vivem só na memória de quem está jogando e
  * nunca pertencem ao documento. São nomes exatos do nível principal: o código do projeto nunca é
  * procurado nem alterado.
@@ -65,12 +76,18 @@ function compilerIssue(value: unknown): StudioProjectMultiplayerIssue['code'] | 
   return null
 }
 
-function numberIssue(value: unknown): StudioProjectMultiplayerIssue['code'] | null {
-  if (value === 1) return null
-  return typeof value === 'number' && Number.isInteger(value) && value > 1
-    ? 'future-format'
-    : 'invalid-document'
+function versionIssue(latest: number) {
+  return (value: unknown): StudioProjectMultiplayerIssue['code'] | null => {
+    if (typeof value === 'number' && Number.isInteger(value) && value >= 1 && value <= latest)
+      return null
+    return typeof value === 'number' && Number.isInteger(value) && value > latest
+      ? 'future-format'
+      : 'invalid-document'
+  }
 }
+
+const numberIssue = versionIssue(1)
+const recordVersionIssue = versionIssue(STUDIO_PROJECT_MULTIPLAYER_ENGINE_SWITCH_VERSION)
 
 /**
  * `null` quando não há registro ou quando todas as versões são conhecidas. O formato completo é
@@ -105,20 +122,35 @@ export function studioProjectMultiplayerIssue(
     return null
   }
 
-  check(found.value, 'version', '$.multiplayer.version', numberIssue)
-  const manifest = part(found.value, 'manifest', '$.multiplayer.manifest')
-  if (manifest) {
-    for (const key of ['formatVersion', 'protocolVersion', 'limitsVersion'])
-      check(manifest, key, `$.multiplayer.manifest.${key}`, numberIssue)
-    const engine = part(manifest, 'engine', '$.multiplayer.manifest.engine')
-    if (engine)
-      check(engine, 'protocolVersion', '$.multiplayer.manifest.engine.protocolVersion', numberIssue)
+  const record = (source: object, path: string, nested: boolean) => {
+    check(source, 'version', `${path}.version`, recordVersionIssue)
+    const manifest = part(source, 'manifest', `${path}.manifest`)
+    if (manifest) {
+      for (const key of ['formatVersion', 'protocolVersion', 'limitsVersion'])
+        check(manifest, key, `${path}.manifest.${key}`, numberIssue)
+      const engine = part(manifest, 'engine', `${path}.manifest.engine`)
+      if (engine)
+        check(engine, 'protocolVersion', `${path}.manifest.engine.protocolVersion`, numberIssue)
+    }
+    const rules = part(source, 'rules', `${path}.rules`)
+    if (rules) {
+      for (const key of ['version', 'abiVersion', 'protocolVersion', 'limitsVersion'])
+        check(rules, key, `${path}.rules.${key}`, numberIssue)
+      check(rules, 'compilerVersion', `${path}.rules.compilerVersion`, compilerIssue)
+    }
+    // A troca de motor (versão 2): o mapa tem versão própria, e o registro anterior guardado nela
+    // é conferido pela mesma régua (uma parte mais nova lá dentro também é formato futuro).
+    const engineSwitch = part(source, 'engineSwitch', `${path}.engineSwitch`)
+    if (engineSwitch) {
+      check(engineSwitch, 'version', `${path}.engineSwitch.version`, numberIssue)
+      const previous = part(engineSwitch, 'previous', `${path}.engineSwitch.previous`)
+      if (previous) {
+        // Só um passo de desfazer: o anterior nunca guarda o anterior dele.
+        if (nested) issues.push({ code: 'invalid-document', path: `${path}.engineSwitch.previous` })
+        else record(previous, `${path}.engineSwitch.previous`, true)
+      }
+    }
   }
-  const rules = part(found.value, 'rules', '$.multiplayer.rules')
-  if (rules) {
-    for (const key of ['version', 'abiVersion', 'protocolVersion', 'limitsVersion'])
-      check(rules, key, `$.multiplayer.rules.${key}`, numberIssue)
-    check(rules, 'compilerVersion', '$.multiplayer.rules.compilerVersion', compilerIssue)
-  }
+  record(found.value, '$.multiplayer', false)
   return issues.find((issue) => issue.code === 'future-format') ?? issues[0] ?? null
 }
