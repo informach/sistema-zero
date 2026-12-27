@@ -6,6 +6,7 @@ import {
   VILA_JOGOS_AVANCADO,
   VILA_JOGOS_INTERMEDIARIO,
 } from '@sistemazero/core/activity-games/catalog-vila'
+import { carregarMissoesDaVila } from '@sistemazero/core/activity-games/edicoes-vila'
 import { evaluateFaiscaGame } from '@sistemazero/core/activity-games/evaluate'
 import { type VilaPlay, type VilaTier, vilaScene } from '@sistemazero/core/activity-games/vila'
 import { vilaSegredo } from '@sistemazero/core/activity-games/vila-recados'
@@ -24,6 +25,11 @@ const NIVEIS = [
   ['intermediario', VILA_JOGOS_INTERMEDIARIO],
   ['avancado', VILA_JOGOS_AVANCADO],
 ] as const
+const edicoes = new Map(
+  await Promise.all(
+    NIVEIS.map(async ([nivel]) => [nivel, await carregarMissoesDaVila(nivel)] as const),
+  ),
+)
 let desmonta = () => {}
 afterEach(() => {
   desmonta()
@@ -52,6 +58,7 @@ function rodada(tier: VilaTier, game: number, level: number, draft?: Partial<Vil
       : {},
   }
   desmonta = mountVila(el, {
+    missoes: edicoes.get(tier)!,
     screen: 'attempt',
     tier,
     game,

@@ -1,13 +1,8 @@
-import {
-  VILA_AVANCADO,
-  VILA_INTERMEDIARIO,
-  VILA_MISSOES,
-} from '@sistemazero/core/activity-games/vila'
+import { carregarMissoesDaVila } from '@sistemazero/core/activity-games/edicoes-vila'
 import { abertura, paraConversar, VOLTA } from './adulto-das-financas'
 import type { TextoDoAdulto } from './adulto-do-mapa'
 import type { NivelDoMapa } from './mapas'
 
-const VILA = { basico: VILA_MISSOES, intermediario: VILA_INTERMEDIARIO, avancado: VILA_AVANCADO }
 const ESCOLHER_PISTA =
   'Na terceira rodada, a criança escolhe uma resposta e uma pista para explicar.'
 const DA_VILA: Record<NivelDoMapa, readonly string[]> = {
@@ -20,8 +15,8 @@ const DA_VILA: Record<NivelDoMapa, readonly string[]> = {
 }
 
 /** "Para o adulto" da Vila das Moedas, no Explorador. */
-export function adultoDaVila(nivel: NivelDoMapa): TextoDoAdulto {
-  const missoes = VILA[nivel]
+export async function adultoDaVila(nivel: NivelDoMapa): Promise<TextoDoAdulto> {
+  const missoes = await carregarMissoesDaVila(nivel)
   return {
     abertura: `${abertura('explorador', missoes.length)} As moedas das histórias são de brincadeira.`,
     acompanhar: [
@@ -34,7 +29,10 @@ export function adultoDaVila(nivel: NivelDoMapa): TextoDoAdulto {
     paradas: missoes.map((missao) => ({
       nome: missao.title,
       treina: `${missao.source} ${missao.skill}`,
-      emCasa: 'coach' in missao ? paraConversar(missao.coach) : undefined,
+      emCasa:
+        'coach' in missao && typeof missao.coach === 'string'
+          ? paraConversar(missao.coach)
+          : undefined,
     })),
     guardado: `${VOLTA} Taxas e crescimentos são exemplos simplificados, sem recomendação de investimento.`,
   }

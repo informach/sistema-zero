@@ -1,15 +1,11 @@
-import {
-  ActivityAttemptCardSchema,
-  type ActivityMeasurement,
-  type ActivityPlayerView,
-  ActivityPlayerViewSchema,
-  type RecordActivityInteractionCommand,
-  type SubmitActivityInteractionsCommand,
+import type {
+  ActivityMeasurement,
+  ActivityPlayerView,
+  RecordActivityInteractionCommand,
+  SubmitActivityInteractionsCommand,
 } from '@sistemazero/core/activity-attempts'
-import {
-  type GuardianActivityDemo,
-  GuardianActivityDemoSchema,
-} from '@sistemazero/core/activity-guidance'
+import { ActivityAttemptCardSchema } from '@sistemazero/core/activity-attempts/card'
+import type { GuardianActivityDemo } from '@sistemazero/core/activity-guidance'
 import { z } from 'zod'
 import { sessionFetch as fetch } from '../../lib/session-fetch'
 
@@ -26,7 +22,11 @@ export class ActivityRequestError extends Error {
 
 const FALLBACK = 'Não deu para falar com a atividade agora. Tente de novo.'
 
-async function request<T>(url: string, init: RequestInit, parse: (body: unknown) => T): Promise<T> {
+async function request<T>(
+  url: string,
+  init: RequestInit,
+  parse: (body: unknown) => T | Promise<T>,
+): Promise<T> {
   let response: Response
   try {
     response = await fetch(url, {
@@ -53,7 +53,15 @@ async function request<T>(url: string, init: RequestInit, parse: (body: unknown)
   return parse(body)
 }
 
-const view = (body: unknown) => ActivityPlayerViewSchema.parse(body)
+// A tela do mapa só lê cartões. Ao abrir uma partida, carregar o validador
+// completo em paralelo ao primeiro pedido, inclusive na retomada.
+async function requestView(url: string, init: RequestInit): Promise<ActivityPlayerView> {
+  const [body, { ActivityPlayerViewSchema }] = await Promise.all([
+    request(url, init, (value) => value),
+    import('@sistemazero/core/activity-attempts'),
+  ])
+  return ActivityPlayerViewSchema.parse(body)
+}
 /** Da ficha, só o que diz se a atividade tem outra forma e se ela pode começar agora. */
 const FormasDaFichaSchema = z.object({
   current: z.boolean(),
@@ -135,16 +143,16 @@ function postWithReceipt(
   signal?: AbortSignal,
 ) {
   const body = JSON.stringify(command)
-  return retryActivityWrite(() => request(url, { method: 'POST', body }, view), signal)
+  return retryActivityWrite(() => requestView(url, { method: 'POST', body }), signal)
 }
 
 export function createActivityPlayerApi(base: string) {
   const attempt = (id: string) => `${base}/tentativas/${id}`
   const post = (url: string, body: unknown) =>
-    request(url, { method: 'POST', body: JSON.stringify(body) }, view)
+    requestView(url, { method: 'POST', body: JSON.stringify(body) })
   return {
     get: (attemptId: string, signal?: AbortSignal) =>
-      request(attempt(attemptId), { method: 'GET', signal }, view),
+      requestView(attempt(attemptId), { method: 'GET', signal }),
     /** As formas da atividade nesta edição. */
     sheet: (activityId: string, revisionId: string) =>
       request(`${base}/fichas/${activityId}/${revisionId}`, { method: 'GET' }, (body) =>
@@ -253,7 +261,10 @@ export function createGuardianDemoApi(base: string, viewerId: string) {
   const demos = `${base}/demonstracoes`
   const demo = (id: string) => `${demos}/${id}`
   const viewer = { 'x-sz-viewer': viewerId }
-  const parse = (body: unknown): GuardianActivityDemo => GuardianActivityDemoSchema.parse(body)
+  const parse = async (body: unknown): Promise<GuardianActivityDemo> => {
+    const { GuardianActivityDemoSchema } = await import('@sistemazero/core/activity-guidance')
+    return GuardianActivityDemoSchema.parse(body)
+  }
   return {
     open: (revisionId: string, variantId: string | null) =>
       request(

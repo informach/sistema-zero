@@ -1,10 +1,10 @@
-import {
-  ActivityAttemptCardSchema,
-  type ActivityCataloguePage,
-  type ActivityPlayerView,
-  LearnerLibraryAccessSchema,
-  type RecordActivityInteractionCommand,
+import type {
+  ActivityCataloguePage,
+  ActivityPlayerView,
+  RecordActivityInteractionCommand,
 } from '@sistemazero/core/activity-attempts'
+import { ActivityAttemptCardSchema } from '@sistemazero/core/activity-attempts/card'
+import { LearnerLibraryAccessSchema } from '@sistemazero/core/activity-attempts/catalogue-page'
 import { poseDasCelulas } from '@sistemazero/core/activity-pieces/montagem'
 import {
   ActivityRequestError,

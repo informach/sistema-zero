@@ -1,3 +1,4 @@
+import type { carregarMissoesDaVila } from '@sistemazero/core/activity-games/edicoes-vila'
 import type { VilaPlay, VilaTier } from '@sistemazero/core/activity-games/vila'
 import type { ArtesDaTela } from '../moldura-das-financas/tela'
 
@@ -12,6 +13,7 @@ export type VilaReply = {
   feedback?: string | null
 }
 export type VilaOptions = {
+  missoes: Awaited<ReturnType<typeof carregarMissoesDaVila>>
   /** A ficha antes de jogar (`sheet`), o jogo (`attempt`) ou o jogo dentro de uma aula (`field`). */
   screen: 'sheet' | 'attempt' | 'field'
   tier?: VilaTier

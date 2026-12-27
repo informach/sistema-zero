@@ -1,7 +1,5 @@
-import {
-  ActivityAttemptCardSchema,
-  type ActivityCataloguePage,
-} from '@sistemazero/core/activity-attempts'
+import type { ActivityCataloguePage } from '@sistemazero/core/activity-attempts'
+import { ActivityAttemptCardSchema } from '@sistemazero/core/activity-attempts/card'
 import type { LearnerActivityContent } from '@sistemazero/core/activity-library'
 import { sessionFetch as fetch } from '@sistemazero/member-shell/lib/session-fetch'
 import {
