@@ -315,9 +315,13 @@ export function MoradaRoomScene({
   // No Kids a câmera fica sempre à frente e à direita. Com as paredes de pé, abra a
   // frente para ver os móveis. Ao trabalhar na parede, todos os lados voltam a receber peças.
   const editing = placingPieceId ? MORADA_CATALOG.pieces[placingPieceId] : piece
-  const openFront =
-    zoomable && mode === 'up' && editing?.mount !== 'wall' && editing?.kind !== 'construction'
-  const showAll = mode === 'up' && !openFront
+  const needsWall = editing?.mount === 'wall' || editing?.kind === 'construction'
+  const center = selected && piece && needsWall ? moradaInstanceCenter(selected, piece) : null
+  // Selecionar um quadro no fundo não deve erguer a parede na frente dos móveis.
+  const nearFront =
+    room && center && (center[0] >= room.size[0] / 2 - 0.3 || center[1] >= room.size[1] / 2 - 0.3)
+  const showAll =
+    mode === 'up' && (!zoomable || Boolean(needsWall && (placingPieceId || nearFront)))
   // Recorte só da prévia: paredes e porta continuam no documento usado pelo jogo. Com a peça em
   // andamento, a prévia já mostra a parede trocada (a janela no vão novo).
   const shown = useMemo(

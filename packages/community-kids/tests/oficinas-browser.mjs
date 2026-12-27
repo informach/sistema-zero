@@ -96,8 +96,13 @@ async function videosNoLugar(page) {
         return {
           nomes: caixa('.sz-live-stage-enlarge').left - caixa('.sz-live-stage-labels').right,
           cameras: caixa('.sz-live-stage-camera').left - caixa('.sz-live-stage-peers').right,
+          canto:
+            caixa('.sz-live-stage').width >= 672
+              ? caixa('.sz-live-stage-enlarge').top - caixa('.sz-live-stage-camera').bottom
+              : caixa('.sz-live-stage-camera').top - caixa('.sz-live-stage-enlarge').bottom,
         }
       })
+      assert.ok(medidas.canto >= 4, 'o botão de ampliar cobre a câmera')
       assert.ok(medidas.nomes >= 4, 'o botão de ampliar cobre o nome')
       assert.ok(medidas.cameras >= 4, 'as miniaturas cobrem a câmera de quem apresenta')
     }

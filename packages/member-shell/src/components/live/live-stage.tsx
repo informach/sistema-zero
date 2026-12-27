@@ -216,6 +216,9 @@ export function LiveStage({
               title={name}
               className="aspect-video w-full bg-black object-cover"
             />
+            <span className="sz-live-stage-teacher hidden" title={name}>
+              {name}
+            </span>
           </div>
         ) : null}
         <div className="sz-live-stage-labels pointer-events-none absolute top-3 left-3 flex flex-wrap gap-2">
