@@ -283,19 +283,19 @@ export const X3_AULAS: AulasExploradorDoGrupo = {
   // E13 · O pior caso nas caixas
   13: [
     {
-      prompt: 'Ponha todas as peças nas caixas. Dá para não ter duas na mesma caixa?',
+      prompt: 'Ponha uma peça em cada caixa. Depois, guarde a que sobrou.',
       hints: ['Ponha uma peça em cada caixa vazia.', 'Toque numa peça e depois numa caixa.'],
       rever:
         'No vídeo: vamos tentar espalhar o máximo: uma bola nesta caixa, uma nesta e uma nesta.',
       config: { mechanic: 'aula_exp_caixas', momento: 1, caixas: 5, limite: 1, pecas: 6 },
       solution: {
         mechanic: 'aula_exp_caixas',
-        espalhar: 'Assim é fácil repetir. Tente espalhar.',
+        espalhar: 'Ainda há caixas vazias. Toque em uma delas para mover a última peça.',
         explanation: 'Não tem como fugir: alguma caixa fica com 2.',
       },
     },
     {
-      prompt: 'Ponha o máximo de peças sem deixar 3 em nenhuma caixa.',
+      prompt: 'Ponha 2 peças em cada caixa. Depois, coloque mais uma em qualquer caixa.',
       hints: [
         'Encha todas as caixas por igual: uma de cada vez.',
         'Quando todas estiverem no máximo, para onde vai a próxima peça?',
@@ -311,7 +311,7 @@ export const X3_AULAS: AulasExploradorDoGrupo = {
       },
       solution: {
         mechanic: 'aula_exp_caixas',
-        espalhar: 'Com 3 numa caixa ficou fácil. Espalhe.',
+        espalhar: 'Essa já tem 3. Toque em outra que tenha menos de 2 para mover a última peça.',
         proximo: 'Quantas peças, no mínimo, garantem 3 numa mesma caixa?',
         resposta: 9,
         whys: [

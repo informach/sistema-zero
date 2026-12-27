@@ -23,6 +23,7 @@ Para alterar uma animação na fonte, use o gerador da aula em `scripts/cursos/e
 | 4 | `barras_explorador.py` | 10 | `bairro_explorador.py` |
 | 5 | `regua_explorador.py` | 11 | `area_explorador.py` |
 | 6 | `caminhos_explorador.py` | 12 | `matematica_trem_explorador.py` |
+| 13 | `matematica_caixas_explorador.py` | | |
 
 ## Aula 1 · Contar, comparar e transformar quantidades
 
@@ -99,3 +100,9 @@ Para alterar uma animação na fonte, use o gerador da aula em `scripts/cursos/e
 - O trem ganha dois vagões. No cofrinho, seis dias dão cinco saltos. Dedé confunde o lugar com o total e Helena confere os pares com a criança.
 - As duas primeiras rodadas agora partem de cinco peças e ganham três. Ajustados os rótulos no celular e as sobras após acertar. Testados erro e recuperação, nove saltos até 32 e a sequência decrescente com o pino e a escolha da regra. 19 testes de núcleo e dois percursos de navegador, em 390 e 1280.
 - MP4 ouvido por inteiro, 3min48s, −18,3 LUFS, 82 legendas, cortes com 3,24 e 3,25 s de silêncio. Editável reaberto com três EdSVG e fala do Dedé conferida.
+
+## Aula 13 · Garantir exige olhar o pior caso
+
+- A quarta bola muda de caixa e continua dividindo o espaço. Dedé mostra três dedos. Na gaveta da Debinha, os dois caminhos da terceira meia formam um par. A rodada com quatro caixas inclui o contador e os cartões, sem escolher a resposta pela criança.
+- As caixas ocupam duas linhas no celular. A pista ensina a mover a última peça. Testados recuperação de erro, distribuição, alternativas 8 e 12 e acerto com 9. Passaram 19 testes da lógica, o teste do componente e dois percursos de navegador em 390 e 1280.
+- Ouvi o MP4 completo. Após separar os dois toques, confirmei áudio e legendas idênticos. Duração de 3min10s, −18,3 LUFS, 67 legendas e 3,18 e 3,23 s de silêncio entre as partes. Conferi a troca da Helena com o Dedé e os três EdSVG no ZIP reaberto. A checagem de ponteiros detectou o erro na primeira montagem da parte 2 em 78,63 s e passou na entrega.

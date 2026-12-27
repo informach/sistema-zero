@@ -244,7 +244,7 @@ test('E13 M1: repetir cedo treme a caixa; uma em cada; a sexta garante 2', async
   await game.tap('Caixa 1')
   await game.tap('Caixa 1')
   expect(await game.check()).toMatchObject({
-    feedback: 'Assim é fácil repetir. Tente espalhar.',
+    feedback: 'Ainda há caixas vazias. Toque em uma delas para mover a última peça.',
     marks: ['caixa-0', 'espalhar'],
   })
   expect(game.el('[aria-label^="Caixa 1"]')?.classList).toContain('fg-wrong')

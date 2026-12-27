@@ -442,7 +442,7 @@ describe('E13 · O pior caso nas caixas', () => {
   test('M1: repetir cedo é recusado (a caixa treme, as vazias acendem); a 6ª garante 2', () => {
     expect(check(m1, { postas: em(0, 0) })).toMatchObject({
       result: 'not_yet',
-      feedback: 'Assim é fácil repetir. Tente espalhar.',
+      feedback: 'Ainda há caixas vazias. Toque em uma delas para mover a última peça.',
       marks: ['caixa-0', 'espalhar'],
     })
     expect(check(m1, { postas: em(0, 1, 2, 3, 4) })).toMatchObject({
@@ -459,7 +459,7 @@ describe('E13 · O pior caso nas caixas', () => {
 
   test('M2: a 3ª numa caixa cedo é recusada; com 8 todas têm 2; a 9ª abre a pergunta', () => {
     expect(check(m2, { postas: em(0, 0, 0) })).toMatchObject({
-      feedback: 'Com 3 numa caixa ficou fácil. Espalhe.',
+      feedback: 'Essa já tem 3. Toque em outra que tenha menos de 2 para mover a última peça.',
       marks: ['caixa-0', 'espalhar'],
     })
     const oito = em(0, 0, 1, 1, 2, 2, 3, 3)
