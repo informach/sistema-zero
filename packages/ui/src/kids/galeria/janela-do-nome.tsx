@@ -27,6 +27,7 @@ export function JanelaDoNome({
   titulo,
   frase,
   figura,
+  figuraAcima = false,
   tema,
   atual = null,
   primeiros = [],
@@ -51,6 +52,8 @@ export function JanelaDoNome({
   titulo: string
   frase?: ReactNode
   figura?: ReactNode
+  /** Na Faísca, a capa fica em cima e o Falar acompanha o campo. */
+  figuraAcima?: boolean
   tema: TemaDeNome
   /** O nome de hoje, no "Mudar o nome". Sem ele a criação é nova. */
   atual?: string | null
@@ -117,7 +120,7 @@ export function JanelaDoNome({
     }
     onGuardar(limpo)
   }
-  const ladoALado = Boolean(atual && comCancelar && !comSugestoes && figura)
+  const ladoALado = Boolean(atual && comCancelar && !comSugestoes && figura && !figuraAcima)
   return (
     <Janela
       aEsquerda={ladoALado}
@@ -176,7 +179,7 @@ export function JanelaDoNome({
           enterKeyHint="done"
           erro={erro ?? undefined}
           lado={
-            comSugestoes && falar
+            (comSugestoes || figuraAcima) && falar
               ? falar({
                   rotulo: 'Falar o nome',
                   onTexto: (texto) => escolher(limparNome(texto, max)),

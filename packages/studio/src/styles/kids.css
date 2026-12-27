@@ -70,6 +70,12 @@
   .sz-jogo__linha > .sz-jogo__acoes {
     flex: none;
   }
+  /* A aba já identifica o jogo. Na tela estreita sobra espaço para o estado e os comandos. */
+  @container sz-jogo (width < 23rem) {
+    .sz-jogo-escuro > .sz-jogo__linha > .kz-nome {
+      display: none;
+    }
+  }
   /* A gaveta de problemas também pode estar aberta no telefone. */
   @container sz-jogo (height < 480px) {
     .sz-jogo > .sz-conferir {
