@@ -247,6 +247,32 @@
     bottom: 4%;
     outline: calc(var(--kz-lado-medalha) / 46) solid var(--kz-branco);
   }
+  .kz-mapa-proxima {
+    display: flex;
+    flex: 1 1 100%;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.875rem;
+    padding: clamp(1rem, 2vw, 1.75rem);
+    color: var(--kz-branco);
+    background: var(--kz-azul);
+    border-radius: var(--fx-raio-carta);
+    box-shadow: 0 5px 0 var(--kz-azul-degrau);
+  }
+  .kz-mapa-proxima :is(.kz-secao, .kz-apoio) {
+    color: inherit;
+  }
+  @media (width < 600px) {
+    .kz-mapa-proxima {
+      gap: 0.5rem;
+    }
+    .kz-mapa-proxima > div {
+      flex-basis: 50%;
+    }
+    .kz-mapa-proxima > .kz-botao {
+      width: 100%;
+    }
+  }
   .kz-festa-quadro {
     display: grid;
     padding: 20px 40px 0;

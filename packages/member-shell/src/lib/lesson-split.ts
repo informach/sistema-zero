@@ -116,6 +116,7 @@ export function ehAtividadeDeSecao(block: SplitBlock): boolean {
     isPublicInteractiveBlock(block.content) &&
     // O jogo pronto da abertura é bancada como a experiência, sem editor.
     (block.content.activity.type === 'project-play' ||
+      block.content.activity.type === 'faisca-game' ||
       // ⚠️ Pela leitura tolerante, como o guarda de cima: uma cena citando meta que saiu do catálogo
       // continua sendo cena, e não cai na coluna do conteúdo.
       isSceneActivity(sceneActivityForReading(block.content.activity)))

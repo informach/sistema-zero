@@ -300,3 +300,24 @@
     line-height: 1.1;
   }
 }
+
+/* A atividade dos ninhos divide a largura com o vídeo em telas grandes. */
+.fg-stage .fg-controles[data-ninhos-aula] button {
+  width: auto;
+  min-width: min-content;
+  height: auto;
+  min-height: 3.5rem;
+  padding: 0.5rem 0.875rem;
+  font-size: var(--fx-texto, 1.25rem);
+}
+@media (min-width: 1080px) {
+  .sz-faisca-faca .fg-stage:has([data-ninhos-aula]) {
+    gap: 0.625rem;
+  }
+  .sz-faisca-faca .fg-stage [data-ninhos="4"] [data-ocupado] {
+    height: clamp(5.25rem, 10vh, 7rem);
+  }
+  .sz-faisca-faca .fg-stage [data-ninhos="4"] > :first-child {
+    gap: 0.625rem;
+  }
+}

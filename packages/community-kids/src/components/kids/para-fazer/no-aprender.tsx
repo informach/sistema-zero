@@ -19,6 +19,7 @@ import { CalendarDays } from 'lucide-react'
 import Link from 'next/link'
 import { cn } from '@/lib/cn'
 import { type Pedido, pedidoDe } from '@/lib/pedidos'
+import { AjudaDoPedido } from './ajuda-do-pedido'
 import { ORIGEM, RecadosDoPedido, SeloDaOrigem, SeloDoEstado } from './selos'
 
 const vozDo = (pedido: Pedido) => [
@@ -40,7 +41,10 @@ function PedidoGrande({ pedido }: { pedido: Pedido }) {
     lado: <ZappyOuvirButton textos={vozDo(pedido)} rotulo={`Ouvir: ${pedido.titulo}`} compacto />,
     children:
       pedido.estado === 'na-escola' ? (
-        <SeloDoEstado pedido={pedido} />
+        <div className="flex flex-wrap items-center gap-2">
+          <SeloDoEstado pedido={pedido} />
+          <AjudaDoPedido titulo={pedido.titulo} />
+        </div>
       ) : pedido.detalhe ? (
         <Selo tipo="premio" icone={CalendarDays}>
           {pedido.detalhe}

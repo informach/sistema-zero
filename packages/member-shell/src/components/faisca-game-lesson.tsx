@@ -294,6 +294,7 @@ export function FaiscaGameMomentos({
         </div>
       ) : null}
       <FaiscaGameStage
+        naAula
         key={`${momento.key}:${index}:${reinicios}`}
         stepId={momento.key}
         prompt={momento.interaction.prompt}

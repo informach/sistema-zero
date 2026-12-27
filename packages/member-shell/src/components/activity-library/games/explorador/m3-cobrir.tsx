@@ -82,7 +82,7 @@ function Quadradinho({
 // ── Objeto: montar ──────────────────────────────────────────────────────────────────────────
 
 const C = 88
-const MARGEM = 16
+const MARGEM = 6
 
 function Montar({ config, play, disabled, marks, onPlay, onSay }: ExploradorGameProps<'cobrir'>) {
   const [sel, setSel] = useState<number | null>(null)
@@ -205,10 +205,10 @@ function Montar({ config, play, disabled, marks, onPlay, onSay }: ExploradorGame
           className="rounded-[10px] p-0"
           style={{
             position: 'absolute',
-            left: MARGEM + x * C + 2,
-            top: MARGEM + y * C + 2,
-            width: C - 4,
-            height: C - 4,
+            left: MARGEM + x * C,
+            top: MARGEM + y * C,
+            width: C,
+            height: C,
             boxSizing: 'border-box',
             background: noAlvo ? (ocupa.has(`${x},${y}`) ? M3_COR.lilas : '#fff') : 'transparent',
             border: noAlvo ? `3px dashed ${M3_COR.ilha}` : `2px dotted ${M3_COR.linha}`,
@@ -231,13 +231,13 @@ function Montar({ config, play, disabled, marks, onPlay, onSay }: ExploradorGame
           disabled={disabled}
           {...bind}
           onClick={drag.tap(() => escolher(i))}
-          className="touch-none rounded-[12px] border-0 bg-transparent p-0"
+          className="grid touch-none place-items-center rounded-[12px] border-0 bg-transparent p-0"
           style={{
             position: 'absolute',
-            left: MARGEM + x * C + 3,
-            top: MARGEM + y * C + 3,
-            width: C - 6,
-            height: C - 6,
+            left: MARGEM + x * C,
+            top: MARGEM + y * C,
+            width: C,
+            height: C,
             zIndex: escolhida ? 30 : 20,
             ...bind.style,
           }}
@@ -292,7 +292,7 @@ function Montar({ config, play, disabled, marks, onPlay, onSay }: ExploradorGame
 
   const naBandeja = pieces.map((piece, i) => ({ piece, i })).filter(({ i }) => !play.at[i])
   return (
-    <M3Cena className="flex flex-wrap items-center justify-center gap-5 @max-[599px]/m3:gap-3">
+    <M3Cena className="flex flex-wrap items-center justify-center gap-5 max-sm:px-0 @max-[599px]/m3:gap-3">
       <M3Quadro largura={W} altura={H}>
         {casas}
         {naMalha}
@@ -302,7 +302,7 @@ function Montar({ config, play, disabled, marks, onPlay, onSay }: ExploradorGame
         data-fg-drop="bandeja"
         aria-label="Bandeja de peças"
         role="group"
-        className="flex w-[440px] max-w-full flex-col gap-4 rounded-[26px] p-4 [--c:70px] @max-[599px]/m3:w-full @max-[599px]/m3:flex-row @max-[599px]/m3:flex-wrap @max-[599px]/m3:items-center @max-[599px]/m3:gap-2 @max-[599px]/m3:p-2 @max-[599px]/m3:[--c:42px]"
+        className="flex w-[440px] max-w-full flex-col gap-4 rounded-[26px] p-4 [--c:70px] @max-[599px]/m3:w-full @max-[599px]/m3:flex-row @max-[599px]/m3:flex-wrap @max-[599px]/m3:items-center @max-[599px]/m3:gap-2 @max-[599px]/m3:p-2 @max-[599px]/m3:[--c:44px]"
         style={{ background: M3_COR.clara, boxShadow: `inset 0 0 0 3px ${M3_COR.lilas}` }}
       >
         <div className="flex min-h-[150px] flex-wrap items-center justify-around gap-4 @max-[599px]/m3:min-h-[126px] @max-[599px]/m3:min-w-0 @max-[599px]/m3:flex-1 @max-[599px]/m3:gap-2">

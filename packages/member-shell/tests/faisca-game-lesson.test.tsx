@@ -7,6 +7,7 @@ import {
 } from '@sistemazero/core/learning'
 import { renderToStaticMarkup } from 'react-dom/server'
 import { InteractiveLessonBlock } from '../src/components/learning-activity'
+import { partirSecao } from '../src/lib/lesson-split'
 
 /** O "Faça você" das aulas da Faísca: dois momentos do jogo da Faísca dentro da aula. */
 function rodada(start: number, options: number[], answer: number) {
@@ -52,6 +53,16 @@ function marcacao(content: unknown) {
 }
 
 describe('o jogo da Faísca dentro da aula', () => {
+  test('separa o vídeo e o jogo quando há os dois, sem criar uma coluna vazia na atividade avulsa', () => {
+    const video = { id: 'video', kind: 'video' }
+    const jogo = { id: 'faca', kind: 'interactive', content: publicInteractiveBlock(completo) }
+    expect(partirSecao({ blocks: [video, jogo] })).toEqual({
+      contentIds: ['video'],
+      toolIds: ['faca'],
+      podeDividir: true,
+    })
+    expect(partirSecao({ blocks: [jogo] }).podeDividir).toBe(false)
+  })
   test('mostra o primeiro momento com a barra dos dois momentos e o Rever', () => {
     const html = marcacao(publicInteractiveBlock(completo))
     expect(html).toContain('data-chip="faisca-game"')
@@ -96,6 +107,9 @@ describe('o jogo da Faísca dentro da aula', () => {
       }),
     )
     expect(html).toContain('data-ninhos="4"')
+    expect(html).toContain('data-ninhos-aula')
+    expect(html).toContain('Conferir')
+    expect(html).toContain('Recomeçar')
     expect(html.match(/data-ocupado="false"/g)).toHaveLength(4)
     for (let i = 0; i < 4; i++) expect(html).toContain(`data-fg-drop="ninho-${i}"`)
     expect(html).toContain('data-fg-drop="chao"')
