@@ -196,7 +196,7 @@ dbTest(
       await refusalCode(a.recordCheckpoint({ roomId, generation: 1, seq: 2, blob: blob() })),
     ).toBe('STALE_GENERATION')
     expect(await a.renew(roomId, 1)).toBe(false)
-    expect(await a.close(roomId, 1, 'zombie')).toBe(false)
+    expect(await a.close(roomId, 1, 'host-closed')).toBe(false)
     expect(
       await refusalCode(
         a.consumeFor({
@@ -393,7 +393,7 @@ dbTest(
       expect(await retention.compactOpen()).toBe(0)
 
       // Fechada há menos de um dia: nada sai.
-      await a.close(roomId, 1, 'teste')
+      await a.close(roomId, 1, 'host-closed')
       expect(await retention.purgeClosed()).toBe(0)
       expect(await blobs.get(`${prefix}/checkpoint/6`)).not.toBeNull()
       // Depois de um dia, com denúncia aberta: o diário fica até a equipe fechar a denúncia.
