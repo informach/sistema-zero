@@ -795,3 +795,11 @@ body:has(.kz-aula-resposta) .sz-lesson-nav-immersive {
     justify-self: center;
   }
 }
+
+@media (width < 24rem) {
+  [data-band="faisca"] .kz-escolhas--foto .kz-escolha__pe {
+    flex-direction: column;
+    gap: 0.25rem;
+    text-align: center;
+  }
+}
