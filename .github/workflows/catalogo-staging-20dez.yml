@@ -10,7 +10,7 @@ concurrency:
   cancel-in-progress: false
 jobs:
   catalogo:
-    if: github.actor_id == '25484941' && github.actor == github.triggering_actor && github.repository == 'informach/sistema-zero' && github.ref == 'refs/heads/ops/catalogo-staging-20dez' && github.run_attempt == 1 && github.event.before == '213bc9e278f8d98bc2bbc05d6147cf4af1ea18f6'
+    if: github.actor_id == '25484941' && github.actor == github.triggering_actor && github.repository == 'informach/sistema-zero' && github.ref == 'refs/heads/ops/catalogo-staging-20dez' && github.run_attempt == 1 && github.event.before == 'ccf5029a2acbc2a0e963e4a836777b3820c7b231'
     runs-on: ubuntu-24.04
     timeout-minutes: 15
     steps:
@@ -25,7 +25,7 @@ jobs:
             scripts/release
             scripts/cursos/remoto
       - uses: ./.github/actions/setup-railway
-      - name: Conferir o caderno da aula 1 do Construtor em staging
+      - name: Conferir três práticas de Computação sem editar em staging
         env:
           RAILWAY_TOKEN: ${{ secrets.RAILWAY_TOKEN }}
           RAILWAY_SSH_PRIVATE_KEY: ${{ secrets.RAILWAY_SSH_PRIVATE_KEY }}
@@ -97,12 +97,12 @@ jobs:
            const clean=x=>JSON.stringify(x,(k,v)=>v&&typeof v==='object'&&!Array.isArray(v)?Object.fromEntries(Object.entries(v).sort(([a],[b])=>a.localeCompare(b))):v)
            const same=(a,b)=>clean(a)===clean(b)
            const sha=x=>new Bun.CryptoHasher('sha256').update(clean(x)).digest('hex')
-           check(slug==='matematica-olimpica-construtor'&&lesson===slug+'-01-contar-e-comparar','alvo')
+           check(["computacao-arquiteto-aula-4", "computacao-realizador-aula-3", "computacao-visionario-aula-1"].includes(lesson)&&slug===lesson.split('-').slice(0,2).join('-'),'alvo')
            const found=(await call('/courses?q='+slug+'&limit=100&offset=0')).items.filter(c=>c.slug===slug)
            check(found.length===1,'curso')
            const c=await call('/courses/'+found[0].id)
            const marks=await call('/courses/'+c.id+'/band-markings')
-           check(c.status==='published'&&c.slug===slug&&c.audience==='kids'&&marks.ageBand==='construtor','faixa')
+           check(c.status==='published'&&c.slug===slug&&c.audience==='kids'&&marks.ageBand===slug.split('-')[1],'faixa')
            const ll=c.modules.flatMap(m=>m.lessons).filter(t=>t.slug===lesson)
            check(ll.length===1&&ll[0].isPublished,'aula')
            const path='/lessons/'+ll[0].id+'/draft'
@@ -111,49 +111,16 @@ jobs:
            const pub=await live(),base=d.document
            stage='conferir'
            check(!d.canUndoRestore&&d.revision,'edicao')
-           const prefix='cursos/matematica-olimpica/staging/construtor/'
-           const key=(f,h)=>prefix+f[h]+'/'+f.name
-           const atts=pub.attachments??[]
-           const refs=(h)=>current.map(f=>atts.filter(a=>a.url==='r2priv:'+key(f,h)&&a.sizeBytes===(h==='old'?f.prev:f.size)).length)
-           const videos=pub.blocks.filter(b=>b.content.kind==='video')
-           const fixed=x=>({...x,plannedVideos:[],blocks:x.blocks.map(b=>b.content.kind==='video'?{...b,content:{kind:'video'}}:b)})
-           const snapshot=sha([base,pub,d.revision])
-           const e=process.env
-           const ready=!!(e.R2_PRIVATE_BUCKET&&e.R2_ACCOUNT_ID&&e.R2_ACCESS_KEY_ID&&e.R2_SECRET_ACCESS_KEY&&Bun.S3Client)
-           const metrics={v:videos.length,p:base.plannedVideos.length,planned:pub.plannedVideos.length,matching:same(fixed(base),fixed(pub)),atts:atts.length,old:refs('old'),new:refs('new'),same:same(base.attachments,atts),ready}
-           const signature=x=>x.blocks.map(b=>b.content.kind)
-           metrics.diff=[...new Set([...Object.keys(pub),...Object.keys(base)])].filter(k=>!same(pub[k],base[k]))
-           metrics.bl=signature(base)
-           metrics.live=signature(pub)
-           metrics.media=videos.map(v=>[v.content.provider,v.content.durationSeconds])
-           metrics.att=atts.map(a=>[a.sizeBytes,/^r2priv:/.test(a.url),a.url.startsWith('r2priv:'+prefix),a.url.split('/').at(-1).match(/^(?:atividades|apostila)\.(?:pdf|docx)$/)?.[0]??'-',a.url.match(/[0-9a-f]{64}/)?.[0]?.slice(0,9)])
 
-
-           check(ready&&atts.length===4,'config')
-           const s3=new Bun.S3Client({endpoint:'https://'+e.R2_ACCOUNT_ID+'.r2.cloudflarestorage.com',bucket:e.R2_PRIVATE_BUCKET,accessKeyId:e.R2_ACCESS_KEY_ID,secretAccessKey:e.R2_SECRET_ACCESS_KEY,region:'auto'})
-           stage='privado'
-           const sum=bytes=>new Bun.CryptoHasher('sha256').update(bytes).digest('hex')
-           const hashes=[],draft=[]
-           for(const f of current){
-            const found=atts.filter(x=>x.sizeBytes===f.size&&x.url.startsWith('r2priv:')&&!x.url.includes('..'))
-            check(found.length===1,'anexo')
-            const a=found[0],obj=s3.file(a.url.slice(7))
-            check((await obj.stat()).size===f.size,'objeto')
-            hashes.push(sum(await obj.arrayBuffer())===f.new)
-            draft.push(base.attachments.some(x=>x.id===a.id&&x.url===a.url&&x.sizeBytes===f.size))
+           const report=x=>{
+           const studio=x.blocks.filter(b=>b.content.kind==='studio')
+           const fala=x.blocks.find(b=>b.content.kind==='dialogue')
+           return {studios:studio.length,project:studio.length===1&&sha(studio[0].content.initialProject)===current.project,dialogue:fala?.content.text===current.text,video:x.blocks.filter(b=>b.content.kind==='video').length}
            }
-           return {hashes,draft,v:videos.length,planned:base.plannedVideos.length,atts:atts.length}
-
-           return metrics
-
-           }catch(e){return {error:stage,reason:['alvo','curso','faixa','aula','midia','armazenamento','edicao','conteudo','concorrencia','anexo','objeto','integridade','publicado','editorial','rascunho','canal','blocos','arquivo','config'].includes(e.message)?e.message:'falha'}}
+           return {published:report(pub),draft:report(base)}
+           }catch(e){return {error:stage}}
           }
-          const files=[{"name": "atividades.pdf", "old": "5b6463d2714521c566a845b8cd0b9760ad8e7fa782198284a1c6abd83cb9fb0f", "new": "4010aeac779df762d9574a05dfbb52c8e4a002b8c16ee5abf59420b4fcd0f593", "prev": 5987887, "size": 5937174}, {"name": "atividades.docx", "old": "da618959eeaf7e0dd6ea40570c90281b55539fc6abbb6700108dddf2d0d301a8", "new": "e983cbc8b920259572589cc5939802956413fe9cb55b1e503ff409bca800a272", "prev": 2227326, "size": 2229955}]
-          const slug='matematica-olimpica-construtor',lesson=slug+'-01-contar-e-comparar'
-          const data={slug,lesson,current:files}
-          const original=course({...data,phase:'ler'})
-          const {snapshot,...summary}=original
-          console.log('MA27 material',JSON.stringify({...summary,att:undefined}))
-          console.log('MA27 docs',JSON.stringify(summary.att))
-          if(summary.error)throw Error('sem leitura')
+          console.log('MA27 computacao-arquiteto-aula-4',JSON.stringify(course({"lesson": "computacao-arquiteto-aula-4", "slug": "computacao-arquiteto", "current": {"project": "5f9da4249df89225f78bdb5dd0ab4c1057b2b13f41384d5237c9e4fc8cedcb38", "text": "Monte as duas perguntas do totem e teste com tr\u00eas visitantes."}})))
+          console.log('MA27 computacao-realizador-aula-3',JSON.stringify(course({"lesson": "computacao-realizador-aula-3", "slug": "computacao-realizador", "current": {"project": "3b6a7e285ece38ddda56768f7bce00e79b91195bd6ff5ec7d06b576f3afbb121", "text": "Monte a regra do saldo e teste nos dois turnos."}})))
+          console.log('MA27 computacao-visionario-aula-1',JSON.stringify(course({"lesson": "computacao-visionario-aula-1", "slug": "computacao-visionario", "current": {"project": "881004fc11c4b77fe7c7a4a8bc3bbffbb8d42dd811d8cd2946f88a4eb06a9590", "text": "Monte a fun\u00e7\u00e3o do alerta e teste com 22%, 30% e 41%."}})))
           NODE
