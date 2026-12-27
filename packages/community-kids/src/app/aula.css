@@ -661,3 +661,34 @@ body:has(.kz-aula-resposta) .sz-lesson-nav-immersive {
 .sz-faisca-faca [data-ninhos="4"] [data-fg-drop="chao"] > button[aria-pressed="true"] {
   outline: 4px solid var(--sz-action);
 }
+
+/* O resultado fica no lugar do Estúdio, com a capa do projeto se o aparelho a guardou. */
+.kz-resultado-do-projeto {
+  position: relative;
+  display: grid;
+  align-items: center;
+  gap: var(--fx-vao);
+  padding: calc(var(--fx-toque) + var(--fx-vao)) var(--fx-vao) var(--fx-vao);
+  overflow-wrap: anywhere;
+}
+.kz-resultado-do-projeto > * {
+  min-width: 0;
+}
+/* Em telas curtas a miniatura não pode empurrar a ação para baixo da barra fixa. */
+@media (width < 40rem) and (height < 48rem) {
+  .kz-resultado-do-projeto > .kz-foto,
+  .kz-resultado-do-projeto .kz-janela__figura {
+    display: none;
+  }
+  .kz-resultado-do-projeto {
+    padding-inline: 0;
+  }
+}
+@media (width >= 68rem) {
+  .kids-aula .sz-lesson-immersive[data-layout="reading"]:has(.kz-resultado-do-projeto) {
+    max-width: 65rem;
+  }
+  .kz-resultado-do-projeto:has(> .kz-foto) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}

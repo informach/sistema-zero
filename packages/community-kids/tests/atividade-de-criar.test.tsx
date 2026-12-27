@@ -5,6 +5,7 @@ import {
   EstadoDoEnvio,
   JanelaDeEnviado,
   JanelaDeEnvio,
+  ResultadoDoProjeto,
 } from '@sistemazero/member-shell/components/atividade/enviar'
 import { OutraVersao } from '@sistemazero/member-shell/components/atividade/outra-versao'
 import {
@@ -273,4 +274,61 @@ test('"Seu jogo foi!" só oferece Compartilhar onde a aula deixa', () => {
   const outra = naAula('explorador', <JanelaDeEnviado titulo="Seu jogo foi!" onFechar={nada} />)
   expect(outra.queryByRole('button', { name: 'Compartilhar' }) === null).toBe(true)
   expect(outra.getByRole('button', { name: 'Continuar a aula' }) !== null).toBe(true)
+})
+
+describe('resultado do projeto na aula', () => {
+  for (const faixa of ['faisca', 'explorador', 'construtor'] as const) {
+    test(`uma entrega guardada pode ser repetida no ${faixa}`, () => {
+      const onEnviar = mock(nada)
+      const onVoltar = mock(nada)
+      const tela = naAula(
+        faixa,
+        <ResultadoDoProjeto
+          falhou
+          quando={null}
+          capa={async () => null}
+          onVoltar={onVoltar}
+          onEnviar={onEnviar}
+          onCompartilhar={nada}
+        />,
+      )
+      expect(
+        document.activeElement ===
+          tela.getByRole('region', { name: 'Não foi possível enviar o projeto' }),
+      ).toBe(true)
+      expect(tela.queryByRole('button', { name: 'Compartilhar' })).toBeNull()
+      expect(Boolean(tela.queryByRole('button', { name: 'Chamar um adulto' }))).toBe(
+        faixa !== 'construtor',
+      )
+      fireEvent.click(tela.getByRole('button', { name: 'Tentar de novo' }))
+      expect(onEnviar).toHaveBeenCalledTimes(1)
+      fireEvent.click(tela.getByRole('button', { name: 'Voltar ao editor' }))
+      expect(onVoltar).toHaveBeenCalledTimes(1)
+    })
+  }
+  test('Compartilhar só aparece na aula que oferece a ação e a capa vem do projeto', async () => {
+    const onCompartilhar = mock(nada)
+    const props = {
+      falhou: false,
+      quando: '2026-12-24T18:20:00.000Z',
+      capa: async () => '/capa.png',
+      onVoltar: nada,
+      onEnviar: nada,
+    }
+    const tela = naAula(
+      'inventor',
+      <ResultadoDoProjeto {...props} onCompartilhar={onCompartilhar} />,
+    )
+    expect(tela.getByRole('heading').textContent).toBe('Projeto enviado!')
+    await waitFor(() => expect(tela.container.querySelector('img[src="/capa.png"]')).toBeTruthy())
+    fireEvent.click(tela.getByRole('button', { name: 'Compartilhar' }))
+    expect(onCompartilhar).toHaveBeenCalledTimes(1)
+    tela.unmount()
+    const semMural = naAula('realizador', <ResultadoDoProjeto {...props} />)
+    await waitFor(() =>
+      expect(semMural.container.querySelector('img[src="/capa.png"]')).toBeTruthy(),
+    )
+    expect(semMural.queryByRole('button', { name: 'Compartilhar' })).toBeNull()
+    expect(semMural.getByRole('button', { name: 'Enviar de novo' })).toBeTruthy()
+  })
 })
