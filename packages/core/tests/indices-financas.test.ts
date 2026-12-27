@@ -24,7 +24,10 @@ test('mapa e jogo compartilham a edição, mantendo o título e os limites de ca
         expect(regra.forecast?.slice(1)).toEqual(cena.forecast?.slice(1))
         expect(Boolean(regra.proof)).toBe(Boolean(cena.proof))
         expect(regra.testLimit).toBe(cena.testLimit)
-        expect(regra.visual?.total).toBe(cena.kind === 'split' ? cena.visual?.total : undefined)
+        const total = cena.kind === 'split' ? cena.visual?.total : undefined
+        if (total !== undefined && typeof total !== 'number')
+          throw Error('O total da rodada precisa ser numérico.')
+        expect(regra.visual?.total).toBe(total)
       }
     }
     expect(() => regraDaRodada(tier, jogos.length + 1, 1)).toThrow()
