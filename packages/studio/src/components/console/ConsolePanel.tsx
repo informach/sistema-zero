@@ -110,8 +110,8 @@ export function ConsolePanel({
   }, [lastId])
 
   return (
-    <div className="flex h-full flex-col">
-      <div className="flex items-center justify-between gap-2 border-b border-sz-border-soft px-3 py-1.5">
+    <div className="sz-console h-full">
+      <div className="sz-console__tools flex items-center justify-between gap-2 px-3 py-1.5">
         {variant === 'messages' ? (
           <fieldset className="sz-pro-seg">
             <legend className="sr-only">{t('console.filter.label')}</legend>
@@ -141,7 +141,7 @@ export function ConsolePanel({
       <div
         ref={scrollRef}
         onScroll={onScroll}
-        className="flex-1 overflow-auto px-3 py-2 font-mono text-xs"
+        className="sz-console__log flex-1 overflow-auto px-3 py-2 font-mono text-xs"
       >
         {entries.length === 0 ? (
           <p className="text-sz-fg-mute">

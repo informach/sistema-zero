@@ -66,7 +66,9 @@ export function proFileKind(
     return { tone: 'dir', short: '', descriptionKey: DESCRIPTION_KEYS.dir, config: false }
   const name = path.slice(path.lastIndexOf('/') + 1)
   const extension = name.includes('.') ? name.slice(name.lastIndexOf('.') + 1).toLowerCase() : ''
-  const main = options.entrypoint ? path === options.entrypoint : isDefaultProEntrypoint(path)
+  const main = options.entrypoint
+    ? path === options.entrypoint
+    : DEFAULT_PRO_ENTRYPOINTS.includes(path)
   if (isProConfigPath(path)) {
     return {
       tone: 'config',
@@ -114,9 +116,13 @@ export function proFileKind(
 }
 
 /** Sem `entrypoint` explícito, o JS começa pelo mesmo arquivo que o workspace abre primeiro. */
-function isDefaultProEntrypoint(path: string): boolean {
-  return ['src/main.tsx', 'src/main.ts', 'src/main.js', 'src/main.py', 'main.py'].includes(path)
-}
+export const DEFAULT_PRO_ENTRYPOINTS: readonly string[] = [
+  'src/main.tsx',
+  'src/main.ts',
+  'src/main.js',
+  'src/main.py',
+  'main.py',
+]
 
 /** O nome que a criança lê na aba e na lista: só o arquivo, sem a pasta. */
 export function proFileBaseName(path: string): string {

@@ -30,6 +30,11 @@ describe('buildTreeView', () => {
     expect(src?.children.map((c) => c.name)).toEqual(['lib', 'App.tsx', 'main.ts'])
   })
 
+  it('destaca a entrada do Kids entre os arquivos e preserva as pastas e a ordem das demais linhas', () => {
+    const src = buildTreeView(tree, 'src/main.ts').find((n) => n.path === 'src')
+    expect(src?.children.map((c) => c.name)).toEqual(['lib', 'main.ts', 'App.tsx'])
+  })
+
   it('calcula profundidade para indentação', () => {
     const roots = buildTreeView(tree)
     expect(roots.find((n) => n.path === 'package.json')?.depth).toBe(0)

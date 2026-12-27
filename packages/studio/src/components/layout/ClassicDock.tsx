@@ -180,6 +180,7 @@ export function ClassicDock({
       ref={gaveta}
       className="sz-pro-dock sz-classic-dock"
       data-variant={variant}
+      data-python-messages={python && active === 'console' ? '' : undefined}
       aria-label={t('pro.dock.label')}
     >
       <AbasDaGaveta

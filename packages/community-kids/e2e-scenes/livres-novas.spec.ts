@@ -2,7 +2,7 @@ import { expect, test } from '@playwright/test'
 
 /**
  * As telas livres do Corre Dino e as três experiências novas (02/11/2026) abrem num navegador de
- * verdade: a tela livre aparece (`.sz-scene-prancha` da `Frame`), sem erro na página, e o Zappy fala.
+ * verdade: a tela livre ou a experiência do Kids aparece sem erro na página.
  * O comportamento de cada tela é dos testes do member-shell; aqui é a montagem real.
  */
 const CASOS: [curso: string, bloco: string][] = [
@@ -45,8 +45,22 @@ for (const largura of [1366, 320]) {
       page.on('pageerror', (erro) => erros.push(erro.message))
       await page.setViewportSize({ width: largura, height: 844 })
       await page.goto(`/?course=${curso}&block=${bloco}&width=900`)
-      await expect(page.locator('.sz-scene-prancha')).toBeVisible()
-      await expect(page.getByRole('button', { name: 'Recomeçar experiência' })).toBeVisible()
+      if (curso === 'dino' && bloco === 'experiencia-gravidade') {
+        const mesa = page.locator('.kz-experimento')
+        await expect(mesa.getByRole('img', { name: /O Dino a/ })).toBeVisible()
+        const acao = (name: string) => mesa.getByRole('button', { name, exact: true })
+        await acao('Desligada').click()
+        await expect(acao('Desligada')).toHaveAttribute('aria-pressed', 'true')
+        await acao('Ligada').click()
+        await expect(acao('Ligada')).toHaveAttribute('aria-pressed', 'true')
+        await acao('Pular').click()
+        await acao('Recomeçar').click()
+        await expect(acao('Pular')).toBeEnabled()
+        await expect(acao('Conferir')).toBeVisible()
+      } else {
+        await expect(page.locator('.sz-scene-prancha')).toBeVisible()
+        await expect(page.getByRole('button', { name: 'Recomeçar experiência' })).toBeVisible()
+      }
       const medida = await page.evaluate(() => ({
         conteudo: document.documentElement.scrollWidth,
         janela: innerWidth,

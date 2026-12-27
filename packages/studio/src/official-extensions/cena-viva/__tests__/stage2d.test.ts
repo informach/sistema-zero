@@ -87,10 +87,11 @@ describe('palco 2D da Cena Viva', () => {
     expect(bar?.style.height).toBe('100px')
   })
 
-  test('o Parar avisa o Estúdio', () => {
+  test('o placar abre zerado e o Parar avisa o Estúdio', () => {
     boot()
+    expect(reports).toEqual([{ acao: 'placar', estrelas: 0 }])
     byLabel('Parar')?.click()
-    expect(reports).toEqual([{ acao: 'parar' }])
+    expect(reports).toEqual([{ acao: 'placar', estrelas: 0 }, { acao: 'parar' }])
   })
 
   test('o documento que nasceu de arrumar o palco abre parado; o Rodar roda', async () => {

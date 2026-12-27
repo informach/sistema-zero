@@ -11,7 +11,7 @@ import type { ProWorkspaceIntent } from '../../state/proWorkspaceOperations'
 import { useT } from '../../studio/i18n'
 import { useTelaDoKids } from '../../studio/useTelaDoKids'
 import { LadrilhoDoArquivo } from './LadrilhoDoArquivo'
-import { isProConfigPath, proFileKind } from './proFileKinds'
+import { DEFAULT_PRO_ENTRYPOINTS, isProConfigPath, proFileKind } from './proFileKinds'
 import { buildTreeView, type TreeViewNode } from './proTreeView'
 
 export interface ProFileTreeProps {
@@ -60,7 +60,10 @@ export function ProFileTree({
     s.project && isPythonProject(s.project) ? s.project.python.entrypoint : null,
   )
 
-  const roots = useMemo(() => buildTreeView(tree), [tree])
+  const firstFile = kids
+    ? (entrypoint ?? DEFAULT_PRO_ENTRYPOINTS.find((path) => tree[path]?.kind === 'file'))
+    : undefined
+  const roots = useMemo(() => buildTreeView(tree, firstFile), [tree, firstFile])
   const yours = roots.filter((node) => !isProConfigPath(node.path))
   const config = roots.filter((node) => isProConfigPath(node.path))
   const [configOpen, setConfigOpen] = useState(() => isProConfigPath(activeFile))

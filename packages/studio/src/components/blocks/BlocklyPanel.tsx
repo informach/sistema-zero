@@ -147,6 +147,7 @@ function blocklyWorkspaceConfiguration(
   largeControls = false,
   /** Os controles do canto são os do Blockly; no Kids são os `BotoesDaMesa`. */
   nativeControls = true,
+  embeddedLesson = false,
 ): Blockly.BlocklyOptions {
   return {
     media: BLOCKLY_MEDIA_PATH,
@@ -158,7 +159,15 @@ function blocklyWorkspaceConfiguration(
     zoom: {
       controls: nativeControls,
       wheel: true,
-      startScale: largeControls ? (horizontalLayout ? 1 : 1.15) : horizontalLayout ? 0.8 : 1,
+      startScale: largeControls
+        ? horizontalLayout
+          ? 1
+          : 1.15
+        : embeddedLesson
+          ? 0.65
+          : horizontalLayout
+            ? 0.8
+            : 1,
       minScale: 0.4,
       maxScale: 1.8,
     },
@@ -1726,6 +1735,7 @@ export function BlocklyPanel({ className, onWorkspaceReady }: BlocklyPanelProps)
         container,
         largeControlsRef.current,
         !telaDoKidsRef.current,
+        Boolean(container.closest('.kz-estudio-na-aula')),
       ),
       toolbox: initialToolbox,
     })
