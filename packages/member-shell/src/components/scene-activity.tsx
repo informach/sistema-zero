@@ -39,6 +39,7 @@ import {
   sceneTargets,
   textoFalado,
 } from '@sistemazero/core/learning/scene'
+import { BotaoComFigura, RotuloDaAtividade, usePecasDoKids } from '@sistemazero/ui/kids'
 import {
   AlertTriangle,
   ArrowDown,
@@ -46,6 +47,7 @@ import {
   Check,
   Eye,
   FlaskConical,
+  Gamepad2,
   Info,
   Lightbulb,
   RotateCcw,
@@ -75,6 +77,7 @@ import type { LessonBlockView } from '../lib/types'
 import { useMenosMovimento } from '../lib/use-menos-movimento'
 import { DialogueBlockView, type DialogueSpeech } from './dialogue-block'
 import { ExperienceComparison } from './experience-scene'
+import { ExperimentoDoKids, temExperimentoDoKids } from './experimentos-do-kids'
 import { ExplorationPieces } from './exploration-pieces'
 import { ExplorationStage, SceneButton } from './exploration-stage'
 import { useLearningExecution } from './learning-execution-context'
@@ -407,6 +410,8 @@ export function SceneActivityView({
   )
 
   const free = activity.setup?.freeExploration === true
+  const experimentoKids =
+    usePecasDoKids() && free && !content.checkpoint && temExperimentoDoKids(activity)
   const guided = free ? discoveryGuidance(activity, visto) : gardenStep(m, visto)
   const instruction = guided?.text ?? content.instructions
   /**
@@ -1168,27 +1173,31 @@ export function SceneActivityView({
   /* ⚠️⚠️ "Uma pista" SOME depois de concluir (a caixa da pista já sumia, e o botão virava um
      clique mudo que ainda CONTAVA pista no relatório do professor) e fica fechado com o palpite
      pendente: várias pistas respondem o palpite (review do lote 2). */
+  const pedirDica = () => {
+    const level = Math.min(hints.length, hint + 1)
+    setHint(level)
+    // ⚠️ A AÇÃO tem três degraus (`SCENE_LIMITS.hint`), mas o editor aceita dez
+    // pistas: a tela mostra todas, e a evidência satura em três.
+    dispatch({
+      type: 'hint',
+      level: Math.min(level, SCENE_LIMITS.hint.max),
+    })
+    // ⚠️ A pista é CONGELADA no clique (full review de experiência, M1) e dita
+    // UMA vez, pela região da moldura: a caixa não é região viva.
+    const passo = passoDaPista(level)
+    setPistaCongelada({ nivel: level, passo })
+    anunciar(`Pista ${level} de ${hints.length}. ${passo.texto}`)
+  }
+  const dicaKids = !conclusao ? (
+    <BotaoComFigura acao="dica" disabled={bloqueado || hint >= hints.length} onClick={pedirDica} />
+  ) : null
   const umaPista = !conclusao ? (
     <SceneButton
       tom="ferramenta"
       className="min-w-11"
       // ⚠️ Desliga no último degrau: o quarto clique não fazia nada.
       disabled={bloqueado || hint >= hints.length}
-      onClick={() => {
-        const level = Math.min(hints.length, hint + 1)
-        setHint(level)
-        // ⚠️ A AÇÃO tem três degraus (`SCENE_LIMITS.hint`), mas o editor aceita dez
-        // pistas: a tela mostra todas, e a evidência satura em três.
-        dispatch({
-          type: 'hint',
-          level: Math.min(level, SCENE_LIMITS.hint.max),
-        })
-        // ⚠️ A pista é CONGELADA no clique (full review de experiência, M1) e dita
-        // UMA vez, pela região da moldura: a caixa não é região viva.
-        const passo = passoDaPista(level)
-        setPistaCongelada({ nivel: level, passo })
-        anunciar(`Pista ${level} de ${hints.length}. ${passo.texto}`)
-      }}
+      onClick={pedirDica}
     >
       <Lightbulb size={16} aria-hidden />
       <span className="max-[30rem]:sr-only">Uma pista</span>
@@ -1330,18 +1339,24 @@ export function SceneActivityView({
         <div>
           {/* `sz-lesson-chip` + `data-chip`: gancho ESTÁVEL do tema (invariante 8). O rótulo é
               VERBO, como os demais chips da aula. */}
-          <p
-            className="sz-lesson-chip mb-1 inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-[.16em] text-primary"
-            data-chip="experimentation"
-          >
-            <FlaskConical size={14} aria-hidden />
-            Experimente
-          </p>
+          {experimentoKids ? (
+            <RotuloDaAtividade icone={Gamepad2} cor="verde">
+              Jogue
+            </RotuloDaAtividade>
+          ) : (
+            <p
+              className="sz-lesson-chip mb-1 inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-[.16em] text-primary"
+              data-chip="experimentation"
+            >
+              <FlaskConical size={14} aria-hidden />
+              Experimente
+            </p>
+          )}
           {/* ⚠️ O título CONTINUA existindo (é o nome acessível da `<section>`); quando o
               cabeçalho da parte já disse a mesma frase, ele vira `sr-only`. */}
           <h3
             id={`${id}-title`}
-            className={`sz-display text-xl font-bold sm:text-2xl${tituloJaDito(content.title, secao) ? ' sz-scene-title-repeated sr-only' : ''}`}
+            className={`sz-display text-xl font-bold sm:text-2xl${experimentoKids || tituloJaDito(content.title, secao) ? ' sz-scene-title-repeated sr-only' : ''}`}
           >
             {content.title}
           </h3>
@@ -1436,7 +1451,13 @@ export function SceneActivityView({
                       ),
                     }}
                   >
-                    {m === 'island-3d' ? (
+                    {experimentoKids ? (
+                      <ExperimentoDoKids
+                        dica={dicaKids}
+                        pista={hint > 0 ? hintText : null}
+                        desfazer={desfazer}
+                      />
+                    ) : m === 'island-3d' ? (
                       <IslandDiscovery />
                     ) : m === 'touch-response' || m === 'found-counter' ? (
                       <ProposedGarden part={m === 'touch-response' ? 'touch' : 'count'} />

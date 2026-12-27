@@ -114,7 +114,9 @@ export function NaveDoKids({ par }: { par: Colisao }) {
 export function EscolhasDaColisao({
   par,
   dispatch,
+  comAcoes = true,
 }: {
+  comAcoes?: boolean
   par: Colisao
   dispatch: (acao: SceneAction) => void
 }) {
@@ -141,14 +143,20 @@ export function EscolhasDaColisao({
           </div>
         </fieldset>
       ))}
-      <div className="kz-colisao__acoes">
-        <Botao papel="outro" icone={RotateCcw} onClick={() => dispatch({ type: 'reset' })}>
-          Voltar ao começo
-        </Botao>
-        <Botao papel="outro" icone={Play} onClick={() => dispatch({ type: 'advance', seconds: 1 })}>
-          Passar 1 segundo
-        </Botao>
-      </div>
+      {comAcoes && (
+        <div className="kz-colisao__acoes">
+          <Botao papel="outro" icone={RotateCcw} onClick={() => dispatch({ type: 'reset' })}>
+            Voltar ao começo
+          </Botao>
+          <Botao
+            papel="outro"
+            icone={Play}
+            onClick={() => dispatch({ type: 'advance', seconds: 1 })}
+          >
+            Passar 1 segundo
+          </Botao>
+        </div>
+      )}
     </div>
   )
 }

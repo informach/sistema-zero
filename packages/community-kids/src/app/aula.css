@@ -841,3 +841,80 @@ body:has(.kz-aula-resposta) .sz-lesson-nav-immersive {
     text-align: center;
   }
 }
+
+/* Na coluna da aula, o palco e os números precedem as escolhas. */
+.kz-experimento {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: calc(var(--fx-vao) * 0.6);
+  container: experimento / inline-size;
+  font-size: var(--fx-texto);
+  color: var(--sz-ink);
+}
+.kz-experimento__cena {
+  width: 100%;
+  display: block;
+  border-radius: var(--fx-raio);
+}
+.kz-experimento__numeros,
+.kz-experimento__acoes,
+.kz-experimento__linha,
+.kz-experimento__resposta {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: calc(var(--fx-vao) * 0.45);
+}
+.kz-experimento__numeros span {
+  background: var(--sz-ground);
+  font-weight: 800;
+  border-radius: var(--fx-raio);
+  padding: 0.45em 0.8em;
+}
+.kz-experimento__linha [aria-pressed="true"] {
+  outline: 3px solid var(--sz-action);
+  outline-offset: 1px;
+}
+.kz-experimento__linha [aria-pressed="true"]:focus-visible {
+  outline-color: var(--sz-ink);
+  outline-offset: 4px;
+}
+.kz-experimento .kz-botao {
+  white-space: normal;
+  min-height: max(44px, var(--fx-toque));
+  height: auto;
+  min-width: 0;
+  padding-inline: 0.8em;
+  max-width: 100%;
+}
+.kz-experimento__acoes {
+  justify-content: center;
+}
+.kz-experimento__resposta {
+  padding: var(--fx-vao);
+  border-radius: var(--fx-raio);
+  background: var(--kz-quase-suave);
+}
+.kz-experimento__resposta[data-acerto="true"] {
+  background: var(--kz-certo-suave);
+}
+.kz-experimento summary {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  cursor: pointer;
+  text-decoration: underline;
+}
+.kz-experimento .kz-colisao {
+  gap: calc(var(--fx-vao) * 0.55);
+}
+@container experimento (width >= 35rem) {
+  .kz-experimento .kz-colisao fieldset {
+    display: flow-root;
+  }
+  .kz-experimento .kz-colisao legend {
+    float: left;
+    width: 28%;
+    padding-block: 0.6em;
+  }
+}

@@ -16,6 +16,7 @@ import {
   Fechar,
   Progresso,
   Recado,
+  Voltar,
 } from '@sistemazero/member-shell/components/kids'
 import { ASSUNTO } from '@sistemazero/ui/kids/galeria/assunto'
 import {
@@ -143,6 +144,7 @@ function EsperaNoLugar({
   frase,
   lugar = 'tela',
   galeria,
+  projeto,
   capa,
   novaTentativa,
   aoVoltar,
@@ -192,11 +194,32 @@ function EsperaNoLugar({
       jaVista={jaVista}
       titulo={titulo}
       ouvir={texto ? [`${titulo}.`, texto] : [titulo]}
-      acoes={demorando ? <Saidas tentarDeNovo={tentarDeNovo} aoVoltar={aoVoltar} /> : null}
+      acoes={
+        demorando ? (
+          <Saidas tentarDeNovo={tentarDeNovo} aoVoltar={projeto?.voltar ?? aoVoltar} />
+        ) : null
+      }
     >
       {texto}
     </Espera>
   )
+  if (projeto && momento === 'estudio' && lugar === 'tela') {
+    return (
+      <section className="kz-abrindo-projeto" aria-label="Estúdio">
+        <header className="kz-barra">
+          <Voltar como="button" rotulo="Voltar para Meus jogos" onClick={projeto.voltar} />
+          <h1 className="kz-nome min-w-0 flex-1 truncate" title={projeto.nome}>
+            {projeto.nome}
+          </h1>
+          <span className="kz-linha kz-apoio">
+            <Blocks aria-hidden />
+            Estúdio
+          </span>
+        </header>
+        <div className="kz-no-lugar">{cena}</div>
+      </section>
+    )
+  }
   if (ferramenta) return <PortaDaGaleria ferramenta={ferramenta}>{cena}</PortaDaGaleria>
   return lugar === 'parte' ? cena : <div className="kz-no-lugar">{cena}</div>
 }

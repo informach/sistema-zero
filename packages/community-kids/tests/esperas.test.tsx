@@ -279,3 +279,19 @@ describe('moldura enquanto o mapa abre', () => {
     })
   }
 })
+
+test('a espera do editor identifica o projeto, permite voltar e não lê o nome em voz alta', () => {
+  const voltar = mock(() => {})
+  render(
+    naFaixa(
+      'construtor',
+      <EsperaDaFaixa ferramenta="estudio" projeto={{ nome: 'Chuva de pedras', voltar }} />,
+    ),
+  )
+  expect(screen.getByRole('heading', { name: 'Chuva de pedras' })).toBeTruthy()
+  const status = screen.getByRole('status')
+  expect(status.textContent).toContain('Abrindo o Estúdio')
+  expect(status.textContent).not.toContain('Chuva de pedras')
+  fireEvent.click(screen.getByRole('button', { name: 'Voltar para Meus jogos' }))
+  expect(voltar).toHaveBeenCalledTimes(1)
+})
