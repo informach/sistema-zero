@@ -79,6 +79,7 @@ function BoardWorkspace({
     lesson,
     capaDaFaisca ? faiscaCapa : undefined,
     adapter.mode === 'kids' && !lesson && adapter.boardStorage !== 'temporary',
+    adapter.viewerId,
   )
   const { saindo, sair } = useSairDoQuadro(state)
   const [deleting, setDeleting] = useState(false)

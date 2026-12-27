@@ -15,7 +15,7 @@ import { type ReactNode, useEffect, useRef, useState } from 'react'
 import {
   type PassoDaDemonstracao,
   type RoteiroDaDemonstracao,
-  roteiroDaDemonstracao,
+  roteiroNaRodada,
 } from './demonstracoes'
 import { Encaixe } from './encaixe'
 
@@ -215,7 +215,7 @@ function CenaDoExemplo({
 
 /** O exemplo de uma rodada para o player; `null` quando o jogo não tem demonstração. */
 export function exemploDaRodada(config: FaiscaGameConfig): ExemploDaRodada | null {
-  const roteiro = roteiroDaDemonstracao(config)
+  const roteiro = roteiroNaRodada(config)
   return (
     roteiro && {
       falas: roteiro.passos.map(({ fala }) => fala),

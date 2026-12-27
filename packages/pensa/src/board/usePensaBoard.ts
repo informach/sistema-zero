@@ -11,6 +11,7 @@ import {
 } from '@sistemazero/core/pensa'
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { PensaApiError, type PensaTransport } from '../core/types'
+import { guardarNaAba, lerDaAba, tirarDaAba } from './rascunho-da-aba'
 
 /** Voltou do quadro e a lista não veio de novo: a que está na tela continua valendo. */
 export const LISTA_PARADA = 'Não foi possível atualizar a lista.'
@@ -27,6 +28,7 @@ export function usePensaBoard(
    */
   coverFor?: (document: PensaBoardDocument) => Promise<string | null>,
   retryWhenOnline = false,
+  viewerId?: string,
 ) {
   const [items, setItems] = useState<ReturnType<typeof PensaBoardListSchema.parse>>([])
   const [board, setBoard] = useState<{
@@ -57,6 +59,30 @@ export function usePensaBoard(
     lock = useRef(false),
     current = useRef(board)
   current.current = board
+  const dono = retryWhenOnline && !readOnly && !singleBoard ? viewerId : undefined
+  const [naAba, marcarNaAba] = useState(false)
+  const receber = useCallback(
+    (found: PensaBoardView) => {
+      const confirmado = JSON.stringify(found.document)
+      confirmDocument(confirmado)
+      const salvo = dono ? lerDaAba(dono, found.id) : null
+      if (salvo && JSON.stringify(salvo.document) !== confirmado) {
+        setBoard({ ...found, document: salvo.document })
+        if (salvo.baseRevision !== found.revision) {
+          setConflict(found)
+          return
+        }
+        pending.current = { id: found.id, input: salvo, covered: true }
+        marcarNaAba(true)
+        setOfflineSave(true)
+        setError('A edição desta aba ainda não foi confirmada.')
+        return
+      }
+      if (salvo && dono) tirarDaAba(dono, found.id)
+      setBoard(found)
+    },
+    [dono, confirmDocument],
+  )
   const refresh = useCallback(async () => {
     if (singleBoard) return
     const rows = PensaBoardListSchema.parse(await transport.request('/boards'))
@@ -73,8 +99,7 @@ export function usePensaBoard(
         if (initialId) {
           const found = PensaBoardViewSchema.parse(await transport.request(`/boards/${initialId}`))
           if (mounted) {
-            setBoard(found)
-            confirmDocument(JSON.stringify(found.document))
+            receber(found)
           }
         }
       } catch (cause) {
@@ -89,7 +114,7 @@ export function usePensaBoard(
       mounted = false
       active.current = false
     }
-  }, [transport, refresh, initialId, confirmDocument])
+  }, [transport, refresh, initialId, receber])
   const dirty = board !== null && JSON.stringify(board.document) !== confirmed
   useEffect(() => {
     if (!dirty) return
@@ -136,10 +161,12 @@ export function usePensaBoard(
       )
       if (!active.current || current.current?.id !== attempt.id) return
       pending.current = null
+      marcarNaAba(false)
       if (result.conflict) {
         setConflict(result.board)
         return
       }
+      if (dono) tirarDaAba(dono, attempt.id)
       setBoard(result.board)
       current.current = result.board
       confirmDocument(JSON.stringify(result.board.document))
@@ -147,7 +174,10 @@ export function usePensaBoard(
       return result.board
     } catch {
       if (active.current) {
-        setOfflineSave(retryWhenOnline && navigator.onLine === false)
+        const offline = retryWhenOnline && navigator.onLine === false
+        if (offline && dono && attempt.input.baseRevision > 0)
+          marcarNaAba(guardarNaAba(dono, attempt.id, attempt.input))
+        setOfflineSave(offline)
         setError(
           'Não foi possível confirmar a gravação. A edição continua nesta janela. Tente guardar de novo antes de sair.',
         )
@@ -157,7 +187,7 @@ export function usePensaBoard(
       if (active.current) setBusy(false)
       finish()
     }
-  }, [transport, readOnly, conflict, refresh, confirmDocument, coverFor, retryWhenOnline])
+  }, [transport, readOnly, conflict, refresh, confirmDocument, coverFor, retryWhenOnline, dono])
   const waitingForNetwork =
     offlineSave && retryWhenOnline && !!error && dirty && !readOnly && !conflict
   useEffect(() => {
@@ -196,8 +226,7 @@ export function usePensaBoard(
     try {
       const found = PensaBoardViewSchema.parse(await transport.request(`/boards/${id}`))
       if (!active.current) return
-      setBoard(found)
-      confirmDocument(JSON.stringify(found.document))
+      receber(found)
       setUndo([])
       setRedo([])
     } catch {
@@ -364,6 +393,7 @@ export function usePensaBoard(
   }
   function resolveConflict(keepLocal: boolean) {
     if (!conflict || !board) return
+    if (dono && !keepLocal) tirarDaAba(dono, board.id)
     const doc = keepLocal ? board.document : conflict.document
     setBoard({ ...conflict, document: doc })
     confirmDocument(JSON.stringify(conflict.document))
@@ -387,6 +417,7 @@ export function usePensaBoard(
     error,
     conflict,
     waitingForNetwork,
+    guardedInTab: waitingForNetwork && naAba,
     canUndo: undo.length > 0,
     canRedo: redo.length > 0,
     blocked: readOnly || busy || pending.current !== null || conflict !== null,

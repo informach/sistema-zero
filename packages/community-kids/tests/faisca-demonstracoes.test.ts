@@ -9,7 +9,7 @@ import { EXPLORADOR_INTERMEDIARIO_ACTIVITIES } from '@sistemazero/core/activity-
 import { FAISCA_FINANCAS_BASICO_ACTIVITIES } from '@sistemazero/core/activity-games/catalog-financas'
 import { FAISCA_INTERMEDIARIO_ACTIVITIES } from '@sistemazero/core/activity-games/catalog-intermediario'
 import { PLANOS_FINANCEIROS } from '@sistemazero/core/activity-games/catalog-planejamento'
-import { roteiroDaDemonstracao } from '../src/components/kids/jogos/demonstracoes'
+import { roteiroDaDemonstracao, roteiroNaRodada } from '../src/components/kids/jogos/demonstracoes'
 
 type Jogo = Readonly<{ title: string; rounds: readonly Readonly<{ config: FaiscaGameConfig }>[] }>
 
@@ -57,3 +57,21 @@ for (const [nivel, jogos] of Object.entries(NIVEIS))
           expect(jogada(config) === jogada(roteiro.exemplo), jogo.title).toBe(false)
     }
   })
+
+test('a balança tira um par por vez antes de repartir os cubos em quatro passos', () => {
+  const jogo: FaiscaGameConfig = {
+    mechanic: 'pesos',
+    stage: 'objeto',
+    hidden: 'saco',
+    count: 2,
+    leftCubes: 3,
+    rightCubes: 11,
+  }
+  const roteiro = roteiroNaRodada(jogo)
+  expect(roteiro?.passos).toHaveLength(4)
+  expect(roteiro?.passos.slice(0, 3).map((p) => p.alvo)).toEqual(
+    Array(3).fill('Tirar dos dois lados'),
+  )
+  expect(roteiro?.exemplo).toMatchObject({ leftCubes: 3, rightCubes: 7 })
+  expect(jogo.rightCubes).toBe(11)
+})

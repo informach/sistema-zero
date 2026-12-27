@@ -52,8 +52,16 @@ export function BarraDoPensa({
         miniatura={<FiguraDaFerramenta ferramenta="pensa" />}
         nome={nome}
         onMudarNome={aoMudarONome ? () => setNomeando(true) : undefined}
-        estado={estado.error ? 'falhou' : estado.dirty || estado.busy ? 'guardando' : 'guardado'}
-        conta={soAqui ? NESTE_COMPUTADOR : null}
+        estado={
+          estado.guardedInTab
+            ? 'guardado'
+            : estado.error
+              ? 'falhou'
+              : estado.dirty || estado.busy
+                ? 'guardando'
+                : 'guardado'
+        }
+        conta={soAqui || estado.guardedInTab ? NESTE_COMPUTADOR : null}
         apoios={<CreatorPresentationControls so="apoios" />}
         ajuda={chrome?.askHelp}
         desfazer={{ pode: estado.canUndo && !travada, onClick: () => aoAndar('undo') }}

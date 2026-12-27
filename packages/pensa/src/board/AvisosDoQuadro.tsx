@@ -3,6 +3,11 @@ import { Dizer } from '@sistemazero/ui/kids/galeria'
 import { Download } from 'lucide-react'
 import type { usePensaBoard } from './usePensaBoard'
 
+const NA_ABA = [
+  'Guardado neste aparelho, nesta aba.',
+  'Deixe a aba aberta. Quando a internet voltar, vou tentar guardar na sua conta.',
+] as const
+
 const SEM_REDE = [
   'Sem internet. Sua edição continua nesta janela.',
   'Mantenha o quadro aberto. Quando a internet voltar, vou tentar guardar na sua conta.',
@@ -31,7 +36,7 @@ export function AvisosDoQuadro({
 }) {
   // A gravação que falhou deixa o quadro por guardar; o resto do que dá errado já diz o que é.
   const naoGuardou = estado.error && estado.dirty
-  const mensagem = estado.waitingForNetwork ? SEM_REDE : NAO_GUARDOU
+  const mensagem = estado.guardedInTab ? NA_ABA : estado.waitingForNetwork ? SEM_REDE : NAO_GUARDOU
   return (
     <>
       {soVer ? (
