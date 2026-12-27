@@ -567,7 +567,7 @@ export function AberturaDaCrianca({
 }>) {
   const [refDaTela, tamanho] = useTamanhoDaTela()
   const simulado = useMemo(() => lerSimulado(content), [content])
-  if (!simulado) return <ProvaNaoAbriu onSair={onSair} />
+  if (!simulado) return <ProvaNaoAbriu faixa={faixa} onSair={onSair} />
   const abertura = aberturaDaCrianca(simulado, faixa)
   return (
     <TelaDaProva

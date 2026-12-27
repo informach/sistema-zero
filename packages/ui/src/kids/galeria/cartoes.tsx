@@ -93,7 +93,7 @@ export function JanelaDeOpcoes({
       figura={aoLado ? null : foto}
       simbolo={aoLado ? foto : null}
       figuraEhZappy={false}
-      largura={opcoes.length > 3 ? 'larga' : 'comum'}
+      largura={faixa !== 'explorador' && opcoes.length > 3 ? 'larga' : 'comum'}
       aEsquerda={aoLado}
       onFechar={onFechar}
       ouvir={

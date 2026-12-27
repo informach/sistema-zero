@@ -765,7 +765,7 @@ export function AberturaDoInventor({
 }>) {
   const [refDaTela, tamanho] = useTamanhoDaTela()
   const simulado = useMemo(() => lerSimulado(content), [content])
-  if (!simulado) return <ProvaNaoAbriu onSair={onSair} />
+  if (!simulado) return <ProvaNaoAbriu faixa="inventor" onSair={onSair} />
   const abertura = aberturaDoInventor(simulado, tamanho === 'celular')
   return (
     <TelaDaProva

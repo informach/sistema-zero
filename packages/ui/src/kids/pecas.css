@@ -4919,6 +4919,11 @@
       width: 23%;
     }
   }
+  @media (width >= 40rem) {
+    [data-band="explorador"] .kz-janela__titulo > .kz-janela__foto {
+      width: 9.5rem;
+    }
+  }
   .kz-janela__foto + .kz-secao {
     min-width: 0;
     overflow-wrap: anywhere;
