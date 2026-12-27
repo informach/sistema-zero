@@ -26,6 +26,7 @@ export function usePensaBoard(
    * tentativa de cada gravação e enviada junto (a repetição leva a MESMA). `null` = sem capa.
    */
   coverFor?: (document: PensaBoardDocument) => Promise<string | null>,
+  retryWhenOnline = false,
 ) {
   const [items, setItems] = useState<ReturnType<typeof PensaBoardListSchema.parse>>([])
   const [board, setBoard] = useState<{
@@ -33,6 +34,7 @@ export function usePensaBoard(
     document: PensaBoardDocument
     revision: number
   } | null>(null)
+  const [offlineSave, setOfflineSave] = useState(false)
   const [confirmed, setConfirmed] = useState<string | null>(null)
   const confirmedRef = useRef<string | null>(null)
   const finishing = useRef<Promise<void> | null>(null)
@@ -114,6 +116,7 @@ export function usePensaBoard(
         document: structuredClone(selected.document),
       },
     }
+    setOfflineSave(false)
     pending.current = attempt
     lock.current = true
     let finish: () => void = () => {}
@@ -143,16 +146,31 @@ export function usePensaBoard(
       await refresh().catch(() => {})
       return result.board
     } catch {
-      if (active.current)
+      if (active.current) {
+        setOfflineSave(retryWhenOnline && navigator.onLine === false)
         setError(
           'Não foi possível confirmar a gravação. A edição continua nesta janela. Tente guardar de novo antes de sair.',
         )
+      }
     } finally {
       lock.current = false
       if (active.current) setBusy(false)
       finish()
     }
-  }, [transport, readOnly, conflict, refresh, confirmDocument, coverFor])
+  }, [transport, readOnly, conflict, refresh, confirmDocument, coverFor, retryWhenOnline])
+  const waitingForNetwork =
+    offlineSave && retryWhenOnline && !!error && dirty && !readOnly && !conflict
+  useEffect(() => {
+    if (!waitingForNetwork) return
+    // Repete o mesmo pedido e a mesma revisão. Um conflito ainda exige a escolha do autor.
+    const retry = () => {
+      if (active.current && pending.current && pending.current.id === current.current?.id)
+        void save()
+    }
+    window.addEventListener('online', retry)
+    if (navigator.onLine) retry()
+    return () => window.removeEventListener('online', retry)
+  }, [waitingForNetwork, save])
   useEffect(() => {
     if (!board || !dirty || readOnly || busy || error || conflict) return
     const timer = setTimeout(() => void save(), 700)
@@ -368,6 +386,7 @@ export function usePensaBoard(
     loading,
     error,
     conflict,
+    waitingForNetwork,
     canUndo: undo.length > 0,
     canRedo: redo.length > 0,
     blocked: readOnly || busy || pending.current !== null || conflict !== null,

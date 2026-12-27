@@ -134,3 +134,35 @@ describe('gravação serializada do quadro', () => {
     expect(f.calls).toHaveLength(0)
   })
 })
+
+test('ao voltar a conexão, o Kids confirma uma vez a mesma edição pendente', async () => {
+  const f = fixture()
+  const anterior = Object.getOwnPropertyDescriptor(navigator, 'onLine')
+  const rede = (value: boolean) =>
+    Object.defineProperty(navigator, 'onLine', { configurable: true, value })
+  try {
+    const { result } = renderHook(() =>
+      usePensaBoard(f.transport, false, null, false, undefined, true),
+    )
+    await waitFor(() => expect(result.current.loading).toBe(false))
+    act(() => result.current.create())
+    rede(false)
+    f.setFail(true)
+    await act(() => result.current.save())
+    expect(result.current.waitingForNetwork).toBe(true)
+    expect(result.current.dirty).toBe(true)
+    f.setFail(false)
+    rede(true)
+    await act(async () => {
+      window.dispatchEvent(new Event('online'))
+      window.dispatchEvent(new Event('online'))
+    })
+    await waitFor(() => expect(result.current.dirty).toBe(false))
+    expect(result.current.waitingForNetwork).toBe(false)
+    expect(f.calls).toHaveLength(2)
+    expect(f.calls[1]).toEqual(f.calls[0])
+  } finally {
+    if (anterior) Object.defineProperty(navigator, 'onLine', anterior)
+    else Reflect.deleteProperty(navigator, 'onLine')
+  }
+})
