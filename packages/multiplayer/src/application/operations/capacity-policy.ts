@@ -25,16 +25,54 @@ export const PROVISIONAL_ACTIVE_ROOMS = 21
 /** Com 90% da memória do contêiner em uso, o nó não recebe sala nova (as abertas seguem). */
 export const NODE_MEMORY_CEILING = 0.9
 
+/**
+ * O que a carga certificou (MP-60): o kernel, os limites do serviço e a infraestrutura do Railway.
+ * O relatório da carga (`scripts/multiplayer/test-load.ts`) registra o SHA, o kernel e a topologia;
+ * o certificado copia daqui o que precisa continuar igual para valer.
+ */
+export interface CapacityScope {
+  /** O `wasmHash` do kernel versionado (`COMMITTED_KERNEL_HASH`). */
+  kernelSha256: string
+  /** Processos de kernel por nó (`KERNEL_PROCESSES_PER_NODE`). */
+  kernelProcessesPerNode: number
+  /** Réplicas declaradas em `.railway/staging-services/multiplayer.json`. */
+  replicas: number
+  /** O `limitOverride` do contêiner na mesma definição; `null` é o padrão do plano do Railway. */
+  containerLimits: { cpu: number | null; memoryBytes: number | null }
+}
+
 /** O certificado de carga da MP-58: o maior número de salas sustentado, com a evidência. */
 export interface CapacityCertificate {
   sustainableRooms: number
   certifiedOn: string
   evidence: string
+  /** Para que kernel, limites e infraestrutura o número vale. */
+  scope: CapacityScope
+}
+
+/** Os campos do escopo certificado que não batem com o de agora (vazio: o certificado vale). */
+export function certificateScopeDrift(
+  certified: CapacityScope,
+  current: CapacityScope,
+): (keyof CapacityScope)[] {
+  const drift: (keyof CapacityScope)[] = []
+  if (certified.kernelSha256 !== current.kernelSha256) drift.push('kernelSha256')
+  if (certified.kernelProcessesPerNode !== current.kernelProcessesPerNode)
+    drift.push('kernelProcessesPerNode')
+  if (certified.replicas !== current.replicas) drift.push('replicas')
+  if (
+    certified.containerLimits.cpu !== current.containerLimits.cpu ||
+    certified.containerLimits.memoryBytes !== current.containerLimits.memoryBytes
+  )
+    drift.push('containerLimits')
+  return drift
 }
 
 /**
  * A carga certificada que vale nesta versão. `null` até a MP-58 certificar; mudar kernel, limites ou
- * infraestrutura invalida o certificado antigo (MP-60), então ele mora no código, revisado.
+ * infraestrutura invalida o certificado antigo (MP-60), então ele mora no código, revisado, e o
+ * teste `capacity-certificate-scope.test.ts` reprova o CI quando o escopo dele deixa de ser o desta
+ * revisão.
  */
 export const CERTIFIED_CAPACITY: CapacityCertificate | null = null
 

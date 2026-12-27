@@ -183,7 +183,7 @@ export class LearnerCoursesService {
       family ||
       commercialExempt ||
       selection.master ||
-      (profileLicense && (!recorded?.supplemental || recorded.includesJourney))
+      (profileLicense && (!recorded?.supplemental || recorded.includesCourseCatalog))
         ? await this.deps.courses.listPublishedCourses(audience, learner)
         : await this.deps.courses.findAccessibleCoursesBySlugs(
             [...selection.bySlug.keys()],

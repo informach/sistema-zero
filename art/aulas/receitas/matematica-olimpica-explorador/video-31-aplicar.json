@@ -1,0 +1,1301 @@
+{
+  "versao": 1,
+  "cenario": "clube-sala",
+  "esperaViva": true,
+  "atores": [
+    {
+      "id": "helena",
+      "x": 229,
+      "y": 147,
+      "escala": 1.14
+    },
+    {
+      "id": "dede-crianca",
+      "x": 1661,
+      "y": 178,
+      "escala": 1.08,
+      "de": "o dedé fez",
+      "ate": {
+        "fala": "vou juntar",
+        "offset": 0.36,
+        "vez": 1,
+        "fim": false
+      }
+    },
+    {
+      "id": "zappy",
+      "x": 1660,
+      "y": 275,
+      "escala": 0.89,
+      "de": {
+        "fala": "e quantas pessoas",
+        "offset": -0.19,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": "e se o dedé"
+    }
+  ],
+  "pecas": [
+    {
+      "arte": "clube-detetive-sucos-grafico",
+      "id": "lembrar",
+      "x": 520,
+      "y": 156,
+      "escala": 1,
+      "ate": "o dedé fez"
+    },
+    {
+      "arte": "clube-detetive-sucos-bloco-0",
+      "id": "relembrar-0-0",
+      "x": 640,
+      "y": 592,
+      "escala": 1,
+      "ate": "o dedé fez",
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-sucos-bloco-0",
+      "id": "relembrar-0-1",
+      "x": 640,
+      "y": 532,
+      "escala": 1,
+      "ate": "o dedé fez",
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-sucos-bloco-0",
+      "id": "relembrar-0-2",
+      "x": 640,
+      "y": 472,
+      "escala": 1,
+      "ate": "o dedé fez",
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-sucos-bloco-0",
+      "id": "relembrar-0-3",
+      "x": 640,
+      "y": 412,
+      "escala": 1,
+      "ate": "o dedé fez",
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-sucos-bloco-0",
+      "id": "relembrar-0-4",
+      "x": 640,
+      "y": 352,
+      "escala": 1,
+      "ate": "o dedé fez",
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-sucos-bloco-1",
+      "id": "relembrar-1-0",
+      "x": 895,
+      "y": 592,
+      "escala": 1,
+      "ate": "o dedé fez",
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-sucos-bloco-1",
+      "id": "relembrar-1-1",
+      "x": 895,
+      "y": 532,
+      "escala": 1,
+      "ate": "o dedé fez",
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-sucos-bloco-1",
+      "id": "relembrar-1-2",
+      "x": 895,
+      "y": 472,
+      "escala": 1,
+      "ate": "o dedé fez",
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-sucos-bloco-2",
+      "id": "relembrar-2-0",
+      "x": 1150,
+      "y": 592,
+      "escala": 1,
+      "ate": "o dedé fez",
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-sucos-bloco-2",
+      "id": "relembrar-2-1",
+      "x": 1150,
+      "y": 532,
+      "escala": 1,
+      "ate": "o dedé fez",
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-sucos-trajeto",
+      "id": "escola",
+      "x": 520,
+      "y": 156,
+      "escala": 1,
+      "de": "o dedé fez",
+      "ate": {
+        "fala": "vou juntar",
+        "offset": 0.36,
+        "vez": 1,
+        "fim": false
+      }
+    },
+    {
+      "arte": "clube-detetive-sucos-bloco-0",
+      "id": "escola-0-0",
+      "x": 640,
+      "y": 592,
+      "escala": 1,
+      "de": {
+        "fala": "seis vão",
+        "offset": 0.0,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": {
+        "fala": "vou juntar",
+        "offset": 0.36,
+        "vez": 1,
+        "fim": false
+      },
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-sucos-bloco-0",
+      "id": "escola-0-1",
+      "x": 640,
+      "y": 532,
+      "escala": 1,
+      "de": {
+        "fala": "seis vão",
+        "offset": 0.17,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": {
+        "fala": "vou juntar",
+        "offset": 0.36,
+        "vez": 1,
+        "fim": false
+      },
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-sucos-bloco-0",
+      "id": "escola-0-2",
+      "x": 640,
+      "y": 472,
+      "escala": 1,
+      "de": {
+        "fala": "seis vão",
+        "offset": 0.34,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": {
+        "fala": "vou juntar",
+        "offset": 0.36,
+        "vez": 1,
+        "fim": false
+      },
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-sucos-bloco-0",
+      "id": "escola-0-3",
+      "x": 640,
+      "y": 412,
+      "escala": 1,
+      "de": {
+        "fala": "seis vão",
+        "offset": 0.51,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": {
+        "fala": "vou juntar",
+        "offset": 0.36,
+        "vez": 1,
+        "fim": false
+      },
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-sucos-bloco-0",
+      "id": "escola-0-4",
+      "x": 640,
+      "y": 352,
+      "escala": 1,
+      "de": {
+        "fala": "seis vão",
+        "offset": 0.68,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": {
+        "fala": "vou juntar",
+        "offset": 0.36,
+        "vez": 1,
+        "fim": false
+      },
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-sucos-bloco-0",
+      "id": "escola-0-5",
+      "x": 640,
+      "y": 292,
+      "escala": 1,
+      "de": {
+        "fala": "seis vão",
+        "offset": 0.8500000000000001,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": {
+        "fala": "vou juntar",
+        "offset": 0.36,
+        "vez": 1,
+        "fim": false
+      },
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-sucos-bloco-1",
+      "id": "escola-1-0",
+      "x": 895,
+      "y": 592,
+      "escala": 1,
+      "de": {
+        "fala": "quatro de ônibus",
+        "offset": 0.0,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": {
+        "fala": "vou juntar",
+        "offset": 0.36,
+        "vez": 1,
+        "fim": false
+      },
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-sucos-bloco-1",
+      "id": "escola-1-1",
+      "x": 895,
+      "y": 532,
+      "escala": 1,
+      "de": {
+        "fala": "quatro de ônibus",
+        "offset": 0.17,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": {
+        "fala": "vou juntar",
+        "offset": 0.36,
+        "vez": 1,
+        "fim": false
+      },
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-sucos-bloco-1",
+      "id": "escola-1-2",
+      "x": 895,
+      "y": 472,
+      "escala": 1,
+      "de": {
+        "fala": "quatro de ônibus",
+        "offset": 0.34,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": {
+        "fala": "vou juntar",
+        "offset": 0.36,
+        "vez": 1,
+        "fim": false
+      },
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-sucos-bloco-1",
+      "id": "escola-1-3",
+      "x": 895,
+      "y": 412,
+      "escala": 1,
+      "de": {
+        "fala": "quatro de ônibus",
+        "offset": 0.51,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": {
+        "fala": "vou juntar",
+        "offset": 0.36,
+        "vez": 1,
+        "fim": false
+      },
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-sucos-bloco-2",
+      "id": "escola-2-0",
+      "x": 1150,
+      "y": 592,
+      "escala": 1,
+      "de": {
+        "fala": "duas de bicicleta",
+        "offset": 0.0,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": {
+        "fala": "vou juntar",
+        "offset": 0.36,
+        "vez": 1,
+        "fim": false
+      },
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-sucos-bloco-2",
+      "id": "escola-2-1",
+      "x": 1150,
+      "y": 532,
+      "escala": 1,
+      "de": {
+        "fala": "duas de bicicleta",
+        "offset": 0.17,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": {
+        "fala": "vou juntar",
+        "offset": 0.36,
+        "vez": 1,
+        "fim": false
+      },
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-sucos-pares",
+      "id": "pares",
+      "x": 520,
+      "y": 168,
+      "escala": 1,
+      "de": {
+        "fala": "vou juntar",
+        "offset": 0.36,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": {
+        "fala": "e quantas pessoas",
+        "offset": -0.22,
+        "vez": 1,
+        "fim": false
+      }
+    },
+    {
+      "arte": "clube-detetive-sucos-par-0",
+      "id": "par-0",
+      "x": 672,
+      "y": 590,
+      "escala": 1,
+      "de": "um par aqui",
+      "ate": {
+        "fala": "e quantas pessoas",
+        "offset": -0.22,
+        "vez": 1,
+        "fim": false
+      }
+    },
+    {
+      "arte": "clube-detetive-sucos-par-1",
+      "id": "par-1",
+      "x": 672,
+      "y": 530,
+      "escala": 1,
+      "de": "mais um par",
+      "ate": {
+        "fala": "e quantas pessoas",
+        "offset": -0.22,
+        "vez": 1,
+        "fim": false
+      }
+    },
+    {
+      "arte": "clube-detetive-sucos-sobra-0",
+      "id": "sobra-0",
+      "x": 825,
+      "y": 477,
+      "escala": 1,
+      "de": {
+        "fala": "um dois três",
+        "offset": 0,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": {
+        "fala": "e quantas pessoas",
+        "offset": -0.22,
+        "vez": 1,
+        "fim": false
+      },
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-sucos-sobra-1",
+      "id": "sobra-1",
+      "x": 825,
+      "y": 417,
+      "escala": 1,
+      "de": {
+        "fala": "um dois três",
+        "offset": 0.68,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": {
+        "fala": "e quantas pessoas",
+        "offset": -0.22,
+        "vez": 1,
+        "fim": false
+      },
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-sucos-sobra-2",
+      "id": "sobra-2",
+      "x": 825,
+      "y": 357,
+      "escala": 1,
+      "de": {
+        "fala": "um dois três",
+        "offset": 1.59,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": {
+        "fala": "e quantas pessoas",
+        "offset": -0.22,
+        "vez": 1,
+        "fim": false
+      },
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-sucos-sobra-3",
+      "id": "sobra-3",
+      "x": 825,
+      "y": 297,
+      "escala": 1,
+      "de": {
+        "fala": "um dois três",
+        "offset": 2.37,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": {
+        "fala": "e quantas pessoas",
+        "offset": -0.22,
+        "vez": 1,
+        "fim": false
+      },
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-sucos-conta",
+      "id": "conta",
+      "x": 946.0,
+      "y": 337,
+      "escala": 1,
+      "de": "quatro pessoas",
+      "ate": {
+        "fala": "e quantas pessoas",
+        "offset": -0.22,
+        "vez": 1,
+        "fim": false
+      }
+    },
+    {
+      "arte": "clube-detetive-sucos-trajeto",
+      "id": "total",
+      "x": 520,
+      "y": 156,
+      "escala": 1,
+      "de": {
+        "fala": "e quantas pessoas",
+        "offset": -0.22,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": "e se o dedé"
+    },
+    {
+      "arte": "clube-detetive-sucos-bloco-0",
+      "id": "total-0-0",
+      "x": 640,
+      "y": 592,
+      "escala": 1,
+      "de": {
+        "fala": "e quantas pessoas",
+        "offset": -0.22,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": "e se o dedé",
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-sucos-bloco-0",
+      "id": "total-0-1",
+      "x": 640,
+      "y": 532,
+      "escala": 1,
+      "de": {
+        "fala": "e quantas pessoas",
+        "offset": -0.22,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": "e se o dedé",
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-sucos-bloco-0",
+      "id": "total-0-2",
+      "x": 640,
+      "y": 472,
+      "escala": 1,
+      "de": {
+        "fala": "e quantas pessoas",
+        "offset": -0.22,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": "e se o dedé",
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-sucos-bloco-0",
+      "id": "total-0-3",
+      "x": 640,
+      "y": 412,
+      "escala": 1,
+      "de": {
+        "fala": "e quantas pessoas",
+        "offset": -0.22,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": "e se o dedé",
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-sucos-bloco-0",
+      "id": "total-0-4",
+      "x": 640,
+      "y": 352,
+      "escala": 1,
+      "de": {
+        "fala": "e quantas pessoas",
+        "offset": -0.22,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": "e se o dedé",
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-sucos-bloco-0",
+      "id": "total-0-5",
+      "x": 640,
+      "y": 292,
+      "escala": 1,
+      "de": {
+        "fala": "e quantas pessoas",
+        "offset": -0.22,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": "e se o dedé",
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-sucos-bloco-1",
+      "id": "total-1-0",
+      "x": 895,
+      "y": 592,
+      "escala": 1,
+      "de": {
+        "fala": "e quantas pessoas",
+        "offset": -0.22,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": "e se o dedé",
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-sucos-bloco-1",
+      "id": "total-1-1",
+      "x": 895,
+      "y": 532,
+      "escala": 1,
+      "de": {
+        "fala": "e quantas pessoas",
+        "offset": -0.22,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": "e se o dedé",
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-sucos-bloco-1",
+      "id": "total-1-2",
+      "x": 895,
+      "y": 472,
+      "escala": 1,
+      "de": {
+        "fala": "e quantas pessoas",
+        "offset": -0.22,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": "e se o dedé",
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-sucos-bloco-1",
+      "id": "total-1-3",
+      "x": 895,
+      "y": 412,
+      "escala": 1,
+      "de": {
+        "fala": "e quantas pessoas",
+        "offset": -0.22,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": "e se o dedé",
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-sucos-bloco-2",
+      "id": "total-2-0",
+      "x": 1150,
+      "y": 592,
+      "escala": 1,
+      "de": {
+        "fala": "e quantas pessoas",
+        "offset": -0.22,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": "e se o dedé",
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-sucos-bloco-2",
+      "id": "total-2-1",
+      "x": 1150,
+      "y": 532,
+      "escala": 1,
+      "de": {
+        "fala": "e quantas pessoas",
+        "offset": -0.22,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": "e se o dedé",
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-sucos-adicao",
+      "id": "adicao",
+      "x": 681.5,
+      "y": 844,
+      "escala": 1,
+      "de": "seis mais quatro",
+      "ate": "e se o dedé"
+    },
+    {
+      "arte": "clube-detetive-sucos-quadro",
+      "id": "quadro",
+      "x": 520,
+      "y": 199,
+      "escala": 1,
+      "de": "e se o dedé",
+      "ate": "confere com o gráfico"
+    },
+    {
+      "arte": "clube-detetive-sucos-linhas",
+      "id": "linhas",
+      "x": 541,
+      "y": 408,
+      "escala": 1,
+      "de": "a linha diz",
+      "ate": "e a coluna diz"
+    },
+    {
+      "arte": "clube-detetive-sucos-colunas",
+      "id": "colunas",
+      "x": 872,
+      "y": 309,
+      "escala": 1,
+      "de": "e a coluna diz",
+      "ate": "quantas pessoas da manhã"
+    },
+    {
+      "arte": "clube-detetive-sucos-linha",
+      "id": "linha",
+      "x": 541,
+      "y": 409,
+      "escala": 1,
+      "de": "sigo a linha",
+      "ate": "confere com o gráfico"
+    },
+    {
+      "arte": "clube-detetive-sucos-coluna",
+      "id": "coluna",
+      "x": 868,
+      "y": 311,
+      "escala": 1,
+      "de": "desço pela coluna",
+      "ate": "e mais duas"
+    },
+    {
+      "arte": "clube-detetive-sucos-cruza",
+      "id": "cruza",
+      "x": 880,
+      "y": 419,
+      "escala": 1,
+      "de": "no encontro",
+      "ate": "confere com o gráfico"
+    },
+    {
+      "arte": "clube-detetive-sucos-tarde",
+      "id": "tarde",
+      "x": 1118,
+      "y": 419,
+      "escala": 1,
+      "de": "e mais duas",
+      "ate": "confere com o gráfico"
+    },
+    {
+      "arte": "clube-detetive-sucos-confere",
+      "id": "confere",
+      "x": 783.5,
+      "y": 798,
+      "escala": 1,
+      "de": "somando dá seis",
+      "ate": "confere com o gráfico"
+    },
+    {
+      "arte": "clube-detetive-sucos-trajeto",
+      "id": "volta",
+      "x": 520,
+      "y": 156,
+      "escala": 1,
+      "de": "confere com o gráfico",
+      "ate": "no jogo"
+    },
+    {
+      "arte": "clube-detetive-sucos-bloco-0",
+      "id": "volta-0-0",
+      "x": 640,
+      "y": 592,
+      "escala": 1,
+      "de": "confere com o gráfico",
+      "ate": "no jogo",
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-sucos-bloco-0",
+      "id": "volta-0-1",
+      "x": 640,
+      "y": 532,
+      "escala": 1,
+      "de": "confere com o gráfico",
+      "ate": "no jogo",
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-sucos-bloco-0",
+      "id": "volta-0-2",
+      "x": 640,
+      "y": 472,
+      "escala": 1,
+      "de": "confere com o gráfico",
+      "ate": "no jogo",
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-sucos-bloco-0",
+      "id": "volta-0-3",
+      "x": 640,
+      "y": 412,
+      "escala": 1,
+      "de": "confere com o gráfico",
+      "ate": "no jogo",
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-sucos-bloco-0",
+      "id": "volta-0-4",
+      "x": 640,
+      "y": 352,
+      "escala": 1,
+      "de": "confere com o gráfico",
+      "ate": "no jogo",
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-sucos-bloco-0",
+      "id": "volta-0-5",
+      "x": 640,
+      "y": 292,
+      "escala": 1,
+      "de": "confere com o gráfico",
+      "ate": "no jogo",
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-sucos-bloco-1",
+      "id": "volta-1-0",
+      "x": 895,
+      "y": 592,
+      "escala": 1,
+      "de": "confere com o gráfico",
+      "ate": "no jogo",
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-sucos-bloco-1",
+      "id": "volta-1-1",
+      "x": 895,
+      "y": 532,
+      "escala": 1,
+      "de": "confere com o gráfico",
+      "ate": "no jogo",
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-sucos-bloco-1",
+      "id": "volta-1-2",
+      "x": 895,
+      "y": 472,
+      "escala": 1,
+      "de": "confere com o gráfico",
+      "ate": "no jogo",
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-sucos-bloco-1",
+      "id": "volta-1-3",
+      "x": 895,
+      "y": 412,
+      "escala": 1,
+      "de": "confere com o gráfico",
+      "ate": "no jogo",
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-sucos-bloco-2",
+      "id": "volta-2-0",
+      "x": 1150,
+      "y": 592,
+      "escala": 1,
+      "de": "confere com o gráfico",
+      "ate": "no jogo",
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-sucos-bloco-2",
+      "id": "volta-2-1",
+      "x": 1150,
+      "y": 532,
+      "escala": 1,
+      "de": "confere com o gráfico",
+      "ate": "no jogo",
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-sucos-seis",
+      "id": "seis",
+      "x": 625,
+      "y": 279,
+      "escala": 1,
+      "de": "confere com o gráfico",
+      "ate": "no jogo"
+    },
+    {
+      "arte": "clube-detetive-sucos-botoes",
+      "id": "botoes",
+      "x": 650,
+      "y": 701,
+      "escala": 1,
+      "de": "no jogo"
+    },
+    {
+      "arte": "clube-detetive-sucos-cartoes",
+      "id": "cartoes",
+      "x": 385,
+      "y": 188,
+      "escala": 1,
+      "de": "no jogo",
+      "ate": "na outra rodada",
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-sucos-risco-maca",
+      "id": "risco-maca",
+      "x": 508,
+      "y": 311,
+      "escala": 1,
+      "de": {
+        "fala": "toque nesta",
+        "offset": 0.87,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": "na outra rodada",
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-sucos-um-voto",
+      "id": "um-voto",
+      "x": 965,
+      "y": 188,
+      "escala": 1,
+      "de": {
+        "fala": "agora toque",
+        "offset": 1.43,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": "na outra rodada",
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-dedo",
+      "id": "marca-maca",
+      "x": 494,
+      "y": 352,
+      "escala": 1,
+      "de": {
+        "fala": "toque nesta",
+        "offset": 0.32999999999999996,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": {
+        "fala": "toque nesta",
+        "offset": 1.48,
+        "vez": 1,
+        "fim": false
+      },
+      "frente": true,
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-dedo",
+      "id": "sobe",
+      "x": 1013,
+      "y": 567,
+      "escala": 1,
+      "de": {
+        "fala": "agora toque",
+        "offset": 0.8899999999999999,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": {
+        "fala": "agora toque",
+        "offset": 2.04,
+        "vez": 1,
+        "fim": false
+      },
+      "frente": true,
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-dedo",
+      "id": "diminuir",
+      "x": 946,
+      "y": 567,
+      "escala": 1,
+      "de": "use o menos",
+      "ate": "lembre de marcar",
+      "frente": true,
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-dedo",
+      "id": "confirma",
+      "x": 1062,
+      "y": 739,
+      "escala": 1,
+      "de": "toque em conferir",
+      "ate": "na outra rodada",
+      "frente": true,
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-sucos-rodada",
+      "id": "rodada",
+      "x": 608,
+      "y": 196,
+      "escala": 0.8,
+      "de": "na outra rodada",
+      "ate": "qual fruta você"
+    },
+    {
+      "arte": "clube-detetive-sucos-cartoes",
+      "id": "escolha",
+      "x": 385,
+      "y": 188,
+      "escala": 1,
+      "de": "qual fruta você",
+      "seca": true
+    }
+  ],
+  "camera": [
+    {
+      "alvo": "pares",
+      "plano": "detalhe",
+      "zoom": 1.29,
+      "centroX": 960,
+      "centroY": 525,
+      "entradaS": 0,
+      "saidaS": 0,
+      "de": {
+        "fala": "vou juntar",
+        "offset": 0.36,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": {
+        "fala": "e quantas pessoas",
+        "offset": -0.22,
+        "vez": 1,
+        "fim": false
+      },
+      "compor": [
+        {
+          "ids": ["helena", "dede-crianca", "zappy"],
+          "ocultar": true,
+          "firme": true
+        }
+      ]
+    },
+    {
+      "alvo": "quadro",
+      "plano": "detalhe",
+      "zoom": 1.34,
+      "centroX": 960,
+      "centroY": 512,
+      "entradaS": 0,
+      "saidaS": 0,
+      "de": "olhe esta tabela",
+      "ate": "confere com o gráfico",
+      "compor": [
+        {
+          "ids": ["helena", "dede-crianca", "zappy"],
+          "ocultar": true,
+          "firme": true
+        }
+      ]
+    },
+    {
+      "alvo": "botoes",
+      "plano": "detalhe",
+      "zoom": 1.28,
+      "centroX": 960,
+      "centroY": 519,
+      "entradaS": 0,
+      "saidaS": 0,
+      "de": "no jogo",
+      "ate": "qual fruta você",
+      "compor": [
+        {
+          "ids": ["helena", "dede-crianca", "zappy"],
+          "ocultar": true,
+          "firme": true
+        }
+      ]
+    }
+  ],
+  "gestos": [
+    {
+      "ator": "helena",
+      "em": "mais gente vai",
+      "pose": "escuta",
+      "segundos": 7.32,
+      "junto": true
+    },
+    {
+      "ator": "dede-crianca",
+      "em": "mas quantas pessoas",
+      "pose": "pensar",
+      "segundos": 4.51,
+      "junto": true
+    },
+    {
+      "ator": "helena",
+      "em": "e quantas pessoas",
+      "pose": "escuta",
+      "segundos": 2.57
+    },
+    {
+      "ator": "helena",
+      "em": "qual fruta você",
+      "pose": "escuta",
+      "segundos": 5.18,
+      "junto": true
+    }
+  ],
+  "situacoes": [
+    {
+      "acao": "Contar uma resposta por quadrado.",
+      "ilustracao": "lembrar"
+    },
+    {
+      "acao": "Distinguir os meios de transporte.",
+      "ilustracao": "escola"
+    },
+    {
+      "acao": "Emparelhar as colunas.",
+      "ilustracao": "pares"
+    },
+    {
+      "acao": "Contar as quatro diferenças.",
+      "ilustracao": "sobra-3"
+    },
+    {
+      "acao": "Responder ao Zappy.",
+      "ilustracao": "total"
+    },
+    {
+      "acao": "Ler linha e coluna.",
+      "ilustracao": "cruza"
+    },
+    {
+      "acao": "Observar treze votos.",
+      "ilustracao": "cartoes"
+    },
+    {
+      "acao": "Marcar uma resposta.",
+      "ilustracao": "risco-maca"
+    },
+    {
+      "acao": "Registrar o voto com o mais.",
+      "ilustracao": "um-voto"
+    },
+    {
+      "acao": "Procurar outro encontro sem revelar o resultado.",
+      "ilustracao": "rodada"
+    },
+    {
+      "acao": "Escolher a primeira fruta.",
+      "ilustracao": "escolha"
+    }
+  ],
+  "dialogos": [
+    {
+      "ator": "zappy",
+      "fala": "E quantas pessoas responderam ao todo?",
+      "tomada": "fala-zappy-exp-mat-31"
+    }
+  ],
+  "som": {
+    "ambiente": "jardim",
+    "volume": 0.38,
+    "efeitos": [
+      {
+        "em": "um par aqui",
+        "efeito": "madeira",
+        "volume": 0.11
+      },
+      {
+        "em": "mais um par",
+        "efeito": "madeira",
+        "volume": 0.11
+      },
+      {
+        "em": {
+          "fala": "um dois três",
+          "offset": 0,
+          "vez": 1,
+          "fim": false
+        },
+        "efeito": "madeira",
+        "volume": 0.13
+      },
+      {
+        "em": {
+          "fala": "um dois três",
+          "offset": 0.68,
+          "vez": 1,
+          "fim": false
+        },
+        "efeito": "madeira",
+        "volume": 0.13
+      },
+      {
+        "em": {
+          "fala": "um dois três",
+          "offset": 1.59,
+          "vez": 1,
+          "fim": false
+        },
+        "efeito": "madeira",
+        "volume": 0.13
+      },
+      {
+        "em": {
+          "fala": "um dois três",
+          "offset": 2.37,
+          "vez": 1,
+          "fim": false
+        },
+        "efeito": "madeira",
+        "volume": 0.13
+      },
+      {
+        "em": {
+          "fala": "toque nesta",
+          "offset": 0.87,
+          "vez": 1,
+          "fim": false
+        },
+        "efeito": "madeira",
+        "volume": 0.12
+      },
+      {
+        "em": {
+          "fala": "agora toque",
+          "offset": 1.43,
+          "vez": 1,
+          "fim": false
+        },
+        "efeito": "madeira",
+        "volume": 0.12
+      }
+    ]
+  }
+}

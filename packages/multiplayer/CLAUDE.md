@@ -154,6 +154,18 @@ Serviço de salas das partidas (porta 3019). Visão geral e deploy no [README](R
   painel em `GET /v1/admin/capacity`. Tudo em `docs/operacao/multiplayer/capacidade-e-custos.md`.
   Teste novo de `RoomService` usa `testCapacity()` (`tests/helpers/room-service.ts`); o de
   capacidade usa banco isolado (a contagem é global).
+- ⚠️ **O certificado de carga tem escopo (MP-60).** `CapacityCertificate.scope` guarda o kernel
+  (`COMMITTED_KERNEL_HASH`), os processos por nó (`KERNEL_PROCESSES_PER_NODE`, `process-pool.ts`),
+  as réplicas e o `limitOverride` de `.railway/staging-services/multiplayer.json`. Mudou um deles
+  com certificado no código, `tests/unit/capacity-certificate-scope.test.ts` reprova até a carga
+  ser certificada de novo. Não troque o `4` do pool por literal: use a constante.
+- ⚠️ **Ambiente implantado exige Redis e bucket (MP-59).** Com `APP_ENV` (staging e produção, sempre
+  com várias réplicas), o boot recusa sem `MP_REDIS_URL` (cada réplica viraria a única rota) e sem
+  `MP_CHECKPOINT_R2_BUCKET` (a drenagem fecharia a sala). Teste que chama `loadEnv` com `APP_ENV`
+  precisa das duas (e das chaves de cada uma). O nó diz o commit que roda (`RAILWAY_GIT_COMMIT_SHA`,
+  SHA completo ou nada) em `/internal/v1/node` (`commit`) e no `app.started`: é a conferência do
+  deploy de dentro do contêiner. Inventário, implantação e volta em
+  `docs/operacao/multiplayer/infraestrutura.md`.
 - **Multiplayer na escola (23/12/2026, contrato `@sistemazero/core/multiplayer/school-rooms`,
   migrations 0021 e 0022).** A sessão do crachá (`x-auth-kids-context: school`, a sessão e a escola
   da claim, sem conta) vira `actor.school`; o lugar guarda `session_kind = 'school'`.

@@ -10074,7 +10074,7 @@
       "clipe": "video-29-ideia",
       "aula": 29,
       "titulo": "Quanto cabe em 1 litro",
-      "duracaoEstimadaS": 56,
+      "duracaoEstimadaS": 96,
       "elenco": ["helena", "dede-crianca"],
       "figurino": {
         "helena": "helena-aula",
@@ -10091,7 +10091,7 @@
       ],
       "planos": [
         {
-          "ancora": "O Dedé vai fazer um litro de suco, mas só tem um copo de duzentos mililitros.",
+          "ancora": "Oi!",
           "plano": "conjunto",
           "alvo": "cena"
         },
@@ -10101,17 +10101,17 @@
           "alvo": "marca-da-jarra"
         },
         {
-          "ancora": "Com o peso é parecido: um quilo são mil gramas.",
+          "ancora": "E pra saber quanto pesa uma maçã?",
           "plano": "comparacao",
           "alvo": "gramas-e-quilos"
         },
         {
-          "ancora": "No rótulo da embalagem está escrito quanto tem.",
+          "ancora": "Olha o pacote de biscoito.",
           "plano": "detalhe",
           "alvo": "pacote-com-rotulo"
         },
         {
-          "ancora": "Diga em voz alta: um litro, mil mililitros.",
+          "ancora": "Vamos voltar à jarra. Diga em voz alta quantos mililitros cabem até a marca de um litro.",
           "plano": "conjunto",
           "alvo": "jarra",
           "transicao": "corte"
@@ -10119,31 +10119,31 @@
       ],
       "eventos": [
         {
-          "ancora": "O Dedé vai fazer um litro de suco, mas só tem um copo de duzentos mililitros.",
+          "ancora": "Oi!",
           "alvo": "cena",
           "mecanismo": "aparecer",
           "detalhe": "Dedé à mesa com uma jarra vazia, com a marca de 1 litro, e um copo com a etiqueta 200 mL. Helena à esquerda."
         },
         {
-          "ancora": "O Dedé vai fazer um litro de suco, mas só tem um copo de duzentos mililitros.",
+          "ancora": "Oi!",
           "alvo": "helena",
           "pose": "apresentar",
           "expressao": "curiosa"
         },
         {
-          "ancora": "O Dedé vai fazer um litro de suco, mas só tem um copo de duzentos mililitros.",
+          "ancora": "Oi!",
           "alvo": "dede-crianca",
           "pose": "sentado"
         },
         {
-          "ancora": "Quantos copos cheios completam a jarra?",
+          "ancora": "Quantas vezes ele precisa encher o copo pra água chegar na marca?",
           "alvo": "helena",
           "pose": "escuta",
           "expressao": "curiosa",
           "pausaS": 3
         },
         {
-          "ancora": "Quantos copos cheios completam a jarra?",
+          "ancora": "Quantas vezes ele precisa encher o copo pra água chegar na marca?",
           "alvo": "dede-crianca",
           "pose": "pensar"
         },
@@ -10154,31 +10154,31 @@
           "detalhe": "A etiqueta 1 L da marca vira 1000 mL."
         },
         {
-          "ancora": "Um copo, duzentos.",
+          "ancora": "O Dedé enche o copo e despeja a água na jarra.",
           "alvo": "copos",
           "mecanismo": "contar",
           "detalhe": "Cada copo entra na jarra; a água sobe e o número muda."
         },
         {
-          "ancora": "Cinco copos enchem a jarra até a marca.",
+          "ancora": "Chegou na marca!",
           "alvo": "copos",
           "mecanismo": "aparecer",
-          "detalhe": "A água encosta na marca; cinco copos vazios ao lado."
+          "detalhe": "A água encosta na marca; cinco marcas de contagem ao lado."
         },
         {
-          "ancora": "Com o peso é parecido: um quilo são mil gramas.",
+          "ancora": "E pra saber quanto pesa uma maçã?",
           "alvo": "gramas-e-quilos",
           "mecanismo": "comparar",
           "detalhe": "Uma maçã e uma melancia, cada uma na sua balança, com g e kg."
         },
         {
-          "ancora": "No rótulo da embalagem está escrito quanto tem.",
+          "ancora": "Olha o pacote de biscoito.",
           "alvo": "pacote-com-rotulo",
           "mecanismo": "contorno",
-          "detalhe": "Um pacote de biscoito de perto: no rótulo, 200 g e, embaixo, sal 90 mg; os dois acendem na sua vez."
+          "detalhe": "Um pacote de biscoito de perto: no rótulo, 200 g e, embaixo, sódio por porção 90 mg; os dois acendem na sua vez."
         },
         {
-          "ancora": "Diga em voz alta: um litro, mil mililitros.",
+          "ancora": "Vamos voltar à jarra. Diga em voz alta quantos mililitros cabem até a marca de um litro.",
           "alvo": "helena",
           "pose": "escuta",
           "expressao": "atencao",
@@ -10186,20 +10186,20 @@
           "junto": true
         },
         {
-          "ancora": "Diga em voz alta: um litro, mil mililitros.",
+          "ancora": "Vamos voltar à jarra. Diga em voz alta quantos mililitros cabem até a marca de um litro.",
           "alvo": "dede-crianca",
           "pose": "comemorar",
           "expressao": "satisfeita",
           "junto": true
         }
       ],
-      "terminaEm": "a jarra cheia até a marca e os cinco copos vazios ao lado, enquanto quem assiste repete"
+      "terminaEm": "a jarra cheia até a marca e as cinco marcas de contagem ao lado, enquanto quem assiste repete"
     },
     {
       "clipe": "video-29-aplicar",
       "aula": 29,
       "titulo": "Do milímetro ao metro",
-      "duracaoEstimadaS": 68,
+      "duracaoEstimadaS": 137,
       "elenco": ["helena", "debinha-crianca", "zappy"],
       "figurino": {
         "helena": "helena-aula",
@@ -10209,7 +10209,7 @@
       "objetos": ["fita", "regua", "formiga", "metro-de-costura", "jarra-do-jogo"],
       "planos": [
         {
-          "ancora": "Um litro são mil mililitros, e um quilo são mil gramas.",
+          "ancora": "Na jarra, um litro é o mesmo que mil mililitros.",
           "plano": "medio",
           "alvo": "ideia-da-parte-1"
         },
@@ -10219,7 +10219,7 @@
           "alvo": "cena"
         },
         {
-          "ancora": "1 metro são 100 centímetros.",
+          "ancora": "Um metro tem cem centímetros.",
           "plano": "detalhe",
           "alvo": "pedacos-de-fita"
         },
@@ -10234,12 +10234,12 @@
           "alvo": "zappy"
         },
         {
-          "ancora": "Fica melhor em milímetros, Zappy: são os risquinhos da régua.",
+          "ancora": "Pra uma formiga, é melhor usar milímetros, Zappy!",
           "plano": "detalhe",
           "alvo": "milimetros"
         },
         {
-          "ancora": "Coisa grande, unidade grande.",
+          "ancora": "Com a mesma régua dá pra medir um lápis em centímetros.",
           "plano": "medio",
           "alvo": "cena"
         },
@@ -10249,26 +10249,31 @@
           "alvo": "instrumentos"
         },
         {
-          "ancora": "Agora é a sua vez: encha a jarra até a marca de um litro.",
+          "ancora": "No jogo, encha a jarra até a marca de um litro.",
           "plano": "medio",
           "alvo": "palco-do-jogo",
           "transicao": "fusao"
         },
         {
-          "ancora": "Qual copo você vai pôr primeiro?",
+          "ancora": "Quando chegar na linha, toque em Conferir e responda à pergunta.",
+          "plano": "detalhe",
+          "alvo": "fitas"
+        },
+        {
+          "ancora": "E pra saber o peso da maçã, qual instrumento você vai escolher?",
           "plano": "conjunto",
-          "alvo": "jarra"
+          "alvo": "instrumentos"
         }
       ],
       "eventos": [
         {
-          "ancora": "Um litro são mil mililitros, e um quilo são mil gramas.",
+          "ancora": "Na jarra, um litro é o mesmo que mil mililitros.",
           "alvo": "ideia-da-parte-1",
           "mecanismo": "aparecer",
           "detalhe": "O desenho da ideia da parte 1, pequeno, ao lado da Helena."
         },
         {
-          "ancora": "Um litro são mil mililitros, e um quilo são mil gramas.",
+          "ancora": "Na jarra, um litro é o mesmo que mil mililitros.",
           "alvo": "helena",
           "pose": "apresentar",
           "expressao": "satisfeita"
@@ -10303,7 +10308,7 @@
           "pose": "pensar"
         },
         {
-          "ancora": "1 metro são 100 centímetros.",
+          "ancora": "Um metro tem cem centímetros.",
           "alvo": "pedacos-de-fita",
           "mecanismo": "contar",
           "detalhe": "Os pedaços se emendam embaixo da fita de 1 metro, com a contagem."
@@ -10320,18 +10325,18 @@
           "pose": "falando"
         },
         {
-          "ancora": "Fica melhor em milímetros, Zappy: são os risquinhos da régua.",
+          "ancora": "Pra uma formiga, é melhor usar milímetros, Zappy!",
           "alvo": "milimetros",
           "mecanismo": "contar",
           "detalhe": "Uma formiga ao lado da régua; os dez risquinhos de um centímetro acendem."
         },
         {
-          "ancora": "Fica melhor em milímetros, Zappy: são os risquinhos da régua.",
+          "ancora": "Pra uma formiga, é melhor usar milímetros, Zappy!",
           "alvo": "zappy",
           "pose": "pensando"
         },
         {
-          "ancora": "Coisa grande, unidade grande.",
+          "ancora": "Com a mesma régua dá pra medir um lápis em centímetros.",
           "alvo": "helena",
           "pose": "apresentar",
           "expressao": "satisfeita"
@@ -10343,32 +10348,44 @@
           "detalhe": "A trena se estica no chão da sala; depois aparecem a balança com uma maçã e o relógio."
         },
         {
-          "ancora": "Agora é a sua vez: encha a jarra até a marca de um litro.",
+          "ancora": "No jogo, encha a jarra até a marca de um litro.",
           "alvo": "palco-do-jogo",
           "mecanismo": "troca-estado",
           "detalhe": "Fusão para o palco do jogo da aula 29: a jarra vazia e os dois tipos de copo."
         },
         {
-          "ancora": "Agora é a sua vez: encha a jarra até a marca de um litro.",
+          "ancora": "No jogo, encha a jarra até a marca de um litro.",
           "alvo": "helena",
           "pose": "apresentar",
           "expressao": "curiosa"
         },
         {
-          "ancora": "Qual copo você vai pôr primeiro?",
+          "ancora": "Quando chegar na linha, toque em Conferir e responda à pergunta.",
+          "alvo": "fitas",
+          "mecanismo": "aparecer",
+          "detalhe": "Conferir, escolher e juntar fitas de 50, 20 e 10 centímetros."
+        },
+        {
+          "ancora": "No desafio, forme pares.",
+          "alvo": "instrumentos",
+          "mecanismo": "aparecer",
+          "detalhe": "Destacar o lápis e a régua em sequência e mostrar o par."
+        },
+        {
+          "ancora": "E pra saber o peso da maçã, qual instrumento você vai escolher?",
           "alvo": "helena",
           "pose": "escuta",
           "expressao": "curiosa",
           "pausaS": 3
         }
       ],
-      "terminaEm": "a jarra do jogo vazia, com a marca de 1 litro e os copos de 500 e de 250 mililitros ao lado"
+      "terminaEm": "as figuras da última rodada com a maçã selecionada e o par do lápis pronto"
     },
     {
       "clipe": "video-30-ideia",
       "aula": 30,
       "titulo": "Mais chance não é certeza",
-      "duracaoEstimadaS": 51,
+      "duracaoEstimadaS": 68,
       "elenco": ["helena", "debinha-crianca"],
       "figurino": {
         "helena": "helena-aula",
@@ -10378,12 +10395,12 @@
       "objetos": ["saco-de-pano", "bola-amarela", "bola-azul", "analogia-nuvem"],
       "planos": [
         {
-          "ancora": "A Debinha pôs quatro bolas num saco: três amarelas e uma azul.",
+          "ancora": "Oi!",
           "plano": "conjunto",
           "alvo": "cena"
         },
         {
-          "ancora": "Primeiro, o que pode sair: amarela ou azul.",
+          "ancora": "Vamos conferir as cores que estão no saco.",
           "plano": "detalhe",
           "alvo": "resultados"
         },
@@ -10393,7 +10410,7 @@
           "alvo": "debinha-crianca"
         },
         {
-          "ancora": "Pode acontecer!",
+          "ancora": "Que surpresa!",
           "plano": "detalhe",
           "alvo": "bola-azul"
         },
@@ -10404,7 +10421,7 @@
           "transicao": "corte"
         },
         {
-          "ancora": "Mostre nos dedos quantas bolas dão chance para a amarela.",
+          "ancora": "Voltando ao saco da Debinha, mostre nos dedos quantas bolas amarelas estão lá dentro.",
           "plano": "conjunto",
           "alvo": "saco",
           "transicao": "corte"
@@ -10412,19 +10429,19 @@
       ],
       "eventos": [
         {
-          "ancora": "A Debinha pôs quatro bolas num saco: três amarelas e uma azul.",
+          "ancora": "Oi!",
           "alvo": "cena",
           "mecanismo": "aparecer",
           "detalhe": "Debinha no tapete com um saco transparente para quem assiste: três bolas amarelas e uma azul. Helena à esquerda."
         },
         {
-          "ancora": "A Debinha pôs quatro bolas num saco: três amarelas e uma azul.",
+          "ancora": "Oi!",
           "alvo": "helena",
           "pose": "apresentar",
           "expressao": "curiosa"
         },
         {
-          "ancora": "A Debinha pôs quatro bolas num saco: três amarelas e uma azul.",
+          "ancora": "Oi!",
           "alvo": "debinha-crianca",
           "pose": "sentado"
         },
@@ -10441,13 +10458,13 @@
           "pose": "pensar"
         },
         {
-          "ancora": "Primeiro, o que pode sair: amarela ou azul.",
+          "ancora": "Vamos conferir as cores que estão no saco.",
           "alvo": "resultados",
           "mecanismo": "copiar",
           "detalhe": "Uma bola amarela e uma azul aparecem ao lado do saco."
         },
         {
-          "ancora": "A amarela tem mais chance, porque há três amarelas e só uma azul.",
+          "ancora": "Olhe quantas amarelas.",
           "alvo": "bolas",
           "mecanismo": "comparar",
           "detalhe": "As três amarelas acendem; depois, a azul."
@@ -10464,7 +10481,7 @@
           "expressao": "satisfeita"
         },
         {
-          "ancora": "Pode acontecer!",
+          "ancora": "Que surpresa!",
           "alvo": "bola-azul",
           "mecanismo": "mover",
           "detalhe": "A bola azul volta ao saco; as quatro bolas à vista."
@@ -10482,7 +10499,7 @@
           "expressao": "satisfeita"
         },
         {
-          "ancora": "Mostre nos dedos quantas bolas dão chance para a amarela.",
+          "ancora": "Voltando ao saco da Debinha, mostre nos dedos quantas bolas amarelas estão lá dentro.",
           "alvo": "helena",
           "pose": "escuta",
           "expressao": "atencao",
@@ -10490,7 +10507,7 @@
           "junto": true
         },
         {
-          "ancora": "Mostre nos dedos quantas bolas dão chance para a amarela.",
+          "ancora": "Voltando ao saco da Debinha, mostre nos dedos quantas bolas amarelas estão lá dentro.",
           "alvo": "debinha-crianca",
           "pose": "contar-dedos",
           "expressao": "satisfeita",
@@ -10503,7 +10520,7 @@
       "clipe": "video-30-aplicar",
       "aula": 30,
       "titulo": "Certo e impossível",
-      "duracaoEstimadaS": 62,
+      "duracaoEstimadaS": 120,
       "elenco": ["helena", "dede-crianca", "zappy"],
       "figurino": {
         "helena": "helena-aula",
@@ -10513,12 +10530,12 @@
       "objetos": ["saco-de-pano", "bola-verde", "bola-vermelha", "saco-do-jogo"],
       "planos": [
         {
-          "ancora": "Quem tem mais bolas no saco tem mais chance de sair.",
+          "ancora": "Lembra das bolas da Debinha?",
           "plano": "medio",
           "alvo": "ideia-da-parte-1"
         },
         {
-          "ancora": "O Dedé fez outro saco, com cinco bolas, todas verdes.",
+          "ancora": "Agora o Dedé colocou cinco bolas em outro saco.",
           "plano": "conjunto",
           "alvo": "cena"
         },
@@ -10533,49 +10550,54 @@
           "alvo": "zappy"
         },
         {
-          "ancora": "Nenhuma, Zappy: não há vermelha nesse saco.",
+          "ancora": "Nenhuma, Zappy!",
           "plano": "detalhe",
           "alvo": "bola-vermelha"
         },
         {
-          "ancora": "Agora é a sua vez: ponha seis bolas no saco, azuis e vermelhas.",
+          "ancora": "No jogo, ponha seis bolas no saco.",
           "plano": "medio",
           "alvo": "palco-do-jogo",
           "transicao": "fusao"
         },
         {
-          "ancora": "De qual cor você vai pôr mais bolas?",
+          "ancora": "A ideia é deixar a azul com mais chance de sair.",
+          "plano": "detalhe",
+          "alvo": "saco-de-pano"
+        },
+        {
+          "ancora": "Se colocar só uma verde, ainda dá pra ela sair?",
           "plano": "conjunto",
           "alvo": "saco"
         }
       ],
       "eventos": [
         {
-          "ancora": "Quem tem mais bolas no saco tem mais chance de sair.",
+          "ancora": "Lembra das bolas da Debinha?",
           "alvo": "ideia-da-parte-1",
           "mecanismo": "aparecer",
           "detalhe": "O desenho da ideia da parte 1, pequeno, ao lado da Helena."
         },
         {
-          "ancora": "Quem tem mais bolas no saco tem mais chance de sair.",
+          "ancora": "Lembra das bolas da Debinha?",
           "alvo": "helena",
           "pose": "apresentar",
           "expressao": "satisfeita"
         },
         {
-          "ancora": "O Dedé fez outro saco, com cinco bolas, todas verdes.",
+          "ancora": "Agora o Dedé colocou cinco bolas em outro saco.",
           "alvo": "cena",
           "mecanismo": "aparecer",
           "detalhe": "Dedé no quarto com um saco de cinco bolas verdes. Helena à esquerda."
         },
         {
-          "ancora": "O Dedé fez outro saco, com cinco bolas, todas verdes.",
+          "ancora": "Agora o Dedé colocou cinco bolas em outro saco.",
           "alvo": "helena",
           "pose": "apresentar",
           "expressao": "curiosa"
         },
         {
-          "ancora": "O Dedé fez outro saco, com cinco bolas, todas verdes.",
+          "ancora": "Agora o Dedé colocou cinco bolas em outro saco.",
           "alvo": "dede-crianca",
           "pose": "repouso"
         },
@@ -10603,55 +10625,61 @@
           "pose": "falando"
         },
         {
-          "ancora": "Nenhuma, Zappy: não há vermelha nesse saco.",
+          "ancora": "Nenhuma, Zappy!",
           "alvo": "bola-vermelha",
           "mecanismo": "lugar-vazio",
           "detalhe": "Uma bola vermelha aparece fora do saco, com um traço em volta vazio dentro dele."
         },
         {
-          "ancora": "Nenhuma, Zappy: não há vermelha nesse saco.",
+          "ancora": "Nenhuma, Zappy!",
           "alvo": "zappy",
           "pose": "pensando"
         },
         {
-          "ancora": "Se eu puser uma vermelha com as cinco verdes, sair vermelha fica pouco provável, e sair verde, muito provável.",
+          "ancora": "Agora vou pôr a vermelha lá dentro.",
           "alvo": "bola-vermelha",
           "mecanismo": "mover",
           "detalhe": "A bola vermelha entra no saco, junto das cinco verdes."
         },
         {
-          "ancora": "E se fossem cem verdes e uma vermelha?",
+          "ancora": "E se fossem cem verdes e só uma vermelha?",
           "alvo": "saco-de-pano",
           "mecanismo": "troca-estado",
           "detalhe": "O saco cresce, cheio de bolas verdes, com uma vermelha no meio."
         },
         {
-          "ancora": "Agora é a sua vez: ponha seis bolas no saco, azuis e vermelhas.",
+          "ancora": "No jogo, ponha seis bolas no saco.",
           "alvo": "palco-do-jogo",
           "mecanismo": "troca-estado",
           "detalhe": "Fusão para o palco do jogo da aula 30: o saco vazio e as bolas das duas cores."
         },
         {
-          "ancora": "Agora é a sua vez: ponha seis bolas no saco, azuis e vermelhas.",
+          "ancora": "No jogo, ponha seis bolas no saco.",
           "alvo": "helena",
           "pose": "apresentar",
           "expressao": "curiosa"
         },
         {
-          "ancora": "De qual cor você vai pôr mais bolas?",
+          "ancora": "A ideia é deixar a azul com mais chance de sair.",
+          "alvo": "saco-de-pano",
+          "mecanismo": "troca-estado",
+          "detalhe": "Destacar Conferir e mostrar o saco vazio da segunda rodada, com os três controles."
+        },
+        {
+          "ancora": "Se colocar só uma verde, ainda dá pra ela sair?",
           "alvo": "helena",
           "pose": "escuta",
           "expressao": "curiosa",
           "pausaS": 3
         }
       ],
-      "terminaEm": "o saco do jogo vazio, com as bolas azuis e vermelhas fora dele"
+      "terminaEm": "o exemplo com quatro bolas de outras cores e uma verde, durante a pergunta"
     },
     {
       "clipe": "video-31-ideia",
       "aula": 31,
       "titulo": "Da pergunta ao gráfico",
-      "duracaoEstimadaS": 54,
+      "duracaoEstimadaS": 86,
       "elenco": ["helena", "debinha-crianca"],
       "figurino": {
         "helena": "helena-aula",
@@ -10661,17 +10689,17 @@
       "objetos": ["cartao-de-resposta", "tabela-de-votos", "grafico-de-colunas", "suco"],
       "planos": [
         {
-          "ancora": "A Debinha quer saber qual suco a turma prefere e perguntou a cada pessoa.",
+          "ancora": "Oi!",
           "plano": "conjunto",
           "alvo": "cena"
         },
         {
-          "ancora": "Conte cada resposta uma vez só: contou, marca.",
+          "ancora": "Conte cada resposta uma vez só.",
           "plano": "detalhe",
           "alvo": "cartoes"
         },
         {
-          "ancora": "É como arrumar brinquedos em pilhas: na pilha certa, dá para ver de longe qual tem mais.",
+          "ancora": "É como empilhar bloquinhos do mesmo tamanho, começando no chão.",
           "plano": "proximo",
           "alvo": "quadro-analogia",
           "transicao": "corte"
@@ -10685,19 +10713,19 @@
       ],
       "eventos": [
         {
-          "ancora": "A Debinha quer saber qual suco a turma prefere e perguntou a cada pessoa.",
+          "ancora": "Oi!",
           "alvo": "cena",
           "mecanismo": "aparecer",
           "detalhe": "Debinha na praça com uma prancheta e dez cartões misturados, cada um com um suco: laranja, uva ou limão. Helena à esquerda."
         },
         {
-          "ancora": "A Debinha quer saber qual suco a turma prefere e perguntou a cada pessoa.",
+          "ancora": "Oi!",
           "alvo": "helena",
           "pose": "apresentar",
           "expressao": "curiosa"
         },
         {
-          "ancora": "A Debinha quer saber qual suco a turma prefere e perguntou a cada pessoa.",
+          "ancora": "Oi!",
           "alvo": "debinha-crianca",
           "pose": "repouso"
         },
@@ -10714,37 +10742,37 @@
           "pose": "pensar"
         },
         {
-          "ancora": "Conte cada resposta uma vez só: contou, marca.",
+          "ancora": "Conte cada resposta uma vez só.",
           "alvo": "cartoes",
           "mecanismo": "copiar",
           "detalhe": "Um cartão ganha um visto e um risquinho aparece na linha do suco; depois outro."
         },
         {
-          "ancora": "Laranja, cinco.",
+          "ancora": "Vamos contar os risquinhos?",
           "alvo": "tabela",
           "mecanismo": "contar",
           "detalhe": "Os três totais aparecem na tabela, um de cada vez."
         },
         {
-          "ancora": "Agora o gráfico: uma coluna para cada suco, um quadradinho para cada resposta.",
+          "ancora": "Posso mostrar as mesmas respostas num gráfico.",
           "alvo": "colunas",
           "mecanismo": "barra",
           "detalhe": "As três colunas crescem, quadradinho por quadradinho."
         },
         {
-          "ancora": "A coluna mais alta é a da laranja: é o suco que mais aparece.",
+          "ancora": "Qual suco ganhou?",
           "alvo": "coluna-laranja",
           "mecanismo": "contorno",
           "detalhe": "A coluna da laranja acende, e depois a do limão; o título \"Suco preferido da turma\" aparece em cima."
         },
         {
-          "ancora": "É como arrumar brinquedos em pilhas: na pilha certa, dá para ver de longe qual tem mais.",
+          "ancora": "É como empilhar bloquinhos do mesmo tamanho, começando no chão.",
           "alvo": "quadro-analogia",
           "mecanismo": "analogia",
           "detalhe": "Desenho de 2 a 3 s: três pilhas de blocos de alturas diferentes."
         },
         {
-          "ancora": "É como arrumar brinquedos em pilhas: na pilha certa, dá para ver de longe qual tem mais.",
+          "ancora": "É como empilhar bloquinhos do mesmo tamanho, começando no chão.",
           "alvo": "helena",
           "pose": "repouso",
           "expressao": "satisfeita"
@@ -10771,7 +10799,7 @@
       "clipe": "video-31-aplicar",
       "aula": 31,
       "titulo": "O gráfico responde perguntas",
-      "duracaoEstimadaS": 79,
+      "duracaoEstimadaS": 134,
       "elenco": ["helena", "dede-crianca", "zappy"],
       "figurino": {
         "helena": "helena-aula",
@@ -10786,7 +10814,7 @@
       ],
       "planos": [
         {
-          "ancora": "No gráfico, cada quadradinho é uma resposta.",
+          "ancora": "Lembra da pesquisa de sucos da Debinha?",
           "plano": "medio",
           "alvo": "ideia-da-parte-1"
         },
@@ -10796,12 +10824,12 @@
           "alvo": "cena"
         },
         {
-          "ancora": "Comparo as duas colunas.",
+          "ancora": "Vou juntar as duas colunas, lado a lado.",
           "plano": "comparacao",
           "alvo": "duas-colunas"
         },
         {
-          "ancora": "São quatro a mais.",
+          "ancora": "Quatro pessoas a mais!",
           "plano": "detalhe",
           "alvo": "diferenca"
         },
@@ -10816,7 +10844,7 @@
           "alvo": "colunas"
         },
         {
-          "ancora": "Agora é a sua vez: conte as respostas da turma sobre a fruta preferida e monte o gráfico.",
+          "ancora": "No jogo, a pergunta é sobre a fruta preferida.",
           "plano": "medio",
           "alvo": "palco-do-jogo",
           "transicao": "fusao"
@@ -10829,13 +10857,13 @@
       ],
       "eventos": [
         {
-          "ancora": "No gráfico, cada quadradinho é uma resposta.",
+          "ancora": "Lembra da pesquisa de sucos da Debinha?",
           "alvo": "ideia-da-parte-1",
           "mecanismo": "aparecer",
           "detalhe": "O desenho da ideia da parte 1, pequeno, ao lado da Helena."
         },
         {
-          "ancora": "No gráfico, cada quadradinho é uma resposta.",
+          "ancora": "Lembra da pesquisa de sucos da Debinha?",
           "alvo": "helena",
           "pose": "apresentar",
           "expressao": "satisfeita"
@@ -10858,25 +10886,25 @@
           "pose": "sentado"
         },
         {
-          "ancora": "Quantas pessoas vão a pé a mais do que de bicicleta?",
+          "ancora": "Mais gente vai a pé do que de bicicleta. Mas quantas pessoas a mais?",
           "alvo": "helena",
           "pose": "escuta",
           "expressao": "curiosa",
           "pausaS": 3
         },
         {
-          "ancora": "Quantas pessoas vão a pé a mais do que de bicicleta?",
+          "ancora": "Mais gente vai a pé do que de bicicleta. Mas quantas pessoas a mais?",
           "alvo": "dede-crianca",
           "pose": "pensar"
         },
         {
-          "ancora": "Comparo as duas colunas.",
+          "ancora": "Vou juntar as duas colunas, lado a lado.",
           "alvo": "duas-colunas",
           "mecanismo": "comparar",
           "detalhe": "As duas colunas lado a lado; os quatro quadradinhos que passam acendem na contagem."
         },
         {
-          "ancora": "São quatro a mais.",
+          "ancora": "Quatro pessoas a mais!",
           "alvo": "diferenca",
           "mecanismo": "aparecer",
           "detalhe": "O 4 aparece ao lado da parte que passou."
@@ -10890,7 +10918,7 @@
           "ancora": "Boa, Zappy!",
           "alvo": "colunas",
           "mecanismo": "separar-juntar",
-          "detalhe": "As três colunas se empilham numa só, com o 12 ao lado."
+          "detalhe": "O total se forma com as parcelas sobre as três colunas."
         },
         {
           "ancora": "Boa, Zappy!",
@@ -10898,25 +10926,25 @@
           "pose": "celebrando"
         },
         {
-          "ancora": "E se a pergunta falar também da turma?",
+          "ancora": "E se o Dedé separar as respostas de quem estuda de manhã e de quem estuda à tarde?",
           "alvo": "tabela-de-dupla-entrada",
           "mecanismo": "aparecer",
           "detalhe": "Uma tabela com três linhas (a pé, ônibus, bicicleta) e duas colunas (manhã, tarde): 4 e 2, 1 e 3, 1 e 1. Os nomes das linhas acendem; depois, os das colunas."
         },
         {
-          "ancora": "A pé e de manhã: sigo a linha, sigo a coluna, e elas se encontram no quatro.",
+          "ancora": "Quantas pessoas da manhã vão a pé?",
           "alvo": "encontro",
           "mecanismo": "contorno",
           "detalhe": "A linha a pé e a coluna manhã acendem, e o 4 fica com um contorno."
         },
         {
-          "ancora": "Agora é a sua vez: conte as respostas da turma sobre a fruta preferida e monte o gráfico.",
+          "ancora": "No jogo, a pergunta é sobre a fruta preferida.",
           "alvo": "palco-do-jogo",
           "mecanismo": "troca-estado",
-          "detalhe": "Fusão para o palco do jogo da aula 31: os cartões misturados e as três colunas vazias."
+          "detalhe": "Fusão para o palco do jogo da aula 31: treze cartões, o primeiro visto e o mais da maçã. Mostrar a nova tabela sem a resposta."
         },
         {
-          "ancora": "Agora é a sua vez: conte as respostas da turma sobre a fruta preferida e monte o gráfico.",
+          "ancora": "No jogo, a pergunta é sobre a fruta preferida.",
           "alvo": "helena",
           "pose": "apresentar",
           "expressao": "curiosa"
@@ -10929,7 +10957,7 @@
           "pausaS": 3
         }
       ],
-      "terminaEm": "os doze cartões do jogo misturados e as três colunas vazias"
+      "terminaEm": "os treze cartões do jogo misturados e as três colunas vazias"
     },
     {
       "clipe": "video-32-ideia",

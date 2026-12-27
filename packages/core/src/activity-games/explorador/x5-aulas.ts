@@ -765,7 +765,7 @@ export const X5_AULAS: AulasExploradorDoGrupo = {
     {
       prompt: 'Encha a jarra até a marca de 1 litro.',
       hints: [
-        'Ponha copos até a água chegar na linha vermelha.',
+        'Toque no + para pôr um copo. Se passar da linha vermelha, toque no − para tirar.',
         'Some os mL dos copos que você pôs.',
       ],
       rever: 'No vídeo: litro e mililitro medem o que cabe.',
@@ -818,7 +818,7 @@ export const X5_AULAS: AulasExploradorDoGrupo = {
     // O instrumento e a unidade de cada medida (EF02MA16, EF03MA18 e 19).
     {
       nome: DESAFIO,
-      prompt: 'Com o que eu meço? Leve cada medida ao instrumento certo.',
+      prompt: 'Toque no que vai medir. Depois, toque no instrumento que vai usar.',
       hints: [
         'Uma coisa curta cabe na régua. O chão da sala é comprido.',
         'O peso vai na balança. O tempo aparece no relógio.',
@@ -827,16 +827,26 @@ export const X5_AULAS: AulasExploradorDoGrupo = {
       ...rodadaDoAno(
         {
           tipo: 'separar',
-          itens: textos('o chão da sala', 'o peso da maçã', 'um lápis', 'o tempo da corrida'),
-          destinos: textos('régua', 'trena', 'balança', 'relógio'),
+          itens: [
+            { texto: 'o chão da sala', figura: 'sala' },
+            { texto: 'o peso da maçã', figura: 'maca' },
+            { texto: 'um lápis', figura: 'lapis' },
+            { texto: 'o tempo da corrida', figura: 'corrida' },
+          ],
+          destinos: [
+            { texto: 'régua', figura: 'regua' },
+            { texto: 'trena', figura: 'trena' },
+            { texto: 'balança', figura: 'balanca' },
+            { texto: 'relógio', figura: 'relogio' },
+          ],
           unico: true,
         },
         'Isso! O lápis é curto: régua e centímetros. A sala é comprida: trena e metros.',
         {
           certo: [1, 2, 0, 3],
           porItem: [
-            'A régua é curta demais para a sala.',
-            'Peso não se mede com régua. Que instrumento pesa?',
+            'Qual instrumento tem uma fita comprida para medir o chão?',
+            'Qual instrumento mostra o peso da maçã?',
             'O lápis é curto. Qual instrumento é do tamanho dele?',
             'Tempo se mede em minutos e segundos.',
           ],
@@ -853,10 +863,10 @@ export const X5_AULAS: AulasExploradorDoGrupo = {
   // E30 · Vai sair? A chance
   30: [
     {
-      prompt: 'Ponha 6 bolas no saco. Azul precisa ter mais chance de sair que vermelho.',
+      prompt: 'Ponha 6 bolas no saco. A azul precisa ter mais chance de sair do que a vermelha.',
       hints: [
         'Mais bolas de uma cor, mais chance dela.',
-        'Ainda há uma bola vermelha no saco? Ela pode sair?',
+        'Se empatar, tire uma vermelha com o menos e ponha uma azul com o mais.',
       ],
       rever: 'No vídeo: mais chance não quer dizer certeza.',
       ...rodadaDoAno(
@@ -873,7 +883,7 @@ export const X5_AULAS: AulasExploradorDoGrupo = {
       ),
     },
     {
-      prompt: 'Ponha 5 bolas no saco. Tem de ser impossível sair verde.',
+      prompt: 'Ponha 5 bolas no saco. Precisa ser impossível tirar uma verde.',
       hints: [
         'Impossível: não há nenhuma daquela cor.',
         'Que cores estão no saco? Pode sair alguma outra?',
@@ -889,7 +899,7 @@ export const X5_AULAS: AulasExploradorDoGrupo = {
         },
         'Isso! Sem verde no saco, só pode sair azul ou amarelo: é certo.',
         {
-          depois: 'E sair uma bola que não seja verde?',
+          depois: 'Com o saco que você fez, tirar uma azul ou amarela…',
           cartas: [
             ['é certo', ''],
             ['talvez', 'Há alguma verde no saco para atrapalhar?'],
@@ -902,9 +912,9 @@ export const X5_AULAS: AulasExploradorDoGrupo = {
   // E31 · A pesquisa da turma
   31: [
     {
-      prompt: 'Conte as respostas da turma e monte o gráfico.',
+      prompt: 'Marque cada fruta. Para cada cartão, toque no mais da fruta no gráfico.',
       hints: [
-        'Toque numa resposta para marcar que já contou.',
+        'Se contou duas vezes, toque no menos da mesma fruta.',
         'Olhe a coluna da maçã e a da uva. Quanto uma passa da outra?',
       ],
       rever: 'No vídeo: conte cada resposta uma vez só.',

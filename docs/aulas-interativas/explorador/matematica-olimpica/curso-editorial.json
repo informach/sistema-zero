@@ -4957,29 +4957,32 @@
         {
           "key": "ideia",
           "titulo": "Quanto cabe em 1 litro",
-          "fala": "[upbeat, welcoming voice] O Dedé vai fazer um litro de suco, mas só tem um copo de duzentos mililitros. [curious] Quantos copos cheios completam a jarra? [short pause] [engaging, energetic, conversational voice] Litro e mililitro medem o que cabe. O litro é a medida grande: 1 litro são 1000 mililitros. [confident, clear, unhurried voice] Um copo, duzentos. Quatrocentos, seiscentos, oitocentos, mil. [pleased, lively voice] Cinco copos enchem a jarra até a marca. [engaging, energetic, conversational voice] Com o peso é parecido: um quilo são mil gramas. Na feira, você escolhe: uma maçã, em gramas; uma melancia, em quilos. No rótulo da embalagem está escrito quanto tem. O sal de um biscoito é tão pouquinho que vem em miligramas: mil miligramas formam um grama. [upbeat, encouraging voice] Diga em voz alta: um litro, mil mililitros. [short pause] Um litro enche o mesmo espaço que mil mililitros.",
+          "fala": "[upbeat, welcoming voice] Oi! O Dedé quer colocar um litro de água na jarra pra preparar um suco. Olha a marca vermelha. Ele vai usar este copo. Nele cabem duzentos mililitros de água. [curious] Quantas vezes ele precisa encher o copo pra água chegar na marca? [short pause] [engaging, energetic, conversational voice] Litro e mililitro medem o que cabe. Quando o copo está cheio, tem duzentos mililitros. Aqui na jarra, a marca de um litro é o mesmo que mil mililitros. [confident, clear, unhurried voice] O Dedé enche o copo e despeja a água na jarra. Duzentos! Enche de novo e despeja. Duzentos mais duzentos são quatrocentos. Lá vai mais um. Seiscentos. Mais um, oitocentos. E agora, mil mililitros! [pleased, lively voice] Chegou na marca! O Dedé encheu o mesmo copo cinco vezes. [engaging, energetic, conversational voice] E pra saber quanto pesa uma maçã? Na feira, o Dedé põe a maçã na balança. Cento e cinquenta gramas. Agora, a melancia. Três quilos! Um quilo é o mesmo que mil gramas. Olha o pacote de biscoito. Aqui está o peso dos biscoitos em gramas. E essa medida pequenininha aqui no rótulo? É a quantidade de sódio em uma porção. Está em miligramas. Mil miligramas formam um grama. [upbeat, encouraging voice] Vamos voltar à jarra. Diga em voz alta quantos mililitros cabem até a marca de um litro. [short pause] Mil mililitros! É a mesma quantidade de água, só mudou o jeito de medir.",
           "naTela": [
             [
-              "O Dedé vai fazer um litro de suco, mas só tem um copo de duzentos mililitros.",
+              "Oi!",
               "Dedé à mesa com uma jarra vazia, com a marca de 1 litro, e um copo com a etiqueta 200 mL. Helena à esquerda"
             ],
-            ["Quantos copos cheios completam a jarra?", "pausa de 3 s: nada se mexe"],
-            ["Litro e mililitro medem o que cabe.", "a etiqueta 1 L da marca vira 1000 mL"],
-            ["Um copo, duzentos.", "cada copo entra na jarra; a água sobe e o número muda"],
             [
-              "Cinco copos enchem a jarra até a marca.",
-              "a água encosta na marca; cinco copos vazios ao lado"
+              "Quantas vezes ele precisa encher o copo pra água chegar na marca?",
+              "pausa de 3 s: nada se mexe"
             ],
+            ["Litro e mililitro medem o que cabe.", "a etiqueta 1 L da marca vira 1000 mL"],
             [
-              "Com o peso é parecido: um quilo são mil gramas.",
+              "O Dedé enche o copo e despeja a água na jarra.",
+              "cada copo entra na jarra; a água sobe e o número muda"
+            ],
+            ["Chegou na marca!", "a água encosta na marca; cinco marcas de contagem ao lado"],
+            [
+              "E pra saber quanto pesa uma maçã?",
               "uma maçã e uma melancia, cada uma na sua balança, com g e kg"
             ],
             [
-              "No rótulo da embalagem está escrito quanto tem.",
-              "um pacote de biscoito de perto: no rótulo, 200 g e, embaixo, sal 90 mg; os dois acendem na sua vez"
+              "Olha o pacote de biscoito.",
+              "um pacote de biscoito de perto: no rótulo, 200 g e, embaixo, sódio por porção 90 mg; os dois acendem na sua vez"
             ],
             [
-              "Diga em voz alta: um litro, mil mililitros.",
+              "Vamos voltar à jarra. Diga em voz alta quantos mililitros cabem até a marca de um litro.",
               "pausa de 3 s: volta à mesa; a jarra cheia, parada"
             ]
           ]
@@ -4987,10 +4990,10 @@
         {
           "key": "aplicar",
           "titulo": "Do milímetro ao metro",
-          "fala": "[thoughtful] Um litro são mil mililitros, e um quilo são mil gramas. [upbeat, welcoming voice] A Debinha quer uma fita de um metro para enfeitar a parede, e só tem pedaços de vinte e cinco centímetros. [curious] Quantos pedaços ela precisa emendar? [short pause] [confident, clear, unhurried voice] 1 metro são 100 centímetros. Vinte e cinco, cinquenta, setenta e cinco, cem. [pleased, lively voice] Quatro pedaços formam um metro. [curious] E uma formiga, eu meço em metros? [engaging, energetic, conversational voice] Fica melhor em milímetros, Zappy: são os risquinhos da régua. E 1 centímetro são 10 milímetros. Coisa grande, unidade grande. Coisa pequena, unidade pequena. Para uma sala, uso a trena: é uma fita comprida de medir. Para o peso, a balança. Para o tempo, o relógio. [upbeat, encouraging voice] Agora é a sua vez: encha a jarra até a marca de um litro. Há copos de quinhentos e de duzentos e cinquenta mililitros. [curious] Qual copo você vai pôr primeiro? [short pause] [upbeat, encouraging voice] Escolha um copo. Depois veja quanto falta para a marca.",
+          "fala": "[thoughtful] Na jarra, um litro é o mesmo que mil mililitros. Na balança, um quilo é o mesmo que mil gramas. E pra medir uma fita? [upbeat, welcoming voice] A Debinha quer uma fita de um metro para enfeitar a parede, e só tem pedaços de vinte e cinco centímetros. [curious] Quantos pedaços ela precisa emendar? [short pause] [confident, clear, unhurried voice] Um metro tem cem centímetros. Vamos juntar as fitas, uma na ponta da outra, sem deixar espaço. Olhe até onde cada pedaço chega. Vinte e cinco, cinquenta, setenta e cinco, cem. [pleased, lively voice] Quatro pedaços formam um metro. [curious] E uma formiga, eu meço em metros? [engaging, energetic, conversational voice] Pra uma formiga, é melhor usar milímetros, Zappy! Encoste o zero da régua numa ponta da formiga. Até a outra ponta, conte os espacinhos entre os risquinhos. Um, dois, três, quatro, cinco milímetros! Dez milímetros formam um centímetro. Com a mesma régua dá pra medir um lápis em centímetros. Para uma sala, uso a trena: é uma fita comprida de medir. Para saber o peso, uso a balança. Para marcar o tempo de uma corrida, uso o relógio. [upbeat, encouraging voice] No jogo, encha a jarra até a marca de um litro. Agora os copos são de quinhentos e de duzentos e cinquenta mililitros. Toque no sinal de mais do copo que escolheu. Olha a água subindo! Se passar da marca, toque no sinal de menos pra tirar um copo. [engaging, energetic, conversational voice] Quando chegar na linha, toque em Conferir e responda à pergunta. Na rodada das fitas, use o mais pra juntar pedaços. Compare as pontas. A fita de baixo precisa terminar junto com a de cima. No desafio, forme pares. Toque no lápis e depois na régua. Viu onde o lápis ficou? Se quiser trocar, toque nele de novo e escolha outro lugar. [curious] E pra saber o peso da maçã, qual instrumento você vai escolher? [short pause] [upbeat, encouraging voice] A balança! Agora descubra os outros pares. Depois, pense em qual unidade combina com o tamanho de um lápis.",
           "naTela": [
             [
-              "Um litro são mil mililitros, e um quilo são mil gramas.",
+              "Na jarra, um litro é o mesmo que mil mililitros.",
               "o desenho da ideia da parte 1, pequeno, ao lado da Helena"
             ],
             [
@@ -4999,7 +5002,7 @@
             ],
             ["Quantos pedaços ela precisa emendar?", "pausa de 3 s: nada se mexe"],
             [
-              "1 metro são 100 centímetros.",
+              "Um metro tem cem centímetros.",
               "os pedaços se emendam embaixo da fita de 1 metro, com a contagem"
             ],
             ["Quatro pedaços formam um metro.", "as duas fitas terminam juntas"],
@@ -5008,19 +5011,30 @@
               "o Zappy aparece ao lado da parede, longe das fitas, e fala"
             ],
             [
-              "Fica melhor em milímetros, Zappy: são os risquinhos da régua.",
+              "Pra uma formiga, é melhor usar milímetros, Zappy!",
               "uma formiga ao lado da régua; os dez risquinhos de um centímetro acendem"
             ],
-            ["Coisa grande, unidade grande.", "a fita e a formiga paradas"],
+            [
+              "Com a mesma régua dá pra medir um lápis em centímetros.",
+              "a fita e a formiga paradas"
+            ],
             [
               "Para uma sala, uso a trena: é uma fita comprida de medir.",
               "a trena se estica no chão da sala; depois aparecem a balança com uma maçã e o relógio"
             ],
             [
-              "Agora é a sua vez: encha a jarra até a marca de um litro.",
+              "No jogo, encha a jarra até a marca de um litro.",
               "fusão para o palco do jogo da aula 29: a jarra vazia e os dois tipos de copo"
             ],
-            ["Qual copo você vai pôr primeiro?", "pausa de 3 s: nenhuma água na jarra"]
+            [
+              "Quando chegar na linha, toque em Conferir e responda à pergunta.",
+              "conferir, escolher e juntar fitas de 50, 20 e 10 centímetros"
+            ],
+            ["No desafio, forme pares.", "destacar o lápis e a régua em sequência e mostrar o par"],
+            [
+              "E pra saber o peso da maçã, qual instrumento você vai escolher?",
+              "pausa de 3 s: maçã selecionada, quatro instrumentos à vista"
+            ]
           ]
         }
       ],
@@ -5061,29 +5075,26 @@
         {
           "key": "ideia",
           "titulo": "Mais chance não é certeza",
-          "fala": "[upbeat, welcoming voice] A Debinha pôs quatro bolas num saco: três amarelas e uma azul. Ela vai tirar uma sem olhar. [curious] Que cor tem mais chance de sair? [short pause] [engaging, energetic, conversational voice] Primeiro, o que pode sair: amarela ou azul. São só esses dois resultados de cor. [pleased, lively voice] A amarela tem mais chance, porque há três amarelas e só uma azul. [interested, animated voice] Eu tirei a azul! [engaging, energetic, conversational voice] Pode acontecer! Mais chance não quer dizer certeza. A azul estava no saco, então também podia sair. É como olhar o céu cheio de nuvens escuras: a chuva tem muita chance, mas pode não vir. [upbeat, encouraging voice] Mostre nos dedos quantas bolas dão chance para a amarela. [short pause] Três amarelas. A azul também tem chance.",
+          "fala": "[upbeat, welcoming voice] Oi! Vamos brincar de adivinhar? A Debinha pôs quatro bolas num saco. Três amarelas e uma azul. Todas do mesmo tamanho. Ela vai misturar bem e tirar uma sem olhar. [curious] Que cor tem mais chance de sair? [short pause] [engaging, energetic, conversational voice] Vamos conferir as cores que estão no saco. Amarela ou azul. São as duas cores que podem sair. [pleased, lively voice] Olhe quantas amarelas. Uma, duas, três! E quantas azuis? Uma só. A amarela tem mais chance. Vamos ver o que a Debinha tirou? [interested, animated voice] Eu tirei a azul! [engaging, energetic, conversational voice] Que surpresa! A azul tinha menos chance, mas estava no saco. Ela também podia sair! Mais chance não quer dizer certeza. Vou devolver a azul e misturar de novo. É como olhar o céu cheio de nuvens escuras: a chuva tem muita chance, mas pode não vir. [upbeat, encouraging voice] Voltando ao saco da Debinha, mostre nos dedos quantas bolas amarelas estão lá dentro. [short pause] Três amarelas. A azul também tem chance.",
           "naTela": [
             [
-              "A Debinha pôs quatro bolas num saco: três amarelas e uma azul.",
+              "Oi!",
               "Debinha no tapete com um saco transparente para quem assiste: três bolas amarelas e uma azul. Helena à esquerda"
             ],
             ["Que cor tem mais chance de sair?", "pausa de 3 s: nada se mexe"],
             [
-              "Primeiro, o que pode sair: amarela ou azul.",
+              "Vamos conferir as cores que estão no saco.",
               "uma bola amarela e uma azul aparecem ao lado do saco"
             ],
-            [
-              "A amarela tem mais chance, porque há três amarelas e só uma azul.",
-              "as três amarelas acendem; depois, a azul"
-            ],
+            ["Olhe quantas amarelas.", "as três amarelas acendem; depois, a azul"],
             ["Eu tirei a azul!", "Debinha fala, com a bola azul na mão; nada mais se mexe"],
-            ["Pode acontecer!", "a bola azul volta ao saco; as quatro bolas à vista"],
+            ["Que surpresa!", "a bola azul volta ao saco; as quatro bolas à vista"],
             [
               "É como olhar o céu cheio de nuvens escuras: a chuva tem muita chance, mas pode não vir.",
               "desenho de 2 a 3 s: uma nuvem escura e um guarda-chuva fechado"
             ],
             [
-              "Mostre nos dedos quantas bolas dão chance para a amarela.",
+              "Voltando ao saco da Debinha, mostre nos dedos quantas bolas amarelas estão lá dentro.",
               "pausa de 3 s: volta ao tapete; o saco parado"
             ]
           ]
@@ -5091,14 +5102,14 @@
         {
           "key": "aplicar",
           "titulo": "Certo e impossível",
-          "fala": "[thoughtful] Quem tem mais bolas no saco tem mais chance de sair. [upbeat, welcoming voice] O Dedé fez outro saco, com cinco bolas, todas verdes. [curious] Se ele tirar uma bola, dá para saber a cor antes? [short pause] [pleased, lively voice] Dá! Todas são verdes, então é certo que sai verde. [curious] E sair vermelha, tem alguma chance? [engaging, energetic, conversational voice] Nenhuma, Zappy: não há vermelha nesse saco. Impossível é o que não pode acontecer. [confident, clear, unhurried voice] Se eu puser uma vermelha com as cinco verdes, sair vermelha fica pouco provável, e sair verde, muito provável. [engaging, energetic, conversational voice] E se fossem cem verdes e uma vermelha? Seria improvável: quase nunca sai, mas pode sair. [upbeat, encouraging voice] Agora é a sua vez: ponha seis bolas no saco, azuis e vermelhas. A azul precisa ter mais chance. [curious] De qual cor você vai pôr mais bolas? [short pause] [upbeat, encouraging voice] Antes de testar, compare quantas bolas há de cada cor.",
+          "fala": "[thoughtful] Lembra das bolas da Debinha? Havia mais amarelas, mas ela tirou a única azul. Ter menos chance é diferente de não ter chance nenhuma. [upbeat, welcoming voice] Agora o Dedé colocou cinco bolas em outro saco. Olhe cada uma delas. [curious] Se ele tirar uma bola, dá para saber a cor antes? [short pause] [pleased, lively voice] Dá! São cinco bolas verdes. Não importa qual ele pegue. É certo que vai sair uma bola verde. [curious] E sair vermelha, tem alguma chance? [engaging, energetic, conversational voice] Nenhuma, Zappy! Veja a vermelha aqui fora. Não tem nenhuma vermelha dentro do saco. Sair vermelha é impossível. Impossível é o que não pode acontecer. [confident, clear, unhurried voice] Agora vou pôr a vermelha lá dentro. Mudou! Já dá pra tirar a vermelha. É pouco provável, porque só tem uma. E é muito provável que saia verde, porque tem cinco. [engaging, energetic, conversational voice] E se fossem cem verdes e só uma vermelha? Tirar a vermelha seria ainda mais difícil. É improvável, mas continua sendo possível. [upbeat, encouraging voice] No jogo, ponha seis bolas no saco. Toque no mais perto da bola azul pra colocar uma azul. Aqui você coloca uma vermelha. Veja o total. Ainda faltam quatro pra chegar a seis. Quer tirar uma bola? Toque no menos da cor que você quer tirar. [engaging, energetic, conversational voice] A ideia é deixar a azul com mais chance de sair. Quando terminar, toque em Conferir e responda à pergunta. Na outra rodada, são cinco bolas. Agora você pode escolher entre azul, amarelo e verde. Mas tem uma regra. Tem que ser impossível sair verde. [curious] Se colocar só uma verde, ainda dá pra ela sair? [short pause] [upbeat, encouraging voice] Dá, sim! Até uma só tem chance. Pense em quais cores você pode usar pra completar as cinco bolas sem deixar nenhuma verde.",
           "naTela": [
             [
-              "Quem tem mais bolas no saco tem mais chance de sair.",
+              "Lembra das bolas da Debinha?",
               "o desenho da ideia da parte 1, pequeno, ao lado da Helena"
             ],
             [
-              "O Dedé fez outro saco, com cinco bolas, todas verdes.",
+              "Agora o Dedé colocou cinco bolas em outro saco.",
               "Dedé no quarto com um saco de cinco bolas verdes. Helena à esquerda"
             ],
             ["Se ele tirar uma bola, dá para saber a cor antes?", "pausa de 3 s: nada se mexe"],
@@ -5108,22 +5119,29 @@
               "o Zappy aparece ao lado da cama, longe do saco, e fala"
             ],
             [
-              "Nenhuma, Zappy: não há vermelha nesse saco.",
+              "Nenhuma, Zappy!",
               "uma bola vermelha aparece fora do saco, com um traço em volta vazio dentro dele"
             ],
             [
-              "Se eu puser uma vermelha com as cinco verdes, sair vermelha fica pouco provável, e sair verde, muito provável.",
+              "Agora vou pôr a vermelha lá dentro.",
               "a bola vermelha entra no saco, junto das cinco verdes"
             ],
             [
-              "E se fossem cem verdes e uma vermelha?",
+              "E se fossem cem verdes e só uma vermelha?",
               "o saco cresce, cheio de bolas verdes, com uma vermelha no meio"
             ],
             [
-              "Agora é a sua vez: ponha seis bolas no saco, azuis e vermelhas.",
+              "No jogo, ponha seis bolas no saco.",
               "fusão para o palco do jogo da aula 30: o saco vazio e as bolas das duas cores"
             ],
-            ["De qual cor você vai pôr mais bolas?", "pausa de 3 s: nenhuma bola no saco"]
+            [
+              "A ideia é deixar a azul com mais chance de sair.",
+              "destacar Conferir e mostrar o saco vazio da segunda rodada, com os três controles"
+            ],
+            [
+              "Se colocar só uma verde, ainda dá pra ela sair?",
+              "pausa de 3 s: uma única bola verde entre as cinco"
+            ]
           ]
         }
       ],
@@ -5163,28 +5181,28 @@
         {
           "key": "ideia",
           "titulo": "Da pergunta ao gráfico",
-          "fala": "[upbeat, welcoming voice] A Debinha quer saber qual suco a turma prefere e perguntou a cada pessoa. [curious] Como contar sem esquecer nem repetir ninguém? [short pause] [engaging, energetic, conversational voice] Conte cada resposta uma vez só: contou, marca. Cada cartão marcado vira um risquinho na tabela. [confident, clear, unhurried voice] Laranja, cinco. Uva, três. Limão, dois. [engaging, energetic, conversational voice] Agora o gráfico: uma coluna para cada suco, um quadradinho para cada resposta. [pleased, lively voice] A coluna mais alta é a da laranja: é o suco que mais aparece. Ele tem a maior frequência. A do limão é a mais baixa: tem a menor frequência. [engaging, energetic, conversational voice] É como arrumar brinquedos em pilhas: na pilha certa, dá para ver de longe qual tem mais. [upbeat, encouraging voice] Mostre nos dedos quantas pessoas escolheram uva. [short pause] Três pessoas escolheram uva.",
+          "fala": "[upbeat, welcoming voice] Oi! Qual é o seu suco preferido? A Debinha fez essa pergunta pra dez colegas. Cada um escolheu um sabor. E aqui estão as respostas. [curious] Como contar sem esquecer nem repetir ninguém? [short pause] [engaging, energetic, conversational voice] Conte cada resposta uma vez só. Olhe o primeiro cartão. Laranja! Marco o cartão e faço um risquinho na linha da laranja. No segundo, uva. Marco e faço um risquinho na linha da uva. Agora faço o mesmo com os outros cartões. Viu como cada risquinho fica na linha do seu sabor? [confident, clear, unhurried voice] Vamos contar os risquinhos? Laranja tem cinco. Uva tem três. E limão, dois. [engaging, energetic, conversational voice] Posso mostrar as mesmas respostas num gráfico. Cada sabor tem uma coluna. Para cada risquinho, ponho um quadradinho. Cinco pra laranja, três pra uva e dois pro limão. [pleased, lively voice] Qual suco ganhou? Olhe a coluna mais alta. Laranja! O número de vezes que um sabor aparece é a frequência. A laranja tem a maior frequência. E olha a coluna mais baixinha. O limão tem a menor frequência. [engaging, energetic, conversational voice] É como empilhar bloquinhos do mesmo tamanho, começando no chão. De longe dá pra ver qual pilha tem mais. [upbeat, encouraging voice] Mostre nos dedos quantas pessoas escolheram uva. [short pause] Três pessoas escolheram uva.",
           "naTela": [
             [
-              "A Debinha quer saber qual suco a turma prefere e perguntou a cada pessoa.",
+              "Oi!",
               "Debinha na praça com uma prancheta e dez cartões misturados, cada um com um suco: laranja, uva ou limão. Helena à esquerda"
             ],
             ["Como contar sem esquecer nem repetir ninguém?", "pausa de 3 s: nada se mexe"],
             [
-              "Conte cada resposta uma vez só: contou, marca.",
+              "Conte cada resposta uma vez só.",
               "um cartão ganha um visto e um risquinho aparece na linha do suco; depois outro"
             ],
-            ["Laranja, cinco.", "os três totais aparecem na tabela, um de cada vez"],
+            ["Vamos contar os risquinhos?", "os três totais aparecem na tabela, um de cada vez"],
             [
-              "Agora o gráfico: uma coluna para cada suco, um quadradinho para cada resposta.",
+              "Posso mostrar as mesmas respostas num gráfico.",
               "as três colunas crescem, quadradinho por quadradinho"
             ],
             [
-              "A coluna mais alta é a da laranja: é o suco que mais aparece.",
+              "Qual suco ganhou?",
               "a coluna da laranja acende, e depois a do limão; o título \"Suco preferido da turma\" aparece em cima"
             ],
             [
-              "É como arrumar brinquedos em pilhas: na pilha certa, dá para ver de longe qual tem mais.",
+              "É como empilhar bloquinhos do mesmo tamanho, começando no chão.",
               "desenho de 2 a 3 s: três pilhas de blocos de alturas diferentes"
             ],
             [
@@ -5196,40 +5214,46 @@
         {
           "key": "aplicar",
           "titulo": "O gráfico responde perguntas",
-          "fala": "[thoughtful] No gráfico, cada quadradinho é uma resposta. [upbeat, welcoming voice] O Dedé fez outra pesquisa na turma: como cada pessoa vai à escola. Seis vão a pé, quatro de ônibus e duas de bicicleta. [curious] Quantas pessoas vão a pé a mais do que de bicicleta? [short pause] [confident, clear, unhurried voice] Comparo as duas colunas. Até o dois elas empatam. A do a pé continua: três, quatro, cinco, seis. [pleased, lively voice] São quatro a mais. A pergunta pede a diferença, não a coluna inteira. [curious] E quantas pessoas responderam ao todo? [engaging, energetic, conversational voice] Boa, Zappy! Cada pessoa deu uma resposta. Junto as colunas: seis mais quatro mais dois, doze pessoas. E se a pergunta falar também da turma? Uso a tabela de dupla entrada: a linha diz o jeito de ir, e a coluna diz a turma. [confident, clear, unhurried voice] A pé e de manhã: sigo a linha, sigo a coluna, e elas se encontram no quatro. [upbeat, encouraging voice] Agora é a sua vez: conte as respostas da turma sobre a fruta preferida e monte o gráfico. [curious] Qual fruta você vai contar primeiro? [short pause] [upbeat, encouraging voice] Escolha uma fruta e conte cada cartão dela uma vez só.",
+          "fala": "[thoughtful] Lembra da pesquisa de sucos da Debinha? No gráfico, cada quadradinho é uma resposta. Hoje vamos comparar duas colunas. [upbeat, welcoming voice] O Dedé fez outra pesquisa na turma: como cada pessoa vai à escola. Seis vão a pé, quatro de ônibus e duas de bicicleta. [curious] Mais gente vai a pé do que de bicicleta. Mas quantas pessoas a mais? [short pause] [confident, clear, unhurried voice] Vou juntar as duas colunas, lado a lado. Um par aqui embaixo. Mais um par. E agora? Acabaram as bicicletas! Vamos contar só os quadradinhos que sobraram na coluna de quem vai a pé. Um, dois, três, quatro. [pleased, lively voice] Quatro pessoas a mais! A diferença entre seis e dois é quatro. [curious] E quantas pessoas responderam ao todo? [engaging, energetic, conversational voice] Boa, Zappy! Cada pessoa deu uma resposta. Junto as colunas: seis mais quatro mais dois, doze pessoas. E se o Dedé separar as respostas de quem estuda de manhã e de quem estuda à tarde? Olhe esta tabela de dupla entrada. A linha diz o jeito de ir, e a coluna diz a turma. [confident, clear, unhurried voice] Quantas pessoas da manhã vão a pé? Sigo a linha de quem vai a pé. Desço pela coluna da manhã. No encontro está o quatro. E mais duas à tarde. Somando, dá seis. Confere com o gráfico! [upbeat, encouraging voice] No jogo, a pergunta é sobre a fruta preferida. Cada cartão vale um voto. Veja como começar. Toque nesta maçã. Apareceu uma marquinha. Agora toque no mais da maçã. Subiu um quadradinho! Se contar duas vezes, use o menos pra corrigir. Lembre de marcar cada cartão e tocar uma vez no mais da fruta dele. Quando acabar, toque em Conferir e responda à pergunta. Na outra rodada, toque no número onde a linha e a coluna se encontram. A tabela tem números novos. Olhe com atenção. [curious] Qual fruta você vai contar primeiro? [short pause] [upbeat, encouraging voice] Escolha uma fruta e conte cada cartão dela uma vez só.",
           "naTela": [
             [
-              "No gráfico, cada quadradinho é uma resposta.",
+              "Lembra da pesquisa de sucos da Debinha?",
               "o desenho da ideia da parte 1, pequeno, ao lado da Helena"
             ],
             [
               "O Dedé fez outra pesquisa na turma: como cada pessoa vai à escola.",
               "Dedé à mesa com um gráfico pronto: a pé 6, ônibus 4, bicicleta 2. Helena à esquerda"
             ],
-            ["Quantas pessoas vão a pé a mais do que de bicicleta?", "pausa de 3 s: nada se mexe"],
             [
-              "Comparo as duas colunas.",
+              "Mais gente vai a pé do que de bicicleta. Mas quantas pessoas a mais?",
+              "pausa de 3 s: nada se mexe"
+            ],
+            [
+              "Vou juntar as duas colunas, lado a lado.",
               "as duas colunas lado a lado; os quatro quadradinhos que passam acendem na contagem"
             ],
-            ["São quatro a mais.", "o 4 aparece ao lado da parte que passou"],
+            ["Quatro pessoas a mais!", "o 4 aparece ao lado da parte que passou"],
             [
               "E quantas pessoas responderam ao todo?",
               "o Zappy aparece na ponta da mesa, longe do gráfico, e fala"
             ],
-            ["Boa, Zappy!", "as três colunas se empilham numa só, com o 12 ao lado"],
+            ["Boa, Zappy!", "o total se forma com as parcelas sobre as três colunas"],
             [
-              "E se a pergunta falar também da turma?",
+              "E se o Dedé separar as respostas de quem estuda de manhã e de quem estuda à tarde?",
               "uma tabela com três linhas (a pé, ônibus, bicicleta) e duas colunas (manhã, tarde): 4 e 2, 1 e 3, 1 e 1. Os nomes das linhas acendem; depois, os das colunas"
             ],
             [
-              "A pé e de manhã: sigo a linha, sigo a coluna, e elas se encontram no quatro.",
+              "Quantas pessoas da manhã vão a pé?",
               "a linha a pé e a coluna manhã acendem, e o 4 fica com um contorno"
             ],
             [
-              "Agora é a sua vez: conte as respostas da turma sobre a fruta preferida e monte o gráfico.",
-              "fusão para o palco do jogo da aula 31: os cartões misturados e as três colunas vazias"
+              "No jogo, a pergunta é sobre a fruta preferida.",
+              "fusão para o palco do jogo da aula 31: treze cartões, o primeiro visto e o mais da maçã. Mostrar a nova tabela sem a resposta"
             ],
-            ["Qual fruta você vai contar primeiro?", "pausa de 3 s: nenhum cartão marcado"]
+            [
+              "Qual fruta você vai contar primeiro?",
+              "pausa de 3 s: volta aos treze cartões sem marcas"
+            ]
           ]
         }
       ],

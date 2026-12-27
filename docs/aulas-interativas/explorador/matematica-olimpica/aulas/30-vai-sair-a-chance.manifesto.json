@@ -30,10 +30,10 @@
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
-                "prompt": "Ponha 6 bolas no saco. Azul precisa ter mais chance de sair que vermelho.",
+                "prompt": "Ponha 6 bolas no saco. A azul precisa ter mais chance de sair do que a vermelha.",
                 "hints": [
                   "Mais bolas de uma cor, mais chance dela.",
-                  "Ainda há uma bola vermelha no saco? Ela pode sair?"
+                  "Se empatar, tire uma vermelha com o menos e ponha uma azul com o mais."
                 ],
                 "config": {
                   "mechanic": "aula_exp_ano",
@@ -66,7 +66,7 @@
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
-                "prompt": "Ponha 5 bolas no saco. Tem de ser impossível sair verde.",
+                "prompt": "Ponha 5 bolas no saco. Precisa ser impossível tirar uma verde.",
                 "hints": [
                   "Impossível: não há nenhuma daquela cor.",
                   "Que cores estão no saco? Pode sair alguma outra?"
@@ -80,7 +80,7 @@
                     "regra": "impossivel",
                     "cor": 2
                   },
-                  "depois": "E sair uma bola que não seja verde?",
+                  "depois": "Com o saco que você fez, tirar uma azul ou amarela…",
                   "cartas": ["é certo", "talvez", "é impossível"]
                 },
                 "solution": {

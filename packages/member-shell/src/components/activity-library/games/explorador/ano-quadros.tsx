@@ -416,13 +416,21 @@ export function QuadroMedidas({ q, v, travado, parado, marks, mudar }: PropsDoQu
     Array.from({ length: v[i] ?? 0 }, (_, n) => ({ ...p, id: `${i}-${n}` })),
   )
   const nivel = Math.min(1, total / (q.alvo * 1.25)) * 190
+  const jarra = q.desenho === 'jarra'
+  const fita = q.desenho === 'regua'
+  const unidade = jarra ? 'mL' : 'cm'
   const inclina = total === q.alvo ? 0 : total < q.alvo ? -9 : 9
   return (
-    <div className="flex w-full flex-wrap items-center justify-center gap-6">
+    <div
+      className={cn(
+        'flex w-full flex-wrap items-center justify-center',
+        jarra || fita ? 'gap-2' : 'gap-6',
+      )}
+    >
       {q.desenho === 'jarra' ? (
         <svg
           viewBox="0 0 220 240"
-          className="h-auto w-52"
+          className="h-auto w-36 sm:w-44"
           role="img"
           aria-label={`Jarra com a marca de ${q.rotulo}`}
         >
@@ -534,17 +542,63 @@ export function QuadroMedidas({ q, v, travado, parado, marks, mudar }: PropsDoQu
           ))}
         </div>
       ) : null}
+      {jarra || fita ? (
+        <output
+          aria-label="Total"
+          className="w-full text-center"
+          style={{ ...BALOO, color: total > q.alvo ? COR.vermelhoEscuro : COR.tinta, fontSize: 25 }}
+        >
+          {total} {unidade}
+          {total > q.alvo ? ' · passou da marca' : ''}
+        </output>
+      ) : null}
       {parado ? null : (
         <div className="flex flex-wrap items-center justify-center gap-4">
           {q.pecas.map((p, i) => (
-            <div key={p.rotulo} className="flex flex-col items-center gap-2 p-3" style={cartao}>
+            <div
+              key={p.rotulo}
+              className={cn(
+                'flex flex-col items-center gap-2 p-3',
+                (jarra || fita) &&
+                  'max-sm:flex-row max-sm:justify-between max-sm:flex-wrap max-sm:p-1',
+              )}
+              style={cartao}
+            >
               {q.desenho === 'dinheiro' ? (
                 <Dinheiro rotulo={p.rotulo} />
               ) : (
-                <span style={{ ...BALOO, fontSize: 24, color: COR.tinta }}>{p.rotulo}</span>
+                <span
+                  className="flex items-center gap-2"
+                  style={{ ...BALOO, fontSize: 24, color: COR.tinta }}
+                >
+                  {jarra ? (
+                    <svg
+                      className="max-sm:hidden"
+                      width="38"
+                      height="46"
+                      viewBox="0 0 40 48"
+                      aria-hidden="true"
+                    >
+                      <path
+                        d="M3 3H37L32 45H8Z"
+                        fill="#e5f7ff"
+                        stroke={COR.tinta}
+                        strokeWidth="3"
+                        strokeLinejoin="round"
+                      />
+                      <path
+                        d={p.valor >= 500 ? 'M6 9H34L30 42H10Z' : 'M8 25H32L30 42H10Z'}
+                        fill="#38bdf8"
+                      />
+                      <path d="M11 11L13 34" stroke="white" strokeWidth="3" strokeLinecap="round" />
+                    </svg>
+                  ) : null}
+                  {p.rotulo}
+                </span>
               )}
               <Contador
                 nome={p.rotulo}
+                compacto={jarra || fita}
                 valor={v[i] ?? 0}
                 min={0}
                 max={20}
@@ -1567,8 +1621,8 @@ export function Pistas({
 }
 export function QuadroSeparar({ q, v, travado, parado, marks, mudar }: PropsDoQuadro<'separar'>) {
   const lados = q.destinos.length === 2 && q.destinos.every((d) => d.texto?.endsWith(' lados'))
-  const solidos = q.unico && q.destinos.every((destino) => destino.figura && destino.texto)
-  const compacto = solidos || lados
+  const ilustrados = q.unico && q.destinos.every((destino) => destino.figura && destino.texto)
+  const compacto = ilustrados || lados
   const compras =
     q.itens.length === 2 &&
     q.itens.some((i) => i.texto === 'caderno') &&
@@ -1611,7 +1665,15 @@ export function QuadroSeparar({ q, v, travado, parado, marks, mudar }: PropsDoQu
               : `inset 0 0 0 3px ${COR.borda}, 0 4px 0 ${COR.bordaFundo}`,
         }}
       >
-        {q.notas ? (
+        {ilustrados && item.figura && item.texto ? (
+          <span
+            className="flex flex-col items-center"
+            style={{ ...BALOO, fontSize: 16, color: COR.tinta, lineHeight: 1.1, maxWidth: 114 }}
+          >
+            <FiguraDoAno nome={item.figura} lado={49} />
+            {item.texto}
+          </span>
+        ) : q.notas ? (
           <span style={{ ...BALOO, fontSize: 19, color: COR.tinta }}>{item.texto}</span>
         ) : compras ? (
           <span
@@ -1673,7 +1735,7 @@ export function QuadroSeparar({ q, v, travado, parado, marks, mudar }: PropsDoQu
         className={
           lados
             ? 'grid w-full max-w-[668px] grid-cols-2 gap-2'
-            : solidos
+            : ilustrados
               ? q.destinos.length === 4
                 ? 'grid w-full grid-cols-2 gap-2 sm:grid-cols-4'
                 : 'grid w-full grid-cols-3 gap-1'
@@ -1717,7 +1779,7 @@ export function QuadroSeparar({ q, v, travado, parado, marks, mudar }: PropsDoQu
               )}
               style={{ borderRadius: 18, background: mao === null ? 'transparent' : COR.ilhaClara }}
             >
-              {solidos && destino.figura ? (
+              {ilustrados && destino.figura ? (
                 <span
                   className="flex flex-col items-center"
                   style={{ ...BALOO, fontSize: 17, color: COR.tinta, lineHeight: 1.1 }}
@@ -2137,7 +2199,27 @@ export function QuadroSobrepor({ q, v, travado, parado, mudar }: PropsDoQuadro<'
 
 // ── Chance, pesquisa, pares e a figura parada ───────────────────────────────────────────────
 
+const SIGLA_BOLA: Readonly<Record<string, string>> = {
+  azul: 'Az',
+  vermelho: 'Vm',
+  amarelo: 'Am',
+  verde: 'Vd',
+  roxo: 'R',
+  laranja: 'L',
+}
+function BolaDeSorteio({ cor }: Readonly<{ cor: string }>) {
+  return (
+    <g>
+      <circle r="18" fill={HEX[cor]} stroke={COR.tinta} strokeWidth="2" />
+      <circle cx="-6" cy="-10" r="3" fill="#fff" opacity=".78" />
+      <text x="0" y="8" textAnchor="middle" style={{ ...BALOO, fontSize: 17, fill: COR.tinta }}>
+        {SIGLA_BOLA[cor]}
+      </text>
+    </g>
+  )
+}
 export function QuadroSaco({ q, v, travado, parado, marks, mudar }: PropsDoQuadro<'saco'>) {
+  const colunas = q.total <= 6 ? 3 : 4
   const bolas = q.cores.flatMap((cor, i) =>
     Array.from({ length: v[i] ?? 0 }, (_, n) => ({ cor, id: `${cor}-${n}` })),
   )
@@ -2156,39 +2238,50 @@ export function QuadroSaco({ q, v, travado, parado, marks, mudar }: PropsDoQuadr
         <svg x="0" y="10" width="240" height="230" aria-hidden="true">
           <SaquinhoArte className="size-full" />
         </svg>
-        <ellipse cx="120" cy="162" rx="94" ry="66" fill="#fff" opacity="0.92" />
-        {bolas.map((b, i) => (
-          <circle
-            key={b.id}
-            cx={60 + (i % 5) * 30}
-            cy={194 - Math.floor(i / 5) * 32}
-            r="14"
-            fill={HEX[b.cor]}
-            stroke={COR.tinta}
-            strokeOpacity="0.35"
-            strokeWidth="2"
-          />
-        ))}
+        <rect x="35" y="102" width="170" height="116" rx="36" fill="#fff" opacity=".95" />
+        <text
+          x="120"
+          y="95"
+          textAnchor="middle"
+          style={{ ...BALOO, fontSize: 24, fill: COR.tinta }}
+        >
+          {bolas.length} de {q.total}
+        </text>
+        {Array.from({ length: q.total }, (_, i) => {
+          const k = q.total <= 6 ? 47 : 34
+          const x = 120 + ((i % colunas) - (colunas - 1) / 2) * k
+          const y = 160 + (Math.floor(i / colunas) - (Math.ceil(q.total / colunas) - 1) / 2) * k
+          const bola = bolas[i]
+          return (
+            // biome-ignore lint/suspicious/noArrayIndexKey: os lugares no saco são fixos
+            <g key={i} transform={`translate(${x} ${y}) scale(${k / 44})`}>
+              {bola ? (
+                <BolaDeSorteio cor={bola.cor} />
+              ) : (
+                <circle
+                  r="17"
+                  fill="#e5edf8"
+                  stroke="#7391b8"
+                  strokeWidth="2"
+                  strokeDasharray="4 4"
+                />
+              )}
+            </g>
+          )
+        })}
       </svg>
       {parado ? null : (
         <div className="flex flex-col gap-3">
           {q.cores.map((cor, i) => (
             <div key={cor} className="flex items-center gap-3">
-              <span
-                aria-hidden="true"
-                style={{
-                  width: 40,
-                  height: 40,
-                  borderRadius: 99,
-                  background: HEX[cor],
-                  border: `3px solid ${COR.tinta}`,
-                }}
-              />
+              <svg width="42" height="42" viewBox="-21 -21 42 42" aria-hidden="true">
+                <BolaDeSorteio cor={cor} />
+              </svg>
               <Contador
                 nome={`bolas ${PLURAL_DA_COR[cor]}`}
                 valor={v[i] ?? 0}
                 min={0}
-                max={q.total}
+                max={(v[i] ?? 0) + Math.max(0, q.total - bolas.length)}
                 disabled={travado}
                 onChange={(n) => mudar(troca(v, i, n))}
               />
@@ -2200,9 +2293,16 @@ export function QuadroSaco({ q, v, travado, parado, marks, mudar }: PropsDoQuadr
   )
 }
 
+const coresPesquisa: Readonly<Record<string, string | undefined>> = {
+  maca: HEX.vermelho,
+  banana: HEX.amarelo,
+  uva: HEX.roxo,
+}
 export function QuadroPesquisa({ q, v, travado, parado, marks, mudar }: PropsDoQuadro<'pesquisa'>) {
   const [contadas, contar] = useState<readonly number[]>([])
-  const teto = Math.max(6, ...v)
+  // Um voto conserva a mesma altura quando outra coluna cresce.
+  const teto = Math.max(6, q.respostas.length, ...v)
+  const cheio = v.reduce((soma, n) => soma + n, 0) >= q.respostas.length
   return (
     <div className="flex w-full flex-wrap items-center justify-center gap-5">
       <div
@@ -2224,23 +2324,36 @@ export function QuadroPesquisa({ q, v, travado, parado, marks, mudar }: PropsDoQ
               aria-pressed={on}
               disabled={travado}
               onClick={() => contar(on ? contadas.filter((n) => n !== i) : [...contadas, i])}
-              className="grid min-h-14 min-w-14 cursor-pointer place-items-center border-0 p-1"
+              className="relative grid min-h-14 min-w-14 cursor-pointer place-items-center border-0 p-1"
               style={{
                 borderRadius: 14,
                 background: on ? COR.verdeClaro : COR.fundo3,
-                opacity: on ? 0.55 : 1,
+                boxShadow: on ? 'inset 0 0 0 3px ' + COR.verdeEscuro : undefined,
               }}
             >
               <DesenhoDoItem item={item.figura ? { figura: item.figura } : item} lado={42} />
+              {on && (
+                <span
+                  aria-hidden="true"
+                  className="absolute -right-1 -top-1 grid size-6 place-items-center rounded-full text-base font-black leading-none text-white"
+                  style={{ background: COR.verdeEscuro }}
+                >
+                  ✓
+                </span>
+              )}
             </button>
           )
         })}
       </div>
-      <div className="flex items-end justify-center gap-3" role="group" aria-label="Gráfico">
+      <div
+        className="flex items-end justify-center gap-1 sm:gap-3"
+        role="group"
+        aria-label="Gráfico"
+      >
         {q.categorias.map((item, i) => (
           <div
             key={nomeDoItem(item)}
-            className="flex flex-col items-center gap-2 p-2"
+            className="flex flex-col items-center gap-1 px-1 py-2 sm:gap-2 sm:px-2"
             style={{
               borderRadius: 18,
               ...(marks.has(`coluna-${i}`) ? { boxShadow: ANEL_ACESO } : {}),
@@ -2250,7 +2363,13 @@ export function QuadroPesquisa({ q, v, travado, parado, marks, mudar }: PropsDoQ
             <div
               aria-hidden="true"
               className="flex flex-col-reverse"
-              style={{ height: 156, width: 62, borderBottom: `5px solid ${COR.tinta}` }}
+              style={{
+                height: 161,
+                width: 62,
+                background: COR.fundo3,
+                borderRadius: '6px 6px 0 0',
+                borderBottom: `5px solid ${COR.tinta}`,
+              }}
             >
               {Array.from({ length: v[i] ?? 0 }, (_, n) => (
                 <span
@@ -2260,7 +2379,7 @@ export function QuadroPesquisa({ q, v, travado, parado, marks, mudar }: PropsDoQ
                     height: 156 / teto - 2,
                     marginTop: 2,
                     borderRadius: 5,
-                    background: Object.values(HEX)[i],
+                    background: coresPesquisa[item.figura ?? ''] ?? Object.values(HEX)[i],
                   }}
                 />
               ))}
@@ -2279,7 +2398,7 @@ export function QuadroPesquisa({ q, v, travado, parado, marks, mudar }: PropsDoQ
                 </Botao>
                 <Botao
                   label={`Pôr na coluna ${nomeDoItem(item)}`}
-                  disabled={travado || (v[i] ?? 0) >= 20}
+                  disabled={travado || cheio}
                   onClick={() => mudar(troca(v, i, (v[i] ?? 0) + 1))}
                   style={{ minWidth: 54, minHeight: 72, padding: 0 }}
                 >

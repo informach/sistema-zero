@@ -30,6 +30,7 @@ import {
   costOf,
 } from '../../packages/multiplayer/src/infrastructure/observability/cost'
 import { loadCommittedKernel } from '../../packages/multiplayer/src/infrastructure/simulation/committed-kernel'
+import { KERNEL_PROCESSES_PER_NODE } from '../../packages/multiplayer/src/infrastructure/simulation/process-pool'
 import { readQualifiedKernel } from './qualified-kernel'
 
 const argument = (name: string, fallback?: string) => {
@@ -157,7 +158,7 @@ if (mode === 'carga') {
     // O limite é o menor gargalo (não a CPU média): o pior cenário decide.
     const sustainable = Math.min(...sustained.values())
     certification = {
-      topology: `${stack.nodes.size} nós, 4 processos de kernel por nó, ${cpus().length} vCPU e ${(totalmem() / 1e9).toFixed(1)} GB no runner (todos os processos, banco, Redis, R2 falso, bordas e jogadores na mesma máquina)`,
+      topology: `${stack.nodes.size} nós, ${KERNEL_PROCESSES_PER_NODE} processos de kernel por nó, ${cpus().length} vCPU e ${(totalmem() / 1e9).toFixed(1)} GB no runner (todos os processos, banco, Redis, R2 falso, bordas e jogadores na mesma máquina)`,
       sustainedByScenario: Object.fromEntries(sustained),
       sustainableRooms: sustainable,
       recommendedMaxActiveRooms: Math.floor(sustainable * 0.7),

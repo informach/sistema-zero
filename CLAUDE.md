@@ -47,7 +47,10 @@ falha explicitamente se algum falhar/cancelar/pular; não transformar isso em sk
 bem-sucedido. Passo novo vai para a parte dos passos de que depende e também entra em
 `scripts/ci/ci-paralelo-passos.json`: `scripts/ci/ci-paralelo.test.ts` reprova passo
 sumido, repetido, fora da parte das suas dependências ou com outro Python.
-Demais suítes/deploy/concurrency permanecem obrigatórios.
+Demais suítes/deploy/concurrency permanecem obrigatórios. As provas do Multiplayer
+(`productionMultiplayerProofs` em `scripts/ci/production-release.mjs`: contratos, SQL de direitos,
+WSS e retomada, paridade do kernel, navegadores, pacote local e artefatos) seguram a produção na
+mesma tentativa do PR e também o `deploy-staging`; job novo que prove o Multiplayer entra no mapa.
 
 Roda em push na `staging` e em PR para a `main`: `biome ci`, `bun test` e `typecheck` de todos os
 pacotes, mais e2e Playwright (Kids, Estúdio em Chromium/Firefox/WebKit, Molda Cenários e outros).

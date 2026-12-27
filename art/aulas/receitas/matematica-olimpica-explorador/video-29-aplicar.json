@@ -1,0 +1,1166 @@
+{
+  "versao": 1,
+  "cenario": "clube-sala",
+  "esperaViva": true,
+  "atores": [
+    {
+      "id": "helena",
+      "x": 229,
+      "y": 147,
+      "escala": 1.14
+    },
+    {
+      "id": "debinha-crianca",
+      "x": 1660,
+      "y": 216,
+      "escala": 1.09,
+      "de": "e pra medir"
+    },
+    {
+      "id": "zappy",
+      "x": 1640,
+      "y": 238,
+      "escala": 0.86,
+      "de": {
+        "fala": "e uma formiga eu",
+        "offset": -0.18,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": "encoste o zero"
+    }
+  ],
+  "pecas": [
+    {
+      "arte": "clube-detetive-medidas-jarra-1000",
+      "id": "lembranca",
+      "x": 586,
+      "y": 229,
+      "escala": 0.93,
+      "de": "um litro é o mesmo",
+      "ate": "e pra medir"
+    },
+    {
+      "arte": "clube-detetive-medidas-litro",
+      "id": "litro",
+      "x": 517.0,
+      "y": 682,
+      "escala": 1,
+      "de": "um litro é o mesmo",
+      "ate": "e pra medir"
+    },
+    {
+      "arte": "clube-detetive-medidas-balanca",
+      "id": "balanca",
+      "x": 1003,
+      "y": 333,
+      "escala": 1,
+      "de": "na balança um",
+      "ate": "e pra medir"
+    },
+    {
+      "arte": "clube-detetive-medidas-massa",
+      "id": "massa",
+      "x": 1110,
+      "y": 166,
+      "escala": 1,
+      "de": "na balança um",
+      "ate": "e pra medir"
+    },
+    {
+      "arte": "clube-detetive-medidas-peso",
+      "id": "peso",
+      "x": 1088,
+      "y": 466,
+      "escala": 1,
+      "de": "na balança um",
+      "ate": "e pra medir"
+    },
+    {
+      "arte": "clube-detetive-medidas-equivale-kg",
+      "id": "equivale-kg",
+      "x": 998.5,
+      "y": 682,
+      "escala": 1,
+      "de": "na balança um",
+      "ate": "e pra medir"
+    },
+    {
+      "arte": "clube-detetive-medidas-fita",
+      "id": "fita",
+      "x": 462,
+      "y": 298,
+      "escala": 1,
+      "de": "e pra medir",
+      "ate": {
+        "fala": "e uma formiga eu",
+        "offset": -0.18,
+        "vez": 1,
+        "fim": false
+      }
+    },
+    {
+      "arte": "clube-detetive-medidas-parte-0",
+      "id": "parte-0",
+      "x": 831,
+      "y": 549,
+      "escala": 1,
+      "de": "pedaços de vinte",
+      "ate": {
+        "fala": "e uma formiga eu",
+        "offset": -0.18,
+        "vez": 1,
+        "fim": false
+      },
+      "mover": [
+        {
+          "em": {
+            "fala": "vamos juntar",
+            "offset": 0.0,
+            "vez": 1,
+            "fim": false
+          },
+          "x": 466,
+          "y": 717,
+          "duracao": 0.58,
+          "arco": 34
+        },
+        {
+          "em": "vinte e cinco cinquenta",
+          "x": 466,
+          "y": 465,
+          "duracao": 0.44,
+          "arco": 0
+        }
+      ]
+    },
+    {
+      "arte": "clube-detetive-medidas-total-0",
+      "id": "total-0",
+      "x": 502.5,
+      "y": 590,
+      "escala": 1,
+      "de": {
+        "fala": "vinte e cinco cinquenta",
+        "offset": 0.42,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": {
+        "fala": "e uma formiga eu",
+        "offset": -0.18,
+        "vez": 1,
+        "fim": false
+      }
+    },
+    {
+      "arte": "clube-detetive-medidas-parte-1",
+      "id": "parte-1",
+      "x": 831,
+      "y": 549,
+      "escala": 1,
+      "de": "vamos juntar",
+      "ate": {
+        "fala": "e uma formiga eu",
+        "offset": -0.18,
+        "vez": 1,
+        "fim": false
+      },
+      "mover": [
+        {
+          "em": {
+            "fala": "vamos juntar",
+            "offset": 0.66,
+            "vez": 1,
+            "fim": false
+          },
+          "x": 713,
+          "y": 717,
+          "duracao": 0.58,
+          "arco": 34
+        },
+        {
+          "em": "cinquenta setenta",
+          "x": 713,
+          "y": 465,
+          "duracao": 0.44,
+          "arco": 0
+        }
+      ]
+    },
+    {
+      "arte": "clube-detetive-medidas-total-1",
+      "id": "total-1",
+      "x": 749.5,
+      "y": 590,
+      "escala": 1,
+      "de": {
+        "fala": "cinquenta setenta",
+        "offset": 0.42,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": {
+        "fala": "e uma formiga eu",
+        "offset": -0.18,
+        "vez": 1,
+        "fim": false
+      }
+    },
+    {
+      "arte": "clube-detetive-medidas-parte-2",
+      "id": "parte-2",
+      "x": 831,
+      "y": 549,
+      "escala": 1,
+      "de": "vamos juntar",
+      "ate": {
+        "fala": "e uma formiga eu",
+        "offset": -0.18,
+        "vez": 1,
+        "fim": false
+      },
+      "mover": [
+        {
+          "em": {
+            "fala": "vamos juntar",
+            "offset": 1.32,
+            "vez": 1,
+            "fim": false
+          },
+          "x": 960,
+          "y": 717,
+          "duracao": 0.58,
+          "arco": 34
+        },
+        {
+          "em": "setenta e cinco",
+          "x": 960,
+          "y": 465,
+          "duracao": 0.44,
+          "arco": 0
+        }
+      ]
+    },
+    {
+      "arte": "clube-detetive-medidas-total-2",
+      "id": "total-2",
+      "x": 996.5,
+      "y": 590,
+      "escala": 1,
+      "de": {
+        "fala": "setenta e cinco",
+        "offset": 0.42,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": {
+        "fala": "e uma formiga eu",
+        "offset": -0.18,
+        "vez": 1,
+        "fim": false
+      }
+    },
+    {
+      "arte": "clube-detetive-medidas-parte-3",
+      "id": "parte-3",
+      "x": 831,
+      "y": 549,
+      "escala": 1,
+      "de": "vamos juntar",
+      "ate": {
+        "fala": "e uma formiga eu",
+        "offset": -0.18,
+        "vez": 1,
+        "fim": false
+      },
+      "mover": [
+        {
+          "em": {
+            "fala": "vamos juntar",
+            "offset": 1.98,
+            "vez": 1,
+            "fim": false
+          },
+          "x": 1207,
+          "y": 717,
+          "duracao": 0.58,
+          "arco": 34
+        },
+        {
+          "em": "cem quatro",
+          "x": 1207,
+          "y": 465,
+          "duracao": 0.44,
+          "arco": 0
+        }
+      ]
+    },
+    {
+      "arte": "clube-detetive-medidas-total-3",
+      "id": "total-3",
+      "x": 1243.5,
+      "y": 590,
+      "escala": 1,
+      "de": {
+        "fala": "cem quatro",
+        "offset": 0.42,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": {
+        "fala": "e uma formiga eu",
+        "offset": -0.18,
+        "vez": 1,
+        "fim": false
+      }
+    },
+    {
+      "arte": "clube-detetive-medidas-metro",
+      "id": "metro",
+      "x": 793.0,
+      "y": 142,
+      "escala": 1,
+      "de": {
+        "fala": "um metro tem",
+        "offset": 0.25,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": {
+        "fala": "e uma formiga eu",
+        "offset": -0.18,
+        "vez": 1,
+        "fim": false
+      }
+    },
+    {
+      "arte": "clube-detetive-medidas-formiga",
+      "id": "formiga",
+      "x": 753,
+      "y": 377,
+      "escala": 1,
+      "de": {
+        "fala": "e uma formiga eu",
+        "offset": -0.18,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": "com a mesma régua",
+      "mover": [
+        {
+          "em": "melhor usar",
+          "x": 555,
+          "y": 334,
+          "duracao": 1.6,
+          "arco": 0
+        }
+      ]
+    },
+    {
+      "arte": "clube-detetive-medidas-regua",
+      "id": "regua",
+      "x": 498,
+      "y": 584,
+      "escala": 1,
+      "de": "encoste o zero",
+      "ate": "com a mesma régua"
+    },
+    {
+      "arte": "clube-detetive-medidas-limite-0",
+      "id": "limite-0",
+      "x": 550,
+      "y": 369,
+      "escala": 1,
+      "de": "encoste o zero",
+      "ate": "com a mesma régua"
+    },
+    {
+      "arte": "clube-detetive-medidas-limite-1",
+      "id": "limite-1",
+      "x": 955,
+      "y": 369,
+      "escala": 1,
+      "de": "até a outra ponta",
+      "ate": "com a mesma régua"
+    },
+    {
+      "arte": "clube-detetive-medidas-intervalo-0",
+      "id": "intervalo-0",
+      "x": 558,
+      "y": 593,
+      "escala": 1,
+      "de": "um dois três",
+      "ate": "com a mesma régua",
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-medidas-intervalo-1",
+      "id": "intervalo-1",
+      "x": 639,
+      "y": 593,
+      "escala": 1,
+      "de": "dois três quatro",
+      "ate": "com a mesma régua",
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-medidas-intervalo-2",
+      "id": "intervalo-2",
+      "x": 720,
+      "y": 593,
+      "escala": 1,
+      "de": "três quatro cinco",
+      "ate": "com a mesma régua",
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-medidas-intervalo-3",
+      "id": "intervalo-3",
+      "x": 801,
+      "y": 593,
+      "escala": 1,
+      "de": "quatro cinco milímetros",
+      "ate": "com a mesma régua",
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-medidas-intervalo-4",
+      "id": "intervalo-4",
+      "x": 882,
+      "y": 593,
+      "escala": 1,
+      "de": "cinco milímetros",
+      "ate": "com a mesma régua",
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-medidas-milimetros",
+      "id": "milimetros",
+      "x": 610.5,
+      "y": 195,
+      "escala": 1,
+      "de": "cinco milímetros",
+      "ate": "com a mesma régua"
+    },
+    {
+      "arte": "clube-detetive-medidas-cm",
+      "id": "cm",
+      "x": 963.5,
+      "y": 195,
+      "escala": 1,
+      "de": "dez milímetros",
+      "ate": "com a mesma régua"
+    },
+    {
+      "arte": "clube-detetive-medidas-regua-cm",
+      "id": "regua-cm",
+      "x": 486,
+      "y": 538,
+      "escala": 1,
+      "de": "com a mesma régua",
+      "ate": "para uma sala"
+    },
+    {
+      "arte": "clube-detetive-medidas-lapis",
+      "id": "lapis",
+      "x": 536,
+      "y": 440,
+      "escala": 1,
+      "de": "com a mesma régua",
+      "ate": "para uma sala"
+    },
+    {
+      "arte": "clube-detetive-medidas-comprida",
+      "id": "comprida",
+      "x": 542,
+      "y": 536,
+      "escala": 1,
+      "de": "para uma sala",
+      "ate": "para saber o peso"
+    },
+    {
+      "arte": "clube-detetive-medidas-trena",
+      "id": "trena",
+      "x": 1184,
+      "y": 343,
+      "escala": 1,
+      "de": "para uma sala",
+      "ate": "para saber o peso",
+      "mover": [
+        {
+          "em": "uso a trena",
+          "x": 1299,
+          "y": 340,
+          "duracao": 0.8,
+          "arco": 0
+        }
+      ]
+    },
+    {
+      "arte": "clube-detetive-medidas-balanca",
+      "id": "pesar",
+      "x": 746,
+      "y": 491,
+      "escala": 1,
+      "de": "para saber o peso",
+      "ate": "para marcar"
+    },
+    {
+      "arte": "clube-detetive-medidas-maca",
+      "id": "maca",
+      "x": 853,
+      "y": 297,
+      "escala": 1,
+      "de": "para saber o peso",
+      "ate": "para marcar"
+    },
+    {
+      "arte": "clube-detetive-medidas-maca-peso",
+      "id": "maca-peso",
+      "x": 831,
+      "y": 624,
+      "escala": 1,
+      "de": "para saber o peso",
+      "ate": "para marcar"
+    },
+    {
+      "arte": "clube-detetive-medidas-relogio",
+      "id": "relogio",
+      "x": 711,
+      "y": 211,
+      "escala": 2.35,
+      "de": "para marcar",
+      "ate": "no jogo"
+    },
+    {
+      "arte": "clube-detetive-medidas-jarra-jogo-0",
+      "id": "jarra-jogo-0",
+      "x": 420,
+      "y": 156,
+      "escala": 1,
+      "de": "no jogo",
+      "ate": "que escolheu",
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-medidas-jarra-jogo-1",
+      "id": "jarra-jogo-1",
+      "x": 420,
+      "y": 156,
+      "escala": 1,
+      "de": "que escolheu",
+      "ate": "se passar da marca",
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-medidas-jarra-jogo-2",
+      "id": "jarra-jogo-2",
+      "x": 420,
+      "y": 156,
+      "escala": 1,
+      "de": "se passar da marca",
+      "ate": "da marca toque",
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-medidas-jarra-jogo-3",
+      "id": "jarra-jogo-3",
+      "x": 420,
+      "y": 156,
+      "escala": 1,
+      "de": "da marca toque",
+      "ate": "pra tirar um",
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-medidas-jarra-jogo-4",
+      "id": "jarra-jogo-4",
+      "x": 420,
+      "y": 156,
+      "escala": 1,
+      "de": "pra tirar um",
+      "ate": "na rodada das fitas",
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-dedo",
+      "id": "acionar-0",
+      "x": 826,
+      "y": 671,
+      "escala": 1,
+      "de": "toque no sinal de mais",
+      "ate": "olha a água",
+      "frente": true,
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-dedo",
+      "id": "acionar-1",
+      "x": 826,
+      "y": 671,
+      "escala": 1,
+      "de": {
+        "fala": "se passar da marca",
+        "offset": -0.37,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": {
+        "fala": "se passar da marca",
+        "offset": 0.26,
+        "vez": 1,
+        "fim": false
+      },
+      "frente": true,
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-dedo",
+      "id": "acionar-2",
+      "x": 1273,
+      "y": 671,
+      "escala": 1,
+      "de": {
+        "fala": "da marca toque",
+        "offset": -0.28,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": "no sinal de menos",
+      "frente": true,
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-dedo",
+      "id": "acionar-3",
+      "x": 1051,
+      "y": 671,
+      "escala": 1,
+      "de": "sinal de menos",
+      "ate": "tirar um copo",
+      "frente": true,
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-dedo",
+      "id": "confere",
+      "x": 991,
+      "y": 832,
+      "escala": 1,
+      "de": "toque em conferir",
+      "ate": "responda à pergunta",
+      "frente": true,
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-medidas-fita-jogo-0",
+      "id": "fita-jogo-0",
+      "x": 420,
+      "y": 156,
+      "escala": 1,
+      "de": "na rodada das fitas",
+      "ate": "mais pra juntar",
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-medidas-fita-jogo-1",
+      "id": "fita-jogo-1",
+      "x": 420,
+      "y": 156,
+      "escala": 1,
+      "de": "mais pra juntar",
+      "ate": "compare as pontas",
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-medidas-fita-jogo-2",
+      "id": "fita-jogo-2",
+      "x": 420,
+      "y": 156,
+      "escala": 1,
+      "de": "compare as pontas",
+      "ate": "no desafio",
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-dedo",
+      "id": "juntar-0",
+      "x": 655,
+      "y": 652,
+      "escala": 1,
+      "de": {
+        "fala": "mais pra juntar",
+        "offset": -0.4,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": {
+        "fala": "mais pra juntar",
+        "offset": 0.32,
+        "vez": 1,
+        "fim": false
+      },
+      "frente": true,
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-dedo",
+      "id": "juntar-1",
+      "x": 655,
+      "y": 652,
+      "escala": 1,
+      "de": {
+        "fala": "compare as pontas",
+        "offset": -0.4,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": {
+        "fala": "compare as pontas",
+        "offset": 0.32,
+        "vez": 1,
+        "fim": false
+      },
+      "frente": true,
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-medidas-iguais",
+      "id": "iguais",
+      "x": 1212,
+      "y": 172,
+      "escala": 1,
+      "de": "as pontas a fita",
+      "ate": "no desafio"
+    },
+    {
+      "arte": "clube-detetive-medidas-base-pares",
+      "id": "base-pares",
+      "x": 420,
+      "y": 156,
+      "escala": 1,
+      "de": "no desafio"
+    },
+    {
+      "arte": "clube-detetive-medidas-ficha-0",
+      "id": "inicio-0",
+      "x": 441,
+      "y": 179,
+      "escala": 1,
+      "de": "no desafio",
+      "seca": true,
+      "mover": [
+        {
+          "em": "régua viu",
+          "x": 571,
+          "y": 179,
+          "duracao": 0.33,
+          "arco": 0
+        }
+      ]
+    },
+    {
+      "arte": "clube-detetive-medidas-ficha-1",
+      "id": "inicio-1",
+      "x": 701,
+      "y": 179,
+      "escala": 1,
+      "de": "no desafio",
+      "ate": "peso da maçã",
+      "seca": true,
+      "mover": [
+        {
+          "em": "régua viu",
+          "x": 831,
+          "y": 179,
+          "duracao": 0.33,
+          "arco": 0
+        }
+      ]
+    },
+    {
+      "arte": "clube-detetive-medidas-ficha-3",
+      "id": "inicio-3",
+      "x": 1221,
+      "y": 179,
+      "escala": 1,
+      "de": "no desafio",
+      "seca": true,
+      "mover": [
+        {
+          "em": "régua viu",
+          "x": 1091,
+          "y": 179,
+          "duracao": 0.33,
+          "arco": 0
+        }
+      ]
+    },
+    {
+      "arte": "clube-detetive-medidas-ficha-2",
+      "id": "lapis-solto",
+      "x": 961,
+      "y": 179,
+      "escala": 1,
+      "de": "no desafio",
+      "ate": "no lápis e",
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-medidas-acesa-2",
+      "id": "selecionado",
+      "x": 961,
+      "y": 179,
+      "escala": 1,
+      "de": "no lápis e",
+      "ate": "régua viu",
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-medidas-ficha-2",
+      "id": "pares-2",
+      "x": 441,
+      "y": 572,
+      "escala": 1,
+      "de": "régua viu",
+      "ate": "nele de novo",
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-medidas-acesa-2",
+      "id": "troca",
+      "x": 441,
+      "y": 572,
+      "escala": 1,
+      "de": "nele de novo",
+      "ate": "outro lugar",
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-medidas-ficha-2",
+      "id": "manter",
+      "x": 441,
+      "y": 572,
+      "escala": 1,
+      "de": "outro lugar",
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-medidas-acesa-1",
+      "id": "fruta",
+      "x": 831,
+      "y": 179,
+      "escala": 1,
+      "de": "peso da maçã",
+      "ate": {
+        "fala": "a balança agora",
+        "offset": 0.28,
+        "vez": 1,
+        "fim": false
+      },
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-medidas-ficha-1",
+      "id": "balanca-maca",
+      "x": 961,
+      "y": 572,
+      "escala": 1,
+      "de": {
+        "fala": "a balança agora",
+        "offset": 0.28,
+        "vez": 1,
+        "fim": false
+      },
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-dedo",
+      "id": "seleciona-0",
+      "x": 1037,
+      "y": 285,
+      "escala": 1,
+      "de": "toque no lápis",
+      "ate": "depois na régua",
+      "frente": true,
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-dedo",
+      "id": "seleciona-1",
+      "x": 512,
+      "y": 499,
+      "escala": 1,
+      "de": "depois na régua",
+      "ate": "viu onde",
+      "frente": true,
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-dedo",
+      "id": "seleciona-2",
+      "x": 512,
+      "y": 674,
+      "escala": 1,
+      "de": "toque nele",
+      "ate": "escolha outro",
+      "frente": true,
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-dedo",
+      "id": "seleciona-3",
+      "x": 899,
+      "y": 285,
+      "escala": 1,
+      "de": "e pra saber o peso",
+      "ate": "qual instrumento",
+      "frente": true,
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-dedo",
+      "id": "seleciona-4",
+      "x": 1029,
+      "y": 516,
+      "escala": 1,
+      "de": {
+        "fala": "a balança agora",
+        "offset": 0.28,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": "agora descubra",
+      "frente": true,
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-medidas-escolhida",
+      "id": "escolhida",
+      "x": 959,
+      "y": 388,
+      "escala": 1,
+      "de": {
+        "fala": "a balança agora",
+        "offset": 0.28,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": "depois pense"
+    }
+  ],
+  "camera": [
+    {
+      "alvo": "helena",
+      "plano": "medio-da-professora",
+      "zoom": 2.22,
+      "centroX": 951,
+      "centroY": 307,
+      "entradaS": 0,
+      "saidaS": 0,
+      "ate": "um litro é o mesmo",
+      "compor": [
+        {
+          "ids": ["helena"],
+          "dx": 722,
+          "dy": -66,
+          "escala": 1
+        }
+      ]
+    },
+    {
+      "alvo": "zappy",
+      "plano": "proximo",
+      "zoom": 1,
+      "centroX": 960,
+      "centroY": 540,
+      "entradaS": 0,
+      "saidaS": 0,
+      "de": {
+        "fala": "e uma formiga eu",
+        "offset": -0.18,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": "encoste o zero",
+      "compor": [
+        {
+          "ids": ["debinha-crianca"],
+          "ocultar": true,
+          "firme": true
+        }
+      ]
+    },
+    {
+      "alvo": "regua",
+      "plano": "detalhe",
+      "zoom": 1.48,
+      "centroX": 960,
+      "centroY": 510,
+      "entradaS": 0,
+      "saidaS": 0,
+      "de": "encoste o zero",
+      "ate": "com a mesma régua",
+      "compor": [
+        {
+          "ids": ["helena", "debinha-crianca", "zappy"],
+          "ocultar": true,
+          "firme": true
+        }
+      ]
+    },
+    {
+      "alvo": "regua-cm",
+      "plano": "detalhe",
+      "zoom": 1.53,
+      "centroX": 960,
+      "centroY": 548,
+      "entradaS": 0,
+      "saidaS": 0,
+      "de": "com a mesma régua",
+      "ate": "para uma sala",
+      "compor": [
+        {
+          "ids": ["helena", "debinha-crianca", "zappy"],
+          "ocultar": true,
+          "firme": true
+        }
+      ]
+    },
+    {
+      "alvo": "base-pares",
+      "plano": "detalhe",
+      "zoom": 1.28,
+      "centroX": 960,
+      "centroY": 525,
+      "entradaS": 0,
+      "saidaS": 0,
+      "de": "no desafio",
+      "ate": "e pra saber o peso",
+      "compor": [
+        {
+          "ids": ["helena", "debinha-crianca", "zappy"],
+          "ocultar": true,
+          "firme": true
+        }
+      ]
+    }
+  ],
+  "gestos": [
+    {
+      "ator": "helena",
+      "em": "quantos pedaços",
+      "pose": "escuta",
+      "segundos": 4.53,
+      "junto": true
+    },
+    {
+      "ator": "debinha-crianca",
+      "em": "quantos pedaços",
+      "pose": "pensar",
+      "segundos": 4.46,
+      "junto": true
+    },
+    {
+      "ator": "debinha-crianca",
+      "em": "quatro pedaços",
+      "pose": "comemorar",
+      "segundos": 1.69
+    },
+    {
+      "ator": "helena",
+      "em": {
+        "fala": "e uma formiga eu",
+        "offset": -0.18,
+        "vez": 1,
+        "fim": false
+      },
+      "pose": "escuta",
+      "segundos": 2.94
+    },
+    {
+      "ator": "helena",
+      "em": "qual instrumento",
+      "pose": "escuta",
+      "segundos": 4.59,
+      "junto": true
+    },
+    {
+      "ator": "debinha-crianca",
+      "em": "qual instrumento",
+      "pose": "pensar",
+      "segundos": 4.64,
+      "junto": true
+    }
+  ],
+  "situacoes": [
+    {
+      "acao": "Rever o litro e o quilo.",
+      "ilustracao": "lembranca"
+    },
+    {
+      "acao": "Comparar a fita com a medida de um metro.",
+      "ilustracao": "fita"
+    },
+    {
+      "acao": "Juntar as pontas.",
+      "ilustracao": "parte-3"
+    },
+    {
+      "acao": "Medir desde o zero.",
+      "ilustracao": "formiga"
+    },
+    {
+      "acao": "Contar os espaços entre marcas.",
+      "ilustracao": "intervalo-4"
+    },
+    {
+      "acao": "Escolher a unidade adequada.",
+      "ilustracao": "trena"
+    },
+    {
+      "acao": "Encher e tirar água.",
+      "ilustracao": "jarra-jogo-1"
+    },
+    {
+      "acao": "Comparar pontas.",
+      "ilustracao": "fita-jogo-2"
+    },
+    {
+      "acao": "Tocar na figura e no instrumento.",
+      "ilustracao": "pares-2"
+    },
+    {
+      "acao": "Escolher a balança para pesar.",
+      "ilustracao": "escolhida"
+    }
+  ],
+  "dialogos": [
+    {
+      "ator": "zappy",
+      "fala": "E uma formiga, eu meço em metros?",
+      "tomada": "fala-zappy-exp-mat-29"
+    }
+  ],
+  "som": {
+    "ambiente": "jardim",
+    "volume": 0.38,
+    "efeitos": []
+  },
+  "tratamentoVoz": {
+    "sha256": "1889240eb321d3d1ca194e28af92e95836c3933564de264ce2936828ca2c3f9d",
+    "tempos": [
+      [36.48, 36.48],
+      [36.7, 37.14],
+      [37.44, 37.48],
+      [38.46, 38.46],
+      [109.04, 109.04],
+      [109.41, 109.43],
+      [109.42, 109.83],
+      [109.49, 109.95],
+      [110.15, 110.14],
+      [110.39, 110.39]
+    ]
+  }
+}

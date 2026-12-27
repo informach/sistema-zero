@@ -9,26 +9,24 @@ import type { ExploradorGameProps } from './tipos'
 
 /**
  * Aula 2 · O que chegou e o que saiu (protótipo `A02-Chegou`). O lago com as pedras e o carrinho
- * que traz as novas (laranja). Levar as que chegaram para o lago (arrastar ou tocar: um só
+ * que traz outras pedras iguais. Levar as que chegaram para o lago (arrastar ou tocar: um só
  * destino, um toque basta); depois as cartas da pergunta. No momento 1, o acerto abre o segundo
  * passo (marca `etapa-2`): as pedras do lago são contadas e duas voltam ao carrinho.
  */
 
 const H = 552
 const PEDRA = 88
-const CINZA = ['#a9b4c8', '#6b7891'] as const
-const LARANJA = ['#ff8a3d', '#c95f17'] as const
 const slotLago = (i: number) => ({ x: 136 + (i % 4) * 120, y: 150 + Math.floor(i / 4) * 124 })
 const slotCarro = (i: number) => ({ x: 822 + i * 108, y: 100 })
 
-function Pedra({ cor, borda }: Readonly<{ cor: string; borda: string }>) {
+function Pedra({ destaque }: Readonly<{ destaque: boolean }>) {
   return (
     <svg width={PEDRA} height={PEDRA} viewBox="0 0 88 88" aria-hidden="true">
       <ellipse cx="44" cy="80" rx="32" ry="6" fill="rgba(15,26,51,.18)" />
       <path
         d="M12 52 C 8 30, 26 12, 46 13 C 68 14, 82 30, 78 52 C 75 70, 58 77, 42 76 C 24 75, 14 67, 12 52 Z"
-        fill={cor}
-        stroke={borda}
+        fill="#a9b4c8"
+        stroke={destaque ? A1_COR.amarelo : '#6b7891'}
         strokeWidth="6"
       />
       <path
@@ -122,8 +120,6 @@ export function ChegouGame({
     saem > 0 && (marks.has('etapa-2') || play.sairam.length > 0 || play.resposta === total)
   const fase: 'chegar' | 'pergunta' | 'sair' = !chegou ? 'chegar' : etapa2 ? 'sair' : 'pergunta'
   const passou = disabled && play.sairam.length >= saem && play.resposta === total
-  /** As que acabaram de chegar ficam laranja por um instante. */
-  const [recentes, setRecentes] = useState<readonly number[]>([])
   /** A contagem que numera as pedras do lago (a criança vê o total antes de duas saírem). */
   const [numerar, setNumerar] = useState(0)
   const timers = useTemporizadores()
@@ -160,8 +156,6 @@ export function ChegouGame({
     if (parado || fase !== 'chegar' || pedra < velhas || play.chegaram.includes(pedra)) return
     const chegaram = [...play.chegaram, pedra]
     onPlay({ ...play, chegaram })
-    setRecentes((antes) => [...antes, pedra])
-    timers.depois(() => setRecentes((antes) => antes.filter((p) => p !== pedra)), 1500)
     const faltam = novas - chegaram.length
     onSay(
       faltam === 0
@@ -221,12 +215,7 @@ export function ChegouGame({
       {Array.from({ length: total }, (_, pedra) => {
         const nova = pedra >= velhas
         const lago = noLago(pedra)
-        const laranja =
-          (nova && !lago && !play.sairam.includes(pedra)) ||
-          recentes.includes(pedra) ||
-          (marks.has('novas') && nova)
         const destaque = (marks.has('todas') && lago) || (marks.has('novas') && nova)
-        const [cor, borda] = laranja ? LARANJA : CINZA
         const pos = posicao(pedra)
         const k = ordemLago.indexOf(pedra) + 1
         const numero = lago && ((numerar > 0 && k <= numerar) || passou) ? k : 0
@@ -262,7 +251,7 @@ export function ChegouGame({
                 ...bound.style,
               }}
             >
-              <Pedra cor={cor} borda={destaque ? A1_COR.amarelo : borda} />
+              <Pedra destaque={destaque} />
               {numero ? (
                 <span
                   aria-hidden="true"
