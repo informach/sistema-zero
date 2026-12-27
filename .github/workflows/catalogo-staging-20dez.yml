@@ -1,0 +1,259 @@
+name: Validação pós-deploy do Kids de staging
+on:
+  push:
+    branches: ['ops/catalogo-staging-20dez']
+    paths: ['.github/workflows/catalogo-staging-20dez.yml']
+permissions:
+  contents: read
+concurrency:
+  group: kids-projecao-leitura-staging-30
+  cancel-in-progress: false
+jobs:
+  catalogo:
+    if: github.actor_id == '25484941' && github.actor == github.triggering_actor && github.repository == 'informach/sistema-zero' && github.ref == 'refs/heads/ops/catalogo-staging-20dez' && github.run_attempt == 1 && github.event.before == '2a6d7e04d81001d2b75f6bb7b107298fdf90a99e'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          ref: 3c4c1dd6c41cf42b756fb9d8bba26f5c61f2dc1e
+          persist-credentials: false
+          sparse-checkout: |
+            .github/actions/setup-railway
+            .railway
+            scripts/ci
+            scripts/release
+            scripts/cursos/remoto
+      - uses: ./.github/actions/setup-railway
+      - name: Medir somente o JavaScript público das telas do Kids
+        env:
+          RAILWAY_TOKEN: ${{ secrets.RAILWAY_TOKEN }}
+          RAILWAY_SSH_PRIVATE_KEY: ${{ secrets.RAILWAY_SSH_PRIVATE_KEY }}
+          RAILWAY_SSH_KNOWN_HOSTS: ${{ secrets.RAILWAY_SSH_KNOWN_HOSTS }}
+        run: |
+          node --input-type=module <<'NODE'
+          import {execFileSync} from 'node:child_process'
+          import {prepareSsh} from './scripts/ci/kids-journey-rollout.mjs'
+          import {stagingJourney as target} from './scripts/release/kids-journey-targets.mjs'
+          function remote(cmd,input,retry=0){
+           const ssh=prepareSsh(process.env)
+           const env={HOME:process.env.HOME,PATH:process.env.PATH,RAILWAY_API_TOKEN:process.env.RAILWAY_TOKEN}
+           try{
+            let output=''
+            try{
+             output=execFileSync('railway',['ssh','-p',target.project,'-e',target.environment,'-s','fc8a1b29-ac14-4dc9-a7b3-03d497b8bf4f','-i',ssh.identity,'--','node','-e',cmd],{env,input,encoding:'utf8',stdio:["pipe","pipe","pipe"],timeout:170000,maxBuffer:10485760})
+            }catch(e){
+             output=String(e.stdout??'')
+             const seconds=Number(String(e.stderr??'').match(/You are being ratelimited. Try again in (\d+) seconds/)?.[1])
+             if(!output&&seconds>0&&seconds<300&&retry<3){
+               console.log('CATALOGO espera',seconds)
+               execFileSync('sleep',[String(seconds+8)])
+               return remote(cmd,input,retry+1)
+             }
+             const codes=(String(e.stderr??'')+' '+output).match(/rate limit|ECONNRESET|handshake|WebSocket|not found|timed out|closed|ssh connection|unavailable|too many|forbidden|cannot connect|unauthorized|permission denied|refused|no active|no running|service not|failed to|invalid|token expired|limit exceeded|broken pipe|connection reset|\b[45]\d\d\b/ig)||[]
+             if(!output.includes("SZ_CATALOGO=")) console.log('CATALOGO canal',JSON.stringify({status:e.status,signal:e.signal,codes:codes.slice(0,6),bytes:output.length,diagnostico:String(e.stderr??'').slice(0,310).split(/\s+/).map(x=>/^[a-zA-Z.:_-]{1,17}$/.test(x)?x:'*').join(' ')}))
+            }
+            const result=output.split(/\r?\n/).find(l=>l.startsWith('SZ_CATALOGO='))
+            if(!result)throw Error(output.match(/SZ_FALHA=[A-Za-z0-9_ ]{1,55}/)?.[0]??'Sem recibo de staging')
+            return JSON.parse(result.slice(12))
+           }finally{ssh.dispose()}
+          }
+
+          const resumo=remote("async function measure(){\nconst e=process.env\nif(e.RAILWAY_ENVIRONMENT_ID!=='f634cff6-aafb-4804-8b69-172fad4e946e'||e.RAILWAY_PROJECT_ID!=='415d5a1c-5f75-432c-8445-b395d0977ce3'||e.RAILWAY_ENVIRONMENT_NAME!=='staging'||e.RAILWAY_SERVICE_NAME!=='community-kids')throw Error('alvo')\nconst fs=await import('node:fs'),z=await import('node:zlib')\nconst dir='/app/packages/community-kids/.next/',root=dir+'server/app/'\nconst names=['lesson-player-client','activity-sheet','attempt-player','library-activities','/curso/tela','/kids/learning-link']\nconst paths=fs.readdirSync(root,{recursive:true}).filter(p=>/^(?:\\(app\\)\\/)?(?:cursos|bibliotecas)\\/.+page_client-reference-manifest\\.js$/.test(p))\nconst result={commit:e.RAILWAY_GIT_COMMIT_SHA?.slice(0,10),paths:paths.length,modules:{}}, sizes={}\nfor(const p of paths){\n const s=fs.readFileSync(root+p,'utf8'), i=s.indexOf('{\"moduleLoading\"')\n let m\n try{m=JSON.parse(s.slice(i<0?s.indexOf('={')+1:i,s.lastIndexOf('}')+1))}catch{continue}\n for(const [k,r] of Object.entries(m.clientModules??{})){\n   const name=names.find(n=>k.includes(n))\n   if(!name||result.modules[name])continue\n   const clean=xs=>[...new Set(xs.map(x=>typeof x==='string'?x.replace(/^.*?(static\\/chunks\\/)/,'$1').split('?')[0]:'').filter(x=>x.startsWith('static/chunks/')&&x.endsWith('.js')&&!x.includes('..')))]\n   let chunks=clean(r.chunks)\n   const count=chunks.length\n   const extras=Object.entries(m.entryJSFiles??{}).filter(([k])=>k.endsWith('/page')).flatMap(([,v])=>v)\n   if(!count)chunks=clean(extras)\n   let raw=0,zip=0\n   for(const c of chunks){\n     if(!sizes[c]){const b=fs.readFileSync(dir+c);sizes[c]=[b.length,z.gzipSync(b).length]}\n     raw+=sizes[c][0];zip+=sizes[c][1]\n   }\n   result.modules[name]={count:chunks.length,raw,zip,ref:count,len:r.chunks.length,extra:extras.length,one:String(r.chunks[0]??'').slice(0,95)}\n }\n}\nreturn result\n}\nmeasure().then(x=>console.log('SZ_CATALOGO='+JSON.stringify(x))).catch(err=>console.log('SZ_FALHA='+String(err.code??'manifest')))")
+          console.log("COBERTURA28",JSON.stringify(resumo))
+          if(resumo.commit!=='605c6a518c'||!resumo.modules['lesson-player-client']?.zip||!resumo.modules['attempt-player']?.zip)throw Error('Conferir versão')
+          NODE
+      - name: Validar as entradas protegidas e os arquivos públicos do Kids
+        if: ${{ !cancelled() }}
+        run: |
+          node --input-type=module <<'NODE'
+          const base='https://community-kids-staging.up.railway.app'
+          const id='11111111-1111-4111-8111-111111111111'
+          for(const path of ['/login','/cursos','/cursos/matematica-olimpica-faisca','/cursos/matematica-olimpica-faisca/aulas/'+id,'/bibliotecas','/bibliotecas/atividade/'+id+'?biblioteca='+id+'&revisao='+id,'/bibliotecas/tentativa/'+id,'/trilhas','/molda']){
+            const t=Date.now()
+            const r=await fetch(base+path,{redirect:'manual',signal:AbortSignal.timeout(20000)})
+            const body=await r.text()
+            const redirect=new URL(r.headers.get('location')||path,base)
+            const ok=path==='/login'?r.status===200&&body.includes('/_next/'): [302,303,307,308].includes(r.status)&&redirect.origin===base&&redirect.pathname.startsWith('/login')
+            console.log('WEB28',path.split('?')[0],r.status,Date.now()-t,ok)
+            if(!ok)process.exitCode=1
+            if(path==='/login'){
+              const files=[...new Set([...body.matchAll(/(?:src|href)="(\/_next\/static\/[^"]+\.(?:js|css)(?:\?[^"]*)?)"/g)].map(m=>m[1]))]
+              let valid=0
+              for(let i=0;i<files.length;i+=4)await Promise.all(files.slice(i,i+4).map(async f=>{
+                const res=await fetch(base+f,{signal:AbortSignal.timeout(20000),redirect:'manual'})
+                if(res.ok&&(await res.arrayBuffer()).byteLength)valid++
+              }))
+              console.log('WEBASSETS28',valid,files.length)
+              if(!valid||valid!==files.length)process.exitCode=1
+            }
+          }
+          NODE
+      - name: Medir a leitura de cada aula e processar todas as variantes de staging
+        if: ${{ !cancelled() }}
+        env:
+          RAILWAY_TOKEN: ${{ secrets.RAILWAY_TOKEN }}
+          RAILWAY_SSH_PRIVATE_KEY: ${{ secrets.RAILWAY_SSH_PRIVATE_KEY }}
+          RAILWAY_SSH_KNOWN_HOSTS: ${{ secrets.RAILWAY_SSH_KNOWN_HOSTS }}
+        run: |
+          node --input-type=module <<'NODE'
+          import {execFileSync} from 'node:child_process'
+          import {prepareSsh} from './scripts/ci/kids-journey-rollout.mjs'
+          import {stagingJourney as target} from './scripts/release/kids-journey-targets.mjs'
+          function remote(cmd,input,retry=0){
+           const ssh=prepareSsh(process.env)
+           const env={HOME:process.env.HOME,PATH:process.env.PATH,RAILWAY_API_TOKEN:process.env.RAILWAY_TOKEN}
+           try{
+            let output=''
+            try{
+             output=execFileSync('railway',['ssh','-p',target.project,'-e',target.environment,'-s',target.members,'-i',ssh.identity,'--','bun','-e',cmd],{env,input,encoding:'utf8',stdio:["pipe","pipe","pipe"],timeout:170000,maxBuffer:10485760})
+            }catch(e){
+             output=String(e.stdout??'')
+             const seconds=Number(String(e.stderr??'').match(/You are being ratelimited. Try again in (\d+) seconds/)?.[1])
+             if(!output&&seconds>0&&seconds<300&&retry<3){
+               console.log('CATALOGO espera',seconds)
+               execFileSync('sleep',[String(seconds+8)])
+               return remote(cmd,input,retry+1)
+             }
+             const codes=(String(e.stderr??'')+' '+output).match(/rate limit|ECONNRESET|handshake|WebSocket|not found|timed out|closed|ssh connection|unavailable|too many|forbidden|cannot connect|unauthorized|permission denied|refused|no active|no running|service not|failed to|invalid|token expired|limit exceeded|broken pipe|connection reset|\b[45]\d\d\b/ig)||[]
+             if(!output.includes("SZ_CATALOGO=")) console.log('CATALOGO canal',JSON.stringify({status:e.status,signal:e.signal,codes:codes.slice(0,6),bytes:output.length,diagnostico:String(e.stderr??'').slice(0,310).split(/\s+/).map(x=>/^[a-zA-Z.:_-]{1,17}$/.test(x)?x:'*').join(' ')}))
+            }
+            const result=output.split(/\r?\n/).find(l=>l.startsWith('SZ_CATALOGO='))
+            if(!result)throw Error(output.match(/SZ_FALHA=[A-Za-z0-9_ ]{1,55}/)?.[0]??'Sem recibo de staging')
+            return JSON.parse(result.slice(12))
+           }finally{ssh.dispose()}
+          }
+
+          const resumo=remote("async function measure(){\nconst e=process.env\n           if(e.RAILWAY_ENVIRONMENT_ID!=='f634cff6-aafb-4804-8b69-172fad4e946e'||e.RAILWAY_PROJECT_ID!=='415d5a1c-5f75-432c-8445-b395d0977ce3'||e.RAILWAY_ENVIRONMENT_NAME!=='staging'||e.RAILWAY_SERVICE_NAME!=='members')throw Error('alvo')\nconst db=new Bun.SQL(e.DATABASE_URL)\ntry{\nreturn await db.begin('read only',async tx=>{\n await tx`set local statement_timeout='15s'`\n const {toLearnerActivityContent}=await import('/app/packages/core/src/activity-library/index.ts')\n const {isInteractiveBlock,isPublicInteractiveBlock,publicInteractiveBlock}=await import('/app/packages/core/src/learning/index.ts')\n if(!toLearnerActivityContent||!isInteractiveBlock||!publicInteractiveBlock||!isPublicInteractiveBlock)throw {code:'missingapi'}\n const count={cursos:0,aulas:0,blocos:0,interativos:0,invalidos:0,vazias:0,bibliotecas:0,atividades:0,semversao:0,variantes:0,falhas:0,problemas:{},tempos:[]}\n const courses=new Set(),libs=new Set(),sizes=[]\n const lessons=await tx`select c.id curso,l.id aula,count(b.id)::int qtd from members.courses c join members.modules m on c.id=m.course_id and m.archived_at is null join members.lessons l on m.id=l.module_id and l.course_id=c.id and l.archived_at is null and l.is_published left join members.lesson_blocks b on b.lesson_id=l.id and b.archived_at is null where c.audience='kids' and c.status='published' group by 1,2`\n for(const row of lessons){courses.add(row.curso);count.aulas++;count.blocos+=row.qtd;if(!row.qtd)count.vazias++}\n count.cursos=courses.size\n const root='/app/packages/members/src/infrastructure/persistence/drizzle/'\n const {createDbConnection}=await import(root+'db.ts')\n const {DrizzleCourseRepository}=await import(root+'course.repository.ts')\n const source=createDbConnection(e.DATABASE_URL,{max:1})\n const latency=[],weight=[]\n let unavailable=0\n try{\n   for(let i=0;i<lessons.length;i+=12){\n     await source.db.transaction(async db=>{\n       const courses=new DrizzleCourseRepository(db)\n       for(const row of lessons.slice(i,i+12)){\n         const t=performance.now()\n         const lesson=await courses.findLessonWithContent(row.aula)\n         latency.push(performance.now()-t)\n         if(!lesson||!lesson.blocks.length||lesson.id!==row.aula)unavailable++\n         else weight.push(Buffer.byteLength(JSON.stringify(lesson.blocks)))\n       }\n     },{accessMode:'read only'})\n     await Bun.sleep(40)\n   }\n }finally{await source.close()}\n count.leituras={n:latency.length,falhas:unavailable,ms:dist(latency),bytes:dist(weight)}\n for(let i=0;i<lessons.length;i+=40){\n   const rows=await tx`select b.content from members.lesson_blocks b where b.lesson_id in ${tx(lessons.slice(i,i+40).map(l=>l.aula))} and b.archived_at is null and b.kind='interactive'`\n   for(const b of rows){\n     count.interativos++\n     const c=b.content\n     try{if(!isInteractiveBlock(c)||!isPublicInteractiveBlock(publicInteractiveBlock(c)))count.invalidos++}catch{count.invalidos++}\n   }\n }\n const activities=await tx`select l.id biblioteca,r.id, exists(select 1 from members.editorial_track_items i where i.library_id=l.id or i.activity_id=a.id) trilha from members.activity_libraries l join members.activities a on a.library_id=l.id join members.activity_revisions r on a.current_revision_id=r.id and r.library_id=l.id and r.activity_id=a.id left join members.activity_revision_withdrawals w on w.revision_id=r.id where l.state='published' and w.revision_id is null order by r.id`\n for(let i=0;i<activities.length;i+=32){\n   const group=activities.slice(i,i+32)\n   const rows=await tx`select id,content from members.activity_revisions where id in ${tx(group.map(a=>a.id))}`\n   for(const row of group)libs.add(row.biblioteca)\n   for(const {id,content} of rows){\n     const live=group.find(a=>a.id===id).trilha\n     if(live)count.emTrilhas=(count.emTrilhas??0)+1\n     count.atividades++\n     if(!content?.variants?.length){count.semversao++;continue}\n     for(const variant of content.variants){\n       count.variantes++\n       if(live)count.variantesTrilhas=(count.variantesTrilhas??0)+1\n       try{\n         const now=performance.now()\n         const view=toLearnerActivityContent(content,variant.id)\n         count.tempos.push(performance.now()-now)\n         if(!view||view.variantId!==variant.id)count.falhas++\n         else sizes.push(Buffer.byteLength(JSON.stringify(view)))\n       }catch(error){\n         count.falhas++\n         if(live)count.falhasTrilhas=(count.falhasTrilhas??0)+1\n         const key=String(error.issues?.[0]?.path?.join('.')??'projecao').replace(/[^a-z0-9.]/ig,'').slice(0,70)\n         count.problemas[key]=(count.problemas[key]??0)+1\n       }\n     }\n   }\n   await Bun.sleep(10)\n }\n count.bibliotecas=libs.size\n function dist(a){a.sort((a,b)=>a-b);return [0.5,0.95,1].map(fr=>Math.round(100*a[Math.max(0,Math.ceil(a.length*fr)-1)])/100)}\n return {...count,tempos:dist(count.tempos),tamanhos:dist(sizes)}\n})\n}finally{await db.close()}\n}\nmeasure().then(x=>console.log('SZ_CATALOGO='+JSON.stringify(x))).catch(err=>console.log('SZ_FALHA='+String(err.code??'database')))")
+          console.log("COBERTURA28",JSON.stringify(resumo))
+          NODE
+      - name: Conferir o direito do perfil de QA na matemática da Faísca
+        if: ${{ !cancelled() }}
+        env:
+          RAILWAY_TOKEN: ${{ secrets.RAILWAY_TOKEN }}
+          RAILWAY_SSH_PRIVATE_KEY: ${{ secrets.RAILWAY_SSH_PRIVATE_KEY }}
+          RAILWAY_SSH_KNOWN_HOSTS: ${{ secrets.RAILWAY_SSH_KNOWN_HOSTS }}
+        run: |
+          node --input-type=module <<'NODE'
+          import {execFileSync} from 'node:child_process'
+          import {prepareSsh} from './scripts/ci/kids-journey-rollout.mjs'
+          import {stagingJourney as target} from './scripts/release/kids-journey-targets.mjs'
+          function remote(cmd,input,retry=0){
+           const ssh=prepareSsh(process.env)
+           const env={HOME:process.env.HOME,PATH:process.env.PATH,RAILWAY_API_TOKEN:process.env.RAILWAY_TOKEN}
+           try{
+            let output=''
+            try{
+             output=execFileSync('railway',['ssh','-p',target.project,'-e',target.environment,'-s',target.members,'-i',ssh.identity,'--','bun','-e',cmd],{env,input,encoding:'utf8',stdio:["pipe","pipe","pipe"],timeout:170000,maxBuffer:10485760})
+            }catch(e){
+             output=String(e.stdout??'')
+             const seconds=Number(String(e.stderr??'').match(/You are being ratelimited. Try again in (\d+) seconds/)?.[1])
+             if(!output&&seconds>0&&seconds<300&&retry<3){
+               console.log('CATALOGO espera',seconds)
+               execFileSync('sleep',[String(seconds+8)])
+               return remote(cmd,input,retry+1)
+             }
+             const codes=(String(e.stderr??'')+' '+output).match(/rate limit|ECONNRESET|handshake|WebSocket|not found|timed out|closed|ssh connection|unavailable|too many|forbidden|cannot connect|unauthorized|permission denied|refused|no active|no running|service not|failed to|invalid|token expired|limit exceeded|broken pipe|connection reset|\b[45]\d\d\b/ig)||[]
+             if(!output.includes("SZ_CATALOGO=")) console.log('CATALOGO canal',JSON.stringify({status:e.status,signal:e.signal,codes:codes.slice(0,6),bytes:output.length,diagnostico:String(e.stderr??'').slice(0,310).split(/\s+/).map(x=>/^[a-zA-Z.:_-]{1,17}$/.test(x)?x:'*').join(' ')}))
+            }
+            const result=output.split(/\r?\n/).find(l=>l.startsWith('SZ_CATALOGO='))
+            if(!result)throw Error(output.match(/SZ_FALHA=[A-Za-z0-9_ ]{1,55}/)?.[0]??'Sem recibo de staging')
+            return JSON.parse(result.slice(12))
+           }finally{ssh.dispose()}
+          }
+
+          import {readFileSync} from 'node:fs'
+          import {gzipSync,gunzipSync} from 'node:zlib'
+          const read=f=>JSON.parse(readFileSync(f,'utf8'))
+          const dir='docs/aulas-interativas/'
+          const mail=execFileSync('git',['show','-s','--format=%ae','3c4c1dd6c41cf42b756fb9d8bba26f5c61f2dc1e'],{encoding:'utf8'}).trim().toLowerCase()
+          if(!mail.endsWith('@informach.com.br'))throw Error('Identidade não reconhecida')
+          async function verified(email){
+           const e=process.env
+           if(e.RAILWAY_ENVIRONMENT_ID!=='f634cff6-aafb-4804-8b69-172fad4e946e'||e.RAILWAY_PROJECT_ID!=='415d5a1c-5f75-432c-8445-b395d0977ce3'||e.RAILWAY_ENVIRONMENT_NAME!=='staging'||e.RAILWAY_SERVICE_NAME!=='members')throw Error('alvo')
+           const sql=new Bun.SQL(e.DATABASE_URL)
+           try{
+           const [row]=await sql.begin('read only',tx=>tx`select id from auth.users where email=${email} and status='active' and role in ('superadmin','admin')`)
+           if(!row)throw Error('Sem administrador ativo correspondente')
+           return {environmentId:e.RAILWAY_ENVIRONMENT_ID,actorId:row.id}
+           }finally{await sql.close()}
+          }
+          function request(source,fn,payload){
+           const body=JSON.stringify({payload,mail})
+           const cmd=source+'\n'+verified.toString()+'\nconst data=JSON.parse(new TextDecoder().decode(Bun.gunzipSync(Buffer.from("'+gzipSync(body).toString('base64')+'","base64"))));try{const p=await verified(data.mail);const result=await ('+fn.toString()+')(p,data.payload);console.log("SZ_CATALOGO="+JSON.stringify(result))}catch(e){console.log("SZ_FALHA="+(e.message==="Sem administrador ativo correspondente"?e.message:"Operacao recusada "+(e.code||"")));process.exitCode=1}'
+           if(Buffer.byteLength(cmd)>82000){
+             const b64=gzipSync(body).toString('base64')
+             return remote(cmd.replace('"'+b64+'"','(await Bun.stdin.text()).trim()'),b64)
+           }
+           return remote(cmd)
+          }
+
+          async function inspect(){
+           const e=process.env,sql=new Bun.SQL(e.DATABASE_URL)
+           try{
+           const people=await sql.begin('read only',tx=>tx`select p.id,p.account_user_id as account,p.family_id as family, f.legacy_owner_user_id=p.account_user_id as owner, f.state='active' as familyactive,p.custody_kind as custody
+           from auth.profiles p join auth.users u on u.id=p.account_user_id left join auth.family_accounts f on f.id=p.family_id
+           where encode(sha256(convert_to(p.id::text,'UTF8')),'hex')='0485800fe2f2b0d5e83813d57220cb312d3a767e81e80cdf0a6d8b3b0d0b33db' and p.status='active' and p.admission_state='ready' limit 2`)
+           if(people.length!==1)return {matches:people.length}
+           const d=people[0]
+           const root='/app/packages/members/src/'
+           const dbPath=root+'infrastructure/persistence/drizzle/'
+           const {createDbConnection}=await import(dbPath+'db.ts')
+           const {DrizzleCourseRepository}=await import(dbPath+'course.repository.ts')
+           const {readActiveEntitlements}=await import(dbPath+'entitlement.repository.ts')
+           const {DrizzleAccessRightsRepository}=await import(dbPath+'access-rights.repository.ts')
+           const {profileCourseCoverage}=await import(root+'application/learning/profile-course-coverage.ts')
+           const {familyCourseSupplements}=await import(root+'domain/access-rights/access-facts.ts')
+           const source=createDbConnection(e.DATABASE_URL,{max:1})
+           return await source.db.transaction(async db=>{
+           const courses=new DrizzleCourseRepository(db),when=new Date()
+           const c=await courses.findCourseBySlug('matematica-olimpica-faisca')
+           const active=(await readActiveEntitlements(db,d.account,when)).map(x=>x.toSnapshot().accessType)
+           const evidence=await new DrizzleAccessRightsRepository(db).profileEvidence(d.id)
+           const subset=familyCourseSupplements(evidence,d.id,d.family)
+           const coverage=arr=>profileCourseCoverage(d.id,c,arr,when)?.resource.kind??null
+           const rights=new DrizzleAccessRightsRepository(db)
+           const selection={profileId:d.id,resource:{kind:'course',courseId:c.id},action:'read'}
+           const picked=await rights.evidence(selection)
+           const filtered=familyCourseSupplements(picked,d.id,d.family)
+           const {createProfileCommercialOriginGateway}=await import(root+'infrastructure/gateways/profile-commercial-origin.gateway.ts')
+           const origin=createProfileCommercialOriginGateway({baseUrl:e.AUTH_BASE_URL,internalToken:e.AUTH_INTERNAL_TOKEN})
+           const model=(await origin.read(d.id)).model
+           return {model,selected:picked.map(x=>x.grant.resource.kind),coverage:coverage(picked),supplement:coverage(subset),detail:coverage(filtered),otherFamily:coverage(familyCourseSupplements(picked,d.id,null)),active:d.familyactive,course:c.status}
+           },{accessMode:'read only'}).finally(()=>source.close())
+           }finally{await sql.close()}
+          }
+          const proof=request('',inspect,{})
+          console.log('QA-CURSO',JSON.stringify(proof))
+          if(proof.supplement!=='course'||proof.detail!=='course'||proof.otherFamily!==null||!proof.active||proof.course!=='published')throw Error('Cobertura não confirmada')
+          NODE
+
+  gateway:
+    if: github.actor_id == '25484941' && github.actor == github.triggering_actor && github.repository == 'informach/sistema-zero' && github.ref == 'refs/heads/ops/catalogo-staging-20dez' && github.run_attempt == 1 && github.event.before == '2a6d7e04d81001d2b75f6bb7b107298fdf90a99e'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          ref: 605c6a518c81a7ae711c90968f2a1d877c8311e2
+          persist-credentials: false
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: '1.3.11'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - run: bun install --frozen-lockfile
+
+      - name: Verificar chamadas grandes e a conexão do Gateway na revisão de staging
+        working-directory: packages/api-gateway
+        run: |
+          set -e
+          for rodada in 1 2 3
+          do
+            bun --no-env-file test ./tests/integration/proxy-body-connection.test.ts
+          done
+      - name: Verificar o Gateway inteiro no runner com os limites originais
+        if: ${{ !cancelled() }}
+        working-directory: packages/api-gateway
+        run: bun --no-env-file test
