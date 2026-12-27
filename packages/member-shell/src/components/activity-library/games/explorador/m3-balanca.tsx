@@ -331,6 +331,14 @@ export function PesosGame({
   const total = exploradorPesosCubes(config, play)
   const usados = play.fill.reduce((a, b) => a + b, 0)
   const [t0, t1] = play.taken
+  const retirados =
+    t0 !== t1
+      ? `Saíram ${t0} e ${t1}`
+      : t0 === 0
+        ? 'Nenhum saiu ainda'
+        : t0 === 1
+          ? 'Saiu 1 de cada lado'
+          : `Saíram ${t0} de cada lado`
   const esquerda = (config.leftCubes ?? 0) - t0
   const direita = (config.rightCubes ?? 0) - t1
   const fora = t0 > t1 ? 'L' : t1 > t0 ? 'R' : null
@@ -794,11 +802,11 @@ export function PesosGame({
         {bandeja('L')}
         <div className="flex justify-center">
           <M3Botao
-            label="Tirar dos dois"
+            label="Tirar dos dois lados"
             onClick={tirarDois}
             disabled={disabled}
-            tom="cheio"
-            className="min-h-[76px] flex-wrap"
+            style={{ fontSize: 'clamp(17px, 3.4cqi, 24px)' }}
+            className="min-h-[76px] flex-wrap px-2"
           >
             <svg
               width="54"
@@ -834,7 +842,7 @@ export function PesosGame({
                 strokeLinecap="round"
               />
             </svg>
-            Tirar dos dois
+            Tirar dos dois lados
           </M3Botao>
         </div>
         {bandeja('R')}
@@ -965,6 +973,15 @@ export function PesosGame({
       >
         {balanca}
         {baixo}
+        {config.stage === 'objeto' ? (
+          <span
+            role="status"
+            className="kz-selo"
+            style={{ ...M3_TEXTO, fontSize: 'clamp(16px, 3cqi, 22px)' }}
+          >
+            {retirados}
+          </span>
+        ) : null}
       </div>
     </M3Cena>
   )

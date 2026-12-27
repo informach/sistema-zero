@@ -4,7 +4,7 @@ import type {
   ActivityInteractionView,
   ActivityPlayerView,
 } from '@sistemazero/core/activity-attempts'
-import { isFaiscaGameAnswered } from '@sistemazero/core/activity-games'
+import { faiscaGameHasCheckButton, isFaiscaGameAnswered } from '@sistemazero/core/activity-games'
 import {
   ACTIVITY_CHECKED_MAX,
   type ActivityInteractionState,
@@ -347,6 +347,13 @@ export function ActivityInteractiveWorkspace({
   }
 
   if (interaction.kind === 'faisca_game' && state.kind === 'faisca_game' && tela) {
+    // No Explorador, uma falha do serviço mantém a ação de conferir. Sem rede ou nos
+    // jogos que respondem ao toque, a criança precisa do botão de tentar novamente.
+    const reconferir =
+      game?.faixa === 'explorador' &&
+      falha?.qual === 'naoGuardou' &&
+      falha.repetir === 'submit' &&
+      faiscaGameHasCheckButton(interaction.config)
     const repetir = () =>
       void (falha?.repetir === 'save' ? record('save') : record('submit', state))
     return (
@@ -386,7 +393,15 @@ export function ActivityInteractiveWorkspace({
           tela={{
             ...tela,
             conferindo,
-            falha: falha ? { texto: falha.texto, tentar: repetir } : tela.falha,
+            falha: falha
+              ? {
+                  texto: reconferir
+                    ? 'Não consegui guardar. Toque em Conferir de novo.'
+                    : falha.texto,
+                  tentar: repetir,
+                  reconferir,
+                }
+              : tela.falha,
           }}
         />
         {conflict ? (

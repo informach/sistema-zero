@@ -49,12 +49,14 @@ export function Comentarios({
       <TituloDaParte id="mural-comentarios" ouvir={null}>
         Comentários
       </TituloDaParte>
-      <Reacoes
-        alvo="threads"
-        id={thread.id}
-        reacoes={thread.reactions}
-        onReagir={discussion.onReact}
-      />
+      {canInteract ? (
+        <Reacoes
+          alvo="threads"
+          id={thread.id}
+          reacoes={thread.reactions}
+          onReagir={discussion.onReact}
+        />
+      ) : null}
       {nao ? (
         <p className="m-0 flex items-center gap-3 rounded-(--fx-raio) bg-(--sz-ground-alt) p-3 font-extrabold">
           {canInteract ? null : <Ladrilho icone={Gift} cor="laranja" />}

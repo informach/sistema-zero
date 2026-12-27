@@ -633,34 +633,43 @@ test('do Construtor em diante o jogo aberto recebe comentário e reação', asyn
   expect(view.getByRole('button', { name: 'Copiar link' })).toBeTruthy()
 })
 
-test('quem só ganhou o presente vê e joga, sem comentar, reagir nem copiar', async () => {
-  const { view } = mural(
-    {
-      publicacoes: [publicacao('porta', completo)],
-      antes: ({ caminho }) =>
-        /^\/api\/hub\/spaces\/[^/]+$/.test(caminho)
-          ? Response.json({
-              id: 'espaco',
-              slug: 'mural-dos-criadores',
-              name: 'Mural dos Criadores',
-              description: null,
-              iconUrl: null,
-              audience: 'kids',
-              audienceBand: 'construtor',
-              locked: false,
-              canInteract: false,
-            })
-          : null,
-    },
-    {},
-    { faixa: 'construtor' },
-  )
-  fireEvent.click(await view.findByRole('button', { name: 'Abrir O peixe que pula' }))
-  await view.findByText(/Seu presente permite ver e jogar os projetos/)
-  expect(view.getByRole('link', { name: 'Jogar' })).toBeTruthy()
-  expect(view.queryByRole('textbox') === null).toBe(true)
-  expect(view.queryByRole('button', { name: 'Fazer a minha versão' }) === null).toBe(true)
-})
+for (const faixa of ['explorador', 'construtor'] as const) {
+  test(`quem só ganhou o presente vê e joga, sem comentar, reagir nem copiar (${faixa})`, async () => {
+    const { view } = mural(
+      {
+        publicacoes: [publicacao('porta', completo)],
+        antes: ({ caminho }) =>
+          /^\/api\/hub\/spaces\/[^/]+$/.test(caminho)
+            ? Response.json({
+                id: 'espaco',
+                slug: 'mural-dos-criadores',
+                name: 'Mural dos Criadores',
+                description: null,
+                iconUrl: null,
+                audience: 'kids',
+                audienceBand: faixa,
+                locked: false,
+                canInteract: false,
+              })
+            : null,
+      },
+      {},
+      { faixa },
+    )
+    fireEvent.click(await view.findByRole('button', { name: 'Abrir O peixe que pula' }))
+    if (faixa === 'explorador') {
+      const lista = await view.findByRole('list', { name: 'O que acharam' })
+      expect(lista.textContent).toContain('Gostei')
+      expect(lista.querySelectorAll('li')).toHaveLength(3)
+      expect(lista.querySelector('button')).toBeNull()
+    } else {
+      await view.findByText(/Seu presente permite ver e jogar os projetos/)
+    }
+    expect(view.getByRole('link', { name: 'Jogar' })).toBeTruthy()
+    expect(view.queryByRole('textbox') === null).toBe(true)
+    expect(view.queryByRole('button', { name: 'Fazer a minha versão' }) === null).toBe(true)
+  })
+}
 
 test('"De onde veio" sai do post; o post antigo tem a frase na descrição, uma vez só', async () => {
   const abrir = async (extra: Partial<HubThreadView>) => {
