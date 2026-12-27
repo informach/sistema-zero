@@ -180,30 +180,32 @@ export function samples(event: Sound) {
     peak = Math.max(peak, Math.abs(a))
   }
   const gain =
-    (({
-      palma: 0.24,
-      'palma-do-jogo': 0.24,
-      'sino-do-jogo': 0.12,
-      'bichinho-do-jogo': 0.074,
-      abelha: 0.039,
-      jardim: 0.013,
-      noite: 0.009,
-      madeira: 0.058,
-      'toque-mesa': 0.22,
-      'motivo-tres-notas': 0.085,
-      passarinho: 0.022,
-      passo: 0.085,
-      tecido: 0.036,
-      gole: 0.037,
-      vidro: 0.03,
-      trilha: 0.033,
-      sinal: 0.036,
-      pedra: 0.105,
-      chuva: 0.042,
-      clique: 0.12,
-      caixinha: 0.073,
-      vento: 0.081,
-    } satisfies Record<Sound['efeito'], number>)[efeito] *
+    ((
+      {
+        palma: 0.24,
+        'palma-do-jogo': 0.24,
+        'sino-do-jogo': 0.12,
+        'bichinho-do-jogo': 0.074,
+        abelha: 0.039,
+        jardim: 0.013,
+        noite: 0.009,
+        madeira: 0.058,
+        'toque-mesa': 0.22,
+        'motivo-tres-notas': 0.085,
+        passarinho: 0.022,
+        passo: 0.085,
+        tecido: 0.036,
+        gole: 0.037,
+        vidro: 0.03,
+        trilha: 0.033,
+        sinal: 0.036,
+        pedra: 0.105,
+        chuva: 0.042,
+        clique: 0.12,
+        caixinha: 0.073,
+        vento: 0.081,
+      } satisfies Record<Sound['efeito'], number>
+    )[efeito] *
       volume) /
     Math.max(0.001, peak)
   // Uma amostra NaN vira zero ao escrever PCM e apaga também a fala.

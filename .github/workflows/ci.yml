@@ -817,6 +817,17 @@ jobs:
           bun test ./packages/studio/scripts/python/prepare-stdlib.test.ts
           bun test ./packages/studio/scripts/python/provided-modules.test.ts
 
+      # O servidor da prova do Pinta confere novamente tamanho e SHA-256 do manifesto.
+      - name: Compartilhar os arquivos verificados do Pyodide
+        uses: actions/upload-artifact@v4
+        with:
+          name: studio-python-vendor-${{ github.sha }}
+          path: .cache/studio-python-runtime/vendor
+          if-no-files-found: error
+          include-hidden-files: true
+          retention-days: 7
+          overwrite: true
+
       - name: Provar objetivos Python com programas reais no sandbox sem rede
         timeout-minutes: 8
         env:
@@ -1589,7 +1600,7 @@ jobs:
 
   studio-e2e-chromium:
     name: studio-e2e-chromium-${{ matrix.shard }}
-    needs: [multiplayer-kernel]
+    needs: [multiplayer-kernel, ci-sandbox]
     if: ${{ !cancelled() }}
     runs-on: ubuntu-24.04
     # A execução 51314097972 atingiu 40 min após 155/156 casos na parte 3.
@@ -1674,6 +1685,13 @@ jobs:
         env:
           E2E_PREBUILT: '1'
         run: bunx playwright test --project=chromium --shard=${{ matrix.shard }}/${{ matrix.shardCount }}
+
+      - name: Reutilizar o Pyodide verificado nesta execução
+        if: matrix.shard == 1 && needs.ci-sandbox.result == 'success'
+        uses: actions/download-artifact@v4
+        with:
+          name: studio-python-vendor-${{ github.sha }}
+          path: .cache/studio-python-runtime/vendor
 
       - name: Pinta e Studio — jogar, reabrir e atualizar a publicação
         if: matrix.shard == 1
