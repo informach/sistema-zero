@@ -4143,43 +4143,40 @@
         {
           "key": "ideia",
           "titulo": "Vezes conta grupos iguais",
-          "fala": "[upbeat, welcoming voice] O Dedé plantou três vasos, com quatro flores em cada um. [curious] Quantas flores são ao todo? [short pause] [confident, clear, unhurried voice] Os grupos são iguais, então conto de quatro em quatro: quatro, oito, doze. [pleased, lively voice] São doze flores. Três grupos de quatro: três vezes quatro são doze. [curious] E se um vaso tiver só duas flores? [engaging, energetic, conversational voice] Aí não dá, Zappy: os grupos ficam diferentes. Vezes conta grupos iguais. É como comprar pacotes: todos têm o mesmo tanto, e basta saber quantos pacotes são. [upbeat, encouraging voice] Levante um dedo para cada vaso e conte as flores de quatro em quatro. [short pause] Quatro, oito, doze. Chegamos ao terceiro vaso.",
+          "fala": "[upbeat, welcoming voice] Oi! Vem ver o jardim do Dedé! Ele plantou flores em três vasos. Olhe bem. São quatro flores em cada vaso. [curious] Quantas flores são ao todo? [short pause] [confident, clear, unhurried voice] Cada vaso é um grupo. No primeiro, quatro flores. Com mais quatro, já são oito. Mais quatro, doze! [pleased, lively voice] Somamos quatro mais quatro mais quatro. Tem um jeito mais curto de escrever. O três mostra quantos grupos temos. Essa cruzinha quer dizer vezes. O quatro mostra quantas flores há em cada grupo. Três vezes quatro são doze. [curious] E se um vaso tiver só duas flores? [engaging, energetic, conversational voice] Vamos experimentar, Zappy? Quatro mais quatro, oito. Mais duas, dez! Agora são dez flores. Se eu contasse três vezes quatro, ia contar duas flores a mais! Vezes conta grupos iguais. Pense em três pacotinhos com quatro biscoitos em cada um. Três vezes quatro de novo! [upbeat, encouraging voice] Voltamos ao jardim. Cada vaso tem quatro flores outra vez. Mostre três dedos com o Dedé, um para cada vaso. Conte as flores de quatro em quatro. [short pause] Quatro, oito, doze. Chegamos ao terceiro vaso.",
           "naTela": [
             [
-              "O Dedé plantou três vasos, com quatro flores em cada um.",
+              "Oi!",
               "Dedé no quintal ao lado de três vasos iguais, quatro flores em cada. Helena à esquerda"
             ],
             ["Quantas flores são ao todo?", "pausa de 3 s: nada se mexe"],
-            [
-              "Os grupos são iguais, então conto de quatro em quatro: quatro, oito, doze.",
-              "cada vaso acende na sua vez, com 4, 8 e 12 embaixo"
-            ],
-            ["São doze flores.", "embaixo dos vasos aparece 3 × 4 = 12"],
+            ["Cada vaso é um grupo.", "cada vaso acende na sua vez, com 4, 8 e 12 embaixo"],
+            ["Somamos quatro mais quatro mais quatro.", "embaixo dos vasos aparece 3 × 4 = 12"],
             [
               "E se um vaso tiver só duas flores?",
               "o Zappy aparece ao lado da cerca, longe dos vasos, e fala"
             ],
             [
-              "Aí não dá, Zappy: os grupos ficam diferentes.",
-              "um vaso com duas flores aparece ao lado, com um sinal de diferente; depois some"
+              "Vamos experimentar, Zappy?",
+              "o terceiro vaso fica com duas flores. Somar as quantidades e comparar com o total de antes"
             ],
             [
-              "É como comprar pacotes: todos têm o mesmo tanto, e basta saber quantos pacotes são.",
+              "Pense em três pacotinhos com quatro biscoitos em cada um.",
               "desenho de 2 a 3 s: três pacotes iguais de biscoito, com quatro biscoitos em cada"
             ],
             [
-              "Levante um dedo para cada vaso e conte as flores de quatro em quatro.",
-              "pausa de 3 s: volta ao quintal; os vasos parados"
+              "Voltamos ao jardim. Cada vaso tem quatro flores outra vez. Mostre três dedos com o Dedé, um para cada vaso. Conte as flores de quatro em quatro.",
+              "pausa de 3 s: Dedé mostra três dedos. Os vasos acendem, um por vez"
             ]
           ]
         },
         {
           "key": "aplicar",
           "titulo": "Trocar a ordem não muda o total",
-          "fala": "[thoughtful] Três vezes quatro são três grupos de quatro. [upbeat, welcoming voice] A Debinha tem uma cartela com duas fileiras de seis adesivos. [interested, animated voice] Vou virar a cartela de lado! [curious] Se ela virar a cartela, o total de adesivos muda? [short pause] [confident, clear, unhurried voice] Antes, dois grupos de seis: seis, doze. Virada, seis grupos de dois: dois, quatro, seis, oito, dez, doze. [pleased, lively voice] Deu doze nos dois. Trocar a ordem não muda o total. [engaging, energetic, conversational voice] Quem junta essas contas é a tabuada. Na do três, conto de três em três: três, seis, nove, doze. Na do quatro, de quatro em quatro: quatro, oito, doze, dezesseis. A do dois, a do cinco e a do dez seguem o mesmo jeito. Se você esquecer uma conta, monte os grupos e conte aos saltos. E você também pode inventar um problema para a conta. Duas vezes seis: a Debinha tem duas cartelas, com seis adesivos em cada uma. Quantos adesivos são? [upbeat, encouraging voice] Agora é a sua vez: monte quatro grupos com cinco lápis em cada um. [curious] Quantos lápis vão ser ao todo? [short pause] [upbeat, encouraging voice] Monte os quatro grupos e conte de cinco em cinco.",
+          "fala": "[thoughtful] Lembra dos três vasos do Dedé? Quatro flores em cada um. Três grupos de quatro, ou três vezes quatro. [upbeat, welcoming voice] A Debinha tem uma cartela com duas fileiras de seis adesivos. [interested, animated voice] Vou virar a cartela de lado! [curious] Se ela virar a cartela, o total de adesivos muda? [short pause] [confident, clear, unhurried voice] Vamos contar uma fileira de cada vez. Seis, doze. Agora, vire a cartela, Debinha! Temos seis fileiras com dois adesivos em cada uma. Dois, quatro, seis, oito, dez, doze! [pleased, lively voice] Duas vezes seis e seis vezes dois dão doze. Nenhum adesivo entrou ou saiu. Trocar a ordem não muda o total. [engaging, energetic, conversational voice] A tabuada é uma lista dessas contas. Para fazer a do três, junto três adesivos de cada vez. Uma vez três, três. Duas vezes três, seis. Três vezes três, nove. Quatro vezes três, doze. Na do quatro, junto quatro de cada vez. Quatro, oito, doze, dezesseis. Na do cinco, conte de cinco em cinco. Na do dez, de dez em dez. Se esquecer uma conta, desenhe os grupos e conte. E você também pode inventar um problema para a conta. Duas vezes seis: a Debinha tem duas cartelas, com seis adesivos em cada uma. Quantos adesivos são? [upbeat, encouraging voice] No jogo, cada fileira é um grupo. Vamos montar quatro fileiras com cinco lápis em cada uma. [engaging, energetic, conversational voice] Toque no mais de grupos. Uma fileira, duas, três, quatro. Já tem um lápis em cada uma. Viu onde está escrito em cada grupo? Use o mais desse lado. Dois, três, quatro, cinco! Se passar, use o menos. Toque em Conferir e escolha o total de lápis. Com as estrelas, monte quatro fileiras de três. Depois de conferir, imagine o desenho virando de lado, como a cartela. No final, crie uma história para seis vezes três. Escolha quem tem os potes. Quantos potes são? Quantas coisas vão em cada um? Agora escolha o que vai nos potes. Termine com uma pergunta sobre o total. [curious] Se são seis potes com três coisas em cada um, de quanto em quanto você vai contar? [short pause] [upbeat, encouraging voice] Conte de três em três, uma vez por pote. Toque em Conferir e escolha a resposta da sua história.",
           "naTela": [
             [
-              "Três vezes quatro são três grupos de quatro.",
+              "Lembra dos três vasos do Dedé?",
               "o desenho da ideia da parte 1, pequeno, ao lado da Helena"
             ],
             [
@@ -4192,24 +4189,39 @@
             ],
             ["Se ela virar a cartela, o total de adesivos muda?", "pausa de 3 s: nada se mexe"],
             [
-              "Antes, dois grupos de seis: seis, doze.",
-              "a cartela em pé e deitada, lado a lado; as fileiras acendem na contagem"
+              "Vamos contar uma fileira de cada vez.",
+              "a cartela se vira de lado. As fileiras acendem na contagem antes e depois do giro"
             ],
-            ["Deu doze nos dois.", "embaixo de cada cartela: 2 × 6 = 12 e 6 × 2 = 12"],
             [
-              "Quem junta essas contas é a tabuada.",
-              "as linhas da tabuada do 3 e do 4 aparecem, uma de cada vez, com os saltos; depois a do 2, a do 5 e a do 10"
+              "Duas vezes seis e seis vezes dois dão doze.",
+              "embaixo de cada cartela: 2 × 6 = 12 e 6 × 2 = 12"
             ],
-            ["Se você esquecer uma conta, monte os grupos e conte aos saltos.", "a tabuada parada"],
+            [
+              "A tabuada é uma lista dessas contas.",
+              "fileiras de três e depois de quatro adesivos aparecem com as respectivas multiplicações"
+            ],
+            ["Na do cinco, conte de cinco em cinco.", "a tabuada parada"],
             [
               "E você também pode inventar um problema para a conta.",
               "a conta 2 × 6 vira a história: duas cartelas com seis adesivos"
             ],
             [
-              "Agora é a sua vez: monte quatro grupos com cinco lápis em cada um.",
-              "fusão para o palco do jogo da aula 22: as fileiras vazias e os lápis ao lado"
+              "No jogo, cada fileira é um grupo.",
+              "fusão para o palco do jogo da aula 22: o quadro e os dois controles"
             ],
-            ["Quantos lápis vão ser ao todo?", "pausa de 3 s: nenhum lápis entra nas fileiras"]
+            ["Toque no mais de grupos.", "os dois contadores em ação. Destacar menos"],
+            [
+              "Toque em Conferir e escolha o total de lápis.",
+              "mostrar o botão e passar às estrelas. Girar a figura fora do jogo"
+            ],
+            [
+              "No final, crie uma história para seis vezes três.",
+              "mostrar as escolhas uma de cada vez, sem marcar a resposta final"
+            ],
+            [
+              "Se são seis potes com três coisas em cada um, de quanto em quanto você vai contar?",
+              "pausa de 3 s: seis potes com três conchas em cada"
+            ]
           ]
         }
       ],

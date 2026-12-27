@@ -7967,7 +7967,7 @@
       "clipe": "video-22-ideia",
       "aula": 22,
       "titulo": "Vezes conta grupos iguais",
-      "duracaoEstimadaS": 46,
+      "duracaoEstimadaS": 76,
       "elenco": ["helena", "dede-crianca", "zappy"],
       "figurino": {
         "helena": "helena-aula",
@@ -7977,12 +7977,12 @@
       "objetos": ["vaso", "flor", "numeral-grande", "sinal-de-vezes", "analogia-pacotes"],
       "planos": [
         {
-          "ancora": "O Dedé plantou três vasos, com quatro flores em cada um.",
+          "ancora": "Oi!",
           "plano": "conjunto",
           "alvo": "cena"
         },
         {
-          "ancora": "Os grupos são iguais, então conto de quatro em quatro: quatro, oito, doze.",
+          "ancora": "Cada vaso é um grupo.",
           "plano": "detalhe",
           "alvo": "vasos"
         },
@@ -7992,18 +7992,18 @@
           "alvo": "zappy"
         },
         {
-          "ancora": "Aí não dá, Zappy: os grupos ficam diferentes.",
+          "ancora": "Vamos experimentar, Zappy?",
           "plano": "comparacao",
           "alvo": "vaso-diferente"
         },
         {
-          "ancora": "É como comprar pacotes: todos têm o mesmo tanto, e basta saber quantos pacotes são.",
+          "ancora": "Pense em três pacotinhos com quatro biscoitos em cada um.",
           "plano": "proximo",
           "alvo": "quadro-analogia",
           "transicao": "corte"
         },
         {
-          "ancora": "Levante um dedo para cada vaso e conte as flores de quatro em quatro.",
+          "ancora": "Voltamos ao jardim. Cada vaso tem quatro flores outra vez. Mostre três dedos com o Dedé, um para cada vaso. Conte as flores de quatro em quatro.",
           "plano": "conjunto",
           "alvo": "vasos",
           "transicao": "corte"
@@ -8011,19 +8011,19 @@
       ],
       "eventos": [
         {
-          "ancora": "O Dedé plantou três vasos, com quatro flores em cada um.",
+          "ancora": "Oi!",
           "alvo": "cena",
           "mecanismo": "aparecer",
           "detalhe": "Dedé no quintal ao lado de três vasos iguais, quatro flores em cada. Helena à esquerda."
         },
         {
-          "ancora": "O Dedé plantou três vasos, com quatro flores em cada um.",
+          "ancora": "Oi!",
           "alvo": "helena",
           "pose": "apresentar",
           "expressao": "curiosa"
         },
         {
-          "ancora": "O Dedé plantou três vasos, com quatro flores em cada um.",
+          "ancora": "Oi!",
           "alvo": "dede-crianca",
           "pose": "repouso"
         },
@@ -8040,13 +8040,13 @@
           "pose": "pensar"
         },
         {
-          "ancora": "Os grupos são iguais, então conto de quatro em quatro: quatro, oito, doze.",
+          "ancora": "Cada vaso é um grupo.",
           "alvo": "vasos",
           "mecanismo": "contar",
           "detalhe": "Cada vaso acende na sua vez, com 4, 8 e 12 embaixo."
         },
         {
-          "ancora": "São doze flores.",
+          "ancora": "Somamos quatro mais quatro mais quatro.",
           "alvo": "conta-de-vezes",
           "mecanismo": "aparecer",
           "detalhe": "Embaixo dos vasos aparece 3 × 4 = 12."
@@ -8057,30 +8057,30 @@
           "pose": "falando"
         },
         {
-          "ancora": "Aí não dá, Zappy: os grupos ficam diferentes.",
+          "ancora": "Vamos experimentar, Zappy?",
           "alvo": "vaso-diferente",
           "mecanismo": "comparar",
-          "detalhe": "Um vaso com duas flores aparece ao lado, com um sinal de diferente; depois some."
+          "detalhe": "O terceiro vaso fica com duas flores. Somar as quantidades e comparar com o total de antes."
         },
         {
-          "ancora": "Aí não dá, Zappy: os grupos ficam diferentes.",
+          "ancora": "Vamos experimentar, Zappy?",
           "alvo": "zappy",
           "pose": "pensando"
         },
         {
-          "ancora": "É como comprar pacotes: todos têm o mesmo tanto, e basta saber quantos pacotes são.",
+          "ancora": "Pense em três pacotinhos com quatro biscoitos em cada um.",
           "alvo": "quadro-analogia",
           "mecanismo": "analogia",
           "detalhe": "Desenho de 2 a 3 s: três pacotes iguais de biscoito, com quatro biscoitos em cada."
         },
         {
-          "ancora": "É como comprar pacotes: todos têm o mesmo tanto, e basta saber quantos pacotes são.",
+          "ancora": "Pense em três pacotinhos com quatro biscoitos em cada um.",
           "alvo": "helena",
           "pose": "repouso",
           "expressao": "satisfeita"
         },
         {
-          "ancora": "Levante um dedo para cada vaso e conte as flores de quatro em quatro.",
+          "ancora": "Voltamos ao jardim. Cada vaso tem quatro flores outra vez. Mostre três dedos com o Dedé, um para cada vaso. Conte as flores de quatro em quatro.",
           "alvo": "helena",
           "pose": "escuta",
           "expressao": "atencao",
@@ -8088,7 +8088,7 @@
           "junto": true
         },
         {
-          "ancora": "Levante um dedo para cada vaso e conte as flores de quatro em quatro.",
+          "ancora": "Voltamos ao jardim. Cada vaso tem quatro flores outra vez. Mostre três dedos com o Dedé, um para cada vaso. Conte as flores de quatro em quatro.",
           "alvo": "dede-crianca",
           "pose": "contar-dedos",
           "expressao": "satisfeita",
@@ -8101,7 +8101,7 @@
       "clipe": "video-22-aplicar",
       "aula": 22,
       "titulo": "Trocar a ordem não muda o total",
-      "duracaoEstimadaS": 80,
+      "duracaoEstimadaS": 152,
       "elenco": ["helena", "debinha-crianca"],
       "figurino": {
         "helena": "helena-aula",
@@ -8118,7 +8118,7 @@
       ],
       "planos": [
         {
-          "ancora": "Três vezes quatro são três grupos de quatro.",
+          "ancora": "Lembra dos três vasos do Dedé?",
           "plano": "medio",
           "alvo": "ideia-da-parte-1"
         },
@@ -8128,17 +8128,17 @@
           "alvo": "cena"
         },
         {
-          "ancora": "Antes, dois grupos de seis: seis, doze.",
+          "ancora": "Vamos contar uma fileira de cada vez.",
           "plano": "comparacao",
           "alvo": "cartelas"
         },
         {
-          "ancora": "Quem junta essas contas é a tabuada.",
+          "ancora": "A tabuada é uma lista dessas contas.",
           "plano": "detalhe",
           "alvo": "tabuada"
         },
         {
-          "ancora": "Se você esquecer uma conta, monte os grupos e conte aos saltos.",
+          "ancora": "Na do cinco, conte de cinco em cinco.",
           "plano": "medio",
           "alvo": "cena"
         },
@@ -8148,26 +8148,31 @@
           "alvo": "historia-da-conta"
         },
         {
-          "ancora": "Agora é a sua vez: monte quatro grupos com cinco lápis em cada um.",
+          "ancora": "No jogo, cada fileira é um grupo.",
           "plano": "medio",
           "alvo": "palco-do-jogo",
           "transicao": "fusao"
         },
         {
-          "ancora": "Quantos lápis vão ser ao todo?",
-          "plano": "conjunto",
+          "ancora": "Toque no mais de grupos.",
+          "plano": "detalhe",
           "alvo": "fileiras"
+        },
+        {
+          "ancora": "Se são seis potes com três coisas em cada um, de quanto em quanto você vai contar?",
+          "plano": "conjunto",
+          "alvo": "potes"
         }
       ],
       "eventos": [
         {
-          "ancora": "Três vezes quatro são três grupos de quatro.",
+          "ancora": "Lembra dos três vasos do Dedé?",
           "alvo": "ideia-da-parte-1",
           "mecanismo": "aparecer",
           "detalhe": "O desenho da ideia da parte 1, pequeno, ao lado da Helena."
         },
         {
-          "ancora": "Três vezes quatro são três grupos de quatro.",
+          "ancora": "Lembra dos três vasos do Dedé?",
           "alvo": "helena",
           "pose": "apresentar",
           "expressao": "satisfeita"
@@ -8213,25 +8218,25 @@
           "pose": "pensar"
         },
         {
-          "ancora": "Antes, dois grupos de seis: seis, doze.",
+          "ancora": "Vamos contar uma fileira de cada vez.",
           "alvo": "cartelas",
           "mecanismo": "contar",
-          "detalhe": "A cartela em pé e deitada, lado a lado; as fileiras acendem na contagem."
+          "detalhe": "A cartela se vira de lado. As fileiras acendem na contagem antes e depois do giro."
         },
         {
-          "ancora": "Deu doze nos dois.",
+          "ancora": "Duas vezes seis e seis vezes dois dão doze.",
           "alvo": "contas-de-vezes",
           "mecanismo": "comparar",
           "detalhe": "Embaixo de cada cartela: 2 × 6 = 12 e 6 × 2 = 12."
         },
         {
-          "ancora": "Quem junta essas contas é a tabuada.",
+          "ancora": "A tabuada é uma lista dessas contas.",
           "alvo": "tabuada",
           "mecanismo": "aparecer",
-          "detalhe": "As linhas da tabuada do 3 e do 4 aparecem, uma de cada vez, com os saltos; depois a do 2, a do 5 e a do 10."
+          "detalhe": "Fileiras de três e depois de quatro adesivos aparecem com as respectivas multiplicações."
         },
         {
-          "ancora": "Se você esquecer uma conta, monte os grupos e conte aos saltos.",
+          "ancora": "Na do cinco, conte de cinco em cinco.",
           "alvo": "helena",
           "pose": "apresentar",
           "expressao": "satisfeita"
@@ -8243,26 +8248,44 @@
           "detalhe": "A conta 2 × 6 vira a história: duas cartelas com seis adesivos."
         },
         {
-          "ancora": "Agora é a sua vez: monte quatro grupos com cinco lápis em cada um.",
+          "ancora": "No jogo, cada fileira é um grupo.",
           "alvo": "palco-do-jogo",
           "mecanismo": "troca-estado",
-          "detalhe": "Fusão para o palco do jogo da aula 22: as fileiras vazias e os lápis ao lado."
+          "detalhe": "Fusão para o palco do jogo da aula 22: o quadro e os dois controles."
         },
         {
-          "ancora": "Agora é a sua vez: monte quatro grupos com cinco lápis em cada um.",
+          "ancora": "No jogo, cada fileira é um grupo.",
           "alvo": "helena",
           "pose": "apresentar",
           "expressao": "curiosa"
         },
         {
-          "ancora": "Quantos lápis vão ser ao todo?",
+          "ancora": "Toque no mais de grupos.",
+          "alvo": "fileiras",
+          "mecanismo": "contar",
+          "detalhe": "Os dois contadores em ação. Destacar menos."
+        },
+        {
+          "ancora": "Toque em Conferir e escolha o total de lápis.",
+          "alvo": "estrelas",
+          "mecanismo": "comparar",
+          "detalhe": "Mostrar o botão e passar às estrelas. Girar a figura fora do jogo."
+        },
+        {
+          "ancora": "No final, crie uma história para seis vezes três.",
+          "alvo": "historia",
+          "mecanismo": "troca-estado",
+          "detalhe": "Mostrar as escolhas uma de cada vez, sem marcar a resposta final."
+        },
+        {
+          "ancora": "Se são seis potes com três coisas em cada um, de quanto em quanto você vai contar?",
           "alvo": "helena",
           "pose": "escuta",
           "expressao": "curiosa",
           "pausaS": 3
         }
       ],
-      "terminaEm": "as fileiras vazias do jogo e os lápis ao lado, nenhum grupo montado"
+      "terminaEm": "a história dos potes com uma escolha feita e uma pergunta sobre o total"
     },
     {
       "clipe": "video-23-ideia",

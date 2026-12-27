@@ -2,7 +2,7 @@
 
 ## Revisão geral para 7 e 8 anos
 
-A fonte das falas é `docs/aulas-interativas-tecnico/matematica-olimpica/producao/explorador_video/`. Os 79 clipes das 32 aulas passaram pela conferência de roteiro, pausas, vozes e âncoras. A conferência após a aula 21 registra 167 convites à participação. Os testes dos jogos passaram nos 24 arquivos da faixa. A validação visual e o teste de interação de cada aula aparecem abaixo conforme a produção avança.
+A fonte das falas é `docs/aulas-interativas-tecnico/matematica-olimpica/producao/explorador_video/`. Os 79 clipes das 32 aulas passaram pela conferência de roteiro, pausas, vozes e âncoras. A conferência após a aula 22 registra 167 convites à participação. Os testes dos jogos passaram nos 24 arquivos da faixa. A validação visual e o teste de interação de cada aula aparecem abaixo conforme a produção avança.
 
 - Removemos a leitura dos comandos de navegação. Depois de esperar a resposta, a professora confirma uma descoberta ou dá a primeira pista para jogar.
 - Uma pergunta sobre o 132 agora distingue as dezenas soltas das que já entraram na centena. Para doze flores, a criança mostra três grupos de quatro com três dedos.
@@ -27,7 +27,7 @@ Para alterar uma animação na fonte, use o gerador da aula em `scripts/cursos/e
 | 15 | `matematica_guardar_explorador.py` | 16 | `matematica_unidade_explorador.py` |
 | 17 | `matematica_tempo_explorador.py` | 18 | `matematica_retangulos_explorador.py` |
 | 19 | `matematica_milhar_explorador.py` | 20 | `matematica_reta_explorador.py` |
-| 21 | `matematica_troca_explorador.py` | | |
+| 21 | `matematica_troca_explorador.py` | 22 | `matematica_fileiras_explorador.py` |
 
 ## Aula 1 · Contar, comparar e transformar quantidades
 
@@ -158,3 +158,9 @@ Para alterar uma animação na fonte, use o gerador da aula em `scripts/cursos/e
 - As bolinhas da Debinha mostram o que significa marcar mais uma dezena no alto da conta. A criança abre as mãos com ela. O Dedé pede ajuda, abre uma barra e monta a torre. Dá para contar as peças que saíram e as que ficaram.
 - Na soma, a criança troca sem acrescentar peças. A conta aguarda a troca para mostrar o resultado. Na subtração, o exemplo corrige uma unidade tirada a mais. A história de compra mostra como reabrir um trecho, com a escolha do valor inicial para a criança.
 - Passaram os testes de tipo, sete de lógica e interação e as três rodadas em 390 e 1280 px, inclusive erro, correção e edição da história. Conferi os dois EdSVG extraídos, os 85 quadros da fala do Dedé e as 87 legendas no teste de corte. Ouvi os 3 min 27 s do MP4. O corte tem 3,18 s e o áudio ficou em −18,3 LUFS.
+
+## Aula 22 · Vezes e a tabuada
+
+- O Zappy propõe mudar a quantidade em um vaso. A soma 4 + 4 + 2 mostra por que não dá para contar três grupos de quatro ali. O Dedé mostra três dedos, um por vaso, quando os grupos voltam a ser iguais. A Debinha vira uma cartela. Os doze adesivos ficam visíveis no giro.
+- O jogo mostra onde começar. Os contadores ficam lado a lado quando cabem. Cada nova fileira já traz uma peça, e quatro toques no segundo controle levam a cinco lápis por fileira. O vídeo acompanha as duas montagens e a história dos potes até a pergunta.
+- Passaram sete testes de conteúdo e interação e as três rodadas em 390 e 1280 px, com dez peças por linha, inversão, erro e correção. Corrigi a marcação da fala da Debinha. Conferi os dois EdSVG extraídos, os 77 quadros de diálogo do Zappy e os 58 da Debinha. Ouvi os 3 min 50 s do MP4. Há 94 legendas, 3,24 s no corte e áudio em −18,6 LUFS.

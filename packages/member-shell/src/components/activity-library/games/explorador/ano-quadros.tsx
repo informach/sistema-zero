@@ -111,6 +111,7 @@ function Contador({
   disabled,
   onChange,
   mostra = true,
+  compacto = false,
 }: Readonly<{
   nome: string
   valor: number
@@ -119,12 +120,19 @@ function Contador({
   disabled: boolean
   onChange: (n: number) => void
   mostra?: boolean
+  compacto?: boolean
 }>) {
+  const tamanho = compacto ? { minWidth: 'clamp(42px,14cqw,60px)', padding: '0 4px' } : undefined
   return (
-    <div role="group" aria-label={nome} className="flex items-center gap-2">
+    <div
+      role="group"
+      aria-label={nome}
+      className={compacto ? 'flex items-center gap-1' : 'flex items-center gap-2'}
+    >
       <Botao
         label={`Tirar: ${nome}`}
         claro
+        style={tamanho}
         disabled={disabled || valor <= min}
         onClick={() => onChange(valor - 1)}
       >
@@ -133,13 +141,20 @@ function Contador({
       {mostra ? (
         <output
           aria-label={`${nome}: ${valor}`}
-          style={{ ...BALOO, fontSize: 34, minWidth: 46, textAlign: 'center', color: COR.tinta }}
+          style={{
+            ...BALOO,
+            fontSize: compacto ? 28 : 34,
+            minWidth: compacto ? 31 : 46,
+            textAlign: 'center',
+            color: COR.tinta,
+          }}
         >
           {valor}
         </output>
       ) : null}
       <Botao
         label={`Pôr: ${nome}`}
+        style={tamanho}
         disabled={disabled || valor >= max}
         onClick={() => onChange(valor + 1)}
       >
@@ -1133,15 +1148,20 @@ export function QuadroGrupos({ q, v, travado, parado, marks, mudar }: PropsDoQua
   return (
     <div className="flex w-full flex-col items-center gap-4">
       <div
-        className="flex min-h-40 flex-wrap items-center justify-center gap-2 p-3"
-        style={{ ...cartao, minWidth: 'min(100%, 22rem)' }}
+        className="@container flex min-h-40 w-full max-w-md items-center justify-center p-2"
+        style={cartao}
       >
-        <div className="flex flex-col gap-2">
+        <div className="flex flex-col items-center gap-2">
+          {!parado && !grupos && q.mexe !== 'cada' && (
+            <p style={{ ...BALOO, fontSize: 21, color: COR.ilhaEscura, textAlign: 'center' }}>
+              Toque no + de {nomeDosGrupos} para começar.
+            </p>
+          )}
           {Array.from({ length: grupos }, (_, g) => (
             <div
               // biome-ignore lint/suspicious/noArrayIndexKey: fileiras iguais
               key={g}
-              className="flex items-center gap-1 px-2"
+              className="flex items-center justify-center gap-0.5 px-2"
               style={{
                 minHeight: lado + 8,
                 minWidth: 70,
@@ -1151,25 +1171,43 @@ export function QuadroGrupos({ q, v, travado, parado, marks, mudar }: PropsDoQua
               }}
             >
               {Array.from({ length: cada }, (_, i) => (
-                // biome-ignore lint/suspicious/noArrayIndexKey: figuras iguais
-                <FiguraDoAno key={i} nome={q.figura} lado={lado} />
+                <FiguraDoAno
+                  // biome-ignore lint/suspicious/noArrayIndexKey: figuras iguais
+                  key={i}
+                  nome={q.figura}
+                  lado={lado}
+                  style={{
+                    width: `min(${lado}px, calc((100cqw - 18px) / ${cada} - 2px))`,
+                    height: 'auto',
+                  }}
+                />
               ))}
             </div>
           ))}
         </div>
       </div>
       {parado ? null : (
-        <div className="flex flex-wrap justify-center gap-5">
+        <div className="@container w-full flex flex-wrap justify-center gap-1">
           {q.mexe !== 'cada' ? (
             <div
-              className="flex flex-col items-center gap-1 p-2"
+              className="flex flex-col items-center gap-1 px-0.5 py-2"
               style={{
                 borderRadius: 18,
                 ...(marks.has('grupos') ? { boxShadow: ANEL_ACESO } : {}),
               }}
             >
-              <Legenda>{nomeDosGrupos}</Legenda>
+              <span
+                style={{
+                  ...NUNITO,
+                  fontSize: 'clamp(15px,5cqw,19px)',
+                  color: COR.cinzaTexto,
+                  textAlign: 'center',
+                }}
+              >
+                {nomeDosGrupos}
+              </span>
               <Contador
+                compacto
                 nome={nomeDosGrupos}
                 valor={grupos}
                 min={0}
@@ -1181,11 +1219,21 @@ export function QuadroGrupos({ q, v, travado, parado, marks, mudar }: PropsDoQua
           ) : null}
           {q.mexe !== 'grupos' ? (
             <div
-              className="flex flex-col items-center gap-1 p-2"
+              className="flex flex-col items-center gap-1 px-0.5 py-2"
               style={{ borderRadius: 18, ...(marks.has('cada') ? { boxShadow: ANEL_ACESO } : {}) }}
             >
-              <Legenda>{nomeDeCada}</Legenda>
+              <span
+                style={{
+                  ...NUNITO,
+                  fontSize: 'clamp(15px,5cqw,19px)',
+                  color: COR.cinzaTexto,
+                  textAlign: 'center',
+                }}
+              >
+                {nomeDeCada}
+              </span>
               <Contador
+                compacto
                 nome={nomeDeCada}
                 valor={cada}
                 min={0}

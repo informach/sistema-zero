@@ -261,7 +261,7 @@ export const X5_AULAS: AulasExploradorDoGrupo = {
   // E22 · Grupos iguais e tabuada
   22: [
     {
-      prompt: 'Monte 4 grupos com 5 lápis em cada um.',
+      prompt: 'Monte 4 fileiras com 5 lápis em cada uma.',
       hints: [
         'Cada fileira é um grupo. Ponha 4 fileiras.',
         'Conte de 5 em 5, uma vez por fileira.',
@@ -281,10 +281,10 @@ export const X5_AULAS: AulasExploradorDoGrupo = {
       ),
     },
     {
-      prompt: 'Monte 4 grupos com 3 estrelas em cada um.',
+      prompt: 'Monte 4 fileiras com 3 estrelas em cada uma.',
       hints: [
         'Conte de 3 em 3, uma vez por fileira.',
-        'Vire as fileiras de lado: a quantidade de estrelas mudou?',
+        'Imagine as fileiras de lado. O total de estrelas muda?',
       ],
       rever: 'No vídeo: trocar a ordem não muda o total.',
       ...rodadaDoAno(
@@ -302,7 +302,7 @@ export const X5_AULAS: AulasExploradorDoGrupo = {
     },
     // Inventar o problema (a BNCC pede resolver e elaborar), com os pedaços na tela.
     {
-      prompt: 'Invente um problema para a conta 6 vezes 3.',
+      prompt: 'Monte uma história para 6 vezes 3. Escolha um trecho por vez.',
       hints: ['São 6 grupos iguais. O que cada grupo tem?', 'Pergunte pelo total.'],
       rever: 'No vídeo: você também pode inventar um problema para a conta.',
       ...rodadaDoAno(
