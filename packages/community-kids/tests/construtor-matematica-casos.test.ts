@@ -54,3 +54,23 @@ for (const [nivel, arquivo] of [
     }
     expect(n).toBe(casos.length)
   })
+
+// A tela e os jogos entram num roteiro só (`matematica/tela.ts`): um jogo que grava em
+// `window.pintar` troca o `pintar` da tela, que passa a chamar a si mesma e nada mais abre.
+test('nenhum jogo usa um nome que já é da tela', async () => {
+  const declarados = (texto: string) =>
+    [...texto.matchAll(/^(?:async )?(?:function\*?|const|let|var) (\w+)/gm)].map((m) => m[1]!)
+  const daTela = new Set<string>()
+  for (const arquivo of ['tela.js', 'comum.js'])
+    for (const nome of declarados(await readFile(resolve(mapas, arquivo), 'utf8'))) daTela.add(nome)
+  expect(daTela.has('pintar')).toBe(true)
+  const repetidos: string[] = []
+  for (const arquivo of (await readdir(mapas, { recursive: true })).sort()) {
+    if (!arquivo.endsWith('.js') || arquivo === 'tela.js' || arquivo === 'comum.js') continue
+    const texto = await readFile(resolve(mapas, arquivo), 'utf8')
+    const nomes = [...texto.matchAll(/window\.(\w+)\s*=[^=]/g)].map((m) => m[1]!)
+    for (const nome of [...nomes, ...declarados(texto)])
+      if (daTela.has(nome)) repetidos.push(`${arquivo}: ${nome}`)
+  }
+  expect(repetidos).toEqual([])
+})
