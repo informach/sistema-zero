@@ -95,6 +95,21 @@ const letra = (d: string) => (
 )
 const plana = (d: string, cor: string) => <path d={d} fill={cor} {...traco} />
 
+function caixaComTampa(cor: string) {
+  return (
+    <g {...traco}>
+      <path d="M11 34H89V83Q89 90 81 90H19Q11 90 11 83Z" fill={cor} />
+      <path d="M11 37H89V48H11Z" fill={TINTA} stroke="none" opacity=".18" />
+      <path d="M7 26L21 11H79L93 26Z" fill={cor} />
+      <path d="M12 25L23 13H77L88 25Z" fill="white" stroke="none" opacity=".38" />
+      <rect x="5" y="25" width="90" height="16" rx="5" fill={cor} />
+      <path d="M14 31H52" stroke="white" strokeWidth="3" opacity=".6" />
+      <rect x="34" y="53" width="32" height="15" rx="6" fill="#fff" />
+      <path d="M44 60H56" strokeWidth="4" />
+    </g>
+  )
+}
+
 const DESENHOS: Readonly<Record<AnoFigura, ReactNode>> = {
   cubo: bloco(56, 56, 22, [AZUL, AZUL_CLARO, AZUL_ESCURO]),
   paralelepipedo: bloco(70, 38, 20, ['#22c55e', '#86efac', '#15803d']),
@@ -177,6 +192,9 @@ const DESENHOS: Readonly<Record<AnoFigura, ReactNode>> = {
   pentagono: plana('M50 10l40 30-15 47H25L10 40z', '#2dd4bf'),
   hexagono: plana('M28 14h44l22 36-22 36H28L6 50z', '#f87171'),
   circulo: <circle cx="50" cy="50" r="38" fill="#fde047" {...traco} />,
+  'caixa-vermelha': caixaComTampa('#ff6769'),
+  'caixa-azul': caixaComTampa('#46a8ff'),
+  'caixa-verde': caixaComTampa('#40ca83'),
   caixa: (
     <>
       {bloco(64, 42, 20, ['#d6a15f', '#f0cd9b', '#a8733a'])}
@@ -529,6 +547,9 @@ export const ANO_NOME: Readonly<Record<AnoFigura, string>> = {
   pentagono: 'figura de 5 lados',
   hexagono: 'figura de 6 lados',
   circulo: 'figura redonda',
+  'caixa-vermelha': 'caixa vermelha',
+  'caixa-azul': 'caixa azul',
+  'caixa-verde': 'caixa verde',
   caixa: 'caixa de papelão',
   dado: 'dado',
   lata: 'lata',

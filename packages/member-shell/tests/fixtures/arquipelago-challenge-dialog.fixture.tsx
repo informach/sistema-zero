@@ -165,7 +165,9 @@ async function render(desafio: DesafioAberto = data) {
     container.remove()
   }
   const click = async (label: string) => {
-    const button = [...container.querySelectorAll('button')].find((b) => b.textContent === label)
+    const button = [...container.querySelectorAll('button')].find(
+      (b) => b.getAttribute('aria-label') === label || b.textContent === label,
+    )
     if (!button) throw Error(label)
     await act(async () => button.click())
   }
@@ -183,6 +185,12 @@ test('restores draft and supplies the granted palette without free-product acces
 })
 test('verification flushes before posting the published revision and returns confirmed completion', async () => {
   const ui = await render()
+  expect(ui.container.querySelector('footer .kz-botao--projeto')?.textContent).toBe(
+    'Verificar projeto',
+  )
+  await ui.click('Estúdio')
+  expect(ui.container.querySelector('#aba-estudio')?.getAttribute('aria-selected')).toBe('true')
+  await ui.click('Missão')
   await ui.click('Verificar projeto')
   expect(sends[0]).toMatchObject({ revisao: 2, projeto: { id: initial?.id } })
   expect(ui.container.textContent).toContain('1 de 1')

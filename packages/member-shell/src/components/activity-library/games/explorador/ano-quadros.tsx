@@ -1673,6 +1673,10 @@ export function QuadroSeparar({ q, v, travado, parado, marks, mudar }: PropsDoQu
             <FiguraDoAno nome={item.figura} lado={49} />
             {item.texto}
           </span>
+        ) : ilustrados && item.texto ? (
+          <span style={{ ...BALOO, fontSize: 17, lineHeight: 1.1, color: COR.tinta }}>
+            {item.texto}
+          </span>
         ) : q.notas ? (
           <span style={{ ...BALOO, fontSize: 19, color: COR.tinta }}>{item.texto}</span>
         ) : compras ? (
@@ -1696,7 +1700,9 @@ export function QuadroSeparar({ q, v, travado, parado, marks, mudar }: PropsDoQu
   const soltos = v.flatMap((d, i) => (d < 0 ? [i] : []))
   return (
     <div className="flex w-full flex-col items-center gap-4">
-      {q.pistas ? <Pistas pistas={q.pistas} compacto={compras} compras={compras} /> : null}
+      {q.pistas ? (
+        <Pistas pistas={q.pistas} compacto={compras || ilustrados} compras={compras} />
+      ) : null}
       {q.notas ? (
         <div
           className="flex gap-2"
@@ -2615,6 +2621,28 @@ export function QuadroLatino({ q, v, travado, parado, marks, mudar }: PropsDoQua
 }
 
 export function QuadroMostra({ q }: PropsDoQuadro<'mostra'>) {
+  if (q.itens.every((item) => item.texto && item.figura)) {
+    return (
+      <div className="flex w-full flex-col items-center justify-center gap-3 sm:flex-row sm:items-stretch">
+        {q.itens.map((item) => (
+          <div
+            key={nomeDoItem(item)}
+            className="flex w-full max-w-sm items-center gap-2 p-2 sm:max-w-52 sm:flex-col sm:gap-3 sm:p-3 sm:text-center"
+            style={{
+              ...cartao,
+              ...BALOO,
+              fontSize: 'clamp(18px, 2.2vw, 23px)',
+              lineHeight: 1.16,
+              color: COR.tinta,
+            }}
+          >
+            {item.figura && <FiguraDoAno nome={item.figura} lado={80} />}
+            {item.texto}
+          </div>
+        ))}
+      </div>
+    )
+  }
   const lado = q.itens.length === 1 ? 210 : q.itens.length < 4 ? 140 : 104
   return (
     <div className="flex flex-wrap items-center justify-center gap-5">
