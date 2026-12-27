@@ -1,0 +1,2170 @@
+{
+  "versao": 1,
+  "cenario": "clube-sala",
+  "esperaViva": true,
+  "atores": [
+    {
+      "id": "helena",
+      "x": 229,
+      "y": 147,
+      "escala": 1.14
+    },
+    {
+      "id": "debinha-crianca",
+      "x": 1669,
+      "y": 224,
+      "escala": 1.1,
+      "de": "ela trouxe"
+    },
+    {
+      "id": "zappy",
+      "x": 1250,
+      "y": 234,
+      "escala": 0.83,
+      "de": {
+        "fala": "e a caixa quadradinha",
+        "offset": -0.32,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": "agora olha"
+    }
+  ],
+  "pecas": [
+    {
+      "arte": "clube-detetive-solidos-lata",
+      "id": "em-lata",
+      "x": 443,
+      "y": 301,
+      "escala": 2.3,
+      "de": "ela trouxe",
+      "ate": {
+        "fala": "a caixa olhe",
+        "offset": 0.29,
+        "vez": 1,
+        "fim": false
+      },
+      "pulsar": ["uma lata"]
+    },
+    {
+      "arte": "clube-detetive-solidos-chapeu",
+      "id": "em-chapeu",
+      "x": 711,
+      "y": 301,
+      "escala": 2.3,
+      "de": "ela trouxe",
+      "ate": {
+        "fala": "a caixa olhe",
+        "offset": 0.29,
+        "vez": 1,
+        "fim": false
+      },
+      "pulsar": ["um chapéu"]
+    },
+    {
+      "arte": "clube-detetive-solidos-caixa",
+      "id": "em-caixa",
+      "x": 979,
+      "y": 301,
+      "escala": 2.3,
+      "de": "ela trouxe",
+      "ate": {
+        "fala": "a caixa olhe",
+        "offset": 0.29,
+        "vez": 1,
+        "fim": false
+      },
+      "pulsar": ["uma caixa"]
+    },
+    {
+      "arte": "clube-detetive-solidos-bola",
+      "id": "em-bola",
+      "x": 1247,
+      "y": 301,
+      "escala": 2.3,
+      "de": "ela trouxe",
+      "ate": {
+        "fala": "a caixa olhe",
+        "offset": 0.29,
+        "vez": 1,
+        "fim": false
+      },
+      "pulsar": ["uma bola"]
+    },
+    {
+      "arte": "clube-detetive-solidos-rampa",
+      "id": "teste",
+      "x": 460,
+      "y": 541,
+      "escala": 1,
+      "de": "ela trouxe",
+      "ate": {
+        "fala": "a caixa olhe",
+        "offset": 0.29,
+        "vez": 1,
+        "fim": false
+      }
+    },
+    {
+      "arte": "clube-detetive-solidos-rampa",
+      "id": "pista",
+      "x": 460,
+      "y": 529,
+      "escala": 1,
+      "de": {
+        "fala": "a caixa olhe",
+        "offset": 0.29,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": "esses objetos",
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-solidos-bola",
+      "id": "girando",
+      "x": 502,
+      "y": 386,
+      "escala": 2,
+      "de": {
+        "fala": "a caixa olhe",
+        "offset": 0.29,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": "já a caixa",
+      "mover": [
+        {
+          "em": {
+            "fala": "a bola vai",
+            "offset": 0.0,
+            "vez": 1,
+            "fim": false
+          },
+          "x": 562.1783882191138,
+          "y": 366.08823403577355,
+          "duracao": 0.0645,
+          "arco": 0,
+          "graus": 18
+        },
+        {
+          "em": {
+            "fala": "a bola vai",
+            "offset": 0.0665,
+            "vez": 1,
+            "fim": false
+          },
+          "x": 628.6415066140215,
+          "y": 358.5109455388252,
+          "duracao": 0.0645,
+          "arco": 0,
+          "graus": 36
+        },
+        {
+          "em": {
+            "fala": "a bola vai",
+            "offset": 0.133,
+            "vez": 1,
+            "fim": false
+          },
+          "x": 697.2701954416508,
+          "y": 364.6065306416088,
+          "duracao": 0.0645,
+          "arco": 0,
+          "graus": 54
+        },
+        {
+          "em": {
+            "fala": "a bola vai",
+            "offset": 0.1995,
+            "vez": 1,
+            "fim": false
+          },
+          "x": 763.7333138365584,
+          "y": 384.37498934412434,
+          "duracao": 0.0645,
+          "arco": 0,
+          "graus": 72
+        },
+        {
+          "em": {
+            "fala": "a bola vai",
+            "offset": 0.266,
+            "vez": 1,
+            "fim": false
+          },
+          "x": 823.9117020556723,
+          "y": 416.4779255139181,
+          "duracao": 0.0645,
+          "arco": 0,
+          "graus": 90
+        },
+        {
+          "em": {
+            "fala": "a bola vai",
+            "offset": 0.3325,
+            "vez": 1,
+            "fim": false
+          },
+          "x": 874.3013935338168,
+          "y": 458.36955842468103,
+          "duracao": 0.0645,
+          "arco": 0,
+          "graus": 108
+        },
+        {
+          "em": {
+            "fala": "a bola vai",
+            "offset": 0.399,
+            "vez": 1,
+            "fim": false
+          },
+          "x": 912.3566075446834,
+          "y": 506.54592151123785,
+          "duracao": 0.0645,
+          "arco": 0,
+          "graus": 126
+        },
+        {
+          "em": {
+            "fala": "a bola vai",
+            "offset": 0.4655,
+            "vez": 1,
+            "fim": false
+          },
+          "x": 936.7389479558178,
+          "y": 556.8878550305163,
+          "duracao": 0.0645,
+          "arco": 0,
+          "graus": 144
+        },
+        {
+          "em": {
+            "fala": "a bola vai",
+            "offset": 0.532,
+            "vez": 1,
+            "fim": false
+          },
+          "x": 947.4484147672204,
+          "y": 605.0642181170731,
+          "duracao": 0.0645,
+          "arco": 0,
+          "graus": 162
+        },
+        {
+          "em": {
+            "fala": "a bola vai",
+            "offset": 0.5985,
+            "vez": 1,
+            "fim": false
+          },
+          "x": 945.8234041113448,
+          "y": 646.9558510278362,
+          "duracao": 0.0645,
+          "arco": 0,
+          "graus": 180
+        },
+        {
+          "em": {
+            "fala": "a bola vai",
+            "offset": 0.665,
+            "vez": 1,
+            "fim": false
+          },
+          "x": 934.4096967144999,
+          "y": 679.0587871976298,
+          "duracao": 0.0645,
+          "arco": 0,
+          "graus": 198
+        },
+        {
+          "em": {
+            "fala": "a bola vai",
+            "offset": 0.7315,
+            "vez": 1,
+            "fim": false
+          },
+          "x": 916.7112591418611,
+          "y": 698.8272459001455,
+          "duracao": 0.0645,
+          "arco": 0,
+          "graus": 216
+        },
+        {
+          "em": {
+            "fala": "a bola vai",
+            "offset": 0.798,
+            "vez": 1,
+            "fim": false
+          },
+          "x": 896.8472511365009,
+          "y": 704.9228310029291,
+          "duracao": 0.0645,
+          "arco": 0,
+          "graus": 234
+        },
+        {
+          "em": {
+            "fala": "a bola vai",
+            "offset": 0.8644999999999999,
+            "vez": 1,
+            "fim": false
+          },
+          "x": 879.1488135638622,
+          "y": 697.3455425059807,
+          "duracao": 0.0645,
+          "arco": 0,
+          "graus": 252
+        },
+        {
+          "em": {
+            "fala": "a bola vai",
+            "offset": 0.931,
+            "vez": 1,
+            "fim": false
+          },
+          "x": 867.7351061670171,
+          "y": 677.4337765417542,
+          "duracao": 0.0645,
+          "arco": 0,
+          "graus": 270
+        },
+        {
+          "em": {
+            "fala": "a bola vai",
+            "offset": 0.9975000000000002,
+            "vez": 1,
+            "fim": false
+          },
+          "x": 866.1100955111416,
+          "y": 647.7333138365585,
+          "duracao": 0.0645,
+          "arco": 0,
+          "graus": 288
+        },
+        {
+          "em": {
+            "fala": "a bola vai",
+            "offset": 1.064,
+            "vez": 1,
+            "fim": false
+          },
+          "x": 876.819562322544,
+          "y": 611.748120955569,
+          "duracao": 0.0645,
+          "arco": 0,
+          "graus": 306
+        },
+        {
+          "em": {
+            "fala": "a bola vai",
+            "offset": 1.1305,
+            "vez": 1,
+            "fim": false
+          },
+          "x": 901.2019027336785,
+          "y": 573.5973576418577,
+          "duracao": 0.0645,
+          "arco": 0,
+          "graus": 324
+        },
+        {
+          "em": {
+            "fala": "a bola vai",
+            "offset": 1.197,
+            "vez": 1,
+            "fim": false
+          },
+          "x": 939.257116744545,
+          "y": 537.6121647608682,
+          "duracao": 0.0645,
+          "arco": 0,
+          "graus": 342
+        },
+        {
+          "em": {
+            "fala": "a bola vai",
+            "offset": 1.2635,
+            "vez": 1,
+            "fim": false
+          },
+          "x": 989.6468082226895,
+          "y": 507.9117020556723,
+          "duracao": 0.0645,
+          "arco": 0,
+          "graus": 360
+        }
+      ]
+    },
+    {
+      "arte": "clube-detetive-solidos-patim",
+      "id": "escorrega",
+      "x": 385,
+      "y": 333.75,
+      "escala": 2,
+      "de": "já a caixa",
+      "ate": "ela cai",
+      "mover": [
+        {
+          "em": "desliza apoiada",
+          "x": 1005,
+          "y": 488.75,
+          "duracao": 1.76,
+          "arco": 0
+        }
+      ],
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-solidos-face",
+      "id": "face",
+      "x": 1005,
+      "y": 489,
+      "escala": 2,
+      "de": "é uma face",
+      "ate": "se eu virar"
+    },
+    {
+      "arte": "clube-detetive-solidos-virada",
+      "id": "virada",
+      "x": 1005,
+      "y": 489,
+      "escala": 2,
+      "de": "ela cai",
+      "ate": "esses objetos",
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-solidos-lata",
+      "id": "solidos-lata",
+      "x": 443,
+      "y": 301,
+      "escala": 2.3,
+      "de": "esses objetos",
+      "ate": "a bola parece",
+      "pulsar": []
+    },
+    {
+      "arte": "clube-detetive-solidos-chapeu",
+      "id": "solidos-chapeu",
+      "x": 711,
+      "y": 301,
+      "escala": 2.3,
+      "de": "esses objetos",
+      "ate": "a bola parece",
+      "pulsar": []
+    },
+    {
+      "arte": "clube-detetive-solidos-caixa",
+      "id": "solidos-caixa",
+      "x": 979,
+      "y": 301,
+      "escala": 2.3,
+      "de": "esses objetos",
+      "ate": "a bola parece",
+      "pulsar": []
+    },
+    {
+      "arte": "clube-detetive-solidos-bola",
+      "id": "solidos-bola",
+      "x": 1247,
+      "y": 301,
+      "escala": 2.3,
+      "de": "esses objetos",
+      "ate": "a bola parece",
+      "pulsar": []
+    },
+    {
+      "arte": "clube-detetive-solidos-titulo",
+      "id": "titulo",
+      "x": 609.5,
+      "y": 593,
+      "escala": 1,
+      "de": "os sólidos geométricos",
+      "ate": "a bola parece"
+    },
+    {
+      "arte": "clube-detetive-solidos-bola",
+      "id": "redonda",
+      "x": 589,
+      "y": 295,
+      "escala": 3.2,
+      "de": "a bola parece",
+      "ate": "a lata em pé"
+    },
+    {
+      "arte": "clube-detetive-solidos-esfera",
+      "id": "esfera",
+      "x": 1005,
+      "y": 295,
+      "escala": 3.2,
+      "de": "uma esfera",
+      "ate": "a lata em pé"
+    },
+    {
+      "arte": "clube-detetive-solidos-nome-esfera",
+      "id": "nome-esfera",
+      "x": 1002.0,
+      "y": 645,
+      "escala": 1,
+      "de": "uma esfera",
+      "ate": "a lata em pé"
+    },
+    {
+      "arte": "clube-detetive-solidos-rampa",
+      "id": "pista-lata",
+      "x": 460,
+      "y": 529,
+      "escala": 1,
+      "de": "a lata em pé",
+      "ate": "a lata lembra",
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-solidos-patim-lata",
+      "id": "lata-alta",
+      "x": 405,
+      "y": 338.75,
+      "escala": 2,
+      "de": "a lata em pé",
+      "ate": "deite a lata",
+      "mover": [
+        {
+          "em": "em pé desliza",
+          "x": 773,
+          "y": 430.75,
+          "duracao": 0.89,
+          "arco": 0
+        }
+      ],
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-solidos-deitada",
+      "id": "deitada",
+      "x": 773,
+      "y": 431,
+      "escala": 2,
+      "de": "deite a lata",
+      "ate": "e ela rola",
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-solidos-vista",
+      "id": "lata-rolando",
+      "x": 920.5,
+      "y": 546.5,
+      "escala": 0.35,
+      "de": "e ela rola",
+      "ate": "a lata lembra",
+      "seca": true,
+      "mover": [
+        {
+          "em": {
+            "fala": "e ela rola",
+            "offset": 0.0,
+            "vez": 1,
+            "fim": false
+          },
+          "x": 959.1710659886811,
+          "y": 535.3687305008623,
+          "duracao": 0.047,
+          "arco": 0,
+          "graus": 18
+        },
+        {
+          "em": {
+            "fala": "e ela rola",
+            "offset": 0.049,
+            "vez": 1,
+            "fim": false
+          },
+          "x": 1001.5815464319594,
+          "y": 531.5764750947551,
+          "duracao": 0.047,
+          "arco": 0,
+          "graus": 36
+        },
+        {
+          "em": {
+            "fala": "e ela rola",
+            "offset": 0.098,
+            "vez": 1,
+            "fim": false
+          },
+          "x": 1045.2805412827072,
+          "y": 535.9195794804884,
+          "duracao": 0.047,
+          "arco": 0,
+          "graus": 54
+        },
+        {
+          "em": {
+            "fala": "e ela rola",
+            "offset": 0.147,
+            "vez": 1,
+            "fim": false
+          },
+          "x": 1087.6910217259856,
+          "y": 548.3980436580623,
+          "duracao": 0.047,
+          "arco": 0,
+          "graus": 72
+        },
+        {
+          "em": {
+            "fala": "e ela rola",
+            "offset": 0.196,
+            "vez": 1,
+            "fim": false
+          },
+          "x": 1126.3620877146666,
+          "y": 568.2155219286666,
+          "duracao": 0.047,
+          "arco": 0,
+          "graus": 90
+        },
+        {
+          "em": {
+            "fala": "e ela rola",
+            "offset": 0.24500000000000002,
+            "vez": 1,
+            "fim": false
+          },
+          "x": 1159.208879142471,
+          "y": 593.8572747601477,
+          "duracao": 0.047,
+          "arco": 0,
+          "graus": 108
+        },
+        {
+          "em": {
+            "fala": "e ela rola",
+            "offset": 0.294,
+            "vez": 1,
+            "fim": false
+          },
+          "x": 1184.7166564772447,
+          "y": 623.238442046226,
+          "duracao": 0.047,
+          "arco": 0,
+          "graus": 126
+        },
+        {
+          "em": {
+            "fala": "e ela rola",
+            "offset": 0.34299999999999997,
+            "vez": 1,
+            "fim": false
+          },
+          "x": 1202.089074020178,
+          "y": 653.9081237397738,
+          "duracao": 0.047,
+          "arco": 0,
+          "graus": 144
+        },
+        {
+          "em": {
+            "fala": "e ela rola",
+            "offset": 0.392,
+            "vez": 1,
+            "fim": false
+          },
+          "x": 1211.3261317712709,
+          "y": 683.2892910258522,
+          "duracao": 0.047,
+          "arco": 0,
+          "graus": 162
+        },
+        {
+          "em": {
+            "fala": "e ela rola",
+            "offset": 0.441,
+            "vez": 1,
+            "fim": false
+          },
+          "x": 1213.2241754293332,
+          "y": 708.9310438573333,
+          "duracao": 0.047,
+          "arco": 0,
+          "graus": 180
+        },
+        {
+          "em": {
+            "fala": "e ela rola",
+            "offset": 0.49000000000000005,
+            "vez": 1,
+            "fim": false
+          },
+          "x": 1209.297944526519,
+          "y": 728.7485221279376,
+          "duracao": 0.047,
+          "arco": 0,
+          "graus": 198
+        },
+        {
+          "em": {
+            "fala": "e ela rola",
+            "offset": 0.5389999999999999,
+            "vez": 1,
+            "fim": false
+          },
+          "x": 1201.632299169107,
+          "y": 741.2269863055114,
+          "duracao": 0.047,
+          "arco": 0,
+          "graus": 216
+        },
+        {
+          "em": {
+            "fala": "e ela rola",
+            "offset": 0.588,
+            "vez": 1,
+            "fim": false
+          },
+          "x": 1192.678139404226,
+          "y": 745.5700906912448,
+          "duracao": 0.047,
+          "arco": 0,
+          "graus": 234
+        },
+        {
+          "em": {
+            "fala": "e ela rola",
+            "offset": 0.637,
+            "vez": 1,
+            "fim": false
+          },
+          "x": 1185.012494046814,
+          "y": 741.7778352851376,
+          "duracao": 0.047,
+          "arco": 0,
+          "graus": 252
+        },
+        {
+          "em": {
+            "fala": "e ela rola",
+            "offset": 0.6859999999999999,
+            "vez": 1,
+            "fim": false
+          },
+          "x": 1181.0862631439998,
+          "y": 730.6465657859999,
+          "duracao": 0.047,
+          "arco": 0,
+          "graus": 270
+        },
+        {
+          "em": {
+            "fala": "e ela rola",
+            "offset": 0.735,
+            "vez": 1,
+            "fim": false
+          },
+          "x": 1182.984306802062,
+          "y": 713.6910217259855,
+          "duracao": 0.047,
+          "arco": 0,
+          "graus": 288
+        },
+        {
+          "em": {
+            "fala": "e ela rola",
+            "offset": 0.784,
+            "vez": 1,
+            "fim": false
+          },
+          "x": 1192.2213645531547,
+          "y": 692.9960632113738,
+          "duracao": 0.047,
+          "arco": 0,
+          "graus": 306
+        },
+        {
+          "em": {
+            "fala": "e ela rola",
+            "offset": 0.833,
+            "vez": 1,
+            "fim": false
+          },
+          "x": 1209.593782096088,
+          "y": 671.0125902892927,
+          "duracao": 0.047,
+          "arco": 0,
+          "graus": 324
+        },
+        {
+          "em": {
+            "fala": "e ela rola",
+            "offset": 0.882,
+            "vez": 1,
+            "fim": false
+          },
+          "x": 1235.101559430862,
+          "y": 650.317631774681,
+          "duracao": 0.047,
+          "arco": 0,
+          "graus": 342
+        },
+        {
+          "em": {
+            "fala": "e ela rola",
+            "offset": 0.931,
+            "vez": 1,
+            "fim": false
+          },
+          "x": 1267.9483508586663,
+          "y": 633.3620877146666,
+          "duracao": 0.047,
+          "arco": 0,
+          "graus": 360
+        }
+      ]
+    },
+    {
+      "arte": "clube-detetive-solidos-lata",
+      "id": "comparar-lata",
+      "x": 423,
+      "y": 319,
+      "escala": 2.3,
+      "de": "a lata lembra",
+      "ate": "e a caixa quadradinha"
+    },
+    {
+      "arte": "clube-detetive-solidos-cilindro",
+      "id": "comparar-cilindro",
+      "x": 667,
+      "y": 319,
+      "escala": 2.3,
+      "de": "a lata lembra",
+      "ate": "e a caixa quadradinha"
+    },
+    {
+      "arte": "clube-detetive-solidos-chapeu",
+      "id": "comparar-chapeu",
+      "x": 1020,
+      "y": 319,
+      "escala": 2.3,
+      "de": "o chapéu de",
+      "ate": "e a caixa quadradinha"
+    },
+    {
+      "arte": "clube-detetive-solidos-cone",
+      "id": "comparar-cone",
+      "x": 1262,
+      "y": 319,
+      "escala": 2.3,
+      "de": "o chapéu de",
+      "ate": "e a caixa quadradinha"
+    },
+    {
+      "arte": "clube-detetive-solidos-nome-cilindro",
+      "id": "nome-cilindro",
+      "x": 478.0,
+      "y": 624,
+      "escala": 1,
+      "de": "a lata lembra",
+      "ate": "e a caixa quadradinha"
+    },
+    {
+      "arte": "clube-detetive-solidos-nome-cone",
+      "id": "nome-cone",
+      "x": 1101.0,
+      "y": 624,
+      "escala": 1,
+      "de": "lembra o cone",
+      "ate": "e a caixa quadradinha"
+    },
+    {
+      "arte": "clube-detetive-solidos-tampa",
+      "id": "tampa",
+      "x": 667,
+      "y": 319,
+      "escala": 2.3,
+      "de": "tem dois círculos",
+      "ate": "e a caixa quadradinha"
+    },
+    {
+      "arte": "clube-detetive-solidos-fundo",
+      "id": "fundo",
+      "x": 667,
+      "y": 319,
+      "escala": 2.3,
+      "de": {
+        "fala": "tem dois círculos",
+        "offset": 0.45,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": "e a caixa quadradinha"
+    },
+    {
+      "arte": "clube-detetive-solidos-base-cone",
+      "id": "base-cone",
+      "x": 1262,
+      "y": 319,
+      "escala": 2.3,
+      "de": "cone tem um",
+      "ate": "e a caixa quadradinha"
+    },
+    {
+      "arte": "clube-detetive-solidos-ponta",
+      "id": "ponta",
+      "x": 1262,
+      "y": 319,
+      "escala": 2.3,
+      "de": "uma ponta e",
+      "ate": "e a caixa quadradinha"
+    },
+    {
+      "arte": "clube-detetive-solidos-caixa",
+      "id": "pergunta",
+      "x": 555,
+      "y": 316,
+      "escala": 2.93,
+      "de": "e a caixa quadradinha",
+      "ate": "lembra um cubo"
+    },
+    {
+      "arte": "clube-detetive-solidos-cubo",
+      "id": "quadrado",
+      "x": 555,
+      "y": 316,
+      "escala": 2.93,
+      "de": "lembra um cubo",
+      "ate": "e o telhado"
+    },
+    {
+      "arte": "clube-detetive-solidos-nome-cubo",
+      "id": "nome-cubo",
+      "x": 543.0,
+      "y": 662,
+      "escala": 1,
+      "de": "lembra um cubo",
+      "ate": "e o telhado"
+    },
+    {
+      "arte": "clube-detetive-solidos-dado",
+      "id": "exemplo",
+      "x": 890,
+      "y": 330,
+      "escala": 2.47,
+      "de": "seis faces quadradas",
+      "ate": "agora olha"
+    },
+    {
+      "arte": "clube-detetive-solidos-bloco",
+      "id": "bloco",
+      "x": 972,
+      "y": 316,
+      "escala": 2.93,
+      "de": "agora olha",
+      "ate": "e o telhado"
+    },
+    {
+      "arte": "clube-detetive-solidos-nome-bloco",
+      "id": "nome-bloco",
+      "x": 921.0,
+      "y": 662,
+      "escala": 1,
+      "de": "um bloco retangular",
+      "ate": "e o telhado"
+    },
+    {
+      "arte": "clube-detetive-solidos-topo-grande",
+      "id": "topo-grande",
+      "x": 972,
+      "y": 316,
+      "escala": 2.93,
+      "de": "olhe a tampa",
+      "ate": "as faces dos"
+    },
+    {
+      "arte": "clube-detetive-solidos-baixo-grande",
+      "id": "baixo-grande",
+      "x": 972,
+      "y": 316,
+      "escala": 2.93,
+      "de": "e o fundo",
+      "ate": "as faces dos"
+    },
+    {
+      "arte": "clube-detetive-solidos-lado-grande",
+      "id": "lado-grande",
+      "x": 972,
+      "y": 316,
+      "escala": 2.93,
+      "de": "as faces dos",
+      "ate": "essas duas formas"
+    },
+    {
+      "arte": "clube-detetive-solidos-topo-pequeno",
+      "id": "topo-pequeno",
+      "x": 555,
+      "y": 316,
+      "escala": 2.93,
+      "de": "olhe a tampa",
+      "ate": "as faces dos"
+    },
+    {
+      "arte": "clube-detetive-solidos-baixo-pequeno",
+      "id": "baixo-pequeno",
+      "x": 555,
+      "y": 316,
+      "escala": 2.93,
+      "de": "e o fundo",
+      "ate": "as faces dos"
+    },
+    {
+      "arte": "clube-detetive-solidos-lado-pequeno",
+      "id": "lado-pequeno",
+      "x": 555,
+      "y": 316,
+      "escala": 2.93,
+      "de": "as faces dos",
+      "ate": "essas duas formas"
+    },
+    {
+      "arte": "clube-detetive-solidos-prismas",
+      "id": "prismas",
+      "x": 769.0,
+      "y": 201,
+      "escala": 1,
+      "de": "essas duas formas",
+      "ate": "e o telhado"
+    },
+    {
+      "arte": "clube-detetive-solidos-torre",
+      "id": "torre",
+      "x": 676,
+      "y": 422,
+      "escala": 3.54,
+      "de": "e o telhado",
+      "ate": "vamos olhar"
+    },
+    {
+      "arte": "clube-detetive-solidos-piramide",
+      "id": "telhado",
+      "x": 676,
+      "y": 188,
+      "escala": 3.54,
+      "de": "e o telhado",
+      "ate": "vamos olhar"
+    },
+    {
+      "arte": "clube-detetive-solidos-nome-piramide",
+      "id": "nome-piramide",
+      "x": 1008.0,
+      "y": 411,
+      "escala": 1,
+      "de": "parece uma pirâmide",
+      "ate": "vamos olhar"
+    },
+    {
+      "arte": "clube-detetive-solidos-vertice",
+      "id": "vertice",
+      "x": 676,
+      "y": 188,
+      "escala": 3.54,
+      "de": "lá no alto",
+      "ate": "vamos olhar"
+    },
+    {
+      "arte": "clube-detetive-solidos-vista",
+      "id": "vista-lata",
+      "x": 870,
+      "y": 275,
+      "escala": 1.35,
+      "de": "vamos olhar",
+      "ate": {
+        "fala": "o cilindro tem um",
+        "offset": 0.28,
+        "vez": 1,
+        "fim": false
+      }
+    },
+    {
+      "arte": "clube-detetive-solidos-lata",
+      "id": "lata-real",
+      "x": 462,
+      "y": 337,
+      "escala": 2.5,
+      "de": "vamos olhar",
+      "ate": {
+        "fala": "o cilindro tem um",
+        "offset": 0.28,
+        "vez": 1,
+        "fim": false
+      }
+    },
+    {
+      "arte": "clube-detetive-solidos-risco-0",
+      "id": "risco-0",
+      "x": 870,
+      "y": 275,
+      "escala": 1.35,
+      "de": {
+        "fala": "da tampa",
+        "offset": 0.16,
+        "vez": 1,
+        "fim": true
+      },
+      "ate": {
+        "fala": "o cilindro tem um",
+        "offset": 0.28,
+        "vez": 1,
+        "fim": false
+      },
+      "seca": true,
+      "junto": true
+    },
+    {
+      "arte": "clube-detetive-solidos-risco-1",
+      "id": "risco-1",
+      "x": 870,
+      "y": 275,
+      "escala": 1.35,
+      "de": {
+        "fala": "da tampa",
+        "offset": 0.258,
+        "vez": 1,
+        "fim": true
+      },
+      "ate": {
+        "fala": "o cilindro tem um",
+        "offset": 0.28,
+        "vez": 1,
+        "fim": false
+      },
+      "seca": true,
+      "junto": true
+    },
+    {
+      "arte": "clube-detetive-solidos-risco-2",
+      "id": "risco-2",
+      "x": 870,
+      "y": 275,
+      "escala": 1.35,
+      "de": {
+        "fala": "da tampa",
+        "offset": 0.356,
+        "vez": 1,
+        "fim": true
+      },
+      "ate": {
+        "fala": "o cilindro tem um",
+        "offset": 0.28,
+        "vez": 1,
+        "fim": false
+      },
+      "seca": true,
+      "junto": true
+    },
+    {
+      "arte": "clube-detetive-solidos-risco-3",
+      "id": "risco-3",
+      "x": 870,
+      "y": 275,
+      "escala": 1.35,
+      "de": {
+        "fala": "da tampa",
+        "offset": 0.45400000000000007,
+        "vez": 1,
+        "fim": true
+      },
+      "ate": {
+        "fala": "o cilindro tem um",
+        "offset": 0.28,
+        "vez": 1,
+        "fim": false
+      },
+      "seca": true,
+      "junto": true
+    },
+    {
+      "arte": "clube-detetive-solidos-risco-4",
+      "id": "risco-4",
+      "x": 870,
+      "y": 275,
+      "escala": 1.35,
+      "de": {
+        "fala": "da tampa",
+        "offset": 0.552,
+        "vez": 1,
+        "fim": true
+      },
+      "ate": {
+        "fala": "o cilindro tem um",
+        "offset": 0.28,
+        "vez": 1,
+        "fim": false
+      },
+      "seca": true,
+      "junto": true
+    },
+    {
+      "arte": "clube-detetive-solidos-risco-5",
+      "id": "risco-5",
+      "x": 870,
+      "y": 275,
+      "escala": 1.35,
+      "de": {
+        "fala": "da tampa",
+        "offset": 0.65,
+        "vez": 1,
+        "fim": true
+      },
+      "ate": {
+        "fala": "o cilindro tem um",
+        "offset": 0.28,
+        "vez": 1,
+        "fim": false
+      },
+      "seca": true,
+      "junto": true
+    },
+    {
+      "arte": "clube-detetive-solidos-risco-6",
+      "id": "risco-6",
+      "x": 870,
+      "y": 275,
+      "escala": 1.35,
+      "de": {
+        "fala": "da tampa",
+        "offset": 0.7480000000000001,
+        "vez": 1,
+        "fim": true
+      },
+      "ate": {
+        "fala": "o cilindro tem um",
+        "offset": 0.28,
+        "vez": 1,
+        "fim": false
+      },
+      "seca": true,
+      "junto": true
+    },
+    {
+      "arte": "clube-detetive-solidos-risco-7",
+      "id": "risco-7",
+      "x": 870,
+      "y": 275,
+      "escala": 1.35,
+      "de": {
+        "fala": "da tampa",
+        "offset": 0.8460000000000001,
+        "vez": 1,
+        "fim": true
+      },
+      "ate": {
+        "fala": "o cilindro tem um",
+        "offset": 0.28,
+        "vez": 1,
+        "fim": false
+      },
+      "seca": true,
+      "junto": true
+    },
+    {
+      "arte": "clube-detetive-solidos-risco-8",
+      "id": "risco-8",
+      "x": 870,
+      "y": 275,
+      "escala": 1.35,
+      "de": {
+        "fala": "da tampa",
+        "offset": 0.9440000000000001,
+        "vez": 1,
+        "fim": true
+      },
+      "ate": {
+        "fala": "o cilindro tem um",
+        "offset": 0.28,
+        "vez": 1,
+        "fim": false
+      },
+      "seca": true,
+      "junto": true
+    },
+    {
+      "arte": "clube-detetive-solidos-risco-9",
+      "id": "risco-9",
+      "x": 870,
+      "y": 275,
+      "escala": 1.35,
+      "de": {
+        "fala": "da tampa",
+        "offset": 1.042,
+        "vez": 1,
+        "fim": true
+      },
+      "ate": {
+        "fala": "o cilindro tem um",
+        "offset": 0.28,
+        "vez": 1,
+        "fim": false
+      },
+      "seca": true,
+      "junto": true
+    },
+    {
+      "arte": "clube-detetive-solidos-risco-10",
+      "id": "risco-10",
+      "x": 870,
+      "y": 275,
+      "escala": 1.35,
+      "de": {
+        "fala": "da tampa",
+        "offset": 1.14,
+        "vez": 1,
+        "fim": true
+      },
+      "ate": {
+        "fala": "o cilindro tem um",
+        "offset": 0.28,
+        "vez": 1,
+        "fim": false
+      },
+      "seca": true,
+      "junto": true
+    },
+    {
+      "arte": "clube-detetive-solidos-risco-11",
+      "id": "risco-11",
+      "x": 870,
+      "y": 275,
+      "escala": 1.35,
+      "de": {
+        "fala": "da tampa",
+        "offset": 1.238,
+        "vez": 1,
+        "fim": true
+      },
+      "ate": {
+        "fala": "o cilindro tem um",
+        "offset": 0.28,
+        "vez": 1,
+        "fim": false
+      },
+      "seca": true,
+      "junto": true
+    },
+    {
+      "arte": "clube-detetive-solidos-risco-12",
+      "id": "risco-12",
+      "x": 870,
+      "y": 275,
+      "escala": 1.35,
+      "de": {
+        "fala": "da tampa",
+        "offset": 1.336,
+        "vez": 1,
+        "fim": true
+      },
+      "ate": {
+        "fala": "o cilindro tem um",
+        "offset": 0.28,
+        "vez": 1,
+        "fim": false
+      },
+      "seca": true,
+      "junto": true
+    },
+    {
+      "arte": "clube-detetive-solidos-risco-13",
+      "id": "risco-13",
+      "x": 870,
+      "y": 275,
+      "escala": 1.35,
+      "de": {
+        "fala": "da tampa",
+        "offset": 1.434,
+        "vez": 1,
+        "fim": true
+      },
+      "ate": {
+        "fala": "o cilindro tem um",
+        "offset": 0.28,
+        "vez": 1,
+        "fim": false
+      },
+      "seca": true,
+      "junto": true
+    },
+    {
+      "arte": "clube-detetive-solidos-risco-14",
+      "id": "risco-14",
+      "x": 870,
+      "y": 275,
+      "escala": 1.35,
+      "de": {
+        "fala": "da tampa",
+        "offset": 1.532,
+        "vez": 1,
+        "fim": true
+      },
+      "ate": {
+        "fala": "o cilindro tem um",
+        "offset": 0.28,
+        "vez": 1,
+        "fim": false
+      },
+      "seca": true,
+      "junto": true
+    },
+    {
+      "arte": "clube-detetive-solidos-risco-15",
+      "id": "risco-15",
+      "x": 870,
+      "y": 275,
+      "escala": 1.35,
+      "de": {
+        "fala": "da tampa",
+        "offset": 1.63,
+        "vez": 1,
+        "fim": true
+      },
+      "ate": {
+        "fala": "o cilindro tem um",
+        "offset": 0.28,
+        "vez": 1,
+        "fim": false
+      },
+      "seca": true,
+      "junto": true
+    },
+    {
+      "arte": "clube-detetive-solidos-risco-16",
+      "id": "risco-16",
+      "x": 870,
+      "y": 275,
+      "escala": 1.35,
+      "de": {
+        "fala": "da tampa",
+        "offset": 1.728,
+        "vez": 1,
+        "fim": true
+      },
+      "ate": {
+        "fala": "o cilindro tem um",
+        "offset": 0.28,
+        "vez": 1,
+        "fim": false
+      },
+      "seca": true,
+      "junto": true
+    },
+    {
+      "arte": "clube-detetive-solidos-risco-17",
+      "id": "risco-17",
+      "x": 870,
+      "y": 275,
+      "escala": 1.35,
+      "de": {
+        "fala": "da tampa",
+        "offset": 1.826,
+        "vez": 1,
+        "fim": true
+      },
+      "ate": {
+        "fala": "o cilindro tem um",
+        "offset": 0.28,
+        "vez": 1,
+        "fim": false
+      },
+      "seca": true,
+      "junto": true
+    },
+    {
+      "arte": "clube-detetive-solidos-risco-18",
+      "id": "risco-18",
+      "x": 870,
+      "y": 275,
+      "escala": 1.35,
+      "de": {
+        "fala": "da tampa",
+        "offset": 1.924,
+        "vez": 1,
+        "fim": true
+      },
+      "ate": {
+        "fala": "o cilindro tem um",
+        "offset": 0.28,
+        "vez": 1,
+        "fim": false
+      },
+      "seca": true,
+      "junto": true
+    },
+    {
+      "arte": "clube-detetive-solidos-risco-19",
+      "id": "risco-19",
+      "x": 870,
+      "y": 275,
+      "escala": 1.35,
+      "de": {
+        "fala": "da tampa",
+        "offset": 2.0220000000000002,
+        "vez": 1,
+        "fim": true
+      },
+      "ate": {
+        "fala": "o cilindro tem um",
+        "offset": 0.28,
+        "vez": 1,
+        "fim": false
+      },
+      "seca": true,
+      "junto": true
+    },
+    {
+      "arte": "clube-detetive-solidos-risco-20",
+      "id": "risco-20",
+      "x": 870,
+      "y": 275,
+      "escala": 1.35,
+      "de": {
+        "fala": "da tampa",
+        "offset": 2.12,
+        "vez": 1,
+        "fim": true
+      },
+      "ate": {
+        "fala": "o cilindro tem um",
+        "offset": 0.28,
+        "vez": 1,
+        "fim": false
+      },
+      "seca": true,
+      "junto": true
+    },
+    {
+      "arte": "clube-detetive-solidos-risco-21",
+      "id": "risco-21",
+      "x": 870,
+      "y": 275,
+      "escala": 1.35,
+      "de": {
+        "fala": "da tampa",
+        "offset": 2.2180000000000004,
+        "vez": 1,
+        "fim": true
+      },
+      "ate": {
+        "fala": "o cilindro tem um",
+        "offset": 0.28,
+        "vez": 1,
+        "fim": false
+      },
+      "seca": true,
+      "junto": true
+    },
+    {
+      "arte": "clube-detetive-solidos-risco-22",
+      "id": "risco-22",
+      "x": 870,
+      "y": 275,
+      "escala": 1.35,
+      "de": {
+        "fala": "da tampa",
+        "offset": 2.3160000000000003,
+        "vez": 1,
+        "fim": true
+      },
+      "ate": {
+        "fala": "o cilindro tem um",
+        "offset": 0.28,
+        "vez": 1,
+        "fim": false
+      },
+      "seca": true,
+      "junto": true
+    },
+    {
+      "arte": "clube-detetive-solidos-risco-23",
+      "id": "risco-23",
+      "x": 870,
+      "y": 275,
+      "escala": 1.35,
+      "de": {
+        "fala": "da tampa",
+        "offset": 2.414,
+        "vez": 1,
+        "fim": true
+      },
+      "ate": {
+        "fala": "o cilindro tem um",
+        "offset": 0.28,
+        "vez": 1,
+        "fim": false
+      },
+      "seca": true,
+      "junto": true
+    },
+    {
+      "arte": "clube-detetive-dedo",
+      "id": "dedo",
+      "x": 1047,
+      "y": 287,
+      "escala": 1,
+      "de": {
+        "fala": "da tampa",
+        "offset": 0.03,
+        "vez": 1,
+        "fim": true
+      },
+      "ate": {
+        "fala": "o cilindro tem um",
+        "offset": 0.28,
+        "vez": 1,
+        "fim": false
+      },
+      "frente": true,
+      "junto": true,
+      "seca": true,
+      "mover": [
+        {
+          "em": {
+            "fala": "da tampa",
+            "offset": 0.08,
+            "vez": 1,
+            "fim": true
+          },
+          "x": 1102.1284566068368,
+          "y": 294.25779900042846,
+          "duracao": 0.096,
+          "arco": 0
+        },
+        {
+          "em": {
+            "fala": "da tampa",
+            "offset": 0.178,
+            "vez": 1,
+            "fim": true
+          },
+          "x": 1153.5,
+          "y": 315.53658899391456,
+          "duracao": 0.096,
+          "arco": 0
+        },
+        {
+          "em": {
+            "fala": "da tampa",
+            "offset": 0.276,
+            "vez": 1,
+            "fim": true
+          },
+          "x": 1197.6137443927346,
+          "y": 349.38625560726535,
+          "duracao": 0.096,
+          "arco": 0
+        },
+        {
+          "em": {
+            "fala": "da tampa",
+            "offset": 0.37400000000000005,
+            "vez": 1,
+            "fim": true
+          },
+          "x": 1231.4634110060854,
+          "y": 393.5,
+          "duracao": 0.096,
+          "arco": 0
+        },
+        {
+          "em": {
+            "fala": "da tampa",
+            "offset": 0.47200000000000003,
+            "vez": 1,
+            "fim": true
+          },
+          "x": 1252.7422009995717,
+          "y": 444.87154339316305,
+          "duracao": 0.096,
+          "arco": 0
+        },
+        {
+          "em": {
+            "fala": "da tampa",
+            "offset": 0.57,
+            "vez": 1,
+            "fim": true
+          },
+          "x": 1260.0,
+          "y": 500.0,
+          "duracao": 0.096,
+          "arco": 0
+        },
+        {
+          "em": {
+            "fala": "da tampa",
+            "offset": 0.668,
+            "vez": 1,
+            "fim": true
+          },
+          "x": 1252.7422009995717,
+          "y": 555.1284566068368,
+          "duracao": 0.096,
+          "arco": 0
+        },
+        {
+          "em": {
+            "fala": "da tampa",
+            "offset": 0.766,
+            "vez": 1,
+            "fim": true
+          },
+          "x": 1231.4634110060854,
+          "y": 606.5,
+          "duracao": 0.096,
+          "arco": 0
+        },
+        {
+          "em": {
+            "fala": "da tampa",
+            "offset": 0.864,
+            "vez": 1,
+            "fim": true
+          },
+          "x": 1197.6137443927346,
+          "y": 650.6137443927346,
+          "duracao": 0.096,
+          "arco": 0
+        },
+        {
+          "em": {
+            "fala": "da tampa",
+            "offset": 0.962,
+            "vez": 1,
+            "fim": true
+          },
+          "x": 1153.5,
+          "y": 684.4634110060854,
+          "duracao": 0.096,
+          "arco": 0
+        },
+        {
+          "em": {
+            "fala": "da tampa",
+            "offset": 1.06,
+            "vez": 1,
+            "fim": true
+          },
+          "x": 1102.128456606837,
+          "y": 705.7422009995715,
+          "duracao": 0.096,
+          "arco": 0
+        },
+        {
+          "em": {
+            "fala": "da tampa",
+            "offset": 1.1580000000000001,
+            "vez": 1,
+            "fim": true
+          },
+          "x": 1047.0,
+          "y": 713.0,
+          "duracao": 0.096,
+          "arco": 0
+        },
+        {
+          "em": {
+            "fala": "da tampa",
+            "offset": 1.2560000000000002,
+            "vez": 1,
+            "fim": true
+          },
+          "x": 991.871543393163,
+          "y": 705.7422009995715,
+          "duracao": 0.096,
+          "arco": 0
+        },
+        {
+          "em": {
+            "fala": "da tampa",
+            "offset": 1.354,
+            "vez": 1,
+            "fim": true
+          },
+          "x": 940.5,
+          "y": 684.4634110060855,
+          "duracao": 0.096,
+          "arco": 0
+        },
+        {
+          "em": {
+            "fala": "da tampa",
+            "offset": 1.4520000000000002,
+            "vez": 1,
+            "fim": true
+          },
+          "x": 896.3862556072654,
+          "y": 650.6137443927347,
+          "duracao": 0.096,
+          "arco": 0
+        },
+        {
+          "em": {
+            "fala": "da tampa",
+            "offset": 1.55,
+            "vez": 1,
+            "fim": true
+          },
+          "x": 862.5365889939146,
+          "y": 606.5000000000001,
+          "duracao": 0.096,
+          "arco": 0
+        },
+        {
+          "em": {
+            "fala": "da tampa",
+            "offset": 1.6480000000000001,
+            "vez": 1,
+            "fim": true
+          },
+          "x": 841.2577990004285,
+          "y": 555.1284566068368,
+          "duracao": 0.096,
+          "arco": 0
+        },
+        {
+          "em": {
+            "fala": "da tampa",
+            "offset": 1.7460000000000002,
+            "vez": 1,
+            "fim": true
+          },
+          "x": 834.0,
+          "y": 500.00000000000006,
+          "duracao": 0.096,
+          "arco": 0
+        },
+        {
+          "em": {
+            "fala": "da tampa",
+            "offset": 1.844,
+            "vez": 1,
+            "fim": true
+          },
+          "x": 841.2577990004285,
+          "y": 444.87154339316317,
+          "duracao": 0.096,
+          "arco": 0
+        },
+        {
+          "em": {
+            "fala": "da tampa",
+            "offset": 1.9420000000000002,
+            "vez": 1,
+            "fim": true
+          },
+          "x": 862.5365889939146,
+          "y": 393.5,
+          "duracao": 0.096,
+          "arco": 0
+        },
+        {
+          "em": {
+            "fala": "da tampa",
+            "offset": 2.04,
+            "vez": 1,
+            "fim": true
+          },
+          "x": 896.3862556072654,
+          "y": 349.3862556072654,
+          "duracao": 0.096,
+          "arco": 0
+        },
+        {
+          "em": {
+            "fala": "da tampa",
+            "offset": 2.1380000000000003,
+            "vez": 1,
+            "fim": true
+          },
+          "x": 940.4999999999999,
+          "y": 315.5365889939146,
+          "duracao": 0.096,
+          "arco": 0
+        },
+        {
+          "em": {
+            "fala": "da tampa",
+            "offset": 2.236,
+            "vez": 1,
+            "fim": true
+          },
+          "x": 991.8715433931629,
+          "y": 294.25779900042846,
+          "duracao": 0.096,
+          "arco": 0
+        },
+        {
+          "em": {
+            "fala": "da tampa",
+            "offset": 2.334,
+            "vez": 1,
+            "fim": true
+          },
+          "x": 1047.0,
+          "y": 287.0,
+          "duracao": 0.096,
+          "arco": 0
+        }
+      ]
+    },
+    {
+      "arte": "clube-detetive-solidos-cilindro",
+      "id": "final",
+      "x": 730,
+      "y": 238,
+      "escala": 4.6,
+      "de": {
+        "fala": "o cilindro tem um",
+        "offset": 0.28,
+        "vez": 1,
+        "fim": false
+      }
+    },
+    {
+      "arte": "clube-detetive-solidos-tampa",
+      "id": "alto",
+      "x": 730,
+      "y": 238,
+      "escala": 4.6,
+      "de": "círculo em cima"
+    },
+    {
+      "arte": "clube-detetive-solidos-fundo",
+      "id": "baixo",
+      "x": 730,
+      "y": 238,
+      "escala": 4.6,
+      "de": "e outro embaixo"
+    }
+  ],
+  "camera": [
+    {
+      "alvo": "helena",
+      "plano": "medio-da-professora",
+      "zoom": 2.22,
+      "centroX": 951,
+      "centroY": 307,
+      "entradaS": 0,
+      "saidaS": 0,
+      "ate": "ela trouxe",
+      "compor": [
+        {
+          "ids": ["helena"],
+          "dx": 722,
+          "dy": -66,
+          "escala": 1
+        }
+      ]
+    },
+    {
+      "alvo": "pista",
+      "plano": "detalhe",
+      "zoom": 1.35,
+      "centroX": 960,
+      "centroY": 538,
+      "entradaS": 0,
+      "saidaS": 0,
+      "de": {
+        "fala": "a caixa olhe",
+        "offset": 0.29,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": "esses objetos",
+      "compor": [
+        {
+          "ids": ["helena", "debinha-crianca", "zappy"],
+          "ocultar": true,
+          "firme": true
+        }
+      ]
+    },
+    {
+      "alvo": "pista-lata",
+      "plano": "detalhe",
+      "zoom": 1.35,
+      "centroX": 960,
+      "centroY": 538,
+      "entradaS": 0,
+      "saidaS": 0,
+      "de": "a lata em pé",
+      "ate": "a lata lembra",
+      "compor": [
+        {
+          "ids": ["helena", "debinha-crianca", "zappy"],
+          "ocultar": true,
+          "firme": true
+        }
+      ]
+    },
+    {
+      "alvo": "comparar-cilindro",
+      "plano": "comparacao",
+      "zoom": 1.34,
+      "centroX": 960,
+      "centroY": 525,
+      "entradaS": 0,
+      "saidaS": 0,
+      "de": "a lata lembra",
+      "ate": "e a caixa quadradinha",
+      "compor": [
+        {
+          "ids": ["helena", "debinha-crianca", "zappy"],
+          "ocultar": true,
+          "firme": true
+        }
+      ]
+    },
+    {
+      "alvo": "bloco",
+      "plano": "comparacao",
+      "zoom": 1.38,
+      "centroX": 960,
+      "centroY": 521,
+      "entradaS": 0,
+      "saidaS": 0,
+      "de": "olhe a tampa",
+      "ate": "e o telhado",
+      "compor": [
+        {
+          "ids": ["helena", "debinha-crianca", "zappy"],
+          "ocultar": true,
+          "firme": true
+        }
+      ]
+    }
+  ],
+  "gestos": [
+    {
+      "ator": "debinha-crianca",
+      "em": "qual deles desce",
+      "pose": "pensar",
+      "segundos": 5.55,
+      "junto": true
+    },
+    {
+      "ator": "helena",
+      "em": "mesmo se você",
+      "pose": "escuta",
+      "segundos": 5.33,
+      "junto": true
+    },
+    {
+      "ator": "debinha-crianca",
+      "em": "tem algum",
+      "pose": "e-agora",
+      "segundos": 2.1
+    },
+    {
+      "ator": "debinha-crianca",
+      "em": "com o dedo",
+      "pose": "apresentar",
+      "segundos": 5.09,
+      "alvo": "vista-lata",
+      "junto": true
+    }
+  ],
+  "situacoes": [
+    {
+      "acao": "Prever o que acontece na rampa.",
+      "ilustracao": "teste"
+    },
+    {
+      "acao": "Observar a rotação da bola.",
+      "ilustracao": "girando"
+    },
+    {
+      "acao": "A caixa mantém uma face apoiada.",
+      "ilustracao": "escorrega"
+    },
+    {
+      "acao": "Comparar duas posições da mesma lata.",
+      "ilustracao": "lata-rolando"
+    },
+    {
+      "acao": "Procurar as bases.",
+      "ilustracao": "comparar-cilindro"
+    },
+    {
+      "acao": "Reconhecer um cubo.",
+      "ilustracao": "quadrado"
+    },
+    {
+      "acao": "Descobrir o que as caixas têm em comum.",
+      "ilustracao": "prismas"
+    },
+    {
+      "acao": "Ver a pirâmide na torre.",
+      "ilustracao": "telhado"
+    },
+    {
+      "acao": "Traçar um círculo com a Debinha.",
+      "ilustracao": "dedo"
+    }
+  ],
+  "dialogos": [
+    {
+      "ator": "zappy",
+      "fala": "E a caixa quadradinha igual em todos os lados?",
+      "tomada": "fala-zappy-exp-mat-25",
+      "retiming": [
+        [0, 0],
+        [0.19, 0.23],
+        [0.22, 0.31],
+        [0.53, 0.35],
+        [0.63, 0.59],
+        [0.69, 0.64],
+        [1.78, 1.78],
+        [2.42, 2.33],
+        [2.6, 2.42],
+        [2.86, 2.86]
+      ]
+    }
+  ],
+  "som": {
+    "ambiente": "jardim",
+    "volume": 0.38,
+    "efeitos": []
+  },
+  "tratamentoVoz": {
+    "sha256": "9d93dd0493e1af2e7af27c6396b4745abc63f5cd0a8a7171118cdcec9ef1fa88",
+    "tempos": [
+      [0, 0],
+      [0.26, 0.055],
+      [0.43, 0.43],
+      [13.61, 13.61],
+      [13.64, 14.16],
+      [13.67, 14.39],
+      [14.69, 14.41],
+      [14.89, 15.08],
+      [14.96, 15.49],
+      [15.11, 15.56],
+      [15.61, 15.61],
+      [39.23, 39.23],
+      [39.48, 39.7],
+      [40.12, 40.12],
+      [47.62, 47.66],
+      [47.65, 48.1],
+      [48.13, 48.13],
+      [54.4, 54.4],
+      [54.82, 55.26],
+      [54.85, 55.4],
+      [54.88, 55.54],
+      [55.59, 55.59],
+      [58.35, 58.35],
+      [69.31, 69.31],
+      [70.03, 69.83],
+      [70.1, 70.1],
+      [85.44, 85.44],
+      [86.11, 85.81],
+      [86.2, 86.08],
+      [86.54, 86.54]
+    ]
+  }
+}

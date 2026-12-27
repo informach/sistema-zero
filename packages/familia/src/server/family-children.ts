@@ -1,13 +1,12 @@
-import { ParentChildBandsSchema } from '@sistemazero/core/family-identity/parent-dashboard'
 import type { SessionUser } from '@sistemazero/member-shell/lib/types'
 import {
   guardianAttention,
   parentDirectoryGroups,
 } from '@/app/(app)/minha-familia/parent-directory-presentation'
 import { canViewParentArea } from '@/lib/parent-view-session'
+import { readChildBands } from '@/server/child-bands'
 import { listChildAvatarsReadonly } from '@/server/members'
 import { readParentLearnerDirectory } from '@/server/parent-learner-directory'
-import { shell } from '@/server/shell-context'
 
 export type FamilyChildProfile = {
   id: string
@@ -98,15 +97,7 @@ export async function readFrameChildren(
   // de progresso de cada criança outra vez a cada atualização do contador.
   if (!includeBands)
     return { temCrianca: true, criancas: children.map((child) => ({ ...child, band: null })) }
-  const bands = await shell.members
-    .getChildBandsReadonly(children.map((child) => child.id))
-    .then((response) =>
-      response.status === 200 ? ParentChildBandsSchema.safeParse(response.body) : null,
-    )
-    .catch(() => null)
-  const byId = new Map(
-    bands?.success ? bands.data.bands.map((fact) => [fact.profileId.toLowerCase(), fact.band]) : [],
-  )
+  const byId = await readChildBands(...children.map((child) => child.id))
   return {
     temCrianca: true,
     criancas: children.map((child) => ({

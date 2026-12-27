@@ -79,3 +79,37 @@ test('um valor de porta inválido não pode mudar o destino da sonda', async () 
   }
   expect(calls).toBe(0)
 })
+
+test('a réplica prepara a área correta e as chaves uma só vez, mesmo sob concorrência', async () => {
+  for (const area of ['kids', 'familia'] as const) {
+    const calls: string[] = []
+    const warm = createLoginWarmup(
+      area,
+      staging('3007'),
+      async () => new Response('login'),
+      async (target) => {
+        calls.push(target)
+      },
+      async () => {
+        calls.push('jwks')
+      },
+    )
+    if (!warm) throw new Error('Esperada a sonda de staging')
+    await Promise.all([warm(), warm(), warm()])
+    await warm()
+    expect(calls.sort()).toEqual([area, 'jwks'].sort())
+  }
+})
+
+test('falhas do carregador e do JWKS não bloqueiam a saúde nem disparam tentativas extras', async () => {
+  let n = 0
+  const fail = async () => {
+    n++
+    throw new Error('indisponível')
+  }
+  const warm = createLoginWarmup('kids', staging('3008'), async () => new Response(), fail, fail)
+  if (!warm) throw new Error('Esperada a sonda')
+  await warm()
+  await warm()
+  expect(n).toBe(2)
+})

@@ -67,6 +67,9 @@ jobs:
           HELPDESK_SERVICE_ID: ${{ vars.RAILWAY_HELPDESK_SERVICE_ID }}
           HELPDESK_APP_SERVICE_ID: ${{ vars.RAILWAY_HELPDESK_APP_SERVICE_ID }}
           LIVE_RECORDER_SERVICE_ID: ${{ vars.RAILWAY_LIVE_RECORDER_SERVICE_ID }}
+          # MP-60: o serviço de salas só entra na lista fechada com o id da produção já provisionado;
+          # vazio, o nome `multiplayer` é recusado na onda.
+          MULTIPLAYER_SERVICE_ID: ${{ vars.RAILWAY_PRODUCTION_MULTIPLAYER_SERVICE_ID }}
           EXPECTED_SHA: ${{ github.event.inputs.expected_sha }}
           SELECTED_SERVICES: ${{ github.event.inputs.services }}
           INITIALIZE_RECORDER: ${{ github.event.inputs.initialize_recorder }}

@@ -5,10 +5,10 @@ import { sessionFetch as fetch } from '@sistemazero/member-shell/lib/session-fet
 import type { EditableStudioProject, Project, StudioProjectPlayerProps } from '@sistemazero/studio'
 import { describeProjectControls, type InternalPadMode } from '@sistemazero/studio/controls'
 import { BrandLogo } from '@sistemazero/ui/brand-logo'
+import { Botao, Voltar } from '@sistemazero/ui/kids'
 import {
   AlertCircle,
   Archive,
-  ArrowLeft,
   ArrowUpRight,
   Gamepad2,
   Keyboard,
@@ -527,24 +527,20 @@ function PublicPlayerForProject({
     />
   ) : local ? (
     <header className="relative z-10 flex shrink-0 items-center justify-between gap-3 px-4 py-2 sm:px-6 sm:py-3">
-      <button type="button" onClick={onBack} className={LOCAL_BUTTON}>
-        <ArrowLeft className="size-6" strokeWidth={3} aria-hidden />
-        Voltar
-      </button>
+      <Voltar como="button" rotulo="Voltar" onClick={onBack} />
       {status === 'ready' ? (
-        <button type="button" onClick={handleRestart} className={LOCAL_BUTTON}>
-          <RotateCcw className="size-6" strokeWidth={3} aria-hidden />
+        <Botao papel="denovo" emPeNoCelular onClick={handleRestart}>
           Jogar de novo
-        </button>
+        </Botao>
       ) : null}
     </header>
   ) : (
     <header
-      className={`relative z-10 flex shrink-0 items-center justify-between gap-3 px-4 ${
+      className={`relative z-10 flex shrink-0 flex-wrap items-center justify-between gap-x-3 gap-y-1 px-3 ${
         rotated ? 'py-0' : 'py-2 sm:px-6 sm:py-3'
       }`}
     >
-      <div className="flex min-w-0 items-center gap-2.5">
+      <div className="flex min-w-0 flex-1 basis-44 items-center gap-2.5">
         {/* Mascote sai quando a altura está disputada: console ou palco girado */}
         {!gamepadVisible && !rotated && (
           <KidsMascot expression="celebrating" className="size-9 shrink-0 kid-float" />
@@ -559,7 +555,7 @@ function PublicPlayerForProject({
           />
         ) : null}
       </div>
-      <div className="flex shrink-0 items-center gap-2">
+      <div className="flex min-w-0 max-w-full flex-wrap items-center justify-end gap-2">
         {salaDoJogo ? (
           <a
             href={salaDoJogo}
@@ -570,10 +566,13 @@ function PublicPlayerForProject({
             Jogar junto
           </a>
         ) : null}
-        <p className="text-muted-foreground text-xs sm:text-sm">
+        <p
+          className="flex min-w-0 max-w-full items-center gap-1 whitespace-nowrap text-muted-foreground text-xs sm:text-sm"
+          title={author ?? undefined}
+        >
           {author ? (
             <>
-              feito por <span className="font-bold text-foreground">{author}</span> ·{' '}
+              feito por <span className="max-w-32 truncate font-bold text-foreground">{author}</span> ·
             </>
           ) : (
             'feito no '
@@ -757,9 +756,6 @@ function PublicPlayerForProject({
     </main>
   )
 }
-
-const LOCAL_BUTTON =
-  'inline-flex min-h-14 items-center gap-2 rounded-2xl border-2 border-border bg-card px-5 font-extrabold text-foreground text-lg [font-family:var(--font-display)] focus-visible:outline-3 focus-visible:outline-ring'
 
 const ADULT_BUTTON =
   'inline-flex min-h-12 items-center gap-2 rounded-xl px-4 font-bold text-[17px] focus-visible:outline-3 focus-visible:outline-(--sz-community-action-light) focus-visible:outline-offset-2'

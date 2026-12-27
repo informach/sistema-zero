@@ -74,6 +74,7 @@ describe('a agenda das oficinas', () => {
             ? 'Nenhuma oficina por enquanto'
             : 'Sua próxima oficina vai aparecer aqui'
       await screen.findByText(titulo)
+      expect(ha('Como você quer participar?')).toBe(false)
       // No recado, e não a seta do alto, que também leva ao Início.
       const caminho = screen
         .getAllByRole('link', { name: crianca ? /para o Início/ : 'Ver meus recados' })

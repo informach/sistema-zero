@@ -45,6 +45,11 @@ test('production has one deliberate owner and source checks precede provider set
   expect(workflow.on.workflow_dispatch).toMatchObject({
     inputs: { initialize_recorder: { type: 'boolean', default: false, required: false } },
   })
+  // MP-60: o id do Multiplayer da produção é a variável própria, nunca a da staging.
+  expect(job.steps[deploy]!.env?.MULTIPLAYER_SERVICE_ID).toBe(
+    // biome-ignore lint/suspicious/noTemplateCurlyInString: Literal GitHub expression in YAML.
+    '${{ vars.RAILWAY_PRODUCTION_MULTIPLAYER_SERVICE_ID }}',
+  )
 })
 
 test('push-main IaC cannot mutate or enable native deployment behind the canonical owner', () => {

@@ -1,0 +1,1549 @@
+{
+  "versao": 1,
+  "cenario": "clube-sala",
+  "esperaViva": true,
+  "atores": [
+    {
+      "id": "helena",
+      "x": 229,
+      "y": 147,
+      "escala": 1.14
+    },
+    {
+      "id": "dede-crianca",
+      "x": 1664,
+      "y": 186,
+      "escala": 1.08,
+      "de": "o dedé desmontou"
+    }
+  ],
+  "pecas": [
+    {
+      "arte": "clube-detetive-solidos-dado",
+      "id": "rever-dado",
+      "x": 553,
+      "y": 357,
+      "escala": 3.15,
+      "de": "ele parece",
+      "ate": "a bola que"
+    },
+    {
+      "arte": "clube-detetive-solidos-cubo",
+      "id": "rever-cubo",
+      "x": 1011,
+      "y": 357,
+      "escala": 3.15,
+      "de": "ele parece",
+      "ate": "a bola que"
+    },
+    {
+      "arte": "clube-detetive-solidos-bola",
+      "id": "rever-bola",
+      "x": 553,
+      "y": 357,
+      "escala": 3.15,
+      "de": "a bola que",
+      "ate": "o dedé desmontou"
+    },
+    {
+      "arte": "clube-detetive-solidos-esfera",
+      "id": "rever-esfera",
+      "x": 1011,
+      "y": 357,
+      "escala": 3.15,
+      "de": "a bola que",
+      "ate": "o dedé desmontou"
+    },
+    {
+      "arte": "clube-detetive-solidos-mesa",
+      "id": "mesa",
+      "x": 635,
+      "y": 297,
+      "escala": 1,
+      "de": {
+        "fala": "vamos contar",
+        "offset": 0.28,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": "é a planificação",
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-solidos-dobra-0",
+      "id": "cruz",
+      "x": 695,
+      "y": 329,
+      "escala": 1,
+      "de": "o dedé desmontou",
+      "ate": "são as seis"
+    },
+    {
+      "arte": "clube-detetive-solidos-numero-0",
+      "id": "numero-0",
+      "x": 701,
+      "y": 475,
+      "escala": 1,
+      "de": "um dois",
+      "ate": "são as seis"
+    },
+    {
+      "arte": "clube-detetive-solidos-numero-1",
+      "id": "numero-1",
+      "x": 831,
+      "y": 475,
+      "escala": 1,
+      "de": "dois três",
+      "ate": "são as seis"
+    },
+    {
+      "arte": "clube-detetive-solidos-numero-2",
+      "id": "numero-2",
+      "x": 961,
+      "y": 475,
+      "escala": 1,
+      "de": "três quatro",
+      "ate": "são as seis"
+    },
+    {
+      "arte": "clube-detetive-solidos-numero-3",
+      "id": "numero-3",
+      "x": 1091,
+      "y": 475,
+      "escala": 1,
+      "de": "quatro mais",
+      "ate": "são as seis"
+    },
+    {
+      "arte": "clube-detetive-solidos-numero-4",
+      "id": "numero-4",
+      "x": 831,
+      "y": 345,
+      "escala": 1,
+      "de": "cinco e outro",
+      "ate": "são as seis"
+    },
+    {
+      "arte": "clube-detetive-solidos-numero-5",
+      "id": "numero-5",
+      "x": 831,
+      "y": 605,
+      "escala": 1,
+      "de": "seis são",
+      "ate": "são as seis"
+    },
+    {
+      "arte": "clube-detetive-solidos-dobra-0",
+      "id": "fecha-0",
+      "x": 695,
+      "y": 329,
+      "escala": 1,
+      "de": {
+        "fala": "são as seis",
+        "offset": 0.0,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": {
+        "fala": "são as seis",
+        "offset": 0.085,
+        "vez": 1,
+        "fim": false
+      },
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-solidos-dobra-16",
+      "id": "abre-0",
+      "x": 695,
+      "y": 329,
+      "escala": 1,
+      "de": {
+        "fala": "a caixa aberta",
+        "offset": 0.0,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": {
+        "fala": "a caixa aberta",
+        "offset": 0.085,
+        "vez": 1,
+        "fim": false
+      },
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-solidos-dobra-1",
+      "id": "fecha-1",
+      "x": 695,
+      "y": 329,
+      "escala": 1,
+      "de": {
+        "fala": "são as seis",
+        "offset": 0.085,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": {
+        "fala": "são as seis",
+        "offset": 0.17,
+        "vez": 1,
+        "fim": false
+      },
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-solidos-dobra-15",
+      "id": "abre-1",
+      "x": 695,
+      "y": 329,
+      "escala": 1,
+      "de": {
+        "fala": "a caixa aberta",
+        "offset": 0.085,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": {
+        "fala": "a caixa aberta",
+        "offset": 0.17,
+        "vez": 1,
+        "fim": false
+      },
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-solidos-dobra-2",
+      "id": "fecha-2",
+      "x": 695,
+      "y": 329,
+      "escala": 1,
+      "de": {
+        "fala": "são as seis",
+        "offset": 0.17,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": {
+        "fala": "são as seis",
+        "offset": 0.255,
+        "vez": 1,
+        "fim": false
+      },
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-solidos-dobra-14",
+      "id": "abre-2",
+      "x": 695,
+      "y": 329,
+      "escala": 1,
+      "de": {
+        "fala": "a caixa aberta",
+        "offset": 0.17,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": {
+        "fala": "a caixa aberta",
+        "offset": 0.255,
+        "vez": 1,
+        "fim": false
+      },
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-solidos-dobra-3",
+      "id": "fecha-3",
+      "x": 695,
+      "y": 329,
+      "escala": 1,
+      "de": {
+        "fala": "são as seis",
+        "offset": 0.255,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": {
+        "fala": "são as seis",
+        "offset": 0.34,
+        "vez": 1,
+        "fim": false
+      },
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-solidos-dobra-13",
+      "id": "abre-3",
+      "x": 695,
+      "y": 329,
+      "escala": 1,
+      "de": {
+        "fala": "a caixa aberta",
+        "offset": 0.255,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": {
+        "fala": "a caixa aberta",
+        "offset": 0.34,
+        "vez": 1,
+        "fim": false
+      },
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-solidos-dobra-4",
+      "id": "fecha-4",
+      "x": 695,
+      "y": 329,
+      "escala": 1,
+      "de": {
+        "fala": "são as seis",
+        "offset": 0.34,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": {
+        "fala": "são as seis",
+        "offset": 0.42500000000000004,
+        "vez": 1,
+        "fim": false
+      },
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-solidos-dobra-12",
+      "id": "abre-4",
+      "x": 695,
+      "y": 329,
+      "escala": 1,
+      "de": {
+        "fala": "a caixa aberta",
+        "offset": 0.34,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": {
+        "fala": "a caixa aberta",
+        "offset": 0.42500000000000004,
+        "vez": 1,
+        "fim": false
+      },
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-solidos-dobra-5",
+      "id": "fecha-5",
+      "x": 695,
+      "y": 329,
+      "escala": 1,
+      "de": {
+        "fala": "são as seis",
+        "offset": 0.42500000000000004,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": {
+        "fala": "são as seis",
+        "offset": 0.51,
+        "vez": 1,
+        "fim": false
+      },
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-solidos-dobra-11",
+      "id": "abre-5",
+      "x": 695,
+      "y": 329,
+      "escala": 1,
+      "de": {
+        "fala": "a caixa aberta",
+        "offset": 0.42500000000000004,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": {
+        "fala": "a caixa aberta",
+        "offset": 0.51,
+        "vez": 1,
+        "fim": false
+      },
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-solidos-dobra-6",
+      "id": "fecha-6",
+      "x": 695,
+      "y": 329,
+      "escala": 1,
+      "de": {
+        "fala": "são as seis",
+        "offset": 0.51,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": {
+        "fala": "são as seis",
+        "offset": 0.5950000000000001,
+        "vez": 1,
+        "fim": false
+      },
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-solidos-dobra-10",
+      "id": "abre-6",
+      "x": 695,
+      "y": 329,
+      "escala": 1,
+      "de": {
+        "fala": "a caixa aberta",
+        "offset": 0.51,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": {
+        "fala": "a caixa aberta",
+        "offset": 0.5950000000000001,
+        "vez": 1,
+        "fim": false
+      },
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-solidos-dobra-7",
+      "id": "fecha-7",
+      "x": 695,
+      "y": 329,
+      "escala": 1,
+      "de": {
+        "fala": "são as seis",
+        "offset": 0.5950000000000001,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": {
+        "fala": "são as seis",
+        "offset": 0.68,
+        "vez": 1,
+        "fim": false
+      },
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-solidos-dobra-9",
+      "id": "abre-7",
+      "x": 695,
+      "y": 329,
+      "escala": 1,
+      "de": {
+        "fala": "a caixa aberta",
+        "offset": 0.5950000000000001,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": {
+        "fala": "a caixa aberta",
+        "offset": 0.68,
+        "vez": 1,
+        "fim": false
+      },
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-solidos-dobra-8",
+      "id": "fecha-8",
+      "x": 695,
+      "y": 329,
+      "escala": 1,
+      "de": {
+        "fala": "são as seis",
+        "offset": 0.68,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": {
+        "fala": "são as seis",
+        "offset": 0.765,
+        "vez": 1,
+        "fim": false
+      },
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-solidos-dobra-8",
+      "id": "abre-8",
+      "x": 695,
+      "y": 329,
+      "escala": 1,
+      "de": {
+        "fala": "a caixa aberta",
+        "offset": 0.68,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": {
+        "fala": "a caixa aberta",
+        "offset": 0.765,
+        "vez": 1,
+        "fim": false
+      },
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-solidos-dobra-9",
+      "id": "fecha-9",
+      "x": 695,
+      "y": 329,
+      "escala": 1,
+      "de": {
+        "fala": "são as seis",
+        "offset": 0.765,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": {
+        "fala": "são as seis",
+        "offset": 0.8500000000000001,
+        "vez": 1,
+        "fim": false
+      },
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-solidos-dobra-7",
+      "id": "abre-9",
+      "x": 695,
+      "y": 329,
+      "escala": 1,
+      "de": {
+        "fala": "a caixa aberta",
+        "offset": 0.765,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": {
+        "fala": "a caixa aberta",
+        "offset": 0.8500000000000001,
+        "vez": 1,
+        "fim": false
+      },
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-solidos-dobra-10",
+      "id": "fecha-10",
+      "x": 695,
+      "y": 329,
+      "escala": 1,
+      "de": {
+        "fala": "são as seis",
+        "offset": 0.8500000000000001,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": {
+        "fala": "são as seis",
+        "offset": 0.935,
+        "vez": 1,
+        "fim": false
+      },
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-solidos-dobra-6",
+      "id": "abre-10",
+      "x": 695,
+      "y": 329,
+      "escala": 1,
+      "de": {
+        "fala": "a caixa aberta",
+        "offset": 0.8500000000000001,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": {
+        "fala": "a caixa aberta",
+        "offset": 0.935,
+        "vez": 1,
+        "fim": false
+      },
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-solidos-dobra-11",
+      "id": "fecha-11",
+      "x": 695,
+      "y": 329,
+      "escala": 1,
+      "de": {
+        "fala": "são as seis",
+        "offset": 0.935,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": {
+        "fala": "são as seis",
+        "offset": 1.02,
+        "vez": 1,
+        "fim": false
+      },
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-solidos-dobra-5",
+      "id": "abre-11",
+      "x": 695,
+      "y": 329,
+      "escala": 1,
+      "de": {
+        "fala": "a caixa aberta",
+        "offset": 0.935,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": {
+        "fala": "a caixa aberta",
+        "offset": 1.02,
+        "vez": 1,
+        "fim": false
+      },
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-solidos-dobra-12",
+      "id": "fecha-12",
+      "x": 695,
+      "y": 329,
+      "escala": 1,
+      "de": {
+        "fala": "são as seis",
+        "offset": 1.02,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": {
+        "fala": "são as seis",
+        "offset": 1.105,
+        "vez": 1,
+        "fim": false
+      },
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-solidos-dobra-4",
+      "id": "abre-12",
+      "x": 695,
+      "y": 329,
+      "escala": 1,
+      "de": {
+        "fala": "a caixa aberta",
+        "offset": 1.02,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": {
+        "fala": "a caixa aberta",
+        "offset": 1.105,
+        "vez": 1,
+        "fim": false
+      },
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-solidos-dobra-13",
+      "id": "fecha-13",
+      "x": 695,
+      "y": 329,
+      "escala": 1,
+      "de": {
+        "fala": "são as seis",
+        "offset": 1.105,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": {
+        "fala": "são as seis",
+        "offset": 1.1900000000000002,
+        "vez": 1,
+        "fim": false
+      },
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-solidos-dobra-3",
+      "id": "abre-13",
+      "x": 695,
+      "y": 329,
+      "escala": 1,
+      "de": {
+        "fala": "a caixa aberta",
+        "offset": 1.105,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": {
+        "fala": "a caixa aberta",
+        "offset": 1.1900000000000002,
+        "vez": 1,
+        "fim": false
+      },
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-solidos-dobra-14",
+      "id": "fecha-14",
+      "x": 695,
+      "y": 329,
+      "escala": 1,
+      "de": {
+        "fala": "são as seis",
+        "offset": 1.1900000000000002,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": {
+        "fala": "são as seis",
+        "offset": 1.2750000000000001,
+        "vez": 1,
+        "fim": false
+      },
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-solidos-dobra-2",
+      "id": "abre-14",
+      "x": 695,
+      "y": 329,
+      "escala": 1,
+      "de": {
+        "fala": "a caixa aberta",
+        "offset": 1.1900000000000002,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": {
+        "fala": "a caixa aberta",
+        "offset": 1.2750000000000001,
+        "vez": 1,
+        "fim": false
+      },
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-solidos-dobra-15",
+      "id": "fecha-15",
+      "x": 695,
+      "y": 329,
+      "escala": 1,
+      "de": {
+        "fala": "são as seis",
+        "offset": 1.2750000000000001,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": {
+        "fala": "são as seis",
+        "offset": 1.36,
+        "vez": 1,
+        "fim": false
+      },
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-solidos-dobra-1",
+      "id": "abre-15",
+      "x": 695,
+      "y": 329,
+      "escala": 1,
+      "de": {
+        "fala": "a caixa aberta",
+        "offset": 1.2750000000000001,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": {
+        "fala": "a caixa aberta",
+        "offset": 1.36,
+        "vez": 1,
+        "fim": false
+      },
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-solidos-dobra-16",
+      "id": "fecha-16",
+      "x": 695,
+      "y": 329,
+      "escala": 1,
+      "de": {
+        "fala": "são as seis",
+        "offset": 1.36,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": "a caixa aberta",
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-solidos-dobra-0",
+      "id": "abre-16",
+      "x": 695,
+      "y": 329,
+      "escala": 1,
+      "de": {
+        "fala": "a caixa aberta",
+        "offset": 1.36,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": "e se a gente",
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-solidos-definicao",
+      "id": "definicao",
+      "x": 700.0,
+      "y": 203,
+      "escala": 1,
+      "de": {
+        "fala": "é a planificação",
+        "offset": 0.12,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": "e se a gente"
+    },
+    {
+      "arte": "clube-detetive-solidos-piramide",
+      "id": "forma-pir",
+      "x": 528,
+      "y": 316,
+      "escala": 3.68,
+      "de": "e se a gente",
+      "ate": "agora o cilindro"
+    },
+    {
+      "arte": "clube-detetive-solidos-papel-pir",
+      "id": "papel-pir",
+      "x": 1030,
+      "y": 311,
+      "escala": 3.76,
+      "de": "no meio",
+      "ate": "agora o cilindro"
+    },
+    {
+      "arte": "clube-detetive-solidos-identifica-pir",
+      "id": "identifica-pir",
+      "x": 505.5,
+      "y": 699,
+      "escala": 1,
+      "de": "e se a gente",
+      "ate": "agora o cilindro"
+    },
+    {
+      "arte": "clube-detetive-solidos-cilindro",
+      "id": "forma-cil",
+      "x": 528,
+      "y": 316,
+      "escala": 3.68,
+      "de": "agora o cilindro",
+      "ate": "já o cone"
+    },
+    {
+      "arte": "clube-detetive-solidos-papel-cil",
+      "id": "papel-cil",
+      "x": 1030,
+      "y": 311,
+      "escala": 3.76,
+      "de": "a tampa e o fundo viram",
+      "ate": "já o cone"
+    },
+    {
+      "arte": "clube-detetive-solidos-identifica-cil",
+      "id": "identifica-cil",
+      "x": 505.5,
+      "y": 699,
+      "escala": 1,
+      "de": "agora o cilindro",
+      "ate": "já o cone"
+    },
+    {
+      "arte": "clube-detetive-solidos-cone",
+      "id": "forma-cone",
+      "x": 528,
+      "y": 316,
+      "escala": 3.68,
+      "de": "já o cone",
+      "ate": "volte ao"
+    },
+    {
+      "arte": "clube-detetive-solidos-papel-cone",
+      "id": "papel-cone",
+      "x": 1030,
+      "y": 311,
+      "escala": 3.76,
+      "de": "um círculo e uma parte",
+      "ate": "volte ao"
+    },
+    {
+      "arte": "clube-detetive-solidos-identifica-cone",
+      "id": "identifica-cone",
+      "x": 505.5,
+      "y": 699,
+      "escala": 1,
+      "de": "já o cone",
+      "ate": "volte ao"
+    },
+    {
+      "arte": "clube-detetive-solidos-cubo",
+      "id": "canto",
+      "x": 588,
+      "y": 251,
+      "escala": 5.2,
+      "de": "volte ao",
+      "ate": "no jogo"
+    },
+    {
+      "arte": "clube-detetive-solidos-aresta",
+      "id": "aresta",
+      "x": 588,
+      "y": 251,
+      "escala": 5.2,
+      "de": "veja a linha",
+      "ate": "no jogo"
+    },
+    {
+      "arte": "clube-detetive-solidos-nome-aresta",
+      "id": "nome-aresta",
+      "x": 1155.0,
+      "y": 385,
+      "escala": 1,
+      "de": "é uma aresta",
+      "ate": "no jogo"
+    },
+    {
+      "arte": "clube-detetive-solidos-pingo",
+      "id": "pingo",
+      "x": 612,
+      "y": 389,
+      "escala": 4,
+      "de": "siga a linha",
+      "ate": "no jogo",
+      "mover": [
+        {
+          "em": "a linha até",
+          "x": 904,
+          "y": 389,
+          "duracao": 1.43,
+          "arco": 0
+        }
+      ]
+    },
+    {
+      "arte": "clube-detetive-solidos-nome-vertice",
+      "id": "nome-vertice",
+      "x": 1148.0,
+      "y": 539,
+      "escala": 1,
+      "de": "é o vértice",
+      "ate": "no jogo"
+    },
+    {
+      "arte": "clube-detetive-solidos-painel",
+      "id": "palco",
+      "x": 399,
+      "y": 166,
+      "escala": 1,
+      "de": "no jogo",
+      "ate": "na segunda rodada",
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-solidos-controles",
+      "id": "controles",
+      "x": 419,
+      "y": 264,
+      "escala": 1,
+      "de": "no jogo",
+      "ate": "depois escolha"
+    },
+    {
+      "arte": "clube-detetive-solidos-casa-cilindro",
+      "id": "cartao-cilindro",
+      "x": 435,
+      "y": 373,
+      "escala": 1,
+      "de": "no jogo",
+      "ate": "na segunda rodada",
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-solidos-casa-esfera",
+      "id": "cartao-esfera",
+      "x": 702,
+      "y": 373,
+      "escala": 1,
+      "de": "no jogo",
+      "ate": "na segunda rodada",
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-solidos-casa-cubo",
+      "id": "cartao-cubo",
+      "x": 969,
+      "y": 373,
+      "escala": 1,
+      "de": "no jogo",
+      "ate": "na segunda rodada",
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-solidos-casa-cone",
+      "id": "cartao-cone",
+      "x": 1236,
+      "y": 373,
+      "escala": 1,
+      "de": "no jogo",
+      "ate": "na segunda rodada",
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-solidos-carta-lata",
+      "id": "puxar-lata",
+      "x": 765,
+      "y": 199,
+      "escala": 1,
+      "de": "no jogo",
+      "ate": "na segunda rodada",
+      "mover": [
+        {
+          "em": "os pares toque",
+          "x": 496,
+          "y": 536,
+          "duracao": 0.43,
+          "arco": 21
+        }
+      ]
+    },
+    {
+      "arte": "clube-detetive-solidos-carta-bola",
+      "id": "puxar-bola",
+      "x": 1049,
+      "y": 199,
+      "escala": 1,
+      "de": "no jogo",
+      "ate": "na segunda rodada",
+      "mover": [
+        {
+          "em": "se quiser mudar",
+          "x": 1030,
+          "y": 536,
+          "duracao": 0.56,
+          "arco": 10
+        },
+        {
+          "em": "outro sólido",
+          "x": 763,
+          "y": 536,
+          "duracao": 0.53,
+          "arco": 20
+        }
+      ]
+    },
+    {
+      "arte": "clube-detetive-solidos-carta-dado",
+      "id": "puxar-dado",
+      "x": 623,
+      "y": 199,
+      "escala": 1,
+      "de": "no jogo",
+      "ate": "na segunda rodada",
+      "mover": [
+        {
+          "em": {
+            "fala": "os pares toque",
+            "offset": 0.49,
+            "vez": 1,
+            "fim": false
+          },
+          "x": 1030,
+          "y": 536,
+          "duracao": 0.43,
+          "arco": 21
+        }
+      ]
+    },
+    {
+      "arte": "clube-detetive-solidos-carta-chapeu",
+      "id": "puxar-chapeu",
+      "x": 907,
+      "y": 199,
+      "escala": 1,
+      "de": "no jogo",
+      "ate": "na segunda rodada",
+      "mover": [
+        {
+          "em": "eles ficam",
+          "x": 1297,
+          "y": 536,
+          "duracao": 0.43,
+          "arco": 21
+        }
+      ]
+    },
+    {
+      "arte": "clube-detetive-solidos-selecionado",
+      "id": "selecionado",
+      "x": 900,
+      "y": 193,
+      "escala": 1,
+      "de": "toque no chapéu",
+      "ate": "eles ficam"
+    },
+    {
+      "arte": "clube-detetive-dedo",
+      "id": "aqui",
+      "x": 927,
+      "y": 279,
+      "escala": 1,
+      "de": "toque no chapéu",
+      "ate": "e depois no cone",
+      "frente": true,
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-dedo",
+      "id": "ali",
+      "x": 1311,
+      "y": 453,
+      "escala": 1,
+      "de": "e depois no cone",
+      "ate": "eles ficam",
+      "frente": true,
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-solidos-juntos",
+      "id": "juntos",
+      "x": 1231,
+      "y": 367,
+      "escala": 1,
+      "de": {
+        "fala": "eles ficam",
+        "offset": 0.45,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": "se quiser mudar"
+    },
+    {
+      "arte": "clube-detetive-solidos-rever",
+      "id": "rever",
+      "x": 1024,
+      "y": 530,
+      "escala": 1,
+      "de": {
+        "fala": "se quiser mudar",
+        "offset": 0.62,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": "outro sólido"
+    },
+    {
+      "arte": "clube-detetive-dedo",
+      "id": "mudar",
+      "x": 1044,
+      "y": 608,
+      "escala": 1,
+      "de": "toque de novo",
+      "ate": "e escolha",
+      "frente": true,
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-dedo",
+      "id": "corrigir",
+      "x": 770,
+      "y": 455,
+      "escala": 1,
+      "de": "e escolha",
+      "ate": {
+        "fala": "outro sólido",
+        "offset": 0.47,
+        "vez": 1,
+        "fim": false
+      },
+      "frente": true,
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-dedo",
+      "id": "conferir",
+      "x": 999,
+      "y": 785,
+      "escala": 1,
+      "de": "toque em conferir",
+      "ate": "depois escolha",
+      "frente": true,
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-solidos-opcao-cubo",
+      "id": "opcao-cubo",
+      "x": 475.5,
+      "y": 737,
+      "escala": 1,
+      "de": "depois escolha",
+      "ate": "na segunda rodada"
+    },
+    {
+      "arte": "clube-detetive-solidos-opcao-cilindro",
+      "id": "opcao-cilindro",
+      "x": 810.5,
+      "y": 737,
+      "escala": 1,
+      "de": "depois escolha",
+      "ate": "na segunda rodada"
+    },
+    {
+      "arte": "clube-detetive-solidos-opcao-esfera",
+      "id": "opcao-esfera",
+      "x": 1145.5,
+      "y": 737,
+      "escala": 1,
+      "de": "depois escolha",
+      "ate": "na segunda rodada"
+    },
+    {
+      "arte": "clube-detetive-solidos-painel",
+      "id": "segundo",
+      "x": 399,
+      "y": 166,
+      "escala": 1,
+      "de": "na segunda rodada",
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-solidos-controles",
+      "id": "novamente",
+      "x": 419,
+      "y": 264,
+      "escala": 1,
+      "de": "na segunda rodada"
+    },
+    {
+      "arte": "clube-detetive-solidos-casa-cubo",
+      "id": "embaixo-cubo",
+      "x": 532,
+      "y": 373,
+      "escala": 1,
+      "de": "na segunda rodada",
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-solidos-papel-pir",
+      "id": "folha-cubo",
+      "x": 731,
+      "y": 206,
+      "escala": 1.21,
+      "de": "na segunda rodada",
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-solidos-casa-cilindro",
+      "id": "embaixo-cilindro",
+      "x": 835,
+      "y": 373,
+      "escala": 1,
+      "de": "na segunda rodada",
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-solidos-dobra-0",
+      "id": "folha-cilindro",
+      "x": 894,
+      "y": 206,
+      "escala": 0.25,
+      "de": "na segunda rodada",
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-solidos-casa-piramide",
+      "id": "embaixo-piramide",
+      "x": 1138,
+      "y": 373,
+      "escala": 1,
+      "de": "na segunda rodada",
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-solidos-papel-cil",
+      "id": "folha-piramide",
+      "x": 1057,
+      "y": 206,
+      "escala": 1.21,
+      "de": "na segunda rodada",
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-solidos-papel-circulos",
+      "id": "papel-circulos",
+      "x": 1048,
+      "y": 191,
+      "escala": 1,
+      "de": {
+        "fala": "procure a tampa",
+        "offset": 0.23,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": "depois de formar"
+    },
+    {
+      "arte": "clube-detetive-solidos-papel-quadrados",
+      "id": "papel-quadrados",
+      "x": 884,
+      "y": 191,
+      "escala": 1,
+      "de": "conte os quadrados",
+      "ate": "agora é a sua"
+    }
+  ],
+  "camera": [
+    {
+      "alvo": "helena",
+      "plano": "medio-da-professora",
+      "zoom": 2.22,
+      "centroX": 951,
+      "centroY": 307,
+      "entradaS": 0,
+      "saidaS": 0,
+      "ate": "ele parece",
+      "compor": [
+        {
+          "ids": ["helena"],
+          "dx": 722,
+          "dy": -66,
+          "escala": 1
+        }
+      ]
+    },
+    {
+      "alvo": "mesa",
+      "plano": "detalhe",
+      "zoom": 1.73,
+      "centroX": 960,
+      "centroY": 540,
+      "entradaS": 0,
+      "saidaS": 0,
+      "de": {
+        "fala": "vamos contar",
+        "offset": 0.28,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": "é a planificação",
+      "compor": [
+        {
+          "ids": ["helena", "dede-crianca"],
+          "ocultar": true,
+          "firme": true
+        }
+      ]
+    },
+    {
+      "alvo": "forma-pir",
+      "plano": "comparacao",
+      "zoom": 1.31,
+      "centroX": 960,
+      "centroY": 557,
+      "entradaS": 0,
+      "saidaS": 0,
+      "de": "e se a gente",
+      "ate": "agora o cilindro",
+      "compor": [
+        {
+          "ids": ["helena", "dede-crianca"],
+          "ocultar": true,
+          "firme": true
+        }
+      ]
+    },
+    {
+      "alvo": "forma-cil",
+      "plano": "comparacao",
+      "zoom": 1.31,
+      "centroX": 960,
+      "centroY": 557,
+      "entradaS": 0,
+      "saidaS": 0,
+      "de": "agora o cilindro",
+      "ate": "já o cone",
+      "compor": [
+        {
+          "ids": ["helena", "dede-crianca"],
+          "ocultar": true,
+          "firme": true
+        }
+      ]
+    },
+    {
+      "alvo": "forma-cone",
+      "plano": "comparacao",
+      "zoom": 1.31,
+      "centroX": 960,
+      "centroY": 557,
+      "entradaS": 0,
+      "saidaS": 0,
+      "de": "já o cone",
+      "ate": "volte ao",
+      "compor": [
+        {
+          "ids": ["helena", "dede-crianca"],
+          "ocultar": true,
+          "firme": true
+        }
+      ]
+    },
+    {
+      "alvo": "canto",
+      "plano": "detalhe",
+      "zoom": 1.41,
+      "centroX": 960,
+      "centroY": 520,
+      "entradaS": 0,
+      "saidaS": 0,
+      "de": "volte ao",
+      "ate": "no jogo",
+      "compor": [
+        {
+          "ids": ["helena", "dede-crianca"],
+          "ocultar": true,
+          "firme": true
+        }
+      ]
+    },
+    {
+      "alvo": "palco",
+      "plano": "detalhe",
+      "zoom": 1.33,
+      "centroX": 960,
+      "centroY": 515,
+      "entradaS": 0,
+      "saidaS": 0,
+      "de": "no jogo",
+      "ate": "na segunda rodada",
+      "compor": [
+        {
+          "ids": ["helena", "dede-crianca"],
+          "ocultar": true,
+          "firme": true
+        }
+      ]
+    }
+  ],
+  "gestos": [
+    {
+      "ator": "dede-crianca",
+      "em": "quantos quadrados",
+      "pose": "pensar",
+      "segundos": 5.13,
+      "junto": true
+    },
+    {
+      "ator": "helena",
+      "em": "quantos quadrados",
+      "pose": "escuta",
+      "segundos": 5.15,
+      "junto": true
+    },
+    {
+      "ator": "dede-crianca",
+      "em": "qual papel",
+      "pose": "pensar",
+      "segundos": 5.18,
+      "junto": true
+    },
+    {
+      "ator": "helena",
+      "em": "qual papel",
+      "pose": "escuta",
+      "segundos": 5.23,
+      "junto": true
+    },
+    {
+      "ator": "helena",
+      "em": "agora é a sua",
+      "pose": "apresentar",
+      "segundos": 1.45
+    }
+  ],
+  "situacoes": [
+    {
+      "acao": "Imaginar a caixa aberta.",
+      "ilustracao": "cruz"
+    },
+    {
+      "acao": "Contar seis quadrados.",
+      "ilustracao": "numero-5"
+    },
+    {
+      "acao": "Montar o cubo.",
+      "ilustracao": "fecha-12"
+    },
+    {
+      "acao": "Abrir o cubo.",
+      "ilustracao": "abre-16"
+    },
+    {
+      "acao": "Comparar as planificações.",
+      "ilustracao": "papel-pir"
+    },
+    {
+      "acao": "Seguir a aresta até o vértice.",
+      "ilustracao": "aresta"
+    },
+    {
+      "acao": "Tocar na peça e no desenho correspondente.",
+      "ilustracao": "puxar-chapeu"
+    },
+    {
+      "acao": "Conferir os pares.",
+      "ilustracao": "conferir"
+    },
+    {
+      "acao": "Procurar tampa e fundo.",
+      "ilustracao": "papel-circulos"
+    }
+  ],
+  "dialogos": [],
+  "som": {
+    "ambiente": "jardim",
+    "volume": 0.38,
+    "efeitos": []
+  },
+  "tratamentoVoz": {
+    "sha256": "59d7e21dd74a3b93caa4ff0a8d0dd3f0a6ea39f5fa6bd79c4e01d42216c8491c",
+    "tempos": [
+      [2.27, 2.27],
+      [2.8, 2.71],
+      [3.38, 3.22],
+      [3.84, 3.84],
+      [33.47, 33.47],
+      [34.05, 34.77],
+      [34.09, 34.87],
+      [34.26, 35.02],
+      [34.3, 35.14],
+      [35.19, 35.19],
+      [67.76, 67.76],
+      [68.36, 68.64],
+      [68.43, 68.72],
+      [68.74, 68.79],
+      [69.31, 69.31]
+    ]
+  }
+}

@@ -8,7 +8,7 @@ import {
   STAGING_DEPLOYMENT_TIMEOUT_MS,
   STAGING_ROLLOUT_TIMEOUT_MS,
 } from './kids-journey-rollout.mjs'
-import { productionCiJobs } from './production-release.mjs'
+import { productionCiJobs, productionMultiplayerProofs } from './production-release.mjs'
 
 const workflow = readFileSync('.github/workflows/ci.yml', 'utf8')
 const { jobs } = Bun.YAML.parse(workflow) as {
@@ -45,6 +45,23 @@ test('cenas completas rodam em paralelo e continuam obrigatórias nas duas promo
   expect(jobs['deploy-staging']?.needs).toContain('community-kids-e2e')
   expect(jobs['deploy-staging']?.needs).toContain('community-kids-scenes')
   expect(productionCiJobs).toContain('community-kids-scenes')
+})
+
+test('MP-60: cada prova do Multiplayer também segura o deploy da staging', () => {
+  const direct = jobs['deploy-staging']?.needs ?? []
+  const aggregated = jobs.ci?.needs ?? []
+  const required = new Set(Object.values(productionMultiplayerProofs).flat())
+  expect(required.size).toBeGreaterThan(0)
+  for (const job of required) {
+    // Jobs de matriz aparecem com o sistema no nome (`multiplayer-pacote-local-macos-latest`).
+    const id = Object.hasOwn(jobs, job)
+      ? job
+      : Object.keys(jobs).find(
+          (candidate) => jobs[candidate]?.strategy?.matrix && job.startsWith(`${candidate}-`),
+        )
+    if (!id) throw new Error(`job ausente no ci.yml: ${job}`)
+    expect(direct.includes(id) || (direct.includes('ci') && aggregated.includes(id))).toBe(true)
+  }
 })
 
 test('as telas do Kids cobrem as sete faixas em cinco partes obrigatórias', () => {
@@ -216,7 +233,7 @@ test('CI and deployment budgets preserve individual proofs and other job deadlin
     'desktop-windows': 20,
     'community-kids-e2e': 75,
     'community-kids-telas': 45,
-    'community-kids-scenes': 45,
+    'community-kids-scenes': 65,
     'virada-browser': 15,
     'studio-e2e-chromium': 50,
     'studio-e2e-firefox': 20,

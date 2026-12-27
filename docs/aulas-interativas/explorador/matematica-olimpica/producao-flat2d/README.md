@@ -191,9 +191,9 @@ O fim do clipe 2 mostra o caso do momento 1 com a cara do jogo que vem logo depo
 | 21 | quadro da conta armada | 38 + 25, com cinco dezenas e treze unidades sem trocar |
 | 22 | quadro dos grupos | nenhum grupo montado, com os lápis ao lado |
 | 23 | quadro de repartir | doze maçãs e três pratos vazios |
-| 24 | quadro das partes | a barra de quatro partes iguais, sem pintura |
-| 25 | quadro de separar | os quatro objetos de um lado e os quatro sólidos do outro |
-| 26 | quadro de separar | cinco figuras misturadas e duas caixas |
+| 24 | quadro das partes | a barra de quatro partes iguais. Pintar, apagar e conferir. Depois, destacar as cinco colunas e os dez quadrinhos |
+| 25 | quadro de separar | objetos em cima e sólidos embaixo. Tocar no chapéu e depois no cone. Corrigir um par e conferir |
+| 26 | separar e copiar na malha | cinco figuras e duas caixas. Depois, contar quatro casas para a direita sem incluir a azul e pintar só a quarta |
 | 27 | quadro de pintar | a malha com a figura azul de um lado da linha |
 | 28 | quadro do relógio | o relógio de ponteiros em 3 horas |
 | 29 | quadro da jarra | a jarra vazia e os dois tipos de copo |
@@ -259,8 +259,8 @@ Todos faltam no acervo. Objetos grandes, contorno firme, números grandes; a cor
 | 21 | Dez ovos entram numa caixa, que se fecha | “É como guardar ovos numa caixa de dez” |
 | 22 | Três pacotes iguais de biscoito, com quatro em cada | “É como comprar pacotes” |
 | 23 | Cartas indo, uma a uma, para três lugares na mesa | “É como dar as cartas de um jogo” |
-| 24 | A mesma barra dividida em dois e em dez pedaços | “É como uma barra de chocolate” |
-| 25 | Uma torre com o telhado em pirâmide | “A pirâmide é como o telhado de uma torre” |
+| 24 | Barras de mesmo tamanho divididas em dois e em dez pedaços | “Olhe essas duas barras de chocolate do mesmo tamanho” |
+| 25 | Uma torre com o telhado em pirâmide | “E o telhado da torre? Parece uma pirâmide!” |
 | 27 | Uma árvore e o reflexo dela numa poça | “É como olhar uma árvore numa poça de água” |
 | 30 | Uma nuvem escura e um guarda-chuva fechado | “É como olhar o céu cheio de nuvens escuras” |
 | 31 | Três pilhas de blocos de alturas diferentes | “É como arrumar brinquedos em pilhas” |

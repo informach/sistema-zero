@@ -443,7 +443,28 @@ function aulaDa(cena: string): LessonDetailView {
       sectionProgress: {
         ...sectionProgress,
         sections: sectionProgress.sections.map((parte, i) =>
-          i === 1 ? { ...parte, pendingItems } : i === 2 ? { ...parte, status: 'locked' } : parte,
+          i === 1
+            ? {
+                ...parte,
+                pendingItems,
+                steps: [
+                  {
+                    kind: 'VIDEO_GATE_NOT_WATCHED',
+                    text: 'Veja o vídeo até o fim.',
+                    blockId: video.id,
+                    done: !antes,
+                  },
+                  {
+                    kind: 'LEARNING_GATE_INCOMPLETE',
+                    text: 'Termine o experimento.',
+                    blockId: experimento.id,
+                    done: false,
+                  },
+                ],
+              }
+            : i === 2
+              ? { ...parte, status: 'locked' }
+              : parte,
         ),
       },
     } as unknown as LessonDetailView

@@ -723,11 +723,23 @@
       flex-wrap: wrap;
       padding-inline: 0;
     }
-    .kz-ajuda__rosto {
-      margin-inline-end: calc(100% - var(--fx-zappy) * 0.95);
+    .kz-ajuda--aula .kz-acoes > .kz-botao--seguir {
+      order: -1;
     }
+    .kz-ajuda--aula .kz-janela__miolo {
+      gap: calc(var(--fx-vao) * 0.5);
+    }
+    .kz-ajuda--aula .kz-janela__miolo .kz-janela__titulo {
+      row-gap: 0.25rem;
+    }
+    .kz-ajuda--aula .kz-ajuda__rosto {
+      width: var(--fx-ouvir);
+      height: var(--fx-ouvir);
+    }
+    /* O rosto e o Ouvir dividem a linha do X. A pergunta usa toda a linha seguinte. */
     .kz-ajuda .kz-janela__titulo > h2 {
-      flex: 1;
+      order: 1;
+      flex: 1 0 100%;
     }
   }
   .kz-familia.kz-ajuda__cena {
@@ -750,7 +762,7 @@
   }
   /* As quatro respostas do Explorador: duas e duas. */
   [data-band="explorador"] .kz-ajuda .kz-escolhas--figura {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr));
   }
   /* A Faísca: três figuras grandes, com a palavra embaixo. No celular, duas e uma. */
   .kz-ajuda__figuras {

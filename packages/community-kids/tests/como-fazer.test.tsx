@@ -198,6 +198,37 @@ describe('um assunto', () => {
     expect(construtor.getByText('Círculos, retângulos e linhas.')).toBeTruthy()
   })
 
+  it('o convite e as ilustrações acompanham a faixa sem trocar a ordem do assunto', () => {
+    const itens = EXPLICACOES.filter((t) => ['mover', 'versao', 'usar-num-jogo'].includes(t.slug))
+    for (const faixa of [
+      'faisca',
+      'explorador',
+      'construtor',
+      'inventor',
+      'arquiteto',
+      'visionario',
+      'realizador',
+    ] as const) {
+      const view = renderNaFaixa(faixa)(<ExplicacoesDoAssunto itens={itens} />)
+      const crianca = faixa === 'faisca' || faixa === 'explorador'
+      if (crianca)
+        expect(
+          view.getByText(
+            faixa === 'faisca' ? 'Qual você quer ver?' : 'Toque no que você quer fazer.',
+          ),
+        ).toBeTruthy()
+      const capas = [...view.container.querySelectorAll('img[src*="/ilustra/explorador/d-"]')].map(
+        (img) => img.getAttribute('src')?.split('/').pop(),
+      )
+      expect(capas).toEqual(
+        crianca
+          ? ['d-gato.svg', 'd-monstro.svg', 'd-estrela.svg']
+          : ['d-gatoheroi.svg', 'd-slime.svg', 'd-fase.svg'],
+      )
+      cleanup()
+    }
+  })
+
   it('vazio: na Faísca, um adulto; nas outras, os assuntos', () => {
     const faisca = renderNaFaixa('faisca')(<ExplicacoesDoAssunto itens={[]} />)
     expect(faisca.getByText('Esta ajuda ainda não chegou')).toBeTruthy()

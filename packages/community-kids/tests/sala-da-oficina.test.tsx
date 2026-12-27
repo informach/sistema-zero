@@ -138,6 +138,10 @@ for (const faixa of AGE_BANDS) {
       naSala(faixa, { stale: true, connectionError: 'A conexão caiu.' })
       expect(ha('Reconectando')).toBe(true)
       expect(ha('A internet oscilou')).toBe(true)
+      fireEvent.click(botao(/^Conversa da turma/))
+      expect(ha(/A conversa volta em instantes/)).toBe(true)
+      expect(temBotao('Enviar')).toBe(false)
+      expect(ha('O meu robô já anda!')).toBe(true)
       expect(screen.queryAllByRole('alert').length).toBe(0)
     })
 

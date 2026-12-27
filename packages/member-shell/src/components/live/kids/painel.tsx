@@ -2,7 +2,6 @@
 
 import type { LiveRoomView } from '@sistemazero/core/live'
 import { CalendarDays, Download, FileText, LockKeyhole, Pin, Send } from 'lucide-react'
-import { useId } from 'react'
 import type { LiveLessonOutline } from '../../../lib/live/lesson-slot'
 import {
   AvisoDeFalha,
@@ -24,7 +23,7 @@ import { useBaixarMaterial, useConversa } from '../use-sala'
  * celular, sobe do pé da tela, até onde a tela deixa.
  */
 const LUGAR =
-  '[--pe:calc(var(--sz-lesson-nav-height,0px)+var(--sz-lesson-tabs-height,0px)+var(--sz-live-bar-height,0px))] fixed inset-x-0 bottom-(--pe) z-40 h-auto max-h-[min(62dvh,100dvh-var(--pe)-0.5rem)] rounded-t-(--fx-raio-carta) shadow-2xl md:inset-x-auto md:top-4 md:right-4 md:mb-4 md:max-h-none md:rounded-(--fx-raio-carta) md:w-[27rem]'
+  'kz-sala__painel [--pe:calc(var(--sz-lesson-nav-height,0px)+var(--sz-lesson-tabs-height,0px)+var(--sz-live-bar-height,0px))] fixed inset-x-0 bottom-(--pe) z-40 h-auto max-h-[min(62dvh,100dvh-var(--pe)-0.5rem)] rounded-t-(--fx-raio-carta) shadow-2xl md:inset-x-auto md:top-4 md:right-4 md:mb-4 md:max-h-none md:rounded-(--fx-raio-carta) md:w-[27rem]'
 
 export function Painel(props: PropsDoPainel) {
   const { panel, onPanel, room, outline } = props
@@ -40,6 +39,8 @@ export function Painel(props: PropsDoPainel) {
 }
 
 function Conversa({
+  quieto,
+  onPanel,
   room,
   canSendChat,
   busy,
@@ -51,7 +52,6 @@ function Conversa({
   const { Rosto } = useSalaDoKids()
   const conversa = useConversa({ room, canSend: canSendChat, perform, deviceId })
   const { messages, pinned, message, setMessage, closedReason, end, enviar, reservada } = conversa
-  const idDoMotivo = useId()
   if (!admitted)
     return (
       <PainelDoEditor titulo="Conversa da turma" onFechar={onFechar} className={LUGAR}>
@@ -61,51 +61,52 @@ function Conversa({
   return (
     <PainelDoEditor
       titulo="Conversa da turma"
+      quieto={quieto}
+      // Ao começar a escrever, mantenha a conversa e o rascunho mesmo se a janela estreitar.
+      onFocusCapture={quieto ? () => onPanel('chat') : undefined}
       onFechar={onFechar}
       className={LUGAR}
       pe={
-        <form
-          // Em tela baixa ou estreita o Enviar fica ao lado da caixa, para as mensagens caberem.
-          className="flex flex-col gap-[calc(var(--fx-vao)*.5)] max-md:flex-row max-md:flex-wrap max-md:items-end [@media(height<48rem)]:flex-row [@media(height<48rem)]:flex-wrap [@media(height<48rem)]:items-end"
-          onSubmit={(event) => void enviar(event)}
-        >
-          {closedReason ? (
-            <p id={idDoMotivo} className="kz-apoio m-0 basis-full">
-              {closedReason}
-            </p>
-          ) : null}
-          <Campo
-            rotulo="Sua mensagem"
-            placeholder="Escreva para a turma"
-            className="min-w-0 max-md:flex-[1_1_9rem] [@media(height<48rem)]:flex-[1_1_9rem]"
-            linhas={2}
-            maxLength={500}
-            value={message}
-            disabled={Boolean(closedReason) || busy}
-            onChange={(event) => setMessage(event.currentTarget.value)}
-          />
-          {reservada ? (
-            <Lista className="basis-full">
-              <Interruptor
-                icone={LockKeyhole}
-                cor="roxo"
-                nome="Só para quem conduz"
-                frase="A turma não vê."
-                ligado={reservada.ligada}
-                onMudar={reservada.mudar}
-              />
-            </Lista>
-          ) : null}
-          <Botao
-            type="submit"
-            papel="terminar"
-            icone={Send}
-            className="self-end"
-            disabled={Boolean(closedReason) || busy || !message.trim()}
-          >
-            Enviar
-          </Botao>
-        </form>
+        // A conversa continua montada durante a reconexão, inclusive o rascunho e o destino.
+        closedReason ? (
+          <p role="status" className="kz-apoio m-0">
+            {closedReason}
+          </p>
+        ) : (
+          <form className="kz-sala__enviar" onSubmit={(event) => void enviar(event)}>
+            {reservada ? (
+              <Lista>
+                <Interruptor
+                  icone={LockKeyhole}
+                  cor="roxo"
+                  nome="Só para quem conduz"
+                  frase="A turma não vê."
+                  ligado={reservada.ligada}
+                  onMudar={reservada.mudar}
+                />
+              </Lista>
+            ) : null}
+            <Campo
+              rotulo="Sua mensagem"
+              placeholder="Escreva para a turma"
+              className="min-w-0"
+              linhas={2}
+              maxLength={500}
+              value={message}
+              disabled={busy}
+              onChange={(event) => setMessage(event.currentTarget.value)}
+            />
+            <Botao
+              type="submit"
+              papel="terminar"
+              icone={Send}
+              className="self-end"
+              disabled={busy || !message.trim()}
+            >
+              Enviar
+            </Botao>
+          </form>
+        )
       }
     >
       {pinned.map((item) => (

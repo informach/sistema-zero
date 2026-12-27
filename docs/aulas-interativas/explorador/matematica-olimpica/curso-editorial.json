@@ -4389,32 +4389,35 @@
         {
           "key": "ideia",
           "titulo": "Pedaços iguais têm nome",
-          "fala": "[upbeat, welcoming voice] O Dedé quer dividir um bolo com mais duas pessoas, e todos vão ganhar o mesmo tanto. [curious] Olhe dois jeitos de cortar em três. Em qual deles cada um ganha a terça parte? Qual bolo foi cortado do jeito certo? [short pause] [pleased, lively voice] O dos pedaços iguais. Só assim cada pedaço é a terça parte do bolo. [engaging, energetic, conversational voice] O nome da parte diz em quantos pedaços iguais eu cortei. Em dois, metade. Em três, terça parte. Em quatro, quarta parte. [confident, clear, unhurried voice] Em cinco, quinta parte. Em dez, décima parte. [engaging, energetic, conversational voice] É como uma barra de chocolate: quanto mais gente divide a barra, menor é o pedaço de cada um. [upbeat, encouraging voice] Aponte com o dedo o pedaço que é a terça parte do bolo. [short pause] Uma das três partes iguais é a terça parte.",
+          "fala": "[upbeat, welcoming voice] Oi! O Dedé fez um bolo pra dividir com a Helena e a Debinha. São três pessoas e ele quer dar o mesmo tanto pra cada uma. [curious] Olhe dois jeitos de cortar em três. No primeiro bolo, o pedaço do meio é bem fininho. No outro, os três pedaços são iguais. Se você fosse o Dedé, qual desses bolos escolheria pra dividir? [short pause] [pleased, lively voice] O segundo! Vamos colocar um pedaço em cima do outro. Viu como encaixam direitinho? Cada pessoa ganha uma das três partes iguais. Essa é a terça parte do bolo. [engaging, energetic, conversational voice] O nome da parte diz em quantos pedaços iguais eu cortei. Quando corto em dois pedaços iguais, cada um é a metade. Em três, cada um é a terça parte. E se eu cortar em quatro? Um desses pedaços é a quarta parte. [confident, clear, unhurried voice] Em cinco, cada um é a quinta parte. Em dez, cada um é a décima parte. [engaging, energetic, conversational voice] Olhe essas duas barras de chocolate do mesmo tamanho. Uma pra dividir entre duas pessoas. Outra pra dividir entre dez. Reparou? Quanto mais gente divide a mesma barra em partes iguais, menor fica o pedaço de cada um. [upbeat, encouraging voice] Voltamos ao bolo do Dedé. Aponte com o dedo uma terça parte dele. [short pause] Pode apontar qualquer um dos três pedaços. Todos têm o mesmo tamanho!",
           "naTela": [
-            [
-              "O Dedé quer dividir um bolo com mais duas pessoas, e todos vão ganhar o mesmo tanto.",
-              "Dedé à mesa diante de um bolo retangular inteiro. Helena à esquerda"
-            ],
+            ["Oi!", "Dedé à mesa diante de um bolo retangular inteiro. Helena à esquerda"],
             [
               "Olhe dois jeitos de cortar em três.",
               "dois bolos iguais: um cortado em três pedaços iguais, o outro em três pedaços de tamanhos diferentes"
             ],
-            ["Qual bolo foi cortado do jeito certo?", "pausa de 3 s: nada se mexe"],
             [
-              "O dos pedaços iguais.",
+              "Se você fosse o Dedé, qual desses bolos escolheria pra dividir?",
+              "pausa de 3 s: nada se mexe"
+            ],
+            [
+              "O segundo!",
               "os três pedaços iguais deslizam um sobre o outro e batem certinho; um deles acende"
             ],
             [
               "O nome da parte diz em quantos pedaços iguais eu cortei.",
               "três bolos do mesmo tamanho, cortados em 2, 3 e 4; um pedaço de cada acende com o nome"
             ],
-            ["Em cinco, quinta parte.", "mais dois bolos do mesmo tamanho, cortados em 5 e em 10"],
             [
-              "É como uma barra de chocolate: quanto mais gente divide a barra, menor é o pedaço de cada um.",
+              "Em cinco, cada um é a quinta parte.",
+              "mais dois bolos do mesmo tamanho, cortados em 5 e em 10"
+            ],
+            [
+              "Olhe essas duas barras de chocolate do mesmo tamanho.",
               "desenho de 2 a 3 s: a mesma barra dividida em dois e em dez pedaços"
             ],
             [
-              "Aponte com o dedo o pedaço que é a terça parte do bolo.",
+              "Voltamos ao bolo do Dedé. Aponte com o dedo uma terça parte dele.",
               "pausa de 3 s: volta à mesa; o bolo de três pedaços iguais, parado"
             ]
           ]
@@ -4422,10 +4425,10 @@
         {
           "key": "aplicar",
           "titulo": "A parte de uma coleção",
-          "fala": "[thoughtful] Cortar em três pedaços iguais dá a terça parte. [upbeat, welcoming voice] Na feira, a Debinha comprou vinte morangos e vai dar a quarta parte deles. [interested, animated voice] Mas eu não vou cortar os morangos! [curious] Quantos morangos são a quarta parte de vinte? [short pause] [confident, clear, unhurried voice] Nem precisa cortar. Quarta parte: reparto os vinte em quatro grupos iguais. Ficam cinco em cada grupo. [pleased, lively voice] Um desses grupos é a quarta parte: cinco morangos. [engaging, energetic, conversational voice] A parte também pode ser de uma coleção. É só repartir em grupos iguais e pegar um. [upbeat, encouraging voice] Agora é a sua vez, com uma barra de quatro partes iguais. Pinte a quarta parte dela. [curious] Quantas dessas partes você vai pintar? [short pause] [upbeat, encouraging voice] Confira se as quatro partes têm o mesmo tamanho antes de pintar.",
+          "fala": "[thoughtful] Lembra do bolo do Dedé? Um dos três pedaços iguais era a terça parte. Agora, será que dá pra repartir sem cortar nada? [upbeat, welcoming voice] Na feira, a Debinha comprou vinte morangos e vai dar a quarta parte deles. [interested, animated voice] Mas eu não vou cortar os morangos! [curious] Quantos morangos são a quarta parte de vinte? [short pause] [confident, clear, unhurried voice] Não precisa cortar, Debinha! Pra achar a quarta parte, vou separar os vinte morangos em quatro potes. Coloco um em cada pote. De novo, um em cada pote. Agora tem dois em cada um. Mais uma volta, três. Outra, quatro. E com os últimos quatro morangos, ficam cinco em cada pote. [pleased, lively voice] Um desses grupos é a quarta parte: cinco morangos. [engaging, energetic, conversational voice] A parte também pode ser de uma coleção. É só repartir em grupos iguais e pegar um. [upbeat, encouraging voice] No jogo, a barra de chocolate tem quatro partes iguais. Toque num pedaço pra pintar. Ele fica laranja e aparece uma marquinha. Se mudar de ideia, toque de novo pra apagar. [engaging, energetic, conversational voice] Pinte a quarta parte da barra e toque em Conferir. Depois, compare a metade com a quarta parte. Qual é maior? Pense nas duas barras do mesmo tamanho. Na outra rodada, pinte a quinta parte de dez quadrinhos. Olhe de cima pra baixo. Cada coluna é um grupo. São cinco grupos iguais. [curious] Quantos quadrinhos tem um desses grupos? [short pause] [upbeat, encouraging voice] Conte os quadrinhos de uma coluna só. Depois de conferir, a pergunta muda pra décima parte. Aí pense em dez grupos iguais. Agora é com você!",
           "naTela": [
             [
-              "Cortar em três pedaços iguais dá a terça parte.",
+              "Lembra do bolo do Dedé?",
               "o desenho da ideia da parte 1, pequeno, ao lado da Helena"
             ],
             [
@@ -4437,17 +4440,31 @@
               "Debinha fala, protegendo o pote com as mãos; nada mais se mexe"
             ],
             ["Quantos morangos são a quarta parte de vinte?", "pausa de 3 s: nada se mexe"],
-            ["Nem precisa cortar.", "os vinte morangos se separam em quatro grupos de cinco"],
+            [
+              "Não precisa cortar, Debinha!",
+              "os vinte morangos se separam em quatro grupos de cinco"
+            ],
             [
               "Um desses grupos é a quarta parte: cinco morangos.",
               "um grupo acende, com o 5 ao lado"
             ],
             ["A parte também pode ser de uma coleção.", "os quatro grupos parados"],
             [
-              "Agora é a sua vez, com uma barra de quatro partes iguais.",
-              "fusão para o palco do jogo da aula 24: a barra com quatro partes iguais, sem pintura"
+              "No jogo, a barra de chocolate tem quatro partes iguais.",
+              "fusão para o palco do jogo da aula 24: a barra com quatro partes iguais, pintando e apagando um pedaço"
             ],
-            ["Quantas dessas partes você vai pintar?", "pausa de 3 s: nenhuma parte pintada"]
+            [
+              "Pinte a quarta parte da barra e toque em Conferir.",
+              "conferir e as duas barras, uma cortada ao meio e outra em quatro"
+            ],
+            [
+              "Na outra rodada, pinte a quinta parte de dez quadrinhos.",
+              "dez quadrinhos. Destacar cada coluna sem pintar"
+            ],
+            [
+              "Quantos quadrinhos tem um desses grupos?",
+              "pausa de 3 s: os cinco grupos sem pintura"
+            ]
           ]
         }
       ],
@@ -4488,20 +4505,20 @@
         {
           "key": "ideia",
           "titulo": "Rola, escorrega ou tem ponta",
-          "fala": "[upbeat, welcoming voice] A Debinha fez uma rampa e juntou uma lata, um chapéu de festa, uma caixa e uma bola. [curious] Qual desses objetos não rola de nenhum jeito? [short pause] [pleased, lively voice] A caixa. Todas as faces dela são planas, então ela só escorrega. [engaging, energetic, conversational voice] Cada forma dessas é um sólido e tem nome. A bola lembra a esfera, redonda por todos os lados. [confident, clear, unhurried voice] A lata lembra o cilindro, e o chapéu, o cone. O cilindro tem dois círculos, e o cone tem um círculo e uma ponta. [curious] E a caixa quadradinha igual em todos os lados? [engaging, energetic, conversational voice] Essa, Zappy, é o cubo: seis faces quadradas iguais. Se as faces forem retângulos, é o bloco retangular. O cubo e o bloco retangular são prismas: só têm faces planas, a de cima é igual à de baixo, e as dos lados são retângulos. O quadrado também é um retângulo. A pirâmide é como o telhado de uma torre: embaixo, uma base, e em cima, uma ponta só. [upbeat, encouraging voice] Desenhe no ar, com o dedo, um círculo do cilindro. [short pause] O cilindro tem um círculo em cima e outro embaixo.",
+          "fala": "[upbeat, welcoming voice] Oi! Vamos brincar na rampa da Debinha? Ela trouxe uma lata, um chapéu de festa, uma caixa e uma bola. [curious] Qual deles desce a rampa escorregando, sem rolar, mesmo se você mudar o lado que fica no chão? [short pause] [pleased, lively voice] A caixa! Olhe a diferença. A bola vai girando. Já a caixa desliza apoiada no mesmo lado. Cada lado lisinho e plano da caixa é uma face. Se eu virar a caixa, ela cai em outra face plana. [engaging, energetic, conversational voice] Esses objetos ocupam espaço. Suas formas lembram os sólidos geométricos. A bola parece uma esfera. Passe a mão na bola e imagine. Tem algum lado plano? Ela é toda curva! [confident, clear, unhurried voice] A lata em pé desliza. Deite a lata e ela rola! A lata lembra o cilindro. O chapéu de festa lembra o cone. O cilindro tem dois círculos, e o cone tem um círculo e uma ponta. [curious] E a caixa quadradinha igual em todos os lados? [engaging, energetic, conversational voice] Lembra um cubo, Zappy! São seis faces quadradas iguais, como as de um dado. Agora olha essa caixa de sapatos. Mais comprida, né? Parece um bloco retangular. Olhe a tampa e o fundo de cada caixa. Eles têm o mesmo formato e tamanho. As faces dos lados são retângulos. O quadrado também é um tipo de retângulo, com todos os lados iguais. Essas duas formas fazem parte da família dos prismas. E o telhado da torre? Parece uma pirâmide! A base é um quadrado e os quatro triângulos se encontram lá no alto, numa ponta. [upbeat, encouraging voice] Vamos olhar a lata de cima. Desenhe no ar, com o dedo, o círculo da tampa. [short pause] O cilindro tem um círculo em cima e outro embaixo.",
           "naTela": [
             [
-              "A Debinha fez uma rampa e juntou uma lata, um chapéu de festa, uma caixa e uma bola.",
+              "Oi!",
               "Debinha no tapete com uma rampa baixa e os quatro objetos ao lado. Helena à esquerda"
             ],
-            ["Qual desses objetos não rola de nenhum jeito?", "pausa de 3 s: nada se mexe"],
-            ["A caixa.", "a caixa escorrega na rampa; as faces planas acendem"],
             [
-              "Cada forma dessas é um sólido e tem nome.",
-              "a bola e a esfera lado a lado, com o nome"
+              "Qual deles desce a rampa escorregando, sem rolar, mesmo se você mudar o lado que fica no chão?",
+              "pausa de 3 s: nada se mexe"
             ],
+            ["A caixa!", "a caixa escorrega na rampa; as faces planas acendem"],
+            ["Esses objetos ocupam espaço.", "a bola e a esfera lado a lado, com o nome"],
             [
-              "A lata lembra o cilindro, e o chapéu, o cone.",
+              "A lata em pé desliza.",
               "o cilindro e o cone ao lado dos objetos; os círculos e a ponta acendem na sua vez"
             ],
             [
@@ -4509,55 +4526,54 @@
               "o Zappy aparece no canto do tapete, longe dos objetos, e fala"
             ],
             [
-              "Essa, Zappy, é o cubo: seis faces quadradas iguais.",
+              "Lembra um cubo, Zappy!",
               "o cubo e o bloco retangular lado a lado, com as faces acesas e os nomes"
             ],
             [
-              "O cubo e o bloco retangular são prismas: só têm faces planas, a de cima é igual à de baixo, e as dos lados são retângulos.",
+              "Olhe a tampa e o fundo de cada caixa.",
               "as faces de cima e de baixo do cubo e do bloco acendem juntas; depois, as dos lados"
             ],
+            ["E o telhado da torre?", "desenho de 2 a 3 s: uma torre com o telhado em pirâmide"],
             [
-              "A pirâmide é como o telhado de uma torre: embaixo, uma base, e em cima, uma ponta só.",
-              "desenho de 2 a 3 s: uma torre com o telhado em pirâmide"
-            ],
-            [
-              "Desenhe no ar, com o dedo, um círculo do cilindro.",
-              "pausa de 3 s: volta ao tapete; a lata e o chapéu parados"
+              "Vamos olhar a lata de cima. Desenhe no ar, com o dedo, o círculo da tampa.",
+              "pausa de 3 s: vista de cima da tampa. Um dedo acompanha a volta"
             ]
           ]
         },
         {
           "key": "aplicar",
           "titulo": "A caixa aberta",
-          "fala": "[thoughtful] Cubo, cilindro, cone e esfera: cada sólido tem as suas faces. [upbeat, welcoming voice] O Dedé desmontou uma caixinha em forma de cubo e abriu o papelão no chão. [curious] Quantos quadrados aparecem no papelão aberto? [short pause] [confident, clear, unhurried voice] Um em cada lado, quatro. Mais o de cima e o de baixo: seis. [pleased, lively voice] São as seis faces do cubo. A caixa aberta mostra todas as faces. É a planificação. [engaging, energetic, conversational voice] A pirâmide de base quadrada abre num quadrado e quatro triângulos. O cilindro abre em dois círculos e um retângulo. O cone abre num círculo e num pedaço de círculo, como uma fatia de pizza. Onde duas faces se encontram há uma aresta. Onde as arestas se encontram há uma ponta, o vértice. [upbeat, encouraging voice] Agora é a sua vez: há um dado, uma lata, um chapéu e uma bola. Leve cada um ao sólido parecido. [curious] Qual deles tem dois círculos iguais? [short pause] [upbeat, encouraging voice] Compare o alto e a base de cada objeto.",
+          "fala": "[thoughtful] Lembra do dado? Ele parece um cubo. Cada parte plana dele é uma face. A bola, que parece uma esfera, não tem nenhuma face plana. [upbeat, welcoming voice] O Dedé desmontou uma caixinha em forma de cubo e abriu o papelão no chão. [curious] Quantos quadrados aparecem no papelão aberto? [short pause] [confident, clear, unhurried voice] Vamos contar os quadrados da fileira. Um, dois, três, quatro. Mais um em cima, cinco. E outro embaixo, seis! [pleased, lively voice] São as seis faces do cubo. A caixa aberta mostra todas as faces. É a planificação. [engaging, energetic, conversational voice] E se a gente abrir a pirâmide da torre? No meio, um quadrado. Em volta, quatro triângulos. Agora, o cilindro. A tampa e o fundo viram dois círculos. A parte enrolada abre num retângulo. Já o cone tem um círculo e uma parte que parece uma fatia de pizza. Volte ao cubo. Veja a linha onde duas faces se encontram. É uma aresta. Siga a linha até o cantinho. É o vértice, o ponto onde as arestas se encontram. [upbeat, encouraging voice] No jogo, toque num objeto e depois no desenho do sólido parecido. Por exemplo, toque no chapéu de festa e depois no cone. Eles ficam juntos! [engaging, energetic, conversational voice] Se quiser mudar, toque de novo no objeto e escolha outro sólido. Quando terminar os pares, toque em Conferir. Depois escolha o sólido que só tem faces planas. Na segunda rodada, os desenhos de cima são os papéis abertos. Toque num papel e depois na forma que ele vai ter quando fechar. [curious] Qual papel tem dois círculos iguais? [short pause] [upbeat, encouraging voice] Procure a tampa e o fundo da lata. Depois de formar os pares, confira e conte os quadrados do cubo aberto. Agora é a sua vez!",
           "naTela": [
-            [
-              "Cubo, cilindro, cone e esfera: cada sólido tem as suas faces.",
-              "o desenho da ideia da parte 1, pequeno, ao lado da Helena"
-            ],
+            ["Lembra do dado?", "o desenho da ideia da parte 1, pequeno, ao lado da Helena"],
             [
               "O Dedé desmontou uma caixinha em forma de cubo e abriu o papelão no chão.",
               "Dedé no quarto com um papelão aberto em forma de cruz. Helena à esquerda"
             ],
             ["Quantos quadrados aparecem no papelão aberto?", "pausa de 3 s: nada se mexe"],
             [
-              "Um em cada lado, quatro.",
+              "Vamos contar os quadrados da fileira.",
               "cada quadrado da cruz acende na sua vez, com a contagem até 6"
             ],
             ["São as seis faces do cubo.", "o papelão se dobra e volta a ser cubo, e abre de novo"],
             [
-              "A pirâmide de base quadrada abre num quadrado e quatro triângulos.",
+              "E se a gente abrir a pirâmide da torre?",
               "as três planificações aparecem lado a lado, uma de cada vez, cada uma com o seu sólido"
             ],
+            ["Volte ao cubo.", "no cubo montado, uma aresta e um vértice acendem, um de cada vez"],
             [
-              "Onde duas faces se encontram há uma aresta.",
-              "no cubo montado, uma aresta e um vértice acendem, um de cada vez"
+              "No jogo, toque num objeto e depois no desenho do sólido parecido.",
+              "fusão para o palco do jogo da aula 25: os objetos em cima e os sólidos embaixo. Destacar o chapéu e o cone"
             ],
             [
-              "Agora é a sua vez: há um dado, uma lata, um chapéu e uma bola.",
-              "fusão para o palco do jogo da aula 25: os quatro objetos de um lado e os quatro sólidos do outro"
+              "Se quiser mudar, toque de novo no objeto e escolha outro sólido.",
+              "completar pares e mostrar Conferir e as opções"
             ],
-            ["Qual deles tem dois círculos iguais?", "pausa de 3 s: nenhum objeto sai do lugar"]
+            [
+              "Na segunda rodada, os desenhos de cima são os papéis abertos.",
+              "três papéis e três sólidos"
+            ],
+            ["Qual papel tem dois círculos iguais?", "pausa de 3 s: nenhum papel sai do lugar"]
           ]
         }
       ],
@@ -4598,16 +4614,16 @@
         {
           "key": "ideia",
           "titulo": "Olhe os lados, não a posição",
-          "fala": "[upbeat, welcoming voice] O Dedé pendurou na parede um quadrado de papel, só que de ponta para cima. [interested, animated voice] Olha, agora ele virou um balão! [curious] Será que ele ainda é um quadrado? [short pause] [confident, clear, unhurried voice] Vamos conferir: quatro lados do mesmo tamanho e quatro cantos retos, como o canto de uma folha. [pleased, lively voice] Continua sendo um quadrado. Olhe os lados e os cantos, não a posição. [engaging, energetic, conversational voice] Cada canto da figura se chama vértice. O quadrado tem quatro lados e quatro vértices. Com três lados, é o triângulo. Com quatro cantos retos e dois tamanhos de lado, é o retângulo. Lados paralelos são como dois trilhos: nunca se encontram. O paralelogramo tem dois pares. O trapézio tem só um. [upbeat, encouraging voice] Desenhe no ar, com o dedo, um quadrado de ponta para cima. [short pause] Mesmo de ponta para cima, ele continua sendo um quadrado.",
+          "fala": "[upbeat, welcoming voice] Oi! O Dedé recortou um quadrado de papel. Agora, olha como ele pendurou na parede. Com uma ponta pra cima! [interested, animated voice] Olha, agora ele virou um balão! [curious] Será que ele ainda é um quadrado? [short pause] [confident, clear, unhurried voice] Vamos conferir. Siga o contorno comigo. Um, dois, três, quatro lados. Todos têm o mesmo tamanho. E os cantos? Vou encostar o cantinho de uma folha aqui. Encaixou! E cabe direitinho nos outros três cantos também. São quatro cantos retos. [pleased, lively voice] Continua sendo um quadrado. Olhe os lados e os cantos, não a posição. [engaging, energetic, conversational voice] Cada canto da figura se chama vértice. O quadrado tem quatro lados e quatro vértices. Junte três lados retos e feche a figura. É um triângulo. Agora, veja esse retângulo. Ele tem quatro cantos retos. Aqui tem dois lados compridos e dois curtos. Lembra do quadrado? Ele também é um retângulo, com os quatro lados iguais. Imagine dois trilhos retos. Mesmo que a gente continue os trilhos, eles nunca se encontram. São paralelos. Veja o paralelogramo. Em cima e embaixo, um par de lados paralelos. Nas laterais, mais um par. E no trapézio? Aqui, só os lados de cima e de baixo são paralelos. Se eu prolongar os outros dois, eles se encontram. [upbeat, encouraging voice] Desenhe no ar, com o dedo, um quadrado de ponta para cima. [short pause] Mesmo de ponta para cima, ele continua sendo um quadrado.",
           "naTela": [
             [
-              "O Dedé pendurou na parede um quadrado de papel, só que de ponta para cima.",
+              "Oi!",
               "Dedé no quarto olhando um quadrado de papel girado, com um canto para cima. Helena à esquerda"
             ],
             ["Olha, agora ele virou um balão!", "Dedé fala, apontando a figura; nada mais se mexe"],
             ["Será que ele ainda é um quadrado?", "pausa de 3 s: nada se mexe"],
             [
-              "Vamos conferir: quatro lados do mesmo tamanho e quatro cantos retos, como o canto de uma folha.",
+              "Vamos conferir.",
               "cada lado acende na contagem; uma folha encosta em cada canto e bate certinho"
             ],
             [
@@ -4619,11 +4635,11 @@
               "os quatro cantos ganham um ponto, um de cada vez"
             ],
             [
-              "Com três lados, é o triângulo.",
+              "Junte três lados retos e feche a figura.",
               "o triângulo e o retângulo aparecem, com os lados acesos e os nomes"
             ],
             [
-              "Lados paralelos são como dois trilhos: nunca se encontram.",
+              "Imagine dois trilhos retos.",
               "os lados paralelos de cada figura acendem na mesma cor, com trilhos ao lado"
             ],
             [
@@ -4635,10 +4651,10 @@
         {
           "key": "aplicar",
           "titulo": "Figuras congruentes",
-          "fala": "[thoughtful] Girar uma figura não muda os lados nem os cantos dela. [upbeat, welcoming voice] A Debinha recortou três triângulos de papel quadriculado. [curious] Quais dois triângulos são iguaizinhos? [short pause] [confident, clear, unhurried voice] Conto os quadradinhos de cada lado. Depois giro um triângulo e ponho em cima do outro: bateu certinho. [pleased, lively voice] Figuras iguais em lados e cantos são congruentes. [curious] O maior tem o mesmo jeitinho. Ele também é? [engaging, energetic, conversational voice] Não, Zappy: os cantos são iguais, mas os lados são maiores. Congruente é igual nos dois. [upbeat, encouraging voice] Agora é a sua vez: separe as figuras pela quantidade de lados, mesmo as que estão viradas. [curious] Por onde você começa a contar os lados? [short pause] [upbeat, encouraging voice] Escolha um canto. Quando voltar a ele, pare de contar.",
+          "fala": "[thoughtful] Lembra do quadrado do Dedé? Mesmo girando, ele continua com os mesmos lados e os mesmos cantos. [upbeat, welcoming voice] A Debinha recortou três triângulos de papel quadriculado. [curious] Quais dois triângulos são iguaizinhos? [short pause] [confident, clear, unhurried voice] No primeiro, vou medir os dois lados que formam o canto reto. Um, dois, três quadradinhos de largura. E um, dois de altura. O terceiro está virado. Se eu girar, também tem três de largura e dois de altura. Vamos colocar um em cima do outro? Encaixou sem faltar nem sobrar papel! [pleased, lively voice] Mesmo formato e mesmo tamanho. Dizemos que as figuras são congruentes. [curious] O maior tem o mesmo jeitinho. Ele também é? [engaging, energetic, conversational voice] Olha o que acontece, Zappy. O papel do meio sobra dos lados! O formato é o mesmo, mas o tamanho é diferente. Então o maior não é congruente com os outros dois. [upbeat, encouraging voice] No jogo, toque numa figura e depois no grupo com a quantidade de lados dela. Esse triângulo está de cabeça pra baixo. Um, dois, três lados! Toco nele e depois em três lados. [engaging, energetic, conversational voice] Comece a contar num canto. Quando voltar a ele, pare. Depois de separar todas as figuras, toque em Conferir. A pergunta é sobre lados paralelos. Procure a figura com um par só. Na outra rodada, copie a figura azul quatro casas pra direita. Comece no quadradinho azul de cima. Não conte o azul. Pule pra casa ao lado. Uma, duas, três, quatro! Toque só nessa quarta casa. Se pintar no lugar errado, toque de novo pra apagar. [curious] Agora olhe o azul logo abaixo. Em qual casa da segunda linha você vai tocar? [short pause] [upbeat, encouraging voice] Conte quatro casas pra direita, na mesma linha. Faça isso pra cada quadradinho azul. Depois de conferir, pense no nome das figuras com o mesmo formato e tamanho.",
           "naTela": [
             [
-              "Girar uma figura não muda os lados nem os cantos dela.",
+              "Lembra do quadrado do Dedé?",
               "o desenho da ideia da parte 1, pequeno, ao lado da Helena"
             ],
             [
@@ -4647,26 +4663,34 @@
             ],
             ["Quais dois triângulos são iguaizinhos?", "pausa de 3 s: nada se mexe"],
             [
-              "Conto os quadradinhos de cada lado.",
+              "No primeiro, vou medir os dois lados que formam o canto reto.",
               "os lados acendem na contagem; um triângulo gira e cobre o outro"
             ],
-            [
-              "Figuras iguais em lados e cantos são congruentes.",
-              "os dois triângulos iguais ganham a mesma cor"
-            ],
+            ["Mesmo formato e mesmo tamanho.", "os dois triângulos iguais ganham a mesma cor"],
             [
               "O maior tem o mesmo jeitinho. Ele também é?",
               "o Zappy aparece na ponta da mesa, longe dos triângulos, e fala"
             ],
             [
-              "Não, Zappy: os cantos são iguais, mas os lados são maiores.",
+              "Olha o que acontece, Zappy.",
               "o triângulo maior cobre o menor e sobra papel em volta"
             ],
             [
-              "Agora é a sua vez: separe as figuras pela quantidade de lados, mesmo as que estão viradas.",
+              "No jogo, toque numa figura e depois no grupo com a quantidade de lados dela.",
               "fusão para o palco do jogo da aula 26: cinco figuras misturadas e duas caixas"
             ],
-            ["Por onde você começa a contar os lados?", "pausa de 3 s: nenhuma figura sai do lugar"]
+            [
+              "Comece a contar num canto.",
+              "percorrer o quadrado e comparar trapézio, paralelogramo e retângulo"
+            ],
+            [
+              "Na outra rodada, copie a figura azul quatro casas pra direita.",
+              "percorrer quatro casas à direita na primeira linha. Pintar a quarta e desfazer um toque extra"
+            ],
+            [
+              "Agora olhe o azul logo abaixo. Em qual casa da segunda linha você vai tocar?",
+              "pausa de 3 s: ficar na malha com a primeira casa da cópia pintada"
+            ]
           ]
         }
       ],
@@ -4706,22 +4730,22 @@
         {
           "key": "ideia",
           "titulo": "O outro lado do espelho",
-          "fala": "[upbeat, welcoming voice] A Debinha pintou meia borboleta num papel quadriculado e quer a outra metade. [curious] Esta asa termina a três casas da linha. Onde ela termina do outro lado? [short pause] [confident, clear, unhurried voice] Conto da linha até a asa: uma, duas, três. Do outro lado, conto três também. [pleased, lively voice] É a mesma distância, do outro lado da linha. A borboleta ficou inteira! [curious] Então é só copiar igualzinho do lado? [engaging, energetic, conversational voice] Quase, Zappy: o espelho troca a esquerda pela direita. Copiar igual, sem virar, é deslizar. É como olhar uma árvore numa poça de água: do outro lado da borda, tudo aparece virado. [upbeat, encouraging voice] Encoste as palmas das mãos: uma é o espelho da outra. [short pause] Uma palma fica de frente para a outra.",
+          "fala": "[upbeat, welcoming voice] Oi! A Debinha pintou metade de uma borboleta. Olha a linha rosa no meio do papel. Imagine que ela é um espelho em pé. [curious] Olhe a pontinha da asa lá em cima. Onde fica essa ponta no espelho? [short pause] [confident, clear, unhurried voice] Vou contar nessa fileira, da linha rosa até a pontinha azul. Uma, duas, três casas. Volto pra linha e conto pro outro lado. Uma, duas, três! É aqui! Agora, olhe a casa azul que encosta na linha rosa. Do outro lado, ela vai encostar na linha também. [pleased, lively voice] Para cada casa azul, procure a mesma distância, do outro lado da linha. Olha só! A borboleta ficou inteira! [curious] Então é só copiar igualzinho do lado? [engaging, energetic, conversational voice] Quase, Zappy! Veja a asa da esquerda. A ponta está longe da linha rosa. Se eu só deslizar a asa pro lado, a ponta vai ficar perto da linha. Viu? Não ficou igual ao espelho. No espelho em pé, a asa fica virada pro outro lado e a ponta continua longe da linha. Já a água de uma poça parece um espelho deitado. Repare na árvore. No reflexo, a copa da árvore aparece embaixo. [upbeat, encouraging voice] Faça como a Debinha. Junte as palmas das mãos, como se uma fosse o espelho da outra. [short pause] Uma palma fica de frente para a outra.",
           "naTela": [
             [
-              "A Debinha pintou meia borboleta num papel quadriculado e quer a outra metade.",
+              "Oi!",
               "Debinha no quarto com um papel quadriculado: meia borboleta à esquerda de uma linha rosa. Helena à esquerda"
             ],
             [
-              "Esta asa termina a três casas da linha. Onde ela termina do outro lado?",
+              "Olhe a pontinha da asa lá em cima. Onde fica essa ponta no espelho?",
               "pausa de 3 s: nada se mexe"
             ],
             [
-              "Conto da linha até a asa: uma, duas, três.",
+              "Vou contar nessa fileira, da linha rosa até a pontinha azul.",
               "as casas acendem da linha para a esquerda e depois da linha para a direita"
             ],
             [
-              "É a mesma distância, do outro lado da linha.",
+              "Para cada casa azul, procure a mesma distância, do outro lado da linha.",
               "as casas da outra metade se pintam, uma a uma"
             ],
             [
@@ -4729,15 +4753,15 @@
               "o Zappy aparece ao lado do papel, longe da borboleta, e fala"
             ],
             [
-              "Quase, Zappy: o espelho troca a esquerda pela direita.",
+              "Quase, Zappy!",
               "lado a lado: a asa no espelho, virada, e a asa deslizada, na mesma posição"
             ],
             [
-              "É como olhar uma árvore numa poça de água: do outro lado da borda, tudo aparece virado.",
+              "Já a água de uma poça parece um espelho deitado.",
               "desenho de 2 a 3 s: uma árvore e o reflexo dela numa poça"
             ],
             [
-              "Encoste as palmas das mãos: uma é o espelho da outra.",
+              "Faça como a Debinha. Junte as palmas das mãos, como se uma fosse o espelho da outra.",
               "pausa de 3 s: volta ao quarto; a borboleta inteira, parada"
             ]
           ]
@@ -4745,14 +4769,14 @@
         {
           "key": "aplicar",
           "titulo": "O papel dobrado",
-          "fala": "[thoughtful] No espelho, cada casa fica à mesma distância da linha. [upbeat, welcoming voice] O Dedé dobrou um papel ao meio e fez um furo. [interested, animated voice] Vou abrir para ver! [curious] Quantos furos vão aparecer no papel aberto? [short pause] [confident, clear, unhurried voice] O papel dobrado tem duas camadas. O furo passa pelas duas camadas. [pleased, lively voice] Aberto, aparecem dois furos, um de cada lado da dobra, à mesma distância. [engaging, energetic, conversational voice] A dobra funciona como o espelho. Essa linha se chama eixo de simetria. [upbeat, encouraging voice] Agora é a sua vez: a linha rosa é o espelho. Pinte o outro lado da figura. [curious] Qual casa da figura está mais perto da linha? [short pause] [upbeat, encouraging voice] Observe a distância até a linha e procure a mesma distância do outro lado.",
+          "fala": "[thoughtful] Lembra da borboleta da Debinha? Cada pontinha da asa ficou à mesma distância da linha rosa. Hoje essa linha vai ser a dobra de um papel. [upbeat, welcoming voice] O Dedé dobrou a folha ao meio e fez um furo longe da dobra. [interested, animated voice] Vou abrir para ver! [curious] Quantos furos vão aparecer no papel aberto? [short pause] [confident, clear, unhurried voice] Vamos olhar de lado. O papel dobrado tem duas camadas, uma em cima da outra. O furo passa pelas duas camadas. [pleased, lively voice] Abrindo o papel, aparecem dois furos! Estão na mesma fileira. Olha a distância até a dobra. Duas casas de um lado e duas casas do outro. [engaging, energetic, conversational voice] A dobra funciona como o espelho. Essa linha se chama eixo de simetria. [upbeat, encouraging voice] No jogo, primeiro complete o desenho no espelho. Comece na fileira de cima. A casa azul que encosta na linha rosa tem uma parceira bem do outro lado. Toque pra pintar. Toque de novo se quiser apagar. [engaging, energetic, conversational voice] Faça o mesmo com as outras casas azuis, sempre na mesma fileira. Toque em Conferir. Depois, veja a seta apontando pra esquerda. Imagine essa seta no espelho em pé. Pra onde a ponta vai ficar virada? Na outra rodada, o papel foi dobrado e furado em dois lugares. Os pontinhos escuros já estão aí. Toque do outro lado da dobra pra marcar os furos que faltam. [curious] Olhando o ponto de baixo, em qual casa você vai tocar do outro lado? [short pause] [upbeat, encouraging voice] Conte da dobra até o ponto e repita a contagem do outro lado. Depois de conferir, conte todos os furos do papel aberto. Lembre de contar os escuros também!",
           "naTela": [
             [
-              "No espelho, cada casa fica à mesma distância da linha.",
+              "Lembra da borboleta da Debinha?",
               "o desenho da ideia da parte 1, pequeno, ao lado da Helena"
             ],
             [
-              "O Dedé dobrou um papel ao meio e fez um furo.",
+              "O Dedé dobrou a folha ao meio e fez um furo longe da dobra.",
               "Dedé à mesa com um papel dobrado e um furador; um furo no papel. Helena à esquerda"
             ],
             [
@@ -4760,22 +4784,27 @@
               "Dedé fala, com as mãos no papel ainda dobrado; nada mais se mexe"
             ],
             ["Quantos furos vão aparecer no papel aberto?", "pausa de 3 s: nada se mexe"],
+            ["Vamos olhar de lado.", "o papel de perfil: as duas camadas e o furo atravessando"],
             [
-              "O papel dobrado tem duas camadas.",
-              "o papel de perfil: as duas camadas e o furo atravessando"
-            ],
-            [
-              "Aberto, aparecem dois furos, um de cada lado da dobra, à mesma distância.",
+              "Abrindo o papel, aparecem dois furos!",
               "o papel se abre; os dois furos acendem e as casas até a dobra são contadas"
             ],
             ["A dobra funciona como o espelho.", "o papel aberto, com a dobra acesa"],
             [
-              "Agora é a sua vez: a linha rosa é o espelho.",
+              "No jogo, primeiro complete o desenho no espelho.",
               "fusão para o palco do jogo da aula 27: a malha com a figura azul de um lado da linha"
             ],
             [
-              "Qual casa da figura está mais perto da linha?",
-              "pausa de 3 s: nenhuma casa pintada do outro lado"
+              "Faça o mesmo com as outras casas azuis, sempre na mesma fileira.",
+              "completar a malha e localizar a seta. As duas direções aparecem sem escolher"
+            ],
+            [
+              "Na outra rodada, o papel foi dobrado e furado em dois lugares.",
+              "dois furos escuros à esquerda da linha tracejada"
+            ],
+            [
+              "Olhando o ponto de baixo, em qual casa você vai tocar do outro lado?",
+              "pausa de 3 s: realçar a fileira, sem dar a resposta"
             ]
           ]
         }
@@ -4817,16 +4846,16 @@
         {
           "key": "ideia",
           "titulo": "Dois ponteiros, duas contagens",
-          "fala": "[upbeat, welcoming voice] O Dedé quer saber que horas são para não perder o desenho animado. [curious] Qual ponteiro você olha primeiro? [short pause] [engaging, energetic, conversational voice] O pequeno. O ponteiro pequeno diz a hora, e o grande conta os minutos. O pequeno passou do quatro: são quatro horas e alguma coisa. [confident, clear, unhurried voice] O grande anda cinco minutos de um número para o outro. Do doze até o um, cinco. Até o dois, dez. [pleased, lively voice] São quatro horas e dez minutos. No relógio digital aparece assim: quatro, dois pontinhos, dez. [curious] O ponteiro está no dois. Não são dois minutos? [engaging, energetic, conversational voice] Não, Zappy: aquele dois é das horas. Para os minutos, conto de cinco em cinco. [upbeat, encouraging voice] Conte comigo, de cinco em cinco, até o número seis do relógio. [short pause] Cinco, dez, quinze, vinte, vinte e cinco, trinta minutos.",
+          "fala": "[upbeat, welcoming voice] Oi! O desenho do Dedé começa às quatro e meia. Será que já começou? Vamos descobrir que horas são. [curious] Qual dos dois ponteiros mostra as horas? [short pause] [engaging, energetic, conversational voice] O pequeno. O ponteiro pequeno diz a hora, e o grande conta os minutos. Olha o pequeno, azul escuro. Já passou do quatro e ainda não chegou ao cinco. Então são quatro horas e mais alguns minutos. [confident, clear, unhurried voice] Agora siga o grande, laranja. Cada risquinho vale um minuto. Comece no doze, que é o zero. Até o número um, conte os risquinhos. Um, dois, três, quatro, cinco! De um número para o outro são cinco minutos. E do um até o dois, mais cinco. Cinco mais cinco, dez. [pleased, lively voice] São quatro horas e dez minutos. No relógio digital aparece assim: quatro, dois pontinhos, dez. [curious] O ponteiro está no dois. Não são dois minutos? [engaging, energetic, conversational voice] Seriam duas horas se o pequeno apontasse pro dois, Zappy. Quem está ali é o grande. Ele já andou dois grupos de cinco minutos. [upbeat, encouraging voice] E o desenho do Dedé? Quatro e meia é o mesmo que quatro e trinta. Aponte na tela. Onde o ponteiro grande vai estar quando o desenho começar? [short pause] Vamos contar desde o doze. Cinco, dez, quinze, vinte, vinte e cinco, trinta! No seis! Então, às quatro e dez, o desenho ainda não começou.",
           "naTela": [
             [
-              "O Dedé quer saber que horas são para não perder o desenho animado.",
+              "Oi!",
               "Dedé no tapete olhando um relógio de ponteiros que marca 4 horas e 10 minutos. Helena à esquerda"
             ],
-            ["Qual ponteiro você olha primeiro?", "pausa de 3 s: nada se mexe"],
+            ["Qual dos dois ponteiros mostra as horas?", "pausa de 3 s: nada se mexe"],
             ["O pequeno.", "o ponteiro pequeno acende, um pouco depois do 4"],
             [
-              "O grande anda cinco minutos de um número para o outro.",
+              "Agora siga o grande, laranja.",
               "o caminho do ponteiro grande acende em dois arcos, com o 5 e o 10"
             ],
             ["São quatro horas e dez minutos.", "um relógio digital aparece ao lado marcando 4:10"],
@@ -4835,22 +4864,22 @@
               "o Zappy aparece no canto do tapete, longe do relógio, e fala"
             ],
             [
-              "Não, Zappy: aquele dois é das horas.",
+              "Seriam duas horas se o pequeno apontasse pro dois, Zappy.",
               "em volta do relógio aparecem 5, 10, 15, ao lado do 1, do 2 e do 3"
             ],
             [
-              "Conte comigo, de cinco em cinco, até o número seis do relógio.",
-              "pausa de 3 s: volta à sala; o relógio parado, com os minutos em volta"
+              "E o desenho do Dedé? Quatro e meia é o mesmo que quatro e trinta. Aponte na tela. Onde o ponteiro grande vai estar quando o desenho começar?",
+              "pausa de 3 s: o relógio em 4:10 aguarda o palpite. Dedé aponta o mostrador"
             ]
           ]
         },
         {
           "key": "aplicar",
           "titulo": "Quanto falta para a hora",
-          "fala": "[thoughtful] No relógio, os minutos contam de cinco em cinco. [upbeat, welcoming voice] São duas e quarenta. A Debinha vai ligar para a avó às três horas. [curious] Falta muito para as três? Quantos minutos faltam? [short pause] [confident, clear, unhurried voice] Uma hora tem 60 minutos. Já passaram quarenta. De quarenta até sessenta: dez, vinte. [pleased, lively voice] Faltam vinte minutos. [engaging, energetic, conversational voice] E para saber quando uma coisa começou, eu volto no relógio. Acabou às cinco e durou vinte minutos? Volto vinte: começou às quatro e quarenta. E cada minuto tem sessenta segundos. Um segundo passa rápido: é o tempo de uma palma. [upbeat, encouraging voice] Agora é a sua vez: o relógio marca três horas. Leve os ponteiros até três e vinte e cinco. [curious] Em qual número o ponteiro grande vai parar? [short pause] [upbeat, encouraging voice] Comece no doze e conte de cinco em cinco.",
+          "fala": "[thoughtful] Lembra do ponteiro grande? De um número para o outro passam cinco minutos. [upbeat, welcoming voice] São duas e quarenta. A Debinha vai ligar para a avó às três horas. [curious] Falta muito para as três? Quantos minutos faltam? [short pause] [confident, clear, unhurried voice] Uma hora tem sessenta minutos. Olha o ponteiro grande no oito. Já passaram quarenta minutos. Vamos até o doze. Do oito até o dez, passaram mais dez minutos. E do dez até o doze, mais dez. Chegamos às três horas! [pleased, lively voice] Dez mais dez dá vinte. Faltam vinte minutos. [engaging, energetic, conversational voice] E para saber quando uma coisa começou, eu volto no relógio. Um filme acabou às cinco em ponto. Durou vinte minutos. Olhe o ponteiro grande voltando. Dez minutos antes, eram quatro e cinquenta. Volto mais dez e chego às quatro e quarenta. Foi aí que o filme começou! E num minuto inteiro cabem sessenta segundos. Veja o contador. Cinquenta e oito, cinquenta e nove, sessenta! Completou um minuto. [upbeat, encouraging voice] No jogo, faça o relógio marcar três e vinte e cinco. Ele começa às três em ponto. Toque em mais cinco minutos. Veja o ponteiro grande andar até o um. Se passar do lugar, toque em menos cinco minutos pra voltar. [engaging, energetic, conversational voice] Quando terminar, toque em Conferir e responda à pergunta. Na segunda rodada, os ponteiros ficam parados. Olhe a hora que eles mostram. Use os botões pra mudar o relógio digital até os dois marcarem a mesma hora. Depois, pense em quanto falta pra próxima hora. No desafio, o filme acabou às quatro e dez. Durou cinquenta minutos. Use o botão de menos cinco minutos pra voltar. Conte quanto já voltou. Cinco, dez. Continue até voltar cinquenta minutos. [curious] Depois vem uma pergunta sobre segundos. Quantos segundos tem um minuto mesmo? [short pause] [upbeat, encouraging voice] Sessenta segundos! Veja quantos já passaram e conte os que faltam pra chegar a sessenta.",
           "naTela": [
             [
-              "No relógio, os minutos contam de cinco em cinco.",
+              "Lembra do ponteiro grande?",
               "o desenho da ideia da parte 1, pequeno, ao lado da Helena"
             ],
             [
@@ -4860,28 +4889,39 @@
             ["Falta muito para as três?", "Debinha fala, olhando o relógio; nada mais se mexe"],
             ["Quantos minutos faltam?", "pausa de 3 s: nada se mexe"],
             [
-              "Uma hora tem 60 minutos.",
+              "Uma hora tem sessenta minutos.",
               "uma linha do tempo de 0 a 60; quarenta já cheios, dois saltos de dez até o 60"
             ],
-            ["Faltam vinte minutos.", "o 20 aparece sobre os dois saltos"],
+            ["Dez mais dez dá vinte.", "o 20 aparece sobre os dois saltos"],
             [
               "E para saber quando uma coisa começou, eu volto no relógio.",
               "na linha do tempo, um pino sai das 5 horas e volta dois saltos de dez, até 4h40"
             ],
             [
-              "E cada minuto tem sessenta segundos.",
-              "o ponteiro dos segundos dá uma volta; ao lado, duas mãos batem uma palma"
+              "E num minuto inteiro cabem sessenta segundos.",
+              "contador nos últimos três segundos, sem acelerar o ponteiro do relógio"
             ],
             [
-              "Agora é a sua vez: o relógio marca três horas.",
+              "No jogo, faça o relógio marcar três e vinte e cinco.",
               "fusão para o palco do jogo da aula 28: o relógio de ponteiros em 3 horas"
             ],
-            ["Em qual número o ponteiro grande vai parar?", "pausa de 3 s: os ponteiros não andam"]
+            [
+              "Quando terminar, toque em Conferir e responda à pergunta.",
+              "conferir, pergunta e painel de 10 horas com o primeiro avanço no digital"
+            ],
+            [
+              "No desafio, o filme acabou às quatro e dez.",
+              "partir de 4:10 e voltar duas vezes até 4:00. Mostrar 10 dos 50 minutos, sem resolver"
+            ],
+            [
+              "Depois vem uma pergunta sobre segundos. Quantos segundos tem um minuto mesmo?",
+              "pausa de 3 s: relógio de segundos. Aguardar a resposta"
+            ]
           ]
         }
       ],
       "unidades": [],
-      "objetivo": "Ler o relógio de ponteiros e o digital e achar quanto falta para uma hora completa.",
+      "objetivo": "Ler as horas nos dois relógios, contar quanto falta e voltar no tempo para descobrir quando um filme começou.",
       "id": "horas-e-minutos",
       "titulo": "Horas, minutos e segundos",
       "teoria": "O ponteiro pequeno diz a hora, e o grande conta os minutos. De um número para o outro, o grande anda 5 minutos. O relógio digital mostra a hora e os minutos separados por dois pontos. Uma hora tem 60 minutos e um minuto tem 60 segundos. Para saber quanto falta, complete até 60.",
@@ -4906,7 +4946,7 @@
         "participacao": "Completar um passo curto, com plano visível. Oferecer leitura compartilhada, áudio e resposta por fala ou desenho.",
         "retirada": "Mudar um dado ou uma condição e convidar a escolher o próximo passo. Retirar pistas matemáticas gradualmente, mantendo apoio de acesso.",
         "evidencia": "Resolver um caso novo e mostrar a estratégia. Copiar o exemplo não comprova compreensão nem transferência automática.",
-        "objetivoDaAula": "Ler o relógio de ponteiros e o digital e achar quanto falta para uma hora completa.",
+        "objetivoDaAula": "Ler as horas nos dois relógios, contar quanto falta e voltar no tempo para descobrir quando um filme começou.",
         "formaDeRegistro": "Fala, desenho, apontamento ou escrita conforme o objetivo; acesso e pista registrados separadamente."
       }
     },
@@ -4917,29 +4957,32 @@
         {
           "key": "ideia",
           "titulo": "Quanto cabe em 1 litro",
-          "fala": "[upbeat, welcoming voice] O Dedé vai fazer um litro de suco, mas só tem um copo de duzentos mililitros. [curious] Quantos copos cheios completam a jarra? [short pause] [engaging, energetic, conversational voice] Litro e mililitro medem o que cabe. O litro é a medida grande: 1 litro são 1000 mililitros. [confident, clear, unhurried voice] Um copo, duzentos. Quatrocentos, seiscentos, oitocentos, mil. [pleased, lively voice] Cinco copos enchem a jarra até a marca. [engaging, energetic, conversational voice] Com o peso é parecido: um quilo são mil gramas. Na feira, você escolhe: uma maçã, em gramas; uma melancia, em quilos. No rótulo da embalagem está escrito quanto tem. O sal de um biscoito é tão pouquinho que vem em miligramas: mil miligramas formam um grama. [upbeat, encouraging voice] Diga em voz alta: um litro, mil mililitros. [short pause] Um litro enche o mesmo espaço que mil mililitros.",
+          "fala": "[upbeat, welcoming voice] Oi! O Dedé quer colocar um litro de água na jarra pra preparar um suco. Olha a marca vermelha. Ele vai usar este copo. Nele cabem duzentos mililitros de água. [curious] Quantas vezes ele precisa encher o copo pra água chegar na marca? [short pause] [engaging, energetic, conversational voice] Litro e mililitro medem o que cabe. Quando o copo está cheio, tem duzentos mililitros. Aqui na jarra, a marca de um litro é o mesmo que mil mililitros. [confident, clear, unhurried voice] O Dedé enche o copo e despeja a água na jarra. Duzentos! Enche de novo e despeja. Duzentos mais duzentos são quatrocentos. Lá vai mais um. Seiscentos. Mais um, oitocentos. E agora, mil mililitros! [pleased, lively voice] Chegou na marca! O Dedé encheu o mesmo copo cinco vezes. [engaging, energetic, conversational voice] E pra saber quanto pesa uma maçã? Na feira, o Dedé põe a maçã na balança. Cento e cinquenta gramas. Agora, a melancia. Três quilos! Um quilo é o mesmo que mil gramas. Olha o pacote de biscoito. Aqui está o peso dos biscoitos em gramas. E essa medida pequenininha aqui no rótulo? É a quantidade de sódio em uma porção. Está em miligramas. Mil miligramas formam um grama. [upbeat, encouraging voice] Vamos voltar à jarra. Diga em voz alta quantos mililitros cabem até a marca de um litro. [short pause] Mil mililitros! É a mesma quantidade de água, só mudou o jeito de medir.",
           "naTela": [
             [
-              "O Dedé vai fazer um litro de suco, mas só tem um copo de duzentos mililitros.",
+              "Oi!",
               "Dedé à mesa com uma jarra vazia, com a marca de 1 litro, e um copo com a etiqueta 200 mL. Helena à esquerda"
             ],
-            ["Quantos copos cheios completam a jarra?", "pausa de 3 s: nada se mexe"],
-            ["Litro e mililitro medem o que cabe.", "a etiqueta 1 L da marca vira 1000 mL"],
-            ["Um copo, duzentos.", "cada copo entra na jarra; a água sobe e o número muda"],
             [
-              "Cinco copos enchem a jarra até a marca.",
-              "a água encosta na marca; cinco copos vazios ao lado"
+              "Quantas vezes ele precisa encher o copo pra água chegar na marca?",
+              "pausa de 3 s: nada se mexe"
             ],
+            ["Litro e mililitro medem o que cabe.", "a etiqueta 1 L da marca vira 1000 mL"],
             [
-              "Com o peso é parecido: um quilo são mil gramas.",
+              "O Dedé enche o copo e despeja a água na jarra.",
+              "cada copo entra na jarra; a água sobe e o número muda"
+            ],
+            ["Chegou na marca!", "a água encosta na marca; cinco marcas de contagem ao lado"],
+            [
+              "E pra saber quanto pesa uma maçã?",
               "uma maçã e uma melancia, cada uma na sua balança, com g e kg"
             ],
             [
-              "No rótulo da embalagem está escrito quanto tem.",
-              "um pacote de biscoito de perto: no rótulo, 200 g e, embaixo, sal 90 mg; os dois acendem na sua vez"
+              "Olha o pacote de biscoito.",
+              "um pacote de biscoito de perto: no rótulo, 200 g e, embaixo, sódio por porção 90 mg; os dois acendem na sua vez"
             ],
             [
-              "Diga em voz alta: um litro, mil mililitros.",
+              "Vamos voltar à jarra. Diga em voz alta quantos mililitros cabem até a marca de um litro.",
               "pausa de 3 s: volta à mesa; a jarra cheia, parada"
             ]
           ]
@@ -4947,10 +4990,10 @@
         {
           "key": "aplicar",
           "titulo": "Do milímetro ao metro",
-          "fala": "[thoughtful] Um litro são mil mililitros, e um quilo são mil gramas. [upbeat, welcoming voice] A Debinha quer uma fita de um metro para enfeitar a parede, e só tem pedaços de vinte e cinco centímetros. [curious] Quantos pedaços ela precisa emendar? [short pause] [confident, clear, unhurried voice] 1 metro são 100 centímetros. Vinte e cinco, cinquenta, setenta e cinco, cem. [pleased, lively voice] Quatro pedaços formam um metro. [curious] E uma formiga, eu meço em metros? [engaging, energetic, conversational voice] Fica melhor em milímetros, Zappy: são os risquinhos da régua. E 1 centímetro são 10 milímetros. Coisa grande, unidade grande. Coisa pequena, unidade pequena. Para uma sala, uso a trena: é uma fita comprida de medir. Para o peso, a balança. Para o tempo, o relógio. [upbeat, encouraging voice] Agora é a sua vez: encha a jarra até a marca de um litro. Há copos de quinhentos e de duzentos e cinquenta mililitros. [curious] Qual copo você vai pôr primeiro? [short pause] [upbeat, encouraging voice] Escolha um copo. Depois veja quanto falta para a marca.",
+          "fala": "[thoughtful] Na jarra, um litro é o mesmo que mil mililitros. Na balança, um quilo é o mesmo que mil gramas. E pra medir uma fita? [upbeat, welcoming voice] A Debinha quer uma fita de um metro para enfeitar a parede, e só tem pedaços de vinte e cinco centímetros. [curious] Quantos pedaços ela precisa emendar? [short pause] [confident, clear, unhurried voice] Um metro tem cem centímetros. Vamos juntar as fitas, uma na ponta da outra, sem deixar espaço. Olhe até onde cada pedaço chega. Vinte e cinco, cinquenta, setenta e cinco, cem. [pleased, lively voice] Quatro pedaços formam um metro. [curious] E uma formiga, eu meço em metros? [engaging, energetic, conversational voice] Pra uma formiga, é melhor usar milímetros, Zappy! Encoste o zero da régua numa ponta da formiga. Até a outra ponta, conte os espacinhos entre os risquinhos. Um, dois, três, quatro, cinco milímetros! Dez milímetros formam um centímetro. Com a mesma régua dá pra medir um lápis em centímetros. Para uma sala, uso a trena: é uma fita comprida de medir. Para saber o peso, uso a balança. Para marcar o tempo de uma corrida, uso o relógio. [upbeat, encouraging voice] No jogo, encha a jarra até a marca de um litro. Agora os copos são de quinhentos e de duzentos e cinquenta mililitros. Toque no sinal de mais do copo que escolheu. Olha a água subindo! Se passar da marca, toque no sinal de menos pra tirar um copo. [engaging, energetic, conversational voice] Quando chegar na linha, toque em Conferir e responda à pergunta. Na rodada das fitas, use o mais pra juntar pedaços. Compare as pontas. A fita de baixo precisa terminar junto com a de cima. No desafio, forme pares. Toque no lápis e depois na régua. Viu onde o lápis ficou? Se quiser trocar, toque nele de novo e escolha outro lugar. [curious] E pra saber o peso da maçã, qual instrumento você vai escolher? [short pause] [upbeat, encouraging voice] A balança! Agora descubra os outros pares. Depois, pense em qual unidade combina com o tamanho de um lápis.",
           "naTela": [
             [
-              "Um litro são mil mililitros, e um quilo são mil gramas.",
+              "Na jarra, um litro é o mesmo que mil mililitros.",
               "o desenho da ideia da parte 1, pequeno, ao lado da Helena"
             ],
             [
@@ -4959,7 +5002,7 @@
             ],
             ["Quantos pedaços ela precisa emendar?", "pausa de 3 s: nada se mexe"],
             [
-              "1 metro são 100 centímetros.",
+              "Um metro tem cem centímetros.",
               "os pedaços se emendam embaixo da fita de 1 metro, com a contagem"
             ],
             ["Quatro pedaços formam um metro.", "as duas fitas terminam juntas"],
@@ -4968,19 +5011,30 @@
               "o Zappy aparece ao lado da parede, longe das fitas, e fala"
             ],
             [
-              "Fica melhor em milímetros, Zappy: são os risquinhos da régua.",
+              "Pra uma formiga, é melhor usar milímetros, Zappy!",
               "uma formiga ao lado da régua; os dez risquinhos de um centímetro acendem"
             ],
-            ["Coisa grande, unidade grande.", "a fita e a formiga paradas"],
+            [
+              "Com a mesma régua dá pra medir um lápis em centímetros.",
+              "a fita e a formiga paradas"
+            ],
             [
               "Para uma sala, uso a trena: é uma fita comprida de medir.",
               "a trena se estica no chão da sala; depois aparecem a balança com uma maçã e o relógio"
             ],
             [
-              "Agora é a sua vez: encha a jarra até a marca de um litro.",
+              "No jogo, encha a jarra até a marca de um litro.",
               "fusão para o palco do jogo da aula 29: a jarra vazia e os dois tipos de copo"
             ],
-            ["Qual copo você vai pôr primeiro?", "pausa de 3 s: nenhuma água na jarra"]
+            [
+              "Quando chegar na linha, toque em Conferir e responda à pergunta.",
+              "conferir, escolher e juntar fitas de 50, 20 e 10 centímetros"
+            ],
+            ["No desafio, forme pares.", "destacar o lápis e a régua em sequência e mostrar o par"],
+            [
+              "E pra saber o peso da maçã, qual instrumento você vai escolher?",
+              "pausa de 3 s: maçã selecionada, quatro instrumentos à vista"
+            ]
           ]
         }
       ],
@@ -5021,29 +5075,26 @@
         {
           "key": "ideia",
           "titulo": "Mais chance não é certeza",
-          "fala": "[upbeat, welcoming voice] A Debinha pôs quatro bolas num saco: três amarelas e uma azul. Ela vai tirar uma sem olhar. [curious] Que cor tem mais chance de sair? [short pause] [engaging, energetic, conversational voice] Primeiro, o que pode sair: amarela ou azul. São só esses dois resultados de cor. [pleased, lively voice] A amarela tem mais chance, porque há três amarelas e só uma azul. [interested, animated voice] Eu tirei a azul! [engaging, energetic, conversational voice] Pode acontecer! Mais chance não quer dizer certeza. A azul estava no saco, então também podia sair. É como olhar o céu cheio de nuvens escuras: a chuva tem muita chance, mas pode não vir. [upbeat, encouraging voice] Mostre nos dedos quantas bolas dão chance para a amarela. [short pause] Três amarelas. A azul também tem chance.",
+          "fala": "[upbeat, welcoming voice] Oi! Vamos brincar de adivinhar? A Debinha pôs quatro bolas num saco. Três amarelas e uma azul. Todas do mesmo tamanho. Ela vai misturar bem e tirar uma sem olhar. [curious] Que cor tem mais chance de sair? [short pause] [engaging, energetic, conversational voice] Vamos conferir as cores que estão no saco. Amarela ou azul. São as duas cores que podem sair. [pleased, lively voice] Olhe quantas amarelas. Uma, duas, três! E quantas azuis? Uma só. A amarela tem mais chance. Vamos ver o que a Debinha tirou? [interested, animated voice] Eu tirei a azul! [engaging, energetic, conversational voice] Que surpresa! A azul tinha menos chance, mas estava no saco. Ela também podia sair! Mais chance não quer dizer certeza. Vou devolver a azul e misturar de novo. É como olhar o céu cheio de nuvens escuras: a chuva tem muita chance, mas pode não vir. [upbeat, encouraging voice] Voltando ao saco da Debinha, mostre nos dedos quantas bolas amarelas estão lá dentro. [short pause] Três amarelas. A azul também tem chance.",
           "naTela": [
             [
-              "A Debinha pôs quatro bolas num saco: três amarelas e uma azul.",
+              "Oi!",
               "Debinha no tapete com um saco transparente para quem assiste: três bolas amarelas e uma azul. Helena à esquerda"
             ],
             ["Que cor tem mais chance de sair?", "pausa de 3 s: nada se mexe"],
             [
-              "Primeiro, o que pode sair: amarela ou azul.",
+              "Vamos conferir as cores que estão no saco.",
               "uma bola amarela e uma azul aparecem ao lado do saco"
             ],
-            [
-              "A amarela tem mais chance, porque há três amarelas e só uma azul.",
-              "as três amarelas acendem; depois, a azul"
-            ],
+            ["Olhe quantas amarelas.", "as três amarelas acendem; depois, a azul"],
             ["Eu tirei a azul!", "Debinha fala, com a bola azul na mão; nada mais se mexe"],
-            ["Pode acontecer!", "a bola azul volta ao saco; as quatro bolas à vista"],
+            ["Que surpresa!", "a bola azul volta ao saco; as quatro bolas à vista"],
             [
               "É como olhar o céu cheio de nuvens escuras: a chuva tem muita chance, mas pode não vir.",
               "desenho de 2 a 3 s: uma nuvem escura e um guarda-chuva fechado"
             ],
             [
-              "Mostre nos dedos quantas bolas dão chance para a amarela.",
+              "Voltando ao saco da Debinha, mostre nos dedos quantas bolas amarelas estão lá dentro.",
               "pausa de 3 s: volta ao tapete; o saco parado"
             ]
           ]
@@ -5051,14 +5102,14 @@
         {
           "key": "aplicar",
           "titulo": "Certo e impossível",
-          "fala": "[thoughtful] Quem tem mais bolas no saco tem mais chance de sair. [upbeat, welcoming voice] O Dedé fez outro saco, com cinco bolas, todas verdes. [curious] Se ele tirar uma bola, dá para saber a cor antes? [short pause] [pleased, lively voice] Dá! Todas são verdes, então é certo que sai verde. [curious] E sair vermelha, tem alguma chance? [engaging, energetic, conversational voice] Nenhuma, Zappy: não há vermelha nesse saco. Impossível é o que não pode acontecer. [confident, clear, unhurried voice] Se eu puser uma vermelha com as cinco verdes, sair vermelha fica pouco provável, e sair verde, muito provável. [engaging, energetic, conversational voice] E se fossem cem verdes e uma vermelha? Seria improvável: quase nunca sai, mas pode sair. [upbeat, encouraging voice] Agora é a sua vez: ponha seis bolas no saco, azuis e vermelhas. A azul precisa ter mais chance. [curious] De qual cor você vai pôr mais bolas? [short pause] [upbeat, encouraging voice] Antes de testar, compare quantas bolas há de cada cor.",
+          "fala": "[thoughtful] Lembra das bolas da Debinha? Havia mais amarelas, mas ela tirou a única azul. Ter menos chance é diferente de não ter chance nenhuma. [upbeat, welcoming voice] Agora o Dedé colocou cinco bolas em outro saco. Olhe cada uma delas. [curious] Se ele tirar uma bola, dá para saber a cor antes? [short pause] [pleased, lively voice] Dá! São cinco bolas verdes. Não importa qual ele pegue. É certo que vai sair uma bola verde. [curious] E sair vermelha, tem alguma chance? [engaging, energetic, conversational voice] Nenhuma, Zappy! Veja a vermelha aqui fora. Não tem nenhuma vermelha dentro do saco. Sair vermelha é impossível. Impossível é o que não pode acontecer. [confident, clear, unhurried voice] Agora vou pôr a vermelha lá dentro. Mudou! Já dá pra tirar a vermelha. É pouco provável, porque só tem uma. E é muito provável que saia verde, porque tem cinco. [engaging, energetic, conversational voice] E se fossem cem verdes e só uma vermelha? Tirar a vermelha seria ainda mais difícil. É improvável, mas continua sendo possível. [upbeat, encouraging voice] No jogo, ponha seis bolas no saco. Toque no mais perto da bola azul pra colocar uma azul. Aqui você coloca uma vermelha. Veja o total. Ainda faltam quatro pra chegar a seis. Quer tirar uma bola? Toque no menos da cor que você quer tirar. [engaging, energetic, conversational voice] A ideia é deixar a azul com mais chance de sair. Quando terminar, toque em Conferir e responda à pergunta. Na outra rodada, são cinco bolas. Agora você pode escolher entre azul, amarelo e verde. Mas tem uma regra. Tem que ser impossível sair verde. [curious] Se colocar só uma verde, ainda dá pra ela sair? [short pause] [upbeat, encouraging voice] Dá, sim! Até uma só tem chance. Pense em quais cores você pode usar pra completar as cinco bolas sem deixar nenhuma verde.",
           "naTela": [
             [
-              "Quem tem mais bolas no saco tem mais chance de sair.",
+              "Lembra das bolas da Debinha?",
               "o desenho da ideia da parte 1, pequeno, ao lado da Helena"
             ],
             [
-              "O Dedé fez outro saco, com cinco bolas, todas verdes.",
+              "Agora o Dedé colocou cinco bolas em outro saco.",
               "Dedé no quarto com um saco de cinco bolas verdes. Helena à esquerda"
             ],
             ["Se ele tirar uma bola, dá para saber a cor antes?", "pausa de 3 s: nada se mexe"],
@@ -5068,22 +5119,29 @@
               "o Zappy aparece ao lado da cama, longe do saco, e fala"
             ],
             [
-              "Nenhuma, Zappy: não há vermelha nesse saco.",
+              "Nenhuma, Zappy!",
               "uma bola vermelha aparece fora do saco, com um traço em volta vazio dentro dele"
             ],
             [
-              "Se eu puser uma vermelha com as cinco verdes, sair vermelha fica pouco provável, e sair verde, muito provável.",
+              "Agora vou pôr a vermelha lá dentro.",
               "a bola vermelha entra no saco, junto das cinco verdes"
             ],
             [
-              "E se fossem cem verdes e uma vermelha?",
+              "E se fossem cem verdes e só uma vermelha?",
               "o saco cresce, cheio de bolas verdes, com uma vermelha no meio"
             ],
             [
-              "Agora é a sua vez: ponha seis bolas no saco, azuis e vermelhas.",
+              "No jogo, ponha seis bolas no saco.",
               "fusão para o palco do jogo da aula 30: o saco vazio e as bolas das duas cores"
             ],
-            ["De qual cor você vai pôr mais bolas?", "pausa de 3 s: nenhuma bola no saco"]
+            [
+              "A ideia é deixar a azul com mais chance de sair.",
+              "destacar Conferir e mostrar o saco vazio da segunda rodada, com os três controles"
+            ],
+            [
+              "Se colocar só uma verde, ainda dá pra ela sair?",
+              "pausa de 3 s: uma única bola verde entre as cinco"
+            ]
           ]
         }
       ],
@@ -5123,28 +5181,28 @@
         {
           "key": "ideia",
           "titulo": "Da pergunta ao gráfico",
-          "fala": "[upbeat, welcoming voice] A Debinha quer saber qual suco a turma prefere e perguntou a cada pessoa. [curious] Como contar sem esquecer nem repetir ninguém? [short pause] [engaging, energetic, conversational voice] Conte cada resposta uma vez só: contou, marca. Cada cartão marcado vira um risquinho na tabela. [confident, clear, unhurried voice] Laranja, cinco. Uva, três. Limão, dois. [engaging, energetic, conversational voice] Agora o gráfico: uma coluna para cada suco, um quadradinho para cada resposta. [pleased, lively voice] A coluna mais alta é a da laranja: é o suco que mais aparece. Ele tem a maior frequência. A do limão é a mais baixa: tem a menor frequência. [engaging, energetic, conversational voice] É como arrumar brinquedos em pilhas: na pilha certa, dá para ver de longe qual tem mais. [upbeat, encouraging voice] Mostre nos dedos quantas pessoas escolheram uva. [short pause] Três pessoas escolheram uva.",
+          "fala": "[upbeat, welcoming voice] Oi! Qual é o seu suco preferido? A Debinha fez essa pergunta pra dez colegas. Cada um escolheu um sabor. E aqui estão as respostas. [curious] Como contar sem esquecer nem repetir ninguém? [short pause] [engaging, energetic, conversational voice] Conte cada resposta uma vez só. Olhe o primeiro cartão. Laranja! Marco o cartão e faço um risquinho na linha da laranja. No segundo, uva. Marco e faço um risquinho na linha da uva. Agora faço o mesmo com os outros cartões. Viu como cada risquinho fica na linha do seu sabor? [confident, clear, unhurried voice] Vamos contar os risquinhos? Laranja tem cinco. Uva tem três. E limão, dois. [engaging, energetic, conversational voice] Posso mostrar as mesmas respostas num gráfico. Cada sabor tem uma coluna. Para cada risquinho, ponho um quadradinho. Cinco pra laranja, três pra uva e dois pro limão. [pleased, lively voice] Qual suco ganhou? Olhe a coluna mais alta. Laranja! O número de vezes que um sabor aparece é a frequência. A laranja tem a maior frequência. E olha a coluna mais baixinha. O limão tem a menor frequência. [engaging, energetic, conversational voice] É como empilhar bloquinhos do mesmo tamanho, começando no chão. De longe dá pra ver qual pilha tem mais. [upbeat, encouraging voice] Mostre nos dedos quantas pessoas escolheram uva. [short pause] Três pessoas escolheram uva.",
           "naTela": [
             [
-              "A Debinha quer saber qual suco a turma prefere e perguntou a cada pessoa.",
+              "Oi!",
               "Debinha na praça com uma prancheta e dez cartões misturados, cada um com um suco: laranja, uva ou limão. Helena à esquerda"
             ],
             ["Como contar sem esquecer nem repetir ninguém?", "pausa de 3 s: nada se mexe"],
             [
-              "Conte cada resposta uma vez só: contou, marca.",
+              "Conte cada resposta uma vez só.",
               "um cartão ganha um visto e um risquinho aparece na linha do suco; depois outro"
             ],
-            ["Laranja, cinco.", "os três totais aparecem na tabela, um de cada vez"],
+            ["Vamos contar os risquinhos?", "os três totais aparecem na tabela, um de cada vez"],
             [
-              "Agora o gráfico: uma coluna para cada suco, um quadradinho para cada resposta.",
+              "Posso mostrar as mesmas respostas num gráfico.",
               "as três colunas crescem, quadradinho por quadradinho"
             ],
             [
-              "A coluna mais alta é a da laranja: é o suco que mais aparece.",
+              "Qual suco ganhou?",
               "a coluna da laranja acende, e depois a do limão; o título \"Suco preferido da turma\" aparece em cima"
             ],
             [
-              "É como arrumar brinquedos em pilhas: na pilha certa, dá para ver de longe qual tem mais.",
+              "É como empilhar bloquinhos do mesmo tamanho, começando no chão.",
               "desenho de 2 a 3 s: três pilhas de blocos de alturas diferentes"
             ],
             [
@@ -5156,40 +5214,46 @@
         {
           "key": "aplicar",
           "titulo": "O gráfico responde perguntas",
-          "fala": "[thoughtful] No gráfico, cada quadradinho é uma resposta. [upbeat, welcoming voice] O Dedé fez outra pesquisa na turma: como cada pessoa vai à escola. Seis vão a pé, quatro de ônibus e duas de bicicleta. [curious] Quantas pessoas vão a pé a mais do que de bicicleta? [short pause] [confident, clear, unhurried voice] Comparo as duas colunas. Até o dois elas empatam. A do a pé continua: três, quatro, cinco, seis. [pleased, lively voice] São quatro a mais. A pergunta pede a diferença, não a coluna inteira. [curious] E quantas pessoas responderam ao todo? [engaging, energetic, conversational voice] Boa, Zappy! Cada pessoa deu uma resposta. Junto as colunas: seis mais quatro mais dois, doze pessoas. E se a pergunta falar também da turma? Uso a tabela de dupla entrada: a linha diz o jeito de ir, e a coluna diz a turma. [confident, clear, unhurried voice] A pé e de manhã: sigo a linha, sigo a coluna, e elas se encontram no quatro. [upbeat, encouraging voice] Agora é a sua vez: conte as respostas da turma sobre a fruta preferida e monte o gráfico. [curious] Qual fruta você vai contar primeiro? [short pause] [upbeat, encouraging voice] Escolha uma fruta e conte cada cartão dela uma vez só.",
+          "fala": "[thoughtful] Lembra da pesquisa de sucos da Debinha? No gráfico, cada quadradinho é uma resposta. Hoje vamos comparar duas colunas. [upbeat, welcoming voice] O Dedé fez outra pesquisa na turma: como cada pessoa vai à escola. Seis vão a pé, quatro de ônibus e duas de bicicleta. [curious] Mais gente vai a pé do que de bicicleta. Mas quantas pessoas a mais? [short pause] [confident, clear, unhurried voice] Vou juntar as duas colunas, lado a lado. Um par aqui embaixo. Mais um par. E agora? Acabaram as bicicletas! Vamos contar só os quadradinhos que sobraram na coluna de quem vai a pé. Um, dois, três, quatro. [pleased, lively voice] Quatro pessoas a mais! A diferença entre seis e dois é quatro. [curious] E quantas pessoas responderam ao todo? [engaging, energetic, conversational voice] Boa, Zappy! Cada pessoa deu uma resposta. Junto as colunas: seis mais quatro mais dois, doze pessoas. E se o Dedé separar as respostas de quem estuda de manhã e de quem estuda à tarde? Olhe esta tabela de dupla entrada. A linha diz o jeito de ir, e a coluna diz a turma. [confident, clear, unhurried voice] Quantas pessoas da manhã vão a pé? Sigo a linha de quem vai a pé. Desço pela coluna da manhã. No encontro está o quatro. E mais duas à tarde. Somando, dá seis. Confere com o gráfico! [upbeat, encouraging voice] No jogo, a pergunta é sobre a fruta preferida. Cada cartão vale um voto. Veja como começar. Toque nesta maçã. Apareceu uma marquinha. Agora toque no mais da maçã. Subiu um quadradinho! Se contar duas vezes, use o menos pra corrigir. Lembre de marcar cada cartão e tocar uma vez no mais da fruta dele. Quando acabar, toque em Conferir e responda à pergunta. Na outra rodada, toque no número onde a linha e a coluna se encontram. A tabela tem números novos. Olhe com atenção. [curious] Qual fruta você vai contar primeiro? [short pause] [upbeat, encouraging voice] Escolha uma fruta e conte cada cartão dela uma vez só.",
           "naTela": [
             [
-              "No gráfico, cada quadradinho é uma resposta.",
+              "Lembra da pesquisa de sucos da Debinha?",
               "o desenho da ideia da parte 1, pequeno, ao lado da Helena"
             ],
             [
               "O Dedé fez outra pesquisa na turma: como cada pessoa vai à escola.",
               "Dedé à mesa com um gráfico pronto: a pé 6, ônibus 4, bicicleta 2. Helena à esquerda"
             ],
-            ["Quantas pessoas vão a pé a mais do que de bicicleta?", "pausa de 3 s: nada se mexe"],
             [
-              "Comparo as duas colunas.",
+              "Mais gente vai a pé do que de bicicleta. Mas quantas pessoas a mais?",
+              "pausa de 3 s: nada se mexe"
+            ],
+            [
+              "Vou juntar as duas colunas, lado a lado.",
               "as duas colunas lado a lado; os quatro quadradinhos que passam acendem na contagem"
             ],
-            ["São quatro a mais.", "o 4 aparece ao lado da parte que passou"],
+            ["Quatro pessoas a mais!", "o 4 aparece ao lado da parte que passou"],
             [
               "E quantas pessoas responderam ao todo?",
               "o Zappy aparece na ponta da mesa, longe do gráfico, e fala"
             ],
-            ["Boa, Zappy!", "as três colunas se empilham numa só, com o 12 ao lado"],
+            ["Boa, Zappy!", "o total se forma com as parcelas sobre as três colunas"],
             [
-              "E se a pergunta falar também da turma?",
+              "E se o Dedé separar as respostas de quem estuda de manhã e de quem estuda à tarde?",
               "uma tabela com três linhas (a pé, ônibus, bicicleta) e duas colunas (manhã, tarde): 4 e 2, 1 e 3, 1 e 1. Os nomes das linhas acendem; depois, os das colunas"
             ],
             [
-              "A pé e de manhã: sigo a linha, sigo a coluna, e elas se encontram no quatro.",
+              "Quantas pessoas da manhã vão a pé?",
               "a linha a pé e a coluna manhã acendem, e o 4 fica com um contorno"
             ],
             [
-              "Agora é a sua vez: conte as respostas da turma sobre a fruta preferida e monte o gráfico.",
-              "fusão para o palco do jogo da aula 31: os cartões misturados e as três colunas vazias"
+              "No jogo, a pergunta é sobre a fruta preferida.",
+              "fusão para o palco do jogo da aula 31: treze cartões, o primeiro visto e o mais da maçã. Mostrar a nova tabela sem a resposta"
             ],
-            ["Qual fruta você vai contar primeiro?", "pausa de 3 s: nenhum cartão marcado"]
+            [
+              "Qual fruta você vai contar primeiro?",
+              "pausa de 3 s: volta aos treze cartões sem marcas"
+            ]
           ]
         }
       ],
@@ -5230,29 +5294,23 @@
         {
           "key": "ideia",
           "titulo": "A pista que vem primeiro",
-          "fala": "[upbeat, welcoming voice] O Dedé escondeu um carrinho, uma bola e um pião em três caixas: vermelha, azul e verde. [engaging, energetic, conversational voice] Há duas pistas. Uma: a bola não está na caixa azul. Outra: o carrinho está na vermelha. [curious] Qual pista você usa primeiro? [short pause] [confident, clear, unhurried voice] A do carrinho. A pista que só deixa um lugar vem primeiro: carrinho na vermelha. [engaging, energetic, conversational voice] Agora a bola: a vermelha já tem dono, e a azul não pode. Sobra a verde. [pleased, lively voice] E o pião fica na azul. Cada pista tirou um lugar, até sobrar um só. [engaging, energetic, conversational voice] É como montar um quebra-cabeça: você começa pela peça que só cabe num lugar. [upbeat, encouraging voice] Aponte com o dedo a pista que veio primeiro. [short pause] A pista do carrinho já diz exatamente onde ele fica.",
+          "fala": "[upbeat, welcoming voice] Oi! Vamos brincar de detetive? O Dedé escondeu um carrinho, uma bola e um pião. Tem uma caixa vermelha, uma azul e uma verde. Cada caixa guarda um brinquedo só. [engaging, energetic, conversational voice] Há duas pistas. Uma: a bola não está na caixa azul. Outra: o carrinho está na vermelha. [curious] Qual pista você usa primeiro? [short pause] [confident, clear, unhurried voice] Eu começo pela do carrinho. A pista que só deixa um lugar vem primeiro. Veja a tabela. Aqui está o carrinho. Sigo até a caixa vermelha e marco um visto. Nas outras duas, um xis. O carrinho não pode estar em dois lugares. [engaging, energetic, conversational voice] Agora a bola. Na vermelha já tem um brinquedo. E lembra da outra pista? A bola não está na azul. Sobra a verde! [pleased, lively voice] Qual caixa ficou livre? A azul! É lá que está o pião. Vamos abrir pra conferir? Carrinho na vermelha, bola na verde e pião na azul. Cada pista tirou um lugar, até sobrar um só. [engaging, energetic, conversational voice] É como montar um quebra-cabeça: você começa pela peça que só cabe num lugar. [upbeat, encouraging voice] Aponte com o dedo a pista que já dizia o lugar de um brinquedo. [short pause] A pista do carrinho já diz exatamente onde ele fica.",
           "naTela": [
-            [
-              "O Dedé escondeu um carrinho, uma bola e um pião em três caixas: vermelha, azul e verde.",
-              "Dedé com lupa, no quarto, diante das três caixas fechadas. Helena à esquerda"
-            ],
+            ["Oi!", "Dedé com lupa, no quarto, diante das três caixas fechadas. Helena à esquerda"],
             ["Há duas pistas.", "dois cartões de pista aparecem, um de cada vez"],
             ["Qual pista você usa primeiro?", "pausa de 3 s: nada se mexe"],
             [
-              "A do carrinho.",
+              "Eu começo pela do carrinho.",
               "o cartão do carrinho acende; na tabela, a casa carrinho e vermelha ganha um visto, e o resto da linha e da coluna, um xis"
             ],
-            [
-              "Agora a bola: a vermelha já tem dono, e a azul não pode.",
-              "na linha da bola, duas casas ganham xis e a verde ganha um visto"
-            ],
-            ["E o pião fica na azul.", "as três caixas se abrem com os brinquedos dentro"],
+            ["Agora a bola.", "na linha da bola, duas casas ganham xis e a verde ganha um visto"],
+            ["Qual caixa ficou livre?", "as três caixas se abrem com os brinquedos dentro"],
             [
               "É como montar um quebra-cabeça: você começa pela peça que só cabe num lugar.",
               "desenho de 2 a 3 s: uma peça de canto entrando no quebra-cabeça"
             ],
             [
-              "Aponte com o dedo a pista que veio primeiro.",
+              "Aponte com o dedo a pista que já dizia o lugar de um brinquedo.",
               "pausa de 3 s: volta ao quarto; os dois cartões parados"
             ]
           ]
@@ -5260,10 +5318,10 @@
         {
           "key": "ideia-1",
           "titulo": "Par ou ímpar",
-          "fala": "[thoughtful] Uma boa pista tira lugares até sobrar um só. [upbeat, welcoming voice] A Debinha tem nove bonecos de papel e quer pôr todos em duplas para um desfile. [curious] Todos vão ter uma dupla? [short pause] [confident, clear, unhurried voice] Um par, dois pares, três, quatro. E sobrou um. [pleased, lively voice] Nove é ímpar: sobra um sozinho. Número par não deixa ninguém sozinho. [curious] E se chegar mais um boneco? [engaging, energetic, conversational voice] Boa, Zappy! O que estava sozinho ganha dupla: dez é par. Um a mais troca de ímpar para par. É como sapatos: em número par, cada pé tem o seu companheiro. [upbeat, encouraging voice] Junte os dedos de uma mão com os da outra: dez dedos, cinco pares. [short pause] Cinco pares e nenhum dedo sozinho.",
+          "fala": "[thoughtful] Lembra do mistério das caixas? Agora a nossa pista é o que sobra quando juntamos as coisas de duas em duas. [upbeat, welcoming voice] A Debinha tem nove bonecos de papel e quer pôr todos em duplas para um desfile. [curious] Todos vão ter uma dupla? [short pause] [confident, clear, unhurried voice] Vamos juntar dois de cada vez. Um par, dois pares, três pares, quatro pares. E sobrou um boneco! [pleased, lively voice] Nove é ímpar, porque sobrou um. Olhe só os oito que ficaram em duplas. Oito é par. Número par não deixa ninguém sozinho. [curious] E se chegar mais um boneco? [engaging, energetic, conversational voice] Boa, Zappy! O que estava sozinho ganha dupla: dez é par. Um a mais troca de ímpar para par. É como arrumar os sapatos. Temos três pares aqui. Se eu colocar só mais um sapato, vai ficar um sem par. [upbeat, encouraging voice] Abra as duas mãos. Agora encoste uma na outra, dedo com dedo. Quantos pares de dedos você formou? [short pause] Cinco pares e nenhum dedo sozinho.",
           "naTela": [
             [
-              "Uma boa pista tira lugares até sobrar um só.",
+              "Lembra do mistério das caixas?",
               "o desenho da ideia da parte 1, pequeno, ao lado da Helena"
             ],
             [
@@ -5272,11 +5330,11 @@
             ],
             ["Todos vão ter uma dupla?", "pausa de 3 s: nada se mexe"],
             [
-              "Um par, dois pares, três, quatro.",
+              "Vamos juntar dois de cada vez.",
               "os bonecos se juntam dois a dois; o nono fica sozinho"
             ],
             [
-              "Nove é ímpar: sobra um sozinho.",
+              "Nove é ímpar, porque sobrou um.",
               "o 9 aparece com o boneco sozinho aceso; ao lado, o 8, com quatro duplas"
             ],
             [
@@ -5285,19 +5343,19 @@
             ],
             ["Boa, Zappy!", "o décimo boneco forma o par que faltava"],
             [
-              "É como sapatos: em número par, cada pé tem o seu companheiro.",
+              "É como arrumar os sapatos.",
               "desenho de 2 a 3 s: três pares de sapatos e um pé sozinho"
             ],
             [
-              "Junte os dedos de uma mão com os da outra: dez dedos, cinco pares.",
-              "pausa de 3 s: volta à praça; as duplas paradas"
+              "Abra as duas mãos. Agora encoste uma na outra, dedo com dedo. Quantos pares de dedos você formou?",
+              "pausa de 3 s: volta à praça. Debinha encosta as palmas e mantém o contato durante a pausa"
             ]
           ]
         },
         {
           "key": "aplicar",
           "titulo": "Quem fala a verdade",
-          "fala": "[thoughtful] Pistas, pares e agora frases: em tudo, a gente testa e tira o que não combina. [upbeat, welcoming voice] O Dedé escondeu um botão num destes três potes, e a Debinha vai achar. Só uma das placas é verdadeira. [engaging, energetic, conversational voice] Amarelo: o botão está aqui. Azul: o botão não está aqui. Roxo: o botão não está no amarelo. [curious] Em qual pote está o botão? [short pause] [confident, clear, unhurried voice] Eu testo um pote de cada vez. Botão no amarelo: a placa amarela e a azul são verdadeiras. São duas, não pode. Botão no roxo: a azul e a roxa são verdadeiras. São duas de novo, não pode. [pleased, lively voice] Botão no azul: só a placa roxa é verdadeira. Combinou! O botão está no azul. [engaging, energetic, conversational voice] Para saber quem fala a verdade, suponha um caso, confira todas as frases e veja se combina. [upbeat, encouraging voice] Agora é a sua vez, com duas pistas e três bichos: gato, cachorro e peixe. O bicho da Debinha mora na água, e o do Dedé não é o gato. [curious] Qual pista você usa primeiro? [short pause] [upbeat, encouraging voice] Comece pela pista que deixa uma única possibilidade.",
+          "fala": "[thoughtful] Pistas, pares e agora frases: em tudo, a gente testa e tira o que não combina. [upbeat, welcoming voice] O Dedé escondeu um botão num destes três potes, e a Debinha vai achar. Só uma das placas é verdadeira. [engaging, energetic, conversational voice] Amarelo: o botão está aqui. Azul: o botão não está aqui. Roxo: o botão não está no amarelo. [curious] Em qual pote está o botão? [short pause] [confident, clear, unhurried voice] Vamos testar um pote de cada vez. Imagine o botão no amarelo. A placa amarela acerta. Ele está aqui. A azul também acerta, porque ele não está no azul. Já são duas verdades! Precisamos de uma só. E se o botão estiver no roxo? A amarela erra. A azul acerta e a roxa também. São duas verdades de novo. [pleased, lively voice] Falta testar o azul. Se o botão está no azul, a amarela erra. A azul diz que ele não está aqui, então também erra. A roxa acerta, porque ele não está no amarelo. Uma verdade só! Vamos abrir? Achamos o botão no azul! [engaging, energetic, conversational voice] Para saber quem fala a verdade, suponha um caso, confira todas as frases e veja se combina. [upbeat, encouraging voice] No jogo, a Debinha, o Dedé e o Júlio têm um bicho cada um. São duas pistas. O bicho da Debinha mora na água. O do Dedé não é o gato. Toque num nome. Depois toque no bicho que combina com a pessoa. Quando todos tiverem um bicho, toque em Conferir. [engaging, energetic, conversational voice] Depois vêm as meias. Toque em Formar par. Viu como duas meias ficam juntas? Continue até não dar mais e confira se sobrou alguma. No quadro, escolha uma figura aqui embaixo. Toque numa casa vazia. Em cada linha e em cada coluna, a mesma figura só pode aparecer uma vez. Comece onde só falta uma. No último desafio, leia as placas das caixas. Só uma diz a verdade. Teste uma caixa de cada vez, como fizemos com os potes. Vamos voltar às pistas dos bichos? [curious] Qual pista você usa primeiro? [short pause] [upbeat, encouraging voice] Comece pela pista que deixa uma única possibilidade.",
           "naTela": [
             [
               "Pistas, pares e agora frases: em tudo, a gente testa e tira o que não combina.",
@@ -5313,15 +5371,15 @@
             ],
             ["Em qual pote está o botão?", "pausa de 3 s: nada se mexe"],
             [
-              "Eu testo um pote de cada vez.",
+              "Vamos testar um pote de cada vez.",
               "o botão aparece, transparente, no pote amarelo; as placas amarela e azul ganham um visto, a roxa um xis, e o teste sai da tabela"
             ],
             [
-              "Botão no roxo: a azul e a roxa são verdadeiras.",
+              "E se o botão estiver no roxo?",
               "o botão transparente passa ao pote roxo; as placas azul e roxa ganham um visto, a amarela um xis, e o teste sai da tabela"
             ],
             [
-              "Botão no azul: só a placa roxa é verdadeira.",
+              "Falta testar o azul.",
               "o botão transparente passa ao pote azul; só a placa roxa ganha um visto; o pote se abre com o botão dentro"
             ],
             [
@@ -5329,8 +5387,17 @@
               "a tabela com os três testes, parada"
             ],
             [
-              "Agora é a sua vez, com duas pistas e três bichos: gato, cachorro e peixe.",
-              "fusão para o palco do jogo da aula 32: a Debinha, o Dedé e o Júlio de um lado e os três bichos do outro"
+              "No jogo, a Debinha, o Dedé e o Júlio têm um bicho cada um.",
+              "fusão para o palco do jogo da aula 32: as pistas, os nomes e os três bichos. Indicar o nome, a região dos bichos e Conferir"
+            ],
+            ["Depois vêm as meias.", "apenas o primeiro par se forma"],
+            [
+              "No quadro, escolha uma figura aqui embaixo.",
+              "sinalizar a escolha de figura e o quadro vazio sem completar a solução"
+            ],
+            [
+              "No último desafio, leia as placas das caixas.",
+              "as caixas da atividade e o retorno às pistas"
             ],
             ["Qual pista você usa primeiro?", "pausa de 3 s: ninguém sai do lugar"]
           ]

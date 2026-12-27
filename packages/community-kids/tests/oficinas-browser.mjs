@@ -56,6 +56,11 @@ async function painelNoLugar(page) {
     const caixa = (seletor) => document.querySelector(seletor).getBoundingClientRect()
     return caixa('.kz-painel').bottom - caixa('[data-live-controls] nav').top
   })
+  const mensagens = page.locator('.kz-sala__painel > ol')
+  if (await mensagens.count()) {
+    const lista = await mensagens.boundingBox()
+    assert.ok(lista && lista.height >= 80, 'Sem espaço para as mensagens')
+  }
   assert.ok(sobra <= 1, `o painel cobre ${Math.round(sobra)}px da barra da chamada`)
 }
 const entrar = depois(tocar('Entrar na oficina'), esperar('Pedir ajuda'), barraNoLugar)
@@ -76,6 +81,35 @@ async function girarNaChamada(page) {
     await barraNoLugar(page)
   }
 }
+async function videosNoLugar(page) {
+  const antes = page.viewportSize()
+  await page.waitForFunction(() => {
+    const videos = [...document.querySelectorAll('.sz-live-stage video')]
+    return videos.length === 6 && videos.every((v) => v.videoWidth > 0)
+  })
+  try {
+    for (const viewport of [antes, { width: 320, height: 640 }]) {
+      await page.setViewportSize(viewport)
+      await barraNoLugar(page)
+      const medidas = await page.evaluate(() => {
+        const caixa = (seletor) => document.querySelector(seletor).getBoundingClientRect()
+        return {
+          nomes: caixa('.sz-live-stage-enlarge').left - caixa('.sz-live-stage-labels').right,
+          cameras: caixa('.sz-live-stage-camera').left - caixa('.sz-live-stage-peers').right,
+          canto:
+            caixa('.sz-live-stage').width >= 672
+              ? caixa('.sz-live-stage-enlarge').top - caixa('.sz-live-stage-camera').bottom
+              : caixa('.sz-live-stage-camera').top - caixa('.sz-live-stage-enlarge').bottom,
+        }
+      })
+      assert.ok(medidas.canto >= 4, 'o botão de ampliar cobre a câmera')
+      assert.ok(medidas.nomes >= 4, 'o botão de ampliar cobre o nome')
+      assert.ok(medidas.cameras >= 4, 'as miniaturas cobrem a câmera de quem apresenta')
+    }
+  } finally {
+    await page.setViewportSize(antes)
+  }
+}
 const ROTEIRO = [
   ['agenda', 'cheia', 'Oficinas', esperar('Vamos fazer um robô')],
   ['agenda', 'marcada', 'OficinasMarcada', esperar('O robô ganha uma missão')],
@@ -86,11 +120,39 @@ const ROTEIRO = [
   ['sala', 'recepcao', 'OficinaRecepcao', esperar('Entrar na oficina')],
   ['sala', 'aberta', 'OficinaPreparar', esperar('Tudo pronto para entrar?')],
   ['sala', 'aberta', 'OficinaAoVivo', depois(entrar, girarNaChamada)],
+  ['sala', 'video', 'OficinaDemonstracao', depois(entrar, videosNoLugar)],
   [
     'sala',
     'aberta',
     'OficinaConversa',
-    depois(entrar, tocar(/^Conversa da turma/), esperar('O meu robô já anda!'), painelNoLugar),
+    depois(
+      entrar,
+      async (page) => {
+        const conversa = page.getByRole('button', { name: /^Conversa da turma/ })
+        const larga = await page.evaluate(
+          () => matchMedia('(min-width: 75rem) and (min-height: 42rem)').matches,
+        )
+        assert.equal(await conversa.getAttribute('aria-expanded'), String(larga))
+        if (larga) {
+          const [palco, painel] = await Promise.all([
+            page.locator('.sz-live-stage').boundingBox(),
+            page.locator('.kz-painel').boundingBox(),
+          ])
+          assert.ok(palco && painel && palco.x + palco.width <= painel.x, 'Conversa sobre o palco')
+          const campo = page.locator('.kz-painel textarea')
+          const tamanho = page.viewportSize()
+          await campo.fill('Minha dúvida')
+          await page.setViewportSize({ width: 834, height: 1112 })
+          assert.equal(await campo.inputValue(), 'Minha dúvida')
+          await page.setViewportSize(tamanho)
+          await conversa.click()
+          await page.locator('.kz-painel').waitFor({ state: 'hidden' })
+        }
+        await conversa.click()
+      },
+      esperar('O meu robô já anda!'),
+      painelNoLugar,
+    ),
   ],
   [
     'sala',

@@ -3,6 +3,7 @@
 import type { AgeBand } from '@sistemazero/core/age-bands'
 import type { MoldaToolAccess } from '@sistemazero/molda/tools'
 import { Button } from '@sistemazero/ui/button'
+import { Botao, Voltar } from '@sistemazero/ui/kids'
 import { ArrowLeft, Box, Code2, Loader2, Palette, TriangleAlert } from 'lucide-react'
 import { lazy, Suspense, useCallback, useEffect, useRef, useState } from 'react'
 import type { PedidoDeObjeto } from '../lib/arquipelago-objeto'
@@ -34,23 +35,8 @@ const AVISOS = {
 
 /**
  * A ferramenta de verdade por cima do jogo. A criação só é entregue depois da gravação local e
- * da confirmação na conta (`concluir()` da ferramenta). O cabeçalho veste o tema do app pelos
- * tokens: no Kids a ação é a `sz-btn-gradient`; no adulto o cabeçalho é o palco do "Estúdio à
- * noite" (`sz-palco`) e a ação é o amarelo com degrau (`sz-btn`), as classes do community.
+ * da confirmação na conta (`concluir()` da ferramenta).
  */
-const CABECALHO = {
-  kids: {
-    faixa: 'bg-card',
-    voltar: 'rounded-full',
-    acao: 'sz-btn-gradient',
-  },
-  adult: {
-    faixa: 'sz-palco',
-    voltar: 'rounded-[0.7rem]',
-    acao: 'sz-btn',
-  },
-} as const
-
 export function ArquipelagoCreationDialog({
   ferramenta,
   viewerId,
@@ -122,7 +108,7 @@ export function ArquipelagoCreationDialog({
   }
 
   const { nome, icone: Icone } = FERRAMENTAS[ferramenta]
-  const pele = CABECALHO[audience]
+  const kids = audience === 'kids'
   const falhouAoGuardar = error === AVISOS.naoGuardou
 
   return (
@@ -137,18 +123,27 @@ export function ArquipelagoCreationDialog({
     >
       <div className="flex h-full min-h-0 flex-col">
         <header
-          className={`flex items-center gap-2 border-border border-b ${pele.faixa} px-3 py-2.5 sm:gap-3 sm:px-4`}
+          className={`flex items-center gap-2 border-border border-b ${kids ? 'bg-card' : 'sz-palco'} px-3 py-2.5 sm:gap-3 sm:px-4`}
         >
-          <Button
-            variant="outline"
-            disabled={saving}
-            onClick={() => void finish(false)}
-            aria-label="Voltar ao jogo"
-            className={`h-11 shrink-0 gap-2 ${pele.voltar} px-3 font-semibold text-sm sm:px-4`}
-          >
-            <ArrowLeft aria-hidden className="size-4" />
-            <span className="hidden sm:inline">Voltar ao jogo</span>
-          </Button>
+          {kids ? (
+            <Voltar
+              como="button"
+              rotulo="Voltar ao jogo"
+              disabled={saving}
+              onClick={() => void finish(false)}
+            />
+          ) : (
+            <Button
+              variant="outline"
+              disabled={saving}
+              onClick={() => void finish(false)}
+              aria-label="Voltar ao jogo"
+              className="h-11 shrink-0 gap-2 rounded-[0.7rem] px-3 font-semibold text-sm sm:px-4"
+            >
+              <ArrowLeft aria-hidden className="size-4" />
+              <span className="hidden sm:inline">Voltar ao jogo</span>
+            </Button>
+          )}
           <div className="flex min-w-0 flex-1 items-center gap-2.5">
             <span
               aria-hidden
@@ -168,22 +163,34 @@ export function ArquipelagoCreationDialog({
               </p>
             </div>
           </div>
-          <button
-            type="button"
-            disabled={saving}
-            onClick={() => void finish(true)}
-            className={`${pele.acao} h-11 shrink-0 gap-2 px-4 text-sm sm:px-5`}
-          >
-            {saving ? <Loader2 aria-hidden className="size-4 animate-spin" /> : null}
-            {saving ? 'Guardando…' : 'Usar no jogo'}
-          </button>
+          {kids ? (
+            <Botao
+              papel="terminar"
+              emPeNoCelular
+              ocupado={saving && 'Guardando…'}
+              disabled={saving}
+              onClick={() => void finish(true)}
+            >
+              Usar no jogo
+            </Botao>
+          ) : (
+            <button
+              type="button"
+              disabled={saving}
+              onClick={() => void finish(true)}
+              className="sz-btn h-11 shrink-0 gap-2 px-4 text-sm sm:px-5"
+            >
+              {saving ? <Loader2 aria-hidden className="size-4 animate-spin" /> : null}
+              {saving ? 'Guardando…' : 'Usar no jogo'}
+            </button>
+          )}
         </header>
         {error ? (
           <div
             role="alert"
-            className="flex flex-wrap items-center gap-x-4 gap-y-2 border-border border-b bg-muted px-4 py-2.5 text-foreground text-sm"
+            className="flex max-h-[40dvh] shrink-0 flex-wrap items-center gap-x-4 gap-y-2 overflow-y-auto border-border border-b bg-muted px-4 py-2.5 text-foreground text-sm"
           >
-            <p className="flex min-w-0 flex-1 items-center gap-2 font-semibold">
+            <p className="flex min-w-0 flex-1 basis-48 items-center gap-2 font-semibold">
               <TriangleAlert aria-hidden className="size-4 shrink-0 text-destructive" />
               {error}
             </p>
@@ -193,14 +200,24 @@ export function ArquipelagoCreationDialog({
                   <span className="text-muted-foreground">
                     O que não foi guardado pode se perder.
                   </span>
-                  <Button
-                    variant="destructive"
-                    onClick={() => onFinish(null)}
-                    className="h-9 rounded-full px-3 font-semibold"
-                  >
-                    Sair mesmo assim
-                  </Button>
+                  {kids ? (
+                    <Botao papel="tirar" icone={null} onClick={() => onFinish(null)}>
+                      Sair mesmo assim
+                    </Botao>
+                  ) : (
+                    <Button
+                      variant="destructive"
+                      onClick={() => onFinish(null)}
+                      className="h-9 rounded-full px-3 font-semibold"
+                    >
+                      Sair mesmo assim
+                    </Button>
+                  )}
                 </span>
+              ) : kids ? (
+                <Botao papel="outro" onClick={() => setConfirmExit(true)}>
+                  Sair sem guardar
+                </Botao>
               ) : (
                 <Button
                   variant="outline"

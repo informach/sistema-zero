@@ -1558,7 +1558,9 @@ jobs:
   community-kids-scenes:
     name: community-kids-scenes
     runs-on: ubuntu-24.04
-    timeout-minutes: 45
+    # A execução 52148368245 atingiu 45 min no caso 405 de 437, contando a instalação.
+    # Reservar margem para a suíte completa sem aumentar o limite de cada teste.
+    timeout-minutes: 65
     env:
       NODE_OPTIONS: --max-old-space-size=8192
     steps:
@@ -2512,7 +2514,9 @@ jobs:
 
   deploy-staging:
     name: deploy-staging
-    needs: [ci, arquipelago, studio-python-extensions, multiplayer-pacote-local, desktop-windows, studio-storage-macos, community-kids-e2e, community-kids-telas, community-kids-scenes, virada-browser, studio-e2e-chromium, studio-e2e-firefox, studio-e2e-firefox-required, studio-e2e-firefox-webgl, studio-e2e-webkit, multiplayer-kernel, members-image, molda-cenarios-e2e]
+    # MP-60: as provas do Multiplayer que a produção exige (`productionMultiplayerProofs`) também
+    # seguram a staging: navegador, modos, Python e aparelhos entram ao lado do pacote local.
+    needs: [ci, arquipelago, studio-python-extensions, multiplayer-pacote-local, desktop-windows, studio-storage-macos, community-kids-e2e, community-kids-telas, community-kids-scenes, virada-browser, studio-e2e-chromium, studio-e2e-firefox, studio-e2e-firefox-required, studio-e2e-firefox-webgl, studio-e2e-webkit, multiplayer-kernel, members-image, molda-cenarios-e2e, multiplayer-online-browser, multiplayer-online-modos, multiplayer-python-browser, multiplayer-dispositivos]
     # Só push na staging (ou dispatch manual) — PR para a main NUNCA deploya.
     if: github.ref == 'refs/heads/staging' && (github.event_name == 'workflow_dispatch' || github.event_name == 'push')
     runs-on: ubuntu-24.04

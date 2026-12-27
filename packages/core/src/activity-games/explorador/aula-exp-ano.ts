@@ -691,6 +691,14 @@ function falta(
     }
     case 'medidas': {
       const total = q.pecas.reduce((t, peca, i) => t + peca.valor * (v[i] ?? 0), 0)
+      if ((q.desenho === 'jarra' || q.desenho === 'regua') && total !== q.alvo) {
+        const peca = q.desenho === 'jarra' ? 'um copo' : 'uma fita'
+        const fala =
+          total < q.alvo
+            ? `Falta um pouco. Toque no mais para pôr ${peca}.`
+            : `Passou de ${q.rotulo}. Toque no menos para tirar ${peca}.`
+        return { fala, marks: ['total'] }
+      }
       if (total < q.alvo)
         return { fala: `Ainda não chegou em ${q.rotulo}. Junte mais.`, marks: ['total'] }
       if (total > q.alvo)
@@ -860,9 +868,18 @@ function falta(
               : q.regra === 'impossivel'
                 ? esta === 0
                 : esta === q.total
-      return bate
-        ? null
-        : { fala: 'Olhe a frase de novo e conte as bolas de cada cor.', marks: ['saco'] }
+      if (bate) return null
+      if (q.regra === 'mais' && outras.length === 1 && outras[0] === esta)
+        return {
+          fala: 'Empatou! Tire uma bola com o menos. Depois, ponha outra cor com o mais.',
+          marks: ['saco'],
+        }
+      if (q.regra === 'impossivel')
+        return {
+          fala: 'Ainda há uma bola dessa cor no saco. Use o menos para tirar e o mais para trocar a cor.',
+          marks: ['saco'],
+        }
+      return { fala: 'Olhe a frase de novo e conte as bolas de cada cor.', marks: ['saco'] }
     }
     case 'pesquisa': {
       const errada = q.categorias.findIndex(
@@ -871,7 +888,10 @@ function falta(
       return errada < 0
         ? null
         : {
-            fala: 'Uma coluna não combina com as respostas. Conte de novo.',
+            fala:
+              (v[errada] ?? 0) > q.respostas.filter((r) => r === errada).length
+                ? 'Tem votos a mais na coluna destacada. Confira os cartões e use o menos.'
+                : 'Faltam votos na coluna destacada. Confira os cartões e use o mais.',
             marks: [`coluna-${errada}`],
           }
     }

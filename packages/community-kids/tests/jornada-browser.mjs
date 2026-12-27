@@ -200,6 +200,18 @@ await runKidsComponentBrowser(
             // A espera só aparece depois de 0,4 s.
             await page.waitForTimeout(tela === 'retomada' ? 900 : 250)
             if (cena === 'antes') {
+              const trilho = page.locator('.kz-falta__trilho[role="progressbar"]')
+              await trilho.waitFor()
+              if (faixa === 'faisca' || faixa === 'explorador') {
+                const ouvir = page.getByRole('button', { name: 'Ouvir o que falta', exact: true })
+                const [barra, botao] = await Promise.all([
+                  trilho.boundingBox(),
+                  ouvir.boundingBox(),
+                ])
+                assert.ok(barra && botao, 'Faltou o progresso ou o Ouvir no pé da aula')
+                const meio = (caixa) => caixa.y + caixa.height / 2
+                assert.ok(Math.abs(meio(barra) - meio(botao)) < 1, 'Ouvir desalinhado do progresso')
+              }
               const ver = page
                 .locator('.sz-lesson-video-gate')
                 .getByRole('button', { name: 'Ver o vídeo', exact: true })

@@ -63,14 +63,14 @@
             {
               "key": "outro-caso",
               "title": "Agora outro caso",
-              "rever": "No vídeo: uma hora tem 60 minutos.",
+              "rever": "No vídeo: uma hora tem sessenta minutos.",
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
                 "prompt": "Leia os ponteiros e acerte o relógio digital.",
                 "hints": [
                   "O ponteiro pequeno já passou do 10. O grande está no 9: conte de 5 em 5.",
-                  "Conte do ponteiro grande até o 12."
+                  "Deixe as horas no 10. Toque em + 5 min e conte de 5 em 5 até o 9."
                 ],
                 "config": {
                   "mechanic": "aula_exp_ano",
@@ -106,7 +106,7 @@
                 "kind": "faisca_game",
                 "prompt": "O filme acabou às 4:10 e durou 50 minutos. Volte o relógio até a hora do começo.",
                 "hints": [
-                  "Volte 10 minutos: são 4 horas. De 50, faltam voltar 40.",
+                  "Toque duas vezes em − 5 min. São 4 horas. Você já voltou 10 dos 50 minutos.",
                   "Das 4 horas, volte 40 minutos."
                 ],
                 "config": {
@@ -143,7 +143,7 @@
     {
       "key": "ideia",
       "title": "Dois ponteiros, duas contagens",
-      "objective": "Ler o relógio de ponteiros e o digital e achar quanto falta para uma hora completa.",
+      "objective": "Ler as horas nos dois relógios, contar quanto falta e voltar no tempo para descobrir quando um filme começou.",
       "intent": "explanation",
       "blockKeys": ["video-28-ideia"],
       "workspaceKey": null,
@@ -157,7 +157,7 @@
     {
       "key": "aplicar",
       "title": "Quanto falta para a hora",
-      "objective": "Ler o relógio de ponteiros e o digital e achar quanto falta para uma hora completa.",
+      "objective": "Ler as horas nos dois relógios, contar quanto falta e voltar no tempo para descobrir quando um filme começou.",
       "intent": "explanation",
       "blockKeys": ["video-28-aplicar"],
       "workspaceKey": null,
@@ -171,7 +171,7 @@
     {
       "key": "faca-voce",
       "title": "Faça você",
-      "objective": "Ler o relógio de ponteiros e o digital e achar quanto falta para uma hora completa.",
+      "objective": "Ler as horas nos dois relógios, contar quanto falta e voltar no tempo para descobrir quando um filme começou.",
       "intent": "application",
       "blockKeys": ["faca-voce"],
       "workspaceKey": null,

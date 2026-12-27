@@ -444,10 +444,10 @@ export const X5_AULAS: AulasExploradorDoGrupo = {
   // E24 · Metade, terça e quarta parte
   24: [
     {
-      prompt: 'A barra tem 4 partes iguais. Pinte a quarta parte dela.',
+      prompt: 'Toque para pintar a quarta parte da barra. Toque de novo para apagar.',
       hints: [
         'Quarta parte: uma das 4 partes iguais.',
-        'Pense na barra cortada em 2. Um pedaço é maior ou menor que o seu?',
+        'Imagine outra barra igual cortada ao meio. Quantos dos seus pedaços cabem numa metade?',
       ],
       rever: 'No vídeo: o nome da parte diz em quantos pedaços iguais eu cortei.',
       ...rodadaDoAno(
@@ -463,9 +463,9 @@ export const X5_AULAS: AulasExploradorDoGrupo = {
       ),
     },
     {
-      prompt: 'São 10 quadrinhos. Pinte a quinta parte deles.',
+      prompt: 'Pinte a quinta parte dos 10 quadrinhos. Pense em 5 grupos iguais.',
       hints: [
-        'Reparta os 10 em 5 grupos iguais. Quantos há num grupo?',
+        'Cada coluna é um grupo. Conte os quadrinhos de uma coluna.',
         'Décima parte: reparta os 10 em 10 grupos iguais.',
       ],
       rever: 'No vídeo: a parte também pode ser de uma coleção.',
@@ -486,7 +486,7 @@ export const X5_AULAS: AulasExploradorDoGrupo = {
   // E25 · Sólidos e caixas abertas
   25: [
     {
-      prompt: 'Leve cada objeto ao sólido parecido com ele.',
+      prompt: 'Toque no objeto e depois no sólido parecido. Faça um par de cada vez.',
       hints: [
         'Procure a ponta, o círculo e as faces quadradas.',
         'Qual deles só tem faces planas?',
@@ -495,6 +495,7 @@ export const X5_AULAS: AulasExploradorDoGrupo = {
       ...rodadaDoAno(
         {
           tipo: 'separar',
+          unico: true,
           itens: figuras('dado', 'lata', 'chapeu', 'bola'),
           destinos: [
             { figura: 'cilindro', texto: 'cilindro' },
@@ -503,7 +504,7 @@ export const X5_AULAS: AulasExploradorDoGrupo = {
             { figura: 'cone', texto: 'cone' },
           ],
         },
-        'Isso! O cubo só tem faces planas: ele escorrega, mas não rola.',
+        'Isso! O cubo pode deslizar sobre uma face plana. Se virar, ele tomba de uma face para outra.',
         {
           certo: [2, 0, 3, 1],
           porItem: [
@@ -512,17 +513,17 @@ export const X5_AULAS: AulasExploradorDoGrupo = {
             'O chapéu tem um círculo e uma ponta.',
             'A bola é redonda por todos os lados.',
           ],
-          depois: 'Qual destes não rola?',
+          depois: 'Qual deles só tem faces planas?',
           cartas: [
             ['cubo', ''],
-            ['cilindro', 'Deitado, o cilindro rola.'],
-            ['esfera', 'A esfera rola para qualquer lado.'],
+            ['cilindro', 'Deitado, o cilindro rola sobre a parte curva.'],
+            ['esfera', 'A esfera é toda curva. Ela rola para qualquer lado.'],
           ],
         },
       ),
     },
     {
-      prompt: 'Cada caixa foi aberta. Leve cada papel ao sólido que ele forma.',
+      prompt: 'Toque no papel aberto e depois no sólido que ele forma.',
       hints: [
         'Conte os quadrados, os triângulos e os círculos do papel.',
         'Conte os quadrados da caixa aberta do cubo.',
@@ -531,6 +532,7 @@ export const X5_AULAS: AulasExploradorDoGrupo = {
       ...rodadaDoAno(
         {
           tipo: 'separar',
+          unico: true,
           itens: figuras('planta-piramide', 'planta-cubo', 'planta-cilindro'),
           destinos: [
             { figura: 'cubo', texto: 'cubo' },
@@ -559,7 +561,7 @@ export const X5_AULAS: AulasExploradorDoGrupo = {
   // E26 · Figuras planas e figuras iguais
   26: [
     {
-      prompt: 'Separe as figuras pela quantidade de lados.',
+      prompt: 'Toque na figura e depois em 3 lados ou 4 lados.',
       hints: [
         'Passe o dedo em volta e conte os lados.',
         'Lados paralelos são como trilhos: nunca se encontram.',
@@ -580,7 +582,7 @@ export const X5_AULAS: AulasExploradorDoGrupo = {
         'Isso! O trapézio tem só um par de lados paralelos. O paralelogramo e o retângulo têm dois.',
         {
           certo: [1, 0, 1, 1, 0],
-          depois: 'Qual tem só um par de lados paralelos?',
+          depois: 'Qual figura tem só um par de lados paralelos?',
           cartas: [
             ['trapézio', ''],
             ['paralelogramo', 'Ele tem dois pares de lados paralelos.'],
@@ -590,12 +592,12 @@ export const X5_AULAS: AulasExploradorDoGrupo = {
       ),
     },
     {
-      prompt: 'Copie a figura azul 4 casas para a direita, sem mudar nada nela.',
+      prompt: 'Copie a figura azul 4 casas para a direita. Toque para pintar ou apagar.',
       hints: [
-        'Escolha uma casa azul e conte 4 para a direita. Faça o mesmo com as outras.',
+        'Comece na casa azul de cima. A casa branca ao lado é a primeira. Conte até 4 e pinte só a quarta.',
         'O tamanho e os cantos continuam iguais.',
       ],
-      rever: 'No vídeo: figuras iguais em lados e cantos são congruentes.',
+      rever: 'No vídeo: mesmo formato e mesmo tamanho. Dizemos que as figuras são congruentes.',
       ...rodadaDoAno(
         {
           tipo: 'malha',
@@ -607,7 +609,7 @@ export const X5_AULAS: AulasExploradorDoGrupo = {
         },
         'Isso! Mesmos lados e mesmos cantos: as figuras são congruentes.',
         {
-          depois: 'As duas têm lados e cantos iguais. Como se chamam?',
+          depois: 'As duas figuras têm o mesmo formato e tamanho. Como se chamam?',
           cartas: [
             ['congruentes', ''],
             ['paralelas', 'Paralelos são os lados que nunca se encontram.'],
@@ -619,9 +621,9 @@ export const X5_AULAS: AulasExploradorDoGrupo = {
   // E27 · Espelho, dobra e deslize
   27: [
     {
-      prompt: 'A linha rosa é o espelho. Pinte o outro lado.',
+      prompt: 'A linha rosa é o espelho. Toque para pintar o reflexo da figura azul.',
       hints: [
-        'Conte quantas casas há entre o azul e a linha. Do outro lado é igual.',
+        'Na mesma fileira, conte da linha rosa até a casa azul. Conte o mesmo tanto do outro lado.',
         'No espelho, o que está perto da linha continua perto.',
       ],
       rever: 'No vídeo: a mesma distância, do outro lado da linha.',
@@ -636,7 +638,7 @@ export const X5_AULAS: AulasExploradorDoGrupo = {
         },
         'Isso! O espelho troca a esquerda pela direita. A linha é o eixo de simetria.',
         {
-          depois: 'Uma seta aponta para a esquerda. No espelho, para onde ela aponta?',
+          depois: 'A seta aponta para a esquerda. No espelho em pé, para onde ela aponta?',
           cartas: [
             ['para a direita', ''],
             ['para a esquerda', 'O espelho em pé troca esquerda e direita.'],
@@ -645,7 +647,7 @@ export const X5_AULAS: AulasExploradorDoGrupo = {
       ),
     },
     {
-      prompt: 'O papel foi dobrado na linha e furado. Marque os furos do outro lado.',
+      prompt: 'Toque no papel para marcar os furos do outro lado da dobra rosa.',
       hints: [
         'Dobrar é como o espelho: conte as casas até a linha.',
         'Cada furo atravessou as duas camadas do papel.',
@@ -665,7 +667,7 @@ export const X5_AULAS: AulasExploradorDoGrupo = {
           depois: 'Foram 2 furos no papel dobrado. Quantos há no papel aberto?',
           cartas: [
             ['2', 'O papel estava com duas camadas.'],
-            ['3', 'Cada furo aparece duas vezes. Conte os dois.'],
+            ['3', 'Conte todos os furos dos dois lados da dobra.'],
             ['4', ''],
           ],
         },
@@ -705,9 +707,9 @@ export const X5_AULAS: AulasExploradorDoGrupo = {
       prompt: 'Leia os ponteiros e acerte o relógio digital.',
       hints: [
         'O ponteiro pequeno já passou do 10. O grande está no 9: conte de 5 em 5.',
-        'Conte do ponteiro grande até o 12.',
+        'Deixe as horas no 10. Toque em + 5 min e conte de 5 em 5 até o 9.',
       ],
-      rever: 'No vídeo: uma hora tem 60 minutos.',
+      rever: 'No vídeo: uma hora tem sessenta minutos.',
       ...rodadaDoAno(
         {
           tipo: 'relogio',
@@ -733,7 +735,7 @@ export const X5_AULAS: AulasExploradorDoGrupo = {
       nome: DESAFIO,
       prompt: 'O filme acabou às 4:10 e durou 50 minutos. Volte o relógio até a hora do começo.',
       hints: [
-        'Volte 10 minutos: são 4 horas. De 50, faltam voltar 40.',
+        'Toque duas vezes em − 5 min. São 4 horas. Você já voltou 10 dos 50 minutos.',
         'Das 4 horas, volte 40 minutos.',
       ],
       rever: 'No vídeo: para saber quando uma coisa começou, eu volto no relógio.',
@@ -763,7 +765,7 @@ export const X5_AULAS: AulasExploradorDoGrupo = {
     {
       prompt: 'Encha a jarra até a marca de 1 litro.',
       hints: [
-        'Ponha copos até a água chegar na linha vermelha.',
+        'Toque no + para pôr um copo. Se passar da linha vermelha, toque no − para tirar.',
         'Some os mL dos copos que você pôs.',
       ],
       rever: 'No vídeo: litro e mililitro medem o que cabe.',
@@ -816,7 +818,7 @@ export const X5_AULAS: AulasExploradorDoGrupo = {
     // O instrumento e a unidade de cada medida (EF02MA16, EF03MA18 e 19).
     {
       nome: DESAFIO,
-      prompt: 'Com o que eu meço? Leve cada medida ao instrumento certo.',
+      prompt: 'Toque no que vai medir. Depois, toque no instrumento que vai usar.',
       hints: [
         'Uma coisa curta cabe na régua. O chão da sala é comprido.',
         'O peso vai na balança. O tempo aparece no relógio.',
@@ -825,16 +827,26 @@ export const X5_AULAS: AulasExploradorDoGrupo = {
       ...rodadaDoAno(
         {
           tipo: 'separar',
-          itens: textos('o chão da sala', 'o peso da maçã', 'um lápis', 'o tempo da corrida'),
-          destinos: textos('régua', 'trena', 'balança', 'relógio'),
+          itens: [
+            { texto: 'o chão da sala', figura: 'sala' },
+            { texto: 'o peso da maçã', figura: 'maca' },
+            { texto: 'um lápis', figura: 'lapis' },
+            { texto: 'o tempo da corrida', figura: 'corrida' },
+          ],
+          destinos: [
+            { texto: 'régua', figura: 'regua' },
+            { texto: 'trena', figura: 'trena' },
+            { texto: 'balança', figura: 'balanca' },
+            { texto: 'relógio', figura: 'relogio' },
+          ],
           unico: true,
         },
         'Isso! O lápis é curto: régua e centímetros. A sala é comprida: trena e metros.',
         {
           certo: [1, 2, 0, 3],
           porItem: [
-            'A régua é curta demais para a sala.',
-            'Peso não se mede com régua. Que instrumento pesa?',
+            'Qual instrumento tem uma fita comprida para medir o chão?',
+            'Qual instrumento mostra o peso da maçã?',
             'O lápis é curto. Qual instrumento é do tamanho dele?',
             'Tempo se mede em minutos e segundos.',
           ],
@@ -851,10 +863,10 @@ export const X5_AULAS: AulasExploradorDoGrupo = {
   // E30 · Vai sair? A chance
   30: [
     {
-      prompt: 'Ponha 6 bolas no saco. Azul precisa ter mais chance de sair que vermelho.',
+      prompt: 'Ponha 6 bolas no saco. A azul precisa ter mais chance de sair do que a vermelha.',
       hints: [
         'Mais bolas de uma cor, mais chance dela.',
-        'Ainda há uma bola vermelha no saco? Ela pode sair?',
+        'Se empatar, tire uma vermelha com o menos e ponha uma azul com o mais.',
       ],
       rever: 'No vídeo: mais chance não quer dizer certeza.',
       ...rodadaDoAno(
@@ -871,7 +883,7 @@ export const X5_AULAS: AulasExploradorDoGrupo = {
       ),
     },
     {
-      prompt: 'Ponha 5 bolas no saco. Tem de ser impossível sair verde.',
+      prompt: 'Ponha 5 bolas no saco. Precisa ser impossível tirar uma verde.',
       hints: [
         'Impossível: não há nenhuma daquela cor.',
         'Que cores estão no saco? Pode sair alguma outra?',
@@ -887,7 +899,7 @@ export const X5_AULAS: AulasExploradorDoGrupo = {
         },
         'Isso! Sem verde no saco, só pode sair azul ou amarelo: é certo.',
         {
-          depois: 'E sair uma bola que não seja verde?',
+          depois: 'Com o saco que você fez, tirar uma azul ou amarela…',
           cartas: [
             ['é certo', ''],
             ['talvez', 'Há alguma verde no saco para atrapalhar?'],
@@ -900,9 +912,9 @@ export const X5_AULAS: AulasExploradorDoGrupo = {
   // E31 · A pesquisa da turma
   31: [
     {
-      prompt: 'Conte as respostas da turma e monte o gráfico.',
+      prompt: 'Marque cada fruta. Para cada cartão, toque no mais da fruta no gráfico.',
       hints: [
-        'Toque numa resposta para marcar que já contou.',
+        'Se contou duas vezes, toque no menos da mesma fruta.',
         'Olhe a coluna da maçã e a da uva. Quanto uma passa da outra?',
       ],
       rever: 'No vídeo: conte cada resposta uma vez só.',
@@ -957,9 +969,9 @@ export const X5_AULAS: AulasExploradorDoGrupo = {
   // E32 · Pistas, pares e verdade
   32: [
     {
-      prompt: 'Leia as pistas e descubra o bicho de cada criança.',
+      prompt: 'Use as pistas. Toque no nome e depois no bicho de cada pessoa.',
       hints: [
-        'Comece pela pista que diz tudo sobre uma criança.',
+        'Qual pista já aponta para um único bicho?',
         'Qual pista você conseguiu usar sem olhar as outras?',
       ],
       rever: 'No vídeo: a pista que só deixa um lugar vem primeiro.',
@@ -967,7 +979,11 @@ export const X5_AULAS: AulasExploradorDoGrupo = {
         {
           tipo: 'separar',
           itens: textos('Debinha', 'Dedé', 'Júlio'),
-          destinos: figuras('gato', 'cachorro', 'peixe'),
+          destinos: [
+            { figura: 'gato', texto: 'gato' },
+            { figura: 'cachorro', texto: 'cachorro' },
+            { figura: 'peixe', texto: 'peixe' },
+          ],
           pistas: ['O bicho da Debinha mora na água.', 'O bicho do Dedé não é o gato.'],
           unico: true,
         },
@@ -988,8 +1004,8 @@ export const X5_AULAS: AulasExploradorDoGrupo = {
       ),
     },
     {
-      prompt: 'Junte as meias em pares.',
-      hints: ['Toque em Formar par até não dar mais.', 'Sobrou uma sem par?'],
+      prompt: 'Toque em Formar par até não dar mais. Depois, toque em Conferir.',
+      hints: ['Cada par junta duas meias.', 'Sobrou uma sem par?'],
       rever: 'No vídeo: número par não deixa ninguém sozinho.',
       ...rodadaDoAno(
         { tipo: 'pares', figura: 'meia', quantos: 13 },
@@ -1006,7 +1022,7 @@ export const X5_AULAS: AulasExploradorDoGrupo = {
     // Linhas e colunas sem repetir (pergunta clássica do Canguru).
     {
       nome: DESAFIO,
-      prompt: 'Complete o quadro. Em cada linha e em cada coluna, cada figura aparece uma vez só.',
+      prompt: 'Toque numa figura e na casa vazia. Não repita figuras na mesma linha ou coluna.',
       hints: [
         'Procure uma linha ou uma coluna em que só falte uma figura.',
         'A primeira coluna já tem sol e lua. O que falta nela?',
@@ -1037,11 +1053,11 @@ export const X5_AULAS: AulasExploradorDoGrupo = {
       ...rodadaDoAno(
         {
           tipo: 'mostra',
-          itens: textos(
-            'Vermelha: a bola não está aqui.',
-            'Azul: a bola está aqui.',
-            'Verde: a bola não está na azul.',
-          ),
+          itens: [
+            { figura: 'caixa-vermelha', texto: 'Vermelha: a bola não está aqui.' },
+            { figura: 'caixa-azul', texto: 'Azul: a bola está aqui.' },
+            { figura: 'caixa-verde', texto: 'Verde: a bola não está na azul.' },
+          ],
         },
         'Isso! Com a bola na vermelha, só a placa verde é verdadeira.',
         {

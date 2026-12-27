@@ -1,6 +1,8 @@
 import { describe, expect, test } from 'bun:test'
 import { spawnSync } from 'node:child_process'
-import { readFileSync } from 'node:fs'
+import { copyFileSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
+import { tmpdir } from 'node:os'
+import { dirname, join } from 'node:path'
 import { fileURLToPath } from 'node:url'
 
 const script = fileURLToPath(new URL('../scripts/boot-check.mjs', import.meta.url))
@@ -64,4 +66,61 @@ describe('boot-check: o nome do app na recusa', () => {
       )
     }
   })
+})
+
+test('a preparação do standalone carrega layouts e páginas sem executar os componentes', () => {
+  const dir = mkdtempSync(join(tmpdir(), 'sz-boot-'))
+  try {
+    const launcher = join(dir, 'boot-check.mjs')
+    copyFileSync(script, launcher)
+    writeFileSync(
+      join(dir, 'server.js'),
+      `const assert = require('node:assert/strict')
+      const load = globalThis[Symbol.for('@sistemazero/member-shell:preload')]
+      globalThis.entries = []
+      if (process.env.RAILWAY_ENVIRONMENT_NAME !== 'staging') assert.equal(load, undefined)
+      else load(process.env.AREA).then(() => {
+        assert.deepEqual(globalThis.entries, ['layout', process.env.PAGE, 'layout', 'page'])
+      })`,
+    )
+    for (const [area, page] of [
+      ['kids', 'trilhas/page'],
+      ['familia', 'minha-familia/criancas/page'],
+    ] as const) {
+      for (const entry of [page, 'page']) {
+        const file = join(dir, '.next/server/app/(app)', `${entry}.js`)
+        mkdirSync(dirname(file), { recursive: true })
+        writeFileSync(
+          file,
+          `const component = (part) => [async () => {
+            globalThis.entries.push(part)
+            return { default() { throw Error('Não pode renderizar') } }
+          }]
+          const leaf = ['', {}, { page: component('${entry}') }]
+          const loaderTree = ['', {children: leaf}, {layout: component('layout')}]
+          module.exports = {routeModule:{userland:{loaderTree}}}`,
+        )
+      }
+      for (const stage of ['production', 'staging']) {
+        const result = spawnSync('node', [launcher], {
+          encoding: 'utf8',
+          env: {
+            PATH: process.env.PATH,
+            NODE_ENV: 'production',
+            RAILWAY_ENVIRONMENT_NAME: stage,
+            GATEWAY_URL: 'https://gateway.invalid',
+            JWT_JWKS_URL: 'https://gateway.invalid/jwks',
+            JWT_ISSUER: 'teste',
+            JWT_AUDIENCE: 'teste',
+            MEMBER_SHELL_HMAC_SECRET: 'teste-de-inicializacao',
+            AREA: area,
+            PAGE: page,
+          },
+        })
+        expect(result.status, result.stderr).toBe(0)
+      }
+    }
+  } finally {
+    rmSync(dir, { recursive: true, force: true })
+  }
 })

@@ -54,7 +54,16 @@ export async function render(
         !gestures.some((g: any) => g.pose === 'palma' && g.quadro === cue.quadro)
       )
         throw Error('Som sem gesto no quadro ' + cue.quadro)
-    for (const g of gestures) {
+    // Verifique também o contato durante a sustentação silenciosa.
+    for (const g of gestures.flatMap((event: any) => {
+      if (event.pose !== 'palmas-juntas') return [event]
+      const frames = Math.floor((event.seconds - 0.42) * clip.fps)
+      return [0, Math.floor(frames / 2), frames].map((offset) => ({
+        ...event,
+        pose: 'palma',
+        quadro: event.quadro + offset,
+      }))
+    })) {
       const point = g.pose.startsWith('apontar-')
       if (!point && !['palma', 'maos-ao-alto', 'mao-direita'].includes(g.pose)) continue
       const pose = evaluateAnimation(clip, g.quadro)

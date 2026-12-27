@@ -1,3 +1,5 @@
+import { createRequire } from 'node:module'
+
 /**
  * Launcher de PRODUÇÃO da área do aluno (CMD do Dockerfile): valida a env e SÓ
  * então sobe o `server.js` do Next standalone.
@@ -69,6 +71,36 @@ if (prod) {
 if (problems.length > 0) {
   console.error(`${appName}: env de boot inválida — ${problems.join('; ')}`)
   process.exit(1)
+}
+
+// O standalone do Next 16 carrega o registro das rotas, mas os módulos do
+// layout e da página ainda ficam sob demanda. O launcher, fora do bundler,
+// conhece a pasta da imagem. Só a primeira sonda local usa este adaptador.
+// Nenhum componente é renderizado e nenhum caminho vem da requisição.
+if (
+  prod &&
+  process.env.RAILWAY_ENVIRONMENT_NAME === 'staging' &&
+  (appName === '@sistemazero/familia' || appName === '@sistemazero/community-kids')
+) {
+  const load = createRequire(import.meta.url)
+  globalThis[Symbol.for('@sistemazero/member-shell:preload')] = async (area) => {
+    const entries =
+      area === 'kids' ? ['trilhas/page', 'page'] : ['minha-familia/criancas/page', 'page']
+    for (const entry of entries) {
+      const { routeModule } = load(`./.next/server/app/(app)/${entry}.js`)
+      let tree = routeModule.userland.loaderTree
+      // Contrato isolado de AppPageRouteModule. Em caso de mudança de
+      // formato, a sonda informa a falha e a carga normal do Next permanece.
+      if (!tree) throw new Error('Árvore de rotas ausente')
+      while (tree) {
+        const [, branches, { layout, page }] = tree
+        if (layout) await layout[0]()
+        if (page) await page[0]()
+        else if (!branches.children) throw new Error('Página inicial ausente')
+        tree = branches.children
+      }
+    }
+  }
 }
 
 // Validação ok → sobe o servidor standalone (mesma pasta deste launcher na imagem).

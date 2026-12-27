@@ -58,7 +58,6 @@
       "janela": 1
     },
     "packages/member-shell/src/components/arquipelago-creation-dialog.tsx": {
-      "classe": 2,
       "janela": 1
     },
     "packages/member-shell/src/components/arquipelago-minijogo-player.tsx": {
@@ -66,7 +65,6 @@
       "janela": 1
     },
     "packages/member-shell/src/components/arquipelago-mural-player.tsx": {
-      "classe": 1,
       "janela": 1
     },
     "packages/member-shell/src/components/arquipelago-porta.tsx": {

@@ -4,6 +4,7 @@ import type { QuadroDoAno } from '@sistemazero/core/activity-games'
 import type { ReactNode } from 'react'
 import { cn } from '../../../../lib/cn'
 import { ZappyOuvirButton } from '../../../zappy-ouvir-button'
+import { FiguraDoAno } from './ano-figuras'
 import {
   CenaDoCartao,
   type PropsDoQuadro,
@@ -71,6 +72,12 @@ export function AulaExpAno({
   const { quadro, cartas } = config
   const precos =
     quadro.tipo === 'separar' && cartas?.length === 3 && cartas.every((c) => /^\d+ reais$/.test(c))
+  const direcoes =
+    quadro.tipo === 'malha' &&
+    quadro.modo === 'espelho' &&
+    cartas?.length === 2 &&
+    cartas.includes('para a esquerda') &&
+    cartas.includes('para a direita')
   const feito = marks.has('concluida')
   const segunda =
     Boolean(cartas) &&
@@ -82,6 +89,23 @@ export function AulaExpAno({
   if (cena && 'fileiras' in cena) return <CenaDoCartao cena={cena} />
   return (
     <div className="flex flex-col items-center gap-5" data-ano={quadro.tipo}>
+      {direcoes && segunda ? (
+        <div
+          className="flex items-center justify-center gap-2"
+          role="img"
+          aria-label="Seta para a esquerda ao lado do espelho em pé"
+        >
+          <SetaDoEspelho />
+          <span className="h-16 w-1.5 rounded-full" style={{ background: COR.rosa }} />
+          <span
+            aria-hidden="true"
+            className="w-16 text-center"
+            style={{ ...BALOO, color: COR.tinta, fontSize: 38 }}
+          >
+            ?
+          </span>
+        </div>
+      ) : null}
       <Quadro
         q={quadro}
         v={cena?.valores ?? play.valores}
@@ -98,6 +122,14 @@ export function AulaExpAno({
           aria-label="Respostas"
         >
           {cartas.map((texto, i) => {
+            const figura =
+              texto === 'trapézio'
+                ? 'trapezio'
+                : texto === 'paralelogramo'
+                  ? 'paralelogramo'
+                  : texto === 'retângulo'
+                    ? 'retangulo'
+                    : null
             const on = play.resposta === i
             const ruim = on && marks.has(`carta-${i}`)
             const boa = on && feito
@@ -119,7 +151,7 @@ export function AulaExpAno({
                   padding: precos ? '7px' : '10px 20px',
                   border: 0,
                   borderRadius: 24,
-                  fontSize: precos ? 20 : texto.length > 14 ? 24 : 34,
+                  fontSize: figura || direcoes ? 21 : precos ? 20 : texto.length > 14 ? 24 : 34,
                   cursor: 'pointer',
                   color: COR.tinta,
                   background: boa
@@ -132,7 +164,19 @@ export function AulaExpAno({
                   boxShadow: boa ? SOMBRA_CERTO : ruim ? SOMBRA_ERRADO : SOMBRA_BOTAO,
                 }}
               >
-                {texto}
+                {direcoes ? (
+                  <span className="flex flex-col items-center">
+                    <SetaDoEspelho direita={texto === 'para a direita'} />
+                    {texto}
+                  </span>
+                ) : figura ? (
+                  <span className="flex items-center justify-center gap-2 sm:flex-col">
+                    <FiguraDoAno nome={figura} lado={48} />
+                    {texto}
+                  </span>
+                ) : (
+                  texto
+                )}
               </button>
             )
           })}
@@ -144,5 +188,19 @@ export function AulaExpAno({
         </div>
       ) : null}
     </div>
+  )
+}
+function SetaDoEspelho({ direita = false }: Readonly<{ direita?: boolean }>) {
+  return (
+    <svg width="64" height="48" viewBox="0 0 64 48" aria-hidden="true">
+      <path
+        transform={direita ? 'translate(64 0) scale(-1 1)' : undefined}
+        d="M3 24L27 3V15H60V33H27V45Z"
+        fill={COR.ilha}
+        stroke={COR.tinta}
+        strokeWidth={3}
+        strokeLinejoin="round"
+      />
+    </svg>
   )
 }
