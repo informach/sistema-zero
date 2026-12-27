@@ -288,7 +288,7 @@ passando com a seta apertada. Essas linhas saíram da tabela abaixo.
 | MP-33 | Valores `choice` e `entity-ref` nos cenários | b | 4 h |
 | MP-34 a 38 | ~~Online em turnos e em ação, reconexão online e fim de direito com a tela aberta~~ feito no [lote B](PASSO3-ONLINE-LOTE-B-20261225.md); ~~o defeito do kernel nos turnos~~ corrigido no [lote C2](PASSO3-KERNEL-CONTATO-TURNOS-C2-20261226.md) | — | feito |
 | MP-35 | ~~Contato a 1 px na `controller-parity`~~ feito no [lote C2](PASSO3-KERNEL-CONTATO-TURNOS-C2-20261226.md) | — | feito |
-| MP-35 | A plataforma móvel da campanha individual derruba o herói ~1 s depois do pouso (medido no lote C2; o kernel não copia) | d (mexe no jogo individual) | decisão |
+| MP-35 | ~~A plataforma móvel da campanha individual derruba o herói ~1 s depois do pouso~~ corrigido na campanha em 27/12 ([recibo](../jogo2d-avancado-plataforma-movel-20261227.md)); a `controller-parity` ganhou o trecho da carona | — | feito |
 | MP-35 | Água, escada, plataforma de passar por baixo, bloco de prêmio, inimigos, guardião, poder e gatilhos na aventura da partida | c | 24 h+ |
 | MP-35 | Dica própria da aventura recusada na sala online (como `world-budget`) | c | 3 h, depois do lote B |
 | MP-36 a 38 | Cenário do Molda no kernel (colisor de malha, limites v2, módulo das cenas na prévia e na foto) | d (decisão de contrato), depois c | 40 h+ |
