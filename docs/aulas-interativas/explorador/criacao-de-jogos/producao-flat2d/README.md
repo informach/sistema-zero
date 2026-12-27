@@ -1,18 +1,18 @@
 # Criação de Jogos · Explorador · produção em flat 2D
 
-Os oito roteiros foram reescritos em 24/12/2026, com tudo explicado passo a passo. **O robô explorador foi remontado em 26/12/2026 com o roteiro novo, a tela nova do Estúdio e o ritmo de conversa (8 min 58 s). As duas aulas de Cadê o pássaro? foram montadas em 27/12, com três partes cada. O desafio extra ensina a arrastar o bloco depois do toque.** O resto da trilha espera a gravação. Aqui está tudo o que ela pede: 51 clipes em 1182 planos, com o tempo estimado pela fala. Comece pelo [guia de produção e revisão](../../../../../scripts/cursos/estudio/REVISAO-DAS-AULAS.md) e pelo [contrato de storyboard](../../../../propostas/aulas-animadas-2026-12-21/STORYBOARD-EDISVG.md).
+Os oito roteiros foram reescritos em 24/12/2026, com tudo explicado passo a passo. **O robô explorador foi remontado em 26/12/2026 com o roteiro novo, a tela nova do Estúdio e o ritmo de conversa (8 min 58 s). As duas aulas de Cadê o pássaro? foram montadas em 27/12, com três partes cada. O desafio extra ensina a arrastar o bloco depois do toque.** O resto da trilha espera a gravação. Aqui está tudo o que ela pede: 51 clipes em 1183 planos, com o tempo estimado pela fala. Comece pelo [guia de produção e revisão](../../../../../scripts/cursos/estudio/REVISAO-DAS-AULAS.md) e pelo [contrato de storyboard](../../../../propostas/aulas-animadas-2026-12-21/STORYBOARD-EDISVG.md).
 
 | Ordem | Curso | A ideia | Vídeos | Tempo estimado | Storyboard |
 | --- | --- | --- | --- | --- | --- |
 | 1 | O robô explorador | Um programa é uma lista de ordens. O robô faz uma por vez, de cima para baixo. | 5 | 10 min 02 s | [storyboard](o-robo-explorador.storyboard.md) |
 | 2 | Cadê o pássaro? | Cada personagem tem o seu programa. O toque em um não mexe no outro. | 6 | 11 min 12 s | [storyboard](cade-o-passaro.storyboard.md) |
 | 3 | O peixe vai e volta | O que está dentro do Repetir acontece de novo. O que está fora acontece uma vez. | 6 | 11 min 20 s | [storyboard](o-peixe-vai-e-volta.storyboard.md) |
-| 4 | Guarda-estrelas | O placar guarda um número. Cada regra do jogo muda esse número. | 7 | 10 min 51 s | [storyboard](guarda-estrelas.storyboard.md) |
+| 4 | Guarda-estrelas | O placar guarda um número. Cada regra do jogo muda esse número. | 7 | 10 min 55 s | [storyboard](guarda-estrelas.storyboard.md) |
 | 5 | Decola, foguete! | O programa pode fazer uma pergunta. Se a resposta é sim, ele faz o que está dentro. | 7 | 11 min 52 s | [storyboard](decola-foguete.storyboard.md) |
 | 6 | O resgate do sapo | Um personagem pode avisar o outro. Uma história grande é feita de pedaços pequenos. | 8 | 13 min 06 s | [storyboard](o-resgate-do-sapo.storyboard.md) |
 | 7 | O foguete na mesa 3D | Na mesa 3D existe a altura. Para pousar, o foguete desce o mesmo tanto que subiu. | 6 | 11 min 00 s | [storyboard](o-foguete-na-mesa-3d.storyboard.md) |
 | 8 | Meu jogo de explorador | Um jogo tem personagem, uma regra e um final. Para melhorar, mude uma coisa e teste. | 6 | 10 min 20 s | [storyboard](meu-jogo-de-explorador.storyboard.md) |
-| | **Total** | | **51** | **89 min 43 s** | |
+| | **Total** | | **51** | **89 min 47 s** | |
 
 No estúdio de vídeo os oito formam um curso só, `criacao-de-jogos-explorador`, com o número de produção na ordem da tabela. Entregue um MP4 por aula, com 3 s entre as partes.
 
@@ -59,7 +59,7 @@ Repita esta conferência a cada curso, mesmo que ele já tenha passado antes. Aj
 
 ## Como gravar o próximo curso
 
-As gravações de O robô explorador, [Cadê o pássaro?](REVISAO-PASSARO.md) e [O peixe vai e volta](REVISAO-PEIXE.md) são os modelos de produção. Confira antes de gravar se a arte, a câmera, a mão e o ritmo seguem o roteiro e a tela atual do Estúdio. Todos os comandos partem da raiz.
+As gravações de O robô explorador, [Cadê o pássaro?](REVISAO-PASSARO.md), [O peixe vai e volta](REVISAO-PEIXE.md) e [Guarda-estrelas](REVISAO-GUARDA-ESTRELAS.md) são os modelos de produção. Confira antes de gravar se a arte, a câmera, a mão e o ritmo seguem o roteiro e a tela atual do Estúdio. Todos os comandos partem da raiz.
 
 1. Tela do editor: suba o player com `PORT=5209 bun packages/community-kids/e2e-scenes/fixtures/aula-cena-viva/serve.ts`. Depois, `captura-explorador.mjs` extrai as gavetas, os blocos, os menus, o palco e as janelas, e `arte_explorador.py` grava as peças SVG e as medidas (`explorador-medidas.json`).
 2. Grave as falas de [vozes](../vozes/) e alinhe cada tomada com `alinha.py`, com um corte em cada pausa e com `--soltar`, que devolve à palavra o som que o alinhador marcou como silêncio (sem ele a boca fecha antes da hora). Confira o "Oi!" do começo: se ele sair com menos de 0,2 s, corte a tomada logo depois dele.

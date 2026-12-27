@@ -5930,7 +5930,7 @@
       "clipe": "criacao-de-jogos-explorador-a04-p01",
       "aula": 4,
       "titulo": "O número que sobe e desce",
-      "duracaoEstimadaS": 49,
+      "duracaoEstimadaS": 56,
       "elenco": ["helena", "zappy", "dede-crianca"],
       "cenario": "patio-do-clube",
       "objetos": [
@@ -5963,7 +5963,7 @@
           "plano": "conjunto"
         },
         {
-          "ancora": "O Dedé vai jogar três bolas na cesta. Cada acerto vale uma estrela de papel.",
+          "ancora": "O Dedé vai jogar três bolas na cesta. Cada acerto vale uma estrela de papel. Se errar, ele devolve uma.",
           "plano": "conjunto"
         },
         {
@@ -5975,11 +5975,11 @@
           "plano": "conjunto"
         },
         {
-          "ancora": "Errou a terceira. Quando erra, ele devolve uma estrela.",
+          "ancora": "A terceira passou do lado! Agora ele precisa devolver uma.",
           "plano": "conjunto"
         },
         {
-          "ancora": "Com quantas ele ficou?",
+          "ancora": "Com quantas estrelas ele vai ficar?",
           "plano": "conjunto"
         },
         {
@@ -5997,7 +5997,12 @@
           "alvo": "botao-rodar"
         },
         {
-          "ancora": "Depois, toque na estrela e no pássaro e olhe o placar.",
+          "ancora": "Toque na estrela. Olha o placar subindo!",
+          "plano": "detalhe",
+          "alvo": "palco-praia"
+        },
+        {
+          "ancora": "Agora, toque no pássaro. Desceu! Sua vez de tentar juntar três estrelas!",
           "plano": "detalhe",
           "alvo": "palco-praia"
         }
@@ -6047,12 +6052,12 @@
           "pausaS": 1
         },
         {
-          "ancora": "O Dedé vai jogar três bolas na cesta. Cada acerto vale uma estrela de papel.",
+          "ancora": "O Dedé vai jogar três bolas na cesta. Cada acerto vale uma estrela de papel. Se errar, ele devolve uma.",
           "alvo": "dede-crianca",
           "pose": "apresentar"
         },
         {
-          "ancora": "O Dedé vai jogar três bolas na cesta. Cada acerto vale uma estrela de papel.",
+          "ancora": "O Dedé vai jogar três bolas na cesta. Cada acerto vale uma estrela de papel. Se errar, ele devolve uma.",
           "alvo": "mural-de-estrelas",
           "mecanismo": "contorno-progressivo",
           "detalhe": "O Dedé com três bolas, na frente da cesta. Um mural com três lugares vazios."
@@ -6080,18 +6085,18 @@
           "detalhe": "A segunda bola entra, e a segunda estrela gruda."
         },
         {
-          "ancora": "Errou a terceira. Quando erra, ele devolve uma estrela.",
+          "ancora": "A terceira passou do lado! Agora ele precisa devolver uma.",
           "alvo": "dede-crianca",
           "pose": "surpresa"
         },
         {
-          "ancora": "Errou a terceira. Quando erra, ele devolve uma estrela.",
+          "ancora": "A terceira passou do lado! Agora ele precisa devolver uma.",
           "alvo": "estrela-que-sai",
           "mecanismo": "mover",
-          "detalhe": "A bola passa ao lado da cesta. Uma estrela sai do mural, mas o lugar dela continua desenhado."
+          "detalhe": "A bola passa ao lado da cesta. As duas estrelas ficam no mural até a criança responder."
         },
         {
-          "ancora": "Com quantas ele ficou?",
+          "ancora": "Com quantas estrelas ele vai ficar?",
           "alvo": "helena",
           "pose": "escuta",
           "pausaS": 3
@@ -6105,7 +6110,7 @@
           "ancora": "Com uma! Ele tinha duas e devolveu uma.",
           "alvo": "mural-de-estrelas",
           "mecanismo": "contorno-progressivo",
-          "detalhe": "A estrela que ficou ganha um contorno."
+          "detalhe": "Uma estrela sai do mural. A estrela que ficou ganha um contorno."
         },
         {
           "ancora": "O placar do jogo faz a mesma conta.",
@@ -6127,10 +6132,16 @@
           "detalhe": "A mão toca na bandeira verde, em cima do palco. Tempo de ver: 1,5 s sem fala."
         },
         {
-          "ancora": "Depois, toque na estrela e no pássaro e olhe o placar.",
+          "ancora": "Toque na estrela. Olha o placar subindo!",
           "alvo": "palco-praia",
           "mecanismo": "contorno-progressivo",
-          "detalhe": "A mão toca na estrela, e o placar sobe. Toca no pássaro, e ele desce."
+          "detalhe": "A mão toca na estrela e o placar sobe."
+        },
+        {
+          "ancora": "Agora, toque no pássaro. Desceu! Sua vez de tentar juntar três estrelas!",
+          "alvo": "palco-praia",
+          "mecanismo": "contorno-progressivo",
+          "detalhe": "A mão toca no pássaro. O placar desce e a bandeira volta a ficar em destaque."
         }
       ],
       "terminaEm": "o placar vazio e o contorno em Rodar"
@@ -6139,7 +6150,7 @@
       "clipe": "criacao-de-jogos-explorador-a04-p02",
       "aula": 4,
       "titulo": "Mais uma estrela",
-      "duracaoEstimadaS": 104,
+      "duracaoEstimadaS": 99,
       "elenco": ["helena"],
       "cenario": "estudio-cena-viva",
       "objetos": [
@@ -6314,16 +6325,9 @@
         },
         {
           "ancora": "Ele põe estrelas no placar. O número diz quantas. Ele veio com o um: põe uma.",
-          "alvo": "helena",
-          "pose": "escuta",
-          "pausaS": 2.5,
-          "junto": true
-        },
-        {
-          "ancora": "Ele põe estrelas no placar. O número diz quantas. Ele veio com o um: põe uma.",
           "alvo": "gaveta-cena",
           "mecanismo": "contorno-progressivo",
-          "detalhe": "Dentro do bloco Mais estrelas, na gaveta, o número 1 ganha um contorno. Tempo de ver: 2,5 s sem fala."
+          "detalhe": "Dentro do bloco Mais estrelas, na gaveta, o número 1 ganha um contorno."
         },
         {
           "ancora": "Eu toco no bloco, e ele encaixa embaixo do Ao tocar.",
@@ -6340,16 +6344,9 @@
         },
         {
           "ancora": "Eu aperto Rodar, o botão verde com a bandeira, em cima do jogo.",
-          "alvo": "helena",
-          "pose": "escuta",
-          "pausaS": 1.5,
-          "junto": true
-        },
-        {
-          "ancora": "Eu aperto Rodar, o botão verde com a bandeira, em cima do jogo.",
           "alvo": "botao-rodar",
           "mecanismo": "contorno-progressivo",
-          "detalhe": "A mão toca em Rodar, o botão verde em cima do palco. O jogo liga, com o placar vazio. Tempo de ver: 1,5 s sem fala."
+          "detalhe": "A mão toca em Rodar, o botão verde em cima do palco. O jogo liga, com o placar vazio."
         },
         {
           "ancora": "Se eu tocar duas vezes na estrela, como o placar vai ficar?",
@@ -6359,16 +6356,9 @@
         },
         {
           "ancora": "Um toque: uma estrela.",
-          "alvo": "helena",
-          "pose": "escuta",
-          "pausaS": 1,
-          "junto": true
-        },
-        {
-          "ancora": "Um toque: uma estrela.",
           "alvo": "placar-de-estrelas",
           "mecanismo": "mover",
-          "detalhe": "A mão toca na estrela do palco. Uma estrela do placar acende. Tempo de ver: 1 s sem fala."
+          "detalhe": "A mão toca na estrela do palco. Uma estrela do placar acende."
         },
         {
           "ancora": "Outro toque: duas!",
@@ -6457,7 +6447,7 @@
       "clipe": "criacao-de-jogos-explorador-a04-p03",
       "aula": 4,
       "titulo": "O pássaro pega uma",
-      "duracaoEstimadaS": 99,
+      "duracaoEstimadaS": 101,
       "elenco": ["helena", "debinha-crianca"],
       "cenario": "estudio-cena-viva",
       "objetos": [
@@ -6474,7 +6464,7 @@
       ],
       "planos": [
         {
-          "ancora": "O nosso placar só sobe. Assim, ganhar fica fácil demais!",
+          "ancora": "Até aqui, cada toque na estrela faz o placar subir. Assim, ganhar fica fácil demais!",
           "plano": "proximo",
           "alvo": "placar-de-estrelas"
         },
@@ -6528,7 +6518,7 @@
           "alvo": "botao-rodar"
         },
         {
-          "ancora": "Toco na estrela uma, duas vezes. Tenho duas estrelas.",
+          "ancora": "Toco na estrela uma vez. Mais uma. Agora tenho duas estrelas.",
           "plano": "proximo",
           "alvo": "placar-de-estrelas"
         },
@@ -6599,7 +6589,7 @@
       ],
       "eventos": [
         {
-          "ancora": "O nosso placar só sobe. Assim, ganhar fica fácil demais!",
+          "ancora": "Até aqui, cada toque na estrela faz o placar subir. Assim, ganhar fica fácil demais!",
           "alvo": "placar-de-estrelas",
           "mecanismo": "mover",
           "detalhe": "O Estúdio com os blocos da estrela. Três toques, e o placar se enche."
@@ -6678,7 +6668,7 @@
           "detalhe": "A mão toca em Rodar, o botão verde em cima do palco. O jogo liga, com o placar vazio. Tempo de ver: 1 s sem fala."
         },
         {
-          "ancora": "Toco na estrela uma, duas vezes. Tenho duas estrelas.",
+          "ancora": "Toco na estrela uma vez. Mais uma. Agora tenho duas estrelas.",
           "alvo": "placar-de-estrelas",
           "mecanismo": "mover",
           "detalhe": "A mão toca duas vezes na estrela do palco. Duas estrelas do placar acendem."

@@ -6,7 +6,7 @@
   "blocks": [
     {
       "key": "video-parte-1",
-      "plannedVideo": "Título: O número que sobe e desce\n\nOi! Eu sou a Helena. E o Zappy trouxe uma ideia. Vamos juntar estrelas! Você vai montar um jogo com um placar que sobe e desce, e escolher quando ele acaba. Vamos começar? O Dedé vai jogar três bolas na cesta. Cada acerto vale uma estrela de papel. Acertou a primeira: uma estrela! Acertou outra: agora são duas. Errou a terceira. Quando erra, ele devolve uma estrela. Com quantas ele ficou? Com uma! Ele tinha duas e devolveu uma. O placar do jogo faz a mesma conta. Toque na bandeira verde. Depois, toque na estrela e no pássaro e olhe o placar.\n\nVídeo animado em flat 2D (criacao-de-jogos-explorador-a04-p01). O que aparece na tela, fala por fala, está em docs/aulas-interativas/explorador/criacao-de-jogos/producao-flat2d/guarda-estrelas.storyboard.md."
+      "plannedVideo": "Título: O número que sobe e desce\n\nOi! Eu sou a Helena. E o Zappy trouxe uma ideia. Vamos juntar estrelas! Você vai montar um jogo com um placar que sobe e desce, e escolher quando ele acaba. Vamos começar? O Dedé vai jogar três bolas na cesta. Cada acerto vale uma estrela de papel. Se errar, ele devolve uma. Acertou a primeira: uma estrela! Acertou outra: agora são duas. A terceira passou do lado! Agora ele precisa devolver uma. Com quantas estrelas ele vai ficar? Com uma! Ele tinha duas e devolveu uma. O placar do jogo faz a mesma conta. Toque na bandeira verde. Toque na estrela. Olha o placar subindo! Agora, toque no pássaro. Desceu! Sua vez de tentar juntar três estrelas!\n\nVídeo animado em flat 2D (criacao-de-jogos-explorador-a04-p01). O que aparece na tela, fala por fala, está em docs/aulas-interativas/explorador/criacao-de-jogos/producao-flat2d/guarda-estrelas.storyboard.md."
     },
     {
       "key": "ponte-parte-1",
@@ -246,7 +246,7 @@
     },
     {
       "key": "video-parte-3",
-      "plannedVideo": "Título: O pássaro pega uma\n\nO nosso placar só sobe. Assim, ganhar fica fácil demais! O pássaro pode atrapalhar! Boa ideia! A regra nova é esta: tocou no pássaro, perdeu uma estrela. Eu toco no pássaro, embaixo do palco. Agora os blocos são dele. Abro a gaveta amarela, a da bandeira. Toco no Ao tocar, o da mãozinha, e começa um grupo só do pássaro. Volto à gaveta verde, a da estrela. Este bloco, com a estrela e o sinal de menos, é o Menos estrelas. Ele tira estrelas do placar. O número dele também é o um: tira uma. Eu toco no bloco, e ele encaixa no grupo do pássaro. Agora são dois grupos: a estrela põe uma, e o pássaro tira uma. Vou apertar Rodar. Toco na estrela uma, duas vezes. Tenho duas estrelas. Se eu tocar no pássaro agora, com quantas eu fico? Com uma! Duas menos uma é uma. Agora é a sua vez! Escolha o pássaro, embaixo do palco. Abra a gaveta amarela, a da bandeira. Toque no Ao tocar, o da mãozinha. Abra a gaveta verde, a da estrela. Toque no Menos estrelas, o do sinal de menos. Aperte Rodar, o botão verde. Toque duas vezes na estrela, lá no palco. Agora, toque no pássaro do palco. O placar perdeu uma estrela? Toque em Verificar projeto.\n\nVídeo animado em flat 2D (criacao-de-jogos-explorador-a04-p03). O que aparece na tela, fala por fala, está em docs/aulas-interativas/explorador/criacao-de-jogos/producao-flat2d/guarda-estrelas.storyboard.md."
+      "plannedVideo": "Título: O pássaro pega uma\n\nAté aqui, cada toque na estrela faz o placar subir. Assim, ganhar fica fácil demais! O pássaro pode atrapalhar! Boa ideia! A regra nova é esta: tocou no pássaro, perdeu uma estrela. Eu toco no pássaro, embaixo do palco. Agora os blocos são dele. Abro a gaveta amarela, a da bandeira. Toco no Ao tocar, o da mãozinha, e começa um grupo só do pássaro. Volto à gaveta verde, a da estrela. Este bloco, com a estrela e o sinal de menos, é o Menos estrelas. Ele tira estrelas do placar. O número dele também é o um: tira uma. Eu toco no bloco, e ele encaixa no grupo do pássaro. Agora são dois grupos: a estrela põe uma, e o pássaro tira uma. Vou apertar Rodar. Toco na estrela uma vez. Mais uma. Agora tenho duas estrelas. Se eu tocar no pássaro agora, com quantas eu fico? Com uma! Duas menos uma é uma. Agora é a sua vez! Escolha o pássaro, embaixo do palco. Abra a gaveta amarela, a da bandeira. Toque no Ao tocar, o da mãozinha. Abra a gaveta verde, a da estrela. Toque no Menos estrelas, o do sinal de menos. Aperte Rodar, o botão verde. Toque duas vezes na estrela, lá no palco. Agora, toque no pássaro do palco. O placar perdeu uma estrela? Toque em Verificar projeto.\n\nVídeo animado em flat 2D (criacao-de-jogos-explorador-a04-p03). O que aparece na tela, fala por fala, está em docs/aulas-interativas/explorador/criacao-de-jogos/producao-flat2d/guarda-estrelas.storyboard.md."
     },
     {
       "key": "ponte-parte-3",
@@ -784,19 +784,19 @@
         "projectChecks": [
           {
             "id": "estrela-aumenta",
-            "label": "O toque na estrela aumenta o placar.",
-            "hint": "Escolha a estrela embaixo do palco. Ponha o Ao tocar e, embaixo, o Mais estrelas.",
+            "label": "O toque na estrela dá uma estrela.",
+            "hint": "Escolha a estrela embaixo do palco. Ponha o Ao tocar e, embaixo, o Mais estrelas com o número 1.",
             "rule": {
-              "type": "cenaVivaResult",
-              "tap": {
-                "who": "pronta:estrela",
-                "steps": [
-                  {
-                    "does": "star",
-                    "who": "pronta:estrela",
-                    "when": "tocar"
-                  }
-                ]
+              "type": "usesBlock",
+              "blockType": "sz_frame_cv_tocar",
+              "fields": {
+                "QUEM": "pronta:estrela"
+              },
+              "beforePattern": {
+                "blockType": "sz_cv_acrescentar_estrelas",
+                "fields": {
+                  "N": "1"
+                }
               }
             }
           }
@@ -818,30 +818,38 @@
         "projectChecks": [
           {
             "id": "estrela-aumenta-parte-3",
-            "label": "O toque na estrela aumenta o placar.",
-            "hint": "Escolha a estrela embaixo do palco. Ponha o Ao tocar e, embaixo, o Mais estrelas.",
+            "label": "O toque na estrela dá uma estrela.",
+            "hint": "Escolha a estrela embaixo do palco. Ponha o Ao tocar e, embaixo, o Mais estrelas com o número 1.",
             "rule": {
-              "type": "cenaVivaResult",
-              "tap": {
-                "who": "pronta:estrela",
-                "steps": [
-                  {
-                    "does": "star",
-                    "who": "pronta:estrela",
-                    "when": "tocar"
-                  }
-                ]
+              "type": "usesBlock",
+              "blockType": "sz_frame_cv_tocar",
+              "fields": {
+                "QUEM": "pronta:estrela"
+              },
+              "beforePattern": {
+                "blockType": "sz_cv_acrescentar_estrelas",
+                "fields": {
+                  "N": "1"
+                }
               }
             }
           },
           {
             "id": "passaro-diminui",
             "label": "O toque no pássaro diminui o placar.",
-            "hint": "Escolha o pássaro embaixo do palco. Ele precisa do Ao tocar dele, com o Menos estrelas embaixo.",
+            "hint": "Escolha o pássaro embaixo do palco. Ele precisa do Ao tocar dele, com o Menos estrelas embaixo. Deixe o número 1.",
             "rule": {
               "type": "usesBlock",
-              "blockType": "sz_cv_retirar_estrelas",
-              "withinBlock": "sz_frame_cv_tocar"
+              "blockType": "sz_frame_cv_tocar",
+              "fields": {
+                "QUEM": "pronta:passaro"
+              },
+              "beforePattern": {
+                "blockType": "sz_cv_retirar_estrelas",
+                "fields": {
+                  "N": "1"
+                }
+              }
             }
           }
         ]

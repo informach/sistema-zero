@@ -330,17 +330,17 @@
 
 [upbeat, encouraging voice] Vamos começar?
 
-[interested, animated voice] O Dedé vai jogar três bolas na cesta. Cada acerto vale uma estrela de papel. Acertou a primeira: uma estrela! Acertou outra: agora são duas.
+[interested, animated voice] O Dedé vai jogar três bolas na cesta. Cada acerto vale uma estrela de papel. Se errar, ele devolve uma. Acertou a primeira: uma estrela! Acertou outra: agora são duas.
 
-[thoughtful] Errou a terceira. Quando erra, ele devolve uma estrela.
+[thoughtful] A terceira passou do lado! Agora ele precisa devolver uma.
 
-[curious] Com quantas ele ficou?
+[curious] Com quantas estrelas ele vai ficar?
 
 [pleased, lively voice] Com uma! Ele tinha duas e devolveu uma.
 
 [interested, animated voice] O placar do jogo faz a mesma conta.
 
-[upbeat, encouraging voice] Toque na bandeira verde. Depois, toque na estrela e no pássaro e olhe o placar.
+[upbeat, encouraging voice] Toque na bandeira verde. Toque na estrela. Olha o placar subindo! Agora, toque no pássaro. Desceu! Sua vez de tentar juntar três estrelas!
 
 [long pause]
 
@@ -356,11 +356,11 @@
 
 [long pause]
 
-[pleased, lively voice] O nosso placar só sobe. Assim, ganhar fica fácil demais!
+[pleased, lively voice] Até aqui, cada toque na estrela faz o placar subir. Assim, ganhar fica fácil demais!
 
 [interested, animated voice] O pássaro pode atrapalhar! Boa ideia! A regra nova é esta: tocou no pássaro, perdeu uma estrela.
 
-[confident, clear, unhurried voice] Eu toco no pássaro, embaixo do palco. Agora os blocos são dele. Abro a gaveta amarela, a da bandeira. Toco no Ao tocar, o da mãozinha, e começa um grupo só do pássaro. Volto à gaveta verde, a da estrela. Este bloco, com a estrela e o sinal de menos, é o Menos estrelas. Ele tira estrelas do placar. O número dele também é o um: tira uma. Eu toco no bloco, e ele encaixa no grupo do pássaro. Agora são dois grupos: a estrela põe uma, e o pássaro tira uma. Vou apertar Rodar. Toco na estrela uma, duas vezes. Tenho duas estrelas.
+[confident, clear, unhurried voice] Eu toco no pássaro, embaixo do palco. Agora os blocos são dele. Abro a gaveta amarela, a da bandeira. Toco no Ao tocar, o da mãozinha, e começa um grupo só do pássaro. Volto à gaveta verde, a da estrela. Este bloco, com a estrela e o sinal de menos, é o Menos estrelas. Ele tira estrelas do placar. O número dele também é o um: tira uma. Eu toco no bloco, e ele encaixa no grupo do pássaro. Agora são dois grupos: a estrela põe uma, e o pássaro tira uma. Vou apertar Rodar. Toco na estrela uma vez. Mais uma. Agora tenho duas estrelas.
 
 [curious] Se eu tocar no pássaro agora, com quantas eu fico?
 

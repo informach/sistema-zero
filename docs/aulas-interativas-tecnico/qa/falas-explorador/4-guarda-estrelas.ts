@@ -53,7 +53,7 @@ export const guardaEstrelas: FalasDoCurso = {
         ...vamos('O palco sai. Uma cesta e três bolas ficam no pátio.'),
         VIVA,
         cena(
-          'O Dedé vai jogar três bolas na cesta. Cada acerto vale uma estrela de papel.',
+          'O Dedé vai jogar três bolas na cesta. Cada acerto vale uma estrela de papel. Se errar, ele devolve uma.',
           'O Dedé com três bolas, na frente da cesta. Um mural com três lugares vazios.',
           [[DEDE, 'apresentar']],
           'a regra de ganhar',
@@ -75,18 +75,21 @@ export const guardaEstrelas: FalasDoCurso = {
         ),
         PENSATIVA,
         cena(
-          'Errou a terceira. Quando erra, ele devolve uma estrela.',
-          'A bola passa ao lado da cesta. Uma estrela sai do mural, mas o lugar dela continua desenhado.',
+          'A terceira passou do lado! Agora ele precisa devolver uma.',
+          'A bola passa ao lado da cesta. As duas estrelas ficam no mural até a criança responder.',
           [[DEDE, 'surpresa']],
           'perder',
           ['estrela-que-sai', 'mover'],
         ),
         CURIOSA,
-        pensa('Com quantas ele ficou?', 'O mural com uma estrela e dois lugares vazios.'),
+        pensa(
+          'Com quantas estrelas ele vai ficar?',
+          'O mural ainda com duas estrelas. A resposta só vem depois da pausa.',
+        ),
         ALEGRE,
         cena(
           'Com uma! Ele tinha duas e devolveu uma.',
-          'A estrela que ficou ganha um contorno.',
+          'Uma estrela sai do mural. A estrela que ficou ganha um contorno.',
           [[DEDE, 'apontar-d']],
           'a conta',
           ['mural-de-estrelas', 'contorno-progressivo'],
@@ -105,9 +108,14 @@ export const guardaEstrelas: FalasDoCurso = {
           1.5,
         ),
         ve(
-          'Depois, toque na estrela e no pássaro e olhe o placar.',
+          'Toque na estrela. Olha o placar subindo!',
           'palco-praia',
-          'A mão toca na estrela, e o placar sobe. Toca no pássaro, e ele desce.',
+          'A mão toca na estrela e o placar sobe.',
+        ),
+        ve(
+          'Agora, toque no pássaro. Desceu! Sua vez de tentar juntar três estrelas!',
+          'palco-praia',
+          'A mão toca no pássaro. O placar desce e a bandeira volta a ficar em destaque.',
         ),
       ],
     },
@@ -143,7 +151,6 @@ export const guardaEstrelas: FalasDoCurso = {
         'Ele põe estrelas no placar. O número diz quantas. Ele veio com o um: põe uma.',
         'gaveta-cena',
         'Dentro do bloco Mais estrelas, na gaveta, o número 1 ganha um contorno.',
-        2.5,
       ),
       toca(
         'Eu toco no bloco, e ele encaixa embaixo do Ao tocar.',
@@ -154,7 +161,7 @@ export const guardaEstrelas: FalasDoCurso = {
       rodar(
         'Eu aperto Rodar, o botão verde com a bandeira, em cima do jogo.',
         'O jogo liga, com o placar vazio.',
-        1.5,
+        0,
       ),
       CURIOSA,
       pensa(
@@ -166,7 +173,6 @@ export const guardaEstrelas: FalasDoCurso = {
         'Um toque: uma estrela.',
         'placar-de-estrelas',
         'A mão toca na estrela do palco. Uma estrela do placar acende.',
-        1,
       ),
       roda(
         'Outro toque: duas!',
@@ -202,7 +208,7 @@ export const guardaEstrelas: FalasDoCurso = {
       'O pássaro pega uma',
       ALEGRE,
       roda(
-        'O nosso placar só sobe. Assim, ganhar fica fácil demais!',
+        'Até aqui, cada toque na estrela faz o placar subir. Assim, ganhar fica fácil demais!',
         'placar-de-estrelas',
         'O Estúdio com os blocos da estrela. Três toques, e o placar se enche.',
       ),
@@ -245,7 +251,7 @@ export const guardaEstrelas: FalasDoCurso = {
       ),
       rodar('Vou apertar Rodar.', 'O jogo liga, com o placar vazio.', 1),
       roda(
-        'Toco na estrela uma, duas vezes. Tenho duas estrelas.',
+        'Toco na estrela uma vez. Mais uma. Agora tenho duas estrelas.',
         'placar-de-estrelas',
         'A mão toca duas vezes na estrela do palco. Duas estrelas do placar acendem.',
       ),
