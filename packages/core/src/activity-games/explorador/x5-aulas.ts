@@ -162,7 +162,7 @@ export const X5_AULAS: AulasExploradorDoGrupo = {
   // E21 · Somar e tirar na conta armada
   21: [
     {
-      prompt: '38 mais 25. Há 13 unidades juntas. Troque 10 delas por 1 dezena.',
+      prompt: '38 mais 25. Troque 10 das 13 unidades por 1 dezena. Depois toque em Conferir.',
       hints: [
         'Toque em Trocar 10, embaixo das unidades.',
         'Agora leia as dezenas e as unidades da conta.',
@@ -188,9 +188,9 @@ export const X5_AULAS: AulasExploradorDoGrupo = {
       ),
     },
     {
-      prompt: 'De 52, tire 27. Abra 1 dezena para poder tirar 7 unidades.',
+      prompt: '52 menos 27. Abra 1 dezena. Use o menos para tirar 7 unidades e 2 dezenas.',
       hints: [
-        'Toque em Abrir 1 nas dezenas. Depois tire 7 unidades e 2 dezenas.',
+        'Toque em Abrir 1. Tire uma peça por toque no menos. Se tirar demais, use o mais.',
         'Para conferir, junte de novo o que ficou e o que saiu.',
       ],
       rever: 'No vídeo: a conta de mais confere a conta de menos.',
@@ -215,7 +215,7 @@ export const X5_AULAS: AulasExploradorDoGrupo = {
     },
     // Inventar o problema (a BNCC pede resolver e elaborar), com os pedaços na tela.
     {
-      prompt: 'Invente um problema de compra para a conta 45 menos 18.',
+      prompt: 'Monte uma história de compra para 45 menos 18. Escolha um pedaço por vez.',
       hints: [
         'O número maior vem primeiro: é o dinheiro que a pessoa tinha.',
         'Quem compra gasta, e o dinheiro diminui.',
@@ -242,7 +242,7 @@ export const X5_AULAS: AulasExploradorDoGrupo = {
           aceita: [[0, 1, 2], [1], [1], [0, 1, 2], [0], [0]],
           porItem: [
             '',
-            'Com 18 reais, não dá para tirar 45.',
+            'A história começa com o valor que vem antes do menos.',
             'Quem vende recebe dinheiro. A conta é de menos.',
             '',
             'O preço é o número que vem depois do menos.',

@@ -1,0 +1,1921 @@
+{
+  "versao": 1,
+  "cenario": "clube-sala",
+  "esperaViva": true,
+  "atores": [
+    {
+      "id": "helena",
+      "x": 229,
+      "y": 147,
+      "escala": 1.14
+    },
+    {
+      "id": "dede-crianca",
+      "x": 1666,
+      "y": 230,
+      "escala": 1.03,
+      "de": "o dedé tem"
+    }
+  ],
+  "pecas": [
+    {
+      "arte": "clube-detetive-troca-cordao",
+      "id": "resumo",
+      "x": 505,
+      "y": 472,
+      "escala": 1,
+      "de": "dez unidades viram",
+      "ate": "o dedé tem"
+    },
+    {
+      "arte": "clube-detetive-troca-trocar",
+      "id": "trocar",
+      "x": 1023,
+      "y": 466,
+      "escala": 1,
+      "de": "viram uma dezena",
+      "ate": "para tirar às"
+    },
+    {
+      "arte": "clube-detetive-troca-abrir",
+      "id": "abrir",
+      "x": 1023,
+      "y": 466,
+      "escala": 1,
+      "de": "para tirar às",
+      "ate": "o dedé tem"
+    },
+    {
+      "arte": "clube-detetive-troca-uma",
+      "id": "uma",
+      "x": 1165.5,
+      "y": 447,
+      "escala": 1,
+      "de": "viram uma dezena",
+      "ate": "o dedé tem"
+    },
+    {
+      "arte": "clube-detetive-troca-piso",
+      "id": "mesa-chao",
+      "x": 920,
+      "y": 694,
+      "escala": 1,
+      "de": "vai usar",
+      "ate": "para conferir eu"
+    },
+    {
+      "arte": "clube-detetive-troca-barra",
+      "id": "mesa-barra-0",
+      "x": 499,
+      "y": 311,
+      "escala": 1,
+      "de": "o dedé tem",
+      "ate": "para conferir eu",
+      "mover": []
+    },
+    {
+      "arte": "clube-detetive-troca-barra",
+      "id": "mesa-barra-1",
+      "x": 568,
+      "y": 311,
+      "escala": 1,
+      "de": "o dedé tem",
+      "ate": "para conferir eu",
+      "mover": []
+    },
+    {
+      "arte": "clube-detetive-troca-barra",
+      "id": "mesa-barra-2",
+      "x": 637,
+      "y": 311,
+      "escala": 1,
+      "de": "o dedé tem",
+      "ate": "para conferir eu",
+      "mover": [
+        {
+          "em": "agora vai",
+          "x": 1003,
+          "y": 311,
+          "duracao": 0.79,
+          "arco": 55
+        }
+      ]
+    },
+    {
+      "arte": "clube-detetive-troca-barra",
+      "id": "mesa-barra-3",
+      "x": 706,
+      "y": 311,
+      "escala": 1,
+      "de": "o dedé tem",
+      "ate": "os dez bloquinhos",
+      "mover": []
+    },
+    {
+      "arte": "clube-detetive-troca-peca",
+      "id": "mesa-solto-0",
+      "x": 799,
+      "y": 655,
+      "escala": 1,
+      "de": "o dedé tem",
+      "ate": "para conferir eu"
+    },
+    {
+      "arte": "clube-detetive-troca-peca",
+      "id": "mesa-solto-1",
+      "x": 799,
+      "y": 616,
+      "escala": 1,
+      "de": "o dedé tem",
+      "ate": "para conferir eu"
+    },
+    {
+      "arte": "clube-detetive-troca-peca",
+      "id": "mesa-solto-2",
+      "x": 799,
+      "y": 577,
+      "escala": 1,
+      "de": "o dedé tem",
+      "ate": "para conferir eu"
+    },
+    {
+      "arte": "clube-detetive-troca-peca",
+      "id": "mesa-unidade-0",
+      "x": 708,
+      "y": 655,
+      "escala": 1,
+      "de": "os dez bloquinhos",
+      "ate": "para conferir eu",
+      "mover": [
+        {
+          "em": {
+            "fala": "os dez bloquinhos",
+            "offset": 0.0,
+            "vez": 1,
+            "fim": false
+          },
+          "x": 858,
+          "y": 655,
+          "duracao": 0.64,
+          "arco": 50
+        },
+        {
+          "em": {
+            "fala": "daqui saem",
+            "offset": 0.0,
+            "vez": 1,
+            "fim": false
+          },
+          "x": 963,
+          "y": 655,
+          "duracao": 0.59,
+          "arco": 52
+        }
+      ],
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-troca-peca",
+      "id": "mesa-unidade-1",
+      "x": 708,
+      "y": 617,
+      "escala": 1,
+      "de": "os dez bloquinhos",
+      "ate": "para conferir eu",
+      "mover": [
+        {
+          "em": {
+            "fala": "os dez bloquinhos",
+            "offset": 0.064,
+            "vez": 1,
+            "fim": false
+          },
+          "x": 858,
+          "y": 616,
+          "duracao": 0.64,
+          "arco": 50
+        },
+        {
+          "em": {
+            "fala": "daqui saem",
+            "offset": 0.167,
+            "vez": 1,
+            "fim": false
+          },
+          "x": 963,
+          "y": 617,
+          "duracao": 0.59,
+          "arco": 52
+        }
+      ],
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-troca-peca",
+      "id": "mesa-unidade-2",
+      "x": 708,
+      "y": 579,
+      "escala": 1,
+      "de": "os dez bloquinhos",
+      "ate": "para conferir eu",
+      "mover": [
+        {
+          "em": {
+            "fala": "os dez bloquinhos",
+            "offset": 0.128,
+            "vez": 1,
+            "fim": false
+          },
+          "x": 858,
+          "y": 577,
+          "duracao": 0.64,
+          "arco": 50
+        },
+        {
+          "em": {
+            "fala": "daqui saem",
+            "offset": 0.334,
+            "vez": 1,
+            "fim": false
+          },
+          "x": 963,
+          "y": 579,
+          "duracao": 0.59,
+          "arco": 52
+        }
+      ],
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-troca-peca",
+      "id": "mesa-unidade-3",
+      "x": 708,
+      "y": 541,
+      "escala": 1,
+      "de": "os dez bloquinhos",
+      "ate": "para conferir eu",
+      "mover": [
+        {
+          "em": {
+            "fala": "os dez bloquinhos",
+            "offset": 0.192,
+            "vez": 1,
+            "fim": false
+          },
+          "x": 858,
+          "y": 538,
+          "duracao": 0.64,
+          "arco": 50
+        },
+        {
+          "em": {
+            "fala": "daqui saem",
+            "offset": 0.501,
+            "vez": 1,
+            "fim": false
+          },
+          "x": 963,
+          "y": 541,
+          "duracao": 0.59,
+          "arco": 52
+        }
+      ],
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-troca-peca",
+      "id": "mesa-unidade-4",
+      "x": 708,
+      "y": 503,
+      "escala": 1,
+      "de": "os dez bloquinhos",
+      "ate": "para conferir eu",
+      "mover": [
+        {
+          "em": {
+            "fala": "os dez bloquinhos",
+            "offset": 0.256,
+            "vez": 1,
+            "fim": false
+          },
+          "x": 858,
+          "y": 499,
+          "duracao": 0.64,
+          "arco": 50
+        },
+        {
+          "em": {
+            "fala": "daqui saem",
+            "offset": 0.668,
+            "vez": 1,
+            "fim": false
+          },
+          "x": 963,
+          "y": 503,
+          "duracao": 0.59,
+          "arco": 52
+        }
+      ],
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-troca-peca",
+      "id": "mesa-unidade-5",
+      "x": 708,
+      "y": 465,
+      "escala": 1,
+      "de": "os dez bloquinhos",
+      "ate": "para conferir eu",
+      "mover": [
+        {
+          "em": {
+            "fala": "os dez bloquinhos",
+            "offset": 0.32,
+            "vez": 1,
+            "fim": false
+          },
+          "x": 858,
+          "y": 460,
+          "duracao": 0.64,
+          "arco": 50
+        },
+        {
+          "em": {
+            "fala": "daqui saem",
+            "offset": 0.8350000000000001,
+            "vez": 1,
+            "fim": false
+          },
+          "x": 963,
+          "y": 465,
+          "duracao": 0.59,
+          "arco": 52
+        }
+      ],
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-troca-peca",
+      "id": "mesa-unidade-6",
+      "x": 708,
+      "y": 427,
+      "escala": 1,
+      "de": "os dez bloquinhos",
+      "ate": "para conferir eu",
+      "mover": [
+        {
+          "em": {
+            "fala": "os dez bloquinhos",
+            "offset": 0.384,
+            "vez": 1,
+            "fim": false
+          },
+          "x": 858,
+          "y": 421,
+          "duracao": 0.64,
+          "arco": 50
+        },
+        {
+          "em": {
+            "fala": "daqui saem",
+            "offset": 1.002,
+            "vez": 1,
+            "fim": false
+          },
+          "x": 963,
+          "y": 427,
+          "duracao": 0.59,
+          "arco": 52
+        }
+      ],
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-troca-peca",
+      "id": "mesa-unidade-7",
+      "x": 708,
+      "y": 389,
+      "escala": 1,
+      "de": "os dez bloquinhos",
+      "ate": "para conferir eu",
+      "mover": [
+        {
+          "em": {
+            "fala": "os dez bloquinhos",
+            "offset": 0.448,
+            "vez": 1,
+            "fim": false
+          },
+          "x": 858,
+          "y": 382,
+          "duracao": 0.64,
+          "arco": 50
+        },
+        {
+          "em": {
+            "fala": "daqui saem",
+            "offset": 1.169,
+            "vez": 1,
+            "fim": false
+          },
+          "x": 963,
+          "y": 389,
+          "duracao": 0.59,
+          "arco": 52
+        }
+      ],
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-troca-peca",
+      "id": "mesa-unidade-8",
+      "x": 708,
+      "y": 351,
+      "escala": 1,
+      "de": "os dez bloquinhos",
+      "ate": "para conferir eu",
+      "mover": [
+        {
+          "em": {
+            "fala": "os dez bloquinhos",
+            "offset": 0.512,
+            "vez": 1,
+            "fim": false
+          },
+          "x": 799,
+          "y": 538,
+          "duracao": 0.64,
+          "arco": 50
+        }
+      ],
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-troca-peca",
+      "id": "mesa-unidade-9",
+      "x": 708,
+      "y": 313,
+      "escala": 1,
+      "de": "os dez bloquinhos",
+      "ate": "para conferir eu",
+      "mover": [
+        {
+          "em": {
+            "fala": "os dez bloquinhos",
+            "offset": 0.5760000000000001,
+            "vez": 1,
+            "fim": false
+          },
+          "x": 799,
+          "y": 499,
+          "duracao": 0.64,
+          "arco": 50
+        }
+      ],
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-troca-menos",
+      "id": "menos",
+      "x": 1091,
+      "y": 213,
+      "escala": 1,
+      "de": "o dedé tem",
+      "ate": "para conferir eu"
+    },
+    {
+      "arte": "clube-detetive-troca-conta-0",
+      "id": "conta-0",
+      "x": 1196,
+      "y": 357,
+      "escala": 1,
+      "de": "o dedé tem",
+      "ate": "para conferir eu"
+    },
+    {
+      "arte": "clube-detetive-troca-conta-1",
+      "id": "conta-1",
+      "x": 1344,
+      "y": 357,
+      "escala": 1,
+      "de": "o dedé tem",
+      "ate": "para conferir eu"
+    },
+    {
+      "arte": "clube-detetive-troca-conta-2",
+      "id": "conta-2",
+      "x": 1196,
+      "y": 490,
+      "escala": 1,
+      "de": "vai usar",
+      "ate": "para conferir eu"
+    },
+    {
+      "arte": "clube-detetive-troca-conta-3",
+      "id": "conta-3",
+      "x": 1344,
+      "y": 490,
+      "escala": 1,
+      "de": "vai usar",
+      "ate": "para conferir eu"
+    },
+    {
+      "arte": "clube-detetive-troca-torre",
+      "id": "torre",
+      "x": 936.0,
+      "y": 537,
+      "escala": 1,
+      "de": "vai usar",
+      "ate": "daqui saem"
+    },
+    {
+      "arte": "clube-detetive-troca-oito",
+      "id": "oito",
+      "x": 1349,
+      "y": 484,
+      "escala": 1,
+      "de": "e oito soltos",
+      "ate": {
+        "fala": "pode ser qualquer",
+        "offset": 0.24,
+        "vez": 1,
+        "fim": false
+      }
+    },
+    {
+      "arte": "clube-detetive-troca-destaque-barra",
+      "id": "destaque-barra",
+      "x": 695,
+      "y": 296,
+      "escala": 1,
+      "de": "ele abre",
+      "ate": "os dez bloquinhos"
+    },
+    {
+      "arte": "clube-detetive-troca-risco",
+      "id": "risca-0",
+      "x": 1214,
+      "y": 370,
+      "escala": 1,
+      "de": "agora são treze",
+      "ate": "para conferir eu"
+    },
+    {
+      "arte": "clube-detetive-troca-aberta-0",
+      "id": "aberta-0",
+      "x": 1196,
+      "y": 270,
+      "escala": 1,
+      "de": "agora são treze",
+      "ate": "para conferir eu"
+    },
+    {
+      "arte": "clube-detetive-troca-risco",
+      "id": "risca-1",
+      "x": 1362,
+      "y": 370,
+      "escala": 1,
+      "de": "agora são treze",
+      "ate": "para conferir eu"
+    },
+    {
+      "arte": "clube-detetive-troca-aberta-1",
+      "id": "aberta-1",
+      "x": 1344,
+      "y": 270,
+      "escala": 1,
+      "de": "agora são treze",
+      "ate": "para conferir eu"
+    },
+    {
+      "arte": "clube-detetive-troca-inteiro",
+      "id": "inteiro",
+      "x": 456.0,
+      "y": 708,
+      "escala": 1,
+      "de": "o total continua",
+      "ate": "daqui saem"
+    },
+    {
+      "arte": "clube-detetive-troca-resto-cinco",
+      "id": "resto-cinco",
+      "x": 1344,
+      "y": 645,
+      "escala": 1,
+      "de": "cinco agora vai",
+      "ate": "para conferir eu"
+    },
+    {
+      "arte": "clube-detetive-troca-resto-dois",
+      "id": "resto-dois",
+      "x": 1196,
+      "y": 645,
+      "escala": 1,
+      "de": "duas sobraram",
+      "ate": "para conferir eu"
+    },
+    {
+      "arte": "clube-detetive-troca-restou",
+      "id": "restou",
+      "x": 483,
+      "y": 296,
+      "escala": 1,
+      "de": "sobraram vinte",
+      "ate": "para conferir eu"
+    },
+    {
+      "arte": "clube-detetive-troca-restou-cinco",
+      "id": "restou-cinco",
+      "x": 782,
+      "y": 487,
+      "escala": 1,
+      "de": "sobraram vinte",
+      "ate": "para conferir eu"
+    },
+    {
+      "arte": "clube-detetive-troca-subtrair",
+      "id": "subtrair",
+      "x": 560.0,
+      "y": 286,
+      "escala": 1,
+      "de": "para conferir eu",
+      "ate": "o dedé tinha"
+    },
+    {
+      "arte": "clube-detetive-troca-somar",
+      "id": "somar",
+      "x": 560.0,
+      "y": 626,
+      "escala": 1,
+      "de": "novo vinte",
+      "ate": "o dedé tinha"
+    },
+    {
+      "arte": "clube-detetive-troca-valor-0",
+      "id": "valor-0",
+      "x": 606.5,
+      "y": 451,
+      "escala": 1,
+      "de": "novo vinte",
+      "ate": "o dedé tinha"
+    },
+    {
+      "arte": "clube-detetive-troca-valor-1",
+      "id": "valor-1",
+      "x": 874.5,
+      "y": 451,
+      "escala": 1,
+      "de": "mais dezoito dá",
+      "ate": "o dedé tinha"
+    },
+    {
+      "arte": "clube-detetive-troca-valor-2",
+      "id": "valor-2",
+      "x": 1137.5,
+      "y": 451,
+      "escala": 1,
+      "de": "dá quarenta",
+      "ate": "o dedé tinha"
+    },
+    {
+      "arte": "clube-detetive-troca-piso",
+      "id": "rever-chao",
+      "x": 920,
+      "y": 694,
+      "escala": 1,
+      "de": "o dedé tinha",
+      "ate": "no jogo"
+    },
+    {
+      "arte": "clube-detetive-troca-barra",
+      "id": "rever-barra-0",
+      "x": 499,
+      "y": 311,
+      "escala": 1,
+      "de": "o dedé tinha",
+      "ate": "no jogo",
+      "mover": []
+    },
+    {
+      "arte": "clube-detetive-troca-barra",
+      "id": "rever-barra-1",
+      "x": 568,
+      "y": 311,
+      "escala": 1,
+      "de": "o dedé tinha",
+      "ate": "no jogo",
+      "mover": []
+    },
+    {
+      "arte": "clube-detetive-troca-barra",
+      "id": "rever-barra-2",
+      "x": 637,
+      "y": 311,
+      "escala": 1,
+      "de": "o dedé tinha",
+      "ate": "no jogo",
+      "mover": [
+        {
+          "em": "usou dezoito",
+          "x": 1003,
+          "y": 311,
+          "duracao": 0.57,
+          "arco": 46
+        }
+      ]
+    },
+    {
+      "arte": "clube-detetive-troca-peca",
+      "id": "rever-solto-0",
+      "x": 799,
+      "y": 655,
+      "escala": 1,
+      "de": "o dedé tinha",
+      "ate": "no jogo"
+    },
+    {
+      "arte": "clube-detetive-troca-peca",
+      "id": "rever-solto-1",
+      "x": 799,
+      "y": 616,
+      "escala": 1,
+      "de": "o dedé tinha",
+      "ate": "no jogo"
+    },
+    {
+      "arte": "clube-detetive-troca-peca",
+      "id": "rever-solto-2",
+      "x": 799,
+      "y": 577,
+      "escala": 1,
+      "de": "o dedé tinha",
+      "ate": "no jogo"
+    },
+    {
+      "arte": "clube-detetive-troca-peca",
+      "id": "rever-unidade-0",
+      "x": 708,
+      "y": 655,
+      "escala": 1,
+      "de": "o dedé tinha",
+      "ate": "no jogo",
+      "mover": [
+        {
+          "em": {
+            "fala": "usou dezoito",
+            "offset": 0.0,
+            "vez": 1,
+            "fim": false
+          },
+          "x": 963,
+          "y": 655,
+          "duracao": 0.59,
+          "arco": 52
+        }
+      ],
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-troca-peca",
+      "id": "rever-unidade-1",
+      "x": 708,
+      "y": 617,
+      "escala": 1,
+      "de": "o dedé tinha",
+      "ate": "no jogo",
+      "mover": [
+        {
+          "em": {
+            "fala": "usou dezoito",
+            "offset": 0.061,
+            "vez": 1,
+            "fim": false
+          },
+          "x": 963,
+          "y": 617,
+          "duracao": 0.59,
+          "arco": 52
+        }
+      ],
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-troca-peca",
+      "id": "rever-unidade-2",
+      "x": 708,
+      "y": 579,
+      "escala": 1,
+      "de": "o dedé tinha",
+      "ate": "no jogo",
+      "mover": [
+        {
+          "em": {
+            "fala": "usou dezoito",
+            "offset": 0.122,
+            "vez": 1,
+            "fim": false
+          },
+          "x": 963,
+          "y": 579,
+          "duracao": 0.59,
+          "arco": 52
+        }
+      ],
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-troca-peca",
+      "id": "rever-unidade-3",
+      "x": 708,
+      "y": 541,
+      "escala": 1,
+      "de": "o dedé tinha",
+      "ate": "no jogo",
+      "mover": [
+        {
+          "em": {
+            "fala": "usou dezoito",
+            "offset": 0.183,
+            "vez": 1,
+            "fim": false
+          },
+          "x": 963,
+          "y": 541,
+          "duracao": 0.59,
+          "arco": 52
+        }
+      ],
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-troca-peca",
+      "id": "rever-unidade-4",
+      "x": 708,
+      "y": 503,
+      "escala": 1,
+      "de": "o dedé tinha",
+      "ate": "no jogo",
+      "mover": [
+        {
+          "em": {
+            "fala": "usou dezoito",
+            "offset": 0.244,
+            "vez": 1,
+            "fim": false
+          },
+          "x": 963,
+          "y": 503,
+          "duracao": 0.59,
+          "arco": 52
+        }
+      ],
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-troca-peca",
+      "id": "rever-unidade-5",
+      "x": 708,
+      "y": 465,
+      "escala": 1,
+      "de": "o dedé tinha",
+      "ate": "no jogo",
+      "mover": [
+        {
+          "em": {
+            "fala": "usou dezoito",
+            "offset": 0.305,
+            "vez": 1,
+            "fim": false
+          },
+          "x": 963,
+          "y": 465,
+          "duracao": 0.59,
+          "arco": 52
+        }
+      ],
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-troca-peca",
+      "id": "rever-unidade-6",
+      "x": 708,
+      "y": 427,
+      "escala": 1,
+      "de": "o dedé tinha",
+      "ate": "no jogo",
+      "mover": [
+        {
+          "em": {
+            "fala": "usou dezoito",
+            "offset": 0.366,
+            "vez": 1,
+            "fim": false
+          },
+          "x": 963,
+          "y": 427,
+          "duracao": 0.59,
+          "arco": 52
+        }
+      ],
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-troca-peca",
+      "id": "rever-unidade-7",
+      "x": 708,
+      "y": 389,
+      "escala": 1,
+      "de": "o dedé tinha",
+      "ate": "no jogo",
+      "mover": [
+        {
+          "em": {
+            "fala": "usou dezoito",
+            "offset": 0.427,
+            "vez": 1,
+            "fim": false
+          },
+          "x": 963,
+          "y": 389,
+          "duracao": 0.59,
+          "arco": 52
+        }
+      ],
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-troca-peca",
+      "id": "rever-unidade-8",
+      "x": 708,
+      "y": 351,
+      "escala": 1,
+      "de": "o dedé tinha",
+      "ate": "no jogo",
+      "mover": [],
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-troca-peca",
+      "id": "rever-unidade-9",
+      "x": 708,
+      "y": 313,
+      "escala": 1,
+      "de": "o dedé tinha",
+      "ate": "no jogo",
+      "mover": [],
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-troca-inventar",
+      "id": "inventar",
+      "x": 1123.5,
+      "y": 399,
+      "escala": 1,
+      "de": "o dedé tinha",
+      "ate": "no jogo"
+    },
+    {
+      "arte": "clube-detetive-troca-sobrou",
+      "id": "sobrou",
+      "x": 1201.0,
+      "y": 563,
+      "escala": 1,
+      "de": "quantos sobraram",
+      "ate": "no jogo"
+    },
+    {
+      "arte": "clube-detetive-troca-quadro",
+      "id": "quadro",
+      "x": 420,
+      "y": 217,
+      "escala": 1,
+      "de": "no jogo"
+    },
+    {
+      "arte": "clube-detetive-troca-jogo",
+      "id": "jogo",
+      "x": 420,
+      "y": 217,
+      "escala": 1,
+      "de": "no jogo",
+      "ate": "dez quadradinhos viram",
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-troca-treze",
+      "id": "treze",
+      "x": 1123,
+      "y": 325,
+      "escala": 1,
+      "de": "as treze unidades",
+      "ate": "toque em trocar"
+    },
+    {
+      "arte": "clube-detetive-dedo",
+      "id": "trocar-dez",
+      "x": 1207,
+      "y": 593,
+      "escala": 1,
+      "de": "trocar dez",
+      "ate": "dez quadradinhos viram",
+      "frente": true,
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-troca-somado",
+      "id": "somado",
+      "x": 420,
+      "y": 217,
+      "escala": 1,
+      "de": "dez quadradinhos viram",
+      "ate": "na conta de menos toque",
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-troca-barra-nova",
+      "id": "barra-nova",
+      "x": 841,
+      "y": 320,
+      "escala": 1,
+      "de": "dez quadradinhos viram",
+      "ate": "leia a conta"
+    },
+    {
+      "arte": "clube-detetive-troca-ler",
+      "id": "ler",
+      "x": 494,
+      "y": 492,
+      "escala": 1,
+      "de": "leia a conta",
+      "ate": "toque em conferir e escolha o total"
+    },
+    {
+      "arte": "clube-detetive-dedo",
+      "id": "confirmar",
+      "x": 968,
+      "y": 723,
+      "escala": 1,
+      "de": "toque em conferir e escolha o total",
+      "ate": "e escolha o total",
+      "frente": true,
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-troca-respostas",
+      "id": "respostas",
+      "x": 507,
+      "y": 694,
+      "escala": 1,
+      "de": "e escolha o total",
+      "ate": "na conta de menos toque",
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-troca-subtracao",
+      "id": "subtracao",
+      "x": 420,
+      "y": 217,
+      "escala": 1,
+      "de": "na conta de menos toque",
+      "ate": "olhe os dez",
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-dedo",
+      "id": "abrir-dez",
+      "x": 873,
+      "y": 589,
+      "escala": 1,
+      "de": "abrir um",
+      "ate": "olhe os dez",
+      "frente": true,
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-troca-abriu",
+      "id": "abriu",
+      "x": 420,
+      "y": 217,
+      "escala": 1,
+      "de": "olhe os dez",
+      "ate": {
+        "fala": "o mais põe",
+        "offset": 1.05,
+        "vez": 1,
+        "fim": false
+      },
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-troca-doze",
+      "id": "doze",
+      "x": 1118,
+      "y": 324,
+      "escala": 1,
+      "de": "olhe os dez",
+      "ate": "use o botão"
+    },
+    {
+      "arte": "clube-detetive-dedo",
+      "id": "tirar",
+      "x": 1114,
+      "y": 491,
+      "escala": 1,
+      "de": "botão de menos",
+      "ate": "para tirar uma peça",
+      "frente": true,
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-troca-tirando-0",
+      "id": "tirando-0",
+      "x": 420,
+      "y": 217,
+      "escala": 1,
+      "de": {
+        "fala": "para tirar uma peça",
+        "offset": 0.0,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": {
+        "fala": "para tirar uma peça",
+        "offset": 0.37,
+        "vez": 1,
+        "fim": false
+      },
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-dedo",
+      "id": "tirou-0",
+      "x": 1114,
+      "y": 491,
+      "escala": 1,
+      "de": {
+        "fala": "para tirar uma peça",
+        "offset": 0.14,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": {
+        "fala": "para tirar uma peça",
+        "offset": 0.37,
+        "vez": 1,
+        "fim": false
+      },
+      "frente": true,
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-troca-tirando-1",
+      "id": "tirando-1",
+      "x": 420,
+      "y": 217,
+      "escala": 1,
+      "de": {
+        "fala": "para tirar uma peça",
+        "offset": 0.37,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": {
+        "fala": "para tirar uma peça",
+        "offset": 0.74,
+        "vez": 1,
+        "fim": false
+      },
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-dedo",
+      "id": "tirou-1",
+      "x": 1114,
+      "y": 491,
+      "escala": 1,
+      "de": {
+        "fala": "para tirar uma peça",
+        "offset": 0.51,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": {
+        "fala": "para tirar uma peça",
+        "offset": 0.74,
+        "vez": 1,
+        "fim": false
+      },
+      "frente": true,
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-troca-tirando-2",
+      "id": "tirando-2",
+      "x": 420,
+      "y": 217,
+      "escala": 1,
+      "de": {
+        "fala": "para tirar uma peça",
+        "offset": 0.74,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": {
+        "fala": "para tirar uma peça",
+        "offset": 1.1099999999999999,
+        "vez": 1,
+        "fim": false
+      },
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-dedo",
+      "id": "tirou-2",
+      "x": 1114,
+      "y": 491,
+      "escala": 1,
+      "de": {
+        "fala": "para tirar uma peça",
+        "offset": 0.88,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": {
+        "fala": "para tirar uma peça",
+        "offset": 1.1099999999999999,
+        "vez": 1,
+        "fim": false
+      },
+      "frente": true,
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-troca-tirando-3",
+      "id": "tirando-3",
+      "x": 420,
+      "y": 217,
+      "escala": 1,
+      "de": {
+        "fala": "para tirar uma peça",
+        "offset": 1.1099999999999999,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": {
+        "fala": "para tirar uma peça",
+        "offset": 1.48,
+        "vez": 1,
+        "fim": false
+      },
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-dedo",
+      "id": "tirou-3",
+      "x": 1114,
+      "y": 491,
+      "escala": 1,
+      "de": {
+        "fala": "para tirar uma peça",
+        "offset": 1.25,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": {
+        "fala": "para tirar uma peça",
+        "offset": 1.48,
+        "vez": 1,
+        "fim": false
+      },
+      "frente": true,
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-troca-tirando-4",
+      "id": "tirando-4",
+      "x": 420,
+      "y": 217,
+      "escala": 1,
+      "de": {
+        "fala": "para tirar uma peça",
+        "offset": 1.48,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": {
+        "fala": "para tirar uma peça",
+        "offset": 1.85,
+        "vez": 1,
+        "fim": false
+      },
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-dedo",
+      "id": "tirou-4",
+      "x": 1114,
+      "y": 491,
+      "escala": 1,
+      "de": {
+        "fala": "para tirar uma peça",
+        "offset": 1.62,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": {
+        "fala": "para tirar uma peça",
+        "offset": 1.85,
+        "vez": 1,
+        "fim": false
+      },
+      "frente": true,
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-troca-tirando-5",
+      "id": "tirando-5",
+      "x": 420,
+      "y": 217,
+      "escala": 1,
+      "de": {
+        "fala": "para tirar uma peça",
+        "offset": 1.85,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": {
+        "fala": "para tirar uma peça",
+        "offset": 2.2199999999999998,
+        "vez": 1,
+        "fim": false
+      },
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-dedo",
+      "id": "tirou-5",
+      "x": 1114,
+      "y": 491,
+      "escala": 1,
+      "de": {
+        "fala": "para tirar uma peça",
+        "offset": 1.9900000000000002,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": {
+        "fala": "para tirar uma peça",
+        "offset": 2.2199999999999998,
+        "vez": 1,
+        "fim": false
+      },
+      "frente": true,
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-troca-tirando-6",
+      "id": "tirando-6",
+      "x": 420,
+      "y": 217,
+      "escala": 1,
+      "de": {
+        "fala": "para tirar uma peça",
+        "offset": 2.2199999999999998,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": {
+        "fala": "para tirar uma peça",
+        "offset": 2.59,
+        "vez": 1,
+        "fim": false
+      },
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-dedo",
+      "id": "tirou-6",
+      "x": 1114,
+      "y": 491,
+      "escala": 1,
+      "de": {
+        "fala": "para tirar uma peça",
+        "offset": 2.36,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": {
+        "fala": "para tirar uma peça",
+        "offset": 2.59,
+        "vez": 1,
+        "fim": false
+      },
+      "frente": true,
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-troca-tirando-7",
+      "id": "tirando-7",
+      "x": 420,
+      "y": 217,
+      "escala": 1,
+      "de": {
+        "fala": "para tirar uma peça",
+        "offset": 2.59,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": "o mais põe",
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-troca-repoe",
+      "id": "repoe",
+      "x": 420,
+      "y": 217,
+      "escala": 1,
+      "de": "o mais põe",
+      "ate": {
+        "fala": "o mais põe",
+        "offset": 1.05,
+        "vez": 1,
+        "fim": false
+      },
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-dedo",
+      "id": "corrigir",
+      "x": 1301,
+      "y": 491,
+      "escala": 1,
+      "de": "o mais põe",
+      "ate": {
+        "fala": "o mais põe",
+        "offset": 0.59,
+        "vez": 1,
+        "fim": false
+      },
+      "frente": true,
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-troca-tirando-dezena-0",
+      "id": "tirando-dezena-0",
+      "x": 420,
+      "y": 217,
+      "escala": 1,
+      "de": {
+        "fala": "o mais põe",
+        "offset": 1.05,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": {
+        "fala": "o mais põe",
+        "offset": 1.54,
+        "vez": 1,
+        "fim": false
+      },
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-dedo",
+      "id": "dezena-0",
+      "x": 778,
+      "y": 491,
+      "escala": 1,
+      "de": {
+        "fala": "o mais põe",
+        "offset": 0.73,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": {
+        "fala": "o mais põe",
+        "offset": 1.05,
+        "vez": 1,
+        "fim": false
+      },
+      "frente": true,
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-troca-tirando-dezena-1",
+      "id": "tirando-dezena-1",
+      "x": 420,
+      "y": 217,
+      "escala": 1,
+      "de": {
+        "fala": "o mais põe",
+        "offset": 1.54,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": "no final invente",
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-dedo",
+      "id": "dezena-1",
+      "x": 778,
+      "y": 491,
+      "escala": 1,
+      "de": {
+        "fala": "o mais põe",
+        "offset": 1.22,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": {
+        "fala": "o mais põe",
+        "offset": 1.54,
+        "vez": 1,
+        "fim": false
+      },
+      "frente": true,
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-dedo",
+      "id": "conferir-mais",
+      "x": 944,
+      "y": 722,
+      "escala": 1,
+      "de": {
+        "fala": "o mais põe",
+        "offset": 1.71,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": "escolha a soma",
+      "frente": true,
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-troca-verificar",
+      "id": "verificar",
+      "x": 507,
+      "y": 694,
+      "escala": 1,
+      "de": "escolha a soma",
+      "ate": "no final invente",
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-troca-inicial",
+      "id": "inicial",
+      "x": 564,
+      "y": 318,
+      "escala": 1,
+      "de": "com o que saiu",
+      "ate": "no final invente"
+    },
+    {
+      "arte": "clube-detetive-troca-historia",
+      "id": "historia",
+      "x": 420,
+      "y": 217,
+      "escala": 1,
+      "de": "no final invente",
+      "ate": "depois toque nas",
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-dedo",
+      "id": "escolher",
+      "x": 618,
+      "y": 572,
+      "escala": 1,
+      "de": "quem vai comprar",
+      "ate": "depois toque nas",
+      "frente": true,
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-troca-nome",
+      "id": "nome",
+      "x": 420,
+      "y": 217,
+      "escala": 1,
+      "de": "depois toque nas",
+      "ate": "trecho da história",
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-troca-lacuna",
+      "id": "lacuna",
+      "x": 827,
+      "y": 375,
+      "escala": 1,
+      "de": "depois toque nas",
+      "ate": "para trocar"
+    },
+    {
+      "arte": "clube-detetive-dedo",
+      "id": "reabrir",
+      "x": 547,
+      "y": 415,
+      "escala": 1,
+      "de": "toque no trecho",
+      "ate": "trecho da história",
+      "frente": true,
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-troca-reabrir-nome",
+      "id": "reabrir-nome",
+      "x": 420,
+      "y": 217,
+      "escala": 1,
+      "de": "trecho da história",
+      "ate": {
+        "fala": "qual valor",
+        "offset": -0.26,
+        "vez": 1,
+        "fim": false
+      },
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-dedo",
+      "id": "repetir",
+      "x": 633,
+      "y": 580,
+      "escala": 1,
+      "de": {
+        "fala": "trecho da história",
+        "offset": 0.39,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": {
+        "fala": "qual valor",
+        "offset": -0.26,
+        "vez": 1,
+        "fim": false
+      },
+      "frente": true,
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-troca-dinheiro",
+      "id": "dinheiro",
+      "x": 420,
+      "y": 217,
+      "escala": 1,
+      "de": {
+        "fala": "qual valor",
+        "offset": -0.26,
+        "vez": 1,
+        "fim": false
+      },
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-troca-primeiro-valor",
+      "id": "primeiro-valor",
+      "x": 827,
+      "y": 375,
+      "escala": 1,
+      "de": {
+        "fala": "comece pelo",
+        "offset": 0.29,
+        "vez": 1,
+        "fim": false
+      }
+    },
+    {
+      "arte": "clube-detetive-troca-conferir-final",
+      "id": "conferir-final",
+      "x": 845,
+      "y": 681,
+      "escala": 1,
+      "de": "história toque em conferir"
+    }
+  ],
+  "camera": [
+    {
+      "alvo": "helena",
+      "plano": "medio-da-professora",
+      "zoom": 2.22,
+      "centroX": 951,
+      "centroY": 307,
+      "entradaS": 0,
+      "saidaS": 0,
+      "ate": "dez unidades viram",
+      "compor": [
+        {
+          "ids": ["helena"],
+          "dx": 722,
+          "dy": -66,
+          "escala": 1
+        }
+      ]
+    },
+    {
+      "alvo": "menos",
+      "plano": "detalhe",
+      "zoom": 1.44,
+      "centroX": 966,
+      "centroY": 525,
+      "entradaS": 0,
+      "saidaS": 0,
+      "de": "pode ser qualquer",
+      "ate": "sobraram vinte",
+      "compor": [
+        {
+          "ids": ["helena", "dede-crianca"],
+          "ocultar": true,
+          "firme": true
+        }
+      ]
+    },
+    {
+      "alvo": "quadro",
+      "plano": "detalhe",
+      "zoom": 1.42,
+      "centroX": 960,
+      "centroY": 533,
+      "entradaS": 0,
+      "saidaS": 0,
+      "de": "oito mais cinco dá",
+      "ate": "no final invente",
+      "compor": [
+        {
+          "ids": ["helena", "dede-crianca"],
+          "ocultar": true,
+          "firme": true
+        }
+      ]
+    },
+    {
+      "alvo": "quadro",
+      "plano": "detalhe",
+      "zoom": 1.37,
+      "centroX": 960,
+      "centroY": 524,
+      "entradaS": 0,
+      "saidaS": 0,
+      "de": "escolha quem",
+      "ate": {
+        "fala": "qual valor",
+        "offset": -0.25,
+        "vez": 1,
+        "fim": false
+      },
+      "compor": [
+        {
+          "ids": ["helena", "dede-crianca"],
+          "ocultar": true,
+          "firme": true
+        }
+      ]
+    }
+  ],
+  "gestos": [
+    {
+      "ator": "helena",
+      "em": "só tenho",
+      "pose": "escuta",
+      "segundos": 3.03
+    },
+    {
+      "ator": "dede-crianca",
+      "em": "só tenho",
+      "pose": "pensar",
+      "segundos": 2.53
+    },
+    {
+      "ator": "dede-crianca",
+      "em": "você consegue",
+      "pose": "pensar",
+      "segundos": 5.92,
+      "junto": true
+    },
+    {
+      "ator": "helena",
+      "em": "qual barra",
+      "pose": "escuta",
+      "segundos": 4.27,
+      "junto": true
+    },
+    {
+      "ator": "dede-crianca",
+      "em": "sobraram vinte",
+      "pose": "comemorar",
+      "segundos": 1.46
+    },
+    {
+      "ator": "helena",
+      "em": "a conta de mais",
+      "pose": "apresentar",
+      "segundos": 1.7,
+      "alvo": "somar"
+    },
+    {
+      "ator": "helena",
+      "em": "você também",
+      "pose": "apresentar",
+      "segundos": 1.9,
+      "alvo": "subtrair"
+    },
+    {
+      "ator": "dede-crianca",
+      "em": "qual valor",
+      "pose": "pensar",
+      "segundos": 7.13,
+      "junto": true
+    },
+    {
+      "ator": "helena",
+      "em": "o dinheiro que",
+      "pose": "escuta",
+      "segundos": 6.84,
+      "junto": true
+    }
+  ],
+  "situacoes": [
+    {
+      "acao": "Abrir o grupo de dez.",
+      "ilustracao": "resumo"
+    },
+    {
+      "acao": "Três peças soltas para o Dedé.",
+      "ilustracao": "mesa-solto-2"
+    },
+    {
+      "acao": "Abrir uma barra de dez.",
+      "ilustracao": "destaque-barra"
+    },
+    {
+      "acao": "Verificar o total após abrir.",
+      "ilustracao": "inteiro"
+    },
+    {
+      "acao": "Montar a torre com oito unidades e uma dezena.",
+      "ilustracao": "mesa-chao"
+    },
+    {
+      "acao": "Contar as peças que ficaram na mesa.",
+      "ilustracao": "restou"
+    },
+    {
+      "acao": "Usar a operação inversa.",
+      "ilustracao": "somar"
+    },
+    {
+      "acao": "Fazer uma pergunta com a conta.",
+      "ilustracao": "inventar"
+    },
+    {
+      "acao": "Trocar dez unidades no jogo.",
+      "ilustracao": "jogo"
+    },
+    {
+      "acao": "Retirar as peças e corrigir um toque.",
+      "ilustracao": "abriu"
+    },
+    {
+      "acao": "Escolher a soma que verifica a subtração.",
+      "ilustracao": "verificar"
+    },
+    {
+      "acao": "Montar uma história e editar um trecho.",
+      "ilustracao": "historia"
+    },
+    {
+      "acao": "Pensar no dinheiro inicial.",
+      "ilustracao": "primeiro-valor"
+    }
+  ],
+  "dialogos": [
+    {
+      "ator": "dede-crianca",
+      "fala": "Só tenho três soltos, como tiro oito?",
+      "tomada": "fala-dede-exp-mat-21"
+    }
+  ],
+  "som": {
+    "ambiente": "jardim",
+    "volume": 0.38,
+    "efeitos": []
+  },
+  "tratamentoVoz": {
+    "sha256": "bb1d24b3fd358708c3d20ac570bda772305c71253eea81be775a21c7f736c189",
+    "tempos": [
+      [14.36, 14.36],
+      [14.55, 14.61],
+      [14.84, 15.16],
+      [15.18, 15.19],
+      [15.55, 15.55],
+      [39.4, 39.4],
+      [39.6, 39.79],
+      [40.35, 39.82],
+      [40.5, 40.5],
+      [44.6, 44.6],
+      [44.84, 45.05],
+      [45.32, 45.32]
+    ]
+  }
+}

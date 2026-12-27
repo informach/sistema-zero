@@ -8951,7 +8951,7 @@
       "clipe": "video-21-ideia",
       "aula": 21,
       "titulo": "Dez unidades viram uma dezena",
-      "duracaoEstimadaS": 56,
+      "duracaoEstimadaS": 75,
       "elenco": ["helena", "debinha-crianca"],
       "figurino": {
         "helena": "helena-aula",
@@ -8967,25 +8967,25 @@
       ],
       "planos": [
         {
-          "ancora": "A Debinha tem vinte e sete contas de fazer colar e ganhou mais quinze.",
+          "ancora": "Oi!",
           "plano": "conjunto",
           "alvo": "cena",
           "transicao": "continuidade"
         },
         {
-          "ancora": "Eu escrevo um número embaixo do outro: unidade embaixo de unidade, dezena embaixo de dezena.",
+          "ancora": "Vamos montar a conta?",
           "plano": "detalhe",
           "alvo": "conta-armada",
           "transicao": "continuidade"
         },
         {
-          "ancora": "É como guardar ovos numa caixa de dez: encheu, a caixa toda passa a contar como uma.",
+          "ancora": "É como encher uma caixa com dez ovos.",
           "plano": "proximo",
           "alvo": "quadro-analogia",
           "transicao": "continuidade"
         },
         {
-          "ancora": "Junte as duas mãos, com os dez dedos: é uma dezena.",
+          "ancora": "Mostre as duas mãos bem abertas, como a Debinha. Quantos dedos você vê?",
           "plano": "conjunto",
           "alvo": "conta-armada",
           "transicao": "continuidade"
@@ -8993,24 +8993,24 @@
       ],
       "eventos": [
         {
-          "ancora": "A Debinha tem vinte e sete contas de fazer colar e ganhou mais quinze.",
+          "ancora": "Oi!",
           "alvo": "cena",
           "mecanismo": "aparecer",
           "detalhe": "Debinha no quarto com dois colares de dez e sete contas soltas; ao lado, um colar de dez e cinco soltas. Helena à esquerda."
         },
         {
-          "ancora": "A Debinha tem vinte e sete contas de fazer colar e ganhou mais quinze.",
+          "ancora": "Oi!",
           "alvo": "helena",
           "pose": "apresentar",
           "expressao": "curiosa"
         },
         {
-          "ancora": "A Debinha tem vinte e sete contas de fazer colar e ganhou mais quinze.",
+          "ancora": "Oi!",
           "alvo": "debinha-crianca",
           "pose": "repouso"
         },
         {
-          "ancora": "Com quantas contas ela ficou?",
+          "ancora": "Com quantas bolinhas ela ficou?",
           "alvo": "helena",
           "pose": "escuta",
           "expressao": "curiosa",
@@ -9024,24 +9024,24 @@
           }
         },
         {
-          "ancora": "Com quantas contas ela ficou?",
+          "ancora": "Com quantas bolinhas ela ficou?",
           "alvo": "debinha-crianca",
           "pose": "pensar"
         },
         {
-          "ancora": "Eu escrevo um número embaixo do outro: unidade embaixo de unidade, dezena embaixo de dezena.",
+          "ancora": "Vamos montar a conta?",
           "alvo": "conta-armada",
           "mecanismo": "aparecer",
           "detalhe": "A conta armada aparece: 27 em cima, 15 embaixo, com as casas alinhadas."
         },
         {
-          "ancora": "Começo pelas unidades: sete mais cinco, doze.",
+          "ancora": "Começo pelas unidades.",
           "alvo": "unidades",
           "mecanismo": "separar-juntar",
           "detalhe": "As doze contas soltas se juntam embaixo das unidades."
         },
         {
-          "ancora": "Dez unidades viram uma dezena.",
+          "ancora": "Vou separar dez bolinhas e passar um fio por elas.",
           "alvo": "dezena-nova",
           "mecanismo": "mover",
           "detalhe": "Dez contas soltas viram um colar de dez, que sobe para as dezenas; o 1 aparece em cima delas.",
@@ -9055,30 +9055,30 @@
           "manterOrigemVisivel": true
         },
         {
-          "ancora": "Ela ficou com quarenta e duas contas.",
+          "ancora": "Quatro dezenas e duas unidades.",
           "alvo": "resultado",
           "mecanismo": "aparecer",
           "detalhe": "O 42 completo, com os quatro colares e as duas soltas ao lado."
         },
         {
-          "ancora": "Ela ficou com quarenta e duas contas.",
+          "ancora": "Quatro dezenas e duas unidades.",
           "alvo": "debinha-crianca",
           "pose": "comemorar"
         },
         {
-          "ancora": "É como guardar ovos numa caixa de dez: encheu, a caixa toda passa a contar como uma.",
+          "ancora": "É como encher uma caixa com dez ovos.",
           "alvo": "quadro-analogia",
           "mecanismo": "analogia",
           "detalhe": "Desenho de 2 a 3 s: dez ovos entram numa caixa, que se fecha."
         },
         {
-          "ancora": "É como guardar ovos numa caixa de dez: encheu, a caixa toda passa a contar como uma.",
+          "ancora": "É como encher uma caixa com dez ovos.",
           "alvo": "helena",
           "pose": "repouso",
           "expressao": "satisfeita"
         },
         {
-          "ancora": "Junte as duas mãos, com os dez dedos: é uma dezena.",
+          "ancora": "Mostre as duas mãos bem abertas, como a Debinha. Quantos dedos você vê?",
           "alvo": "helena",
           "pose": "escuta",
           "expressao": "atencao",
@@ -9093,9 +9093,9 @@
           }
         },
         {
-          "ancora": "Junte as duas mãos, com os dez dedos: é uma dezena.",
+          "ancora": "Mostre as duas mãos bem abertas, como a Debinha. Quantos dedos você vê?",
           "alvo": "debinha-crianca",
-          "pose": "palma",
+          "pose": "maos-ao-alto",
           "expressao": "satisfeita",
           "junto": true
         }
@@ -9109,7 +9109,7 @@
       "clipe": "video-21-aplicar",
       "aula": 21,
       "titulo": "Abrir uma dezena para poder tirar",
-      "duracaoEstimadaS": 67,
+      "duracaoEstimadaS": 133,
       "elenco": ["helena", "dede-crianca"],
       "figurino": {
         "helena": "helena-aula",
@@ -9125,13 +9125,13 @@
           "transicao": "continuidade"
         },
         {
-          "ancora": "O Dedé tinha quarenta e três bloquinhos e usou dezoito numa torre.",
+          "ancora": "O Dedé tem quarenta e três bloquinhos.",
           "plano": "conjunto",
           "alvo": "cena",
           "transicao": "continuidade"
         },
         {
-          "ancora": "Ele abre uma dezena.",
+          "ancora": "Pode ser qualquer uma!",
           "plano": "detalhe",
           "alvo": "dezena-aberta",
           "transicao": "continuidade"
@@ -9143,21 +9143,27 @@
           "transicao": "corte"
         },
         {
-          "ancora": "E você também pode inventar um problema para a conta: alguém tinha um tanto, e uma parte saiu.",
+          "ancora": "Você também pode inventar um problema para a conta.",
           "plano": "detalhe",
           "alvo": "historia-da-conta",
           "transicao": "continuidade"
         },
         {
-          "ancora": "Agora é a sua vez: trinta e oito mais vinte e cinco.",
+          "ancora": "No jogo, vamos começar com trinta e oito mais vinte e cinco.",
           "plano": "medio-da-professora",
           "alvo": "palco-do-jogo",
           "transicao": "continuidade"
         },
         {
-          "ancora": "Cabem treze unidades numa casa só?",
-          "plano": "conjunto",
+          "ancora": "Toque em Trocar dez.",
+          "plano": "detalhe",
           "alvo": "unidades",
+          "transicao": "continuidade"
+        },
+        {
+          "ancora": "Qual valor vem primeiro na história? O dinheiro que a pessoa tinha ou o preço da compra?",
+          "plano": "conjunto",
+          "alvo": "historia",
           "transicao": "continuidade"
         }
       ],
@@ -9175,19 +9181,19 @@
           "expressao": "satisfeita"
         },
         {
-          "ancora": "O Dedé tinha quarenta e três bloquinhos e usou dezoito numa torre.",
+          "ancora": "O Dedé tem quarenta e três bloquinhos.",
           "alvo": "cena",
           "mecanismo": "aparecer",
           "detalhe": "Dedé à mesa com quatro barras de dez e três bloquinhos soltos; uma torre começada ao lado. Helena à esquerda."
         },
         {
-          "ancora": "O Dedé tinha quarenta e três bloquinhos e usou dezoito numa torre.",
+          "ancora": "O Dedé tem quarenta e três bloquinhos.",
           "alvo": "helena",
           "pose": "apresentar",
           "expressao": "curiosa"
         },
         {
-          "ancora": "O Dedé tinha quarenta e três bloquinhos e usou dezoito numa torre.",
+          "ancora": "O Dedé tem quarenta e três bloquinhos.",
           "alvo": "dede-crianca",
           "pose": "sentado"
         },
@@ -9203,7 +9209,7 @@
           "expressao": "curiosa"
         },
         {
-          "ancora": "O que ele pode fazer para conseguir tirar oito unidades?",
+          "ancora": "Você consegue ajudar o Dedé? Qual barra ele pode abrir?",
           "alvo": "helena",
           "pose": "escuta",
           "expressao": "curiosa",
@@ -9217,18 +9223,18 @@
           }
         },
         {
-          "ancora": "O que ele pode fazer para conseguir tirar oito unidades?",
+          "ancora": "Você consegue ajudar o Dedé? Qual barra ele pode abrir?",
           "alvo": "dede-crianca",
           "pose": "pensar"
         },
         {
-          "ancora": "Ele abre uma dezena.",
+          "ancora": "Pode ser qualquer uma!",
           "alvo": "dezena-aberta",
           "mecanismo": "separar-juntar",
           "detalhe": "Uma barra de dez se abre em dez bloquinhos, que se juntam aos três; na conta, o 4 vira 3 e o 3 vira 13."
         },
         {
-          "ancora": "Treze menos oito, cinco.",
+          "ancora": "Daqui saem oito para a torre.",
           "alvo": "o-que-sai",
           "mecanismo": "mover",
           "detalhe": "Oito bloquinhos e uma barra saem; o 25 aparece embaixo da conta.",
@@ -9241,25 +9247,49 @@
           "detalhe": "O que saiu volta para perto do que ficou; as duas contas lado a lado."
         },
         {
-          "ancora": "E você também pode inventar um problema para a conta: alguém tinha um tanto, e uma parte saiu.",
+          "ancora": "Você também pode inventar um problema para a conta.",
           "alvo": "historia-da-conta",
           "mecanismo": "aparecer",
           "detalhe": "A conta 43 − 18 vira a história do Dedé: os bloquinhos na mesa e a torre."
         },
         {
-          "ancora": "Agora é a sua vez: trinta e oito mais vinte e cinco.",
+          "ancora": "No jogo, vamos começar com trinta e oito mais vinte e cinco.",
           "alvo": "palco-do-jogo",
           "mecanismo": "troca-estado",
-          "detalhe": "Fusão para o palco do jogo da aula 21: cinco dezenas e treze unidades, na conta armada."
+          "detalhe": "Fusão para o palco do jogo da aula 21: cinco dezenas e treze unidades na conta armada."
         },
         {
-          "ancora": "Agora é a sua vez: trinta e oito mais vinte e cinco.",
+          "ancora": "No jogo, vamos começar com trinta e oito mais vinte e cinco.",
           "alvo": "helena",
           "pose": "apresentar",
           "expressao": "curiosa"
         },
         {
-          "ancora": "Cabem treze unidades numa casa só?",
+          "ancora": "Toque em Trocar dez.",
+          "alvo": "unidades",
+          "mecanismo": "troca-estado",
+          "detalhe": "Mostrar a troca, o resultado, Conferir e as opções."
+        },
+        {
+          "ancora": "Na conta de menos, toque em Abrir um.",
+          "alvo": "dezena",
+          "mecanismo": "troca-estado",
+          "detalhe": "Abrir a barra nas dezenas. Tirar uma unidade e repor antes de mostrar os dois sinais de menos."
+        },
+        {
+          "ancora": "Depois de conferir, escolha a soma que junta o que sobrou com o que saiu.",
+          "alvo": "conferencia",
+          "mecanismo": "comparar",
+          "detalhe": "O que saiu e o que ficou apontam para o número inicial."
+        },
+        {
+          "ancora": "No final, invente uma história de compra para quarenta e cinco menos dezoito.",
+          "alvo": "personagem",
+          "mecanismo": "troca-estado",
+          "detalhe": "Escolher o nome na lista. Mostrar a segunda lacuna e reabrir o primeiro trecho."
+        },
+        {
+          "ancora": "Qual valor vem primeiro na história? O dinheiro que a pessoa tinha ou o preço da compra?",
           "alvo": "helena",
           "pose": "escuta",
           "expressao": "curiosa",
@@ -9273,9 +9303,9 @@
           }
         }
       ],
-      "terminaEm": "a conta 38 mais 25 do jogo, com cinco dezenas e treze unidades sem trocar",
+      "terminaEm": "a história da compra com a primeira escolha feita e as duas opções de valor inicial",
       "origem": "docs/aulas-interativas/explorador/matematica-olimpica/producao-flat2d/cenas.json",
-      "direcao": "a conta 38 mais 25 do jogo, com cinco dezenas e treze unidades sem trocar",
+      "direcao": "a história da compra com a primeira escolha feita e as duas opções de valor inicial",
       "locutor": "helena"
     },
     {
