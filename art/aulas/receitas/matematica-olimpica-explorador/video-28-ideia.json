@@ -1,0 +1,2282 @@
+{
+  "versao": 1,
+  "cenario": "clube-sala",
+  "esperaViva": true,
+  "atores": [
+    {
+      "id": "helena",
+      "x": 229,
+      "y": 147,
+      "escala": 1.14
+    },
+    {
+      "id": "dede-crianca",
+      "x": 1660,
+      "y": 183,
+      "escala": 1.08,
+      "de": "dedé começa"
+    },
+    {
+      "id": "zappy",
+      "x": 1640,
+      "y": 240,
+      "escala": 0.86,
+      "de": {
+        "fala": "o ponteiro está",
+        "offset": -0.22,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": "e o desenho do dedé"
+    }
+  ],
+  "pecas": [
+    {
+      "arte": "clube-detetive-horas-desenho",
+      "id": "televisao",
+      "x": 692,
+      "y": 193,
+      "escala": 1.52,
+      "de": "dedé começa",
+      "ate": "vamos descobrir"
+    },
+    {
+      "arte": "clube-detetive-horas-televisao-programa",
+      "id": "televisao-programa",
+      "x": 734,
+      "y": 638,
+      "escala": 1.13,
+      "de": "dedé começa",
+      "ate": "vamos descobrir"
+    },
+    {
+      "arte": "clube-detetive-horas-mostrador",
+      "id": "relogio",
+      "x": 660,
+      "y": 230,
+      "escala": 1,
+      "de": "vamos descobrir",
+      "ate": "são quatro horas e dez",
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-horas-relogio-hora",
+      "id": "relogio-hora",
+      "x": 660,
+      "y": 230,
+      "escala": 1,
+      "de": "vamos descobrir",
+      "ate": "são quatro horas e dez",
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-horas-relogio-min",
+      "id": "relogio-min",
+      "x": 660,
+      "y": 230,
+      "escala": 1,
+      "de": "vamos descobrir",
+      "ate": "são quatro horas e dez",
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-horas-pino",
+      "id": "relogio-pino",
+      "x": 936,
+      "y": 506,
+      "escala": 1,
+      "de": "vamos descobrir",
+      "ate": "são quatro horas e dez",
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-horas-guia-0",
+      "id": "guia-0",
+      "x": 1238.5,
+      "y": 680,
+      "escala": 1,
+      "de": {
+        "fala": "o pequeno o ponteiro",
+        "offset": 0.25,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": "e o grande conta"
+    },
+    {
+      "arte": "clube-detetive-horas-guia-0-indicador",
+      "id": "guia-0-indicador",
+      "x": 660,
+      "y": 230,
+      "escala": 1,
+      "de": {
+        "fala": "o pequeno o ponteiro",
+        "offset": 0.25,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": "e o grande conta",
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-horas-guia-1",
+      "id": "guia-1",
+      "x": 1238.5,
+      "y": 280,
+      "escala": 1,
+      "de": "e o grande conta",
+      "ate": "olha o pequeno"
+    },
+    {
+      "arte": "clube-detetive-horas-guia-1-indicador",
+      "id": "guia-1-indicador",
+      "x": 660,
+      "y": 230,
+      "escala": 1,
+      "de": "e o grande conta",
+      "ate": "olha o pequeno",
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-horas-guia-2",
+      "id": "guia-2",
+      "x": 1238.5,
+      "y": 680,
+      "escala": 1,
+      "de": "já passou do quatro",
+      "ate": "agora siga"
+    },
+    {
+      "arte": "clube-detetive-horas-quatro",
+      "id": "quatro",
+      "x": 1107.0614872174388,
+      "y": 598.0,
+      "escala": 1,
+      "de": "já passou do quatro",
+      "ate": "agora siga"
+    },
+    {
+      "arte": "clube-detetive-horas-cinco",
+      "id": "cinco",
+      "x": 1028.0,
+      "y": 677.0614872174388,
+      "escala": 1,
+      "de": "chegou ao cinco",
+      "ate": "agora siga"
+    },
+    {
+      "arte": "clube-detetive-horas-longo",
+      "id": "longo",
+      "x": 1040.8416327411746,
+      "y": 415.5,
+      "escala": 1,
+      "de": "agora siga",
+      "ate": "cada risquinho"
+    },
+    {
+      "arte": "clube-detetive-horas-risco-0",
+      "id": "risco-0",
+      "x": 973.7000427659282,
+      "y": 252.45169772740758,
+      "escala": 1,
+      "de": "um dois três",
+      "ate": "de um número para o outro",
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-horas-quantos-0",
+      "id": "quantos-0",
+      "x": 1280,
+      "y": 326,
+      "escala": 1,
+      "de": "um dois três",
+      "ate": {
+        "fala": "um dois três",
+        "offset": 0.61,
+        "vez": 1,
+        "fim": false
+      },
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-horas-risco-1",
+      "id": "risco-1",
+      "x": 1001.0965980667062,
+      "y": 256.7908858055415,
+      "escala": 1,
+      "de": "dois três quatro",
+      "ate": "de um número para o outro",
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-horas-quantos-1",
+      "id": "quantos-1",
+      "x": 1280,
+      "y": 326,
+      "escala": 1,
+      "de": "dois três quatro",
+      "ate": {
+        "fala": "um dois três",
+        "offset": 1.43,
+        "vez": 1,
+        "fim": false
+      },
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-horas-risco-2",
+      "id": "risco-2",
+      "x": 1027.889503509361,
+      "y": 263.9700231817843,
+      "escala": 1,
+      "de": "três quatro cinco",
+      "ate": "de um número para o outro",
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-horas-quantos-2",
+      "id": "quantos-2",
+      "x": 1280,
+      "y": 326,
+      "escala": 1,
+      "de": "três quatro cinco",
+      "ate": {
+        "fala": "um dois três",
+        "offset": 2.23,
+        "vez": 1,
+        "fim": false
+      },
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-horas-risco-3",
+      "id": "risco-3",
+      "x": 1053.785210415087,
+      "y": 273.9104537247108,
+      "escala": 1,
+      "de": "quatro cinco de um",
+      "ate": "de um número para o outro",
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-horas-quantos-3",
+      "id": "quantos-3",
+      "x": 1280,
+      "y": 326,
+      "escala": 1,
+      "de": "quatro cinco de um",
+      "ate": {
+        "fala": "um dois três",
+        "offset": 3.05,
+        "vez": 1,
+        "fim": false
+      },
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-horas-risco-4",
+      "id": "risco-4",
+      "x": 1078.5,
+      "y": 286.50326799712377,
+      "escala": 1,
+      "de": "cinco de um número",
+      "ate": "de um número para o outro",
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-horas-quantos-4",
+      "id": "quantos-4",
+      "x": 1280,
+      "y": 326,
+      "escala": 1,
+      "de": "cinco de um número",
+      "ate": {
+        "fala": "um dois três",
+        "offset": 3.93,
+        "vez": 1,
+        "fim": false
+      },
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-horas-zero",
+      "id": "zero",
+      "x": 917,
+      "y": 133,
+      "escala": 1,
+      "de": "comece no doze",
+      "ate": "um dois três",
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-horas-minuto",
+      "id": "minuto",
+      "x": 964.7000427659282,
+      "y": 243.45169772740758,
+      "escala": 1,
+      "de": "cada risquinho",
+      "ate": "comece no doze"
+    },
+    {
+      "arte": "clube-detetive-horas-primeiro",
+      "id": "primeiro",
+      "x": 660,
+      "y": 230,
+      "escala": 1,
+      "de": "de um número para o outro",
+      "ate": "são quatro horas e dez",
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-horas-primeiro-total",
+      "id": "primeiro-total",
+      "x": 1091.0,
+      "y": 185.62315948301534,
+      "escala": 1,
+      "de": "de um número para o outro",
+      "ate": "são quatro horas e dez",
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-horas-segundo",
+      "id": "segundo",
+      "x": 660,
+      "y": 230,
+      "escala": 1,
+      "de": "e do um até o dois",
+      "ate": "são quatro horas e dez",
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-horas-segundo-total",
+      "id": "segundo-total",
+      "x": 1218.3768405169847,
+      "y": 313.0,
+      "escala": 1,
+      "de": "e do um até o dois",
+      "ate": "são quatro horas e dez",
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-horas-mostrador",
+      "id": "lado",
+      "x": 470.0,
+      "y": 278.0,
+      "escala": 0.8,
+      "de": "são quatro horas e dez",
+      "ate": {
+        "fala": "o ponteiro está",
+        "offset": -0.22,
+        "vez": 1,
+        "fim": false
+      },
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-horas-lado-hora",
+      "id": "lado-hora",
+      "x": 470.0,
+      "y": 278.0,
+      "escala": 0.8,
+      "de": "são quatro horas e dez",
+      "ate": {
+        "fala": "o ponteiro está",
+        "offset": -0.22,
+        "vez": 1,
+        "fim": false
+      },
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-horas-lado-min",
+      "id": "lado-min",
+      "x": 470.0,
+      "y": 278.0,
+      "escala": 0.8,
+      "de": "são quatro horas e dez",
+      "ate": {
+        "fala": "o ponteiro está",
+        "offset": -0.22,
+        "vez": 1,
+        "fim": false
+      },
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-horas-pino",
+      "id": "lado-pino",
+      "x": 690.8,
+      "y": 498.8,
+      "escala": 0.8,
+      "de": "são quatro horas e dez",
+      "ate": {
+        "fala": "o ponteiro está",
+        "offset": -0.22,
+        "vez": 1,
+        "fim": false
+      },
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-horas-painel",
+      "id": "painel",
+      "x": 995,
+      "y": 440,
+      "escala": 1.21,
+      "de": "são quatro horas e dez",
+      "ate": {
+        "fala": "o ponteiro está",
+        "offset": -0.22,
+        "vez": 1,
+        "fim": false
+      }
+    },
+    {
+      "arte": "clube-detetive-horas-digital-0",
+      "id": "digital-0",
+      "x": 1086,
+      "y": 465,
+      "escala": 1,
+      "de": "assim quatro",
+      "ate": "dois pontinhos"
+    },
+    {
+      "arte": "clube-detetive-horas-digital-1",
+      "id": "digital-1",
+      "x": 1172,
+      "y": 465,
+      "escala": 1,
+      "de": "dois pontinhos",
+      "ate": "dez o ponteiro"
+    },
+    {
+      "arte": "clube-detetive-horas-digital-2",
+      "id": "digital-2",
+      "x": 1216,
+      "y": 465,
+      "escala": 1,
+      "de": "dez o ponteiro",
+      "ate": {
+        "fala": "o ponteiro está",
+        "offset": -0.22,
+        "vez": 1,
+        "fim": false
+      }
+    },
+    {
+      "arte": "clube-detetive-horas-mostrador",
+      "id": "duvida",
+      "x": 660,
+      "y": 230,
+      "escala": 1,
+      "de": {
+        "fala": "o ponteiro está",
+        "offset": -0.22,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": "e o desenho do dedé",
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-horas-duvida-hora",
+      "id": "duvida-hora",
+      "x": 660,
+      "y": 230,
+      "escala": 1,
+      "de": {
+        "fala": "o ponteiro está",
+        "offset": -0.22,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": "e o desenho do dedé",
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-horas-duvida-min",
+      "id": "duvida-min",
+      "x": 660,
+      "y": 230,
+      "escala": 1,
+      "de": {
+        "fala": "o ponteiro está",
+        "offset": -0.22,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": "e o desenho do dedé",
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-horas-pino",
+      "id": "duvida-pino",
+      "x": 936,
+      "y": 506,
+      "escala": 1,
+      "de": {
+        "fala": "o ponteiro está",
+        "offset": -0.22,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": "e o desenho do dedé",
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-horas-dois",
+      "id": "dois",
+      "x": 1106.0614872174388,
+      "y": 381.0,
+      "escala": 1,
+      "de": "está no dois",
+      "ate": "ele já andou"
+    },
+    {
+      "arte": "clube-detetive-horas-duvida-um",
+      "id": "duvida-um",
+      "x": 660,
+      "y": 230,
+      "escala": 1,
+      "de": "ele já andou",
+      "ate": "e o desenho do dedé",
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-horas-duvida-um-total",
+      "id": "duvida-um-total",
+      "x": 1091.0,
+      "y": 185.62315948301534,
+      "escala": 1,
+      "de": "ele já andou",
+      "ate": "e o desenho do dedé",
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-horas-duvida-dois",
+      "id": "duvida-dois",
+      "x": 660,
+      "y": 230,
+      "escala": 1,
+      "de": "grupos de cinco",
+      "ate": "e o desenho do dedé",
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-horas-duvida-dois-total",
+      "id": "duvida-dois-total",
+      "x": 1218.3768405169847,
+      "y": 313.0,
+      "escala": 1,
+      "de": "grupos de cinco",
+      "ate": "e o desenho do dedé",
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-horas-desenho",
+      "id": "retorno",
+      "x": 692,
+      "y": 193,
+      "escala": 1.52,
+      "de": "e o desenho do dedé",
+      "ate": "aponte na tela"
+    },
+    {
+      "arte": "clube-detetive-horas-retorno-programa",
+      "id": "retorno-programa",
+      "x": 734,
+      "y": 638,
+      "escala": 1.13,
+      "de": "e o desenho do dedé",
+      "ate": "aponte na tela"
+    },
+    {
+      "arte": "clube-detetive-horas-mostrador",
+      "id": "palpite",
+      "x": 660,
+      "y": 230,
+      "escala": 1,
+      "de": "aponte na tela",
+      "ate": {
+        "fala": "vamos contar",
+        "offset": 0.29,
+        "vez": 1,
+        "fim": false
+      },
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-horas-palpite-hora",
+      "id": "palpite-hora",
+      "x": 660,
+      "y": 230,
+      "escala": 1,
+      "de": "aponte na tela",
+      "ate": {
+        "fala": "vamos contar",
+        "offset": 0.29,
+        "vez": 1,
+        "fim": false
+      },
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-horas-palpite-min",
+      "id": "palpite-min",
+      "x": 660,
+      "y": 230,
+      "escala": 1,
+      "de": "aponte na tela",
+      "ate": {
+        "fala": "vamos contar",
+        "offset": 0.29,
+        "vez": 1,
+        "fim": false
+      },
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-horas-pino",
+      "id": "palpite-pino",
+      "x": 936,
+      "y": 506,
+      "escala": 1,
+      "de": "aponte na tela",
+      "ate": {
+        "fala": "vamos contar",
+        "offset": 0.29,
+        "vez": 1,
+        "fim": false
+      },
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-horas-mostrador",
+      "id": "contagem",
+      "x": 660,
+      "y": 230,
+      "escala": 1,
+      "de": {
+        "fala": "vamos contar",
+        "offset": 0.29,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": "então às quatro",
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-horas-contagem-hora",
+      "id": "contagem-hora",
+      "x": 660,
+      "y": 230,
+      "escala": 1,
+      "de": {
+        "fala": "vamos contar",
+        "offset": 0.29,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": "então às quatro",
+      "seca": true,
+      "mover": [
+        {
+          "em": {
+            "fala": "cinco dez quinze",
+            "offset": 0.0,
+            "vez": 1,
+            "fim": false
+          },
+          "x": 666.6158573863956,
+          "y": 223.52692636565894,
+          "duracao": 0.177,
+          "arco": 0,
+          "graus": 1.25
+        },
+        {
+          "em": {
+            "fala": "cinco dez quinze",
+            "offset": 0.18,
+            "vez": 1,
+            "fim": false
+          },
+          "x": 673.3713497350434,
+          "y": 217.19971731584184,
+          "duracao": 0.177,
+          "arco": 0,
+          "graus": 2.5
+        },
+        {
+          "em": {
+            "fala": "dez quinze",
+            "offset": 0.0,
+            "vez": 1,
+            "fim": false
+          },
+          "x": 680.2632617974618,
+          "y": 211.02138425937602,
+          "duracao": 0.177,
+          "arco": 0,
+          "graus": 3.75
+        },
+        {
+          "em": {
+            "fala": "dez quinze",
+            "offset": 0.18,
+            "vez": 1,
+            "fim": false
+          },
+          "x": 687.2883133967738,
+          "y": 204.99486774817888,
+          "duracao": 0.177,
+          "arco": 0,
+          "graus": 5.0
+        },
+        {
+          "em": {
+            "fala": "quinze vinte",
+            "offset": 0.0,
+            "vez": 1,
+            "fim": false
+          },
+          "x": 694.4431609888934,
+          "y": 199.1230360777147,
+          "duracao": 0.177,
+          "arco": 0,
+          "graus": 6.25
+        },
+        {
+          "em": {
+            "fala": "quinze vinte",
+            "offset": 0.18,
+            "vez": 1,
+            "fim": false
+          },
+          "x": 701.7243992538724,
+          "y": 193.40868392184137,
+          "duracao": 0.177,
+          "arco": 0,
+          "graus": 7.5
+        },
+        {
+          "em": {
+            "fala": "vinte vinte",
+            "offset": 0.0,
+            "vez": 1,
+            "fim": false
+          },
+          "x": 709.1285627166468,
+          "y": 187.85453100269683,
+          "duracao": 0.177,
+          "arco": 0,
+          "graus": 8.75
+        },
+        {
+          "em": {
+            "fala": "vinte vinte",
+            "offset": 0.18,
+            "vez": 1,
+            "fim": false
+          },
+          "x": 716.6521273964167,
+          "y": 182.4632207962585,
+          "duracao": 0.177,
+          "arco": 0,
+          "graus": 10.0
+        },
+        {
+          "em": {
+            "fala": "vinte e cinco trinta",
+            "offset": 0.0,
+            "vez": 1,
+            "fim": false
+          },
+          "x": 724.2915124838694,
+          "y": 177.23731927419243,
+          "duracao": 0.177,
+          "arco": 0,
+          "graus": 11.25
+        },
+        {
+          "em": {
+            "fala": "vinte e cinco trinta",
+            "offset": 0.18,
+            "vez": 1,
+            "fim": false
+          },
+          "x": 732.0430820454509,
+          "y": 172.1793136825891,
+          "duracao": 0.177,
+          "arco": 0,
+          "graus": 12.5
+        },
+        {
+          "em": {
+            "fala": "trinta no seis",
+            "offset": 0.0,
+            "vez": 1,
+            "fim": false
+          },
+          "x": 739.9031467538734,
+          "y": 167.29161135816963,
+          "duracao": 0.177,
+          "arco": 0,
+          "graus": 13.75
+        },
+        {
+          "em": {
+            "fala": "trinta no seis",
+            "offset": 0.18,
+            "vez": 1,
+            "fim": false
+          },
+          "x": 747.8679656440357,
+          "y": 162.5765385825233,
+          "duracao": 0.177,
+          "arco": 0,
+          "graus": 15.0
+        }
+      ],
+      "bordaLivre": true
+    },
+    {
+      "arte": "clube-detetive-horas-contagem-min",
+      "id": "contagem-min",
+      "x": 660,
+      "y": 230,
+      "escala": 1,
+      "de": {
+        "fala": "vamos contar",
+        "offset": 0.29,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": "então às quatro",
+      "seca": true,
+      "mover": [
+        {
+          "em": {
+            "fala": "cinco dez quinze",
+            "offset": 0.0,
+            "vez": 1,
+            "fim": false
+          },
+          "x": 701.7243992538724,
+          "y": 193.40868392184137,
+          "duracao": 0.087,
+          "arco": 0,
+          "graus": 7.5
+        },
+        {
+          "em": {
+            "fala": "cinco dez quinze",
+            "offset": 0.09,
+            "vez": 1,
+            "fim": false
+          },
+          "x": 747.8679656440357,
+          "y": 162.5765385825233,
+          "duracao": 0.087,
+          "arco": 0,
+          "graus": 15.0
+        },
+        {
+          "em": {
+            "fala": "cinco dez quinze",
+            "offset": 0.18,
+            "vez": 1,
+            "fim": false
+          },
+          "x": 797.641169956141,
+          "y": 138.03111053708705,
+          "duracao": 0.087,
+          "arco": 0,
+          "graus": 22.5
+        },
+        {
+          "em": {
+            "fala": "cinco dez quinze",
+            "offset": 0.27,
+            "vez": 1,
+            "fim": false
+          },
+          "x": 850.1923788646684,
+          "y": 120.1923788646684,
+          "duracao": 0.087,
+          "arco": 0,
+          "graus": 30.0
+        },
+        {
+          "em": {
+            "fala": "dez quinze",
+            "offset": 0.0,
+            "vez": 1,
+            "fim": false
+          },
+          "x": 877.2301862151171,
+          "y": 113.88804640335576,
+          "duracao": 0.041999999999999996,
+          "arco": 0,
+          "graus": 33.75
+        },
+        {
+          "em": {
+            "fala": "dez quinze",
+            "offset": 0.045,
+            "vez": 1,
+            "fim": false
+          },
+          "x": 904.6224266152457,
+          "y": 109.36556921001323,
+          "duracao": 0.041999999999999996,
+          "arco": 0,
+          "graus": 37.5
+        },
+        {
+          "em": {
+            "fala": "dez quinze",
+            "offset": 0.09,
+            "vez": 1,
+            "fim": false
+          },
+          "x": 932.2518022863275,
+          "y": 106.64431322628616,
+          "duracao": 0.041999999999999996,
+          "arco": 0,
+          "graus": 41.25
+        },
+        {
+          "em": {
+            "fala": "dez quinze",
+            "offset": 0.135,
+            "vez": 1,
+            "fim": false
+          },
+          "x": 960.0,
+          "y": 105.73593128807147,
+          "duracao": 0.041999999999999996,
+          "arco": 0,
+          "graus": 45.0
+        },
+        {
+          "em": {
+            "fala": "dez quinze",
+            "offset": 0.18,
+            "vez": 1,
+            "fim": false
+          },
+          "x": 987.7481977136725,
+          "y": 106.64431322628616,
+          "duracao": 0.041999999999999996,
+          "arco": 0,
+          "graus": 48.75
+        },
+        {
+          "em": {
+            "fala": "dez quinze",
+            "offset": 0.22499999999999998,
+            "vez": 1,
+            "fim": false
+          },
+          "x": 1015.3775733847543,
+          "y": 109.36556921001323,
+          "duracao": 0.041999999999999996,
+          "arco": 0,
+          "graus": 52.5
+        },
+        {
+          "em": {
+            "fala": "dez quinze",
+            "offset": 0.27,
+            "vez": 1,
+            "fim": false
+          },
+          "x": 1042.769813784883,
+          "y": 113.88804640335576,
+          "duracao": 0.041999999999999996,
+          "arco": 0,
+          "graus": 56.25
+        },
+        {
+          "em": {
+            "fala": "dez quinze",
+            "offset": 0.315,
+            "vez": 1,
+            "fim": false
+          },
+          "x": 1069.8076211353316,
+          "y": 120.19237886466834,
+          "duracao": 0.041999999999999996,
+          "arco": 0,
+          "graus": 60.0
+        },
+        {
+          "em": {
+            "fala": "quinze vinte",
+            "offset": 0.0,
+            "vez": 1,
+            "fim": false
+          },
+          "x": 1089.182678078254,
+          "y": 125.88140888529983,
+          "duracao": 0.029727272727272724,
+          "arco": 0,
+          "graus": 62.72727272727273
+        },
+        {
+          "em": {
+            "fala": "quinze vinte",
+            "offset": 0.03272727272727272,
+            "vez": 1,
+            "fim": false
+          },
+          "x": 1108.2650947057896,
+          "y": 132.4858974930786,
+          "duracao": 0.029727272727272724,
+          "arco": 0,
+          "graus": 65.45454545454545
+        },
+        {
+          "em": {
+            "fala": "quinze vinte",
+            "offset": 0.06545454545454545,
+            "vez": 1,
+            "fim": false
+          },
+          "x": 1127.0116432067234,
+          "y": 139.99088339707998,
+          "duracao": 0.029727272727272724,
+          "arco": 0,
+          "graus": 68.18181818181819
+        },
+        {
+          "em": {
+            "fala": "quinze vinte",
+            "offset": 0.09818181818181819,
+            "vez": 1,
+            "fim": false
+          },
+          "x": 1145.379856619174,
+          "y": 148.37936539037293,
+          "duracao": 0.029727272727272724,
+          "arco": 0,
+          "graus": 70.9090909090909
+        },
+        {
+          "em": {
+            "fala": "quinze vinte",
+            "offset": 0.1309090909090909,
+            "vez": 1,
+            "fim": false
+          },
+          "x": 1163.3281250319203,
+          "y": 157.63234086322188,
+          "duracao": 0.029727272727272724,
+          "arco": 0,
+          "graus": 73.63636363636364
+        },
+        {
+          "em": {
+            "fala": "quinze vinte",
+            "offset": 0.1636363636363636,
+            "vez": 1,
+            "fim": false
+          },
+          "x": 1180.8157898442344,
+          "y": 167.72884885010933,
+          "duracao": 0.029727272727272724,
+          "arco": 0,
+          "graus": 76.36363636363636
+        },
+        {
+          "em": {
+            "fala": "quinze vinte",
+            "offset": 0.19636363636363638,
+            "vez": 1,
+            "fim": false
+          },
+          "x": 1197.803235870689,
+          "y": 178.64601751306492,
+          "duracao": 0.029727272727272724,
+          "arco": 0,
+          "graus": 79.0909090909091
+        },
+        {
+          "em": {
+            "fala": "quinze vinte",
+            "offset": 0.2290909090909091,
+            "vez": 1,
+            "fim": false
+          },
+          "x": 1214.2519810822942,
+          "y": 190.3591159537346,
+          "duracao": 0.029727272727272724,
+          "arco": 0,
+          "graus": 81.81818181818181
+        },
+        {
+          "em": {
+            "fala": "quinze vinte",
+            "offset": 0.2618181818181818,
+            "vez": 1,
+            "fim": false
+          },
+          "x": 1230.1247637806705,
+          "y": 202.84161023681986,
+          "duracao": 0.029727272727272724,
+          "arco": 0,
+          "graus": 84.54545454545455
+        },
+        {
+          "em": {
+            "fala": "quinze vinte",
+            "offset": 0.2945454545454545,
+            "vez": 1,
+            "fim": false
+          },
+          "x": 1245.3856270077797,
+          "y": 216.06522349797496,
+          "duracao": 0.029727272727272724,
+          "arco": 0,
+          "graus": 87.27272727272728
+        },
+        {
+          "em": {
+            "fala": "quinze vinte",
+            "offset": 0.3272727272727272,
+            "vez": 1,
+            "fim": false
+          },
+          "x": 1260.0,
+          "y": 230.0,
+          "duracao": 0.029727272727272724,
+          "arco": 0,
+          "graus": 90.0
+        },
+        {
+          "em": {
+            "fala": "vinte vinte",
+            "offset": 0.0,
+            "vez": 1,
+            "fim": false
+          },
+          "x": 1270.2870971164791,
+          "y": 240.65260090502153,
+          "duracao": 0.021,
+          "arco": 0,
+          "graus": 92.0
+        },
+        {
+          "em": {
+            "fala": "vinte vinte",
+            "offset": 0.024,
+            "vez": 1,
+            "fim": false
+          },
+          "x": 1280.1961572011849,
+          "y": 251.65772704529036,
+          "duracao": 0.021,
+          "arco": 0,
+          "graus": 94.0
+        },
+        {
+          "em": {
+            "fala": "vinte vinte",
+            "offset": 0.048,
+            "vez": 1,
+            "fim": false
+          },
+          "x": 1289.715107590778,
+          "y": 263.00197036981405,
+          "duracao": 0.021,
+          "arco": 0,
+          "graus": 96.0
+        },
+        {
+          "em": {
+            "fala": "vinte vinte",
+            "offset": 0.07200000000000001,
+            "vez": 1,
+            "fim": false
+          },
+          "x": 1298.8323509104907,
+          "y": 274.6715096655485,
+          "duracao": 0.021,
+          "arco": 0,
+          "graus": 98.0
+        },
+        {
+          "em": {
+            "fala": "vinte vinte",
+            "offset": 0.096,
+            "vez": 1,
+            "fim": false
+          },
+          "x": 1307.5367792037414,
+          "y": 286.6521273964167,
+          "duracao": 0.021,
+          "arco": 0,
+          "graus": 100.0
+        },
+        {
+          "em": {
+            "fala": "vinte vinte",
+            "offset": 0.11999999999999998,
+            "vez": 1,
+            "fim": false
+          },
+          "x": 1315.8177874654696,
+          "y": 298.92922702518615,
+          "duracao": 0.021,
+          "arco": 0,
+          "graus": 102.0
+        },
+        {
+          "em": {
+            "fala": "vinte vinte",
+            "offset": 0.14400000000000002,
+            "vez": 1,
+            "fim": false
+          },
+          "x": 1323.6652865626993,
+          "y": 311.4878507971014,
+          "duracao": 0.021,
+          "arco": 0,
+          "graus": 104.0
+        },
+        {
+          "em": {
+            "fala": "vinte vinte",
+            "offset": 0.168,
+            "vez": 1,
+            "fim": false
+          },
+          "x": 1331.0697155265955,
+          "y": 324.312697963604,
+          "duracao": 0.021,
+          "arco": 0,
+          "graus": 106.0
+        },
+        {
+          "em": {
+            "fala": "vinte vinte",
+            "offset": 0.192,
+            "vez": 1,
+            "fim": false
+          },
+          "x": 1338.0220532010303,
+          "y": 337.3881434239381,
+          "duracao": 0.021,
+          "arco": 0,
+          "graus": 108.0
+        },
+        {
+          "em": {
+            "fala": "vinte vinte",
+            "offset": 0.216,
+            "vez": 1,
+            "fim": false
+          },
+          "x": 1344.5138292334732,
+          "y": 350.69825676192806,
+          "duracao": 0.021,
+          "arco": 0,
+          "graus": 110.0
+        },
+        {
+          "em": {
+            "fala": "vinte vinte",
+            "offset": 0.23999999999999996,
+            "vez": 1,
+            "fim": false
+          },
+          "x": 1350.5371343948098,
+          "y": 364.22682165473736,
+          "duracao": 0.021,
+          "arco": 0,
+          "graus": 112.0
+        },
+        {
+          "em": {
+            "fala": "vinte vinte",
+            "offset": 0.264,
+            "vez": 1,
+            "fim": false
+          },
+          "x": 1356.0846302155203,
+          "y": 377.9573556299598,
+          "duracao": 0.021,
+          "arco": 0,
+          "graus": 114.0
+        },
+        {
+          "em": {
+            "fala": "vinte vinte",
+            "offset": 0.28800000000000003,
+            "vez": 1,
+            "fim": false
+          },
+          "x": 1361.1495579264733,
+          "y": 391.87313014697315,
+          "duracao": 0.021,
+          "arco": 0,
+          "graus": 116.0
+        },
+        {
+          "em": {
+            "fala": "vinte vinte",
+            "offset": 0.312,
+            "vez": 1,
+            "fim": false
+          },
+          "x": 1365.7257466934452,
+          "y": 405.9571909780892,
+          "duracao": 0.021,
+          "arco": 0,
+          "graus": 118.0
+        },
+        {
+          "em": {
+            "fala": "vinte vinte",
+            "offset": 0.336,
+            "vez": 1,
+            "fim": false
+          },
+          "x": 1369.8076211353314,
+          "y": 420.19237886466834,
+          "duracao": 0.021,
+          "arco": 0,
+          "graus": 120.0
+        },
+        {
+          "em": {
+            "fala": "vinte e cinco trinta",
+            "offset": 0.0,
+            "vez": 1,
+            "fim": false
+          },
+          "x": 1372.6776968478616,
+          "y": 431.52605154486525,
+          "duracao": 0.01594736842105263,
+          "arco": 0,
+          "graus": 121.57894736842105
+        },
+        {
+          "em": {
+            "fala": "vinte e cinco trinta",
+            "offset": 0.01894736842105263,
+            "vez": 1,
+            "fim": false
+          },
+          "x": 1375.2343909154865,
+          "y": 442.9345039579696,
+          "duracao": 0.01594736842105263,
+          "arco": 0,
+          "graus": 123.15789473684211
+        },
+        {
+          "em": {
+            "fala": "vinte e cinco trinta",
+            "offset": 0.03789473684210526,
+            "vez": 1,
+            "fim": false
+          },
+          "x": 1377.4757618206536,
+          "y": 454.4090726855063,
+          "duracao": 0.01594736842105263,
+          "arco": 0,
+          "graus": 124.73684210526315
+        },
+        {
+          "em": {
+            "fala": "vinte e cinco trinta",
+            "offset": 0.056842105263157895,
+            "vez": 1,
+            "fim": false
+          },
+          "x": 1379.4001074977873,
+          "y": 465.9410441012005,
+          "duracao": 0.01594736842105263,
+          "arco": 0,
+          "graus": 126.3157894736842
+        },
+        {
+          "em": {
+            "fala": "vinte e cinco trinta",
+            "offset": 0.07578947368421052,
+            "vez": 1,
+            "fim": false
+          },
+          "x": 1381.0059666258185,
+          "y": 477.5216609879823,
+          "duracao": 0.01594736842105263,
+          "arco": 0,
+          "graus": 127.89473684210526
+        },
+        {
+          "em": {
+            "fala": "vinte e cinco trinta",
+            "offset": 0.09473684210526315,
+            "vez": 1,
+            "fim": false
+          },
+          "x": 1382.2921197378867,
+          "y": 489.14212918809403,
+          "duracao": 0.01594736842105263,
+          "arco": 0,
+          "graus": 129.4736842105263
+        },
+        {
+          "em": {
+            "fala": "vinte e cinco trinta",
+            "offset": 0.11368421052631579,
+            "vez": 1,
+            "fim": false
+          },
+          "x": 1383.2575901473892,
+          "y": 500.7936242812515,
+          "duracao": 0.01594736842105263,
+          "arco": 0,
+          "graus": 131.05263157894737
+        },
+        {
+          "em": {
+            "fala": "vinte e cinco trinta",
+            "offset": 0.13263157894736843,
+            "vez": 1,
+            "fim": false
+          },
+          "x": 1383.9016446896617,
+          "y": 512.4672982857827,
+          "duracao": 0.01594736842105263,
+          "arco": 0,
+          "graus": 132.6315789473684
+        },
+        {
+          "em": {
+            "fala": "vinte e cinco trinta",
+            "offset": 0.15157894736842104,
+            "vez": 1,
+            "fim": false
+          },
+          "x": 1384.223794278734,
+          "y": 524.1542863776633,
+          "duracao": 0.01594736842105263,
+          "arco": 0,
+          "graus": 134.21052631578948
+        },
+        {
+          "em": {
+            "fala": "vinte e cinco trinta",
+            "offset": 0.17052631578947366,
+            "vez": 1,
+            "fim": false
+          },
+          "x": 1384.223794278734,
+          "y": 535.8457136223367,
+          "duracao": 0.01594736842105263,
+          "arco": 0,
+          "graus": 135.78947368421052
+        },
+        {
+          "em": {
+            "fala": "vinte e cinco trinta",
+            "offset": 0.1894736842105263,
+            "vez": 1,
+            "fim": false
+          },
+          "x": 1383.9016446896617,
+          "y": 547.5327017142172,
+          "duracao": 0.01594736842105263,
+          "arco": 0,
+          "graus": 137.3684210526316
+        },
+        {
+          "em": {
+            "fala": "vinte e cinco trinta",
+            "offset": 0.20842105263157895,
+            "vez": 1,
+            "fim": false
+          },
+          "x": 1383.2575901473892,
+          "y": 559.2063757187485,
+          "duracao": 0.01594736842105263,
+          "arco": 0,
+          "graus": 138.94736842105263
+        },
+        {
+          "em": {
+            "fala": "vinte e cinco trinta",
+            "offset": 0.22736842105263158,
+            "vez": 1,
+            "fim": false
+          },
+          "x": 1382.2921197378867,
+          "y": 570.8578708119059,
+          "duracao": 0.01594736842105263,
+          "arco": 0,
+          "graus": 140.5263157894737
+        },
+        {
+          "em": {
+            "fala": "vinte e cinco trinta",
+            "offset": 0.24631578947368418,
+            "vez": 1,
+            "fim": false
+          },
+          "x": 1381.0059666258185,
+          "y": 582.4783390120176,
+          "duracao": 0.01594736842105263,
+          "arco": 0,
+          "graus": 142.10526315789474
+        },
+        {
+          "em": {
+            "fala": "vinte e cinco trinta",
+            "offset": 0.26526315789473687,
+            "vez": 1,
+            "fim": false
+          },
+          "x": 1379.4001074977875,
+          "y": 594.0589558987992,
+          "duracao": 0.01594736842105263,
+          "arco": 0,
+          "graus": 143.68421052631578
+        },
+        {
+          "em": {
+            "fala": "vinte e cinco trinta",
+            "offset": 0.28421052631578947,
+            "vez": 1,
+            "fim": false
+          },
+          "x": 1377.4757618206534,
+          "y": 605.5909273144938,
+          "duracao": 0.01594736842105263,
+          "arco": 0,
+          "graus": 145.26315789473685
+        },
+        {
+          "em": {
+            "fala": "vinte e cinco trinta",
+            "offset": 0.30315789473684207,
+            "vez": 1,
+            "fim": false
+          },
+          "x": 1375.2343909154865,
+          "y": 617.0654960420305,
+          "duracao": 0.01594736842105263,
+          "arco": 0,
+          "graus": 146.8421052631579
+        },
+        {
+          "em": {
+            "fala": "vinte e cinco trinta",
+            "offset": 0.32210526315789473,
+            "vez": 1,
+            "fim": false
+          },
+          "x": 1372.6776968478614,
+          "y": 628.4739484551349,
+          "duracao": 0.01594736842105263,
+          "arco": 0,
+          "graus": 148.42105263157896
+        },
+        {
+          "em": {
+            "fala": "vinte e cinco trinta",
+            "offset": 0.34105263157894733,
+            "vez": 1,
+            "fim": false
+          },
+          "x": 1369.8076211353316,
+          "y": 639.8076211353316,
+          "duracao": 0.01594736842105263,
+          "arco": 0,
+          "graus": 150.0
+        },
+        {
+          "em": {
+            "fala": "trinta no seis",
+            "offset": 0.0,
+            "vez": 1,
+            "fim": false
+          },
+          "x": 1367.0783928861938,
+          "y": 649.5290008541597,
+          "duracao": 0.013363636363636362,
+          "arco": 0,
+          "graus": 151.36363636363637
+        },
+        {
+          "em": {
+            "fala": "trinta no seis",
+            "offset": 0.01636363636363636,
+            "vez": 1,
+            "fim": false
+          },
+          "x": 1364.1185911147002,
+          "y": 659.1826780782538,
+          "duracao": 0.013363636363636362,
+          "arco": 0,
+          "graus": 152.72727272727272
+        },
+        {
+          "em": {
+            "fala": "trinta no seis",
+            "offset": 0.03272727272727272,
+            "vez": 1,
+            "fim": false
+          },
+          "x": 1360.929892283989,
+          "y": 668.7631848623731,
+          "duracao": 0.013363636363636362,
+          "arco": 0,
+          "graus": 154.0909090909091
+        },
+        {
+          "em": {
+            "fala": "trinta no seis",
+            "offset": 0.049090909090909095,
+            "vez": 1,
+            "fim": false
+          },
+          "x": 1357.5141025069215,
+          "y": 678.2650947057896,
+          "duracao": 0.013363636363636362,
+          "arco": 0,
+          "graus": 155.45454545454547
+        },
+        {
+          "em": {
+            "fala": "trinta no seis",
+            "offset": 0.06545454545454545,
+            "vez": 1,
+            "fim": false
+          },
+          "x": 1353.8731565230821,
+          "y": 687.6830256259173,
+          "duracao": 0.013363636363636362,
+          "arco": 0,
+          "graus": 156.8181818181818
+        },
+        {
+          "em": {
+            "fala": "trinta no seis",
+            "offset": 0.0818181818181818,
+            "vez": 1,
+            "fim": false
+          },
+          "x": 1350.0091166029201,
+          "y": 697.0116432067234,
+          "duracao": 0.013363636363636362,
+          "arco": 0,
+          "graus": 158.1818181818182
+        },
+        {
+          "em": {
+            "fala": "trinta no seis",
+            "offset": 0.09818181818181819,
+            "vez": 1,
+            "fim": false
+          },
+          "x": 1345.9241713796582,
+          "y": 706.2456636201989,
+          "duracao": 0.013363636363636362,
+          "arco": 0,
+          "graus": 159.54545454545453
+        },
+        {
+          "em": {
+            "fala": "trinta no seis",
+            "offset": 0.11454545454545455,
+            "vez": 1,
+            "fim": false
+          },
+          "x": 1341.6206346096271,
+          "y": 715.379856619174,
+          "duracao": 0.013363636363636362,
+          "arco": 0,
+          "graus": 160.9090909090909
+        },
+        {
+          "em": {
+            "fala": "trinta no seis",
+            "offset": 0.1309090909090909,
+            "vez": 1,
+            "fim": false
+          },
+          "x": 1337.1009438617302,
+          "y": 724.409048499786,
+          "duracao": 0.013363636363636362,
+          "arco": 0,
+          "graus": 162.27272727272728
+        },
+        {
+          "em": {
+            "fala": "trinta no seis",
+            "offset": 0.14727272727272725,
+            "vez": 1,
+            "fim": false
+          },
+          "x": 1332.3676591367782,
+          "y": 733.3281250319202,
+          "duracao": 0.013363636363636362,
+          "arco": 0,
+          "graus": 163.63636363636363
+        },
+        {
+          "em": {
+            "fala": "trinta no seis",
+            "offset": 0.1636363636363636,
+            "vez": 1,
+            "fim": false
+          },
+          "x": 1327.4234614174768,
+          "y": 742.1320343559642,
+          "duracao": 0.013363636363636362,
+          "arco": 0,
+          "graus": 165.0
+        },
+        {
+          "em": {
+            "fala": "trinta no seis",
+            "offset": 0.18,
+            "vez": 1,
+            "fim": false
+          },
+          "x": 1322.2711511498906,
+          "y": 750.8157898442345,
+          "duracao": 0.013363636363636362,
+          "arco": 0,
+          "graus": 166.36363636363637
+        },
+        {
+          "em": {
+            "fala": "trinta no seis",
+            "offset": 0.19636363636363638,
+            "vez": 1,
+            "fim": false
+          },
+          "x": 1316.9136466572409,
+          "y": 759.3744729254549,
+          "duracao": 0.013363636363636362,
+          "arco": 0,
+          "graus": 167.72727272727272
+        },
+        {
+          "em": {
+            "fala": "trinta no seis",
+            "offset": 0.2127272727272727,
+            "vez": 1,
+            "fim": false
+          },
+          "x": 1311.353982486935,
+          "y": 767.8032358706889,
+          "duracao": 0.013363636363636362,
+          "arco": 0,
+          "graus": 169.0909090909091
+        },
+        {
+          "em": {
+            "fala": "trinta no seis",
+            "offset": 0.2290909090909091,
+            "vez": 1,
+            "fim": false
+          },
+          "x": 1305.595307691768,
+          "y": 776.0973045391437,
+          "duracao": 0.013363636363636362,
+          "arco": 0,
+          "graus": 170.45454545454544
+        },
+        {
+          "em": {
+            "fala": "trinta no seis",
+            "offset": 0.24545454545454543,
+            "vez": 1,
+            "fim": false
+          },
+          "x": 1299.6408840462655,
+          "y": 784.2519810822943,
+          "duracao": 0.013363636363636362,
+          "arco": 0,
+          "graus": 171.8181818181818
+        },
+        {
+          "em": {
+            "fala": "trinta no seis",
+            "offset": 0.2618181818181818,
+            "vez": 1,
+            "fim": false
+          },
+          "x": 1293.494084199178,
+          "y": 792.262646604795,
+          "duracao": 0.013363636363636362,
+          "arco": 0,
+          "graus": 173.1818181818182
+        },
+        {
+          "em": {
+            "fala": "trinta no seis",
+            "offset": 0.2781818181818182,
+            "vez": 1,
+            "fim": false
+          },
+          "x": 1287.1583897631801,
+          "y": 800.1247637806706,
+          "duracao": 0.013363636363636362,
+          "arco": 0,
+          "graus": 174.54545454545456
+        },
+        {
+          "em": {
+            "fala": "trinta no seis",
+            "offset": 0.2945454545454545,
+            "vez": 1,
+            "fim": false
+          },
+          "x": 1280.6373893428458,
+          "y": 807.8338794233064,
+          "duracao": 0.013363636363636362,
+          "arco": 0,
+          "graus": 175.9090909090909
+        },
+        {
+          "em": {
+            "fala": "trinta no seis",
+            "offset": 0.3109090909090909,
+            "vez": 1,
+            "fim": false
+          },
+          "x": 1273.934776502025,
+          "y": 815.3856270077797,
+          "duracao": 0.013363636363636362,
+          "arco": 0,
+          "graus": 177.27272727272728
+        },
+        {
+          "em": {
+            "fala": "trinta no seis",
+            "offset": 0.3272727272727272,
+            "vez": 1,
+            "fim": false
+          },
+          "x": 1267.054347671771,
+          "y": 822.7757291441064,
+          "duracao": 0.013363636363636362,
+          "arco": 0,
+          "graus": 178.63636363636363
+        },
+        {
+          "em": {
+            "fala": "trinta no seis",
+            "offset": 0.34363636363636363,
+            "vez": 1,
+            "fim": false
+          },
+          "x": 1260.0,
+          "y": 830.0,
+          "duracao": 0.013363636363636362,
+          "arco": 0,
+          "graus": 180.0
+        }
+      ],
+      "bordaLivre": true
+    },
+    {
+      "arte": "clube-detetive-horas-pino",
+      "id": "contagem-pino",
+      "x": 936,
+      "y": 506,
+      "escala": 1,
+      "de": {
+        "fala": "vamos contar",
+        "offset": 0.29,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": "então às quatro",
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-horas-trecho-0",
+      "id": "trecho-0",
+      "x": 660,
+      "y": 230,
+      "escala": 1,
+      "de": "cinco dez quinze",
+      "ate": "então às quatro",
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-horas-trecho-0-total",
+      "id": "trecho-0-total",
+      "x": 1091.0,
+      "y": 185.62315948301534,
+      "escala": 1,
+      "de": "cinco dez quinze",
+      "ate": "então às quatro",
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-horas-trecho-1",
+      "id": "trecho-1",
+      "x": 660,
+      "y": 230,
+      "escala": 1,
+      "de": "dez quinze",
+      "ate": "então às quatro",
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-horas-trecho-1-total",
+      "id": "trecho-1-total",
+      "x": 1218.3768405169847,
+      "y": 313.0,
+      "escala": 1,
+      "de": "dez quinze",
+      "ate": "então às quatro",
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-horas-trecho-2",
+      "id": "trecho-2",
+      "x": 660,
+      "y": 230,
+      "escala": 1,
+      "de": "quinze vinte",
+      "ate": "então às quatro",
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-horas-trecho-2-total",
+      "id": "trecho-2-total",
+      "x": 1265.0,
+      "y": 487.0,
+      "escala": 1,
+      "de": "quinze vinte",
+      "ate": "então às quatro",
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-horas-trecho-3",
+      "id": "trecho-3",
+      "x": 660,
+      "y": 230,
+      "escala": 1,
+      "de": "vinte vinte",
+      "ate": "então às quatro",
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-horas-trecho-3-total",
+      "id": "trecho-3-total",
+      "x": 1218.3768405169847,
+      "y": 660.9999999999999,
+      "escala": 1,
+      "de": "vinte vinte",
+      "ate": "então às quatro",
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-horas-trecho-4",
+      "id": "trecho-4",
+      "x": 660,
+      "y": 230,
+      "escala": 1,
+      "de": "vinte e cinco trinta",
+      "ate": "então às quatro",
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-horas-trecho-4-total",
+      "id": "trecho-4-total",
+      "x": 1091.0,
+      "y": 788.3768405169847,
+      "escala": 1,
+      "de": "vinte e cinco trinta",
+      "ate": "então às quatro",
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-horas-trecho-5",
+      "id": "trecho-5",
+      "x": 660,
+      "y": 230,
+      "escala": 1,
+      "de": "trinta no seis",
+      "ate": "então às quatro",
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-horas-trecho-5-total",
+      "id": "trecho-5-total",
+      "x": 917.0,
+      "y": 835.0,
+      "escala": 1,
+      "de": "trinta no seis",
+      "ate": "então às quatro",
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-horas-mostrador",
+      "id": "agora",
+      "x": 471.0,
+      "y": 283.0,
+      "escala": 0.8,
+      "de": "então às quatro",
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-horas-agora-hora",
+      "id": "agora-hora",
+      "x": 471.0,
+      "y": 283.0,
+      "escala": 0.8,
+      "de": "então às quatro",
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-horas-agora-min",
+      "id": "agora-min",
+      "x": 471.0,
+      "y": 283.0,
+      "escala": 0.8,
+      "de": "então às quatro",
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-horas-pino",
+      "id": "agora-pino",
+      "x": 691.8,
+      "y": 503.8,
+      "escala": 0.8,
+      "de": "então às quatro",
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-horas-desenho",
+      "id": "tv",
+      "x": 1088,
+      "y": 287,
+      "escala": 1.03,
+      "de": "então às quatro"
+    },
+    {
+      "arte": "clube-detetive-horas-comeca",
+      "id": "comeca",
+      "x": 1091,
+      "y": 616,
+      "escala": 0.88,
+      "de": "então às quatro"
+    },
+    {
+      "arte": "clube-detetive-horas-atual",
+      "id": "atual",
+      "x": 552,
+      "y": 784,
+      "escala": 0.79,
+      "de": "então às quatro"
+    }
+  ],
+  "camera": [
+    {
+      "alvo": "helena",
+      "plano": "medio-da-professora",
+      "zoom": 2.22,
+      "centroX": 951,
+      "centroY": 307,
+      "entradaS": 0,
+      "saidaS": 0,
+      "ate": "dedé começa",
+      "compor": [
+        {
+          "ids": ["helena"],
+          "dx": 722,
+          "dy": -66,
+          "escala": 1
+        }
+      ]
+    },
+    {
+      "alvo": "relogio",
+      "plano": "detalhe",
+      "zoom": 1.36,
+      "centroX": 960,
+      "centroY": 521,
+      "entradaS": 0,
+      "saidaS": 0,
+      "de": {
+        "fala": "o pequeno o ponteiro",
+        "offset": 0.25,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": "agora siga",
+      "compor": [
+        {
+          "ids": ["helena", "dede-crianca", "zappy"],
+          "ocultar": true,
+          "firme": true
+        }
+      ]
+    },
+    {
+      "alvo": "relogio",
+      "plano": "detalhe",
+      "zoom": 1.3,
+      "centroX": 1030,
+      "centroY": 475,
+      "entradaS": 0,
+      "saidaS": 0,
+      "de": "agora siga",
+      "ate": "são quatro horas e dez",
+      "compor": [
+        {
+          "ids": ["helena", "dede-crianca", "zappy"],
+          "ocultar": true,
+          "firme": true
+        }
+      ]
+    },
+    {
+      "alvo": "zappy",
+      "plano": "proximo",
+      "zoom": 1,
+      "centroX": 960,
+      "centroY": 540,
+      "entradaS": 0,
+      "saidaS": 0,
+      "de": {
+        "fala": "o ponteiro está",
+        "offset": -0.22,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": "e o desenho do dedé",
+      "compor": [
+        {
+          "ids": ["dede-crianca"],
+          "ocultar": true,
+          "firme": true
+        }
+      ]
+    }
+  ],
+  "gestos": [
+    {
+      "ator": "dede-crianca",
+      "em": "será que já",
+      "pose": "pensar",
+      "segundos": 2.39
+    },
+    {
+      "ator": "helena",
+      "em": "qual dos dois",
+      "pose": "escuta",
+      "segundos": 5.1,
+      "junto": true
+    },
+    {
+      "ator": "dede-crianca",
+      "em": "qual dos dois",
+      "pose": "pensar",
+      "segundos": 5.1,
+      "junto": true
+    },
+    {
+      "ator": "helena",
+      "em": {
+        "fala": "o ponteiro está",
+        "offset": -0.22,
+        "vez": 1,
+        "fim": false
+      },
+      "pose": "escuta",
+      "segundos": 3.45
+    },
+    {
+      "ator": "dede-crianca",
+      "em": "onde o ponteiro grande",
+      "pose": "apresentar",
+      "segundos": 5.68,
+      "alvo": "palpite",
+      "junto": true
+    },
+    {
+      "ator": "helena",
+      "em": "aponte na tela",
+      "pose": "escuta",
+      "segundos": 6.33,
+      "junto": true
+    }
+  ],
+  "situacoes": [
+    {
+      "acao": "Identificar o início do desenho do Dedé.",
+      "ilustracao": "televisao"
+    },
+    {
+      "acao": "Escolher o ponteiro das horas.",
+      "ilustracao": "relogio"
+    },
+    {
+      "acao": "Ver a hora que acabou de passar.",
+      "ilustracao": "quatro"
+    },
+    {
+      "acao": "Interpretar cada risco.",
+      "ilustracao": "minuto"
+    },
+    {
+      "acao": "Contar os grupos de cinco minutos.",
+      "ilustracao": "primeiro"
+    },
+    {
+      "acao": "Ler nos dois relógios.",
+      "ilustracao": "painel"
+    },
+    {
+      "acao": "Distinguir horas e minutos com Zappy.",
+      "ilustracao": "duvida"
+    },
+    {
+      "acao": "Prever a hora do desenho.",
+      "ilustracao": "palpite"
+    },
+    {
+      "acao": "Contar até o seis.",
+      "ilustracao": "contagem"
+    },
+    {
+      "acao": "Comparar os dois horários.",
+      "ilustracao": "agora"
+    }
+  ],
+  "dialogos": [
+    {
+      "ator": "zappy",
+      "fala": "O ponteiro está no dois. Não são dois minutos?",
+      "tomada": "fala-zappy-exp-mat-28",
+      "retiming": [
+        [0, 0],
+        [1.83, 1.83],
+        [2.42, 2.17],
+        [2.62, 2.43],
+        [2.7, 2.73],
+        [3.76, 3.76],
+        [4, 4]
+      ]
+    }
+  ],
+  "som": {
+    "ambiente": "jardim",
+    "volume": 0.38,
+    "efeitos": []
+  },
+  "tratamentoVoz": {
+    "sha256": "d92a11ed9ec5b70997729dac06d54469013a98bbcacfae9e806f81ca8cb9d839",
+    "tempos": [[35.93, 35.93], [36.37, 36.71], [36.51, 37.28], [37.63, 37.63]]
+  }
+}

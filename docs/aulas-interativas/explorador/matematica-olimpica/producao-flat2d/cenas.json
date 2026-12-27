@@ -9782,7 +9782,7 @@
       "clipe": "video-28-ideia",
       "aula": 28,
       "titulo": "Dois ponteiros, duas contagens",
-      "duracaoEstimadaS": 58,
+      "duracaoEstimadaS": 95,
       "elenco": ["helena", "dede-crianca", "zappy"],
       "figurino": {
         "helena": "helena-aula",
@@ -9797,7 +9797,7 @@
       ],
       "planos": [
         {
-          "ancora": "O Dedé quer saber que horas são para não perder o desenho animado.",
+          "ancora": "Oi!",
           "plano": "conjunto",
           "alvo": "cena"
         },
@@ -9817,43 +9817,43 @@
           "alvo": "zappy"
         },
         {
-          "ancora": "Não, Zappy: aquele dois é das horas.",
+          "ancora": "Seriam duas horas se o pequeno apontasse pro dois, Zappy.",
           "plano": "detalhe",
           "alvo": "minutos-em-volta"
         },
         {
-          "ancora": "Conte comigo, de cinco em cinco, até o número seis do relógio.",
+          "ancora": "E o desenho do Dedé? Quatro e meia é o mesmo que quatro e trinta. Aponte na tela. Onde o ponteiro grande vai estar quando o desenho começar?",
           "plano": "conjunto",
           "alvo": "relogio"
         }
       ],
       "eventos": [
         {
-          "ancora": "O Dedé quer saber que horas são para não perder o desenho animado.",
+          "ancora": "Oi!",
           "alvo": "cena",
           "mecanismo": "aparecer",
           "detalhe": "Dedé no tapete olhando um relógio de ponteiros que marca 4 horas e 10 minutos. Helena à esquerda."
         },
         {
-          "ancora": "O Dedé quer saber que horas são para não perder o desenho animado.",
+          "ancora": "Oi!",
           "alvo": "helena",
           "pose": "apresentar",
           "expressao": "curiosa"
         },
         {
-          "ancora": "O Dedé quer saber que horas são para não perder o desenho animado.",
+          "ancora": "Oi!",
           "alvo": "dede-crianca",
           "pose": "sentado"
         },
         {
-          "ancora": "Qual ponteiro você olha primeiro?",
+          "ancora": "Qual dos dois ponteiros mostra as horas?",
           "alvo": "helena",
           "pose": "escuta",
           "expressao": "curiosa",
           "pausaS": 3
         },
         {
-          "ancora": "Qual ponteiro você olha primeiro?",
+          "ancora": "Qual dos dois ponteiros mostra as horas?",
           "alvo": "dede-crianca",
           "pose": "pensar"
         },
@@ -9864,7 +9864,7 @@
           "detalhe": "O ponteiro pequeno acende, um pouco depois do 4."
         },
         {
-          "ancora": "O grande anda cinco minutos de um número para o outro.",
+          "ancora": "Agora siga o grande, laranja.",
           "alvo": "ponteiro-grande",
           "mecanismo": "contar",
           "detalhe": "O caminho do ponteiro grande acende em dois arcos, com o 5 e o 10."
@@ -9881,18 +9881,18 @@
           "pose": "falando"
         },
         {
-          "ancora": "Não, Zappy: aquele dois é das horas.",
+          "ancora": "Seriam duas horas se o pequeno apontasse pro dois, Zappy.",
           "alvo": "minutos-em-volta",
           "mecanismo": "aparecer",
           "detalhe": "Em volta do relógio aparecem 5, 10, 15, ao lado do 1, do 2 e do 3."
         },
         {
-          "ancora": "Não, Zappy: aquele dois é das horas.",
+          "ancora": "Seriam duas horas se o pequeno apontasse pro dois, Zappy.",
           "alvo": "zappy",
           "pose": "pensando"
         },
         {
-          "ancora": "Conte comigo, de cinco em cinco, até o número seis do relógio.",
+          "ancora": "E o desenho do Dedé? Quatro e meia é o mesmo que quatro e trinta. Aponte na tela. Onde o ponteiro grande vai estar quando o desenho começar?",
           "alvo": "helena",
           "pose": "escuta",
           "expressao": "atencao",
@@ -9900,20 +9900,20 @@
           "junto": true
         },
         {
-          "ancora": "Conte comigo, de cinco em cinco, até o número seis do relógio.",
+          "ancora": "E o desenho do Dedé? Quatro e meia é o mesmo que quatro e trinta. Aponte na tela. Onde o ponteiro grande vai estar quando o desenho começar?",
           "alvo": "dede-crianca",
-          "pose": "contar-dedos",
+          "pose": "apontar-d",
           "expressao": "satisfeita",
           "junto": true
         }
       ],
-      "terminaEm": "o relógio em 4 horas e 10 minutos, com os dois saltos de cinco acesos, enquanto quem assiste aponta"
+      "terminaEm": "o relógio em 4 horas e 10 minutos, enquanto a criança prevê a posição do ponteiro grande às 4:30"
     },
     {
       "clipe": "video-28-aplicar",
       "aula": 28,
       "titulo": "Quanto falta para a hora",
-      "duracaoEstimadaS": 58,
+      "duracaoEstimadaS": 129,
       "elenco": ["helena", "debinha-crianca"],
       "figurino": {
         "helena": "helena-aula",
@@ -9923,7 +9923,7 @@
       "objetos": ["relogio-digital", "linha-do-tempo", "numeral-grande", "relogio-do-jogo"],
       "planos": [
         {
-          "ancora": "No relógio, os minutos contam de cinco em cinco.",
+          "ancora": "Lembra do ponteiro grande?",
           "plano": "medio",
           "alvo": "ideia-da-parte-1"
         },
@@ -9933,31 +9933,36 @@
           "alvo": "cena"
         },
         {
-          "ancora": "Uma hora tem 60 minutos.",
+          "ancora": "Uma hora tem sessenta minutos.",
           "plano": "detalhe",
           "alvo": "linha-do-tempo"
         },
         {
-          "ancora": "Agora é a sua vez: o relógio marca três horas.",
+          "ancora": "No jogo, faça o relógio marcar três e vinte e cinco.",
           "plano": "medio",
           "alvo": "palco-do-jogo",
           "transicao": "fusao"
         },
         {
-          "ancora": "Em qual número o ponteiro grande vai parar?",
+          "ancora": "Quando terminar, toque em Conferir e responda à pergunta.",
+          "plano": "detalhe",
+          "alvo": "dois-relogios"
+        },
+        {
+          "ancora": "Depois vem uma pergunta sobre segundos. Quantos segundos tem um minuto mesmo?",
           "plano": "conjunto",
           "alvo": "relogio"
         }
       ],
       "eventos": [
         {
-          "ancora": "No relógio, os minutos contam de cinco em cinco.",
+          "ancora": "Lembra do ponteiro grande?",
           "alvo": "ideia-da-parte-1",
           "mecanismo": "aparecer",
           "detalhe": "O desenho da ideia da parte 1, pequeno, ao lado da Helena."
         },
         {
-          "ancora": "No relógio, os minutos contam de cinco em cinco.",
+          "ancora": "Lembra do ponteiro grande?",
           "alvo": "helena",
           "pose": "apresentar",
           "expressao": "satisfeita"
@@ -10003,19 +10008,19 @@
           "pose": "pensar"
         },
         {
-          "ancora": "Uma hora tem 60 minutos.",
+          "ancora": "Uma hora tem sessenta minutos.",
           "alvo": "linha-do-tempo",
           "mecanismo": "barra",
           "detalhe": "Uma linha do tempo de 0 a 60; quarenta já cheios, dois saltos de dez até o 60."
         },
         {
-          "ancora": "Faltam vinte minutos.",
+          "ancora": "Dez mais dez dá vinte.",
           "alvo": "resposta",
           "mecanismo": "aparecer",
           "detalhe": "O 20 aparece sobre os dois saltos."
         },
         {
-          "ancora": "Faltam vinte minutos.",
+          "ancora": "Dez mais dez dá vinte.",
           "alvo": "debinha-crianca",
           "pose": "comemorar"
         },
@@ -10026,32 +10031,44 @@
           "detalhe": "Na linha do tempo, um pino sai das 5 horas e volta dois saltos de dez, até 4h40."
         },
         {
-          "ancora": "E cada minuto tem sessenta segundos.",
+          "ancora": "E num minuto inteiro cabem sessenta segundos.",
           "alvo": "ponteiro-dos-segundos",
           "mecanismo": "mover",
-          "detalhe": "O ponteiro dos segundos dá uma volta; ao lado, duas mãos batem uma palma."
+          "detalhe": "Contador nos últimos três segundos, sem acelerar o ponteiro do relógio."
         },
         {
-          "ancora": "Agora é a sua vez: o relógio marca três horas.",
+          "ancora": "No jogo, faça o relógio marcar três e vinte e cinco.",
           "alvo": "palco-do-jogo",
           "mecanismo": "troca-estado",
           "detalhe": "Fusão para o palco do jogo da aula 28: o relógio de ponteiros em 3 horas."
         },
         {
-          "ancora": "Agora é a sua vez: o relógio marca três horas.",
+          "ancora": "No jogo, faça o relógio marcar três e vinte e cinco.",
           "alvo": "helena",
           "pose": "apresentar",
           "expressao": "curiosa"
         },
         {
-          "ancora": "Em qual número o ponteiro grande vai parar?",
+          "ancora": "Quando terminar, toque em Conferir e responda à pergunta.",
+          "alvo": "dois-relogios",
+          "mecanismo": "comparar",
+          "detalhe": "Conferir, pergunta e painel de 10 horas com o primeiro avanço no digital."
+        },
+        {
+          "ancora": "No desafio, o filme acabou às quatro e dez.",
+          "alvo": "volta-no-tempo",
+          "mecanismo": "trajeto",
+          "detalhe": "Partir de 4:10 e voltar duas vezes até 4:00. Mostrar 10 dos 50 minutos, sem resolver."
+        },
+        {
+          "ancora": "Depois vem uma pergunta sobre segundos. Quantos segundos tem um minuto mesmo?",
           "alvo": "helena",
           "pose": "escuta",
           "expressao": "curiosa",
           "pausaS": 3
         }
       ],
-      "terminaEm": "o relógio do jogo marcando 3 horas em ponto, com os ponteiros parados"
+      "terminaEm": "o contador de segundos aguardando a lembrança da duração de um minuto"
     },
     {
       "clipe": "video-29-ideia",

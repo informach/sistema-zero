@@ -2,7 +2,7 @@
 
 ## Revisão geral para 7 e 8 anos
 
-A fonte das falas é `docs/aulas-interativas-tecnico/matematica-olimpica/producao/explorador_video/`. Os 79 clipes das 32 aulas passaram pela conferência de roteiro, pausas, vozes e âncoras. A conferência após a aula 27 registra 167 convites à participação. Os testes dos jogos passaram nos 24 arquivos da faixa. A validação visual e o teste de interação de cada aula aparecem abaixo conforme a produção avança.
+A fonte das falas é `docs/aulas-interativas-tecnico/matematica-olimpica/producao/explorador_video/`. Os 79 clipes das 32 aulas passaram pela conferência de roteiro, pausas, vozes e âncoras. A conferência após a aula 28 registra 167 convites à participação. Os testes dos jogos passaram nos 24 arquivos da faixa. A validação visual e o teste de interação de cada aula aparecem abaixo conforme a produção avança.
 
 - Removemos a leitura dos comandos de navegação. Depois de esperar a resposta, a professora confirma uma descoberta ou dá a primeira pista para jogar.
 - Uma pergunta sobre o 132 agora distingue as dezenas soltas das que já entraram na centena. Para doze flores, a criança mostra três grupos de quatro com três dedos.
@@ -30,7 +30,7 @@ Para alterar uma animação na fonte, use o gerador da aula em `scripts/cursos/e
 | 21 | `matematica_troca_explorador.py` | 22 | `matematica_fileiras_explorador.py` |
 | 23 | `matematica_repartir_explorador.py` | 24 | `matematica_fracoes_explorador.py` |
 | 25 | `matematica_solidos_explorador.py` | 26 | `matematica_planas_explorador.py` |
-| 27 | `matematica_espelho_explorador.py` | | |
+| 27 | `matematica_espelho_explorador.py` | 28 | `matematica_horas_explorador.py` |
 
 ## Aula 1 · Contar, comparar e transformar quantidades
 
@@ -197,3 +197,9 @@ Para alterar uma animação na fonte, use o gerador da aula em `scripts/cursos/e
 - Conte da linha para fora nos dois sentidos. A asa que desliza fica diferente do reflexo. Debinha demonstra como juntar as mãos. Para sustentar o contato sem o som de batida, use `palmas-juntas` com a duração em segundos, incluindo a volta ao repouso. O teste de gesto verifica todos os quadros de contato.
 - A folha dobra, as duas camadas aparecem de perfil e a abertura revela os dois furos. A criança vê como pintar e apagar, prever o sentido da seta e incluir os pontos escuros na contagem. O jogo mostra uma seta diante do espelho e marca com X os furos incorretos. Sete testes de lógica e interação e duas resoluções por toque com correções, a 390 e 1280 px.
 - Ouvi os 3 min 11 s do MP4, conferi 79 legendas, 3,27 s de silêncio no corte, −18,4 LUFS, os dois EdSVG extraídos e 112 quadros de diálogo de Zappy e Dedé.
+
+## Aula 28 · Horas, minutos e segundos
+
+- Usei o início do desenho do Dedé para contar os risquinhos e depois os grupos de cinco. A Debinha pergunta pela hora de telefonar. O ponteiro anda até completar a hora e volta no exemplo do filme. Mostrei o fim de um minuto no contador.
+- O jogo mantém os algarismos visíveis e usa menos espaço vertical no celular. Mostrei as três rodadas, com o toque em mais e menos cinco minutos, o avanço no digital e as duas primeiras voltas de cinco minutos do desafio. Sete testes de lógica e interação e três rodadas por toque com erros e correções a 390 e 1280 px. O gerador rejeita desenhos diferentes com o mesmo nome.
+- Ouvi os 3 min 44 s do MP4 e conferi 91 legendas, 3,27 s de silêncio no corte, −18,3 LUFS, os dois EdSVG extraídos e 165 quadros de diálogo de Zappy e Debinha.

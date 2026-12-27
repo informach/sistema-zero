@@ -707,9 +707,9 @@ export const X5_AULAS: AulasExploradorDoGrupo = {
       prompt: 'Leia os ponteiros e acerte o relógio digital.',
       hints: [
         'O ponteiro pequeno já passou do 10. O grande está no 9: conte de 5 em 5.',
-        'Conte do ponteiro grande até o 12.',
+        'Deixe as horas no 10. Toque em + 5 min e conte de 5 em 5 até o 9.',
       ],
-      rever: 'No vídeo: uma hora tem 60 minutos.',
+      rever: 'No vídeo: uma hora tem sessenta minutos.',
       ...rodadaDoAno(
         {
           tipo: 'relogio',
@@ -735,7 +735,7 @@ export const X5_AULAS: AulasExploradorDoGrupo = {
       nome: DESAFIO,
       prompt: 'O filme acabou às 4:10 e durou 50 minutos. Volte o relógio até a hora do começo.',
       hints: [
-        'Volte 10 minutos: são 4 horas. De 50, faltam voltar 40.',
+        'Toque duas vezes em − 5 min. São 4 horas. Você já voltou 10 dos 50 minutos.',
         'Das 4 horas, volte 40 minutos.',
       ],
       rever: 'No vídeo: para saber quando uma coisa começou, eu volto no relógio.',

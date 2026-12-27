@@ -198,12 +198,12 @@ function Mostrador({
     const r = ((graus - 90) * Math.PI) / 180
     return [150 + raio * Math.cos(r), 150 + raio * Math.sin(r)] as const
   }
-  const [hx, hy] = ponta((minutos % 720) / 2, 72)
-  const [mx, my] = ponta((minutos % 60) * 6, 108)
+  const [hx, hy] = ponta((minutos % 720) / 2, 61)
+  const [mx, my] = ponta((minutos % 60) * 6, 86)
   return (
     <svg
       viewBox="0 0 300 300"
-      className="h-auto w-[17rem] max-w-full"
+      className="h-auto w-[12rem] max-w-full sm:w-[17rem]"
       role="img"
       aria-label="Relógio de ponteiros"
     >
@@ -269,12 +269,12 @@ function Digital({ hora, titulo }: Readonly<{ hora: string; titulo: string }>) {
         aria-label={`${titulo}: ${hora}`}
         style={{
           ...BALOO,
-          fontSize: 56,
+          fontSize: 'clamp(34px, 8vw, 56px)',
           letterSpacing: 3,
           color: '#a7f3d0',
           background: '#13233f',
           borderRadius: 18,
-          padding: '14px 26px',
+          padding: 'clamp(6px, 2vw, 14px) 26px',
         }}
       >
         {hora}
@@ -288,9 +288,9 @@ export function QuadroRelogio({ q, v, travado, parado, marks, mudar }: PropsDoQu
   const acesa = marks.has('hora') ? 'hora' : marks.has('minuto') ? 'minuto' : null
   const digital = q.modo === 'digital'
   return (
-    <div className="flex flex-wrap items-center justify-center gap-6">
+    <div className="flex flex-wrap items-center justify-center gap-2 sm:gap-6">
       <Mostrador minutos={digital ? q.alvo : agora} acesa={acesa} />
-      <div className="flex flex-col items-center gap-4">
+      <div className="flex flex-col items-center gap-2 sm:gap-4">
         {digital ? <Digital hora={relogioDigital(agora)} titulo="Relógio digital" /> : null}
         {!digital && q.mostraAlvo ? (
           <Digital hora={relogioDigital(q.alvo)} titulo="Faça marcar" />
