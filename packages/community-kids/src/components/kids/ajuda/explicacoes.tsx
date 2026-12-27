@@ -2,6 +2,7 @@
 
 import type { HelpTutorialEntry } from '@sistemazero/core/help'
 import {
+  Balao,
   Botao,
   Cartao,
   Foto,
@@ -23,18 +24,19 @@ import { COMO_FAZER, enderecoDaExplicacao } from './enderecos'
 const NO_EXPLORADOR = 6
 
 /** As capas de Desenhar usam a mesma arte dos desenhos do Pinta. */
-const CAPAS_DO_PINTA = new Map([
-  ['pintar-com-o-balde', 'd-peixe'],
-  ['a-cor-vazou', 'd-estrela'],
-  ['formas', 'd-flor'],
-  ['desenhar-formas', 'd-flor'],
-  ['mover', 'd-gato'],
-  ['mover-uma-parte', 'd-gato'],
-  ['desfazer', 'd-castelo'],
-  ['desfazer-e-refazer', 'd-castelo'],
-  ['versao', 'd-monstro'],
-  ['guardar-uma-versao', 'd-monstro'],
-  ['usar-num-jogo', 'd-fase'],
+const CAPAS_DO_PINTA = new Map<string, readonly [string, string]>([
+  // Faísca e Explorador, depois Construtor em diante.
+  ['pintar-com-o-balde', ['d-peixe', 'd-peixe']],
+  ['a-cor-vazou', ['d-ceu', 'd-estrela']],
+  ['formas', ['d-flor', 'd-flor']],
+  ['desenhar-formas', ['d-flor', 'd-flor']],
+  ['mover', ['d-gato', 'd-gatoheroi']],
+  ['mover-uma-parte', ['d-gato', 'd-gatoheroi']],
+  ['desfazer', ['d-castelo', 'd-castelo']],
+  ['desfazer-e-refazer', ['d-castelo', 'd-castelo']],
+  ['versao', ['d-monstro', 'd-slime']],
+  ['guardar-uma-versao', ['d-monstro', 'd-slime']],
+  ['usar-num-jogo', ['d-estrela', 'd-fase']],
 ])
 
 /** Uma explicação no meio das outras: a figura da ferramenta, o nome e, do Construtor em diante, a frase. */
@@ -49,7 +51,9 @@ function CartaoDaExplicacao({
   nivel: 'h2' | 'h3'
 }) {
   const crianca = useCrianca()
-  const capa = item.toolRef === 'pinta' ? CAPAS_DO_PINTA.get(item.slug) : undefined
+  const faisca = useFaixa() === 'faisca'
+  const capa =
+    item.toolRef === 'pinta' ? CAPAS_DO_PINTA.get(item.slug)?.[crianca ? 0 : 1] : undefined
   return (
     <Cartao
       como="li"
@@ -60,7 +64,7 @@ function CartaoDaExplicacao({
         src={capa ? `/ilustra/explorador/${capa}.svg` : null}
         icone={Lightbulb}
         figura={item.toolRef ? <ToolArt tool={item.toolRef} className="h-3/5 w-auto" /> : undefined}
-        className="aspect-[16/10]"
+        className={faisca ? 'aspect-[4/3]' : 'aspect-[16/10]'}
       />
       <div className="flex flex-1 items-start gap-[0.7em] px-[0.3em] pb-[0.3em]">
         {numero ? <Numero numero={numero} suave /> : null}
@@ -126,8 +130,21 @@ export function ExplicacoesDoAssunto({ itens }: { itens: readonly HelpTutorialEn
   const faixa = useFaixa()
   const crianca = useCrianca()
   if (!itens.length) return <AssuntoVazio />
+  const convite = faixa === 'faisca' ? 'Qual você quer ver?' : 'Toque no que você quer fazer.'
   return (
-    <Explicacoes itens={itens} numeradas={!crianca} aosPoucos={faixa === 'explorador'} nivel="h2" />
+    <>
+      {crianca ? (
+        <Balao pose="happy" ouvir={[convite]}>
+          {convite}
+        </Balao>
+      ) : null}
+      <Explicacoes
+        itens={itens}
+        numeradas={!crianca}
+        aosPoucos={faixa === 'explorador'}
+        nivel="h2"
+      />
+    </>
   )
 }
 
