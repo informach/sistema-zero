@@ -1,7 +1,11 @@
-// Shim: a lógica vive no @sistemazero/member-shell (createShellRoutes) —
-// compartilhada com o community-kids; um fix pousa num lugar só.
+import { createLoginWarmup } from '@sistemazero/member-shell/server/warm-login'
 import { shell } from '@/server/shell'
 
 export const dynamic = 'force-dynamic'
 
-export const { GET } = shell.routes.healthz
+const warmLogin = createLoginWarmup('kids', process.env)
+
+export async function GET() {
+  if (warmLogin) await warmLogin()
+  return shell.routes.healthz.GET()
+}
