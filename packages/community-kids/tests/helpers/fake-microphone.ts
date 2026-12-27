@@ -188,9 +188,9 @@ export async function falar(segundos: number) {
 }
 
 /** Aperta "Parar" e espera a cauda de 300 ms e a transcrição. */
-export async function parar() {
+export async function parar(rotulo = 'Parar de gravar') {
   await act(async () => {
-    fireEvent.click(screen.getByRole('button', { name: 'Parar de gravar' }))
+    fireEvent.click(screen.getByRole('button', { name: rotulo }))
   })
   await act(async () => {
     await esperar(360)

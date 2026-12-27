@@ -210,9 +210,7 @@ export function createMemberProxy(cfg: MemberProxyConfig) {
       const claims = validAccess ? decodeJwt(validAccess) : null
       const kids = parseKidsSessionClaim(claims?.kids)
       parentArea = isParentArea(pathname)
-      // ⚠️ Sessão SEM contexto Kids (a de um adulto, inclusive a claim `kids.parent` antiga, que o
-      // Core não lê mais) vai para a ESCOLHA "Quem vai entrar?": mandá-la ao código da criança
-      // prendia o adulto ali.
+      // A entrada do Kids mostra os perfis ou o código e oferece o link para o Família.
       if (!kids && !claims?.act) return copyResponseCookies(response, loginRedirect(req, '/login'))
       // A área dos pais saiu do Kids (os endereços antigos levam ao Família): a sessão da criança
       // passa pela entrada do responsável, que encaminha ao login do Família.

@@ -27,6 +27,7 @@ import { createPortal } from 'react-dom'
 import type { IDEMode } from '#core'
 import type { MenuSection } from '#ui'
 import { useUIStore, useUIStoreApi } from '../../../state/uiStore'
+import { useStudioConfig } from '../../../studio/config'
 import {
   type StudioHostChromeHelp,
   type StudioHostChromeStatus,
@@ -44,6 +45,10 @@ import { BotaoDasVersoes, useTemVersoes } from '../VersoesDoProjeto'
 import { MaisOpcoes } from './MaisOpcoes'
 import { DESENHO_DO_MODO, ModeSegment } from './ModeSegment'
 import type { UndoRedoState } from './UndoRedo'
+
+const JanelaDoNome = lazy(() =>
+  import('@sistemazero/ui/kids/galeria').then((m) => ({ default: m.JanelaDoNome })),
+)
 
 const MiniaturaDaCena = lazy(() =>
   import('../../../official-extensions/cena-viva/MiniaturaDaCena').then((m) => ({
@@ -154,6 +159,8 @@ export function BarraDaFaixa({
 }: BarraDaFaixaProps): JSX.Element {
   const ui = useUIStoreApi()
   const opcoes = useUIStore((s) => s.maisOpcoes)
+  const nomeDaFaisca = useStudioConfig().faisca && Boolean(onSair)
+  const [mudandoNome, setMudandoNome] = useState(false)
   // Tocou em Compartilhar antes da hora: a barra conta o que falta, enquanto faltar.
   const [recusou, setRecusou] = useState(false)
   const host = useStudioHostChrome()
@@ -217,13 +224,16 @@ export function BarraDaFaixa({
           ) : undefined
         }
         nome={nome}
+        onAbrirNome={nomeDaFaisca ? () => setMudandoNome(true) : undefined}
         onMudarNome={onMudarNome}
         campoDoNome="Nome do projeto"
-        // Dentro da aula, com os botões dela fora daqui, quem diz é a linha desses botões.
+        // Ao expandir, a barra também assume os botões de envio da aula.
         guardado={
           onSair || host?.actions ? (
             <EstadoDoJogo erro={guardar.erro} pendente={guardar.pendente} conta={conta} />
-          ) : undefined
+          ) : (
+            host?.lessonStatus
+          )
         }
         meio={rodar}
         daAula={host?.actions}
@@ -325,6 +335,28 @@ export function BarraDaFaixa({
           />
         ) : null}
       </BarraDoEditor>
+      {nomeDaFaisca && mudandoNome ? (
+        <Suspense fallback={null}>
+          <JanelaDoNome
+            ferramenta="estudio"
+            tema="jogo"
+            titulo="Que nome ele vai ter?"
+            rotulo="Nome do jogo"
+            atual={nome}
+            usados={[]}
+            comSugestoes={false}
+            comCancelar
+            figuraAcima
+            figura={cenaViva ? <MiniaturaDaCena /> : undefined}
+            botao="Guardar o nome"
+            onFechar={() => setMudandoNome(false)}
+            onGuardar={(novo) => {
+              if (novo !== nome) onMudarNome(novo)
+              setMudandoNome(false)
+            }}
+          />
+        </Suspense>
+      ) : null}
       {opcoes && temOpcoes && lugarDoPainel
         ? createPortal(
             <MaisOpcoes

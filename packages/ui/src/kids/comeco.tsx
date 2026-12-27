@@ -97,15 +97,11 @@ export function ContinuarCriacao({
         className="kz-continuar-na-cor"
         cor={cor}
         titulo={nome}
+        ouvirTitulo={ouvir}
         arte={capa ?? <Foto src={null} figura={figura} />}
         acoes={acoes}
       >
-        {frase || ouvir ? (
-          <div className="kz-linha">
-            {frase ? <p>{frase}</p> : null}
-            {ouvir}
-          </div>
-        ) : null}
+        {frase ? <p>{frase}</p> : null}
       </Destaque>
     )
   return (

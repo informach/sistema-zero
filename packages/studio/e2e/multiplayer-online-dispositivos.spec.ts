@@ -12,6 +12,7 @@ import {
   type Page,
   test,
 } from '@playwright/test'
+import { enterKidsCode } from './fixtures/kids-code-entry'
 import {
   emularRede,
   type PerfilDeRede,
@@ -391,14 +392,7 @@ test('MP-57: a criança no tablet e o convidado no celular, com toque, em duas r
   await semBarreiras(kid.page, 'body', 'o convite no tablet, sem login')
   await cabeNaLargura(kid.page, 'o convite no tablet')
   await kid.page.getByRole('link', { name: 'Entrar com a minha conta' }).tap()
-  await expect(kid.page.getByRole('heading', { name: 'Quem vai entrar?' })).toBeVisible({
-    timeout: 30_000,
-  })
-  await kid.page.getByRole('link', { name: /Eu sou criador\(a\)/ }).tap()
-  await kid.page.getByLabel('Código de acesso').fill(child.code)
-  const enter = kid.page.getByRole('button', { name: 'Entrar', exact: true })
-  await expect(enter).toBeEnabled({ timeout: 30_000 })
-  await enter.tap()
+  await enterKidsCode(kid.page, child.code, 'tap')
   await kid.page.waitForURL(`${child.origin}/sala`, { timeout: 30_000 })
   await expect(invited).toBeVisible({ timeout: 30_000 })
   const ask = kid.page.getByRole('button', { name: 'Pedir para entrar' })
@@ -652,28 +646,13 @@ test('MP-57: a criança no tablet e o convidado no celular, com toque, em duas r
 /** O painel "Jogar junto" do editor da criança no app Kids (a sala que ela abre). */
 const jogarJunto = (page: Page) => page.locator('[data-multiplayer-online][data-variant="child"]')
 
-/**
- * A criança entra no app Kids pela entrada de verdade, com o código de acesso deste aparelho: a
- * escolha "Eu sou criador(a)", o código e "Entrar".
- */
-async function entrarComCodigo(page: Page, codigo: string) {
-  await expect(page.getByRole('heading', { name: 'Quem vai entrar?' })).toBeVisible({
-    timeout: 30_000,
-  })
-  await page.getByRole('link', { name: /Eu sou criador\(a\)/ }).tap()
-  await page.getByLabel('Código de acesso').fill(codigo)
-  const entrar = page.getByRole('button', { name: 'Entrar', exact: true })
-  await expect(entrar).toBeEnabled({ timeout: 30_000 })
-  await entrar.tap()
-}
-
 /** A criança de outra família abre o link do convite, entra com o código dela e pede para entrar. */
 async function criancaPede(pessoa: Pessoa, origem: string, acesso: string, convite: string) {
   const convidada = pessoa.page.getByRole('heading', { name: 'Você recebeu um convite para jogar' })
   await pessoa.page.goto(`${origem}/sala#${convite}`)
   await expect(convidada).toBeVisible({ timeout: 30_000 })
   await pessoa.page.getByRole('link', { name: 'Entrar com a minha conta' }).tap()
-  await entrarComCodigo(pessoa.page, acesso)
+  await enterKidsCode(pessoa.page, acesso, 'tap')
   await pessoa.page.waitForURL(`${origem}/sala`, { timeout: 30_000 })
   await expect(convidada).toBeVisible({ timeout: 30_000 })
   const pedir = pessoa.page.getByRole('button', { name: 'Pedir para entrar' })
@@ -750,7 +729,7 @@ test('MP-57: a criança abre a sala pelo app Kids; quatro jogam, a quinta ouve q
   }
   const anfitria = await abrirAparelho(browser, tabletDeitado, REDE_BOA, 'anfitriã', 57_101)
   await anfitria.page.goto(`${lia.origin}/login?next=%2Festudio`)
-  await entrarComCodigo(anfitria.page, lia.code)
+  await enterKidsCode(anfitria.page, lia.code, 'tap')
   await anfitria.page.waitForURL(`${lia.origin}/estudio`, { timeout: 60_000 })
   // O projeto da criança com o Multiplayer: "Trazer um jogo" da galeria do Estúdio dela.
   let inicio = performance.now()

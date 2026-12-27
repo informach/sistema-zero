@@ -1,8 +1,11 @@
 import { createHash } from 'node:crypto'
-import { EXIT_REASONS, type ExitReason } from '@sistemazero/core/business-metrics'
+import { EXIT_REASONS } from '@sistemazero/core/business-metrics'
 import { ConversationReceiptSchema } from '@sistemazero/core/conversations'
-import { RequestBodyTooLargeError, readJsonBodyWithLimit } from '@sistemazero/core/http'
-import { IdentityUuidSchema } from '@sistemazero/core/identity'
+import {
+  RequestBodyTooLargeError,
+  readJsonBodyWithLimit,
+  readTextBodyWithLimit,
+} from '@sistemazero/core/http'
 import {
   MarkCourseIdeaDoneBodySchema,
   PutCourseNextStepBodySchema,
@@ -22,7 +25,7 @@ import { createMoradaFileRoutes } from './morada-files'
 import { createMoradaBuyRoutes, createMoradaHouseRoutes } from './morada-house'
 import { createMultiplayerRoutes } from './multiplayer'
 import { createMultiplayerGuardianRoomsRoutes } from './multiplayer-guardian-rooms'
-import { createParentChildrenStatsRoute } from './parent-children-stats'
+import { createParentReadRoutes, currentParentProfile, privateParentResponse } from './parent-reads'
 import { createPintaLessonDeliveryRoutes } from './pinta-lesson-delivery'
 import { createPintaLessonModelReadRoute, createPintaLessonReadRoutes } from './pinta-lesson-read'
 import {
@@ -299,6 +302,18 @@ const TeacherReplyBody = z.strictObject({
 const invalidInput = () => NextResponse.json({ error: { code: 'INVALID_INPUT' } }, { status: 400 })
 /** O cancelamento pela conta aceita o motivo da saída, se a família quiser contar. */
 const CancelReasonBody = z.object({ reason: z.enum(EXIT_REASONS).optional() }).strict()
+
+// O proxy pode encaminhar um DELETE sem motivo como stream vazio e sem Content-Length.
+// Aceitar só a ausência de bytes. Se vier um corpo, validar o JSON inteiro e o limite.
+async function cancellationInput(req: Request) {
+  try {
+    const text = await readTextBodyWithLimit(req, 1024, req.signal)
+    return CancelReasonBody.parse(text === '' ? {} : JSON.parse(text))
+  } catch {
+    return null
+  }
+}
+
 /** Pausa mensal da família (proposta Família): lembrete em 30 ou 60 dias, nada mais. */
 const PauseSubscriptionBody = z
   .object({ reminderDays: z.union([z.literal(30), z.literal(60)]) })
@@ -1539,10 +1554,8 @@ export function createShellRoutes(deps: ShellRoutesDeps) {
   // As crianças da família nos dois formatos (a convertida para a guarda nova também).
   const familyLearnerList = createFamilyLearnerList({ session, gateway })
 
-  const childrenStats = createParentChildrenStatsRoute({
-    listProfiles: familyLearnerList,
-    readStats: (ids) => members.getChildrenStats(ids),
-  })
+  const reads = createParentReadRoutes({ session, members, familyLearnerList })
+  const { childrenStats, parentChildUsage } = reads
 
   /**
    * A foto do avatar 3D de cada filho da conta, para o menu da área dos pais (kids), que monta
@@ -1576,10 +1589,7 @@ export function createShellRoutes(deps: ShellRoutesDeps) {
    * `requireParentGateAccountOnly` (sessão de perfil é recusada lá).
    */
   const parentReportPrefs = {
-    GET: async () => {
-      const { status, body } = await members.getParentReportPrefs()
-      return NextResponse.json(body ?? { disabled: false }, { status })
-    },
+    ...reads.parentReportPrefs,
     PUT: async (req: Request) => {
       const readonly = await requireWritableSession()
       if (readonly) return readonly
@@ -1601,14 +1611,9 @@ export function createShellRoutes(deps: ShellRoutesDeps) {
    * o vínculo financeiro não substitui a guarda nem bloqueia um acompanhante autorizado.
    */
   const parentChildControls = {
-    GET: async (req: Request, ctx: { params: Promise<{ id: string }> }) => {
-      const id = await currentParentProfile(req, (await ctx.params).id)
-      if (id instanceof Response) return id
-      const { status, body } = await members.getChildControls(id)
-      return privateParentResponse(body ?? { error: { code: 'SERVICE_UNAVAILABLE' } }, status)
-    },
+    ...reads.parentChildControls,
     PUT: async (req: Request, ctx: { params: Promise<{ id: string }> }) => {
-      const id = await currentParentProfile(req, (await ctx.params).id)
+      const id = await currentParentProfile(session, req, (await ctx.params).id)
       if (id instanceof Response) return id
       if (
         !isSameOriginRequest({
@@ -1648,16 +1653,6 @@ export function createShellRoutes(deps: ShellRoutesDeps) {
     },
   }
 
-  /** Tempo de uso: sessão parental atual; read_progress é resolvido por Members/Auth. */
-  const parentChildUsage = {
-    GET: async (req: Request, ctx: { params: Promise<{ id: string }> }) => {
-      const id = await currentParentProfile(req, (await ctx.params).id)
-      if (id instanceof Response) return id
-      const { status, body } = await members.getChildUsage(id)
-      return privateParentResponse(body ?? { error: { code: 'SERVICE_UNAVAILABLE' } }, status)
-    },
-  }
-
   /**
    * Batimento do tempo de uso da área da criança (lote 4). Não passa pela régua de escrita: não
    * mexe em dado da criança, e o members nem conta a sessão de suporte. Corpo `{ action }`.
@@ -1677,25 +1672,6 @@ export function createShellRoutes(deps: ShellRoutesDeps) {
       const { status, body } = await members.usageHeartbeat(input.action, input.tabId)
       return NextResponse.json(body ?? { error: { code: 'SERVICE_UNAVAILABLE' } }, { status })
     },
-  }
-
-  function privateParentResponse(body: unknown, status: number) {
-    return NextResponse.json(body, { status, headers: { 'cache-control': 'private, no-store' } })
-  }
-  async function currentParentProfile(req: Request, profileInput: string) {
-    const user = await session.getSession()
-    if (!user) return privateParentResponse({ error: { code: 'UNAUTHORIZED' } }, 401)
-    const parent = parentSessionOf(user)
-    if (!parent) return privateParentResponse({ error: { code: 'PARENT_SESSION_REQUIRED' } }, 403)
-    if (!documentMatchesParentSession(req, parent))
-      return privateParentResponse({ error: { code: 'SESSION_CHANGED' } }, 409)
-    const id = IdentityUuidSchema.safeParse(profileInput)
-    return id.success
-      ? id.data
-      : privateParentResponse(
-          { error: { code: 'NOT_FOUND', message: 'Perfil não encontrado.' } },
-          404,
-        )
   }
 
   /**
@@ -1964,19 +1940,9 @@ export function createShellRoutes(deps: ShellRoutesDeps) {
       if (denied) return denied
       const { id } = await ctx.params
       if (!UUID_RE.test(id)) return invalidInput()
-      let reason: ExitReason | undefined
-      if (req.body && req.headers.get('content-length') !== '0') {
-        let input: unknown
-        try {
-          input = await readJsonBodyWithLimit(req, 1024, req.signal)
-        } catch {
-          return invalidInput()
-        }
-        const parsed = CancelReasonBody.safeParse(input)
-        if (!parsed.success) return invalidInput()
-        reason = parsed.data.reason
-      }
-      const { status, body } = await payments.cancelFamilySubscription(id, reason)
+      const input = await cancellationInput(req)
+      if (!input) return invalidInput()
+      const { status, body } = await payments.cancelFamilySubscription(id, input.reason)
       return NextResponse.json(body ?? { ok: status === 200 }, { status })
     },
   }
@@ -2117,20 +2083,9 @@ export function createShellRoutes(deps: ShellRoutesDeps) {
       if (denied) return denied
       const { id } = await ctx.params
       if (!UUID_RE.test(id)) return invalidInput()
-      // O motivo da saída é opcional (melhoria do admin, Lote 12): sem corpo, cancela como sempre.
-      let reason: ExitReason | undefined
-      if (req.body && req.headers.get('content-length') !== '0') {
-        let input: unknown
-        try {
-          input = await readJsonBodyWithLimit(req, 1024, req.signal)
-        } catch {
-          return invalidInput()
-        }
-        const parsed = CancelReasonBody.safeParse(input)
-        if (!parsed.success) return invalidInput()
-        reason = parsed.data.reason
-      }
-      const { status, body } = await payments.cancelMySubscription(id, reason)
+      const input = await cancellationInput(req)
+      if (!input) return invalidInput()
+      const { status, body } = await payments.cancelMySubscription(id, input.reason)
       return NextResponse.json(body ?? { ok: status === 200 }, { status })
     },
   }

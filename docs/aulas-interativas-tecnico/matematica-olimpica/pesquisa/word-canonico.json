@@ -1,13 +1,5 @@
 [
   {
-    "course": "faisca",
-    "book": "apostila",
-    "arquivo": "docs\\aulas-interativas\\faisca\\matematica-olimpica\\materiais\\apostila.docx",
-    "paginasPlanejadas": 26,
-    "rodapeReservadoMm": 26,
-    "receita": "caderno-visual adaptado em OOXML; texto editável e capa ilustrada"
-  },
-  {
     "course": "explorador",
     "book": "cadernos-de-prova",
     "arquivo": "docs\\aulas-interativas\\explorador\\matematica-olimpica\\simulados\\cadernos-de-prova.docx",
@@ -20,14 +12,6 @@
     "book": "correcao-comentada",
     "arquivo": "docs\\aulas-interativas\\explorador\\matematica-olimpica\\simulados\\correcao-comentada.docx",
     "paginasPlanejadas": 33,
-    "rodapeReservadoMm": 26,
-    "receita": "caderno-visual adaptado em OOXML; texto editável e capa ilustrada"
-  },
-  {
-    "course": "construtor",
-    "book": "apostila",
-    "arquivo": "docs\\aulas-interativas\\construtor\\matematica-olimpica\\materiais\\apostila.docx",
-    "paginasPlanejadas": 111,
     "rodapeReservadoMm": 26,
     "receita": "caderno-visual adaptado em OOXML; texto editável e capa ilustrada"
   },
@@ -49,14 +33,6 @@
   },
   {
     "course": "inventor",
-    "book": "apostila",
-    "arquivo": "docs\\aulas-interativas\\inventor\\matematica-olimpica\\materiais\\apostila.docx",
-    "paginasPlanejadas": 135,
-    "rodapeReservadoMm": 26,
-    "receita": "caderno-visual adaptado em OOXML; texto editável e capa ilustrada"
-  },
-  {
-    "course": "inventor",
     "book": "cadernos-de-prova",
     "arquivo": "docs\\aulas-interativas\\inventor\\matematica-olimpica\\simulados\\cadernos-de-prova.docx",
     "paginasPlanejadas": 32,
@@ -68,14 +44,6 @@
     "book": "correcao-comentada",
     "arquivo": "docs\\aulas-interativas\\inventor\\matematica-olimpica\\simulados\\correcao-comentada.docx",
     "paginasPlanejadas": 54,
-    "rodapeReservadoMm": 26,
-    "receita": "caderno-visual adaptado em OOXML; texto editável e capa ilustrada"
-  },
-  {
-    "course": "arquiteto",
-    "book": "apostila",
-    "arquivo": "docs\\aulas-interativas\\arquiteto\\matematica-olimpica\\materiais\\apostila.docx",
-    "paginasPlanejadas": 161,
     "rodapeReservadoMm": 26,
     "receita": "caderno-visual adaptado em OOXML; texto editável e capa ilustrada"
   },
@@ -97,14 +65,6 @@
   },
   {
     "course": "visionario",
-    "book": "apostila",
-    "arquivo": "docs\\aulas-interativas\\visionario\\matematica-olimpica\\materiais\\apostila.docx",
-    "paginasPlanejadas": 197,
-    "rodapeReservadoMm": 26,
-    "receita": "caderno-visual adaptado em OOXML; texto editável e capa ilustrada"
-  },
-  {
-    "course": "visionario",
     "book": "cadernos-de-prova",
     "arquivo": "docs\\aulas-interativas\\visionario\\matematica-olimpica\\simulados\\cadernos-de-prova.docx",
     "paginasPlanejadas": 51,
@@ -116,14 +76,6 @@
     "book": "correcao-comentada",
     "arquivo": "docs\\aulas-interativas\\visionario\\matematica-olimpica\\simulados\\correcao-comentada.docx",
     "paginasPlanejadas": 87,
-    "rodapeReservadoMm": 26,
-    "receita": "caderno-visual adaptado em OOXML; texto editável e capa ilustrada"
-  },
-  {
-    "course": "realizador",
-    "book": "apostila",
-    "arquivo": "docs\\aulas-interativas\\realizador\\matematica-olimpica\\materiais\\apostila.docx",
-    "paginasPlanejadas": 294,
     "rodapeReservadoMm": 26,
     "receita": "caderno-visual adaptado em OOXML; texto editável e capa ilustrada"
   }

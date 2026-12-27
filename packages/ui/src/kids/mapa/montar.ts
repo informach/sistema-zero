@@ -276,8 +276,9 @@ export function montarMapa(pedido: PedidoDoMapa): MapaMontado {
           pontos.push({ x: meio, y: alto + 26 + P / 2, numero: Number.POSITIVE_INFINITY })
           ondeFim = { x: meio, y: alto + 26, largura: 210, agora: agora === 'fim' && !fim.feito }
           if (agora === 'fim') {
-            const lado = zappy * 1.05
-            ondeZappy = { x: meio + P / 2 + 14, y: alto + 26 + P - lado, lado }
+            const x = meio + P / 2 + 14
+            const lado = Math.min(zappy * 1.05, Math.max(0, W - x - 8))
+            ondeZappy = { x, y: alto + 26 + P - lado, lado }
           }
         }
         base = Math.max(base, alto + h + 40)
@@ -291,12 +292,14 @@ export function montarMapa(pedido: PedidoDoMapa): MapaMontado {
         const xDoMarco = cx - w / 2 + 66
         terra += ilha(cx, alto + 43, w, 86, cor, indice)
         arte += desenhoDoLugar(item, xDoMarco, alto + 66, 0.66)
+        const centroDaPlaca = cx + 46
         placas.push({
           lugar: indice,
-          x: cx + 46,
+          x: centroDaPlaca,
           y: alto + 41,
           noMeio: true,
-          larguraMaxima: 236,
+          // A placa inclui a seta e fica centrada à direita do desenho.
+          larguraMaxima: Math.min(236, 2 * (W - centroDaPlaca - 8)),
           pequena: true,
           abre: true,
         })

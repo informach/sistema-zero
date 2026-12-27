@@ -13,7 +13,7 @@ import { areaDaTrilha } from '@/lib/aprender'
 import { type AulaDoCurso, contaDeAulas } from '@/lib/curso'
 import type { ParteDaAula } from '@/lib/partes-da-aula'
 import type { StudyCourseDetailView } from '@/lib/types'
-import { capaDoCurso } from './capa'
+import { arteDoCurso, capaDoCurso } from './capa'
 import { palavraDaVolta } from './volta'
 
 /** Onde a pessoa está no curso, com o único botão amarelo da página. */
@@ -38,17 +38,21 @@ export function DestaqueDoCurso({
 }) {
   const crianca = !desde(faixa, 'construtor')
   const { completedLessons: feitas, totalLessons: total } = course.progress
-  const sobre = !agora
-    ? 'Você terminou este curso!'
-    : crianca
-      ? comecou
-        ? 'Você parou bem aqui!'
-        : 'Vamos começar?'
-      : null
+  const sobre =
+    faixa === 'faisca' && agora
+      ? null
+      : !agora
+        ? 'Você terminou este curso!'
+        : crianca
+          ? comecou
+            ? 'Você parou bem aqui!'
+            : 'Vamos começar?'
+          : null
   const titulo = course.subtitle ?? agora?.titulo ?? course.title
   const partesFeitas = partes.filter((parte) => parte.estado === 'feito').length
   return (
     <Destaque
+      lugar="curso"
       id="curso-agora"
       cor="verde"
       pose={sobre ? (agora ? 'happy' : 'celebrating') : undefined}
@@ -60,7 +64,7 @@ export function DestaqueDoCurso({
         </Selo>
       }
       titulo={titulo}
-      arte={capaDoCurso(course.coverImageUrl)}
+      arte={capaDoCurso(arteDoCurso(faixa, areaSlug, course.coverImageUrl))}
       acoes={
         agora ? (
           <Botao
@@ -86,7 +90,7 @@ export function DestaqueDoCurso({
         )
       }
     >
-      {faixa === 'faisca' ? null : agora && faixa === 'explorador' ? (
+      {faixa === 'faisca' || (!comecou && agora) ? null : agora && faixa === 'explorador' ? (
         <>
           <p>
             <b>

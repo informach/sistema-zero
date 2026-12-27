@@ -15,8 +15,18 @@ import {
   CreatorPresentationActionsProvider,
   CreatorPresentationProvider,
 } from '@sistemazero/ui/creator-presentation'
+import { CreatorPresentationControls } from '@sistemazero/ui/creator-presentation-controls'
+import { AltoDaGaleria, VoltarDaPlataforma } from '@sistemazero/ui/kids/galeria'
 import { useRouter } from 'next/navigation'
-import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react'
+import {
+  type ReactNode,
+  useCallback,
+  useEffect,
+  useLayoutEffect,
+  useMemo,
+  useRef,
+  useState,
+} from 'react'
 import { enderecoDoPro } from '../../lib/arquipelago-pro-mensagem'
 import { concluirStudio } from '../../lib/arquipelago-studio'
 import {
@@ -839,6 +849,41 @@ export function StudioFullClient({
     [hostChrome, askHelp, syncing],
   )
 
+  // Um link direto também precisa da volta para Criar e dos apoios da galeria.
+  const faixaDaGaleria =
+    audience === 'kids' && !frame && !embeddedInArquipelago ? creatorBand : null
+  const naGaleria = (aviso: ReactNode) =>
+    faixaDaGaleria ? (
+      <CreatorPresentationProvider value={pedagogicalPresentation ?? null}>
+        <CreatorPresentationActionsProvider value={presentationControls ?? null}>
+          <ExploradorHostDaFerramenta
+            viewerId={viewerId}
+            enabled
+            voice={voiceInputEnabled}
+            context="Estúdio: o nome do meu jogo"
+          >
+            <div
+              className="kz-galeria kz-galeria--aviso"
+              data-ferramenta="estudio"
+              data-band={faixaDaGaleria}
+            >
+              <AltoDaGaleria
+                ferramenta="estudio"
+                faixa={faixaDaGaleria}
+                semPlaca={faixaDaGaleria === 'faisca'}
+                titulo={faixaDaGaleria === 'faisca' ? 'Criar' : undefined}
+                voltar={<VoltarDaPlataforma alto={hostChrome} />}
+                apoios={<CreatorPresentationControls so="apoios" />}
+              />
+              {aviso}
+            </div>
+          </ExploradorHostDaFerramenta>
+        </CreatorPresentationActionsProvider>
+      </CreatorPresentationProvider>
+    ) : (
+      aviso
+    )
+
   // O editor PREENCHE o espaço disponível: `flex-1` dentro do <main> do MainContainer
   // (no /estudio o main é `flex flex-col` de largura+altura totais). `min-h-[34rem]`
   // mantém a usabilidade em telas baixas (a página rola se não couber — quem
@@ -870,19 +915,25 @@ export function StudioFullClient({
       ) : taskHandoff && !canOpenPensaMission(taskHandoff) ? (
         // A missão é de outra pessoa da equipe (ou a conta não tem o Estúdio): sem guia, sem
         // concluir, e com o caminho de volta ao plano.
-        <MissaoDeOutraPessoa
-          motivo={taskHandoff.availability.message}
-          aoVoltar={() => router.push(enderecoDoPlano(taskHandoff.project.id))}
-        />
+        naGaleria(
+          <MissaoDeOutraPessoa
+            ocupada={taskHandoff.availability.reason === 'claimed'}
+            motivo={taskHandoff.availability.message}
+            aoVoltar={() => router.push(enderecoDoPlano(taskHandoff.project.id))}
+          />,
+        )
       ) : missingTaskProject ? (
-        <JogoEmOutroAparelho
-          aoBuscar={() => void restoreMissingTaskProject()}
-          aoVoltar={() => window.location.assign(enderecoDoPlano())}
-        />
+        naGaleria(
+          <JogoEmOutroAparelho
+            faisca={faixaDaGaleria === 'faisca'}
+            aoBuscar={() => void restoreMissingTaskProject()}
+            aoVoltar={() => window.location.assign(enderecoDoPlano())}
+          />,
+        )
       ) : loadError ? (
         <FerramentaNaoAbriu ferramenta="estudio" tentarDeNovo={() => void loadStudio()} />
       ) : openingProject === 'error' ? (
-        <JogoNaoAbriu motivo={openingError} planoId={openingPlanId} />
+        naGaleria(<JogoNaoAbriu motivo={openingError} planoId={openingPlanId} />)
       ) : openingProject === 'loading' ? (
         <EmbeddedAppLoadingBody label="Abrindo seu jogo…" ferramenta="estudio" />
       ) : // Espera do guia da tarefa (deep link do Pensa) e espera do pacote viram

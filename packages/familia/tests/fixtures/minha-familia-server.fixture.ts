@@ -175,19 +175,17 @@ mock.module('@/server/shell-context', () => ({
     },
   },
 }))
-mock.module('@/server/shell', () => ({
-  shell: {
-    routes: {
-      childrenStats: {
-        GET: rota('stats', () => ({
-          children: [dashboard(THEO, 3), dashboard(LIA, 1), dashboard(LUA, 2), dashboard(NINA, 0)],
-        })),
-      },
-      parentChildControls: {
-        GET: rota('controls', (id) => ({
-          controls: { dailyLimitMinutes: id === THEO ? 90 : null },
-        })),
-      },
+mock.module('@/server/parent-reads', () => ({
+  parentReads: {
+    childrenStats: {
+      GET: rota('stats', () => ({
+        children: [dashboard(THEO, 3), dashboard(LIA, 1), dashboard(LUA, 2), dashboard(NINA, 0)],
+      })),
+    },
+    parentChildControls: {
+      GET: rota('controls', (id) => ({
+        controls: { dailyLimitMinutes: id === THEO ? 90 : null },
+      })),
     },
   },
 }))

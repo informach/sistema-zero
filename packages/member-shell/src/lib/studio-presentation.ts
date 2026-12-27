@@ -14,7 +14,7 @@ import type { StudioTier } from './studio-tier'
  * Hosts anteriores e a equipe mantêm a apresentação existente. Python tem seu próprio contrato.
  */
 export function studioPresentationForTier(
-  tier: StudioTier,
+  tier: Pick<StudioTier, 'presentationPolicy' | 'allowedExtensions'>,
   preference?: CreatorToolPreference | null,
   projectRequiredExtensionIds?: readonly string[],
 ): CreatorPresentationResolution | undefined {

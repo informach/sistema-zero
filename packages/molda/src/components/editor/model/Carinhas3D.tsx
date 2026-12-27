@@ -1,8 +1,15 @@
 import { type CharacterFace, type Expression, newFace } from '@sistemazero/core/character-face'
-import { FaceChoices, FaceOptions, type Tab } from '@sistemazero/ui/character-face'
+import {
+  FaceActions,
+  FaceChoices,
+  FaceOptions,
+  FaceSaveError,
+  type Tab,
+} from '@sistemazero/ui/character-face'
 import { useCreatorPresentation } from '@sistemazero/ui/creator-presentation'
+import { Botao, usePecasDoKids } from '@sistemazero/ui/kids'
 import { Dizer } from '@sistemazero/ui/kids/galeria'
-import { Check, Expand, Maximize2, Move, Rotate3D, RotateCw, Smile, Trash2 } from 'lucide-react'
+import { Box, Expand, Maximize2, Move, Rotate3D, RotateCw, Smile } from 'lucide-react'
 import { type PointerEvent, type ReactNode, useEffect, useRef, useState } from 'react'
 import {
   bakeFace,
@@ -16,6 +23,8 @@ import { indexSceneNodes } from '../../../scene/graph'
 import type { FaceStudio } from '../../../viewport/faceStudio'
 import { useOptionalMoldaApp } from '../../appContext'
 import { Dialog } from '../../ui/Dialog'
+import { FaiscaPieceDrawing } from '../scene/faisca/FaiscaIcons'
+import { EXPLORADOR_PIECES, faiscaPieceOf, faiscaSwatchOf } from '../scene/faisca/faiscaScene'
 import { useMoldaFaixaNaAulaValue } from '../scene/faisca/faixaNaAula'
 
 type Piece = Extract<ModelSceneNode, { kind: 'mesh' }>
@@ -32,6 +41,7 @@ export function useCarinhas3D({
   run: (command: (s: MoldaSceneDocument) => MoldaSceneDocument) => unknown
   disabled?: boolean
 }): { abrir: () => void; pode: boolean; janela: ReactNode } {
+  const kids = usePecasDoKids()
   const [choice, open] = useState<string | null>(null)
   const flags = evaluateSceneNodeFlags(indexSceneNodes(model.nodes))
   const pieces = model.nodes.filter(
@@ -67,14 +77,28 @@ export function useCarinhas3D({
           }
         />
       ) : (
-        <Dialog open title="Onde vai a carinha?" onClose={close}>
-          <div className="mld-face-pieces">
+        <Dialog open wide={kids} title="Onde vai a carinha?" onClose={close}>
+          {kids && (
+            <p className="mld-face-hint">
+              Toque na peça que vai ganhar o rosto.
+              <Dizer frases={['Onde vai a carinha?', 'Toque na peça que vai ganhar o rosto.']} />
+            </p>
+          )}
+          <div className="mld-face-pieces" data-kids={kids || undefined}>
             {pieces.map((n) => (
               <button type="button" key={n.id} onClick={() => open(n.id)}>
+                {kids && <PieceIcon model={model} id={n.id} />}
                 {n.name}
               </button>
             ))}
           </div>
+          {kids && (
+            <div className="mld-face-cancel">
+              <Botao papel="outro" onClick={close}>
+                Agora não
+              </Botao>
+            </div>
+          )}
         </Dialog>
       ),
   }
@@ -114,6 +138,7 @@ function Carinhas3D({
 }) {
   const app = useOptionalMoldaApp()
   const aula = useMoldaFaixaNaAulaValue()
+  const kids = usePecasDoKids()
   const band = useCreatorPresentation()?.band
   const young = band === 'faisca' || band === 'explorador'
   const canvas = useRef<HTMLCanvasElement>(null)
@@ -154,16 +179,17 @@ function Carinhas3D({
     if (ready) studio.current?.preview(anchor ? { ...anchor, carinha: face } : null, emotion, guide)
   }, [ready, anchor, face, emotion, guide])
   const [busy, working] = useState(false)
-  const [failed, saveError] = useState(false)
+  const [failed, saveError] = useState<'save' | 'remove' | null>(null)
   async function save(remove = false) {
     if (busy || (!remove && !anchor)) return
+    saveError(null)
     working(true)
     try {
       commit(remove ? undefined : await bakeFace({ ...anchor!, carinha: face }))
       close()
     } catch {
       working(false)
-      saveError(true)
+      saveError(remove ? 'remove' : 'save')
     }
   }
   function position(e: PointerEvent<HTMLCanvasElement>) {
@@ -197,7 +223,7 @@ function Carinhas3D({
           : hint
   return (
     <Dialog open wide onClose={close} title="Carinhas" spacious>
-      <div className="pin-faces mld-faces" data-band={band}>
+      <div className="pin-faces mld-faces" data-band={band} data-kids={kids || undefined}>
         <div className="pf-body">
           <section className="pf-preview" aria-label="Prévia da peça">
             <div className="mld-face-view">
@@ -247,7 +273,7 @@ function Carinhas3D({
             </div>
             <div className="pf-tools">
               <label>
-                <Maximize2 size={17} />
+                {kids ? <span>Tamanho</span> : <Maximize2 size={17} />}
                 <input
                   name="tamanho"
                   type="range"
@@ -260,7 +286,7 @@ function Carinhas3D({
                 {!young && <output>{Math.round(face.size * 100)}%</output>}
               </label>
               <label>
-                <RotateCw size={17} />
+                {kids ? <span>Inclinar</span> : <RotateCw size={17} />}
                 <input
                   name="angulo"
                   type="range"
@@ -285,33 +311,41 @@ function Carinhas3D({
             hint={title}
           />
         </div>
-        <footer>
+        <FaceActions
+          band={band}
+          remove={node.expressionFace ? () => save(true) : undefined}
+          close={close}
+          save={() => save()}
+          disabled={busy || !anchor || !ready}
+        >
           {young &&
             (app ? (
               <Dizer frases={[title]} rotulo="Ouvir" />
             ) : (
               aula.listen?.({ textos: [title], rotulo: 'Ouvir' })
             ))}
-          {node.expressionFace && (
-            <button type="button" aria-label="Tirar carinha" onClick={() => save(true)}>
-              <Trash2 size={17} />
-              Tirar
-            </button>
-          )}
-          <button type="button" onClick={close}>
-            Agora não
-          </button>
-          <button
-            type="button"
-            className="pf-save"
-            disabled={busy || !anchor || !ready}
-            onClick={() => save()}
-          >
-            <Check size={20} />
-            Pronto
-          </button>
-        </footer>
+        </FaceActions>
+        {kids && failed && (
+          <FaceSaveError
+            band={band}
+            dismiss={() => saveError(null)}
+            retry={() => save(failed === 'remove')}
+          />
+        )}
       </div>
     </Dialog>
+  )
+}
+
+function PieceIcon({ model, id }: { model: MoldaSceneDocument; id: string }) {
+  const shape = faiscaPieceOf(model, id, EXPLORADOR_PIECES)
+  return (
+    <span
+      aria-hidden
+      className="mld-face-shape"
+      style={{ color: faiscaSwatchOf(model, id) ?? 'var(--kz-azul)' }}
+    >
+      {shape ? <FaiscaPieceDrawing piece={shape} size={76} /> : <Box size={56} />}
+    </span>
   )
 }

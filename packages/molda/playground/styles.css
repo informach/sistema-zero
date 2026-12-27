@@ -14,7 +14,6 @@
    comunidade aqui, a moldura usa as reservas do canvas que a própria `tool-chrome.css` traz. */
 @import "../../ui/src/styles/system-familia.css";
 /* As peças da Faísca (`fx-*`): a galeria "Meus modelos" da Faísca as usa, como o Kids. */
-@import "../../ui/src/styles/faixa-faisca.css";
 @import "../../ui/src/kids/regua.css";
 @import "../../ui/src/kids/pecas.css";
 @import "../src/styles/molda.css";

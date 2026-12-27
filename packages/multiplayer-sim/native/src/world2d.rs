@@ -6,6 +6,7 @@ use super::{
     model::{Data, Handle},
     program::Program,
     rules::Contacts,
+    tiles2d::{Aabb, TileBody},
 };
 use rapier2d::prelude::*;
 use serde::{Deserialize, Serialize};
@@ -18,6 +19,14 @@ pub struct World2D {
     pub entities: BTreeMap<u32, RigidBodyHandle>,
     pub contacts: BTreeSet<(Handle, Handle)>,
     pub grounded: BTreeSet<Handle>,
+    /// Corpos de peças (`tile-platformer`, `tiles2d.rs`): a pose deles é decidida aqui, em f64.
+    pub tiles: BTreeMap<u32, TileBody>,
+    /// As caixas sólidas paradas (corpos estáticos não-sensores), refeitas a cada `sync`.
+    #[serde(skip)]
+    solids: Vec<Aabb>,
+    /// As caixas cinemáticas não-sensoras (a plataforma), relativas à pose do corpo no `sync`.
+    #[serde(skip)]
+    movers: Vec<(RigidBodyHandle, Aabb)>,
 }
 
 impl World2D {
@@ -32,12 +41,67 @@ impl World2D {
             entities: BTreeMap::new(),
             contacts: BTreeSet::new(),
             grounded: BTreeSet::new(),
+            tiles: BTreeMap::new(),
+            solids: Vec::new(),
+            movers: Vec::new(),
         }
     }
 
+    fn translation(&self, handle: RigidBodyHandle) -> Option<[f64; 2]> {
+        let p = self.physics.bodies.get(handle)?.translation();
+        Some([p.x as f64, p.y as f64])
+    }
     pub fn advance(&mut self) {
         for _ in 0..limits::PHYSICS_SUBSTEPS {
+            // A ordem da campanha: o herói anda e bate nas peças, depois o cenário anda e leva
+            // quem está em cima dele.
+            let mut riders = Vec::new();
+            if !self.tiles.is_empty() {
+                let movers = self
+                    .movers
+                    .iter()
+                    .map(|(h, local)| local.moved(self.translation(*h).unwrap_or([0.0, 0.0])))
+                    .collect::<Vec<_>>();
+                for (id, tile) in self.tiles.iter_mut() {
+                    if let Some(index) = tile.step(&self.solids, &movers) {
+                        riders.push((*id, self.movers[index].0));
+                    }
+                    if let Some(body) = self
+                        .entities
+                        .get(id)
+                        .and_then(|h| self.physics.bodies.get_mut(*h))
+                    {
+                        body.set_translation(
+                            Vector::new(tile.position[0] as f32, tile.position[1] as f32),
+                            true,
+                        );
+                    }
+                }
+            }
+            let before = riders
+                .iter()
+                .map(|(_, h)| self.translation(*h))
+                .collect::<Vec<_>>();
             self.physics.step();
+            for ((id, mover), before) in riders.iter().zip(before) {
+                let (Some(before), Some(after)) = (before, self.translation(*mover)) else {
+                    continue;
+                };
+                if let Some(tile) = self.tiles.get_mut(id) {
+                    tile.position[0] += after[0] - before[0];
+                    tile.position[1] += after[1] - before[1];
+                    if let Some(body) = self
+                        .entities
+                        .get(id)
+                        .and_then(|h| self.physics.bodies.get_mut(*h))
+                    {
+                        body.set_translation(
+                            Vector::new(tile.position[0] as f32, tile.position[1] as f32),
+                            true,
+                        );
+                    }
+                }
+            }
         }
         self.refresh_contacts();
     }
@@ -78,6 +142,14 @@ impl World2D {
                 }
             }
         }
+        // O chão de um corpo de peças é o do resolvedor dele (com o coiote da campanha), não a
+        // normal de um contato do Rapier.
+        for tile in self.tiles.values() {
+            grounded.remove(&tile.handle);
+            if tile.jump_ready() {
+                grounded.insert(tile.handle);
+            }
+        }
         self.contacts = contacts;
         self.grounded = grounded;
     }
@@ -106,13 +178,28 @@ impl World2D {
             );
             self.entities.remove(&id);
         }
+        self.tiles
+            .retain(|id, tile| data.entity(*id).is_some_and(|e| e.handle == tile.handle));
+        self.solids.clear();
+        self.movers.clear();
+        // Só as regras com corpo de peças pagam a conta das caixas.
+        let tile_rules = program
+            .rules
+            .entities
+            .iter()
+            .any(|d| d.controller == b::EntityDefinitionController::TilePlatformer);
         for e in data.slots.iter().filter_map(|s| s.entity.as_ref()) {
             let d = program.definition(&e.definition)?;
             if d.body_kind == b::EntityDefinitionBodyKind::None {
                 continue;
             }
+            let tile = d.controller == b::EntityDefinitionController::TilePlatformer;
             let position = Vector::new(e.position[0] as f32, e.position[1] as f32);
-            let velocity = Vector::new(e.velocity[0] as f32, e.velocity[1] as f32);
+            let velocity = if tile {
+                Vector::new(0.0, 0.0)
+            } else {
+                Vector::new(e.velocity[0] as f32, e.velocity[1] as f32)
+            };
             if let Some(handle) = self.entities.get(&e.handle.id) {
                 let body = self.physics.bodies.get_mut(*handle).ok_or(Error::Invalid)?;
                 body.set_translation(position, true);
@@ -132,6 +219,11 @@ impl World2D {
                 )?;
                 let body = match d.body_kind {
                     b::EntityDefinitionBodyKind::Static => RigidBodyBuilder::fixed(),
+                    // O corpo de peças anda pelo resolvedor (`tiles2d.rs`); o Rapier só o leva
+                    // à pose de cada passo, para os sensores e os contatos.
+                    b::EntityDefinitionBodyKind::Kinematic if tile => {
+                        RigidBodyBuilder::kinematic_position_based()
+                    }
                     b::EntityDefinitionBodyKind::Kinematic => {
                         RigidBodyBuilder::kinematic_velocity_based()
                     }
@@ -143,7 +235,11 @@ impl World2D {
                     .translation(position)
                     .rotation(angle)
                     .linvel(velocity)
-                    .gravity_scale(d.physics.gravity_scale as f32)
+                    .gravity_scale(if tile {
+                        0.0
+                    } else {
+                        d.physics.gravity_scale as f32
+                    })
                     .linear_damping(d.physics.linear_damping as f32)
                     .angular_damping(d.physics.angular_damping as f32)
                     .ccd_enabled(true)
@@ -152,6 +248,7 @@ impl World2D {
                     d.controller,
                     b::EntityDefinitionController::Platformer
                         | b::EntityDefinitionController::TopDown
+                        | b::EntityDefinitionController::TilePlatformer
                 ) {
                     body.lock_rotations()
                 } else {
@@ -174,6 +271,13 @@ impl World2D {
                             .sensor(d.physics.sensor)
                             .friction(d.physics.friction as f32)
                             .restitution(d.physics.restitution as f32);
+                    // Cinemático contra estático e contra cinemático: sem isto o Rapier não mede o
+                    // corpo de peças nos sensores (moeda, saída, espinhos) nem na plataforma.
+                    let collider = if tile {
+                        collider.active_collision_types(ActiveCollisionTypes::all())
+                    } else {
+                        collider
+                    };
                     self.physics.colliders.insert_with_parent(
                         collider,
                         handle,
@@ -182,13 +286,52 @@ impl World2D {
                 }
                 self.entities.insert(e.handle.id, handle);
             }
+            if tile {
+                let box_half = tile_half(program, d)?;
+                let state = self.tiles.entry(e.handle.id).or_insert(TileBody {
+                    handle: e.handle,
+                    position: [0.0, 0.0],
+                    velocity: [0.0, 0.0],
+                    half: box_half,
+                    gravity: 0.0,
+                    fall: 0.0,
+                    on_ground: false,
+                    coyote: 0.0,
+                });
+                state.position = [e.position[0], e.position[1]];
+                state.velocity = [e.velocity[0], e.velocity[1]];
+                state.half = box_half;
+                state.gravity = super::tiles2d::GRAVITY * d.physics.gravity_scale;
+                state.fall = d.physics.max_speed;
+            } else if tile_rules
+                && !d.physics.sensor
+                && matches!(
+                    d.body_kind,
+                    b::EntityDefinitionBodyKind::Static | b::EntityDefinitionBodyKind::Kinematic
+                )
+            {
+                let handle = *self.entities.get(&e.handle.id).ok_or(Error::Invalid)?;
+                for attachment in &d.colliders {
+                    let Some(local) = box_bounds(program, e, attachment)? else {
+                        continue;
+                    };
+                    if d.body_kind == b::EntityDefinitionBodyKind::Static {
+                        self.solids.push(local.moved([e.position[0], e.position[1]]));
+                    } else {
+                        self.movers.push((handle, local));
+                    }
+                }
+            }
         }
         Ok(())
     }
     pub fn read(&mut self, program: &Program, data: &mut Data) -> Result<()> {
         for slot in &mut data.slots {
             if let Some(e) = &mut slot.entity {
-                if let Some(handle) = self.entities.get(&e.handle.id) {
+                if let Some(tile) = self.tiles.get(&e.handle.id) {
+                    e.position = [tile.position[0], tile.position[1], 0.0];
+                    e.velocity = [tile.velocity[0], tile.velocity[1], 0.0];
+                } else if let Some(handle) = self.entities.get(&e.handle.id) {
                     let body = self.physics.bodies.get_mut(*handle).ok_or(Error::Invalid)?;
                     let d = program.definition(&e.definition)?;
                     let mut velocity = body.linvel();
@@ -233,6 +376,17 @@ impl World2D {
             })
             .count();
         ensure(expected == self.entities.len())?;
+        for (id, tile) in &self.tiles {
+            let e = data.entity(*id).ok_or(Error::Invalid)?;
+            ensure(
+                e.handle == tile.handle
+                    && self.entities.contains_key(id)
+                    && program.definition(&e.definition)?.controller
+                        == b::EntityDefinitionController::TilePlatformer
+                    && tile.position.iter().chain(&tile.velocity).all(|v| v.is_finite())
+                    && tile.coyote.is_finite(),
+            )?;
+        }
         for (id, handle) in &self.entities {
             let e = data.entity(*id).ok_or(Error::Invalid)?;
             let body = self.physics.bodies.get(*handle).ok_or(Error::Invalid)?;
@@ -244,6 +398,42 @@ impl World2D {
         }
         Ok(())
     }
+}
+/// A caixa (meia largura, meia altura) do corpo de peças: um colisor de caixa no centro, sem giro
+/// (`Program::validate` recusa o resto).
+fn tile_half(program: &Program, d: &b::EntityDefinition) -> Result<[f64; 2]> {
+    let attachment = d.colliders.first().ok_or(Error::Invalid)?;
+    match program.asset(&attachment.asset_id)? {
+        b::CollisionAsset::BoxCollisionAsset(v) => Ok([v.half_extents[0], v.half_extents[1]]),
+        _ => Err(Error::Invalid),
+    }
+}
+/// A caixa alinhada aos eixos de um colisor de caixa, relativa à posição da entidade. Outras formas
+/// não são caixas (`Program::validate` só as deixa onde nenhum corpo de peças as encontra).
+fn box_bounds(
+    program: &Program,
+    e: &super::model::Entity,
+    attachment: &b::ColliderAttachment,
+) -> Result<Option<Aabb>> {
+    let b::CollisionAsset::BoxCollisionAsset(v) = program.asset(&attachment.asset_id)? else {
+        return Ok(None);
+    };
+    let body = 2.0 * libm::atan2(e.rotation[2], e.rotation[3]);
+    let own = 2.0 * libm::atan2(attachment.rotation[2], attachment.rotation[3]);
+    let (sin, cos) = (libm::sin(body), libm::cos(body));
+    let center = [
+        cos * attachment.position[0] - sin * attachment.position[1],
+        sin * attachment.position[0] + cos * attachment.position[1],
+    ];
+    let (s, c) = (libm::sin(body + own).abs(), libm::cos(body + own).abs());
+    let half = [
+        c * v.half_extents[0] + s * v.half_extents[1],
+        s * v.half_extents[0] + c * v.half_extents[1],
+    ];
+    Ok(Some(Aabb {
+        min: [center[0] - half[0], center[1] - half[1]],
+        max: [center[0] + half[0], center[1] + half[1]],
+    }))
 }
 impl Contacts for World2D {
     fn touching(&self, a: Handle, b: Handle) -> bool {

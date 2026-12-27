@@ -4,6 +4,7 @@ import { MORADA_CATALOG } from '@sistemazero/core/morada'
 import {
   coresQueMudam,
   fraseDoQuarto,
+  lugarDaPeca,
   nomeDaParte,
   nomeDaPeca,
 } from '../src/components/cosmetics/room/quarto-textos'
@@ -60,6 +61,14 @@ describe('Meu personagem', () => {
 })
 
 describe('Meu quarto', () => {
+  test('a indicação da superfície é curta e preserva nomes desconhecidos', () => {
+    expect(lugarDaPeca('Mesa de centro com prateleira (madeira e branca)')).toBe(
+      'Está em cima da mesa.',
+    )
+    expect(lugarDaPeca('Baú')).toBe('Está em cima do baú.')
+    expect(lugarDaPeca('Estante')).toBe('Está em cima da estante.')
+    expect(lugarDaPeca('Caixa de estrelas')).toBe('Está em cima de caixa de estrelas.')
+  })
   test('o motivo do editor vira a frase da faixa', () => {
     expect(fraseDoQuarto('Ocupa o lugar de cama.')).toBe('Aqui não cabe. No lugar já tem: cama.')
     expect(fraseDoQuarto('Encosta em mesa.')).toBe('Aqui não cabe. No lugar já tem: mesa.')

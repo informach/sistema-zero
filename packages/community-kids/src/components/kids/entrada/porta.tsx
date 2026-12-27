@@ -40,31 +40,23 @@ export function PortaDoKids({
   )
 }
 
-/** "Quem vai entrar?" e "Quem vai criar hoje?": a pergunta, com o Ouvir, e um cartão por escolha. */
+/** Uma pergunta com áudio e um cartão por perfil do aparelho. */
 export function QuemEEsse({
   id,
   titulo,
-  frase,
   ouvir,
-  dois = false,
   cartoes,
   children,
 }: {
   id: string
   titulo: string
-  frase?: string
   ouvir: readonly string[]
-  /** Só dois cartões, largos; no celular viram linhas. */
-  dois?: boolean
   /** Um `<li>` por escolha. */
   cartoes: ReactNode
   children?: ReactNode
 }) {
   return (
-    <section
-      aria-labelledby={id}
-      className={cn('kz-entrada__quem', dois && 'kz-entrada__quem--dois')}
-    >
+    <section aria-labelledby={id} className="kz-entrada__quem">
       <header className="kz-entrada__pergunta">
         <div>
           <h1 id={id} className="kz-titulo">
@@ -72,7 +64,6 @@ export function QuemEEsse({
           </h1>
           <ZappyOuvirButton textos={ouvir} compacto />
         </div>
-        {frase ? <p className="kz-texto">{frase}</p> : null}
       </header>
       <ul>{cartoes}</ul>
       {children}
@@ -195,22 +186,32 @@ export function ChamarDaEntrada({ cheio }: { cheio?: boolean }) {
   )
 }
 
-/** Os dois links do pé: voltar e a ajuda, em letra clara sobre o fundo escuro. */
+/** Rodapé da entrada. Na primeira tela, o link do Família ocupa o lugar da volta. */
 export function PeDaPorta({
   voltar = '/login',
   ajuda = 'Preciso de ajuda',
+  familia,
+  antes,
 }: {
   /** `null` na primeira tela, que não tem para onde voltar. */
   voltar?: string | null
   ajuda?: string
+  familia?: string
+  antes?: ReactNode
 }) {
   return (
     <nav aria-label="Entrada" className="kz-entrada__pe">
+      {antes}
       {voltar ? (
         <Link href={voltar}>
           <Desenho icone={ArrowLeft} traco={3} />
           Voltar
         </Link>
+      ) : null}
+      {familia ? (
+        <a className="kz-entrada__familia" href={familia}>
+          Sou responsável · Ir para o Família
+        </a>
       ) : null}
       <Link href="/ajuda/entrar">{ajuda}</Link>
     </nav>

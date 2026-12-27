@@ -4,7 +4,7 @@ import type {
   ActivityInteractionView,
   ActivityPlayerView,
 } from '@sistemazero/core/activity-attempts'
-import { isFaiscaGameAnswered } from '@sistemazero/core/activity-games'
+import { faiscaGameHasCheckButton, isFaiscaGameAnswered } from '@sistemazero/core/activity-games'
 import {
   ACTIVITY_CHECKED_MAX,
   type ActivityInteractionState,
@@ -14,7 +14,7 @@ import {
 import { isActivityLabAnswered } from '@sistemazero/core/activity-labs'
 import { isActivityPiecesAnswered } from '@sistemazero/core/activity-pieces'
 import { Folha, Frases, Palco } from '@sistemazero/ui/kids/jogo'
-import { ArrowRight, Save } from 'lucide-react'
+import { Save } from 'lucide-react'
 import { lazy, type Ref, Suspense, useEffect, useImperativeHandle, useRef, useState } from 'react'
 import { EsperaDaFaixa } from '../estados/estados-da-faixa'
 import { Botao, BotaoComFigura, Caixinha, Campo } from '../kids'
@@ -27,6 +27,7 @@ import { type MolduraDaAtividade, type RespostaFalada, TelaDaAtividade } from '.
 import {
   AvisoDoJogo,
   ComUmAdulto,
+  ConflitoDoJogo,
   type FaiscaGameChrome,
   IrParaOMapa,
 } from './games/faisca-game-chrome'
@@ -346,6 +347,13 @@ export function ActivityInteractiveWorkspace({
   }
 
   if (interaction.kind === 'faisca_game' && state.kind === 'faisca_game' && tela) {
+    // No Explorador, uma falha do serviço mantém a ação de conferir. Sem rede ou nos
+    // jogos que respondem ao toque, a criança precisa do botão de tentar novamente.
+    const reconferir =
+      game?.faixa === 'explorador' &&
+      falha?.qual === 'naoGuardou' &&
+      falha.repetir === 'submit' &&
+      faiscaGameHasCheckButton(interaction.config)
     const repetir = () =>
       void (falha?.repetir === 'save' ? record('save') : record('submit', state))
     return (
@@ -385,29 +393,23 @@ export function ActivityInteractiveWorkspace({
           tela={{
             ...tela,
             conferindo,
-            falha: falha ? { texto: falha.texto, tentar: repetir } : tela.falha,
+            falha: falha
+              ? {
+                  texto: reconferir
+                    ? 'Não consegui guardar. Toque em Conferir de novo.'
+                    : falha.texto,
+                  tentar: repetir,
+                  reconferir,
+                }
+              : tela.falha,
           }}
         />
         {conflict ? (
-          <AvisoDoJogo
-            qual="outroLugar"
-            acoes={
-              <>
-                <Botao
-                  papel="seguir"
-                  icone={ArrowRight}
-                  ocupado={busy && 'Abrindo'}
-                  onClick={reloadSaved}
-                >
-                  Seguir de lá
-                </Botao>
-                {game?.faixa === 'faisca' ? (
-                  <Botao papel="outro" disabled={busy} onClick={ficarAqui}>
-                    Ficar aqui
-                  </Botao>
-                ) : null}
-              </>
-            }
+          <ConflitoDoJogo
+            faixa={game?.faixa}
+            ocupado={busy}
+            onSeguir={reloadSaved}
+            onFicar={ficarAqui}
           />
         ) : falha?.qual && !falha.vista && game?.faixa === 'faisca' ? (
           <AvisoDoJogo

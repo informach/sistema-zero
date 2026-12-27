@@ -3,7 +3,7 @@ import { join } from 'node:path'
 import { runKidsComponentBrowser } from './fixtures/kids-component-browser.mjs'
 
 /**
- * A entrada do Kids no Chromium, a mesma para todas as faixas: quem vai entrar, o código, o número
+ * A entrada do Kids no Chromium, a mesma para todas as faixas: os perfis salvos, o código, o número
  * secreto, a ajuda e os recados que abrem sem login. Confere que nada passa da largura, que não há imagem quebrada, um só botão
  * amarelo e alvos de 44px. `--fotos` guarda cada tela em `.cache/fase1-familias/entrada/`.
  */
@@ -12,10 +12,18 @@ const so = process.argv
   .find((arg) => arg.startsWith('--so='))
   ?.slice(5)
   .split(',')
-const TELAS = ['porta', 'familia', 'quem', 'codigo', 'ajuda', 'suporte', 'jogo', 'perfis'].filter(
-  (tela) => !so || so.includes(tela),
-)
-const LARGURAS = [1440, 820, 390]
+const TELAS = [
+  'familia',
+  'quem',
+  'dupla',
+  'prazo',
+  'codigo',
+  'ajuda',
+  'suporte',
+  'jogo',
+  'perfis',
+].filter((tela) => !so || so.includes(tela))
+const LARGURAS = [1440, 820, 768, 390, 320]
 await runKidsComponentBrowser(
   {
     entry: 'tests/fixtures/entrada-browser.tsx',
@@ -42,7 +50,11 @@ await runKidsComponentBrowser(
           .filter((i) => i.complete && i.naturalWidth === 0)
           .map((i) => i.getAttribute('src')?.slice(0, 80)),
         amarelos: document.querySelectorAll('.kz-botao--seguir').length,
-        pequenos: [...document.querySelectorAll('button, a.kz-botao, nav a, summary')]
+        pequenos: [
+          ...document.querySelectorAll(
+            'button, a.kz-botao, a.kz-entrada__marca, a.kz-entrada__cartao, a.kz-entrada__link-ajuda, nav a, summary',
+          ),
+        ]
           .filter((el) => {
             const r = el.getBoundingClientRect()
             return r.width > 0 && r.height > 0 && (r.height < 44 || r.width < 44)
@@ -68,10 +80,68 @@ await runKidsComponentBrowser(
     for (const tela of TELAS)
       for (const largura of LARGURAS) {
         await abrir(tela, largura)
+        if (['dupla', 'quem', 'codigo', 'prazo'].includes(tela)) {
+          const familia = page.getByRole('link', { name: /Sou responsável/ })
+          assert.equal(
+            await familia.getAttribute('href'),
+            tela === 'codigo' ? 'https://familia.example/login' : '/login/responsavel',
+          )
+          assert.equal(await page.getByText('Quem vai entrar?').count(), 0)
+          assert.equal(await page.getByRole('link', { name: 'Voltar', exact: true }).count(), 0)
+        }
         await conferir(`${tela}-${largura}`)
+        if (tela === 'ajuda') {
+          for (const [pergunta, link] of [
+            ['Como preparo o acesso?', 'Sistema Zero Família'],
+            ['Perdi minha senha de responsável', 'Esqueci minha senha'],
+          ]) {
+            await page.getByText(pergunta, { exact: true }).click()
+            const destino = page.getByRole('link', { name: link, exact: true })
+            await destino.waitFor()
+            assert.ok((await destino.boundingBox()).height >= 44, link)
+          }
+          await conferir(`ajuda-aberta-${largura}`)
+        }
       }
 
     for (const largura of LARGURAS) {
+      await abrir('dupla', largura)
+      const rosto = page.locator('[data-entry-focus] img').first()
+      const diametro = largura < 640 ? 104 : 168
+      await rosto.waitFor()
+      assert.equal((await rosto.boundingBox()).width, diametro)
+      // Mantém o pedido em voo até medir a mudança de estado do cartão.
+      let liberar
+      const pendente = new Promise((resolve) => {
+        liberar = resolve
+      })
+      await page.route(
+        '**/api/study/enter',
+        async (route) => {
+          await pendente
+          await route.fulfill({ status: 403, json: { error: { code: 'STUDY_PIN_REQUIRED' } } })
+        },
+        { times: 1 },
+      )
+      await page.getByRole('button', { name: /Debinha/ }).click()
+      try {
+        await page.getByText('Entrando…').waitFor()
+        await conferir(`entrando-${largura}`)
+      } finally {
+        liberar()
+      }
+      await page.getByLabel('Seu número secreto', { exact: true }).waitFor({ state: 'attached' })
+      await page.route(
+        '**/api/study/enter',
+        (route) => route.fulfill({ status: 429, json: { error: { code: 'TOO_MANY_ATTEMPTS' } } }),
+        { times: 1 },
+      )
+      for (const tecla of ['1', '2', '3', '4'])
+        await page.getByRole('button', { name: tecla }).click()
+      await page.getByRole('button', { name: 'Entrar' }).click()
+      await page.getByRole('heading', { name: 'Vamos esperar um pouquinho.' }).waitFor()
+      await conferir(`pin-espera-${largura}`)
+
       // O número secreto: o teclado da tela, o número recusado e a volta com o campo vazio.
       await abrir('quem', largura)
       await page.getByRole('button', { name: /Lia/ }).click()

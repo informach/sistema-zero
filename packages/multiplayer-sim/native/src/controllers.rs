@@ -44,6 +44,24 @@ pub fn motion(
             let a = direction(axes, &[0, 1])?;
             [a[0] * settings.move_speed, a[1] * settings.move_speed, 0.0]
         }
+        // O corpo de peças (`tiles2d.rs`): o mesmo andar e pulo, sem o teto do vetor. Como na
+        // campanha, só a queda tem teto (no resolvedor); o pulo e o andar já vêm limitados pelo
+        // `maxSpeed` na validação.
+        b::EntityDefinitionController::TilePlatformer => {
+            let a = direction(axes, &[0])?;
+            return Ok(Motion {
+                velocity: [
+                    a[0] * settings.move_speed,
+                    if jump && grounded {
+                        settings.jump_speed
+                    } else {
+                        previous[1]
+                    },
+                    0.0,
+                ],
+                rotation: None,
+            });
+        }
         b::EntityDefinitionController::Platformer => {
             let a = direction(axes, &[0])?;
             [

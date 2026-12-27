@@ -3,7 +3,7 @@
 import { Button } from '@sistemazero/ui/button'
 import { Botao, BotaoComFigura, usePecasDoKids } from '@sistemazero/ui/kids'
 import { Loader2, Mic, Square } from 'lucide-react'
-import { useEffect, useRef, useState } from 'react'
+import { type ComponentType, createContext, useContext, useEffect, useRef, useState } from 'react'
 import { cn } from '../../lib/cn'
 import {
   useVoiceRecorder,
@@ -65,6 +65,15 @@ export function juntarFala(atual: string, falado: string, maxLength: number) {
   texto = texto.replace(/\s+$/, '')
   return { texto, cortado: true, adicionou: texto.length > base.length }
 }
+
+export interface GravacaoEmCurso {
+  nivel: number
+  aviso: string
+  parar: () => void
+  repetir: () => void
+}
+
+export const VistaDaGravacao = createContext<ComponentType<GravacaoEmCurso> | null>(null)
 
 export function VoiceInputButton({
   teamMessage = false,
@@ -168,6 +177,16 @@ export function VoiceInputButton({
     setCheio(false)
   }, [value])
 
+  const Vista = useContext(VistaDaGravacao)
+  const painel = useRef<HTMLDivElement>(null)
+  const mostrando = Boolean(Vista && voz.state === 'recording')
+  const estavaAberta = useRef(false)
+  useEffect(() => {
+    if (mostrando || (estavaAberta.current && document.activeElement === document.body))
+      painel.current?.querySelector('button')?.focus()
+    estavaAberta.current = mostrando
+  }, [mostrando])
+
   if (!voz.supported) return null
 
   const gravando = voz.state === 'recording'
@@ -189,6 +208,14 @@ export function VoiceInputButton({
       ? 'O texto ficou grande e o fim foi cortado. Confira antes de enviar.'
       : 'Confira se ficou certo. Se não ficou, fale de novo ou arrume o texto.'
 
+  if (Vista && gravando) {
+    return (
+      <div ref={painel} data-sz-voice-input data-sz-gravando>
+        <Vista nivel={voz.level} aviso={aviso} parar={voz.stop} repetir={voz.restart} />
+      </div>
+    )
+  }
+
   const palavra = gravando ? 'Parar' : label
   const doBotao = {
     'aria-label': gravando ? 'Parar de gravar' : 'Falar em vez de escrever',
@@ -200,7 +227,7 @@ export function VoiceInputButton({
   }
 
   return (
-    <div className={cn('flex flex-col gap-2', className)} data-sz-voice-input>
+    <div ref={painel} className={cn('flex flex-col gap-2', className)} data-sz-voice-input>
       <div className="flex flex-wrap items-center gap-2">
         {/* O MESMO botão vira "Parar": o foco não se perde ao trocar de estado. Ocupado ele fica
             `aria-disabled` e não `disabled`, que tiraria o foco de quem acabou de apertar. */}

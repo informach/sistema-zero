@@ -291,13 +291,13 @@ export const X2_AULAS: AulasExploradorDoGrupo = {
   // E09 · A balança (aula 9, “Igualdades que se mantêm”)
   9: [
     {
-      prompt: 'Quanto vale um grande? Tire peças dos dois lados sem entortar a balança.',
+      prompt:
+        'Toque em uma peça roxa para tirar. Tire amarelas até a balança ficar reta. Quanto vale uma roxa?',
       hints: [
-        'Tire um grande. Depois tire pequenas do outro lado até a balança ficar reta.',
+        'Toque em uma amarela de cada vez no prato que desceu.',
         'Conte as pequenas que equilibram o grande.',
       ],
-      rever:
-        'No vídeo: se eu tiro um melão de um lado, preciso tirar a parte dele do outro lado, para a balança continuar reta.',
+      rever: 'No vídeo: a balança voltou a ficar reta porque eu tirei o mesmo peso dos dois lados.',
       config: {
         mechanic: 'aula_exp_balanca',
         momento: 1,
@@ -318,9 +318,10 @@ export const X2_AULAS: AulasExploradorDoGrupo = {
       },
     },
     {
-      prompt: 'Quanto vale cada caixa? Tire o mesmo dos dois lados.',
+      prompt:
+        'Tire uma amarela de cada lado até só ficarem as caixas nesse prato. Quanto vale cada caixa?',
       hints: [
-        'Tire uma pequena de um lado e uma do outro, até sobrar só as caixas.',
+        'As caixas ficam. Toque em uma peça amarela de cada lado.',
         'Reparta as pequenas que sobraram entre as duas caixas.',
       ],
       rever: 'No vídeo: se eu tiro uma peça igual de cada lado, a balança continua reta.',
@@ -345,7 +346,7 @@ export const X2_AULAS: AulasExploradorDoGrupo = {
     },
     // Contas diferentes com o mesmo resultado (EF03MA11).
     {
-      prompt: 'Monte três contas de mais diferentes. Todas precisam dar 12.',
+      prompt: 'Use + e − para montar três somas diferentes. Todas precisam dar 12.',
       hints: [
         'Comece com 10. Quanto falta para 12?',
         'Tire 1 do primeiro número e ponha 1 no segundo: o total não muda.',

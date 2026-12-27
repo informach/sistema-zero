@@ -58,6 +58,7 @@ export function EmbeddedAppLoadingBody({
 }): JSX.Element {
   return (
     <EsperaDaFaixa
+      galeria
       ferramenta={ferramenta}
       padrao={
         <div

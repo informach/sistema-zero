@@ -16,7 +16,9 @@ import {
   Fechar,
   Progresso,
   Recado,
+  Voltar,
 } from '@sistemazero/member-shell/components/kids'
+import { ASSUNTO } from '@sistemazero/ui/kids/galeria/assunto'
 import {
   ArrowLeft,
   ArrowRight,
@@ -33,9 +35,11 @@ import {
 } from 'lucide-react'
 import Link from 'next/link'
 import { type ReactNode, useEffect, useState } from 'react'
+import { usePlatformBand } from '../platform-supports'
 import { ChamarAdulto } from './chamar-adulto'
 import { useCrianca, useFaixa, useJovem } from './faixa'
 import { corDaEspera, useFiguraDaEspera } from './figuras-da-espera'
+import { PortaDaGaleria } from './porta-da-galeria'
 
 /**
  * As esperas das sete faixas: a mesma cena em todo lugar, com o Zappy pensando ao lado do que vai
@@ -54,10 +58,10 @@ let desdeQuando = 0
  * O relógio de uma espera. A rota espera e, em seguida, a própria tela espera o pacote da
  * ferramenta: a segunda entra sem sumir (`jaVista`) e continua contando de onde a primeira estava.
  */
-export function useRelogioDaEspera() {
+export function useRelogioDaEspera(novaTentativa = false) {
   const [{ jaVista, inicio }] = useState(() => ({
-    jaVista: naTela > 0,
-    inicio: naTela > 0 ? desdeQuando : Date.now(),
+    jaVista: !novaTentativa && naTela > 0,
+    inicio: !novaTentativa && naTela > 0 ? desdeQuando : Date.now(),
   }))
   const [demorando, setDemorando] = useState(false)
   useEffect(() => {
@@ -88,7 +92,15 @@ export const DEMORA = {
 } as const
 
 /** Tentar de novo e a saída: chamar um adulto até o Explorador, voltar nas outras faixas. */
-export function Saidas({ tentarDeNovo, voltar }: { tentarDeNovo: () => void; voltar?: string }) {
+export function Saidas({
+  tentarDeNovo,
+  voltar,
+  aoVoltar,
+}: {
+  tentarDeNovo: () => void
+  voltar?: string
+  aoVoltar?: () => void
+}) {
   const crianca = useCrianca()
   return (
     <>
@@ -102,7 +114,7 @@ export function Saidas({ tentarDeNovo, voltar }: { tentarDeNovo: () => void; vol
           Voltar para o curso
         </Botao>
       ) : (
-        <Botao papel="outro" icone={ArrowLeft} onClick={() => window.history.back()}>
+        <Botao papel="outro" icone={ArrowLeft} onClick={aoVoltar ?? (() => window.history.back())}>
           Voltar
         </Botao>
       )}
@@ -119,19 +131,52 @@ function fraseDoJovem(momento: MomentoDaEspera): string | null {
   return FERRAMENTAS.includes(momento) ? 'Seus projetos ficam guardados na sua conta.' : null
 }
 
-type Pedido = Omit<EsperaDaFaixaProps, 'padrao'> & { tentarDeNovo?: () => void }
+type Pedido = Omit<EsperaDaFaixaProps, 'padrao'> & {
+  tentarDeNovo?: () => void
+  aoVoltar?: () => void
+  novaTentativa?: boolean
+  cor?: React.ComponentProps<typeof Espera>['cor']
+}
 
 /** A cena, na tela que abre ou dentro de um bloco da aula (`lugar="parte"`). */
 function EsperaNoLugar({
   ferramenta: momento = 'jogo',
   frase,
   lugar = 'tela',
+  galeria,
+  projeto,
   capa,
+  novaTentativa,
+  aoVoltar,
+  cor,
   tentarDeNovo = () => window.location.reload(),
 }: Pedido) {
   const jovem = useJovem()
-  const { demorando, jaVista } = useRelogioDaEspera()
+  const { demorando, jaVista } = useRelogioDaEspera(novaTentativa)
   const figura = useFiguraDaEspera(momento, capa)
+  const faixa = usePlatformBand()
+  const ferramenta =
+    galeria &&
+    faixa &&
+    lugar === 'tela' &&
+    (momento === 'pinta' || momento === 'estudio' || momento === 'molda' || momento === 'pensa')
+      ? momento
+      : null
+  if (ferramenta && !demorando) {
+    const { icone, cor } = ASSUNTO[ferramenta]
+    const nome = frase ?? FRASE_DA_ESPERA[ferramenta]
+    return (
+      <PortaDaGaleria ferramenta={ferramenta}>
+        <Espera
+          cor={cor}
+          icone={faixa === 'faisca' ? undefined : icone}
+          jaVista={jaVista}
+          titulo={nome}
+          ouvir={faixa === 'faisca' ? [nome] : null}
+        />
+      </PortaDaGaleria>
+    )
+  }
   const demora = DEMORA[jovem ? 'jovem' : 'crianca']
   const titulo = demorando ? demora.titulo : (frase ?? FRASE_DA_ESPERA[momento])
   const texto = demorando
@@ -144,15 +189,38 @@ function EsperaNoLugar({
   const cena = (
     <Espera
       {...figura}
+      cor={cor ?? figura.cor}
       dentro={lugar === 'parte'}
       jaVista={jaVista}
       titulo={titulo}
       ouvir={texto ? [`${titulo}.`, texto] : [titulo]}
-      acoes={demorando ? <Saidas tentarDeNovo={tentarDeNovo} /> : null}
+      acoes={
+        demorando ? (
+          <Saidas tentarDeNovo={tentarDeNovo} aoVoltar={projeto?.voltar ?? aoVoltar} />
+        ) : null
+      }
     >
       {texto}
     </Espera>
   )
+  if (projeto && momento === 'estudio' && lugar === 'tela') {
+    return (
+      <section className="kz-abrindo-projeto" aria-label="Estúdio">
+        <header className="kz-barra">
+          <Voltar como="button" rotulo="Voltar para Meus jogos" onClick={projeto.voltar} />
+          <h1 className="kz-nome min-w-0 flex-1 truncate" title={projeto.nome}>
+            {projeto.nome}
+          </h1>
+          <span className="kz-linha kz-apoio">
+            <Blocks aria-hidden />
+            Estúdio
+          </span>
+        </header>
+        <div className="kz-no-lugar">{cena}</div>
+      </section>
+    )
+  }
+  if (ferramenta) return <PortaDaGaleria ferramenta={ferramenta}>{cena}</PortaDaGaleria>
   return lugar === 'parte' ? cena : <div className="kz-no-lugar">{cena}</div>
 }
 

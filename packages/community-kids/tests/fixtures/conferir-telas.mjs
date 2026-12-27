@@ -84,18 +84,18 @@ function medir() {
       const rola = getComputedStyle(pai).overflowX
       if (
         (/auto|scroll/.test(rola) || (rola !== 'visible' && pai.closest('.kz-ferramenta__mesa'))) &&
+        pai.getBoundingClientRect().left >= -1 &&
         pai.getBoundingClientRect().right <= innerWidth + 1
       )
         return true
     }
     return false
   }
-  const passa = [...caixa.querySelectorAll('*')]
-    .filter(visivel)
-    .find(
-      (el) =>
-        !el.closest('svg') && el.getBoundingClientRect().right > innerWidth + 1 && !guardado(el),
-    )
+  const passa = [...caixa.querySelectorAll('*')].filter(visivel).find((el) => {
+    if (el.closest('svg')) return false
+    const { left, right } = el.getBoundingClientRect()
+    return (left < -1 || right > innerWidth + 1) && !guardado(el)
+  })
   // A bolinha de cor é menor que o dedo, e o toque dela cresce por fora (`::after`).
   const alvo = (el) =>
     Math.max(
@@ -114,8 +114,6 @@ function medir() {
       .filter((el) => !el.closest('[data-node-id]'))
       .filter((el) => alvo(el) < 43.5)
       .map(nomeDe),
-    amarelos: [...caixa.querySelectorAll('.kz-botao, .fx-botao')].filter(
-      (el) => visivel(el) && getComputedStyle(el).backgroundColor === 'rgb(255, 191, 46)',
-    ).length,
+    amarelos: [...caixa.querySelectorAll('.kz-botao--seguir')].filter(visivel).length,
   }
 }

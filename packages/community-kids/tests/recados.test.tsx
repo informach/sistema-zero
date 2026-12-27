@@ -263,6 +263,29 @@ describe('um recado aberto', () => {
     expect(view.getByLabelText('Resposta para a equipe')).toBeTruthy()
   })
 
+  test('Faísca abre a mensagem anterior com um toque mesmo ao buscar outra página', async () => {
+    servidor(({ caminho }) => {
+      if (caminho.endsWith('/t1')) {
+        return Response.json(conversa([mensagem('m2', 'teacher', 'Fim')], { nextCursor: 'm2' }))
+      }
+      if (caminho.endsWith('/t1?before=m2')) {
+        return Response.json(
+          conversa([mensagem('m0', 'teacher', 'Começo'), mensagem('m1', 'teacher', 'Meio')]),
+        )
+      }
+      return Response.json({ ok: true })
+    })
+    const view = abrir('faisca')
+    await view.findByText('Fim')
+    tocar(view, 'Ver mensagens antigas')
+    await view.findByText('Meio')
+    sumiu(view, 'Fim')
+    tocar(view, 'Ver mensagens antigas')
+    await view.findByText('Começo')
+    tocar(view, 'Ver a próxima mensagem')
+    await view.findByText('Meio')
+  })
+
   test('Faísca: responde com uma figura, sem escrever, e vê uma mensagem por vez', async () => {
     const depois = conversa([
       mensagem('m0', 'teacher', 'Oi!'),
@@ -282,9 +305,10 @@ describe('um recado aberto', () => {
     expect(view.getByRole('heading', { level: 1 }).textContent).toBe('Helena')
     sumiu(view, 'Oi!')
     tocar(view, 'Ver mensagens antigas')
-    expect(view.getByText('Oi!')).toBeTruthy()
+    await view.findByText('Oi!')
     sumiu(view, 'Adorei o seu jogo.')
     tocar(view, 'Ver a próxima mensagem')
+    await view.findByText('Adorei o seu jogo.')
     expect(view.queryAllByRole('textbox')).toHaveLength(0)
     expect(botao(view, 'Enviar').disabled).toBe(true)
     tocar(view, 'Que legal!')
@@ -338,7 +362,8 @@ describe('preciso de ajuda', () => {
     expect(botao(view, 'Enviar').disabled).toBe(true)
     tocar(view, 'Meu jogo')
     tocar(view, 'Enviar')
-    await view.findByText('Seu pedido foi!')
+    // O texto já existe antes do efeito que abre a janela com showModal().
+    await view.findByRole('dialog', { name: 'Seu pedido foi!' })
     expect(envios(chamadas)[0]).toEqual({
       operationId: expect.any(String),
       purpose: 'general_help',
@@ -435,7 +460,7 @@ describe('algo me incomodou', () => {
     await view.findByRole('alert')
     cai = false
     tocar(view, 'Tentar de novo')
-    await view.findByText('Obrigado por contar')
+    await view.findByRole('dialog', { name: 'Obrigado por contar' })
     const [primeira, segunda] = envios(chamadas)
     expect(primeira).toMatchObject({ about: 'content', body: 'Algo que vi aqui' })
     expect(segunda?.idempotencyKey).toBe(primeira?.idempotencyKey as string)
@@ -449,13 +474,13 @@ describe('algo me incomodou', () => {
     expect(botao(view, 'Enviar').disabled).toBe(true)
     escrever(view, 'O que aconteceu?', 'Alguém me assustou.')
     tocar(view, 'Enviar')
-    await view.findByText('Recebemos o seu relato')
+    await view.findByRole('dialog', { name: 'Recebemos o seu relato' })
     expect(chamadas.find(({ metodo }) => metodo === 'POST')).toEqual({
       metodo: 'POST',
       caminho: '/api/ajuda/relato',
       corpo: { idempotencyKey: expect.any(String), body: 'Alguém me assustou.', about: 'child' },
     })
-    tocar(view, 'Voltar para Recados')
+    fireEvent.click(await view.findByRole('button', { name: 'Voltar para Recados' }))
     await waitFor(() => sumiu(view, 'Recebemos o seu relato'))
     sumiu(view, 'Alguém me assustou.')
     sumiu(view, 'Esperando para enviar')

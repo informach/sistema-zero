@@ -130,6 +130,7 @@ export function AltoDaGaleria({
   faixa,
   titulo,
   daCrianca = false,
+  semPlaca = false,
   frases = [],
   voltar,
   acoes,
@@ -143,6 +144,8 @@ export function AltoDaGaleria({
   titulo?: string
   /** O título é o nome de uma criação: o Ouvir não o lê. */
   daCrianca?: boolean
+  /** Na entrada de Criar da Faísca, só o título e a leitura. */
+  semPlaca?: boolean
   /** O que o Ouvir lê depois do título. Nunca o nome de uma criação. */
   frases?: readonly (string | null | undefined | false)[]
   voltar?: ReactNode
@@ -164,12 +167,16 @@ export function AltoDaGaleria({
     <header ref={ref} tabIndex={focar ? -1 : undefined} className="kz-galeria__alto">
       <div className="kz-linha">
         {voltar}
-        <Placa
-          nome={dito}
-          lugar={faixa === 'faisca' ? undefined : `no ${nome}`}
-          cor={cor}
-          icone={icone}
-        />
+        {semPlaca ? (
+          <h1 className="kz-titulo">{dito}</h1>
+        ) : (
+          <Placa
+            nome={dito}
+            lugar={faixa === 'faisca' ? undefined : `no ${nome}`}
+            cor={cor}
+            icone={icone}
+          />
+        )}
         <Dizer frases={[!daCrianca && dito, ...frases]} />
       </div>
       <div className="kz-galeria__lado">
@@ -360,6 +367,25 @@ export function Galeria(props: PropsDaGaleria) {
     )
   }
 
+  // Na cópia do Explorador o menu e o alto da ferramenta continuam disponíveis.
+  if (faixa === 'explorador' && g.copiando)
+    return moldura(
+      <>
+        <AltoDaGaleria
+          ferramenta={ferramenta}
+          faixa={faixa}
+          voltar={voltarParaCriar}
+          apoios={apoios}
+        />
+        <Espera
+          titulo="Fazendo a cópia"
+          cor={assunto.cor}
+          figura={visiveis.find((item) => item.id === g.copiando)?.figura}
+          zappy={<ZappyDaCasa jeito="thinking" />}
+        />
+      </>,
+    )
+
   const vazia = visiveis.length === 0
   const ultimo = jovem ? null : (visiveis.find((item) => !item.antiga) ?? null)
   const osComecos = (
@@ -472,6 +498,9 @@ export function Galeria(props: PropsDaGaleria) {
       ? lista.length
       : regras.porVez
   const mostradas = lista.length > cabem ? lista.slice(0, cabem) : lista
+  const tituloDaLista = procurar.procurando
+    ? `${lista.length} ${lista.length === 1 ? assunto.um : assunto.varios} com “${procurar.termo}”`
+    : frases.todos
   const nada = procurar.procurando && lista.length === 0
   // No Estúdio a conta fica sempre à vista; nas outras, só procurando. Só o que muda é anunciado.
   const conta =
@@ -616,14 +645,12 @@ export function Galeria(props: PropsDaGaleria) {
             <section className="kz-galeria__grupo" aria-label={frases.todos}>
               {nada ? null : (
                 <div className="kz-linha kz-galeria__titulo">
-                  <h2 className="kz-secao">
-                    {procurar.procurando
-                      ? `${lista.length} ${lista.length === 1 ? assunto.um : assunto.varios} com “${procurar.termo}”`
-                      : frases.todos}
-                  </h2>
-                  {procurar.procurando ? null : (
-                    <Dizer frases={[frases.todos]} rotulo={`Ouvir ${frases.todos}`} />
-                  )}
+                  <h2 className="kz-secao">{tituloDaLista}</h2>
+                  <Dizer
+                    frases={[tituloDaLista]}
+                    rotulo={`Ouvir ${tituloDaLista}`}
+                    daCrianca={procurar.procurando}
+                  />
                   {regras.ordens.length && !procurar.procurando ? (
                     <span className="kz-solto">
                       <Filtro
@@ -639,7 +666,7 @@ export function Galeria(props: PropsDaGaleria) {
               {criacoes}
               {verMais}
             </section>
-            {fim}
+            {procurar.procurando ? null : fim}
             <AtalhoDaCaixa g={g} ferramenta={ferramenta} />
           </>
         ),
@@ -660,6 +687,13 @@ export function Galeria(props: PropsDaGaleria) {
         <JanelaDoNome
           ferramenta={ferramenta}
           comSugestoes={!jovem}
+          comCancelar
+          rotulo={`Nome ${assunto.feminino ? 'da' : 'do'} ${assunto.um}`}
+          ajuda={
+            jovem && ferramenta === 'pinta'
+              ? 'Use letras minúsculas e traços. Esse nome aparece nos blocos do Estúdio.'
+              : undefined
+          }
           titulo={jovem ? 'Mudar o nome' : 'Qual é o nome?'}
           figura={daJanela.figura}
           tema={daJanela.tema}
@@ -669,7 +703,7 @@ export function Galeria(props: PropsDaGaleria) {
           max={nomeMax}
           arrumar={arrumarNome}
           conferir={conferirNome}
-          botao="Guardar o nome"
+          botao={jovem && ferramenta === 'pinta' ? 'Guardar' : 'Guardar o nome'}
           onFechar={() => g.setJanela(null)}
           onGuardar={(nome) => void g.renomear(daJanela, nome)}
         />

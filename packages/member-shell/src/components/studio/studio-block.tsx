@@ -38,7 +38,6 @@ import type {
   StudioPersistence,
   StudioProRuntimeAdapter,
   StudioShareAdapter,
-  StudioShareResult,
 } from '@sistemazero/studio'
 import {
   readLocalProjectForReplacement,
@@ -101,6 +100,7 @@ import {
   JanelaDeEnviado,
   JanelaDeEnvio,
   quandoFoiEnviado,
+  ResultadoDoProjeto,
 } from '../atividade/enviar'
 import { useFaixaDaAtividade } from '../atividade/faixa'
 import { OutraVersao } from '../atividade/outra-versao'
@@ -114,6 +114,7 @@ import {
   useLessonDraftState,
 } from '../lesson-draft-status'
 import { type LessonGameSource, useLessonPlayer } from '../lesson-player-context'
+import type { PublicacaoDaAula } from '../lesson-ui/mural-celebration'
 import type { LessonStorageRecoveryCopy } from './lesson-storage-recovery'
 import {
   diskFingerprint,
@@ -155,7 +156,7 @@ interface Props {
    * pra abrir a CELEBRAÇÃO (overlay do Zappy + "Jogar"); o `ShareDialog` fecha sem mostrar a
    * própria tela de sucesso (ver `StudioShareAdapter.onPublished`).
    */
-  onShared?: (result: StudioShareResult) => void
+  onShared?: (result: PublicacaoDaAula) => void
   /**
    * Faz o editor PREENCHER a altura do pai (em vez da altura fixa) — usado no "modo
    * criação guiada" do kids (Estúdio à direita, ocupando a coluna inteira ao lado do
@@ -583,7 +584,9 @@ function LessonStudioBlockView({
   // um clique sem querer mandava um projeto vazio (relatado pela usuária).
   const [confirmOpen, setConfirmOpen] = useState(false)
   // O Explorador vê o "Seu jogo foi!" numa janela, com o Ouvir (24/12/2026).
-  const { kids, explorador } = useFaixaDaAtividade()
+  const { kids, explorador, primeiras } = useFaixaDaAtividade()
+  const [resultado, setResultado] = useState<'guardado' | 'enviado' | null>(null)
+  const editorRef = useRef<HTMLDivElement>(null)
   const [enviou, setEnviou] = useState(false)
   // O resumo dos casos de teste no envio (proposta visual do Arquiteto, prancha A3): o último
   // resultado guardado deste projeto. Best-effort: sem resposta, o diálogo fica como sempre.
@@ -1089,7 +1092,11 @@ function LessonStudioBlockView({
 
   const captureInstance = useLearningRequestInstance(
     `${player?.viewerId}:${lessonId}:${blockId}:${blockRevision}`,
-    () => setSubmitting(false),
+    () => {
+      setSubmitting(false)
+      setResultado(null)
+      setEnviou(false)
+    },
   )
 
   const submit = useCallback(async () => {
@@ -1145,13 +1152,17 @@ function LessonStudioBlockView({
       setReviewed(false) // entrega nova: o carimbo do professor não vale mais
       setMessage('') // recado é por envio: limpa após mandar
       setMessageSpoken(false)
-      if (explorador) setEnviou(true)
+      if (kids && explorador) setEnviou(true)
+      else if (kids && !primeiras) {
+        setExpanded(false)
+        setResultado('enviado')
+      }
       // Destrava o "Concluir aula" (gate do backend) → re-render da página.
       player?.refreshAfterStudio?.()
     } catch (err) {
       if (!isCurrent()) return
       const apiErr = err as ApiError
-      setError(
+      const falha =
         apiErr?.code === 'IMPERSONATION_READONLY'
           ? {
               frase: 'Ative o modo de edição no banner para reenviar esta atividade.',
@@ -1159,8 +1170,13 @@ function LessonStudioBlockView({
             }
           : apiErr?.code === 'PAYLOAD_TOO_LARGE'
             ? { frase: 'Seu projeto está muito grande para enviar.', guardado: false }
-            : { frase: 'Não foi possível enviar o projeto. Tente de novo.', guardado },
-      )
+            : { frase: 'Não foi possível enviar o projeto. Tente de novo.', guardado }
+      setError(falha)
+      // Só oferecer nova tentativa quando há uma cópia local confirmada e o erro é recuperável.
+      if (kids && falha.guardado) {
+        setExpanded(false)
+        setResultado('guardado')
+      }
     } finally {
       if (isCurrent()) setSubmitting(false)
     }
@@ -1176,6 +1192,8 @@ function LessonStudioBlockView({
     projectId,
     channel,
     storage,
+    kids,
+    primeiras,
     explorador,
   ])
 
@@ -1397,6 +1415,7 @@ function LessonStudioBlockView({
         if (familyRequest) throw new Error('Confira seu pedido no Mural.')
         return {
           ...(body?.awaitingModeration === true ? { awaitingModeration: true } : {}),
+          lessonCover: coverDataUrl || (useAdminCover && !keepCover ? presetCoverUrl : null),
           muralUrl: body?.muralUrl,
           playUrl: body?.playUrl,
           publicationId: body?.publicationId,
@@ -1536,6 +1555,7 @@ function LessonStudioBlockView({
   // Na barra do design system, o selo e os botões da aula moram nela: uma barra só na tela toda.
   const naBarra = kids && expanded && ready
   const naoGuardou = draftState?.outdated || draftState?.status === 'error'
+  const seloNoEditor = kids && ready && !expanded && !naoGuardou && !isProLesson
   const doHost = kids
     ? {
         menu: null,
@@ -1551,16 +1571,20 @@ function LessonStudioBlockView({
           },
         ),
         actions: naBarra ? acoes : null,
+        lessonStatus: seloNoEditor ? guardado : null,
       }
     : null
 
-  return (
+  const editor = (
     <div
+      ref={editorRef}
+      tabIndex={kids ? -1 : undefined}
       // Só o avanço da aula para a edição (a comunidade adulta nunca chega aqui).
       inert={savingDrafts || trazendoDaConta || undefined}
       aria-busy={savingDrafts || trazendoDaConta || undefined}
       className={cn(
         'flex flex-col gap-3',
+        resultado && 'hidden!',
         // No Kids o cartão é o da parte: aqui não entra outro por dentro.
         kids ? expanded && 'bg-card' : 'rounded-lg border border-border bg-card p-4',
         // Expandido: vira overlay em tela cheia por CSS (cobre a página; navbar = z-40).
@@ -1583,7 +1607,7 @@ function LessonStudioBlockView({
         >
           <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
             {(kids && rotulo) || <h3 className="sz-display text-base">{estudio.titulo}</h3>}
-            {guardado}
+            {seloNoEditor ? null : guardado}
           </div>
           <div className="flex flex-wrap items-center gap-2">{acoes}</div>
         </div>
@@ -1645,7 +1669,9 @@ function LessonStudioBlockView({
             ? 'min-h-[min(36rem,80dvh)] flex-1'
             : fillHeight
               ? 'min-h-[min(24rem,50dvh)] flex-1'
-              : 'h-[36rem] shrink-0 lg:h-[40rem]',
+              : kids
+                ? 'kz-estudio-na-aula shrink-0'
+                : 'h-[36rem] shrink-0 lg:h-[40rem]',
         )}
       >
         {ready && HostDaBarra ? (
@@ -1929,6 +1955,46 @@ function LessonStudioBlockView({
         />
       ) : null}
     </div>
+  )
+  // Manter a instância do Estúdio preserva o histórico, o projeto e o recado em caso de falha.
+  function voltarAoEditor() {
+    setResultado(null)
+    requestAnimationFrame(() => editorRef.current?.focus())
+  }
+  return (
+    <>
+      {editor}
+      {resultado ? (
+        <ResultadoDoProjeto
+          falhou={resultado === 'guardado'}
+          quando={submittedAt}
+          capa={async () =>
+            (await studioMod?.loadProjectThumbForCloud(projectId, storage)) ??
+            presetCoverUrl ??
+            null
+          }
+          onVoltar={voltarAoEditor}
+          onEnviar={() => {
+            setResultado(null)
+            if (resultado === 'guardado') void submit()
+            else {
+              setTemplateWarning(
+                isInitialTemplateProject(handleRef.current?.getProject(), content.initialProject),
+              )
+              setConfirmOpen(true)
+            }
+          }}
+          onCompartilhar={
+            share
+              ? () => {
+                  setResultado(null)
+                  requestAnimationFrame(() => handleRef.current?.openShare())
+                }
+              : undefined
+          }
+        />
+      ) : null}
+    </>
   )
 }
 

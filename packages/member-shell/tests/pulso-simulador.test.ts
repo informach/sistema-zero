@@ -122,3 +122,12 @@ test('O exemplo monta o plano da cena, uma escolha por quadro, e para antes do r
       expect(quadros.map((q) => q.texto)).not.toContain(resultado)
     }
 })
+
+test('o painel dos canteiros conserva os alertas de cada passo e respeita o limite', () => {
+  expect(simularPulso(cena(1), [1, 0, 1]).map((q) => q.alertas)).toEqual([
+    ['A'],
+    ['A', 'B'],
+    ['A', 'B'],
+  ])
+  expect(simularPulso(cena(1), [1, 1, 1]).at(-1)?.alertas).toEqual(['A'])
+})

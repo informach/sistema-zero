@@ -41,6 +41,7 @@ export function ParaRelembrar({
     return (
       <Recolhivel
         icone={History}
+        acao={tracks.length === 1 ? 'Ver a trilha' : `Ver as ${tracks.length} trilhas`}
         cor="cinza"
         titulo={
           <>

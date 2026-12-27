@@ -167,10 +167,10 @@
   mask: var(--sz-gaveta-desenho) center / 52% no-repeat;
 }
 /* "Mais blocos": um botão branco, de fora a fora. */
-[data-sz-kids] .sz-more-blocks-row {
+:is([data-sz-kids], [data-sz-faisca]) .sz-more-blocks-row {
   padding: 0.25rem 0 0.75rem;
 }
-[data-sz-kids] .sz-more-blocks {
+:is([data-sz-kids], [data-sz-faisca]) .sz-more-blocks {
   justify-content: center;
   min-height: max(2.75rem, var(--fx-toque));
   border: 0;
@@ -184,7 +184,7 @@
   font-size: calc(var(--fx-letra) * 0.94);
   font-weight: 900;
 }
-[data-sz-kids] .sz-more-blocks:focus-visible {
+:is([data-sz-kids], [data-sz-faisca]) .sz-more-blocks:focus-visible {
   outline: 3px solid var(--sz-ink);
   outline-offset: 3px;
 }
@@ -267,4 +267,12 @@
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
+}
+
+/* Na área de blocos, a grade acompanha o zoom e o deslocamento do próprio Blockly. */
+[data-sz-theme="light"][data-sz-kids]:not([data-sz-explorador])
+  pattern[id^="blocklyGridPattern"]
+  line {
+  stroke: var(--kz-grade-blocos);
+  stroke-width: 1.7px;
 }

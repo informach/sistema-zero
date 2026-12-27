@@ -162,7 +162,11 @@ test('E09 R1: tira 3 de cada lado, os sacos abrem e 8 cubos viram 4 e 4', async 
   expect(game.state().play).toMatchObject({ taken: [0, 0] })
   await game.tap('Saco fechado')
   expect(game.said.at(-1)).toBe('O saco está fechado. Deixe só os sacos na balança para descobrir.')
-  await game.tap('Tirar dos dois', 3)
+  expect(game.container.textContent).toContain('Nenhum saiu ainda')
+  await game.tap('Tirar dos dois lados', 2)
+  expect(game.container.textContent).toContain('Saíram 2 de cada lado')
+  await game.tap('Tirar dos dois lados')
+  expect(game.container.textContent).toContain('Saíram 3 de cada lado')
   expect(game.state().play).toMatchObject({ taken: [3, 3] })
   expect(game.said.at(-1)).toBe(
     'Só os sacos ficaram: valem 8 cubos. Toque nos sacos e reparta os 8 cubos.',

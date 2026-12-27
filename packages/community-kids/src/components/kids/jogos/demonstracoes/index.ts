@@ -1,7 +1,7 @@
 import type { FaiscaGameConfig } from '@sistemazero/core/activity-games'
 import { DEMONSTRACOES_DO_EXPLORADOR } from './explorador'
 import { DEMONSTRACOES_DA_FAISCA } from './faisca'
-import type { RoteiroDaDemonstracao, RoteirosPorMecanica } from './tipos'
+import { type RoteiroDaDemonstracao, type RoteirosPorMecanica, toca } from './tipos'
 
 export type { PassoDaDemonstracao, RoteiroDaDemonstracao } from './tipos'
 
@@ -25,4 +25,35 @@ function semCartao(config: FaiscaGameConfig): FaiscaGameConfig {
 /** O que a demonstração diz, para o "Ouvir" da abertura. */
 export function falasDaDemonstracao(config: FaiscaGameConfig): readonly string[] {
   return roteiroDaDemonstracao(config)?.passos.map((passo) => passo.fala) ?? []
+}
+
+/** Na rodada, Ver como permite pausar e rever cada operação. A abertura segue curta. */
+export function roteiroNaRodada(entrada: FaiscaGameConfig): RoteiroDaDemonstracao | null {
+  const config = semCartao(entrada)
+  if (
+    config.mechanic === 'pesos' &&
+    config.stage === 'objeto' &&
+    config.hidden === 'saco' &&
+    config.count === 2
+  )
+    return {
+      // A demonstração usa outros pesos e não resolve a rodada do aluno.
+      exemplo: { ...config, leftCubes: 3, rightCubes: 7 },
+      passos: [
+        toca(
+          'Tirar dos dois lados',
+          'Tiro um cubo de cada lado. Os dois pratos continuam na mesma altura.',
+        ),
+        toca(
+          'Tirar dos dois lados',
+          'Olhe: tiro um cubo de cada lado, ao mesmo tempo. A balança continua reta.',
+        ),
+        toca(
+          'Tirar dos dois lados',
+          'Tiro mais um de cada lado. Agora só ficaram os sacos na esquerda.',
+        ),
+        toca(/^Saco 1 aberto/, 'Vou repartir os cubos que sobraram entre os dois sacos iguais.'),
+      ],
+    }
+  return roteiroDaDemonstracao(config)
 }

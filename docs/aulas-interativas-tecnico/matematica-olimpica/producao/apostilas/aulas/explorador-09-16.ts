@@ -219,7 +219,7 @@ export const aulas: AulaDoAluno[] = [
       {
         t: 'Tirar o mesmo dos dois lados',
         antes: [
-          'Debinha pôs 2 caixinhas iguais e 1 bolinha de um lado. Do outro, 7 bolinhas. **Quantas bolinhas há dentro de cada caixinha?**',
+          'Debinha pôs 2 caixinhas iguais e 1 bolinha de um lado. Do outro, 7 bolinhas. **Cada caixinha pesa o mesmo que quantas bolinhas?**',
         ],
         fig: desenho(
           640,
@@ -237,7 +237,7 @@ export const aulas: AulaDoAluno[] = [
           balanca(494, 66, caixinha(-20) + caixinha(20), bolinhas(6, 3, 10, 'amarelo'), 0, 86),
         ),
         depois: [
-          'Tire uma bolinha de cada lado: a balança continua reta. Sobram 6 bolinhas para 2 caixinhas iguais: 3 e 3. **Cada caixinha tem 3 bolinhas.**',
+          'Tire uma bolinha de cada lado: a balança continua reta. Sobram 6 bolinhas para 2 caixinhas iguais: 3 e 3. **Cada caixinha pesa o mesmo que 3 bolinhas.**',
         ],
       },
     ],
@@ -260,7 +260,7 @@ export const aulas: AulaDoAluno[] = [
     lembre: 'O que você faz num prato, faça também no outro.',
     vez: [
       {
-        p: 'A balança está reta. Quantas bolinhas há em cada caixinha?',
+        p: 'A balança está reta. Cada caixinha pesa o mesmo que quantas bolinhas?',
         fig: desenho(
           640,
           130,
@@ -275,7 +275,7 @@ export const aulas: AulaDoAluno[] = [
             52,
           ),
         ),
-        onde: 'Em cada caixinha há',
+        onde: 'Cada caixinha pesa',
         r: '5 bolinhas. Tire 2 de cada lado: sobram 10. Reparta 10 em duas caixinhas: 5 e 5.',
       },
       {
@@ -337,7 +337,7 @@ export const aulas: AulaDoAluno[] = [
       {
         t: 'Todos os caminhos, sem esquecer nenhum',
         antes: [
-          'Debinha vai até a praça: 2 quarteirões para a direita e 1 para cima, em qualquer ordem. **Quantos caminhos diferentes ela pode fazer?**',
+          'Debinha também vai de casa até a padaria: 2 quarteirões para a direita e 1 para cima, em qualquer ordem. **Quantos caminhos diferentes ela pode fazer?**',
         ],
         fig: desenho(
           640,
@@ -510,11 +510,11 @@ export const aulas: AulaDoAluno[] = [
     engano: {
       t: 'Olho no engano: mesmo tanto, outra forma',
       quem: B,
-      diz: 'O buraco tem 4 quadradinhos. A minha peça também tem 4. Tem o mesmo tanto, então cabe!',
+      diz: 'O espaço tem 4 quadradinhos. A minha peça também tem 4. Tem o mesmo tanto, então cabe!',
       fig: desenho(
         640,
         120,
-        'Um buraco comprido de quatro quadradinhos, a peça quadrada de quatro, que não encaixa, e a peça comprida de quatro, que encaixa',
+        'Um espaço comprido de quatro quadradinhos, a peça quadrada de quatro, que não encaixa, e a peça comprida de quatro, que encaixa',
         ret(20, 40, 184, 46, { c: 'papel', b: 'noite', e: 2.5, tracejado: true }),
         ...[1, 2, 3].map((i) =>
           traco(
@@ -525,7 +525,7 @@ export const aulas: AulaDoAluno[] = [
             { e: 1.4, b: 'cinza' },
           ),
         ),
-        txt(112, 114, 'o buraco', { t: 17 }),
+        txt(112, 114, 'o espaço', { t: 17 }),
         malha(270, 2, 2, 2, 42, () => 'coralClaro'),
         txt(312, 114, 'a peça quadrada', { t: 17 }),
         errado(380, 44, 14),
@@ -557,7 +557,7 @@ export const aulas: AulaDoAluno[] = [
         r: '12 quadradinhos: 3, 6, 9, 12.',
       },
       {
-        p: 'O buraco é uma fila de 6 quadradinhos. Qual peça cabe nele: A ou B?',
+        p: 'O espaço é uma fila de 6 quadradinhos. Qual peça cabe nele: A ou B?',
         fig: desenho(
           640,
           62,

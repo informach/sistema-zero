@@ -35,6 +35,7 @@ export function palavraSolta(texto: string): boolean {
 /** O “Conferir” fica ligado. Antes da primeira jogada, ele diz o que falta. */
 export function faltaNoJogo(config: FaiscaGameConfig, state: ActivityFaiscaGameState): string {
   if (config.card) return 'Falta escolher. Toque em uma das respostas.'
+  if (config.mechanic === 'pergunta') return 'Escolha uma carta.'
   if (isExploradorGame(config)) return faltaNoExplorador(config)
   const { play } = state
   switch (config.mechanic) {

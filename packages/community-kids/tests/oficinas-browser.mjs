@@ -17,19 +17,36 @@ const FAIXAS = [
 ]
 /** A barra da chamada fica em cima do pé da aula, sem cobrir o "Próxima parte", e os nomes não se tocam. */
 async function barraNoLugar(page) {
-  await page.waitForTimeout(400)
-  const { sobra, juntos } = await page.evaluate(() => {
+  // A rotação muda a altura do pé. Aguarda o ResizeObserver publicar a medida nova.
+  await page.evaluate(() => document.fonts.ready)
+  await page.waitForFunction(() => {
+    const rodape = document.querySelector('.sz-lesson-nav')
+    const altura = getComputedStyle(document.documentElement).getPropertyValue(
+      '--sz-lesson-nav-height',
+    )
+    const fim = document.querySelector('[data-live-controls] nav').getBoundingClientRect().bottom
+    const caixa = rodape.getBoundingClientRect()
+    return Math.ceil(caixa.height) === Number.parseFloat(altura) && Math.abs(fim - caixa.top) <= 1
+  })
+  const { sobra, juntos, cortados } = await page.evaluate(() => {
     const caixa = (el) => el.getBoundingClientRect()
     const barra = document.querySelector('[data-live-controls] nav')
     const nomes = [...barra.querySelectorAll('.kz-menu__nome')]
     return {
       sobra: caixa(barra).bottom - caixa(document.querySelector('.sz-lesson-nav')).top,
+      cortados: [...barra.querySelectorAll('button')]
+        .filter((el) => {
+          const { left, right, width, height } = caixa(el)
+          return left < -1 || right > innerWidth + 1 || width < 43.5 || height < 43.5
+        })
+        .map((el) => el.getAttribute('aria-label') ?? el.innerText),
       juntos: nomes
         .filter((nome, i) => i && caixa(nome).left < caixa(nomes[i - 1]).right)
         .map((nome) => nome.textContent),
     }
   })
   assert.ok(sobra <= 1, `a barra da chamada cobre ${Math.round(sobra)}px do pé da aula`)
+  assert.deepEqual(cortados, [], 'controle cortado ou menor que 44 px')
   assert.deepEqual(juntos, [], 'nomes encavalados na barra da chamada')
 }
 /** Aberto, o painel termina em cima da barra: os controles da chamada continuam à mão. */
@@ -42,6 +59,23 @@ async function painelNoLugar(page) {
   assert.ok(sobra <= 1, `o painel cobre ${Math.round(sobra)}px da barra da chamada`)
 }
 const entrar = depois(tocar('Entrar na oficina'), esperar('Pedir ajuda'), barraNoLugar)
+// Gira o aparelho com a sala já aberta, sem reiniciar a chamada entre as medidas.
+async function girarNaChamada(page) {
+  const antes = page.viewportSize()
+  if (antes.width !== 390) return
+  try {
+    for (const [width, height] of [
+      [320, 640],
+      [844, 390],
+    ]) {
+      await page.setViewportSize({ width, height })
+      await barraNoLugar(page)
+    }
+  } finally {
+    await page.setViewportSize(antes)
+    await barraNoLugar(page)
+  }
+}
 const ROTEIRO = [
   ['agenda', 'cheia', 'Oficinas', esperar('Vamos fazer um robô')],
   ['agenda', 'marcada', 'OficinasMarcada', esperar('O robô ganha uma missão')],
@@ -51,7 +85,7 @@ const ROTEIRO = [
   ['sala', 'presencial', 'OficinaPresencial', esperar('Encontro presencial')],
   ['sala', 'recepcao', 'OficinaRecepcao', esperar('Entrar na oficina')],
   ['sala', 'aberta', 'OficinaPreparar', esperar('Tudo pronto para entrar?')],
-  ['sala', 'aberta', 'OficinaAoVivo', entrar],
+  ['sala', 'aberta', 'OficinaAoVivo', depois(entrar, girarNaChamada)],
   [
     'sala',
     'aberta',

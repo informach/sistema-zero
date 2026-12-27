@@ -134,3 +134,87 @@ describe('gravação serializada do quadro', () => {
     expect(f.calls).toHaveLength(0)
   })
 })
+
+test('ao voltar a conexão, o Kids confirma uma vez a mesma edição pendente', async () => {
+  const f = fixture()
+  const anterior = Object.getOwnPropertyDescriptor(navigator, 'onLine')
+  const rede = (value: boolean) =>
+    Object.defineProperty(navigator, 'onLine', { configurable: true, value })
+  try {
+    const { result } = renderHook(() =>
+      usePensaBoard(f.transport, false, null, false, undefined, true),
+    )
+    await waitFor(() => expect(result.current.loading).toBe(false))
+    act(() => result.current.create())
+    rede(false)
+    f.setFail(true)
+    await act(() => result.current.save())
+    expect(result.current.waitingForNetwork).toBe(true)
+    expect(result.current.dirty).toBe(true)
+    f.setFail(false)
+    rede(true)
+    await act(async () => {
+      window.dispatchEvent(new Event('online'))
+      window.dispatchEvent(new Event('online'))
+    })
+    await waitFor(() => expect(result.current.dirty).toBe(false))
+    expect(result.current.waitingForNetwork).toBe(false)
+    expect(f.calls).toHaveLength(2)
+    expect(f.calls[1]).toEqual(f.calls[0])
+  } finally {
+    if (anterior) Object.defineProperty(navigator, 'onLine', anterior)
+    else Reflect.deleteProperty(navigator, 'onLine')
+  }
+})
+
+for (const mudou of [false, true]) {
+  test(`Pensa offline na aba recupera só para o autor e respeita a revisão (conflito: ${mudou})`, async () => {
+    const f = fixture()
+    const antes = Object.getOwnPropertyDescriptor(navigator, 'onLine')
+    const rede = (value: boolean) =>
+      Object.defineProperty(navigator, 'onLine', { value, configurable: true })
+    const abrir = (aluno: string, id?: string) =>
+      renderHook(() => usePensaBoard(f.transport, false, id, false, undefined, true, aluno))
+    try {
+      const aba = abrir('aluno-a')
+      await waitFor(() => expect(aba.result.current.loading).toBe(false))
+      act(() => aba.result.current.create())
+      await act(() => aba.result.current.save())
+      const quadro = aba.result.current.board!
+      rede(false)
+      f.setFail(true)
+      act(() => aba.result.current.change({ ...quadro.document, title: 'Meu plano novo' }))
+      await act(() => aba.result.current.save())
+      expect(aba.result.current.guardedInTab).toBe(true)
+      aba.unmount()
+      const outra = abrir('aluno-b', quadro.id)
+      await waitFor(() => expect(outra.result.current.loading).toBe(false))
+      expect(outra.result.current.board?.document.title).toBe(quadro.document.title)
+      outra.unmount()
+      if (mudou) f.external()
+      const autor = abrir('aluno-a', quadro.id)
+      await waitFor(() => expect(autor.result.current.loading).toBe(false))
+      expect(autor.result.current.board?.document.title).toBe('Meu plano novo')
+      rede(true)
+      f.setFail(false)
+      await act(async () => {
+        window.dispatchEvent(new Event('online'))
+      })
+      if (mudou) {
+        expect(autor.result.current.conflict?.document.title).toBe('Outra janela')
+        expect(f.calls).toHaveLength(2)
+        act(() => autor.result.current.resolveConflict(false))
+        expect(autor.result.current.board?.document.title).toBe('Outra janela')
+      } else {
+        await waitFor(() => expect(autor.result.current.dirty).toBe(false))
+        expect(f.calls).toHaveLength(3)
+        expect(f.calls[2]).toEqual(f.calls[1])
+      }
+      const { lerDaAba } = await import('./rascunho-da-aba')
+      expect(lerDaAba('aluno-a', quadro.id)).toBeNull()
+    } finally {
+      if (antes) Object.defineProperty(navigator, 'onLine', antes)
+      else Reflect.deleteProperty(navigator, 'onLine')
+    }
+  })
+}

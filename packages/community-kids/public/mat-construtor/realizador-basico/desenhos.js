@@ -508,7 +508,8 @@ function quickSave() {
   msg('Teste guardado. Mude uma condição e compare os resultados no diário.', 2)
 }
 function fitBoard() {
-  const stage = document.querySelector('article')
+  const stage = document.querySelector('#play article')
+  if (!stage) return
   if (!win && !review && stage.scrollHeight - stage.clientHeight > 1)
     get('play').classList.add('dense')
 }
@@ -818,11 +819,6 @@ const round4 = (x) => x.toLocaleString('pt-BR', { maximumFractionDigits: 4 }),
     return 0
   }
 const stage = document.querySelector('article')
-window.addEventListener('resize', () => {
-  if (!get('play').hidden) {
-    updateSpeech()
-  }
-})
 // Quadros dos casos novos: cada caso diz em `n.p` qual quadro usa, o título e os números dele.
 // O quadro ajuda a fazer a conta. O valor pedido fica com “?” até a etapa ser conferida (S.fim).
 const qNum = (x, casas = 4) =>

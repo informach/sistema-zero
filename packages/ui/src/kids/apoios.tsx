@@ -59,6 +59,15 @@ const APOIOS: readonly Apoio[] = [
   },
 ]
 
+// Na Faísca, ouvir vem primeiro e as explicações são faladas.
+const apoiosDaFaisca = [
+  ...APOIOS.filter(({ chave }) => chave === 'listen'),
+  ...APOIOS.filter(({ chave }) => chave !== 'listen'),
+].map((apoio) =>
+  apoio.chave === 'words' ? { ...apoio, nome: 'Palavras junto aos desenhos' } : apoio,
+)
+const opcoes = (faixa: AgeBand) => (faixa === 'faisca' ? apoiosDaFaisca : APOIOS)
+
 const tituloDosApoios = (faixa: AgeBand) =>
   faixa === 'explorador' ? 'Para ficar mais fácil' : 'Apoios'
 
@@ -67,7 +76,7 @@ export function falaDosApoios(faixa: AgeBand): string[] {
   const qual = desde(faixa, 'construtor') ? 1 : 0
   return [
     `${tituloDosApoios(faixa)}.`,
-    ...APOIOS.map(({ nome, frase }) => `${nome}: ${frase[qual]}`),
+    ...opcoes(faixa).map(({ nome, frase }) => `${nome}: ${frase[qual]}`),
   ]
 }
 
@@ -132,8 +141,8 @@ export function Apoios({
           acoes={
             pequena
               ? (fechar) => (
-                  <Botao papel="terminar" onClick={fechar}>
-                    Pronto!
+                  <Botao papel="terminar" cheio={faixa === 'faisca'} onClick={fechar}>
+                    {faixa === 'faisca' ? 'Pronto!' : 'Pronto'}
                   </Botao>
                 )
               : undefined
@@ -150,22 +159,24 @@ export function Apoios({
             </p>
           ) : null}
           <Lista juntas>
-            {APOIOS.map(({ chave, frase, ...apoio }) => (
+            {opcoes(faixa).map(({ chave, frase, ...apoio }) => (
               <Interruptor
                 key={chave}
                 {...apoio}
-                frase={frase[pequena ? 0 : 1]}
+                frase={faixa === 'faisca' ? undefined : frase[pequena ? 0 : 1]}
                 ligado={atuais[chave]}
                 desligado={somenteLeitura || mudando !== null}
                 onMudar={(ligado) => void mudar({ [chave]: ligado })}
               />
             ))}
           </Lista>
-          <p className="kz-apoio">
-            {pequena
-              ? 'Vale aqui e nas ferramentas. Fica guardado no seu perfil.'
-              : 'As mudanças valem na hora, na plataforma e nas quatro ferramentas.'}
-          </p>
+          {faixa === 'faisca' ? null : (
+            <p className="kz-apoio">
+              {pequena
+                ? 'Vale aqui e nas ferramentas. Fica guardado no seu perfil.'
+                : 'As mudanças valem na hora, na plataforma e nas quatro ferramentas.'}
+            </p>
+          )}
         </Janela>
       ) : null}
     </>

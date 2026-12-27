@@ -62,7 +62,7 @@ export function AjudaParaEntrar({ familia, forgot }: { familia: string | null; f
         <p className="kz-texto">
           A área do responsável fica no{' '}
           {familia ? (
-            <a href={familia} className="underline">
+            <a href={familia} className="kz-entrada__link-ajuda">
               Sistema Zero Família
             </a>
           ) : (
@@ -127,7 +127,7 @@ export function AjudaParaEntrar({ familia, forgot }: { familia: string | null; f
         <p className="kz-texto">
           No Sistema Zero Família, você pode entrar com um código enviado ao seu e-mail. Para criar
           outra senha, use{' '}
-          <a href={forgot} className="underline">
+          <a href={forgot} className="kz-entrada__link-ajuda">
             Esqueci minha senha
           </a>
           .

@@ -2,11 +2,10 @@
 
 import { libraryLearnerName } from '@sistemazero/core/activity-library/learner-names'
 import type { AgeBand } from '@sistemazero/core/age-bands/vocabulary'
-import { EsperaDaFaixa } from '@sistemazero/member-shell/components/estados/estados-da-faixa'
 import type { Materia } from '@sistemazero/ui/kids/mapa'
 import { useEffect, useState } from 'react'
-import { MapaNaoAbriu } from '../moldura/nao-abriu'
 import { MATERIAS } from './dados'
+import { EstadoDoMapa } from './estado-do-mapa'
 import { MapaDasBibliotecas, type PropsDoMapaDasBibliotecas } from './mapa-das-bibliotecas'
 import { MAPAS, type MapaDesenhado, type NivelDoMapa } from './mapas'
 import { useVizinhas } from './vizinhas'
@@ -60,14 +59,23 @@ export function BibliotecaComMapa({
       vale = false
     }
   }, [faixa, materia, nivel, vez])
-  if (desenho === 'falhou')
-    return <MapaNaoAbriu voltar={voltar.href} tentarDeNovo={() => tentar((n) => n + 1)} />
-  if (!desenho || !jogos) return <EsperaDaFaixa ferramenta="mapa" />
+  const titulo = nomeDoMapa(materia, faixa, nivel)
+  if (desenho === 'falhou' || !desenho || !jogos)
+    return (
+      <EstadoDoMapa
+        titulo={titulo}
+        faixa={faixa}
+        materia={materia}
+        nivel={nivel}
+        voltar={voltar}
+        falha={desenho === 'falhou' ? () => tentar((n) => n + 1) : undefined}
+      />
+    )
   return (
     <MapaDasBibliotecas
       {...resto}
       {...desenho}
-      titulo={nomeDoMapa(materia, faixa, nivel)}
+      titulo={titulo}
       jogos={jogos}
       niveis={vizinhas.niveis}
       final={final ?? vizinhas.final}

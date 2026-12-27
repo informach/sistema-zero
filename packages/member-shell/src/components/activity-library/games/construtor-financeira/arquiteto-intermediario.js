@@ -8,7 +8,7 @@ import {
 } from '@sistemazero/core/activity-games/arquiteto-financas'
 import { libraryLearnerName } from '@sistemazero/core/activity-library/learner-names'
 import { adultoDasMaiores, diarioDeTestes, testesGuardados } from '../moldura-das-financas/diario'
-import { palcoDoQuadro, telaDoQuadro } from '../moldura-das-financas/quadro'
+import { escolhasDaRodada, palcoDoQuadro, telaDoQuadro } from '../moldura-das-financas/quadro'
 import { abrirTela } from '../moldura-das-financas/tela'
 import IC from '../vila/icons.json'
 import { advancedChart, advancedStyles } from './arquiteto-avancado'
@@ -2148,6 +2148,8 @@ export function mountInvestigation(element, host, images, baseStyles, escapeText
     phase === 'why' ? evidence() : phase === 'win' && fala.segunda() ? summary() : board
   const noExemplo = (extra) => '<div class="demoDetail" inert>' + extra + '</div>'
   function lado(extra) {
+    if (!field && phase === 'why' && !proof?.gateRI())
+      return escolhasDaRodada(m.ask, reasons(), reason)
     const wonNow = phase === 'win',
       isWhy = phase === 'why'
     return proof?.gateRI()

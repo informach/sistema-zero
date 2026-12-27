@@ -92,7 +92,7 @@ export const aulas: AulaDoAluno[] = [
           ret(52, 72, 450, 34, { c: ROSA[0], b: 'noite', e: 3, r: 6 }),
         ),
         linhas: 0,
-        r: 'A fita rosa.',
+        r: '**A fita rosa**. As duas começam na mesma linha, e ela vai mais longe.',
       },
       {
         p: 'Quantos blocos a fita de baixo tem a mais?',
@@ -106,7 +106,7 @@ export const aulas: AulaDoAluno[] = [
           blocos(40, 140, 5, 100, () => 'papel'),
         ),
         linhas: 0,
-        r: '2 blocos a mais.',
+        r: '**2 blocos a mais**. Conte só os que passam da outra.',
       },
     ],
     jogo: ['basico', 'Qual cobrinha é maior?'],

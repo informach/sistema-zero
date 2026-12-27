@@ -3,7 +3,7 @@
 import type { SectionProgressView } from '@sistemazero/core/learning'
 import type { ProjectCheckOutcome } from '@sistemazero/member-shell/components/lesson-player-context'
 import { ZappyOuvirButton } from '@sistemazero/member-shell/components/zappy-ouvir-button'
-import { Check } from 'lucide-react'
+import { PassoDoProjeto, QuadroDaAula } from '../aula/quadro'
 
 export interface PassoDoPlano {
   texto: string
@@ -47,35 +47,20 @@ export function planoDaParte({
 export function ExploradorPlano({ passos }: { passos: readonly PassoDoPlano[] }) {
   if (!passos.length) return null
   return (
-    <section
-      aria-label="Seu plano"
-      className="fx-carta-plana mx-auto flex w-full max-w-[1100px] flex-col gap-3 p-4 md:p-5"
-    >
-      <div className="flex items-center gap-3">
-        <h2 className="font-black text-(--sz-ink-muted) text-sm uppercase tracking-[0.08em]">
-          Seu plano
-        </h2>
+    <QuadroDaAula
+      titulo="Seu plano"
+      ouvir={
         <ZappyOuvirButton textos={passos.map((passo, index) => `${index + 1}. ${passo.texto}`)} />
-      </div>
-      <ol className="m-0 grid list-none gap-2 p-0 md:grid-cols-2 xl:grid-cols-3">
+      }
+    >
+      <ol className="grid gap-[.5em]">
         {passos.map((passo, index) => (
-          <li
-            // biome-ignore lint/suspicious/noArrayIndexKey: a ordem dos objetivos é a da autoria
-            key={index}
-            className="fx-passo"
-            data-estado={passo.estado}
-            aria-current={passo.estado === 'agora' ? 'step' : undefined}
-          >
-            <span className="fx-passo-bola" aria-hidden>
-              {passo.estado === 'feito' ? <Check className="size-5" strokeWidth={3} /> : index + 1}
-            </span>
-            <span className="text-base leading-snug">
-              {passo.texto}
-              {passo.estado === 'feito' ? <span className="sr-only"> (feito)</span> : null}
-            </span>
-          </li>
+          // biome-ignore lint/suspicious/noArrayIndexKey: a autoria pode repetir o mesmo texto.
+          <PassoDoProjeto key={index} numero={index + 1} estado={passo.estado}>
+            {passo.texto}
+          </PassoDoProjeto>
         ))}
       </ol>
-    </section>
+    </QuadroDaAula>
   )
 }

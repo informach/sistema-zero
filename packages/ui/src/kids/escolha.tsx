@@ -43,6 +43,7 @@ export function Escolhas<T extends string>({
   emLinha = false,
   ladoALado = false,
   colunas = 3,
+  marcarFoto = true,
   className,
 }: {
   rotulo: string
@@ -54,6 +55,8 @@ export function Escolhas<T extends string>({
   emLinha?: boolean
   /** Perguntas de preferência: as opções na mesma linha, com a marca do escolhido. */
   ladoALado?: boolean
+  /** Use false para deixar a prévia da cor ou da grade inteira, sem o ícone sobre ela. */
+  marcarFoto?: boolean
   /** Com `foto`, quantas por linha quando cabe. */
   colunas?: 1 | 2 | 3 | 4 | 5
   className?: string
@@ -104,7 +107,7 @@ export function Escolhas<T extends string>({
             ) : (
               <span className={opcao.foto ? 'kz-nome' : undefined}>{opcao.texto}</span>
             )}
-            {opcao.foto && escolhidas.includes(opcao.id) ? (
+            {marcarFoto && opcao.foto && escolhidas.includes(opcao.id) ? (
               <Ladrilho icone={Check} cor="azul" />
             ) : null}
           </button>

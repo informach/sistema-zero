@@ -37,6 +37,7 @@ import {
   resposta,
 } from '../support/convivio'
 import { conversa, mensagem, PARTE_DA_AULA, pedidoGuardado, recado } from '../support/recados'
+import { PaginaComMenu } from './pagina-com-menu'
 
 /**
  * O Mural, os Recados e a ajuda nas sete faixas, o Clube do Explorador em diante e a Comunidade do Construtor
@@ -103,6 +104,7 @@ const jogos = [
 ]
 const conversas = [
   publicacao('conversa', {
+    isLocked: cena === 'terminou',
     channelId: 'geral',
     isShowcase: false,
     title: 'Meu peixe não para de pular!',
@@ -135,6 +137,7 @@ const aviso = {
 }
 
 function antes({ caminho, metodo }: Chamada): Response | null {
+  if (cena === 'relato-falha' && metodo === 'POST') return new Response('{}', { status: 503 })
   if (cena === 'falha' && /\/threads(\?|$)/.test(caminho) && metodo === 'GET')
     return new Response('{}', { status: 503 })
   if (caminho === '/api/mural/pedidos')
@@ -290,7 +293,19 @@ const hub = hubDeMentira({
   },
   antes,
 })
-window.fetch = Object.assign(hub.responder, { preconnect() {} }) as typeof fetch
+const responder = async (input: RequestInfo | URL, init?: RequestInit) => {
+  const url = new URL(input instanceof Request ? input.url : String(input), location.href)
+  if (
+    (cena === 'abrindo' && url.pathname.endsWith('/teacher-threads/t1')) ||
+    (cena === 'enviando' && url.pathname.endsWith('/teacher-threads/t1/messages'))
+  ) {
+    return new Promise<Response>((_, rejeitar) => {
+      init?.signal?.addEventListener('abort', () => rejeitar(init.signal?.reason), { once: true })
+    })
+  }
+  return hub.responder(input, init)
+}
+window.fetch = Object.assign(responder, { preconnect() {} }) as typeof fetch
 if (params.get('combinados') !== '1') localStorage.setItem(`sz:kids:clube:onboarded:${EU}`, '1')
 else localStorage.removeItem(`sz:kids:clube:onboarded:${EU}`)
 
@@ -522,14 +537,21 @@ if (!root) throw Error('Missing visual qualification root')
 // A faixa na raiz, como o menu faz no app: o CSS comum das faixas depende dela.
 document.documentElement.dataset.szFaixaPlataforma = faixa
 
+function caminhoDaPagina(tela: string) {
+  if (tela.startsWith('clube')) return '/clube-dos-criadores'
+  if (tela === 'comunidade' || tela === 'turma') return '/comunidade'
+  if (tela.startsWith('recado')) return '/recados'
+  if (tela.startsWith('ajuda') || tela.startsWith('explicacao')) return '/como-fazer'
+  return '/mural-dos-criadores'
+}
+
 createRoot(root).render(
   <PecasDoKids>
     <AppRouterContext.Provider value={router}>
       <PlatformSupports band={faixa} viewerId={EU} readOnly={false}>
-        {/* O lugar do menu lateral no computador, para a página ter a largura do app. */}
-        <main data-sz-pagina data-tela={tela} className="min-h-dvh bg-background lg:pl-(--fx-menu)">
+        <PaginaComMenu tela={tela} faixa={faixa} viewerId={EU} caminho={caminhoDaPagina(tela)}>
           {montar()}
-        </main>
+        </PaginaComMenu>
       </PlatformSupports>
     </AppRouterContext.Provider>
   </PecasDoKids>,

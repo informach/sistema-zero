@@ -8,6 +8,7 @@ export { type JanelaDoJogo, janelaDoJogo, TITULO_DA_JANELA } from './janela'
 export {
   type AberturaDeUmJogo,
   aberturaComExemplo,
+  alternativasDoJogo,
   type FimDeUmJogo,
   type Jogo,
   TelaDeUmJogo,

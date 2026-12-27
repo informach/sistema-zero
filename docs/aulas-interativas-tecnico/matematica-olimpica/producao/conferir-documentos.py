@@ -67,10 +67,10 @@ def main():
         if result['pdf']['paginas'] != result['word']['paginas']:
             result['divergenciaPaginacao'] = True
         results.append(result)
-        if book['stem'] == 'apostila':
+        if book['stem'] == 'cadernos-de-prova':
             group = 'infancia' if book['band'] in ['faisca','explorador','construtor'] else 'adolescencia' if book['band'] in ['inventor','arquiteto','visionario'] else 'adultos'
             samples.setdefault(group, []).append((pdf,1,book['band']+' - capa'))
-            samples[group].append((pdf,min(5,result['pdf']['paginas']),book['band']+' - apoio'))
+            samples[group].append((pdf,min(5,result['pdf']['paginas']),book['band']+' - questões'))
         print(book['band'],book['stem'],result['pdf']['paginas'],result['word']['paginas'],len(result['pdf']['errors'])+len(result['word']['errors']),flush=True)
     out = ROOT / 'tmp/matematica-olimpica/inspecao-documentos'
     out.mkdir(parents=True,exist_ok=True)

@@ -1,5 +1,5 @@
 import type { EditorFrameInfo } from '@sistemazero/ui/editor-frame'
-import { createContext, type ReactNode, useContext } from 'react'
+import { createContext, type ReactElement, type ReactNode, useContext } from 'react'
 
 /**
  * CHROME DO HOST na Topbar e na lista de projetos (07/09/2026): o botão de esconder o
@@ -90,6 +90,8 @@ export interface StudioHostChrome {
   syncing?: boolean
   menu: StudioHostChromeMenu | null
   status: StudioHostChromeStatus | null
+  /** O selo do rascunho da aula ao lado do nome, enquanto a atividade está dentro da página. */
+  lessonStatus?: ReactElement | null
   back: StudioHostChromeBack | null
   account: StudioHostChromeAccount | null
   /** O "Me ajuda" das faixas com a barra do design system; ausente, o botão não aparece. */

@@ -3,13 +3,13 @@
 import { CertificateBlockView } from '@sistemazero/member-shell/components/certificate-block'
 import { DialogueBlockView } from '@sistemazero/member-shell/components/dialogue-block'
 import { EbookBlockView } from '@sistemazero/member-shell/components/ebook/ebook-block'
+import { Recado } from '@sistemazero/member-shell/components/kids'
 import { useLessonPlayer } from '@sistemazero/member-shell/components/lesson-player-context'
 import { LessonVideo } from '@sistemazero/member-shell/components/lesson-video'
 import { MaterialsBlockView } from '@sistemazero/member-shell/components/materials-block'
 import { MoldaBlockView } from '@sistemazero/member-shell/components/molda/molda-block'
 import { PintaBlockView } from '@sistemazero/member-shell/components/pinta/pinta-block'
 import { StudioBlockView } from '@sistemazero/member-shell/components/studio/studio-block'
-import type { StudioShareResult } from '@sistemazero/studio'
 import { type CorDeFuncao, RotuloDaAtividade, usePecasDoKids } from '@sistemazero/ui/kids'
 import {
   Award,
@@ -48,7 +48,7 @@ import { ConhecaBlockView } from '../conheca/conheca-block'
 import { PensaBlockView } from '../pensa/pensa-block'
 import { ZappyStill } from './mascot'
 import { ZappyAnimated } from './mascot-animated'
-import { MuralCelebration } from './mural-celebration'
+import { MuralCelebration, type PublicacaoDaAula } from './mural-celebration'
 import { LessonQuiz } from './quiz'
 
 /**
@@ -309,6 +309,21 @@ function Materials({
  * de verdade é o backend.
  */
 function ComingSoon({ content }: { content: ComingSoonBlock }) {
+  if (usePecasDoKids()) {
+    const titulo = 'Esta aula ainda está sendo preparada'
+    const frase = 'Volte daqui a pouquinho, que ela vai estar te esperando!'
+    const mensagem = content.message?.trim()
+    return (
+      <Recado
+        className="kz-aula-em-breve"
+        titulo={titulo}
+        figura={<img src="/ilustra/cenas/julio.webp" alt="" />}
+        ouvir={mensagem ? [titulo] : [titulo, frase]}
+      >
+        {mensagem || frase}
+      </Recado>
+    )
+  }
   return (
     <div className="kids-unit-muted flex flex-col gap-3">
       {/* Chip NEUTRO de propósito: os coloridos são de ATIVIDADE (Assista, Responda,
@@ -353,7 +368,7 @@ export function CreatorStudioBlock({
 }) {
   const router = useRouter()
   const player = useLessonPlayer()
-  const [shared, setShared] = useState<StudioShareResult | null>(null)
+  const [shared, setShared] = useState<PublicacaoDaAula | null>(null)
   // Ao fechar a celebração do Mural, REVALIDA os dados do servidor: publicar pode ter
   // feito o aluno SUBIR DE NÍVEL (marco course_showcased já gravado no members), e o
   // refresh re-busca a gamificação do layout → o LevelUpWatcher acende a festa do rank

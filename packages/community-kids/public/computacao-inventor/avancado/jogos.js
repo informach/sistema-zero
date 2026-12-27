@@ -1989,6 +1989,7 @@ function describe() {
 
 // O que este nível tem de seu na tela comum (`computacao-comum/tela.js`).
 Object.assign(nivel, {
+  lugar: () => ({ 4: 'oficina', 5: 'horta' })[id] ?? 'lab',
   classe: () => 'mission h' + id + ' r' + r,
   noPalco: () =>
     s.tested && (id === 0 || (id === 1 && r > 0))

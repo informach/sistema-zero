@@ -292,6 +292,7 @@ export function MercadoGame({
           disabled={disabled}
           onClick={pay}
           className="px-8 text-xl"
+          style={{ minHeight: 'max(56px, calc(56px / var(--fg-escala, 1)))' }}
         >
           <FaiscaFinArt name="moeda" className="size-8" />
           Pagar

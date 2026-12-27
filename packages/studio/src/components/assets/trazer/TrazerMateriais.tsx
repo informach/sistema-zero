@@ -14,6 +14,7 @@ import { usePintaImporter } from '../importers/usePintaImporter'
 import { useTeamImporter } from '../importers/useTeamImporter'
 import { EstadoDaGaleria, textosDaGaleria } from '../pecasDaGaleria'
 import { teamArtNeeds3D } from '../TeamImportDialog'
+import { DesenhoNoJogo } from './DesenhoNoJogo'
 import { BarraDoTrazer, FiltroDeTipo, Miniatura, SeloDoItem, tipoComDetalhe } from './TrazerPecas'
 import {
   bytesDoDataUrl,
@@ -128,6 +129,7 @@ export default function TrazerMateriais({
   const [foco, setFoco] = useState<string | null>(null)
   const [trazendo, setTrazendo] = useState<{ i: number; n: number } | null>(null)
   const [pausa, setPausa] = useState<Pausa | null>(null)
+  const [trazido, setTrazido] = useState<ItemTrazer | null>(null)
   const [resultado, setResultado] = useState<string | null>(null)
   const [copiado, setCopiado] = useState(false)
   const [agora] = useState(() => Date.now())
@@ -278,6 +280,8 @@ export default function TrazerMateriais({
           ? t('trazerMateriais.resultado.um')
           : t('trazerMateriais.resultado.n', { n: trazidos.length }),
     )
+    const unico = trazidos[0]
+    if (kids && fila.length === 1 && unico?.fonte === 'pinta') setTrazido(unico)
     if (trazidos.length > 0) onBrought?.(trazidos.map((item) => item.name))
   }
 
@@ -392,6 +396,10 @@ export default function TrazerMateriais({
     </div>
   )
 
+  if (trazido)
+    return (
+      <DesenhoNoJogo desenho={trazido} continuar={onClose} trazerOutro={() => setTrazido(null)} />
+    )
   return (
     <Modal
       open

@@ -25,6 +25,7 @@ export interface ProntoDaFaixa {
   /** Guardando ou enviando: o botão fica ocupado. */
   finishing: boolean
   festa: boolean
+  festaCurta: boolean
   fecharFesta: () => void
   /** "Meus desenhos". Na aula não há para onde ir. */
   sair: (() => void) | null
@@ -33,7 +34,7 @@ export interface ProntoDaFaixa {
 }
 
 export function Festa({
-  pronto: { festa, fecharFesta, sair, enviado },
+  pronto: { festa, festaCurta, fecharFesta, sair, enviado },
   onReturn,
   obra,
 }: {
@@ -47,6 +48,8 @@ export function Festa({
   if (!festa) return null
   return (
     <JanelaDoZappy
+      festaCurta={festaCurta}
+      semX={festaCurta}
       titulo={COPY.faisca.festaTitulo}
       frase={
         enviado
@@ -124,6 +127,7 @@ export function useProntoDaFaixa(faixa: FaixaDoEditor, onBack: (() => void) | nu
     pronto,
     finishing,
     festa,
+    festaCurta: faixa === 'faisca' && !naAula && Boolean(sair),
     fecharFesta: () => setFesta(false),
     sair,
     enviado: Boolean(aoTerminar),

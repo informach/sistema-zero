@@ -15,18 +15,20 @@ import Link from 'next/link'
 import { daEscola, type OrigemDoPedido, type Pedido, pedidoDe, pedidosFeitos } from '@/lib/pedidos'
 import { arteDaFamilia } from '../moldura/familia'
 import { NaoAbriu } from '../moldura/nao-abriu'
+import { AjudaDoPedido } from './ajuda-do-pedido'
 import { ORIGEM, RecadosDoPedido, SeloDoEstado } from './selos'
 
 function Linha({
   pedido,
-  crianca,
+  faixa,
   primeiro,
 }: {
   pedido: Pedido
-  crianca: boolean
+  faixa: AgeBand
   /** O botão amarelo é um só: o do primeiro que abre. */
   primeiro: boolean
 }) {
+  const crianca = !desde(faixa, 'construtor')
   return (
     <Cartao
       como="li"
@@ -61,6 +63,8 @@ function Linha({
         >
           {pedido.acao}
         </Botao>
+      ) : faixa === 'faisca' ? (
+        <AjudaDoPedido titulo={pedido.titulo} />
       ) : null}
     </Cartao>
   )
@@ -201,7 +205,7 @@ export function ParaFazer({
                 <Linha
                   key={pedido.chave}
                   pedido={pedido}
-                  crianca={crianca}
+                  faixa={faixa}
                   primeiro={pedido === primeiro}
                 />
               ))}

@@ -740,7 +740,7 @@ export function mountAdvanced({
   function noteListVI() {
     const ids = recordKeys()
     vOpen(
-      'finder',
+      'finder listaMapa',
       'Meus registros',
       `<div class="vHead">${pic('book')}<div><small>${host.screen === 'field' ? 'CADERNO DE INVESTIGAÇÃO' : 'Diário de testes'}</small><h2 tabindex="-1">Meus registros</h2></div>${xclose()}</div>
  <p>${ids.length ? 'Escolha uma anotação para rever a estrela e seus testes.' : `Abra uma atividade e use o ${TITULO_DO_DIARIO} para registrar um teste, uma previsão ou uma explicação.`}</p>
@@ -804,7 +804,7 @@ export function mountAdvanced({
       ['Renda variável', 18, 20],
     ]
     vOpen(
-      'project',
+      'project listaMapa',
       'Revisão em 20 questões',
       `<div class="vHead">${pic('book')}<div><small>REVISÃO · ${seen} DE 20 RESOLVIDAS</small><h2 tabindex="-1">Qual tema praticar?</h2></div>${xclose()}</div><p class="vPrompt">Esta seleção usa as questões extras da biblioteca e a distribuição de temas do Nível 3 da OLITEF. É um treino livre, sem tempo ou nota oficial.</p>
  ${list
@@ -879,7 +879,7 @@ export function mountAdvanced({
     choices.push(...choices.splice(0, offset))
     const unit = [12, 25].includes(j) ? '%' : 'R$'
     vOpen(
-      'project',
+      'project listaMapa',
       review ? 'Revisão em 20 questões' : 'Outro cenário',
       `<div class="vHead">${pic(DATA[j - 1][1])}<div><small>${review ? 'REVISÃO · ' + (setVA.indexOf(j) + 1) + ' DE 20' : 'PRÁTICA EXTRA · ' + j + ' DE 48'}</small><h2 tabindex="-1">${review ? (setVA.indexOf(j) < 10 ? 'Finanças básicas' : setVA.indexOf(j) < 18 ? 'Renda fixa' : 'Renda variável') : 'Outro cenário'}</h2></div>${btn('hearQuiz', ico('Volume2'), 'cross', title('Ouvir questão')) + xclose()}</div>
  <p class="vPrompt">${safeV(q)}</p><div class="quizVA">${numeric ? '<label>Resposta em ' + unit + ' <input id="valueVA" inputmode="decimal" placeholder="0,00" maxlength="12"></label>' : choices.map((x, i) => btn('ansVA:' + i, safeV(x), '', pr(false))).join('')}</div>
@@ -988,7 +988,7 @@ export function mountAdvanced({
     else if (a === 'revVA' && setVA.includes(i)) extraVA(i, true)
     else if (a === 'newRound')
       vOpen(
-        'project',
+        'project confirmacaoMapa',
         'Refazer revisão',
         `<h2 tabindex="-1">Refazer as 20 questões?</h2><p>Apenas o resultado da revisão será apagado. O mapa, o ${DIARIO} e o projeto continuam salvos.</p><div class="vFoot">` +
           btn('reviewVA', 'Manter') +
@@ -1051,7 +1051,7 @@ export function mountAdvanced({
     const intro = `<div class="vHead">${pic(adult ? 'cinemaRA' : 'ticket' in ART ? 'ticket' : 'graph')}<div><small>MEU PROJETO · MOSTRA DE CINEMA</small><h2 tabindex="-1">${['Qual sala reservar?', 'E se o público cair?', 'Parecer para a escola'][step]}</h2></div>${btn('hearFilm', ico('Volume2'), 'cross', title('Ouvir instruções')) + xclose()}</div>
  <div class="vSteps">${['Planejar', 'Comparar', 'Defender'].map((x, i) => btn('film:' + i, i + 1 + ' · ' + x, i === step ? 'primary' : '', pr(i === step) + (i && f.plans.length < 2 ? ' disabled' : ''))).join('')}</div>`
     const open = (body) => {
-      vOpen('project', 'Mostra de cinema', intro + body)
+      vOpen('project painelMapa', 'Mostra de cinema', intro + body)
       vd.querySelectorAll('[data-do^="film:"]').forEach((b, i) => {
         b.onclick = () => film(i)
       })
@@ -1139,7 +1139,7 @@ export function mountAdvanced({
       compare.onclick = () => film(1)
       vd.querySelector('[data-do=clearFilm]').onclick = () => {
         vOpen(
-          'project',
+          'project confirmacaoMapa',
           'Reiniciar a mostra',
           `<h2 tabindex="-1">Excluir os planos e o parecer?</h2><p>Seu ${DIARIO} e suas estrelas serão mantidos.</p><div class="vFoot">` +
             btn('cancelFilm', 'Cancelar', 'primary') +

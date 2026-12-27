@@ -3,7 +3,6 @@ import {
   PathnameContext,
   SearchParamsContext,
 } from 'next/dist/shared/lib/hooks-client-context.shared-runtime'
-import { useMemo, useState } from 'react'
 import { createRoot } from 'react-dom/client'
 import { LessonPlayer } from '../../src/app/(app)/cursos/[slug]/aulas/[lessonId]/lesson-player-client'
 import { CommunityFrame } from '../../src/components/community/community-frame'
@@ -21,6 +20,7 @@ import {
   trilhaDeExemplo,
   type VariacaoDoAprender,
 } from './aprender-cursos-exemplo'
+import { useRoteadorAprender } from './roteador-aprender'
 
 /**
  * As telas de cursos da Mesa da família (lote 4) com os componentes reais e a moldura: o Aprender
@@ -72,16 +72,7 @@ function Tela({ url }: { url: URL }) {
 }
 
 function Fixture() {
-  const [href, setHref] = useState(() => window.location.pathname + window.location.search)
-  const url = useMemo(() => new URL(href, window.location.origin), [href])
-  const router = useMemo(() => {
-    const go = (next: string) => {
-      const target = new URL(next, window.location.href)
-      window.history.replaceState(null, '', target.pathname + target.search + target.hash)
-      setHref(target.pathname + target.search)
-    }
-    return { back() {}, forward() {}, refresh() {}, prefetch() {}, push: go, replace: go }
-  }, [])
+  const { url, router } = useRoteadorAprender()
   const semCrianca = url.searchParams.get('variacao') === 'sem-crianca'
   return (
     <AppRouterContext.Provider value={router as never}>

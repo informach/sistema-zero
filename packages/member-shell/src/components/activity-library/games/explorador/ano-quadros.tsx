@@ -2396,7 +2396,7 @@ export function QuadroContas({ q, v, travado, parado, marks, mudar }: PropsDoQua
     <div
       role="group"
       aria-label={nome}
-      className="grid grid-cols-2 place-items-center gap-1.5 rounded-2xl p-1.5 sm:flex sm:items-center"
+      className="flex flex-col-reverse items-center gap-1.5 rounded-2xl p-1 @min-[570px]:flex-row"
       style={{ background: COR.fundo3 }}
     >
       {parado ? null : (
@@ -2411,8 +2411,8 @@ export function QuadroContas({ q, v, travado, parado, marks, mudar }: PropsDoQua
         </Botao>
       )}
       <output
-        className="order-first col-span-2 text-center sm:order-none"
-        style={{ ...BALOO, minWidth: 62, fontSize: 36, color: COR.tinta }}
+        className="text-center text-[28px] @min-[570px]:text-[36px]"
+        style={{ ...BALOO, minWidth: 56, color: COR.tinta }}
       >
         {v[i] || '?'}
       </output>
@@ -2429,7 +2429,7 @@ export function QuadroContas({ q, v, travado, parado, marks, mudar }: PropsDoQua
     </div>
   )
   return (
-    <div className="flex w-full flex-col items-center gap-3">
+    <div className="@container flex w-full flex-col items-center gap-3">
       {Array.from({ length: q.quantas }, (_, i) => {
         const ruim = marks.has(`conta-${i}`)
         return (
@@ -2438,13 +2438,13 @@ export function QuadroContas({ q, v, travado, parado, marks, mudar }: PropsDoQua
             key={i}
             role="group"
             aria-label={`Conta ${i + 1}`}
-            className="flex w-full max-w-[42rem] flex-wrap items-center justify-center gap-x-3 gap-y-2 p-3"
+            className="flex w-full max-w-[42rem] flex-wrap items-center justify-center gap-1 p-1.5 text-[24px] @min-[570px]:gap-3 @min-[570px]:p-3 @min-[570px]:text-[36px]"
             style={{ ...cartao, ...(ruim ? { boxShadow: `0 0 0 5px ${COR.vermelho}` } : {}) }}
           >
             {numero(2 * i, `primeiro número da conta ${i + 1}`)}
-            <span style={{ ...BALOO, fontSize: 36, color: COR.ilhaEscura }}>{sinal}</span>
+            <span style={{ ...BALOO, color: COR.ilhaEscura }}>{sinal}</span>
             {numero(2 * i + 1, `segundo número da conta ${i + 1}`)}
-            <span style={{ ...BALOO, fontSize: 36, color: COR.tinta }}>= {q.alvo}</span>
+            <span style={{ ...BALOO, color: COR.tinta }}>= {q.alvo}</span>
           </div>
         )
       })}

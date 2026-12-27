@@ -1,9 +1,9 @@
 'use client'
 
 import type { SeloDeSalvarDaFaixaProps } from '@sistemazero/member-shell/components/estados/estados-da-faixa'
-import { Botao, Guardado, Lembrete } from '@sistemazero/member-shell/components/kids'
+import { Botao, Guardado, Lembrete, Selo } from '@sistemazero/member-shell/components/kids'
 import { ZappyOuvirButton } from '@sistemazero/member-shell/components/zappy-ouvir-button'
-import { Cloud, RefreshCw } from 'lucide-react'
+import { Cloud, CloudOff, RefreshCw } from 'lucide-react'
 import { useEffect, useState } from 'react'
 import { ChamarAdulto } from './chamar-adulto'
 
@@ -43,6 +43,14 @@ export function SeloDeGuardar({
   const [ocupado, setOcupado] = useState(false)
   const demorou = useDepoisDe(estado === 'guardando', GUARDANDO_DEPOIS_MS)
   if (estado === 'guardando') return demorou ? <Guardado estado="guardando" /> : null
+  if (estado === 'aqui' && ferramenta === 'studio')
+    return (
+      <span role="status">
+        <Selo tipo="aqui" icone={CloudOff}>
+          Guardado neste aparelho
+        </Selo>
+      </span>
+    )
   if (estado === 'guardado' || estado === 'aqui') return <Guardado estado={estado} />
   const velha = estado === 'atualizar'
   const titulo = velha ? 'Esta tela precisa atualizar.' : 'Não guardou agora.'

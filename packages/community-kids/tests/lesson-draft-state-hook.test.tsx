@@ -1,5 +1,6 @@
 import { describe, expect, test } from 'bun:test'
 import { useLessonDraftState } from '@sistemazero/member-shell/components/lesson-draft-status'
+import { AvisoDoEstudioOffline } from '@sistemazero/member-shell/components/lesson-section-nav'
 import type {
   LessonDraftChannel,
   LessonDraftState,
@@ -63,4 +64,35 @@ describe('useLessonDraftState', () => {
     view.unmount()
     expect(fila.ouvintes.size).toBe(0)
   })
+})
+
+test.each([
+  'explorador',
+  'construtor',
+  'inventor',
+  'arquiteto',
+  'visionario',
+  'realizador',
+] as const)('o aviso da aula só confirma o bloco que ficou neste aparelho (%s)', (faixa) => {
+  const fila = canal({ antigo: { status: 'offline', message: null } })
+  const { container, unmount } = render(
+    <AvisoDoEstudioOffline faixa={faixa} canal={fila.channel} blocos={['atual']} />,
+  )
+  expect(container.textContent).toBe('')
+  act(() => fila.mudar('atual', { status: 'offline', message: null, migrating: true }))
+  expect(container.textContent).toBe('')
+  act(() => fila.mudar('atual', { status: 'offline', message: null }))
+  const projeto = ['arquiteto', 'visionario', 'realizador'].includes(faixa)
+  expect(container.textContent).toContain(
+    projeto
+      ? 'O seu projeto está guardado neste aparelho.'
+      : 'O seu jogo está guardado neste aparelho.',
+  )
+  expect(container.textContent).toContain(
+    faixa === 'explorador' ? 'continuar mexendo' : 'Quando ela voltar',
+  )
+  act(() => fila.mudar('atual', { status: 'saved', message: null }))
+  expect(container.textContent).toBe('')
+  unmount()
+  expect(fila.ouvintes.size).toBe(0)
 })

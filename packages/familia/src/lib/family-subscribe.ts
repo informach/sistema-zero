@@ -298,11 +298,11 @@ const PHASE_COPY: Record<OrderPhase, { title: string; text: string }> = {
   },
   processing: {
     title: 'Pagamento em andamento',
-    text: 'Estamos esperando a confirmação do pagamento. Pode deixar esta tela aberta.',
+    text: 'Recebemos seu pedido. Aguarde a confirmação do pagamento antes de tentar de novo.',
   },
   activating: {
     title: 'Pagamento confirmado',
-    text: 'Estamos liberando a assinatura na conta da família. Pode deixar esta tela aberta.',
+    text: 'Estamos liberando sua assinatura. Você pode acompanhar o pedido em Compras.',
   },
   done: {
     title: 'Assinatura liberada',

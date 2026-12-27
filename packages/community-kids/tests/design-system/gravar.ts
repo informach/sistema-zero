@@ -11,8 +11,8 @@ if (avisos.length) {
   process.exit(1)
 }
 writeFileSync(ARQUIVO, `${JSON.stringify(agora, null, 2)}\n`)
-const soma = (desenho: 'classe' | 'janela' | 'cor') =>
+const soma = (desenho: 'classe' | 'janela' | 'cor' | 'controle') =>
   Object.values(agora.telas).reduce((total, tela) => total + (tela[desenho] ?? 0), 0)
 console.log(
-  `Ainda fora do design system: ${Object.keys(agora.telas).length} telas (${soma('classe')} classes antigas, ${soma('janela')} janelas à mão, ${soma('cor')} cores à mão), ${Object.keys(agora.folhas).length} folhas e ${Object.keys(agora.porFaixa).length} componentes com nome de faixa.`,
+  `Ainda fora do design system: ${Object.keys(agora.telas).length} telas (${soma('classe')} classes antigas, ${soma('janela')} janelas à mão, ${soma('cor')} cores à mão, ${soma('controle')} controles nativos), ${Object.keys(agora.folhas).length} folhas e ${Object.keys(agora.porFaixa).length} componentes com nome de faixa.`,
 )

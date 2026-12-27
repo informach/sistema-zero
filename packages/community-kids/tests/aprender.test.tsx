@@ -2,7 +2,7 @@ import { afterEach, describe, expect, test } from 'bun:test'
 import { AGE_BANDS, type AgeBand } from '@sistemazero/core/age-bands'
 import type { LearnerTracksView, LearnerTrackView } from '@sistemazero/core/band-tracks'
 import { composeParaFazer } from '@sistemazero/member-shell/lib/para-fazer'
-import { cleanup } from '@testing-library/react'
+import { cleanup, fireEvent } from '@testing-library/react'
 import { ComoAprender } from '../src/components/kids/aprender/como-aprender'
 import { Aprender, type DadosDoAprender } from '../src/components/kids/aprender/tela'
 import { ParaFazer } from '../src/components/kids/para-fazer/tela'
@@ -236,6 +236,15 @@ describe('Aprender', () => {
 })
 
 describe('Para fazer', () => {
+  test('Faísca oferece ajuda sem abrir o pedido exclusivo da escola', () => {
+    const view = paraFazer('faisca')
+    expect(view.queryByRole('link', { name: /A vila dos comandos/ })).toBeNull()
+    fireEvent.click(view.getByRole('button', { name: 'Me ajuda: A vila dos comandos' }))
+    expect(view.getByText('Este pedido não abre agora')).toBeTruthy()
+    expect(view.getByRole('button', { name: 'Chamar um adulto' })).toBeTruthy()
+    fireEvent.click(view.getByRole('button', { name: 'Voltar' }))
+    expect(view.queryByText('Este pedido não abre agora')).toBeNull()
+  })
   test('da escola, da família e o que começou; o que é só da escola não abre', () => {
     const view = paraFazer('construtor')
     expect(titulos(view).slice(0, 3)).toEqual(['Da escola', 'Da família', 'Continuar'])

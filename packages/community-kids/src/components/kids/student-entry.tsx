@@ -64,11 +64,13 @@ function isCodeProblem(error: unknown): boolean {
 
 export function StudentEntry({
   profiles: deviceProfiles,
+  familia = '/login/responsavel',
   unavailable = false,
   destination = '/',
   preferredProfileId,
 }: {
   profiles: StudyProfile[]
+  familia?: string
   unavailable?: boolean
   destination?: string
   /**
@@ -137,12 +139,12 @@ export function StudentEntry({
     gridRef.current?.querySelector<HTMLElement>(`[data-entry-focus="${preferredId}"]`)?.focus()
   }, [preferredId, showCode, ready])
   useEffect(() => {
-    if (showCode || !returnFocus.current) return
+    if (showCode || pinTarget || !returnFocus.current) return
     gridRef.current
       ?.querySelector<HTMLElement>(`[data-entry-focus="${returnFocus.current}"]`)
       ?.focus()
     returnFocus.current = null
-  }, [showCode])
+  }, [showCode, pinTarget])
   function openCode(profile: StudyProfile | null, opener: string) {
     returnFocus.current = opener
     setSelected(profile)
@@ -196,7 +198,7 @@ export function StudentEntry({
     }
   }
   async function redeem() {
-    if (busy) return
+    if (!ready || busy) return
     setBusy(true)
     setError('')
     setCodeError('')
@@ -217,6 +219,35 @@ export function StudentEntry({
     profile?.name ? (
       <UserAvatar avatarUrl={profile.photoUrl ?? null} firstName={profile.name} size="xl" />
     ) : undefined
+
+  // Voltar do PIN não deve navegar para a mesma rota nem perder a aula de destino.
+  const sairDoNumero = () => {
+    if (busy) return
+    // O código já foi resgatado. Releia os perfis para incluir o que acaba de ser autorizado.
+    if (showCode) {
+      window.location.assign(
+        destination === '/'
+          ? '/login/aluno'
+          : `/login/aluno?next=${encodeURIComponent(destination)}`,
+      )
+      return
+    }
+    returnFocus.current = pinTarget?.id ?? null
+    setPinTarget(null)
+    setPinRefused(null)
+    setPin('')
+    setError('')
+  }
+  const voltarDoNumero = (
+    <PeDaPorta
+      voltar={null}
+      antes={
+        <Botao papel="outro" icone={ArrowLeft} disabled={busy} onClick={sairDoNumero}>
+          Voltar
+        </Botao>
+      }
+    />
+  )
 
   if (pinTarget && pinRefused)
     return (
@@ -246,7 +277,7 @@ export function StudentEntry({
           </Botao>
           <ChamarDaEntrada cheio />
         </CartaoDaPorta>
-        <PeDaPorta voltar="/login/aluno" />
+        {voltarDoNumero}
       </>
     )
 
@@ -310,7 +341,7 @@ export function StudentEntry({
             </Botao>
           </form>
         </CartaoDaPorta>
-        <PeDaPorta voltar="/login/aluno" />
+        {voltarDoNumero}
       </>
     )
   }
@@ -396,7 +427,8 @@ export function StudentEntry({
               campoRef={codeRef}
               valor={code}
               erro={Boolean(codeError)}
-              desligado={busy}
+              // Antes da hidratação, colar no HTML inicial perde o código ao preparar o aparelho.
+              desligado={!ready || busy}
               descritoPor={codeError ? 'study-code-error' : 'study-code-help'}
               onChange={(valor) => {
                 setCode(valor)
@@ -435,7 +467,7 @@ export function StudentEntry({
             <ChamarDaEntrada />
           </div>
         </CartaoDaPorta>
-        <PeDaPorta />
+        <PeDaPorta voltar={null} familia={familia} />
       </>
     )
   }
@@ -462,6 +494,7 @@ export function StudentEntry({
                   avatarUrl={profile.photoUrl ?? null}
                   firstName={profile.name}
                   size="xl"
+                  className="size-full border-0"
                 />
               </span>
               <strong className="kz-titulo">{profile.name}</strong>
@@ -506,7 +539,7 @@ export function StudentEntry({
           <ChamarDaEntrada />
         </div>
       </QuemEEsse>
-      <PeDaPorta />
+      <PeDaPorta voltar={null} familia={familia} />
     </div>
   )
 }

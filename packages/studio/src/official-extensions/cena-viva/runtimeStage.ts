@@ -367,6 +367,7 @@ export const cenaStageShellSource = `
     if (P.stars !== count) {
       var up = typeof P.stars === 'number' && count > P.stars;
       P.stars = count;
+      report({ acao: 'placar', estrelas: count });
       var html = '';
       for (var i = 0; i < STATE_ICONS.maxStars; i++) html += starSvg(i < count, P.guia ? 'min(10vw,44px)' : 44);
       P.placar.innerHTML = html;

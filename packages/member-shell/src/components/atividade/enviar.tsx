@@ -4,16 +4,29 @@ import {
   Botao,
   Campo,
   Desenho,
+  Fechar,
   Foto,
   Janela,
   Lembrete,
+  MioloDaJanela,
   quandoFoi,
   useChamarAdulto,
   usePecasDoKids,
+  ZappyDaCasa,
 } from '@sistemazero/ui/kids'
 import { Textarea } from '@sistemazero/ui/textarea'
-import { Check, CheckCheck, CheckCircle2, Lightbulb, Send, Share2, Undo2 } from 'lucide-react'
-import { useEffect, useState } from 'react'
+import {
+  ArrowRight,
+  Check,
+  CheckCheck,
+  CheckCircle2,
+  Lightbulb,
+  RotateCcw,
+  Send,
+  Share2,
+  Undo2,
+} from 'lucide-react'
+import { useEffect, useId, useRef, useState } from 'react'
 import { VoiceInputButton } from '../voice-input/voice-input-button'
 import { ZappyOuvirButton } from '../zappy-ouvir-button'
 import { useFaixaDaAtividade } from './faixa'
@@ -229,9 +242,6 @@ export function JanelaDeEnviado({
       onFechar={onFechar}
       acoes={(fechar) => (
         <>
-          <Botao papel="seguir" grande onClick={fechar}>
-            Continuar a aula
-          </Botao>
           {onCompartilhar ? (
             <Botao
               papel="outro"
@@ -245,6 +255,9 @@ export function JanelaDeEnviado({
               Compartilhar
             </Botao>
           ) : null}
+          <Botao papel="seguir" icone={ArrowRight} iconeNoFim grande onClick={fechar}>
+            Continuar a aula
+          </Botao>
         </>
       )}
     />
@@ -263,6 +276,75 @@ export function quandoFoiEnviado(quando: string | null | undefined, kids: boolea
   if (!kids) return `em ${new Date(quando).toLocaleString('pt-BR')}`
   const dia = quandoFoi(quando, { hora: true })
   return /^\d/.test(dia) ? `em ${dia}` : dia
+}
+
+/** O resultado da tentativa atual. O histórico continua no rodapé ao voltar à edição. */
+export function ResultadoDoProjeto({
+  falhou,
+  quando,
+  capa: carregarCapa,
+  onVoltar,
+  onEnviar,
+  onCompartilhar,
+}: {
+  falhou: boolean
+  quando: string | null
+  capa: () => Promise<string | null>
+  onVoltar: () => void
+  onEnviar: () => void
+  onCompartilhar?: () => void
+}) {
+  const id = useId()
+  const painel = useRef<HTMLDivElement>(null)
+  const { primeiras, faisca } = useFaixaDaAtividade()
+  const chamar = useChamarAdulto()
+  const capa = useCapa(faisca ? undefined : carregarCapa)
+  const titulo = falhou ? 'Não foi possível enviar o projeto' : 'Projeto enviado!'
+  const ajuda = falhou
+    ? 'Ele está guardado aqui. Nada se perdeu.'
+    : 'Você pode continuar editando e enviar de novo quando quiser.'
+  const data = quandoFoiEnviado(quando, true)
+  useEffect(() => {
+    painel.current?.focus()
+  }, [])
+  return (
+    <div
+      ref={painel}
+      role="region"
+      tabIndex={-1}
+      aria-labelledby={id}
+      className="kz-resultado-do-projeto"
+    >
+      <Fechar rotulo="Voltar ao editor" className="kz-janela__fechar" onClick={onVoltar} />
+      {capa ? <Foto src={capa} className="aspect-video" /> : null}
+      <MioloDaJanela
+        id={id}
+        titulo={titulo}
+        alerta={falhou}
+        figura={<ZappyDaCasa jeito={falhou ? 'thinking' : 'celebrating'} />}
+        ouvir={<ZappyOuvirButton compacto textos={[titulo, ajuda]} />}
+        frase={!falhou && data ? `Foi ${data}. ${ajuda}` : ajuda}
+        acoes={
+          <>
+            <Botao
+              papel={falhou ? 'denovo' : 'outro'}
+              icone={RotateCcw}
+              grande={primeiras}
+              onClick={onEnviar}
+            >
+              {falhou ? 'Tentar de novo' : 'Enviar de novo'}
+            </Botao>
+            {falhou && primeiras ? chamar?.({}) : null}
+            {!falhou && onCompartilhar ? (
+              <Botao papel="seguir" icone={Share2} onClick={onCompartilhar}>
+                Compartilhar
+              </Botao>
+            ) : null}
+          </>
+        }
+      />
+    </div>
+  )
 }
 
 /** O que aconteceu com o envio, embaixo da ferramenta. */

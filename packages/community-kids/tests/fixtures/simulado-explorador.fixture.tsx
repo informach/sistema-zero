@@ -1,5 +1,5 @@
 import { afterEach, expect, mock, test } from 'bun:test'
-import { cleanup, fireEvent, screen } from '@testing-library/react'
+import { act, cleanup, fireEvent, screen } from '@testing-library/react'
 import { forwardRef, type ReactNode } from 'react'
 import {
   simuladoPublicado,
@@ -130,7 +130,7 @@ test('com ?rodada=1 (vinda da ficha) abre direto na questão; entregue abre no r
   expect(screen.getByText('Vale treinar')).toBeTruthy()
 })
 
-function ficha(attempts: { attemptId: string; state: string }[]) {
+function ficha(attempts: { attemptId: string; state: string }[], inicio?: Promise<Response>) {
   const variante = publicacao.variants[0]
   const view = tentativaDoSimulado(publicacao).view()
   return network(({ url, method }) => {
@@ -161,7 +161,7 @@ function ficha(attempts: { attemptId: string; state: string }[]) {
         })),
       )
     if (url === '/api/bibliotecas/tentativas' && method === 'POST')
-      return Response.json({ attempt: { id: PLAYER_IDS.attempt } })
+      return inicio ?? Response.json({ attempt: { id: PLAYER_IDS.attempt } })
     return Response.json({}, { status: 404 })
   })
 }
@@ -196,4 +196,33 @@ test('a ficha da prova entregue leva ao resultado; a aberta continua na questão
   render(<ActivitySheet {...props} />)
   fireEvent.click(await screen.findByRole('button', { name: 'Continuar' }))
   expect(pushes).toEqual([`/bibliotecas/tentativa/${PLAYER_IDS.attempt}?rodada=1`])
+})
+
+test('Voltar enquanto abre o simulado ignora a resposta tardia da tentativa', async () => {
+  const inicio = Promise.withResolvers<Response>()
+  ficha([], inicio.promise)
+  render(<ActivitySheet {...props} />)
+  fireEvent.click(await screen.findByRole('button', { name: 'Começar' }))
+  expect(screen.getByText('Abrindo o simulado')).toBeTruthy()
+  expect(screen.getByText('O Voltar já funciona.')).toBeTruthy()
+  expect(screen.queryByRole('button', { name: 'Começar' })).toBeNull()
+  fireEvent.click(screen.getByRole('button', { name: 'Voltar' }))
+  await act(async () => {
+    inicio.resolve(Response.json({ attempt: { id: PLAYER_IDS.attempt } }))
+    await inicio.promise
+  })
+  expect(pushes).toEqual([`/bibliotecas/${PLAYER_IDS.library}`])
+})
+
+test('a falha ao abrir devolve Começar com o recado da prova', async () => {
+  ficha(
+    [],
+    Promise.resolve(Response.json({ error: { message: 'Tente outra vez.' } }, { status: 503 })),
+  )
+  render(<ActivitySheet {...props} />)
+  fireEvent.click(await screen.findByRole('button', { name: 'Começar' }))
+  expect(await screen.findByText('Tente outra vez.')).toBeTruthy()
+  expect(screen.getByRole('button', { name: 'Começar' })).toBeTruthy()
+  expect(screen.queryByText('Abrindo o simulado')).toBeNull()
+  expect(pushes).toEqual([])
 })

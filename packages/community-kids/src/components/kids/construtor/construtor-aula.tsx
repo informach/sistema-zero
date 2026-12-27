@@ -1,11 +1,13 @@
 'use client'
 
 import type { LessonLearnerNote } from '@sistemazero/core/learning/lesson-learner-notes'
+import { Botao, Campo } from '@sistemazero/member-shell/components/kids'
 import type { ProjectCheckOutcome } from '@sistemazero/member-shell/components/lesson-player-context'
 import { VoiceInputButton } from '@sistemazero/member-shell/components/voice-input/voice-input-button'
-import { Check, ClipboardList } from 'lucide-react'
-import { type CSSProperties, useId, useState } from 'react'
+import { Check } from 'lucide-react'
+import { useId, useState } from 'react'
 import { cn } from '@/lib/cn'
+import { QuadroDaAula } from '../aula/quadro'
 import type { PassoDoPlano } from '../explorador/explorador-aula'
 import { RecadoDoTexto, TEXTO_DA_CRIANCA_MAX, useTextoDaCrianca } from '../texto-da-crianca'
 
@@ -30,34 +32,28 @@ export function chaveDaPrevisao(
  */
 export function ConstrutorPlano({ passos }: { passos: readonly PassoDoPlano[] }) {
   if (!passos.length) return null
-  const coluna = (titulo: string, estado: PassoDoPlano['estado'], destaque = false) => {
+  const coluna = (titulo: string, estado: PassoDoPlano['estado']) => {
     const itens = passos.filter((passo) => passo.estado === estado)
     return (
-      <div
-        className="fx-kan-col"
-        style={destaque ? { background: 'var(--sz-over-action)' } : undefined}
-      >
-        <h3
-          className={cn(
-            'font-black text-sm uppercase tracking-[0.06em]',
-            destaque ? 'text-(--sz-action)' : 'text-(--sz-ink-muted)',
-          )}
-        >
-          {titulo} <span className="opacity-70">· {itens.length}</span>
+      <div className="flex min-w-0 flex-col gap-[.5em]">
+        <h3 className="kz-nome">
+          {titulo} <span className="kz-apoio">· {itens.length}</span>
         </h3>
-        <ul className="m-0 flex list-none flex-col gap-2 p-0">
-          {itens.map((passo) => (
+        <ul className="flex flex-1 flex-col gap-[.5em]">
+          {itens.map((passo, i) => (
             <li
-              key={passo.texto}
-              className="fx-tarefa"
-              data-estado={
-                estado === 'agora' ? 'fazendo' : estado === 'feito' ? 'feito' : undefined
-              }
+              // biome-ignore lint/suspicious/noArrayIndexKey: a lista de leitura pode repetir o texto
+              key={i}
+              className={cn(
+                'flex-1 rounded-(--fx-raio) px-[.7em] py-[.6em] text-(length:--fx-apoio)',
+                estado === 'agora'
+                  ? 'bg-(--kz-quase-suave)'
+                  : estado === 'feito'
+                    ? 'bg-(--kz-guardado-suave)'
+                    : 'bg-(--sz-ground)',
+              )}
               aria-current={estado === 'agora' ? 'step' : undefined}
             >
-              {estado === 'feito' ? (
-                <Check className="mr-1 inline size-4" strokeWidth={3} aria-hidden />
-              ) : null}
               {passo.texto}
             </li>
           ))}
@@ -66,19 +62,13 @@ export function ConstrutorPlano({ passos }: { passos: readonly PassoDoPlano[] })
     )
   }
   return (
-    <section
-      aria-label="Seu plano"
-      className="fx-carta-plana mx-auto flex w-full max-w-[1100px] flex-col gap-3 p-4 md:p-5"
-    >
-      <h2 className="font-black text-(--sz-ink-muted) text-sm uppercase tracking-[0.08em]">
-        Seu plano
-      </h2>
-      <div className="fx-kan max-sm:grid-cols-1!">
+    <QuadroDaAula titulo="Seu plano">
+      <div className="kz-quadro-aula__colunas">
         {coluna('A fazer', 'depois')}
-        {coluna('Fazendo', 'agora', true)}
+        {coluna('Fazendo', 'agora')}
         {coluna('Feito', 'feito')}
       </div>
-    </section>
+    </QuadroDaAula>
   )
 }
 
@@ -119,27 +109,15 @@ export function ConstrutorPrevisao({
   const [ocupado, setOcupado] = useState(false)
   if (!chave || !sectionId) return null
   return (
-    <section
-      aria-labelledby={`${id}-titulo`}
-      className="mx-auto flex w-full max-w-[1100px] flex-col gap-3 rounded-[1.25rem] bg-[#fff6e2] p-4 md:p-5"
-    >
-      <h2
-        id={`${id}-titulo`}
-        className="font-black text-[#8a6100] text-sm uppercase tracking-[0.08em]"
-      >
-        Antes de rodar
-      </h2>
-      <label htmlFor={`${id}-texto`} className="font-extrabold">
-        O que vai acontecer quando você rodar o jogo?
-      </label>
-      <textarea
+    <QuadroDaAula titulo="Antes de rodar">
+      <Campo
+        rotulo="O que vai acontecer quando você rodar o jogo?"
         id={`${id}-texto`}
         value={previsao.texto}
         maxLength={TEXTO_DA_CRIANCA_MAX}
-        rows={2}
+        linhas={2}
         onChange={(event) => previsao.mudar(event.target.value)}
         placeholder="Minha previsão"
-        className="w-full resize-none rounded-xl bg-white px-3 py-2.5 font-bold shadow-[inset_0_0_0_2px_#e8c98a] outline-none focus-visible:shadow-[inset_0_0_0_3px_var(--sz-action)]"
       />
       <div className="flex flex-wrap items-center gap-3">
         {voz ? (
@@ -154,23 +132,19 @@ export function ConstrutorPrevisao({
             textareaId={`${id}-texto`}
           />
         ) : null}
-        <button
-          type="button"
+        <Botao
+          papel="terminar"
           disabled={ocupado || previsao.estado === 'guardando' || !previsao.texto.trim()}
           onClick={() => void previsao.guardar()}
-          className="fx-botao fx-botao--co min-h-11 px-4 text-base disabled:opacity-55"
-          style={
-            { '--fx-cor': '#ffc02e', '--fx-degrau': '#c98c00', color: '#3d2c00' } as CSSProperties
-          }
         >
           Guardar previsão
-        </button>
+        </Botao>
         <RecadoDoTexto
           estado={previsao.estado}
           guardadoTexto="Previsão guardada. Agora rode e compare."
         />
       </div>
-    </section>
+    </QuadroDaAula>
   )
 }
 
@@ -191,47 +165,33 @@ export function ConstrutorListaDeCasos({
   const naoBateu = casos.find((caso) => !caso.passed)
   if (!casos.length) return null
   return (
-    <section
-      aria-labelledby="construtor-casos"
-      className="fx-carta mx-auto flex w-full max-w-[1100px] flex-col gap-4 p-5 md:p-6"
-    >
-      <div className="flex items-center gap-3">
-        <span
-          aria-hidden
-          className="grid size-11 shrink-0 place-items-center rounded-[0.875rem] bg-(--sz-over-action) text-(--sz-action)"
-        >
-          <ClipboardList className="size-6" />
-        </span>
-        <h2 id="construtor-casos" className="sz-display text-2xl">
-          Lista de conferência
-        </h2>
-      </div>
+    <QuadroDaAula titulo="Lista de conferência">
       <div className="overflow-x-auto">
-        <table className="w-full border-collapse text-left">
+        <table className="w-full table-fixed border-collapse text-left">
           <thead>
-            <tr className="font-black text-(--sz-ink-muted) text-xs uppercase tracking-[0.06em]">
-              <th className="px-3 py-2">Eu esperava</th>
-              <th className="px-3 py-2">Aconteceu</th>
-              <th className="px-3 py-2">Bate?</th>
+            <tr className="kz-apoio">
+              <th className="px-1 py-2">Eu esperava</th>
+              <th className="px-1 py-2">Aconteceu</th>
+              <th className="px-1 py-2">Bate?</th>
             </tr>
           </thead>
           <tbody>
             {casos.map((caso) => (
               <tr key={caso.label} className="border-(--sz-line) border-t-2">
-                <td className="px-3 py-2.5 font-extrabold">{caso.label}</td>
+                <td className="px-1 py-2.5 font-extrabold">{caso.label}</td>
                 <td
                   className={cn(
-                    'px-3 py-2.5 font-black',
-                    caso.passed ? 'text-[#0b7a54]' : 'text-[#b98100]',
+                    'px-1 py-2.5 font-black',
+                    caso.passed ? 'text-(--kz-guardado-texto)' : 'text-(--kz-quase-texto)',
                   )}
                 >
                   {caso.observado ?? (caso.passed ? 'Sim' : 'Ainda não')}
                 </td>
-                <td className="px-3 py-2.5">
+                <td className="px-1 py-2.5">
                   <span
                     className={cn(
                       'inline-grid size-7 place-items-center rounded-lg font-black text-white',
-                      caso.passed ? 'bg-[#2fbf71]' : 'bg-[#ffc02e] text-[#3d2c00]',
+                      caso.passed ? 'bg-(--kz-verde)' : 'bg-(--kz-amarelo) text-(--sz-ink)',
                     )}
                   >
                     {caso.passed ? (
@@ -248,15 +208,13 @@ export function ConstrutorListaDeCasos({
         </table>
       </div>
       {previsao || naoBateu ? (
-        <div className="grid gap-4 rounded-2xl bg-[#fffaf0] p-4 shadow-[0_0_0_2px_#f1d98a] md:grid-cols-2">
+        <div className="grid gap-4 rounded-(--fx-raio) bg-(--kz-quase-suave) p-4">
           <div>
-            <p className="font-black text-[#8a6100] text-xs uppercase tracking-[0.06em]">
-              Minha previsão
-            </p>
+            <p className="kz-nome text-(--kz-quase-texto)">Minha previsão</p>
             <p className="font-extrabold">{previsao || 'Você não escreveu uma previsão.'}</p>
           </div>
           <div>
-            <p className="font-black text-[#8a6100] text-xs uppercase tracking-[0.06em]">
+            <p className="kz-nome text-(--kz-quase-texto)">
               {naoBateu ? 'O caso que não bateu' : 'Tudo bateu'}
             </p>
             <p className="font-extrabold">
@@ -267,6 +225,6 @@ export function ConstrutorListaDeCasos({
           </div>
         </div>
       ) : null}
-    </section>
+    </QuadroDaAula>
   )
 }

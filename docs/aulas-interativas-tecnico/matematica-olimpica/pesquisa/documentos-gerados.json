@@ -1,10 +1,5 @@
 [
   {
-    "course": "faisca",
-    "book": "apostila",
-    "pages": 26
-  },
-  {
     "course": "explorador",
     "book": "cadernos-de-prova",
     "pages": 19
@@ -13,11 +8,6 @@
     "course": "explorador",
     "book": "correcao-comentada",
     "pages": 33
-  },
-  {
-    "course": "construtor",
-    "book": "apostila",
-    "pages": 111
   },
   {
     "course": "construtor",
@@ -31,11 +21,6 @@
   },
   {
     "course": "inventor",
-    "book": "apostila",
-    "pages": 135
-  },
-  {
-    "course": "inventor",
     "book": "cadernos-de-prova",
     "pages": 32
   },
@@ -43,11 +28,6 @@
     "course": "inventor",
     "book": "correcao-comentada",
     "pages": 54
-  },
-  {
-    "course": "arquiteto",
-    "book": "apostila",
-    "pages": 161
   },
   {
     "course": "arquiteto",
@@ -61,11 +41,6 @@
   },
   {
     "course": "visionario",
-    "book": "apostila",
-    "pages": 197
-  },
-  {
-    "course": "visionario",
     "book": "cadernos-de-prova",
     "pages": 51
   },
@@ -73,10 +48,5 @@
     "course": "visionario",
     "book": "correcao-comentada",
     "pages": 87
-  },
-  {
-    "course": "realizador",
-    "book": "apostila",
-    "pages": 294
   }
 ]

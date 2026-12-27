@@ -78,11 +78,6 @@ def main():
                 dump(COMMON/'pesquisa/layout-canonico-erros.json',report);raise RuntimeError(str(report)[:1600])
             page.pdf(path=b['output'],format='A4',print_background=True,prefer_css_page_size=True,display_header_footer=False)
             cover=Path(b['output']).with_name(b['stem']+'-capa.png');page.locator('.capa').screenshot(path=str(cover))
-            if page.locator('.opening-art').count():
-                opening=Path(b['output']).with_name(b['stem']+'-abertura.png')
-                page.locator('.opening-art').screenshot(path=str(opening))
-                page.locator('.opening-art').evaluate('(e,path)=>{e.dataset.type="image";e.dataset.path=path}',opening.relative_to(ROOT).as_posix())
-            # A mesma paginação medida orienta o Word editável; o texto continua separado da arte.
             layout=page.evaluate('''() => {const read=e=>e.dataset.type==='unit'?[...e.children].flatMap(read):e.classList.contains('map-grid')?[...e.children].map(c=>({kind:'support',text:c.innerText,path:null,height:null})):[{kind:e.dataset.type||'support',text:e.innerText,path:e.dataset.path||null,height:(e.tagName==='IMG'?e:e.querySelector('img'))?.getBoundingClientRect().height||null}];return [...document.querySelectorAll('.page:not(.capa)')].map(s=>({id:s.dataset.id,title:s.querySelector('h2')?.textContent||'',kicker:s.querySelector('.kicker')?.textContent||'',opening:s.classList.contains('opening'),items:[...s.querySelectorAll('.content > *')].flatMap(read)}));}''')
             dump(Path(b['output']).with_name(b['stem']+'.paginacao.json'),layout)
             Path(b['html']).write_text(page.content(),encoding='utf8')

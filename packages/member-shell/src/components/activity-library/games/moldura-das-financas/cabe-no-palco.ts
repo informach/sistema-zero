@@ -101,9 +101,14 @@ export function acompanharOPalco({
   const avisar = () => {
     // No celular o aviso é só para começar a descer: depois do primeiro arrasto ele some.
     const desceu = caixa().scrollTop
-    const tem =
-      palco.isConnected && !naTelinha() && passa() - desceu > 12 && (larga.matches || desceu < 12)
+    // Ao medir, desconte a altura que o próprio aviso ocupa na coluna do celular.
+    const falta = passa() - desceu - (larga.matches ? 0 : aviso.offsetHeight)
+    const tem = palco.isConnected && !naTelinha() && falta > 12 && (larga.matches || desceu < 12)
     aviso.hidden = !tem
+    if (!larga.matches) {
+      aviso.removeAttribute('style')
+      return
+    }
     if (!tem) return
     const { left, bottom, width } = caixa().getBoundingClientRect()
     Object.assign(aviso.style, { left: `${left}px`, width: `${width}px`, top: `${bottom}px` })

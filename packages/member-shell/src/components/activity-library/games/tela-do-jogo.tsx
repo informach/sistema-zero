@@ -37,13 +37,15 @@ export type TelaDoPlayer = Readonly<{
   /** A resposta está no servidor sendo conferida. */
   conferindo: boolean
   /** A resposta não foi guardada: o que o Zappy diz e o que tenta de novo. */
-  falha?: Readonly<{ texto: string; tentar?: () => void }> | null
+  falha?: Readonly<{ texto: string; tentar?: () => void; reconferir?: boolean }> | null
   /** Por cima do palco, e some sozinho: a versão nova. */
   aviso?: ReactNode
   /** Onde há "Ver como". `null`: esta rodada não tem exemplo. */
   exemplo?: (config: FaiscaGameConfig) => ExemploDaRodada | null
   /** Do Explorador em diante, Recomeçar oferece a volta. */
   comDesfazer: boolean
+  /** No desafio final, escolher uma carta e confirmar são gestos separados. */
+  desafio?: boolean
 }>
 
 /** Na barra do computador e no pé das telas menores. A Faísca o tem sempre no pé, com a figura. */
@@ -266,8 +268,8 @@ export function AcaoDaRodada({
   if (passou || tela.adiante) return tela.adiante
   if (tela.falha?.tentar)
     return (
-      <Botao papel="denovo" onClick={tela.falha.tentar}>
-        Tentar de novo
+      <Botao papel={tela.falha.reconferir ? 'terminar' : 'denovo'} onClick={tela.falha.tentar}>
+        {tela.falha.reconferir ? 'Conferir' : 'Tentar de novo'}
       </Botao>
     )
   if (!onConferir) return null

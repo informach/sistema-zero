@@ -1,6 +1,6 @@
 import { loadGameUiFont } from '../gameUiFont'
 import { CENA_MONTAGEM } from './arrumacaoAoVivo'
-import { CENA_DEITADA, CENA_VIVA_EXPLORADOR_HINT } from './stageHint'
+import { CENA_VIVA_EXPLORADOR_HINT } from './stageHint'
 
 /**
  * O lado de dentro do palco do Explorador (canvas do Explorador, página 7c, 24/12/2026): a folha de
@@ -91,10 +91,17 @@ body{margin:0;background:#fff;color:var(--sz-ink);font-family:Nunito,system-ui,s
 .sz-palco__botoes{gap:8px}
 .sz-palco__b{gap:7px;padding:0 14px}
 }
-@media (max-width:560px){
+@media (min-width:480px) and (max-width:560px){
+.sz-palco__b{gap:6px;padding:0 10px;font-size:18px}
+.sz-palco__b::before{width:22px;height:22px}
+.sz-palco__estrelas svg{width:24px;height:24px}
+}
+@media (width < 480px){
 .sz-palco__estrelas{position:absolute;z-index:3;top:${CENA_BARRA_EXPLORADOR_PX + 8}px;right:${CENA_FOLGA_EXPLORADOR_PX + 8}px;height:auto;padding:3px 10px 3px 6px;border-radius:999px;background:#fff}
 }
-${CENA_DEITADA}{
+/* A prévia na aula expandida mede 280 a 330 px de altura mesmo no computador.
+   Reserve as colunas laterais para palcos mais baixos ou bem panorâmicos. */
+@media (max-height:279px) and (min-aspect-ratio:14/10), (max-height:330px) and (min-aspect-ratio:21/10){
 .sz-palco{flex-direction:row;gap:8px;padding:0 2px 6px}
 .sz-palco__barra{display:contents}
 .sz-palco__botoes{flex:none;flex-direction:column;gap:10px;padding-top:2px}
@@ -104,9 +111,17 @@ ${CENA_DEITADA}{
 .sz-palco__estrelas>div{flex-direction:column}
 .sz-palco__avisos{order:3;max-width:28%;align-content:flex-start}
 }
-@media (max-width:380px){
-.sz-palco__b{gap:5px;padding:0 10px;font-size:19px}
+@media (width < 480px){
+.sz-palco__b{gap:5px;padding:0 8px;font-size:18px}
 .sz-palco__b::before{width:22px;height:22px}
+}
+@media (max-width:355px){
+.sz-palco__botoes{gap:5px}
+.sz-palco__b{gap:3px;padding:0 5px;font-size:16px}
+.sz-palco__b::before{width:17px;height:17px}
+}
+@media (max-width:295px){
+.sz-palco__b::before{display:none}
 }
 `
 

@@ -262,7 +262,7 @@ function Resposta({
                 Testar de novo
               </Botao>
               <Botao
-                papel={ultima ? 'terminar' : 'seguir'}
+                papel={ultima || player?.creatorBand === 'explorador' ? 'terminar' : 'seguir'}
                 icone={ultima ? Check : ArrowRight}
                 iconeNoFim={!ultima}
                 disabled={parada}

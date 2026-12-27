@@ -1,4 +1,9 @@
-import { aberturaComExemplo, type BotaoDoJogo, type Liga } from '@sistemazero/ui/kids/moldura'
+import {
+  aberturaComExemplo,
+  alternativasDoJogo,
+  type BotaoDoJogo,
+  type Liga,
+} from '@sistemazero/ui/kids/moldura'
 import type { TelaDasFinancas } from './tela'
 
 const liga = (ato: string, id?: string): Liga => ({ 'data-do': ato, id })
@@ -9,6 +14,8 @@ const LUGARES = ['feira', 'sala', 'oficina', 'praca', 'atelie', 'horta', 'cinema
 export type QuadroDoJogo = {
   /** A parte do mapa em que o jogo está, a partir de 0. */
   parte: number
+  /** Cenário próprio da atividade. As demais usam o lugar da parte do mapa. */
+  lugar?: TelaDasFinancas['lugar']
   nome: string
   /** Do Inventor em diante é o diário; antes, o caderno de palavras. Vazio: não tem. */
   caderno?: 'caderno' | 'diario'
@@ -137,7 +144,7 @@ export function telaDoQuadro(q: QuadroDoJogo): TelaDasFinancas {
     resposta: exemplo ? null : q.resposta,
     ouvir: { liga: liga('listen', 'audio') },
   }
-  const lugar = LUGARES[q.parte % LUGARES.length]
+  const lugar = q.lugar ?? LUGARES[q.parte % LUGARES.length]
   if (exemplo?.abertura) {
     const { convite, abertura } = aberturaComExemplo({
       crianca: !!q.crianca,
@@ -228,18 +235,42 @@ export function telaDoQuadro(q: QuadroDoJogo): TelaDasFinancas {
   }
 }
 
+type Ligacoes = { fichas: number[]; destinos: number[] }
+
+/** As duas listas têm linhas iguais. O SVG acompanha a altura das fichas, inclusive com texto ampliado. */
+export function fiosDosPares({ fichas, destinos }: Ligacoes): string {
+  const linhas = destinos.map((id, destino) => {
+    const origem = fichas.indexOf(id)
+    if (origem < 0 || id < 0) return ''
+    const de = origem * 100 + 50
+    const para = destino * 100 + 50
+    return `<path data-fio="${origem}" d="M0 ${de} C40 ${de} 60 ${para} 100 ${para}" vector-effect="non-scaling-stroke"/>`
+  })
+  return `<div class="fios" aria-hidden="true"><svg viewBox="0 0 100 ${100 * fichas.length}" preserveAspectRatio="none">${linhas.join('')}</svg></div>`
+}
+
 /** O palco: a folha do brinquedo de um lado e a das respostas do outro. */
 export const palcoDoQuadro = ({
+  pares,
   fase,
   parado,
   mesa,
   rotulo,
   lado,
 }: {
+  pares?: Ligacoes
   fase: string
   parado: boolean
   mesa: string
   rotulo: string
   lado: string
-}) =>
-  `<div id="inside"><div id="work" data-phase="${fase}"${parado ? ' inert' : ''}>${mesa}</div><div class="side"><div class="meta">${rotulo}</div>${lado}</div></div>`
+}) => {
+  // As primeiras rodadas também têm bilhetes avulsos e fichas a mais.
+  const ligar = pares && pares.fichas.length > 1 && pares.fichas.length === pares.destinos.length
+  const modo = ligar ? ` data-pares style="--pares:${pares.fichas.length}"` : ''
+  return `<div id="inside"${modo}><div id="work" data-phase="${fase}"${parado ? ' inert' : ''}>${mesa}</div>${ligar ? fiosDosPares(pares) : ''}<div class="side"><div class="meta">${rotulo}</div>${lado}</div></div>`
+}
+
+/** A pergunta já está no balão. O grupo mantém o nome dela para a leitura em voz alta. */
+export const escolhasDaRodada = (pergunta: string, opcoes: readonly string[], escolhida: number) =>
+  alternativasDoJogo(pergunta, opcoes, escolhida, (i) => `why:${i}`, 'choices')

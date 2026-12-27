@@ -22,6 +22,7 @@ import {
   AberturaDoQuiz,
   AlternativasDoQuiz,
   ContagemDoQuiz,
+  figurasDoQuiz,
   PausaDoQuiz,
   ResultadoDoQuiz,
 } from './quiz-do-kids'
@@ -478,7 +479,10 @@ function LessonQuizSession({ blockId, blockRevision, content, quizState }: Props
       {noKids ? (
         <AlternativasDoQuiz
           rotulo={question.prompt}
-          opcoes={question.choices.map((choice, ci) => ({ id: choice.id, texto: choiceNodes[ci] }))}
+          opcoes={
+            (player?.creatorBand === 'faisca' ? figurasDoQuiz(question) : null) ??
+            question.choices.map((choice, ci) => ({ id: choice.id, texto: choiceNodes[ci] }))
+          }
           escolhida={chosen}
           desligadas={submitting}
           onEscolher={(id) => setAnswers((a) => ({ ...a, [question.id]: id }))}

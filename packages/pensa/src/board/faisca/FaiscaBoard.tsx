@@ -40,7 +40,7 @@ import {
   ChooseSheet,
   DrawSheet,
   FiguresSheet,
-  StageArt,
+  ResumoDaHistoria,
 } from './FaiscaSheets'
 import {
   clearFaiscaSlot,
@@ -428,7 +428,8 @@ export function FaiscaBoard({
           jeito="celebrating"
           titulo="Que história legal!"
           frase={convite}
-          foto={<StageArt view={view} />}
+          festaCurta
+          foto={<ResumoDaHistoria view={view} />}
           onFechar={fechar}
           acoes={depoisDePronta(true)}
         />

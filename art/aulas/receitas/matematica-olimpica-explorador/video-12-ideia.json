@@ -1,0 +1,566 @@
+{
+  "versao": 1,
+  "cenario": "clube-sala",
+  "esperaViva": true,
+  "atores": [
+    {
+      "id": "helena",
+      "x": 233,
+      "y": 152,
+      "escala": 1.13
+    },
+    {
+      "id": "debinha-crianca",
+      "x": 1674,
+      "y": 194,
+      "escala": 1.14,
+      "de": "a debinha está"
+    }
+  ],
+  "pecas": [
+    {
+      "arte": "clube-detetive-trem-fila-1",
+      "id": "trem-inicial",
+      "x": 729,
+      "y": 368,
+      "escala": 2.32,
+      "de": "a debinha está",
+      "ate": "na figura um"
+    },
+    {
+      "arte": "clube-detetive-trem-cartao",
+      "id": "cartao",
+      "x": 440,
+      "y": 128,
+      "escala": 1,
+      "de": "na figura um",
+      "ate": "é como um"
+    },
+    {
+      "arte": "clube-detetive-trem-pos-1",
+      "id": "primeira-pos-1",
+      "x": 548,
+      "y": 194,
+      "escala": 1,
+      "de": "na figura um",
+      "ate": "é como um"
+    },
+    {
+      "arte": "clube-detetive-trem-fila-1",
+      "id": "primeira-trem-1",
+      "x": 694,
+      "y": 187,
+      "escala": 0.91,
+      "de": "na figura um",
+      "ate": "é como um",
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-trem-pos-2",
+      "id": "primeira-pos-2",
+      "x": 548,
+      "y": 369,
+      "escala": 1,
+      "de": "na figura dois",
+      "ate": "é como um"
+    },
+    {
+      "arte": "clube-detetive-trem-fila-2",
+      "id": "primeira-trem-2",
+      "x": 694,
+      "y": 362,
+      "escala": 0.91,
+      "de": "na figura dois",
+      "ate": "é como um",
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-trem-novos",
+      "id": "primeira-novos-2",
+      "x": 876,
+      "y": 362,
+      "escala": 0.91,
+      "de": {
+        "fala": "laranja só",
+        "offset": 0.36,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": "é como um",
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-trem-pos-3",
+      "id": "primeira-pos-3",
+      "x": 548,
+      "y": 544,
+      "escala": 1,
+      "de": "na figura três",
+      "ate": "é como um"
+    },
+    {
+      "arte": "clube-detetive-trem-fila-3",
+      "id": "primeira-trem-3",
+      "x": 694,
+      "y": 537,
+      "escala": 0.91,
+      "de": "na figura três",
+      "ate": "é como um",
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-trem-novos",
+      "id": "primeira-novos-3",
+      "x": 1058,
+      "y": 537,
+      "escala": 0.91,
+      "de": {
+        "fala": "laranja só",
+        "offset": 0.72,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": "é como um",
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-trem-pos-4",
+      "id": "pos-4",
+      "x": 548,
+      "y": 719,
+      "escala": 1,
+      "de": "então quantos",
+      "ate": "é como um"
+    },
+    {
+      "arte": "clube-detetive-trem-duvida",
+      "id": "duvida",
+      "x": 846,
+      "y": 704,
+      "escala": 1,
+      "de": "então quantos",
+      "ate": {
+        "fala": "seis e mais",
+        "offset": 0.21,
+        "vez": 1,
+        "fim": false
+      },
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-trem-fila-3",
+      "id": "seis",
+      "x": 694,
+      "y": 712,
+      "escala": 0.91,
+      "de": {
+        "fala": "seis e mais",
+        "offset": 0.21,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": "é como um",
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-trem-novos",
+      "id": "oito",
+      "x": 1240,
+      "y": 712,
+      "escala": 0.91,
+      "de": "mais dois oito",
+      "ate": "é como um",
+      "entrada": "crescer"
+    },
+    {
+      "arte": "clube-detetive-trem-estacao",
+      "id": "estacao",
+      "x": 412,
+      "y": 235,
+      "escala": 1,
+      "de": "é como um",
+      "ate": "uma fila também",
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-trem-motor",
+      "id": "motor",
+      "x": 487,
+      "y": 458,
+      "escala": 1,
+      "de": "é como um",
+      "ate": "uma fila também",
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-trem-fila-2",
+      "id": "prontos",
+      "x": 705,
+      "y": 553,
+      "escala": 1,
+      "de": "é como um",
+      "ate": "uma fila também",
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-trem-novos",
+      "id": "novos-estacao",
+      "x": 1259,
+      "y": 553,
+      "escala": 1,
+      "de": {
+        "fala": "ganha dois vagões",
+        "offset": 0,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": "uma fila também",
+      "mover": [
+        {
+          "em": {
+            "fala": "ganha dois vagões",
+            "offset": 0.21,
+            "vez": 1,
+            "fim": false
+          },
+          "x": 1105,
+          "y": 553,
+          "duracao": 0.83,
+          "arco": 0
+        }
+      ]
+    },
+    {
+      "arte": "clube-detetive-trem-painel",
+      "id": "painel",
+      "x": 385,
+      "y": 146,
+      "escala": 1,
+      "de": "uma fila também",
+      "ate": "de volta ao trem"
+    },
+    {
+      "arte": "clube-detetive-trem-pilha-0",
+      "id": "pilha-0",
+      "x": 423,
+      "y": 296,
+      "escala": 1,
+      "de": "pode diminuir",
+      "ate": "de volta ao trem"
+    },
+    {
+      "arte": "clube-detetive-trem-pilha-1",
+      "id": "pilha-1",
+      "x": 797,
+      "y": 296,
+      "escala": 1,
+      "de": "dezoito",
+      "ate": "de volta ao trem"
+    },
+    {
+      "arte": "clube-detetive-trem-tirar-1",
+      "id": "tirar-1",
+      "x": 946,
+      "y": 185,
+      "escala": 1,
+      "de": {
+        "fala": "cada passo tira",
+        "offset": 0.0,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": "de volta ao trem"
+    },
+    {
+      "arte": "clube-detetive-trem-pilha-2",
+      "id": "pilha-2",
+      "x": 1171,
+      "y": 296,
+      "escala": 1,
+      "de": "dezesseis",
+      "ate": "de volta ao trem"
+    },
+    {
+      "arte": "clube-detetive-trem-tirar-2",
+      "id": "tirar-2",
+      "x": 1320,
+      "y": 185,
+      "escala": 1,
+      "de": {
+        "fala": "cada passo tira",
+        "offset": 0.61,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": "de volta ao trem"
+    },
+    {
+      "arte": "clube-detetive-trem-cartao",
+      "id": "volta-trem",
+      "x": 440,
+      "y": 128,
+      "escala": 1,
+      "de": "de volta ao trem"
+    },
+    {
+      "arte": "clube-detetive-trem-pos-1",
+      "id": "fim-pos-1",
+      "x": 548,
+      "y": 194,
+      "escala": 1,
+      "de": "de volta ao trem"
+    },
+    {
+      "arte": "clube-detetive-trem-fila-1",
+      "id": "fim-trem-1",
+      "x": 694,
+      "y": 187,
+      "escala": 0.91,
+      "de": "de volta ao trem",
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-trem-pos-2",
+      "id": "fim-pos-2",
+      "x": 548,
+      "y": 369,
+      "escala": 1,
+      "de": "de volta ao trem"
+    },
+    {
+      "arte": "clube-detetive-trem-fila-2",
+      "id": "fim-trem-2",
+      "x": 694,
+      "y": 362,
+      "escala": 0.91,
+      "de": "de volta ao trem",
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-trem-novos",
+      "id": "fim-novos-2",
+      "x": 876,
+      "y": 362,
+      "escala": 0.91,
+      "de": "de volta ao trem",
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-trem-pos-3",
+      "id": "fim-pos-3",
+      "x": 548,
+      "y": 544,
+      "escala": 1,
+      "de": "de volta ao trem"
+    },
+    {
+      "arte": "clube-detetive-trem-fila-3",
+      "id": "fim-trem-3",
+      "x": 694,
+      "y": 537,
+      "escala": 0.91,
+      "de": "de volta ao trem",
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-trem-novos",
+      "id": "fim-novos-3",
+      "x": 1058,
+      "y": 537,
+      "escala": 0.91,
+      "de": "de volta ao trem",
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-trem-pos-4",
+      "id": "fim-pos-4",
+      "x": 548,
+      "y": 719,
+      "escala": 1,
+      "de": "de volta ao trem"
+    },
+    {
+      "arte": "clube-detetive-trem-fila-4",
+      "id": "fim-trem-4",
+      "x": 694,
+      "y": 712,
+      "escala": 0.91,
+      "de": "de volta ao trem",
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-trem-novos",
+      "id": "fim-novos-4",
+      "x": 1240,
+      "y": 712,
+      "escala": 0.91,
+      "de": "de volta ao trem",
+      "seca": true
+    }
+  ],
+  "camera": [
+    {
+      "alvo": "helena",
+      "plano": "medio-da-professora",
+      "zoom": 2.22,
+      "centroX": 951,
+      "centroY": 307,
+      "entradaS": 0,
+      "saidaS": 0,
+      "ate": "a debinha está",
+      "compor": [
+        {
+          "ids": ["helena"],
+          "dx": 722,
+          "dy": -66,
+          "escala": 1
+        }
+      ]
+    },
+    {
+      "alvo": "cartao",
+      "plano": "detalhe",
+      "zoom": 1.29,
+      "centroX": 960,
+      "centroY": 516,
+      "entradaS": 0,
+      "saidaS": 0,
+      "de": {
+        "fala": "eu pinto",
+        "offset": 0.21,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": "é como um",
+      "compor": [
+        {
+          "ids": ["helena", "debinha-crianca"],
+          "ocultar": true,
+          "firme": true
+        }
+      ]
+    },
+    {
+      "alvo": "estacao",
+      "plano": "detalhe",
+      "zoom": 1.46,
+      "centroX": 960,
+      "centroY": 532,
+      "entradaS": 0,
+      "saidaS": 0,
+      "de": "é como um",
+      "ate": "uma fila também",
+      "compor": [
+        {
+          "ids": ["helena", "debinha-crianca"],
+          "ocultar": true,
+          "firme": true
+        }
+      ]
+    }
+  ],
+  "gestos": [
+    {
+      "ator": "debinha-crianca",
+      "em": "cada bloquinho",
+      "pose": "apresentar",
+      "segundos": 1.91,
+      "alvo": "trem-inicial"
+    },
+    {
+      "ator": "debinha-crianca",
+      "em": "quantos bloquinhos a debinha",
+      "pose": "pensar",
+      "segundos": 2.27
+    },
+    {
+      "ator": "helena",
+      "em": "uma fila também",
+      "pose": "apresentar",
+      "segundos": 1.3
+    },
+    {
+      "ator": "helena",
+      "em": "mostre nos dedos",
+      "pose": "escuta",
+      "segundos": 5.42,
+      "junto": true
+    },
+    {
+      "ator": "debinha-crianca",
+      "em": {
+        "fala": "de cada vez",
+        "offset": 0.25,
+        "vez": 1,
+        "fim": true
+      },
+      "pose": "mostrar-dois",
+      "segundos": 4.4,
+      "junto": true
+    }
+  ],
+  "situacoes": [
+    {
+      "acao": "Cada bloco é um vagão.",
+      "ilustracao": "trem-inicial"
+    },
+    {
+      "acao": "Dois vagões novos ficam laranja.",
+      "ilustracao": "primeira-novos-3"
+    },
+    {
+      "acao": "Seis vagões mais dois.",
+      "ilustracao": "oito"
+    },
+    {
+      "acao": "O trem ganha dois vagões na estação.",
+      "ilustracao": "novos-estacao"
+    },
+    {
+      "acao": "Dois a menos em cada passo.",
+      "ilustracao": "pilha-2"
+    },
+    {
+      "acao": "A Debinha mostra dois dedos.",
+      "ilustracao": "volta-trem"
+    }
+  ],
+  "dialogos": [],
+  "som": {
+    "ambiente": "jardim",
+    "volume": 0.38,
+    "efeitos": [
+      {
+        "em": {
+          "fala": "ganha dois vagões",
+          "offset": 1.12,
+          "vez": 1,
+          "fim": false
+        },
+        "efeito": "madeira",
+        "volume": 0.15
+      }
+    ]
+  },
+  "tratamentoVoz": {
+    "sha256": "a09db398c19bd341d29da29fa84f44745f78dc04857e66a380c32d35ae0629a3",
+    "tempos": [
+      [0, 0],
+      [0.08, 0.68],
+      [0.31, 1.08],
+      [1.12, 1.16],
+      [1.48, 1.48],
+      [2.06, 2.15],
+      [2.14, 2.75],
+      [2.57, 3.13],
+      [2.75, 3.44],
+      [3.59, 3.49],
+      [4.04, 4.04],
+      [4.42, 4.85],
+      [5.24, 5.24],
+      [26.06, 26.1],
+      [26.45, 26.67],
+      [27.08, 27.08]
+    ]
+  }
+}

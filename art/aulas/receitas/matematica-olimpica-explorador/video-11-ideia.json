@@ -1,0 +1,553 @@
+{
+  "versao": 1,
+  "cenario": "clube-sala",
+  "esperaViva": true,
+  "atores": [
+    {
+      "id": "helena",
+      "x": 219,
+      "y": 155,
+      "escala": 1.15
+    },
+    {
+      "id": "debinha-crianca",
+      "x": 1668,
+      "y": 204,
+      "escala": 1.11,
+      "de": "a debinha a colocar"
+    },
+    {
+      "id": "zappy",
+      "x": 1407,
+      "y": 220,
+      "escala": 0.68,
+      "de": {
+        "fala": "e se a gente",
+        "offset": -0.48,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": "se eu giro"
+    }
+  ],
+  "pecas": [
+    {
+      "arte": "clube-detetive-area-casinha",
+      "id": "casinha",
+      "x": 616,
+      "y": 187,
+      "escala": 1,
+      "de": "a debinha a colocar",
+      "ate": "olhe o chão"
+    },
+    {
+      "arte": "clube-detetive-area-piso",
+      "id": "piso",
+      "x": 660,
+      "y": 340,
+      "escala": 1,
+      "de": "olhe o chão",
+      "ate": "estique um",
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-area-azulejo",
+      "id": "azulejo",
+      "x": 820,
+      "y": 360,
+      "escala": 1,
+      "de": "ela já pôs",
+      "ate": "estique um",
+      "entrada": "crescer"
+    },
+    {
+      "arte": "clube-detetive-area-faixa",
+      "id": "esq",
+      "x": 533,
+      "y": 142,
+      "escala": 1,
+      "de": "falta encaixar",
+      "ate": "se eu giro",
+      "seca": true,
+      "mover": [
+        {
+          "em": "deitada a peça",
+          "x": 540,
+          "y": 360,
+          "duracao": 0.66,
+          "arco": 0
+        },
+        {
+          "em": {
+            "fala": "se eu giro",
+            "offset": -0.56,
+            "vez": 1,
+            "fim": false
+          },
+          "x": 610,
+          "y": 430,
+          "duracao": 0.54,
+          "arco": 0
+        }
+      ]
+    },
+    {
+      "arte": "clube-detetive-area-faixa",
+      "id": "dir",
+      "x": 1090,
+      "y": 142,
+      "escala": 1,
+      "de": "de cada lado",
+      "ate": "vou girar",
+      "seca": true,
+      "mover": [
+        {
+          "em": {
+            "fala": "vou girar",
+            "offset": -0.53,
+            "vez": 1,
+            "fim": false
+          },
+          "x": 1030,
+          "y": 430,
+          "duracao": 0.51,
+          "arco": 0
+        }
+      ]
+    },
+    {
+      "arte": "clube-detetive-area-erro",
+      "id": "erro",
+      "x": 540,
+      "y": 360,
+      "escala": 1,
+      "de": "ela passa",
+      "ate": {
+        "fala": "se eu giro",
+        "offset": -0.56,
+        "vez": 1,
+        "fim": false
+      }
+    },
+    {
+      "arte": "clube-detetive-area-esquerda",
+      "id": "esquerda",
+      "x": 574,
+      "y": 324,
+      "escala": 1,
+      "de": "se eu giro",
+      "ate": "estique um",
+      "seca": true,
+      "entrada": "fixa",
+      "giro": [
+        {
+          "de": "se eu giro",
+          "ate": {
+            "fala": "se eu giro",
+            "offset": 0.8,
+            "vez": 1,
+            "fim": false
+          },
+          "voltasPorSegundo": 0.3125
+        }
+      ]
+    },
+    {
+      "arte": "clube-detetive-area-direita",
+      "id": "direita",
+      "x": 994,
+      "y": 324,
+      "escala": 1,
+      "de": "vou girar",
+      "ate": "estique um",
+      "seca": true,
+      "entrada": "fixa",
+      "giro": [
+        {
+          "de": "vou girar",
+          "ate": {
+            "fala": "vou girar",
+            "offset": 0.8,
+            "vez": 1,
+            "fim": false
+          },
+          "voltasPorSegundo": 0.3125
+        }
+      ]
+    },
+    {
+      "arte": "clube-detetive-area-ok",
+      "id": "sim-0",
+      "x": 741,
+      "y": 700,
+      "escala": 1,
+      "de": "não ficou buraco",
+      "ate": "vamos contar"
+    },
+    {
+      "arte": "clube-detetive-area-ok",
+      "id": "sim-1",
+      "x": 916,
+      "y": 700,
+      "escala": 1,
+      "de": "nada passou",
+      "ate": "vamos contar"
+    },
+    {
+      "arte": "clube-detetive-area-ok",
+      "id": "sim-2",
+      "x": 1091,
+      "y": 700,
+      "escala": 1,
+      "de": "e nenhuma peça",
+      "ate": "vamos contar"
+    },
+    {
+      "arte": "clube-detetive-area-conta-0",
+      "id": "conta-0",
+      "x": 704,
+      "y": 384,
+      "escala": 1,
+      "de": {
+        "fala": "quatro quadradinhos em cima",
+        "offset": 0.0,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": "estique um"
+    },
+    {
+      "arte": "clube-detetive-area-conta-1",
+      "id": "conta-1",
+      "x": 844,
+      "y": 384,
+      "escala": 1,
+      "de": {
+        "fala": "quatro quadradinhos em cima",
+        "offset": 0.29,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": "estique um"
+    },
+    {
+      "arte": "clube-detetive-area-conta-2",
+      "id": "conta-2",
+      "x": 984,
+      "y": 384,
+      "escala": 1,
+      "de": {
+        "fala": "quatro quadradinhos em cima",
+        "offset": 0.58,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": "estique um"
+    },
+    {
+      "arte": "clube-detetive-area-conta-3",
+      "id": "conta-3",
+      "x": 1124,
+      "y": 384,
+      "escala": 1,
+      "de": {
+        "fala": "quatro quadradinhos em cima",
+        "offset": 0.8699999999999999,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": "estique um"
+    },
+    {
+      "arte": "clube-detetive-area-conta-4",
+      "id": "conta-4",
+      "x": 704,
+      "y": 524,
+      "escala": 1,
+      "de": {
+        "fala": "mais quatro",
+        "offset": 0.0,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": "estique um"
+    },
+    {
+      "arte": "clube-detetive-area-conta-5",
+      "id": "conta-5",
+      "x": 844,
+      "y": 524,
+      "escala": 1,
+      "de": {
+        "fala": "mais quatro",
+        "offset": 0.29,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": "estique um"
+    },
+    {
+      "arte": "clube-detetive-area-conta-6",
+      "id": "conta-6",
+      "x": 984,
+      "y": 524,
+      "escala": 1,
+      "de": {
+        "fala": "mais quatro",
+        "offset": 0.58,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": "estique um"
+    },
+    {
+      "arte": "clube-detetive-area-conta-7",
+      "id": "conta-7",
+      "x": 1124,
+      "y": 524,
+      "escala": 1,
+      "de": {
+        "fala": "mais quatro",
+        "offset": 0.8699999999999999,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": "estique um"
+    },
+    {
+      "arte": "clube-detetive-area-soma",
+      "id": "soma",
+      "x": 622,
+      "y": 685,
+      "escala": 1,
+      "de": "oito quadradinhos",
+      "ate": "estique um"
+    },
+    {
+      "arte": "clube-detetive-area-area",
+      "id": "area",
+      "x": 830,
+      "y": 198,
+      "escala": 1,
+      "de": "essa é a área",
+      "ate": "estique um"
+    },
+    {
+      "arte": "clube-detetive-area-mao",
+      "id": "mao",
+      "x": 596,
+      "y": 344,
+      "escala": 1,
+      "de": "estique um",
+      "ate": "agora vire",
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-area-mao-vira",
+      "id": "mao-vira",
+      "x": 596,
+      "y": 344,
+      "escala": 1,
+      "de": "agora vire",
+      "seca": true,
+      "entrada": "fixa",
+      "giro": [
+        {
+          "de": "agora vire",
+          "ate": {
+            "fala": "agora vire",
+            "offset": 0.8,
+            "vez": 1,
+            "fim": false
+          },
+          "voltasPorSegundo": 0.3125
+        }
+      ],
+      "junto": true
+    },
+    {
+      "arte": "clube-detetive-area-peca",
+      "id": "peca",
+      "x": 979,
+      "y": 344,
+      "escala": 1,
+      "de": "estique um",
+      "ate": "agora vire",
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-area-peca-vira",
+      "id": "peca-vira",
+      "x": 979,
+      "y": 344,
+      "escala": 1,
+      "de": "agora vire",
+      "seca": true,
+      "entrada": "fixa",
+      "giro": [
+        {
+          "de": "agora vire",
+          "ate": {
+            "fala": "agora vire",
+            "offset": 0.8,
+            "vez": 1,
+            "fim": false
+          },
+          "voltasPorSegundo": 0.3125
+        }
+      ],
+      "junto": true
+    }
+  ],
+  "camera": [
+    {
+      "alvo": "helena",
+      "plano": "medio-da-professora",
+      "zoom": 2.22,
+      "centroX": 951,
+      "centroY": 307,
+      "entradaS": 0,
+      "saidaS": 0,
+      "ate": "a debinha a colocar",
+      "compor": [
+        {
+          "ids": ["helena"],
+          "dx": 722,
+          "dy": -66,
+          "escala": 1
+        }
+      ]
+    },
+    {
+      "alvo": "piso",
+      "plano": "detalhe",
+      "zoom": 1.41,
+      "centroX": 960,
+      "centroY": 499,
+      "entradaS": 0,
+      "saidaS": 0,
+      "de": "olhe o chão",
+      "ate": "e se a gente",
+      "compor": [
+        {
+          "ids": ["helena", "debinha-crianca", "zappy"],
+          "ocultar": true,
+          "firme": true
+        }
+      ]
+    },
+    {
+      "alvo": "piso",
+      "plano": "detalhe",
+      "zoom": 1.36,
+      "centroX": 960,
+      "centroY": 511,
+      "entradaS": 0,
+      "saidaS": 0,
+      "de": "se eu giro",
+      "ate": "estique um",
+      "compor": [
+        {
+          "ids": ["helena", "debinha-crianca", "zappy"],
+          "ocultar": true,
+          "firme": true
+        }
+      ]
+    }
+  ],
+  "gestos": [
+    {
+      "ator": "helena",
+      "em": "a debinha a colocar",
+      "pose": "apresentar",
+      "segundos": 2.41,
+      "alvo": "casinha"
+    },
+    {
+      "ator": "helena",
+      "em": "nada de cortar",
+      "pose": "e-agora",
+      "segundos": 1.58
+    },
+    {
+      "ator": "helena",
+      "em": "estique um",
+      "pose": "escuta",
+      "segundos": 4.86,
+      "junto": true
+    },
+    {
+      "ator": "debinha-crianca",
+      "em": {
+        "fala": "agora vire",
+        "offset": 0.12,
+        "vez": 1,
+        "fim": false
+      },
+      "pose": "apresentar",
+      "segundos": 5.58,
+      "junto": true,
+      "alvo": "mao-vira"
+    }
+  ],
+  "situacoes": [
+    {
+      "acao": "A casa de bonecas da Debinha.",
+      "ilustracao": "casinha"
+    },
+    {
+      "acao": "Duas linhas de quatro.",
+      "ilustracao": "piso"
+    },
+    {
+      "acao": "Uma ponta passa para fora.",
+      "ilustracao": "erro"
+    },
+    {
+      "acao": "A faixa cabe em pé.",
+      "ilustracao": "esquerda"
+    },
+    {
+      "acao": "O chão tem oito quadradinhos.",
+      "ilustracao": "soma"
+    },
+    {
+      "acao": "A mão faz o giro com a criança.",
+      "ilustracao": "mao-vira"
+    }
+  ],
+  "dialogos": [
+    {
+      "ator": "zappy",
+      "fala": "E se a gente cortar o pedaço que sobra?",
+      "tomada": "fala-zappy-exp-mat-11",
+      "retiming": [[0, 0], [0.32, 0.29], [0.64, 0.36], [0.74, 0.74], [2.52, 2.52]]
+    }
+  ],
+  "som": {
+    "ambiente": "jardim",
+    "volume": 0.38,
+    "efeitos": [
+      {
+        "em": "entra certinha",
+        "efeito": "madeira",
+        "volume": 0.13
+      },
+      {
+        "em": {
+          "fala": "vou girar",
+          "offset": 1.17,
+          "vez": 1,
+          "fim": false
+        },
+        "efeito": "madeira",
+        "volume": 0.13
+      }
+    ]
+  },
+  "tratamentoVoz": {
+    "sha256": "2482037233364c006eadd66753005ff01291e3ab3320ab459da4682771f768ac",
+    "tempos": [[25.78, 25.78], [26.2, 26.55], [26.28, 26.65], [26.95, 26.7], [27.17, 27.17]],
+    "silenciar": [[23.05, 23.38]]
+  }
+}

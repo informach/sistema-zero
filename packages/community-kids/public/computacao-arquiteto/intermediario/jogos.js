@@ -2033,6 +2033,7 @@ function materialQueFalta() {
   }
 }
 Object.assign(nivel, {
+  lugar: () => ({ 2: 'festival', 4: 'festival' })[id] ?? 'lab',
   classe: () => 'mission h' + id + ' r' + r,
   noPalco: () =>
     id === 9

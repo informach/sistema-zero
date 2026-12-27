@@ -26,6 +26,7 @@ export interface DadosDasAulas {
   readonly modulos: readonly ModuloDoCurso[]
   readonly partes: readonly ParteDaAula[]
   readonly capa: string | null
+  readonly area?: string | null
   readonly comecou: boolean
   readonly viewerId: string
   readonly vista?: 'path' | 'list'
@@ -42,7 +43,7 @@ const MODULOS_DE_UMA_VEZ = 4
  * em sequência.
  */
 export function AsAulas(dados: DadosDasAulas) {
-  const { faixa, modulos, viewerId, readOnly } = dados
+  const { faixa, modulos, viewerId, readOnly, area } = dados
   const crianca = !desde(faixa, 'construtor')
   const jovem = desde(faixa, 'arquiteto')
   const [vista, setVista] = useState(jovem ? (dados.vista ?? 'list') : 'list')
@@ -59,13 +60,23 @@ export function AsAulas(dados: DadosDasAulas) {
     }
   }
   const todas = modulos.flatMap((modulo) => modulo.aulas)
-  if (faixa === 'faisca')
+  if (faixa === 'faisca') {
+    const quantas = tudo
+      ? todas.length
+      : quantosAparecem(
+          todas.length,
+          AULAS_DE_UMA_VEZ,
+          todas.findIndex((a) => a.estado === 'agora'),
+        )
     return (
-      <section aria-label="As aulas">
-        <Aulas {...dados} vista="list" aulas={todas} />
+      <section className="flex flex-col gap-(--fx-vao)" aria-label="As aulas">
+        <Aulas {...dados} vista="list" aulas={todas.slice(0, quantas)} />
+        {quantas < todas.length ? (
+          <VerMaisAqui onClick={() => setTudo(true)}>Ver mais</VerMaisAqui>
+        ) : null}
       </section>
     )
-
+  }
   const [unico] = modulos
   let conteudo: ReactNode
   if (unico && modulos.length === 1) {
@@ -106,7 +117,8 @@ export function AsAulas(dados: DadosDasAulas) {
                 <div className="flex items-end gap-4">
                   <h3 id={`modulo-${modulo.id}`} className="kz-nome min-w-0 flex-1">
                     <span className="kz-apoio block">
-                      Módulo {modulo.numero} de {modulos.length}
+                      Módulo {modulo.numero}
+                      {area !== 'matematica' ? ` de ${modulos.length}` : null}
                     </span>
                     {modulo.titulo}
                   </h3>
@@ -137,7 +149,11 @@ export function AsAulas(dados: DadosDasAulas) {
         })}
         {faltam > 0 ? (
           <VerMaisAqui onClick={() => setTudo(true)}>
-            {faltam === 1 ? 'Ver mais 1 módulo' : `Ver mais ${faltam} módulos`}
+            {faixa === 'explorador'
+              ? 'Ver mais módulos'
+              : faltam === 1
+                ? 'Ver mais 1 módulo'
+                : `Ver mais ${faltam} módulos`}
           </VerMaisAqui>
         ) : null}
       </>
@@ -186,6 +202,7 @@ function Aulas({
   raiz,
   partes,
   capa,
+  area,
   comecou,
   vista,
   aulas,
@@ -214,6 +231,7 @@ function Aulas({
           aula={aula}
           raiz={raiz}
           capa={capa}
+          area={area ?? null}
           partes={aula.estado === 'agora' ? partes : []}
           comEstrelas={faixa === 'faisca'}
         />

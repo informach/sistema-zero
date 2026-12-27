@@ -197,10 +197,18 @@ export function TelaDaAtividade({
 }
 
 /** A volta de quem abriu a atividade: o mapa, a lista do que fazer, a biblioteca. */
-export function VoltarDaAtividade({ naTela }: Readonly<{ naTela: AtividadeNaTela }>) {
+export function VoltarDaAtividade({
+  naTela,
+  grande = false,
+}: Readonly<{ naTela: AtividadeNaTela; grande?: boolean }>) {
   const { label } = naTela.voltar
   return (
-    <Botao papel="seguir" icone={/mapa/i.test(label) ? Mapa : ArrowLeft} onClick={naTela.sair}>
+    <Botao
+      papel="seguir"
+      grande={grande}
+      icone={/mapa/i.test(label) ? Mapa : ArrowLeft}
+      onClick={naTela.sair}
+    >
       {label}
     </Botao>
   )

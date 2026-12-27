@@ -23,9 +23,15 @@ export type FamilyLearnerList = () => Promise<
 export function createFamilyLearnerList(
   deps: Parameters<typeof createParentLearnerDirectoryReader>[0],
 ): FamilyLearnerList {
-  const directory = createParentLearnerDirectoryReader(deps)
+  return familyLearnersFromDirectory(createParentLearnerDirectoryReader(deps).list)
+}
+
+/** No render, a listagem do diretório já tem cache restrito à requisição. */
+export function familyLearnersFromDirectory(
+  list: ReturnType<typeof createParentLearnerDirectoryReader>['list'],
+): FamilyLearnerList {
   return async () => {
-    const read = await directory.list()
+    const read = await list()
     if (read.kind === 'ok')
       return {
         status: 200,

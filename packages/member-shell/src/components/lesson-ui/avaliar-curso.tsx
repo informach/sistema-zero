@@ -4,7 +4,6 @@ import {
   AvisoDeFalha,
   Botao,
   Campo,
-  Cartao,
   type CorDeFuncao,
   desde,
   Escolhas,
@@ -159,6 +158,7 @@ export function AvaliarCurso({
   const aviso = falha ? <AvisoDeFalha>{falha}</AvisoDeFalha> : null
   const caixa = (rotulo: ReactNode, linhas = 3) => (
     <Campo
+      className="w-full text-start"
       id={`${id}-texto`}
       rotulo={rotulo}
       linhas={linhas}
@@ -318,6 +318,9 @@ export function AvaliarCurso({
         onFechar={onFechar}
         acoes={
           <>
+            <Botao papel="outro" grande disabled={presa} onClick={() => setPasso('valeu')}>
+              Pular
+            </Botao>
             <Botao
               papel="seguir"
               icone={Send}
@@ -327,9 +330,6 @@ export function AvaliarCurso({
               onClick={() => avancar({ comment: contado }, 'valeu')}
             >
               Enviar
-            </Botao>
-            <Botao papel="outro" grande disabled={presa} onClick={() => setPasso('valeu')}>
-              Pular
             </Botao>
           </>
         }
@@ -369,6 +369,7 @@ export function AvaliarCurso({
         acoes={
           <>
             <Botao
+              grande
               papel="seguir"
               icone={ArrowRight}
               iconeNoFim
@@ -378,6 +379,7 @@ export function AvaliarCurso({
               Guardar e continuar
             </Botao>
             <Botao
+              grande
               papel="outro"
               icone={ArrowLeft}
               disabled={guardando}
@@ -416,7 +418,11 @@ export function AvaliarCurso({
         onFechar={onFechar}
         acoes={
           <>
+            <Botao grande papel="outro" disabled={guardando} onClick={() => setPasso('valeu')}>
+              Pular
+            </Botao>
             <Botao
+              grande
               papel="seguir"
               icone={ArrowRight}
               iconeNoFim
@@ -424,9 +430,6 @@ export function AvaliarCurso({
               onClick={() => avancar({ answers: marcadas }, 'valeu')}
             >
               Guardar e continuar
-            </Botao>
-            <Botao papel="outro" disabled={guardando} onClick={() => setPasso('valeu')}>
-              Pular
             </Botao>
           </>
         }
@@ -467,16 +470,12 @@ export function AvaliarCurso({
         titulo="Compartilhar este curso"
         ouvir={<ZappyOuvirButton compacto textos={['Compartilhar este curso.']} />}
         onFechar={onFechar}
-        acoes={
-          <Botao papel="outro" icone={ArrowLeft} onClick={() => setPasso('valeu')}>
-            Voltar
-          </Botao>
-        }
       >
         {doCurso}
         <Campo
           readOnly
-          rotulo="Link da página do curso"
+          className="w-full"
+          rotulo={<span className="sr-only">Link da página do curso</span>}
           value={link ?? ''}
           onFocus={(evento) => evento.currentTarget.select()}
           lado={
@@ -489,7 +488,7 @@ export function AvaliarCurso({
             </Botao>
           }
         />
-        <p role="status" className="kz-apoio">
+        <p role="status" className="kz-apoio empty:hidden">
           {copiado
             ? 'Link copiado!'
             : copiado === false
@@ -516,29 +515,29 @@ export function AvaliarCurso({
           </Botao>
         ) : faixa === 'explorador' ? (
           <>
-            <Botao como="a" papel="seguir" icone={Route} grande href="/trilhas">
-              Voltar para a trilha
-            </Botao>
             <Botao papel="outro" grande onClick={fechar}>
               Fechar
+            </Botao>
+            <Botao como="a" papel="seguir" icone={Route} grande href="/trilhas">
+              Voltar à trilha
             </Botao>
           </>
         ) : (
           <>
-            <Botao papel="terminar" icone={Check} onClick={fechar}>
-              Guardar e sair
-            </Botao>
             {link ? (
-              <Botao papel="outro" icone={Share2} onClick={() => setPasso('link')}>
+              <Botao grande papel="outro" icone={Share2} onClick={() => setPasso('link')}>
                 Compartilhar
               </Botao>
             ) : null}
+            <Botao grande papel="terminar" icone={Check} onClick={fechar}>
+              Guardar e sair
+            </Botao>
           </>
         )
       }
     >
       {pequenas ? null : (
-        <Cartao className="kz-linha w-full p-3 text-start">
+        <div className="kz-linha kz-avaliacao-resumo">
           <UserAvatar
             avatarUrl={quem.avatarUrl}
             firstName={quem.name}
@@ -559,7 +558,7 @@ export function AvaliarCurso({
             </p>
             {texto.trim() ? <p className="kz-apoio">{texto.trim()}</p> : null}
           </div>
-        </Cartao>
+        </div>
       )}
     </Janela>
   )

@@ -37,12 +37,3 @@ def adapt_theory(band,key,text):
     if band=='explorador':return EXPLORADOR.get(key,text)
     if band=='construtor' and key=='gavetas':return EXPLORADOR['gavetas']+' Quando houver várias caixas, experimente colocar o máximo permitido em cada uma antes de passar do limite.'
     return text
-
-def short_caption(band,lesson):
-    if band=='faisca':
-        return {'um-a-um':'Faça um par de cada vez.','juntar-retirar':'Mostre o que chegou e o que saiu.','igual-diferente':'Deixe os dois grupos iguais.','bloco':'Qual parte recomeça?','formas':'Gire. O que continua igual?','caminho':'Mostre um caminho até a estrela.','montagem':'Encaixe sem deixar buracos.','comprimento':'Alinhe os começos. Compare.','tempo':'Mostre o que vem depois.','pistas':'Confira uma pista de cada vez.','chance':'De qual caixa pode sair um círculo?','mostrar':'Mostre como você descobriu.'}.get(lesson['id'],'Observe. Faça uma previsão. Confira.')
-    text=lesson['teoria'];limit={'explorador':38,'construtor':62,'inventor':88,'arquiteto':110,'visionario':130,'realizador':140}.get(band,150)
-    words=text.split()
-    if len(words)<=limit:return text
-    cut=' '.join(words[:limit]);p=cut.rfind('.')
-    return cut[:p+1] if p>len(cut)*.5 else cut

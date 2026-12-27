@@ -6,6 +6,7 @@ import {
   Cartao,
   type CorDeFuncao,
   Escolhas,
+  Ladrilho,
   TituloDaParte,
 } from '@sistemazero/member-shell/components/kids'
 import { Heart, type LucideIcon, Smile, Sparkles, Star } from 'lucide-react'
@@ -66,36 +67,47 @@ export function OQueAchou({ thread, onReagir }: { thread: HubThreadView; onReagi
       <TituloDaParte id="o-que-achou" ouvir={[`${titulo}.`, ...frases.map(({ texto }) => texto)]}>
         {titulo}
       </TituloDaParte>
-      <Escolhas
-        rotulo={titulo}
-        emLinha={!faisca}
-        className={faisca ? 'grid-cols-3' : undefined}
-        desligada={!onReagir}
-        opcoes={frases.map((frase) => {
-          const total = reacaoDe(thread, frase)?.count ?? 0
-          return {
-            id: frase.id,
-            texto:
-              faisca || total === 0 ? (
-                frase.texto
-              ) : (
-                <>
-                  {frase.texto} <span className="kz-apoio">{total}</span>
-                </>
-              ),
-            figura: FIGURA[frase.id],
-          }
-        })}
-        escolhidas={frases
-          .filter((frase) => reacaoDe(thread, frase)?.reactedByMe)
-          .map(({ id }) => id)}
-        onEscolher={(id) => {
-          const frase = frases.find((item) => item.id === id)
-          if (!frase) return
-          const minha = reacaoDe(thread, frase)?.reactedByMe === true
-          onReagir?.('threads', thread.id, frase.emoji, minha)
-        }}
-      />
+      {onReagir ? (
+        <Escolhas
+          rotulo={titulo}
+          emLinha={!faisca}
+          className={faisca ? 'grid-cols-3' : undefined}
+          opcoes={frases.map((frase) => {
+            const total = reacaoDe(thread, frase)?.count ?? 0
+            return {
+              id: frase.id,
+              texto:
+                faisca || total === 0 ? (
+                  frase.texto
+                ) : (
+                  <>
+                    {frase.texto} <span className="kz-apoio">{total}</span>
+                  </>
+                ),
+              figura: FIGURA[frase.id],
+            }
+          })}
+          escolhidas={frases
+            .filter((frase) => reacaoDe(thread, frase)?.reactedByMe)
+            .map(({ id }) => id)}
+          onEscolher={(id) => {
+            const frase = frases.find((item) => item.id === id)
+            if (!frase) return
+            const minha = reacaoDe(thread, frase)?.reactedByMe === true
+            onReagir('threads', thread.id, frase.emoji, minha)
+          }}
+        />
+      ) : (
+        <ul aria-labelledby="o-que-achou" className="kz-escolhas kz-escolhas--figura list-none">
+          {frases.map((frase) => (
+            <li key={frase.id} className="flex items-center gap-3 font-extrabold">
+              <Ladrilho icone={FIGURA[frase.id]?.icone ?? Heart} cor={FIGURA[frase.id]?.cor} />
+              {frase.texto}
+              <span className="kz-apoio">{reacaoDe(thread, frase)?.count ?? 0}</span>
+            </li>
+          ))}
+        </ul>
+      )}
     </Cartao>
   )
 }

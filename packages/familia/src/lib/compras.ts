@@ -84,7 +84,7 @@ export function primeiroCicloEmConferencia(
   sub: Pick<MySubscriptionView, 'status' | 'cyclesCompleted' | 'lastChargeAt' | 'billing'>,
 ): boolean {
   return (
-    sub.status === 'ACTIVE' &&
+    (sub.status === 'ACTIVE' || sub.billing?.firstChargePending === true) &&
     sub.cyclesCompleted === 0 &&
     !sub.lastChargeAt &&
     !sub.billing?.paidPeriod &&

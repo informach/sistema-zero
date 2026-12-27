@@ -357,6 +357,35 @@ describe('PintaImportDialog', () => {
     expect(screen.getByText('Nenhum desenho combina com essa busca.')).toBeTruthy()
   })
 
+  it('no Kids, confirma a entrada, volta à galeria sem duplicar e continua no jogo', async () => {
+    const { PecasDoKids } = await import('@sistemazero/ui/kids')
+    const adapter = fakeAdapter()
+    const onClose = mock(() => {})
+    render(
+      <PecasDoKids>
+        <StudioConfigProvider value={{ ...STANDALONE_CONFIG, explorador: true }}>
+          <StudioPintaLibraryProvider value={adapter}>
+            <PintaImportDialog onClose={onClose} />
+          </StudioPintaLibraryProvider>
+        </StudioConfigProvider>
+      </PecasDoKids>,
+    )
+    const [add] = await screen.findAllByRole('button', { name: 'Adicionar ao projeto' })
+    if (!add) throw new Error('botão esperado')
+    fireEvent.click(add)
+    const primeiro = await screen.findByRole('dialog', { name: 'dragao-pintado entrou no jogo!' })
+    expect(within(primeiro).getByText('dragao-pintado entrou no jogo!')).toBeTruthy()
+    fireEvent.click(within(primeiro).getByRole('button', { name: 'Trazer outro' }))
+    expect(onClose).not.toHaveBeenCalled()
+    expect(adapter.importCalls).toEqual(['d1'])
+    fireEvent.click(await screen.findByRole('button', { name: 'Adicionar ao projeto' }))
+    const segundo = await screen.findByRole('dialog', { name: 'ceu-azul entrou no jogo!' })
+    expect(within(segundo).getByText('ceu-azul entrou no jogo!')).toBeTruthy()
+    fireEvent.click(within(segundo).getByRole('button', { name: 'Continuar' }))
+    expect(adapter.importCalls).toEqual(['d1', 'd2'])
+    expect(onClose).toHaveBeenCalledTimes(1)
+  })
+
   it('importa: chama o adapter, faz o addAsset com libId personal:<id> e FICA aberta com o selo', async () => {
     const adapter = fakeAdapter()
     await openDialog(adapter)

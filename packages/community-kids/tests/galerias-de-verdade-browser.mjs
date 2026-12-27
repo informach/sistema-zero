@@ -69,9 +69,91 @@ const DESENHAR = 'Como você quer desenhar?'
 const TODAS = [...CRIANCAS, 'construtor', 'inventor', 'arquiteto', 'visionario', 'realizador']
 const JOVENS = ['construtor', 'arquiteto', 'realizador']
 
+const abrirRosto = async (p) => {
+  await abrir('Onde vai a carinha?', 'Carinhas')(p)
+  await botao(p.getByRole('dialog').last(), 'paredes').click()
+  await p.locator('.mld-face-view canvas').waitFor()
+}
+const falharAoGuardarRosto = async (p) => {
+  await abrirRosto(p)
+  const janela = p.getByRole('dialog').last()
+  await botao(janela, 'Feliz').click()
+  // Recusa uma única vez o desenho das cinco expressões. O segundo toque grava de verdade.
+  await p.evaluate(() => {
+    const original = HTMLCanvasElement.prototype.getContext
+    HTMLCanvasElement.prototype.getContext = function (tipo, ...args) {
+      if (tipo === '2d' && this.width === 800 && this.height === 160) {
+        HTMLCanvasElement.prototype.getContext = original
+        return null
+      }
+      return original.call(this, tipo, ...args)
+    }
+  })
+  await botao(janela, 'Pronto!').click()
+  await p.getByRole('heading', { name: 'A carinha não foi guardada' }).waitFor()
+}
+
 /** [ferramenta, cena, nome da foto, faixas, toques, larguras] */
 const TELAS = [
+  ['pinta', 'vetor', 'CarinhaRostos', TODAS, abrir('Carinhas', 'Carinhas'), [1280, 834, 390, 320]],
+  ...['Detalhes', 'Desenhar'].map((aba) => [
+    'pinta',
+    'vetor',
+    'Carinha' + aba,
+    ['faisca', 'inventor', 'realizador'],
+    async (p) => {
+      await abrir('Carinhas', 'Carinhas')(p)
+      await botao(p.getByRole('dialog').last(), aba).click()
+    },
+    [1280, 390],
+  ]),
+  [
+    'molda',
+    'dentro',
+    'CarinhaOnde',
+    ['faisca', 'inventor'],
+    abrir('Onde vai a carinha?', 'Carinhas'),
+    [1280, 390],
+  ],
+  ['molda', 'dentro', 'CarinhaMolda', ['faisca', 'inventor'], abrirRosto, [1280, 390]],
+  ['molda', 'dentro', 'CarinhaNao', ['faisca', 'inventor'], falharAoGuardarRosto, [1280, 390]],
+  [
+    'molda',
+    'dentro',
+    'CarinhaNovaTentativa',
+    ['inventor'],
+    async (p) => {
+      await falharAoGuardarRosto(p)
+      await botao(p, 'Tentar de novo').click()
+      await p.locator('.mld-face-view').waitFor({ state: 'detached' })
+      await botao(p, 'Carinhas').click()
+      const escolha = p.getByRole('dialog').last()
+      if (await botao(escolha, 'paredes').isVisible()) await botao(escolha, 'paredes').click()
+      await botao(escolha, 'Tirar carinha').waitFor()
+    },
+    [1280],
+  ],
+
   ['estudio', 'cheia', 'Estudio', [...CRIANCAS, 'construtor', 'realizador'], null, LARGURAS],
+  ...['GalBusca', 'GalSemBusca'].map((nome) => [
+    'estudio',
+    'muitos',
+    nome,
+    ['explorador'],
+    async (p) => {
+      const busca = p.getByRole('searchbox')
+      const arquivo = botao(p, /Tem um jogo num arquivo/)
+      await arquivo.waitFor()
+      await busca.fill('robô')
+      await botao(p, /Ouvir 2 jogos com/).waitFor()
+      if (nome === 'GalSemBusca') {
+        await busca.fill('dinossauro')
+        await botao(p, 'Ver todos').waitFor()
+      }
+      if (await arquivo.isVisible()) throw new Error('A importação ficou no meio da busca')
+    },
+    LARGURAS,
+  ]),
   ['estudio', 'vazia', 'EstudioVazio', ['explorador', 'realizador']],
   ['estudio', 'cheia', 'EstudioOnde', ['faisca'], abrir(ONDE, /^Criar um jogo/)],
   ['estudio', 'cheia', 'EstudioOnde', ['explorador'], abrir(ONDE, /^Começar do zero/), LARGURAS],
@@ -111,7 +193,33 @@ const TELAS = [
     ['explorador'],
     abrir('Trazer um jogo', /^Tem um jogo num arquivo/),
   ],
-  ['estudio', 'cheia', 'EstudioNovo', JOVENS, abrir('Novo projeto', /^Novo projeto/), LARGURAS],
+  ...['EstudioNovo', 'EstudioTipos'].flatMap((nome) =>
+    TODAS.slice(2)
+      .filter((faixa) => nome !== 'EstudioTipos' || faixa !== 'realizador')
+      .map((faixa) => [
+        'estudio',
+        'cheia',
+        nome,
+        [faixa],
+        async (p) => {
+          await abrir('Novo projeto', /^Novo projeto/)(p)
+          const modal = p.getByRole('dialog').last()
+          if (['arquiteto', 'visionario', 'realizador'].includes(faixa))
+            await modal.getByRole('radio', { name: 'JavaScript' }).click()
+          await botao(modal, /^Jogo 2D/).waitFor()
+          if (nome === 'EstudioTipos') {
+            await botao(modal, /^Mais criações/).click()
+            await botao(modal, /^Em branco/).waitFor()
+            const pontos = await modal.locator('.kz-escolha .kz-nome').allTextContents()
+            if (pontos.slice(0, 4).join('|') !== 'Jogo 2D|Em branco|Cena Viva|Jogo de Treino')
+              throw new Error(`Pontos de partida fora de ordem: ${pontos.join(', ')}`)
+            await botao(modal, /^Cena Viva/).click()
+            await modal.getByRole('radio', { name: 'No palco 2D' }).waitFor()
+          }
+        },
+        LARGURAS,
+      ]),
+  ),
   [
     'estudio',
     'cheia',
@@ -139,6 +247,17 @@ const TELAS = [
   ],
   [
     'molda',
+    'dentro',
+    'EdSem3D',
+    ['construtor', 'inventor', 'arquiteto', 'visionario', 'realizador'],
+    async (p) => {
+      await p.getByText('Este computador não abre o 3D').waitFor()
+      await botao(p.getByRole('dialog'), 'Voltar para o Molda').waitFor()
+    },
+    LARGURAS,
+  ],
+  [
+    'molda',
     'cheia',
     'MoldaSem3D',
     ['explorador'],
@@ -154,7 +273,7 @@ const TELAS = [
     'cheia',
     'MoldaNoJogo',
     ['explorador'],
-    abrir('Pronto! Ele já está no Estúdio', 'Usar num jogo'),
+    abrir('Ele já está esperando no Estúdio.', 'Usar num jogo'),
   ],
   ['molda', 'cheia', 'MoldaOque', ['explorador'], abrir(FAZER, /^Começar do zero/), LARGURAS],
   ['molda', 'cheia', 'MoldaOque', JOVENS, abrir(CRIAR, /^(Criar novo|Novo projeto)/), LARGURAS],
@@ -522,6 +641,57 @@ const TELAS = [
     ['explorador'],
     abrir('Não deu para criar uma ideia nova agora', /^Do começo/),
   ],
+  [
+    'pensa',
+    'dentro',
+    'EdPensaVersoes',
+    ['construtor', 'inventor', 'arquiteto', 'visionario', 'realizador'],
+    async (p) => {
+      const versoes = botao(p, 'Versões')
+      await botao(p, 'Mais opções').waitFor()
+      if (!(await versoes.isVisible())) await botao(p, 'Mais opções').click()
+      await versoes.click()
+      await p.getByText('Versão 12', { exact: true }).first().click()
+      await p.locator('.pz-versao .pz-de-longe').waitFor()
+      const pequenos = await p
+        .locator('.pz-ideia:not(.pz-ideia--grupo,.pz-ideia--desenho)')
+        .evaluateAll(
+          (cards) =>
+            cards.filter((el) => {
+              const box = el.getBoundingClientRect()
+              return box.width > 0 && box.height < 43.5
+            }).length,
+        )
+      if (pequenos) throw new Error('Cartões pequenos ao ajustar o zoom do quadro')
+    },
+    [1280, 834],
+  ],
+  [
+    'molda',
+    'dentro',
+    'EdMoldaCor',
+    ['realizador'],
+    async (p) => {
+      await botao(p, 'Pintar').click()
+      await p.locator('.mld-color-more summary').first().click()
+      await p.getByLabel('Cor hexadecimal').first().fill('#FA8032')
+      await p.getByLabel('Cor hexadecimal').first().press('Enter')
+      for (const name of ['Matiz', 'Cor hexadecimal']) {
+        const box = await p.getByLabel(name, { exact: true }).first().boundingBox()
+        const painel = await p.locator('.mld-color-more-panel').first().boundingBox()
+        if (
+          !box ||
+          !painel ||
+          box.x < painel.x ||
+          box.x + box.width > painel.x + painel.width + 1 ||
+          box.height < 44 ||
+          box.width < 44
+        )
+          throw new Error(`Controle de cor cortado ou pequeno: ${name}`)
+      }
+    },
+    [1280, 834, 390, 320],
+  ],
   ['pensa', 'dentro', 'PensaDentro', TODAS, null, DENTRO],
   ['pensa', 'comeco', 'PensaComeco', ['faisca'], null, DENTRO],
   ['pensa', 'planos', 'PensaPlanos', TODAS.slice(1), null, LARGURAS],
@@ -583,7 +753,12 @@ await runKidsComponentBrowser(
       // "Este computador não abre o 3D": o navegador de verdade responde que não tem o contexto.
       preparar: (contexto) =>
         contexto.addInitScript(() => {
-          if (location.protocol === 'about:' || sessionStorage.getItem('sem3d') !== '1') return
+          if (location.protocol === 'about:') return
+          if (
+            !new URLSearchParams(location.search).has('sem3d') &&
+            sessionStorage.getItem('sem3d') !== '1'
+          )
+            return
           const original = HTMLCanvasElement.prototype.getContext
           HTMLCanvasElement.prototype.getContext = function (tipo, ...resto) {
             return tipo === 'webgl2' ? null : original.call(this, tipo, ...resto)
@@ -597,7 +772,7 @@ await runKidsComponentBrowser(
           .filter((faixa) => !soFaixa || soFaixa.includes(faixa))
           .map((faixa) => ({
             nome: `${nome}-${faixa}`,
-            endereco: `faixa=${faixa}&tela=${ferramenta}&cena=${cena}`,
+            endereco: `faixa=${faixa}&tela=${ferramenta}&cena=${cena}${nome === 'EdSem3D' ? '&sem3d' : ''}`,
             toques,
             larguras,
           })),

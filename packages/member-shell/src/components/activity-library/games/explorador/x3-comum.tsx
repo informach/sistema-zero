@@ -91,10 +91,11 @@ function X3Estilos() {
 export function X3Prancha({
   tema,
   altura = X3_ALTURA,
+  largura = X3_LARGURA,
   children,
-}: Readonly<{ tema: X3Tema; altura?: number; children: ReactNode }>) {
+}: Readonly<{ tema: X3Tema; altura?: number; largura?: number; children: ReactNode }>) {
   return (
-    <Quadro largura={X3_LARGURA} altura={altura} fundo={tema.board} borda={false}>
+    <Quadro largura={largura} altura={altura} fundo={tema.board} borda={false}>
       <X3Estilos />
       {children}
       <span

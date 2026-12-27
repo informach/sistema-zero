@@ -31,7 +31,7 @@ export function FimDoJogo({
           <Estrelas acesas={3} total={3} />
         </span>
         <span className="kz-linha">
-          <h2 tabIndex={-1} className="kz-secao">
+          <h2 tabIndex={-1} className="kz-titulo">
             {titulo}
           </h2>
           {ouvir}

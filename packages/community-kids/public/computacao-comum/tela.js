@@ -329,9 +329,16 @@ function peDoJogo() {
   if (fim)
     return {
       botoes: [
-        { nome: 'Voltar ao mapa', papel: 'outro', icone: 'mapa', liga: { 'data-go': 'map' } },
+        {
+          nome: 'Voltar ao mapa',
+          nomeCurto: 'Mapa',
+          papel: 'outro',
+          icone: 'mapa',
+          liga: { 'data-go': 'map' },
+        },
         {
           nome: 'Jogar de novo',
+          nomeCurto: 'De novo',
           papel: 'outro',
           icone: 'recomecar',
           liga: { 'data-go': 'again' },
@@ -402,10 +409,8 @@ function acaoDoPe() {
 /** Põe na tela o que mudou em volta do palco. As peças do jogo ficam como estão. */
 function pintar() {
   if (id < 0) return
-  if (root.hidden) {
-    root.hidden = false
-    port.postMessage({ type: 'jogo' })
-  }
+  const primeiraTela = root.hidden
+  root.hidden = false
   const barra = {
     onde,
     nome: games[id].title,
@@ -416,6 +421,7 @@ function pintar() {
   else pintarRodada(barra)
   const vaga = root.querySelector('[data-fica]')
   if (vaga && vaga !== palco) vaga.replaceWith(palco)
+  if (primeiraTela) port.postMessage({ type: 'jogo' })
 }
 function pintarRodada(barra) {
   const parado = busy || !!pending
@@ -426,7 +432,7 @@ function pintarRodada(barra) {
       ...barra,
       rodadas: {
         feitas: [0, 1, 2].map((n) => data.stars[id] > n),
-        agora: fim ? null : r + 1,
+        agora: r + 1,
         abrir: (rodada) => ({ 'data-go': 'round:' + (rodada - 1) }),
         fechada: (rodada) => parado || rodada - 1 > data.stars[id],
       },
@@ -815,7 +821,13 @@ function act(cmd) {
 document.addEventListener('pointerdown', () => (keyboard = false))
 document.addEventListener('keydown', (e) => {
   keyboard = true
-  if (e.key === 'Escape' && !modal.open && id >= 0) act('map')
+  if (e.key !== 'Escape' || e.defaultPrevented) return
+  // O navegador nem sempre envia cancel ao diálogo dentro do quadro.
+  // Não deixe o mesmo Escape fechar também a janela de baixo.
+  if (modal.open) {
+    e.preventDefault()
+    act('close')
+  } else if (id >= 0) act('map')
 })
 document.addEventListener('click', (e) => {
   const b = e.target.closest('button[data-go]')
@@ -902,9 +914,17 @@ function map() {
 }
 port.onmessage = ({ data: reply }) => {
   if (reply.type === 'jogar') {
-    if (games[reply.jogo]) enter(reply.jogo)
+    try {
+      if (!games[reply.jogo]) throw new Error('Jogo não encontrado')
+      enter(reply.jogo)
+    } catch (erro) {
+      root.hidden = true
+      console.error(erro)
+      port.postMessage({ type: 'falhou' })
+    }
     return
   }
+  if (reply.type === 'voltar') return map()
   if (reply.type === 'janela') {
     if (janelas[reply.qual]) show(reply.qual)
     return

@@ -24,7 +24,11 @@ const escrever = (campo, texto) => (p) =>
     .or(p.getByRole('searchbox', { name: campo, exact: true }))
     .fill(texto)
 const marcarTudo = async (p) => {
-  for (const caixa of await p.getByRole('checkbox').all()) await caixa.check({ force: true })
+  for (const caixa of await p.getByRole('checkbox').all()) {
+    // A barra fixa pode cobrir o fim da tela. Rolar antes do toque e exigir que a caixa o receba.
+    await caixa.evaluate((campo) => campo.scrollIntoView({ block: 'center', behavior: 'instant' }))
+    await caixa.check()
+  }
 }
 
 /** Cada roteiro: [tela, cena, nome da foto, toques]. O Mural das duas faixas menores. */
@@ -299,6 +303,51 @@ const ROTEIROS = {
   arquiteto: [...DAS_MAIORES({ comPedido: false, turma: true }), ...RECADOS(RELATANDO)],
   visionario: [...DAS_MAIORES({ comPedido: false }), ...RECADOS(RELATANDO)],
   realizador: [...DAS_MAIORES({ comPedido: false }), ...RECADOS(RELATANDO)],
+}
+
+const responderRecado = async (p) => {
+  const campo = p.locator('main textarea').first()
+  if (await campo.isVisible()) {
+    await campo.fill('Fiz o teste. Obrigado!')
+    await tocar('Enviar')(p)
+  } else {
+    await p
+      .getByRole('button', { name: /Consegui|Entendi|Obrigado|Testei/ })
+      .first()
+      .click()
+  }
+}
+const OUTROS_ESTADOS = [
+  ['clube', 'terminou', 'ClubeTerminou', depois(abrirConversa, esperar('Ver outras conversas'))],
+  [
+    'recado',
+    'abrindo',
+    'RecadoAbrindo',
+    depois(esperar('Abrindo o recado'), (p) => p.waitForTimeout(750)),
+  ],
+  [
+    'recado',
+    'enviando',
+    'RecadoEnviando',
+    depois(esperar(/Um som curto/), responderRecado, esperar('Enviando')),
+  ],
+  [
+    'recado',
+    'aula',
+    'RecadoRespostaNao',
+    depois(esperar(/Tire um e teste de novo/), responderRecado, esperar(/Não foi agora/)),
+  ],
+]
+for (const [faixa, lista] of Object.entries(ROTEIROS)) {
+  if (faixa === 'faisca') continue
+  lista.push(...OUTROS_ESTADOS)
+  if (faixa !== 'explorador')
+    lista.push([
+      'clube',
+      'cheia',
+      'ClubeCombinados',
+      depois(esperar('Meu peixe não para de pular!'), tocar('Combinados')),
+    ])
 }
 
 await runKidsComponentBrowser(

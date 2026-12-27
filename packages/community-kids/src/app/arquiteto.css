@@ -1,21 +1,9 @@
 /* ============================================================
    DO ARQUITETO EM DIANTE: a mesma plataforma, um passo mais densa, com cartões em relevo. O
    Visionário e o Realizador seguem a mesma identidade (decisão de 24/12/2026); entre os três só muda
-   o tamanho, que vem da régua (`regua.css`). As peças `aq-*` saem conforme cada tela passa para as
-   peças `kz-*` do design system.
+   o tamanho, que vem da régua (`regua.css`).
    ============================================================ */
 @layer components {
-  /* ── Cartões com relevo e títulos um passo menores ─────────── */
-  :is([data-band="arquiteto"], [data-band="visionario"], [data-band="realizador"]) {
-    --raio-carta: 1.375rem;
-  }
-  :is([data-band="arquiteto"], [data-band="visionario"], [data-band="realizador"]) .kids-carta {
-    border-color: transparent;
-    box-shadow:
-      0 0 0 1.5px var(--pen-linha),
-      0 4px 0 1.5px var(--pen-degrau-cartao);
-  }
-
   /* ── Galerias e telas iniciais das ferramentas (pranchas G1, G5 a G9) ──
      Os cartões e as pílulas compartilhados das quatro ferramentas (`tool-chrome.css`) ganham o
      relevo dos cartões da faixa: contorno fino e o degrau por baixo. */
@@ -38,37 +26,6 @@
     .sz-tool-pill--primary:active:not(:disabled) {
     box-shadow: 0 1px 0 var(--sz-action-step);
     transform: translateY(3px);
-  }
-
-  /* ── Peças das telas do Arquiteto ──────────────────────────── */
-  .aq-carta {
-    border-radius: 1.375rem;
-    background: var(--card);
-    box-shadow:
-      0 0 0 1.5px var(--pen-linha),
-      0 4px 0 1.5px var(--pen-degrau-cartao);
-  }
-  /* Botão em relevo do Arquiteto: a borda de baixo é sombra dura num tom mais escuro. */
-  .aq-botao {
-    display: inline-flex;
-    min-height: 3.25rem;
-    align-items: center;
-    justify-content: center;
-    gap: 0.625rem;
-    padding: 0 1.5rem;
-    border-radius: 0.875rem;
-    font-weight: 900;
-    font-size: 1.0625rem;
-    background: var(--sz-action);
-    color: #fff;
-    box-shadow: 0 4px 0 var(--sz-action-step);
-    transition:
-      transform 0.1s,
-      box-shadow 0.1s;
-  }
-  .aq-botao:active {
-    transform: translateY(3px);
-    box-shadow: 0 1px 0 var(--sz-action-step);
   }
 }
 

@@ -91,6 +91,25 @@ describe.skipIf(!url)('Calendário público comprovado — PostgreSQL', () => {
     expect(saved?.toSnapshot().version).toBe(version)
   })
 
+  test('cancelar a renovação não liquida a primeira cobrança nem mantém o aviso após recusa', async () => {
+    const pending = buildCyclePayment({
+      subscription,
+      chargeId: 'qa-first-waiting',
+      status: 'PENDING',
+    })
+    await payments.save(pending)
+    expect((await read())?.firstChargePending).toBe(true)
+    subscription.cancel(now)
+    await subscriptions.save(subscription)
+    expect(await read()).toMatchObject({
+      firstChargePending: true,
+      nextExecution: null,
+      paidPeriod: null,
+    })
+    await connection.sql`update payments.payments set status='FAILED' where id=${pending.id}`
+    expect((await read())?.firstChargePending).toBeUndefined()
+  })
+
   test('observações concorrentes/antigas e origem divergente não substituem a mais recente', async () => {
     const newer = new Date(now.getTime() + 1000)
     await Promise.all([

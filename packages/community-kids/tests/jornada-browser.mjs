@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict'
+import { readFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { runKidsComponentBrowser } from './fixtures/kids-component-browser.mjs'
 
@@ -8,9 +9,13 @@ import { runKidsComponentBrowser } from './fixtures/kids-component-browser.mjs'
  * `--fotos` guarda tudo em `.cache/fase1-familias/jornada/`; `--so=inicio,curso` roda só essas
  * telas, `--faixa=faisca` só essa faixa e `--larguras=390,900x640` só esses tamanhos de tela.
  */
+const capas = JSON.parse(
+  readFileSync(new URL('./design-system/capas.json', import.meta.url), 'utf8'),
+)
 const fotos = process.argv.includes('--fotos')
 const valor = (nome) => process.argv.find((a) => a.startsWith(`--${nome}=`))?.split('=')[1]
 const so = valor('so')?.split(',')
+const nomes = valor('nome')?.split(',')
 const soFaixa = valor('faixa')?.split(',')
 /** [nome, largura, altura]: a altura, sem dizer, é a do celular ou a do computador. */
 const TELAS = (valor('larguras') ?? '1440,768,390').split(',').map((nome) => {
@@ -75,6 +80,10 @@ const ROTEIROS = [
   ['aula-trancada', 'cheia', 'AulaTrancada'],
   ['aula', 'cheia', 'Aula'],
   ['aula', 'video', 'AulaVideo'],
+  ['aula', 'antes', 'AulaVideoAntes'],
+  ['aula', 'faca', 'AulaFaca'],
+  ['aula', 'breve', 'AulaBreve'],
+  ['aula', 'material', 'AulaMaterial'],
   ['aula', 'ultima', 'AulaUltima'],
   ['aula', 'cheia', 'AulaGaveta', null, { tocar: ['Aulas'], ate: 1023 }],
   ['aula', 'certa', 'ProjetoIsso'],
@@ -93,6 +102,70 @@ const ROTEIROS = [
   ['certificado', 'pronto', 'AulaCertificado'],
   ['certificado', 'fechado', 'AulaCertificadoNao'],
 ]
+
+/** A avaliação muda de percurso com a faixa. Abra cada passo no tamanho do aparelho. */
+async function avaliarCurso(page, faixa, foto) {
+  const janela = page.locator('dialog[open]')
+  const clicar = (name) => janela.getByRole('button', { name, exact: true }).click()
+  const conferir = async (nome, titulo) => {
+    await janela.getByText(titulo, { exact: true }).first().waitFor()
+    await page.waitForTimeout(250)
+    const cabe = await janela.evaluate((el) => {
+      const caixa = el.getBoundingClientRect()
+      return (
+        caixa.left >= -1 &&
+        caixa.right <= innerWidth + 1 &&
+        caixa.top >= -1 &&
+        caixa.bottom <= innerHeight + 1 &&
+        el.scrollWidth <= el.clientWidth + 1
+      )
+    })
+    assert.ok(cabe, `${nome}: a janela sai da tela`)
+    if (nome === 'AvaliarLink') {
+      const linhas = await janela.locator('h2').evaluate((titulo) => {
+        const palavra = document.createRange()
+        palavra.setStart(titulo.firstChild, 0)
+        palavra.setEnd(titulo.firstChild, 'Compartilhar'.length)
+        return palavra.getClientRects().length
+      })
+      assert.equal(linhas, 1, 'Compartilhar não deve quebrar no meio da palavra')
+    }
+    if (fotos) await foto(nome)
+  }
+  if (faixa === 'faisca') {
+    await clicar('Gostei muito')
+    await clicar('Pronto!')
+  } else {
+    await clicar(/^4 estrelas/)
+    const explorador = faixa === 'explorador'
+    if (explorador) {
+      await clicar('Continuar')
+      await clicar('Foi divertido')
+    } else {
+      await janela.getByRole('textbox').fill('Gostei de ver a minha ideia funcionando.')
+    }
+    await conferir('AvaliarPorque', 'Por que você deu essas estrelas?')
+    if (explorador) await clicar('Enviar')
+    else {
+      await clicar('Guardar e continuar')
+      const perguntas = janela.locator('.kz-perguntas-rapidas > li')
+      await perguntas.first().waitFor()
+      for (const [i, name] of ['Sim', 'Sim', 'Sim', 'Não sei'].entries())
+        await perguntas.nth(i).getByRole('button', { name, exact: true }).click()
+      await conferir('AvaliarPerguntas', 'Conte mais pra gente (se quiser)')
+      assert.equal(await janela.locator('.kz-perguntas-rapidas > li').count(), 6)
+      await clicar('Guardar e continuar')
+    }
+  }
+  await conferir('AvaliarFoi', 'Valeu por ajudar a gente!')
+  if (faixa === 'faisca' || faixa === 'explorador') {
+    assert.equal(await janela.getByRole('button', { name: 'Compartilhar' }).count(), 0)
+  } else {
+    await clicar('Compartilhar')
+    await conferir('AvaliarLink', 'Compartilhar este curso')
+    await janela.getByRole('button', { name: 'Copiar' }).waitFor()
+  }
+}
 
 await runKidsComponentBrowser(
   {
@@ -126,6 +199,37 @@ await runKidsComponentBrowser(
               .waitFor()
             // A espera só aparece depois de 0,4 s.
             await page.waitForTimeout(tela === 'retomada' ? 900 : 250)
+            if (cena === 'antes') {
+              const ver = page
+                .locator('.sz-lesson-video-gate')
+                .getByRole('button', { name: 'Ver o vídeo', exact: true })
+              await ver.waitFor()
+              if (largura >= 1280 && altura >= 850) {
+                const caixa = await ver.boundingBox()
+                assert.ok(
+                  caixa && caixa.y >= 0 && caixa.y + caixa.height <= altura,
+                  'Ver o vídeo ficou fora da tela',
+                )
+              } else {
+                await ver.evaluate((botao) =>
+                  botao.scrollIntoView({ block: 'center', behavior: 'instant' }),
+                )
+              }
+              await ver.click({ trial: true })
+              await page
+                .locator('.sz-lesson-video-gate-host [inert]')
+                .first()
+                .waitFor({ state: 'attached' })
+            }
+            if (cena === 'faca')
+              assert.equal(await page.locator('.sz-lesson-video-gate-card').count(), 0)
+            if (cena === 'breve')
+              await page
+                .getByText('Esta aula ainda está sendo preparada', { exact: true })
+                .first()
+                .waitFor()
+            if (cena === 'material')
+              await page.getByText('Passo a passo do projeto', { exact: true }).first().waitFor()
             if (abrir) {
               await page.locator(`[data-tela] [aria-label^="${abrir}"]`).first().click()
               await page.locator('[role="dialog"], dialog[open]').first().waitFor()
@@ -155,6 +259,34 @@ await runKidsComponentBrowser(
               }),
             )
             assert.deepEqual(fora, [], 'parada fora do caminho')
+            if (largura >= 1024 && cena === 'cheia' && capas[faixa][tela]) {
+              const [alturaMinima, texto, arte] = capas[faixa][tela]
+              const capa = page.locator(`.kz-destaque[data-lugar="${tela}"][data-com-arte]`)
+              assert.equal(await capa.count(), 1, 'capa da página')
+              const medidas = await capa.evaluate((el) => {
+                const css = getComputedStyle(el)
+                const [a, b] = css.gridTemplateColumns.split(' ').map(Number.parseFloat)
+                return { altura: Number.parseFloat(css.minHeight), texto: a, largura: a + b }
+              })
+              assert.equal(medidas.altura, alturaMinima, 'altura mínima da capa')
+              assert.ok(
+                Math.abs(medidas.texto - (medidas.largura * texto) / (texto + arte)) < 1,
+                'colunas da capa',
+              )
+            }
+            // O fim do jogo tem fundo escuro e largura limitada. Suas regras não
+            // podem atingir o fim da aula e deixar o título branco ou a aula à vista.
+            if (tela === 'aula' && (cena === 'fim' || cena === 'mural')) {
+              const fim = await page.locator('.kz-cheia').evaluate((el) => {
+                const box = el.getBoundingClientRect()
+                return {
+                  cobre: box.left === 0 && box.right === innerWidth && box.height === innerHeight,
+                  legivel: getComputedStyle(el.querySelector('h2')).color !== 'rgb(255, 255, 255)',
+                  pe: el.querySelector('footer').getBoundingClientRect().bottom <= innerHeight + 1,
+                }
+              })
+              assert.deepEqual(fim, { cobre: true, legivel: true, pe: true })
+            }
             const visto = await page.evaluate(() => {
               const janelas = [...document.querySelectorAll('[role="dialog"], dialog[open]')]
               const caixa = janelas.at(-1) ?? document.querySelector('[data-tela]')
@@ -164,11 +296,11 @@ await runKidsComponentBrowser(
               }
               const nomeDe = (el) =>
                 `${el.tagName} ${(el.getAttribute('aria-label') ?? el.textContent).slice(0, 40)}`
-              const passa = [...caixa.querySelectorAll('*')]
-                .filter(visivel)
-                .find(
-                  (el) => !el.closest('svg') && el.getBoundingClientRect().right > innerWidth + 1,
-                )
+              const passa = [...caixa.querySelectorAll('*')].filter(visivel).find((el) => {
+                if (el.closest('svg')) return false
+                const { left, right } = el.getBoundingClientRect()
+                return left < -1 || right > innerWidth + 1
+              })
               return {
                 sobra: document.documentElement.scrollWidth - document.documentElement.clientWidth,
                 passa: passa ? nomeDe(passa) : null,
@@ -224,6 +356,17 @@ await runKidsComponentBrowser(
               // Na aula o pé e a resposta ficam presos à janela, como a criança vê.
               fullPage: !['aula', 'lista', 'retomada'].includes(tela),
             })
+          if (nome === 'Avaliar') {
+            try {
+              await avaliarCurso(page, faixa, (passo) =>
+                page.screenshot({
+                  path: join(artifacts, `${faixa}-${passo}-${medida}.png`),
+                }),
+              )
+            } catch (erro) {
+              falhas.push(`${faixa}/${nome}/${medida}: ${erro.message.slice(0, 300)}`)
+            }
+          }
         }
       }
     }
@@ -233,7 +376,10 @@ await runKidsComponentBrowser(
       for (let faixa = fila.shift(); faixa; faixa = fila.shift()) {
         const antes = Date.now()
         const roteiros = ROTEIROS.filter(
-          ([tela, , , quais]) => (!so || so.includes(tela)) && (!quais || quais.includes(faixa)),
+          ([tela, , nome, quais]) =>
+            (!nomes || nomes.includes(nome)) &&
+            (!so || so.includes(tela)) &&
+            (!quais || quais.includes(faixa)),
         )
         // Cada navegação monta a aplicação inteira. Libera o contexto a cada quatro cenas
         // para não acumular centenas de documentos em três abas simultâneas no CI.

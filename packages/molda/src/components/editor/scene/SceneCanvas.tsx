@@ -66,6 +66,7 @@ import { type SceneSkinBrushMode, SceneSkinPaintControls } from './SceneSkinPain
 import { SceneSkinWeightMapControls } from './SceneSkinWeightMapControls'
 import { SceneStageDropdown } from './SceneStageDropdown'
 import { SceneTile } from './SceneTile'
+import { Sem3D } from './Sem3D'
 import { sceneCommand } from './sceneCommandRegistry'
 import { useCanvasHints } from './useCanvasHints'
 import { useSceneViewport } from './useSceneViewport'
@@ -1376,17 +1377,19 @@ function SceneCanvasAttempt({
             </p>
           )}
           {(view.error || view.lost) && (
-            <div
-              role="alert"
-              className="absolute inset-x-3 top-3 z-30 rounded-xl border border-mld-border bg-mld-surface p-4 text-sm text-mld-text"
-            >
-              <p>{view.error ?? copy.lost3d}</p>
-              {view.error && (
-                <Button className="mt-3 text-sm" onClick={onRetry}>
-                  {copy.retry3d}
-                </Button>
-              )}
-            </div>
+            <Sem3D inicial={!!view.error && !view.viewport && !view.lost}>
+              <div
+                role="alert"
+                className="absolute inset-x-3 top-3 z-30 rounded-xl border border-mld-border bg-mld-surface p-4 text-sm text-mld-text"
+              >
+                <p>{view.error ?? copy.lost3d}</p>
+                {view.error && (
+                  <Button className="mt-3 text-sm" onClick={onRetry}>
+                    {copy.retry3d}
+                  </Button>
+                )}
+              </div>
+            </Sem3D>
           )}
           {view.issueCount > 0 && (
             <p

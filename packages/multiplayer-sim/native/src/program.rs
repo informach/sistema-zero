@@ -490,6 +490,11 @@ impl Program {
         let mut colliders = 0;
         let mut dynamic = 0;
         let mut geometry = 0usize;
+        let tile_bodies = self
+            .rules
+            .entities
+            .iter()
+            .any(|d| d.controller == b::EntityDefinitionController::TilePlatformer);
         let mut team_players = BTreeSet::new();
         for team in &self.rules.teams {
             for player in &team.players {
@@ -521,6 +526,44 @@ impl Program {
                 d.owner == b::EntityDefinitionOwner::Player
                     || d.fields.iter().all(|f| *f.scope != b::FieldScope::Owner),
             )?;
+            // Corpo de peças (`tiles2d.rs`): 2D, cinemático, uma caixa no centro e sem giro. Onde
+            // ele existe, o que o segura (estático ou cinemático, não sensor) é caixa: o resolvedor
+            // de peças só conhece caixas.
+            if d.controller == b::EntityDefinitionController::TilePlatformer {
+                ensure(
+                    *self.rules.dimension == b::RuleDimension::V2d
+                        && d.body_kind == b::EntityDefinitionBodyKind::Kinematic
+                        && !d.physics.sensor
+                        && d.colliders.len() == 1,
+                )?;
+                let attachment = &d.colliders[0];
+                ensure(
+                    attachment.position[0] == 0.0
+                        && attachment.position[1] == 0.0
+                        && attachment.rotation[2] == 0.0
+                        && attachment.rotation[3] == 1.0,
+                )?;
+                match self.asset(&attachment.asset_id)? {
+                    b::CollisionAsset::BoxCollisionAsset(v) => ensure(
+                        v.half_extents[0] <= super::tiles2d::MAX_HALF_EXTENT
+                            && v.half_extents[1] <= super::tiles2d::MAX_HALF_EXTENT,
+                    )?,
+                    _ => return Err(Error::Invalid),
+                }
+            } else if tile_bodies
+                && !d.physics.sensor
+                && matches!(
+                    d.body_kind,
+                    b::EntityDefinitionBodyKind::Static | b::EntityDefinitionBodyKind::Kinematic
+                )
+            {
+                for attachment in &d.colliders {
+                    ensure(matches!(
+                        self.asset(&attachment.asset_id)?,
+                        b::CollisionAsset::BoxCollisionAsset(_)
+                    ))?;
+                }
+            }
             entities += d.max_instances as usize;
             colliders += d.max_instances as usize * d.colliders.len();
             if d.body_kind == b::EntityDefinitionBodyKind::Dynamic {

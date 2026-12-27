@@ -5,6 +5,7 @@ import { useNarracaoZappy } from '@sistemazero/member-shell/components/use-narra
 import { useFallbackNavegador } from '@sistemazero/member-shell/components/voz-zappy-plataforma'
 import { useRouter } from 'next/navigation'
 import { useCallback, useEffect, useRef, useState } from 'react'
+import { EstadoDoMapa } from '@/components/kids/bibliotecas/estado-do-mapa'
 import type { DaBiblioteca } from '@/components/kids/bibliotecas/mapa-das-missoes'
 import { BibliotecaNoQuadro, useQuadro } from '@/components/kids/bibliotecas/quadro/quadro'
 import { MapaNaoAbriu } from '@/components/kids/moldura/nao-abriu'
@@ -391,10 +392,20 @@ export function MapaComputacao({
     ligar,
     receber,
   ])
-  if (failure || !nivel)
-    return <MapaNaoAbriu voltar={voltar.href} tentarDeNovo={() => fail(false)} />
+  if (!nivel) return <MapaNaoAbriu voltar={voltar.href} tentarDeNovo={() => fail(false)} />
   const nome = nomeDaBiblioteca(nivel).title
   const faixa = faixaDeComputacao(nivel)
+  if (failure)
+    return (
+      <EstadoDoMapa
+        faixa={faixa}
+        nivel={nivelDoMapa(nivel)}
+        titulo={nome}
+        materia="computacao"
+        voltar={voltar}
+        falha={() => fail(false)}
+      />
+    )
   return (
     <BibliotecaNoQuadro
       {...daBiblioteca}

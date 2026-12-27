@@ -3,10 +3,11 @@ import {
   PathnameContext,
   SearchParamsContext,
 } from 'next/dist/shared/lib/hooks-client-context.shared-runtime'
-import { useMemo, useState } from 'react'
+import { useMemo } from 'react'
 import { createRoot } from 'react-dom/client'
 import { LearnCatalog } from '../../src/components/familia/learn/learn-catalog'
 import { aprenderDeExemplo } from './aprender-cursos-exemplo'
+import { useRoteadorAprender } from './roteador-aprender'
 
 /**
  * O Aprender (Mesa da família, lote 4) sozinho, sem a moldura: o `LearnCatalog` real com os dados
@@ -15,16 +16,7 @@ import { aprenderDeExemplo } from './aprender-cursos-exemplo'
  * `mesa-cursos-browser.mjs`; esta prova olha só a Minha lista e os filtros.
  */
 function Fixture() {
-  const [href, setHref] = useState(() => window.location.pathname + window.location.search)
-  const url = useMemo(() => new URL(href, window.location.origin), [href])
-  const router = useMemo(() => {
-    const go = (next: string) => {
-      const target = new URL(next, window.location.href)
-      window.history.replaceState(null, '', target.pathname + target.search + target.hash)
-      setHref(target.pathname + target.search)
-    }
-    return { back() {}, forward() {}, refresh() {}, prefetch() {}, push: go, replace: go }
-  }, [])
+  const { url, router } = useRoteadorAprender()
   const data = useMemo(() => aprenderDeExemplo(), [])
   return (
     <AppRouterContext.Provider value={router as never}>

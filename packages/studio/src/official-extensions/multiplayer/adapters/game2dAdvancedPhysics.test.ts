@@ -55,6 +55,15 @@ describe('física da campanha mapeada para o kernel', () => {
       10,
     )
     expect(physics.hero.maxSpeed).toBeGreaterThanOrEqual(physics.hero.jumpSpeed)
+    // O herói da aventura (corpo de peças, lote C2): integra como a campanha, a 60 Hz; o controle
+    // troca a velocidade antes do passo, que ainda soma a gravidade, então J = v + g·dt. O teto é
+    // só da queda, o `TERMINAL_FALL` do motor.
+    expect(physics.adventureHero.jumpSpeed).toBe(
+      (CAMPAIGN_PHYSICS.pulo + CAMPAIGN_PHYSICS.gravidade / CAMPAIGN_FIXED_HZ) / px,
+    )
+    expect(physics.adventureHero.moveSpeed).toBe(physics.hero.moveSpeed)
+    expect(physics.adventureHero.gravityScale).toBe(physics.hero.gravityScale)
+    expect(physics.adventureHero.maxSpeed).toBe(CAMPAIGN_TERMINAL_FALL_PX / px)
     expect(CAMPAIGN_KERNEL_DIFFERENCES.length).toBeGreaterThan(0)
   })
 

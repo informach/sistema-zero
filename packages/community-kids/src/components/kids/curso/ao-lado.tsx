@@ -25,7 +25,7 @@ export function Materiais({ aulas, slug }: { aulas: readonly AulaDoCurso[]; slug
       <h2 id="curso-materiais" className="kz-nome">
         Materiais
       </h2>
-      <Lista juntas>
+      <Lista juntas className="kz-materiais-do-curso">
         {aulas.map((aula) => (
           <Linha
             key={aula.id}

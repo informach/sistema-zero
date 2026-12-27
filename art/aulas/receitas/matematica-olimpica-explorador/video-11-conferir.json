@@ -1,0 +1,636 @@
+{
+  "versao": 1,
+  "cenario": "clube-sala",
+  "esperaViva": true,
+  "atores": [
+    {
+      "id": "helena",
+      "x": 298,
+      "y": 157,
+      "escala": 1.08
+    },
+    {
+      "id": "debinha-crianca",
+      "x": 1722,
+      "y": 215,
+      "escala": 1.07
+    }
+  ],
+  "pecas": [
+    {
+      "arte": "clube-detetive-area-casinha",
+      "id": "casinha",
+      "x": 616,
+      "y": 187,
+      "escala": 1,
+      "ate": "falta cobrir"
+    },
+    {
+      "arte": "clube-detetive-area-espaco",
+      "id": "espaco",
+      "x": 668,
+      "y": 590,
+      "escala": 1,
+      "de": "falta cobrir",
+      "ate": "a peça e o espaço",
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-area-azulejo",
+      "id": "quadrada",
+      "x": 820,
+      "y": 218,
+      "escala": 1,
+      "de": "a debinha pegou",
+      "ate": "a peça e o espaço",
+      "mover": [
+        {
+          "em": {
+            "fala": "não cabe",
+            "offset": 0.25,
+            "vez": 1,
+            "fim": false
+          },
+          "x": 820,
+          "y": 462,
+          "duracao": 0.78,
+          "arco": 0
+        }
+      ],
+      "frente": true
+    },
+    {
+      "arte": "clube-detetive-area-erro",
+      "id": "fora-0",
+      "x": 820,
+      "y": 462,
+      "escala": 1,
+      "de": {
+        "fala": "dois quadradinhos ficam",
+        "offset": 0.0,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": "a peça e o espaço",
+      "frente": true
+    },
+    {
+      "arte": "clube-detetive-area-falta",
+      "id": "faltam-0",
+      "x": 690,
+      "y": 612,
+      "escala": 1,
+      "de": {
+        "fala": "ainda faltam",
+        "offset": 0.0,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": "a peça e o espaço"
+    },
+    {
+      "arte": "clube-detetive-area-erro",
+      "id": "fora-1",
+      "x": 960,
+      "y": 462,
+      "escala": 1,
+      "de": {
+        "fala": "dois quadradinhos ficam",
+        "offset": 0.42,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": "a peça e o espaço",
+      "frente": true
+    },
+    {
+      "arte": "clube-detetive-area-falta",
+      "id": "faltam-1",
+      "x": 1110,
+      "y": 612,
+      "escala": 1,
+      "de": {
+        "fala": "ainda faltam",
+        "offset": 0.46,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": "a peça e o espaço"
+    },
+    {
+      "arte": "clube-detetive-area-azulejo",
+      "id": "quatro",
+      "x": 465,
+      "y": 361,
+      "escala": 1,
+      "de": "a peça e o espaço",
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-area-comprida",
+      "id": "em-fila",
+      "x": 925,
+      "y": 431,
+      "escala": 1,
+      "de": "a peça e o espaço",
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-area-conta-0",
+      "id": "mesma-area-0-0",
+      "x": 489,
+      "y": 385,
+      "escala": 1,
+      "de": {
+        "fala": "têm quatro quadradinhos",
+        "offset": 0.0,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": "desenhe no ar"
+    },
+    {
+      "arte": "clube-detetive-area-conta-0",
+      "id": "mesma-area-0-1",
+      "x": 949,
+      "y": 455,
+      "escala": 1,
+      "de": {
+        "fala": "têm quatro quadradinhos",
+        "offset": 0.0,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": "desenhe no ar"
+    },
+    {
+      "arte": "clube-detetive-area-conta-1",
+      "id": "mesma-area-1-0",
+      "x": 629,
+      "y": 385,
+      "escala": 1,
+      "de": {
+        "fala": "têm quatro quadradinhos",
+        "offset": 0.32,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": "desenhe no ar"
+    },
+    {
+      "arte": "clube-detetive-area-conta-1",
+      "id": "mesma-area-1-1",
+      "x": 1089,
+      "y": 455,
+      "escala": 1,
+      "de": {
+        "fala": "têm quatro quadradinhos",
+        "offset": 0.32,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": "desenhe no ar"
+    },
+    {
+      "arte": "clube-detetive-area-conta-2",
+      "id": "mesma-area-2-0",
+      "x": 489,
+      "y": 525,
+      "escala": 1,
+      "de": {
+        "fala": "têm quatro quadradinhos",
+        "offset": 0.64,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": "desenhe no ar"
+    },
+    {
+      "arte": "clube-detetive-area-conta-2",
+      "id": "mesma-area-2-1",
+      "x": 1229,
+      "y": 455,
+      "escala": 1,
+      "de": {
+        "fala": "têm quatro quadradinhos",
+        "offset": 0.64,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": "desenhe no ar"
+    },
+    {
+      "arte": "clube-detetive-area-conta-3",
+      "id": "mesma-area-3-0",
+      "x": 629,
+      "y": 525,
+      "escala": 1,
+      "de": {
+        "fala": "têm quatro quadradinhos",
+        "offset": 0.96,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": "desenhe no ar"
+    },
+    {
+      "arte": "clube-detetive-area-conta-3",
+      "id": "mesma-area-3-1",
+      "x": 1369,
+      "y": 455,
+      "escala": 1,
+      "de": {
+        "fala": "têm quatro quadradinhos",
+        "offset": 0.96,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": "desenhe no ar"
+    },
+    {
+      "arte": "clube-detetive-area-desenha-quadrado-lado-0",
+      "id": "desenha-quadrado-lado-0",
+      "x": 449,
+      "y": 345,
+      "escala": 1,
+      "de": {
+        "fala": "a quadrada e",
+        "offset": 0.32,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": "dá para mudar",
+      "junto": true,
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-area-desenha-quadrado-lado-1",
+      "id": "desenha-quadrado-lado-1",
+      "x": 449,
+      "y": 345,
+      "escala": 1,
+      "de": {
+        "fala": "a quadrada e",
+        "offset": 0.75,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": "dá para mudar",
+      "junto": true,
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-area-desenha-quadrado-lado-2",
+      "id": "desenha-quadrado-lado-2",
+      "x": 449,
+      "y": 345,
+      "escala": 1,
+      "de": {
+        "fala": "a quadrada e",
+        "offset": 1.18,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": "dá para mudar",
+      "junto": true,
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-area-desenha-quadrado-lado-3",
+      "id": "desenha-quadrado-lado-3",
+      "x": 449,
+      "y": 345,
+      "escala": 1,
+      "de": {
+        "fala": "a quadrada e",
+        "offset": 1.61,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": "dá para mudar",
+      "junto": true,
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-dedo",
+      "id": "desenha-quadrado",
+      "x": 406,
+      "y": 349,
+      "escala": 1,
+      "de": {
+        "fala": "a quadrada e",
+        "offset": 0.0,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": {
+        "fala": "e a comprida",
+        "offset": 0.9,
+        "vez": 1,
+        "fim": false
+      },
+      "frente": true,
+      "junto": true,
+      "seca": true,
+      "mover": [
+        {
+          "em": {
+            "fala": "a quadrada e",
+            "offset": 0.0,
+            "vez": 1,
+            "fim": false
+          },
+          "x": 700,
+          "y": 349,
+          "duracao": 0.39,
+          "arco": 0
+        },
+        {
+          "em": {
+            "fala": "a quadrada e",
+            "offset": 0.43,
+            "vez": 1,
+            "fim": false
+          },
+          "x": 700,
+          "y": 643,
+          "duracao": 0.39,
+          "arco": 0
+        },
+        {
+          "em": {
+            "fala": "a quadrada e",
+            "offset": 0.86,
+            "vez": 1,
+            "fim": false
+          },
+          "x": 406,
+          "y": 643,
+          "duracao": 0.39,
+          "arco": 0
+        },
+        {
+          "em": {
+            "fala": "a quadrada e",
+            "offset": 1.29,
+            "vez": 1,
+            "fim": false
+          },
+          "x": 406,
+          "y": 349,
+          "duracao": 0.39,
+          "arco": 0
+        }
+      ]
+    },
+    {
+      "arte": "clube-detetive-area-desenha-retangulo-lado-0",
+      "id": "desenha-retangulo-lado-0",
+      "x": 909,
+      "y": 415,
+      "escala": 1,
+      "de": {
+        "fala": "e a comprida",
+        "offset": 1.22,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": "dá para mudar",
+      "junto": true,
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-area-desenha-retangulo-lado-1",
+      "id": "desenha-retangulo-lado-1",
+      "x": 909,
+      "y": 415,
+      "escala": 1,
+      "de": {
+        "fala": "e a comprida",
+        "offset": 1.6500000000000001,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": "dá para mudar",
+      "junto": true,
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-area-desenha-retangulo-lado-2",
+      "id": "desenha-retangulo-lado-2",
+      "x": 909,
+      "y": 415,
+      "escala": 1,
+      "de": {
+        "fala": "e a comprida",
+        "offset": 2.08,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": "dá para mudar",
+      "junto": true,
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-area-desenha-retangulo-lado-3",
+      "id": "desenha-retangulo-lado-3",
+      "x": 909,
+      "y": 415,
+      "escala": 1,
+      "de": {
+        "fala": "e a comprida",
+        "offset": 2.51,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": "dá para mudar",
+      "junto": true,
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-dedo",
+      "id": "desenha-retangulo",
+      "x": 866,
+      "y": 419,
+      "escala": 1,
+      "de": {
+        "fala": "e a comprida",
+        "offset": 0.9,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": "dá para mudar",
+      "frente": true,
+      "junto": true,
+      "seca": true,
+      "mover": [
+        {
+          "em": {
+            "fala": "e a comprida",
+            "offset": 0.9,
+            "vez": 1,
+            "fim": false
+          },
+          "x": 1440,
+          "y": 419,
+          "duracao": 0.39,
+          "arco": 0
+        },
+        {
+          "em": {
+            "fala": "e a comprida",
+            "offset": 1.33,
+            "vez": 1,
+            "fim": false
+          },
+          "x": 1440,
+          "y": 573,
+          "duracao": 0.39,
+          "arco": 0
+        },
+        {
+          "em": {
+            "fala": "e a comprida",
+            "offset": 1.76,
+            "vez": 1,
+            "fim": false
+          },
+          "x": 866,
+          "y": 573,
+          "duracao": 0.39,
+          "arco": 0
+        },
+        {
+          "em": {
+            "fala": "e a comprida",
+            "offset": 2.19,
+            "vez": 1,
+            "fim": false
+          },
+          "x": 866,
+          "y": 419,
+          "duracao": 0.39,
+          "arco": 0
+        }
+      ]
+    }
+  ],
+  "camera": [
+    {
+      "alvo": "espaco",
+      "plano": "detalhe",
+      "zoom": 1.45,
+      "centroX": 960,
+      "centroY": 524,
+      "entradaS": 0,
+      "saidaS": 0,
+      "de": {
+        "fala": "não cabe",
+        "offset": 0.21,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": "a peça e o espaço",
+      "compor": [
+        {
+          "ids": ["helena", "debinha-crianca"],
+          "ocultar": true,
+          "firme": true
+        }
+      ]
+    }
+  ],
+  "gestos": [
+    {
+      "ator": "debinha-crianca",
+      "em": "tem o mesmo",
+      "pose": "apresentar",
+      "segundos": 2.42,
+      "alvo": "quadrada"
+    },
+    {
+      "ator": "debinha-crianca",
+      "em": "a peça quadrada cabe",
+      "pose": "pensar",
+      "segundos": 2.48
+    },
+    {
+      "ator": "helena",
+      "em": "a peça quadrada cabe",
+      "pose": "e-agora",
+      "segundos": 2.03
+    },
+    {
+      "ator": "helena",
+      "em": "ter o mesmo",
+      "pose": "apresentar",
+      "segundos": 2.54
+    },
+    {
+      "ator": "debinha-crianca",
+      "em": "desenhe no ar",
+      "pose": "apresentar",
+      "segundos": 2.82,
+      "alvo": "em-fila",
+      "junto": true
+    },
+    {
+      "ator": "helena",
+      "em": "desenhe no ar",
+      "pose": "escuta",
+      "segundos": 4.47,
+      "junto": true
+    }
+  ],
+  "situacoes": [
+    {
+      "acao": "Espaço de quatro em fila.",
+      "ilustracao": "espaco"
+    },
+    {
+      "acao": "A peça da Debinha.",
+      "ilustracao": "quadrada"
+    },
+    {
+      "acao": "Duas casas ficam de fora.",
+      "ilustracao": "fora-1"
+    },
+    {
+      "acao": "Duas casas ficam abertas.",
+      "ilustracao": "faltam-1"
+    },
+    {
+      "acao": "A mão percorre os contornos para a criança desenhar no ar.",
+      "ilustracao": "desenha-retangulo"
+    }
+  ],
+  "dialogos": [
+    {
+      "ator": "debinha-crianca",
+      "fala": "Tem o mesmo tanto, então cabe!",
+      "tomada": "fala-debinha-exp-mat-11",
+      "retiming": [
+        [0, 0],
+        [1.3, 0.067],
+        [1.4, 0.27],
+        [1.49, 0.37],
+        [1.72, 0.39],
+        [1.88, 0.94],
+        [2.13, 1.62],
+        [2.2, 2.14],
+        [2.49, 2.2],
+        [2.93, 2.93]
+      ]
+    }
+  ],
+  "som": {
+    "ambiente": "jardim",
+    "volume": 0.38,
+    "efeitos": []
+  },
+  "tratamentoVoz": {
+    "sha256": "7d05452e8b47805059f0e7987048ea4f6d3be9d12526733f17ac70bd00613ad2",
+    "tempos": [[15.79, 15.79], [16.14, 16.34], [17.15, 17.18], [17.52, 17.52]],
+    "silenciar": [[16.73, 17.16]]
+  }
+}

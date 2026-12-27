@@ -19,6 +19,9 @@ import { estimateRuleCost } from './rule-budget'
 import { dominantMultiplayerMode } from './schemas'
 import type { ParseResult } from './types'
 
+/** Maior meia largura (ou meia altura) da caixa de um corpo de peças, em células (`tiles2d.rs`). */
+export const TILE_BODY_MAX_HALF_EXTENT = 8
+
 class InvalidRule extends Error {
   constructor(readonly path: string) {
     super('Regra inválida.')
@@ -565,6 +568,9 @@ function inspect(rules: RulesArtifact): void {
     }
   }
   fieldDefinitions(rules.globals, '$.globals', 'world')
+  const tileBodies = rules.entities.some(
+    (definition) => definition.controller === 'tile-platformer',
+  )
   for (const definition of rules.entities) {
     const path = `$.entities.${definition.id}`
     fieldDefinitions(definition.fields, path, definition.owner)
@@ -594,6 +600,34 @@ function inspect(rules: RulesArtifact): void {
         )
     }
     requireRule(definition.bodyKind !== 'static' || definition.controller === 'none', path)
+    // Corpo de peças (o resolvedor de peças da campanha no kernel, `tiles2d.rs`): 2D, cinemático,
+    // uma caixa no centro, sem giro e de até 8 células por lado; onde ele existe, o que o segura
+    // (estático ou cinemático, não sensor) é caixa. A mesma régua do `Program::validate` do kernel.
+    if (definition.controller === 'tile-platformer') {
+      const [attachment] = definition.colliders
+      const asset = attachment ? assets.get(attachment.assetId) : undefined
+      requireRule(
+        rules.dimension === '2d' &&
+          definition.bodyKind === 'kinematic' &&
+          !definition.physics.sensor &&
+          definition.colliders.length === 1 &&
+          attachment !== undefined &&
+          attachment.position[0] === 0 &&
+          attachment.position[1] === 0 &&
+          attachment.rotation[2] === 0 &&
+          attachment.rotation[3] === 1 &&
+          asset?.kind === 'box' &&
+          asset.halfExtents[0] <= TILE_BODY_MAX_HALF_EXTENT &&
+          asset.halfExtents[1] <= TILE_BODY_MAX_HALF_EXTENT,
+        path,
+      )
+    } else if (
+      tileBodies &&
+      !definition.physics.sensor &&
+      (definition.bodyKind === 'static' || definition.bodyKind === 'kinematic')
+    )
+      for (const collider of definition.colliders)
+        requireRule(assets.get(collider.assetId)?.kind === 'box', path)
     if (definition.controller === 'drawing')
       requireRule(rules.dimension === '2d' && definition.bodyKind === 'none', path)
     if (definition.controller === 'free-3d' || definition.controller === 'vehicle')

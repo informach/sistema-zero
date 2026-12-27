@@ -14,11 +14,22 @@ type Item = ActivityCataloguePage['items'][number]
 
 // O gesto de escolher uma missão inicia ou retoma a tentativa. Se a edição ou o acesso
 // mudar, a ficha normal explica a situação antes de qualquer nova ação.
-export async function openGame(library: string, item: Item, origin?: string) {
+export async function openGame(
+  library: string,
+  item: Item,
+  origin?: string,
+  pedido?: { signal: AbortSignal; operationId: string },
+) {
   const fallback = enderecoDaAtividade(library, item, origin)
   const [res, history] = await Promise.all([
-    fetch(`/api/bibliotecas/fichas/${item.activityId}/${item.revisionId}`, { cache: 'no-store' }),
-    fetch(`/api/bibliotecas/tentativas?activityId=${item.activityId}`, { cache: 'no-store' }),
+    fetch(`/api/bibliotecas/fichas/${item.activityId}/${item.revisionId}`, {
+      cache: 'no-store',
+      signal: pedido?.signal,
+    }),
+    fetch(`/api/bibliotecas/tentativas?activityId=${item.activityId}`, {
+      cache: 'no-store',
+      signal: pedido?.signal,
+    }),
   ])
   if (!res.ok || !history.ok) return fallback
   const sheet = (await res.json()) as {
@@ -69,9 +80,10 @@ export async function openGame(library: string, item: Item, origin?: string) {
   if (!sheet.libraryAccess) return fallback
   const response = await fetch('/api/bibliotecas/tentativas', {
     method: 'POST',
+    signal: pedido?.signal,
     headers: { 'content-type': 'application/json' },
     body: JSON.stringify({
-      operationId: crypto.randomUUID(),
+      operationId: pedido?.operationId ?? crypto.randomUUID(),
       revisionId: item.revisionId,
       variantId: sheet.content.variantId,
       origin: { kind: 'family_library', libraryLicenseId: sheet.libraryAccess.libraryLicenseId },

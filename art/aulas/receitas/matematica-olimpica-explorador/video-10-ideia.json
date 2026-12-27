@@ -1,0 +1,444 @@
+{
+  "versao": 1,
+  "cenario": "clube-sala",
+  "esperaViva": true,
+  "atores": [
+    {
+      "id": "helena",
+      "x": 228,
+      "y": 145,
+      "escala": 1.12
+    },
+    {
+      "id": "dede-crianca",
+      "x": 1664,
+      "y": 203,
+      "escala": 1.05,
+      "de": "aqui é a casa"
+    }
+  ],
+  "pecas": [
+    {
+      "arte": "clube-detetive-bairro-bairro",
+      "id": "bairro",
+      "x": 445,
+      "y": 168,
+      "escala": 1,
+      "de": "aqui é a casa",
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-bairro-casa",
+      "id": "casa",
+      "x": 475,
+      "y": 689,
+      "escala": 0.88,
+      "de": "aqui é a casa"
+    },
+    {
+      "arte": "clube-detetive-bairro-padaria",
+      "id": "padaria",
+      "x": 1283,
+      "y": 193,
+      "escala": 0.88,
+      "de": "aqui é a casa"
+    },
+    {
+      "arte": "clube-detetive-bairro-praca",
+      "id": "praca",
+      "x": 466,
+      "y": 205,
+      "escala": 0.88,
+      "de": "aqui é a casa"
+    },
+    {
+      "arte": "clube-detetive-bairro-tracado",
+      "id": "tracado",
+      "x": 637,
+      "y": 658,
+      "escala": 1,
+      "de": "de uma esquina",
+      "ate": "pelo caminho azul"
+    },
+    {
+      "arte": "clube-detetive-bairro-esquina",
+      "id": "origem",
+      "x": 609,
+      "y": 637,
+      "escala": 1,
+      "de": "de uma esquina",
+      "ate": "pelo caminho azul"
+    },
+    {
+      "arte": "clube-detetive-bairro-esquina",
+      "id": "destino",
+      "x": 919,
+      "y": 637,
+      "escala": 1,
+      "de": "até a próxima",
+      "ate": "pelo caminho azul"
+    },
+    {
+      "arte": "clube-detetive-bairro-azul-0",
+      "id": "azul-0",
+      "x": 628,
+      "y": 656,
+      "escala": 1,
+      "de": "o dedé anda",
+      "ate": "para explicar"
+    },
+    {
+      "arte": "clube-detetive-bairro-azul-1",
+      "id": "azul-1",
+      "x": 938,
+      "y": 656,
+      "escala": 1,
+      "de": {
+        "fala": "o dedé anda",
+        "offset": 0.86,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": "para explicar"
+    },
+    {
+      "arte": "clube-detetive-bairro-azul-2",
+      "id": "azul-2",
+      "x": 1248,
+      "y": 346,
+      "escala": 1,
+      "de": "e sobe um",
+      "ate": "para explicar"
+    },
+    {
+      "arte": "clube-detetive-bairro-laranja-0",
+      "id": "laranja-0",
+      "x": 628,
+      "y": 346,
+      "escala": 1,
+      "de": "ele sobe primeiro",
+      "ate": "com o dedo"
+    },
+    {
+      "arte": "clube-detetive-bairro-laranja-1",
+      "id": "laranja-1",
+      "x": 628,
+      "y": 346,
+      "escala": 1,
+      "de": "depois anda",
+      "ate": "com o dedo"
+    },
+    {
+      "arte": "clube-detetive-bairro-laranja-2",
+      "id": "laranja-2",
+      "x": 938,
+      "y": 346,
+      "escala": 1,
+      "de": {
+        "fala": "depois anda",
+        "offset": 0.86,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": "com o dedo"
+    },
+    {
+      "arte": "clube-detetive-bairro-passo-0-0",
+      "id": "passo-0-0",
+      "x": 761.0,
+      "y": 573.0,
+      "escala": 1,
+      "de": {
+        "fala": "um dois três",
+        "offset": 0,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": "para explicar"
+    },
+    {
+      "arte": "clube-detetive-bairro-passo-0-1",
+      "id": "passo-0-1",
+      "x": 1071.0,
+      "y": 573.0,
+      "escala": 1,
+      "de": {
+        "fala": "dois três",
+        "offset": 0,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": "para explicar"
+    },
+    {
+      "arte": "clube-detetive-bairro-passo-0-2",
+      "id": "passo-0-2",
+      "x": 1282.0,
+      "y": 479.0,
+      "escala": 1,
+      "de": {
+        "fala": "três",
+        "offset": 0,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": "para explicar"
+    },
+    {
+      "arte": "clube-detetive-bairro-passo-1-0",
+      "id": "passo-1-0",
+      "x": 662.0,
+      "y": 479.0,
+      "escala": 1,
+      "de": {
+        "fala": "um dois três",
+        "offset": 0,
+        "vez": 2,
+        "fim": false
+      },
+      "ate": "para explicar"
+    },
+    {
+      "arte": "clube-detetive-bairro-passo-1-1",
+      "id": "passo-1-1",
+      "x": 761.0,
+      "y": 263.0,
+      "escala": 1,
+      "de": {
+        "fala": "dois três",
+        "offset": 0,
+        "vez": 2,
+        "fim": false
+      },
+      "ate": "para explicar"
+    },
+    {
+      "arte": "clube-detetive-bairro-passo-1-2",
+      "id": "passo-1-2",
+      "x": 1071.0,
+      "y": 263.0,
+      "escala": 1,
+      "de": {
+        "fala": "três",
+        "offset": 0,
+        "vez": 2,
+        "fim": false
+      },
+      "ate": "para explicar"
+    },
+    {
+      "arte": "clube-detetive-bairro-aro",
+      "id": "passeio",
+      "x": 442,
+      "y": 177,
+      "escala": 1.02,
+      "de": "primeiro pela praça",
+      "ate": "depois chega"
+    },
+    {
+      "arte": "clube-detetive-bairro-aro",
+      "id": "pao",
+      "x": 1264,
+      "y": 175,
+      "escala": 1.01,
+      "de": "depois chega",
+      "ate": "com o dedo"
+    },
+    {
+      "arte": "clube-detetive-bairro-siga-0",
+      "id": "siga-0",
+      "x": 628,
+      "y": 346,
+      "escala": 1,
+      "de": "suba um",
+      "junto": true
+    },
+    {
+      "arte": "clube-detetive-bairro-siga-1",
+      "id": "siga-1",
+      "x": 628,
+      "y": 346,
+      "escala": 1,
+      "de": "vá dois",
+      "junto": true
+    },
+    {
+      "arte": "clube-detetive-bairro-siga-2",
+      "id": "siga-2",
+      "x": 938,
+      "y": 346,
+      "escala": 1,
+      "de": {
+        "fala": "vá dois",
+        "offset": 0.72,
+        "vez": 1,
+        "fim": false
+      },
+      "junto": true
+    },
+    {
+      "arte": "clube-detetive-dedo",
+      "id": "mao-guia",
+      "x": 598,
+      "y": 673,
+      "escala": 1,
+      "de": "suba um",
+      "ate": {
+        "fala": "chegamos",
+        "offset": 0.25,
+        "vez": 1,
+        "fim": false
+      },
+      "mover": [
+        {
+          "em": "suba um",
+          "x": 598,
+          "y": 363,
+          "duracao": 0.64,
+          "arco": 0
+        },
+        {
+          "em": "vá dois",
+          "x": 908,
+          "y": 363,
+          "duracao": 0.64,
+          "arco": 0
+        },
+        {
+          "em": {
+            "fala": "vá dois",
+            "offset": 0.72,
+            "vez": 1,
+            "fim": false
+          },
+          "x": 1218,
+          "y": 363,
+          "duracao": 0.64,
+          "arco": 0
+        }
+      ],
+      "frente": true,
+      "junto": true,
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-bairro-aro",
+      "id": "chegada",
+      "x": 1264,
+      "y": 175,
+      "escala": 1.01,
+      "de": {
+        "fala": "chegamos",
+        "offset": 0.22,
+        "vez": 1,
+        "fim": false
+      }
+    }
+  ],
+  "camera": [
+    {
+      "alvo": "helena",
+      "plano": "medio-da-professora",
+      "zoom": 2.22,
+      "centroX": 951,
+      "centroY": 307,
+      "entradaS": 0,
+      "saidaS": 0,
+      "ate": "aqui é a casa",
+      "compor": [
+        {
+          "ids": ["helena"],
+          "dx": 722,
+          "dy": -66,
+          "escala": 1
+        }
+      ]
+    },
+    {
+      "alvo": "bairro",
+      "plano": "detalhe",
+      "zoom": 1.39,
+      "centroX": 960,
+      "centroY": 523,
+      "entradaS": 0,
+      "saidaS": 0,
+      "de": "neste mapa",
+      "ate": "o dedé fez",
+      "compor": [
+        {
+          "ids": ["helena", "dede-crianca"],
+          "ocultar": true,
+          "firme": true
+        }
+      ]
+    }
+  ],
+  "gestos": [
+    {
+      "ator": "helena",
+      "em": "aqui é a casa",
+      "pose": "apresentar",
+      "segundos": 1.49,
+      "alvo": "casa"
+    },
+    {
+      "ator": "dede-crianca",
+      "em": "ali fica",
+      "pose": "apresentar",
+      "segundos": 1.88,
+      "alvo": "padaria"
+    },
+    {
+      "ator": "dede-crianca",
+      "em": "o dedé fez",
+      "pose": "comemorar",
+      "segundos": 1.63
+    },
+    {
+      "ator": "helena",
+      "em": "mesma distância",
+      "pose": "apresentar",
+      "segundos": 1.39
+    },
+    {
+      "ator": "dede-crianca",
+      "em": "com o dedo",
+      "pose": "apresentar",
+      "segundos": 7.87,
+      "alvo": "padaria",
+      "junto": true
+    }
+  ],
+  "situacoes": [
+    {
+      "acao": "O Dedé sai de casa.",
+      "ilustracao": "casa"
+    },
+    {
+      "acao": "Um quarteirão de uma esquina até a outra.",
+      "ilustracao": "destino"
+    },
+    {
+      "acao": "O azul primeiro vai para a direita.",
+      "ilustracao": "azul-2"
+    },
+    {
+      "acao": "O laranja sobe primeiro.",
+      "ilustracao": "laranja-2"
+    },
+    {
+      "acao": "O dedo segue o caminho laranja para a criança acompanhar.",
+      "ilustracao": "mao-guia"
+    }
+  ],
+  "dialogos": [],
+  "som": {
+    "ambiente": "jardim",
+    "volume": 0.38,
+    "efeitos": []
+  },
+  "tratamentoVoz": {
+    "sha256": "ea4ebbefaa90d0dadb211bcee06465adb839dc012634836b5a77f248e5dfa5c7",
+    "tempos": [[23.85, 23.85], [24.43, 24.89], [24.77, 25.47], [25.54, 25.58], [26.07, 26.07]]
+  }
+}

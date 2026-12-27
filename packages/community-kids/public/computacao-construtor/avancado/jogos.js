@@ -1550,7 +1550,7 @@ Object.assign(nivel, {
       'sala',
       'atelie',
       'praca',
-      'feira',
+      'praca',
       'atelie',
       'cinema',
       'lab',

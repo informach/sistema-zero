@@ -8,7 +8,7 @@ import {
 } from '@sistemazero/core/activity-games/explorador/x3'
 import { type ReactNode, useState } from 'react'
 import { cn } from '../../../../lib/cn'
-import { BALOO, em } from './m1-pecas'
+import { BALOO, em, useRetrato } from './m1-pecas'
 import type { ExploradorGameProps } from './tipos'
 import {
   useX3Arrasto,
@@ -50,15 +50,16 @@ const S1 = 36
 const FY = 60
 const S = 60
 const GX = 36
-const GY = 468
-const MONTINHO_X = 720
-const MONTINHO_Y = 400
-const TAB_X = 696
-const TAB_Y = 16
+const GY = 448
 
 function Montar({ config, play, disabled, marks, mode, onPlay, onDecide, onSay }: Props) {
   const decide = onDecide ?? onPlay
   const parado = disabled || mode === 'still'
+  const [ref, retrato] = useRetrato(740)
+  const TAB_X = retrato ? 135 : 696
+  const TAB_Y = retrato ? 562 : 16
+  const MONTINHO_X = retrato ? 158 : 720
+  const MONTINHO_Y = retrato ? 478 : 400
   const figuras = config.figuras ?? 3
   const alvo = figuras + 1
   const montinho = config.montinho ?? 0
@@ -74,8 +75,8 @@ function Montar({ config, play, disabled, marks, mode, onPlay, onDecide, onSay }
 
   const xy = (c: number, r: number) => ({ x: GX + c * S + 2, y: GY - (r + 1) * S + 2 })
   const naCasa = (i: number) => ({ x: MONTINHO_X + i * 80, y: MONTINHO_Y })
-  // As peças do montinho que sobraram (as da esquerda saem primeiro).
-  const livres = Array.from({ length: montinho }, (_, i) => i).slice(play.postas.length)
+  // Uma tentativa fora da figura não consome uma peça do montinho.
+  const livres = Array.from({ length: montinho }, (_, i) => i).slice(certas.length)
 
   function por(c: number, r: number) {
     if (parado || feito) return
@@ -99,7 +100,7 @@ function Montar({ config, play, disabled, marks, mode, onPlay, onDecide, onSay }
   function tocarPeca(i: number) {
     if (parado || feito) return
     setSel(i)
-    onSay(`Agora toque numa casa da figura ${alvo}.`)
+    onSay(`Agora toque numa casa com tracinhos da figura ${alvo}.`)
   }
   /** Em que casa a peça cai se for solta agora. */
   function alvoDe(item: string, dx: number, dy: number): readonly [number, number] | null {
@@ -117,6 +118,8 @@ function Montar({ config, play, disabled, marks, mode, onPlay, onDecide, onSay }
   // As figuras prontas, lado a lado, com o que chegou em laranja.
   const alturaFig = Math.max(1, ...velhas.map(([, r]) => r + 1))
   const figs: ReactNode[] = []
+  const rotulos: ReactNode[] = []
+  const centro = { transform: 'translateX(-50%)', zIndex: 2 }
   let fx = 30
   const xs: { ini: number; fim: number }[] = []
   for (let n = 1; n <= figuras; n++) {
@@ -139,19 +142,17 @@ function Montar({ config, play, disabled, marks, mode, onPlay, onDecide, onSay }
         />,
       )
     }
-    figs.push(
-      <text
-        key={`t${n}`}
+    rotulos.push(
+      <X3Rotulo
+        key={'t' + n}
         x={fx + (largura * S1) / 2}
-        y={FY + alturaFig * S1 + 34}
-        textAnchor="middle"
-        fontWeight="800"
-        fontSize="24"
-        fill={T.deep}
-        style={{ fontFamily: BALOO.fontFamily }}
+        y={FY + alturaFig * S1 + 5}
+        tamanho={28}
+        cor={T.deep}
+        style={centro}
       >
         figura {n}
-      </text>,
+      </X3Rotulo>,
     )
     xs.push({ ini: fx, fim: fx + largura * S1 })
     fx += largura * S1 + 52
@@ -160,19 +161,17 @@ function Montar({ config, play, disabled, marks, mode, onPlay, onDecide, onSay }
     const a = xs[n - 1]
     const b = xs[n]
     if (a && b)
-      figs.push(
-        <text
-          key={`mais${n}`}
+      rotulos.push(
+        <X3Rotulo
+          key={'mais' + n}
           x={(a.fim + b.ini) / 2}
-          y={FY + 40}
-          textAnchor="middle"
-          fontWeight="800"
-          fontSize="26"
-          fill={X3_COR.novaEscura}
-          style={{ fontFamily: BALOO.fontFamily }}
+          y={FY + 19}
+          tamanho={28}
+          cor={X3_COR.novaEscura}
+          style={centro}
         >
           +{chega}
-        </text>,
+        </X3Rotulo>,
       )
   }
 
@@ -207,7 +206,7 @@ function Montar({ config, play, disabled, marks, mode, onPlay, onDecide, onSay }
           }
           disabled={parado}
           onClick={() => {
-            if (sel === null && !livres.length) return
+            if (!livres.length) return
             por(c, r)
           }}
           className={cn('p-0', (ruim || marcadas.has(`${c}-${r}`)) && 'fg-wrong')}
@@ -245,141 +244,140 @@ function Montar({ config, play, disabled, marks, mode, onPlay, onDecide, onSay }
   })
 
   return (
-    <X3Prancha tema={T}>
-      <svg
-        aria-hidden="true"
-        width="1152"
-        height="552"
-        viewBox="0 0 1152 552"
-        style={{ ...em(0, 0), zIndex: 1 }}
-      >
-        {figs}
-        <rect
-          x="696"
-          y="358"
-          width="430"
-          height="176"
-          rx="24"
-          fill={T.bg}
-          stroke={T.light}
-          strokeWidth="3"
-        />
-      </svg>
-      <X3Rotulo x={36} y={238} tamanho={26} cor={T.deep}>
-        monte a figura {alvo}
-      </X3Rotulo>
-      <div
-        aria-hidden="true"
-        className="flex"
-        style={{
-          ...em(TAB_X, TAB_Y, 430, 60),
-          ...BALOO,
-          borderRadius: '18px 18px 0 0',
-          background: T.main,
-          color: '#fff',
-          fontSize: 26,
-          zIndex: 2,
-        }}
-      >
-        <span className="grid place-items-center" style={{ width: 180 }}>
-          figura
-        </span>
-        <span className="grid flex-1 place-items-center">peças</span>
-      </div>
-      {tabela.map((t, i) => (
+    <div ref={ref} className="w-full min-w-0">
+      <X3Prancha tema={T} largura={retrato ? 700 : undefined} altura={retrato ? 878 : undefined}>
+        <svg
+          aria-hidden="true"
+          width={retrato ? 700 : 1152}
+          height={retrato ? 878 : 552}
+          style={{ ...em(0, 0), zIndex: 1 }}
+        >
+          {figs}
+          <rect
+            x={TAB_X}
+            y={retrato ? 467 : 358}
+            width="430"
+            height={retrato ? 88 : 176}
+            rx="24"
+            fill={T.bg}
+            stroke={T.light}
+            strokeWidth="3"
+          />
+        </svg>
+        {rotulos}
+        <X3Rotulo x={36} y={retrato ? 195 : 238} tamanho={26} cor={T.deep}>
+          monte a figura {alvo}
+        </X3Rotulo>
         <div
-          key={t.f}
-          role="group"
-          aria-label={`Figura ${t.f}: ${t.p === '?' ? 'quantas peças?' : `${t.p} peças`}`}
+          aria-hidden="true"
           className="flex"
           style={{
-            ...em(TAB_X, TAB_Y + 60 + i * 60, 430, 60),
+            ...em(TAB_X, TAB_Y, 430, 60),
             ...BALOO,
-            boxSizing: 'border-box',
-            background: t.ultima ? X3_COR.creme : '#fff',
-            border: `3px solid ${T.light}`,
-            borderTop: 0,
-            fontSize: 36,
-            color: T.deep,
+            borderRadius: '18px 18px 0 0',
+            background: T.main,
+            color: '#fff',
+            fontSize: 26,
             zIndex: 2,
           }}
         >
-          <span
-            className="grid place-items-center"
-            style={{ width: 180, borderRight: `3px solid ${T.light}` }}
-          >
-            {t.f}
+          <span className="grid place-items-center" style={{ width: 180 }}>
+            figura
           </span>
-          <span
-            className={cn('grid flex-1 place-items-center', t.ultima && feito && 'fg-x3-chega')}
-            style={{ color: t.ultima && feito ? X3_COR.verde : T.deep }}
-          >
-            {t.p}
-          </span>
+          <span className="grid flex-1 place-items-center">peças</span>
         </div>
-      ))}
-      {velhas.map(([c, r]) => {
-        const { x, y } = xy(c, r)
-        return (
-          <span
-            key={`v-${c}-${r}`}
-            aria-hidden="true"
+        {tabela.map((t, i) => (
+          <div
+            key={t.f}
+            role="group"
+            aria-label={`Figura ${t.f}: ${t.p === '?' ? 'quantas peças?' : `${t.p} peças`}`}
+            className="flex"
             style={{
-              ...em(x, y, 56, 56),
-              borderRadius: 10,
-              background: '#c9cfdb',
-              boxShadow: 'inset 0 -6px 0 #a3abbb',
-              zIndex: 4,
+              ...em(TAB_X, TAB_Y + 60 + i * 60, 430, 60),
+              ...BALOO,
+              boxSizing: 'border-box',
+              background: t.ultima ? X3_COR.creme : '#fff',
+              border: `3px solid ${T.light}`,
+              borderTop: 0,
+              fontSize: 36,
+              color: T.deep,
+              zIndex: 2,
             }}
-          />
-        )
-      })}
-      {casas}
-      {feito
-        ? null
-        : livres.map((i) => {
-            const p = naCasa(i)
-            const arrastando = drag.arrasto?.item === `peca-${i}`
-            return (
-              <button
-                key={i}
-                type="button"
-                aria-label="Peça nova"
-                aria-pressed={sel === i}
-                disabled={parado}
-                {...drag.bind(`peca-${i}`, parado)}
-                onClick={drag.toque(() => tocarPeca(i))}
-                className="border-0 p-0"
-                style={{
-                  ...em(p.x, p.y, 64, 64),
-                  borderRadius: 12,
-                  background: X3_COR.nova,
-                  boxShadow: `inset 0 -7px 0 ${X3_COR.novaEscura}${sel === i ? `, 0 0 0 5px ${X3_COR.tinta}` : ''}`,
-                  touchAction: 'none',
-                  cursor: 'grab',
-                  zIndex: arrastando ? 50 : 20,
-                  transform: arrastando
-                    ? `translate(${drag.arrasto?.dx ?? 0}px, ${drag.arrasto?.dy ?? 0}px) scale(1.1)`
-                    : undefined,
-                }}
-              />
-            )
-          })}
-    </X3Prancha>
+          >
+            <span
+              className="grid place-items-center"
+              style={{ width: 180, borderRight: `3px solid ${T.light}` }}
+            >
+              {t.f}
+            </span>
+            <span
+              className={cn('grid flex-1 place-items-center', t.ultima && feito && 'fg-x3-chega')}
+              style={{ color: t.ultima && feito ? X3_COR.verde : T.deep }}
+            >
+              {t.p}
+            </span>
+          </div>
+        ))}
+        {velhas.map(([c, r]) => {
+          const { x, y } = xy(c, r)
+          return (
+            <span
+              key={`v-${c}-${r}`}
+              aria-hidden="true"
+              style={{
+                ...em(x, y, 56, 56),
+                borderRadius: 10,
+                background: '#c9cfdb',
+                boxShadow: 'inset 0 -6px 0 #a3abbb',
+                zIndex: 4,
+              }}
+            />
+          )
+        })}
+        {casas}
+        {livres.map((i) => {
+          const p = naCasa(i)
+          const arrastando = drag.arrasto?.item === `peca-${i}`
+          return (
+            <button
+              key={i}
+              type="button"
+              aria-label={feito ? 'Peça que sobrou' : 'Peça nova'}
+              aria-pressed={sel === i}
+              disabled={parado || feito}
+              {...drag.bind(`peca-${i}`, parado || feito)}
+              onClick={drag.toque(() => tocarPeca(i))}
+              className="border-0 p-0"
+              style={{
+                ...em(p.x, p.y, 64, 64),
+                borderRadius: 12,
+                background: X3_COR.nova,
+                boxShadow: `inset 0 -7px 0 ${X3_COR.novaEscura}${sel === i ? `, 0 0 0 5px ${X3_COR.tinta}` : ''}`,
+                touchAction: 'none',
+                cursor: feito ? 'default' : 'grab',
+                zIndex: arrastando ? 50 : 20,
+                transform: arrastando
+                  ? `translate(${drag.arrasto?.dx ?? 0}px, ${drag.arrasto?.dy ?? 0}px) scale(1.1)`
+                  : undefined,
+              }}
+            />
+          )
+        })}
+      </X3Prancha>
+    </div>
   )
 }
 
 /** M2: a faixa das figuras, os saltos e o botão “+passo” (na área do protótipo). */
-const COL0 = 136
-const COLW = 90
-const COLG = 8
 const PY = 94
 const FYR = 190
-const cx = (i: number) => COL0 + i * (COLW + COLG)
 
 function Saltar({ config, play, disabled, marks, mode, onPlay, onDecide, onSay }: Props) {
   const decide = onDecide ?? onPlay
   const parado = disabled || mode === 'still'
+  const [ref, retrato] = useRetrato(740)
+  const COLW = retrato ? 56 : 90
+  const cx = (i: number) => (retrato ? 112 : 136) + i * (COLW + (retrato ? 4 : 8))
   const inicio = config.inicio ?? 1
   const passo = config.passo ?? 1
   const alvo = config.alvo ?? 2
@@ -411,173 +409,182 @@ function Saltar({ config, play, disabled, marks, mode, onPlay, onDecide, onSay }
   }
 
   const arco = (i: number) => {
-    const a = cx(i) + 45
-    const b = cx(i + 1) + 45
+    const a = cx(i) + COLW / 2
+    const b = cx(i + 1) + COLW / 2
     return `M${a} 92 Q${(a + b) / 2} 38 ${b} 92`
   }
   const mostraSaltos = marks.has('saltos')
 
   return (
-    <X3Prancha tema={T}>
-      <X3Rotulo x={12} y={PY + 30} tamanho={26} cor={T.deep}>
-        peças
-      </X3Rotulo>
-      <X3Rotulo x={12} y={FYR + 10} tamanho={26} cor={T.deep}>
-        figura
-      </X3Rotulo>
-      {Array.from({ length: alvo }, (_, i) => (
-        <span
-          // biome-ignore lint/suspicious/noArrayIndexKey: as figuras da faixa são fixas
-          key={i}
+    <div ref={ref} className="w-full min-w-0">
+      <X3Prancha tema={T} largura={retrato ? 728 : undefined} altura={retrato ? 628 : undefined}>
+        <X3Rotulo x={12} y={PY + 30} tamanho={26} cor={T.deep}>
+          peças
+        </X3Rotulo>
+        <X3Rotulo x={12} y={FYR + 10} tamanho={26} cor={T.deep}>
+          figura
+        </X3Rotulo>
+        {Array.from({ length: alvo }, (_, i) => (
+          <span
+            // biome-ignore lint/suspicious/noArrayIndexKey: as figuras da faixa são fixas
+            key={i}
+            aria-hidden="true"
+            className="grid place-items-center"
+            style={{
+              ...em(cx(i), FYR, COLW, 50),
+              ...BALOO,
+              borderRadius: 14,
+              background: T.light,
+              fontSize: 28,
+              color: T.deep,
+            }}
+          >
+            {i + 1}
+          </span>
+        ))}
+        <svg
           aria-hidden="true"
-          className="grid place-items-center"
-          style={{
-            ...em(cx(i), FYR, COLW, 50),
-            ...BALOO,
-            borderRadius: 14,
-            background: T.light,
-            fontSize: 28,
-            color: T.deep,
-          }}
+          width={retrato ? 728 : 1152}
+          height="552"
+          className="pointer-events-none"
+          style={{ ...em(0, 0), zIndex: 5 }}
         >
-          {i + 1}
-        </span>
-      ))}
-      <svg
-        aria-hidden="true"
-        width="1152"
-        height="552"
-        viewBox="0 0 1152 552"
-        className="pointer-events-none"
-        style={{ ...em(0, 0), zIndex: 5 }}
-      >
+          {Array.from({ length: n }, (_, i) => (
+            <path
+              // biome-ignore lint/suspicious/noArrayIndexKey: um arco por salto
+              key={`a-${i}`}
+              d={arco(i)}
+              stroke={X3_COR.nova}
+              strokeWidth="5"
+              fill="none"
+              strokeLinecap="round"
+            />
+          ))}
+          {mostraSaltos
+            ? [0, 1, 2].map((i) => (
+                <path
+                  key={`d-${i}`}
+                  d={arco(i)}
+                  stroke={X3_COR.amareloForte}
+                  strokeWidth="5"
+                  fill="none"
+                  strokeLinecap="round"
+                  strokeDasharray="8 8"
+                />
+              ))
+            : null}
+        </svg>
         {Array.from({ length: n }, (_, i) => (
-          <path
-            // biome-ignore lint/suspicious/noArrayIndexKey: um arco por salto
-            key={`a-${i}`}
-            d={arco(i)}
-            stroke={X3_COR.nova}
-            strokeWidth="5"
-            fill="none"
-            strokeLinecap="round"
-          />
+          <X3Rotulo
+            // biome-ignore lint/suspicious/noArrayIndexKey: um rótulo por salto
+            key={`t-${i}`}
+            x={cx(i) + (retrato ? 39 : 70)}
+            y={18}
+            tamanho={26}
+            cor={X3_COR.novaEscura}
+            style={{ zIndex: 6 }}
+          >
+            +{passo}
+          </X3Rotulo>
         ))}
         {mostraSaltos
           ? [0, 1, 2].map((i) => (
-              <path
-                key={`d-${i}`}
-                d={arco(i)}
-                stroke={X3_COR.amareloForte}
-                strokeWidth="5"
-                fill="none"
-                strokeLinecap="round"
-                strokeDasharray="8 8"
-              />
+              <X3Rotulo
+                key={`s-${i}`}
+                x={cx(i) + (retrato ? 49 : 84)}
+                y={18}
+                tamanho={26}
+                cor={X3_COR.amareloEscuro}
+                style={{ zIndex: 6 }}
+              >
+                {i + 1}
+              </X3Rotulo>
             ))
           : null}
-      </svg>
-      {Array.from({ length: n }, (_, i) => (
-        <X3Rotulo
-          // biome-ignore lint/suspicious/noArrayIndexKey: um rótulo por salto
-          key={`t-${i}`}
-          x={cx(i) + 70}
-          y={18}
-          tamanho={26}
-          cor={X3_COR.novaEscura}
-          style={{ zIndex: 6 }}
+        {Array.from({ length: alvo }, (_, i) => {
+          const feito = i <= n
+          const ultima = i === alvo - 1
+          const t = !feito ? '' : ultima && !passou ? '?' : String(inicio + passo * i)
+          return (
+            <span
+              // biome-ignore lint/suspicious/noArrayIndexKey: os termos da faixa são fixos
+              key={i}
+              role="img"
+              aria-label={`Figura ${i + 1}: ${t || 'vazia'}`}
+              className={cn('grid place-items-center', feito && i === n && i > 0 && 'fg-x3-chega')}
+              style={{
+                ...em(cx(i), PY, COLW, 90),
+                ...BALOO,
+                boxSizing: 'border-box',
+                borderRadius: 18,
+                background: feito ? (ultima ? X3_COR.creme : '#fff') : 'rgba(255,255,255,.5)',
+                border: feito
+                  ? `4px solid ${ultima ? X3_COR.amareloForte : T.main}`
+                  : `3px dashed ${T.edge}`,
+                fontSize: retrato ? 35 : 42,
+                color: ultima && passou ? X3_COR.verde : T.deep,
+              }}
+            >
+              {t}
+            </span>
+          )
+        })}
+        <X3Contador
+          rotulo="saltos"
+          valor={String(n)}
+          x={retrato ? 170 : 736}
+          y={retrato ? 274 : 308}
+          w={150}
+          h={120}
+          tema={T}
+        />
+        <button
+          type="button"
+          aria-label={`Mais ${passo}: dar um salto`}
+          disabled={parado}
+          onClick={mais}
+          className={cn(
+            'border-0 active:translate-y-1',
+            fase === 'pular' && n === 0 && 'fg-x3-brilha',
+          )}
+          style={{
+            ...em(retrato ? 358 : 906, retrato ? 274 : 308, 200, 120),
+            ...BALOO,
+            borderRadius: 30,
+            background: X3_COR.nova,
+            color: '#fff',
+            fontSize: 60,
+            boxShadow: `0 9px 0 ${X3_COR.novaEscura}`,
+            opacity: fase === 'pular' ? 1 : 0.5,
+            cursor: parado ? 'default' : 'pointer',
+            zIndex: 10,
+          }}
         >
           +{passo}
-        </X3Rotulo>
-      ))}
-      {mostraSaltos
-        ? [0, 1, 2].map((i) => (
-            <X3Rotulo
-              key={`s-${i}`}
-              x={cx(i) + 84}
-              y={18}
-              tamanho={26}
-              cor={X3_COR.amareloEscuro}
-              style={{ zIndex: 6 }}
-            >
-              {i + 1}
+        </button>
+        {fase === 'saltos' || fase === 'pecas' ? (
+          <>
+            <X3Rotulo x={retrato ? 129 : 136} y={retrato ? 423 : 286} tamanho={30} cor={T.deep}>
+              {fase === 'saltos' ? `Saltos da figura 1 até a ${alvo}?` : `Peças na figura ${alvo}?`}
             </X3Rotulo>
-          ))
-        : null}
-      {Array.from({ length: alvo }, (_, i) => {
-        const feito = i <= n
-        const ultima = i === alvo - 1
-        const t = !feito ? '' : ultima && !passou ? '?' : String(inicio + passo * i)
-        return (
-          <span
-            // biome-ignore lint/suspicious/noArrayIndexKey: os termos da faixa são fixos
-            key={i}
-            role="img"
-            aria-label={`Figura ${i + 1}: ${t || 'vazia'}`}
-            className={cn('grid place-items-center', feito && i === n && i > 0 && 'fg-x3-chega')}
-            style={{
-              ...em(cx(i), PY, COLW, 90),
-              ...BALOO,
-              boxSizing: 'border-box',
-              borderRadius: 18,
-              background: feito ? (ultima ? X3_COR.creme : '#fff') : 'rgba(255,255,255,.5)',
-              border: feito
-                ? `4px solid ${ultima ? X3_COR.amareloForte : T.main}`
-                : `3px dashed ${T.edge}`,
-              fontSize: 42,
-              color: ultima && passou ? X3_COR.verde : T.deep,
-            }}
-          >
-            {t}
-          </span>
-        )
-      })}
-      <X3Contador rotulo="saltos" valor={String(n)} x={736} y={308} w={150} h={120} tema={T} />
-      <button
-        type="button"
-        aria-label={`Mais ${passo}: dar um salto`}
-        disabled={parado}
-        onClick={mais}
-        className={cn(
-          'border-0 active:translate-y-1',
-          fase === 'pular' && n === 0 && 'fg-x3-brilha',
-        )}
-        style={{
-          ...em(906, 308, 200, 120),
-          ...BALOO,
-          borderRadius: 30,
-          background: X3_COR.nova,
-          color: '#fff',
-          fontSize: 60,
-          boxShadow: `0 9px 0 ${X3_COR.novaEscura}`,
-          opacity: fase === 'pular' ? 1 : 0.5,
-          cursor: parado ? 'default' : 'pointer',
-          zIndex: 10,
-        }}
-      >
-        +{passo}
-      </button>
-      {fase === 'saltos' || fase === 'pecas' ? (
-        <>
-          <X3Rotulo x={136} y={286} tamanho={30} cor={T.deep}>
-            {fase === 'saltos' ? `Saltos da figura 1 até a ${alvo}?` : `Peças na figura ${alvo}?`}
-          </X3Rotulo>
-          <X3Cartas
-            key={fase}
-            opcoes={(fase === 'saltos' ? config.cartasSaltos : config.cartas) ?? []}
-            escolha={fase === 'saltos' ? play.quantosSaltos : play.resposta}
-            marks={marks}
-            certa={passou}
-            disabled={parado}
-            onPick={(k) =>
-              decide(fase === 'saltos' ? { ...play, quantosSaltos: k } : { ...play, resposta: k })
-            }
-            tema={T}
-            x={136}
-            y={338}
-            rotulo={fase === 'saltos' ? 'Quantos saltos?' : 'Quantas peças?'}
-          />
-        </>
-      ) : null}
-    </X3Prancha>
+            <X3Cartas
+              key={fase}
+              opcoes={(fase === 'saltos' ? config.cartasSaltos : config.cartas) ?? []}
+              escolha={fase === 'saltos' ? play.quantosSaltos : play.resposta}
+              marks={marks}
+              certa={passou}
+              disabled={parado}
+              onPick={(k) =>
+                decide(fase === 'saltos' ? { ...play, quantosSaltos: k } : { ...play, resposta: k })
+              }
+              tema={T}
+              x={retrato ? (fase === 'saltos' ? 225 : 151) : 136}
+              y={retrato ? 475 : 338}
+              rotulo={fase === 'saltos' ? 'Quantos saltos?' : 'Quantas peças?'}
+            />
+          </>
+        ) : null}
+      </X3Prancha>
+    </div>
   )
 }

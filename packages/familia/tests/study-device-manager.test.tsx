@@ -133,6 +133,8 @@ describe('painel de aparelhos na área dos pais', () => {
       within(dialog).getByText('Digitar o código').closest('li')?.getAttribute('aria-current'),
     ).toBe('step')
     expect(within(dialog).getByText('Notebook da sala')).toBeTruthy()
+    expect(within(dialog).getByText('Tenho um código')).toBeTruthy()
+    expect(within(dialog).getByText('Entrar')).toBeTruthy()
     expect(within(dialog).getByText('Vale por 10 minutos e só uma vez')).toBeTruthy()
     expect(submitted).toEqual({
       profileId,
@@ -324,7 +326,7 @@ describe('painel de aparelhos na área dos pais', () => {
     await screen.findByLabelText('Código para copiar')
     expect(screen.queryByLabelText('Endereço da plataforma') === null).toBe(true)
     expect(screen.queryByText(/neste endereço/) === null).toBe(true)
-    expect(screen.getByText(/abra o Sistema Zero Kids,/)).toBeTruthy()
+    expect(screen.getByText(/abra o Sistema Zero Kids\. Se aparecerem perfis/)).toBeTruthy()
   })
 
   test('a tabela mostra o prazo de cada acesso com palavras, com alvos de 44px', async () => {

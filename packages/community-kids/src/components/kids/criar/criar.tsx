@@ -1,12 +1,21 @@
 'use client'
 
-import { Balao, Botao, Linha, Lista, Recado } from '@sistemazero/member-shell/components/kids'
+import {
+  Balao,
+  Botao,
+  Linha,
+  Lista,
+  Recado,
+  TituloDaParte,
+} from '@sistemazero/member-shell/components/kids'
 import { Blocks, Flag, FolderOpen, Plus } from 'lucide-react'
 import Link from 'next/link'
 import type { ReactNode } from 'react'
 import type { AcervoItem } from '@/lib/home-data-read'
+import type { nextBandToolsNotice } from '@/lib/next-band-tools'
 import { AltoDaPagina } from '../moldura/alto-da-pagina'
 import { useFaixa, useJovem } from '../moldura/faixa'
+import { MedalhaDaFaixa, temMedalha } from '../moldura/medalha-da-faixa'
 import { Continuar } from './continuar'
 import { Escolhas, O_QUE_FAZER } from './escolhas'
 import { abreAqui, type Escolha, FERRAMENTA, motivo } from './ferramentas'
@@ -69,7 +78,7 @@ export function Criar({
   /** A Ponte é a novidade do Inventor. */
   comPonte?: boolean
   /** O que chega na próxima faixa, para esta família. */
-  proximaFaixa?: string | null
+  proximaFaixa?: ReturnType<typeof nextBandToolsNotice>
   numeros?: ReactNode
   /** Do Visionário em diante: Minhas criações, uma parte por ferramenta. */
   porFerramenta?: ReactNode
@@ -80,6 +89,8 @@ export function Criar({
   const jovem = useJovem()
   const crianca = faixa === 'faisca' || faixa === 'explorador'
   const ultima = criacoes?.find(abreAqui)
+  const mostrarMedalha = faixa === 'construtor' || faixa === 'inventor'
+  const avisoNaLista = !crianca && !mostrarMedalha ? proximaFaixa : null
   const primeiraVez = criacoes !== null && completo && !criacoes.length
   const primeiraAberta = escolhas.find(({ estado }) => estado === 'abre')
   return (
@@ -118,6 +129,17 @@ export function Criar({
         comZappy={comZappy}
         semTitulo={faixa === 'explorador' && primeiraVez}
       />
+      {mostrarMedalha && proximaFaixa ? (
+        <section className="kz-proxima-faixa">
+          {temMedalha(proximaFaixa.faixa) ? <MedalhaDaFaixa faixa={proximaFaixa.faixa} /> : null}
+          <div className="min-w-0 flex-1">
+            <TituloDaParte ouvir={[`${proximaFaixa.titulo}.`, proximaFaixa.frase]}>
+              {proximaFaixa.titulo}
+            </TituloDaParte>
+            <p>{proximaFaixa.frase}</p>
+          </div>
+        </section>
+      ) : null}
       {comPonte ? (
         <div className="flex flex-wrap items-center gap-(--fx-vao)">
           <Balao pose="happy" largo ouvir={[PONTE]} className="flex-[1_1_22rem]">
@@ -134,7 +156,7 @@ export function Criar({
         ) : (
           <MinhasCriacoes criacoes={criacoes} completo={completo} etiquetas={etiquetas} />
         ))}
-      {!crianca && (proximaFaixa || !porFerramenta) ? (
+      {!crianca && (avisoNaLista || (!porFerramenta && !primeiraVez)) ? (
         <Lista>
           {porFerramenta || primeiraVez ? null : (
             <Linha
@@ -147,7 +169,9 @@ export function Criar({
               frase="Mudar o nome, fazer uma cópia e tirar."
             />
           )}
-          {proximaFaixa ? <Linha icone={Flag} cor="verde" nome={proximaFaixa} /> : null}
+          {avisoNaLista ? (
+            <Linha icone={Flag} cor="verde" nome={avisoNaLista.titulo} frase={avisoNaLista.frase} />
+          ) : null}
         </Lista>
       ) : null}
       {children}

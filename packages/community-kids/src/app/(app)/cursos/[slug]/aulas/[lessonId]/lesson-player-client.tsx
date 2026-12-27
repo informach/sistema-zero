@@ -2,7 +2,7 @@
 
 import { lessonCompletionRequirements } from '@sistemazero/core/learning'
 import { DialogueBlockView } from '@sistemazero/member-shell/components/dialogue-block'
-import { Botao, Selo } from '@sistemazero/member-shell/components/kids'
+import { Botao, desde, Selo } from '@sistemazero/member-shell/components/kids'
 import {
   type LessonGame,
   type LessonGameSource,
@@ -255,7 +255,7 @@ function ResumedLessonPlayer({
   const visual = bandVisual(creatorBand)
   const explorador = visual === 'explorador'
   const construtor = jeitoDeProjeto(visual)
-  const inventor = visual === 'inventor'
+  const comDiario = Boolean(creatorBand && desde(creatorBand, 'inventor'))
   // O que a criança contou nesta aula (a previsão de cada parte, o "aprendi" e a reflexão), lido da
   // conta ao abrir (11/12/2026). O Inventor também: o "aprendi" em três partes vai para a conta.
   const registrosDaAula = useRegistrosDaAula(lesson.id, viewerId, explorador || construtor)
@@ -270,7 +270,7 @@ function ResumedLessonPlayer({
   const [ultimaCumprida, setUltimaCumprida] = useState<ProjectCheckOutcome | null>(null)
   // A última verificação fica na lista de casos do Construtor mesmo depois de a faixa fechar.
   const [ultimaVerificacao, setUltimaVerificacao] = useState<ProjectCheckOutcome | null>(null)
-  // O Inventor só testa depois de uma mudança (prancha P5): o Estúdio avisa cada mudança do
+  // Do Inventor em diante, o diário só registra o teste depois de uma mudança (prancha P5): o Estúdio avisa cada mudança do
   // projeto e a investigação zera a marca ao guardar a hipótese. O mesmo valor não re-renderiza.
   const [mudouOProjeto, setMudouOProjeto] = useState(false)
   const aoMudarOProjeto = useCallback(() => setMudouOProjeto(true), [])
@@ -365,7 +365,7 @@ function ResumedLessonPlayer({
       // O Ouvir das telas de faixa nos blocos do Pinta e do Molda: a voz do Zappy (só o Kids).
       creatorZappyVoice: true,
       ...(ponteAberta ? { ponteAberta } : {}),
-      ...(inventor ? { onStudioProjectChange: aoMudarOProjeto } : {}),
+      ...(comDiario ? { onStudioProjectChange: aoMudarOProjeto } : {}),
       // A faixa do pé, a lista de casos e o "O que você fez" do fim vêm daqui.
       onProjectCheckResult: aoVerificar,
       ...(explorador || construtor ? { onPredictionResult: aoPrever } : {}),
@@ -430,7 +430,7 @@ function ResumedLessonPlayer({
       cenaViva,
       creatorBand,
       ponteAberta,
-      inventor,
+      comDiario,
       aoMudarOProjeto,
       explorador,
       construtor,
@@ -464,7 +464,7 @@ function ResumedLessonPlayer({
   // verificação feita nesta tela.
   const parteAtual = (lesson.sections ?? [])[posicao?.index ?? 0]
   const planoAtual =
-    explorador || construtor
+    explorador || construtor || comDiario
       ? planoDaParte({
           objetivos: parteAtual?.completion?.projectChecks ?? [],
           guardados: lesson.sectionProgress?.sections.find((p) => p.id === parteAtual?.id)
@@ -528,14 +528,14 @@ function ResumedLessonPlayer({
       {/* A espera e a falha dos blocos de criar na faixa da aula (estados da Faísca, 16/12/2026). */}
       <FaixaDaAula band={creatorBand ?? null}>
         <div
-          className="flex flex-col gap-6 lg:flex-row lg:items-start lg:gap-0"
+          className="flex flex-col gap-(--fx-vao) lg:flex-row lg:items-start lg:gap-0"
           // A medida das peças é a da faixa da aula, que pode ser outra que não a da plataforma.
           data-band={creatorBand ?? undefined}
           // A faixa da proposta visual pinta as peças comuns da aula (`app/faixa-aula.css`).
           data-sz-faixa={visual ?? undefined}
         >
           {/* Conteúdo principal */}
-          <div className="flex min-w-0 flex-1 flex-col gap-6">
+          <div className="flex min-w-0 flex-1 flex-col gap-(--fx-vao)">
             <AltoDaAula
               curso={{ href: courseHref, titulo: course.title }}
               aula={lesson.title}
@@ -550,43 +550,6 @@ function ResumedLessonPlayer({
               aulas={{ aberta: !outlineCollapsed, onAbrir: toggleOutline }}
             />
 
-            {explorador ? <ExploradorPlano passos={planoAtual} /> : null}
-            {inventor ? (
-              <InventorInvestigacao
-                viewerId={viewerId}
-                lessonId={lesson.id}
-                lessonTitle={lesson.title}
-                lessonHref={`${courseHref}/aulas/${encodeURIComponent(lesson.id)}`}
-                parte={parteAtual ? { id: parteAtual.id, title: parteAtual.title } : null}
-                verificacao={ultimaVerificacao}
-                voz={voiceInput}
-                mudou={mudouOProjeto}
-                aoMarcarMudanca={aoMarcarMudanca}
-              />
-            ) : construtor ? (
-              <>
-                <ConstrutorPlano passos={planoAtual} />
-                {planoAtual.length ? (
-                  <ConstrutorPrevisao
-                    key={chavePrevisao ?? 'sem-parte'}
-                    chave={chavePrevisao}
-                    lessonId={lesson.id}
-                    sectionId={parteAtual?.id}
-                    inicial={previsaoNaConta}
-                    aoGuardar={registrosDaAula.guardado}
-                    viewerId={viewerId}
-                    contexto={`${lesson.title} · ${parteAtual?.title ?? ''}`}
-                    voz={voiceInput}
-                  />
-                ) : null}
-                {ultimaVerificacao ? (
-                  <ConstrutorListaDeCasos
-                    resposta={ultimaVerificacao}
-                    previsao={previsaoGuardada}
-                  />
-                ) : null}
-              </>
-            ) : null}
             <LessonSections
               key={`${viewerId}:${lesson.id}`}
               lesson={lesson}
@@ -596,6 +559,51 @@ function ResumedLessonPlayer({
               completionAction={completionAction}
               completionMessage={completionMessage}
               onSectionChange={aoTrocarSecao}
+              orientacaoDoProjeto={
+                planoAtual.length ||
+                (comDiario && parteAtual?.completion?.projectChecks?.length) ||
+                (construtor && ultimaVerificacao) ? (
+                  <>
+                    {explorador ? <ExploradorPlano passos={planoAtual} /> : null}
+                    {comDiario ? (
+                      <InventorInvestigacao
+                        viewerId={viewerId}
+                        lessonId={lesson.id}
+                        lessonTitle={lesson.title}
+                        lessonHref={`${courseHref}/aulas/${encodeURIComponent(lesson.id)}`}
+                        parte={parteAtual ? { id: parteAtual.id, title: parteAtual.title } : null}
+                        verificacao={ultimaVerificacao}
+                        voz={voiceInput}
+                        mudou={mudouOProjeto}
+                        aoMarcarMudanca={aoMarcarMudanca}
+                      />
+                    ) : construtor ? (
+                      <>
+                        <ConstrutorPlano passos={planoAtual} />
+                        {planoAtual.length ? (
+                          <ConstrutorPrevisao
+                            key={chavePrevisao ?? 'sem-parte'}
+                            chave={chavePrevisao}
+                            lessonId={lesson.id}
+                            sectionId={parteAtual?.id}
+                            inicial={previsaoNaConta}
+                            aoGuardar={registrosDaAula.guardado}
+                            viewerId={viewerId}
+                            contexto={`${lesson.title} · ${parteAtual?.title ?? ''}`}
+                            voz={voiceInput}
+                          />
+                        ) : null}
+                        {ultimaVerificacao ? (
+                          <ConstrutorListaDeCasos
+                            resposta={ultimaVerificacao}
+                            previsao={previsaoGuardada}
+                          />
+                        ) : null}
+                      </>
+                    ) : null}
+                  </>
+                ) : null
+              }
               renderFeedback={(forwardAction) =>
                 resposta && !celebration ? (
                   <RespostaDoProjeto
@@ -633,7 +641,7 @@ function ResumedLessonPlayer({
               total: Object.keys(previsoes).length,
             }}
             casos={ultimaCumprida ? casosQueBatem(ultimaCumprida) : null}
-            investigacao={inventor ? investigacaoNoAparelho(viewerId, lesson.id) : null}
+            investigacao={comDiario ? investigacaoNoAparelho(viewerId, lesson.id) : null}
             feitos={oQueCumpriu(ultimaCumprida)}
             conte={
               <Conte

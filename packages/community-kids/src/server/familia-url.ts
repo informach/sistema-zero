@@ -17,7 +17,7 @@ export function familiaBaseUrl(): URL | null {
 }
 
 /**
- * Um endereço absoluto do Família para links e redirecionamentos do Kids (o "Eu sou responsável"
+ * Um endereço absoluto do Família para links e redirecionamentos do Kids (o link de responsável
  * do `/login`, a "Área dos pais" do menu, a sessão parental antiga que cai na área da criança).
  * `null` sem a origem: quem chama decide o que mostrar no lugar.
  */

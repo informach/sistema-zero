@@ -185,6 +185,15 @@ test('canal vazio: começar ou ver outro assunto', async () => {
   expect(view.getByRole('dialog').textContent).toContain('Sobre o que você quer falar?')
 })
 
+test('canal vazio no Inventor tem só uma ação de começar e mantém os combinados', async () => {
+  const { view } = clube({ faixa: 'inventor', publicacoes: [] })
+  await view.findByText('Nenhuma conversa ainda')
+  expect(view.getByRole('button', { name: 'Combinados' })).toBeTruthy()
+  expect(view.getByRole('tab', { name: /Papo geral/ })).toBeTruthy()
+  fireEvent.click(view.getByRole('button', { name: 'Começar conversa' }))
+  expect(view.getByRole('dialog', { name: 'Sobre o que você quer falar?' })).toBeTruthy()
+})
+
 test('os combinados abrem sozinhos só na primeira visita', async () => {
   localStorage.removeItem(MARCA)
   const { view } = clube()

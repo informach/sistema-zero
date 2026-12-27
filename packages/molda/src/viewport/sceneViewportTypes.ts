@@ -110,7 +110,7 @@ export interface SceneViewportPort {
    * (o Olhar do Explorador, 17/12/2026), e `setTurntableStop(parada)` volta para a diagonal. Com
    * `setGroundLabels(true)`, as casas da mesa presa (letras e números) aparecem na diagonal e de cima.
    */
-  setTurntableStop?(stop: SceneTurntableStop | null): void
+  setTurntableStop?(stop: SceneTurntableStop | null, checkered?: boolean): void
   /**
    * As "4 vistas" do Inventor (17/12/2026): a diagonal da mesa e as vistas de frente, de lado e de
    * cima ao vivo no MESMO WebGL (uma câmera por área). O toque escolhe pela área sob o ponteiro;

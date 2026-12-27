@@ -24,15 +24,17 @@ describe('acesso infantil por aparelho nos templates (10/10/2026)', () => {
       'Limites e aparelhos',
       'Autorizar aparelho',
       'Gerar código',
-      'Eu sou criador(a)',
+      'Tenho um código',
+      'Entrar',
     ]) {
-      expect(constants.split(label).length - 1).toBeGreaterThanOrEqual(2) // texto e HTML
+      expect(constants).toContain(`<strong>${label}</strong>`)
     }
     // A conta que já tem perfil vai pelo cartão; a página da criança é onde se autoriza
     // (Minha família, no Sistema Zero Família). O Família só gera o código; a criança o digita no Kids.
     expect(constants).toContain('Se a criança já tem perfil')
-    expect(constants.split('Na página da criança').length - 1).toBe(2)
-    expect(constants.split('digite esse código').length - 1).toBe(2)
+    expect(constants).toContain('Na página da criança')
+    expect(constants).toContain('Digite o código do aparelho')
+    expect(source).not.toContain('Eu sou criador(a)')
     expect(constants).not.toContain('Área dos pais')
     expect(source).not.toContain('escolha o perfil do seu filho e abra')
     expect(source).not.toContain('Libere o computador')
@@ -50,7 +52,8 @@ describe('acesso infantil por aparelho nos templates (10/10/2026)', () => {
       'Autorizar aparelho',
       'Gerar código',
       'O Família mostra um código',
-      'Eu sou criador(a)',
+      'Tenho um código',
+      'Entrar',
       'continuam guardados',
       'Abrir Minha família',
       'pelo link abaixo',

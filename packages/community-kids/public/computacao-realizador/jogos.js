@@ -395,7 +395,34 @@ function colunas({ min, max }) {
     '</div>'
   )
 }
+// O formulário mínimo. Os nomes representam campos, sem pedir dados pessoais.
+// Antes da primeira previsão, mostre a lista inteira sem revelar o resultado.
+function listaDePresenca() {
+  const campos = ['Código', 'Turno', 'CPF', 'Endereço', 'Telefone', 'Nascimento', 'Foto', 'Renda']
+  return (
+    '<ul class="lista-presenca">' +
+    campos
+      .map((nome, i) => {
+        const fica = i < conta(s.num)
+        const marca = s.previu ? (fica ? '✓' : '×') : ''
+        const estado = s.previu ? (fica ? 'mantido' : 'removido') : ''
+        return (
+          '<li data-campo-lista="' +
+          estado +
+          '"><b aria-hidden="true">' +
+          marca +
+          '</b>' +
+          nome +
+          (estado ? '<span class="sr-only">, ' + estado + '</span>' : '') +
+          '</li>'
+        )
+      })
+      .join('') +
+    '</ul>'
+  )
+}
 function mostraSimulacao(jogo) {
+  if (jogo.model === 'campos') return listaDePresenca()
   if (jogo.model !== 'robo')
     return (
       (jogo.quadro?.[r] ?? []).map(([nome, valor]) => linhaDe(nome, valor)).join('') + colunas(jogo)
@@ -403,12 +430,21 @@ function mostraSimulacao(jogo) {
   const y = conta(s.num)
   return s.previu ? track(y) + '<p class="nota">' + trackText(y) + '</p>' : track(s.num, true)
 }
+function resultadoDaSimulacao() {
+  if (!s.previu) return '?'
+  const valor = numero(conta(s.num))
+  return games[id].model === 'campos' ? valor + ' de ' + games[id].max : valor
+}
 function simulacao() {
   const jogo = games[id]
   return (
     carta(
       'board',
-      (jogo.model === 'robo' ? '' : '<b class="titulo">' + jogo.out + '</b>') +
+      (jogo.model === 'robo'
+        ? ''
+        : '<b class="titulo">' +
+          (jogo.model === 'campos' ? 'Lista de presença' : jogo.out) +
+          '</b>') +
         '<div class="mostra">' +
         mostraSimulacao(jogo) +
         '</div>',
@@ -432,9 +468,9 @@ function simulacao() {
         '" value="' +
         s.num +
         '"></div><div class="dado resultado"><span>' +
-        jogo.out +
+        (jogo.model === 'campos' ? 'Campos mantidos' : jogo.out) +
         '</span><output for="regua">' +
-        (s.previu ? numero(conta(s.num)) : '?') +
+        resultadoDaSimulacao() +
         '</output></div>' +
         (s.logs.length
           ? '<b class="titulo">Comparações guardadas</b>' +
@@ -677,7 +713,7 @@ root.addEventListener('input', ({ target }) => {
     ajustar(+target.value)
     const { min, max } = games[id]
     palco.querySelector('#valor').textContent = s.num
-    palco.querySelector('output').textContent = s.previu ? numero(conta(s.num)) : '?'
+    palco.querySelector('output').textContent = resultadoDaSimulacao()
     palco.querySelector('[data-go=less]').disabled = s.num === min
     palco.querySelector('[data-go=more]').disabled = s.num === max
   } else {
@@ -773,7 +809,7 @@ function baixarRegistro() {
 const LUGARES = {
   vagas: 'sala',
   cadastro: 'sala',
-  contato: 'atelie',
+  contato: 'sala',
   comunicado: 'praca',
   acesso: 'atelie',
   pausa: 'sala',
@@ -796,7 +832,7 @@ const LUGARES = {
   limites: 'lab',
   robo: 'oficina',
   replica: 'lab',
-  triagem: 'sala',
+  triagem: 'lab',
   projeto: 'atelie',
 }
 Object.assign(nivel, {

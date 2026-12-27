@@ -4,7 +4,7 @@ import { redirect } from 'next/navigation'
 import { CriancaPaginaView } from '@/components/familia/crianca/crianca-pagina'
 import { ProfilesUnavailable } from '@/components/familia/parents/profiles-unavailable'
 import { readChildPage } from '@/server/crianca'
-import { homeRequest } from '@/server/home'
+import { homeRequest } from '@/server/home-request'
 import { getSession } from '@/server/session'
 import { familyHref } from '../../parent-routes'
 

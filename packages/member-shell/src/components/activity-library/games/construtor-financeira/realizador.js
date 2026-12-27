@@ -475,7 +475,7 @@ export function mountRealizador({
     choices.push(...choices.splice(0, offset))
     const unit = [12, 25].includes(j) ? '%' : 'R$'
     vOpen(
-      'project',
+      'project listaMapa',
       review ? 'Revisão em 20 questões' : 'Outro cenário',
       `<div class="vHead">${pic(DATA[j - 1][1])}<div><small>${review ? 'REVISÃO · ' + (setVA.indexOf(j) + 1) + ' DE 20' : 'PRÁTICA EXTRA · ' + j + ' DE 48'}</small><h2 tabindex="-1">${review ? (setVA.indexOf(j) < 10 ? 'Finanças básicas' : setVA.indexOf(j) < 18 ? 'Renda fixa' : 'Renda variável') : 'Outro cenário'}</h2></div>${btn('hearQuiz', ico('Volume2'), 'cross', title('Ouvir questão')) + xclose()}</div>
  <p class="vPrompt">${safeV(q)}</p><div class="quizVA">${numeric ? '<label>Resposta em ' + unit + ' <input id="valueVA" inputmode="decimal" placeholder="0,00" maxlength="12"></label>' : choices.map((x, i) => btn('ansVA:' + i, safeV(x), '', pr(false))).join('')}</div>
@@ -587,7 +587,7 @@ export function mountRealizador({
       ['Renda variável', 18, 20],
     ]
     vOpen(
-      'project',
+      'project listaMapa',
       'Revisão em 20 questões',
       `<div class="vHead">${pic('book')}<div><small>REVISÃO · ${seen} DE 20 RESOLVIDAS</small><h2 tabindex="-1">Qual tema praticar?</h2></div>${xclose()}</div><p class="vPrompt">Pratique situações do cotidiano sem limite de tempo. Você pode pausar e continuar depois.</p>
  ${list
@@ -627,7 +627,7 @@ export function mountRealizador({
       '</div>'
     if (i === -1)
       return vOpen(
-        'project',
+        'project painelMapa',
         'Por objetivo',
         head +
           '<p>Escolha uma situação para ver quatro atividades relacionadas. Você pode parar e retomar quando quiser.</p><div class="vGrid">' +
@@ -666,7 +666,7 @@ export function mountRealizador({
           ? book.last
           : ids.find((j) => count(j) < 3) || ids[0]
     vOpen(
-      'project',
+      'project painelMapa',
       s,
       head +
         '<h3>' +
@@ -732,7 +732,7 @@ export function mountRealizador({
         ]
       })
     vOpen(
-      'project',
+      'project listaMapa',
       'Meus registros',
       '<div class="vHead"><div><small>MEU PERCURSO · ' +
         Object.keys(book.extra || {}).length +
@@ -808,11 +808,11 @@ export function mountRealizador({
       vd.close()
     } else if (a === 'clearR')
       vOpen(
-        'project',
+        'project confirmacaoMapa',
         'Apagar dados',
         '<h2 tabindex="-1">Apagar os dados locais?</h2><p>Isso apaga os registros locais, os planos e a revisão desta aba. As estrelas e os testes enviados à plataforma continuam salvos. Os arquivos baixados continuam no aparelho. Esta ação não pode ser desfeita.</p><div class="vFoot">' +
-          btn('notesR', 'Cancelar', 'primary') +
-          btn('confirmClearR', 'Apagar tudo') +
+          btn('notesR', 'Continuar com meus registros', 'primary') +
+          btn('confirmClearR', 'Apagar dados') +
           '</div>',
       )
     else if (a === 'confirmClearR') {
@@ -835,7 +835,7 @@ export function mountRealizador({
     else if (a === 'revVA' && setVA.includes(i)) extraVA(i, true)
     else if (a === 'newRound')
       vOpen(
-        'project',
+        'project confirmacaoMapa',
         'Refazer revisão',
         `<h2 tabindex="-1">Refazer as 20 questões?</h2><p>Apenas o resultado da revisão será apagado. O mapa, o ${DIARIO} e o projeto continuam salvos.</p><div class="vFoot">` +
           btn('reviewVA', 'Manter') +
@@ -1271,7 +1271,7 @@ export function mountRealizador({
         '</div>'
     }
     const prior = vd.open ? vd.scrollTop : 0
-    vOpen('project rbProject', 'Orçamento do mês', head + main)
+    vOpen('project rbProject painelMapa', 'Orçamento do mês', head + main)
     if ($('noteR')) {
       $('noteR').value = f.note
       $('noteR').oninput = () => {

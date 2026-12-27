@@ -42,6 +42,7 @@ import { useEffect, useRef, useState } from 'react'
 import type { PythonProjectCreationEnvironment } from '../../core/freeProjectOptions'
 import { arteDoEstudio } from '../../projects/galeria/figuras'
 import {
+  JAVASCRIPT_CREATION_ENGINES,
   javaScriptExtensionPresentationGroups,
   type StudioExtensionPresentation,
 } from '../../studio/extension-presentation'
@@ -349,9 +350,12 @@ export function NewProjectModal({
     ? jsPoints.filter((item) => jsGroups.initialIds.includes(item.id))
     : jsPoints
   if (jsInitialPoints.length === 0) jsInitialPoints.push(BLANK)
-  const jsAdditionalPoints = jsPoints.filter(
-    (item) => !jsInitialPoints.some((initial) => initial.id === item.id),
-  )
+  // A oferta vem na ordem das conquistas. Em "Mais criações", use a mesma ordem
+  // do catálogo em todas as contas, mantendo o ponto recomendado no início.
+  const ordem = ['blank', ...JAVASCRIPT_CREATION_ENGINES]
+  const jsAdditionalPoints = jsPoints
+    .filter((item) => !jsInitialPoints.some((initial) => initial.id === item.id))
+    .sort((a, b) => ordem.indexOf(a.id) - ordem.indexOf(b.id))
   // Uma preferência pode chegar depois de o modal abrir. A escolha já feita continua visível,
   // inclusive "Em branco"; receber a nova apresentação nunca troca o motor silenciosamente.
   const allJsVisible =
@@ -636,6 +640,7 @@ export function NewProjectModal({
         <Pergunta titulo={t('projects.newModal.start')}>
           <Escolhas
             rotulo={t('projects.newModal.start')}
+            marcarFoto={false}
             emLinha
             colunas={points.length > 4 ? 3 : 4}
             opcoes={points.map((item) => ({

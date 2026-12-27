@@ -38,6 +38,7 @@ import {
   trilhaDe,
   trilhasDa,
 } from './jornada-dados'
+import { PaginaComMenu } from './pagina-com-menu'
 
 /**
  * As telas do Início ao Curso, sozinhas, nas sete faixas: `?faixa=<faixa>&tela=<nome>&cena=<cena>`.
@@ -189,7 +190,6 @@ createRoot(root).render(
     <AppRouterContext.Provider value={router}>
       <SearchParamsContext.Provider value={new URLSearchParams()}>
         <PlatformSupports band={faixa} viewerId={EU} readOnly={false}>
-          {/* O lugar do menu lateral no computador, para a página ter a largura do app. */}
           {tela === 'aula' ? (
             montar()
           ) : naAula ? (
@@ -199,15 +199,18 @@ createRoot(root).render(
               </div>
             </PathnameContext.Provider>
           ) : (
-            <main
-              data-sz-pagina
-              data-tela={tela}
-              className="min-h-dvh bg-background lg:pl-[17.5rem]"
+            <PaginaComMenu
+              tela={tela}
+              faixa={faixa}
+              viewerId={EU}
+              caminho={
+                tela === 'inicio' ? '/' : tela === 'curso' ? '/cursos/guarda-estrelas' : '/trilhas'
+              }
             >
               <KidsBand tone="creme" innerClassName="flex flex-col gap-(--fx-vao)">
                 {montar()}
               </KidsBand>
-            </main>
+            </PaginaComMenu>
           )}
         </PlatformSupports>
       </SearchParamsContext.Provider>

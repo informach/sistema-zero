@@ -126,13 +126,17 @@ function NinhosClassic({
   const ground = play.nestOf.flatMap((nest, index) => (nest === null ? [index] : []))
   const placed = play.nestOf.filter((nest) => nest !== null).length
   return (
-    <div className="flex flex-col items-center gap-6">
+    <div className="flex flex-col items-center gap-6" data-ninhos={config.nests}>
       <div className="flex flex-wrap justify-center gap-4">
         {Array.from({ length: config.nests }, (_, nest) => {
           const owner = play.nestOf.indexOf(nest)
           return (
-            // biome-ignore lint/suspicious/noArrayIndexKey: o número é a identidade do ninho
-            <div key={nest} className="flex flex-col items-center gap-1">
+            <div
+              // biome-ignore lint/suspicious/noArrayIndexKey: o número é a identidade do ninho
+              key={nest}
+              className="flex flex-col items-center gap-1"
+              data-ocupado={owner !== -1}
+            >
               <div className="relative z-10 -mb-5 flex h-16 items-end">
                 {owner !== -1 ? bird(owner) : null}
               </div>
@@ -297,8 +301,8 @@ function BarquinhoClassic({
 
 function AppleButton({ label, ...rest }: Readonly<{ label: string } & Record<string, unknown>>) {
   return (
-    <button type="button" aria-label={label} {...rest} className="fg-pop size-11 touch-none">
-      <MacaArte className="size-11" />
+    <button type="button" aria-label={label} {...rest} className="fg-pop touch-none">
+      <MacaArte className="size-full" />
     </button>
   )
 }
@@ -340,11 +344,13 @@ function BalancaClassic({ config, play, disabled, onPlay }: FaiscaGameProps<'bal
     },
     { pode: (item, alvo) => !item.startsWith(alvo) },
   )
-  const tilt = Math.max(-18, Math.min(18, (play.right - play.left) * 3.5))
+  // Pratos sempre retos, mesmo com o braço inclinado. Reserve altura para o lado mais cheio.
+  const tilt = Math.max(-2, Math.min(2, play.right - play.left)) * 0.5
   const pan = (side: 'left' | 'right') => (
     <div
       data-fg-drop={side}
-      className="flex min-h-28 w-40 flex-wrap content-end items-end justify-center gap-0.5 rounded-b-[3rem] border-b-8 border-[#e0a312] bg-[#ffe7a8] p-2"
+      className="kz-macas-prato fg-beam"
+      style={{ transform: `translateY(${(side === 'left' ? -1 : 1) * tilt * 0.48}em)` }}
       role="group"
       aria-label={`${side === 'left' ? 'Prato da esquerda' : 'Prato da direita'}: ${play[side]} maçãs`}
     >
@@ -361,17 +367,30 @@ function BalancaClassic({ config, play, disabled, onPlay }: FaiscaGameProps<'bal
     </div>
   )
   return (
-    <div className="flex flex-col items-center gap-4">
-      <div
-        className="fg-beam relative flex items-end gap-6 pb-5"
-        style={{ transform: `rotate(${tilt}deg)` }}
-      >
-        <TravessaDaBalanca />
+    <div className="kz-balanca-macas flex w-full flex-col items-center gap-4">
+      <div className="kz-macas">
+        <svg viewBox="0 0 900 168" preserveAspectRatio="none" aria-hidden="true">
+          <path d="M450 14L520 134H380Z" fill="var(--sz-ink-muted)" />
+          <rect x="340" y="130" width="220" height="24" rx="12" fill="var(--kz-noite)" />
+          <path
+            className="fg-beam"
+            d="M208 14H692"
+            stroke="var(--sz-ink-muted)"
+            strokeWidth="22"
+            strokeLinecap="round"
+            style={{ transformOrigin: '450px 14px', transform: `rotate(${tilt * 8}deg)` }}
+          />
+          <circle cx="450" cy="14" r="19" fill="var(--kz-amarelo)" />
+        </svg>
         {pan('left')}
         {pan('right')}
       </div>
-      <PeDaBalanca />
-      <p className="flex items-center gap-2 text-lg font-bold" aria-live="polite">
+      <p
+        className={
+          config.maxMoves === undefined ? 'sr-only' : 'flex items-center gap-2 text-lg font-bold'
+        }
+        aria-live="polite"
+      >
         <Hand className="size-7 text-amber-500" aria-hidden="true" />
         <span role="img" aria-label={`${play.moves} passadas`}>
           {play.moves}

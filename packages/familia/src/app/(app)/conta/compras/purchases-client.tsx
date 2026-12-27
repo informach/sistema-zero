@@ -47,6 +47,7 @@ import {
   rotaDaAssinatura,
 } from '@/lib/compras'
 import { comebackSubscriptionId } from '@/lib/continuity'
+import { FAMILIA_ROUTES } from '@/lib/familia-routes'
 import { formatCentsStr, formatDate } from '@/lib/format'
 import { PACKAGE_LOCK_PATH } from '@/lib/package-lock'
 import {
@@ -116,7 +117,7 @@ function PaymentStatusChip({ status }: { status: string }) {
 }
 
 function SubscriptionStatusChip({ sub }: { sub: AssinaturaNaTela }) {
-  if (primeiroCicloEmConferencia(sub))
+  if (sub.status !== 'CANCELED' && primeiroCicloEmConferencia(sub))
     return <span className="sz-tag sz-tag-atencao">Pagamento em conferência</span>
   const { status } = sub
   const label = SUBSCRIPTION_STATUS_LABELS[status] ?? status
@@ -223,7 +224,7 @@ export function SubscriptionsSection({
     setAviso(null)
     try {
       // O motivo é opcional: ajuda a equipe a entender as saídas, sem travar o cancelamento.
-      await apiSend(rotaDaAssinatura(sub), 'DELETE', reason ? { reason } : undefined)
+      await apiSend(rotaDaAssinatura(sub), 'DELETE', reason ? { reason } : {})
       const texto = primeiroCicloEmConferencia(sub)
         ? 'Renovação cancelada. Consulte a primeira cobrança no histórico.'
         : 'Renovação cancelada. O acesso continua até o fim do período já pago.'
@@ -318,15 +319,22 @@ export function SubscriptionsSection({
       </div>
 
       {ativa ||
+      conferindo ||
       destaque.pause?.reminder ||
       destaque.cancelRequestedAt ||
       destaque.pendingOperation ? (
         <div className="flex flex-col gap-3 p-6 md:px-7">
           {conferindo ? (
-            <p role="status">
-              Ainda não recebemos a confirmação do primeiro pagamento. Acompanhe a cobrança no
-              histórico abaixo antes de tentar assinar de novo.
-            </p>
+            <div>
+              <p role="status">
+                {destaque.status === 'CANCELED'
+                  ? 'A renovação foi cancelada. A primeira cobrança ainda está em análise. Acompanhe o resultado no histórico abaixo.'
+                  : 'Ainda não recebemos a confirmação do primeiro pagamento. Acompanhe a cobrança no histórico abaixo antes de tentar assinar de novo.'}
+              </p>
+              <Link prefetch={false} className="sz-btn-quiet min-h-11" href={FAMILIA_ROUTES.ajuda}>
+                Preciso de ajuda com a cobrança
+              </Link>
+            </div>
           ) : null}
           <SubscriptionOperationNotice operation={destaque.pendingOperation} />
           {destaque.cancelRequestedAt && destaque.status === 'ACTIVE' ? (

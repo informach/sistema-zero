@@ -152,6 +152,7 @@ export class SceneViewport implements SceneViewportPort {
   private readonly referenceGuide = new SceneReferenceGuide()
   /** A mesa presa da Faísca: `null` = a câmera de sempre. */
   private turntable: SceneTurntableStop | null = null
+  private checkered = false
   private readonly turntableTable = new SceneTurntableTable()
   private turntableFrame: string | null = null
   /**
@@ -1273,10 +1274,15 @@ export class SceneViewport implements SceneViewportPort {
    * enquadrando a mesa com a criação. A grade e os eixos saem; entram a mesa e a bandeirinha.
    * `null` devolve a câmera de sempre.
    */
-  setTurntableStop(stop: SceneTurntableStop | null): void {
-    if (this.disposed || (stop === this.turntable && this.turntableView === null)) return
+  setTurntableStop(stop: SceneTurntableStop | null, checkered = false): void {
+    if (
+      this.disposed ||
+      (stop === this.turntable && this.checkered === checkered && this.turntableView === null)
+    )
+      return
     this.cancelGesture()
     const leaving = stop === null
+    this.checkered = checkered
     this.turntable = stop
     this.turntableView = null
     if (leaving) {
@@ -1305,7 +1311,7 @@ export class SceneViewport implements SceneViewportPort {
     const key = JSON.stringify([this.turntable, this.turntableView, table.bounds])
     if (!force && key === this.turntableFrame) return
     this.turntableFrame = key
-    this.turntableTable.update(table.half)
+    this.turntableTable.update(table.half, this.checkered)
     this.groundLabels?.setTable({ half: table.half, view: this.turntableView ?? 'mesa' })
     this.orbit?.dispose()
     if (this.turntableView) this.rig.setView(this.turntableView, table.bounds)

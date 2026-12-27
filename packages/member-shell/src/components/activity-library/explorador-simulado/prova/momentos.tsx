@@ -6,6 +6,7 @@ import {
   BotaoComFigura,
   type CorDeFuncao,
   FamiliaDaCasa,
+  Figura,
   Janela,
   Linha,
   Lista,
@@ -214,9 +215,11 @@ export function SegundaVolta({
 }>) {
   return (
     <Palco lugar="lab">
-      <Folha conversa>
-        <Zappy pose="happy" />
-        <h2 className="kz-secao">{titulo}</h2>
+      <Folha conversa className="kz-segunda-volta">
+        <Figura className="kz-segunda-volta__figura">
+          <Zappy pose="happy" />
+        </Figura>
+        <h2 className="kz-titulo">{titulo}</h2>
         <p>{frase}</p>
         <PlanoDaProva grande trechos={[{ questoes: pendentes }]} />
         {porque.length ? <Frases itens={porque} /> : null}
@@ -307,7 +310,7 @@ export function JanelaDeEntrega({
       acoes={
         <>
           <Botao papel="seguir" icone={ArrowLeft} onClick={onVoltar}>
-            Voltar para as questões
+            Voltar às questões
           </Botao>
           <Botao papel="outro" icone={Check} onClick={onEntregar}>
             Entregar assim

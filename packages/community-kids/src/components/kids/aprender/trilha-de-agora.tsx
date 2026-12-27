@@ -57,6 +57,7 @@ export function TrilhaDeAgora({ faixa, track }: { faixa: AgeBand; track: Learner
   const seguir = hrefDaTrilha(track)
   return (
     <Destaque
+      lugar="aprender"
       id="aprender-agora"
       cor="verde"
       pose={proxima ? 'happy' : 'celebrating'}
@@ -73,7 +74,14 @@ export function TrilhaDeAgora({ faixa, track }: { faixa: AgeBand; track: Learner
             {trackAction(track)}
           </Botao>
           {seguir === caminho ? null : (
-            <Botao papel="outro" icone={Route} como={Link} href={caminho} prefetch={false}>
+            <Botao
+              papel="outro"
+              grande={faixa === 'faisca'}
+              icone={Route}
+              como={Link}
+              href={caminho}
+              prefetch={false}
+            >
               Ver o caminho
             </Botao>
           )}

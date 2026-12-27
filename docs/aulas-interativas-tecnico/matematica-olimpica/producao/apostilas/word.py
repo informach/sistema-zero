@@ -21,6 +21,7 @@ from docx.oxml.ns import qn
 from docx.shared import Cm, Pt, RGBColor
 from PIL import Image, ImageDraw
 
+sys.stdout.reconfigure(encoding='utf-8')
 AQUI = Path(__file__).resolve().parent
 RAIZ = AQUI.parents[4]
 CACHE = RAIZ / '.cache/apostilas'
@@ -91,6 +92,7 @@ def conta(p, tipo, partes, tam, negrito, tinta):
 def limpo(texto):
     """As mesmas junções do PDF: o valor com o R$, o número com a unidade e a conta na mesma linha."""
     texto = re.sub(r'R\$ (?=\d)', 'R$\u00a0', texto)
+    texto = re.sub(r'(?<!\d)(\d{1,3}) (?=\d{3}(?!\d))', '\\1\u00a0', texto)
     texto = re.sub(r'(\d) (?=(?:cm|m|km|mm|g|kg|mg|mL|L|min|h)\b)', '\\1\u00a0', texto)
     return re.sub(r' ([+−×÷=]) (?=[\d(])', '\u00a0\\1\u00a0', texto)
 
@@ -287,6 +289,11 @@ class Livro:
                 for c, x, cor in zip(linha.cells, [i, a['titulo'], abre(i)], [forte, TINTA, forte]):
                     escreve(c.paragraphs[0], str(x), 11, True, cor, depois=0)
             return
+        # Com poucas aulas por página, o índice cresce para não ficar miúdo no alto da folha.
+        folga = len(d['aulas']) / len(d['indice']) < 24
+        # Todas as folhas do índice usam a mesma letra: quem decide é a mais cheia.
+        maior = max(sum(m['ate'] - m['de'] + 2 for m in modulos) for modulos in d['indice'])
+        cresce = (13.5, 6) if maior < 26 else (13, 4) if maior < 29 else (12.4, 2)
         for i, modulos in enumerate(d['indice']):
             self.titulo('O que tem em cada aula' + (' (continuação)' if i else ''), 'Heading 1', TINTA, nova=True, depois=4)
             linhas = []
@@ -295,14 +302,16 @@ class Livro:
                 linhas += [(f'{n}\t{d["aulas"][n - 1]["titulo"]}', abre(n), m['cor'][0][1:]) for n in range(m['de'], m['ate'] + 1)]
             if i == len(d['indice']) - 1:
                 linhas.append(('\tRespostas do “Sua vez”', d['respostasNa'], forte))
+            # Uma página cheia aperta a letra, para o índice não passar para a folha seguinte.
+            letra, solta = cresce if folga else (10.4, 0.6) if len(linhas) + len(modulos) / 2 < 45 else (9.8, 0.2)
             for texto, pagina, cor in linhas:
                 if pagina is None:
-                    self.texto(texto, tam=12, negrito=True, tinta=cor, antes=4, depois=1, letra='Baloo 2')
+                    self.texto(texto, tam=letra + 1.6, negrito=True, tinta=cor, antes=(10 if maior < 29 else 8) if folga else 4, depois=3 if folga else 1, letra='Baloo 2')
                     continue
-                p = self.texto(texto, tam=10.4, negrito=True, tinta=TINTA, depois=0.6)
+                p = self.texto(texto, tam=letra, negrito=True, tinta=TINTA, depois=solta)
                 p.paragraph_format.tab_stops.add_tab_stop(Cm(0.9))
                 p.paragraph_format.tab_stops.add_tab_stop(Cm(LARGURA), WD_TAB_ALIGNMENT.RIGHT, WD_TAB_LEADER.DOTS)
-                escreve(p, f'\t{pagina}', 10.4, True, cor, depois=0.6)
+                escreve(p, f'\t{pagina}', letra, True, cor, depois=solta)
 
     def frente(self, a, n, forte, clara):
         e = self.menor.get(len(self.trechos), 1)
@@ -413,10 +422,11 @@ class Livro:
             s._sectPr.append(colunas)
         colunas.set(qn('w:num'), '2')
         colunas.set(qn('w:space'), '450')
+        letra = min(11, max(10, self.tam - 1.1))
         for n, a in enumerate(self.d['aulas'], 1):
             self.titulo(f'Aula {n}', 'Heading 3', cores(n)[0], antes=5, depois=1)
             for i, v in enumerate(a['vez'], 1):
-                p = self.texto(f'**{i}.** {v["r"]}', tam=11, depois=1)
+                p = self.texto(f'**{i}.** {v["r"]}', tam=letra, depois=1)
                 p.paragraph_format.keep_together = True
                 p.paragraph_format.keep_with_next = i < len(a['vez'])
 

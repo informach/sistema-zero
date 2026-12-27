@@ -59,11 +59,13 @@ export function useTrazerUmJogo({
   crianca,
   quemPode,
   aoChegar,
+  fotoDoJogo,
   aoAbrir,
 }: {
   crianca: boolean
   quemPode: QuemPodeTrazer
   aoChegar: (id: string) => void
+  fotoDoJogo?: (id: string) => ReactNode
   aoAbrir: (id: string) => void
 }): { trazer: () => void; janelas: ReactNode } {
   const t = useSharedT()
@@ -130,6 +132,8 @@ export function useTrazerUmJogo({
         {resultado && 'projectId' in resultado ? (
           <JanelaDoZappy
             titulo="O jogo chegou!"
+            foto={fotoDoJogo?.(resultado.projectId)}
+            somenteFoto
             frase={`Ele está nos seus jogos.${resultado.warnings.length ? ' Veja o que ficou de fora:' : ''}`}
             jeito="happy"
             onFechar={() => setResultado(null)}

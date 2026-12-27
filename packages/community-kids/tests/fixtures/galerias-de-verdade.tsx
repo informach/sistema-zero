@@ -33,8 +33,10 @@ import { findTemplate, type PintaTemplateId } from '../../../pinta/src/templates
 import { montarModeloDaCenaViva } from '../../../pinta/src/templates/cenaViva'
 import '../../../pinta/src/styles/pinta.css'
 import { creatorPedagogicalPresentation } from '@sistemazero/core/creator-tools'
+import { studioPresentationForTier } from '../../../member-shell/src/lib/studio-presentation'
 import { createEmptyProject } from '../../../studio/src/core/project'
 import { ProjectList } from '../../../studio/src/projects/ProjectList'
+import { pythonEnvironmentFixture } from '../../../studio/src/state/fixtures/pythonEnvironment'
 import { persistProject, setStorageNamespace } from '../../../studio/src/state/persistence'
 import { StudioHostChromeProvider } from '../../../studio/src/studio/host-chrome'
 
@@ -183,6 +185,7 @@ async function estudio(cena: string, faixa: AgeBand): Promise<ReactNode> {
     'Festa dos peixes',
     'Pulo do sapo',
     'Corre, robô!',
+    ...(cena === 'muitos' ? Array.from({ length: 14 }, (_, i) => `Ilha ${i + 1}`) : []),
     'Jogo velho',
   ]
   const ids = nomes.map((_, i) => `01J0000000000000000000GA${String(i).padStart(2, '0')}`)
@@ -197,6 +200,21 @@ async function estudio(cena: string, faixa: AgeBand): Promise<ReactNode> {
           updatedAt: AGORA - (i + 1) * DIA,
         })
     }
+  // Conta de teste com as conquistas de cada prancha e sem abrir o interpretador.
+  const comCodigo = ['arquiteto', 'visionario', 'realizador'].includes(faixa)
+  const allowedExtensions = [
+    'cena-viva',
+    'jogo-de-treino',
+    'game-2d',
+    ...(faixa === 'construtor' ? [] : ['game-3d', 'world-3d']),
+    ...(comCodigo ? ['game-2d-advanced', 'game-3d-advanced'] : []),
+  ]
+  const python = comCodigo ? await pythonEnvironmentFixture('classic') : null
+  const contexto = python && {
+    catalog: python.environment.catalog,
+    runtime: python.project.runtime,
+    releaseStatus: 'active' as const,
+  }
   const ultimo = ids[ids.length - 1]
   return (
     <StudioHostChromeProvider value={chrome}>
@@ -209,7 +227,27 @@ async function estudio(cena: string, faixa: AgeBand): Promise<ReactNode> {
                 cenaVivaCreation: faixa,
                 allowedExtensions: ['cena-viva', 'game-2d', 'game-3d'],
               }
-            : {})}
+            : {
+                allowedExtensions,
+                extensionPresentation: studioPresentationForTier({
+                  allowedExtensions,
+                  presentationPolicy: { band: faixa, catalog: 'earned' },
+                }),
+                professional: comCodigo,
+                pythonCreation: contexto
+                  ? {
+                      environments: [
+                        {
+                          kind: 'classic' as const,
+                          key: contexto.runtime.manifestSha256,
+                          label: 'Python',
+                          context: contexto,
+                        },
+                      ],
+                      prepare: async () => contexto,
+                    }
+                  : undefined,
+              })}
           gameMarks={marcasDeMentira(cena === 'vazia' || !ultimo ? [] : [ultimo])}
         />
       </div>
@@ -393,6 +431,22 @@ function pensa(cena: string, faixa: AgeBand): ReactNode {
       },
     ]),
   )
+  const atual = quadros.get(uuid(1))
+  const versoes =
+    atual && cena === 'dentro'
+      ? [12, 11, 10, 9].map((revision, i) => {
+          const nodes = atual.document.nodes.slice(0, Math.max(1, atual.document.nodes.length - i))
+          const ids = new Set(nodes.map((n) => n.id))
+          const links = atual.document.links.filter((l) => ids.has(l.from) && ids.has(l.to))
+          return {
+            ...atual,
+            revision,
+            updatedAt: new Date(AGORA - (i + 1) * DIA).toISOString(),
+            document: { ...atual.document, nodes, links },
+          }
+        })
+      : []
+  if (atual && versoes.length) atual.revision = 13
   const plano = (n: number, name: string, feitas: number, amigos: number) => ({
     project: {
       id: uuid(100 + n),
@@ -427,6 +481,22 @@ function pensa(cena: string, faixa: AgeBand): ReactNode {
           })),
         )
       }
+      if (atual && path === `/boards/${atual.id}/versions`) {
+        return responder(
+          versoes.map(({ id, revision, updatedAt, document }) => ({
+            id,
+            revision,
+            updatedAt,
+            title: document.title,
+            nodeCount: document.nodes.length,
+            linkCount: document.links.length,
+          })),
+        )
+      }
+      const versao = versoes.find(
+        ({ id, revision }) => path === `/boards/${id}/versions/${revision}`,
+      )
+      if (versao) return responder(versao)
       if (path.startsWith('/boards/')) {
         const id = path.slice(8)
         if (init?.method === 'PUT') {

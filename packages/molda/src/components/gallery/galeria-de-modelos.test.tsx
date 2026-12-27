@@ -77,6 +77,20 @@ describe('começar', () => {
     expect(criado?.kind === 'sky' ? criado.params.preset : null).toBe('noite')
   })
 
+  test('a grade inteira fica visível e o botão indica o tamanho da textura', async () => {
+    await galeria([], { faixa: 'inventor' })
+    clicar(/^Novo projeto/)
+    fireEvent.click(within(await janela()).getByRole('button', { name: /^Textura/ }))
+    naJanela(await janela(), 'Continuar')
+    const tamanhos = within(await janela())
+    const media = tamanhos.getByRole('button', { name: '32 × 32', pressed: true })
+    expect(media.querySelector('.kz-ladrilho')).toBeNull()
+    const grande = tamanhos.getByRole('button', { name: '64 × 64' })
+    fireEvent.click(grande)
+    expect(media.getAttribute('aria-pressed')).toBe('false')
+    expect(grande.getAttribute('aria-pressed')).toBe('true')
+  })
+
   test('nome que não vale não cria', async () => {
     const persistence = await galeria([])
     clicar(/^Criar novo/)

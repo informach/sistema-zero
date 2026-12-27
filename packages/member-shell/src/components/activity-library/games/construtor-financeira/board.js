@@ -30,14 +30,16 @@ import {
   paraOAdulto,
   testesGuardados,
 } from '../moldura-das-financas/diario'
-import { palcoDoQuadro, telaDoQuadro } from '../moldura-das-financas/quadro'
+import { graficoDeJuros } from '../moldura-das-financas/juros'
+import { escolhasDaRodada, palcoDoQuadro, telaDoQuadro } from '../moldura-das-financas/quadro'
+import { caixaDosRecibos, quadroDeValores } from '../moldura-das-financas/recibos'
 import { abrirTela } from '../moldura-das-financas/tela'
 import images from '../vila/art.json'
 import IC from '../vila/icons.json'
 import { arquitetoStyles, mountArquiteto } from './arquiteto'
 import { mountInvestigation } from './arquiteto-intermediario'
 import { advancedBoard, advancedModel, advancedStyles } from './avancado'
-import { nomeDoDiario, ondeFica } from './edicoes'
+import { cenaDaParada, nomeDoDiario, ondeFica } from './edicoes'
 import { feito } from './feito'
 import { chaveDoCaderno } from './guardado'
 import {
@@ -911,6 +913,30 @@ export function mountFinance(element, host) {
   }
   // A segunda pergunta tem o caso à vista: o enunciado e o que a criança montou.
   function evidence() {
+    if (!field && n === 4 && r === 2 && phase === 'why') {
+      const resumo = (nomes, valores, rotulo) =>
+        quadroDeValores('O que você montou', nomes, valores, rotulo) +
+        '<p>' +
+        escapeText(m.q) +
+        '</p>'
+      if ((host.tier ?? 'basico') === 'basico' && m.kind === 'ledger') {
+        const marcados = m.visual.arr.filter((_, i) => S[i])
+        return resumo(
+          marcados.map((item) => item[1]),
+          marcados.map((item) => item[0]),
+          'Caixa de hoje',
+        )
+      }
+      if (host.tier === 'inventor' && m.kind === 'compare') {
+        const [caixa, livre] = m.visual.rows.map((row, i) => row[3][S[i]])
+        if (Number.isFinite(caixa) && Number.isFinite(livre))
+          return resumo(
+            ['Caixa de abril', 'Vence em maio'],
+            [caixa, livre - caixa],
+            'Depois de reservar',
+          )
+      }
+    }
     const linha = (t) => '<b>' + ico('Check') + t + '</b>'
     if (advanced) {
       const facts = m.evidence
@@ -950,7 +976,22 @@ export function mountFinance(element, host) {
   // Rodada de duas perguntas: a feita vira a linha com ✓ e a de agora fica logo abaixo, até o fim.
   const segunda = () =>
     !!m.proof && !exploring && (phase === 'why' || (phase === 'win' && reason >= 0))
-  const pergunta = () => (segunda() ? m.ask : m.q)
+  // Os recibos da biblioteca usam os mesmos índices da montagem e os valores da rodada.
+  const temCaixa = () =>
+    !field &&
+    n === 4 &&
+    (host.tier === 'inventor' || (host.tier ?? 'basico') === 'basico') &&
+    m.kind === 'ledger' &&
+    phase === 'work'
+  const pergunta = () => {
+    if (segunda()) return m.ask
+    if (temCaixa() && !demo) {
+      if (!inventor && r === 2)
+        return 'O caixa começou zerado hoje. Registre só os movimentos de hoje. Toque nos recibos.'
+      return m.q + ' ' + m.goal
+    }
+    return m.q
+  }
   const recado = () => (phase === 'win' && segunda() ? m.proof[reason] : msg)
   const RECADOS = { ok: 'certa', warn: 'quase', hinting: 'dica' }
   const reais = (t) => escapeText(t).replaceAll('R$ ', 'R$\u00a0')
@@ -986,6 +1027,7 @@ export function mountFinance(element, host) {
     extra +
     '</div>'
   function lado(extra) {
+    if (!field && phase === 'why') return escolhasDaRodada(m.ask, reasons(), reason)
     const wonNow = phase === 'win'
     return phase === 'why'
       ? `<div class="choices" role="group" aria-label="${escapeText(m.ask).replaceAll('"', '&quot;')}">${reasons()
@@ -1016,6 +1058,30 @@ export function mountFinance(element, host) {
     const ganhou = phase === 'win',
       segundaPergunta = phase === 'why',
       aviso = recado()
+    const juros =
+      n === 10 &&
+      r === 0 &&
+      host.tier === 'inventor' &&
+      m.kind === 'growth' &&
+      !demo &&
+      phase === 'work'
+    if (juros) {
+      const { a, prev, opts, tax } = m.visual
+      const base = opts[S[0]]
+      const opcoes = opts
+        .map((valor, i) => btn('set:0:' + i, cash(valor), bg(S[0] === i), pr(S[0] === i)))
+        .join('')
+      board = graficoDeJuros([a, prev], 1, cash)
+      extra =
+        `<h2>Qual é a base do mês 2?</h2><div class="choices">${opcoes}</div>` +
+        (base === undefined
+          ? ''
+          : `<div class="leituraJuros"><div>${tax}% de ${cash(base)}<strong>${cash((tax * base) / 100)}</strong></div></div>`) +
+        '<p>Teste outra base e compare o ganho.</p>'
+    }
+    const caixa = temCaixa()
+      ? caixaDosRecibos(m.visual.arr, S, inventor && r === 0 ? 'Caixa de março' : 'Caixa de hoje')
+      : null
     quadro.pintar(
       telaDoQuadro({
         parte: partes.filter((inicio) => inicio <= n).length - 1,
@@ -1023,7 +1089,9 @@ export function mountFinance(element, host) {
         crianca: true,
         caderno: inventor ? 'diario' : intermediate ? 'caderno' : undefined,
         rodada: r,
-        nomesDasRodadas: levels,
+        ...cenaDaParada(host.tier, n, levels),
+        ...(m.kind === 'link' ? { lugar: inventor ? 'praca' : 'sala' } : {}),
+        ...(n === 10 && r === 0 && m.kind === 'growth' ? { lugar: 'lab' } : {}),
         estrelas: range3.map((i) => won(n, i)),
         exemplo: demo && {
           passo: stage + 1,
@@ -1044,19 +1112,31 @@ export function mountFinance(element, host) {
         fim: festa && { temProxima: n < games.length && !host.noNext, proxima: 'Próxima parada' },
       }),
       palcoDoQuadro({
+        pares:
+          !demo && phase === 'work' && m.kind === 'link'
+            ? { fichas: m.ids, destinos: S }
+            : undefined,
         fase: phase,
         parado: !segundaPergunta && (ganhou || demo),
-        mesa: mesa(board),
-        rotulo: demo
-          ? 'Exemplo'
-          : exploring
-            ? 'Teste livre'
-            : ganhou
-              ? 'Estrela conquistada'
-              : segundaPergunta
-                ? 'Segunda pergunta'
-                : levels[r],
-        lado: demo ? '<h2>' + m.goal + '</h2>' + noExemplo(extra) : lado(extra),
+        mesa: caixa?.mesa ?? mesa(board),
+        rotulo: juros
+          ? ''
+          : demo
+            ? 'Exemplo'
+            : exploring
+              ? 'Teste livre'
+              : ganhou
+                ? 'Estrela conquistada'
+                : segundaPergunta
+                  ? n === 4 && r === 2 && (!intermediate || host.tier === 'inventor')
+                    ? 'O que muda?'
+                    : 'Segunda pergunta'
+                  : levels[r],
+        lado: demo
+          ? '<h2>' + m.goal + '</h2>' + noExemplo(extra)
+          : juros
+            ? extra
+            : (caixa?.lado ?? lado(extra)),
       }),
     )
   }

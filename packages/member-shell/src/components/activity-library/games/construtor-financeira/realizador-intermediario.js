@@ -255,7 +255,7 @@ export function mountStudy({
         '</div></details>'
       : ''
     vOpen(
-      advanced ? 'project revisionRA' : 'project',
+      advanced ? 'project revisionRA listaMapa' : 'project listaMapa',
       'Revisão de 20 questões',
       head +
         '<p>A revisão não altera as estrelas do mapa.</p>' +
@@ -697,7 +697,7 @@ export function mountStudy({
     else if (a === 'practiceRI') practiceRI(i, j)
     else if (a === 'resetRI')
       vOpen(
-        'project',
+        'project confirmacaoMapa',
         'Refazer revisão',
         `<h2 tabindex="-1">Refazer as 20 questões?</h2><p>O mapa, as respostas por tema, o projeto e o ${DIARIO} continuam salvos.</p><div class="vFoot">` +
           btn('reviewRI', 'Cancelar') +
@@ -711,11 +711,11 @@ export function mountStudy({
       reviewHome()
     } else if (a === 'clearRI')
       vOpen(
-        'project',
+        'project confirmacaoMapa',
         'Limpar dados locais',
         `<h2 tabindex="-1">Limpar os dados desta aba?</h2><p>Serão removidos o projeto, a prática, a revisão e as anotações locais do ${advanced ? 'avançado' : 'intermediário'}. As estrelas e as tentativas da plataforma continuam salvas.</p><div class="vFoot">` +
-          btn('notesVI', 'Cancelar') +
-          btn('confirmClear', 'Limpar dados locais', 'primary') +
+          btn('notesVI', 'Continuar com meus registros', 'primary') +
+          btn('confirmClear', 'Apagar dados') +
           '</div>',
       )
     else if (a === 'confirmClear') {
@@ -745,7 +745,7 @@ export function mountStudy({
       '</div>'
     if (i === -1)
       return vOpen(
-        'project',
+        'project painelMapa',
         'Por objetivo',
         head +
           '<p>Escolha uma situação para ver quatro atividades relacionadas. Você pode parar e retomar quando quiser.</p><div class="vGrid">' +
@@ -784,7 +784,7 @@ export function mountStudy({
           ? current().n
           : ids.find((j) => count(j) < 3) || ids[0]
     vOpen(
-      'project',
+      'project painelMapa',
       s,
       head +
         '<h3>' +

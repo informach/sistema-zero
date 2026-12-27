@@ -30,6 +30,7 @@ import type {
   SceneViewportPort,
 } from '../../../../viewport/sceneViewportTypes'
 import { SCENE_TURNTABLE_STOPS, type SceneTurntableStop } from '../../../../viewport/viewportCamera'
+import { Sem3D } from '../Sem3D'
 import type { FaixaDaOficina } from '../TelaDoMolda'
 import { useSceneViewport } from '../useSceneViewport'
 import type { useSceneWorkshop } from '../useSceneWorkshop'
@@ -147,9 +148,9 @@ export function FaiscaSceneStage({
   }, [viewport, inventor, quad])
   useEffect(() => {
     // A parada liga a mesa presa; a vista reta olha a mesma mesa (a ordem importa: primeiro a mesa).
-    if (view === 'mesa') viewport?.setTurntableStop?.(stop)
+    if (view === 'mesa') viewport?.setTurntableStop?.(stop, band !== 'faisca')
     else viewport?.setView(view)
-  }, [viewport, stop, view])
+  }, [viewport, stop, view, band])
   useEffect(() => {
     // Só quem pede (o Visionário) troca a projeção; as outras faixas seguem ortográficas.
     if (projection) viewport?.setProjection?.(projection)
@@ -184,9 +185,11 @@ export function FaiscaSceneStage({
         </p>
       )}
       {(stage.error || stage.lost) && (
-        <p role="alert" className="mld-fx-stage__status">
-          {stage.error ?? COPY.scene.lost3d}
-        </p>
+        <Sem3D inicial={!!stage.error && !stage.viewport && !stage.lost}>
+          <p role="alert" className="mld-fx-stage__status">
+            {stage.error ?? COPY.scene.lost3d}
+          </p>
+        </Sem3D>
       )}
       {construtor ? null : layers}
     </div>
