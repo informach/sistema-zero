@@ -2,6 +2,7 @@ import { randomUUID } from 'node:crypto'
 import { createEndpoint, createRouter, matchMaker, Server } from '@colyseus/core'
 import { PROFILE_REVOCATION_PATH } from '@sistemazero/core/multiplayer/profile-revocation'
 import { PUBLICATION_WITHDRAWAL_PATH } from '@sistemazero/core/multiplayer/publication-withdrawal'
+import type { RoomCloseReason } from '@sistemazero/core/multiplayer/room-close-reasons'
 import { SUBJECT_PURGE_PATH } from '@sistemazero/core/multiplayer/subject-purge'
 import { AUTHORITATIVE_ROOM_NAME } from '@sistemazero/multiplayer-client/room-protocol'
 import { z } from 'zod'
@@ -118,7 +119,7 @@ export class RoomGateway {
   }
 
   /** Encerra a sala aberta neste processo (o banco já fechou ou está fechando). */
-  async shutdown(roomId: string, reason: string): Promise<void> {
+  async shutdown(roomId: string, reason: RoomCloseReason): Promise<void> {
     const room = await this.#find(roomId.toLowerCase())
     if (!room) return
     await matchMaker.remoteRoomCall(room.roomId, 'shutdown', [reason]).catch(() => undefined)

@@ -289,6 +289,11 @@ Serviço de salas das partidas (porta 3019). Visão geral e deploy no [README](R
   o erro do Colyseus só codifica número. O bilhete e a prova usam o relógio de parede (o da borda);
   o lugar segue o relógio da sala. Os testes da sala falando direto com o serviço assinam a prova
   como a borda (`gatewayProofHeaders` em `tests/helpers/rooms-app.ts`).
+- **Motivo de encerramento (MP-63).** Todo fechamento é tipado por `RoomCloseReason`
+  (`@sistemazero/core/multiplayer/room-close-reasons`): motivo novo entra na lista do Core e ganha
+  linha no índice de `docs/operacao/multiplayer/incidentes.md` (o que a operação faz e o texto que
+  a pessoa já vê), senão `tests/unit/runbooks.test.ts` reprova. O mesmo vale para código de erro,
+  motivo de aviso, de recusa e código de fechamento do socket.
 - **Códigos de fechamento** moram em `@sistemazero/multiplayer-client/room-protocol` (41xx da sala,
   4429/4503 da borda): 4000-4010 são do Colyseus e o SDK reage a eles.
 

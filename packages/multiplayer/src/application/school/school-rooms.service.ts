@@ -1,4 +1,5 @@
 import { randomUUID } from 'node:crypto'
+import type { RoomCloseReason } from '@sistemazero/core/multiplayer/room-close-reasons'
 import {
   SCHOOL_CLASS_ROOMS_MAX,
   SCHOOL_ROOM_LOG_MAX,
@@ -41,9 +42,9 @@ type Room = typeof rooms.$inferSelect
 type Seat = typeof roomParticipants.$inferSelect
 
 /** A escola encerrou a sala pela aba "Salas de jogo" (`rooms.close_reason`). */
-export const SCHOOL_CLOSE_REASON = 'school-closed'
+export const SCHOOL_CLOSE_REASON = 'school-closed' satisfies RoomCloseReason
 /** O combinado "Os alunos jogam juntos online" desligado encerrou a sala. */
-export const SCHOOL_SWITCH_OFF_REASON = 'school-switched-off'
+export const SCHOOL_SWITCH_OFF_REASON = 'school-switched-off' satisfies RoomCloseReason
 const CLOSED_BY_SCHOOL: readonly string[] = [SCHOOL_CLOSE_REASON, SCHOOL_SWITCH_OFF_REASON]
 /** Salas que ainda contam: tudo que não fechou (a reservada só enquanto a posse vale). */
 const NOT_CLOSED = ['reserved', 'lobby', 'running', 'recovering', 'draining'] as const

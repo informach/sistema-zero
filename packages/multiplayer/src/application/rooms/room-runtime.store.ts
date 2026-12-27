@@ -1,5 +1,6 @@
 import { MULTIPLAYER_LIMITS_V1, type MultiplayerManifest } from '@sistemazero/core/multiplayer'
 import { TEAM_PREVIEW_HOSTING_POLICY_VERSION } from '@sistemazero/core/multiplayer/hosting-decision'
+import type { RoomCloseReason } from '@sistemazero/core/multiplayer/room-close-reasons'
 import type { RoomOrigin } from '@sistemazero/core/multiplayer/room-origin'
 import type { SchoolRoomScope } from '@sistemazero/core/multiplayer/school-rooms'
 import { and, asc, desc, eq, gt, inArray, isNull, ne, or } from 'drizzle-orm'
@@ -699,7 +700,7 @@ export class RoomRuntimeStore implements JournalStore {
   }
 
   /** A retomada não reproduziu a partida: a sala fecha com o motivo (terminal). */
-  failRecovery(roomId: string, generation: number, reason: string): Promise<boolean> {
+  failRecovery(roomId: string, generation: number, reason: RoomCloseReason): Promise<boolean> {
     return this.inRoom(roomId, async (context, room) => {
       if (
         room.status === 'closed' ||
@@ -945,7 +946,7 @@ export class RoomRuntimeStore implements JournalStore {
   }
 
   /** O fim da sala por este processo: todos saem, slot e vaga de anfitrião voltam. */
-  close(roomId: string, generation: number, reason: string): Promise<boolean> {
+  close(roomId: string, generation: number, reason: RoomCloseReason): Promise<boolean> {
     return this.inRoom(roomId, async (context, room) => {
       if (room.status === 'closed') return false
       if (room.generation !== generation || room.processId !== this.deps.processId) return false

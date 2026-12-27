@@ -1,3 +1,4 @@
+import type { RoomCloseReason } from '@sistemazero/core/multiplayer/room-close-reasons'
 import type { TrustedNodeRoute } from '../../infrastructure/presence/node-registry'
 
 /** Uma sala aberta neste processo, como a drenagem precisa. */
@@ -65,7 +66,7 @@ export interface DrainNodeDeps {
     room: DrainingRoom,
   ): Promise<{ status: 'restored' | 'closed'; generation: number }>
   /** Encerra a sala neste processo (no banco também): slot e vaga voltam. */
-  close(roomId: string, reason: string): Promise<void>
+  close(roomId: string, reason: RoomCloseReason): Promise<void>
   /** Versões do diário e do checkpoint deste processo: o par tem de ler as mesmas. */
   formats: { checkpoint: number; journal: number }
   /** Quanto as salas sem durabilidade podem seguir até acabar. */

@@ -137,7 +137,7 @@ O estado abaixo acompanha a implementação autorizada em 29/11/2026. Dependênc
 | MP-60 | CI e controller | 01,53,56-59 | [ ] |
 | MP-61 | Ensaio da migração | 28,55,59,60 | [ ] |
 | MP-62 | Rollout/rollback | 57-61 | [ ] |
-| MP-63 | Suporte e manutenção | 48,52,54,55,62 | [ ] |
+| MP-63 | Suporte e manutenção | 48,52,54,55,62 | [ ] [Recibo](../../../qa/multiplayer/MP-63-RUNBOOKS-20261227.md): runbooks em `docs/operacao/multiplayer/` (incidentes, suporte, rotação de chaves, atualizações e exclusão), índice de todos os motivos do Core conferido por teste e simulação de incidente e rotação com a sala jogando no CI; falta a repetição no ambiente da abertura (MP-62) |
 | MP-64 | Aceite completo | 01-63 | [ ] |
 
 A implementação de infraestrutura de teste começa nos MPs iniciais; MP-59 registra configuração de deploy, não bloqueia testar com serviços locais. MP-58 mede a configuração escolhida e MP-59 usa a capacidade certificada antes de abertura, sem dependência circular de construção de código. MP-60 pode ser implementado antes, mas só recebe aceite com as provas reais que integra.

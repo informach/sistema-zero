@@ -14,6 +14,30 @@ Este arquivo apresenta o funcionamento completo do produto. Os detalhes compleme
 - [Pesquisa, custos, riscos e sequência de entrega](pesquisa-custos-e-entrega.md).
 - [Plano técnico de implementação da versão completa](../../superpowers/plans/2026-11-29-multiplayer-completo.md), com contratos, 64 tarefas, matriz dos dez motores, exportação nativa, recuperação e aceite integrado. O plano cobre também os itens antes descritos como expansão, sem reduzir a entrega ao piloto.
 
+## Situação da entrega em 27/12/2026: implementado e proposto
+
+Este documento continua sendo a proposta do produto. O que já está implementado tem recibo em
+`docs/qa/multiplayer/` e caixa marcada na [matriz de cobertura](../../superpowers/plans/2026-11-29-multiplayer-completo/09-matriz-de-cobertura.md),
+que é a fonte da situação de cada tarefa. O Multiplayer roda só no staging, para a equipe; a
+abertura para as famílias e a produção dependem da MP-62 (parada por decisão da direção do
+produto). Tudo o que não aparece como implementado abaixo segue como proposta.
+
+| Parte | Situação | Recibo |
+| --- | --- | --- |
+| Kernel 2D e 3D, regras, previsão e compilador (MP-01 a MP-08) | Implementado | [MP-01](../../qa/multiplayer/MP-01.md) a [MP-08](../../qa/multiplayer/MP-08.md) |
+| Direitos, autoria, prazo, Família e Escola separadas, convidados (MP-09 a 11, 14, 15) | Implementado no staging | [Passo 2](../../qa/multiplayer/PASSO2-DIREITOS-ACEITE-20261224.md) |
+| Benefícios por oferta e ciclo financeiro V2 (MP-12, 13) | Parcial: depende de decisões da direção do produto | [Passo 2](../../qa/multiplayer/PASSO2-DIREITOS-ACEITE-20261224.md) |
+| Salas, vagas, sala autoritativa, convites, borda WSS, retomada, várias réplicas e revogações (MP-17 a 21, 23 a 25) | Implementado e provado no staging | [Passo 1](../../qa/multiplayer/PASSO1-RESTO-20261224.md), [prova real da MP-24](../../qa/multiplayer/MP-24-PROVA-REAL-20261227.md) |
+| Regra de hospedagem, revisões retidas e players (MP-26 a 28) | Implementado | [MP-26](../../qa/multiplayer/MP-26-autorizacao-comum-20261224.md), [MP-27](../../qa/multiplayer/MP-27-revisao-retida-20261224.md), [MP-28](../../qa/multiplayer/MP-28-regra-de-hospedagem-20261224.md) |
+| Blocos em JavaScript (MP-29) | Implementado | [MP-29](../../qa/multiplayer/MP-29.md) |
+| Python, formato e os dez motores (MP-22, 30, 31, 34 a 44) | Parcial: simulador de quatro pessoas e harness comum implementados (MP-32, 33); aceite de cada motor em aberto | [Passo 3](../../qa/multiplayer/PASSO3-MOTORES-ACEITE-20261224.md), [Passo 3 Python](../../qa/multiplayer/PASSO3-PYTHON-20261224.md) |
+| Telas da criança, convidado, Família e Admin (MP-45 a 48) | Implementado no staging, atrás de `MULTIPLAYER_FAMILY_CONTROLS` desligada; aceite em aberto | [MP-45](../../qa/multiplayer/MP-45-sala-nas-telas-kids-e-adulto-20261224.md), [MP-47](../../qa/multiplayer/MP-47-salas-da-crianca-no-familia-20261223.md), [MP-48](../../qa/multiplayer/MP-48-admin-multiplayer-20261223.md) |
+| Pacote local, exportação web, exemplos e Zappy (MP-49 a 52) | Parcial | [MP-49](../../qa/multiplayer/MP-49-PACOTE-LOCAL-20261224.md), [MP-52](../../qa/multiplayer/MP-52-ZAPPY-20261224.md) |
+| Artefatos verificáveis, privacidade e aparelhos reais (MP-53, 55, 57) | Implementado | [MP-53](../../qa/multiplayer/MP-53-ARTEFATOS-20261224.md), [MP-55](../../qa/multiplayer/MP-55-SEGURANCA-20261224.md), [MP-57](../../qa/multiplayer/MP-57-PARTE2-20261226.md) |
+| Capacidade, integração e carga (MP-54, 56, 58) | Parcial: certidão de capacidade e repetição no ambiente da abertura | [MP-54](../../qa/multiplayer/MP-54-CAPACIDADE-20261224.md), [MP-58](../../qa/multiplayer/MP-58-CARGA-20261224.md) |
+| Runbooks de incidentes, suporte, rotação de chaves, atualizações e exclusão (MP-63) | Documentos e teste de integridade feitos; a repetição no ambiente da abertura fica para a MP-62 | [MP-63](../../qa/multiplayer/MP-63-RUNBOOKS-20261227.md) e [`docs/operacao/multiplayer/`](../../operacao/multiplayer/incidentes.md) |
+| Infraestrutura, CI, migração, rollout e aceite final (MP-59 a 62, 64) | Não concluído (MP-59 e 60 em andamento; MP-62 parada) | |
+
 ## 1. Decisões consolidadas da conversa
 
 | Tema | Decisão |
