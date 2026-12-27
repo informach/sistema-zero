@@ -23,6 +23,7 @@ import {
   Image,
   Lightbulb,
   Palette,
+  Play,
   Route,
   Share2,
   Sparkles,
@@ -35,6 +36,7 @@ import { KidsBand } from './kids-band'
 import { AltoDaPagina } from './moldura/alto-da-pagina'
 import { ChamarAdulto } from './moldura/chamar-adulto'
 import { useFaixa } from './moldura/faixa'
+import { PortaDaGaleria } from './moldura/porta-da-galeria'
 import { VerComAdulto } from './moldura/ver-com-adulto'
 import { voltarPara } from './nav'
 
@@ -292,7 +294,25 @@ export function FerramentaDeOutraFaixa({
  */
 export function EstudioSemBlocos() {
   const faixa = useFaixa()
-  const crianca = faixa === 'faisca' || faixa === 'explorador'
+  if (faixa === 'faisca') {
+    const titulo = 'Faça a primeira aula e ganhe blocos!'
+    return (
+      <PortaDaGaleria ferramenta="estudio">
+        <Recado
+          daPagina
+          titulo={titulo}
+          ouvir={[titulo]}
+          figura={<Arte de="c-sinos" />}
+          acoes={
+            <Botao como={Link} grande papel="seguir" icone={Play} href="/trilhas" prefetch={false}>
+              Ir para a aula
+            </Botao>
+          }
+        />
+      </PortaDaGaleria>
+    )
+  }
+  const crianca = faixa === 'explorador'
   const titulo = crianca
     ? 'Os blocos do Estúdio chegam nos cursos'
     : 'Suas ferramentas vêm dos cursos'
@@ -300,7 +320,7 @@ export function EstudioSemBlocos() {
     ? 'Termine um curso e mostre o seu jogo para ganhar os primeiros.'
     : 'Termine um curso e ponha o projeto no Mural para ganhar as primeiras. Nas aulas, você continua usando o Estúdio normalmente.'
   return (
-    <Pagina nome="Estúdio" frase={`${titulo}.`}>
+    <PortaDaGaleria ferramenta="estudio">
       <Recado
         daPagina
         pose="happy"
@@ -323,6 +343,6 @@ export function EstudioSemBlocos() {
       >
         {texto}
       </Recado>
-    </Pagina>
+    </PortaDaGaleria>
   )
 }

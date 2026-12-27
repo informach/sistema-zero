@@ -8360,6 +8360,90 @@
     cursor: default;
   }
 
+  /* A unidade é uma maçã. Os pratos ficam sobre as extremidades da haste (210 e 690 de 900).
+     Em pé aproximamos os pratos e reduzimos a quantidade de maçãs por fileira. */
+  .kz-balanca-macas {
+    container-type: inline-size;
+  }
+  .kz-macas {
+    position: relative;
+    padding-top: 3.25em;
+    width: 12.857em;
+    font-size: clamp(44px, 7.77cqi, 67px / var(--fg-escala, 1));
+    min-width: 8.1em;
+    max-width: 100%;
+  }
+  .kz-macas:has(button:nth-child(7)) {
+    padding-top: 4.25em;
+  }
+  .kz-macas:has(button:nth-child(10)) {
+    padding-top: 5.25em;
+  }
+  @media (width < 25rem) {
+    .kz-balanca-macas .kz-macas {
+      min-width: 5.9em;
+      font-size: calc(2.75rem / var(--fg-escala, 1));
+      padding-top: 3.25em;
+    }
+    .kz-balanca-macas .kz-macas:has(button:nth-child(5)) {
+      padding-top: 4.25em;
+    }
+    .kz-balanca-macas .kz-macas:has(button:nth-child(7)) {
+      padding-top: 5.25em;
+    }
+    .kz-balanca-macas .kz-macas:has(button:nth-child(9)) {
+      padding-top: 6.25em;
+    }
+    .kz-balanca-macas .kz-macas-prato {
+      width: 2.65em;
+    }
+  }
+  .kz-macas > svg {
+    display: block;
+    height: 2.4em;
+    width: 100%;
+    overflow: visible;
+  }
+  .kz-macas-prato {
+    display: flex;
+    flex-wrap: wrap;
+    align-content: flex-end;
+    justify-content: center;
+    gap: 0.03em;
+    position: absolute;
+    bottom: 2.8em;
+    width: 3.72em;
+    min-height: 2.1em;
+    padding-inline: 0.12em;
+    padding-bottom: 0.06em;
+    border: 0.07em solid var(--sz-line);
+    border-bottom: 0.13em solid var(--kz-azul);
+    border-radius: 0 0 0.75em 0.75em;
+    background: var(--sz-card);
+  }
+  .kz-macas-prato::after {
+    position: absolute;
+    top: calc(100% + 0.13em);
+    width: 0.26em;
+    height: 0.5em;
+    background: var(--sz-ink-muted);
+    content: "";
+  }
+  .kz-macas-prato[data-fg-drop="left"] {
+    left: 23.33%;
+    translate: -50% 0;
+  }
+  .kz-macas-prato[data-fg-drop="right"] {
+    right: 23.33%;
+    translate: 50% 0;
+  }
+  .kz-macas-prato > button,
+  .kz-macas-prato > button > svg {
+    width: 1em;
+    height: 1em;
+    font-size: inherit;
+  }
+
   .kz-palco {
     position: relative;
     display: flex;

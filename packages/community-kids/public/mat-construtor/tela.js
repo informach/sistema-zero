@@ -167,7 +167,17 @@ function peDoJogo() {
                 },
               ]
             : []),
-          ...(tela.acao ? [{ ...tela.acao, liga: { id: 'check', onclick: 'verify()' } }] : []),
+          ...(tela.resposta?.rever
+            ? [
+                {
+                  nome: 'Tentar de novo',
+                  papel: 'denovo',
+                  liga: { id: 'check', onclick: 'reverResposta()' },
+                },
+              ]
+            : tela.acao
+              ? [{ ...tela.acao, liga: { id: 'check', onclick: 'verify()' } }]
+              : []),
         ],
   }
 }
@@ -347,6 +357,17 @@ function msg(texto, como = 0) {
       : { tipo: como === true || como === 2 ? 'certa' : 'quase', texto }
   pintar()
 }
+// Voltar à montagem não apaga o que a criança fez nem reenvia uma resposta sem alterações.
+function reverResposta() {
+  if (!tela.resposta?.rever) return
+  tela.resposta = null
+  pintar()
+  const resposta = [...palco.querySelectorAll('input:not(:disabled), textarea:not(:disabled)')]
+    .filter((el) => el.getClientRects().length)
+    .at(-1)
+  const onde = resposta ?? palco.querySelector('button:enabled') ?? get('normal')
+  onde?.focus()
+}
 function pedirDica() {
   if (doConstrutor) {
     helped = true
@@ -496,6 +517,7 @@ function anotarPasso() {
     const digitando = document.activeElement?.matches?.('input, textarea')
     if (!digitando || !ultimo.digitando) passos.push(ultimo.texto)
     agora.digitando = digitando
+    if (tela.resposta?.rever) tela.resposta = null
     tela.aviso = null
   } else return
   ultimo = agora
@@ -682,7 +704,12 @@ function receber({ data }) {
     }
     travar(false)
   } else if (data?.type !== 'janela') {
+    const rever = tela.conferindo && data?.passed === false && !data.error
     result(data)
+    if (rever && tela.resposta?.tipo === 'quase' && !ganhou()) {
+      tela.resposta.rever = true
+      pintar()
+    }
     if (data?.novaVersao && !data.error && !tela.fim) avisarDaVersao()
   }
 }

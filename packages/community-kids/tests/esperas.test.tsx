@@ -130,6 +130,27 @@ describe('a espera das sete faixas', () => {
     expect(screen.getByText('Carregando o Pinta…')).toBeTruthy()
   })
 
+  test('na abertura do Pinta, mantém a galeria e a volta durante a demora', () => {
+    for (const band of AGE_BANDS) {
+      render(
+        <PlatformSupports viewerId="ana" band={band} readOnly>
+          {naFaixa(band, <EmbeddedAppLoadingBody label="Carregando o Pinta…" ferramenta="pinta" />)}
+        </PlatformSupports>,
+      )
+      const alto = screen.getByRole('heading', { level: 1 })
+      expect(alto.textContent).toBe(band === 'faisca' ? 'Criar' : 'Meus desenhos')
+      expect(screen.getByRole('status').querySelector('.kz-ladrilho') !== null).toBe(
+        band !== 'faisca',
+      )
+      expect(screen.getByRole('link').getAttribute('href')).toBe('/criar')
+      demorar()
+      expect(estado()).toBe('demorando')
+      expect(screen.getByRole('heading', { level: 1 })).toBe(alto)
+      expect(temBotao('Tentar de novo')).toBe(true)
+      cleanup()
+    }
+  })
+
   test('no servidor a espera da rota já é a cena', () => {
     const markup = renderToStaticMarkup(
       naFaixa(null, <EmbeddedAppLoadingBody label="Carregando o Pinta…" ferramenta="pinta" />),

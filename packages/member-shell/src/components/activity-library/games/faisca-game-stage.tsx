@@ -485,6 +485,7 @@ function GameStage({
     const dicaAberta = tipo === 'dica' && said !== null
     return (
       <TelaDoJogo
+        data-mecanica={config.mechanic}
         aria-label="Jogo"
         barra={tela.barra(verComo)}
         fala={
@@ -554,7 +555,13 @@ function GameStage({
             )
           }
         >
-          <AreaDoJogo congelada={passed}>{pecas}</AreaDoJogo>
+          {/* A balança dos pesos já mede os cubos pela largura disponível (M3Quadro).
+              Encolher também pela altura tornava os cubos pequenos demais para o toque. */}
+          {config.mechanic === 'pesos' ? (
+            <div className="fg-stage w-full min-w-0">{pecas}</div>
+          ) : (
+            <AreaDoJogo congelada={passed}>{pecas}</AreaDoJogo>
+          )}
           {passed ? <EstrelasQueSobem /> : null}
         </Palco>
       </TelaDoJogo>

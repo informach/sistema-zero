@@ -52,6 +52,8 @@ export type EsperaDaFaixaProps = Readonly<{
    * cena mais baixa e sem cartão) ou a `linha` (a frase e os pontinhos, ao lado do que já está ali).
    */
   lugar?: 'tela' | 'parte' | 'linha'
+  /** A ferramenta ocupa a rota inteira, com a navegação da galeria. */
+  galeria?: boolean
   /** A capa do jogo, quando a tela já a tem. */
   capa?: string | null
   /** A espera fora do Kids. Sem ela, a frase e os pontinhos. */

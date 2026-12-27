@@ -13,6 +13,8 @@ window.abrir = async (nivel) => {
     if (data.type === 'submit') window.envios.push(data.answer)
   }
   window.falhar = () => canal.port1.postMessage({ error: true })
+  window.quase = () =>
+    canal.port1.postMessage({ passed: false, feedback: 'Observe os dois lados.' })
   quadro.onload = () => {
     quadro.contentWindow.postMessage(
       { jogo: 1, progress: null, stored: true, narracao: false, completed: [], labs: [] },

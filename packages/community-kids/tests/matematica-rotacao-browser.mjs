@@ -121,6 +121,18 @@ await runKidsComponentBrowser(
           }
         }
         assert.deepEqual(await page.evaluate(() => window.envios), ['4', '4'])
+        const conferir = jogo.getByRole('button', { name: 'Conferir', exact: true })
+        await conferir.click()
+        await page.waitForFunction(() => window.envios.length === 3)
+        await page.evaluate(() => window.quase())
+        await jogo.getByRole('button', { name: 'Tentar de novo', exact: true }).click()
+        await conferir.waitFor()
+        assert.deepEqual(await page.evaluate(() => window.envios), ['4', '4', '4'])
+        await conferir.click()
+        await page.waitForFunction(() => window.envios.length === 4)
+        assert.equal(await page.evaluate(() => window.envios.at(-1)), '4')
+        await page.evaluate(() => window.falhar())
+        await conferir.waitFor()
       }
       // A conclusão substitui o tabuleiro. Nenhum ajuste de tamanho pode depender dele.
       await pe.evaluate(() => window.mostrarFim())

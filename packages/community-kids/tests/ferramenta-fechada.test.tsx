@@ -128,10 +128,15 @@ describe('de outra faixa', () => {
 
 test('o Estúdio sem blocos leva aos cursos', () => {
   for (const [faixa, botao] of [
+    ['faisca', 'Ir para a aula'],
     ['explorador', 'Ver os cursos'],
     ['construtor', 'Ir para as trilhas'],
+    ['realizador', 'Ir para as trilhas'],
   ] as const) {
     render(<EstudioSemBlocos />, { wrapper: naFaixa(faixa) })
+    expect(screen.getByRole('heading', { level: 1 }).textContent).toBe(
+      faixa === 'faisca' ? 'Criar' : 'Meus jogos',
+    )
     expect(screen.getByRole('link', { name: botao }).getAttribute('href')).toBe('/trilhas')
     cleanup()
   }

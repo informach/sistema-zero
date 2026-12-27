@@ -17,6 +17,7 @@ import {
   Progresso,
   Recado,
 } from '@sistemazero/member-shell/components/kids'
+import { ASSUNTO } from '@sistemazero/ui/kids/galeria/assunto'
 import {
   ArrowLeft,
   ArrowRight,
@@ -33,9 +34,11 @@ import {
 } from 'lucide-react'
 import Link from 'next/link'
 import { type ReactNode, useEffect, useState } from 'react'
+import { usePlatformBand } from '../platform-supports'
 import { ChamarAdulto } from './chamar-adulto'
 import { useCrianca, useFaixa, useJovem } from './faixa'
 import { corDaEspera, useFiguraDaEspera } from './figuras-da-espera'
+import { PortaDaGaleria } from './porta-da-galeria'
 
 /**
  * As esperas das sete faixas: a mesma cena em todo lugar, com o Zappy pensando ao lado do que vai
@@ -126,12 +129,36 @@ function EsperaNoLugar({
   ferramenta: momento = 'jogo',
   frase,
   lugar = 'tela',
+  galeria,
   capa,
   tentarDeNovo = () => window.location.reload(),
 }: Pedido) {
   const jovem = useJovem()
   const { demorando, jaVista } = useRelogioDaEspera()
   const figura = useFiguraDaEspera(momento, capa)
+  const faixa = usePlatformBand()
+  const ferramenta =
+    galeria &&
+    faixa &&
+    lugar === 'tela' &&
+    (momento === 'pinta' || momento === 'estudio' || momento === 'molda' || momento === 'pensa')
+      ? momento
+      : null
+  if (ferramenta && !demorando) {
+    const { icone, cor } = ASSUNTO[ferramenta]
+    const nome = frase ?? FRASE_DA_ESPERA[ferramenta]
+    return (
+      <PortaDaGaleria ferramenta={ferramenta}>
+        <Espera
+          cor={cor}
+          icone={faixa === 'faisca' ? undefined : icone}
+          jaVista={jaVista}
+          titulo={nome}
+          ouvir={faixa === 'faisca' ? [nome] : null}
+        />
+      </PortaDaGaleria>
+    )
+  }
   const demora = DEMORA[jovem ? 'jovem' : 'crianca']
   const titulo = demorando ? demora.titulo : (frase ?? FRASE_DA_ESPERA[momento])
   const texto = demorando
@@ -153,6 +180,7 @@ function EsperaNoLugar({
       {texto}
     </Espera>
   )
+  if (ferramenta) return <PortaDaGaleria ferramenta={ferramenta}>{cena}</PortaDaGaleria>
   return lugar === 'parte' ? cena : <div className="kz-no-lugar">{cena}</div>
 }
 
