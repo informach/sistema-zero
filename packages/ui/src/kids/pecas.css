@@ -1588,7 +1588,7 @@
     }
   }
   @media (40rem <= width < 64rem) {
-    .kz-destaque[data-com-arte]:has(> .kz-destaque__arte > img) {
+    .kz-destaque[data-com-arte]:where(:has(> .kz-destaque__arte > img)) {
       grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
     }
   }
@@ -4544,7 +4544,7 @@
     }
   }
   .kz-galeria__procurar > .kz-procurar {
-    flex: 1 1 15rem;
+    flex: 1 1 22rem;
   }
   .kz-galeria__procurar > .kz-botao {
     margin-inline-start: auto;
@@ -4552,6 +4552,11 @@
   @media (width < 48rem) {
     .kz-galeria__procurar > .kz-procurar {
       flex-basis: 100%;
+    }
+  }
+  @media (width < 24rem) {
+    .kz-galeria__procurar input::placeholder {
+      font-size: 0.875rem;
     }
   }
   .kz-galeria__selecao {
