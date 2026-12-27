@@ -57,6 +57,22 @@ const ganhos = () =>
   )
 
 describe('faixa nova', () => {
+  test('na Faísca, a família aparece antes de revelar o presente', async () => {
+    const fechar = mock(nada)
+    render(
+      na(
+        'faisca',
+        <FestaDaFaixaNova chegada={chegada('faisca')} nome="Bia" mostraLiga onFechar={fechar} />,
+      ),
+    )
+    expect(screen.getByRole('heading', { name: 'Parabéns, Bia!' })).toBeTruthy()
+    expect(screen.getByText('Tem um presente esperando por você.')).toBeTruthy()
+    expect(screen.queryByText(/100 moedas/)).toBeNull()
+    fireEvent.click(screen.getByRole('button', { name: 'Abrir o presente' }))
+    expect(await screen.findByText('Presente: +100 moedas')).toBeTruthy()
+    expect(fechar).not.toHaveBeenCalled()
+  })
+
   test('no Explorador, os parabéns com o presente vêm antes do que chegou', async () => {
     const fechar = mock(nada)
     render(

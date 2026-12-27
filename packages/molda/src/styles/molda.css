@@ -5125,3 +5125,39 @@
   width: var(--mld-alvo);
   height: var(--mld-alvo);
 }
+
+/* Sem WebGL, a barra identifica o projeto e a mesa dá lugar ao aviso.
+ * O diálogo mantém o foco e a saída por Esc durante a recuperação. */
+:is(.mld-fx, .mld-original) .kz-ferramenta__mesa:has(.mld-sem-3d[open])::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 50;
+  background: var(--sz-ground);
+}
+:is(.mld-fx, .mld-original) .mld-sem-3d::backdrop {
+  background: transparent;
+}
+:is(.mld-fx, .mld-original) .mld-sem-3d {
+  width: min(53.75rem, 100vw - 1.75rem);
+  border: 2px solid var(--sz-line);
+  box-shadow: 0 var(--fx-relevo) 0 var(--sz-line);
+}
+.mld-sem-3d__modelo {
+  display: flex;
+  align-items: center;
+  justify-content: space-evenly;
+  width: 100%;
+  gap: var(--fx-vao);
+}
+.mld-sem-3d__modelo .kz-janela__foto {
+  width: min(16.25rem, 60%);
+  aspect-ratio: 5 / 4;
+}
+.mld-sem-3d__modelo .kz-janela__foto img {
+  object-fit: contain;
+}
+.mld-original:has(.mld-sem-3d[open]) > .mld-original__pe,
+.mld-fx:has(.mld-sem-3d[open]) > .kz-rodape-da-ferramenta {
+  display: none;
+}
