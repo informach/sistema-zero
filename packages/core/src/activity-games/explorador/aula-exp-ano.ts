@@ -767,7 +767,10 @@ function falta(
       const maior = v.indexOf(Math.max(...v))
       return v.every((n) => n === v[0])
         ? null
-        : { fala: 'As partes precisam ficar iguais. Compare os grupos.', marks: [`parte-${maior}`] }
+        : {
+            fala: 'Use o menos na parte com mais peças. Toque na que tem menos para pôr uma lá.',
+            marks: [`parte-${maior}`],
+          }
     }
     case 'pintar':
       if (v.length === q.alvo) return null

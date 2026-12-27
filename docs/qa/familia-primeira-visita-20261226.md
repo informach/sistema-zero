@@ -68,3 +68,27 @@ expirou ao escolher essa cópia. Depois da correção do seletor foram conferido
 o detalhe do perfil, o painel de permissões, o fechamento das janelas e a
 busca de cursos. Os tempos acima descrevem estes ensaios, sem extrapolação
 para o tráfego de produção.
+
+## Kids e Família em staging em 27 de dezembro
+
+A preparação do primeiro acesso fica em `member-shell/src/server/warm-login.ts`.
+O Kids e o Família chamam a mesma função na primeira sonda de cada processo.
+Cada serviço acessa somente seu próprio endereço local de login. A função
+retorna imediatamente em desenvolvimento e fora de staging. Os eventos
+`kids.login_warmup` e `familia.login_warmup` registram o resultado e a duração.
+
+Medições do navegador em segundos. O primeiro acesso observado em cada
+implantação usou 390 px. A mediana exclui a primeira visita e considera
+oito contextos novos alternando 390 e 1440 px. A tela está pronta quando
+aparece um link visível para a criança ou para a trilha, conforme a área.
+
+| Versão observada | Rota | Resposta do Railway na primeira visita | Primeira pintura de conteúdo | Tela pronta | Mediana da tela pronta nas demais |
+| --- | --- | ---: | ---: | ---: | ---: |
+| Família `a67baacd93` | `/minha-familia/criancas` | 2,02 | 3,65 | 4,05 | 1,54 |
+| Kids `1dc793fa64`, antes da preparação | `/trilhas` | 7,74 | 9,54 | 9,85 | 1,56 |
+
+O tempo do Railway e os marcos do navegador se sobrepõem. Em uma nova
+visita sem cache ao Família, o navegador informou 233 KiB transferidos
+para a maior folha de estilos que bloqueia a pintura. Ao avaliar uma
+separação dos estilos, conferir também as telas com Estúdio, Pinta e Molda
+incorporados. O CSS atual gera utilitários usados pelos três editores.

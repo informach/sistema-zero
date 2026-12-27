@@ -29,8 +29,9 @@ Serviço de salas das partidas (porta 3019). Visão geral e deploy no [README](R
   `multiplayerActionChannel`) com todos os valores zero, sequência acima de tudo o que a vaga
   mandou, no próximo quadro (vai ao diário como qualquer entrada). Sem isso, a soltura da seta que
   ia no socket morto se perdia e o personagem corria sozinho a queda inteira (no ensaio Python,
-  18 s fora da tela). Na volta, o host reenvia a intenção que ainda vale. O pacote local
-  (`multiplayer-python`, `sala.py`) ainda não faz o mesmo.
+  18 s fora da tela). Na volta, o host reenvia a intenção que ainda vale. O pacote local faz o
+  mesmo desde o lote F (`Sala.soltar_movimento` no `sala.py`, chamado pelo `servidor_da_sala.py` na
+  queda sem `mp.leave`), e a paridade (`multiplayer-python/scripts/paridade.ts`) compara as duas.
 - **Reserva de lugar com prazo.** `reserved` exige `reservation_id` e `reservation_until`; vencida,
   a pessoa sai (`left`) e o lugar volta. Quem já joga (`connected`) pode ter uma reserva de troca de
   conexão; vencida, só a reserva some, nunca o jogador. Novo ocupante avança a época do lugar.
@@ -425,7 +426,11 @@ Serviço de salas das partidas (porta 3019). Visão geral e deploy no [README](R
   vale até o fim. A sala volta com as regras da cópia conferida (`DurableRoomArtifacts`, gravada
   antes de a sala abrir), o checkpoint e o diário repetido conferindo o hash público de cada
   quadro; divergência, objeto truncado ou versão desconhecida fecham com `recovery-failed`. Quem
-  jogava fica `reconnecting` até o prazo e volta pela borda com admissão nova (geração nova).
+  jogava fica `reconnecting` até o prazo e volta pela borda com admissão nova (geração nova): a
+  reserva de quem tem lugar aceita a geração velha e responde com a nova (`SeatGrant.generation`), e
+  o cliente passa a usar a nova (encerrar com a velha é 409 `STALE_GENERATION`; o Estúdio segue a
+  geração da admissão desde o lote F, `labOnline.ts`, recibo
+  `docs/qa/multiplayer/LOTE-F-RETOMADA-EQUIPE-20261226.md`).
 - **Sem armazenamento privado ou sem `MP_JOURNAL_KEYS`** (vazias ou `pendente` contam como
   ausentes), nada é durável
   (`VolatileDurability`) e a sala sem dono fecha na varredura (`owner-lost`), como antes da 6.5.

@@ -257,6 +257,38 @@ describe('adaptador da sala online do laboratório (BFF do app)', () => {
       socketUrl: 'https://borda.example',
     })
   })
+
+  test('MP-24: a admissão depois da retomada traz a geração nova da sala; valor estranho fica de fora', async () => {
+    const admitted = (generation: unknown) =>
+      fake({
+        [`POST /api/multiplayer/salas/${ROOM}/entrada`]: {
+          status: 201,
+          body: {
+            seat: { name: 'mp-authoritative', sessionId: 's', roomId: ROOM },
+            upgradeTicket: 'bilhete',
+            socketUrl: 'https://borda.example',
+            generation,
+          },
+        },
+      })
+    // Quem tinha lugar pede com a geração que conhecia; a rota responde com a da sala agora.
+    const moved = admitted(2)
+    const admission = await createMultiplayerOnlineAdapter(moved.request).admit({
+      roomId: ROOM,
+      generation: 1,
+      signal: signal(),
+    })
+    expect(admission.generation).toBe(2)
+    expect(JSON.parse(String(moved.calls[0]!.init.body))).toEqual({ generation: 1 })
+    for (const odd of [0, 1.5, '2', null]) {
+      const answer = await createMultiplayerOnlineAdapter(admitted(odd).request).admit({
+        roomId: ROOM,
+        generation: 1,
+        signal: signal(),
+      })
+      expect('generation' in answer).toBe(false)
+    }
+  })
 })
 
 describe('adaptador da sala da turma (Estúdio da aula do tablet)', () => {

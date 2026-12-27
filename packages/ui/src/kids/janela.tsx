@@ -78,7 +78,7 @@ export interface PropsDaJanela extends Omit<MioloDaJanelaProps, 'id' | 'acoes'> 
   acoes?: ReactNode | ((fechar: () => void) => ReactNode)
   /**
    * São três larguras e só três: a comum, a larga (duas colunas, comparar ou escolher) e a inteira
-   * (materiais e galerias). A gaveta abre do lado direito, sempre com a mesma medida.
+   * (materiais e galerias). A gaveta vem da direita e, no celular, do pé da tela.
    */
   largura?: Largura
   /** Enquanto grava, a janela não fecha. */

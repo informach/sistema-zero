@@ -11,9 +11,9 @@ export const X5_AULAS: AulasExploradorDoGrupo = {
   // E19 · Números até 1000
   19: [
     {
-      prompt: 'Monte o número 243 com as peças.',
+      prompt: 'Use o + de cada casa para montar 243. Depois, toque em Conferir.',
       hints: [
-        'Comece pelas centenas: quantos cem tem o 243?',
+        'Quantas centenas há no 243? Toque no + da centena uma vez para cada uma.',
         'Veja em que casa está o 4: ele conta dezenas.',
       ],
       rever: 'No vídeo: cada casa vale dez vezes a casa da direita.',
@@ -31,7 +31,7 @@ export const X5_AULAS: AulasExploradorDoGrupo = {
       ),
     },
     {
-      prompt: 'Toque nos números do menor para o maior.',
+      prompt: 'Toque nos números do menor para o maior. Depois, toque em Conferir.',
       hints: [
         'Compare primeiro as centenas.',
         '399 mais 1: 10 unidades viram 1 dezena. E as 10 dezenas, viram o quê?',
@@ -54,7 +54,7 @@ export const X5_AULAS: AulasExploradorDoGrupo = {
     // A casa do milhar (EF02MA01 e EF03MA01).
     {
       nome: DESAFIO,
-      prompt: 'Monte o número mil trezentos e cinco.',
+      prompt: 'Monte mil trezentos e cinco. Deixe o zero nas casas vazias e toque em Conferir.',
       hints: [
         'Mil é 1 na casa do milhar. Trezentos são 3 centenas.',
         'Não há dezenas neste número. A casa delas fica com zero.',
@@ -77,7 +77,7 @@ export const X5_AULAS: AulasExploradorDoGrupo = {
   // E20 · A reta dos números
   20: [
     {
-      prompt: 'Use as setas de 100 e de 10 para levar o pino até 340.',
+      prompt: 'Leve o pino até 340 com as setas de 100 e de 10. Toque em Conferir.',
       hints: [
         'A seta para a direita soma. Se passar de 340, volte com a seta para a esquerda.',
         'Compare a distância de 340 até 300 com a de 340 até 400.',
@@ -105,7 +105,7 @@ export const X5_AULAS: AulasExploradorDoGrupo = {
       ),
     },
     {
-      prompt: 'Leve o pino até a bandeira. Conte os saltos.',
+      prompt: 'Leve o pino até a bandeira. Conte os saltos e toque em Conferir.',
       hints: ['Some os saltos de 100 que você deu.', 'Agora junte os saltos de 10.'],
       rever: 'No vídeo: os saltos contam o número.',
       ...rodadaDoAno(
@@ -133,9 +133,9 @@ export const X5_AULAS: AulasExploradorDoGrupo = {
     // A conta de cabeça na reta (EF03MA04 e 05).
     {
       nome: DESAFIO,
-      prompt: 'Faça 45 mais 19 na reta. Dica: salte 20 e volte 1.',
+      prompt: 'Quanto é 45 mais 19? Use as setas de 20 e de 1. Toque em Conferir.',
       hints: ['Um salto de 20 sai do 45 e chega ao 65.', 'Você andou 1 a mais que 19. Volte 1.'],
-      rever: 'No vídeo: quarenta e cinco mais dezenove: salto vinte e volto um.',
+      rever: 'No vídeo: salto vinte e volto um.',
       ...rodadaDoAno(
         {
           tipo: 'reta',
@@ -162,7 +162,7 @@ export const X5_AULAS: AulasExploradorDoGrupo = {
   // E21 · Somar e tirar na conta armada
   21: [
     {
-      prompt: '38 mais 25. Há 13 unidades juntas. Troque 10 delas por 1 dezena.',
+      prompt: '38 mais 25. Troque 10 das 13 unidades por 1 dezena. Depois toque em Conferir.',
       hints: [
         'Toque em Trocar 10, embaixo das unidades.',
         'Agora leia as dezenas e as unidades da conta.',
@@ -188,9 +188,9 @@ export const X5_AULAS: AulasExploradorDoGrupo = {
       ),
     },
     {
-      prompt: 'De 52, tire 27. Abra 1 dezena para poder tirar 7 unidades.',
+      prompt: '52 menos 27. Abra 1 dezena. Use o menos para tirar 7 unidades e 2 dezenas.',
       hints: [
-        'Toque em Abrir 1 nas dezenas. Depois tire 7 unidades e 2 dezenas.',
+        'Toque em Abrir 1. Tire uma peça por toque no menos. Se tirar demais, use o mais.',
         'Para conferir, junte de novo o que ficou e o que saiu.',
       ],
       rever: 'No vídeo: a conta de mais confere a conta de menos.',
@@ -215,7 +215,7 @@ export const X5_AULAS: AulasExploradorDoGrupo = {
     },
     // Inventar o problema (a BNCC pede resolver e elaborar), com os pedaços na tela.
     {
-      prompt: 'Invente um problema de compra para a conta 45 menos 18.',
+      prompt: 'Monte uma história de compra para 45 menos 18. Escolha um pedaço por vez.',
       hints: [
         'O número maior vem primeiro: é o dinheiro que a pessoa tinha.',
         'Quem compra gasta, e o dinheiro diminui.',
@@ -242,7 +242,7 @@ export const X5_AULAS: AulasExploradorDoGrupo = {
           aceita: [[0, 1, 2], [1], [1], [0, 1, 2], [0], [0]],
           porItem: [
             '',
-            'Com 18 reais, não dá para tirar 45.',
+            'A história começa com o valor que vem antes do menos.',
             'Quem vende recebe dinheiro. A conta é de menos.',
             '',
             'O preço é o número que vem depois do menos.',
@@ -261,7 +261,7 @@ export const X5_AULAS: AulasExploradorDoGrupo = {
   // E22 · Grupos iguais e tabuada
   22: [
     {
-      prompt: 'Monte 4 grupos com 5 lápis em cada um.',
+      prompt: 'Monte 4 fileiras com 5 lápis em cada uma.',
       hints: [
         'Cada fileira é um grupo. Ponha 4 fileiras.',
         'Conte de 5 em 5, uma vez por fileira.',
@@ -281,10 +281,10 @@ export const X5_AULAS: AulasExploradorDoGrupo = {
       ),
     },
     {
-      prompt: 'Monte 4 grupos com 3 estrelas em cada um.',
+      prompt: 'Monte 4 fileiras com 3 estrelas em cada uma.',
       hints: [
         'Conte de 3 em 3, uma vez por fileira.',
-        'Vire as fileiras de lado: a quantidade de estrelas mudou?',
+        'Imagine as fileiras de lado. O total de estrelas muda?',
       ],
       rever: 'No vídeo: trocar a ordem não muda o total.',
       ...rodadaDoAno(
@@ -302,7 +302,7 @@ export const X5_AULAS: AulasExploradorDoGrupo = {
     },
     // Inventar o problema (a BNCC pede resolver e elaborar), com os pedaços na tela.
     {
-      prompt: 'Invente um problema para a conta 6 vezes 3.',
+      prompt: 'Monte uma história para 6 vezes 3. Escolha um trecho por vez.',
       hints: ['São 6 grupos iguais. O que cada grupo tem?', 'Pergunte pelo total.'],
       rever: 'No vídeo: você também pode inventar um problema para a conta.',
       ...rodadaDoAno(
@@ -342,8 +342,8 @@ export const X5_AULAS: AulasExploradorDoGrupo = {
   // E23 · Repartir em partes iguais
   23: [
     {
-      prompt: 'Reparta 12 maçãs em 3 pratos iguais.',
-      hints: ['Dê uma maçã para cada prato, até acabar.', 'Olhe quantas maçãs há num prato só.'],
+      prompt: 'Divida 12 maçãs igualmente entre os 3 pratos.',
+      hints: ['Toque em cada prato ou use + 1 para cada.', 'Olhe quantas maçãs há num prato só.'],
       rever: 'No vídeo: repartir é dar o mesmo tanto para cada um.',
       ...rodadaDoAno(
         { tipo: 'partes', figura: 'maca', total: 12, partes: 3 },
@@ -359,8 +359,11 @@ export const X5_AULAS: AulasExploradorDoGrupo = {
       ),
     },
     {
-      prompt: 'Reparta 14 estrelas em 2 partes iguais.',
-      hints: ['Dê uma para cada parte, até acabar.', 'O dobro é duas vezes o mesmo tanto.'],
+      prompt: 'Divida as 14 estrelas igualmente entre os 2 pratos.',
+      hints: [
+        'Toque em + 1 para cada até repartir todas as estrelas.',
+        'O dobro é duas vezes o mesmo tanto.',
+      ],
       rever: 'No vídeo: a metade reparte em dois, e o dobro junta dois iguais.',
       ...rodadaDoAno(
         { tipo: 'partes', figura: 'estrela', total: 14, partes: 2 },
@@ -388,7 +391,8 @@ export const X5_AULAS: AulasExploradorDoGrupo = {
         { tipo: 'grupos', figura: 'maca', grupos: 3, cada: 4, mexe: 'ambos' },
         'Isso! 3 pratos com 4 usam 12 maçãs. De 14, sobram 2: o resto é 2.',
         {
-          depois: 'O triplo de 4 é 12. E 14 maçãs em 3 pratos iguais? Qual é o resto?',
+          depois:
+            'Você já repartiu 12 maçãs em 3 grupos iguais. Se fossem 14 maçãs inteiras, quantas sobrariam?',
           cartas: [
             ['0', '14 tem 2 a mais que 12. Essas ficam de fora.'],
             ['2', ''],
@@ -400,7 +404,7 @@ export const X5_AULAS: AulasExploradorDoGrupo = {
     // Inventar o problema (a BNCC pede resolver e elaborar), com os pedaços na tela.
     {
       nome: CRIE_O_SEU,
-      prompt: 'Invente um problema para a conta 20 dividido por 4.',
+      prompt: 'Monte uma história para 20 dividido por 4. Escolha uma parte por vez.',
       hints: ['Primeiro, o total que vai ser repartido.', 'Pergunte quanto cada um ganha.'],
       rever: 'No vídeo: você também pode inventar um problema para a conta.',
       ...rodadaDoAno(

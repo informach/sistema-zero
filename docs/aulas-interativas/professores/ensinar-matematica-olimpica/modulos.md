@@ -4,9 +4,13 @@
 
 **Descrição curta:** Planeje a preparação, observe as dificuldades e ofereça a ajuda de que cada aluno precisa.
 
-**Descrição longa:** Acompanhamento da preparação; não é curso de aluno. Escolher e justificar intervenções adequadas ao objetivo, perfil e evidência do estudante. Todo o conteúdo necessário é ensinado nos vídeos; a apostila é apoio opcional.
+**Descrição longa:** A turma arma a conta de divisão certinha, mas ninguém sabe dizer o que é o resto. Por onde começar? Em dez aulas, aprenda a descobrir de onde cada turma parte, a explicar com material, desenho e conta, a criar problemas em três níveis e a dar pistas sem entregar a resposta. Vale para turmas de 5 a 17 anos, mesmo que você nunca tenha preparado ninguém para a OBMEP ou o Canguru. No fim, faça um simulado.
 
 **Para quem:** Professores e educadores, Formação adulta.
+
+**Provas (só para a equipe):** Acompanhamento da preparação; não é curso de aluno.
+
+**O que observar (só para a equipe):** Escolher e justificar intervenções adequadas ao objetivo, perfil e evidência do estudante.
 
 ## Módulo 1 · Mapear currículo, nível e ponto de entrada
 

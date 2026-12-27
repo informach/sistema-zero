@@ -269,21 +269,27 @@ describe('player da atividade', () => {
         rodada jogada
       </button>
     )
-    const view = render(
-      <ActivityPlayer
-        atividade={naTela}
-        initial={playerView()}
-        api={createActivityPlayerApi('/api/bibliotecas')}
-        workspace={Workspace as never}
-        playStage={RoundStage}
-      />,
-    )
-    fireEvent.click(screen.getByRole('button', { name: /Jogar: Jogar o que criou/ }))
-    await waitFor(() => expect(screen.queryByText('rodada jogada') !== null).toBe(true))
-    fireEvent.click(screen.getByRole('button', { name: 'rodada jogada' }))
-    fireEvent.click(screen.getByRole('button', { name: 'rodada jogada' }))
-    expect(calls.some((call) => call.url.endsWith('/measurements'))).toBe(false)
-    view.unmount()
+    // Estas duas jogadas são instantâneas. O teste de tempo visível abaixo avança o relógio.
+    const clock = spyOn(performance, 'now').mockReturnValue(1_000_000)
+    try {
+      const view = render(
+        <ActivityPlayer
+          atividade={naTela}
+          initial={playerView()}
+          api={createActivityPlayerApi('/api/bibliotecas')}
+          workspace={Workspace as never}
+          playStage={RoundStage}
+        />,
+      )
+      fireEvent.click(screen.getByRole('button', { name: /Jogar: Jogar o que criou/ }))
+      await waitFor(() => expect(screen.queryByText('rodada jogada') !== null).toBe(true))
+      fireEvent.click(screen.getByRole('button', { name: 'rodada jogada' }))
+      fireEvent.click(screen.getByRole('button', { name: 'rodada jogada' }))
+      expect(calls.some((call) => call.url.endsWith('/measurements'))).toBe(false)
+      view.unmount()
+    } finally {
+      clock.mockRestore()
+    }
     const measured = calls.filter((call) => call.url.endsWith('/measurements'))
     expect(measured.length).toBe(1)
     expect(measured[0]?.url).toBe(`/api/bibliotecas/tentativas/${PLAYER_IDS.attempt}/measurements`)

@@ -158,6 +158,7 @@ export function createMultiplayerOnlineAdapter(
         !text(body.socketUrl)
       )
         throw new MultiplayerOnlineError('UPSTREAM_INCOMPATIBLE')
+      const admitted = body.generation
       return {
         seat: {
           name: seat.name,
@@ -169,6 +170,10 @@ export function createMultiplayerOnlineAdapter(
         },
         upgradeTicket: body.upgradeTicket,
         socketUrl: body.socketUrl,
+        // Depois de uma retomada, quem tem lugar segue na geração nova da sala (a rota a devolve).
+        ...(typeof admitted === 'number' && Number.isSafeInteger(admitted) && admitted >= 1
+          ? { generation: admitted }
+          : {}),
       }
     },
     async artifact({ roomId, signal }) {

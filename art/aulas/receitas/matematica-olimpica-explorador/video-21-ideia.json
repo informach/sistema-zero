@@ -1,0 +1,1005 @@
+{
+  "versao": 1,
+  "cenario": "clube-sala",
+  "esperaViva": true,
+  "atores": [
+    {
+      "id": "helena",
+      "x": 229,
+      "y": 147,
+      "escala": 1.14
+    },
+    {
+      "id": "debinha-crianca",
+      "x": 1670,
+      "y": 208,
+      "escala": 1.11,
+      "de": "um colar de"
+    }
+  ],
+  "pecas": [
+    {
+      "arte": "clube-detetive-troca-colar",
+      "id": "colar",
+      "x": 670,
+      "y": 288,
+      "escala": 1,
+      "de": "um colar de",
+      "ate": "ela tinha"
+    },
+    {
+      "arte": "clube-detetive-troca-vinte-sete",
+      "id": "vinte-sete",
+      "x": 519.0,
+      "y": 276,
+      "escala": 1,
+      "de": "ela tinha",
+      "ate": {
+        "fala": "vamos montar",
+        "offset": 0.28,
+        "vez": 1,
+        "fim": false
+      },
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-troca-mais-quinze",
+      "id": "mais-quinze",
+      "x": 485.0,
+      "y": 590,
+      "escala": 1,
+      "de": "e ganhou",
+      "ate": {
+        "fala": "vamos montar",
+        "offset": 0.28,
+        "vez": 1,
+        "fim": false
+      },
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-troca-cordao",
+      "id": "linha-0",
+      "x": 735,
+      "y": 265,
+      "escala": 1,
+      "de": "ela tinha",
+      "ate": "é como encher",
+      "mover": [
+        {
+          "em": {
+            "fala": "vamos montar",
+            "offset": 0.28,
+            "vez": 1,
+            "fim": false
+          },
+          "x": 522,
+          "y": 274,
+          "duracao": 0.82,
+          "arco": 0
+        }
+      ]
+    },
+    {
+      "arte": "clube-detetive-troca-cordao",
+      "id": "linha-1",
+      "x": 735,
+      "y": 330,
+      "escala": 1,
+      "de": "ela tinha",
+      "ate": "é como encher",
+      "mover": [
+        {
+          "em": {
+            "fala": "vamos montar",
+            "offset": 0.28,
+            "vez": 1,
+            "fim": false
+          },
+          "x": 522,
+          "y": 349,
+          "duracao": 0.82,
+          "arco": 0
+        }
+      ]
+    },
+    {
+      "arte": "clube-detetive-troca-cordao",
+      "id": "linha-2",
+      "x": 741,
+      "y": 614,
+      "escala": 1,
+      "de": "e ganhou",
+      "ate": "é como encher",
+      "mover": [
+        {
+          "em": {
+            "fala": "vamos montar",
+            "offset": 0.28,
+            "vez": 1,
+            "fim": false
+          },
+          "x": 522,
+          "y": 449,
+          "duracao": 0.82,
+          "arco": 0
+        }
+      ]
+    },
+    {
+      "arte": "clube-detetive-troca-soma",
+      "id": "soma",
+      "x": 1091,
+      "y": 213,
+      "escala": 1,
+      "de": {
+        "fala": "vamos montar",
+        "offset": 0.28,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": "é como encher"
+    },
+    {
+      "arte": "clube-detetive-troca-numero-0",
+      "id": "numero-0",
+      "x": 1196,
+      "y": 357,
+      "escala": 1,
+      "de": "escrevo vinte",
+      "ate": "é como encher"
+    },
+    {
+      "arte": "clube-detetive-troca-numero-1",
+      "id": "numero-1",
+      "x": 1344,
+      "y": 357,
+      "escala": 1,
+      "de": "escrevo vinte",
+      "ate": "é como encher"
+    },
+    {
+      "arte": "clube-detetive-troca-numero-2",
+      "id": "numero-2",
+      "x": 1196,
+      "y": 490,
+      "escala": 1,
+      "de": "embaixo quinze",
+      "ate": "é como encher"
+    },
+    {
+      "arte": "clube-detetive-troca-numero-3",
+      "id": "numero-3",
+      "x": 1344,
+      "y": 490,
+      "escala": 1,
+      "de": "embaixo quinze",
+      "ate": "é como encher"
+    },
+    {
+      "arte": "clube-detetive-troca-soltas",
+      "id": "soltas",
+      "x": 1346,
+      "y": 339,
+      "escala": 1,
+      "de": "o cinco fica",
+      "ate": "o um fica"
+    },
+    {
+      "arte": "clube-detetive-troca-juntas",
+      "id": "juntas",
+      "x": 1197,
+      "y": 339,
+      "escala": 1,
+      "de": "o um fica",
+      "ate": "começo pelas"
+    },
+    {
+      "arte": "clube-detetive-troca-unidades",
+      "id": "unidades",
+      "x": 1346,
+      "y": 339,
+      "escala": 1,
+      "de": "começo pelas",
+      "ate": "sete mais cinco"
+    },
+    {
+      "arte": "clube-detetive-troca-fio",
+      "id": "fio",
+      "x": 522,
+      "y": 591,
+      "escala": 1,
+      "de": "e passar",
+      "ate": "é como encher"
+    },
+    {
+      "arte": "clube-detetive-troca-bolinha-0",
+      "id": "solta-0",
+      "x": 749,
+      "y": 409,
+      "escala": 1,
+      "de": "ela tinha",
+      "ate": "é como encher",
+      "mover": [
+        {
+          "em": {
+            "fala": "vamos montar",
+            "offset": 0.28,
+            "vez": 1,
+            "fim": false
+          },
+          "x": 536,
+          "y": 522,
+          "duracao": 0.81,
+          "arco": 0
+        },
+        {
+          "em": "sete mais cinco",
+          "x": 555,
+          "y": 533,
+          "duracao": 0.51,
+          "arco": 0
+        },
+        {
+          "em": {
+            "fala": "vou separar",
+            "offset": 0.0,
+            "vez": 1,
+            "fim": false
+          },
+          "x": 534,
+          "y": 595,
+          "duracao": 0.52,
+          "arco": 0
+        }
+      ]
+    },
+    {
+      "arte": "clube-detetive-troca-bolinha-1",
+      "id": "solta-1",
+      "x": 801,
+      "y": 409,
+      "escala": 1,
+      "de": "ela tinha",
+      "ate": "é como encher",
+      "mover": [
+        {
+          "em": {
+            "fala": "vamos montar",
+            "offset": 0.28,
+            "vez": 1,
+            "fim": false
+          },
+          "x": 588,
+          "y": 522,
+          "duracao": 0.81,
+          "arco": 0
+        },
+        {
+          "em": "sete mais cinco",
+          "x": 624,
+          "y": 533,
+          "duracao": 0.51,
+          "arco": 0
+        },
+        {
+          "em": {
+            "fala": "vou separar",
+            "offset": 0.06,
+            "vez": 1,
+            "fim": false
+          },
+          "x": 581,
+          "y": 595,
+          "duracao": 0.52,
+          "arco": 0
+        }
+      ]
+    },
+    {
+      "arte": "clube-detetive-troca-bolinha-2",
+      "id": "solta-2",
+      "x": 853,
+      "y": 409,
+      "escala": 1,
+      "de": "ela tinha",
+      "ate": "é como encher",
+      "mover": [
+        {
+          "em": {
+            "fala": "vamos montar",
+            "offset": 0.28,
+            "vez": 1,
+            "fim": false
+          },
+          "x": 640,
+          "y": 522,
+          "duracao": 0.81,
+          "arco": 0
+        },
+        {
+          "em": "sete mais cinco",
+          "x": 693,
+          "y": 533,
+          "duracao": 0.51,
+          "arco": 0
+        },
+        {
+          "em": {
+            "fala": "vou separar",
+            "offset": 0.12,
+            "vez": 1,
+            "fim": false
+          },
+          "x": 628,
+          "y": 595,
+          "duracao": 0.52,
+          "arco": 0
+        }
+      ]
+    },
+    {
+      "arte": "clube-detetive-troca-bolinha-3",
+      "id": "solta-3",
+      "x": 905,
+      "y": 409,
+      "escala": 1,
+      "de": "ela tinha",
+      "ate": "é como encher",
+      "mover": [
+        {
+          "em": {
+            "fala": "vamos montar",
+            "offset": 0.28,
+            "vez": 1,
+            "fim": false
+          },
+          "x": 692,
+          "y": 522,
+          "duracao": 0.81,
+          "arco": 0
+        },
+        {
+          "em": "sete mais cinco",
+          "x": 762,
+          "y": 533,
+          "duracao": 0.51,
+          "arco": 0
+        },
+        {
+          "em": {
+            "fala": "vou separar",
+            "offset": 0.18,
+            "vez": 1,
+            "fim": false
+          },
+          "x": 675,
+          "y": 595,
+          "duracao": 0.52,
+          "arco": 0
+        }
+      ]
+    },
+    {
+      "arte": "clube-detetive-troca-bolinha-4",
+      "id": "solta-4",
+      "x": 957,
+      "y": 409,
+      "escala": 1,
+      "de": "ela tinha",
+      "ate": "é como encher",
+      "mover": [
+        {
+          "em": {
+            "fala": "vamos montar",
+            "offset": 0.28,
+            "vez": 1,
+            "fim": false
+          },
+          "x": 744,
+          "y": 522,
+          "duracao": 0.81,
+          "arco": 0
+        },
+        {
+          "em": "sete mais cinco",
+          "x": 831,
+          "y": 533,
+          "duracao": 0.51,
+          "arco": 0
+        },
+        {
+          "em": {
+            "fala": "vou separar",
+            "offset": 0.24,
+            "vez": 1,
+            "fim": false
+          },
+          "x": 722,
+          "y": 595,
+          "duracao": 0.52,
+          "arco": 0
+        }
+      ]
+    },
+    {
+      "arte": "clube-detetive-troca-bolinha-0",
+      "id": "solta-5",
+      "x": 1009,
+      "y": 409,
+      "escala": 1,
+      "de": "ela tinha",
+      "ate": "é como encher",
+      "mover": [
+        {
+          "em": {
+            "fala": "vamos montar",
+            "offset": 0.28,
+            "vez": 1,
+            "fim": false
+          },
+          "x": 796,
+          "y": 522,
+          "duracao": 0.81,
+          "arco": 0
+        },
+        {
+          "em": "sete mais cinco",
+          "x": 900,
+          "y": 533,
+          "duracao": 0.51,
+          "arco": 0
+        },
+        {
+          "em": {
+            "fala": "vou separar",
+            "offset": 0.3,
+            "vez": 1,
+            "fim": false
+          },
+          "x": 769,
+          "y": 595,
+          "duracao": 0.52,
+          "arco": 0
+        }
+      ]
+    },
+    {
+      "arte": "clube-detetive-troca-bolinha-1",
+      "id": "solta-6",
+      "x": 1061,
+      "y": 409,
+      "escala": 1,
+      "de": "ela tinha",
+      "ate": "é como encher",
+      "mover": [
+        {
+          "em": {
+            "fala": "vamos montar",
+            "offset": 0.28,
+            "vez": 1,
+            "fim": false
+          },
+          "x": 848,
+          "y": 522,
+          "duracao": 0.81,
+          "arco": 0
+        },
+        {
+          "em": "sete mais cinco",
+          "x": 555,
+          "y": 598,
+          "duracao": 0.51,
+          "arco": 0
+        },
+        {
+          "em": {
+            "fala": "vou separar",
+            "offset": 0.36,
+            "vez": 1,
+            "fim": false
+          },
+          "x": 816,
+          "y": 595,
+          "duracao": 0.52,
+          "arco": 0
+        }
+      ]
+    },
+    {
+      "arte": "clube-detetive-troca-bolinha-2",
+      "id": "solta-7",
+      "x": 749,
+      "y": 705,
+      "escala": 1,
+      "de": "e ganhou",
+      "ate": "é como encher",
+      "mover": [
+        {
+          "em": {
+            "fala": "vamos montar",
+            "offset": 0.28,
+            "vez": 1,
+            "fim": false
+          },
+          "x": 536,
+          "y": 612,
+          "duracao": 0.81,
+          "arco": 0
+        },
+        {
+          "em": "sete mais cinco",
+          "x": 624,
+          "y": 598,
+          "duracao": 0.51,
+          "arco": 0
+        },
+        {
+          "em": {
+            "fala": "vou separar",
+            "offset": 0.42,
+            "vez": 1,
+            "fim": false
+          },
+          "x": 863,
+          "y": 595,
+          "duracao": 0.52,
+          "arco": 0
+        }
+      ]
+    },
+    {
+      "arte": "clube-detetive-troca-bolinha-3",
+      "id": "solta-8",
+      "x": 801,
+      "y": 705,
+      "escala": 1,
+      "de": "e ganhou",
+      "ate": "é como encher",
+      "mover": [
+        {
+          "em": {
+            "fala": "vamos montar",
+            "offset": 0.28,
+            "vez": 1,
+            "fim": false
+          },
+          "x": 588,
+          "y": 612,
+          "duracao": 0.81,
+          "arco": 0
+        },
+        {
+          "em": "sete mais cinco",
+          "x": 693,
+          "y": 598,
+          "duracao": 0.51,
+          "arco": 0
+        },
+        {
+          "em": {
+            "fala": "vou separar",
+            "offset": 0.48,
+            "vez": 1,
+            "fim": false
+          },
+          "x": 910,
+          "y": 595,
+          "duracao": 0.52,
+          "arco": 0
+        }
+      ]
+    },
+    {
+      "arte": "clube-detetive-troca-bolinha-4",
+      "id": "solta-9",
+      "x": 853,
+      "y": 705,
+      "escala": 1,
+      "de": "e ganhou",
+      "ate": "é como encher",
+      "mover": [
+        {
+          "em": {
+            "fala": "vamos montar",
+            "offset": 0.28,
+            "vez": 1,
+            "fim": false
+          },
+          "x": 640,
+          "y": 612,
+          "duracao": 0.81,
+          "arco": 0
+        },
+        {
+          "em": "sete mais cinco",
+          "x": 762,
+          "y": 598,
+          "duracao": 0.51,
+          "arco": 0
+        },
+        {
+          "em": {
+            "fala": "vou separar",
+            "offset": 0.54,
+            "vez": 1,
+            "fim": false
+          },
+          "x": 957,
+          "y": 595,
+          "duracao": 0.52,
+          "arco": 0
+        }
+      ]
+    },
+    {
+      "arte": "clube-detetive-troca-bolinha-0",
+      "id": "solta-10",
+      "x": 905,
+      "y": 705,
+      "escala": 1,
+      "de": "e ganhou",
+      "ate": "é como encher",
+      "mover": [
+        {
+          "em": {
+            "fala": "vamos montar",
+            "offset": 0.28,
+            "vez": 1,
+            "fim": false
+          },
+          "x": 692,
+          "y": 612,
+          "duracao": 0.81,
+          "arco": 0
+        },
+        {
+          "em": "sete mais cinco",
+          "x": 831,
+          "y": 598,
+          "duracao": 0.51,
+          "arco": 0
+        },
+        {
+          "em": {
+            "fala": "vou separar",
+            "offset": 0.6,
+            "vez": 1,
+            "fim": false
+          },
+          "x": 721,
+          "y": 708,
+          "duracao": 0.52,
+          "arco": 0
+        }
+      ]
+    },
+    {
+      "arte": "clube-detetive-troca-bolinha-1",
+      "id": "solta-11",
+      "x": 957,
+      "y": 705,
+      "escala": 1,
+      "de": "e ganhou",
+      "ate": "é como encher",
+      "mover": [
+        {
+          "em": {
+            "fala": "vamos montar",
+            "offset": 0.28,
+            "vez": 1,
+            "fim": false
+          },
+          "x": 744,
+          "y": 612,
+          "duracao": 0.81,
+          "arco": 0
+        },
+        {
+          "em": "sete mais cinco",
+          "x": 900,
+          "y": 598,
+          "duracao": 0.51,
+          "arco": 0
+        },
+        {
+          "em": {
+            "fala": "vou separar",
+            "offset": 0.6599999999999999,
+            "vez": 1,
+            "fim": false
+          },
+          "x": 779,
+          "y": 708,
+          "duracao": 0.52,
+          "arco": 0
+        }
+      ]
+    },
+    {
+      "arte": "clube-detetive-troca-soma-unidades",
+      "id": "soma-unidades",
+      "x": 509.5,
+      "y": 694,
+      "escala": 1,
+      "de": "cinco doze",
+      "ate": "vou separar"
+    },
+    {
+      "arte": "clube-detetive-troca-espaco",
+      "id": "espaco",
+      "x": 1349,
+      "y": 626,
+      "escala": 1,
+      "de": "mas aqui",
+      "ate": "vou separar"
+    },
+    {
+      "arte": "clube-detetive-troca-nova",
+      "id": "nova",
+      "x": 514,
+      "y": 577,
+      "escala": 1,
+      "de": "dez unidades viram",
+      "ate": "sobram duas"
+    },
+    {
+      "arte": "clube-detetive-troca-duas",
+      "id": "duas",
+      "x": 706,
+      "y": 694,
+      "escala": 1,
+      "de": "sobram duas",
+      "ate": "escrevo o dois"
+    },
+    {
+      "arte": "clube-detetive-troca-resultado-dois",
+      "id": "resultado-dois",
+      "x": 1344,
+      "y": 645,
+      "escala": 1,
+      "de": "escrevo o dois",
+      "ate": "é como encher"
+    },
+    {
+      "arte": "clube-detetive-troca-vai-um",
+      "id": "vai-um",
+      "x": 1196,
+      "y": 279,
+      "escala": 1,
+      "de": "e marco",
+      "ate": "é como encher"
+    },
+    {
+      "arte": "clube-detetive-troca-conta-linha-0",
+      "id": "conta-linha-0",
+      "x": 514,
+      "y": 264,
+      "escala": 1,
+      "de": "dezenas duas mais",
+      "ate": "a debinha ficou"
+    },
+    {
+      "arte": "clube-detetive-troca-conta-linha-1",
+      "id": "conta-linha-1",
+      "x": 514,
+      "y": 437,
+      "escala": 1,
+      "de": "mais uma mais",
+      "ate": "a debinha ficou"
+    },
+    {
+      "arte": "clube-detetive-troca-conta-linha-2",
+      "id": "conta-linha-2",
+      "x": 514,
+      "y": 577,
+      "escala": 1,
+      "de": "mais a que chegou",
+      "ate": "a debinha ficou"
+    },
+    {
+      "arte": "clube-detetive-troca-resultado-quatro",
+      "id": "resultado-quatro",
+      "x": 1196,
+      "y": 645,
+      "escala": 1,
+      "de": "quatro dezenas quatro",
+      "ate": "é como encher"
+    },
+    {
+      "arte": "clube-detetive-troca-resultado",
+      "id": "resultado",
+      "x": 1196,
+      "y": 631,
+      "escala": 1,
+      "de": "a debinha ficou",
+      "ate": "é como encher"
+    },
+    {
+      "arte": "clube-detetive-troca-caixa",
+      "id": "caixa",
+      "x": 590,
+      "y": 345,
+      "escala": 1,
+      "de": "é como encher",
+      "ate": "mostre as duas"
+    },
+    {
+      "arte": "clube-detetive-troca-ovos",
+      "id": "ovos",
+      "x": 635.5,
+      "y": 683,
+      "escala": 1,
+      "de": "uma caixa cheia",
+      "ate": "mostre as duas"
+    },
+    {
+      "arte": "clube-detetive-troca-cordao",
+      "id": "exemplo",
+      "x": 709,
+      "y": 466,
+      "escala": 1,
+      "de": "mostre as duas"
+    },
+    {
+      "arte": "clube-detetive-troca-dez-dedos",
+      "id": "dez-dedos",
+      "x": 673.0,
+      "y": 594,
+      "escala": 1,
+      "de": "são dez dedos"
+    }
+  ],
+  "camera": [
+    {
+      "alvo": "helena",
+      "plano": "medio-da-professora",
+      "zoom": 2.22,
+      "centroX": 951,
+      "centroY": 307,
+      "entradaS": 0,
+      "saidaS": 0,
+      "ate": "um colar de",
+      "compor": [
+        {
+          "ids": ["helena"],
+          "dx": 722,
+          "dy": -66,
+          "escala": 1
+        }
+      ]
+    },
+    {
+      "alvo": "soma",
+      "plano": "detalhe",
+      "zoom": 1.43,
+      "centroX": 969,
+      "centroY": 523,
+      "entradaS": 0,
+      "saidaS": 0,
+      "de": {
+        "fala": "vamos montar",
+        "offset": 0.28,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": "a debinha ficou",
+      "compor": [
+        {
+          "ids": ["helena", "debinha-crianca"],
+          "ocultar": true,
+          "firme": true
+        }
+      ]
+    }
+  ],
+  "gestos": [
+    {
+      "ator": "debinha-crianca",
+      "em": "um colar de",
+      "pose": "apresentar",
+      "segundos": 1.8,
+      "alvo": "colar"
+    },
+    {
+      "ator": "helena",
+      "em": "com quantas",
+      "pose": "escuta",
+      "segundos": 4.32,
+      "junto": true
+    },
+    {
+      "ator": "debinha-crianca",
+      "em": "com quantas",
+      "pose": "pensar",
+      "segundos": 4.12,
+      "junto": true
+    },
+    {
+      "ator": "debinha-crianca",
+      "em": "a debinha ficou",
+      "pose": "comemorar",
+      "segundos": 1.94
+    },
+    {
+      "ator": "debinha-crianca",
+      "em": "mãos bem abertas",
+      "pose": "maos-ao-alto",
+      "segundos": 7.2,
+      "junto": true
+    },
+    {
+      "ator": "helena",
+      "em": "quantos dedos",
+      "pose": "escuta",
+      "segundos": 4.69,
+      "junto": true
+    }
+  ],
+  "situacoes": [
+    {
+      "acao": "O colar da Debinha.",
+      "ilustracao": "colar"
+    },
+    {
+      "acao": "Contar as bolinhas de dez em dez.",
+      "ilustracao": "linha-0"
+    },
+    {
+      "acao": "Alinhar unidade com unidade.",
+      "ilustracao": "soma"
+    },
+    {
+      "acao": "Juntar as bolinhas soltas.",
+      "ilustracao": "soma-unidades"
+    },
+    {
+      "acao": "Separar dez bolinhas com um fio.",
+      "ilustracao": "nova"
+    },
+    {
+      "acao": "Anotar a nova dezena.",
+      "ilustracao": "vai-um"
+    },
+    {
+      "acao": "Ler a conta completa.",
+      "ilustracao": "resultado"
+    },
+    {
+      "acao": "Cada caixa guarda dez ovos.",
+      "ilustracao": "caixa"
+    },
+    {
+      "acao": "Contar os dez dedos com a Debinha.",
+      "ilustracao": "exemplo"
+    }
+  ],
+  "dialogos": [],
+  "som": {
+    "ambiente": "jardim",
+    "volume": 0.38,
+    "efeitos": [
+      {
+        "em": "lá em cima",
+        "efeito": "madeira",
+        "volume": 0.16
+      }
+    ]
+  },
+  "tratamentoVoz": {
+    "sha256": "aea905ad8d2c5af4daa5f9b9f35bc92ac867e161b181c5b2fffc0d8b54977988",
+    "tempos": [
+      [0, 0],
+      [0.08, 0.64],
+      [0.41, 1.046],
+      [0.48, 1.42],
+      [0.8, 1.45],
+      [1.73, 1.78],
+      [2.5, 2.5],
+      [8.85, 8.85],
+      [9.78, 9.18],
+      [10.27, 10.13],
+      [10.91, 10.91]
+    ]
+  }
+}

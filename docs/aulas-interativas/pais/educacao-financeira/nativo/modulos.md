@@ -1,10 +1,10 @@
 # Educação financeira • Acompanhar a aprendizagem financeira
 
-**Título do curso:** Educação financeira • Acompanhar a aprendizagem financeira
+**Título do curso:** Acompanhar a aprendizagem financeira
 
-**Descrição curta:** Aprender educação financeira com explicações em vídeo e prática progressiva.
+**Descrição curta:** Entenda o seu dinheiro e converse sobre ele em casa, do jeito de cada idade.
 
-**Descrição longa:** Base comum até o Ensino Médio e formação específica do papel.
+**Descrição longa:** A mesada acabou no sábado. Na quarta, veio o pedido: “só dessa vez, me dá o dinheiro do brinquedo?”. O que você responde? Nas 14 primeiras aulas, organize o seu próprio dinheiro: orçamento, parcelas, juros e investimentos, com uma ideia para levar para casa em cada aula. Nas seis últimas, veja como lidar com mesada, pedidos no mercado, compras em jogos e promessas de ganho fácil. No fim, faça um simulado.
 
 ## Módulo 1 · Fundamentos de educação financeira
 

@@ -12,7 +12,7 @@ export type JeitoDoZappy = 'speaking' | 'happy' | 'thinking' | 'sleeping' | 'cel
  * As cenas da família que os componentes divididos mostram: o prêmio, o adulto que ajuda, a turma
  * (Dedé, Debinha e o Zappy, na abertura e nas pausas da prova) e a comemoração com a taça.
  */
-export type CenaDaFamilia = 'familia' | 'premio' | 'adulto' | 'turma' | 'vitoria'
+export type CenaDaFamilia = 'familia' | 'premio' | 'adulto' | 'turma' | 'vitoria' | 'rosto-helena'
 
 const PecasDoKidsContexto = createContext<{
   chamarAdulto?: ChamarAdulto

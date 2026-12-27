@@ -172,6 +172,20 @@ await runKidsComponentBrowser(
           await page.setViewportSize({ width: largura, height: altura })
         }
 
+        const orientacao = jogo.getByRole('button', { name: 'Para o adulto', exact: true })
+        await orientacao.click()
+        const painel = jogo.getByRole('dialog', { name: 'Para o adulto' })
+        await painel.waitFor()
+        const ficha = await painel.boundingBox()
+        assert.equal(Math.round(ficha.x + ficha.width), largura, onde)
+        assert.equal(Math.round(ficha.y + ficha.height), altura, onde)
+        if (largura < 640) assert.ok(ficha.y > 0 && ficha.x === 0, onde)
+        else assert.equal(ficha.width, 540, onde)
+        await page.keyboard.press('Escape')
+        await painel.waitFor({ state: 'hidden' })
+        await page.waitForFunction(() => !document.querySelector('.kz-atras-da-janela'))
+        assert.deepEqual(await quadro.boundingBox(), caixa, onde)
+        assert.ok(await orientacao.evaluate((botao) => botao === document.activeElement), onde)
         // No meio do jogo, sair pergunta antes: a janela escurece também o menu.
         await volta.click()
         await jogo.getByRole('dialog', { name: 'Quer parar agora?' }).waitFor()

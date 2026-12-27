@@ -215,7 +215,7 @@ const manifest = ActivityManifestSchema.parse({
   contentVersion: 1,
   library: {
     slug: key,
-    title: 'Computação • Explorador • Intermediário',
+    title: 'Computação · Explorador · Intermediário',
     description:
       'Estação dos Comandos para crianças de 7 e 8 anos. Seis missões sobre repetição, negação, entrada e saída, criação de convites, senha e cuidado com o aparelho.',
     curriculumFramework: 'BNCC',

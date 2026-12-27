@@ -10,6 +10,19 @@ COURSE_INTROS = {
  'pais': 'Acompanhe a preparação com uma rotina acolhedora e ajudas que preservam a autonomia.',
  'professores': 'Planeje a preparação, observe as dificuldades e ofereça a ajuda de que cada aluno precisa.',
 }
+# A descrição do curso no cadastro. Abre com um caso que está nas aulas; nada de recado da equipe (códigos de
+# prova, "em produção", "staging"): a prova de cada ano fica em `provas`, no catalogo-cursos.json.
+COURSE_DESCRICOES = {
+ 'faisca': 'Descubra quantidades, formas e caminhos com peças, desenhos e pequenas histórias. Em cada aula, assista a dois vídeos e experimente o que aprendeu na tela. Você pode ouvir as instruções e mostrar o que descobriu sem precisar ler.',
+ 'explorador': 'Um muro de bloquinhos tem peças escondidas atrás. Como saber quantas são? Conte em grupos, procure o que se repete e siga as pistas para resolver problemas com números, formas, medidas e horas. Em cada aula, assista aos vídeos e pratique na tela. Você pode ouvir as instruções. O curso também prepara para a Olimpíada Mirim da OBMEP e, no 3º ano, para o Canguru de Matemática.',
+ 'construtor': 'Quantos quadradinhos cobrem um mural inteiro? Dá para saber sem contar um por um. Use desenhos e contas para resolver problemas com frações, porcentagens, área, medidas e as quatro operações, e aprenda a conferir a resposta. Em cada aula, assista aos vídeos e pratique na tela. O curso também prepara para a Olimpíada Mirim da OBMEP e para o Canguru de Matemática.',
+ 'inventor': 'Uma fita de LED troca de cor a cada segundo, sempre na mesma ordem. Que cor vai estar acesa no segundo 50? Aprenda a achar o padrão e a usar tabelas, barras, frações e figuras para resolver problemas que você nunca viu. Em cada aula, assista aos vídeos e pratique na tela. O curso também prepara para a OBMEP e para o Canguru de Matemática.',
+ 'arquiteto': 'Você tem 9 moedas, e cada fase do jogo dá 2 ou tira 2. Dá para chegar a 20? Descubra como mostrar que algo é impossível e use equações, gráficos, geometria e o cálculo de chances para resolver problemas. Em cada aula, assista aos vídeos e pratique na tela. O curso também prepara para a OBMEP e para o Canguru de Matemática.',
+ 'visionario': 'O padrão funcionou nas cinco primeiras vezes. Como ter certeza de que funciona sempre? Aprenda a construir demonstrações e a resolver problemas de funções, geometria, contagem e chances. Em cada aula, assista aos vídeos e pratique na tela. O curso também prepara para a OBMEP e para o Canguru de Matemática.',
+ 'realizador': 'Faz tempo que você não estuda Matemática? O curso retoma as contas, as frações e as medidas e segue até funções, geometria no espaço e demonstrações. Em cada aula, assista aos vídeos e pratique na tela, no seu ritmo. Para quem vai participar da OBMEP ou do Canguru de Matemática, o curso também prepara para a prova.',
+ 'pais': 'A escola avisou que vai ter olimpíada de Matemática, e você quer ajudar em casa. E se você não souber resolver os problemas? Não precisa saber. Em oito aulas, aprenda a fazer perguntas sem dar a resposta, a entender o que um erro mostra, a montar uma rotina curta e a chegar com calma ao dia da prova. Em cada aula, assista aos vídeos e pratique na tela. No fim, faça um simulado.',
+ 'professores': 'A turma arma a conta de divisão certinha, mas ninguém sabe dizer o que é o resto. Por onde começar? Em dez aulas, aprenda a descobrir de onde cada turma parte, a explicar com material, desenho e conta, a criar problemas em três níveis e a dar pistas sem entregar a resposta. Vale para turmas de 5 a 17 anos, mesmo que você nunca tenha preparado ninguém para a OBMEP ou o Canguru. No fim, faça um simulado.',
+}
 FAISCA_MODULES = [
  'Vamos fazer pares, juntar peças e descobrir a parte que se repete. Você pode mostrar o que pensou apontando ou brincando com as peças.',
  'Vamos girar formas, montar figuras e encontrar caminhos. Experimente com as peças e observe o que muda.',

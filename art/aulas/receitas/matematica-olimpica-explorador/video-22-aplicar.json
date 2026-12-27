@@ -1,0 +1,1192 @@
+{
+  "versao": 1,
+  "cenario": "clube-sala",
+  "esperaViva": true,
+  "atores": [
+    {
+      "id": "helena",
+      "x": 229,
+      "y": 147,
+      "escala": 1.14
+    },
+    {
+      "id": "debinha-crianca",
+      "x": 1674,
+      "y": 218,
+      "escala": 1.1,
+      "de": "a debinha tem uma"
+    }
+  ],
+  "pecas": [
+    {
+      "arte": "clube-detetive-fileiras-mini",
+      "id": "lembrar-0",
+      "x": 467,
+      "y": 261,
+      "escala": 1.26,
+      "de": "quatro flores em",
+      "ate": "a debinha tem uma"
+    },
+    {
+      "arte": "clube-detetive-fileiras-mini",
+      "id": "lembrar-1",
+      "x": 812,
+      "y": 261,
+      "escala": 1.26,
+      "de": "quatro flores em",
+      "ate": "a debinha tem uma"
+    },
+    {
+      "arte": "clube-detetive-fileiras-mini",
+      "id": "lembrar-2",
+      "x": 1157,
+      "y": 261,
+      "escala": 1.26,
+      "de": "quatro flores em",
+      "ate": "a debinha tem uma"
+    },
+    {
+      "arte": "clube-detetive-fileiras-memoria",
+      "id": "memoria",
+      "x": 800.0,
+      "y": 665,
+      "escala": 1,
+      "de": "três grupos de quatro",
+      "ate": "a debinha tem uma"
+    },
+    {
+      "arte": "clube-detetive-fileiras-cartela",
+      "id": "cartela",
+      "x": 685,
+      "y": 416,
+      "escala": 1,
+      "de": "a debinha tem uma",
+      "ate": "a tabuada",
+      "giro": [
+        {
+          "de": {
+            "fala": "agora vire",
+            "offset": 0.52,
+            "vez": 1,
+            "fim": false
+          },
+          "ate": {
+            "fala": "agora vire",
+            "offset": 1.52,
+            "vez": 1,
+            "fim": false
+          },
+          "voltasPorSegundo": 0.25
+        }
+      ],
+      "entrada": "fixa",
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-fileiras-fila-0",
+      "id": "fila-0",
+      "x": 701,
+      "y": 431,
+      "escala": 1,
+      "de": "seis doze agora",
+      "ate": "agora vire"
+    },
+    {
+      "arte": "clube-detetive-fileiras-seis-0",
+      "id": "seis-0",
+      "x": 1264.0,
+      "y": 423,
+      "escala": 1,
+      "de": "seis doze agora",
+      "ate": "agora vire"
+    },
+    {
+      "arte": "clube-detetive-fileiras-fila-1",
+      "id": "fila-1",
+      "x": 701,
+      "y": 516,
+      "escala": 1,
+      "de": "doze agora vire",
+      "ate": "agora vire"
+    },
+    {
+      "arte": "clube-detetive-fileiras-seis-1",
+      "id": "seis-1",
+      "x": 1264.0,
+      "y": 513,
+      "escala": 1,
+      "de": "doze agora vire",
+      "ate": "agora vire"
+    },
+    {
+      "arte": "clube-detetive-fileiras-virou-0",
+      "id": "virou-0",
+      "x": 871,
+      "y": 260,
+      "escala": 1,
+      "de": "dois quatro seis",
+      "ate": "duas vezes seis e seis"
+    },
+    {
+      "arte": "clube-detetive-fileiras-valor-par-0",
+      "id": "valor-par-0",
+      "x": 1077,
+      "y": 266,
+      "escala": 1,
+      "de": "dois quatro seis",
+      "ate": "duas vezes seis e seis"
+    },
+    {
+      "arte": "clube-detetive-fileiras-virou-1",
+      "id": "virou-1",
+      "x": 871,
+      "y": 345,
+      "escala": 1,
+      "de": "quatro seis oito",
+      "ate": "duas vezes seis e seis"
+    },
+    {
+      "arte": "clube-detetive-fileiras-valor-par-1",
+      "id": "valor-par-1",
+      "x": 1077,
+      "y": 351,
+      "escala": 1,
+      "de": "quatro seis oito",
+      "ate": "duas vezes seis e seis"
+    },
+    {
+      "arte": "clube-detetive-fileiras-virou-2",
+      "id": "virou-2",
+      "x": 871,
+      "y": 430,
+      "escala": 1,
+      "de": "seis oito dez",
+      "ate": "duas vezes seis e seis"
+    },
+    {
+      "arte": "clube-detetive-fileiras-valor-par-2",
+      "id": "valor-par-2",
+      "x": 1077,
+      "y": 436,
+      "escala": 1,
+      "de": "seis oito dez",
+      "ate": "duas vezes seis e seis"
+    },
+    {
+      "arte": "clube-detetive-fileiras-virou-3",
+      "id": "virou-3",
+      "x": 871,
+      "y": 515,
+      "escala": 1,
+      "de": "oito dez doze",
+      "ate": "duas vezes seis e seis"
+    },
+    {
+      "arte": "clube-detetive-fileiras-valor-par-3",
+      "id": "valor-par-3",
+      "x": 1077,
+      "y": 521,
+      "escala": 1,
+      "de": "oito dez doze",
+      "ate": "duas vezes seis e seis"
+    },
+    {
+      "arte": "clube-detetive-fileiras-virou-4",
+      "id": "virou-4",
+      "x": 871,
+      "y": 600,
+      "escala": 1,
+      "de": "dez doze duas",
+      "ate": "duas vezes seis e seis"
+    },
+    {
+      "arte": "clube-detetive-fileiras-valor-par-4",
+      "id": "valor-par-4",
+      "x": 1077,
+      "y": 606,
+      "escala": 1,
+      "de": "dez doze duas",
+      "ate": "duas vezes seis e seis"
+    },
+    {
+      "arte": "clube-detetive-fileiras-virou-5",
+      "id": "virou-5",
+      "x": 871,
+      "y": 685,
+      "escala": 1,
+      "de": "doze duas vezes",
+      "ate": "duas vezes seis e seis"
+    },
+    {
+      "arte": "clube-detetive-fileiras-valor-par-5",
+      "id": "valor-par-5",
+      "x": 1077,
+      "y": 691,
+      "escala": 1,
+      "de": "doze duas vezes",
+      "ate": "duas vezes seis e seis"
+    },
+    {
+      "arte": "clube-detetive-fileiras-antes",
+      "id": "antes",
+      "x": 450.0,
+      "y": 460,
+      "escala": 1,
+      "de": "duas vezes seis e seis",
+      "ate": "a tabuada"
+    },
+    {
+      "arte": "clube-detetive-fileiras-depois",
+      "id": "depois",
+      "x": 1102.0,
+      "y": 460,
+      "escala": 1,
+      "de": "e seis vezes dois",
+      "ate": "a tabuada"
+    },
+    {
+      "arte": "clube-detetive-fileiras-tab-3",
+      "id": "tab-3",
+      "x": 863.0,
+      "y": 190,
+      "escala": 1,
+      "de": "a tabuada",
+      "ate": "na do quatro"
+    },
+    {
+      "arte": "clube-detetive-fileiras-tab-3-linha-0",
+      "id": "tab-3-linha-0",
+      "x": 544,
+      "y": 314,
+      "escala": 1,
+      "de": "uma vez três",
+      "ate": "na do quatro",
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-fileiras-tab-3-linha-1",
+      "id": "tab-3-linha-1",
+      "x": 544,
+      "y": 437,
+      "escala": 1,
+      "de": "duas vezes três",
+      "ate": "na do quatro",
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-fileiras-tab-3-linha-2",
+      "id": "tab-3-linha-2",
+      "x": 544,
+      "y": 560,
+      "escala": 1,
+      "de": "três vezes três",
+      "ate": "na do quatro",
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-fileiras-tab-3-linha-3",
+      "id": "tab-3-linha-3",
+      "x": 544,
+      "y": 683,
+      "escala": 1,
+      "de": "quatro vezes três",
+      "ate": "na do quatro",
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-fileiras-tab-4",
+      "id": "tab-4",
+      "x": 863.0,
+      "y": 190,
+      "escala": 1,
+      "de": "na do quatro",
+      "ate": "na do cinco"
+    },
+    {
+      "arte": "clube-detetive-fileiras-tab-4-linha-0",
+      "id": "tab-4-linha-0",
+      "x": 544,
+      "y": 314,
+      "escala": 1,
+      "de": "quatro oito doze dezesseis",
+      "ate": "na do cinco",
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-fileiras-tab-4-linha-1",
+      "id": "tab-4-linha-1",
+      "x": 544,
+      "y": 437,
+      "escala": 1,
+      "de": "oito doze dezesseis",
+      "ate": "na do cinco",
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-fileiras-tab-4-linha-2",
+      "id": "tab-4-linha-2",
+      "x": 544,
+      "y": 560,
+      "escala": 1,
+      "de": "doze dezesseis",
+      "ate": "na do cinco",
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-fileiras-tab-4-linha-3",
+      "id": "tab-4-linha-3",
+      "x": 544,
+      "y": 683,
+      "escala": 1,
+      "de": "dezesseis",
+      "ate": "na do cinco",
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-fileiras-cinco",
+      "id": "cinco",
+      "x": 601.5,
+      "y": 345,
+      "escala": 1,
+      "de": "na do cinco",
+      "ate": "e você também"
+    },
+    {
+      "arte": "clube-detetive-fileiras-dezenas",
+      "id": "dezenas",
+      "x": 601.5,
+      "y": 541,
+      "escala": 1,
+      "de": "na do dez",
+      "ate": "e você também"
+    },
+    {
+      "arte": "clube-detetive-fileiras-problema",
+      "id": "problema",
+      "x": 803.0,
+      "y": 295,
+      "escala": 1,
+      "de": "duas vezes seis a debinha",
+      "ate": "no jogo"
+    },
+    {
+      "arte": "clube-detetive-fileiras-seis",
+      "id": "historia-0",
+      "x": 553,
+      "y": 453,
+      "escala": 1.35,
+      "de": "duas cartelas",
+      "ate": "no jogo"
+    },
+    {
+      "arte": "clube-detetive-fileiras-seis",
+      "id": "historia-1",
+      "x": 964,
+      "y": 453,
+      "escala": 1.35,
+      "de": "duas cartelas",
+      "ate": "no jogo"
+    },
+    {
+      "arte": "clube-detetive-fileiras-base",
+      "id": "base",
+      "x": 420,
+      "y": 215,
+      "escala": 1,
+      "de": "no jogo",
+      "ate": "imagine o desenho"
+    },
+    {
+      "arte": "clube-detetive-fileiras-inicio",
+      "id": "inicio",
+      "x": 420,
+      "y": 215,
+      "escala": 1,
+      "de": "no jogo",
+      "ate": "uma fileira duas",
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-fileiras-lapis-0",
+      "id": "lapis-0",
+      "x": 420,
+      "y": 215,
+      "escala": 1,
+      "de": "uma fileira duas",
+      "ate": "duas três quatro já",
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-dedo",
+      "id": "mais-0",
+      "x": 827,
+      "y": 614,
+      "escala": 1,
+      "de": {
+        "fala": "uma fileira duas",
+        "offset": -0.24,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": {
+        "fala": "uma fileira duas",
+        "offset": 0.16,
+        "vez": 1,
+        "fim": false
+      },
+      "frente": true,
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-fileiras-lapis-1",
+      "id": "lapis-1",
+      "x": 420,
+      "y": 215,
+      "escala": 1,
+      "de": "duas três quatro já",
+      "ate": "três quatro já",
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-dedo",
+      "id": "mais-1",
+      "x": 827,
+      "y": 614,
+      "escala": 1,
+      "de": {
+        "fala": "duas três quatro já",
+        "offset": -0.24,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": {
+        "fala": "duas três quatro já",
+        "offset": 0.16,
+        "vez": 1,
+        "fim": false
+      },
+      "frente": true,
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-fileiras-lapis-2",
+      "id": "lapis-2",
+      "x": 420,
+      "y": 215,
+      "escala": 1,
+      "de": "três quatro já",
+      "ate": "quatro já tem",
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-dedo",
+      "id": "mais-2",
+      "x": 827,
+      "y": 614,
+      "escala": 1,
+      "de": {
+        "fala": "três quatro já",
+        "offset": -0.24,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": {
+        "fala": "três quatro já",
+        "offset": 0.16,
+        "vez": 1,
+        "fim": false
+      },
+      "frente": true,
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-fileiras-lapis-3",
+      "id": "lapis-3",
+      "x": 420,
+      "y": 215,
+      "escala": 1,
+      "de": "quatro já tem",
+      "ate": "dois três quatro",
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-dedo",
+      "id": "mais-3",
+      "x": 827,
+      "y": 614,
+      "escala": 1,
+      "de": {
+        "fala": "quatro já tem",
+        "offset": -0.24,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": {
+        "fala": "quatro já tem",
+        "offset": 0.16,
+        "vez": 1,
+        "fim": false
+      },
+      "frente": true,
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-fileiras-lapis-4",
+      "id": "lapis-4",
+      "x": 420,
+      "y": 215,
+      "escala": 1,
+      "de": "dois três quatro",
+      "ate": "três quatro cinco",
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-dedo",
+      "id": "mais-4",
+      "x": 1161,
+      "y": 614,
+      "escala": 1,
+      "de": {
+        "fala": "dois três quatro",
+        "offset": -0.24,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": {
+        "fala": "dois três quatro",
+        "offset": 0.16,
+        "vez": 1,
+        "fim": false
+      },
+      "frente": true,
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-fileiras-lapis-5",
+      "id": "lapis-5",
+      "x": 420,
+      "y": 215,
+      "escala": 1,
+      "de": "três quatro cinco",
+      "ate": "quatro cinco se",
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-dedo",
+      "id": "mais-5",
+      "x": 1161,
+      "y": 614,
+      "escala": 1,
+      "de": {
+        "fala": "três quatro cinco",
+        "offset": -0.24,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": {
+        "fala": "três quatro cinco",
+        "offset": 0.16,
+        "vez": 1,
+        "fim": false
+      },
+      "frente": true,
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-fileiras-lapis-6",
+      "id": "lapis-6",
+      "x": 420,
+      "y": 215,
+      "escala": 1,
+      "de": "quatro cinco se",
+      "ate": "cinco se passar",
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-dedo",
+      "id": "mais-6",
+      "x": 1161,
+      "y": 614,
+      "escala": 1,
+      "de": {
+        "fala": "quatro cinco se",
+        "offset": -0.24,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": {
+        "fala": "quatro cinco se",
+        "offset": 0.16,
+        "vez": 1,
+        "fim": false
+      },
+      "frente": true,
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-fileiras-lapis-7",
+      "id": "lapis-7",
+      "x": 420,
+      "y": 215,
+      "escala": 1,
+      "de": "cinco se passar",
+      "ate": "com as estrelas",
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-dedo",
+      "id": "mais-7",
+      "x": 1161,
+      "y": 614,
+      "escala": 1,
+      "de": {
+        "fala": "cinco se passar",
+        "offset": -0.24,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": {
+        "fala": "cinco se passar",
+        "offset": 0.16,
+        "vez": 1,
+        "fim": false
+      },
+      "frente": true,
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-fileiras-grupos",
+      "id": "grupos",
+      "x": 648,
+      "y": 533,
+      "escala": 1,
+      "de": "toque no mais",
+      "ate": "uma fileira duas"
+    },
+    {
+      "arte": "clube-detetive-fileiras-cada",
+      "id": "cada",
+      "x": 964,
+      "y": 530,
+      "escala": 1,
+      "de": "viu onde",
+      "ate": "dois três quatro"
+    },
+    {
+      "arte": "clube-detetive-fileiras-passou",
+      "id": "passou",
+      "x": 987,
+      "y": 570,
+      "escala": 1,
+      "de": "se passar",
+      "ate": "toque em conferir e escolha o total"
+    },
+    {
+      "arte": "clube-detetive-dedo",
+      "id": "conferir",
+      "x": 1005,
+      "y": 727,
+      "escala": 1,
+      "de": "toque em conferir e escolha o total",
+      "ate": "e escolha o total",
+      "frente": true,
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-fileiras-opcoes",
+      "id": "opcoes",
+      "x": 557,
+      "y": 675,
+      "escala": 1,
+      "de": "e escolha o total",
+      "ate": "com as estrelas",
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-fileiras-outra",
+      "id": "outra",
+      "x": 420,
+      "y": 215,
+      "escala": 1,
+      "de": "com as estrelas",
+      "ate": "imagine o desenho",
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-dedo",
+      "id": "comparar",
+      "x": 1005,
+      "y": 727,
+      "escala": 1,
+      "de": "depois de conferir",
+      "ate": "imagine o desenho",
+      "frente": true,
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-fileiras-virar",
+      "id": "virar",
+      "x": 723,
+      "y": 232,
+      "escala": 1.6,
+      "de": "imagine o desenho",
+      "ate": "no final crie",
+      "giro": [
+        {
+          "de": {
+            "fala": "imagine o desenho",
+            "offset": 0.72,
+            "vez": 1,
+            "fim": false
+          },
+          "ate": {
+            "fala": "imagine o desenho",
+            "offset": 1.72,
+            "vez": 1,
+            "fim": false
+          },
+          "voltasPorSegundo": 0.25
+        }
+      ],
+      "entrada": "fixa",
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-fileiras-placa",
+      "id": "base-historia",
+      "x": 420,
+      "y": 214,
+      "escala": 1,
+      "de": "no final crie",
+      "ate": "se são seis",
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-fileiras-potes-0",
+      "id": "potes-0",
+      "x": 420,
+      "y": 214,
+      "escala": 1,
+      "de": "no final crie",
+      "ate": "quantos potes",
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-dedo",
+      "id": "escolha-0",
+      "x": 938,
+      "y": 569,
+      "escala": 1,
+      "de": {
+        "fala": "quantos potes",
+        "offset": -0.63,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": "quantos potes",
+      "frente": true,
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-fileiras-potes-1",
+      "id": "potes-1",
+      "x": 420,
+      "y": 214,
+      "escala": 1,
+      "de": "quantos potes",
+      "ate": "quantas coisas",
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-dedo",
+      "id": "escolha-1",
+      "x": 1168,
+      "y": 569,
+      "escala": 1,
+      "de": {
+        "fala": "quantas coisas",
+        "offset": -0.63,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": "quantas coisas",
+      "frente": true,
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-fileiras-potes-2",
+      "id": "potes-2",
+      "x": 420,
+      "y": 214,
+      "escala": 1,
+      "de": "quantas coisas",
+      "ate": "agora escolha",
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-dedo",
+      "id": "escolha-2",
+      "x": 700,
+      "y": 569,
+      "escala": 1,
+      "de": {
+        "fala": "agora escolha",
+        "offset": -0.63,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": "agora escolha",
+      "frente": true,
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-fileiras-potes-3",
+      "id": "potes-3",
+      "x": 420,
+      "y": 214,
+      "escala": 1,
+      "de": "agora escolha",
+      "ate": "termine com",
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-dedo",
+      "id": "escolha-3",
+      "x": 938,
+      "y": 569,
+      "escala": 1,
+      "de": {
+        "fala": "termine com",
+        "offset": -0.63,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": "termine com",
+      "frente": true,
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-fileiras-potes-4",
+      "id": "potes-4",
+      "x": 420,
+      "y": 214,
+      "escala": 1,
+      "de": "termine com",
+      "ate": "se são seis",
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-fileiras-pote",
+      "id": "pote-0",
+      "x": 464,
+      "y": 394,
+      "escala": 0.95,
+      "de": "se são seis",
+      "ate": "toque em conferir e escolha a resposta",
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-fileiras-pote",
+      "id": "pote-1",
+      "x": 631,
+      "y": 394,
+      "escala": 0.95,
+      "de": "se são seis",
+      "ate": "toque em conferir e escolha a resposta",
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-fileiras-pote",
+      "id": "pote-2",
+      "x": 798,
+      "y": 394,
+      "escala": 0.95,
+      "de": "se são seis",
+      "ate": "toque em conferir e escolha a resposta",
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-fileiras-pote",
+      "id": "pote-3",
+      "x": 965,
+      "y": 394,
+      "escala": 0.95,
+      "de": "se são seis",
+      "ate": "toque em conferir e escolha a resposta",
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-fileiras-pote",
+      "id": "pote-4",
+      "x": 1132,
+      "y": 394,
+      "escala": 0.95,
+      "de": "se são seis",
+      "ate": "toque em conferir e escolha a resposta",
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-fileiras-pote",
+      "id": "pote-5",
+      "x": 1299,
+      "y": 394,
+      "escala": 0.95,
+      "de": "se são seis",
+      "ate": "toque em conferir e escolha a resposta",
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-fileiras-de-tres",
+      "id": "de-tres",
+      "x": 477.0,
+      "y": 676,
+      "escala": 1,
+      "de": {
+        "fala": "conte de três em três",
+        "offset": 0.25,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": "toque em conferir e escolha a resposta"
+    },
+    {
+      "arte": "clube-detetive-fileiras-encerrar",
+      "id": "encerrar",
+      "x": 420,
+      "y": 214,
+      "escala": 1,
+      "de": "toque em conferir e escolha a resposta",
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-fileiras-fim-historia",
+      "id": "fim-historia",
+      "x": 845,
+      "y": 680,
+      "escala": 1,
+      "de": "toque em conferir e escolha a resposta"
+    }
+  ],
+  "camera": [
+    {
+      "alvo": "helena",
+      "plano": "medio-da-professora",
+      "zoom": 2.22,
+      "centroX": 951,
+      "centroY": 307,
+      "entradaS": 0,
+      "saidaS": 0,
+      "ate": "quatro flores em",
+      "compor": [
+        {
+          "ids": ["helena"],
+          "dx": 722,
+          "dy": -66,
+          "escala": 1
+        }
+      ]
+    },
+    {
+      "alvo": "cartela",
+      "plano": "detalhe",
+      "zoom": 1.35,
+      "centroX": 960,
+      "centroY": 522,
+      "entradaS": 0,
+      "saidaS": 0,
+      "de": {
+        "fala": "vamos contar uma",
+        "offset": 0.2,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": "a tabuada",
+      "compor": [
+        {
+          "ids": ["helena", "debinha-crianca"],
+          "ocultar": true,
+          "firme": true
+        }
+      ]
+    },
+    {
+      "alvo": "base",
+      "plano": "detalhe",
+      "zoom": 1.49,
+      "centroX": 960,
+      "centroY": 525,
+      "entradaS": 0,
+      "saidaS": 0,
+      "de": "vamos montar quatro",
+      "ate": "imagine o desenho",
+      "compor": [
+        {
+          "ids": ["helena", "debinha-crianca"],
+          "ocultar": true,
+          "firme": true
+        }
+      ]
+    },
+    {
+      "alvo": "base-historia",
+      "plano": "detalhe",
+      "zoom": 1.39,
+      "centroX": 960,
+      "centroY": 515,
+      "entradaS": 0,
+      "saidaS": 0,
+      "de": "no final crie",
+      "ate": "se são seis",
+      "compor": [
+        {
+          "ids": ["helena", "debinha-crianca"],
+          "ocultar": true,
+          "firme": true
+        }
+      ]
+    }
+  ],
+  "gestos": [
+    {
+      "ator": "debinha-crianca",
+      "em": "vou virar",
+      "pose": "apresentar",
+      "segundos": 1.7,
+      "alvo": "cartela"
+    },
+    {
+      "ator": "debinha-crianca",
+      "em": "se ela virar",
+      "pose": "pensar",
+      "segundos": 5.6,
+      "junto": true
+    },
+    {
+      "ator": "helena",
+      "em": "se ela virar",
+      "pose": "escuta",
+      "segundos": 5.83,
+      "junto": true
+    },
+    {
+      "ator": "helena",
+      "em": "desenhe os grupos",
+      "pose": "apresentar",
+      "segundos": 1.62,
+      "alvo": "dezenas"
+    },
+    {
+      "ator": "debinha-crianca",
+      "em": "quantos adesivos",
+      "pose": "pensar",
+      "segundos": 1.23
+    },
+    {
+      "ator": "helena",
+      "em": "se são seis",
+      "pose": "escuta",
+      "segundos": 7.9,
+      "junto": true
+    },
+    {
+      "ator": "debinha-crianca",
+      "em": "com três coisas",
+      "pose": "pensar",
+      "segundos": 6.65,
+      "junto": true
+    }
+  ],
+  "situacoes": [
+    {
+      "acao": "Retomar os três grupos de quatro.",
+      "ilustracao": "lembrar-0"
+    },
+    {
+      "acao": "Girar a cartela sem acrescentar adesivos.",
+      "ilustracao": "cartela"
+    },
+    {
+      "acao": "Ler o mesmo total em duas ordens.",
+      "ilustracao": "antes"
+    },
+    {
+      "acao": "Contar as linhas de três.",
+      "ilustracao": "tab-3"
+    },
+    {
+      "acao": "Comparar com grupos de quatro.",
+      "ilustracao": "tab-4"
+    },
+    {
+      "acao": "Formar duas cartelas.",
+      "ilustracao": "historia-1"
+    },
+    {
+      "acao": "Distinguir os controles.",
+      "ilustracao": "inicio"
+    },
+    {
+      "acao": "Montar as quatro fileiras de cinco lápis.",
+      "ilustracao": "lapis-7"
+    },
+    {
+      "acao": "Girar as estrelas na imaginação.",
+      "ilustracao": "virar"
+    },
+    {
+      "acao": "Escolher cada trecho da história.",
+      "ilustracao": "potes-0"
+    },
+    {
+      "acao": "Contar de três em três.",
+      "ilustracao": "pote-5"
+    },
+    {
+      "acao": "Conferir a história.",
+      "ilustracao": "fim-historia"
+    }
+  ],
+  "dialogos": [
+    {
+      "ator": "debinha-crianca",
+      "fala": "Vou virar a cartela de lado!",
+      "tomada": "fala-debinha-exp-mat-22",
+      "retiming": [
+        [0, 0],
+        [0.26, 0.19],
+        [0.6, 0.51],
+        [0.61, 0.55],
+        [0.82, 1.05],
+        [0.9, 1.16],
+        [1.62, 1.17],
+        [2.04, 1.89],
+        [2.16, 2.16]
+      ]
+    }
+  ],
+  "som": {
+    "ambiente": "jardim",
+    "volume": 0.38,
+    "efeitos": []
+  },
+  "tratamentoVoz": {
+    "sha256": "58627972f0a753839dc4c8015c155f5946b2cd3e4b48ac741db4f564cb7175bd",
+    "tempos": [
+      [10.87, 10.87],
+      [11.6, 11.29],
+      [11.98, 12.04],
+      [12.25, 12.3],
+      [14, 14],
+      [14.64, 14.21],
+      [15.69, 15.49],
+      [15.97, 16.04],
+      [16.27, 16.14],
+      [16.88, 16.86],
+      [17.03, 17.34],
+      [17.73, 17.73],
+      [31.82, 31.82],
+      [32.37, 32.02],
+      [32.67, 32.67]
+    ]
+  }
+}

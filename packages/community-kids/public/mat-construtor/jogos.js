@@ -603,7 +603,8 @@ function chaoECerca() {
         range(c)
           .map((x) => y * c + x)
           .filter((k) => !fora.includes(k) && !tapete.includes(k))
-    window.pintar = (k) => {
+    // Não pode se chamar `pintar`: é o nome de quem desenha a tela (`tela.js`), no mesmo escopo.
+    window.pintarChao = (k) => {
       const lista = m ? livres(Math.floor(k / c)) : [k],
         tudo = lista.every((t) => s.a.includes(t))
       s.a = tudo ? s.a.filter((t) => !lista.includes(t)) : [...new Set([...s.a, ...lista])]
@@ -621,7 +622,7 @@ function chaoECerca() {
               ? '<div class=cell style="background:' + gold + '"></div>'
               : btn(
                   '',
-                  'pintar(' + k + ')',
+                  'pintarChao(' + k + ')',
                   a.includes(k),
                   'aria-label="Fileira ' +
                     (Math.floor(k / c) + 1) +
@@ -2107,7 +2108,7 @@ function render() {
   board.className = 'board' + (cardMode ? ' cardFace' : '')
   board.innerHTML = jogo.tela
   board.querySelectorAll('button').forEach((el) => {
-    if (/^(toggle|pintar|ligar)\(/.test(el.getAttribute('onclick')))
+    if (/^(toggle|pintarChao|ligar)\(/.test(el.getAttribute('onclick')))
       el.setAttribute('aria-pressed', el.classList.contains('on') || el.classList.contains('hit'))
   })
   const escolhida = cardMode ? choice : picked

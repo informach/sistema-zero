@@ -10,11 +10,13 @@ import type { FaixaDoSimulado } from '../estado'
 
 /** A prova não veio ou não pôde ser lida. */
 export function ProvaNaoAbriu({
+  faixa,
   onTentar,
   onSair,
-}: Readonly<{ onTentar?: () => void; onSair: () => void }>) {
+}: Readonly<{ faixa: FaixaDoSimulado; onTentar?: () => void; onSair: () => void }>) {
   return (
     <TelaDoJogo
+      className="kz-jogo-pendente"
       barra={
         <BarraDoJogo
           rotulo="Esta prova"
@@ -23,29 +25,31 @@ export function ProvaNaoAbriu({
         />
       }
     >
-      <Palco lugar="atelie">
-        <Recado
-          falha
-          titulo="Este simulado não abriu"
-          ouvir={[
-            'Este simulado não abriu.',
-            'Pode ser a internet. O que você já respondeu está guardado.',
-          ]}
-          acoes={
-            <>
-              {onTentar ? (
-                <Botao papel="denovo" onClick={onTentar}>
-                  Tentar de novo
+      <Palco lugar={desde(faixa, 'inventor') ? 'lab' : 'atelie'}>
+        <div className="kz-no-lugar kz-impedimento">
+          <Recado
+            falha
+            titulo="Este simulado não abriu"
+            ouvir={[
+              'Este simulado não abriu.',
+              'Pode ser a internet. O que você já respondeu está guardado.',
+            ]}
+            acoes={
+              <>
+                {onTentar ? (
+                  <Botao papel="denovo" onClick={onTentar}>
+                    Tentar de novo
+                  </Botao>
+                ) : null}
+                <Botao papel="outro" icone={Mapa} onClick={onSair}>
+                  Voltar ao mapa
                 </Botao>
-              ) : null}
-              <Botao papel="outro" icone={Mapa} onClick={onSair}>
-                Voltar ao mapa
-              </Botao>
-            </>
-          }
-        >
-          Pode ser a internet. O que você já respondeu está guardado.
-        </Recado>
+              </>
+            }
+          >
+            Pode ser a internet. O que você já respondeu está guardado.
+          </Recado>
+        </div>
       </Palco>
     </TelaDoJogo>
   )

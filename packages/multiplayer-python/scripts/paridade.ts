@@ -1,9 +1,10 @@
 /**
  * MP-49: a sala do pacote local monta os MESMOS quadros que a sala online da plataforma.
  *
- * Um roteiro sorteado (com semente fixa) de entradas, saídas, controles, ações repetidas, pausa e
- * recomeço roda na `RoomAuthority` do serviço de salas (com o kernel no próprio processo) e, pelo
- * `testes/paridade_sala.py`, na `Sala` do pacote local com o kernel pelo wasmtime. Para cada passo
+ * Um roteiro sorteado (com semente fixa) de entradas, saídas, quedas (a soltura do movimento),
+ * controles, ações repetidas, pausa e recomeço roda na `RoomAuthority` do serviço de salas (com o
+ * kernel no próprio processo) e, pelo `testes/paridade_sala.py`, na `Sala` do pacote local com o
+ * kernel pelo wasmtime. Para cada passo
  * se comparam: o quadro que o kernel recebeu, o hash público do tick, o que cada vaga recebeu e o
  * que a vista do `sz` responde (navegador: `prepareConfirmedAuthoringView`; pacote: `Vista`).
  *
@@ -62,7 +63,12 @@ const uuid = () =>
 for (let vaga = 1; vaga <= 4; vaga++) passos.push({ op: 'ocupar', vaga, ocupante: `a${vaga}` })
 passos.push({ op: 'comecar' })
 for (let t = 1; t <= ticks; t++) {
+  // A queda sem `mp.leave` (o lugar fica): soltar o movimento rodando, pausado e já solto.
+  if (t === Math.floor(ticks * 0.2)) passos.push({ op: 'soltar', vaga: 2 })
+  if (t === Math.floor(ticks * 0.3))
+    passos.push({ op: 'soltar', vaga: 1 }, { op: 'soltar', vaga: 1 })
   if (t === Math.floor(ticks * 0.35)) passos.push({ op: 'sair', vaga: 3 })
+  if (t === Math.floor(ticks * 0.52)) passos.push({ op: 'soltar', vaga: 4 })
   if (t === Math.floor(ticks * 0.4)) passos.push({ op: 'ocupar', vaga: 3, ocupante: 'b3' })
   if (t === Math.floor(ticks * 0.5)) passos.push({ op: 'pausar' })
   if (t === Math.floor(ticks * 0.55)) passos.push({ op: 'continuar' })
@@ -193,6 +199,11 @@ for (const passo of passos) {
         break
       case 'sair':
         autoridade.leave(passo.vaga as 1)
+        plataforma.push({ op: passo.op })
+        break
+      case 'soltar':
+        // A queda sem consentimento: a sala online solta o movimento no `onLeave`.
+        autoridade.releaseMovement(passo.vaga as 1)
         plataforma.push({ op: passo.op })
         break
       case 'comecar': {

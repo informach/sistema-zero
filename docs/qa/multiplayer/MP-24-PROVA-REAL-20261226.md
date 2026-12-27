@@ -81,6 +81,14 @@ pela API do Railway, mas a ação foi bloqueada pelo modo automático. O `cc08fd
 build da imagem (`BUILD_IMAGE`, como os builds do mesmo `7615936275` no `escola` às 05:19 e 05:46) e
 nunca ficou no ar. **O roteiro precisa trocar `--from-source` por um redeploy com o SHA da staging.**
 
+**Roteiro corrigido (lote F, 26/12/2026; o passo 2 do recibo
+[`DURAVEL-MP23-MP24-20261225.md`](DURAVEL-MP23-MP24-20261225.md) também):** o redeploy da prova é o
+`redeploy` do MCP do Railway no serviço `multiplayer` do ambiente `staging` com `commitSha` = o SHA
+completo (40 caracteres) de `git rev-parse origin/staging`, logo depois de `git fetch origin
+staging`; antes de seguir, a lista de implantações tem de mostrar o deploy novo nesse commit. Nunca
+`railway redeploy --from-source` no multiplayer da staging. A configuração do serviço no Railway
+(o ramo dele) não muda.
+
 Cronologia (`f49454eb`, `abc4a6e568`):
 
 - **09:59:17 e 09:59:19:** as réplicas novas sobem (`418c97ea`, `4a9b8148`).

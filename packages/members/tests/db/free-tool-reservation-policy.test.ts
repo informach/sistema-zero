@@ -110,6 +110,63 @@ describe.skipIf(!accessRightsDatabaseUrl)('licença V1 no aceite transacional da
       ).length === 0
     )
   }
+  test('Molda de uma oferta antiga sem item próprio abre e salva até a revogação, sem substituir alocação', async () => {
+    const molda = { ...selection, resource: { ...selection.resource, tool: 'molda' as const } }
+    const reader = new DrizzleFreeToolAccessReader(db(), clock)
+    for (const allocated of [false, true]) {
+      const a = subject(allocated)
+      const preview = () =>
+        reader.read(a.source, molda, {
+          validUntil: a.context.validUntil,
+          assertCurrent: () => a.context.assertCurrent(),
+        })
+      const save = () =>
+        withLearningStorageWrite(db(), a.context.storage, clock, (tx, _identity, _at, budget) =>
+          assertFreeToolReservationOn(tx, a.context, molda, budget),
+        )
+      const id = randomUUID(),
+        productId = randomUUID()
+      await db()
+        .insert(entitlements)
+        .values({
+          id,
+          userId: a.payer,
+          productId,
+          productKind: 'course',
+          accessType: 'all_kids_courses',
+          offerId: id,
+          courseRef: null,
+          sourceKind: 'manual',
+          sourceId: `fixture:${id}`,
+          idempotencyKey: id,
+          snapshot: {
+            offerId: id,
+            offerSlug: 'comunidade-dos-criadores-mensal',
+            productId,
+            sku: 'comunidade-dos-criadores',
+            name: 'Plano de teste',
+            kind: 'course',
+            accessType: 'all_kids_courses',
+            courseRef: null,
+            fulfillment: { accessType: 'all_kids_courses' },
+            resolvedAt: clock().toISOString(),
+          },
+          grantedAt: clock(),
+          expiresAt: new Date(base + 60000),
+          createdAt: clock(),
+          updatedAt: clock(),
+        })
+      expect((await preview()).licenseOwned).toBe(!allocated)
+      if (allocated) expect(await failure(save())).toBeInstanceOf(AccessDeniedError)
+      else await save()
+      await db()
+        .update(entitlements)
+        .set({ status: 'revoked', revokedAt: clock() })
+        .where(eq(entitlements.id, id))
+      expect((await preview()).licenseOwned).toBe(false)
+      expect(await failure(save())).toBeInstanceOf(AccessDeniedError)
+    }
+  })
   test('compra familiar cobre a ferramenta do perfil admitido com conta criadora, inclusive na reserva', async () => {
     const a = subject(),
       b = subject()

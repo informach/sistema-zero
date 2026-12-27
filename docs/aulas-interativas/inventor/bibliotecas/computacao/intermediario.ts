@@ -193,7 +193,7 @@ const manifest = ActivityManifestSchema.parse({
   contentVersion: 1,
   library: {
     slug: key,
-    title: 'Computação • Inventor • Intermediário',
+    title: 'Computação · Inventor · Intermediário',
     description:
       'Missão Órbita para 11 e 12 anos. Depure um jogo, programe buscas, explore redes, recupere arquivos e pratique segurança e convivência digital.',
     curriculumFramework: 'BNCC',

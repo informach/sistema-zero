@@ -1642,7 +1642,7 @@ export function AberturaDoArquiteto({
 }>) {
   const [refDaTela, tamanho] = useTamanhoDaTela()
   const simulado = useMemo(() => lerSimulado(content), [content])
-  if (!simulado) return <ProvaNaoAbriu onSair={onSair} />
+  if (!simulado) return <ProvaNaoAbriu faixa={faixa} onSair={onSair} />
   const abertura = aberturaDaFaixa(simulado, faixa, tamanho === 'celular')
   const computacao = ehDeComputacao(simulado)
   const comHoje = faixa !== 'arquiteto' && temPlanoDoDia(simulado)

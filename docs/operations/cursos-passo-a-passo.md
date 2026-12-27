@@ -112,6 +112,12 @@ Dois caminhos com o mesmo resultado: o script `scripts/cursos/cadastrar-curso.ts
 1. **Curso.** Criar o curso (ou abrir o que já existe: os cursos antigos da Jornada do Criador
    nasceram do seed da Jornada, que saiu no lote FK de 07/12/2026, com módulo e aulas reservados).
    - Preencher com o `modulos.md`: título, subtítulo, descrição, capa, nível e trilha.
+     O título é só o nome próprio do curso ("O clube das invenções"), nas quatro áreas: a matéria já é o
+     nome da trilha, e a faixa tem campo próprio. O subtítulo é uma frase daquele curso, nunca uma frase
+     geral repetida em todas as faixas (decisão de 27/12/2026).
+     A descrição abre com um caso que está nas aulas ("O pão custa 6 reais, e você paga com uma nota de 10.
+     Quanto volta de troco?"), diz o que se aprende e como é a aula, e só então cita a olimpíada. Nunca leva
+     recado da equipe: código de prova, "em produção" ou "staging".
    - Em "Ferramentas que este curso libera no Estúdio", marcar os blocos do `blocos.json`.
 2. **Módulos e aulas.** No editor do curso, um módulo por linha do `modulos.md`, com o resumo, e as
    aulas na ordem.
@@ -314,7 +320,8 @@ precisa da versão da plataforma de 23/12/2026 no ambiente antes da importação
    - Abrir a trilha Criação de Jogos da faixa Faísca. Se ela não existir: **Nova trilha**, com
      Aplicativo Kids, Área Criação de Jogos e Faixa Faísca, e o nome, a frase e o "Nesta trilha você
      vai" do `trilha.json`. O nome da trilha é só a matéria ("Matemática", "Educação Financeira"): a
-     faixa é um campo da trilha e já aparece na tela (decisão de 27/12/2026).
+     faixa é um campo da trilha e já aparece na tela (decisão de 27/12/2026). A trilha de adultos não tem
+     faixa, então o nome diz para quem ela é: "Educação Financeira · Pais e responsáveis".
    - **Acrescentar curso** na ordem do arquivo; **Subir** e **Descer** acertam a ordem.
    - O item 1 da proposta, "Meu primeiro desenho no Pinta" (`jornada-faisca-extra-2`), entra antes
      dos 7, à mão, depois de receber a faixa Faísca no painel dele.

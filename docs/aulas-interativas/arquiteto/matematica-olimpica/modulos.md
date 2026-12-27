@@ -4,9 +4,13 @@
 
 **Descrição curta:** Conecte álgebra, geometria e contagem para resolver problemas com autonomia.
 
-**Descrição longa:** OBMEP 2; Canguru B no 8º ano e C no 9º ano. Combinar relações, justificar exclusões, procurar contraexemplos e revisar soluções. Todo o conteúdo necessário é ensinado nos vídeos; a apostila é apoio opcional.
+**Descrição longa:** Você tem 9 moedas, e cada fase do jogo dá 2 ou tira 2. Dá para chegar a 20? Descubra como mostrar que algo é impossível e use equações, gráficos, geometria e o cálculo de chances para resolver problemas. Em cada aula, assista aos vídeos e pratique na tela. O curso também prepara para a OBMEP e para o Canguru de Matemática.
 
 **Para quem:** Arquiteto, 13–14 anos.
+
+**Provas (só para a equipe):** OBMEP 2; Canguru B no 8º ano e C no 9º ano.
+
+**O que observar (só para a equipe):** Combinar relações, justificar exclusões, procurar contraexemplos e revisar soluções.
 
 ## Módulo 1 · Contar, comparar e transformar quantidades
 

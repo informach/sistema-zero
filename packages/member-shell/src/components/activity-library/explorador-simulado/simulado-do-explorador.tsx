@@ -73,7 +73,7 @@ export function SimuladoDoExplorador({
       faixa !== 'realizador' &&
       simulado.questoes.some((q) => q.tipo === 'explicacao'))
   )
-    return <ProvaNaoAbriu onSair={props.onSair} />
+    return <ProvaNaoAbriu faixa={faixa} onSair={props.onSair} />
   if (faixa === 'inventor')
     return <PlayerDoInventor {...props} simulado={simulado} gravarFala={gravarFala} midia={midia} />
   if (faixa === 'arquiteto' || faixa === 'visionario' || faixa === 'realizador')
@@ -135,7 +135,7 @@ export function EsperaDoSimulado({
 }) {
   const [refDaTela, tamanho] = useTamanhoDaTela()
   const simulado = useMemo(() => lerSimulado(content), [content])
-  if (!simulado) return <ProvaNaoAbriu onSair={onSair} />
+  if (!simulado) return <ProvaNaoAbriu faixa={faixa} onSair={onSair} />
   const titulo = 'Abrindo o simulado'
   const aviso = 'O Voltar já funciona.'
   return (

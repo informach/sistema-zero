@@ -22,6 +22,14 @@ MP-49) e a revisão de 07/12/2026 no topo do plano. Recibo: `docs/qa/multiplayer
 - **Nunca reescreva regra ou física em Python.** O kernel decide; a sala só monta quadros (a mesma
   ordem da sala online). Mudou `room-authority.ts`? Mude `sala.py` junto: a paridade
   (`scripts/paridade.ts`) compara quadro, hash público, entregas e a vista do `sz`.
+- **Queda solta o movimento (lote F, 26/12/2026).** Na queda sem `mp.leave` (conexão morta, lenta
+  ou fora do protocolo; nunca na saída consentida nem no fechamento), o `servidor_da_sala.py`
+  (`_cair`) chama `Sala.soltar_movimento(vaga)`, o `releaseMovement` da sala online: o último
+  movimento da vaga com os valores zero e a sequência acima de tudo o que ela mandou. O canal de
+  cada ação vem do `partida.json` (`apresentacao.channels`, que o Estúdio calculou com o
+  `multiplayerActionChannel`): a `Sala` exige `canais` e não reclassifica nada. A paridade tem o
+  passo `soltar` (rodando, repetido e pausado); `testes/test_servidor.py` prova que a tartaruga
+  para depois da queda e o lugar fica.
 - **Cópias geradas:** `autoria.py` (= `studio/.../multiplayer/authoring.py`), `contratos.py` e
   `wire.py` (= `multiplayer-sim/python`), `limites.py` (Core) e `requisitos-multiplayer.txt`
   (= `requirements-parity.txt`). Rode `bun packages/multiplayer-python/scripts/gerar.ts`; o CI

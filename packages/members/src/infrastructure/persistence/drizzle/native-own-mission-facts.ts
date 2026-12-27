@@ -66,7 +66,14 @@ export async function readNativeOwnMissionFacts(
             },
           },
           now,
-        ).executeQualified(payer, [scoped(CLUBE_ACCESS_REF), scoped(ESTUDIO_ACCESS_REF)])
+        ).executeQualified(
+          payer,
+          [scoped(CLUBE_ACCESS_REF), scoped(ESTUDIO_ACCESS_REF)],
+          context.identity.kind === 'learner_profile' && !context.requiresProfileAllocation
+            ? context.identity.profileId
+            : undefined,
+          { clube: false },
+        )
   // Cnull comprovado não consulta A/B e não vira uma conta substituta para o serviço V1.
   const owned = new Set([...(access?.access.grants ?? []), ...(access?.access.communities ?? [])])
   let liveSeat = false
