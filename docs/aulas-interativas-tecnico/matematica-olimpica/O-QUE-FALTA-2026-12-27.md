@@ -14,7 +14,9 @@ Comparação de 27/12/2026 entre a fala e a prática das 205 aulas, as habilidad
 | Inventor | 32 | 7 / 30 / 34 | 18 / 15 / 3 | 15 |
 | Arquiteto | 38 | 4 / 21 / 25 | 26 / 16 / 3 | 18 |
 | Visionário | 42 | 3 / 21 / 19 | 35 / 22 / 2 | 21 |
-| Realizador | 68 | 36 / 65 / 63 (só retoma) | 29 / 29 / 1 | 15 |
+| Realizador | 68 | 0 / 65 / 63 (128 códigos documentados) | 29 / 29 / 1 | 15 |
+
+**Como ler a linha do Realizador.** A faixa retoma conteúdos do 6º ano ao Ensino Médio. Dos 164 códigos da BNCC listados para Inventor, Arquiteto e Visionário, a planilha traz uma avaliação de 128 para o Realizador. Os outros 36 ficaram fora da contagem. A versão inicial do resumo os classificava como ensinados. Antes de confirmar essa classificação, é preciso registrar na planilha, por código, as aulas que demonstram a cobertura. O zero indica quantos registros do Realizador têm o veredito “ensina” nessa parte da planilha.
 
 ## Construtor (4º e 5º ano · 9 e 10 anos)
 

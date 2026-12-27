@@ -4262,33 +4262,27 @@
         {
           "key": "ideia",
           "titulo": "O mesmo tanto para cada um",
-          "fala": "[upbeat, welcoming voice] A Debinha quer pôr quinze biscoitos em três pratos, sem que um tenha mais que o outro. [curious] Quantos biscoitos vão em cada prato? [short pause] [confident, clear, unhurried voice] Um para cada prato, e de novo, até acabar. Cada volta gasta três biscoitos. [pleased, lively voice] Cinco em cada prato. Quinze dividido em três partes iguais dá cinco. [engaging, energetic, conversational voice] Repartir é dar o mesmo tanto para cada um. E o tanto de um prato é a terça parte de quinze. O vezes confere: três pratos de cinco juntam quinze de novo. E se fossem dezesseis biscoitos? Cinco em cada prato, e sobra um. O que sobra se chama resto. É como dar as cartas de um jogo: uma para cada, até o monte acabar. [upbeat, encouraging voice] Mostre nos dedos quantos biscoitos ficaram em cada prato. [short pause] Cada prato ficou com cinco. O biscoito que sobrou fica de fora.",
+          "fala": "[upbeat, welcoming voice] Oi! Chegou a hora do lanche! A Debinha tem quinze biscoitos e três pratos. Ela quer deixar a mesma quantidade em cada prato. [curious] Quantos biscoitos vão em cada prato? [short pause] [confident, clear, unhurried voice] Eu coloco um no primeiro prato, um no segundo e um no terceiro. Pronto! Usei três biscoitos numa volta. Vou continuar. Mais um em cada prato. Agora cada prato tem dois. Mais uma volta, três. Outra volta, quatro. E com os três últimos? [pleased, lively voice] Cinco em cada prato! Para escrever essa conta, começo com os quinze biscoitos. Esse sinal quer dizer dividido por. Divido pelos três pratos. Quinze dividido por três dá cinco. [engaging, energetic, conversational voice] Repartir é dar o mesmo tanto para cada um. E o tanto de um prato é a terça parte de quinze. Vamos conferir? Três pratos com cinco biscoitos em cada um. Três vezes cinco dá quinze. Olha, chegou mais um biscoito! Agora são dezesseis. Posso colocar esse biscoito inteiro num prato só? Aquele prato ficaria com mais! Como não vamos quebrar os biscoitos, fica um de fora. O que sobra se chama resto. É como dar as cartas de um jogo. Uma para cada pessoa. Se faltar carta para completar outra volta, a gente para. [upbeat, encouraging voice] Volte aos biscoitos. Olhe um prato só. Mostre nos dedos quantos biscoitos ficaram nesse prato. [short pause] Cada prato ficou com cinco. O biscoito que sobrou fica de fora.",
           "naTela": [
-            [
-              "A Debinha quer pôr quinze biscoitos em três pratos, sem que um tenha mais que o outro.",
-              "Debinha à mesa com quinze biscoitos e três pratos vazios. Helena à esquerda"
-            ],
+            ["Oi!", "Debinha à mesa com quinze biscoitos e três pratos vazios. Helena à esquerda"],
             ["Quantos biscoitos vão em cada prato?", "pausa de 3 s: nada se mexe"],
             [
-              "Um para cada prato, e de novo, até acabar.",
+              "Eu coloco um no primeiro prato, um no segundo e um no terceiro.",
               "os biscoitos vão um a um aos pratos, volta por volta, até a mesa ficar vazia"
             ],
-            ["Cinco em cada prato.", "o 5 aparece em cada prato; embaixo, 15 ÷ 3 = 5"],
+            ["Cinco em cada prato!", "o 5 aparece em cada prato; embaixo, 15 ÷ 3 = 5"],
             ["Repartir é dar o mesmo tanto para cada um.", "um dos três pratos ganha contorno"],
+            ["Vamos conferir?", "os três pratos se juntam; ao lado, 3 × 5 = 15"],
             [
-              "O vezes confere: três pratos de cinco juntam quinze de novo.",
-              "os três pratos se juntam; ao lado, 3 × 5 = 15"
-            ],
-            [
-              "E se fossem dezesseis biscoitos?",
+              "Olha, chegou mais um biscoito!",
               "um biscoito a mais aparece ao lado dos três pratos e fica de fora, com contorno"
             ],
             [
-              "É como dar as cartas de um jogo: uma para cada, até o monte acabar.",
+              "É como dar as cartas de um jogo.",
               "desenho de 2 a 3 s: cartas indo, uma a uma, para três lugares na mesa"
             ],
             [
-              "Mostre nos dedos quantos biscoitos ficaram em cada prato.",
+              "Volte aos biscoitos. Olhe um prato só. Mostre nos dedos quantos biscoitos ficaram nesse prato.",
               "pausa de 3 s: volta à mesa; os pratos parados"
             ]
           ]
@@ -4296,10 +4290,10 @@
         {
           "key": "aplicar",
           "titulo": "Metade, dobro e triplo",
-          "fala": "[thoughtful] Repartir em três partes iguais dá a terça parte. [upbeat, welcoming voice] O Dedé tem oito carrinhos e quer guardar a metade numa caixa. [curious] Quantos carrinhos vão para a caixa? [short pause] [confident, clear, unhurried voice] Metade é repartir em duas partes iguais: quatro para cá, quatro para lá. A metade de oito é quatro. [curious] E o dobro, também reparte? [engaging, energetic, conversational voice] É o contrário, Zappy: o dobro de oito são oito e mais oito, dezesseis. O triplo junta três iguais: vinte e quatro. [pleased, lively voice] Então: a metade reparte em dois, e o dobro junta dois iguais. [engaging, energetic, conversational voice] E você também pode inventar um problema para a conta: diga o total e quem vai repartir igual. [upbeat, encouraging voice] Agora é a sua vez: reparta doze maçãs em três pratos iguais. [curious] Quantas maçãs vão ficar em cada prato? [short pause] [upbeat, encouraging voice] Distribua uma maçã por prato e continue até acabar.",
+          "fala": "[thoughtful] Lembra dos quinze biscoitos? A Debinha dividiu em três pratos iguais. Cinco biscoitos em cada prato. Cinco é a terça parte de quinze. [upbeat, welcoming voice] O Dedé tem oito carrinhos e quer guardar a metade numa caixa. [curious] Quantos carrinhos vão para a caixa? [short pause] [confident, clear, unhurried voice] Para achar a metade, faço dois grupos iguais. Um carrinho na caixa e um no tapete. Vou fazer assim com todos. Quatro na caixa, quatro no tapete. A metade de oito é quatro. [curious] E o dobro, também reparte? [engaging, energetic, conversational voice] Para achar o dobro, a gente junta, Zappy. Olhe os oito carrinhos de novo. Agora imagine mais oito, bem aqui. Oito mais oito, dezesseis. Esse é o dobro de oito. E se eu juntar mais um grupo de oito? Dezesseis mais oito, vinte e quatro. Três grupos de oito. É o triplo de oito! [pleased, lively voice] Então: a metade reparte em dois, e o dobro junta dois iguais. [engaging, energetic, conversational voice] Você também pode inventar um problema para a conta. O Dedé dividiu oito carrinhos igualmente entre dois amigos. Quantos carrinhos cada um ganhou? [upbeat, encouraging voice] No jogo, divida doze maçãs entre três pratos. Toque em cada prato para colocar uma maçã. [engaging, energetic, conversational voice] Olhe o botão mais um para cada. Com um toque, vai uma maçã para cada prato! Se colocar demais num prato, toque no menos e depois no prato que tem menos. Quando acabarem as maçãs e os pratos estiverem iguais, toque em Conferir. Para achar a terça parte, conte as maçãs de um prato só. Depois, divida as catorze estrelas em dois pratos iguais. Atenção à pergunta depois de conferir! Ela pede o dobro das catorze estrelas do começo. Pense em dois grupos de catorze. No desafio, monte o triplo de quatro. Use o mais de grupos até chegar a três fileiras. Em cada grupo, deixe quatro maçãs. Depois de conferir, imagine que você tinha catorze maçãs. Quantas ficaram de fora? No final, crie uma história para vinte dividido por quatro. Escolha quem vai repartir e o que vai repartir. Termine perguntando quanto cada amigo ganhou. [curious] Qual número mostra quantos amigos vão receber? O vinte ou o quatro? [short pause] [upbeat, encouraging voice] O quatro! Reparta vinte igualmente entre quatro amigos. Quando a história estiver pronta, toque em Conferir e escolha a resposta.",
           "naTela": [
             [
-              "Repartir em três partes iguais dá a terça parte.",
+              "Lembra dos quinze biscoitos?",
               "o desenho da ideia da parte 1, pequeno, ao lado da Helena"
             ],
             [
@@ -4308,7 +4302,7 @@
             ],
             ["Quantos carrinhos vão para a caixa?", "pausa de 3 s: nada se mexe"],
             [
-              "Metade é repartir em duas partes iguais: quatro para cá, quatro para lá.",
+              "Para achar a metade, faço dois grupos iguais.",
               "os oito carrinhos se separam em dois grupos de quatro"
             ],
             [
@@ -4316,7 +4310,7 @@
               "o Zappy aparece na beira do tapete, longe dos carrinhos, e fala"
             ],
             [
-              "É o contrário, Zappy: o dobro de oito são oito e mais oito, dezesseis.",
+              "Para achar o dobro, a gente junta, Zappy.",
               "um segundo grupo de oito aparece ao lado, com o 16; depois um terceiro, com o 24"
             ],
             [
@@ -4324,16 +4318,36 @@
               "lado a lado: oito virando quatro e quatro; oito e oito virando dezesseis"
             ],
             [
-              "E você também pode inventar um problema para a conta: diga o total e quem vai repartir igual.",
+              "Você também pode inventar um problema para a conta.",
               "a conta 8 ÷ 2 vira a história dos carrinhos repartidos em dois grupos"
             ],
             [
-              "Agora é a sua vez: reparta doze maçãs em três pratos iguais.",
-              "fusão para o palco do jogo da aula 23: doze maçãs e três pratos vazios"
+              "No jogo, divida doze maçãs entre três pratos.",
+              "fusão para o palco do jogo da aula 23: doze maçãs e três pratos com o sinal de mais"
             ],
             [
-              "Quantas maçãs vão ficar em cada prato?",
-              "pausa de 3 s: nenhuma maçã vai para o prato"
+              "Olhe o botão mais um para cada.",
+              "distribuir, mostrar o erro, tirar uma e completar o prato com menos"
+            ],
+            [
+              "Quando acabarem as maçãs e os pratos estiverem iguais, toque em Conferir.",
+              "conferir a distribuição e destacar um prato"
+            ],
+            [
+              "Depois, divida as catorze estrelas em dois pratos iguais.",
+              "mostrar a divisão em dois e comparar com dois grupos de catorze"
+            ],
+            [
+              "No desafio, monte o triplo de quatro.",
+              "usar os dois controles. Mostrar as fileiras e a pergunta do resto"
+            ],
+            [
+              "No final, crie uma história para vinte dividido por quatro.",
+              "mostrar o início da história. Distinguir o total e os amigos"
+            ],
+            [
+              "Qual número mostra quantos amigos vão receber? O vinte ou o quatro?",
+              "pausa de 3 s: a conta e as opções de amigos"
             ]
           ]
         }
@@ -4375,32 +4389,35 @@
         {
           "key": "ideia",
           "titulo": "Pedaços iguais têm nome",
-          "fala": "[upbeat, welcoming voice] O Dedé quer dividir um bolo com mais duas pessoas, e todos vão ganhar o mesmo tanto. [curious] Olhe dois jeitos de cortar em três. Em qual deles cada um ganha a terça parte? Qual bolo foi cortado do jeito certo? [short pause] [pleased, lively voice] O dos pedaços iguais. Só assim cada pedaço é a terça parte do bolo. [engaging, energetic, conversational voice] O nome da parte diz em quantos pedaços iguais eu cortei. Em dois, metade. Em três, terça parte. Em quatro, quarta parte. [confident, clear, unhurried voice] Em cinco, quinta parte. Em dez, décima parte. [engaging, energetic, conversational voice] É como uma barra de chocolate: quanto mais gente divide a barra, menor é o pedaço de cada um. [upbeat, encouraging voice] Aponte com o dedo o pedaço que é a terça parte do bolo. [short pause] Uma das três partes iguais é a terça parte.",
+          "fala": "[upbeat, welcoming voice] Oi! O Dedé fez um bolo pra dividir com a Helena e a Debinha. São três pessoas e ele quer dar o mesmo tanto pra cada uma. [curious] Olhe dois jeitos de cortar em três. No primeiro bolo, o pedaço do meio é bem fininho. No outro, os três pedaços são iguais. Se você fosse o Dedé, qual desses bolos escolheria pra dividir? [short pause] [pleased, lively voice] O segundo! Vamos colocar um pedaço em cima do outro. Viu como encaixam direitinho? Cada pessoa ganha uma das três partes iguais. Essa é a terça parte do bolo. [engaging, energetic, conversational voice] O nome da parte diz em quantos pedaços iguais eu cortei. Quando corto em dois pedaços iguais, cada um é a metade. Em três, cada um é a terça parte. E se eu cortar em quatro? Um desses pedaços é a quarta parte. [confident, clear, unhurried voice] Em cinco, cada um é a quinta parte. Em dez, cada um é a décima parte. [engaging, energetic, conversational voice] Olhe essas duas barras de chocolate do mesmo tamanho. Uma pra dividir entre duas pessoas. Outra pra dividir entre dez. Reparou? Quanto mais gente divide a mesma barra em partes iguais, menor fica o pedaço de cada um. [upbeat, encouraging voice] Voltamos ao bolo do Dedé. Aponte com o dedo uma terça parte dele. [short pause] Pode apontar qualquer um dos três pedaços. Todos têm o mesmo tamanho!",
           "naTela": [
-            [
-              "O Dedé quer dividir um bolo com mais duas pessoas, e todos vão ganhar o mesmo tanto.",
-              "Dedé à mesa diante de um bolo retangular inteiro. Helena à esquerda"
-            ],
+            ["Oi!", "Dedé à mesa diante de um bolo retangular inteiro. Helena à esquerda"],
             [
               "Olhe dois jeitos de cortar em três.",
               "dois bolos iguais: um cortado em três pedaços iguais, o outro em três pedaços de tamanhos diferentes"
             ],
-            ["Qual bolo foi cortado do jeito certo?", "pausa de 3 s: nada se mexe"],
             [
-              "O dos pedaços iguais.",
+              "Se você fosse o Dedé, qual desses bolos escolheria pra dividir?",
+              "pausa de 3 s: nada se mexe"
+            ],
+            [
+              "O segundo!",
               "os três pedaços iguais deslizam um sobre o outro e batem certinho; um deles acende"
             ],
             [
               "O nome da parte diz em quantos pedaços iguais eu cortei.",
               "três bolos do mesmo tamanho, cortados em 2, 3 e 4; um pedaço de cada acende com o nome"
             ],
-            ["Em cinco, quinta parte.", "mais dois bolos do mesmo tamanho, cortados em 5 e em 10"],
             [
-              "É como uma barra de chocolate: quanto mais gente divide a barra, menor é o pedaço de cada um.",
+              "Em cinco, cada um é a quinta parte.",
+              "mais dois bolos do mesmo tamanho, cortados em 5 e em 10"
+            ],
+            [
+              "Olhe essas duas barras de chocolate do mesmo tamanho.",
               "desenho de 2 a 3 s: a mesma barra dividida em dois e em dez pedaços"
             ],
             [
-              "Aponte com o dedo o pedaço que é a terça parte do bolo.",
+              "Voltamos ao bolo do Dedé. Aponte com o dedo uma terça parte dele.",
               "pausa de 3 s: volta à mesa; o bolo de três pedaços iguais, parado"
             ]
           ]
@@ -4408,10 +4425,10 @@
         {
           "key": "aplicar",
           "titulo": "A parte de uma coleção",
-          "fala": "[thoughtful] Cortar em três pedaços iguais dá a terça parte. [upbeat, welcoming voice] Na feira, a Debinha comprou vinte morangos e vai dar a quarta parte deles. [interested, animated voice] Mas eu não vou cortar os morangos! [curious] Quantos morangos são a quarta parte de vinte? [short pause] [confident, clear, unhurried voice] Nem precisa cortar. Quarta parte: reparto os vinte em quatro grupos iguais. Ficam cinco em cada grupo. [pleased, lively voice] Um desses grupos é a quarta parte: cinco morangos. [engaging, energetic, conversational voice] A parte também pode ser de uma coleção. É só repartir em grupos iguais e pegar um. [upbeat, encouraging voice] Agora é a sua vez, com uma barra de quatro partes iguais. Pinte a quarta parte dela. [curious] Quantas dessas partes você vai pintar? [short pause] [upbeat, encouraging voice] Confira se as quatro partes têm o mesmo tamanho antes de pintar.",
+          "fala": "[thoughtful] Lembra do bolo do Dedé? Um dos três pedaços iguais era a terça parte. Agora, será que dá pra repartir sem cortar nada? [upbeat, welcoming voice] Na feira, a Debinha comprou vinte morangos e vai dar a quarta parte deles. [interested, animated voice] Mas eu não vou cortar os morangos! [curious] Quantos morangos são a quarta parte de vinte? [short pause] [confident, clear, unhurried voice] Não precisa cortar, Debinha! Pra achar a quarta parte, vou separar os vinte morangos em quatro potes. Coloco um em cada pote. De novo, um em cada pote. Agora tem dois em cada um. Mais uma volta, três. Outra, quatro. E com os últimos quatro morangos, ficam cinco em cada pote. [pleased, lively voice] Um desses grupos é a quarta parte: cinco morangos. [engaging, energetic, conversational voice] A parte também pode ser de uma coleção. É só repartir em grupos iguais e pegar um. [upbeat, encouraging voice] No jogo, a barra de chocolate tem quatro partes iguais. Toque num pedaço pra pintar. Ele fica laranja e aparece uma marquinha. Se mudar de ideia, toque de novo pra apagar. [engaging, energetic, conversational voice] Pinte a quarta parte da barra e toque em Conferir. Depois, compare a metade com a quarta parte. Qual é maior? Pense nas duas barras do mesmo tamanho. Na outra rodada, pinte a quinta parte de dez quadrinhos. Olhe de cima pra baixo. Cada coluna é um grupo. São cinco grupos iguais. [curious] Quantos quadrinhos tem um desses grupos? [short pause] [upbeat, encouraging voice] Conte os quadrinhos de uma coluna só. Depois de conferir, a pergunta muda pra décima parte. Aí pense em dez grupos iguais. Agora é com você!",
           "naTela": [
             [
-              "Cortar em três pedaços iguais dá a terça parte.",
+              "Lembra do bolo do Dedé?",
               "o desenho da ideia da parte 1, pequeno, ao lado da Helena"
             ],
             [
@@ -4423,17 +4440,31 @@
               "Debinha fala, protegendo o pote com as mãos; nada mais se mexe"
             ],
             ["Quantos morangos são a quarta parte de vinte?", "pausa de 3 s: nada se mexe"],
-            ["Nem precisa cortar.", "os vinte morangos se separam em quatro grupos de cinco"],
+            [
+              "Não precisa cortar, Debinha!",
+              "os vinte morangos se separam em quatro grupos de cinco"
+            ],
             [
               "Um desses grupos é a quarta parte: cinco morangos.",
               "um grupo acende, com o 5 ao lado"
             ],
             ["A parte também pode ser de uma coleção.", "os quatro grupos parados"],
             [
-              "Agora é a sua vez, com uma barra de quatro partes iguais.",
-              "fusão para o palco do jogo da aula 24: a barra com quatro partes iguais, sem pintura"
+              "No jogo, a barra de chocolate tem quatro partes iguais.",
+              "fusão para o palco do jogo da aula 24: a barra com quatro partes iguais, pintando e apagando um pedaço"
             ],
-            ["Quantas dessas partes você vai pintar?", "pausa de 3 s: nenhuma parte pintada"]
+            [
+              "Pinte a quarta parte da barra e toque em Conferir.",
+              "conferir e as duas barras, uma cortada ao meio e outra em quatro"
+            ],
+            [
+              "Na outra rodada, pinte a quinta parte de dez quadrinhos.",
+              "dez quadrinhos. Destacar cada coluna sem pintar"
+            ],
+            [
+              "Quantos quadrinhos tem um desses grupos?",
+              "pausa de 3 s: os cinco grupos sem pintura"
+            ]
           ]
         }
       ],
