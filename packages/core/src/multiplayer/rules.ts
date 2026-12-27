@@ -387,12 +387,15 @@ function inspect(rules: RulesArtifact): void {
       const at = `${path}[${index}]`
       const get = (value: RuleExpression) => expression(value, context, at)
       const publicInfo = (info: Info) => sink('public', null, info, context, at)
-      const vector = (values: readonly RuleExpression[]) => {
+      // No 2D o terceiro eixo é zero, menos no controle do corpo de peças, em que ele é correr
+      // (0 ou 1, conferido pelo kernel a cada entrada: `TileInput::new`).
+      const vector = (values: readonly RuleExpression[], thirdAxis = false) => {
         for (const [i, value] of values.entries()) {
           const info = get(value)
           requireRule(info.type.kind === 'number', at)
           publicInfo(info)
-          if (rules.dimension === '2d' && i === 2) requireRule(info.constant === 0, at)
+          if (rules.dimension === '2d' && i === 2 && !thirdAxis)
+            requireRule(info.constant === 0, at)
         }
       }
       switch (node.kind) {
@@ -523,7 +526,7 @@ function inspect(rules: RulesArtifact): void {
             if (node.kind === 'transform') vector(node.position)
             else {
               requireRule(entity.definition.controller !== 'none', at)
-              vector(node.axes)
+              vector(node.axes, entity.definition.controller === 'tile-platformer')
               const jump = get(node.jump)
               requireRule(jump.type.kind === 'boolean', at)
               publicInfo(jump)

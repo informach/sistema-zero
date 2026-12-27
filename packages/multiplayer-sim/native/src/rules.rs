@@ -437,14 +437,20 @@ impl Evaluator<'_> {
         sink(value.secret | c.controls, b::FieldScope::Public, None)
     }
     fn vector(&mut self, values: &b::ExpressionVector3, c: &Context) -> Result<[f64; 3]> {
+        let out = self.vector_values(values, c)?;
+        if *self.program.rules.dimension == b::RuleDimension::V2d {
+            ensure(out[2] == 0.0)?;
+        }
+        Ok(out)
+    }
+    /// Os três números, sem a régua do 2D: o controle do corpo de peças usa o terceiro eixo para
+    /// correr (0 ou 1, conferido em `TileInput::new`).
+    fn vector_values(&mut self, values: &b::ExpressionVector3, c: &Context) -> Result<[f64; 3]> {
         let mut out = [0.0; 3];
         for (i, e) in values.iter().enumerate() {
             let v = self.expr(e, c, 1)?;
             self.public(&v, c)?;
             out[i] = finite(v.atom.number()?)?;
-        }
-        if *self.program.rules.dimension == b::RuleDimension::V2d {
-            ensure(out[2] == 0.0)?;
         }
         Ok(out)
     }
@@ -792,14 +798,19 @@ impl Evaluator<'_> {
                             let controller =
                                 self.program.definition(&entity.definition)?.controller;
                             ensure(controller != b::EntityDefinitionController::None)?;
-                            let axes = self.vector(&v.axes, c)?;
+                            let tile = controller == b::EntityDefinitionController::TilePlatformer;
+                            let axes = if tile {
+                                self.vector_values(&v.axes, c)?
+                            } else {
+                                self.vector(&v.axes, c)?
+                            };
                             let jump = self.expr(&v.jump, c, 1)?;
                             self.public(&jump, c)?;
                             let jump = jump.atom.boolean()?;
                             // O corpo de peças guarda o controle (eixos e pulo segurado): o passo
                             // do resolvedor mede o aperto, o buffer e o corte do pulo e decide a
                             // velocidade a cada passo, como a campanha (`tiles2d.rs`).
-                            if controller == b::EntityDefinitionController::TilePlatformer {
+                            if tile {
                                 let input = TileInput::new(axes, jump)?;
                                 self.data.entity_mut(h.id)?.tile_input = Some(input);
                             } else {
