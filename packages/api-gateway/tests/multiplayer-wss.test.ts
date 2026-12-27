@@ -969,6 +969,124 @@ describe('6.6 (MP-24): a borda leva o socket ao processo dono da sala', () => {
   })
 })
 
+describe('MP-59: anel com kid do bilhete na borda', () => {
+  const K1 = Buffer.alloc(32, 7)
+  const K2 = Buffer.alloc(32, 9)
+  const ringKey = (secret: Buffer, kid: string, purpose: string) =>
+    createHmac('sha256', secret).update(`sistemazero/multiplayer/${purpose}/v2/${kid}`).digest()
+  /** O bilhete com kid, escrito à parte (o contrato: `kid.payload.assinatura`, mensagem v2). */
+  function kidTicket(kid: string, secret: Buffer) {
+    const now = Date.now()
+    const claims: TicketClaims = {
+      v: 1,
+      aud: 'multiplayer-socket',
+      jti: randomUUID(),
+      sub: randomUUID(),
+      room: randomUUID(),
+      gen: 1,
+      node: NODE,
+      sid: `sess_${randomUUID().slice(0, 8)}`,
+      iat: now,
+      exp: now + 15_000,
+    }
+    const payload = b64url(JSON.stringify(claims))
+    const signature = b64url(
+      createHmac('sha256', ringKey(secret, kid, 'upgrade-ticket'))
+        .update(`mp-upgrade-ticket.v2.${kid}.${payload}`)
+        .digest(),
+    )
+    return { claims, value: `${kid}.${payload}.${signature}` }
+  }
+
+  test('passo 2 (`k2,k1`): aceita o bilhete das duas chaves, assina a prova com a nova (kid.assinatura)', async () => {
+    const up = upstream()
+    cleanup.push(() => up.stop())
+    const ring = `k2:${K2.toString('base64')},k1:${K1.toString('base64')}`
+    const gw = await gateway(configFor(up.port, { ticketKeys: ring }))
+    for (const [kid, secret] of [
+      ['k1', K1],
+      ['k2', K2],
+    ] as const) {
+      const { claims, value } = kidTicket(kid, secret)
+      const client = connect(gw.port, socketPath(claims, value))
+      expect(await client.opened).toBe(true)
+      await until(
+        () => up.upgrades.some((seen) => seen.headers['x-mp-upgrade-ticket'] === value),
+        'upgrade no processo dono',
+      )
+      const headers =
+        up.upgrades.find((seen) => seen.headers['x-mp-upgrade-ticket'] === value)?.headers ?? {}
+      const at = headers['x-mp-upgrade-at'] ?? ''
+      expect(headers['x-mp-upgrade-proof']).toBe(
+        `k2.${b64url(
+          createHmac('sha256', ringKey(K2, 'k2', 'upgrade-proof'))
+            .update(`mp-upgrade-proof.v2.k2.${claims.jti}.${ORIGIN}.${at}`)
+            .digest(),
+        )}`,
+      )
+    }
+  })
+
+  test('sem `legado` no anel, o bilhete sem kid e o de chave fora do anel são recusados (401)', async () => {
+    const up = upstream()
+    cleanup.push(() => up.stop())
+    const gw = await gateway(configFor(up.port, { ticketKeys: `k1:${K1.toString('base64')}` }))
+    const legacy = ticket()
+    expect(await handshakeStatus(gw.port, socketPath(legacy.claims, legacy.value))).toBe(401)
+    const foreign = kidTicket('k2', K2)
+    expect(await handshakeStatus(gw.port, socketPath(foreign.claims, foreign.value))).toBe(401)
+    // O kid de uma chave do anel na assinatura de outra.
+    const swapped = kidTicket('k2', K1)
+    expect(await handshakeStatus(gw.port, socketPath(swapped.claims, swapped.value))).toBe(401)
+    expect(up.upgrades).toEqual([])
+  })
+
+  test('a variável lida do ambiente: vale, `pendente` é ausente e a inválida desliga a borda sem mostrar o valor', () => {
+    const resilience = {
+      loadBalancer: 'round-robin' as const,
+      timeoutMs: 15_000,
+      circuitBreaker: { enabled: true, failureRate: 0.5, minThroughput: 20, cooldownMs: 10_000 },
+      retry: { maxRetries: 1, baseDelayMs: 50, maxDelayMs: 1_000 },
+    }
+    const env = {
+      MULTIPLAYER_URL: 'http://multiplayer.railway.internal:3019',
+      MULTIPLAYER_INTERNAL_TOKEN: TOKEN,
+      MULTIPLAYER_SOCKET_ORIGINS: ORIGIN,
+    }
+    const ring = `legado,k1:${K1.toString('base64')}`
+    expect(
+      multiplayerGatewayFromEnv(
+        { ...env, MULTIPLAYER_SOCKET_TICKET_KEYS: ring },
+        resilience,
+        () => {},
+      )?.socket.ticketKeys,
+    ).toBe(ring)
+    for (const absent of ['', 'pendente', undefined])
+      expect(
+        multiplayerGatewayFromEnv(
+          { ...env, MULTIPLAYER_SOCKET_TICKET_KEYS: absent },
+          resilience,
+          () => {},
+        )?.socket.ticketKeys,
+      ).toBeUndefined()
+    const secret = Buffer.alloc(16, 3).toString('base64')
+    const warnings: string[] = []
+    expect(
+      multiplayerGatewayFromEnv(
+        { ...env, MULTIPLAYER_SOCKET_TICKET_KEYS: `k1:${secret}` },
+        resilience,
+        (m) => warnings.push(m),
+      ),
+    ).toBeNull()
+    expect(warnings.length).toBe(1)
+    expect(warnings.join(' ').includes(secret)).toBe(false)
+    // O schema da rota também recusa o anel inválido.
+    expect(() =>
+      socketRouteConfigSchema.parse(socketRoute({ ticketKeys: `k1:${secret}` })),
+    ).toThrow()
+  })
+})
+
 describe('MP-20: configuração da borda do Multiplayer', () => {
   const resilience = {
     loadBalancer: 'round-robin' as const,

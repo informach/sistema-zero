@@ -66,3 +66,56 @@ describe('configuração do ambiente implantado (MP-59)', () => {
       )
   })
 })
+
+describe('MP-59: os anéis com kid no boot', () => {
+  const k1 = `k1:${Buffer.alloc(32, 1).toString('base64')}`
+  test('anel válido sobe; ausente, vazio ou `pendente` é só a chave de antes', () => {
+    const env = loadEnv({
+      ...validDeployedEnv,
+      MP_SOCKET_TICKET_KEYS: `${k1},legado`,
+      MP_NODE_REGISTRY_KEYS: `legado,${k1}`,
+    })
+    expect(env.MP_SOCKET_TICKET_KEYS).toBe(`${k1},legado`)
+    expect(env.MP_NODE_REGISTRY_KEYS).toBe(`legado,${k1}`)
+    for (const absent of ['', 'pendente']) {
+      const plain = loadEnv({
+        ...validDeployedEnv,
+        MP_SOCKET_TICKET_KEYS: absent,
+        MP_NODE_REGISTRY_KEYS: absent,
+      })
+      expect(plain.MP_SOCKET_TICKET_KEYS).toBeUndefined()
+      expect(plain.MP_NODE_REGISTRY_KEYS).toBeUndefined()
+    }
+    // O anel do registro sozinho, sem o segredo de antes, também serve ao Redis dos nós.
+    expect(
+      loadEnv({ ...validDeployedEnv, MP_NODE_REGISTRY_KEY: '', MP_NODE_REGISTRY_KEYS: k1 })
+        .MP_NODE_REGISTRY_KEYS,
+    ).toBe(k1)
+  })
+
+  test('anel inválido recusa o boot, sem repetir o valor na mensagem', () => {
+    const short = `k1:${Buffer.alloc(16, 1).toString('base64')}`
+    for (const [name, value] of [
+      ['MP_SOCKET_TICKET_KEYS', short],
+      ['MP_SOCKET_TICKET_KEYS', `${k1},${k1}`],
+      ['MP_NODE_REGISTRY_KEYS', 'k1:nao base64'],
+    ] as const) {
+      let message = ''
+      try {
+        loadEnv({ ...validDeployedEnv, [name]: value })
+      } catch (error) {
+        message = String(error)
+      }
+      expect(message).toContain(name)
+      expect(message.includes(value)).toBe(false)
+    }
+    // `legado` sem o segredo de antes não vale.
+    expect(() =>
+      loadEnv({
+        ...validDeployedEnv,
+        MP_NODE_REGISTRY_KEY: '',
+        MP_NODE_REGISTRY_KEYS: `legado,${k1}`,
+      }),
+    ).toThrow('MP_NODE_REGISTRY_KEYS')
+  })
+})
