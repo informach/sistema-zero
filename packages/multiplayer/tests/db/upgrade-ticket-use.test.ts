@@ -159,7 +159,9 @@ dbTest(
     // O dono, na geração certa, grava; depois de a sala fechar, nem ele.
     await insert({})
     expect(await uses(rig, created.roomId)).toBe(1)
-    expect(await store(processId).close(created.roomId, created.generation, 'host-closed')).toBe(true)
+    expect(await store(processId).close(created.roomId, created.generation, 'host-closed')).toBe(
+      true,
+    )
     expect(await sqlRejection(insert({}))).toEqual({
       code: '23514',
       constraint: 'room_write_closed',
