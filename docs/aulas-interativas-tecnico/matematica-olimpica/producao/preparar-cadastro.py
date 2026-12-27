@@ -49,7 +49,7 @@ def prepare():
             'learner': 'parents' if course['band'] == 'pais' else 'child',
             'ageBand': None if mediation else course['band'], 'modules': modules,
             'subtitle': COURSE_INTROS[course['band']],
-            'description': COURSE_DESCRICOES.get(course['band']) or course['provas'] + ' ' + COURSE_INTROS[course['band']] + ' Os vídeos estão em produção. Em staging, você já pode conferir a organização e os materiais preparados.',
+            'description': COURSE_DESCRICOES[course['band']],
         })
         for kind in ('bibliotecas', 'simulados', 'desafios'):
             pasta = folder.parent / 'bibliotecas/matematica-olimpica' if kind == 'bibliotecas' else folder / kind

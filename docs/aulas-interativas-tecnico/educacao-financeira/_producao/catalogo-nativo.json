@@ -1731,9 +1731,9 @@
     {
       "profile": "realizador-responsaveis",
       "slug": "educacao-financeira-realizador-responsaveis",
-      "title": "Educação financeira • Acompanhar a aprendizagem financeira",
-      "subtitle": "Educação financeira com explicações em vídeo e prática progressiva.",
-      "description": "Preparação adaptada ao perfil pedagógico. Curso em produção: vídeos planejados, ainda não gravados. Uso de revisão em staging.",
+      "title": "Acompanhar a aprendizagem financeira",
+      "subtitle": "Entenda o seu dinheiro e converse sobre ele em casa, do jeito de cada idade.",
+      "description": "A mesada acabou no sábado. Na quarta, veio o pedido: “só dessa vez, me dá o dinheiro do brinquedo?”. O que você responde? Nas 14 primeiras aulas, organize o seu próprio dinheiro: orçamento, parcelas, juros e investimentos, com uma ideia para levar para casa em cada aula. Nas seis últimas, veja como lidar com mesada, pedidos no mercado, compras em jogos e promessas de ganho fácil. No fim, faça um simulado.",
       "folder": "docs/aulas-interativas/pais/educacao-financeira/nativo",
       "audience": "kids",
       "learner": "parents",
@@ -2200,9 +2200,9 @@
     {
       "profile": "realizador-educadores",
       "slug": "educacao-financeira-realizador-educadores",
-      "title": "Educação financeira • Ensinar educação financeira",
-      "subtitle": "Educação financeira com explicações em vídeo e prática progressiva.",
-      "description": "Preparação adaptada ao perfil pedagógico. Curso em produção: vídeos planejados, ainda não gravados. Uso de revisão em staging.",
+      "title": "Ensinar educação financeira",
+      "subtitle": "Planeje aulas sobre dinheiro para cada idade, sem expor a vida de nenhuma família.",
+      "description": "A turma copiou a fórmula do quadro e acertou a lista inteira. Na prova, quase todo mundo errou. O que faltou? Nas 14 primeiras aulas, revise orçamento, juros, inflação e investimentos, com uma ideia para levar para a sala em cada aula. Nas seis últimas, aprenda a planejar, a adaptar para cada idade, a criar problemas, a dar pistas sem entregar a resposta e a avaliar. O curso também ajuda a preparar a turma para a OLITEF, a olimpíada de educação financeira. No fim, faça um simulado.",
       "folder": "docs/aulas-interativas/professores/educacao-financeira/nativo",
       "audience": "adult",
       "learner": "child",
@@ -3189,7 +3189,7 @@
     {
       "key": "educacao-financeira-realizador-responsaveis",
       "profile": "realizador-responsaveis",
-      "title": "Educação financeira • Acompanhar a aprendizagem financeira",
+      "title": "Acompanhar a aprendizagem financeira",
       "audience": "adult",
       "ageBand": null,
       "items": [
@@ -3214,7 +3214,7 @@
     {
       "key": "educacao-financeira-realizador-educadores",
       "profile": "realizador-educadores",
-      "title": "Educação financeira • Ensinar educação financeira",
+      "title": "Ensinar educação financeira",
       "audience": "adult",
       "ageBand": null,
       "items": [

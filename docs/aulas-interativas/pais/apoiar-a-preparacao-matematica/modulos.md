@@ -4,9 +4,13 @@
 
 **Descrição curta:** Acompanhe a preparação com uma rotina acolhedora e ajudas que preservam a autonomia.
 
-**Descrição longa:** Acompanhamento da preparação; não é curso de aluno. Escolher e justificar intervenções adequadas ao objetivo, perfil e evidência do estudante. Todo o conteúdo necessário é ensinado nos vídeos; a apostila é apoio opcional.
+**Descrição longa:** A escola avisou que vai ter olimpíada de Matemática, e você quer ajudar em casa. E se você não souber resolver os problemas? Não precisa saber. Em oito aulas, aprenda a fazer perguntas sem dar a resposta, a entender o que um erro mostra, a montar uma rotina curta e a chegar com calma ao dia da prova. Em cada aula, assista aos vídeos e pratique na tela. No fim, faça um simulado.
 
 **Para quem:** Pais e responsáveis, Formação adulta.
+
+**Provas (só para a equipe):** Acompanhamento da preparação; não é curso de aluno.
+
+**O que observar (só para a equipe):** Escolher e justificar intervenções adequadas ao objetivo, perfil e evidência do estudante.
 
 ## Módulo 1 · Preparar sem transformar a casa em uma prova
 
