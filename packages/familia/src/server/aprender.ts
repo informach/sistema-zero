@@ -83,20 +83,21 @@ async function readEmAndamento(
 
 /** "A trilha das crianças": a faixa de cada criança e o guia dela (um curso para responsáveis). */
 async function readCriancas(
-  parentCatalog: readonly CatalogCourseView[] | null,
+  parentCatalog: Promise<readonly CatalogCourseView[] | null>,
 ): Promise<{ temCrianca: boolean; criancas: Read<CriancaDaTrilha[]> | null }> {
   const session = await getSession().catch(() => null)
-  const [frame, bands] = await Promise.all([
+  const [frame, bands, catalog] = await Promise.all([
     readFrameChildren(session).catch(() => null),
     Promise.resolve()
       .then(() => shell.members.ageBandsReadonly())
       .catch(() => null),
+    parentCatalog,
   ])
   if (!frame) return { temCrianca: false, criancas: null }
   if (!frame.temCrianca) return { temCrianca: false, criancas: null }
   // O diretório respondeu que há criança, mas sem nomes: a leitura falhou.
   if (!frame.criancas.length) return { temCrianca: true, criancas: FALHOU }
-  const parentById = new Map((parentCatalog ?? []).map((course) => [course.courseId, course]))
+  const parentById = new Map((catalog ?? []).map((course) => [course.courseId, course]))
   const guias = new Map(
     (bands?.bands ?? []).flatMap((band) => {
       const course = band.guideCourseId ? parentById.get(band.guideCourseId) : undefined
@@ -134,13 +135,23 @@ export async function readAprender(now: Date = new Date()): Promise<AprenderRead
   const myCourses = studyCoursesOf(collection.body)
   if (!myCourses) throw new Error('Não foi possível consultar seus cursos. Tente novamente.')
 
-  const [catalog, savedRead, tracks, parentCatalog, parentCollection, notes] = await Promise.all([
-    listCatalog().catch(() => null),
+  // O guia das crianças usa o mesmo catálogo. Diretório e faixas já podem ser lidos
+  // enquanto a vitrine responde. Salvos e trilhas não atrasam a busca da próxima aula.
+  const catalogoPais = listParentCatalog()
+    .then((reply) =>
+      reply.status === 200 && Array.isArray(reply.body?.courses) ? reply.body.courses : null,
+    )
+    .catch(() => null)
+  const complementos = Promise.all([
     listSavedCoursesReadonly().catch(() => null),
     Promise.resolve()
       .then(() => shell.members.bandTracksReadonly())
       .catch(() => null),
-    listParentCatalog().catch(() => null),
+    readCriancas(catalogoPais),
+  ])
+  const [catalog, parentCourses, parentCollection, notes] = await Promise.all([
+    listCatalog().catch(() => null),
+    catalogoPais,
     listParentCourses().catch(() => null),
     readNextSteps(),
   ])
@@ -152,10 +163,6 @@ export async function readAprender(now: Date = new Date()): Promise<AprenderRead
   // As duas vitrines têm disponibilidade independente: a falha de uma não comprova a outra vazia.
   const parentStudy =
     parentCollection?.status === 200 ? studyCoursesOf(parentCollection.body) : null
-  const parentCourses =
-    parentCatalog?.status === 200 && Array.isArray(parentCatalog.body?.courses)
-      ? parentCatalog.body.courses
-      : null
   const parentAvailable = parentCourses !== null && parentStudy !== null
   const courses = withParentCourses(
     adultCourses,
@@ -163,19 +170,19 @@ export async function readAprender(now: Date = new Date()): Promise<AprenderRead
       ? learnCoursesOf(parentCourses, parentStudy, { forParents: true })
       : [],
   )
-  const saved: SavedCourseRef[] | null =
-    savedRead?.status === 200 && Array.isArray(savedRead.body?.courses)
-      ? [...savedRead.body.courses]
-      : null
   const watching = ordemDeContinuar(
     continueWatching(courses),
     notes.state === 'ok' ? notes.value : null,
   ).slice(0, 2)
 
-  const [emAndamento, family] = await Promise.all([
+  const [emAndamento, [savedRead, tracks, family]] = await Promise.all([
     Promise.all(watching.map((course) => readEmAndamento(course, notes))),
-    readCriancas(parentCourses),
+    complementos,
   ])
+  const saved: SavedCourseRef[] | null =
+    savedRead?.status === 200 && Array.isArray(savedRead.body?.courses)
+      ? [...savedRead.body.courses]
+      : null
 
   return {
     kind: 'aprender',
