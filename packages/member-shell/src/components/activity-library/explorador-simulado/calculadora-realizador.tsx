@@ -1,7 +1,7 @@
 'use client'
 
 import { FONTE_BALOO } from '../games/explorador/m1-pecas'
-import { TECLAS_DA_CALCULADORA, teclarNaCalculadora } from './modelo-realizador'
+import { TECLAS_DA_CALCULADORA, teclarNaCalculadora } from './contas-da-calculadora'
 
 /** As cores de quando ela entrou nas aulas: o que já está gravado não muda. */
 const C = {
