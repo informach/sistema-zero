@@ -664,7 +664,7 @@ export const CONSTRUTOR_ANO_2: AulasExploradorDoGrupo = {
   ],
   24: [
     novo5({
-      prompt: 'Debinha tem o dobro de Dedé, e Caio tem o triplo de Dedé. Ponha as barras.',
+      prompt: 'Debinha tem o dobro de Dedé, e a prima deles tem o triplo de Dedé. Ponha as barras.',
       hints: ['O dobro são duas barras iguais à de Dedé. O triplo são três.'],
       rever: 'No vídeo: o dobro são duas barras iguais, e o triplo são três.',
       config: {
@@ -675,12 +675,12 @@ export const CONSTRUTOR_ANO_2: AulasExploradorDoGrupo = {
           linhas: [
             { nome: 'Dedé', vezes: 1 },
             { nome: 'Debinha', vezes: 2 },
-            { nome: 'Caio', vezes: 3 },
+            { nome: 'Prima', vezes: 3 },
           ],
         },
         painel: {
           titulo: 'As figurinhas',
-          linhas: ['Dedé: 6', 'Debinha: []', 'Caio: []'],
+          linhas: ['Dedé: 6', 'Debinha: []', 'Prima: []'],
         },
         lacunas: [{ max: 3 }, { max: 3 }],
         pede: 'Cada barra vale 6. Quantas Debinha tem?',
@@ -850,7 +850,37 @@ export const CONSTRUTOR_ANO_2: AulasExploradorDoGrupo = {
     antes6(14, 1, {
       rever: 'No vídeo: cada centímetro do mapa vale muitos centímetros de verdade.',
     }),
-    antes6(14, 2, { rever: 'No vídeo: cem centímetros fazem um metro.' }),
+    antes6(14, 2, {
+      rever: 'No vídeo: cem centímetros fazem um metro.',
+      config: { cm: 4, cartas: [3, 4, 5] },
+      solution: {
+        medida: {
+          certo: 4,
+          erros: [
+            { valor: 3, fala: 'O segmento passa do 3. Olhe na régua onde ele termina.' },
+            { valor: 5, fala: 'O segmento termina antes do 5. Olhe na régua.' },
+          ],
+        },
+        registro: [
+          {
+            certo: 160,
+            erros: [
+              { valor: 16_000, fala: 'Isso está em centímetros. A pergunta pede metros.' },
+              { valor: 1600, fala: '1 m tem 100 cm, não 10.' },
+              { valor: 16, fala: '1 m tem 100 cm, não 1000.' },
+            ],
+            outro: 'Primeiro os centímetros de verdade. Depois, cada 100 cm é 1 m.',
+          },
+        ],
+        falas: [
+          'Agora a escala é 1 : 4000. Meça o segmento com a régua.',
+          'O 0 está no começo. Quanto mede o segmento no mapa?',
+          'Isso: 4 cm. Cada cm do mapa vale 4000 cm de verdade. Toque em cada cm.',
+          'Agora passe para metros: 100 cm = 1 m. Quantos metros?',
+        ],
+        explanation: 'Isso! 4 × 4000 cm = 16000 cm, que são 160 m.',
+      },
+    }),
   ],
   27: [
     novo6({
@@ -871,7 +901,7 @@ export const CONSTRUTOR_ANO_2: AulasExploradorDoGrupo = {
             { nome: 'escola', desenho: 'escola', onde: [1, 2] },
             { nome: 'padaria', desenho: 'padaria', onde: [4, 0] },
             { nome: 'praça', desenho: 'praca', onde: [3, 3] },
-            { nome: 'biblioteca', desenho: 'biblioteca', onde: [5, 2] },
+            { nome: 'biblioteca', desenho: 'biblioteca', onde: [4, 2] },
             { nome: 'mercado', desenho: 'mercado', onde: [0, 4] },
             { nome: 'lago', desenho: 'lago', onde: [2, 1] },
           ],
@@ -884,7 +914,7 @@ export const CONSTRUTOR_ANO_2: AulasExploradorDoGrupo = {
         painel: { titulo: 'Procure', linhas: ['1. B3', '2. E1', '3. D4'] },
         depois: {
           pergunta: 'E a biblioteca? Em que casa do mapa ela fica?',
-          cartas: ['F3', 'C6', 'E3'],
+          cartas: ['E3', 'C5', 'F3'],
         },
         plano: ['Achar os lugares', 'Dizer o lugar'],
       },
@@ -898,7 +928,7 @@ export const CONSTRUTOR_ANO_2: AulasExploradorDoGrupo = {
             'Suba da biblioteca até o alto. Que letra está lá?',
           ],
         },
-        explanation: 'F3! Coluna F, linha 3. Uma planilha usa esse mesmo jeito.',
+        explanation: 'E3! Coluna E, linha 3. Uma planilha usa esse mesmo jeito.',
       },
     }),
     novo6({

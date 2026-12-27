@@ -1,63 +1,67 @@
-# Aula 11 · Ler dados antes de calcular
+# Aula 11 · Padrões que se repetem
 
-Pôr medidas em ordem antes de escolher a do meio e chamar esse valor de mediana, explicando por que a fila precisa estar em ordem. · Faça você: Ponha as barras em ordem, da menor para a maior. Depois, outro caso: Ponha as barras em ordem e digite a mediana. · Plano do jogo: Pôr em ordem · Achar a do meio · Ordem: vídeos 1 e 2, Faça você e vídeo 3 (o engano comum, que fecha a aula).
+Descobrir o que fica num lugar distante de uma fila que se repete, pulando blocos inteiros e olhando a sobra, inclusive quando não sobra nada. · Faça você: Que figura fica na posição 23? Primeiro toque no bloco que se repete. Depois, outros casos: As cores se repetem de 3 em 3. Marque todos os lugares da cor amarela. Agora a posição 30. O bloco já vem marcado: pule de bloco em bloco. · Plano do jogo: Achar o bloco · Pular blocos · Ver a sobra · Ordem: vídeos 1 e 2, Faça você e vídeo 3 (o engano comum, que fecha a aula).
 
-Fala completa e Na tela: [roteiro da aula](../aulas/11-tabelas.roteiro.md). As âncoras abaixo são trechos literais dessa fala; o tempo de cada uma vem do áudio gerado. Nas pausas, a imagem fica parada, a Helena fica em `escuta` com a boca em repouso e nada se revela. Nos planos `detalhe`, `superior` e `comparacao`, a Helena sai do quadro e só a voz conduz.
+Fala completa e Na tela: [roteiro da aula](../aulas/11-padroes-que-se-repetem.roteiro.md). As âncoras abaixo são trechos literais dessa fala; o tempo de cada uma vem do áudio gerado. Nas pausas, a imagem fica parada, a Helena fica em `escuta` com a boca em repouso e nada se revela. Nos planos `detalhe`, `superior` e `comparacao`, a Helena sai do quadro e só a voz conduz.
 
-## Clipe video-11-ideia · Primeiro, pôr em ordem
+## Clipe video-11-ideia · Pular de bloco em bloco
 
-Duração estimada: 69 s (pela fala, com as pausas) · Elenco: Helena, Debinha criança · Cenário: `horta-da-escola` · Figurino: Helena `helena-aula`, Debinha criança `debinha-horta`
-
-| # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
-| --- | --- | --- | --- | --- | --- | --- |
-| 1 | “Na horta da escola, a Debinha mediu três mudas de feijão: uma com catorze centímetros, outra com oito e outra com dez.” | conjunto | Horta da escola; Debinha agachada ao lado de três mudas, na ordem 14, 8 e 10 cm, com a régua de madeira fincada na terra; as etiquetas com as medidas aparecem quando faladas. Helena à esquerda. | Helena `apresentar` (curiosa); Debinha `agachado` | mudas | situar |
-| 2 | “Qual das três mudas tem a altura do meio, nem a maior nem a menor?” | conjunto | Nada se mexe. **pausa de 3 s** | Helena `escuta` (curiosa); Debinha `pensar` | tudo | prever |
-| 3 | “Olhando a horta do jeito que está, a do meio do canteiro é a de oito.” | detalhe | Cada muda vira uma barra vertical com a sua medida embaixo, na mesma ordem do canteiro: 14, 8, 10; a barra do meio, a de 8, pisca e ganha um traço. | só a voz da Helena | barras | mostrar o limite |
-| 4 | “Por isso, primeiro a gente põe as medidas em ordem: a menor à esquerda e a maior à direita.” | detalhe | As barras deslizam e trocam de lugar até ficar em ordem: 8, 10 e 14. | só a voz da Helena | medidas | pôr em ordem |
-| 5 | “Agora sim, a do meio é a de dez centímetros.” | detalhe | A barra de 10, no meio da fila ordenada, acende. | só a voz da Helena | pontas | nomear a ideia |
-| 6 | “É como as bonecas russas enfileiradas da menor para a maior: só depois da fila arrumada dá para apontar a boneca do meio.” | proximo (corte) | Desenho de 2 a 3 s: cinco bonecas russas de tamanhos diferentes, misturadas, que se arrumam da menor para a maior; a terceira ganha contorno. | Helena `repouso` (satisfeita) | nada da cena principal | analogia |
-| 7 | “Diga em voz alta as três medidas das mudas, da menor para a maior.” | conjunto (corte) | Volta às três barras em ordem, paradas. **pausa de 3 s** | Helena `escuta` (atencao); Debinha `repouso` | tudo | passar a vez |
-
-**Último quadro:** as três barras em ordem, da menor para a maior, enquanto quem assiste diz as medidas em voz alta.
-
-**Acervo usado:** `helena`, `debinha-crianca`, cenário `horta-da-escola`, objetos `muda-de-feijao`, `regua-de-madeira`, `barra-de-medida`, `numeral-grande`, `analogia-bonecas-russas`. O que falta desenhar está no [README](README.md).
-
-## Clipe video-11-ideia-1 · O valor do meio se chama mediana
-
-Duração estimada: 75 s (pela fala, com as pausas) · Elenco: Helena, Dedé criança, Debinha criança · Cenário: `quadra-da-escola` · Figurino: Helena `helena-aula`, Dedé criança `dede-educacao-fisica`, Debinha criança `debinha-educacao-fisica`
+Duração estimada: 66 s (pela fala, com as pausas) · Elenco: Helena, Debinha criança, Zappy · Cenário: `quarto-da-debinha` · Figurino: Helena `helena-aula`, Debinha criança `debinha-casa`
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |
-| 1 | “Na aula de educação física, o Dedé deu três saltos em distância: cento e trinta centímetros, cento e cinquenta e cento e dez.” | conjunto | Quadra da escola; Dedé na areia do salto, com três marcas no chão; Debinha segura a fita métrica. Helena à esquerda. | Helena `apresentar` (curiosa); Dedé `repouso`; Debinha `repouso` | marcas | situar |
-| 2 | “A professora pediu o salto do meio.” | detalhe | Três barras com 130, 150 e 110 deslizam até ficar em ordem: 110, 130, 150; a do meio acende. | só a voz da Helena | barras | mostrar a estratégia 1 |
-| 3 | “O Dedé fez de outro jeito: riscou o salto maior e riscou o menor.” | comparacao | Lado a lado: a fila em ordem da Debinha e a folha do Dedé, com 150 e 110 riscados e o 130 circulado. | só a voz da Helena | fila da Debinha | mostrar a estratégia 2 |
-| 4 | “Por que o jeito do Dedé também funciona?” | comparacao | Nada se mexe. **pausa de 3 s** | só a voz da Helena (`escuta`) | tudo | comparar estratégias |
-| 5 | “Porque, tirando as duas pontas, a maior e a menor, só sobra quem está no meio da fila em ordem.” | comparacao | Na fila da Debinha, as barras das pontas ficam cinza e a do meio continua acesa, igual ao círculo da folha do Dedé. | só a voz da Helena | barra do meio | comparar estratégias |
-| 6 | “Esse valor do meio, com tudo em ordem, tem um nome: mediana.” | medio | Helena volta; atrás dela, a fila em ordem com a barra do meio acesa e a palavra mediana embaixo. | Helena `apresentar` (satisfeita) | fila | nomear a ideia |
-| 7 | “Agora é a sua vez, com barras.” | medio (fusao) | Fusão para o palco do jogo da aula 11; o cartão do plano aparece à direita com duas linhas, acesas uma de cada vez: “Pôr em ordem”, “Achar a do meio”. | Helena `apresentar` (curiosa) | palco | ponte |
-| 8 | “As medidas são nove, dois e quatro, nessa ordem.” | conjunto | Visual do jogo: três barras fora de ordem, 9, 2 e 4, aparecendo quando nomeadas. | Helena `apontar-d` (atencao) | barras | apresentar o caso |
-| 9 | “Qual delas é a mediana?” | conjunto | Nenhuma barra se mexe nem acende. **pausa de 3 s** | Helena `escuta` (curiosa) | tudo | passar a vez |
+| 1 | “A Debinha faz uma pulseira de miçangas, sempre na mesma ordem: azul, verde, amarela e rosa.” | conjunto | Quarto da Debinha; ela à escrivaninha enfiando miçangas na ordem falada; mais adiante no fio, um lugar vazio com o 18. Helena à esquerda. | Helena `apresentar` (curiosa); Debinha `sentado` | fio | situar |
+| 2 | “Vou ter que desenhar as dezoito miçangas, uma por uma?” | conjunto | O Zappy aparece no canto do quarto, longe do fio e do lugar vazio, e fala. | Zappy `falando`; Helena `escuta` (curiosa); Debinha `repouso` | fio | fazer a pergunta de quem assiste |
+| 3 | “Não precisa, Zappy.” | detalhe | Um arco envolve as quatro primeiras miçangas, com a palavra “bloco” e o 4 em cima. | Zappy `pensando` | miçangas | achar o bloco |
+| 4 | “Agora pule de bloco em bloco: quatro, oito, doze, dezesseis.” | detalhe | Uma reta numerada embaixo do fio; arcos de quatro em quatro acendem no 4, 8, 12 e 16; um arco tracejado vai até o 20 e some. | só a voz da Helena | miçangas | contar junto |
+| 5 | “Do dezesseis até o dezoito, sobram quantas miçangas?” | detalhe | O trecho do 17 ao 18 pulsa na reta. **pausa de 3 s** | Helena `escuta` (curiosa); Debinha `pensar` | tudo | prever |
+| 6 | “Sobram duas.” | detalhe | Depois do 16 entram a azul, no 17, e a verde, no 18. | Debinha `comemorar` | blocos | mostrar o resultado |
+| 7 | “Olhe as outras verdes: lugares dois, seis, dez e catorze.” | detalhe | Os lugares 2, 6, 10, 14 e 18 acendem um a um; em cima de cada verde aparece “sobra 2”. | só a voz da Helena | as outras cores | nomear a ideia |
+| 8 | “Diga em voz alta as quatro cores do bloco, na ordem, começando pela azul.” | conjunto | A pulseira inteira, com o primeiro bloco contornado. **pausa de 3 s** | Helena `escuta` (atencao); Debinha `repouso` | tudo | passar a vez |
 
-**Último quadro:** as três barras do jogo fora de ordem, 9, 2 e 4, com o cartão do plano ao lado, sem nenhuma barra no meio marcada.
+**Voz do Zappy:** “Vou ter que desenhar as dezoito miçangas, uma por uma?” A Helena grava o clipe inteiro, com esta frase; na montagem, a voz dele entra no lugar.
 
-**Acervo usado:** `helena`, `dede-crianca`, `debinha-crianca`, cenário `quadra-da-escola`, objetos `fita-metrica`, `marca-de-salto`, `barra-de-medida`, `folha-de-anotacao`, `cartao-do-plano`, `barra-do-jogo`. O que falta desenhar está no [README](README.md).
+**Último quadro:** a pulseira com os lugares 2, 6, 10, 14 e 18 em verde, enquanto quem assiste diz as cores do bloco.
 
-## Clipe video-11-conferir · Olho no engano: o meio da lista bagunçada
+**Acervo usado:** `helena`, `debinha-crianca`, `zappy`, cenário `quarto-da-debinha`, objetos `micanga`, `fio-da-pulseira`, `arco-de-grupo`, `reta-numerada`, `numeral-grande`. O que falta desenhar está no [README](README.md).
 
-Duração estimada: 52 s (pela fala, com as pausas) · Elenco: Helena, Dedé criança, Debinha criança · Cenário: `quintal-com-cesta` · Figurino: Helena `helena-aula`, Dedé criança `dede-casa`, Debinha criança `debinha-casa`
+## Clipe video-11-ideia-1 · Quando não sobra nada
+
+Duração estimada: 78 s (pela fala, com as pausas) · Elenco: Helena, Dedé criança · Cenário: `salao-de-festa` · Figurino: Helena `helena-aula`, Dedé criança `dede-festa`
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |
-| 1 | “No quintal, a Debinha jogou três rodadas de basquete e anotou os pontos no quadro: oito, catorze e três.” | conjunto | Quintal com a cesta baixa; Debinha com a bola; no quadro de giz, 8, 14 e 3, um embaixo do outro. Dedé ao lado. Helena à esquerda. | Helena `apresentar` (curiosa); Debinha `repouso`; Dedé `repouso` | quadro | situar |
-| 2 | “A mediana é catorze, que está no meio da lista!” | conjunto | Dedé fala, apontando o 14 do quadro; um balão de pensamento sobre ele mostra o 14 circulado; nada mais se mexe. | Dedé `falando`; Debinha `repouso` | quadro | mostrar o engano |
-| 3 | “O Dedé acertou a mediana?” | conjunto | Nada se mexe. **pausa de 3 s** | Helena `escuta` (curiosa); Dedé `repouso`; Debinha `pensar` | tudo | prever |
-| 4 | “Não acertou.” | detalhe | Os três números viram barras na ordem do quadro, 8, 14 e 3; a barra de 14, a mais alta, ganha contorno. | só a voz da Helena | barras | explicar o engano |
-| 5 | “Em ordem fica assim: três, oito, catorze.” | detalhe | As barras deslizam até ficar em ordem: 3, 8 e 14; a do meio acende. | só a voz da Helena | pontas | pôr em ordem |
-| 6 | “Então, antes de procurar o meio, sempre arrume a fila.” | medio | O balão do Dedé some; ele faz cara de descoberta. | Helena `apresentar` (satisfeita); Dedé `surpresa`; Debinha `comemorar` | barras | nomear a ideia |
-| 7 | “Explique em voz alta, como se fosse para o Dedé, por que o catorze não é a mediana.” | medio | A cena parada nas barras em ordem. **pausa de 3 s** | Helena `escuta` (atencao); Dedé `repouso`; Debinha `repouso` | tudo | passar a vez |
+| 1 | “O Dedé pendurou um cordão de luzes na festa.” | conjunto | Salão de festa; Dedé numa escadinha baixa prende um cordão de luzes; as cinco primeiras acendem na ordem falada. Helena à esquerda. | Helena `apresentar` (curiosa); Dedé `repouso` | cordão | situar |
+| 2 | “A luz número vinte e cinco ficou atrás da cortina, e ele quer saber a cor dela.” | conjunto | O cordão segue até uma cortina; na beirada, o número 25. | Dedé `pensar` | luzes | fazer a pergunta |
+| 3 | “Pulando de bloco em bloco: cinco, dez, quinze, vinte, vinte e cinco.” | detalhe | Arcos de cinco em cinco acendem embaixo do cordão e param no 25; depois dele, nada. | só a voz da Helena | luzes | contar junto |
+| 4 | “A luz vinte e cinco é a primeira ou a última do bloco?” | detalhe | O último arco pulsa, do 21 ao 25; as luzes dele estão apagadas. **pausa de 3 s** | Helena `escuta` (curiosa); Dedé `pensar` | tudo | prever |
+| 5 | “É a última, porque o pulo termina ali.” | detalhe | O último bloco acende na ordem, do 21 ao 25; a cortina abre, e a luz 25 é rosa. | Dedé `comemorar` | os outros blocos | nomear a ideia |
+| 6 | “É como a semana: ela termina no sétimo dia, e o oitavo dia já é o começo da outra.” | proximo (corte) | Desenho de 2 a 3 s no mesmo traço: sete quadrinhos de calendário em fila, o sétimo acende; o oitavo aparece na linha de baixo. | Helena `repouso` (satisfeita) | nada da cena principal | analogia |
+| 7 | “Agora é a sua vez.” | medio (fusao) | Fusão para o palco do jogo da aula 11; o cartão do plano aparece à direita com três linhas, acesas uma de cada vez: “Achar o bloco”, “Pular blocos”, “Ver a sobra”. | Helena `apresentar` (curiosa) | palco | ponte |
+| 8 | “A fila tem estrela, círculo e quadrado, sempre nessa ordem.” | conjunto | Visual do jogo: as nove primeiras figuras da fila, reticências e uma casa vazia com o 23; nenhum bloco marcado. | Helena `apontar-d` (atencao) | fila | apresentar o caso |
+| 9 | “Que figura fica na posição vinte e três?” | conjunto | A casa 23 pulsa, vazia. **pausa de 3 s** | Helena `escuta` (curiosa) | tudo | passar a vez |
 
-**Voz do Dedé:** “A mediana é catorze, que está no meio da lista!” A Helena grava o clipe inteiro, com esta frase; na montagem, a voz dele entra no lugar.
+**Último quadro:** a fila de estrela, círculo e quadrado do jogo, com a posição 23 vazia e o cartão do plano ao lado.
 
-**Último quadro:** as três barras em ordem, 3, 8 e 14, com a do meio acesa, enquanto quem assiste explica em voz alta.
+**Acervo usado:** `helena`, `dede-crianca`, cenário `salao-de-festa`, objetos `cordao-de-luzes`, `lampada-colorida`, `cortina`, `arco-de-grupo`, `cartao-do-plano`, `fila-do-jogo`. O que falta desenhar está no [README](README.md).
 
-**Acervo usado:** `helena`, `dede-crianca`, `debinha-crianca`, cenário `quintal-com-cesta`, objetos `cesta-de-basquete`, `bola-de-basquete`, `quadro-de-giz`, `balao-de-pensamento`, `barra-de-medida`. O que falta desenhar está no [README](README.md).
+## Clipe video-11-conferir · Olho no engano: sobra zero não é o começo
+
+Duração estimada: 59 s (pela fala, com as pausas) · Elenco: Helena, Debinha criança · Cenário: `sala-de-materiais` · Figurino: Helena `helena-aula`, Debinha criança `debinha-escola`
+
+| # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
+| --- | --- | --- | --- | --- | --- | --- |
+| 1 | “Na sala de materiais da escola, a Debinha guarda os potes de tinta na prateleira, sempre nesta ordem: vermelho, azul, branco e preto.” | conjunto | Sala de materiais; Debinha de uniforme põe potes numa prateleira comprida, na ordem falada. Helena à esquerda. | Helena `apresentar` (curiosa); Debinha `apontar-d` | prateleira | situar |
+| 2 | “Ela quer saber a cor do pote número doze e pulou de quatro em quatro: quatro, oito, doze.” | detalhe | Arcos de quatro em quatro embaixo da prateleira, até o 12; o lugar 12 está vazio. | Debinha `pensar` | potes | mostrar o engano |
+| 3 | “Deu certinho, então volta para o começo: é vermelho!” | conjunto | Debinha fala, com um pote vermelho na mão; um balão sobre ela mostra o pote vermelho e o 12; nada mais se mexe. | Debinha `falando` | prateleira | mostrar o engano |
+| 4 | “O pote doze fecha um bloco ou começa outro?” | detalhe | O terceiro arco, do 9 ao 12, pulsa. **pausa de 3 s** | Helena `escuta` (curiosa); Debinha `repouso` | tudo | prever |
+| 5 | “Fecha.” | detalhe | O terceiro bloco se preenche na ordem: vermelho no 9, azul no 10, branco no 11 e preto no 12. | Debinha `surpresa` | os outros blocos | explicar o engano |
+| 6 | “O vermelho vem logo depois, no pote treze, que começa o bloco seguinte.” | detalhe | O pote vermelho sai da mão da Debinha e entra no lugar 13, com um arco tracejado até o 16. | só a voz da Helena | terceiro bloco | mostrar onde começa |
+| 7 | “Sobra zero quer dizer bloco completo.” | medio | O balão da Debinha some; os três blocos completos acendem juntos. | Helena `apresentar` (satisfeita); Debinha `comemorar` | prateleira | nomear a ideia |
+| 8 | “Explique em voz alta para a Debinha por que o pote doze é preto.” | medio | A cena parada na prateleira, com o 12 preto e o 13 vermelho. **pausa de 3 s** | Helena `escuta` (atencao); Debinha `repouso` | tudo | passar a vez |
+
+**Voz da Debinha:** “Deu certinho, então volta para o começo: é vermelho!” A Helena grava o clipe inteiro, com esta frase; na montagem, a voz dela entra no lugar.
+
+**Último quadro:** a prateleira com o pote 12 preto no fim do bloco e o 13 vermelho começando o seguinte, enquanto quem assiste explica em voz alta.
+
+**Acervo usado:** `helena`, `debinha-crianca`, cenário `sala-de-materiais`, objetos `pote-de-tinta`, `prateleira`, `arco-de-grupo`, `balao-de-pensamento`. O que falta desenhar está no [README](README.md).

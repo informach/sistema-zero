@@ -1,0 +1,268 @@
+{
+  "version": 5,
+  "courseSlug": "matematica-olimpica-construtor",
+  "lessonSlug": "matematica-olimpica-construtor-25-receita-para-mais-gente",
+  "title": "Receita para mais gente",
+  "blocks": [
+    {
+      "key": "video-25-ideia",
+      "plannedVideo": "Título: Primeiro uma parte, depois todas\n\nFala integral e direção visual no roteiro 25-receita-para-mais-gente.roteiro.md, Parte 1."
+    },
+    {
+      "key": "video-25-ideia-1",
+      "plannedVideo": "Título: Nem tudo cresce junto\n\nFala integral e direção visual no roteiro 25-receita-para-mais-gente.roteiro.md, Parte 2."
+    },
+    {
+      "key": "faca-voce",
+      "content": {
+        "kind": "interactive",
+        "title": "Faça você",
+        "instructions": "Agora é a sua vez: faça como no vídeo e depois um caso novo.",
+        "hints": [],
+        "required": true,
+        "activity": {
+          "type": "faisca-game",
+          "momentos": [
+            {
+              "key": "como-no-video",
+              "title": "Como no vídeo",
+              "rever": "No vídeo: ache primeiro quanto vale para uma parte menor e depois multiplique.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "A receita serve 4 pessoas. Complete a tabela para 2 e para 6 pessoas.",
+                "hints": ["2 pessoas são a metade de 4.", "6 pessoas são 3 vezes 2 pessoas."],
+                "config": {
+                  "mechanic": "aula_con_ano",
+                  "tema": "#a51957",
+                  "quadro": {
+                    "tipo": "proporcao",
+                    "coisa": "pessoas",
+                    "colunas": [4, 2, 6],
+                    "linhas": [
+                      {
+                        "nome": "farinha",
+                        "unidade": "xícaras",
+                        "valores": [6, 3, 9],
+                        "passo": 1
+                      },
+                      {
+                        "nome": "ovos",
+                        "valores": [2, 1, 3],
+                        "passo": 1
+                      },
+                      {
+                        "nome": "leite",
+                        "unidade": "mL",
+                        "valores": [400, 200, 600],
+                        "passo": 100
+                      }
+                    ]
+                  },
+                  "painel": {
+                    "titulo": "Para 10 pessoas",
+                    "linhas": ["[] xícaras de farinha", "[] ovos"]
+                  },
+                  "lacunas": [
+                    {
+                      "max": 3
+                    },
+                    {
+                      "max": 3
+                    }
+                  ],
+                  "pede": "E para 10 pessoas? Quantas xícaras de farinha?",
+                  "plano": ["Completar a tabela", "Ir além da tabela"]
+                },
+                "solution": {
+                  "mechanic": "aula_con_ano",
+                  "acerto": "A tabela cresceu junto.",
+                  "registro": [
+                    {
+                      "certo": 15,
+                      "erros": [
+                        {
+                          "valor": 12,
+                          "fala": "10 pessoas são 5 vezes 2 pessoas. Multiplique, não some."
+                        },
+                        {
+                          "valor": 13,
+                          "fala": "Some a receita de 4 com a de 6: 6 e 9 xícaras."
+                        }
+                      ],
+                      "outro": "10 pessoas são 5 vezes 2 pessoas. Quantas xícaras para 2?"
+                    },
+                    {
+                      "certo": 5,
+                      "erros": [
+                        {
+                          "valor": 8,
+                          "fala": "10 pessoas são 5 vezes 2 pessoas. Multiplique, não some."
+                        }
+                      ],
+                      "outro": "Para 2 pessoas é 1 ovo. E para 5 vezes isso?"
+                    }
+                  ],
+                  "explanation": "Isso! 5 vezes a receita de 2 pessoas: 15 xícaras e 5 ovos."
+                }
+              }
+            },
+            {
+              "key": "outro-caso",
+              "title": "Agora outro caso",
+              "rever": "No vídeo: nem tudo cresce junto. Pergunte sempre: se eu dobrar um, o outro dobra?",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "O que cresce junto e o que não cresce? Leve cada história ao seu lugar.",
+                "hints": ["Se dobrar um, o outro dobra também?"],
+                "config": {
+                  "mechanic": "aula_con_ano",
+                  "tema": "#a51957",
+                  "quadro": {
+                    "tipo": "ano",
+                    "quadro": {
+                      "tipo": "separar",
+                      "itens": [
+                        {
+                          "texto": "cadernos e o preço deles"
+                        },
+                        {
+                          "texto": "crianças andando juntas e o tempo do caminho"
+                        },
+                        {
+                          "texto": "bolos e os ovos da receita"
+                        },
+                        {
+                          "texto": "pessoas no cinema e a duração do filme"
+                        }
+                      ],
+                      "destinos": [
+                        {
+                          "texto": "Cresce junto"
+                        },
+                        {
+                          "texto": "Não cresce junto"
+                        }
+                      ]
+                    }
+                  },
+                  "painel": {
+                    "titulo": "Os cadernos",
+                    "linhas": ["5 cadernos: R$ 40", "1 caderno: R$ []", "3 cadernos: R$ []"]
+                  },
+                  "lacunas": [
+                    {
+                      "max": 3
+                    },
+                    {
+                      "max": 3
+                    }
+                  ],
+                  "pede": "O preço cresce junto. Se 5 cadernos custam 40 reais, quanto custa 1?",
+                  "plano": ["Separar as histórias", "Calcular o que cresce"]
+                },
+                "solution": {
+                  "mechanic": "aula_con_ano",
+                  "certo": [0, 1, 0, 1],
+                  "porItem": [
+                    "Com o dobro de cadernos, o preço dobra.",
+                    "Elas andam ao mesmo tempo: o caminho leva o mesmo tempo.",
+                    "Com o dobro de bolos, os ovos dobram.",
+                    "O filme dura o mesmo com muita ou pouca gente."
+                  ],
+                  "acerto": "Cada história está no seu lugar.",
+                  "registro": [
+                    {
+                      "certo": 8,
+                      "erros": [
+                        {
+                          "valor": 36,
+                          "fala": "Não é tirar 4: reparta os 40 reais entre os 5 cadernos."
+                        }
+                      ],
+                      "outro": "Reparta 40 em 5 partes iguais."
+                    },
+                    {
+                      "certo": 24,
+                      "erros": [
+                        {
+                          "valor": 38,
+                          "fala": "Não é tirar 2: multiplique o preço de um por 3."
+                        }
+                      ],
+                      "outro": "Multiplique o preço de um caderno por 3."
+                    }
+                  ],
+                  "explanation": "Isso! Achando o preço de um, dá para achar o de quantos quiser."
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "key": "video-25-conferir",
+      "plannedVideo": "Título: Olho no engano: somou em vez de multiplicar\n\nFala integral e direção visual no roteiro 25-receita-para-mais-gente.roteiro.md, Parte 3."
+    }
+  ],
+  "sections": [
+    {
+      "key": "ideia",
+      "title": "Primeiro uma parte, depois todas",
+      "objective": "Achar quanto vale uma parte menor e multiplicar para chegar à quantidade pedida, e reconhecer quando duas quantidades não crescem juntas.",
+      "intent": "explanation",
+      "blockKeys": ["video-25-ideia"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-25-ideia"]
+      }
+    },
+    {
+      "key": "ideia-1",
+      "title": "Nem tudo cresce junto",
+      "objective": "Achar quanto vale uma parte menor e multiplicar para chegar à quantidade pedida, e reconhecer quando duas quantidades não crescem juntas.",
+      "intent": "explanation",
+      "blockKeys": ["video-25-ideia-1"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-25-ideia-1"]
+      }
+    },
+    {
+      "key": "faca-voce",
+      "title": "Faça você",
+      "objective": "Achar quanto vale uma parte menor e multiplicar para chegar à quantidade pedida, e reconhecer quando duas quantidades não crescem juntas.",
+      "intent": "application",
+      "blockKeys": ["faca-voce"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["faca-voce"]
+      }
+    },
+    {
+      "key": "conferir",
+      "title": "Olho no engano: somou em vez de multiplicar",
+      "objective": "Achar quanto vale uma parte menor e multiplicar para chegar à quantidade pedida, e reconhecer quando duas quantidades não crescem juntas.",
+      "intent": "explanation",
+      "blockKeys": ["video-25-conferir"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-25-conferir"]
+      }
+    }
+  ]
+}

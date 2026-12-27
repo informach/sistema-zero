@@ -1,0 +1,322 @@
+{
+  "version": 5,
+  "courseSlug": "matematica-olimpica-construtor",
+  "lessonSlug": "matematica-olimpica-construtor-22-multiplicar-e-dividir-com-virgula",
+  "title": "Multiplicar e dividir com vírgula",
+  "blocks": [
+    {
+      "key": "video-22-ideia",
+      "plannedVideo": "Título: Vezes e dividir com centavos\n\nFala integral e direção visual no roteiro 22-multiplicar-e-dividir-com-virgula.roteiro.md, Parte 1."
+    },
+    {
+      "key": "video-22-ideia-1",
+      "plannedVideo": "Título: À vista ou em parcelas?\n\nFala integral e direção visual no roteiro 22-multiplicar-e-dividir-com-virgula.roteiro.md, Parte 2."
+    },
+    {
+      "key": "faca-voce",
+      "content": {
+        "kind": "interactive",
+        "title": "Faça você",
+        "instructions": "Agora é a sua vez: faça como no vídeo e depois um caso novo.",
+        "hints": [],
+        "required": true,
+        "activity": {
+          "type": "faisca-game",
+          "momentos": [
+            {
+              "key": "como-no-video",
+              "title": "Como no vídeo",
+              "rever": "No vídeo: o real que sobra vira centavos e ainda dá para repartir.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Reparta R$ 10,00 entre 4 amigos, com a mesma quantia para cada um.",
+                "hints": ["Dê primeiro R$ 2,00 a cada um. O que sobra vira moedas."],
+                "config": {
+                  "mechanic": "aula_con_ano",
+                  "tema": "#a51957",
+                  "quadro": {
+                    "tipo": "dinheiro",
+                    "modo": "repartir",
+                    "pecas": [500, 200, 100, 50, 25, 10],
+                    "alvo": 1000,
+                    "pessoas": 4
+                  },
+                  "painel": {
+                    "titulo": "Cada amigo",
+                    "linhas": ["10,00 ÷ 4", "= R$ []"]
+                  },
+                  "lacunas": [
+                    {
+                      "max": 6,
+                      "decimais": 2
+                    }
+                  ],
+                  "pede": "Quanto cada amigo recebeu? Escreva com a vírgula.",
+                  "plano": ["Repartir tudo", "Escrever o valor"]
+                },
+                "solution": {
+                  "mechanic": "aula_con_ano",
+                  "acerto": "Não sobrou nada na mesa.",
+                  "registro": [
+                    {
+                      "certo": 250,
+                      "erros": [
+                        {
+                          "valor": 200,
+                          "fala": "E os centavos que você deu a cada um?"
+                        },
+                        {
+                          "valor": 1000,
+                          "fala": "R$ 10,00 é o total. Some só o de um amigo."
+                        },
+                        {
+                          "valor": 25000,
+                          "fala": "Falta a vírgula. Ela separa os reais dos centavos."
+                        }
+                      ],
+                      "outro": "Some o que está na frente de um amigo."
+                    }
+                  ],
+                  "explanation": "R$ 2,50 para cada um! Confira: 4 × 2,50 = 10,00."
+                }
+              }
+            },
+            {
+              "key": "outro-caso",
+              "title": "Agora outro caso",
+              "rever": "No vídeo: some todas as parcelas antes de comparar com o preço à vista.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "O tênis custa R$ 90,00 à vista ou 4 parcelas de R$ 25,00. Junte as parcelas.",
+                "hints": ["Some 25,00 quatro vezes, ou faça 4 × 25."],
+                "config": {
+                  "mechanic": "aula_con_ano",
+                  "tema": "#a51957",
+                  "quadro": {
+                    "tipo": "vezes",
+                    "nome": "parcela",
+                    "valor": 2500,
+                    "vezes": 4,
+                    "contra": {
+                      "nome": "À vista",
+                      "valor": 9000
+                    }
+                  },
+                  "painel": {
+                    "titulo": "O preço do tênis",
+                    "linhas": ["À vista: R$ 90,00", "Em 4 parcelas: R$ []", "Diferença: R$ []"]
+                  },
+                  "lacunas": [
+                    {
+                      "max": 7,
+                      "decimais": 2
+                    },
+                    {
+                      "max": 7,
+                      "decimais": 2
+                    }
+                  ],
+                  "pede": "Quanto dão as 4 parcelas juntas?",
+                  "depois": {
+                    "pergunta": "Antes de comprar, qual pergunta ajuda mais?",
+                    "cartas": [
+                      "Eu preciso mesmo disso?",
+                      "Dá para pagar em mais vezes?",
+                      "Qual cor está na moda?"
+                    ]
+                  },
+                  "plano": ["Juntar as parcelas", "Comparar os preços", "Pensar na compra"]
+                },
+                "solution": {
+                  "mechanic": "aula_con_ano",
+                  "acerto": "As 4 parcelas estão na mesa.",
+                  "registro": [
+                    {
+                      "certo": 10000,
+                      "erros": [
+                        {
+                          "valor": 2500,
+                          "fala": "R$ 25,00 é uma parcela só. São 4."
+                        },
+                        {
+                          "valor": 1000000,
+                          "fala": "Falta a vírgula. Ela separa os reais dos centavos."
+                        }
+                      ],
+                      "outro": "Some R$ 25,00 quatro vezes."
+                    },
+                    {
+                      "certo": 1000,
+                      "erros": [
+                        {
+                          "valor": 19000,
+                          "fala": "A diferença é quanto um passa do outro. Tire, não some."
+                        },
+                        {
+                          "valor": 100000,
+                          "fala": "Falta a vírgula. Ela separa os reais dos centavos."
+                        }
+                      ],
+                      "outro": "Tire R$ 90,00 do total das parcelas."
+                    }
+                  ],
+                  "depois": {
+                    "certa": 0,
+                    "porques": [
+                      "",
+                      "Mais parcelas não deixam o tênis mais barato.",
+                      "A moda passa, e a conta fica. O que vem antes de escolher a cor?"
+                    ]
+                  },
+                  "explanation": "Isso! Em parcelas são R$ 10,00 a mais. E a primeira pergunta é se precisa."
+                }
+              }
+            },
+            {
+              "key": "crie-o-seu",
+              "title": "Agora crie o seu",
+              "rever": "No vídeo: três sucos de quatro e cinquenta são três vezes o quatro e três vezes o cinquenta.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Invente um problema de preço. Toque em cada espaço para escolher.",
+                "hints": ["Multiplique os reais inteiros primeiro. Depois os centavos."],
+                "config": {
+                  "mechanic": "aula_con_ano",
+                  "tema": "#a51957",
+                  "quadro": {
+                    "tipo": "inventar",
+                    "partes": [
+                      {
+                        "opcoes": ["Dedé", "Debinha", "Júlio"]
+                      },
+                      {
+                        "texto": "comprou"
+                      },
+                      {
+                        "numero": {
+                          "min": 2,
+                          "max": 6,
+                          "passo": 1
+                        }
+                      },
+                      {
+                        "opcoes": ["sucos", "cadernos", "pães de queijo"]
+                      },
+                      {
+                        "texto": "por"
+                      },
+                      {
+                        "numero": {
+                          "min": 150,
+                          "max": 950,
+                          "passo": 50,
+                          "jeito": "centavos"
+                        }
+                      },
+                      {
+                        "texto": "cada um."
+                      }
+                    ],
+                    "conta": {
+                      "op": "×",
+                      "a": 0,
+                      "b": 1
+                    }
+                  },
+                  "painel": {
+                    "titulo": "O total",
+                    "linhas": ["Pagou ao todo:", "R$ []"]
+                  },
+                  "lacunas": [
+                    {
+                      "max": 6,
+                      "decimais": 2,
+                      "daConta": true
+                    }
+                  ],
+                  "pede": "Quanto pagou por tudo? Escreva com a vírgula.",
+                  "plano": ["Inventar o problema", "Calcular o total"]
+                },
+                "solution": {
+                  "mechanic": "aula_con_ano",
+                  "acerto": "O problema está pronto.",
+                  "registro": [
+                    {
+                      "outro": "Some o preço uma vez para cada coisa comprada. Cuidado com os centavos."
+                    }
+                  ],
+                  "explanation": "Total certo! Você inventou e resolveu um problema de preço."
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "key": "video-22-conferir",
+      "plannedVideo": "Título: Olho no engano: o real que sobrou\n\nFala integral e direção visual no roteiro 22-multiplicar-e-dividir-com-virgula.roteiro.md, Parte 3."
+    }
+  ],
+  "sections": [
+    {
+      "key": "ideia",
+      "title": "Vezes e dividir com centavos",
+      "objective": "Multiplicar um preço com vírgula por um número inteiro, repartir dinheiro trocando o que sobra por centavos e comparar o preço à vista com a soma das parcelas.",
+      "intent": "explanation",
+      "blockKeys": ["video-22-ideia"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-22-ideia"]
+      }
+    },
+    {
+      "key": "ideia-1",
+      "title": "À vista ou em parcelas?",
+      "objective": "Multiplicar um preço com vírgula por um número inteiro, repartir dinheiro trocando o que sobra por centavos e comparar o preço à vista com a soma das parcelas.",
+      "intent": "explanation",
+      "blockKeys": ["video-22-ideia-1"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-22-ideia-1"]
+      }
+    },
+    {
+      "key": "faca-voce",
+      "title": "Faça você",
+      "objective": "Multiplicar um preço com vírgula por um número inteiro, repartir dinheiro trocando o que sobra por centavos e comparar o preço à vista com a soma das parcelas.",
+      "intent": "application",
+      "blockKeys": ["faca-voce"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["faca-voce"]
+      }
+    },
+    {
+      "key": "conferir",
+      "title": "Olho no engano: o real que sobrou",
+      "objective": "Multiplicar um preço com vírgula por um número inteiro, repartir dinheiro trocando o que sobra por centavos e comparar o preço à vista com a soma das parcelas.",
+      "intent": "explanation",
+      "blockKeys": ["video-22-conferir"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-22-conferir"]
+      }
+    }
+  ]
+}

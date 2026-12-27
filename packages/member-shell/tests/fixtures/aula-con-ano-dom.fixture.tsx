@@ -237,7 +237,9 @@ async function jogar({ nome, config, solution }: Rodada) {
       // Marca as faces que aparecem e gira o sólido até não faltar nenhuma.
       for (let volta = 0; volta < 40 && v().length < alvo.valores.length; volta++) {
         while (nomes().includes('Face sem número')) await toque('Face sem número')
-        await toque(volta % 13 === 12 ? 'Girar para cima' : 'Girar para a direita')
+        // Uma volta inteira de lado; depois, a tampa de cima; por fim, a de baixo.
+        if (volta % 13 === 12) await vezes(volta < 13 ? 2 : 1, 'Girar para cima')
+        else await toque('Girar para a direita')
         if (volta === 25) await vezes(5, 'Girar para baixo')
       }
       break

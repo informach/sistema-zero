@@ -1,64 +1,64 @@
-# Aula 8 · Área e perímetro são perguntas diferentes
+# Aula 8 · Dividir por número de dois algarismos
 
-Contar a área de um retângulo por linhas iguais e achar a área que sobra tirando o pedaço que saiu, sem confundir área com a soma dos lados. · Faça você: Quantos quadradinhos tem o retângulo todo? Complete o registro. Depois, outro caso: Tire o pedaço e digite quantos quadradinhos sobram. · Plano do jogo: Área toda · Tirar o pedaço · O que sobra · Ordem: vídeos 1 e 2, Faça você e vídeo 3 (o engano comum, que fecha a aula).
+Dividir por um número de dois algarismos, estimando antes entre quais dezenas a resposta fica e tirando grupos de dez e de um até a sobra ficar menor que o grupo. · Faça você: 480 figurinhas em pacotes de 15. Quantos pacotes? Comece pelos grupos de 10. Depois, outros casos: 1.000 lápis em caixas de 24. Tire os grupos e descubra quantos sobram. · Plano do jogo: Grupos de dez · Grupos de um · O que sobra · Ordem: vídeos 1 e 2, Faça você e vídeo 3 (o engano comum, que fecha a aula).
 
-Fala completa e Na tela: [roteiro da aula](../aulas/08-medidas.roteiro.md). As âncoras abaixo são trechos literais dessa fala; o tempo de cada uma vem do áudio gerado. Nas pausas, a imagem fica parada, a Helena fica em `escuta` com a boca em repouso e nada se revela. Nos planos `detalhe`, `superior` e `comparacao`, a Helena sai do quadro e só a voz conduz.
+Fala completa e Na tela: [roteiro da aula](../aulas/08-dividir-por-numero-de-dois-algarismos.roteiro.md). As âncoras abaixo são trechos literais dessa fala; o tempo de cada uma vem do áudio gerado. Nas pausas, a imagem fica parada, a Helena fica em `escuta` com a boca em repouso e nada se revela. Nos planos `detalhe`, `superior` e `comparacao`, a Helena sai do quadro e só a voz conduz.
 
-## Clipe video-8-ideia · A área conta quadradinhos
+## Clipe video-8-ideia · Pensar antes de dividir
 
-Duração estimada: 57 s (pela fala, com as pausas) · Elenco: Helena, Dedé criança · Cenário: `sala-de-aula` · Figurino: Helena `helena-aula`, Dedé criança `dede-escola`
-
-| # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
-| --- | --- | --- | --- | --- | --- | --- |
-| 1 | “A turma do Dedé vai cobrir o mural da sala com quadradinhos de papel colorido, sem deixar nenhum buraco.” | conjunto | Sala de aula; Dedé de uniforme diante do mural vazio, com o contorno de uma grade de quatro linhas de seis. Helena à esquerda. | Helena `apresentar` (curiosa); Dedé `repouso` | mural | situar |
-| 2 | “Quantos quadradinhos de papel o Dedé precisa?” | conjunto | Nada se mexe. **pausa de 3 s** | Helena `escuta` (curiosa); Dedé `pensar` | tudo | prever |
-| 3 | “A área é isso: quantos quadradinhos cobrem a figura por dentro.” | detalhe | O mural em detalhe; a parte de dentro ganha um preenchimento leve. | só a voz da Helena | mural | nomear a ideia |
-| 4 | “Conte uma linha: seis.” | detalhe | A primeira linha se enche de quadradinhos com o 6; depois cada linha se enche de uma vez, com 12, 18 e 24. | só a voz da Helena | linhas cheias | contar junto |
-| 5 | “Vinte e quatro quadradinhos: quatro linhas de seis, ou quatro vezes seis.” | detalhe | O 24 aparece grande ao lado do mural, com “4 linhas de 6” embaixo. | só a voz da Helena | mural | mostrar o resultado |
-| 6 | “É como uma caixa de ovos: você conta uma fileira e vê quantas fileiras ela tem.” | proximo (corte) | Desenho de 2 a 3 s: uma caixa de ovos de duas fileiras de seis; uma fileira acende e depois a outra. | Helena `repouso` (satisfeita) | nada da cena principal | analogia |
-| 7 | “Com o dedo no ar, mostre uma linha do mural e depois conte quantas linhas iguais a ela existem.” | conjunto (corte) | Volta ao mural coberto; a primeira linha pulsa. **pausa de 3 s** | Helena `escuta` (atencao); Dedé `apontar-d` | tudo | passar a vez |
-
-**Último quadro:** o mural coberto, com a primeira linha pulsando, enquanto quem assiste mostra no ar uma linha e conta as linhas.
-
-**Acervo usado:** `helena`, `dede-crianca`, cenário `sala-de-aula`, objetos `mural`, `quadradinho-de-papel`, `numeral-grande`, `analogia-caixa-de-ovos`. O que falta desenhar está no [README](README.md).
-
-## Clipe video-8-ideia-1 · Primeiro o todo, depois o pedaço
-
-Duração estimada: 84 s (pela fala, com as pausas) · Elenco: Helena, Dedé criança, Debinha criança · Cenário: `patio-da-escola` · Figurino: Helena `helena-aula`, Dedé criança `dede-escola`, Debinha criança `debinha-arte`
+Duração estimada: 72 s (pela fala, com as pausas) · Elenco: Helena, Dedé criança · Cenário: `hortifruti` · Figurino: Helena `helena-aula`, Dedé criança `dede-feira`
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |
-| 1 | “A Debinha e o Dedé vão pintar um muro do pátio, dividido em quadradinhos.” | conjunto | Pátio da escola; o muro quadriculado em quatro linhas de 8, com uma janela de 2 por 2 no canto de cima; Debinha de avental de pintura e Dedé com uma lata de tinta. Helena à esquerda. | Helena `apresentar` (curiosa); Debinha `repouso`; Dedé `repouso` | muro | situar |
-| 2 | “Quantos quadradinhos eles vão pintar?” | conjunto | Nada se mexe. **pausa de 3 s** | Helena `escuta` (curiosa); Debinha `pensar`; Dedé `pensar` | tudo | prever |
-| 3 | “O Dedé contou linha por linha: as duas linhas da janela têm seis quadradinhos para pintar, e as outras duas têm oito.” | detalhe | As linhas acendem uma de cada vez, com 6, 6, 8 e 8 ao lado; o 28 aparece no fim. | só a voz da Helena | janela | mostrar a estratégia 1 |
-| 4 | “A Debinha fez de outro jeito: primeiro o muro todo, quatro linhas de oito, trinta e dois.” | comparacao | Lado a lado: as linhas do Dedé e, do lado da Debinha, o muro inteiro com 32 e a janela saindo com 4; o 28 aparece. | só a voz da Helena | linhas do Dedé | mostrar a estratégia 2 |
-| 5 | “Os dois chegaram a vinte e oito.” | conjunto | Debinha e Dedé apontam para o 28 e sorriem. | Helena `apresentar` (satisfeita); Debinha `comemorar`; Dedé `comemorar` | muro | nomear a ideia |
-| 6 | “E repare: tirar diminui.” | detalhe | O 28 e o 32 lado a lado, o 28 menor. | só a voz da Helena | muro | conferir |
-| 7 | “Agora é a sua vez.” | medio (fusao) | Fusão para o palco do jogo da aula 8; o cartão do plano aparece à direita com três linhas, acesas uma de cada vez: “Área toda”, “Tirar o pedaço”, “O que sobra”. | Helena `apresentar` (curiosa) | palco | ponte |
-| 8 | “O retângulo tem cinco linhas de sete quadradinhos, e um pedaço de três por dois vai sair do canto.” | conjunto | Visual do jogo: o retângulo de 5 linhas de 7 com o pedaço de 3 por 2 marcado no canto de cima, ainda no lugar. | Helena `apontar-d` (atencao) | retângulo | apresentar o caso |
-| 9 | “Quantos quadradinhos tem o retângulo todo?” | conjunto | Nenhum número aparece. **pausa de 3 s** | Helena `escuta` (curiosa) | tudo | passar a vez |
+| 1 | “No hortifrúti, o Dedé ajuda a guardar trezentos e setenta e dois ovos em caixas de uma dúzia.” | conjunto | Hortifrúti; Dedé de avental verde ao lado de cestas de ovos, com 372 em cima, e de uma caixa aberta com 12 lugares. Helena à esquerda. | Helena `apresentar` (curiosa); Dedé `repouso` | cestas | situar |
+| 2 | “Antes de encher as caixas, ele pensa em grupos de dez.” | detalhe | Uma pilha de 10 caixas aparece, com 120 embaixo. | Dedé `pensar` | cestas | pensar em grupos de dez |
+| 3 | “Vinte caixas guardam duzentos e quarenta.” | detalhe | Mais uma pilha de 10 e depois outra; embaixo, 240 e 360. | só a voz da Helena | cestas | contar junto |
+| 4 | “vão ser mais de trinta ou menos de trinta?” | conjunto | As três pilhas, com 360 embaixo, e as cestas com 372 ao lado; nada se mexe. **pausa de 3 s** | Helena `escuta` (curiosa); Dedé `pensar` | tudo | prever |
+| 5 | “Mais de trinta, porque trinta caixas ainda não guardam todos os ovos.” | detalhe | Uma reta com 30 e 40 nas pontas; o trecho entre eles acende. | só a voz da Helena | pilhas | nomear a ideia |
+| 6 | “Agora a conta.” | detalhe | O quadro “sobram” muda de 372 para 12; mais uma caixa enche e entra ao lado das pilhas; “sobram” muda para 0; em cima, 31. | Dedé `comemorar` | pilhas | mostrar o resultado |
+| 7 | “O jeito é esse: pense quantos grupos de dez cabem e só depois tire de um em um.” | medio | Helena ao lado das três pilhas e da caixa sozinha. | Helena `apresentar` (satisfeita); Dedé `repouso` | pilhas | guardar a ideia |
+| 8 | “Mostre com os dedos quantos grupos de dez caixas couberam.” | conjunto | As três pilhas de dez pulsam, uma de cada vez, e param. **pausa de 3 s** | Helena `escuta` (atencao); Dedé `repouso` | tudo | passar a vez |
 
-**Último quadro:** o retângulo de cinco linhas de sete do jogo, com o pedaço de três por dois marcado no canto e o cartão do plano ao lado, sem nenhum número.
+**Último quadro:** três pilhas de dez caixas e mais uma caixa, enquanto quem assiste mostra os grupos de dez com os dedos.
 
-**Acervo usado:** `helena`, `dede-crianca`, `debinha-crianca`, cenário `patio-da-escola`, objetos `muro-quadriculado`, `janela`, `lata-de-tinta`, `folha-de-contas`, `cartao-do-plano`, `retangulo-do-jogo`, `pedaco-do-jogo`. O que falta desenhar está no [README](README.md).
+**Acervo usado:** `helena`, `dede-crianca`, cenário `hortifruti`, objetos `ovo`, `caixa-de-duzia`, `pilha-de-dez-caixas`, `quadro-do-que-sobra`, `reta-numerada`. O que falta desenhar está no [README](README.md).
 
-## Clipe video-8-conferir · Olho no engano: somar os lados não dá a área
+## Clipe video-8-ideia-1 · Quando ainda sobra alguma coisa
 
-Duração estimada: 60 s (pela fala, com as pausas) · Elenco: Helena, Dedé criança · Cenário: `horta-da-escola` · Figurino: Helena `helena-aula`, Dedé criança `dede-horta`
+Duração estimada: 65 s (pela fala, com as pausas) · Elenco: Helena, Debinha criança · Cenário: `patio-da-escola` · Figurino: Helena `helena-aula`, Debinha criança `debinha-escola`
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |
-| 1 | “Na horta da escola, o canteiro do Dedé é dividido em quadradinhos de um metro, e em cada quadradinho vai uma muda.” | conjunto | Horta da escola; Dedé de chapéu de palha e luvas ao lado de um canteiro em grade de três linhas de 8. Helena à esquerda. | Helena `apresentar` (curiosa); Dedé `repouso` | canteiro | situar |
-| 2 | “O canteiro tem três linhas de oito quadradinhos, e o Dedé somou três mais oito.” | conjunto | Um balão de pensamento sobre o Dedé com 3 + 8 = 11. | Dedé `pensar` | canteiro | mostrar o engano |
-| 3 | “Fácil, vou precisar de onze mudas!” | conjunto | Dedé fala, com uma muda na mão; nada mais se mexe. | Dedé `falando` | canteiro | mostrar o engano |
-| 4 | “Onze mudas dão para encher o canteiro?” | conjunto | Nada se mexe. **pausa de 3 s** | Helena `escuta` (curiosa); Dedé `repouso` | tudo | prever |
-| 5 | “Não dão.” | detalhe | Um lado de 3 e um lado de 8 ganham contorno na borda; depois o contorno some e o dentro do canteiro ganha um preenchimento leve. | só a voz da Helena | canteiro | explicar o engano |
-| 6 | “São três linhas de oito: oito, dezesseis, vinte e quatro.” | detalhe | As linhas se enchem de mudas uma de cada vez, com 8, 16 e 24. | só a voz da Helena | linhas cheias | contar junto |
-| 7 | “Então, para a área, conte linhas iguais, e não some os lados.” | medio | O balão do Dedé some; ele faz cara de descoberta. | Helena `apresentar` (satisfeita); Dedé `surpresa` | canteiro | nomear a ideia |
-| 8 | “Explique em voz alta, como se fosse para o Dedé, por que onze mudas não enchem o canteiro.” | medio | A cena parada no canteiro cheio, com o 24. **pausa de 3 s** | Helena `escuta` (atencao); Dedé `repouso` | tudo | passar a vez |
+| 1 | “Para enfeitar o pátio, a turma da Debinha recortou duzentas e noventa bandeirinhas.” | conjunto | Pátio da escola; Debinha de uniforme com uma caixa de bandeirinhas, 290 em cima, e um cordão com 13 lugares. Helena à esquerda. | Helena `apresentar` (curiosa); Debinha `repouso` | pátio | situar |
+| 2 | “Primeiro, os grupos de dez.” | detalhe | Dois blocos de 10 cordões sobem e ficam pendurados; embaixo, 130 e 260. | só a voz da Helena | caixa | tirar os grupos de dez |
+| 3 | “Quantas bandeirinhas ainda estão na caixa?” | detalhe | O quadro “sobram” com 290 menos 260 e um espaço vazio. **pausa de 3 s** | Helena `escuta` (curiosa); Debinha `pensar` | tudo | prever |
+| 4 | “Trinta.” | detalhe | O quadro “sobram” mostra 30; um cordão sobe e o quadro muda para 17; outro sobe e o quadro muda para 4. | só a voz da Helena | blocos de dez | contar junto |
+| 5 | “Com quatro bandeirinhas, dá para fazer mais um cordão?” | detalhe | Quatro bandeirinhas ao lado de um cordão com 13 lugares vazios. **pausa de 3 s** | Helena `escuta` (curiosa); Debinha `repouso` | tudo | prever |
+| 6 | “Não dá, porque quatro é menor que treze.” | conjunto | Os 22 cordões pendurados no pátio, com 22 em cima; as quatro bandeirinhas na caixa, com “resto 4”. | Helena `apresentar` (satisfeita); Debinha `comemorar` | cordões | nomear a ideia |
+| 7 | “Agora é a sua vez.” | medio (fusao) | Fusão para o palco do jogo da aula 8; o cartão do plano aparece à direita com três linhas, acesas uma de cada vez: “Grupos de dez”, “Grupos de um”, “O que sobra”. | Helena `apresentar` (curiosa) | palco | ponte |
+| 8 | “Quantos pacotes dá para fazer?” | conjunto | Visual do jogo: o estoque com 480 e os botões “10 grupos de 15” e “1 grupo de 15”; nenhum grupo sai. **pausa de 3 s** | Helena `escuta` (curiosa) | tudo | passar a vez |
 
-**Voz do Dedé:** “Fácil, vou precisar de onze mudas!” A Helena grava o clipe inteiro, com esta frase; na montagem, a voz dele entra no lugar.
+**Último quadro:** o estoque do jogo com 480 e nenhum pacote pronto, e o cartão do plano ao lado.
 
-**Último quadro:** o canteiro com as três linhas de oito cheias de mudas e o 24, enquanto quem assiste explica em voz alta.
+**Acervo usado:** `helena`, `debinha-crianca`, cenário `patio-da-escola`, objetos `bandeirinha`, `cordao-de-bandeirinhas`, `quadro-do-que-sobra`, `cartao-do-plano`, `estoque-do-jogo`. O que falta desenhar está no [README](README.md).
 
-**Acervo usado:** `helena`, `dede-crianca`, cenário `horta-da-escola`, objetos `canteiro-quadriculado`, `muda`, `balao-de-pensamento`, `numeral-grande`. O que falta desenhar está no [README](README.md).
+## Clipe video-8-conferir · Olho no engano: o zero que sumiu
+
+Duração estimada: 71 s (pela fala, com as pausas) · Elenco: Helena, Dedé criança · Cenário: `parque-da-cidade` · Figurino: Helena `helena-aula`, Dedé criança `dede-educacao-fisica`
+
+| # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
+| --- | --- | --- | --- | --- | --- | --- |
+| 1 | “Para a corrida do parque, chegaram mil duzentas e vinte e quatro garrafinhas de água, em caixas de doze.” | conjunto | Entrada do parque com caixas empilhadas; Dedé de roupa de educação física ao lado de uma placa com 1.224. Helena à esquerda. | Helena `apresentar` (curiosa); Dedé `repouso` | caixas | situar |
+| 2 | “Ele partiu o número ao meio, doze e vinte e quatro, e dividiu cada pedaço por doze.” | detalhe | O 1.224 se parte em 12 e 24; embaixo do 12 aparece 1, e embaixo do 24, 2. | Dedé `pensar` | caixas | mostrar o engano |
+| 3 | “Um e dois, então são só doze caixas!” | conjunto | Dedé fala, com o 1 e o 2 num balão sobre ele; nada mais se mexe. | Dedé `falando` | caixas | mostrar o engano |
+| 4 | “Doze caixas dão conta de mais de mil garrafinhas?” | conjunto | Doze caixas pequenas ao lado da placa com 1.224; nada se mexe. **pausa de 3 s** | Helena `escuta` (curiosa); Dedé `repouso` | tudo | prever |
+| 5 | “Não dão: doze vezes doze são só cento e quarenta e quatro.” | detalhe | O 12 da frente volta a ter os zeros e vira 1.200; embaixo dele, o 1 vira 100. | só a voz da Helena | o 24 | explicar o engano |
+| 6 | “As outras vinte e quatro enchem mais duas.” | detalhe | 100 e 2 se juntam: 102, em três casas. | só a voz da Helena | garrafinhas | contar junto |
+| 7 | “O zero guarda a casa das dezenas.” | comparacao | Lado a lado, com as casas alinhadas: 102, com o zero aceso, e 12, sem a casa das centenas. | Helena `apresentar` (satisfeita); Dedé `surpresa` | os dois números | nomear a ideia |
+| 8 | “Explique em voz alta para o Dedé o que o zero faz no cento e dois.” | medio | A cena parada no 102, com o zero aceso. **pausa de 3 s** | Helena `escuta` (atencao); Dedé `repouso` | tudo | passar a vez |
+
+**Voz do Dedé:** “Um e dois, então são só doze caixas!” A Helena grava o clipe inteiro, com esta frase; na montagem, a voz dele entra no lugar.
+
+**Último quadro:** o número 102 nas casas, com o zero aceso, enquanto quem assiste explica em voz alta.
+
+**Acervo usado:** `helena`, `dede-crianca`, cenário `parque-da-cidade`, objetos `garrafinha`, `caixa-de-garrafinhas`, `numeral-grande`, `casas-com-nome`, `balao-de-pensamento`. O que falta desenhar está no [README](README.md).

@@ -1,48 +1,62 @@
-# Aula 18 · Escolher e conferir as quatro operações
+# Aula 18 · Frações com o mesmo valor
 
-Guardar uma quantidade em caixas iguais enchendo caixas inteiras, olhando a sobra e decidindo, pela pergunta, se ela precisa de mais uma caixa. · Faça você: Toque numa caixa para encher. Guarde todas as peças. Depois, outro caso: Agora outras peças e outras caixas. Guarde todas. · Plano do jogo: Encher caixas · Ver a sobra · Contar caixas · Ordem: vídeos 1 e 2 e Faça você (que fecha a aula).
+Reconhecer frações equivalentes cortando a mesma barra em mais partes e comparar duas frações cortando as barras do mesmo jeito. · Faça você: Compare 1/2 com 2/3: corte as barras até os pedaços terem o mesmo tamanho. Depois, outros casos: Toque nas frações em ordem, da menor para a maior. · Plano do jogo: Cortar igual · Contar os pintados · Comparar · Ordem: vídeos 1 e 2, Faça você e vídeo 3 (o engano comum, que fecha a aula).
 
-Fala completa e Na tela: [roteiro da aula](../aulas/18-operacoes.roteiro.md). As âncoras abaixo são trechos literais dessa fala; o tempo de cada uma vem do áudio gerado. Nas pausas, a imagem fica parada, a Helena fica em `escuta` com a boca em repouso e nada se revela. Nos planos `detalhe`, `superior` e `comparacao`, a Helena sai do quadro e só a voz conduz.
+Fala completa e Na tela: [roteiro da aula](../aulas/18-fracoes-com-o-mesmo-valor.roteiro.md). As âncoras abaixo são trechos literais dessa fala; o tempo de cada uma vem do áudio gerado. Nas pausas, a imagem fica parada, a Helena fica em `escuta` com a boca em repouso e nada se revela. Nos planos `detalhe`, `superior` e `comparacao`, a Helena sai do quadro e só a voz conduz.
 
-## Clipe video-18-ideia · A sobra também precisa de lugar
+## Clipe video-18-ideia · O mesmo pedaço, com outros nomes
 
-Duração estimada: 65 s (pela fala, com as pausas) · Elenco: Helena, Debinha criança, Zappy · Cenário: `barraca-da-festa` · Figurino: Helena `helena-aula`, Debinha criança `debinha-junina`
-
-| # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
-| --- | --- | --- | --- | --- | --- | --- |
-| 1 | “Na festa junina da escola, a Debinha ajuda na barraca de doces e precisa guardar vinte e três brigadeiros em caixinhas.” | conjunto | Barraca de doces enfeitada com bandeirinhas; Debinha de vestido de festa junina atrás do balcão, com uma bandeja de brigadeiros. Helena à esquerda. | Helena `apresentar` (curiosa); Debinha `repouso` | barraca | situar |
-| 2 | “Em cada caixinha cabem quatro brigadeiros.” | detalhe | Uma caixinha vazia com quatro lugares marcados. | só a voz da Helena | bandeja | apresentar a caixinha |
-| 3 | “Quantas caixinhas ela vai usar?” | conjunto | Nada se mexe. **pausa de 3 s** | Helena `escuta` (curiosa); Debinha `pensar` | tudo | prever |
-| 4 | “Ela vai enchendo de quatro em quatro: quatro, oito, doze, dezesseis, vinte.” | detalhe | Cinco caixinhas se enchem uma a uma, com o total acumulado aparecendo: 4, 8, 12, 16 e 20. | só a voz da Helena | bandeja | contar junto |
-| 5 | “Mas ainda ficaram três brigadeiros na bandeja.” | detalhe | Três brigadeiros sozinhos na bandeja pulsam. | só a voz da Helena | caixinhas | mostrar a sobra |
-| 6 | “Se sobraram três brigadeiros, posso comer esses?” | detalhe | O Zappy aparece no canto da barraca, longe da bandeja e das caixinhas, de olho nos brigadeiros, e fala. | Zappy `falando` | caixinhas | errar de um jeito bobo |
-| 7 | “E esses três, ficam de fora?” | detalhe | Nada se mexe; os três continuam na bandeja. **pausa de 3 s** | só a voz da Helena (`escuta`) | tudo | prever |
-| 8 | “Não podem ficar!” | detalhe | Os 3 brigadeiros vão para a sexta caixinha, que fica com um lugar vazio; um 6 grande aparece. | só a voz da Helena | caixinhas cheias | nomear a ideia |
-| 9 | “É como os carrinhos de uma montanha-russa: se sobram duas pessoas na fila, sai mais um carrinho para elas, mesmo meio vazio.” | proximo (corte) | Desenho de 2 a 3 s no mesmo traço: carrinhos de montanha-russa cheios de adultos saindo e, por último, um carrinho com só dois passageiros e um banco vazio. | Helena `repouso` (satisfeita) | nada da cena principal | analogia |
-| 10 | “Mostre nos dedos quantas caixinhas ficaram cheias e, depois, quantas ficaram com lugar vazio.” | conjunto (corte) | Volta à barraca: as seis caixinhas em fila; a última pulsa. **pausa de 3 s** | Helena `escuta` (atencao); Debinha `repouso` | tudo | passar a vez |
-
-**Voz do Zappy:** “Se sobraram três brigadeiros, posso comer esses?” A Helena grava o clipe inteiro, com esta frase; na montagem, a voz dele entra no lugar.
-
-**Último quadro:** as seis caixinhas em fila, a última com um lugar vazio, enquanto quem assiste mostra nos dedos.
-
-**Acervo usado:** `helena`, `debinha-crianca`, `zappy`, cenário `barraca-da-festa`, objetos `brigadeiro`, `caixinha-de-quatro`, `bandeja`, `numeral-grande`, `analogia-montanha-russa`. O que falta desenhar está no [README](README.md).
-
-## Clipe video-18-aplicar · A pergunta decide o que fazer com a sobra
-
-Duração estimada: 89 s (pela fala, com as pausas) · Elenco: Helena, Dedé criança, Debinha criança · Cenário: `barraca-da-festa` · Figurino: Helena `helena-aula`, Dedé criança `dede-junino`, Debinha criança `debinha-junina`
+Duração estimada: 65 s (pela fala, com as pausas) · Elenco: Helena, Dedé criança, Debinha criança · Cenário: `mesa-de-piquenique` · Figurino: Helena `helena-aula`, Dedé criança `dede-passeio`, Debinha criança `debinha-passeio`
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |
-| 1 | “Na mesma festa, o Dedé cuida da pipoca e tem vinte e nove saquinhos para pôr em cestas de seis.” | conjunto | Barraca de pipoca ao lado da de doces; Dedé de camisa xadrez e chapéu de palha, com uma pilha de saquinhos e cestas vazias; Debinha olha da barraca vizinha. Helena à esquerda. | Helena `apresentar` (curiosa); Dedé `repouso`; Debinha `repouso` | barraca | situar |
-| 2 | “O Dedé foi enchendo uma cesta de cada vez, contando saquinho por saquinho.” | conjunto | Dedé põe saquinhos numa cesta, um de cada vez, com cara de concentrado. | Dedé `contar-dedos`; Debinha `repouso` | cestas | mostrar a estratégia 1 |
-| 3 | “A Debinha pulou de seis em seis: seis, doze, dezoito, vinte e quatro.” | detalhe | Uma reta numerada com pulos de 6 acendendo até o 24; um pulo tracejado passa do 29 e some; o trecho do 25 ao 29 pulsa. | só a voz da Helena | saquinhos | mostrar a estratégia 2 |
-| 4 | “Os dois chegaram ao mesmo lugar, mas pular de seis em seis é bem mais rápido do que contar um por um.” | comparacao | Lado a lado: a cesta do Dedé sendo enchida e a reta da Debinha com quatro pulos. | só a voz da Helena | as duas estratégias | comparar estratégias |
-| 5 | “E se for quantas cestas ele precisa para guardar todos os saquinhos?” | conjunto | Volta à barraca: as quatro cestas cheias e os cinco saquinhos soltos, parados. **pausa de 3 s** | Helena `escuta` (curiosa); Dedé `pensar`; Debinha `pensar` | tudo | prever |
-| 6 | “Para o palco vão as quatro cestas cheias, e os saquinhos que sobraram ficam esperando.” | comparacao | Lado a lado: quatro cestas cheias a caminho do palquinho; cinco cestas guardadas, a última com cinco saquinhos e um lugar vazio. | só a voz da Helena | as duas respostas | nomear a ideia |
-| 7 | “Agora é a sua vez, com peças em caixas.” | medio (fusao) | Fusão para o palco do jogo da aula 18; o cartão do plano aparece à direita com três linhas, acesas uma de cada vez: “Encher caixas”, “Ver a sobra”, “Contar caixas”. | Helena `apresentar` (curiosa) | palco | ponte |
-| 8 | “São trinta e uma peças, e cabem cinco em cada caixa.” | conjunto | Visual do jogo: as 31 peças num montinho e as caixas vazias em fila, aparecendo quando nomeadas. | Helena `apontar-d` (atencao) | caixas vazias | apresentar o caso |
-| 9 | “Quantas caixas você precisa para guardar todas as peças?” | conjunto | Nenhuma peça entra nas caixas. **pausa de 3 s** | Helena `escuta` (curiosa) | tudo | passar a vez |
+| 1 | “No piquenique, o Dedé e a Debinha ganharam sanduíches compridos do mesmo tamanho.” | conjunto | Mesa de piquenique; dois sanduíches compridos iguais: o de Dedé em 2 partes, com 1 marcada, e o de Debinha em 4 partes, com 2 marcadas. Helena à esquerda. | Helena `apresentar` (curiosa); Dedé `sentado`; Debinha `sentado` | sanduíches | situar |
+| 2 | “Quem comeu mais?” | conjunto | Nada se mexe. **pausa de 3 s** | Helena `escuta` (curiosa); Dedé `pensar`; Debinha `pensar` | tudo | prever |
+| 3 | “Ninguém: os dois comeram a mesma quantidade!” | comparacao | Cada sanduíche vira uma barra, uma embaixo da outra; as partes pintadas de 1/2 e de 2/4 terminam na mesma linha. | Dedé `surpresa`; Debinha `surpresa` | barras | mostrar o resultado |
+| 4 | “Agora corte cada quarto ao meio.” | detalhe | Embaixo, uma terceira barra igual à da Debinha ganha um corte no meio de cada parte: 8 partes, 4 pintadas, com 4/8 ao lado. | só a voz da Helena | barras de cima | contar junto |
+| 5 | “Um meio, dois quartos e quatro oitavos ocupam o mesmo pedaço da barra.” | comparacao | As três barras, uma embaixo da outra, com a mesma linha no fim da parte pintada; aparecem os nomes 1/2, 2/4 e 4/8. | Helena `apresentar` (satisfeita) | barras | nomear a ideia |
+| 6 | “E por que não muda?” | detalhe | Setas ligam 1/2 a 2/4 e 2/4 a 4/8, com “vezes 2” em cima e embaixo. | só a voz da Helena | barras | explicar por quê |
+| 7 | “Abra os braços para mostrar um sanduíche inteiro. Agora mostre dois quartos dele, como a Debinha.” | conjunto | As três barras paradas, com a parte pintada pulsando. **pausa de 3 s** | Helena `escuta` (atencao); Dedé `repouso`; Debinha `repouso` | tudo | passar a vez |
 
-**Último quadro:** as 31 peças num montinho e as caixas vazias do jogo, com o cartão do plano ao lado: a pergunta fica com quem assiste.
+**Último quadro:** as três barras, com um meio, dois quartos e quatro oitavos pintados, enquanto quem assiste mostra o tamanho com os braços.
 
-**Acervo usado:** `helena`, `dede-crianca`, `debinha-crianca`, cenário `barraca-da-festa`, objetos `saquinho-de-pipoca`, `cesta`, `reta-numerada`, `palquinho`, `cartao-do-plano`, `caixas-do-jogo`, `peca-do-jogo`. O que falta desenhar está no [README](README.md).
+**Acervo usado:** `helena`, `dede-crianca`, `debinha-crianca`, cenário `mesa-de-piquenique`, objetos `pao-comprido`, `barra-de-fracao`, `linha-de-corte`, `fracao-escrita`. O que falta desenhar está no [README](README.md).
+
+## Clipe video-18-ideia-1 · Cortar igual para comparar
+
+Duração estimada: 65 s (pela fala, com as pausas) · Elenco: Helena, Dedé criança, Debinha criança · Cenário: `parque-da-cidade` · Figurino: Helena `helena-aula`, Dedé criança `dede-passeio`, Debinha criança `debinha-ciclista`
+
+| # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
+| --- | --- | --- | --- | --- | --- | --- |
+| 1 | “No passeio de bicicleta, o Dedé e a Debinha levaram garrafinhas iguais.” | conjunto | Parque; Dedé e Debinha sentados num banco com duas garrafinhas iguais; ao lado de cada um, 1/2 e 3/5. Helena à esquerda. | Helena `apresentar` (curiosa); Dedé `sentado`; Debinha `sentado` | garrafinhas | situar |
+| 2 | “Quem bebeu mais? Dá para saber só contando os pedaços?” | comparacao | Cada garrafinha vira uma barra: a de Dedé com 2 partes e 1 pintada; a de Debinha com 5 partes e 3 pintadas. Nada mais se mexe. **pausa de 3 s** | Helena `escuta` (curiosa); Dedé `pensar`; Debinha `pensar` | tudo | prever |
+| 3 | “Ainda não, porque os pedaços têm tamanhos diferentes.” | detalhe | Um pedaço de cada barra desce: a metade é bem mais comprida que o quinto. | só a voz da Helena | barras | nomear a ideia |
+| 4 | “Na barra do Dedé, cada metade se corta em cinco: são dez partes, com cinco pintadas.” | comparacao | A barra de cima fica com 10 partes, 5 pintadas; a de baixo, com 10 partes, 6 pintadas; os cortes ficam alinhados. | só a voz da Helena | partes pintadas | contar junto |
+| 5 | “Cinco décimos e seis décimos.” | comparacao | Aparecem 1/2 = 5/10 e 3/5 = 6/10; o sexto pedaço da Debinha pulsa. | Debinha `comemorar`; Dedé `surpresa` | barras | mostrar o resultado |
+| 6 | “Agora é a sua vez.” | medio (fusao) | Fusão para o palco do jogo da aula 18; o cartão do plano aparece à direita com três linhas, acesas uma de cada vez: “Cortar igual”, “Contar os pintados”, “Comparar”. | Helena `apresentar` (curiosa) | palco | ponte |
+| 7 | “Uma barra tem um meio pintado, e a outra, dois terços. Como cortar as duas para os pedaços ficarem iguais?” | conjunto | Visual do jogo: as duas barras com os botões de mais e menos embaixo, 1/2 e 2/3 ao lado; nenhum corte novo aparece. **pausa de 3 s** | Helena `escuta` (curiosa) | tudo | passar a vez |
+
+**Último quadro:** as duas barras do jogo, uma com um meio e outra com dois terços, sem nenhum corte novo, e o cartão do plano ao lado.
+
+**Acervo usado:** `helena`, `dede-crianca`, `debinha-crianca`, cenário `parque-da-cidade`, objetos `garrafinha`, `barra-de-fracao`, `linha-de-corte`, `fracao-escrita`, `cartao-do-plano`, `barras-do-jogo`. O que falta desenhar está no [README](README.md).
+
+## Clipe video-18-conferir · Olho no engano: mais um em cima e mais um embaixo
+
+Duração estimada: 62 s (pela fala, com as pausas) · Elenco: Helena, Dedé criança, Debinha criança · Cenário: `muro-do-patio` · Figurino: Helena `helena-aula`, Dedé criança `dede-pintura`, Debinha criança `debinha-arte`
+
+| # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
+| --- | --- | --- | --- | --- | --- | --- |
+| 1 | “No pátio há dois painéis iguais.” | conjunto | Muro com dois painéis do mesmo tamanho, um embaixo do outro: o da Debinha em 5 partes, com 2 pintadas de rosa; o do Dedé em branco. Helena à esquerda. | Helena `apresentar` (curiosa); Dedé `repouso`; Debinha `repouso` | painéis | situar |
+| 2 | “Ele somou um em cima e um embaixo: dois quintos viraram três sextos.” | detalhe | Ao lado do painel dele, 2/5 com “mais 1” em cima e embaixo e uma seta para 3/6. | Dedé `pensar` | painéis | mostrar o engano |
+| 3 | “Mexi igual nos dois: continua a mesma quantidade!” | conjunto | Dedé fala, já com três das seis partes do painel dele pintadas de azul. | Dedé `falando`; Debinha `repouso` | painéis | mostrar o engano |
+| 4 | “Os dois pintaram a mesma quantidade?” | comparacao | Os dois painéis alinhados; nada se mexe. **pausa de 3 s** | Helena `escuta` (curiosa); Dedé `repouso`; Debinha `pensar` | tudo | prever |
+| 5 | “Olhe a linha do meio.” | comparacao | Uma linha tracejada desce pelo meio dos dois painéis: o azul termina na linha; o rosa termina antes dela. | Dedé `surpresa` | painéis | conferir |
+| 6 | “Então não: o Dedé pintou mais.” | detalhe | O pedacinho azul que passa do rosa pulsa; ao lado, 2/5 e 3/6 com o sinal de diferente. | só a voz da Helena | painéis | explicar o engano |
+| 7 | “Para mudar só o nome, corte cada parte em pedaços iguais.” | detalhe | O painel da Debinha: cada quinto se corta ao meio; 10 partes, 4 pintadas; 2/5 = 4/10, e a parte rosa termina no mesmo lugar. | Helena `apresentar` (satisfeita) | painel do Dedé | nomear a ideia |
+| 8 | “Explique em voz alta para o Dedé por que dois quintos e três sextos não são iguais.” | medio | A cena parada nos dois painéis com a linha do meio. **pausa de 3 s** | Helena `escuta` (atencao); Dedé `repouso`; Debinha `repouso` | tudo | passar a vez |
+
+**Voz do Dedé:** “Mexi igual nos dois: continua a mesma quantidade!” A Helena grava o clipe inteiro, com esta frase; na montagem, a voz dele entra no lugar.
+
+**Último quadro:** os dois painéis com a linha do meio, um com dois quintos e o outro com três sextos pintados, enquanto quem assiste explica em voz alta.
+
+**Acervo usado:** `helena`, `dede-crianca`, `debinha-crianca`, cenário `muro-do-patio`, objetos `painel-do-muro`, `pincel`, `linha-do-meio`, `fracao-escrita`. O que falta desenhar está no [README](README.md).

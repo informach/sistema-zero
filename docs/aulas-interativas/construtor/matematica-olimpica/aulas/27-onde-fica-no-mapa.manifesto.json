@@ -1,0 +1,317 @@
+{
+  "version": 5,
+  "courseSlug": "matematica-olimpica-construtor",
+  "lessonSlug": "matematica-olimpica-construtor-27-onde-fica-no-mapa",
+  "title": "Onde fica no mapa",
+  "blocks": [
+    {
+      "key": "video-27-ideia",
+      "plannedVideo": "Título: A letra e o número\n\nFala integral e direção visual no roteiro 27-onde-fica-no-mapa.roteiro.md, Parte 1."
+    },
+    {
+      "key": "video-27-ideia-1",
+      "plannedVideo": "Título: As ruas e as viradas\n\nFala integral e direção visual no roteiro 27-onde-fica-no-mapa.roteiro.md, Parte 2."
+    },
+    {
+      "key": "faca-voce",
+      "content": {
+        "kind": "interactive",
+        "title": "Faça você",
+        "instructions": "Agora é a sua vez: faça como no vídeo e depois um caso novo.",
+        "hints": [],
+        "required": true,
+        "activity": {
+          "type": "faisca-game",
+          "momentos": [
+            {
+              "key": "como-no-video",
+              "title": "Como no vídeo",
+              "rever": "No vídeo: primeiro a letra da coluna, depois o número da linha.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Ache no mapa a casa B3. Depois, E1 e D4.",
+                "hints": [
+                  "A letra diz a coluna. O número diz a linha.",
+                  "Desça pela coluna até a linha certa."
+                ],
+                "config": {
+                  "mechanic": "aula_con_ano",
+                  "tema": "#1b5cf3",
+                  "quadro": {
+                    "tipo": "mapa",
+                    "estilo": "casas",
+                    "modo": "achar",
+                    "colunas": 6,
+                    "linhas": 5,
+                    "lugares": [
+                      {
+                        "nome": "escola",
+                        "desenho": "escola",
+                        "onde": [1, 2]
+                      },
+                      {
+                        "nome": "padaria",
+                        "desenho": "padaria",
+                        "onde": [4, 0]
+                      },
+                      {
+                        "nome": "praça",
+                        "desenho": "praca",
+                        "onde": [3, 3]
+                      },
+                      {
+                        "nome": "biblioteca",
+                        "desenho": "biblioteca",
+                        "onde": [4, 2]
+                      },
+                      {
+                        "nome": "mercado",
+                        "desenho": "mercado",
+                        "onde": [0, 4]
+                      },
+                      {
+                        "nome": "lago",
+                        "desenho": "lago",
+                        "onde": [2, 1]
+                      }
+                    ],
+                    "pedidos": [[1, 2], [4, 0], [3, 3]]
+                  },
+                  "painel": {
+                    "titulo": "Procure",
+                    "linhas": ["1. B3", "2. E1", "3. D4"]
+                  },
+                  "depois": {
+                    "pergunta": "E a biblioteca? Em que casa do mapa ela fica?",
+                    "cartas": ["E3", "C5", "F3"]
+                  },
+                  "plano": ["Achar os lugares", "Dizer o lugar"]
+                },
+                "solution": {
+                  "mechanic": "aula_con_ano",
+                  "acerto": "Você achou a escola, a padaria e a praça.",
+                  "depois": {
+                    "certa": 0,
+                    "porques": [
+                      "",
+                      "Primeiro vem a letra da coluna. Suba da biblioteca até a letra.",
+                      "Suba da biblioteca até o alto. Que letra está lá?"
+                    ]
+                  },
+                  "explanation": "E3! Coluna E, linha 3. Uma planilha usa esse mesmo jeito."
+                }
+              }
+            },
+            {
+              "key": "outro-caso",
+              "title": "Agora outro caso",
+              "rever": "No vídeo: a direita é sempre a de quem anda, mesmo quando ele anda para baixo.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Siga as ordens e trace o caminho, casa por casa, até o lugar secreto.",
+                "hints": ["Vire à direita de quem está andando, e não do mapa."],
+                "config": {
+                  "mechanic": "aula_con_ano",
+                  "tema": "#1b5cf3",
+                  "quadro": {
+                    "tipo": "mapa",
+                    "estilo": "casas",
+                    "modo": "seguir",
+                    "colunas": 7,
+                    "linhas": 5,
+                    "lugares": [
+                      {
+                        "nome": "biblioteca",
+                        "desenho": "biblioteca",
+                        "onde": [1, 4]
+                      },
+                      {
+                        "nome": "mercado",
+                        "desenho": "mercado",
+                        "onde": [5, 4]
+                      },
+                      {
+                        "nome": "padaria",
+                        "desenho": "padaria",
+                        "onde": [6, 1]
+                      },
+                      {
+                        "nome": "escola",
+                        "desenho": "escola",
+                        "onde": [0, 2]
+                      }
+                    ],
+                    "inicio": {
+                      "onde": [0, 0],
+                      "olha": 1
+                    },
+                    "ordens": [3, 11, 3, 11, 1, 12, 1, 11, 1],
+                    "cheias": []
+                  },
+                  "painel": {
+                    "titulo": "As ordens",
+                    "linhas": ["Comece em A1, olhando", "para a direita do mapa."]
+                  },
+                  "depois": {
+                    "pergunta": "Aonde o caminho levou?",
+                    "cartas": ["Ao mercado", "À biblioteca", "À padaria"]
+                  },
+                  "plano": ["Traçar o caminho", "Dizer aonde chegou"]
+                },
+                "solution": {
+                  "mechanic": "aula_con_ano",
+                  "acerto": "O caminho está certo.",
+                  "depois": {
+                    "certa": 1,
+                    "porques": [
+                      "O mercado fica para o outro lado. Olhe a última casa do caminho.",
+                      "",
+                      "A padaria fica bem mais para cima. Olhe a última casa do caminho."
+                    ]
+                  },
+                  "explanation": "Chegou à biblioteca! Você virou sempre pelo lado de quem anda."
+                }
+              }
+            },
+            {
+              "key": "desafio",
+              "title": "Agora um desafio",
+              "rever": "No vídeo: virar muda para onde a pessoa olha, e andar muda o lugar.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Agora você dá as ordens. Leve o robô até a praça sem bater nas casas.",
+                "hints": ["Olhe para onde o robô está virado antes de mandar virar."],
+                "config": {
+                  "mechanic": "aula_con_ano",
+                  "tema": "#1b5cf3",
+                  "quadro": {
+                    "tipo": "mapa",
+                    "estilo": "casas",
+                    "modo": "montar",
+                    "colunas": 7,
+                    "linhas": 5,
+                    "lugares": [
+                      {
+                        "nome": "praça",
+                        "desenho": "praca",
+                        "onde": [5, 3]
+                      },
+                      {
+                        "nome": "casa",
+                        "desenho": "casa",
+                        "onde": [2, 2]
+                      },
+                      {
+                        "nome": "casa",
+                        "desenho": "casa",
+                        "onde": [3, 1]
+                      },
+                      {
+                        "nome": "casa",
+                        "desenho": "casa",
+                        "onde": [4, 3]
+                      }
+                    ],
+                    "inicio": {
+                      "onde": [0, 1],
+                      "olha": 1
+                    },
+                    "destino": [5, 3],
+                    "cheias": [[2, 2], [3, 1], [4, 3]]
+                  },
+                  "painel": {
+                    "titulo": "As ruas",
+                    "linhas": ["Leve o robô de A2 até F4."]
+                  },
+                  "depois": {
+                    "pergunta": "Como se chamam duas ruas que nunca se encontram?",
+                    "cartas": ["Perpendiculares", "Paralelas", "Transversais"]
+                  },
+                  "plano": ["Montar as ordens", "Dar nome às ruas"]
+                },
+                "solution": {
+                  "mechanic": "aula_con_ano",
+                  "acerto": "O robô chegou à praça.",
+                  "depois": {
+                    "certa": 1,
+                    "porques": [
+                      "Perpendiculares se cruzam e fazem um canto reto.",
+                      "",
+                      "A transversal corta as outras ruas."
+                    ]
+                  },
+                  "explanation": "Isso! Paralelas andam lado a lado, sempre com a mesma distância."
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "key": "video-27-conferir",
+      "plannedVideo": "Título: Olho no engano: a direita do mapa e a de quem anda\n\nFala integral e direção visual no roteiro 27-onde-fica-no-mapa.roteiro.md, Parte 3."
+    }
+  ],
+  "sections": [
+    {
+      "key": "ideia",
+      "title": "A letra e o número",
+      "objective": "Dizer e achar um lugar pela letra da coluna e pelo número da linha, reconhecer ruas paralelas, perpendiculares e transversais e virar à direita e à esquerda de quem anda.",
+      "intent": "explanation",
+      "blockKeys": ["video-27-ideia"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-27-ideia"]
+      }
+    },
+    {
+      "key": "ideia-1",
+      "title": "As ruas e as viradas",
+      "objective": "Dizer e achar um lugar pela letra da coluna e pelo número da linha, reconhecer ruas paralelas, perpendiculares e transversais e virar à direita e à esquerda de quem anda.",
+      "intent": "explanation",
+      "blockKeys": ["video-27-ideia-1"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-27-ideia-1"]
+      }
+    },
+    {
+      "key": "faca-voce",
+      "title": "Faça você",
+      "objective": "Dizer e achar um lugar pela letra da coluna e pelo número da linha, reconhecer ruas paralelas, perpendiculares e transversais e virar à direita e à esquerda de quem anda.",
+      "intent": "application",
+      "blockKeys": ["faca-voce"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["faca-voce"]
+      }
+    },
+    {
+      "key": "conferir",
+      "title": "Olho no engano: a direita do mapa e a de quem anda",
+      "objective": "Dizer e achar um lugar pela letra da coluna e pelo número da linha, reconhecer ruas paralelas, perpendiculares e transversais e virar à direita e à esquerda de quem anda.",
+      "intent": "explanation",
+      "blockKeys": ["video-27-conferir"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-27-conferir"]
+      }
+    }
+  ]
+}

@@ -89,6 +89,17 @@ def make_course(band):
             video=FAISCA_VIDEO[key]
             p=[make_part(k,parte['titulo'],parte['fala'],parte['naTela']) for k,parte in zip(['ideia','exemplo'],video['partes'])]
             lessons.append(dict(id=key,numero=i,titulo=t,assunto=topic,teoria=th,erro=error,partes=p,experiencia='Manipulação breve com peças e representação grande; o adulto lê sem escolher a resposta.',verificacao=q,objetivo=video['objetivo'],prerequisitos='Observar o repertório antes de apresentar números, formas e instruções novos.'))
+    elif band=='construtor':
+        # As 45 aulas do plano de 27/12/2026 (BNCC do 4º e do 5º ano, OBMEP Mirim 2 e Canguru): a fala, o resumo da apostila,
+        # o engano comum e a verificação de cada aula estão juntos em construtor_video/ (m1.py a m9.py).
+        from construtor_video import CONSTRUTOR_VIDEO as VIDEO,TITULOS,id_da_aula,montar,na_tela,chaves
+        faltam=[n for n in TITULOS if n not in VIDEO]
+        if faltam:raise ValueError(f'construtor_video: faltam as aulas {faltam}')
+        for n,titulo_ in TITULOS.items():
+            v=VIDEO[n];partes=[]
+            for key,clipe in zip(chaves(n),v['clipes'],strict=True):
+                fala,linhas=montar(clipe);partes.append(make_part(key,clipe['titulo'],fala,na_tela(linhas)))
+            lessons.append(dict(id=id_da_aula(n),numero=n,titulo=titulo_,assunto=id_da_aula(n),teoria=v['teoria'],erro=v['erro'],partes=partes,unidades=[],experiencia=v['experiencia'],verificacao=v['verificacao'],objetivo=v['objetivo'],prerequisitos=v['prerequisitos'],falaDoVideo=True))
     else:
         skills=CURRICULA[band] if band!='realizador' else list(dict.fromkeys(k for b in ['explorador','construtor','inventor','arquiteto','visionario'] for k in CURRICULA[b]))
         for i,k in enumerate(skills,1):
@@ -127,15 +138,13 @@ def make_course(band):
             from explorador_ano import AULAS_DO_ANO
             for extra in AULAS_DO_ANO:
                 lessons.append(dict(numero=len(lessons)+1,assunto=extra['id'],partes=[],unidades=[],objetivo='',**extra))
-        if band in ('explorador','construtor','inventor','arquiteto','visionario','realizador'):
-            # Os vídeos do Explorador, do Construtor, do Inventor, do Arquiteto, do Visionário e do Realizador (revisão de
-            # 22/12/2026, flat 2D): fala, objetivo, títulos e Na tela vêm de explorador_video/, construtor_video/,
-            # inventor_video/, arquiteto_video/, visionario_video/ e realizador_video/, frase a frase com a
-            # folha do storyboard. Teoria,
+        if band in ('explorador','inventor','arquiteto','visionario','realizador'):
+            # Os vídeos do Explorador, do Inventor, do Arquiteto, do Visionário e do Realizador (revisão de
+            # 22/12/2026, flat 2D): fala, objetivo, títulos e Na tela vêm de explorador_video/, inventor_video/,
+            # arquiteto_video/, visionario_video/ e realizador_video/, frase a frase com a folha do storyboard. Teoria,
             # unidades e verificação continuam como resumo editorial e fonte da apostila; `falaDoVideo` impede o
             # enrich de reescrever as partes.
             if band=='explorador':from explorador_video import EXPLORADOR_VIDEO as VIDEO,montar,na_tela,chaves
-            elif band=='construtor':from construtor_video import CONSTRUTOR_VIDEO as VIDEO,montar,na_tela,chaves
             elif band=='inventor':from inventor_video import INVENTOR_VIDEO as VIDEO,montar,na_tela,chaves
             elif band=='arquiteto':from arquiteto_video import ARQUITETO_VIDEO as VIDEO,montar,na_tela,chaves
             elif band=='visionario':from visionario_video import VISIONARIO_VIDEO as VIDEO,montar,na_tela,chaves
@@ -195,6 +204,25 @@ def professores_course():
         a.update(partes=partes,objetivo=v['objetivo'],teoria=v['teoria'],experiencia=v['experiencia'],verificacao=dict(kind='justification',prompt=v['experiencia'],answer=v['criterio'],solution=v['criterio'],rubric=[v['criterio']]),prerequisitos='Não exige formação em matemática olímpica: cada aula mostra o problema, a pergunta que o professor faz e o que observar.',falaDoVideo=True)
     c['apresentador']='Júlio, professor de matemática, desenhado em flat 2D e com a voz do ElevenLabs; o Dedé e a Debinha da turma de cada aula e o Zappy, na abertura, dizem frases curtas com a própria voz.'
     return c
+
+def paginas_do_construtor(c,out,index):
+    """O `modulos.md` (os nove módulos de `construtor_video.MODULOS`, com a descrição que a criança lê) e a lista de aulas
+    do README. O resto do README, com os endereços da publicação, fica como está."""
+    from construtor_video import MODULOS
+    md=[f'# {c["curso"]}\n',f'**Título do curso:** {c["curso"]}\n',f'**Descrição curta:** {COURSE_INTROS[c["band"]]}\n',f'**Descrição longa:** {COURSE_DESCRICOES[c["band"]]}\n',f'**Para quem:** {c["nome"]}, {c["idade"]}.\n',f'**Provas (só para a equipe):** {c["provas"]}\n',f'**O que observar (só para a equipe):** {c["evidencia"]}\n']
+    aulas=iter(c['aulas'])
+    for m,(nome,descricao,titulos) in enumerate(MODULOS,1):
+        md+=[f'## Módulo {m} · {nome}\n',f'**Resumo:** {descricao}\n']
+        for titulo_ in titulos:
+            a=next(aulas)
+            if a['titulo']!=titulo_:raise ValueError(f'módulo {m}: esperava "{titulo_}", veio "{a["titulo"]}"')
+            md.append(f'- [{titulo_}](aulas/{a["numero"]:02d}-{a["id"]}.roteiro.md)')
+        md.append('')
+    write(out/'modulos.md','\n'.join(md)+'\n')
+    readme=(out/'README.md').read_text(encoding='utf-8')
+    antes,resto=readme.split('\n## Aulas\n',1);_,depois=resto.split('\n## Materiais\n',1)
+    lista=index[index.index('\n## Aulas\n')+1:]
+    write(out/'README.md',antes+'\n## Aulas\n\n'+'\n'.join(lista)+'\n\n## Materiais\n'+depois)
 
 def export_course(c,so_aulas=False):
     """Escreve curso-editorial, roteiros, falas e manifestos. `so_aulas` deixa README, modulos e fontes como estão."""
@@ -267,10 +295,13 @@ def export_course(c,so_aulas=False):
                 antes='Depois do vídeo 2, a criança toca na peça que combina com a pista. Na segunda rodada, a peça precisa atender às duas pistas. O vídeo mostra as peças em suas posições iniciais sem indicar a resposta.'
             if c['band']=='faisca' and number==9:
                 antes='Depois do vídeo 2, o Zappy acompanha o jogo na página. O vídeo mostra as duas tarefas da semente, com as figuras misturadas e o calendário sem marcas. A criança decide a ordem e conta quantos dias passaram até o broto aparecer.'
-            if c['band']=='construtor':antes+=' Os dois momentos mostram o plano que o vídeo 2 apresenta; o momento 1 traz um registro parcial para completar, e o momento 2 tem uma etapa de apoio a menos.'
+            if c['band']=='construtor':
+                ultimo=len(lesson['partes'])-1
+                antes=f'Depois do vídeo {ultimo}, o jogo da aula, acompanhado pelo Zappy na página. O momento 1 é o caso em que o vídeo {ultimo} para; os outros são casos novos. O vídeo não mostra a resposta de nenhum deles.'
+                antes+=f' Todos seguem o plano que o vídeo {ultimo} apresenta, com menos apoio a cada momento. Depois do jogo, o vídeo {ultimo+1} (“Olho no engano”) mostra o engano comum da aula e fecha a aula.'
             if c['band']=='inventor':antes+=' Os dois momentos mostram o plano que o vídeo 2 apresenta, começam com uma previsão (a aposta em que o vídeo 2 para) e terminam no “Por quê?”, a escolha da razão certa entre três cartões.'
             if c['band']=='arquiteto':antes+=' Os dois momentos mostram o plano que o vídeo 2 apresenta, começam com uma previsão (a aposta em que o vídeo 2 para) e, depois do acerto, pedem a revisão da solução de um colega: tocar a linha com o erro e escolher a correção entre três cartões.'
-            if c['band'] in ('explorador','construtor','inventor') and any(p['key']=='conferir' for p in lesson['partes']):antes+=' Depois do jogo, o vídeo 3 mostra o engano comum da aula e fecha a aula.'
+            if c['band'] in ('explorador','inventor') and any(p['key']=='conferir' for p in lesson['partes']):antes+=' Depois do jogo, o vídeo 3 mostra o engano comum da aula e fecha a aula.'
             if c['band']=='arquiteto' and any(p['key']=='conferir' for p in lesson['partes']):antes+=' Depois do jogo, o vídeo 3 revisa com critério uma solução escrita em linhas, com o engano comum da aula, e fecha a aula.'
             if c['band']=='visionario':antes+=' Os dois momentos mostram o plano que o vídeo 2 apresenta, começam com uma previsão (a aposta em que o vídeo 2 para) e, depois do acerto, pedem o teste da fronteira: tocar o caso que testa de verdade uma afirmação que parece valer sempre e escolher, entre três cartões, a condição que a deixa verdadeira.'
             if c['band']=='visionario' and any(p['key']=='conferir' for p in lesson['partes']):antes+=' Depois do jogo, o vídeo 3 (“Prova ou contraexemplo”) testa a fronteira de um argumento escrito em linhas e fecha a aula.'
@@ -338,12 +369,14 @@ def export_course(c,so_aulas=False):
             sem_jogo=dict(old_manifest,blocks=[b for b in old_manifest['blocks'] if not b['key'].startswith('faca-voce')],sections=[s for s in old_manifest['sections'] if s['key']!='faca-voce'])
             if sem_jogo!=json.loads(json.dumps(manifest,ensure_ascii=False)):CHECK.append(path.with_suffix('.manifesto.json'))
         else:dump(path.with_suffix('.manifesto.json'),manifest)
+    if c['band']=='construtor':paginas_do_construtor(c,out,index)
     if so_aulas:return c
     index+=['\n## Materiais\n','- [Apostila em Word](materiais/apostila.docx) · [PDF](materiais/apostila.pdf)','- [Fonte editorial completa](curso-editorial.json)','\n## Estado de produção\n','Conteúdo e manifestos locais. Gravação de voz, vídeos, importação no Admin, ensaio com alunos e publicação não foram executados. As experiências executáveis e os desafios nativos estão no pacote; a matriz distingue cada formato.','\nO certificado, a carga horária oficial e o ministrante não foram inventados. A duração de fala pode ser estimada pelo texto, mas precisa de ensaio na voz selecionada.']
     if c['band']=='faisca':index=[x for x in index if 'materiais/apostila' not in x]
     write(out/'README.md','\n'.join(index)+'\n')
     modules=[f'# {c["curso"]}\n',f'**Título do curso:** {c["curso"]}\n',f'**Descrição curta:** {COURSE_INTROS[c["band"]]}\n',f'**Descrição longa:** '+COURSE_DESCRICOES[c['band']]+'\n',f'**Para quem:** {c["nome"]}, {c["idade"]}.\n']
     modules += [f'**Provas (só para a equipe):** {c["provas"]}\n',f'**O que observar (só para a equipe):** {c["evidencia"]}\n']
+    if c['band']=='construtor':return c
     for start in range(0,len(c['aulas']),4):
         group=c['aulas'][start:start+4];title_=group[0]['titulo']
         if c['band']=='faisca':title_=['Contar e perceber padrões','Formas, caminhos e medidas','Tempo, pistas e descobertas'][start//4]

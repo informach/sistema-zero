@@ -1,52 +1,66 @@
-# Aula 19 · Somar e subtrair entendendo as trocas
+# Aula 19 · Números com vírgula
 
-Subtrair números de até quatro algarismos trocando uma ficha da casa da esquerda quando falta, inclusive em cadeia, e conferir somando. · Faça você: Comece pelas unidades: 6 − 6. Escreva o resultado embaixo da conta. Depois, outro caso: Agora sem ajuda por coluna. Troque no quadro e escreva o resultado. · Plano do jogo: Trocar quando falta · Tirar por ordem · Conferir somando · Ordem: vídeos 1 e 2 e Faça você (que fecha a aula).
+Ler e montar números com vírgula em inteiros, décimos e centésimos, achar um deles na reta e comparar dois números casa por casa. · Faça você: Junte moedas até dar R$ 2,45. Depois, outros casos: Leve a bandeira ao 3,4. Escolha primeiro o corte da reta. Toque nos números em ordem, do menor para o maior. · Plano do jogo: Juntar as moedas · Ler casa por casa · Ordem: vídeos 1 e 2, Faça você e vídeo 3 (o engano comum, que fecha a aula).
 
-Fala completa e Na tela: [roteiro da aula](../aulas/19-trocas-posicionais.roteiro.md). As âncoras abaixo são trechos literais dessa fala; o tempo de cada uma vem do áudio gerado. Nas pausas, a imagem fica parada, a Helena fica em `escuta` com a boca em repouso e nada se revela. Nos planos `detalhe`, `superior` e `comparacao`, a Helena sai do quadro e só a voz conduz.
+Fala completa e Na tela: [roteiro da aula](../aulas/19-numeros-com-virgula.roteiro.md). As âncoras abaixo são trechos literais dessa fala; o tempo de cada uma vem do áudio gerado. Nas pausas, a imagem fica parada, a Helena fica em `escuta` com a boca em repouso e nada se revela. Nos planos `detalhe`, `superior` e `comparacao`, a Helena sai do quadro e só a voz conduz.
 
-## Clipe video-19-ideia · Trocar quando falta
+## Clipe video-19-ideia · Décimos e centésimos de um real
 
-Duração estimada: 84 s (pela fala, com as pausas) · Elenco: Helena, Dedé criança, Debinha criança · Cenário: `sala-tapete` · Figurino: Helena `helena-aula`, Dedé criança `dede-casa`, Debinha criança `debinha-jardineira`
-
-| # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
-| --- | --- | --- | --- | --- | --- | --- |
-| 1 | “O Dedé e a Debinha estão jogando um jogo de tabuleiro com fichas: a verde vale cem, a azul vale dez e a amarela vale um.” | conjunto | Sala; Dedé e Debinha sentados no tapete com um tabuleiro e montinhos de fichas verdes, azuis e amarelas, com 100, 10 e 1 ao lado. Helena à esquerda. | Helena `apresentar` (curiosa); Dedé `sentado`; Debinha `sentado` | tabuleiro | situar |
-| 2 | “A Debinha tem três fichas de cem, cinco de dez e duas de um: trezentos e cinquenta e dois.” | detalhe | Um quadro de três colunas, centenas, dezenas e unidades, com 3 verdes, 5 azuis e 2 amarelas; embaixo, o 127 que ela precisa pagar. | só a voz da Helena | quadro | apresentar os dados |
-| 3 | “Ela começa pelas unidades: precisa pagar sete fichas de um.” | detalhe | A coluna das unidades ganha contorno, com as 2 amarelas. | só a voz da Helena | dezenas e centenas | mostrar o problema |
-| 4 | “Mas eu só tenho duas fichas de um!” | conjunto | Debinha fala, segurando as duas fichas amarelas; nada mais se mexe. | Debinha `falando`; Dedé `repouso` | quadro | mostrar o problema |
-| 5 | “E agora?” | detalhe | A coluna das unidades pulsa, com as 2 amarelas. **pausa de 3 s** | só a voz da Helena (`escuta`) | tudo | prever |
-| 6 | “Ela leva uma ficha de dez ao banco e troca por dez fichas de um.” | detalhe | Uma ficha azul sai da coluna das dezenas, vira dez amarelas e cai nas unidades: agora são 4 azuis e 12 amarelas. | só a voz da Helena | centenas | mostrar a troca |
-| 7 | “Agora dá: doze menos sete, cinco.” | detalhe | As fichas pagas saem coluna por coluna, das unidades para a esquerda; ficam 2, 2 e 5, e o numeral 225 aparece. | só a voz da Helena | colunas já feitas | contar junto |
-| 8 | “Então, quando falta numa casa, troque uma ficha da casa da esquerda por dez fichas menores, e só depois tire.” | medio | Helena volta; atrás dela, o quadro com o 225. | Helena `apresentar` (satisfeita) | quadro | nomear a ideia |
-| 9 | “Se a Debinha tivesse que pagar cento e trinta e oito, em qual casa ela precisaria trocar?” | conjunto | Volta ao tapete com as fichas de antes do pagamento; Debinha pensa. **pausa de 3 s** | Helena `escuta` (curiosa); Debinha `pensar`; Dedé `repouso` | tudo | prever |
-| 10 | “Abra e feche as mãos para mostrar uma ficha de dez virando dez fichas de um.” | conjunto | Uma ficha azul pulsa ao lado de dez amarelas, paradas. **pausa de 3 s** | Helena `escuta` (atencao); Debinha `repouso`; Dedé `repouso` | tudo | passar a vez |
-
-**Voz da Debinha:** “Mas eu só tenho duas fichas de um!” A Helena grava o clipe inteiro, com esta frase; na montagem, a voz dela entra no lugar.
-
-**Último quadro:** o quadro de ordens com 2, 2 e 5 e o numeral 225, enquanto quem assiste mostra a troca com as mãos.
-
-**Acervo usado:** `helena`, `dede-crianca`, `debinha-crianca`, cenário `sala-tapete`, objetos `tabuleiro`, `ficha-verde`, `ficha-azul`, `ficha-amarela`, `quadro-de-ordens`, `numeral-grande`. O que falta desenhar está no [README](README.md).
-
-## Clipe video-19-aplicar · Trocar em cadeia e conferir somando
-
-Duração estimada: 93 s (pela fala, com as pausas) · Elenco: Helena, Dedé criança, Debinha criança, Zappy · Cenário: `sala-tapete` · Figurino: Helena `helena-aula`, Dedé criança `dede-casa`, Debinha criança `debinha-jardineira`
+Duração estimada: 67 s (pela fala, com as pausas) · Elenco: Helena, Debinha criança · Cenário: `quarto-da-debinha` · Figurino: Helena `helena-aula`, Debinha criança `debinha-pijama`
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |
-| 1 | “Na rodada seguinte, a Debinha tem três fichas de cem e quatro de um, e nenhuma de dez: trezentos e quatro.” | conjunto | O quadro de ordens com 3 verdes, a coluna das dezenas vazia e 4 amarelas; embaixo, o 116 que ela precisa pagar. Dedé e Debinha no tapete; Helena à esquerda. | Helena `apresentar` (curiosa); Dedé `sentado`; Debinha `pensar` | quadro | situar |
-| 2 | “Nas unidades, quatro não dá para tirar seis.” | detalhe | A coluna das unidades, com 4 amarelas, ganha contorno. | só a voz da Helena | o resto do quadro | mostrar o problema |
-| 3 | “Então eu troco uma ficha da casa das dezenas!” | detalhe | O Zappy aparece no canto do quadro, longe das colunas, e fala. | Zappy `falando` | quadro | tentar o engano comum |
-| 4 | “De onde vem a troca?” | detalhe | A coluna das dezenas, vazia, pulsa. **pausa de 3 s** | só a voz da Helena (`escuta`) | tudo | prever |
-| 5 | “Vem da casa das centenas.” | detalhe | Uma verde vira dez azuis; depois uma azul vira dez amarelas; o quadro fica com 2 verdes, 9 azuis e 14 amarelas. | só a voz da Helena | o resto do quadro | mostrar a troca em cadeia |
-| 6 | “Agora tire casa por casa: catorze menos seis, oito; nove menos um, oito; dois menos um, um.” | detalhe | As fichas pagas saem coluna por coluna; ficam 1, 8 e 8, e o numeral 188 aparece. | só a voz da Helena | colunas já feitas | contar junto |
-| 7 | “O Dedé, o banqueiro, conferiu de outro jeito: somou o que ficou com o que foi pago, e deu trezentos e quatro, exatamente o que ela tinha.” | comparacao | Lado a lado: a conta de menos da Debinha e a conta de mais do Dedé, com 304 nas duas pontas. | só a voz da Helena | as duas contas | comparar estratégias |
-| 8 | “Se a soma volta ao começo, a conta de menos está certa, porque tirar e somar se desfazem.” | conjunto | Volta ao tapete: Dedé e Debinha batem as mãos. | Helena `apresentar` (satisfeita); Dedé `comemorar`; Debinha `comemorar` | quadro | nomear a ideia |
-| 9 | “Agora é a sua vez, com números maiores.” | medio (fusao) | Fusão para o palco do jogo da aula 19; o cartão do plano aparece à direita com três linhas, acesas uma de cada vez: “Trocar quando falta”, “Tirar por ordem”, “Conferir somando”. | Helena `apresentar` (curiosa) | palco | ponte |
-| 10 | “A conta é quatro mil e seis menos mil setecentos e cinquenta e seis.” | conjunto | Visual do jogo: o quadro de ordens com 4 fichas de milhar, as colunas das centenas e das dezenas vazias e 6 fichas de unidade; ao lado, a conta armada 4006 − 1756, sem resultado. | Helena `apontar-d` (atencao) | quadro | apresentar o caso |
-| 11 | “Quanto dá, e como você confere?” | conjunto | Nenhuma ficha se mexe. **pausa de 3 s** | Helena `escuta` (curiosa) | tudo | passar a vez |
+| 1 | “A Debinha abriu o cofrinho e contou quatro reais e trinta e cinco centavos.” | conjunto | Quarto; Debinha de pijama na cama com o cofrinho aberto e as moedas espalhadas; em cima, R$ 4,35, com a vírgula em destaque. Helena à esquerda. | Helena `apresentar` (curiosa); Debinha `sentado` | moedas | situar |
+| 2 | “Um real pode virar dez moedas de dez centavos.” | detalhe | Uma moeda de 1 real se abre em dez moedas de 10 centavos; uma delas se destaca, com “1 décimo”. | só a voz da Helena | número | mostrar o décimo |
+| 3 | “Cortado em cem partes, cada pedacinho é um centésimo do real: um centavo.” | detalhe | A moeda de 10 centavos se abre em dez pontinhos; um deles se destaca, com “1 centésimo”. | só a voz da Helena | número | mostrar o centésimo |
+| 4 | “Antes da vírgula ficam os inteiros.” | detalhe | O 4, o 3 e o 5 entram nas casas inteiros, décimos e centésimos, com a vírgula depois dos inteiros. | só a voz da Helena | moedas | dar nome às casas |
+| 5 | “Quantos décimos tem o dinheiro da Debinha?” | conjunto | As três casas paradas, com 4, 3 e 5. **pausa de 3 s** | Helena `escuta` (curiosa); Debinha `pensar` | tudo | prever |
+| 6 | “Três décimos, que são trinta centavos.” | detalhe | Embaixo das casas caem 4 fichas amarelas, 3 rosas e 5 laranja. | Debinha `comemorar` | casas | mostrar o resultado |
+| 7 | “Mais uma coisa: oito décimos e oitenta centésimos são a mesma quantidade.” | comparacao | Oito moedas de 10 centavos; em cima, 0,8 e 0,80 com o sinal de igual. | só a voz da Helena | moedas | mostrar outra escrita |
+| 8 | “Mostre com os dedos, para a Debinha, a casa dos décimos: quantos são em quatro vírgula trinta e cinco?” | conjunto | Volta R$ 4,35 nas casas, com os décimos pulsando. **pausa de 3 s** | Helena `escuta` (atencao); Debinha `repouso` | tudo | passar a vez |
 
-**Voz do Zappy:** “Então eu troco uma ficha da casa das dezenas!” A Helena grava o clipe inteiro, com esta frase; na montagem, a voz dele entra no lugar.
+**Último quadro:** as três casas com 4, 3 e 5 e a vírgula acesa, enquanto quem assiste mostra os décimos com os dedos.
 
-**Último quadro:** o quadro de ordens do jogo com 4006 em fichas e a conta 4006 menos 1756 sem resultado, com o cartão do plano ao lado.
+**Acervo usado:** `helena`, `debinha-crianca`, cenário `quarto-da-debinha`, objetos `cofrinho`, `moeda`, `ficha-amarela`, `ficha-rosa`, `ficha-laranja`, `casas-com-nome`, `numeral-grande`. O que falta desenhar está no [README](README.md).
 
-**Acervo usado:** `helena`, `dede-crianca`, `debinha-crianca`, `zappy`, cenário `sala-tapete`, objetos `ficha-verde`, `ficha-azul`, `ficha-amarela`, `quadro-de-ordens`, `conta-armada`, `cartao-do-plano`, `quadro-do-jogo`. O que falta desenhar está no [README](README.md).
+## Clipe video-19-ideia-1 · Entre o dois e o três
+
+Duração estimada: 64 s (pela fala, com as pausas) · Elenco: Helena, Dedé criança, Debinha criança, Zappy · Cenário: `caixa-de-areia` · Figurino: Helena `helena-aula`, Dedé criança `dede-educacao-fisica`, Debinha criança `debinha-educacao-fisica`
+
+| # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
+| --- | --- | --- | --- | --- | --- | --- |
+| 1 | “No treino de salto em distância, o Dedé pulou dois vírgula sete metros.” | conjunto | Caixa de areia; Dedé com os pés na areia e a fita métrica ao lado; em cima, 2,7 metros. Debinha espera a vez. Helena à esquerda. | Helena `apresentar` (curiosa); Dedé `comemorar`; Debinha `repouso` | fita | situar |
+| 2 | “Então ele pulou dois metros ou três?” | conjunto | O Zappy aparece ao lado da fita métrica, longe da marca, e fala. | Zappy `falando`; Dedé `repouso`; Debinha `repouso` | fita | fazer a pergunta de quem assiste |
+| 3 | “Boa pergunta, Zappy! Onde fica o dois vírgula sete na reta?” | detalhe | A fita vira uma reta com 2 e 3 marcados; a bandeira espera no 2. **pausa de 3 s** | só a voz da Helena (`escuta`) | tudo | prever |
+| 4 | “Entre o dois e o três: são dois inteiros e mais um pedaço.” | detalhe | O espaço do 2 ao 3 se corta em dez partes iguais. | só a voz da Helena | reta | nomear a ideia |
+| 5 | “Saia do dois e ande sete décimos.” | detalhe | A bandeira anda sete pulinhos, com os números de 1 a 7 embaixo, e para em 2,7. | só a voz da Helena | reta | contar junto |
+| 6 | “A Debinha pulou dois vírgula cinquenta e oito.” | comparacao | 2,70 e 2,58, um embaixo do outro, com a vírgula alinhada; os inteiros ficam apagados, e o 7 e o 5 dos décimos acendem. | só a voz da Helena | números | comparar |
+| 7 | “Agora é a sua vez, começando pelas moedas.” | medio (fusao) | Fusão para o palco do jogo da aula 19; o cartão do plano aparece à direita com duas linhas, acesas uma de cada vez: “Juntar as moedas”, “Ler casa por casa”. | Helena `apresentar` (curiosa) | palco | ponte |
+| 8 | “São dois reais e quarenta e cinco centavos. Que moedas você junta?” | conjunto | Visual do jogo: a mesa vazia, R$ 0,00 ao lado e as moedas de 1 real, 50, 25, 10 e 5 centavos embaixo; nenhuma entra na mesa. **pausa de 3 s** | Helena `escuta` (curiosa) | tudo | passar a vez |
+
+**Voz do Zappy:** “Então ele pulou dois metros ou três?” A Helena grava o clipe inteiro, com esta frase; na montagem, a voz dele entra no lugar.
+
+**Último quadro:** a mesa vazia do jogo, com as moedas embaixo e R$ 0,00, e o cartão do plano ao lado.
+
+**Acervo usado:** `helena`, `dede-crianca`, `debinha-crianca`, `zappy`, cenário `caixa-de-areia`, objetos `fita-metrica`, `reta-numerica`, `bandeirinha`, `numeral-grande`, `cartao-do-plano`, `moedas-do-jogo`. O que falta desenhar está no [README](README.md).
+
+## Clipe video-19-conferir · Olho no engano: ler os centésimos como inteiros
+
+Duração estimada: 58 s (pela fala, com as pausas) · Elenco: Helena, Dedé criança, Debinha criança · Cenário: `corredor-dos-carrinhos` · Figurino: Helena `helena-aula`, Dedé criança `dede-casa`, Debinha criança `debinha-jardineira`
+
+| # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
+| --- | --- | --- | --- | --- | --- | --- |
+| 1 | “Na corrida de carrinhos, o do Dedé andou cinco vírgula doze metros, e o da Debinha andou cinco vírgula três.” | conjunto | Corredor com a rampa; os dois carrinhos já pararam, fora da vista; no alto, dois cartões: 5,12 e 5,3. Dedé e Debinha agachados. Helena à esquerda. | Helena `apresentar` (curiosa); Dedé `agachado`; Debinha `agachado` | cartões | situar |
+| 2 | “O Dedé olhou só para o que vem depois da vírgula.” | detalhe | O 12 e o 3 ganham contorno; os inteiros ficam apagados. | Dedé `pensar` | inteiros | mostrar o engano |
+| 3 | “Doze é mais que três: o meu ganhou!” | conjunto | Dedé fala e levanta o carrinho; nada mais se mexe. | Dedé `falando`; Debinha `repouso` | cartões | mostrar o engano |
+| 4 | “O carrinho do Dedé foi mesmo mais longe?” | conjunto | Nada se mexe. **pausa de 3 s** | Helena `escuta` (curiosa); Dedé `repouso`; Debinha `pensar` | tudo | prever |
+| 5 | “Não foi.” | detalhe | Os números entram nas casas, com a vírgula alinhada; o 1 e o 3 dos décimos acendem. | Dedé `surpresa` | inteiros | explicar o engano |
+| 6 | “Um truque: ponha o zero que falta.” | detalhe | Um 0 entra na casa dos centésimos do 5,3: 5,30; embaixo, 5,12. | só a voz da Helena | casas | nomear a ideia |
+| 7 | “Olhe na fita: o carrinho da Debinha parou mais longe.” | superior | O chão visto de cima, com a fita métrica: o carrinho do Dedé em 5,12 e o da Debinha em 5,30. | Helena `apresentar` (satisfeita); Debinha `comemorar`; Dedé `repouso` | fita | mostrar o resultado |
+| 8 | “Explique em voz alta para o Dedé por que doze centésimos são menos que três décimos.” | medio | A cena parada em 5,12 e 5,30. **pausa de 3 s** | Helena `escuta` (atencao); Dedé `repouso`; Debinha `repouso` | tudo | passar a vez |
+
+**Voz do Dedé:** “Doze é mais que três: o meu ganhou!” A Helena grava o clipe inteiro, com esta frase; na montagem, a voz dele entra no lugar.
+
+**Último quadro:** os dois números com duas casas depois da vírgula, 5,12 e 5,30, enquanto quem assiste explica em voz alta.
+
+**Acervo usado:** `helena`, `dede-crianca`, `debinha-crianca`, cenário `corredor-dos-carrinhos`, objetos `carrinho`, `rampa`, `fita-metrica`, `casas-com-nome`, `numeral-grande`. O que falta desenhar está no [README](README.md).

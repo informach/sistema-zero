@@ -453,8 +453,8 @@ export const CONSTRUTOR_ANO_3: AulasExploradorDoGrupo = {
           },
         },
         painel: {
-          titulo: 'A jarra',
-          linhas: ['2 litros = [] mL', 'Já tem 1.250 mL.', 'Faltam [] mL.'],
+          titulo: 'As jarras',
+          linhas: ['2 litros = [] mL', 'Outra jarra igual tem', '1.250 mL. Faltam [] mL.'],
         },
         lacunas: [{ max: 5 }, { max: 5 }],
         pede: 'Quantos mililitros são 2 litros?',
@@ -965,7 +965,7 @@ export const CONSTRUTOR_ANO_3: AulasExploradorDoGrupo = {
         quadro: {
           tipo: 'grafico',
           desenho: 'colunas',
-          titulo: 'Alunos nas oficinas',
+          titulo: 'Oficinas da escola',
           categorias: ['teatro', 'xadrez', 'robótica', 'coral'],
           series: [{ nome: 'alunos', valores: [30, 20, 60, 40] }],
           passo: 10,
@@ -1002,7 +1002,7 @@ export const CONSTRUTOR_ANO_3: AulasExploradorDoGrupo = {
     novo9({
       prompt: 'De manhã fazia 17 °C. À tarde, 31 °C. Leve o termômetro até a tarde.',
       hints: ['Suba de 5 em 5 e depois de 1 em 1.'],
-      rever: 'No vídeo: cada risco do termômetro é um grau.',
+      rever: 'No vídeo: quanto mais alto o vermelho, mais quente está.',
       config: {
         quadro: {
           tipo: 'ano',

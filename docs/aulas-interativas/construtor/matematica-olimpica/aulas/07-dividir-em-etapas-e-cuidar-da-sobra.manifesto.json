@@ -1,0 +1,232 @@
+{
+  "version": 5,
+  "courseSlug": "matematica-olimpica-construtor",
+  "lessonSlug": "matematica-olimpica-construtor-07-dividir-em-etapas-e-cuidar-da-sobra",
+  "title": "Dividir em etapas e cuidar da sobra",
+  "blocks": [
+    {
+      "key": "video-7-ideia",
+      "plannedVideo": "Título: Primeiro os grupos grandes\n\nFala integral e direção visual no roteiro 07-dividir-em-etapas-e-cuidar-da-sobra.roteiro.md, Parte 1."
+    },
+    {
+      "key": "video-7-ideia-1",
+      "plannedVideo": "Título: A pergunta decide o que fazer com a sobra\n\nFala integral e direção visual no roteiro 07-dividir-em-etapas-e-cuidar-da-sobra.roteiro.md, Parte 2."
+    },
+    {
+      "key": "faca-voce",
+      "content": {
+        "kind": "interactive",
+        "title": "Faça você",
+        "instructions": "Agora é a sua vez: faça como no vídeo e depois um caso novo.",
+        "hints": [],
+        "required": true,
+        "activity": {
+          "type": "faisca-game",
+          "momentos": [
+            {
+              "key": "como-no-video",
+              "title": "Como no vídeo",
+              "rever": "No vídeo: primeiro os grupos grandes. Quando não couber mais, os grupos menores.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Qual é o resto? Tire grupos de 7 do estoque.",
+                "hints": [
+                  "Comece pelos grupos grandes.",
+                  "Quando não couber, passe para os menores."
+                ],
+                "config": {
+                  "mechanic": "aula_con_divisao",
+                  "momento": 1,
+                  "dividendo": 1125,
+                  "divisor": 7,
+                  "lacunas": [
+                    {
+                      "caixas": 3,
+                      "max": 3
+                    },
+                    {
+                      "caixas": 1,
+                      "max": 2
+                    }
+                  ],
+                  "plano": ["Grupos grandes", "Grupos menores", "O que sobra"],
+                  "tema": "#0b7a54",
+                  "semAntecipar": true
+                },
+                "solution": {
+                  "mechanic": "aula_con_divisao",
+                  "registro": [
+                    {
+                      "certo": 160,
+                      "erros": [
+                        {
+                          "valor": 1120,
+                          "fala": "1120 é o que os grupos usaram. Aqui vai quantos grupos."
+                        },
+                        {
+                          "valor": 106,
+                          "fala": "Cada toque do meio são 10 grupos. Some os grupos das etapas."
+                        },
+                        {
+                          "valor": 7,
+                          "fala": "Cada toque do meio são 10 grupos. Some os grupos das etapas."
+                        },
+                        {
+                          "valor": 16,
+                          "fala": "Cada toque do meio são 10 grupos. Some os grupos das etapas."
+                        },
+                        {
+                          "valor": 5,
+                          "fala": "5 é o que sobrou. Aqui vai quantos grupos."
+                        }
+                      ],
+                      "outro": "Confira: some os grupos de cada etapa."
+                    },
+                    {
+                      "certo": 5,
+                      "outro": "Confira: o resto é o que fica no estoque no fim."
+                    }
+                  ],
+                  "explanation": "Isso! 1125 = 7 × 160 + 5. Sobram 5: o resto é 5."
+                }
+              }
+            },
+            {
+              "key": "outro-caso",
+              "title": "Agora outro caso",
+              "rever": "No vídeo: é a pergunta que decide o que fazer com a sobra.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Toque numa caixa para encher. Guarde todas as peças.",
+                "hints": [
+                  "Toque numa caixa vazia: ela enche com 5. A sobra também precisa de caixa."
+                ],
+                "config": {
+                  "mechanic": "aula_con_guardar",
+                  "momento": 1,
+                  "pecas": 31,
+                  "cabe": 5,
+                  "caixas": 8,
+                  "lacunas": [1, 1],
+                  "plano": ["Encher caixas", "Ver a sobra", "Contar caixas"],
+                  "tema": "#0b7a54",
+                  "semAntecipar": true
+                },
+                "solution": {
+                  "mechanic": "aula_con_guardar",
+                  "registro": [
+                    {
+                      "certo": 1,
+                      "erros": [
+                        {
+                          "valor": 0,
+                          "fala": "Olhe o montinho: ainda tem peça fora das caixas."
+                        },
+                        {
+                          "valor": 30,
+                          "fala": "30 já estão nas caixas. Quantas ficaram fora?"
+                        },
+                        {
+                          "valor": 6,
+                          "fala": "6 são as caixas cheias. Quantas peças ficaram fora?"
+                        },
+                        {
+                          "valor": 5,
+                          "fala": "5 cabem numa caixa. Quantas ficaram fora?"
+                        }
+                      ],
+                      "outro": "Conte as peças que ficaram no montinho."
+                    },
+                    {
+                      "certo": 7,
+                      "erros": [
+                        {
+                          "valor": 6,
+                          "fala": "A peça que sobrou também precisa de caixa."
+                        },
+                        {
+                          "valor": 8,
+                          "fala": "A 8ª ficou vazia."
+                        },
+                        {
+                          "valor": 31,
+                          "fala": "31 são as peças, não as caixas."
+                        }
+                      ],
+                      "outro": "Conte as caixas que têm peças."
+                    }
+                  ],
+                  "explanation": "Isso! 6 caixas guardam 30. A peça que sobrou precisa da caixa 7."
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "key": "video-7-conferir",
+      "plannedVideo": "Título: Olho no engano: parar cedo demais\n\nFala integral e direção visual no roteiro 07-dividir-em-etapas-e-cuidar-da-sobra.roteiro.md, Parte 3."
+    }
+  ],
+  "sections": [
+    {
+      "key": "ideia",
+      "title": "Primeiro os grupos grandes",
+      "objective": "Dividir tirando primeiro os grupos grandes, reconhecer quando a conta acabou e decidir, pela pergunta, o que fazer com a sobra.",
+      "intent": "explanation",
+      "blockKeys": ["video-7-ideia"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-7-ideia"]
+      }
+    },
+    {
+      "key": "ideia-1",
+      "title": "A pergunta decide o que fazer com a sobra",
+      "objective": "Dividir tirando primeiro os grupos grandes, reconhecer quando a conta acabou e decidir, pela pergunta, o que fazer com a sobra.",
+      "intent": "explanation",
+      "blockKeys": ["video-7-ideia-1"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-7-ideia-1"]
+      }
+    },
+    {
+      "key": "faca-voce",
+      "title": "Faça você",
+      "objective": "Dividir tirando primeiro os grupos grandes, reconhecer quando a conta acabou e decidir, pela pergunta, o que fazer com a sobra.",
+      "intent": "application",
+      "blockKeys": ["faca-voce"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["faca-voce"]
+      }
+    },
+    {
+      "key": "conferir",
+      "title": "Olho no engano: parar cedo demais",
+      "objective": "Dividir tirando primeiro os grupos grandes, reconhecer quando a conta acabou e decidir, pela pergunta, o que fazer com a sobra.",
+      "intent": "explanation",
+      "blockKeys": ["video-7-conferir"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-7-conferir"]
+      }
+    }
+  ]
+}

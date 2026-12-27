@@ -149,70 +149,102 @@
       "ageBand": "construtor",
       "modules": [
         {
-          "title": "Contar, comparar e transformar quantidades",
-          "summary": "Explicar e aplicar contar, comparar e transformar quantidades, conferindo condições e resultado. Aplique e confira as relações nas aulas deste módulo, com os apoios do perfil.",
+          "title": "Números e as primeiras contas",
+          "summary": "Você lê e monta números que passam de cem mil, soma e tira com troca e conta pares sem esquecer nenhum.",
           "lessons": [
-            "docs/aulas-interativas/construtor/matematica-olimpica/aulas/01-contar-e-comparar.manifesto.json",
-            "docs/aulas-interativas/construtor/matematica-olimpica/aulas/02-tempo-e-medidas.manifesto.json",
-            "docs/aulas-interativas/construtor/matematica-olimpica/aulas/03-padroes-iniciais.manifesto.json",
-            "docs/aulas-interativas/construtor/matematica-olimpica/aulas/04-fracoes.manifesto.json"
+            "docs/aulas-interativas/construtor/matematica-olimpica/aulas/01-o-lugar-de-cada-algarismo.manifesto.json",
+            "docs/aulas-interativas/construtor/matematica-olimpica/aulas/02-numeros-que-passam-de-mil.manifesto.json",
+            "docs/aulas-interativas/construtor/matematica-olimpica/aulas/03-somar-com-troca-e-pensar-antes.manifesto.json",
+            "docs/aulas-interativas/construtor/matematica-olimpica/aulas/04-tirar-com-troca.manifesto.json",
+            "docs/aulas-interativas/construtor/matematica-olimpica/aulas/05-contar-pares-sem-esquecer-nenhum.manifesto.json"
           ]
         },
         {
-          "title": "Igualdades que se mantêm",
-          "summary": "Explicar e aplicar igualdades que se mantêm, conferindo condições e resultado. Aplique e confira as relações nas aulas deste módulo, com os apoios do perfil.",
+          "title": "Multiplicar e dividir",
+          "summary": "Você multiplica e divide números maiores, decide o que fazer com a sobra e escolhe a conta de cada história.",
           "lessons": [
-            "docs/aulas-interativas/construtor/matematica-olimpica/aulas/05-balancas.manifesto.json",
-            "docs/aulas-interativas/construtor/matematica-olimpica/aulas/06-composicao-de-figuras.manifesto.json",
-            "docs/aulas-interativas/construtor/matematica-olimpica/aulas/07-simetria.manifesto.json",
-            "docs/aulas-interativas/construtor/matematica-olimpica/aulas/08-medidas.manifesto.json"
+            "docs/aulas-interativas/construtor/matematica-olimpica/aulas/06-multiplicar-cortando-em-pedacos.manifesto.json",
+            "docs/aulas-interativas/construtor/matematica-olimpica/aulas/07-dividir-em-etapas-e-cuidar-da-sobra.manifesto.json",
+            "docs/aulas-interativas/construtor/matematica-olimpica/aulas/08-dividir-por-numero-de-dois-algarismos.manifesto.json",
+            "docs/aulas-interativas/construtor/matematica-olimpica/aulas/09-que-conta-resolve.manifesto.json",
+            "docs/aulas-interativas/construtor/matematica-olimpica/aulas/10-garantir-e-pensar-no-pior-caso.manifesto.json"
           ]
         },
         {
-          "title": "Listar, separar e contar pelo complementar",
-          "summary": "Explicar e aplicar listar, separar e contar pelo complementar, conferindo condições e resultado. Aplique e confira as relações nas aulas deste módulo, com os apoios do perfil.",
+          "title": "Padrões e números escondidos",
+          "summary": "Você acha a regra de uma fila, desfaz contas para descobrir o número escondido e organiza grupos que se misturam.",
           "lessons": [
-            "docs/aulas-interativas/construtor/matematica-olimpica/aulas/09-contagem.manifesto.json",
-            "docs/aulas-interativas/construtor/matematica-olimpica/aulas/10-caminhos.manifesto.json",
-            "docs/aulas-interativas/construtor/matematica-olimpica/aulas/11-tabelas.manifesto.json",
-            "docs/aulas-interativas/construtor/matematica-olimpica/aulas/12-logica.manifesto.json"
+            "docs/aulas-interativas/construtor/matematica-olimpica/aulas/11-padroes-que-se-repetem.manifesto.json",
+            "docs/aulas-interativas/construtor/matematica-olimpica/aulas/12-multiplos-e-filas-que-crescem.manifesto.json",
+            "docs/aulas-interativas/construtor/matematica-olimpica/aulas/13-o-mesmo-dos-dois-lados.manifesto.json",
+            "docs/aulas-interativas/construtor/matematica-olimpica/aulas/14-o-numero-que-falta.manifesto.json",
+            "docs/aulas-interativas/construtor/matematica-olimpica/aulas/15-quem-esta-nos-dois-grupos.manifesto.json"
           ]
         },
         {
-          "title": "A porcentagem precisa de uma base",
-          "summary": "Explicar e aplicar a porcentagem precisa de uma base, conferindo condições e resultado. Aplique e confira as relações nas aulas deste módulo, com os apoios do perfil.",
+          "title": "Frações, números com vírgula e chance",
+          "summary": "Você põe frações e números com vírgula na reta, compara pedaços e diz a chance de alguma coisa acontecer.",
           "lessons": [
-            "docs/aulas-interativas/construtor/matematica-olimpica/aulas/13-porcentagem.manifesto.json",
-            "docs/aulas-interativas/construtor/matematica-olimpica/aulas/14-proporcao.manifesto.json",
-            "docs/aulas-interativas/construtor/matematica-olimpica/aulas/15-gavetas.manifesto.json",
-            "docs/aulas-interativas/construtor/matematica-olimpica/aulas/16-conjuntos.manifesto.json"
+            "docs/aulas-interativas/construtor/matematica-olimpica/aulas/16-fracao-metade-de-que.manifesto.json",
+            "docs/aulas-interativas/construtor/matematica-olimpica/aulas/17-fracoes-na-reta.manifesto.json",
+            "docs/aulas-interativas/construtor/matematica-olimpica/aulas/18-fracoes-com-o-mesmo-valor.manifesto.json",
+            "docs/aulas-interativas/construtor/matematica-olimpica/aulas/19-numeros-com-virgula.manifesto.json",
+            "docs/aulas-interativas/construtor/matematica-olimpica/aulas/20-a-chance-de-acontecer.manifesto.json"
           ]
         },
         {
-          "title": "Códigos e números escondidos",
-          "summary": "Aplicar e justificar a relação apresentada no complemento. Aplique e confira as relações nas aulas deste módulo, com os apoios do perfil.",
+          "title": "Preços, por cento e proporção",
+          "summary": "Você calcula compras e trocos, compara formas de pagar, entende o por cento e aumenta uma receita.",
           "lessons": [
-            "docs/aulas-interativas/construtor/matematica-olimpica/aulas/17-codigos.manifesto.json",
-            "docs/aulas-interativas/construtor/matematica-olimpica/aulas/18-operacoes.manifesto.json",
-            "docs/aulas-interativas/construtor/matematica-olimpica/aulas/19-trocas-posicionais.manifesto.json",
-            "docs/aulas-interativas/construtor/matematica-olimpica/aulas/20-multiplicar-decompor.manifesto.json"
+            "docs/aulas-interativas/construtor/matematica-olimpica/aulas/21-somar-e-tirar-com-virgula-o-troco.manifesto.json",
+            "docs/aulas-interativas/construtor/matematica-olimpica/aulas/22-multiplicar-e-dividir-com-virgula.manifesto.json",
+            "docs/aulas-interativas/construtor/matematica-olimpica/aulas/23-por-cento-uma-parte-de-que.manifesto.json",
+            "docs/aulas-interativas/construtor/matematica-olimpica/aulas/24-dobro-triplo-e-partes-diferentes.manifesto.json",
+            "docs/aulas-interativas/construtor/matematica-olimpica/aulas/25-receita-para-mais-gente.manifesto.json"
           ]
         },
         {
-          "title": "Dividir em etapas e interpretar o resto",
-          "summary": "Aplicar e justificar a relação apresentada no complemento. Aplique e confira as relações nas aulas deste módulo, com os apoios do perfil.",
+          "title": "Mapas, caminhos e tamanhos",
+          "summary": "Você lê mapas, dá e segue instruções, acha pontos com dois números e aumenta figuras sem deformar.",
           "lessons": [
-            "docs/aulas-interativas/construtor/matematica-olimpica/aulas/21-divisao-euclidiana.manifesto.json",
-            "docs/aulas-interativas/construtor/matematica-olimpica/aulas/22-medidas-unidades.manifesto.json",
-            "docs/aulas-interativas/construtor/matematica-olimpica/aulas/23-calendario.manifesto.json",
-            "docs/aulas-interativas/construtor/matematica-olimpica/aulas/24-extremos.manifesto.json"
+            "docs/aulas-interativas/construtor/matematica-olimpica/aulas/26-a-escala-do-mapa.manifesto.json",
+            "docs/aulas-interativas/construtor/matematica-olimpica/aulas/27-onde-fica-no-mapa.manifesto.json",
+            "docs/aulas-interativas/construtor/matematica-olimpica/aulas/28-dois-numeros-para-um-lugar.manifesto.json",
+            "docs/aulas-interativas/construtor/matematica-olimpica/aulas/29-contar-caminhos.manifesto.json",
+            "docs/aulas-interativas/construtor/matematica-olimpica/aulas/30-ampliar-e-reduzir-sem-deformar.manifesto.json"
           ]
         },
         {
-          "title": "Lados, cantos e decomposições de polígonos",
-          "summary": "Aplicar e justificar a relação apresentada no complemento. Aplique e confira as relações nas aulas deste módulo, com os apoios do perfil.",
+          "title": "Figuras e movimentos",
+          "summary": "Você mede cantos, dá nome às figuras, espelha, desliza, gira e abre os sólidos para ver por dentro.",
           "lessons": [
-            "docs/aulas-interativas/construtor/matematica-olimpica/aulas/25-poligonos.manifesto.json"
+            "docs/aulas-interativas/construtor/matematica-olimpica/aulas/31-cantos-e-nomes-das-figuras.manifesto.json",
+            "docs/aulas-interativas/construtor/matematica-olimpica/aulas/32-espelhar-e-deslizar.manifesto.json",
+            "docs/aulas-interativas/construtor/matematica-olimpica/aulas/33-girar-em-quartos-de-volta.manifesto.json",
+            "docs/aulas-interativas/construtor/matematica-olimpica/aulas/34-prismas-piramides-cilindros-e-cones.manifesto.json",
+            "docs/aulas-interativas/construtor/matematica-olimpica/aulas/35-blocos-de-cubos-o-volume.manifesto.json"
+          ]
+        },
+        {
+          "title": "Medir e ter certeza",
+          "summary": "Você põe tudo na mesma unidade, mede a volta e o que cobre a figura e mostra que não existe outra resposta.",
+          "lessons": [
+            "docs/aulas-interativas/construtor/matematica-olimpica/aulas/36-a-unidade-importa-quilo-litro-e-metro.manifesto.json",
+            "docs/aulas-interativas/construtor/matematica-olimpica/aulas/37-area-quantos-quadradinhos-cobrem.manifesto.json",
+            "docs/aulas-interativas/construtor/matematica-olimpica/aulas/38-perimetro-a-volta-da-figura.manifesto.json",
+            "docs/aulas-interativas/construtor/matematica-olimpica/aulas/39-como-saber-que-nao-existe-escolha-melhor.manifesto.json",
+            "docs/aulas-interativas/construtor/matematica-olimpica/aulas/40-certezas-contraexemplos-e-o-nao.manifesto.json"
+          ]
+        },
+        {
+          "title": "Tempo, tabelas e pesquisas",
+          "summary": "Você calcula horas e dias, lê e monta tabelas e gráficos e faz uma pesquisa do começo ao fim.",
+          "lessons": [
+            "docs/aulas-interativas/construtor/matematica-olimpica/aulas/41-horas-minutos-e-segundos.manifesto.json",
+            "docs/aulas-interativas/construtor/matematica-olimpica/aulas/42-semanas-meses-e-calendario.manifesto.json",
+            "docs/aulas-interativas/construtor/matematica-olimpica/aulas/43-ler-tabelas-e-graficos.manifesto.json",
+            "docs/aulas-interativas/construtor/matematica-olimpica/aulas/44-temperatura-a-mais-alta-e-a-mais-baixa.manifesto.json",
+            "docs/aulas-interativas/construtor/matematica-olimpica/aulas/45-fazer-uma-pesquisa-e-contar-o-que-descobriu.manifesto.json"
           ]
         }
       ],

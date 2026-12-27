@@ -1,66 +1,67 @@
-# Aula 6 · Compor sem perder a geometria
+# Aula 6 · Multiplicar cortando em pedaços
 
-Contar os cubinhos de um bloco por camadas, sem esquecer os escondidos, e cobrir um tabuleiro com peças de dois quadradinhos sem buraco. · Faça você: Quantos cubinhos tem uma camada? Use as vistas para ver. Depois, outro caso: Cubra o tabuleiro todo com dominós, sem deixar buraco. · Plano do jogo: Uma camada · Quantas camadas · O bloco todo · Ordem: vídeos 1 e 2, Faça você e vídeo 3 (o engano comum, que fecha a aula).
+Multiplicar cortando o retângulo em dezenas e unidades, primeiro num lado e depois nos dois, e somar todos os pedaços. · Faça você: Escolha um corte para cada lado do retângulo. Depois, outros casos: Agora sem nenhuma área pronta. Corte os dois lados. · Plano do jogo: Cortar os lados · Quatro áreas · Somar · Ordem: vídeos 1 e 2, Faça você e vídeo 3 (o engano comum, que fecha a aula).
 
-Fala completa e Na tela: [roteiro da aula](../aulas/06-composicao-de-figuras.roteiro.md). As âncoras abaixo são trechos literais dessa fala; o tempo de cada uma vem do áudio gerado. Nas pausas, a imagem fica parada, a Helena fica em `escuta` com a boca em repouso e nada se revela. Nos planos `detalhe`, `superior` e `comparacao`, a Helena sai do quadro e só a voz conduz.
+Fala completa e Na tela: [roteiro da aula](../aulas/06-multiplicar-cortando-em-pedacos.roteiro.md). As âncoras abaixo são trechos literais dessa fala; o tempo de cada uma vem do áudio gerado. Nas pausas, a imagem fica parada, a Helena fica em `escuta` com a boca em repouso e nada se revela. Nos planos `detalhe`, `superior` e `comparacao`, a Helena sai do quadro e só a voz conduz.
 
-## Clipe video-6-ideia · Contar por camadas
+## Clipe video-6-ideia · Cortar um lado do retângulo
 
-Duração estimada: 71 s (pela fala, com as pausas) · Elenco: Helena, Dedé criança · Cenário: `cantina-da-escola` · Figurino: Helena `helena-aula`, Dedé criança `dede-escola`
-
-| # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
-| --- | --- | --- | --- | --- | --- | --- |
-| 1 | “Na cantina da escola, o Dedé ajudou a guardar as caixinhas de suco, que chegaram empilhadas num bloco.” | conjunto | Cantina; Dedé de uniforme ao lado de um bloco de caixinhas de suco sobre o balcão. Helena à esquerda. | Helena `apresentar` (curiosa); Dedé `repouso` | bloco | situar |
-| 2 | “De frente, ele vê cinco caixinhas em cada fileira e duas fileiras, uma em cima da outra.” | detalhe | Vista de frente do bloco: duas fileiras de 5 caixinhas. | só a voz da Helena | bloco | mostrar uma vista |
-| 3 | “Então o bloco tem só dez caixinhas?” | conjunto | Nada se mexe. **pausa de 3 s** | Helena `escuta` (curiosa); Dedé `pensar` | tudo | prever |
-| 4 | “Olhando de cima, aparece o que a frente escondia: atrás da primeira fila tem mais duas filas iguais.” | superior | Vista de cima desenhada para isso: três filas de 5 caixinhas; as duas filas de trás acendem. | só a voz da Helena | fila da frente | mostrar o escondido |
-| 5 | “Contando fila por fila: cinco, dez, quinze.” | superior | As filas acendem uma de cada vez, com 5, 10 e 15; o 15 fica grande. | só a voz da Helena | filas contadas | contar junto |
-| 6 | “E quantas camadas iguais o bloco tem?” | conjunto | Volta ao bloco de frente; as duas camadas parecem iguais. **pausa de 3 s** | Helena `escuta` (curiosa); Dedé `pensar` | tudo | prever |
-| 7 | “Duas.” | detalhe | As duas camadas se separam um pouco, cada uma com 15, e o 30 aparece grande. | só a voz da Helena | camadas | nomear a ideia |
-| 8 | “É como contar os apartamentos de um prédio: você conta os de um andar e depois quantos andares iguais ele tem.” | proximo (corte) | Desenho de 2 a 3 s: um prédio de quatro andares com três janelas em cada; um andar acende e depois os outros, um por um. | Helena `repouso` (satisfeita) | nada da cena principal | analogia |
-| 9 | “Com as duas mãos, uma em cima da outra, mostre as camadas do bloco do Dedé.” | conjunto (corte) | Volta à cantina; as duas camadas do bloco pulsam. **pausa de 3 s** | Helena `escuta` (atencao); Dedé `repouso` | tudo | passar a vez |
-
-**Último quadro:** o bloco de caixinhas com as duas camadas pulsando, enquanto quem assiste mostra as camadas com as mãos.
-
-**Acervo usado:** `helena`, `dede-crianca`, cenário `cantina-da-escola`, objetos `caixinha-de-suco`, `bloco-de-caixinhas`, `vista-de-frente`, `vista-de-cima`, `numeral-grande`, `analogia-predio-de-andares`. O que falta desenhar está no [README](README.md).
-
-## Clipe video-6-ideia-1 · Cobrir sem buraco
-
-Duração estimada: 82 s (pela fala, com as pausas) · Elenco: Helena, Dedé criança, Debinha criança · Cenário: `quarto-da-debinha` · Figurino: Helena `helena-aula`, Dedé criança `dede-casa`, Debinha criança `debinha-casa`
+Duração estimada: 71 s (pela fala, com as pausas) · Elenco: Helena, Debinha criança · Cenário: `horta-da-escola` · Figurino: Helena `helena-aula`, Debinha criança `debinha-horta`
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |
-| 1 | “A Debinha vai forrar um canto do quarto com placas de borracha.” | conjunto | Quarto da Debinha; um canto do chão quadriculado em três linhas de 6; Debinha e Dedé sentados com uma pilha de placas de dois quadradinhos. Helena à esquerda. | Helena `apresentar` (curiosa); Debinha `sentado`; Dedé `sentado` | canto | situar |
-| 2 | “Quantas placas ela vai usar?” | conjunto | Nada se mexe. **pausa de 3 s** | Helena `escuta` (curiosa); Debinha `pensar`; Dedé `pensar` | tudo | prever |
-| 3 | “A Debinha foi encaixando placa por placa, umas deitadas e outras em pé, sem deixar buraco e sem pôr uma em cima da outra.” | superior | Vista de cima do canto: as placas entram uma de cada vez, algumas deitadas e outras em pé, até cobrir tudo; um 9 aparece. | só a voz da Helena | canto | mostrar a estratégia 1 |
-| 4 | “O Dedé nem encaixou: contou os quadradinhos, três linhas de seis, dezoito, e repartiu de dois em dois.” | comparacao | Lado a lado: o canto coberto da Debinha e a folha do Dedé com 3 linhas de 6, 18, e 18 em grupos de 2, 9. | só a voz da Helena | canto coberto | mostrar a estratégia 2 |
-| 5 | “Isso muda quantas placas cabem?” | comparacao | Uma placa deitada e uma em pé lado a lado, paradas. **pausa de 3 s** | só a voz da Helena (`escuta`) | tudo | prever |
-| 6 | “Não muda.” | detalhe | A placa deitada gira e fica em pé; os dois quadradinhos que ela cobre ganham contorno nas duas posições. | só a voz da Helena | canto | nomear a ideia |
-| 7 | “Agora é a sua vez, com cubinhos.” | medio (fusao) | Fusão para o palco do jogo da aula 6; o cartão do plano aparece à direita com três linhas, acesas uma de cada vez: “Uma camada”, “Quantas camadas”, “O bloco todo”. | Helena `apresentar` (curiosa) | palco | ponte |
-| 8 | “O bloco tem seis cubinhos de comprimento, dois de largura e dois de altura.” | conjunto | Visual do jogo: o bloco de cubinhos visto de frente, com as medidas 6, 2 e 2 aparecendo nos lados quando nomeadas. | Helena `apontar-d` (atencao) | bloco | apresentar o caso |
-| 9 | “Quantos cubinhos tem uma camada?” | conjunto | Nenhum número aparece sobre o bloco. **pausa de 3 s** | Helena `escuta` (curiosa) | tudo | passar a vez |
+| 1 | “A Debinha ajudou a plantar alfaces na horta da escola.” | conjunto | Horta da escola; Debinha de chapéu e regador ao lado de um canteiro retangular; as fileiras aparecem uma a uma, até sete. Helena à esquerda. | Helena `apresentar` (curiosa); Debinha `repouso` | canteiro | situar |
+| 2 | “Que conta diz quantas alfaces são?” | superior | O canteiro visto de cima, com 7 escrito ao lado das fileiras e 16 em cima das colunas; nada se mexe. **pausa de 3 s** | Helena `escuta` (curiosa); Debinha `pensar` | tudo | prever |
+| 3 | “Sete vezes dezesseis, porque são sete fileiras iguais, com dezesseis em cada uma.” | superior | Uma fileira acende de cada vez; em cima do canteiro aparece 7 × 16. | só a voz da Helena | alfaces | mostrar a conta |
+| 4 | “O canteiro é um retângulo, e dá para cortar o retângulo sem perder nenhuma alface.” | superior | Um barbante desce entre a coluna 10 e a 11; o pedaço da esquerda fica azul, com 10 em cima, e o da direita fica laranja, com 6 em cima. | só a voz da Helena | alfaces | cortar um lado |
+| 5 | “O pedaço maior tem sete fileiras de dez, que são setenta alfaces.” | detalhe | No pedaço azul aparece 7 × 10 = 70; no laranja, 7 × 6 e um espaço vazio. | só a voz da Helena | corte | contar junto |
+| 6 | “Quanto dá sete vezes seis?” | detalhe | O espaço vazio do pedaço laranja pulsa. **pausa de 3 s** | Helena `escuta` (curiosa); Debinha `pensar` | tudo | prever |
+| 7 | “Quarenta e duas.” | superior | O 42 entra no pedaço laranja; os dois números descem e se juntam: 70 + 42 = 112. | só a voz da Helena | canteiro | mostrar o resultado |
+| 8 | “É como fazer uma mudança em duas viagens: as caixas são as mesmas, só que cada viagem fica mais leve.” | proximo (corte) | Desenho de 2 a 3 s no mesmo traço: um caminhãozinho leva uma pilha de caixas até uma casa, volta e leva a segunda pilha; na casa, as duas pilhas ficam juntas. | Helena `repouso` (satisfeita) | nada da cena principal | analogia |
+| 9 | “Com a mão no ar, faça o corte da horta: dez de um lado e seis do outro.” | superior (corte) | Volta ao canteiro cortado, com 10 e 6 em cima; o barbante pulsa. **pausa de 3 s** | Helena `escuta` (atencao); Debinha `repouso` | tudo | passar a vez |
 
-**Último quadro:** o bloco de cubinhos do jogo, seis por dois por dois, visto de frente e sem nenhum número, com o cartão do plano ao lado.
+**Último quadro:** o canteiro cortado em dois pedaços, de dez e de seis colunas, enquanto quem assiste faz o corte no ar.
 
-**Acervo usado:** `helena`, `dede-crianca`, `debinha-crianca`, cenário `quarto-da-debinha`, objetos `placa-de-eva`, `canto-quadriculado`, `folha-de-contas`, `cartao-do-plano`, `bloco-do-jogo`. O que falta desenhar está no [README](README.md).
+**Acervo usado:** `helena`, `debinha-crianca`, cenário `horta-da-escola`, objetos `canteiro-em-malha`, `alface`, `barbante`, `numeral-grande`, `analogia-viagens-da-mudanca`. O que falta desenhar está no [README](README.md).
 
-## Clipe video-6-conferir · Olho no engano: as caixas de trás também contam
+## Clipe video-6-ideia-1 · Cortar os dois lados
 
-Duração estimada: 62 s (pela fala, com as pausas) · Elenco: Helena, Debinha criança · Cenário: `despensa` · Figurino: Helena `helena-aula`, Debinha criança `debinha-casa`
+Duração estimada: 78 s (pela fala, com as pausas) · Elenco: Helena, Dedé criança, Debinha criança · Cenário: `muro-do-patio` · Figurino: Helena `helena-aula`, Dedé criança `dede-pintura`, Debinha criança `debinha-arte`
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |
-| 1 | “A Debinha está arrumando a despensa, e as caixas de leite formam uma pilha bem certinha.” | conjunto | Despensa; Debinha diante de uma pilha de caixas de leite vista de frente: duas fileiras de 3. Helena à esquerda. | Helena `apresentar` (curiosa); Debinha `repouso` | pilha | situar |
-| 2 | “De frente, ela vê três caixas em cada fileira e duas fileiras.” | conjunto | Debinha conta com o dedo as caixas da frente, fileira por fileira. | Debinha `apontar-d` | pilha | mostrar o engano |
-| 3 | “Pronto, contei tudo: são seis caixas de leite!” | conjunto | Debinha fala, apontando a pilha; um balão de pensamento sobre ela com o numeral 6; nada mais se mexe. | Debinha `falando` | pilha | mostrar o engano |
-| 4 | “Será que são só seis?” | conjunto | Nada se mexe. **pausa de 3 s** | Helena `escuta` (curiosa); Debinha `pensar` | tudo | prever |
-| 5 | “A Debinha contou só as caixas que aparecem.” | superior | Vista de cima da pilha: três filas de 3; as duas filas de trás acendem. | só a voz da Helena | fila da frente | explicar o engano |
-| 6 | “Então cada camada tem três filas de três, nove caixas.” | superior | As filas acendem com 3, 6 e 9; depois as duas camadas, com 9 e 18. | só a voz da Helena | filas contadas | contar junto |
-| 7 | “Por isso, antes de contar um bloco, olhe também de cima: as filas de trás não aparecem de frente, mas estão lá.” | medio | O balão da Debinha some; ela faz cara de descoberta. | Helena `apresentar` (satisfeita); Debinha `surpresa` | pilha | nomear a ideia |
-| 8 | “Explique em voz alta, como se fosse para a Debinha, por que a pilha tem mais do que seis caixas.” | medio | A cena parada na pilha, com a vista de cima ao lado. **pausa de 3 s** | Helena `escuta` (atencao); Debinha `repouso` | tudo | passar a vez |
+| 1 | “No muro do pátio, o Dedé e a Debinha vão montar um painel com vinte e três fileiras de catorze azulejos.” | conjunto | Muro do pátio com um painel retangular quadriculado, 23 ao lado e 14 em cima; Dedé e Debinha com caixas de azulejo. Helena à esquerda. | Helena `apresentar` (curiosa); Dedé `repouso`; Debinha `repouso` | painel | situar |
+| 2 | “O Dedé tentou contar um por um e se perdeu.” | conjunto | Dedé aponta azulejo por azulejo e para, coçando a cabeça; Debinha olha o 23 e depois o 14. | Dedé `contar-dedos`; Debinha `pensar` | painel | mostrar as duas ideias |
+| 3 | “Ela cortou os dois lados.” | detalhe | Uma linha horizontal separa 20 e 3; uma linha vertical separa 10 e 4; o painel fica com quatro pedaços de quatro cores. | só a voz da Helena | azulejos | cortar os dois lados |
+| 4 | “Vinte vezes dez, duzentos.” | detalhe | Cada pedaço acende quando é dito e mostra a conta: 20 × 10 = 200, 20 × 4 = 80, 3 × 10 = 30, 3 × 4 = 12. | só a voz da Helena | cortes | contar junto |
+| 5 | “Quantos azulejos dão os quatro pedaços juntos?” | conjunto | Os quatro números parados nos pedaços: 200, 80, 30 e 12; embaixo, um espaço vazio. **pausa de 3 s** | Helena `escuta` (curiosa); Dedé `pensar`; Debinha `repouso` | tudo | prever |
+| 6 | “Duzentos mais oitenta, mais trinta, mais doze: trezentos e vinte e dois azulejos.” | detalhe | Os números descem um a um e a soma cresce: 200, 280, 310, 322. | só a voz da Helena | painel | mostrar o resultado |
+| 7 | “Guarde este jeito: corte cada lado em dezenas e unidades e some os quatro pedaços.” | medio | Helena ao lado do painel pequeno, com os quatro pedaços coloridos. | Helena `apresentar` (satisfeita); Dedé `repouso`; Debinha `comemorar` | painel | nomear a ideia |
+| 8 | “Com os dois lados cortados, são sempre quatro pedaços.” | detalhe | Os pedaços são numerados 1, 2, 3 e 4; o pedaço de 12 some, a soma cai para 310, e ele volta. | só a voz da Helena | os outros pedaços | avisar |
+| 9 | “Agora é a sua vez.” | medio (fusao) | Fusão para o palco do jogo da aula 6; o cartão do plano aparece à direita com três linhas, acesas uma de cada vez: “Cortar os lados”, “Quatro áreas”, “Somar”. | Helena `apresentar` (curiosa) | palco | ponte |
+| 10 | “Onde você corta cada lado?” | conjunto | Visual do jogo: o retângulo inteiro, com 26 e 15 nos lados, sem corte nenhum e sem nenhuma área pronta. **pausa de 3 s** | Helena `escuta` (curiosa) | tudo | passar a vez |
 
-**Voz da Debinha:** “Pronto, contei tudo: são seis caixas de leite!” A Helena grava o clipe inteiro, com esta frase; na montagem, a voz dela entra no lugar.
+**Último quadro:** o retângulo do jogo, com 26 num lado e 15 no outro, sem nenhum corte, e o cartão do plano ao lado.
 
-**Último quadro:** a pilha vista de cima, com as filas de trás acesas e o 18, enquanto quem assiste explica em voz alta.
+**Acervo usado:** `helena`, `dede-crianca`, `debinha-crianca`, cenário `muro-do-patio`, objetos `painel-de-azulejos`, `azulejo`, `linha-de-corte`, `numeral-grande`, `cartao-do-plano`, `retangulo-do-jogo`. O que falta desenhar está no [README](README.md).
 
-**Acervo usado:** `helena`, `debinha-crianca`, cenário `despensa`, objetos `caixa-de-leite`, `pilha-de-caixas`, `vista-de-frente`, `vista-de-cima`, `balao-de-pensamento`, `numeral-grande`. O que falta desenhar está no [README](README.md).
+## Clipe video-6-conferir · Olho no engano: faltaram dois pedaços
+
+Duração estimada: 65 s (pela fala, com as pausas) · Elenco: Helena, Dedé criança · Cenário: `auditorio-da-escola` · Figurino: Helena `helena-aula`, Dedé criança `dede-escola`
+
+| # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
+| --- | --- | --- | --- | --- | --- | --- |
+| 1 | “O Dedé quer saber quantas cadeiras há no auditório da escola.” | conjunto | Auditório com as fileiras de cadeiras e o palco ao fundo; Dedé de uniforme no corredor, com 24 e 13 nos lados das cadeiras. Helena à esquerda. | Helena `apresentar` (curiosa); Dedé `repouso` | cadeiras | situar |
+| 2 | “Ele cortou os dois lados do jeito certo: vinte mais quatro, e dez mais três.” | detalhe | O retângulo das cadeiras visto de cima, com as linhas entre 20 e 4 e entre 10 e 3; só dois pedaços pintam, o de 20 × 10 e o de 4 × 3; os outros dois ficam brancos. | Dedé `pensar` | cadeiras | mostrar o engano |
+| 3 | “Duzentos mais doze: são duzentas e doze cadeiras!” | conjunto | Dedé fala; um balão sobre ele mostra 200 + 12; nada mais se mexe. | Dedé `falando` | cadeiras | mostrar o engano |
+| 4 | “Que pedaços do retângulo o Dedé esqueceu?” | detalhe | Os dois pedaços brancos pulsam, ainda sem número. **pausa de 3 s** | Helena `escuta` (curiosa); Dedé `repouso` | tudo | prever |
+| 5 | “Vinte vezes três e quatro vezes dez.” | detalhe | Os pedaços brancos ganham a conta, um de cada vez: 20 × 3 e 4 × 10. | só a voz da Helena | os pedaços pintados | explicar o engano |
+| 6 | “Vinte vezes três, sessenta.” | detalhe | O 60 e o 40 pintam os dois pedaços; a soma cresce embaixo: 200, 260, 300, 312. | só a voz da Helena | cadeiras | contar junto |
+| 7 | “Faltavam cem cadeiras na conta dele!” | medio | O balão do Dedé some; os pedaços são numerados de 1 a 4, no ritmo da fala. | Helena `apresentar` (satisfeita); Dedé `surpresa` | soma | nomear a ideia |
+| 8 | “Explique em voz alta para o Dedé por que duas contas não cobrem o auditório inteiro.” | medio | A cena parada no retângulo com os quatro pedaços pintados. **pausa de 3 s** | Helena `escuta` (atencao); Dedé `repouso` | tudo | passar a vez |
+
+**Voz do Dedé:** “Duzentos mais doze: são duzentas e doze cadeiras!” A Helena grava o clipe inteiro, com esta frase; na montagem, a voz dele entra no lugar.
+
+**Último quadro:** o retângulo das cadeiras com os quatro pedaços pintados, enquanto quem assiste explica em voz alta.
+
+**Acervo usado:** `helena`, `dede-crianca`, cenário `auditorio-da-escola`, objetos `fileiras-de-cadeiras`, `retangulo-em-pedacos`, `balao-de-pensamento`, `numeral-grande`. O que falta desenhar está no [README](README.md).

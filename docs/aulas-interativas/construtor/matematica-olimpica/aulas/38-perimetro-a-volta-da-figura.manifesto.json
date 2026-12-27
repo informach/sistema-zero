@@ -1,0 +1,190 @@
+{
+  "version": 5,
+  "courseSlug": "matematica-olimpica-construtor",
+  "lessonSlug": "matematica-olimpica-construtor-38-perimetro-a-volta-da-figura",
+  "title": "Perímetro: a volta da figura",
+  "blocks": [
+    {
+      "key": "video-38-ideia",
+      "plannedVideo": "Título: Dar a volta sem pular nenhum lado\n\nFala integral e direção visual no roteiro 38-perimetro-a-volta-da-figura.roteiro.md, Parte 1."
+    },
+    {
+      "key": "video-38-ideia-1",
+      "plannedVideo": "Título: A mesma volta, áreas diferentes\n\nFala integral e direção visual no roteiro 38-perimetro-a-volta-da-figura.roteiro.md, Parte 2."
+    },
+    {
+      "key": "faca-voce",
+      "content": {
+        "kind": "interactive",
+        "title": "Faça você",
+        "instructions": "Agora é a sua vez: faça como no vídeo e depois um caso novo.",
+        "hints": [],
+        "required": true,
+        "activity": {
+          "type": "faisca-game",
+          "momentos": [
+            {
+              "key": "como-no-video",
+              "title": "Como no vídeo",
+              "rever": "No vídeo: o perímetro é a soma de todos os lados da volta.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Dê a volta na figura: toque em cada lado, um depois do outro.",
+                "hints": ["Comece num canto e siga a volta até ele de novo."],
+                "config": {
+                  "mechanic": "aula_con_ano",
+                  "tema": "#6637ca",
+                  "quadro": {
+                    "tipo": "volta",
+                    "colunas": 10,
+                    "linhas": 8,
+                    "figura": [[1, 1], [4, 1], [4, 3], [8, 3], [8, 6], [1, 6]],
+                    "unidade": "metros"
+                  },
+                  "painel": {
+                    "titulo": "O jardim em L",
+                    "linhas": ["Perímetro:", "[] metros"]
+                  },
+                  "lacunas": [
+                    {
+                      "max": 3
+                    }
+                  ],
+                  "pede": "Some os seis lados. Qual é o perímetro?",
+                  "plano": ["Dar a volta", "Somar os lados"]
+                },
+                "solution": {
+                  "mechanic": "aula_con_ano",
+                  "acerto": "A volta está completa.",
+                  "registro": [
+                    {
+                      "certo": 24,
+                      "erros": [
+                        {
+                          "valor": 27,
+                          "fala": "27 é a área, os quadradinhos de dentro. Some os lados."
+                        },
+                        {
+                          "valor": 18,
+                          "fala": "Confira se os dois lados do degrau entraram na soma."
+                        }
+                      ],
+                      "outro": "Some os seis números da volta, um por um."
+                    }
+                  ],
+                  "explanation": "24 metros! 3 + 2 + 4 + 3 + 7 + 5. Essa é a volta toda."
+                }
+              }
+            },
+            {
+              "key": "outro-caso",
+              "title": "Agora outro caso",
+              "rever": "No vídeo: dois canteiros podem ter a mesma volta e áreas diferentes.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Faça três canteiros diferentes, cada um com 12 metros de cerca.",
+                "hints": ["A largura mais a altura dá a metade da volta."],
+                "config": {
+                  "mechanic": "aula_con_ano",
+                  "tema": "#6637ca",
+                  "quadro": {
+                    "tipo": "canteiros",
+                    "volta": 12,
+                    "quantos": 3
+                  },
+                  "painel": {
+                    "titulo": "A cerca",
+                    "linhas": ["Todos com 12 metros", "de volta."]
+                  },
+                  "depois": {
+                    "pergunta": "Em qual deles cabem mais quadradinhos de terra?",
+                    "cartas": ["No de 1 por 5", "No de 2 por 4", "No de 3 por 3", "Em todos, igual"]
+                  },
+                  "plano": ["Montar os canteiros", "Comparar as áreas"]
+                },
+                "solution": {
+                  "mechanic": "aula_con_ano",
+                  "acerto": "Três canteiros com a mesma cerca.",
+                  "depois": {
+                    "certa": 2,
+                    "porques": [
+                      "1 por 5 cobre 5 quadradinhos. Conte os outros.",
+                      "2 por 4 cobre 8 quadradinhos. Conte os outros.",
+                      "",
+                      "A volta é igual, mas conte os quadradinhos de dentro."
+                    ]
+                  },
+                  "explanation": "Isso! A volta é a mesma, 12, mas as áreas são 5, 8 e 9."
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "key": "video-38-conferir",
+      "plannedVideo": "Título: Olho no engano: contar os quadrados da beirada\n\nFala integral e direção visual no roteiro 38-perimetro-a-volta-da-figura.roteiro.md, Parte 3."
+    }
+  ],
+  "sections": [
+    {
+      "key": "ideia",
+      "title": "Dar a volta sem pular nenhum lado",
+      "objective": "Calcular o perímetro somando todos os lados da volta, também numa figura em L, e mostrar que figuras com o mesmo perímetro podem ter áreas diferentes.",
+      "intent": "explanation",
+      "blockKeys": ["video-38-ideia"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-38-ideia"]
+      }
+    },
+    {
+      "key": "ideia-1",
+      "title": "A mesma volta, áreas diferentes",
+      "objective": "Calcular o perímetro somando todos os lados da volta, também numa figura em L, e mostrar que figuras com o mesmo perímetro podem ter áreas diferentes.",
+      "intent": "explanation",
+      "blockKeys": ["video-38-ideia-1"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-38-ideia-1"]
+      }
+    },
+    {
+      "key": "faca-voce",
+      "title": "Faça você",
+      "objective": "Calcular o perímetro somando todos os lados da volta, também numa figura em L, e mostrar que figuras com o mesmo perímetro podem ter áreas diferentes.",
+      "intent": "application",
+      "blockKeys": ["faca-voce"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["faca-voce"]
+      }
+    },
+    {
+      "key": "conferir",
+      "title": "Olho no engano: contar os quadrados da beirada",
+      "objective": "Calcular o perímetro somando todos os lados da volta, também numa figura em L, e mostrar que figuras com o mesmo perímetro podem ter áreas diferentes.",
+      "intent": "explanation",
+      "blockKeys": ["video-38-conferir"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-38-conferir"]
+      }
+    }
+  ]
+}

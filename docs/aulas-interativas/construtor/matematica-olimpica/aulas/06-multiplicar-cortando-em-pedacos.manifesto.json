@@ -1,0 +1,232 @@
+{
+  "version": 5,
+  "courseSlug": "matematica-olimpica-construtor",
+  "lessonSlug": "matematica-olimpica-construtor-06-multiplicar-cortando-em-pedacos",
+  "title": "Multiplicar cortando em pedaços",
+  "blocks": [
+    {
+      "key": "video-6-ideia",
+      "plannedVideo": "Título: Cortar um lado do retângulo\n\nFala integral e direção visual no roteiro 06-multiplicar-cortando-em-pedacos.roteiro.md, Parte 1."
+    },
+    {
+      "key": "video-6-ideia-1",
+      "plannedVideo": "Título: Cortar os dois lados\n\nFala integral e direção visual no roteiro 06-multiplicar-cortando-em-pedacos.roteiro.md, Parte 2."
+    },
+    {
+      "key": "faca-voce",
+      "content": {
+        "kind": "interactive",
+        "title": "Faça você",
+        "instructions": "Agora é a sua vez: faça como no vídeo e depois um caso novo.",
+        "hints": [],
+        "required": true,
+        "activity": {
+          "type": "faisca-game",
+          "momentos": [
+            {
+              "key": "como-no-video",
+              "title": "Como no vídeo",
+              "rever": "No vídeo: corte cada lado em dezenas e unidades e some os quatro pedaços.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Escolha um corte para cada lado do retângulo.",
+                "hints": [
+                  "Corte cada lado em dezenas e unidades. Depois faça a área de cada parte."
+                ],
+                "config": {
+                  "mechanic": "aula_con_produtos",
+                  "momento": 1,
+                  "largura": 26,
+                  "altura": 15,
+                  "cortesLargura": [[13, 13], [20, 6], [25, 1]],
+                  "cortesAltura": [[7, 8], [14, 1], [10, 5]],
+                  "prontas": [0, 3],
+                  "malha": true,
+                  "ordem": [0, 2, 1, 3],
+                  "lacunas": [3, 3, 3, 3, 3],
+                  "plano": ["Cortar os lados", "Quatro áreas", "Somar"],
+                  "tema": "#0b7a54",
+                  "semAntecipar": true
+                },
+                "solution": {
+                  "mechanic": "aula_con_produtos",
+                  "registro": [
+                    {
+                      "certo": 200
+                    },
+                    {
+                      "certo": 60
+                    },
+                    {
+                      "certo": 100
+                    },
+                    {
+                      "certo": 30
+                    },
+                    {
+                      "certo": 390,
+                      "erros": [
+                        {
+                          "valor": 230,
+                          "fala": "Faltaram dois retângulos."
+                        },
+                        {
+                          "valor": 190,
+                          "fala": "Faltou um retângulo. Some as quatro áreas."
+                        },
+                        {
+                          "valor": 330,
+                          "fala": "Faltou um retângulo. Some as quatro áreas."
+                        },
+                        {
+                          "valor": 290,
+                          "fala": "Faltou um retângulo. Some as quatro áreas."
+                        },
+                        {
+                          "valor": 360,
+                          "fala": "Faltou um retângulo. Some as quatro áreas."
+                        }
+                      ],
+                      "outro": "Some as quatro áreas, uma por uma."
+                    }
+                  ],
+                  "explanation": "Isso! 200 + 100 + 60 + 30 = 390. Então 26 × 15 = 390."
+                }
+              }
+            },
+            {
+              "key": "outro-caso",
+              "title": "Agora outro caso",
+              "rever": "No vídeo: são sempre quatro pedaços. Se faltar um, o resultado fica menor.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Agora sem nenhuma área pronta. Corte os dois lados.",
+                "hints": ["Corte cada lado em dezenas e unidades. Faça as 4 áreas e some todas."],
+                "config": {
+                  "mechanic": "aula_con_produtos",
+                  "momento": 2,
+                  "largura": 34,
+                  "altura": 12,
+                  "cortesLargura": [[17, 17], [30, 4], [24, 10]],
+                  "cortesAltura": [[10, 2], [6, 6], [11, 1]],
+                  "prontas": [],
+                  "lacunas": [3, 3, 3, 3, 3],
+                  "plano": ["Cortar os lados", "Quatro áreas", "Somar"],
+                  "tema": "#0b7a54"
+                },
+                "solution": {
+                  "mechanic": "aula_con_produtos",
+                  "registro": [
+                    {
+                      "certo": 300
+                    },
+                    {
+                      "certo": 40
+                    },
+                    {
+                      "certo": 60
+                    },
+                    {
+                      "certo": 8
+                    },
+                    {
+                      "certo": 408,
+                      "erros": [
+                        {
+                          "valor": 308,
+                          "fala": "Faltaram dois retângulos. Some as quatro áreas."
+                        },
+                        {
+                          "valor": 108,
+                          "fala": "Faltou um retângulo. Some as quatro áreas."
+                        },
+                        {
+                          "valor": 368,
+                          "fala": "Faltou um retângulo. Some as quatro áreas."
+                        },
+                        {
+                          "valor": 348,
+                          "fala": "Faltou um retângulo. Some as quatro áreas."
+                        },
+                        {
+                          "valor": 400,
+                          "fala": "Faltou um retângulo. Some as quatro áreas."
+                        }
+                      ],
+                      "outro": "Some as quatro áreas, uma por uma."
+                    }
+                  ],
+                  "explanation": "Isso! 300 + 40 + 60 + 8 = 408. Então 34 × 12 = 408."
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "key": "video-6-conferir",
+      "plannedVideo": "Título: Olho no engano: faltaram dois pedaços\n\nFala integral e direção visual no roteiro 06-multiplicar-cortando-em-pedacos.roteiro.md, Parte 3."
+    }
+  ],
+  "sections": [
+    {
+      "key": "ideia",
+      "title": "Cortar um lado do retângulo",
+      "objective": "Multiplicar cortando o retângulo em dezenas e unidades, primeiro num lado e depois nos dois, e somar todos os pedaços.",
+      "intent": "explanation",
+      "blockKeys": ["video-6-ideia"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-6-ideia"]
+      }
+    },
+    {
+      "key": "ideia-1",
+      "title": "Cortar os dois lados",
+      "objective": "Multiplicar cortando o retângulo em dezenas e unidades, primeiro num lado e depois nos dois, e somar todos os pedaços.",
+      "intent": "explanation",
+      "blockKeys": ["video-6-ideia-1"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-6-ideia-1"]
+      }
+    },
+    {
+      "key": "faca-voce",
+      "title": "Faça você",
+      "objective": "Multiplicar cortando o retângulo em dezenas e unidades, primeiro num lado e depois nos dois, e somar todos os pedaços.",
+      "intent": "application",
+      "blockKeys": ["faca-voce"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["faca-voce"]
+      }
+    },
+    {
+      "key": "conferir",
+      "title": "Olho no engano: faltaram dois pedaços",
+      "objective": "Multiplicar cortando o retângulo em dezenas e unidades, primeiro num lado e depois nos dois, e somar todos os pedaços.",
+      "intent": "explanation",
+      "blockKeys": ["video-6-conferir"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-6-conferir"]
+      }
+    }
+  ]
+}
