@@ -13,8 +13,8 @@ import { z } from 'zod'
  * - o código de entrada que o responsável gerou no Família vira, pelo Auth, a sessão de convidado,
  *   guardada num cookie só dela (`httpOnly`); o token nunca volta ao navegador;
  * - o BFF chama a borda com esse Bearer só nas rotas da sala que o convidado alcança (as mesmas do
- *   `guestMayAccess` da borda): o convite, o pedido, a entrada na sala, o jogo da sala, os lugares e
- *   a denúncia. Abrir, fechar ou mandar na sala, curso, Estúdio e criações nunca;
+ *   `guestMayAccess` da borda): o convite, o pedido, a entrada na sala, o jogo da sala, os lugares,
+ *   como a sala acabou e a denúncia. Abrir, fechar ou mandar na sala, curso, Estúdio e criações nunca;
  * - a sessão de app continua recusando o token `guest` (`claimsToUser`): nenhuma página ou rota do
  *   app vê o convidado como usuário.
  *
@@ -58,6 +58,7 @@ export const GUEST_ROOM_PATHS = [
   ['POST', 'salas/:id/entrada'],
   ['GET', 'salas/:id/jogo'],
   ['GET', 'salas/:id/lugares'],
+  ['GET', 'salas/:id/como-acabou'],
   ['POST', 'salas/:id/denuncia'],
   ['POST', 'salas/:id/ambiente-python'],
 ] as const
@@ -82,6 +83,8 @@ export function guestRoomUpstream(method: string, parts: readonly string[]): str
     if (c === 'entrada' && method === 'POST') return `/multiplayer/v1/rooms/${id}/seats`
     if (c === 'jogo' && method === 'GET') return `/multiplayer/v1/rooms/${id}/artifact`
     if (c === 'lugares' && method === 'GET') return `/multiplayer/v1/rooms/${id}/roster`
+    // MP-63: como a sala acabou (a tela de fim).
+    if (c === 'como-acabou' && method === 'GET') return `/multiplayer/v1/rooms/${id}/outcome`
     if (c === 'denuncia' && method === 'POST') return `/multiplayer/v1/rooms/${id}/reports`
     // O ambiente Python lê o jogo da sala (só quem tem lugar) e pergunta ao Members.
     if (c === 'ambiente-python' && method === 'POST') return `/multiplayer/v1/rooms/${id}/artifact`

@@ -1,4 +1,11 @@
 import { createHash, createHmac, timingSafeEqual } from 'node:crypto'
+import {
+  KEY_RING_ID,
+  type KeyRing,
+  parseKeyRing,
+  type RingKey,
+  ringPurposeKey,
+} from '@sistemazero/core/multiplayer/key-ring'
 import { RoomRefusal } from '../../domain/room-refusal'
 
 /**
@@ -8,9 +15,15 @@ import { RoomRefusal } from '../../domain/room-refusal'
  * dono confere bilhete + prova no upgrade e consome o `jti` uma vez, em transação.
  *
  * O mesmo formato mora em `packages/api-gateway/src/application/multiplayer/upgrade-ticket.ts`
- * (conferido nos dois sentidos por `tests/unit/upgrade-ticket.test.ts`). As chaves derivam do
- * `INTERNAL_API_TOKEN`, separadas por finalidade; o token cru não viaja no upgrade. Bilhete e prova
+ * (conferido nos dois sentidos por `tests/unit/upgrade-ticket.test.ts`). As chaves saem do anel
+ * `MP_SOCKET_TICKET_KEYS` (MP-59, `@sistemazero/core/multiplayer/key-ring`), separadas por
+ * finalidade: a primeira assina e todas conferem. Sem o anel, a única chave é a de antes, derivada
+ * do `INTERNAL_API_TOKEN` (formato sem `kid`); o token cru não viaja no upgrade. Bilhete e prova
  * usam o relógio de parede (o mesmo da borda), não o relógio da sala.
+ *
+ * Formato com `kid`: bilhete `kid.payload.assinatura` (mensagem `mp-upgrade-ticket.v2.<kid>.<payload>`)
+ * e prova `kid.assinatura` (mensagem `mp-upgrade-proof.v2.<kid>.<jti>.<origem>.<instante>`). Sem
+ * `kid` (a chave `legado`): `payload.assinatura` e a prova só com a assinatura, os bytes de antes.
  */
 export const UPGRADE_TICKET_AUDIENCE = 'multiplayer-socket'
 /** Até 30 s pelo contrato; 15 s para caber na reserva de socket do Colyseus (15 s). */
@@ -52,10 +65,33 @@ export interface UpgradeTicketClaims extends UpgradeTicketInput {
   exp: number
 }
 
-const keyFor = (token: string, purpose: 'upgrade-ticket' | 'upgrade-proof') =>
-  createHmac('sha256', token).update(`sistemazero/multiplayer/${purpose}/v1`).digest()
 const mac = (key: Buffer, message: string) =>
   createHmac('sha256', key).update(message).digest('base64url')
+
+/** O anel do bilhete: o dado, ou (texto) só a chave de antes derivada deste token interno. */
+export type TicketKeys = KeyRing | string | null | undefined
+const ringOf = (keys: TicketKeys): KeyRing | null =>
+  typeof keys === 'string' ? parseKeyRing(undefined, keys) : (keys ?? null)
+
+const ticketMessage = (key: RingKey, payload: string) =>
+  key.id === null ? `mp-upgrade-ticket.v1.${payload}` : `mp-upgrade-ticket.v2.${key.id}.${payload}`
+const ticketSignature = (key: RingKey, payload: string) =>
+  mac(ringPurposeKey(key, 'upgrade-ticket'), ticketMessage(key, payload))
+const proofSignature = (key: RingKey, input: { jti: string; origin: string; at: number }) =>
+  mac(
+    ringPurposeKey(key, 'upgrade-proof'),
+    key.id === null
+      ? `mp-upgrade-proof.v1.${input.jti}.${input.origin}.${input.at}`
+      : `mp-upgrade-proof.v2.${key.id}.${input.jti}.${input.origin}.${input.at}`,
+  )
+
+/** Separa `[kid.]resto` do bilhete ou da prova; `null` quando a forma não vale. */
+function splitKid(value: string, parts: number): { kid: string | null; rest: string[] } | null {
+  const all = value.split('.')
+  if (all.length === parts) return { kid: null, rest: all }
+  if (all.length !== parts + 1 || !KEY_RING_ID.test(all[0] as string)) return null
+  return { kid: all[0] as string, rest: all.slice(1) }
+}
 
 function sameText(a: string, b: string): boolean {
   const left = Buffer.from(a)
@@ -109,14 +145,22 @@ function isExactOrigin(value: string): boolean {
 export const jtiHash = (jti: string) => createHash('sha256').update(jti).digest('hex')
 
 export class SocketAdmission {
-  constructor(
-    private readonly internalToken: string | undefined,
-    private readonly now: () => number = () => Date.now(),
-  ) {}
+  readonly #ring: KeyRing | null
 
-  /** Bilhete novo (jti próprio) para uma tentativa. Sem token interno, não há bilhete. */
+  /**
+   * `keys`: o anel (MP-59) ou, em texto, o `INTERNAL_API_TOKEN` sozinho (a chave de antes do anel).
+   */
+  constructor(
+    keys: TicketKeys,
+    private readonly now: () => number = () => Date.now(),
+  ) {
+    this.#ring = ringOf(keys)
+  }
+
+  /** Bilhete novo (jti próprio) para uma tentativa. Sem chave, não há bilhete. */
   issue(input: UpgradeTicketInput): string {
-    if (!this.internalToken) throw new RoomRefusal('SERVICE_UNAVAILABLE')
+    const ring = this.#ring
+    if (!ring) throw new RoomRefusal('SERVICE_UNAVAILABLE')
     if (!validInput(input as unknown as Record<string, unknown>))
       throw new RoomRefusal('TICKET_INVALID')
     const iat = this.now()
@@ -133,23 +177,19 @@ export class SocketAdmission {
       exp: iat + UPGRADE_TICKET_TTL_MS,
     }
     const payload = Buffer.from(JSON.stringify(claims)).toString('base64url')
-    const signature = mac(
-      keyFor(this.internalToken, 'upgrade-ticket'),
-      `mp-upgrade-ticket.v1.${payload}`,
-    )
-    return `${payload}.${signature}`
+    const key = ring.signer
+    const signed = `${payload}.${ticketSignature(key, payload)}`
+    return key.id === null ? signed : `${key.id}.${signed}`
   }
 
-  #ticket(ticket: string, token: string, now: number): UpgradeTicketClaims | null {
+  #ticket(ticket: string, ring: KeyRing, now: number): UpgradeTicketClaims | null {
     if (ticket.length > MAX_TICKET_CHARS) return null
-    const parts = ticket.split('.')
-    if (parts.length !== 2) return null
-    const [payload, signature] = parts as [string, string]
+    const split = splitKid(ticket, 2)
+    if (!split) return null
+    const [payload, signature] = split.rest as [string, string]
     if (!B64URL.test(payload) || !B64URL.test(signature)) return null
-    if (
-      !sameText(signature, mac(keyFor(token, 'upgrade-ticket'), `mp-upgrade-ticket.v1.${payload}`))
-    )
-      return null
+    const key = ring.find(split.kid)
+    if (!key || !sameText(signature, ticketSignature(key, payload))) return null
     let decoded: unknown
     try {
       decoded = JSON.parse(Buffer.from(payload, 'base64url').toString('utf8'))
@@ -177,8 +217,8 @@ export class SocketAdmission {
    * `null` para qualquer defeito (o processo dono não diz qual).
    */
   verify(headers: Headers): UpgradeTicketClaims | null {
-    const token = this.internalToken
-    if (!token) return null
+    const ring = this.#ring
+    if (!ring) return null
     const ticket = headers.get(UPGRADE_PROOF_HEADERS.ticket)
     const origin = headers.get(UPGRADE_PROOF_HEADERS.origin)
     const at = headers.get(UPGRADE_PROOF_HEADERS.at)
@@ -187,12 +227,14 @@ export class SocketAdmission {
     const now = this.now()
     const signedAt = Number(at)
     if (Math.abs(now - signedAt) > UPGRADE_PROOF_MAX_AGE_MS || !isExactOrigin(origin)) return null
-    const claims = this.#ticket(ticket, token, now)
+    const claims = this.#ticket(ticket, ring, now)
     if (!claims) return null
-    const expected = mac(
-      keyFor(token, 'upgrade-proof'),
-      `mp-upgrade-proof.v1.${claims.jti}.${origin}.${signedAt}`,
-    )
-    return sameText(proof, expected) ? claims : null
+    // A prova pode vir de outra chave do anel que a do bilhete (a borda e o serviço trocam a chave
+    // que assina em momentos diferentes): cada uma é conferida pela própria.
+    const split = splitKid(proof, 1)
+    const key = split ? ring.find(split.kid) : null
+    if (!split || !key) return null
+    const expected = proofSignature(key, { jti: claims.jti, origin, at: signedAt })
+    return sameText(split.rest[0] as string, expected) ? claims : null
   }
 }

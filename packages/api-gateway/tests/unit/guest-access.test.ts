@@ -78,6 +78,7 @@ const FORBIDDEN: readonly (readonly [string, string, string])[] = [
   ['método', 'POST', '/auth/guest/me'],
   ['método', 'GET', `/multiplayer/v1/admissions/${ROOM}/cancel`],
   ['método', 'POST', `/multiplayer/v1/rooms/${ROOM}/roster`],
+  ['método', 'POST', `/multiplayer/v1/rooms/${ROOM}/outcome`],
   ['ambíguo', 'POST', `/multiplayer/v1/rooms/${ROOM}/%2e%2e/close`],
   ['ambíguo', 'POST', `/multiplayer/v1/rooms/${ROOM}%2fclose`],
 ]
@@ -94,6 +95,8 @@ const ALLOWED: readonly (readonly [string, string])[] = [
   // MP-46: o convidado cancela o próprio pedido e vê os lugares da sala em que tem lugar.
   ['POST', `/multiplayer/v1/admissions/${ROOM}/cancel`],
   ['GET', `/multiplayer/v1/rooms/${ROOM}/roster`],
+  // MP-63: como a sala acabou (a tela de fim).
+  ['GET', `/multiplayer/v1/rooms/${ROOM}/outcome`],
 ]
 
 describe('convidado gratuito na borda (5.4): o que o token alcança', () => {

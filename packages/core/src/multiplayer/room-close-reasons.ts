@@ -82,3 +82,67 @@ const KNOWN: ReadonlySet<string> = new Set(ROOM_CLOSE_REASONS)
 export function isRoomCloseReason(value: unknown): value is RoomCloseReason {
   return typeof value === 'string' && KNOWN.has(value)
 }
+
+/**
+ * MP-63: como a sala acabou para quem estava nela, no tanto que a tela pode dizer (a rota
+ * `GET /v1/rooms/:id/outcome` do serviço, só para quem teve lugar na sala). Nunca o motivo cru nem
+ * quem é a outra família:
+ *
+ * - `open`: a sala continua aberta (a pessoa saiu ou foi tirada; a tela não diz por quê);
+ * - `staff`: a equipe do Sistema Zero encerrou;
+ * - `your-guardian`: o responsável de quem pergunta encerrou (a sala era de um jogo da família dela);
+ * - `closed`: outro responsável encerrou, ou a exclusão de uma conta fechou a sala;
+ * - `failed`: a sala parou de funcionar (processo, diário, retomada ou abertura);
+ * - `other`: o resto (quem hospeda encerrou, sala vazia, direito do autor, escola), que a tela já
+ *   explica pelo jeito que a conexão fechou.
+ */
+export const ROOM_OUTCOMES = [
+  'open',
+  'staff',
+  'your-guardian',
+  'closed',
+  'failed',
+  'other',
+] as const
+
+export type RoomOutcome = (typeof ROOM_OUTCOMES)[number]
+
+const OUTCOMES: ReadonlySet<string> = new Set(ROOM_OUTCOMES)
+
+export function isRoomOutcome(value: unknown): value is RoomOutcome {
+  return typeof value === 'string' && OUTCOMES.has(value)
+}
+
+/** Os motivos em que a sala parou de funcionar (nada que alguém escolheu). */
+const FAILURES: ReadonlySet<RoomCloseReason> = new Set<RoomCloseReason>([
+  'lease-expired',
+  'lease-lost',
+  'owner-lost',
+  'durability-lost',
+  'kernel-failed',
+  'create-failed',
+  'kernel-mismatch',
+  'rules-unavailable',
+  'rules-invalid',
+  'rules-mismatch',
+  'artifact-unavailable',
+  'disposed',
+  'node-drained',
+  'recovery-expired',
+  'recovery-failed',
+  'recovery-key-unknown',
+])
+
+/**
+ * O que a tela diz de uma sala fechada com `reason`. `sameFamilyAsAuthor`: quem pergunta é o autor
+ * do jogo ou entrou pela própria família (o responsável que encerra é o do autor).
+ */
+export function roomOutcomeOf(
+  reason: RoomCloseReason,
+  input: { readonly sameFamilyAsAuthor: boolean },
+): RoomOutcome {
+  if (reason === 'admin-closed') return 'staff'
+  if (reason === 'guardian-closed') return input.sameFamilyAsAuthor ? 'your-guardian' : 'closed'
+  if (reason === 'account-purged') return 'closed'
+  return FAILURES.has(reason) ? 'failed' : 'other'
+}

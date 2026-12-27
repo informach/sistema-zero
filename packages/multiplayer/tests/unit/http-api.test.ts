@@ -406,6 +406,8 @@ describe('HTTP das salas', () => {
       // MP-45: quem pediu cancela; quem tem lugar vê os lugares.
       ['/v1/admissions/:requestId/cancel', 'POST'],
       ['/v1/rooms/:roomId/roster', 'GET'],
+      // MP-63: como a sala acabou (a tela de fim).
+      ['/v1/rooms/:roomId/outcome', 'GET'],
       // 5.3b: o responsável da criança de outra família.
       ['/v1/guardian/children/:profileId/admissions', 'GET'],
       ['/v1/guardian/children/:profileId/trusted-links', 'GET'],
@@ -683,6 +685,10 @@ describe('HTTP dos convites (5.3a)', () => {
         calls.push(['roster', actor.subjectId, roomId])
         return { players: [] }
       },
+      outcome: async (actor: { subjectId: string }, roomId: string) => {
+        calls.push(['outcome', actor.subjectId, roomId])
+        return { outcome: 'staff' }
+      },
     } as unknown as NonNullable<HttpApiDeps['invitations']>
   }
   const send = (handle: ReturnType<typeof api>, method: string, path: string, body?: unknown) =>
@@ -737,6 +743,17 @@ describe('HTTP dos convites (5.3a)', () => {
       ['cancel', USER, REQUEST],
       ['roster', USER, ROOM],
     ])
+  })
+
+  test('MP-63: como a sala acabou, só por GET e com a identidade da borda', async () => {
+    const calls: unknown[] = []
+    const handle = api({}, { invitations: invitations(calls) })
+    const answer = await send(handle, 'GET', `/v1/rooms/${ROOM}/outcome`)
+    expect(answer.status).toBe(200)
+    expect(await answer.json()).toEqual({ outcome: 'staff' })
+    expect((await send(handle, 'POST', `/v1/rooms/${ROOM}/outcome`, {})).status).toBe(405)
+    expect((await send(handle, 'GET', `/v1/rooms/${ROOM}/outcomes`)).status).toBe(404)
+    expect(calls).toEqual([['outcome', USER, ROOM]])
   })
 
   test('método errado, token ausente e serviço desligado recusam sem chamar nada', async () => {

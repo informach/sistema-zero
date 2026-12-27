@@ -40,7 +40,7 @@ ausente.
 | `MP_REDIS_URL` | `MP_REDIS_URL` | multiplayer | `${{redis-multiplayer.REDIS_URL}}`. **Obrigatória com `APP_ENV`** (MP-59). |
 | `MP_PUBLIC_WSS_ORIGIN` | `MULTIPLAYER_SOCKET_URL` | community-kids, community | A base https pública da borda; o socket sai por ela. |
 | `MP_ALLOWED_WEB_ORIGINS` | `MULTIPLAYER_SOCKET_ORIGINS` | api-gateway | Origens https exatas por ambiente; inválida desliga o Multiplayer na borda. |
-| `MP_TICKET_PRIVATE_KEY`, `MP_TICKET_PUBLIC_KEYS` | Substituídas: chaves HMAC derivadas por finalidade do `INTERNAL_API_TOKEN` | multiplayer (`INTERNAL_API_TOKEN`) e api-gateway (`MULTIPLAYER_INTERNAL_TOKEN`, a mesma) | Quem emite e quem confere o bilhete são só o serviço e a borda; não há terceiro que precise de chave pública. Bilhete de 15 s, prova da borda de 10 s, `jti` usado uma vez no banco. |
+| `MP_TICKET_PRIVATE_KEY`, `MP_TICKET_PUBLIC_KEYS` | Substituídas: anel HMAC com `kid` (MP-59), `MP_SOCKET_TICKET_KEYS`; sem ele, a chave derivada por finalidade do `INTERNAL_API_TOKEN` (`legado`) | multiplayer (`MP_SOCKET_TICKET_KEYS`) e api-gateway (`MULTIPLAYER_SOCKET_TICKET_KEYS`, o mesmo valor) | Quem emite e quem confere o bilhete são só o serviço e a borda; não há terceiro que precise de chave pública. Bilhete de 15 s, prova da borda de 10 s, `jti` usado uma vez no banco. A primeira chave do anel assina, todas conferem. |
 | `MP_INTERNAL_HMAC_KEY` | `INTERNAL_API_TOKEN` e um token por par | multiplayer | `MP_MEMBERS_HOSTING_TOKEN`, `MP_REVOCATION_TOKEN`, `MP_SCHOOL_TOKEN`, `MP_WORLD_MAP_SECRET`: cada par com o seu, nunca reaproveitado. |
 | `MP_MEMBERS_BASE_URL` | `MP_MEMBERS_URL` | multiplayer | Endereço privado (`*.railway.internal`). |
 | `MP_RUNTIME_BASE_URL` | `MP_WORLD_MAP_RUNTIME_URL` | multiplayer | https em produção. |
@@ -59,6 +59,12 @@ Outras do serviço: `APP_ENV`, `NODE_ENV`, `PORT`, `HOST`, `DATABASE_POOL_MAX`, 
 `MP_NODE_REGISTRY_KEY`, `MP_NODE_ADDRESS`, `MP_MONTHLY_BUDGET_BRL` (`150` na staging), `R2_ACCOUNT_ID`.
 Em 27/12/2026 a staging tinha todas com valor real (conferido só o nome e se é vazio/`pendente`).
 
+Anéis com `kid` (MP-59, declarados em `.railway/variables.ts`; ausentes, vazios ou `pendente`
+valem como só `legado`, o comportamento de antes): `MP_SOCKET_TICKET_KEYS` no `multiplayer` com o
+MESMO valor em `MULTIPLAYER_SOCKET_TICKET_KEYS` no `api-gateway` (bilhete do socket e prova da
+borda), e `MP_NODE_REGISTRY_KEYS` no `multiplayer` (anúncio dos nós). Formato e passos em
+[rotação de chaves](rotacao-chaves.md).
+
 ### O que o boot recusa (fail-fast)
 
 Com `NODE_ENV=production` (também na staging): sem `INTERNAL_API_TOKEN` (16+), sem `APP_ENV`,
@@ -66,6 +72,9 @@ diretório local de checkpoint, studio-runtime da foto do mundo em http. Com `AP
 produção, sempre várias réplicas): sem `MP_REDIS_URL` (cada réplica viraria a única rota) ou sem
 `MP_CHECKPOINT_R2_BUCKET` (a drenagem fecharia a sala em vez de retomá-la); e as dependências de cada
 um (registro e endereço dos nós; conta, credencial e anel do diário). Commit que não é SHA completo.
+Anel do bilhete ou do registro em formato inválido, ou com `legado` sem o segredo de antes
+(`INTERNAL_API_TOKEN` ou `MP_NODE_REGISTRY_KEY`). Na borda, o anel inválido desliga o Multiplayer
+(com aviso no registro, sem o valor).
 Teste: `packages/multiplayer/tests/unit/deployed-config.test.ts`.
 
 ## Imagem e processo
@@ -119,12 +128,17 @@ Teste: `packages/multiplayer/tests/unit/deployed-config.test.ts`.
 
 - `MP_JOURNAL_KEYS`: pôr a chave nova na frente do anel (`novo:base64,antigo:base64`), implantar;
   tirar a antiga depois de passar o prazo de retenção do diário.
-- `INTERNAL_API_TOKEN` (= `MULTIPLAYER_INTERNAL_TOKEN` da borda; dele saem as chaves do bilhete e da
-  prova): trocar nos dois e implantar os dois. Até os dois estarem no ar, o upgrade novo é recusado
-  (bilhete de 15 s) e a pessoa tenta de novo; quem já está na sala não cai. Não há anel com `kid`
-  para este token (ver o recibo da MP-59).
-- `MP_NODE_REGISTRY_KEY`: trocar e implantar; enquanto as réplicas antigas drenam, o anúncio delas é
-  recusado e as salas delas voltam pelo diário.
+- `MP_SOCKET_TICKET_KEYS` (= `MULTIPLAYER_SOCKET_TICKET_KEYS` da borda) e `MP_NODE_REGISTRY_KEYS`
+  (MP-59): anéis com `kid`, girados em três passos (aceitar a nova, assinar com a nova, tirar a
+  antiga depois de 1 minuto), cada passo nos dois lados em qualquer ordem, sem nenhum upgrade
+  recusado nem réplica escondida. Roteiro em [rotação de chaves](rotacao-chaves.md).
+- `INTERNAL_API_TOKEN` (= `MULTIPLAYER_INTERNAL_TOKEN` da borda): trocar nos dois e implantar os
+  dois; até os dois estarem no ar, as rotas do Multiplayer na borda respondem 401. Com o anel do
+  bilhete sem `legado`, o socket não depende dele. Sem o anel (ou com `legado`), o bilhete e a
+  prova ainda derivam dele: o upgrade novo é recusado nessa janela (bilhete de 15 s) e a pessoa
+  tenta de novo; quem já está na sala não cai.
+- `MP_NODE_REGISTRY_KEY` sozinho (sem o anel): trocar e implantar; enquanto as réplicas antigas
+  drenam, o anúncio delas é recusado e as salas delas voltam pelo diário. Prefira o anel.
 - Tokens de par (`MP_MEMBERS_HOSTING_TOKEN`, `MP_REVOCATION_TOKEN`, `MP_SCHOOL_TOKEN`,
   `MP_WORLD_MAP_SECRET`): trocar nos dois lados do par e implantar os dois.
 - Nunca o mesmo valor em staging e produção.

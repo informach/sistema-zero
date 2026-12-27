@@ -1,5 +1,6 @@
 import { describe, expect, test } from 'bun:test'
 import { randomUUID } from 'node:crypto'
+import { parseKeyRing } from '@sistemazero/core/multiplayer/key-ring'
 import {
   type DrainingRoom,
   HandOffRefused,
@@ -52,7 +53,7 @@ function setup() {
   const presence = new MemoryPresence(time.now)
   const registry = new NodeRegistry({
     store: presence,
-    secret: SECRET,
+    keys: SECRET,
     allowLoopback: false,
     now: time.now,
   })
@@ -80,7 +81,7 @@ describe('6.6: registro assinado dos nós', () => {
     expect(await reasonOf(registry.resolve(node.binding))).toBe('node-invalid')
     const other = new NodeRegistry({
       store: presence,
-      secret: 'outro-segredo-qualquer-com-32-caracteres!!',
+      keys: 'outro-segredo-qualquer-com-32-caracteres!!',
       allowLoopback: false,
       now: time.now,
     })
@@ -100,6 +101,57 @@ describe('6.6: registro assinado dos nós', () => {
     await registry.announce(fresh)
     time.advance(registry.ttlMs + 1)
     expect(await reasonOf(registry.resolve(fresh.binding))).toBe('node-unknown')
+  })
+
+  test('MP-59: girar o anel das réplicas em passos não esconde nenhum nó; chave de fora não vale', async () => {
+    const time = clock()
+    const presence = new MemoryPresence(time.now)
+    const k1 = `k1:${Buffer.alloc(32, 1).toString('base64')}`
+    const k2 = `k2:${Buffer.alloc(32, 2).toString('base64')}`
+    const replica = (raw: string | undefined) => {
+      const keys = parseKeyRing(raw, SECRET)
+      if (!keys) throw new Error('anel')
+      return new NodeRegistry({ store: presence, keys, allowLoopback: false, now: time.now })
+    }
+    // Cada passo vai a todas as réplicas por troca (deploy): por um tempo, réplicas do passo N e
+    // do N+1 convivem e precisam se enxergar nos dois sentidos.
+    const steps = [undefined, `legado,${k1}`, `${k1},legado`, k1, `${k1},${k2}`, `${k2},${k1}`, k2]
+    for (let step = 1; step < steps.length; step++) {
+      const old = replica(steps[step - 1])
+      const fresh = replica(steps[step])
+      const a = announcement()
+      const b = announcement()
+      await old.announce(a)
+      await fresh.announce(b)
+      expect((await fresh.resolve(a.binding)).node).toBe(a.node)
+      expect((await old.resolve(b.binding)).node).toBe(b.node)
+      expect((await fresh.live()).map((route) => route.node).sort()).toEqual(
+        [a.node, b.node].sort(),
+      )
+      await old.withdraw(a)
+      await fresh.withdraw(b)
+    }
+    // Depois do último passo, o anúncio da chave tirada (k1) e o do formato antigo não valem.
+    const k1Only = replica(k1)
+    const legacyOnly = replica(undefined)
+    const after = replica(k2)
+    const fromK1 = announcement()
+    const fromLegacy = announcement()
+    await k1Only.announce(fromK1)
+    await legacyOnly.announce(fromLegacy)
+    expect(await reasonOf(after.resolve(fromK1.binding))).toBe('node-invalid')
+    expect(await reasonOf(after.resolve(fromLegacy.binding))).toBe('node-invalid')
+    // kid trocado no anúncio gravado: a assinatura não confere.
+    const signed = announcement()
+    await after.announce(signed)
+    const stored = JSON.parse(presence.values.get(`binding:${signed.binding}`)?.value ?? '{}')
+    expect(stored).toMatchObject({ v: 2, kid: 'k2' })
+    await presence.put(
+      `binding:${signed.binding}`,
+      JSON.stringify({ ...stored, kid: 'k1' }),
+      15_000,
+    )
+    expect(await reasonOf(replica(`${k2},${k1}`).resolve(signed.binding))).toBe('node-invalid')
   })
 
   test('Redis fora do ar: recusa com motivo, nunca rota velha', async () => {

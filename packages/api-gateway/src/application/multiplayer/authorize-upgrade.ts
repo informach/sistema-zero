@@ -1,3 +1,4 @@
+import { type KeyRing, parseKeyRing } from '@sistemazero/core/multiplayer/key-ring'
 import type { SocketRouteConfig } from '../../infrastructure/config/gateway-config.schema'
 import type { RateLimiter } from '../rate-limit/rate-limiter'
 import {
@@ -55,6 +56,12 @@ const refuse = (
  */
 export function createUpgradeAuthorizer(deps: UpgradeAuthorizerDeps) {
   const now = deps.now ?? (() => Date.now())
+  /** O anel de cada rota (MP-59), lido uma vez: o schema já conferiu o formato no boot. */
+  const rings = new WeakMap<SocketRouteConfig, KeyRing | null>()
+  const ringOf = (route: SocketRouteConfig): KeyRing | null => {
+    if (!rings.has(route)) rings.set(route, parseKeyRing(route.ticketKeys, route.internalToken))
+    return rings.get(route) ?? null
+  }
 
   /**
    * Uma consulta ao limitador. Erro ou falta de resposta no prazo (Redis travado sem lançar)
@@ -104,11 +111,12 @@ export function createUpgradeAuthorizer(deps: UpgradeAuthorizerDeps) {
     if (byIp === 'limited') return refuse(429, 'RATE_LIMITED', 'Muitas tentativas', 60)
 
     const tickets = input.url.searchParams.getAll('ticket')
+    const ring = ringOf(route)
     const claims =
-      tickets.length === 1 && tickets[0]
-        ? verifyUpgradeTicket(tickets[0], route.internalToken, now())
+      ring && tickets.length === 1 && tickets[0]
+        ? verifyUpgradeTicket(tickets[0], ring, now())
         : null
-    if (!claims || claims.room !== room || claims.node !== node)
+    if (!ring || !claims || claims.room !== room || claims.node !== node)
       return refuse(401, 'TICKET_INVALID', 'Bilhete inválido')
 
     const bySubject = await within(
@@ -132,10 +140,7 @@ export function createUpgradeAuthorizer(deps: UpgradeAuthorizerDeps) {
         [UPGRADE_PROOF_HEADERS.ticket]: tickets[0] as string,
         [UPGRADE_PROOF_HEADERS.origin]: origin,
         [UPGRADE_PROOF_HEADERS.at]: String(at),
-        [UPGRADE_PROOF_HEADERS.proof]: signUpgradeProof(
-          { jti: claims.jti, origin, at },
-          route.internalToken,
-        ),
+        [UPGRADE_PROOF_HEADERS.proof]: signUpgradeProof({ jti: claims.jti, origin, at }, ring),
       },
       release,
     }

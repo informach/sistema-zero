@@ -1,6 +1,13 @@
 import { createHmac, timingSafeEqual } from 'node:crypto'
 import { isIP } from 'node:net'
 import { networkInterfaces } from 'node:os'
+import {
+  KEY_RING_ID,
+  type KeyRing,
+  parseKeyRing,
+  type RingKey,
+  ringPurposeKey,
+} from '@sistemazero/core/multiplayer/key-ring'
 import { z } from 'zod'
 import { type PresenceStore, PresenceUnavailable } from '../../domain/ports/presence-store.port'
 
@@ -61,8 +68,7 @@ const OPAQUE_ID = /^[A-Za-z0-9_-]{1,64}$/
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/
 const HEX64 = /^[0-9a-f]{64}$/
 
-const SignedRecordSchema = z.strictObject({
-  v: z.literal(1),
+const RecordFields = {
   node: z.string().regex(UUID),
   binding: z.string().regex(OPAQUE_ID),
   address: z.string().max(128),
@@ -77,12 +83,25 @@ const SignedRecordSchema = z.strictObject({
   capacity: z.number().int().min(0).max(100_000),
   expiresAt: z.number().int().positive(),
   sig: z.string().regex(/^[A-Za-z0-9_-]{43}$/),
-})
+}
+/**
+ * `v: 1` é o anúncio assinado pela chave de antes do anel (sem `kid`, os bytes de sempre); `v: 2`
+ * leva o `kid` da chave do anel `MP_NODE_REGISTRY_KEYS` que assinou (MP-59).
+ */
+const SignedRecordSchema = z.discriminatedUnion('v', [
+  z.strictObject({ v: z.literal(1), ...RecordFields }),
+  z.strictObject({ v: z.literal(2), kid: z.string().regex(KEY_RING_ID), ...RecordFields }),
+])
+type SignedRecord = z.infer<typeof SignedRecordSchema>
+/** O anúncio sem a assinatura, nos dois formatos. */
+type WithoutSig<T> = T extends unknown ? Omit<T, 'sig'> : never
+type UnsignedRecord = WithoutSig<SignedRecord>
 
 /** Ordem fixa dos campos assinados (o JSON do Redis não precisa manter a ordem). */
-function canonical(record: Omit<z.infer<typeof SignedRecordSchema>, 'sig'>): string {
+function canonical(record: UnsignedRecord): string {
   return JSON.stringify([
     record.v,
+    ...(record.v === 2 ? [record.kid] : []),
     record.node,
     record.binding,
     record.address,
@@ -186,8 +205,11 @@ export function advertisedNodeAddress(
 
 export interface NodeRegistryOptions {
   store: PresenceStore
-  /** O segredo da assinatura dos anúncios (`MP_NODE_REGISTRY_KEY`). */
-  secret: string
+  /**
+   * O anel da assinatura dos anúncios (MP-59, `MP_NODE_REGISTRY_KEYS`: a primeira assina, todas
+   * conferem) ou, em texto, só o segredo de antes (`MP_NODE_REGISTRY_KEY`).
+   */
+  keys: KeyRing | string
   /** Fora da produção, loopback vale (os testes rodam os nós na mesma máquina). */
   allowLoopback: boolean
   ttlMs?: number
@@ -201,18 +223,24 @@ const bindingKey = (binding: string) => `binding:${binding}`
 
 export class NodeRegistry {
   readonly #store: PresenceStore
-  readonly #key: Buffer
+  readonly #ring: KeyRing
+  /** A chave de assinatura de cada `kid` do anel (`null`: a de antes do anel). */
+  readonly #keys: Map<string | null, Buffer>
   readonly #allowLoopback: boolean
   readonly #ttlMs: number
   readonly #now: () => number
 
   constructor(options: NodeRegistryOptions) {
-    if (options.secret.length < 32)
+    if (typeof options.keys === 'string' && options.keys.length < 32)
       throw new Error('MP_NODE_REGISTRY_KEY precisa de 32+ caracteres.')
+    const ring =
+      typeof options.keys === 'string' ? parseKeyRing(undefined, options.keys) : options.keys
+    if (!ring) throw new Error('O registro dos nós precisa de uma chave.')
     this.#store = options.store
-    this.#key = createHmac('sha256', options.secret)
-      .update('sistemazero/multiplayer/node-registry/v1')
-      .digest()
+    this.#ring = ring
+    this.#keys = new Map(
+      ring.keys.map((key: RingKey) => [key.id, ringPurposeKey(key, 'node-registry')] as const),
+    )
     this.#allowLoopback = options.allowLoopback
     this.#ttlMs = options.ttlMs ?? NODE_PRESENCE_TTL_MS
     this.#now = options.now ?? (() => Date.now())
@@ -222,8 +250,10 @@ export class NodeRegistry {
     return this.#ttlMs
   }
 
-  #sign(record: Omit<z.infer<typeof SignedRecordSchema>, 'sig'>): string {
-    return createHmac('sha256', this.#key).update(canonical(record)).digest('base64url')
+  /** A assinatura com a chave do `kid` do anúncio; `null` quando o anel não tem essa chave. */
+  #sign(record: UnsignedRecord): string | null {
+    const key = this.#keys.get(record.v === 2 ? record.kid : null)
+    return key ? createHmac('sha256', key).update(canonical(record)).digest('base64url') : null
   }
 
   /** Anuncia (ou renova) este nó. Falha do Redis sobe como `PresenceUnavailable`. */
@@ -232,7 +262,11 @@ export class NodeRegistry {
     if (!address || !UUID.test(announcement.node) || !OPAQUE_ID.test(announcement.binding))
       throw new NodeRouteRefusal('node-not-allowed')
     const expiresAt = this.#now() + this.#ttlMs
-    const unsigned = { v: 1 as const, ...announcement, address, expiresAt }
+    const signer = this.#ring.signer
+    const unsigned: UnsignedRecord =
+      signer.id === null
+        ? { v: 1, ...announcement, address, expiresAt }
+        : { v: 2, kid: signer.id, ...announcement, address, expiresAt }
     const value = JSON.stringify({ ...unsigned, sig: this.#sign(unsigned) })
     await this.#store.put(nodeKey(announcement.node), value, this.#ttlMs)
     await this.#store.put(bindingKey(announcement.binding), value, this.#ttlMs)
@@ -257,14 +291,27 @@ export class NodeRegistry {
     const parsed = SignedRecordSchema.safeParse(decoded)
     if (!parsed.success) throw new NodeRouteRefusal('node-invalid')
     const { sig, ...record } = parsed.data
-    const expected = Buffer.from(this.#sign(record))
+    const signed = this.#sign(record)
+    const expected = Buffer.from(signed ?? '')
     const given = Buffer.from(sig)
-    if (expected.length !== given.length || !timingSafeEqual(expected, given))
+    // Chave fora do anel (`kid` desconhecido, ou o formato de antes sem `legado`) não confere.
+    if (signed === null || expected.length !== given.length || !timingSafeEqual(expected, given))
       throw new NodeRouteRefusal('node-invalid')
     if (record.expiresAt <= this.#now()) throw new NodeRouteRefusal('node-expired')
     if (trustedNodeAddress(record.address, this.#allowLoopback) !== record.address)
       throw new NodeRouteRefusal('node-not-allowed')
-    const { v: _version, ...route } = record
+    const route: NodeAnnouncement & { expiresAt: number } = {
+      node: record.node,
+      binding: record.binding,
+      address: record.address,
+      release: record.release,
+      kernelHash: record.kernelHash,
+      formats: record.formats,
+      state: record.state,
+      rooms: record.rooms,
+      capacity: record.capacity,
+      expiresAt: record.expiresAt,
+    }
     return Object.freeze({ ...route, formats: Object.freeze({ ...route.formats }) })
   }
 

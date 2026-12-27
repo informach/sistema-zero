@@ -6,6 +6,7 @@ import type { rooms } from '../../infrastructure/persistence/drizzle/schema'
 import { SeatRepository } from '../../infrastructure/persistence/drizzle/seat.repository'
 import { SlotRepository } from '../../infrastructure/persistence/drizzle/slot.repository'
 import type { RoomTransaction } from '../../infrastructure/persistence/drizzle/transaction'
+import { correlationId } from '../observability/request-context'
 
 /**
  * Fecha uma sala JÁ bloqueada na transação: todos saem, o evento fica no diário e o slot do autor
@@ -35,7 +36,7 @@ export async function closeLockedRoom(
     roomId: room.id,
     generation: room.generation,
     kind: `room-${reason}`,
-    correlationId: randomUUID(),
+    correlationId: correlationId(),
     createdAt: now,
   })
   if (!(await new SlotRepository(context).releaseClosed(room.id, room.generation)))

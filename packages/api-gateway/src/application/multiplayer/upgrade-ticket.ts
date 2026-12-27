@@ -1,4 +1,11 @@
 import { createHmac, timingSafeEqual } from 'node:crypto'
+import {
+  KEY_RING_ID,
+  type KeyRing,
+  parseKeyRing,
+  type RingKey,
+  ringPurposeKey,
+} from '@sistemazero/core/multiplayer/key-ring'
 
 /**
  * Bilhete curto de upgrade do Multiplayer (MP-20). Quem emite é o serviço de salas, no
@@ -9,7 +16,12 @@ import { createHmac, timingSafeEqual } from 'node:crypto'
  * por `packages/multiplayer/tests/unit/upgrade-ticket.test.ts`.
  *
  * Formato: `base64url(JSON das claims) + '.' + base64url(HMAC-SHA256(chave, 'mp-upgrade-ticket.v1.' + parte1))`.
- * As chaves derivam do `INTERNAL_API_TOKEN` do serviço, separadas por finalidade.
+ * MP-59: as chaves saem do anel `MULTIPLAYER_SOCKET_TICKET_KEYS` (o mesmo valor do
+ * `MP_SOCKET_TICKET_KEYS` do serviço; `@sistemazero/core/multiplayer/key-ring`), separadas por
+ * finalidade: a primeira assina a prova e todas conferem. Com `kid`, o bilhete é
+ * `kid.payload.assinatura` (mensagem `mp-upgrade-ticket.v2.<kid>.<payload>`) e a prova
+ * `kid.assinatura`. Sem o anel, a única chave é a de antes, derivada do `INTERNAL_API_TOKEN` do
+ * serviço, no formato sem `kid`.
  */
 export const UPGRADE_TICKET_AUDIENCE = 'multiplayer-socket'
 /** Prazo máximo de um bilhete (contrato: 30 s, uso único). */
@@ -46,11 +58,21 @@ export const UPGRADE_PROOF_HEADERS = Object.freeze({
   proof: 'x-mp-upgrade-proof',
 } as const)
 
-const keyFor = (internalToken: string, purpose: 'upgrade-ticket' | 'upgrade-proof') =>
-  createHmac('sha256', internalToken).update(`sistemazero/multiplayer/${purpose}/v1`).digest()
-
 const mac = (key: Buffer, message: string) =>
   createHmac('sha256', key).update(message).digest('base64url')
+
+/** O anel do bilhete: o dado, ou (texto) só a chave de antes derivada deste token interno. */
+export type TicketKeys = KeyRing | string
+const ringOf = (keys: TicketKeys): KeyRing | null =>
+  typeof keys === 'string' ? parseKeyRing(undefined, keys) : keys
+
+const ticketSignature = (key: RingKey, payload: string) =>
+  mac(
+    ringPurposeKey(key, 'upgrade-ticket'),
+    key.id === null
+      ? `mp-upgrade-ticket.v1.${payload}`
+      : `mp-upgrade-ticket.v2.${key.id}.${payload}`,
+  )
 
 function sameText(a: string, b: string): boolean {
   const left = Buffer.from(a)
@@ -86,16 +108,19 @@ function parseClaims(raw: unknown): UpgradeTicketClaims | null {
  */
 export function verifyUpgradeTicket(
   ticket: string,
-  internalToken: string,
+  keys: TicketKeys,
   now: number,
 ): UpgradeTicketClaims | null {
   if (ticket.length > MAX_TICKET_CHARS) return null
+  const ring = ringOf(keys)
+  if (!ring) return null
   const parts = ticket.split('.')
-  if (parts.length !== 2) return null
+  const kid = parts.length === 3 ? (parts.shift() as string) : null
+  if (parts.length !== 2 || (kid !== null && !KEY_RING_ID.test(kid))) return null
   const [payload, signature] = parts as [string, string]
   if (!/^[A-Za-z0-9_-]+$/.test(payload) || !/^[A-Za-z0-9_-]+$/.test(signature)) return null
-  const expected = mac(keyFor(internalToken, 'upgrade-ticket'), `mp-upgrade-ticket.v1.${payload}`)
-  if (!sameText(signature, expected)) return null
+  const key = ring.find(kid)
+  if (!key || !sameText(signature, ticketSignature(key, payload))) return null
   let decoded: unknown
   try {
     decoded = JSON.parse(Buffer.from(payload, 'base64url').toString('utf8'))
@@ -116,10 +141,19 @@ export function verifyUpgradeTicket(
  */
 export function signUpgradeProof(
   input: { jti: string; origin: string; at: number },
-  internalToken: string,
+  keys: TicketKeys,
 ): string {
-  return mac(
-    keyFor(internalToken, 'upgrade-proof'),
-    `mp-upgrade-proof.v1.${input.jti}.${input.origin}.${input.at}`,
+  const ring = ringOf(keys)
+  if (!ring) throw new Error('Sem chave para a prova do upgrade.')
+  const key = ring.signer
+  if (key.id === null)
+    return mac(
+      ringPurposeKey(key, 'upgrade-proof'),
+      `mp-upgrade-proof.v1.${input.jti}.${input.origin}.${input.at}`,
+    )
+  const signature = mac(
+    ringPurposeKey(key, 'upgrade-proof'),
+    `mp-upgrade-proof.v2.${key.id}.${input.jti}.${input.origin}.${input.at}`,
   )
+  return `${key.id}.${signature}`
 }

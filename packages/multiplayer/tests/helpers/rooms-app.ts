@@ -14,7 +14,11 @@ import {
   type RoomRefusedMessage,
 } from '@sistemazero/multiplayer-client/room-protocol'
 import { createTransportClient } from '@sistemazero/multiplayer-client/transport'
-import { signUpgradeProof } from '../../../api-gateway/src/application/multiplayer/upgrade-ticket'
+import {
+  signUpgradeProof,
+  type TicketKeys,
+  verifyUpgradeTicket,
+} from '../../../api-gateway/src/application/multiplayer/upgrade-ticket'
 import type { RequestBudgets } from '../../src/application/abuse/request-budgets'
 import type { RoomRuntimeStore } from '../../src/application/rooms/room-runtime.store'
 import {
@@ -54,17 +58,33 @@ export const TEST_ORIGIN = 'https://kids.staging.sistemazero.test'
 export function gatewayProofHeaders(
   ticket: string,
   at = Date.now(),
-  /** MP-63: o token interno da borda que assina (o padrão é o dos testes). */
-  token = INTERNAL_TOKEN,
+  /**
+   * MP-63: o token interno da borda que assina (o padrão é o dos testes). MP-59: ou o anel da
+   * borda (`MULTIPLAYER_SOCKET_TICKET_KEYS`), cuja primeira chave assina a prova.
+   */
+  token: TicketKeys = INTERNAL_TOKEN,
 ): Record<string, string> {
-  const [payload = ''] = ticket.split('.')
-  const { jti } = JSON.parse(Buffer.from(payload, 'base64url').toString('utf8')) as { jti: string }
+  const { jti } = ticketClaims(ticket)
   return {
     [UPGRADE_PROOF_HEADERS.ticket]: ticket,
     [UPGRADE_PROOF_HEADERS.origin]: TEST_ORIGIN,
     [UPGRADE_PROOF_HEADERS.at]: String(at),
     [UPGRADE_PROOF_HEADERS.proof]: signUpgradeProof({ jti, origin: TEST_ORIGIN, at }, token),
   }
+}
+
+/** As claims do bilhete, sem conferir a assinatura (o `kid` da MP-59 vem antes do payload). */
+export function ticketClaims(ticket: string): {
+  jti: string
+  sub: string
+  room: string
+  gen: number
+  node: string
+  sid: string
+} {
+  const parts = ticket.split('.')
+  const payload = (parts.length === 3 ? parts[1] : parts[0]) ?? ''
+  return JSON.parse(Buffer.from(payload, 'base64url').toString('utf8'))
 }
 
 type SdkRoom = Awaited<
@@ -194,6 +214,13 @@ export interface RoomsHarness {
   artifacts: RegisteredArtifacts
   /** O `INTERNAL_API_TOKEN` deste processo (MP-63: muda numa rotação). */
   internalToken: string
+  /**
+   * MP-59: o anel da borda que leva os jogadores deste ajudante (`MULTIPLAYER_SOCKET_TICKET_KEYS`).
+   * Ausente, a borda é a de sempre (só o `internalToken`) e o bilhete não é conferido aqui. Com
+   * ele, `Player.connect` faz o que a borda faz: confere o bilhete com este anel (recusa lança) e
+   * assina a prova com a primeira chave.
+   */
+  gatewayKeys?: TicketKeys
   dispose(): Promise<void>
 }
 
@@ -223,6 +250,8 @@ export async function startRooms(
      * `INTERNAL_TOKEN` dos testes.
      */
     internalToken?: string
+    /** MP-59: o anel do bilhete do processo (`MP_SOCKET_TICKET_KEYS`); o padrão é nenhum (`legado`). */
+    ticketKeys?: string
     /** MP-22: o CPython 3.14.2 do analisador Python (`MP_PYTHON_EXECUTABLE`). */
     pythonExecutable?: string
     /** Mundo 3D: o studio-runtime (de mentira, nos testes) e o segredo próprio da foto. */
@@ -267,6 +296,7 @@ export async function startRooms(
       MP_DATABASE_URL: rig.db.databaseUrl,
       DATABASE_POOL_MAX: 4,
       INTERNAL_API_TOKEN: options.internalToken ?? INTERNAL_TOKEN,
+      ...(options.ticketKeys ? { MP_SOCKET_TICKET_KEYS: options.ticketKeys } : {}),
       MP_JOURNAL_KEYS: options.journalKeys ?? journalRing('k-teste'),
       // Réplica única (sem Redis): só os padrões do env das réplicas (6.6).
       MP_REDIS_NAMESPACE: 'mp',
@@ -412,11 +442,17 @@ export class Player {
       { generation, reservationId },
     )
     if (connected.status !== 201) throw new Error(`conexão recusada: ${connected.body.error?.code}`)
+    const gateway = this.harness.gatewayKeys
+    const at = Date.now()
+    // MP-59: com o anel da borda declarado, a borda deste ajudante confere o bilhete como a de
+    // verdade (`authorize-upgrade.ts`) antes de assinar a prova.
+    if (gateway !== undefined && !verifyUpgradeTicket(connected.body.upgradeTicket, gateway, at))
+      throw new Error('a borda recusou o bilhete (TICKET_INVALID)')
     const client = createTransportClient(this.harness.endpoint, {
       headers: gatewayProofHeaders(
         connected.body.upgradeTicket,
-        Date.now(),
-        this.harness.internalToken,
+        at,
+        gateway ?? this.harness.internalToken,
       ),
     })
     const room = await client.consumeSeatReservation(

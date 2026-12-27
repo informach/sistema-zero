@@ -990,6 +990,24 @@ describe('BFF dos convites (Etapa 5.3a)', () => {
   })
 })
 
+describe('BFF da sala (MP-63): como a sala acabou', () => {
+  test('segue para a borda pela sessão de quem pede, só por GET da sala; id inválido e sem sessão não chegam', async () => {
+    const s = setup()
+    await s.routes.outcome.GET(post({}), ctx)
+    expect(s.calls.map((call) => [call.kind, call.opts.method, call.path, call.opts.body])).toEqual(
+      [['jwt', 'GET', `/multiplayer/v1/rooms/${roomId}/outcome`, undefined]],
+    )
+    const bad = setup()
+    expect(
+      (await bad.routes.outcome.GET(post({}), { params: Promise.resolve({ roomId: 'x' }) })).status,
+    ).toBe(400)
+    expect(bad.calls).toEqual([])
+    const anonymous = setup({ session: null })
+    expect((await anonymous.routes.outcome.GET(post({}), ctx)).status).toBe(401)
+    expect(anonymous.calls).toEqual([])
+  })
+})
+
 describe('BFF da criança chamada (MP-45): cancelar o pedido e ver os lugares', () => {
   const requestId = 'b0000000-0000-4000-8000-0000000000bb'
   test('cancelar e os lugares seguem para a borda pela sessão de quem pede, sem corpo', async () => {

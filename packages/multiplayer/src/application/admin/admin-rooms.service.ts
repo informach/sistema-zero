@@ -32,6 +32,7 @@ import {
   roomAuthorScope,
   withRoomTransaction,
 } from '../../infrastructure/persistence/drizzle/transaction'
+import { correlationId } from '../observability/request-context'
 import { closeLockedRoom } from '../rooms/close-room'
 
 const READERS = new Set<string>(TEAM_ROLES)
@@ -169,7 +170,7 @@ export class AdminRoomsService {
         actorAccountId: actor.accountId.toLowerCase(),
         actorRole: actor.role,
         reason,
-        correlationId: randomUUID(),
+        correlationId: correlationId(),
         createdAt: now,
       })
       return true
@@ -502,7 +503,7 @@ export class AdminRoomsService {
       actorAccountId: actor.accountId.toLowerCase(),
       actorRole: actor.role,
       reason,
-      correlationId: randomUUID(),
+      correlationId: correlationId(),
       createdAt: now,
     })
   }

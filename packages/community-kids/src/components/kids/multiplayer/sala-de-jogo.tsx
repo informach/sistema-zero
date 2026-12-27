@@ -38,7 +38,37 @@ type Janela = 'ajuda' | 'sair' | 'denunciar' | 'obrigado' | 'tempo' | null
  * pessoa chegou (a sala recusa o lugar com `PLAYER_LIMIT`); a frase é a da prancha "Criança: o
  * convite não vale mais" para a sala cheia, nunca "você não está mais nesta sala" a quem nem entrou.
  */
-type Fim = 'fechou' | 'fora' | 'cheia' | 'escola-fechou' | 'escola-tirou' | null
+type Fim =
+  | 'fechou'
+  | 'fora'
+  | 'cheia'
+  | 'escola-fechou'
+  | 'escola-tirou'
+  | 'equipe-fechou'
+  | 'responsavel-fechou'
+  | 'encerrada'
+  | 'parou'
+  | null
+
+/**
+ * MP-63: o desfecho que o serviço dá (`…/como-acabou`, só para quem teve lugar) vira o fim da tela:
+ * a equipe encerrou, o responsável da própria criança encerrou, a sala foi encerrada (outro
+ * responsável ou a exclusão de uma conta, sem dizer quem) ou a sala parou de funcionar. O resto
+ * (`open`, `other`) fica com o fim que a conexão já deu.
+ */
+const FIM_DO_DESFECHO: Readonly<Record<string, Fim>> = {
+  staff: 'equipe-fechou',
+  'your-guardian': 'responsavel-fechou',
+  closed: 'encerrada',
+  failed: 'parou',
+}
+const FECHOU: ReadonlySet<Fim> = new Set<Fim>([
+  'fechou',
+  'escola-fechou',
+  'equipe-fechou',
+  'responsavel-fechou',
+  'encerrada',
+])
 
 const MOTIVOS = [
   ['unsafe-content', 'Apareceu algo que me deixou desconfortável'],
@@ -115,6 +145,11 @@ export function SalaDeJogo({
   const [jogo, setJogo] = useState<string | null>(null)
   const [janela, setJanela] = useState<Janela>(null)
   const [fim, setFim] = useState<Fim>(null)
+  /**
+   * MP-63: a sala fechou e o serviço ainda não disse quem encerrou. A frase espera a resposta (ou a
+   * falha dela), para a criança não ler "Quem abriu a sala encerrou" quando foi a equipe.
+   */
+  const [conferindo, setConferindo] = useState(false)
   const [mostrarOutros, setMostrarOutros] = useState(true)
   const [reacoes, setReacoes] = useState<ReadonlyMap<number, RoomReaction>>(new Map())
   const [esperaReacao, setEsperaReacao] = useState(false)
@@ -234,8 +269,9 @@ export function SalaDeJogo({
     }
   }, [player])
 
-  // O fim: a sala fechou (quem abriu encerrou) ou a pessoa não está mais nela (tirada, a volta
-  // passou de 1 minuto, perdeu o direito). Nunca diz quem tirou nem por quê.
+  // O fim: a sala fechou (quem abriu encerrou, a equipe, o responsável), parou de funcionar, ou a
+  // pessoa não está mais nela (tirada, a volta passou de 1 minuto, perdeu o direito). Nunca diz
+  // quem tirou nem por quê, nem quem é a outra família.
   useEffect(() => {
     if (estado.phase !== 'failed' && estado.phase !== 'closed') return
     if (estado.phase === 'closed' && !estado.problem) return
@@ -245,10 +281,12 @@ export function SalaDeJogo({
         ? 'fechou'
         : estado.problem?.code === 'PLAYER_LIMIT'
           ? 'cheia'
-          : 'fora'
+          : estado.problem?.code === 'failed'
+            ? 'parou'
+            : 'fora'
     setFim(comum)
-    if (!escola) return
-    // Na escola: foi a escola que encerrou a sala ou tirou o aluno? (só isso; nunca o motivo)
+    if (comum === 'cheia') return
+    setConferindo(true)
     let vivo = true
     void buscar(`${base}/${encodeURIComponent(roomId)}/como-acabou`, { cache: 'no-store' })
       .then(async (resposta) => {
@@ -256,12 +294,22 @@ export function SalaDeJogo({
         const corpo = (await resposta.json()) as {
           closedBySchool?: boolean
           removedBySchool?: boolean
+          outcome?: unknown
         }
         if (!vivo) return
-        if (corpo.removedBySchool) setFim('escola-tirou')
-        else if (corpo.closedBySchool) setFim('escola-fechou')
+        if (escola) {
+          // Na escola: foi a escola que encerrou a sala ou tirou o aluno? (só isso; nunca o motivo)
+          if (corpo.removedBySchool) setFim('escola-tirou')
+          else if (corpo.closedBySchool) setFim('escola-fechou')
+          return
+        }
+        const desfecho = typeof corpo.outcome === 'string' ? FIM_DO_DESFECHO[corpo.outcome] : null
+        if (desfecho) setFim(desfecho)
       })
       .catch(() => {})
+      .finally(() => {
+        if (vivo) setConferindo(false)
+      })
     return () => {
       vivo = false
     }
@@ -680,20 +728,39 @@ export function SalaDeJogo({
             icone={<DoorOpen className="size-9" aria-hidden />}
             cor="bg-[var(--sz-parte-comunidade,var(--kz-teal))] text-white"
             titulo={
-              fim === 'fechou' || fim === 'escola-fechou'
+              FECHOU.has(fim)
                 ? 'A sala fechou'
-                : fim === 'cheia'
-                  ? 'Desta vez não deu'
-                  : fim === 'escola-tirou'
-                    ? 'Você não está mais nesta sala'
-                    : 'Você não está mais nesta sala.'
+                : fim === 'parou'
+                  ? 'A sala parou'
+                  : fim === 'cheia'
+                    ? 'Desta vez não deu'
+                    : fim === 'escola-tirou'
+                      ? 'Você não está mais nesta sala'
+                      : 'Você não está mais nesta sala.'
             }
           >
             {fim === 'cheia' ? <Frase>{fraseDaRecusa('sala-cheia')}</Frase> : null}
-            {fim === 'fechou' ? (
+            {fim === 'fechou' && !conferindo ? (
               <>
                 <Frase>Quem abriu a sala encerrou a partida. Foi divertido jogar junto!</Frase>
                 <Apoio>Que tal criar o seu próximo jogo e chamar a turma?</Apoio>
+              </>
+            ) : null}
+            {fim === 'equipe-fechou' ? (
+              <Frase>A equipe do Sistema Zero encerrou esta sala.</Frase>
+            ) : null}
+            {fim === 'responsavel-fechou' ? (
+              <Frase>Seu responsável encerrou esta sala.</Frase>
+            ) : null}
+            {fim === 'encerrada' ? <Frase>Esta sala foi encerrada.</Frase> : null}
+            {fim === 'parou' ? (
+              <>
+                <Frase>A sala parou de funcionar. Não foi nada que você fez.</Frase>
+                <Apoio>
+                  {convidado
+                    ? 'Você pode entrar em outra sala com um convite novo.'
+                    : 'Você pode abrir ou entrar em outra sala.'}
+                </Apoio>
               </>
             ) : null}
             {fim === 'escola-fechou' ? <Frase>A escola encerrou esta sala.</Frase> : null}

@@ -44,11 +44,31 @@ plataforma, ao mesmo tempo.
 ### correlationId
 
 - **Na borda:** toda resposta leva `X-Request-Id`; o mesmo id está no registro da borda
-  (`requestId`) e segue para o serviço no cabeçalho `x-request-id`. O serviço de salas ainda não
-  grava esse id nos registros dele: junte borda e serviço pela hora, pela rota e pelo `roomId`.
+  (`requestId`) e segue para o serviço no cabeçalho `x-request-id`.
+- **No serviço (MP-63):** o registro feito durante o pedido leva o MESMO id no campo `requestId`,
+  também no nó dono quando o pedido é repassado a ele (o repasse e os avisos entre os nós levam o
+  cabeçalho). Só a forma da borda é aceita (1 a 128 caracteres, só letras, números, `_`, `.` e
+  `-`); fora dela, o pedido segue sem id. Um id longo sem separador sai `[redigido]`, como todo
+  valor com cara de segredo. O que o pedido deixou rodando depois de responder (o relógio da sala,
+  um aviso que segue sozinho) não leva o id.
 - **No banco do serviço:** cada evento da sala (`multiplayer.room_events`) tem `correlation_id`;
   o encerramento grava o evento `room-<motivo>`. A decisão da equipe
   (`multiplayer.moderation_decisions`) e a denúncia (`multiplayer.reports`) também têm o seu.
+  Quando o evento é gravado durante um pedido da borda e o id dela é um UUID (o que a borda gera
+  sozinha), o `correlation_id` É o `X-Request-Id`: o encerramento pela equipe, a decisão dela e o
+  registro da borda ficam com o mesmo id. Sem id da borda (o relógio da sala, a varredura, a
+  retomada, o aviso que fecha a sala depois de responder), o `correlation_id` é novo.
+
+Para achar o mesmo pedido nos dois lados:
+
+1. Do lado da pessoa ou do Admin: o `X-Request-Id` da resposta (ferramentas do navegador, aba
+   Rede) ou o `requestId` do registro da borda, pela hora e pela rota.
+2. No registro do serviço (Railway, serviço `multiplayer`, as duas réplicas): filtre por
+   `requestId=<id>`. Aparecem o nó que recebeu e, se houve repasse, o nó dono.
+3. No banco: `select room_id, kind, created_at from multiplayer.room_events where
+   correlation_id = '<id>';` (e o mesmo em `moderation_decisions` e `reports`).
+4. Sem resultado no banco: o evento não foi gravado durante o pedido (veja a lista acima); junte
+   pela hora e pelo `roomId` do registro do serviço.
 
 Consultas só de leitura, pelo console SQL do Postgres do ambiente (troque os valores de exemplo):
 
@@ -62,8 +82,10 @@ select id, status, generation, close_reason, closed_at, audience, origin_kind,
 select kind, generation, correlation_id, created_at
   from multiplayer.room_events where room_id = '<id da sala>' order by created_at;
 
--- O caminho inverso: de um correlationId para a sala.
+-- O caminho inverso: de um correlationId (ou do X-Request-Id da borda) para a sala.
 select room_id, kind, created_at from multiplayer.room_events where correlation_id = '<id>';
+select kind, room_id, reason, created_at
+  from multiplayer.moderation_decisions where correlation_id = '<id>';
 ```
 
 ## Quem é quem numa sala
@@ -240,7 +262,7 @@ responsável; as frases entre aspas estão na tela citada.
 | `erro:PREDICTION_RESYNC_REQUIRED` | Passageiro: a tela recebe o estado de novo. Muitos seguidos no mesmo jogo: suba com o código da sala. | Core `PREDICTION_RESYNC_REQUIRED` |
 | `erro:PUBLICATION_HIDDEN` | A publicação saiu do Mural (moderação ou família). Confira no Hub; não reabra a sala. | Core `PUBLICATION_HIDDEN` |
 | `erro:OWNERSHIP_UNRESOLVED` | O serviço não confirmou a cópia do jogo (Members, armazenamento ou studio-runtime fora). Veja `origin.*_unavailable` e a saúde das dependências. | Core `OWNERSHIP_UNRESOLVED` |
-| `erro:HOSTING_UNAVAILABLE` | O direito do autor não deixa hospedar. Siga "Direito divergente" se a família discordar. | Core `HOSTING_UNAVAILABLE` |
+| `erro:HOSTING_UNAVAILABLE` | O direito do autor não deixa hospedar. Siga "Direito divergente" se a família discordar. | Core `HOSTING_UNAVAILABLE`; `packages/studio/src/official-extensions/multiplayer/simulator/panelCopy.ts`: "O acesso ao Estúdio de quem fez este projeto acabou, por isso a sala não abre." |
 | `erro:EXTENSION_LOCKED` | O autor ainda não ganhou a extensão nos cursos. É a regra do editor; nada a fazer. | Core `EXTENSION_LOCKED` |
 | `erro:ACCESS_ENDED` | O prazo do acesso ou o tempo do dia acabou. Confira o direito no Members antes de responder. | Core `ACCESS_ENDED` |
 | `erro:PARENT_PERMISSION_REQUIRED` | A chave de jogar online do responsável está desligada. Só ele religa. | Core `PARENT_PERMISSION_REQUIRED` |
@@ -263,29 +285,29 @@ responsável; as frases entre aspas estão na tela citada.
 | `sala:empty` | Ninguém na sala por 120 s. Nada a fazer. | `packages/studio/src/official-extensions/multiplayer/simulator/panelCopy.ts`: "A sala foi encerrada." |
 | `sala:lobby-idle` | A partida não começou em 300 s. Nada a fazer. | `packages/studio/src/official-extensions/multiplayer/simulator/panelCopy.ts`: "A sala foi encerrada." |
 | `sala:reservation-expired` | A sala reservada não abriu no processo em 30 s. Muitos seguidos: processo lento ou fora; veja a saúde do serviço. | Core `STALE_GENERATION` |
-| `sala:access-ended` | O direito do autor acabou (prazo, revogação, tempo do dia). Siga "O responsável revogou" ou "Direito divergente". | Core `HOSTING_UNAVAILABLE` |
+| `sala:access-ended` | O direito do autor acabou (prazo, revogação, tempo do dia). Siga "O responsável revogou" ou "Direito divergente". | Core `HOSTING_UNAVAILABLE`; `packages/studio/src/official-extensions/multiplayer/simulator/panelCopy.ts`: "O acesso ao Estúdio de quem fez este projeto acabou, por isso a sala não abre." |
 | `sala:publication-withdrawn` | A publicação saiu do Mural. Nada a reabrir. | Core `PUBLICATION_HIDDEN` |
 | `sala:lease-expired` | O processo perdeu a posse e se cercou; a sala volta em outro nó. Repetido: relógio ou banco lento, veja `room.lease_renew_failed`. | `packages/community-kids/src/components/kids/multiplayer/sala-de-jogo.tsx`: "A conexão caiu. Estamos tentando de novo sozinhos." |
 | `sala:lease-lost` | Outro processo tomou a posse (retomada ou repasse). Nada a fazer se a sala voltou. | `packages/community-kids/src/components/kids/multiplayer/sala-de-jogo.tsx`: "A conexão caiu. Estamos tentando de novo sozinhos." |
-| `sala:owner-lost` | Posse vencida sem retomada ligada. Confira o armazenamento privado e o `MP_JOURNAL_KEYS` do ambiente. | `packages/studio/src/official-extensions/multiplayer/simulator/panelCopy.ts`: "A conexão com a sala caiu e não voltou. Entre de novo com o código." |
-| `sala:durability-lost` | 60 s sem gravar o diário: banco lento ou fora. Siga "Banco indisponível". | `packages/studio/src/official-extensions/multiplayer/simulator/panelCopy.ts`: "A sala online parou. Seu projeto foi preservado." |
-| `sala:kernel-failed` | O kernel travou ou passou do orçamento. Siga "Processo morto". | Core `RUNTIME_BUDGET_EXCEEDED`; `packages/studio/src/official-extensions/multiplayer/simulator/panelCopy.ts`: "A sala online parou. Seu projeto foi preservado." |
-| `sala:create-failed` | A sala não abriu no processo depois da reserva. Veja `room.failed` e a saúde do serviço. | Core `SERVICE_UNAVAILABLE` |
-| `sala:kernel-mismatch` | A sala foi reservada para outro kernel: implantação pela metade. Siga [atualizações](atualizacoes.md). | Core `PROTOCOL_MISMATCH` |
-| `sala:rules-unavailable` | As regras conferidas não estavam neste processo. Veja `origin.*_unavailable`. | Core `OWNERSHIP_UNRESOLVED` |
-| `sala:rules-invalid` | As regras não passaram no contrato na abertura. Defeito de compilação: suba com o código da sala. | Core `RULES_INVALID` |
-| `sala:rules-mismatch` | As regras lidas não têm o hash da sala. Suba com o código da sala (cópia trocada no meio do caminho). | Core `RULES_INVALID` |
-| `sala:artifact-unavailable` | A cópia do jogo não foi gravada no armazenamento privado. Confira o R2 privado e as credenciais. | Core `SERVICE_UNAVAILABLE` |
-| `sala:disposed` | O processo descartou a sala ao sair. Fora de uma drenagem: suba ao responsável pela operação da plataforma. | `packages/studio/src/official-extensions/multiplayer/simulator/panelCopy.ts`: "A sala foi encerrada." |
-| `sala:node-drained` | Drenagem sem durabilidade: a sala passou do prazo. Ligue a durabilidade antes de drenar. | `packages/studio/src/official-extensions/multiplayer/simulator/panelCopy.ts`: "A sala foi encerrada." |
-| `sala:recovery-expired` | O prazo da retomada venceu ou só havia nó de outro kernel. Veja os nós de pé e o kernel deles. | Core `RECOVERY_FAILED` |
-| `sala:recovery-failed` | Checkpoint, diário ou regras não conferiram. Veja `room.recovery_failed` e o armazenamento privado. | Core `RECOVERY_FAILED` |
-| `sala:recovery-key-unknown` | A chave do diário saiu do anel antes de a sala acabar. Devolva a chave ao anel ([rotação de chaves](rotacao-chaves.md)). | Core `RECOVERY_FAILED` |
-| `sala:admin-closed` | A equipe encerrou pelo Admin; o motivo está em `moderation_decisions`. | `packages/studio/src/official-extensions/multiplayer/simulator/panelCopy.ts`: "A sala foi encerrada."; `packages/community-kids/src/components/kids/multiplayer/sala-de-jogo.tsx`: "A sala fechou" |
-| `sala:guardian-closed` | O responsável encerrou pelo Família. Nada a fazer. | `packages/studio/src/official-extensions/multiplayer/simulator/panelCopy.ts`: "A sala foi encerrada."; `packages/community-kids/src/components/kids/multiplayer/sala-de-jogo.tsx`: "A sala fechou" |
+| `sala:owner-lost` | Posse vencida sem retomada ligada. Confira o armazenamento privado e o `MP_JOURNAL_KEYS` do ambiente. | `packages/studio/src/official-extensions/multiplayer/simulator/panelCopy.ts`: "A conexão com a sala caiu e não voltou. Entre de novo com o código."; `packages/community-kids/src/components/kids/multiplayer/sala-de-jogo.tsx`: "A sala parou de funcionar. Não foi nada que você fez." |
+| `sala:durability-lost` | 60 s sem gravar o diário: banco lento ou fora. Siga "Banco indisponível". | `packages/studio/src/official-extensions/multiplayer/simulator/panelCopy.ts`: "A sala online parou. Seu projeto foi preservado."; `packages/community-kids/src/components/kids/multiplayer/sala-de-jogo.tsx`: "A sala parou de funcionar. Não foi nada que você fez." |
+| `sala:kernel-failed` | O kernel travou ou passou do orçamento. Siga "Processo morto". | Core `RUNTIME_BUDGET_EXCEEDED`; `packages/studio/src/official-extensions/multiplayer/simulator/panelCopy.ts`: "A sala online parou. Seu projeto foi preservado."; `packages/community-kids/src/components/kids/multiplayer/sala-de-jogo.tsx`: "A sala parou de funcionar. Não foi nada que você fez." |
+| `sala:create-failed` | A sala não abriu no processo depois da reserva. Veja `room.failed` e a saúde do serviço. | Core `SERVICE_UNAVAILABLE`; `packages/community-kids/src/components/kids/multiplayer/sala-de-jogo.tsx`: "A sala parou de funcionar. Não foi nada que você fez." |
+| `sala:kernel-mismatch` | A sala foi reservada para outro kernel: implantação pela metade. Siga [atualizações](atualizacoes.md). | Core `PROTOCOL_MISMATCH`; `packages/community-kids/src/components/kids/multiplayer/sala-de-jogo.tsx`: "A sala parou de funcionar. Não foi nada que você fez." |
+| `sala:rules-unavailable` | As regras conferidas não estavam neste processo. Veja `origin.*_unavailable`. | Core `OWNERSHIP_UNRESOLVED`; `packages/community-kids/src/components/kids/multiplayer/sala-de-jogo.tsx`: "A sala parou de funcionar. Não foi nada que você fez." |
+| `sala:rules-invalid` | As regras não passaram no contrato na abertura. Defeito de compilação: suba com o código da sala. | Core `RULES_INVALID`; `packages/community-kids/src/components/kids/multiplayer/sala-de-jogo.tsx`: "A sala parou de funcionar. Não foi nada que você fez." |
+| `sala:rules-mismatch` | As regras lidas não têm o hash da sala. Suba com o código da sala (cópia trocada no meio do caminho). | Core `RULES_INVALID`; `packages/community-kids/src/components/kids/multiplayer/sala-de-jogo.tsx`: "A sala parou de funcionar. Não foi nada que você fez." |
+| `sala:artifact-unavailable` | A cópia do jogo não foi gravada no armazenamento privado. Confira o R2 privado e as credenciais. | Core `SERVICE_UNAVAILABLE`; `packages/community-kids/src/components/kids/multiplayer/sala-de-jogo.tsx`: "A sala parou de funcionar. Não foi nada que você fez." |
+| `sala:disposed` | O processo descartou a sala ao sair. Fora de uma drenagem: suba ao responsável pela operação da plataforma. | `packages/studio/src/official-extensions/multiplayer/simulator/panelCopy.ts`: "A sala foi encerrada."; `packages/community-kids/src/components/kids/multiplayer/sala-de-jogo.tsx`: "A sala parou de funcionar. Não foi nada que você fez." |
+| `sala:node-drained` | Drenagem sem durabilidade: a sala passou do prazo. Ligue a durabilidade antes de drenar. | `packages/studio/src/official-extensions/multiplayer/simulator/panelCopy.ts`: "A sala foi encerrada."; `packages/community-kids/src/components/kids/multiplayer/sala-de-jogo.tsx`: "A sala parou de funcionar. Não foi nada que você fez." |
+| `sala:recovery-expired` | O prazo da retomada venceu ou só havia nó de outro kernel. Veja os nós de pé e o kernel deles. | Core `RECOVERY_FAILED`; `packages/community-kids/src/components/kids/multiplayer/sala-de-jogo.tsx`: "A sala parou de funcionar. Não foi nada que você fez." |
+| `sala:recovery-failed` | Checkpoint, diário ou regras não conferiram. Veja `room.recovery_failed` e o armazenamento privado. | Core `RECOVERY_FAILED`; `packages/community-kids/src/components/kids/multiplayer/sala-de-jogo.tsx`: "A sala parou de funcionar. Não foi nada que você fez." |
+| `sala:recovery-key-unknown` | A chave do diário saiu do anel antes de a sala acabar. Devolva a chave ao anel ([rotação de chaves](rotacao-chaves.md)). | Core `RECOVERY_FAILED`; `packages/community-kids/src/components/kids/multiplayer/sala-de-jogo.tsx`: "A sala parou de funcionar. Não foi nada que você fez." |
+| `sala:admin-closed` | A equipe encerrou pelo Admin; o motivo está em `moderation_decisions`. | `packages/studio/src/official-extensions/multiplayer/simulator/panelCopy.ts`: "A sala foi encerrada."; `packages/community-kids/src/components/kids/multiplayer/sala-de-jogo.tsx`: "A equipe do Sistema Zero encerrou esta sala." |
+| `sala:guardian-closed` | O responsável encerrou pelo Família. Nada a fazer. Quem é da família do autor lê que o responsável encerrou; quem é de outra família lê só que a sala foi encerrada. | `packages/studio/src/official-extensions/multiplayer/simulator/panelCopy.ts`: "A sala foi encerrada."; `packages/community-kids/src/components/kids/multiplayer/sala-de-jogo.tsx`: "Seu responsável encerrou esta sala."; `packages/community-kids/src/components/kids/multiplayer/sala-de-jogo.tsx`: "Esta sala foi encerrada." |
 | `sala:school-closed` | A escola encerrou pela aba "Salas de jogo". Nada a fazer. | `packages/community-kids/src/components/kids/multiplayer/sala-de-jogo.tsx`: "A escola encerrou esta sala." |
 | `sala:school-switched-off` | A escola desligou as salas da turma em Combinados. Nada a fazer. | `packages/community-kids/src/components/kids/multiplayer/sala-de-jogo.tsx`: "A escola encerrou esta sala." |
-| `sala:account-purged` | A exclusão da conta ou do perfil fechou as salas da pessoa. Siga [exclusão](exclusao.md). | `packages/studio/src/official-extensions/multiplayer/simulator/panelCopy.ts`: "A sala foi encerrada."; `packages/community-kids/src/components/kids/multiplayer/sala-de-jogo.tsx`: "A sala fechou" |
+| `sala:account-purged` | A exclusão da conta ou do perfil fechou as salas da pessoa. Siga [exclusão](exclusao.md). | `packages/studio/src/official-extensions/multiplayer/simulator/panelCopy.ts`: "A sala foi encerrada."; `packages/community-kids/src/components/kids/multiplayer/sala-de-jogo.tsx`: "Esta sala foi encerrada." |
 | `hospedagem:editor_rights` | A regra do editor não libera o Estúdio Completo para o autor. Confira produto, faixa e curso no Members. | Core `HOSTING_UNAVAILABLE` |
 | `hospedagem:session` | Sessão que não pode abrir sala ou que deixou de valer. Confira a conta no Auth. | Core `HOSTING_UNAVAILABLE`; Core `SPACE_FORBIDDEN` |
 | `hospedagem:guardian` | A chave de jogar online do responsável está desligada. Só ele religa. | Core `PARENT_PERMISSION_REQUIRED` |
@@ -316,7 +338,7 @@ responsável; as frases entre aspas estão na tela citada.
 | `socket:4102` | A sala recusou uma mensagem fora do protocolo. Repetido: versões diferentes, siga [atualizações](atualizacoes.md). | `packages/studio/src/official-extensions/multiplayer/simulator/panelCopy.ts`: "A sala recusou uma mensagem desta tela. Entre de novo com o código." |
 | `socket:4103` | Conexão lenta demais para acompanhar a sala (sala ou borda). A tela tenta voltar. Muitos: rede ou capacidade. | `packages/community-kids/src/components/kids/multiplayer/sala-de-jogo.tsx`: "A conexão caiu. Estamos tentando de novo sozinhos." |
 | `socket:4104` | A sala acabou (veja o motivo `sala:` no registro `room.ended`). | `packages/studio/src/official-extensions/multiplayer/simulator/panelCopy.ts`: "A sala foi encerrada." |
-| `socket:4105` | A sala falhou (kernel, diário ou retomada). Veja o motivo `sala:` no registro. | `packages/studio/src/official-extensions/multiplayer/simulator/panelCopy.ts`: "A sala online parou. Seu projeto foi preservado." |
+| `socket:4105` | A sala falhou (kernel, diário ou retomada). Veja o motivo `sala:` no registro. | `packages/studio/src/official-extensions/multiplayer/simulator/panelCopy.ts`: "A sala online parou. Seu projeto foi preservado."; `packages/community-kids/src/components/kids/multiplayer/sala-de-jogo.tsx`: "A sala parou de funcionar. Não foi nada que você fez." |
 | `socket:4106` | Posse perdida (drenagem, retomada): não é fim. A tela pede admissão nova e volta na geração nova. | `packages/community-kids/src/components/kids/multiplayer/sala-de-jogo.tsx`: "A conexão caiu. Estamos tentando de novo sozinhos." |
 | `socket:4429` | Mensagens demais por segundo, fechado pela borda. Muitos da mesma pessoa: possível abuso. | Core `RATE_LIMITED` |
 | `socket:4503` | A borda não alcançou o serviço (fora do ar, sem rota, túnel recusado). Siga os cenários de indisponibilidade. | Core `SERVICE_UNAVAILABLE` |

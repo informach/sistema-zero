@@ -174,6 +174,8 @@ describe('a sala da turma no tablet', () => {
     expect(
       await screen.findByText('Quem abriu a sala encerrou a partida. Foi divertido jogar junto!'),
     ).toBeTruthy()
-    expect(sala.pedidos.some((url) => url.includes('como-acabou'))).toBe(false)
+    // MP-63: a família pergunta como a sala acabou pela rota dela, nunca pela da escola.
+    expect(sala.pedidos.some((url) => url.includes('/api/escola/'))).toBe(false)
+    expect(sala.pedidos).toContain(`/api/multiplayer/salas/${ROOM}/como-acabou`)
   })
 })

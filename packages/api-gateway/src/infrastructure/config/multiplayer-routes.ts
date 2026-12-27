@@ -1,3 +1,4 @@
+import { isValidKeyRing } from '@sistemazero/core/multiplayer/key-ring'
 import type { GatewayConfigInput } from './gateway-config.schema'
 import { multiplayerSupervisionRoutes } from './multiplayer-supervision-routes'
 
@@ -84,6 +85,17 @@ export function multiplayerGatewayFromEnv(
   if (!origins) {
     warn(
       '[gateway] MULTIPLAYER_SOCKET_ORIGINS ausente ou inválida (origens https exatas, separadas por vírgula): Multiplayer desligado na borda',
+    )
+    return null
+  }
+  // MP-59: o anel do bilhete do socket (o mesmo valor do `MP_SOCKET_TICKET_KEYS` do serviço).
+  // Vazio ou `pendente` conta como ausente (só a chave de antes, do token interno).
+  const rawTicketKeys = env.MULTIPLAYER_SOCKET_TICKET_KEYS?.trim() ?? ''
+  const ticketKeys =
+    rawTicketKeys && rawTicketKeys.toLowerCase() !== 'pendente' ? rawTicketKeys : undefined
+  if (ticketKeys && !isValidKeyRing(ticketKeys, token)) {
+    warn(
+      '[gateway] MULTIPLAYER_SOCKET_TICKET_KEYS inválida (kid:base64 de 32 bytes ou mais, ou legado, separados por vírgula): Multiplayer desligado na borda',
     )
     return null
   }
@@ -250,6 +262,14 @@ export function multiplayerGatewayFromEnv(
         pathPattern: '/multiplayer/v1/rooms/:roomId/roster',
         rateLimit: { max: 60, windowMs: 60_000, by: 'principal' },
       },
+      {
+        // MP-63: como a sala acabou (a tela de fim), só para quem teve lugar nela.
+        ...room,
+        id: 'multiplayer-room-outcome',
+        methods: ['GET'],
+        pathPattern: '/multiplayer/v1/rooms/:roomId/outcome',
+        rateLimit: { max: 30, windowMs: 60_000, by: 'principal' },
+      },
       // O responsável da criança de outra família (Etapa 5.3b): os pedidos que esperam por ele e
       // os vínculos de confiança de uma criança, a decisão de um pedido e o desfazer de um
       // vínculo. Quem confere a guarda é o serviço (pelo Members).
@@ -289,6 +309,7 @@ export function multiplayerGatewayFromEnv(
       service: 'multiplayer',
       origins,
       internalToken: token,
+      ...(ticketKeys ? { ticketKeys } : {}),
     },
   }
 }

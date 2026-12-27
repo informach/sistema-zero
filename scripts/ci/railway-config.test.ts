@@ -832,6 +832,8 @@ describe('serviço Multiplayer só no staging, atrás do portão (lote 6.1)', ()
   const gatewayMultiplayer = [
     'MULTIPLAYER_INTERNAL_TOKEN',
     'MULTIPLAYER_SOCKET_ORIGINS',
+    // MP-59: o anel com `kid` do bilhete do socket.
+    'MULTIPLAYER_SOCKET_TICKET_KEYS',
     'MULTIPLAYER_URL',
   ]
   test('6.3: as variáveis da borda do Multiplayer só entram no api-gateway com o portão aberto', async () => {

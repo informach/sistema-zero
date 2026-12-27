@@ -187,7 +187,9 @@ const ptBR = {
     'A tela do jogo parou de responder e saiu da partida. Seu projeto foi preservado. Entre de novo com o código.',
   'online.problem.OWNERSHIP_UNRESOLVED':
     'Não foi possível conferir a cópia do projeto guardada na sua conta. Salve, espere subir e tente de novo.',
-  'online.problem.HOSTING_UNAVAILABLE': 'Só quem fez o projeto, e só a equipe, abre a sala dele.',
+  // MP-63: o direito de quem fez o projeto acabou (era o texto da fase de construção).
+  'online.problem.HOSTING_UNAVAILABLE':
+    'O acesso ao Estúdio de quem fez este projeto acabou, por isso a sala não abre. O projeto continua guardado.',
   'online.problem.EXTENSION_LOCKED':
     'Este jogo usa ferramentas que você ainda vai ganhar nas aventuras. Ele continua guardado e vai abrir quando você ganhar essas ferramentas.',
   'online.problem.SPACE_FORBIDDEN': 'Só a equipe entra nesta sala.',
@@ -416,7 +418,7 @@ const en: Record<SimulatorCopyKey, string> = {
   'online.problem.OWNERSHIP_UNRESOLVED':
     'The copy of the project saved in your account could not be checked. Save, wait for it to upload and try again.',
   'online.problem.HOSTING_UNAVAILABLE':
-    'Only the project author, and only the team, can open its room.',
+    'The Studio access of the person who made this project has ended, so the room does not open. The project is still saved.',
   'online.problem.EXTENSION_LOCKED':
     'This game uses tools you will still earn in your adventures. It stays saved and will open once you earn them.',
   'online.problem.SPACE_FORBIDDEN': 'Only the team can join this room.',

@@ -1,5 +1,6 @@
 import { describe, expect, test } from 'bun:test'
 import { randomUUID } from 'node:crypto'
+import { parseKeyRing } from '@sistemazero/core/multiplayer/key-ring'
 import {
   GATEWAY_CLOSE_CODES,
   MULTIPLAYER_SOCKET_PATH,
@@ -180,5 +181,132 @@ describe('códigos de fechamento: um contrato só', () => {
       expect(room.includes(code)).toBe(false)
     expect(new Set(room).size).toBe(room.length)
     expect(ROOM_JOIN_REFUSED_CODE).toBe(4900)
+  })
+})
+
+describe('MP-59: anel com kid no bilhete e na prova', () => {
+  const k1 = `k1:${Buffer.alloc(32, 1).toString('base64')}`
+  const k2 = `k2:${Buffer.alloc(32, 2).toString('base64')}`
+  const ring = (raw: string | undefined) => {
+    const parsed = parseKeyRing(raw, TOKEN)
+    if (!parsed) throw new Error('anel')
+    return parsed
+  }
+  /**
+   * Os passos da troca, na ordem do roteiro (`rotacao-chaves.md`): sair do formato sem `kid`
+   * (`legado`) para `k1` e depois girar de `k1` para `k2`. Cada passo é publicado nos dois lados,
+   * em qualquer ordem: por um tempo, um lado está no passo N e o outro no N+1.
+   */
+  const STEPS = [undefined, `legado,${k1}`, `${k1},legado`, k1, `${k1},${k2}`, `${k2},${k1}`, k2]
+
+  /** O caminho inteiro: o serviço emite, a borda confere e assina a prova, o serviço confere. */
+  function upgrade(service: string | undefined, gateway: string | undefined, now: number) {
+    const admission = new SocketAdmission(ring(service), () => now)
+    const input = seat()
+    const ticket = admission.issue(input)
+    const gatewayRing = ring(gateway)
+    const claims = gatewayVerify(ticket, gatewayRing, now)
+    if (!claims) return 'a borda recusou o bilhete'
+    const headers = new Headers({
+      [UPGRADE_PROOF_HEADERS.ticket]: ticket,
+      [UPGRADE_PROOF_HEADERS.origin]: ORIGIN,
+      [UPGRADE_PROOF_HEADERS.at]: String(now),
+      [UPGRADE_PROOF_HEADERS.proof]: gatewaySignProof(
+        { jti: claims.jti, origin: ORIGIN, at: now },
+        gatewayRing,
+      ),
+    })
+    return admission.verify(headers)?.jti === input.jti ? 'ok' : 'o serviço recusou a prova'
+  }
+
+  test('cada passo publicado em qualquer ordem na borda e no serviço: nenhuma recusa', () => {
+    const now = 1_800_000_000_000
+    for (let step = 0; step < STEPS.length; step++) {
+      expect(upgrade(STEPS[step], STEPS[step], now)).toBe('ok')
+      if (step === 0) continue
+      // O serviço já no passo novo e a borda ainda no anterior, e o contrário.
+      expect(upgrade(STEPS[step], STEPS[step - 1], now)).toBe('ok')
+      expect(upgrade(STEPS[step - 1], STEPS[step], now)).toBe('ok')
+    }
+  })
+
+  test('o bilhete emitido antes do passo continua valendo até o prazo dele no passo seguinte', () => {
+    const now = 1_800_000_000_000
+    for (let step = 1; step < STEPS.length; step++) {
+      const before = new SocketAdmission(ring(STEPS[step - 1]), () => now)
+      const ticket = before.issue(seat())
+      const later = now + UPGRADE_TICKET_TTL_MS - 1
+      expect(gatewayVerify(ticket, ring(STEPS[step]), later)).not.toBeNull()
+      expect(gatewayVerify(ticket, ring(STEPS[step]), now + UPGRADE_TICKET_TTL_MS)).toBeNull()
+    }
+  })
+
+  test('sem o anel, o bilhete e a prova são os de antes (sem kid), byte a byte', () => {
+    const now = 1_800_000_000_000
+    const input = seat()
+    const plain = new SocketAdmission(TOKEN, () => now).issue(input)
+    expect(new SocketAdmission(ring(undefined), () => now).issue(input)).toBe(plain)
+    expect(plain.split('.')).toHaveLength(2)
+    expect(gatewaySignProof({ jti: input.jti, origin: ORIGIN, at: now }, ring(undefined))).toBe(
+      gatewaySignProof({ jti: input.jti, origin: ORIGIN, at: now }, TOKEN),
+    )
+    // Com o anel, o bilhete e a prova levam o kid de quem assinou.
+    const withKid = new SocketAdmission(ring(k1), () => now).issue(input)
+    expect(withKid.startsWith('k1.')).toBe(true)
+    expect(
+      gatewaySignProof({ jti: input.jti, origin: ORIGIN, at: now }, ring(k1)).startsWith('k1.'),
+    ).toBe(true)
+  })
+
+  test('bilhete forjado, de chave fora do anel, de kid trocado ou do formato antigo depois da troca é recusado', () => {
+    const now = 1_800_000_000_000
+    const input = seat()
+    const k3 = `k3:${Buffer.alloc(32, 3).toString('base64')}`
+    // Chave que o anel não conhece.
+    const foreign = new SocketAdmission(ring(k3), () => now).issue(input)
+    expect(gatewayVerify(foreign, ring(`${k2},${k1}`), now)).toBeNull()
+    // O kid de uma chave do anel na assinatura de outra.
+    const signedByK3 = foreign.split('.')
+    expect(gatewayVerify(['k1', ...signedByK3.slice(1)].join('.'), ring(k1), now)).toBeNull()
+    // Claims trocadas depois de assinar.
+    const good = new SocketAdmission(ring(k1), () => now).issue(input)
+    const [kid, payload, signature] = good.split('.') as [string, string, string]
+    const claims = JSON.parse(Buffer.from(payload, 'base64url').toString('utf8'))
+    const tampered = Buffer.from(JSON.stringify({ ...claims, sub: randomUUID() })).toString(
+      'base64url',
+    )
+    expect(gatewayVerify(`${kid}.${tampered}.${signature}`, ring(k1), now)).toBeNull()
+    // Sem kid (o formato de antes) num anel sem `legado`: recusado nos dois lados.
+    const legacy = new SocketAdmission(TOKEN, () => now).issue(input)
+    expect(gatewayVerify(legacy, ring(k1), now)).toBeNull()
+    expect(
+      new SocketAdmission(ring(k1), () => now).verify(
+        new Headers({
+          [UPGRADE_PROOF_HEADERS.ticket]: legacy,
+          [UPGRADE_PROOF_HEADERS.origin]: ORIGIN,
+          [UPGRADE_PROOF_HEADERS.at]: String(now),
+          [UPGRADE_PROOF_HEADERS.proof]: gatewaySignProof(
+            { jti: input.jti, origin: ORIGIN, at: now },
+            ring(k1),
+          ),
+        }),
+      ),
+    ).toBeNull()
+    // Prova assinada por chave fora do anel do serviço, com bilhete bom.
+    expect(
+      new SocketAdmission(ring(k1), () => now).verify(
+        new Headers({
+          [UPGRADE_PROOF_HEADERS.ticket]: good,
+          [UPGRADE_PROOF_HEADERS.origin]: ORIGIN,
+          [UPGRADE_PROOF_HEADERS.at]: String(now),
+          [UPGRADE_PROOF_HEADERS.proof]: gatewaySignProof(
+            { jti: input.jti, origin: ORIGIN, at: now },
+            ring(k3),
+          ),
+        }),
+      ),
+    ).toBeNull()
+    // kid com caractere fora da forma.
+    expect(gatewayVerify(`k:1.${payload}.${signature}`, ring(k1), now)).toBeNull()
   })
 })

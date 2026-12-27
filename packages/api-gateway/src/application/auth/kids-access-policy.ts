@@ -125,7 +125,8 @@ const KIDS_MULTIPLAYER_ROUTES: readonly { method: string; pattern: RegExp }[] = 
   {
     method: 'GET',
     pattern: new RegExp(
-      `^/multiplayer/v1/rooms/${MP_UUID}/(artifact|admissions|participants|roster)$`,
+      // MP-63: `outcome` é como a sala acabou (a tela de fim), para quem teve lugar nela.
+      `^/multiplayer/v1/rooms/${MP_UUID}/(artifact|admissions|participants|roster|outcome)$`,
     ),
   },
   {

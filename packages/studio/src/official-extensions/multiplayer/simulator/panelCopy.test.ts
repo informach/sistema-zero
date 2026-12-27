@@ -1,6 +1,6 @@
 import { describe, expect, test } from 'bun:test'
 import { readFileSync } from 'node:fs'
-import { simulatorCopyKeys } from './panelCopy'
+import { simulatorCopy, simulatorCopyKeys } from './panelCopy'
 
 /**
  * Contrato com o BFF da sala online (`member-shell/src/routes/multiplayer.ts`), lido pelo caminho:
@@ -48,5 +48,20 @@ describe('texto do painel para os códigos da sala online', () => {
       const missing = bffCodes().filter((code) => !keys.has(`online.problem.${code}`))
       expect(missing, locale).toEqual([])
     }
+  })
+})
+
+describe('MP-63: o direito de quem fez o projeto acabou', () => {
+  test('HOSTING_UNAVAILABLE diz que o acesso ao Estúdio de quem fez o projeto acabou, não a regra da construção', () => {
+    const pt = simulatorCopy('pt-BR')('online.problem.HOSTING_UNAVAILABLE')
+    expect(pt).toBe(
+      'O acesso ao Estúdio de quem fez este projeto acabou, por isso a sala não abre. O projeto continua guardado.',
+    )
+    expect(pt.includes('só a equipe')).toBe(false)
+    expect(/—|\bpais\b/i.test(pt)).toBe(false)
+    const en = simulatorCopy('en')('online.problem.HOSTING_UNAVAILABLE')
+    expect(en).toBe(
+      'The Studio access of the person who made this project has ended, so the room does not open. The project is still saved.',
+    )
   })
 })

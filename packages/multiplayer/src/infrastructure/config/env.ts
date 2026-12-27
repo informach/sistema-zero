@@ -1,4 +1,5 @@
 import { isAbsolute } from 'node:path'
+import { isValidKeyRing } from '@sistemazero/core/multiplayer/key-ring'
 import { z } from 'zod'
 import {
   CERTIFIED_CAPACITY,
@@ -33,6 +34,13 @@ const EnvSchema = z
     MP_DATABASE_URL: z.string().min(1, 'MP_DATABASE_URL é obrigatória'),
     DATABASE_POOL_MAX: z.coerce.number().int().positive().max(50).default(10),
     INTERNAL_API_TOKEN: z.string().trim().min(16).optional(),
+    /**
+     * MP-59: o anel do bilhete do socket e da prova da borda (`@sistemazero/core/multiplayer/key-ring`):
+     * `kid:base64` (32 bytes ou mais) ou `legado` (a chave de antes, derivada do
+     * `INTERNAL_API_TOKEN`), separados por vírgula; a primeira assina e todas conferem. O MESMO
+     * valor do `MULTIPLAYER_SOCKET_TICKET_KEYS` da borda. Ausente (ou `pendente`): só o `legado`.
+     */
+    MP_SOCKET_TICKET_KEYS: pendingAsAbsent(z.string().min(1)),
     /**
      * A base dos endereços assinados das cópias seladas dos projetos salvos (o bucket UGC do R2
      * atrás do BFF; a mesma origem do `STUDIO_GALLERY_STORAGE_BASE_URL` do Members). Sem ela, a
@@ -118,6 +126,11 @@ const EnvSchema = z
     /** O segredo da assinatura dos anúncios dos nós (32+ caracteres, só deste uso). */
     MP_NODE_REGISTRY_KEY: pendingAsAbsent(z.string().min(32)),
     /**
+     * MP-59: o anel dos anúncios dos nós, no formato do `MP_SOCKET_TICKET_KEYS` (`legado` é o
+     * `MP_NODE_REGISTRY_KEY`). Ausente (ou `pendente`): só o `MP_NODE_REGISTRY_KEY`.
+     */
+    MP_NODE_REGISTRY_KEYS: pendingAsAbsent(z.string().min(1)),
+    /**
      * O endereço interno que este nó anuncia: `auto` (o único IP privado do contêiner, o da rede
      * privada do Railway) ou `http://<IP privado>:<porta>`.
      */
@@ -157,10 +170,36 @@ const EnvSchema = z
       .refine((value) => value === undefined || value > 0, 'o orçamento precisa ser maior que zero')
       .optional(),
   })
-  .refine((env) => !env.MP_REDIS_URL || Boolean(env.MP_NODE_REGISTRY_KEY && env.MP_NODE_ADDRESS), {
-    message: 'O Redis dos nós exige MP_NODE_REGISTRY_KEY e MP_NODE_ADDRESS',
-    path: ['MP_REDIS_URL'],
-  })
+  .refine(
+    (env) =>
+      !env.MP_REDIS_URL ||
+      Boolean((env.MP_NODE_REGISTRY_KEY || env.MP_NODE_REGISTRY_KEYS) && env.MP_NODE_ADDRESS),
+    {
+      message:
+        'O Redis dos nós exige MP_NODE_REGISTRY_KEY (ou MP_NODE_REGISTRY_KEYS) e MP_NODE_ADDRESS',
+      path: ['MP_REDIS_URL'],
+    },
+  )
+  .refine(
+    (env) =>
+      !env.MP_SOCKET_TICKET_KEYS ||
+      isValidKeyRing(env.MP_SOCKET_TICKET_KEYS, env.INTERNAL_API_TOKEN),
+    {
+      message:
+        'MP_SOCKET_TICKET_KEYS: kid:base64 (32 bytes ou mais) ou legado (exige INTERNAL_API_TOKEN), separados por vírgula, sem kid repetido',
+      path: ['MP_SOCKET_TICKET_KEYS'],
+    },
+  )
+  .refine(
+    (env) =>
+      !env.MP_NODE_REGISTRY_KEYS ||
+      isValidKeyRing(env.MP_NODE_REGISTRY_KEYS, env.MP_NODE_REGISTRY_KEY),
+    {
+      message:
+        'MP_NODE_REGISTRY_KEYS: kid:base64 (32 bytes ou mais) ou legado (exige MP_NODE_REGISTRY_KEY), separados por vírgula, sem kid repetido',
+      path: ['MP_NODE_REGISTRY_KEYS'],
+    },
+  )
   .refine((env) => !env.MP_CHECKPOINT_R2_BUCKET || Boolean(env.MP_JOURNAL_KEYS), {
     message: 'O bucket dos checkpoints exige MP_JOURNAL_KEYS',
     path: ['MP_JOURNAL_KEYS'],

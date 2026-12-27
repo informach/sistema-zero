@@ -34,6 +34,7 @@ import {
   roomAuthorScope,
   withRoomTransaction,
 } from '../../infrastructure/persistence/drizzle/transaction'
+import { correlationId } from '../observability/request-context'
 import type { CapacityNode, CapacityPolicy } from '../operations/capacity-policy'
 import { closeLockedRoom } from './close-room'
 import { RoomOriginRequestSchema } from './room-origin-request'
@@ -465,7 +466,7 @@ export class RoomService {
           generation: room.generation,
           kind: 'room-reserved',
           actorProfileId: host,
-          correlationId: randomUUID(),
+          correlationId: correlationId(),
           createdAt: now,
         })
         await idempotency.complete({

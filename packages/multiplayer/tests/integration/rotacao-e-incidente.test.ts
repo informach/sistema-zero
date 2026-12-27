@@ -4,12 +4,17 @@ import { mkdtemp, rm } from 'node:fs/promises'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { MULTIPLAYER_LIMITS_V1 as limits } from '@sistemazero/core/multiplayer'
+import { parseKeyRing } from '@sistemazero/core/multiplayer/key-ring'
 import { PROFILE_REVOCATION_TOKEN_HEADER } from '@sistemazero/core/multiplayer/profile-revocation'
 import {
   ROOM_CLIENT_MESSAGES,
   ROOM_CLOSE_CODES,
 } from '@sistemazero/multiplayer-client/room-protocol'
 import { createTransportClient } from '@sistemazero/multiplayer-client/transport'
+import {
+  verifyUpgradeTicket as gatewayVerify,
+  type TicketKeys,
+} from '../../../api-gateway/src/application/multiplayer/upgrade-ticket'
 import race2d from '../../../multiplayer-sim/tests/fixtures/2d-race.json'
 import {
   RECOVERY_WINDOW_MS,
@@ -33,6 +38,7 @@ import {
   RegisteredArtifacts,
   type RoomsHarness,
   startRooms,
+  ticketClaims,
   until,
   untilAsync,
 } from '../helpers/rooms-app'
@@ -99,12 +105,7 @@ async function keptAdmission(
   return connected.body
 }
 
-const jtiOf = (ticket: string) =>
-  (
-    JSON.parse(Buffer.from(ticket.split('.')[0] ?? '', 'base64url').toString('utf8')) as {
-      jti: string
-    }
-  ).jti
+const jtiOf = (ticket: string) => ticketClaims(ticket).jti
 
 async function ticketUsed(rig: MultiplayerRig, ticket: string) {
   const [row] = await rig.db.sql<{ count: number }[]>`
@@ -113,8 +114,8 @@ async function ticketUsed(rig: MultiplayerRig, ticket: string) {
   return row?.count ?? -1
 }
 
-/** O upgrade cru no processo, com a prova da borda assinada pelo token dado. */
-function upgradeWith(harness: RoomsHarness, admission: Admission, token: string) {
+/** O upgrade cru no processo, com a prova da borda assinada pelo token (ou anel, MP-59) dado. */
+function upgradeWith(harness: RoomsHarness, admission: Admission, token: TicketKeys) {
   const { seat } = admission
   const headers = Object.entries(gatewayProofHeaders(admission.upgradeTicket, Date.now(), token))
   return rawHandshake(
@@ -258,6 +259,134 @@ dbTest(
   180_000,
 )
 
+/** MP-59: as chaves do anel do bilhete (32 bytes cada, só de teste). */
+const K1 = `k1:${Buffer.alloc(32, 11).toString('base64')}`
+const K2 = `k2:${Buffer.alloc(32, 22).toString('base64')}`
+
+/** O processo sai sem fechar a sala e o relógio passa da posse: a próxima réplica retoma. */
+async function replaceProcess(
+  rig: MultiplayerRig,
+  old: { state: { dead: boolean } },
+  harness: RoomsHarness,
+) {
+  old.state.dead = true
+  await harness.dispose()
+  rig.clock.set(new Date(rig.clock.now().getTime() + limits.processLeaseMs + 1_000).toISOString())
+}
+
+async function untilResumed(rig: MultiplayerRig, roomId: string, generation: number) {
+  await untilAsync(
+    async () => {
+      const row = await roomRow(rig, roomId)
+      return row.generation === generation && row.status === 'running'
+    },
+    `sala retomada na geração ${generation}`,
+    RECOVERY_WINDOW_MS,
+  )
+}
+
+dbTest(
+  'MP-59: girar o anel do bilhete com a sala jogando não recusa ninguém; bilhete forjado continua recusado',
+  async () => {
+    const rig = await createMultiplayerRig({ isolatedDatabase: true })
+    cleanups.push(() => rig.dispose())
+    const dir = await mkdtemp(join(tmpdir(), 'mp59-anel-'))
+    cleanups.push(() => rm(dir, { recursive: true, force: true }))
+    const checkpoints = new FileCheckpointStore(dir)
+
+    // Passo 1 (`k1,k2`: aceita a nova, assina com a de agora) no processo A. Uma réplica da borda
+    // ainda no passo anterior (`k1`) leva quem abre e joga; outra já no passo 1 leva a terceira.
+    const faultA = mortal()
+    const a = await startRooms({
+      rig,
+      checkpoints,
+      wrapRuntimeStore: faultA.wrap,
+      ticketKeys: `${K1},${K2}`,
+    })
+    let aStopped = false
+    cleanups.push(async () => {
+      if (!aStopped) await a.dispose()
+    })
+    a.gatewayKeys = K1
+    const { roomId, host, two } = await openAndPlay(a)
+    a.gatewayKeys = `${K1},${K2}`
+    const three = await new Player(a).join(roomId, 1)
+    expect(three.slot).not.toBeNull()
+
+    // Passo 2 (`k2,k1`: assina com a nova): a réplica do serviço é trocada (a sala segue na
+    // geração 2). Quem volta passa pela borda ainda no passo 1 e pela borda já no passo 2.
+    aStopped = true
+    await replaceProcess(rig, faultA, a)
+    const faultB = mortal()
+    const b = await startRooms({
+      rig,
+      checkpoints,
+      artifacts: new RegisteredArtifacts(),
+      wrapRuntimeStore: faultB.wrap,
+      ticketKeys: `${K2},${K1}`,
+    })
+    let bStopped = false
+    cleanups.push(async () => {
+      if (!bStopped) await b.dispose()
+    })
+    await untilResumed(rig, roomId, 2)
+    b.gatewayKeys = `${K1},${K2}`
+    const host2 = await new Player(b, host.actor).join(roomId, 2)
+    b.gatewayKeys = `${K2},${K1}`
+    const two2 = await new Player(b, two.actor).join(roomId, 2)
+    expect([host2.slot, two2.slot]).toEqual([host.slot, two.slot])
+    let seen = host2.snapshots.length
+    await until(() => host2.snapshots.length > seen + 3, 'a partida anda no passo 2')
+
+    // Passo 3 (`k2`: a chave antiga sai), depois do prazo do bilhete: outra troca de réplica.
+    bStopped = true
+    await replaceProcess(rig, faultB, b)
+    const c = await startRooms({
+      rig,
+      checkpoints,
+      artifacts: new RegisteredArtifacts(),
+      ticketKeys: K2,
+    })
+    cleanups.push(() => c.dispose())
+    await untilResumed(rig, roomId, 3)
+    c.gatewayKeys = `${K2},${K1}`
+    const host3 = await new Player(c, host.actor).join(roomId, 3)
+    c.gatewayKeys = K2
+    const two3 = await new Player(c, two.actor).join(roomId, 3)
+    seen = host3.snapshots.length
+    await until(() => host3.snapshots.length > seen + 3, 'a partida anda no passo 3')
+
+    // Forjado: para uma reserva válida do processo novo, o bilhete no prazo assinado pela chave
+    // que saiu (k1) não passa na borda nem no processo, e nunca é consumido. O bilhete bom da
+    // mesma reserva passa na borda do passo 3.
+    const fresh = await keptAdmission(c, new Player(c, three.actor), roomId, 3)
+    const claims = ticketClaims(fresh.upgradeTicket)
+    const k1Ring = parseKeyRing(K1, undefined)
+    const k2Ring = parseKeyRing(K2, undefined)
+    if (!k1Ring || !k2Ring) throw new Error('anel de teste')
+    const forged: Admission = {
+      ...fresh,
+      upgradeTicket: new SocketAdmission(k1Ring).issue({
+        jti: randomUUID(),
+        sub: claims.sub,
+        room: claims.room,
+        gen: claims.gen,
+        node: claims.node,
+        sid: claims.sid,
+      }),
+    }
+    expect(gatewayVerify(forged.upgradeTicket, k2Ring, Date.now())).toBeNull()
+    expect(refusedHandshake(await upgradeWith(c, forged, k2Ring))).toBe(true)
+    expect(await ticketUsed(rig, forged.upgradeTicket)).toBe(0)
+    expect(gatewayVerify(fresh.upgradeTicket, k2Ring, Date.now())).not.toBeNull()
+
+    // Ninguém que jogava foi recusado nem caiu por causa das chaves.
+    expect(host3.closedWith).toBeNull()
+    expect(two3.closedWith).toBeNull()
+  },
+  240_000,
+)
+
 /** A regra da equipe com direito vigente e reconferência marcada, que o teste revoga. */
 function revocablePolicy() {
   const team = new ConstructionTeamPolicy()
@@ -354,6 +483,57 @@ dbTest(
       select correlation_id from multiplayer.room_events
        where room_id=${roomId} and kind='room-access-ended'`
     expect(event?.correlation_id).toMatch(/^[0-9a-f-]{36}$/)
+  },
+  90_000,
+)
+
+dbTest(
+  'MP-63: o x-request-id da borda chega ao evento da sala e ao registro do serviço; fora da forma, não',
+  async () => {
+    const lines: { event: string; details?: Record<string, unknown> }[] = []
+    const harness = await startRooms({ log: (event, details) => lines.push({ event, details }) })
+    cleanups.push(() => harness.dispose())
+    const { roomId, generation, host } = await openAndPlay(harness)
+
+    // Quem hospeda encerra; a borda mandou o id dela (o mesmo do X-Request-Id da resposta).
+    const requestId = randomUUID()
+    const closed = await post(
+      harness,
+      `/v1/rooms/${roomId}/close`,
+      host.actor,
+      { generation },
+      { 'x-request-id': requestId },
+    )
+    expect(closed.status).toBe(200)
+    const [event] = await harness.rig.db.sql<{ correlation_id: string }[]>`
+      select correlation_id from multiplayer.room_events
+       where room_id=${roomId} and kind='room-host-closed'`
+    expect(event?.correlation_id).toBe(requestId)
+    // O registro do serviço feito no pedido leva o mesmo id.
+    expect(lines.some((line) => line.details?.requestId === requestId)).toBe(true)
+
+    // Um id fora da forma não entra em lugar nenhum (nem no registro, nem no evento).
+    const other = await openAndPlay(harness)
+    const again = await fetch(`${harness.endpoint}/v1/rooms/${other.roomId}/close`, {
+      method: 'POST',
+      headers: {
+        'content-type': 'application/json',
+        'x-internal-token': harness.internalToken,
+        'x-auth-user-id': other.host.actor.subjectId,
+        'x-auth-user-role': other.host.actor.role,
+        'x-auth-user-status': 'active',
+        'x-request-id': 'y'.repeat(129),
+      },
+      body: JSON.stringify({ generation: other.generation }),
+    })
+    expect(again.status).toBe(200)
+    expect(lines.some((line) => String(line.details?.requestId ?? '').startsWith('yyy'))).toBe(
+      false,
+    )
+    const [otherEvent] = await harness.rig.db.sql<{ correlation_id: string }[]>`
+      select correlation_id from multiplayer.room_events
+       where room_id=${other.roomId} and kind='room-host-closed'`
+    expect(otherEvent?.correlation_id).toMatch(/^[0-9a-f-]{36}$/)
   },
   90_000,
 )

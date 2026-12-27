@@ -630,6 +630,7 @@ const common: Record<string, string[]> = {
     // origem do `STUDIO_GALLERY_STORAGE_BASE_URL` do Members). Sem ela, a sala do projeto salvo
     // não abre.
     'MP_SAVED_PROJECT_STORAGE_BASE_URL',
+    'MP_SOCKET_TICKET_KEYS',
     // Mundo 3D na sala online (23/12/2026): a base do studio-runtime do ambiente, que monta o mapa
     // do mundo (o serviço nunca roda o código da criança), e o segredo PRÓPRIO da foto (o mesmo
     // valor do `MULTIPLAYER_WORLD_MAP_SECRET` do Worker; nunca o `STUDIO_PRO_RUNTIME_TOKEN`).
@@ -654,6 +655,11 @@ const common: Record<string, string[]> = {
     // réplica). Criar no painel na ativação, antes da variável de repositório.
     'MP_NODE_ADDRESS',
     'MP_NODE_REGISTRY_KEY',
+    // MP-59 (27/12/2026): os anéis com `kid` do bilhete do socket (o MESMO valor do
+    // `MULTIPLAYER_SOCKET_TICKET_KEYS` do api-gateway) e do anúncio dos nós. Opcionais: ausentes
+    // (ou `pendente`), vale só a chave de antes. Criar no painel depois de esta lista chegar à
+    // origin; o roteiro dos três passos está em `docs/operacao/multiplayer/rotacao-chaves.md`.
+    'MP_NODE_REGISTRY_KEYS',
     'MP_REDIS_URL',
     'NODE_ENV',
     'PORT',

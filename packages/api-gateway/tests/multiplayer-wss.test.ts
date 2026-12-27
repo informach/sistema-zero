@@ -1023,6 +1023,8 @@ describe('MP-20: configuração da borda do Multiplayer', () => {
       '/multiplayer/v1/rooms/:roomId/close',
       '/multiplayer/v1/rooms/:roomId/connect',
       '/multiplayer/v1/rooms/:roomId/invitations',
+      // MP-63: como a sala acabou (a tela de fim).
+      '/multiplayer/v1/rooms/:roomId/outcome',
       '/multiplayer/v1/rooms/:roomId/participants',
       '/multiplayer/v1/rooms/:roomId/participants/:profileId/kick',
       '/multiplayer/v1/rooms/:roomId/reports',
@@ -1079,6 +1081,8 @@ describe('MP-20: configuração da borda do Multiplayer', () => {
       '/multiplayer/v1/rooms/:roomId/participants',
       // MP-45: os lugares da sala, para quem tem lugar.
       '/multiplayer/v1/rooms/:roomId/roster',
+      // MP-63: como a sala acabou, para quem teve lugar.
+      '/multiplayer/v1/rooms/:roomId/outcome',
     ])
       expect(byPath.get(path)?.methods).toEqual(['GET'])
     for (const path of [
@@ -1127,6 +1131,8 @@ describe('MP-20: configuração da borda do Multiplayer', () => {
       ['POST', `/multiplayer/v1/admissions/${room}/cancel`],
       ['GET', `/multiplayer/v1/rooms/${room}/roster`],
       ['POST', `/multiplayer/v1/rooms/${room}/reports`],
+      // MP-63: como a sala acabou (a tela de fim).
+      ['GET', `/multiplayer/v1/rooms/${room}/outcome`],
     ]
     for (const [method, path] of allowed)
       expect({ path, method, ok: kidsMayAccess(student, path, method, room) }).toEqual({
@@ -1145,6 +1151,7 @@ describe('MP-20: configuração da borda do Multiplayer', () => {
       ['GET', `/multiplayer/v1/rooms/${room}/seats`],
       ['POST', `/multiplayer/v1/rooms/${room}/artifact`],
       ['POST', `/multiplayer/v1/rooms/${room}/roster`],
+      ['POST', `/multiplayer/v1/rooms/${room}/outcome`],
       ['GET', `/multiplayer/v1/admissions/${room}/cancel`],
       ['POST', `/multiplayer/v1/admissions/${room}`],
       // Verbo fora da lista, caminho ambíguo e rota que não existe.

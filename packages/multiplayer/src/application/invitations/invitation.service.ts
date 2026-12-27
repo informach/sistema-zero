@@ -19,6 +19,11 @@ import {
   type TrustedPlayLinks,
 } from '@sistemazero/core/multiplayer/invitation'
 import type { ProfileRevocation } from '@sistemazero/core/multiplayer/profile-revocation'
+import {
+  isRoomCloseReason,
+  type RoomOutcome,
+  roomOutcomeOf,
+} from '@sistemazero/core/multiplayer/room-close-reasons'
 import { schoolRoomAdmits } from '@sistemazero/core/multiplayer/school-rooms'
 import { and, asc, desc, eq, gt, inArray, isNull, lte, ne, or, sql } from 'drizzle-orm'
 import { z } from 'zod'
@@ -45,6 +50,7 @@ import {
   withRoomTransaction,
 } from '../../infrastructure/persistence/drizzle/transaction'
 import type { SchoolHostingPolicy } from '../../infrastructure/policy/school-hosting.policy'
+import { correlationId } from '../observability/request-context'
 
 const TEAM = new Set<string>(TEAM_ROLES)
 const MAX_OPEN_REPORTS_PER_ROOM = 3
@@ -451,6 +457,51 @@ export class InvitationService {
    * é da família da sala só o apelido público (do Members); sem apelido, o rótulo fica vazio e a
    * tela mostra o número do lugar. Sem lugar: o mesmo que uma sala que não existe.
    */
+  /**
+   * MP-63: como a sala acabou para quem teve lugar nela (a tela de fim do app Kids, da família e do
+   * convidado). Só o desfecho da lista do Core (`roomOutcomeOf`): nunca o motivo cru, quem fez nem
+   * quem é a outra família. Quem nunca teve lugar na sala ouve que ela não existe.
+   */
+  async outcome(actor: MultiplayerActor, rawRoomId: string): Promise<{ outcome: RoomOutcome }> {
+    const roomId = this.roomIdOf(rawRoomId)
+    const self = actor.subjectId.toLowerCase()
+    const [room] = await this.deps.db
+      .select({
+        status: rooms.status,
+        closeReason: rooms.closeReason,
+        authorProfileId: rooms.authorProfileId,
+      })
+      .from(rooms)
+      .where(eq(rooms.id, roomId))
+    if (!room) return refuse('INVITE_INVALID')
+    const [seat] = await this.deps.db
+      .select({ profileId: roomParticipants.profileId })
+      .from(roomParticipants)
+      .where(and(eq(roomParticipants.roomId, roomId), eq(roomParticipants.profileId, self)))
+      .limit(1)
+    if (!seat) return refuse('INVITE_INVALID')
+    if (room.status !== 'closed') return { outcome: 'open' }
+    // A guarda do banco garante o motivo na sala fechada; um motivo fora da lista vira `other`.
+    if (!isRoomCloseReason(room.closeReason)) return { outcome: 'other' }
+    let sameFamilyAsAuthor = room.authorProfileId === self
+    if (!sameFamilyAsAuthor) {
+      const [entry] = await this.deps.db
+        .select({ guardianVia: admissionRequests.guardianVia })
+        .from(admissionRequests)
+        .where(
+          and(
+            eq(admissionRequests.roomId, roomId),
+            eq(admissionRequests.profileId, self),
+            eq(admissionRequests.status, 'approved'),
+          ),
+        )
+        .orderBy(desc(admissionRequests.createdAt))
+        .limit(1)
+      sameFamilyAsAuthor = entry?.guardianVia === 'same_family'
+    }
+    return { outcome: roomOutcomeOf(room.closeReason, { sameFamilyAsAuthor }) }
+  }
+
   async roster(actor: MultiplayerActor, rawRoomId: string): Promise<RoomRosterView> {
     const roomId = this.roomIdOf(rawRoomId)
     const [room] = await this.deps.db.select().from(rooms).where(eq(rooms.id, roomId))
@@ -921,7 +972,7 @@ export class InvitationService {
         reporterProfileId: profileId,
         reason,
         status: 'open',
-        correlationId: randomUUID(),
+        correlationId: correlationId(),
         createdAt: now,
       })
       return { reported: true as const }

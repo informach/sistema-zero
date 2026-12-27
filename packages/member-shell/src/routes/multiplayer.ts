@@ -830,6 +830,21 @@ export function createMultiplayerRoutes(deps: MultiplayerRoutesDeps) {
         )
       },
     },
+    /**
+     * MP-63: como a sala acabou, para a tela de fim de quem teve lugar nela (a equipe encerrou, o
+     * responsável encerrou, a sala parou de funcionar…). Só o desfecho; o serviço decide.
+     */
+    outcome: {
+      async GET(_request: Request, context: RoomContext) {
+        const session = await deliverySession()
+        if (session instanceof Response) return session
+        const roomId = await roomOf(context)
+        if (!roomId) return invalid()
+        return passthrough(
+          await deps.gateway.gatewayFetch(room(roomId, 'outcome'), { method: 'GET' }),
+        )
+      },
+    },
     guardianAdmissions,
     guardianTrustedLinks,
     /**

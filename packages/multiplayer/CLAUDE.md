@@ -301,11 +301,28 @@ Serviço de salas das partidas (porta 3019). Visão geral e deploy no [README](R
   o erro do Colyseus só codifica número. O bilhete e a prova usam o relógio de parede (o da borda);
   o lugar segue o relógio da sala. Os testes da sala falando direto com o serviço assinam a prova
   como a borda (`gatewayProofHeaders` em `tests/helpers/rooms-app.ts`).
+- **Anéis com `kid` (MP-59).** O bilhete e a prova da borda saem do anel `MP_SOCKET_TICKET_KEYS`
+  (o MESMO valor do `MULTIPLAYER_SOCKET_TICKET_KEYS` da borda) e o anúncio dos nós do
+  `MP_NODE_REGISTRY_KEYS`, lidos por `@sistemazero/core/multiplayer/key-ring`: a primeira chave
+  assina, todas conferem, `legado` é a chave de antes (do `INTERNAL_API_TOKEN` / do
+  `MP_NODE_REGISTRY_KEY`, formato sem `kid`, os mesmos bytes). Variável ausente = só `legado`.
+  Formato do bilhete com `kid`: `kid.payload.assinatura`; da prova: `kid.assinatura`; anúncio `v: 2`
+  com `kid`. Girar é em três passos, cada um nos dois lados em qualquer ordem
+  (`docs/operacao/multiplayer/rotacao-chaves.md`); quem lê o `jti` do bilhete use `ticketClaims`
+  (`tests/helpers/rooms-app.ts`), não `split('.')[0]`.
+- **`x-request-id` (MP-63).** `application/observability/request-context.ts`: o `handle` da
+  composição corre o pedido com o id da borda (só a forma `^[A-Za-z0-9_.-]{1,128}$`); o `log` põe
+  `requestId`, o repasse entre os nós leva o cabeçalho e o `correlation_id` dos eventos gravados no
+  pedido é o id quando ele é UUID (`correlationId()`; nunca `randomUUID()` direto num evento). O id
+  vale até o pedido responder: o que ele deixou rodando não fala em nome dele.
 - **Motivo de encerramento (MP-63).** Todo fechamento é tipado por `RoomCloseReason`
   (`@sistemazero/core/multiplayer/room-close-reasons`): motivo novo entra na lista do Core e ganha
   linha no índice de `docs/operacao/multiplayer/incidentes.md` (o que a operação faz e o texto que
   a pessoa já vê), senão `tests/unit/runbooks.test.ts` reprova. O mesmo vale para código de erro,
   motivo de aviso, de recusa e código de fechamento do socket.
+  A tela de fim de quem teve lugar pergunta `GET /v1/rooms/:id/outcome` (`roomOutcomeOf` do Core:
+  `staff`, `your-guardian`, `closed`, `failed`, `open` ou `other`); motivo novo de falha entra no
+  conjunto `FAILURES` de `room-close-reasons.ts`, senão a criança não lê que a sala parou.
 - **Códigos de fechamento** moram em `@sistemazero/multiplayer-client/room-protocol` (41xx da sala,
   4429/4503 da borda): 4000-4010 são do Colyseus e o SDK reage a eles.
 

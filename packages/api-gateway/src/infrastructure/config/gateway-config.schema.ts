@@ -1,3 +1,4 @@
+import { isValidKeyRing } from '@sistemazero/core/multiplayer/key-ring'
 import { z } from 'zod'
 import {
   AUTH_STRATEGY_KINDS,
@@ -221,50 +222,62 @@ const exactOrigin = z.string().refine(
  * escolhe host, porta ou URL). A autorização é o bilhete curto assinado pelo serviço; a borda
  * repassa só a prova interna, nunca credencial ou identidade vinda de fora.
  */
-export const socketRouteConfigSchema = z.strictObject({
-  id: z.string().min(1),
-  kind: z.enum(SOCKET_ROUTE_KINDS),
-  pathPrefix: z.string().regex(/^(\/[a-z0-9-]+)+$/),
-  service: z.string(),
-  upstreamGroup: z.string().default('default'),
-  origins: z.array(exactOrigin).min(1),
-  /** O `INTERNAL_API_TOKEN` do serviço: assina o bilhete (serviço) e a prova (borda). */
-  internalToken: z.string().trim().min(16),
-  limits: z
-    .strictObject({
-      /** Teto de um quadro do cliente. Acima disso o Bun fecha com 1009. */
-      maxFrameBytes: z
-        .number()
-        .int()
-        .positive()
-        .max(64 * 1024)
-        .default(4 * 1024),
-      messagesPerSecond: z.number().int().positive().default(60),
-      messageBurst: z.number().int().positive().default(60),
-      upgradesPerMinutePerSubject: z.number().int().positive().default(30),
-      upgradesPerMinutePerIp: z.number().int().positive().default(120),
-      /** Sockets abertos da mesma pessoa nesta réplica (o atual e a troca de conexão). */
-      maxSocketsPerSubject: z.number().int().positive().default(2),
-      /** Fila de envio para o cliente (e para o processo dono) antes de fechar por lentidão. */
-      backpressureBytes: z
-        .number()
-        .int()
-        .positive()
-        .default(256 * 1024),
-      /** O que o cliente pode mandar antes de o processo dono aceitar o socket. */
-      pendingBytes: z
-        .number()
-        .int()
-        .positive()
-        .default(16 * 1024),
-      upstreamOpenTimeoutMs: z.number().int().positive().default(5_000),
-      /** Prazo do limitador (Redis): sem resposta nele, o upgrade é recusado (falha fechada). */
-      limiterTimeoutMs: z.number().int().positive().max(10_000).default(2_000),
-      /** Sem bytes nem pong por este tempo, o Bun fecha (com ping automático no meio). */
-      idleTimeoutSeconds: z.number().int().min(10).max(960).default(60),
-    })
-    .prefault({}),
-})
+export const socketRouteConfigSchema = z
+  .strictObject({
+    id: z.string().min(1),
+    kind: z.enum(SOCKET_ROUTE_KINDS),
+    pathPrefix: z.string().regex(/^(\/[a-z0-9-]+)+$/),
+    service: z.string(),
+    upstreamGroup: z.string().default('default'),
+    origins: z.array(exactOrigin).min(1),
+    /** O `INTERNAL_API_TOKEN` do serviço: as rotas internas e, sem anel, o bilhete e a prova. */
+    internalToken: z.string().trim().min(16),
+    /**
+     * MP-59: o anel do bilhete e da prova (`MULTIPLAYER_SOCKET_TICKET_KEYS`, o mesmo valor do
+     * `MP_SOCKET_TICKET_KEYS` do serviço): `kid:base64` ou `legado`, separados por vírgula; a
+     * primeira assina a prova e todas conferem. Ausente: só a chave de antes (do `internalToken`).
+     */
+    ticketKeys: z.string().trim().min(1).optional(),
+    limits: z
+      .strictObject({
+        /** Teto de um quadro do cliente. Acima disso o Bun fecha com 1009. */
+        maxFrameBytes: z
+          .number()
+          .int()
+          .positive()
+          .max(64 * 1024)
+          .default(4 * 1024),
+        messagesPerSecond: z.number().int().positive().default(60),
+        messageBurst: z.number().int().positive().default(60),
+        upgradesPerMinutePerSubject: z.number().int().positive().default(30),
+        upgradesPerMinutePerIp: z.number().int().positive().default(120),
+        /** Sockets abertos da mesma pessoa nesta réplica (o atual e a troca de conexão). */
+        maxSocketsPerSubject: z.number().int().positive().default(2),
+        /** Fila de envio para o cliente (e para o processo dono) antes de fechar por lentidão. */
+        backpressureBytes: z
+          .number()
+          .int()
+          .positive()
+          .default(256 * 1024),
+        /** O que o cliente pode mandar antes de o processo dono aceitar o socket. */
+        pendingBytes: z
+          .number()
+          .int()
+          .positive()
+          .default(16 * 1024),
+        upstreamOpenTimeoutMs: z.number().int().positive().default(5_000),
+        /** Prazo do limitador (Redis): sem resposta nele, o upgrade é recusado (falha fechada). */
+        limiterTimeoutMs: z.number().int().positive().max(10_000).default(2_000),
+        /** Sem bytes nem pong por este tempo, o Bun fecha (com ping automático no meio). */
+        idleTimeoutSeconds: z.number().int().min(10).max(960).default(60),
+      })
+      .prefault({}),
+  })
+  .refine((route) => !route.ticketKeys || isValidKeyRing(route.ticketKeys, route.internalToken), {
+    message:
+      'anel do bilhete inválido: kid:base64 (32 bytes ou mais) ou legado, separados por vírgula',
+    path: ['ticketKeys'],
+  })
 
 export const gatewayConfigSchema = z.object({
   defaultVersion: z.string().default('v1'),

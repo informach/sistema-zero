@@ -213,10 +213,15 @@ describe('a sessão do convidado (só a sala)', () => {
   })
 
   test('a lista das rotas é a mesma que a borda deixa o convidado alcançar', () => {
-    expect(GUEST_ROOM_PATHS.length).toBe(9)
+    expect(GUEST_ROOM_PATHS.length).toBe(10)
     expect(guestRoomUpstream('GET', ['salas', ROOM, 'jogo'])).toBe(
       `/multiplayer/v1/rooms/${ROOM}/artifact`,
     )
+    // MP-63: como a sala acabou, só por GET.
+    expect(guestRoomUpstream('GET', ['salas', ROOM, 'como-acabou'])).toBe(
+      `/multiplayer/v1/rooms/${ROOM}/outcome`,
+    )
+    expect(guestRoomUpstream('POST', ['salas', ROOM, 'como-acabou'])).toBeNull()
     expect(guestRoomUpstream('GET', ['salas', ROOM, 'pedidos'])).toBeNull()
   })
 })

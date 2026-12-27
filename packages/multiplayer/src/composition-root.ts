@@ -1,4 +1,5 @@
 import { randomUUID } from 'node:crypto'
+import { parseKeyRing } from '@sistemazero/core/multiplayer/key-ring'
 import { COMMITTED_KERNEL_HASH } from '@sistemazero/multiplayer-sim/committed-kernel'
 import { compileSavedMultiplayerProject } from '@sistemazero/studio/multiplayer-saved-project'
 import { createServerPythonParser } from '@sistemazero/studio/server-python-parser'
@@ -8,6 +9,13 @@ import { z } from 'zod'
 import { RequestBudgets } from './application/abuse/request-budgets'
 import { AdminRoomsService } from './application/admin/admin-rooms.service'
 import { InvitationService } from './application/invitations/invitation.service'
+import {
+  acceptRequestId,
+  REQUEST_ID_HEADER,
+  requestIdHeaders,
+  withRequestId,
+  withRequestIdField,
+} from './application/observability/request-context'
 import { type CapacityAlert, CapacityMonitor } from './application/operations/capacity-monitor'
 import {
   type ActiveCapacity,
@@ -230,7 +238,8 @@ async function peerRequest(
     timeoutMs?: number
   },
 ): Promise<Response> {
-  const headers: Record<string, string> = { [FORWARDED_HEADER]: '1' }
+  // MP-63: o id do pedido da borda segue para o outro nó (os registros dos dois se ligam por ele).
+  const headers: Record<string, string> = { [FORWARDED_HEADER]: '1', ...requestIdHeaders() }
   if (input.token) headers['x-internal-token'] = input.token
   for (const [name, value] of input.headers ?? [])
     if (name.toLowerCase().startsWith('x-auth-')) headers[name.toLowerCase()] = value
@@ -299,7 +308,8 @@ export function createApplication(
 ): MultiplayerApplication {
   // MP-55: todo registro do serviço sai redigido (sem segredo, bilhete, código, nome nem
   // contato); o MP-54 conta os bytes por cima.
-  const baseLog = redactingLog(overrides.log ?? (() => {}))
+  // MP-63: o registro feito durante um pedido leva o id que a borda deu a ele (`requestId`).
+  const baseLog = withRequestIdField(redactingLog(overrides.log ?? (() => {})))
   const client = postgres(env.MP_DATABASE_URL, {
     max: env.DATABASE_POOL_MAX,
     onnotice() {},
@@ -533,9 +543,11 @@ export function createApplication(
   const presence =
     overrides.presence ??
     (env.MP_REDIS_URL ? new RedisPresenceStore(env.MP_REDIS_URL, env.MP_REDIS_NAMESPACE) : null)
+  // MP-59: o anel dos anúncios (`MP_NODE_REGISTRY_KEYS`; sem ele, só o `MP_NODE_REGISTRY_KEY`).
+  const registryKeys = parseKeyRing(env.MP_NODE_REGISTRY_KEYS, env.MP_NODE_REGISTRY_KEY)
   const registry =
-    presence && env.MP_NODE_REGISTRY_KEY
-      ? new NodeRegistry({ store: presence, secret: env.MP_NODE_REGISTRY_KEY, allowLoopback })
+    presence && registryKeys
+      ? new NodeRegistry({ store: presence, keys: registryKeys, allowLoopback })
       : null
   const release = env.MP_RELEASE ?? env.RAILWAY_DEPLOYMENT_ID ?? 'local'
   // MP-59: o commit deste contêiner, para a verificação do deploy conferir o código que roda.
@@ -630,7 +642,11 @@ export function createApplication(
   }
   let roomsServer: Awaited<ReturnType<typeof createRoomsServer>> | undefined
   // MP-20: o bilhete curto de upgrade sai daqui; o socket só entra com ele e a prova da borda.
-  const admission = new SocketAdmission(env.INTERNAL_API_TOKEN)
+  // MP-59: o anel do bilhete e da prova (`MP_SOCKET_TICKET_KEYS`; sem ele, só a chave de antes,
+  // derivada do `INTERNAL_API_TOKEN`).
+  const admission = new SocketAdmission(
+    parseKeyRing(env.MP_SOCKET_TICKET_KEYS, env.INTERNAL_API_TOKEN),
+  )
   const people = overrides.people ?? playPeopleOf(env)
   // `revocations` vem logo abaixo: desfazer um vínculo de confiança manda reconferir os lugares.
   const invitations = new InvitationService({
@@ -924,8 +940,13 @@ export function createApplication(
         name: error instanceof Error ? error.name : 'unknown',
       }),
   }) /** As rotas da supervisão primeiro; o resto é o HTTP das salas. */
-  const handle = async (request: Request): Promise<Response> =>
-    (await supervision(request)) ?? (await school(request)) ?? roomsHttp(request)
+  // MP-63: o pedido inteiro corre com o `x-request-id` da borda (só a forma aceita; ver
+  // `application/observability/request-context.ts`).
+  const handle = (request: Request): Promise<Response> =>
+    withRequestId(
+      acceptRequestId(request.headers.get(REQUEST_ID_HEADER)),
+      async () => (await supervision(request)) ?? (await school(request)) ?? roomsHttp(request),
+    )
 
   /** O que este nó anuncia, relido a cada batida (capacidade livre reconstruída do que existe). */
   async function describe(state: NodeState): Promise<NodeAnnouncement> {

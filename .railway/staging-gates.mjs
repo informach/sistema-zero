@@ -40,9 +40,12 @@ export const STAGING_GATED_SERVICES = Object.freeze({
     env: 'MULTIPLAYER_SERVICE_ID',
     repositoryVariable: 'RAILWAY_MULTIPLAYER_SERVICE_ID',
     variables: Object.freeze({
+      // MP-59: `MULTIPLAYER_SOCKET_TICKET_KEYS`, o anel com `kid` do bilhete do socket (o mesmo
+      // valor do `MP_SOCKET_TICKET_KEYS` do serviço). Opcional: ausente, vale a chave de antes.
       'api-gateway': Object.freeze([
         'MULTIPLAYER_INTERNAL_TOKEN',
         'MULTIPLAYER_SOCKET_ORIGINS',
+        'MULTIPLAYER_SOCKET_TICKET_KEYS',
         'MULTIPLAYER_URL',
       ]),
       // Etapa 6.4: o endereço público da borda onde o navegador abre o socket da sala online do
