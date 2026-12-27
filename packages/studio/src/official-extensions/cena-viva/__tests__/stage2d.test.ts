@@ -75,6 +75,10 @@ describe('palco 2D da Cena Viva', () => {
     await wait(50)
     // O "começar" ganhou uma estrela: o placar acende uma das três.
     expect(byLabel('Placar: 1 de 3 estrelas')).not.toBeNull()
+    expect(reports.filter((info) => info.acao === 'placar')).toEqual([
+      { acao: 'placar', estrelas: 0 },
+      { acao: 'placar', estrelas: 1 },
+    ])
   })
 
   test('a fileira, o + e as cenas moram no Estúdio: o palco do jogo não tem botões de arrumar', () => {
