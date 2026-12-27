@@ -888,7 +888,10 @@ function falta(
       return errada < 0
         ? null
         : {
-            fala: 'Uma coluna não combina com as respostas. Conte de novo.',
+            fala:
+              (v[errada] ?? 0) > q.respostas.filter((r) => r === errada).length
+                ? 'Tem votos a mais na coluna destacada. Confira os cartões e use o menos.'
+                : 'Faltam votos na coluna destacada. Confira os cartões e use o mais.',
             marks: [`coluna-${errada}`],
           }
     }
@@ -1295,4 +1298,10 @@ const logica = defineExplorador(
   },
 )
 
-export { config as anoConfig, logica as anoLogica, play as anoPlay, solution as anoSolution }
+export {
+  config as anoConfig,
+  logica as anoLogica,
+  play as anoPlay,
+  quadro as anoQuadro,
+  solution as anoSolution,
+}

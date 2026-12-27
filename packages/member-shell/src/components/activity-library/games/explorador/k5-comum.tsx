@@ -228,3 +228,5 @@ export function PainelK5({
 /** O lugar da lacuna `i` (as alvos do teclado são `l0`, `l1`, …). */
 export const alvoDe = (i: number) => `l${i}`
 export const indiceDe = (alvo: string) => Number(alvo.slice(1))
+/** O número com o ponto do milhar (“1.125”), como a criança escreve e lê. */
+export const milhar = (n: number) => String(n).replace(/\B(?=(\d{3})+(?!\d))/g, '.')

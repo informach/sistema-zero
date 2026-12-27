@@ -555,13 +555,17 @@ for (const catalog of [false, true]) {
       f.course.origin = 'app_specific'
       f.course.destination = 'kids'
       if (!catalog) {
-        await expect(f.service().read(f.context, f.course)).rejects.toBeInstanceOf(AccessDeniedError)
+        await expect(f.service().read(f.context, f.course)).rejects.toBeInstanceOf(
+          AccessDeniedError,
+        )
         f.course.origin = 'shared_journey'
         f.course.destination = null
       } else {
         for (const destination of ['escola', 'familia'] as const) {
           const outside = { ...f.course, destination }
-          await expect(f.service().read(f.context, outside)).rejects.toBeInstanceOf(AccessDeniedError)
+          await expect(f.service().read(f.context, outside)).rejects.toBeInstanceOf(
+            AccessDeniedError,
+          )
           expect((await f.service().collection(f.context)).profileLicense?.(outside)).toBeNull()
         }
       }
@@ -590,7 +594,9 @@ for (const catalog of [false, true]) {
         { ...paid, grant: { ...grant, resource: { kind: 'journey', audience: 'adult' } } },
       ] satisfies GrantEvidence[]) {
         f.replace([invalid])
-        await expect(f.service().read(f.context, f.course)).rejects.toBeInstanceOf(AccessDeniedError)
+        await expect(f.service().read(f.context, f.course)).rejects.toBeInstanceOf(
+          AccessDeniedError,
+        )
         expect(Boolean((await f.service().collection(f.context)).profileLicense?.(f.course))).toBe(
           false,
         )

@@ -5181,28 +5181,28 @@
         {
           "key": "ideia",
           "titulo": "Da pergunta ao gráfico",
-          "fala": "[upbeat, welcoming voice] A Debinha quer saber qual suco a turma prefere e perguntou a cada pessoa. [curious] Como contar sem esquecer nem repetir ninguém? [short pause] [engaging, energetic, conversational voice] Conte cada resposta uma vez só: contou, marca. Cada cartão marcado vira um risquinho na tabela. [confident, clear, unhurried voice] Laranja, cinco. Uva, três. Limão, dois. [engaging, energetic, conversational voice] Agora o gráfico: uma coluna para cada suco, um quadradinho para cada resposta. [pleased, lively voice] A coluna mais alta é a da laranja: é o suco que mais aparece. Ele tem a maior frequência. A do limão é a mais baixa: tem a menor frequência. [engaging, energetic, conversational voice] É como arrumar brinquedos em pilhas: na pilha certa, dá para ver de longe qual tem mais. [upbeat, encouraging voice] Mostre nos dedos quantas pessoas escolheram uva. [short pause] Três pessoas escolheram uva.",
+          "fala": "[upbeat, welcoming voice] Oi! Qual é o seu suco preferido? A Debinha fez essa pergunta pra dez colegas. Cada um escolheu um sabor. E aqui estão as respostas. [curious] Como contar sem esquecer nem repetir ninguém? [short pause] [engaging, energetic, conversational voice] Conte cada resposta uma vez só. Olhe o primeiro cartão. Laranja! Marco o cartão e faço um risquinho na linha da laranja. No segundo, uva. Marco e faço um risquinho na linha da uva. Agora faço o mesmo com os outros cartões. Viu como cada risquinho fica na linha do seu sabor? [confident, clear, unhurried voice] Vamos contar os risquinhos? Laranja tem cinco. Uva tem três. E limão, dois. [engaging, energetic, conversational voice] Posso mostrar as mesmas respostas num gráfico. Cada sabor tem uma coluna. Para cada risquinho, ponho um quadradinho. Cinco pra laranja, três pra uva e dois pro limão. [pleased, lively voice] Qual suco ganhou? Olhe a coluna mais alta. Laranja! O número de vezes que um sabor aparece é a frequência. A laranja tem a maior frequência. E olha a coluna mais baixinha. O limão tem a menor frequência. [engaging, energetic, conversational voice] É como empilhar bloquinhos do mesmo tamanho, começando no chão. De longe dá pra ver qual pilha tem mais. [upbeat, encouraging voice] Mostre nos dedos quantas pessoas escolheram uva. [short pause] Três pessoas escolheram uva.",
           "naTela": [
             [
-              "A Debinha quer saber qual suco a turma prefere e perguntou a cada pessoa.",
+              "Oi!",
               "Debinha na praça com uma prancheta e dez cartões misturados, cada um com um suco: laranja, uva ou limão. Helena à esquerda"
             ],
             ["Como contar sem esquecer nem repetir ninguém?", "pausa de 3 s: nada se mexe"],
             [
-              "Conte cada resposta uma vez só: contou, marca.",
+              "Conte cada resposta uma vez só.",
               "um cartão ganha um visto e um risquinho aparece na linha do suco; depois outro"
             ],
-            ["Laranja, cinco.", "os três totais aparecem na tabela, um de cada vez"],
+            ["Vamos contar os risquinhos?", "os três totais aparecem na tabela, um de cada vez"],
             [
-              "Agora o gráfico: uma coluna para cada suco, um quadradinho para cada resposta.",
+              "Posso mostrar as mesmas respostas num gráfico.",
               "as três colunas crescem, quadradinho por quadradinho"
             ],
             [
-              "A coluna mais alta é a da laranja: é o suco que mais aparece.",
+              "Qual suco ganhou?",
               "a coluna da laranja acende, e depois a do limão; o título \"Suco preferido da turma\" aparece em cima"
             ],
             [
-              "É como arrumar brinquedos em pilhas: na pilha certa, dá para ver de longe qual tem mais.",
+              "É como empilhar bloquinhos do mesmo tamanho, começando no chão.",
               "desenho de 2 a 3 s: três pilhas de blocos de alturas diferentes"
             ],
             [
@@ -5214,40 +5214,46 @@
         {
           "key": "aplicar",
           "titulo": "O gráfico responde perguntas",
-          "fala": "[thoughtful] No gráfico, cada quadradinho é uma resposta. [upbeat, welcoming voice] O Dedé fez outra pesquisa na turma: como cada pessoa vai à escola. Seis vão a pé, quatro de ônibus e duas de bicicleta. [curious] Quantas pessoas vão a pé a mais do que de bicicleta? [short pause] [confident, clear, unhurried voice] Comparo as duas colunas. Até o dois elas empatam. A do a pé continua: três, quatro, cinco, seis. [pleased, lively voice] São quatro a mais. A pergunta pede a diferença, não a coluna inteira. [curious] E quantas pessoas responderam ao todo? [engaging, energetic, conversational voice] Boa, Zappy! Cada pessoa deu uma resposta. Junto as colunas: seis mais quatro mais dois, doze pessoas. E se a pergunta falar também da turma? Uso a tabela de dupla entrada: a linha diz o jeito de ir, e a coluna diz a turma. [confident, clear, unhurried voice] A pé e de manhã: sigo a linha, sigo a coluna, e elas se encontram no quatro. [upbeat, encouraging voice] Agora é a sua vez: conte as respostas da turma sobre a fruta preferida e monte o gráfico. [curious] Qual fruta você vai contar primeiro? [short pause] [upbeat, encouraging voice] Escolha uma fruta e conte cada cartão dela uma vez só.",
+          "fala": "[thoughtful] Lembra da pesquisa de sucos da Debinha? No gráfico, cada quadradinho é uma resposta. Hoje vamos comparar duas colunas. [upbeat, welcoming voice] O Dedé fez outra pesquisa na turma: como cada pessoa vai à escola. Seis vão a pé, quatro de ônibus e duas de bicicleta. [curious] Mais gente vai a pé do que de bicicleta. Mas quantas pessoas a mais? [short pause] [confident, clear, unhurried voice] Vou juntar as duas colunas, lado a lado. Um par aqui embaixo. Mais um par. E agora? Acabaram as bicicletas! Vamos contar só os quadradinhos que sobraram na coluna de quem vai a pé. Um, dois, três, quatro. [pleased, lively voice] Quatro pessoas a mais! A diferença entre seis e dois é quatro. [curious] E quantas pessoas responderam ao todo? [engaging, energetic, conversational voice] Boa, Zappy! Cada pessoa deu uma resposta. Junto as colunas: seis mais quatro mais dois, doze pessoas. E se o Dedé separar as respostas de quem estuda de manhã e de quem estuda à tarde? Olhe esta tabela de dupla entrada. A linha diz o jeito de ir, e a coluna diz a turma. [confident, clear, unhurried voice] Quantas pessoas da manhã vão a pé? Sigo a linha de quem vai a pé. Desço pela coluna da manhã. No encontro está o quatro. E mais duas à tarde. Somando, dá seis. Confere com o gráfico! [upbeat, encouraging voice] No jogo, a pergunta é sobre a fruta preferida. Cada cartão vale um voto. Veja como começar. Toque nesta maçã. Apareceu uma marquinha. Agora toque no mais da maçã. Subiu um quadradinho! Se contar duas vezes, use o menos pra corrigir. Lembre de marcar cada cartão e tocar uma vez no mais da fruta dele. Quando acabar, toque em Conferir e responda à pergunta. Na outra rodada, toque no número onde a linha e a coluna se encontram. A tabela tem números novos. Olhe com atenção. [curious] Qual fruta você vai contar primeiro? [short pause] [upbeat, encouraging voice] Escolha uma fruta e conte cada cartão dela uma vez só.",
           "naTela": [
             [
-              "No gráfico, cada quadradinho é uma resposta.",
+              "Lembra da pesquisa de sucos da Debinha?",
               "o desenho da ideia da parte 1, pequeno, ao lado da Helena"
             ],
             [
               "O Dedé fez outra pesquisa na turma: como cada pessoa vai à escola.",
               "Dedé à mesa com um gráfico pronto: a pé 6, ônibus 4, bicicleta 2. Helena à esquerda"
             ],
-            ["Quantas pessoas vão a pé a mais do que de bicicleta?", "pausa de 3 s: nada se mexe"],
             [
-              "Comparo as duas colunas.",
+              "Mais gente vai a pé do que de bicicleta. Mas quantas pessoas a mais?",
+              "pausa de 3 s: nada se mexe"
+            ],
+            [
+              "Vou juntar as duas colunas, lado a lado.",
               "as duas colunas lado a lado; os quatro quadradinhos que passam acendem na contagem"
             ],
-            ["São quatro a mais.", "o 4 aparece ao lado da parte que passou"],
+            ["Quatro pessoas a mais!", "o 4 aparece ao lado da parte que passou"],
             [
               "E quantas pessoas responderam ao todo?",
               "o Zappy aparece na ponta da mesa, longe do gráfico, e fala"
             ],
-            ["Boa, Zappy!", "as três colunas se empilham numa só, com o 12 ao lado"],
+            ["Boa, Zappy!", "o total se forma com as parcelas sobre as três colunas"],
             [
-              "E se a pergunta falar também da turma?",
+              "E se o Dedé separar as respostas de quem estuda de manhã e de quem estuda à tarde?",
               "uma tabela com três linhas (a pé, ônibus, bicicleta) e duas colunas (manhã, tarde): 4 e 2, 1 e 3, 1 e 1. Os nomes das linhas acendem; depois, os das colunas"
             ],
             [
-              "A pé e de manhã: sigo a linha, sigo a coluna, e elas se encontram no quatro.",
+              "Quantas pessoas da manhã vão a pé?",
               "a linha a pé e a coluna manhã acendem, e o 4 fica com um contorno"
             ],
             [
-              "Agora é a sua vez: conte as respostas da turma sobre a fruta preferida e monte o gráfico.",
-              "fusão para o palco do jogo da aula 31: os cartões misturados e as três colunas vazias"
+              "No jogo, a pergunta é sobre a fruta preferida.",
+              "fusão para o palco do jogo da aula 31: treze cartões, o primeiro visto e o mais da maçã. Mostrar a nova tabela sem a resposta"
             ],
-            ["Qual fruta você vai contar primeiro?", "pausa de 3 s: nenhum cartão marcado"]
+            [
+              "Qual fruta você vai contar primeiro?",
+              "pausa de 3 s: volta aos treze cartões sem marcas"
+            ]
           ]
         }
       ],
@@ -5288,29 +5294,23 @@
         {
           "key": "ideia",
           "titulo": "A pista que vem primeiro",
-          "fala": "[upbeat, welcoming voice] O Dedé escondeu um carrinho, uma bola e um pião em três caixas: vermelha, azul e verde. [engaging, energetic, conversational voice] Há duas pistas. Uma: a bola não está na caixa azul. Outra: o carrinho está na vermelha. [curious] Qual pista você usa primeiro? [short pause] [confident, clear, unhurried voice] A do carrinho. A pista que só deixa um lugar vem primeiro: carrinho na vermelha. [engaging, energetic, conversational voice] Agora a bola: a vermelha já tem dono, e a azul não pode. Sobra a verde. [pleased, lively voice] E o pião fica na azul. Cada pista tirou um lugar, até sobrar um só. [engaging, energetic, conversational voice] É como montar um quebra-cabeça: você começa pela peça que só cabe num lugar. [upbeat, encouraging voice] Aponte com o dedo a pista que veio primeiro. [short pause] A pista do carrinho já diz exatamente onde ele fica.",
+          "fala": "[upbeat, welcoming voice] Oi! Vamos brincar de detetive? O Dedé escondeu um carrinho, uma bola e um pião. Tem uma caixa vermelha, uma azul e uma verde. Cada caixa guarda um brinquedo só. [engaging, energetic, conversational voice] Há duas pistas. Uma: a bola não está na caixa azul. Outra: o carrinho está na vermelha. [curious] Qual pista você usa primeiro? [short pause] [confident, clear, unhurried voice] Eu começo pela do carrinho. A pista que só deixa um lugar vem primeiro. Veja a tabela. Aqui está o carrinho. Sigo até a caixa vermelha e marco um visto. Nas outras duas, um xis. O carrinho não pode estar em dois lugares. [engaging, energetic, conversational voice] Agora a bola. Na vermelha já tem um brinquedo. E lembra da outra pista? A bola não está na azul. Sobra a verde! [pleased, lively voice] Qual caixa ficou livre? A azul! É lá que está o pião. Vamos abrir pra conferir? Carrinho na vermelha, bola na verde e pião na azul. Cada pista tirou um lugar, até sobrar um só. [engaging, energetic, conversational voice] É como montar um quebra-cabeça: você começa pela peça que só cabe num lugar. [upbeat, encouraging voice] Aponte com o dedo a pista que já dizia o lugar de um brinquedo. [short pause] A pista do carrinho já diz exatamente onde ele fica.",
           "naTela": [
-            [
-              "O Dedé escondeu um carrinho, uma bola e um pião em três caixas: vermelha, azul e verde.",
-              "Dedé com lupa, no quarto, diante das três caixas fechadas. Helena à esquerda"
-            ],
+            ["Oi!", "Dedé com lupa, no quarto, diante das três caixas fechadas. Helena à esquerda"],
             ["Há duas pistas.", "dois cartões de pista aparecem, um de cada vez"],
             ["Qual pista você usa primeiro?", "pausa de 3 s: nada se mexe"],
             [
-              "A do carrinho.",
+              "Eu começo pela do carrinho.",
               "o cartão do carrinho acende; na tabela, a casa carrinho e vermelha ganha um visto, e o resto da linha e da coluna, um xis"
             ],
-            [
-              "Agora a bola: a vermelha já tem dono, e a azul não pode.",
-              "na linha da bola, duas casas ganham xis e a verde ganha um visto"
-            ],
-            ["E o pião fica na azul.", "as três caixas se abrem com os brinquedos dentro"],
+            ["Agora a bola.", "na linha da bola, duas casas ganham xis e a verde ganha um visto"],
+            ["Qual caixa ficou livre?", "as três caixas se abrem com os brinquedos dentro"],
             [
               "É como montar um quebra-cabeça: você começa pela peça que só cabe num lugar.",
               "desenho de 2 a 3 s: uma peça de canto entrando no quebra-cabeça"
             ],
             [
-              "Aponte com o dedo a pista que veio primeiro.",
+              "Aponte com o dedo a pista que já dizia o lugar de um brinquedo.",
               "pausa de 3 s: volta ao quarto; os dois cartões parados"
             ]
           ]
@@ -5318,10 +5318,10 @@
         {
           "key": "ideia-1",
           "titulo": "Par ou ímpar",
-          "fala": "[thoughtful] Uma boa pista tira lugares até sobrar um só. [upbeat, welcoming voice] A Debinha tem nove bonecos de papel e quer pôr todos em duplas para um desfile. [curious] Todos vão ter uma dupla? [short pause] [confident, clear, unhurried voice] Um par, dois pares, três, quatro. E sobrou um. [pleased, lively voice] Nove é ímpar: sobra um sozinho. Número par não deixa ninguém sozinho. [curious] E se chegar mais um boneco? [engaging, energetic, conversational voice] Boa, Zappy! O que estava sozinho ganha dupla: dez é par. Um a mais troca de ímpar para par. É como sapatos: em número par, cada pé tem o seu companheiro. [upbeat, encouraging voice] Junte os dedos de uma mão com os da outra: dez dedos, cinco pares. [short pause] Cinco pares e nenhum dedo sozinho.",
+          "fala": "[thoughtful] Lembra do mistério das caixas? Agora a nossa pista é o que sobra quando juntamos as coisas de duas em duas. [upbeat, welcoming voice] A Debinha tem nove bonecos de papel e quer pôr todos em duplas para um desfile. [curious] Todos vão ter uma dupla? [short pause] [confident, clear, unhurried voice] Vamos juntar dois de cada vez. Um par, dois pares, três pares, quatro pares. E sobrou um boneco! [pleased, lively voice] Nove é ímpar, porque sobrou um. Olhe só os oito que ficaram em duplas. Oito é par. Número par não deixa ninguém sozinho. [curious] E se chegar mais um boneco? [engaging, energetic, conversational voice] Boa, Zappy! O que estava sozinho ganha dupla: dez é par. Um a mais troca de ímpar para par. É como arrumar os sapatos. Temos três pares aqui. Se eu colocar só mais um sapato, vai ficar um sem par. [upbeat, encouraging voice] Abra as duas mãos. Agora encoste uma na outra, dedo com dedo. Quantos pares de dedos você formou? [short pause] Cinco pares e nenhum dedo sozinho.",
           "naTela": [
             [
-              "Uma boa pista tira lugares até sobrar um só.",
+              "Lembra do mistério das caixas?",
               "o desenho da ideia da parte 1, pequeno, ao lado da Helena"
             ],
             [
@@ -5330,11 +5330,11 @@
             ],
             ["Todos vão ter uma dupla?", "pausa de 3 s: nada se mexe"],
             [
-              "Um par, dois pares, três, quatro.",
+              "Vamos juntar dois de cada vez.",
               "os bonecos se juntam dois a dois; o nono fica sozinho"
             ],
             [
-              "Nove é ímpar: sobra um sozinho.",
+              "Nove é ímpar, porque sobrou um.",
               "o 9 aparece com o boneco sozinho aceso; ao lado, o 8, com quatro duplas"
             ],
             [
@@ -5343,19 +5343,19 @@
             ],
             ["Boa, Zappy!", "o décimo boneco forma o par que faltava"],
             [
-              "É como sapatos: em número par, cada pé tem o seu companheiro.",
+              "É como arrumar os sapatos.",
               "desenho de 2 a 3 s: três pares de sapatos e um pé sozinho"
             ],
             [
-              "Junte os dedos de uma mão com os da outra: dez dedos, cinco pares.",
-              "pausa de 3 s: volta à praça; as duplas paradas"
+              "Abra as duas mãos. Agora encoste uma na outra, dedo com dedo. Quantos pares de dedos você formou?",
+              "pausa de 3 s: volta à praça. Debinha encosta as palmas e mantém o contato durante a pausa"
             ]
           ]
         },
         {
           "key": "aplicar",
           "titulo": "Quem fala a verdade",
-          "fala": "[thoughtful] Pistas, pares e agora frases: em tudo, a gente testa e tira o que não combina. [upbeat, welcoming voice] O Dedé escondeu um botão num destes três potes, e a Debinha vai achar. Só uma das placas é verdadeira. [engaging, energetic, conversational voice] Amarelo: o botão está aqui. Azul: o botão não está aqui. Roxo: o botão não está no amarelo. [curious] Em qual pote está o botão? [short pause] [confident, clear, unhurried voice] Eu testo um pote de cada vez. Botão no amarelo: a placa amarela e a azul são verdadeiras. São duas, não pode. Botão no roxo: a azul e a roxa são verdadeiras. São duas de novo, não pode. [pleased, lively voice] Botão no azul: só a placa roxa é verdadeira. Combinou! O botão está no azul. [engaging, energetic, conversational voice] Para saber quem fala a verdade, suponha um caso, confira todas as frases e veja se combina. [upbeat, encouraging voice] Agora é a sua vez, com duas pistas e três bichos: gato, cachorro e peixe. O bicho da Debinha mora na água, e o do Dedé não é o gato. [curious] Qual pista você usa primeiro? [short pause] [upbeat, encouraging voice] Comece pela pista que deixa uma única possibilidade.",
+          "fala": "[thoughtful] Pistas, pares e agora frases: em tudo, a gente testa e tira o que não combina. [upbeat, welcoming voice] O Dedé escondeu um botão num destes três potes, e a Debinha vai achar. Só uma das placas é verdadeira. [engaging, energetic, conversational voice] Amarelo: o botão está aqui. Azul: o botão não está aqui. Roxo: o botão não está no amarelo. [curious] Em qual pote está o botão? [short pause] [confident, clear, unhurried voice] Vamos testar um pote de cada vez. Imagine o botão no amarelo. A placa amarela acerta. Ele está aqui. A azul também acerta, porque ele não está no azul. Já são duas verdades! Precisamos de uma só. E se o botão estiver no roxo? A amarela erra. A azul acerta e a roxa também. São duas verdades de novo. [pleased, lively voice] Falta testar o azul. Se o botão está no azul, a amarela erra. A azul diz que ele não está aqui, então também erra. A roxa acerta, porque ele não está no amarelo. Uma verdade só! Vamos abrir? Achamos o botão no azul! [engaging, energetic, conversational voice] Para saber quem fala a verdade, suponha um caso, confira todas as frases e veja se combina. [upbeat, encouraging voice] No jogo, a Debinha, o Dedé e o Júlio têm um bicho cada um. São duas pistas. O bicho da Debinha mora na água. O do Dedé não é o gato. Toque num nome. Depois toque no bicho que combina com a pessoa. Quando todos tiverem um bicho, toque em Conferir. [engaging, energetic, conversational voice] Depois vêm as meias. Toque em Formar par. Viu como duas meias ficam juntas? Continue até não dar mais e confira se sobrou alguma. No quadro, escolha uma figura aqui embaixo. Toque numa casa vazia. Em cada linha e em cada coluna, a mesma figura só pode aparecer uma vez. Comece onde só falta uma. No último desafio, leia as placas das caixas. Só uma diz a verdade. Teste uma caixa de cada vez, como fizemos com os potes. Vamos voltar às pistas dos bichos? [curious] Qual pista você usa primeiro? [short pause] [upbeat, encouraging voice] Comece pela pista que deixa uma única possibilidade.",
           "naTela": [
             [
               "Pistas, pares e agora frases: em tudo, a gente testa e tira o que não combina.",
@@ -5371,15 +5371,15 @@
             ],
             ["Em qual pote está o botão?", "pausa de 3 s: nada se mexe"],
             [
-              "Eu testo um pote de cada vez.",
+              "Vamos testar um pote de cada vez.",
               "o botão aparece, transparente, no pote amarelo; as placas amarela e azul ganham um visto, a roxa um xis, e o teste sai da tabela"
             ],
             [
-              "Botão no roxo: a azul e a roxa são verdadeiras.",
+              "E se o botão estiver no roxo?",
               "o botão transparente passa ao pote roxo; as placas azul e roxa ganham um visto, a amarela um xis, e o teste sai da tabela"
             ],
             [
-              "Botão no azul: só a placa roxa é verdadeira.",
+              "Falta testar o azul.",
               "o botão transparente passa ao pote azul; só a placa roxa ganha um visto; o pote se abre com o botão dentro"
             ],
             [
@@ -5387,8 +5387,17 @@
               "a tabela com os três testes, parada"
             ],
             [
-              "Agora é a sua vez, com duas pistas e três bichos: gato, cachorro e peixe.",
-              "fusão para o palco do jogo da aula 32: a Debinha, o Dedé e o Júlio de um lado e os três bichos do outro"
+              "No jogo, a Debinha, o Dedé e o Júlio têm um bicho cada um.",
+              "fusão para o palco do jogo da aula 32: as pistas, os nomes e os três bichos. Indicar o nome, a região dos bichos e Conferir"
+            ],
+            ["Depois vêm as meias.", "apenas o primeiro par se forma"],
+            [
+              "No quadro, escolha uma figura aqui embaixo.",
+              "sinalizar a escolha de figura e o quadro vazio sem completar a solução"
+            ],
+            [
+              "No último desafio, leia as placas das caixas.",
+              "as caixas da atividade e o retorno às pistas"
             ],
             ["Qual pista você usa primeiro?", "pausa de 3 s: ninguém sai do lugar"]
           ]

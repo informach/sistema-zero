@@ -1,0 +1,1007 @@
+{
+  "versao": 1,
+  "cenario": "clube-sala",
+  "esperaViva": true,
+  "atores": [
+    {
+      "id": "helena",
+      "x": 229,
+      "y": 147,
+      "escala": 1.14
+    },
+    {
+      "id": "debinha-crianca",
+      "x": 1660,
+      "y": 203,
+      "escala": 1.08,
+      "de": "a debinha fez"
+    }
+  ],
+  "pecas": [
+    {
+      "arte": "clube-detetive-sucos-suco-0",
+      "id": "suco-0",
+      "x": 472,
+      "y": 337,
+      "escala": 2.16,
+      "de": "a debinha fez",
+      "ate": "e aqui estão",
+      "pulsar": ["cada um escolheu"]
+    },
+    {
+      "arte": "clube-detetive-sucos-suco-1",
+      "id": "suco-1",
+      "x": 822,
+      "y": 337,
+      "escala": 2.16,
+      "de": "a debinha fez",
+      "ate": "e aqui estão",
+      "pulsar": ["cada um escolheu"]
+    },
+    {
+      "arte": "clube-detetive-sucos-suco-2",
+      "id": "suco-2",
+      "x": 1172,
+      "y": 337,
+      "escala": 2.16,
+      "de": "a debinha fez",
+      "ate": "e aqui estão",
+      "pulsar": ["cada um escolheu"]
+    },
+    {
+      "arte": "clube-detetive-sucos-cartao-0",
+      "id": "voto-0",
+      "x": 506,
+      "y": 350,
+      "escala": 1.16,
+      "de": "e aqui estão",
+      "ate": "posso mostrar",
+      "mover": [
+        {
+          "em": "conte cada resposta",
+          "x": 435,
+          "y": 182,
+          "duracao": 0.76,
+          "arco": 0
+        }
+      ]
+    },
+    {
+      "arte": "clube-detetive-sucos-cartao-1",
+      "id": "voto-1",
+      "x": 692,
+      "y": 350,
+      "escala": 1.16,
+      "de": "e aqui estão",
+      "ate": "posso mostrar",
+      "mover": [
+        {
+          "em": "conte cada resposta",
+          "x": 583,
+          "y": 182,
+          "duracao": 0.76,
+          "arco": 0
+        }
+      ]
+    },
+    {
+      "arte": "clube-detetive-sucos-cartao-2",
+      "id": "voto-2",
+      "x": 878,
+      "y": 350,
+      "escala": 1.16,
+      "de": "e aqui estão",
+      "ate": "posso mostrar",
+      "mover": [
+        {
+          "em": "conte cada resposta",
+          "x": 435,
+          "y": 326,
+          "duracao": 0.76,
+          "arco": 0
+        }
+      ]
+    },
+    {
+      "arte": "clube-detetive-sucos-cartao-1",
+      "id": "voto-3",
+      "x": 1064,
+      "y": 350,
+      "escala": 1.16,
+      "de": "e aqui estão",
+      "ate": "posso mostrar",
+      "mover": [
+        {
+          "em": "conte cada resposta",
+          "x": 583,
+          "y": 326,
+          "duracao": 0.76,
+          "arco": 0
+        }
+      ]
+    },
+    {
+      "arte": "clube-detetive-sucos-cartao-0",
+      "id": "voto-4",
+      "x": 1250,
+      "y": 350,
+      "escala": 1.16,
+      "de": "e aqui estão",
+      "ate": "posso mostrar",
+      "mover": [
+        {
+          "em": "conte cada resposta",
+          "x": 435,
+          "y": 470,
+          "duracao": 0.76,
+          "arco": 0
+        }
+      ]
+    },
+    {
+      "arte": "clube-detetive-sucos-cartao-0",
+      "id": "voto-5",
+      "x": 506,
+      "y": 537,
+      "escala": 1.16,
+      "de": "e aqui estão",
+      "ate": "posso mostrar",
+      "mover": [
+        {
+          "em": "conte cada resposta",
+          "x": 583,
+          "y": 470,
+          "duracao": 0.76,
+          "arco": 0
+        }
+      ]
+    },
+    {
+      "arte": "clube-detetive-sucos-cartao-2",
+      "id": "voto-6",
+      "x": 692,
+      "y": 537,
+      "escala": 1.16,
+      "de": "e aqui estão",
+      "ate": "posso mostrar",
+      "mover": [
+        {
+          "em": "conte cada resposta",
+          "x": 435,
+          "y": 614,
+          "duracao": 0.76,
+          "arco": 0
+        }
+      ]
+    },
+    {
+      "arte": "clube-detetive-sucos-cartao-0",
+      "id": "voto-7",
+      "x": 878,
+      "y": 537,
+      "escala": 1.16,
+      "de": "e aqui estão",
+      "ate": "posso mostrar",
+      "mover": [
+        {
+          "em": "conte cada resposta",
+          "x": 583,
+          "y": 614,
+          "duracao": 0.76,
+          "arco": 0
+        }
+      ]
+    },
+    {
+      "arte": "clube-detetive-sucos-cartao-1",
+      "id": "voto-8",
+      "x": 1064,
+      "y": 537,
+      "escala": 1.16,
+      "de": "e aqui estão",
+      "ate": "posso mostrar",
+      "mover": [
+        {
+          "em": "conte cada resposta",
+          "x": 435,
+          "y": 758,
+          "duracao": 0.76,
+          "arco": 0
+        }
+      ]
+    },
+    {
+      "arte": "clube-detetive-sucos-cartao-0",
+      "id": "voto-9",
+      "x": 1250,
+      "y": 537,
+      "escala": 1.16,
+      "de": "e aqui estão",
+      "ate": "posso mostrar",
+      "mover": [
+        {
+          "em": "conte cada resposta",
+          "x": 583,
+          "y": 758,
+          "duracao": 0.76,
+          "arco": 0
+        }
+      ]
+    },
+    {
+      "arte": "clube-detetive-sucos-tabela",
+      "id": "tabela",
+      "x": 760,
+      "y": 274,
+      "escala": 1,
+      "de": "conte cada resposta",
+      "ate": "posso mostrar"
+    },
+    {
+      "arte": "clube-detetive-sucos-visto",
+      "id": "marcado-0",
+      "x": 530,
+      "y": 167,
+      "escala": 0.84,
+      "de": "marco o cartão",
+      "ate": "posso mostrar",
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-sucos-risco",
+      "id": "votou-0",
+      "x": 1075,
+      "y": 402,
+      "escala": 1,
+      "de": "faço um risquinho na linha da laranja",
+      "ate": "posso mostrar",
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-sucos-visto",
+      "id": "marcado-1",
+      "x": 678,
+      "y": 167,
+      "escala": 0.84,
+      "de": "marco e faço",
+      "ate": "posso mostrar",
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-sucos-risco",
+      "id": "votou-1",
+      "x": 1075,
+      "y": 533,
+      "escala": 1,
+      "de": "faço um risquinho na linha da uva",
+      "ate": "posso mostrar",
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-sucos-visto",
+      "id": "marcado-2",
+      "x": 530,
+      "y": 311,
+      "escala": 0.84,
+      "de": {
+        "fala": "agora faço",
+        "offset": 0.0,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": "posso mostrar",
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-sucos-risco",
+      "id": "votou-2",
+      "x": 1075,
+      "y": 664,
+      "escala": 1,
+      "de": {
+        "fala": "agora faço",
+        "offset": 0.22,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": "posso mostrar",
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-sucos-visto",
+      "id": "marcado-3",
+      "x": 678,
+      "y": 311,
+      "escala": 0.84,
+      "de": {
+        "fala": "agora faço",
+        "offset": 0.48,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": "posso mostrar",
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-sucos-risco",
+      "id": "votou-3",
+      "x": 1129,
+      "y": 533,
+      "escala": 1,
+      "de": {
+        "fala": "agora faço",
+        "offset": 0.7,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": "posso mostrar",
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-sucos-visto",
+      "id": "marcado-4",
+      "x": 530,
+      "y": 455,
+      "escala": 0.84,
+      "de": {
+        "fala": "agora faço",
+        "offset": 0.96,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": "posso mostrar",
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-sucos-risco",
+      "id": "votou-4",
+      "x": 1129,
+      "y": 402,
+      "escala": 1,
+      "de": {
+        "fala": "agora faço",
+        "offset": 1.18,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": "posso mostrar",
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-sucos-visto",
+      "id": "marcado-5",
+      "x": 678,
+      "y": 455,
+      "escala": 0.84,
+      "de": {
+        "fala": "agora faço",
+        "offset": 1.44,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": "posso mostrar",
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-sucos-risco",
+      "id": "votou-5",
+      "x": 1183,
+      "y": 402,
+      "escala": 1,
+      "de": {
+        "fala": "agora faço",
+        "offset": 1.66,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": "posso mostrar",
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-sucos-visto",
+      "id": "marcado-6",
+      "x": 530,
+      "y": 599,
+      "escala": 0.84,
+      "de": {
+        "fala": "agora faço",
+        "offset": 1.92,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": "posso mostrar",
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-sucos-risco",
+      "id": "votou-6",
+      "x": 1129,
+      "y": 664,
+      "escala": 1,
+      "de": {
+        "fala": "agora faço",
+        "offset": 2.14,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": "posso mostrar",
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-sucos-visto",
+      "id": "marcado-7",
+      "x": 678,
+      "y": 599,
+      "escala": 0.84,
+      "de": {
+        "fala": "agora faço",
+        "offset": 2.4,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": "posso mostrar",
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-sucos-risco",
+      "id": "votou-7",
+      "x": 1237,
+      "y": 402,
+      "escala": 1,
+      "de": {
+        "fala": "agora faço",
+        "offset": 2.62,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": "posso mostrar",
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-sucos-visto",
+      "id": "marcado-8",
+      "x": 530,
+      "y": 743,
+      "escala": 0.84,
+      "de": {
+        "fala": "agora faço",
+        "offset": 2.88,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": "posso mostrar",
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-sucos-risco",
+      "id": "votou-8",
+      "x": 1183,
+      "y": 533,
+      "escala": 1,
+      "de": {
+        "fala": "agora faço",
+        "offset": 3.1,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": "posso mostrar",
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-sucos-visto",
+      "id": "marcado-9",
+      "x": 678,
+      "y": 743,
+      "escala": 0.84,
+      "de": {
+        "fala": "agora faço",
+        "offset": 3.36,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": "posso mostrar",
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-sucos-risco",
+      "id": "votou-9",
+      "x": 1291,
+      "y": 402,
+      "escala": 1,
+      "de": {
+        "fala": "agora faço",
+        "offset": 3.58,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": "posso mostrar",
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-sucos-soma-0",
+      "id": "soma-0",
+      "x": 1354,
+      "y": 388,
+      "escala": 1,
+      "de": "laranja tem cinco",
+      "ate": "posso mostrar"
+    },
+    {
+      "arte": "clube-detetive-sucos-soma-1",
+      "id": "soma-1",
+      "x": 1354,
+      "y": 519,
+      "escala": 1,
+      "de": "uva tem três",
+      "ate": "posso mostrar"
+    },
+    {
+      "arte": "clube-detetive-sucos-soma-2",
+      "id": "soma-2",
+      "x": 1354,
+      "y": 650,
+      "escala": 1,
+      "de": "e limão dois",
+      "ate": "posso mostrar"
+    },
+    {
+      "arte": "clube-detetive-sucos-grafico",
+      "id": "preferido",
+      "x": 520,
+      "y": 156,
+      "escala": 1,
+      "de": "posso mostrar",
+      "ate": "é como empilhar"
+    },
+    {
+      "arte": "clube-detetive-sucos-bloco-0",
+      "id": "suco-votos-0-0",
+      "x": 640,
+      "y": 592,
+      "escala": 1,
+      "de": {
+        "fala": "cinco pra laranja",
+        "offset": 0.0,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": "é como empilhar",
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-sucos-bloco-0",
+      "id": "suco-votos-0-1",
+      "x": 640,
+      "y": 532,
+      "escala": 1,
+      "de": {
+        "fala": "cinco pra laranja",
+        "offset": 0.23,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": "é como empilhar",
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-sucos-bloco-0",
+      "id": "suco-votos-0-2",
+      "x": 640,
+      "y": 472,
+      "escala": 1,
+      "de": {
+        "fala": "cinco pra laranja",
+        "offset": 0.46,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": "é como empilhar",
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-sucos-bloco-0",
+      "id": "suco-votos-0-3",
+      "x": 640,
+      "y": 412,
+      "escala": 1,
+      "de": {
+        "fala": "cinco pra laranja",
+        "offset": 0.6900000000000001,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": "é como empilhar",
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-sucos-bloco-0",
+      "id": "suco-votos-0-4",
+      "x": 640,
+      "y": 352,
+      "escala": 1,
+      "de": {
+        "fala": "cinco pra laranja",
+        "offset": 0.92,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": "é como empilhar",
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-sucos-bloco-1",
+      "id": "suco-votos-1-0",
+      "x": 895,
+      "y": 592,
+      "escala": 1,
+      "de": {
+        "fala": "três pra uva",
+        "offset": 0.0,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": "é como empilhar",
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-sucos-bloco-1",
+      "id": "suco-votos-1-1",
+      "x": 895,
+      "y": 532,
+      "escala": 1,
+      "de": {
+        "fala": "três pra uva",
+        "offset": 0.23,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": "é como empilhar",
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-sucos-bloco-1",
+      "id": "suco-votos-1-2",
+      "x": 895,
+      "y": 472,
+      "escala": 1,
+      "de": {
+        "fala": "três pra uva",
+        "offset": 0.46,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": "é como empilhar",
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-sucos-bloco-2",
+      "id": "suco-votos-2-0",
+      "x": 1150,
+      "y": 592,
+      "escala": 1,
+      "de": {
+        "fala": "dois pro limão",
+        "offset": 0.0,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": "é como empilhar",
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-sucos-bloco-2",
+      "id": "suco-votos-2-1",
+      "x": 1150,
+      "y": 532,
+      "escala": 1,
+      "de": {
+        "fala": "dois pro limão",
+        "offset": 0.23,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": "é como empilhar",
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-sucos-campea",
+      "id": "campea",
+      "x": 625,
+      "y": 339,
+      "escala": 1,
+      "de": "olhe a coluna",
+      "ate": "e olha a coluna"
+    },
+    {
+      "arte": "clube-detetive-sucos-menos",
+      "id": "menos",
+      "x": 1135,
+      "y": 520,
+      "escala": 1,
+      "de": "e olha a coluna",
+      "ate": "é como empilhar"
+    },
+    {
+      "arte": "clube-detetive-sucos-pilha-0",
+      "id": "pilha-0",
+      "x": 540,
+      "y": 220,
+      "escala": 1,
+      "de": "é como empilhar",
+      "ate": "mostre nos dedos"
+    },
+    {
+      "arte": "clube-detetive-sucos-pilha-1",
+      "id": "pilha-1",
+      "x": 850,
+      "y": 220,
+      "escala": 1,
+      "de": "é como empilhar",
+      "ate": "mostre nos dedos"
+    },
+    {
+      "arte": "clube-detetive-sucos-pilha-2",
+      "id": "pilha-2",
+      "x": 1160,
+      "y": 220,
+      "escala": 1,
+      "de": "é como empilhar",
+      "ate": "mostre nos dedos"
+    },
+    {
+      "arte": "clube-detetive-sucos-grafico",
+      "id": "volta",
+      "x": 520,
+      "y": 156,
+      "escala": 1,
+      "de": "mostre nos dedos"
+    },
+    {
+      "arte": "clube-detetive-sucos-bloco-0",
+      "id": "respostas-0-0",
+      "x": 640,
+      "y": 592,
+      "escala": 1,
+      "de": "mostre nos dedos",
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-sucos-bloco-0",
+      "id": "respostas-0-1",
+      "x": 640,
+      "y": 532,
+      "escala": 1,
+      "de": "mostre nos dedos",
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-sucos-bloco-0",
+      "id": "respostas-0-2",
+      "x": 640,
+      "y": 472,
+      "escala": 1,
+      "de": "mostre nos dedos",
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-sucos-bloco-0",
+      "id": "respostas-0-3",
+      "x": 640,
+      "y": 412,
+      "escala": 1,
+      "de": "mostre nos dedos",
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-sucos-bloco-0",
+      "id": "respostas-0-4",
+      "x": 640,
+      "y": 352,
+      "escala": 1,
+      "de": "mostre nos dedos",
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-sucos-bloco-1",
+      "id": "respostas-1-0",
+      "x": 895,
+      "y": 592,
+      "escala": 1,
+      "de": "mostre nos dedos",
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-sucos-bloco-1",
+      "id": "respostas-1-1",
+      "x": 895,
+      "y": 532,
+      "escala": 1,
+      "de": "mostre nos dedos",
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-sucos-bloco-1",
+      "id": "respostas-1-2",
+      "x": 895,
+      "y": 472,
+      "escala": 1,
+      "de": "mostre nos dedos",
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-sucos-bloco-2",
+      "id": "respostas-2-0",
+      "x": 1150,
+      "y": 592,
+      "escala": 1,
+      "de": "mostre nos dedos",
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-sucos-bloco-2",
+      "id": "respostas-2-1",
+      "x": 1150,
+      "y": 532,
+      "escala": 1,
+      "de": "mostre nos dedos",
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-sucos-uva",
+      "id": "uva",
+      "x": 880,
+      "y": 459,
+      "escala": 1,
+      "de": "três pessoas"
+    }
+  ],
+  "camera": [
+    {
+      "alvo": "helena",
+      "plano": "medio-da-professora",
+      "zoom": 2.22,
+      "centroX": 951,
+      "centroY": 307,
+      "entradaS": 0,
+      "saidaS": 0,
+      "ate": "a debinha fez",
+      "compor": [
+        {
+          "ids": ["helena"],
+          "dx": 722,
+          "dy": -66,
+          "escala": 1
+        }
+      ]
+    },
+    {
+      "alvo": "tabela",
+      "plano": "detalhe",
+      "zoom": 1.17,
+      "centroX": 960,
+      "centroY": 532,
+      "entradaS": 0,
+      "saidaS": 0,
+      "de": "conte cada resposta",
+      "ate": "posso mostrar",
+      "compor": [
+        {
+          "ids": ["helena", "debinha-crianca"],
+          "ocultar": true,
+          "firme": true
+        }
+      ]
+    },
+    {
+      "alvo": "preferido",
+      "plano": "detalhe",
+      "zoom": 1.32,
+      "centroX": 960,
+      "centroY": 509,
+      "entradaS": 0,
+      "saidaS": 0,
+      "de": "posso mostrar",
+      "ate": "qual suco ganhou",
+      "compor": [
+        {
+          "ids": ["helena", "debinha-crianca"],
+          "ocultar": true,
+          "firme": true
+        }
+      ]
+    }
+  ],
+  "gestos": [
+    {
+      "ator": "helena",
+      "em": "como contar",
+      "pose": "escuta",
+      "segundos": 5.61,
+      "junto": true
+    },
+    {
+      "ator": "debinha-crianca",
+      "em": "como contar",
+      "pose": "pensar",
+      "segundos": 5.6,
+      "junto": true
+    },
+    {
+      "ator": "helena",
+      "em": "a laranja tem",
+      "pose": "apresentar",
+      "segundos": 2.3,
+      "alvo": "campea"
+    },
+    {
+      "ator": "helena",
+      "em": "mostre nos dedos",
+      "pose": "escuta",
+      "segundos": 5.83,
+      "junto": true
+    },
+    {
+      "ator": "debinha-crianca",
+      "em": {
+        "fala": "quantas pessoas escolheram",
+        "offset": 0.62,
+        "vez": 1,
+        "fim": false
+      },
+      "pose": "mostrar-tres",
+      "segundos": 4.81,
+      "junto": true
+    }
+  ],
+  "situacoes": [
+    {
+      "acao": "Escolher uma resposta.",
+      "ilustracao": "voto-0"
+    },
+    {
+      "acao": "Marcar o primeiro cartão.",
+      "ilustracao": "marcado-0"
+    },
+    {
+      "acao": "Transferir o voto para a linha certa.",
+      "ilustracao": "votou-0"
+    },
+    {
+      "acao": "Contar risquinhos.",
+      "ilustracao": "soma-1"
+    },
+    {
+      "acao": "Subir um quadradinho por voto.",
+      "ilustracao": "preferido"
+    },
+    {
+      "acao": "Comparar as frequências.",
+      "ilustracao": "campea"
+    },
+    {
+      "acao": "Comparar pilhas de blocos.",
+      "ilustracao": "pilha-2"
+    },
+    {
+      "acao": "Mostrar três dedos com a Debinha.",
+      "ilustracao": "volta"
+    }
+  ],
+  "dialogos": [],
+  "som": {
+    "ambiente": "jardim",
+    "volume": 0.38,
+    "efeitos": [
+      {
+        "em": "faço um risquinho na linha da laranja",
+        "efeito": "madeira",
+        "volume": 0.14
+      },
+      {
+        "em": "faço um risquinho na linha da uva",
+        "efeito": "madeira",
+        "volume": 0.14
+      }
+    ]
+  }
+}

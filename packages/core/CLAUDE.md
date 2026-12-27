@@ -25,6 +25,19 @@ MP-31, recibo `docs/qa/multiplayer/MP-31-TROCA-DE-MOTOR-20261226.md`:
   regras fica no Estúdio (`assertMultiplayerRecord`), que tem o validador das regras.
 - Mudar este arquivo muda o perfil de validação do studio-runtime (regenerar).
 
+## O conteúdo do ano do Construtor: `aula_con_ano` e as 45 aulas (27/12/2026)
+
+- **`AULAS_CONSTRUTOR_ANO`** (`activity-games/aulas-construtor-ano`) é o Faça você das 45 aulas de Matemática do
+  Construtor. `AULAS_CONSTRUTOR` (as 25 de antes) fica como está: os testes e os geradores das outras faixas leem de lá,
+  e as aulas novas reaproveitam momentos dela por `momentoDeAntes`.
+- **`aula_con_ano`** é uma mecânica só, com um quadro por material (`explorador/con-ano-schemas.ts`), e a regra de cada
+  quadro mora em `con-ano-regras.ts` (`regraDoCon`: começo, o que está fora, o que falta e a jogada certa). A jogada é
+  sempre uma lista de números. Número com vírgula anda inteiro (6,45 é 645); dinheiro, em centavos.
+- **As etapas** (`etapasDoCon`) são as do plano à vista: `antes` (a estimativa), `quadro`, `registro` (as lacunas do
+  painel) e `cartas` (a pergunta do fim). Quem abre cada uma é a conferência, pelas marcas (`MARCAS_DE_ETAPA`).
+- Quadro novo: esquema, regra e desenho (member-shell), mais um caso no
+  `member-shell/tests/fixtures/aula-con-ano-dom.fixture.tsx`, que joga as rodadas só com toques.
+
 ## As bibliotecas e os simulados depois da revisão (25/12/2026)
 
 - **O nome que a criança lê** ("A Ilha dos Bichinhos") sai de `activity-library/learner-names.ts`
