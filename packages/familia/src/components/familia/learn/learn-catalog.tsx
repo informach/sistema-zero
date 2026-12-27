@@ -68,10 +68,12 @@ export function LearnCatalog({ data }: { data: AprenderData }) {
     [savedIds, data.courses],
   )
   const busca = q.trim()
-  const linhas = useMemo(() => {
-    const visiveis = filtrarPorAcesso(data.courses, acesso, salvos)
-    return applyCatalogSort(filtrarPorBusca(visiveis, busca), ordem)
-  }, [data.courses, acesso, salvos, busca, ordem])
+  // A digitação só filtra a lista já ordenada. A ordem dos resultados não depende do termo.
+  const ordenados = useMemo(
+    () => applyCatalogSort(filtrarPorAcesso(data.courses, acesso, salvos), ordem),
+    [data.courses, acesso, salvos, ordem],
+  )
+  const linhas = useMemo(() => filtrarPorBusca(ordenados, busca), [ordenados, busca])
   const vazio = data.catalogo === 'ok' && data.paraResponsaveis === 'ok' && !data.courses.length
 
   return (
