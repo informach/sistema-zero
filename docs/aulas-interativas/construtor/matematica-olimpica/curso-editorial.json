@@ -167,7 +167,7 @@
             "topic": "decimal"
           },
           "segundoExemplo": {
-            "pergunta": "Lia tem 4 pacotes com 10 figurinhas e mais 3 figurinhas soltas. Quantas figurinhas ela tem?",
+            "pergunta": "Debinha tem 4 pacotes com 10 figurinhas e mais 3 figurinhas soltas. Quantas figurinhas ela tem?",
             "resolucao": "4 dezenas e 3 unidades: 43.",
             "origem": "acervo-local:contar-e-comparar-1:contar-e-comparar-1-1"
           },
@@ -225,7 +225,7 @@
           "explicacao": "O dobro é duas vezes a quantidade: o dobro de 6 é 12. A metade é dividir em duas partes iguais: a metade de 10 é 5. Grupos iguais podem ser contados de 2 em 2, de 5 em 5 ou de 10 em 10.",
           "exemplo": {
             "pergunta": "Forme o maior número de três algarismos usando uma vez cada um: 0, 3, 4.",
-            "resolucao": "A maior ordem recebe 4, depois 3; zero fica na unidade.",
+            "resolucao": "A maior ordem recebe 4, depois 3; zero fica na unidade. Resposta: 430.",
             "origem": "autoral-novo",
             "topic": "decimal"
           },
@@ -1233,7 +1233,7 @@
           },
           "segundoExemplo": {
             "pergunta": "O gato é mais pesado que o coelho. O coelho é mais pesado que o hamster. Qual é o mais leve dos três?",
-            "resolucao": "Gato > coelho > hamster.",
+            "resolucao": "Gato > coelho > hamster. Resposta: O hamster.",
             "origem": "acervo-local:balancas-3:balancas-3-1"
           },
           "referenciaLocal": "packages/core/src/missao-saber/snapshot/teaching/balancas.json#balancas-3",
@@ -1491,7 +1491,7 @@
           },
           "segundoExemplo": {
             "pergunta": "Uma folha é dobrada ao meio uma vez. Quantas camadas de papel ficam sobrepostas?",
-            "resolucao": "Uma dobra ao meio junta duas metades.",
+            "resolucao": "Uma dobra ao meio junta duas metades. Resposta: 2.",
             "origem": "acervo-local:composicao-de-figuras-3:composicao-de-figuras-3-1"
           },
           "referenciaLocal": "packages/core/src/missao-saber/snapshot/teaching/composicao-de-figuras.json#composicao-de-figuras-3",
@@ -1533,7 +1533,7 @@
           },
           "segundoExemplo": {
             "pergunta": "Uma peça em forma de L é girada meia volta. O que muda?",
-            "resolucao": "Girar não acrescenta nem tira nada da peça: a quantidade de quadradinhos e o contorno continuam iguais.",
+            "resolucao": "Girar não acrescenta nem tira nada da peça: a quantidade de quadradinhos e o contorno continuam iguais. Resposta: Só a posição da peça.",
             "origem": "acervo-local:composicao-de-figuras-5:composicao-de-figuras-5-1"
           },
           "referenciaLocal": "packages/core/src/missao-saber/snapshot/teaching/composicao-de-figuras.json#composicao-de-figuras-5",
@@ -1698,13 +1698,13 @@
           "explicacao": "Na reflexão, cada ponto e sua imagem ficam em lados opostos do eixo, à mesma distância. A figura pode mudar de orientação sem mudar de tamanho.",
           "exemplo": {
             "pergunta": "Uma seta aponta para cima. Quantos quartos de volta no mesmo sentido a trazem à direção inicial?",
-            "resolucao": "Quatro quartos de volta completam uma volta.",
+            "resolucao": "Quatro quartos de volta completam uma volta. Resposta: 4.",
             "origem": "autoral-novo",
             "topic": "transformacoes"
           },
           "segundoExemplo": {
             "pergunta": "Quantos eixos de simetria tem um quadrado?",
-            "resolucao": "Há dois eixos pelas metades dos lados opostos e dois pelas diagonais.",
+            "resolucao": "Há dois eixos pelas metades dos lados opostos e dois pelas diagonais. Resposta: 4.",
             "origem": "acervo-local:simetria-1:simetria-1-3"
           },
           "referenciaLocal": "packages/core/src/missao-saber/snapshot/teaching/simetria.json#simetria-1",
@@ -1719,7 +1719,7 @@
           "explicacao": "Uma translação desloca todos os pontos da mesma maneira. Uma rotação gira ao redor de um centro. Uma reflexão inverte a orientação em relação ao eixo. Todas preservam distâncias.",
           "exemplo": {
             "pergunta": "Uma seta aponta para cima. Quantos quartos de volta no mesmo sentido a trazem à direção inicial?",
-            "resolucao": "Quatro quartos de volta completam uma volta.",
+            "resolucao": "Quatro quartos de volta completam uma volta. Resposta: 4.",
             "origem": "autoral-novo",
             "topic": "transformacoes"
           },
@@ -1746,7 +1746,7 @@
           },
           "segundoExemplo": {
             "pergunta": "Uma seta aponta para cima e gira 90° no sentido horário. Para onde passa a apontar?",
-            "resolucao": "Acompanhar quartos de volta evita confundir o sentido e a amplitude da rotação.",
+            "resolucao": "Acompanhar quartos de volta evita confundir o sentido e a amplitude da rotação. Resposta: direita.",
             "origem": "acervo-local:simetria-3:simetria-3-3"
           },
           "referenciaLocal": "packages/core/src/missao-saber/snapshot/teaching/simetria.json#simetria-3",
@@ -1767,7 +1767,7 @@
           },
           "segundoExemplo": {
             "pergunta": "Uma seta aponta para cima e gira 180° no sentido horário. Para onde passa a apontar?",
-            "resolucao": "Acompanhar quartos de volta evita confundir o sentido e a amplitude da rotação.",
+            "resolucao": "Acompanhar quartos de volta evita confundir o sentido e a amplitude da rotação. Resposta: baixo.",
             "origem": "acervo-local:simetria-4:simetria-4-3"
           },
           "referenciaLocal": "packages/core/src/missao-saber/snapshot/teaching/simetria.json#simetria-4",
@@ -1987,7 +1987,7 @@
           },
           "segundoExemplo": {
             "pergunta": "Uma horta retangular mede 6 m por 4 m. Quantos metros de cerca contornam a horta?",
-            "resolucao": "O perímetro soma os quatro lados: duas larguras e duas alturas.",
+            "resolucao": "O perímetro soma os quatro lados: duas larguras e duas alturas. Resposta: 20.",
             "origem": "acervo-local:medidas-3:medidas-3-1"
           },
           "referenciaLocal": "packages/core/src/missao-saber/snapshot/teaching/medidas.json#medidas-3",
@@ -2008,7 +2008,7 @@
           },
           "segundoExemplo": {
             "pergunta": "Uma horta retangular mede 9 m por 7 m. Quantos metros de cerca contornam a horta?",
-            "resolucao": "O perímetro soma os quatro lados: duas larguras e duas alturas.",
+            "resolucao": "O perímetro soma os quatro lados: duas larguras e duas alturas. Resposta: 32.",
             "origem": "acervo-local:medidas-4:medidas-4-1"
           },
           "referenciaLocal": "packages/core/src/missao-saber/snapshot/teaching/medidas.json#medidas-4",
@@ -2234,7 +2234,7 @@
           },
           "segundoExemplo": {
             "pergunta": "Há 3 opções de entrada e 4 oficinas. Escolhendo uma entrada e uma oficina, quantas combinações existem?",
-            "resolucao": "Para cada escolha da primeira etapa, todas as opções da segunda continuam possíveis.",
+            "resolucao": "Para cada escolha da primeira etapa, todas as opções da segunda continuam possíveis. Resposta: 12.",
             "origem": "acervo-local:contagem-3:contagem-3-1"
           },
           "referenciaLocal": "packages/core/src/missao-saber/snapshot/teaching/contagem.json#contagem-3",
@@ -2255,7 +2255,7 @@
           },
           "segundoExemplo": {
             "pergunta": "Há 4 opções de entrada e 5 oficinas. Escolhendo uma entrada e uma oficina, quantas combinações existem?",
-            "resolucao": "Para cada escolha da primeira etapa, todas as opções da segunda continuam possíveis.",
+            "resolucao": "Para cada escolha da primeira etapa, todas as opções da segunda continuam possíveis. Resposta: 20.",
             "origem": "acervo-local:contagem-4:contagem-4-1"
           },
           "referenciaLocal": "packages/core/src/missao-saber/snapshot/teaching/contagem.json#contagem-4",
@@ -2276,7 +2276,7 @@
           },
           "segundoExemplo": {
             "pergunta": "Há 5 opções de entrada e 6 oficinas. Escolhendo uma entrada e uma oficina, quantas combinações existem?",
-            "resolucao": "Para cada escolha da primeira etapa, todas as opções da segunda continuam possíveis.",
+            "resolucao": "Para cada escolha da primeira etapa, todas as opções da segunda continuam possíveis. Resposta: 30.",
             "origem": "acervo-local:contagem-5:contagem-5-1"
           },
           "referenciaLocal": "packages/core/src/missao-saber/snapshot/teaching/contagem.json#contagem-5",
@@ -2517,7 +2517,7 @@
           },
           "segundoExemplo": {
             "pergunta": "Num labirinto, na primeira bifurcação a esquerda leva a um beco e a direita segue. Na segunda bifurcação, a esquerda leva à saída. Qual sequência de escolhas sai do labirinto?",
-            "resolucao": "Primeiro direita (a esquerda é beco), depois esquerda (é a saída).",
+            "resolucao": "Primeiro direita (a esquerda é beco), depois esquerda (é a saída). Resposta: Direita, depois esquerda.",
             "origem": "acervo-local:caminhos-4:caminhos-4-1"
           },
           "referenciaLocal": "packages/core/src/missao-saber/snapshot/teaching/caminhos.json#caminhos-4",
@@ -2538,7 +2538,7 @@
           },
           "segundoExemplo": {
             "pergunta": "Dois caminhos até a escola: o A tem 600 metros e leva 10 minutos; o B tem 500 metros, mas tem um semáforo que faz levar 12 minutos. Qual é o mais rápido?",
-            "resolucao": "Mais curto não é o mesmo que mais rápido: 10 < 12.",
+            "resolucao": "Mais curto não é o mesmo que mais rápido: 10 < 12. Resposta: O A, com 10 minutos.",
             "origem": "acervo-local:caminhos-5:caminhos-5-1"
           },
           "referenciaLocal": "packages/core/src/missao-saber/snapshot/teaching/caminhos.json#caminhos-5",
@@ -2740,7 +2740,7 @@
           "explicacao": "Um gráfico de barras mostra a tabela em desenho: cada barra é uma linha da tabela e a altura é o valor. Barras mais altas significam mais; a diferença de altura é a diferença de valor.",
           "exemplo": {
             "pergunta": "As medidas são 2, 4 e 9. Qual é a mediana?",
-            "resolucao": "Os valores estão em ordem; a mediana é o central.",
+            "resolucao": "Os valores estão em ordem; a mediana é o central. Resposta: 4.",
             "origem": "autoral-novo",
             "topic": "dados"
           },
@@ -2757,7 +2757,7 @@
           "explicacao": "Quando falta um número na tabela, os totais ajudam: o que falta é o total menos o que já está lá. Uma tabela com regra (como preço por quantidade) se completa seguindo a regra.",
           "exemplo": {
             "pergunta": "As medidas são 3, 5 e 10. Qual é a mediana?",
-            "resolucao": "Os valores estão em ordem; a mediana é o central.",
+            "resolucao": "Os valores estão em ordem; a mediana é o central. Resposta: 5.",
             "origem": "autoral-novo",
             "topic": "dados"
           },
@@ -2778,13 +2778,13 @@
           "explicacao": "Algumas perguntas precisam de mais de um número da tabela: comparar dois totais, achar quem cresceu mais, decidir se uma frase está certa. Ler a pergunta com calma diz quais números buscar.",
           "exemplo": {
             "pergunta": "As medidas são 4, 6 e 11. Qual é a mediana?",
-            "resolucao": "Os valores estão em ordem; a mediana é o central.",
+            "resolucao": "Os valores estão em ordem; a mediana é o central. Resposta: 6.",
             "origem": "autoral-novo",
             "topic": "dados"
           },
           "segundoExemplo": {
-            "pergunta": "Tabela de altura em centímetros: Ana 128 no ano passado e 135 este ano; Beto 131 e 136. Quem cresceu mais?",
-            "resolucao": "Ana: 135 − 128 = 7. Beto: 136 − 131 = 5.",
+            "pergunta": "Tabela de altura em centímetros: Debinha 128 no ano passado e 135 este ano; Dedé 131 e 136. Quem cresceu mais?",
+            "resolucao": "Debinha: 135 − 128 = 7. Dedé: 136 − 131 = 5. Resposta: Debinha, 7 centímetros contra 5.",
             "origem": "acervo-local:tabelas-5:tabelas-5-1"
           },
           "referenciaLocal": "packages/core/src/missao-saber/snapshot/teaching/tabelas.json#tabelas-5",
@@ -2950,7 +2950,7 @@
           },
           "segundoExemplo": {
             "pergunta": "Todos os quadrados de uma caixa são azuis. Encontramos uma peça quadrada dessa caixa. O que sabemos?",
-            "resolucao": "A regra vale para cada quadrado. Ela não afirma que só quadrados podem ser azuis nem que há uma única peça.",
+            "resolucao": "A regra vale para cada quadrado. Ela não afirma que só quadrados podem ser azuis nem que há uma única peça. Resposta: Ela é azul.",
             "origem": "acervo-local:logica-1:logica-1-1"
           },
           "referenciaLocal": "packages/core/src/missao-saber/snapshot/teaching/logica.json#logica-1",
@@ -2992,7 +2992,7 @@
           },
           "segundoExemplo": {
             "pergunta": "Qual é a negação lógica de “Todos os robôs acenderam”?",
-            "resolucao": "Para negar uma afirmação universal, basta afirmar a existência de pelo menos um contraexemplo.",
+            "resolucao": "Para negar uma afirmação universal, basta afirmar a existência de pelo menos um contraexemplo. Resposta: Pelo menos um robô não acendeu.",
             "origem": "acervo-local:logica-3:logica-3-1"
           },
           "referenciaLocal": "packages/core/src/missao-saber/snapshot/teaching/logica.json#logica-3",
@@ -3013,7 +3013,7 @@
           },
           "segundoExemplo": {
             "pergunta": "Qual é a negação lógica de “Todos os times pontuaram”?",
-            "resolucao": "Para negar uma afirmação universal, basta afirmar a existência de pelo menos um contraexemplo.",
+            "resolucao": "Para negar uma afirmação universal, basta afirmar a existência de pelo menos um contraexemplo. Resposta: Pelo menos um time não pontuou.",
             "origem": "acervo-local:logica-4:logica-4-1"
           },
           "referenciaLocal": "packages/core/src/missao-saber/snapshot/teaching/logica.json#logica-4",
@@ -3034,7 +3034,7 @@
           },
           "segundoExemplo": {
             "pergunta": "Qual é a negação lógica de “Todos os vasos têm etiqueta”?",
-            "resolucao": "Para negar uma afirmação universal, basta afirmar a existência de pelo menos um contraexemplo.",
+            "resolucao": "Para negar uma afirmação universal, basta afirmar a existência de pelo menos um contraexemplo. Resposta: Pelo menos um vaso não tem etiqueta.",
             "origem": "acervo-local:logica-5:logica-5-1"
           },
           "referenciaLocal": "packages/core/src/missao-saber/snapshot/teaching/logica.json#logica-5",
@@ -3442,7 +3442,7 @@
           "explicacao": "Uma razão compara duas quantidades pela divisão. Antes de calcular, pergunte: o que está sendo comparado com o quê?",
           "exemplo": {
             "pergunta": "Para cada 5 peças claras há 3 escuras. Se há 10 claras, quantas escuras mantêm a razão?",
-            "resolucao": "Dobrar uma quantidade exige dobrar a outra para conservar a razão.",
+            "resolucao": "Dobrar uma quantidade exige dobrar a outra para conservar a razão. Resposta: 6.",
             "origem": "autoral-novo",
             "topic": "proporcao"
           },
@@ -3463,7 +3463,7 @@
           "explicacao": "Duas grandezas são diretamente proporcionais quando dobrar uma dobra a outra. A taxa unitária, quanto vale uma unidade, resolve quase tudo.",
           "exemplo": {
             "pergunta": "Para cada 6 peças claras há 4 escuras. Se há 12 claras, quantas escuras mantêm a razão?",
-            "resolucao": "Dobrar uma quantidade exige dobrar a outra para conservar a razão.",
+            "resolucao": "Dobrar uma quantidade exige dobrar a outra para conservar a razão. Resposta: 8.",
             "origem": "autoral-novo",
             "topic": "proporcao"
           },
@@ -3532,7 +3532,7 @@
           },
           "segundoExemplo": {
             "pergunta": "R$ 350 serão divididos entre duas pessoas na razão 2 : 5. Quanto recebe quem tem a parte maior?",
-            "resolucao": "São 7 partes; 350 ÷ 7 = 50; a parte maior tem 5 × 50 = 250.",
+            "resolucao": "São 7 partes; 350 ÷ 7 = 50; a parte maior tem 5 × 50 = 250. Resposta: R$ 250.",
             "origem": "acervo-local:proporcao-5:proporcao-5-1"
           },
           "referenciaLocal": "packages/core/src/missao-saber/snapshot/teaching/proporcao.json#proporcao-5",
@@ -3706,13 +3706,13 @@
           "explicacao": "Se há mais objetos que grupos, algum grupo recebe pelo menos dois. Para provar o mínimo, construa primeiro uma distribuição que ainda evita o resultado e acrescente um objeto.",
           "exemplo": {
             "pergunta": "Você distribui 6 peças em 5 caixas. Qual é a menor quantidade que alguma caixa certamente terá, ou mais?",
-            "resolucao": "Se cada caixa tivesse no máximo uma, só caberiam 5 peças.",
+            "resolucao": "Se cada caixa tivesse no máximo uma, só caberiam 5 peças. Resposta: 2.",
             "origem": "autoral-novo",
             "topic": "gavetas"
           },
           "segundoExemplo": {
             "pergunta": "Cinco marcadores são guardados em quatro caixas. Qual afirmação é garantida?",
-            "resolucao": "Se cada caixa tivesse no máximo um, caberiam só quatro marcadores. O quinto força uma repetição.",
+            "resolucao": "Se cada caixa tivesse no máximo um, caberiam só quatro marcadores. O quinto força uma repetição. Resposta: Uma caixa tem pelo menos dois.",
             "origem": "acervo-local:gavetas-1:gavetas-1-1"
           },
           "referenciaLocal": "packages/core/src/missao-saber/snapshot/teaching/gavetas.json#gavetas-1",
@@ -3727,13 +3727,13 @@
           "explicacao": "Os grupos nem sempre vêm prontos. Pares de soma fixa, restos de divisão ou intervalos podem funcionar como caixas. Justifique tanto a garantia quanto o exemplo que mostra que menos não basta.",
           "exemplo": {
             "pergunta": "Você distribui 7 peças em 6 caixas. Qual é a menor quantidade que alguma caixa certamente terá, ou mais?",
-            "resolucao": "Se cada caixa tivesse no máximo uma, só caberiam 6 peças.",
+            "resolucao": "Se cada caixa tivesse no máximo uma, só caberiam 6 peças. Resposta: 2.",
             "origem": "autoral-novo",
             "topic": "gavetas"
           },
           "segundoExemplo": {
             "pergunta": "Cartões de 1 a 8 formam quatro pares cuja soma é 9. Qual é o menor número de cartões distintos suficiente para garantir um par de soma 9?",
-            "resolucao": "Os pares são (1,8), (2,7), (3,6), (4,5). Quatro escolhas podem pegar só um de cada par; cinco forçam um par completo.",
+            "resolucao": "Os pares são (1,8), (2,7), (3,6), (4,5). Quatro escolhas podem pegar só um de cada par; cinco forçam um par completo. Resposta: 5.",
             "origem": "acervo-local:gavetas-2:gavetas-2-1"
           },
           "referenciaLocal": "packages/core/src/missao-saber/snapshot/teaching/gavetas.json#gavetas-2",
@@ -3748,13 +3748,13 @@
           "explicacao": "A repetição fica garantida quando há mais objetos do que categorias disponíveis.",
           "exemplo": {
             "pergunta": "Qual é a menor quantidade de peças que garante pelo menos quatro numa mesma caixa, usando 2 caixas?",
-            "resolucao": "Sem quatro, cabem no máximo três por caixa: 6; mais uma garante quatro.",
+            "resolucao": "Sem quatro, cabem no máximo três por caixa: 6; mais uma garante quatro. Resposta: 7.",
             "origem": "autoral-novo",
             "topic": "gavetas"
           },
           "segundoExemplo": {
             "pergunta": "13 cartões são distribuídos em 12 caixas. Qual é o menor valor possível para a quantidade de cartões na caixa mais cheia?",
-            "resolucao": "Dividimos e arredondamos para cima: alguma caixa atinge pelo menos o teto da média.",
+            "resolucao": "Dividimos e arredondamos para cima: alguma caixa atinge pelo menos o teto da média. Resposta: 2.",
             "origem": "acervo-local:gavetas-3:gavetas-3-1"
           },
           "referenciaLocal": "packages/core/src/missao-saber/snapshot/teaching/gavetas.json#gavetas-3",
@@ -3769,13 +3769,13 @@
           "explicacao": "Para provar o mínimo, monte a distribuição que adia a repetição pelo maior tempo possível.",
           "exemplo": {
             "pergunta": "Qual é a menor quantidade de peças que garante pelo menos quatro numa mesma caixa, usando 3 caixas?",
-            "resolucao": "Sem quatro, cabem no máximo três por caixa: 9; mais uma garante quatro.",
+            "resolucao": "Sem quatro, cabem no máximo três por caixa: 9; mais uma garante quatro. Resposta: 10.",
             "origem": "autoral-novo",
             "topic": "gavetas"
           },
           "segundoExemplo": {
             "pergunta": "25 cartões são distribuídos em 8 caixas. Qual é o menor valor possível para a quantidade de cartões na caixa mais cheia?",
-            "resolucao": "Dividimos e arredondamos para cima: alguma caixa atinge pelo menos o teto da média.",
+            "resolucao": "Dividimos e arredondamos para cima: alguma caixa atinge pelo menos o teto da média. Resposta: 4.",
             "origem": "acervo-local:gavetas-4:gavetas-4-1"
           },
           "referenciaLocal": "packages/core/src/missao-saber/snapshot/teaching/gavetas.json#gavetas-4",
@@ -3790,13 +3790,13 @@
           "explicacao": "O teto da média fornece uma garantia; um exemplo extremo mostra por que um número menor não basta.",
           "exemplo": {
             "pergunta": "Qual é a menor quantidade de peças que garante pelo menos quatro numa mesma caixa, usando 4 caixas?",
-            "resolucao": "Sem quatro, cabem no máximo três por caixa: 12; mais uma garante quatro.",
+            "resolucao": "Sem quatro, cabem no máximo três por caixa: 12; mais uma garante quatro. Resposta: 13.",
             "origem": "autoral-novo",
             "topic": "gavetas"
           },
           "segundoExemplo": {
             "pergunta": "37 cartões são distribuídos em 9 caixas. Qual é o menor valor possível para a quantidade de cartões na caixa mais cheia?",
-            "resolucao": "Dividimos e arredondamos para cima: alguma caixa atinge pelo menos o teto da média.",
+            "resolucao": "Dividimos e arredondamos para cima: alguma caixa atinge pelo menos o teto da média. Resposta: 5.",
             "origem": "acervo-local:gavetas-5:gavetas-5-1"
           },
           "referenciaLocal": "packages/core/src/missao-saber/snapshot/teaching/gavetas.json#gavetas-5",

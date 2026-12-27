@@ -100,7 +100,8 @@ def make_course(band):
                 # Exemplos autorais novos evitam depender de figuras ausentes na gravação.
                 topic=SKILL_TOPIC[k][(ix-1)%len(SKILL_TOPIC[k])]
                 ex=problem(topic,0 if band=='explorador' or ix<=2 else 2 if ix==5 and band in ['inventor','arquiteto','visionario','realizador'] else 1,ix+7)
-                example=dict(pergunta=ex['prompt'],resolucao=com_resposta(ex['solution'],ex['answer']),origem='autoral-novo',topic=topic)
+                # O Explorador fica como está enquanto as aulas dele passam pela revisão (dezembro de 2026).
+                example=dict(pergunta=ex['prompt'],resolucao=ex['solution'] if band=='explorador' else com_resposta(ex['solution'],ex['answer']),origem='autoral-novo',topic=topic)
                 intro=source['introduction'] if band!='explorador' else ['Eu vou mostrar uma maneira de começar.','Agora vamos conferir uma relação.','Olhe o que a pergunta pede.','Compare este novo caso.','Você pode mostrar como pensou.'][ix-1]
                 text=intro+' '+('Observe um exemplo. ')+example['pergunta']+' '+example['resolucao']
                 if valid:
