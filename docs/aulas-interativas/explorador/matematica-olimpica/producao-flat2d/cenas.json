@@ -8610,7 +8610,7 @@
       "clipe": "video-24-ideia",
       "aula": 24,
       "titulo": "Pedaços iguais têm nome",
-      "duracaoEstimadaS": 58,
+      "duracaoEstimadaS": 95,
       "elenco": ["helena", "dede-crianca"],
       "figurino": {
         "helena": "helena-aula",
@@ -8620,7 +8620,7 @@
       "objetos": ["bolo-retangular", "faca-de-bolo", "numeral-grande", "analogia-chocolate"],
       "planos": [
         {
-          "ancora": "O Dedé quer dividir um bolo com mais duas pessoas, e todos vão ganhar o mesmo tanto.",
+          "ancora": "Oi!",
           "plano": "conjunto",
           "alvo": "cena"
         },
@@ -8630,18 +8630,18 @@
           "alvo": "cortes"
         },
         {
-          "ancora": "O dos pedaços iguais.",
+          "ancora": "O segundo!",
           "plano": "detalhe",
           "alvo": "pedacos-iguais"
         },
         {
-          "ancora": "É como uma barra de chocolate: quanto mais gente divide a barra, menor é o pedaço de cada um.",
+          "ancora": "Olhe essas duas barras de chocolate do mesmo tamanho.",
           "plano": "proximo",
           "alvo": "quadro-analogia",
           "transicao": "corte"
         },
         {
-          "ancora": "Aponte com o dedo o pedaço que é a terça parte do bolo.",
+          "ancora": "Voltamos ao bolo do Dedé. Aponte com o dedo uma terça parte dele.",
           "plano": "conjunto",
           "alvo": "pedacos-iguais",
           "transicao": "corte"
@@ -8649,19 +8649,19 @@
       ],
       "eventos": [
         {
-          "ancora": "O Dedé quer dividir um bolo com mais duas pessoas, e todos vão ganhar o mesmo tanto.",
+          "ancora": "Oi!",
           "alvo": "cena",
           "mecanismo": "aparecer",
           "detalhe": "Dedé à mesa diante de um bolo retangular inteiro. Helena à esquerda."
         },
         {
-          "ancora": "O Dedé quer dividir um bolo com mais duas pessoas, e todos vão ganhar o mesmo tanto.",
+          "ancora": "Oi!",
           "alvo": "helena",
           "pose": "apresentar",
           "expressao": "curiosa"
         },
         {
-          "ancora": "O Dedé quer dividir um bolo com mais duas pessoas, e todos vão ganhar o mesmo tanto.",
+          "ancora": "Oi!",
           "alvo": "dede-crianca",
           "pose": "sentado"
         },
@@ -8672,13 +8672,13 @@
           "detalhe": "Dois bolos iguais: um cortado em três pedaços iguais, o outro em três pedaços de tamanhos diferentes."
         },
         {
-          "ancora": "Qual bolo foi cortado do jeito certo?",
+          "ancora": "Se você fosse o Dedé, qual desses bolos escolheria pra dividir?",
           "alvo": "helena",
           "pose": "escuta",
           "pausaS": 3
         },
         {
-          "ancora": "O dos pedaços iguais.",
+          "ancora": "O segundo!",
           "alvo": "pedacos-iguais",
           "mecanismo": "mover",
           "detalhe": "Os três pedaços iguais deslizam um sobre o outro e batem certinho; um deles acende."
@@ -8690,25 +8690,25 @@
           "detalhe": "Três bolos do mesmo tamanho, cortados em 2, 3 e 4; um pedaço de cada acende com o nome."
         },
         {
-          "ancora": "Em cinco, quinta parte.",
+          "ancora": "Em cinco, cada um é a quinta parte.",
           "alvo": "quinta-e-decima",
           "mecanismo": "aparecer",
           "detalhe": "Mais dois bolos do mesmo tamanho, cortados em 5 e em 10."
         },
         {
-          "ancora": "É como uma barra de chocolate: quanto mais gente divide a barra, menor é o pedaço de cada um.",
+          "ancora": "Olhe essas duas barras de chocolate do mesmo tamanho.",
           "alvo": "quadro-analogia",
           "mecanismo": "analogia",
           "detalhe": "Desenho de 2 a 3 s: a mesma barra dividida em dois e em dez pedaços."
         },
         {
-          "ancora": "É como uma barra de chocolate: quanto mais gente divide a barra, menor é o pedaço de cada um.",
+          "ancora": "Olhe essas duas barras de chocolate do mesmo tamanho.",
           "alvo": "helena",
           "pose": "repouso",
           "expressao": "satisfeita"
         },
         {
-          "ancora": "Aponte com o dedo o pedaço que é a terça parte do bolo.",
+          "ancora": "Voltamos ao bolo do Dedé. Aponte com o dedo uma terça parte dele.",
           "alvo": "helena",
           "pose": "escuta",
           "expressao": "atencao",
@@ -8716,7 +8716,7 @@
           "junto": true
         },
         {
-          "ancora": "Aponte com o dedo o pedaço que é a terça parte do bolo.",
+          "ancora": "Voltamos ao bolo do Dedé. Aponte com o dedo uma terça parte dele.",
           "alvo": "dede-crianca",
           "pose": "apontar-d",
           "expressao": "satisfeita",
@@ -8729,7 +8729,7 @@
       "clipe": "video-24-aplicar",
       "aula": 24,
       "titulo": "A parte de uma coleção",
-      "duracaoEstimadaS": 54,
+      "duracaoEstimadaS": 108,
       "elenco": ["helena", "debinha-crianca"],
       "figurino": {
         "helena": "helena-aula",
@@ -8739,7 +8739,7 @@
       "objetos": ["morango", "pote", "numeral-grande", "barra-do-jogo"],
       "planos": [
         {
-          "ancora": "Cortar em três pedaços iguais dá a terça parte.",
+          "ancora": "Lembra do bolo do Dedé?",
           "plano": "medio",
           "alvo": "ideia-da-parte-1"
         },
@@ -8749,7 +8749,7 @@
           "alvo": "cena"
         },
         {
-          "ancora": "Nem precisa cortar.",
+          "ancora": "Não precisa cortar, Debinha!",
           "plano": "detalhe",
           "alvo": "morangos"
         },
@@ -8759,26 +8759,31 @@
           "alvo": "cena"
         },
         {
-          "ancora": "Agora é a sua vez, com uma barra de quatro partes iguais.",
+          "ancora": "No jogo, a barra de chocolate tem quatro partes iguais.",
           "plano": "medio",
           "alvo": "palco-do-jogo",
           "transicao": "fusao"
         },
         {
-          "ancora": "Quantas dessas partes você vai pintar?",
+          "ancora": "Pinte a quarta parte da barra e toque em Conferir.",
+          "plano": "detalhe",
+          "alvo": "barras"
+        },
+        {
+          "ancora": "Quantos quadrinhos tem um desses grupos?",
           "plano": "conjunto",
-          "alvo": "barra"
+          "alvo": "colunas"
         }
       ],
       "eventos": [
         {
-          "ancora": "Cortar em três pedaços iguais dá a terça parte.",
+          "ancora": "Lembra do bolo do Dedé?",
           "alvo": "ideia-da-parte-1",
           "mecanismo": "aparecer",
           "detalhe": "O desenho da ideia da parte 1, pequeno, ao lado da Helena."
         },
         {
-          "ancora": "Cortar em três pedaços iguais dá a terça parte.",
+          "ancora": "Lembra do bolo do Dedé?",
           "alvo": "helena",
           "pose": "apresentar",
           "expressao": "satisfeita"
@@ -8824,7 +8829,7 @@
           "pose": "pensar"
         },
         {
-          "ancora": "Nem precisa cortar.",
+          "ancora": "Não precisa cortar, Debinha!",
           "alvo": "morangos",
           "mecanismo": "separar-juntar",
           "detalhe": "Os vinte morangos se separam em quatro grupos de cinco."
@@ -8842,26 +8847,38 @@
           "expressao": "satisfeita"
         },
         {
-          "ancora": "Agora é a sua vez, com uma barra de quatro partes iguais.",
+          "ancora": "No jogo, a barra de chocolate tem quatro partes iguais.",
           "alvo": "palco-do-jogo",
           "mecanismo": "troca-estado",
-          "detalhe": "Fusão para o palco do jogo da aula 24: a barra com quatro partes iguais, sem pintura."
+          "detalhe": "Fusão para o palco do jogo da aula 24: a barra com quatro partes iguais, pintando e apagando um pedaço."
         },
         {
-          "ancora": "Agora é a sua vez, com uma barra de quatro partes iguais.",
+          "ancora": "No jogo, a barra de chocolate tem quatro partes iguais.",
           "alvo": "helena",
           "pose": "apresentar",
           "expressao": "curiosa"
         },
         {
-          "ancora": "Quantas dessas partes você vai pintar?",
+          "ancora": "Pinte a quarta parte da barra e toque em Conferir.",
+          "alvo": "barras",
+          "mecanismo": "comparar",
+          "detalhe": "Conferir e as duas barras, uma cortada ao meio e outra em quatro."
+        },
+        {
+          "ancora": "Na outra rodada, pinte a quinta parte de dez quadrinhos.",
+          "alvo": "colunas",
+          "mecanismo": "contorno",
+          "detalhe": "Dez quadrinhos. Destacar cada coluna sem pintar."
+        },
+        {
+          "ancora": "Quantos quadrinhos tem um desses grupos?",
           "alvo": "helena",
           "pose": "escuta",
           "expressao": "curiosa",
           "pausaS": 3
         }
       ],
-      "terminaEm": "a barra do jogo com quatro partes iguais, nenhuma pintada"
+      "terminaEm": "os dez quadrinhos em cinco colunas iguais, sem pintura"
     },
     {
       "clipe": "video-25-ideia",

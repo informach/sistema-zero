@@ -1445,7 +1445,19 @@ export function QuadroPintar({ q, v, travado, marks, mudar }: PropsDoQuadro<'pin
               ...(q.nomes ? { ...BALOO, fontSize: 36, color: COR.tinta } : {}),
             }}
           >
-            {q.nomes?.[i]}
+            {q.nomes?.[i] ??
+              (v.includes(i) && (
+                <svg aria-hidden="true" className="mx-auto w-8 max-w-full" viewBox="0 0 32 32">
+                  <path
+                    d="M5 16l7 7L27 8"
+                    fill="none"
+                    stroke={COR.tinta}
+                    strokeWidth="5"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                  />
+                </svg>
+              ))}
           </button>
         ))}
       </div>

@@ -444,10 +444,10 @@ export const X5_AULAS: AulasExploradorDoGrupo = {
   // E24 · Metade, terça e quarta parte
   24: [
     {
-      prompt: 'A barra tem 4 partes iguais. Pinte a quarta parte dela.',
+      prompt: 'Toque para pintar a quarta parte da barra. Toque de novo para apagar.',
       hints: [
         'Quarta parte: uma das 4 partes iguais.',
-        'Pense na barra cortada em 2. Um pedaço é maior ou menor que o seu?',
+        'Imagine outra barra igual cortada ao meio. Quantos dos seus pedaços cabem numa metade?',
       ],
       rever: 'No vídeo: o nome da parte diz em quantos pedaços iguais eu cortei.',
       ...rodadaDoAno(
@@ -463,9 +463,9 @@ export const X5_AULAS: AulasExploradorDoGrupo = {
       ),
     },
     {
-      prompt: 'São 10 quadrinhos. Pinte a quinta parte deles.',
+      prompt: 'Pinte a quinta parte dos 10 quadrinhos. Pense em 5 grupos iguais.',
       hints: [
-        'Reparta os 10 em 5 grupos iguais. Quantos há num grupo?',
+        'Cada coluna é um grupo. Conte os quadrinhos de uma coluna.',
         'Décima parte: reparta os 10 em 10 grupos iguais.',
       ],
       rever: 'No vídeo: a parte também pode ser de uma coleção.',

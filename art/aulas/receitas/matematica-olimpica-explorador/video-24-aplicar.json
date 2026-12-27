@@ -1,0 +1,1256 @@
+{
+  "versao": 1,
+  "cenario": "clube-sala",
+  "esperaViva": true,
+  "atores": [
+    {
+      "id": "helena",
+      "x": 229,
+      "y": 147,
+      "escala": 1.14
+    },
+    {
+      "id": "debinha-crianca",
+      "x": 1666,
+      "y": 218,
+      "escala": 1.1,
+      "de": "na feira"
+    }
+  ],
+  "pecas": [
+    {
+      "arte": "clube-detetive-fracoes-tres",
+      "id": "lembrete",
+      "x": 600,
+      "y": 419,
+      "escala": 1,
+      "de": "um dos três",
+      "ate": "na feira"
+    },
+    {
+      "arte": "clube-detetive-fracoes-lembrar",
+      "id": "lembrar",
+      "x": 591,
+      "y": 410,
+      "escala": 1,
+      "de": "era a terça",
+      "ate": "agora será"
+    },
+    {
+      "arte": "clube-detetive-fracoes-cesta",
+      "id": "cesta",
+      "x": 487,
+      "y": 296,
+      "escala": 1,
+      "de": "na feira",
+      "ate": "ficam cinco"
+    },
+    {
+      "arte": "clube-detetive-fracoes-quantidade",
+      "id": "quantidade",
+      "x": 703.5,
+      "y": 553,
+      "escala": 1,
+      "de": "comprou vinte",
+      "ate": "vou separar"
+    },
+    {
+      "arte": "clube-detetive-fracoes-pote",
+      "id": "pote-0",
+      "x": 436,
+      "y": 548,
+      "escala": 1,
+      "de": {
+        "fala": "vou separar",
+        "offset": 0.0,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": "no jogo"
+    },
+    {
+      "arte": "clube-detetive-fracoes-morango",
+      "id": "fruta-19",
+      "x": 1332,
+      "y": 402,
+      "escala": 0.71,
+      "de": "na feira",
+      "ate": "no jogo",
+      "mover": [
+        {
+          "em": {
+            "fala": "coloco um em",
+            "offset": 0.0,
+            "vez": 1,
+            "fim": false
+          },
+          "x": 468,
+          "y": 581,
+          "duracao": 0.48,
+          "arco": 15
+        }
+      ]
+    },
+    {
+      "arte": "clube-detetive-fracoes-morango",
+      "id": "fruta-15",
+      "x": 964,
+      "y": 402,
+      "escala": 0.71,
+      "de": "na feira",
+      "ate": "no jogo",
+      "mover": [
+        {
+          "em": {
+            "fala": "de novo um",
+            "offset": 0.0,
+            "vez": 1,
+            "fim": false
+          },
+          "x": 585,
+          "y": 581,
+          "duracao": 0.48,
+          "arco": 15
+        }
+      ]
+    },
+    {
+      "arte": "clube-detetive-fracoes-morango",
+      "id": "fruta-11",
+      "x": 596,
+      "y": 402,
+      "escala": 0.71,
+      "de": "na feira",
+      "ate": "no jogo",
+      "mover": [
+        {
+          "em": {
+            "fala": "mais uma volta",
+            "offset": 0.0,
+            "vez": 1,
+            "fim": false
+          },
+          "x": 468,
+          "y": 696,
+          "duracao": 0.48,
+          "arco": 15
+        }
+      ]
+    },
+    {
+      "arte": "clube-detetive-fracoes-morango",
+      "id": "fruta-7",
+      "x": 1148,
+      "y": 313,
+      "escala": 0.71,
+      "de": "na feira",
+      "ate": "no jogo",
+      "mover": [
+        {
+          "em": {
+            "fala": "outra quatro",
+            "offset": 0.0,
+            "vez": 1,
+            "fim": false
+          },
+          "x": 585,
+          "y": 696,
+          "duracao": 0.48,
+          "arco": 15
+        }
+      ]
+    },
+    {
+      "arte": "clube-detetive-fracoes-morango",
+      "id": "fruta-3",
+      "x": 780,
+      "y": 313,
+      "escala": 0.71,
+      "de": "na feira",
+      "ate": "no jogo",
+      "mover": [
+        {
+          "em": {
+            "fala": "e com os últimos",
+            "offset": 0.0,
+            "vez": 1,
+            "fim": false
+          },
+          "x": 526,
+          "y": 638,
+          "duracao": 0.48,
+          "arco": 15
+        }
+      ]
+    },
+    {
+      "arte": "clube-detetive-fracoes-pote",
+      "id": "pote-1",
+      "x": 703,
+      "y": 548,
+      "escala": 1,
+      "de": {
+        "fala": "vou separar",
+        "offset": 0.36,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": "no jogo"
+    },
+    {
+      "arte": "clube-detetive-fracoes-morango",
+      "id": "fruta-18",
+      "x": 1240,
+      "y": 402,
+      "escala": 0.71,
+      "de": "na feira",
+      "ate": "no jogo",
+      "mover": [
+        {
+          "em": {
+            "fala": "coloco um em",
+            "offset": 0.33,
+            "vez": 1,
+            "fim": false
+          },
+          "x": 735,
+          "y": 581,
+          "duracao": 0.48,
+          "arco": 15
+        }
+      ]
+    },
+    {
+      "arte": "clube-detetive-fracoes-morango",
+      "id": "fruta-14",
+      "x": 872,
+      "y": 402,
+      "escala": 0.71,
+      "de": "na feira",
+      "ate": "no jogo",
+      "mover": [
+        {
+          "em": {
+            "fala": "de novo um",
+            "offset": 0.39,
+            "vez": 1,
+            "fim": false
+          },
+          "x": 852,
+          "y": 581,
+          "duracao": 0.48,
+          "arco": 15
+        }
+      ]
+    },
+    {
+      "arte": "clube-detetive-fracoes-morango",
+      "id": "fruta-10",
+      "x": 504,
+      "y": 402,
+      "escala": 0.71,
+      "de": "na feira",
+      "ate": "no jogo",
+      "mover": [
+        {
+          "em": {
+            "fala": "mais uma volta",
+            "offset": 0.34,
+            "vez": 1,
+            "fim": false
+          },
+          "x": 735,
+          "y": 696,
+          "duracao": 0.48,
+          "arco": 15
+        }
+      ]
+    },
+    {
+      "arte": "clube-detetive-fracoes-morango",
+      "id": "fruta-6",
+      "x": 1056,
+      "y": 313,
+      "escala": 0.71,
+      "de": "na feira",
+      "ate": "no jogo",
+      "mover": [
+        {
+          "em": {
+            "fala": "outra quatro",
+            "offset": 0.26,
+            "vez": 1,
+            "fim": false
+          },
+          "x": 852,
+          "y": 696,
+          "duracao": 0.48,
+          "arco": 15
+        }
+      ]
+    },
+    {
+      "arte": "clube-detetive-fracoes-morango",
+      "id": "fruta-2",
+      "x": 688,
+      "y": 313,
+      "escala": 0.71,
+      "de": "na feira",
+      "ate": "no jogo",
+      "mover": [
+        {
+          "em": {
+            "fala": "e com os últimos",
+            "offset": 0.46,
+            "vez": 1,
+            "fim": false
+          },
+          "x": 793,
+          "y": 638,
+          "duracao": 0.48,
+          "arco": 15
+        }
+      ]
+    },
+    {
+      "arte": "clube-detetive-fracoes-pote",
+      "id": "pote-2",
+      "x": 970,
+      "y": 548,
+      "escala": 1,
+      "de": {
+        "fala": "vou separar",
+        "offset": 0.72,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": "no jogo"
+    },
+    {
+      "arte": "clube-detetive-fracoes-morango",
+      "id": "fruta-17",
+      "x": 1148,
+      "y": 402,
+      "escala": 0.71,
+      "de": "na feira",
+      "ate": "no jogo",
+      "mover": [
+        {
+          "em": {
+            "fala": "coloco um em",
+            "offset": 0.66,
+            "vez": 1,
+            "fim": false
+          },
+          "x": 1002,
+          "y": 581,
+          "duracao": 0.48,
+          "arco": 15
+        }
+      ]
+    },
+    {
+      "arte": "clube-detetive-fracoes-morango",
+      "id": "fruta-13",
+      "x": 780,
+      "y": 402,
+      "escala": 0.71,
+      "de": "na feira",
+      "ate": "no jogo",
+      "mover": [
+        {
+          "em": {
+            "fala": "de novo um",
+            "offset": 0.78,
+            "vez": 1,
+            "fim": false
+          },
+          "x": 1119,
+          "y": 581,
+          "duracao": 0.48,
+          "arco": 15
+        }
+      ]
+    },
+    {
+      "arte": "clube-detetive-fracoes-morango",
+      "id": "fruta-9",
+      "x": 1332,
+      "y": 313,
+      "escala": 0.71,
+      "de": "na feira",
+      "ate": "no jogo",
+      "mover": [
+        {
+          "em": {
+            "fala": "mais uma volta",
+            "offset": 0.68,
+            "vez": 1,
+            "fim": false
+          },
+          "x": 1002,
+          "y": 696,
+          "duracao": 0.48,
+          "arco": 15
+        }
+      ]
+    },
+    {
+      "arte": "clube-detetive-fracoes-morango",
+      "id": "fruta-5",
+      "x": 964,
+      "y": 313,
+      "escala": 0.71,
+      "de": "na feira",
+      "ate": "no jogo",
+      "mover": [
+        {
+          "em": {
+            "fala": "outra quatro",
+            "offset": 0.52,
+            "vez": 1,
+            "fim": false
+          },
+          "x": 1119,
+          "y": 696,
+          "duracao": 0.48,
+          "arco": 15
+        }
+      ]
+    },
+    {
+      "arte": "clube-detetive-fracoes-morango",
+      "id": "fruta-1",
+      "x": 596,
+      "y": 313,
+      "escala": 0.71,
+      "de": "na feira",
+      "ate": "no jogo",
+      "mover": [
+        {
+          "em": {
+            "fala": "e com os últimos",
+            "offset": 0.92,
+            "vez": 1,
+            "fim": false
+          },
+          "x": 1060,
+          "y": 638,
+          "duracao": 0.48,
+          "arco": 15
+        }
+      ]
+    },
+    {
+      "arte": "clube-detetive-fracoes-pote",
+      "id": "pote-3",
+      "x": 1237,
+      "y": 548,
+      "escala": 1,
+      "de": {
+        "fala": "vou separar",
+        "offset": 1.08,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": "no jogo"
+    },
+    {
+      "arte": "clube-detetive-fracoes-morango",
+      "id": "fruta-16",
+      "x": 1056,
+      "y": 402,
+      "escala": 0.71,
+      "de": "na feira",
+      "ate": "no jogo",
+      "mover": [
+        {
+          "em": {
+            "fala": "coloco um em",
+            "offset": 0.99,
+            "vez": 1,
+            "fim": false
+          },
+          "x": 1269,
+          "y": 581,
+          "duracao": 0.48,
+          "arco": 15
+        }
+      ]
+    },
+    {
+      "arte": "clube-detetive-fracoes-morango",
+      "id": "fruta-12",
+      "x": 688,
+      "y": 402,
+      "escala": 0.71,
+      "de": "na feira",
+      "ate": "no jogo",
+      "mover": [
+        {
+          "em": {
+            "fala": "de novo um",
+            "offset": 1.17,
+            "vez": 1,
+            "fim": false
+          },
+          "x": 1386,
+          "y": 581,
+          "duracao": 0.48,
+          "arco": 15
+        }
+      ]
+    },
+    {
+      "arte": "clube-detetive-fracoes-morango",
+      "id": "fruta-8",
+      "x": 1240,
+      "y": 313,
+      "escala": 0.71,
+      "de": "na feira",
+      "ate": "no jogo",
+      "mover": [
+        {
+          "em": {
+            "fala": "mais uma volta",
+            "offset": 1.02,
+            "vez": 1,
+            "fim": false
+          },
+          "x": 1269,
+          "y": 696,
+          "duracao": 0.48,
+          "arco": 15
+        }
+      ]
+    },
+    {
+      "arte": "clube-detetive-fracoes-morango",
+      "id": "fruta-4",
+      "x": 872,
+      "y": 313,
+      "escala": 0.71,
+      "de": "na feira",
+      "ate": "no jogo",
+      "mover": [
+        {
+          "em": {
+            "fala": "outra quatro",
+            "offset": 0.78,
+            "vez": 1,
+            "fim": false
+          },
+          "x": 1386,
+          "y": 696,
+          "duracao": 0.48,
+          "arco": 15
+        }
+      ]
+    },
+    {
+      "arte": "clube-detetive-fracoes-morango",
+      "id": "fruta-0",
+      "x": 504,
+      "y": 313,
+      "escala": 0.71,
+      "de": "na feira",
+      "ate": "no jogo",
+      "mover": [
+        {
+          "em": {
+            "fala": "e com os últimos",
+            "offset": 1.3800000000000001,
+            "vez": 1,
+            "fim": false
+          },
+          "x": 1327,
+          "y": 638,
+          "duracao": 0.48,
+          "arco": 15
+        }
+      ]
+    },
+    {
+      "arte": "clube-detetive-fracoes-um-grupo",
+      "id": "um-grupo",
+      "x": 689,
+      "y": 535,
+      "escala": 1,
+      "de": "um desses grupos é",
+      "ate": "no jogo"
+    },
+    {
+      "arte": "clube-detetive-fracoes-cinco",
+      "id": "cinco",
+      "x": 713.0,
+      "y": 340,
+      "escala": 1,
+      "de": "cinco morangos",
+      "ate": "no jogo"
+    },
+    {
+      "arte": "clube-detetive-fracoes-jogo",
+      "id": "jogo",
+      "x": 429,
+      "y": 238,
+      "escala": 1,
+      "de": "no jogo",
+      "ate": "depois compare"
+    },
+    {
+      "arte": "clube-detetive-fracoes-controles",
+      "id": "controles",
+      "x": 419,
+      "y": 216,
+      "escala": 1,
+      "de": "no jogo",
+      "ate": "depois compare"
+    },
+    {
+      "arte": "clube-detetive-fracoes-jogada-0",
+      "id": "toque-0",
+      "x": 554,
+      "y": 302,
+      "escala": 1,
+      "de": "no jogo",
+      "ate": "ele fica",
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-fracoes-jogada-1",
+      "id": "toque-1",
+      "x": 554,
+      "y": 302,
+      "escala": 1,
+      "de": "ele fica",
+      "ate": {
+        "fala": "toque de novo",
+        "offset": 0.57,
+        "vez": 1,
+        "fim": false
+      },
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-fracoes-jogada-0",
+      "id": "toque-2",
+      "x": 554,
+      "y": 302,
+      "escala": 1,
+      "de": {
+        "fala": "toque de novo",
+        "offset": 0.57,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": {
+        "fala": "pinte a quarta",
+        "offset": 0.83,
+        "vez": 1,
+        "fim": false
+      },
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-fracoes-jogada-1",
+      "id": "toque-3",
+      "x": 554,
+      "y": 302,
+      "escala": 1,
+      "de": {
+        "fala": "pinte a quarta",
+        "offset": 0.83,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": "depois compare",
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-dedo",
+      "id": "pintar-0",
+      "x": 1027,
+      "y": 459,
+      "escala": 1,
+      "de": {
+        "fala": "toque num",
+        "offset": 0.19,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": {
+        "fala": "toque num",
+        "offset": 1.69,
+        "vez": 1,
+        "fim": false
+      },
+      "frente": true,
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-dedo",
+      "id": "pintar-1",
+      "x": 1027,
+      "y": 459,
+      "escala": 1,
+      "de": {
+        "fala": "toque de novo",
+        "offset": 0.19,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": {
+        "fala": "toque de novo",
+        "offset": 1.04,
+        "vez": 1,
+        "fim": false
+      },
+      "frente": true,
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-dedo",
+      "id": "pintar-2",
+      "x": 1027,
+      "y": 459,
+      "escala": 1,
+      "de": {
+        "fala": "pinte a quarta",
+        "offset": 0.19,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": {
+        "fala": "pinte a quarta",
+        "offset": 1.04,
+        "vez": 1,
+        "fim": false
+      },
+      "frente": true,
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-dedo",
+      "id": "confirmar",
+      "x": 997,
+      "y": 741,
+      "escala": 1,
+      "de": "em conferir",
+      "ate": "depois compare",
+      "frente": true,
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-fracoes-meio",
+      "id": "meio",
+      "x": 560,
+      "y": 286,
+      "escala": 1,
+      "de": "depois compare",
+      "ate": "na outra rodada"
+    },
+    {
+      "arte": "clube-detetive-fracoes-quarto",
+      "id": "quarto",
+      "x": 560,
+      "y": 602,
+      "escala": 1,
+      "de": "depois compare",
+      "ate": "na outra rodada"
+    },
+    {
+      "arte": "clube-detetive-fracoes-metade",
+      "id": "metade",
+      "x": 787.5,
+      "y": 164,
+      "escala": 1,
+      "de": "a metade",
+      "ate": "na outra rodada"
+    },
+    {
+      "arte": "clube-detetive-fracoes-quarta",
+      "id": "quarta",
+      "x": 734.5,
+      "y": 756,
+      "escala": 1,
+      "de": "com a quarta",
+      "ate": "na outra rodada"
+    },
+    {
+      "arte": "clube-detetive-fracoes-malha",
+      "id": "malha",
+      "x": 559,
+      "y": 375,
+      "escala": 1,
+      "de": "na outra rodada"
+    },
+    {
+      "arte": "clube-detetive-fracoes-cinco-grupos",
+      "id": "cinco-grupos",
+      "x": 654.5,
+      "y": 211,
+      "escala": 1,
+      "de": "a quinta parte de dez",
+      "ate": "depois de conferir"
+    },
+    {
+      "arte": "clube-detetive-fracoes-setinha",
+      "id": "setinha",
+      "x": 610,
+      "y": 388,
+      "escala": 1,
+      "de": "olhe de cima",
+      "ate": "cada coluna",
+      "mover": [
+        {
+          "em": {
+            "fala": "olhe de cima",
+            "offset": 0.2,
+            "vez": 1,
+            "fim": false
+          },
+          "x": 610,
+          "y": 550,
+          "duracao": 0.77,
+          "arco": 0
+        }
+      ]
+    },
+    {
+      "arte": "clube-detetive-fracoes-coluna-0",
+      "id": "coluna-0",
+      "x": 558,
+      "y": 370,
+      "escala": 1,
+      "de": "cada coluna",
+      "ate": "depois de conferir"
+    },
+    {
+      "arte": "clube-detetive-fracoes-coluna-1",
+      "id": "coluna-1",
+      "x": 716,
+      "y": 370,
+      "escala": 1,
+      "de": {
+        "fala": "são cinco grupos",
+        "offset": 0.0,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": "depois de conferir"
+    },
+    {
+      "arte": "clube-detetive-fracoes-coluna-2",
+      "id": "coluna-2",
+      "x": 874,
+      "y": 370,
+      "escala": 1,
+      "de": {
+        "fala": "são cinco grupos",
+        "offset": 0.35,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": "depois de conferir"
+    },
+    {
+      "arte": "clube-detetive-fracoes-coluna-3",
+      "id": "coluna-3",
+      "x": 1032,
+      "y": 370,
+      "escala": 1,
+      "de": {
+        "fala": "são cinco grupos",
+        "offset": 0.7,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": "depois de conferir"
+    },
+    {
+      "arte": "clube-detetive-fracoes-coluna-4",
+      "id": "coluna-4",
+      "x": 1190,
+      "y": 370,
+      "escala": 1,
+      "de": {
+        "fala": "são cinco grupos",
+        "offset": 1.0499999999999998,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": "depois de conferir"
+    },
+    {
+      "arte": "clube-detetive-fracoes-uma-coluna",
+      "id": "uma-coluna",
+      "x": 551,
+      "y": 364,
+      "escala": 1,
+      "de": {
+        "fala": "conte os quadrinhos",
+        "offset": 0.21,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": "depois de conferir"
+    },
+    {
+      "arte": "clube-detetive-fracoes-dez-grupos",
+      "id": "dez-grupos",
+      "x": 645.5,
+      "y": 221,
+      "escala": 1,
+      "de": "aí pense"
+    },
+    {
+      "arte": "clube-detetive-fracoes-decimo-0",
+      "id": "decimo-0",
+      "x": 566,
+      "y": 380,
+      "escala": 1,
+      "de": {
+        "fala": "aí pense",
+        "offset": 0.0,
+        "vez": 1,
+        "fim": false
+      }
+    },
+    {
+      "arte": "clube-detetive-fracoes-decimo-1",
+      "id": "decimo-1",
+      "x": 724,
+      "y": 380,
+      "escala": 1,
+      "de": {
+        "fala": "aí pense",
+        "offset": 0.13,
+        "vez": 1,
+        "fim": false
+      }
+    },
+    {
+      "arte": "clube-detetive-fracoes-decimo-2",
+      "id": "decimo-2",
+      "x": 882,
+      "y": 380,
+      "escala": 1,
+      "de": {
+        "fala": "aí pense",
+        "offset": 0.26,
+        "vez": 1,
+        "fim": false
+      }
+    },
+    {
+      "arte": "clube-detetive-fracoes-decimo-3",
+      "id": "decimo-3",
+      "x": 1040,
+      "y": 380,
+      "escala": 1,
+      "de": {
+        "fala": "aí pense",
+        "offset": 0.39,
+        "vez": 1,
+        "fim": false
+      }
+    },
+    {
+      "arte": "clube-detetive-fracoes-decimo-4",
+      "id": "decimo-4",
+      "x": 1198,
+      "y": 380,
+      "escala": 1,
+      "de": {
+        "fala": "aí pense",
+        "offset": 0.52,
+        "vez": 1,
+        "fim": false
+      }
+    },
+    {
+      "arte": "clube-detetive-fracoes-decimo-5",
+      "id": "decimo-5",
+      "x": 566,
+      "y": 533,
+      "escala": 1,
+      "de": {
+        "fala": "aí pense",
+        "offset": 0.65,
+        "vez": 1,
+        "fim": false
+      }
+    },
+    {
+      "arte": "clube-detetive-fracoes-decimo-6",
+      "id": "decimo-6",
+      "x": 724,
+      "y": 533,
+      "escala": 1,
+      "de": {
+        "fala": "aí pense",
+        "offset": 0.78,
+        "vez": 1,
+        "fim": false
+      }
+    },
+    {
+      "arte": "clube-detetive-fracoes-decimo-7",
+      "id": "decimo-7",
+      "x": 882,
+      "y": 533,
+      "escala": 1,
+      "de": {
+        "fala": "aí pense",
+        "offset": 0.91,
+        "vez": 1,
+        "fim": false
+      }
+    },
+    {
+      "arte": "clube-detetive-fracoes-decimo-8",
+      "id": "decimo-8",
+      "x": 1040,
+      "y": 533,
+      "escala": 1,
+      "de": {
+        "fala": "aí pense",
+        "offset": 1.04,
+        "vez": 1,
+        "fim": false
+      }
+    },
+    {
+      "arte": "clube-detetive-fracoes-decimo-9",
+      "id": "decimo-9",
+      "x": 1198,
+      "y": 533,
+      "escala": 1,
+      "de": {
+        "fala": "aí pense",
+        "offset": 1.17,
+        "vez": 1,
+        "fim": false
+      }
+    }
+  ],
+  "camera": [
+    {
+      "alvo": "helena",
+      "plano": "medio-da-professora",
+      "zoom": 2.22,
+      "centroX": 951,
+      "centroY": 307,
+      "entradaS": 0,
+      "saidaS": 0,
+      "ate": "um dos três",
+      "compor": [
+        {
+          "ids": ["helena"],
+          "dx": 722,
+          "dy": -66,
+          "escala": 1
+        }
+      ]
+    },
+    {
+      "alvo": "fruta-0",
+      "plano": "detalhe",
+      "zoom": 1.5,
+      "centroX": 960,
+      "centroY": 542,
+      "entradaS": 0,
+      "saidaS": 0,
+      "de": "vou separar",
+      "ate": "a parte também",
+      "compor": [
+        {
+          "ids": ["helena", "debinha-crianca"],
+          "ocultar": true,
+          "firme": true
+        }
+      ]
+    },
+    {
+      "alvo": "jogo",
+      "plano": "detalhe",
+      "zoom": 1.44,
+      "centroX": 960,
+      "centroY": 520,
+      "entradaS": 0,
+      "saidaS": 0,
+      "de": "no jogo",
+      "ate": "depois compare",
+      "compor": [
+        {
+          "ids": ["helena", "debinha-crianca"],
+          "ocultar": true,
+          "firme": true
+        }
+      ]
+    }
+  ],
+  "gestos": [
+    {
+      "ator": "helena",
+      "em": "agora será",
+      "pose": "e-agora",
+      "segundos": 2.78
+    },
+    {
+      "ator": "debinha-crianca",
+      "em": "mas eu não",
+      "pose": "e-agora",
+      "segundos": 2.26
+    },
+    {
+      "ator": "helena",
+      "em": "mas eu não",
+      "pose": "escuta",
+      "segundos": 2.31
+    },
+    {
+      "ator": "debinha-crianca",
+      "em": "quantos morangos são",
+      "pose": "pensar",
+      "segundos": 4.84,
+      "junto": true
+    },
+    {
+      "ator": "helena",
+      "em": {
+        "fala": "não precisa cortar",
+        "offset": 0.27,
+        "vez": 1,
+        "fim": false
+      },
+      "pose": "apresentar",
+      "segundos": 1.72
+    },
+    {
+      "ator": "debinha-crianca",
+      "em": "e pegar um",
+      "pose": "apresentar",
+      "segundos": 1.58,
+      "alvo": "pote-1"
+    },
+    {
+      "ator": "debinha-crianca",
+      "em": "qual é maior",
+      "pose": "pensar",
+      "segundos": 2.81
+    },
+    {
+      "ator": "helena",
+      "em": "quantos quadrinhos",
+      "pose": "escuta",
+      "segundos": 5.08,
+      "junto": true
+    },
+    {
+      "ator": "debinha-crianca",
+      "em": "quantos quadrinhos",
+      "pose": "pensar",
+      "segundos": 5.12,
+      "junto": true
+    },
+    {
+      "ator": "helena",
+      "em": "agora é com",
+      "pose": "apresentar",
+      "segundos": 1.09
+    }
+  ],
+  "situacoes": [
+    {
+      "acao": "Relembrar o bolo em três partes.",
+      "ilustracao": "lembrete"
+    },
+    {
+      "acao": "Contar vinte morangos inteiros.",
+      "ilustracao": "cesta"
+    },
+    {
+      "acao": "Distribuir a coleção em quatro potes.",
+      "ilustracao": "fruta-19"
+    },
+    {
+      "acao": "Ver cinco morangos em um pote.",
+      "ilustracao": "um-grupo"
+    },
+    {
+      "acao": "Pintar, apagar e conferir.",
+      "ilustracao": "toque-1"
+    },
+    {
+      "acao": "Comparar com a quarta parte.",
+      "ilustracao": "meio"
+    },
+    {
+      "acao": "Encontrar as cinco colunas.",
+      "ilustracao": "malha"
+    },
+    {
+      "acao": "Perceber a mudança na pergunta.",
+      "ilustracao": "dez-grupos"
+    }
+  ],
+  "dialogos": [
+    {
+      "ator": "debinha-crianca",
+      "fala": "Mas eu não vou cortar os morangos!",
+      "tomada": "fala-debinha-exp-mat-24",
+      "retiming": [
+        [0, 0],
+        [0.24, 0.4],
+        [0.43, 0.47],
+        [0.98, 1.03],
+        [1.13, 1.08],
+        [1.45, 1.77],
+        [2.14, 1.91],
+        [2.18, 1.98],
+        [2.78, 2.78]
+      ]
+    }
+  ],
+  "som": {
+    "ambiente": "jardim",
+    "volume": 0.38,
+    "efeitos": [
+      {
+        "em": "ele fica",
+        "efeito": "madeira",
+        "volume": 0.12
+      },
+      {
+        "em": {
+          "fala": "toque de novo",
+          "offset": 0.57,
+          "vez": 1,
+          "fim": false
+        },
+        "efeito": "madeira",
+        "volume": 0.12
+      }
+    ]
+  },
+  "tratamentoVoz": {
+    "sha256": "169baa016ede60644301a1c5572a131a48536dfb142f8ddae8ee9134cfaf3e48",
+    "tempos": [
+      [13.64, 13.64],
+      [14.16, 14.15],
+      [14.51, 14.39],
+      [15.28, 15.28],
+      [16.24, 16.09],
+      [16.66, 17.06],
+      [16.74, 17.43],
+      [17.46, 17.46],
+      [67.35, 67.35],
+      [67.69, 67.8],
+      [68.57, 68.26],
+      [68.69, 68.5],
+      [68.75, 68.56],
+      [68.99, 68.99]
+    ]
+  }
+}
