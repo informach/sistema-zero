@@ -65,7 +65,8 @@ passos.push({ op: 'comecar' })
 for (let t = 1; t <= ticks; t++) {
   // A queda sem `mp.leave` (o lugar fica): soltar o movimento rodando, pausado e já solto.
   if (t === Math.floor(ticks * 0.2)) passos.push({ op: 'soltar', vaga: 2 })
-  if (t === Math.floor(ticks * 0.3)) passos.push({ op: 'soltar', vaga: 1 }, { op: 'soltar', vaga: 1 })
+  if (t === Math.floor(ticks * 0.3))
+    passos.push({ op: 'soltar', vaga: 1 }, { op: 'soltar', vaga: 1 })
   if (t === Math.floor(ticks * 0.35)) passos.push({ op: 'sair', vaga: 3 })
   if (t === Math.floor(ticks * 0.52)) passos.push({ op: 'soltar', vaga: 4 })
   if (t === Math.floor(ticks * 0.4)) passos.push({ op: 'ocupar', vaga: 3, ocupante: 'b3' })
