@@ -5,6 +5,8 @@ import { mapaDaEtapa } from '../../src/components/kids/bibliotecas/etapa-com-map
 import { MAPAS } from '../../src/components/kids/bibliotecas/mapas'
 import { avancado, intermediario, titulos } from '../../src/components/kids/computacao/catalogo'
 
+const niveisDoMapa = ['basico', 'intermediario', 'avancado'] as const
+
 const atividades = (nomes: readonly string[]) =>
   nomes.map((title, i) => ({ id: String(i), revisionId: `r${i}`, title }))
 
@@ -14,8 +16,7 @@ test('os desenhos públicos têm os três níveis de cada uma das sete faixas e 
     expect(Object.keys(grupo)).toHaveLength(3)
     for (const modulo of Object.values(grupo)) {
       const niveis = (await modulo()).default
-      for (const nivel of ['basico', 'intermediario', 'avancado'] as const)
-        expect(niveis[nivel].lugares.length).toBeGreaterThan(0)
+      for (const nivel of niveisDoMapa) expect(niveis[nivel].lugares.length).toBeGreaterThan(0)
     }
   }
 })
@@ -23,13 +24,17 @@ test('os desenhos públicos têm os três níveis de cada uma das sete faixas e 
 test('a antecipação respeita a faixa e o nível da biblioteca escolhida', () => {
   for (const trail of FAISCA_TRAILS) {
     const mapa = mapaDaEtapa(atividades(trail.stops.map((s) => s.title)))
+    const nivel = niveisDoMapa.find((n) => trail.level === n || trail.level === `financas-${n}`)
+    if (!nivel) throw new Error('Nível sem desenho no catálogo')
     expect(mapa?.desenho).toEqual({
       faixa: trail.perfil,
       materia: trail.level.startsWith('financas-') ? 'financas' : 'matematica',
-      nivel: trail.level.replace('financas-', ''),
+      nivel,
     })
   }
-  for (const [nivel, nomes] of Object.entries({ basico: titulos, intermediario, avancado })) {
+  const computacao = { basico: titulos, intermediario, avancado }
+  for (const nivel of niveisDoMapa) {
+    const nomes = computacao[nivel]
     expect(mapaDaEtapa(atividades(nomes))?.desenho).toEqual({
       faixa: 'faisca',
       materia: 'computacao',
