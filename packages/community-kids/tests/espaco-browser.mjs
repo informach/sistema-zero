@@ -49,6 +49,25 @@ const RANKING = [
 ]
 // As partes chegam com a tela; a cena 3D, um pouco depois.
 const montado = depois(esperar('Me surpreenda'), (p) => p.waitForTimeout(900))
+async function conferirMesaDoPersonagem(page) {
+  const { width, height } = page.viewportSize()
+  if (width !== 1440 || height !== 900) return
+  await page.evaluate(() => document.fonts.ready)
+  const painel = page.locator('[data-montando="personagem"] .kz-montar__painel')
+  const caixa = await painel.boundingBox()
+  const faixa = new URL(page.url()).searchParams.get('faixa')
+  const pronto = await botao(page, 'Pronto!').first().boundingBox()
+  const surpresa = await botao(page, 'Me surpreenda').first().boundingBox()
+  const foto = await botao(page, 'Tirar foto').first().boundingBox()
+  assert.equal(Math.round(surpresa.y), Math.round(foto.y))
+  assert.ok(foto.y + foto.height <= caixa.y + caixa.height)
+  if (faixa === 'faisca') {
+    assert.equal(caixa.width, 640)
+    assert.equal(pronto.height, 84)
+    assert.equal(Math.round(surpresa.y), 764)
+    assert.equal(Math.round(foto.x - surpresa.x - surpresa.width), 16)
+  }
+}
 const experimentar = depois(
   montado,
   tocar('Roupa'),
@@ -73,7 +92,12 @@ const PERSONAGEM = [
     depois(montado, tocar('Me surpreenda'), esperar('Guardando')),
   ],
   ['personagem', 'cheia', 'Personagem', montado],
-  ['personagem', 'cheia', 'PersonagemRoupa', depois(montado, tocar('Roupa'))],
+  [
+    'personagem',
+    'cheia',
+    'PersonagemRoupa',
+    depois(montado, tocar('Roupa'), conferirMesaDoPersonagem),
+  ],
   ['personagem', 'cheia', 'PersonagemProva', experimentar],
   ['personagem', 'cheia', 'PersonagemQuer', querer],
   ['personagem', 'sem-moedas', 'PersonagemMoedas', querer],
