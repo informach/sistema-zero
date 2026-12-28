@@ -180,6 +180,13 @@ export function executar(c: SimConfig, s: Machine, [key, value]: Command) {
     v[`nomeEditor:${value.slice(0, index)}`] = value.slice(index + 1)
     return ''
   }
+  // Um toque na malha é uma ação só, inclusive ao retomar e desfazer.
+  if (key === 'canteiro' && c.model === 'geometria' && /^(0|[1-9]\d?)$/.test(value)) {
+    const i = Number(value)
+    v.lado = String((i % 10) + 1)
+    v.altura = String(Math.floor(i / 10) + 1)
+    return ''
+  }
   if (key === 'pago' && !value && c.model === 'banco') {
     delete v.pago
     return ''

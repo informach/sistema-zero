@@ -10,15 +10,15 @@ import { isFaiscaGameActivityCompleta } from '../../../../packages/core/src/lear
 let n = 0,
   l = 0,
   a = 0
-const ids = new Set<string>()
+const rodadas = new Map<string, unknown>()
 function test(input: unknown) {
   const r = ActivityInteractionDefinitionSchema.safeParse(input)
   if (!r.success) throw Error(JSON.stringify(r.error.issues).slice(-700))
   const t = r.data
   if (t.kind !== 'faisca_game' || t.solution.mechanic !== 'simulador') return
   const { id, example } = t.solution
-  assert(!ids.has(id))
-  ids.add(id)
+  assert(!rodadas.has(id))
+  rodadas.set(id, input)
   const check = (steps: typeof example) =>
     evaluateActivityInteraction(t, {
       kind: 'faisca_game',
@@ -30,6 +30,11 @@ function test(input: unknown) {
   const config = t.config
   if (config.mechanic !== 'simulador') throw Error(id)
   if (config.model === 'temperatura') assert.equal(check(example.slice(-1)).result, 'not_yet', id)
+  if (config.model === 'geometria') {
+    const cell = (Number(example[1]?.[1]) - 1) * 10 + Number(example[0]?.[1]) - 1
+    assert.equal(check([['canteiro', String(cell)], ...example.slice(2)]).result, 'passed', id)
+    for (const x of ['-1', '100', '1.5', '']) assert.throws(() => check([['canteiro', x]]))
+  } else assert.throws(() => check([['canteiro', '0']]))
   if (config.model === 'tabela') {
     assert.equal(
       check(example.map(([k, v]) => [k, k.startsWith('cel:') ? `${v}.0` : v])).result,
@@ -77,4 +82,18 @@ for (const f of new Bun.Glob('**/*.json').scanSync(import.meta.dir)) {
 assert.equal(l, 27)
 assert.equal(a, 16)
 assert.equal(n, 100)
-console.log({ aulas: a, missoes: l, rodadas: n })
+const catalogo = JSON.parse(
+  readFileSync(
+    resolve(import.meta.dir, '../../../../packages/admin/src/lib/modelos-laboratorio.json'),
+    'utf8',
+  ),
+)
+assert.equal(catalogo.length, 23)
+const titulos = new Set<string>()
+for (const modelo of catalogo) {
+  const { title, id } = modelo.config
+  assert(!titulos.has(title), title)
+  titulos.add(title)
+  assert.deepEqual(modelo, rodadas.get(id), `Modelo do Admin desatualizado ${id}`)
+}
+console.log({ aulas: a, missoes: l, rodadas: n, modelos: titulos.size })
