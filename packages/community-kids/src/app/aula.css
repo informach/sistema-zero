@@ -1802,3 +1802,62 @@ body:has(.kz-aula-resposta) .sz-lesson-nav-immersive {
     padding: 0.35em 0.5em;
   }
 }
+
+.kz-gravacao > .kz-carta:has(#as-partes) {
+  padding: calc(var(--fx-vao) * 0.7);
+  gap: 0.5em;
+  font-size: var(--fx-texto);
+}
+.kz-gravacao #as-partes + ol button {
+  font-size: inherit;
+  line-height: 1.35;
+}
+.kz-gravacao video {
+  display: block;
+  border-radius: var(--fx-raio);
+}
+.kz-gravacao .kz-aula-reproduzir .kz-aula-reproduzir__icone {
+  width: min(6rem, 35%);
+  height: auto;
+  aspect-ratio: 1;
+  padding: 1rem;
+  color: var(--kz-noite);
+  background: var(--kz-amarelo);
+  border: 0;
+  border-radius: var(--fx-raio);
+  box-shadow: 0 var(--fx-relevo) var(--kz-amarelo-degrau);
+}
+.kz-gravacao .kz-aula-reproduzir:focus-visible {
+  outline: 3px solid var(--sz-action);
+}
+.kz-gravacao__tempo {
+  display: flex;
+  align-items: center;
+  gap: calc(var(--fx-icone) * 0.6);
+  margin-top: calc(var(--fx-vao) * 0.5);
+  padding: 0 0.4em 0.3em;
+  font-size: var(--fx-texto);
+  font-weight: 900;
+  font-variant-numeric: tabular-nums;
+}
+.kz-gravacao__tempo progress {
+  flex: 1;
+  min-width: 0;
+  height: calc(var(--fx-ladrilho) * 0.32);
+  appearance: none;
+  border: 0;
+  border-radius: 999px;
+  background: var(--sz-ground-alt);
+}
+.kz-gravacao__tempo progress::-webkit-progress-bar {
+  border-radius: inherit;
+  background: var(--sz-ground-alt);
+}
+.kz-gravacao__tempo progress::-webkit-progress-value {
+  border-radius: 999px;
+  background: var(--kz-azul);
+}
+.kz-gravacao__tempo progress::-moz-progress-bar {
+  border-radius: 999px;
+  background: var(--kz-azul);
+}

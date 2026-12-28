@@ -267,6 +267,16 @@ const ACOES_FIM = {
   realizador: [1153, 146, 231, 52],
 }
 
+// Primeiro capítulo do índice nas mesmas pranchas.
+const PRIMEIRA_PARTE = {
+  explorador: [1050, 189, 322, 58],
+  construtor: [1047, 193, 331, 52],
+  inventor: [1043, 180, 340, 50],
+  arquiteto: [1037, 170, 348, 44],
+  visionario: [1035, 163, 352, 44],
+  realizador: [1033, 157, 357, 44],
+}
+
 const conferirRetorno =
   (estado, abrir = false) =>
   async (page) => {
@@ -285,6 +295,20 @@ const conferirRetorno =
     const botao = page.getByRole('button', { name: nome, exact: true })
     await botao.waitFor()
     if (estado === 'gravacao') {
+      const capa = corpo.getByRole('button', { name: 'Reproduzir gravação' })
+      await capa.waitFor()
+      if (page.viewportSize().width === 1440 && PRIMEIRA_PARTE[faixa]) {
+        const primeira = corpo.locator('#as-partes + ol button').first()
+        const { x, y, width, height } = await primeira.boundingBox()
+        assert.deepEqual([x, y, width, height].map(Math.round), PRIMEIRA_PARTE[faixa])
+      }
+      if (abrir) {
+        await capa.click()
+        await page.waitForFunction(() => {
+          const el = document.querySelector('.kz-gravacao video')
+          return el.controls && !el.paused
+        })
+      }
       const [video, partes] = await corpo
         .locator('.kz-gravacao > .kz-carta')
         .evaluateAll((els) => els.map((el) => el.getBoundingClientRect().toJSON()))
