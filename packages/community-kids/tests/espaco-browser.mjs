@@ -194,6 +194,17 @@ async function conferirMesaDoQuarto(page) {
       'altura de De pé, Cortadas e Baixas no Quarto',
     )
   }
+  if (mesa.largura === 390 && page.viewportSize().height >= 736) {
+    const cima = page.locator('.kz-montar__em-cima')
+    const grade = cima.locator('.kz-montar__ferramentas > .kz-botao')
+    if ((await grade.count()) && !(await cima.locator('.kz-lembrete').count())) {
+      const paredes = await cima.locator('.kz-abas').boundingBox()
+      const botao = await grade.boundingBox()
+      assert.ok(botao.y >= paredes.y + paredes.height, 'Grade deve ficar abaixo das paredes')
+      assert.ok(Math.abs(botao.x + botao.width / 2 - 195) < 1, 'Grade deve ficar centralizada')
+      assert.ok(await grade.evaluate((e) => parseFloat(getComputedStyle(e).fontSize) > 0))
+    }
+  }
   assert.ok(mesa.cabe, 'as ferramentas saíram da cena')
   if (mesa.cenaLivre !== null) assert.ok(mesa.cenaLivre > 0, 'as ferramentas se sobrepõem')
   if (mesa.faisca && mesa.largura >= 1216) {
