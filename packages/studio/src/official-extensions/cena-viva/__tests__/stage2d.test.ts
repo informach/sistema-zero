@@ -52,10 +52,10 @@ const SOURCE = `SZCenaViva.cena({
   ],
 });`
 
-function boot(): CenaApi {
+function boot(source = SOURCE): CenaApi {
   new Function(cenaVivaRuntime)()
   const api = win.SZCenaViva as CenaApi
-  const program = new Function('SZCenaViva', compileStatements(parseJS(SOURCE), 0))
+  const program = new Function('SZCenaViva', compileStatements(parseJS(source), 0))
   api.runProject(() => program(api))
   return api
 }
@@ -207,6 +207,34 @@ describe('palco 2D da Cena Viva: o Estúdio guiando (F6 e A7 do canvas da Faísc
     // A figura do bloco "andar para a direita" (o mesmo desenho do bloco: a seta de 8 a 36).
     expect(asked.some((url) => decodeURIComponent(url).includes('M8 24h28'))).toBe(true)
     expect(api.estado().personagens[0]?.coluna).toBeGreaterThanOrEqual(1)
+  })
+
+  test('Ir até mantém os dois visíveis e tocáveis na mesma casa', async () => {
+    const xs: number[] = []
+    const ctx = context as Record<string, unknown>
+    ctx.ellipse = (x: number) => xs.push(x)
+    try {
+      const api = boot(
+        SOURCE.replace('coluna: 4, linha: 0', 'coluna: 2, linha: 2')
+          .replace('eu.estrela(); eu.andar("direita", 1);', 'eu.irAte("pronta:peixe");')
+          .replace(
+            'roteiros: [',
+            'roteiros: [{ quando: "tocar", quem: "pronta:peixe", com: [], fazer: function (eu) { eu.estrela(); } },',
+          ),
+      )
+      await wait(660)
+      expect(api.estado().personagens.map((p) => p.coluna)).toEqual([2, 2])
+      const [direita, esquerda] = xs.slice(-2)
+      expect(direita! - esquerda!).toBeGreaterThan(85)
+      const canvas = document.querySelector('#tela') as HTMLCanvasElement
+      const local = { ...cell(2, 2), clientX: direita! }
+      pointer('pointerdown', local, canvas)
+      pointer('pointerup', local, window)
+      await wait(160)
+      expect(api.estado().estrelas).toBe(1)
+    } finally {
+      delete ctx.ellipse
+    }
   })
 
   test('quem anda passa na frente dos outros, e o Começo devolve a ordem da criança', async () => {

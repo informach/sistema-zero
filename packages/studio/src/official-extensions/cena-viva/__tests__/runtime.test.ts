@@ -173,8 +173,12 @@ describe('motor da Cena Viva', () => {
       .reduce((sum, svg) => sum + cenaRuntimeArtUrl(svg).length, 0)
     expect(fishAndPond).toBeLessThanOrEqual(3_838)
     const layer = cenaVivaRuntime.length - gameTwoDRuntime.length
-    expect(layer - fishAndPond).toBeLessThanOrEqual(77_878)
-    expect(layer).toBeLessThanOrEqual(81_716)
+    // A floresta com árvores soma 1.156 caracteres aos 280 do cenário de duas cores.
+    // O encontro no Ir até cabe no orçamento já reservado ao motor.
+    const forest = cenaRuntimeArtUrl(CENA_READY_ART.find((a) => a.id === 'floresta')!.svg).length
+    expect(forest).toBeLessThanOrEqual(1_436)
+    expect(layer - fishAndPond - forest).toBeLessThanOrEqual(77_598)
+    expect(layer).toBeLessThanOrEqual(82_872)
     expect(layer).toBeGreaterThanOrEqual(19_000)
   })
 

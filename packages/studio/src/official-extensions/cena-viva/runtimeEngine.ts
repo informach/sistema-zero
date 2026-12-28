@@ -270,7 +270,7 @@ export const cenaEngineSource = `
       if (untilTimeLeft(thread) <= 0) { halt(thread, 'A repetição esperou demais. A sequência parou; confira a condição e rode de novo.'); return; }
       if (thread.path.length) {
         var cell = thread.path.shift();
-        schedule(thread, moveTo(thread.script.quem, cell[0], cell[1], thread, cell[2]));
+        schedule(thread, moveTo(thread.script.quem, cell[0], cell[1], thread, cell[2], cell[3]));
         return;
       }
       var frame = thread.frames[thread.frames.length - 1];
@@ -316,12 +316,12 @@ export const cenaEngineSource = `
     traceSoon();
   }
 
-  function moveTo(name, col, row, thread, level) {
+  function moveTo(name, col, row, thread, level, meet) {
     var a = actor(name);
     if (!a || !inside(col, row)) return 0;
     a.col = col; a.row = row;
     if (level != null) a.level = level;
-    call('move', name, col, row, STEP_MS, a.level);
+    call('move', name, col, row, STEP_MS, a.level, meet);
     // A chegada atualiza o contato mesmo se o evento substituiu seu próprio roteiro.
     // Uma guarda ou troca de cena, porém, não pode disparar encontros atrasados.
     var generation = S.signalGeneration;
@@ -363,6 +363,8 @@ export const cenaEngineSource = `
         var target = actor(arg);
         if (!target || target === a) return 0;
         thread.path = pathTo(a, target.col, target.row, target.level);
+        // Só o último passo do Ir até apresenta a dupla. Andar preserva a sobreposição normal.
+        if (thread.path.length) thread.path[thread.path.length - 1][3] = arg;
         return 0;
       }
       case 'voltar': thread.path = pathTo(a, a.startCol, a.startRow, 0); return 0;

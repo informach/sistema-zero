@@ -12900,7 +12900,7 @@
       "clipe": "criacao-de-jogos-explorador-a06-p01",
       "aula": 6,
       "titulo": "O recado que chama",
-      "duracaoEstimadaS": 53,
+      "duracaoEstimadaS": 61,
       "elenco": ["helena", "zappy", "dede-crianca", "debinha-crianca"],
       "cenario": "patio-do-clube",
       "objetos": ["palco-lagoa", "coracao-desenhado", "coracao-de-papel", "botao-rodar", "sapo"],
@@ -12921,7 +12921,7 @@
           "transicao": "continuidade"
         },
         {
-          "ancora": "Você vai montar uma história: o sapo pede ajuda, e o robô vai buscar.",
+          "ancora": "Você vai montar uma história: o sapo pede ajuda, e o robô vai até ele e os dois voltam para a floresta.",
           "plano": "conjunto",
           "transicao": "continuidade"
         },
@@ -12951,7 +12951,7 @@
           "transicao": "continuidade"
         },
         {
-          "ancora": "E se ela levantar um sol, ele vai?",
+          "ancora": "O Dedé voltou para o lugar dele. E se a Debinha levantar um sol, ele vai até ela?",
           "plano": "conjunto",
           "transicao": "continuidade"
         },
@@ -13002,12 +13002,12 @@
           "pose": "falando"
         },
         {
-          "ancora": "Você vai montar uma história: o sapo pede ajuda, e o robô vai buscar.",
+          "ancora": "Você vai montar uma história: o sapo pede ajuda, e o robô vai até ele e os dois voltam para a floresta.",
           "alvo": "helena",
           "pose": "apresentar"
         },
         {
-          "ancora": "Você vai montar uma história: o sapo pede ajuda, e o robô vai buscar.",
+          "ancora": "Você vai montar uma história: o sapo pede ajuda, e o robô vai até ele e os dois voltam para a floresta.",
           "alvo": "palco-lagoa",
           "mecanismo": "aparecer",
           "detalhe": "O palco da lagoa entra ao lado da Helena: o sapo de um lado, o robô do outro."
@@ -13044,7 +13044,7 @@
           "ancora": "Eles fizeram um combinado: quando o Dedé vir um coração, ele vai até ela.",
           "alvo": "coracao-desenhado",
           "mecanismo": "contorno-progressivo",
-          "detalhe": "O Dedé mostra um coração desenhado na mão dele."
+          "detalhe": "Mostre o coração de papel como o sinal combinado entre os dois."
         },
         {
           "ancora": "Olha: a Debinha levanta um coração de papel.",
@@ -13070,7 +13070,7 @@
           "manterOrigemVisivel": true
         },
         {
-          "ancora": "E se ela levantar um sol, ele vai?",
+          "ancora": "O Dedé voltou para o lugar dele. E se a Debinha levantar um sol, ele vai até ela?",
           "alvo": "helena",
           "pose": "escuta",
           "pausaS": 3,
@@ -13096,7 +13096,7 @@
           "ancora": "Não vai. O combinado era o coração.",
           "alvo": "coracao-de-papel",
           "mecanismo": "comparar-lado-a-lado",
-          "detalhe": "O Dedé fica no lugar e mostra o coração desenhado na mão."
+          "detalhe": "O Dedé fica no lugar. Compare o sol com o coração combinado."
         },
         {
           "ancora": "Toque na bandeira verde.",
@@ -13122,19 +13122,19 @@
           "ancora": "Depois, toque só no sapo e veja o que o robô faz.",
           "alvo": "sapo",
           "mecanismo": "contorno-progressivo",
-          "detalhe": "A mão toca no sapo. O robô toca o sino, anda até ele, e a floresta aparece."
+          "detalhe": "A mão toca no sapo. O robô responde e caminha. Na floresta, o sapo pula ao lado dele."
         }
       ],
-      "terminaEm": "o sapo e o robô parados e o contorno em Rodar",
+      "terminaEm": "o sapo e o robô lado a lado na floresta",
       "origem": "docs/aulas-interativas/explorador/criacao-de-jogos/producao-flat2d/cenas.json",
-      "direcao": "o sapo e o robô parados e o contorno em Rodar",
+      "direcao": "o sapo e o robô lado a lado na floresta",
       "locutor": "helena"
     },
     {
       "clipe": "criacao-de-jogos-explorador-a06-p02",
       "aula": 6,
       "titulo": "O sapo pede ajuda",
-      "duracaoEstimadaS": 147,
+      "duracaoEstimadaS": 144,
       "elenco": ["helena"],
       "cenario": "estudio-cena-viva",
       "objetos": [
@@ -13239,7 +13239,7 @@
           "transicao": "continuidade"
         },
         {
-          "ancora": "Toco no sapo. O som saiu, e o coração também!",
+          "ancora": "Toco no sapo. Escute o chamado! Olha o coração que apareceu em cima do palco!",
           "plano": "proximo",
           "alvo": "sapo",
           "transicao": "continuidade"
@@ -13385,23 +13385,9 @@
         },
         {
           "ancora": "Ele veio com a palma. Eu toco na palma e escolho o bichinho, para combinar com o sapo.",
-          "alvo": "helena",
-          "pose": "escuta",
-          "pausaS": 2.5,
-          "junto": true,
-          "espera": {
-            "apos": "fim-da-ancora",
-            "camara": "fixa",
-            "boca": "rest",
-            "revelar": false,
-            "somDeResposta": false
-          }
-        },
-        {
-          "ancora": "Ele veio com a palma. Eu toco na palma e escolho o bichinho, para combinar com o sapo.",
           "alvo": "menu-de-sons",
           "mecanismo": "contorno-progressivo",
-          "detalhe": "A mão toca na figura das palmas. O menu abre, ela toca no bichinho, e o bloco muda. Tempo de ver: 2,5 s sem fala."
+          "detalhe": "A mão toca na figura das palmas. O menu abre, ela toca no bichinho, e o bloco muda."
         },
         {
           "ancora": "Ele mora na gaveta verde, a da estrela.",
@@ -13474,7 +13460,7 @@
           "detalhe": "A mão toca em Rodar, o botão verde em cima do palco. O jogo liga. Tempo de ver: 1,5 s sem fala."
         },
         {
-          "ancora": "Toco no sapo. O som saiu, e o coração também!",
+          "ancora": "Toco no sapo. Escute o chamado! Olha o coração que apareceu em cima do palco!",
           "alvo": "sapo",
           "mecanismo": "mover",
           "detalhe": "A mão toca no sapo, no palco. O som toca, e o coração do recado aparece em cima do palco.",
@@ -13537,23 +13523,9 @@
         },
         {
           "ancora": "Escolha o som que você quiser: pode ser o bichinho, como o meu, ou outro.",
-          "alvo": "helena",
-          "pose": "escuta",
-          "pausaS": 2.5,
-          "junto": true,
-          "espera": {
-            "apos": "fim-da-ancora",
-            "camara": "fixa",
-            "boca": "rest",
-            "revelar": false,
-            "somDeResposta": false
-          }
-        },
-        {
-          "ancora": "Escolha o som que você quiser: pode ser o bichinho, como o meu, ou outro.",
           "alvo": "menu-de-sons",
           "mecanismo": "contorno-progressivo",
-          "detalhe": "A mão toca no bichinho, e o bloco muda. Os outros dois sons aparecem por um instante, sem a mão. Tempo de ver: 2,5 s sem fala."
+          "detalhe": "A mão toca no bichinho, e o bloco muda. Os outros dois sons aparecem por um instante, sem a mão."
         },
         {
           "ancora": "Abra a gaveta verde, a da estrela.",
@@ -13641,7 +13613,7 @@
       "clipe": "criacao-de-jogos-explorador-a06-p03",
       "aula": 6,
       "titulo": "O robô recebe o coração",
-      "duracaoEstimadaS": 114,
+      "duracaoEstimadaS": 107,
       "elenco": ["helena"],
       "cenario": "estudio-cena-viva",
       "objetos": [
@@ -13889,23 +13861,9 @@
         },
         {
           "ancora": "Então eu toco no sol do robô e escolho o coração.",
-          "alvo": "helena",
-          "pose": "escuta",
-          "pausaS": 2.5,
-          "junto": true,
-          "espera": {
-            "apos": "fim-da-ancora",
-            "camara": "fixa",
-            "boca": "rest",
-            "revelar": false,
-            "somDeResposta": false
-          }
-        },
-        {
-          "ancora": "Então eu toco no sol do robô e escolho o coração.",
           "alvo": "bloco-receber",
           "mecanismo": "contorno-progressivo",
-          "detalhe": "A mão toca no sol do Receber. O menu abre, ela toca no coração, e o bloco muda. As duas figuras iguais ganham um contorno. Tempo de ver: 2,5 s sem fala."
+          "detalhe": "A mão toca no sol do Receber. O menu abre, ela toca no coração, e o bloco muda. As duas figuras iguais ganham um contorno."
         },
         {
           "ancora": "Eu abro a gaveta rosa, a da música.",
@@ -13921,23 +13879,9 @@
         },
         {
           "ancora": "Toco na palma e escolho o sino.",
-          "alvo": "helena",
-          "pose": "escuta",
-          "pausaS": 2.5,
-          "junto": true,
-          "espera": {
-            "apos": "fim-da-ancora",
-            "camara": "fixa",
-            "boca": "rest",
-            "revelar": false,
-            "somDeResposta": false
-          }
-        },
-        {
-          "ancora": "Toco na palma e escolho o sino.",
           "alvo": "menu-de-sons",
           "mecanismo": "contorno-progressivo",
-          "detalhe": "A mão toca na figura das palmas. O menu abre, ela toca no sino, e o bloco muda. Tempo de ver: 2,5 s sem fala."
+          "detalhe": "A mão toca na figura das palmas. O menu abre, ela toca no sino, e o bloco muda."
         },
         {
           "ancora": "Vou apertar Rodar e tocar só no sapo.",
@@ -14022,23 +13966,9 @@
         },
         {
           "ancora": "Escolha o som do robô: pode ser o sino, como o meu, ou outro.",
-          "alvo": "helena",
-          "pose": "escuta",
-          "pausaS": 2.5,
-          "junto": true,
-          "espera": {
-            "apos": "fim-da-ancora",
-            "camara": "fixa",
-            "boca": "rest",
-            "revelar": false,
-            "somDeResposta": false
-          }
-        },
-        {
-          "ancora": "Escolha o som do robô: pode ser o sino, como o meu, ou outro.",
           "alvo": "menu-de-sons",
           "mecanismo": "contorno-progressivo",
-          "detalhe": "A mão toca no sino, e o bloco muda. Os outros dois sons aparecem por um instante, sem a mão. Tempo de ver: 2,5 s sem fala."
+          "detalhe": "A mão toca no sino, e o bloco muda. Os outros dois sons aparecem por um instante, sem a mão."
         },
         {
           "ancora": "Aperte Rodar, o botão verde.",
@@ -14102,7 +14032,7 @@
       "clipe": "criacao-de-jogos-explorador-a06-p04",
       "aula": 6,
       "titulo": "O robô vai até o sapo",
-      "duracaoEstimadaS": 86,
+      "duracaoEstimadaS": 92,
       "elenco": ["helena"],
       "cenario": "estudio-cena-viva",
       "objetos": [
@@ -14124,7 +14054,7 @@
           "transicao": "continuidade"
         },
         {
-          "ancora": "Ele vai depois do sino. Então eu toco no Som do robô, lá na mesa, para continuar o grupo dele.",
+          "ancora": "Na mesa tem dois blocos de Som. O de cima é do sapo. O de baixo fica junto do robô. No meu jogo, é o sino. Eu toco no Som do robô para continuar o grupo dele.",
           "plano": "detalhe",
           "alvo": "bloco-som-do-robo",
           "transicao": "continuidade"
@@ -14171,7 +14101,7 @@
           "transicao": "continuidade"
         },
         {
-          "ancora": "O robô! Ele recebeu o coração, tocou o sino e foi até o sapo.",
+          "ancora": "O robô! Ele recebeu o coração, tocou o sino e foi até o sapo. Olha os dois juntinhos!",
           "plano": "proximo",
           "alvo": "robo",
           "transicao": "continuidade"
@@ -14246,7 +14176,7 @@
           "manterOrigemVisivel": true
         },
         {
-          "ancora": "Ele vai depois do sino. Então eu toco no Som do robô, lá na mesa, para continuar o grupo dele.",
+          "ancora": "Na mesa tem dois blocos de Som. O de cima é do sapo. O de baixo fica junto do robô. No meu jogo, é o sino. Eu toco no Som do robô para continuar o grupo dele.",
           "alvo": "bloco-som-do-robo",
           "mecanismo": "contorno-progressivo",
           "detalhe": "A mão toca no Som do robô, e o grupo do Receber ganha um contorno."
@@ -14291,23 +14221,9 @@
         },
         {
           "ancora": "A figura de dentro diz até quem ele vai. Eu toco nela e escolho o sapo.",
-          "alvo": "helena",
-          "pose": "escuta",
-          "pausaS": 2.5,
-          "junto": true,
-          "espera": {
-            "apos": "fim-da-ancora",
-            "camara": "fixa",
-            "boca": "rest",
-            "revelar": false,
-            "somDeResposta": false
-          }
-        },
-        {
-          "ancora": "A figura de dentro diz até quem ele vai. Eu toco nela e escolho o sapo.",
           "alvo": "menu-de-personagens",
           "mecanismo": "contorno-progressivo",
-          "detalhe": "A mão toca na figura do Ir até. O menu abre com os personagens, ela toca no sapo, e o bloco muda. Tempo de ver: 2,5 s sem fala."
+          "detalhe": "A mão toca na figura do Ir até. O menu abre com os personagens, ela toca no sapo, e o bloco muda."
         },
         {
           "ancora": "Vou apertar Rodar.",
@@ -14343,24 +14259,10 @@
           }
         },
         {
-          "ancora": "O robô! Ele recebeu o coração, tocou o sino e foi até o sapo.",
-          "alvo": "helena",
-          "pose": "escuta",
-          "pausaS": 2.5,
-          "junto": true,
-          "espera": {
-            "apos": "fim-da-ancora",
-            "camara": "fixa",
-            "boca": "rest",
-            "revelar": false,
-            "somDeResposta": false
-          }
-        },
-        {
-          "ancora": "O robô! Ele recebeu o coração, tocou o sino e foi até o sapo.",
+          "ancora": "O robô! Ele recebeu o coração, tocou o sino e foi até o sapo. Olha os dois juntinhos!",
           "alvo": "robo",
           "mecanismo": "mover",
-          "detalhe": "A mão toca no sapo. O sino toca, e o robô anda até ele. Tempo de ver: 2,5 s sem fala.",
+          "detalhe": "A mão toca no sapo. O sino toca, e o robô anda até ele.",
           "manterOrigemVisivel": true
         },
         {
@@ -14421,9 +14323,23 @@
         },
         {
           "ancora": "Depois, toque no sapo, lá no palco.",
+          "alvo": "helena",
+          "pose": "escuta",
+          "pausaS": 2.2,
+          "junto": true,
+          "espera": {
+            "apos": "fim-da-ancora",
+            "camara": "fixa",
+            "boca": "rest",
+            "revelar": false,
+            "somDeResposta": false
+          }
+        },
+        {
+          "ancora": "Depois, toque no sapo, lá no palco.",
           "alvo": "sapo",
           "mecanismo": "contorno-progressivo",
-          "detalhe": "A mão toca no sapo do palco."
+          "detalhe": "A mão toca no sapo do palco. Tempo de ver: 2,2 s sem fala."
         },
         {
           "ancora": "O robô foi até o sapo?",

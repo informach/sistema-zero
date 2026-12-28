@@ -560,6 +560,26 @@ describe('a conferência olha o que acontece no jogo', () => {
     )
   })
 
+  test('sapo: o coração vem do mesmo grupo em que o sapo chama', () => {
+    const slug = 'o-resgate-do-sapo'
+    const inicio = gabarito(slug, 1)
+    expect(falta(slug, 1, trocar(inicio, 'eu.enviarSinal("coracao");', ''))).toBe(
+      'sapo-envia-coracao',
+    )
+    expect(
+      falta(
+        slug,
+        1,
+        trocar(
+          inicio,
+          /eu\.som\("bicho"\);\s*eu\.enviarSinal\("coracao"\);/,
+          'eu.enviarSinal("coracao"); eu.som("bicho");',
+        ),
+      ),
+    ).toBe('sapo-envia-coracao')
+    expect(falta(slug, 1, trocar(inicio, 'eu.som("bicho");', 'eu.som("sino");'))).toBeNull()
+  })
+
   test('sapo: sinais diferentes não se encontram', () => {
     const slug = 'o-resgate-do-sapo'
     expect(falta(slug, 2, trocar(gabarito(slug, 2), 'com: ["coracao"]', 'com: ["sol"]'))).toBe(

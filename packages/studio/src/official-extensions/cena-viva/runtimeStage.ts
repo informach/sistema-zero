@@ -559,7 +559,7 @@ export const cenaStageShellSource = `
   var stage = {
     mount: mount,
     render: function () { return 0; },
-    move: function (name, col, row, ms, level) {
+    move: function (name, col, row, ms, level, meet) {
       var a = P && P.actors[name];
       if (!a) return 0;
       var t = now(), at = actorCell(a, t);
@@ -574,6 +574,13 @@ export const cenaStageShellSource = `
         P.frente.push(name);
       }
       a.col = col; a.row = row; a.t0 = t; a.dur = ms;
+      if (a.pair) { P.actors[a.pair].pair = null; a.pair = null; }
+      var b = meet && P.actors[meet];
+      if (b && b.col === col && b.row === row && !b.pair) {
+        a.pair = meet; b.pair = name;
+        a.side = a.fromCol < col ? -1 : 1;
+        b.side = -a.side;
+      }
       return 0;
     },
     jump: function (name, ms) { var a = P && P.actors[name]; if (a) { a.jump0 = now(); a.jumpDur = ms; } return 0; },

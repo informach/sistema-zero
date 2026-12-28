@@ -552,7 +552,7 @@
 
 [upbeat, welcoming voice] Oi! Eu sou a Helena. O Zappy está atento. Tem alguém precisando de ajuda!
 
-[engaging, energetic, conversational voice] Você vai montar uma história: o sapo pede ajuda, e o robô vai buscar.
+[engaging, energetic, conversational voice] Você vai montar uma história: o sapo pede ajuda, e o robô vai até ele e os dois voltam para a floresta.
 
 [upbeat, encouraging voice] Vamos começar?
 
@@ -560,7 +560,7 @@
 
 [pleased, lively voice] O Dedé viu e foi!
 
-[curious] E se ela levantar um sol, ele vai?
+[curious] O Dedé voltou para o lugar dele. E se a Debinha levantar um sol, ele vai até ela?
 
 [thoughtful] Não vai. O combinado era o coração.
 
@@ -578,7 +578,7 @@
 
 [confident, clear, unhurried voice] Ele mora na gaveta verde, a da estrela. Este bloco, com uma seta saindo da caixinha, é o Enviar. Ele manda uma figura para os outros personagens, igual à Debinha com o papel. Eu toco no bloco, e ele encaixa embaixo do Som. Ele veio com o sol. Eu toco no sol, e aparecem três figuras: sol, lua e coração. Eu escolho o coração. Eu aperto Rodar, o botão verde com a bandeira, em cima do jogo.
 
-[pleased, lively voice] Toco no sapo. O som saiu, e o coração também!
+[pleased, lively voice] Toco no sapo. Escute o chamado! Olha o coração que apareceu em cima do palco!
 
 [curious] Olhe para o robô. Ele fez alguma coisa?
 
@@ -606,11 +606,11 @@
 
 [pleased, lively voice] O nosso robô já sabe que o sapo chamou. Agora ele precisa ir até lá!
 
-[confident, clear, unhurried voice] Ele vai depois do sino. Então eu toco no Som do robô, lá na mesa, para continuar o grupo dele. Abro a gaveta azul, a da seta. Este bloco, com um alvo, é o Ir até. Ele leva o personagem até outro. Não precisa contar as casas! Eu toco no bloco, e ele encaixa embaixo do Som. A figura de dentro diz até quem ele vai. Eu toco nela e escolho o sapo. Vou apertar Rodar.
+[confident, clear, unhurried voice] Na mesa tem dois blocos de Som. O de cima é do sapo. O de baixo fica junto do robô. No meu jogo, é o sino. Eu toco no Som do robô para continuar o grupo dele. Abro a gaveta azul, a da seta. Este bloco, com um alvo, é o Ir até. Ele leva o personagem até outro. Não precisa contar as casas! Eu toco no bloco, e ele encaixa embaixo do Som. A figura de dentro diz até quem ele vai. Eu toco nela e escolho o sapo. Vou apertar Rodar.
 
 [curious] Eu vou tocar no sapo. Quem vai sair do lugar?
 
-[pleased, lively voice] O robô! Ele recebeu o coração, tocou o sino e foi até o sapo.
+[pleased, lively voice] O robô! Ele recebeu o coração, tocou o sino e foi até o sapo. Olha os dois juntinhos!
 
 [upbeat, encouraging voice] Agora é a sua vez! Toque no Som do robô, lá na mesa. Abra a gaveta azul, a da seta. Toque no Ir até, o do alvo. Toque na figura do Ir até. Escolha o sapo. Aperte Rodar, o botão verde. Depois, toque no sapo, lá no palco. O robô foi até o sapo? Toque em Verificar projeto.
 

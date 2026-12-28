@@ -561,7 +561,7 @@ const resgate = (...roteiros: string[]) =>
     '2d',
     'lagoa',
     [
-      // No encontro os dois ficam na mesma casa: quem vem por último é desenhado na frente, e a festa é do sapo.
+      // O Ir até mostra os dois na mesma casa. O sapo pula sem ficar atrás do robô.
       ['robo', 5, 2],
       ['sapo', 1, 2],
     ],
@@ -595,8 +595,15 @@ const RESGATE = {
   envia: bloco(
     'sapo-envia-coracao',
     'O sapo envia um coração.',
-    'O Enviar mora na gaveta verde, a da estrela. Toque na figura dele e escolha o coração.',
-    { blockType: 'sz_cv_enviar_sinal', withinBlock: TOCAR, fields: { SINAL: 'coracao' } },
+    'No Ao tocar do sapo, coloque o Enviar depois do Som. Toque no sol e escolha o coração.',
+    {
+      blockType: TOCAR,
+      fields: { QUEM: nome('sapo') },
+      beforePattern: {
+        blockType: 'sz_cv_som',
+        beforePattern: { blockType: 'sz_cv_enviar_sinal', fields: { SINAL: 'coracao' } },
+      },
+    },
   ),
   recebe: noToque(
     'robo-responde',

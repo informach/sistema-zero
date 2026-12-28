@@ -83,6 +83,33 @@ const CURSOS = {
       },
     ],
   },
+  'o-resgate-do-sapo': {
+    pronto: 'conheca-o-jogo',
+    partes: ['passo-1', 'passo-2', 'passo-3', 'passo-4', 'passo-5', 'passo-6', 'do-seu-jeito'],
+    segunda: ['passo-4', 'passo-5', 'passo-6', 'do-seu-jeito'],
+    comEnvio: 'do-seu-jeito',
+    gavetas: ['Quando', 'Mover', 'Som', 'Jeito', 'Cena'],
+    programas: [],
+    toques: {
+      parte: 'passo-1',
+      passos: [
+        { quem: 'sapo' },
+        { gaveta: 'Quando', bloco: 'sz_frame_cv_tocar', nome: 'um-0', foto: 'Quando-sapo' },
+        { gaveta: 'Som', bloco: 'sz_cv_som', nome: 'um-1' },
+        { menu: 'som', bloco: 'sz_cv_som', escolhe: 2, nome: 'bicho-1' },
+        { gaveta: 'Cena', bloco: 'sz_cv_enviar_sinal', nome: 'um-2' },
+        { menu: 'envia', bloco: 'sz_cv_enviar_sinal', escolhe: 2, nome: 'manda-2' },
+        { quem: 'robô' },
+        { gaveta: 'Quando', bloco: 'sz_frame_cv_sinal', nome: 'dois-3', foto: 'Quando-robo' },
+        { menu: 'recebe', bloco: 'sz_frame_cv_sinal', campo: 1, escolhe: 2, nome: 'ouve-3' },
+        { gaveta: 'Som', bloco: 'sz_cv_som', nome: 'dois-4' },
+        { menu: 'sino', bloco: 'sz_cv_som', escolhe: 1, nome: 'sino-4' },
+        { selecionar: true, bloco: 'sz_cv_som' },
+        { gaveta: 'Mover', bloco: 'sz_cv_ir_ate', nome: 'tres-5' },
+        { menu: 'ate', bloco: 'sz_cv_ir_ate', escolhe: 4, nome: 'sapo-5' },
+      ],
+    },
+  },
   'decola-foguete': {
     pronto: 'conheca-o-jogo',
     partes: ['passo-1', 'passo-2', 'passo-3', 'passo-4', 'passo-5', 'do-seu-jeito'],
@@ -686,6 +713,23 @@ for (const [curso, c] of Object.entries(CURSOS)) {
   ])
   lidas.push(...(await Promise.all(c.programas.map((x) => doPrograma(curso, x)))))
   if (c.toques) lidas.push(await porToques(curso, c.toques))
+  if (curso === 'o-resgate-do-sapo') {
+    // Depois de enviar o coração, a faixa do sinal muda o tamanho útil do palco.
+    for (const pronto of [true, false]) {
+      const p = pronto
+        ? await pagina({ curso, parte: c.pronto }, false)
+        : await pagina({ curso, parte: 'passo-2', etapa: 1 })
+      if (!pronto) await expandir(p)
+      await quadro(p).locator('button').first().tap({ force: true })
+      const jogo = quadro(p).locator('canvas').first()
+      const { x, y, w, h } = await lugar(jogo)
+      await p.touchscreen.tap(x + w / 4, y + (h * 2.5) / 4)
+      await quadro(p).getByText('Sinal enviado', { exact: false }).first().waitFor()
+      const id = pronto ? 'pronto-teste' : 'palco-teste'
+      lidas.push({ [id]: await palco(p), ['cena-' + id]: await lugar(jogo) })
+      await p.close()
+    }
+  }
   if (curso === 'decola-foguete') {
     // O teste de luz é exibido na primeira avaliação e reduz a altura útil do palco.
     for (const pronto of [true, false]) {

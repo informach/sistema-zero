@@ -9,10 +9,10 @@ Consulte o [controle da produção](../../PRODUCAO.md) para saber quais aulas j�
 | 3 | O peixe vai e volta | O que está dentro do Repetir acontece de novo. O que está fora acontece uma vez. | 6 | 11 min 20 s | [storyboard](o-peixe-vai-e-volta.storyboard.md) |
 | 4 | Guarda-estrelas | O placar guarda um número. Cada regra do jogo muda esse número. | 7 | 12 min 00 s | [storyboard](guarda-estrelas.storyboard.md) |
 | 5 | Decola, foguete! | O programa pode fazer uma pergunta. Se a resposta é sim, ele faz o que está dentro. | 7 | 12 min 27 s | [storyboard](decola-foguete.storyboard.md) |
-| 6 | O resgate do sapo | Um personagem pode avisar o outro. Uma história grande é feita de pedaços pequenos. | 8 | 13 min 06 s | [storyboard](o-resgate-do-sapo.storyboard.md) |
+| 6 | O resgate do sapo | Um personagem pode avisar o outro. Uma história grande é feita de pedaços pequenos. | 8 | 13 min 10 s | [storyboard](o-resgate-do-sapo.storyboard.md) |
 | 7 | O foguete na mesa 3D | Na mesa 3D existe a altura. Para pousar, o foguete desce o mesmo tanto que subiu. | 6 | 11 min 00 s | [storyboard](o-foguete-na-mesa-3d.storyboard.md) |
 | 8 | Meu jogo de explorador | Um jogo tem personagem, uma regra e um final. Para melhorar, mude uma coisa e teste. | 6 | 10 min 20 s | [storyboard](meu-jogo-de-explorador.storyboard.md) |
-| | **Total** | | **51** | **91 min 27 s** | |
+| | **Total** | | **51** | **91 min 31 s** | |
 
 No estúdio de vídeo os oito formam um curso só, `criacao-de-jogos-explorador`, com o número de produção na ordem da tabela. Entregue um MP4 por aula, com 3 s entre as partes.
 

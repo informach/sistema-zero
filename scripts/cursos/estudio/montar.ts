@@ -505,6 +505,51 @@ export async function montar(id: string, plan?: Plan, previousDir?: string) {
       // Abre, junta, respira e inverte a perna que conduz o passo.
       const frames = (v: number[]): Key[] => v.map((x, i) => [t + (event.seconds! * i) / 10, x])
       const corpo = node(who + '-danca')
+      // Com uma marca no chão, repete o passo lateral até ela e volta ao ponto inicial.
+      if (event.aim) {
+        const distance = (event.aim.x - actorInfo.x) / actorInfo.escala
+        const dir = Math.sign(distance)
+        const n = Math.max(1, Math.round(Math.abs(distance) / 116))
+        const stride = (f: (step: number, phase: number, d: number) => number): Key[] => {
+          const out: Key[] = []
+          for (let i = 0; i <= 8 * n + 2; i++) {
+            const back = i > 4 * n + 1,
+              j = back ? 8 * n + 2 - i : Math.min(i, 4 * n)
+            out.push([t + (event.seconds! * i) / (8 * n + 2), f(Math.floor(j / 4), j % 4, dir)])
+          }
+          return out
+        }
+        key(
+          corpo.id,
+          'x',
+          stride((s, p) => ((s + [0, 0.18, 0.5, 0.82][p]!) * distance) / n),
+        )
+        key(
+          corpo.id,
+          'y',
+          stride((s, p) => [0, 4, 6, 4][p]!),
+        )
+        for (const side of ['d', 'e']) {
+          const leg = node(who + '-coxa-' + side)
+          const xy = leg.attrs.transform
+            .match(/translate\(([^)]+)\)/)[1]
+            .split(/[ ,]+/)
+            .map(Number)
+          Object.assign(leg.transform, { px: xy[0], py: xy[1] })
+          const leads = (side === 'd') === dir > 0
+          key(
+            leg.id,
+            'rotation',
+            stride((s, p, d) => d * (leads ? [0, -10, -11, -4] : [0, 4, 11, 10])[p]!),
+          )
+          key(
+            leg.id,
+            'sy',
+            stride((s, p) => (p === (leads ? 1 : 3) ? 0.93 : 1)),
+          )
+        }
+        continue
+      }
       key(corpo.id, 'x', frames([0, 14, 46, 78, 92, 92, 78, 46, 14, 0, 0]))
       key(corpo.id, 'y', frames([0, 3, 5, 3, 0, 0, 3, 5, 3, 0, 0]))
       for (const lado of ['d', 'e']) {
