@@ -311,6 +311,34 @@ SZGame3D.loadScene(cena, ${JSON.stringify(fonte.assetId)});`
   ).toBe(true)
 }, 60000)
 
+test('MP-37: o documento do Jogo 3D Avançado com o cenário do Molda leva o módulo das cenas antes do motor completo', async () => {
+  const { criarTransporteDeEnsaio } = await import('../../testing/scene3dTransportFixture')
+  const fonte = await criarTransporteDeEnsaio({ comRampa: true })
+  const { result, prepared } = await buildFor('game-3d-advanced', undefined, (source) => {
+    source.assets = fonte.assets as never
+    source.files['script.js'] += `
+SZGameKit3D.loadScene(${JSON.stringify(fonte.assetId)});`
+  })
+  expect(prepared).toBe(1)
+  if (!('document' in result)) throw new Error('The saved document was not built')
+  // O transporte das cenas, o mesmo da prévia individual.
+  expect(result.document.includes('__SZGAME_CENAS_3D')).toBe(true)
+  const modules = [
+    ...result.document.matchAll(/<script type="module"[^>]*>([\s\S]*?)<\/script>/g),
+  ].map((match) => match[1] ?? '')
+  const scene = modules.findIndex((source) =>
+    /defineProperty\(window,\s*["']SZScene3D["']/.test(source),
+  )
+  const engine = modules.findIndex((source) => source.includes('window.SZGameKit3D'))
+  expect(scene).toBeGreaterThanOrEqual(0)
+  expect(engine).toBeGreaterThan(scene)
+  // O motor da partida é a variante com o cenário (o `loadScene` de verdade) e a porta nativa.
+  expect(modules[engine]?.includes('_multiplayerEntityCreated')).toBe(true)
+  expect(
+    modules[engine]?.includes('Traga um cenário do Molda para este projeto antes de carregar.'),
+  ).toBe(true)
+}, 60000)
+
 test('the Advanced 3D Game document installs the bootstrap first and loads the native-port engine module', async () => {
   const { result, captured, prepared } = await buildFor('game-3d-advanced')
   expect(prepared).toBe(1)

@@ -22,7 +22,7 @@ Duração estimada: 64 s (pela fala) · Elenco: Helena, Dedé criança · Cenár
 
 **Voz do Dedé:** “Fiz uma ficha bem completa para a votação!” A Helena grava o clipe inteiro, com esta frase; na montagem, a voz dele entra no lugar.
 
-**Termina em:** Helena apresenta as barras de votos no mural. As fichas com nomes continuam na pasta fechada.
+**Termina em:** o primeiro pedido do Faça você em foco, sem resposta marcada.
 
 **Acervo usado:** `helena`, `dede-crianca`; cenário `sala-da-estacao`; objetos `mesa-da-sala`, `pilha-de-fichas`, `cartaz-da-festa`, `ficha-do-sorvete`, `pergunta-para-que`, `pasta-com-cadeado`, `mural-vazio`.
 
@@ -41,10 +41,10 @@ Duração estimada: 65 s (pela fala) · Elenco: Helena, Debinha criança, Zappy 
 | 7 | “qual das três imagens a Debinha não deve usar? Aponte.” | comparação | As três imagens lado a lado, paradas. **Pausa de 3 s.** | Helena `escuta`, boca em repouso | tudo | avaliar a permissão |
 | 8 | “A foto sem dono conhecido,” | detalhe | A primeira imagem fica cinza e sai do cartaz; as outras duas continuam. | Helena `apresentar` | outras imagens | confirmar o aquecimento |
 | 9 | “o que precisa aparecer embaixo da imagem no cartaz?” | detalhe | A foto do tio no cartaz, com uma faixa vazia embaixo, pulsando. **Pausa de 4 s.** | Helena `escuta`, boca em repouso | tudo | crédito |
-| 10 | “Agora é a sua vez:” | médio da professora | Helena volta ao primeiro plano; ao fundo, uma ficha de contagem em branco e três arquivos de som em ícones de nota musical, parados. | Helena `apresentar` | ficha e sons | passar a vez |
+| 10 | “Agora é a sua vez:” | médio e detalhe da tela | Helena apresenta o painel. Abra Mensagens, aproxime o campo do recado e o seletor de anexo. Mostre onde conferir o nome do arquivo. Passe à escolha dos sons. | Helena `apresentar` | aplicativo | passar a vez |
 
 **Voz do Zappy:** “Se está na internet, pode usar, né?” A Helena grava o clipe inteiro, com esta frase; na montagem, a voz dele entra no lugar.
 
-**Termina em:** a ficha de contagem em branco e os três sons em ícones, parados; Helena em escuta.
+**Termina em:** o primeiro pedido do Faça você em foco, sem resposta marcada.
 
 **Acervo usado:** `helena`, `debinha-crianca`, `zappy`; cenário `sala-da-estacao`; objetos `computador-da-estacao`, `foto-sem-dono`, `foto-do-tio`, `bilhete-de-autorizacao`, `desenho-da-debinha`, `silhuetas-dos-autores`, `tres-imagens`, `faixa-de-credito`, `icones-de-som`.

@@ -1,0 +1,70 @@
+{
+  "data": "2026-12-28",
+  "curso": "o-resgate-do-sapo",
+  "sequencial": true,
+  "percentualVideo": 95,
+  "aulas": [
+    {
+      "aula": 1,
+      "slug": "aula-1",
+      "revisaoPublicada": "18f6f39ed590563a7568415b9bc1c1cd207e72a09276b745aa11e9a261995499",
+      "partes": [
+        {
+          "parte": 1,
+          "segundos": 57,
+          "sha256Mp4": "b4d53ba96e566fbd995acddac116b81a854614294b4aae5622e63925e5b99aa3",
+          "sha256Capa": "55d931cdb71b44f9f00276a3d4850fb22e536f60de89871f52c1038e85cb763a"
+        },
+        {
+          "parte": 2,
+          "segundos": 139,
+          "sha256Mp4": "626c95a859a571ae477f87f9e7041bb1c1267fb19b1b1297cfe532d899eec0e7",
+          "sha256Capa": "ff9dcfa1b396dd147c682741efbbb6502ad3e80f7737777d0c5c6c29cd8f369c"
+        },
+        {
+          "parte": 3,
+          "segundos": 102,
+          "sha256Mp4": "3ef5e8b157a49c32cad124c7451380062f90ad16cfd40961c7caab7bd0d3f344",
+          "sha256Capa": "f50c5590f6061c30dc2819f3facc93595774eb6b3c0d08278a9da0838e31d958"
+        },
+        {
+          "parte": 4,
+          "segundos": 85,
+          "sha256Mp4": "4542ef2c2abfa420d17398c94081c3435cdf0f6b400581aececc7d82fb5c3a2a",
+          "sha256Capa": "5b2b1cadfb3ed7b29192ffeb9ee3deedd4e8a861be29ab1b1cb54c9361bdc43b"
+        }
+      ]
+    },
+    {
+      "aula": 2,
+      "slug": "aula-2",
+      "revisaoPublicada": "e2e25b7945d2beeec1e9b4248645571bf00a6434ba6c4abd2cea5f74a6562883",
+      "partes": [
+        {
+          "parte": 1,
+          "segundos": 112,
+          "sha256Mp4": "238d469c6c1e54746fe203eba1205e25924d6b5531c88faadd9d6eecdf473963",
+          "sha256Capa": "f61fed66e01a464149401cd539218c0ad0fe33d2364c23b18116bf28125c491d"
+        },
+        {
+          "parte": 2,
+          "segundos": 97,
+          "sha256Mp4": "e3830c6906ed55de2a3b98847f184f669c8e446334ca197d169158094368071c",
+          "sha256Capa": "2a2405b7afc367d4232f79ef552cc535968c1aa1b7cd6bc6aceee46c3fbb1f9f"
+        },
+        {
+          "parte": 3,
+          "segundos": 105,
+          "sha256Mp4": "a7ca76b3e30038ba61ca52755d5186e3f687853b0f25800b3c9d51aa07124043",
+          "sha256Capa": "fffa34099ba41cade3dd7531fe3b5bef01deae3abbaea594ef005880c9d33802"
+        },
+        {
+          "parte": 4,
+          "segundos": 128,
+          "sha256Mp4": "7a790da1f9badc15ac093d729a136a1d207cf506f675aaa2669812dd2c85689a",
+          "sha256Capa": "7a7f59009479634bc2a161919ccb6c92baafc0c2ce1b86326cb9d4f12657b50d"
+        }
+      ]
+    }
+  ]
+}

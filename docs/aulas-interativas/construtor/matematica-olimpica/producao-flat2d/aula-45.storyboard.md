@@ -66,3 +66,5 @@ Duração estimada: 64 s (pela fala, com as pausas) · Elenco: Helena, Dedé cri
 **Último quadro:** Dedé, Debinha e Helena com os braços para cima, e o caminho das quarenta e cinco aulas aceso atrás deles.
 
 **Acervo usado:** `helena`, `dede-crianca`, `debinha-crianca`, cenário `patio-da-escola`, objetos `grafico-de-colunas`, `mapa-do-brasil`, `cartaz-da-conclusao`, `medalha-do-caminho`. O que falta desenhar está no [README](README.md).
+
+**Na passagem para o Faça você.** Mostre uma resposta de treino e os sabores no Laboratório. Toque na coluna correspondente e espere a contagem mudar antes da próxima resposta. A pesquisa já vem com as respostas da turma fictícia.

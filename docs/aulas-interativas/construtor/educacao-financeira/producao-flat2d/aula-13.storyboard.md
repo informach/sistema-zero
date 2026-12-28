@@ -46,8 +46,8 @@ Duração estimada: 90 s (pela fala, com 7 s de pausas) · Elenco: Helena, Dedé
 | 8 | “vale seguir quatro passos” | médio | Quatro ícones em fila, sem relógio nem nota: um olho lendo, um sublinhado, uma lupa nos dados e um visto de conferir. | Helena `contar-dedos` até quatro | mesa | estratégia |
 | 9 | “Agora uma questão de prova” | comparação | Um cartão de questão com duas barras alinhadas, uma de 80 e outra de 100, e a palavra juros ainda sem destaque. | Helena `apresentar` | ícones | nova situação |
 | 10 | “quais dados você vai usar?” | comparação | Nenhuma parte das barras destacada. **Pausa de 4 s.** | Helena `escuta`, boca em repouso | tudo | passar a vez |
-| 11 | “Comece pela mochila. Confira o custo da loja A com a entrega e o desconto.” | conjunto | Depois da pausa, voltar ao caso inicial. Mostrar mochila e etiquetas da compra, sem soma. Dar tempo para reconhecer o cenário. | Helena apresenta o primeiro caso | objetos | retomar a primeira tarefa |
-| 12 | “Depois, descubra qual valor é o empréstimo, qual é o juro e qual é o total.” | conjunto | Ao lado, mostrar contrato com três espaços em branco. Para terminar, devolver o foco ao primeiro caso. Nenhuma resposta marcada. | Helena acompanha a troca com o olhar | primeiro caso | situar a segunda tarefa |
+| 11 | “No Mercado, cada caixa traz uma mochila. Compare os carrinhos com a entrega e o desconto. Depois, veja se a mensagem é segura.” | conjunto | Mostre uma mochila entrando na caixa. Aproxime a quantidade, o frete e o desconto no Mercado. Mostre a pergunta sobre a mensagem sem selecionar uma resposta. | Helena apresenta o primeiro caso | objetos | retomar a primeira tarefa |
+| 12 | “Por fim, descubra qual valor é o empréstimo, qual é o juro e qual é o total.” | conjunto | Ao lado, mostrar contrato com três espaços em branco. Para terminar, devolver o foco ao primeiro caso. Nenhuma resposta marcada. | Helena acompanha a troca com o olhar | primeiro caso | situar a segunda tarefa |
 
 **Voz do Zappy:** “Trinta mais doze, ele ganhou quarenta e duas!” A Helena grava o clipe inteiro, com esta frase; na montagem, a voz dele entra no lugar.
 

@@ -1,0 +1,200 @@
+{
+  "version": 5,
+  "courseSlug": "educacao-financeira-construtor",
+  "lessonSlug": "educacao-financeira-construtor-aula-7",
+  "title": "Notícias da economia",
+  "blocks": [
+    {
+      "key": "video-1",
+      "plannedVideo": "Título: Quem decide a Selic?\n\nLer uma notícia que separa um preço em reais de uma taxa de juros em por cento ao ano, reconhecer o Copom e calcular a mudança em pontos percentuais.\n\nVídeo ainda não gravado. Fala integral: olitef-construtor-fundamentos-a07-p01\n\nDemonstração dentro da plataforma. No Jornal, compare as duas edições e deixe aberta a mais recente. Quanto subiu a taxa fictícia? Leia os dois percentuais. Subtraia o antigo do atual. Mostre o resultado antes de mudar a cena. Reserve a tentativa da criança para o Faça você."
+    },
+    {
+      "key": "video-2",
+      "plannedVideo": "Título: O que a cidade produziu\n\nExplicar que o PIB soma os produtos finais e os serviços produzidos num lugar e num período, sem contar duas vezes, e que ele não mostra quanto cada família recebeu.\n\nVídeo ainda não gravado. Fala integral: olitef-construtor-fundamentos-a07-p02"
+    },
+    {
+      "key": "faca-voce",
+      "content": {
+        "kind": "interactive",
+        "title": "Faça você",
+        "instructions": "Faça cada missão na tela. Use a dica se precisar e confira o resultado.",
+        "hints": [],
+        "required": true,
+        "activity": {
+          "type": "faisca-game",
+          "momentos": [
+            {
+              "key": "como-no-video",
+              "title": "O jornal da reserva",
+              "rever": "Leia os dois percentuais. Subtraia o antigo do atual.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "No Jornal, compare as duas edições e deixe aberta a mais recente. Quanto subiu a taxa fictícia?",
+                "hints": ["Leia os dois percentuais. Subtraia o antigo do atual."],
+                "config": {
+                  "mechanic": "simulador",
+                  "version": 1,
+                  "band": "construtor",
+                  "title": "O jornal da reserva",
+                  "goal": "No Jornal, compare as duas edições e deixe aberta a mais recente. Quanto subiu a taxa fictícia?",
+                  "help": "Leia os dois percentuais. Subtraia o antigo do atual.",
+                  "apps": ["Jornal", "Calculadora"],
+                  "model": "jornal",
+                  "data": [],
+                  "labels": [
+                    "Ontem · meta anual de 10%. Pão a R$ 2.",
+                    "Hoje · meta anual de 12%. Pão a R$ 2."
+                  ],
+                  "files": [],
+                  "pages": [],
+                  "fields": [
+                    {
+                      "id": "fim",
+                      "label": "Aumento em pontos percentuais",
+                      "choices": ["12", "2", "10"]
+                    },
+                    {
+                      "id": "p1",
+                      "label": "A Selic mudou. A padaria é obrigada a aumentar o pão no mesmo dia?",
+                      "choices": ["Sim, na mesma proporção", "Não há esse reajuste automático"]
+                    }
+                  ],
+                  "id": "ct-1-7-1"
+                },
+                "solution": {
+                  "mechanic": "simulador",
+                  "rules": [
+                    {
+                      "key": "linha:0",
+                      "accept": ["sim"],
+                      "hint": "Leia a edição anterior primeiro."
+                    },
+                    {
+                      "key": "linha",
+                      "accept": ["1"],
+                      "hint": "Abra a segunda edição."
+                    },
+                    {
+                      "key": "campo:fim",
+                      "accept": ["2"],
+                      "hint": "Compare só as metas anuais."
+                    },
+                    {
+                      "key": "campo:p1",
+                      "accept": ["Não há esse reajuste automático"],
+                      "hint": "Confira o preço do pão na notícia depois da decisão."
+                    }
+                  ],
+                  "example": [
+                    ["linha", "0"],
+                    ["linha", "1"],
+                    ["campo:fim", "2"],
+                    ["campo:p1", "Não há esse reajuste automático"]
+                  ],
+                  "explanation": "A diferença entre as duas taxas é medida em pontos percentuais.",
+                  "id": "ct-1-7-1"
+                }
+              }
+            },
+            {
+              "key": "outro-caso",
+              "title": "Agora outro caso",
+              "rever": "Na cidade, Helena separou o que chega pronto para quem usa do que já está dentro de outro produto. Toque num lançamento para incluir ou retirar.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Marque os produtos finais novos e os serviços feitos neste ano.",
+                "hints": [
+                  "Pergunte de cada linha: foi feito neste ano? Já está dentro de outro produto?",
+                  "Volte à pergunta: o que você precisaria saber sobre cada família?"
+                ],
+                "config": {
+                  "mechanic": "aula_ct_financas",
+                  "cena": 14,
+                  "depois": "O PIB cresceu. Que dado falta para saber quem ganhou mais?",
+                  "titulo": "Produção da cidade",
+                  "consulta": "Nesta cidade, conte só produtos finais novos e serviços deste ano. Uma bicicleta usada foi revendida entre vizinhos.",
+                  "painel": {
+                    "tipo": "extrato",
+                    "base": 0,
+                    "itens": [
+                      "Pães vendidos às famílias",
+                      "Revenda da bicicleta",
+                      "Consertos",
+                      "Farinha usada nos pães"
+                    ],
+                    "valores": [5000, 8000, 3000, 2000]
+                  },
+                  "respostas": [
+                    "A cor da bicicleta",
+                    "O nome da padaria",
+                    "A distribuição da renda"
+                  ],
+                  "leituras": [
+                    "Nesta cidade, conte só produtos finais novos e serviços deste ano. Uma bicicleta usada foi revendida entre vizinhos. Começo com 0 reais. Pães vendidos às famílias, mais 50 reais. Revenda da bicicleta, mais 80 reais. Consertos, mais 30 reais. Farinha usada nos pães, mais 20 reais.",
+                    "A cor da bicicleta ou O nome da padaria ou A distribuição da renda."
+                  ]
+                },
+                "solution": {
+                  "mechanic": "aula_ct_financas",
+                  "cena": 14,
+                  "inicio": [[0, 2]],
+                  "fim": 2,
+                  "ajuste": "Duas linhas não entram: uma já foi contada, a outra é de outro ano.",
+                  "tente": "Uma cidade pode produzir mais sem que todas as famílias recebam mais.",
+                  "explanation": "Somamos cinquenta de pães e trinta de serviços. Para discutir bem-estar e renda, precisamos de outras informações."
+                }
+              }
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "sections": [
+    {
+      "key": "parte-1",
+      "title": "Quem decide a Selic?",
+      "objective": "Ler uma notícia que separa um preço em reais de uma taxa de juros em por cento ao ano, reconhecer o Copom e calcular a mudança em pontos percentuais.",
+      "intent": "explanation",
+      "blockKeys": ["video-1"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-1"]
+      }
+    },
+    {
+      "key": "parte-2",
+      "title": "O que a cidade produziu",
+      "objective": "Explicar que o PIB soma os produtos finais e os serviços produzidos num lugar e num período, sem contar duas vezes, e que ele não mostra quanto cada família recebeu.",
+      "intent": "explanation",
+      "blockKeys": ["video-2"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-2"]
+      }
+    },
+    {
+      "key": "faca-voce",
+      "title": "Faça você",
+      "objective": "Leia indicadores e identifique o que os dados não permitem concluir.",
+      "intent": "application",
+      "blockKeys": ["faca-voce"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["faca-voce"]
+      }
+    }
+  ],
+  "retireBlockKeys": ["ponte-1", "ponte-2"]
+}

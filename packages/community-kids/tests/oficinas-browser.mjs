@@ -112,6 +112,40 @@ async function girarNaChamada(page) {
     await barraNoLugar(page)
   }
 }
+// A professora avança, o título fica livre e o aviso acompanha quem rolou até a atividade.
+async function trocarParte(page) {
+  await page.evaluate(() => history.replaceState(null, '', '#placar'))
+  const parte = page.locator('.kz-sala__parte')
+  await esperar('A turma está na parte 3 de 4')(page)
+  const aviso = page.locator('.sz-lesson-live-notice:not(:empty)')
+  await aviso.waitFor({ state: 'attached' })
+  await page
+    .locator('.kz-sala__barra')
+    .evaluate((el) => el.scrollIntoView({ block: 'start', behavior: 'instant' }))
+  await page.locator('[data-parte-visivel]').waitFor()
+  assert.equal(await aviso.isVisible(), false, 'aviso duplicado sobre o título')
+  assert.notEqual(
+    await parte.evaluate((el) => getComputedStyle(el).backgroundColor),
+    'rgba(0, 0, 0, 0)',
+    'a parte atual ficou sem destaque',
+  )
+  // Dá altura para rolar mesmo com a atividade curta da prova.
+  const espaco = await page.addStyleTag({ content: '.kz-sala__corpo { min-height: 150vh }' })
+  try {
+    await page
+      .locator('.kz-sala__corpo')
+      .evaluate((el) => el.scrollIntoView({ block: 'start', behavior: 'instant' }))
+    await aviso.waitFor({ state: 'visible', timeout: 2500 })
+    assert.equal(await aviso.innerText(), 'A turma está na parte 3')
+  } finally {
+    await page
+      .locator('.kz-sala__barra')
+      .evaluate((el) => el.scrollIntoView({ block: 'start', behavior: 'instant' }))
+    await espaco.evaluate((el) => el.remove())
+  }
+  await page.locator('[data-parte-visivel]').waitFor()
+  await barraNoLugar(page)
+}
 async function videosNoLugar(page) {
   const antes = page.viewportSize()
   await page.waitForFunction(() => {
@@ -341,6 +375,29 @@ const ROTEIRO = [
   ['agenda', 'falha', 'OficinasNao', esperar('As oficinas não vieram agora')],
   ['sala', 'marcada', 'OficinaMarcada', esperar('Para o dia chegar tranquilo')],
   ['sala', 'presencial', 'OficinaPresencial', esperar('Encontro presencial')],
+  [
+    'sala',
+    'aguardando',
+    'OficinaAguardandoProfessor',
+    depois(tocar('Entrar na oficina'), async (page) => {
+      const aviso = page.getByText(/Você está na recepção/).first()
+      await aviso.waitFor()
+      await page.evaluate(() => document.fonts.ready)
+      assert.ok(
+        await aviso.evaluate((texto) => {
+          const palco = texto.closest('.sz-live-stage').getBoundingClientRect()
+          const frase = texto.getBoundingClientRect()
+          return (
+            frase.top >= palco.top &&
+            frase.bottom <= palco.bottom &&
+            frase.left >= palco.left &&
+            frase.right <= palco.right
+          )
+        }),
+        'o quadro cortou o aviso de recepção',
+      )
+    }),
+  ],
   ['sala', 'recepcao', 'OficinaRecepcao', esperar('Entrar na oficina')],
   [
     'sala',
@@ -348,7 +405,25 @@ const ROTEIRO = [
     'OficinaPreparar',
     depois(esperar('Tudo pronto para entrar?'), conferirPreparacao),
   ],
+  [
+    'sala',
+    'encerrou-na-chamada',
+    'OficinaProfessorEncerrou',
+    async (page) => {
+      await page.evaluate(() => {
+        const raiz = document.querySelector('[data-tela]') ?? document.body
+        new MutationObserver(() => {
+          if (raiz.querySelector('.kz-sala__oscilou, .kz-sala__reconectando'))
+            raiz.setAttribute('data-avisou-queda', '')
+        }).observe(raiz, { childList: true, subtree: true })
+      })
+      await tocar('Entrar na oficina')(page)
+      await esperar('O encontro terminou. Que criação!')(page)
+      assert.equal(await page.locator('[data-avisou-queda]').count(), 0, 'falso aviso de queda')
+    },
+  ],
   ['sala', 'aberta', 'OficinaAoVivo', depois(entrar, girarNaChamada)],
+  ['sala', 'aberta', 'OficinaTrocaDeParte', depois(entrar, trocarParte)],
   ['sala', 'video', 'OficinaDemonstracao', depois(entrar, videosNoLugar)],
   [
     'sala',

@@ -1,11 +1,30 @@
+import {
+  ArrowDown,
+  ArrowUp,
+  CalendarDays,
+  MessageCircle,
+  Newspaper,
+  Package,
+  PiggyBank,
+  ShoppingCart,
+  Sprout,
+  ThermometerSun,
+  TicketPercent,
+  Truck,
+  Wallet,
+} from 'lucide-react'
 import { useState } from 'react'
 import type { App, Tela } from './index'
+import { useGrade } from './use-grade'
 
 const fmt = (n: number) => n.toLocaleString('pt-BR', { maximumFractionDigits: 2 })
-const reais = (n: number) => `R$ ${fmt(n)}`
+const reais = (n: number) =>
+  `R$ ${n.toLocaleString('pt-BR', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`
 export function Laboratorio({ c, s, act, app }: Tela & { app: App }) {
   const [filter, set] = useState(''),
     [sort, order] = useState(false)
+  const celula = useGrade(10)
+  const [scratch, setScratch] = useState(['', '', '', ''])
   const v = s.values,
     d = c.data,
     labels = c.labels
@@ -13,14 +32,16 @@ export function Laboratorio({ c, s, act, app }: Tela & { app: App }) {
   const val = (key: string) => Number(v[key] ?? 0)
   function choices(key: string, options: string[], base = 0) {
     return (
-      <div className="sv-row">
+      <div className="sv-row" data-choice={key}>
         {options.map((x, i) => (
           <button
             key={x}
             type="button"
             aria-pressed={v[key] === String(i + base)}
+            data-visited={!!v[`${key}:${i + base}`]}
             onClick={() => act(key, i + base)}
           >
+            {key === 'voto' && <span className="sv-fruit" aria-hidden data-flavor={x} />}
             {x}
           </button>
         ))}
@@ -53,9 +74,9 @@ export function Laboratorio({ c, s, act, app }: Tela & { app: App }) {
     )
   }
   function bars(names: string[], values: number[]) {
-    const max = Math.max(1, ...values.map(Math.abs))
+    const max = Math.max(1, ...values.map(Math.abs), ...(c.model === 'temperatura' ? d : []))
     return names.map((x, i) => (
-      <div className="sv-bar" key={x}>
+      <div className="sv-bar" data-negative={Number(values[i]) < 0} key={x}>
         <span>{x}</span>
         <span>
           <i style={{ width: `${(Math.abs(values[i] ?? 0) * 100) / max}%` }} />
@@ -70,28 +91,65 @@ export function Laboratorio({ c, s, act, app }: Tela & { app: App }) {
       outra = e * n + f
     return (
       <div>
-        <strong>Mesma compra · lojas fictícias</strong>
+        <strong>Quanto custa levar a compra para casa?</strong>
         {num('quantidade', 'Caixas', 1, 5, 1)}
+        <div className="sv-receipts">
+          {[a, e].map((price, i) => (
+            <button
+              key={i ? 'b' : 'a'}
+              type="button"
+              className="sv-receipt"
+              aria-label={i ? 'Carrinho B' : 'Carrinho A'}
+              aria-pressed={v.produto === String(i)}
+              onClick={() => act('produto', i)}
+            >
+              <b>
+                <ShoppingCart />
+                {i ? 'Carrinho B' : 'Carrinho A'}
+              </b>
+              <span>
+                <Package />
+                {n} × {reais(price)}
+              </span>
+              <span>
+                <Truck /> + {reais(i ? f : b)}
+              </span>
+              {!!g && (
+                <span>
+                  <TicketPercent /> − {reais(i ? 0 : g)}
+                </span>
+              )}
+              <strong>
+                {v[`comparou:${i}`] || v.produto === String(i)
+                  ? `Total · ${reais(i ? outra : total)}`
+                  : 'Ver total'}
+              </strong>
+            </button>
+          ))}
+        </div>
         <p>
-          A · {reais(a)} cada + {reais(b)} de entrega {g > 0 ? `− ${reais(g)} de desconto` : ''}
+          Some a entrega uma vez por compra.{' '}
+          {g > 0 && 'Retire o desconto do carrinho que tem cupom.'}
         </p>
-        <p>
-          B · {reais(e)} cada + {reais(f)} de entrega
-        </p>
-        {choices('produto', ['Carrinho A', 'Carrinho B'])}
-        {v.produto && (
-          <div className="sv-note">Total com entrega · {reais(val('produto') ? outra : total)}</div>
-        )}
       </div>
     )
   }
   if (c.model === 'banco')
     return (
       <div>
-        <strong>Conta de treino · saldo {reais(a - val('pix'))}</strong>
+        <div className="sv-summary">
+          <Wallet />
+          Saldo de treino <strong>{reais(a - val('pix'))}</strong>
+        </div>
         <p>Pix de brincadeira para a feira da reserva. Não use dados pessoais.</p>
         {v.pix ? (
-          <p>✓ Feira da reserva · − {reais(val('pix'))}</p>
+          <div className="sv-note">
+            ✓ Feira da reserva · − {reais(val('pix'))}
+            <p>
+              {reais(a)} − {reais(val('pix'))} = {reais(a - val('pix'))}
+            </p>
+            Use Desfazer para testar outro valor.
+          </div>
         ) : (
           <div className="sv-row">
             <label>
@@ -119,8 +177,25 @@ export function Laboratorio({ c, s, act, app }: Tela & { app: App }) {
       compound = a * (1 + b / 100) ** n
     return (
       <div>
-        <strong>Começo · {reais(a)}</strong>
+        <div className="sv-summary">
+          <PiggyBank />
+          Você começou com {reais(a)}
+        </div>
         {num('periodos', c.model === 'juros' ? 'Períodos' : 'Semanas', 0, 8)}
+        <fieldset className="sv-calendar" aria-label="Explore o tempo">
+          {Array.from({ length: 9 }, (_, i) => (
+            <button
+              type="button"
+              key={String(i + 1)}
+              data-on={i <= n}
+              aria-label={`${c.model === 'juros' ? 'Período' : 'Semana'} ${i}`}
+              aria-pressed={i === n}
+              onClick={() => act('periodos', i)}
+            >
+              {i === 0 ? <CalendarDays /> : i}
+            </button>
+          ))}
+        </fieldset>
         {c.model === 'juros' ? (
           <>
             <p>Taxa de {b}% por período. Na segunda linha, o rendimento também passa a render.</p>
@@ -139,14 +214,17 @@ export function Laboratorio({ c, s, act, app }: Tela & { app: App }) {
     const n = val('mes')
     return (
       <div>
-        <strong>Feira fictícia · uma ação</strong>
+        <strong>Uma ação da feira · simulação</strong>
         {choices('mes', ['Compra', 'Dividendo', 'Venda'], 1)}
         {n > 0 && (
           <>
             <p>Compra · − {reais(a)}</p>
             {n >= 2 && <p>Dividendo recebido · + {reais(b)}</p>}
             {n >= 3 && <p>Venda · + {reais(e)}</p>}
-            {bars(['Variação no caixa'], [-a + (n >= 2 ? b : 0) + (n >= 3 ? e : 0)])}
+            <div className="sv-summary">
+              {-a + (n >= 2 ? b : 0) + (n >= 3 ? e : 0) < 0 ? <ArrowDown /> : <ArrowUp />}Mudança no
+              caixa <strong>{reais(-a + (n >= 2 ? b : 0) + (n >= 3 ? e : 0))}</strong>
+            </div>
           </>
         )}
       </div>
@@ -155,29 +233,65 @@ export function Laboratorio({ c, s, act, app }: Tela & { app: App }) {
   if (c.model === 'jornal')
     return (
       <div>
-        <strong>Jornal da reserva · simulação</strong>
+        <div className="sv-summary">
+          <Newspaper />
+          Jornal da reserva · simulação
+        </div>
         {choices(
           'linha',
           labels.map((_, i) => `Edição ${i + 1}`),
         )}
-        <article>{labels[val('linha')]}</article>
+        {v.linha === undefined ? (
+          <p>Abra uma edição para ler a notícia.</p>
+        ) : (
+          <article key={v.linha}>
+            <strong>Edição {val('linha') + 1}</strong>
+            <p>{labels[val('linha')]}</p>
+          </article>
+        )}
+        {labels.every((_, i) => v[`linha:${i}`]) && (
+          <p className="sv-note">Compare com a outra edição · {labels[val('linha') ? 0 : 1]}</p>
+        )}
       </div>
     )
   if (c.model === 'geometria') {
     const w = Number(v.lado ?? 1),
       h = Number(v.altura ?? 1)
     return (
-      <div>
-        {num('lado', 'Largura', 1, 10)}
-        {num('altura', 'Altura', 1, 10)}
-        <div className="sv-grid">
+      <div className="sv-garden">
+        <div>
+          {num('lado', 'Largura', 1, 10)}
+          {num('altura', 'Altura', 1, 10)}
+          <p>Conte a partir do alto, à esquerda. Toque no último quadrado do canteiro.</p>
+          <div className="sv-note">
+            <strong>
+              {w} × {h}
+            </strong>
+            <p>
+              {w * h} {w * h === 1 ? 'quadradinho' : 'quadradinhos'} dentro
+            </p>
+            <p>{2 * (w + h)} lados na volta</p>
+          </div>
+        </div>
+        <div
+          className="sv-grid"
+          role="group"
+          aria-label="Canteiro. Use as setas para escolher e Enter para plantar."
+        >
           {Array.from({ length: 100 }, (_, i) => (
-            <span key={String(i + 1)} data-on={i % 10 < w && Math.floor(i / 10) < h} />
+            <button
+              type="button"
+              key={String(i + 1)}
+              {...celula(i)}
+              aria-pressed={i % 10 === w - 1 && Math.floor(i / 10) === h - 1}
+              data-on={i % 10 < w && Math.floor(i / 10) < h}
+              aria-label={`Canteiro ${(i % 10) + 1} por ${Math.floor(i / 10) + 1}`}
+              onClick={() => act('canteiro', String(i))}
+            >
+              {i % 10 < w && Math.floor(i / 10) < h && <Sprout />}
+            </button>
           ))}
         </div>
-        <p>
-          Área de {w * h} quadradinhos · contorno de {2 * (w + h)} lados de quadradinho
-        </p>
       </div>
     )
   }
@@ -185,11 +299,19 @@ export function Laboratorio({ c, s, act, app }: Tela & { app: App }) {
     const i = val('total')
     return (
       <div>
-        <strong>
-          {i === d.length
-            ? 'Todos os votos registrados.'
-            : `Resposta ${i + 1} de ${d.length} · ${labels[d[i]!]}`}
-        </strong>
+        <div className="sv-summary" key={i} aria-live="polite">
+          <MessageCircle />
+          <strong>
+            {i === d.length
+              ? 'Todos os votos registrados.'
+              : `Resposta ${i + 1} de ${d.length} · ${labels[d[i]!]}`}
+          </strong>
+        </div>
+        <div className="sv-votes" role="img" aria-label={`${i} de ${d.length} votos registrados`}>
+          {d.map((_, k) => (
+            <i data-on={k < i} key={String(k + 1)} />
+          ))}
+        </div>
         {i < d.length && choices('voto', labels)}
         {bars(
           labels,
@@ -203,11 +325,64 @@ export function Laboratorio({ c, s, act, app }: Tela & { app: App }) {
     return (
       <div>
         {choices('linha', labels)}
-        {bars(['Mínima °C', 'Máxima °C'], [d[day * 2]!, d[day * 2 + 1]!])}
-        <strong>Variação · {d[day * 2 + 1]! - d[day * 2]!} °C</strong>
+        {v.linha === undefined ? (
+          <p>Escolha um dia para abrir o registro do tempo.</p>
+        ) : (
+          <>
+            <div className="sv-summary">
+              <ThermometerSun />
+              {labels[day]} · {d[day * 2 + 1]} − {d[day * 2]} = {d[day * 2 + 1]! - d[day * 2]!} °C
+            </div>
+            {bars(['Mínima °C', 'Máxima °C'], [d[day * 2]!, d[day * 2 + 1]!])}
+            <strong>Quanto variou em cada dia?</strong>
+            <div className="sv-row">
+              {labels.map((label, i) => (
+                <span key={label} className="sv-note">
+                  {label} · {v[`linha:${i}`] ? `${d[i * 2 + 1]! - d[i * 2]!} °C` : '?'}
+                </span>
+              ))}
+            </div>
+          </>
+        )}
       </div>
     )
   }
+  if (c.model !== 'tabela')
+    return (
+      <>
+        <strong>Planilha de rascunho</strong>
+        <p>Digite os números para somar.</p>
+        {scratch.map((value, i) => (
+          <label key={String(i + 1)} className="sv-row">
+            A{i + 1}
+            <input
+              inputMode="decimal"
+              value={value}
+              onChange={(ev) => {
+                const num = ev.target.value
+                if (/^-?\d{0,6}([.,]\d{0,2})?$/.test(num))
+                  setScratch(scratch.map((old, j) => (j === i ? num : old)))
+              }}
+            />
+          </label>
+        ))}
+        <output className="sv-summary">
+          Soma · {fmt(scratch.reduce((t, a) => t + (Number(a.replace(',', '.')) || 0), 0))}
+        </output>
+        <button
+          type="button"
+          onClick={() =>
+            act(
+              'salvar:pc',
+              `tabela|Rascunho|${scratch.map((x, i) => `A${i + 1} = ${x || 0}`).join(' · ')}`,
+              'Rascunho salvo em Arquivos.',
+            )
+          }
+        >
+          Salvar tabela
+        </button>
+      </>
+    )
   const rows = labels
     .map((x, i) => ({ x, i, y: val(`cel:${i}`) }))
     .filter((r) => r.x.toLowerCase().includes(filter.toLowerCase()))
@@ -251,32 +426,42 @@ export function Laboratorio({ c, s, act, app }: Tela & { app: App }) {
           ))}
         </tbody>
       </table>
+      {!rows.length && (
+        <button type="button" onClick={() => set('')}>
+          Ver todas as linhas
+        </button>
+      )}
       {choices('grafico', ['Somar coluna', 'Gráfico de barras', 'Média'], 1)}
       {v.grafico === '2'
         ? bars(
             rows.map((r) => r.x),
             rows.map((r) => r.y),
           )
-        : v.grafico && (
-            <output>
+        : v.grafico &&
+          !!rows.length && (
+            <output className="sv-summary">
+              {v.grafico === '3' ? 'Média' : 'Soma'} {filter ? 'das linhas visíveis' : ''} ·
               {fmt(
                 rows.reduce((t, r) => t + r.y, 0) /
                   (v.grafico === '3' ? Math.max(rows.length, 1) : 1),
               )}
             </output>
           )}
-      <button
-        type="button"
-        onClick={() =>
-          act(
-            'salvar:pc',
-            `tabela|Dados|${rows.map((r) => `${r.x} ${r.y}`).join(', ')}`,
-            'Tabela salva em Arquivos.',
-          )
-        }
-      >
-        Salvar tabela
-      </button>
+      {c.apps.includes('Arquivos') && (
+        <button
+          type="button"
+          disabled={!rows.length}
+          onClick={() =>
+            act(
+              'salvar:pc',
+              `tabela|Dados|${rows.map((r) => `${r.x} ${r.y}`).join(', ')}`,
+              'Tabela salva em Arquivos.',
+            )
+          }
+        >
+          Salvar tabela
+        </button>
+      )}
     </div>
   )
 }

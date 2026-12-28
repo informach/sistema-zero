@@ -277,3 +277,41 @@ test('o documento do React entrega os dados mesmo quando then não retorna outra
   expect((await mapa.access)?.status).toBe(503)
   expect(calls).toHaveLength(0)
 })
+
+test('se o documento esgotar o catálogo, a aba recupera acervo e progresso em um único GET', async () => {
+  setup()
+  const documento = Promise.resolve({
+    retryCatalog: true as const,
+    retryAccess: true,
+    access: null,
+  })
+  const mapa = lerMapa(libraryId, new AbortController().signal, true, documento)
+  expect((await mapa.data).ok).toBe(true)
+  expect(await (await mapa.history).json()).toEqual([])
+  expect((await mapa.access)?.ok).toBe(true)
+  expect(calls).toHaveLength(2)
+  expect(calls[0]?.url).toContain('withProgress=true')
+  expect(calls[1]?.url).toBe(oQueJaFez.acesso(libraryId))
+})
+
+test('a recuperação não insiste na recusa, não entra em ciclo e respeita a saída da aba', async () => {
+  setup(503)
+  const documento = Promise.resolve({
+    retryCatalog: true as const,
+    retryAccess: false,
+    access: null,
+  })
+  const mapa = lerMapa(libraryId, new AbortController().signal, true, documento)
+  expect((await mapa.data).status).toBe(503)
+  expect((await mapa.history).status).toBe(503)
+  expect((await mapa.access)?.ok).toBe(false)
+  expect(calls).toHaveLength(1)
+  const ctrl = new AbortController()
+  const cancelado = lerMapa(libraryId, ctrl.signal, false, documento)
+  ctrl.abort()
+  const resultados = await Promise.allSettled([cancelado.data, cancelado.history])
+  expect(resultados.every((r) => r.status === 'rejected')).toBe(true)
+  const recusa = lerMapa(libraryId, new AbortController().signal, false, Promise.resolve(null))
+  expect((await recusa.data).ok).toBe(false)
+  expect(calls).toHaveLength(1)
+})

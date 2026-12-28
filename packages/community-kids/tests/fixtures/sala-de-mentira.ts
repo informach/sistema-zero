@@ -11,6 +11,7 @@ export type CenaDaSala =
   | 'marcada'
   | 'presencial'
   | 'recepcao'
+  | 'aguardando'
   | 'aberta'
   | 'cancelada'
   | 'terminou'
@@ -85,6 +86,7 @@ const CENAS: Record<
     estado: 'lobby',
     acesso: { status: 'scheduled', canOpen: false, canEnterLobby: true },
   },
+  aguardando: { inicio: -5 * 60_000, estado: 'live', acesso: { canJoinMedia: false } },
   aberta: { inicio: -5 * 60_000, estado: 'live', acesso: { canJoinMedia: true } },
   cancelada: { inicio: -HORA, estado: 'cancelled', acesso: {} },
   terminou: { inicio: -2 * HORA, estado: 'ended', acesso: {} },
@@ -139,7 +141,7 @@ export function sala(cena: CenaDaSala, aparelho?: string): LiveRoomView {
                   learnerId: CRIANCA,
                   displayName: 'Bia',
                   deviceId: aparelho,
-                  admission: 'admitted',
+                  admission: cena === 'aguardando' ? 'waiting' : 'admitted',
                   joinedAt: em(0),
                   seenAt: em(0),
                   handAt: null,

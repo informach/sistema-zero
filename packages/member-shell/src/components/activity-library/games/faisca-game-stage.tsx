@@ -153,6 +153,7 @@ function GameStage({
   tela,
 }: GameStageProps) {
   const [said, falar] = useState<string | null>(null)
+  const [mesa, reiniciarMesa] = useState(0)
   /** O que o Zappy disse por último: a pista e o que falta contam como recado marcado. */
   const [tipo, setTipo] = useState<'dica' | 'quase' | undefined>()
   /**
@@ -402,6 +403,7 @@ function GameStage({
     setSaid((segundoGesto ? hints : dicas)[index] ?? null, 'dica')
   }
   function recomecar() {
+    if (config.mechanic === 'simulador') reiniciarMesa((n) => n + 1)
     setTeste(null)
     setSaid(null)
     setView('cartao')
@@ -513,6 +515,7 @@ function GameStage({
         </div>
       ) : (
         <FaiscaGameFields
+          key={config.mechanic === 'simulador' ? mesa : undefined}
           id={stepId}
           config={config}
           state={state}
@@ -608,6 +611,7 @@ function GameStage({
       >
         <Palco
           lugar={tela.lugar}
+          solto={config.mechanic === 'simulador'}
           aviso={
             antes ? (
               <AvisoCurto
@@ -630,7 +634,10 @@ function GameStage({
         >
           {/* A balança e o encaixe já medem as peças pela largura disponível (M3Quadro).
               As cartas se reorganizam por largura, sem encolher os botões de áudio. */}
-          {config.mechanic === 'pesos' || config.mechanic === 'cobrir' || escolherCarta ? (
+          {config.mechanic === 'simulador' ||
+          config.mechanic === 'pesos' ||
+          config.mechanic === 'cobrir' ||
+          escolherCarta ? (
             <div className="fg-stage w-full min-w-0">{pecas}</div>
           ) : (
             <AreaDoJogo congelada={passed}>{pecas}</AreaDoJogo>

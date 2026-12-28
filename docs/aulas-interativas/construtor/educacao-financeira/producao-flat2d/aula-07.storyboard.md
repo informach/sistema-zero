@@ -43,7 +43,7 @@ Duração estimada: 86 s (pela fala, com 7 s de pausas) · Elenco: Helena · Cen
 | 7 | “um número chamado PIB” | comparação | Uma caixa com o rótulo PIB recebe a barra do pão e o conserto. | sem gesto novo | rua | nomear |
 | 8 | “este ano a cidade produziu mais” | comparação | A caixa do PIB fica maior que a do ano passado. | Helena `pensar` | caixa do ano passado | comparar anos |
 | 9 | “dá para saber se cada família da cidade passou a ganhar mais?” | comparação | Casinhas com pontos de interrogação ao lado da caixa, sem divisão desenhada. **Pausa de 4 s.** | Helena `escuta`, boca em repouso | tudo | passar a vez |
-| 10 | “Comece pelo jornal. Encontre a meta antiga, a nova e a diferença entre elas.” | conjunto | Depois da pausa, voltar ao caso inicial. Mostrar recorte do jornal com os três lugares vazios. Dar tempo para reconhecer o cenário. | Helena apresenta o primeiro caso | objetos | retomar a primeira tarefa |
+| 10 | “Abra o Jornal. Compare a taxa das duas edições. Quantos pontos percentuais ela subiu?” | conjunto | Alterne entre as duas edições do Jornal. Mantenha a taxa e o número da edição juntos no enquadramento. | Helena apresenta o primeiro caso | objetos | retomar a primeira tarefa |
 | 11 | “Depois, escolha o que entra na produção da cidade neste ano.” | conjunto | Ao lado, mostrar padaria, oficina e bicicleta usada. Para terminar, devolver o foco ao primeiro caso. Nenhuma resposta marcada. | Helena acompanha a troca com o olhar | primeiro caso | situar a segunda tarefa |
 
 **Pausas de participação:** 2, somando 7 s. Nelas a imagem fica parada, Helena fica em escuta com a boca em repouso e nada se revela antes do fim.

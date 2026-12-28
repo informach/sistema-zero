@@ -516,3 +516,33 @@ test('a leitura do documento mantém os limites, isola o progresso e não reapro
   data = { ...catalog, extra: true }
   expect(await ler(false)).toBeNull()
 })
+
+test('o HTML transfere apenas o 503 transitório do acervo para a aba, sem reaproveitar a chave', async () => {
+  const { initialLibraryMap } = await import('../src/routes/activity-player')
+  for (const [status, retryAfter, inicio] of [
+    [503, undefined, 200],
+    [503, undefined, 403],
+    [503, '5', 200],
+    [403, undefined, 200],
+    [429, undefined, 200],
+    [401, undefined, 200],
+  ] as const) {
+    let reads = 0
+    const result = await initialLibraryMap(
+      async (path, options) => {
+        expect(options.method).toBe('GET')
+        if (path.endsWith('/access')) return { status: inicio, body: { private: 'nunca' } }
+        reads++
+        return { status, retryAfter, body: { private: 'nunca' } }
+      },
+      randomUUID(),
+      true,
+    )
+    expect(reads).toBe(1)
+    expect(result).toEqual(
+      status === 503 && !retryAfter
+        ? { retryCatalog: true, retryAccess: inicio === 200, access: null }
+        : null,
+    )
+  }
+})

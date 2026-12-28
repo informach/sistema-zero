@@ -138,9 +138,9 @@ export function isCampaignRefusal(
 class CampaignProblem extends CompilerProblem {}
 
 /**
- * O cenário do Molda (lote D; MP-36, 28/12/2026): no Jogo 3D a colisão do cenário entra no kernel
- * (`moldaScene.ts`); nos outros motores 3D o projeto que pede um cenário é recusado com o lugar do
- * bloco e o que trocar. Vai no caminho `$.scene`.
+ * O cenário do Molda (lote D; MP-36 e MP-37, 28/12/2026): no Jogo 3D e no Jogo 3D Avançado a
+ * colisão do cenário entra no kernel (`moldaScene.ts`); no Mundo 3D o projeto que pede um cenário é
+ * recusado com o lugar do bloco e o que trocar. Vai no caminho `$.scene`.
  */
 class MoldaSceneProblem extends CompilerProblem {}
 

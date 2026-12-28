@@ -42,7 +42,7 @@ export function desenhoDasMissoes(paradas: readonly FaiscaParada[]) {
   } satisfies DesenhoDaEtapa
 }
 
-const PREFIXO = 'Laboratório · '
+import { nomeDoLaboratorio } from '@sistemazero/core/activity-library/activity-title'
 
 type ComTitulo = { title: string }
 type Laboratorio<T> = { nome: string; atividade: T }
@@ -64,7 +64,7 @@ export function separarLaboratorios<T extends ComTitulo>(atividades: readonly T[
   const laboratorios: Laboratorio<T>[] = []
   let paradas: T[] | undefined
   for (const [i, atividade] of atividades.entries()) {
-    const nome = atividade.title.startsWith(PREFIXO) && atividade.title.slice(PREFIXO.length).trim()
+    const nome = nomeDoLaboratorio(atividade.title)
     if (nome) {
       paradas ??= atividades.slice(0, i)
       laboratorios.push({ nome, atividade })

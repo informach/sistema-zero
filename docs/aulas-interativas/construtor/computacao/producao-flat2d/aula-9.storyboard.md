@@ -23,7 +23,7 @@ Duração estimada: 65 s (pela fala) · Elenco: Helena, Debinha criança · Cen�
 
 **Voz da Debinha:** “Eu adoro sorvete, por isso desenhei um!” A Helena grava o clipe inteiro, com esta frase; na montagem, a voz dela entra no lugar.
 
-**Termina em:** Helena aponta a imagem e a mensagem do mesmo cartaz, uma de cada vez.
+**Termina em:** o primeiro pedido do Faça você em foco, sem resposta marcada.
 
 **Acervo usado:** `helena`, `debinha-crianca`; cenário `sala-da-estacao`; objetos `mural-da-estacao`, `cartaz-claro`, `cartaz-contraste`, `sorvete`, `luva-e-garrafinha`, `tiras-de-contraste`, `versoes-do-cartaz`.
 
@@ -42,10 +42,10 @@ Duração estimada: 67 s (pela fala) · Elenco: Helena, Dedé criança, Zappy ·
 | 7 | “Em que ordem você mostraria as duas telas?” | comparação | As duas miniaturas soltas ao lado de duas molduras vazias numeradas 1 e 2, pulsando. **Pausa de 4 s.** | Helena `escuta`, boca em repouso | tudo | ordenar |
 | 8 | “Começar pela descoberta prende a atenção” | comparação | A tela das tampinhas vai para a moldura 1 e a do coletor para a moldura 2; as interrogações da plateia somem. | Helena `apresentar` | telão | confirmar e explicar |
 | 9 | “o que você faria para conferir se a história funciona?” | médio da professora | O telão apagado ao fundo e o controle parado na mão do Dedé. **Pausa de 5 s.** | Helena `escuta`, boca em repouso | tudo | planejar a revisão |
-| 10 | “Agora é a sua vez:” | médio da professora | Helena volta ao primeiro plano; ao fundo, uma folha de cartaz em branco e duas telas vazias. | Helena `apresentar` | folha e telas | passar a vez |
+| 10 | “Agora é a sua vez:” | médio e detalhe da tela | Helena apresenta o painel. Passe do convite para Slides. Mostre os dois campos, o nome do arquivo e o comando de apresentação depois de salvar um exemplo. | Helena `apresentar` | aplicativo | passar a vez |
 
 **Voz do Zappy:** “Por que eu jogaria a tampinha lá?” A Helena grava o clipe inteiro, com esta frase; na montagem, a voz dele entra no lugar.
 
-**Termina em:** uma folha de cartaz em branco e duas telas vazias; Helena em escuta.
+**Termina em:** o primeiro pedido do Faça você em foco, sem resposta marcada.
 
 **Acervo usado:** `helena`, `dede-crianca`, `zappy`; cenário `patio-da-estacao`; objetos `telao-de-pano`, `plateia-em-silhueta`, `controle`, `tela-descoberta`, `tela-pedido`, `molduras-numeradas`, `mesa-do-atelie`.

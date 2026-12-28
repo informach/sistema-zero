@@ -439,6 +439,26 @@ SZGame3D.loadScene(cena, ${JSON.stringify(fonte.assetId)});`
     expect(result.manifest.rulesHash).toBe(lab.rulesHash)
   }, 60_000)
 
+  test('MP-37: o Jogo 3D Avançado com o cenário do Molda abre a sala com o mesmo resultado do laboratório', async () => {
+    const { criarTransporteDeEnsaio } = await import('../../../testing/scene3dTransportFixture')
+    const fonte = await criarTransporteDeEnsaio({ comRampa: true })
+    const raw = familyProject('cooperative', 'game-3d-advanced')
+    raw.assets = fonte.assets as never
+    raw.files['script.js'] += `
+SZGameKit3D.loadScene(${JSON.stringify(fonte.assetId)});`
+    const result = await compileSavedMultiplayerProject(raw, COMMITTED_KERNEL_HASH, signal())
+    if (!result.ok) throw new Error(`recusado: ${result.reason} ${result.detail ?? ''}`)
+    expect(result.manifest.engine).toMatchObject({ engineId: 'game-3d-advanced' })
+    expect(result.rules.entities.some((e) => e.id.startsWith('cenario-molda-'))).toBe(true)
+    expect(result.rules.assets.some((a) => a.kind === 'packed-trimesh')).toBe(true)
+    const lab = await compileForLab(
+      await prepareEditableStudioProject(raw),
+      COMMITTED_KERNEL_HASH,
+      signal(),
+    )
+    expect(result.manifest.rulesHash).toBe(lab.rulesHash)
+  }, 60_000)
+
   test('a entrada de servidor carrega e compila num processo sem DOM', async () => {
     const run = Bun.spawn(
       [

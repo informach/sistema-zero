@@ -58,9 +58,12 @@ const proposta = [
 ]
 
 if (cena === 'video') transmitirNaProva()
-const cenaDaSala = (cena === 'caiu' || cena === 'video' ? 'aberta' : cena) as CenaDaSala
+const cenaDaSala = (
+  cena === 'caiu' || cena === 'video' || cena === 'encerrou-na-chamada' ? 'aberta' : cena
+) as CenaDaSala
 let aparelho: string | undefined
 let entrouEm = 0
+let encerrou = false
 
 const fetchDaPagina = window.fetch.bind(window)
 window.fetch = (async (input: RequestInfo | URL, init?: RequestInit) => {
@@ -80,10 +83,29 @@ window.fetch = (async (input: RequestInfo | URL, init?: RequestInit) => {
           ),
         )
   if (url.pathname.startsWith('/api/live/courses/')) return Response.json(AULA)
-  if (/^\/api\/live\/sessions\/[^/]+$/.test(url.pathname))
-    return cena === 'caiu' && entrouEm && Date.now() - entrouEm > 1500
-      ? Response.json({ error: { message: 'A conexão caiu.' } }, { status: 503 })
-      : Response.json(sala(cenaDaSala, aparelho))
+  // A professora encerra entre a entrada e o primeiro sinal de presença.
+  if (cena === 'encerrou-na-chamada' && url.pathname.endsWith('/heartbeat')) {
+    encerrou = true
+    return Response.json(
+      { error: { code: 'LIVE_CONFLICT', message: 'Este encontro já terminou.' } },
+      { status: 409 },
+    )
+  }
+  if (/^\/api\/live\/sessions\/[^/]+$/.test(url.pathname)) {
+    if (cena === 'caiu' && entrouEm && Date.now() - entrouEm > 1500)
+      return Response.json({ error: { message: 'A conexão caiu.' } }, { status: 503 })
+    const room = sala(encerrou ? 'terminou' : cenaDaSala, aparelho)
+    // A professora avança uma parte com a turma já na sala.
+    if (cena === 'aberta' && location.hash === '#placar' && room.occurrence)
+      return Response.json({
+        ...room,
+        occurrence: {
+          ...room.occurrence,
+          sections: { openedIds: ['partida', 'chave', 'placar'], currentId: 'placar' },
+        },
+      })
+    return Response.json(room)
+  }
   if (url.pathname.endsWith('/join')) {
     aparelho = JSON.parse(String(init?.body)).deviceId
     entrouEm = Date.now()

@@ -22,7 +22,7 @@ Duração estimada: 63 s (pela fala) · Elenco: Helena, Dedé criança, Debinha 
 
 **Voz da Debinha:** “Ah, não, a bateria do tablet acabou!” A Helena grava o clipe inteiro, com esta frase; na montagem, a voz dela entra no lugar.
 
-**Termina em:** A anotação enviada pela escola aparece na tela da coordenação. Helena confere as duas telas.
+**Termina em:** o primeiro pedido do Faça você em foco, sem resposta marcada.
 
 **Acervo usado:** `helena`, `dede-crianca`, `debinha-crianca`; cenário `clareira-do-acampamento`; objetos `barracas`, `lanternas`, `tres-ferramentas`, `caderno-de-campo`, `tablet-sem-bateria`, `icone-de-sinal`, `icones-das-condicoes`, `predio-da-cidade`.
 
@@ -41,10 +41,10 @@ Duração estimada: 68 s (pela fala) · Elenco: Helena, Debinha criança, Zappy 
 | 7 | “Que permissão você daria para ela? Pense na resposta.” | comparação | Os três ícones ao lado de um ícone de professora com prancheta; nada se liga. **Pausa de 4 s.** | Helena `escuta`, boca em repouso | tudo | escolher a permissão |
 | 8 | “Só para ver.” | detalhe | O olho se liga ao ícone da professora. | Helena `apresentar` | lápis e cadeado | confirmar o aquecimento |
 | 9 | “E para quem não faz parte da peça,” | superior | O mapa da cidade com outras casas em volta, apagadas; o documento no meio, parado. **Pausa de 5 s.** | Helena `escuta`, boca em repouso | tudo | justificar o acesso |
-| 10 | “Agora é a sua vez:” | médio da professora | Helena volta ao primeiro plano; ao fundo, o vale sem sinal com o caderno e o tablet, e o mapa da reserva entre duas salas, parados. | Helena `apresentar` | vale e mapa | passar a vez |
+| 10 | “Agora é a sua vez:” | médio e detalhe da tela | Helena apresenta o painel. Mostre a rede desativada, a escrita em Texto e o salvamento local. Corte para a segunda missão com a rede ativa e mostre Compartilhar no mapa da Nuvem. | Helena `apresentar` | aplicativo | passar a vez |
 
 **Voz do Zappy:** “Deixa todo mundo mexer, assim fica mais rápido!” A Helena grava o clipe inteiro, com esta frase; na montagem, a voz dele entra no lugar.
 
-**Termina em:** o vale sem sinal e o mapa da reserva entre duas salas, parados; Helena em escuta.
+**Termina em:** o primeiro pedido do Faça você em foco, sem resposta marcada.
 
 **Acervo usado:** `helena`, `debinha-crianca`, `zappy`; cenário `cidade-tres-casas`; objetos `tres-casas`, `foto-da-folha`, `cursor`, `documento-compartilhado`, `icones-de-permissao`, `icone-professora`, `mapa-da-reserva`.

@@ -34,11 +34,13 @@ export const GAME_KIT_3D_MULTIPLAYER_HOOKS: GameKit3DNativeHostHooks = Object.fr
 })
 
 /**
- * As variantes que a prévia Multiplayer aceita: só a sem o cenário do Molda (o documento da partida
- * ainda não leva o módulo das cenas) e sem a aba Investigar.
+ * As variantes que a prévia Multiplayer aceita, sem a aba Investigar: a sem o cenário do Molda e,
+ * desde a MP-37 (28/12/2026), a completa, com o cenário (a colisão do cenário está no kernel e o
+ * documento da partida leva o módulo das cenas). A primeira é a de antes.
  */
 export const GAME_KIT_3D_MULTIPLAYER_VARIANTS: readonly string[] = Object.freeze([
   GAME_KIT_3D_WITHOUT_SCENE_VARIANT,
+  '',
 ])
 
 const composed = new Map<string, string>()
@@ -54,11 +56,21 @@ export function gameKit3DMultiplayerRuntimeForVariant(variant: string): string {
 
 /**
  * A variante Multiplayer do runtime individual que a prévia acabou de carregar, ou `null` quando
- * ele não é uma das variantes aceitas (por exemplo, o motor com o cenário do Molda).
+ * ele não é uma das variantes aceitas (por exemplo, o motor com a aba Investigar).
  */
 export function gameKit3DMultiplayerRuntimeFor(individual: string): string | null {
   for (const variant of GAME_KIT_3D_MULTIPLAYER_VARIANTS)
     if (gameKit3DRuntimeForVariant(variant) === individual)
       return gameKit3DMultiplayerRuntimeForVariant(variant)
   return null
+}
+
+/**
+ * A mesma troca, só para a variante SEM o cenário do Molda: a que a tabela das cópias do Pro
+ * qualifica no Jogo 3D Avançado (MP-44). O Jogo 3D do Pro já leva o cenário (MP-50).
+ */
+export function gameKit3DMultiplayerRuntimeWithoutSceneFor(individual: string): string | null {
+  return gameKit3DRuntimeForVariant(GAME_KIT_3D_WITHOUT_SCENE_VARIANT) === individual
+    ? gameKit3DMultiplayerRuntimeForVariant(GAME_KIT_3D_WITHOUT_SCENE_VARIANT)
+    : null
 }

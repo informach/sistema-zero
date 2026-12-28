@@ -29,21 +29,27 @@ export function lerMapa(
   comAcesso = false,
   documento?: MapaInicial['dados'],
 ) {
-  if (documento) {
-    // O then do React Flight não encadeia. Converter em promessa nativa antes de dividir.
-    const dados = Promise.resolve(documento).then((resultado) => {
-      signal.throwIfAborted()
-      return resultado
-    })
-    const indisponivel = () => new Response(null, { status: 503 })
+  if (!documento) return buscarMapa(libraryId, signal, comAcesso)
+  // O then do React Flight não encadeia. A promessa nativa compartilha uma
+  // eventual recuperação entre o mapa e o progresso, mesmo se ambos montarem juntos.
+  const indisponivel = () => new Response(null, { status: 503 })
+  const leitura = Promise.resolve(documento).then((r) => {
+    signal.throwIfAborted()
+    if (r?.retryCatalog) return buscarMapa(libraryId, signal, comAcesso && r.retryAccess)
     return {
-      data: dados.then((r) => (r ? Response.json(r.page) : indisponivel())),
-      history: dados.then((r) => (r ? Response.json(r.progress) : indisponivel())),
-      access: comAcesso
-        ? dados.then((r) => (r?.access ? Response.json(r.access) : indisponivel()))
-        : undefined,
+      data: r ? Response.json(r.page) : indisponivel(),
+      history: r ? Response.json(r.progress) : indisponivel(),
+      access: comAcesso && r?.access ? Response.json(r.access) : undefined,
     }
+  })
+  return {
+    data: leitura.then((r) => r.data),
+    history: leitura.then((r) => r.history),
+    access: comAcesso ? leitura.then((r) => r.access ?? indisponivel()) : undefined,
   }
+}
+
+function buscarMapa(libraryId: string, signal: AbortSignal, comAcesso: boolean) {
   const query = libraryItemsPageQuery(null)
   const combinado = sessionFetch(
     `/api/bibliotecas/acervo/${libraryId}?${query}&withProgress=true`,

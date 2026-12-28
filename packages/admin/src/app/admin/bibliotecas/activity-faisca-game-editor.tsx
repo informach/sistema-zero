@@ -634,9 +634,11 @@ export function ActivityFaiscaGameEditor({ id, value, disabled, onChange }: Prop
       >
         <Select
           id={`${id}-faisca-round`}
-          value=""
           onChange={(event) => {
-            const next = fromRound(event.target.value)
+            const next = fromRound(event.currentTarget.value)
+            // É um comando, não um campo persistente. Volte à primeira opção só
+            // na escolha, sem percorrer o catálogo a cada tecla no enunciado.
+            event.currentTarget.selectedIndex = 0
             if (next) onChange(next)
           }}
         >

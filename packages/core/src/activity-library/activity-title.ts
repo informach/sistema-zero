@@ -5,4 +5,8 @@
 const FIM_DA_EQUIPE =
   /(?: · (?:Finanças do [^·]+|Vila das Moedas|Moedinhas e planos|Básico|Intermediário|Avançado))+$/
 
+// O marcador cadastrado separa os treinos extras das paradas originais do mapa.
+const PREFIXO = 'Laboratório · '
+export const nomeDoLaboratorio = (title: string) =>
+  title.startsWith(PREFIXO) ? title.slice(PREFIXO.length).trim() : ''
 export const activityLearnerTitle = (title: string): string => title.replace(FIM_DA_EQUIPE, '')

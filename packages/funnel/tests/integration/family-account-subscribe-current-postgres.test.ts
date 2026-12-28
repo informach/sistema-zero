@@ -113,9 +113,11 @@ describe.skipIf(!base)('FAM49: aceite próprio durável da assinatura', () => {
     }
     const stages = pendingStageDoubles(),
       payments = recordingPayments()
+    const store = createFamilyOrderStore(db)
+    const catalog = { scope: async () => familyQuoteLibraryScope(quote), claim: async () => quote }
     const service = createFamilyOrderService({
-      store: createFamilyOrderStore(db),
-      catalog: { scope: async () => familyQuoteLibraryScope(quote), claim: async () => quote },
+      store,
+      catalog,
       family: stages.family,
       libraries: stages.libraries,
       workshops: stages.workshops,
@@ -155,6 +157,11 @@ describe.skipIf(!base)('FAM49: aceite próprio durável da assinatura', () => {
       stages,
       payments,
       service,
+      store,
+      catalog,
+      expire: () => {
+        now = new Date(now.getTime() + 2000)
+      },
       subscribe,
       send,
       authority,
@@ -195,6 +202,47 @@ describe.skipIf(!base)('FAM49: aceite próprio durável da assinatura', () => {
       expect(ctx.payments.calls).toHaveLength(0)
     })
   }
+
+  test('a leitura da família começa sem esperar o escopo e o replay não cobra de novo', async () => {
+    const ctx = setup()
+    const { scope } = ctx.catalog
+    const { captureFamilyState } = ctx.store
+    let liberar!: () => void
+    const iniciou = new Promise<void>((resolve) => {
+      liberar = resolve
+    })
+    ctx.catalog.scope = async () => {
+      await iniciou
+      return scope()
+    }
+    ctx.store.captureFamilyState = (...args) => {
+      liberar()
+      return captureFamilyState(...args)
+    }
+    const pedido = await ctx.send()
+    expect((await ctx.send()).orderId).toBe(pedido.orderId)
+    expect(await rows(ctx.accountId)).toHaveLength(1)
+    expect(ctx.payments.calls).toHaveLength(1)
+  })
+
+  test('sessão vencida durante as leituras paralelas impede reserva, pedido e cobrança', async () => {
+    const ctx = setup()
+    const { scope, claim } = ctx.catalog
+    let reservas = 0
+    ctx.catalog.scope = async () => {
+      const result = await scope()
+      ctx.expire()
+      return result
+    }
+    ctx.catalog.claim = async () => {
+      reservas++
+      return claim()
+    }
+    expect(await failure(ctx.send())).toBeInstanceOf(FamilyAccountAuthorityUnavailableError)
+    expect(reservas).toBe(0)
+    expect(await rows(ctx.accountId)).toHaveLength(0)
+    expect(ctx.payments.calls).toHaveLength(0)
+  })
 
   test('cartão conserva o comando autorizado e não sai na vista ou no replay', async () => {
     const ctx = setup(false, randomUUID(), 'card')

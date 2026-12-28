@@ -380,6 +380,7 @@ export function LearningBuilder({
       </fieldset>
 
       {avisoDaTroca}
+      {kids && <ModelosDeLaboratorio />}
       {a.type === 'project-play' && <ProjectPlayEditor value={a} onChange={activity} />}
       {a.type === 'faisca-game' && (
         // O jogo da Faísca vem do manifesto do curso (seção "Faça você"): cada momento é uma rodada
@@ -895,6 +896,104 @@ export function LearningBuilder({
   )
 }
 const Mesa = lazy(() => import('@sistemazero/member-shell/components/simulador'))
+type ModeloDeLaboratorio = {
+  config: { id: string; title: string; apps: string[] }
+  prompt: string
+  solution: unknown
+}
+function ModelosDeLaboratorio() {
+  const [models, list] = useState<ModeloDeLaboratorio[]>([])
+  const [index, choose] = useState(0)
+  const [open, toggle] = useState(false)
+  const [busy, setBusy] = useState(false)
+  const [message, notify] = useState('')
+  const code = useRef<HTMLTextAreaElement>(null)
+  const model = models[index]
+  async function load() {
+    notify('')
+    if (open || models.length) {
+      toggle(!open)
+      return
+    }
+    setBusy(true)
+    try {
+      const data = await import('../../lib/modelos-laboratorio.json')
+      list(data.default)
+      toggle(true)
+    } catch {
+      notify('Não foi possível abrir os modelos. Tente novamente.')
+    } finally {
+      setBusy(false)
+    }
+  }
+  async function copy() {
+    if (!code.current) return
+    try {
+      await navigator.clipboard.writeText(code.current.value)
+      notify('Interação copiada. Cole no campo interaction do manifesto.')
+    } catch {
+      code.current.focus()
+      code.current.select()
+      notify('Texto selecionado. Use o comando de copiar do seu dispositivo.')
+    }
+  }
+  return (
+    <div className="space-y-3 rounded-xl border border-border p-4 text-sm">
+      <Button type="button" variant="outline" aria-expanded={open} disabled={busy} onClick={load}>
+        {busy
+          ? 'Abrindo modelos…'
+          : open
+            ? 'Fechar modelos de laboratório'
+            : 'Modelos de laboratório'}
+      </Button>
+      {open && model && (
+        <>
+          <p>
+            Experimente uma missão do Construtor e copie a interação para o manifesto. A aula aberta
+            fica como está.
+          </p>
+          <Field label="Escolha uma missão">
+            <Select
+              value={index}
+              onChange={(e) => {
+                choose(Number(e.target.value))
+                notify('')
+              }}
+            >
+              {models.map(({ config }, i) => (
+                <option key={config.id} value={i}>
+                  {config.apps[0]} · {config.title}
+                </option>
+              ))}
+            </Select>
+          </Field>
+          <p>{model.prompt}</p>
+          <Ensaio key={model.config.id} config={model.config} solution={model.solution} />
+          <details>
+            <summary className="cursor-pointer font-semibold">Usar no manifesto</summary>
+            <p>
+              Na nova rodada, ajuste o enunciado, as pistas e os dados. Dê o mesmo identificador
+              novo a config.id e solution.id. Revise as regras e teste o exemplo antes de importar.
+            </p>
+            <textarea
+              aria-label="Interação do laboratório"
+              ref={code}
+              readOnly
+              rows={7}
+              className="my-2 w-full rounded-lg border bg-background p-2 font-mono"
+              value={JSON.stringify(model, null, 2)}
+            />
+            <Button type="button" onClick={copy}>
+              Copiar interação
+            </Button>
+          </details>
+        </>
+      )}
+      <p role="status">{message}</p>
+    </div>
+  )
+}
+
 function Ensaio({ config, solution }: { config: unknown; solution: unknown }) {
   const [open, set] = useState(false)
   const ensaio = useMemo(() => {
@@ -926,13 +1025,24 @@ function MissaoEmTeste({
   s: ReturnType<typeof simSolution.parse>
 }) {
   const [p, play] = useState(() => simLogica.initialPlay(c))
+  const [attempt, restart] = useState(0)
   if (!open) return null
   const feedback = simLogica.evaluate(c, s, p, { kind: 'faisca_game', play: p })
   return (
     <Suspense fallback="Abrindo…">
-      <Mesa config={c} play={p} onPlay={play} disabled={false} />
-      <p>{feedback.feedback}</p>
-      <button type="button" onClick={() => play(simLogica.initialPlay(c))}>
+      <Mesa key={attempt} config={c} play={p} onPlay={play} disabled={false} />
+      <p role="status">
+        {p.steps.length
+          ? feedback.feedback
+          : 'Experimente a missão. Esta prévia não altera o progresso do aluno.'}
+      </p>
+      <button
+        type="button"
+        onClick={() => {
+          restart((n) => n + 1)
+          play(simLogica.initialPlay(c))
+        }}
+      >
         Reiniciar prévia
       </button>
     </Suspense>

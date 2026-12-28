@@ -1,0 +1,58 @@
+{
+  "data": "2026-12-28",
+  "curso": "o-peixe-vai-e-volta",
+  "sequencial": true,
+  "percentualVideo": 95,
+  "aulas": [
+    {
+      "aula": 1,
+      "slug": "aula-1",
+      "revisaoPublicada": "cf17b1ef13d1cd501ac59b90369a15d2eaf0085684ed2235a2e13f962ab9a3b4",
+      "partes": [
+        {
+          "parte": 1,
+          "segundos": 64,
+          "sha256Mp4": "8417a486d40485267a4355c020bd6b38db596a695cbee1c096483d4ac2155c45",
+          "sha256Capa": "4bd6be7b74bb9b252c8d7fce86e1134f85196bb3761a4908f032229b5c689c4c"
+        },
+        {
+          "parte": 2,
+          "segundos": 126,
+          "sha256Mp4": "819db3c3f6821b5595090404b849f2ab7b8fb502a10f6d3d9e4487fd1067c809",
+          "sha256Capa": "ec51e1d3cc1bfc77fd53598f703044091fe5a98f0817d387f6f4f0b3a59ebf91"
+        },
+        {
+          "parte": 3,
+          "segundos": 105,
+          "sha256Mp4": "2aaeb59c64f477b7b75895016a3ded56bf6bacbbc61ebc3a7308dc87417544a2",
+          "sha256Capa": "1d8d35092476b5040a5dfa7095548fa51f6bcc17d11de67dd196d0742abb59f6"
+        }
+      ]
+    },
+    {
+      "aula": 2,
+      "slug": "aula-2",
+      "revisaoPublicada": "3a8a65618123c88a6f3e758ea0aa8fc55f72851939a689972851eff3af395b82",
+      "partes": [
+        {
+          "parte": 1,
+          "segundos": 110,
+          "sha256Mp4": "86e7b4323c447271da6c4fd8d9f8b24534b738de546a40edf19fb2c921482596",
+          "sha256Capa": "8099dc1a648a47bb0195327cbbc63392dd2f8da32216572ecf985313250b0cf8"
+        },
+        {
+          "parte": 2,
+          "segundos": 108,
+          "sha256Mp4": "b7c505954f3edc63d5a01c26d4b0d0b282f4468bb129d236de05717f10222692",
+          "sha256Capa": "88eb58c00053a240e04ba65ace2b979d4f8f48de35eeba058be62be1c62453b0"
+        },
+        {
+          "parte": 3,
+          "segundos": 117,
+          "sha256Mp4": "29fe577cccc30638e3fa9f2feae7faaf093066eed3022692f92ddfbc34d13a87",
+          "sha256Capa": "029bc527f68340e78cfebd2895c0b26ac9bb02ac3748b0fc101c9495ce3746d2"
+        }
+      ]
+    }
+  ]
+}
