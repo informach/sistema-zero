@@ -142,6 +142,13 @@ Serviço de salas das partidas (porta 3019). Visão geral e deploy no [README](R
   e as ações com motivo (`moderation_decisions`, só inserção). A busca chega pronta do BFF do
   Admin: `code`, `title` e `people` (ids achados no Auth), em OU; o Uso tira `excludeAccountIds`.
   `rooms.title` é o nome do projeto conferido na criação (`ResolvedRoomOrigin.title`), só exibição.
+  28/12/2026: `status=closed` lista as encerradas dos últimos 30 dias (ordem e cursor pelo
+  `closed_at`) com o `close_reason` cru (a tela escreve a causa); `origin` filtra pela origem do
+  jogo (a fila das publicações); `GET /v1/admin/rooms/:id/rights` devolve o direito gravado na sala
+  e o que o Members resolve agora (`HostingRightsReader` → `MembersHostingRights`, rota privada
+  `HOSTING_RIGHTS_PATH` com o `MP_MEMBERS_HOSTING_TOKEN`). A sala da turma e a prévia da equipe não
+  perguntam. O cartão do responsável (`GuardianRoomsService.view`) leva o mesmo direito
+  (`rights`), perguntado só DEPOIS da guarda conferida; o Members fora dá `null`.
 - **Capacidade global e custo (MP-54, migration 0027).** `CapacityPolicy.admit` decide só se uma
   sala NOVA cabe, na transação da criação, sob a trava `mp.capacity` (sempre DEPOIS das do autor e
   dos anfitriões) e com a contagem no banco (`capacityOpenRooms`: todas as contas, a reservada
