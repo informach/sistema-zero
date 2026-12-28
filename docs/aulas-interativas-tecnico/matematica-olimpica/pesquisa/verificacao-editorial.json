@@ -74,7 +74,18 @@
   "simulados": 16,
   "questoesDeSimulado": 306,
   "alternativasVerificadas": 288,
-  "lacunasDaMatriz": [],
+  "lacunasDaMatriz": [
+    {
+      "faixa": "construtor",
+      "aula": "garantir-e-pensar-no-pior-caso",
+      "nivel": "intermediarias"
+    },
+    {
+      "faixa": "construtor",
+      "aula": "por-cento-uma-parte-de-que",
+      "nivel": "avancadas"
+    }
+  ],
   "errors": [],
   "contagens": [
     {
@@ -250,36 +261,36 @@
         "sha256": "b0316ee2f7457a5ec54bcad60a0ac433486cd6b3ca27aef9c16e667732ab0314"
       },
       {
-        "arquivo": "docs/aulas-interativas/construtor/matematica-olimpica/simulados/adaptado-canguru-e.v2.privado.json",
-        "sha256": "ae61811565021a839db4a2215216b4a0a075df80ce07671c4b5002bebc969698"
+        "arquivo": "docs/aulas-interativas/construtor/matematica-olimpica/simulados/adaptado-canguru-e.v3.privado.json",
+        "sha256": "5c30b25b1d116848aec1ed80256b40cc86bad76b142b9d9939dcb508445a0f25"
       },
       {
-        "arquivo": "docs/aulas-interativas/construtor/matematica-olimpica/simulados/canguru-p.v2.privado.json",
-        "sha256": "040ea097b4aabaffd23902c4b60244c9b53494c0d50fb567ce2afb53fa2a8f43"
+        "arquivo": "docs/aulas-interativas/construtor/matematica-olimpica/simulados/canguru-p.v3.privado.json",
+        "sha256": "6d6e079e581ee59e04e2196a37984967e3203bb84f1144b23ea21e0ecdf5d3bc"
       },
       {
-        "arquivo": "docs/aulas-interativas/construtor/matematica-olimpica/simulados/importacao/adaptado-canguru-e.v2.json",
-        "sha256": "356dfbe607e8209b5f7ac3be12e6b629ba177de487cda15e1c7e1adc05ab50d2"
+        "arquivo": "docs/aulas-interativas/construtor/matematica-olimpica/simulados/importacao/adaptado-canguru-e.v3.json",
+        "sha256": "97db3283e92fe5aedbb4a540e269991722b31b32e39d5725e515a1ecbc18eb11"
       },
       {
-        "arquivo": "docs/aulas-interativas/construtor/matematica-olimpica/simulados/importacao/canguru-p.v2.json",
-        "sha256": "2b4cd6ef239fc36ac46a567bde08388da5cf520c136a2abe616dbd83b08ea465"
+        "arquivo": "docs/aulas-interativas/construtor/matematica-olimpica/simulados/importacao/canguru-p.v3.json",
+        "sha256": "719c5b1fe1d974cbcaa66f9ae029e53cc4c90bca8a4c6ff05e11a455c687c910"
       },
       {
-        "arquivo": "docs/aulas-interativas/construtor/matematica-olimpica/simulados/importacao/mirim-2-fase-1.v2.json",
-        "sha256": "bcc24452398ca430862d2699c3180e3b859ea25b1c5ffcf69ec3d16fb37b30f7"
+        "arquivo": "docs/aulas-interativas/construtor/matematica-olimpica/simulados/importacao/mirim-2-fase-1.v3.json",
+        "sha256": "ed4cb181cf446a83d84b5d84a0fe5d42d8033625a719e45f6a8a6171ee5500c1"
       },
       {
-        "arquivo": "docs/aulas-interativas/construtor/matematica-olimpica/simulados/importacao/mirim-2-fase-2.v3.json",
-        "sha256": "a032580c65e292fa01552651ea4f2f614cf127af3e8c64a010d664e4062d6407"
+        "arquivo": "docs/aulas-interativas/construtor/matematica-olimpica/simulados/importacao/mirim-2-fase-2.v4.json",
+        "sha256": "b961c7123781bc4e49b2b394195c2ebf424d95a62b8c6b2a7956f5677ab83820"
       },
       {
-        "arquivo": "docs/aulas-interativas/construtor/matematica-olimpica/simulados/mirim-2-fase-1.v2.privado.json",
-        "sha256": "2b7190f5c55f2a960094f486ecc77ef0a3114618c99768699c6fba0133a51017"
+        "arquivo": "docs/aulas-interativas/construtor/matematica-olimpica/simulados/mirim-2-fase-1.v3.privado.json",
+        "sha256": "030a27722245502534ef9a991ad4ae435323e6a74e7dcc92d0a924187e2c4426"
       },
       {
-        "arquivo": "docs/aulas-interativas/construtor/matematica-olimpica/simulados/mirim-2-fase-2.v3.privado.json",
-        "sha256": "e30aee9dc93e81582f795f76bf80d6bd5c3d2c34d41ece98e0445d7a571cea52"
+        "arquivo": "docs/aulas-interativas/construtor/matematica-olimpica/simulados/mirim-2-fase-2.v4.privado.json",
+        "sha256": "862dfab21699d69fa82de4f7385f5119800f7fdd6762744ff2f667effc69d8eb"
       },
       {
         "arquivo": "docs/aulas-interativas/explorador/matematica-olimpica/simulados/adaptado-canguru-p.v2.privado.json",

@@ -199,3 +199,32 @@ describe('Construtor: o "Faça você" das 45 aulas', () => {
     for (const m of antigos) expect(daBase.has(m.config.mechanic)).toBe(true)
   })
 })
+
+describe('o ponto dos milhares, que a aula 2 ensina', () => {
+  const textos = (valor: unknown, campo = ''): string[] => {
+    if (typeof valor === 'string') return campo === 'tema' ? [] : [valor]
+    if (Array.isArray(valor)) return valor.flatMap((v) => textos(v, campo))
+    if (valor && typeof valor === 'object')
+      return Object.entries(valor).flatMap(([c, v]) => textos(v, c))
+    return []
+  }
+
+  test('nenhum texto da criança escreve um número de mil em diante sem o ponto', () => {
+    const semPonto = TODOS.flatMap((m) =>
+      textos(m)
+        .filter((texto) => /(?<![\d.,#])\d{4,}(?![\d]|[.,]\d)/.test(texto))
+        .map((texto) => `${m.onde}: ${texto}`),
+    )
+    expect(semPonto).toEqual([])
+  })
+
+  test('as telas da escala e da balança ligam o ponto', () => {
+    const telas = TODOS.filter((m) =>
+      ['aula_con_escala', 'aula_con_unidade'].includes(m.config.mechanic),
+    )
+    expect(telas.length).toBeGreaterThan(0)
+    expect(telas.filter((m) => !(m.config as { ponto?: true }).ponto).map((m) => m.onde)).toEqual(
+      [],
+    )
+  })
+})

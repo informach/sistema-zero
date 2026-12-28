@@ -12,7 +12,7 @@ O conteúdo completo de ensino foi escrito para os vídeos. A prática principal
 | --- | ---: | --- | --- | --- |
 | Faísca · 5–6 anos | 12 | [Abrir](../../aulas-interativas/faisca/matematica-olimpica/README.md) | [Word](../../aulas-interativas/faisca/matematica-olimpica/materiais/apostila.docx) · [PDF](../../aulas-interativas/faisca/matematica-olimpica/materiais/apostila.pdf) | [Percurso](../../aulas-interativas/faisca/matematica-olimpica/trilha.md) |
 | Explorador · 7–8 anos | 32 | [Abrir](../../aulas-interativas/explorador/matematica-olimpica/README.md) | [Word](../../aulas-interativas/explorador/matematica-olimpica/materiais/apostila.docx) · [PDF](../../aulas-interativas/explorador/matematica-olimpica/materiais/apostila.pdf) | [Percurso](../../aulas-interativas/explorador/matematica-olimpica/trilha.md) |
-| Construtor · 9–10 anos | 25 | [Abrir](../../aulas-interativas/construtor/matematica-olimpica/README.md) | [Word](../../aulas-interativas/construtor/matematica-olimpica/materiais/apostila.docx) · [PDF](../../aulas-interativas/construtor/matematica-olimpica/materiais/apostila.pdf) | [Percurso](../../aulas-interativas/construtor/matematica-olimpica/trilha.md) |
+| Construtor · 9–10 anos | 45 | [Abrir](../../aulas-interativas/construtor/matematica-olimpica/README.md) | [Word](../../aulas-interativas/construtor/matematica-olimpica/materiais/apostila.docx) · [PDF](../../aulas-interativas/construtor/matematica-olimpica/materiais/apostila.pdf) | [Percurso](../../aulas-interativas/construtor/matematica-olimpica/trilha.md) |
 | Inventor · 11–12 anos | 32 | [Abrir](../../aulas-interativas/inventor/matematica-olimpica/README.md) | [Word](../../aulas-interativas/inventor/matematica-olimpica/materiais/apostila.docx) · [PDF](../../aulas-interativas/inventor/matematica-olimpica/materiais/apostila.pdf) | [Percurso](../../aulas-interativas/inventor/matematica-olimpica/trilha.md) |
 | Arquiteto · 13–14 anos | 38 | [Abrir](../../aulas-interativas/arquiteto/matematica-olimpica/README.md) | [Word](../../aulas-interativas/arquiteto/matematica-olimpica/materiais/apostila.docx) · [PDF](../../aulas-interativas/arquiteto/matematica-olimpica/materiais/apostila.pdf) | [Percurso](../../aulas-interativas/arquiteto/matematica-olimpica/trilha.md) |
 | Visionário · 15–17 anos | 42 | [Abrir](../../aulas-interativas/visionario/matematica-olimpica/README.md) | [Word](../../aulas-interativas/visionario/matematica-olimpica/materiais/apostila.docx) · [PDF](../../aulas-interativas/visionario/matematica-olimpica/materiais/apostila.pdf) | [Percurso](../../aulas-interativas/visionario/matematica-olimpica/trilha.md) |
@@ -22,8 +22,8 @@ O conteúdo completo de ensino foi escrito para os vídeos. A prática principal
 
 ## O que foi preparado
 
-- Nove cursos, 267 aulas e 692 partes de vídeo com fala completa planejada.
-- As sete trilhas de alunos do [catálogo de staging](producao/catalogo-staging.json) selecionam 21 bibliotecas de prática com 2.616 atividades. Faísca tem 39, Explorador 54, Construtor 359, Inventor 494, Arquiteto 558, Visionário 614 e Realizador 498.
+- Nove cursos, 287 aulas e 765 partes de vídeo com fala completa planejada.
+- As sete trilhas de alunos do [catálogo de staging](producao/catalogo-staging.json) selecionam 21 bibliotecas de prática com 2.829 atividades. Faísca tem 39, Explorador 96, Construtor 401, Inventor 494, Arquiteto 611, Visionário 690 e Realizador 498.
 - As mesmas trilhas selecionam 25 simulados, com 526 etapas no total. Uma questão discursiva pode ocupar várias etapas. Faísca tem avaliação formativa de base. O [Realizador](../../aulas-interativas/realizador/matematica-olimpica/trilha.md) tem seis simulados. As adaptações antigas fora das trilhas não entram nessa contagem.
 - O [validador nativo](producao/validar-nativo.ts) confere os manifestos das trilhas e também as 21 oficinas avulsas. Elas já estão incluídas na prática e não devem ser importadas em duplicidade.
 - Apostilas e simulados em Word e PDF. As nove apostilas seguem [as aulas de hoje](PRODUCAO-E-VALIDACAO.md), com duas páginas por aula; [Caderno da família](PRODUCAO-E-VALIDACAO.md) do Faísca e do Explorador em PDF; Caderno de desafios e Resoluções do Construtor ao Realizador em PDF e Word. A prática principal é na plataforma, e o papel é apoio opcional.
@@ -44,8 +44,8 @@ O conteúdo completo de ensino foi escrito para os vídeos. A prática principal
 - [Inventário das fontes](pesquisa/fontes.json).
 - [Programa cumulativo Canguru → cursos e retomadas](programa-para-curso.csv).
 - [O que falta nas aulas, do Construtor ao Realizador](O-QUE-FALTA-2026-12-27.md) (comparação com a BNCC e as provas).
-- [Plano de aulas do Construtor: de 25 para 45](../../aulas-interativas/construtor/matematica-olimpica/PLANO-DE-AULAS-2026-12-27.md) (aprovado em 27/12/2026, em execução na staging).
-- [Aula → prática nos três níveis](matriz-de-cobertura.csv).
+- [Plano de aulas do Construtor: de 25 para 45](../../aulas-interativas/construtor/matematica-olimpica/PLANO-DE-AULAS-2026-12-27.md) (aprovado em 27/12/2026; aulas, telas, jogos, provas e apostila na staging, vídeos por gravar).
+- [Aula → prática nos três níveis](matriz-de-cobertura.csv). No Construtor o número conta jogos do mapa; nas outras faixas, atividades. As linhas do Construtor saem de `producao/cobertura_do_construtor.py`.
 - [Bibliotecas por faixa](pesquisa/resumo-bibliotecas.json).
 - [Verificação matemática e editorial](pesquisa/verificacao-editorial.json).
 

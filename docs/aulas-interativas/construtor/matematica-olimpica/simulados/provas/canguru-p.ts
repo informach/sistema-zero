@@ -21,24 +21,24 @@ export const CANGURU_P: ProvaDoConstrutor = {
       aula: 2,
       treino: { nivel: 'basico', jogo: 17, caso: 'mo.construtor.decimal.basic.4' },
       pontos: 3,
-      enunciado: 'No cofre há 2350 reais. Quantas notas de 10 reais formam esse mesmo valor?',
+      enunciado: 'No cofre há 2.350 reais. Quantas notas de 10 reais formam esse mesmo valor?',
       figura: {
         desenho: 'cop-notas',
         titulo: 'O cofre e a nota de 10',
         descricao:
-          'Um cofre com 2350 reais e, ao lado, uma nota de 10 reais com a pergunta: quantas notas?',
-        valores: { total: '2350 reais', nota: 10, pergunta: 'quantas notas?' },
+          'Um cofre com 2.350 reais e, ao lado, uma nota de 10 reais com a pergunta: quantas notas?',
+        valores: { total: '2.350 reais', nota: 10, pergunta: 'quantas notas?' },
       },
-      alternativas: ['5', '23', '235', '350', '2350'],
+      alternativas: ['5', '23', '235', '350', '2.350'],
       certa: 2,
       porques: {
         0: 'O 5 é só o algarismo das dezenas. As centenas e os milhares também viram notas de 10.',
         1: '23 seriam notas de 100 reais.',
-        3: 'Deixou de fora os 2000 reais.',
-        4: '2350 seriam notas de 1 real.',
+        3: 'Deixou de fora os 2.000 reais.',
+        4: '2.350 seriam notas de 1 real.',
       },
       comoPensar:
-        '10 notas de 10 fazem 100 reais. Então 2000 reais são 200 notas, 300 reais são 30 notas e 50 reais são 5 notas: 200 + 30 + 5 = 235.',
+        '10 notas de 10 fazem 100 reais. Então 2.000 reais são 200 notas, 300 reais são 30 notas e 50 reais são 5 notas: 200 + 30 + 5 = 235.',
     },
     {
       tema: 'A régua que não começa no zero',
@@ -393,28 +393,28 @@ export const CANGURU_P: ProvaDoConstrutor = {
       treino: { nivel: 'basico', jogo: 19, caso: 'mo.construtor.trocas-posicionais.basic.1' },
       pontos: 4,
       enunciado:
-        'Três turmas juntaram 2986, 4007 e 1995 tampinhas. A meta da escola é 9000. Quantas tampinhas ainda faltam para a meta?',
+        'Três turmas juntaram 2.986, 4.007 e 1.995 tampinhas. A meta da escola é 9.000. Quantas tampinhas ainda faltam para a meta?',
       figura: {
         desenho: 'co2-cartoes',
         titulo: 'As tampinhas das três turmas',
         descricao:
-          'Três cartões: turma A, 2986; turma B, 4007; turma C, 1995. Embaixo: para chegar a 9000 faltam quantas?',
+          'Três cartões: turma A, 2.986; turma B, 4.007; turma C, 1.995. Embaixo: para chegar a 9.000 faltam quantas?',
         valores: {
-          valores: ['2986', '4007', '1995'],
+          valores: ['2.986', '4.007', '1.995'],
           legendas: ['turma A', 'turma B', 'turma C'],
-          pergunta: 'para 9000 faltam: ?',
+          pergunta: 'para 9.000 faltam: ?',
         },
       },
-      alternativas: ['26', '19', '8988', '1012', '12'],
+      alternativas: ['26', '19', '8.988', '1.012', '12'],
       certa: 4,
       porques: {
         0: 'Somou 14, 7 e 5. A turma B passou 7 do número redondo: esses 7 ajudam.',
         1: 'Faltam 14 numa turma e 5 na outra, mas as 7 que passaram na turma B ajudam.',
-        2: '8988 é o total das três turmas. A pergunta é quanto falta para 9000.',
-        3: 'Na soma, uma troca ficou para trás. O total passa de 8900.',
+        2: '8.988 é o total das três turmas. A pergunta é quanto falta para 9.000.',
+        3: 'Na soma, uma troca ficou para trás. O total passa de 8.900.',
       },
       comoPensar:
-        'Pense antes: 3000 + 4000 + 2000 = 9000. Para 3000 faltam 14, para 2000 faltam 5, e a turma B passou 7 de 4000. 14 + 5 = 19, e 19 − 7 = 12. Confira: o total é 8988, e 8988 + 12 = 9000.',
+        'Pense antes: 3.000 + 4.000 + 2.000 = 9.000. Para 3.000 faltam 14, para 2.000 faltam 5, e a turma B passou 7 de 4.000. 14 + 5 = 19, e 19 − 7 = 12. Confira: o total é 8.988, e 8.988 + 12 = 9.000.',
     },
     {
       tema: 'A fila contada dos dois lados',
@@ -582,16 +582,16 @@ export const CANGURU_P: ProvaDoConstrutor = {
           'Dez cartas com os algarismos de 0 a 9. Embaixo: os algarismos somam 10, sem repetir; o maior número?',
         valores: { cartas: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9] },
       },
-      alternativas: ['910', '7210', '4321', '43210', '9100'],
+      alternativas: ['910', '7.210', '4.321', '43.210', '9.100'],
       certa: 3,
       porques: {
         0: 'Começou pelo 9, mas com mais algarismos o número fica maior.',
-        1: '7210 tem 4 algarismos. Dá para usar 5.',
-        2: 'Faltou o 0 no fim: 43210 é maior.',
+        1: '7.210 tem 4 algarismos. Dá para usar 5.',
+        2: 'Faltou o 0 no fim: 43.210 é maior.',
         4: 'O 0 se repete.',
       },
       comoPensar:
-        'Mais algarismos fazem um número maior. Os 5 menores algarismos, 0, 1, 2, 3 e 4, já somam 10; com 6 algarismos diferentes, a soma passa de 10. Do maior para o menor: 43210.',
+        'Mais algarismos fazem um número maior. Os 5 menores algarismos, 0, 1, 2, 3 e 4, já somam 10; com 6 algarismos diferentes, a soma passa de 10. Do maior para o menor: 43.210.',
     },
     {
       tema: 'O código da conta armada',

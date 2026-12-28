@@ -15,7 +15,7 @@
         "jogo": 17,
         "caso": "mo.construtor.decimal.basic.4"
       },
-      "prompt": "No cofre há 2350 reais. Quantas notas de 10 reais formam esse mesmo valor?",
+      "prompt": "No cofre há 2.350 reais. Quantas notas de 10 reais formam esse mesmo valor?",
       "correctChoice": "C",
       "answer": "235",
       "points": 3
@@ -183,7 +183,7 @@
         "jogo": 19,
         "caso": "mo.construtor.trocas-posicionais.basic.1"
       },
-      "prompt": "Três turmas juntaram 2986, 4007 e 1995 tampinhas. A meta da escola é 9000. Quantas tampinhas ainda faltam para a meta?",
+      "prompt": "Três turmas juntaram 2.986, 4.007 e 1.995 tampinhas. A meta da escola é 9.000. Quantas tampinhas ainda faltam para a meta?",
       "correctChoice": "E",
       "answer": "12",
       "points": 4
@@ -269,7 +269,7 @@
       },
       "prompt": "Os algarismos de um número somam 10, e nenhum algarismo se repete. Qual é o maior número assim?",
       "correctChoice": "D",
-      "answer": "43210",
+      "answer": "43.210",
       "points": 5
     },
     {

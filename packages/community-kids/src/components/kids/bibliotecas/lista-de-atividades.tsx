@@ -57,8 +57,8 @@ export function ListaDeAtividades({
     <Grade colunas={atividades.length === 4 ? 2 : 3}>
       {atividades.map((atividade, i) => {
         const [nome, paraQuem] = nomeEmDuasPartes(atividade.title)
-        const { icone, cor } =
-          desenhoDaProva(atividade.title) ?? areaDaTrilha(atividade.area ?? null)
+        const prova = desenhoDaProva(atividade.title)
+        const { icone, cor } = prova ?? areaDaTrilha(atividade.area ?? null)
         const acesas = estrelas?.[i]?.estrelas ?? (atividade.done ? 3 : null)
         const verbo = faisca ? 'Brincar' : 'Ver a atividade'
         return (
@@ -77,10 +77,13 @@ export function ListaDeAtividades({
                 <ZappyOuvirButton textos={[paraQuem ? `${nome}, ${paraQuem}` : nome]} compacto />
               ) : null}
             </div>
-            <PedagogicalDifficultyBadges
-              classifications={atividade.classificacoes}
-              ageBand={atividade.ageBand}
-            />
+            {/* A prova junta vários assuntos: o nível de um só deles não diz nada a quem vai fazer. */}
+            {prova ? null : (
+              <PedagogicalDifficultyBadges
+                classifications={atividade.classificacoes}
+                ageBand={atividade.ageBand}
+              />
+            )}
             {/* As estrelas que não vieram somem, em vez de aparecer zeradas. */}
             {acesas === null ? null : <Estrelas acesas={acesas} />}
             <Botao

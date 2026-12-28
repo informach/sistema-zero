@@ -26,6 +26,10 @@ def gerar():
         ('fim', 136, 74),
         ('volta', 366, 84),
         ('item', 88, 88),
+        ('dois-vazios', 55, 28),
+        ('tres', 424, 86),
+        ('presente', 381, 86),
+        ('novo', 312, 85),
     ]:
         A.grava(
             'foco-' + n,
@@ -36,21 +40,35 @@ def gerar():
         )
     estrela = f'<path d="{PONTA}" fill="#ffc02e" stroke="#ffc02e" stroke-width="3.4" stroke-linejoin="round"/>'
     A.grava('acesa', estrela, 48, 48)
+    for nome, trans in [('sobe', ''), ('desce', 'rotate(180 24 195)')]:
+        A.grava(
+            nome,
+            f'<g transform="{trans}" stroke-linejoin="round" stroke-linecap="round"><path d="M24 382V17" stroke="#fff" stroke-width="12"/><path d="M24 382V17" stroke="#2454ef" stroke-width="7" stroke-dasharray="2 15"/><path d="M6 32L24 9L42 32" fill="none" stroke="#2454ef" stroke-width="9"/></g>',
+            48,
+            390,
+        )
     for i, num in enumerate(
         (
-            '',
+            'M12 5C4 5 4 19 12 19S20 5 12 5Z',
             'M8 9L12 5V19M7 19H17',
             'M5 9C5 3 17 3 17 9Q17 12 6 19H18',
             'M6 7C9 3 17 4 17 8Q17 12 11 12C20 11 19 23 6 18',
         )
     ):
-        if not i:
-            continue
         s = '<rect width="112" height="34" fill="white"/>'
         for j in range(3):
             s += f'<path d="{PONTA}" transform="translate({1 + j * 29} 3) scale(.5833)" fill="{"#ffc02e" if j < i else "white"}" stroke="#c98500" stroke-width="3.4" stroke-linejoin="round"/>'
         s += f'<path transform="translate(89 5)" d="{num}" stroke="#0f1a33" fill="none" stroke-width="2.8" stroke-linejoin="round" stroke-linecap="round"/>'
         A.grava('pontos-' + str(i), s, 112, 34)
+    A.grava(
+        'fim',
+        ''.join(
+            f'<path d="{PONTA}" transform="translate(0 {dy}) scale(3.07)" stroke-linejoin="round" stroke="{cor}" stroke-width="1.8" fill="{cor}"/>'
+            for dy, cor in [(6, '#ca9b44'), (0, '#ffc02e')]
+        ),
+        148,
+        154,
+    )
     A.grava(
         'bola',
         """<circle cx="47" cy="47" r="43" fill="#e75c20" stroke="#742d32" stroke-width="5"/>

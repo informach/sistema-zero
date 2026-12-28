@@ -305,11 +305,11 @@ export const guardaEstrelas: FalasDoCurso = {
       ALEGRE,
       OI_DE_NOVO,
       ve(
-        'O nosso placar já sobe e já desce.',
+        'Vamos voltar ao nosso jogo na praia! Um toque na estrela enche um lugar do placar. O pássaro tira uma estrela.',
         'placar-de-estrelas',
         'O Estúdio com os dois grupos. O placar sobe com a estrela e desce com o pássaro.',
       ),
-      'Toda partida começa com o placar vazio. Mas quem faz o jogo pode escolher outro começo!',
+      'Até agora, toda partida começa com o placar vazio. Mas quem faz o jogo pode escolher outro começo!',
       CALMA,
       quem('O gato vai cuidar do placar. Eu toco nele, embaixo do palco.', 'gato', 'no gato'),
       'Isso precisa acontecer logo no começo do jogo.',
@@ -325,7 +325,6 @@ export const guardaEstrelas: FalasDoCurso = {
         'Ele diz com quantas estrelas a partida começa. Ele veio com o zero, que quer dizer nenhuma.',
         'gaveta-cena',
         'Dentro do bloco Começar com, na gaveta, o número 0 ganha um contorno.',
-        2.5,
       ),
       toca(
         'Eu toco no bloco, e ele encaixa embaixo do Começar.',
@@ -337,7 +336,7 @@ export const guardaEstrelas: FalasDoCurso = {
         'Para mudar, eu toco no número. Aparecem quatro: zero, um, dois e três.',
         'menu-de-estrelas',
         'A mão toca no número do bloco. O menu abre, e cada número ganha um contorno quando é falado.',
-        2.5,
+        0.7,
       ),
       muda(
         'Eu escolho o um: uma estrela de presente.',
@@ -403,13 +402,13 @@ export const guardaEstrelas: FalasDoCurso = {
         'placar-de-estrelas',
         'O Estúdio com os três grupos. O placar, com uma estrela, ganha um contorno.',
       ),
-      'Meta é aonde a gente quer chegar. A nossa é encher o placar: três estrelas. Quando chegar lá, tem festa!',
+      'Meta é o que a gente quer conseguir. A nossa é encher o placar: três estrelas. Quando chegar lá, tem festa!',
       CALMA,
       quem('O gato cuida do placar, então eu toco nele, embaixo do palco.', 'gato', 'no gato'),
       abre('Abro a gaveta amarela, a da bandeira.', 'quando'),
       mostra('Este bloco, com uma estrela, é o Juntar.', 'Juntar'),
       faz(
-        'Ele fica olhando o placar. Quando o placar chega ao número escolhido, ele começa.',
+        'Ele fica olhando o placar. Quando o placar chega ao número que você escolheu, o jogo faz o que estiver embaixo do Juntar.',
         'gaveta-quando',
         'O bloco Juntar continua em destaque na gaveta. O número dele ganha um contorno.',
       ),
@@ -470,7 +469,7 @@ export const guardaEstrelas: FalasDoCurso = {
         ve(
           'Toque na estrela do palco até encher o placar.',
           'estrela',
-          'A mão toca na estrela, e o placar se enche.',
+          'A mão toca duas vezes na estrela, e o placar se enche.',
         ),
         confere(
           'A festa começou com três estrelas?',
@@ -484,9 +483,9 @@ export const guardaEstrelas: FalasDoCurso = {
       'Três e acabou',
       ALEGRE,
       roda(
-        'Três estrelas, e a festa começa!',
+        'Olhe o placar. Já tenho duas. Mais um toque na estrela... Pronto! Juntei três estrelas, e a festa começa!',
         'placar-de-estrelas',
-        'O Estúdio com os quatro grupos. O placar se enche, e as palmas tocam.',
+        'Um toque na estrela deixa o placar com duas. O toque seguinte completa as três e dispara as palmas.',
       ),
       PENSATIVA,
       roda(
@@ -497,10 +496,15 @@ export const guardaEstrelas: FalasDoCurso = {
       CURIOSA,
       pensa(
         'O que falta para a partida terminar na festa?',
-        'O grupo do Juntar de perto, com o lugar vazio embaixo do Som.',
+        'A câmera mantém o placar em destaque até a resposta.',
       ),
       ALEGRE,
       'Falta o fim!',
+      ve(
+        'Procure o grupo do Juntar. Ele fica mais embaixo, depois do Começar. O bloco rosa, logo embaixo do Juntar, é o Som.',
+        'mesa',
+        'O dedo arrasta a área pontilhada para cima e revela o grupo do Juntar.',
+      ),
       CALMA,
       ve(
         'O fim vem depois da festa. Então eu toco no Som, lá na mesa, para continuar este grupo.',
@@ -510,7 +514,7 @@ export const guardaEstrelas: FalasDoCurso = {
       abre('Abro a gaveta verde, a da estrela.', 'cena'),
       mostra('Este bloco, com um troféu, é o Fim.', 'Fim'),
       faz(
-        'Ele termina a partida. Depois dele, nada mais acontece.',
+        'Ele termina a partida. Quando ela acaba, tocar nos personagens não muda mais o placar.',
         'gaveta-cena',
         'O bloco Fim continua em destaque na gaveta. A parte de baixo dele é reta: nada encaixa ali.',
       ),
@@ -546,6 +550,11 @@ export const guardaEstrelas: FalasDoCurso = {
       ...vez(
         'O Fim some, como na mesa da criança.',
         ve(
+          'Procure o Juntar. Logo embaixo dele está o bloco rosa, o Som.',
+          'mesa',
+          'O dedo arrasta pelo espaço vazio e revela os dois blocos.',
+        ),
+        ve(
           'Toque no Som do gato, lá na mesa.',
           'grupo-juntar',
           'A mão toca no Som, e o grupo do Juntar ganha um contorno.',
@@ -577,19 +586,20 @@ export const guardaEstrelas: FalasDoCurso = {
       'Quem faz o jogo decide se ele é fácil ou difícil. Olhe primeiro como eu faço.',
       CALMA,
       ve(
-        'Eu quero um jogo mais difícil. Este é o Menos estrelas, do pássaro. Ele tira uma.',
+        'Eu quero um jogo mais difícil. Procure o grupo do pássaro. Ele fica mais acima, depois do grupo da estrela. Este é o Menos estrelas, do pássaro. Ele tira uma.',
         'bloco-menos-estrelas',
-        'O Menos estrelas, no grupo do pássaro, ganha um contorno.',
+        'A mão revela os blocos mais acima. O Menos estrelas, no grupo do pássaro, ganha um contorno.',
       ),
       muda(
         'Eu toco no número do bloco e escolho o dois.',
         'menu-de-estrelas',
         'A mão toca no número. O menu abre, ela toca no 2, e o bloco mostra o 2.',
-        2.5,
+        0.8,
       ),
       rodar(
-        'Aperto Rodar e junto duas estrelas.',
+        'Aperto Rodar. Já tenho uma. Toco na estrela e fico com duas.',
         'O jogo liga com uma estrela. A mão toca uma vez na estrela do palco: o placar fica com duas.',
+        0.7,
       ),
       CURIOSA,
       pensa(
@@ -609,7 +619,37 @@ export const guardaEstrelas: FalasDoCurso = {
         'O Começar com, no grupo do gato, ganha um contorno. Ninguém toca nele.',
       ),
       'O jogo é seu: você escolhe!',
-      'Se quiser um desafio extra, faça o gato devolver o placar do começo. O bloco Estrelas do começo mora na gaveta verde, a da estrela.',
+      'E olha este desafio extra! Eu quero tocar no gato e voltar ao placar do começo.',
+      quem('Eu escolho o gato, embaixo do palco.', 'gato', 'no gato'),
+      abre('Abro a gaveta amarela, a da bandeira.', 'quando'),
+      toca('Toco no Ao tocar, o da mãozinha.', 'Ao tocar', 'Surge o novo grupo do gato.'),
+      abre('Abro a gaveta verde, a da estrela.', 'cena'),
+      mostra(
+        'Este bloco, com uma seta que dá a volta, é o Estrelas do começo.',
+        'Estrelas do começo',
+      ),
+      faz(
+        'Ele devolve a quantidade de estrelas que eu tinha no início.',
+        'gaveta-cena',
+        'O bloco continua em destaque.',
+      ),
+      toca(
+        'Eu toco nele, e ele encaixa embaixo do Ao tocar do gato.',
+        'Estrelas do começo',
+        'O bloco encaixa no novo grupo.',
+        NOVO,
+      ),
+      rodar('Aperto Rodar. Comecei com uma.', 'O placar mostra uma estrela.', 0),
+      roda(
+        'Toco na estrela. Agora são duas.',
+        'placar-de-estrelas',
+        'Um toque acende a segunda estrela.',
+      ),
+      roda(
+        'Toco no gato. Voltei a ter uma!',
+        'placar-de-estrelas',
+        'O gato devolve o placar do começo.',
+      ),
       ...vez(
         'O Menos estrelas volta a tirar uma.',
         ve(
@@ -618,7 +658,7 @@ export const guardaEstrelas: FalasDoCurso = {
           'O Menos estrelas e o Começar com acendem, um de cada vez.',
         ),
         muda(
-          'Mude o número dela: pode ser igual ao meu ou outro.',
+          'Você pode pôr o dois no Menos estrelas ou no Começar com. Mude só um deles.',
           'menu-de-estrelas',
           'A mão toca no número do Menos estrelas, escolhe o 2, e o bloco muda.',
           2.5,

@@ -64,13 +64,13 @@
                       "erros": [
                         {
                           "valor": 494,
-                          "fala": "Para conferir, some: 2250 mais 1756."
+                          "fala": "Para conferir, some: 2.250 mais 1.756."
                         }
                       ],
                       "outro": "Some ordem por ordem, das unidades. Quando passa de 9, troque 10 por 1 da ordem de cima."
                     }
                   ],
-                  "explanation": "Isso! 4006 − 1756 = 2250, e 2250 + 1756 volta a 4006."
+                  "explanation": "Isso! 4.006 − 1.756 = 2.250, e 2.250 + 1.756 volta a 4.006."
                 }
               }
             },
@@ -126,7 +126,7 @@
                       "outro": "Some ordem por ordem, das unidades. Quando passa de 9, troque 10 por 1 da ordem de cima."
                     }
                   ],
-                  "explanation": "Isso! 3005 − 1248 = 1757, e 1757 + 1248 volta a 3005."
+                  "explanation": "Isso! 3.005 − 1.248 = 1.757, e 1.757 + 1.248 volta a 3.005."
                 }
               }
             },

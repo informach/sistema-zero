@@ -48,9 +48,10 @@ export function vizinhasDaBiblioteca(bibliotecas: readonly Biblioteca[], library
 }
 
 /** Só os atalhos deste mapa. A falha opcional não impede jogar. */
-export function useVizinhas(libraryId: string): Vizinhas {
+export function useVizinhas(libraryId: string | null): Vizinhas {
   const [lidas, guardar] = useState<{ libraryId: string; dados: Vizinhas } | null>(null)
   useEffect(() => {
+    if (!libraryId) return
     const pedido = new AbortController()
     void sessionFetch('/api/bibliotecas/vizinhas/' + libraryId, {
       cache: 'no-store',

@@ -41,22 +41,22 @@ export const MIRIM_2_FASE_2: ProvaDoConstrutor = {
         caso: 'mo.construtor.trocas-posicionais.intermediate.1',
       },
       enunciado:
-        'A escola juntou 5003 tampinhas e já levou 2748 para a reciclagem. Quantas tampinhas ainda faltam levar?',
+        'A escola juntou 5.003 tampinhas e já levou 2.748 para a reciclagem. Quantas tampinhas ainda faltam levar?',
       figura: {
         desenho: 'co2-conta-armada',
         titulo: 'A conta armada',
         descricao:
-          'A conta armada com as casas do milhar, da centena, da dezena e da unidade: 5003 menos 2748. Embaixo do traço, quatro casas vazias com ponto de interrogação.',
+          'A conta armada com as casas do milhar, da centena, da dezena e da unidade: 5.003 menos 2.748. Embaixo do traço, quatro casas vazias com ponto de interrogação.',
         valores: { cima: '5003', baixo: '2748', sinal: '−' },
       },
       comoPensar:
-        'Não dá para tirar 8 de 3. Troque 1 milhar por 10 centenas, 1 centena por 10 dezenas e 1 dezena por 10 unidades: ficam 4 milhares, 9 centenas, 9 dezenas e 13 unidades. 13 − 8 = 5, 9 − 4 = 5, 9 − 7 = 2 e 4 − 2 = 2: 2255. Confira: 2255 + 2748 = 5003.',
-      alternativas: ['3745', '3255', '2256', '2255', '2355'],
+        'Não dá para tirar 8 de 3. Troque 1 milhar por 10 centenas, 1 centena por 10 dezenas e 1 dezena por 10 unidades: ficam 4 milhares, 9 centenas, 9 dezenas e 13 unidades. 13 − 8 = 5, 9 − 4 = 5, 9 − 7 = 2 e 4 − 2 = 2: 2.255. Confira: 2.255 + 2.748 = 5.003.',
+      alternativas: ['3.745', '3.255', '2.256', '2.255', '2.355'],
       certa: 3,
       porques: {
         '0': 'Tirou o menor do maior em cada coluna. 3 menos 8 não dá: é preciso trocar.',
         '1': 'Fez as trocas pelos zeros, mas não tirou 1 do 5 do milhar.',
-        '2': 'Some sua resposta a 2748. O resultado passa do total por uma tampinha.',
+        '2': 'Some sua resposta a 2.748. O resultado passa do total por uma tampinha.',
         '4': 'Ao trocar uma centena por dez dezenas, você fica com nove centenas para subtrair.',
       },
     },
@@ -74,8 +74,8 @@ export const MIRIM_2_FASE_2: ProvaDoConstrutor = {
         valores: { cadeiras: 46, fileiras: 23 },
       },
       comoPensar:
-        'Separe as fileiras em 20 e 3. Em 20 fileiras: 20 vezes 46 dá 920. Em 3 fileiras: 3 vezes 46 dá 138. Juntando: 920 + 138 = 1058 cadeiras.',
-      alternativas: ['818', '938', '920', '966', '1058'],
+        'Separe as fileiras em 20 e 3. Em 20 fileiras: 20 vezes 46 dá 920. Em 3 fileiras: 3 vezes 46 dá 138. Juntando: 920 + 138 = 1.058 cadeiras.',
+      alternativas: ['818', '938', '920', '966', '1.058'],
       certa: 4,
       porques: {
         '0': 'Fez só 20 vezes 40 e 3 vezes 6: faltaram 20 vezes 6 e 3 vezes 40.',
@@ -102,13 +102,13 @@ export const MIRIM_2_FASE_2: ProvaDoConstrutor = {
         },
       },
       comoPensar:
-        'Primeiro a mesma unidade: 5 kg são 5000 g. Em 1000 g cabem 4 pacotes de 250 g; em 5000 g cabem 5 vezes 4, que dá 20 pacotes.',
+        'Primeiro a mesma unidade: 5 kg são 5.000 g. Em 1.000 g cabem 4 pacotes de 250 g; em 5.000 g cabem 5 vezes 4, que dá 20 pacotes.',
       alternativas: ['20', '50', '2', '200', '4'],
       certa: 0,
       porques: {
         '1': 'Dividiu 250 por 5: os números estão em unidades diferentes.',
-        '2': 'Contou 1 kg como 100 g. Um quilo tem 1000 gramas.',
-        '3': 'Pôs um zero a mais: 5 kg são 5000 g, não 50000 g.',
+        '2': 'Contou 1 kg como 100 g. Um quilo tem 1.000 gramas.',
+        '3': 'Pôs um zero a mais: 5 kg são 5.000 g, não 50.000 g.',
         '4': 'Quatro pacotes formam um quilo. A saca tem cinco quilos.',
       },
     },

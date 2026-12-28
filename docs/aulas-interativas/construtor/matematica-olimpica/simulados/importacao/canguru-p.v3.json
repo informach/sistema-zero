@@ -298,7 +298,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "No cofre há 2350 reais. Quantas notas de 10 reais formam esse mesmo valor?",
+                    "prompt": "No cofre há 2.350 reais. Quantas notas de 10 reais formam esse mesmo valor?",
                     "hints": [],
                     "kind": "choice",
                     "config": {
@@ -321,7 +321,7 @@
                         },
                         {
                           "id": "e",
-                          "label": "2350"
+                          "label": "2.350"
                         },
                         {
                           "id": "blank",
@@ -335,18 +335,18 @@
                         "blank": "Ficou em branco.",
                         "a": "O 5 é só o algarismo das dezenas. As centenas e os milhares também viram notas de 10.",
                         "b": "23 seriam notas de 100 reais.",
-                        "d": "Deixou de fora os 2000 reais.",
-                        "e": "2350 seriam notas de 1 real."
+                        "d": "Deixou de fora os 2.000 reais.",
+                        "e": "2.350 seriam notas de 1 real."
                       },
-                      "explanation": "10 notas de 10 fazem 100 reais. Então 2000 reais são 200 notas, 300 reais são 30 notas e 50 reais são 5 notas: 200 + 30 + 5 = 235."
+                      "explanation": "10 notas de 10 fazem 100 reais. Então 2.000 reais são 200 notas, 300 reais são 30 notas e 50 reais são 5 notas: 200 + 30 + 5 = 235."
                     },
                     "figure": {
                       "kind": "explorador",
                       "title": "O cofre e a nota de 10",
-                      "description": "Um cofre com 2350 reais e, ao lado, uma nota de 10 reais com a pergunta: quantas notas?",
+                      "description": "Um cofre com 2.350 reais e, ao lado, uma nota de 10 reais com a pergunta: quantas notas?",
                       "desenho": "cop-notas",
                       "valores": {
-                        "total": "2350 reais",
+                        "total": "2.350 reais",
                         "nota": 10,
                         "pergunta": "quantas notas?"
                       }
@@ -1188,7 +1188,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Três turmas juntaram 2986, 4007 e 1995 tampinhas. A meta da escola é 9000. Quantas tampinhas ainda faltam para a meta?",
+                    "prompt": "Três turmas juntaram 2.986, 4.007 e 1.995 tampinhas. A meta da escola é 9.000. Quantas tampinhas ainda faltam para a meta?",
                     "hints": [],
                     "kind": "choice",
                     "config": {
@@ -1203,11 +1203,11 @@
                         },
                         {
                           "id": "c",
-                          "label": "8988"
+                          "label": "8.988"
                         },
                         {
                           "id": "d",
-                          "label": "1012"
+                          "label": "1.012"
                         },
                         {
                           "id": "e",
@@ -1225,20 +1225,20 @@
                         "blank": "Ficou em branco.",
                         "a": "Somou 14, 7 e 5. A turma B passou 7 do número redondo: esses 7 ajudam.",
                         "b": "Faltam 14 numa turma e 5 na outra, mas as 7 que passaram na turma B ajudam.",
-                        "c": "8988 é o total das três turmas. A pergunta é quanto falta para 9000.",
-                        "d": "Na soma, uma troca ficou para trás. O total passa de 8900."
+                        "c": "8.988 é o total das três turmas. A pergunta é quanto falta para 9.000.",
+                        "d": "Na soma, uma troca ficou para trás. O total passa de 8.900."
                       },
-                      "explanation": "Pense antes: 3000 + 4000 + 2000 = 9000. Para 3000 faltam 14, para 2000 faltam 5, e a turma B passou 7 de 4000. 14 + 5 = 19, e 19 − 7 = 12. Confira: o total é 8988, e 8988 + 12 = 9000."
+                      "explanation": "Pense antes: 3.000 + 4.000 + 2.000 = 9.000. Para 3.000 faltam 14, para 2.000 faltam 5, e a turma B passou 7 de 4.000. 14 + 5 = 19, e 19 − 7 = 12. Confira: o total é 8.988, e 8.988 + 12 = 9.000."
                     },
                     "figure": {
                       "kind": "explorador",
                       "title": "As tampinhas das três turmas",
-                      "description": "Três cartões: turma A, 2986; turma B, 4007; turma C, 1995. Embaixo: para chegar a 9000 faltam quantas?",
+                      "description": "Três cartões: turma A, 2.986; turma B, 4.007; turma C, 1.995. Embaixo: para chegar a 9.000 faltam quantas?",
                       "desenho": "co2-cartoes",
                       "valores": {
-                        "valores": ["2986", "4007", "1995"],
+                        "valores": ["2.986", "4.007", "1.995"],
                         "legendas": ["turma A", "turma B", "turma C"],
-                        "pergunta": "para 9000 faltam: ?"
+                        "pergunta": "para 9.000 faltam: ?"
                       }
                     }
                   }
@@ -1648,19 +1648,19 @@
                         },
                         {
                           "id": "b",
-                          "label": "7210"
+                          "label": "7.210"
                         },
                         {
                           "id": "c",
-                          "label": "4321"
+                          "label": "4.321"
                         },
                         {
                           "id": "d",
-                          "label": "43210"
+                          "label": "43.210"
                         },
                         {
                           "id": "e",
-                          "label": "9100"
+                          "label": "9.100"
                         },
                         {
                           "id": "blank",
@@ -1673,11 +1673,11 @@
                       "feedbackByChoiceId": {
                         "blank": "Ficou em branco.",
                         "a": "Começou pelo 9, mas com mais algarismos o número fica maior.",
-                        "b": "7210 tem 4 algarismos. Dá para usar 5.",
-                        "c": "Faltou o 0 no fim: 43210 é maior.",
+                        "b": "7.210 tem 4 algarismos. Dá para usar 5.",
+                        "c": "Faltou o 0 no fim: 43.210 é maior.",
                         "e": "O 0 se repete."
                       },
-                      "explanation": "Mais algarismos fazem um número maior. Os 5 menores algarismos, 0, 1, 2, 3 e 4, já somam 10; com 6 algarismos diferentes, a soma passa de 10. Do maior para o menor: 43210."
+                      "explanation": "Mais algarismos fazem um número maior. Os 5 menores algarismos, 0, 1, 2, 3 e 4, já somam 10; com 6 algarismos diferentes, a soma passa de 10. Do maior para o menor: 43.210."
                     },
                     "figure": {
                       "kind": "explorador",

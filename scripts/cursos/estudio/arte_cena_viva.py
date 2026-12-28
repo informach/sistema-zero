@@ -112,6 +112,13 @@ def pecinha(q):
              f'V{n(b - r)}A{n(r)} {n(r)} 0 0 1 {n(x + w - r)} {n(b)}H{n(x + r)}A{n(r)} {n(r)} 0 0 1 {n(x)} {n(b - r)}Z')
         return f'<path d="{f}"' + atributos(q, [('fill', q['fill']), ('opacity', op)]) + '/>'
     if q['t'] == 'letras':
+        # O navegador recorre à fonte do sistema para estes sinais. A Nunito sozinha produz um "?".
+        if q['texto'] in ('✕', '✓'):
+            d = 'M-7-7L7 7M-7 7L7-7' if q['texto']=='✕' else 'M-8 0L-2 6L8-7'
+            x,y = q['x']+q['w']/2,q['y']+q['h']/2
+            return (f'<path transform="translate({n(x)} {n(y)}) scale({n(q["tam"]/24)})" d="{d}" '
+                    'stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-width="3"'
+                    + atributos(q, [('stroke',q['fill']),('opacity',op)]) + '/>')
         d, largura, subida, _ = curvas(q['texto'], q['familia'], q['peso'], altura=q['h'])
         sx = q['w'] / largura if largura else 1
         letra = lambda dy, tinta, o: f'<path transform="matrix({sx:.4f} 0 0 1 {n(q["x"])} {n(q["y"] + subida + dy)})" d="{d}"' + atributos(q, [('fill', tinta), ('opacity', o)]) + '/>'

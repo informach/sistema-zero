@@ -8,7 +8,7 @@
 
 ## Módulo 1 · Decola, foguete!
 
-**Resumo:** Monta um foguete que só sobe com a luz acesa. Blocos novos: Acender, Ao acender, Se, Repetir até.
+**Resumo:** Programa um foguete que só sobe com a luz acesa. Blocos novos: Acender, Ao acender, Se, Repetir até.
 
 ### Aula 1. A luz acende
 

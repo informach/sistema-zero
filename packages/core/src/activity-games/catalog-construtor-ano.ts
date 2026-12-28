@@ -262,6 +262,7 @@ export function rodadaDaEscala({
         'Passar a metros',
         ...(porque ? ['Responder à pergunta'] : []),
       ],
+      ponto: true,
       tema: TEMA_DO_LUGAR[8],
       ...fechar.config,
     } as FaiscaGameConfig,

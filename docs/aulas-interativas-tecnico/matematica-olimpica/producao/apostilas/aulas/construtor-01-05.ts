@@ -1,6 +1,6 @@
 import type { AulaDoAluno } from '../modelo'
 import {
-  balanca,
+  balao,
   type Cor,
   caminho,
   cartao,
@@ -11,9 +11,7 @@ import {
   errado,
   estrela,
   etiqueta,
-  morango,
   poli,
-  relogio,
   repetir,
   ret,
   rosto,
@@ -21,162 +19,178 @@ import {
   tabela,
   traco,
   txt,
-  unidade,
 } from '../pecas'
+import { armada, retaReal } from '../pecas-avancadas'
 
 const D = 'dede-crianca' as const
 const B = 'debinha-crianca' as const
-const CASAS = ['centenas', 'dezenas', 'unidades']
-const ROSA = '#f29ac0'
-const AZUL = '#7fa9f8'
-
-/** Ficha da gincana, com o valor escrito. */
-const ficha = (x: number, y: number, v: 100 | 10 | 1) =>
-  circ(x, y, 20, {
-    c: v === 100 ? 'verdeClaro' : v === 10 ? 'azulClaro' : 'amarelo',
-    b: 'noite',
-    e: 2,
-  }) + txt(x, y + 6, v, { t: v === 100 ? 15 : 17 })
-
-const min = (h: number, m = 0) => h * 60 + m
-type Marca = [quando: number, rotulo: string, dx?: number]
-type Pulo = [de: number, ate: number, rotulo: string, cor?: Cor]
-/**
- * Linha do tempo na proporção certa. `dx` afasta um rótulo que ficaria em cima do vizinho, e o pulo
- * sem rótulo traz uma casa para preencher.
- */
-const linhaDoTempo = (x: number, y: number, w: number, marcas: Marca[], pulos: Pulo[]) => {
-  const [ini, fim] = [marcas[0]![0], marcas.at(-1)![0]]
-  const X = (v: number) => x + ((v - ini) / (fim - ini)) * w
-  return (
-    traco(
-      [
-        [x - 14, y],
-        [x + w + 14, y],
-      ],
-      { e: 3 },
-    ) +
-    marcas
-      .map(
-        ([v, r, dx]) =>
-          traco(
-            [
-              [X(v), y - 8],
-              [X(v), y + 8],
-            ],
-            { e: 3 },
-          ) + txt(X(v) + (dx ?? 0), y + 29, r, { t: 17 }),
-      )
-      .join('') +
-    pulos
-      .map(
-        ([de, ate, r, c]) =>
-          seta(X(de) + 2, y - 11, X(ate) - 2, y - 11, { b: c ?? 'azul', curva: 22 }) +
-          (r
-            ? txt((X(de) + X(ate)) / 2, y - 42, r, { c: c ?? 'azul', t: 17 })
-            : ret((X(de) + X(ate)) / 2 - 26, y - 64, 52, 26, {
-                c: 'papel',
-                b: c ?? 'azul',
-                e: 2,
-                r: 6,
-              })),
-      )
-      .join('')
+/** Número com o ponto dos milhares, como a aula 2 ensina. */
+const mil = (n: number) => String(n).replace(/\B(?=(\d{3})+$)/g, '.')
+const divisa = (x: number, y1: number, y2: number) =>
+  traco(
+    [
+      [x, y1],
+      [x, y2],
+    ],
+    { e: 1.6, b: 'linha' },
   )
+
+// ── Fichas: roxa 1.000, azul 100, verde 10 e amarela 1 ──────────────────────────────────────────
+
+type Valor = 1000 | 100 | 10 | 1
+const COR_DA_FICHA: Record<Valor, Cor> = {
+  1000: 'roxoClaro',
+  100: 'azulClaro',
+  10: 'verdeClaro',
+  1: 'amarelo',
 }
-
-const CORES_DA_PULSEIRA = [AZUL, 'verdeClaro', 'amarelo', ROSA]
-const micanga = (x: number, y: number, n: number, r: number, cores: Cor[] = CORES_DA_PULSEIRA) =>
-  circ(x, y, r, { c: cores[(n - 1) % cores.length], b: 'noite', e: 2 }) +
-  txt(x, y + r * 0.34, n, { t: r * 0.95 })
-
-/** Quadradinhos de chocolate, com as primeiras colunas pintadas. */
-const chocolate = (x: number, y: number, cols: number, lins: number, l: number, pintadas: number) =>
+const ficha = (x: number, y: number, v: Valor, r = 13, sai = false) =>
+  circ(x, y, r, { c: COR_DA_FICHA[v], b: sai ? 'coral' : 'noite', e: sai ? 3 : 1.8 }) +
+  txt(x, y + r * 0.34, mil(v), { t: r * { 1000: 0.7, 100: 0.8, 10: 1, 1: 1 }[v] })
+/** `n` fichas iguais em linhas de `porLinha`, com o centro da linha cheia em `cx`. */
+const fichas = (cx: number, y: number, n: number, v: Valor, porLinha = 6, passo = 29, r = 13) =>
   repetir(
-    cols * lins,
-    cols,
-    l,
-    l,
-    (a, b, i) =>
-      ret(a + 1.5, b + 1.5, l - 3, l - 3, {
-        c: i % cols < pintadas ? '#a5683a' : 'madeiraClara',
-        b: 'noite',
-        e: 2,
-        r: 4,
-      }),
-    x,
+    n,
+    porLinha,
+    passo,
+    passo,
+    (a, b) => ficha(a, b, v, r),
+    cx - ((Math.min(n, porLinha) - 1) * passo) / 2,
     y,
   )
-
-const lata = (x: number, y: number, w: number, h: number, c: Cor = 'azulClaro') =>
-  ret(x, y - h, w, h, { c, b: 'noite', e: 2, r: 4 }) +
-  traco(
-    [
-      [x, y - h * 0.8],
-      [x + w, y - h * 0.8],
-    ],
-    { e: 1.6 },
-  ) +
-  txt(x + w / 2, y - h * 0.24, '?', { t: Math.min(h * 0.44, w * 0.7) })
-/** Pesinhos empilhados a partir do prato, com o centro em `x`. */
-const pesos = (x: number, n: number, porLinha: number, l = 11) => {
-  const fileiras = Math.ceil(n / porLinha)
-  return Array.from({ length: n }, (_, i) => {
-    const f = Math.floor(i / porLinha)
-    const nesta = Math.min(porLinha, n - f * porLinha)
-    return unidade(x + ((i % porLinha) - nesta / 2) * l, -(f + 1) * l, l)
+/** Os números novos, pequenos, em cima de cada casa da conta armada. */
+const depoisDaTroca = (x: number, y: number, t: number, casas: (number | '')[]) =>
+  casas
+    .map((n, i) =>
+      n === ''
+        ? ''
+        : txt(x - (casas.length - 1 - i) * t * 0.72, y - t * (n > 9 ? 1.02 : 0.98), n, {
+            t: Math.max(16, t * (n > 9 ? 0.5 : 0.56)),
+            c: 'coral',
+          }),
+    )
+    .join('')
+/** O ponto dos milhares em cada linha de uma conta armada de três linhas. */
+const pontos = (x: number, y: number, t: number) =>
+  [0, 1.18, 2.66]
+    .map((k, i) => circ(x - 2.5 * t * 0.72, y + k * t, t * 0.06, { c: i < 2 ? 'noite' : 'azul' }))
+    .join('')
+const casas = (x: number, y: number, n: number[], marca: (i: number) => boolean) =>
+  tabela(x, y, [46, 46, 46], [['C', 'D', 'U'], n], {
+    h: 34,
+    t: 19,
+    marca: (l, c) => (l && marca(c) ? 'amarelo' : null),
   })
-    .slice(0, fileiras * porLinha)
+
+// ── Casas dos números grandes ───────────────────────────────────────────────────────────────────
+
+const NOMES = [
+  ['centena', 'de milhar'],
+  ['dezena', 'de milhar'],
+  ['milhar'],
+  ['centena'],
+  ['dezena'],
+  ['unidade'],
+]
+/** O meio de cada uma das seis casas, com um vão para o ponto entre os milhares e o resto. */
+const casaEm = (x: number, passo: number, vao: number) => (i: number) =>
+  x + i * passo + (i > 2 ? vao : 0)
+const nomesDasCasas = (em: (i: number) => number, y: number, de = 0) =>
+  NOMES.map((ls, i) =>
+    i < de
+      ? ''
+      : ls
+          .map((s, k) => txt(em(i), y + (k + 2 - ls.length) * 17, s, { t: 15, c: 'cinza' }))
+          .join(''),
+  ).join('')
+/** Os algarismos de `n` nos cartões, um em cada casa. */
+const nasCasas = (
+  em: (i: number) => number,
+  y: number,
+  n: number,
+  pinta: (casa: number, algarismo: number) => Cor,
+) => {
+  const a = [...String(n)].map(Number)
+  return a
+    .map((v, i) => {
+      const casa = 6 - a.length + i
+      return cartao(em(casa) - 28, y, v, { w: 56, h: 46, t: 28, c: pinta(casa, v) })
+    })
     .join('')
 }
-const abobora = (x: number, y: number, r: number) =>
-  traco(
-    [
-      [x, y - r * 1.8],
-      [x + 3, y - r * 2.25],
-    ],
-    { e: 5, b: 'verde' },
-  ) +
-  circ(x, y - r * 0.92, r, { c: '#f39a3d', b: 'noite', e: 2 }) +
-  caminho(
-    `M${x} ${y - r * 1.9} Q${x - r * 0.75} ${y - r * 0.92} ${x} ${y} M${x} ${y - r * 1.9} Q${x + r * 0.75} ${y - r * 0.92} ${x} ${y}`,
-    { b: '#b8651c', e: 1.8 },
-  )
 
-const FILA: [string, (x: number, y: number) => string][] = [
+// ── Bichinhos, fundos e pizzas ──────────────────────────────────────────────────────────────────
+
+const olhos = (x: number, y: number, d: number) =>
+  circ(x - d, y, 1.8, { c: 'noite' }) + circ(x + d, y, 1.8, { c: 'noite' })
+const BICHOS: [string, (x: number, y: number) => string][] = [
   [
-    'triângulo',
+    'sapo',
     (x, y) =>
-      poli(
-        [
-          [x, y - 15],
-          [x + 16, y + 13],
-          [x - 16, y + 13],
-        ],
-        { c: 'coralClaro', b: 'noite', e: 2 },
-      ),
+      circ(x - 7, y - 10, 5, { c: '#5cb879', b: 'noite', e: 1.6 }) +
+      circ(x + 7, y - 10, 5, { c: '#5cb879', b: 'noite', e: 1.6 }) +
+      circ(x, y, 13, { c: '#5cb879', b: 'noite', e: 1.6 }) +
+      olhos(x, y - 10, 7) +
+      caminho(`M${x - 6} ${y + 3} q6 5 12 0`, { b: 'noite', e: 1.8 }),
   ],
-  ['círculo', (x, y) => circ(x, y, 15, { c: 'azulClaro', b: 'noite', e: 2 })],
-  ['estrela', (x, y) => estrela(x, y + 1, 18)],
-  ['quadrado', (x, y) => ret(x - 14, y - 14, 28, 28, { c: 'verdeClaro', b: 'noite', e: 2 })],
   [
-    'losango',
+    'gato',
+    (x, y) =>
+      [-1, 1]
+        .map((s) =>
+          poli(
+            [
+              [x + 12 * s, y - 3],
+              [x + 11 * s, y - 16],
+              [x + 2 * s, y - 10],
+            ],
+            { c: '#c9ced8', b: 'noite', e: 1.6 },
+          ),
+        )
+        .join('') +
+      circ(x, y, 13, { c: '#c9ced8', b: 'noite', e: 1.6 }) +
+      olhos(x, y - 2, 5) +
+      caminho(`M${x - 4} ${y + 5} q2 3 4 0 q2 3 4 0`, { b: 'noite', e: 1.6 }),
+  ],
+  [
+    'peixe',
     (x, y) =>
       poli(
         [
-          [x, y - 18],
-          [x + 14, y],
-          [x, y + 18],
-          [x - 14, y],
+          [x + 8, y],
+          [x + 18, y - 9],
+          [x + 18, y + 9],
         ],
-        { c: 'roxoClaro', b: 'noite', e: 2 },
-      ),
+        { c: '#b79be8', b: 'noite', e: 1.6 },
+      ) +
+      caminho(
+        `M${x - 16} ${y} Q${x - 3} ${y - 17} ${x + 11} ${y} Q${x - 3} ${y + 17} ${x - 16} ${y} Z`,
+        { c: '#b79be8', b: 'noite', e: 1.6 },
+      ) +
+      circ(x - 8, y - 2, 1.9, { c: 'noite' }),
   ],
 ]
+const FUNDOS: [string, Cor][] = [
+  ['verde', '#8fd3a8'],
+  ['azul', '#a9c6fb'],
+  ['amarela', '#ffdf7a'],
+  ['laranja', '#f9b57c'],
+]
+/** Pizza brotinho: o miolo é o sabor, e o anel é a borda. */
+const SABORES: Cor[] = ['#ffe08a', '#f08a7c', '#8fd3a8', '#c9a7ec']
+const BORDAS: Cor[] = ['#d9a566', '#8a5a2b', '#fff6db']
+const pizza = (x: number, y: number, sabor: number, borda: number, r = 12) =>
+  circ(x, y, r, { c: BORDAS[borda], b: 'noite', e: 1.6 }) +
+  circ(x, y, r * 0.62, { c: SABORES[sabor], b: 'noite', e: 1.2 })
+
+const CDU = ['centenas', 'dezenas', 'unidades']
+const NO_ESTADIO = casaEm(156, 78, 30)
+const NO_VIDEO = casaEm(76, 84, 24)
+const VAZIAS = casaEm(56, 84, 24)
 
 export const aulas: AulaDoAluno[] = [
   {
-    titulo: 'Contar, comparar e transformar quantidades',
+    titulo: 'O lugar de cada algarismo',
     assunto: 'Números',
     ideia:
       'Cada algarismo vale pela casa em que está. A casa da esquerda é a que vale mais. O zero guarda o lugar da casa vazia.',
@@ -184,33 +198,28 @@ export const aulas: AulaDoAluno[] = [
       {
         t: 'O zero guarda o lugar',
         antes: [
-          'Na gincana, a ficha verde vale 100 pontos, a azul vale 10 e a amarela vale 1. A equipe de Dedé ganhou 4 verdes, nenhuma azul e 6 amarelas. **Que número vai no placar?**',
+          'Na gincana, a ficha azul vale 100 pontos, a verde vale 10 e a amarela vale 1. A equipe de Dedé ganhou 4 azuis, nenhuma verde e 6 amarelas. **Que número vai no placar?**',
         ],
         fig: desenho(
           640,
           215,
-          'Quatro fichas de cem na casa das centenas, nenhuma ficha na casa das dezenas e seis fichas de um na casa das unidades. Embaixo, os algarismos 4, 0 e 6',
-          ...CASAS.map((s, i) => txt(120 + i * 200, 16, s, { t: 17, c: 'cinza' })),
-          ...[0, 1].map((i) =>
-            traco(
-              [
-                [220 + i * 200, 6],
-                [220 + i * 200, 206],
-              ],
-              { e: 1.6, b: 'linha' },
-            ),
-          ),
-          repetir(4, 2, 48, 46, (a, b) => ficha(a, b, 100), 96, 48),
-          txt(320, 77, 'nenhuma azul', { t: 16, c: 'cinza', p: 700 }),
-          repetir(6, 3, 48, 46, (a, b) => ficha(a, b, 1), 472, 48),
-          ...[
-            [4, 'vale 400', 'verdeClaro'],
-            [0, 'vale 0', 'papel'],
-            [6, 'vale 6', 'amarelo'],
-          ].map(
+          'Quatro fichas azuis de cem na casa das centenas, nenhuma ficha na casa das dezenas e seis fichas amarelas de um na casa das unidades. Embaixo, os algarismos 4, 0 e 6',
+          ...CDU.map((s, i) => txt(120 + i * 200, 16, s, { t: 17, c: 'cinza' })),
+          divisa(220, 6, 206),
+          divisa(420, 6, 206),
+          fichas(120, 48, 4, 100, 2, 46, 20),
+          txt(320, 77, 'nenhuma verde', { t: 16, c: 'cinza', p: 700 }),
+          fichas(520, 48, 6, 1, 3, 46, 20),
+          ...(
+            [
+              [4, 'vale 400', 'azulClaro'],
+              [0, 'vale 0', 'papel'],
+              [6, 'vale 6', 'amarelo'],
+            ] as [number, string, Cor][]
+          ).map(
             ([n, v, c], i) =>
-              cartao(72 + i * 200, 134, n!, { c: c as Cor, w: 50, h: 62, t: 32 }) +
-              txt(132 + i * 200, 171, v!, { a: 'start', t: 17 }),
+              cartao(72 + i * 200, 134, n, { c, w: 50, h: 62, t: 32 }) +
+              txt(132 + i * 200, 171, v, { a: 'start', t: 17 }),
           ),
         ),
         depois: [
@@ -220,7 +229,7 @@ export const aulas: AulaDoAluno[] = [
       {
         t: 'O cartão maior na casa que vale mais',
         antes: [
-          'Dedé e Debinha querem montar o maior número com as cartas 2, 7 e 5. Dedé testou todas as ordens. Debinha montou uma vez só. **Como ela teve certeza?**',
+          'No jogo de cartas, saíram 2, 7 e 5. Ganha quem montar o maior número. Dedé testou todas as ordens. Debinha montou uma vez só. **Como ela teve certeza?**',
         ],
         fig: desenho(
           640,
@@ -235,17 +244,11 @@ export const aulas: AulaDoAluno[] = [
             }),
           ),
           txt(172, 164, 'testou as 6 ordens', { t: 16, c: 'cinza' }),
-          traco(
-            [
-              [290, 6],
-              [290, 164],
-            ],
-            { e: 1.6, b: 'linha' },
-          ),
+          divisa(290, 6, 164),
           rosto(B, 338, 42, 34, 'coralClaro'),
           ...[7, 5, 2].map(
             (n, i) =>
-              txt(424 + i * 84, 16, CASAS[i]!, { t: 15, c: 'cinza' }) +
+              txt(424 + i * 84, 16, CDU[i]!, { t: 15, c: 'cinza' }) +
               cartao(396 + i * 84, 28, n, { c: i ? 'papel' : 'amarelo', w: 56, h: 70, t: 36 }) +
               txt(424 + i * 84, 124, `vale ${n * [100, 10, 1][i]!}`, { t: 16 }),
           ),
@@ -263,24 +266,28 @@ export const aulas: AulaDoAluno[] = [
       fig: desenho(
         640,
         140,
-        'Quadro com as casas de 199 e de 405. O 1 de 199 vale 100 e o 4 de 405 vale 400',
+        'Quadro com as casas de 199 e de 405. O 1 de 199 vale 100, e o 4 de 405 vale 400',
         tabela(
           40,
           4,
           [120, 100, 100, 100],
           [
-            ['', ...CASAS],
+            ['', ...CDU],
             ['Debinha', 1, 9, 9],
             ['Dedé', 4, 0, 5],
           ],
-          { h: 42, t: 18, marca: (l, c) => (l && c === 1 ? 'amarelo' : null) },
+          {
+            h: 42,
+            t: 18,
+            marca: (l, c) => (l && c === 1 ? 'amarelo' : null),
+          },
         ),
         txt(480, 74, 'o 1 vale 100', { t: 18, a: 'start' }),
         txt(480, 116, 'o 4 vale 400', { t: 18, a: 'start', c: 'azul' }),
       ),
       p: [
         'A soma esquece que cada algarismo vale pela **casa** em que está.',
-        'Para comparar, olhe primeiro a casa da esquerda. Debinha tem 1 centena, e Dedé tem 4. Então **405** é maior, e quem ganhou foi Dedé.',
+        'Os dois números têm três casas. Olhe primeiro a da esquerda: Debinha tem 1 centena, e Dedé tem 4. Então **405** é maior, e quem ganhou foi Dedé.',
       ],
     },
     lembre: 'Para comparar, comece pela casa que vale mais: a da esquerda.',
@@ -290,16 +297,16 @@ export const aulas: AulaDoAluno[] = [
         fig: desenho(
           600,
           60,
-          'Três fichas de cem e duas fichas de dez',
-          ...[100, 100, 100, 10, 10].map((v, i) => ficha(168 + i * 62, 30, v as 100 | 10)),
+          'Três fichas azuis de cem e duas fichas verdes de dez',
+          ...([100, 100, 100, 10, 10] as Valor[]).map((v, i) => ficha(168 + i * 62, 30, v, 20)),
         ),
         onde: 'Pontos:',
         r: 'São 3 centenas, 2 dezenas e nenhuma unidade: **320**. O zero guarda a casa das unidades.',
       },
       {
-        p: 'Use uma vez cada carta: 8, 0 e 5. Monte o maior e o menor número de três algarismos. O zero não pode ficar na casa das centenas.',
+        p: 'Use uma vez cada carta: 6, 0 e 8. Monte o maior número de três algarismos e, depois, o menor. O zero não pode ficar na casa das centenas.',
         onde: 'Maior e menor:',
-        r: 'No maior, a carta 8 vai na centena, depois 5 e 0: **850**. No menor, a menor centena possível é 5, depois 0 e 8: **508**.',
+        r: 'No maior, a carta 8 vai na centena, depois 6 e 0: **860**. No menor, a menor centena possível é 6, depois 0 e 8: **608**.',
       },
       {
         p: 'Dedé tem 289 figurinhas, e Debinha tem 310. Dedé disse: “Tenho mais, porque 8 e 9 são maiores”. Ele acertou? Por quê?',
@@ -310,564 +317,525 @@ export const aulas: AulaDoAluno[] = [
     jogo: ['basico', 'Três cartas, o maior número'],
   },
   {
-    titulo: 'Tempo, unidades e escalas',
-    assunto: 'Tempo',
+    titulo: 'Números que passam de mil',
+    assunto: 'Números grandes',
     ideia:
-      'Para saber quanto tempo passou, ande até a próxima hora cheia. Depois junte as horas inteiras e os minutos que faltam. Cada hora tem 60 minutos.',
+      'Para ler um número grande, separe os milhares do resto e leia primeiro os milhares. Cada casa vale dez vezes a casa que está à direita dela.',
     partes: [
       {
-        t: 'Primeiro até a hora cheia',
+        t: 'Separar os milhares do resto',
         antes: [
-          'O treino de Dedé começa às 2h40 da tarde e termina às 4h15. Contar minuto por minuto cansa. É mais fácil parar nas **horas cheias**, como 3h e 4h. **Quanto dura o treino?**',
-        ],
-        fig: desenho(
-          640,
-          230,
-          'Linha do tempo de 2h40 a 4h15, com três pulos: 20 minutos até as 3h, 60 minutos até as 4h e 15 minutos até as 4h15. Embaixo, um relógio em 2h40 e outro em 4h15',
-          linhaDoTempo(
-            60,
-            72,
-            520,
-            [
-              [min(2, 40), '2h40'],
-              [min(3), '3h'],
-              [min(4), '4h'],
-              [min(4, 15), '4h15'],
-            ],
-            [
-              [min(2, 40), min(3), '20 min'],
-              [min(3), min(4), '60 min', 'verde'],
-              [min(4), min(4, 15), '15 min', 'coral'],
-            ],
-          ),
-          relogio(60, 166, 48, 2, 40),
-          relogio(580, 166, 48, 4, 15),
-          etiqueta(320, 160, '20 + 60 + 15 = 95 minutos', { t: 20, fundo: 'amareloClaro' }),
-        ),
-        depois: [
-          'São três pulos: 20 minutos até as 3h, 60 minutos até as 4h e mais 15. Juntos, dão **95 minutos**. Separe 60 minutos para formar 1 hora e sobram 35: **1 hora e 35 minutos**.',
-        ],
-      },
-      {
-        t: 'Dois caminhos, o mesmo tempo',
-        antes: [
-          'Debinha saiu de bicicleta às 4h35 e voltou às 6h05. Dedé e Debinha fizeram pulos diferentes na linha do tempo. **Os dois chegam ao mesmo resultado?**',
-        ],
-        fig: desenho(
-          640,
-          220,
-          'Duas linhas do tempo de 4h35 a 6h05. Na de Dedé, os pulos são de 25, 60 e 5 minutos. Na de Debinha, os pulos são de 60 e 30 minutos',
-          rosto(D, 40, 50, 32, 'azulClaro'),
-          linhaDoTempo(
-            116,
-            62,
-            490,
-            [
-              [min(4, 35), '4h35'],
-              [min(5), '5h'],
-              [min(6), '6h', -12],
-              [min(6, 5), '6h05', 12],
-            ],
-            [
-              [min(4, 35), min(5), '25 min'],
-              [min(5), min(6), '60 min', 'verde'],
-              [min(6), min(6, 5), '5 min', 'coral'],
-            ],
-          ),
-          rosto(B, 40, 168, 32, 'coralClaro'),
-          linhaDoTempo(
-            116,
-            180,
-            490,
-            [
-              [min(4, 35), '4h35'],
-              [min(5, 35), '5h35'],
-              [min(6, 5), '6h05', 12],
-            ],
-            [
-              [min(4, 35), min(5, 35), '60 min', 'verde'],
-              [min(5, 35), min(6, 5), '30 min', 'coral'],
-            ],
-          ),
-        ),
-        depois: [
-          'Dedé: 25 + 60 + 5 = **90 minutos**. Debinha: 60 + 30 = **90 minutos**. O começo e o fim são os mesmos, então o tempo também é. Escolha o caminho que deixa a conta mais fácil.',
-        ],
-      },
-    ],
-    engano: {
-      t: 'Olho no engano: setenta minutos não cabem numa hora',
-      quem: D,
-      diz: 'Das 9h50 às 11h20: 1\u00a0120 − 950 = 170. Dá 1 hora e 70 minutos!',
-      fig: desenho(
-        640,
-        120,
-        'Linha do tempo de 9h50 a 11h20, com pulos de 10, 60 e 20 minutos',
-        linhaDoTempo(
-          60,
-          66,
-          520,
-          [
-            [min(9, 50), '9h50', -8],
-            [min(10), '10h', 6],
-            [min(11), '11h'],
-            [min(11, 20), '11h20'],
-          ],
-          [
-            [min(9, 50), min(10), '10 min'],
-            [min(10), min(11), '60 min', 'verde'],
-            [min(11), min(11, 20), '20 min', 'coral'],
-          ],
-        ),
-      ),
-      p: [
-        'Setenta minutos já passam de uma hora. Na conta de Dedé, cada hora valeu 100 minutos, mas ela só tem **60**.',
-        'Na linha do tempo: 10 + 60 + 20 = 90 minutos. São **1 hora e 30 minutos**.',
-      ],
-    },
-    lembre: 'Deu mais de 59 minutos? Separe 60 e forme mais uma hora.',
-    vez: [
-      {
-        p: 'Um filme vai das 7h45 às 9h10. Complete os pulos. Quantos minutos ele dura?',
-        fig: desenho(
-          600,
-          100,
-          'Linha do tempo de 7h45 a 9h10, com três pulos para completar',
-          linhaDoTempo(
-            60,
-            64,
-            470,
-            [
-              [min(7, 45), '7h45', -4],
-              [min(8), '8h'],
-              [min(9), '9h'],
-              [min(9, 10), '9h10', 8],
-            ],
-            [
-              [min(7, 45), min(8), ''],
-              [min(8), min(9), '', 'verde'],
-              [min(9), min(9, 10), '', 'coral'],
-            ],
-          ),
-        ),
-        onde: 'Minutos:',
-        r: 'São 15 minutos até as 8h, 60 até as 9h e mais 10: **85 minutos**, ou 1 hora e 25 minutos.',
-      },
-      {
-        p: 'A aula de violão começa às 3h20 e dura 75 minutos. A que horas ela termina?',
-        onde: 'Termina às:',
-        r: 'Com 60 minutos, chega às 4h20. Faltam 15 minutos: a aula termina às **4h35**.',
-      },
-      {
-        p: 'Um passeio foi das 8h40 às 10h25. Debinha disse: “1 hora e 45 minutos”. Dedé disse: “105 minutos”. Quem acertou? Por quê?',
-        linhas: 2,
-        r: '**Os dois.** Os pulos são 20 + 60 + 25 = 105 minutos. Separando 60 minutos para formar 1 hora, sobram 45. É o mesmo tempo, dito de dois jeitos.',
-      },
-    ],
-    jogo: ['basico', 'Treino antes e depois das dez'],
-  },
-  {
-    titulo: 'Padrões em números, tabelas e desenhos',
-    assunto: 'Padrões',
-    ideia:
-      'Quando uma fila se repete, ache o bloco que volta sempre e pule de bloco em bloco. O que sobra mostra quem está na posição que você procura.',
-    partes: [
-      {
-        t: 'Pular de bloco em bloco',
-        antes: [
-          'Debinha faz uma pulseira sempre na mesma ordem: azul, verde, amarela e rosa. Essas 4 cores são o **bloco** que se repete. **De que cor vai ser a miçanga 18?**',
-        ],
-        fig: desenho(
-          640,
-          230,
-          'Dezoito miçangas numeradas, em blocos de quatro. Os blocos terminam em 4, 8, 12 e 16. Sobram as miçangas 17, azul, e 18, verde. Embaixo, o bloco: azul, verde, amarela e rosa',
-          traco(
-            [
-              [8, 50],
-              [632, 50],
-            ],
-            { b: 'cinza', e: 3 },
-          ),
-          ...Array.from({ length: 18 }, (_, i) =>
-            micanga(26 + i * 34.6, 50, i + 1, i === 17 ? 19 : 16),
-          ),
-          seta(26 + 17 * 34.6, 6, 26 + 17 * 34.6, 26, { b: 'coral' }),
-          ...[0, 1, 2, 3].map((b) =>
-            chave(12 + b * 138.4, 144 + b * 138.4 - 10, 76, `até o ${(b + 1) * 4}`, { t: 17 }),
-          ),
-          chave(566, 632, 76, 'sobram 2', { t: 17, c: 'coral' }),
-          txt(150, 178, 'o bloco:', { t: 18, a: 'end' }),
-          ...['azul', 'verde', 'amarela', 'rosa'].map(
-            (s, i) =>
-              circ(206 + i * 104, 172, 25, {
-                c: CORES_DA_PULSEIRA[i],
-                b: i === 1 ? 'coral' : 'noite',
-                e: i === 1 ? 4 : 2,
-              }) +
-              txt(206 + i * 104, 179, `${i + 1}ª`, { t: 20 }) +
-              txt(206 + i * 104, 220, s, { t: 17, c: i === 1 ? 'coral' : 'cinza' }),
-          ),
-        ),
-        depois: [
-          'Pule de 4 em 4: 4, 8, 12, 16. O próximo pulo já passaria do 18. Do 16 até o 18, **sobram 2** miçangas. A segunda do bloco é a verde. Então a miçanga 18 é **verde**.',
-        ],
-      },
-      {
-        t: 'Quando não sobra nada',
-        antes: [
-          'E a miçanga 20? Debinha pulou de bloco em bloco: 4, 8, 12, 16, 20. Não sobrou nenhuma. **A miçanga 20 é a primeira ou a última do bloco?**',
-        ],
-        fig: desenho(
-          640,
-          180,
-          'Cinco blocos de quatro miçangas, com um pulo para cada bloco. O quinto bloco termina na miçanga 20, que é rosa',
-          ...[0, 1, 2, 3, 4].map(
-            (b) =>
-              seta(b ? 110 + (b - 1) * 127 + 5 : 8, 78, 110 + b * 127 - 5, 78, {
-                curva: 26,
-                b: b === 4 ? 'coral' : 'azul',
-              }) +
-              txt(b ? 47 + b * 127 : 59, 28, (b + 1) * 4, {
-                t: 22,
-                c: b === 4 ? 'coral' : 'azul',
-              }) +
-              ret(6 + b * 127, 86, 120, 50, {
-                c: b === 4 ? 'amareloClaro' : 'papel',
-                b: b === 4 ? 'coral' : 'cinza',
-                e: 2,
-                r: 10,
-              }) +
-              [1, 2, 3, 4]
-                .map((k) => micanga(22 + b * 127 + (k - 1) * 29.4, 111, b * 4 + k, 13.4))
-                .join('') +
-              txt(66 + b * 127, 160, `bloco ${b + 1}`, { t: 17, c: b === 4 ? 'coral' : 'cinza' }),
-          ),
-        ),
-        depois: [
-          'O 20 fecha o quinto bloco. Então a miçanga 20 é a **última** do bloco, a rosa. Dedé contou de uma em uma e se perdeu duas vezes. Pular blocos é mais rápido e mais seguro.',
-        ],
-      },
-    ],
-    engano: {
-      t: 'Olho no engano: sobra zero não é o começo',
-      quem: D,
-      diz: 'Livro 15? Pulei 3, 6, 9, 12, 15. Não sobrou, volta ao começo: azul!',
-      fig: desenho(
-        640,
-        150,
-        'Estante com livros numerados de 1 a 16, na ordem azul, vermelho e verde. O livro 15 é verde e fecha o quinto bloco. O 16 é azul',
-        ...Array.from({ length: 16 }, (_, i) => {
-          const x = 20 + i * 34 + Math.floor(i / 3) * 10
-          return (
-            ret(x, i === 14 ? 14 : 24, 30, i === 14 ? 86 : 76, {
-              c: [AZUL, '#f08a7c', 'verdeClaro'][i % 3],
-              b: 'noite',
-              e: i === 14 ? 3.4 : 2,
-              r: 4,
-            }) + txt(x + 15, 70, i + 1, { t: 17 })
-          )
-        }),
-        ret(8, 101, 624, 9, { c: 'madeira', b: 'noite', e: 2, r: 3 }),
-        ...[1, 2, 3, 4, 5].map((b) =>
-          txt(69 + (b - 1) * 112, 138, `bloco ${b}`, { t: 17, c: b === 5 ? 'verde' : 'cinza' }),
-        ),
-        txt(20 + 15 * 34 + 50 + 15, 138, 'bloco 6', { t: 17, c: 'azul' }),
-      ),
-      p: [
-        'Os livros vão na ordem azul, vermelho e verde. O 15 **fecha** o quinto bloco, então ele é o último do bloco: **verde**.',
-        'O azul é o livro 16, que começa o bloco seguinte.',
-      ],
-    },
-    lembre: 'Não sobrou nada? A posição é a última do bloco.',
-    vez: [
-      {
-        p: 'Esta fila repete sempre as mesmas 5 figuras. Qual figura fica na posição 17?',
-        fig: desenho(
-          600,
-          70,
-          'Fila com triângulo, círculo, estrela, quadrado e losango, que se repetem, numeradas de 1 a 10',
-          ...Array.from(
-            { length: 10 },
-            (_, i) =>
-              FILA[i % 5]![1](40 + i * 52, 24) + txt(40 + i * 52, 64, i + 1, { t: 16, c: 'cinza' }),
-          ),
-          txt(568, 30, '…', { t: 26 }),
-        ),
-        onde: 'Figura:',
-        r: 'O bloco tem 5 figuras. Pule: 5, 10, 15. Sobram 2, e a segunda figura do bloco é o **círculo**.',
-      },
-      {
-        p: 'Na mesma fila, qual figura fica na posição 30?',
-        onde: 'Figura:',
-        r: 'Pulando de 5 em 5, o 30 fecha um bloco. Não sobra nada, então é a última figura do bloco: o **losango**.',
-      },
-      {
-        p: 'Um colar repete vermelha, branca e preta. Dedé disse: “A miçanga 21 é vermelha”. Ele acertou? Por quê?',
-        linhas: 2,
-        r: '**Não.** Pulando de 3 em 3, o 21 fecha um bloco. Então a miçanga 21 é a última do bloco, a **preta**. A vermelha é a 22.',
-      },
-    ],
-    jogo: ['intermediario', 'Depois do vinte vem quem?'],
-  },
-  {
-    titulo: 'Frações com um inteiro de referência',
-    assunto: 'Frações',
-    ideia:
-      'Uma fração sempre fala de um inteiro. Antes de calcular, pergunte: metade de quê? Quando uma parte sai, o que sobra vira o novo inteiro.',
-    partes: [
-      {
-        t: 'Metade de quê?',
-        antes: [
-          'Dedé e Debinha ganharam uma barra de chocolate cada um. Cada um comeu **metade** da sua. Metade é uma de 2 partes iguais. **Os dois comeram a mesma quantidade?**',
-        ],
-        fig: desenho(
-          640,
-          190,
-          'A barra de Dedé tem 8 quadradinhos, com 4 pintados. A barra de Debinha tem 18 quadradinhos, com 9 pintados',
-          rosto(D, 36, 80, 32, 'azulClaro'),
-          chocolate(84, 40, 4, 2, 40, 2),
-          txt(164, 160, 'metade de 8 = 4', { t: 18 }),
-          rosto(B, 316, 80, 32, 'coralClaro'),
-          chocolate(364, 20, 6, 3, 40, 3),
-          txt(484, 160, 'metade de 18 = 9', { t: 18 }),
-        ),
-        depois: [
-          'Os dois comeram metade, mas Debinha comeu mais, porque a barra **inteira** dela é maior. Com **um terço** é do mesmo jeito: corte o inteiro em 3 partes iguais e pegue uma. Um terço da barra de Debinha são 6 quadradinhos.',
-        ],
-      },
-      {
-        t: 'O resto vira o novo inteiro',
-        antes: [
-          'Debinha tem 15 morangos. Ela usa um terço no bolo. Depois usa metade **do que sobrou** no suco. **Quantos morangos ficam na travessa?**',
-        ],
-        fig: desenho(
-          640,
-          210,
-          'Em cima, 15 morangos em três grupos de 5, e um grupo vai para o bolo. Embaixo, os 10 que sobraram em dois grupos de 5: um vai para o suco e o outro fica',
-          ...[0, 1, 2].map(
-            (g) =>
-              ret(120 + g * 170, 6, 160, 50, {
-                c: g ? 'papel' : 'coralClaro',
-                b: 'noite',
-                e: 2,
-                r: 10,
-              }) +
-              Array.from({ length: 5 }, (_, i) => morango(142 + g * 170 + i * 29, 30, 10)).join(''),
-          ),
-          txt(104, 38, '15', { t: 24, a: 'end' }),
-          txt(200, 80, 'bolo: 5', { t: 17, c: 'coral' }),
-          chave(294, 616, 64, 'sobram 10: o novo inteiro', { t: 17 }),
-          ...[0, 1].map(
-            (g) =>
-              ret(290 + g * 170, 124, 160, 50, {
-                c: g ? 'verdeClaro' : 'amareloClaro',
-                b: 'noite',
-                e: 2,
-                r: 10,
-              }) +
-              Array.from({ length: 5 }, (_, i) => morango(312 + g * 170 + i * 29, 148, 10)).join(
-                '',
-              ),
-          ),
-          txt(274, 156, '10', { t: 24, a: 'end' }),
-          txt(370, 198, 'suco: 5', { t: 17, c: '#8a6500' }),
-          txt(540, 198, 'ficam 5', { t: 17, c: 'verde' }),
-        ),
-        depois: [
-          'Um terço de 15 são 5, e sobram 10. Agora o inteiro é **10**, e não mais 15. Metade de 10 são 5. Ficam **5 morangos**.',
-        ],
-      },
-    ],
-    engano: {
-      t: 'Olho no engano: o terço era do resto',
-      quem: D,
-      diz: 'Colei metade das 30 figurinhas. Um terço de 30 é 10: dou 10!',
-      fig: desenho(
-        640,
-        140,
-        'Uma barra de 30 figurinhas. Metade, 15, já foi colada. As 15 que sobraram estão em três grupos de 5, e um grupo vai para Debinha',
-        ret(20, 34, 300, 52, { c: 'linha', b: 'noite', e: 2 }),
-        txt(170, 67, 'coladas: 15', { t: 19 }),
-        ...[0, 1, 2].map(
-          (i) =>
-            ret(320 + i * 100, 34, 100, 52, {
-              c: i ? 'papel' : 'coralClaro',
-              b: 'noite',
-              e: 2,
-            }) + txt(370 + i * 100, 67, '5', { t: 22 }),
-        ),
-        chave(24, 616, 28, '30 figurinhas do começo', { t: 17, acima: true, c: 'cinza' }),
-        chave(324, 616, 92, 'sobraram 15: o inteiro agora', { t: 17 }),
-      ),
-      p: [
-        'Dedé quer dar um terço **do que sobrou**. Depois de colar metade, sobraram 15 figurinhas. O terço é desses 15.',
-        '15 em 3 grupos iguais dá **5** em cada um. Ele dá 5 para Debinha e fica com 10.',
-      ],
-    },
-    lembre: 'A cada passo, pergunte de novo: qual é o inteiro agora?',
-    vez: [
-      {
-        p: 'Pinte metade da barra. Depois, risque um terço do que sobrou. Quantos quadradinhos ficam em branco?',
-        fig: desenho(
-          600,
-          80,
-          'Barra de 24 quadradinhos, em duas linhas de 12',
-          repetir(
-            24,
-            12,
-            38,
-            38,
-            (a, b) => ret(a, b, 38, 38, { c: 'papel', b: 'noite', e: 2 }),
-            72,
-            2,
-          ),
-        ),
-        onde: 'Em branco:',
-        r: 'Metade de 24 são 12, e sobram 12. Um terço de 12 são 4. Ficam em branco 12 − 4 = **8 quadradinhos**.',
-      },
-      {
-        p: 'Debinha tinha 36 adesivos e usou um terço. Do que sobrou, deu um terço para Dedé. Com quantos ela ficou?',
-        onde: 'Adesivos:',
-        r: 'Um terço de 36 são 12, e sobram 24. Um terço de 24 são 8. Ela ficou com 24 − 8 = **16 adesivos**.',
-      },
-      {
-        p: 'Um terço de 12 bolas e metade de 8 bolas são a mesma quantidade? Por quê?',
-        linhas: 2,
-        r: '**Sim.** Um terço de 12 são 4, e metade de 8 também são 4. As frações são diferentes, mas os inteiros também são.',
-      },
-    ],
-    jogo: ['intermediario', 'Um terço do que sobrou'],
-  },
-  {
-    titulo: 'Igualdades que se mantêm',
-    assunto: 'Balanças',
-    ideia:
-      'Balança reta quer dizer pesos iguais. Se você tira o mesmo dos dois lados, ela continua reta. Assim dá para descobrir um peso escondido.',
-    partes: [
-      {
-        t: 'Tirar o mesmo dos dois lados',
-        antes: [
-          'Num prato, Debinha pôs 3 latinhas iguais e 2 pesinhos. No outro, pôs 20 pesinhos. A balança ficou reta. **O que ela pode tirar sem entortar a balança?**',
-        ],
-        fig: desenho(
-          640,
-          216,
-          'À esquerda, uma balança reta com 3 latinhas e 2 pesinhos de um lado e 20 pesinhos do outro. À direita, a mesma balança depois de tirar 2 pesinhos de cada lado: 3 latinhas e 18 pesinhos',
-          balanca(
-            152,
-            76,
-            [0, 1, 2].map((i) => lata(-57 + i * 32, 0, 30, 58)).join('') + pesos(49, 2, 1, 14),
-            pesos(0, 20, 7, 15),
-            0,
-            86,
-            92,
-          ),
-          balanca(
-            488,
-            76,
-            [0, 1, 2].map((i) => lata(-47 + i * 32, 0, 30, 58)).join(''),
-            pesos(0, 18, 7, 15),
-            0,
-            86,
-            92,
-          ),
-          seta(302, 76, 336, 76, { b: 'coral', e: 4 }),
-          txt(62, 106, '3 latinhas + 2', { t: 17 }),
-          txt(238, 106, '20', { t: 20 }),
-          txt(402, 106, '3 latinhas', { t: 17 }),
-          txt(574, 106, '18', { t: 20 }),
-          txt(152, 200, 'antes', { t: 17, c: 'cinza' }),
-          txt(488, 200, 'sem 2 pesinhos de cada lado', { t: 17, c: 'coral' }),
-        ),
-        depois: [
-          'Se tirar 2 pesinhos de um lado só, ela entorta. Se tirar **2 de cada lado**, ela continua reta. É como um cabo de guerra empatado: sai uma pessoa de cada time, e continua empatado.',
-        ],
-      },
-      {
-        t: 'Repartir e conferir',
-        antes: [
-          'Agora, 3 latinhas iguais pesam o mesmo que 18 pesinhos. Dedé foi chutando: 5 é pouco, 7 é muito. Debinha repartiu os 18 em 3 grupos iguais. **Quanto pesa cada latinha?**',
+          'O telão do estádio mostrou quantas pessoas vieram ver o jogo. Dedé ficou parado olhando: cinco algarismos de uma vez! **Como se lê o número 36.052?**',
         ],
         fig: desenho(
           640,
           200,
-          'Três latinhas, cada uma igual a um grupo de 6 pesinhos. Embaixo, a conferência: 6 mais 6 mais 6 mais 2 é igual a 20',
-          ...[0, 1, 2].map(
-            (g) =>
-              lata(8 + g * 218, 98, 58, 90) +
-              txt(86 + g * 218, 62, '=', { t: 30 }) +
-              repetir(6, 3, 30, 30, (a, b) => unidade(a, b, 27), 106 + g * 218, 24) +
-              txt(150 + g * 218, 108, '6 pesinhos', { t: 17, c: 'cinza' }),
+          'As seis casas, da centena de milhar até a unidade. O número do estádio é 36.052, e o do desfile é 112.009. O ponto fica entre os milhares e as três últimas casas',
+          nomesDasCasas(NO_ESTADIO, 14),
+          txt(104, 74, 'estádio', { t: 17, a: 'end' }),
+          nasCasas(NO_ESTADIO, 44, 36052, (c, v) =>
+            c < 3 ? 'azulClaro' : v ? 'papel' : 'amarelo',
           ),
-          etiqueta(320, 164, 'Conferir: 6 + 6 + 6 + 2 = 20', {
-            t: 20,
-            w: 310,
-            fundo: 'verdeClaro',
-          }),
-          certo(498, 164, 15),
+          txt(104, 130, 'desfile', { t: 17, a: 'end' }),
+          nasCasas(NO_ESTADIO, 100, 112009, (c, v) =>
+            c < 3 ? 'azulClaro' : v ? 'papel' : 'amarelo',
+          ),
+          ...[84, 140].map((y) => circ(366, y, 5, { c: 'coral' })),
+          seta(366, 172, 366, 152, { b: 'coral' }),
+          chave(128, 340, 156, 'milhares', { t: 17 }),
+          chave(392, 604, 156, 'o resto', { t: 17, c: 'cinza' }),
+          txt(366, 191, 'ponto', { t: 17, c: 'coral' }),
         ),
         depois: [
-          '18 ÷ 3 = 6, então cada latinha pesa **6 pesinhos**. Para ter certeza, volte à balança do começo: 3 latinhas de 6 são 18, e mais 2 são 20. É igual ao outro prato!',
+          'O **ponto** separa os milhares do resto. Leia primeiro o 36: **trinta e seis mil e cinquenta e duas** pessoas. Num desfile havia cento e doze mil e nove: **112.009**. Depois do ponto são sempre três casas, e o zero guarda as vazias.',
+        ],
+      },
+      {
+        t: 'Desmontar e comparar',
+        antes: [
+          'Debinha achou um vídeo de uma capivara tomando banho, com 26.304 visualizações. Outro vídeo tem 8.100. O 8 é maior que o 2. **Então o outro tem mais?**',
+        ],
+        fig: desenho(
+          640,
+          180,
+          'O número 26.304 nas casas, com o valor de cada algarismo: 20.000, 6.000, 300 e 4. Embaixo, o número 8.100, que tem uma casa a menos',
+          nomesDasCasas(NO_VIDEO, 14, 1),
+          txt(10, 64, 'capivara', { t: 17, a: 'start' }),
+          txt(10, 86, '5 casas', { t: 17, a: 'start', c: 'verde' }),
+          nasCasas(NO_VIDEO, 42, 26304, (c) => (c === 1 ? 'amarelo' : 'papel')),
+          ...([20000, 6000, 300, 0, 4] as const).map((v, i) =>
+            v ? txt(NO_VIDEO(i + 1), 108, mil(v), { t: 17, c: 'azul' }) : '',
+          ),
+          txt(10, 148, 'outro', { t: 17, a: 'start' }),
+          txt(10, 170, '4 casas', { t: 17, a: 'start', c: 'coral' }),
+          nasCasas(NO_VIDEO, 126, 8100, () => 'papel'),
+          ...[82, 166].map((y) => circ((NO_VIDEO(2) + NO_VIDEO(3)) / 2, y, 5, { c: 'coral' })),
+        ),
+        depois: [
+          'Desmontar é dizer quanto vale cada algarismo: 26.304 são 20.000 + 6.000 + 300 + 4. Antes de comparar os algarismos, conte as casas: **cinco casas ganham de quatro**. O vídeo da capivara tem mais.',
         ],
       },
     ],
     engano: {
-      t: 'Olho no engano: tirar de um lado só',
+      t: 'Olho no engano: olhar só o primeiro algarismo',
       quem: D,
-      diz: 'Tirei os 3 pesos das abóboras. As 2 abóboras pesam 17 quilos!',
+      diz: 'Fiz 9.740, e Debinha fez 11.300. O meu começa com 9: ganhei!',
       fig: desenho(
         640,
-        180,
-        'À esquerda, a balança torta: 2 abóboras contra 17 pesos de um quilo. À direita, a balança reta: 2 abóboras e 14 pesos',
-        balanca(152, 84, abobora(-24, 0, 23) + abobora(24, 0, 23), pesos(0, 17, 9, 12), 1, 86, 50),
-        balanca(488, 84, abobora(-24, 0, 23) + abobora(24, 0, 23), pesos(0, 14, 7, 12), 0, 86, 50),
-        txt(238, 126, '17 kg', { t: 17 }),
-        txt(574, 110, '14 kg', { t: 17 }),
-        errado(44, 154),
-        txt(64, 160, 'tirou 3 de um lado só', { t: 17, a: 'start', c: 'coral' }),
-        certo(372, 154),
-        txt(392, 160, 'tirou 3 dos dois lados', { t: 17, a: 'start', c: 'verde' }),
+        156,
+        'Quadro com as casas de 9.740 e de 11.300. O 9 está na casa do milhar, e o primeiro 1 está na dezena de milhar',
+        tabela(
+          24,
+          4,
+          [100, 156, 84, 84, 84, 84],
+          [
+            ['', 'dezena de milhar', 'milhar', 'centena', 'dezena', 'unidade'],
+            ['Dedé', '', 9, 7, 4, 0],
+            ['Debinha', 1, 1, 3, 0, 0],
+          ],
+          {
+            h: 38,
+            t: 17,
+            marca: (l, c) => ((l === 1 && c === 2) || (l === 2 && c === 1) ? 'amarelo' : null),
+          },
+        ),
+        txt(170, 148, 'este 1 vale 10.000', { t: 18, c: 'azul' }),
+        txt(460, 148, 'este 9 vale 9.000', { t: 18 }),
       ),
       p: [
-        'No começo, 2 abóboras e 3 quilos equilibravam 17 quilos. Dedé tirou 3 de **um lado só**, e a balança entortou.',
-        'Tirando 3 do outro prato também, ficam 14 quilos: **7 quilos** em cada abóbora.',
+        'O 9 de Dedé está no milhar. O primeiro 1 de Debinha está uma casa antes, e já vale dez mil sozinho. Quem ganhou foi **Debinha**.',
+        'Conte as casas primeiro. Só compare os algarismos quando a quantidade de casas for a mesma.',
       ],
     },
-    lembre: 'O que sai de um prato tem de sair do outro também.',
+    lembre: 'Primeiro conte as casas. Só depois compare os algarismos.',
     vez: [
       {
-        p: 'A balança está reta. Os 4 potes são iguais. Quantos pesinhos pesa cada pote?',
+        p: 'Escreva nas casas o número quarenta e oito mil e seis.',
         fig: desenho(
           600,
-          120,
-          'Balança reta com 4 potes e 1 pesinho de um lado e 13 pesinhos do outro',
-          balanca(
-            300,
-            56,
-            [0, 1, 2, 3].map((i) => lata(-57 + i * 25, 0, 23, 42, 'coralClaro')).join('') +
-              pesos(50, 1, 1, 14),
-            pesos(0, 13, 7, 15),
-            0,
-            150,
-            46,
+          84,
+          'Cinco casas vazias: dezena de milhar, milhar, centena, dezena e unidade, com o ponto depois do milhar',
+          nomesDasCasas(VAZIAS, 14, 1),
+          ...[1, 2, 3, 4, 5].map((i) =>
+            ret(VAZIAS(i) - 28, 40, 56, 42, { c: 'papel', b: 'noite', e: 2, r: 8 }),
           ),
-          txt(150, 82, '4 potes + 1 pesinho', { t: 17 }),
-          txt(450, 82, '13 pesinhos', { t: 17 }),
+          circ((VAZIAS(2) + VAZIAS(3)) / 2, 76, 5, { c: 'coral' }),
         ),
-        onde: 'Cada pote:',
-        r: 'Tire 1 pesinho de cada lado: 4 potes pesam 12 pesinhos. 12 ÷ 4 = **3 pesinhos** em cada pote.',
+        onde: 'Número:',
+        r: 'Antes do ponto vai o 48. Depois do ponto são três casas, e o 6 precisa de dois zeros antes dele: **48.006**.',
       },
       {
-        p: 'Cinco sacos iguais e mais 4 quilos pesam o mesmo que 29 quilos. Quantos quilos pesa cada saco?',
-        onde: 'Quilos:',
-        r: 'Tire 4 quilos dos dois lados: os 5 sacos pesam 25 quilos. 25 ÷ 5 = **5 quilos**. Conferindo: 5 sacos de 5 são 25, e mais 4 são 29.',
+        p: 'Desmonte o número 70.590. Quanto vale o 7? E o 5? E o 9?',
+        onde: 'Valem:',
+        r: 'O 7 vale **70.000**, o 5 vale **500**, e o 9 vale **90**. Os zeros guardam as casas vazias.',
       },
       {
-        p: 'A balança está reta. Num prato, 1 caixa e 6 pesinhos. No outro, 2 caixas iguais a essa. Quanto pesa cada caixa? Por quê?',
+        p: 'Ponha em ordem, do menor para o maior: 31.500, 9.900 e 31.050. Por que essa é a ordem certa?',
         linhas: 2,
-        r: 'Tire **uma caixa de cada lado**, e a balança continua reta. Sobram 6 pesinhos num prato e 1 caixa no outro. Cada caixa pesa **6 pesinhos**.',
+        r: '**9.900, 31.050 e 31.500.** O 9.900 tem quatro casas, e os outros têm cinco. No 31.050 e no 31.500, a primeira casa diferente é a centena: 0 é menor que 5.',
       },
     ],
-    jogo: ['basico', 'Caixas dos dois lados'],
+    jogo: ['basico', 'Montando um número bem grande'],
+  },
+  {
+    titulo: 'Somar com troca e pensar antes',
+    assunto: 'Soma',
+    ideia:
+      'Antes de somar, pense perto de quanto vai dar. Na conta, dez fichas de uma casa viram uma ficha da casa da esquerda.',
+    partes: [
+      {
+        t: 'Pensar antes quanto vai dar',
+        antes: [
+          'Na campanha da escola, a turma da manhã juntou 1.190 latinhas, e a turma da tarde juntou 2.820. Dedé fez a conta depressa e escreveu 3.010. **Dá para confiar?**',
+        ],
+        fig: (() => {
+          const manha = retaReal(48, 62, 240, 1100, 1200, {
+            passo: 10,
+            t: 17,
+            setas: false,
+            rotulo: (n) => (n % 100 ? '' : mil(n)),
+          })
+          const tarde = retaReal(362, 62, 240, 2800, 2900, {
+            passo: 10,
+            t: 17,
+            setas: false,
+            rotulo: (n) => (n % 100 ? '' : mil(n)),
+          })
+          return desenho(
+            640,
+            206,
+            'Dois pedaços da reta. O 1.190 está pertinho do 1.200, e o 2.820 está perto do 2.800. Somando os redondos, 1.200 mais 2.800 são 4.000. Dedé tinha escrito 3.010',
+            manha.svg,
+            tarde.svg,
+            seta(manha.em(1190), 48, manha.em(1200), 48, { b: 'azul', curva: 12 }),
+            circ(manha.em(1190), 62, 6, { c: 'coral' }),
+            txt(manha.em(1190) - 8, 30, '1.190', { t: 18, c: 'coral', a: 'end' }),
+            seta(tarde.em(2820), 48, tarde.em(2800), 48, { b: 'azul', curva: 12 }),
+            circ(tarde.em(2820), 62, 6, { c: 'coral' }),
+            txt(tarde.em(2820) + 10, 30, '2.820', { t: 18, c: 'coral', a: 'start' }),
+            rosto(D, 46, 162, 34, 'azulClaro'),
+            balao(104, 141, 124, ['Deu 3.010!'], { t: 18 }),
+            errado(252, 162, 14),
+            etiqueta(462, 162, '1.200 + 2.800 = 4.000', { t: 21, w: 280, fundo: 'amarelo' }),
+          )
+        })(),
+        depois: [
+          'Troque cada número por um **redondo** bem perto dele: 1.200 e 2.800. De cabeça, eles dão **4.000**. A conta certa tem de ficar perto disso, e 3.010 está quase mil longe. Alguma coisa ficou para trás.',
+        ],
+      },
+      {
+        t: 'Dez de uma casa viram uma da esquerda',
+        antes: [
+          'Dedé refez a soma com fichas: a roxa vale 1.000, a azul vale 100, a verde vale 10 e a amarela vale 1. Nas dezenas deu 11 verdes, mas numa casa só cabe um algarismo. **E agora?**',
+        ],
+        fig: desenho(
+          640,
+          222,
+          'Antes das trocas há 3 fichas de mil, 9 de cem e 11 de dez. Dez verdes viram uma azul, e dez azuis viram uma roxa. Depois das trocas há 4 fichas de mil, nenhuma de cem e 1 de dez. A conta armada: 1.190 mais 2.820 é igual a 4.010',
+          ...['milhares', 'centenas', 'dezenas', 'unidades'].map((s, i) =>
+            txt([123, 239, 345, 443][i]!, 14, s, { t: 16, c: 'cinza' }),
+          ),
+          ...[190, 288].flatMap((x) => [divisa(x, 4, 116), divisa(x, 160, 216)]),
+          ...[402, 486].map((x) => divisa(x, 4, 216)),
+          txt(2, 66, 'antes', { t: 16, a: 'start', c: 'cinza' }),
+          txt(2, 178, 'depois', { t: 16, a: 'start', c: 'cinza' }),
+          fichas(123, 40, 3, 1000, 4, 32, 15),
+          fichas(239, 36, 9, 100, 3, 27, 12),
+          fichas(345, 36, 11, 10, 4, 27, 12),
+          txt(443, 66, 'nenhuma', { t: 16, c: 'cinza', p: 700 }),
+          seta(337, 146, 249, 146, { b: 'coral', e: 3.4 }),
+          txt(293, 136, '1 azul', { t: 16, c: 'coral' }),
+          seta(229, 146, 133, 146, { b: 'coral', e: 3.4 }),
+          txt(181, 136, '1 roxa', { t: 16, c: 'coral' }),
+          fichas(123, 172, 4, 1000, 4, 32, 15),
+          txt(239, 178, 'nenhuma', { t: 16, c: 'cinza', p: 700 }),
+          fichas(345, 172, 1, 10, 4, 27, 12),
+          txt(443, 178, 'nenhuma', { t: 16, c: 'cinza', p: 700 }),
+          ...[4, 0, 1, 0].map((n, i) => txt([123, 239, 345, 443][i]!, 212, n, { t: 20 })),
+          armada(622, 84, '+', ['1190', '2820', '4010'], { t: 34, vai: '11  ' }),
+          pontos(622, 84, 34),
+        ),
+        depois: [
+          '**Dez verdes viram uma azul**, e sobra 1 verde. Com essa azul, são 10 azuis, que viram uma roxa. Não sobra azul, e o zero guarda a casa. São **4.010** latinhas, pertinho de 4.000.',
+        ],
+      },
+    ],
+    engano: {
+      t: 'Olho no engano: dois algarismos numa casa só',
+      quem: B,
+      diz: '156 + 78: escrevi 14, depois 12, e desci o 1. São 11.214!',
+      fig: desenho(
+        640,
+        146,
+        'À esquerda, a conta de Debinha, com 1, 12 e 14 dentro das casas. No meio, os números redondos: 160 mais 80 são 240. À direita, a conta certa: 156 mais 78 é igual a 234',
+        tabela(
+          20,
+          4,
+          [58, 58, 58],
+          [
+            ['C', 'D', 'U'],
+            [1, 5, 6],
+            ['', 7, 8],
+            [1, 12, 14],
+          ],
+          { h: 34, t: 20, marca: (l, c) => (l === 3 && c ? 'coralClaro' : null) },
+        ),
+        errado(218, 123, 14),
+        txt(352, 44, 'pensando antes', { t: 17, c: 'cinza' }),
+        etiqueta(352, 74, '160 + 80 = 240', { t: 20, w: 190, fundo: 'amarelo' }),
+        armada(570, 52, '+', ['156', '78', '234'], { t: 32, vai: '11 ', c: 'verde' }),
+        certo(610, 132, 14),
+      ),
+      p: [
+        'Ela tinha 156 figurinhas e ganhou 78. O total fica perto de 240, e não de 11 mil!',
+        '14 unidades são 1 dezena e 4 unidades. Agora são 13 dezenas: 1 centena e 3 dezenas. Ficam 2 centenas ao todo: **234**.',
+      ],
+    },
+    lembre: 'Passou de nove? Troque dez por uma da casa da esquerda.',
+    vez: [
+      {
+        p: 'Dedé juntou todas estas fichas. Faça a troca. Quantos pontos ele tem?',
+        fig: desenho(
+          600,
+          82,
+          'Duas fichas azuis de 100, treze fichas verdes de 10 e cinco fichas amarelas de 1',
+          fichas(64, 22, 2, 100, 2, 38, 17),
+          fichas(286, 22, 13, 10, 7, 38, 17),
+          fichas(514, 22, 5, 1, 3, 38, 17),
+        ),
+        onde: 'Pontos:',
+        r: 'Dez verdes viram uma azul, e sobram 3 verdes. São 3 azuis, 3 verdes e 5 amarelas: **335 pontos**.',
+      },
+      {
+        p: 'Pense antes: 3.680 + 1.740 vai dar perto de quanto? Depois faça a conta.',
+        onde: 'Perto de, e a conta:',
+        r: 'Perto de 3.700 + 1.700 = 5.400. Na conta, as dezenas e as centenas passam de nove e pedem troca: **5.420**.',
+      },
+      {
+        p: 'Dedé fez 467 + 285 e escreveu 642. Dá para confiar nesse resultado? Por quê?',
+        linhas: 2,
+        r: '**Não.** Pensando antes, 470 + 290 = 760, e 642 está longe. Ele esqueceu as fichas que vieram das trocas. O certo é 752.',
+      },
+    ],
+    jogo: ['basico', 'Junta dez, vira dezena'],
+  },
+  {
+    titulo: 'Tirar com troca',
+    assunto: 'Subtração',
+    ideia:
+      'Quando falta numa casa, troque 1 ficha da casa da esquerda por 10 fichas menores. O valor continua o mesmo. No fim, confira somando.',
+    partes: [
+      {
+        t: 'Trocar quando falta',
+        antes: [
+          'Debinha tem 352 pontos: 3 fichas azuis de 100, 5 verdes de 10 e 2 amarelas de 1. No pedágio do jogo, ela perdeu 127. **Como tirar 7 amarelas, se ela só tem 2?**',
+        ],
+        fig: desenho(
+          640,
+          206,
+          'Em cima, 3 fichas de cem, 5 de dez e 2 de um. Uma ficha de dez vira dez fichas de um. Embaixo, 3 fichas de cem, 4 de dez e 12 de um. À direita, a conta armada: 352 menos 127 é igual a 225',
+          ...CDU.map((s, i) => txt([54, 186, 352][i]!, 14, s, { t: 16, c: 'cinza' })),
+          divisa(106, 4, 200),
+          divisa(260, 4, 200),
+          fichas(54, 44, 3, 100),
+          fichas(172, 44, 4, 10, 6, 28),
+          ficha(242, 44, 10, 13, true),
+          fichas(352, 44, 2, 1),
+          seta(242, 64, 300, 118, { b: 'coral', e: 3.4 }),
+          txt(310, 82, '1 verde vira', { t: 16, a: 'start', c: 'coral' }),
+          txt(310, 103, '10 amarelas', { t: 16, a: 'start', c: 'coral' }),
+          fichas(54, 146, 3, 100),
+          fichas(186, 146, 4, 10, 6, 28),
+          fichas(352, 138, 12, 1),
+          txt(54, 194, 3, { t: 18 }),
+          txt(186, 194, 4, { t: 18 }),
+          txt(352, 200, 12, { t: 18 }),
+          divisa(446, 4, 200),
+          depoisDaTroca(584, 76, 36, ['', 4, 12]),
+          armada(584, 76, '−', ['352', '127', '225'], { t: 36 }),
+        ),
+        depois: [
+          'Uma verde vira dez amarelas, e o valor não muda. Agora dá para tirar casa por casa: 12 − 7 = 5, 4 − 2 = 2 e 3 − 1 = 2. Ficam **225 pontos**.',
+        ],
+      },
+      {
+        t: 'A casa vazia, e a soma que confere',
+        antes: [
+          'Na rodada seguinte, Debinha tem 304 pontos e perde 116. De 4 não dá para tirar 6, e a casa das dezenas está vazia. **De onde vem a troca?**',
+        ],
+        fig: desenho(
+          640,
+          216,
+          'Três quadros de casas: 3, 0 e 4; depois 2, 10 e 4; depois 2, 9 e 14. Embaixo, a conta 304 menos 116 é igual a 188 e a conferência 188 mais 116 é igual a 304',
+          casas(4, 8, [3, 0, 4], (i) => i === 0),
+          casas(251, 8, [2, 10, 4], (i) => i === 1),
+          casas(498, 8, [2, 9, 14], (i) => i === 2),
+          ...['1 azul', '1 verde'].flatMap((s, i) => [
+            txt(196 + i * 247, 22, s, { t: 16, c: 'coral' }),
+            seta(154 + i * 247, 40, 240 + i * 247, 40, { b: 'coral', e: 3.4 }),
+            txt(196 + i * 247, 68, ['10 verdes', '10 amarelas'][i]!, { t: 16, c: 'coral' }),
+          ]),
+          depoisDaTroca(210, 128, 30, [2, 9, 14]),
+          armada(210, 128, '−', ['304', '116', '188'], { t: 30 }),
+          seta(280, 160, 346, 160, { b: 'cinza', e: 4 }),
+          txt(313, 142, 'conferir', { t: 16, c: 'cinza' }),
+          armada(478, 128, '+', ['188', '116', '304'], { t: 30, c: 'verde' }),
+          certo(526, 198, 14),
+        ),
+        depois: [
+          'Vem das centenas e **passa pela casa vazia**: uma azul vira dez verdes, e uma dessas vira dez amarelas. Tire casa por casa: 14 − 6 = 8, 9 − 1 = 8 e 2 − 1 = 1. Ficam **188**. Dedé somou de volta e chegou aos 304 do começo.',
+        ],
+      },
+    ],
+    engano: {
+      t: 'Olho no engano: virar a conta da casa',
+      quem: D,
+      diz: 'Li 268 das 523 páginas. Fiz 8 − 3, 6 − 2 e 5 − 2: faltam 345!',
+      fig: desenho(
+        640,
+        128,
+        'Três contas. A de Dedé: 523 menos 268, com o resultado errado 345. A conferência: 345 mais 268 dá 613. A conta certa: 255',
+        armada(140, 46, '−', ['523', '268', '345'], { t: 26, c: 'coral' }),
+        errado(172, 110, 13),
+        armada(340, 46, '+', ['345', '268', '613'], { t: 26, c: 'coral' }),
+        txt(316, 12, 'conferindo', { t: 16, c: 'cinza' }),
+        errado(372, 110, 13),
+        ...[4, 11, 13].map((n, i) => txt([498, 520, 544][i]!, 20, n, { t: 15, c: 'coral' })),
+        armada(540, 46, '−', ['523', '268', '255'], { t: 26, c: 'verde' }),
+        certo(572, 110, 13),
+      ),
+      p: [
+        'Somando de volta, dá 613, e o livro nem tem tudo isso de páginas! Em duas casas, ele **virou a conta**: tirou o de cima do de baixo.',
+        'Quando falta, se troca: 13 − 8 = 5, 11 − 6 = 5 e 4 − 2 = 2. Faltam **255 páginas**.',
+      ],
+    },
+    lembre: 'Faltou? Troque 1 da esquerda por 10. Depois confira somando.',
+    vez: [
+      {
+        p: 'Debinha tem estas fichas e perde 38 pontos. Com quantos pontos ela fica?',
+        fig: desenho(
+          600,
+          44,
+          'Duas fichas azuis de 100, quatro fichas verdes de 10 e cinco fichas amarelas de 1',
+          ...([100, 100, 10, 10, 10, 10, 1, 1, 1, 1, 1] as Valor[]).map((v, i) =>
+            ficha(76 + i * 40 + (i > 1 ? 24 : 0) + (i > 5 ? 24 : 0), 22, v, 17),
+          ),
+        ),
+        onde: 'Pontos:',
+        r: 'São 245 pontos. Troque uma ficha de 10: 15 − 8 = 7 e 3 − 3 = 0. Ela fica com **207 pontos**.',
+      },
+      {
+        p: 'Faça 3.005 − 1.268. Depois confira somando.',
+        onde: 'Conta e conferência:',
+        r: 'A troca vem do milhar: 3.005 são 2 milhares, 9 centenas, 9 dezenas e 15 unidades. Dá **1.737**. Conferindo: 1.737 + 1.268 = 3.005.',
+      },
+      {
+        p: 'Dedé fez 620 − 385 e achou 365. Ele conferiu: 365 + 385 = 750. A conta de Dedé está certa? Por quê?',
+        linhas: 2,
+        r: '**Não.** A soma precisava voltar aos 620 do começo, e deu 750. Com as trocas, o certo é **235**.',
+      },
+    ],
+    jogo: ['basico', 'Os pontos que Dedé ganhou'],
+  },
+  {
+    titulo: 'Contar pares sem esquecer nenhum',
+    assunto: 'Combinações',
+    ideia:
+      'Uma tabela mostra todos os pares, sem esquecer nenhum. Se algum par não vale, conte todos e tire o proibido.',
+    partes: [
+      {
+        t: 'Cada linha encontra cada coluna',
+        antes: [
+          'O lanche da cantina tem um sanduíche e um suco. Há 3 sanduíches: queijo, frango e atum. Há 4 sucos: laranja, uva, maracujá e caju. **Quantos lanches diferentes dá para montar?**',
+        ],
+        fig: desenho(
+          640,
+          200,
+          'Tabela com os 3 sanduíches nas linhas e os 4 sucos nas colunas. As casas estão numeradas de 1 a 12, e a casa de frango com uva está em destaque',
+          tabela(
+            10,
+            6,
+            [92, 108, 108, 108, 108],
+            [
+              ['', 'laranja', 'uva', 'maracujá', 'caju'],
+              ['queijo', 1, 2, 3, 4],
+              ['frango', 5, 6, 7, 8],
+              ['atum', 9, 10, 11, 12],
+            ],
+            {
+              h: 47,
+              t: 18,
+              marca: (l, c) => (l === 2 && c === 2 ? 'amarelo' : l && !c ? 'azulClaro' : null),
+            },
+          ),
+          ...[4, 8, 12].map(
+            (n, i) =>
+              seta(544, 77 + i * 47, 568, 77 + i * 47, { b: 'cinza', e: 3 }) +
+              txt(598, 84 + i * 47, n, { t: 21, c: n === 12 ? 'verde' : 'noite' }),
+          ),
+        ),
+        depois: [
+          'Cada casa é um lanche. A casa amarela é frango com uva. Cada sanduíche faz 4 lanches, um com cada suco. São 3 linhas de 4: 4, 8, **12 lanches**.',
+        ],
+      },
+      {
+        t: 'Contar todos e tirar o proibido',
+        antes: [
+          'Debinha faz cartões com um de 3 bichinhos e uma de 4 cores de fundo. O sapo é verde e some no fundo verde, então esse cartão não vale. **Quantos cartões ela pode fazer?**',
+        ],
+        fig: desenho(
+          640,
+          190,
+          'Tabela com sapo, gato e peixe nas linhas e as cores verde, azul, amarela e laranja nas colunas. O cartão do sapo no fundo verde está riscado',
+          ...FUNDOS.map(([s], i) => txt(130 + i * 86, 16, s, { t: 16, c: 'cinza' })),
+          ...BICHOS.map(
+            ([s, bicho], l) =>
+              txt(76, 56 + l * 56, s, { t: 17, a: 'end' }) +
+              FUNDOS.map(
+                ([, c], i) =>
+                  ret(92 + i * 86, 26 + l * 56, 76, 48, { c, b: 'noite', e: 2, r: 7 }) +
+                  bicho(130 + i * 86, 53 + l * 56),
+              ).join(''),
+          ),
+          errado(160, 32, 15),
+          etiqueta(536, 60, '3 × 4 = 12', { t: 20, w: 170 }),
+          etiqueta(536, 126, '12 − 1 = 11', { t: 21, w: 170, fundo: 'amareloClaro' }),
+        ),
+        depois: [
+          'São 3 linhas de 4: 12 cartões ao todo. Tire o proibido e ficam **11 cartões**. Quando quase tudo pode, é mais fácil contar todos e **tirar o que não vale**.',
+        ],
+      },
+    ],
+    engano: {
+      t: 'Olho no engano: contar os itens em vez dos pares',
+      quem: D,
+      diz: 'São 4 sabores e 3 bordas. 4 + 3 = 7: posso pedir 7 brotinhos!',
+      fig: desenho(
+        640,
+        170,
+        'Tabela com 4 sabores nas linhas e 3 bordas nas colunas. Em cada casa há uma pizza brotinho diferente. Ao lado, a contagem 3, 6, 9 e 12',
+        ...[0, 1, 2].map((b) => txt(240 + b * 90, 16, `borda ${b + 1}`, { t: 16, c: 'cinza' })),
+        ...[0, 1, 2, 3].map(
+          (s) =>
+            txt(180, 46 + s * 35, `sabor ${s + 1}`, { t: 16, a: 'end', c: 'cinza' }) +
+            [0, 1, 2]
+              .map(
+                (b) =>
+                  ret(195 + b * 90, 23 + s * 35, 90, 35, { c: 'papel', b: 'cinza', e: 1.4 }) +
+                  pizza(240 + b * 90, 40.5 + s * 35, s, b, 14.5),
+              )
+              .join('') +
+            txt(494, 47 + s * 35, (s + 1) * 3, { t: 20, c: s === 3 ? 'verde' : 'noite' }),
+        ),
+      ),
+      p: [
+        '4 + 3 conta os itens do cardápio. Mas cada pizza é um **par**: um sabor com uma borda.',
+        'Cada sabor faz 3 pizzas: 3, 6, 9, 12. São **12 brotinhos** diferentes.',
+      ],
+    },
+    lembre: 'Para contar pares, conte as casas da tabela, e não os itens soltos.',
+    vez: [
+      {
+        p: 'O crachá tem um símbolo e uma cor. Quantos crachás há nesta tabela?',
+        fig: desenho(
+          600,
+          99,
+          'Tabela vazia com 3 símbolos nas linhas, estrela, círculo e triângulo, e 6 cores nas colunas',
+          ...(['azul', 'coral', 'verde', 'amarelo', 'roxo', 'madeira'] as const).map((c, i) =>
+            cartao(143 + i * 66, 1, '', { c, w: 56, h: 16 }),
+          ),
+          ...Array.from({ length: 18 }, (_, i) =>
+            ret(138 + (i % 6) * 66, 21 + Math.floor(i / 6) * 25, 66, 25, {
+              c: 'papel',
+              b: 'cinza',
+              e: 1.6,
+            }),
+          ),
+          estrela(114, 34.5, 11, 'linha'),
+          circ(114, 58.5, 9.5, { c: 'linha', b: 'noite', e: 2 }),
+          poli(
+            [
+              [114, 74],
+              [125, 93],
+              [103, 93],
+            ],
+            { c: 'linha', b: 'noite', e: 2 },
+          ),
+        ),
+        onde: 'Crachás:',
+        r: 'São 3 linhas de 6 casas: 3 × 6 = **18 crachás**.',
+      },
+      {
+        p: 'Dedé tem 4 camisetas e 5 bermudas. Só não usa a camiseta verde com a bermuda vermelha. De quantos jeitos ele pode se vestir?',
+        onde: 'Jeitos:',
+        r: 'Ao todo, são 4 × 5 = 20 pares. Um não vale: 20 − 1 = **19 jeitos**.',
+      },
+      {
+        p: 'O caderno de Debinha leva uma capa e um adesivo. Ela tem 2 capas e 7 adesivos. São 9 ou 14 jeitos? Por quê?',
+        linhas: 2,
+        r: 'São **14**. Cada capa combina com os 7 adesivos: 2 × 7 = 14. A soma 2 + 7 = 9 só conta os itens soltos.',
+      },
+    ],
+    jogo: ['basico', 'Adesivos de símbolo e moldura'],
   },
 ]

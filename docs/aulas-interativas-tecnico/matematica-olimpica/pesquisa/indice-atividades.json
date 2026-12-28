@@ -1697,6 +1697,118 @@
   },
   {
     "faixa": "construtor",
+    "dificuldade": "advanced",
+    "namespace": "sistemazero.matematica.olimpica",
+    "key": "mo.construtor.jogo.advanced.26",
+    "titulo": "O trem de 24 lugares",
+    "biblioteca": "matematica-construtor-avancado"
+  },
+  {
+    "faixa": "construtor",
+    "dificuldade": "advanced",
+    "namespace": "sistemazero.matematica.olimpica",
+    "key": "mo.construtor.jogo.advanced.27",
+    "titulo": "A conta escondida",
+    "biblioteca": "matematica-construtor-avancado"
+  },
+  {
+    "faixa": "construtor",
+    "dificuldade": "advanced",
+    "namespace": "sistemazero.matematica.olimpica",
+    "key": "mo.construtor.jogo.advanced.28",
+    "titulo": "Passou do inteiro",
+    "biblioteca": "matematica-construtor-avancado"
+  },
+  {
+    "faixa": "construtor",
+    "dificuldade": "advanced",
+    "namespace": "sistemazero.matematica.olimpica",
+    "key": "mo.construtor.jogo.advanced.29",
+    "titulo": "O duelo das barras",
+    "biblioteca": "matematica-construtor-avancado"
+  },
+  {
+    "faixa": "construtor",
+    "dificuldade": "advanced",
+    "namespace": "sistemazero.matematica.olimpica",
+    "key": "mo.construtor.jogo.advanced.30",
+    "titulo": "Pertinho do quatro",
+    "biblioteca": "matematica-construtor-avancado"
+  },
+  {
+    "faixa": "construtor",
+    "dificuldade": "advanced",
+    "namespace": "sistemazero.matematica.olimpica",
+    "key": "mo.construtor.jogo.advanced.31",
+    "titulo": "Dois dados na mesa",
+    "biblioteca": "matematica-construtor-avancado"
+  },
+  {
+    "faixa": "construtor",
+    "dificuldade": "advanced",
+    "namespace": "sistemazero.matematica.olimpica",
+    "key": "mo.construtor.jogo.advanced.32",
+    "titulo": "A compra de última hora",
+    "biblioteca": "matematica-construtor-avancado"
+  },
+  {
+    "faixa": "construtor",
+    "dificuldade": "advanced",
+    "namespace": "sistemazero.matematica.olimpica",
+    "key": "mo.construtor.jogo.advanced.33",
+    "titulo": "O real que sobrou",
+    "biblioteca": "matematica-construtor-avancado"
+  },
+  {
+    "faixa": "construtor",
+    "dificuldade": "advanced",
+    "namespace": "sistemazero.matematica.olimpica",
+    "key": "mo.construtor.jogo.advanced.34",
+    "titulo": "Três baús diferentes",
+    "biblioteca": "matematica-construtor-avancado"
+  },
+  {
+    "faixa": "construtor",
+    "dificuldade": "advanced",
+    "namespace": "sistemazero.matematica.olimpica",
+    "key": "mo.construtor.jogo.advanced.35",
+    "titulo": "A cidade na palma da mão",
+    "biblioteca": "matematica-construtor-avancado"
+  },
+  {
+    "faixa": "construtor",
+    "dificuldade": "advanced",
+    "namespace": "sistemazero.matematica.olimpica",
+    "key": "mo.construtor.jogo.advanced.36",
+    "titulo": "A cópia perfeita",
+    "biblioteca": "matematica-construtor-avancado"
+  },
+  {
+    "faixa": "construtor",
+    "dificuldade": "advanced",
+    "namespace": "sistemazero.matematica.olimpica",
+    "key": "mo.construtor.jogo.advanced.37",
+    "titulo": "A dança das figuras",
+    "biblioteca": "matematica-construtor-avancado"
+  },
+  {
+    "faixa": "construtor",
+    "dificuldade": "advanced",
+    "namespace": "sistemazero.matematica.olimpica",
+    "key": "mo.construtor.jogo.advanced.38",
+    "titulo": "Quem é o sólido?",
+    "biblioteca": "matematica-construtor-avancado"
+  },
+  {
+    "faixa": "construtor",
+    "dificuldade": "advanced",
+    "namespace": "sistemazero.matematica.olimpica",
+    "key": "mo.construtor.jogo.advanced.39",
+    "titulo": "O dia que mais mudou",
+    "biblioteca": "matematica-construtor-avancado"
+  },
+  {
+    "faixa": "construtor",
     "dificuldade": "basic",
     "namespace": "informach.missao-saber.acervo",
     "key": "contagem-inicial-1",
@@ -2653,6 +2765,118 @@
     "namespace": "sistemazero.matematica.olimpica",
     "key": "mo.construtor.oficina-pecas.basic",
     "titulo": "Oficina de peças · Básico",
+    "biblioteca": "matematica-construtor-basico"
+  },
+  {
+    "faixa": "construtor",
+    "dificuldade": "basic",
+    "namespace": "sistemazero.matematica.olimpica",
+    "key": "mo.construtor.jogo.basic.26",
+    "titulo": "Pacotes de doze",
+    "biblioteca": "matematica-construtor-basico"
+  },
+  {
+    "faixa": "construtor",
+    "dificuldade": "basic",
+    "namespace": "sistemazero.matematica.olimpica",
+    "key": "mo.construtor.jogo.basic.27",
+    "titulo": "O detetive das contas",
+    "biblioteca": "matematica-construtor-basico"
+  },
+  {
+    "faixa": "construtor",
+    "dificuldade": "basic",
+    "namespace": "sistemazero.matematica.olimpica",
+    "key": "mo.construtor.jogo.basic.28",
+    "titulo": "O sapo entre o zero e o um",
+    "biblioteca": "matematica-construtor-basico"
+  },
+  {
+    "faixa": "construtor",
+    "dificuldade": "basic",
+    "namespace": "sistemazero.matematica.olimpica",
+    "key": "mo.construtor.jogo.basic.29",
+    "titulo": "Chocolates do mesmo tamanho",
+    "biblioteca": "matematica-construtor-basico"
+  },
+  {
+    "faixa": "construtor",
+    "dificuldade": "basic",
+    "namespace": "sistemazero.matematica.olimpica",
+    "key": "mo.construtor.jogo.basic.30",
+    "titulo": "O cofrinho de centavos",
+    "biblioteca": "matematica-construtor-basico"
+  },
+  {
+    "faixa": "construtor",
+    "dificuldade": "basic",
+    "namespace": "sistemazero.matematica.olimpica",
+    "key": "mo.construtor.jogo.basic.31",
+    "titulo": "O saco das surpresas",
+    "biblioteca": "matematica-construtor-basico"
+  },
+  {
+    "faixa": "construtor",
+    "dificuldade": "basic",
+    "namespace": "sistemazero.matematica.olimpica",
+    "key": "mo.construtor.jogo.basic.32",
+    "titulo": "O caixa da cantina",
+    "biblioteca": "matematica-construtor-basico"
+  },
+  {
+    "faixa": "construtor",
+    "dificuldade": "basic",
+    "namespace": "sistemazero.matematica.olimpica",
+    "key": "mo.construtor.jogo.basic.33",
+    "titulo": "Suco para todo mundo",
+    "biblioteca": "matematica-construtor-basico"
+  },
+  {
+    "faixa": "construtor",
+    "dificuldade": "basic",
+    "namespace": "sistemazero.matematica.olimpica",
+    "key": "mo.construtor.jogo.basic.34",
+    "titulo": "O dobro do tesouro",
+    "biblioteca": "matematica-construtor-basico"
+  },
+  {
+    "faixa": "construtor",
+    "dificuldade": "basic",
+    "namespace": "sistemazero.matematica.olimpica",
+    "key": "mo.construtor.jogo.basic.35",
+    "titulo": "A formiga no mapa",
+    "biblioteca": "matematica-construtor-basico"
+  },
+  {
+    "faixa": "construtor",
+    "dificuldade": "basic",
+    "namespace": "sistemazero.matematica.olimpica",
+    "key": "mo.construtor.jogo.basic.36",
+    "titulo": "A casinha que cresceu",
+    "biblioteca": "matematica-construtor-basico"
+  },
+  {
+    "faixa": "construtor",
+    "dificuldade": "basic",
+    "namespace": "sistemazero.matematica.olimpica",
+    "key": "mo.construtor.jogo.basic.37",
+    "titulo": "A borboleta pela metade",
+    "biblioteca": "matematica-construtor-basico"
+  },
+  {
+    "faixa": "construtor",
+    "dificuldade": "basic",
+    "namespace": "sistemazero.matematica.olimpica",
+    "key": "mo.construtor.jogo.basic.38",
+    "titulo": "Abra a caixa",
+    "biblioteca": "matematica-construtor-basico"
+  },
+  {
+    "faixa": "construtor",
+    "dificuldade": "basic",
+    "namespace": "sistemazero.matematica.olimpica",
+    "key": "mo.construtor.jogo.basic.39",
+    "titulo": "O termômetro da cidade",
     "biblioteca": "matematica-construtor-basico"
   },
   {
@@ -3949,6 +4173,118 @@
     "namespace": "sistemazero.matematica.olimpica",
     "key": "mo.construtor.oficina-pecas.intermediate",
     "titulo": "Oficina de peças · Intermediário",
+    "biblioteca": "matematica-construtor-intermediario"
+  },
+  {
+    "faixa": "construtor",
+    "dificuldade": "intermediate",
+    "namespace": "sistemazero.matematica.olimpica",
+    "key": "mo.construtor.jogo.intermediate.26",
+    "titulo": "A carga do caminhão",
+    "biblioteca": "matematica-construtor-intermediario"
+  },
+  {
+    "faixa": "construtor",
+    "dificuldade": "intermediate",
+    "namespace": "sistemazero.matematica.olimpica",
+    "key": "mo.construtor.jogo.intermediate.27",
+    "titulo": "A palavra que engana",
+    "biblioteca": "matematica-construtor-intermediario"
+  },
+  {
+    "faixa": "construtor",
+    "dificuldade": "intermediate",
+    "namespace": "sistemazero.matematica.olimpica",
+    "key": "mo.construtor.jogo.intermediate.28",
+    "titulo": "Três pizzas, quatro amigos",
+    "biblioteca": "matematica-construtor-intermediario"
+  },
+  {
+    "faixa": "construtor",
+    "dificuldade": "intermediate",
+    "namespace": "sistemazero.matematica.olimpica",
+    "key": "mo.construtor.jogo.intermediate.29",
+    "titulo": "Cortes que combinam",
+    "biblioteca": "matematica-construtor-intermediario"
+  },
+  {
+    "faixa": "construtor",
+    "dificuldade": "intermediate",
+    "namespace": "sistemazero.matematica.olimpica",
+    "key": "mo.construtor.jogo.intermediate.30",
+    "titulo": "O segredo da vírgula",
+    "biblioteca": "matematica-construtor-intermediario"
+  },
+  {
+    "faixa": "construtor",
+    "dificuldade": "intermediate",
+    "namespace": "sistemazero.matematica.olimpica",
+    "key": "mo.construtor.jogo.intermediate.31",
+    "titulo": "A roleta de oito partes",
+    "biblioteca": "matematica-construtor-intermediario"
+  },
+  {
+    "faixa": "construtor",
+    "dificuldade": "intermediate",
+    "namespace": "sistemazero.matematica.olimpica",
+    "key": "mo.construtor.jogo.intermediate.32",
+    "titulo": "Quanto volta?",
+    "biblioteca": "matematica-construtor-intermediario"
+  },
+  {
+    "faixa": "construtor",
+    "dificuldade": "intermediate",
+    "namespace": "sistemazero.matematica.olimpica",
+    "key": "mo.construtor.jogo.intermediate.33",
+    "titulo": "À vista ou em parcelas?",
+    "biblioteca": "matematica-construtor-intermediario"
+  },
+  {
+    "faixa": "construtor",
+    "dificuldade": "intermediate",
+    "namespace": "sistemazero.matematica.olimpica",
+    "key": "mo.construtor.jogo.intermediate.34",
+    "titulo": "Duas partes, um segredo",
+    "biblioteca": "matematica-construtor-intermediario"
+  },
+  {
+    "faixa": "construtor",
+    "dificuldade": "intermediate",
+    "namespace": "sistemazero.matematica.olimpica",
+    "key": "mo.construtor.jogo.intermediate.35",
+    "titulo": "Do mapa para a rua",
+    "biblioteca": "matematica-construtor-intermediario"
+  },
+  {
+    "faixa": "construtor",
+    "dificuldade": "intermediate",
+    "namespace": "sistemazero.matematica.olimpica",
+    "key": "mo.construtor.jogo.intermediate.36",
+    "titulo": "O robô que encolheu",
+    "biblioteca": "matematica-construtor-intermediario"
+  },
+  {
+    "faixa": "construtor",
+    "dificuldade": "intermediate",
+    "namespace": "sistemazero.matematica.olimpica",
+    "key": "mo.construtor.jogo.intermediate.37",
+    "titulo": "O azulejo misterioso",
+    "biblioteca": "matematica-construtor-intermediario"
+  },
+  {
+    "faixa": "construtor",
+    "dificuldade": "intermediate",
+    "namespace": "sistemazero.matematica.olimpica",
+    "key": "mo.construtor.jogo.intermediate.38",
+    "titulo": "O molde impossível",
+    "biblioteca": "matematica-construtor-intermediario"
+  },
+  {
+    "faixa": "construtor",
+    "dificuldade": "intermediate",
+    "namespace": "sistemazero.matematica.olimpica",
+    "key": "mo.construtor.jogo.intermediate.39",
+    "titulo": "Sol de dia, frio à noite",
     "biblioteca": "matematica-construtor-intermediario"
   },
   {

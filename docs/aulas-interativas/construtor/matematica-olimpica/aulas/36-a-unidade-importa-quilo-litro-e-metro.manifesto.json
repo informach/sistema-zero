@@ -32,7 +32,7 @@
                 "kind": "faisca_game",
                 "prompt": "Primeiro, tudo em gramas: 6 kg são quantos gramas?",
                 "hints": [
-                  "1 kg são 1000 g.",
+                  "1 kg são 1.000 g.",
                   "Ponha pesos até o ponteiro chegar na linha vermelha."
                 ],
                 "config": {
@@ -54,7 +54,8 @@
                     }
                   ],
                   "plano": ["Tudo em gramas", "Completar até o limite", "Quanto falta"],
-                  "tema": "#6637ca"
+                  "tema": "#6637ca",
+                  "ponto": true
                 },
                 "solution": {
                   "mechanic": "aula_con_unidade",
@@ -64,35 +65,35 @@
                       "erros": [
                         {
                           "valor": 60,
-                          "fala": "1 kg são 1000 g. 60 g não chega nem a 1 kg."
+                          "fala": "1 kg são 1.000 g. 60 g não chega nem a 1 kg."
                         },
                         {
                           "valor": 600,
-                          "fala": "1 kg são 1000 g. 600 g não chega nem a 1 kg."
+                          "fala": "1 kg são 1.000 g. 600 g não chega nem a 1 kg."
                         },
                         {
                           "valor": 6,
-                          "fala": "6 é em quilos. Aqui vai em gramas: 1 kg são 1000 g."
+                          "fala": "6 é em quilos. Aqui vai em gramas: 1 kg são 1.000 g."
                         }
                       ],
-                      "outro": "Lembre: 1 kg são 1000 g."
+                      "outro": "Lembre: 1 kg são 1.000 g."
                     },
                     {
                       "certo": 350,
                       "erros": [
                         {
                           "valor": 5994,
-                          "fala": "6 está em quilos e 5650 em gramas."
+                          "fala": "6 está em quilos e 5.650 em gramas."
                         },
                         {
                           "valor": 5644,
-                          "fala": "6 está em quilos e 5650 em gramas."
+                          "fala": "6 está em quilos e 5.650 em gramas."
                         }
                       ],
                       "outro": "Some os pesos que você pôs na caixa."
                     }
                   ],
-                  "explanation": "Isso! 6000 − 5650 = 350. A caixa ainda recebe 350 g."
+                  "explanation": "Isso! 6.000 − 5.650 = 350. A caixa ainda recebe 350 g."
                 }
               }
             },

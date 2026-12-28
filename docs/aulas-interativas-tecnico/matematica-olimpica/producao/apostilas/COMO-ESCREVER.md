@@ -2,7 +2,7 @@
 
 Cada aula do curso ocupa **duas páginas**. A frente reconta a aula com os desenhos dela. O verso traz o
 engano comum, a frase para lembrar e o "Sua vez". Olhe antes os três modelos prontos e as fotos deles:
-`aulas/faisca-08-08.ts`, `aulas/construtor-10-10.ts` e `aulas/visionario-10-10.ts`.
+`aulas/faisca-08-08.ts`, `aulas/construtor-06-10.ts` e `aulas/visionario-10-10.ts`.
 
 ## De onde vem o conteúdo
 
@@ -19,7 +19,8 @@ engano comum, a frase para lembrar e o "Sua vez". Olhe antes os três modelos pr
 - `vez`: três questões novas, só com o que a aula ensinou, da direta à que pede mais. **Números
   diferentes dos da aula.** Questão autoral: nunca copie prova de olimpíada.
 - `r`: a resposta com o caminho em uma ou duas frases, com o resultado em negrito.
-- `jogo`: `[nível, título]` de um jogo do mesmo assunto. Procure com `python ler.py jogos <faixa> <palavra>`.
+- `jogo`: `[nível, título]` de uma atividade do mesmo assunto. Procure com `python ler.py jogos <faixa> <palavra>`.
+  A página escreve o número e o nome do jogo do mapa que traz essa atividade, que é o que a criança vê.
   Prefira `basico`. Não use título que a busca não mostra.
 
 ## O jeito de cada faixa
@@ -39,7 +40,8 @@ engano comum, a frase para lembrar e o "Sua vez". Olhe antes os três modelos pr
 - Fale com "você". Sem gíria forçada, sem travessão, sem frase de efeito, sem recado de bastidor
   ("nesta aula", "o aluno deve", "registro parcial").
 - Tudo se resolve na folha ou de cabeça: nada de pedir objeto, recorte ou ajuda de alguém.
-- Dinheiro: `R$ 12,50`. Milhar com espaço: `1 830`. Vírgula decimal. Sinal de menos `−`, vezes `×`,
+- Dinheiro: `R$ 12,50`. Milhar com espaço: `1 830`; no Construtor, com ponto
+  (`1.830`), porque a aula 2 ensina o ponto. Vírgula decimal. Sinal de menos `−`, vezes `×`,
   divisão `÷`. Notação no texto e nos desenhos: `x^{2}`, `a_{n}`, `√{50}`. Fração em pé no texto:
   `{{3|4}}`; no desenho, a peça `fracao`.
 

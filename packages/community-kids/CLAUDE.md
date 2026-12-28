@@ -545,6 +545,7 @@ recusa segue igual (o recado ou `RECADO_PADRAO_DA_RECUSA`). Teste: `tests/mural-
   com tema e faixa explícitos. Catálogo/ficha usam a faixa de referência do conteúdo; os itens de
   trilha usam a faixa efetiva do contexto. Ausência, proposta ou faixa incompatível não recebem
   fallback. O nível curricular numérico deixou de ser badge da ficha e do catálogo.
+  O cartão de uma prova (`desenhoDaProva`) não mostra nível: ela junta vários assuntos (27/12/2026).
 - Ser conteúdo de outra faixa não significa ser mais difícil. Os convites existentes continuam,
   sem essa equivalência na copy. A classificação não libera ferramentas nem altera progresso.
 - A origem `?de=trilha-<uuid>` atravessa ficha, início, retomada e recomeço da atividade. O botão

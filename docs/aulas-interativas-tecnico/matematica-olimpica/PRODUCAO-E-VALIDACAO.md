@@ -4,7 +4,7 @@
 
 Todo o ensino necessário está nos roteiros integrais dos vídeos. A apostila é apoio visual para relembrar, consultar e fixar. A prática principal acontece nas atividades interativas do computador. Os cadernos de atividades, resoluções e simulados em PDF/Word são apoios opcionais; podem ser impressos para uma prática adicional. A conclusão da trilha não exige impressão nem escrita em papel.
 
-As bibliotecas contêm atividades nativas, com resposta, pistas, correção e rubricas. Em 25/12/2026 a composição tem 2.787 atividades nos três níveis das sete faixas: 570 do acervo, sendo 292 laboratórios, 2.202 autorais e 15 oficinas de peças (Construtor em diante). No Faísca e no Explorador são os jogos próprios da faixa, com 13 e 32 por nível. A contagem por biblioteca sai de `producao/indice-de-atividades.py`, que refaz `pesquisa/indice-atividades.json` e `pesquisa/resumo-bibliotecas.json`; rode depois de `producao/preparar-cadastro.py`. Nas oficinas, o motor aceita qualquer organização geometricamente válida, sem impor uma ordem arbitrária entre peças equivalentes.
+As bibliotecas contêm atividades nativas, com resposta, pistas, correção e rubricas. Em 27/12/2026 a composição tem 2.829 atividades nos três níveis das sete faixas: 570 do acervo, sendo 292 laboratórios, 2.244 autorais e 15 oficinas de peças (Construtor em diante). As 42 mais novas são os jogos 26 a 39 do Construtor, um por nível. No Faísca e no Explorador são os jogos próprios da faixa, com 13 e 32 por nível. A contagem por biblioteca sai de `producao/indice-de-atividades.py`, que refaz `pesquisa/indice-atividades.json` e `pesquisa/resumo-bibliotecas.json`; rode depois de `producao/preparar-cadastro.py`. Nas oficinas, o motor aceita qualquer organização geometricamente válida, sem impor uma ordem arbitrária entre peças equivalentes.
 
 O painel **Minha representação com peças** oferece círculos, quadrados, triângulos, estrelas, sol e lua, com cores, toque, teclado, giro, arrasto e desfazer. É um apoio autoral: não resolve o problema nem atribui correção pela aparência do desenho. O rascunho permanece no aparelho. Nas justificativas, a pessoa pode incluir a descrição de sua representação no registro enviado. As montagens do motor de peças e as respostas da atividade seguem o mecanismo persistido da plataforma. As representações auxiliares ficam desligadas nas tentativas reservadas.
 
@@ -30,6 +30,8 @@ bun $D/gerar.ts construtor          # avisa a rodada que precisa da foto de outr
 python $D/imprimir.py construtor    # PDF; reprova página que passa do rodapé
 python $D/word.py construtor        # Word; mede no Word instalado e mantém um jogo por página
 ```
+
+Os jogos 26 a 39 do Construtor não são fotos: as rodadas do papel ficam em `jogos-do-ano.ts`, e o desenho de cada uma é vetorial, em `figuras.ts`. O teste `qa/caderno-de-desafios.test.ts` refaz as contas escritas nas explicações.
 
 `no-papel.json` guarda o que muda ao sair da tela: botões que não vão para a foto, desenhos que mostram só o começo de uma ferramenta (e por isso não vão) e as rodadas de montagem livre reescritas com números fixos.
 

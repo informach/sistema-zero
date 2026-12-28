@@ -139,7 +139,7 @@ function readmeDaProducao(): string {
   const planos = CLIPES.reduce((s, c) => s + c.linhas.length, 0)
   return `# Criação de Jogos · Explorador · produção em flat 2D
 
-Os oito roteiros foram reescritos em 24/12/2026, com tudo explicado passo a passo. **O robô explorador foi remontado em 26/12/2026 com o roteiro novo, a tela nova do Estúdio e o ritmo de conversa (8 min 58 s). As duas aulas de Cadê o pássaro? foram montadas em 27/12, com três partes cada. O desafio extra ensina a arrastar o bloco depois do toque.** O resto da trilha espera a gravação. Aqui está tudo o que ela pede: ${CLIPES.length} clipes em ${planos} planos, com o tempo estimado pela fala. Comece pelo [guia de produção e revisão](../../../../../scripts/cursos/estudio/REVISAO-DAS-AULAS.md) e pelo [contrato de storyboard](../../../../propostas/aulas-animadas-2026-12-21/STORYBOARD-EDISVG.md).
+Consulte o [controle da produção](../../PRODUCAO.md) para saber quais aulas já foram entregues. A trilha tem ${CLIPES.length} clipes em ${planos} planos, com o tempo estimado pela fala. Comece pelo [guia de produção e revisão](../../../../../scripts/cursos/estudio/REVISAO-DAS-AULAS.md) e pelo [contrato de storyboard](../../../../propostas/aulas-animadas-2026-12-21/STORYBOARD-EDISVG.md).
 
 ${tabelaDosVideos()}
 
@@ -153,7 +153,8 @@ No estúdio de vídeo os oito formam um curso só, \`${CURSO_DOS_VIDEOS}\`, com 
 - **A receita de cada bloco:** onde ele mora, como é, o que faz e o que mudou na mesa, com um gesto por frase e no máximo um bloco nunca visto por parte. Está nas [Diretrizes](../../../../aulas-interativas-tecnico/DIRETRIZES-PEDAGOGICAS.md#a-receita-para-explicar-um-bloco-direção-de-24122026).
 - **Direção:** a fala, a seta e o movimento dizem a mesma coisa. Quem demonstra dá um passo, para, e só então dá o próximo.
 - **Mudar alguém de lugar** pede o jogo parado: primeiro Começo, o botão branco com a setinha que volta, depois o dedo no personagem.
-- **Ritmo de conversa.** Explique uma ideia de cada vez. Mostre a mão chegando durante a fala e mantenha o resultado em quadro enquanto a professora o explica. Abra espaço sem voz quando a ação precisar terminar, a criança for pensar ou participar. Escute um trecho inteiro de montagem, inclusive a vez da criança.
+- **Ritmo de conversa.** Explique uma ideia de cada vez. Mostre a mão chegando durante a fala e mantenha o resultado em quadro enquanto a professora o explica. Abra espaço sem voz quando a ação precisar terminar, a criança for pensar ou participar. Ouça o MP4 inteiro, inclusive as trocas de voz, os cortes e a vez da criança.
+- **Câmera.** Em planos de detalhe seguidos, comece o próximo movimento no enquadramento anterior. Confira o último quadro de cada plano e a primeira fração de segundo do seguinte. A imagem só deve abrir quando a criança precisar rever o conjunto.
 - **Pausas:** a pergunta termina, vem o silêncio, e só depois a resposta aparece. Na pausa de brincar, os personagens fazem o gesto junto com a criança.
 - **Botões:** Verificar projeto fica à direita na faixa Objetivos do projeto, embaixo do editor. Enviar meu projeto fica na barra de cima, ao lado de Reduzir. Eles nunca aparecem soltos.
 - **Quiz:** não tem vídeo. A página faz a pergunta, com o programa desenhado e uma figura por resposta.

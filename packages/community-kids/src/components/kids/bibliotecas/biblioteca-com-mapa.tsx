@@ -45,7 +45,9 @@ export function BibliotecaComMapa({
   const { faixa, materia, nivel, voltar, final } = resto
   const [vez, tentar] = useState(0)
   const [desenho, setDesenho] = useState<Desenho | 'falhou' | null>(null)
-  const vizinhas = useVizinhas(libraryId)
+  // O quadro pode remontar a espera até receber as paradas. Os atalhos só
+  // aparecem com os jogos e não devem disputar a rede com o início da partida.
+  const vizinhas = useVizinhas(jogos ? libraryId : null)
   // biome-ignore lint/correctness/useExhaustiveDependencies: `vez` é o "Tentar de novo"
   useEffect(() => {
     let vale = true

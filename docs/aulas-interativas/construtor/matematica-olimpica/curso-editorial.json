@@ -573,7 +573,7 @@
             ],
             [
               "Quatro mil e seis menos mil setecentos e cinquenta e seis: quanto dá?",
-              "pausa de 3 s: visual do jogo: o quadro de ordens com 4 fichas de milhar, as colunas das centenas e das dezenas vazias e 6 fichas de unidade; ao lado, a conta armada 4006 − 1756, sem resultado. Nenhuma ficha se mexe"
+              "pausa de 3 s: visual do jogo: o quadro de ordens com 4 fichas de milhar, as colunas das centenas e das dezenas vazias e 6 fichas de unidade; ao lado, a conta armada 4.006 − 1.756, sem resultado. Nenhuma ficha se mexe"
             ]
           ]
         },
@@ -3791,7 +3791,7 @@
             ],
             [
               "Cada um vale trezentos: trezentos, seiscentos, novecentos, mil e duzentos, mil e quinhentos.",
-              "cada centímetro medido ganha uma etiqueta de 300 cm, uma de cada vez, e o total 1500 cm aparece grande"
+              "cada centímetro medido ganha uma etiqueta de 300 cm, uma de cada vez, e o total 1.500 cm aparece grande"
             ],
             [
               "É como um carrinho em miniatura: cada centímetro dele vale muitos centímetros do carro de verdade.",
@@ -3815,7 +3815,7 @@
             ["Quantos metros tem o corredor de verdade?", "pausa de 3 s: nada se mexe"],
             [
               "O Dedé fez em centímetros: oito vezes duzentos, mil e seiscentos.",
-              "no quadro branco, a conta do Dedé: 8 × 200 = 1600 cm; embaixo, grupos de 100 cm viram 1 m cada, e aparece 16 m"
+              "no quadro branco, a conta do Dedé: 8 × 200 = 1.600 cm; embaixo, grupos de 100 cm viram 1 m cada, e aparece 16 m"
             ],
             [
               "A Debinha passou a escala para metros antes: duzentos centímetros são dois metros.",
@@ -3827,11 +3827,11 @@
             ],
             [
               "Agora é a sua vez, com um mapa.",
-              "fusão para o palco do jogo da aula 26; o cartão do plano aparece à direita com três linhas, acesas uma de cada vez: “Medir no mapa”, “Cada cm vale 2000”, “Passar a metros”"
+              "fusão para o palco do jogo da aula 26; o cartão do plano aparece à direita com três linhas, acesas uma de cada vez: “Medir no mapa”, “Cada cm vale 2.000”, “Passar a metros”"
             ],
             [
               "A escala é um para dois mil. Quantos metros esse trecho tem de verdade?",
-              "pausa de 3 s: visual do jogo: o mapa com o segmento da praça até a escola, a escala 1 : 2000 em cima e a régua fora do segmento; nada é medido"
+              "pausa de 3 s: visual do jogo: o mapa com o segmento da praça até a escola, a escala 1 : 2.000 em cima e a régua fora do segmento; nada é medido"
             ]
           ]
         },
@@ -3842,11 +3842,11 @@
           "naTela": [
             [
               "No zoológico, o mapa tem escala um para mil.",
-              "portão do zoológico; Dedé e Debinha diante do painel com o mapa, 1 : 1000 no canto; o caminho da girafa ao leão em destaque com 7 cm. Helena à esquerda"
+              "portão do zoológico; Dedé e Debinha diante do painel com o mapa, 1 : 1.000 no canto; o caminho da girafa ao leão em destaque com 7 cm. Helena à esquerda"
             ],
             [
               "Para passar a metros, o Dedé dividiu por dez.",
-              "um balão de pensamento sobre o Dedé com 7000 cm, uma seta e 700 m"
+              "um balão de pensamento sobre o Dedé com 7.000 cm, uma seta e 700 m"
             ],
             [
               "Nossa, são setecentos metros de caminho!",
@@ -3862,7 +3862,7 @@
             ],
             [
               "Então são sete mil centímetros em grupos de cem: setenta metros.",
-              "os 7000 cm se juntam em grupos de 100 cm e aparece 70 m grande"
+              "os 7.000 cm se juntam em grupos de 100 cm e aparece 70 m grande"
             ],
             [
               "Por isso, depois de passar a metros, pergunte se o tamanho faz sentido.",
@@ -3906,7 +3906,7 @@
       "numero": 27,
       "titulo": "Onde fica no mapa",
       "assunto": "onde-fica-no-mapa",
-      "teoria": "Num mapa dividido em casas, cada lugar tem um nome: primeiro a letra da coluna, depois o número da linha, como C4. Uma planilha usa o mesmo jeito. Ruas paralelas andam lado a lado e nunca se encontram; perpendiculares se cruzam e fazem um canto reto; a transversal corta as outras. Nas ordens, a direita é sempre a de quem anda: quem desce no mapa e vira à direita vai para a esquerda do mapa. Virar muda para onde a pessoa olha, e andar muda o lugar.",
+      "teoria": "Num mapa dividido em casas, cada lugar tem um nome: primeiro a letra da coluna, depois o número da linha, como C4. Uma planilha usa o mesmo jeito. Ruas paralelas andam lado a lado e nunca se encontram; perpendiculares se cruzam e fazem um canto reto; a transversal corta as paralelas. Nas ordens, a direita é sempre a de quem anda: quem desce no mapa e vira à direita vai para a esquerda do mapa. Virar muda para onde a pessoa olha, e andar muda o lugar.",
       "erro": "Trocar direita e esquerda quando se anda para baixo no mapa.",
       "partes": [
         {
@@ -3951,7 +3951,7 @@
         {
           "key": "ideia-1",
           "titulo": "As ruas e as viradas",
-          "fala": "[upbeat, welcoming voice] A Debinha vai de bicicleta até a casa da tia e olha as ruas no mapa. A rua do Sol e a rua da Lua andam lado a lado e nunca se encontram: são paralelas. [engaging, energetic, conversational voice] A rua das Flores cruza a rua do Sol e faz um canto reto: as duas são perpendiculares. E a rua do Rio, que corta as outras, é uma transversal. [upbeat, encouraging voice] Estique os dois braços para a frente, lado a lado: eles ficam paralelos, como a rua do Sol e a rua da Lua. [short pause] [curious] Agora a Debinha desce a rua das Flores, para baixo no mapa. Se ela virar à direita, vai para que lado do mapa? [short pause] [pleased, lively voice] Para a esquerda do mapa! A direita é sempre a de quem anda, mesmo quando ele anda para baixo. [engaging, energetic, conversational voice] Repare que ela ainda está na esquina. Virar muda para onde a pessoa olha, e andar muda o lugar. [upbeat, encouraging voice] Agora é a sua vez, com outro mapa. O plano tem dois passos: achar os lugares e dizer o lugar. [curious] O que está na casa B três? [short pause] [upbeat, encouraging voice] Para descobrir, clique em Próxima parte.",
+          "fala": "[upbeat, welcoming voice] A Debinha vai de bicicleta até a casa da tia e olha as ruas no mapa. A rua do Sol e a rua da Lua andam lado a lado e nunca se encontram: são paralelas. [engaging, energetic, conversational voice] A rua das Flores cruza a rua do Sol e faz um canto reto: as duas são perpendiculares. E a rua do Rio, que corta a rua do Sol e a da Lua, é uma transversal. [upbeat, encouraging voice] Estique os dois braços para a frente, lado a lado: eles ficam paralelos, como a rua do Sol e a rua da Lua. [short pause] [curious] Agora a Debinha desce a rua das Flores, para baixo no mapa. Se ela virar à direita, vai para que lado do mapa? [short pause] [pleased, lively voice] Para a esquerda do mapa! A direita é sempre a de quem anda, mesmo quando ele anda para baixo. [engaging, energetic, conversational voice] Repare que ela ainda está na esquina. Virar muda para onde a pessoa olha, e andar muda o lugar. [upbeat, encouraging voice] Agora é a sua vez, com outro mapa. O plano tem dois passos: achar os lugares e dizer o lugar. [curious] O que está na casa B três? [short pause] [upbeat, encouraging voice] Para descobrir, clique em Próxima parte.",
           "naTela": [
             [
               "A Debinha vai de bicicleta até a casa da tia e olha as ruas no mapa.",
@@ -4354,7 +4354,7 @@
       "numero": 30,
       "titulo": "Ampliar e reduzir sem deformar",
       "assunto": "ampliar-e-reduzir-sem-deformar",
-      "teoria": "Ampliar é deixar maior, e reduzir é deixar menor, sem entortar. A mesma regra vale para todos os lados: uma foto de 3 por 5 ampliada em dobro fica 6 por 10, e uma foto de 10 por 4 reduzida pela metade fica 5 por 2. Os cantos não mudam: a abertura continua a mesma. Se só um lado muda, a foto estica. Somar o mesmo número em cada lado também deforma.",
+      "teoria": "Ampliar é deixar maior, e reduzir é deixar menor, sem entortar. A mesma regra vale para todos os lados: uma foto de 3 por 5 ampliada em dobro fica 6 por 10, e uma foto de 10 por 4 reduzida pela metade fica 5 por 2. Os cantos não mudam: a abertura continua a mesma. Se só um lado muda, a foto deforma. Somar o mesmo número em cada lado também deforma.",
       "erro": "Somar o mesmo número em cada lado, em vez de multiplicar ou dividir todos pelo mesmo número.",
       "partes": [
         {
@@ -4395,7 +4395,7 @@
         {
           "key": "ideia-1",
           "titulo": "Reduzir com a mesma regra",
-          "fala": "[upbeat, welcoming voice] O Dedé montou um foguete de peças e tirou uma foto dele, de dez de altura por quatro de largura. Agora ele quer reduzir a foto para caber num chaveiro. [engaging, energetic, conversational voice] Reduzir é deixar menor sem entortar. Ele escolheu a metade: a altura vai de dez para cinco. [curious] E a largura, que era quatro? [short pause] [pleased, lively voice] Vai para dois. É a mesma regra nas duas medidas: cada lado virou a metade. [engaging, energetic, conversational voice] Agora veja o que acontece quando a altura diminui e a largura fica em quatro. O foguete vira um barril! Se só um lado muda, a foto estica. [upbeat, encouraging voice] Agora é a sua vez de desenhar. O plano tem três passos: desenhar o dobro, conferir a medida e olhar os cantos. [curious] Esta casinha tem dois de largura. Como ela fica duas vezes maior? [short pause] [upbeat, encouraging voice] Para descobrir, clique em Próxima parte.",
+          "fala": "[upbeat, welcoming voice] O Dedé montou um foguete de peças e tirou uma foto dele, de dez de altura por quatro de largura. Agora ele quer reduzir a foto para caber num chaveiro. [engaging, energetic, conversational voice] Reduzir é deixar menor sem entortar. Ele escolheu a metade: a altura vai de dez para cinco. [curious] E a largura, que era quatro? [short pause] [pleased, lively voice] Vai para dois. É a mesma regra nas duas medidas: cada lado virou a metade. [engaging, energetic, conversational voice] Agora veja o que acontece quando a altura diminui e a largura fica em quatro. O foguete vira um barril! Se só um lado muda, a foto deforma. [upbeat, encouraging voice] Agora é a sua vez de desenhar. O plano tem três passos: desenhar o dobro, conferir a medida e olhar os cantos. [curious] Esta casinha tem dois de largura. Como ela fica duas vezes maior? [short pause] [upbeat, encouraging voice] Para descobrir, clique em Próxima parte.",
           "naTela": [
             [
               "O Dedé montou um foguete de peças e tirou uma foto dele, de dez de altura por quatro de largura.",
@@ -5318,7 +5318,7 @@
             ],
             [
               "Ele pôs a mochila na balança, e o visor mostrou quatro mil e duzentos gramas.",
-              "uma balança digital com a mochila em cima e o visor 4200 g"
+              "uma balança digital com a mochila em cima e o visor 4.200 g"
             ],
             [
               "Quatro mil e duzentos é muito mais que cinco, então passou?",
@@ -5326,7 +5326,7 @@
             ],
             [
               "Vamos conferir, Zappy. A mochila passou do limite?",
-              "pausa de 3 s: lado a lado, a etiqueta 5 kg e o visor 4200 g, parados"
+              "pausa de 3 s: lado a lado, a etiqueta 5 kg e o visor 4.200 g, parados"
             ],
             [
               "Assim não dá para saber: um número está em quilos, e o outro, em gramas.",
@@ -5334,15 +5334,15 @@
             ],
             [
               "Então cinco quilos são cinco mil gramas.",
-              "a etiqueta 5 kg vira 5000 g, ao lado do visor 4200 g"
+              "a etiqueta 5 kg vira 5.000 g, ao lado do visor 4.200 g"
             ],
             [
               "Com as outras medidas é igual.",
-              "um cartaz com quatro linhas, que aparecem quando ditas: uma garrafa com 1 L = 1000 mL; uma estradinha com 1 km = 1000 m; uma fita métrica com 1 m = 100 cm; uma régua com 1 cm = 10 mm"
+              "um cartaz com quatro linhas, que aparecem quando ditas: uma garrafa com 1 L = 1.000 mL; uma estradinha com 1 km = 1.000 m; uma fita métrica com 1 m = 100 cm; uma régua com 1 cm = 10 mm"
             ],
             [
               "Explique em voz alta para o Zappy por que quatro mil e duzentos gramas não passam de cinco quilos.",
-              "pausa de 3 s: volta à mochila na balança, com 5000 g na etiqueta e 4200 g no visor"
+              "pausa de 3 s: volta à mochila na balança, com 5.000 g na etiqueta e 4.200 g no visor"
             ]
           ]
         },
@@ -5353,12 +5353,12 @@
           "naTela": [
             [
               "No hortifrúti, a cesta da Debinha aguenta quatro quilos, e ela já pôs três mil quatrocentos e cinquenta gramas de frutas.",
-              "hortifrúti; Debinha de jardineira com a cesta de frutas na balança de bancada, visor 3450 g e etiqueta 4 kg na alça; Dedé ao lado. Helena à esquerda"
+              "hortifrúti; Debinha de jardineira com a cesta de frutas na balança de bancada, visor 3.450 g e etiqueta 4 kg na alça; Dedé ao lado. Helena à esquerda"
             ],
             ["Quantos gramas ainda cabem na cesta?", "pausa de 3 s: nada se mexe"],
             [
               "Primeiro, tudo em gramas: quatro quilos são quatro mil gramas.",
-              "a etiqueta 4 kg vira 4000 g; ao lado do Dedé, a conta armada 4000 − 3450, com as trocas marcadas nas casas"
+              "a etiqueta 4 kg vira 4.000 g; ao lado do Dedé, a conta armada 4.000 − 3.450, com as trocas marcadas nas casas"
             ],
             [
               "A Debinha foi completando até o limite: mais cinquenta, chega a três mil e quinhentos; mais quinhentos, chega a quatro mil.",
@@ -5378,7 +5378,7 @@
             ],
             [
               "A caixa aguenta seis quilos e já tem cinco mil seiscentos e cinquenta gramas. Quanto ela ainda pode receber?",
-              "pausa de 3 s: visual do jogo: a caixa na balança com a etiqueta “aguenta 6 kg”; na régua do alto, o ponteiro em 5650 g; nenhum peso a mais"
+              "pausa de 3 s: visual do jogo: a caixa na balança com a etiqueta “aguenta 6 kg”; na régua do alto, o ponteiro em 5.650 g; nenhum peso a mais"
             ]
           ]
         },
@@ -5406,7 +5406,7 @@
             ],
             [
               "Ela esqueceu o quilo.",
-              "o pacote de 1 kg vira 1000 g e se junta com 50 g; o número entra nas casas: 1.050"
+              "o pacote de 1 kg vira 1.000 g e se junta com 50 g; o número entra nas casas: 1.050"
             ],
             [
               "E o zero fica ali, guardando a casa das centenas, porque, fora os mil, não há nenhuma centena.",
