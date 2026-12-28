@@ -148,7 +148,9 @@ export class LearnerCourseService {
       ...view,
       viewMode: 'study',
       accessPeriod: scope.period,
-      ...(scope.familyCatalogEndsAt ? { familyCatalogEndsAt: scope.familyCatalogEndsAt } : {}),
+      ...('familyCatalogEndsAt' in scope && scope.familyCatalogEndsAt
+        ? { familyCatalogEndsAt: scope.familyCatalogEndsAt }
+        : {}),
       ratingState: state.rating.classificationReasons.length ? 'classification_pending' : 'known',
       ...('accessReason' in scope && scope.accessReason
         ? { accessReason: scope.accessReason }
