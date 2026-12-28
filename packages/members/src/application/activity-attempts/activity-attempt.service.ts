@@ -106,7 +106,9 @@ import {
   qualifyCataloguePage,
 } from './catalogue-page'
 
-type AccessReader = { decide(input: LearnerAccessDecisionRequest): Promise<AccessDecision> }
+type AccessReader = {
+  decide(input: LearnerAccessDecisionRequest, dispatch?: 'map_read'): Promise<AccessDecision>
+}
 type Library = Pick<DrizzleActivityLibraryRepository, 'pinnedRevision'>
 /** A transação da operação da criança (a mesma que `inLearnerOperation` entrega). */
 type AttemptTx = Parameters<
@@ -377,12 +379,16 @@ export class ActivityAttemptService {
     action: AccessAction,
     attemptId: string | null,
     solo = true,
+    dispatch?: 'map_read',
   ) {
-    const library = await this.deps.access.decide({
-      actor: learner.actor,
-      resource: { kind: 'activity_library', libraryId, catalogAudience: 'family' },
-      action,
-    })
+    const library = await this.deps.access.decide(
+      {
+        actor: learner.actor,
+        resource: { kind: 'activity_library', libraryId, catalogAudience: 'family' },
+        action,
+      },
+      dispatch,
+    )
     if (library.status === 'allowed') {
       if (!library.actions.includes(action)) throw new ActivityAccessUnavailableError()
       return learner.admit(library)
@@ -503,8 +509,15 @@ export class ActivityAttemptService {
 
   async activities(input: ActivityLearnerInput, libraryId: string, rawQuery: unknown = {}) {
     const learner = await this.learner(input)
-    await this.individualAccess(learner, libraryId, 'read', null)
     const { withProgress, ...query } = activityLibraryItemsQuery(rawQuery)
+    await this.individualAccess(
+      learner,
+      libraryId,
+      'read',
+      null,
+      true,
+      withProgress ? 'map_read' : undefined,
+    )
     // Mesmo recurso, perfil e ação de leitura. A chave de início exige uma decisão própria.
     const [page, progress] = await Promise.all([
       this.deps.catalogue.activities(learner, libraryId, query),

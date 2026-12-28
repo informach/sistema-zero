@@ -16,3 +16,11 @@ O build do Kids gera dois recursos por entrada de Computação, uma moldura por 
 - No Pro, executar `multiplayer-editor-lab-pro.spec.ts` e os testes de `multiplayerBuild`. As quatro telas compartilham uma compilação por revisão e compilador. Uma falha é entregue às telas em espera. Um pedido posterior pode tentar novamente. Revogar o adaptador encerra a prévia.
 - Para os casos que dependem do compilador remoto, seguir [a validação do Worker e das salas](multiplayer/MP-44-50-PRO-PONTE-20261228.md). A compilação local do 2D não comprova a execução remota do 3D.
 - Na conversão do Jogo 3D com cenário do Molda, testar a árvore original e a projeção para a sala. O carregador oficial em `src/converted/sz-ext/molda-cenarios.js` excede 256 mil caracteres e só fica fora do orçamento do autor quando o conteúdo confere com o inventário. A cópia editada ou movida continua sujeita ao teto. A mudança no inventário requer qualificar e publicar a imagem correspondente do compilador.
+
+### Como medir os picos
+
+A chamada com `withProgress=true` já tem a leitura inteira do mapa. Ela envia o registro ao banco imediatamente, sem esperar os 20 ms de agrupamento das listagens. Os campos `mapReads`, `slowMapReads` e `peakMapReadMs` em `access.audit.writes` medem somente essas gravações confirmadas. Uma leitura do mapa já está contada em `libraryReads`. Não somar os dois contadores. As leituras dos atalhos e os cartões da listagem continuam agrupados.
+
+Para comparar, registrar a versão e separar o primeiro acesso por link direto, a recarga com cache e a navegação pela trilha. Medir até a primeira parada utilizável e conferir, separadamente, a resposta do documento e a hora em que chegou o módulo do desenho. A referência a esse módulo e os links da arte devem corresponder à faixa e ao nível abertos.
+
+O tempo de INSERT inclui a espera pelo PostgreSQL. Uma demora no disco pode ultrapassar a janela de dois segundos da decisão. Verificar também `access.decision.expired_before_delivery` e `access.audit.unavailable`. Nenhuma das duas situações permite entregar o conteúdo com a decisão antiga.

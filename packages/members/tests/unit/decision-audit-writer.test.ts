@@ -127,3 +127,49 @@ test('a conferência de outra biblioteca não fecha o par e não perde uma linha
   await Promise.all(records.map((r) => writer.append(r)))
   expect(writes).toEqual([records.map((r) => r.id)])
 })
+
+test('o mapa não espera o temporizador, não fragmenta a listagem e aguarda a própria confirmação', async () => {
+  const writes: string[][] = []
+  const commit = Promise.withResolvers<void>()
+  const writer = new DecisionAuditWriter(async (rows) => {
+    writes.push(rows.map((r) => r.id))
+    if (rows.length === 1) await commit.promise
+  })
+  const library = () => ({
+    ...row(),
+    resource: {
+      kind: 'activity_library',
+      libraryId: randomUUID(),
+      catalogAudience: 'family',
+    } as const,
+  })
+  const cards = Array.from({ length: 4 }, library)
+  const list = cards.slice(0, 2).map((card) => writer.append(card))
+  const map = library()
+  let delivered = false
+  const waiting = writer.append(map, 'map_read').then(() => {
+    delivered = true
+  })
+  expect(writes).toEqual([[map.id]])
+  await Promise.all([...list, ...cards.slice(2).map((card) => writer.append(card))])
+  expect(writes).toEqual([[map.id], cards.map((card) => card.id)])
+  expect(delivered).toBeFalse()
+  commit.resolve()
+  await waiting
+  expect(delivered).toBeTrue()
+})
+
+test('a leitura imediata propaga erro de gravação sem repetir', async () => {
+  let count = 0
+  const writer = new DecisionAuditWriter(async () => {
+    count++
+    throw new Error('SQL')
+  })
+  const resource = {
+    kind: 'activity_library',
+    libraryId: randomUUID(),
+    catalogAudience: 'family',
+  } as const
+  await expect(writer.append({ ...row(), resource }, 'map_read')).rejects.toThrow('SQL')
+  expect(count).toBe(1)
+})
