@@ -1,4 +1,5 @@
 import { createHash, randomUUID } from 'node:crypto'
+import { isDeepStrictEqual } from 'node:util'
 import { parentsLessonIssues } from '@sistemazero/core/course/learner'
 import { liveLessonCompletionIssues } from '@sistemazero/core/course/modality'
 import { ValidationError } from '@sistemazero/core/errors'
@@ -731,16 +732,39 @@ export class DrizzleLessonDraftRepository implements LessonDraftRepository {
                   ids.length ? notInArray(lessonBlocks.id, ids) : undefined,
                 ),
               )
-            await tx
-              .update(lessonBlocks)
-              .set({ sortOrder: sql`${lessonBlocks.sortOrder} - 2000000` })
-              .where(and(eq(lessonBlocks.lessonId, lessonId), isNull(lessonBlocks.archivedAt)))
+            // Só deslocar quem muda de posição. Os removidos já foram arquivados e
+            // não ocupam o índice único. Liberar todos os destinos antes das trocas.
+            const byId = new Map(existingRows.map((row) => [row.id, row]))
+            const moving = blocks.flatMap((block, position) => {
+              const row = byId.get(block.id)
+              return row && !row.archivedAt && row.sortOrder !== position ? [row.id] : []
+            })
+            if (moving.length)
+              await tx
+                .update(lessonBlocks)
+                .set({ sortOrder: sql`${lessonBlocks.sortOrder} - 2000000` })
+                .where(
+                  and(
+                    eq(lessonBlocks.lessonId, lessonId),
+                    inArray(lessonBlocks.id, moving),
+                    isNull(lessonBlocks.archivedAt),
+                  ),
+                )
             for (const [sortOrder, block] of blocks.entries()) {
-              const old = existingRows.find((b) => b.id === block.id)
+              const old = byId.get(block.id)
               if (old && old.kind !== block.content.kind)
                 throw new ValidationError(
                   'Para trocar o tipo, adicione outro bloco. O histórico do bloco original será preservado.',
                 )
+              // A revisão pedagógica desconsidera exemplos do professor e habilidades.
+              // Pular a escrita somente quando o JSON completo também permaneceu igual.
+              if (
+                old &&
+                !old.archivedAt &&
+                old.sortOrder === sortOrder &&
+                isDeepStrictEqual(old.content, block.content)
+              )
+                continue
               let previousContent = old?.content
               if (old) {
                 try {

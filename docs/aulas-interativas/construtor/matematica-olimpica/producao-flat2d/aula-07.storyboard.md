@@ -62,10 +62,10 @@ Duração estimada: 60 s (pela fala, com as pausas) · Elenco: Helena, Debinha c
 | 6 | “Dá para mais um?” | detalhe | Três balas na tigela, ao lado de outro saquinho vazio, com quatro lugares. **pausa de 3 s** | Helena `escuta` (curiosa); Debinha `pensar` | tudo | prever |
 | 7 | “Não dá, porque três é menor que quatro.” | conjunto | Vinte e um saquinhos em fila, com 21 em cima, e as três balas de fora, com “resto 3”. | Debinha `comemorar` | saquinhos | mostrar o resultado |
 | 8 | “Antes de parar, compare a sobra com o grupo.” | comparacao | Lado a lado: 7 balas e um saquinho de 4, com a palavra “continua”; 3 balas e um saquinho de 4, com a palavra “acabou”. | Helena `apresentar` (satisfeita) | as duas sobras | nomear a ideia |
-| 9 | “Explique em voz alta para a Debinha por que o resto não podia ser sete.” | medio | A cena parada nos vinte e um saquinhos e nas três balas. **pausa de 3 s** | Helena `escuta` (atencao); Debinha `repouso` | tudo | passar a vez |
+| 9 | “Pense em como explicar para a Debinha por que o resto não podia ser sete.” | medio | A cena parada nos vinte e um saquinhos e nas três balas. **pausa de 3 s** | Helena `escuta` (atencao); Debinha `repouso` | tudo | passar a vez |
 
 **Voz da Debinha:** “Vinte saquinhos e resto sete: acabei a conta!” A Helena grava o clipe inteiro, com esta frase; na montagem, a voz dela entra no lugar.
 
-**Último quadro:** vinte e um saquinhos cheios e três balas de fora, enquanto quem assiste explica em voz alta.
+**Último quadro:** vinte e um saquinhos cheios e três balas de fora, enquanto quem assiste pensa na explicação.
 
 **Acervo usado:** `helena`, `debinha-crianca`, cenário `salao-de-festa`, objetos `bala`, `saquinho-de-lembranca`, `quadro-do-que-sobra`, `numeral-grande`. O que falta desenhar está no [README](README.md).

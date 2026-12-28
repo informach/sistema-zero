@@ -6,7 +6,7 @@ Fala completa e Na tela: [roteiro da aula](../aulas/12-multiplos-e-filas-que-cre
 
 ## Clipe video-12-ideia · A fila do seis
 
-Duração estimada: 75 s (pela fala, com as pausas) · Elenco: Helena, Dedé criança · Cenário: `mercado` · Figurino: Helena `helena-aula`, Dedé criança `dede-casa`
+Duração estimada: 74 s (pela fala, com as pausas) · Elenco: Helena, Dedé criança · Cenário: `mercado` · Figurino: Helena `helena-aula`, Dedé criança `dede-casa`
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -16,9 +16,9 @@ Duração estimada: 75 s (pela fala, com as pausas) · Elenco: Helena, Dedé cri
 | 4 | “Dá para levar só pacotes fechados?” | conjunto | O 84 aparece ao lado da fila; o carrinho com os pacotes; nada se mexe. **pausa de 3 s** | Helena `escuta` (curiosa); Dedé `pensar` | tudo | prever |
 | 5 | “Divida por seis.” | detalhe | O 84 se parte em 60 e 24; embaixo do 60 aparecem 10 pacotes e, embaixo do 24, 4 pacotes. | só a voz da Helena | fila | conferir pela divisão |
 | 6 | “Então dá!” | conjunto | O 84 entra na fila, depois de reticências; os 14 pacotes no carrinho. | Helena `apresentar` (satisfeita); Dedé `comemorar` | pacotes | mostrar o resultado |
-| 7 | “Diga em voz alta, com o Dedé, os cinco primeiros números da fila do seis.” | conjunto | A fila com 6, 12, 18, 24 e 30; cada número pulsa uma vez, na ordem. **pausa de 5 s** | Helena `escuta` (atencao); Dedé `repouso` | tudo | passar a vez |
+| 7 | “Acompanhe na tela, com o Dedé, os cinco primeiros números da fila do seis.” | conjunto | A fila com 6, 12, 18, 24 e 30; cada número pulsa uma vez, na ordem. **pausa de 5 s** | Helena `escuta` (atencao); Dedé `repouso` | tudo | passar a vez |
 
-**Último quadro:** a fila 6, 12, 18, 24 e 30 com os pacotes embaixo, enquanto quem assiste diz a fila em voz alta.
+**Último quadro:** a fila 6, 12, 18, 24 e 30 com os pacotes embaixo, enquanto quem assiste confere a fila na tela.
 
 **Acervo usado:** `helena`, `dede-crianca`, cenário `mercado`, objetos `pacote-de-sucos`, `caixinha-de-suco`, `fila-de-numeros`, `numeral-grande`. O que falta desenhar está no [README](README.md).
 

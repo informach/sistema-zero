@@ -13,6 +13,7 @@ import {
   X,
 } from 'lucide-react'
 import { useEffect, useRef, useState } from 'react'
+import { Placar } from '../../../oficinas-construtor/financas'
 import { ZappyOuvirButton } from '../../../zappy-ouvir-button'
 import { CalculadoraDoRealizador } from '../../explorador-simulado/calculadora-realizador'
 import { useFaiscaDrag } from '../faisca-game-kit'
@@ -398,6 +399,9 @@ export function AulaCtFinancas({
                 : 'Treino, com outros valores. O quadro do caso volta depois.'
               : config.consulta}
         </p>
+        {!exemplo && config.cena === 24 && t.tipo === 'ligar' && t.itens.includes('Sorveteria') && (
+          <Placar />
+        )}
         {!antes && quadro}
         {revisaoNosDados && novaCondicao}
         {revisar && recursos}

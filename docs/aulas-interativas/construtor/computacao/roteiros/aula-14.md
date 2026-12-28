@@ -30,4 +30,4 @@ computacao-construtor-a14-p02
 
 ## Para observar
 
-Peça uma demonstração em dupla. Uma pessoa propõe uma mudança no registro, outra prevê a alteração do boletim e ambas conferem a nova versão.
+Na oficina, crie uma regra para a contagem, teste com novas fichas e compare o boletim com os registros da tela.

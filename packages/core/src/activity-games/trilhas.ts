@@ -1,5 +1,4 @@
 import { FAISCA_AVANCADO_ISLANDS, FAISCA_AVANCADO_STOPS } from './avancado'
-import { FAISCA_BASICO_ISLANDS, FAISCA_BASICO_STOPS } from './basico'
 import { CONSTRUTOR_ANO_ISLANDS, paradasDoConstrutor } from './construtor-biblioteca'
 import { EXPLORADOR_AVANCADO_ISLANDS, EXPLORADOR_AVANCADO_STOPS } from './explorador-avancado'
 import { EXPLORADOR_BASICO_ISLANDS, EXPLORADOR_BASICO_STOPS } from './explorador-basico'
@@ -15,6 +14,7 @@ import {
   FAISCA_INTERMEDIARIO_STOPS,
   type FaiscaTrailStop,
 } from './intermediario'
+import { FAISCA_BASICO_ISLANDS, FAISCA_BASICO_STOPS } from './trilha-basico'
 
 /**
  * As trilhas públicas dos jogos (Faísca e Explorador), uma por biblioteca. O Kids reconhece a

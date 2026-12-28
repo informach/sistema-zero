@@ -126,7 +126,7 @@ A primeira linha está certa. Na linha marcada, confira: há vento? Há luz?
 
 O alerta ficou quieto só quando havia luz e não havia vento.
 
-Antes da trilha noturna, a Debinha confere as cinco lanternas da equipe, que ficam em fila na bancada. Para cada lanterna, ela faz sempre a mesma coisa: liga, olha a luz, decide e passa para a próxima. Se a luz está fraca, troca as pilhas; se está forte, deixa como está. Repare que tem uma decisão dentro de uma repetição: a repetição percorre a fila, e a decisão escolhe o que fazer com cada lanterna. A terceira lanterna acendeu bem forte. O que a Debinha faz com ela? Diga em voz alta. Nada, só passa para a próxima: pilha boa não se troca. Agora pense: quando a Debinha pode parar de conferir? Só depois de conferir todas, até a última lanterna.
+Antes da trilha noturna, a Debinha confere as cinco lanternas da equipe, que ficam em fila na bancada. Para cada lanterna, ela faz sempre a mesma coisa: liga, olha a luz, decide e passa para a próxima. Se a luz está fraca, troca as pilhas; se está forte, deixa como está. Repare que tem uma decisão dentro de uma repetição: a repetição percorre a fila, e a decisão escolhe o que fazer com cada lanterna. A terceira lanterna acendeu bem forte. O que a Debinha faz com ela? Pense na resposta. Nada, só passa para a próxima: pilha boa não se troca. Agora pense: quando a Debinha pode parar de conferir? Só depois de conferir todas, até a última lanterna.
 
 Regue só os vasos secos e visite todos.
 
@@ -158,7 +158,7 @@ A rega dos vasos secos está certa. Agora siga o robô até o fim da fila: algum
 
 A equipe revisou a sugestão da ferramenta. O terceiro vaso também recebeu água.
 
-O Dedé quer mandar um desenho para a Debinha, que está na outra sala, só que o rádio da estação manda números, e não desenhos. Então ele dividiu o desenho numa grade de quadradinhos. Cada quadradinho é um pixel: pintado vira um, vazio vira zero. O desenho é a letra T, de tucano, numa grade de três por três. A primeira linha está toda pintada, então, lendo da esquerda para a direita, sai um, um, um. Leia comigo a segunda linha, em voz alta, com os números. Zero, um, zero: só o meio está pintado. Só que a Debinha montou a grade começando pela linha de baixo. “Ué, o T saiu de ponta-cabeça!” Por que os dois precisam combinar a legenda e também por onde começar a ler? A legenda diz o que pintar. A ordem diz onde pintar.
+O Dedé quer mandar um desenho para a Debinha, que está na outra sala, só que o rádio da estação manda números, e não desenhos. Então ele dividiu o desenho numa grade de quadradinhos. Cada quadradinho é um pixel: pintado vira um, vazio vira zero. O desenho é a letra T, de tucano, numa grade de três por três. A primeira linha está toda pintada, então, lendo da esquerda para a direita, sai um, um, um. Leia comigo a segunda linha, número por número. Zero, um, zero: só o meio está pintado. Só que a Debinha montou a grade começando pela linha de baixo. “Ué, o T saiu de ponta-cabeça!” Por que os dois precisam combinar a legenda e também por onde começar a ler? A legenda diz o que pintar. A ordem diz onde pintar.
 
 Copie o desenho do modelo no editor e transmita.
 
@@ -270,7 +270,7 @@ Complete o cartaz com mensagem e cor.
 
 Você combinou ilustração, texto e cor. Mostre como uma troca mudaria o convite.
 
-Uma apresentação é diferente de um cartaz: quem assiste vê uma tela de cada vez, na ordem que você escolheu. Por isso a ordem conta a história. O Dedé fez duas telas sobre as tampinhas do pátio. Uma conta que a turma achou quarenta tampinhas no chão. A outra pede: jogue a tampinha no coletor amarelo. Ele mostrou primeiro o pedido. “Por que eu jogaria a tampinha lá?” Pois é, Zappy: a turma também não entendeu o porquê. Em que ordem você mostraria as duas telas? Diga em voz alta. Começar pela descoberta prende a atenção e dá o motivo; terminar com o pedido deixa uma ação na mão. E depois de montar, o que você faria para conferir se a história funciona? Agora é a sua vez: crie o convite da reserva e, depois, monte uma apresentação de duas telas sobre a descoberta da expedição.
+Uma apresentação é diferente de um cartaz: quem assiste vê uma tela de cada vez, na ordem que você escolheu. Por isso a ordem conta a história. O Dedé fez duas telas sobre as tampinhas do pátio. Uma conta que a turma achou quarenta tampinhas no chão. A outra pede: jogue a tampinha no coletor amarelo. Ele mostrou primeiro o pedido. “Por que eu jogaria a tampinha lá?” Pois é, Zappy: a turma também não entendeu o porquê. Em que ordem você mostraria as duas telas? Pense na resposta. Começar pela descoberta prende a atenção e dá o motivo; terminar com o pedido deixa uma ação na mão. E depois de montar, o que você faria para conferir se a história funciona? Agora é a sua vez: crie o convite da reserva e, depois, monte uma apresentação de duas telas sobre a descoberta da expedição.
 
 Crie e apresente duas telas sobre a reserva.
 
@@ -302,7 +302,7 @@ A inspeção está certa. Agora a confirmação: é uma cópia do aviso ou outra
 
 Duas equipes observaram a ponte fechada hoje. A notícia antiga já não orienta a visita.
 
-A Debinha fotografou um pasto pela janela da van e pediu a um assistente de inteligência artificial que descrevesse a foto. A resposta foi: todos os animais da foto são vacas. Parece certo, mas é um palpite, e palpite se confere com o que a gente vê. Olha a foto: vacas pastando, vacas na sombra e, no canto, perto da cerca, um cavalo. Aponte o animal que derruba a frase do assistente. O cavalo! Repare: uma frase sobre todos cai com uma única exceção. Então, como você diria uma frase verdadeira sobre a foto? Diga em voz alta. E mais um cuidado: no caderno da viagem, a Debinha anota que a primeira ideia veio do assistente e que a turma conferiu na foto. Agora é a sua vez: ache a informação confiável sobre a ponte e, depois, confira o palpite da ferramenta sobre as aves.
+A Debinha fotografou um pasto pela janela da van e pediu a um assistente de inteligência artificial que descrevesse a foto. A resposta foi: todos os animais da foto são vacas. Parece certo, mas é um palpite, e palpite se confere com o que a gente vê. Olha a foto: vacas pastando, vacas na sombra e, no canto, perto da cerca, um cavalo. Aponte o animal que derruba a frase do assistente. O cavalo! Repare: uma frase sobre todos cai com uma única exceção. Então, como você diria uma frase verdadeira sobre a foto? Pense na resposta. E mais um cuidado: no caderno da viagem, a Debinha anota que a primeira ideia veio do assistente e que a turma conferiu na foto. Agora é a sua vez: ache a informação confiável sobre a ponte e, depois, confira o palpite da ferramenta sobre as aves.
 
 Confira o palpite e monte uma conclusão com a origem da ideia.
 
@@ -350,7 +350,7 @@ Esse som pode ser usado. Agora o crédito: o nome é de quem fez esse som?
 
 A obra escolhida tem autorização e a apresentação identifica a autoria.
 
-Quando a minha avó trabalhava no caixa do mercado, ela digitava e somava o preço de cada produto numa máquina. Hoje, o leitor lê o código de barras, e o computador soma sozinho, bem mais rápido. O trabalho mudou, mas a pessoa do caixa continua lá. Nas compras do lanche da expedição, a caixa de ovos passou certinho pelo leitor. “Ih, um ovo dessa caixa está quebrado!” A máquina percebeu? Faça o joinha. Não percebeu: ela só lê o código e soma. Quem percebe é a pessoa. Numa mudança assim, vale pensar em duas coisas: o que a tecnologia passou a fazer e o que ainda precisa de alguém olhando. Diga em voz alta uma coisa que o caixa faz sozinho agora e uma que ainda é trabalho da pessoa. O computador soma. Quem confere os ovos é a pessoa.
+Quando a minha avó trabalhava no caixa do mercado, ela digitava e somava o preço de cada produto numa máquina. Hoje, o leitor lê o código de barras, e o computador soma sozinho, bem mais rápido. O trabalho mudou, mas a pessoa do caixa continua lá. Nas compras do lanche da expedição, a caixa de ovos passou certinho pelo leitor. “Ih, um ovo dessa caixa está quebrado!” A máquina percebeu? Faça o joinha. Não percebeu: ela só lê o código e soma. Quem percebe é a pessoa. Numa mudança assim, vale pensar em duas coisas: o que a tecnologia passou a fazer e o que ainda precisa de alguém olhando. Identifique uma coisa que o caixa faz sozinho agora e uma que ainda é trabalho da pessoa. O computador soma. Quem confere os ovos é a pessoa.
 
 Monte uma reportagem sobre o que mudou e o que ainda precisa de revisão.
 
@@ -398,7 +398,7 @@ A ferramenta funciona sem sinal. Agora o motivo: onde ela guarda a anotação?
 
 Sua escolha funciona nas condições do vale. Outra solução também serve se o motivo combinar.
 
-De volta à escola, a Debinha e dois colegas vão escrever juntos o roteiro de uma peça, mas cada um mora longe. A primeira ideia foi tirar foto da folha e mandar no grupo. Só que numa foto ninguém consegue mudar o texto. Então eles abriram um documento compartilhado: um arquivo só, guardado na internet, que os três editam ao mesmo tempo, cada um da sua casa. “Deixa todo mundo mexer, assim fica mais rápido!” Calma, Zappy: dá para escolher quem edita, quem só vê e quem nem abre. A professora quer acompanhar o roteiro, mas sem mexer. Que permissão você daria para ela? Diga em voz alta. Só para ver. E para quem não faz parte da peça, o roteiro deveria ficar aberto? Por quê? Agora é a sua vez: escolha como a equipe anota no vale sem sinal e, depois, faça as duas equipes editarem o mesmo mapa.
+De volta à escola, a Debinha e dois colegas vão escrever juntos o roteiro de uma peça, mas cada um mora longe. A primeira ideia foi tirar foto da folha e mandar no grupo. Só que numa foto ninguém consegue mudar o texto. Então eles abriram um documento compartilhado: um arquivo só, guardado na internet, que os três editam ao mesmo tempo, cada um da sua casa. “Deixa todo mundo mexer, assim fica mais rápido!” Calma, Zappy: dá para escolher quem edita, quem só vê e quem nem abre. A professora quer acompanhar o roteiro, mas sem mexer. Que permissão você daria para ela? Pense na resposta. Só para ver. E para quem não faz parte da peça, o roteiro deveria ficar aberto? Por quê? Agora é a sua vez: escolha como a equipe anota no vale sem sinal e, depois, faça as duas equipes editarem o mesmo mapa.
 
 As duas equipes vão mexer no mesmo mapa, cada uma de um lugar. Prepare o mapa.
 

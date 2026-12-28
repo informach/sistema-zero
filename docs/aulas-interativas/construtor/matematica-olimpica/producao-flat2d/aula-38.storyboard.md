@@ -58,10 +58,10 @@ Duração estimada: 56 s (pela fala, com as pausas) · Elenco: Helena, Dedé cri
 | 5 | “Não dão.” | detalhe | Um quadrado do canto em destaque, com dois dos seus lados acesos, 1 e 2. | só a voz da Helena | os outros quadrados | explicar o engano |
 | 6 | “A tela passa pelos lados.” | superior | A tela se estica pelos quatro lados, um de cada vez, com 5, 8, 13 e 16. | só a voz da Helena | piso | contar junto |
 | 7 | “São quatro cantos.” | conjunto | Os quatro cantos piscam; o cachorro entra no cercado pronto e o Dedé comemora. | Helena `apresentar` (satisfeita); Dedé `comemorar` | cercado | mostrar o resultado |
-| 8 | “Explique em voz alta para o Dedé por que contar os quadrados da beirada não dá o perímetro.” | medio | A cena parada no cercado, com os quatro lados acesos e o 16. **pausa de 3 s** | Helena `escuta` (atencao); Dedé `repouso` | tudo | passar a vez |
+| 8 | “Pense em como explicar para o Dedé por que contar os quadrados da beirada não dá o perímetro.” | medio | A cena parada no cercado, com os quatro lados acesos e o 16. **pausa de 3 s** | Helena `escuta` (atencao); Dedé `repouso` | tudo | passar a vez |
 
 **Voz do Dedé:** “Doze quadrados na beirada: doze metros de tela!” A Helena grava o clipe inteiro, com esta frase; na montagem, a voz dele entra no lugar.
 
-**Último quadro:** o cercado de cinco por três com os quatro lados acesos e o 16, enquanto quem assiste explica em voz alta.
+**Último quadro:** o cercado de cinco por três com os quatro lados acesos e o 16, enquanto quem assiste pensa na explicação.
 
 **Acervo usado:** `helena`, `dede-crianca`, cenário `quintal-do-cachorro`, objetos `cachorro-caramelo`, `casinha-de-cachorro`, `rolo-de-tela`, `piso-quadriculado`, `numeral-grande`. O que falta desenhar está no [README](README.md).

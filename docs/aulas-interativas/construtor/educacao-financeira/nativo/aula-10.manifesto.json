@@ -84,7 +84,7 @@
                   "cena": 20,
                   "depois": "Nos três títulos, quem recebe o dinheiro emprestado?",
                   "titulo": "Tesouro Nacional",
-                  "consulta": "Educa+ prevê renda por 5 anos. RendA+ prevê renda por 20 anos. Prefixado define a taxa no início.",
+                  "consulta": "Educa+ paga renda para estudos por 5 anos. RendA+ paga renda por 20 anos. Prefixado tem taxa combinada no início.",
                   "painel": {
                     "tipo": "ligar",
                     "alvos": ["Estudos por 5 anos", "Renda por 20 anos", "Taxa já definida"],
@@ -92,7 +92,7 @@
                   },
                   "respostas": ["A universidade", "A corretora", "O governo federal"],
                   "leituras": [
-                    "Educa+ prevê renda por 5 anos. RendA+ prevê renda por 20 anos. Prefixado define a taxa no início. Espaços. Estudos por 5 anos, Renda por 20 anos, Taxa já definida. Peças. Tesouro Prefixado, Tesouro RendA+, Tesouro Educa+.",
+                    "Educa+ paga renda para estudos por 5 anos. RendA+ paga renda por 20 anos. Prefixado tem taxa combinada no início. Espaços. Estudos por 5 anos, Renda por 20 anos, Taxa já definida. Peças. Tesouro Prefixado, Tesouro RendA+, Tesouro Educa+.",
                     "A universidade ou A corretora ou O governo federal."
                   ]
                 },

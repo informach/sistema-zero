@@ -81,7 +81,7 @@
                   "cena": 16,
                   "depois": "Hoje é dia 10, e o dinheiro é para amanhã. Qual prazo serve?",
                   "titulo": "Três perguntas",
-                  "consulta": "Liquidez trata do acesso a tempo. Crédito envolve quem deve pagar. Mercado envolve mudança de preço.",
+                  "consulta": "Liquidez é conseguir usar a tempo. Crédito é o risco de não receber. Mercado envolve o preço mudar.",
                   "painel": {
                     "tipo": "ligar",
                     "alvos": ["Liquidez", "Crédito", "Mercado"],
@@ -89,7 +89,7 @@
                   },
                   "respostas": ["Resgate hoje", "Somente no dia 30"],
                   "leituras": [
-                    "Liquidez trata do acesso a tempo. Crédito envolve quem deve pagar. Mercado envolve mudança de preço. Espaços. Liquidez, Crédito, Mercado. Peças. Preço caiu, Só libera no dia 30, Emissor não pagou.",
+                    "Liquidez é conseguir usar a tempo. Crédito é o risco de não receber. Mercado envolve o preço mudar. Espaços. Liquidez, Crédito, Mercado. Peças. Preço caiu, Só libera no dia 30, Emissor não pagou.",
                     "Resgate hoje ou Somente no dia 30."
                   ]
                 },

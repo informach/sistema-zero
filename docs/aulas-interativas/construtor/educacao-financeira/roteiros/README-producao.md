@@ -126,7 +126,7 @@ Quem recebe o empréstimo? (MA02/MT02); Proteção tem cobertura e limite (MA02/
 
 **Faça você**
 
-Calcule um resultado bruto e identifique o que cada instrumento representa. Compare a variação do preço com o resultado que inclui dividendo. Observe se a criança distingue o lugar de negociação do índice.
+Calcule o resultado de uma ação e compare o placar da bolsa com o que aconteceu em duas lojas. Compare a variação do preço com o resultado que inclui dividendo. Observe se a criança distingue o lugar de negociação do índice.
 
 **Roteiro:** [olitef-construtor-fundamentos-a12.roteiro.md](olitef-construtor-fundamentos-a12.roteiro.md).
 

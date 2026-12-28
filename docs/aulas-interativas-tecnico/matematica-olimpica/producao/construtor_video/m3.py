@@ -34,7 +34,7 @@ AULAS = {
     F('c', 'Do dezesseis até o dezoito, sobram quantas miçangas?', 'detalhe', 'O trecho do 17 ao 18 pulsa na reta.', 'h:escuta/curiosa b:pensar', 'tudo', 'prever', alvo='sobra', pausa=3),
     F('p', 'Sobram duas. A segunda miçanga do bloco é a verde, então a dezoito é verde.', 'detalhe', 'Depois do 16 entram a azul, no 17, e a verde, no 18.', 'b:comemorar', 'blocos', 'mostrar o resultado', 'troca-estado', 'lugar-18'),
     F('e', 'Olhe as outras verdes: lugares dois, seis, dez e catorze. Divida cada um por quatro, e sempre sobram dois. Os lugares da mesma cor deixam a mesma sobra na divisão.', 'detalhe', 'Os lugares 2, 6, 10, 14 e 18 acendem um a um; em cima de cada verde aparece “sobra 2”.', '', 'as outras cores', 'nomear a ideia', 'contorno', 'verdes'),
-    F('u', 'Diga em voz alta as quatro cores do bloco, na ordem, começando pela azul.', 'conjunto', 'A pulseira inteira, com o primeiro bloco contornado.', 'h:escuta/atencao b:repouso', 'tudo', 'passar a vez', 'contorno', 'bloco', pausa=3),
+    F('u', 'Observe as quatro cores do bloco, na ordem, começando pela azul.', 'conjunto', 'A pulseira inteira, com o primeiro bloco contornado.', 'h:escuta/atencao b:repouso', 'tudo', 'passar a vez', 'contorno', 'bloco', pausa=3),
    ]),
    C('Quando não sobra nada', [H, D], 'salao-de-festa', {D: 'dede-festa'},
      ['cordao-de-luzes', 'lampada-colorida', 'cortina', 'arco-de-grupo', 'cartao-do-plano', 'fila-do-jogo'],
@@ -51,7 +51,7 @@ AULAS = {
    ]),
    C('Olho no engano: sobra zero não é o começo', [H, B], 'sala-de-materiais', {B: 'debinha-escola'},
      ['pote-de-tinta', 'prateleira', 'arco-de-grupo', 'balao-de-pensamento'],
-     'a prateleira com o pote 12 preto no fim do bloco e o 13 vermelho começando o seguinte, enquanto quem assiste explica em voz alta', [
+     'a prateleira com o pote 12 preto no fim do bloco e o 13 vermelho começando o seguinte, enquanto quem assiste pensa na explicação', [
     F('w', 'Na sala de materiais da escola, a Debinha guarda os potes de tinta na prateleira, sempre nesta ordem: vermelho, azul, branco e preto.', 'conjunto', 'Sala de materiais; Debinha de uniforme põe potes numa prateleira comprida, na ordem falada. Helena à esquerda.', 'h:apresentar/curiosa b:apontar-d', 'prateleira', 'situar', 'aparecer', 'cena'),
     F('n', 'Ela quer saber a cor do pote número doze e pulou de quatro em quatro: quatro, oito, doze. Não sobrou nenhum.', 'detalhe', 'Arcos de quatro em quatro embaixo da prateleira, até o 12; o lugar 12 está vazio.', 'b:pensar', 'potes', 'mostrar o engano', 'contar', 'pulos'),
     V('b', 'Deu certinho, então volta para o começo: é vermelho!', 'conjunto', 'Debinha fala, com um pote vermelho na mão; um balão sobre ela mostra o pote vermelho e o 12; nada mais se mexe.', '', 'prateleira', 'mostrar o engano', 'aparecer'),
@@ -59,7 +59,7 @@ AULAS = {
     F('r', 'Fecha. Ele é o último pote do terceiro bloco, e o último do bloco é o preto.', 'detalhe', 'O terceiro bloco se preenche na ordem: vermelho no 9, azul no 10, branco no 11 e preto no 12.', 'b:surpresa', 'os outros blocos', 'explicar o engano', 'aparecer', 'terceiro-bloco'),
     F('e', 'O vermelho vem logo depois, no pote treze, que começa o bloco seguinte.', 'detalhe', 'O pote vermelho sai da mão da Debinha e entra no lugar 13, com um arco tracejado até o 16.', '', 'terceiro bloco', 'mostrar onde começa', 'mover', 'lugar-13'),
     F('e', 'Sobra zero quer dizer bloco completo. O lugar está no fim, e não no começo.', 'medio', 'O balão da Debinha some; os três blocos completos acendem juntos.', 'h:apresentar/satisfeita b:comemorar', 'prateleira', 'nomear a ideia', 'troca-estado', 'balao'),
-    F('u', 'Explique em voz alta para a Debinha por que o pote doze é preto.', 'medio', 'A cena parada na prateleira, com o 12 preto e o 13 vermelho.', 'h:escuta/atencao b:repouso', 'tudo', 'passar a vez', alvo='prateleira', pausa=3),
+    F('u', 'Pense em como explicar para a Debinha por que o pote doze é preto.', 'medio', 'A cena parada na prateleira, com o 12 preto e o 13 vermelho.', 'h:escuta/atencao b:repouso', 'tudo', 'passar a vez', alvo='prateleira', pausa=3),
    ]),
   ]),
  # ─────────────────────────────────────────────── 12. Múltiplos e filas que crescem
@@ -73,14 +73,14 @@ AULAS = {
   clipes=[
    C('A fila do seis', [H, D], 'mercado', {D: 'dede-casa'},
      ['pacote-de-sucos', 'caixinha-de-suco', 'fila-de-numeros', 'numeral-grande'],
-     'a fila 6, 12, 18, 24 e 30 com os pacotes embaixo, enquanto quem assiste diz a fila em voz alta', [
+     'a fila 6, 12, 18, 24 e 30 com os pacotes embaixo, enquanto quem assiste confere a fila na tela', [
     F('w', 'No mercado, o suco vem em pacotes fechados, com seis caixinhas. O Dedé vai contando as caixinhas: um pacote, seis. Dois pacotes, doze. Três pacotes, dezoito.', 'conjunto', 'Corredor do mercado; Dedé põe pacotes no carrinho; em cima, uma fila de números cresce: 6, 12, 18. Helena à esquerda.', 'h:apresentar/curiosa d:repouso', 'prateleira', 'situar', 'aparecer', 'cena'),
     F('n', 'E continua de seis em seis: vinte e quatro, trinta. Os números da fila do seis se chamam múltiplos de seis.', 'detalhe', 'O 24 e o 30 entram na fila; em cima dela aparece “múltiplos de 6”.', '', 'pacotes', 'nomear a ideia', 'aparecer', 'fila'),
     F('e', 'O último algarismo segue um padrão: seis, dois, oito, quatro, zero, e tudo se repete. Só que olhar o final não basta: o vinte e dois termina em dois e não está na fila.', 'detalhe', 'O último algarismo de cada número acende: 6, 2, 8, 4, 0; depois um 22 aparece fora da fila, entre o 18 e o 24.', '', 'fila', 'avisar', 'contorno', 'finais'),
     F('c', 'Para a festa, o Dedé precisa de oitenta e quatro caixinhas. Dá para levar só pacotes fechados?', 'conjunto', 'O 84 aparece ao lado da fila; o carrinho com os pacotes; nada se mexe.', 'h:escuta/curiosa d:pensar', 'tudo', 'prever', alvo='numero-84', pausa=3, ancora='Dá para levar só pacotes fechados?'),
     F('n', 'Divida por seis. Dez pacotes levam sessenta caixinhas, e faltam vinte e quatro, que são mais quatro pacotes. Catorze pacotes, sem sobra.', 'detalhe', 'O 84 se parte em 60 e 24; embaixo do 60 aparecem 10 pacotes e, embaixo do 24, 4 pacotes.', '', 'fila', 'conferir pela divisão', 'separar-juntar', 'numero-84'),
     F('p', 'Então dá! Oitenta e quatro também é múltiplo de seis. Um número está na fila do seis quando dá para dividir por seis sem sobra.', 'conjunto', 'O 84 entra na fila, depois de reticências; os 14 pacotes no carrinho.', 'h:apresentar/satisfeita d:comemorar', 'pacotes', 'mostrar o resultado', 'mover', 'numero-84'),
-    F('u', 'Diga em voz alta, com o Dedé, os cinco primeiros números da fila do seis.', 'conjunto', 'A fila com 6, 12, 18, 24 e 30; cada número pulsa uma vez, na ordem.', 'h:escuta/atencao d:repouso', 'tudo', 'passar a vez', 'contorno', 'fila', pausa=5),
+    F('u', 'Acompanhe na tela, com o Dedé, os cinco primeiros números da fila do seis.', 'conjunto', 'A fila com 6, 12, 18, 24 e 30; cada número pulsa uma vez, na ordem.', 'h:escuta/atencao d:repouso', 'tudo', 'passar a vez', 'contorno', 'fila', pausa=5),
    ]),
    C('Figuras que crescem', [H, B], 'sala-mesa', {B: 'debinha-casa'},
      ['palito', 'triangulo-de-palitos', 'arco-de-salto', 'cartao-do-plano', 'numeros-do-jogo'],
@@ -141,7 +141,7 @@ AULAS = {
    ]),
    C('Olho no engano: tirar de um lado só', [H, B], 'mesa-da-cozinha', {B: 'debinha-cozinha'},
      ['balanca-de-pratos', 'pote-de-mel', 'pesinho', 'balao-de-pensamento'],
-     'a balança reta com dois potes contra dezesseis pesinhos, enquanto quem assiste explica em voz alta', [
+     'a balança reta com dois potes contra dezesseis pesinhos, enquanto quem assiste pensa na explicação', [
     F('w', 'Na cozinha, a Debinha quer saber quanto pesa um pote de mel. Dois potes iguais e três pesinhos pesam o mesmo que dezenove pesinhos.', 'conjunto', 'Mesa da cozinha com uma balança reta; à esquerda, 2 potes de mel e 3 pesinhos; à direita, 19 pesinhos; Debinha de avental. Helena à esquerda.', 'h:apresentar/curiosa b:repouso', 'balança', 'situar', 'aparecer', 'cena'),
     F('t', 'Para deixar os potes sozinhos, ela tirou os três pesinhos do prato deles.', 'detalhe', 'Os 3 pesinhos saem da esquerda; o prato da direita desce.', 'b:apontar-d', 'potes', 'mostrar o engano', 'mover', 'balanca'),
     V('b', 'Pronto, dois potes pesam dezenove pesinhos!', 'conjunto', 'Debinha fala; um balão sobre ela mostra 2 potes e 19; a balança continua torta.', '', 'balança', 'mostrar o engano', 'aparecer'),
@@ -149,7 +149,7 @@ AULAS = {
     F('r', 'Que os lados não estão mais iguais. Ela tirou de um prato só, e a balança entortou. Precisa tirar três do outro prato também.', 'detalhe', 'Três pesinhos saem da direita, e o ponteiro volta para o meio; ficam 2 potes contra 16 pesinhos.', 'b:surpresa', 'potes', 'explicar o engano', 'separar-juntar', 'balanca'),
     F('n', 'Agora, sim: dois potes pesam dezesseis pesinhos, e cada pote pesa oito.', 'detalhe', 'Os 16 pesinhos se separam em dois grupos de 8, um embaixo de cada pote.', '', 'balança', 'contar junto', 'separar-juntar', 'grupos'),
     F('p', 'Confira no começo: oito mais oito, mais três, dezenove. Os dois lados batem.', 'detalhe', 'A balança do começo volta, com 8, 8 e 3 à esquerda e 19 à direita.', 'h:apresentar/satisfeita b:comemorar', 'prato da direita', 'conferir', 'troca-estado', 'balanca'),
-    F('u', 'Explique em voz alta para a Debinha por que os três pesinhos precisam sair dos dois pratos.', 'medio', 'A cena parada na balança reta, com 2 potes contra 16 pesinhos.', 'h:escuta/atencao b:repouso', 'tudo', 'passar a vez', alvo='balanca', pausa=3),
+    F('u', 'Pense em como explicar para a Debinha por que os três pesinhos precisam sair dos dois pratos.', 'medio', 'A cena parada na balança reta, com 2 potes contra 16 pesinhos.', 'h:escuta/atencao b:repouso', 'tudo', 'passar a vez', alvo='balanca', pausa=3),
    ]),
   ]),
  # ─────────────────────────────────────────────── 14. O número que falta
@@ -163,7 +163,7 @@ AULAS = {
   clipes=[
    C('Desfazer a conta', [H, D, B], 'papelaria', {D: 'dede-casa', B: 'debinha-casa'},
      ['carteira', 'cartao-da-conta', 'quadradinho-vazio', 'caminho-de-ida', 'caminho-de-volta'],
-     'os dois pares de contas que se desfazem, enquanto quem assiste diz os pares em voz alta', [
+     'os dois pares de contas que se desfazem, enquanto quem assiste confere os pares na tela', [
     F('w', 'Na papelaria, o Dedé gastou trinta e sete reais e ficou com quarenta e oito. Ele quer lembrar quanto tinha antes.', 'conjunto', 'Papelaria; Dedé com a carteira aberta, 48 em cima; no balcão, a compra com 37; Debinha ao lado. Helena à esquerda.', 'h:apresentar/curiosa d:pensar b:repouso', 'balcão', 'situar', 'aparecer', 'cena'),
     F('e', 'Um quadradinho guarda o lugar do número escondido: quadradinho menos trinta e sete é igual a quarenta e oito.', 'detalhe', 'Um cartão mostra □ − 37 = 48; cada parte aparece quando é dita.', '', 'carteira', 'escrever a conta', 'aparecer', 'cartao-da-conta'),
     F('c', 'Para voltar ao começo, o que fazer com os trinta e sete reais?', 'detalhe', 'O “− 37” pulsa; o quadradinho continua vazio.', 'h:escuta/curiosa d:pensar', 'tudo', 'prever', 'contorno', 'menos-37', pausa=3),
@@ -172,7 +172,7 @@ AULAS = {
     F('n', 'Agora com dois passos. A Debinha pensou num número, dividiu por quatro, somou três, e deu vinte e quatro. Volte pelo último passo: vinte e quatro menos três, vinte e um.', 'detalhe', 'Caminho de ida: □, ÷ 4, + 3, 24. Embaixo, o caminho de volta sai do 24, faz − 3 e chega ao 21.', 'b:pensar', 'caminho de ida', 'voltar um passo', 'trajeto', 'caminho-de-volta'),
     F('c', 'Falta desfazer o dividido por quatro. Que número a Debinha pensou?', 'detalhe', 'No caminho de volta, depois do 21, um × 4 e um espaço vazio.', 'h:escuta/curiosa b:repouso', 'tudo', 'prever', 'lugar-vazio', 'numero-escondido', pausa=3, ancora='Que número a Debinha pensou?'),
     F('p', 'Vinte e um vezes quatro, oitenta e quatro. Para achar o número escondido, desfaça a conta, do fim para o começo.', 'detalhe', 'O 84 entra no espaço vazio; uma seta mostra o caminho inteiro, da direita para a esquerda.', 'b:comemorar', 'caminho de ida', 'guardar a ideia', 'trajeto', 'caminho-de-volta'),
-    F('u', 'Diga em voz alta o que desfaz cada conta: mais, menos, vezes e dividido.', 'conjunto', 'Os quatro sinais parados, com as setas de ida e volta entre os pares.', 'h:escuta/atencao d:repouso b:repouso', 'tudo', 'passar a vez', alvo='pares-de-contas', pausa=5),
+    F('u', 'Pense no que desfaz cada conta: mais, menos, vezes e dividido.', 'conjunto', 'Os quatro sinais parados, com as setas de ida e volta entre os pares.', 'h:escuta/atencao d:repouso b:repouso', 'tudo', 'passar a vez', alvo='pares-de-contas', pausa=5),
    ]),
    C('Comece pela pista mais simples', [H, D, B, Zp], 'quarto-do-dede', {D: 'dede-detetive', B: 'debinha-detetive'},
      ['bilhete-secreto', 'simbolo-coracao', 'simbolo-sol', 'lupa', 'cartao-do-plano', 'historia-do-jogo'],
@@ -189,7 +189,7 @@ AULAS = {
    ]),
    C('Olho no engano: repetir a conta', [H, D], 'varanda-com-vasos', {D: 'dede-horta'},
      ['pacote-de-sementes', 'semente', 'vasinho', 'cartao-da-conta', 'balao-de-pensamento'],
-     'o pacote com 71 e o cartão 71 − 26 = 45, enquanto quem assiste explica em voz alta', [
+     'o pacote com 71 e o cartão 71 − 26 = 45, enquanto quem assiste pensa na explicação', [
     F('w', 'O Dedé plantou vinte e seis sementes de girassol nos vasinhos, e no pacote ficaram quarenta e cinco. Ele quer saber quantas vieram no pacote.', 'conjunto', 'Varanda com vasinhos; Dedé de luvas de jardinagem segura um pacote com 45; nos vasinhos, 26. Helena à esquerda.', 'h:apresentar/curiosa d:repouso', 'vasinhos', 'situar', 'aparecer', 'cena'),
     F('t', 'Como as sementes saíram do pacote, ele pensou em conta de menos.', 'detalhe', 'Um balão sobre o Dedé mostra 45 − 26.', 'd:pensar', 'pacote', 'mostrar o engano', 'aparecer', 'balao'),
     V('d', 'Então vieram só dezenove sementes!', 'conjunto', 'Dedé fala; no balão, 45 − 26 = 19; nada mais se mexe.', '', 'pacote', 'mostrar o engano'),
@@ -197,7 +197,7 @@ AULAS = {
     F('r', 'Não pode: no começo havia mais sementes, e não menos. Ele repetiu a conta da história, quando precisava desfazer.', 'detalhe', 'O cartão □ − 26 = 45 aparece; o balão com 45 − 26 se apaga.', 'd:surpresa', 'pacote', 'explicar o engano', 'troca-estado', 'cartao-da-conta'),
     F('n', 'As sementes saíram, então, para desfazer, elas voltam: quarenta e cinco mais vinte e seis, setenta e uma sementes.', 'detalhe', 'As 26 sementes dos vasinhos voltam para o pacote, que muda de 45 para 71; o quadradinho recebe 71.', '', 'vasinhos', 'contar junto', 'mover', 'pacote'),
     F('p', 'Confira na história: setenta e um menos vinte e seis dá quarenta e cinco.', 'detalhe', 'O cartão fica completo: 71 − 26 = 45, com um visto.', 'h:apresentar/satisfeita d:comemorar', 'pacote', 'conferir', 'aparecer', 'cartao-da-conta'),
-    F('u', 'Explique em voz alta para o Dedé por que a conta certa é de mais, mesmo com sementes saindo do pacote.', 'medio', 'A cena parada no pacote com 71 e no cartão.', 'h:escuta/atencao d:repouso', 'tudo', 'passar a vez', alvo='cartao-da-conta', pausa=3),
+    F('u', 'Pense em como explicar para o Dedé por que a conta certa é de mais, mesmo com sementes saindo do pacote.', 'medio', 'A cena parada no pacote com 71 e no cartão.', 'h:escuta/atencao d:repouso', 'tudo', 'passar a vez', alvo='cartao-da-conta', pausa=3),
    ]),
   ]),
  # ─────────────────────────────────────────────── 15. Quem está nos dois grupos
@@ -236,7 +236,7 @@ AULAS = {
    ]),
    C('Olho no engano: quem ficou de fora', [H, B], 'salao-de-festa', {B: 'debinha-casa'},
      ['bolo', 'brigadeiro', 'aro-azul', 'aro-laranja', 'bolinha-de-pessoa', 'balao-de-pensamento'],
-     'os aros com 6, 3 e 5 e as seis bolinhas do lado de fora, enquanto quem assiste explica em voz alta', [
+     'os aros com 6, 3 e 5 e as seis bolinhas do lado de fora, enquanto quem assiste pensa na explicação', [
     F('w', 'Na festa da Debinha, nove convidados comeram bolo, oito comeram brigadeiro, e três comeram os dois. Outros seis não quiseram doce nenhum.', 'conjunto', 'Salão de festa; mesa com bolo e brigadeiros; em cima, 9, 8, 3 e 6, cada um com o seu desenho, quando são ditos; Debinha olha os números. Helena à esquerda.', 'h:apresentar/curiosa b:repouso', 'mesa', 'situar', 'aparecer', 'cena'),
     F('t', 'Ela quer saber quantos convidados vieram e fez a conta do meio direitinho: nove mais oito, menos três.', 'detalhe', 'Dois aros com 6, 3 e 5 nas regiões; em cima da Debinha, um balão com 9 + 8 − 3.', 'b:pensar', 'aros', 'mostrar o engano', 'aparecer', 'balao'),
     V('b', 'Vieram catorze convidados para a minha festa!', 'conjunto', 'Debinha fala; no balão aparece 14; nada mais se mexe.', '', 'aros', 'mostrar o engano'),
@@ -245,7 +245,7 @@ AULAS = {
     F('n', 'Catorze dentro dos aros, mais seis do lado de fora: vinte convidados.', 'detalhe', 'Uma moldura envolve os aros e as bolinhas de fora; embaixo, 14 + 6 = 20.', '', 'aros', 'contar junto', 'separar-juntar', 'moldura'),
     F('c', 'E ao contrário: se vieram vinte e catorze comeram doce, como achar quem não comeu?', 'detalhe', 'O 20 na moldura e o 14 nos aros; o lado de fora fica vazio e pulsa.', 'h:escuta/curiosa b:pensar', 'tudo', 'prever', 'lugar-vazio', 'lado-de-fora', pausa=3, ancora='como achar quem não comeu?'),
     F('p', 'Tire do total quem está nos aros: vinte menos catorze, seis.', 'detalhe', 'O 14 sai do 20, e as seis bolinhas voltam ao lado de fora.', 'h:apresentar/satisfeita b:comemorar', 'aros', 'nomear a ideia', 'separar-juntar', 'lado-de-fora'),
-    F('u', 'Explique em voz alta para a Debinha por que os seis também contam.', 'medio', 'A cena parada na moldura com os aros e as seis bolinhas de fora.', 'h:escuta/atencao b:repouso', 'tudo', 'passar a vez', alvo='moldura', pausa=3),
+    F('u', 'Pense em como explicar para a Debinha por que os seis também contam.', 'medio', 'A cena parada na moldura com os aros e as seis bolinhas de fora.', 'h:escuta/atencao b:repouso', 'tudo', 'passar a vez', alvo='moldura', pausa=3),
    ]),
   ]),
 }

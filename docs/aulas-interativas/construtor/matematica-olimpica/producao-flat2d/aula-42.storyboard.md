@@ -57,10 +57,10 @@ Duração estimada: 50 s (pela fala, com as pausas) · Elenco: Helena, Debinha c
 | 5 | “Não é.” | detalhe | O 1 sai da segunda e vai para a terça; na segunda fica escrito hoje. | só a voz da Helena | outros dias | explicar o engano |
 | 6 | “É como na amarelinha: a casa onde você está não conta, e o pulo um leva à casa seguinte.” | proximo (corte) | Desenho de 2 a 3 s: uma amarelinha no chão; um tênis sai de uma casa e pula para a próxima, onde aparece o 1. | Helena `repouso` (satisfeita) | nada da cena principal | analogia |
 | 7 | “Terça, um.” | detalhe (corte) | Na faixa, o marcador pula de dia em dia, com 1, 2, 3, 4 e 5; o sábado acende com um balãozinho. | Debinha `comemorar` | segunda | contar junto |
-| 8 | “Conte em voz alta com a Debinha os cinco dias, começando por amanhã, terça.” | conjunto | A faixa com os cinco pulos numerados; cada dia pulsa na sua vez. **pausa de 3 s** | Helena `escuta` (atencao); Debinha `contar-dedos` | tudo | passar a vez |
+| 8 | “Acompanhe na tela com a Debinha os cinco dias, começando por amanhã, terça.” | conjunto | A faixa com os cinco pulos numerados; cada dia pulsa na sua vez. **pausa de 3 s** | Helena `escuta` (atencao); Debinha `contar-dedos` | tudo | passar a vez |
 
 **Voz da Debinha:** “Segunda, terça, quarta, quinta, sexta: é na sexta!” A Helena grava o clipe inteiro, com esta frase; na montagem, a voz dela entra no lugar.
 
-**Último quadro:** a faixa da semana com os cinco pulos numerados, de terça a sábado, enquanto quem assiste conta em voz alta.
+**Último quadro:** a faixa da semana com os cinco pulos numerados, de terça a sábado, enquanto quem assiste conta na tela.
 
 **Acervo usado:** `helena`, `debinha-crianca`, cenário `quarto-da-debinha`, objetos `faixa-da-semana`, `balao-de-festa`, `marcador-do-dia`, `analogia-amarelinha`. O que falta desenhar está no [README](README.md).

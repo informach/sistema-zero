@@ -53,7 +53,7 @@ Duração estimada: 85 s (pela fala, com as pausas) · Elenco: Helena, Dedé cri
 
 ## Clipe video-1-conferir · Olho no engano: somar os algarismos
 
-Duração estimada: 68 s (pela fala, com as pausas) · Elenco: Helena, Dedé criança, Debinha criança · Cenário: `sala-do-videogame` · Figurino: Helena `helena-aula`, Dedé criança `dede-casa`, Debinha criança `debinha-casa`
+Duração estimada: 66 s (pela fala, com as pausas) · Elenco: Helena, Dedé criança, Debinha criança · Cenário: `sala-do-videogame` · Figurino: Helena `helena-aula`, Dedé criança `dede-casa`, Debinha criança `debinha-casa`
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -64,10 +64,10 @@ Duração estimada: 68 s (pela fala, com as pausas) · Elenco: Helena, Dedé cri
 | 5 | “Não ganhou.” | detalhe | Os dois números um embaixo do outro, casas alinhadas; o 4 e o 1 ganham contorno, com quatro placas de cem embaixo do 4 e uma placa embaixo do 1. | só a voz da Helena | algarismos | explicar o engano |
 | 6 | “Por isso, quando os dois números têm três casas, comece pela da esquerda: quem tem mais centenas já é o maior, e as outras casas nem precisam entrar na conta.” | detalhe | Uma seta compara as centenas, 4 e 1; as dezenas e as unidades ficam apagadas. | só a voz da Helena | as outras casas | nomear a ideia |
 | 7 | “Então quem ganhou foi o Dedé.” | conjunto | Os balões da Debinha somem; ela sorri e cumprimenta o Dedé. | Helena `apresentar` (satisfeita); Debinha `surpresa`; Dedé `comemorar` | placares | mostrar o resultado |
-| 8 | “Explique em voz alta, como se fosse para a Debinha, por que quatrocentos e cinco é maior, mesmo com a soma dos algarismos menor.” | medio | A cena parada nos dois placares. **pausa de 3 s** | Helena `escuta` (atencao); Debinha `repouso` | tudo | passar a vez |
+| 8 | “Pense em como explicar para a Debinha por que quatrocentos e cinco é maior, mesmo com a soma dos algarismos menor.” | medio | A cena parada nos dois placares. **pausa de 3 s** | Helena `escuta` (atencao); Debinha `repouso` | tudo | passar a vez |
 
 **Voz da Debinha:** “Dezenove é mais que nove, então eu ganhei!” A Helena grava o clipe inteiro, com esta frase; na montagem, a voz dela entra no lugar.
 
-**Último quadro:** os dois placares, 199 e 405, com as casas alinhadas, enquanto quem assiste explica em voz alta.
+**Último quadro:** os dois placares, 199 e 405, com as casas alinhadas, enquanto quem assiste pensa na explicação.
 
 **Acervo usado:** `helena`, `dede-crianca`, `debinha-crianca`, cenário `sala-do-videogame`, objetos `televisao`, `placar-do-videogame`, `controle-de-videogame`, `balao-de-pensamento`, `placa`, `numeral-grande`. O que falta desenhar está no [README](README.md).

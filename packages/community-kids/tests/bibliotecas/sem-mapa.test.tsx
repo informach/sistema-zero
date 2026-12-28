@@ -1,7 +1,8 @@
 import { afterAll, afterEach, describe, expect, test } from 'bun:test'
 import type { AgeBand } from '@sistemazero/core/age-bands'
-import { cleanup, fireEvent, render, screen } from '@testing-library/react'
+import { cleanup, fireEvent, render, renderHook, screen, waitFor } from '@testing-library/react'
 import { LibraryActivities } from '../../src/app/(app)/bibliotecas/[libraryId]/library-activities'
+import { useEstrelas } from '../../src/components/kids/bibliotecas/estrelas'
 import {
   fraseDaNovidade,
   ListaDeAvaliacoes,
@@ -218,4 +219,25 @@ describe('diagnósticos e simulados', () => {
     expect(fraseDaNovidade('mixed', 'inventor')).toBe('Alguns problemas você já viu.')
     expect(fraseDaNovidade('mixed', 'visionario')).toContain('Compare os resultados com cuidado.')
   })
+})
+
+test('a adaptação ao celular não repete o progresso da mesma edição, mas uma revisão nova consulta de novo', async () => {
+  let leituras = 0
+  responder(() => {
+    leituras++
+    return Response.json([])
+  })
+  const itens = [atividade(1, 'Ilha')]
+  const { result, rerender, unmount } = renderHook(
+    (items: typeof itens) => useEstrelas(LIB, items),
+    { initialProps: itens },
+  )
+  await waitFor(() => expect(result.current).not.toBeNull())
+  rerender(itens.map((item) => ({ ...item })))
+  expect(leituras).toBe(1)
+  rerender(itens.map((item) => ({ ...item, revisionId: id(100) })))
+  await waitFor(() => expect(leituras).toBe(2))
+  unmount()
+  renderHook(() => useEstrelas(LIB, itens))
+  await waitFor(() => expect(leituras).toBe(3))
 })

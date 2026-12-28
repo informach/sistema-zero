@@ -1,6 +1,11 @@
 import { nivelDeComputacao } from '../computacao/catalogo'
+import { anteciparTela } from '../computacao/tela'
 import { lerDesenho } from './desenho'
 import { type DesenhoDaEtapa, mapaDaEtapa } from './etapa-com-mapa'
+
+// Usar a mesma importação na janela, no clique e na montagem. Uma única divisão de código.
+export const carregarMapaComputacao = () =>
+  import('../computacao/mapa').then((m) => m.MapaComputacao)
 
 /** Apenas os módulos estáticos desta etapa, em paralelo com as leituras autorizadas do mapa. */
 export function prepararMapa(desenho: DesenhoDaEtapa, momento: 'janela' | 'abrir' = 'abrir') {
@@ -8,12 +13,10 @@ export function prepararMapa(desenho: DesenhoDaEtapa, momento: 'janela' | 'abrir
   const { faixa, materia } = desenho
   if (materia === 'computacao') {
     const nivel = nivelDeComputacao(faixa, desenho.nivel)
-    if (nivel)
-      void import('../computacao/mapa')
-        .then(({ anteciparTela }) => {
-          if (momento === 'abrir') anteciparTela(nivel)
-        })
-        .catch(() => undefined)
+    if (nivel) {
+      void carregarMapaComputacao().catch(() => undefined)
+      if (momento === 'abrir') anteciparTela(nivel)
+    }
   } else if (faixa === 'explorador' && materia === 'financas')
     void import('./mapa-da-vila').catch(() => undefined)
   else if (faixa !== 'faisca' && faixa !== 'explorador') {

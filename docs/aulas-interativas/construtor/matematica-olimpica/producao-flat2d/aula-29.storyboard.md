@@ -48,7 +48,7 @@ Duração estimada: 72 s (pela fala, com as pausas) · Elenco: Helena, Dedé cri
 
 ## Clipe video-29-conferir · Olho no engano: aqui não dá para multiplicar
 
-Duração estimada: 61 s (pela fala, com as pausas) · Elenco: Helena, Dedé criança · Cenário: `mapa-do-bairro` · Figurino: Helena `helena-aula`, Dedé criança `dede-passeio`
+Duração estimada: 60 s (pela fala, com as pausas) · Elenco: Helena, Dedé criança · Cenário: `mapa-do-bairro` · Figurino: Helena `helena-aula`, Dedé criança `dede-passeio`
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -58,8 +58,8 @@ Duração estimada: 61 s (pela fala, com as pausas) · Elenco: Helena, Dedé cri
 | 4 | “Não são.” | superior | Vista de cima: a malha de dois por dois quarteirões, com a casa no canto de baixo e a padaria no canto de cima. | só a voz da Helena | mapa | explicar o engano |
 | 5 | “Somando as entradas: as bordas têm um; no meio, um mais um, dois; nas esquinas ao lado da padaria, dois mais um, três; e na padaria, três mais três, seis.” | superior | Os números aparecem nos pontos, um de cada vez: 1 nas bordas, 2 no meio, 3 na esquina à esquerda da padaria, 3 na de baixo dela e 6 na padaria. | só a voz da Helena | números já escritos | contar junto |
 | 6 | “São seis caminhos.” | medio | O balão do Dedé some; os seis caminhos coloridos passam pelo mapa, um de cada vez, e ele faz cara de descoberta. | Helena `apresentar` (satisfeita); Dedé `surpresa` | mapa | nomear a ideia |
-| 7 | “Explique em voz alta, como se fosse para o Dedé, por que dois vezes dois não conta os caminhos até a padaria.” | medio | A cena parada no mapa, com o 6 na padaria. **pausa de 3 s** | Helena `escuta` (atencao); Dedé `repouso` | tudo | passar a vez |
+| 7 | “Pense em como explicar para o Dedé por que dois vezes dois não conta os caminhos até a padaria.” | medio | A cena parada no mapa, com o 6 na padaria. **pausa de 3 s** | Helena `escuta` (atencao); Dedé `repouso` | tudo | passar a vez |
 
-**Último quadro:** o mapa com os números das esquinas e o 6 na padaria, enquanto quem assiste explica em voz alta.
+**Último quadro:** o mapa com os números das esquinas e o 6 na padaria, enquanto quem assiste pensa na explicação.
 
 **Acervo usado:** `helena`, `dede-crianca`, cenário `mapa-do-bairro`, objetos `quarteirao`, `esquina`, `padaria`, `caminho-colorido`, `balao-de-pensamento`, `numeral-grande`. O que falta desenhar está no [README](README.md).

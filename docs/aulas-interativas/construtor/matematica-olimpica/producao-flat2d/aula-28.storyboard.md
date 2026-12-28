@@ -56,10 +56,10 @@ Duração estimada: 55 s (pela fala, com as pausas) · Elenco: Helena, Dedé cri
 | 5 | “Não vai.” | superior | Ao lado das pegadas aparece (3, 1); em cima, a pista (1, 3), com uma seta para a direita no 1 e uma seta para cima no 3. | só a voz da Helena | areia | explicar o engano |
 | 6 | “No um, três, é um passo para a direita e três para cima: um, dois, três.” | superior | Novas pegadas: 1 ponto para a direita e 3 para cima; o baú aparece na areia em (1, 3). | só a voz da Helena | pegadas antigas | contar junto |
 | 7 | “Trocar a ordem dos números muda o lugar.” | conjunto | Debinha abre o baú, e Dedé bate palmas; os dois pontos ficam marcados na malha. | Helena `apresentar` (satisfeita); Debinha `surpresa`; Dedé `comemorar` | pontos | nomear a ideia |
-| 8 | “Explique em voz alta para a Debinha o que cada número da pista manda fazer.” | medio | A cena parada nos dois pontos marcados. **pausa de 3 s** | Helena `escuta` (atencao); Debinha `repouso`; Dedé `repouso` | tudo | passar a vez |
+| 8 | “Pense em como explicar para a Debinha o que cada número da pista manda fazer.” | medio | A cena parada nos dois pontos marcados. **pausa de 3 s** | Helena `escuta` (atencao); Debinha `repouso`; Dedé `repouso` | tudo | passar a vez |
 
 **Voz da Debinha:** “O tesouro está bem aqui, pode deixar comigo!” A Helena grava o clipe inteiro, com esta frase; na montagem, a voz dela entra no lugar.
 
-**Último quadro:** a caixa de areia com os dois pontos marcados, (1, 3) e (3, 1), e o baú aberto no primeiro, enquanto quem assiste explica em voz alta.
+**Último quadro:** a caixa de areia com os dois pontos marcados, (1, 3) e (3, 1), e o baú aberto no primeiro, enquanto quem assiste pensa na explicação.
 
 **Acervo usado:** `helena`, `dede-crianca`, `debinha-crianca`, cenário `caixa-de-areia`, objetos `malha-de-barbante`, `pazinha`, `bau-de-brinquedo`, `numeral-grande`. O que falta desenhar está no [README](README.md).

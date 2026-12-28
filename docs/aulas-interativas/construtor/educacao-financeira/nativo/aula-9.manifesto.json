@@ -40,7 +40,7 @@
                   "cena": 17,
                   "depois": "Se a inflação mudar, qual contrato muda junto?",
                   "titulo": "Contratos fictícios",
-                  "consulta": "Prefixada tem taxa definida. Pós-fixada acompanha uma referência. Híbrida combina os dois elementos.",
+                  "consulta": "Prefixada é fixa. Pós-fixada segue um número que muda, como o CDI. Híbrida junta uma taxa fixa e uma que varia.",
                   "painel": {
                     "tipo": "ligar",
                     "alvos": ["Prefixada", "Pós-fixada", "Híbrida"],
@@ -48,7 +48,7 @@
                   },
                   "respostas": ["9% ao ano", "100% do CDI", "IPCA + 4% ao ano"],
                   "leituras": [
-                    "Prefixada tem taxa definida. Pós-fixada acompanha uma referência. Híbrida combina os dois elementos. Espaços. Prefixada, Pós-fixada, Híbrida. Peças. IPCA + 4% ao ano, 9% ao ano, 100% do CDI.",
+                    "Prefixada é fixa. Pós-fixada segue um número que muda, como o CDI. Híbrida junta uma taxa fixa e uma que varia. Espaços. Prefixada, Pós-fixada, Híbrida. Peças. IPCA + 4% ao ano, 9% ao ano, 100% do CDI.",
                     "9% ao ano ou 100% do CDI ou IPCA + 4% ao ano."
                   ]
                 },
@@ -80,7 +80,7 @@
                   "cena": 18,
                   "depois": "Uma aplicação segue o CDI, e a inflação subiu. Dá para saber o ganho só com isso?",
                   "titulo": "Guia de indicadores",
-                  "consulta": "Selic é a taxa básica. CDI liga-se a depósitos entre bancos. IPCA mede preços ao consumidor. IGP-M é um índice geral de preços.",
+                  "consulta": "Selic é a taxa básica. CDI acompanha juros entre bancos. IPCA mede preços ao consumidor. IGP-M mede preços em geral.",
                   "painel": {
                     "tipo": "ligar",
                     "alvos": [
@@ -92,7 +92,7 @@
                   },
                   "respostas": ["Não, falta saber o CDI", "Sim, basta usar a inflação"],
                   "leituras": [
-                    "Selic é a taxa básica. CDI liga-se a depósitos entre bancos. IPCA mede preços ao consumidor. IGP-M é um índice geral de preços. Espaços. Taxa básica de juros, Preços ao consumidor · índice amplo, Referência de depósitos entre bancos. Peças. CDI, IPCA, Selic, IGP-M.",
+                    "Selic é a taxa básica. CDI acompanha juros entre bancos. IPCA mede preços ao consumidor. IGP-M mede preços em geral. Espaços. Taxa básica de juros, Preços ao consumidor · índice amplo, Referência de depósitos entre bancos. Peças. CDI, IPCA, Selic, IGP-M.",
                     "Não, falta saber o CDI ou Sim, basta usar a inflação."
                   ]
                 },
@@ -101,7 +101,7 @@
                   "cena": 18,
                   "inicio": [[2, 1, 0]],
                   "fim": 0,
-                  "ajuste": "Separe o IPCA do IGP-M. Os dois olham preços, mas medem conjuntos diferentes.",
+                  "ajuste": "O IPCA acompanha os preços para o consumidor. Procure essa pista antes de escolher entre os dois índices de preços.",
                   "tente": "A notícia trata de preços. O contrato segue uma referência de juros.",
                   "explanation": "Cada regra pede seu próprio dado. Saber a inflação não informa o valor do CDI."
                 }

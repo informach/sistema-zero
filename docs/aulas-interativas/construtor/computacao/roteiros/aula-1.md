@@ -30,4 +30,4 @@ computacao-construtor-a01-p02
 
 ## Para observar
 
-Cubra a ficha. Peça que a dupla encontre uma célula e descreva como distinguiu o nome da estação de suas características.
+Na grade, marque a nascente. Abra a ficha do abrigo e altere a situação. Confira quais campos ficaram iguais.

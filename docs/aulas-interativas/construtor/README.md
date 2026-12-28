@@ -1,5 +1,7 @@
 # Construtor(a)
 
+[Autonomia da criança, oficinas na tela e critérios de revisão](AUTONOMIA.md)
+
 [Revisão das 72 aulas e mapa das atividades de 28/12/2026](REVISAO-2026-12-28.md)
 
 [Curso de Computação • Estação da Mata](computacao/roteiros/README.md) • 14 aulas para 9 e 10 anos, com [28 práticas em sequência](computacao/nativo/modulos.md) e [as 19 habilidades anuais do 4º e do 5º ano](computacao/roteiros/BNCC.md).

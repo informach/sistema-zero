@@ -12,6 +12,63 @@
   background: var(--sz-ground);
 }
 
+/* A preparação tem o mesmo alto da agenda. Ao entrar, a aula retoma suas margens. */
+.kids-aula:has([data-live-preparar]) {
+  padding-block-start: min(2.5rem, calc(var(--fx-margem) * 0.8));
+}
+@media (width >= 64rem) {
+  /* A lista de colegas ou avisos pode crescer sem deslocar a entrada. */
+  [data-live-preparar] [data-live-target="room-join"] {
+    align-self: flex-start;
+  }
+  [data-live-preparar] div:has(> video) {
+    min-height: 26.25rem;
+    gap: 1em;
+    padding: 1.5rem;
+  }
+  [data-live-preparar] video ~ :is(img, span) {
+    width: 9.375rem;
+    height: 9.375rem;
+  }
+  [data-live-preparar] .kz-lista,
+  [data-live-preparar] .kz-item {
+    gap: calc(var(--fx-vao) * 0.6);
+  }
+  [data-live-preparar] .kz-item {
+    padding: calc(var(--fx-vao) * 0.6);
+  }
+}
+
+/* Com menu lateral e pouco espaço, reservar a coluna maior para os testes. */
+@media (64rem <= width < 85rem) {
+  [data-live-preparar] {
+    --fx-vao: 1.125rem;
+  }
+  [data-live-preparar] .kz-titulo {
+    font-size: min(var(--fx-titulo), clamp(2rem, 3.1vw, 2.5rem));
+  }
+  [data-live-preparar] > div:has(> section) {
+    grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+  }
+  [data-live-preparar] div:has(> video) {
+    min-height: 22rem;
+    padding: 1rem;
+  }
+  [data-live-preparar] .kz-secao {
+    font-size: min(var(--fx-secao), 1.5rem);
+  }
+  [data-live-preparar] .kz-item {
+    --fx-ladrilho: 2.5rem;
+    gap: 0.625rem;
+  }
+  [data-live-preparar] .kz-item > .kz-item__texto {
+    min-width: min(100%, 9rem);
+  }
+  :where([data-live-preparar] .kz-item) > .kz-botao {
+    padding-inline: 0.875rem;
+  }
+}
+
 /* ── O alto ── */
 .kz-aula-alto {
   display: flex;

@@ -6,7 +6,7 @@ Fala completa e Na tela: [roteiro da aula](../aulas/23-por-cento-uma-parte-de-qu
 
 ## Clipe video-23-ideia · Por cento é parte do inteiro
 
-Duração estimada: 60 s (pela fala, com as pausas) · Elenco: Helena, Dedé criança, Debinha criança · Cenário: `sala-mesa` · Figurino: Helena `helena-aula`, Dedé criança `dede-casa`, Debinha criança `debinha-casa`
+Duração estimada: 59 s (pela fala, com as pausas) · Elenco: Helena, Dedé criança, Debinha criança · Cenário: `sala-mesa` · Figurino: Helena `helena-aula`, Dedé criança `dede-casa`, Debinha criança `debinha-casa`
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -16,9 +16,9 @@ Duração estimada: 60 s (pela fala, com as pausas) · Elenco: Helena, Dedé cri
 | 4 | “E setenta e cinco por cento? Quantas dessas quatro partes são?” | detalhe | A barra em 4 partes, com uma só pintada; nada mais se mexe. **pausa de 3 s** | Helena `escuta` (curiosa) | tudo | prever |
 | 5 | “Três partes: vinte e cinco, cinquenta, setenta e cinco.” | detalhe | As partes se pintam uma de cada vez, com 25, 50 e 75 em cima; embaixo, 3/4 e 300. | só a voz da Helena | peças | contar junto |
 | 6 | “Para dez por cento, corte em dez partes e pegue uma: um décimo.” | detalhe | Outra barra igual, em 10 partes, com uma pintada: 10%, 1/10 e 40. | só a voz da Helena | barra de cima | mostrar outra parte |
-| 7 | “Diga em voz alta para o Dedé: setenta e cinco por cento são quantos quartos?” | conjunto | Volta a barra com três das quatro partes pintadas. **pausa de 3 s** | Helena `escuta` (atencao); Dedé `repouso`; Debinha `repouso` | tudo | passar a vez |
+| 7 | “Ajude o Dedé a pensar. Setenta e cinco por cento são quantos quartos?” | conjunto | Volta a barra com três das quatro partes pintadas. **pausa de 3 s** | Helena `escuta` (atencao); Dedé `repouso`; Debinha `repouso` | tudo | passar a vez |
 
-**Último quadro:** a barra em quatro partes com três pintadas, enquanto quem assiste diz a fração em voz alta.
+**Último quadro:** a barra em quatro partes com três pintadas, enquanto quem assiste confere a fração na tela.
 
 **Acervo usado:** `helena`, `dede-crianca`, `debinha-crianca`, cenário `sala-mesa`, objetos `quebra-cabeca`, `barra-de-porcentagem`, `fracao-escrita`, `numeral-grande`. O que falta desenhar está no [README](README.md).
 
@@ -55,10 +55,10 @@ Duração estimada: 58 s (pela fala, com as pausas) · Elenco: Helena, Dedé cri
 | 4 | “Vamos ver.” | detalhe | Uma barra de 80 em 4 partes de 20; mais uma parte de 20 entra no fim: 100. | só a voz da Helena | etiqueta | contar junto |
 | 5 | “Não voltou: o desconto é de vinte e cinco por cento de cem, o preço novo.” | detalhe | Embaixo, a barra de 100 em 4 partes de 25; uma parte sai; sobra 75; a etiqueta muda para R$ 75. | Debinha `surpresa` | primeira barra | explicar o engano |
 | 6 | “O número por cento era igual, mas o inteiro não era.” | comparacao | As duas partes lado a lado: a de 20 e a de 25, na mesma escala. | Helena `apresentar` (satisfeita) | barras | nomear a ideia |
-| 7 | “Explique em voz alta para a Debinha por que o preço não voltou para oitenta reais.” | medio | A cena parada nas duas barras, com um quarto aceso em cada uma. **pausa de 3 s** | Helena `escuta` (atencao); Debinha `repouso`; Dedé `repouso` | tudo | passar a vez |
+| 7 | “Pense em como explicar para a Debinha por que o preço não voltou para oitenta reais.” | medio | A cena parada nas duas barras, com um quarto aceso em cada uma. **pausa de 3 s** | Helena `escuta` (atencao); Debinha `repouso`; Dedé `repouso` | tudo | passar a vez |
 
 **Voz da Debinha:** “Subiu e desceu igual: voltou para oitenta!” A Helena grava o clipe inteiro, com esta frase; na montagem, a voz dela entra no lugar.
 
-**Último quadro:** as duas barras, a de oitenta e a de cem, cada uma com um quarto aceso, enquanto quem assiste explica em voz alta.
+**Último quadro:** as duas barras, a de oitenta e a de cem, cada uma com um quarto aceso, enquanto quem assiste pensa na explicação.
 
 **Acervo usado:** `helena`, `dede-crianca`, `debinha-crianca`, cenário `papelaria`, objetos `caixa-de-lapis-de-cor`, `etiqueta-de-preco`, `barra-de-porcentagem`. O que falta desenhar está no [README](README.md).

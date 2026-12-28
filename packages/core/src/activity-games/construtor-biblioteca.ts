@@ -54,7 +54,7 @@ const ASSUNTOS: readonly Assunto[] = [
     lugar: 6,
     mecanica: 'aula_con_ano',
     skill: 'Que conta resolve?',
-    home: 'A palavra “mais” nem sempre pede conta de mais. Contem histórias do dia e digam, antes da conta, o que aconteceu: juntou, tirou, formou grupos ou repartiu.',
+    home: 'A palavra “mais” nem sempre pede uma conta de mais. No problema da tela, qual quantidade falta?',
     ajudar: [
       'Peça para a criança contar a história com as palavras dela.',
       'Pergunte: “Quem tem mais? O número que falta é maior ou menor?”.',
@@ -70,7 +70,7 @@ const ASSUNTOS: readonly Assunto[] = [
     lugar: 6,
     mecanica: 'aula_con_ano',
     skill: 'Frações na reta',
-    home: 'Uma fração é um número e tem o seu lugar na reta. Risquem uma linha do 0 ao 2, cortem cada inteiro em partes iguais e achem 1/2, 3/4 e 5/4.',
+    home: 'Uma fração tem seu lugar na reta. Confira na reta do jogo em quantas partes cada inteiro foi dividido.',
     ajudar: [
       'Pergunte: “Em quantas partes o inteiro foi cortado?”.',
       'Contem os espaços, e não os riscos, a partir do zero.',
@@ -86,7 +86,7 @@ const ASSUNTOS: readonly Assunto[] = [
     lugar: 6,
     mecanica: 'aula_con_ano',
     skill: 'Frações com o mesmo valor',
-    home: 'Meia barra e dois quartos da barra são o mesmo tanto. Dobrem duas folhas iguais, uma em 2 e outra em 4, e ponham uma sobre a outra.',
+    home: 'Meia barra e dois quartos da barra são o mesmo tanto. Compare as partes na tela.',
     ajudar: [
       'Pergunte: “Os pedaços já têm o mesmo tamanho?”. Só então comparem.',
       'Quando cortar um pedaço pintado, contem de novo quantos ficaram pintados.',
@@ -102,7 +102,7 @@ const ASSUNTOS: readonly Assunto[] = [
     lugar: 6,
     mecanica: 'aula_con_ano',
     skill: 'Números com vírgula',
-    home: 'Depois da vírgula vêm os décimos e os centésimos. Leiam preços e digam: quantos reais inteiros, quantas moedas de 10 e quantas de 1 centavo.',
+    home: 'Depois da vírgula vêm os décimos e os centésimos. Compare os números do jogo casa por casa.',
     ajudar: [
       'Comparem casa por casa: primeiro os inteiros, depois os décimos.',
       'Escrevam 0,8 como 0,80 para comparar com 0,75.',
@@ -118,7 +118,7 @@ const ASSUNTOS: readonly Assunto[] = [
     lugar: 7,
     mecanica: 'aula_con_ano',
     skill: 'A chance de acontecer',
-    home: 'Chance é fração: o que serve entre tudo o que pode sair. Antes de lançar um dado, digam quantas faces servem e quantas existem.',
+    home: 'Compare quantos casos servem com o total de possibilidades da rodada.',
     ajudar: [
       'Peça a lista de tudo o que pode acontecer antes de contar o que serve.',
       'Pergunte: “Ter mais chance é o mesmo que ter certeza?”.',
@@ -134,7 +134,7 @@ const ASSUNTOS: readonly Assunto[] = [
     lugar: 7,
     mecanica: 'aula_con_ano',
     skill: 'Somar e tirar com vírgula: o troco',
-    home: 'Vírgula embaixo de vírgula: reais com reais, centavos com centavos. Na próxima compra, calculem o troco antes de receber.',
+    home: 'Some reais com reais e centavos com centavos. Confira o troco na tela.',
     ajudar: [
       'Antes da conta, digam mais ou menos quanto vai dar.',
       'Para o troco, completem do preço até a nota: primeiro os centavos, depois os reais.',
@@ -147,7 +147,7 @@ const ASSUNTOS: readonly Assunto[] = [
     lugar: 7,
     mecanica: 'aula_con_ano',
     skill: 'Multiplicar e dividir com vírgula',
-    home: 'Muitas parcelas pequenas podem dar mais que o preço à vista. Olhem um anúncio, juntem as parcelas e comparem com o preço à vista.',
+    home: 'Muitas parcelas pequenas podem dar mais que o preço à vista. Compare os dois totais do jogo.',
     ajudar: [
       'Multipliquem os reais inteiros primeiro e depois os centavos.',
       'Ao repartir, troquem o real que sobrou por moedas.',
@@ -163,7 +163,7 @@ const ASSUNTOS: readonly Assunto[] = [
     lugar: 7,
     mecanica: 'aula_con_ano',
     skill: 'Dobro, triplo e partes diferentes',
-    home: 'Desenhem barras iguais: uma para quem tem menos, duas para o dobro, três para o triplo. O total repartido pelas barras diz quanto vale cada uma.',
+    home: 'Compare as barras da tela. Uma representa a quantidade menor, duas o dobro e três o triplo.',
     ajudar: [
       'Pergunte: “Quantas barras iguais há ao todo?”.',
       'Dividam o total pelo número de barras, e não pelo número de pessoas.',
@@ -179,7 +179,7 @@ const ASSUNTOS: readonly Assunto[] = [
     lugar: 8,
     mecanica: 'aula_con_ano',
     skill: 'A escala do mapa',
-    home: 'A escala diz quanto vale 1 centímetro do mapa. Abram um mapa do bairro, meçam um caminho com a régua e calculem o tamanho de verdade.',
+    home: 'A escala diz quanto vale cada unidade no mapa. Use os trechos indicados na tela para achar a distância real.',
     ajudar: [
       'Pergunte: “Cada centímetro vale quanto?”.',
       'Passem para metros no fim: 100 centímetros formam 1 metro.',
@@ -195,7 +195,7 @@ const ASSUNTOS: readonly Assunto[] = [
     lugar: 8,
     mecanica: 'aula_con_ano',
     skill: 'Ampliar e reduzir sem deformar',
-    home: 'Para a cópia não esticar, a mesma regra vale na largura e na altura. Vejam uma foto no celular: puxem pelo canto e depois só para o lado.',
+    home: 'Compare a figura e a cópia na tela. A largura e a altura cresceram na mesma proporção?',
     ajudar: [
       'Meçam a largura e a altura das duas figuras.',
       'Pergunte: “Você multiplicou os dois lados pelo mesmo número?”.',
@@ -211,7 +211,7 @@ const ASSUNTOS: readonly Assunto[] = [
     lugar: 8,
     mecanica: 'aula_con_ano',
     skill: 'Espelhar, deslizar e girar',
-    home: 'Espelhar vira o desenho, deslizar só muda o lugar e girar roda. Procurem os três em azulejos, tecidos e logotipos.',
+    home: 'Espelhar vira a imagem, deslizar muda o lugar e girar muda a direção. Compare as figuras da rodada.',
     ajudar: [
       'Contem as casas do desenho até a linha do espelho.',
       'Escolham um quadradinho e sigam só ele.',
@@ -227,7 +227,7 @@ const ASSUNTOS: readonly Assunto[] = [
     lugar: 8,
     mecanica: 'aula_con_ano',
     skill: 'Prismas, pirâmides, cilindros e cones',
-    home: 'O prisma tem duas bases iguais; a pirâmide tem uma base e uma ponta. Procurem caixas, latas e chapéus de festa e contem as faces.',
+    home: 'O prisma tem duas bases iguais. A pirâmide tem uma base e uma ponta. Compare os sólidos da tela.',
     ajudar: [
       'Marquem cada face contada, sem esquecer a de baixo e a de trás.',
       'Desmontem uma caixa e vejam o molde aberto.',
@@ -240,7 +240,7 @@ const ASSUNTOS: readonly Assunto[] = [
     lugar: 8,
     mecanica: 'aula_con_ano',
     skill: 'Temperatura: a mais alta e a mais baixa',
-    home: 'A diferença entre a mais alta e a mais baixa diz quanto o dia mudou. Olhem a previsão da semana e descubram o dia que mais muda.',
+    home: 'Compare as temperaturas da tela. Qual dia teve a maior diferença entre a máxima e a mínima?',
     ajudar: [
       'Peça para achar a mais alta e a mais baixa antes de fazer a conta.',
       'Usem o termômetro como uma reta em pé: subam ou desçam contando.',

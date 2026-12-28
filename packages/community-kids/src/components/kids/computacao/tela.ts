@@ -2,13 +2,7 @@ import type { LibraryLearnerPresentation } from '@sistemazero/core/activity-libr
 import { libraryLearnerName } from '@sistemazero/core/activity-library/learner-names'
 import { AGE_BAND_DEFINITIONS } from '@sistemazero/core/age-bands'
 import { NOME_DO_NIVEL } from '../bibliotecas/dados'
-import {
-  documentoDoJogo,
-  imagensDaMoldura,
-  LETRAS,
-  lerComoDados,
-  lerRecurso,
-} from '../bibliotecas/quadro/documento'
+import { imagensDaMoldura, LETRAS, lerComoDados, lerRecurso } from '../bibliotecas/quadro/recursos'
 import { arquivosDaTela } from './arquivos'
 import { faixaDeComputacao, type Nivel, nivelDoMapa } from './catalogo'
 import { textosDoJogo } from './falas'
@@ -80,6 +74,7 @@ async function recursos(signal: AbortSignal, nivel: Nivel) {
     estudo,
     moldura,
     missao,
+    { documentoDoJogo },
   ] = await Promise.all([
     pecas ? text(pecas) : '',
     text(arquivos.estilo),
@@ -130,6 +125,9 @@ async function recursos(signal: AbortSignal, nivel: Nivel) {
           m.prepararMissao(svg),
         )
       : undefined,
+    // A moldura inclui o CSS e o código do quadro. Ler em paralelo, sem atrasar
+    // o início da transferência das imagens e do roteiro.
+    import('../bibliotecas/quadro/documento'),
   ])
   // Somente textos do roteiro editorial e do próprio jogo podem ir à rota de voz.
   const falas = new Set([

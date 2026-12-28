@@ -102,7 +102,7 @@
             "estimatedMinutes": 6,
             "prerequisites": [],
             "supports": ["Figuras e voz do Zappy."],
-            "alternatives": ["Apontar e pedir que um adulto toque."],
+            "alternatives": ["Usar os controles da tela para fazer uma escolha por vez."],
             "steps": [
               {
                 "key": "rodada-1",
@@ -347,7 +347,7 @@
             "estimatedMinutes": 6,
             "prerequisites": [],
             "supports": ["Figuras e voz do Zappy."],
-            "alternatives": ["Apontar e pedir que um adulto toque."],
+            "alternatives": ["Usar os controles da tela para fazer uma escolha por vez."],
             "steps": [
               {
                 "key": "rodada-1",
@@ -591,7 +591,7 @@
             "estimatedMinutes": 6,
             "prerequisites": [],
             "supports": ["Figuras e voz do Zappy."],
-            "alternatives": ["Apontar e pedir que um adulto toque."],
+            "alternatives": ["Usar os controles da tela para fazer uma escolha por vez."],
             "steps": [
               {
                 "key": "rodada-1",
@@ -829,7 +829,7 @@
             "estimatedMinutes": 6,
             "prerequisites": [],
             "supports": ["Figuras e voz do Zappy."],
-            "alternatives": ["Apontar e pedir que um adulto toque."],
+            "alternatives": ["Usar os controles da tela para fazer uma escolha por vez."],
             "steps": [
               {
                 "key": "rodada-1",
@@ -1081,7 +1081,7 @@
             "estimatedMinutes": 6,
             "prerequisites": [],
             "supports": ["Figuras e voz do Zappy."],
-            "alternatives": ["Apontar e pedir que um adulto toque."],
+            "alternatives": ["Usar os controles da tela para fazer uma escolha por vez."],
             "steps": [
               {
                 "key": "rodada-1",
@@ -1301,12 +1301,12 @@
         "professionalGuide": null,
         "homeGuidance": [
           "A criança ordena frases, associa figuras, revisa o guia e pode escrever o próprio título e criar a capa. O lápis no título abre a edição. A criança pode testar a cabine seguindo apenas o guia.",
-          "Mostre seu manual a alguém. Qual passo você mudaria depois de ver a pessoa usar a cabine?"
+          "Releia seu manual como se fosse usar a cabine pela primeira vez. Qual passo ficou pouco claro?"
         ],
         "professionalGuidance": [
           "Compor instruções ilustradas para usar a cabine e revisar o guia para incluir o salvamento.",
           "A criança ordena frases, associa figuras, revisa o guia e pode escrever o próprio título e criar a capa. O lápis no título abre a edição. A criança pode testar a cabine seguindo apenas o guia.",
-          "Mostre seu manual a alguém. Qual passo você mudaria depois de ver a pessoa usar a cabine?"
+          "Releia seu manual como se fosse usar a cabine pela primeira vez. Qual passo ficou pouco claro?"
         ],
         "variants": [
           {
@@ -1326,7 +1326,7 @@
             "estimatedMinutes": 6,
             "prerequisites": [],
             "supports": ["Figuras e voz do Zappy."],
-            "alternatives": ["Apontar e pedir que um adulto toque."],
+            "alternatives": ["Usar os controles da tela para fazer uma escolha por vez."],
             "steps": [
               {
                 "key": "rodada-1",

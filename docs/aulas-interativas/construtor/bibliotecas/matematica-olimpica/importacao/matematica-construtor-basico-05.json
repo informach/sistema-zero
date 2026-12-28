@@ -90,7 +90,7 @@
             "estimatedMinutes": 8,
             "prerequisites": [],
             "supports": ["Voz do Zappy em todas as falas.", "Toque no lugar do arraste."],
-            "alternatives": ["Jogar com um adulto lendo e apontando junto."],
+            "alternatives": ["Rever a pergunta e usar as pistas do jogo antes de tentar de novo."],
             "steps": [
               {
                 "key": "rodada-1",
@@ -421,7 +421,7 @@
         "homeGuide": null,
         "professionalGuide": null,
         "homeGuidance": [
-          "A palavra “mais” nem sempre pede conta de mais. Contem histórias do dia e digam, antes da conta, o que aconteceu: juntou, tirou, formou grupos ou repartiu.",
+          "A palavra “mais” nem sempre pede uma conta de mais. No problema da tela, qual quantidade falta?",
           "Deixe a criança tocar e errar: o jogo mostra onde olhar de novo. Se ela pedir, toque em Dica juntos; não conte a resposta.",
           "Lógica, raciocínio e resolver problemas: pergunte como ela pensou depois de cada rodada."
         ],
@@ -448,7 +448,7 @@
             "estimatedMinutes": 8,
             "prerequisites": [],
             "supports": ["Voz do Zappy em todas as falas.", "Toque no lugar do arraste."],
-            "alternatives": ["Jogar com um adulto lendo e apontando junto."],
+            "alternatives": ["Rever a pergunta e usar as pistas do jogo antes de tentar de novo."],
             "steps": [
               {
                 "key": "rodada-1",
@@ -803,7 +803,7 @@
         "homeGuide": null,
         "professionalGuide": null,
         "homeGuidance": [
-          "Uma fração é um número e tem o seu lugar na reta. Risquem uma linha do 0 ao 2, cortem cada inteiro em partes iguais e achem 1/2, 3/4 e 5/4.",
+          "Uma fração tem seu lugar na reta. Confira na reta do jogo em quantas partes cada inteiro foi dividido.",
           "Deixe a criança tocar e errar: o jogo mostra onde olhar de novo. Se ela pedir, toque em Dica juntos; não conte a resposta.",
           "Lógica, raciocínio e resolver problemas: pergunte como ela pensou depois de cada rodada."
         ],
@@ -830,7 +830,7 @@
             "estimatedMinutes": 8,
             "prerequisites": [],
             "supports": ["Voz do Zappy em todas as falas.", "Toque no lugar do arraste."],
-            "alternatives": ["Jogar com um adulto lendo e apontando junto."],
+            "alternatives": ["Rever a pergunta e usar as pistas do jogo antes de tentar de novo."],
             "steps": [
               {
                 "key": "rodada-1",
@@ -1169,7 +1169,7 @@
         "homeGuide": null,
         "professionalGuide": null,
         "homeGuidance": [
-          "Meia barra e dois quartos da barra são o mesmo tanto. Dobrem duas folhas iguais, uma em 2 e outra em 4, e ponham uma sobre a outra.",
+          "Meia barra e dois quartos da barra são o mesmo tanto. Compare as partes na tela.",
           "Deixe a criança tocar e errar: o jogo mostra onde olhar de novo. Se ela pedir, toque em Dica juntos; não conte a resposta.",
           "Lógica, raciocínio e resolver problemas: pergunte como ela pensou depois de cada rodada."
         ],
@@ -1196,7 +1196,7 @@
             "estimatedMinutes": 8,
             "prerequisites": [],
             "supports": ["Voz do Zappy em todas as falas.", "Toque no lugar do arraste."],
-            "alternatives": ["Jogar com um adulto lendo e apontando junto."],
+            "alternatives": ["Rever a pergunta e usar as pistas do jogo antes de tentar de novo."],
             "steps": [
               {
                 "key": "rodada-1",
@@ -1535,7 +1535,7 @@
         "homeGuide": null,
         "professionalGuide": null,
         "homeGuidance": [
-          "Depois da vírgula vêm os décimos e os centésimos. Leiam preços e digam: quantos reais inteiros, quantas moedas de 10 e quantas de 1 centavo.",
+          "Depois da vírgula vêm os décimos e os centésimos. Compare os números do jogo casa por casa.",
           "Deixe a criança tocar e errar: o jogo mostra onde olhar de novo. Se ela pedir, toque em Dica juntos; não conte a resposta.",
           "Lógica, raciocínio e resolver problemas: pergunte como ela pensou depois de cada rodada."
         ],
@@ -1562,7 +1562,7 @@
             "estimatedMinutes": 8,
             "prerequisites": [],
             "supports": ["Voz do Zappy em todas as falas.", "Toque no lugar do arraste."],
-            "alternatives": ["Jogar com um adulto lendo e apontando junto."],
+            "alternatives": ["Rever a pergunta e usar as pistas do jogo antes de tentar de novo."],
             "steps": [
               {
                 "key": "rodada-1",
@@ -1882,7 +1882,7 @@
         "homeGuide": null,
         "professionalGuide": null,
         "homeGuidance": [
-          "Chance é fração: o que serve entre tudo o que pode sair. Antes de lançar um dado, digam quantas faces servem e quantas existem.",
+          "Compare quantos casos servem com o total de possibilidades da rodada.",
           "Deixe a criança tocar e errar: o jogo mostra onde olhar de novo. Se ela pedir, toque em Dica juntos; não conte a resposta.",
           "Lógica, raciocínio e resolver problemas: pergunte como ela pensou depois de cada rodada."
         ],
@@ -1909,7 +1909,7 @@
             "estimatedMinutes": 8,
             "prerequisites": [],
             "supports": ["Voz do Zappy em todas as falas.", "Toque no lugar do arraste."],
-            "alternatives": ["Jogar com um adulto lendo e apontando junto."],
+            "alternatives": ["Rever a pergunta e usar as pistas do jogo antes de tentar de novo."],
             "steps": [
               {
                 "key": "rodada-1",
@@ -2200,7 +2200,7 @@
         "homeGuide": null,
         "professionalGuide": null,
         "homeGuidance": [
-          "Vírgula embaixo de vírgula: reais com reais, centavos com centavos. Na próxima compra, calculem o troco antes de receber.",
+          "Some reais com reais e centavos com centavos. Confira o troco na tela.",
           "Deixe a criança tocar e errar: o jogo mostra onde olhar de novo. Se ela pedir, toque em Dica juntos; não conte a resposta.",
           "Lógica, raciocínio e resolver problemas: pergunte como ela pensou depois de cada rodada."
         ],
@@ -2227,7 +2227,7 @@
             "estimatedMinutes": 8,
             "prerequisites": [],
             "supports": ["Voz do Zappy em todas as falas.", "Toque no lugar do arraste."],
-            "alternatives": ["Jogar com um adulto lendo e apontando junto."],
+            "alternatives": ["Rever a pergunta e usar as pistas do jogo antes de tentar de novo."],
             "steps": [
               {
                 "key": "rodada-1",
@@ -2537,7 +2537,7 @@
         "homeGuide": null,
         "professionalGuide": null,
         "homeGuidance": [
-          "Muitas parcelas pequenas podem dar mais que o preço à vista. Olhem um anúncio, juntem as parcelas e comparem com o preço à vista.",
+          "Muitas parcelas pequenas podem dar mais que o preço à vista. Compare os dois totais do jogo.",
           "Deixe a criança tocar e errar: o jogo mostra onde olhar de novo. Se ela pedir, toque em Dica juntos; não conte a resposta.",
           "Lógica, raciocínio e resolver problemas: pergunte como ela pensou depois de cada rodada."
         ],
@@ -2564,7 +2564,7 @@
             "estimatedMinutes": 8,
             "prerequisites": [],
             "supports": ["Voz do Zappy em todas as falas.", "Toque no lugar do arraste."],
-            "alternatives": ["Jogar com um adulto lendo e apontando junto."],
+            "alternatives": ["Rever a pergunta e usar as pistas do jogo antes de tentar de novo."],
             "steps": [
               {
                 "key": "rodada-1",
@@ -2875,7 +2875,7 @@
         "homeGuide": null,
         "professionalGuide": null,
         "homeGuidance": [
-          "Desenhem barras iguais: uma para quem tem menos, duas para o dobro, três para o triplo. O total repartido pelas barras diz quanto vale cada uma.",
+          "Compare as barras da tela. Uma representa a quantidade menor, duas o dobro e três o triplo.",
           "Deixe a criança tocar e errar: o jogo mostra onde olhar de novo. Se ela pedir, toque em Dica juntos; não conte a resposta.",
           "Lógica, raciocínio e resolver problemas: pergunte como ela pensou depois de cada rodada."
         ],
@@ -2902,7 +2902,7 @@
             "estimatedMinutes": 8,
             "prerequisites": [],
             "supports": ["Voz do Zappy em todas as falas.", "Toque no lugar do arraste."],
-            "alternatives": ["Jogar com um adulto lendo e apontando junto."],
+            "alternatives": ["Rever a pergunta e usar as pistas do jogo antes de tentar de novo."],
             "steps": [
               {
                 "key": "rodada-1",
@@ -3258,7 +3258,7 @@
         "homeGuide": null,
         "professionalGuide": null,
         "homeGuidance": [
-          "A escala diz quanto vale 1 centímetro do mapa. Abram um mapa do bairro, meçam um caminho com a régua e calculem o tamanho de verdade.",
+          "A escala diz quanto vale cada unidade no mapa. Use os trechos indicados na tela para achar a distância real.",
           "Deixe a criança tocar e errar: o jogo mostra onde olhar de novo. Se ela pedir, toque em Dica juntos; não conte a resposta.",
           "Lógica, raciocínio e resolver problemas: pergunte como ela pensou depois de cada rodada."
         ],
@@ -3285,7 +3285,7 @@
             "estimatedMinutes": 8,
             "prerequisites": [],
             "supports": ["Voz do Zappy em todas as falas.", "Toque no lugar do arraste."],
-            "alternatives": ["Jogar com um adulto lendo e apontando junto."],
+            "alternatives": ["Rever a pergunta e usar as pistas do jogo antes de tentar de novo."],
             "steps": [
               {
                 "key": "rodada-1",
@@ -3638,7 +3638,7 @@
         "homeGuide": null,
         "professionalGuide": null,
         "homeGuidance": [
-          "Para a cópia não esticar, a mesma regra vale na largura e na altura. Vejam uma foto no celular: puxem pelo canto e depois só para o lado.",
+          "Compare a figura e a cópia na tela. A largura e a altura cresceram na mesma proporção?",
           "Deixe a criança tocar e errar: o jogo mostra onde olhar de novo. Se ela pedir, toque em Dica juntos; não conte a resposta.",
           "Lógica, raciocínio e resolver problemas: pergunte como ela pensou depois de cada rodada."
         ],
@@ -3665,7 +3665,7 @@
             "estimatedMinutes": 8,
             "prerequisites": [],
             "supports": ["Voz do Zappy em todas as falas.", "Toque no lugar do arraste."],
-            "alternatives": ["Jogar com um adulto lendo e apontando junto."],
+            "alternatives": ["Rever a pergunta e usar as pistas do jogo antes de tentar de novo."],
             "steps": [
               {
                 "key": "rodada-1",
@@ -3971,7 +3971,7 @@
         "homeGuide": null,
         "professionalGuide": null,
         "homeGuidance": [
-          "Espelhar vira o desenho, deslizar só muda o lugar e girar roda. Procurem os três em azulejos, tecidos e logotipos.",
+          "Espelhar vira a imagem, deslizar muda o lugar e girar muda a direção. Compare as figuras da rodada.",
           "Deixe a criança tocar e errar: o jogo mostra onde olhar de novo. Se ela pedir, toque em Dica juntos; não conte a resposta.",
           "Lógica, raciocínio e resolver problemas: pergunte como ela pensou depois de cada rodada."
         ],
@@ -3998,7 +3998,7 @@
             "estimatedMinutes": 8,
             "prerequisites": [],
             "supports": ["Voz do Zappy em todas as falas.", "Toque no lugar do arraste."],
-            "alternatives": ["Jogar com um adulto lendo e apontando junto."],
+            "alternatives": ["Rever a pergunta e usar as pistas do jogo antes de tentar de novo."],
             "steps": [
               {
                 "key": "rodada-1",
@@ -4304,7 +4304,7 @@
         "homeGuide": null,
         "professionalGuide": null,
         "homeGuidance": [
-          "O prisma tem duas bases iguais; a pirâmide tem uma base e uma ponta. Procurem caixas, latas e chapéus de festa e contem as faces.",
+          "O prisma tem duas bases iguais. A pirâmide tem uma base e uma ponta. Compare os sólidos da tela.",
           "Deixe a criança tocar e errar: o jogo mostra onde olhar de novo. Se ela pedir, toque em Dica juntos; não conte a resposta.",
           "Lógica, raciocínio e resolver problemas: pergunte como ela pensou depois de cada rodada."
         ],
@@ -4331,7 +4331,7 @@
             "estimatedMinutes": 8,
             "prerequisites": [],
             "supports": ["Voz do Zappy em todas as falas.", "Toque no lugar do arraste."],
-            "alternatives": ["Jogar com um adulto lendo e apontando junto."],
+            "alternatives": ["Rever a pergunta e usar as pistas do jogo antes de tentar de novo."],
             "steps": [
               {
                 "key": "rodada-1",
@@ -4676,7 +4676,7 @@
         "homeGuide": null,
         "professionalGuide": null,
         "homeGuidance": [
-          "A diferença entre a mais alta e a mais baixa diz quanto o dia mudou. Olhem a previsão da semana e descubram o dia que mais muda.",
+          "Compare as temperaturas da tela. Qual dia teve a maior diferença entre a máxima e a mínima?",
           "Deixe a criança tocar e errar: o jogo mostra onde olhar de novo. Se ela pedir, toque em Dica juntos; não conte a resposta.",
           "Lógica, raciocínio e resolver problemas: pergunte como ela pensou depois de cada rodada."
         ],
@@ -4703,7 +4703,7 @@
             "estimatedMinutes": 8,
             "prerequisites": [],
             "supports": ["Voz do Zappy em todas as falas.", "Toque no lugar do arraste."],
-            "alternatives": ["Jogar com um adulto lendo e apontando junto."],
+            "alternatives": ["Rever a pergunta e usar as pistas do jogo antes de tentar de novo."],
             "steps": [
               {
                 "key": "rodada-1",
