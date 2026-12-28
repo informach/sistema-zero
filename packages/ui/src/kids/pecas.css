@@ -295,6 +295,10 @@
     cursor: pointer;
     touch-action: manipulation;
   }
+  /* Na Faísca a palavra usa 20px. Com controles ampliados acompanha o aumento. */
+  :where(html:not([data-sz-large-controls="true"])) .kz-ouvir {
+    font-size: min(1.25rem, calc(var(--fx-letra) * 0.92));
+  }
   .kz-ouvir > svg {
     width: var(--fx-icone);
     height: var(--fx-icone);
@@ -1757,6 +1761,7 @@
 
   /* ── Quanto já foi feito ── */
   .kz-progresso {
+    --kz-relevo-progresso: inset 0 -5px 0 rgb(0 0 0 / 0.12), inset 0 5px 0 rgb(255 255 255 / 0.35);
     display: flex;
     align-items: center;
     gap: 0.8em;
