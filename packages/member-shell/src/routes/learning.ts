@@ -1,3 +1,4 @@
+import { setTimeout as delay } from 'node:timers/promises'
 import { isLearningAnswers, SectionProjectLiveContextSchema } from '@sistemazero/core/learning'
 import {
   LessonInvestigationInputSchema,
@@ -155,6 +156,31 @@ export function createLearningRoutes({
       )
     return null
   }
+  // Uma decisão pode vencer enquanto o banco confirma a auditoria. Só a leitura
+  // e a abertura idempotente da aula admitem uma nova conferência. O Members
+  // mantém a posição de uma navegação mais recente quando recebe opening=true.
+  async function lessonEntry(req: Request, path: string, opts: CallOpts) {
+    const deadline = performance.now() + 8000
+    const first = await gateway.gatewayFetch(path, opts)
+    if (
+      first.status !== 503 ||
+      first.retryAfter ||
+      req.signal.aborted ||
+      !z
+        .object({ error: z.object({ code: z.literal('LEARNING_IDENTITY_UNAVAILABLE') }) })
+        .safeParse(first.body).success ||
+      deadline - performance.now() < 1200
+    )
+      return first
+    await delay(150, undefined, { signal: req.signal }).catch(() => undefined)
+    if (req.signal.aborted) return first
+    const denied = await authorizeViewer(req, opts.method !== 'GET')
+    if (denied) return denied
+    const remaining = Math.floor(deadline - performance.now())
+    if (remaining < 1000 || req.signal.aborted) return first
+    return gateway.gatewayFetch(path, { ...opts, timeoutMs: Math.min(remaining, 3000) })
+  }
+
   function learningHandler(endpoint: keyof typeof learningSchemas, method: 'POST' | 'PUT') {
     return async (
       req: Request,
@@ -201,16 +227,20 @@ export function createLearningRoutes({
           ? `/sections/${encodeURIComponent(params.sectionId ?? '')}`
           : ''
       const leaf = endpoint === 'project-check-warm' ? 'project-check/warm' : endpoint
-      const { status, body } = await gateway.gatewayFetch(
-        `/members/lessons/${encodeURIComponent(params.lessonId)}${blockPath}/${leaf}`,
-        {
-          method,
-          body: parsed.data,
-          // O "Verificar" com objetivos que RODAM o jogo espera o executor (o gateway dá 160 s).
-          ...(endpoint === 'project-check' ? { timeoutMs: 165_000 } : {}),
-          signal: req.signal,
-        },
-      )
+      const path = `/members/lessons/${encodeURIComponent(params.lessonId)}${blockPath}/${leaf}`
+      const opts: CallOpts = {
+        method,
+        body: parsed.data,
+        // O "Verificar" com objetivos que RODAM o jogo espera o executor (o gateway dá 160 s).
+        ...(endpoint === 'project-check' ? { timeoutMs: 165_000 } : {}),
+        signal: req.signal,
+      }
+      const response =
+        endpoint === 'navigation' && 'opening' in parsed.data && parsed.data.opening === true
+          ? await lessonEntry(req, path, opts)
+          : await gateway.gatewayFetch(path, opts)
+      if (response instanceof NextResponse) return response
+      const { status, body } = response
       return NextResponse.json(
         body ??
           (status === 200
@@ -376,10 +406,13 @@ export function createLearningRoutes({
         )
           return invalidInput()
         // O Members mantém as regras de público, matrícula, perfil e trava da aula.
-        const { status, body } = await gateway.gatewayFetch(
+        const response = await lessonEntry(
+          req,
           `/members/courses/${encodeURIComponent(slug)}/lessons/${encodeURIComponent(lessonId)}`,
           { method: 'GET', signal: req.signal },
         )
+        if (response instanceof NextResponse) return response
+        const { status, body } = response
         return NextResponse.json(
           body ?? {
             error: { code: 'UPSTREAM_ERROR', message: 'Não foi possível recuperar a aula.' },

@@ -388,3 +388,62 @@ test('Pensa: envio exige sessão, viewer, revisão e nonce; leitura não inventa
   expect(first.headers.get('cache-control')).toBe('private, no-store')
   expect(await first.json()).toEqual({ board: null })
 })
+
+describe('uma conferência nova após a indisponibilidade de identidade na abertura', () => {
+  const unavailable = { status: 503, body: { error: { code: 'LEARNING_IDENTITY_UNAVAILABLE' } } }
+  function fixture(
+    first: { status: number; body: unknown; retryAfter?: string } = unavailable,
+    change = false,
+  ) {
+    let sessions = 0
+    const calls: CallOpts[] = []
+    const routes = createLearningRoutes({
+      session: {
+        getSession: async () => (change && sessions++ > 0 ? { ...user, id: blockId } : user),
+      },
+      gateway: {
+        gatewayFetch: async (_path, opts) => {
+          calls.push(opts)
+          return calls.length === 1 ? first : { status: 200, body: { ok: true } }
+        },
+      },
+    })
+    return {
+      calls,
+      read: () =>
+        routes.learningResume.GET(request({}), {
+          params: Promise.resolve({ slug: 'curso', lessonId }),
+        }),
+      navigate: (opening = false) =>
+        routes.learningNavigation.POST(request({ sectionId: blockId, opening }), context),
+    }
+  }
+  test('GET e abertura retomam uma vez, conservando corpo e sinal', async () => {
+    for (const read of [true, false]) {
+      const f = fixture()
+      expect((await (read ? f.read() : f.navigate(true))).status).toBe(200)
+      expect(f.calls).toHaveLength(2)
+      expect(f.calls[1]?.signal).toBe(f.calls[0]?.signal)
+      expect(f.calls[1]?.body).toEqual(f.calls[0]?.body)
+      expect(f.calls[1]?.timeoutMs).toBeLessThanOrEqual(3000)
+    }
+  })
+  test('não reenvia transição, recusa, resposta incerta, indisponibilidade com prazo ou troca de perfil', async () => {
+    const change = fixture(unavailable, true)
+    expect((await change.navigate(true)).status).toBe(409)
+    expect(change.calls).toHaveLength(1)
+    const step = fixture()
+    expect((await step.navigate()).status).toBe(503)
+    expect(step.calls).toHaveLength(1)
+    for (const reason of [
+      { ...unavailable, status: 403 },
+      { ...unavailable, retryAfter: '2' },
+      { status: 503, body: undefined },
+      { status: 503, body: { error: { code: 'SERVICE_UNAVAILABLE' } } },
+    ]) {
+      const f = fixture(reason)
+      expect((await f.navigate(true)).status).toBe(reason.status)
+      expect(f.calls).toHaveLength(1)
+    }
+  })
+})
