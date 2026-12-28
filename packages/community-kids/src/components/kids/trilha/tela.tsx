@@ -88,7 +88,7 @@ export function Trilha({
       <div className="kz-trilha-troca">
         <Abas
           rotulo="Visualização da trilha"
-          className="kz-abas--naturais"
+          className={desde(faixa, 'arquiteto') ? 'kz-abas--naturais' : undefined}
           abas={[
             { id: 'path', nome: 'Caminho', icone: Route },
             { id: 'list', nome: 'Lista', icone: List },

@@ -252,6 +252,21 @@ await runKidsComponentBrowser(
                 )
               }
             }
+            if (nome === 'Inicio' && faixa === 'explorador' && largura === 390) {
+              const ver = page.getByRole('link', { name: /^Ver o curso / }).first()
+              const caixa = await ver.boundingBox()
+              assert.equal(
+                Math.round(caixa.width),
+                192,
+                'Ver o curso preserva o tamanho do ícone e do texto',
+              )
+              assert.equal(caixa.height, 58)
+            }
+            if (nome === 'Trilha' && faixa === 'faisca' && largura === 390) {
+              const abas = page.getByRole('tablist', { name: 'Visualização da trilha' })
+              const caminho = abas.getByRole('tab', { name: 'Caminho' })
+              assert.equal(Math.round((await caminho.boundingBox()).width), 160)
+            }
             if (nome === 'Aprender' && ['arquiteto', 'visionario', 'realizador'].includes(faixa)) {
               const ajuda = page.getByRole('link', { name: 'Ver exemplos e pedir ajuda' })
               await ajuda.waitFor()
