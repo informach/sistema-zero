@@ -28,10 +28,18 @@ import {
   PLAYGROUND_MULTIPLAYER_ONLINE,
   PLAYGROUND_PEDAGOGICAL_BAND,
   PLAYGROUND_PREVIEW_SHELL_URL,
+  PLAYGROUND_PRO_LOCAL,
 } from './initialQuery'
 import { DemoModalDialog, MODAL_DEMO } from './modalHarness'
 import moldaDemoAssets from './moldaDemoAssets.json'
 import { createPlaygroundMultiplayerOnline } from './multiplayerOnline'
+
+/** Sem compilador do servidor: o que o navegador não monta recusa com o motivo. */
+const PLAYGROUND_LOCAL_PRO_RUNTIME = {
+  async build(): Promise<never> {
+    throw new Error('Este playground não tem o compilador do servidor.')
+  },
+}
 
 /** Sem a Ponte na faixa, o editor só tem os Blocos. */
 const MODOS_DA_FAIXA: IDEMode[] | undefined =
@@ -440,6 +448,7 @@ function EditorScreen({
         // para clientes, pois podem estar desatualizados). Ver examples-visibility.ts.
         showExamples
         multiplayerLab={PLAYGROUND_MULTIPLAYER_LAB}
+        proRuntime={PLAYGROUND_PRO_LOCAL ? PLAYGROUND_LOCAL_PRO_RUNTIME : undefined}
         multiplayerOnline={PLAYGROUND_ONLINE}
         // Experiência completa no playground (defaults embarcados: terminal/IA OFF).
         // Projeto profissional força terminal + allowedModes:['code'] via a flag.

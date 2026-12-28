@@ -9,6 +9,9 @@ export function projectSourceKey(raw: object): string {
   return JSON.stringify({
     id: project.id,
     files: project.files,
+    // A árvore do Pro (MP-50): sem ela, editar um arquivo do Pro não mudaria a chave. Ausente no
+    // Clássico, some do texto e a chave dele não muda.
+    tree: project.tree,
     extraFiles: project.extraFiles ?? [],
     assets: project.assets ?? [],
     installedExtensions: project.installedExtensions ?? [],

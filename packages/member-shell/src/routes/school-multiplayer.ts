@@ -10,6 +10,11 @@ import { NextResponse } from 'next/server'
 import { z } from 'zod'
 import type { CallOpts, GatewayResponse } from '../server/gateway'
 import {
+  buildMultiplayerRoomProGame,
+  configuredRoomProGame,
+  MultiplayerRoomProError,
+} from '../server/multiplayer-room-pro'
+import {
   authorizeMultiplayerRoomPython,
   MultiplayerRoomPythonError,
 } from '../server/multiplayer-room-python'
@@ -25,6 +30,7 @@ import {
   SchoolWallUnreleasedExtensionError,
   schoolLessonDraftKeys,
 } from '../server/school-wall-files'
+import { opaqueStudioRuntimeExecutionId } from '../server/studio-pro-runtime'
 
 const NO_STORE = { 'cache-control': 'private, no-store' }
 const Id = z.uuid()
@@ -293,6 +299,48 @@ export function createSchoolMultiplayerRoutes(deps: {
             if (error instanceof MultiplayerRoomPythonError)
               return json({ error: { code: error.code } }, error.status)
             return json({ error: { code: 'SERVICE_UNAVAILABLE' } }, 503)
+          }
+        },
+      },
+      /**
+       * MP-50 na escola: o jogo Pro da sala da turma, com as mesmas conferências do Kids: o jogo é
+       * lido pela borda com o crachá (só quem tem lugar), na geração que a página conhece; o BFF
+       * monta a projeção das cópias e a compila no studio-runtime.
+       */
+      roomProGame: {
+        async POST(request: Request, context: RoomCtx) {
+          const denied = await guard(request, true)
+          if (denied) return denied
+          const roomId = await roomOf(context)
+          const parsed = GenerationInput.safeParse(await readJson(request))
+          if (!roomId || !parsed.success) return invalid()
+          const signal = AbortSignal.any([request.signal, AbortSignal.timeout(55_000)])
+          try {
+            return json(
+              await buildMultiplayerRoomProGame({
+                roomId,
+                generation: parsed.data.generation,
+                readArtifact: () =>
+                  tablet.gatewayFetch(room(roomId, 'artifact'), { method: 'GET' }),
+                build: async (project, templateId) =>
+                  configuredRoomProGame({
+                    project,
+                    templateId,
+                    executionId: await opaqueStudioRuntimeExecutionId(
+                      'school-wall',
+                      'multiplayer-room-pro',
+                      roomId,
+                      String(parsed.data.generation),
+                    ),
+                    signal,
+                  }),
+                signal,
+              }),
+            )
+          } catch (error) {
+            if (error instanceof MultiplayerRoomProError)
+              return json({ error: { code: error.code } }, error.status)
+            return json({ error: { code: 'PRO_BUILD_FAILED' } }, 502)
           }
         },
       },

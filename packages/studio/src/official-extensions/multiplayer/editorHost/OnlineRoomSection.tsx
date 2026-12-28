@@ -16,6 +16,7 @@ import { StudioStoresContext } from '../../../state/storesContext'
 import { useStudioConfig } from '../../../studio/config'
 import type { StudioMultiplayerOnline } from '../../../studio/multiplayer-online'
 import { useStudioExecution } from '../../../studio/observation'
+import { useStudioProRuntime } from '../../../studio/pro-runtime'
 import { useStudioRuntimeEnvironment } from '../../../studio/runtime-environment'
 import { labSourceKey } from './labInputs'
 import {
@@ -52,8 +53,10 @@ export function OnlineRoomSection({
   const security = useRef(previewSecurity)
   security.current = previewSecurity
   const environment = useStudioRuntimeEnvironment()
-  const runtime = useRef({ environment, execution })
-  runtime.current = { environment, execution }
+  // MP-50: o compilador Pro do editor monta o jogo Pro da sala quando o navegador não monta.
+  const proRuntime = useStudioProRuntime()
+  const runtime = useRef({ environment, execution, proRuntime })
+  runtime.current = { environment, execution, proRuntime }
 
   const session = useMemo<OnlineLabSession | null>(() => {
     if (!stores) return null
@@ -81,6 +84,7 @@ export function OnlineRoomSection({
             canExecute: () => runtime.current.execution.editingAccess === 'author',
             writerEpoch: () => runtime.current.execution.writerEpoch ?? null,
           },
+          proRuntime: runtime.current.proRuntime,
         })
       },
       unmount: () => screen.current?.replaceChildren(),

@@ -45,12 +45,23 @@ export interface PreviewDocumentRequest {
 }
 
 /**
+ * Como o quadro abre o jogo quando não é só o texto do documento (o jogo da partida do Pro, MP-50):
+ * o NOME do quadro leva os dados da participação, que o carregador do build lê e apaga antes do
+ * código da criança, e `src` é o endereço do artefato do compilador do servidor (sem `src`, o
+ * quadro abre `document` como `srcdoc`).
+ */
+export interface PreviewFrameSource {
+  readonly name: string
+  readonly src?: string
+}
+
+/**
  * O documento pedido, ou por que não deu: `loading` quando a prévia não tem como montá-lo agora
  * (os materiais ou os motores ainda chegando, ou quem olha não pode rodar o jogo) e `unsaved`
  * quando o projeto não pôde ser gravado antes (a regra do Rodar: só roda o que está gravado).
  */
 export type PreviewDocumentResult =
-  | { document: string; execution?: LocalMultiplayerExecution }
+  | { document: string; execution?: LocalMultiplayerExecution; frame?: PreviewFrameSource }
   | { unavailable: 'loading' | 'unsaved' }
 
 /**

@@ -8,6 +8,7 @@ import {
   STUDIO_PRO_ENGINE_COPIES,
   STUDIO_PRO_ENGINE_EXTENSION_IDS,
   STUDIO_PRO_ENGINE_VARIANTS,
+  STUDIO_PRO_MULTIPLAYER_LOADERS,
   STUDIO_PRO_PLATFORM_FILES,
   studioProEngineCopyPath,
 } from '../src/studio/pro-engine-copies'
@@ -123,10 +124,12 @@ describe('as cópias publicadas do motor são a lista de todo host', () => {
     for (const digest of hashes) expect(digest).toMatch(/^[a-f0-9]{64}$/)
     for (const id of STUDIO_PRO_ENGINE_EXTENSION_IDS) {
       const accepted = STUDIO_PRO_PLATFORM_FILES[studioProEngineCopyPath(id)] ?? []
+      // As cópias publicadas e, MP-50, o carregador da partida do Pro no mesmo caminho.
       expect(new Set(accepted)).toEqual(
-        new Set(
-          STUDIO_PRO_ENGINE_VARIANTS.flatMap((variant) => STUDIO_PRO_ENGINE_COPIES[id][variant]),
-        ),
+        new Set([
+          ...STUDIO_PRO_ENGINE_VARIANTS.flatMap((variant) => STUDIO_PRO_ENGINE_COPIES[id][variant]),
+          ...(STUDIO_PRO_MULTIPLAYER_LOADERS[studioProEngineCopyPath(id)] ?? []),
+        ]),
       )
       for (const digest of accepted) expect(digest).toMatch(/^[0-9a-f]{64}$/)
       // Nenhum sha256 de um motor vale no caminho do outro.

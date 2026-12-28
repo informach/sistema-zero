@@ -23,3 +23,16 @@ test('gravar (data e revisão) não muda a chave; código, materiais, extensões
   const assets = { ...structuredClone(project), assets: [{ id: 'a', name: 'a', kind: 'image' }] }
   expect(projectSourceKey(assets)).not.toBe(projectSourceKey(project))
 })
+
+test('MP-50: no Pro, editar um arquivo da árvore muda a chave (o laboratório revoga a partida)', () => {
+  const project = {
+    ...familyProject('cooperative', 'game-2d'),
+    kind: 'pro',
+    tree: { 'public/script.js': { kind: 'file', content: 'let pontos = 0' } },
+  }
+  const saved = { ...structuredClone(project), updatedAt: project.updatedAt + 5000 }
+  expect(projectSourceKey(saved)).toBe(projectSourceKey(project))
+  const edited = structuredClone(project)
+  edited.tree['public/script.js'].content = 'let pontos = 1'
+  expect(projectSourceKey(edited)).not.toBe(projectSourceKey(project))
+})

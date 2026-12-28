@@ -93,11 +93,19 @@ describe('MP-52: o conhecimento do Multiplayer sai das fontes reais', () => {
         programmingLanguage: language,
         installedExtensions: [{ id: engineId }, { id: 'multiplayer' }],
       })
-      // A sala e o laboratório abrem o Clássico dos dez motores e recusam o Pro.
+      // A sala e o laboratório abrem o Clássico dos dez motores; o Pro sem as cópias é recusado.
       expect(labSupport(project('classic'))).toEqual({ ok: true, engineId })
       expect(labSupport(project('pro')).ok).toBe(false)
       expect(support.classicRoom).toBe(true)
-      expect(support.pro).toBe(language === 'javascript' ? 'code-without-room' : 'no-room')
+      // MP-50: o Pro JavaScript abre a sala com as cópias do Estúdio (sem a árvore, o labSupport
+      // acima recusa); o Mundo 3D do Pro ainda não (a foto do mundo).
+      expect(support.pro).toBe(
+        language === 'python'
+          ? 'no-room'
+          : engineId === 'world-3d'
+            ? 'code-without-room'
+            : 'code-with-room',
+      )
       expect(support.webCopy).toBe(language === 'python' ? 'refused' : 'opens-published-game')
     }
     expect(MULTIPLAYER_SCREEN_PHRASES.pythonWebCopy).toBe(PYTHON_MULTIPLAYER_EXPORT_REFUSAL)
@@ -192,7 +200,7 @@ describe('MP-52: a seção de cada motor (revisão de amostra por motor)', () =>
     expect(first.content).not.toContain('sz_inventado')
   })
 
-  test('o Pro não recebe blocos e sabe que ainda não abre sala', () => {
+  test('o Pro não recebe blocos e sabe quando abre a sala (MP-50)', () => {
     const pro = getMultiplayerKnowledge({
       engineId: 'game-3d',
       language: 'javascript',
@@ -200,8 +208,15 @@ describe('MP-52: a seção de cada motor (revisão de amostra por motor)', () =>
     })
     expect(pro.blocks).toEqual([])
     expect(pro.content).toContain('"mp"')
-    expect(pro.content).toContain('Um projeto Pro ainda não abre sala')
+    expect(pro.content).toContain('As quatro telas e a sala abrem o jogo Pro')
+    expect(pro.content).not.toContain('ainda não abre sala')
     expect(pro.content).not.toContain('Ordem para aprender')
+    const world = getMultiplayerKnowledge({
+      engineId: 'world-3d',
+      language: 'javascript',
+      capabilities: { kind: 'pro' },
+    })
+    expect(world.content).toContain('O Mundo 3D do Pro ainda não abre sala')
     const python = getMultiplayerKnowledge({
       engineId: 'python-turtle',
       language: 'python',
