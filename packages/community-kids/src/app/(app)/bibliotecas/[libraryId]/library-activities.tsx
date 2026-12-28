@@ -20,6 +20,8 @@ import {
   type MapaInicial,
 } from '@/components/kids/bibliotecas/documento-inicial'
 import type { DesenhoDaEtapa } from '@/components/kids/bibliotecas/etapa-com-mapa'
+import { deLaboratorio } from '@/components/kids/bibliotecas/etapa-com-mapa'
+import { Laboratorios } from '@/components/kids/bibliotecas/laboratorios'
 import type { PropsDoMapaDasBibliotecas } from '@/components/kids/bibliotecas/mapa-das-bibliotecas'
 import { MapaDasMissoes } from '@/components/kids/bibliotecas/mapa-das-missoes'
 import { carregarMapaComputacao, prepararMapa } from '@/components/kids/bibliotecas/preparar-mapa'
@@ -137,7 +139,16 @@ export function LibraryActivities({
     load,
     activityKey,
   )
-  const items = catalog.page?.items
+  const all = catalog.page?.items
+  const items = useMemo(() => all?.filter((x) => !deLaboratorio(x)), [all])
+  const labs =
+    all?.filter(deLaboratorio).map((a) => ({
+      title: a.title.slice('Laboratório · '.length),
+      href: enderecoDaAtividade(libraryId, a, origem),
+    })) ?? []
+  const map = (node: ReactNode) => (
+    <Laboratorios.Provider value={labs}>{node}</Laboratorios.Provider>
+  )
   // Os mapas especializados só abrem quando o catálogo completo corresponde ao roteiro.
   const trilha = useMemo(() => (items ? faiscaTrilhaDaBiblioteca(items) : null), [items])
   const computacao = useMemo(() => (items ? ordemDosJogos(items) : null), [items])
@@ -152,12 +163,16 @@ export function LibraryActivities({
   }, [finance, items?.length, catalog.page?.hasMore])
   // Mapas maiores que uma página precisam do catálogo completo.
   const pending =
-    (!!finance || !!vila || construtor || !!trilha) && catalog.page?.hasMore && !catalog.error
+    (!!finance || !!vila || construtor || !!trilha || !!labs.length || !!computacao) &&
+    catalog.page?.hasMore &&
+    !catalog.error
   useEffect(() => {
     if (pending && !catalog.loading) void catalog.more()
   }, [pending, catalog])
   if (computacao && !catalog.page?.hasMore)
-    return <MapaComputacao {...daBiblioteca} items={computacao} subject={subjectKey} jogo={jogo} />
+    return map(
+      <MapaComputacao {...daBiblioteca} items={computacao} subject={subjectKey} jogo={jogo} />,
+    )
   if (pending) return <EsperaDaFaixa ferramenta="mapa" />
   if (
     finance &&
@@ -166,7 +181,7 @@ export function LibraryActivities({
     items.length === financeSize(finance) &&
     new Set(items.map((i) => i.title)).size === items.length
   )
-    return (
+    return map(
       <Suspense fallback={<EsperaDaFaixa ferramenta="mapa" />}>
         <MapaDasFinancas
           key={subjectKey + libraryId}
@@ -177,17 +192,17 @@ export function LibraryActivities({
           jogo={jogo}
           origin={origem}
         />
-      </Suspense>
+      </Suspense>,
     )
   if (items && !catalog.page?.hasMore && isConstructorLibrary(items))
-    return (
+    return map(
       <ConstructorMap
         {...daBiblioteca}
         subject={subjectKey}
         items={items}
         jogo={jogo}
         origin={origem}
-      />
+      />,
     )
   if (
     vila &&

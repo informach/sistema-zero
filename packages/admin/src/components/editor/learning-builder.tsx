@@ -1,5 +1,6 @@
 'use client'
 
+import { simConfig, simLogica, simSolution } from '@sistemazero/core/activity-games/simulador'
 import {
   blockCheckpoint,
   evaluateLearning,
@@ -36,7 +37,7 @@ import { Input } from '@sistemazero/ui/input'
 import { Field } from '@sistemazero/ui/label'
 import { Select } from '@sistemazero/ui/select'
 import { Textarea } from '@sistemazero/ui/textarea'
-import { useId, useRef, useState } from 'react'
+import { lazy, Suspense, useId, useRef, useState } from 'react'
 
 export { EMPTY_LEARNING, newLearningActivity } from '../../lib/learning-form-defaults'
 
@@ -384,12 +385,18 @@ export function LearningBuilder({
         // O jogo da Faísca vem do manifesto do curso (seção "Faça você"): cada momento é uma rodada
         // do motor das bibliotecas, com a solução. Para mudar, atualize o manifesto da aula.
         <div className="space-y-2 rounded-xl bg-muted/40 p-4 text-sm">
-          <p className="font-semibold">Jogo da Faísca · {a.momentos.length} momentos</p>
+          <p className="font-semibold">Atividade interativa · {a.momentos.length} momentos</p>
           <ol className="list-decimal space-y-1 pl-5">
             {a.momentos.map((momento) => (
               <li key={momento.key}>
                 <strong>{momento.title}</strong> ({momento.interaction.config.mechanic}):{' '}
                 {momento.interaction.prompt}
+                {momento.interaction.config.mechanic === 'simulador' && (
+                  <Ensaio
+                    config={momento.interaction.config}
+                    solution={momento.interaction.solution}
+                  />
+                )}
               </li>
             ))}
           </ol>
@@ -883,6 +890,32 @@ export function LearningBuilder({
             </div>
           </LessonPreviewProvider>
         </LessonCopyProvider>
+      )}
+    </div>
+  )
+}
+const Mesa = lazy(() => import('@sistemazero/member-shell/components/simulador'))
+function Ensaio({ config, solution }: { config: unknown; solution: unknown }) {
+  const [open, set] = useState(false)
+  const c = simConfig.parse(config),
+    s = simSolution.parse(solution)
+  const [p, play] = useState(() => simLogica.initialPlay(c))
+  const error = simLogica.configIssue?.(c)?.[1] ?? simLogica.solutionIssue?.(c, s)
+  if (error) return <p role="alert">{error}</p>
+  const feedback = simLogica.evaluate(c, s, p, { kind: 'faisca_game', play: p })
+  return (
+    <div>
+      <button type="button" className="underline" onClick={() => set(!open)}>
+        {open ? 'Fechar' : 'Testar missão'}
+      </button>
+      {open && (
+        <Suspense fallback="Abrindo…">
+          <Mesa config={c} play={p} onPlay={play} disabled={false} />
+          <p>{feedback.feedback}</p>
+          <button type="button" onClick={() => play(simLogica.initialPlay(c))}>
+            Reiniciar prévia
+          </button>
+        </Suspense>
       )}
     </div>
   )

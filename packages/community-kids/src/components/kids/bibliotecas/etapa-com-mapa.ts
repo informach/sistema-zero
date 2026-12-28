@@ -43,9 +43,11 @@ export function desenhoDasMissoes(paradas: readonly FaiscaParada[]) {
 }
 
 /** Identificar só a ilustração. A abertura ainda depende da consulta atual ao acervo e à licença. */
+export const deLaboratorio = ({ title }: { title: string }) => title.startsWith('Laboratório · ')
 export function mapaDaEtapa(
   atividades: readonly Atividade[],
 ): { adiantarAcesso: boolean; desenho: DesenhoDaEtapa } | null {
+  atividades = atividades.filter((a) => !deLaboratorio(a))
   const computacao = mapaDeComputacao(atividades)
   if (computacao)
     return {

@@ -1,0 +1,621 @@
+import type { VirtualFile } from '@sistemazero/core/activity-games/simulador'
+import {
+  ArrowLeft,
+  ArrowRight,
+  ClipboardPaste,
+  Cloud,
+  Copy,
+  Download,
+  File,
+  Folder,
+  Home,
+  Plus,
+  Save,
+  Scissors,
+  Search,
+  Star,
+  Trash2,
+} from 'lucide-react'
+import { useState } from 'react'
+import type { App, Tela } from './index'
+
+export function Arquivos({ trash, s, act, read, notice }: Tela & { trash: boolean }) {
+  const [dir, go] = useState(trash ? 'lixo' : 'pc'),
+    [ids, pick] = useState<string[]>([]),
+    [name, type] = useState(''),
+    [mode, modeSet] = useState(''),
+    [show, view] = useState(''),
+    [multi, choose] = useState(false)
+  const folder = s.files.find((f) => f.id === dir),
+    list = s.files.filter((f) => f.folder === dir)
+  const one = list.find((f) => f.id === ids[0]),
+    loaded = list.find((f) => f.id === show)
+  function change(k: string) {
+    if (k === 'nuvem' && s.values.net === 'off') {
+      notice('A nuvem precisa de internet.')
+      return
+    }
+    go(k)
+    pick([])
+    view('')
+    modeSet('')
+  }
+  function enter(f?: VirtualFile) {
+    if (!f) return
+    if (trash) {
+      act('restaurar', f.id, 'Arquivo restaurado.')
+      pick([])
+      return
+    }
+    if (f.kind === 'pasta') change(f.id)
+    else if (act('abrir', f.id, `Você abriu ${f.name}`)) {
+      view(f.id)
+      read(f)
+    }
+  }
+  function action(a: string) {
+    if (a === 'colar') {
+      if (act(a, dir, 'Colado nesta pasta.')) pick([])
+    } else if (a === 'nova' || (a === 'renomear' && one)) {
+      modeSet(a)
+      type(a === 'nova' ? '' : one!.name)
+    } else if (one) {
+      if (a === 'excluir') act(a, one.id, 'Enviado à Lixeira.')
+      else
+        act(
+          a,
+          ids.join(','),
+          a === 'copiar'
+            ? 'Cópia pronta. Abra o destino e cole.'
+            : 'Abra o destino e cole para mover.',
+        )
+    }
+  }
+  return (
+    <div
+      tabIndex={-1}
+      onKeyDown={(e) => {
+        if (trash || e.target instanceof HTMLInputElement) return
+        const a =
+          ({ c: 'copiar', v: 'colar', x: 'recortar' } as Record<string, string>)[
+            e.ctrlKey ? e.key : ''
+          ] ?? (e.key === 'Delete' ? 'excluir' : e.key === 'F2' ? 'renomear' : '')
+        if (a) {
+          e.preventDefault()
+          action(a)
+        }
+      }}
+      onContextMenu={(e) => {
+        e.preventDefault()
+        notice('Use os botões na barra de Arquivos ou Ctrl+C, Ctrl+X e Ctrl+V.')
+      }}
+    >
+      {!trash && (
+        <>
+          <div className="sv-row">
+            <button type="button" onClick={() => change(folder?.folder ?? 'pc')}>
+              <ArrowLeft />
+              Voltar
+            </button>
+            <button type="button" onClick={() => change('pc')}>
+              <Home />
+              Este PC
+            </button>
+            <button type="button" onClick={() => change('nuvem')}>
+              <Cloud />
+              Nuvem
+            </button>
+            <strong>{folder?.name ?? (dir === 'pc' ? 'Este PC' : 'Nuvem')}</strong>
+          </div>
+          <div className="sv-row">
+            <button type="button" onClick={() => action('nova')}>
+              <Plus />
+              Pasta
+            </button>
+            <button type="button" disabled={!one} onClick={() => action('copiar')}>
+              <Copy />
+              Copiar
+            </button>
+            <button type="button" disabled={!one} onClick={() => action('recortar')}>
+              <Scissors />
+              Recortar
+            </button>
+            <button type="button" disabled={!s.clip.length} onClick={() => action('colar')}>
+              <ClipboardPaste />
+              Colar
+            </button>
+            <button type="button" disabled={!one} onClick={() => action('renomear')}>
+              Renomear
+            </button>
+            <button type="button" disabled={!one} onClick={() => action('excluir')}>
+              <Trash2 />
+              Excluir
+            </button>
+            <button
+              type="button"
+              aria-pressed={multi}
+              onClick={() => {
+                choose(!multi)
+                pick([])
+              }}
+            >
+              Vários
+            </button>
+          </div>
+        </>
+      )}
+      {mode && (
+        <div className="sv-row">
+          <input
+            aria-label="Nome"
+            placeholder="Digite o nome"
+            value={name}
+            maxLength={48}
+            onChange={(e) => type(e.target.value)}
+          />
+          <button
+            type="button"
+            onClick={() => {
+              if (act(`${mode}:${mode === 'nova' ? dir : one?.id}`, name, 'Nome salvo.'))
+                modeSet('')
+            }}
+          >
+            Confirmar
+          </button>
+          <button type="button" onClick={() => modeSet('')}>
+            Cancelar
+          </button>
+        </div>
+      )}
+      <div className="sv-row">
+        {list.map((f) => (
+          <button
+            type="button"
+            key={f.id}
+            aria-pressed={ids.includes(f.id)}
+            onDoubleClick={() => enter(f)}
+            onClick={(e) => {
+              view('')
+              modeSet('')
+              pick(
+                multi || e.ctrlKey
+                  ? ids.includes(f.id)
+                    ? ids.filter((x) => x !== f.id)
+                    : [...ids, f.id]
+                  : [f.id],
+              )
+            }}
+          >
+            {f.kind === 'pasta' ? <Folder fill="var(--kz-amarelo,#fc3)" /> : <File />}
+            {f.name}
+          </button>
+        ))}
+        {!list.length && 'Pasta vazia.'}
+      </div>
+      {one && (
+        <div className="sv-row">
+          <button type="button" onClick={() => enter(one)}>
+            {trash ? 'Restaurar' : 'Abrir'} {one.name}
+          </button>
+          {!trash && one.kind !== 'pasta' && (
+            <label>
+              Compartilhar{' '}
+              <select
+                value={s.values.acesso ?? 'Só eu'}
+                onChange={(e) => act('acesso', e.target.value)}
+              >
+                <option>Só eu</option>
+                <option>Leitura</option>
+                <option>Edição</option>
+              </select>
+            </label>
+          )}
+        </div>
+      )}
+      {loaded && (
+        <div className="sv-note">
+          {['imagem', 'projeto'].includes(loaded.kind) && /^[0-3]{64}$/.test(loaded.body) ? (
+            <Pixels body={loaded.body} />
+          ) : (
+            loaded.body
+          )}
+        </div>
+      )}
+    </div>
+  )
+}
+type Tab = { q: string; history: string[]; at: number }
+const empty: Tab = { q: '', history: [''], at: 0 }
+export function Navegador({ s, c, act }: Tela) {
+  const [tabs, set] = useState<Tab[]>([empty]),
+    [i, select] = useState(0),
+    [stars, mark] = useState<string[]>([])
+  const tab = tabs[i]!,
+    v = s.values
+  const page = c.pages.find((p) => p.id === tab.history[tab.at])
+  function update(t: Partial<Tab>) {
+    set(tabs.map((a, n) => (n === i ? { ...a, ...t } : a)))
+  }
+  function navigate(id: string, q: string) {
+    if (!act('busca', q)) return
+    update({ history: [...tab.history.slice(0, tab.at + 1), id], at: tab.at + 1, q })
+  }
+  function visit(id: string) {
+    if (act('pagina', id))
+      update({ history: [...tab.history.slice(0, tab.at + 1), id], at: tab.at + 1 })
+  }
+  if (v.net === 'off') return <p>Sem internet. Abra Ajustes para conectar.</p>
+  return (
+    <div>
+      <div className="sv-row">
+        {tabs.map((a, n) => (
+          <button
+            type="button"
+            key={String(n + 1)}
+            aria-pressed={n === i}
+            onClick={() => {
+              if (a.q !== v.busca) act('busca', a.q)
+              select(n)
+            }}
+          >
+            Aba {n + 1}
+          </button>
+        ))}
+        <button
+          type="button"
+          disabled={tabs.length >= 4}
+          onClick={() => {
+            set([...tabs, empty])
+            select(tabs.length)
+            act('busca', '')
+          }}
+        >
+          <Plus />
+          Aba
+        </button>
+        Busca simulada
+      </div>
+      <div className="sv-row">
+        <button
+          type="button"
+          aria-label="Voltar"
+          disabled={!tab.at}
+          onClick={() => update({ at: tab.at - 1 })}
+        >
+          <ArrowLeft />
+        </button>
+        <button
+          type="button"
+          aria-label="Avançar"
+          disabled={tab.at === tab.history.length - 1}
+          onClick={() => update({ at: tab.at + 1 })}
+        >
+          <ArrowRight />
+        </button>
+        <input
+          aria-label="Pesquisar"
+          placeholder="O que você procura?"
+          value={tab.q}
+          maxLength={80}
+          onChange={(e) => update({ q: e.target.value })}
+          onKeyDown={(e) => {
+            if (e.key === 'Enter') {
+              e.preventDefault()
+              navigate('', tab.q)
+            }
+          }}
+        />
+        <button type="button" onClick={() => navigate('', tab.q)}>
+          <Search />
+          Buscar
+        </button>
+      </div>
+      {page ? (
+        <article>
+          <strong>{page.title}</strong>
+          <p>
+            {page.author} · {page.date} {page.ad ? ' · Publicidade' : ''}
+          </p>
+          <p>{page.body}</p>
+          <div className="sv-row">
+            <button
+              type="button"
+              aria-pressed={v.citar?.split(',').includes(page.id) ?? false}
+              onClick={() => act('citar', page.id, 'Guarde até duas fontes para comparar.')}
+            >
+              Citar fonte
+            </button>
+            <button
+              type="button"
+              aria-pressed={stars.includes(page.id)}
+              onClick={() =>
+                mark(
+                  stars.includes(page.id)
+                    ? stars.filter((k) => k !== page.id)
+                    : [...stars, page.id],
+                )
+              }
+            >
+              <Star />
+              Favorito
+            </button>
+            <button type="button" onClick={() => act('baixar', page.id, 'Salvo em Este PC.')}>
+              <Download />
+              Baixar
+            </button>
+          </div>
+        </article>
+      ) : (
+        <div>
+          {s.results.map((id) => {
+            const p = c.pages.find((x) => x.id === id)!
+            return (
+              <button type="button" key={id} className="sv-result" onClick={() => visit(id)}>
+                {p.title} · {p.date} · {p.ad ? 'Anúncio' : p.author}
+              </button>
+            )
+          })}
+          {v.busca && !s.results.length && 'Tente outra palavra do assunto.'}
+        </div>
+      )}
+      {s.seen.length > 0 && (
+        <details>
+          <summary>Histórico e favoritos</summary>
+          {s.seen.map((id) => (
+            <button
+              type="button"
+              key={id}
+              onClick={() => update({ history: [...tab.history, id], at: tab.history.length })}
+            >
+              {stars.includes(id) && <Star />}
+              {c.pages.find((p) => p.id === id)?.title}
+            </button>
+          ))}
+        </details>
+      )}
+      {c.pages
+        .filter((p) => v.citar?.split(',').includes(p.id))
+        .map((p) => (
+          <div key={p.id} className="sv-note">
+            ✓ {p.author} · {p.date} · {p.body}
+          </div>
+        ))}
+    </div>
+  )
+}
+function Pixels({ body, paint }: { body: string; paint?: (i: number) => void }) {
+  return (
+    <div className="sv-pixels">
+      {[...body].map((a, i) => (
+        <button
+          type="button"
+          key={String(i + 1)}
+          aria-label={`Ponto ${i + 1}`}
+          disabled={!paint}
+          onClick={() => paint?.(i)}
+          style={{
+            background: [
+              'white',
+              'var(--kz-verde,#148568)',
+              'var(--kz-azul,#3363df)',
+              'var(--kz-amarelo,#ffc42b)',
+            ][Number(a)],
+          }}
+        />
+      ))}
+    </div>
+  )
+}
+function Conta() {
+  const [a, set] = useState(''),
+    [op, oper] = useState(''),
+    [b, second] = useState('')
+  function press(k: string) {
+    if (k === 'C') {
+      set('')
+      oper('')
+      second('')
+      return
+    }
+    if (/[0-9,]/.test(k)) {
+      const t = op ? b : a
+      if (t.length < 10 && !(k === ',' && t.includes(','))) (op ? second : set)(t + k)
+      return
+    }
+    if (!op || !b) {
+      if (k !== '=') oper(k)
+      return
+    }
+    const x = Number(a.replace(',', '.')),
+      y = Number(b.replace(',', '.'))
+    const r = op === '+' ? x + y : op === '−' ? x - y : op === '×' ? x * y : x / y
+    set(Number.isFinite(r) ? String(+r.toFixed(6)).replace('.', ',') : 'Erro')
+    second('')
+    oper(k === '=' ? '' : k)
+  }
+  return (
+    <div className="sv-calc">
+      <output>
+        {a || 0} {op} {b}
+      </output>
+      {[...'789÷456×123−0,=+C'].map((k) => (
+        <button type="button" key={k} onClick={() => press(k)}>
+          {k}
+        </button>
+      ))}
+    </div>
+  )
+}
+export function Editor({ app, s, act, file }: Tela & { app: App; file?: VirtualFile }) {
+  const kind = app === 'Texto' ? 'texto' : app === 'Slides' ? 'slides' : 'projeto',
+    f = file?.kind === kind ? file : undefined
+  const [body, set] = useState(
+      f?.body ?? (kind === 'projeto' && app === 'Desenho' ? '0'.repeat(64) : ''),
+    ),
+    [name, type] = useState(f?.name ?? ''),
+    [color, ink] = useState('1'),
+    [slide, next] = useState(-1),
+    [bold, format] = useState(false),
+    [dest, to] = useState(f?.folder ?? 'pc')
+  const v = s.values
+  if (app === 'Calculadora') return <Conta />
+  if (app === 'Ajustes')
+    return (
+      <div className="sv-row">
+        Internet{' '}
+        {['on', 'off'].map((k) => (
+          <button
+            type="button"
+            key={k}
+            aria-pressed={(v.net ?? 'on') === k}
+            onClick={() => act('net', k)}
+          >
+            {k === 'on' ? 'Ligada' : 'Desligada'}
+          </button>
+        ))}{' '}
+        Saída de áudio{' '}
+        {['Fones', 'Caixas'].map((k) => (
+          <button
+            type="button"
+            key={k}
+            aria-pressed={(v.saida ?? 'Fones') === k}
+            onClick={() => act('saida', k)}
+          >
+            {k}
+          </button>
+        ))}
+      </div>
+    )
+  if (app === 'Mensagens')
+    return (
+      <div>
+        Para a equipe da reserva · Simulação
+        <textarea
+          value={body}
+          placeholder="Escreva só sobre a missão"
+          maxLength={140}
+          onChange={(e) => set(e.target.value)}
+        />
+        <div className="sv-row">
+          <select
+            aria-label="Anexar"
+            value={v.anexo ?? ''}
+            onChange={(e) => act('anexo', e.target.value)}
+          >
+            <option disabled value="">
+              Anexar arquivo
+            </option>
+            {s.files
+              .filter((x) => x.folder !== 'lixo' && x.kind !== 'pasta')
+              .map((x) => (
+                <option key={x.id} value={x.id}>
+                  {x.name}
+                </option>
+              ))}
+          </select>
+          <button type="button" onClick={() => act('enviar', body, 'Mensagem de treino enviada.')}>
+            Enviar
+          </button>
+        </div>
+      </div>
+    )
+  const slides = body.split('~')
+  function save(ext: string) {
+    return act(
+      `salvar:${dest}`,
+      [ext, ext === 'imagem' ? `${name.slice(0, 40)}.png` : name, body].join('|'),
+      'Salvo em Arquivos.',
+    )
+  }
+  return (
+    <div>
+      {app === 'Desenho' ? (
+        <>
+          <div className="sv-row">
+            {['Borracha', 'Verde', 'Azul', 'Amarelo'].map((k, i) => (
+              <button
+                type="button"
+                key={k}
+                aria-pressed={String(i) === color}
+                onClick={() => ink(String(i))}
+              >
+                {k}
+              </button>
+            ))}
+          </div>
+          <Pixels body={body} paint={(i) => set(body.slice(0, i) + color + body.slice(i + 1))} />
+        </>
+      ) : app === 'Slides' ? (
+        <>
+          {slide < 0 ? (
+            [0, 1].map((i) => (
+              <input
+                aria-label={`Slide ${i + 1}`}
+                key={i}
+                maxLength={100}
+                placeholder={`Slide ${i + 1}`}
+                value={slides[i] ?? ''}
+                onChange={(e) => {
+                  slides[i] = e.target.value.replaceAll('~', '')
+                  set(slides.join('~'))
+                }}
+              />
+            ))
+          ) : (
+            <h2>{slides[slide]}</h2>
+          )}
+          <button
+            type="button"
+            onClick={() => {
+              if (slide >= 0 || act('apresentar', 'sim')) next(slide === 1 ? -1 : slide + 1)
+            }}
+          >
+            {slide < 0 ? 'Apresentar após salvar' : slide ? 'Voltar' : 'Próximo'}
+          </button>
+        </>
+      ) : (
+        <>
+          <button type="button" aria-pressed={bold} onClick={() => format(!bold)}>
+            Negrito
+          </button>
+          <textarea
+            style={{ fontWeight: bold ? 900 : 400 }}
+            aria-label="Texto"
+            value={body}
+            maxLength={320}
+            onChange={(e) => set(e.target.value)}
+          />
+        </>
+      )}
+      <div className="sv-row">
+        <input
+          maxLength={48}
+          aria-label="Nome do arquivo"
+          placeholder="Nome do arquivo"
+          value={name}
+          onChange={(e) => type(e.target.value)}
+        />
+        <select aria-label="Salvar em" value={dest} onChange={(e) => to(e.target.value)}>
+          <option value="pc">Este PC</option>
+          <option value="nuvem">Nuvem</option>
+          {s.files
+            .filter((x) => x.kind === 'pasta' && x.folder === 'pc')
+            .map((x) => (
+              <option key={x.id} value={x.id}>
+                {x.name}
+              </option>
+            ))}
+        </select>
+        <button type="button" onClick={() => save(kind)}>
+          <Save />
+          Salvar
+        </button>
+        {app === 'Desenho' && (
+          <button type="button" onClick={() => save('imagem')}>
+            Exportar imagem
+          </button>
+        )}
+      </div>
+    </div>
+  )
+}

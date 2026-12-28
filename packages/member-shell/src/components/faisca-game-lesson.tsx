@@ -66,6 +66,7 @@ function estadoDo(
         config.mechanic === 'aula_vs_computacao' ||
         config.mechanic === 'aula_aq_computacao' ||
         config.mechanic === 'aula_iv_computacao' ||
+        config.mechanic === 'simulador' ||
         config.mechanic === 'aula_ct_computacao' ||
         config.mechanic === 'aula_financas' ||
         config.mechanic === 'aula_exp_financas' ||
