@@ -171,6 +171,36 @@ async function acaoDaAgenda(page) {
     await page.setViewportSize(antes)
   }
 }
+async function conferirPreparacao(page) {
+  await menuDaOficina(page)
+  await page.evaluate(() => document.fonts.ready)
+  const porta = page.locator('[data-live-preparar]')
+  const entrar = porta.getByRole('button', { name: 'Entrar na oficina' })
+  assert.equal(await page.locator('.kids-aula').count(), 1, 'margens da aula duplicadas')
+  if (page.viewportSize().width === 1440) {
+    const camera = porta.locator('div:has(> video)')
+    assert.equal((await camera.boundingBox()).height, 420)
+    const faixa = await page.locator('html').getAttribute('data-band')
+    const indice = FAIXAS.indexOf(faixa)
+    assert.ok(indice >= 0)
+    // Da segunda faixa em diante há pranchas de preparação em 1440 px.
+    if (indice > 0) {
+      const { x, y, width, height } = await entrar.boundingBox()
+      const medidas = [
+        [1099, 572, 293, 70],
+        [1137, 581, 259, 62],
+        [1164, 570, 236, 58],
+        [1180, 562, 220, 52],
+        [1182, 556, 220, 52],
+        [1184, 550, 220, 52],
+      ]
+      assert.deepEqual([x, y, width, height].map(Math.round), medidas[indice - 1])
+    }
+  }
+  await entrar.click({ trial: true })
+  await page.evaluate(() => window.scrollTo({ top: 0, behavior: 'instant' }))
+}
+
 // O encontro da prancha é amanhã na Faísca e está abrindo nas outras seis faixas.
 async function conferirDestaque(page) {
   await esperar('Vamos fazer um robô')(page)
@@ -234,7 +264,12 @@ const ROTEIRO = [
   ['sala', 'marcada', 'OficinaMarcada', esperar('Para o dia chegar tranquilo')],
   ['sala', 'presencial', 'OficinaPresencial', esperar('Encontro presencial')],
   ['sala', 'recepcao', 'OficinaRecepcao', esperar('Entrar na oficina')],
-  ['sala', 'aberta', 'OficinaPreparar', depois(esperar('Tudo pronto para entrar?'), menuDaOficina)],
+  [
+    'sala',
+    'aberta',
+    'OficinaPreparar',
+    depois(esperar('Tudo pronto para entrar?'), conferirPreparacao),
+  ],
   ['sala', 'aberta', 'OficinaAoVivo', depois(entrar, girarNaChamada)],
   ['sala', 'video', 'OficinaDemonstracao', depois(entrar, videosNoLugar)],
   [

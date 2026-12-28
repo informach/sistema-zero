@@ -69,7 +69,7 @@ export function PrepararOficina({
     room.cohort.timeZone,
   )
   return (
-    <div data-live-preparar className="mx-auto flex w-full max-w-261 flex-col gap-(--fx-vao)">
+    <div data-live-preparar className="mx-auto flex w-full max-w-310 flex-col gap-(--fx-vao)">
       <Alto
         titulo={TITULO}
         frase={`${room.session.title}, ${minuscula(quando)}`}
@@ -86,7 +86,7 @@ export function PrepararOficina({
         </Lembrete>
       ) : null}
       {erro ? <AvisoDeFalha>{erro}</AvisoDeFalha> : null}
-      <div className="grid items-start gap-(--fx-vao) lg:grid-cols-[minmax(0,1.1fr)_minmax(0,1fr)]">
+      <div className="grid gap-(--fx-vao) lg:grid-cols-[minmax(0,1.1fr)_minmax(0,1fr)]">
         <QuadroDaCamera teste={teste} />
         <section aria-label="Testar o computador">
           <TestarOComputador teste={teste} />

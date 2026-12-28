@@ -126,19 +126,17 @@ const TELAS: Record<string, () => ReactNode> = {
     </KidsBand>
   ),
   sala: () => (
-    <div className="kids-aula pt-6 pb-40 md:pt-8 md:pb-32">
-      <LiveRoomClient
-        sessionId="missao"
-        initialRoom={sala(cenaDaSala)}
-        initialLesson={AULA}
-        viewerId={CRIANCA}
-        viewerWatermark={null}
-        lessonDraftsEnabled={false}
-        helpRequests
-        voiceInput={false}
-        faixa={faixa}
-      />
-    </div>
+    <LiveRoomClient
+      sessionId="missao"
+      initialRoom={sala(cenaDaSala)}
+      initialLesson={AULA}
+      viewerId={CRIANCA}
+      viewerWatermark={null}
+      lessonDraftsEnabled={false}
+      helpRequests
+      voiceInput={false}
+      faixa={faixa}
+    />
   ),
 }
 const montar = TELAS[tela]
