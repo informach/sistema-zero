@@ -21,15 +21,10 @@ type Peca = {
   mover?: Ponto[]
 }
 type Gesto = { ator: string; pose: string; em: number }
-const parte = (n: number): { pecas: Peca[]; gestos: Gesto[] } =>
+const parte = (
+  n: number,
+): { pecas: Peca[]; gestos: Gesto[]; som: { efeitos: { em: number; efeito: string }[] } } =>
   ler(`art/aulas/receitas/${curso}/${curso}-a05-p0${n}.json`)
-const [left, top, escala] = medidas.cena!
-medidas[slug + '-luz'] = [
-  left + ((1.5 * 1180) / 6 - 55) * escala,
-  top + (1.5 * 150 - 54) * escala,
-  110 * escala,
-  110 * escala,
-]
 const grupo = (quem: string, evento: string, efeito: string) => [
   'personagem-' + quem,
   'escolhida-quando',
@@ -41,7 +36,72 @@ const apaga = [...grupo('lampada', 'um-0', 'um-1'), 'campo-luz', 'item-luz-1', '
 const testa = ['botao-rodar', 'luz']
 const acende = [...grupo('lampada', 'dois-2', 'dois-3'), ...testa]
 const reage = grupo('passaro', 'tres-4', 'tres-5')
+for (const [sufixo, [x, y, k]] of [
+  ['', medidas.cena!],
+  ['-teste', medidas['cena-palco-teste']!],
+] as const) {
+  for (const [nome, i, j] of [
+    ['luz', 1, 1],
+    ['foguete', 4, 3],
+  ] as const)
+    medidas[slug + '-' + nome + sufixo] = [
+      x + (((i + 0.5) * 1180) / 6 - 55) * k,
+      y + ((j + 0.5) * 150 - 54) * k,
+      110 * k,
+      110 * k,
+    ]
+}
+medidas[slug + '-rolar'] = [610, 690, 56, 60]
+medidas[slug + '-borda'] = [180, 179, 96, 74]
+const decide = [
+  'personagem-foguete',
+  'escolhida-quando',
+  'pega-quatro-6',
+  'escolhida-repetir-e-decidir',
+  'pega-quatro-7',
+  'escolhida-mover',
+  'pega-quatro-8',
+  'campo-seta',
+  'item-seta-2',
+  'campo-casas',
+  'item-casas-2',
+  'botao-rodar',
+  'luz',
+  'foguete',
+]
+const repete = [
+  'personagem-passaro',
+  'escolhida-quando',
+  'pega-cinco-9',
+  'escolhida-repetir-e-decidir',
+  'pega-cinco-10',
+  'escolhida-mover',
+  'pega-cinco-11',
+  'botao-rodar',
+  'luz-teste',
+]
+const mude = ['campo-altura', 'item-altura-1', 'botao-rodar', 'luz-teste', 'foguete-teste']
 const toques: Record<number, string[]> = {
+  5: ['luz', ...decide, ...decide, 'botao-verificar'],
+  6: [...repete, ...repete, 'botao-verificar'],
+  7: [
+    ...mude,
+    'rolar',
+    'borda',
+    'escolhida-repetir-e-decidir',
+    'pega-extra-12',
+    'campo-cond',
+    'item-cond-1',
+    'escolhida-som',
+    'pega-extra-13',
+    'botao-rodar',
+    'foguete-teste',
+    'luz-teste',
+    'foguete-teste',
+    ...mude,
+    'botao-enviar',
+    'botao-confirmar',
+  ],
   2: [...apaga, ...apaga, 'botao-verificar'],
   3: [...testa, ...acende, ...acende, 'botao-verificar'],
   4: [...testa, ...reage, ...testa, ...reage, 'campo-cara', ...testa, 'botao-verificar'],
@@ -56,6 +116,24 @@ describe('Decola, foguete! • o que se vê no palco', () => {
       expect(noites).toHaveLength(n === 2 ? 2 : 3)
       for (const s of sorrisos) expect(noites.some((p) => p.ate === s.de)).toBe(true)
     }
+  })
+  test('o foguete sobe três casas antes da mudança e duas depois. No escuro, só avisa', () => {
+    const { pecas, som } = parte(7)
+    const voos = pecas
+      .filter((p) => p.arte.endsWith('ator-foguete'))
+      .flatMap((p) =>
+        (p.mover ?? [])
+          .filter((v) => v.y < p.y)
+          .map((v) => Math.round((p.y - v.y) / (150 * p.escala))),
+      )
+    expect(voos).toEqual([1, 2, 3, 1, 2, 1, 2, 1, 2])
+    const palmas = som.efeitos.filter((e) => e.efeito === 'palma-do-jogo')
+    expect(palmas).toHaveLength(1)
+    expect(
+      pecas.some(
+        (p) => p.arte.endsWith('decola-sombra') && p.de < palmas[0]!.em && p.ate! > palmas[0]!.em,
+      ),
+    ).toBe(true)
   })
   for (const [n, lista] of Object.entries(toques))
     test(`parte ${n} • cada toque acerta o personagem, o bloco ou o botão indicado`, () => {

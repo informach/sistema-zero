@@ -108,19 +108,19 @@ const CURSOS = {
         { quem: 'foguete' },
         { gaveta: 'Quando', bloco: 'sz_frame_cv_tocar', nome: 'quatro-6', foto: 'Quando-foguete' },
         { gaveta: 'Repetir e decidir', bloco: 'sz_cv_se', nome: 'quatro-7' },
-        { gaveta: 'Mover', bloco: 'sz_cv_andar', nome: 'quatro-8' },
+        { gaveta: 'Mover', bloco: 'sz_cv_andar', nome: 'quatro-8', medirPai: 'sz_cv_se' },
         { menu: 'seta', bloco: 'sz_cv_andar', escolhe: 2, nome: 'cima-8' },
         { menu: 'casas', bloco: 'sz_cv_andar', campo: 1, escolhe: 2, nome: 'tres-8' },
         { quem: 'pássaro' },
         { gaveta: 'Quando', bloco: 'sz_frame_cv_comecar', nome: 'cinco-9' },
         { gaveta: 'Repetir e decidir', bloco: 'sz_cv_repetir_ate', nome: 'cinco-10' },
-        { gaveta: 'Mover', bloco: 'sz_cv_pular', nome: 'cinco-11' },
+        { gaveta: 'Mover', bloco: 'sz_cv_pular', nome: 'cinco-11', medirPai: 'sz_cv_repetir_ate' },
         { reabrir: 'do-seu-jeito', etapa: 5, subir: [530, 280] },
         { menu: 'altura', bloco: 'sz_cv_andar', campo: 1, escolhe: 1, nome: 'dois-8' },
         { selecionar: true, bloco: 'sz_cv_se' },
         { gaveta: 'Repetir e decidir', bloco: 'sz_cv_se', nome: 'extra-12' },
         { menu: 'cond', bloco: 'sz_cv_se', escolhe: 1, nome: 'escuro-12' },
-        { gaveta: 'Som', bloco: 'sz_cv_som', nome: 'extra-13' },
+        { gaveta: 'Som', bloco: 'sz_cv_som', nome: 'extra-13', medirPai: 'sz_cv_se' },
       ],
     },
   },
@@ -624,6 +624,11 @@ async function porToques(curso, { parte, passos }) {
       await p.screenshot({ path: `${saida}.png` })
       const fim = await lugar(naMesa.last().locator('.blocklyPath').first())
       if (Math.abs(fim.y - fy + 34) > 4) throw Error(`Confira o encaixe de ${passo.nome}`)
+    }
+    if (passo.medirPai) {
+      // A cavidade do Se ou Repetir até cresce quando recebe o comando.
+      const pai = p.locator(`${MESA} g.${passo.medirPai}:not(.blocklyFlyout *)`).last()
+      pecas[`bloco-pai-${passo.nome}`] = await soEle(p, pai)
     }
     if (passo.medir) {
       const volta = p.locator(`${MESA} g.sz_cv_repetir:not(.blocklyFlyout *)`).first()

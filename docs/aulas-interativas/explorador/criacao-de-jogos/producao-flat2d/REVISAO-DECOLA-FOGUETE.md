@@ -16,13 +16,19 @@ A frase “Abra a gaveta roxa, a da carinha” tem uma tomada própria na segund
 
 O vídeo tem 10.356 quadros a 30 fps e 136 legendas. As separações duram 3,14, 3,18 e 3,19 segundos. Volume integrado de −18,3 LUFS e pico de −2,6 dBTP. Conferidos os quatro projetos EdiSVG após extração do pacote, a articulação do Zappy e o áudio do MP4.
 
+## Aula 2
+
+A Helena recupera a regra do clube e mostra o espaço dentro do Se. Na pergunta sobre o pássaro, ele continua pulando enquanto a criança pensa e para quando a lâmpada acende. O Dedé propõe o pulo com a própria voz. Na última parte, compare três casas com duas. O segundo Se é opcional. Role a mesa pela área vazia, toque na borda laranja do primeiro Se e confira se o próximo entra abaixo dele. No escuro, o toque no foguete dá uma palma. Com luz, o foguete sobe. Na vez da criança, retome o projeto original de três casas e deixe o botão de envio na barra superior.
+
+Conferidos os 83 planos, a narração integral, os três EdiSVG do ZIP e a articulação do Dedé. O MP4 tem 10.538 quadros a 30 fps, 133 legendas, volume integrado de −18,3 LUFS e pico de −2,5 dBTP. Cortes em 2min14,23s e 4min03,60s, com 3,24 e 3,20 segundos de silêncio.
+
 ## Reprodução
 
 Use o [guia de produção](README.md) para capturar `decola-foguete`, extrair os SVGs e importar as vozes. Na raiz, execute em seguida
 
 ```powershell
 python -B scripts/cursos/estudio/arte_decola_foguete.py
-python -B scripts/cursos/estudio/receita_decola_foguete.py 1234
+python -B scripts/cursos/estudio/receita_decola_foguete.py 1234567
 bun test docs/aulas-interativas-tecnico/qa/decola-foguete-producao.test.ts
 ```
 
