@@ -15,6 +15,7 @@ import {
 } from 'lucide-react'
 import { useState } from 'react'
 import type { App, Tela } from './index'
+import { useGrade } from './use-grade'
 
 const fmt = (n: number) => n.toLocaleString('pt-BR', { maximumFractionDigits: 2 })
 const reais = (n: number) =>
@@ -22,6 +23,7 @@ const reais = (n: number) =>
 export function Laboratorio({ c, s, act, app }: Tela & { app: App }) {
   const [filter, set] = useState(''),
     [sort, order] = useState(false)
+  const celula = useGrade(10)
   const [scratch, setScratch] = useState(['', '', '', ''])
   const v = s.values,
     d = c.data,
@@ -265,15 +267,23 @@ export function Laboratorio({ c, s, act, app }: Tela & { app: App }) {
             <strong>
               {w} × {h}
             </strong>
-            <p>{w * h} quadradinhos dentro</p>
+            <p>
+              {w * h} {w * h === 1 ? 'quadradinho' : 'quadradinhos'} dentro
+            </p>
             <p>{2 * (w + h)} lados na volta</p>
           </div>
         </div>
-        <div className="sv-grid">
+        <div
+          className="sv-grid"
+          role="group"
+          aria-label="Canteiro. Use as setas para escolher e Enter para plantar."
+        >
           {Array.from({ length: 100 }, (_, i) => (
             <button
               type="button"
               key={String(i + 1)}
+              {...celula(i)}
+              aria-pressed={i % 10 === w - 1 && Math.floor(i / 10) === h - 1}
               data-on={i % 10 < w && Math.floor(i / 10) < h}
               aria-label={`Canteiro ${(i % 10) + 1} por ${Math.floor(i / 10) + 1}`}
               onClick={() => act('canteiro', String(i))}

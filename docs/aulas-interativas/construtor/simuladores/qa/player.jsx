@@ -1,10 +1,10 @@
 import { createFaiscaGameState } from '../../../../../packages/core/src/activity-games'
 import { createRoot } from '../../../../../packages/member-shell/node_modules/react-dom/client'
-import { FaiscaGameFields } from '../../../../../packages/member-shell/src/components/activity-library/games/faisca-game-fields'
+import { FaiscaGameStage } from '../../../../../packages/member-shell/src/components/activity-library/games/faisca-game-stage'
 
 const root = createRoot(document.getElementById('game'))
-window.show = ({ config, prompt }) => {
-  let state = createFaiscaGameState(config)
+window.show = ({ config, prompt, resume }) => {
+  let state = resume ?? createFaiscaGameState(config)
   function render() {
     window.state = state
     root.render(
@@ -12,18 +12,29 @@ window.show = ({ config, prompt }) => {
         <h3 data-mission={config.id} style={{ fontSize: 19, fontWeight: 800 }}>
           {prompt}
         </h3>
-        <FaiscaGameFields
+        <FaiscaGameStage
           key={config.id}
-          id="aula"
+          stepId="aula"
+          naAula
+          prompt={prompt}
+          hints={[config.help]}
+          hintCount={0}
+          onHint={() => {}}
+          canCheck
+          readOnly={false}
+          delayed={false}
+          onCheck={() => {}}
+          onReset={() => {
+            state = createFaiscaGameState(config)
+            render()
+          }}
           config={config}
           state={state}
           disabled={false}
-          marks={new Set()}
           onChange={(v) => {
             state = v
             render()
           }}
-          onSay={() => {}}
           onDecide={() => {}}
         />
       </>,

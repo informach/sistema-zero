@@ -209,14 +209,6 @@ export default function MesaVirtual({ config: c, play, disabled, onPlay }: Props
     },
     act: (key, value, msg = '') => {
       if (disabled) return false
-      if (key === 'canteiro' && c.model === 'geometria') {
-        const i = Number(value)
-        return change([
-          ...play.steps,
-          ['lado', String((i % 10) + 1)],
-          ['altura', String(Math.floor(i / 10) + 1)],
-        ])
-      }
       const cmd: Command = [key, String(value)]
       if (
         key === 'traco' &&

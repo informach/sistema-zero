@@ -7,20 +7,33 @@ const { data, css, js } = await json(process.stdin)
 const { chromium } = createRequire(resolve('packages/multiplayer-sim/package.json'))(
   'playwright-core',
 )
+const narrow = process.argv.includes('--estreito')
 const b = await chromium.launch({ channel: 'chrome', headless: true })
 try {
-  const pg = await b.newPage({ viewport: { width: 920, height: 910 } })
+  const pg = await b.newPage({
+    viewport: narrow ? { width: 360, height: 750 } : { width: 920, height: 910 },
+  })
   pg.setDefaultTimeout(6500)
-  pg.on('pageerror', (e) => console.error('error', e.message.slice(0, 120)))
+  const errors = []
+  pg.on('pageerror', (e) => {
+    errors.push(e.message)
+    console.error('error', e.message.slice(0, 120))
+  })
+  await pg.route('**/*', (route) => route.abort())
   await pg.setContent(
     '<main data-age-band="construtor" style="width:760px;margin:auto;padding:10px;color:#18336b"><section id="game"></section></main>',
   )
+  if (narrow)
+    await pg.locator('main').evaluate((x) => {
+      x.style.width = '100%'
+    })
   await pg.addStyleTag({ content: css })
-  await pg.addScriptTag({ content: js })
+  await pg.addScriptTag({ type: 'module', content: js })
+  await pg.waitForFunction(() => typeof window.show === 'function')
 
-  const show = async (id) => {
+  const show = async (id, resume) => {
     const { config, prompt } = data.find((a) => a.config.id === id)
-    await pg.evaluate((p) => window.show(p), { config, prompt })
+    await pg.evaluate((p) => window.show(p), { config, prompt, resume })
     await pg.locator(`[data-mission="${id}"]`).waitFor()
     await pg
       .locator('.sv-guide strong')
@@ -30,6 +43,81 @@ try {
       .waitFor()
   }
   const states = []
+  const click = (name, scope = pg) => scope.getByRole('button', { name, exact: true }).click()
+  const shortcut = (app) => click(`Ir para ${app}`)
+  const play = () => pg.evaluate(() => window.state)
+  const tip = () => pg.locator('.sv-tip').textContent()
+  const active = pg.locator('.sv-window:visible').last()
+
+  await show('ct-0-8-1')
+  await shortcut('Arquivos')
+  await click('Nuvem', active)
+  await click('Mapa de hoje', active)
+  await pg.keyboard.press('Control+c')
+  await click('Este PC', active)
+  await pg.keyboard.press('Control+v')
+  await shortcut('Ajustes')
+  await click('Desligada', active)
+  const saved = await play()
+  await click('Recomeçar')
+  await pg.waitForFunction(() => !window.state.play.steps.length)
+  assert.equal(await pg.locator('.sv-window').count(), 0)
+  await show('ct-0-8-2')
+  await shortcut('Desenho')
+  await click('Ponto 2')
+  await click('Ponto 3')
+  await click('Desfazer', pg.locator('.sv-task'))
+  assert.deepEqual((await play()).play.steps, [['traco', '011']])
+  await pg.getByRole('button', { name: 'Ponto 2', exact: true }).focus()
+  await pg.keyboard.press('ArrowDown')
+  await pg.keyboard.press('Enter')
+  assert.deepEqual((await play()).play.steps.at(-1), ['traco', '091'])
+  await pg.keyboard.press('Tab')
+  assert.equal(await pg.locator('.sv-pixels button:focus').count(), 0)
+  await show('ct-0-8-1', saved)
+  await shortcut('Arquivos')
+  await click('Mapa de hoje', active)
+  await click('Abrir Mapa de hoje', active)
+  assert.equal((await play()).play.steps.at(-1)[0], 'abrir')
+
+  await show('ct-0-10-1')
+  await shortcut('Navegador')
+  const search = pg.getByLabel('Pesquisar', { exact: true })
+  for (const word of ['pônte', 'zzzzzz']) {
+    await search.fill(word)
+    await search.press('Enter')
+  }
+  assert.equal(await pg.locator('.sv-result').count(), 0)
+  await click('Voltar', active)
+  await pg.locator('.sv-result').first().waitFor()
+  assert.equal(await search.inputValue(), 'pônte')
+  await click('Avançar', active)
+  assert.equal(await search.inputValue(), 'zzzzzz')
+
+  await show('ct-0-11-1')
+  await shortcut('Mensagens')
+  await click('Enviar', active)
+  assert.match(await pg.locator('.sv-feedback').textContent(), /recado/)
+  await pg.getByPlaceholder('Escreva só sobre a missão').fill('Olá, equipe!')
+  await click('Enviar', active)
+  assert.match(await pg.locator('.sv-feedback').textContent(), /Anexar/)
+  await show('lab-1-0-0-0')
+  await shortcut('Laboratório')
+  await click('Canteiro 4 por 3')
+  assert.match(await tip(), /largura/)
+  await pg.keyboard.press('ArrowLeft')
+  await pg.keyboard.press('ArrowUp')
+  await pg.keyboard.press('Space')
+  assert.match(await tip(), /responda/)
+  await pg.keyboard.press('Control+z')
+  assert.equal(await pg.locator('.sv-grid button[data-on="true"]').count(), 12)
+  assert.match(await tip(), /largura/)
+  await click('Canteiro 3 por 2')
+  assert.match(await tip(), /responda/)
+  await click('Responder')
+  assert.equal(await pg.locator('.sv-fields button:focus').count(), 1)
+  console.error('Atalhos, retomada, desenho, busca, recado, malha e foco conferidos.')
+
   for (const a of data) {
     const c = a.config,
       sol = a.solution
@@ -207,6 +295,7 @@ try {
     assert.deepEqual(issues, [], a.config.id)
   }
   console.error('Largura de 360 px conferida')
+  assert.deepEqual(errors, [])
   process.stdout.write(JSON.stringify(states))
 } finally {
   await b.close()

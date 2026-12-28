@@ -32,6 +32,7 @@ import {
 } from 'lucide-react'
 import { useRef, useState } from 'react'
 import type { App, Tela } from './index'
+import { useGrade } from './use-grade'
 
 export function Arquivos({ trash, s, act, read, notice }: Tela & { trash: boolean }) {
   const [popup, menu] = useState(false)
@@ -538,9 +539,12 @@ export function Navegador({ s, c, act }: Tela) {
   )
 }
 function Pixels({ body, paint }: { body: string; paint?: (i: number) => void }) {
+  const celula = useGrade(8)
   return (
     <div
       className="sv-pixels"
+      role="group"
+      aria-label={paint ? 'Desenho. Use as setas para escolher e Enter para pintar.' : 'Imagem'}
       onPointerMove={(e) => {
         if (!paint || !(e.buttons & 1)) return
         const cell = document
@@ -554,6 +558,8 @@ function Pixels({ body, paint }: { body: string; paint?: (i: number) => void }) 
           type="button"
           key={String(i + 1)}
           aria-label={`Ponto ${i + 1}`}
+          {...celula(i)}
+          aria-description={['Branco', 'Verde', 'Azul', 'Amarelo'][Number(a)]}
           disabled={!paint}
           data-pixel={i}
           onPointerDown={(e) => {
