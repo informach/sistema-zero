@@ -1,5 +1,33 @@
 # CLAUDE.md — `@sistemazero/funnel`
 
+## A sessão da conta conferida em cada etapa do pedido (MP-12, 28/12/2026)
+
+Na staging, o `subscribe-order` respondeu 503 `FAMILY_ACCOUNT_AUTHORITY_UNAVAILABLE` sem criar
+pedido: a conferência da sessão (`CurrentFamilyAccountAuthority`, `family-order/account-authority.ts`)
+vale 2 s, e o pedido inteiro (Auth, Catalog, Members, banco e Payments) cabia numa só.
+- **Cada etapa tem a sua conferência.** `renew(refresh?)` relê `own-regular-session` com o MESMO ator
+  (a ação e o hash do comando continuam os da captura) e abre uma janela nova de 2 s a partir dali,
+  nunca além do JWT. A releitura da família (`refresh`, o `buyerFamily` da mesma família) corre junto
+  e TROCA as restrições anteriores: quem já chamou `restrictBy` precisa passar `refresh`, senão a
+  capacidade fecha. O prazo de cada conferência não mudou; cada etapa continua tendo de terminar
+  dentro da sua (`assertCurrent` no fim dela).
+- **Recusas:** sessão negada pelo Auth fecha e continua `DENIED` (401) nas conferências seguintes;
+  resposta de outro ator, Auth fora do ar, relógio voltando ou leitura além da nova janela fecham com
+  `UNAVAILABLE`; capacidade fechada não renova. Família trocada devolve o erro da família (409) e não
+  abre janela nova.
+- **Onde renova** (`checkout-components.ts`: `stageFamily`, `renewStage`, `proceedFor`): no começo
+  das leituras (junto do primeiro `buyerFamily`, sem custo), antes da reserva no Catalog (`claim`) ou
+  no Members (vaga da oficina), antes do crédito do curso, antes de gravar (junto do `buyerFamily`
+  que já existia) e depois da cobrança, antes da vista: o `proceed` (Payments) não roda sob a
+  conferência da conta e pode passar de 2 s sozinho. Pela conta também: a cotação do pacote (antes de
+  gravar a cotação no Catalog e antes dos cursos dos adultos), a régua da criança extra (junto do
+  `buyerFamily`) e a autorização do crédito do curso (antes de gravar e antes da lista). Custo: uma
+  ida ao Auth a mais por etapa nova, em paralelo com a da família.
+- Testes: os casos "MP-12" de `tests/unit/family-account-authority.test.ts` e de
+  `tests/integration/family-account-subscribe-current-postgres.test.ts` (`FAMILY_IDENTITY_TEST_DATABASE_URL`).
+  O Auth sintético (`tests/fixtures/family-account-authority.ts`) conta as conferências e revoga a
+  sessão (`syntheticAccountSession`).
+
 ## Estorno no webhook do dinheiro (decisão 5, 24/12/2026, migration 0043_jazzy_mongoose)
 
 `handlePaymentWebhook` com `refunds` (composto em `pages/api/webhooks/payments.ts`):

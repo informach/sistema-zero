@@ -127,14 +127,14 @@ export function createAccountExtra(
   ) {
     let authority: Awaited<ReturnType<FamilyAuthority['buyerFamily']>>
     try {
-      authority = await deps.family.buyerFamily(accountId)
+      // Etapa própria: a sessão é relida junto com a família (o pedido ainda passa por outras).
+      authority = await account.renew(() => deps.family.buyerFamily(accountId))
     } catch (error) {
       account.assertCurrent()
       // `checkout_scope` sem família: a conta não cuida da cobrança (sem `manage_billing`).
       if (error instanceof FamilyOrderConflictError) throw refuse('FAMILY_EXTRA_BILLING_ONLY')
       throw error
     }
-    account.restrictBy(authority)
     account.assertCurrent()
     authority.assertCurrent()
     const coverage = await deps.family.coverage({
