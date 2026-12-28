@@ -3,11 +3,11 @@
   "kind": "library",
   "sourceNamespace": "informach.educacao-financeira",
   "key": "educacao-financeira-construtor-avancado",
-  "contentVersion": 2,
+  "contentVersion": 3,
   "library": {
     "slug": "educacao-financeira-construtor-avancado",
     "title": "Educação financeira · Construtor · Avançado",
-    "description": "Autoria Sistema Zero. Preparação e retomadas com dificuldade relativa à faixa. Importação cria rascunhos; publicação é uma etapa distinta.",
+    "description": "44 atividades para planejar, comparar e explicar decisões. Três estrelas por atividade, com exemplos, pistas e novas tentativas.",
     "curriculumFramework": null,
     "learner": {
       "title": "O Grande Projeto",

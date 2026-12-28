@@ -1,6 +1,6 @@
 {
   "environment": "staging",
-  "checkedAt": "2026-12-28T00:59:21.256Z",
+  "checkedAt": "2026-12-28T18:45:09.673Z",
   "libraries": [
     {
       "id": "af5bd81d-6ea4-5855-8b07-3dced818450e",
@@ -386,8 +386,8 @@
       "title": "Computação · Construtor · Avançado",
       "state": "published",
       "version": 4,
-      "activities": 13,
-      "published": 13
+      "activities": 16,
+      "published": 16
     },
     {
       "id": "78da8290-c49e-5531-a107-64c1db57b98b",
@@ -395,8 +395,8 @@
       "title": "Computação · Construtor · Básico",
       "state": "published",
       "version": 4,
-      "activities": 6,
-      "published": 6
+      "activities": 9,
+      "published": 9
     },
     {
       "id": "fc83c9a0-d314-5649-8b71-840479b814dd",
@@ -404,8 +404,8 @@
       "title": "Computação · Construtor · Intermediário",
       "state": "published",
       "version": 4,
-      "activities": 11,
-      "published": 11
+      "activities": 14,
+      "published": 14
     },
     {
       "id": "a50bc6e4-6abb-5c91-ab9a-9a3687137e3a",
@@ -647,8 +647,8 @@
       "title": "Educação financeira · Construtor · Avançado",
       "state": "published",
       "version": 5,
-      "activities": 44,
-      "published": 44
+      "activities": 47,
+      "published": 47
     },
     {
       "id": "70750c2a-0396-5900-bab5-aac2b4c52d92",
@@ -656,8 +656,8 @@
       "title": "Educação financeira · Construtor · Básico",
       "state": "published",
       "version": 5,
-      "activities": 44,
-      "published": 44
+      "activities": 47,
+      "published": 47
     },
     {
       "id": "0ce82831-2ea2-517b-8bfd-30d420d38c6b",
@@ -665,8 +665,8 @@
       "title": "Educação financeira · Construtor · Intermediário",
       "state": "published",
       "version": 5,
-      "activities": 44,
-      "published": 44
+      "activities": 47,
+      "published": 47
     },
     {
       "id": "2bfe10ef-ab1c-5d5f-862f-9794d7b22f9c",
@@ -935,8 +935,8 @@
       "title": "Matemática · Construtor · Avançado",
       "state": "published",
       "version": 5,
-      "activities": 91,
-      "published": 91
+      "activities": 94,
+      "published": 94
     },
     {
       "id": "8efe0433-740e-5203-9c9e-fbc142356268",
@@ -944,8 +944,8 @@
       "title": "Matemática · Construtor · Básico",
       "state": "published",
       "version": 5,
-      "activities": 134,
-      "published": 134
+      "activities": 137,
+      "published": 137
     },
     {
       "id": "7bcfd623-cb4d-5045-9eb7-005b7bc9f3dc",
@@ -953,8 +953,8 @@
       "title": "Matemática · Construtor · Intermediário",
       "state": "published",
       "version": 5,
-      "activities": 176,
-      "published": 176
+      "activities": 179,
+      "published": 179
     },
     {
       "id": "3367b0ab-7e6b-5439-98a4-166534fbb645",
