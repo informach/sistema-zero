@@ -482,7 +482,9 @@ export function createRailwayPorts(sha, env, identity, options = {}) {
       while (
         rows.length === 2 &&
         rows.some((row) => row.status === 'SUCCESS') &&
-        rows.every((row) => ['SUCCESS', 'BUILDING', 'DEPLOYING', 'REMOVING'].includes(row.status)) &&
+        rows.every((row) =>
+          ['SUCCESS', 'BUILDING', 'DEPLOYING', 'REMOVING'].includes(row.status),
+        ) &&
         now() < until
       ) {
         await sleep(Math.min(STAGING_DEPLOYMENT_POLL_MS, until - now()))
