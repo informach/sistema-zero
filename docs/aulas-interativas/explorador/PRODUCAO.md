@@ -4,7 +4,7 @@ O [inventário](REVISAO-2026-12-25.md) conta 78 aulas em 11 cursos. Um vídeo de
 
 ## Staging em 28/12/2026
 
-Os 11 cursos têm capa, liberação sequencial e os 78 manifestos conferidos. As quatro trilhas usam [25 selos próprios](selos/staging.json), incluindo os das 14 bibliotecas. Computação, Educação Financeira e Matemática Olímpica já usam os 153 vídeos finais e suas capas. Nesses três cursos, a atividade abre após a criança assistir a 95% de cada vídeo anterior. Nas 13 primeiras aulas de Matemática, o vídeo Olho no engano vem depois da atividade. Os 51 vídeos de Criação de Jogos ainda são provisórios e compartilham o mesmo arquivo no Vimeo. Preserve a miniatura desse arquivo até a substituição.
+Os 11 cursos têm capa, liberação sequencial e os 78 manifestos conferidos. As quatro trilhas usam [25 selos próprios](selos/staging.json), incluindo os das 14 bibliotecas. Os 204 vídeos finais estão publicados com as capas de cada parte. A atividade ou o Estúdio da parte abre após a criança assistir a 95% do vídeo correspondente. Os seis quizzes de Criação de Jogos sem vídeo próprio seguem a sequência da aula. Nas 13 primeiras aulas de Matemática, o vídeo Olho no engano vem depois da atividade.
 
 Abra a [galeria](capas.html) no navegador. Cada curso tem uma ilustração sem título em JPG para o cadastro e um PNG por parte, com o título do manifesto acima dos controles. Os vetores editáveis ficam na subpasta `svg`. Em Criação de Jogos, escolha a pasta com o slug do curso em `criacao-de-jogos/capas`.
 
@@ -18,14 +18,14 @@ Abra a [galeria](capas.html) no navegador. Cada curso tem uma ilustração sem t
 | [Computação](computacao/producao-flat2d/REVISAO-DE-PRODUCAO.md) | 12 | [32 partes finais publicadas em staging](computacao/publicacao-staging.json) |
 | [Matemática olímpica](matematica-olimpica/producao-flat2d/REVISAO-DE-PRODUCAO.md) | 32 | [79 partes finais publicadas em staging](matematica-olimpica/publicacao-staging.json) |
 | [Educação financeira](educacao-financeira/producao-flat2d/REVISAO-DE-PRODUCAO.md) | 19 | [42 partes finais publicadas em staging](educacao-financeira/publicacao-staging.json) |
-| O robô explorador | 1 | [Ritmo e fala revistos em 26/12](criacao-de-jogos/producao-flat2d/REVISAO-ROBO.md). Orientação de jogo ajustada na fonte |
-| Cadê o pássaro? | 2 | [Aulas 1 e 2 conferidas](criacao-de-jogos/producao-flat2d/REVISAO-PASSARO.md) em 27/12 e entregues para validação |
-| O peixe vai e volta | 2 | [Aulas 1 e 2 conferidas](criacao-de-jogos/producao-flat2d/REVISAO-PEIXE.md) em 27/12 e entregues para validação |
-| Guarda-estrelas | 2 | [Aulas 1 e 2 conferidas](criacao-de-jogos/producao-flat2d/REVISAO-GUARDA-ESTRELAS.md) em 27/12 e entregues para validação |
-| Decola, foguete! | 2 | [Aulas 1 e 2 conferidas](criacao-de-jogos/producao-flat2d/REVISAO-DECOLA-FOGUETE.md) em 27/12 e entregues para validação |
-| O resgate do sapo | 2 | [Aulas 1 e 2 conferidas](criacao-de-jogos/producao-flat2d/REVISAO-RESGATE-SAPO.md) em 27/12 e entregues para validação |
-| O foguete na mesa 3D | 2 | [Aulas 1 e 2 conferidas](criacao-de-jogos/producao-flat2d/REVISAO-FOGUETE-3D.md) e entregues para validação em 28/12 |
-| Meu jogo de explorador | 2 | [Aulas 1 e 2 conferidas](criacao-de-jogos/producao-flat2d/REVISAO-MEU-JOGO.md) em 28/12 e entregues para validação |
+| O robô explorador | 1 | [5 partes finais publicadas em staging](criacao-de-jogos/o-robo-explorador/publicacao-staging.json) · [Revisão](criacao-de-jogos/producao-flat2d/REVISAO-ROBO.md) |
+| Cadê o pássaro? | 2 | [6 partes finais publicadas em staging](criacao-de-jogos/cade-o-passaro/publicacao-staging.json) · [Revisão](criacao-de-jogos/producao-flat2d/REVISAO-PASSARO.md) |
+| O peixe vai e volta | 2 | [6 partes finais publicadas em staging](criacao-de-jogos/o-peixe-vai-e-volta/publicacao-staging.json) · [Revisão](criacao-de-jogos/producao-flat2d/REVISAO-PEIXE.md) |
+| Guarda-estrelas | 2 | [7 partes finais publicadas em staging](criacao-de-jogos/guarda-estrelas/publicacao-staging.json) · [Revisão](criacao-de-jogos/producao-flat2d/REVISAO-GUARDA-ESTRELAS.md) |
+| Decola, foguete! | 2 | [7 partes finais publicadas em staging](criacao-de-jogos/decola-foguete/publicacao-staging.json) · [Revisão](criacao-de-jogos/producao-flat2d/REVISAO-DECOLA-FOGUETE.md) |
+| O resgate do sapo | 2 | [8 partes finais publicadas em staging](criacao-de-jogos/o-resgate-do-sapo/publicacao-staging.json) · [Revisão](criacao-de-jogos/producao-flat2d/REVISAO-RESGATE-SAPO.md) |
+| O foguete na mesa 3D | 2 | [6 partes finais publicadas em staging](criacao-de-jogos/o-foguete-na-mesa-3d/publicacao-staging.json) · [Revisão](criacao-de-jogos/producao-flat2d/REVISAO-FOGUETE-3D.md) |
+| Meu jogo de explorador | 2 | [6 partes finais publicadas em staging](criacao-de-jogos/meu-jogo-de-explorador/publicacao-staging.json) · [Revisão](criacao-de-jogos/producao-flat2d/REVISAO-MEU-JOGO.md) |
 
 ## Entrega para edição em 28/12
 

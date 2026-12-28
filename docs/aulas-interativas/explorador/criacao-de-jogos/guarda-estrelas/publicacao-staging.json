@@ -1,0 +1,64 @@
+{
+  "data": "2026-12-28",
+  "curso": "guarda-estrelas",
+  "sequencial": true,
+  "percentualVideo": 95,
+  "aulas": [
+    {
+      "aula": 1,
+      "slug": "aula-1",
+      "revisaoPublicada": "4e870ec809714d9d88ebd60d858cb01165dd02f984a86d9ce3a4cdd178c02e73",
+      "partes": [
+        {
+          "parte": 1,
+          "segundos": 60,
+          "sha256Mp4": "bb9d625392ee416ceb1425ab7269552652f46796e69a4b22c5fa3592ef326e6b",
+          "sha256Capa": "b6a46ad272ed85c7545975f79f73b14c57b4c039a90306d214a2f4d3f07cf9b1"
+        },
+        {
+          "parte": 2,
+          "segundos": 97,
+          "sha256Mp4": "3fa2c11827f8c75f4548a2f33079e6a29962fa08076890bb1c7e90a75fe9f254",
+          "sha256Capa": "00b29e1e52b1d46bde21f706ad4cdbd8bd6cd1c0286f9ca43d45a59b0dc3cee2"
+        },
+        {
+          "parte": 3,
+          "segundos": 99,
+          "sha256Mp4": "757dce7b58a2801703a9d304fd60197f1d0c69cf0cf330653ecb1766e1bcd420",
+          "sha256Capa": "d76e23710a866137fcb2173f21b6662d6a43f53ba67cc7b377a458baaf0dae91"
+        }
+      ]
+    },
+    {
+      "aula": 2,
+      "slug": "aula-2",
+      "revisaoPublicada": "722f3c526e4bf72a5495483c6ef56027e39809a87ed42f8298c6c332fa1cc99c",
+      "partes": [
+        {
+          "parte": 1,
+          "segundos": 111,
+          "sha256Mp4": "43bd593d00f1ad250006e0c5638238288d5527239d9e6d64f8501aa49441be64",
+          "sha256Capa": "f20b0489234bc3b3a29207272ee1a7cdbc4a39a57842b5364ef1447f8e2c1b3f"
+        },
+        {
+          "parte": 2,
+          "segundos": 108,
+          "sha256Mp4": "ecc504572b3924f2f7798238010e22f6dea9383a8a60a5f7c12e9e9f2e22a97c",
+          "sha256Capa": "b1022bb84253a5414895f43560305e1ab662c6bafe77834644f642a017e7111a"
+        },
+        {
+          "parte": 3,
+          "segundos": 102,
+          "sha256Mp4": "e75fed8f0c7f8aee9a6f6618fa232b78affc5a96236861fc484fb59bbe1ce2aa",
+          "sha256Capa": "4d60e03ed2af836f38c15c404ec2f9c21efde3d48ea2061102074bd28676d015"
+        },
+        {
+          "parte": 4,
+          "segundos": 121,
+          "sha256Mp4": "c4cba209a9ffdc533560ad664146c603dc3e6d15c9c112d7068af571a138a8a2",
+          "sha256Capa": "ab361b5831de60ddadc784af6b706581c7cdaade93d4502af938cd5fa8432b9e"
+        }
+      ]
+    }
+  ]
+}
