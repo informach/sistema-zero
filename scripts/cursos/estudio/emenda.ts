@@ -55,13 +55,13 @@ export async function emendasCortadas(e: Entry) {
   )
   const base = join(work, e.take)
   const { phones, words } = alignment(JSON.parse(read(`${base}.json`)))
-  const raw = execFileSync(
+  let raw: Buffer = execFileSync(
     'ffmpeg',
     ['-v', 'error', '-i', `${base}.mp3`, '-ar', `${HZ}`, '-ac', '1', '-f', 's16le', '-'],
     { maxBuffer: 64e6, windowsHide: true },
   )
   if (r.tratamentoVoz)
-    tratarTomada(
+    raw = tratarTomada(
       { raw, phones, words },
       sha(await Bun.file(`${base}.mp3`).bytes()),
       r.tratamentoVoz,

@@ -50,7 +50,7 @@ export const oFogueteNaMesa3d: FalasDoCurso = {
       partes: [
         ...abertura('O Zappy já está voando.', 'Voar é comigo mesmo!'),
         ...promessa(
-          'Você vai montar um foguete que voa numa mesa 3D e pousa numa estrela.',
+          'Você vai ensinar um foguete a voar por cima de um cachorro e pousar numa estrela. Tudo isso numa mesa 3D!',
           'palco-mesa-3d',
           'A mesa 3D do jogo entra ao lado da Helena: o foguete, o cachorro no meio e a estrela.',
         ),
@@ -76,7 +76,13 @@ export const oFogueteNaMesa3d: FalasDoCurso = {
           'O avião parado na frente da caixa. A Debinha olha para a caixa.',
         ),
         ALEGRE,
-        'Por cima! Olhe um movimento de cada vez.',
+        cena(
+          'Por cima da caixa! Olhe um movimento de cada vez.',
+          'A Debinha levanta o olhar e aponta para cima da caixa.',
+          [[DEBINHA, 'apontar']],
+          'resposta',
+          ['caixa', 'contorno-progressivo'],
+        ),
         CALMA,
         movimento(
           'Primeiro, ele sobe.',
@@ -91,7 +97,7 @@ export const oFogueteNaMesa3d: FalasDoCurso = {
           'O avião desce devagar e encosta na bandeirinha. Fica uma seta para baixo.',
         ),
         VIVA,
-        'O foguete da nossa mesa 3D também sobe e desce.',
+        'No jogo, o foguete faz esse caminho. Sobe, passa por cima do cachorro e desce.',
         ANIMA,
         ve(
           'Toque na bandeira verde.',
@@ -134,15 +140,15 @@ export const oFogueteNaMesa3d: FalasDoCurso = {
         'A mão toca na seta do bloco. O menu abre com as seis setas.',
       ),
       faz(
-        'Estas quatro, meio inclinadas, andam pela mesa. Elas apontam para o mesmo lado que o foguete vai.',
+        'Estas quatro setas inclinadas fazem o foguete andar pela mesa. Imagine que ele está no meio. Olhe para onde cada seta aponta.',
         'menu-de-setas',
-        'As quatro setas inclinadas ganham um contorno juntas. A mesa do jogo aparece ao lado, com os mesmos lados inclinados.',
+        'Destaque as quatro setas. Numa mesa de exemplo ao lado do menu, o foguete fica no centro. Mostre cada direção a partir dessa casa.',
         1.5,
       ),
       faz(
         'Direita...',
         'menu-de-setas',
-        'No menu, a seta “direita” ganha um contorno. Na mesa do jogo, uma linha tracejada sai do foguete na mesma inclinação, passando pelo cachorro e pela estrela.',
+        'Realce direita. Na mesa de exemplo, uma linha sai da casa central para a direita, descendo em diagonal.',
         1,
       ),
       faz(
@@ -164,7 +170,7 @@ export const oFogueteNaMesa3d: FalasDoCurso = {
         1.5,
       ),
       faz(
-        'Estas outras duas têm um risquinho embaixo. São as novas!',
+        'Agora olhe as duas setas com um risquinho embaixo. Com elas, o foguete sai do chão e pode voltar!',
         'menu-de-setas',
         'As duas setas em pé, à direita do menu, ganham um contorno juntas.',
         1.5,
@@ -194,7 +200,7 @@ export const oFogueteNaMesa3d: FalasDoCurso = {
       ),
       CURIOSA,
       pensa(
-        'Ele só vai subir. Será que ele já chega à estrela?',
+        'Só com essa subida, será que o foguete já chega à estrela?',
         'O foguete parado na mesa. A estrela, do outro lado, ganha um contorno.',
       ),
       CALMA,
@@ -210,7 +216,7 @@ export const oFogueteNaMesa3d: FalasDoCurso = {
         2.5,
       ),
       ve(
-        'Para chegar à estrela, ele vai precisar de outra ordem. É a próxima parte!',
+        'A estrela ainda está longe. Falta fazer o foguete andar até lá.',
         'estrela',
         'A estrela, do outro lado da mesa, ganha um contorno.',
       ),
@@ -242,7 +248,7 @@ export const oFogueteNaMesa3d: FalasDoCurso = {
       'Por cima do cachorro',
       ALEGRE,
       roda(
-        'O nosso foguete já está lá no alto. Agora ele vai até a estrela!',
+        'Com o primeiro Andar, o foguete sobe duas alturas e fica no alto. Agora ele vai passar por cima do cachorro.',
         'foguete',
         'O Estúdio com o Começar e o Andar. O foguete sobe duas alturas.',
       ),
@@ -267,7 +273,7 @@ export const oFogueteNaMesa3d: FalasDoCurso = {
         'O foguete volta para a casa dele, na mesa.',
       ),
       VIVA,
-      'Agora, sim! A gente conta a partir do foguete.',
+      'Agora, sim! A casa do foguete é a saída. A gente começa a contar na casa seguinte.',
       ve(
         'Conte comigo: uma...',
         'palco-mesa-3d',
@@ -333,7 +339,7 @@ export const oFogueteNaMesa3d: FalasDoCurso = {
       'O pouso',
       ALEGRE,
       ve(
-        'O nosso foguete já para em cima da estrela. Falta pousar!',
+        'O foguete subiu duas alturas e andou quatro casas. Olha o espaço entre ele e a estrela. Falta pousar!',
         'foguete',
         'O Estúdio com os dois Andar. O foguete parado no alto, em cima da estrela.',
       ),
@@ -419,7 +425,7 @@ export const oFogueteNaMesa3d: FalasDoCurso = {
       ALEGRE,
       OI_DE_NOVO,
       roda(
-        'O nosso foguete já pousa na estrela.',
+        'Lembra do nosso voo? O foguete sobe duas alturas, anda quatro casas e desce duas. Pronto, pousou na estrela!',
         'foguete',
         'O Estúdio com o programa do voo. O foguete pousa na estrela.',
       ),
@@ -524,9 +530,9 @@ export const oFogueteNaMesa3d: FalasDoCurso = {
         2.5,
       ),
       ve(
-        'No seu jogo, você pode escolher a casa que quiser!',
+        'Para começar, escolha uma casa livre na mesma fileira ou na mesma coluna da estrela. Assim, dá pra chegar com mais um Andar.',
         'palco-mesa-3d',
-        'As casas livres da mesa acendem, uma fileira de cada vez. A mão não toca em nada.',
+        'Ilumine a fileira e a coluna da casa de partida da estrela. Destaque apenas as casas livres.',
       ),
       CURIOSA,
       pensaETesta(
@@ -566,7 +572,12 @@ export const oFogueteNaMesa3d: FalasDoCurso = {
       roda('Agora sim, ele chegou!', 'foguete', 'O foguete encosta na estrela, e a festa toca.'),
       APOIO,
       'Quando não dá certo, a gente olha onde ele parou, muda uma coisa e testa outra vez.',
-      'Se quiser um desafio extra, faça sinos tocarem antes da subida, como uma contagem. O Tocar mora na gaveta rosa.',
+      'Se quiser um desafio extra, faça um sino tocar antes da subida. Toque no Começar do foguete. Abra a gaveta rosa e toque no Tocar, o da nota musical. Ele entra no fim da fila. Segure esse bloco, leve para bem embaixo do Começar e solte quando aparecer o encaixe.',
+      rodar(
+        'Aperte Rodar e escute!',
+        'A nota toca primeiro. O foguete sobe, atravessa, pousa e anda até a estrela na casa nova. A palma toca só na chegada.',
+        4.5,
+      ),
       ...vez(
         'O quarto Andar some, e a estrela volta ao primeiro lugar.',
         comeco(
@@ -574,13 +585,13 @@ export const oFogueteNaMesa3d: FalasDoCurso = {
           'O foguete está na primeira casa.',
         ),
         ve(
-          'Leve a estrela com o dedo para a casa que você quiser.',
+          'Arraste a estrela em linha reta até outra casa livre.',
           'estrela',
-          'As casas livres acendem. O dedo leva a estrela e solta.',
+          'Mostre as casas livres da mesma fileira e da mesma coluna. O dedo leva a estrela uma casa para a frente e solta.',
           2.5,
         ),
         ve(
-          'Pode ser a mesma casa que eu escolhi ou outra.',
+          'Pode ser uma casa para a frente, como eu fiz, ou outra na mesma linha.',
           'palco-mesa-3d',
           'A estrela na casa nova. As outras casas livres continuam acesas por um instante.',
         ),

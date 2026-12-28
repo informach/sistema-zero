@@ -135,15 +135,15 @@ function pointer(type: string, at: { clientX: number; clientY: number }, target:
 describe('mesa 3D da Cena Viva', () => {
   test('Subir afasta o ator do chão em Y e conserva X e Z', async () => {
     boot(SOURCE.replace('eu.andar("direita", 2)', 'eu.andar("subir", 2)'))
-    // O palco avança por quadro. Sob carga, um tempo fixo pode capturar o primeiro passo.
+    // Aguarde os dois níveis. Um único passo já supera meia unidade e ainda cobre a estrela.
     const ator = () => drawn?.scene.children.find((o) => o.userData.szActor === 'pronta:gato')
     const limite = Date.now() + 4000
-    while ((ator()?.position.y ?? 0) <= 0.5 && Date.now() < limite) await wait(40)
+    while ((ator()?.position.y ?? 0) < 1.199 && Date.now() < limite) await wait(40)
     const gato = ator()!
     const base = center(1, 2)
     expect(gato.position.x).toBeCloseTo(base.x)
     expect(gato.position.z).toBeCloseTo(base.z)
-    expect(gato.position.y).toBeGreaterThan(0.5)
+    expect(gato.position.y).toBeCloseTo(1.2)
   })
 
   test('Ao tocar → Sumir tira o grupo do desenho 3D até Aparecer, sem deslocá-lo', async () => {

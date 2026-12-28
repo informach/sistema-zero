@@ -1,7 +1,19 @@
 /** A leitura da tela em desenhos, comum às capturas do Estúdio (Faísca e Explorador). */
 
 /** Roda dentro da página: devolve os desenhos de uma raiz, em coordenadas da janela. */
-export function desenhar({ seletor, fora = [], indice = 0, naoEntrar = [], recortar = [] }) {
+export function desenhar({
+  seletor,
+  fora = [],
+  indice = 0,
+  naoEntrar = [],
+  recortar = [],
+  original = null,
+}) {
+  // O Estúdio apresenta uma miniatura rasterizada do desenho enviado. Só restaure o
+  // SVG editorial quando for exatamente a mesma miniatura do personagem indicado.
+  const miniatura =
+    original && document.querySelector('.sz-cena-arrumacao [aria-label="meu-heroi"] img')?.src
+  const vetor = (href) => (miniatura && href === miniatura ? original : href)
   const saida = []
   const num = (v) => Number.parseFloat(v) || 0
   const tinteiro = document.createElement('canvas').getContext('2d', { willReadFrequently: true })
@@ -94,8 +106,9 @@ export function desenhar({ seletor, fora = [], indice = 0, naoEntrar = [], recor
         return
       }
       if (el.localName === 'image') {
-        const href =
-          el.getAttribute('href') ?? el.getAttributeNS('http://www.w3.org/1999/xlink', 'href')
+        const href = vetor(
+          el.getAttribute('href') ?? el.getAttributeNS('http://www.w3.org/1999/xlink', 'href'),
+        )
         if (href?.startsWith('data:image/svg'))
           deTexto(
             dados(href),
@@ -366,8 +379,9 @@ export function desenhar({ seletor, fora = [], indice = 0, naoEntrar = [], recor
             degrau: c.filter.includes('sz-cv-fundo'),
           })
       } else if (el.localName === 'image') {
-        const href =
-          el.getAttribute('href') ?? el.getAttributeNS('http://www.w3.org/1999/xlink', 'href')
+        const href = vetor(
+          el.getAttribute('href') ?? el.getAttributeNS('http://www.w3.org/1999/xlink', 'href'),
+        )
         if (href?.startsWith('data:image/svg'))
           deTexto(
             dados(href),
@@ -386,7 +400,7 @@ export function desenhar({ seletor, fora = [], indice = 0, naoEntrar = [], recor
       const r = el.getBoundingClientRect()
       if (r.width && r.height) caixaDe(r, c)
       if (el.localName === 'img') {
-        const src = el.currentSrc || el.src
+        const src = vetor(el.currentSrc || el.src)
         if (src.startsWith('data:image/svg')) {
           // Os cantos redondos são da figura ou da moldura que a corta.
           const pai = getComputedStyle(el.parentElement)

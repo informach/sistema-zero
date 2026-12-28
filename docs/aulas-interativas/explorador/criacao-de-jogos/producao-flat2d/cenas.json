@@ -12899,7 +12899,7 @@
       "clipe": "criacao-de-jogos-explorador-a07-p01",
       "aula": 7,
       "titulo": "Para cima também é caminho",
-      "duracaoEstimadaS": 50,
+      "duracaoEstimadaS": 55,
       "elenco": ["helena", "zappy", "debinha-crianca"],
       "cenario": "mesa-de-brinquedos",
       "objetos": ["palco-mesa-3d", "bandeirinha", "caixa", "aviao", "botao-rodar", "foguete"],
@@ -12917,7 +12917,7 @@
           "plano": "conjunto"
         },
         {
-          "ancora": "Você vai montar um foguete que voa numa mesa 3D e pousa numa estrela.",
+          "ancora": "Você vai ensinar um foguete a voar por cima de um cachorro e pousar numa estrela. Tudo isso numa mesa 3D!",
           "plano": "conjunto"
         },
         {
@@ -12934,6 +12934,10 @@
         },
         {
           "ancora": "Por onde o avião pode passar?",
+          "plano": "conjunto"
+        },
+        {
+          "ancora": "Por cima da caixa! Olhe um movimento de cada vez.",
           "plano": "conjunto"
         },
         {
@@ -12987,12 +12991,12 @@
           "pose": "falando"
         },
         {
-          "ancora": "Você vai montar um foguete que voa numa mesa 3D e pousa numa estrela.",
+          "ancora": "Você vai ensinar um foguete a voar por cima de um cachorro e pousar numa estrela. Tudo isso numa mesa 3D!",
           "alvo": "helena",
           "pose": "apresentar"
         },
         {
-          "ancora": "Você vai montar um foguete que voa numa mesa 3D e pousa numa estrela.",
+          "ancora": "Você vai ensinar um foguete a voar por cima de um cachorro e pousar numa estrela. Tudo isso numa mesa 3D!",
           "alvo": "palco-mesa-3d",
           "mecanismo": "aparecer",
           "detalhe": "A mesa 3D do jogo entra ao lado da Helena: o foguete, o cachorro no meio e a estrela."
@@ -13030,6 +13034,16 @@
           "alvo": "helena",
           "pose": "escuta",
           "pausaS": 3
+        },
+        {
+          "ancora": "Por cima da caixa! Olhe um movimento de cada vez.",
+          "alvo": "debinha-crianca",
+          "pose": "apontar"
+        },
+        {
+          "ancora": "Por cima da caixa! Olhe um movimento de cada vez.",
+          "alvo": "caixa",
+          "detalhe": "A Debinha levanta o olhar e aponta para cima da caixa."
         },
         {
           "ancora": "Primeiro, ele sobe.",
@@ -13090,7 +13104,7 @@
       "clipe": "criacao-de-jogos-explorador-a07-p02",
       "aula": 7,
       "titulo": "Sobe!",
-      "duracaoEstimadaS": 137,
+      "duracaoEstimadaS": 142,
       "elenco": ["helena"],
       "cenario": "estudio-cena-viva",
       "objetos": [
@@ -13146,7 +13160,7 @@
           "alvo": "menu-de-setas"
         },
         {
-          "ancora": "Estas quatro, meio inclinadas, andam pela mesa. Elas apontam para o mesmo lado que o foguete vai.",
+          "ancora": "Estas quatro setas inclinadas fazem o foguete andar pela mesa. Imagine que ele está no meio. Olhe para onde cada seta aponta.",
           "plano": "detalhe",
           "alvo": "menu-de-setas"
         },
@@ -13171,7 +13185,7 @@
           "alvo": "menu-de-setas"
         },
         {
-          "ancora": "Estas outras duas têm um risquinho embaixo. São as novas!",
+          "ancora": "Agora olhe as duas setas com um risquinho embaixo. Com elas, o foguete sai do chão e pode voltar!",
           "plano": "detalhe",
           "alvo": "menu-de-setas"
         },
@@ -13196,7 +13210,7 @@
           "alvo": "numero-do-andar"
         },
         {
-          "ancora": "Ele só vai subir. Será que ele já chega à estrela?",
+          "ancora": "Só com essa subida, será que o foguete já chega à estrela?",
           "plano": "conjunto"
         },
         {
@@ -13210,7 +13224,7 @@
           "alvo": "foguete"
         },
         {
-          "ancora": "Para chegar à estrela, ele vai precisar de outra ordem. É a próxima parte!",
+          "ancora": "A estrela ainda está longe. Falta fazer o foguete andar até lá.",
           "plano": "detalhe",
           "alvo": "estrela"
         },
@@ -13324,17 +13338,17 @@
           "detalhe": "A mão toca na seta do bloco. O menu abre com as seis setas."
         },
         {
-          "ancora": "Estas quatro, meio inclinadas, andam pela mesa. Elas apontam para o mesmo lado que o foguete vai.",
+          "ancora": "Estas quatro setas inclinadas fazem o foguete andar pela mesa. Imagine que ele está no meio. Olhe para onde cada seta aponta.",
           "alvo": "helena",
           "pose": "escuta",
           "pausaS": 1.5,
           "junto": true
         },
         {
-          "ancora": "Estas quatro, meio inclinadas, andam pela mesa. Elas apontam para o mesmo lado que o foguete vai.",
+          "ancora": "Estas quatro setas inclinadas fazem o foguete andar pela mesa. Imagine que ele está no meio. Olhe para onde cada seta aponta.",
           "alvo": "menu-de-setas",
           "mecanismo": "contorno-progressivo",
-          "detalhe": "As quatro setas inclinadas ganham um contorno juntas. A mesa do jogo aparece ao lado, com os mesmos lados inclinados. Tempo de ver: 1,5 s sem fala."
+          "detalhe": "Destaque as quatro setas. Numa mesa de exemplo ao lado do menu, o foguete fica no centro. Mostre cada direção a partir dessa casa. Tempo de ver: 1,5 s sem fala."
         },
         {
           "ancora": "Direita...",
@@ -13347,7 +13361,7 @@
           "ancora": "Direita...",
           "alvo": "menu-de-setas",
           "mecanismo": "contorno-progressivo",
-          "detalhe": "No menu, a seta “direita” ganha um contorno. Na mesa do jogo, uma linha tracejada sai do foguete na mesma inclinação, passando pelo cachorro e pela estrela. Tempo de ver: 1 s sem fala."
+          "detalhe": "Realce direita. Na mesa de exemplo, uma linha sai da casa central para a direita, descendo em diagonal. Tempo de ver: 1 s sem fala."
         },
         {
           "ancora": "esquerda...",
@@ -13389,14 +13403,14 @@
           "detalhe": "No menu, a seta “trás” ganha um contorno. Na mesa do jogo, uma linha tracejada sai do foguete para o fundo da mesa. Tempo de ver: 1,5 s sem fala."
         },
         {
-          "ancora": "Estas outras duas têm um risquinho embaixo. São as novas!",
+          "ancora": "Agora olhe as duas setas com um risquinho embaixo. Com elas, o foguete sai do chão e pode voltar!",
           "alvo": "helena",
           "pose": "escuta",
           "pausaS": 1.5,
           "junto": true
         },
         {
-          "ancora": "Estas outras duas têm um risquinho embaixo. São as novas!",
+          "ancora": "Agora olhe as duas setas com um risquinho embaixo. Com elas, o foguete sai do chão e pode voltar!",
           "alvo": "menu-de-setas",
           "mecanismo": "contorno-progressivo",
           "detalhe": "As duas setas em pé, à direita do menu, ganham um contorno juntas. Tempo de ver: 1,5 s sem fala."
@@ -13447,7 +13461,7 @@
           "detalhe": "A mão toca no número. O menu abre, ela toca no 2, e o bloco muda. Tempo de ver: 2,5 s sem fala."
         },
         {
-          "ancora": "Ele só vai subir. Será que ele já chega à estrela?",
+          "ancora": "Só com essa subida, será que o foguete já chega à estrela?",
           "alvo": "helena",
           "pose": "escuta",
           "pausaS": 3
@@ -13479,7 +13493,7 @@
           "detalhe": "O foguete parado no alto. A casa embaixo dele ganha um contorno. Tempo de ver: 2,5 s sem fala."
         },
         {
-          "ancora": "Para chegar à estrela, ele vai precisar de outra ordem. É a próxima parte!",
+          "ancora": "A estrela ainda está longe. Falta fazer o foguete andar até lá.",
           "alvo": "estrela",
           "mecanismo": "contorno-progressivo",
           "detalhe": "A estrela, do outro lado da mesa, ganha um contorno."
@@ -13583,7 +13597,7 @@
       "clipe": "criacao-de-jogos-explorador-a07-p03",
       "aula": 7,
       "titulo": "Por cima do cachorro",
-      "duracaoEstimadaS": 98,
+      "duracaoEstimadaS": 104,
       "elenco": ["helena"],
       "cenario": "estudio-cena-viva",
       "objetos": [
@@ -13602,7 +13616,7 @@
       ],
       "planos": [
         {
-          "ancora": "O nosso foguete já está lá no alto. Agora ele vai até a estrela!",
+          "ancora": "Com o primeiro Andar, o foguete sobe duas alturas e fica no alto. Agora ele vai passar por cima do cachorro.",
           "plano": "proximo",
           "alvo": "foguete"
         },
@@ -13633,7 +13647,7 @@
         },
         {
           "ancora": "duas...",
-          "ocorrencia": 2,
+          "ocorrencia": 3,
           "plano": "detalhe",
           "alvo": "palco-mesa-3d"
         },
@@ -13720,7 +13734,7 @@
       ],
       "eventos": [
         {
-          "ancora": "O nosso foguete já está lá no alto. Agora ele vai até a estrela!",
+          "ancora": "Com o primeiro Andar, o foguete sobe duas alturas e fica no alto. Agora ele vai passar por cima do cachorro.",
           "alvo": "foguete",
           "mecanismo": "mover",
           "detalhe": "O Estúdio com o Começar e o Andar. O foguete sobe duas alturas."
@@ -13771,7 +13785,7 @@
         },
         {
           "ancora": "duas...",
-          "ocorrencia": 2,
+          "ocorrencia": 3,
           "alvo": "helena",
           "pose": "escuta",
           "pausaS": 1,
@@ -13779,7 +13793,7 @@
         },
         {
           "ancora": "duas...",
-          "ocorrencia": 2,
+          "ocorrencia": 3,
           "alvo": "palco-mesa-3d",
           "mecanismo": "contorno-progressivo",
           "detalhe": "O dedo toca na casa do cachorro. O número 2 aparece. Tempo de ver: 1 s sem fala."
@@ -13936,7 +13950,7 @@
       "clipe": "criacao-de-jogos-explorador-a07-p04",
       "aula": 7,
       "titulo": "O pouso",
-      "duracaoEstimadaS": 87,
+      "duracaoEstimadaS": 90,
       "elenco": ["helena"],
       "cenario": "estudio-cena-viva",
       "objetos": [
@@ -13954,7 +13968,7 @@
       ],
       "planos": [
         {
-          "ancora": "O nosso foguete já para em cima da estrela. Falta pousar!",
+          "ancora": "O foguete subiu duas alturas e andou quatro casas. Olha o espaço entre ele e a estrela. Falta pousar!",
           "plano": "detalhe",
           "alvo": "foguete"
         },
@@ -14065,7 +14079,7 @@
       ],
       "eventos": [
         {
-          "ancora": "O nosso foguete já para em cima da estrela. Falta pousar!",
+          "ancora": "O foguete subiu duas alturas e andou quatro casas. Olha o espaço entre ele e a estrela. Falta pousar!",
           "alvo": "foguete",
           "mecanismo": "contorno-progressivo",
           "detalhe": "O Estúdio com os dois Andar. O foguete parado no alto, em cima da estrela."
@@ -14259,7 +14273,7 @@
       "clipe": "criacao-de-jogos-explorador-a07-p05",
       "aula": 7,
       "titulo": "Encostou, ganhou",
-      "duracaoEstimadaS": 115,
+      "duracaoEstimadaS": 119,
       "elenco": ["helena"],
       "cenario": "estudio-cena-viva",
       "objetos": [
@@ -14281,7 +14295,7 @@
           "plano": "medio-da-professora"
         },
         {
-          "ancora": "O nosso foguete já pousa na estrela.",
+          "ancora": "Lembra do nosso voo? O foguete sobe duas alturas, anda quatro casas e desce duas. Pronto, pousou na estrela!",
           "plano": "proximo",
           "alvo": "foguete"
         },
@@ -14432,7 +14446,7 @@
           "pose": "aceno"
         },
         {
-          "ancora": "O nosso foguete já pousa na estrela.",
+          "ancora": "Lembra do nosso voo? O foguete sobe duas alturas, anda quatro casas e desce duas. Pronto, pousou na estrela!",
           "alvo": "foguete",
           "mecanismo": "mover",
           "detalhe": "O Estúdio com o programa do voo. O foguete pousa na estrela."
@@ -14647,7 +14661,7 @@
       "clipe": "criacao-de-jogos-explorador-a07-p06",
       "aula": 7,
       "titulo": "A missão do seu jeito",
-      "duracaoEstimadaS": 161,
+      "duracaoEstimadaS": 186,
       "elenco": ["helena", "dede-crianca", "debinha-crianca"],
       "cenario": "estudio-cena-viva",
       "objetos": [
@@ -14684,7 +14698,7 @@
           "alvo": "estrela"
         },
         {
-          "ancora": "No seu jogo, você pode escolher a casa que quiser!",
+          "ancora": "Para começar, escolha uma casa livre na mesma fileira ou na mesma coluna da estrela. Assim, dá pra chegar com mais um Andar.",
           "plano": "detalhe",
           "alvo": "palco-mesa-3d"
         },
@@ -14728,6 +14742,11 @@
           "alvo": "foguete"
         },
         {
+          "ancora": "Aperte Rodar e escute!",
+          "plano": "detalhe",
+          "alvo": "botao-rodar"
+        },
+        {
           "ancora": "Agora é a sua vez!",
           "plano": "detalhe",
           "alvo": "mesa"
@@ -14738,12 +14757,12 @@
           "alvo": "botao-comeco"
         },
         {
-          "ancora": "Leve a estrela com o dedo para a casa que você quiser.",
+          "ancora": "Arraste a estrela em linha reta até outra casa livre.",
           "plano": "detalhe",
           "alvo": "estrela"
         },
         {
-          "ancora": "Pode ser a mesma casa que eu escolhi ou outra.",
+          "ancora": "Pode ser uma casa para a frente, como eu fiz, ou outra na mesma linha.",
           "plano": "detalhe",
           "alvo": "palco-mesa-3d"
         },
@@ -14829,10 +14848,10 @@
           "detalhe": "O dedo leva a estrela para a casa da frente, na direção da seta “frente”, e solta. Ela vai devagar. Tempo de ver: 2,5 s sem fala."
         },
         {
-          "ancora": "No seu jogo, você pode escolher a casa que quiser!",
+          "ancora": "Para começar, escolha uma casa livre na mesma fileira ou na mesma coluna da estrela. Assim, dá pra chegar com mais um Andar.",
           "alvo": "palco-mesa-3d",
           "mecanismo": "contorno-progressivo",
-          "detalhe": "As casas livres da mesa acendem, uma fileira de cada vez. A mão não toca em nada."
+          "detalhe": "Ilumine a fileira e a coluna da casa de partida da estrela. Destaque apenas as casas livres."
         },
         {
           "ancora": "Os blocos continuam iguais. O foguete ainda acerta a estrela?",
@@ -14898,6 +14917,19 @@
           "detalhe": "O foguete encosta na estrela, e a festa toca."
         },
         {
+          "ancora": "Aperte Rodar e escute!",
+          "alvo": "helena",
+          "pose": "escuta",
+          "pausaS": 4.5,
+          "junto": true
+        },
+        {
+          "ancora": "Aperte Rodar e escute!",
+          "alvo": "botao-rodar",
+          "mecanismo": "contorno-progressivo",
+          "detalhe": "A mão toca em Rodar, o botão verde em cima do palco. A nota toca primeiro. O foguete sobe, atravessa, pousa e anda até a estrela na casa nova. A palma toca só na chegada. Tempo de ver: 4,5 s sem fala."
+        },
+        {
           "ancora": "Agora é a sua vez!",
           "alvo": "mesa",
           "mecanismo": "contorno-progressivo",
@@ -14910,20 +14942,20 @@
           "detalhe": "A mão toca em Começo, o botão branco com a letra azul, em cima do palco, ao lado de Parar. O foguete está na primeira casa."
         },
         {
-          "ancora": "Leve a estrela com o dedo para a casa que você quiser.",
+          "ancora": "Arraste a estrela em linha reta até outra casa livre.",
           "alvo": "helena",
           "pose": "escuta",
           "pausaS": 2.5,
           "junto": true
         },
         {
-          "ancora": "Leve a estrela com o dedo para a casa que você quiser.",
+          "ancora": "Arraste a estrela em linha reta até outra casa livre.",
           "alvo": "estrela",
           "mecanismo": "contorno-progressivo",
-          "detalhe": "As casas livres acendem. O dedo leva a estrela e solta. Tempo de ver: 2,5 s sem fala."
+          "detalhe": "Mostre as casas livres da mesma fileira e da mesma coluna. O dedo leva a estrela uma casa para a frente e solta. Tempo de ver: 2,5 s sem fala."
         },
         {
-          "ancora": "Pode ser a mesma casa que eu escolhi ou outra.",
+          "ancora": "Pode ser uma casa para a frente, como eu fiz, ou outra na mesma linha.",
           "alvo": "palco-mesa-3d",
           "mecanismo": "contorno-progressivo",
           "detalhe": "A estrela na casa nova. As outras casas livres continuam acesas por um instante."
@@ -15045,7 +15077,7 @@
       "clipe": "criacao-de-jogos-explorador-a08-p01",
       "aula": 8,
       "titulo": "O jogo que falta",
-      "duracaoEstimadaS": 50,
+      "duracaoEstimadaS": 60,
       "elenco": ["helena", "zappy", "dede-crianca", "debinha-crianca"],
       "cenario": "sala-do-clube",
       "objetos": ["folha-em-branco", "estrela-de-papel", "cartaz-do-final", "botao-rodar", "robo"],
@@ -15087,7 +15119,7 @@
           "plano": "conjunto"
         },
         {
-          "ancora": "Falta combinar um final: com três estrelas, acabou!",
+          "ancora": "Falta combinar um final! Cada vez que o Dedé encosta na estrela, ganha um ponto. Com três pontos, acabou!",
           "plano": "conjunto"
         },
         {
@@ -15096,7 +15128,12 @@
           "alvo": "botao-rodar"
         },
         {
-          "ancora": "Depois, toque várias vezes no robô e descubra quando o jogo termina.",
+          "ancora": "Toque no robô. Ele anda uma casa!",
+          "plano": "detalhe",
+          "alvo": "robo"
+        },
+        {
+          "ancora": "Espere a estrela parar. Toque no robô de novo e descubra quando o jogo termina.",
           "plano": "detalhe",
           "alvo": "robo"
         }
@@ -15137,7 +15174,7 @@
           "ancora": "Hoje você vai desenhar um personagem e fazer um jogo inteiro com ele.",
           "alvo": "folha-em-branco",
           "mecanismo": "aparecer",
-          "detalhe": "Uma folha em branco e o palco do jogo entram ao lado da Helena."
+          "detalhe": "Ao lado da Helena aparece uma folha com lápis e depois o gatinho amarelo."
         },
         {
           "ancora": "Vamos começar?",
@@ -15175,7 +15212,7 @@
         {
           "ancora": "Aí a estrela foge!",
           "alvo": "debinha-crianca",
-          "pose": "andar"
+          "pose": "apresentar"
         },
         {
           "ancora": "Aí a estrela foge!",
@@ -15186,7 +15223,7 @@
           "ancora": "Aí a estrela foge!",
           "alvo": "estrela-de-papel",
           "mecanismo": "mover",
-          "detalhe": "A Debinha dá dois passos para longe, com a estrela. O Dedé ri."
+          "detalhe": "A estrela escapa para cima e o Dedé se surpreende."
         },
         {
           "ancora": "Desse jeito, a brincadeira não acaba nunca. O que falta?",
@@ -15195,15 +15232,15 @@
           "pausaS": 3
         },
         {
-          "ancora": "Falta combinar um final: com três estrelas, acabou!",
+          "ancora": "Falta combinar um final! Cada vez que o Dedé encosta na estrela, ganha um ponto. Com três pontos, acabou!",
           "alvo": "helena",
           "pose": "apresentar"
         },
         {
-          "ancora": "Falta combinar um final: com três estrelas, acabou!",
+          "ancora": "Falta combinar um final! Cada vez que o Dedé encosta na estrela, ganha um ponto. Com três pontos, acabou!",
           "alvo": "cartaz-do-final",
           "mecanismo": "aparecer",
-          "detalhe": "A Helena mostra um cartaz com três estrelas e uma bandeira de chegada."
+          "detalhe": "A Helena mostra um cartaz com três estrelas que se acendem uma a uma."
         },
         {
           "ancora": "Toque na bandeira verde.",
@@ -15219,19 +15256,32 @@
           "detalhe": "O jogo pronto em cheio. A mão toca na bandeira verde. Tempo de ver: 1,5 s sem fala."
         },
         {
-          "ancora": "Depois, toque várias vezes no robô e descubra quando o jogo termina.",
+          "ancora": "Toque no robô. Ele anda uma casa!",
+          "alvo": "helena",
+          "pose": "escuta",
+          "pausaS": 1.5,
+          "junto": true
+        },
+        {
+          "ancora": "Toque no robô. Ele anda uma casa!",
           "alvo": "robo",
           "mecanismo": "contorno-progressivo",
-          "detalhe": "A mão toca no robô. A cada encontro, a estrela foge e o placar sobe."
+          "detalhe": "A mão toca no robô. A estrela foge duas casas, e o placar sobe. Tempo de ver: 1,5 s sem fala."
+        },
+        {
+          "ancora": "Espere a estrela parar. Toque no robô de novo e descubra quando o jogo termina.",
+          "alvo": "robo",
+          "mecanismo": "contorno-progressivo",
+          "detalhe": "A mão toca de novo e o robô anda mais uma casa."
         }
       ],
-      "terminaEm": "o robô e a estrela parados e o contorno em Rodar"
+      "terminaEm": "o primeiro ponto no placar e a mão mostrando onde tocar de novo"
     },
     {
       "clipe": "criacao-de-jogos-explorador-a08-p02",
       "aula": 8,
       "titulo": "O seu personagem",
-      "duracaoEstimadaS": 129,
+      "duracaoEstimadaS": 144,
       "elenco": ["helena"],
       "cenario": "pinta-do-explorador",
       "objetos": [
@@ -15242,8 +15292,11 @@
         "desenho-da-helena",
         "balde-do-pinta",
         "cores-do-pinta",
-        "lapis-do-pinta",
-        "desfazer-do-pinta",
+        "carinhas-do-pinta",
+        "estilo-bichinho",
+        "rosto-do-pinta",
+        "teste-feliz",
+        "pronto-da-carinha",
         "maior-do-pinta",
         "botao-enviar-desenho",
         "botao-confirmar-desenho",
@@ -15261,7 +15314,7 @@
           "alvo": "ferramentas-do-pinta"
         },
         {
-          "ancora": "Toco em Formas, o amarelo, e aparecem três: quadrado, bola e coração.",
+          "ancora": "Toco em Formas, o botão roxo. Olha as opções! Quadrado, bola e coração.",
           "plano": "detalhe",
           "alvo": "formas-do-pinta"
         },
@@ -15271,12 +15324,12 @@
           "alvo": "bola-do-pinta"
         },
         {
-          "ancora": "Agora toco no meio da folha, e a bola aparece.",
+          "ancora": "Agora, toco no meio da folha. Apareceu uma bola com a borda azul!",
           "plano": "proximo",
           "alvo": "desenho-da-helena"
         },
         {
-          "ancora": "Ela ficou pequena. Eu toco em Maior algumas vezes, e ela cresce.",
+          "ancora": "A bola ficou pequena. Aqui do lado, toco em Maior. A cada toque, ela cresce.",
           "plano": "proximo",
           "alvo": "desenho-da-helena"
         },
@@ -15301,19 +15354,29 @@
           "alvo": "desenho-da-helena"
         },
         {
-          "ancora": "Para o rosto, eu toco no Lápis, o azul, e escolho o preto.",
+          "ancora": "Agora vem o rosto. Lá em cima, toco em Carinhas.",
           "plano": "detalhe",
-          "alvo": "lapis-do-pinta"
+          "alvo": "carinhas-do-pinta"
         },
         {
-          "ancora": "Com o dedo, faço um olho, outro olho e a boca.",
-          "plano": "proximo",
-          "alvo": "desenho-da-helena"
+          "ancora": "Eu escolho Bichinho. Olha os bigodes!",
+          "plano": "detalhe",
+          "alvo": "estilo-bichinho"
         },
         {
-          "ancora": "Se sair torto, tem um jeito: a setinha que volta, lá em cima, desfaz.",
+          "ancora": "O rosto ficou um pouco alto. Seguro o rostinho e arrasto para o meio da bola.",
           "plano": "detalhe",
-          "alvo": "desfazer-do-pinta"
+          "alvo": "rosto-do-pinta"
+        },
+        {
+          "ancora": "Pra ver o Pingo sorrir, toco em Feliz.",
+          "plano": "detalhe",
+          "alvo": "teste-feliz"
+        },
+        {
+          "ancora": "Esse é só um teste. Toco em Pronto, aqui na janela. O rosto volta ao normal.",
+          "plano": "detalhe",
+          "alvo": "pronto-da-carinha"
         },
         {
           "ancora": "E no seu jogo, quem vai morar?",
@@ -15325,7 +15388,7 @@
           "alvo": "folha-do-pinta"
         },
         {
-          "ancora": "Toque em Formas, o amarelo.",
+          "ancora": "Toque em Formas, o botão roxo.",
           "plano": "detalhe",
           "alvo": "formas-do-pinta"
         },
@@ -15360,14 +15423,24 @@
           "alvo": "desenho-da-helena"
         },
         {
-          "ancora": "Para o rosto, toque no Lápis, o azul.",
+          "ancora": "Para o rosto, toque em Carinhas, lá em cima.",
           "plano": "detalhe",
-          "alvo": "lapis-do-pinta"
+          "alvo": "carinhas-do-pinta"
         },
         {
-          "ancora": "Escolha outra cor e desenhe com o dedo.",
+          "ancora": "Escolha o rosto que você quiser.",
           "plano": "detalhe",
-          "alvo": "desenho-da-helena"
+          "alvo": "estilo-bichinho"
+        },
+        {
+          "ancora": "Arraste o rostinho para o lugar certo.",
+          "plano": "detalhe",
+          "alvo": "rosto-do-pinta"
+        },
+        {
+          "ancora": "Na janela das carinhas, toque em Pronto.",
+          "plano": "detalhe",
+          "alvo": "pronto-da-carinha"
         },
         {
           "ancora": "Quando gostar, toque em Enviar meu desenho, lá em cima.",
@@ -15375,7 +15448,7 @@
           "alvo": "botao-enviar-desenho"
         },
         {
-          "ancora": "Depois, toque em Enviar.",
+          "ancora": "Se quiser, conte quem você desenhou. Depois, toque em Enviar.",
           "plano": "detalhe",
           "alvo": "botao-confirmar-desenho"
         }
@@ -15391,27 +15464,27 @@
           "ancora": "Deste lado ficam as ferramentas. Do outro, as cores.",
           "alvo": "helena",
           "pose": "escuta",
-          "pausaS": 2.5,
+          "pausaS": 1,
           "junto": true
         },
         {
           "ancora": "Deste lado ficam as ferramentas. Do outro, as cores.",
           "alvo": "ferramentas-do-pinta",
           "mecanismo": "contorno-progressivo",
-          "detalhe": "A coluna da esquerda, com as cinco ferramentas, ganha um contorno. Depois, as doze cores, à direita. Tempo de ver: 2,5 s sem fala."
+          "detalhe": "A coluna da esquerda, com as cinco ferramentas, ganha um contorno. Depois, a paleta de cores, à direita. Tempo de ver: 1 s sem fala."
         },
         {
-          "ancora": "Toco em Formas, o amarelo, e aparecem três: quadrado, bola e coração.",
+          "ancora": "Toco em Formas, o botão roxo. Olha as opções! Quadrado, bola e coração.",
           "alvo": "helena",
           "pose": "escuta",
           "pausaS": 2.5,
           "junto": true
         },
         {
-          "ancora": "Toco em Formas, o amarelo, e aparecem três: quadrado, bola e coração.",
+          "ancora": "Toco em Formas, o botão roxo. Olha as opções! Quadrado, bola e coração.",
           "alvo": "formas-do-pinta",
           "mecanismo": "contorno-progressivo",
-          "detalhe": "A mão toca em Formas. As três formas abrem em cima da folha, e cada uma ganha um contorno quando é falada. Tempo de ver: 2,5 s sem fala."
+          "detalhe": "A mão toca em Formas. As três formas abrem do lado esquerdo da folha, e cada uma ganha um contorno quando é falada. Tempo de ver: 2,5 s sem fala."
         },
         {
           "ancora": "Eu escolho a bola.",
@@ -15427,29 +15500,29 @@
           "detalhe": "A mão toca na Bola, e ela fica marcada. Tempo de ver: 1,5 s sem fala."
         },
         {
-          "ancora": "Agora toco no meio da folha, e a bola aparece.",
+          "ancora": "Agora, toco no meio da folha. Apareceu uma bola com a borda azul!",
           "alvo": "desenho-da-helena",
           "mecanismo": "mover",
           "detalhe": "A mão toca no meio da folha. Uma bola azul, só com o contorno, aparece ali."
         },
         {
-          "ancora": "Ela ficou pequena. Eu toco em Maior algumas vezes, e ela cresce.",
+          "ancora": "A bola ficou pequena. Aqui do lado, toco em Maior. A cada toque, ela cresce.",
           "alvo": "helena",
           "pose": "escuta",
           "pausaS": 2.5,
           "junto": true
         },
         {
-          "ancora": "Ela ficou pequena. Eu toco em Maior algumas vezes, e ela cresce.",
+          "ancora": "A bola ficou pequena. Aqui do lado, toco em Maior. A cada toque, ela cresce.",
           "alvo": "desenho-da-helena",
           "mecanismo": "mover",
-          "detalhe": "Em cima da folha, a mão toca quatro vezes em Maior, o botão das duas setinhas para fora. A bola cresce a cada toque. Tempo de ver: 2,5 s sem fala."
+          "detalhe": "À esquerda da folha, a mão toca cinco vezes em Maior, o botão das duas setinhas para fora. A bola cresce a cada toque. Tempo de ver: 2,5 s sem fala."
         },
         {
           "ancora": "Grande assim, ela aparece bem no jogo!",
           "alvo": "folha-do-pinta",
           "mecanismo": "contorno-progressivo",
-          "detalhe": "A bola ocupa quase a folha inteira. Uma linha tracejada mostra o tamanho bom."
+          "detalhe": "A bola ocupa boa parte da folha. Uma linha tracejada mostra o tamanho bom."
         },
         {
           "ancora": "Toco no Balde, o verde. Ele enche a forma de cor.",
@@ -15477,43 +15550,48 @@
           "detalhe": "A mão toca dentro da bola, e ela fica amarela."
         },
         {
-          "ancora": "Para o rosto, eu toco no Lápis, o azul, e escolho o preto.",
-          "alvo": "helena",
-          "pose": "escuta",
-          "pausaS": 2.5,
-          "junto": true
-        },
-        {
-          "ancora": "Para o rosto, eu toco no Lápis, o azul, e escolho o preto.",
-          "alvo": "lapis-do-pinta",
+          "ancora": "Agora vem o rosto. Lá em cima, toco em Carinhas.",
+          "alvo": "carinhas-do-pinta",
           "mecanismo": "contorno-progressivo",
-          "detalhe": "A mão toca no Lápis, em cima na coluna da esquerda. Depois, toca no preto, nas cores. Tempo de ver: 2,5 s sem fala."
+          "detalhe": "A mão toca em Carinhas e abre a janela de estilos."
         },
         {
-          "ancora": "Com o dedo, faço um olho, outro olho e a boca.",
-          "alvo": "helena",
-          "pose": "escuta",
-          "pausaS": 2.5,
-          "junto": true
-        },
-        {
-          "ancora": "Com o dedo, faço um olho, outro olho e a boca.",
-          "alvo": "desenho-da-helena",
-          "mecanismo": "mover",
-          "detalhe": "O dedo desenha um olho, o outro e a boca, um de cada vez. Tempo de ver: 2,5 s sem fala."
-        },
-        {
-          "ancora": "Se sair torto, tem um jeito: a setinha que volta, lá em cima, desfaz.",
-          "alvo": "helena",
-          "pose": "escuta",
-          "pausaS": 2.5,
-          "junto": true
-        },
-        {
-          "ancora": "Se sair torto, tem um jeito: a setinha que volta, lá em cima, desfaz.",
-          "alvo": "desfazer-do-pinta",
+          "ancora": "Eu escolho Bichinho. Olha os bigodes!",
+          "alvo": "estilo-bichinho",
           "mecanismo": "contorno-progressivo",
-          "detalhe": "A setinha de desfazer, no alto do Pinta, ganha um contorno. A mão toca nela, e o último traço some. O dedo faz a boca de novo. Tempo de ver: 2,5 s sem fala."
+          "detalhe": "A mão toca em Bichinho. O rosto muda na prévia."
+        },
+        {
+          "ancora": "O rosto ficou um pouco alto. Seguro o rostinho e arrasto para o meio da bola.",
+          "alvo": "helena",
+          "pose": "escuta",
+          "pausaS": 1.5,
+          "junto": true
+        },
+        {
+          "ancora": "O rosto ficou um pouco alto. Seguro o rostinho e arrasto para o meio da bola.",
+          "alvo": "rosto-do-pinta",
+          "mecanismo": "contorno-progressivo",
+          "detalhe": "O dedo desce com a carinha até o centro da bola. Tempo de ver: 1,5 s sem fala."
+        },
+        {
+          "ancora": "Pra ver o Pingo sorrir, toco em Feliz.",
+          "alvo": "helena",
+          "pose": "escuta",
+          "pausaS": 1.5,
+          "junto": true
+        },
+        {
+          "ancora": "Pra ver o Pingo sorrir, toco em Feliz.",
+          "alvo": "teste-feliz",
+          "mecanismo": "contorno-progressivo",
+          "detalhe": "O dedo toca em Feliz. Os olhos se fecham, e o gatinho sorri. Tempo de ver: 1,5 s sem fala."
+        },
+        {
+          "ancora": "Esse é só um teste. Toco em Pronto, aqui na janela. O rosto volta ao normal.",
+          "alvo": "pronto-da-carinha",
+          "mecanismo": "contorno-progressivo",
+          "detalhe": "O dedo toca no Pronto da janela. O gatinho aparece na folha com os olhos abertos."
         },
         {
           "ancora": "E no seu jogo, quem vai morar?",
@@ -15535,7 +15613,7 @@
           "detalhe": "A folha em branco, com as ferramentas e as cores à vista. Tempo de ver: 1,5 s sem fala."
         },
         {
-          "ancora": "Toque em Formas, o amarelo.",
+          "ancora": "Toque em Formas, o botão roxo.",
           "alvo": "formas-do-pinta",
           "mecanismo": "contorno-progressivo",
           "detalhe": "A mão toca em Formas, e as três formas abrem."
@@ -15563,7 +15641,7 @@
           "ancora": "Agora, toque em Maior até o corpo ficar bem grande.",
           "alvo": "maior-do-pinta",
           "mecanismo": "contorno-progressivo",
-          "detalhe": "A mão toca quatro vezes em Maior, em cima da folha. A bola cresce a cada toque. Tempo de ver: 2,5 s sem fala."
+          "detalhe": "A mão toca cinco vezes em Maior, em cima da folha. A bola cresce a cada toque. Tempo de ver: 2,5 s sem fala."
         },
         {
           "ancora": "Para pintar, toque no Balde, o verde.",
@@ -15591,23 +15669,35 @@
           "detalhe": "A mão toca dentro da bola, e ela fica amarela."
         },
         {
-          "ancora": "Para o rosto, toque no Lápis, o azul.",
-          "alvo": "lapis-do-pinta",
+          "ancora": "Para o rosto, toque em Carinhas, lá em cima.",
+          "alvo": "carinhas-do-pinta",
           "mecanismo": "contorno-progressivo",
-          "detalhe": "A mão toca no Lápis, em cima na coluna da esquerda."
+          "detalhe": "O dedo abre a janela de estilos."
         },
         {
-          "ancora": "Escolha outra cor e desenhe com o dedo.",
+          "ancora": "Escolha o rosto que você quiser.",
+          "alvo": "estilo-bichinho",
+          "mecanismo": "contorno-progressivo",
+          "detalhe": "O dedo aponta as opções e toca em Bichinho."
+        },
+        {
+          "ancora": "Arraste o rostinho para o lugar certo.",
           "alvo": "helena",
           "pose": "escuta",
-          "pausaS": 3,
+          "pausaS": 1.5,
           "junto": true
         },
         {
-          "ancora": "Escolha outra cor e desenhe com o dedo.",
-          "alvo": "desenho-da-helena",
+          "ancora": "Arraste o rostinho para o lugar certo.",
+          "alvo": "rosto-do-pinta",
           "mecanismo": "contorno-progressivo",
-          "detalhe": "A mão toca no preto. O dedo faz os olhos e a boca. Tempo de ver: 3 s sem fala."
+          "detalhe": "O rosto acompanha o dedo até o centro da bola. Tempo de ver: 1,5 s sem fala."
+        },
+        {
+          "ancora": "Na janela das carinhas, toque em Pronto.",
+          "alvo": "pronto-da-carinha",
+          "mecanismo": "contorno-progressivo",
+          "detalhe": "O dedo fecha a janela pelo Pronto e a folha volta."
         },
         {
           "ancora": "Quando gostar, toque em Enviar meu desenho, lá em cima.",
@@ -15616,19 +15706,19 @@
           "detalhe": "A câmera aproxima a barra de cima da aula. A mão toca em Enviar meu desenho, ao lado de Reduzir."
         },
         {
-          "ancora": "Depois, toque em Enviar.",
+          "ancora": "Se quiser, conte quem você desenhou. Depois, toque em Enviar.",
           "alvo": "botao-confirmar-desenho",
           "mecanismo": "contorno-progressivo",
-          "detalhe": "Na janela “Enviar o seu desenho?”, a mão toca em Enviar."
+          "detalhe": "Na janela “Enviar o seu desenho?”, destaque Falar e a mão toca em Enviar."
         }
       ],
-      "terminaEm": "o desenho pronto na folha e o botão de enviar o desenho em destaque"
+      "terminaEm": "o rosto pronto e a confirmação do envio do desenho"
     },
     {
       "clipe": "criacao-de-jogos-explorador-a08-p03",
       "aula": 8,
       "titulo": "O desenho entra no jogo",
-      "duracaoEstimadaS": 92,
+      "duracaoEstimadaS": 94,
       "elenco": ["helena"],
       "cenario": "estudio-cena-viva",
       "objetos": [
@@ -15649,7 +15739,7 @@
           "alvo": "heroi-da-crianca"
         },
         {
-          "ancora": "Embaixo do palco, eu toco no monstrinho. Os blocos vão ser dele.",
+          "ancora": "Embaixo do palco, eu toco no gatinho. Os blocos vão ser dele.",
           "plano": "detalhe",
           "alvo": "heroi-da-crianca-na-fileira"
         },
@@ -15749,10 +15839,10 @@
           "ancora": "Olha quem chegou ao palco: o desenho!",
           "alvo": "heroi-da-crianca",
           "mecanismo": "contorno-progressivo",
-          "detalhe": "O palco da floresta, com o monstrinho amarelo na primeira casa e a estrela na casa da frente."
+          "detalhe": "O palco da floresta, com o gatinho amarelo na primeira casa e a estrela na casa da frente."
         },
         {
-          "ancora": "Embaixo do palco, eu toco no monstrinho. Os blocos vão ser dele.",
+          "ancora": "Embaixo do palco, eu toco no gatinho. Os blocos vão ser dele.",
           "alvo": "heroi-da-crianca-na-fileira",
           "mecanismo": "contorno-progressivo",
           "detalhe": "Embaixo do palco, na fileira Personagens, a mão toca no personagem desenhado. A miniatura ganha o contorno dourado."
@@ -15767,7 +15857,7 @@
           "ancora": "Toco no Ao tocar, o da mãozinha. Ele espera alguém tocar no personagem.",
           "alvo": "gaveta-quando",
           "mecanismo": "contorno-progressivo",
-          "detalhe": "A mão toca no bloco Ao tocar. O bloco aparece na mesa, com o monstrinho dentro. A câmera mostra a gaveta e a mesa juntas."
+          "detalhe": "A mão toca no bloco Ao tocar. O bloco aparece na mesa, com o gatinho dentro. A câmera mostra a gaveta e a mesa juntas."
         },
         {
           "ancora": "Agora, a gaveta azul, a da seta.",
@@ -15818,13 +15908,13 @@
           "ocorrencia": 2,
           "alvo": "heroi-da-crianca",
           "mecanismo": "mover",
-          "detalhe": "A mão toca no monstrinho, e ele anda uma casa para a direita."
+          "detalhe": "A mão toca no gatinho, e ele anda uma casa para a direita."
         },
         {
           "ancora": "Agora é a sua vez!",
           "alvo": "mesa",
           "mecanismo": "contorno-progressivo",
-          "detalhe": "A mesa volta a ficar vazia, e o monstrinho volta para a primeira casa."
+          "detalhe": "A mesa volta a ficar vazia, e o gatinho volta para a primeira casa."
         },
         {
           "ancora": "Escolha o seu personagem, embaixo do palco.",
@@ -15945,7 +16035,7 @@
           "alvo": "gaveta-quando"
         },
         {
-          "ancora": "A primeira figura é a estrela. Na segunda, eu toco e escolho o meu monstrinho.",
+          "ancora": "A primeira figura é a estrela. Na segunda, eu toco e escolho o meu gatinho.",
           "plano": "detalhe",
           "alvo": "menu-de-personagens"
         },
@@ -16084,7 +16174,7 @@
           "ancora": "O nosso personagem já anda com um toque.",
           "alvo": "heroi-da-crianca",
           "mecanismo": "mover",
-          "detalhe": "O Estúdio com o programa do monstrinho. Ele anda uma casa."
+          "detalhe": "A Helena abre em plano próximo. Depois o Estúdio com o programa do gatinho. Ele anda uma casa."
         },
         {
           "ancora": "Quem foge é a estrela. Então eu toco nela, embaixo do palco.",
@@ -16105,17 +16195,17 @@
           "detalhe": "A mão toca no bloco Encostar. O bloco aparece na mesa, num grupo novo, com a estrela na primeira figura. A câmera mostra a gaveta e a mesa juntas."
         },
         {
-          "ancora": "A primeira figura é a estrela. Na segunda, eu toco e escolho o meu monstrinho.",
+          "ancora": "A primeira figura é a estrela. Na segunda, eu toco e escolho o meu gatinho.",
           "alvo": "helena",
           "pose": "escuta",
           "pausaS": 2.5,
           "junto": true
         },
         {
-          "ancora": "A primeira figura é a estrela. Na segunda, eu toco e escolho o meu monstrinho.",
+          "ancora": "A primeira figura é a estrela. Na segunda, eu toco e escolho o meu gatinho.",
           "alvo": "menu-de-personagens",
           "mecanismo": "contorno-progressivo",
-          "detalhe": "A primeira figura ganha um contorno. A mão toca na segunda, o menu abre, ela toca no monstrinho, e o bloco muda. Tempo de ver: 2,5 s sem fala."
+          "detalhe": "A primeira figura ganha um contorno. A mão toca na segunda, o menu abre, ela toca no gatinho, e o bloco muda. Tempo de ver: 2,5 s sem fala."
         },
         {
           "ancora": "Para o prêmio, eu abro a gaveta verde, a da estrela.",
@@ -16184,7 +16274,7 @@
           "ancora": "Um toque: ele encosta, o placar ganha uma estrela, e ela foge.",
           "alvo": "estrela",
           "mecanismo": "mover",
-          "detalhe": "A mão toca no monstrinho. Ele anda uma casa e encosta. O placar acende uma estrela, e a estrela do palco foge duas casas. Tempo de ver: 2,5 s sem fala."
+          "detalhe": "A mão toca no gatinho. Ele anda uma casa e encosta. O placar acende uma estrela, e a estrela do palco foge duas casas. Tempo de ver: 2,5 s sem fala."
         },
         {
           "ancora": "Agora precisa de dois toques para alcançar. Dá para correr atrás dela!",
@@ -16197,7 +16287,7 @@
           "ancora": "Agora precisa de dois toques para alcançar. Dá para correr atrás dela!",
           "alvo": "heroi-da-crianca",
           "mecanismo": "mover",
-          "detalhe": "A mão toca duas vezes no monstrinho. Ele encosta na estrela outra vez, e ela foge de novo. Tempo de ver: 2,5 s sem fala."
+          "detalhe": "A mão toca duas vezes no gatinho. Ele encosta na estrela outra vez, e ela foge de novo. Tempo de ver: 2,5 s sem fala."
         },
         {
           "ancora": "Agora é a sua vez!",
@@ -16351,7 +16441,7 @@
           "plano": "conjunto"
         },
         {
-          "ancora": "Quem vai comemorar é o monstrinho. Eu toco nele, embaixo do palco.",
+          "ancora": "Quem vai comemorar é o gatinho. Eu toco nele, embaixo do palco.",
           "plano": "detalhe",
           "alvo": "heroi-da-crianca-na-fileira"
         },
@@ -16405,7 +16495,7 @@
           "plano": "conjunto"
         },
         {
-          "ancora": "Vou apertar Rodar e tocar no monstrinho até o final.",
+          "ancora": "Vou apertar Rodar e tocar no gatinho até o final.",
           "plano": "detalhe",
           "alvo": "botao-rodar"
         },
@@ -16500,7 +16590,7 @@
           "ancora": "Já tem personagem e já tem regra.",
           "alvo": "heroi-da-crianca",
           "mecanismo": "mover",
-          "detalhe": "O Estúdio com os dois grupos. O monstrinho corre atrás da estrela."
+          "detalhe": "O Estúdio com os dois grupos. O gatinho corre atrás da estrela."
         },
         {
           "ancora": "Falta a festa do final!",
@@ -16508,7 +16598,7 @@
           "pose": "falando"
         },
         {
-          "ancora": "Quem vai comemorar é o monstrinho. Eu toco nele, embaixo do palco.",
+          "ancora": "Quem vai comemorar é o gatinho. Eu toco nele, embaixo do palco.",
           "alvo": "heroi-da-crianca-na-fileira",
           "mecanismo": "contorno-progressivo",
           "detalhe": "Embaixo do palco, na fileira Personagens, a mão toca no personagem desenhado. A miniatura ganha o contorno dourado."
@@ -16523,7 +16613,7 @@
           "ancora": "Toco no Juntar, o da estrela. Ele espera o placar chegar a um número.",
           "alvo": "gaveta-quando",
           "mecanismo": "contorno-progressivo",
-          "detalhe": "A mão toca no bloco Juntar. O bloco aparece na mesa, num grupo novo, com o monstrinho dentro. A câmera mostra a gaveta e a mesa juntas."
+          "detalhe": "A mão toca no bloco Juntar. O bloco aparece na mesa, num grupo novo, com o gatinho dentro. A câmera mostra a gaveta e a mesa juntas."
         },
         {
           "ancora": "Eu toco no número e escolho o três.",
@@ -16581,14 +16671,14 @@
           "pausaS": 3
         },
         {
-          "ancora": "Vou apertar Rodar e tocar no monstrinho até o final.",
+          "ancora": "Vou apertar Rodar e tocar no gatinho até o final.",
           "alvo": "helena",
           "pose": "escuta",
           "pausaS": 1,
           "junto": true
         },
         {
-          "ancora": "Vou apertar Rodar e tocar no monstrinho até o final.",
+          "ancora": "Vou apertar Rodar e tocar no gatinho até o final.",
           "alvo": "botao-rodar",
           "mecanismo": "contorno-progressivo",
           "detalhe": "A mão toca em Rodar, o botão verde em cima do palco. O jogo liga. Tempo de ver: 1 s sem fala."
@@ -16604,7 +16694,7 @@
           "ancora": "Uma, duas, três estrelas! Fim de jogo!",
           "alvo": "placar-de-estrelas",
           "mecanismo": "mover",
-          "detalhe": "A mão toca no monstrinho, um toque de cada vez. O placar enche, ele sorri, as palmas tocam, e a estrela grande aparece. Tempo de ver: 3 s sem fala."
+          "detalhe": "A mão toca no gatinho, um toque de cada vez. O placar enche, ele sorri, as palmas tocam, e a estrela grande aparece. Tempo de ver: 3 s sem fala."
         },
         {
           "ancora": "Agora é a sua vez!",
@@ -16730,7 +16820,7 @@
       "clipe": "criacao-de-jogos-explorador-a08-p06",
       "aula": 8,
       "titulo": "Uma mudança, um teste",
-      "duracaoEstimadaS": 91,
+      "duracaoEstimadaS": 97,
       "elenco": ["helena", "dede-crianca", "debinha-crianca"],
       "cenario": "estudio-cena-viva",
       "objetos": [
@@ -16777,7 +16867,7 @@
           "alvo": "mesa"
         },
         {
-          "ancora": "Se quiser um desafio extra, faça a estrela crescer quando foge. O bloco Crescer mora na gaveta roxa.",
+          "ancora": "Se quiser um desafio extra, faça a estrela crescer quando foge. No grupo da estrela, toque no Andar. Abra a gaveta roxa e toque em Crescer. Ele fica embaixo desse Andar.",
           "plano": "detalhe",
           "alvo": "gaveta-jeito"
         },
@@ -16837,7 +16927,7 @@
           "ancora": "Embaixo do palco, do lado direito, ficam os cenários.",
           "alvo": "fileira-de-cenarios",
           "mecanismo": "contorno-progressivo",
-          "detalhe": "A fileira Cenários, à direita dos personagens, ganha um contorno. A mão não toca em nada."
+          "detalhe": "A fileira Cenários, abaixo dos personagens, ganha um contorno. A mão não toca em nada."
         },
         {
           "ancora": "Eu toco na praia. Mudei só o lugar: os blocos ficaram iguais.",
@@ -16869,7 +16959,7 @@
           "ancora": "Para saber, eu testo: aperto Rodar e jogo até o final.",
           "alvo": "botao-rodar",
           "mecanismo": "contorno-progressivo",
-          "detalhe": "A mão toca em Rodar, o botão verde em cima do palco. O jogo liga. A mão toca no monstrinho até o placar encher. Tempo de ver: 4 s sem fala."
+          "detalhe": "A mão toca em Rodar, o botão verde em cima do palco. O jogo liga. A mão toca no gatinho até o placar encher. Tempo de ver: 4 s sem fala."
         },
         {
           "ancora": "No seu jogo, você escolhe o que melhorar: o cenário, o som da festa ou a carinha.",
@@ -16885,10 +16975,10 @@
           "detalhe": "Os cenários, o Som e a Carinha ganham um contorno, um de cada vez. Ninguém toca neles. Tempo de ver: 2,5 s sem fala."
         },
         {
-          "ancora": "Se quiser um desafio extra, faça a estrela crescer quando foge. O bloco Crescer mora na gaveta roxa.",
+          "ancora": "Se quiser um desafio extra, faça a estrela crescer quando foge. No grupo da estrela, toque no Andar. Abra a gaveta roxa e toque em Crescer. Ele fica embaixo desse Andar.",
           "alvo": "gaveta-jeito",
           "mecanismo": "contorno-progressivo",
-          "detalhe": "A gaveta roxa abre, e o bloco Crescer ganha um contorno. Ninguém toca nele."
+          "detalhe": "Mostre o Andar de duas casas, a gaveta Jeito, o Crescer e o encaixe no grupo da estrela."
         },
         {
           "ancora": "Agora é a sua vez!",

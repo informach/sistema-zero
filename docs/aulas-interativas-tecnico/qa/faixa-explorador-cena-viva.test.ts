@@ -603,11 +603,50 @@ describe('a conferência olha o que acontece no jogo', () => {
     expect(falta(slug, 3, parado)).toBe('robo-chega')
   })
 
+  test('mesa 3D: o foguete sobe duas alturas sem mudar de casa e só pousa depois de atravessar', () => {
+    const slug = 'o-foguete-na-mesa-3d'
+    const subir = 'eu.andar("subir", 2);'
+    const teste = (passo: number, codigo: string) => falta(slug, passo, codigo)
+    expect(teste(1, trocar(gabarito(slug, 1), subir, 'eu.andar("subir", 1);'))).toBe('foguete-sobe')
+    expect(teste(1, trocar(gabarito(slug, 1), subir, subir + ' eu.andar("direita", 1);'))).toBe(
+      'duas-alturas',
+    )
+    expect(teste(2, trocar(gabarito(slug, 2), subir, subir + ' eu.andar("baixo", 1);'))).toBe(
+      'passa-por-cima',
+    )
+    expect(teste(2, gabarito(slug, 3))).toBe('passa-por-cima')
+    const pousar = 'eu.andar("descer", 2);'
+    expect(teste(3, trocar(gabarito(slug, 3), pousar, pousar + ' eu.andar("baixo", 1);'))).toBe(
+      'pousa-na-estrela',
+    )
+    expect(teste(4, trocar(gabarito(slug, 4), 'eu.som("palma");', ''))).toBe('ganha-e-termina')
+  })
+
   test('mesa 3D: descer menos do que subiu não pousa', () => {
     const slug = 'o-foguete-na-mesa-3d'
     expect(
       falta(slug, 3, trocar(gabarito(slug, 3), 'eu.andar("descer", 2);', 'eu.andar("descer", 1);')),
     ).toBe('pousa-na-estrela')
+  })
+
+  test('meu jogo: uma casa por toque, duas para a fuga e festa com o personagem certo', () => {
+    const slug = 'meu-jogo-de-explorador'
+    const teste = (p: number, de: string, por: string) =>
+      falta(slug, p, trocar(gabarito(slug, p), de, por))
+    expect(teste(1, 'eu.andar("direita", 1);', 'eu.andar("direita", 2);')).toBe(
+      'um-passo-por-toque',
+    )
+    expect(teste(2, 'eu.andar("direita", 2);', 'eu.andar("direita", 1);')).toBe('foge-duas-casas')
+    expect(teste(3, 'eu.cara("feliz");', '')).toBe('fim-com-tres')
+    expect(teste(3, 'eu.som("palma");', '')).toBe('fim-com-tres')
+    expect(
+      teste(
+        3,
+        'quando: "juntar",\n      quem: "meu-heroi"',
+        'quando: "juntar",\n      quem: "pronta:estrela"',
+      ),
+    ).toBe('tres-estrelas')
+    expect(teste(4, 'eu.cara("feliz");', 'eu.cara("triste");')).toBeNull()
   })
 
   test('meu jogo: três encontros enchem o placar e terminam o jogo', () => {

@@ -45,15 +45,15 @@ export const meuJogoDeExplorador: FalasDoCurso = {
     {
       titulo: 'O jogo que falta',
       cenario: 'sala-do-clube',
-      terminaEm: 'o robô e a estrela parados e o contorno em Rodar',
+      terminaEm: 'o primeiro ponto no placar e a mão mostrando onde tocar de novo',
       partes: [
         ...abertura('E o Zappy não ia perder este dia.', 'Quero ver o seu personagem!'),
         ...promessa(
           'Hoje você vai desenhar um personagem e fazer um jogo inteiro com ele.',
           'folha-em-branco',
-          'Uma folha em branco e o palco do jogo entram ao lado da Helena.',
+          'Ao lado da Helena aparece uma folha com lápis e depois o gatinho amarelo.',
         ),
-        ...vamos('A folha e o palco saem.'),
+        ...vamos('A Helena volta ao centro.'),
         VIVA,
         cena(
           'A Debinha segura uma estrela de papel, e o Dedé quer alcançar.',
@@ -75,9 +75,9 @@ export const meuJogoDeExplorador: FalasDoCurso = {
         ALEGRE,
         cena(
           'Aí a estrela foge!',
-          'A Debinha dá dois passos para longe, com a estrela. O Dedé ri.',
+          'A estrela escapa para cima e o Dedé se surpreende.',
           [
-            [DEBINHA, 'andar'],
+            [DEBINHA, 'apresentar'],
             [DEDE, 'surpresa'],
           ],
           'a regra',
@@ -86,12 +86,12 @@ export const meuJogoDeExplorador: FalasDoCurso = {
         CURIOSA,
         pensa(
           'Desse jeito, a brincadeira não acaba nunca. O que falta?',
-          'O Dedé e a Debinha param, cansados, e olham para a câmera.',
+          'O Dedé volta ao lugar e pensa.',
         ),
         VIVA,
         cena(
-          'Falta combinar um final: com três estrelas, acabou!',
-          'A Helena mostra um cartaz com três estrelas e uma bandeira de chegada.',
+          'Falta combinar um final! Cada vez que o Dedé encosta na estrela, ganha um ponto. Com três pontos, acabou!',
+          'A Helena mostra um cartaz com três estrelas que se acendem uma a uma.',
           [h('apresentar')],
           'todo jogo tem um fim',
           ['cartaz-do-final', 'aparecer'],
@@ -105,16 +105,22 @@ export const meuJogoDeExplorador: FalasDoCurso = {
           1.5,
         ),
         ve(
-          'Depois, toque várias vezes no robô e descubra quando o jogo termina.',
+          'Toque no robô. Ele anda uma casa!',
           'robo',
-          'A mão toca no robô. A cada encontro, a estrela foge e o placar sobe.',
+          'A mão toca no robô. A estrela foge duas casas, e o placar sobe.',
+          1.5,
+        ),
+        ve(
+          'Espere a estrela parar. Toque no robô de novo e descubra quando o jogo termina.',
+          'robo',
+          'A mão toca de novo e o robô anda mais uma casa.',
         ),
       ],
     },
     {
       titulo: 'O seu personagem',
       cenario: PINTA,
-      terminaEm: 'o desenho pronto na folha e o botão de enviar o desenho em destaque',
+      terminaEm: 'o rosto pronto e a confirmação do envio do desenho',
       partes: [
         VIVA,
         ve(
@@ -126,32 +132,32 @@ export const meuJogoDeExplorador: FalasDoCurso = {
         ve(
           'Deste lado ficam as ferramentas. Do outro, as cores.',
           'ferramentas-do-pinta',
-          'A coluna da esquerda, com as cinco ferramentas, ganha um contorno. Depois, as doze cores, à direita.',
-          2.5,
+          'A coluna da esquerda, com as cinco ferramentas, ganha um contorno. Depois, a paleta de cores, à direita.',
+          1,
         ),
-        'O meu personagem vai ser um monstrinho. Eu começo pelo corpo.',
+        'Vou fazer um gatinho redondo, o Pingo! Primeiro, o corpo.',
         ve(
-          'Toco em Formas, o amarelo, e aparecem três: quadrado, bola e coração.',
+          'Toco em Formas, o botão roxo. Olha as opções! Quadrado, bola e coração.',
           'formas-do-pinta',
-          'A mão toca em Formas. As três formas abrem em cima da folha, e cada uma ganha um contorno quando é falada.',
+          'A mão toca em Formas. As três formas abrem do lado esquerdo da folha, e cada uma ganha um contorno quando é falada.',
           2.5,
         ),
         ve('Eu escolho a bola.', 'bola-do-pinta', 'A mão toca na Bola, e ela fica marcada.', 1.5),
         roda(
-          'Agora toco no meio da folha, e a bola aparece.',
+          'Agora, toco no meio da folha. Apareceu uma bola com a borda azul!',
           'desenho-da-helena',
           'A mão toca no meio da folha. Uma bola azul, só com o contorno, aparece ali.',
         ),
         roda(
-          'Ela ficou pequena. Eu toco em Maior algumas vezes, e ela cresce.',
+          'A bola ficou pequena. Aqui do lado, toco em Maior. A cada toque, ela cresce.',
           'desenho-da-helena',
-          'Em cima da folha, a mão toca quatro vezes em Maior, o botão das duas setinhas para fora. A bola cresce a cada toque.',
+          'À esquerda da folha, a mão toca cinco vezes em Maior, o botão das duas setinhas para fora. A bola cresce a cada toque.',
           2.5,
         ),
         ve(
           'Grande assim, ela aparece bem no jogo!',
           'folha-do-pinta',
-          'A bola ocupa quase a folha inteira. Uma linha tracejada mostra o tamanho bom.',
+          'A bola ocupa boa parte da folha. Uma linha tracejada mostra o tamanho bom.',
         ),
         VIVA,
         'Agora, a cor.',
@@ -172,25 +178,35 @@ export const meuJogoDeExplorador: FalasDoCurso = {
           'desenho-da-helena',
           'A mão toca dentro da bola, e ela fica amarela.',
         ),
+        VIVA,
         ve(
-          'Para o rosto, eu toco no Lápis, o azul, e escolho o preto.',
-          'lapis-do-pinta',
-          'A mão toca no Lápis, em cima na coluna da esquerda. Depois, toca no preto, nas cores.',
-          2.5,
+          'Agora vem o rosto. Lá em cima, toco em Carinhas.',
+          'carinhas-do-pinta',
+          'A mão toca em Carinhas e abre a janela de estilos.',
         ),
-        roda(
-          'Com o dedo, faço um olho, outro olho e a boca.',
-          'desenho-da-helena',
-          'O dedo desenha um olho, o outro e a boca, um de cada vez.',
-          2.5,
-        ),
-        APOIO,
         ve(
-          'Se sair torto, tem um jeito: a setinha que volta, lá em cima, desfaz.',
-          'desfazer-do-pinta',
-          'A setinha de desfazer, no alto do Pinta, ganha um contorno. A mão toca nela, e o último traço some. O dedo faz a boca de novo.',
-          2.5,
+          'Eu escolho Bichinho. Olha os bigodes!',
+          'estilo-bichinho',
+          'A mão toca em Bichinho. O rosto muda na prévia.',
         ),
+        ve(
+          'O rosto ficou um pouco alto. Seguro o rostinho e arrasto para o meio da bola.',
+          'rosto-do-pinta',
+          'O dedo desce com a carinha até o centro da bola.',
+          1.5,
+        ),
+        ve(
+          'Pra ver o Pingo sorrir, toco em Feliz.',
+          'teste-feliz',
+          'O dedo toca em Feliz. Os olhos se fecham, e o gatinho sorri.',
+          1.5,
+        ),
+        ve(
+          'Esse é só um teste. Toco em Pronto, aqui na janela. O rosto volta ao normal.',
+          'pronto-da-carinha',
+          'O dedo toca no Pronto da janela. O gatinho aparece na folha com os olhos abertos.',
+        ),
+        'Quando ele ganhar o jogo, vamos usar um bloco pra ele sorrir de novo!',
         CURIOSA,
         pensa(
           'E no seu jogo, quem vai morar?',
@@ -206,7 +222,7 @@ export const meuJogoDeExplorador: FalasDoCurso = {
           1.5,
         ),
         ve(
-          'Toque em Formas, o amarelo.',
+          'Toque em Formas, o botão roxo.',
           'formas-do-pinta',
           'A mão toca em Formas, e as três formas abrem.',
         ),
@@ -223,7 +239,7 @@ export const meuJogoDeExplorador: FalasDoCurso = {
         ve(
           'Agora, toque em Maior até o corpo ficar bem grande.',
           'maior-do-pinta',
-          'A mão toca quatro vezes em Maior, em cima da folha. A bola cresce a cada toque.',
+          'A mão toca cinco vezes em Maior, em cima da folha. A bola cresce a cada toque.',
           2.5,
         ),
         ve(
@@ -243,15 +259,25 @@ export const meuJogoDeExplorador: FalasDoCurso = {
           'A mão toca dentro da bola, e ela fica amarela.',
         ),
         ve(
-          'Para o rosto, toque no Lápis, o azul.',
-          'lapis-do-pinta',
-          'A mão toca no Lápis, em cima na coluna da esquerda.',
+          'Para o rosto, toque em Carinhas, lá em cima.',
+          'carinhas-do-pinta',
+          'O dedo abre a janela de estilos.',
         ),
         ve(
-          'Escolha outra cor e desenhe com o dedo.',
-          'desenho-da-helena',
-          'A mão toca no preto. O dedo faz os olhos e a boca.',
-          3,
+          'Escolha o rosto que você quiser.',
+          'estilo-bichinho',
+          'O dedo aponta as opções e toca em Bichinho.',
+        ),
+        ve(
+          'Arraste o rostinho para o lugar certo.',
+          'rosto-do-pinta',
+          'O rosto acompanha o dedo até o centro da bola.',
+          1.5,
+        ),
+        ve(
+          'Na janela das carinhas, toque em Pronto.',
+          'pronto-da-carinha',
+          'O dedo fecha a janela pelo Pronto e a folha volta.',
         ),
         ve(
           'Quando gostar, toque em Enviar meu desenho, lá em cima.',
@@ -259,9 +285,9 @@ export const meuJogoDeExplorador: FalasDoCurso = {
           'A câmera aproxima a barra de cima da aula. A mão toca em Enviar meu desenho, ao lado de Reduzir.',
         ),
         ve(
-          'Depois, toque em Enviar.',
+          'Se quiser, conte quem você desenhou. Depois, toque em Enviar.',
           'botao-confirmar-desenho',
-          'Na janela “Enviar o seu desenho?”, a mão toca em Enviar.',
+          'Na janela “Enviar o seu desenho?”, destaque Falar e a mão toca em Enviar.',
           1.5,
         ),
       ],
@@ -272,17 +298,17 @@ export const meuJogoDeExplorador: FalasDoCurso = {
       ve(
         'Olha quem chegou ao palco: o desenho!',
         'heroi-da-crianca',
-        'O palco da floresta, com o monstrinho amarelo na primeira casa e a estrela na casa da frente.',
+        'O palco da floresta, com o gatinho amarelo na primeira casa e a estrela na casa da frente.',
       ),
-      'Aqui eu uso o meu monstrinho. No seu Estúdio, aparece o que você desenhou.',
+      'Aqui está o Pingo, meu gatinho. No seu Estúdio, aparece o que você desenhou.',
       'Primeiro, ele precisa andar. A cada toque, uma casa.',
       CALMA,
-      oDesenho('Embaixo do palco, eu toco no monstrinho. Os blocos vão ser dele.'),
+      oDesenho('Embaixo do palco, eu toco no gatinho. Os blocos vão ser dele.'),
       abre('Abro a gaveta amarela, a da bandeira.', 'quando'),
       toca(
         'Toco no Ao tocar, o da mãozinha. Ele espera alguém tocar no personagem.',
         'Ao tocar',
-        'O bloco aparece na mesa, com o monstrinho dentro.',
+        'O bloco aparece na mesa, com o gatinho dentro.',
       ),
       abre('Agora, a gaveta azul, a da seta.', 'mover'),
       toca('Toco no Andar, o das duas pegadas.', 'Andar', 'O Andar encaixa embaixo do Ao tocar.'),
@@ -302,11 +328,11 @@ export const meuJogoDeExplorador: FalasDoCurso = {
       roda(
         'Uma!',
         'heroi-da-crianca',
-        'A mão toca no monstrinho, e ele anda uma casa para a direita.',
+        'A mão toca no gatinho, e ele anda uma casa para a direita.',
       ),
-      'Para ele andar mais, é só tocar de novo.',
+      'Ele encostou na estrela! Ela ficou parada porque ainda não ensinamos a estrela a fugir.',
       ...vez(
-        'A mesa volta a ficar vazia, e o monstrinho volta para a primeira casa.',
+        'A mesa volta a ficar vazia, e o gatinho volta para a primeira casa.',
         oDesenho('Escolha o seu personagem, embaixo do palco.'),
         abre('Abra a gaveta amarela, a da bandeira.', 'quando'),
         toca(
@@ -337,7 +363,7 @@ export const meuJogoDeExplorador: FalasDoCurso = {
       roda(
         'O nosso personagem já anda com um toque.',
         'heroi-da-crianca',
-        'O Estúdio com o programa do monstrinho. Ele anda uma casa.',
+        'A Helena abre em plano próximo. Depois o Estúdio com o programa do gatinho. Ele anda uma casa.',
       ),
       'Agora vem a regra do jogo: encostou, ganhou uma estrela, e ela foge!',
       CALMA,
@@ -349,9 +375,9 @@ export const meuJogoDeExplorador: FalasDoCurso = {
         'O bloco aparece na mesa, num grupo novo, com a estrela na primeira figura.',
       ),
       muda(
-        'A primeira figura é a estrela. Na segunda, eu toco e escolho o meu monstrinho.',
+        'A primeira figura é a estrela. Na segunda, eu toco e escolho o meu gatinho.',
         'menu-de-personagens',
-        'A primeira figura ganha um contorno. A mão toca na segunda, o menu abre, ela toca no monstrinho, e o bloco muda.',
+        'A primeira figura ganha um contorno. A mão toca na segunda, o menu abre, ela toca no gatinho, e o bloco muda.',
         2.5,
       ),
       abre('Para o prêmio, eu abro a gaveta verde, a da estrela.', 'cena'),
@@ -371,21 +397,21 @@ export const meuJogoDeExplorador: FalasDoCurso = {
       CURIOSA,
       pensa(
         'Ele anda uma casa a cada toque, e ela foge duas. O que vai acontecer?',
-        'O monstrinho e a estrela no palco, com as casas da frente livres. Ninguém se mexe.',
+        'O gatinho e a estrela no palco, com as casas da frente livres. Ninguém se mexe.',
       ),
       CALMA,
       rodar('Vamos ver.', 'O jogo liga.', 1),
       roda(
         'Um toque: ele encosta, o placar ganha uma estrela, e ela foge.',
         'estrela',
-        'A mão toca no monstrinho. Ele anda uma casa e encosta. O placar acende uma estrela, e a estrela do palco foge duas casas.',
+        'A mão toca no gatinho. Ele anda uma casa e encosta. O placar acende uma estrela, e a estrela do palco foge duas casas.',
         2.5,
       ),
       ALEGRE,
       roda(
         'Agora precisa de dois toques para alcançar. Dá para correr atrás dela!',
         'heroi-da-crianca',
-        'A mão toca duas vezes no monstrinho. Ele encosta na estrela outra vez, e ela foge de novo.',
+        'A mão toca duas vezes no gatinho. Ele encosta na estrela outra vez, e ela foge de novo.',
         2.5,
       ),
       ...vez(
@@ -446,7 +472,7 @@ export const meuJogoDeExplorador: FalasDoCurso = {
       roda(
         'Já tem personagem e já tem regra.',
         'heroi-da-crianca',
-        'O Estúdio com os dois grupos. O monstrinho corre atrás da estrela.',
+        'O Estúdio com os dois grupos. O gatinho corre atrás da estrela.',
       ),
       VIVA,
       crianca(
@@ -456,12 +482,12 @@ export const meuJogoDeExplorador: FalasDoCurso = {
       ),
       'Isso! Com três estrelas, ele sorri, tem festa, e o jogo acaba.',
       CALMA,
-      oDesenho('Quem vai comemorar é o monstrinho. Eu toco nele, embaixo do palco.'),
+      oDesenho('Quem vai comemorar é o gatinho. Eu toco nele, embaixo do palco.'),
       abre('Abro a gaveta amarela, a da bandeira.', 'quando'),
       toca(
         'Toco no Juntar, o da estrela. Ele espera o placar chegar a um número.',
         'Juntar',
-        'O bloco aparece na mesa, num grupo novo, com o monstrinho dentro.',
+        'O bloco aparece na mesa, num grupo novo, com o gatinho dentro.',
       ),
       muda(
         'Eu toco no número e escolho o três.',
@@ -483,12 +509,12 @@ export const meuJogoDeExplorador: FalasDoCurso = {
       PENSATIVA,
       'Não! O jogo terminaria antes do som. Por isso o Fim fica embaixo de todos.',
       CALMA,
-      rodar('Vou apertar Rodar e tocar no monstrinho até o final.', 'O jogo liga.', 1),
+      rodar('Vou apertar Rodar e tocar no gatinho até o final.', 'O jogo liga.', 1),
       ALEGRE,
       roda(
         'Uma, duas, três estrelas! Fim de jogo!',
         'placar-de-estrelas',
-        'A mão toca no monstrinho, um toque de cada vez. O placar enche, ele sorri, as palmas tocam, e a estrela grande aparece.',
+        'A mão toca no gatinho, um toque de cada vez. O placar enche, ele sorri, as palmas tocam, e a estrela grande aparece.',
         3,
       ),
       ...vez(
@@ -541,7 +567,7 @@ export const meuJogoDeExplorador: FalasDoCurso = {
       ve(
         'Embaixo do palco, do lado direito, ficam os cenários.',
         'fileira-de-cenarios',
-        'A fileira Cenários, à direita dos personagens, ganha um contorno. A mão não toca em nada.',
+        'A fileira Cenários, abaixo dos personagens, ganha um contorno. A mão não toca em nada.',
       ),
       ve(
         'Eu toco na praia. Mudei só o lugar: os blocos ficaram iguais.',
@@ -552,12 +578,12 @@ export const meuJogoDeExplorador: FalasDoCurso = {
       CURIOSA,
       pensa(
         'Será que o jogo ainda funciona?',
-        'O palco da praia, com o monstrinho e a estrela parados.',
+        'O palco da praia, com o gatinho e a estrela parados.',
       ),
       CALMA,
       rodar(
         'Para saber, eu testo: aperto Rodar e jogo até o final.',
-        'O jogo liga. A mão toca no monstrinho até o placar encher.',
+        'O jogo liga. A mão toca no gatinho até o placar encher.',
         4,
       ),
       ALEGRE,
@@ -571,9 +597,9 @@ export const meuJogoDeExplorador: FalasDoCurso = {
       ),
       APOIO,
       ve(
-        'Se quiser um desafio extra, faça a estrela crescer quando foge. O bloco Crescer mora na gaveta roxa.',
+        'Se quiser um desafio extra, faça a estrela crescer quando foge. No grupo da estrela, toque no Andar. Abra a gaveta roxa e toque em Crescer. Ele fica embaixo desse Andar.',
         'gaveta-jeito',
-        'A gaveta roxa abre, e o bloco Crescer ganha um contorno. Ninguém toca nele.',
+        'Mostre o Andar de duas casas, a gaveta Jeito, o Crescer e o encaixe no grupo da estrela.',
       ),
       ...vez(
         'O cenário volta para a floresta.',

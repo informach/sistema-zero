@@ -29,19 +29,30 @@ def ajustar(palavras, pontos):
 
 
 class Relogio:
-    def __init__(self, arquivo, parte, clipe, zappy=None, ajuste=None, tomada='zappy', marcas=None):
+    def __init__(self, arquivo, parte, clipe, zappy=None, ajuste=None, tomada='zappy', marcas=None, outras=()):
         tempos = json.loads((Path(__file__).parent / arquivo).read_text(encoding='utf8'))
         self.w = [list(p) for p in tempos[str(parte)]['palavras']]
         self.fim = tempos[str(parte)]['fim']
         if ajuste:
             ajustar(self.w, ajuste.get('tempos', []))
-        if zappy:
-            i, j = self.acha(zappy)
+            for em, duracao in reversed(ajuste.get('intervalosDeAcao', [])):
+                for p in self.w:
+                    if p[1] >= em:
+                        p[1] += duracao
+                        p[2] += duracao
+                self.fim += duracao
+        # A última substituição entra primeiro para manter as âncoras da gravação original.
+        falas = [(zappy, tomada, marcas)] if zappy else []
+        for fala, tomada, marcas in sorted([*falas, *outras], key=lambda f: self.acha(f[0])[0], reverse=True):
+            i, j = self.acha(fala)
             z = tempos[tomada]
             if marcas:
                 ajustar(z['palavras'], marcas)
             a, b = self.w[i][1], self.w[j][2]
-            corta_a, corta_b = max(a - .09, (self.w[i - 1][2] + a) / 2), min(b + .09, (b + self.w[j + 1][1]) / 2)
+            anterior = self.w[i - 1][2] if i else 0
+            proxima = self.w[j + 1][1] if j + 1 < len(self.w) else self.fim
+            corta_a = max(a - .09, (anterior + a) / 2)
+            corta_b = min(b + .09, (b + proxima) / 2)
             anda = z['fim'] - (corta_b - corta_a)
             self.w = self.w[:i] + [[p, corta_a + s, corta_a + e] for p, s, e in z['palavras']] + [[p, s + anda, e + anda] for p, s, e in self.w[j + 1:]]
             self.fim += anda

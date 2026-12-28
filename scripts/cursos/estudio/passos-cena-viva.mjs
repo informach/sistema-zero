@@ -261,6 +261,10 @@ async function percorrer(slug) {
       await espera(900)
     },
     /** O mesmo gesto entre dois pontos da tela: na mesa 3D, as casas são inclinadas. */
+    estrela3d: async () => {
+      const { x, y, width, height } = await jogo().locator('canvas').first().boundingBox()
+      await fazer.dedo(x + width * 0.573, y + height * 0.63, x + width * 0.5, y + height * 0.775)
+    },
     dedo: async (x, y, ateX, ateY) => {
       await p.mouse.move(x, y)
       await p.mouse.down()
