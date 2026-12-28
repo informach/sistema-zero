@@ -239,17 +239,17 @@ export function Radio() {
 
 const avisos = [
   [
-    'Equipe da ponte · dia 12',
+    'Equipe da ponte · dia 15',
     'Terminamos o reparo. Liberamos a passagem hoje às 9 horas.',
     'Registro da equipe que fez o reparo.',
   ],
-  ['Mural dos passeios · dia 12', 'Já dá para atravessar!', 'Cópia do aviso da equipe da ponte.'],
+  ['Mural dos passeios · dia 15', 'Já dá para atravessar!', 'Cópia do aviso da equipe da ponte.'],
   [
-    'Guarda da reserva · dia 12',
+    'Guarda da reserva · dia 15',
     'Às 10 horas percorri a ponte. Está aberta.',
     'Observação durante a ronda.',
   ],
-  ['Jornal da trilha · dia 9', 'Ponte fechada para reparo.', 'Relato de três dias atrás.'],
+  ['Jornal da trilha · dia 12', 'Ponte fechada para reparo.', 'Relato de três dias atrás.'],
 ]
 export function Fontes() {
   const [itens, selecionar] = useState<number[]>([])
@@ -257,8 +257,8 @@ export function Fontes() {
   return (
     <>
       <p>
-        Hoje é dia 12. A ponte está aberta? Escolha dois avisos fictícios de hoje que confirmem a
-        notícia por caminhos diferentes. Toque de novo para desmarcar.
+        Três dias depois, já é dia 15. A ponte reabriu? Escolha dois avisos fictícios de hoje que
+        confirmem a notícia por caminhos diferentes. Toque de novo para desmarcar.
       </p>
       {avisos.map(([autor, texto, origem], i) => (
         <button
