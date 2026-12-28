@@ -497,11 +497,12 @@ function DentroDaAula({ faixa, cena }: { faixa: AgeBand; cena: string }): ReactN
             initialPositionSeconds: null,
             creatorBand: faixa,
             creatorZappyVoice: true,
+            voiceInput: cena === 'ajuda',
             videoGateMascot: (
               <KidsMascotAnimated expression="happy" className="size-20 sm:size-24" />
             ),
             videoGateAudioUrl: videoGateVoice.url,
-            renderHelpForm: (form) => <AjudaDaAula form={form} />,
+            renderHelpForm: (form) => <AjudaDaAula form={form} temBlocos={cena === 'ajuda'} />,
           }}
         >
           <div className="flex min-w-0 flex-col gap-6" data-band={faixa}>

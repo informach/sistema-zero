@@ -181,14 +181,15 @@ export async function readFamilyOverview(
   session: SessionUser,
   aluno?: string,
 ): Promise<VisaoGeralLida> {
-  const [directory, allowanceRes, vagas] = await Promise.all([
-    readParentLearnerDirectory(),
+  // A capacidade de cadastro depende do plano. Os dados das crianças dependem
+  // apenas do diretório autorizado e podem ser lidos enquanto as vagas chegam.
+  const [familia, allowanceRes, vagas] = await Promise.all([
+    lerPessoasDaFamilia(request, session),
     getProfileAllowanceReadonly().catch(() => ({ status: 503, body: null })),
     lerVagasDoPacote(session),
   ])
-  if (directory.kind === 'unauthorized') return { kind: 'login' }
-  if (directory.kind !== 'ok') return { kind: 'indisponivel' }
-  const { legacy, guarded } = parentDirectoryGroups(directory.value)
+  if (familia.kind !== 'ok') return familia
+  const { criancas, decisoes, adultos, comGuarda } = familia
   const antigo = resolveProfileAllowance({
     status: allowanceRes.status,
     maxProfiles: allowanceRes.body?.maxProfiles,
@@ -200,9 +201,31 @@ export async function readFamilyOverview(
   const cadastro = vagas?.kind === 'pacote' || vagas?.kind === 'cadastro' ? vagas : null
   // A entrada adulta não depende de criança: sem filhos, a página mostra o lugar do primeiro com o
   // limite do plano. Só sem saber o limite (e sem criança) é que pede para tentar de novo.
-  if (!cadastro && !legacy.length && !guarded.length && allowance.kind === 'unavailable')
+  if (!cadastro && !criancas.length && allowance.kind === 'unavailable')
     return { kind: 'indisponivel', reason: 'allowance' }
 
+  return {
+    kind: 'ok',
+    visao: {
+      criancas,
+      decisoes,
+      // A família da guarda nova escolhe a vaga no cadastro; o plano de antes tem o limite.
+      vaga:
+        cadastro ??
+        (comGuarda ? { kind: 'cadastro' } : { kind: 'plano', allowance, usados: criancas.length }),
+      adultos,
+      arquipelago: !comGuarda,
+      multiplayer: multiplayerControlsOffered(),
+      ...(aluno ? { aluno } : {}),
+    },
+  }
+}
+
+async function lerPessoasDaFamilia(request: Request, session: SessionUser) {
+  const directory = await readParentLearnerDirectory()
+  if (directory.kind === 'unauthorized') return { kind: 'login' } as const
+  if (directory.kind !== 'ok') return { kind: 'indisponivel' } as const
+  const { legacy, guarded } = parentDirectoryGroups(directory.value)
   const ids = [...legacy.map((profile) => profile.id), ...guarded.map((p) => p.profileId)]
   const { photoIds, grantIds } = parentDirectoryEnrichmentTargets(legacy, guarded)
   const principais = guarded.filter(
@@ -316,21 +339,5 @@ export async function readFamilyOverview(
             ),
           )
 
-  return {
-    kind: 'ok',
-    visao: {
-      criancas,
-      decisoes,
-      // A família da guarda nova escolhe a vaga no cadastro; o plano de antes tem o limite.
-      vaga:
-        cadastro ??
-        (guarded.length
-          ? { kind: 'cadastro' }
-          : { kind: 'plano', allowance, usados: legacy.length }),
-      adultos,
-      arquipelago: guarded.length === 0,
-      multiplayer: multiplayerControlsOffered(),
-      ...(aluno ? { aluno } : {}),
-    },
-  }
+  return { kind: 'ok' as const, criancas, decisoes, adultos, comGuarda: guarded.length > 0 }
 }

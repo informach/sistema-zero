@@ -15,6 +15,6 @@ test('a visão geral da família, cada leitura em melhor esforço', async () => 
     child.exited,
   ])
   if (code !== 0) throw new Error(`${output}\n${errors}`)
-  expect(output + errors).toContain('6 pass')
+  expect(output + errors).toContain('7 pass')
   expect(code).toBe(0)
 }, 60_000)

@@ -146,7 +146,7 @@ function AbrirEtapa({
   const entry = useLearningEntry()
   const preparar = useRef<typeof import('../bibliotecas/preparar-mapa').prepararEtapa | null>(null)
   const comMapa = !!href && item.kind === 'library' && (item.library?.total ?? 0) > 1
-  // A janela antecipa só a arte pública e o módulo desta etapa. Não buscar o jogo,
+  // A janela antecipa só o desenho público desta etapa. Não buscar o jogo,
   // o acesso nem o andamento até a confirmação. Respeitar a economia de dados.
   useEffect(() => {
     if (!comMapa || !item.library) return

@@ -74,7 +74,6 @@ async function recursos(signal: AbortSignal, nivel: Nivel) {
     estudo,
     moldura,
     missao,
-    { documentoDoJogo },
   ] = await Promise.all([
     pecas ? text(pecas) : '',
     text(arquivos.estilo),
@@ -125,9 +124,6 @@ async function recursos(signal: AbortSignal, nivel: Nivel) {
           m.prepararMissao(svg),
         )
       : undefined,
-    // A moldura inclui o CSS e o código do quadro. Ler em paralelo, sem atrasar
-    // o início da transferência das imagens e do roteiro.
-    import('../bibliotecas/quadro/documento'),
   ])
   // Somente textos do roteiro editorial e do próprio jogo podem ir à rota de voz.
   const falas = new Set([
@@ -162,7 +158,9 @@ async function recursos(signal: AbortSignal, nivel: Nivel) {
     icons: JSON.parse(icons),
   }).replaceAll('<', '\\u003c')
   // As opções de acessibilidade e as cores vêm da página atual, só ao abrir o quadro.
-  return () => ({
+  // O componente do mapa já traz o código da moldura. A antecipação de
+  // recursos continua leve para a trilha e para as outras matérias.
+  return (documentoDoJogo: typeof import('../bibliotecas/quadro/documento').documentoDoJogo) => ({
     falas,
     pacote: missao?.pacote,
     material: estudo?.material,
@@ -224,7 +222,7 @@ export async function carregarTela(signal: AbortSignal, nivel: Nivel = 'basico')
   // A importação adiantada também pode terminar depois da montagem. Enquanto o quadro estiver
   // ativo, ela encontra a mesma leitura. Sair libera os arquivos e permite repetir após falha.
   signal.addEventListener('abort', () => descartar(atual), { once: true })
-  const abrir = await atual.leitura
+  const montar = await atual.leitura
   signal.throwIfAborted()
-  return abrir()
+  return montar
 }

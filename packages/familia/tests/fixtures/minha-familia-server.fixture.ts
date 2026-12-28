@@ -21,6 +21,8 @@ let diretorio: { kind: string; value?: unknown[] } = { kind: 'ok', value: [] }
 let maxProfiles: number | null = 3
 const chamadas: { fonte: string; id: string; sessao: string | null }[] = []
 let decisoesLidas = 0
+let esperarPlano: Promise<void> | undefined
+let iniciouDecisoes: (() => void) | undefined
 
 const legado = (id: string, name: string, extra: Record<string, unknown> = {}) => ({
   kind: 'legacy_profile',
@@ -120,8 +122,12 @@ mock.module('@/server/parent-learner-directory', () => ({
   readParentLearnerDirectory: async () => diretorio,
 }))
 mock.module('@/server/members', () => ({
-  getProfileAllowanceReadonly: async () =>
-    falhar.has('allowance') ? { status: 503, body: null } : { status: 200, body: { maxProfiles } },
+  getProfileAllowanceReadonly: async () => {
+    await esperarPlano
+    return falhar.has('allowance')
+      ? { status: 503, body: null }
+      : { status: 200, body: { maxProfiles } }
+  },
   listChildAvatarsReadonly: async (ids: string[]) =>
     falhar.has('avatars')
       ? { status: 503, body: null }
@@ -210,6 +216,7 @@ mock.module('@/server/pending-decisions', () => ({
   },
   readPendingDecisions: async () => {
     decisoesLidas++
+    iniciouDecisoes?.()
     if (falhar.has('decisoes')) return null
     return {
       count: 1,
@@ -240,6 +247,8 @@ async function ler() {
 
 afterEach(() => {
   falhar.clear()
+  esperarPlano = undefined
+  iniciouDecisoes = undefined
   chamadas.length = 0
   decisoesLidas = 0
   maxProfiles = 3
@@ -380,4 +389,28 @@ test('a aula do link segue junto, e os adultos se juntam por pessoa', async () =
     ['Mariana', ['Theo', 'Nina']],
     ['Rafael', ['Nina']],
   ])
+})
+
+test('a leitura autorizada começa antes do plano, e a página ainda aguarda o limite correto', async () => {
+  diretorio = { kind: 'ok', value: [legado(THEO, 'Theo')] }
+  let liberar!: () => void
+  esperarPlano = new Promise<void>((resolve) => {
+    liberar = resolve
+  })
+  const inicio = new Promise<void>((resolve) => {
+    iniciouDecisoes = resolve
+  })
+  const leitura = ler()
+  try {
+    await inicio
+    expect(decisoesLidas).toBe(1)
+    maxProfiles = 4
+  } finally {
+    liberar()
+  }
+  expect((await leitura).vaga).toEqual({
+    kind: 'plano',
+    allowance: { kind: 'limited', maxProfiles: 4 },
+    usados: 1,
+  })
 })

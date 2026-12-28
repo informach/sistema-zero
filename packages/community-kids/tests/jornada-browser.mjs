@@ -80,6 +80,7 @@ const ROTEIROS = [
   ['curso-nao-abre', 'cheia', 'CursoNaoAbre'],
   ['aula-trancada', 'cheia', 'AulaTrancada'],
   ['aula', 'cheia', 'Aula'],
+  ['aula', 'ajuda', 'AulaAjuda'],
   ['aula', 'video', 'AulaVideo'],
   ['aula', 'antes', 'AulaVideoAntes'],
   ['aula', 'faca', 'AulaFaca'],
@@ -321,8 +322,70 @@ await runKidsComponentBrowser(
                 )
               }
             }
+            if (nome === 'AulaAjuda') {
+              await page.locator('.sz-lesson-nav-help').first().click()
+              const janela = page.locator('.kz-ajuda--aula')
+              await janela.locator('[data-sz-voice-input]').waitFor()
+              if (faixa === 'faisca' || faixa === 'explorador') {
+                await janela.locator('.kz-escolha').nth(1).click()
+              } else {
+                await janela.locator('textarea').fill('Quero entender esta parte.')
+                await janela.locator('textarea').blur()
+              }
+              await page.evaluate(() => document.fonts.ready)
+              await page.waitForTimeout(400)
+              if (largura === 1440 && altura === 900) {
+                const acoes = janela.locator('.kz-acoes > button')
+                if (faixa === 'faisca') {
+                  assert.deepEqual(
+                    await janela
+                      .locator('.kz-escolha')
+                      .evaluateAll((itens) =>
+                        itens.map((i) => Math.round(i.getBoundingClientRect().height)),
+                      ),
+                    [182, 182, 182],
+                  )
+                }
+                if (faixa === 'faisca' || faixa === 'explorador') {
+                  // A métrica do texto muda até 2 px entre sistemas. Conferir o espaço
+                  // e o alinhamento da dupla diretamente, antes de arredondar as caixas.
+                  assert.equal(await acoes.count(), 2)
+                  const [a, b, linha] = await Promise.all([
+                    acoes.first().boundingBox(),
+                    acoes.last().boundingBox(),
+                    janela.locator('.kz-acoes').boundingBox(),
+                  ])
+                  const pequena = faixa === 'faisca'
+                  const vao = b.x - (a.x + a.width)
+                  assert.ok(Math.abs(vao - (pequena ? 18 : 15.6)) < 0.1, 'espaço entre ações')
+                  assert.ok(Math.abs(a.x - (pequena ? 381 : 487)) <= 2, 'início das ações')
+                  const fim = b.x + b.width
+                  if (pequena) {
+                    assert.ok(Math.abs(b.x - 778) <= 1, 'posição da segunda ação')
+                    assert.ok(Math.abs(a.x + fim - largura) < 1, 'ações centralizadas')
+                  } else {
+                    assert.ok(Math.abs(fim - linha.x - linha.width) < 1, 'ações à direita')
+                  }
+                }
+                if (faixa === 'construtor')
+                  assert.equal(Math.round((await janela.locator('.kz-ouvir').boundingBox()).y), 288)
+              }
+            }
             if (cena === 'antes') {
               if (faixa === 'faisca' && largura === 1440 && altura === 900) {
+                await page.evaluate(() => document.fonts.ready)
+                const [ajuda, avancar] = await Promise.all([
+                  page.locator('.sz-lesson-nav-help').boundingBox(),
+                  page.locator('.sz-lesson-nav-next').boundingBox(),
+                ])
+                // A largura do texto do avanço varia até 3 px com as métricas da
+                // fonte. A margem direita e o vão entre os botões permanecem fixos.
+                assert.equal(Math.round(ajuda.width), 190)
+                assert.ok(Math.abs(Math.round(avancar.width) - 247) <= 3, 'largura do avanço')
+                assert.equal(Math.round(avancar.x - ajuda.x - ajuda.width), 9)
+                assert.equal(Math.round(avancar.x + avancar.width), largura - 80)
+                assert.equal(ajuda.y, avancar.y)
+
                 const play = await page.locator('.kz-aula-reproduzir__icone').boundingBox()
                 assert.equal(Math.round(play.y), 286, 'posição da capa no cartão da Faísca')
               }
@@ -373,11 +436,21 @@ await runKidsComponentBrowser(
             }
             if (cena === 'faca')
               assert.equal(await page.locator('.sz-lesson-video-gate-card').count(), 0)
-            if (cena === 'breve')
+            if (cena === 'breve') {
               await page
                 .getByText('Esta aula ainda está sendo preparada', { exact: true })
                 .first()
                 .waitFor()
+              await page.locator('.kz-falta__espera .lucide-clock').waitFor({ state: 'attached' })
+              if (largura === 1440 && altura === 900) {
+                const imagem = page.locator('.kz-aula-em-breve > img')
+                await imagem.evaluate((img) => img.decode())
+                await page.evaluate(() => document.fonts.ready)
+                const recado = await page.locator('.kz-aula-em-breve').boundingBox()
+                assert.equal(recado.width, faixa === 'faisca' ? 1040 : 920)
+                assert.equal((await imagem.boundingBox()).height, faixa === 'faisca' ? 280 : 260)
+              }
+            }
             if (cena === 'material')
               await page.getByText('Passo a passo do projeto', { exact: true }).first().waitFor()
             if (abrir) {
