@@ -137,6 +137,11 @@ describe('abertura pela regra do editor', () => {
     expect(await ask(withoutEdge, saved)).toMatchObject({ allowed: false })
     const { edge: _edgeToo, ...othersWithoutEdge } = child
     expect(await ask(othersWithoutEdge, othersPublication)).toMatchObject({ allowed: false })
+    // A equipe não abre a sala do jogo de outra pessoa por esta regra (a prévia é da conta dela).
+    expect(await ask({ ...child, role: 'admin' }, othersPublication)).toEqual({
+      allowed: false,
+      reason: 'HOSTING_UNAVAILABLE',
+    })
     expect(seen).toEqual([])
   })
 

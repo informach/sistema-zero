@@ -8,6 +8,7 @@ import type { HostingDecision, HostingPolicy } from '../../src/domain/ports/host
 import type { PlayPeople } from '../../src/domain/ports/play-people.port'
 import { authorRoomSlots, rooms } from '../../src/infrastructure/persistence/drizzle/schema'
 import { ConstructionTeamPolicy } from '../../src/infrastructure/policy/construction-team.policy'
+import { HostOrTeamSeats } from '../../src/infrastructure/policy/members-hosting.policy'
 import { dbTest } from '../helpers/db-test'
 import { createMultiplayerRig, type MultiplayerRig } from '../helpers/rig'
 import {
@@ -40,17 +41,22 @@ const allowed: HostingDecision = {
   recheckAt: null,
 }
 
+/**
+ * A regra de hospedagem do teste: o Members (de mentira) deixa abrir; os lugares são os da regra
+ * real (`HostOrTeamSeats`: o autor, quem abriu o jogo de outro autor e a equipe entram sem pedido).
+ */
 function policy(): HostingPolicy {
   const team = new ConstructionTeamPolicy()
+  const seats = new HostOrTeamSeats(team)
   return {
-    authorizeRoom: (input) => team.authorizeRoom(input),
+    authorizeRoom: async () => allowed,
     authorizeContinuation: () => team.authorizeContinuation(),
     authorizeParticipation: async () => allowed,
     authorizeParticipationContinuation: () => team.authorizeParticipationContinuation(),
     authorizeSeat: async (input) =>
       input.admitted && input.actor.subjectId !== input.room.hostProfileId
         ? allowed
-        : team.authorizeSeat(input),
+        : seats.authorizeSeat(input),
   }
 }
 
@@ -107,7 +113,9 @@ function people() {
   return { source, nicknames, guardians }
 }
 
-async function setup(options: { audience?: 'kids' | 'adult'; otherAuthor?: boolean } = {}) {
+async function setup(
+  options: { audience?: 'kids' | 'adult'; otherAuthor?: boolean; teamOpens?: boolean } = {},
+) {
   const rig = await createMultiplayerRig()
   rigs.push(rig)
   const rules = policy()
@@ -121,13 +129,16 @@ async function setup(options: { audience?: 'kids' | 'adult'; otherAuthor?: boole
     clock: rig.clock.now,
     people: directory.source,
   })
-  const host = teamActor()
+  // A sala do jogo de outro autor aberta por uma criança de outra conta (não a equipe).
+  const host = options.otherAuthor && !options.teamOpens ? child(randomUUID()) : teamActor()
   const audience = options.audience ?? 'kids'
   const author = { accountId: randomUUID(), profileId: randomUUID() }
   const binding = publications.register(
     publicationBinding({
       audience,
-      ...(options.otherAuthor ? author : { accountId: host.accountId, profileId: host.subjectId }),
+      ...(options.otherAuthor || options.teamOpens
+        ? author
+        : { accountId: host.accountId, profileId: host.subjectId }),
     }),
   )
   directory.nicknames.set(host.subjectId, 'Capitã Faísca')
@@ -182,6 +193,16 @@ dbTest(
       blocked = true
     }
     expect(blocked).toBe(true)
+  },
+)
+
+dbTest(
+  'MP-45: a equipe abrindo o jogo de alguém (a prévia da staging) segue como antes, sem "quem abriu"',
+  async () => {
+    const { rig, room, author } = await setup({ teamOpens: true })
+    const [row] = await rig.db.orm.select().from(rooms).where(eq(rooms.id, room.roomId))
+    expect(row?.authorProfileId).toBe(author.profileId)
+    expect(row?.openerProfileId).toBeNull()
   },
 )
 

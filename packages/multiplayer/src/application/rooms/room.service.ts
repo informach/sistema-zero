@@ -1,4 +1,5 @@
 import { createHash, randomUUID } from 'node:crypto'
+import { isTeamRole } from '@sistemazero/core/identity'
 import { MULTIPLAYER_LIMITS_V1 } from '@sistemazero/core/multiplayer'
 import type { RoomCloseReason } from '@sistemazero/core/multiplayer/room-close-reasons'
 import { type RoomOrigin, roomOriginAuthor } from '@sistemazero/core/multiplayer/room-origin'
@@ -435,8 +436,10 @@ export class RoomService {
           authorSlot: slot.slot,
           audience: author.audience,
           hostProfileId: host,
-          // MP-45: a sala do jogo de outro autor guarda quem a abriu (da sessão, nunca do corpo).
-          ...(host === author.profileId.toLowerCase()
+          // MP-45: a sala do jogo de outro autor aberta por uma pessoa da família guarda quem a
+          // abriu (da sessão, nunca do corpo). A equipe abrindo a sala do jogo de alguém (a prévia da
+          // staging) segue como antes: a sala é da família do autor e responde pelo direito dele.
+          ...(host === author.profileId.toLowerCase() || isTeamRole(actor.role)
             ? {}
             : { openerAccountId: actor.accountId.toLowerCase(), openerProfileId: host }),
           // Na escola, o apelido do crachá (a sessão do crachá não tem nome de exibição) e a turma

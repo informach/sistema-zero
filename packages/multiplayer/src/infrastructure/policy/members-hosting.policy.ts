@@ -1,3 +1,4 @@
+import { isTeamRole } from '@sistemazero/core/identity'
 import {
   EDITOR_RIGHTS_HOSTING_POLICY_VERSION,
   HOSTING_DECISIONS_PATH,
@@ -53,7 +54,10 @@ export class MembersHostingPolicy implements HostingPolicy {
     // hospedar (a regra do editor, as chaves do responsável e o tempo do dia), nunca com o do autor.
     const author = authorOf(input.origin)
     const self = author.profileId === input.actor.subjectId.toLowerCase()
-    if (!self && input.origin.kind !== 'publication') return refused
+    // A equipe não abre a sala do jogo de outra pessoa por esta regra: a prévia dela reconfere pela
+    // conta de quem abriu, e a sala do jogo de outro autor reconfere pelo autor.
+    if (!self && (input.origin.kind !== 'publication' || isTeamRole(input.actor.role)))
+      return refused
     if (!input.actor.edge) return refused
     return this.ask(
       {
