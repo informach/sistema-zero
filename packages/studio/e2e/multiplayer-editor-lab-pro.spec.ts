@@ -1,0 +1,152 @@
+import { execFileSync } from 'node:child_process'
+import { fileURLToPath } from 'node:url'
+import { expect, type Page, test } from '@playwright/test'
+
+/**
+ * MP-50 (a ponte do Pro com o host): o laboratório do Multiplayer no editor de verdade com um
+ * projeto do modo PROFISSIONAL, convertido do jogo da família pela conversão real. A prévia do Pro
+ * entrega o documento da partida: o build da prévia (montado aqui no navegador, sem o compilador
+ * do servidor) com a cópia do motor trocada pelo carregador (bootstrap oficial + variante com a
+ * porta nativa) e a cópia do Multiplayer vazia; os dados de cada vaga vão no nome do quadro. As
+ * quatro telas jogam com o kernel versionado numa sala local.
+ *
+ * Onde continua recusado, a recusa é a certa: a cópia do motor alterada e o Mundo 3D do Pro.
+ */
+const repo = fileURLToPath(new URL('../../../', import.meta.url))
+const fixture = (variant: string) =>
+  execFileSync(
+    'bun',
+    [
+      '--no-env-file',
+      'packages/studio/e2e/fixtures/multiplayer-editor-lab-pro/project.ts',
+      variant,
+    ],
+    { cwd: repo, encoding: 'utf8', windowsHide: true, maxBuffer: 32 * 1024 * 1024 },
+  )
+
+let ok = ''
+let altered = ''
+let world = ''
+test.beforeAll(() => {
+  test.setTimeout(120_000)
+  ok = fixture('ok')
+  altered = fixture('alterada')
+  world = fixture('mundo')
+})
+
+async function importProject(page: Page, source: string) {
+  await page.locator('input[name="project-import-file"]').setInputFiles({
+    name: 'coleta-pro.szproject.json',
+    mimeType: 'application/json',
+    buffer: Buffer.from(source),
+  })
+  await expect(page).toHaveURL(/\/editor\//, { timeout: 30_000 })
+}
+
+const phase = (page: Page) => page.getByRole('dialog').locator('[role="status"][data-phase]')
+
+test('Pro: a equipe abre as quatro telas, joga, recomeça e encerra', async ({ page }) => {
+  test.setTimeout(240_000)
+  const errors: string[] = []
+  page.on('pageerror', (error) => errors.push(error.message))
+  page.on('console', (message) => {
+    if (message.type() === 'error') errors.push(message.text())
+  })
+  await page.setViewportSize({ width: 1440, height: 1000 })
+  await page.goto('/?multiplayer-lab=1')
+  await importProject(page, ok)
+  await page.getByRole('tab', { name: 'Quatro jogadores' }).click()
+  await page.getByRole('button', { name: 'Abrir as quatro telas' }).click()
+  await expect(page.getByRole('dialog', { name: 'Testar com quatro jogadores' })).toBeVisible()
+  await expect(phase(page)).toHaveAttribute('data-phase', /playing|failed/, { timeout: 120_000 })
+  if ((await phase(page).getAttribute('data-phase')) !== 'playing') {
+    const detail = await page
+      .getByRole('dialog')
+      .locator('details pre')
+      .textContent()
+      .catch(() => null)
+    throw new Error(`O laboratório parou: ${detail ?? '(sem detalhe)'}\n${errors.join('\n')}`)
+  }
+
+  const frames = page.getByRole('dialog').locator('iframe[data-player]')
+  await expect(frames).toHaveCount(4)
+  for (const slot of [1, 2, 3, 4]) {
+    const frame = page.locator(`iframe[data-player="${slot}"]`)
+    // O quadro protegido de sempre: só scripts, numa origem opaca.
+    await expect(frame).toHaveAttribute('sandbox', 'allow-scripts')
+    await expect(
+      page.frameLocator(`iframe[data-player="${slot}"]`).locator('body'),
+    ).toHaveAttribute('data-partida', 'pronta', { timeout: 30_000 })
+  }
+  // O documento é o build do Pro com o carregador no lugar da cópia (o mesmo nas quatro telas);
+  // os dados da vaga foram lidos do nome do quadro e apagados antes do código da criança.
+  const documents = await frames.evaluateAll((list) =>
+    list.map((frame) => (frame as HTMLIFrameElement).srcdoc),
+  )
+  expect(new Set(documents).size).toBe(1)
+  expect(documents[0]).toContain('__szInstallMultiplayer')
+  expect(documents[0]).toContain("default-src 'none'")
+  const handle = await page.locator('iframe[data-player="2"]').elementHandle()
+  const second = await handle?.contentFrame()
+  if (!second) throw new Error('A tela do Jogador 2 não abriu.')
+  expect(await second.evaluate(() => window.name)).toBe('')
+  expect(await second.evaluate(() => typeof (window as unknown as { mp?: unknown }).mp)).toBe(
+    'object',
+  )
+  // O `mp` é o do bootstrap: a criança não o troca.
+  expect(
+    await second.evaluate(() => {
+      const scope = window as unknown as { mp: unknown }
+      const before = scope.mp
+      try {
+        scope.mp = null
+      } catch {
+        // modo estrito: a escrita falha
+      }
+      return scope.mp === before
+    }),
+  ).toBe(true)
+
+  await page.getByRole('button', { name: 'Pausar' }).click()
+  await expect(phase(page)).toHaveAttribute('data-phase', 'paused')
+  await page.getByRole('button', { name: 'Continuar' }).click()
+  await expect(phase(page)).toHaveAttribute('data-phase', 'playing')
+
+  await page.getByRole('button', { name: 'Recomeçar' }).click()
+  await expect(phase(page)).toHaveAttribute('data-phase', 'playing', { timeout: 90_000 })
+  await expect(frames).toHaveCount(4)
+  for (const slot of [1, 2, 3, 4])
+    await expect(
+      page.frameLocator(`iframe[data-player="${slot}"]`).locator('body'),
+    ).toHaveAttribute('data-partida', 'pronta', { timeout: 30_000 })
+
+  await page.getByRole('button', { name: 'Encerrar' }).click()
+  await expect(page.getByRole('dialog')).toHaveCount(0)
+  await expect(page.locator('iframe[data-player]')).toHaveCount(0)
+})
+
+test('Pro: a cópia do motor alterada continua recusada, com a frase das cópias', async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 1440, height: 1000 })
+  await page.goto('/?multiplayer-lab=1')
+  await importProject(page, altered)
+  await page.getByRole('tab', { name: 'Quatro jogadores' }).click()
+  await expect(
+    page.getByText(
+      'No modo Profissional, as quatro telas e a sala online só abrem com as cópias do motor e do Multiplayer que o Estúdio escreveu. Seu projeto foi preservado.',
+    ),
+  ).toBeVisible()
+  await expect(page.getByRole('button', { name: 'Abrir as quatro telas' })).toBeDisabled()
+})
+
+test('Pro: o Mundo 3D continua recusado, com a frase da foto do mundo', async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 1000 })
+  await page.goto('/?multiplayer-lab=1')
+  await importProject(page, world)
+  await page.getByRole('tab', { name: 'Quatro jogadores' }).click()
+  await expect(
+    page.getByText(/o Mundo 3D ainda não abre as quatro telas nem a sala online/),
+  ).toBeVisible()
+  await expect(page.getByRole('button', { name: 'Abrir as quatro telas' })).toBeDisabled()
+})

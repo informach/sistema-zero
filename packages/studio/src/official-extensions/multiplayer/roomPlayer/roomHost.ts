@@ -2,12 +2,15 @@
  * MP-45: a sessão de quem ABRE a sala do jogo publicado no Mural e o ambiente Python do jogo da sala,
  * comuns à sala de quem entra (`createRoomPlayer`) e à de quem abre (`createRoomHost`).
  */
+
+import { isStudioProArtifact } from '@sistemazero/core/studio/pro-artifact'
 import { createGatewayJoin, createHostSession } from '@sistemazero/multiplayer-client/host'
 import { isPythonProject } from '../../../core/editableProject'
 import { createMultiplayerRoomPythonRuntimeEnvironment } from '../../../runtime/multiplayerRoomEnvironment'
 import { prepareEditableStudioProject } from '../../../state/editableProjectValidation'
 import { resolvePreviewSecurity } from '../../../studio/config'
 import { OnlineRoomRefusal, type StudioMultiplayerOnline } from '../../../studio/multiplayer-online'
+import type { StudioProRuntimeAdapter } from '../../../studio/pro-runtime'
 import {
   createOnlineLabSession,
   type OnlineLabSession,
@@ -20,6 +23,44 @@ export type RoomPythonRuntime = (
   room: { readonly roomId: string; readonly generation: number },
   signal: AbortSignal,
 ) => Promise<unknown>
+
+/**
+ * MP-50: o jogo Pro da sala pela rota do app (`…/salas/:id/jogo-pro`). O BFF lê o jogo DA SALA
+ * com o lugar de quem pede, monta a mesma projeção (as cópias trocadas) e a compila no
+ * studio-runtime; devolve o artefato e a impressão da revisão projetada.
+ */
+export type RoomProGame = (
+  room: { readonly roomId: string; readonly generation: number },
+  signal: AbortSignal,
+) => Promise<unknown>
+
+/**
+ * O compilador do jogo Pro da sala: ignora a árvore que o navegador projetou e pede o build da
+ * revisão da sala ao app, conferindo que o BFF montou a MESMA revisão projetada.
+ */
+export function roomProRuntime(
+  room: () => { readonly roomId: string; readonly generation: number } | null,
+  request: RoomProGame | undefined,
+): StudioProRuntimeAdapter | null {
+  if (!request) return null
+  return {
+    async build({ project, signal }) {
+      const target = room()
+      if (!target) throw new OnlineRoomRefusal('screen')
+      const { proMultiplayerRevision } = await import('../../../modes/pro/multiplayerBuild')
+      const expected = await proMultiplayerRevision(project)
+      const body = await request(target, signal ?? new AbortController().signal)
+      const reply = body && typeof body === 'object' ? (body as Record<string, unknown>) : {}
+      if (
+        !isStudioProArtifact(reply.artifact) ||
+        reply.artifact.expiresAt <= Date.now() ||
+        reply.revision !== expected
+      )
+        throw new Error('O jogo da sala não é a revisão que a sala conferiu.')
+      return { artifact: reply.artifact }
+    },
+  }
+}
 
 /** O ambiente Python do jogo da sala, só quando o jogo é Python e o host deu a rota. */
 export async function roomPythonFor(
@@ -60,6 +101,8 @@ export function createRoomHost(input: {
   readonly screen: () => HTMLElement | null
   readonly onChange: (state: OnlineLabState) => void
   readonly pythonRuntime?: RoomPythonRuntime
+  /** MP-50: o jogo Pro da sala pela rota do app; sem ele, o Pro que não monta aqui recusa. */
+  readonly proGame?: RoomProGame
 }): OnlineLabSession {
   const security = resolvePreviewSecurity()
   const publication = { id: input.publicationId }
@@ -87,6 +130,7 @@ export function createRoomHost(input: {
         signal,
         security,
         ...(python ? { python } : {}),
+        proRuntime: roomProRuntime(() => session.state.room, input.proGame),
       })
     },
     unmount: () => input.screen()?.replaceChildren(),

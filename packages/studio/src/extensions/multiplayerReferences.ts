@@ -2,13 +2,28 @@ import { STUDIO_PROJECT_JSON_LIMITS } from '@sistemazero/core/studio/project-jso
 import type { Project } from '#core'
 import { projectBlockTypes } from '../core/projectDocument'
 
-/** Uso ou fonte ainda não verificável exige revisão; nunca apaga código para desinstalar. */
+/**
+ * Os projetos (o objeto exato, a revisão que foi lida) em que a análise semântica provou que nada
+ * usa o Multiplayer (`multiplayerAbsence.ts`, carregado só quando a criança pede a retirada). Um
+ * projeto mudado é outro objeto: a prova não vale para ele.
+ */
+const provenAbsent = new WeakSet<object>()
+
+export function recordMultiplayerAbsence(project: object): void {
+  provenAbsent.add(project)
+}
+
+/**
+ * Uso ou fonte ainda não verificável exige revisão; nunca apaga código para desinstalar. A prova de
+ * ausência de uso (`proveMultiplayerAbsence`) libera o projeto exato que ela leu.
+ */
 export function multiplayerRemovalNeedsReview(
   project: Pick<
     Project,
     'ir' | 'blocksState' | 'files' | 'extraFiles' | 'kind' | 'bridgeCodeAhead'
   >,
 ): boolean {
+  if (provenAbsent.has(project)) return false
   if (project.bridgeCodeAhead || project.kind === 'pro') return true
   if (project.extraFiles?.some((file) => file.language !== 'css')) return true
   if (projectBlockTypes(project.blocksState).some((type) => type.startsWith('multiplayer_')))

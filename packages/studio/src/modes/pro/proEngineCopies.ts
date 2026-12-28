@@ -163,11 +163,11 @@ async function multiplayerRuntimeFor(
   if (engineId === 'game-2d-advanced')
     return (await import('../../official-extensions/multiplayer/preview/gameKitPrelude'))
       .GAME_2D_ADVANCED_PREVIEW_ENGINE.multiplayerRuntimeFor
-  // O Pro ainda não leva o módulo das cenas: o Jogo 3D com o cenário do Molda (MP-36) abre a
-  // partida só no modo Blocos.
+  // MP-50: o Pro leva o carregador do cenário do Molda que a conversão escreve antes do motor (a
+  // regra da página o confere), então as quatro variantes do Jogo 3D abrem a partida (MP-36).
   if (engineId === 'game-3d')
     return (await import('../../official-extensions/game-3d/multiplayerRuntime'))
-      .gameThreeDMultiplayerRuntimeWithoutSceneFor
+      .gameThreeDMultiplayerRuntimeFor
   if (engineId === 'game-3d-advanced')
     return (await import('../../official-extensions/multiplayer/preview/gameKit3DPrelude'))
       .GAME_KIT_3D_PREVIEW_ENGINE.multiplayerRuntimeFor

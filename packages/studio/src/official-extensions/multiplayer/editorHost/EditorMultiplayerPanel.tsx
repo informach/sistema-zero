@@ -9,6 +9,7 @@
 import type { StudioRuntimeSelection } from '@sistemazero/core/studio/project-environment'
 import { type JSX, lazy, Suspense, useContext, useEffect, useMemo, useRef, useState } from 'react'
 import { Button, Modal } from '#ui'
+import type { PreviewFrameSource } from '../../../state/previewDocumentFactory'
 import { useProjectStore } from '../../../state/projectStore'
 import { StudioStoresContext } from '../../../state/storesContext'
 import { useStudioMultiplayerOnline } from '../../../studio/multiplayer-online'
@@ -23,6 +24,7 @@ import { PlayerBadge } from '../simulator/PlayerWindow'
 import { simulatorCopy } from '../simulator/panelCopy'
 import { openLocalRoom } from '../simulator/roomClient'
 import type { PlayerSlot } from '../simulator/types'
+import { loadGameIntoFrame } from './frameSource'
 import { compileForLab } from './labCompile'
 import { type LabProblem, labSupport, loadCommittedKernel } from './labInputs'
 import { pythonReleaseOpensMultiplayer } from './labPython'
@@ -95,7 +97,12 @@ export function EditorMultiplayerPanel(): JSX.Element {
       openRoom: openLocalRoom,
       createExecution: createLocalMultiplayerExecution,
       parentOrigin: window.location.origin,
-      async mount(slot: PlayerSlot, document: string, execution: LocalMultiplayerExecution) {
+      async mount(
+        slot: PlayerSlot,
+        document: string,
+        execution: LocalMultiplayerExecution,
+        source?: PreviewFrameSource,
+      ) {
         const screen = screens.current.get(slot)
         if (!screen) throw new Error('A tela do jogador não está aberta.')
         const frame = window.document.createElement('iframe')
@@ -129,7 +136,7 @@ export function EditorMultiplayerPanel(): JSX.Element {
             { once: true },
           )
         })
-        frame.srcdoc = document
+        loadGameIntoFrame(frame, document, source)
         screen.replaceChildren(frame)
         await bound
       },

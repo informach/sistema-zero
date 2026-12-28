@@ -40,7 +40,7 @@ import {
 import {
   isLabPythonEngine,
   LabProblem,
-  labEngineDescriptor,
+  labJavaScriptDescriptor,
   labSupport,
 } from '../editorHost/labInputs'
 import { labPythonDescriptor } from '../editorHost/labPython'
@@ -147,8 +147,8 @@ export async function compileSavedMultiplayerProject(
   if (!project) return { ok: false, reason: 'document' }
   const support = labSupport(project)
   if (support.ok === false && support.code === 'pro') {
-    // MP-44: o motivo do Pro JavaScript vai no detalhe: as cópias conferidas pelos bytes, ou a
-    // sala que ainda não apresenta o jogo Pro (MP-50). Nenhuma regra sai.
+    // MP-44: as cópias do Pro JavaScript não deram o descritor (alteradas, de outro motor, com o
+    // cenário). O motivo vai no detalhe; nenhuma regra sai.
     const pro = resolveProMultiplayerDescriptor(
       'tree' in project ? project.tree : undefined,
       project,
@@ -156,9 +156,7 @@ export async function compileSavedMultiplayerProject(
     return {
       ok: false,
       reason: 'engine',
-      detail: pro.ok
-        ? 'A sala online ainda não apresenta o jogo do modo Profissional.'
-        : pro.diagnostics.map((item) => item.message).join(' '),
+      ...(pro.ok ? {} : { detail: pro.diagnostics.map((item) => item.message).join(' ') }),
     }
   }
   if (!support.ok)
@@ -177,10 +175,20 @@ export async function compileSavedMultiplayerProject(
     try {
       descriptor = labPythonDescriptor(engineId, installed.version, runtime?.manifestSha256 ?? '')
     } catch (error) {
-      if (error instanceof LabProblem) return { ok: false, reason: 'engine', detail: error.message }
+      if (error instanceof LabProblem)
+        return { ok: false, reason: 'engine', detail: error.detail ?? error.message }
       throw error
     }
-  } else descriptor = await labEngineDescriptor(engineId, installed.version)
+  } else {
+    try {
+      // MP-50: no Pro, o descritor das cópias da árvore (o compilador exige o mesmo).
+      descriptor = await labJavaScriptDescriptor(project, engineId, installed.version)
+    } catch (error) {
+      if (error instanceof LabProblem)
+        return { ok: false, reason: 'engine', detail: error.detail ?? error.message }
+      throw error
+    }
+  }
   signal.throwIfAborted()
   const capture = options.captureWorld3dCollisionMap
   let result: Awaited<ReturnType<typeof compileMultiplayerProject>>

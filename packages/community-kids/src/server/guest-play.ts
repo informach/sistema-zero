@@ -1,9 +1,16 @@
 import { SponsoredGuestSessionSchema } from '@sistemazero/core/family-identity/sponsored-play'
 import { RoomReportSchema } from '@sistemazero/core/multiplayer/invitation'
 import {
+  buildMultiplayerRoomProGame,
+  configuredRoomProGame,
+  MultiplayerRoomProError,
+  type RoomProGameBuilder,
+} from '@sistemazero/member-shell/server/multiplayer-room-pro'
+import {
   authorizeMultiplayerRoomPython,
   MultiplayerRoomPythonError,
 } from '@sistemazero/member-shell/server/multiplayer-room-python'
+import { opaqueStudioRuntimeExecutionId } from '@sistemazero/member-shell/server/studio-pro-runtime'
 import { z } from 'zod'
 
 /**
@@ -39,6 +46,8 @@ export interface GuestPlayDeps {
    * `multiplayer-room`). Sem ele, o jogo Python não abre para o convidado.
    */
   members?: Parameters<typeof authorizeMultiplayerRoomPython>[0]['members']
+  /** MP-50: o compilador do jogo Pro da sala (por padrão, o studio-runtime da configuração). */
+  buildRoomProGame?: RoomProGameBuilder
 }
 
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i
@@ -61,6 +70,7 @@ export const GUEST_ROOM_PATHS = [
   ['GET', 'salas/:id/como-acabou'],
   ['POST', 'salas/:id/denuncia'],
   ['POST', 'salas/:id/ambiente-python'],
+  ['POST', 'salas/:id/jogo-pro'],
 ] as const
 
 /** O caminho da borda de uma rota do convidado (`null` = fora da lista). */
@@ -88,6 +98,8 @@ export function guestRoomUpstream(method: string, parts: readonly string[]): str
     if (c === 'denuncia' && method === 'POST') return `/multiplayer/v1/rooms/${id}/reports`
     // O ambiente Python lê o jogo da sala (só quem tem lugar) e pergunta ao Members.
     if (c === 'ambiente-python' && method === 'POST') return `/multiplayer/v1/rooms/${id}/artifact`
+    // MP-50: o jogo Pro da sala lê o jogo da sala (só quem tem lugar) e compila a projeção.
+    if (c === 'jogo-pro' && method === 'POST') return `/multiplayer/v1/rooms/${id}/artifact`
   }
   return null
 }
@@ -158,6 +170,40 @@ export function createGuestPlayRoutes(deps: GuestPlayDeps) {
         if (error instanceof MultiplayerRoomPythonError)
           return json({ error: { code: error.code } }, error.status)
         return json({ error: { code: 'SERVICE_UNAVAILABLE' } }, 503)
+      }
+    }
+    if (action === 'jogo-pro') {
+      const parsed = GenerationInput.safeParse(raw)
+      if (!parsed.success) return invalid()
+      const roomId = (parts[1] as string).toLowerCase()
+      const build = deps.buildRoomProGame ?? configuredRoomProGame
+      const signal = AbortSignal.any([request.signal, AbortSignal.timeout(55_000)])
+      try {
+        return json(
+          await buildMultiplayerRoomProGame({
+            roomId,
+            generation: parsed.data.generation,
+            readArtifact: () => deps.gateway(upstream, { method: 'GET' }, token),
+            build: async (project, templateId) =>
+              build({
+                project,
+                templateId,
+                executionId: await opaqueStudioRuntimeExecutionId(
+                  'publication',
+                  'multiplayer-room-pro',
+                  roomId,
+                  String(parsed.data.generation),
+                ),
+                signal,
+              }),
+            signal,
+          }),
+          200,
+        )
+      } catch (error) {
+        if (error instanceof MultiplayerRoomProError)
+          return json({ error: { code: error.code } }, error.status)
+        return json({ error: { code: 'PRO_BUILD_FAILED' } }, 502)
       }
     }
     if (action === 'entrada') {

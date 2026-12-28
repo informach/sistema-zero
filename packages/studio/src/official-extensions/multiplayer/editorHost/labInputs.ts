@@ -15,6 +15,7 @@ import {
   COMMITTED_KERNEL_HASH,
   COMMITTED_KERNEL_PUBLIC_PATH,
 } from '@sistemazero/multiplayer-sim/committed-kernel'
+import { resolveProMultiplayerDescriptor } from '../../../modes/pro/multiplayerDescriptor'
 import { projectSourceKey } from '../../../state/projectSourceKey'
 import { findExtension } from '../../index'
 import { type AdapterSupport, isEngineHomologated } from '../adapterSupport'
@@ -57,6 +58,10 @@ export type LabProblemCode =
   | 'python-runtime'
   | 'python-pro'
   | 'pro'
+  | 'pro-page'
+  | 'pro-world'
+  | 'pro-host'
+  | 'pro-build'
   | 'python-editor'
   | 'python-project'
   | 'python-syntax'
@@ -123,7 +128,7 @@ export type LabSupport =
   | { readonly ok: true; readonly engineId: LabEngineId }
   | {
       readonly ok: false
-      readonly code: 'not-installed' | 'python' | 'python-pro' | 'pro' | 'engine'
+      readonly code: 'not-installed' | 'python' | 'python-pro' | 'pro' | 'pro-world' | 'engine'
     }
 
 /**
@@ -136,7 +141,9 @@ export function labSupport(
   project: {
     readonly kind?: string
     readonly programmingLanguage?: string
-    readonly installedExtensions?: readonly { readonly id: string }[]
+    readonly installedExtensions?: readonly { readonly id: string; readonly version?: string }[]
+    /** A árvore do Pro: as cópias do motor e do Multiplayer são conferidas nela. */
+    readonly tree?: unknown
   },
   support?: AdapterSupport | null,
 ): LabSupport {
@@ -152,9 +159,19 @@ export function labSupport(
       return { ok: false, code: 'python' }
     return { ok: true, engineId: roles.primaryId }
   }
-  // MP-44: o Pro JavaScript já tem o descritor das cópias (`modes/pro/multiplayerDescriptor.ts`),
-  // mas as quatro telas e a sala online ainda montam só o documento do Clássico (MP-50).
-  if (project.kind === 'pro') return { ok: false, code: 'pro' }
+  // MP-44 e MP-50: o Pro JavaScript abre as quatro telas e a sala com o motor das cópias que a
+  // conversão escreveu, conferidas pelos bytes (`modes/pro/multiplayerDescriptor.ts`). O jogo da
+  // partida é o build da prévia com as cópias trocadas (`modes/pro/multiplayerBuild.ts`).
+  if (project.kind === 'pro') {
+    const pro = resolveProMultiplayerDescriptor(project.tree, project)
+    if (!pro.ok) return { ok: false, code: 'pro' }
+    // O mapa do Mundo 3D sai da foto do mundo, montada com o documento do Clássico (no laboratório
+    // e no studio-runtime da sala): o Pro ainda não tem essa foto.
+    if (pro.value.engineId === 'world-3d') return { ok: false, code: 'pro-world' }
+    if (!isLabEngine(pro.value.engineId) || !homologated(pro.value.engineId))
+      return { ok: false, code: 'engine' }
+    return { ok: true, engineId: pro.value.engineId }
+  }
   if (!roles.ok || !isLabEngine(roles.primaryId) || !homologated(roles.primaryId))
     return { ok: false, code: 'engine' }
   return { ok: true, engineId: roles.primaryId }
@@ -222,6 +239,27 @@ export async function labEngineDescriptor(
     engineHash: sha256Hex(new TextEncoder().encode(script)),
     protocolVersion: 1,
   }
+}
+
+/**
+ * O descritor do motor da partida de um projeto JavaScript: no Pro, o das cópias da árvore,
+ * conferidas pelos bytes (o compilador exige o mesmo); no Clássico, o do runtime da prévia.
+ */
+export async function labJavaScriptDescriptor(
+  project: {
+    readonly kind?: string
+    readonly programmingLanguage?: string
+    readonly installedExtensions?: readonly { readonly id: string; readonly version?: string }[]
+    readonly tree?: unknown
+  },
+  engineId: LabJavaScriptEngineId,
+  installedVersion: string,
+): Promise<EngineDescriptor> {
+  if (project.kind !== 'pro') return labEngineDescriptor(engineId, installedVersion)
+  const pro = resolveProMultiplayerDescriptor(project.tree, project)
+  if (!pro.ok) throw new LabProblem('pro', pro.diagnostics.map((item) => item.message).join(' '))
+  if (pro.value.engineId !== engineId) throw new LabProblem('pro', 'O motor das cópias mudou.')
+  return pro.value
 }
 
 const DEFAULT_SIZE = 16

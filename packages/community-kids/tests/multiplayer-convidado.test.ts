@@ -213,7 +213,12 @@ describe('a sessão do convidado (só a sala)', () => {
   })
 
   test('a lista das rotas é a mesma que a borda deixa o convidado alcançar', () => {
-    expect(GUEST_ROOM_PATHS.length).toBe(10)
+    expect(GUEST_ROOM_PATHS.length).toBe(11)
+    // MP-50: o jogo Pro da sala lê o jogo da sala (só quem tem lugar), por POST.
+    expect(guestRoomUpstream('POST', ['salas', ROOM, 'jogo-pro'])).toBe(
+      `/multiplayer/v1/rooms/${ROOM}/artifact`,
+    )
+    expect(guestRoomUpstream('GET', ['salas', ROOM, 'jogo-pro'])).toBeNull()
     expect(guestRoomUpstream('GET', ['salas', ROOM, 'jogo'])).toBe(
       `/multiplayer/v1/rooms/${ROOM}/artifact`,
     )

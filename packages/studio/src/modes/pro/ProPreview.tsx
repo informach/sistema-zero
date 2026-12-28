@@ -34,6 +34,7 @@ import { isProConsoleMessage, proPageLoadedAt } from './proConsoleBridge'
 import { useProPreviewDevtools } from './proPreviewDevtools'
 import { RemoteProPreview } from './RemoteProPreview'
 import { useProGameStorage } from './useProGameStorage'
+import { useProMultiplayerDocument } from './useProMultiplayerDocument'
 
 /**
  * `stopped` = a criança apertou Parar (redesenho de 11/2026): a cleanup do efeito matou install e
@@ -90,6 +91,8 @@ export function ProPreview(): JSX.Element {
           : null,
     [hostRuntime, regionalScope],
   )
+  // MP-50: o documento da partida (quatro telas e sala) sai daqui, com o compilador do editor.
+  useProMultiplayerDocument(hostRuntime)
   const { candidate: selection, mode, select, close, report } = useProCandidatePreview()
   const candidate = selection?.kind === 'python' ? null : selection
   const candidateActive = candidate !== null && mode === 'candidate'

@@ -23,6 +23,7 @@ import {
   loadCoreExample,
 } from '../../examples/coreCatalog'
 import { findExtensionConflict } from '../../extensions/compatibility'
+import { multiplayerRemovalNeedsReview } from '../../extensions/multiplayerReferences'
 import {
   countExtensionBlocksInProject,
   installExtension,
@@ -191,9 +192,20 @@ export function JavaScriptExtensionsPanel({ open, onClose }: ExtensionsPanelProp
     installExtension(ext, projectStoreApi)
   }
 
-  const handleRemoveClick = (extId: string) => {
+  const handleRemoveClick = async (extId: string) => {
     const project = javaScriptProject(projectStoreApi.getState().project)
     if (!project) return
+    // MP-44 (ponto aberto do MP-02): com código manual, a retirada do Multiplayer só passa com a
+    // prova de ausência de uso (análise semântica, baixada só agora). Sem ela, diz o lugar.
+    if (extId === 'multiplayer' && multiplayerRemovalNeedsReview(project)) {
+      const { multiplayerAbsenceMessage, proveMultiplayerAbsence } = await import(
+        '../../extensions/multiplayerAbsence'
+      )
+      if (projectStoreApi.getState().project !== project) return
+      const message = multiplayerAbsenceMessage(proveMultiplayerAbsence(project))
+      setExampleRefusal(message)
+      if (message) return
+    }
     const count = countExtensionBlocksInProject(project, extId)
     if (count > 0) setPendingRemoval({ id: extId, count })
     else removeAndClean(extId)
@@ -219,7 +231,9 @@ export function JavaScriptExtensionsPanel({ open, onClose }: ExtensionsPanelProp
       installedExtensions: project.installedExtensions.filter(
         (extension) => extension.id !== extId,
       ),
-      ...(cleaned.ir
+      // Código à frente dos blocos fica como está: gerar de novo pela IR apagaria o que a criança
+      // escreveu (a prova de ausência já leu esse código).
+      ...(cleaned.ir && !project.bridgeCodeAhead
         ? {
             files: generateProjectFiles({
               ir: cleaned.ir,
@@ -404,7 +418,7 @@ export function JavaScriptExtensionsPanel({ open, onClose }: ExtensionsPanelProp
                         variant="danger"
                         size="sm"
                         icone={Trash2}
-                        onClick={() => handleRemoveClick(ext.manifest.id)}
+                        onClick={() => void handleRemoveClick(ext.manifest.id)}
                       >
                         {t('extensions.remove')}
                       </Button>

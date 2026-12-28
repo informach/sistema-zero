@@ -1,5 +1,54 @@
 # @sistemazero/studio
 
+## MP-44 e MP-50: a ponte do Pro com o host (28/12/2026)
+
+Recibo: `docs/qa/multiplayer/MP-44-50-PRO-PONTE-20261228.md`. O que não pode regredir:
+
+- **O jogo da partida do Pro é uma PROJEÇÃO da árvore, nunca gravada** (`modes/pro/multiplayerBuild.ts`).
+  A cópia do motor vira o carregador da partida (o bootstrap oficial `*Bootstrap.generated.json` e a
+  variante com a porta nativa, `multiplayerRuntimeFor` da linha do motor) e a cópia do Multiplayer
+  fica vazia. Num motor clássico (2D) o carregador roda o início, o motor e o `finish` num script só,
+  no lugar da cópia; num motor em módulo (3D) o início fica no topo do módulo do motor. A árvore da
+  criança nunca muda. Só existe com o descritor das cópias (`multiplayerDescriptor.ts`).
+- **Um build por revisão; os dados da vaga no NOME do quadro.** O mesmo build serve às quatro telas
+  e a quem entra na sala; cada participação vai em `iframe.name` (`sz-multiplayer-pro:1:<json>`,
+  `proMultiplayerFrameName`), que o carregador lê e apaga na primeira linha. Por isso o mesmo build
+  vale como documento (`srcdoc`, execução leve no navegador) e como artefato do studio-runtime
+  (`src`). `PreviewDocumentResult.frame` e `loadGameIntoFrame` (`editorHost/frameSource.ts`) levam
+  isso às telas do laboratório e da sala. Quadro sempre `sandbox="allow-scripts"`.
+- **A regra da página** (`proMultiplayerPageProblem`, a do Clássico): nada da criança roda antes de o
+  motor entregar a porta. Os arquivos de apoio (`sz-input.js`, `sz-audio.js`, `sz-font.js`) só são
+  plataforma se forem os que a conversão escreve hoje. Recusa: `pro-page`.
+- **Montagem:** a execução leve (`planLightProBuild` com a projeção) monta o 2D sem bibliotecas no
+  navegador; o resto vai ao compilador do editor (`StudioProRuntimeAdapter`). Sem compilador e sem
+  execução leve (todo 3D importa o `three`): `pro-host`. O carregador entra fora do orçamento do autor
+  pelo sha256: `STUDIO_PRO_MULTIPLAYER_LOADERS` do Core
+  (`core/src/studio/pro-multiplayer-loaders.generated.json`, gerado por `gen:pro-engine-copies`,
+  acumula). Mudou um motor, o bootstrap ou o Multiplayer: rode `gen:pro-engine-copies` e implante
+  o studio-runtime (ele lê a tabela do Core).
+- **Onde entra:** a prévia do Pro registra a fábrica do documento da partida
+  (`useProMultiplayerDocument`, a regra do Rodar antes); a gaveta do Pro tem a aba "Quatro jogadores"
+  / "Jogar junto" (`ProDock`, a mesma regra de `classicDockTabs.ts`); `labSupport` aceita o Pro com o
+  descritor (`pro` = cópias que não dão o descritor; `pro-world` = Mundo 3D, cuja foto do mundo ainda
+  é do Clássico); o laboratório, o compilador do servidor (`savedProjectRules`) e a sala usam o
+  descritor das cópias (`labJavaScriptDescriptor`). A sala online monta o Pro com
+  `buildSavedProMultiplayerDocument` (`editorHost/proDocument.ts`): no editor, com o compilador do
+  editor; nas páginas da sala (`createRoomPlayer`, `createRoomHost`, `PublicationRoomSection`), com a
+  rota `…/salas/:id/jogo-pro` do app (`proGame`), em que o BFF lê o jogo DA SALA com o lugar de quem
+  pede, projeta de novo (nunca confia na projeção do navegador) e compila no studio-runtime
+  (`member-shell/src/server/multiplayer-room-pro.ts`); a página confere a impressão da revisão
+  projetada (`proMultiplayerRevision`).
+- **Retirar o Multiplayer com código manual** (`extensions/multiplayerAbsence.ts`, baixado só no
+  clique): a análise semântica (Babel e parse5, nunca busca de texto) prova que nada usa `mp` ou
+  `SZMultiplayer`; ambiguidade (objeto global como valor, `eval`, `Function`, `with`, `setTimeout`
+  com texto, HTML montado com código, fonte que não lê) recusa com o lugar. A declaração do gerador
+  (`SZMultiplayer.attachRun(__szProjectRunContext)`) e as cópias da plataforma conferidas não contam.
+  A prova libera só o objeto exato do projeto lido (`recordMultiplayerAbsence`, WeakSet em
+  `multiplayerReferences.ts`). Com código à frente dos blocos, a retirada não gera o código de novo.
+- Testes: `modes/pro/multiplayerBuild.test.ts`, `extensions/multiplayerAbsence.test.ts`,
+  `editorHost/labInputs.test.ts`, `server/savedProjectRules.test.ts`, `member-shell/tests/multiplayer-room-pro.test.ts`;
+  e2e `e2e/multiplayer-editor-lab-pro.spec.ts` (Chromium, Firefox e WebKit).
+
 ## MP-36 e MP-38: o cenário do Molda e a ponte no kernel (28/12/2026)
 
 Recibo: `docs/qa/multiplayer/MP-36-38-MOLDA-KERNEL-20261228.md`. O que não pode regredir:
@@ -345,9 +394,9 @@ Recibo: `docs/qa/multiplayer/MP-44-PRO-20261224.md`. O que não pode regredir:
   compila). `gen:pro-runtime-declarations` emite dele `src/sz-platform/multiplayer/*.d.ts`, e
   `proRuntimeDeclarations('multiplayer')` acrescenta o `globals-multiplayer.d.ts` (`var mp`). A
   conversão de um projeto com Multiplayer leva esses tipos; o Monaco do Pro aponta método inexistente.
-- **Laboratório e sala ainda recusam o Pro**, agora com o motivo próprio (`labSupport` → `pro`,
-  `lab.problem.pro`; regras salvas → `engine` com o diagnóstico das cópias no detalhe). A troca das
-  cópias pela porta nativa e pelo SDK no host, no navegador, é da MP-50.
+- **Laboratório e sala:** desde 28/12/2026 abrem o Pro com a projeção das cópias (ver a seção
+  "MP-44 e MP-50: a ponte do Pro com o host"). `lab.problem.pro` ficou só para as cópias que não
+  dão o descritor; o Mundo 3D do Pro recusa com `pro-world`.
 - **Harness `--target=pro`.** `tests/multiplayer/proTarget.ts` converte o projeto da família pela
   conversão real, confere `pro-descriptor`, `pro-altered-copy`, `pro-native-port` e `pro-rules` e
   roda os cenários com o runtime copiado no projeto Pro (as janelas da bancada aceitam `runtime`).

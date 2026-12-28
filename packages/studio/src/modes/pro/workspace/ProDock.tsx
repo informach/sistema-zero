@@ -12,11 +12,17 @@ import type { ProjectTree } from '../../../core/proProject'
 import type { ProAnalysisState, ProEditorDiagnostic } from '../../../monaco/pro/session'
 import { glossErrorMessage } from '../../../state/errorGloss'
 import { isCurrentPageError, useLogsStore } from '../../../state/logsStore'
+import { useProjectStore } from '../../../state/projectStore'
 import { useProRun } from '../../../state/proRun'
 import { StudioStoresContext } from '../../../state/storesContext'
 import { useUIStore, useUIStoreApi } from '../../../state/uiStore'
 import { useStudioConfig } from '../../../studio/config'
 import { useT } from '../../../studio/i18n'
+import {
+  useStudioMultiplayerChild,
+  useStudioMultiplayerLab,
+  useStudioMultiplayerSchool,
+} from '../../../studio/multiplayer-lab'
 import { currentProDiagnostics } from './diagnostics'
 import type { ProWorkspaceBottom } from './model'
 
@@ -42,6 +48,13 @@ const PerformancePanel = lazy(async () => ({
 const StudentTestsPanel = lazy(async () => ({
   default: (await import('../../../components/devtools/StudentTestsPanel')).StudentTestsPanel,
 }))
+// MP-50: as quatro telas e a sala online do Pro JavaScript, como na gaveta do Clássico.
+const EditorMultiplayerPanel = lazy(
+  () => import('../../../official-extensions/multiplayer/editorHost/EditorMultiplayerPanel'),
+)
+const PlayTogetherPanel = lazy(
+  () => import('../../../official-extensions/multiplayer/editorHost/PlayTogetherPanel'),
+)
 
 function diagnosticHint(code: number | string, source?: ProEditorDiagnostic['source']) {
   if (source === 'pyright') {
@@ -126,6 +139,16 @@ export function ProDock({
   const serverTests = useContext(StudioStoresContext)?.studentTestsServer ?? null
   const hasServerTests = !python && serverTests !== null
   const subject = python ? 'program' : 'game'
+  // A aba "Quatro jogadores" (laboratório da equipe) ou "Jogar junto" (a criança que abre salas),
+  // com o Multiplayer instalado: a mesma regra da gaveta do Clássico (`classicDockTabs.ts`).
+  const multiplayerLab = useStudioMultiplayerLab()
+  const multiplayerChild = useStudioMultiplayerChild() && !multiplayerLab
+  const multiplayerSchool = useStudioMultiplayerSchool() && multiplayerChild
+  const multiplayerInstalled = useProjectStore((s) =>
+    Boolean(s.project?.installedExtensions?.some((extension) => extension.id === 'multiplayer')),
+  )
+  const hasMultiplayer = !python && (multiplayerLab || multiplayerChild) && multiplayerInstalled
+  const playTogetherKey = multiplayerSchool ? 'pro.dock.playWithClass' : 'pro.dock.playTogether'
   const tabs: DockTab[] = python
     ? [
         'problems',
@@ -138,6 +161,7 @@ export function ProDock({
         'investigate',
         'performance',
         ...(hasServerTests ? (['tests'] as const) : []),
+        ...(hasMultiplayer ? (['multiplayer'] as const) : []),
         ...(hasTerminal ? (['terminal'] as const) : []),
       ]
   const active: ProWorkspaceBottom = (tabs as string[]).includes(selected) ? selected : 'closed'
@@ -160,7 +184,9 @@ export function ProDock({
               ? t('pro.dock.performance')
               : tab === 'tests'
                 ? t('pro.dock.tests')
-                : t('pro.dock.repl')
+                : tab === 'multiplayer'
+                  ? t(multiplayerChild ? playTogetherKey : 'pro.dock.multiplayer')
+                  : t('pro.dock.repl')
   const open = active !== 'closed'
   // A medida para quando a gaveta fecha, como a frase da aba promete (a mesma do clássico).
   const ui = useUIStoreApi()
@@ -293,6 +319,29 @@ export function ProDock({
             <p className="text-xs">{t('pro.problems.capped')}</p>
           )}
         </div>
+        {active === 'multiplayer' ? (
+          <div
+            id={`${id}-multiplayer`}
+            role="tabpanel"
+            aria-labelledby={`${id}-tab-multiplayer`}
+            className="h-full overflow-auto p-3"
+          >
+            {/* Sair da aba encerra a partida, como no Clássico: o painel só monta aberto. */}
+            <ErrorBoundary
+              label="multiplayer"
+              fallback={(props) => (
+                <SectionErrorFallback
+                  {...props}
+                  title={t(multiplayerChild ? playTogetherKey : 'pro.dock.multiplayer')}
+                />
+              )}
+            >
+              <Suspense fallback={null}>
+                {multiplayerChild ? <PlayTogetherPanel /> : <EditorMultiplayerPanel />}
+              </Suspense>
+            </ErrorBoundary>
+          </div>
+        ) : null}
         {tabs
           .filter(
             (tab): tab is 'investigate' | 'performance' | 'tests' =>

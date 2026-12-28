@@ -71,7 +71,7 @@ export const PRO_MULTIPLAYER_COPIES: ProMultiplayerInventory = generated
 export interface ProMultiplayerMetadata {
   readonly kind?: string
   readonly programmingLanguage?: string
-  readonly installedExtensions?: readonly { readonly id: string; readonly version: string }[]
+  readonly installedExtensions?: readonly { readonly id: string; readonly version?: string }[]
 }
 
 const LABELS: Readonly<Record<ProMultiplayerEngineId, string>> = Object.freeze({
@@ -118,7 +118,22 @@ export interface ProMultiplayerInspectionOptions {
 }
 
 const utf8 = new TextEncoder()
-const digest = (text: string) => sha256Hex(utf8.encode(text))
+/**
+ * As últimas cópias conferidas: o painel do laboratório confere a cada mudança da store, e as
+ * cópias dos motores passam de 400 mil caracteres. A chave é o próprio texto.
+ */
+const recentDigests = new Map<string, string>()
+function digest(text: string): string {
+  const known = recentDigests.get(text)
+  if (known !== undefined) return known
+  const value = sha256Hex(utf8.encode(text))
+  recentDigests.set(text, value)
+  if (recentDigests.size > 8) {
+    const oldest = recentDigests.keys().next().value
+    if (oldest !== undefined) recentDigests.delete(oldest)
+  }
+  return value
+}
 
 function treeFile(tree: unknown, path: string): string | null {
   if (!tree || typeof tree !== 'object' || !Object.hasOwn(tree, path)) return null
@@ -214,7 +229,11 @@ export function inspectProMultiplayerCopies(
     )
   const declared = installed.find((extension) => extension.id === engineId)
   const companion = installed.find((extension) => extension.id === 'multiplayer')
-  if (!declared || companion?.version !== MULTIPLAYER_AUTHORING_VERSION)
+  if (
+    !declared ||
+    typeof declared.version !== 'string' ||
+    companion?.version !== MULTIPLAYER_AUTHORING_VERSION
+  )
     return refused(
       'ADAPTER_UNSUPPORTED',
       '$.extensions',
