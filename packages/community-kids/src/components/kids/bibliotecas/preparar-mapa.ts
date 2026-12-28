@@ -3,10 +3,6 @@ import { anteciparTela } from '../computacao/tela'
 import { lerDesenho } from './desenho'
 import { type DesenhoDaEtapa, mapaDaEtapa } from './etapa-com-mapa'
 
-// Usar a mesma importação na janela, no clique e na montagem. Uma única divisão de código.
-export const carregarMapaComputacao = () =>
-  import('../computacao/mapa').then((m) => m.MapaComputacao)
-
 /** Apenas os módulos estáticos desta etapa, em paralelo com as leituras autorizadas do mapa. */
 export function prepararMapa(desenho: DesenhoDaEtapa, momento: 'janela' | 'abrir' = 'abrir') {
   void lerDesenho(desenho)
@@ -14,7 +10,7 @@ export function prepararMapa(desenho: DesenhoDaEtapa, momento: 'janela' | 'abrir
   if (materia === 'computacao') {
     const nivel = nivelDeComputacao(faixa, desenho.nivel)
     if (nivel) {
-      void carregarMapaComputacao().catch(() => undefined)
+      void import('../computacao/mapa').catch(() => undefined)
       if (momento === 'abrir') anteciparTela(nivel)
     }
   } else if (faixa === 'explorador' && materia === 'financas')

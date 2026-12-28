@@ -1,6 +1,6 @@
 import { expect, test } from 'bun:test'
 import { MAPAS } from '../../src/components/kids/bibliotecas/mapas'
-import { antecipacoesDaTela } from '../../src/components/kids/computacao/arquivos'
+import { marDaTela } from '../../src/components/kids/computacao/arquivos'
 import { nivelDeComputacao } from '../../src/components/kids/computacao/catalogo'
 import { anteciparTela, carregarTela } from '../../src/components/kids/computacao/tela'
 
@@ -81,9 +81,7 @@ test('os retratos e a celebração são lidos uma vez por nível, com ou sem ant
         expect(caminhos.filter((c) => c.startsWith('/zappy/'))).toHaveLength(4)
         expect(caminhos.filter((c) => c.includes('rosto-helena'))).toHaveLength(1)
         expect(caminhos).toHaveLength(new Set(caminhos).size)
-        const publicos = caminhos.filter((url) => /\.(js|json|css)(\?|$)/.test(url))
-        if (cena) publicos.push(`/mapas/${cena}.svg`)
-        expect(antecipacoesDaTela(chave).sort()).toEqual(publicos.sort())
+        expect(marDaTela(chave)).toBe(cena ? `/mapas/${cena}.svg` : null)
       }
     }
   } finally {
