@@ -78,6 +78,7 @@ export function Ajuda({
     faixa !== 'faisca' && tutorials.length ? (
       <Procurar
         key="procurar"
+        className="kz-ajuda__busca"
         rotulo="O que você quer fazer?"
         valor={busca}
         onMudar={setBusca}

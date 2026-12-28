@@ -40,6 +40,7 @@ export class AccessDecisionService {
     actorInput: VerifiedActor,
     selectionInput: AccessSelection,
     restriction?: 'family_supplement',
+    dispatch?: 'map_read',
   ): Promise<AccessDecision> {
     const actor = VerifiedActorSchema.parse(actorInput)
     const selection = AccessSelectionSchema.parse(selectionInput)
@@ -116,6 +117,11 @@ export class AccessDecisionService {
         selection,
         decision,
         at: now,
+        ...(dispatch &&
+        selection.action === 'read' &&
+        selection.resource.kind === 'activity_library'
+          ? { dispatch }
+          : {}),
       })
     } catch (error) {
       this.deps.logger.error('access.audit.unavailable', {

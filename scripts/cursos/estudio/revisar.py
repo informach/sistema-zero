@@ -86,6 +86,10 @@ def normalize(c):
    if e.get('mecanismo') in ('trajeto','copiar','mover','contar'):
     e['manterOrigemVisivel']=True
 somente_faisca=os.environ.get('EDISVG_SOMENTE_FAISCA')=='1'
+somente_pais=os.environ.get('EDISVG_CURSO_PAIS')
+cursos_pais=('computacao','educacao-financeira','apoiar-a-preparacao-matematica','pensar-tambem-se-treina','transformando-o-vilao-em-aliado')
+if somente_pais and (somente_faisca or somente_pais not in cursos_pais):
+ raise SystemExit('Confira o curso de pais e não combine os filtros de faixa.')
 somente_explorador=os.environ.get('EDISVG_SOMENTE_EXPLORADOR')=='1'
 if somente_explorador and (somente_faisca or os.environ.get('EDISVG_CURSO_PAIS')):
  raise SystemExit('Escolha apenas uma faixa de produção.')
@@ -98,7 +102,7 @@ def rever_elenco(p):
 # Os cursos de criação de jogos mostram o Estúdio em SVG: a direção de cada clipe está no próprio plano.
 for faixa,folder,edits in [*(('faisca',*item) for item in infantil.items()),('faisca','criacao-de-jogos',None),
                            *(('explorador',area,None) for area in ('criacao-de-jogos','computacao','matematica-olimpica','educacao-financeira'))]:
- if somente_faisca and faixa!='faisca':continue
+ if somente_pais or (somente_faisca and faixa!='faisca'):continue
  if somente_explorador and faixa!='explorador':continue
  jogos=folder=='criacao-de-jogos'
  path=base/faixa/folder/'producao-flat2d/cenas.json'
@@ -169,9 +173,18 @@ def parents(folder):
   if title:c['titulo']=title
   c.update(origem=source(p),hashFala=hashlib.sha256(raw.encode()).hexdigest(),locutor='helena',direcao=c['terminaEm'])
   normalize(c)
+ from identificacao_pais import aplicar
+ aplicar(clips)
  write(clips,course,'pais')
 
-for folder in ('computacao','educacao-financeira','apoiar-a-preparacao-matematica','pensar-tambem-se-treina'):
+if somente_pais:
+ # A preparação isolada não altera o catálogo de trabalho de outras gravações.
+ parents(somente_pais)
+ cache=root/'.cache/estudio-aulas'
+ cache.mkdir(parents=True,exist_ok=True)
+ publish_json(cache/('catalogo-pais-'+somente_pais+'.json'),catalog)
+ raise SystemExit(0)
+for folder in cursos_pais:
  parents(folder)
 # Cursos adicionais com roteiro estruturado e perfil editorial declarado.
 for config in sorted((root/'art/aulas/cursos').glob('*.json')):

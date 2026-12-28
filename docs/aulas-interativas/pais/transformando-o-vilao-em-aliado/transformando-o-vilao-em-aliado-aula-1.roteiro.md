@@ -1,60 +1,104 @@
 # Roteiro de produção · transformando-o-vilao-em-aliado-aula-1
 
-A voz é gerada no ElevenLabs a partir da fala abaixo, com as tags de direção, e a apresentadora é o avatar da Helena (HeyGen) durante toda a aula. A fala copiável da aula inteira está no arquivo `.elevenlabs.txt` ao lado. Os depoimentos são cortes já existentes e entram em edição no ponto indicado; o texto deles não vai para a voz.
+<!-- vozes: elenco-flat2d -->
 
-## Parte 1. O maior vilão dos pais
+Helena apresenta e orienta os responsáveis. Júlio demonstra as situações com Dedé e Debinha em flat 2D. Helena conduz a observação e explica o que mudou. Cada personagem fala com a própria voz. O texto integral guia a montagem. Grave por personagem, seguindo os turnos, as pausas e a câmera no [storyboard](producao-flat2d/aula-1.storyboard.md).
 
-**Clipe:** `video-a1-abertura`
+## Parte 1. Só mais esse, pai
 
-**Na tela:** No "meu nome é Helena", mostrar a apresentadora e sua identificação [na edição: Helena, da área de tecnologia]. No "o que é que a gente mais deseja para os nossos filhos", mostrar a reflexão [na edição: pergunta em destaque]. No "a gente vive num mundo de telas", voltar para a apresentadora [na edição: avatar da Helena].
+**Clipe:** `video-a1-passeio`
 
-**Fala para ElevenLabs:**
-
-```text
-[upbeat, welcoming voice] Oi! Que bom que você está aqui. A gente vai conversar sobre como transformar o maior vilão dos pais, que são as telas, no nosso maior aliado para ajudar no desenvolvimento dos nossos filhos.
-
-[curious] Antes de começar, lembra de uma coisa que o seu filho gosta muito de fazer na tela. Guarda essa cena. No fim do curso, a gente vai voltar a ela e pensar numa mudança pequena que vocês podem experimentar juntos.
-
-[warmly] E, para quem ainda não me conhece, meu nome é Helena. Eu sou da área de tecnologia e sou mãe, e mais para a frente eu te conto como esse assunto entrou na minha casa. [engaging, energetic, conversational voice] Então a nossa conversa aqui vai juntar essas duas coisas: a tecnologia e o desenvolvimento das nossas crianças e dos nossos adolescentes.
-
-[curious] Mas, antes de falar de tela, eu queria começar com uma pergunta: o que é que a gente mais deseja para os nossos filhos? [short pause] [warmly] Para mim, o que sempre pesou, e pesa muito até hoje, é a autonomia. Eu sempre pensei assim: eu quero que o meu filho e a minha filha, quando eu não estiver mais aqui, consigam lidar com a vida sem precisar de mim.
-
-[thoughtful] E eu tenho certeza de que você também já pensou nisso, no que você deseja para o futuro dos seus filhos. [engaging, energetic, conversational voice] Eu trouxe essa pergunta porque a nossa conversa não é só sobre a tela, nem só sobre tecnologia. É sobre como a gente pode usar isso para fazer diferença no futuro deles. Então guarda aí o que você pensou, porque lá na frente a gente vai voltar nisso.
-
-[engaging, energetic, conversational voice] Agora, vamos olhar para a realidade: a gente vive num mundo de telas. O mundo hoje é tecnológico. Até na escola a aula é dada com lousa digital, com tela mesmo, e várias atividades acontecem ali. No nosso dia a dia, por mais que a gente não queira, a gente está no meio da tecnologia o tempo todo.
-
-[thoughtful] E as nossas crianças já nasceram nesse mundo digital. Então essa é uma guerra praticamente perdida. [curious] Por isso a pergunta acaba sendo outra: como é que a gente diminui esses prejuízos? Como é que a gente torna esse uso menos prejudicial, mais instrutivo, mais alinhado com o desenvolvimento deles?
-
-[upbeat, encouraging voice] E é exatamente isso que eu vou te mostrar neste curso: como fazer um bom uso, já que não tem como não usar. Mais cedo ou mais tarde, eles vão ter que lidar com esse mundo.
-
-[engaging, energetic, conversational voice] Porque olha só: a mesma tela pode servir para desenvolver habilidades que são importantes para a vida. Lidar com a frustração, saber esperar, seguir uma sequência, dar conta de um passo a passo, elaborar, organizar, mudar a estratégia quando não dá certo.
-
-[thoughtful] E o que a gente mais vê por aí são crianças com o celular na mão, né? [upbeat, encouraging voice] Então, em vez de ficar só jogando RPG, Roblox, assistindo a tutorial só para vencer a fase, só para passar para a frente, vamos aproveitar esse tempo para eles desenvolverem essas habilidades cognitivas. Clique em Próxima parte.
-```
-
-## Parte 2. A pergunta que muda tudo
-
-**Clipe:** `video-a1-pergunta`
-
-**Na tela:** No "tirar a tela, ninguém vai conseguir", mostrar a apresentadora [na edição: avatar da Helena]. No "o que eu posso oferecer dentro dessa tela para desenvolver o meu filho", mostrar a pergunta [na edição: pergunta em destaque]. No "a tela pode só entreter", comparar os dois usos [na edição: tela que só entretém e tela que faz pensar, lado a lado]. No "que tela é essa, que faz pensar", voltar para a apresentadora [na edição: avatar da Helena]. No "o que a gente vai ver nesse caminho", mostrar o mapa do curso [na edição: os três usos da tela; de onde veio a ideia; como funciona na prática; as dúvidas dos pais; uma experiência em família].
+**Na tela:** No "Oi, eu sou a Helena.", [na edição: Identificação discreta com nome e formação. Entrar na sala depois da promessa. Depois, em “Vê se isso já aconteceu aí na sua casa.”, transição “No fim da tarde” (1.8 s).] No "Vê se isso já aconteceu aí na sua casa.", [na edição: Sacola no balcão, capacete no gancho, luz de fim de tarde. Celular na mão de Dedé.] No "Pai, olha onde esse gato foi dormir!", [na edição: Dedé vira a tela. Gato dentro de um tênis.] No "E a caminha dele ali do lado, ó!", [na edição: Júlio olha e ri. Volta a guardar a última compra.] No "Pronto, filho. Vamos descer?", [na edição: Júlio tira o capacete do gancho.] No "Ah, só mais esse, pai. Tá acabando.", [na edição: Dedé mostra a barra perto do fim.] No "O vídeo acabou. Sem o Dedé encostar no celular, já entrou outro.", [na edição: Faixa “Começou outro” (1.8 s). Plano contínuo. Barra termina, outra começa. Relógio avança e janela escurece.] No "Ué, pai, a gente não ia andar de bicicleta?", [na edição: Dedé olha a janela.] No "A gente ia. Agora já tá escuro lá embaixo.", [na edição: Capacete continua na mão do pai.] No "Vamos voltar um pouquinho.", [na edição: Voltar à luz e à posição do capacete antes que escureça. Fechar as sacolas. Repetir a primeira imagem do vídeo seguinte.] No "O que você faria pra esse passeio não ficar pra depois?", [na edição: Manter a sala e o capacete, sem destacar solução. Pausa de 6 s após a fala.] No "Eu ia querer ver o gato também.", [na edição: Faixa “Ainda dá tempo” (1.8 s). Retomar o início do segundo vídeo ainda com sol. O pai se aproxima.] No "Filho, vamos aproveitar que tá claro? Na volta você me mostra o outro.", [na edição: Júlio aponta para a bicicleta. A saída completa volta na aula 8.] No "Se os dois quiserem ver um vídeo antes do passeio, dá pra escolher um só e desligar aquela opção que emenda um vídeo no outro.", [na edição: Exibir as duas opções uma de cada vez. Mostrar onde acaba a primeira reprodução.]
 
 **Fala para ElevenLabs:**
-
 ```text
-[thoughtful] Então vamos combinar uma coisa: nesse mundo em que a gente vive hoje, tirar a tela, ninguém vai conseguir. [upbeat, encouraging voice] Mas dá para fazer um uso mais produtivo. [curious] E aí a pergunta que eu te faço é: o que essa tela pode proporcionar para a gente?
+[upbeat, welcoming voice] Oi, eu sou a Helena. Seja bem-vindo ao curso Transformando o vilão em aliado. Sabe aquele tempo que seu filho já passa na tela? A gente vai ver quando ele atrapalha e como aproveitar uma parte dele pra ajudar seu filho a pensar, fazer escolhas e resolver problemas.
 
-[reassuring, encouraging voice] E olha, não é colocar mais tempo de tela, não. A gente não vai acrescentar tempo nenhum. É o tempo que eles já usam. [engaging, energetic, conversational voice] Porque usar, ele já usa, né? "Ah, meu filho usa todos os dias, durante meia hora." Tá bom. Então vamos tornar essa meia hora produtiva. Vamos fazer com que ele se desenvolva nessa meia hora, que ele construa alguma coisa, que ele aumente o repertório de imaginação, de estratégia, de interpretação, e que aprenda a lidar com a frustração.
+[warmly] Vê se isso já aconteceu aí na sua casa. O Júlio tá guardando as compras. Assim que terminar, vai descer com o Dedé pra andar de bicicleta.
 
-[thoughtful] E eu falo da frustração porque as nossas crianças, hoje, não lidam bem com ela. O que a gente mais vê é um limiar muito baixo diante do erro.
+[thoughtful] Pai, olha onde esse gato foi dormir!
 
-[engaging, energetic, conversational voice] Por isso, a grande pergunta deixa de ser "como eu tiro a tela da vida do meu filho?" [short pause] e passa a ser "o que eu posso oferecer dentro dessa tela para desenvolver o meu filho?".
+[warmly] E a caminha dele ali do lado, ó!
 
-[engaging, energetic, conversational voice] E repara que a mesma tela pode ter várias funções, como tudo na vida. Para começar, a tela pode só entreter. [thoughtful] Quando ela só entretém, a criança está ali para passar o tempo, assistindo, sem ter que pensar muito, no automático. E o que acontece? Tudo chega pronto. Muitas vezes vem a briga na hora de desligar, porque ela quer ficar sempre mais, e mais, e mais. E as crianças e os adolescentes vão ficando com cada vez menos paciência para tentar de novo, porque já estão acostumados a receber tudo pronto.
+[curious] Pronto, filho. Vamos descer?
 
-[upbeat, encouraging voice] Só que existe um outro lado: a tela que faz pensar. [engaging, energetic, conversational voice] E quando eu uso a tela para pensar, em vez de ter aqueles problemas, eu tenho a chance de desenvolver nas crianças e nos adolescentes o raciocínio lógico, a resolução de problemas, o foco, o planejamento, o aprender a lidar com o erro, e várias outras habilidades.
+[thoughtful] Ah, só mais esse, pai. Tá acabando.
 
-[curious] E aí você deve estar se perguntando: mas que tela é essa, que faz pensar? E o que o meu filho pode fazer nela? [upbeat, encouraging voice] É isso que a gente vai descobrir junto daqui para a frente.
+[interested, animated voice] O vídeo acabou. Sem o Dedé encostar no celular, já entrou outro. E o céu lá fora foi escurecendo.
 
-[curious] E o que a gente vai ver nesse caminho? [engaging, energetic, conversational voice] Primeiro, eu vou te mostrar os três jeitos de usar a tela, e qual deles mais desenvolve. Depois, eu te conto de onde veio essa ideia, lá dentro da minha casa, e por onde o seu filho pode começar. Aí eu te mostro como isso funciona na prática, e você vai ver que não é difícil. A gente também conversa sobre as dúvidas que os pais mais têm. [excited] E, lá no final, a gente monta um plano para experimentar em casa. [upbeat, encouraging voice] Clique em Concluir aula para continuar.
+[curious] Ué, pai, a gente não ia andar de bicicleta?
+
+[warmly] A gente ia. Agora já tá escuro lá embaixo.
+
+[thoughtful] Vamos voltar um pouquinho. Ainda tá claro lá fora. Acabou o vídeo do gato e começou outro. O Júlio já guardou as compras.
+
+[curious] O que você faria pra esse passeio não ficar pra depois? [short pause]
+
+[warmly] Eu ia querer ver o gato também. Agora, olha o que o Júlio pode fazer quando o próximo vídeo começa.
+
+[warmly] Filho, vamos aproveitar que tá claro? Na volta você me mostra o outro.
+
+[interested, animated voice] Se os dois quiserem ver um vídeo antes do passeio, dá pra escolher um só e desligar aquela opção que emenda um vídeo no outro. E no dia em que já tá ficando escuro? A bicicleta vem primeiro.
 ```
 
+## Parte 2. Como escolher um limite?
+
+**Clipe:** `video-a1-cuidados`
+
+**Na tela:** No "A Sociedade Brasileira de Pediatria orienta as famílias a limitar o tempo de tela conforme a idade e a acompanhar o que as crianças acessam.", [na edição: Transição “O que o relógio conta?” (2.3 s). Relógio ao lado de cama, bola e mesa de jantar. Indicar a referência na apostila.] No "Tem um risco que o relógio nem vê.", [na edição: Mostrar o símbolo de privacidade e o adulto perto, sem reproduzir conteúdo assustador.] No "Com uma criança de cinco anos, eu escolho junto e fico por perto.", [na edição: Uma família por quadro. Evitar três faixas simultâneas.] No "Pensa na última hora antes de dormir aí na sua casa.", [na edição: Helena guarda o próprio aparelho.] No "O que você gostaria de proteger nesse horário?", [na edição: Esperar com o telefone guardado. Pausa de 5 s após a fala.] No "Pode ser o banho com calma, a história ou só aquele tempinho em que seu filho deita e resolve contar o dia inteiro.", [na edição: Helena deixa o aparelho fora do quarto. Mostrar uma conversa.] No "Se às oito começa a história e agora já são dez pras oito, eu posso dizer Esse desenho dura vinte minutos.", [na edição: Desenho parado. Relógio às 19h50 e uma barra de vinte minutos que ultrapassa as 20h. Voltar ao livro.] No "Aqui na primeira aula você pode baixar a apostila.", [na edição: Apoio 2. Mostrar o acesso à apostila e a faixa de idade.]
+
+**Fala para ElevenLabs:**
+```text
+[confident, clear, unhurried voice] A Sociedade Brasileira de Pediatria orienta as famílias a limitar o tempo de tela conforme a idade e a acompanhar o que as crianças acessam. Mesmo uma atividade interessante pode atravessar a hora de dormir. Quando isso acontece com frequência, vale mexer no horário, na duração ou nos dois.
+
+[interested, animated voice] Tem um risco que o relógio nem vê. Uma mensagem de um desconhecido ou um vídeo que assusta pode aparecer no primeiro minuto. Cabe a nós escolher o que é adequado pra idade, cuidar de quem pode entrar em contato e garantir que o filho saiba que pode chamar a gente se alguma coisa incomodar.
+
+[warmly] Com uma criança de cinco anos, eu escolho junto e fico por perto. Com um filho mais velho, dá pra combinar o que precisa estar pronto antes de começar. Com adolescente, eu quero saber também quando a turma se encontra. O limite continua sendo responsabilidade nossa.
+
+[thoughtful] Pensa na última hora antes de dormir aí na sua casa. Como seria deixar esse tempo livre de telas? Eu tô incluindo o nosso celular também.
+
+[curious] O que você gostaria de proteger nesse horário? [short pause]
+
+[pleased, lively voice] Pode ser o banho com calma, a história ou só aquele tempinho em que seu filho deita e resolve contar o dia inteiro. Eu começaria pelo horário que eu quero deixar livre.
+
+[warmly] Se às oito começa a história e agora já são dez pras oito, eu posso dizer Esse desenho dura vinte minutos. Vamos guardar pra amanhã? Hoje você escolhe o livro. Assim, antes de dar o play, os dois já sabem por que não vai dar tempo.
+
+[confident, clear, unhurried voice] Aqui na primeira aula você pode baixar a apostila. Na página dois estão as referências por idade. E se o uso continuar atrapalhando o sono ou a rotina, vale conversar com o pediatra.
+```
+
+## Parte 3. A tela como ferramenta
+
+**Clipe:** `video-a1-ferramenta`
+
+**Na tela:** No "Dá pra tirar o celular da hora de dormir.", [na edição: Transição “Uma ferramenta, vários usos” (2.7 s). Totem genérico, computador, videochamada. Encerrar com a mesa da sala.] No "Agora imagina duas tardes.", [na edição: Mesma extensão nas duas barras. Na segunda, Dedé tenta segurar o aparelho e dobrar o papel com uma mão. A avó dobra do outro lado.] No "Quer que eu segure o celular pra você mostrar com as duas mãos?", [na edição: Júlio segura apenas o aparelho. Dedé fica com o papel.] No "Não, vó. Vira a folha. Isso! Agora junta as pontinhas.", [na edição: Dedé aponta e espera a avó tentar.] No "Agora eu vou esconder as imagens e deixar só o tempo das duas tardes.", [na edição: Recolher as imagens e deixar as barras iguais.] No "Pelo relógio, você descobriria em qual delas ele precisou explicar alguma coisa pra alguém?", [na edição: Manter apenas as barras. Pausa de 4 s após a fala.] No "Quando a avó dobrou pro outro lado, ele precisou descobrir onde ela se perdeu e achar um jeito de explicar melhor.", [na edição: Faixa “A avó virou a folha” (2.1 s). Repetir a dobra e o gesto. A avó acerta sem o neto fazer por ela.] No "Reparou no que o Júlio fez?", [na edição: Transição “De que ajuda ele precisou?” (2.6 s). Rever o apoio de Júlio e depois as mãos de Dedé na dobra. O aparelho permanece com o adulto.] No "E se ele largou a mochila no canto e já pediu o celular?", [na edição: Helena olha para a câmera. Na lateral, uma mochila fechada no chão. Dar espaço depois do convite, sem sugerir uma resposta.] No "Na sua casa, o que seu filho costuma fazer na tela? E nessa hora, o que você faz?", [na edição: Helena aguarda. Nenhum exemplo durante a pausa. Pausa de 5 s após a fala.] No "Na prática Minha tarde em casa, escolha uma cena e o que mais te preocupa.", [na edição: Faixa “Uma cena da sua casa” (2.2 s). Apoio 3. Exibir uma prévia da prática, destacar o botão das cinco perguntas e só depois a página 3 com dois espaços. Não preencher pelo responsável.] No "Por exemplo, Eu só chego perto pra mandar desligar.", [na edição: Retomar a risada da abertura. Guardar o passeio resolvido para a aula 8.] No "Ao longo do curso eu vou te mostrar como aproveitar um vídeo que seu filho adora, uma partida e até um desenho que ele inventou.", [na edição: Faixa “Uma pergunta pra levar” (2.3 s). Helena fecha em quadro. Três imagens discretas, vídeo, controle, lápis.] No "E como é que a gente percebe isso no dia a dia?", [na edição: Deixar só a mochila fechada.]
+
+**Fala para ElevenLabs:**
+```text
+[engaging, energetic, conversational voice] Dá pra tirar o celular da hora de dormir. Agora, tirar a tecnologia da vida deles? A gente vê tela na escola, na conversa com a família, até no painel em que a gente pede um lanche. Já que ela tá presente, como é que a gente usa essa ferramenta a favor do nosso filho?
+
+[interested, animated voice] Agora imagina duas tardes. Nas duas, o celular ficou ligado pelo mesmo tempo. Numa delas, o Dedé ficou passando de um vídeo pro outro. Na outra, mostrou pra avó, numa chamada, como se faz um avião de papel.
+
+[curious] Quer que eu segure o celular pra você mostrar com as duas mãos?
+
+[thoughtful] Não, vó. Vira a folha. Isso! Agora junta as pontinhas.
+
+[thoughtful] Agora eu vou esconder as imagens e deixar só o tempo das duas tardes.
+
+[curious] Pelo relógio, você descobriria em qual delas ele precisou explicar alguma coisa pra alguém? [short pause]
+
+[pleased, lively voice] Quando a avó dobrou pro outro lado, ele precisou descobrir onde ela se perdeu e achar um jeito de explicar melhor. O relógio ajuda a decidir quando parar. Pra saber o que ele teve a oportunidade de praticar, eu preciso olhar o que aconteceu ali.
+
+[engaging, energetic, conversational voice] Reparou no que o Júlio fez? Ele segurou o celular. Quem teve que pensar num jeito de explicar a dobra foi o Dedé. Às vezes, com uma ajuda tão pequena a gente dá ao filho uma chance de resolver alguma coisa por conta própria.
+
+[warmly] E se ele largou a mochila no canto e já pediu o celular? Antes de decidir, eu quero saber como foi o dia dele. Pode ser só vontade de ver um vídeo. Pode ter acontecido alguma coisa. A gente ainda vai voltar a essa mochila.
+
+[curious] Na sua casa, o que seu filho costuma fazer na tela? E nessa hora, o que você faz? [short pause]
+
+[interested, animated voice] Na prática Minha tarde em casa, escolha uma cena e o que mais te preocupa. Se estiver em dúvida, abra as cinco perguntas. Na página três da apostila, guarde como costuma ser aí na sua casa e o que você gostaria de mudar. Vale só pensar.
+
+[warmly] Por exemplo, Eu só chego perto pra mandar desligar. Queria saber o que ele vê de tão engraçado. Se esse for o seu caso, guarda essa ideia.
+
+[engaging, energetic, conversational voice] Ao longo do curso eu vou te mostrar como aproveitar um vídeo que seu filho adora, uma partida e até um desenho que ele inventou. Você vai aprender a perceber quando ele tá comparando, planejando ou tentando de outro jeito. E como dar uma força sem resolver tudo por ele.
+
+[warmly] E como é que a gente percebe isso no dia a dia? Na próxima aula eu vou começar com uma mochila e uma toalha molhada.
+```

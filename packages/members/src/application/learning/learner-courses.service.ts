@@ -1,7 +1,12 @@
 import { type CourseLearner, isParentsCourse } from '@sistemazero/core/course/learner'
 import { isTeamRole } from '@sistemazero/core/identity'
 import { LearningStorageContextSchema } from '@sistemazero/core/learning-identity'
-import { type Course, type CourseAudience, isCourseAccessible } from '../../domain/course/course'
+import {
+  archivedCreatorJourney,
+  type Course,
+  type CourseAudience,
+  isCourseAccessible,
+} from '../../domain/course/course'
 import { courseServesSession } from '../../domain/course/course-distribution'
 import { AccessDeniedError } from '../../domain/entitlement/entitlement.errors'
 import {
@@ -136,10 +141,14 @@ export class LearnerCoursesService {
         adultReader && course.origin === 'shared_journey',
       // O curso da Jornada vale para o adulto pela compra da cópia ou pela chave-mestra dele; a
       // compra do Kids pelo slug do canônico não conta.
-      entitlementFor = (course: { slug: string; origin?: string | null }) =>
-        sharedForAdult(course)
-          ? adultSharedJourneyEntitlement(course.slug, active, reading)
-          : selection.forCourse(course.slug)
+      entitlementFor = (course: Course) =>
+        archivedCreatorJourney(course)
+          ? sharedForAdult(course)
+            ? null
+            : (selection.bySlug.get(course.slug) ?? null)
+          : sharedForAdult(course)
+            ? adultSharedJourneyEntitlement(course.slug, active, reading)
+            : selection.forCourse(course.slug)
     const family =
       (parents || (adultReader && familyAdultSession(request.actor.session))) &&
       ownAccountId &&
@@ -208,6 +217,9 @@ export class LearnerCoursesService {
             request.actor.session?.app !== 'familia' ||
             courseServesSession(course, request.actor.session)) &&
           isCourseAccessible(course.status) &&
+          (!archivedCreatorJourney(course) ||
+            entitlementFor(course) ||
+            profileLicense?.(course)?.directCourse) &&
           (!recorded?.supplemental || !isParentsCourse(course)) &&
           (!profileLicense ||
             (recorded?.supplemental && entitlementFor(course)) ||

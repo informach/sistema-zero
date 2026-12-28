@@ -6,7 +6,11 @@ import { funnelLinkWithAttribution } from '../lib/lead-attribution'
 
 // Não usar o Host da requisição para habilitar a revisão.
 export function commercialEnabled() {
-  return process.env.RAILWAY_ENVIRONMENT_NAME === 'staging' && getEnv().FAMILY_COMMERCE_ENABLED
+  return (
+    (process.env.RAILWAY_ENVIRONMENT_NAME === 'staging' ||
+      process.env.RAILWAY_ENVIRONMENT_NAME === 'production') &&
+    getEnv().FAMILY_COMMERCE_ENABLED
+  )
 }
 
 export const courses = {
@@ -62,7 +66,7 @@ export function commercialLinks(url: URL, page: keyof typeof commercialPaths | '
 const aliases = new Map([
   ['/kids', commercialPaths.kids],
   ['/pro', '/entrar#alunos-pro'],
-  ['/kids/embaixadores', '/entrar#indicacoes'],
+  ['/kids/embaixadores', '/embaixadores'],
   ['/familia/cursos', '/familia#cursos'],
   ['/checkout', '/entrar#compras'],
   ['/quiz', '/'],

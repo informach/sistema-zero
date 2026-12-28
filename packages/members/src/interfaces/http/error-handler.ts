@@ -49,6 +49,7 @@ import { PintaCausalError } from '../../domain/creations/pinta-causal-graph'
 import { PintaPaletteWriteError } from '../../domain/creations/pinta-palette-write'
 import { StudioSealedWriteError } from '../../domain/creations/studio-sealed-write'
 import { HelpTutorialConflictError, HelpTutorialInvalidError } from '../../domain/help/help.errors'
+import { LiveMediaError } from '../../infrastructure/live/media-registry'
 import { databaseErrorForTelemetry } from '../../infrastructure/observability/database-error'
 
 export type { ErrorEnvelope }
@@ -369,6 +370,10 @@ export function buildErrorResponse(input: {
   headers?: Record<string, string>
 } {
   const { error, code } = input
+  // O tratador global pode receber a falha antes do tratador local da sala.
+  if (error instanceof LiveMediaError) {
+    return { status: error.status, body: envelope(error.code, error.message) }
+  }
 
   // Virada, lote V1: a fonte antiga pausada. O cliente guarda na fila e espera o `retry-after`; o
   // marcador da pausa planejada tira este 503 da conta do disjuntor do gateway (só este 503).

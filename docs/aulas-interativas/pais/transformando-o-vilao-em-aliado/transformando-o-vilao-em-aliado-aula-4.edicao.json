@@ -1,12 +1,13 @@
 {
   "version": 1,
   "modeloDeProducao": "ElevenLabs v4",
-  "master": "A professora grava toda a fala; a versão adulta conserva o master integral.",
+  "master": "O texto integral orienta a montagem. Helena narra. Cada personagem grava suas falas. Confira os turnos no storyboard e os lotes em vozes/.",
+  "direcaoDeVoz": "producao-flat2d/cenas.json",
   "pausaEntrePartes": {
     "tag": "[long pause]",
     "alvoDeEdicaoSegundos": 3,
     "duracaoGarantidaPelaTag": false
   },
-  "clipes": ["video-a4-blocos", "video-a4-passo", "video-a4-olhar"],
+  "clipes": ["video-a4-avioes", "video-a4-historia", "video-a4-conferir"],
   "intervencoes": []
 }

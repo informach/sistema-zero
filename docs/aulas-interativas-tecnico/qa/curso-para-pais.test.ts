@@ -158,9 +158,9 @@ describe.each(cursos)('curso para pais %s', (curso) => {
   })
 })
 
-describe('Aula 7 do Vilão encerra a aprendizagem em família', () => {
+describe('Aula 8 do Vilão encerra a aprendizagem em família', () => {
   const pasta = resolve(PASTA_PAIS, 'transformando-o-vilao-em-aliado')
-  const base = 'transformando-o-vilao-em-aliado-aula-7'
+  const base = 'transformando-o-vilao-em-aliado-aula-8'
   const manifesto = JSON.parse(
     readFileSync(resolve(pasta, `${base}.manifesto.json`), 'utf8'),
   ) as Manifesto
@@ -175,9 +175,12 @@ describe('Aula 7 do Vilão encerra a aprendizagem em família', () => {
     expect(manifesto.blocks.filter((bloco) => bloco.plannedVideo)).toHaveLength(3)
   })
 
-  test('a prática pode ser realizada sem assinatura ou aparelho', () => {
-    expect(fala).toContain('duas folhas de papel e uma moeda')
-    expect(fala).toContain('permissões de comunicação e publicação')
+  test('a criação cabe no papel e antecede o plano da família', () => {
+    const jogo = readFileSync(resolve(pasta, 'transformando-o-vilao-em-aliado-aula-7.elevenlabs.txt'), 'utf8')
+    expect(jogo).toContain('quatro cartas')
+    expect(jogo).toContain('O esconderijo do filhote')
+    expect(jogo).not.toContain('certificado')
+    expect(fala).toContain('Meu combinado da semana')
     expect(fala).toContain('emitir o seu certificado')
     expect(fala).not.toMatch(/ativar|presente|resgatar|assinar/i)
   })

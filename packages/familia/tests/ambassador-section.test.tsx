@@ -50,17 +50,20 @@ const html = (view: AmbassadorEnrollmentView) =>
   renderToStaticMarkup(<AmbassadorSection initial={view} />)
 
 describe('seção Indicações (o Embaixador renomeado)', () => {
-  test('sem cadastro: os dois presentes, o valor do serviço, os termos e o botão', () => {
-    const out = html({ enrolled: false, bonus: { amountCents: 4500 } })
+  test('sem cadastro: a indicação, o valor do serviço, os termos e o botão', () => {
+    const out = html({
+      enrolled: false,
+      bonus: { amountCents: 4500, annualAmountCents: 22000, windowDays: 42 },
+    })
     // Mesa da família, lote 6: "Indicações" num cartão da Conta, e a âncora antiga ainda chega.
     expect(out).toContain('id="indicacoes"')
     expect(out).toContain('id="embaixador"')
     expect(out).toContain('>Indicações</h2>')
     expect(out).toContain('sz-card')
     expect(out).not.toContain('sz-palco')
-    expect(out).toContain('a um adulto que quer criar o próprio jogo')
-    expect(out).toContain('família com criança de 5 a 17 anos')
-    expect(out).toMatch(/agradecimento de R\$\s45,00 por/)
+    expect(out).toContain('em até 42 dias')
+    expect(out).toMatch(/R\$\s45,00 no mensal ou R\$\s220,00 no anual/)
+    expect(out).not.toContain('presente')
     expect(out).toContain(AMBASSADOR_TERMS)
     expect(out).toContain('Quero ser embaixador(a)')
     expect(out).not.toContain('Copiar link')
@@ -68,37 +71,28 @@ describe('seção Indicações (o Embaixador renomeado)', () => {
 
   test('sem valor do serviço, a frase não inventa número', () => {
     const out = html({ enrolled: false })
-    expect(out).toContain('você recebe um agradecimento por')
+    expect(out).toContain('você pode receber um bônus por Pix')
     expect(out).not.toContain('R$')
   })
 
-  test('cadastrado: resgates e os dois links, o do adulto primeiro', () => {
-    const out = html(enrolled())
-    expect(out).toContain('Conhece outra família que ia gostar? Mande o seu link.')
-    expect(out).toContain('4 presentes resgatados pelos seus links. O bônus e a chave Pix')
-    // Cada link num campo só de leitura, com "Copiar" ao lado.
-    expect(out).toContain('value="https://funil.test/bolsa/marta-1-adulto"')
-    expect(out).toContain('aria-label="Seu link para uma família"')
-    const adult = out.indexOf('Copiar link para um adulto')
-    const family = out.indexOf('Copiar link para uma família')
-    expect(adult).toBeGreaterThan(-1)
-    expect(family).toBeGreaterThan(adult)
-    expect(out).toContain('class="sz-btn-outline min-h-11"')
-    expect(out).toContain('href="https://funil.test/embaixador/tok"')
-    expect(out).toContain('Abrir minha página')
-  })
-
-  test('referrals antigo, sem shareUrls: só o link da família', () => {
-    const out = html(enrolled({ shareUrls: undefined }))
-    expect(out).toContain('Copiar link para uma família')
-    expect(out).not.toContain('Copiar link para um adulto')
+  test('mostra as etapas do bônus e encaminha ao painel privado, inclusive sem links legados', () => {
+    for (const view of [enrolled(), enrolled({ shareUrls: undefined })]) {
+      const out = html(view)
+      expect(out).toContain('Em análise')
+      expect(out).toContain('Liberados')
+      expect(out).toContain('Pagos')
+      expect(out).not.toContain('/bolsa/')
+      expect(out).toContain('href="https://funil.test/embaixador/tok"')
+      expect(out).toContain('Abrir meu painel')
+      expect(out).toContain('rel="noreferrer"')
+    }
   })
 
   test('bônus liberado sem chave Pix: o aviso aparece', () => {
     const out = html(
       enrolled({ pixKeySet: false }, { bonus: { amountCents: 3000, eligibleCount: 1 } }),
     )
-    expect(out).toContain('1 bônus a caminho ou pago')
+    expect(out).toMatch(/Liberados<\/dt><dd[^>]*>1</)
     expect(out).toContain('Falta a sua chave Pix')
   })
 

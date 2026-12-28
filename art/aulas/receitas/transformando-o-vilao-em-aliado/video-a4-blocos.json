@@ -1,0 +1,3198 @@
+{
+  "versao": 1,
+  "cenario": "aliado-estudio",
+  "esperaViva": true,
+  "atores": [
+    {
+      "id": "helena",
+      "x": 501,
+      "y": 68,
+      "escala": 2.29,
+      "ate": {
+        "fala": "Agora olha a pista do Dedé. O carro tá aqui na largada. E a chave continua ali, no desvio. Escuta a primeira instrução que ele deu pro computador.",
+        "offset": -0.14,
+        "fim": false
+      },
+      "retornos": [
+        {
+          "x": 501,
+          "y": 68,
+          "escala": 2.29,
+          "de": {
+            "fala": "Por que será que eles testaram dos dois jeitos? Imagina se a cancela tivesse emperrado. O Júlio ia chegar sem a chave e ela ia ficar fechada. Até aí, ia parecer que tava tudo certo. Aí ele voltava com a chave e a cancela continuava fechada. Por isso é tão importante conferir também se ela abre quando tem que abrir. Pra conferir os dois testes, o Dedé precisou manter a regra na cabeça. Olha a memória de trabalho aí.",
+            "offset": -0.42,
+            "fim": false
+          },
+          "ate": {
+            "fala": "O Dedé marcou",
+            "offset": -0.09,
+            "fim": false
+          }
+        },
+        {
+          "x": 501,
+          "y": 68,
+          "escala": 2.29,
+          "de": {
+            "fala": "Quando o seu filho quiser mostrar alguma coisa que ele fez, experimenta perguntar E se a gente mudar só isso aqui, o que você acha que acontece? Quer testar na corrida? Na prática desta aula, abra a Pista do Dedé e coloque a chave no meio. Escolha um caminho e depois teste o outro.",
+            "offset": -0.23,
+            "fim": false
+          },
+          "ate": {
+            "fala": "O Dedé pensou numa regra, deu as instruções pro computador e foi testando até funcionar. Isso é programar. Quer sentir como é dar essas instruções? Dá pra brincar até na cozinha.",
+            "offset": 1.19,
+            "fim": true
+          }
+        }
+      ]
+    },
+    {
+      "id": "julio",
+      "x": 452,
+      "y": 53,
+      "escala": 2.35,
+      "de": {
+        "fala": "Escuta a primeira",
+        "offset": -0.04,
+        "fim": false
+      },
+      "ate": {
+        "fala": "Repara no que o Dedé pediu e olha por onde o pai foi. Ele tá chegando na entrada sem a chave.",
+        "offset": -0.34,
+        "fim": false
+      },
+      "retornos": [
+        {
+          "x": 452,
+          "y": 53,
+          "escala": 2.35,
+          "de": {
+            "fala": "Ah, faltou uma coisa! Só abre se o carro tiver a chave!",
+            "offset": -0.05,
+            "fim": false
+          },
+          "ate": {
+            "fala": "Por que será que eles testaram dos dois jeitos? Imagina se a cancela tivesse emperrado. O Júlio ia chegar sem a chave e ela ia ficar fechada. Até aí, ia parecer que tava tudo certo. Aí ele voltava com a chave e a cancela continuava fechada. Por isso é tão importante conferir também se ela abre quando tem que abrir. Pra conferir os dois testes, o Dedé precisou manter a regra na cabeça. Olha a memória de trabalho aí.",
+            "offset": -0.42,
+            "fim": false
+          }
+        },
+        {
+          "x": 452,
+          "y": 53,
+          "escala": 2.35,
+          "de": {
+            "fala": "E se a chave ficasse um pouco mais longe, filho?",
+            "offset": -0.39,
+            "fim": false
+          },
+          "ate": {
+            "fala": "Pra buscar a chave lá embaixo, o carro agora gasta dois segundos a mais. O caminho da curva não mudou. Continua levando oito.",
+            "offset": -0.33,
+            "fim": false
+          }
+        }
+      ]
+    },
+    {
+      "id": "dede-inventor",
+      "x": 1339,
+      "y": 207,
+      "escala": 2.1,
+      "de": {
+        "fala": "Escuta a primeira",
+        "offset": -0.04,
+        "fim": false
+      },
+      "ate": {
+        "fala": "Repara no que o Dedé pediu e olha por onde o pai foi. Ele tá chegando na entrada sem a chave.",
+        "offset": -0.34,
+        "fim": false
+      },
+      "retornos": [
+        {
+          "x": 1339,
+          "y": 207,
+          "escala": 2.1,
+          "de": {
+            "fala": "Ah, faltou uma coisa! Só abre se o carro tiver a chave!",
+            "offset": -0.05,
+            "fim": false
+          },
+          "ate": {
+            "fala": "Por que será que eles testaram dos dois jeitos? Imagina se a cancela tivesse emperrado. O Júlio ia chegar sem a chave e ela ia ficar fechada. Até aí, ia parecer que tava tudo certo. Aí ele voltava com a chave e a cancela continuava fechada. Por isso é tão importante conferir também se ela abre quando tem que abrir. Pra conferir os dois testes, o Dedé precisou manter a regra na cabeça. Olha a memória de trabalho aí.",
+            "offset": -0.42,
+            "fim": false
+          }
+        },
+        {
+          "x": 1339,
+          "y": 207,
+          "escala": 2.1,
+          "de": {
+            "fala": "E se a chave ficasse um pouco mais longe, filho?",
+            "offset": -0.39,
+            "fim": false
+          },
+          "ate": {
+            "fala": "Pra buscar a chave lá embaixo, o carro agora gasta dois segundos a mais. O caminho da curva não mudou. Continua levando oito.",
+            "offset": -0.33,
+            "fim": false
+          }
+        }
+      ]
+    }
+  ],
+  "pecas": [
+    {
+      "id": "conversa-cap6",
+      "arte": "aliado-conversa-cap6",
+      "x": 0,
+      "y": 0,
+      "escala": 1,
+      "ate": {
+        "fala": "Lembra que era o Dedé que levantava a cancela de papel? Quando a pista vai pra tela, quem faz isso? E como é que o computador vai saber se pode abrir? É aí que entra a programação. Dá pra começar encaixando blocos de instruções. E você consegue acompanhar, mesmo sem saber programar.",
+        "offset": -0.09,
+        "fim": false
+      },
+      "frente": true,
+      "entrada": "fixa",
+      "seca": true,
+      "fundoIntegral": true
+    },
+    {
+      "id": "jogo-perto",
+      "arte": "aliado-jogo-perto",
+      "x": 0,
+      "y": 0,
+      "escala": 1,
+      "de": {
+        "fala": "Agora olha a pista do Dedé. O carro tá aqui na largada. E a chave continua ali, no desvio. Escuta a primeira instrução que ele deu pro computador.",
+        "offset": -0.14,
+        "fim": false
+      },
+      "ate": {
+        "fala": "Por que será que eles testaram dos dois jeitos? Imagina se a cancela tivesse emperrado. O Júlio ia chegar sem a chave e ela ia ficar fechada. Até aí, ia parecer que tava tudo certo. Aí ele voltava com a chave e a cancela continuava fechada. Por isso é tão importante conferir também se ela abre quando tem que abrir. Pra conferir os dois testes, o Dedé precisou manter a regra na cabeça. Olha a memória de trabalho aí.",
+        "offset": -0.42,
+        "fim": false
+      },
+      "frente": false,
+      "entrada": "fixa",
+      "seca": true,
+      "fundoIntegral": true
+    },
+    {
+      "id": "jogo-perto-r",
+      "arte": "aliado-jogo-perto",
+      "x": 0,
+      "y": 0,
+      "escala": 1,
+      "de": {
+        "fala": "O Dedé marcou",
+        "offset": -0.09,
+        "fim": false
+      },
+      "ate": {
+        "fala": "O caminho da curva",
+        "offset": -0.14,
+        "fim": false
+      },
+      "frente": false,
+      "entrada": "fixa",
+      "seca": true,
+      "fundoIntegral": true
+    },
+    {
+      "id": "sala-jogo",
+      "arte": "aliado-sala-jogo",
+      "x": 0,
+      "y": 0,
+      "escala": 1,
+      "de": {
+        "fala": "Escuta a primeira",
+        "offset": -0.04,
+        "fim": false
+      },
+      "ate": {
+        "fala": "Repara no que o Dedé pediu e olha por onde o pai foi. Ele tá chegando na entrada sem a chave.",
+        "offset": -0.34,
+        "fim": false
+      },
+      "frente": false,
+      "entrada": "fixa",
+      "seca": true,
+      "fundoIntegral": true
+    },
+    {
+      "id": "sala-jogo-r",
+      "arte": "aliado-sala-jogo",
+      "x": 0,
+      "y": 0,
+      "escala": 1,
+      "de": {
+        "fala": "Ah, faltou uma coisa! Só abre se o carro tiver a chave!",
+        "offset": -0.05,
+        "fim": false
+      },
+      "ate": {
+        "fala": "Por que será que eles testaram dos dois jeitos? Imagina se a cancela tivesse emperrado. O Júlio ia chegar sem a chave e ela ia ficar fechada. Até aí, ia parecer que tava tudo certo. Aí ele voltava com a chave e a cancela continuava fechada. Por isso é tão importante conferir também se ela abre quando tem que abrir. Pra conferir os dois testes, o Dedé precisou manter a regra na cabeça. Olha a memória de trabalho aí.",
+        "offset": -0.42,
+        "fim": false
+      },
+      "frente": false,
+      "entrada": "fixa",
+      "seca": true,
+      "fundoIntegral": true
+    },
+    {
+      "id": "sala-jogo-r-r",
+      "arte": "aliado-sala-jogo",
+      "x": 0,
+      "y": 0,
+      "escala": 1,
+      "de": {
+        "fala": "E se a chave ficasse um pouco mais longe, filho?",
+        "offset": -0.39,
+        "fim": false
+      },
+      "ate": {
+        "fala": "Pra buscar a chave lá embaixo, o carro agora gasta dois segundos a mais. O caminho da curva não mudou. Continua levando oito.",
+        "offset": -0.33,
+        "fim": false
+      },
+      "frente": false,
+      "entrada": "fixa",
+      "seca": true,
+      "fundoIntegral": true
+    },
+    {
+      "id": "manta",
+      "arte": "aliado-manta",
+      "x": 0,
+      "y": 0,
+      "escala": 1,
+      "de": {
+        "fala": "Escuta a primeira",
+        "offset": -0.04,
+        "fim": false
+      },
+      "ate": {
+        "fala": "Repara no que o Dedé pediu e olha por onde o pai foi. Ele tá chegando na entrada sem a chave.",
+        "offset": -0.34,
+        "fim": false
+      },
+      "frente": true,
+      "entrada": "fixa",
+      "seca": true,
+      "fundoIntegral": true
+    },
+    {
+      "id": "no-sofa",
+      "arte": "aliado-no-sofa",
+      "x": 0,
+      "y": 0,
+      "escala": 1,
+      "de": {
+        "fala": "Escuta a primeira",
+        "offset": -0.04,
+        "fim": false
+      },
+      "ate": {
+        "fala": "Repara no que o Dedé pediu e olha por onde o pai foi. Ele tá chegando na entrada sem a chave.",
+        "offset": -0.34,
+        "fim": false
+      },
+      "frente": true,
+      "entrada": "fixa",
+      "seca": true,
+      "fundoIntegral": true
+    },
+    {
+      "id": "manta-r",
+      "arte": "aliado-manta",
+      "x": 0,
+      "y": 0,
+      "escala": 1,
+      "de": {
+        "fala": "Ah, faltou uma coisa! Só abre se o carro tiver a chave!",
+        "offset": -0.05,
+        "fim": false
+      },
+      "ate": {
+        "fala": "Por que será que eles testaram dos dois jeitos? Imagina se a cancela tivesse emperrado. O Júlio ia chegar sem a chave e ela ia ficar fechada. Até aí, ia parecer que tava tudo certo. Aí ele voltava com a chave e a cancela continuava fechada. Por isso é tão importante conferir também se ela abre quando tem que abrir. Pra conferir os dois testes, o Dedé precisou manter a regra na cabeça. Olha a memória de trabalho aí.",
+        "offset": -0.42,
+        "fim": false
+      },
+      "frente": true,
+      "entrada": "fixa",
+      "seca": true,
+      "fundoIntegral": true
+    },
+    {
+      "id": "no-sofa-r",
+      "arte": "aliado-no-sofa",
+      "x": 0,
+      "y": 0,
+      "escala": 1,
+      "de": {
+        "fala": "Ah, faltou uma coisa! Só abre se o carro tiver a chave!",
+        "offset": -0.05,
+        "fim": false
+      },
+      "ate": {
+        "fala": "Por que será que eles testaram dos dois jeitos? Imagina se a cancela tivesse emperrado. O Júlio ia chegar sem a chave e ela ia ficar fechada. Até aí, ia parecer que tava tudo certo. Aí ele voltava com a chave e a cancela continuava fechada. Por isso é tão importante conferir também se ela abre quando tem que abrir. Pra conferir os dois testes, o Dedé precisou manter a regra na cabeça. Olha a memória de trabalho aí.",
+        "offset": -0.42,
+        "fim": false
+      },
+      "frente": true,
+      "entrada": "fixa",
+      "seca": true,
+      "fundoIntegral": true
+    },
+    {
+      "id": "manta-r-r",
+      "arte": "aliado-manta",
+      "x": 0,
+      "y": 0,
+      "escala": 1,
+      "de": {
+        "fala": "E se a chave ficasse um pouco mais longe, filho?",
+        "offset": -0.39,
+        "fim": false
+      },
+      "ate": {
+        "fala": "Pra buscar a chave lá embaixo, o carro agora gasta dois segundos a mais. O caminho da curva não mudou. Continua levando oito.",
+        "offset": -0.33,
+        "fim": false
+      },
+      "frente": true,
+      "entrada": "fixa",
+      "seca": true,
+      "fundoIntegral": true
+    },
+    {
+      "id": "no-sofa-r-r",
+      "arte": "aliado-no-sofa",
+      "x": 0,
+      "y": 0,
+      "escala": 1,
+      "de": {
+        "fala": "E se a chave ficasse um pouco mais longe, filho?",
+        "offset": -0.39,
+        "fim": false
+      },
+      "ate": {
+        "fala": "Pra buscar a chave lá embaixo, o carro agora gasta dois segundos a mais. O caminho da curva não mudou. Continua levando oito.",
+        "offset": -0.33,
+        "fim": false
+      },
+      "frente": true,
+      "entrada": "fixa",
+      "seca": true,
+      "fundoIntegral": true
+    },
+    {
+      "id": "pista-sem-carro",
+      "arte": "aliado-pista-sem-carro",
+      "x": 0,
+      "y": 0,
+      "escala": 1,
+      "de": {
+        "fala": "Lembra que era o Dedé que levantava a cancela de papel? Quando a pista vai pra tela, quem faz isso? E como é que o computador vai saber se pode abrir? É aí que entra a programação. Dá pra começar encaixando blocos de instruções. E você consegue acompanhar, mesmo sem saber programar.",
+        "offset": -0.09,
+        "fim": false
+      },
+      "ate": {
+        "fala": "Quando a pista",
+        "offset": -0.09,
+        "fim": false
+      },
+      "frente": true,
+      "entrada": "fixa",
+      "seca": true,
+      "fundoIntegral": true
+    },
+    {
+      "id": "via-tunel",
+      "arte": "aliado-via-tunel",
+      "x": 0,
+      "y": 0,
+      "escala": 1,
+      "de": {
+        "fala": "Lembra que era o Dedé que levantava a cancela de papel? Quando a pista vai pra tela, quem faz isso? E como é que o computador vai saber se pode abrir? É aí que entra a programação. Dá pra começar encaixando blocos de instruções. E você consegue acompanhar, mesmo sem saber programar.",
+        "offset": -0.09,
+        "fim": false
+      },
+      "ate": {
+        "fala": "Quando a pista",
+        "offset": -0.09,
+        "fim": false
+      },
+      "frente": true,
+      "entrada": "fixa",
+      "seca": true,
+      "fundoIntegral": true
+    },
+    {
+      "id": "via-desvio",
+      "arte": "aliado-via-desvio",
+      "x": 0,
+      "y": 0,
+      "escala": 1,
+      "de": {
+        "fala": "Lembra que era o Dedé que levantava a cancela de papel? Quando a pista vai pra tela, quem faz isso? E como é que o computador vai saber se pode abrir? É aí que entra a programação. Dá pra começar encaixando blocos de instruções. E você consegue acompanhar, mesmo sem saber programar.",
+        "offset": -0.09,
+        "fim": false
+      },
+      "ate": {
+        "fala": "Quando a pista",
+        "offset": -0.09,
+        "fim": false
+      },
+      "frente": true,
+      "entrada": "fixa",
+      "seca": true,
+      "fundoIntegral": true
+    },
+    {
+      "id": "chave-no-mapa",
+      "arte": "aliado-chave-no-mapa",
+      "x": 0,
+      "y": 0,
+      "escala": 1,
+      "de": {
+        "fala": "Lembra que era o Dedé que levantava a cancela de papel? Quando a pista vai pra tela, quem faz isso? E como é que o computador vai saber se pode abrir? É aí que entra a programação. Dá pra começar encaixando blocos de instruções. E você consegue acompanhar, mesmo sem saber programar.",
+        "offset": -0.09,
+        "fim": false
+      },
+      "ate": {
+        "fala": "Quando a pista",
+        "offset": -0.09,
+        "fim": false
+      },
+      "frente": true,
+      "entrada": "fixa",
+      "seca": true,
+      "fundoIntegral": true
+    },
+    {
+      "id": "carro-jogo",
+      "arte": "aliado-carro-jogo",
+      "x": 868,
+      "y": 522,
+      "escala": 0.91,
+      "de": {
+        "fala": "Lembra que era o Dedé que levantava a cancela de papel? Quando a pista vai pra tela, quem faz isso? E como é que o computador vai saber se pode abrir? É aí que entra a programação. Dá pra começar encaixando blocos de instruções. E você consegue acompanhar, mesmo sem saber programar.",
+        "offset": -0.09,
+        "fim": false
+      },
+      "ate": {
+        "fala": "Quando a pista",
+        "offset": -0.09,
+        "fim": false
+      },
+      "frente": true,
+      "entrada": "fixa",
+      "seca": true,
+      "mover": []
+    },
+    {
+      "id": "teto-tunel",
+      "arte": "aliado-teto-tunel",
+      "x": 0,
+      "y": 0,
+      "escala": 1,
+      "de": {
+        "fala": "Lembra que era o Dedé que levantava a cancela de papel? Quando a pista vai pra tela, quem faz isso? E como é que o computador vai saber se pode abrir? É aí que entra a programação. Dá pra começar encaixando blocos de instruções. E você consegue acompanhar, mesmo sem saber programar.",
+        "offset": -0.09,
+        "fim": false
+      },
+      "ate": {
+        "fala": "Quando a pista",
+        "offset": -0.09,
+        "fim": false
+      },
+      "frente": true,
+      "entrada": "fixa",
+      "seca": true,
+      "fundoIntegral": true
+    },
+    {
+      "id": "seta-desvio",
+      "arte": "aliado-seta-desvio",
+      "x": 329,
+      "y": 516,
+      "escala": 0.89,
+      "de": {
+        "fala": "Lembra que era o Dedé que levantava a cancela de papel? Quando a pista vai pra tela, quem faz isso? E como é que o computador vai saber se pode abrir? É aí que entra a programação. Dá pra começar encaixando blocos de instruções. E você consegue acompanhar, mesmo sem saber programar.",
+        "offset": -0.09,
+        "fim": false
+      },
+      "ate": {
+        "fala": "Quando a pista",
+        "offset": -0.09,
+        "fim": false
+      },
+      "frente": true,
+      "entrada": "fixa",
+      "seca": true
+    },
+    {
+      "id": "cancela-a3",
+      "arte": "aliado-cancela-a3",
+      "x": 844,
+      "y": 268,
+      "escala": 1,
+      "de": {
+        "fala": "Lembra que era o Dedé que levantava a cancela de papel? Quando a pista vai pra tela, quem faz isso? E como é que o computador vai saber se pode abrir? É aí que entra a programação. Dá pra começar encaixando blocos de instruções. E você consegue acompanhar, mesmo sem saber programar.",
+        "offset": -0.09,
+        "fim": false
+      },
+      "ate": {
+        "fala": "Quando a pista",
+        "offset": -0.09,
+        "fim": false
+      },
+      "frente": true,
+      "entrada": "fixa",
+      "seca": true,
+      "mover": [
+        {
+          "em": {
+            "fala": "Lembra que era o Dedé que levantava a cancela de papel? Quando a pista vai pra tela, quem faz isso? E como é que o computador vai saber se pode abrir? É aí que entra a programação. Dá pra começar encaixando blocos de instruções. E você consegue acompanhar, mesmo sem saber programar.",
+            "offset": 1.55,
+            "fim": false
+          },
+          "x": 801.33,
+          "y": 323.91,
+          "duracao": 0.09,
+          "arco": 0,
+          "graus": -15
+        },
+        {
+          "em": {
+            "fala": "Lembra que era o Dedé que levantava a cancela de papel? Quando a pista vai pra tela, quem faz isso? E como é que o computador vai saber se pode abrir? É aí que entra a programação. Dá pra começar encaixando blocos de instruções. E você consegue acompanhar, mesmo sem saber programar.",
+            "offset": 1.64,
+            "fim": false
+          },
+          "x": 774.59,
+          "y": 388.96,
+          "duracao": 0.09,
+          "arco": 0,
+          "graus": -30
+        },
+        {
+          "em": {
+            "fala": "Lembra que era o Dedé que levantava a cancela de papel? Quando a pista vai pra tela, quem faz isso? E como é que o computador vai saber se pode abrir? É aí que entra a programação. Dá pra começar encaixando blocos de instruções. E você consegue acompanhar, mesmo sem saber programar.",
+            "offset": 1.73,
+            "fim": false
+          },
+          "x": 765.59,
+          "y": 458.71,
+          "duracao": 0.09,
+          "arco": 0,
+          "graus": -45
+        },
+        {
+          "em": {
+            "fala": "Lembra que era o Dedé que levantava a cancela de papel? Quando a pista vai pra tela, quem faz isso? E como é que o computador vai saber se pode abrir? É aí que entra a programação. Dá pra começar encaixando blocos de instruções. E você consegue acompanhar, mesmo sem saber programar.",
+            "offset": 1.82,
+            "fim": false
+          },
+          "x": 774.96,
+          "y": 528.41,
+          "duracao": 0.09,
+          "arco": 0,
+          "graus": -60
+        },
+        {
+          "em": {
+            "fala": "Lembra que era o Dedé que levantava a cancela de papel? Quando a pista vai pra tela, quem faz isso? E como é que o computador vai saber se pode abrir? É aí que entra a programação. Dá pra começar encaixando blocos de instruções. E você consegue acompanhar, mesmo sem saber programar.",
+            "offset": 1.91,
+            "fim": false
+          },
+          "x": 802.04,
+          "y": 593.32,
+          "duracao": 0.09,
+          "arco": 0,
+          "graus": -75
+        },
+        {
+          "em": {
+            "fala": "Lembra que era o Dedé que levantava a cancela de papel? Quando a pista vai pra tela, quem faz isso? E como é que o computador vai saber se pode abrir? É aí que entra a programação. Dá pra começar encaixando blocos de instruções. E você consegue acompanhar, mesmo sem saber programar.",
+            "offset": 2.0,
+            "fim": false
+          },
+          "x": 845.0,
+          "y": 649.0,
+          "duracao": 0.09,
+          "arco": 0,
+          "graus": -90
+        }
+      ],
+      "bordaLivre": true
+    },
+    {
+      "id": "mao-cancela",
+      "arte": "aliado-mao-cancela",
+      "x": 997,
+      "y": -120,
+      "escala": 0.96,
+      "de": {
+        "fala": "Lembra que era o Dedé que levantava a cancela de papel? Quando a pista vai pra tela, quem faz isso? E como é que o computador vai saber se pode abrir? É aí que entra a programação. Dá pra começar encaixando blocos de instruções. E você consegue acompanhar, mesmo sem saber programar.",
+        "offset": 1.34,
+        "fim": false
+      },
+      "ate": {
+        "fala": "Lembra que era o Dedé que levantava a cancela de papel? Quando a pista vai pra tela, quem faz isso? E como é que o computador vai saber se pode abrir? É aí que entra a programação. Dá pra começar encaixando blocos de instruções. E você consegue acompanhar, mesmo sem saber programar.",
+        "offset": 2.47,
+        "fim": false
+      },
+      "frente": true,
+      "entrada": "fixa",
+      "seca": true,
+      "bordaLivre": true,
+      "mover": [
+        {
+          "em": {
+            "fala": "Lembra que era o Dedé que levantava a cancela de papel? Quando a pista vai pra tela, quem faz isso? E como é que o computador vai saber se pode abrir? É aí que entra a programação. Dá pra começar encaixando blocos de instruções. E você consegue acompanhar, mesmo sem saber programar.",
+            "offset": 1.55,
+            "fim": false
+          },
+          "x": 1042.03,
+          "y": -125.93,
+          "duracao": 0.09,
+          "arco": 0
+        },
+        {
+          "em": {
+            "fala": "Lembra que era o Dedé que levantava a cancela de papel? Quando a pista vai pra tela, quem faz isso? E como é que o computador vai saber se pode abrir? É aí que entra a programação. Dá pra começar encaixando blocos de instruções. E você consegue acompanhar, mesmo sem saber programar.",
+            "offset": 1.64,
+            "fim": false
+          },
+          "x": 1084.0,
+          "y": -143.31,
+          "duracao": 0.09,
+          "arco": 0
+        },
+        {
+          "em": {
+            "fala": "Lembra que era o Dedé que levantava a cancela de papel? Quando a pista vai pra tela, quem faz isso? E como é que o computador vai saber se pode abrir? É aí que entra a programação. Dá pra começar encaixando blocos de instruções. E você consegue acompanhar, mesmo sem saber programar.",
+            "offset": 1.73,
+            "fim": false
+          },
+          "x": 1120.04,
+          "y": -170.96,
+          "duracao": 0.09,
+          "arco": 0
+        },
+        {
+          "em": {
+            "fala": "Lembra que era o Dedé que levantava a cancela de papel? Quando a pista vai pra tela, quem faz isso? E como é que o computador vai saber se pode abrir? É aí que entra a programação. Dá pra começar encaixando blocos de instruções. E você consegue acompanhar, mesmo sem saber programar.",
+            "offset": 1.82,
+            "fim": false
+          },
+          "x": 1147.69,
+          "y": -207.0,
+          "duracao": 0.09,
+          "arco": 0
+        },
+        {
+          "em": {
+            "fala": "Lembra que era o Dedé que levantava a cancela de papel? Quando a pista vai pra tela, quem faz isso? E como é que o computador vai saber se pode abrir? É aí que entra a programação. Dá pra começar encaixando blocos de instruções. E você consegue acompanhar, mesmo sem saber programar.",
+            "offset": 1.91,
+            "fim": false
+          },
+          "x": 1165.07,
+          "y": -248.97,
+          "duracao": 0.09,
+          "arco": 0
+        },
+        {
+          "em": {
+            "fala": "Lembra que era o Dedé que levantava a cancela de papel? Quando a pista vai pra tela, quem faz isso? E como é que o computador vai saber se pode abrir? É aí que entra a programação. Dá pra começar encaixando blocos de instruções. E você consegue acompanhar, mesmo sem saber programar.",
+            "offset": 2.0,
+            "fim": false
+          },
+          "x": 1171.0,
+          "y": -294.0,
+          "duracao": 0.09,
+          "arco": 0
+        },
+        {
+          "em": {
+            "fala": "Lembra que era o Dedé que levantava a cancela de papel? Quando a pista vai pra tela, quem faz isso? E como é que o computador vai saber se pode abrir? É aí que entra a programação. Dá pra começar encaixando blocos de instruções. E você consegue acompanhar, mesmo sem saber programar.",
+            "offset": 2.11,
+            "fim": false
+          },
+          "x": 1181,
+          "y": -842,
+          "duracao": 0.34,
+          "arco": 0
+        }
+      ]
+    },
+    {
+      "id": "cancela-ideia",
+      "arte": "aliado-cancela-ideia",
+      "x": 863,
+      "y": 196,
+      "escala": 1,
+      "de": {
+        "fala": "Quando a pista",
+        "offset": -0.09,
+        "fim": false
+      },
+      "ate": {
+        "fala": "É aí que entra",
+        "offset": -0.07,
+        "fim": false
+      },
+      "frente": false,
+      "entrada": "fixa",
+      "seca": true
+    },
+    {
+      "id": "pares-blocos",
+      "arte": "aliado-pares-blocos",
+      "x": 863,
+      "y": 196,
+      "escala": 1,
+      "de": {
+        "fala": "É aí que entra",
+        "offset": -0.07,
+        "fim": false
+      },
+      "ate": {
+        "fala": "E você consegue",
+        "offset": -0.13,
+        "fim": false
+      },
+      "frente": false,
+      "entrada": "fixa",
+      "seca": true
+    },
+    {
+      "id": "guarda-perto",
+      "arte": "aliado-guarda-perto",
+      "x": 863,
+      "y": 196,
+      "escala": 1,
+      "de": {
+        "fala": "Pensa no guarda-chuva que fica perto da porta. Antes de sair, você dá uma olhadinha lá fora. Tá chovendo? Então você leva. Se não tá, deixa ali. Pra decidir, você conferiu uma coisa. Tava chovendo ou não? Isso é uma condição.",
+        "offset": -0.13,
+        "fim": false
+      },
+      "ate": {
+        "fala": "Antes de sair",
+        "offset": -0.04,
+        "fim": false
+      },
+      "frente": false,
+      "entrada": "fixa",
+      "seca": true
+    },
+    {
+      "id": "chuva-janela",
+      "arte": "aliado-chuva-janela",
+      "x": 863,
+      "y": 196,
+      "escala": 1,
+      "de": {
+        "fala": "Antes de sair",
+        "offset": -0.04,
+        "fim": false
+      },
+      "ate": {
+        "fala": "Então você leva",
+        "offset": -0.04,
+        "fim": false
+      },
+      "frente": false,
+      "entrada": "fixa",
+      "seca": true
+    },
+    {
+      "id": "chove-levar",
+      "arte": "aliado-chove-levar",
+      "x": 863,
+      "y": 196,
+      "escala": 1,
+      "de": {
+        "fala": "Então você leva",
+        "offset": -0.04,
+        "fim": false
+      },
+      "ate": {
+        "fala": "Se não tá",
+        "offset": -0.04,
+        "fim": false
+      },
+      "frente": false,
+      "entrada": "fixa",
+      "seca": true
+    },
+    {
+      "id": "seco-deixar",
+      "arte": "aliado-seco-deixar",
+      "x": 863,
+      "y": 196,
+      "escala": 1,
+      "de": {
+        "fala": "Se não tá",
+        "offset": -0.04,
+        "fim": false
+      },
+      "ate": {
+        "fala": "Pra decidir",
+        "offset": -0.04,
+        "fim": false
+      },
+      "frente": false,
+      "entrada": "fixa",
+      "seca": true
+    },
+    {
+      "id": "condicao-clima",
+      "arte": "aliado-condicao-clima",
+      "x": 863,
+      "y": 196,
+      "escala": 1,
+      "de": {
+        "fala": "Isso é uma condição",
+        "offset": -0.11,
+        "fim": false
+      },
+      "ate": {
+        "fala": "Agora olha a pista do Dedé. O carro tá aqui na largada. E a chave continua ali, no desvio. Escuta a primeira instrução que ele deu pro computador.",
+        "offset": -0.14,
+        "fim": false
+      },
+      "frente": false,
+      "entrada": "fixa",
+      "seca": true
+    },
+    {
+      "id": "chave-solta",
+      "arte": "aliado-chave-solta",
+      "x": 511,
+      "y": 660,
+      "escala": 1,
+      "de": {
+        "fala": "Agora olha a pista do Dedé. O carro tá aqui na largada. E a chave continua ali, no desvio. Escuta a primeira instrução que ele deu pro computador.",
+        "offset": -0.14,
+        "fim": false
+      },
+      "ate": {
+        "fala": "Escuta a primeira",
+        "offset": -0.04,
+        "fim": false
+      },
+      "frente": true,
+      "entrada": "fixa",
+      "seca": true
+    },
+    {
+      "id": "carro-jogo-r",
+      "arte": "aliado-carro-jogo",
+      "x": 244,
+      "y": 522,
+      "escala": 0.91,
+      "de": {
+        "fala": "Agora olha a pista do Dedé. O carro tá aqui na largada. E a chave continua ali, no desvio. Escuta a primeira instrução que ele deu pro computador.",
+        "offset": -0.14,
+        "fim": false
+      },
+      "ate": {
+        "fala": "Escuta a primeira",
+        "offset": -0.04,
+        "fim": false
+      },
+      "frente": true,
+      "entrada": "fixa",
+      "seca": true,
+      "mover": []
+    },
+    {
+      "id": "teto-tunel-r",
+      "arte": "aliado-teto-tunel",
+      "x": 0,
+      "y": 0,
+      "escala": 1,
+      "de": {
+        "fala": "Agora olha a pista do Dedé. O carro tá aqui na largada. E a chave continua ali, no desvio. Escuta a primeira instrução que ele deu pro computador.",
+        "offset": -0.14,
+        "fim": false
+      },
+      "ate": {
+        "fala": "Escuta a primeira",
+        "offset": -0.04,
+        "fim": false
+      },
+      "frente": true,
+      "entrada": "fixa",
+      "seca": true,
+      "fundoIntegral": true
+    },
+    {
+      "id": "cancela-a3-r",
+      "arte": "aliado-cancela-a3",
+      "x": 844,
+      "y": 268,
+      "escala": 1,
+      "de": {
+        "fala": "Agora olha a pista do Dedé. O carro tá aqui na largada. E a chave continua ali, no desvio. Escuta a primeira instrução que ele deu pro computador.",
+        "offset": -0.14,
+        "fim": false
+      },
+      "ate": {
+        "fala": "Escuta a primeira",
+        "offset": -0.04,
+        "fim": false
+      },
+      "frente": true,
+      "entrada": "fixa",
+      "seca": true,
+      "mover": [],
+      "bordaLivre": true
+    },
+    {
+      "id": "ponto-chave",
+      "arte": "aliado-ponto-chave",
+      "x": 444,
+      "y": 794,
+      "escala": 1,
+      "de": {
+        "fala": "E a chave continua",
+        "offset": 0.22,
+        "fim": false
+      },
+      "ate": {
+        "fala": "Escuta a primeira",
+        "offset": -0.04,
+        "fim": false
+      },
+      "frente": true,
+      "entrada": "fixa",
+      "seca": true
+    },
+    {
+      "id": "primeiro-teste",
+      "arte": "aliado-primeiro-teste",
+      "x": 563,
+      "y": 91,
+      "escala": 1,
+      "de": {
+        "fala": "Escuta a primeira",
+        "offset": -0.04,
+        "fim": false
+      },
+      "ate": {
+        "fala": "Repara no que o Dedé pediu e olha por onde o pai foi. Ele tá chegando na entrada sem a chave.",
+        "offset": -0.34,
+        "fim": false
+      },
+      "frente": true,
+      "entrada": "fixa",
+      "seca": true
+    },
+    {
+      "id": "chave-solta-r",
+      "arte": "aliado-chave-solta",
+      "x": 511,
+      "y": 660,
+      "escala": 1,
+      "de": {
+        "fala": "Repara no que o Dedé pediu e olha por onde o pai foi. Ele tá chegando na entrada sem a chave.",
+        "offset": -0.34,
+        "fim": false
+      },
+      "ate": {
+        "fala": "Ah, faltou uma coisa! Só abre se o carro tiver a chave!",
+        "offset": -2.57,
+        "fim": false
+      },
+      "frente": true,
+      "entrada": "fixa",
+      "seca": true
+    },
+    {
+      "id": "comando-abrir",
+      "arte": "aliado-comando-abrir",
+      "x": 894,
+      "y": 76,
+      "escala": 1,
+      "de": {
+        "fala": "Repara no que o Dedé pediu e olha por onde o pai foi. Ele tá chegando na entrada sem a chave.",
+        "offset": -0.34,
+        "fim": false
+      },
+      "ate": {
+        "fala": "Ah, faltou uma coisa! Só abre se o carro tiver a chave!",
+        "offset": -2.57,
+        "fim": false
+      },
+      "frente": true,
+      "entrada": "fixa",
+      "seca": true
+    },
+    {
+      "id": "comando-chegou",
+      "arte": "aliado-comando-chegou",
+      "x": 452,
+      "y": 76,
+      "escala": 1,
+      "de": {
+        "fala": "Repara no que o Dedé pediu e olha por onde o pai foi. Ele tá chegando na entrada sem a chave.",
+        "offset": -0.34,
+        "fim": false
+      },
+      "ate": {
+        "fala": "Ah, faltou uma coisa! Só abre se o carro tiver a chave!",
+        "offset": -2.57,
+        "fim": false
+      },
+      "frente": true,
+      "entrada": "fixa",
+      "seca": true
+    },
+    {
+      "id": "carro-jogo-r-r",
+      "arte": "aliado-carro-jogo",
+      "x": 244,
+      "y": 522,
+      "escala": 0.91,
+      "de": {
+        "fala": "Repara no que o Dedé pediu e olha por onde o pai foi. Ele tá chegando na entrada sem a chave.",
+        "offset": -0.34,
+        "fim": false
+      },
+      "ate": {
+        "fala": "Ah, faltou uma coisa! Só abre se o carro tiver a chave!",
+        "offset": -2.57,
+        "fim": false
+      },
+      "frente": true,
+      "entrada": "fixa",
+      "seca": true,
+      "mover": [
+        {
+          "em": {
+            "fala": "por onde o pai",
+            "offset": -0.05,
+            "fim": false
+          },
+          "x": 879,
+          "y": 522,
+          "duracao": 2.59,
+          "arco": 0,
+          "graus": 0
+        },
+        {
+          "em": {
+            "fala": "Abriu! O Dedé mandou abrir quando o carro chegasse. E o carro chegou. A gente sabia que precisava da chave. Mas onde é que isso tá escrito pro computador?",
+            "offset": 0.96,
+            "fim": false
+          },
+          "x": 1400,
+          "y": 522,
+          "duracao": 1.17,
+          "arco": 0,
+          "graus": 0
+        }
+      ]
+    },
+    {
+      "id": "teto-tunel-r-r",
+      "arte": "aliado-teto-tunel",
+      "x": 0,
+      "y": 0,
+      "escala": 1,
+      "de": {
+        "fala": "Repara no que o Dedé pediu e olha por onde o pai foi. Ele tá chegando na entrada sem a chave.",
+        "offset": -0.34,
+        "fim": false
+      },
+      "ate": {
+        "fala": "Ah, faltou uma coisa! Só abre se o carro tiver a chave!",
+        "offset": -2.57,
+        "fim": false
+      },
+      "frente": true,
+      "entrada": "fixa",
+      "seca": true,
+      "fundoIntegral": true
+    },
+    {
+      "id": "cancela-a3-r-r",
+      "arte": "aliado-cancela-a3",
+      "x": 844,
+      "y": 268,
+      "escala": 1,
+      "de": {
+        "fala": "Repara no que o Dedé pediu e olha por onde o pai foi. Ele tá chegando na entrada sem a chave.",
+        "offset": -0.34,
+        "fim": false
+      },
+      "ate": {
+        "fala": "Ah, faltou uma coisa! Só abre se o carro tiver a chave!",
+        "offset": -2.57,
+        "fim": false
+      },
+      "frente": true,
+      "entrada": "fixa",
+      "seca": true,
+      "mover": [
+        {
+          "em": {
+            "fala": "Abriu! O Dedé mandou abrir quando o carro chegasse. E o carro chegou. A gente sabia que precisava da chave. Mas onde é que isso tá escrito pro computador?",
+            "offset": 0.33,
+            "fim": false
+          },
+          "x": 801.33,
+          "y": 323.91,
+          "duracao": 0.09,
+          "arco": 0,
+          "graus": -15
+        },
+        {
+          "em": {
+            "fala": "Abriu! O Dedé mandou abrir quando o carro chegasse. E o carro chegou. A gente sabia que precisava da chave. Mas onde é que isso tá escrito pro computador?",
+            "offset": 0.42,
+            "fim": false
+          },
+          "x": 774.59,
+          "y": 388.96,
+          "duracao": 0.09,
+          "arco": 0,
+          "graus": -30
+        },
+        {
+          "em": {
+            "fala": "Abriu! O Dedé mandou abrir quando o carro chegasse. E o carro chegou. A gente sabia que precisava da chave. Mas onde é que isso tá escrito pro computador?",
+            "offset": 0.51,
+            "fim": false
+          },
+          "x": 765.59,
+          "y": 458.71,
+          "duracao": 0.09,
+          "arco": 0,
+          "graus": -45
+        },
+        {
+          "em": {
+            "fala": "Abriu! O Dedé mandou abrir quando o carro chegasse. E o carro chegou. A gente sabia que precisava da chave. Mas onde é que isso tá escrito pro computador?",
+            "offset": 0.6,
+            "fim": false
+          },
+          "x": 774.96,
+          "y": 528.41,
+          "duracao": 0.09,
+          "arco": 0,
+          "graus": -60
+        },
+        {
+          "em": {
+            "fala": "Abriu! O Dedé mandou abrir quando o carro chegasse. E o carro chegou. A gente sabia que precisava da chave. Mas onde é que isso tá escrito pro computador?",
+            "offset": 0.69,
+            "fim": false
+          },
+          "x": 802.04,
+          "y": 593.32,
+          "duracao": 0.09,
+          "arco": 0,
+          "graus": -75
+        },
+        {
+          "em": {
+            "fala": "Abriu! O Dedé mandou abrir quando o carro chegasse. E o carro chegou. A gente sabia que precisava da chave. Mas onde é que isso tá escrito pro computador?",
+            "offset": 0.78,
+            "fim": false
+          },
+          "x": 845.0,
+          "y": 649.0,
+          "duracao": 0.09,
+          "arco": 0,
+          "graus": -90
+        }
+      ],
+      "bordaLivre": true
+    },
+    {
+      "id": "jogo-vazio",
+      "arte": "aliado-jogo-vazio",
+      "x": 823,
+      "y": 770,
+      "escala": 1,
+      "de": {
+        "fala": "na entrada sem",
+        "offset": 0.14,
+        "fim": false
+      },
+      "ate": {
+        "fala": "Abriu! O Dedé mandou abrir quando o carro chegasse. E o carro chegou. A gente sabia que precisava da chave. Mas onde é que isso tá escrito pro computador?",
+        "offset": 0.39,
+        "fim": false
+      },
+      "frente": true,
+      "entrada": "fixa",
+      "seca": true
+    },
+    {
+      "id": "pode-entrar",
+      "arte": "aliado-pode-entrar",
+      "x": 834,
+      "y": 777,
+      "escala": 1,
+      "de": {
+        "fala": "Abriu! O Dedé mandou abrir quando o carro chegasse. E o carro chegou. A gente sabia que precisava da chave. Mas onde é que isso tá escrito pro computador?",
+        "offset": 0.55,
+        "fim": false
+      },
+      "ate": {
+        "fala": "Abriu! O Dedé mandou abrir quando o carro chegasse. E o carro chegou. A gente sabia que precisava da chave. Mas onde é que isso tá escrito pro computador?",
+        "offset": 4.86,
+        "fim": false
+      },
+      "frente": true,
+      "entrada": "crescer",
+      "seca": true
+    },
+    {
+      "id": "conversa-cap7",
+      "arte": "aliado-conversa-cap7",
+      "x": 0,
+      "y": 0,
+      "escala": 1,
+      "de": {
+        "fala": "Ah, faltou uma coisa! Só abre se o carro tiver a chave!",
+        "offset": -2.57,
+        "fim": false
+      },
+      "ate": {
+        "fala": "Ah, faltou uma coisa! Só abre se o carro tiver a chave!",
+        "offset": -0.05,
+        "fim": false
+      },
+      "frente": true,
+      "entrada": "fixa",
+      "seca": true,
+      "fundoIntegral": true
+    },
+    {
+      "id": "jogo-perto-r-r",
+      "arte": "aliado-jogo-perto",
+      "x": 0,
+      "y": 0,
+      "escala": 1,
+      "de": {
+        "fala": "Só abre se",
+        "offset": -0.12,
+        "fim": false
+      },
+      "ate": {
+        "fala": "Por que será que eles testaram dos dois jeitos? Imagina se a cancela tivesse emperrado. O Júlio ia chegar sem a chave e ela ia ficar fechada. Até aí, ia parecer que tava tudo certo. Aí ele voltava com a chave e a cancela continuava fechada. Por isso é tão importante conferir também se ela abre quando tem que abrir. Pra conferir os dois testes, o Dedé precisou manter a regra na cabeça. Olha a memória de trabalho aí.",
+        "offset": -0.42,
+        "fim": false
+      },
+      "frente": true,
+      "entrada": "fixa",
+      "seca": true,
+      "fundoIntegral": true
+    },
+    {
+      "id": "chave-solta-r-r",
+      "arte": "aliado-chave-solta",
+      "x": 511,
+      "y": 660,
+      "escala": 1,
+      "de": {
+        "fala": "Só abre se",
+        "offset": -0.12,
+        "fim": false
+      },
+      "ate": {
+        "fala": "Aí, pegou! Vai, pai! Olha lá, abriu!",
+        "offset": 0.22,
+        "fim": false
+      },
+      "frente": true,
+      "entrada": "fixa",
+      "seca": true
+    },
+    {
+      "id": "comando-abrir-r",
+      "arte": "aliado-comando-abrir",
+      "x": 1186,
+      "y": 76,
+      "escala": 1,
+      "de": {
+        "fala": "Só abre se",
+        "offset": -0.12,
+        "fim": false
+      },
+      "ate": {
+        "fala": "Por que será que eles testaram dos dois jeitos? Imagina se a cancela tivesse emperrado. O Júlio ia chegar sem a chave e ela ia ficar fechada. Até aí, ia parecer que tava tudo certo. Aí ele voltava com a chave e a cancela continuava fechada. Por isso é tão importante conferir também se ela abre quando tem que abrir. Pra conferir os dois testes, o Dedé precisou manter a regra na cabeça. Olha a memória de trabalho aí.",
+        "offset": -0.42,
+        "fim": false
+      },
+      "frente": true,
+      "entrada": "fixa",
+      "seca": true
+    },
+    {
+      "id": "comando-se",
+      "arte": "aliado-comando-se",
+      "x": 601,
+      "y": 76,
+      "escala": 1,
+      "de": {
+        "fala": "se o carro tiver",
+        "offset": -0.21,
+        "fim": false
+      },
+      "ate": {
+        "fala": "Por que será que eles testaram dos dois jeitos? Imagina se a cancela tivesse emperrado. O Júlio ia chegar sem a chave e ela ia ficar fechada. Até aí, ia parecer que tava tudo certo. Aí ele voltava com a chave e a cancela continuava fechada. Por isso é tão importante conferir também se ela abre quando tem que abrir. Pra conferir os dois testes, o Dedé precisou manter a regra na cabeça. Olha a memória de trabalho aí.",
+        "offset": -0.42,
+        "fim": false
+      },
+      "frente": true,
+      "entrada": "crescer",
+      "seca": true
+    },
+    {
+      "id": "comando-chegou-r",
+      "arte": "aliado-comando-chegou",
+      "x": 159,
+      "y": 76,
+      "escala": 1,
+      "de": {
+        "fala": "Só abre se",
+        "offset": -0.12,
+        "fim": false
+      },
+      "ate": {
+        "fala": "Por que será que eles testaram dos dois jeitos? Imagina se a cancela tivesse emperrado. O Júlio ia chegar sem a chave e ela ia ficar fechada. Até aí, ia parecer que tava tudo certo. Aí ele voltava com a chave e a cancela continuava fechada. Por isso é tão importante conferir também se ela abre quando tem que abrir. Pra conferir os dois testes, o Dedé precisou manter a regra na cabeça. Olha a memória de trabalho aí.",
+        "offset": -0.42,
+        "fim": false
+      },
+      "frente": true,
+      "entrada": "fixa",
+      "seca": true
+    },
+    {
+      "id": "carro-jogo-r-r-r",
+      "arte": "aliado-carro-jogo",
+      "x": 244,
+      "y": 522,
+      "escala": 0.91,
+      "de": {
+        "fala": "Só abre se",
+        "offset": -0.12,
+        "fim": false
+      },
+      "ate": {
+        "fala": "Por que será que eles testaram dos dois jeitos? Imagina se a cancela tivesse emperrado. O Júlio ia chegar sem a chave e ela ia ficar fechada. Até aí, ia parecer que tava tudo certo. Aí ele voltava com a chave e a cancela continuava fechada. Por isso é tão importante conferir também se ela abre quando tem que abrir. Pra conferir os dois testes, o Dedé precisou manter a regra na cabeça. Olha a memória de trabalho aí.",
+        "offset": -0.42,
+        "fim": false
+      },
+      "frente": true,
+      "entrada": "fixa",
+      "seca": true,
+      "mover": [
+        {
+          "em": {
+            "fala": "De novo sem a chave. Ih, não abriu! Vou buscar a chave.",
+            "offset": 0.01,
+            "fim": false
+          },
+          "x": 880,
+          "y": 522,
+          "duracao": 1.57,
+          "arco": 0,
+          "graus": 0
+        },
+        {
+          "em": {
+            "fala": "De novo sem a chave. Ih, não abriu! Vou buscar a chave.",
+            "offset": 2.95,
+            "fim": false
+          },
+          "x": 244,
+          "y": 522,
+          "duracao": 0.87,
+          "arco": 0,
+          "graus": 0
+        },
+        {
+          "em": {
+            "fala": "Aí, pegou! Vai, pai! Olha lá, abriu!",
+            "offset": -0.63,
+            "fim": false
+          },
+          "x": 328,
+          "y": 525,
+          "duracao": 0.22,
+          "arco": 0,
+          "graus": 12
+        },
+        {
+          "em": {
+            "fala": "Aí, pegou! Vai, pai! Olha lá, abriu!",
+            "offset": -0.397,
+            "fim": false
+          },
+          "x": 391,
+          "y": 576,
+          "duracao": 0.24,
+          "arco": 0,
+          "graus": 48
+        },
+        {
+          "em": {
+            "fala": "Aí, pegou! Vai, pai! Olha lá, abriu!",
+            "offset": -0.144,
+            "fim": false
+          },
+          "x": 450,
+          "y": 645,
+          "duracao": 0.19,
+          "arco": 0,
+          "graus": 27
+        },
+        {
+          "em": {
+            "fala": "Aí, pegou! Vai, pai! Olha lá, abriu!",
+            "offset": 0.059,
+            "fim": false
+          },
+          "x": 538,
+          "y": 674,
+          "duracao": 0.21,
+          "arco": 0,
+          "graus": 0
+        },
+        {
+          "em": {
+            "fala": "Aí, pegou! Vai, pai! Olha lá, abriu!",
+            "offset": 0.282,
+            "fim": false
+          },
+          "x": 643,
+          "y": 642,
+          "duracao": 0.225,
+          "arco": 0,
+          "graus": -35
+        },
+        {
+          "em": {
+            "fala": "Aí, pegou! Vai, pai! Olha lá, abriu!",
+            "offset": 0.52,
+            "fim": false
+          },
+          "x": 702,
+          "y": 568,
+          "duracao": 0.23,
+          "arco": 0,
+          "graus": -42
+        },
+        {
+          "em": {
+            "fala": "Aí, pegou! Vai, pai! Olha lá, abriu!",
+            "offset": 0.763,
+            "fim": false
+          },
+          "x": 759,
+          "y": 526,
+          "duracao": 0.21,
+          "arco": 0,
+          "graus": -12
+        },
+        {
+          "em": {
+            "fala": "Aí, pegou! Vai, pai! Olha lá, abriu!",
+            "offset": 0.986,
+            "fim": false
+          },
+          "x": 877,
+          "y": 522,
+          "duracao": 0.28,
+          "arco": 0,
+          "graus": 0
+        },
+        {
+          "em": {
+            "fala": "Aí, pegou! Vai, pai! Olha lá, abriu!",
+            "offset": 2.14,
+            "fim": false
+          },
+          "x": 1435,
+          "y": 522,
+          "duracao": 0.98,
+          "arco": 0,
+          "graus": 0
+        }
+      ]
+    },
+    {
+      "id": "teto-tunel-r-r-r",
+      "arte": "aliado-teto-tunel",
+      "x": 0,
+      "y": 0,
+      "escala": 1,
+      "de": {
+        "fala": "Só abre se",
+        "offset": -0.12,
+        "fim": false
+      },
+      "ate": {
+        "fala": "Por que será que eles testaram dos dois jeitos? Imagina se a cancela tivesse emperrado. O Júlio ia chegar sem a chave e ela ia ficar fechada. Até aí, ia parecer que tava tudo certo. Aí ele voltava com a chave e a cancela continuava fechada. Por isso é tão importante conferir também se ela abre quando tem que abrir. Pra conferir os dois testes, o Dedé precisou manter a regra na cabeça. Olha a memória de trabalho aí.",
+        "offset": -0.42,
+        "fim": false
+      },
+      "frente": true,
+      "entrada": "fixa",
+      "seca": true,
+      "fundoIntegral": true
+    },
+    {
+      "id": "cancela-a3-r-r-r",
+      "arte": "aliado-cancela-a3",
+      "x": 844,
+      "y": 268,
+      "escala": 1,
+      "de": {
+        "fala": "Só abre se",
+        "offset": -0.12,
+        "fim": false
+      },
+      "ate": {
+        "fala": "Por que será que eles testaram dos dois jeitos? Imagina se a cancela tivesse emperrado. O Júlio ia chegar sem a chave e ela ia ficar fechada. Até aí, ia parecer que tava tudo certo. Aí ele voltava com a chave e a cancela continuava fechada. Por isso é tão importante conferir também se ela abre quando tem que abrir. Pra conferir os dois testes, o Dedé precisou manter a regra na cabeça. Olha a memória de trabalho aí.",
+        "offset": -0.42,
+        "fim": false
+      },
+      "frente": true,
+      "entrada": "fixa",
+      "seca": true,
+      "mover": [
+        {
+          "em": {
+            "fala": "Aí, pegou! Vai, pai! Olha lá, abriu!",
+            "offset": 1.51,
+            "fim": false
+          },
+          "x": 801.33,
+          "y": 323.91,
+          "duracao": 0.09,
+          "arco": 0,
+          "graus": -15
+        },
+        {
+          "em": {
+            "fala": "Aí, pegou! Vai, pai! Olha lá, abriu!",
+            "offset": 1.6,
+            "fim": false
+          },
+          "x": 774.59,
+          "y": 388.96,
+          "duracao": 0.09,
+          "arco": 0,
+          "graus": -30
+        },
+        {
+          "em": {
+            "fala": "Aí, pegou! Vai, pai! Olha lá, abriu!",
+            "offset": 1.69,
+            "fim": false
+          },
+          "x": 765.59,
+          "y": 458.71,
+          "duracao": 0.09,
+          "arco": 0,
+          "graus": -45
+        },
+        {
+          "em": {
+            "fala": "Aí, pegou! Vai, pai! Olha lá, abriu!",
+            "offset": 1.78,
+            "fim": false
+          },
+          "x": 774.96,
+          "y": 528.41,
+          "duracao": 0.09,
+          "arco": 0,
+          "graus": -60
+        },
+        {
+          "em": {
+            "fala": "Aí, pegou! Vai, pai! Olha lá, abriu!",
+            "offset": 1.87,
+            "fim": false
+          },
+          "x": 802.04,
+          "y": 593.32,
+          "duracao": 0.09,
+          "arco": 0,
+          "graus": -75
+        },
+        {
+          "em": {
+            "fala": "Aí, pegou! Vai, pai! Olha lá, abriu!",
+            "offset": 1.96,
+            "fim": false
+          },
+          "x": 845.0,
+          "y": 649.0,
+          "duracao": 0.09,
+          "arco": 0,
+          "graus": -90
+        }
+      ],
+      "bordaLivre": true
+    },
+    {
+      "id": "jogo-fechado",
+      "arte": "aliado-jogo-fechado",
+      "x": 843,
+      "y": 781,
+      "escala": 1,
+      "de": {
+        "fala": "De novo sem a chave. Ih, não abriu! Vou buscar a chave.",
+        "offset": 1.73,
+        "fim": false
+      },
+      "ate": {
+        "fala": "De novo sem a chave. Ih, não abriu! Vou buscar a chave.",
+        "offset": 3.1,
+        "fim": false
+      },
+      "frente": true,
+      "entrada": "fixa",
+      "seca": true
+    },
+    {
+      "id": "com-chave",
+      "arte": "aliado-com-chave",
+      "x": 835,
+      "y": 782,
+      "escala": 1,
+      "de": {
+        "fala": "Aí, pegou! Vai, pai! Olha lá, abriu!",
+        "offset": 0.22,
+        "fim": false
+      },
+      "ate": {
+        "fala": "Por que será que eles testaram dos dois jeitos? Imagina se a cancela tivesse emperrado. O Júlio ia chegar sem a chave e ela ia ficar fechada. Até aí, ia parecer que tava tudo certo. Aí ele voltava com a chave e a cancela continuava fechada. Por isso é tão importante conferir também se ela abre quando tem que abrir. Pra conferir os dois testes, o Dedé precisou manter a regra na cabeça. Olha a memória de trabalho aí.",
+        "offset": -0.42,
+        "fim": false
+      },
+      "frente": true,
+      "entrada": "crescer",
+      "seca": true
+    },
+    {
+      "id": "chave-prova",
+      "arte": "aliado-chave-prova",
+      "x": 863,
+      "y": 196,
+      "escala": 1,
+      "de": {
+        "fala": "Por que será que eles testaram dos dois jeitos? Imagina se a cancela tivesse emperrado. O Júlio ia chegar sem a chave e ela ia ficar fechada. Até aí, ia parecer que tava tudo certo. Aí ele voltava com a chave e a cancela continuava fechada. Por isso é tão importante conferir também se ela abre quando tem que abrir. Pra conferir os dois testes, o Dedé precisou manter a regra na cabeça. Olha a memória de trabalho aí.",
+        "offset": -0.42,
+        "fim": false
+      },
+      "ate": {
+        "fala": "Imagina se a cancela",
+        "offset": -0.05,
+        "fim": false
+      },
+      "frente": false,
+      "entrada": "fixa",
+      "seca": true
+    },
+    {
+      "id": "testou-nao",
+      "arte": "aliado-testou-nao",
+      "x": 863,
+      "y": 196,
+      "escala": 1,
+      "de": {
+        "fala": "Imagina se a cancela",
+        "offset": -0.05,
+        "fim": false
+      },
+      "ate": {
+        "fala": "Aí ele voltava",
+        "offset": -0.06,
+        "fim": false
+      },
+      "frente": false,
+      "entrada": "fixa",
+      "seca": true
+    },
+    {
+      "id": "testou-travada",
+      "arte": "aliado-testou-travada",
+      "x": 863,
+      "y": 196,
+      "escala": 1,
+      "de": {
+        "fala": "Aí ele voltava",
+        "offset": -0.06,
+        "fim": false
+      },
+      "ate": {
+        "fala": "Por isso é tão",
+        "offset": -0.07,
+        "fim": false
+      },
+      "frente": false,
+      "entrada": "fixa",
+      "seca": true
+    },
+    {
+      "id": "jogo-empacado",
+      "arte": "aliado-jogo-empacado",
+      "x": 978,
+      "y": 119,
+      "escala": 1,
+      "de": {
+        "fala": "Imagina se a cancela",
+        "offset": -0.05,
+        "fim": false
+      },
+      "ate": {
+        "fala": "Por isso é tão",
+        "offset": -0.07,
+        "fim": false
+      },
+      "frente": true,
+      "entrada": "fixa",
+      "seca": true
+    },
+    {
+      "id": "testou-sim",
+      "arte": "aliado-testou-sim",
+      "x": 863,
+      "y": 196,
+      "escala": 1,
+      "de": {
+        "fala": "Por isso é tão",
+        "offset": -0.07,
+        "fim": false
+      },
+      "ate": {
+        "fala": "Pra conferir os dois",
+        "offset": -0.07,
+        "fim": false
+      },
+      "frente": false,
+      "entrada": "fixa",
+      "seca": true
+    },
+    {
+      "id": "lembrar-regra",
+      "arte": "aliado-lembrar-regra",
+      "x": 863,
+      "y": 196,
+      "escala": 1,
+      "de": {
+        "fala": "Pra conferir os dois",
+        "offset": -0.07,
+        "fim": false
+      },
+      "ate": {
+        "fala": "Agora a cancela funciona. E aquela dúvida da corrida? Será que compensa dar a volta pra buscar a chave? O Dedé marcou o tempo nos dois caminhos. Mesmo carro, mesma velocidade.",
+        "offset": -0.1,
+        "fim": false
+      },
+      "frente": false,
+      "entrada": "fixa",
+      "seca": true
+    },
+    {
+      "id": "tempo-atalho",
+      "arte": "aliado-tempo-atalho",
+      "x": 863,
+      "y": 196,
+      "escala": 1,
+      "de": {
+        "fala": "Será que compensa",
+        "offset": -0.06,
+        "fim": false
+      },
+      "ate": {
+        "fala": "O Dedé marcou",
+        "offset": -0.09,
+        "fim": false
+      },
+      "frente": false,
+      "entrada": "crescer",
+      "seca": true
+    },
+    {
+      "id": "chave-solta-r-r-r",
+      "arte": "aliado-chave-solta",
+      "x": 511,
+      "y": 660,
+      "escala": 1,
+      "de": {
+        "fala": "O Dedé marcou",
+        "offset": -0.09,
+        "fim": false
+      },
+      "ate": {
+        "fala": "Pela curva, oito segundos. Buscando a chave e indo pelo túnel, sete. O atalho ganhou por um segundo.",
+        "offset": 2.07,
+        "fim": false
+      },
+      "frente": true,
+      "entrada": "fixa",
+      "seca": true
+    },
+    {
+      "id": "carro-jogo-r-r-r-r",
+      "arte": "aliado-carro-jogo",
+      "x": 244,
+      "y": 522,
+      "escala": 0.91,
+      "de": {
+        "fala": "O Dedé marcou",
+        "offset": -0.09,
+        "fim": false
+      },
+      "ate": {
+        "fala": "Pela curva, oito segundos. Buscando a chave e indo pelo túnel, sete. O atalho ganhou por um segundo.",
+        "offset": 2.07,
+        "fim": false
+      },
+      "frente": true,
+      "entrada": "fixa",
+      "seca": true,
+      "mover": [
+        {
+          "em": {
+            "fala": "Pela curva, oito segundos. Buscando a chave e indo pelo túnel, sete. O atalho ganhou por um segundo.",
+            "offset": -1.28,
+            "fim": false
+          },
+          "x": 793,
+          "y": 521,
+          "duracao": 1.0,
+          "arco": 0
+        },
+        {
+          "em": {
+            "fala": "Pela curva, oito segundos. Buscando a chave e indo pelo túnel, sete. O atalho ganhou por um segundo.",
+            "offset": -0.22,
+            "fim": false
+          },
+          "x": 841.87,
+          "y": 533.67,
+          "duracao": 0.072,
+          "arco": 0,
+          "graus": -15.86
+        },
+        {
+          "em": {
+            "fala": "Pela curva, oito segundos. Buscando a chave e indo pelo túnel, sete. O atalho ganhou por um segundo.",
+            "offset": -0.147,
+            "fim": false
+          },
+          "x": 880.39,
+          "y": 537.03,
+          "duracao": 0.072,
+          "arco": 0,
+          "graus": -34.95
+        },
+        {
+          "em": {
+            "fala": "Pela curva, oito segundos. Buscando a chave e indo pelo túnel, sete. O atalho ganhou por um segundo.",
+            "offset": -0.074,
+            "fim": false
+          },
+          "x": 913.99,
+          "y": 527.66,
+          "duracao": 0.072,
+          "arco": 0,
+          "graus": -51.15
+        },
+        {
+          "em": {
+            "fala": "Pela curva, oito segundos. Buscando a chave e indo pelo túnel, sete. O atalho ganhou por um segundo.",
+            "offset": -0.001,
+            "fim": false
+          },
+          "x": 941.16,
+          "y": 503.36,
+          "duracao": 0.072,
+          "arco": 0,
+          "graus": -60.23
+        },
+        {
+          "em": {
+            "fala": "Pela curva, oito segundos. Buscando a chave e indo pelo túnel, sete. O atalho ganhou por um segundo.",
+            "offset": 0.072,
+            "fim": false
+          },
+          "x": 962.13,
+          "y": 468.05,
+          "duracao": 0.072,
+          "arco": 0,
+          "graus": -61.91
+        },
+        {
+          "em": {
+            "fala": "Pela curva, oito segundos. Buscando a chave e indo pelo túnel, sete. O atalho ganhou por um segundo.",
+            "offset": 0.145,
+            "fim": false
+          },
+          "x": 980.67,
+          "y": 425.65,
+          "duracao": 0.072,
+          "arco": 0,
+          "graus": -56.71
+        },
+        {
+          "em": {
+            "fala": "Pela curva, oito segundos. Buscando a chave e indo pelo túnel, sete. O atalho ganhou por um segundo.",
+            "offset": 0.218,
+            "fim": false
+          },
+          "x": 1003.13,
+          "y": 378.71,
+          "duracao": 0.072,
+          "arco": 0,
+          "graus": -45.05
+        },
+        {
+          "em": {
+            "fala": "Pela curva, oito segundos. Buscando a chave e indo pelo túnel, sete. O atalho ganhou por um segundo.",
+            "offset": 0.291,
+            "fim": false
+          },
+          "x": 1038.17,
+          "y": 331.8,
+          "duracao": 0.072,
+          "arco": 0,
+          "graus": -28.91
+        },
+        {
+          "em": {
+            "fala": "Pela curva, oito segundos. Buscando a chave e indo pelo túnel, sete. O atalho ganhou por um segundo.",
+            "offset": 0.364,
+            "fim": false
+          },
+          "x": 1092.67,
+          "y": 294.03,
+          "duracao": 0.072,
+          "arco": 0,
+          "graus": -12.75
+        },
+        {
+          "em": {
+            "fala": "Pela curva, oito segundos. Buscando a chave e indo pelo túnel, sete. O atalho ganhou por um segundo.",
+            "offset": 0.437,
+            "fim": false
+          },
+          "x": 1168.42,
+          "y": 273.32,
+          "duracao": 0.072,
+          "arco": 0,
+          "graus": 0.0
+        },
+        {
+          "em": {
+            "fala": "Pela curva, oito segundos. Buscando a chave e indo pelo túnel, sete. O atalho ganhou por um segundo.",
+            "offset": 0.51,
+            "fim": false
+          },
+          "x": 1246.96,
+          "y": 268.28,
+          "duracao": 0.072,
+          "arco": 0,
+          "graus": 12.8
+        },
+        {
+          "em": {
+            "fala": "Pela curva, oito segundos. Buscando a chave e indo pelo túnel, sete. O atalho ganhou por um segundo.",
+            "offset": 0.583,
+            "fim": false
+          },
+          "x": 1312.99,
+          "y": 275.3,
+          "duracao": 0.072,
+          "arco": 0,
+          "graus": 29.23
+        },
+        {
+          "em": {
+            "fala": "Pela curva, oito segundos. Buscando a chave e indo pelo túnel, sete. O atalho ganhou por um segundo.",
+            "offset": 0.656,
+            "fim": false
+          },
+          "x": 1367.65,
+          "y": 296.02,
+          "duracao": 0.072,
+          "arco": 0,
+          "graus": 45.95
+        },
+        {
+          "em": {
+            "fala": "Pela curva, oito segundos. Buscando a chave e indo pelo túnel, sete. O atalho ganhou por um segundo.",
+            "offset": 0.729,
+            "fim": false
+          },
+          "x": 1408.19,
+          "y": 328.22,
+          "duracao": 0.072,
+          "arco": 0,
+          "graus": 58.37
+        },
+        {
+          "em": {
+            "fala": "Pela curva, oito segundos. Buscando a chave e indo pelo túnel, sete. O atalho ganhou por um segundo.",
+            "offset": 0.802,
+            "fim": false
+          },
+          "x": 1435.02,
+          "y": 365.49,
+          "duracao": 0.072,
+          "arco": 0,
+          "graus": 64.37
+        },
+        {
+          "em": {
+            "fala": "Pela curva, oito segundos. Buscando a chave e indo pelo túnel, sete. O atalho ganhou por um segundo.",
+            "offset": 0.875,
+            "fim": false
+          },
+          "x": 1451.66,
+          "y": 402.43,
+          "duracao": 0.072,
+          "arco": 0,
+          "graus": 63.54
+        },
+        {
+          "em": {
+            "fala": "Pela curva, oito segundos. Buscando a chave e indo pelo túnel, sete. O atalho ganhou por um segundo.",
+            "offset": 0.948,
+            "fim": false
+          },
+          "x": 1461.32,
+          "y": 436.44,
+          "duracao": 0.072,
+          "arco": 0,
+          "graus": 55.11
+        },
+        {
+          "em": {
+            "fala": "Pela curva, oito segundos. Buscando a chave e indo pelo túnel, sete. O atalho ganhou por um segundo.",
+            "offset": 1.021,
+            "fim": false
+          },
+          "x": 1467.98,
+          "y": 468.67,
+          "duracao": 0.072,
+          "arco": 0,
+          "graus": 38.55
+        },
+        {
+          "em": {
+            "fala": "Pela curva, oito segundos. Buscando a chave e indo pelo túnel, sete. O atalho ganhou por um segundo.",
+            "offset": 1.094,
+            "fim": false
+          },
+          "x": 1482.91,
+          "y": 500.4,
+          "duracao": 0.072,
+          "arco": 0,
+          "graus": 17.66
+        },
+        {
+          "em": {
+            "fala": "Pela curva, oito segundos. Buscando a chave e indo pelo túnel, sete. O atalho ganhou por um segundo.",
+            "offset": 1.167,
+            "fim": false
+          },
+          "x": 1519.94,
+          "y": 523.44,
+          "duracao": 0.072,
+          "arco": 0,
+          "graus": 0.0
+        },
+        {
+          "em": {
+            "fala": "Pela curva, oito segundos. Buscando a chave e indo pelo túnel, sete. O atalho ganhou por um segundo.",
+            "offset": 1.27,
+            "fim": false
+          },
+          "x": 1590,
+          "y": 522,
+          "duracao": 0.44,
+          "arco": 0,
+          "graus": 0
+        }
+      ]
+    },
+    {
+      "id": "teto-tunel-r-r-r-r",
+      "arte": "aliado-teto-tunel",
+      "x": 0,
+      "y": 0,
+      "escala": 1,
+      "de": {
+        "fala": "O Dedé marcou",
+        "offset": -0.09,
+        "fim": false
+      },
+      "ate": {
+        "fala": "Pela curva, oito segundos. Buscando a chave e indo pelo túnel, sete. O atalho ganhou por um segundo.",
+        "offset": 2.07,
+        "fim": false
+      },
+      "frente": true,
+      "entrada": "fixa",
+      "seca": true,
+      "fundoIntegral": true
+    },
+    {
+      "id": "cancela-a3-r-r-r-r",
+      "arte": "aliado-cancela-a3",
+      "x": 844,
+      "y": 268,
+      "escala": 1,
+      "de": {
+        "fala": "O Dedé marcou",
+        "offset": -0.09,
+        "fim": false
+      },
+      "ate": {
+        "fala": "Pela curva, oito segundos. Buscando a chave e indo pelo túnel, sete. O atalho ganhou por um segundo.",
+        "offset": 2.07,
+        "fim": false
+      },
+      "frente": true,
+      "entrada": "fixa",
+      "seca": true,
+      "mover": [],
+      "bordaLivre": true
+    },
+    {
+      "id": "largada-igual",
+      "arte": "aliado-largada-igual",
+      "x": 475,
+      "y": 87,
+      "escala": 1,
+      "de": {
+        "fala": "O Dedé marcou",
+        "offset": -0.09,
+        "fim": false
+      },
+      "ate": {
+        "fala": "Pela curva, oito segundos. Buscando a chave e indo pelo túnel, sete. O atalho ganhou por um segundo.",
+        "offset": -0.13,
+        "fim": false
+      },
+      "frente": true,
+      "entrada": "fixa",
+      "seca": true
+    },
+    {
+      "id": "volta-curva",
+      "arte": "aliado-volta-curva",
+      "x": 389,
+      "y": 87,
+      "escala": 1,
+      "de": {
+        "fala": "Pela curva, oito segundos. Buscando a chave e indo pelo túnel, sete. O atalho ganhou por um segundo.",
+        "offset": 0.68,
+        "fim": false
+      },
+      "ate": {
+        "fala": "Pela curva, oito segundos. Buscando a chave e indo pelo túnel, sete. O atalho ganhou por um segundo.",
+        "offset": 5.31,
+        "fim": false
+      },
+      "frente": true,
+      "entrada": "fixa",
+      "seca": true
+    },
+    {
+      "id": "chave-solta-r-r-r-r",
+      "arte": "aliado-chave-solta",
+      "x": 511,
+      "y": 660,
+      "escala": 1,
+      "de": {
+        "fala": "Pela curva, oito segundos. Buscando a chave e indo pelo túnel, sete. O atalho ganhou por um segundo.",
+        "offset": 2.07,
+        "fim": false
+      },
+      "ate": {
+        "fala": "Pela curva, oito segundos. Buscando a chave e indo pelo túnel, sete. O atalho ganhou por um segundo.",
+        "offset": 2.99,
+        "fim": false
+      },
+      "frente": true,
+      "entrada": "fixa",
+      "seca": true
+    },
+    {
+      "id": "carro-jogo-r-r-r-r-r",
+      "arte": "aliado-carro-jogo",
+      "x": 244,
+      "y": 522,
+      "escala": 0.91,
+      "de": {
+        "fala": "Pela curva, oito segundos. Buscando a chave e indo pelo túnel, sete. O atalho ganhou por um segundo.",
+        "offset": 2.07,
+        "fim": false
+      },
+      "ate": {
+        "fala": "Pela curva, oito segundos. Buscando a chave e indo pelo túnel, sete. O atalho ganhou por um segundo.",
+        "offset": 5.31,
+        "fim": false
+      },
+      "frente": true,
+      "entrada": "fixa",
+      "seca": true,
+      "mover": [
+        {
+          "em": {
+            "fala": "Pela curva, oito segundos. Buscando a chave e indo pelo túnel, sete. O atalho ganhou por um segundo.",
+            "offset": 2.13,
+            "fim": false
+          },
+          "x": 328,
+          "y": 525,
+          "duracao": 0.22,
+          "arco": 0,
+          "graus": 12
+        },
+        {
+          "em": {
+            "fala": "Pela curva, oito segundos. Buscando a chave e indo pelo túnel, sete. O atalho ganhou por um segundo.",
+            "offset": 2.363,
+            "fim": false
+          },
+          "x": 391,
+          "y": 576,
+          "duracao": 0.24,
+          "arco": 0,
+          "graus": 48
+        },
+        {
+          "em": {
+            "fala": "Pela curva, oito segundos. Buscando a chave e indo pelo túnel, sete. O atalho ganhou por um segundo.",
+            "offset": 2.616,
+            "fim": false
+          },
+          "x": 450,
+          "y": 645,
+          "duracao": 0.19,
+          "arco": 0,
+          "graus": 27
+        },
+        {
+          "em": {
+            "fala": "Pela curva, oito segundos. Buscando a chave e indo pelo túnel, sete. O atalho ganhou por um segundo.",
+            "offset": 2.819,
+            "fim": false
+          },
+          "x": 538,
+          "y": 674,
+          "duracao": 0.21,
+          "arco": 0,
+          "graus": 0
+        },
+        {
+          "em": {
+            "fala": "Pela curva, oito segundos. Buscando a chave e indo pelo túnel, sete. O atalho ganhou por um segundo.",
+            "offset": 3.042,
+            "fim": false
+          },
+          "x": 643,
+          "y": 642,
+          "duracao": 0.225,
+          "arco": 0,
+          "graus": -35
+        },
+        {
+          "em": {
+            "fala": "Pela curva, oito segundos. Buscando a chave e indo pelo túnel, sete. O atalho ganhou por um segundo.",
+            "offset": 3.28,
+            "fim": false
+          },
+          "x": 702,
+          "y": 568,
+          "duracao": 0.23,
+          "arco": 0,
+          "graus": -42
+        },
+        {
+          "em": {
+            "fala": "Pela curva, oito segundos. Buscando a chave e indo pelo túnel, sete. O atalho ganhou por um segundo.",
+            "offset": 3.523,
+            "fim": false
+          },
+          "x": 759,
+          "y": 526,
+          "duracao": 0.21,
+          "arco": 0,
+          "graus": -12
+        },
+        {
+          "em": {
+            "fala": "Pela curva, oito segundos. Buscando a chave e indo pelo túnel, sete. O atalho ganhou por um segundo.",
+            "offset": 3.746,
+            "fim": false
+          },
+          "x": 877,
+          "y": 522,
+          "duracao": 0.28,
+          "arco": 0,
+          "graus": 0
+        },
+        {
+          "em": {
+            "fala": "Pela curva, oito segundos. Buscando a chave e indo pelo túnel, sete. O atalho ganhou por um segundo.",
+            "offset": 4.42,
+            "fim": false
+          },
+          "x": 1580,
+          "y": 522,
+          "duracao": 0.76,
+          "arco": 0,
+          "graus": 0
+        }
+      ]
+    },
+    {
+      "id": "teto-tunel-r-r-r-r-r",
+      "arte": "aliado-teto-tunel",
+      "x": 0,
+      "y": 0,
+      "escala": 1,
+      "de": {
+        "fala": "Pela curva, oito segundos. Buscando a chave e indo pelo túnel, sete. O atalho ganhou por um segundo.",
+        "offset": 2.07,
+        "fim": false
+      },
+      "ate": {
+        "fala": "Pela curva, oito segundos. Buscando a chave e indo pelo túnel, sete. O atalho ganhou por um segundo.",
+        "offset": 5.31,
+        "fim": false
+      },
+      "frente": true,
+      "entrada": "fixa",
+      "seca": true,
+      "fundoIntegral": true
+    },
+    {
+      "id": "cancela-a3-r-r-r-r-r",
+      "arte": "aliado-cancela-a3",
+      "x": 844,
+      "y": 268,
+      "escala": 1,
+      "de": {
+        "fala": "Pela curva, oito segundos. Buscando a chave e indo pelo túnel, sete. O atalho ganhou por um segundo.",
+        "offset": 2.07,
+        "fim": false
+      },
+      "ate": {
+        "fala": "Pela curva, oito segundos. Buscando a chave e indo pelo túnel, sete. O atalho ganhou por um segundo.",
+        "offset": 5.31,
+        "fim": false
+      },
+      "frente": true,
+      "entrada": "fixa",
+      "seca": true,
+      "mover": [
+        {
+          "em": {
+            "fala": "Pela curva, oito segundos. Buscando a chave e indo pelo túnel, sete. O atalho ganhou por um segundo.",
+            "offset": 3.86,
+            "fim": false
+          },
+          "x": 801.33,
+          "y": 323.91,
+          "duracao": 0.09,
+          "arco": 0,
+          "graus": -15
+        },
+        {
+          "em": {
+            "fala": "Pela curva, oito segundos. Buscando a chave e indo pelo túnel, sete. O atalho ganhou por um segundo.",
+            "offset": 3.95,
+            "fim": false
+          },
+          "x": 774.59,
+          "y": 388.96,
+          "duracao": 0.09,
+          "arco": 0,
+          "graus": -30
+        },
+        {
+          "em": {
+            "fala": "Pela curva, oito segundos. Buscando a chave e indo pelo túnel, sete. O atalho ganhou por um segundo.",
+            "offset": 4.04,
+            "fim": false
+          },
+          "x": 765.59,
+          "y": 458.71,
+          "duracao": 0.09,
+          "arco": 0,
+          "graus": -45
+        },
+        {
+          "em": {
+            "fala": "Pela curva, oito segundos. Buscando a chave e indo pelo túnel, sete. O atalho ganhou por um segundo.",
+            "offset": 4.13,
+            "fim": false
+          },
+          "x": 774.96,
+          "y": 528.41,
+          "duracao": 0.09,
+          "arco": 0,
+          "graus": -60
+        },
+        {
+          "em": {
+            "fala": "Pela curva, oito segundos. Buscando a chave e indo pelo túnel, sete. O atalho ganhou por um segundo.",
+            "offset": 4.22,
+            "fim": false
+          },
+          "x": 802.04,
+          "y": 593.32,
+          "duracao": 0.09,
+          "arco": 0,
+          "graus": -75
+        },
+        {
+          "em": {
+            "fala": "Pela curva, oito segundos. Buscando a chave e indo pelo túnel, sete. O atalho ganhou por um segundo.",
+            "offset": 4.31,
+            "fim": false
+          },
+          "x": 845.0,
+          "y": 649.0,
+          "duracao": 0.09,
+          "arco": 0,
+          "graus": -90
+        }
+      ],
+      "bordaLivre": true
+    },
+    {
+      "id": "volta-tunel",
+      "arte": "aliado-volta-tunel",
+      "x": 1039,
+      "y": 87,
+      "escala": 1,
+      "de": {
+        "fala": "Pela curva, oito segundos. Buscando a chave e indo pelo túnel, sete. O atalho ganhou por um segundo.",
+        "offset": 4.37,
+        "fim": false
+      },
+      "ate": {
+        "fala": "Pela curva, oito segundos. Buscando a chave e indo pelo túnel, sete. O atalho ganhou por um segundo.",
+        "offset": 5.31,
+        "fim": false
+      },
+      "frente": true,
+      "entrada": "fixa",
+      "seca": true
+    },
+    {
+      "id": "placar-2",
+      "arte": "aliado-placar-2",
+      "x": 0,
+      "y": 0,
+      "escala": 1,
+      "de": {
+        "fala": "Pela curva, oito segundos. Buscando a chave e indo pelo túnel, sete. O atalho ganhou por um segundo.",
+        "offset": 5.31,
+        "fim": false
+      },
+      "ate": {
+        "fala": "E se a chave ficasse um pouco mais longe, filho?",
+        "offset": -0.39,
+        "fim": false
+      },
+      "frente": true,
+      "entrada": "fixa",
+      "seca": true,
+      "fundoIntegral": true
+    },
+    {
+      "id": "chave-solta-r-r-r-r-r",
+      "arte": "aliado-chave-solta",
+      "x": 511,
+      "y": 660,
+      "escala": 1,
+      "de": {
+        "fala": "Pra buscar a chave lá embaixo, o carro agora gasta dois segundos a mais. O caminho da curva não mudou. Continua levando oito.",
+        "offset": -0.33,
+        "fim": false
+      },
+      "ate": {
+        "fala": "Pra buscar a chave lá embaixo, o carro agora gasta dois segundos a mais. O caminho da curva não mudou. Continua levando oito.",
+        "offset": 0.54,
+        "fim": false
+      },
+      "frente": true,
+      "entrada": "fixa",
+      "seca": true
+    },
+    {
+      "id": "carro-jogo-r-r-r-r-r-r",
+      "arte": "aliado-carro-jogo",
+      "x": 244,
+      "y": 522,
+      "escala": 0.91,
+      "de": {
+        "fala": "Pra buscar a chave lá embaixo, o carro agora gasta dois segundos a mais. O caminho da curva não mudou. Continua levando oito.",
+        "offset": -0.33,
+        "fim": false
+      },
+      "ate": {
+        "fala": "Pra buscar a chave lá embaixo, o carro agora gasta dois segundos a mais. O caminho da curva não mudou. Continua levando oito.",
+        "offset": 0.54,
+        "fim": false
+      },
+      "frente": true,
+      "entrada": "fixa",
+      "seca": true,
+      "mover": []
+    },
+    {
+      "id": "teto-tunel-r-r-r-r-r-r",
+      "arte": "aliado-teto-tunel",
+      "x": 0,
+      "y": 0,
+      "escala": 1,
+      "de": {
+        "fala": "Pra buscar a chave lá embaixo, o carro agora gasta dois segundos a mais. O caminho da curva não mudou. Continua levando oito.",
+        "offset": -0.33,
+        "fim": false
+      },
+      "ate": {
+        "fala": "Pra buscar a chave lá embaixo, o carro agora gasta dois segundos a mais. O caminho da curva não mudou. Continua levando oito.",
+        "offset": 0.54,
+        "fim": false
+      },
+      "frente": true,
+      "entrada": "fixa",
+      "seca": true,
+      "fundoIntegral": true
+    },
+    {
+      "id": "cancela-a3-r-r-r-r-r-r",
+      "arte": "aliado-cancela-a3",
+      "x": 844,
+      "y": 268,
+      "escala": 1,
+      "de": {
+        "fala": "Pra buscar a chave lá embaixo, o carro agora gasta dois segundos a mais. O caminho da curva não mudou. Continua levando oito.",
+        "offset": -0.33,
+        "fim": false
+      },
+      "ate": {
+        "fala": "Pra buscar a chave lá embaixo, o carro agora gasta dois segundos a mais. O caminho da curva não mudou. Continua levando oito.",
+        "offset": 0.54,
+        "fim": false
+      },
+      "frente": true,
+      "entrada": "fixa",
+      "seca": true,
+      "mover": [],
+      "bordaLivre": true
+    },
+    {
+      "id": "desvio-longo",
+      "arte": "aliado-desvio-longo",
+      "x": 0,
+      "y": 0,
+      "escala": 1,
+      "de": {
+        "fala": "Pra buscar a chave lá embaixo, o carro agora gasta dois segundos a mais. O caminho da curva não mudou. Continua levando oito.",
+        "offset": 0.54,
+        "fim": false
+      },
+      "ate": {
+        "fala": "O caminho da curva",
+        "offset": -0.14,
+        "fim": false
+      },
+      "frente": true,
+      "entrada": "fixa",
+      "seca": true,
+      "fundoIntegral": true
+    },
+    {
+      "id": "chave-solta-r-r-r-r-r-r",
+      "arte": "aliado-chave-solta",
+      "x": 511,
+      "y": 749,
+      "escala": 1,
+      "de": {
+        "fala": "Pra buscar a chave lá embaixo, o carro agora gasta dois segundos a mais. O caminho da curva não mudou. Continua levando oito.",
+        "offset": 0.54,
+        "fim": false
+      },
+      "ate": {
+        "fala": "O caminho da curva",
+        "offset": -0.14,
+        "fim": false
+      },
+      "frente": true,
+      "entrada": "fixa",
+      "seca": true
+    },
+    {
+      "id": "carro-jogo-r-r-r-r-r-r-r",
+      "arte": "aliado-carro-jogo",
+      "x": 244,
+      "y": 522,
+      "escala": 0.91,
+      "de": {
+        "fala": "Pra buscar a chave lá embaixo, o carro agora gasta dois segundos a mais. O caminho da curva não mudou. Continua levando oito.",
+        "offset": 0.54,
+        "fim": false
+      },
+      "ate": {
+        "fala": "O caminho da curva",
+        "offset": -0.14,
+        "fim": false
+      },
+      "frente": true,
+      "entrada": "fixa",
+      "seca": true,
+      "mover": []
+    },
+    {
+      "id": "teto-tunel-r-r-r-r-r-r-r",
+      "arte": "aliado-teto-tunel",
+      "x": 0,
+      "y": 0,
+      "escala": 1,
+      "de": {
+        "fala": "Pra buscar a chave lá embaixo, o carro agora gasta dois segundos a mais. O caminho da curva não mudou. Continua levando oito.",
+        "offset": 0.54,
+        "fim": false
+      },
+      "ate": {
+        "fala": "O caminho da curva",
+        "offset": -0.14,
+        "fim": false
+      },
+      "frente": true,
+      "entrada": "fixa",
+      "seca": true,
+      "fundoIntegral": true
+    },
+    {
+      "id": "cancela-a3-r-r-r-r-r-r-r",
+      "arte": "aliado-cancela-a3",
+      "x": 844,
+      "y": 268,
+      "escala": 1,
+      "de": {
+        "fala": "Pra buscar a chave lá embaixo, o carro agora gasta dois segundos a mais. O caminho da curva não mudou. Continua levando oito.",
+        "offset": 0.54,
+        "fim": false
+      },
+      "ate": {
+        "fala": "O caminho da curva",
+        "offset": -0.14,
+        "fim": false
+      },
+      "frente": true,
+      "entrada": "fixa",
+      "seca": true,
+      "mover": [],
+      "bordaLivre": true
+    },
+    {
+      "id": "local-chave",
+      "arte": "aliado-local-chave",
+      "x": 611,
+      "y": 78,
+      "escala": 1,
+      "de": {
+        "fala": "Pra buscar a chave lá embaixo, o carro agora gasta dois segundos a mais. O caminho da curva não mudou. Continua levando oito.",
+        "offset": 0.54,
+        "fim": false
+      },
+      "ate": {
+        "fala": "O caminho da curva",
+        "offset": -0.14,
+        "fim": false
+      },
+      "frente": true,
+      "entrada": "fixa",
+      "seca": true
+    },
+    {
+      "id": "placar-3",
+      "arte": "aliado-placar-3",
+      "x": 0,
+      "y": 0,
+      "escala": 1,
+      "de": {
+        "fala": "O caminho da curva",
+        "offset": -0.14,
+        "fim": false
+      },
+      "ate": {
+        "fala": "buscar a chave nove",
+        "offset": 0.59,
+        "fim": false
+      },
+      "frente": true,
+      "entrada": "fixa",
+      "seca": true,
+      "fundoIntegral": true
+    },
+    {
+      "id": "placar-4",
+      "arte": "aliado-placar-4",
+      "x": 0,
+      "y": 0,
+      "escala": 1,
+      "de": {
+        "fala": "buscar a chave nove",
+        "offset": 0.59,
+        "fim": false
+      },
+      "ate": {
+        "fala": "A curva leva oito",
+        "offset": -0.05,
+        "fim": false
+      },
+      "frente": true,
+      "entrada": "fixa",
+      "seca": true,
+      "fundoIntegral": true
+    },
+    {
+      "id": "placar-5",
+      "arte": "aliado-placar-5",
+      "x": 0,
+      "y": 0,
+      "escala": 1,
+      "de": {
+        "fala": "A curva leva oito",
+        "offset": -0.05,
+        "fim": false
+      },
+      "ate": {
+        "fala": "Quando o seu filho quiser mostrar alguma coisa que ele fez, experimenta perguntar E se a gente mudar só isso aqui, o que você acha que acontece? Quer testar na corrida? Na prática desta aula, abra a Pista do Dedé e coloque a chave no meio. Escolha um caminho e depois teste o outro.",
+        "offset": -0.23,
+        "fim": false
+      },
+      "frente": true,
+      "entrada": "fixa",
+      "seca": true,
+      "fundoIntegral": true
+    },
+    {
+      "id": "mudar-uma",
+      "arte": "aliado-mudar-uma",
+      "x": 863,
+      "y": 196,
+      "escala": 1,
+      "de": {
+        "fala": "E se a gente mudar",
+        "offset": -0.09,
+        "fim": false
+      },
+      "ate": {
+        "fala": "Quer testar na corrida",
+        "offset": -0.08,
+        "fim": false
+      },
+      "frente": false,
+      "entrada": "fixa",
+      "seca": true
+    },
+    {
+      "id": "pratica-pista",
+      "arte": "aliado-pratica-pista",
+      "x": 863,
+      "y": 196,
+      "escala": 1,
+      "de": {
+        "fala": "Quer testar na corrida",
+        "offset": -0.08,
+        "fim": false
+      },
+      "ate": {
+        "fala": "O Dedé pensou numa regra, deu as instruções pro computador e foi testando até funcionar. Isso é programar. Quer sentir como é dar essas instruções? Dá pra brincar até na cozinha.",
+        "offset": -0.12,
+        "fim": false
+      },
+      "frente": false,
+      "entrada": "fixa",
+      "seca": true
+    },
+    {
+      "id": "programar",
+      "arte": "aliado-programar",
+      "x": 863,
+      "y": 196,
+      "escala": 1,
+      "de": {
+        "fala": "O Dedé pensou numa regra, deu as instruções pro computador e foi testando até funcionar. Isso é programar. Quer sentir como é dar essas instruções? Dá pra brincar até na cozinha.",
+        "offset": -0.12,
+        "fim": false
+      },
+      "ate": {
+        "fala": "Quer sentir como",
+        "offset": -0.06,
+        "fim": false
+      },
+      "frente": false,
+      "entrada": "fixa",
+      "seca": true
+    },
+    {
+      "id": "outra-missao",
+      "arte": "aliado-outra-missao",
+      "x": 863,
+      "y": 196,
+      "escala": 1,
+      "de": {
+        "fala": "Quer sentir como",
+        "offset": -0.06,
+        "fim": false
+      },
+      "frente": false,
+      "entrada": "fixa",
+      "seca": true
+    }
+  ],
+  "camera": [
+    {
+      "alvo": "helena",
+      "zoom": 1.59,
+      "centroX": 607,
+      "centroY": 364,
+      "entradaS": 0,
+      "saidaS": 0,
+      "plano": "medio-da-professora",
+      "de": {
+        "fala": "E você consegue",
+        "offset": -0.13,
+        "fim": false
+      },
+      "ate": {
+        "fala": "Pensa no guarda-chuva que fica perto da porta. Antes de sair, você dá uma olhadinha lá fora. Tá chovendo? Então você leva. Se não tá, deixa ali. Pra decidir, você conferiu uma coisa. Tava chovendo ou não? Isso é uma condição.",
+        "offset": -0.13,
+        "fim": false
+      }
+    },
+    {
+      "alvo": "helena",
+      "zoom": 1.59,
+      "centroX": 607,
+      "centroY": 364,
+      "entradaS": 0,
+      "saidaS": 0,
+      "plano": "medio-da-professora",
+      "de": {
+        "fala": "Pra decidir",
+        "offset": -0.04,
+        "fim": false
+      },
+      "ate": {
+        "fala": "Isso é uma condição",
+        "offset": -0.11,
+        "fim": false
+      }
+    },
+    {
+      "alvo": "helena",
+      "zoom": 1.59,
+      "centroX": 607,
+      "centroY": 364,
+      "entradaS": 0,
+      "saidaS": 0,
+      "plano": "medio-da-professora",
+      "de": {
+        "fala": "Agora a cancela funciona. E aquela dúvida da corrida? Será que compensa dar a volta pra buscar a chave? O Dedé marcou o tempo nos dois caminhos. Mesmo carro, mesma velocidade.",
+        "offset": -0.1,
+        "fim": false
+      },
+      "ate": {
+        "fala": "Será que compensa",
+        "offset": -0.06,
+        "fim": false
+      }
+    },
+    {
+      "alvo": "helena",
+      "zoom": 1.59,
+      "centroX": 607,
+      "centroY": 364,
+      "entradaS": 0,
+      "saidaS": 0,
+      "plano": "medio-da-professora",
+      "de": {
+        "fala": "Quando o seu filho quiser mostrar alguma coisa que ele fez, experimenta perguntar E se a gente mudar só isso aqui, o que você acha que acontece? Quer testar na corrida? Na prática desta aula, abra a Pista do Dedé e coloque a chave no meio. Escolha um caminho e depois teste o outro.",
+        "offset": -0.23,
+        "fim": false
+      },
+      "ate": {
+        "fala": "E se a gente mudar",
+        "offset": -0.09,
+        "fim": false
+      }
+    }
+  ],
+  "gestos": [
+    {
+      "ator": "helena",
+      "em": "quem faz isso",
+      "pose": "cara-curiosa",
+      "segundos": 1.61
+    },
+    {
+      "ator": "helena",
+      "em": "encaixando blocos",
+      "pose": "apresentar",
+      "segundos": 1.74
+    },
+    {
+      "ator": "helena",
+      "em": "mesmo sem saber",
+      "pose": "cara-feliz",
+      "segundos": 1.47
+    },
+    {
+      "ator": "helena",
+      "em": "Tá chovendo",
+      "pose": "cara-curiosa",
+      "segundos": 1.13
+    },
+    {
+      "ator": "helena",
+      "em": "você conferiu",
+      "pose": "pensar",
+      "segundos": 1.91
+    },
+    {
+      "ator": "dede-inventor",
+      "em": {
+        "fala": "Quando o carro chegar na entrada, abre a cancela.",
+        "offset": 0.18,
+        "fim": false
+      },
+      "pose": "cara-feliz",
+      "segundos": 1.23
+    },
+    {
+      "ator": "julio",
+      "em": {
+        "fala": "Então eu vou direto. Nem vou pegar a chave!",
+        "offset": 0.06,
+        "fim": false
+      },
+      "pose": "cara-feliz",
+      "segundos": 1.73
+    },
+    {
+      "ator": "dede-inventor",
+      "em": {
+        "fala": "Ah, faltou uma coisa! Só abre se o carro tiver a chave!",
+        "offset": 0.12,
+        "fim": false
+      },
+      "pose": "cara-surpresa",
+      "segundos": 1.12
+    },
+    {
+      "ator": "helena",
+      "em": {
+        "fala": "Por que será que eles testaram dos dois jeitos? Imagina se a cancela tivesse emperrado. O Júlio ia chegar sem a chave e ela ia ficar fechada. Até aí, ia parecer que tava tudo certo. Aí ele voltava com a chave e a cancela continuava fechada. Por isso é tão importante conferir também se ela abre quando tem que abrir. Pra conferir os dois testes, o Dedé precisou manter a regra na cabeça. Olha a memória de trabalho aí.",
+        "offset": 0.1,
+        "fim": false
+      },
+      "pose": "cara-curiosa",
+      "segundos": 1.9
+    },
+    {
+      "ator": "helena",
+      "em": "Até aí ia parecer",
+      "pose": "pensar",
+      "segundos": 1.6
+    },
+    {
+      "ator": "helena",
+      "em": "Por isso é tão",
+      "pose": "apresentar",
+      "segundos": 1.88
+    },
+    {
+      "ator": "helena",
+      "em": "Olha a memória",
+      "pose": "cara-feliz",
+      "segundos": 1.71
+    },
+    {
+      "ator": "helena",
+      "em": "Será que compensa",
+      "pose": "cara-curiosa",
+      "segundos": 1.72
+    },
+    {
+      "ator": "julio",
+      "em": {
+        "fala": "E se a chave ficasse um pouco mais longe, filho?",
+        "offset": 0.12,
+        "fim": false
+      },
+      "pose": "cara-curiosa",
+      "segundos": 1.52
+    },
+    {
+      "ator": "dede-inventor",
+      "em": {
+        "fala": "Pera aí, pai. Vou mudar só a chave de lugar!",
+        "offset": 0.11,
+        "fim": false
+      },
+      "pose": "cara-feliz",
+      "segundos": 1.56
+    },
+    {
+      "ator": "helena",
+      "em": "experimenta perguntar",
+      "pose": "apresentar",
+      "segundos": 1.51
+    },
+    {
+      "ator": "helena",
+      "em": "o que você acha",
+      "pose": "cara-curiosa",
+      "segundos": 1.22
+    },
+    {
+      "ator": "helena",
+      "em": "abra a Pista",
+      "pose": "apresentar",
+      "segundos": 2.32
+    },
+    {
+      "ator": "helena",
+      "em": "Isso é programar",
+      "pose": "cara-feliz",
+      "segundos": 1.4
+    },
+    {
+      "ator": "helena",
+      "em": "até na cozinha",
+      "pose": "cara-curiosa",
+      "segundos": 1.14
+    }
+  ],
+  "situacoes": [
+    {
+      "acao": "Quem levanta a cancela?",
+      "ilustracao": "conversa-cap6"
+    },
+    {
+      "acao": "E se ele vier sem chave?",
+      "ilustracao": "conversa-cap7"
+    }
+  ],
+  "dialogos": [
+    {
+      "ator": "dede-inventor",
+      "fala": "Quando o carro chegar na entrada, abre a cancela.",
+      "tomada": "aliado-blocos-fala-8-2c7517628a8d"
+    },
+    {
+      "ator": "julio",
+      "fala": "Então eu vou direto. Nem vou pegar a chave!",
+      "tomada": "aliado-blocos-fala-9-d0a5a1f118a8"
+    },
+    {
+      "ator": "dede-inventor",
+      "fala": "Ah, faltou uma coisa! Só abre se o carro tiver a chave!",
+      "tomada": "aliado-blocos-fala-14-25fe43ca1e9a"
+    },
+    {
+      "ator": "julio",
+      "fala": "De novo sem a chave. Ih, não abriu! Vou buscar a chave.",
+      "tomada": "aliado-blocos-fala-15-3d974b24b0cb"
+    },
+    {
+      "ator": "dede-inventor",
+      "fala": "Aí, pegou! Vai, pai! Olha lá, abriu!",
+      "tomada": "aliado-blocos-fala-16-dacac5ad5871"
+    },
+    {
+      "ator": "julio",
+      "fala": "E se a chave ficasse um pouco mais longe, filho?",
+      "tomada": "aliado-blocos-fala-20-e30b44aeb431"
+    },
+    {
+      "ator": "dede-inventor",
+      "fala": "Pera aí, pai. Vou mudar só a chave de lugar!",
+      "tomada": "aliado-blocos-fala-21-8f12c3ec030e"
+    }
+  ],
+  "som": {
+    "ambiente": "nenhum",
+    "volume": 0.73,
+    "efeitos": [
+      {
+        "em": {
+          "fala": "Lembra que era o Dedé que levantava a cancela de papel? Quando a pista vai pra tela, quem faz isso? E como é que o computador vai saber se pode abrir? É aí que entra a programação. Dá pra começar encaixando blocos de instruções. E você consegue acompanhar, mesmo sem saber programar.",
+          "offset": 2.09,
+          "fim": false
+        },
+        "efeito": "clique",
+        "volume": 0.09
+      },
+      {
+        "em": {
+          "fala": "Abriu! O Dedé mandou abrir quando o carro chegasse. E o carro chegou. A gente sabia que precisava da chave. Mas onde é que isso tá escrito pro computador?",
+          "offset": 0.88,
+          "fim": false
+        },
+        "efeito": "clique",
+        "volume": 0.098
+      },
+      {
+        "em": {
+          "fala": "se o carro tiver",
+          "offset": 0.12,
+          "fim": false
+        },
+        "efeito": "clique",
+        "volume": 0.09
+      },
+      {
+        "em": {
+          "fala": "Aí, pegou! Vai, pai! Olha lá, abriu!",
+          "offset": 2.06,
+          "fim": false
+        },
+        "efeito": "clique",
+        "volume": 0.098
+      },
+      {
+        "em": {
+          "fala": "Pela curva, oito segundos. Buscando a chave e indo pelo túnel, sete. O atalho ganhou por um segundo.",
+          "offset": 4.41,
+          "fim": false
+        },
+        "efeito": "clique",
+        "volume": 0.098
+      }
+    ]
+  }
+}

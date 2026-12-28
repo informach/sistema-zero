@@ -3,6 +3,7 @@
 import { DoorOpen, Monitor, Users } from 'lucide-react'
 import { type ReactNode, useState } from 'react'
 import { devicesPassed } from '../../../lib/live/device-check'
+import { recordingAbsentAfterEnd } from '../../../lib/live/journey'
 import { Botao, Cartao, Figura, Janela, Zappy } from '../../kids'
 import { useDeviceCheck } from '../live-journey'
 import { useLivePreflight } from '../live-preflight'
@@ -141,7 +142,7 @@ function JanelaDoTeste({ onFechar }: { onFechar(): void }) {
 
 function SemTransmissao({ model }: { model: StageModel }) {
   const { onsite, ended, teacherName, recordingState } = model
-  const semGravacao = recordingState === 'failed' || recordingState === 'empty'
+  const semGravacao = recordingAbsentAfterEnd(recordingState)
   const naSala = model.mode === 'onsite'
   return (
     <Quadro
@@ -161,7 +162,7 @@ function SemTransmissao({ model }: { model: StageModel }) {
               : 'Este encontro é presencial. Entre na sala para abrir a aula e o seu projeto.'
             : ended
               ? semGravacao
-                ? 'A gravação deste encontro não ficou pronta.'
+                ? 'Este encontro não tem gravação.'
                 : 'A gravação aparece aqui quando ficar pronta.'
               : 'Entre na sala para ver e ouvir o encontro.'}
       </p>

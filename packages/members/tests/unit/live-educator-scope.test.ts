@@ -78,6 +78,11 @@ describe('educadora com escopo por oficina (Etapa 4, decisão 11)', () => {
     expect(room.role).toBe('teacher')
     const started = await f.live.control(lia, f.session.id, undefined, { kind: 'start' })
     expect(started.occurrence?.state).toBe('live')
+    const occurrenceId = started.occurrence!.id
+    expect((await f.live.authorizeMedia(lia, occurrenceId, randomUUID())).role).toBe('teacher')
+    expect(await rejection(f.live.authorizeMedia(eva, occurrenceId, randomUUID()))).toBeInstanceOf(
+      LiveNotFoundError,
+    )
     expect((await f.live.enrollments(lia, f.cohort.id)).enrollments).toEqual([])
     // Outra educadora não vê nem conduz esta turma.
     expect(await rejection(f.live.enrollments(eva, f.cohort.id))).toBeInstanceOf(LiveNotFoundError)
