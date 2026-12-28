@@ -1205,11 +1205,13 @@
         & .kz-montar__cena {
           inset-block-end: 8rem;
         }
+        /* O aviso de peça na mão ocupa uma linha, sem empurrar Girar e Parar para fora. */
         & .kz-montar__em-baixo {
-          flex-direction: column;
+          display: grid;
+          grid-template-columns: minmax(0, 1fr);
+          justify-items: center;
         }
         & .kz-montar__em-baixo > .kz-botao {
-          flex: none;
           padding-inline: calc(var(--fx-toque) * 0.4);
         }
       }
