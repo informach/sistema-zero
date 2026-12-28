@@ -1,5 +1,5 @@
 import { assinarHref } from '../content/familia-portas'
-import { getFunnel } from '../funnels/registry'
+import { DEFAULT_FUNNEL, getFunnel, getFunnelByKey } from '../funnels/registry'
 import { getEnv } from '../lib/env'
 import { funnelLinkWithAttribution } from '../lib/lead-attribution'
 
@@ -49,7 +49,7 @@ const aliases = new Map([
   ['/quiz', '/'],
   ['/resultado', '/'],
   ['/oferta', '/'],
-  ['/obrigado', '/pro/comunidade-dos-criadores/obrigado'],
+  ['/obrigado', '/entrar#compras'],
   ['/kids/privacidade', '/privacidade'],
   ['/pro/privacidade', '/privacidade'],
   ['/kids/termos', '/termos'],
@@ -101,4 +101,14 @@ export function commercialDestination(url: URL): string | null {
   if (variant === 'tempo-de-tela') return commercialPaths.helena
   if (variant === 'criar-junto') return '/familia#ferramentas'
   return commercialPaths.kids + (old?.[2] === 'comunidade-dos-criadores' ? '#idades' : '#como')
+}
+
+// Somente um pedido já iniciado na sessão identifica uma confirmação.
+// A tela de destino consulta o pagamento para distinguir pendente de aprovado.
+export function existingOrderDestination(
+  lead: { funnel: string | null; paymentId: string | null; paidAt: Date | null } | null,
+) {
+  if (!lead || (!lead.paymentId && !lead.paidAt)) return '/entrar#compras'
+  const funnel = lead.funnel ? getFunnelByKey(lead.funnel) : DEFAULT_FUNNEL
+  return funnel ? funnel.basePath + '/obrigado' : '/entrar#compras'
 }

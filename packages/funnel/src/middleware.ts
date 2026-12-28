@@ -3,11 +3,16 @@ import { clientIp } from './lib/client-ip'
 import { getEnv } from './lib/env'
 import { funnelLinkWithAttribution } from './lib/lead-attribution'
 import { ORIGIN_COOKIE, originCookieFor } from './lib/lead-origin'
+import { getLeadId } from './lib/lead-session'
 import { rateLimit } from './lib/rate-limit'
 import { isRateLimitedGetPath } from './lib/rate-limit-paths'
 import { captureError } from './lib/sentry'
 import { redirectCandidate } from './server/campaign-redirect'
-import { commercialDestination, commercialEnabled } from './server/commercial'
+import {
+  commercialDestination,
+  commercialEnabled,
+  existingOrderDestination,
+} from './server/commercial'
 import { getDeps } from './server/deps'
 import { familySalesDestination } from './server/kids-sales'
 
@@ -122,9 +127,19 @@ export const onRequest = defineMiddleware(async (ctx, next) => {
 
   if ((method === 'GET' || method === 'HEAD') && !ctx.isPrerendered) {
     const commercial = commercialEnabled()
-    const destination = commercial
+    let destination = commercial
       ? commercialDestination(ctx.url)
       : familySalesDestination(ctx.url.pathname)
+    if (commercial && /^\/(checkout|obrigado)\/?$/.test(ctx.url.pathname)) {
+      const id = getLeadId(ctx.request)
+      if (id && /^[a-f0-9]{8}-(?:[a-f0-9]{4}-){3}[a-f0-9]{12}$/i.test(id)) {
+        try {
+          destination = existingOrderDestination(await getDeps().repo.getLead(id))
+        } catch (err) {
+          captureError(err)
+        }
+      }
+    }
     if (destination && getEnv().FAMILY_COMMERCE_ENABLED) {
       const response = new Response(null, {
         status: 302,
