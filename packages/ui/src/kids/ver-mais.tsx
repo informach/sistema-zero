@@ -21,7 +21,7 @@ export function VerMais<C extends ElementType = 'a'>({
       {...resto}
       className={clsx(!noCartao && 'kz-botao kz-botao--branco', 'kz-ver', className)}
     >
-      {noCartao ? null : <Desenho icone={ArrowRight} traco={2.6} />}
+      {noCartao ? null : <Desenho icone={ArrowRight} traco={3} />}
       <span>{children}</span>
       {noCartao ? <Desenho icone={ArrowRight} traco={3} /> : null}
     </Etiqueta>

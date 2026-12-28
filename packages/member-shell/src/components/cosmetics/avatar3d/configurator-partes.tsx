@@ -217,6 +217,7 @@ export function Pecas({
           </span>
           <Abas
             rotulo="Peças de"
+            className="kz-abas--naturais"
             abas={AVATAR_FILTERS.map((f) => ({ id: f.id, nome: f.label }))}
             aberta={editor.filter ?? 'all'}
             onAbrir={editor.chooseFilter}
