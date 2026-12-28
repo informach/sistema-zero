@@ -9,15 +9,7 @@
       "content": {
         "kind": "dialogue",
         "pose": "speaking",
-        "text": "Copie as medidas por partes. Deixe espaço antes de m e confira o zero após a vírgula."
-      }
-    },
-    {
-      "key": "exemplo",
-      "content": {
-        "kind": "dialogue",
-        "pose": "thinking",
-        "text": "Leia o primeiro modelo, “3 m”. Localize a primeira tecla antes de começar. Use Dicas para ver a próxima tecla. Se errar, tente de novo."
+        "text": "Copie as medidas por partes. Deixe espaço antes de m e confira o zero após a vírgula. Comece com “3 m”. Use Dicas para ver a próxima tecla. Se errar, tente de novo."
       }
     },
     {
@@ -218,39 +210,11 @@
   ],
   "sections": [
     {
-      "key": "orientacao",
-      "title": "Escala e medida",
-      "objective": "Alternar letras e números sem perder a unidade.",
-      "intent": "explanation",
-      "blockKeys": ["orientacao"],
-      "workspaceKey": null,
-      "externalTool": null,
-      "pendingMedia": [],
-      "completion": {
-        "version": 1,
-        "blockIds": ["orientacao"]
-      }
-    },
-    {
-      "key": "exemplo",
-      "title": "Veja o exemplo",
-      "objective": "Alternar letras e números sem perder a unidade.",
-      "intent": "explanation",
-      "blockKeys": ["exemplo"],
-      "workspaceKey": null,
-      "externalTool": null,
-      "pendingMedia": [],
-      "completion": {
-        "version": 1,
-        "blockIds": ["exemplo"]
-      }
-    },
-    {
       "key": "faca-voce",
       "title": "Faça você",
       "objective": "Alternar letras e números sem perder a unidade.",
       "intent": "application",
-      "blockKeys": ["faca-voce"],
+      "blockKeys": ["orientacao", "faca-voce"],
       "workspaceKey": null,
       "externalTool": null,
       "pendingMedia": [],

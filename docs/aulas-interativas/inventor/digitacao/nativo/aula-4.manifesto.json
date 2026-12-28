@@ -9,15 +9,7 @@
       "content": {
         "kind": "dialogue",
         "pose": "speaking",
-        "text": "Use Shift só nas letras grandes. Compare a letra O com o zero antes de seguir."
-      }
-    },
-    {
-      "key": "exemplo",
-      "content": {
-        "kind": "dialogue",
-        "pose": "thinking",
-        "text": "Leia o primeiro modelo, “Lote A1”. Localize a primeira tecla antes de começar. Use Dicas para ver a próxima tecla. Se errar, tente de novo."
+        "text": "Use Shift só nas letras grandes. Compare a letra O com o zero antes de seguir. Comece com “Lote A1”. Use Dicas para ver a próxima tecla. Se errar, tente de novo."
       }
     },
     {
@@ -218,39 +210,11 @@
   ],
   "sections": [
     {
-      "key": "orientacao",
-      "title": "Nome da amostra",
-      "objective": "Distinguir maiúsculas e dígitos nos códigos.",
-      "intent": "explanation",
-      "blockKeys": ["orientacao"],
-      "workspaceKey": null,
-      "externalTool": null,
-      "pendingMedia": [],
-      "completion": {
-        "version": 1,
-        "blockIds": ["orientacao"]
-      }
-    },
-    {
-      "key": "exemplo",
-      "title": "Veja o exemplo",
-      "objective": "Distinguir maiúsculas e dígitos nos códigos.",
-      "intent": "explanation",
-      "blockKeys": ["exemplo"],
-      "workspaceKey": null,
-      "externalTool": null,
-      "pendingMedia": [],
-      "completion": {
-        "version": 1,
-        "blockIds": ["exemplo"]
-      }
-    },
-    {
       "key": "faca-voce",
       "title": "Faça você",
       "objective": "Distinguir maiúsculas e dígitos nos códigos.",
       "intent": "application",
-      "blockKeys": ["faca-voce"],
+      "blockKeys": ["orientacao", "faca-voce"],
       "workspaceKey": null,
       "externalTool": null,
       "pendingMedia": [],

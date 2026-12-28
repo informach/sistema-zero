@@ -9,15 +9,7 @@
       "content": {
         "kind": "dialogue",
         "pose": "speaking",
-        "text": "Leia o código em dois grupos. Confira a diferença entre a letra O e o zero e preserve os zeros iniciais."
-      }
-    },
-    {
-      "key": "exemplo",
-      "content": {
-        "kind": "dialogue",
-        "pose": "thinking",
-        "text": "Leia o primeiro modelo, “OS 04”. Localize a primeira tecla antes de começar. Use Dicas para ver a próxima tecla. Se errar, tente de novo."
+        "text": "Leia o código em dois grupos. Confira a diferença entre a letra O e o zero e preserve os zeros iniciais. Comece com “OS 04”. Use Dicas para ver a próxima tecla. Se errar, tente de novo."
       }
     },
     {
@@ -218,39 +210,11 @@
   ],
   "sections": [
     {
-      "key": "orientacao",
-      "title": "Ficha do pedido",
-      "objective": "Alternar letras e números em um identificador.",
-      "intent": "explanation",
-      "blockKeys": ["orientacao"],
-      "workspaceKey": null,
-      "externalTool": null,
-      "pendingMedia": [],
-      "completion": {
-        "version": 1,
-        "blockIds": ["orientacao"]
-      }
-    },
-    {
-      "key": "exemplo",
-      "title": "Veja o exemplo",
-      "objective": "Alternar letras e números em um identificador.",
-      "intent": "explanation",
-      "blockKeys": ["exemplo"],
-      "workspaceKey": null,
-      "externalTool": null,
-      "pendingMedia": [],
-      "completion": {
-        "version": 1,
-        "blockIds": ["exemplo"]
-      }
-    },
-    {
       "key": "faca-voce",
       "title": "Faça você",
       "objective": "Alternar letras e números em um identificador.",
       "intent": "application",
-      "blockKeys": ["faca-voce"],
+      "blockKeys": ["orientacao", "faca-voce"],
       "workspaceKey": null,
       "externalTool": null,
       "pendingMedia": [],

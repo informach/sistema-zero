@@ -9,15 +9,7 @@
       "content": {
         "kind": "dialogue",
         "pose": "speaking",
-        "text": "Visualize o nome por grupos. Use Shift apenas na inicial e o polegar na barra de espaço."
-      }
-    },
-    {
-      "key": "exemplo",
-      "content": {
-        "kind": "dialogue",
-        "pose": "thinking",
-        "text": "Leia o primeiro modelo, “Pedidos”. Localize a primeira tecla antes de começar. Use Dicas para ver a próxima tecla. Se errar, tente de novo."
+        "text": "Visualize o nome por grupos. Use Shift apenas na inicial e o polegar na barra de espaço. Comece com “Pedidos”. Use Dicas para ver a próxima tecla. Se errar, tente de novo."
       }
     },
     {
@@ -218,39 +210,11 @@
   ],
   "sections": [
     {
-      "key": "orientacao",
-      "title": "Pastas de trabalho",
-      "objective": "Manter espaços e iniciais em títulos de arquivos.",
-      "intent": "explanation",
-      "blockKeys": ["orientacao"],
-      "workspaceKey": null,
-      "externalTool": null,
-      "pendingMedia": [],
-      "completion": {
-        "version": 1,
-        "blockIds": ["orientacao"]
-      }
-    },
-    {
-      "key": "exemplo",
-      "title": "Veja o exemplo",
-      "objective": "Manter espaços e iniciais em títulos de arquivos.",
-      "intent": "explanation",
-      "blockKeys": ["exemplo"],
-      "workspaceKey": null,
-      "externalTool": null,
-      "pendingMedia": [],
-      "completion": {
-        "version": 1,
-        "blockIds": ["exemplo"]
-      }
-    },
-    {
       "key": "faca-voce",
       "title": "Faça você",
       "objective": "Manter espaços e iniciais em títulos de arquivos.",
       "intent": "application",
-      "blockKeys": ["faca-voce"],
+      "blockKeys": ["orientacao", "faca-voce"],
       "workspaceKey": null,
       "externalTool": null,
       "pendingMedia": [],

@@ -9,15 +9,7 @@
       "content": {
         "kind": "dialogue",
         "pose": "speaking",
-        "text": "Depois do número da hora digite h sem espaço. Confira o acento em às."
-      }
-    },
-    {
-      "key": "exemplo",
-      "content": {
-        "kind": "dialogue",
-        "pose": "thinking",
-        "text": "Leia o primeiro modelo, “Hoje às 9h.”. Localize a primeira tecla antes de começar. Use Dicas para ver a próxima tecla. Se errar, tente de novo."
+        "text": "Depois do número da hora digite h sem espaço. Confira o acento em às. Comece com “Hoje às 9h.”. Use Dicas para ver a próxima tecla. Se errar, tente de novo."
       }
     },
     {
@@ -212,39 +204,11 @@
   ],
   "sections": [
     {
-      "key": "orientacao",
-      "title": "Hora da venda",
-      "objective": "Registrar horário e quantidade com pontuação.",
-      "intent": "explanation",
-      "blockKeys": ["orientacao"],
-      "workspaceKey": null,
-      "externalTool": null,
-      "pendingMedia": [],
-      "completion": {
-        "version": 1,
-        "blockIds": ["orientacao"]
-      }
-    },
-    {
-      "key": "exemplo",
-      "title": "Veja o exemplo",
-      "objective": "Registrar horário e quantidade com pontuação.",
-      "intent": "explanation",
-      "blockKeys": ["exemplo"],
-      "workspaceKey": null,
-      "externalTool": null,
-      "pendingMedia": [],
-      "completion": {
-        "version": 1,
-        "blockIds": ["exemplo"]
-      }
-    },
-    {
       "key": "faca-voce",
       "title": "Faça você",
       "objective": "Registrar horário e quantidade com pontuação.",
       "intent": "application",
-      "blockKeys": ["faca-voce"],
+      "blockKeys": ["orientacao", "faca-voce"],
       "workspaceKey": null,
       "externalTool": null,
       "pendingMedia": [],

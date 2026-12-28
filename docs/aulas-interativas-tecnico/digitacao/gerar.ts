@@ -55,65 +55,57 @@ function aula(f: Faixa, courseSlug: string, p: Aula, nivel: number, n: number) {
     rever: p.dica,
     interaction,
   }))
-  const secao = (key: string, title: string, intent: string) => ({
-    key,
-    title,
-    objective: p.objetivo,
-    intent,
-    blockKeys: [key],
-    workspaceKey: null,
-    externalTool: null,
-    pendingMedia: [],
-    completion: { version: 1, blockIds: [key] },
-  })
+  const exemplo =
+    f === 'faisca' ? `Vamos começar com ${modelo}.` : `Comece com “${modelo}”. ${ajuda}`
+  // A orientação e o caderno apoiam a prática. Só as três rodadas são critérios de conclusão.
+  const blocks = [
+    {
+      key: 'orientacao',
+      content: { kind: 'dialogue', pose: 'speaking', text: `${p.dica} ${exemplo}` },
+    },
+    ...(n === 1
+      ? [
+          {
+            key: 'caderno',
+            content: {
+              kind: 'materials',
+              title: 'Passo a passo do projeto · Digitação',
+              bookPreview: true,
+              items: [],
+            },
+          },
+        ]
+      : []),
+    {
+      key: 'faca-voce',
+      content: {
+        kind: 'interactive',
+        title: titulo,
+        instructions: instrucao(f),
+        hints: [],
+        required: true,
+        activity: { type: 'faisca-game', momentos },
+      },
+    },
+  ]
   return {
     version: 5,
     courseSlug,
     lessonSlug: `${courseSlug}-aula-${n}`,
     title: p.titulo,
-    blocks: [
-      { key: 'orientacao', content: { kind: 'dialogue', pose: 'speaking', text: p.dica } },
-      {
-        key: 'exemplo',
-        content: {
-          kind: 'dialogue',
-          pose: 'thinking',
-          text:
-            f === 'faisca'
-              ? `Vamos começar com ${modelo}. Toque devagar. Eu espero você!`
-              : `Leia o primeiro modelo, “${modelo}”. Localize a primeira tecla antes de começar. ${ajuda}`,
-        },
-      },
-      ...(n === 1
-        ? [
-            {
-              key: 'caderno',
-              content: {
-                kind: 'materials',
-                title: 'Passo a passo do projeto · Digitação',
-                bookPreview: true,
-                items: [],
-              },
-            },
-          ]
-        : []),
+    blocks,
+    sections: [
       {
         key: 'faca-voce',
-        content: {
-          kind: 'interactive',
-          title: titulo,
-          instructions: instrucao(f),
-          hints: [],
-          required: true,
-          activity: { type: 'faisca-game', momentos },
-        },
+        title: titulo,
+        objective: p.objetivo,
+        intent: 'application',
+        blockKeys: blocks.map((b) => b.key),
+        workspaceKey: null,
+        externalTool: null,
+        pendingMedia: [],
+        completion: { version: 1, blockIds: ['faca-voce'] },
       },
-    ],
-    sections: [
-      secao('orientacao', p.titulo, 'explanation'),
-      secao('exemplo', 'Veja o exemplo', 'explanation'),
-      ...(n === 1 ? [secao('caderno', 'Guia de prática', 'material')] : []),
-      secao('faca-voce', titulo, 'application'),
     ],
   }
 }

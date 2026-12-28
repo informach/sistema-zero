@@ -9,15 +9,7 @@
       "content": {
         "kind": "dialogue",
         "pose": "speaking",
-        "text": "Sinta as marquinhas em F e J com os indicadores. Volte a elas depois de tocar nas letras."
-      }
-    },
-    {
-      "key": "exemplo",
-      "content": {
-        "kind": "dialogue",
-        "pose": "thinking",
-        "text": "Leia o primeiro modelo, “asa”. Localize a primeira tecla antes de começar. Você pode usar o teclado físico ou o da tela."
+        "text": "Sinta as marquinhas em F e J com os indicadores. Volte a elas depois de tocar nas letras. Comece com “asa”. Você pode usar o teclado físico ou o da tela."
       }
     },
     {
@@ -227,53 +219,11 @@
   ],
   "sections": [
     {
-      "key": "orientacao",
-      "title": "Perto de F e J",
-      "objective": "Localizar as letras da fileira do meio.",
-      "intent": "explanation",
-      "blockKeys": ["orientacao"],
-      "workspaceKey": null,
-      "externalTool": null,
-      "pendingMedia": [],
-      "completion": {
-        "version": 1,
-        "blockIds": ["orientacao"]
-      }
-    },
-    {
-      "key": "exemplo",
-      "title": "Veja o exemplo",
-      "objective": "Localizar as letras da fileira do meio.",
-      "intent": "explanation",
-      "blockKeys": ["exemplo"],
-      "workspaceKey": null,
-      "externalTool": null,
-      "pendingMedia": [],
-      "completion": {
-        "version": 1,
-        "blockIds": ["exemplo"]
-      }
-    },
-    {
-      "key": "caderno",
-      "title": "Guia de prática",
-      "objective": "Localizar as letras da fileira do meio.",
-      "intent": "material",
-      "blockKeys": ["caderno"],
-      "workspaceKey": null,
-      "externalTool": null,
-      "pendingMedia": [],
-      "completion": {
-        "version": 1,
-        "blockIds": ["caderno"]
-      }
-    },
-    {
       "key": "faca-voce",
       "title": "Faça você",
       "objective": "Localizar as letras da fileira do meio.",
       "intent": "application",
-      "blockKeys": ["faca-voce"],
+      "blockKeys": ["orientacao", "caderno", "faca-voce"],
       "workspaceKey": null,
       "externalTool": null,
       "pendingMedia": [],

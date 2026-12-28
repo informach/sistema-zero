@@ -1,6 +1,7 @@
 import { expect, test } from 'bun:test'
 import { readFileSync } from 'node:fs'
 import { join } from 'node:path'
+import { createFaiscaGameState } from '../../../packages/core/src/activity-games'
 import {
   ActivityPublicationContentSchema,
   relatedLearnerLibraries,
@@ -9,8 +10,18 @@ import {
   materializeActivityManifestContent,
   parseActivityManifestJson,
 } from '../../../packages/core/src/activity-manifests'
-import { isLearningManifest } from '../../../packages/core/src/learning'
-import { isFaiscaGameActivityCompleta } from '../../../packages/core/src/learning/faisca-game-server'
+import {
+  FAISCA_GAME_ANSWER_MOMENTO,
+  faiscaGameAnswerKey,
+  isLearningManifest,
+  type LearningAnswers,
+  validateLessonSections,
+} from '../../../packages/core/src/learning'
+import {
+  evaluateLearningNoServidor,
+  isFaiscaGameActivityCompleta,
+} from '../../../packages/core/src/learning/faisca-game-server'
+import { sectionCompletionIssues } from '../../../packages/core/src/learning/section-progression'
 import { lerTrilha, planoDaTrilha } from '../../../scripts/cursos/lib/trilha-por-faixa'
 import { AULAS_DA_FAIXA, FAIXAS } from '../computador/bibliotecas'
 import { reproduzir, simConfig, simLogica, simSolution } from '../computador/nucleo'
@@ -53,9 +64,42 @@ for (const f of FAIXAS)
     expect(curso.lessonFiles).toHaveLength(9)
     for (const [i, arquivo] of curso.lessonFiles.entries()) {
       const m = json(`digitacao/nativo/${arquivo}`)
-      expect(isLearningManifest(m)).toBe(true)
+      if (!isLearningManifest(m)) throw Error(arquivo)
       expect(m.courseSlug).toBe(curso.courseSlug)
-      const atividade = m.blocks.at(-1).content.activity
+      const sections = m.sections.map((s) => ({
+        ...s,
+        id: s.key,
+        blockIds: s.blockKeys,
+        workspaceBlockId: s.workspaceKey,
+      }))
+      const blocks = m.blocks.map((b) => {
+        if (!('content' in b)) throw Error(arquivo)
+        return { id: b.key, kind: b.content.kind, content: b.content }
+      })
+      expect(validateLessonSections(sections, blocks)).toBeNull()
+      expect(sectionCompletionIssues(sections, blocks)).toEqual([])
+      const bloco = blocks.find((b) => b.id === 'faca-voce')?.content
+      if (bloco?.kind !== 'interactive' || bloco.activity.type !== 'faisca-game')
+        throw Error(arquivo)
+      expect(sections.flatMap((s) => s.completion?.blockIds)).toEqual(['faca-voce'])
+      const atividade = bloco.activity
+      const answers: LearningAnswers = {}
+      for (const [
+        r,
+        {
+          interaction: { config, solution },
+        },
+      ] of atividade.momentos.entries()) {
+        if (config.mechanic !== 'simulador' || solution.mechanic !== 'simulador')
+          throw Error(arquivo)
+        const vazio = createFaiscaGameState(config)
+        answers[FAISCA_GAME_ANSWER_MOMENTO] = r
+        answers[faiscaGameAnswerKey(r)] = JSON.stringify({
+          ...vazio,
+          play: { ...vazio.play, steps: solution.example },
+        })
+        expect(evaluateLearningNoServidor(bloco, answers).passed).toBe(r === 2)
+      }
       expect(isFaiscaGameActivityCompleta(atividade)).toBe(true)
       expect(atividade.momentos).toHaveLength(3)
       for (const [r, momento] of atividade.momentos.entries())

@@ -9,15 +9,7 @@
       "content": {
         "kind": "dialogue",
         "pose": "speaking",
-        "text": "Use ponto para separar milhares e vírgula para centavos. Revise da direita para a esquerda."
-      }
-    },
-    {
-      "key": "exemplo",
-      "content": {
-        "kind": "dialogue",
-        "pose": "thinking",
-        "text": "Leia o primeiro modelo, “R$ 1.200,00”. Localize a primeira tecla antes de começar. Use Dicas para ver a próxima tecla. Se errar, tente de novo."
+        "text": "Use ponto para separar milhares e vírgula para centavos. Revise da direita para a esquerda. Comece com “R$ 1.200,00”. Use Dicas para ver a próxima tecla. Se errar, tente de novo."
       }
     },
     {
@@ -218,39 +210,11 @@
   ],
   "sections": [
     {
-      "key": "orientacao",
-      "title": "Balanço de caixa",
-      "objective": "Distinguir milhares e centavos no padrão brasileiro.",
-      "intent": "explanation",
-      "blockKeys": ["orientacao"],
-      "workspaceKey": null,
-      "externalTool": null,
-      "pendingMedia": [],
-      "completion": {
-        "version": 1,
-        "blockIds": ["orientacao"]
-      }
-    },
-    {
-      "key": "exemplo",
-      "title": "Veja o exemplo",
-      "objective": "Distinguir milhares e centavos no padrão brasileiro.",
-      "intent": "explanation",
-      "blockKeys": ["exemplo"],
-      "workspaceKey": null,
-      "externalTool": null,
-      "pendingMedia": [],
-      "completion": {
-        "version": 1,
-        "blockIds": ["exemplo"]
-      }
-    },
-    {
       "key": "faca-voce",
       "title": "Faça você",
       "objective": "Distinguir milhares e centavos no padrão brasileiro.",
       "intent": "application",
-      "blockKeys": ["faca-voce"],
+      "blockKeys": ["orientacao", "faca-voce"],
       "workspaceKey": null,
       "externalTool": null,
       "pendingMedia": [],

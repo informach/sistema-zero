@@ -9,15 +9,7 @@
       "content": {
         "kind": "dialogue",
         "pose": "speaking",
-        "text": "Olhe a forma da letra. Toque na igual."
-      }
-    },
-    {
-      "key": "exemplo",
-      "content": {
-        "kind": "dialogue",
-        "pose": "thinking",
-        "text": "Vamos começar com A. Toque devagar. Eu espero você!"
+        "text": "Olhe a forma da letra. Toque na igual. Vamos começar com A."
       }
     },
     {
@@ -221,53 +213,11 @@
   ],
   "sections": [
     {
-      "key": "orientacao",
-      "title": "Ache a vogal",
-      "objective": "Reconhecer a vogal mostrada.",
-      "intent": "explanation",
-      "blockKeys": ["orientacao"],
-      "workspaceKey": null,
-      "externalTool": null,
-      "pendingMedia": [],
-      "completion": {
-        "version": 1,
-        "blockIds": ["orientacao"]
-      }
-    },
-    {
-      "key": "exemplo",
-      "title": "Veja o exemplo",
-      "objective": "Reconhecer a vogal mostrada.",
-      "intent": "explanation",
-      "blockKeys": ["exemplo"],
-      "workspaceKey": null,
-      "externalTool": null,
-      "pendingMedia": [],
-      "completion": {
-        "version": 1,
-        "blockIds": ["exemplo"]
-      }
-    },
-    {
-      "key": "caderno",
-      "title": "Guia de prática",
-      "objective": "Reconhecer a vogal mostrada.",
-      "intent": "material",
-      "blockKeys": ["caderno"],
-      "workspaceKey": null,
-      "externalTool": null,
-      "pendingMedia": [],
-      "completion": {
-        "version": 1,
-        "blockIds": ["caderno"]
-      }
-    },
-    {
       "key": "faca-voce",
       "title": "Faça você",
       "objective": "Reconhecer a vogal mostrada.",
       "intent": "application",
-      "blockKeys": ["faca-voce"],
+      "blockKeys": ["orientacao", "caderno", "faca-voce"],
       "workspaceKey": null,
       "externalTool": null,
       "pendingMedia": [],

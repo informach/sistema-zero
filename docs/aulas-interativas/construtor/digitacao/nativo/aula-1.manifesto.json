@@ -9,15 +9,7 @@
       "content": {
         "kind": "dialogue",
         "pose": "speaking",
-        "text": "Apoie os indicadores nas marquinhas de F e J. Mova um dedo por vez e volte à base."
-      }
-    },
-    {
-      "key": "exemplo",
-      "content": {
-        "kind": "dialogue",
-        "pose": "thinking",
-        "text": "Leia o primeiro modelo, “flor”. Localize a primeira tecla antes de começar. Você pode usar o teclado físico ou o da tela."
+        "text": "Apoie os indicadores nas marquinhas de F e J. Mova um dedo por vez e volte à base. Comece com “flor”. Você pode usar o teclado físico ou o da tela."
       }
     },
     {
@@ -227,53 +219,11 @@
   ],
   "sections": [
     {
-      "key": "orientacao",
-      "title": "Mãos na base",
-      "objective": "Alternar as mãos a partir das teclas F e J.",
-      "intent": "explanation",
-      "blockKeys": ["orientacao"],
-      "workspaceKey": null,
-      "externalTool": null,
-      "pendingMedia": [],
-      "completion": {
-        "version": 1,
-        "blockIds": ["orientacao"]
-      }
-    },
-    {
-      "key": "exemplo",
-      "title": "Veja o exemplo",
-      "objective": "Alternar as mãos a partir das teclas F e J.",
-      "intent": "explanation",
-      "blockKeys": ["exemplo"],
-      "workspaceKey": null,
-      "externalTool": null,
-      "pendingMedia": [],
-      "completion": {
-        "version": 1,
-        "blockIds": ["exemplo"]
-      }
-    },
-    {
-      "key": "caderno",
-      "title": "Guia de prática",
-      "objective": "Alternar as mãos a partir das teclas F e J.",
-      "intent": "material",
-      "blockKeys": ["caderno"],
-      "workspaceKey": null,
-      "externalTool": null,
-      "pendingMedia": [],
-      "completion": {
-        "version": 1,
-        "blockIds": ["caderno"]
-      }
-    },
-    {
       "key": "faca-voce",
       "title": "Faça você",
       "objective": "Alternar as mãos a partir das teclas F e J.",
       "intent": "application",
-      "blockKeys": ["faca-voce"],
+      "blockKeys": ["orientacao", "caderno", "faca-voce"],
       "workspaceKey": null,
       "externalTool": null,
       "pendingMedia": [],

@@ -9,15 +9,7 @@
       "content": {
         "kind": "dialogue",
         "pose": "speaking",
-        "text": "Localize F e J pelo toque. Mantenha os punhos alinhados com o antebraço e volte à base entre palavras."
-      }
-    },
-    {
-      "key": "exemplo",
-      "content": {
-        "kind": "dialogue",
-        "pose": "thinking",
-        "text": "Leia o primeiro modelo, “sala”. Localize a primeira tecla antes de começar. Você pode usar o teclado físico ou o da tela."
+        "text": "Localize F e J pelo toque. Mantenha os punhos alinhados com o antebraço e volte à base entre palavras. Comece com “sala”. Você pode usar o teclado físico ou o da tela."
       }
     },
     {
@@ -227,53 +219,11 @@
   ],
   "sections": [
     {
-      "key": "orientacao",
-      "title": "Referência tátil",
-      "objective": "Digitar nomes sem perder a posição das mãos.",
-      "intent": "explanation",
-      "blockKeys": ["orientacao"],
-      "workspaceKey": null,
-      "externalTool": null,
-      "pendingMedia": [],
-      "completion": {
-        "version": 1,
-        "blockIds": ["orientacao"]
-      }
-    },
-    {
-      "key": "exemplo",
-      "title": "Veja o exemplo",
-      "objective": "Digitar nomes sem perder a posição das mãos.",
-      "intent": "explanation",
-      "blockKeys": ["exemplo"],
-      "workspaceKey": null,
-      "externalTool": null,
-      "pendingMedia": [],
-      "completion": {
-        "version": 1,
-        "blockIds": ["exemplo"]
-      }
-    },
-    {
-      "key": "caderno",
-      "title": "Guia de prática",
-      "objective": "Digitar nomes sem perder a posição das mãos.",
-      "intent": "material",
-      "blockKeys": ["caderno"],
-      "workspaceKey": null,
-      "externalTool": null,
-      "pendingMedia": [],
-      "completion": {
-        "version": 1,
-        "blockIds": ["caderno"]
-      }
-    },
-    {
       "key": "faca-voce",
       "title": "Faça você",
       "objective": "Digitar nomes sem perder a posição das mãos.",
       "intent": "application",
-      "blockKeys": ["faca-voce"],
+      "blockKeys": ["orientacao", "caderno", "faca-voce"],
       "workspaceKey": null,
       "externalTool": null,
       "pendingMedia": [],

@@ -9,15 +9,7 @@
       "content": {
         "kind": "dialogue",
         "pose": "speaking",
-        "text": "Parta das referências em F e J. Antecipe o próximo grupo de letras sem apoiar o peso nas mãos."
-      }
-    },
-    {
-      "key": "exemplo",
-      "content": {
-        "kind": "dialogue",
-        "pose": "thinking",
-        "text": "Leia o primeiro modelo, “palco”. Localize a primeira tecla antes de começar. Você pode usar o teclado físico ou o da tela."
+        "text": "Parta das referências em F e J. Antecipe o próximo grupo de letras sem apoiar o peso nas mãos. Comece com “palco”. Você pode usar o teclado físico ou o da tela."
       }
     },
     {
@@ -227,53 +219,11 @@
   ],
   "sections": [
     {
-      "key": "orientacao",
-      "title": "Ritmo de trabalho",
-      "objective": "Manter a posição das mãos entre palavras longas.",
-      "intent": "explanation",
-      "blockKeys": ["orientacao"],
-      "workspaceKey": null,
-      "externalTool": null,
-      "pendingMedia": [],
-      "completion": {
-        "version": 1,
-        "blockIds": ["orientacao"]
-      }
-    },
-    {
-      "key": "exemplo",
-      "title": "Veja o exemplo",
-      "objective": "Manter a posição das mãos entre palavras longas.",
-      "intent": "explanation",
-      "blockKeys": ["exemplo"],
-      "workspaceKey": null,
-      "externalTool": null,
-      "pendingMedia": [],
-      "completion": {
-        "version": 1,
-        "blockIds": ["exemplo"]
-      }
-    },
-    {
-      "key": "caderno",
-      "title": "Guia de prática",
-      "objective": "Manter a posição das mãos entre palavras longas.",
-      "intent": "material",
-      "blockKeys": ["caderno"],
-      "workspaceKey": null,
-      "externalTool": null,
-      "pendingMedia": [],
-      "completion": {
-        "version": 1,
-        "blockIds": ["caderno"]
-      }
-    },
-    {
       "key": "faca-voce",
       "title": "Faça você",
       "objective": "Manter a posição das mãos entre palavras longas.",
       "intent": "application",
-      "blockKeys": ["faca-voce"],
+      "blockKeys": ["orientacao", "caderno", "faca-voce"],
       "workspaceKey": null,
       "externalTool": null,
       "pendingMedia": [],
