@@ -1,0 +1,337 @@
+.oc-abrir,
+.oc-janela button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 8px 13px;
+  border-radius: 14px;
+  border: 2px solid #b7d2eb;
+  background: #fff;
+  box-shadow: 0 2px 0 #c3d9e9;
+  color: #173967;
+  line-height: 1.28;
+  font-weight: 800;
+  font-size: 1rem;
+  cursor: pointer;
+}
+.oc-abrir {
+  display: flex;
+  margin: 6px auto 12px;
+  background: #eef5ff;
+  text-align: left;
+}
+.oc-abrir small {
+  font-size: 0.8rem;
+  color: #385773;
+}
+.oc-abrir svg,
+.oc-janela svg:not([viewBox^="0 0 3"]) {
+  flex: none;
+  width: 21px;
+  height: 21px;
+}
+.oc-abrir:hover,
+.oc-janela button:hover:not(:disabled) {
+  border-color: #067972;
+}
+.oc-abrir:focus-visible,
+.oc-janela :focus-visible {
+  outline: 3px solid #bd5200;
+  outline-offset: 2px;
+}
+.oc-janela {
+  position: fixed;
+  inset: 0;
+  margin: auto;
+  padding: 0;
+  color: #17355b;
+  background: #fff;
+  border: 0;
+  border-radius: 24px;
+  width: min(590px, calc(100vw - 20px));
+  max-height: 90dvh;
+  overscroll-behavior: contain;
+  box-shadow: 0 16px 64px #06245045;
+  line-height: 1.45;
+  font-family: inherit;
+}
+.oc-janela::backdrop {
+  background: #091f44a8;
+}
+.oc-janela header {
+  display: flex;
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  justify-content: space-between;
+  align-items: center;
+  padding: 12px 18px;
+  gap: 10px;
+  background: #153b6d;
+  color: white;
+}
+.oc-janela h3 {
+  margin: 0;
+  font-size: 1.22rem;
+  line-height: 1.22;
+  font-weight: 900;
+  color: inherit;
+}
+.oc-janela header button {
+  width: 44px;
+  flex: none;
+  box-shadow: none;
+}
+.oc-conteudo {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 16px;
+  padding: 20px;
+  font-size: 1rem;
+  font-weight: 600;
+  line-height: 1.45;
+}
+.oc-conteudo p {
+  margin: 0;
+}
+.oc-conteudo > button:not(.oc-aviso),
+.oc-janela button[aria-pressed="true"] {
+  background: #1554aa;
+  color: white;
+  box-shadow: 0 2px 0 #123c74;
+  border-color: #1554aa;
+}
+.oc-janela button:disabled:not(.oc-colunas button) {
+  opacity: 0.55;
+  cursor: default;
+  box-shadow: none;
+}
+.oc-janela .oc-aviso {
+  display: grid;
+  text-align: left;
+  justify-content: stretch;
+  gap: 4px;
+  font-weight: 600;
+}
+.oc-janela .oc-aviso small {
+  font-size: 0.92rem;
+}
+.oc-janela fieldset {
+  min-width: 0;
+  padding: 0;
+  border: none;
+  margin: 0;
+}
+.oc-janela legend {
+  font-weight: 850;
+  margin-bottom: 8px;
+}
+.oc-opcoes,
+.oc-feedback,
+.oc-passo {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 9px;
+}
+.oc-janela .oc-feedback {
+  flex-wrap: nowrap;
+  align-items: flex-start;
+  border-radius: 14px;
+  padding: 12px;
+  color: #743805;
+  background: #fff1cf;
+  font-weight: 750;
+}
+.oc-janela .oc-feedback[data-ok="true"] {
+  background: #d8f8ed;
+  color: #085549;
+}
+.oc-quadro {
+  background: #eef6fd;
+  border-radius: 18px;
+  padding: 16px;
+  display: grid;
+  gap: 12px;
+  grid-template-columns: minmax(0, 1fr);
+}
+.oc-quadro > svg,
+.oc-conteudo > svg {
+  display: block;
+  margin: auto;
+  width: 100%;
+  max-width: 400px;
+}
+.oc-passo strong {
+  flex: 1;
+  min-width: 80px;
+}
+.oc-passo output {
+  font-weight: 900;
+  text-align: center;
+  min-width: 36px;
+  font-variant-numeric: tabular-nums;
+}
+.oc-passo button {
+  font-size: 1.25rem;
+  width: 44px;
+  padding: 6px;
+}
+.oc-grade {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 5px;
+  width: fit-content;
+  margin: auto;
+}
+.oc-grade span,
+.oc-grade button {
+  width: 46px;
+  height: 46px;
+  display: grid;
+  place-items: center;
+  background: #dbeafa;
+  color: #194a81;
+  border-radius: 10px;
+}
+.oc-grade [data-ativo="true"] {
+  background: #0e756c;
+  color: white;
+}
+.oc-codigo {
+  font-family: monospace;
+  font-size: 1.5rem;
+  line-height: 2;
+  font-weight: 800;
+}
+.oc-janela input {
+  color: #122c56;
+  font-weight: 850;
+  border: 2px solid #aac6de;
+  background: #fff;
+  border-radius: 10px;
+  text-align: center;
+  padding: 4px;
+  min-height: 44px;
+  width: 7em;
+  max-width: 100%;
+}
+.oc-tabela {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 4px;
+  align-items: center;
+  text-align: center;
+}
+.oc-tabela input {
+  min-width: 0;
+  width: 100%;
+  padding: 0;
+}
+.oc-tabela input[data-atual="true"] {
+  border-color: #1a57b7;
+  background: #fff4c8;
+}
+.oc-colunas {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 6px;
+  text-align: center;
+}
+.oc-colunas > div,
+.oc-colunas button {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 3px;
+  padding: 8px 1px;
+  font-size: 0.94rem;
+  min-height: 160px;
+}
+.oc-colunas button:disabled {
+  cursor: default;
+  box-shadow: none;
+}
+.oc-colunas i {
+  background: #2474d0;
+  width: 60%;
+  height: 21px;
+  border-radius: 4px;
+}
+.oc-colunas > :nth-child(2) i {
+  background: #008775;
+}
+.oc-colunas > :nth-child(3) i {
+  background: #e47b1d;
+}
+.oc-placar {
+  display: grid;
+  gap: 4px;
+  font-size: 0.95rem;
+  font-weight: 800;
+}
+.oc-placar span {
+  display: grid;
+  align-items: center;
+  grid-template-columns: 20px 1fr 22px 48px;
+  gap: 5px;
+  background: #daf7eb;
+  color: #125545;
+  padding: 6px;
+  border-radius: 10px;
+}
+.oc-placar span:first-child {
+  background: #fff0dc;
+  color: #8c3900;
+}
+.oc-placar svg {
+  width: 20px;
+  height: 20px;
+}
+@media (max-width: 480px) {
+  .oc-conteudo,
+  .oc-quadro {
+    padding: 10px;
+    gap: 12px;
+  }
+  .oc-opcoes {
+    gap: 6px;
+  }
+  .oc-janela header {
+    padding: 10px;
+  }
+  .oc-tabela,
+  .oc-colunas button {
+    font-size: 0.85rem;
+  }
+  .oc-abrir {
+    padding: 8px;
+    font-size: 0.95rem;
+  }
+}
+.oc-calendario {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 4px;
+  text-align: center;
+}
+.oc-calendario span {
+  background: white;
+  border-radius: 8px;
+  padding: 6px 0;
+  font-weight: 800;
+}
+.oc-calendario [data-prazo="true"] {
+  background: #ffcd68;
+}
+.oc-janela table {
+  width: 100%;
+  text-align: left;
+  font-variant-numeric: tabular-nums;
+}
+.oc-janela td {
+  text-align: right;
+}

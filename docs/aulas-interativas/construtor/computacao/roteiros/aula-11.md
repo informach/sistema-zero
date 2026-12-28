@@ -30,4 +30,4 @@ computacao-construtor-a11-p02
 
 ## Para observar
 
-Verifiquem se o mural expõe alguém. Em dupla, representem uma licença em linguagem simples e criem uma linha de crédito.
+Teste quais campos podem aparecer no mural. Escolha um som permitido e confira a linha de autoria no painel.

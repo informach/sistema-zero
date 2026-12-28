@@ -55,10 +55,10 @@ Duração estimada: 68 s (pela fala, com as pausas) · Elenco: Helena, Dedé cri
 | 5 | “Não dão: doze vezes doze são só cento e quarenta e quatro.” | detalhe | O 12 da frente volta a ter os zeros e vira 1.200; embaixo dele, o 1 vira 100. | só a voz da Helena | o 24 | explicar o engano |
 | 6 | “As outras vinte e quatro enchem mais duas.” | detalhe | 100 e 2 se juntam: 102, em três casas. | só a voz da Helena | garrafinhas | contar junto |
 | 7 | “O zero guarda a casa das dezenas.” | comparacao | Lado a lado, com as casas alinhadas: 102, com o zero aceso, e 12, sem a casa das centenas. | Helena `apresentar` (satisfeita); Dedé `surpresa` | os dois números | nomear a ideia |
-| 8 | “Explique em voz alta para o Dedé o que o zero faz no cento e dois.” | medio | A cena parada no 102, com o zero aceso. **pausa de 3 s** | Helena `escuta` (atencao); Dedé `repouso` | tudo | passar a vez |
+| 8 | “Pense em como explicar para o Dedé o que o zero faz no cento e dois.” | medio | A cena parada no 102, com o zero aceso. **pausa de 3 s** | Helena `escuta` (atencao); Dedé `repouso` | tudo | passar a vez |
 
 **Voz do Dedé:** “Um e dois, então são só doze caixas!” A Helena grava o clipe inteiro, com esta frase; na montagem, a voz dele entra no lugar.
 
-**Último quadro:** o número 102 nas casas, com o zero aceso, enquanto quem assiste explica em voz alta.
+**Último quadro:** o número 102 nas casas, com o zero aceso, enquanto quem assiste pensa na explicação.
 
 **Acervo usado:** `helena`, `dede-crianca`, cenário `parque-da-cidade`, objetos `garrafinha`, `caixa-de-garrafinhas`, `numeral-grande`, `casas-com-nome`, `balao-de-pensamento`. O que falta desenhar está no [README](README.md).

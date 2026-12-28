@@ -66,7 +66,7 @@ Objetivo: Comparar juros simples e compostos período a período e explicar que,
 
 Vídeo: `olitef-construtor-fundamentos-a05-p02`.
 
-Prepare duas tabelas com outros números, diferentes dos do vídeo e da atividade: simples 200, 220, 240; composto 200, 220, 242. Mostre uma passagem por vez. Peça que a criança aponte a base do segundo período em cada tabela e diga o tamanho do segundo acréscimo. Não exija digitação nem cálculo de porcentagem nesta conversa.
+Na oficina, avance um período por vez nas duas tabelas. Compare de onde partem os juros simples e os compostos. Veja quanto cada saldo cresceu na segunda passagem.
 
 Devolutiva: No composto, a base passa a 220 e o segundo acréscimo é 22. No simples, a referência continua em 200 e o acréscimo é 20. Os dois reais a mais vêm dos juros sobre os primeiros juros.
 
@@ -108,7 +108,7 @@ Objetivo: Reconhecer a liquidez como a possibilidade de usar o dinheiro na hora 
 
 Vídeo: `olitef-construtor-fundamentos-a08-p02`.
 
-Desenhe dois cartões e uma folha de calendário do mês. O cartão A deixa tirar o dinheiro em qualquer dia; o cartão B só libera no dia 20. Marque hoje no dia 3 e conte que o dinheiro é para o dia 5. Pergunte qual cartão serve. Depois mude: o dinheiro só vai ser usado no dia 25. Pergunte o que mudou e o que ainda seria preciso conferir antes de escolher.
+Na oficina, veja quando cada cartão libera o dinheiro. Escolha primeiro o dia 5 e depois o dia 25. Confira quais cartões permitem usar o dinheiro a tempo.
 
 Devolutiva: Para o dia 5, só o A serve, porque o B ainda está preso. Para o dia 25, os dois servem pela data; para escolher, ainda é preciso olhar outras coisas, como quem guarda o dinheiro e se o valor pode cair.
 

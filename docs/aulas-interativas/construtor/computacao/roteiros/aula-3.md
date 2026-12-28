@@ -30,4 +30,4 @@ computacao-construtor-a03-p02
 
 ## Para observar
 
-Em dupla, uma pessoa faz a repetição interna e outra começa cada linha. Movam o sinal de parada e testem a previsão.
+Na oficina, mude as fileiras e o limite da cerca. Preveja quantas mudas cabem e execute a regra. Experimente outra combinação.

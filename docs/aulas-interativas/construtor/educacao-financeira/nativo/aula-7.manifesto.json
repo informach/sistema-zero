@@ -40,7 +40,7 @@
                   "cena": 13,
                   "depois": "A Selic mudou. A padaria é obrigada a aumentar o pão no mesmo dia?",
                   "titulo": "Boletim da economia",
-                  "consulta": "Exemplo fictício. O Copom mudou a meta da Selic de 10% para 12% ao ano. O preço do pão ficou em R$ 2.",
+                  "consulta": "No jornal fictício, a meta dos juros (Selic) passou de 10% para 12% ao ano. O pão continuou a R$ 2. Compare as taxas.",
                   "painel": {
                     "tipo": "ligar",
                     "alvos": ["Meta anterior", "Meta nova", "Variação da meta"],
@@ -48,7 +48,7 @@
                   },
                   "respostas": ["Sim, na mesma proporção", "Não há esse reajuste automático"],
                   "leituras": [
-                    "Exemplo fictício. O Copom mudou a meta da Selic de 10% para 12% ao ano. O preço do pão ficou em R$ 2. Espaços. Meta anterior, Meta nova, Variação da meta. Peças. 12% ao ano, 2 pontos percentuais, 10% ao ano, R$ 2.",
+                    "No jornal fictício, a meta dos juros (Selic) passou de 10% para 12% ao ano. O pão continuou a R$ 2. Compare as taxas. Espaços. Meta anterior, Meta nova, Variação da meta. Peças. 12% ao ano, 2 pontos percentuais, 10% ao ano, R$ 2.",
                     "Sim, na mesma proporção ou Não há esse reajuste automático."
                   ]
                 },

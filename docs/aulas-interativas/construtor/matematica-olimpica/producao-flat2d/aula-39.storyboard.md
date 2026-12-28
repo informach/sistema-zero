@@ -59,10 +59,10 @@ Duração estimada: 66 s (pela fala, com as pausas) · Elenco: Helena, Debinha c
 | 5 | “Ainda não.” | superior | Com 5 linhas, uma placa fica pendurada e o formato fica tracejado; as placas se arrumam em 6 por 6. | só a voz da Helena | lista | explicar o engano |
 | 6 | “Seis, mais seis, mais seis, mais seis: vinte e quatro metros.” | superior | A fita dá a volta no quadrado de 6 por 6, com 6, 12, 18 e 24; o 24 entra na lista, embaixo do 26. | Debinha `surpresa` | lista | contar junto |
 | 7 | “Depois do seis por seis, o próximo que fecha é o nove por quatro, que é o quatro por nove virado.” | detalhe | O 9 por 4 aparece, gira e cai em cima do 4 por 9; a lista fecha com um visto e o 24 ganha contorno. | Debinha `comemorar` | lista | nomear a ideia |
-| 8 | “Explique em voz alta para a Debinha como dá para saber que a lista acabou.” | medio | A cena parada no tatame de seis por seis, com a lista completa ao lado. **pausa de 3 s** | Helena `escuta` (atencao); Debinha `repouso` | tudo | passar a vez |
+| 8 | “Pense em como explicar para a Debinha como dá para saber que a lista acabou.” | medio | A cena parada no tatame de seis por seis, com a lista completa ao lado. **pausa de 3 s** | Helena `escuta` (atencao); Debinha `repouso` | tudo | passar a vez |
 
 **Voz da Debinha:** “Vinte e seis metros! Esse já é o menor!” A Helena grava o clipe inteiro, com esta frase; na montagem, a voz dela entra no lugar.
 
-**Último quadro:** o tatame de seis por seis com o 24 em volta, ao lado da lista completa, enquanto quem assiste explica em voz alta.
+**Último quadro:** o tatame de seis por seis com o 24 em volta, ao lado da lista completa, enquanto quem assiste pensa na explicação.
 
 **Acervo usado:** `helena`, `debinha-crianca`, cenário `ginasio`, objetos `placa-de-tatame`, `rolo-de-fita`, `tabela-de-escolhas`, `numeral-grande`. O que falta desenhar está no [README](README.md).

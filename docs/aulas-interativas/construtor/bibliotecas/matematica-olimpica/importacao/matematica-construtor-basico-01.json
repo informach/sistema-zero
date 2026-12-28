@@ -126,8 +126,8 @@
         "professionalGuide": null,
         "homeGuidance": [
           "Ajude na leitura quando necessário e convide a pessoa a explicar a estratégia. O apoio pode ser registrado sem reduzir o valor da participação.",
-          "Ao guardar compras ou brinquedos, peçam para a criança contar de 2 em 2 ou de 5 em 5 e depois conferir de 1 em 1.",
-          "Perguntem quantas maneiras há de montar um lanche com duas escolhas da geladeira e montem juntos a lista.",
+          "Observe os grupos do desafio. Compare a contagem por grupos com a contagem de um em um.",
+          "Observe as escolhas do problema. Fixe uma opção e combine com as outras, sem repetir pares.",
           "Depois de investigar, proponha uma variação do problema para criar, desenhar ou testar com materiais da casa."
         ],
         "professionalGuidance": [
@@ -138,7 +138,7 @@
         "variants": [
           {
             "key": "familia",
-            "title": "Explorar em família",
+            "title": "Explorar na tela",
             "modality": "interactive",
             "interactionPolicy": {
               "mode": "practice"
@@ -153,12 +153,12 @@
             "estimatedMinutes": 12,
             "prerequisites": [],
             "supports": [
-              "Ler o enunciado em voz alta quando necessário.",
-              "Usar papel, desenhos ou materiais de apoio para organizar o raciocínio."
+              "Reler uma pista de cada vez.",
+              "Comparar os dados da rodada na tela antes de escolher."
             ],
             "alternatives": [
               "Fazer uma pausa e continuar a mesma tentativa.",
-              "Explicar oralmente com alguém registrando fielmente as próprias palavras."
+              "Rever as pistas da atividade e tentar uma estratégia diferente."
             ],
             "steps": [
               {
@@ -645,12 +645,12 @@
             "estimatedMinutes": 12,
             "prerequisites": [],
             "supports": [
-              "Ler o enunciado em voz alta quando necessário.",
-              "Usar papel, desenhos ou materiais de apoio para organizar o raciocínio."
+              "Reler uma pista de cada vez.",
+              "Comparar os dados da rodada na tela antes de escolher."
             ],
             "alternatives": [
               "Fazer uma pausa e continuar a mesma tentativa.",
-              "Explicar oralmente com alguém registrando fielmente as próprias palavras."
+              "Rever as pistas da atividade e tentar uma estratégia diferente."
             ],
             "steps": [
               {
@@ -1148,8 +1148,8 @@
                 "Reconhecer grupos iguais, registrar contagens e acompanhar adições e multiplicações simples."
               ],
               "supports": [
-                "Ler os enunciados em voz alta ou ampliar sua apresentação, sem indicar a resposta.",
-                "Usar papel, desenhos ou materiais para registrar o raciocínio; ditar a explicação a alguém que a registre fielmente.",
+                "Reler cada frase do enunciado antes de decidir.",
+                "Localizar na tela as informações que ajudam a decidir o primeiro passo.",
                 "Salvar, fazer pausas e retomar a mesma atividade."
               ],
               "rubricVersion": 1
@@ -1243,8 +1243,8 @@
         "professionalGuide": null,
         "homeGuidance": [
           "Ajude na leitura quando necessário e convide a pessoa a explicar a estratégia. O apoio pode ser registrado sem reduzir o valor da participação.",
-          "Ao guardar compras ou brinquedos, peçam para a criança contar de 2 em 2 ou de 5 em 5 e depois conferir de 1 em 1.",
-          "Perguntem quantas maneiras há de montar um lanche com duas escolhas da geladeira e montem juntos a lista.",
+          "Observe os grupos do desafio. Compare a contagem por grupos com a contagem de um em um.",
+          "Observe as escolhas do problema. Fixe uma opção e combine com as outras, sem repetir pares.",
           "Depois de investigar, proponha uma variação do problema para criar, desenhar ou testar com materiais da casa."
         ],
         "professionalGuidance": [
@@ -1255,7 +1255,7 @@
         "variants": [
           {
             "key": "familia",
-            "title": "Explorar em família",
+            "title": "Explorar na tela",
             "modality": "interactive",
             "interactionPolicy": {
               "mode": "practice"
@@ -1270,12 +1270,12 @@
             "estimatedMinutes": 6,
             "prerequisites": [],
             "supports": [
-              "Ler o enunciado em voz alta quando necessário.",
-              "Usar papel, desenhos ou materiais de apoio para organizar o raciocínio."
+              "Reler uma pista de cada vez.",
+              "Comparar os dados da rodada na tela antes de escolher."
             ],
             "alternatives": [
               "Fazer uma pausa e continuar a mesma tentativa.",
-              "Explicar oralmente com alguém registrando fielmente as próprias palavras."
+              "Rever as pistas da atividade e tentar uma estratégia diferente."
             ],
             "steps": [
               {
@@ -1468,12 +1468,12 @@
             "estimatedMinutes": 6,
             "prerequisites": [],
             "supports": [
-              "Ler o enunciado em voz alta quando necessário.",
-              "Usar papel, desenhos ou materiais de apoio para organizar o raciocínio."
+              "Reler uma pista de cada vez.",
+              "Comparar os dados da rodada na tela antes de escolher."
             ],
             "alternatives": [
               "Fazer uma pausa e continuar a mesma tentativa.",
-              "Explicar oralmente com alguém registrando fielmente as próprias palavras."
+              "Rever as pistas da atividade e tentar uma estratégia diferente."
             ],
             "steps": [
               {
@@ -1677,8 +1677,8 @@
                 "Reconhecer grupos iguais, registrar contagens e acompanhar adições e multiplicações simples."
               ],
               "supports": [
-                "Ler os enunciados em voz alta ou ampliar sua apresentação, sem indicar a resposta.",
-                "Usar papel, desenhos ou materiais para registrar o raciocínio; ditar a explicação a alguém que a registre fielmente.",
+                "Reler cada frase do enunciado antes de decidir.",
+                "Localizar na tela as informações que ajudam a decidir o primeiro passo.",
                 "Salvar, fazer pausas e retomar a mesma atividade."
               ],
               "rubricVersion": 1
@@ -1772,8 +1772,8 @@
         "professionalGuide": null,
         "homeGuidance": [
           "Ajude na leitura quando necessário e convide a pessoa a explicar a estratégia. O apoio pode ser registrado sem reduzir o valor da participação.",
-          "Ao guardar compras ou brinquedos, peçam para a criança contar de 2 em 2 ou de 5 em 5 e depois conferir de 1 em 1.",
-          "Perguntem quantas maneiras há de montar um lanche com duas escolhas da geladeira e montem juntos a lista.",
+          "Observe os grupos do desafio. Compare a contagem por grupos com a contagem de um em um.",
+          "Observe as escolhas do problema. Fixe uma opção e combine com as outras, sem repetir pares.",
           "Depois de investigar, proponha uma variação do problema para criar, desenhar ou testar com materiais da casa."
         ],
         "professionalGuidance": [
@@ -1784,7 +1784,7 @@
         "variants": [
           {
             "key": "familia",
-            "title": "Explorar em família",
+            "title": "Explorar na tela",
             "modality": "interactive",
             "interactionPolicy": {
               "mode": "practice"
@@ -1799,12 +1799,12 @@
             "estimatedMinutes": 6,
             "prerequisites": [],
             "supports": [
-              "Ler o enunciado em voz alta quando necessário.",
-              "Usar papel, desenhos ou materiais de apoio para organizar o raciocínio."
+              "Reler uma pista de cada vez.",
+              "Comparar os dados da rodada na tela antes de escolher."
             ],
             "alternatives": [
               "Fazer uma pausa e continuar a mesma tentativa.",
-              "Explicar oralmente com alguém registrando fielmente as próprias palavras."
+              "Rever as pistas da atividade e tentar uma estratégia diferente."
             ],
             "steps": [
               {
@@ -2001,12 +2001,12 @@
             "estimatedMinutes": 6,
             "prerequisites": [],
             "supports": [
-              "Ler o enunciado em voz alta quando necessário.",
-              "Usar papel, desenhos ou materiais de apoio para organizar o raciocínio."
+              "Reler uma pista de cada vez.",
+              "Comparar os dados da rodada na tela antes de escolher."
             ],
             "alternatives": [
               "Fazer uma pausa e continuar a mesma tentativa.",
-              "Explicar oralmente com alguém registrando fielmente as próprias palavras."
+              "Rever as pistas da atividade e tentar uma estratégia diferente."
             ],
             "steps": [
               {
@@ -2214,8 +2214,8 @@
                 "Reconhecer grupos iguais, registrar contagens e acompanhar adições e multiplicações simples."
               ],
               "supports": [
-                "Ler os enunciados em voz alta ou ampliar sua apresentação, sem indicar a resposta.",
-                "Usar papel, desenhos ou materiais para registrar o raciocínio; ditar a explicação a alguém que a registre fielmente.",
+                "Reler cada frase do enunciado antes de decidir.",
+                "Localizar na tela as informações que ajudam a decidir o primeiro passo.",
                 "Salvar, fazer pausas e retomar a mesma atividade."
               ],
               "rubricVersion": 1
@@ -2297,8 +2297,8 @@
         "professionalGuide": null,
         "homeGuidance": [
           "Ajude na leitura quando necessário e convide a pessoa a explicar a estratégia. O apoio pode ser registrado sem reduzir o valor da participação.",
-          "Ao ver uma tabela de campeonato, um cardápio ou uma conta, façam perguntas do tipo 'quem tem mais', 'quanto a mais' e 'qual o total'.",
-          "Montem juntos a tabela de alguma rotina da casa e perguntem o que ela mostra e o que ela não mostra.",
+          "Confira os títulos das linhas e colunas da tabela antes de comparar os valores.",
+          "Compare duas entradas da tabela apresentada. O que dá para concluir com esses dados?",
           "Depois de investigar, proponha uma variação do problema para criar, desenhar ou testar com materiais da casa."
         ],
         "professionalGuidance": [
@@ -2309,7 +2309,7 @@
         "variants": [
           {
             "key": "familia",
-            "title": "Explorar em família",
+            "title": "Explorar na tela",
             "modality": "interactive",
             "interactionPolicy": {
               "mode": "practice"
@@ -2324,12 +2324,12 @@
             "estimatedMinutes": 6,
             "prerequisites": [],
             "supports": [
-              "Ler o enunciado em voz alta quando necessário.",
-              "Usar papel, desenhos ou materiais de apoio para organizar o raciocínio."
+              "Reler uma pista de cada vez.",
+              "Comparar os dados da rodada na tela antes de escolher."
             ],
             "alternatives": [
               "Fazer uma pausa e continuar a mesma tentativa.",
-              "Explicar oralmente com alguém registrando fielmente as próprias palavras."
+              "Rever as pistas da atividade e tentar uma estratégia diferente."
             ],
             "steps": [
               {
@@ -2522,12 +2522,12 @@
             "estimatedMinutes": 6,
             "prerequisites": [],
             "supports": [
-              "Ler o enunciado em voz alta quando necessário.",
-              "Usar papel, desenhos ou materiais de apoio para organizar o raciocínio."
+              "Reler uma pista de cada vez.",
+              "Comparar os dados da rodada na tela antes de escolher."
             ],
             "alternatives": [
               "Fazer uma pausa e continuar a mesma tentativa.",
-              "Explicar oralmente com alguém registrando fielmente as próprias palavras."
+              "Rever as pistas da atividade e tentar uma estratégia diferente."
             ],
             "steps": [
               {
@@ -2731,8 +2731,8 @@
                 "Relacionar categoria e valor e usar adição, subtração e multiplicação nos dados selecionados."
               ],
               "supports": [
-                "Ler os enunciados em voz alta ou ampliar sua apresentação, sem indicar a resposta.",
-                "Usar papel, desenhos ou materiais para registrar o raciocínio; ditar a explicação a alguém que a registre fielmente.",
+                "Reler cada frase do enunciado antes de decidir.",
+                "Localizar na tela as informações que ajudam a decidir o primeiro passo.",
                 "Salvar, fazer pausas e retomar a mesma atividade."
               ],
               "rubricVersion": 1
@@ -2814,8 +2814,8 @@
         "professionalGuide": null,
         "homeGuidance": [
           "Ajude na leitura quando necessário e convide a pessoa a explicar a estratégia. O apoio pode ser registrado sem reduzir o valor da participação.",
-          "Ao ver uma tabela de campeonato, um cardápio ou uma conta, façam perguntas do tipo 'quem tem mais', 'quanto a mais' e 'qual o total'.",
-          "Montem juntos a tabela de alguma rotina da casa e perguntem o que ela mostra e o que ela não mostra.",
+          "Confira os títulos das linhas e colunas da tabela antes de comparar os valores.",
+          "Compare duas entradas da tabela apresentada. O que dá para concluir com esses dados?",
           "Depois de investigar, proponha uma variação do problema para criar, desenhar ou testar com materiais da casa."
         ],
         "professionalGuidance": [
@@ -2826,7 +2826,7 @@
         "variants": [
           {
             "key": "familia",
-            "title": "Explorar em família",
+            "title": "Explorar na tela",
             "modality": "interactive",
             "interactionPolicy": {
               "mode": "practice"
@@ -2841,12 +2841,12 @@
             "estimatedMinutes": 6,
             "prerequisites": [],
             "supports": [
-              "Ler o enunciado em voz alta quando necessário.",
-              "Usar papel, desenhos ou materiais de apoio para organizar o raciocínio."
+              "Reler uma pista de cada vez.",
+              "Comparar os dados da rodada na tela antes de escolher."
             ],
             "alternatives": [
               "Fazer uma pausa e continuar a mesma tentativa.",
-              "Explicar oralmente com alguém registrando fielmente as próprias palavras."
+              "Rever as pistas da atividade e tentar uma estratégia diferente."
             ],
             "steps": [
               {
@@ -3039,12 +3039,12 @@
             "estimatedMinutes": 6,
             "prerequisites": [],
             "supports": [
-              "Ler o enunciado em voz alta quando necessário.",
-              "Usar papel, desenhos ou materiais de apoio para organizar o raciocínio."
+              "Reler uma pista de cada vez.",
+              "Comparar os dados da rodada na tela antes de escolher."
             ],
             "alternatives": [
               "Fazer uma pausa e continuar a mesma tentativa.",
-              "Explicar oralmente com alguém registrando fielmente as próprias palavras."
+              "Rever as pistas da atividade e tentar uma estratégia diferente."
             ],
             "steps": [
               {
@@ -3248,8 +3248,8 @@
                 "Relacionar categoria e valor e usar adição, subtração e multiplicação nos dados selecionados."
               ],
               "supports": [
-                "Ler os enunciados em voz alta ou ampliar sua apresentação, sem indicar a resposta.",
-                "Usar papel, desenhos ou materiais para registrar o raciocínio; ditar a explicação a alguém que a registre fielmente.",
+                "Reler cada frase do enunciado antes de decidir.",
+                "Localizar na tela as informações que ajudam a decidir o primeiro passo.",
                 "Salvar, fazer pausas e retomar a mesma atividade."
               ],
               "rubricVersion": 1
@@ -3310,9 +3310,9 @@
         "homeGuide": null,
         "professionalGuide": null,
         "homeGuidance": [
-          "Ajude na leitura e nos controles quando necessário. Convide a criança a dizer o que pretende mudar antes de mexer na montagem.",
-          "Ao guardar compras ou brinquedos, peçam para a criança contar de 2 em 2 ou de 5 em 5 e depois conferir de 1 em 1.",
-          "Perguntem quantas maneiras há de montar um lanche com duas escolhas da geladeira e montem juntos a lista.",
+          "A criança pode rever as pistas e conferir cada decisão dentro da atividade.",
+          "Observe os grupos do desafio. Compare a contagem por grupos com a contagem de um em um.",
+          "Observe as escolhas do problema. Fixe uma opção e combine com as outras, sem repetir pares.",
           "Uma previsão diferente do resultado é parte da investigação. Pergunte o que mudou e dê tempo para testar outra ideia; o registro de apoio não reduz o valor da participação."
         ],
         "professionalGuidance": [
@@ -3324,7 +3324,7 @@
         "variants": [
           {
             "key": "familia",
-            "title": "Investigar em família",
+            "title": "Investigar na tela",
             "modality": "interactive",
             "interactionPolicy": {
               "mode": "practice"
@@ -3341,11 +3341,11 @@
             "supports": [
               "Ouvir a leitura das perguntas.",
               "Usar os botões e o teclado para alterar a montagem.",
-              "Ditado a uma pessoa que registre fielmente as palavras do aluno."
+              "Rever as informações da tela e responder com os controles da atividade."
             ],
             "alternatives": [
               "Salvar e continuar depois.",
-              "Experimentar com materiais da casa quando houver uma representação equivalente."
+              "Comparar a previsão com o resultado mostrado na tela."
             ],
             "steps": [
               {
@@ -3466,11 +3466,11 @@
             "supports": [
               "Ouvir a leitura das perguntas.",
               "Usar os botões e o teclado para alterar a montagem.",
-              "Ditado a uma pessoa que registre fielmente as palavras do aluno."
+              "Rever as informações da tela e responder com os controles da atividade."
             ],
             "alternatives": [
               "Salvar e continuar depois.",
-              "Experimentar com materiais da casa quando houver uma representação equivalente."
+              "Comparar a previsão com o resultado mostrado na tela."
             ],
             "steps": [
               {
@@ -3600,9 +3600,9 @@
                 "Contar objetos e associar cada objeto a um registro ou apontamento."
               ],
               "supports": [
-                "Ler ou ouvir o enunciado com apoio, mantendo as decisões matemáticas com quem aprende.",
-                "Registrar a explicação oralmente com transcrição fiel, desenho ou texto, conforme os recursos da atividade.",
-                "Usar materiais ou registros de apoio para organizar o raciocínio e salvar para retomar depois."
+                "Ler o enunciado por partes e conferir uma condição de cada vez.",
+                "Usar os controles disponíveis na atividade para registrar a resposta.",
+                "Revisar os dados da rodada e separar o que já se sabe do que falta descobrir."
               ],
               "rubricVersion": 1
             }
@@ -3662,9 +3662,9 @@
         "homeGuide": null,
         "professionalGuide": null,
         "homeGuidance": [
-          "Ajude na leitura e nos controles quando necessário. Convide a criança a dizer o que pretende mudar antes de mexer na montagem.",
-          "Na cozinha, peçam para a criança calcular a que horas o forno deve ser desligado e conferir no relógio.",
-          "Ao comprar frutas ou bebidas, comparem pesos e volumes nas embalagens: qual pesa mais, qual cabe mais.",
+          "A criança pode rever as pistas e conferir cada decisão dentro da atividade.",
+          "Use os horários da atividade para descobrir quanto tempo passou.",
+          "Confira as unidades da tela antes de comparar os pesos e os volumes.",
           "Uma previsão diferente do resultado é parte da investigação. Pergunte o que mudou e dê tempo para testar outra ideia; o registro de apoio não reduz o valor da participação."
         ],
         "professionalGuidance": [
@@ -3676,7 +3676,7 @@
         "variants": [
           {
             "key": "familia",
-            "title": "Investigar em família",
+            "title": "Investigar na tela",
             "modality": "interactive",
             "interactionPolicy": {
               "mode": "practice"
@@ -3693,11 +3693,11 @@
             "supports": [
               "Ouvir a leitura das perguntas.",
               "Usar os botões e o teclado para alterar a montagem.",
-              "Ditado a uma pessoa que registre fielmente as palavras do aluno."
+              "Rever as informações da tela e responder com os controles da atividade."
             ],
             "alternatives": [
               "Salvar e continuar depois.",
-              "Experimentar com materiais da casa quando houver uma representação equivalente."
+              "Comparar a previsão com o resultado mostrado na tela."
             ],
             "steps": [
               {
@@ -3818,11 +3818,11 @@
             "supports": [
               "Ouvir a leitura das perguntas.",
               "Usar os botões e o teclado para alterar a montagem.",
-              "Ditado a uma pessoa que registre fielmente as palavras do aluno."
+              "Rever as informações da tela e responder com os controles da atividade."
             ],
             "alternatives": [
               "Salvar e continuar depois.",
-              "Experimentar com materiais da casa quando houver uma representação equivalente."
+              "Comparar a previsão com o resultado mostrado na tela."
             ],
             "steps": [
               {
@@ -3952,9 +3952,9 @@
                 "Contar objetos e associar cada objeto a um registro ou apontamento."
               ],
               "supports": [
-                "Ler ou ouvir o enunciado com apoio, mantendo as decisões matemáticas com quem aprende.",
-                "Registrar a explicação oralmente com transcrição fiel, desenho ou texto, conforme os recursos da atividade.",
-                "Usar materiais ou registros de apoio para organizar o raciocínio e salvar para retomar depois."
+                "Ler o enunciado por partes e conferir uma condição de cada vez.",
+                "Usar os controles disponíveis na atividade para registrar a resposta.",
+                "Revisar os dados da rodada e separar o que já se sabe do que falta descobrir."
               ],
               "rubricVersion": 1
             }
@@ -4014,9 +4014,9 @@
         "homeGuide": null,
         "professionalGuide": null,
         "homeGuidance": [
-          "Ajude na leitura e nos controles quando necessário. Convide a criança a dizer o que pretende mudar antes de mexer na montagem.",
-          "Ao guardar compras ou brinquedos, peçam para a criança contar de 2 em 2 ou de 5 em 5 e depois conferir de 1 em 1.",
-          "Perguntem quantas maneiras há de montar um lanche com duas escolhas da geladeira e montem juntos a lista.",
+          "A criança pode rever as pistas e conferir cada decisão dentro da atividade.",
+          "Observe os grupos do desafio. Compare a contagem por grupos com a contagem de um em um.",
+          "Observe as escolhas do problema. Fixe uma opção e combine com as outras, sem repetir pares.",
           "Uma previsão diferente do resultado é parte da investigação. Pergunte o que mudou e dê tempo para testar outra ideia; o registro de apoio não reduz o valor da participação."
         ],
         "professionalGuidance": [
@@ -4028,7 +4028,7 @@
         "variants": [
           {
             "key": "familia",
-            "title": "Investigar em família",
+            "title": "Investigar na tela",
             "modality": "interactive",
             "interactionPolicy": {
               "mode": "practice"
@@ -4045,11 +4045,11 @@
             "supports": [
               "Ouvir a leitura das perguntas.",
               "Usar os botões e o teclado para alterar a montagem.",
-              "Ditado a uma pessoa que registre fielmente as palavras do aluno."
+              "Rever as informações da tela e responder com os controles da atividade."
             ],
             "alternatives": [
               "Salvar e continuar depois.",
-              "Experimentar com materiais da casa quando houver uma representação equivalente."
+              "Comparar a previsão com o resultado mostrado na tela."
             ],
             "steps": [
               {
@@ -4170,11 +4170,11 @@
             "supports": [
               "Ouvir a leitura das perguntas.",
               "Usar os botões e o teclado para alterar a montagem.",
-              "Ditado a uma pessoa que registre fielmente as palavras do aluno."
+              "Rever as informações da tela e responder com os controles da atividade."
             ],
             "alternatives": [
               "Salvar e continuar depois.",
-              "Experimentar com materiais da casa quando houver uma representação equivalente."
+              "Comparar a previsão com o resultado mostrado na tela."
             ],
             "steps": [
               {
@@ -4304,9 +4304,9 @@
                 "Contar objetos e associar cada objeto a um registro ou apontamento."
               ],
               "supports": [
-                "Ler ou ouvir o enunciado com apoio, mantendo as decisões matemáticas com quem aprende.",
-                "Registrar a explicação oralmente com transcrição fiel, desenho ou texto, conforme os recursos da atividade.",
-                "Usar materiais ou registros de apoio para organizar o raciocínio e salvar para retomar depois."
+                "Ler o enunciado por partes e conferir uma condição de cada vez.",
+                "Usar os controles disponíveis na atividade para registrar a resposta.",
+                "Revisar os dados da rodada e separar o que já se sabe do que falta descobrir."
               ],
               "rubricVersion": 1
             }
@@ -4372,9 +4372,9 @@
         "homeGuide": null,
         "professionalGuide": null,
         "homeGuidance": [
-          "Ajude na leitura e nos controles quando necessário. Convide a criança a dizer o que pretende mudar antes de mexer na montagem.",
-          "Ao guardar compras ou brinquedos, peçam para a criança contar de 2 em 2 ou de 5 em 5 e depois conferir de 1 em 1.",
-          "Perguntem quantas maneiras há de montar um lanche com duas escolhas da geladeira e montem juntos a lista.",
+          "A criança pode rever as pistas e conferir cada decisão dentro da atividade.",
+          "Observe os grupos do desafio. Compare a contagem por grupos com a contagem de um em um.",
+          "Observe as escolhas do problema. Fixe uma opção e combine com as outras, sem repetir pares.",
           "Uma previsão diferente do resultado é parte da investigação. Pergunte o que mudou e dê tempo para testar outra ideia; o registro de apoio não reduz o valor da participação."
         ],
         "professionalGuidance": [
@@ -4386,7 +4386,7 @@
         "variants": [
           {
             "key": "familia",
-            "title": "Investigar em família",
+            "title": "Investigar na tela",
             "modality": "interactive",
             "interactionPolicy": {
               "mode": "practice"
@@ -4403,11 +4403,11 @@
             "supports": [
               "Ouvir a leitura das perguntas.",
               "Usar os botões e o teclado para alterar a montagem.",
-              "Ditado a uma pessoa que registre fielmente as palavras do aluno."
+              "Rever as informações da tela e responder com os controles da atividade."
             ],
             "alternatives": [
               "Salvar e continuar depois.",
-              "Experimentar com materiais da casa quando houver uma representação equivalente."
+              "Comparar a previsão com o resultado mostrado na tela."
             ],
             "steps": [
               {
@@ -4528,11 +4528,11 @@
             "supports": [
               "Ouvir a leitura das perguntas.",
               "Usar os botões e o teclado para alterar a montagem.",
-              "Ditado a uma pessoa que registre fielmente as palavras do aluno."
+              "Rever as informações da tela e responder com os controles da atividade."
             ],
             "alternatives": [
               "Salvar e continuar depois.",
-              "Experimentar com materiais da casa quando houver uma representação equivalente."
+              "Comparar a previsão com o resultado mostrado na tela."
             ],
             "steps": [
               {
@@ -4662,9 +4662,9 @@
                 "Contar objetos e associar cada objeto a um registro ou apontamento."
               ],
               "supports": [
-                "Ler ou ouvir o enunciado com apoio, mantendo as decisões matemáticas com quem aprende.",
-                "Registrar a explicação oralmente com transcrição fiel, desenho ou texto, conforme os recursos da atividade.",
-                "Usar materiais ou registros de apoio para organizar o raciocínio e salvar para retomar depois."
+                "Ler o enunciado por partes e conferir uma condição de cada vez.",
+                "Usar os controles disponíveis na atividade para registrar a resposta.",
+                "Revisar os dados da rodada e separar o que já se sabe do que falta descobrir."
               ],
               "rubricVersion": 1
             }
@@ -4724,9 +4724,9 @@
         "homeGuide": null,
         "professionalGuide": null,
         "homeGuidance": [
-          "Ajude na leitura e nos controles quando necessário. Convide a criança a dizer o que pretende mudar antes de mexer na montagem.",
-          "Ao guardar compras ou brinquedos, peçam para a criança contar de 2 em 2 ou de 5 em 5 e depois conferir de 1 em 1.",
-          "Perguntem quantas maneiras há de montar um lanche com duas escolhas da geladeira e montem juntos a lista.",
+          "A criança pode rever as pistas e conferir cada decisão dentro da atividade.",
+          "Observe os grupos do desafio. Compare a contagem por grupos com a contagem de um em um.",
+          "Observe as escolhas do problema. Fixe uma opção e combine com as outras, sem repetir pares.",
           "Uma previsão diferente do resultado é parte da investigação. Pergunte o que mudou e dê tempo para testar outra ideia; o registro de apoio não reduz o valor da participação."
         ],
         "professionalGuidance": [
@@ -4738,7 +4738,7 @@
         "variants": [
           {
             "key": "familia",
-            "title": "Investigar em família",
+            "title": "Investigar na tela",
             "modality": "interactive",
             "interactionPolicy": {
               "mode": "practice"
@@ -4755,11 +4755,11 @@
             "supports": [
               "Ouvir a leitura das perguntas.",
               "Usar os botões e o teclado para alterar a montagem.",
-              "Ditado a uma pessoa que registre fielmente as palavras do aluno."
+              "Rever as informações da tela e responder com os controles da atividade."
             ],
             "alternatives": [
               "Salvar e continuar depois.",
-              "Experimentar com materiais da casa quando houver uma representação equivalente."
+              "Comparar a previsão com o resultado mostrado na tela."
             ],
             "steps": [
               {
@@ -4880,11 +4880,11 @@
             "supports": [
               "Ouvir a leitura das perguntas.",
               "Usar os botões e o teclado para alterar a montagem.",
-              "Ditado a uma pessoa que registre fielmente as palavras do aluno."
+              "Rever as informações da tela e responder com os controles da atividade."
             ],
             "alternatives": [
               "Salvar e continuar depois.",
-              "Experimentar com materiais da casa quando houver uma representação equivalente."
+              "Comparar a previsão com o resultado mostrado na tela."
             ],
             "steps": [
               {
@@ -5014,9 +5014,9 @@
                 "Contar objetos e associar cada objeto a um registro ou apontamento."
               ],
               "supports": [
-                "Ler ou ouvir o enunciado com apoio, mantendo as decisões matemáticas com quem aprende.",
-                "Registrar a explicação oralmente com transcrição fiel, desenho ou texto, conforme os recursos da atividade.",
-                "Usar materiais ou registros de apoio para organizar o raciocínio e salvar para retomar depois."
+                "Ler o enunciado por partes e conferir uma condição de cada vez.",
+                "Usar os controles disponíveis na atividade para registrar a resposta.",
+                "Revisar os dados da rodada e separar o que já se sabe do que falta descobrir."
               ],
               "rubricVersion": 1
             }
@@ -5076,9 +5076,9 @@
         "homeGuide": null,
         "professionalGuide": null,
         "homeGuidance": [
-          "Ajude na leitura e nos controles quando necessário. Convide a criança a dizer o que pretende mudar antes de mexer na montagem.",
-          "Na cozinha, peçam para a criança calcular a que horas o forno deve ser desligado e conferir no relógio.",
-          "Ao comprar frutas ou bebidas, comparem pesos e volumes nas embalagens: qual pesa mais, qual cabe mais.",
+          "A criança pode rever as pistas e conferir cada decisão dentro da atividade.",
+          "Use os horários da atividade para descobrir quanto tempo passou.",
+          "Confira as unidades da tela antes de comparar os pesos e os volumes.",
           "Uma previsão diferente do resultado é parte da investigação. Pergunte o que mudou e dê tempo para testar outra ideia; o registro de apoio não reduz o valor da participação."
         ],
         "professionalGuidance": [
@@ -5090,7 +5090,7 @@
         "variants": [
           {
             "key": "familia",
-            "title": "Investigar em família",
+            "title": "Investigar na tela",
             "modality": "interactive",
             "interactionPolicy": {
               "mode": "practice"
@@ -5107,11 +5107,11 @@
             "supports": [
               "Ouvir a leitura das perguntas.",
               "Usar os botões e o teclado para alterar a montagem.",
-              "Ditado a uma pessoa que registre fielmente as palavras do aluno."
+              "Rever as informações da tela e responder com os controles da atividade."
             ],
             "alternatives": [
               "Salvar e continuar depois.",
-              "Experimentar com materiais da casa quando houver uma representação equivalente."
+              "Comparar a previsão com o resultado mostrado na tela."
             ],
             "steps": [
               {
@@ -5240,11 +5240,11 @@
             "supports": [
               "Ouvir a leitura das perguntas.",
               "Usar os botões e o teclado para alterar a montagem.",
-              "Ditado a uma pessoa que registre fielmente as palavras do aluno."
+              "Rever as informações da tela e responder com os controles da atividade."
             ],
             "alternatives": [
               "Salvar e continuar depois.",
-              "Experimentar com materiais da casa quando houver uma representação equivalente."
+              "Comparar a previsão com o resultado mostrado na tela."
             ],
             "steps": [
               {
@@ -5380,9 +5380,9 @@
               "objective": "Investigar a situação proposta: Vamos medir o comprimento de uma sala. Escolha a unidade mais prática entre as opções. A pergunta é sobre comprimento, e não sobre massa ou capacidade.",
               "prerequisites": ["Identificar os dados da situação e a unidade de medida indicada."],
               "supports": [
-                "Ler ou ouvir o enunciado com apoio, mantendo as decisões matemáticas com quem aprende.",
-                "Registrar a explicação oralmente com transcrição fiel, desenho ou texto, conforme os recursos da atividade.",
-                "Usar materiais ou registros de apoio para organizar o raciocínio e salvar para retomar depois."
+                "Ler o enunciado por partes e conferir uma condição de cada vez.",
+                "Usar os controles disponíveis na atividade para registrar a resposta.",
+                "Revisar os dados da rodada e separar o que já se sabe do que falta descobrir."
               ],
               "rubricVersion": 1
             }
@@ -5442,9 +5442,9 @@
         "homeGuide": null,
         "professionalGuide": null,
         "homeGuidance": [
-          "Ajude na leitura e nos controles quando necessário. Convide a criança a dizer o que pretende mudar antes de mexer na montagem.",
-          "Na cozinha, peçam para a criança calcular a que horas o forno deve ser desligado e conferir no relógio.",
-          "Ao comprar frutas ou bebidas, comparem pesos e volumes nas embalagens: qual pesa mais, qual cabe mais.",
+          "A criança pode rever as pistas e conferir cada decisão dentro da atividade.",
+          "Use os horários da atividade para descobrir quanto tempo passou.",
+          "Confira as unidades da tela antes de comparar os pesos e os volumes.",
           "Uma previsão diferente do resultado é parte da investigação. Pergunte o que mudou e dê tempo para testar outra ideia; o registro de apoio não reduz o valor da participação."
         ],
         "professionalGuidance": [
@@ -5456,7 +5456,7 @@
         "variants": [
           {
             "key": "familia",
-            "title": "Investigar em família",
+            "title": "Investigar na tela",
             "modality": "interactive",
             "interactionPolicy": {
               "mode": "practice"
@@ -5473,11 +5473,11 @@
             "supports": [
               "Ouvir a leitura das perguntas.",
               "Usar os botões e o teclado para alterar a montagem.",
-              "Ditado a uma pessoa que registre fielmente as palavras do aluno."
+              "Rever as informações da tela e responder com os controles da atividade."
             ],
             "alternatives": [
               "Salvar e continuar depois.",
-              "Experimentar com materiais da casa quando houver uma representação equivalente."
+              "Comparar a previsão com o resultado mostrado na tela."
             ],
             "steps": [
               {
@@ -5608,11 +5608,11 @@
             "supports": [
               "Ouvir a leitura das perguntas.",
               "Usar os botões e o teclado para alterar a montagem.",
-              "Ditado a uma pessoa que registre fielmente as palavras do aluno."
+              "Rever as informações da tela e responder com os controles da atividade."
             ],
             "alternatives": [
               "Salvar e continuar depois.",
-              "Experimentar com materiais da casa quando houver uma representação equivalente."
+              "Comparar a previsão com o resultado mostrado na tela."
             ],
             "steps": [
               {
@@ -5750,9 +5750,9 @@
               "objective": "Investigar a situação proposta: A balança informa a massa em gramas. Troque a unidade de leitura entre g e kg sem alterar a massa. Qual é o valor na unidade escolhida?",
               "prerequisites": ["Identificar os dados da situação e a unidade de medida indicada."],
               "supports": [
-                "Ler ou ouvir o enunciado com apoio, mantendo as decisões matemáticas com quem aprende.",
-                "Registrar a explicação oralmente com transcrição fiel, desenho ou texto, conforme os recursos da atividade.",
-                "Usar materiais ou registros de apoio para organizar o raciocínio e salvar para retomar depois."
+                "Ler o enunciado por partes e conferir uma condição de cada vez.",
+                "Usar os controles disponíveis na atividade para registrar a resposta.",
+                "Revisar os dados da rodada e separar o que já se sabe do que falta descobrir."
               ],
               "rubricVersion": 1
             }
@@ -5812,9 +5812,9 @@
         "homeGuide": null,
         "professionalGuide": null,
         "homeGuidance": [
-          "Ajude na leitura e nos controles quando necessário. Convide a criança a dizer o que pretende mudar antes de mexer na montagem.",
-          "Com peças de um jogo de montar ou papel recortado, montem juntos figuras diferentes com o mesmo número de peças e comparem os contornos.",
-          "Dobrem uma folha e façam um recorte antes de abrir: peçam à criança para prever o que vai aparecer.",
+          "A criança pode rever as pistas e conferir cada decisão dentro da atividade.",
+          "Compare as figuras da rodada. O que muda quando uma peça gira?",
+          "Antes de escolher, imagine o recorte refletido do outro lado da dobra.",
           "Uma previsão diferente do resultado é parte da investigação. Pergunte o que mudou e dê tempo para testar outra ideia; o registro de apoio não reduz o valor da participação."
         ],
         "professionalGuidance": [
@@ -5826,7 +5826,7 @@
         "variants": [
           {
             "key": "familia",
-            "title": "Investigar em família",
+            "title": "Investigar na tela",
             "modality": "interactive",
             "interactionPolicy": {
               "mode": "practice"
@@ -5843,11 +5843,11 @@
             "supports": [
               "Ouvir a leitura das perguntas.",
               "Usar os botões e o teclado para alterar a montagem.",
-              "Ditado a uma pessoa que registre fielmente as palavras do aluno."
+              "Rever as informações da tela e responder com os controles da atividade."
             ],
             "alternatives": [
               "Salvar e continuar depois.",
-              "Experimentar com materiais da casa quando houver uma representação equivalente."
+              "Comparar a previsão com o resultado mostrado na tela."
             ],
             "steps": [
               {
@@ -6074,11 +6074,11 @@
             "supports": [
               "Ouvir a leitura das perguntas.",
               "Usar os botões e o teclado para alterar a montagem.",
-              "Ditado a uma pessoa que registre fielmente as palavras do aluno."
+              "Rever as informações da tela e responder com os controles da atividade."
             ],
             "alternatives": [
               "Salvar e continuar depois.",
-              "Experimentar com materiais da casa quando houver uma representação equivalente."
+              "Comparar a previsão com o resultado mostrado na tela."
             ],
             "steps": [
               {
@@ -6312,9 +6312,9 @@
               "objective": "Investigar a situação proposta: Toque nos quadradinhos para montar uma figura. Cada peça vale uma unidade quadrada. Quantas peças você usou?",
               "prerequisites": ["Reconhecer quadrados e acompanhar posições numa malha."],
               "supports": [
-                "Ler ou ouvir o enunciado com apoio, mantendo as decisões matemáticas com quem aprende.",
-                "Registrar a explicação oralmente com transcrição fiel, desenho ou texto, conforme os recursos da atividade.",
-                "Usar materiais ou registros de apoio para organizar o raciocínio e salvar para retomar depois."
+                "Ler o enunciado por partes e conferir uma condição de cada vez.",
+                "Usar os controles disponíveis na atividade para registrar a resposta.",
+                "Revisar os dados da rodada e separar o que já se sabe do que falta descobrir."
               ],
               "rubricVersion": 1
             }
@@ -6374,9 +6374,9 @@
         "homeGuide": null,
         "professionalGuide": null,
         "homeGuidance": [
-          "Ajude na leitura e nos controles quando necessário. Convide a criança a dizer o que pretende mudar antes de mexer na montagem.",
-          "Com peças de um jogo de montar ou papel recortado, montem juntos figuras diferentes com o mesmo número de peças e comparem os contornos.",
-          "Dobrem uma folha e façam um recorte antes de abrir: peçam à criança para prever o que vai aparecer.",
+          "A criança pode rever as pistas e conferir cada decisão dentro da atividade.",
+          "Compare as figuras da rodada. O que muda quando uma peça gira?",
+          "Antes de escolher, imagine o recorte refletido do outro lado da dobra.",
           "Uma previsão diferente do resultado é parte da investigação. Pergunte o que mudou e dê tempo para testar outra ideia; o registro de apoio não reduz o valor da participação."
         ],
         "professionalGuidance": [
@@ -6388,7 +6388,7 @@
         "variants": [
           {
             "key": "familia",
-            "title": "Investigar em família",
+            "title": "Investigar na tela",
             "modality": "interactive",
             "interactionPolicy": {
               "mode": "practice"
@@ -6405,11 +6405,11 @@
             "supports": [
               "Ouvir a leitura das perguntas.",
               "Usar os botões e o teclado para alterar a montagem.",
-              "Ditado a uma pessoa que registre fielmente as palavras do aluno."
+              "Rever as informações da tela e responder com os controles da atividade."
             ],
             "alternatives": [
               "Salvar e continuar depois.",
-              "Experimentar com materiais da casa quando houver uma representação equivalente."
+              "Comparar a previsão com o resultado mostrado na tela."
             ],
             "steps": [
               {
@@ -6546,11 +6546,11 @@
             "supports": [
               "Ouvir a leitura das perguntas.",
               "Usar os botões e o teclado para alterar a montagem.",
-              "Ditado a uma pessoa que registre fielmente as palavras do aluno."
+              "Rever as informações da tela e responder com os controles da atividade."
             ],
             "alternatives": [
               "Salvar e continuar depois.",
-              "Experimentar com materiais da casa quando houver uma representação equivalente."
+              "Comparar a previsão com o resultado mostrado na tela."
             ],
             "steps": [
               {
@@ -6696,9 +6696,9 @@
                 "Reconhecer a figura original e sua imagem e identificar o eixo ou centro indicado."
               ],
               "supports": [
-                "Ler ou ouvir o enunciado com apoio, mantendo as decisões matemáticas com quem aprende.",
-                "Registrar a explicação oralmente com transcrição fiel, desenho ou texto, conforme os recursos da atividade.",
-                "Usar materiais ou registros de apoio para organizar o raciocínio e salvar para retomar depois."
+                "Ler o enunciado por partes e conferir uma condição de cada vez.",
+                "Usar os controles disponíveis na atividade para registrar a resposta.",
+                "Revisar os dados da rodada e separar o que já se sabe do que falta descobrir."
               ],
               "rubricVersion": 1
             }
@@ -6758,9 +6758,9 @@
         "homeGuide": null,
         "professionalGuide": null,
         "homeGuidance": [
-          "Ajude na leitura e nos controles quando necessário. Convide a criança a dizer o que pretende mudar antes de mexer na montagem.",
-          "No caminho de casa, peçam para a criança dizer para que lado vão virar antes de cada esquina e conferir depois.",
-          "A criança pode brincar de robô. Primeiro desenha os passos e giros, depois segue as próprias setas.",
+          "A criança pode rever as pistas e conferir cada decisão dentro da atividade.",
+          "Acompanhe as mudanças de direção do mapa apresentado.",
+          "Confira cada passo no mapa da atividade. O que mudaria se o primeiro giro fosse para o outro lado?",
           "Uma previsão diferente do resultado é parte da investigação. Pergunte o que mudou e dê tempo para testar outra ideia; o registro de apoio não reduz o valor da participação."
         ],
         "professionalGuidance": [
@@ -6772,7 +6772,7 @@
         "variants": [
           {
             "key": "familia",
-            "title": "Investigar em família",
+            "title": "Investigar na tela",
             "modality": "interactive",
             "interactionPolicy": {
               "mode": "practice"
@@ -6789,11 +6789,11 @@
             "supports": [
               "Ouvir a leitura das perguntas.",
               "Usar os botões e o teclado para alterar a montagem.",
-              "Ditado a uma pessoa que registre fielmente as palavras do aluno."
+              "Rever as informações da tela e responder com os controles da atividade."
             ],
             "alternatives": [
               "Salvar e continuar depois.",
-              "Experimentar com materiais da casa quando houver uma representação equivalente."
+              "Comparar a previsão com o resultado mostrado na tela."
             ],
             "steps": [
               {
@@ -6930,11 +6930,11 @@
             "supports": [
               "Ouvir a leitura das perguntas.",
               "Usar os botões e o teclado para alterar a montagem.",
-              "Ditado a uma pessoa que registre fielmente as palavras do aluno."
+              "Rever as informações da tela e responder com os controles da atividade."
             ],
             "alternatives": [
               "Salvar e continuar depois.",
-              "Experimentar com materiais da casa quando houver uma representação equivalente."
+              "Comparar a previsão com o resultado mostrado na tela."
             ],
             "steps": [
               {
@@ -7080,9 +7080,9 @@
                 "Reconhecer os pontos de partida e chegada e as direções do plano apresentado."
               ],
               "supports": [
-                "Ler ou ouvir o enunciado com apoio, mantendo as decisões matemáticas com quem aprende.",
-                "Registrar a explicação oralmente com transcrição fiel, desenho ou texto, conforme os recursos da atividade.",
-                "Usar materiais ou registros de apoio para organizar o raciocínio e salvar para retomar depois."
+                "Ler o enunciado por partes e conferir uma condição de cada vez.",
+                "Usar os controles disponíveis na atividade para registrar a resposta.",
+                "Revisar os dados da rodada e separar o que já se sabe do que falta descobrir."
               ],
               "rubricVersion": 1
             }
@@ -7142,9 +7142,9 @@
         "homeGuide": null,
         "professionalGuide": null,
         "homeGuidance": [
-          "Ajude na leitura e nos controles quando necessário. Convide a criança a dizer o que pretende mudar antes de mexer na montagem.",
-          "Na cozinha, usem uma balança para descobrir quantas colheres de arroz pesam o mesmo que uma maçã e conversem sobre trocas justas.",
-          "Perguntem: 'se tirarmos a mesma coisa dos dois lados, o que acontece?' e testem com objetos nas duas mãos.",
+          "A criança pode rever as pistas e conferir cada decisão dentro da atividade.",
+          "Compare os pratos da balança na tela. Tente prever qual lado vai descer.",
+          "Imagine tirar a mesma quantidade de cada prato. O equilíbrio mudaria?",
           "Uma previsão diferente do resultado é parte da investigação. Pergunte o que mudou e dê tempo para testar outra ideia; o registro de apoio não reduz o valor da participação."
         ],
         "professionalGuidance": [
@@ -7156,7 +7156,7 @@
         "variants": [
           {
             "key": "familia",
-            "title": "Investigar em família",
+            "title": "Investigar na tela",
             "modality": "interactive",
             "interactionPolicy": {
               "mode": "practice"
@@ -7173,11 +7173,11 @@
             "supports": [
               "Ouvir a leitura das perguntas.",
               "Usar os botões e o teclado para alterar a montagem.",
-              "Ditado a uma pessoa que registre fielmente as palavras do aluno."
+              "Rever as informações da tela e responder com os controles da atividade."
             ],
             "alternatives": [
               "Salvar e continuar depois.",
-              "Experimentar com materiais da casa quando houver uma representação equivalente."
+              "Comparar a previsão com o resultado mostrado na tela."
             ],
             "steps": [
               {
@@ -7308,11 +7308,11 @@
             "supports": [
               "Ouvir a leitura das perguntas.",
               "Usar os botões e o teclado para alterar a montagem.",
-              "Ditado a uma pessoa que registre fielmente as palavras do aluno."
+              "Rever as informações da tela e responder com os controles da atividade."
             ],
             "alternatives": [
               "Salvar e continuar depois.",
-              "Experimentar com materiais da casa quando houver uma representação equivalente."
+              "Comparar a previsão com o resultado mostrado na tela."
             ],
             "steps": [
               {
@@ -7452,9 +7452,9 @@
                 "Relacionar as quantidades representadas e reconhecer os sinais de comparação ou igualdade usados no roteiro."
               ],
               "supports": [
-                "Ler ou ouvir o enunciado com apoio, mantendo as decisões matemáticas com quem aprende.",
-                "Registrar a explicação oralmente com transcrição fiel, desenho ou texto, conforme os recursos da atividade.",
-                "Usar materiais ou registros de apoio para organizar o raciocínio e salvar para retomar depois."
+                "Ler o enunciado por partes e conferir uma condição de cada vez.",
+                "Usar os controles disponíveis na atividade para registrar a resposta.",
+                "Revisar os dados da rodada e separar o que já se sabe do que falta descobrir."
               ],
               "rubricVersion": 1
             }
@@ -7514,9 +7514,9 @@
         "homeGuide": null,
         "professionalGuide": null,
         "homeGuidance": [
-          "Ajude na leitura e nos controles quando necessário. Convide a criança a dizer o que pretende mudar antes de mexer na montagem.",
-          "Na cozinha, usem uma balança para descobrir quantas colheres de arroz pesam o mesmo que uma maçã e conversem sobre trocas justas.",
-          "Perguntem: 'se tirarmos a mesma coisa dos dois lados, o que acontece?' e testem com objetos nas duas mãos.",
+          "A criança pode rever as pistas e conferir cada decisão dentro da atividade.",
+          "Compare os pratos da balança na tela. Tente prever qual lado vai descer.",
+          "Imagine tirar a mesma quantidade de cada prato. O equilíbrio mudaria?",
           "Uma previsão diferente do resultado é parte da investigação. Pergunte o que mudou e dê tempo para testar outra ideia; o registro de apoio não reduz o valor da participação."
         ],
         "professionalGuidance": [
@@ -7528,7 +7528,7 @@
         "variants": [
           {
             "key": "familia",
-            "title": "Investigar em família",
+            "title": "Investigar na tela",
             "modality": "interactive",
             "interactionPolicy": {
               "mode": "practice"
@@ -7545,11 +7545,11 @@
             "supports": [
               "Ouvir a leitura das perguntas.",
               "Usar os botões e o teclado para alterar a montagem.",
-              "Ditado a uma pessoa que registre fielmente as palavras do aluno."
+              "Rever as informações da tela e responder com os controles da atividade."
             ],
             "alternatives": [
               "Salvar e continuar depois.",
-              "Experimentar com materiais da casa quando houver uma representação equivalente."
+              "Comparar a previsão com o resultado mostrado na tela."
             ],
             "steps": [
               {
@@ -7680,11 +7680,11 @@
             "supports": [
               "Ouvir a leitura das perguntas.",
               "Usar os botões e o teclado para alterar a montagem.",
-              "Ditado a uma pessoa que registre fielmente as palavras do aluno."
+              "Rever as informações da tela e responder com os controles da atividade."
             ],
             "alternatives": [
               "Salvar e continuar depois.",
-              "Experimentar com materiais da casa quando houver uma representação equivalente."
+              "Comparar a previsão com o resultado mostrado na tela."
             ],
             "steps": [
               {
@@ -7824,9 +7824,9 @@
                 "Relacionar as quantidades representadas e reconhecer os sinais de comparação ou igualdade usados no roteiro."
               ],
               "supports": [
-                "Ler ou ouvir o enunciado com apoio, mantendo as decisões matemáticas com quem aprende.",
-                "Registrar a explicação oralmente com transcrição fiel, desenho ou texto, conforme os recursos da atividade.",
-                "Usar materiais ou registros de apoio para organizar o raciocínio e salvar para retomar depois."
+                "Ler o enunciado por partes e conferir uma condição de cada vez.",
+                "Usar os controles disponíveis na atividade para registrar a resposta.",
+                "Revisar os dados da rodada e separar o que já se sabe do que falta descobrir."
               ],
               "rubricVersion": 1
             }
@@ -7886,9 +7886,9 @@
         "homeGuide": null,
         "professionalGuide": null,
         "homeGuidance": [
-          "Ajude na leitura e nos controles quando necessário. Convide a criança a dizer o que pretende mudar antes de mexer na montagem.",
-          "Ao ver uma tabela de campeonato, um cardápio ou uma conta, façam perguntas do tipo 'quem tem mais', 'quanto a mais' e 'qual o total'.",
-          "Montem juntos a tabela de alguma rotina da casa e perguntem o que ela mostra e o que ela não mostra.",
+          "A criança pode rever as pistas e conferir cada decisão dentro da atividade.",
+          "Confira os títulos das linhas e colunas da tabela antes de comparar os valores.",
+          "Compare duas entradas da tabela apresentada. O que dá para concluir com esses dados?",
           "Uma previsão diferente do resultado é parte da investigação. Pergunte o que mudou e dê tempo para testar outra ideia; o registro de apoio não reduz o valor da participação."
         ],
         "professionalGuidance": [
@@ -7900,7 +7900,7 @@
         "variants": [
           {
             "key": "familia",
-            "title": "Investigar em família",
+            "title": "Investigar na tela",
             "modality": "interactive",
             "interactionPolicy": {
               "mode": "practice"
@@ -7917,11 +7917,11 @@
             "supports": [
               "Ouvir a leitura das perguntas.",
               "Usar os botões e o teclado para alterar a montagem.",
-              "Ditado a uma pessoa que registre fielmente as palavras do aluno."
+              "Rever as informações da tela e responder com os controles da atividade."
             ],
             "alternatives": [
               "Salvar e continuar depois.",
-              "Experimentar com materiais da casa quando houver uma representação equivalente."
+              "Comparar a previsão com o resultado mostrado na tela."
             ],
             "steps": [
               {
@@ -8038,11 +8038,11 @@
             "supports": [
               "Ouvir a leitura das perguntas.",
               "Usar os botões e o teclado para alterar a montagem.",
-              "Ditado a uma pessoa que registre fielmente as palavras do aluno."
+              "Rever as informações da tela e responder com os controles da atividade."
             ],
             "alternatives": [
               "Salvar e continuar depois.",
-              "Experimentar com materiais da casa quando houver uma representação equivalente."
+              "Comparar a previsão com o resultado mostrado na tela."
             ],
             "steps": [
               {
@@ -8168,9 +8168,9 @@
                 "Localizar linhas e colunas e associar os valores à legenda da tabela."
               ],
               "supports": [
-                "Ler ou ouvir o enunciado com apoio, mantendo as decisões matemáticas com quem aprende.",
-                "Registrar a explicação oralmente com transcrição fiel, desenho ou texto, conforme os recursos da atividade.",
-                "Usar materiais ou registros de apoio para organizar o raciocínio e salvar para retomar depois."
+                "Ler o enunciado por partes e conferir uma condição de cada vez.",
+                "Usar os controles disponíveis na atividade para registrar a resposta.",
+                "Revisar os dados da rodada e separar o que já se sabe do que falta descobrir."
               ],
               "rubricVersion": 1
             }
@@ -8254,7 +8254,7 @@
               "Modelos visuais antes da fórmula; registros parciais e exemplos resolvidos. Separar dificuldade de cálculo e de interpretação."
             ],
             "alternatives": [
-              "Responder por desenho ou fala com registro fiel por quem acompanha.",
+              "Selecionar a resposta na tela após comparar as pistas.",
               "Usar botões e teclado quando o gesto motor não é o objetivo."
             ],
             "steps": [
@@ -8563,7 +8563,7 @@
               "Modelos visuais antes da fórmula; registros parciais e exemplos resolvidos. Separar dificuldade de cálculo e de interpretação."
             ],
             "alternatives": [
-              "Responder por desenho ou fala com registro fiel por quem acompanha.",
+              "Selecionar a resposta na tela após comparar as pistas.",
               "Usar botões e teclado quando o gesto motor não é o objetivo."
             ],
             "steps": [
@@ -8857,7 +8857,7 @@
               "Modelos visuais antes da fórmula; registros parciais e exemplos resolvidos. Separar dificuldade de cálculo e de interpretação."
             ],
             "alternatives": [
-              "Responder por desenho ou fala com registro fiel por quem acompanha.",
+              "Selecionar a resposta na tela após comparar as pistas.",
               "Usar botões e teclado quando o gesto motor não é o objetivo."
             ],
             "steps": [
@@ -9230,7 +9230,7 @@
               "Modelos visuais antes da fórmula; registros parciais e exemplos resolvidos. Separar dificuldade de cálculo e de interpretação."
             ],
             "alternatives": [
-              "Responder por desenho ou fala com registro fiel por quem acompanha.",
+              "Selecionar a resposta na tela após comparar as pistas.",
               "Usar botões e teclado quando o gesto motor não é o objetivo."
             ],
             "steps": [
@@ -9669,7 +9669,7 @@
               "Modelos visuais antes da fórmula; registros parciais e exemplos resolvidos. Separar dificuldade de cálculo e de interpretação."
             ],
             "alternatives": [
-              "Responder por desenho ou fala com registro fiel por quem acompanha.",
+              "Selecionar a resposta na tela após comparar as pistas.",
               "Usar botões e teclado quando o gesto motor não é o objetivo."
             ],
             "steps": [
@@ -9835,7 +9835,7 @@
               "Modelos visuais antes da fórmula; registros parciais e exemplos resolvidos. Separar dificuldade de cálculo e de interpretação."
             ],
             "alternatives": [
-              "Responder por desenho ou fala com registro fiel por quem acompanha.",
+              "Selecionar a resposta na tela após comparar as pistas.",
               "Usar botões e teclado quando o gesto motor não é o objetivo."
             ],
             "steps": [
@@ -10001,7 +10001,7 @@
               "Modelos visuais antes da fórmula; registros parciais e exemplos resolvidos. Separar dificuldade de cálculo e de interpretação."
             ],
             "alternatives": [
-              "Responder por desenho ou fala com registro fiel por quem acompanha.",
+              "Selecionar a resposta na tela após comparar as pistas.",
               "Usar botões e teclado quando o gesto motor não é o objetivo."
             ],
             "steps": [
@@ -10171,7 +10171,7 @@
               "Modelos visuais antes da fórmula; registros parciais e exemplos resolvidos. Separar dificuldade de cálculo e de interpretação."
             ],
             "alternatives": [
-              "Responder por desenho ou fala com registro fiel por quem acompanha.",
+              "Selecionar a resposta na tela após comparar as pistas.",
               "Usar botões e teclado quando o gesto motor não é o objetivo."
             ],
             "steps": [
@@ -10341,7 +10341,7 @@
               "Modelos visuais antes da fórmula; registros parciais e exemplos resolvidos. Separar dificuldade de cálculo e de interpretação."
             ],
             "alternatives": [
-              "Responder por desenho ou fala com registro fiel por quem acompanha.",
+              "Selecionar a resposta na tela após comparar as pistas.",
               "Usar botões e teclado quando o gesto motor não é o objetivo."
             ],
             "steps": [
@@ -10507,7 +10507,7 @@
               "Modelos visuais antes da fórmula; registros parciais e exemplos resolvidos. Separar dificuldade de cálculo e de interpretação."
             ],
             "alternatives": [
-              "Responder por desenho ou fala com registro fiel por quem acompanha.",
+              "Selecionar a resposta na tela após comparar as pistas.",
               "Usar botões e teclado quando o gesto motor não é o objetivo."
             ],
             "steps": [
@@ -10673,7 +10673,7 @@
               "Modelos visuais antes da fórmula; registros parciais e exemplos resolvidos. Separar dificuldade de cálculo e de interpretação."
             ],
             "alternatives": [
-              "Responder por desenho ou fala com registro fiel por quem acompanha.",
+              "Selecionar a resposta na tela após comparar as pistas.",
               "Usar botões e teclado quando o gesto motor não é o objetivo."
             ],
             "steps": [
@@ -10843,7 +10843,7 @@
               "Modelos visuais antes da fórmula; registros parciais e exemplos resolvidos. Separar dificuldade de cálculo e de interpretação."
             ],
             "alternatives": [
-              "Responder por desenho ou fala com registro fiel por quem acompanha.",
+              "Selecionar a resposta na tela após comparar as pistas.",
               "Usar botões e teclado quando o gesto motor não é o objetivo."
             ],
             "steps": [
@@ -11013,7 +11013,7 @@
               "Modelos visuais antes da fórmula; registros parciais e exemplos resolvidos. Separar dificuldade de cálculo e de interpretação."
             ],
             "alternatives": [
-              "Responder por desenho ou fala com registro fiel por quem acompanha.",
+              "Selecionar a resposta na tela após comparar as pistas.",
               "Usar botões e teclado quando o gesto motor não é o objetivo."
             ],
             "steps": [
@@ -11179,7 +11179,7 @@
               "Modelos visuais antes da fórmula; registros parciais e exemplos resolvidos. Separar dificuldade de cálculo e de interpretação."
             ],
             "alternatives": [
-              "Responder por desenho ou fala com registro fiel por quem acompanha.",
+              "Selecionar a resposta na tela após comparar as pistas.",
               "Usar botões e teclado quando o gesto motor não é o objetivo."
             ],
             "steps": [
@@ -11345,7 +11345,7 @@
               "Modelos visuais antes da fórmula; registros parciais e exemplos resolvidos. Separar dificuldade de cálculo e de interpretação."
             ],
             "alternatives": [
-              "Responder por desenho ou fala com registro fiel por quem acompanha.",
+              "Selecionar a resposta na tela após comparar as pistas.",
               "Usar botões e teclado quando o gesto motor não é o objetivo."
             ],
             "steps": [
@@ -11511,7 +11511,7 @@
               "Modelos visuais antes da fórmula; registros parciais e exemplos resolvidos. Separar dificuldade de cálculo e de interpretação."
             ],
             "alternatives": [
-              "Responder por desenho ou fala com registro fiel por quem acompanha.",
+              "Selecionar a resposta na tela após comparar as pistas.",
               "Usar botões e teclado quando o gesto motor não é o objetivo."
             ],
             "steps": [
@@ -11677,7 +11677,7 @@
               "Modelos visuais antes da fórmula; registros parciais e exemplos resolvidos. Separar dificuldade de cálculo e de interpretação."
             ],
             "alternatives": [
-              "Responder por desenho ou fala com registro fiel por quem acompanha.",
+              "Selecionar a resposta na tela após comparar as pistas.",
               "Usar botões e teclado quando o gesto motor não é o objetivo."
             ],
             "steps": [

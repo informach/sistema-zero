@@ -58,10 +58,10 @@ Duração estimada: 62 s (pela fala, com as pausas) · Elenco: Helena, Dedé cri
 | 5 | “Vinte vezes três e quatro vezes dez.” | detalhe | Os pedaços brancos ganham a conta, um de cada vez: 20 × 3 e 4 × 10. | só a voz da Helena | os pedaços pintados | explicar o engano |
 | 6 | “Vinte vezes três, sessenta.” | detalhe | O 60 e o 40 pintam os dois pedaços; a soma cresce embaixo: 200, 260, 300, 312. | só a voz da Helena | cadeiras | contar junto |
 | 7 | “Faltavam cem cadeiras na conta dele!” | medio | O balão do Dedé some; os pedaços são numerados de 1 a 4, no ritmo da fala. | Helena `apresentar` (satisfeita); Dedé `surpresa` | soma | nomear a ideia |
-| 8 | “Explique em voz alta para o Dedé por que duas contas não cobrem o auditório inteiro.” | medio | A cena parada no retângulo com os quatro pedaços pintados. **pausa de 3 s** | Helena `escuta` (atencao); Dedé `repouso` | tudo | passar a vez |
+| 8 | “Pense em como explicar para o Dedé por que duas contas não cobrem o auditório inteiro.” | medio | A cena parada no retângulo com os quatro pedaços pintados. **pausa de 3 s** | Helena `escuta` (atencao); Dedé `repouso` | tudo | passar a vez |
 
 **Voz do Dedé:** “Duzentos mais doze: são duzentas e doze cadeiras!” A Helena grava o clipe inteiro, com esta frase; na montagem, a voz dele entra no lugar.
 
-**Último quadro:** o retângulo das cadeiras com os quatro pedaços pintados, enquanto quem assiste explica em voz alta.
+**Último quadro:** o retângulo das cadeiras com os quatro pedaços pintados, enquanto quem assiste pensa na explicação.
 
 **Acervo usado:** `helena`, `dede-crianca`, cenário `auditorio-da-escola`, objetos `fileiras-de-cadeiras`, `retangulo-em-pedacos`, `balao-de-pensamento`, `numeral-grande`. O que falta desenhar está no [README](README.md).

@@ -6,7 +6,7 @@ Fala completa e Na tela: [roteiro da aula](../aulas/20-a-chance-de-acontecer.rot
 
 ## Clipe video-20-ideia · Tudo o que pode sair
 
-Duração estimada: 61 s (pela fala, com as pausas) · Elenco: Helena, Dedé criança, Debinha criança · Cenário: `cozinha-com-geladeira` · Figurino: Helena `helena-aula`, Dedé criança `dede-casa`, Debinha criança `debinha-casa`
+Duração estimada: 59 s (pela fala, com as pausas) · Elenco: Helena, Dedé criança, Debinha criança · Cenário: `cozinha-com-geladeira` · Figurino: Helena `helena-aula`, Dedé criança `dede-casa`, Debinha criança `debinha-casa`
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -16,7 +16,7 @@ Duração estimada: 61 s (pela fala, com as pausas) · Elenco: Helena, Dedé cri
 | 4 | “Qual sabor tem mais chance de sair?” | conjunto | Nada se mexe. **pausa de 3 s** | Helena `escuta` (curiosa); Dedé `pensar`; Debinha `repouso` | tudo | prever |
 | 5 | “Uva.” | detalhe | Os sete picolés em fila, contados de 1 a 7; os 5 de uva ganham contorno. | só a voz da Helena | caixa | nomear a ideia |
 | 6 | “Mas ter mais chance não é certeza: também pode vir limão.” | comparacao | Três caixas pequenas: a de verdade, com uva e limão; uma só de uva, com “certeza”; e um picolé de morango riscado, com “impossível”. | só a voz da Helena | caixa | separar chance de certeza |
-| 7 | “Diga em voz alta, para a Debinha, outro sabor que é impossível sair dessa caixa.” | conjunto | Volta a caixa com 5 de uva e 2 de limão. **pausa de 3 s** | Helena `escuta` (atencao); Debinha `repouso`; Dedé `repouso` | tudo | passar a vez |
+| 7 | “Imagine outro sabor que é impossível sair dessa caixa.” | conjunto | Volta a caixa com 5 de uva e 2 de limão. **pausa de 3 s** | Helena `escuta` (atencao); Debinha `repouso`; Dedé `repouso` | tudo | passar a vez |
 
 **Último quadro:** a caixa com cinco picolés de uva e dois de limão, enquanto quem assiste diz um sabor impossível.
 
@@ -55,10 +55,10 @@ Duração estimada: 55 s (pela fala, com as pausas) · Elenco: Helena, Dedé cri
 | 4 | “Não tem.” | detalhe | A moeda de perto, com as duas faces lado a lado e 1/2 embaixo de cada uma; a lista fica apagada. | só a voz da Helena | lista | explicar o engano |
 | 5 | “Na quinta jogada pode dar cara de novo ou pode dar coroa.” | detalhe | A lista ganha uma quinta linha com um ponto de interrogação e duas setas iguais, uma para cara e outra para coroa. | só a voz da Helena | moeda | nomear a ideia |
 | 6 | “E olha só: deu cara outra vez!” | conjunto | A moeda cai com a cara para cima; Debinha ri e passa a bola para o Dedé. | Helena `apresentar` (satisfeita); Debinha `surpresa`; Dedé `comemorar` | lista | mostrar o resultado |
-| 7 | “Explique em voz alta para a Debinha por que ninguém podia ter certeza da coroa.” | medio | A cena parada nas duas faces da moeda, com 1/2 em cada uma. **pausa de 3 s** | Helena `escuta` (atencao); Debinha `repouso`; Dedé `repouso` | tudo | passar a vez |
+| 7 | “Pense em como explicar para a Debinha por que ninguém podia ter certeza da coroa.” | medio | A cena parada nas duas faces da moeda, com 1/2 em cada uma. **pausa de 3 s** | Helena `escuta` (atencao); Debinha `repouso`; Dedé `repouso` | tudo | passar a vez |
 
 **Voz da Debinha:** “Agora tem que dar coroa!” A Helena grava o clipe inteiro, com esta frase; na montagem, a voz dela entra no lugar.
 
-**Último quadro:** a moeda com as duas faces, cada uma com um meio, enquanto quem assiste explica em voz alta.
+**Último quadro:** a moeda com as duas faces, cada uma com um meio, enquanto quem assiste pensa na explicação.
 
 **Acervo usado:** `helena`, `dede-crianca`, `debinha-crianca`, cenário `campinho`, objetos `moeda-de-cara-e-coroa`, `folha-de-lista`, `fracao-escrita`. O que falta desenhar está no [README](README.md).

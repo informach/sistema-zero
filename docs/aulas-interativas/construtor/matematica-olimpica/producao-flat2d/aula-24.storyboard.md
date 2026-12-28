@@ -54,10 +54,10 @@ Duração estimada: 66 s (pela fala, com as pausas) · Elenco: Helena, Dedé cri
 | 5 | “Não dá: seriam quarenta e cinco contas, e só há trinta.” | detalhe | 15 + 30 = 45, ao lado de 30; as 15 contas que não existem aparecem só no contorno. | Debinha `surpresa` | pote | explicar o engano |
 | 6 | “Comece pelas barras: uma do Dedé e duas da Debinha, três ao todo.” | detalhe | As contas voltam para o pote; aparecem 3 barras, e cada uma recebe 10. | só a voz da Helena | potinhos | contar certo |
 | 7 | “Dez para o Dedé e vinte para a Debinha.” | conjunto | As contas vão para os potinhos: 10 e 20; ao lado, 10 + 20 = 30. | Helena `apresentar` (satisfeita); Dedé `comemorar`; Debinha `comemorar` | barras | conferir |
-| 8 | “Explique em voz alta para a Debinha por que não dá para começar pela metade.” | medio | A cena parada nas três barras de dez. **pausa de 3 s** | Helena `escuta` (atencao); Debinha `repouso`; Dedé `repouso` | tudo | passar a vez |
+| 8 | “Pense em como explicar para a Debinha por que não dá para começar pela metade.” | medio | A cena parada nas três barras de dez. **pausa de 3 s** | Helena `escuta` (atencao); Debinha `repouso`; Dedé `repouso` | tudo | passar a vez |
 
 **Voz da Debinha:** “O dobro de quinze é trinta: eu fico com trinta!” A Helena grava o clipe inteiro, com esta frase; na montagem, a voz dela entra no lugar.
 
-**Último quadro:** as três barras de dez, uma no potinho do Dedé e duas no da Debinha, enquanto quem assiste explica em voz alta.
+**Último quadro:** as três barras de dez, uma no potinho do Dedé e duas no da Debinha, enquanto quem assiste pensa na explicação.
 
 **Acervo usado:** `helena`, `dede-crianca`, `debinha-crianca`, cenário `mesa-de-artes`, objetos `conta-de-pulseira`, `potinho`, `barra-de-valor`. O que falta desenhar está no [README](README.md).

@@ -56,10 +56,10 @@ Duração estimada: 68 s (pela fala, com as pausas) · Elenco: Helena, Dedé cri
 | 5 | “Não faz.” | detalhe | Na conta torta, o 5 dos décimos de 3,5 e o 5 dos centésimos de 1,25 piscam em cores diferentes, rosa e laranja; depois, o 3 amarelo embaixo do 2 rosa. | Dedé `surpresa` | fitas | explicar o engano |
 | 6 | “Vírgula embaixo de vírgula.” | detalhe | 3,5 desliza até alinhar a vírgula e ganha um 0 nos centésimos: 3,50 + 1,25 = 4,75. | só a voz da Helena | fitas | contar certo |
 | 7 | “Antes de escrever, pense mais ou menos quanto vai dar: três e pouco mais um e pouco passa de quatro.” | medio | As duas fitas emendadas, com 4,75 metros; Dedé corrige a folha. | Helena `apresentar` (satisfeita); Dedé `comemorar`; Debinha `comemorar` | conta | nomear a ideia |
-| 8 | “Explique em voz alta para o Dedé por que o cinco de três vírgula cinco não soma com o cinco dos centésimos.” | medio | A cena parada na conta certa. **pausa de 3 s** | Helena `escuta` (atencao); Dedé `repouso`; Debinha `repouso` | tudo | passar a vez |
+| 8 | “Pense em como explicar para o Dedé por que o cinco de três vírgula cinco não soma com o cinco dos centésimos.” | medio | A cena parada na conta certa. **pausa de 3 s** | Helena `escuta` (atencao); Dedé `repouso`; Debinha `repouso` | tudo | passar a vez |
 
 **Voz do Dedé:** “Deu um vírgula sessenta metros!” A Helena grava o clipe inteiro, com esta frase; na montagem, a voz dele entra no lugar.
 
-**Último quadro:** a conta certa, com as vírgulas alinhadas e o zero no lugar vazio, enquanto quem assiste explica em voz alta.
+**Último quadro:** a conta certa, com as vírgulas alinhadas e o zero no lugar vazio, enquanto quem assiste pensa na explicação.
 
 **Acervo usado:** `helena`, `dede-crianca`, `debinha-crianca`, cenário `auditorio-da-escola`, objetos `fita-de-enfeite`, `conta-armada`, `casas-com-nome`, `numeral-grande`. O que falta desenhar está no [README](README.md).

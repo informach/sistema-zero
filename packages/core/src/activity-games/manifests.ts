@@ -247,7 +247,11 @@ export function faiscaActivityEntry(activity: FaiscaCatalogActivity, level: Leve
           estimatedMinutes: 8,
           prerequisites: [],
           supports: ['Voz do Zappy em todas as falas.', 'Toque no lugar do arraste.'],
-          alternatives: ['Jogar com um adulto lendo e apontando junto.'],
+          alternatives: [
+            perfil.id === 'construtor'
+              ? 'Rever a pergunta e usar as pistas do jogo antes de tentar de novo.'
+              : 'Jogar com um adulto lendo e apontando junto.',
+          ],
           steps: activity.rounds.map((round, index) => ({
             key: `rodada-${index + 1}`,
             title: `Rodada ${index + 1}`,

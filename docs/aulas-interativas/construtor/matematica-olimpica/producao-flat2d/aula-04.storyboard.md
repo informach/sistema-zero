@@ -57,10 +57,10 @@ Duração estimada: 66 s (pela fala, com as pausas) · Elenco: Helena, Dedé cri
 | 4 | “Como você descobre se ele acertou?” | conjunto | Nada se mexe. **pausa de 3 s** | Helena `escuta` (curiosa); Dedé `repouso` | tudo | prever |
 | 5 | “Somando de volta.” | comparacao | Ao lado, 345 + 268 = 613, com o 613 maior que o livro inteiro, 523. | Dedé `surpresa` | conta | conferir |
 | 6 | “Ele tirou o de cima do de baixo.” | detalhe | As setinhas somem; uma dezena vira dez unidades e uma centena vira dez dezenas; embaixo aparecem 5, 5 e 2. | só a voz da Helena | parcelas | corrigir |
-| 7 | “Explique em voz alta para o Dedé por que não dá para virar a conta de uma casa.” | medio | A cena parada na conta certa, com 255 + 268 = 523 ao lado. **pausa de 3 s** | Helena `escuta` (atencao); Dedé `repouso` | tudo | passar a vez |
+| 7 | “Pense em como explicar para o Dedé por que não dá para virar a conta de uma casa.” | medio | A cena parada na conta certa, com 255 + 268 = 523 ao lado. **pausa de 3 s** | Helena `escuta` (atencao); Dedé `repouso` | tudo | passar a vez |
 
 **Voz do Dedé:** “Faltam trezentas e quarenta e cinco páginas!” A Helena grava o clipe inteiro, com esta frase; na montagem, a voz dele entra no lugar.
 
-**Último quadro:** a conta certa, 523 − 268 = 255, com a soma que confere ao lado, enquanto quem assiste explica em voz alta.
+**Último quadro:** a conta certa, 523 − 268 = 255, com a soma que confere ao lado, enquanto quem assiste pensa na explicação.
 
 **Acervo usado:** `helena`, `dede-crianca`, cenário `quarto-do-dede`, objetos `livro-grosso`, `conta-armada`, `quadro-de-ordens`, `numeral-grande`. O que falta desenhar está no [README](README.md).

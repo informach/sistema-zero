@@ -17,11 +17,11 @@ Duração estimada: 65 s (pela fala, com as pausas) · Elenco: Helena, Dedé cri
 | 5 | “Assim não dá para saber: um número está em quilos, e o outro, em gramas.” | detalhe | Um quadro: um pacote de 1 kg de um lado, dez pacotinhos de 100 g do outro e um sinal de igual entre eles. | só a voz da Helena | etiqueta e visor | nomear a ideia |
 | 6 | “Então cinco quilos são cinco mil gramas.” | detalhe | A etiqueta 5 kg vira 5.000 g, ao lado do visor 4.200 g. | Dedé `comemorar` | visor | comparar |
 | 7 | “Com as outras medidas é igual.” | detalhe | Um cartaz com quatro linhas, que aparecem quando ditas: uma garrafa com 1 L = 1.000 mL; uma estradinha com 1 km = 1.000 m; uma fita métrica com 1 m = 100 cm; uma régua com 1 cm = 10 mm. | só a voz da Helena | cartaz | levar a ideia a outros casos |
-| 8 | “Explique em voz alta para o Zappy por que quatro mil e duzentos gramas não passam de cinco quilos.” | conjunto | Volta à mochila na balança, com 5.000 g na etiqueta e 4.200 g no visor. **pausa de 3 s** | Helena `escuta` (atencao); Dedé `repouso` | tudo | passar a vez |
+| 8 | “Pense em como explicar para o Zappy por que quatro mil e duzentos gramas não passam de cinco quilos.” | conjunto | Volta à mochila na balança, com 5.000 g na etiqueta e 4.200 g no visor. **pausa de 3 s** | Helena `escuta` (atencao); Dedé `repouso` | tudo | passar a vez |
 
 **Voz do Zappy:** “Quatro mil e duzentos é muito mais que cinco, então passou?” A Helena grava o clipe inteiro, com esta frase; na montagem, a voz dele entra no lugar.
 
-**Último quadro:** a mochila na balança, com a etiqueta de 5.000 g e o visor de 4.200 g, enquanto quem assiste explica em voz alta.
+**Último quadro:** a mochila na balança, com a etiqueta de 5.000 g e o visor de 4.200 g, enquanto quem assiste pensa na explicação.
 
 **Acervo usado:** `helena`, `dede-crianca`, `zappy`, cenário `quarto-do-dede`, objetos `mochila`, `etiqueta-de-limite`, `balanca-digital`, `pacote-de-um-quilo`, `pacotinho-de-cem-gramas`, `cartaz-de-unidades`, `garrafa-de-um-litro`, `regua`. O que falta desenhar está no [README](README.md).
 
@@ -57,10 +57,10 @@ Duração estimada: 52 s (pela fala, com as pausas) · Elenco: Helena, Debinha c
 | 5 | “Não faz.” | comparacao | Uma balança de dois pratos: a maçã num lado, lá em cima, e o gatinho no outro, embaixo. | Debinha `surpresa` | gatinho | conferir se faz sentido |
 | 6 | “Ela esqueceu o quilo.” | detalhe | O pacote de 1 kg vira 1.000 g e se junta com 50 g; o número entra nas casas: 1.050. | só a voz da Helena | visor | explicar o engano |
 | 7 | “E o zero fica ali, guardando a casa das centenas, porque, fora os mil, não há nenhuma centena.” | detalhe | O 0 da centena ganha contorno; a ficha passa a mostrar 1.050 g, e a Debinha sorri. | Debinha `comemorar` | casas | nomear a ideia |
-| 8 | “Explique em voz alta para a Debinha onde estava o engano dela.” | medio | A cena parada na ficha com 1.050 g. **pausa de 3 s** | Helena `escuta` (atencao); Debinha `repouso` | tudo | passar a vez |
+| 8 | “Pense em como explicar para a Debinha onde estava o engano dela.” | medio | A cena parada na ficha com 1.050 g. **pausa de 3 s** | Helena `escuta` (atencao); Debinha `repouso` | tudo | passar a vez |
 
 **Voz da Debinha:** “Pronto: ele pesa cento e cinquenta gramas!” A Helena grava o clipe inteiro, com esta frase; na montagem, a voz dela entra no lugar.
 
-**Último quadro:** a ficha do gatinho com 1.050 g, com o zero da centena pulsando, enquanto quem assiste explica em voz alta.
+**Último quadro:** a ficha do gatinho com 1.050 g, com o zero da centena pulsando, enquanto quem assiste pensa na explicação.
 
 **Acervo usado:** `helena`, `debinha-crianca`, cenário `clinica-veterinaria`, objetos `gatinho`, `balanca-digital`, `ficha-do-gatinho`, `maca`, `pacote-de-um-quilo`, `casas-com-nome`, `numeral-grande`. O que falta desenhar está no [README](README.md).

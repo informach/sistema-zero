@@ -57,10 +57,10 @@ Duração estimada: 61 s (pela fala, com as pausas) · Elenco: Helena, Dedé cri
 | 5 | “Não chega.” | superior | A mão direita da Debinha acende e aponta para a esquerda do mapa, longe da sorveteria. | só a voz da Helena | sorveteria | explicar o engano |
 | 6 | “Um jeito de conferir é girar o mapa até ela andar para cima.” | superior | O mapa inteiro gira meia volta; a Debinha agora anda para cima, e a sorveteria está à esquerda. | só a voz da Helena | nada | mostrar como conferir |
 | 7 | “A ordem certa era: vire à esquerda.” | conjunto | Debinha vira, anda e chega à sorveteria; Dedé ri em casa, com o telefone. | Helena `apresentar` (satisfeita); Debinha `comemorar`; Dedé `surpresa` | mapa | mostrar o resultado |
-| 8 | “Explique em voz alta para o Dedé de quem é a direita que vale numa ordem.” | medio | A cena parada no mapa girado. **pausa de 3 s** | Helena `escuta` (atencao); Dedé `repouso`; Debinha `repouso` | tudo | passar a vez |
+| 8 | “Pense em como explicar para o Dedé de quem é a direita que vale numa ordem.” | medio | A cena parada no mapa girado. **pausa de 3 s** | Helena `escuta` (atencao); Dedé `repouso`; Debinha `repouso` | tudo | passar a vez |
 
 **Voz do Dedé:** “A sorveteria está à direita, então vire à direita!” A Helena grava o clipe inteiro, com esta frase; na montagem, a voz dele entra no lugar.
 
-**Último quadro:** o mapa virado, com a Debinha andando para cima e a sorveteria à esquerda dela, enquanto quem assiste explica em voz alta.
+**Último quadro:** o mapa virado, com a Debinha andando para cima e a sorveteria à esquerda dela, enquanto quem assiste pensa na explicação.
 
 **Acervo usado:** `helena`, `dede-crianca`, `debinha-crianca`, cenário `mapa-do-bairro`, objetos `mapa-de-ruas`, `telefone`, `sorveteria`, `seta-de-quem-anda`. O que falta desenhar está no [README](README.md).
