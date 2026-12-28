@@ -10,6 +10,7 @@ import type { MultiplayerActor, SeatSession } from '../../domain/actor'
 import type {
   HostingDecision,
   HostingPolicy,
+  RoomOpener,
   SeatParticipant,
   SeatPolicyRoom,
 } from '../../domain/ports/hosting-policy.port'
@@ -46,14 +47,18 @@ export class MembersHostingPolicy implements HostingPolicy {
   }): Promise<HostingDecision> {
     // 5.4: o convidado gratuito nunca hospeda (o Members também recusa).
     if (input.actor.session?.kind === 'guest') return refused
-    // O projeto salvo é privado de quem o fez, e a sala da publicação (MP-27) é do autor do post
-    // (a fonte já conferiu no Members): só o próprio perfil autor abre, com a regra do editor.
-    if (authorOf(input.origin).profileId !== input.actor.subjectId.toLowerCase()) return refused
+    // O projeto salvo é privado de quem o fez: só o próprio perfil autor abre. A sala da publicação
+    // (MP-27) também pode ser aberta por outra pessoa do mesmo público (MP-45, 28/12/2026; a fonte
+    // já conferiu no Members que o post está visível): quem abre responde com o PRÓPRIO direito de
+    // hospedar (a regra do editor, as chaves do responsável e o tempo do dia), nunca com o do autor.
+    const author = authorOf(input.origin)
+    const self = author.profileId === input.actor.subjectId.toLowerCase()
+    if (!self && input.origin.kind !== 'publication') return refused
     if (!input.actor.edge) return refused
     return this.ask(
       {
         purpose: 'host',
-        author: authorOf(input.origin),
+        author: self ? author : openerOf(input.actor, author.audience),
         language: input.language,
         edge: input.actor.edge,
         // A regra do editor: quem ainda vai ganhar alguma destas extensões não abre a sala.
@@ -68,11 +73,19 @@ export class MembersHostingPolicy implements HostingPolicy {
     origin: RoomOrigin
     language: 'javascript' | 'python'
     now: Date
+    opener?: RoomOpener
   }): Promise<HostingDecision> {
     return this.ask(
       {
         purpose: 'host',
-        author: authorOf(input.origin),
+        // MP-45: o lugar de quem abriu a sala do jogo de outro autor reconfere o direito dele.
+        author: input.opener
+          ? {
+              accountId: input.opener.accountId.toLowerCase(),
+              profileId: input.opener.profileId.toLowerCase(),
+              audience: input.opener.audience,
+            }
+          : authorOf(input.origin),
         language: input.language,
         edge: null,
         ...(input.teamPreview ? { teamPreview: true as const } : {}),
@@ -202,6 +215,15 @@ export class MembersHostingPolicy implements HostingPolicy {
   }
 }
 
+/** Quem abre a sala do jogo de outro autor (MP-45): a própria pessoa, no público da publicação. */
+function openerOf(actor: MultiplayerActor, audience: 'kids' | 'adult') {
+  return {
+    accountId: actor.accountId.toLowerCase(),
+    profileId: actor.subjectId.toLowerCase(),
+    audience,
+  }
+}
+
 /** O autor da origem (projeto salvo ou publicação), como a sala o grava. */
 function authorOf(origin: RoomOrigin) {
   const author = roomOriginAuthor(origin)
@@ -221,11 +243,13 @@ export class HostOrTeamSeats implements Pick<HostingPolicy, 'authorizeSeat'> {
     admitted: boolean
     now: Date
   }): Promise<HostingDecision> {
-    // Só o autor entra sem outra pergunta (os direitos dele são os da sala, reconferidos por ela).
+    // Só o autor entra sem outra pergunta (os direitos dele são os da sala, reconferidos por ela),
+    // e quem abriu a sala do jogo de outro autor (MP-45; o lugar dele reconfere o direito próprio).
     // Quem herdou a vez de anfitrião (5.3c) entra como entrou antes: pelo pedido aprovado.
+    const self = input.actor.subjectId.toLowerCase()
     if (
-      input.actor.subjectId.toLowerCase() ===
-      roomOriginAuthor(input.room.origin).profileId.toLowerCase()
+      self === roomOriginAuthor(input.room.origin).profileId.toLowerCase() ||
+      (input.room.opener != null && self === input.room.opener.profileId.toLowerCase())
     )
       return {
         allowed: true,

@@ -82,7 +82,8 @@ function actorAudience(actor: MultiplayerActor): 'kids' | 'adult' {
  *    ambiente (a mesma base de `MP_WORLD_MAP_RUNTIME_URL`), em https (http só em loopback de
  *    teste); fora disso, nenhum pedido de rede.
  * 2. O autor vem do Members (`PUBLICATION_AUTHOR_PATH`, token da regra de hospedagem): só abre o
- *    post visível, com a conta guardada, do PRÓPRIO perfil e conta de quem pede, no público dele.
+ *    post visível, com a conta guardada, no público de quem pede. Quem pede pode ser o autor (da
+ *    conta dele) ou outra pessoa (MP-45, 28/12/2026): o vínculo é sempre o do autor.
  * 3. A fonte é lida uma vez, sem redirecionamento nem cookie, com teto de bytes; a revisão e o
  *    hash dos cabeçalhos e o SHA-256 dos bytes têm de bater com o pin.
  * 4. O projeto é compilado com o MESMO compilador do projeto salvo, com os mesmos desfechos.
@@ -145,9 +146,13 @@ export class PublicationOriginSource implements PublicationVisibility {
     )
     if (!author) return unresolved
     if (!author.visible) return refused('PUBLICATION_HIDDEN')
+    // Sem conta guardada, o autor não está comprovado: a sala não teria a quem dar o crédito.
+    if (author.accountId === null) return unresolved
+    // MP-45 (28/12/2026): outra pessoa também abre a sala do jogo VISÍVEL no Mural, no mesmo
+    // público; o vínculo continua sendo do autor (crédito, as três salas dele e a reconferência da
+    // publicação). Quem pede como o próprio autor tem de ser da conta dele.
     if (
-      author.accountId === null ||
-      author.authorId.toLowerCase() !== actor.subjectId.toLowerCase() ||
+      author.authorId.toLowerCase() === actor.subjectId.toLowerCase() &&
       author.accountId.toLowerCase() !== actor.accountId.toLowerCase()
     )
       return unresolved
