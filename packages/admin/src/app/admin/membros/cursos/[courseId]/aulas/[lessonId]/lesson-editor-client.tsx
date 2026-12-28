@@ -1916,6 +1916,7 @@ function LessonEditorSession({
                       (s) => s.completion !== undefined,
                     )}
                     kids={courseInfo?.audience === 'kids'}
+                    missoesHref={`/admin/membros/cursos/${courseId}/aulas/${lessonId}/missoes`}
                     value={interactiveFields}
                     onChange={(interactive) => setBlockForm((form) => ({ ...form, interactive }))}
                   />

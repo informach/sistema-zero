@@ -7,11 +7,12 @@
  *   … --conferir                                                           só diz o que ficou para trás
  *
  * As missões ficam em `docs/aulas-interativas/<faixa>/simuladores/missoes`. O resultado vai para
- * `simuladores/bibliotecas`, `simuladores/cursos` e, no Admin, para os modelos de laboratório.
+ * `simuladores/bibliotecas`, `simuladores/cursos` e, no Admin, para `missoes-do-computador/<faixa>.json`.
  */
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs'
 import { dirname, relative, resolve } from 'node:path'
 import { isDeepStrictEqual } from 'node:util'
+import { missoesDoAdmin } from './admin'
 import { aulasDoConstrutor } from './aulas'
 import { AULAS_DA_FAIXA, bibliotecasDa, FAIXAS, type Materias, RAIZ } from './bibliotecas'
 import type { Faixa, Parada } from './missao'
@@ -42,7 +43,8 @@ function salvar(caminho: string, dado: unknown) {
   }
   mkdirSync(dirname(caminho), { recursive: true })
   writeFileSync(caminho, typeof dado === 'string' ? dado : `${JSON.stringify(dado, null, 2)}\n`)
-  if (caminho.endsWith('.json') && !relative(RAIZ, caminho).startsWith('..')) escritos.push(caminho)
+  // O texto já vem no formato final; só o dado passa pelo formatador.
+  if (typeof dado !== 'string' && !relative(RAIZ, caminho).startsWith('..')) escritos.push(caminho)
 }
 
 /** As missões da faixa, ou nada quando ela ainda não tem. */
@@ -66,7 +68,8 @@ if (import.meta.main) {
       salvar(resolve(AULAS_DA_FAIXA(faixa), `simuladores/bibliotecas/${lote.key}.json`), lote)
       if (destino) salvar(resolve(destino, `bibliotecas/${lote.key}.json`), lote)
     }
-    if (faixa === 'construtor') aulasDoConstrutor(lotes, salvar, destino)
+    const dasAulas = faixa === 'construtor' ? aulasDoConstrutor(salvar, destino) : []
+    missoesDoAdmin(faixa, lotes, dasAulas, salvar)
     console.log(`${faixa}: ${lotes.length} lotes`)
   }
   if (velhos.length) {

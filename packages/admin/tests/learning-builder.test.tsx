@@ -11,6 +11,7 @@ const { createRoot } = await import('react-dom/client')
 const { EMPTY_LEARNING, LearningBuilder } = await import(
   '../src/components/editor/learning-builder'
 )
+const { carregarMissoes } = await import('../src/lib/missoes-do-computador')
 
 /**
  * ⚠️ Estes testes montam o COMPONENTE, e não as regras puras.
@@ -444,34 +445,43 @@ test('a caixa de dispensar pergunta só existe na cena que a oferece', async () 
   }
 })
 
-test('o catálogo permite testar e reiniciar sem alterar o manifesto aberto', async () => {
-  const b = await montar(EMPTY_LEARNING, { kids: true })
-  const button = (label: string) => {
-    const el = [...b.container.querySelectorAll('button')].find(
-      (e) => e.textContent?.trim() === label,
-    )
-    if (!el) throw Error(label)
-    return el
-  }
-  try {
-    await act(async () => button('Modelos de laboratório').click())
-    expect(b.texto).toContain('Copiar interação')
-    const area = b.container.querySelector<HTMLTextAreaElement>(
-      'textarea[aria-label="Interação do laboratório"]',
-    )
-    expect(JSON.parse(area!.value).config.mechanic).toBe('simulador')
-    await act(async () => button('Testar missão').click())
-    // Aguarde o mesmo chunk que a prévia carrega sob demanda.
-    await act(async () => {
+test('a missão que já está na aula é testada e conferida sem mudar o manifesto aberto', async () => {
+  const [missao] = await carregarMissoes('construtor')
+  const { config, prompt, hints, solution } = missao!.interaction
+  const inicial = {
+    ...EMPTY_LEARNING,
+    activity: {
+      type: 'faisca-game',
+      momentos: [
+        {
+          key: 'bancada',
+          title: 'Minha bancada',
+          rever: 'Confira novamente.',
+          interaction: { config, prompt, hints, solution },
+        },
+      ],
+    },
+  } as unknown as InteractiveBlock
+  const b = await montar(inicial, { kids: true })
+  const tocar = (nome: string) =>
+    act(async () => {
+      const el = [...b.container.querySelectorAll('button')].find(
+        (e) => e.textContent?.trim() === nome,
+      )
+      if (!el) throw Error(nome)
+      el.click()
+      // Aguarde o mesmo pedaço que a prévia carrega sob demanda.
+      await import('../src/components/editor/testar-missao')
       await import('@sistemazero/member-shell/components/simulador')
     })
-    const first = b.container.querySelector<HTMLButtonElement>('.kz-programas button')
-    expect(first).toBeTruthy()
-    await act(async () => first!.click())
-    expect(b.container.querySelector('.kz-programa')).toBeTruthy()
-    await act(async () => button('Reiniciar prévia').click())
-    expect(b.container.querySelector('.kz-programa')).toBeNull()
-    expect(b.value).toEqual(EMPTY_LEARNING)
+  try {
+    await tocar('Testar missão')
+    expect(b.texto).toContain('O que já foi feito')
+    expect(b.texto).toContain(missao!.conferencia!.regras[0]!.texto)
+    await tocar('Conferir regras')
+    expect(b.texto).toContain('Pronta para usar')
+    expect(b.texto).toContain('O caminho do exemplo')
+    expect(b.value).toEqual(inicial)
   } finally {
     await b.fechar()
   }

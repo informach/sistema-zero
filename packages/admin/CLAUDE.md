@@ -110,6 +110,20 @@ leitura do trabalho junto).
   `tests/activity-manifests-browser.mjs` (UI real, fontes canônicas, API simulada). A prova SQL
   real e as verificações de acesso ficam nas suítes Members/BFF; esta UI não as substitui.
 
+## Missões do computador: escolher, testar, conferir e levar para a aula (28/12/2026)
+
+- A página é `membros/cursos/[courseId]/aulas/[lessonId]/missoes`, aberta pelo "Ver missões" do editor de atividades
+  de curso kids (`missoesHref` no `LearningBuilder`). Faixa, missão e aba moram no endereço, por `history.pushState`:
+  o Voltar do navegador anda pelas abas e os filtros ficam. A faixa e a matéria começam pelas marcações do curso.
+- O catálogo é gerado (`src/lib/missoes-do-computador/<faixa>.json`, por
+  `docs/aulas-interativas-tecnico/computador/gerar.ts`) e cada faixa só é baixada quando escolhida. Não edite à mão.
+- `conferir.ts` roda o exemplo da missão no motor do core e diz qual regra ele não cumpre; `em-palavras.ts` escreve
+  regra e ação em frases. `ConferirMissao` serve à página e à missão que já está na aula.
+- `testar-missao.tsx` (carregada sob demanda) mostra a tela da criança com "O que já foi feito" ao lado. Ela depende das
+  cores do Kids: o `globals.css` importa `@sistemazero/ui/palettes.css`. Sem ela, balão, cartões e bordas somem.
+- Testes: `tests/missoes-do-computador.test.ts` (todas as missões, em palavras) e `tests/missoes-browser.mjs` (joga a
+  página num navegador em três tamanhos e grava as fotos em `.cache/missoes-do-admin`).
+
 ## Bibliotecas: autoria e importação de desafios interativos (08/12/2026)
 
 - A variante `modality: 'interactive'` usa `format: 'solve'` e desafios `ordering`, `grid_path`
