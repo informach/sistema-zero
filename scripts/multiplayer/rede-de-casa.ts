@@ -16,14 +16,13 @@
  *   bater, tick por tick, inclusive no pc3 depois da volta.
  *
  * Uso: bun scripts/multiplayer/rede-de-casa.ts --pacote <zip baixado> --pasta <trabalho>
- *      [--relatorio <arquivo.json>]
+ *      [--relatorio <arquivo.json>] [--python <python para abrir o zip>]
  * Precisa do Docker (Linux). Nada aqui é pulado: faltar o Docker, a internet sumir antes da
  * imagem ficar pronta ou qualquer hash diferente reprova.
  */
 import { type ChildProcess, spawn, spawnSync } from 'node:child_process'
 import { mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
-import { dirname, join, resolve, sep } from 'node:path'
-import { unzipSync } from 'fflate'
+import { dirname, join, resolve } from 'node:path'
 
 const argumento = (nome: string) => {
   const indice = process.argv.indexOf(`--${nome}`)
@@ -32,6 +31,8 @@ const argumento = (nome: string) => {
 const zip = argumento('pacote')
 const trabalho = resolve(argumento('pasta') ?? '.cache/multiplayer-rede-de-casa')
 const saida = argumento('relatorio')
+// Só para abrir o zip na máquina do ensaio (os computadores têm o Python da imagem).
+const python = argumento('python') ?? 'python3'
 if (!zip)
   throw new Error('Uso: bun scripts/multiplayer/rede-de-casa.ts --pacote <zip> --pasta <dir>')
 
@@ -118,19 +119,15 @@ function limpar() {
   docker(['network', 'rm', REDE], { aceitarFalha: true })
 }
 
-/** O zip baixado aberto numa pasta, como a família faria (nada a mais, nada a menos). */
+/** O zip baixado aberto numa pasta, como a família faria (o `zipfile` do Python, que recusa
+ * caminhos para fora da pasta; a raiz do monorepo não tem leitor de zip como dependência). */
 function abrir(destino: string) {
   rmSync(destino, { recursive: true, force: true })
-  const raiz = resolve(destino)
-  for (const [caminho, bytes] of Object.entries(unzipSync(new Uint8Array(readFileSync(zip!))))) {
-    if (caminho.endsWith('/')) continue
-    const alvo = resolve(raiz, caminho)
-    if (!alvo.startsWith(`${raiz}${sep}`))
-      throw new Error(`Caminho fora da pasta no zip: ${caminho}`)
-    mkdirSync(dirname(alvo), { recursive: true })
-    writeFileSync(alvo, bytes)
-  }
-  return JSON.parse(readFileSync(join(raiz, 'sistemazero_multiplayer/partida.json'), 'utf8')) as {
+  const r = spawnSync(python, ['-I', '-m', 'zipfile', '-e', zip!, destino], { encoding: 'utf8' })
+  if (r.status !== 0) throw new Error(`Não abri ${zip}: ${r.stdout}${r.stderr}`)
+  return JSON.parse(
+    readFileSync(join(destino, 'sistemazero_multiplayer/partida.json'), 'utf8'),
+  ) as {
     motor: string
   }
 }

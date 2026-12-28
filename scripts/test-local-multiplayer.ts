@@ -24,19 +24,10 @@
  * `xvfb-run`). Nada aqui é pulado: faltar uma biblioteca ou uma tela reprova.
  */
 import { type ChildProcess, spawn, spawnSync } from 'node:child_process'
-import {
-  copyFileSync,
-  existsSync,
-  mkdirSync,
-  readdirSync,
-  readFileSync,
-  rmSync,
-  writeFileSync,
-} from 'node:fs'
+import { copyFileSync, existsSync, mkdirSync, readdirSync, rmSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
-import { dirname, join, resolve, sep } from 'node:path'
+import { join, resolve } from 'node:path'
 import { deflateSync } from 'node:zlib'
-import { unzipSync } from 'fflate'
 import type { PythonMultiplayerEngineId } from '../packages/studio/src/export/pythonMultiplayerLocal'
 import { MODOS, MOTORES, type Modo, montarEnsaio } from './multiplayer/pacote-local'
 import { programaDoEnsaio } from './multiplayer/pacote-local-programas'
@@ -252,28 +243,32 @@ interface Resultado {
 }
 const esperadas = [1, 2, 3, 4].slice(0, jogadores)
 
-/** O zip baixado no navegador, aberto numa pasta como a família faria (sem nada a mais). */
+/**
+ * O zip baixado no navegador, aberto numa pasta como a família faria (nada a mais). O `zipfile` do
+ * próprio Python abre (e recusa caminhos para fora da pasta); a raiz do monorepo não tem um leitor
+ * de zip como dependência.
+ */
 function abrirZip(zip: string, destino: string) {
   rmSync(destino, { recursive: true, force: true })
-  const raiz = resolve(destino)
-  for (const [caminho, bytes] of Object.entries(unzipSync(new Uint8Array(readFileSync(zip))))) {
-    if (caminho.endsWith('/')) continue
-    const alvo = resolve(raiz, caminho)
-    if (!alvo.startsWith(`${raiz}${sep}`))
-      throw new Error(`Caminho fora da pasta no zip: ${caminho}`)
-    mkdirSync(dirname(alvo), { recursive: true })
-    writeFileSync(alvo, bytes)
-  }
+  const r = spawnSync(python, ['-I', '-m', 'zipfile', '-e', zip, destino], { encoding: 'utf8' })
+  if (r.status !== 0) throw new Error(`Não abri ${zip}: ${r.stdout}${r.stderr}`)
 }
 
-/** O modo das regras que o editor compilou e pôs no zip. */
+/** O motor e o modo das regras que o editor compilou e pôs no zip (`partida.json`). */
 function modoDoZip(zip: string): { motor: PythonMultiplayerEngineId; modo: Modo } {
-  const arquivos = unzipSync(new Uint8Array(readFileSync(zip)), {
-    filter: (arquivo) => arquivo.name === 'sistemazero_multiplayer/partida.json',
-  })
-  const partida = JSON.parse(
-    new TextDecoder().decode(arquivos['sistemazero_multiplayer/partida.json']),
+  const r = spawnSync(
+    python,
+    [
+      '-I',
+      '-c',
+      'import sys, zipfile; sys.stdout.write(zipfile.ZipFile(sys.argv[1]).read(sys.argv[2]).decode("utf-8"))',
+      zip,
+      'sistemazero_multiplayer/partida.json',
+    ],
+    { encoding: 'utf8' },
   )
+  if (r.status !== 0) throw new Error(`Sem partida.json em ${zip}: ${r.stderr}`)
+  const partida = JSON.parse(r.stdout)
   return { motor: partida.motor, modo: JSON.parse(partida.regras.texto).mode }
 }
 const resultados: Resultado[] = []
