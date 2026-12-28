@@ -1,0 +1,215 @@
+{
+  "versao": 1,
+  "cenario": "mata-base",
+  "esperaViva": true,
+  "atores": [
+    {
+      "id": "helena",
+      "x": 217,
+      "y": 154,
+      "escala": 1.12
+    },
+    {
+      "id": "dede-crianca",
+      "x": 1806,
+      "y": 493,
+      "escala": 0.59
+    },
+    {
+      "id": "debinha-crianca",
+      "x": 1613,
+      "y": 412,
+      "escala": 0.68
+    }
+  ],
+  "pecas": [
+    {
+      "arte": "mata-06-1-0",
+      "id": "mata-06-1-0",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "ate": "o rádio da estação manda números,",
+      "entrada": "fixa",
+      "seca": true
+    },
+    {
+      "arte": "mata-06-1-1",
+      "id": "mata-06-1-1",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "de": "o rádio da estação manda números,",
+      "ate": "dividiu o desenho numa grade de quadradinhos.",
+      "entrada": "fixa",
+      "seca": true
+    },
+    {
+      "arte": "mata-06-1-2",
+      "id": "mata-06-1-2",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "de": "dividiu o desenho numa grade de quadradinhos.",
+      "ate": "a Debinha montou a grade começando pela linha de baixo.",
+      "entrada": "fixa",
+      "seca": true
+    },
+    {
+      "arte": "mata-06-1-3",
+      "id": "mata-06-1-3",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "de": "pintado vira um, vazio vira zero.",
+      "ate": "sai um, um, um."
+    },
+    {
+      "arte": "mata-06-1-4",
+      "id": "mata-06-1-4",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "de": "sai um, um, um.",
+      "ate": "a Debinha montou a grade começando pela linha de baixo."
+    },
+    {
+      "arte": "mata-06-1-5",
+      "id": "mata-06-1-5",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "de": "Leia comigo a segunda linha, número por número.",
+      "ate": {
+        "fala": "Zero, um, zero:",
+        "offset": 0.24
+      },
+      "seca": true
+    },
+    {
+      "arte": "mata-06-1-6",
+      "id": "mata-06-1-6",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "de": {
+        "fala": "Zero, um, zero:",
+        "offset": 0.24
+      },
+      "ate": "a Debinha montou a grade começando pela linha de baixo."
+    },
+    {
+      "arte": "mata-06-1-7",
+      "id": "mata-06-1-7",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "de": "a Debinha montou a grade começando pela linha de baixo.",
+      "ate": {
+        "fala": "A legenda diz o que pintar",
+        "offset": 0.24
+      },
+      "entrada": "fixa",
+      "seca": true
+    },
+    {
+      "arte": "mata-06-1-8",
+      "id": "mata-06-1-8",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "de": "Por que os dois precisam combinar a legenda e também por onde começar a ler?",
+      "ate": {
+        "fala": "A legenda diz o que pintar",
+        "offset": 0.24
+      }
+    },
+    {
+      "arte": "mata-06-1-9",
+      "id": "mata-06-1-9",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "de": {
+        "fala": "A legenda diz o que pintar",
+        "offset": 0.24
+      },
+      "entrada": "fixa",
+      "seca": true
+    }
+  ],
+  "camera": [
+    {
+      "alvo": "mata-06-1-2",
+      "plano": "detalhe",
+      "zoom": 1.5,
+      "centroX": 960,
+      "centroY": 523,
+      "entradaS": 0,
+      "saidaS": 0,
+      "de": "pintado vira um, vazio vira zero.",
+      "ate": "a Debinha montou a grade começando pela linha de baixo.",
+      "compor": [
+        {
+          "ids": [
+            "helena",
+            "dede-crianca",
+            "debinha-crianca"
+          ],
+          "ocultar": true,
+          "firme": true
+        }
+      ]
+    }
+  ],
+  "gestos": [
+    {
+      "ator": "helena",
+      "em": "dividiu o desenho numa grade de quadradinhos.",
+      "pose": "apresentar",
+      "segundos": 1.3
+    },
+    {
+      "ator": "dede-crianca",
+      "em": "Leia comigo a segunda linha, número por número.",
+      "pose": "pensar",
+      "segundos": 1.3
+    },
+    {
+      "ator": "dede-crianca",
+      "em": "Ué, o T saiu de ponta-cabeça!",
+      "pose": "cara-surpresa",
+      "segundos": 1.25
+    },
+    {
+      "ator": "helena",
+      "em": "Leia comigo a segunda linha, número por número.",
+      "pose": "cara-curiosa",
+      "segundos": 1.4
+    },
+    {
+      "ator": "helena",
+      "em": "Por que os dois precisam combinar a legenda e também por onde começar a ler?",
+      "pose": "cara-curiosa",
+      "segundos": 1.4
+    }
+  ],
+  "situacoes": [
+    {
+      "acao": "Um T pelo rádio",
+      "ilustracao": "mata-06-1-0"
+    }
+  ],
+  "dialogos": [
+    {
+      "ator": "debinha-crianca",
+      "fala": "Ué, o T saiu de ponta-cabeça!",
+      "tomada": "fala-d32515414b9816a8da5e51e0"
+    }
+  ],
+  "som": {
+    "ambiente": "jardim",
+    "volume": 0.21,
+    "efeitos": []
+  }
+}

@@ -463,6 +463,7 @@ export function prepare(e: Entry, r: Recipe, out: string, draft: boolean) {
     margin,
     e.curso === 'olitef-faisca-fundamentos' ||
       e.faixa === 'explorador' ||
+      e.faixa === 'construtor' ||
       CURSOS_DA_CENA_VIVA.includes(e.curso) ||
       (e.curso === 'matematica-olimpica-faisca' && e.c.aula >= 3),
     r.tratamentoVoz,

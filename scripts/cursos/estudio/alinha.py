@@ -57,6 +57,11 @@ if not result.exists():
  # O G2P remove o algarismo de B3. Preserve o identificador das
  # legendas com a pronúncia de "bê" e "três" no léxico brasileiro.
  extra=[]
+ # Coordenadas, coluna e código do binóculo da Estação da Mata.
+ for termo,sons in {'b2':'b e d o j s','c3':'s e t ɾ e j s','2':'d o j s','4':'k w a t ɾ u'}.items():
+  if termo in missing:
+   extra.append(termo+'\t'+sons)
+   missing.remove(termo)
  if 'b3' in missing:
   extra.append('b3\tb e t ɾ e j s')
   missing.remove('b3')
@@ -108,5 +113,11 @@ if not result.exists():
   print('trechos soltos:',solta(data,audio))
   (folder/'tmp.json').write_text(json.dumps(data,ensure_ascii=False),encoding='utf8')
  (folder/'tmp.json').replace(result)
-(work/(name+'.json')).write_text(json.dumps(dict(json.loads(result.read_text(encoding='utf8')),source=key,voice=digest(voice),script=hashlib.sha256(text.encode()).hexdigest()),ensure_ascii=False),encoding='utf8')
+data=json.loads(result.read_text(encoding='utf8'))
+# No fim exato do áudio, o MFA às vezes inclui uma linha vazia sem duração.
+for tier in data['tiers'].values():
+ entries=tier['entries']
+ if entries and entries[-1][0]==entries[-1][1] and not entries[-1][2]:
+  entries.pop()
+(work/(name+'.json')).write_text(json.dumps(dict(data,source=key,voice=digest(voice),script=hashlib.sha256(text.encode()).hexdigest()),ensure_ascii=False),encoding='utf8')
 print(name,key)
