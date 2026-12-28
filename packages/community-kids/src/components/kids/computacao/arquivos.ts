@@ -1,6 +1,6 @@
 import type { Nivel } from './catalogo'
 
-/** Os mesmos endereços no documento inicial e na montagem do quadro. */
+/** Endereços públicos somente da edição selecionada e dos arquivos comuns do quadro. */
 export function arquivosDaTela(nivel: Nivel) {
   const path = '/computacao-faisca/'
   const pastas: Record<Nivel, string> = {

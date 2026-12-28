@@ -22,6 +22,7 @@ import { type MouseEvent, type ReactNode, useEffect, useRef, useState } from 're
 import { itemStatus } from '@/lib/band-tracks'
 import { type JanelaDaEtapa, janelaDaEtapa } from '@/lib/etapa'
 import { lerMapa } from '../bibliotecas/adiantado'
+import { mapaDeComputacao } from '../computacao/catalogo'
 import { ChamarAdulto } from '../moldura/chamar-adulto'
 import { useFaixa } from '../moldura/faixa'
 import { PedagogicalDifficultyBadges } from '../pedagogical-difficulty-badges'
@@ -145,15 +146,25 @@ function AbrirEtapa({
   const entry = useLearningEntry()
   const preparar = useRef<typeof import('../bibliotecas/preparar-mapa').prepararEtapa | null>(null)
   const comMapa = !!href && item.kind === 'library' && (item.library?.total ?? 0) > 1
-  // Na janela só se carrega o módulo. As leituras começam ao confirmar a navegação.
+  // A janela antecipa só a arte pública e o módulo desta etapa. Não buscar o jogo,
+  // o acesso nem o andamento até a confirmação. Respeitar a economia de dados.
   useEffect(() => {
-    if (comMapa)
-      void import('../bibliotecas/preparar-mapa')
-        .then(({ prepararEtapa }) => {
-          preparar.current = prepararEtapa
-        })
-        .catch(() => undefined)
-  }, [comMapa])
+    if (!comMapa || !item.library) return
+    const { activities } = item.library
+    let ativa = true
+    void import('../bibliotecas/preparar-mapa')
+      .then(({ prepararEtapa }) => {
+        if (!ativa) return
+        preparar.current = prepararEtapa
+        const rede = (navigator as Navigator & { connection?: { saveData?: boolean } }).connection
+        if (!rede?.saveData) prepararEtapa(activities, 'janela')
+      })
+      .catch(() => undefined)
+    return () => {
+      ativa = false
+      preparar.current = null
+    }
+  }, [comMapa, item.library])
   const faixa = useFaixa() ?? 'construtor'
   const { tipo, plaquinha, frase, conta, acao } = janelaDaEtapa(item, faixa, {
     abre: href !== null,
@@ -194,7 +205,9 @@ function AbrirEtapa({
               // Só quando a criança confirma. Uma prova única pula o mapa.
               if (comMapa && item.library) {
                 const { libraryId, activities } = item.library
-                const comAcesso = preparar.current?.(activities)
+                // Se a criança for mais rápida que a importação, a chave de Computação
+                // ainda sai junto com o acervo, sem esperar a montagem da página.
+                const comAcesso = preparar.current?.(activities) ?? !!mapaDeComputacao(activities)
                 if (!preparar.current)
                   void import('../bibliotecas/preparar-mapa')
                     .then(({ prepararEtapa }) => prepararEtapa(activities))
