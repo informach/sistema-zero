@@ -7,7 +7,7 @@ import type { ParteDaGravacao } from '../live-stage'
 const minutos = (seconds: number) =>
   `${Math.floor(seconds / 60)}:${String(Math.floor(seconds % 60)).padStart(2, '0')}`
 
-/** O vídeo num cartão e, embaixo, as partes da aula: tocar numa leva ao trecho dela. */
+/** O vídeo num cartão e, ao lado quando couber, as partes da aula: tocar numa leva ao trecho dela. */
 export function GravacaoComPartes({
   partes,
   atual,
@@ -21,7 +21,7 @@ export function GravacaoComPartes({
   children: ReactNode
 }) {
   return (
-    <div className="flex flex-col gap-(--fx-vao)">
+    <div className="kz-gravacao flex flex-col gap-(--fx-vao)">
       <Cartao className="p-[calc(var(--fx-vao)*.5)]">{children}</Cartao>
       {partes.length ? (
         <Cartao

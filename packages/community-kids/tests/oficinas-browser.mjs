@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict'
+import { fileURLToPath } from 'node:url'
 import { runKidsComponentBrowser } from './fixtures/kids-component-browser.mjs'
 import { depois, esperar, percorrerTelas, tocar } from './fixtures/percorrer-telas.mjs'
 
@@ -255,6 +256,54 @@ async function conferirDestaque(page) {
   await page.evaluate(() => window.scrollTo({ top: 0, behavior: 'instant' }))
 }
 
+// Posição e tamanho da ação de encerramento nas pranchas de 1440 px.
+// A proposta da Faísca não tem uma prancha própria de encerramento.
+const ACOES_FIM = {
+  explorador: [978, 212, 386, 70],
+  construtor: [1098, 206, 272, 62],
+  inventor: [1128, 179, 248, 58],
+  arquiteto: [1147, 164, 231, 52],
+  visionario: [1150, 155, 231, 52],
+  realizador: [1153, 146, 231, 52],
+}
+
+const conferirRetorno =
+  (estado, abrir = false) =>
+  async (page) => {
+    await menuDaOficina(page)
+    await page.evaluate(() => document.fonts.ready)
+    const faixa = new URL(page.url()).searchParams.get('faixa')
+    const corpo = page.locator('.kz-sala__corpo')
+    assert.equal(await corpo.getAttribute('data-revisao'), estado)
+    assert.equal(await corpo.locator('.sz-lesson-nav').count(), 0)
+    const nome =
+      estado === 'gravacao'
+        ? 'Abrir o projeto'
+        : ['faisca', 'explorador'].includes(faixa)
+          ? 'Abrir o jogo do encontro'
+          : 'Continuar criando'
+    const botao = page.getByRole('button', { name: nome, exact: true })
+    await botao.waitFor()
+    if (estado === 'gravacao') {
+      const [video, partes] = await corpo
+        .locator('.kz-gravacao > .kz-carta')
+        .evaluateAll((els) => els.map((el) => el.getBoundingClientRect().toJSON()))
+      if ((await corpo.boundingBox()).width >= 736) {
+        assert.ok(video.right < partes.left && Math.abs(video.top - partes.top) <= 1)
+      } else {
+        assert.ok(video.bottom < partes.top)
+      }
+    } else if (page.viewportSize().width === 1440 && ACOES_FIM[faixa]) {
+      const { x, y, width, height } = await botao.boundingBox()
+      assert.deepEqual([x, y, width, height].map(Math.round), ACOES_FIM[faixa])
+    }
+    if (!abrir) return
+    await botao.click()
+    await corpo.locator('.sz-lesson-nav').waitFor()
+    await page.getByRole('button', { name: 'Próxima parte' }).first().click()
+    await page.locator('#lesson-block-texto-chave').waitFor()
+  }
+
 const ROTEIRO = [
   ['agenda', 'proposta', 'OficinasProposta', conferirDestaque],
   ['agenda', 'cheia', 'Oficinas', esperar('Vamos fazer um robô')],
@@ -343,9 +392,26 @@ const ROTEIRO = [
     'sala',
     'terminou',
     'OficinaFim',
-    depois(esperar('O encontro terminou. Que criação!'), menuDaOficina),
+    depois(esperar('O encontro terminou. Que criação!'), conferirRetorno('fim')),
   ],
-  ['sala', 'gravacao', 'OficinaGravacao', depois(esperar('As partes'), menuDaOficina)],
+  [
+    'sala',
+    'gravacao',
+    'OficinaGravacao',
+    depois(esperar('As partes'), conferirRetorno('gravacao')),
+  ],
+  [
+    'sala',
+    'terminou',
+    'OficinaVoltarProjeto',
+    depois(esperar('O encontro terminou. Que criação!'), conferirRetorno('fim', true)),
+  ],
+  [
+    'sala',
+    'gravacao',
+    'OficinaReverProjeto',
+    depois(esperar('As partes'), conferirRetorno('gravacao', true)),
+  ],
   ['sala', 'cancelada', 'OficinaCancelada', esperar('Este encontro foi cancelado')],
   ['sala', 'venceu', 'OficinaVenceu', esperar('O prazo deste encontro terminou')],
   ['projeto', 'criando', 'ProjetoCriando', esperar('Guardar')],
@@ -367,10 +433,17 @@ await runKidsComponentBrowser(
     sessionId: '33333333-3333-4333-8333-333333333333',
     api: (_req, _url, send) => send({ error: { code: 'NOT_USED' } }, 404),
   },
-  (navegador) =>
-    percorrerTelas(
+  async (navegador) => {
+    await navegador.page.route('**/gravacao.mp4', (route) =>
+      route.fulfill({
+        path: fileURLToPath(new URL('../e2e-scenes/fixtures/video.webm', import.meta.url)),
+        contentType: 'video/webm',
+      }),
+    )
+    await percorrerTelas(
       navegador,
       FAIXAS.flatMap((faixa) => ROTEIRO.map((roteiro) => [faixa, ...roteiro])),
-    ),
+    )
+  },
 )
 console.log('As oficinas conferidas no navegador.')

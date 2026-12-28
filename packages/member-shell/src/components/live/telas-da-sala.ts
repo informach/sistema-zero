@@ -76,7 +76,11 @@ export interface PropsDasGravacoes {
  */
 export interface TelasDaSala {
   /** O alto e o que vem embaixo dele, com a largura da sala. */
-  Moldura: ComponentType<{ alto: ReactNode; children: ReactNode }>
+  Moldura: ComponentType<{
+    alto: ReactNode
+    children: ReactNode
+    revisao?: 'fim' | 'gravacao'
+  }>
   /** Enquanto a sala chega. */
   Abrindo: ComponentType
   /** A sala que não veio, ou o computador que não ficou pronto. */

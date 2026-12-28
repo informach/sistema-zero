@@ -1,7 +1,7 @@
 'use client'
 
 import { CloudOff } from 'lucide-react'
-import { type ReactNode, useLayoutEffect, useRef } from 'react'
+import { type ReactNode, useCallback, useLayoutEffect, useMemo, useRef, useState } from 'react'
 import { EsperaDaFaixa } from '../../estados/estados-da-faixa'
 import { Botao, Filtro, Lembrete, Recado, Voltar } from '../../kids'
 import type { PropsDasGravacoes, PropsDoErro, TelasDaSala } from '../telas-da-sala'
@@ -12,9 +12,37 @@ import { Fim } from './fim'
 import { Painel } from './painel'
 import { Palco } from './palco'
 import { PrepararOficina } from './preparar'
+import { RevisaoDaOficina, useRevisaoDaOficina } from './revisao'
 
-function Moldura({ alto, children }: { alto: ReactNode; children: ReactNode }) {
+export { useRevisaoDaOficina }
+
+function Moldura({
+  alto,
+  children,
+  revisao,
+}: {
+  alto: ReactNode
+  children: ReactNode
+  revisao?: 'fim' | 'gravacao'
+}) {
+  // Só quem chega com o encontro encerrado começa no resumo. Preserva o editor
+  // de quem já estava criando quando a professora terminou a chamada.
+  const [abriu, setAbriu] = useState(!revisao)
+  const resumo = abriu ? undefined : revisao
   const corpo = useRef<HTMLDivElement>(null)
+  const abrirProjeto = useCallback(() => {
+    setAbriu(true)
+    requestAnimationFrame(() => {
+      const aula = corpo.current?.querySelector<HTMLElement>('.sz-lesson-sections')
+      aula
+        ?.querySelector<HTMLElement>('.sz-lesson-section-head [tabindex]')
+        ?.focus({ preventScroll: true })
+      aula?.scrollIntoView({ block: 'start' })
+    })
+  }, [])
+  // O estado da sala é atualizado em intervalos curtos. A aula só precisa
+  // reler o contexto quando o aluno abrir o projeto ou a gravação chegar.
+  const valor = useMemo(() => ({ resumo, abrirProjeto }), [resumo, abrirProjeto])
   useLayoutEffect(() => {
     const sala = corpo.current
     const barra = sala?.previousElementSibling
@@ -38,9 +66,10 @@ function Moldura({ alto, children }: { alto: ReactNode; children: ReactNode }) {
       {alto}
       <div
         ref={corpo}
+        data-revisao={resumo}
         className="kz-sala__corpo mx-auto flex w-full max-w-400 flex-col gap-(--fx-vao)"
       >
-        {children}
+        <RevisaoDaOficina.Provider value={valor}>{children}</RevisaoDaOficina.Provider>
       </div>
     </div>
   )
@@ -103,6 +132,11 @@ function Erro({ erro, conexao, naTransmissao, onEntendi }: PropsDoErro) {
 }
 
 function Gravacoes({ escolhida, opcoes, onEscolher }: PropsDasGravacoes) {
+  const revisao = useRevisaoDaOficina()
+  // O primeiro item é a transmissão mais recente. Com um só vídeo já
+  // selecionado no resumo, não há outra gravação para escolher.
+  if (revisao?.resumo === 'gravacao' && opcoes.length === 2 && escolhida === opcoes[1]?.id)
+    return null
   return (
     <Filtro
       emLista
