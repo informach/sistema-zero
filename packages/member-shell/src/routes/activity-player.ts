@@ -348,6 +348,7 @@ const storedProject = {
 
 // Só as leituras do mapa. Se o Members não conseguiu confirmar uma decisão a
 // tempo, repetir do zero dentro dos mesmos 8 s. Não repetir recusas nem gravações.
+const MAP_READ_MS = 5500
 async function readMap(
   gateway: ActivityGateway,
   signal: AbortSignal,
@@ -358,13 +359,13 @@ async function readMap(
   const read = (timeoutMs: number) =>
     gateway(path, { method: 'GET', signal, timeoutMs, ...(query ? { query } : {}) })
   signal.throwIfAborted()
-  const result = await read(5500)
+  const result = await read(MAP_READ_MS)
   if (result.status !== 503 || result.retryAfter || deadline - performance.now() < 1200)
     return result
   await delay(150, undefined, { signal })
   signal.throwIfAborted()
   const remaining = Math.floor(deadline - performance.now())
-  return remaining >= 1000 ? read(Math.min(5500, remaining)) : result
+  return remaining >= 1000 ? read(Math.min(MAP_READ_MS, remaining)) : result
 }
 
 const mapSchema = (libraryId: string) =>
@@ -377,7 +378,7 @@ const mapSchema = (libraryId: string) =>
 
 /**
  * Só para o documento inicial da criança. As duas decisões continuam independentes.
- * Compartilha com o BFF os limites, a recuperação e os esquemas. Nunca serializar
+ * Compartilha com o BFF o limite da primeira consulta e os esquemas. Nunca serializar
  * respostas de erro, licenças de outra biblioteca ou dados crus do Gateway.
  */
 export async function initialLibraryMap(
@@ -389,12 +390,24 @@ export async function initialLibraryMap(
   const signal = AbortSignal.timeout(8000)
   const base = `/members/activity-libraries/${libraryId}`
   const [catalog, access] = await Promise.all([
-    readMap(gateway, signal, base + '/activities', {
-      limit: String(ACTIVITY_LIBRARY_ITEMS_PAGE_LIMIT),
-      withProgress: 'true',
+    // O Gateway já tenta a leitura de novo. Se o documento se esgotar, deixe
+    // a recuperação para a rota autenticada da aba em vez de segurar o HTML.
+    gateway(base + '/activities', {
+      method: 'GET',
+      signal,
+      timeoutMs: MAP_READ_MS,
+      query: { limit: String(ACTIVITY_LIBRARY_ITEMS_PAGE_LIMIT), withProgress: 'true' },
     }),
     withAccess ? readMap(gateway, signal, base + '/access') : undefined,
   ])
+  if (catalog.status === 503 && !catalog.retryAfter) {
+    // Não entregar uma chave obtida antes da falha nem repetir uma negativa.
+    return {
+      retryCatalog: true as const,
+      retryAccess: access?.status === 200 || (access?.status === 503 && !access.retryAfter),
+      access: null,
+    }
+  }
   if (catalog.status !== 200) return null
   const parsed = mapSchema(libraryId).safeParse(catalog.body)
   if (!parsed.success) return null
