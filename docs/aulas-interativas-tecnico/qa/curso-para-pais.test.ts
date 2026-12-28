@@ -176,7 +176,10 @@ describe('Aula 8 do Vilão encerra a aprendizagem em família', () => {
   })
 
   test('a criação cabe no papel e antecede o plano da família', () => {
-    const jogo = readFileSync(resolve(pasta, 'transformando-o-vilao-em-aliado-aula-7.elevenlabs.txt'), 'utf8')
+    const jogo = readFileSync(
+      resolve(pasta, 'transformando-o-vilao-em-aliado-aula-7.elevenlabs.txt'),
+      'utf8',
+    )
     expect(jogo).toContain('quatro cartas')
     expect(jogo).toContain('O esconderijo do filhote')
     expect(jogo).not.toContain('certificado')
