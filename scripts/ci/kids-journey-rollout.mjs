@@ -481,7 +481,8 @@ export function createRailwayPorts(sha, env, identity, options = {}) {
       const until = Math.min(deadline, now() + 5 * 60_000)
       while (
         rows.length === 2 &&
-        rows.every((row) => ['SUCCESS', 'DEPLOYING', 'REMOVING'].includes(row.status)) &&
+        rows.some((row) => row.status === 'SUCCESS') &&
+        rows.every((row) => ['SUCCESS', 'BUILDING', 'DEPLOYING', 'REMOVING'].includes(row.status)) &&
         now() < until
       ) {
         await sleep(Math.min(STAGING_DEPLOYMENT_POLL_MS, until - now()))
