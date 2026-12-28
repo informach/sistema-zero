@@ -19,7 +19,7 @@ Duração estimada: 63 s (pela fala) · Elenco: Helena, Dedé criança, Zappy ·
 | 7 | “aponte as quatro paradas na ordem da viagem.” | superior | As quatro peças soltas, fora de ordem, sem setas e sem números. **Pausa de 4 s.** | Helena `escuta`, boca em repouso | tudo | ordenar o caminho |
 | 8 | “Então a foto mora dentro da tela?” | próximo | O Zappy fala, pousado na borda do tablet, olhando a tela com a borboleta; as quatro paradas ficam paradas. | Zappy `falando` | diagrama | a pergunta da criança |
 | 9 | “a tela do tablet quebrou.” | detalhe | A tela ganha uma rachadura desenhada e fica escura; a gaveta do armazenamento continua fechada ao lado. | Dedé `surpresa` | outras peças | mudar o caso |
-| 10 | “A foto da borboleta ainda pode estar guardada?” | comparação | A tela rachada e a gaveta fechada lado a lado; nada abre. **Pausa de 5 s.** | Helena `escuta`, boca em repouso | tudo | justificar |
+| 10 | “A foto da borboleta ainda pode estar guardada? Por quê?” | comparação | A tela rachada e a gaveta fechada lado a lado; nada abre. **Pausa de 5 s.** | Helena `escuta`, boca em repouso | tudo | justificar |
 | 11 | “Pode, sim” | conjunto | Helena aponta a foto guardada no tablet. A tela apaga e o arquivo continua no lugar. | Helena `apresentar` | tablet | conferir a previsão |
 
 **Voz do Zappy:** “Então a foto mora dentro da tela?” A Helena grava o clipe inteiro, com esta frase; na montagem, a voz dele entra no lugar.
@@ -43,7 +43,7 @@ Duração estimada: 66 s (pela fala) · Elenco: Helena, Debinha criança · Cen�
 | 7 | “a folha saiu na impressora da secretaria,” | comparação | Duas impressoras lado a lado: a da sala, parada e vazia, e a da secretaria, num prédio ao longe, soltando a folha da borboleta. | Helena `apontar-d` | diagrama | mudar o caso |
 | 8 | “adianta mudar a cor da borboleta? Faça o joinha.” | comparação | As duas impressoras e o cartaz na tela, tudo parado. **Pausa de 3 s.** | Helena `escuta`, boca em repouso | tudo | separar o conteúdo do destino |
 | 9 | “o que precisa mudar é o destino do pedido.” | superior | No diagrama, o trecho da linha do pedido entre o sistema operacional e as peças ganha um contorno; a impressora da sala pisca uma vez. | Helena `apresentar`, `joinha-baixo` | programa | nomear o destino |
-| 10 | “Pense num outro pedido do dia a dia” | médio da professora | O diagrama ao fundo com um espaço vazio pulsando na fila dos programas e outro na fila das peças. **Pausa de 5 s.** | Helena `escuta`, boca em repouso | tudo | transferir |
+| 10 | “Pense num outro pedido do dia a dia em que o sistema operacional escolhe a peça.” | médio da professora | O diagrama ao fundo com um espaço vazio pulsando na fila dos programas e outro na fila das peças. **Pausa de 5 s.** | Helena `escuta`, boca em repouso | tudo | transferir |
 | 11 | “Agora é a sua vez:” | conjunto | Helena apresenta a primeira tarefa. Mostre a ave e as peças do caminho do som soltas. | Helena `apresentar` | painel | situar a primeira tarefa |
 | 12 | “Em Ajustes, escolha a saída. Em Arquivos, teste o canto.” | detalhe | Aproxime Ajustes e as opções de saída. Em Arquivos, localize Canto da ave. Deixe o teste terminar antes de voltar ao caminho. Volte ao primeiro pedido sem entregar a solução. | Helena `apresentar` | painel | passar a vez |
 

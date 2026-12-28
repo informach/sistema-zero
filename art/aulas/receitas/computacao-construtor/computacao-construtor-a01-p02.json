@@ -1,0 +1,241 @@
+{
+  "versao": 1,
+  "cenario": "mata-base",
+  "esperaViva": true,
+  "atores": [
+    {
+      "id": "helena",
+      "x": 217,
+      "y": 154,
+      "escala": 1.12
+    },
+    {
+      "id": "dede-crianca",
+      "x": 1673,
+      "y": 299,
+      "escala": 0.98
+    }
+  ],
+  "pecas": [
+    {
+      "arte": "mata-01-2-0",
+      "id": "mata-01-2-0",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "ate": "Olha a ficha do binóculo:"
+    },
+    {
+      "arte": "mata-01-2-1",
+      "id": "mata-01-2-1",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "de": "Olha a ficha do binóculo:",
+      "ate": {
+        "fala": "Isso, só a situação:",
+        "offset": 0.24
+      },
+      "entrada": "fixa",
+      "seca": true
+    },
+    {
+      "arte": "mata-01-2-2",
+      "id": "mata-01-2-2",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "de": "O código é como o nome do binóculo:",
+      "ate": "Os outros campos contam onde ele fica"
+    },
+    {
+      "arte": "mata-01-2-3",
+      "id": "mata-01-2-3",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "de": "Os outros campos contam onde ele fica",
+      "ate": "o Dedé chegou correndo."
+    },
+    {
+      "arte": "mata-01-2-4",
+      "id": "mata-01-2-4",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "de": {
+        "fala": "Isso, só a situação:",
+        "offset": 0.24
+      },
+      "ate": {
+        "fala": "Agora é a sua vez:",
+        "offset": 0.24
+      },
+      "entrada": "fixa",
+      "seca": true
+    },
+    {
+      "arte": "mata-01-2-5",
+      "id": "mata-01-2-5",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "de": "E se alguém trocasse o código do binóculo por engano, o que aconteceria com quem procura a ficha dele?",
+      "ate": {
+        "fala": "Agora é a sua vez:",
+        "offset": 0.24
+      }
+    },
+    {
+      "arte": "mata-01-2-6",
+      "id": "mata-01-2-6",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "de": {
+        "fala": "Agora é a sua vez:",
+        "offset": 0.24
+      },
+      "entrada": "fixa",
+      "seca": true
+    }
+  ],
+  "camera": [
+    {
+      "alvo": "mata-01-2-1",
+      "plano": "detalhe",
+      "zoom": 1.52,
+      "centroX": 960,
+      "centroY": 523,
+      "entradaS": 0,
+      "saidaS": 0,
+      "de": "O código é como o nome do binóculo:",
+      "ate": "o Dedé chegou correndo.",
+      "compor": [
+        {
+          "ids": [
+            "helena",
+            "dede-crianca"
+          ],
+          "ocultar": true,
+          "firme": true
+        }
+      ]
+    },
+    {
+      "alvo": "mata-01-2-4",
+      "plano": "detalhe",
+      "zoom": 1.48,
+      "centroX": 960,
+      "centroY": 523,
+      "entradaS": 0,
+      "saidaS": 0,
+      "de": {
+        "fala": "Isso, só a situação:",
+        "offset": 0.24
+      },
+      "ate": "E se alguém trocasse o código do binóculo por engano, o que aconteceria com quem procura a ficha dele?",
+      "compor": [
+        {
+          "ids": [
+            "helena",
+            "dede-crianca"
+          ],
+          "ocultar": true,
+          "firme": true
+        }
+      ]
+    }
+  ],
+  "gestos": [
+    {
+      "ator": "helena",
+      "em": "Olha a ficha do binóculo:",
+      "pose": "apresentar",
+      "segundos": 1.3
+    },
+    {
+      "ator": "dede-crianca",
+      "em": "Vou levar o binóculo para ver as garças!",
+      "pose": "bracos-abertos",
+      "segundos": 1.2
+    },
+    {
+      "ator": "helena",
+      "em": "E se alguém trocasse o código do binóculo por engano, o que aconteceria com quem procura a ficha dele?",
+      "pose": "pensar",
+      "segundos": 1.8
+    },
+    {
+      "ator": "helena",
+      "em": {
+        "fala": "Agora é a sua vez:",
+        "offset": 0.24
+      },
+      "pose": "apresentar",
+      "segundos": 1.3
+    },
+    {
+      "ator": "helena",
+      "em": "qual campo você mudaria? Aponte.",
+      "pose": "cara-curiosa",
+      "segundos": 1.4
+    }
+  ],
+  "situacoes": [
+    {
+      "acao": "A ficha do binóculo",
+      "ilustracao": "mata-01-2-0"
+    }
+  ],
+  "dialogos": [
+    {
+      "ator": "dede-crianca",
+      "fala": "Vou levar o binóculo para ver as garças!",
+      "tomada": "fala-3bec31526b0f40f810ea2397"
+    }
+  ],
+  "som": {
+    "ambiente": "jardim",
+    "volume": 0.21,
+    "efeitos": [
+      {
+        "em": {
+          "fala": "Isso, só a situação:",
+          "offset": 0.2
+        },
+        "efeito": "madeira",
+        "volume": 0.13
+      }
+    ]
+  },
+  "tratamentoVoz": {
+    "sha256": "ebfb21bbd2109b9ca34d2f9a5fb001f9ec14b71fef102ef21a6a91e0781b45e4",
+    "tempos": [
+      [
+        0,
+        0
+      ],
+      [
+        34.37,
+        34.37
+      ],
+      [
+        35.1,
+        34.77
+      ],
+      [
+        35.11,
+        34.93
+      ],
+      [
+        35.15,
+        35.13
+      ],
+      [
+        35.35,
+        35.35
+      ]
+    ]
+  }
+}

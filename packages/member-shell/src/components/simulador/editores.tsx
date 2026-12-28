@@ -222,7 +222,7 @@ export function Texto(tela: Tela) {
       }
     >
       {lendo ? (
-        <section className="kz-carta" aria-label={lendo.name}>
+        <section className="kz-carta kz-carta--cheia" aria-label={lendo.name}>
           <b className="kz-nome">{lendo.name}</b>
           <p>{lendo.body}</p>
         </section>

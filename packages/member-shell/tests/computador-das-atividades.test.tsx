@@ -88,7 +88,8 @@ test('cada rodada abre no começo, no meio e no fim, e o caminho certo passa na 
     expect(conferir(example as Command[]), onde).toBe('passed')
     expect(conferir([]), `${onde}, sem nenhuma ação`).toBe('not_yet')
   }
-})
+  // São centenas de rodadas, cada uma desenhada quatro vezes.
+}, 60_000)
 
 test('toda figura pedida pelas missões tem desenho', () => {
   const artes = new Set<string>()
@@ -132,6 +133,7 @@ test('as telas usam só as peças do design system: nenhuma classe solta, nenhum
 test('o balão pede o passo da vez, com a dica dele, e depois manda conferir', () => {
   const config = {
     ...(rodadas()[0] as Rodada).config,
+    offline: undefined,
     apps: ['Ajustes' as const],
     steps: [
       {
@@ -254,5 +256,9 @@ test('a atividade abre a rodada de digitação pedida, sem trocar de missão', (
   const tela = mesa(c, [])
   expect(tela).toContain('A alface está viçosa.')
   expect(tela).not.toContain('Missões')
+  const retomada = mesa(c, [['digitar', 'A alface está viçosa.']])
+  expect(retomada).not.toContain('kz-digitacao')
+  expect(retomada).not.toContain('data-ampliado="true"')
+  expect(retomada).toContain('Digitação')
   expect(mesa({ ...c, typing: undefined }, [])).toContain('Missões')
 })

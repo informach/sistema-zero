@@ -192,9 +192,7 @@ export function Pecas({
             <Abas
               rotulo="Qual parte"
               className="kz-partes-do-personagem"
-              abas={partes.map((id) =>
-                faixa === 'explorador' ? comPeca(id) : { id, nome: PARTES_DO_PERSONAGEM[id].nome },
-              )}
+              abas={partes.map((id) => ({ id, nome: PARTES_DO_PERSONAGEM[id].nome }))}
               aberta={tab.id}
               onAbrir={editor.chooseTab}
             />

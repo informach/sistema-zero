@@ -294,6 +294,41 @@ describe('atalhos da biblioteca', () => {
     routes.neighbors.GET(new Request('http://fixture/api/bibliotecas/vizinhas/' + libraryId), {
       params: Promise.resolve({ libraryId }),
     })
+  test('os atalhos repetem só a leitura transitória, com os mesmos filtros e sem usar decisões antigas', async () => {
+    for (const [status, retryAfter, final, expected] of [
+      [503, undefined, 200, 2],
+      [503, undefined, 403, 2],
+      [503, undefined, 503, 2],
+      [503, '3', 503, 1],
+      [403, undefined, 403, 1],
+      [429, undefined, 429, 1],
+    ] as const) {
+      let calls = 0
+      const routes = createActivityPlayerRoutes({
+        session,
+        storage,
+        gateway: async (path, options) => {
+          calls++
+          expect(path).toBe('/members/activity-libraries')
+          expect(options.method).toBe('GET')
+          expect(options.query).toEqual({ relatedTo: library, limit: '20' })
+          const code = calls === 1 ? status : final
+          return {
+            status: code,
+            ...(retryAfter ? { retryAfter } : {}),
+            body:
+              code === 200
+                ? { items: [], hasMore: false, nextCursor: null }
+                : { error: { code: 'UNAVAILABLE', message: 'Indisponível.' } },
+          }
+        },
+      })
+      const response = await get(routes)
+      expect(calls).toBe(expected)
+      expect(response.status).toBe(final)
+      if (final === 200) expect(await response.json()).toEqual({ niveis: [], final: null })
+    }
+  })
   test('a sessão só recebe níveis e prova da mesma matéria e faixa, sem histórico ou licenças', async () => {
     const avancado = randomUUID(),
       prova = randomUUID()

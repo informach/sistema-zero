@@ -10,6 +10,19 @@ import { request, speech } from './mcp'
 import { reconcile } from './reconciliar'
 
 const all = refresh()
+test('Computação do Construtor mantém as duas partes e a folga para a edição', () => {
+  const clipes = all.filter((e) => e.curso === 'computacao-construtor')
+  expect(clipes.length).toBe(28)
+  for (let n = 1; n <= 14; n++) {
+    const aula = clipes.filter((e) => e.c.aula === n)
+    expect(aula.map((e) => e.c.clipe.slice(-3))).toEqual(['p01', 'p02'])
+    for (const e of aula) {
+      expect(e.faixa).toBe('construtor')
+      expect(margemDeEdicao(e)).toBe(1.5)
+      expect(existsSync(e.file)).toBe(true)
+    }
+  }
+})
 test('Explorador inclui as quatro áreas e preserva três segundos entre clipes', () => {
   const cursos = {
     'computacao-explorador': 32,

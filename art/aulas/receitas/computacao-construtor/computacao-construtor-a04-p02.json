@@ -1,0 +1,190 @@
+{
+  "versao": 1,
+  "cenario": "mata-base",
+  "esperaViva": true,
+  "atores": [
+    {
+      "id": "helena",
+      "x": 217,
+      "y": 154,
+      "escala": 1.12
+    },
+    {
+      "id": "dede-crianca",
+      "x": 1722,
+      "y": 420,
+      "escala": 0.84
+    },
+    {
+      "id": "zappy",
+      "x": 1560,
+      "y": 64,
+      "escala": 0.58
+    }
+  ],
+  "pecas": [
+    {
+      "arte": "mata-04-2-0",
+      "id": "mata-04-2-0",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "ate": "se estiver frio OU se estiver chovendo."
+    },
+    {
+      "arte": "mata-04-2-1",
+      "id": "mata-04-2-1",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "de": "se estiver frio OU se estiver chovendo.",
+      "ate": "Agora conheça a palavrinha NÃO:",
+      "entrada": "fixa",
+      "seca": true
+    },
+    {
+      "arte": "mata-04-2-2",
+      "id": "mata-04-2-2",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "de": "Um só",
+      "ate": "Agora conheça a palavrinha NÃO:"
+    },
+    {
+      "arte": "mata-04-2-3",
+      "id": "mata-04-2-3",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "de": "Agora conheça a palavrinha NÃO:",
+      "ate": "o Dedé leva o boné se estiver sol OU se NÃO estiver ventando.",
+      "entrada": "fixa",
+      "seca": true
+    },
+    {
+      "arte": "mata-04-2-4",
+      "id": "mata-04-2-4",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "de": "o Dedé leva o boné se estiver sol OU se NÃO estiver ventando.",
+      "ate": "Hoje está nublado e sem vento.",
+      "entrada": "fixa",
+      "seca": true
+    },
+    {
+      "arte": "mata-04-2-5",
+      "id": "mata-04-2-5",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "de": "Hoje está nublado e sem vento.",
+      "ate": "E num dia nublado e com muito vento, ele leva? Explique com as suas palavras.",
+      "entrada": "fixa",
+      "seca": true
+    },
+    {
+      "arte": "mata-04-2-6",
+      "id": "mata-04-2-6",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "de": {
+        "fala": "Leva, sim:",
+        "offset": 0.24
+      },
+      "ate": "E num dia nublado e com muito vento, ele leva? Explique com as suas palavras."
+    },
+    {
+      "arte": "mata-04-2-7",
+      "id": "mata-04-2-7",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "de": "E num dia nublado e com muito vento, ele leva? Explique com as suas palavras.",
+      "ate": {
+        "fala": "Agora é a sua vez:",
+        "offset": 0.24
+      },
+      "entrada": "fixa",
+      "seca": true
+    },
+    {
+      "arte": "mata-04-2-8",
+      "id": "mata-04-2-8",
+      "x": 460,
+      "y": 173,
+      "escala": 1,
+      "de": {
+        "fala": "Agora é a sua vez:",
+        "offset": 0.24
+      },
+      "entrada": "fixa",
+      "seca": true
+    }
+  ],
+  "camera": [],
+  "gestos": [
+    {
+      "ator": "helena",
+      "em": "se estiver frio OU se estiver chovendo.",
+      "pose": "apresentar",
+      "segundos": 1.3
+    },
+    {
+      "ator": "dede-crianca",
+      "em": "E se estiver frio e chovendo, ele leva dois casacos?",
+      "pose": "cara-surpresa",
+      "segundos": 1.7
+    },
+    {
+      "ator": "dede-crianca",
+      "em": {
+        "fala": "Leva, sim:",
+        "offset": 0.24
+      },
+      "pose": "joinha-cima",
+      "segundos": 1.6
+    },
+    {
+      "ator": "helena",
+      "em": {
+        "fala": "Agora é a sua vez:",
+        "offset": 0.24
+      },
+      "pose": "apresentar",
+      "segundos": 1.3
+    },
+    {
+      "ator": "helena",
+      "em": "Ele leva o boné? Faça o joinha.",
+      "pose": "cara-curiosa",
+      "segundos": 1.4
+    },
+    {
+      "ator": "helena",
+      "em": "E num dia nublado e com muito vento, ele leva? Explique com as suas palavras.",
+      "pose": "cara-curiosa",
+      "segundos": 1.4
+    }
+  ],
+  "situacoes": [
+    {
+      "acao": "Casaco, boné e o NÃO",
+      "ilustracao": "mata-04-2-0"
+    }
+  ],
+  "dialogos": [
+    {
+      "ator": "zappy",
+      "fala": "E se estiver frio e chovendo, ele leva dois casacos?",
+      "tomada": "fala-5684c2d3b742e00aac674cc5"
+    }
+  ],
+  "som": {
+    "ambiente": "jardim",
+    "volume": 0.21,
+    "efeitos": []
+  }
+}

@@ -709,6 +709,9 @@ body:has(.kz-aula-resposta) .sz-lesson-nav-immersive {
   font-weight: 800;
   font-size: var(--fx-texto);
 }
+.kz-lista-de-aulas__alto .kz-secao {
+  line-height: 1.08;
+}
 .kz-lista-de-aulas__alto,
 .kz-lista-de-aulas li {
   display: flex;

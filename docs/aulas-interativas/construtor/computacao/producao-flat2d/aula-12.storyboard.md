@@ -17,7 +17,7 @@ Duração estimada: 62 s (pela fala) · Elenco: Helena, Dedé criança · Cenár
 | 5 | “A máquina percebeu? Faça o joinha.” | comparação | A telinha do caixa com o preço somado, ao lado da caixa de ovos aberta; tudo parado. **Pausa de 3 s.** | Helena `escuta`, boca em repouso | tudo | conferir |
 | 6 | “Quem percebe é a pessoa.” | próximo | A operadora do caixa, figurante sem fala, olha a caixa aberta e separa os ovos para trocar. | Helena `apresentar`, `joinha-baixo` | leitor | julgamento humano |
 | 7 | “o que a tecnologia passou a fazer e o que ainda precisa de alguém olhando.” | comparação | Um quadro com duas colunas desenhadas, a da máquina (um leitor) e a da pessoa (um olho), com espaços vazios embaixo de cada uma. | Helena `apresentar` | caixa | nomear a ideia |
-| 8 | “Identifique uma coisa que o caixa faz sozinho agora” | comparação | Os espaços vazios das duas colunas pulsam de leve. **Pausa de 5 s.** | Helena `escuta`, boca em repouso | tudo | comparar o trabalho |
+| 8 | “Identifique uma coisa que o caixa faz sozinho agora e uma que ainda é trabalho da pessoa.” | comparação | Os espaços vazios das duas colunas pulsam de leve. **Pausa de 5 s.** | Helena `escuta`, boca em repouso | tudo | comparar o trabalho |
 | 9 | “O computador soma” | conjunto | Helena aponta o total na tela e depois o ovo quebrado na caixa. | Helena `apresentar` | quadro | conferir a previsão |
 
 **Voz do Dedé:** “Ih, um ovo dessa caixa está quebrado!” A Helena grava o clipe inteiro, com esta frase; na montagem, a voz dele entra no lugar.
@@ -37,7 +37,7 @@ Duração estimada: 67 s (pela fala) · Elenco: Helena, Debinha criança, Zappy 
 | 3 | “o drone chega rápido em lugares difíceis,” | detalhe | Na tela, a imagem vista de cima mostra um fio de fumaça longe, num vale fundo. | Helena `apontar-d` | clareira | vantagem |
 | 4 | “Então o drone só tem vantagem!” | próximo | O Zappy fala, voando ao lado do drone e imitando as hélices com as asas; a tela fica parada. | Zappy `falando`; Debinha `pensar` | tela do drone | o engano comum |
 | 5 | “inclusive o quintal de uma casa na beira da reserva.” | detalhe | Na tela, o drone passa por cima de uma casinha com varal e quintal; as pessoas aparecem só como silhuetas sem rosto. | Debinha `pensar` | mata | cuidado |
-| 6 | “Diga uma vantagem do drone e um cuidado” | comparação | Dois cartões vazios lado a lado, um com um polegar para cima e outro com um escudo, pulsando. **Pausa de 5 s.** | Helena `escuta`, boca em repouso | tudo | pesar vantagem e cuidado |
+| 6 | “Diga uma vantagem do drone e um cuidado que a brigada precisa ter com as imagens.” | comparação | Dois cartões vazios lado a lado, um com um polegar para cima e outro com um escudo, pulsando. **Pausa de 5 s.** | Helena `escuta`, boca em repouso | tudo | pesar vantagem e cuidado |
 | 7 | “a sua opinião pode ter as duas coisas.” | médio da professora | Os dois cartões se encaixam num cartão maior, de opinião, ao lado da Helena. | Helena `apresentar` | drone | nomear a ideia |
 | 8 | “que título daria?” | médio da professora | Uma folha de jornal desenhada com o espaço da manchete vazio, pulsando, e a foto do drone embaixo. **Pausa de 4 s.** | Helena `escuta`, boca em repouso | tudo | expressar a opinião |
 | 9 | “Agora é a sua vez:” | conjunto | Helena apresenta a primeira tarefa. Mostre a reportagem, com espaços para a mudança e o que falta revisar. | Helena `apresentar` | painel | situar a primeira tarefa |
