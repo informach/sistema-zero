@@ -195,7 +195,8 @@ describe('player do Jogo de Treino', () => {
     expect(calls.some((call) => call.url.endsWith('/restart'))).toBe(false)
     fireEvent.click(screen.getByRole('button', { name: 'Concluir atividade' }))
     await screen.findByText('Você conseguiu!')
-    fireEvent.click(screen.getByRole('button', { name: 'Ver meu jogo' }))
+    // O texto já existe na montagem, mas só showModal() torna a ação acessível.
+    fireEvent.click(await screen.findByRole('button', { name: 'Ver meu jogo' }))
     expect(screen.queryByText('Você conseguiu!') === null).toBe(true)
     expect(screen.queryByText('Etapa 3 de 4') !== null).toBe(true)
     fireEvent.click(screen.getByRole('button', { name: 'Voltar para a trilha' }))
