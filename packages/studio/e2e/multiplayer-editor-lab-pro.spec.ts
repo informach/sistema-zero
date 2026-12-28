@@ -69,7 +69,7 @@ test('Pro: a equipe abre as quatro telas, joga, recomeça e encerra', async ({ p
 
 async function fourScreens(page: Page) {
   await page.setViewportSize({ width: 1440, height: 1000 })
-  await page.goto('/?multiplayer-lab=1')
+  await page.goto('/?multiplayer-lab=1&pro-local=1')
   await importProject(page, ok)
   await page.getByRole('tab', { name: 'Quatro jogadores' }).click()
   await page.getByRole('button', { name: 'Abrir as quatro telas' }).click()
@@ -148,7 +148,7 @@ test('Pro: a cópia do motor alterada continua recusada, com a frase das cópias
   page,
 }) => {
   await page.setViewportSize({ width: 1440, height: 1000 })
-  await page.goto('/?multiplayer-lab=1')
+  await page.goto('/?multiplayer-lab=1&pro-local=1')
   await importProject(page, altered)
   await page.getByRole('tab', { name: 'Quatro jogadores' }).click()
   await expect(
@@ -161,7 +161,7 @@ test('Pro: a cópia do motor alterada continua recusada, com a frase das cópias
 
 test('Pro: o Mundo 3D continua recusado, com a frase da foto do mundo', async ({ page }) => {
   await page.setViewportSize({ width: 1440, height: 1000 })
-  await page.goto('/?multiplayer-lab=1')
+  await page.goto('/?multiplayer-lab=1&pro-local=1')
   await importProject(page, world)
   await page.getByRole('tab', { name: 'Quatro jogadores' }).click()
   await expect(
