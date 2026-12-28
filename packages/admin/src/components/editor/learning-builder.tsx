@@ -37,7 +37,7 @@ import { Input } from '@sistemazero/ui/input'
 import { Field } from '@sistemazero/ui/label'
 import { Select } from '@sistemazero/ui/select'
 import { Textarea } from '@sistemazero/ui/textarea'
-import { lazy, Suspense, useId, useRef, useState } from 'react'
+import { lazy, Suspense, useId, useMemo, useRef, useState } from 'react'
 
 export { EMPTY_LEARNING, newLearningActivity } from '../../lib/learning-form-defaults'
 
@@ -897,26 +897,44 @@ export function LearningBuilder({
 const Mesa = lazy(() => import('@sistemazero/member-shell/components/simulador'))
 function Ensaio({ config, solution }: { config: unknown; solution: unknown }) {
   const [open, set] = useState(false)
-  const c = simConfig.parse(config),
-    s = simSolution.parse(solution)
-  const [p, play] = useState(() => simLogica.initialPlay(c))
-  const error = simLogica.configIssue?.(c)?.[1] ?? simLogica.solutionIssue?.(c, s)
-  if (error) return <p role="alert">{error}</p>
-  const feedback = simLogica.evaluate(c, s, p, { kind: 'faisca_game', play: p })
+  const ensaio = useMemo(() => {
+    const c = simConfig.safeParse(config)
+    const s = simSolution.safeParse(solution)
+    if (!c.success || !s.success) return { error: 'Revise os dados e a solução desta missão.' }
+    const error = simLogica.configIssue?.(c.data)?.[1] ?? simLogica.solutionIssue?.(c.data, s.data)
+    if (error) return { error }
+    return { c: c.data, s: s.data, chave: JSON.stringify([c.data, s.data]) }
+  }, [config, solution])
+  if (!ensaio.c) return <p role="alert">{ensaio.error}</p>
   return (
     <div>
-      <button type="button" className="underline" onClick={() => set(!open)}>
+      <button type="button" aria-expanded={open} className="underline" onClick={() => set(!open)}>
         {open ? 'Fechar' : 'Testar missão'}
       </button>
-      {open && (
-        <Suspense fallback="Abrindo…">
-          <Mesa config={c} play={p} onPlay={play} disabled={false} />
-          <p>{feedback.feedback}</p>
-          <button type="button" onClick={() => play(simLogica.initialPlay(c))}>
-            Reiniciar prévia
-          </button>
-        </Suspense>
-      )}
+      <MissaoEmTeste key={ensaio.chave} c={ensaio.c} s={ensaio.s} open={open} />
     </div>
+  )
+}
+
+function MissaoEmTeste({
+  open,
+  c,
+  s,
+}: {
+  open: boolean
+  c: ReturnType<typeof simConfig.parse>
+  s: ReturnType<typeof simSolution.parse>
+}) {
+  const [p, play] = useState(() => simLogica.initialPlay(c))
+  if (!open) return null
+  const feedback = simLogica.evaluate(c, s, p, { kind: 'faisca_game', play: p })
+  return (
+    <Suspense fallback="Abrindo…">
+      <Mesa config={c} play={p} onPlay={play} disabled={false} />
+      <p>{feedback.feedback}</p>
+      <button type="button" onClick={() => play(simLogica.initialPlay(c))}>
+        Reiniciar prévia
+      </button>
+    </Suspense>
   )
 }

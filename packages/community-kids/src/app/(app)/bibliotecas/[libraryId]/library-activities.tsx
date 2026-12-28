@@ -20,7 +20,7 @@ import {
   type MapaInicial,
 } from '@/components/kids/bibliotecas/documento-inicial'
 import type { DesenhoDaEtapa } from '@/components/kids/bibliotecas/etapa-com-mapa'
-import { deLaboratorio } from '@/components/kids/bibliotecas/etapa-com-mapa'
+import { separarLaboratorios } from '@/components/kids/bibliotecas/etapa-com-mapa'
 import { Laboratorios } from '@/components/kids/bibliotecas/laboratorios'
 import type { PropsDoMapaDasBibliotecas } from '@/components/kids/bibliotecas/mapa-das-bibliotecas'
 import { MapaDasMissoes } from '@/components/kids/bibliotecas/mapa-das-missoes'
@@ -140,12 +140,15 @@ export function LibraryActivities({
     activityKey,
   )
   const all = catalog.page?.items
-  const items = useMemo(() => all?.filter((x) => !deLaboratorio(x)), [all])
-  const labs =
-    all?.filter(deLaboratorio).map((a) => ({
-      title: a.title.slice('Laboratório · '.length),
-      href: enderecoDaAtividade(libraryId, a, origem),
-    })) ?? []
+  const { items, labs } = useMemo(() => {
+    if (!all) return { items: undefined, labs: [] }
+    const { paradas, laboratorios } = separarLaboratorios(all)
+    const labs = laboratorios.map(({ nome, atividade }) => ({
+      title: nome,
+      href: enderecoDaAtividade(libraryId, atividade, origem),
+    }))
+    return { items: paradas, labs }
+  }, [all, libraryId, origem])
   const map = (node: ReactNode) => (
     <Laboratorios.Provider value={labs}>{node}</Laboratorios.Provider>
   )
@@ -211,15 +214,17 @@ export function LibraryActivities({
     items.length === 44 &&
     new Set(items.map((i) => i.title)).size === 44
   )
-    return <MapaDaVila {...daBiblioteca} tier={vila} items={items} jogo={jogo} origin={origem} />
+    return map(
+      <MapaDaVila {...daBiblioteca} tier={vila} items={items} jogo={jogo} origin={origem} />,
+    )
   if (trilha && !catalog.page?.hasMore)
-    return (
+    return map(
       <MapaDasMissoes
         key={subjectKey + libraryId}
         {...daBiblioteca}
         paradas={trilha}
         href={(item) => enderecoDaAtividade(libraryId, item, origem)}
-      />
+      />,
     )
   if (semMapa && items) return semMapa
   return (
