@@ -10,6 +10,7 @@ import {
   type LocalMultiplayerExecution,
 } from '../../official-extensions/multiplayer/bridge/localExecution'
 import { compileMultiplayerProject } from '../../official-extensions/multiplayer/compiler'
+import { readMoldaSceneCollision } from '../../official-extensions/multiplayer/moldaSceneReader'
 import { pageRunsCodeWhileParsing } from '../../official-extensions/multiplayer/preview/enginePreludes'
 import { qualifiedKernel } from '../../official-extensions/multiplayer/simulator/__tests__/kernel'
 import { roomConfig } from '../../official-extensions/multiplayer/simulator/__tests__/scenarios'
@@ -196,6 +197,7 @@ async function buildFor(
                 ...(engine === 'world-3d'
                   ? { captureWorld3dCollisionMap: () => photographHeadless(WORLD_FAMILY_SOURCE) }
                   : {}),
+                readMoldaSceneCollision,
               },
             )
             if (!compiled.ok) throw new Error(JSON.stringify(compiled.diagnostics))

@@ -20,6 +20,7 @@ import {
   MultiplayerPythonParserFailure,
 } from '../compiler'
 import { isLabPythonEngine, LabProblem, labEngineDescriptor, labSupport } from './labInputs'
+import { readMoldaSceneInWorker } from './labMoldaScene'
 import { labPythonDescriptor } from './labPython'
 import type { LabCompiled } from './labSession'
 
@@ -77,6 +78,8 @@ export async function compileForLab(
         signal,
         pythonParser: watched ?? NO_PYTHON,
         ...(worldPhoto ? { captureWorld3dCollisionMap: async () => worldPhoto } : {}),
+        // MP-36: o cenário do Molda é lido num Worker (o motor dos cenários fora do editor).
+        readMoldaSceneCollision: readMoldaSceneInWorker,
       },
     )
   } catch (error) {

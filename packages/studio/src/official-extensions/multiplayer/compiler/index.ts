@@ -33,6 +33,7 @@ import {
   withCampaignStages,
 } from '../adapters/game2dAdvancedCampaign'
 import { multiplayerEngineDimension } from '../engineDimension'
+import type { MoldaSceneRead, MoldaSceneReader } from '../moldaScene'
 import { type CompilerDocument, readCompilerDocument } from './document'
 import { CAMPAIGN_DECLARATION_METHODS, lowerJavaScript, MOLDA_SCENE_METHODS } from './lower-js'
 import { lowerPython } from './lower-python'
@@ -86,6 +87,11 @@ export interface CompilerServices {
     project: CompilerDocument,
     signal: AbortSignal,
   ): Promise<World3dCollisionMapExport | World3dCollisionMapResult>
+  /**
+   * O leitor da colisão do cenário do Molda (MP-36, `moldaSceneReader.ts`), entregue pelo anfitrião
+   * aprovado: direto no serviço de salas, num Worker no editor. Sem ele, o cenário é recusado.
+   */
+  readMoldaSceneCollision?: MoldaSceneReader
 }
 export type CompileResult =
   | (Extract<MultiplayerCompileResult, { ok: true }> & {
@@ -445,12 +451,41 @@ export async function compileMultiplayerProject(
     if (moldaScene && sceneModule) {
       // MP-36: o chão e as paredes do cenário do Molda, lidos da cena do projeto como o jogo
       // individual os lê, viram corpos parados do kernel.
-      const { readMoldaSceneCollision, withMoldaSceneCollision } = sceneModule
-      const read = await readMoldaSceneCollision(
-        (project as { assets?: unknown }).assets,
-        moldaScene.value as string,
+      const { withMoldaSceneCollision } = sceneModule
+      const reader = services.readMoldaSceneCollision
+      if (!reader)
+        return {
+          ok: false,
+          diagnostics: [
+            {
+              code: 'RULES_INVALID',
+              path: '$.scene',
+              message:
+                'O cenário do Molda precisa ser lido pelo ambiente aprovado antes de jogar junto. Seu projeto foi preservado.',
+              location: moldaScene.location,
+            },
+          ],
+        }
+      const read = await awaitWithSignal(
+        () =>
+          reader(
+            structuredClone((project as { assets?: unknown }).assets),
+            moldaScene.value as string,
+            signal,
+          ),
         signal,
-      )
+      ).catch((): MoldaSceneRead => {
+        // O leitor falhou (o Worker caiu, a cena quebrou no meio): recusa do cenário, não das regras.
+        signal.throwIfAborted()
+        return {
+          ok: false,
+          issue: {
+            code: 'SCENE_INVALID',
+            message:
+              'O cenário do Molda não pôde ser lido agora. Tente de novo; se continuar, traga o cenário do Molda de novo. Seu projeto foi preservado.',
+          },
+        }
+      })
       signal.throwIfAborted()
       const merged = read.ok
         ? await withMoldaSceneCollision(compiledRules, read.collision, read.name)

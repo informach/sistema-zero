@@ -51,6 +51,8 @@ export {
   world3dCaptureProjectHash,
 } from './world3dCaptureDocument'
 
+import { readMoldaSceneCollision } from '../moldaSceneReader'
+
 /**
  * A porta do mapa do Mundo 3D não tem o mapa: `preparing` (a foto está sendo montada; quem pediu
  * tenta de novo em `retryAfterMs`), `unavailable` (o ambiente da foto falhou, está fora do ar ou
@@ -189,6 +191,8 @@ export async function compileSavedMultiplayerProject(
         signal,
         pythonParser: (python && options.pythonParser) || NO_PYTHON,
         ...(capture ? { captureWorld3dCollisionMap: capture } : {}),
+        // MP-36: o serviço de salas lê o cenário do Molda direto (sem DOM, `moldaSceneReader.ts`).
+        readMoldaSceneCollision,
       },
     )
   } catch (error) {

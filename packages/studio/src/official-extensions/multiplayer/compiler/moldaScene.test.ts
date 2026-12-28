@@ -8,6 +8,7 @@ import { validateRules } from '@sistemazero/core/multiplayer'
 import { criarTransporteDeEnsaio } from '../../../testing/scene3dTransportFixture'
 import { game3dProjectScript } from '../adapters/__fixtures__/game3d/rules'
 import { MOLDA_SCENE_PLATE_CELLS, moldaScenePieces, withMoldaSceneCollision } from '../moldaScene'
+import { readMoldaSceneCollision } from '../moldaSceneReader'
 import { compileMultiplayerProject } from './index'
 
 const JS_ONLY_PARSER = {
@@ -68,7 +69,7 @@ describe('o cenário do Molda no Jogo 3D (MP-36)', () => {
     const fonte = await criarTransporteDeEnsaio({ comRampa: true })
     const result = await compileMultiplayerProject(
       input('game-3d', withScene(fonte.assetId), fonte.assets),
-      { pythonParser: JS_ONLY_PARSER },
+      { pythonParser: JS_ONLY_PARSER, readMoldaSceneCollision },
     )
     if (!result.ok) throw new Error(JSON.stringify(result.diagnostics))
     const scene = result.rules.entities.filter((e) => e.id.startsWith('cenario-molda-'))
@@ -87,7 +88,7 @@ describe('o cenário do Molda no Jogo 3D (MP-36)', () => {
     // A mesma cena compila nos mesmos bytes (o mesmo hash das regras).
     const again = await compileMultiplayerProject(
       input('game-3d', withScene(fonte.assetId), fonte.assets),
-      { pythonParser: JS_ONLY_PARSER },
+      { pythonParser: JS_ONLY_PARSER, readMoldaSceneCollision },
     )
     if (!again.ok) throw new Error('A segunda compilação falhou.')
     expect(again.manifest.rulesHash).toBe(result.manifest.rulesHash)
@@ -97,7 +98,7 @@ describe('o cenário do Molda no Jogo 3D (MP-36)', () => {
     const fonte = await criarTransporteDeEnsaio()
     const missing = await compileMultiplayerProject(
       input('game-3d', withScene('cenario-que-nao-existe'), fonte.assets),
-      { pythonParser: JS_ONLY_PARSER },
+      { pythonParser: JS_ONLY_PARSER, readMoldaSceneCollision },
     )
     expect(missing.ok).toBe(false)
     if (missing.ok) throw new Error('deveria recusar')
@@ -116,7 +117,7 @@ SZGame3D.runProject(function () {
 });`,
         fonte.assets,
       ),
-      { pythonParser: JS_ONLY_PARSER },
+      { pythonParser: JS_ONLY_PARSER, readMoldaSceneCollision },
     )
     if (notFixed.ok) throw new Error('deveria recusar o nome que não é fixo')
     expect(notFixed.diagnostics[0]?.message).toContain('nome fixo')
@@ -127,17 +128,28 @@ SZGame3D.runProject(function () {
         withScene(fonte.assetId, `\n  SZGame3D.loadScene(cena, "outro-cenario");`),
         fonte.assets,
       ),
-      { pythonParser: JS_ONLY_PARSER },
+      { pythonParser: JS_ONLY_PARSER, readMoldaSceneCollision },
     )
     if (two.ok) throw new Error('deveria recusar dois cenários')
     expect(two.diagnostics[0]?.message).toContain('um cenário do Molda só')
+  }, 60_000)
+
+  test('sem o leitor aprovado da cena, o cenário é recusado (falha fechada)', async () => {
+    const fonte = await criarTransporteDeEnsaio()
+    const result = await compileMultiplayerProject(
+      input('game-3d', withScene(fonte.assetId), fonte.assets),
+      { pythonParser: JS_ONLY_PARSER },
+    )
+    if (result.ok) throw new Error('deveria recusar sem o leitor')
+    expect(result.diagnostics[0]?.path).toBe('$.scene')
+    expect(result.diagnostics[0]?.message).toContain('ambiente aprovado')
   }, 60_000)
 
   test('o Jogo 3D Avançado continua recusado, com o lugar e o que trocar', async () => {
     const fonte = await criarTransporteDeEnsaio()
     const result = await compileMultiplayerProject(
       input('game-3d-advanced', withScene(fonte.assetId), fonte.assets),
-      { pythonParser: JS_ONLY_PARSER },
+      { pythonParser: JS_ONLY_PARSER, readMoldaSceneCollision },
     )
     if (result.ok) throw new Error('deveria recusar')
     expect(result.diagnostics[0]?.path).toBe('$.scene')

@@ -68,8 +68,8 @@ malha não caberia nos 256 KiB das regras (24 bytes por número no contrato).
   individual, e as quatro variantes do runtime do Jogo 3D (com e sem o Kit Plataforma, com e sem o
   cenário) abrem a partida.
 - **Sala online:** o serviço de salas compila o projeto com o cenário com o mesmo hash das regras do
-  laboratório (`savedProjectRules.test.ts`); a leitura da cena roda sem DOM (conferido num processo
-  sem `window` nem `document`).
+  laboratório (`savedProjectRules.test.ts`: o laboratório lê a cena no Worker, o serviço direto); a
+  leitura da cena roda sem DOM (conferido num processo sem `window` nem `document`).
 
 **Paridade** (`multiplayer/adapters/moldaSceneParity.test.ts`, kernel qualificado `61bb61b4…`).
 **Tolerância decidida ANTES de medir: 1 cm**, a do chão do Mundo 3D no lote D. O lado individual é a
@@ -122,7 +122,9 @@ passar por baixo dele a pé não são.
 | `core/src/multiplayer/packed-trimesh.test.ts` (novo: junção dos vértices, triângulo sem área, régua, regras) | 0/4 (o módulo não existia) | 4/4 |
 | `multiplayer-sim/tests/trimesh.test.ts` (novo: pisos, parede, custo no checkpoint nos dois casos, régua no Core e no kernel) | 0/5 (o asset não existia no esquema) | 5/5 |
 | `multiplayer-sim/tests/committed-kernel.test.ts` | 2/2 (o kernel `a6b955bc`) | 2/2 |
-| `studio/.../compiler/moldaScene.test.ts` (novo: compila com o cenário e o mesmo hash duas vezes; as recusas; o Avançado recusado; placas, buraco, repartição e o cenário grande demais) | o primeiro caso reprova (recusa `$.scene`) | 7/7 |
+| `studio/.../compiler/moldaScene.test.ts` (novo: compila com o cenário e o mesmo hash duas vezes; as recusas; sem o leitor, recusa; o Avançado recusado; placas, buraco, repartição e o cenário grande demais) | o primeiro caso reprova (recusa `$.scene`) | 8/8 |
+| `studio/src/runtime/javascript/multiplayerDocument.test.ts` (o documento da partida com o cenário: o transporte das cenas, o módulo das cenas antes do motor completo com a porta nativa) | o caso novo reprova (o projeto nem compilava) | 8/8 |
+| `studio/src/projects/__tests__/initialBundleBudget.test.ts` (o pacote que abre o modo Blocos) | 4.748.316 bytes na staging | 4.748.316 bytes (passa) |
 | `studio/.../adapters/moldaSceneParity.test.ts` (novo, tabela acima) | não roda (sem `moldaScene.ts`; o kernel `a6b955bc` recusa a malha) | 3/3 |
 | `studio/.../adapters/world3dBridgeParity.test.ts` (novo, tabela acima) | reprova (`MAP_BRIDGE_WATER`) | 1/1 |
 | `studio/.../adapters/game3dPresentation.test.ts` (o cenário sem peça; a malha fora do cenário recusada) | o caso novo reprova (`collider sem forma conhecida`) | 7/7 |
@@ -175,9 +177,14 @@ kernel novo). Depois do merge da origin/staging `e35d0eeeeb`, sem diferença: `c
    cobrem a grade e os triângulos soltos com 10% e 13% de folga.
 3. **A colisão do cenário é lida pelo mesmo código do jogo individual**, num módulo novo do motor dos
    cenários, em vez de um leitor de GLB próprio: a paridade sai por construção e a medida confere.
-4. **No compilador, não numa foto.** A colisão do cenário é função só dos arquivos do projeto (sem
-   código da criança), então o compilador a lê direto, no editor e no serviço de salas, sem ambiente
-   aprovado nem deploy do Worker.
+4. **No compilador, não numa foto, com o leitor entregue pelo anfitrião.** A colisão do cenário é
+   função só dos arquivos do projeto (sem código da criança), então não pede o ambiente aprovado nem
+   deploy do Worker. O leitor (`moldaSceneReader.ts`) é um serviço do compilador: o serviço de salas
+   o chama direto; o editor o roda num Web Worker (`editorHost/moldaScene.worker.ts`). No mesmo grafo
+   do editor, o motor dos cenários levava o descompressor (`fflate`) inteiro para os pedaços que abrem
+   o modo Blocos: 4.751.882 bytes, acima do teto de 4.750.000 (`initialBundleBudget.test.ts`, run
+   `52225343082`); com o Worker, 4.748.316, os mesmos bytes da staging (medido no mesmo build). Sem o
+   leitor, o cenário é recusado (falha fechada).
 5. **O relevo em campo vai em placas de heightfield**, não em triângulos: custa um sexto e tem a
    mesma diagonal. A placa com buraco vai como malha (o heightfield do kernel não tem buraco).
 6. **Um cenário só, com o nome fixo**, igual para todos do começo ao fim; trocar de cenário durante

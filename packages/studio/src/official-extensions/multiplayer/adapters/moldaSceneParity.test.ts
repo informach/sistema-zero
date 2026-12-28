@@ -18,7 +18,8 @@ import { createSimulation } from '@sistemazero/multiplayer-sim/session'
 import { Box3, Vector3 } from 'three'
 import { criarTransporteDeEnsaio } from '../../../testing/scene3dTransportFixture'
 import { carregarCena3DDoProjeto } from '../../../three/scene3d'
-import { readMoldaSceneCollision, withMoldaSceneCollision } from '../moldaScene'
+import { withMoldaSceneCollision } from '../moldaScene'
+import { readMoldaSceneCollision } from '../moldaSceneReader'
 import { qualifiedKernel } from '../simulator/__tests__/kernel'
 
 const TOLERANCE = 0.01
