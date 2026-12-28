@@ -5,6 +5,7 @@ import AxeBuilder from '@axe-core/playwright'
 import {
   type Browser,
   type BrowserContextOptions,
+  type CDPSession,
   devices,
   expect,
   type Frame,
@@ -919,16 +920,24 @@ const MOVEL_3G_CDP: CondicoesCdp = {
   uploadThroughput: 93_750,
 }
 
+/**
+ * A sessão do protocolo de cada página fica aberta: a emulação da rede vale enquanto a sessão que a
+ * pediu existir (desligar a sessão desfaz a emulação, e a primeira rodada mediu a rede sem ela).
+ */
+const sessoesCdp = new WeakMap<Page, CDPSession>()
 async function redeCdp(page: Page, condicoes: CondicoesCdp, offline = false) {
-  const cdp = await page.context().newCDPSession(page)
-  await cdp.send('Network.enable')
+  let cdp = sessoesCdp.get(page)
+  if (!cdp) {
+    cdp = await page.context().newCDPSession(page)
+    await cdp.send('Network.enable')
+    sessoesCdp.set(page, cdp)
+  }
   await cdp.send('Network.emulateNetworkConditions', {
     offline,
     latency: condicoes.latency,
     downloadThroughput: condicoes.downloadThroughput,
     uploadThroughput: condicoes.uploadThroughput,
   })
-  await cdp.detach()
 }
 
 /** A ida e volta do HTTP da página (a mediana de três pedidos sem cache), em ms. */
