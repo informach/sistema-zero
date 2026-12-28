@@ -14,7 +14,16 @@ O [inventário](REVISAO-2026-12-25.md) conta 78 aulas em 11 cursos. Um vídeo de
 | Decola, foguete! | 2 | [Aulas 1 e 2 conferidas](criacao-de-jogos/producao-flat2d/REVISAO-DECOLA-FOGUETE.md) em 27/12 e entregues para validação |
 | O resgate do sapo | 2 | [Aulas 1 e 2 conferidas](criacao-de-jogos/producao-flat2d/REVISAO-RESGATE-SAPO.md) em 27/12 e entregues para validação |
 | O foguete na mesa 3D | 2 | [Aulas 1 e 2 conferidas](criacao-de-jogos/producao-flat2d/REVISAO-FOGUETE-3D.md) e entregues para validação em 28/12 |
-| Meu jogo de explorador | 2 | [Aula 1 conferida](criacao-de-jogos/producao-flat2d/REVISAO-MEU-JOGO.md) em 28/12 e entregue para validação |
+| Meu jogo de explorador | 2 | [Aulas 1 e 2 conferidas](criacao-de-jogos/producao-flat2d/REVISAO-MEU-JOGO.md) em 28/12 e entregues para validação |
+
+## Entrega para edição em 28/12
+
+A pasta `Vídeos/Sistema Zero - Estudio SVG/Explorador` tem 78 MP4, cada um com sua legenda `.pt-BR.vtt`. A pasta irmã `Editaveis` contém os 78 ZIP do Explorador nos quatro diretórios técnicos correspondentes. Para corrigir em outra máquina, leve o ZIP da aula com o vídeo e a legenda. Abra o EdAula do pacote e mantenha a pasta de mídia com os EdSVG vinculados. As pastas em `Projetos` incluem versões anteriores para trabalho interno.
+
+- Em Computação, use as cópias de 26/12 das aulas 10 e 12. Em O robô explorador, use o MP4 com “Fala revisada” no nome.
+- Os 78 vídeos têm imagem H.264 a 1920 × 1080 e 30 quadros por segundo, com áudio AAC. Há 126 separações entre partes. Nos arquivos entregues, o silêncio medido em torno de cada corte varia de 3,10 a 3,37 segundos. Use o centro desse intervalo para separar as partes. Confira novamente a fala, os efeitos e as legendas depois de incluir a vinheta e a música.
+- Para repetir a conferência técnica na máquina de montagem, rode `python -B scripts/cursos/estudio/conferir_entrega_explorador.py`. O comando aceita a pasta raiz do estúdio como argumento e requer FFmpeg e FFprobe. Compara os arquivos com as montagens em `Projetos`, confere os ZIP e verifica se cada uma das 204 partes consta uma vez. A escuta e a avaliação visual complementam essa checagem.
+- Os MP4 são a entrega para edição. Após a aprovação dos vídeos editados de cada curso, confira a ordem e as capas no Admin e ative a trava de 95% daquele curso.
 
 ## Conferência da mixagem em 27/12
 

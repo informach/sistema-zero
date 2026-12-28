@@ -47,6 +47,7 @@ export function nivelarVoz(raw: Buffer) {
 type Tratamento = {
   sha256: string
   tempos?: [number, number][]
+  intervalosDeAcao?: [number, number][]
   silenciar?: [number, number][]
 }
 
@@ -96,6 +97,28 @@ export function tratarTomada(
       raw.writeInt16LE(Math.round(raw.readInt16LE(i * 2) * gain), i * 2)
     }
   }
+  // Espaço para a ação no palco, sem congelar a tela como na pausa de resposta.
+  // Cortes em segundos da tomada original, só entre palavras, do último para o primeiro.
+  let audio: Buffer = raw
+  let limite = raw.length / 96000
+  for (const [em, segundos] of [...(ajuste.intervalosDeAcao ?? [])].reverse()) {
+    const i = 2 * Math.round(em * 48000)
+    const n = Math.round(segundos * 48000)
+    if (
+      !(em > 0 && em < limite && n > 0 && n <= 240000) ||
+      words.some((w) => w.start < em && w.end > em)
+    )
+      throw Error('Intervalo de ação fora da pausa entre palavras')
+    for (let j = Math.max(0, i - 192); j < Math.min(i + 192, raw.length); j += 2)
+      if (Math.abs(raw.readInt16LE(j)) > 328) throw Error('Há voz no corte de ação')
+    audio = Buffer.concat([audio.subarray(0, i), Buffer.alloc(n * 2), audio.subarray(i)])
+    for (const v of [...phones, ...words]) {
+      if (v.start >= em) v.start += n / 48000
+      if (v.end > em) v.end += n / 48000
+    }
+    limite = em
+  }
+  return audio
 }
 function part(name: string, nivelar: boolean, ajuste?: Tratamento) {
   const base = join(work, name),
@@ -112,8 +135,8 @@ function part(name: string, nivelar: boolean, ajuste?: Tratamento) {
     ['-v', 'error', '-i', base + '.mp3', '-ar', '48000', '-ac', '1', '-f', 's16le', '-'],
     { maxBuffer: 64e6 },
   )
-  if (ajuste) tratarTomada({ raw, phones, words }, source.voice, ajuste)
-  return { text, raw: nivelar ? nivelarVoz(raw) : raw, phones, words }
+  const tratado = ajuste ? tratarTomada({ raw, phones, words }, source.voice, ajuste) : raw
+  return { text, raw: nivelar ? nivelarVoz(tratado) : tratado, phones, words }
 }
 const hz = 96000
 function saveTiming(out: string, pauses: { start: number; end: number }[]) {
