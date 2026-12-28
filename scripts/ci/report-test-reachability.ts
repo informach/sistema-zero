@@ -5,23 +5,26 @@ export type ReachabilityScope = {
   name: string
   packageRoot: string
   criticalFiles: readonly string[]
+  sharedCriticalFiles?: readonly string[]
 }
 
 const repositoryRoot = resolve(import.meta.dir, '../..')
 export const memberScopes: readonly ReachabilityScope[] = [
   {
     name: 'kids',
+    sharedCriticalFiles: [
+      'components/creator/console-controls.tsx',
+      'components/creator/public-stage.tsx',
+      'components/creator/use-pensa-mission-session.tsx',
+    ],
     packageRoot: join(repositoryRoot, 'packages/community-kids'),
     criticalFiles: [
       'components/kids/recados/conversa.tsx',
       'components/kids/kids-space-view-client.tsx',
       'components/kids/mural/jogo.tsx',
       'components/kids/clube/conversa.tsx',
-      'components/kids/console-controls.tsx',
-      'components/kids/public-stage.tsx',
       'components/kids/public-player.tsx',
       'components/kids/room/room-builder.tsx',
-      'components/kids/use-pensa-mission-session.tsx',
       'lib/gamepad-visibility.ts',
       'lib/stage-fit.ts',
       'lib/guide.ts',
@@ -55,13 +58,19 @@ function within(root: string, file: string) {
   return path !== '..' && !path.startsWith(`..${sep}`) && !isAbsolute(path)
 }
 
+const shellPrefix = '@sistemazero/member-shell/components/'
+const shellSource = (scope: ReachabilityScope) => resolve(scope.packageRoot, '../member-shell/src')
+
 function resolveImport(fromFile: string, specifier: string, scopes: readonly ReachabilityScope[]) {
   const owner = scopes.find((scope) => within(scope.packageRoot, fromFile))
-  const base = specifier.startsWith('@/')
-    ? owner && join(owner.packageRoot, 'src', specifier.slice(2))
-    : specifier.startsWith('.')
-      ? resolve(dirname(fromFile), specifier)
-      : null
+  const base =
+    owner && specifier.startsWith(shellPrefix)
+      ? join(shellSource(owner), 'components', specifier.slice(shellPrefix.length))
+      : specifier.startsWith('@/')
+        ? owner && join(owner.packageRoot, 'src', specifier.slice(2))
+        : specifier.startsWith('.')
+          ? resolve(dirname(fromFile), specifier)
+          : null
   if (!base) return null
   const candidates = [
     base,
@@ -127,7 +136,14 @@ export function analyzeReachability(
     name: scope.name,
     sourceCount: sourceFiles.length,
     reachedCount: reached.size,
-    missingCritical: scope.criticalFiles.filter((file) => !reached.has(resolve(sourceRoot, file))),
+    // O teste precisa partir deste aplicativo mesmo quando a implementação virou compartilhada.
+    // O denominador de alcance local continua contando apenas o src do próprio aplicativo.
+    missingCritical: [
+      ...scope.criticalFiles.filter((file) => !reached.has(resolve(sourceRoot, file))),
+      ...(scope.sharedCriticalFiles ?? [])
+        .filter((file) => !visited.has(resolve(shellSource(scope), file)))
+        .map((file) => `@sistemazero/member-shell/${file}`),
+    ],
   }
 }
 
@@ -150,7 +166,8 @@ if (import.meta.main) {
     )
     if (result.missingCritical.length) {
       console.error(`${scope.name}: módulos críticos fora do alcance dos testes:`)
-      for (const file of result.missingCritical) console.error(`- ${scope.name}/src/${file}`)
+      for (const file of result.missingCritical)
+        console.error(file.startsWith('@') ? `- ${file}` : `- ${scope.name}/src/${file}`)
       process.exitCode = 1
     } else console.log(`${scope.name}: todos os módulos críticos declarados estão alcançados.`)
   }

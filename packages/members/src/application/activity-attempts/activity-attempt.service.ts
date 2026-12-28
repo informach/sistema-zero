@@ -101,8 +101,8 @@ import type { WorkContinuityService } from '../access-rights/work-continuity.ser
 import type { LearnerGateSubject } from '../learning/lesson-section-gate'
 import { resolveRecordedLearningOrigin } from '../learning/recorded-learning-origin'
 import {
-  activityCatalogueQuery,
   activityLibraryItemsQuery,
+  learnerLibraryQuery,
   qualifyCataloguePage,
 } from './catalogue-page'
 
@@ -443,7 +443,8 @@ export class ActivityAttemptService {
     rawQuery: unknown = {},
   ): Promise<LearnerLibraryPage> {
     const learner = await this.learner(input)
-    const page = await this.deps.catalogue.libraries(learner, activityCatalogueQuery(rawQuery))
+    const { relatedTo, ...query } = learnerLibraryQuery(rawQuery)
+    const page = await this.deps.catalogue.libraries(learner, query, relatedTo)
     const access = this.deps.access.forLibraryPage?.() ?? this.deps.access
     const cards = await qualifyCataloguePage(
       page.items,

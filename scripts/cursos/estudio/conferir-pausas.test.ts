@@ -1,5 +1,5 @@
 import { expect, test } from 'bun:test'
-import { conferirPausas, conferirRecortes } from './conferir-pausas'
+import { conferirPausas, conferirRecortes, conferirRetomadas } from './conferir-pausas'
 
 test('Pega três estrelas · detecta o começo de Olha que vazou para a pausa', () => {
   const pcm = Buffer.alloc(5 * 96000)
@@ -59,4 +59,15 @@ test('a fala termina e recomeça no respiro, sem cortar palavras', () => {
   pcm.fill(17, 0, 0.92 * 96000)
   pcm.fill(17, 4.08 * 96000)
   expect(conferirRecortes(pcm, espera)).toEqual({ falhas: [], avisos: [] })
+})
+
+test('Resgate • indica um resto fraco de palco e preserva a retomada contínua', () => {
+  const pcm = Buffer.alloc(5 * 96000)
+  for (let i = 4 * 96000; i < 4 * 96000 + 1920; i += 2) pcm.writeInt16LE(180, i)
+  const anterior = Buffer.from(pcm)
+  expect(conferirRetomadas(pcm, espera)).toHaveLength(1)
+  expect(pcm.equals(anterior)).toBe(true)
+  pcm.fill(17, 4 * 96000 + 1920)
+  expect(conferirRetomadas(pcm, espera)).toEqual([])
+  expect(conferirRetomadas(pcm, [{ start: 4, end: 5 }])).toEqual([])
 })

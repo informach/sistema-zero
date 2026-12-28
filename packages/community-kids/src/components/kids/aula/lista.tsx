@@ -1,10 +1,19 @@
 'use client'
 
-import { desde, Fechar, Ladrilho, Progresso } from '@sistemazero/member-shell/components/kids'
+import {
+  desde,
+  Estrelas,
+  Fechar,
+  Foto,
+  Ladrilho,
+  Progresso,
+} from '@sistemazero/member-shell/components/kids'
 import { ZappyOuvirButton } from '@sistemazero/member-shell/components/zappy-ouvir-button'
+import { Janela } from '@sistemazero/ui/kids'
 import { Check, Lock, Play } from 'lucide-react'
 import { type ComponentProps, useId } from 'react'
 import { CourseRatingFlow, type RatingViewer } from '@/components/kids/course-rating-flow'
+import { capaDoCurso } from '@/components/kids/curso/capa'
 import Link from '@/components/kids/learning-link'
 import { useFaixa } from '@/components/kids/moldura/faixa'
 import { cn } from '@/lib/cn'
@@ -15,6 +24,7 @@ export function ListaDeAulas({
   curso,
   cursoHref,
   aulaId,
+  estrelasDaAtual = 0,
   link,
   quem,
   onFechar,
@@ -25,6 +35,7 @@ export function ListaDeAulas({
   >
   cursoHref: string
   aulaId: string
+  estrelasDaAtual?: number
   /** A página do curso, para compartilhar depois de avaliar. */
   link: string | null
   quem: RatingViewer
@@ -34,6 +45,98 @@ export function ListaDeAulas({
   const id = useId()
   const jovem = faixa !== null && desde(faixa, 'arquiteto')
   const crianca = faixa !== null && !desde(faixa, 'construtor')
+  const avaliacao = (
+    <CourseRatingFlow
+      classificationPending={curso.ratingState === 'classification_pending'}
+      courseSlug={curso.slug}
+      courseTitle={curso.title}
+      courseCover={curso.coverImageUrl}
+      initialRating={curso.myRating}
+      shareUrl={link}
+      viewer={quem}
+    />
+  )
+  if (faixa === 'faisca') {
+    return (
+      <Janela
+        largura="larga"
+        className="kz-minhas-aulas"
+        titulo="Minhas aulas"
+        onFechar={onFechar}
+        ouvir={
+          <>
+            <ZappyOuvirButton
+              compacto
+              rotulo="Ouvir o nome do curso"
+              textos={[
+                'Minhas aulas.',
+                curso.title,
+                `Você já fez ${curso.progress.percent} por cento.`,
+              ]}
+            />
+            <div className="kz-minhas-aulas__avaliar">{avaliacao}</div>
+          </>
+        }
+      >
+        <div className="sr-only">
+          <Progresso feito={curso.progress.percent} total={100} rotulo="Progresso do curso" />
+        </div>
+        <nav aria-label="Lista de aulas do curso">
+          <ol>
+            {curso.modules.flatMap((modulo) =>
+              modulo.lessons.map((aula) => {
+                const agora = aula.id === aulaId
+                const situacao = aula.locked
+                  ? 'Abre depois da anterior'
+                  : agora
+                    ? 'Você está aqui'
+                    : aula.completed
+                      ? 'Feita'
+                      : ''
+                const nome = (
+                  <>
+                    <Foto src={capaDoCurso(curso.coverImageUrl)} />
+                    <span className="kz-minhas-aulas__nome">
+                      <b className="kz-nome">{aula.title}</b>
+                      <Estrelas acesas={aula.completed ? 3 : agora ? estrelasDaAtual : 0} />
+                      {situacao ? <span className="sr-only">{situacao}</span> : null}
+                    </span>
+                    <Ladrilho
+                      {...(aula.locked
+                        ? { icone: Lock, cor: 'cinza' }
+                        : aula.completed && !agora
+                          ? { icone: Check, cor: 'amarelo' }
+                          : { icone: Play, cor: 'azul' })}
+                    />
+                  </>
+                )
+                return (
+                  <li key={aula.id}>
+                    {aula.locked ? (
+                      <div aria-disabled="true">{nome}</div>
+                    ) : (
+                      <Link
+                        href={`${cursoHref}/aulas/${encodeURIComponent(aula.id)}`}
+                        aria-current={agora ? 'page' : undefined}
+                        onClick={agora ? onFechar : undefined}
+                      >
+                        {nome}
+                      </Link>
+                    )}
+                    <ZappyOuvirButton
+                      compacto
+                      rotulo={`Ouvir ${aula.title}`}
+                      textos={[`${aula.title}.`, situacao]}
+                    />
+                  </li>
+                )
+              }),
+            )}
+          </ol>
+        </nav>
+      </Janela>
+    )
+  }
   return (
     <div className="kz-lista-de-aulas">
       <div className="kz-lista-de-aulas__alto">
@@ -47,17 +150,7 @@ export function ListaDeAulas({
         )}
         <Fechar rotulo="Fechar lista de aulas" onClick={onFechar} />
       </div>
-      <div>
-        <CourseRatingFlow
-          classificationPending={curso.ratingState === 'classification_pending'}
-          courseSlug={curso.slug}
-          courseTitle={curso.title}
-          courseCover={curso.coverImageUrl}
-          initialRating={curso.myRating}
-          shareUrl={link}
-          viewer={quem}
-        />
-      </div>
+      <div>{avaliacao}</div>
       <div className="grid gap-[0.4em]">
         <p className="kz-linha m-0 justify-between">
           <span>Progresso do curso</span>
@@ -132,6 +225,19 @@ export function AulasAoLado({
   onFechar,
   ...lista
 }: { aberta: boolean } & ComponentProps<typeof ListaDeAulas>) {
+  const faixa = useFaixa()
+  if (faixa === 'faisca') {
+    // A janela abre sobre a aula sem encolher o palco nem o rodapé.
+    return (
+      <div
+        className="contents kz-lista-em-janela"
+        id="kids-lesson-outline"
+        aria-hidden={!aberta || undefined}
+      >
+        {aberta ? <ListaDeAulas {...lista} onFechar={onFechar} /> : null}
+      </div>
+    )
+  }
   return (
     <>
       <button

@@ -1,9 +1,9 @@
 import { afterEach, describe, expect, it, setSystemTime, spyOn } from 'bun:test'
+import { SCREENSHOT_REQUEST_TIMEOUT_MS } from '@sistemazero/member-shell/components/creator/console-controls'
+import { PublicStage } from '@sistemazero/member-shell/components/creator/public-stage'
 import { defaultProjectControls } from '@sistemazero/studio/controls'
 import { act, fireEvent, render } from '@testing-library/react'
 import { createRef } from 'react'
-import { SCREENSHOT_REQUEST_TIMEOUT_MS } from '../src/components/kids/console-controls'
-import { PublicStage } from '../src/components/kids/public-stage'
 import { DEFAULT_STAGE_ASPECT } from '../src/lib/stage-fit'
 
 afterEach(() => setSystemTime())

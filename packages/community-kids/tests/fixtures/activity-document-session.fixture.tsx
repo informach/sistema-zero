@@ -23,9 +23,9 @@ mock.module('@/components/kids/mascot', () => ({ KidsMascot: () => null }))
 const { cleanup, fireEvent, screen, waitFor } = await import('@testing-library/react')
 const { renderNaFaixa } = await import('../support/plataforma')
 const render = renderNaFaixa('explorador')
-const { ToDoList } = await import('../../src/app/(app)/bibliotecas/to-do-list')
-const { LibrariesHome } = await import('../../src/app/(app)/bibliotecas/libraries-home')
-const { ContinueActivityCard } = await import('../../src/app/(app)/bibliotecas/libraries-entry')
+const { ToDoList } = await import('./bibliotecas/to-do-list')
+const { LibrariesHome } = await import('./bibliotecas/libraries-home')
+const { ContinueActivityCard } = await import('./bibliotecas/libraries-entry')
 const { ActivitySheet } = await import(
   '../../src/app/(app)/bibliotecas/atividade/[activityId]/activity-sheet'
 )

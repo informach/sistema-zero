@@ -67,8 +67,10 @@ export interface Game2dAdvancedKernelPhysics {
   readonly hero: KernelBodyPhysics
   /**
    * O herói da aventura (`tile-platformer`, o resolvedor de peças da campanha no kernel, lote C2
-   * do passo 3): integra como a campanha, a 60 Hz, gravidade antes de andar, e o teto é só da
-   * queda. Ver `campaignKernelPhysics`.
+   * do passo 3, e as peças da MP-35): integra como a campanha, a 60 Hz, gravidade antes de andar,
+   * o pulo no passo (com buffer, coiote e corte) e o teto só da queda. Ver `campaignKernelPhysics`.
+   * Correr, água, nado, escada, buffer e corte do pulo são constantes do resolvedor
+   * (`tiles2d.rs`), as mesmas de `CAMPAIGN_PHYSICS` divididas por 16 (o teste confere o texto).
    */
   readonly adventureHero: KernelBodyPhysics
   /** Plataforma móvel: velocidade de pico e meio curso, em unidades. */
@@ -137,10 +139,9 @@ export function campaignKernelPhysics(
       gravityScale: gravity / KERNEL_GRAVITY,
       moveSpeed,
       // O resolvedor de peças do kernel integra como a campanha (60 Hz, a gravidade antes de
-      // andar). No passo do pulo a campanha troca a velocidade DEPOIS da gravidade; o controle do
-      // kernel troca ANTES do passo, que ainda soma a gravidade: J = v + g·dt deixa o passo do
-      // pulo andando v·dt, o mesmo da campanha (medido pela `controller-parity`).
-      jumpSpeed: (physics.pulo + physics.gravidade / CAMPAIGN_FIXED_HZ) / px,
+      // andar) e, como ela, troca a velocidade pelo pulo DENTRO do passo, depois da gravidade
+      // (buffer e coiote no passo, MP-35): o impulso é o da campanha, sem compensação.
+      jumpSpeed: physics.pulo / px,
       // O teto do corpo de peças é só da queda, como o `TERMINAL_FALL` do motor.
       maxSpeed: CAMPAIGN_TERMINAL_FALL_PX / px,
     },
@@ -159,14 +160,14 @@ export const GAME_2D_ADVANCED_KERNEL_PHYSICS = campaignKernelPhysics()
 
 /** O que a campanha local faz e o kernel online não reproduz (entra no relatório e nas regras). */
 export const CAMPAIGN_KERNEL_DIFFERENCES: readonly string[] = [
-  'Buffer de pulo e corte do pulo ao soltar o botão: o kernel pula no tick em que o pulo chega, se o herói está no chão ou no tempo de coiote da campanha.',
-  'Correr, água, nado e escada: as regras online usam só o andar.',
   'A plataforma móvel do kernel vai e volta em velocidade constante (mesmo período e curso); a da campanha segue um seno, mais rápida no meio e mais lenta nas pontas.',
   'A plataforma móvel do kernel é uma caixa sólida por todos os lados e leva quem pousou nela; a da campanha só leva quem está em cima, sem barrar por baixo nem pelos lados.',
-  'Pisada em inimigo, casco e estrela não existem nas regras online desta etapa.',
-  'A entrada do kernel vale no tick em que chega; por isso o andar é reenviado a cada tick.',
-  'Na aventura da partida não há vidas nem forma: encostar nos espinhos, cair da fase ou acabar o tempo devolve o herói ao ponto de retorno dele, com a velocidade que tinha.',
+  'Pisada em inimigo e casco não existem nas regras online desta etapa (os inimigos e o guardião são recusados).',
+  'A entrada do kernel vale no tick em que chega (30 Hz) e a campanha lê as teclas a cada passo (60 Hz): o aperto que chega num tick vale no primeiro passo dele.',
+  'Na aventura da partida não há vidas: o herói pequeno que encosta nos espinhos, cai da fase ou fica sem tempo volta ao ponto de retorno dele, com a velocidade que tinha.',
+  'Espinhos, queda, tempo da fase, moedas, blocos e poder são lidos pelas regras a cada tick (30 Hz); a campanha lê a cada passo (60 Hz), então o efeito pode sair um passo depois.',
   'Os heróis da partida passam uns pelos outros (na campanha há um herói só).',
+  'Cima e baixo apertados juntos: na campanha o herói para na escada e na água; na partida o eixo vertical vale zero e a gravidade age.',
 ]
 
 /** Unidades e eixos do Jogo 2D Avançado: 16 px por unidade, y para baixo, origem no centro. */

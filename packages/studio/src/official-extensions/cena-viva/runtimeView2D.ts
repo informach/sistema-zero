@@ -51,7 +51,13 @@ export const cenaView2DSource = `
   function actorPos(a, t) {
     if (P.drag && P.drag.quem === a.quem) return logical(P.drag);
     var at = actorCell(a, t);
-    return { x: cellX(at.col), y: cellY(at.row) - at.hop * 70 };
+    // O encontro ocupa uma única casa lógica, com uma metade para cada rosto.
+    var dx = 0;
+    if (a.pair && P.actors[a.pair].visible && a.visible && !P.parado) {
+      var other = actorCell(P.actors[a.pair],t);
+      dx = a.side * 47 * Math.max(0,1-Math.abs(at.col-other.col)-Math.abs(at.row-other.row));
+    }
+    return { x: cellX(at.col) + dx, y: cellY(at.row) - at.hop * 70, split: dx };
   }
 
   function drawScene(ctx) {
@@ -225,6 +231,7 @@ export const cenaView2DSource = `
       var a = P.actors[P.frente[i]];
       if (!a.visible && !P.parado) continue;
       var p = actorPos(a, t);
+      if (p.split && (pt.x - cellX(a.col)) * p.split < 0) continue;
       if (Math.abs(pt.x - p.x) <= CELL_W / 2 && Math.abs(pt.y - p.y) <= CELL_H / 2) {
         // Parado, a miniatura permite pegar até uma figura inteiramente coberta.
         var chosen = P.parado && P.actors[P.escolhido];

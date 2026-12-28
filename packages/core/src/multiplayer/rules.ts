@@ -22,6 +22,18 @@ import type { ParseResult } from './types'
 /** Maior meia largura (ou meia altura) da caixa de um corpo de peças, em células (`tiles2d.rs`). */
 export const TILE_BODY_MAX_HALF_EXTENT = 8
 
+/**
+ * As zonas das peças da campanha para o corpo de peças (MP-35, 27/12/2026): a plataforma de passar
+ * por baixo, a água, a escada e a zona simples (os espinhos), que o corpo encosta pela célula do
+ * centro. Paradas, sensoras, do mundo e de caixas sem giro (a régua de `Program::validate`).
+ */
+export const TILE_ZONE_CONTROLLERS: ReadonlySet<string> = new Set([
+  'tile-one-way',
+  'tile-water',
+  'tile-ladder',
+  'tile-zone',
+])
+
 class InvalidRule extends Error {
   constructor(readonly path: string) {
     super('Regra inválida.')
@@ -375,12 +387,15 @@ function inspect(rules: RulesArtifact): void {
       const at = `${path}[${index}]`
       const get = (value: RuleExpression) => expression(value, context, at)
       const publicInfo = (info: Info) => sink('public', null, info, context, at)
-      const vector = (values: readonly RuleExpression[]) => {
+      // No 2D o terceiro eixo é zero, menos no controle do corpo de peças, em que ele é correr
+      // (0 ou 1, conferido pelo kernel a cada entrada: `TileInput::new`).
+      const vector = (values: readonly RuleExpression[], thirdAxis = false) => {
         for (const [i, value] of values.entries()) {
           const info = get(value)
           requireRule(info.type.kind === 'number', at)
           publicInfo(info)
-          if (rules.dimension === '2d' && i === 2) requireRule(info.constant === 0, at)
+          if (rules.dimension === '2d' && i === 2 && !thirdAxis)
+            requireRule(info.constant === 0, at)
         }
       }
       switch (node.kind) {
@@ -511,7 +526,7 @@ function inspect(rules: RulesArtifact): void {
             if (node.kind === 'transform') vector(node.position)
             else {
               requireRule(entity.definition.controller !== 'none', at)
-              vector(node.axes)
+              vector(node.axes, entity.definition.controller === 'tile-platformer')
               const jump = get(node.jump)
               requireRule(jump.type.kind === 'boolean', at)
               publicInfo(jump)
@@ -599,7 +614,24 @@ function inspect(rules: RulesArtifact): void {
           path,
         )
     }
-    requireRule(definition.bodyKind !== 'static' || definition.controller === 'none', path)
+    const zone = TILE_ZONE_CONTROLLERS.has(definition.controller)
+    requireRule(definition.bodyKind !== 'static' || definition.controller === 'none' || zone, path)
+    if (zone) {
+      requireRule(
+        rules.dimension === '2d' &&
+          definition.bodyKind === 'static' &&
+          definition.physics.sensor &&
+          definition.owner === 'world',
+        path,
+      )
+      for (const collider of definition.colliders)
+        requireRule(
+          assets.get(collider.assetId)?.kind === 'box' &&
+            collider.rotation[2] === 0 &&
+            collider.rotation[3] === 1,
+          path,
+        )
+    }
     // Corpo de peças (o resolvedor de peças da campanha no kernel, `tiles2d.rs`): 2D, cinemático,
     // uma caixa no centro, sem giro e de até 8 células por lado; onde ele existe, o que o segura
     // (estático ou cinemático, não sensor) é caixa. A mesma régua do `Program::validate` do kernel.

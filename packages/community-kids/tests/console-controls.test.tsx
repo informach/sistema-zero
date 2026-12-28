@@ -1,16 +1,16 @@
 import { afterEach, describe, expect, it } from 'bun:test'
 import { readFileSync } from 'node:fs'
-import { defaultProjectControls } from '@sistemazero/studio/controls'
-import { act, fireEvent, render, screen } from '@testing-library/react'
-import { type ComponentProps, createRef, useState } from 'react'
-import { readStylesheet } from '../../ui/scripts/read-stylesheet.mjs'
 import {
   CtrlBar,
   DPad,
   directionsAtPoint,
   FaceButtons,
   StripButtons,
-} from '../src/components/kids/console-controls'
+} from '@sistemazero/member-shell/components/creator/console-controls'
+import { defaultProjectControls } from '@sistemazero/studio/controls'
+import { act, fireEvent, render, screen } from '@testing-library/react'
+import { type ComponentProps, createRef, useState } from 'react'
+import { readStylesheet } from '../../ui/scripts/read-stylesheet.mjs'
 
 const CRUZ = { left: 0, top: 0, width: 132, height: 132 }
 const meio = 66

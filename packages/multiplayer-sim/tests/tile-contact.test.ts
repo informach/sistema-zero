@@ -12,7 +12,8 @@ import { load2dFixture } from './fixtures/replay-2d'
 const HALF = [12 / 16 / 2, 15 / 16 / 2] as const
 const GRAVITY = 520 / 16
 const MOVE = 82 / 16
-const JUMP = (205 + 520 / 60) / 16
+// O pulo sai dentro do passo, depois da gravidade, como na campanha (MP-35): o impulso é o dela.
+const JUMP = 205 / 16
 const FALL = 900 / 16
 const INSET = 1 / 16
 
@@ -221,8 +222,9 @@ test('anda, pula e para na parede; o checkpoint guarda o estado do resolvedor', 
     step(game, [input(0, 1)])
     expect(hero(game).velocity[1]).toBeGreaterThan(0)
     let apex = ground
+    // O pulo segurado até depois do ápice (solto antes, o corte da campanha corta a subida).
     for (let tick = 0; tick < 30; tick++) {
-      step(game, [input(0, 0)])
+      step(game, [input(0, tick < 17 ? 1 : 0)])
       apex = Math.max(apex, hero(game).position[1])
     }
     // O ápice da campanha (a 60 Hz, o passo do pulo anda o impulso inteiro) é ~2,63 células; o
@@ -270,7 +272,7 @@ test('na troca de vez, o corpo de peças para de andar e a queda continua', asyn
     })
     while (game.state.tick < 25) step(game)
     step(game, [input(1, 1)])
-    while (game.state.tick < 29) step(game, [input(1, 0)])
+    while (game.state.tick < 29) step(game, [input(1, 1)])
     expect(hero(game).velocity[0]).toBe(MOVE)
     const result = game.stepFrame({
       version: 1,

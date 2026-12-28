@@ -8,6 +8,16 @@ corpo cinemático, uma caixa no centro sem giro e de até `TILE_BODY_MAX_HALF_EX
 lado; onde ele existe, todo colisor não sensor de corpo estático ou cinemático é caixa. Mudou uma das
 duas pontas: mude a outra e rode `multiplayer-sim/tests/tile-contact.test.ts`.
 
+**As peças da campanha (MP-35, 27/12/2026, `docs/qa/multiplayer/MP-35-PECAS-20261227.md`).** O
+controle do `tile-platformer` não é velocidade: o kernel GUARDA os eixos (andar, cima/baixo e, no
+terceiro eixo, correr 0 ou 1) e o pulo SEGURADO (`TileInput`), e o resolvedor faz o aperto, o
+buffer, o coiote e o corte a cada passo. Por isso o `validateRules` deixa o terceiro eixo do controle
+de um `tile-platformer` ser um número qualquer no 2D (o kernel recusa o que não é 0 ou 1 na entrada).
+As zonas das peças são controles de corpos PARADOS: `tile-one-way`, `tile-water`, `tile-ladder` e
+`tile-zone` (`TILE_ZONE_CONTROLLERS`), sempre 2D, sensoras, do mundo e de caixas sem giro (a mesma
+régua do kernel). Para o corpo de peças, encostar numa caixa sólida parada é só a cabeçada e
+encostar numa zona é a célula do centro (`multiplayer-sim/tests/tile-pieces.test.ts`).
+
 # CLAUDE.md — @sistemazero/core
 
 ## O registro Multiplayer versão 2: a troca de motor (`studio/project-multiplayer`, 26/12/2026)

@@ -204,9 +204,16 @@ export interface PublishedBandTrack {
 
 export interface LearnerTrackReader {
   /** As trilhas publicadas e fora do arquivo do público, na ordem da autoria. */
-  published(audience: BandTrackAudience): Promise<PublishedBandTrack[]>
+  published(
+    audience: BandTrackAudience,
+    selection?: { band: AgeBand | null; trackId?: string },
+  ): Promise<PublishedBandTrack[]>
   /** As trilhas pedidas (de qualquer público), só com os itens que `viewer` pode abrir. */
-  byIds(ids: readonly string[], viewer: BandTrackAudience): Promise<PublishedBandTrack[]>
+  byIds(
+    ids: readonly string[],
+    viewer: BandTrackAudience,
+    challengeBand?: AgeBand,
+  ): Promise<PublishedBandTrack[]>
   /** Os cursos "para todas as idades" que o público pode abrir. */
   allAgesCourses(audience: BandTrackAudience): Promise<OpenableTrackItem[]>
   /**

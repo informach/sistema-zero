@@ -380,25 +380,25 @@
       {
         "id": "053d871a-6f1e-4af6-a462-70e3e5c282f3",
         "label": "Apostila ilustrada do curso",
-        "bytes": 8751796,
+        "bytes": 3525869,
         "private": true
       },
       {
         "id": "a1b73a36-a431-4a6e-abd1-f0d494544b5d",
         "label": "Apostila editável do curso",
-        "bytes": 1432201,
+        "bytes": 2195643,
         "private": true
       },
       {
         "id": "44c73cc7-950f-4a14-bb4f-aaf4a72f8a11",
         "label": "Atividades: apoio opcional para imprimir",
-        "bytes": 8729568,
+        "bytes": 4018172,
         "private": true
       },
       {
         "id": "e239484b-d95e-475d-a6b3-10620eeeed41",
         "label": "Atividades: apoio opcional editável",
-        "bytes": 781268,
+        "bytes": 571226,
         "private": true
       }
     ],

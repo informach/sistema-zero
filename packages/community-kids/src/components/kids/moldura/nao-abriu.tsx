@@ -5,7 +5,7 @@ import type {
   FerramentaDoEstado,
   NaoAbriuDaFaixaProps,
 } from '@sistemazero/member-shell/components/estados/estados-da-faixa'
-import { Botao, desde, Recado } from '@sistemazero/member-shell/components/kids'
+import { Botao, desde, Janela, Recado } from '@sistemazero/member-shell/components/kids'
 import { ArrowLeft, Blocks, type LucideIcon, Mail, Map as Mapa } from 'lucide-react'
 import Link from 'next/link'
 import { usePathname, useRouter } from 'next/navigation'
@@ -145,6 +145,7 @@ export function FerramentaNaoAbriu({ ferramenta }: { ferramenta: FerramentaDoEst
 
 /** Um editor, um jogo ou um bloco da aula que não carregou, dentro da tela que o chamou. */
 export function NaoAbriuKids({
+  aoFecharJanela,
   ferramenta = 'jogo',
   titulo,
   detalhe,
@@ -153,6 +154,28 @@ export function NaoAbriuKids({
   const dela = daFerramenta(ferramenta)
   // Na aula, a saída é a da própria aula.
   const naAula = usePathname()?.startsWith('/cursos/') ?? false
+  const faixa = useFaixa()
+  if (faixa === 'faisca' && aoFecharJanela) {
+    const nome = titulo ?? dela.titulo
+    const frase = detalhe ?? dela.frase
+    return (
+      <Janela
+        pose="thinking"
+        titulo={nome}
+        frase={frase}
+        ouvir={[`${nome}.`, frase]}
+        onFechar={aoFecharJanela}
+        acoes={
+          <>
+            <Botao papel="denovo" onClick={tentarDeNovo}>
+              Tentar de novo
+            </Botao>
+            <ChamarAdulto />
+          </>
+        }
+      />
+    )
+  }
   return (
     <div className="kz-no-lugar">
       <NaoAbriu

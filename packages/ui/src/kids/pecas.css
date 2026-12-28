@@ -5887,6 +5887,28 @@
       position: static;
     }
   }
+  /* O nome real do móvel pode ter várias palavras. No celular ele ganha uma
+     linha inteira, sem disputar espaço com a miniatura, Ouvir e Fechar. */
+  @container kz-montar (width < 27rem) {
+    .kz-montar[data-montando="quarto"] .kz-montar__painel > .kz-item:has(.kz-item__peca) {
+      display: grid;
+      grid-template-columns: 1fr auto auto;
+      row-gap: 0.5rem;
+    }
+    .kz-montar[data-montando="quarto"]
+      .kz-montar__painel
+      > .kz-item:has(.kz-item__peca)
+      > .kz-item__texto {
+      grid-row: 1;
+      grid-column: 1 / -1;
+    }
+  }
+  @container kz-montar (width < 23rem) {
+    .kz-montar[data-montando="quarto"] .kz-editor__fim > .kz-botao:last-child {
+      padding-inline: 0.5em;
+      gap: 0.25em;
+    }
+  }
   /* Lado a lado: só a prateleira rola, e os botões do pé ficam à vista. */
   @container kz-montar (width >= 56rem) {
     .kz-montar__mesa {

@@ -266,9 +266,12 @@ def math():
                 previous = read(folder / "mirim-2-fase-2.v2.privado.json")["items"]
                 require(len(previous) == len(items), name)
                 # O enunciado que continua mantém a resposta. A versão 4 (as 45 aulas) trocou uma questão, a das
-                # diagonais do hexágono, por uma de temperatura.
-                before = {q["prompt"]: q["answer"] for q in previous}
-                after = {q["prompt"]: q["answer"] for q in items}
+                # diagonais do hexágono, por uma de temperatura, e pôs o ponto do milhar.
+                def sem_ponto(texto):
+                    return re.sub(r"(?<=\d)\.(?=\d{3})", "", str(texto))
+
+                before = {sem_ponto(q["prompt"]): sem_ponto(q["answer"]) for q in previous}
+                after = {sem_ponto(q["prompt"]): sem_ponto(q["answer"]) for q in items}
                 same = before.keys() & after.keys()
                 require(len(same) == len(items) - 1, (name, len(same)))
                 for prompt in same:

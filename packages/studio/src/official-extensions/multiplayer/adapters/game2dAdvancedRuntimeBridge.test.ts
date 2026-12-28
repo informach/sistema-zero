@@ -374,3 +374,146 @@ describe('ponte do Jogo 2D Avançado com os controles de toque (Etapa 3)', () =>
     expect(unsubscribed).toBe(1)
   })
 })
+
+describe('ponte do Jogo 2D Avançado na aventura (MP-35, peças da campanha)', () => {
+  const number = (minimum: number, maximum: number) => ({
+    valueType: { kind: 'number', minimum, maximum },
+  })
+  const boolean = { valueType: { kind: 'boolean' } }
+  const campaignRules = {
+    actions: [
+      {
+        id: 'aventura-andar',
+        trigger: 'input',
+        arguments: [number(-1, 1), number(-1, 1), number(0, 1), boolean, boolean],
+      },
+    ],
+  }
+
+  test('as teclas da campanha: cima/baixo, correr, o pulo segurado e o aperto', async () => {
+    expect(game2dAdvancedControls(campaignRules)).toEqual({
+      movement: { action: 'aventura-andar', campaign: true },
+      buttons: [],
+    })
+    const window = createGameKitWindow()
+    const bridge = createGame2dAdvancedRuntimeBridge({
+      api: window.api,
+      events: window.events,
+      appearance: APPEARANCE,
+      descriptor: GAME_2D_ADVANCED_PRESENTATION,
+      controls: game2dAdvancedControls(campaignRules),
+    })
+    await window.run(bridge.projectFactory)
+    const inputs: PlayerInput[] = []
+    bridge.subscribeInput((input) => inputs.push(input))
+    window.key('ArrowRight', 'keydown')
+    // A seta de cima é "cima" na aventura (sobe a escada, nada), não pular.
+    window.key('ArrowUp', 'keydown')
+    window.key('x', 'keydown')
+    window.key('x', 'keydown', true)
+    window.key('Shift', 'keydown')
+    window.key('x', 'keyup')
+    window.key('ArrowDown', 'keydown')
+    window.fire('blur')
+    expect(inputs.map(({ values }) => values)).toEqual([
+      [1, 0, 0, 0, 0],
+      [1, 1, 0, 0, 0],
+      [1, 1, 0, 1, 1],
+      [1, 1, 1, 1, 0],
+      [1, 1, 1, 0, 0],
+      [1, 0, 1, 0, 0],
+      [0, 0, 0, 0, 0],
+    ])
+    bridge.dispose()
+  })
+
+  test('o bloco sai do cenário quando a réplica some e o herói tem a cor da forma', async () => {
+    const window = createGameKitWindow()
+    const tiles: [number, number, string][] = []
+    const appearance: Game2dAdvancedReplicaAppearance[] = [
+      {
+        ...APPEARANCE[0]!,
+        colorByField: { field: 'field.forma', colors: ['', '#ff5b55', '#ff77d5'] },
+      },
+      { w: 16, h: 16, color: '#000000', hidden: true, tile: '?' },
+    ]
+    const bridge = createGame2dAdvancedRuntimeBridge({
+      api: window.api,
+      events: window.events,
+      appearance,
+      descriptor: GAME_2D_ADVANCED_PRESENTATION,
+      controls: game2dAdvancedControls(campaignRules),
+      campaign: {
+        stages: () => [{ id: 'fase', width: 4, height: 3, tiles: ['....', '.?B.', '####'] }],
+        show: (index) => index === 0,
+        setTile: (column, row, tile) => {
+          tiles.push([column, row, tile])
+          return true
+        },
+      },
+    })
+    await window.run(bridge.projectFactory)
+    // Mostrar a fase tira do cenário os blocos que a partida controla (só o `?` aqui).
+    bridge.campaignPhase('aventura-fase-1')
+    expect(tiles).toEqual([[1, 1, '.']])
+    const block = bridge.createReplica(
+      view(50, { ownerSlot: null, position: [1.5, 1.5, 0], presentation: { kind: 1 } }),
+    )
+    expect(tiles.at(-1)).toEqual([1, 1, '?'])
+    bridge.removeReplica(block)
+    expect(tiles.at(-1)).toEqual([1, 1, '.'])
+    // A forma do herói pinta a réplica com a cor da campanha; pequeno, a cor de sempre.
+    const hero = bridge.createReplica(
+      view(1, { position: [1.5, 2, 0], presentation: { kind: 0, owned: true, 'field.forma': 1 } }),
+    )
+    const colors = () => {
+      window.frame()
+      return window.drawnCharacters().map((drawn) => (drawn as { color?: unknown }).color)
+    }
+    expect(colors()).toContain('#ff5b55')
+    bridge.applyReplica(
+      hero,
+      view(1, { position: [1.5, 2, 0], presentation: { kind: 0, owned: true, 'field.forma': 0 } }),
+    )
+    expect(colors()).toContain('#facc15')
+    bridge.dispose()
+  })
+
+  test('o gatilho que a partida disparou vai ao projeto pela porta da aventura', async () => {
+    const window = createGameKitWindow()
+    const emitted: number[] = []
+    const bridge = createGame2dAdvancedRuntimeBridge({
+      api: window.api,
+      events: window.events,
+      appearance: APPEARANCE,
+      descriptor: GAME_2D_ADVANCED_PRESENTATION,
+      controls: game2dAdvancedControls(campaignRules),
+      campaign: {
+        stages: () => [],
+        show: () => false,
+        emit: (number) => {
+          emitted.push(number)
+          return true
+        },
+      },
+    })
+    await window.run(bridge.projectFactory)
+    const effect = (subjectId: string, value: unknown) =>
+      ({
+        effectId: `e-${emitted.length}`,
+        tick: 1,
+        seatEpoch: null,
+        recipient: null,
+        kind: 'shared-value',
+        subjectId,
+        entityId: null,
+        entityGeneration: null,
+        value,
+      }) as Parameters<typeof bridge.presentEffect>[0]
+    bridge.presentEffect(effect('aventura-gatilhos', 3))
+    bridge.presentEffect(effect('outro-valor', 4))
+    bridge.presentEffect(effect('aventura-gatilhos', 2))
+    expect(emitted).toEqual([3, 2])
+    bridge.dispose()
+  })
+})

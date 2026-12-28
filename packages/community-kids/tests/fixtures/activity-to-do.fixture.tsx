@@ -26,10 +26,8 @@ mock.module('next/link', () => ({
     </a>
   ),
 }))
-const { ToDoList, suggestionHref, suggestionStatus } = await import(
-  '../../src/app/(app)/bibliotecas/to-do-list'
-)
-const { LibrariesHome } = await import('../../src/app/(app)/bibliotecas/libraries-home')
+const { ToDoList, suggestionHref, suggestionStatus } = await import('./bibliotecas/to-do-list')
+const { LibrariesHome } = await import('./bibliotecas/libraries-home')
 
 const LIBRARY = '33333333-aaaa-4333-8333-333333333333'
 const ACTIVITY = '44444444-aaaa-4444-8444-444444444444'

@@ -150,6 +150,95 @@ describe('FAM-18: catalogue BFF transport (gateway doubles)', () => {
     expect(await response.json()).toMatchObject({ libraryAccess: license })
   })
 
+  test('um 503 na conferência de início refaz a ficha do zero, só por GET e sem herdar a permissão', async () => {
+    const { playerView } = await import('../../community-kids/tests/fixtures/activity-player-view')
+    const view = {
+      activityId: activity,
+      libraryId: library,
+      revisionId: revision,
+      number: 1,
+      current: true,
+      withdrawn: false,
+      variants: [{ id: variant, title: 'Casa' }],
+      content: playerView().content,
+    }
+    for (const revoked of [false, true]) {
+      const paths: string[] = []
+      let reads = 0
+      const routes = createActivityPlayerRoutes({
+        session,
+        storage,
+        gateway: async (path, options) => {
+          expect(options.method).toBe('GET')
+          expect(options.timeoutMs).toBeLessThanOrEqual(5500)
+          paths.push(path)
+          if (path.endsWith('/access'))
+            return reads === 1 ? { status: 503, body: null } : { status: 200, body: license }
+          reads++
+          if (revoked && reads === 2)
+            return { status: 403, body: { error: { code: 'DENIED', message: 'Acesso retirado.' } } }
+          return { status: 200, body: view }
+        },
+      })
+      const response = await routes.sheet.GET(new Request('http://fixture/sheet'), {
+        params: Promise.resolve({ activityId: activity, revisionId: revision }),
+      })
+      expect(reads).toBe(2)
+      expect(paths).toHaveLength(revoked ? 3 : 4)
+      expect(response.status).toBe(revoked ? 403 : 200)
+      if (!revoked) expect(await response.json()).toMatchObject({ libraryAccess: license })
+    }
+  })
+
+  test('não insiste em recusa, limite ou Retry-After e para no segundo 503', async () => {
+    for (const [status, retryAfter, expected] of [
+      [503, undefined, 2],
+      [503, '10', 1],
+      [403, undefined, 1],
+      [429, undefined, 1],
+    ] as const) {
+      let calls = 0
+      const routes = createActivityPlayerRoutes({
+        session,
+        storage,
+        gateway: async () => {
+          calls++
+          return {
+            status,
+            ...(retryAfter ? { retryAfter } : {}),
+            body: { error: { code: 'UNAVAILABLE', message: 'Indisponível.' } },
+          }
+        },
+      })
+      const response = await routes.sheet.GET(new Request('http://fixture/sheet'), {
+        params: Promise.resolve({ activityId: activity, revisionId: revision }),
+      })
+      expect(calls).toBe(expected)
+      expect(response.status).toBe(status)
+    }
+  })
+
+  test('sair do mapa cancela a recuperação antes de outra consulta', async () => {
+    const controller = new AbortController()
+    let calls = 0
+    const routes = createActivityPlayerRoutes({
+      session,
+      storage,
+      gateway: async () => {
+        calls++
+        controller.abort()
+        return { status: 503, body: null }
+      },
+    })
+    const request = new Request('http://fixture/sheet', { signal: controller.signal })
+    await expect(
+      routes.sheet.GET(request, {
+        params: Promise.resolve({ activityId: activity, revisionId: revision }),
+      }),
+    ).rejects.toThrow()
+    expect(calls).toBe(1)
+  })
+
   test('point access refuses a valid-shaped response for another library', async () => {
     const routes = createActivityPlayerRoutes({
       session,
@@ -214,6 +303,7 @@ describe('atalhos da biblioteca', () => {
       storage,
       gateway: async (path, options) => {
         calls.push(path)
+        if (calls.length <= 2) expect(options.query?.relatedTo).toBe(library)
         const more = options.query?.after
         if (more) expect(JSON.parse(String(more))).toEqual(cursor)
         return {

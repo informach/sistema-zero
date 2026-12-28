@@ -507,10 +507,32 @@ impl Program {
                     && d.physics.jump_speed <= d.physics.max_speed,
             )?;
             ensure(d.body_kind != b::EntityDefinitionBodyKind::None || d.colliders.is_empty())?;
+            // Parado não anda: só as zonas das peças da campanha (MP-35) têm um controle, que diz o
+            // que a zona é para o corpo de peças (`tiles2d.rs`).
+            let zone = super::world2d::is_tile_zone(d.controller);
             ensure(
                 d.body_kind != b::EntityDefinitionBodyKind::Static
-                    || d.controller == b::EntityDefinitionController::None,
+                    || d.controller == b::EntityDefinitionController::None
+                    || zone,
             )?;
+            // A zona: 2D, parada, sensora, do mundo e de caixas sem giro (o resolvedor lê a célula).
+            if zone {
+                ensure(
+                    *self.rules.dimension == b::RuleDimension::V2d
+                        && d.body_kind == b::EntityDefinitionBodyKind::Static
+                        && d.physics.sensor
+                        && d.owner == b::EntityDefinitionOwner::World,
+                )?;
+                for attachment in &d.colliders {
+                    ensure(
+                        matches!(
+                            self.asset(&attachment.asset_id)?,
+                            b::CollisionAsset::BoxCollisionAsset(_)
+                        ) && attachment.rotation[2] == 0.0
+                            && attachment.rotation[3] == 1.0,
+                    )?;
+                }
+            }
             ensure(
                 d.controller != b::EntityDefinitionController::Drawing
                     || (*self.rules.dimension == b::RuleDimension::V2d
@@ -803,6 +825,7 @@ impl Program {
             velocity: [0.0; 3],
             angular_velocity: [0.0; 3],
             fields,
+            tile_input: None,
         })
     }
     pub fn check_value(
@@ -941,6 +964,10 @@ impl Program {
                 )?;
                 if *self.rules.dimension == b::RuleDimension::V2d {
                     ensure(e.position[2] == 0.0 && e.rotation[0] == 0.0 && e.rotation[1] == 0.0)?;
+                }
+                if let Some(input) = &e.tile_input {
+                    ensure(d.controller == b::EntityDefinitionController::TilePlatformer)?;
+                    input.validate()?;
                 }
                 ensure(e.fields.len() == d.fields.len())?;
                 for field in &d.fields {

@@ -3,15 +3,15 @@ import { PensaApp, type PensaTransport } from '@sistemazero/pensa'
 import { PensaMissionPanel } from '@sistemazero/ui/pensa-mission-panel'
 import { useMemo, useState } from 'react'
 import { createRoot } from 'react-dom/client'
-import {
-  usePensaMissionHandoff,
-  usePensaMissionSession,
-} from '../../community-kids/src/components/kids/use-pensa-mission-session'
 import type {
   CloudCreationSummary,
   CloudPeek,
   CreationsCloud,
 } from '../../community-kids/src/lib/creations-cloud'
+import {
+  usePensaMissionHandoff,
+  usePensaMissionSession,
+} from '../../member-shell/src/components/creator/use-pensa-mission-session'
 import '@sistemazero/ui/tool-chrome.css'
 import './styles.css'
 

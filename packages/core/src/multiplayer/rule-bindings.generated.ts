@@ -1,4 +1,4 @@
-// Gerado por gen-bindings.ts. Schema 906ccd76b7a3a1b1c49f95087a54ad085b40cea04fad6d72c5decc2cff648789; gerador 4923b7403e9d9c170ef2bbb08cfa9cd1d7fdc4d243ab9c548632f57e6384a94a. Não editar.
+// Gerado por gen-bindings.ts. Schema 834b016bc066fb3136cd78f660872954329f6febe8a933747ec21ad7cee4d30c; gerador 4923b7403e9d9c170ef2bbb08cfa9cd1d7fdc4d243ab9c548632f57e6384a94a. Não editar.
 import {
   copyRuleWireJson,
   inspectRuleWireShape,
@@ -6,7 +6,7 @@ import {
   type RuleShapeResult,
   type RuleWireSchema,
 } from './rule-wire'
-export const RULES_SCHEMA_HASH = '906ccd76b7a3a1b1c49f95087a54ad085b40cea04fad6d72c5decc2cff648789'
+export const RULES_SCHEMA_HASH = '834b016bc066fb3136cd78f660872954329f6febe8a933747ec21ad7cee4d30c'
 export const RULES_GENERATOR_HASH =
   '4923b7403e9d9c170ef2bbb08cfa9cd1d7fdc4d243ab9c548632f57e6384a94a'
 export const KERNEL_ABI = {
@@ -165,6 +165,10 @@ export type EntityDefinition = {
     | 'vehicle'
     | 'free-3d'
     | 'tile-platformer'
+    | 'tile-one-way'
+    | 'tile-water'
+    | 'tile-ladder'
+    | 'tile-zone'
   readonly maxInstances: number
   readonly fields: ReadonlyArray<SharedFieldDefinition>
   readonly physics: PhysicsSettings
@@ -853,6 +857,10 @@ const definitions: Readonly<Record<string, RuleWireSchema>> = {
           'vehicle',
           'free-3d',
           'tile-platformer',
+          'tile-one-way',
+          'tile-water',
+          'tile-ladder',
+          'tile-zone',
         ],
       },
       maxInstances: { type: 'integer', minimum: 1, maximum: 128 },

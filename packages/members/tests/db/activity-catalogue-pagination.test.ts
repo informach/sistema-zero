@@ -11,6 +11,7 @@ import {
 import { eq, sql } from 'drizzle-orm'
 import { z } from 'zod'
 import {
+  accessDecisionAudit,
   activities,
   activityEditorialReviews,
   activityLibraries,
@@ -35,6 +36,15 @@ describe.skipIf(!accessRightsDatabaseUrl)(
   'FAM-18: catalogue pages reach the whole candidate set',
   () => {
     let h: ActivityPlayerHarness, targetLibrary: string, hostLibrary: string, targetActivity: string
+    const slugs: Record<number, string> = {
+      0: 'matematica-faisca-basico',
+      1: 'matematica-explorador-basico',
+      2: 'computacao-faisca-basico',
+      99: 'matematica-faisca-intermediario',
+      199: 'avaliacao-olimpiada-faisca',
+      200: 'matematica-faisca-avancado',
+    }
+    const ids = new Map<number, string>()
     beforeAll(async () => {
       h = await openActivityPlayerHarness()
       const published = await h.authoring.publishedLibrary()
@@ -66,13 +76,14 @@ describe.skipIf(!accessRightsDatabaseUrl)(
         reviewId: randomUUID(),
         createdAt: new Date(h.now().getTime() + index + 1),
       }))
+      for (const row of copies) ids.set(row.index, row.libraryId)
       targetLibrary = copies[200]?.libraryId ?? ''
       await h.db.transaction(async (tx) => {
         await tx.insert(activityLibraries).values(
           copies.map((row) => ({
             ...library,
             id: row.libraryId,
-            slug: `fam18-${row.libraryId}`,
+            slug: slugs[row.index] ?? `fam18-${row.libraryId}`,
             title: `A volume ${String(row.index).padStart(4, '0')}`,
             createdAt: row.createdAt,
           })),
@@ -191,6 +202,26 @@ describe.skipIf(!accessRightsDatabaseUrl)(
       )
       expect(items.map((item) => item.libraryId)).toEqual([targetLibrary])
     }, 60_000)
+
+    test('atalhos conferem só quatro candidatos em 202, sem liberar o intermediário sem licença', async () => {
+      const kid = h.child()
+      const headers = h.studentHeaders(kid)
+      for (const i of [0, 1, 2, 199, 200]) await h.grantLibrary(ids.get(i) as string, kid.profileId)
+      const path = '/members/activity-libraries?relatedTo='
+      const response = await h.call(headers, 'GET', path + targetLibrary)
+      expect(response.status).toBe(200)
+      const page = LearnerLibraryPageSchema.parse(response.body)
+      expect(page.items.map((item) => item.slug)).toEqual([slugs[0], slugs[199], slugs[200]])
+      expect(page.hasMore).toBe(false)
+      const decisions = await h.db
+        .select({ id: accessDecisionAudit.id })
+        .from(accessDecisionAudit)
+        .where(eq(accessDecisionAudit.profileId, kid.profileId))
+      expect(decisions).toHaveLength(4)
+      const unknown = await h.call(headers, 'GET', path + randomUUID())
+      expect(unknown.body).toEqual({ items: [], nextCursor: null, hasMore: false })
+      expect((await h.call(headers, 'GET', path + 'invalido')).status).toBe(400)
+    })
 
     test('activity 201 is reachable by continuing real activity pages', async () => {
       const kid = h.child()

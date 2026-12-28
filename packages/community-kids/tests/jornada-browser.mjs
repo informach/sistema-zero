@@ -105,7 +105,8 @@ const ROTEIROS = [
 
 /** A avaliação muda de percurso com a faixa. Abra cada passo no tamanho do aparelho. */
 async function avaliarCurso(page, faixa, foto) {
-  const janela = page.locator('dialog[open]')
+  // Na Faísca a avaliação fica sobre a janela de aulas. Ao fechar, a lista deve continuar aberta.
+  const janela = page.locator('dialog[open]:not(.kz-minhas-aulas)')
   const clicar = (name) => janela.getByRole('button', { name, exact: true }).click()
   const conferir = async (nome, titulo) => {
     await janela.getByText(titulo, { exact: true }).first().waitFor()
@@ -160,6 +161,12 @@ async function avaliarCurso(page, faixa, foto) {
   await conferir('AvaliarFoi', 'Valeu por ajudar a gente!')
   if (faixa === 'faisca' || faixa === 'explorador') {
     assert.equal(await janela.getByRole('button', { name: 'Compartilhar' }).count(), 0)
+    if (faixa === 'faisca') {
+      await clicar('Continuar')
+      await janela.waitFor({ state: 'hidden' })
+      await page.getByRole('dialog', { name: 'Minhas aulas' }).waitFor()
+      assert.equal(await page.getByRole('button', { name: 'Avalie este curso' }).count(), 0)
+    }
   } else {
     await clicar('Compartilhar')
     await conferir('AvaliarLink', 'Compartilhar este curso')
@@ -199,6 +206,21 @@ await runKidsComponentBrowser(
               .waitFor()
             // A espera só aparece depois de 0,4 s.
             await page.waitForTimeout(tela === 'retomada' ? 900 : 250)
+            if (nome === 'ParaFazerVazio' && !JOVENS.includes(faixa)) {
+              const arte = page.locator('.kz-para-fazer-vazio > img')
+              await arte.evaluate((img) => img.decode())
+              const { proporcao, natural, fim } = await arte.evaluate((img) => ({
+                proporcao: img.width / img.height,
+                natural: img.naturalWidth / img.naturalHeight,
+                fim: img.closest('section').querySelector('a').getBoundingClientRect().bottom,
+              }))
+              assert.ok(
+                Math.abs(proporcao - natural) < 0.04,
+                'a arte de Para fazer ficou deformada',
+              )
+              if (largura >= 1280 && altura >= 900)
+                assert.ok(fim < altura, 'a arte empurrou o caminho da trilha para fora da tela')
+            }
             if (cena === 'antes') {
               const trilho = page.locator('.kz-falta__trilho[role="progressbar"]')
               await trilho.waitFor()

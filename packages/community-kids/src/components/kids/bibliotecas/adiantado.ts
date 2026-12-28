@@ -35,10 +35,17 @@ const pedidos = new Map<string, Promise<Response>>()
  * O que a criança já fez sai junto com o acervo, e não depois dele: o mapa precisa dos dois. Quem
  * chama desfaz ao sair da página, para uma volta nunca ler o que foi pedido antes.
  */
-export function adiantar(libraryId: string, historico?: Promise<Response>): () => void {
+export function adiantar(
+  libraryId: string,
+  historico?: Promise<Response>,
+  adiantarAcesso = true,
+): () => void {
   const saida = new AbortController()
   const anteriores = tentativas(libraryId)
-  const meus = [acesso(libraryId), anteriores].map((endereco) => {
+  // Só Computação e Matemática do Construtor em diante consomem a chave no mapa.
+  // Se o acervo mudou desde a trilha, pedir() ainda faz a leitura sob demanda.
+  const enderecos = adiantarAcesso ? [acesso(libraryId), anteriores] : [anteriores]
+  const meus = enderecos.map((endereco) => {
     const pedido =
       endereco === anteriores && historico
         ? historico

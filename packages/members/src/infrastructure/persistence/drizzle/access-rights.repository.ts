@@ -90,6 +90,22 @@ export class DrizzleAccessRightsRepository implements AccessRightsRepository {
     return readAccessGrantEvidence(this.db, input)
   }
 
+  /** Observação das ferramentas abertas juntas. Sem decisão ou cache de acesso. */
+  async toolEvidence(
+    profileId: string,
+    resources: readonly Extract<AccessSelection['resource'], { kind: 'free_tool' }>[],
+  ) {
+    if (!resources.length) return []
+    const rows = await readGrantEvidenceBatchRows(
+      this.db,
+      [IdentityUuidSchema.parse(profileId)],
+      resources,
+      async () => {},
+    )
+    // Não comparar com uma amostra truncada. Nesse caso o observador lê por recurso.
+    return rows.length > 1000 ? null : rows.map(({ evidence }) => evidence)
+  }
+
   /** Inventário privado para a coleção do próprio aprendiz já autorizado; não concede acesso. */
   async profileEvidence(profileId: string) {
     return readGrantEvidenceRows(this.db, IdentityUuidSchema.parse(profileId), null)
@@ -313,16 +329,16 @@ async function readGrantEvidenceRows(
   resource: AccessSelection['resource'] | null,
   beforeSql: () => Promise<void> = async () => {},
 ) {
-  return (await readGrantEvidenceBatchRows(executor, [profileId], resource, beforeSql)).map(
-    (row) => row.evidence,
-  )
+  return (
+    await readGrantEvidenceBatchRows(executor, [profileId], resource ? [resource] : null, beforeSql)
+  ).map((row) => row.evidence)
 }
 
 /** Sem recurso (`null`), lê o inventário inteiro do perfil; com recurso, só o que o cobre. */
 async function readGrantEvidenceBatchRows(
   executor: Database | AccessSourceTransaction,
   profileIds: readonly string[],
-  resource: AccessSelection['resource'] | null,
+  resources: readonly AccessSelection['resource'][] | null,
   beforeSql: () => Promise<void> = async () => {},
 ) {
   if (!profileIds.length) return []
@@ -374,11 +390,14 @@ async function readGrantEvidenceBatchRows(
     )
     .where(
       and(
-        resource === null
+        resources === null
           ? undefined
           : or(
-              ...resourcesCovering(resource).map(
-                (resource) => sql`${accessGrants.resource} = ${JSON.stringify(resource)}::jsonb`,
+              ...Array.from(
+                new Set(
+                  resources.flatMap(resourcesCovering).map((resource) => JSON.stringify(resource)),
+                ),
+                (resource) => sql`${accessGrants.resource} = ${resource}::jsonb`,
               ),
             ),
         or(

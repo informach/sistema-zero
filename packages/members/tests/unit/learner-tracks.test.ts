@@ -208,6 +208,24 @@ describe('o que quem aprende vê (T6b)', () => {
     )
   })
 
+  test('uma trilha leva o recorte até o leitor e dispensa a vitrine e os desafios alheios', async () => {
+    let reads = 0
+    const { service, pedidos } = montar('explorador', {
+      async published(audience, selection) {
+        reads++
+        expect(audience).toBe('kids')
+        expect(selection).toEqual({ band: 'explorador', trackId: 'explorador' })
+        return TRILHAS_KIDS.filter((track) => track.id === selection?.trackId)
+      },
+      async allAgesCourses() {
+        throw new Error('vitrine fora da trilha')
+      },
+    })
+    expect((await service.track(CRIANCA, KIDS, 'EXPLORADOR')).items).toHaveLength(2)
+    expect(reads).toBe(1)
+    expect(pedidos).toEqual([])
+  })
+
   test('a trilha de onde vem o desafio abre só com os itens de desafio', async () => {
     const { service } = montar('explorador')
     const track = await service.track(CRIANCA, KIDS, 'construtor')

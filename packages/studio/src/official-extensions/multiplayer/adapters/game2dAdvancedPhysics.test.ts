@@ -1,4 +1,5 @@
 import { describe, expect, test } from 'bun:test'
+import { readFileSync } from 'node:fs'
 import { CAMPAIGN_PHYSICS } from '../../game-2d-advanced/campaignPhysics'
 import { gameKitRuntime } from '../../game-2d-advanced/runtime'
 import { qualifiedKernel } from '../simulator/__tests__/kernel'
@@ -55,16 +56,39 @@ describe('física da campanha mapeada para o kernel', () => {
       10,
     )
     expect(physics.hero.maxSpeed).toBeGreaterThanOrEqual(physics.hero.jumpSpeed)
-    // O herói da aventura (corpo de peças, lote C2): integra como a campanha, a 60 Hz; o controle
-    // troca a velocidade antes do passo, que ainda soma a gravidade, então J = v + g·dt. O teto é
-    // só da queda, o `TERMINAL_FALL` do motor.
-    expect(physics.adventureHero.jumpSpeed).toBe(
-      (CAMPAIGN_PHYSICS.pulo + CAMPAIGN_PHYSICS.gravidade / CAMPAIGN_FIXED_HZ) / px,
-    )
+    // O herói da aventura (corpo de peças, lote C2, e as peças da MP-35): integra como a
+    // campanha, a 60 Hz, e troca a velocidade pelo pulo dentro do passo, depois da gravidade: o
+    // impulso é o da campanha. O teto é só da queda, o `TERMINAL_FALL` do motor.
+    expect(physics.adventureHero.jumpSpeed).toBe(CAMPAIGN_PHYSICS.pulo / px)
     expect(physics.adventureHero.moveSpeed).toBe(physics.hero.moveSpeed)
     expect(physics.adventureHero.gravityScale).toBe(physics.hero.gravityScale)
     expect(physics.adventureHero.maxSpeed).toBe(CAMPAIGN_TERMINAL_FALL_PX / px)
     expect(CAMPAIGN_KERNEL_DIFFERENCES.length).toBeGreaterThan(0)
+  })
+
+  test('as constantes da campanha no resolvedor de peças do kernel são as do motor', () => {
+    // Correr, água, nado, escada, corte, buffer e coiote não vêm das regras: o `tiles2d.rs` os tem
+    // em células (px / 16). O texto do kernel tem de dizer os números de `CAMPAIGN_PHYSICS`.
+    const source = readFileSync(
+      new URL('../../../../../multiplayer-sim/native/src/tiles2d.rs', import.meta.url),
+      'utf8',
+    )
+    const constant = (name: string) => {
+      const match = new RegExp(`pub const ${name}: f64 = ([^;]+);`).exec(source)
+      if (!match) throw new Error(`o tiles2d.rs não declara ${name}`)
+      const [left, right] = match[1]!.split('/').map((part) => Number(part.trim()))
+      return right === undefined ? left! : left! / right
+    }
+    const px = GAME_2D_ADVANCED_PIXELS_PER_UNIT
+    expect(constant('RUN')).toBe(CAMPAIGN_PHYSICS.correr / px)
+    expect(constant('WATER_FACTOR')).toBe(CAMPAIGN_PHYSICS.fatorDaAgua)
+    expect(constant('WATER_GRAVITY')).toBe(CAMPAIGN_PHYSICS.gravidadeNaAgua / px)
+    expect(constant('WATER_JUMP')).toBe(CAMPAIGN_PHYSICS.puloNaAgua / px)
+    expect(constant('SWIM')).toBe(CAMPAIGN_PHYSICS.nadar / px)
+    expect(constant('CLIMB')).toBe(CAMPAIGN_PHYSICS.escada / px)
+    expect(constant('JUMP_CUT')).toBe(CAMPAIGN_PHYSICS.corteDoPulo / px)
+    expect(constant('BUFFER')).toBe(CAMPAIGN_PHYSICS.buffer)
+    expect(constant('COYOTE')).toBe(CAMPAIGN_PHYSICS.coiote)
   })
 
   test('no kernel qualificado, o pulo e o andar têm as medidas da campanha', async () => {

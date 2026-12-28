@@ -3,6 +3,16 @@ import {
   ActivityLibraryItemsQuerySchema,
 } from '@sistemazero/core/activity-attempts'
 import { ValidationError } from '@sistemazero/core/errors'
+import { IdentityUuidSchema } from '@sistemazero/core/identity'
+
+const learnerLibraryQuerySchema = ActivityCatalogueQuerySchema.extend({
+  relatedTo: IdentityUuidSchema.optional(),
+})
+export function learnerLibraryQuery(input: unknown) {
+  const parsed = learnerLibraryQuerySchema.safeParse(input)
+  if (!parsed.success) throw new ValidationError('Página inválida. Abra a lista novamente.')
+  return parsed.data
+}
 
 export function activityCatalogueQuery(input: unknown) {
   const parsed = ActivityCatalogueQuerySchema.safeParse(input)

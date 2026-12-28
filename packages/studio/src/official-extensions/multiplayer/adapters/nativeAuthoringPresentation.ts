@@ -68,6 +68,12 @@ export interface NativeAuthoringOptions<E extends EngineId, Entity, Pose> {
    * reinicia a porta: quem solta é o motor, e só se ele de fato recomeçar.
    */
   readonly restartEndsNativeBindings?: boolean
+  /**
+   * A vaga controla o personagem dela sem o vínculo da criança: na aventura do Jogo 2D Avançado
+   * (MP-35) o herói de cada vaga é o da aventura, desenhado pela ponte, e o projeto não tem um
+   * personagem para ligar com `usePlayerControls`. As teclas valem desde o começo da partida.
+   */
+  readonly controlsWithoutBinding?: boolean
 }
 
 interface Association<Entity, Pose> {
@@ -125,8 +131,9 @@ export function createNativeAuthoringPresentation<E extends EngineId, Entity ext
     ? options.onControlsActive.bind(undefined)
     : () => {}
   let surfaceActive = false
+  const unbound = options.controlsWithoutBinding === true
   function syncControls() {
-    const active = started && !paused && !disposed && selected !== null
+    const active = started && !paused && !disposed && (selected !== null || unbound)
     if (active === surfaceActive) return
     surfaceActive = active
     onControlsActive(active)
@@ -263,7 +270,7 @@ export function createNativeAuthoringPresentation<E extends EngineId, Entity ext
     },
     subscribeInput(listener) {
       return base.subscribeInput((input) => {
-        if (!disposed && started && !paused && selected) listener(input)
+        if (!disposed && started && !paused && (selected || unbound)) listener(input)
       })
     },
     subscribeLifecycle(listener) {

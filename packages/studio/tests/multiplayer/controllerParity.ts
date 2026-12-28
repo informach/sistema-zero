@@ -8,10 +8,15 @@
  *   sala (sem entrada) também anda dois passos na campanha: as duas pontas partem do mesmo instante
  *   e andam o mesmo número de passos (sem isto a campanha ficava um tick atrás do kernel).
  * - KERNEL: o WASM qualificado (`createSimulation`), as regras da aventura compiladas a partir da
- *   mesma fase, entrada `aventura-andar(x, pulo)` a cada tick (como o adaptador manda), sem rede.
+ *   mesma fase, entrada `aventura-andar(x, y, correr, segurando, pulo)` a cada tick (como o
+ *   adaptador manda: o pulo segurado é contínuo e o aperto é o pulso do tick), sem rede.
  * - ROTEIRO: parado, andar, encostar numa parede, pular segurando o pulo até o ápice e subir num
- *   degrau, descer do degrau, cair de uma borda para o chão de baixo e parar; e ficar em pé e andar
- *   em cima da plataforma móvel enquanto ela anda.
+ *   degrau, descer do degrau, cair de uma borda para o chão de baixo e parar; ficar em pé e andar
+ *   em cima da plataforma móvel enquanto ela anda; e as peças da MP-35: o corte do pulo (soltar
+ *   cedo), o buffer (apertar no ar antes de pousar), correr, a água (entrar, afundar, nadar para
+ *   cima e para baixo, pular e correr dentro dela), a escada (subir até passar do topo, soltar,
+ *   agarrar de novo e descer), a plataforma de passar por baixo (atravessar pulando, pousar e sair
+ *   pela ponta) e o bloco de prêmio (a cabeçada tira o bloco; o segundo pulo sobe inteiro).
  * - MEDIDA: o canto do herói em px da fase (o que a tela desenha), a cada tick. No trecho da
  *   plataforma móvel, o canto do herói em relação ao canto da plataforma: o caminho da plataforma é
  *   uma diferença declarada (`CAMPAIGN_KERNEL_DIFFERENCES`: no kernel ela vai e volta em velocidade
@@ -24,15 +29,15 @@
  * peças pelo mesmo resolvedor da campanha (lote C2 do passo 3, `multiplayer-sim/native/src/
  * tiles2d.rs`), então pouso, borda e quina também entram no 1 px.
  *
- * O roteiro segura o pulo até depois do ápice (o corte do pulo não existe no kernel), aperta o
- * pulo com o herói no chão (sem buffer) e não usa correr, água nem escada: essas diferenças estão
- * em `CAMPAIGN_KERNEL_DIFFERENCES` e as peças que as usam são recusadas.
+ * O corte, o buffer, o correr, a água e a escada são do resolvedor do kernel desde a MP-35 (peças
+ * da campanha, 27/12/2026): o roteiro usa todos.
  */
 import type { MultiplayerMode, PlayerSlot } from '@sistemazero/core/multiplayer'
 import { createSimulation } from '../../../multiplayer-sim/src/session'
 import { playCampaign } from '../../src/official-extensions/game-2d-advanced/__tests__/campaignHarness'
 import type { GameKitCampaignStage } from '../../src/official-extensions/game-2d-advanced/runtimeContract'
 import {
+  CAMPAIGN_COINS_GLOBAL,
   CAMPAIGN_HERO_DEFINITION,
   CAMPAIGN_MOVE_ACTION,
   withCampaignStages,
@@ -79,11 +84,37 @@ export const PARITY_STAGE: GameKitCampaignStage = (() => {
   }
 })()
 
+/**
+ * A fase das peças (40 × 14, MP-35): chão corrido na linha 13; água nas colunas 4 a 11, linhas 9
+ * a 12; escada na coluna 20, linhas 7 a 12; plataforma de passar por baixo nas colunas 26 a 30,
+ * linha 11; bloco de prêmio na coluna 35, linha 9.
+ */
+export const PIECES_STAGE: GameKitCampaignStage = (() => {
+  const width = 40
+  const tiles: string[] = []
+  for (let row = 0; row < 14; row++) {
+    let line = ''
+    for (let column = 0; column < width; column++) {
+      if (row === 13) line += '#'
+      else if (column >= 4 && column <= 11 && row >= 9) line += '~'
+      else if (column === 20 && row >= 7) line += 'H'
+      else if (column >= 26 && column <= 30 && row === 11) line += '='
+      else if (column === 35 && row === 9) line += '?'
+      else line += '.'
+    }
+    tiles.push(line)
+  }
+  return { ...PARITY_STAGE, id: 'pecas', width, height: tiles.length, tiles }
+})()
+
 interface Step {
   readonly x: -1 | 0 | 1
-  /** O pulo apertado neste tick (o kernel recebe `pulo` só no tick do aperto). */
+  /** Cima (1) ou baixo (-1): nadar e subir a escada. */
+  readonly y: -1 | 0 | 1
+  readonly run: boolean
+  /** O pulo apertado neste tick (o pulso `pulo` do kernel). */
   readonly press: boolean
-  /** O botão de pulo segurado na campanha (do aperto até depois do ápice). */
+  /** O botão de pulo segurado (do aperto até soltar; solto subindo, a subida é cortada). */
   readonly hold: boolean
 }
 
@@ -96,7 +127,9 @@ export interface ParitySegment {
    * `carona`: o herói em cima da plataforma móvel, medido em relação a ela. Os três tipos têm de
    * ficar a 1 px em todo tick; o tipo só separa as linhas do recibo.
    */
-  readonly kind: 'controle' | 'contato' | 'carona'
+  readonly kind: 'controle' | 'contato' | 'carona' | 'peca'
+  /** A fase do trecho: a do roteiro (padrão) ou a das peças. */
+  readonly stage?: 'pecas'
   /** O herói da fase, em tiles (canto superior esquerdo), como no bloco de fase. */
   readonly hero: readonly [number, number]
   /** A plataforma móvel do trecho, em tiles (canto superior esquerdo), com os campos do bloco. */
@@ -109,12 +142,17 @@ export interface ParitySegment {
   readonly script: readonly Step[]
 }
 
-/** O roteiro de um trecho: `[ticks, x, ticks com o pulo segurado (0 = sem pulo)]`. */
-function script(...parts: readonly (readonly [number, Step['x'], number?])[]): Step[] {
+/**
+ * O roteiro de um trecho: `[ticks, x, ticks com o pulo segurado (0 = sem pulo), cima/baixo,
+ * correr]`.
+ */
+function script(
+  ...parts: readonly (readonly [number, Step['x'], number?, Step['y']?, boolean?])[]
+): Step[] {
   const steps: Step[] = []
-  for (const [count, x, jumpHeld = 0] of parts)
+  for (const [count, x, jumpHeld = 0, y = 0, run = false] of parts)
     for (let index = 0; index < count; index++)
-      steps.push({ x, press: jumpHeld > 0 && index === 0, hold: index < jumpHeld })
+      steps.push({ x, y, run, press: jumpHeld > 0 && index === 0, hold: index < jumpHeld })
   return steps
 }
 
@@ -183,6 +221,68 @@ export const PARITY_SEGMENTS: readonly ParitySegment[] = [
     platform: { x: 31, y: 6, speed: 1, range: 48 },
     script: script([5, 0], [5, 1], [5, -1], [60, 0]),
   },
+  // As peças da MP-35. O corte do pulo: o pulo solto dois ticks depois do aperto.
+  {
+    name: 'corte-do-pulo',
+    kind: 'controle',
+    hero: [4, 5],
+    script: script([5, 0], [40, 0, 2]),
+  },
+  // O buffer: o segundo aperto vem no ar, dois ticks antes do pouso, e o pulo sai no pouso.
+  {
+    name: 'buffer-do-pulo',
+    kind: 'controle',
+    hero: [4, 5],
+    script: script([5, 0], [22, 0, 18], [40, 0, 18]),
+  },
+  // Correr para a direita e parar.
+  {
+    name: 'correr',
+    kind: 'controle',
+    hero: [2, 5],
+    script: script([5, 0], [40, 1, 0, 0, true], [10, 0]),
+  },
+  // Entrar na água andando, nadar para cima, afundar, pular dentro dela, correr, nadar para baixo.
+  {
+    name: 'agua',
+    kind: 'peca',
+    stage: 'pecas',
+    hero: [1, 12 + 1 / 16],
+    script: script(
+      [5, 0],
+      [30, 1],
+      [20, 0, 0, 1],
+      [10, 0],
+      [6, 0, 6],
+      [20, 1, 0, 0, true],
+      [15, 0, 0, -1],
+      [10, 0],
+    ),
+  },
+  // Andar até a escada, subir até passar do topo, soltar, agarrar de novo, descer e pousar.
+  {
+    name: 'escada',
+    kind: 'peca',
+    stage: 'pecas',
+    hero: [18, 12 + 1 / 16],
+    script: script([5, 0], [12, 1], [50, 0, 0, 1], [8, 0], [10, 0, 0, 1], [20, 0, 0, -1], [15, 0]),
+  },
+  // Atravessar a plataforma fina pulando por baixo, pousar nela e sair andando pela ponta.
+  {
+    name: 'plataforma-fina',
+    kind: 'peca',
+    stage: 'pecas',
+    hero: [27, 12 + 1 / 16],
+    script: script([5, 0], [30, 0, 18], [30, 1], [15, 0]),
+  },
+  // A cabeçada no bloco de prêmio tira o bloco; o segundo pulo no mesmo lugar sobe inteiro.
+  {
+    name: 'bloco-de-premio',
+    kind: 'peca',
+    stage: 'pecas',
+    hero: [35 + 2 / 16, 12 + 1 / 16],
+    script: script([5, 0], [30, 0, 18], [30, 0, 18]),
+  },
 ]
 
 export interface ControllerParitySample {
@@ -208,6 +308,8 @@ export interface ControllerParitySegmentReport {
     readonly campaign: readonly [number, number]
     readonly kernel: readonly [number, number]
   }
+  /** As moedas no fim do trecho nas duas pontas. */
+  readonly coins: { readonly campaign: number; readonly kernel: number }
 }
 
 export interface ControllerParityReport {
@@ -230,13 +332,15 @@ function stageFor(segment: ParitySegment): GameKitCampaignStage {
     const { x, y, speed, range } = segment.platform
     entities.push({ kind: 'movingPlatform', id: PARITY_PLATFORM_ID, x, y, props: { speed, range } })
   }
-  return { ...PARITY_STAGE, entities }
+  return { ...(segment.stage === 'pecas' ? PIECES_STAGE : PARITY_STAGE), entities }
 }
 
 /** Uma ponta do trecho a cada tick: o canto do herói e, se o trecho tem, o da plataforma. */
 interface Trajectory {
   readonly hero: [number, number][]
   readonly platform: [number, number][] | null
+  /** As moedas no fim do trecho (o bloco de prêmio dá uma). */
+  readonly coins: number
 }
 
 /** O que se compara a cada tick: o canto do herói, ou o canto dele em relação à plataforma. */
@@ -274,7 +378,8 @@ async function measureSegment(
   const stage = stageFor(segment)
   const campaignRun = await campaignTrajectory(stage, segment.script)
   const campaign = measured(campaignRun)
-  const machine = measured(await kernelTrajectory(kernel, stage, segment.script, mode))
+  const machineRun = await kernelTrajectory(kernel, stage, segment.script, mode)
+  const machine = measured(machineRun)
   let maxDx = 0
   let maxDy = 0
   let worst: ControllerParitySample | null = null
@@ -296,7 +401,9 @@ async function measureSegment(
     Math.max(...path.map((p) => Math.abs(p[1] - path[0]![1]))),
   )
   const end = { campaign: campaign[campaign.length - 1]!, kernel: machine[machine.length - 1]! }
+  const coins = { campaign: campaignRun.coins, kernel: machineRun.coins }
   return {
+    coins,
     name: segment.name,
     kind: segment.kind,
     ticks: segment.script.length,
@@ -306,7 +413,8 @@ async function measureSegment(
     passed:
       travelledPx > PX &&
       maxDx <= CONTROLLER_PARITY_TOLERANCE_PX &&
-      maxDy <= CONTROLLER_PARITY_TOLERANCE_PX,
+      maxDy <= CONTROLLER_PARITY_TOLERANCE_PX &&
+      coins.campaign === coins.kernel,
     samples,
     travelledPx,
     end,
@@ -341,7 +449,14 @@ async function campaignTrajectory(
     let right = false
     let left = false
     let jump = false
-    const set = (action: 'direita' | 'esquerda' | 'pular', wanted: boolean, current: boolean) => {
+    let up = false
+    let down = false
+    let running = false
+    const set = (
+      action: 'direita' | 'esquerda' | 'pular' | 'cima' | 'baixo' | 'correr',
+      wanted: boolean,
+      current: boolean,
+    ) => {
       if (wanted && !current) run.hold(action)
       if (!wanted && current) run.release(action)
       return wanted
@@ -349,6 +464,9 @@ async function campaignTrajectory(
     for (const step of script) {
       right = set('direita', step.x === 1, right)
       left = set('esquerda', step.x === -1, left)
+      up = set('cima', step.y === 1, up)
+      down = set('baixo', step.y === -1, down)
+      running = set('correr', step.run, running)
       // O aperto solta e aperta de novo (a borda é o que a campanha lê).
       if (step.press && jump) jump = set('pular', false, jump)
       jump = set('pular', step.press || step.hold, jump)
@@ -362,7 +480,11 @@ async function campaignTrajectory(
       }
     }
     if (run.avisos.length) throw new Error(`a campanha avisou: ${run.avisos.join(' | ')}`)
-    return { hero: out, platform: hasPlatform ? platformOut : null }
+    return {
+      hero: out,
+      platform: hasPlatform ? platformOut : null,
+      coins: run.snap().progress.coins,
+    }
   } finally {
     run.dispose()
   }
@@ -425,7 +547,13 @@ async function kernelTrajectory(
             seq: index + 1,
             tick: simulation.state.tick + 1,
             action: CAMPAIGN_MOVE_ACTION,
-            values: [step.x, step.press ? 1 : 0],
+            values: [
+              step.x,
+              step.y,
+              step.run ? 1 : 0,
+              step.press || step.hold ? 1 : 0,
+              step.press ? 1 : 0,
+            ],
             seatEpoch: epoch,
           },
         ]),
@@ -443,7 +571,12 @@ async function kernelTrajectory(
         platformOut.push(corner(platform.position, CAMPAIGN_SIZES_PX.movingPlatform))
       }
     }
-    return { hero: out, platform: hasPlatform ? platformOut : null }
+    const coins = simulation.state.globals.find((g) => g.fieldId === CAMPAIGN_COINS_GLOBAL)?.value
+    return {
+      hero: out,
+      platform: hasPlatform ? platformOut : null,
+      coins: typeof coins === 'number' ? coins : 0,
+    }
   } finally {
     simulation.dispose()
   }
@@ -464,7 +597,8 @@ export function authorRulesFor(mode: MultiplayerMode) {
       {
         id: 'play',
         mode,
-        turnDurationTicks: mode === 'turn-based' ? 90 : null,
+        // A vez dura 6 s: o trecho mais longo (a escada, 4 s) cabe inteiro na vez da vaga 1.
+        turnDurationTicks: mode === 'turn-based' ? 180 : null,
         joinPolicy: 'safe-checkpoint',
         nextPhaseId: null,
         transition: { kind: 'literal', value: false },

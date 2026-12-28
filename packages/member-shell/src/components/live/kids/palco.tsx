@@ -42,7 +42,7 @@ function AoVivo({ model }: { model: StageModel }) {
 /** A sala volta sozinha: não há o que apertar. */
 function AInternetOscilou() {
   return (
-    <div role="status">
+    <div role="status" className="kz-sala__oscilou">
       <Cartao className="flex items-center gap-3 text-start">
         <Figura>
           <Zappy pose="thinking" />

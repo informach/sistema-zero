@@ -30,7 +30,9 @@ const { createLocalPersistenceAdapter, replaceLocalProject } = await import(
   '../../studio/src/persistence/local'
 )
 const { setProjectStorageNamespace } = await import('../../studio/src/state/projectStorageRuntime')
-const { StudioFullEditor } = await import('../src/components/kids/studio-full-editor')
+const { StudioFullEditor } = await import(
+  '@sistemazero/member-shell/components/creator/studio-full-editor'
+)
 
 afterEach(() => {
   cleanup()

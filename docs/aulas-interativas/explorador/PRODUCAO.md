@@ -11,8 +11,8 @@ O [inventário](REVISAO-2026-12-25.md) conta 78 aulas em 11 cursos. Um vídeo de
 | Cadê o pássaro? | 2 | [Aulas 1 e 2 conferidas](criacao-de-jogos/producao-flat2d/REVISAO-PASSARO.md) em 27/12 e entregues para validação |
 | O peixe vai e volta | 2 | [Aulas 1 e 2 conferidas](criacao-de-jogos/producao-flat2d/REVISAO-PEIXE.md) em 27/12 e entregues para validação |
 | Guarda-estrelas | 2 | [Aulas 1 e 2 conferidas](criacao-de-jogos/producao-flat2d/REVISAO-GUARDA-ESTRELAS.md) em 27/12 e entregues para validação |
-| Decola, foguete! | 2 | [Aula 1 conferida](criacao-de-jogos/producao-flat2d/REVISAO-DECOLA-FOGUETE.md) e entregue para validação. Aula 2 em produção |
-| O resgate do sapo | 2 | A produzir |
+| Decola, foguete! | 2 | [Aulas 1 e 2 conferidas](criacao-de-jogos/producao-flat2d/REVISAO-DECOLA-FOGUETE.md) em 27/12 e entregues para validação |
+| O resgate do sapo | 2 | [Aulas 1 e 2 conferidas](criacao-de-jogos/producao-flat2d/REVISAO-RESGATE-SAPO.md) em 27/12 e entregues para validação |
 | O foguete na mesa 3D | 2 | A produzir |
 | Meu jogo de explorador | 2 | A produzir |
 

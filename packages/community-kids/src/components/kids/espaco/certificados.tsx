@@ -162,6 +162,7 @@ function Nenhum({ faixa, curso }: { faixa: AgeBand | null; curso: string }) {
     : 'Termine um curso para ganhar, com o seu nome.'
   return (
     <Recado
+      className="kz-certificados-vazio"
       daPagina={naFaisca}
       titulo={titulo}
       figura={<Familia arte="premio" faixa={faixa} />}

@@ -4,7 +4,10 @@ import { ProjetoDoKids } from '@sistemazero/member-shell/components/live/kids/pr
 import { LiveContinuedCreation } from '@sistemazero/member-shell/components/live/live-continued-creation'
 import { PecasDoKids } from '@sistemazero/ui/kids'
 import { AppRouterContext } from 'next/dist/shared/lib/app-router-context.shared-runtime'
-import { PathnameContext } from 'next/dist/shared/lib/hooks-client-context.shared-runtime'
+import {
+  PathnameContext,
+  SearchParamsContext,
+} from 'next/dist/shared/lib/hooks-client-context.shared-runtime'
 import type { ReactNode } from 'react'
 import { createRoot } from 'react-dom/client'
 import { LiveRoomClient } from '../../src/app/(app)/oficinas/aulas/[id]/live-room-client'
@@ -17,6 +20,7 @@ import { voltarPara } from '../../src/components/kids/nav'
 import { Oficinas } from '../../src/components/kids/oficinas/oficinas'
 import { PlatformSupports } from '../../src/components/kids/platform-supports'
 import { agenda, DIA, encontro } from './oficinas-de-mentira'
+import { PaginaComMenu } from './pagina-com-menu'
 import { type CenaDoProjeto, PROJETO } from './projeto-de-mentira'
 import { AULA, type CenaDaSala, CRIANCA, sala } from './sala-de-mentira'
 import { transmitirNaProva } from './video-da-oficina'
@@ -140,25 +144,28 @@ createRoot(raiz).render(
     <AppRouterContext.Provider value={router}>
       <PathnameContext.Provider value={tela === 'sala' ? '/oficinas/aulas/missao' : '/oficinas'}>
         <PlatformSupports band={faixa} viewerId={CRIANCA} readOnly={false}>
-          <FocusModeProvider viewerId={CRIANCA}>
-            {tela === 'sala' ? (
-              // A sala no lugar que o app dá a ela: a tela inteira, sem o alto nem a barra do celular.
-              <div data-tela={tela} className="flex min-h-dvh flex-col bg-background">
-                <MainContainer>
-                  <EstadosDaFaixaKids>{montar()}</EstadosDaFaixaKids>
-                </MainContainer>
-              </div>
-            ) : (
-              // Na agenda, o lugar do menu lateral no computador.
-              <main
-                data-sz-pagina
-                data-tela={tela}
-                className={`min-h-dvh bg-background ${tela === 'agenda' ? 'lg:pl-(--fx-menu)' : ''}`}
-              >
+          {tela === 'agenda' ? (
+            <SearchParamsContext.Provider value={params}>
+              <PaginaComMenu tela={tela} faixa={faixa} viewerId={CRIANCA} caminho="/oficinas">
                 <EstadosDaFaixaKids>{montar()}</EstadosDaFaixaKids>
-              </main>
-            )}
-          </FocusModeProvider>
+              </PaginaComMenu>
+            </SearchParamsContext.Provider>
+          ) : (
+            <FocusModeProvider viewerId={CRIANCA}>
+              {tela === 'sala' ? (
+                // A sala ocupa a tela inteira. A chamada tem a própria barra de controles.
+                <div data-tela={tela} className="flex min-h-dvh flex-col bg-background">
+                  <MainContainer>
+                    <EstadosDaFaixaKids>{montar()}</EstadosDaFaixaKids>
+                  </MainContainer>
+                </div>
+              ) : (
+                <main data-sz-pagina data-tela={tela} className="min-h-dvh bg-background">
+                  <EstadosDaFaixaKids>{montar()}</EstadosDaFaixaKids>
+                </main>
+              )}
+            </FocusModeProvider>
+          )}
         </PlatformSupports>
       </PathnameContext.Provider>
     </AppRouterContext.Provider>

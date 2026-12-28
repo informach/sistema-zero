@@ -122,9 +122,13 @@ export function ParaFazer({
   const conselho = crianca
     ? 'Você escolhe por qual começar. Um de cada vez!'
     : 'Comece pelo que tem data. O resto espera por você.'
-  const vazio = adulto
-    ? 'Quando a turma tiver uma atividade, ela aparece aqui. Enquanto isso, siga uma trilha.'
-    : 'Quando a escola ou a família pedirem algo, aparece aqui. Enquanto isso, escolha uma trilha.'
+  const faisca = faixa === 'faisca'
+  const tituloVazio = faisca ? 'Você já fez tudo!' : 'Nada para fazer agora'
+  const vazio = faisca
+    ? 'Quer escolher uma brincadeira?'
+    : adulto
+      ? 'Quando a turma tiver uma atividade, ela aparece aqui. Enquanto isso, siga uma trilha.'
+      : 'Quando a escola ou a família pedirem algo, aparece aqui. Enquanto isso, escolha uma trilha.'
   return (
     <>
       {quantos > 1 ? (
@@ -144,14 +148,15 @@ export function ParaFazer({
         />
       ) : quantos === 0 ? (
         <Recado
-          titulo="Nada para fazer agora"
+          className="kz-para-fazer-vazio"
+          titulo={tituloVazio}
           pose="happy"
           figura={
             desde(faixa, 'arquiteto') ? undefined : (
-              <img src={arteDaFamilia('brincar', faixa)} alt="" className="kz-foto" />
+              <img src={arteDaFamilia('brincar', faixa)} alt="" />
             )
           }
-          ouvir={['Nada para fazer agora.', vazio]}
+          ouvir={[tituloVazio, vazio]}
           acoes={
             <>
               <Botao
@@ -162,9 +167,9 @@ export function ParaFazer({
                 href="/trilhas"
                 prefetch={false}
               >
-                Ver as trilhas
+                {faisca ? 'Ver minha trilha' : 'Ver as trilhas'}
               </Botao>
-              {crianca ? (
+              {faixa === 'explorador' ? (
                 <Botao
                   papel="outro"
                   grande

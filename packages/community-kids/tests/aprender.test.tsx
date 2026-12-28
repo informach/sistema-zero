@@ -278,6 +278,18 @@ describe('Para fazer', () => {
       attempts: [],
       withFamily: true,
     })
+    const pequena = paraFazer('faisca', vazio)
+    expect(pequena.getByRole('heading', { name: 'Você já fez tudo!' })).toBeTruthy()
+    expect(pequena.getByRole('link', { name: 'Ver minha trilha' }).getAttribute('href')).toBe(
+      '/trilhas',
+    )
+    expect(pequena.queryByText('Criar do meu jeito')).toBeNull()
+    pequena.unmount()
+    const explorador = paraFazer('explorador', vazio)
+    expect(explorador.getByRole('link', { name: 'Criar do meu jeito' }).getAttribute('href')).toBe(
+      '/criar',
+    )
+    explorador.unmount()
     const view = paraFazer('arquiteto', vazio)
     expect(view.getByRole('heading', { name: 'Nada para fazer agora' })).toBeTruthy()
     expect(amarelos(view).map((a) => a.getAttribute('href'))).toEqual(['/trilhas'])

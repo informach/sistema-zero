@@ -620,8 +620,18 @@ describe.skipIf(!accessRightsDatabaseUrl)('P1-03 no PostgreSQL real: cenários e
     })
     expect(coverage.profiles.map((item) => item.state)).toEqual(['covered', 'not_authorized'])
 
+    let reads = 0
     const shadow = new AccessShadowService({
-      rights,
+      rights: {
+        evidence: async (selection) => {
+          reads++
+          return rights.evidence(selection)
+        },
+        toolEvidence: async (profile, resources) => {
+          reads++
+          return rights.toolEvidence(profile, resources)
+        },
+      },
       operations,
       clock,
       id: () => randomUUID(),
@@ -639,6 +649,7 @@ describe.skipIf(!accessRightsDatabaseUrl)('P1-03 no PostgreSQL real: cenários e
     const summary = (await ops.shadowSummary(teamActor(randomUUID()), 7)) as {
       counts: { outcome: string; total: number }[]
     }
+    expect(reads).toBe(1)
     expect(Object.fromEntries(summary.counts.map((row) => [row.outcome, row.total]))).toEqual({
       legacy_only: 1,
       agree_denied: 1,
