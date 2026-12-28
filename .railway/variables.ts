@@ -888,15 +888,7 @@ export function preservedVariables(
     platform && Object.hasOwn(platformVariables, service)
       ? platformVariables[service]
       : extra[environment][service]
-  const optional =
-    service === 'ai'
-      ? ['OPENAI_API_KEY', 'ANTHROPIC_API_KEY']
-      : service === 'escola'
-        ? ['STUDIO_PRO_RUNTIME_TOKEN', 'STUDIO_PYTHON_RUNTIME_TOKEN']
-        : []
   return Object.fromEntries(
-    [...common[service], ...specific, ...gated]
-      .filter((key) => !platform || !optional.includes(key))
-      .map((key) => [key, preserve()]),
+    [...common[service], ...specific, ...gated].map((key) => [key, preserve()]),
   )
 }

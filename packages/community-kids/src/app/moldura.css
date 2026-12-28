@@ -1629,13 +1629,6 @@
     --fx-margem: 1rem;
     --fx-titulo: 2.375rem;
   }
-  /* Com Voltar e Apoios, usar a medida móvel da faixa para caberem palavras como certificados. */
-  [data-band="faisca"]
-    .kids-pagina
-    .kz-cabecalho__centro:not(:first-child)
-    > .kz-cabecalho__titulo {
-    --fx-titulo: 2.125rem;
-  }
 }
 @media (width < 22.5rem) {
   [data-band="faisca"] .kids-pagina {
