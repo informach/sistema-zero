@@ -3,7 +3,7 @@
 import type { LiveRoomView } from '@sistemazero/core/live'
 import { Blocks, CalendarDays, Clock, Film, type LucideIcon } from 'lucide-react'
 import type { ReactNode } from 'react'
-import { reviewDeadlineLabel } from '../../../lib/live/journey'
+import { recordingAbsentAfterEnd, reviewDeadlineLabel } from '../../../lib/live/journey'
 import { liveRoomIsOnsite } from '../../../lib/live/onsite'
 import { friendlyDay, friendlyWhen } from '../../../lib/live/schedule'
 import {
@@ -29,7 +29,7 @@ function gravacaoDe({ occurrence, access, cohort }: LiveRoomView): Gravacao {
   if (liveRoomIsOnsite({ cohort })) return 'presencial'
   if (access.canWatchRecording) return 'pronta'
   const estado = occurrence?.recording.state
-  return estado === 'failed' || estado === 'empty' ? 'sem' : 'chegando'
+  return recordingAbsentAfterEnd(estado) ? 'sem' : 'chegando'
 }
 
 /** Até o Explorador, uma frase só no destaque. Do Construtor em diante, o cartão da gravação. */
@@ -42,7 +42,7 @@ const CURTA: Record<Gravacao, string> = {
 const NO_CARTAO: Record<Gravacao, string> = {
   pronta: 'Cada parte tem o trecho dela.',
   chegando: 'Fica pronta em breve. Ela aparece aqui, no lugar da transmissão.',
-  sem: 'Não ficou pronta. A aula continua aberta para você rever cada parte.',
+  sem: 'Este encontro não tem gravação. Você pode rever as partes da aula aqui.',
   presencial:
     'Sem gravação: o encontro foi presencial. A aula continua aberta para você rever cada parte.',
 }
