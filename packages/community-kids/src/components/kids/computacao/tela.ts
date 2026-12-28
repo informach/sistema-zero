@@ -102,10 +102,13 @@ async function recursos(signal: AbortSignal, nivel: Nivel) {
               ['helenaBusto', '/ilustra/helena-flat-busto.webp'] satisfies [string, string],
             ]
           : []),
-        ...(ROSTOS[nivel] ?? []).map((arquivo): [string, string] => [
-          arquivo.split('-')[0] ?? arquivo,
-          '/ilustra/cenas/rosto-' + arquivo + '.webp',
-        ]),
+        // O rosto da Helena já vem de imagensDaMoldura em toda faixa. O busto da Faísca é outra arte.
+        ...(ROSTOS[nivel] ?? [])
+          .filter((arquivo) => arquivo !== 'helena')
+          .map((arquivo): [string, string] => [
+            arquivo.split('-')[0] ?? arquivo,
+            '/ilustra/cenas/rosto-' + arquivo + '.webp',
+          ]),
       ].map(async ([name, arquivo]) => [name, await url(arquivo)]),
     ),
     text(arquivos.roteiro),

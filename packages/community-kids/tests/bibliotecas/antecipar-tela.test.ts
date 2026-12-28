@@ -49,3 +49,38 @@ test('o clique e a montagem não duplicam arquivos, trocar de etapa e sair cance
     globalThis.fetch = original
   }
 })
+
+test('os retratos e a celebração são lidos uma vez por nível, com ou sem antecipação', async () => {
+  const original = globalThis.fetch
+  const caminhos: string[] = []
+  globalThis.fetch = Object.assign(
+    (input: RequestInfo | URL, init?: RequestInit) => {
+      caminhos.push(String(input))
+      const signal = init?.signal
+      if (!signal) throw new Error('Sem cancelamento.')
+      return new Promise<Response>((_, reject) =>
+        signal.addEventListener('abort', () => reject(signal.reason), { once: true }),
+      )
+    },
+    { preconnect: original.preconnect },
+  )
+  try {
+    for (const faixa of Object.keys(MAPAS) as (keyof typeof MAPAS)[]) {
+      for (const nivel of ['basico', 'intermediario', 'avancado'] as const) {
+        const chave = nivelDeComputacao(faixa, nivel)
+        if (!chave) throw new Error('Mapa sem chave.')
+        caminhos.length = 0
+        const sair = new AbortController()
+        const leitura = carregarTela(sair.signal, chave)
+        anteciparTela(chave)
+        sair.abort()
+        await expect(leitura).rejects.toThrow()
+        expect(caminhos.filter((c) => c.startsWith('/zappy/'))).toHaveLength(4)
+        expect(caminhos.filter((c) => c.includes('rosto-helena'))).toHaveLength(1)
+        expect(caminhos).toHaveLength(new Set(caminhos).size)
+      }
+    }
+  } finally {
+    globalThis.fetch = original
+  }
+})
