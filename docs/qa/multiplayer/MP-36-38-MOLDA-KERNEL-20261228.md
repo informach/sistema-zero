@@ -140,7 +140,7 @@ esquema empacotado), os cinco bootstraps Multiplayer (o validador do Core e a fo
 cenário), o kernel novo (`kernel/`, `compatibility.lock.json`, `committedKernel.ts`), o manifesto da
 MP-53 (`release-artifacts.ts --gravar`: o kernel, o lock e os pacotes), o pacote local Python
 (`gerar`) e o `adapter-support.json` (`gen:adapter-support`: dez motores × três modos aprovados com o
-kernel novo). Depois do merge da origin/staging `e35d0eeeeb`, sem diferença: `check:validation-profile`,
+kernel novo). Depois do merge da origin/staging `e35d0eeeeb` (e de novo no CI depois do merge da `2076a77d8f`), sem diferença: `check:validation-profile`,
 `check:pro-engine-copies`, `check:multiplayer-bootstrap`, `check:scene3d-runtime`,
 `check:adapter-support`, `release-artifacts.ts` (conferido), `gerar.ts --check` e
 `gen-bindings.ts --check`.
@@ -214,4 +214,29 @@ kernel novo). Depois do merge da origin/staging `e35d0eeeeb`, sem diferença: `c
 
 ## CI
 
-(preenchido no fim)
+- `qa/multiplayer-molda-kernel-20261228-a` (`f5330d83ea`, run `52220679551` do CI focado cancelado e
+  run `52220723488`): o `multiplayer-kernel` compilou o Rust novo duas vezes igual e reprovou só por o
+  kernel versionado ser o antigo (esperado); o candidato `6c9e8fcb…` mediu o checkpoint e mostrou o
+  custo por vértice baixo demais (16 bytes). Cancelado; ref apagada.
+- `qa/multiplayer-molda-kernel-20261228-b` (`b690d2d124`, run `52221845012`): o candidato
+  `61bb61b4…` (sourceHash `aec13400…`, `reproducible: true`) foi versionado no commit seguinte; os
+  quatro `typecheck` passaram com o código do cenário e da ponte. Cancelado; ref apagada.
+- `qa/multiplayer-molda-kernel-20261228-c` (`92e227d61b`, com a origin/staging `e35d0eeeeb` juntada,
+  run `52225343082`): kernel conferido, `ci-multiplayer`, `multiplayer-online-modos` e os
+  `typecheck` verdes. Reprovaram: `ci-estudio` (o pacote do modo Blocos 1.882 bytes acima do teto,
+  `initialBundleBudget.test.ts`: corrigido, ver a decisão 4), `ci-demais` (o
+  `scripts/cursos/estudio/intervalos-de-acao.test.ts` da staging pede o repositório irmão
+  `informach-apps`; o mesmo erro no run `52222920503` da staging `e35d0eeeeb`, job `161505972769`) e
+  `community-kids-telas-3` (o `desafio-final-browser.mjs` do community-kids, sem relação com o
+  Multiplayer; passou nos runs seguintes). Ref apagada.
+- `qa/multiplayer-molda-kernel-20261228-d` (`3303c729d3`, run `52231335885`): o `import()`
+  preguiçoso não bastou (o mesmo 4.751.882 no `ci-estudio`); `ci-demais` igual ao da staging.
+  Ref apagada.
+- `qa/multiplayer-molda-kernel-20261228-e` (`5de2ed2889`, com a origin/staging `2076a77d8f` juntada
+  por merge, run `52238684982`): **CI completo verde**, o agregador `ci` verde e 45 jobs com sucesso,
+  entre eles `multiplayer-kernel` (o kernel `61bb61b4…` conferido), `ci-estudio` (a paridade do
+  cenário e da ponte, o `adapter-support.json` e o teto do pacote inicial), `ci-multiplayer`,
+  `ci-banco`, `ci-pacotes`, `ci-demais`, os quatro `typecheck`, os três `multiplayer-pacote-local-*`,
+  `multiplayer-online-modos`, `multiplayer-online-browser`, `multiplayer-python-browser`,
+  `multiplayer-dispositivos` e os e2e do Estúdio (`deploy-staging` pulado, como em toda ref de QA).
+- O commit seguinte só acrescenta este trecho do recibo (sem código).
