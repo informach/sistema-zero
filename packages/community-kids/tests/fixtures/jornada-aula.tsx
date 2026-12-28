@@ -223,6 +223,7 @@ const lista = {
   } as unknown as CourseDetailView,
   cursoHref: curso.href,
   aulaId: 'aula-2',
+  estrelasDaAtual: 1,
   link: 'https://exemplo.test/guarda-estrelas',
   quem: { name: 'Debinha', age: 8, avatarUrl: null },
 }

@@ -2,6 +2,7 @@ import {
   ADULT_LEARNER_AGE_BAND,
   type AgeBand,
   type LearnerAgeBandView,
+  nextAgeBand,
   previousAgeBand,
 } from '@sistemazero/core/age-bands'
 import {
@@ -260,13 +261,23 @@ export class LearnerTracksService {
     }
   }
 
-  private async read(actor: LearningDeliveryActor, session: CourseSession): Promise<Reading> {
+  private async read(
+    actor: LearningDeliveryActor,
+    session: CourseSession,
+    trackId?: string,
+  ): Promise<Reading> {
     const source = await this.current(actor)
     const learner: TrackLearner =
       source.identity.kind === 'learner_profile'
         ? { kind: 'learner_profile', profileId: source.identity.profileId }
         : { kind: 'adult_account', accountId: source.identity.accountId }
-    return this.compose(learner, this.band(learner, source), session, () => source.assertCurrent())
+    return this.compose(
+      learner,
+      this.band(learner, source),
+      session,
+      () => source.assertCurrent(),
+      trackId,
+    )
   }
 
   /**
@@ -278,6 +289,7 @@ export class LearnerTracksService {
     bandRead: Promise<LearnerAgeBandView>,
     session: CourseSession,
     assertCurrent: () => void,
+    trackId?: string,
   ): Promise<Reading> {
     const audience: BandTrackAudience = learner.kind === 'learner_profile' ? 'kids' : 'adult'
     const serves = (item: OpenableTrackItem) =>
@@ -288,8 +300,11 @@ export class LearnerTracksService {
     })
     const [band, published, allAgesRaw] = await Promise.all([
       bandRead,
-      this.deps.reader.published(audience),
-      this.deps.reader.allAgesCourses(audience),
+      bandRead.then(({ band }) => {
+        assertCurrent()
+        return this.deps.reader.published(audience, { band, ...(trackId ? { trackId } : {}) })
+      }),
+      trackId ? [] : this.deps.reader.allAgesCourses(audience),
     ])
     const sections = learnerTrackSections(band.band, published)
     const byId = new Map(published.map((track) => [track.id, onlyServed(track)]))
@@ -303,13 +318,15 @@ export class LearnerTracksService {
     const review = pick(sections.review)
     // A trilha desafio: as seguintes das oficiais, na ordem delas, só as da faixa seguinte à da
     // pessoa (uma trilha seguinte fora dessa regra não entra).
+    const next = band.band && nextAgeBand(band.band)
+    const challengeFrom = sections.challengeFrom.filter((id) => !trackId || trackId === id)
     const fetched = new Map(
-      (await this.deps.reader.byIds(sections.challengeFrom, audience)).map((track) => [
-        track.id,
-        onlyServed(track),
-      ]),
+      (next && challengeFrom.length
+        ? await this.deps.reader.byIds(challengeFrom, audience, next)
+        : []
+      ).map((track) => [track.id, onlyServed(track)]),
     )
-    const challengeTracks = sections.challengeFrom.flatMap((id) => {
+    const challengeTracks = challengeFrom.flatMap((id) => {
       const track = fetched.get(id)
       return track?.ageBand && previousAgeBand(track.ageBand) === band.band ? [track] : []
     })
@@ -485,8 +502,8 @@ export class LearnerTracksService {
     session: CourseSession,
     trackId: string,
   ): Promise<LearnerTrackView> {
-    const { view, challengeTracks } = await this.read(actor, session)
     const id = trackId.toLowerCase()
+    const { view, challengeTracks } = await this.read(actor, session, id)
     const found = [...view.official, ...view.free, ...view.review].find((track) => track.id === id)
     if (found) return found
     // A trilha de onde vem o desafio: só os itens marcados como desafio.

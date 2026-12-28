@@ -377,6 +377,106 @@ body:has(.kz-aula-resposta) .sz-lesson-nav-immersive {
   overflow-wrap: anywhere;
 }
 
+/* A Faísca procura a aula pela imagem e pode ouvir o título sem abrir o link. */
+.kids-shell-row:has(#kids-lesson-outline.kz-lista-em-janela) {
+  --lesson-outline-width: 0px;
+}
+.kz-minhas-aulas > .kz-janela__miolo > .kz-janela__titulo {
+  flex-wrap: wrap;
+  padding-inline-start: 0;
+}
+.kz-minhas-aulas__avaliar {
+  margin-inline-start: auto;
+}
+.kz-minhas-aulas__avaliar:empty {
+  display: none;
+}
+.kz-minhas-aulas nav > ol {
+  display: grid;
+  gap: calc(var(--fx-vao) * 0.6);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.kz-minhas-aulas nav li {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto var(--fx-ladrilho);
+  align-items: center;
+  gap: calc(var(--fx-vao) * 0.6);
+  padding: calc(var(--fx-vao) * 0.5);
+  border: 2px solid var(--sz-line);
+  border-radius: var(--fx-raio-carta);
+  box-shadow: 0 4px 0 var(--sz-line);
+}
+.kz-minhas-aulas nav li:has([aria-current]) {
+  border-color: var(--sz-action);
+  box-shadow:
+    0 4px 0 var(--sz-action),
+    0 0 0 2px var(--sz-action);
+}
+.kz-minhas-aulas nav li > :is(a, div) {
+  display: grid;
+  grid-area: 1 / 1 / 2 / -1;
+  grid-template-columns: subgrid;
+  align-items: center;
+  color: inherit;
+  text-decoration: none;
+  border-radius: var(--fx-raio);
+}
+.kz-minhas-aulas nav li > button {
+  position: relative;
+  grid-area: 1 / 2;
+}
+.kz-minhas-aulas nav .kz-foto,
+.kz-minhas-aulas__nome {
+  grid-area: 1 / 1;
+}
+.kz-minhas-aulas nav .kz-foto {
+  width: min(10rem, 42%);
+  aspect-ratio: 16 / 10;
+}
+.kz-minhas-aulas__nome {
+  display: grid;
+  gap: 0.25em;
+  padding-inline-start: calc(min(10rem, 42%) + var(--fx-vao) * 0.6);
+  overflow-wrap: anywhere;
+}
+.kz-minhas-aulas nav li .kz-ladrilho {
+  grid-column: 3;
+}
+@media (width < 40rem) {
+  .kz-minhas-aulas > .kz-janela__miolo > .kz-janela__titulo:first-child {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: minmax(var(--fx-toque), auto) auto;
+    justify-items: start;
+    padding-inline: 0;
+  }
+  .kz-minhas-aulas > .kz-janela__miolo > .kz-janela__titulo > .kz-secao {
+    grid-row: 2;
+  }
+  .kz-minhas-aulas__avaliar {
+    grid-row: 3;
+    margin-inline-start: 0;
+  }
+  .kz-minhas-aulas nav li {
+    gap: 0.4rem;
+  }
+  .kz-minhas-aulas nav .kz-foto {
+    width: min(100%, 7rem);
+  }
+  .kz-minhas-aulas__nome {
+    grid-area: 2 / 1 / 3 / -1;
+    padding: 0;
+  }
+  .kz-minhas-aulas nav li .kz-ladrilho {
+    grid-row: 1;
+  }
+  .kz-minhas-aulas nav li > button {
+    align-self: start;
+  }
+}
+
 /* ── O fim ── */
 .kz-aula-fim[data-band="faisca"] {
   background: var(--sz-card);
@@ -1090,6 +1190,42 @@ body:has(.kz-aula-resposta) .sz-lesson-nav-immersive {
    para reservar o canto do botão de ampliar e o da câmera durante a demonstração. */
 .sz-live-stage {
   container: transmissao / inline-size;
+}
+/* No celular o aviso pode ser mais alto que o vídeo 16:9. O texto determina
+   a altura mínima da cena até a transmissão voltar. O vídeo continua montado. */
+.kz-selo.kz-sala__reconectando {
+  background: var(--kz-quase-suave);
+  color: var(--kz-quase-texto);
+}
+.sz-live-stage > div > :has(> .kz-sala__oscilou) {
+  background: var(--kz-cinza);
+  overflow: auto;
+}
+.sz-live-stage > .aspect-video:has(.kz-sala__oscilou) {
+  aspect-ratio: auto;
+}
+.sz-live-stage > .aspect-video:has(.kz-sala__oscilou) > :first-child {
+  position: absolute;
+  inset: 0;
+}
+.sz-live-stage > .aspect-video > :has(> .kz-sala__oscilou) {
+  position: relative;
+  min-height: 56.25cqi;
+}
+.sz-live-stage:has(.kz-sala__oscilou) .sz-live-stage-enlarge[aria-pressed="false"] {
+  visibility: hidden;
+}
+.sz-live-stage:has(.kz-sala__oscilou) .sz-live-stage-enlarge[aria-pressed="true"] {
+  z-index: 1;
+}
+@container transmissao (width < 28rem) {
+  .kz-sala__oscilou .kz-figura {
+    display: none;
+  }
+  .kz-sala__oscilou .kz-cartao {
+    text-align: center;
+    padding: 0.75rem;
+  }
 }
 .sz-live-stage-labels {
   right: 14rem;

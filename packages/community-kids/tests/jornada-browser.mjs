@@ -105,7 +105,8 @@ const ROTEIROS = [
 
 /** A avaliação muda de percurso com a faixa. Abra cada passo no tamanho do aparelho. */
 async function avaliarCurso(page, faixa, foto) {
-  const janela = page.locator('dialog[open]')
+  // Na Faísca a avaliação fica sobre a janela de aulas. Ao fechar, a lista deve continuar aberta.
+  const janela = page.locator('dialog[open]:not(.kz-minhas-aulas)')
   const clicar = (name) => janela.getByRole('button', { name, exact: true }).click()
   const conferir = async (nome, titulo) => {
     await janela.getByText(titulo, { exact: true }).first().waitFor()
@@ -160,6 +161,12 @@ async function avaliarCurso(page, faixa, foto) {
   await conferir('AvaliarFoi', 'Valeu por ajudar a gente!')
   if (faixa === 'faisca' || faixa === 'explorador') {
     assert.equal(await janela.getByRole('button', { name: 'Compartilhar' }).count(), 0)
+    if (faixa === 'faisca') {
+      await clicar('Continuar')
+      await janela.waitFor({ state: 'hidden' })
+      await page.getByRole('dialog', { name: 'Minhas aulas' }).waitFor()
+      assert.equal(await page.getByRole('button', { name: 'Avalie este curso' }).count(), 0)
+    }
   } else {
     await clicar('Compartilhar')
     await conferir('AvaliarLink', 'Compartilhar este curso')
