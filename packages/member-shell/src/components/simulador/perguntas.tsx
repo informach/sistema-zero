@@ -1,4 +1,4 @@
-import type { Machine, SimConfig } from '@sistemazero/core/activity-games/simulador'
+import { type Machine, marcaDe, type SimConfig } from '@sistemazero/core/activity-games/simulador'
 import { PecaDoPc, PerguntaDoPc } from '@sistemazero/ui/kids/computador'
 import type { ReactNode } from 'react'
 import type { Tela } from './comum'
@@ -6,7 +6,7 @@ import { Figura } from './figura'
 
 /** Depois de Conferir, a resposta que não serviu fica em amarelo até a criança mudar. */
 const comoFicou = (marcas: ReadonlySet<string>, id: string) =>
-  marcas.has(`campo:${id}`) ? ('quase' as const) : undefined
+  marcas.has(marcaDe('campo', id)) ? ('quase' as const) : undefined
 
 /** As perguntas do fim da missão, embaixo do computador. */
 export function PerguntasDaMissao({

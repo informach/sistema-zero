@@ -20,6 +20,8 @@ const temTinta = (f: MachineFile) => RABISCO.test(f.body) && /[1-9]/.test(f.body
  *
  * - `em:<arquivo>:<lugar>`: há uma cópia dele nesse lugar (`pc`, `nuvem`, o id da pasta ou o nome da
  *   pasta que a criança criou, sem acento: `em:fotos:expedicao`).
+ * - `tem:<nome>:<lugar>`: há um arquivo ou uma pasta com esse nome ali (`tem:notas:nuvem`). É como se
+ *   fala do que a criança criou.
  * - `nome:<arquivo>`, `versao:<arquivo>`, `acesso:<arquivo>`: como ele está.
  * - `pegou:`, `copiou:`, `moveu:`, `voltou:`, `abriu:<arquivo>`: já aconteceu.
  * - `semRede:<arquivo>`: abriu com a internet desligada e continua em Este PC.
@@ -77,6 +79,7 @@ export function fatos(c: SimConfig, s: Machine): Record<string, string> {
         ? norm(pasta.name).replaceAll(' ', '-')
         : pasta.id
     v[`em:${f.origin}:${lugar}`] = 'sim'
+    v[`tem:${norm(f.name).replaceAll(' ', '-')}:${lugar}`] = 'sim'
     v[`nome:${f.id}`] = f.name
     if (f.versions) v[`versao:${f.origin}`] ??= f.versions[0]?.id ?? ''
     // As chaves das missões que comparam pelo conteúdo do arquivo.

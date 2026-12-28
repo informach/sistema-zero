@@ -9,6 +9,7 @@ import {
   fatos,
   iniciar,
   linhasDoCarrinho,
+  marcaDe,
   painelDoTipo,
   passosDaMissao,
   reproduzir,
@@ -20,6 +21,11 @@ import {
   totalDoCarrinho,
   valorNoPeriodo,
 } from '../src/activity-games/explorador/simulador'
+import { evaluateActivityInteraction } from '../src/activity-interactions/evaluate'
+import {
+  ActivityInteractionDefinitionSchema,
+  ActivityInteractionMarksSchema,
+} from '../src/activity-interactions/schemas'
 
 const base = {
   mechanic: 'simulador',
@@ -406,9 +412,30 @@ describe('passos e conferência', () => {
     expect(conferir(pergunta, certa, [['campo:nome', 'Pipa']]).result).toBe('passed')
     const azul = conferir(pergunta, certa, [['campo:nome', 'Azul']])
     expect(azul.feedback).toContain('Azul diz a cor')
-    expect(azul.marks).toContain('campo:nome')
+    expect(azul.marks).toContain('campo-nome')
     expect(conferir(pergunta, certa, [['campo:nome', 'Coisa']]).feedback).toContain('Leia')
-    expect(conferir(c, regras, [['abrir', 'velho']]).marks).toContain('arquivo:velho')
+    expect(conferir(c, regras, [['abrir', 'velho']]).marks).toContain('arquivo-velho')
+  })
+  test('a correção que vai à tela aceita as marcas do engano', () => {
+    // O caminho de verdade: o servidor confere o formato da correção antes de responder.
+    const definicao = ActivityInteractionDefinitionSchema.parse({
+      version: 1,
+      kind: 'faisca_game',
+      prompt: 'Abra o mapa.',
+      hints: ['Olhe o nome.'],
+      config: c,
+      solution: regras,
+    })
+    const jogar = (steps: [string, string][]) =>
+      evaluateActivityInteraction(definicao, {
+        kind: 'faisca_game',
+        play: { mechanic: 'simulador', id: regras.id, steps },
+      })
+    expect(jogar([['abrir', 'velho']]).marks).toContain('arquivo-velho')
+    expect(jogar([]).result).toBe('not_yet')
+    expect(
+      ActivityInteractionMarksSchema.safeParse([marcaDe('arquivo', 'a'.repeat(40))]).success,
+    ).toBe(true)
   })
   test('número vale pelo valor, com sinal e vírgula', () => {
     expect(confere('total', '-3', '3')).toBe(false)

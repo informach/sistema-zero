@@ -436,3 +436,9 @@ export const simSolution = z
   })
   .readonly()
 export type SimSolution = z.infer<typeof simSolution>
+
+/**
+ * O nome do que a tela destaca depois de Conferir. As marcas da correção só aceitam letras, números
+ * e hífen, até 40: com outro sinal, o servidor recusaria a correção inteira.
+ */
+export const marcaDe = (tipo: 'campo' | 'arquivo', id: string) => `${tipo}-${id}`.slice(0, 40)

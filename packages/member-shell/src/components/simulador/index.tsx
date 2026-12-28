@@ -169,7 +169,10 @@ export default function MesaVirtual({ config: c, play, disabled, marks, onPlay, 
   const dito = recado || pedido
   return (
     <div className="kz-missao-do-pc" data-band={faixa}>
-      {passos.length > 1 ? <Passos nomes={passos.map((p) => p.title)} atual={atual} /> : null}
+      {/* Até o Explorador é uma ação por vez, dita pelo Zappy: a fila dos passos começa no Construtor. */}
+      {passos.length > 1 && duasJanelas ? (
+        <Passos nomes={passos.map((p) => p.title)} atual={atual} />
+      ) : null}
       <Computador
         faixa={faixa}
         ampliado={ampliado}
