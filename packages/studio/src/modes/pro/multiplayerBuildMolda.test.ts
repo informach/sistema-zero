@@ -10,7 +10,7 @@ import {
   verifyStudioProPlatformFiles,
 } from '@sistemazero/core/studio'
 import type { Project } from '#core'
-import { game3dProjectScript } from '../../official-extensions/multiplayer/adapters/__fixtures__/game3d/rules'
+import { game3dRulesScript } from '../../official-extensions/multiplayer/adapters/__fixtures__/game3d/rules'
 import { compileMultiplayerProject } from '../../official-extensions/multiplayer/compiler'
 import { readMoldaSceneCollision } from '../../official-extensions/multiplayer/moldaSceneReader'
 import { convertClassicToProTree } from '../../state/convertToPro'
@@ -49,7 +49,7 @@ async function moldaPro(): Promise<Project> {
     files: {
       'index.html': '<canvas id="palco" width="480" height="270"></canvas>',
       'style.css': '',
-      'script.js': `${game3dProjectScript('cooperative')}
+      'script.js': `${game3dRulesScript('cooperative')}
 SZGame3D.runProject(function () {
   var cena = SZGame3D.createScene('palco');
   SZGame3D.loadScene(cena, ${JSON.stringify(fonte.assetId)});

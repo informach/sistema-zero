@@ -415,6 +415,11 @@ export function game3dRules(variant: Game3dRulesVariant): Json {
 
 /** O `script.js` do projeto: regras declaradas e a parte individual. */
 export function game3dProjectScript(variant: Game3dRulesVariant): string {
+  return [game3dRulesScript(variant), GAME_3D_SOLO_SCRIPT].join('\n')
+}
+
+/** Para cenas próprias, sem criar e destruir outra cena no mesmo canvas antes delas. */
+export function game3dRulesScript(variant: Game3dRulesVariant): string {
   const checked = validateRules(game3dRules(variant))
   if (!checked.ok) throw new Error(JSON.stringify(checked.diagnostics))
   const { actions, ...configuration } = checked.value
@@ -424,7 +429,6 @@ export function game3dProjectScript(variant: Game3dRulesVariant): string {
       ({ condition, ...action }) =>
         `mp.rules.action(${JSON.stringify({ ...action, when: condition })});`,
     ),
-    GAME_3D_SOLO_SCRIPT,
   ].join('\n')
 }
 

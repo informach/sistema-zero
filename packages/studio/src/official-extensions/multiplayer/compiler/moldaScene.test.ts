@@ -6,7 +6,7 @@
 import { describe, expect, test } from 'bun:test'
 import { validateRules } from '@sistemazero/core/multiplayer'
 import { criarTransporteDeEnsaio } from '../../../testing/scene3dTransportFixture'
-import { game3dProjectScript } from '../adapters/__fixtures__/game3d/rules'
+import { game3dRulesScript } from '../adapters/__fixtures__/game3d/rules'
 import { game3dAdvancedProjectScript } from '../adapters/__fixtures__/game3dAdvanced/rules'
 import { MOLDA_SCENE_PLATE_CELLS, moldaScenePieces, withMoldaSceneCollision } from '../moldaScene'
 import { readMoldaSceneCollision } from '../moldaSceneReader'
@@ -63,7 +63,7 @@ function input(
 }
 
 const withScene = (id: string, extra = '') =>
-  `${game3dProjectScript('cooperative')}
+  `${game3dRulesScript('cooperative')}
 SZGame3D.runProject(function () {
   var cena = SZGame3D.createScene('palco');
   SZGame3D.loadScene(cena, ${JSON.stringify(id)});${extra}
@@ -114,7 +114,7 @@ describe('o cenário do Molda no Jogo 3D (MP-36)', () => {
     const notFixed = await compileMultiplayerProject(
       input(
         'game-3d',
-        `${game3dProjectScript('cooperative')}
+        `${game3dRulesScript('cooperative')}
 SZGame3D.runProject(function () {
   var cena = SZGame3D.createScene('palco');
   var qual = 'x';
