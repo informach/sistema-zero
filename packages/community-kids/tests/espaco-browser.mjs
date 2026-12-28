@@ -109,6 +109,29 @@ const mexer = depois(noQuarto, parte('No quarto'), async (p) => {
     .click()
   await botao(p, 'Tirar do quarto').waitFor()
 })
+/** O nome da cama não pode ficar espremido entre a miniatura, Ouvir e Fechar. */
+async function conferirPeca(page) {
+  const antes = page.viewportSize()
+  if (antes.width !== 390) return
+  await page.evaluate(() => document.fonts.ready)
+  try {
+    for (const tamanho of [antes, { width: 320, height: 640 }]) {
+      await page.setViewportSize(tamanho)
+      const { nome, painel, espaco } = await page.evaluate(() => {
+        const caixa = (seletor) => document.querySelector(seletor).getBoundingClientRect()
+        return {
+          nome: caixa('.kz-montar__painel > .kz-item .kz-item__texto').width,
+          painel: caixa('.kz-montar__painel').width,
+          espaco: caixa('.kz-editor__fim').left - caixa('.kz-editor__comeco > :first-child').right,
+        }
+      })
+      assert.ok(nome >= painel / 2, 'o nome do móvel ficou sem espaço')
+      assert.ok(espaco >= 4, 'as ações do editor cobrem o botão de voltar')
+    }
+  } finally {
+    await page.setViewportSize(antes)
+  }
+}
 const pecaEspecial = (nome, acao) =>
   depois(noQuarto, parte('No quarto'), async (p) => {
     const achar = p.getByRole('button', { name: new RegExp('^Achar: ' + nome) })
@@ -151,7 +174,7 @@ const QUARTO = [
   ['quarto', 'cheia', 'QuartoTema', depois(noQuarto, parte('Tema'))],
   ['quarto', 'cheia', 'QuartoConstruir', depois(noQuarto, parte('Construir'))],
   ['quarto', 'cheia', 'QuartoLista', depois(noQuarto, parte('No quarto'))],
-  ['quarto', 'cheia', 'QuartoPeca', depois(mexer, (p) => p.waitForTimeout(600))],
+  ['quarto', 'cheia', 'QuartoPeca', depois(mexer, conferirPeca, (p) => p.waitForTimeout(600))],
   ['quarto', 'cheia', 'QuartoQuer', comprar],
   [
     'quarto',
