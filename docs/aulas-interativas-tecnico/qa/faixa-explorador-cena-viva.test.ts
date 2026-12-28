@@ -524,6 +524,42 @@ describe('a conferência olha o que acontece no jogo', () => {
     expect(falta(slug, 5, invertido)).toBeNull()
   })
 
+  test('foguete: cada grupo age no personagem que a criança escolheu', () => {
+    const slug = 'decola-foguete'
+    const errado = (p: number, de: RegExp | string, por: string) =>
+      falta(slug, p, trocar(gabarito(slug, p), de, por))
+    const altura = 'eu.andar("cima", 3);'
+    expect(
+      errado(
+        4,
+        /quando: "tocar",\s+quem: "pronta:foguete"/,
+        'quando: "tocar", quem: "pronta:passaro"',
+      ),
+    ).toBe('foguete-so-com-luz')
+    expect(errado(4, altura, 'eu.andar("cima", 2);')).toBe('foguete-so-com-luz')
+    expect(
+      errado(
+        5,
+        /quando: "comecar",\s+quem: "pronta:passaro"/,
+        'quando: "comecar", quem: "pronta:foguete"',
+      ),
+    ).toBe('repete-ate-a-luz')
+    expect(errado(5, 'eu.cara("feliz");', '')).toBe('passaro-feliz-no-claro')
+    expect(errado(6, altura, 'eu.andar("cima", 2);')).toBeNull()
+    expect(errado(6, altura, 'eu.andar("direita", 2);')).toBe('altura-escolhida')
+    expect(errado(6, 'eu.cara("feliz");', 'eu.cara("surpreso");')).toBeNull()
+    const extra = doCurso(slug).passos[5]!.objetivos.find((o) => o.optional)!
+    const solto = trocar(
+      gabarito(slug, 6),
+      /eu\.se\("luz-apagada", function \(\) \{\s+(eu\.som\("sino"\);)\s+\}\);/,
+      '$1',
+    )
+    expect(falta(slug, 6, solto)).toBeNull()
+    expect(evaluateStudioProjectStructure(extra.rule, projetoCenaViva('prova', slug, solto))).toBe(
+      false,
+    )
+  })
+
   test('sapo: sinais diferentes não se encontram', () => {
     const slug = 'o-resgate-do-sapo'
     expect(falta(slug, 2, trocar(gabarito(slug, 2), 'com: ["coracao"]', 'com: ["sol"]'))).toBe(

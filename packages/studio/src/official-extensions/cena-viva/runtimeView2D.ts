@@ -139,6 +139,7 @@ export const cenaView2DSource = `
     var img = handle && handle.loaded ? handle.img : null;
     ctx.save();
     if (!a.visible) ctx.globalAlpha = 0.35;
+    else if (!P.light && a.quem === 'pronta:lampada') ctx.globalAlpha = 0.6;
     // A2: a sombra no chão da casa.
     ctx.fillStyle = 'rgba(8,16,40,0.22)';
     ctx.beginPath();
@@ -198,13 +199,17 @@ export const cenaView2DSource = `
     ctx.setLineDash([]);
     drawScene(ctx);
     drawGrid(ctx);
+    // No escuro, preserve a luz de recorte dos personagens para a criança achar onde tocar.
+    if (!P.light) {
+      ctx.fillStyle = 'rgba(5,10,30,0.4)';
+      ctx.fillRect(0, 0, W, H);
+    }
     P.frente.forEach(function (name) {
       if (!P.drag || P.drag.quem !== name) drawActor(ctx, P.actors[name], t);
     });
     if (P.drag) drawActor(ctx, P.actors[P.drag.quem], t);
     if (!P.light) {
-      // Luz e sombra: apagada, a cena escurece (os personagens continuam à vista).
-      ctx.fillStyle = 'rgba(5,10,30,0.55)';
+      ctx.fillStyle = 'rgba(5,10,30,0.25)';
       ctx.fillRect(0, 0, W, H);
     }
     P.frente.forEach(function (name) {

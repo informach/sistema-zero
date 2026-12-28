@@ -83,6 +83,47 @@ const CURSOS = {
       },
     ],
   },
+  'decola-foguete': {
+    pronto: 'conheca-o-jogo',
+    partes: ['passo-1', 'passo-2', 'passo-3', 'passo-4', 'passo-5', 'do-seu-jeito'],
+    segunda: ['passo-4', 'passo-5', 'do-seu-jeito'],
+    comEnvio: 'do-seu-jeito',
+    gavetas: ['Quando', 'Mover', 'Som', 'Jeito', 'Repetir e decidir'],
+    programas: [],
+    toques: {
+      parte: 'passo-1',
+      passos: [
+        { quem: 'lâmpada' },
+        { gaveta: 'Quando', bloco: 'sz_frame_cv_comecar', nome: 'um-0', foto: 'Quando-lampada' },
+        { gaveta: 'Jeito', bloco: 'sz_cv_luz', nome: 'um-1' },
+        { menu: 'luz', bloco: 'sz_cv_luz', escolhe: 1, nome: 'apaga-1' },
+        { quem: 'lâmpada' },
+        { gaveta: 'Quando', bloco: 'sz_frame_cv_tocar', nome: 'dois-2' },
+        { gaveta: 'Jeito', bloco: 'sz_cv_luz', nome: 'dois-3' },
+        { quem: 'pássaro' },
+        { gaveta: 'Quando', bloco: 'sz_frame_cv_acender', nome: 'tres-4', foto: 'Quando-passaro' },
+        { gaveta: 'Jeito', bloco: 'sz_cv_cara', nome: 'tres-5' },
+        { menu: 'cara', bloco: 'sz_cv_cara', escolhe: 0, nome: 'feliz-5' },
+        { reabrir: 'passo-4', etapa: 3 },
+        { quem: 'foguete' },
+        { gaveta: 'Quando', bloco: 'sz_frame_cv_tocar', nome: 'quatro-6', foto: 'Quando-foguete' },
+        { gaveta: 'Repetir e decidir', bloco: 'sz_cv_se', nome: 'quatro-7' },
+        { gaveta: 'Mover', bloco: 'sz_cv_andar', nome: 'quatro-8' },
+        { menu: 'seta', bloco: 'sz_cv_andar', escolhe: 2, nome: 'cima-8' },
+        { menu: 'casas', bloco: 'sz_cv_andar', campo: 1, escolhe: 2, nome: 'tres-8' },
+        { quem: 'pássaro' },
+        { gaveta: 'Quando', bloco: 'sz_frame_cv_comecar', nome: 'cinco-9' },
+        { gaveta: 'Repetir e decidir', bloco: 'sz_cv_repetir_ate', nome: 'cinco-10' },
+        { gaveta: 'Mover', bloco: 'sz_cv_pular', nome: 'cinco-11' },
+        { reabrir: 'do-seu-jeito', etapa: 5, subir: [530, 280] },
+        { menu: 'altura', bloco: 'sz_cv_andar', campo: 1, escolhe: 1, nome: 'dois-8' },
+        { selecionar: true, bloco: 'sz_cv_se' },
+        { gaveta: 'Repetir e decidir', bloco: 'sz_cv_se', nome: 'extra-12' },
+        { menu: 'cond', bloco: 'sz_cv_se', escolhe: 1, nome: 'escuro-12' },
+        { gaveta: 'Som', bloco: 'sz_cv_som', nome: 'extra-13' },
+      ],
+    },
+  },
   'guarda-estrelas': {
     pronto: 'conheca-o-jogo',
     partes: ['passo-1', 'passo-2', 'passo-3', 'passo-4', 'passo-5', 'do-seu-jeito'],
@@ -499,11 +540,25 @@ async function abrirGaveta(p, nome) {
 /** Monta os programas da aula tocando na tela, como a criança, e lê cada bloco no lugar em que ele ficou. */
 async function porToques(curso, { parte, passos }) {
   const pecas = {}
-  const p = await pagina({ curso, parte })
+  let p = await pagina({ curso, parte })
   await expandir(p)
   pecas.cena = await lugar(quadro(p).locator('.sz-palco__cena'))
   await parar(p)
   for (const passo of passos) {
+    if (passo.reabrir) {
+      await p.close()
+      p = await pagina({ curso, parte: passo.reabrir, aula: 2, etapa: passo.etapa })
+      await expandir(p)
+      await parar(p)
+      for (const altura of passo.subir ?? []) {
+        await p.mouse.move(654, 800)
+        await p.mouse.down()
+        await p.mouse.move(654, 800 - altura, { steps: 18 })
+        await p.mouse.up()
+        await p.waitForTimeout(400)
+      }
+      continue
+    }
     if (passo.quem) {
       const alvo = p.locator(`.sz-cena-arrumacao [aria-label="${passo.quem}"]`).first()
       pecas[`personagem-${passo.quem}`] = await lugar(alvo)
@@ -626,6 +681,23 @@ for (const [curso, c] of Object.entries(CURSOS)) {
   ])
   lidas.push(...(await Promise.all(c.programas.map((x) => doPrograma(curso, x)))))
   if (c.toques) lidas.push(await porToques(curso, c.toques))
+  if (curso === 'decola-foguete') {
+    // O teste de luz é exibido na primeira avaliação e reduz a altura útil do palco.
+    for (const pronto of [true, false]) {
+      const p = pronto
+        ? await pagina({ curso, parte: c.pronto }, false)
+        : await pagina({ curso, aula: 2, parte: 'do-seu-jeito', etapa: 5 })
+      if (!pronto) await expandir(p)
+      await quadro(p).locator('button').first().tap()
+      await quadro(p).getByText('Último teste', { exact: false }).first().waitFor()
+      const id = pronto ? 'pronto-teste' : 'palco-teste'
+      lidas.push({
+        [id]: await palco(p),
+        ['cena-' + id]: await lugar(quadro(p).locator('canvas').first()),
+      })
+      await p.close()
+    }
+  }
   if (curso === 'guarda-estrelas') {
     // Quando há um valor inicial, o indicador ocupa uma linha e muda a escala do palco.
     const p = await pagina({ curso, aula: 2, parte: 'do-seu-jeito', etapa: 5 })

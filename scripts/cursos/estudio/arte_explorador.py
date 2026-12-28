@@ -51,8 +51,9 @@ def lixeira(x, y):
 def gerar(slug, pecas):
     novo = 'cena' in pecas
     m = {'cena': CENA, 'cena-pronta': CENA_PRONTA}
-    if 'cena-inicial' in pecas:
-        m['cena-inicial'] = CENA
+    for chave in ('cena-inicial','cena-pronto-teste','cena-palco-teste'):
+        if chave in pecas:
+            m[chave] = CENA
     for nome in m:
         if nome in pecas:
             c = pecas[nome]
@@ -98,7 +99,7 @@ def gerar(slug, pecas):
         elif nome == 'envio' and novo:
             # A sombra da janela passa um pouco da borda de baixo.
             A.da_tela(inteiro, c, m, caixa=(c['x'], c['y'], c['w'], c['h'] + 10))
-        elif nome in ('palco', 'palco-inicial', 'pronto'):
+        elif nome in ('palco', 'palco-inicial', 'pronto', 'pronto-teste', 'palco-teste'):
             fundo = [q for q in c['d'] if q['t'] == 'caixa' and q['w'] > 500]
             c['d'] = [*fundo[:1], fundo[-1], *[q for q in c['d'] if q not in fundo]]
             A.da_tela(inteiro, c, m, dx=c['dx'], dy=c['dy'])
