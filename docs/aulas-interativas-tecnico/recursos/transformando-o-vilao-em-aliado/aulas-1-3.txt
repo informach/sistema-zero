@@ -1,0 +1,137 @@
+# O que está ficando pra depois?|Proteger uma parte da rotina e reconhecer uma decisão que a criança pôde tomar com a tela.|Minha tarde em casa|Escolha uma cena e o que você quer preservar. Se ficar em dúvida, abra as cinco perguntas.
+## Só mais esse, pai|Identificar o que ficou para depois e o que dificultou parar.|sala|celular
+>Situação|tela|No fim da tarde|gato|Dedé
+o@m Oi, eu sou a Helena. Seja bem-vindo ao curso Transformando o vilão em aliado. Sabe aquele tempo que seu filho já passa na tela? A gente vai ver quando ele atrapalha e como aproveitar uma parte dele pra ajudar seu filho a pensar, fazer escolhas e resolver problemas.|Identificação discreta com nome e formação. Entrar na sala depois da promessa.
+w@c Vê se isso já aconteceu aí na sua casa. O Júlio tá guardando as compras. Assim que terminar, vai descer com o Dedé pra andar de bicicleta.|Sacola no balcão, capacete no gancho, luz de fim de tarde. Celular na mão de Dedé.
+d@p Pai, olha onde esse gato foi dormir!|Dedé vira a tela. Gato dentro de um tênis.
+j@p E a caminha dele ali do lado, ó!|Júlio olha e ri. Volta a guardar a última compra.
+j@p Pronto, filho. Vamos descer?|Júlio tira o capacete do gancho.
+d@p Ah, só mais esse, pai. Tá acabando.|Dedé mostra a barra perto do fim.
+>Impasse|faixa|Começou outro|filme|Dedé
+i@c O vídeo acabou. Sem o Dedé encostar no celular, já entrou outro. E o céu lá fora foi escurecendo.|Plano contínuo. Barra termina, outra começa. Relógio avança e janela escurece.
+d@p Ué, pai, a gente não ia andar de bicicleta?|Dedé olha a janela.
+j@p A gente ia. Agora já tá escuro lá embaixo.|Capacete continua na mão do pai.
+t@m Vamos voltar um pouquinho. Ainda tá claro lá fora. Acabou o vídeo do gato e começou outro. O Júlio já guardou as compras.|Voltar à luz e à posição do capacete antes que escureça. Fechar as sacolas. Repetir a primeira imagem do vídeo seguinte.
+?6@m O que você faria pra esse passeio não ficar pra depois?|Manter a sala e o capacete, sem destacar solução.
+>Resposta|faixa|Ainda dá tempo|relogio|Helena
+w@m Eu ia querer ver o gato também. Agora, olha o que o Júlio pode fazer quando o próximo vídeo começa.|Retomar o início do segundo vídeo ainda com sol. O pai se aproxima.
+j@p Filho, vamos aproveitar que tá claro? Na volta você me mostra o outro.|Júlio aponta para a bicicleta. A saída completa volta na aula 8.
+i@m Se os dois quiserem ver um vídeo antes do passeio, dá pra escolher um só e desligar aquela opção que emenda um vídeo no outro. E no dia em que já tá ficando escuro? A bicicleta vem primeiro.|Exibir as duas opções uma de cada vez. Mostrar onde acaba a primeira reprodução.
+## Como escolher um limite?|Separar os riscos de conteúdo e de uso prolongado. Proteger sono, atividade física e convivência.|sala|relogio
+>Explicação|tela|O que o relógio conta?|relogio|Helena
+c@m A Sociedade Brasileira de Pediatria orienta as famílias a limitar o tempo de tela conforme a idade e a acompanhar o que as crianças acessam. Mesmo uma atividade interessante pode atravessar a hora de dormir. Quando isso acontece com frequência, vale mexer no horário, na duração ou nos dois.|Relógio ao lado de cama, bola e mesa de jantar. Indicar a referência na apostila.
+i@m Tem um risco que o relógio nem vê. Uma mensagem de um desconhecido ou um vídeo que assusta pode aparecer no primeiro minuto. Cabe a nós escolher o que é adequado pra idade, cuidar de quem pode entrar em contato e garantir que o filho saiba que pode chamar a gente se alguma coisa incomodar.|Mostrar o símbolo de privacidade e o adulto perto, sem reproduzir conteúdo assustador.
+w@m Com uma criança de cinco anos, eu escolho junto e fico por perto. Com um filho mais velho, dá pra combinar o que precisa estar pronto antes de começar. Com adolescente, eu quero saber também quando a turma se encontra. O limite continua sendo responsabilidade nossa.|Uma família por quadro. Evitar três faixas simultâneas.
+t@m Pensa na última hora antes de dormir aí na sua casa. Como seria deixar esse tempo livre de telas? Eu tô incluindo o nosso celular também.|Helena guarda o próprio aparelho.
+?5@m O que você gostaria de proteger nesse horário?|Esperar com o telefone guardado.
+p@m Pode ser o banho com calma, a história ou só aquele tempinho em que seu filho deita e resolve contar o dia inteiro. Eu começaria pelo horário que eu quero deixar livre.|Helena deixa o aparelho fora do quarto. Mostrar uma conversa.
+w@m Se às oito começa a história e agora já são dez pras oito, eu posso dizer “Esse desenho dura vinte minutos. Vamos guardar pra amanhã? Hoje você escolhe o livro”. Assim, antes de dar o play, os dois já sabem por que não vai dar tempo.|Desenho parado. Relógio às 19h50 e uma barra de vinte minutos que ultrapassa as 20h. Voltar ao livro.
+c@m Aqui na primeira aula você pode baixar a apostila. Na página dois estão as referências por idade. E se o uso continuar atrapalhando o sono ou a rotina, vale conversar com o pediatra.|Apoio 2. Mostrar o acesso à apostila e a faixa de idade.
+## A tela como ferramenta|Comparar dois usos de duração igual e guardar uma oportunidade na rotina da própria família.|sala|caderno
+>Explicação|tela|Uma ferramenta, vários usos|filme|Helena
+e@m Dá pra tirar o celular da hora de dormir. Agora, tirar a tecnologia da vida deles? A gente vê tela na escola, na conversa com a família, até no painel em que a gente pede um lanche. Já que ela tá presente, como é que a gente usa essa ferramenta a favor do nosso filho?|Totem genérico, computador, videochamada. Encerrar com a mesa da sala.
+i@x Agora imagina duas tardes. Nas duas, o celular ficou ligado pelo mesmo tempo. Numa delas, o Dedé ficou passando de um vídeo pro outro. Na outra, mostrou pra avó, numa chamada, como se faz um avião de papel.|Mesma extensão nas duas barras. Na segunda, Dedé tenta segurar o aparelho e dobrar o papel com uma mão. A avó dobra do outro lado.
+j@p Quer que eu segure o celular pra você mostrar com as duas mãos?|Júlio segura apenas o aparelho. Dedé fica com o papel.
+d@p Não, vó. Vira a folha. Isso! Agora junta as pontinhas.|Dedé aponta e espera a avó tentar.
+t@x Agora eu vou esconder as imagens e deixar só o tempo das duas tardes.|Recolher as imagens e deixar as barras iguais.
+?4@x Pelo relógio, você descobriria em qual delas ele precisou explicar alguma coisa pra alguém?|Manter apenas as barras.
+>Resposta|faixa|A avó virou a folha|fala|Dedé
+p@c Quando a avó dobrou pro outro lado, ele precisou descobrir onde ela se perdeu e achar um jeito de explicar melhor. O relógio ajuda a decidir quando parar. Pra saber o que ele teve a oportunidade de praticar, eu preciso olhar o que aconteceu ali.|Repetir a dobra e o gesto. A avó acerta sem o neto fazer por ela.
+>Aplicação|tela|De que ajuda ele precisou?|casa|Helena
+e@m Reparou no que o Júlio fez? Ele segurou o celular. Quem teve que pensar num jeito de explicar a dobra foi o Dedé. Às vezes, com uma ajuda tão pequena a gente dá ao filho uma chance de resolver alguma coisa por conta própria.|Rever o apoio de Júlio e depois as mãos de Dedé na dobra. O aparelho permanece com o adulto.
+w@m E se ele largou a mochila no canto e já pediu o celular? Antes de decidir, eu quero saber como foi o dia dele. Pode ser só vontade de ver um vídeo. Pode ter acontecido alguma coisa. A gente ainda vai voltar a essa mochila.|Helena olha para a câmera. Na lateral, uma mochila fechada no chão. Dar espaço depois do convite, sem sugerir uma resposta.
+?5@m Na sua casa, o que seu filho costuma fazer na tela? E nessa hora, o que você faz?|Helena aguarda. Nenhum exemplo durante a pausa.
+>Aplicação|faixa|Uma cena da sua casa|livro|Helena
+i@m Na prática Minha tarde em casa, escolha uma cena e o que mais te preocupa. Se estiver em dúvida, abra as cinco perguntas. Na página três da apostila, guarde como costuma ser aí na sua casa e o que você gostaria de mudar. Vale só pensar.|Apoio 3. Exibir uma prévia da prática, destacar o botão das cinco perguntas e só depois a página 3 com dois espaços. Não preencher pelo responsável.
+w@m Por exemplo, “Eu só chego perto pra mandar desligar. Queria saber o que ele vê de tão engraçado”. Se esse for o seu caso, guarda essa ideia.|Retomar a risada da abertura. Guardar o passeio resolvido para a aula 8.
+>Fechamento|faixa|Uma pergunta pra levar|fala|Helena
+e@m Ao longo do curso eu vou te mostrar como aproveitar um vídeo que seu filho adora, uma partida e até um desenho que ele inventou. Você vai aprender a perceber quando ele tá comparando, planejando ou tentando de outro jeito. E como dar uma força sem resolver tudo por ele.|Helena fecha em quadro. Três imagens discretas, vídeo, controle, lápis.
+w@m E como é que a gente percebe isso no dia a dia? Na próxima aula eu vou começar com uma mochila e uma toalha molhada.|Deixar só a mochila fechada.
+# O que é que ele precisa pensar?|Reconhecer memória de trabalho, controle inibitório e flexibilidade nas decisões do cotidiano, sem atribuir rótulos à criança.|Uma pista de cada vez|Experimente diferentes ajudas. Compare o que a criança ainda precisa decidir depois de cada uma.
+## A mochila da piscina|Perceber quando é preciso manter duas informações na cabeça ao mesmo tempo.|sala|mochila
+>Situação|tela|Antes de sair|mochila|Debinha
+w@m Sabe quando a gente fala “Eu acabei de te pedir isso, filho”? Vamos dar uma olhada no que cabe nesse intervalo entre pedir e ele conseguir fazer.|Helena posiciona dois cartões virados para baixo.
+j@p Filha, põe a toalha e os chinelos na mochila, por favor.|Júlio entrega a mochila aberta. Piscina combinada para a tarde.
+b@p Pai, a minha toalha tá molhada!|Debinha toca a toalha listrada no varal.
+j@p Tem uma seca na gaveta de baixo.|Júlio indica o móvel sem abrir.
+i@c Ela vai até a gaveta, procura a toalha, encontra uma bem grande, dobra pra caber e fecha a mochila.|Só uma toalha seca entra. Os chinelos ficam fora do quadro.
+?4@c Você lembra o que ainda falta pôr lá dentro?|Mochila fechada, sem pistas.
+>Resposta|faixa|Faltaram os chinelos|meias|Helena
+p@m Os chinelos! Se você se distraiu com a história da toalha, olha quanta coisa aconteceu entre o pedido e a hora de fechar a mochila. Pra lembrar dos chinelos enquanto resolve o problema da toalha, a Debinha usa a memória de trabalho.|Virar cartões na ordem do pedido.
+w@m Se a gente tá com pressa, eu falo logo “Pega os chinelos, filha”. Agora imagina que hoje dá pra esperar um pouquinho.|Helena reconhece a pressa. Voltar à mochila, sem antecipar a ajuda.
+j@p Filha, eram duas coisas. A toalha já foi. Lembra da outra?|Júlio aponta só para a mochila. Aguarda uma tentativa.
+b@p Não sei, pai. O que era mesmo?|Debinha olha para a mochila e depois para o pai.
+j@p E quando você sai da água, o que você põe no pé?|Júlio espera. Não revelar a resposta ainda.
+b@p Ah! Eu ia levar os chinelos!|Mostrar os chinelos junto à porta e a menina guardando o par na mochila.
+p@m Se a primeira pista não ajudou, dá pra dar outra. E se ela continuar sem lembrar, a gente mostra. O que eu quero evitar é ficar repetindo “Pensa, filha, pensa” quando ela já pensou e ainda precisa de mim.|Helena reforça a possibilidade de mostrar. Manter a mochila pronta para a próxima parte.
+## Esperar a vez e mudar o plano|Distinguir segurar uma reação de buscar outra saída quando a situação muda.|sala|celular
+>Situação|tela|Pai, já sei!|fala|Debinha
+i@c Os chinelos já estão na mochila. O Júlio tá no telefone com a avó, e a Debinha quer contar que aprendeu a mergulhar.|Pai em chamada. Menina se aproxima contente.
+b@p Pai, pai! Eu aprendi a...|Ela interrompe a frase, percebe que o pai escuta.
+j@p Só um pouquinho, filha. A vó tá terminando de contar uma coisa.|Ele oferece a mão e encerra a conversa.
+i@c O Júlio põe a mão no ombro dela. Assim que a avó termina, ele volta pra ouvir a novidade.|Aguardar a avó em silêncio. Júlio dá atenção à filha antes de sair.
+j@p Pronto, filha. O que você ia me contar?|Júlio se vira para a filha.
+b@p Eu já consigo mergulhar sem tampar o nariz!|Debinha demonstra o gesto da novidade.
+c@m Ela teve que segurar a vontade de falar por um instante. A gente chama esse freio de controle inibitório. E olha como o pai ajudou. Ele mostrou que tinha ouvido e depois deu a vez pra ela.|Helena retoma a espera e o retorno do pai em dois gestos.
+>Impasse|faixa|E agora, choveu|chuva|Debinha
+i@c Quando eles vão sair, cai uma chuva daquelas. A piscina do prédio fecha. Agora é outro problema.|Janela com chuva. Mochila pronta junto à porta.
+?4@c O que muda pra Debinha quando ela descobre que hoje não vai ter piscina?|Sem mostrar uma nova brincadeira.
+>Resposta|faixa|Um plano pra sala|casa|Debinha
+b@p Ah, pai… Eu queria tanto ir!|Júlio senta ao lado e ouve. Deixar passar um tempo.
+j@p Eu também. Quer que eu fique aqui com você um pouco?|Pai permanece ao lado. Corte curto para mais tarde.
+b@p E se a gente fizer uma cabana com as toalhas?|Ela olha para duas cadeiras.
+w@m Demorou um pouco. Ela ficou chateada e depois encontrou outro jeito de aproveitar a tarde. Mudar o plano quando alguma coisa muda é um exemplo de flexibilidade cognitiva. Ela pode precisar de ajuda pra isso também.|Mostrar a toalha seca sobre duas cadeiras. A molhada continua no varal.
+## Quanto da solução ficou com ele?|Experimentar uma ajuda que devolve a próxima decisão e reconhecer o mesmo esforço na escola.|sala|caderno
+>Explicação|tela|Na hora da tarefa|livro|Helena
+e@m Lembrar do pedido, segurar uma vontade e mudar de plano. Essas três habilidades fazem parte das funções executivas. São alguns dos recursos que a gente usa pra conseguir fazer o que tinha em mente, mesmo quando aparece uma distração.|Recuperar mochila, ligação e chuva nessa ordem. Mostrar o termo só depois dos exemplos.
+i@m E tem uma dúvida que pode aparecer na hora da tarefa. “Ué, na escola é pra guardar o celular e agora tem pesquisa pra fazer em casa?” Imagina que a professora pediu pra escolher um bicho e escrever uma frase sobre onde ele vive.|Helena mostra o enunciado num caderno. Uma única linha para a frase. Não mostrar marcas, escola ou dados de aluno.
+w@m O celular pode ficar guardado na aula e ajudar a consultar uma fonte aqui em casa. O que a professora pediu foi a frase. Se o livro já traz a informação, ele serve também.|Caderno no centro. Um livro de um lado e o celular de um adulto do outro. Destacar uma fonte por vez.
+i@m Seu filho escolheu o tubarão. Vocês abrem um vídeo. Aparece aquela boca enorme e agora ele quer saber quantos dentes tem.|Dois quadros sucessivos. O dedo escolhe o tubarão e o plano se aproxima dos dentes. Conservar a pergunta do caderno.
+?5@m Como você ajudaria ele a lembrar o que foi procurar, sem fazer a pesquisa por ele?|Congelar antes de realçar a tarefa.
+>Aplicação|faixa|Voltar ao pedido|busca|Helena
+i@m Eu diria “Nossa, também quero saber dos dentes. Vamos anotar pra depois? O que mesmo você ia procurar?” Se ele não lembrar, a gente relê a tarefa. Eu deixaria o caderno aberto ali do lado.|No caderno, um pequeno lembrete sobre os dentes ao lado da tarefa. Dedo volta à pergunta sem revelar o habitat.
+w@m Lembra dos chinelos? Aqui também ele precisa guardar uma coisa na cabeça enquanto faz outra. A pergunta no caderno dá uma ajuda pra memória de trabalho. Achou onde o tubarão vive? Dá pra fechar o vídeo e deixar que ele escreva do jeito dele.|Fechar o vídeo, pousar o celular e voltar ao espaço da frase. Deixar a resposta com a criança.
+w@m Na prática Uma pista de cada vez, compare o que sobra pro filho resolver depois de cada ajuda. Na página quatro da apostila tem os três exemplos pra você reconhecer essas habilidades sem ter de decorar os nomes.|Apoio 4. Mostrar três pequenas ações, com suas legendas.
+>Fechamento|faixa|Olhe para a tentativa|fala|Helena
+c@m Na próxima pesquisa, espera um pouquinho antes de apontar a pergunta. Ele voltou sozinho ao caderno? Então, dessa vez você já pode ajudar um pouco menos. Se ainda se perdeu, vocês leem juntos. É assim que ele ganha outras chances de praticar.|Em três tempos, adulto aponta o pedido, outra tarefa em outro dia, a criança volta ao pedido. Não sugerir que o progresso é automático.
+e@m E será que dá pra perceber essas tentativas quando seu filho tá se divertindo na tela? Vamos olhar pra três cenas quase iguais por fora.|Mostrar uma tela de costas.
+# Assistir, jogar ou criar?|Descobrir o que a criança decide, que ajuda recebe e como escolher uma atividade para o que ela quer fazer.|Quem decidiu?|Experimente as duas pistas. Depois escolha uma cena e compare o que você viu com o que ainda está tentando descobrir.
+## A mesma curva|Comparar observar uma decisão e escolher a própria jogada.|sala|controle
+>Situação|tela|Na última curva|volta|Dedé
+e@m Se você passar pela sala e vir esse carro amarelo chegando na curva, dá pra saber o que o Dedé tá fazendo? Escuta só.|Mostrar apenas a tela. Amarelo perto da curva e vermelho na frente.
+d@p Freia, freia! Ih, passou direto de novo.|Amarelo sai na curva. Abrir o quadro e revelar a barra de um vídeo.
+i@c O Dedé tá assistindo a uma corrida gravada. Ele viu que o carro tava chegando rápido demais e antecipou o que ia acontecer. Quem estava dirigindo na gravação fez outra escolha.|Repetir o instante anterior à curva na barra do vídeo.
+>Impasse|faixa|Dessa vez ele dirige|jogar|Dedé
+i@c Acabou o vídeo. Agora ele abriu o jogo e escolheu a mesma pista. Dessa vez é o Dedé que tá dirigindo o carro amarelo.|Fechar o vídeo e só depois mostrar o controle na mão. Mesma curva e orientação.
+j@p E você, filho? Faz essa curva como?|Júlio se senta ao lado. Dedé já está com o controle.
+d@p Vou tentar por dentro, pai. Olha só.|Dedé olha para a curva e mantém o dedo no botão. Não revelar o desfecho antes da pausa.
+i@x O vermelho tá passando. Dá vontade de acelerar pra alcançar. Só que a curva tá bem ali.|Congelar os dois carros antes da curva.
+?4@x Se o controle estivesse na sua mão, o que você faria?|Nenhum caminho realçado.
+>Resposta|faixa|Hora de frear|jogar|Dedé
+p@c O Dedé tirou o dedo do acelerador. Perdeu um pouquinho de velocidade e conseguiu fazer a curva. Lembra daquele freio que ajuda a segurar uma vontade? Aqui ele segurou a de sair acelerando.|Dedo relaxa antes da curva. Mostrar a trajetória inteira.
+w@m Assistindo, ele podia gritar “freia” que o carro ia continuar do mesmo jeito. Jogando, bastou tirar o dedo do botão e a velocidade mudou. Na primeira cena ele previu. Na segunda, ele decidiu e viu o resultado.|Comparar antecipar e agir, sem pódio.
+## O desenho da pista|Distinguir seguir um modelo de fazer uma escolha própria e aplicar a comparação a um tema de interesse.|sala|desenho
+>Situação|tela|Quem escolheu a curva?|desenho|Debinha
+e@c Agora, em outra tarde, é a Debinha que tá desenhando uma pista na tela. Olha só o capricho. A curva ficou igualzinha à do desenho que ela tá seguindo.|Modelo visível à esquerda. Cópia fiel à direita.
+b@p Pai, consegui fazer igual!|Ela mostra as duas janelas.
+j@p Ficou mesmo! E essa outra aí do lado?|Pai olha para um segundo desenho da filha.
+b@p É que eu queria fazer uma que passasse dentro da montanha.|Montanha interrompe o traçado da segunda pista.
+i@x Nos dois desenhos ela precisou controlar o traço. Em um, tinha uma decisão a mais pra tomar.|Mostrar os desenhos lado a lado.
+?4@x Em qual deles ela teve que inventar por onde a pista ia passar?|Não completar o traçado.
+>Resposta|faixa|Por dentro da montanha|mapa|Helena
+p@m No da montanha. Foi ela que teve essa ideia. E agora tem um problema interessante pra resolver. Como mostrar que a estrada continua lá dentro, mesmo quando a gente não consegue ver?|Retomar a montanha. Deixar a solução com Debinha.
+b@p Vou fazer um pedacinho saindo do outro lado!|A menina desenha a saída alinhada à entrada.
+c@m Viu como uma curva rendeu três situações diferentes? No vídeo, o Dedé previu o que ia acontecer. Jogando, ele decidiu quando tirar o dedo do botão. E a Debinha, quando foi criar, inventou um caminho por dentro da montanha. Ela aprendeu a fazer o traço copiando e usou isso numa ideia dela.|Fechar a comparação com três miniaturas da mesma curva. Vídeo, controle e desenho. Destacar uma por vez com as palavras prever, decidir e inventar. Sem hierarquia.
+## Que pensamento apareceu?|Aprender a descrever uma ação observável e identificar quando deixar o lazer em paz.|sala|caderno
+>Explicação|tela|Só de olhar, dá pra saber?|busca|Helena
+e@m Agora vem uma pergunta que eu faria antes de escolher uma atividade. Pra que eu quero usar essa tela hoje? Mesmo quando você sabe que seu filho tá assistindo, ainda falta descobrir uma coisa.|Reaproveitar a mesma imagem do violão em duas miniaturas idênticas. Sem novo aplicativo ou rótulo de qualidade.
+w@m A UNESCO recomenda começar pelo que a pessoa precisa aprender na hora de escolher uma tecnologia pra educação. E em casa? Olha como faz diferença saber o que seu filho quer.|Helena à câmera. Crédito discreto ao relatório de 2023. Manter a mesma imagem do violão para a próxima pergunta.
+t@m Imagina um adolescente com um violão no colo. Ele volta no mesmo pedacinho de um vídeo pela terceira vez.|Uma cena apenas. Imagem do violão sem áudio. Não mostrar a mão corrigida antes da pergunta.
+?5@m O que você olharia pra saber se ele tá tentando aprender a tocar essa parte?|Helena espera. Preservar a posição da mão sobre o instrumento.
+>Aplicação|faixa|O que ele tentou?|fala|Helena
+i@m Eu olharia pra mão dele. Mudou um dedo de lugar, tocou de novo e ouviu se o som ficou mais parecido? Aí dá pra ver uma tentativa de aprender. E se ele voltou três vezes só porque adorou o refrão? Também descobri alguma coisa sobre ele.|Mostrar o dedo mudar de posição somente depois da espera. Sem trecho musical.
+w@m Experimente a prática Quem decidiu? Abra as duas pistas. Nas duas você vai encaixar um pedaço da estrada. Numa, a peça vem marcada. Na outra, a chegada muda de lugar e a marca some. Em qual delas você teve que planejar o caminho?|Mostrar o botão Experimentar as duas pistas, o carro amarelo, a bandeira e o espaço vazio. Não encaixar a peça nem mostrar a segunda solução.
+i@m Se eu tô aprendendo a usar os botões, a marca pode ajudar. Se eu já sei usar e quero descobrir o caminho, eu prefiro tentar sem a marca. Quando você vir a palavra “educativo”, vale conferir isso. O que a atividade deixa pro meu filho pensar?|Helena em quadro. Retomar o espaço da peça, sem classificar as experiências por pontos ou por nível.
+p@m Na página cinco, complete “Eu vi meu filho...” Vale um detalhe como “mudou um dedo de lugar e tocou de novo”. Isso dá bem mais assunto do que dizer que ele passou dez minutos num vídeo.|Apoio 5. Mostrar a ficha com a observação. Sem executar música.
+>Fechamento|faixa|Dá pra só curtir?|coracao|Helena
+p@m E se ele só quis rir do gato? Pode rir junto. Todo mundo precisa de um tempo pra descansar. Daqui pra frente, vamos entrar em cada um desses usos. Pra começar, o que dá pra fazer quando ele quer te mostrar um vídeo e você entende bem pouco do assunto?|Retomar o gato. Fechar em Helena.

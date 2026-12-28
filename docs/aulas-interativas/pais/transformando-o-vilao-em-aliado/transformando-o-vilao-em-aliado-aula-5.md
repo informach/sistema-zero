@@ -1,16 +1,23 @@
-# Aula 5. Será que meu filho consegue?
+# Aula 5. Como acompanhar sem pegar o controle?
 
-**Objetivo:** Responder às dúvidas sobre foco e dificuldade, ver como a criação ajuda na escola e ligar tudo ao desejo de que os filhos sejam felizes.
+Acompanhar uma tentativa, acolher a frustração e proteger o filho dentro e fora da partida.
 
-**Ideia central:** O foco na tela eles já têm. Com apoio no início e exigência crescente, a criança amplia o repertório que vai usar na escola e na vida.
+[Percorrer as cenas](producao-flat2d/ensaio.html#5)
 
-| Parte | O que a explicação desenvolve |
-| --- | --- |
-| 1. "Será que ele vai ter foco?" | Responder à dúvida sobre o foco com o relato de pais: já que vai focar, que foque aprendendo. |
-| 2. "Será que não vai ser difícil?" | Responder à dúvida sobre a dificuldade com a história da Isabela e os níveis de suporte. |
-| 3. Também ajuda na escola | Mostrar como a criação dá sentido ao que a escola ensina: matemática, português, ciências, artes e planejamento. |
-| 4. O que a gente mais deseja: que eles sejam felizes | Retomar a reflexão da primeira aula: a felicidade que desejamos passa pela autonomia e pelas habilidades que a vida adulta exige. |
+| Parte | O que você vai experimentar |
+|---|---|
+| 1. Antes de entrar na partida | Verificar se o jogo é adequado e combinar um ponto de parada realista. |
+| 2. O que mudou de uma tentativa pra outra? | Reconhecer uma mudança de estratégia e regular a ajuda quando a criança se frustra. |
+| 3. Quando o jogo vira assunto | Abrir espaço para um relato espontâneo e agir diante de um contato estranho. |
 
-**Formato:** vídeos com a Helena, com imagens de apoio e depoimentos de famílias inseridos na edição. Sem quiz nem tarefa.
+Apostila para baixar na aula 1. Pág. 8 • Uma rodada do lado dele • Pág. 9 • Antes de liberar um jogo
 
-**Conclusão:** assistir aos vídeos desta aula e usar a navegação do curso.
+### Uma rodada do seu lado
+
+Compare as duas tentativas na curva. Depois teste a sua. Veja também a mochila, o horário de saída e o pedido de contato.
+
+Confira idade, contato e compras. Combinem a saída antes da partida. Depois, se ele quiser, ouça o que tentou.
+
+[Experimentar a prática](index.html#5) · [Roteiro](transformando-o-vilao-em-aliado-aula-5.roteiro.md) · [Apostila](apostila.pdf)
+
+Para concluir, assista aos vídeos. A prática é opcional.

@@ -1,0 +1,546 @@
+{
+  "versao": 1,
+  "cenario": "aliado-estudio",
+  "esperaViva": true,
+  "atores": [
+    {
+      "id": "helena",
+      "x": 501,
+      "y": 68,
+      "escala": 2.29,
+      "ate": {
+        "fala": "Se o Dedé quiser experimentar a pista hoje, em que momento dessa meia hora a gente pode abrir espaço pra isso?",
+        "offset": -0.18,
+        "fim": false
+      },
+      "retornos": [
+        {
+          "x": 501,
+          "y": 68,
+          "escala": 2.29,
+          "de": {
+            "fala": "E se ele preferir",
+            "offset": -0.31,
+            "fim": false
+          },
+          "ate": {
+            "fala": "Agora, e se aí na sua casa ninguém der a mínima pra corrida de carro? Na próxima aula eu vou te contar como essa ideia nasceu lá em casa e como encontrar um começo que faça sentido aí na sua.",
+            "offset": 1.14,
+            "fim": true
+          }
+        }
+      ]
+    },
+    {
+      "id": "zappy",
+      "x": 1382,
+      "y": 198,
+      "escala": 1.22,
+      "de": {
+        "fala": "Mas aí ele vai jogar e fazer um jogo? Vai dar tempo?",
+        "offset": -0.88,
+        "fim": false
+      },
+      "ate": {
+        "fala": "Se eu puser tudo isso em cima do que ele já fazia, você tem razão. Lembra do nosso exemplo de meia hora?",
+        "offset": -0.13,
+        "fim": false
+      },
+      "retornos": []
+    },
+    {
+      "id": "dede-inventor",
+      "x": 1365,
+      "y": 135,
+      "escala": 2.03,
+      "de": {
+        "fala": "Se o Dedé quiser experimentar a pista hoje, em que momento dessa meia hora a gente pode abrir espaço pra isso?",
+        "offset": -0.16,
+        "fim": false
+      },
+      "ate": {
+        "fala": "E se ele preferir",
+        "offset": -0.41,
+        "fim": false
+      },
+      "retornos": []
+    }
+  ],
+  "pecas": [
+    {
+      "id": "duracao-30",
+      "arte": "aliado-duracao-30",
+      "x": 0,
+      "y": 0,
+      "escala": 1,
+      "de": {
+        "fala": "Lembra do nosso",
+        "offset": -0.1,
+        "fim": false
+      },
+      "ate": {
+        "fala": "Se o Dedé quiser experimentar a pista hoje, em que momento dessa meia hora a gente pode abrir espaço pra isso?",
+        "offset": -0.12,
+        "fim": false
+      },
+      "frente": true,
+      "entrada": "fixa",
+      "seca": true,
+      "fundoIntegral": true
+    },
+    {
+      "id": "trinta",
+      "arte": "aliado-trinta",
+      "x": 258,
+      "y": 461,
+      "escala": 1,
+      "de": {
+        "fala": "Lembra do nosso",
+        "offset": -0.1,
+        "fim": false
+      },
+      "ate": {
+        "fala": "Se o Dedé quiser experimentar a pista hoje, em que momento dessa meia hora a gente pode abrir espaço pra isso?",
+        "offset": -0.12,
+        "fim": false
+      },
+      "frente": true,
+      "entrada": "fixa",
+      "seca": true
+    },
+    {
+      "id": "sala",
+      "arte": "aliado-sala",
+      "x": 0,
+      "y": 0,
+      "escala": 1,
+      "de": {
+        "fala": "Se o Dedé quiser experimentar a pista hoje, em que momento dessa meia hora a gente pode abrir espaço pra isso?",
+        "offset": -0.12,
+        "fim": false
+      },
+      "ate": {
+        "fala": "em que momento",
+        "offset": -0.08,
+        "fim": false
+      },
+      "frente": false,
+      "entrada": "fixa",
+      "seca": true,
+      "fundoIntegral": true
+    },
+    {
+      "id": "mapinha-pronto",
+      "arte": "aliado-mapinha-pronto",
+      "x": 0,
+      "y": 0,
+      "escala": 1,
+      "de": {
+        "fala": "Se o Dedé quiser experimentar a pista hoje, em que momento dessa meia hora a gente pode abrir espaço pra isso?",
+        "offset": -0.12,
+        "fim": false
+      },
+      "ate": {
+        "fala": "em que momento",
+        "offset": -0.08,
+        "fim": false
+      },
+      "frente": true,
+      "entrada": "fixa",
+      "seca": true,
+      "fundoIntegral": true
+    },
+    {
+      "id": "fazer-hoje",
+      "arte": "aliado-fazer-hoje",
+      "x": 110,
+      "y": 228,
+      "escala": 1,
+      "de": {
+        "fala": "Se o Dedé quiser experimentar a pista hoje, em que momento dessa meia hora a gente pode abrir espaço pra isso?",
+        "offset": -0.12,
+        "fim": false
+      },
+      "ate": {
+        "fala": "em que momento",
+        "offset": -0.08,
+        "fim": false
+      },
+      "frente": true,
+      "entrada": "fixa",
+      "seca": true
+    },
+    {
+      "id": "duracao-30-r",
+      "arte": "aliado-duracao-30",
+      "x": 0,
+      "y": 0,
+      "escala": 1,
+      "de": {
+        "fala": "em que momento",
+        "offset": -0.08,
+        "fim": false
+      },
+      "ate": {
+        "fala": "E se ele preferir",
+        "offset": -0.13,
+        "fim": false
+      },
+      "frente": true,
+      "entrada": "fixa",
+      "seca": true,
+      "fundoIntegral": true
+    },
+    {
+      "id": "trinta-r",
+      "arte": "aliado-trinta",
+      "x": 258,
+      "y": 461,
+      "escala": 1,
+      "de": {
+        "fala": "em que momento",
+        "offset": -0.08,
+        "fim": false
+      },
+      "ate": {
+        "fala": "jogar vinte minutos",
+        "offset": 0.22,
+        "fim": false
+      },
+      "frente": true,
+      "entrada": "fixa",
+      "seca": true
+    },
+    {
+      "id": "um-tempo",
+      "arte": "aliado-um-tempo",
+      "x": 613,
+      "y": 776,
+      "escala": 1,
+      "de": {
+        "fala": "em que momento",
+        "offset": -0.08,
+        "fim": false
+      },
+      "ate": {
+        "fala": "Ele pode, por exemplo, jogar vinte minutos e usar os últimos dez pra testar a pista. E se ele preferir só jogar hoje? Pode combinar outro dia. Dá até pra começar com o desenho no papel e guardar pra continuar depois.",
+        "offset": 0.45,
+        "fim": false
+      },
+      "frente": true,
+      "entrada": "fixa",
+      "seca": true
+    },
+    {
+      "id": "vinte",
+      "arte": "aliado-vinte",
+      "x": 258,
+      "y": 461,
+      "escala": 1,
+      "de": {
+        "fala": "jogar vinte minutos",
+        "offset": 0.22,
+        "fim": false
+      },
+      "ate": {
+        "fala": "E se ele preferir",
+        "offset": -0.13,
+        "fim": false
+      },
+      "frente": true,
+      "entrada": "fixa",
+      "seca": true
+    },
+    {
+      "id": "dez",
+      "arte": "aliado-dez",
+      "x": 1194,
+      "y": 461,
+      "escala": 1,
+      "de": {
+        "fala": "os últimos dez",
+        "offset": 0.13,
+        "fim": false
+      },
+      "ate": {
+        "fala": "E se ele preferir",
+        "offset": -0.13,
+        "fim": false
+      },
+      "frente": true,
+      "entrada": "fixa",
+      "seca": true
+    },
+    {
+      "id": "hoje-ou-amanha",
+      "arte": "aliado-hoje-ou-amanha",
+      "x": 863,
+      "y": 196,
+      "escala": 1,
+      "de": {
+        "fala": "E se ele preferir",
+        "offset": 0.05,
+        "fim": false
+      },
+      "ate": {
+        "fala": "Dá até pra",
+        "offset": 0.08,
+        "fim": false
+      },
+      "frente": false,
+      "entrada": "crescer",
+      "seca": true
+    },
+    {
+      "id": "documento",
+      "arte": "aliado-documento",
+      "x": 863,
+      "y": 196,
+      "escala": 1,
+      "de": {
+        "fala": "Dá até pra",
+        "offset": 0.08,
+        "fim": false
+      },
+      "ate": {
+        "fala": "E se você ficou pensando no que dizer enquanto seu filho joga, abra Como eu posso participar? na prática desta aula. Tem exemplos pra antes, durante e depois da partida.",
+        "offset": -0.14,
+        "fim": false
+      },
+      "frente": false,
+      "entrada": "fixa",
+      "seca": true
+    },
+    {
+      "id": "consultar",
+      "arte": "aliado-consultar",
+      "x": 863,
+      "y": 196,
+      "escala": 1,
+      "de": {
+        "fala": "E se você ficou pensando no que dizer enquanto seu filho joga, abra Como eu posso participar? na prática desta aula. Tem exemplos pra antes, durante e depois da partida.",
+        "offset": -0.09,
+        "fim": false
+      },
+      "ate": {
+        "fala": "Como eu posso participar",
+        "offset": 0.43,
+        "fim": true
+      },
+      "frente": false,
+      "entrada": "fixa",
+      "seca": true
+    },
+    {
+      "id": "exemplo-jogar",
+      "arte": "aliado-exemplo-jogar",
+      "x": 863,
+      "y": 196,
+      "escala": 1,
+      "de": {
+        "fala": "Como eu posso participar",
+        "offset": 0.43,
+        "fim": true
+      },
+      "ate": {
+        "fala": "Tem exemplos pra",
+        "offset": 0.26,
+        "fim": false
+      },
+      "frente": false,
+      "entrada": "fixa",
+      "seca": true
+    },
+    {
+      "id": "conversa-tempo",
+      "arte": "aliado-conversa-tempo",
+      "x": 863,
+      "y": 196,
+      "escala": 1,
+      "de": {
+        "fala": "Tem exemplos pra",
+        "offset": 0.26,
+        "fim": false
+      },
+      "ate": {
+        "fala": "Agora, e se aí na sua casa ninguém der a mínima pra corrida de carro? Na próxima aula eu vou te contar como essa ideia nasceu lá em casa e como encontrar um começo que faça sentido aí na sua.",
+        "offset": -0.19,
+        "fim": false
+      },
+      "frente": false,
+      "entrada": "fixa",
+      "seca": true
+    },
+    {
+      "id": "inicio-em-casa",
+      "arte": "aliado-inicio-em-casa",
+      "x": 863,
+      "y": 196,
+      "escala": 1,
+      "de": {
+        "fala": "Agora, e se aí na sua casa ninguém der a mínima pra corrida de carro? Na próxima aula eu vou te contar como essa ideia nasceu lá em casa e como encontrar um começo que faça sentido aí na sua.",
+        "offset": -0.08,
+        "fim": false
+      },
+      "ate": {
+        "fala": "ninguém der a mínima",
+        "offset": 1.55,
+        "fim": false
+      },
+      "frente": false,
+      "entrada": "crescer",
+      "seca": true
+    },
+    {
+      "id": "pista-cap4",
+      "arte": "aliado-pista-cap4",
+      "x": 0,
+      "y": 0,
+      "escala": 1,
+      "ate": {
+        "fala": "Mas aí ele vai jogar e fazer um jogo? Vai dar tempo?",
+        "offset": -0.06,
+        "fim": false
+      },
+      "frente": true,
+      "entrada": "fixa",
+      "seca": true,
+      "fundoIntegral": true
+    }
+  ],
+  "camera": [
+    {
+      "alvo": "helena",
+      "zoom": 1.59,
+      "centroX": 607,
+      "centroY": 364,
+      "entradaS": 0,
+      "saidaS": 0,
+      "plano": "medio-da-professora",
+      "de": {
+        "fala": "Se eu puser tudo isso em cima do que ele já fazia, você tem razão. Lembra do nosso exemplo de meia hora?",
+        "offset": 0.17,
+        "fim": false
+      },
+      "ate": {
+        "fala": "Lembra do nosso",
+        "offset": -0.19,
+        "fim": false
+      }
+    },
+    {
+      "alvo": "helena",
+      "zoom": 1.59,
+      "centroX": 607,
+      "centroY": 364,
+      "entradaS": 0,
+      "saidaS": 0,
+      "plano": "medio-da-professora",
+      "de": {
+        "fala": "ninguém der a mínima",
+        "offset": 1.69,
+        "fim": false
+      },
+      "ate": {
+        "fala": "Agora, e se aí na sua casa ninguém der a mínima pra corrida de carro? Na próxima aula eu vou te contar como essa ideia nasceu lá em casa e como encontrar um começo que faça sentido aí na sua.",
+        "offset": 0.98,
+        "fim": true
+      }
+    }
+  ],
+  "gestos": [
+    {
+      "ator": "helena",
+      "em": {
+        "fala": "Mas aí ele vai jogar e fazer um jogo? Vai dar tempo?",
+        "offset": 0.1,
+        "fim": false
+      },
+      "pose": "olhar",
+      "segundos": 3.13,
+      "alvo": "zappy"
+    },
+    {
+      "ator": "helena",
+      "em": {
+        "fala": "Se eu puser tudo isso em cima do que ele já fazia, você tem razão. Lembra do nosso exemplo de meia hora?",
+        "offset": 0.06,
+        "fim": false
+      },
+      "pose": "cara-feliz",
+      "segundos": 1.5
+    },
+    {
+      "ator": "helena",
+      "em": {
+        "fala": "Pode combinar",
+        "offset": 0.07,
+        "fim": false
+      },
+      "pose": "cara-feliz",
+      "segundos": 1.23
+    },
+    {
+      "ator": "helena",
+      "em": "Dá até pra",
+      "pose": "cara-feliz",
+      "segundos": 1.94
+    },
+    {
+      "ator": "helena",
+      "em": "Como eu posso participar",
+      "pose": "cara-curiosa",
+      "segundos": 1.42
+    },
+    {
+      "ator": "helena",
+      "em": {
+        "fala": "Tem exemplos pra",
+        "offset": 0.27,
+        "fim": false
+      },
+      "pose": "mostrar-tres",
+      "segundos": 1.85
+    },
+    {
+      "ator": "helena",
+      "em": {
+        "fala": "Agora, e se aí na sua casa ninguém der a mínima pra corrida de carro? Na próxima aula eu vou te contar como essa ideia nasceu lá em casa e como encontrar um começo que faça sentido aí na sua.",
+        "offset": 0.31,
+        "fim": false
+      },
+      "pose": "cara-curiosa",
+      "segundos": 1.61
+    },
+    {
+      "ator": "helena",
+      "em": "Na próxima aula",
+      "pose": "cara-feliz",
+      "segundos": 2.32
+    },
+    {
+      "ator": "helena",
+      "em": "como encontrar",
+      "pose": "apresentar",
+      "segundos": 1.75
+    }
+  ],
+  "situacoes": [
+    {
+      "acao": "Dividir a meia hora",
+      "ilustracao": "pista-cap4"
+    }
+  ],
+  "dialogos": [
+    {
+      "ator": "zappy",
+      "fala": "Mas aí ele vai jogar e fazer um jogo? Vai dar tempo?",
+      "tomada": "aliado-pista-fala-100-3d0fcca1ef45"
+    }
+  ],
+  "som": {
+    "ambiente": "nenhum",
+    "volume": 0.73,
+    "efeitos": []
+  }
+}

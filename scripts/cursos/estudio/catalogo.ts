@@ -26,7 +26,9 @@ export function catalog(): Entry[] {
       ? 'catalogo-explorador.json'
       : process.env.EDISVG_SOMENTE_FAISCA === '1'
         ? 'catalogo-faisca.json'
-        : 'catalogo.json'
+        : process.env.EDISVG_CURSO_PAIS
+          ? 'catalogo-pais-' + clipId.parse(process.env.EDISVG_CURSO_PAIS) + '.json'
+          : 'catalogo.json'
   for (const raw of JSON.parse(read(join(work, file)))) {
     const [curso, clip] = raw.id.split('/').map((s: string) => clipId.parse(s))
     if (raw.id !== curso + '/' + clip || sha(raw.texto) !== raw.hash)

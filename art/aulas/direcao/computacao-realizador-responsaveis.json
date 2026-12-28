@@ -271,7 +271,18 @@
       "origem": "docs/aulas-interativas/pais/computacao/roteiros/falas.txt",
       "hashFala": "9a26264011f55326ae6c74199e15163d9d04600837d64fdab3e428e8a29ae717",
       "locutor": "helena",
-      "direcao": "Helena em plano médio olhando para quem assiste; ao fundo, o Dedé no notebook, sem nada legível na tela"
+      "direcao": "Helena em plano médio olhando para quem assiste; ao fundo, o Dedé no notebook, sem nada legível na tela",
+      "identificacaoVisual": {
+        "nome": "Helena Oliveira",
+        "formacao": "Educadora e engenheira de software",
+        "arte": "identificacao-pais-helena.svg",
+        "duracaoS": 5,
+        "x": 616,
+        "y": 640,
+        "largura": 1220,
+        "altura": 230,
+        "ancora": "Nesta parte de cada aula, eu falo como mãe."
+      }
     },
     {
       "clipe": "computacao-realizador-responsaveis-a01-p02",

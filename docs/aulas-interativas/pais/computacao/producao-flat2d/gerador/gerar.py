@@ -225,7 +225,9 @@ for a in AULAS:
     else:
         parte1 = '**Parte 1:** o primeiro clipe abaixo, a leitura e a experiência da faixa.'
         parte2 = '**Parte 2, em família:** o segundo clipe, o texto Em família, a situação para discutir e a proposta sem tela.'
-    out = [f"# Aula {n} · {a['nome']}", '', parte1, '', parte2, '',
+    out = [f"# Aula {n} · {a['nome']}", '',
+           *(['Na primeira fala da Helena no trecho exclusivo dos pais, depois dos dois vídeos compartilhados, mostrar a [identificação em duas linhas](../../../../../art/aulas/estudio/identificacao-pais-helena.svg) por cinco segundos. Na primeira linha, “Helena Oliveira”. Na segunda, “Educadora e engenheira de software”. Deixar a faixa das legendas livre e manter a fala original.', ''] if n == 1 else []),
+           parte1, '', parte2, '',
            f"BNCC Computação: {codigos} · Situação para discutir: {k['situacao']} · Sem tela: {a['sem_tela']}", '',
            'Fala e voz: [aulas-familia.elevenlabs.txt](../vozes/aulas-familia.elevenlabs.txt). Acervo, poses e regras de cena: [README](README.md). Por que o curso é assim: [REVIEW](REVIEW.md).', '']
     for c in a['clipes']:

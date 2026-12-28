@@ -1,0 +1,1680 @@
+{
+  "versao": 1,
+  "cenario": "aliado-estudio",
+  "esperaViva": true,
+  "atores": [
+    {
+      "id": "helena",
+      "x": 501,
+      "y": 68,
+      "escala": 2.29,
+      "ate": {
+        "fala": "Pra começar, vê se isso acontece aí na sua casa. O Júlio tá guardando as compras e o Dedé tá no sofá, vendo uns vídeos.",
+        "offset": -0.37,
+        "fim": false
+      },
+      "retornos": [
+        {
+          "x": 501,
+          "y": 68,
+          "escala": 2.29,
+          "de": {
+            "fala": "O Dedé desligou. Amanhã, se o próximo vídeo começar sozinho, é bem capaz de a conversa se repetir. Sabe aquele só mais um? Com o jogo, às vezes é só mais uma partida.",
+            "offset": -0.43,
+            "fim": false
+          },
+          "ate": {
+            "fala": "E nessas horas em que a gente decide que pode usar a tela, como é que a gente escolhe o que vale a pena fazer com ela?",
+            "offset": 1.1,
+            "fim": true
+          }
+        }
+      ]
+    },
+    {
+      "id": "julio",
+      "x": 452,
+      "y": 53,
+      "escala": 2.35,
+      "de": {
+        "fala": "Pra começar, vê se isso acontece aí na sua casa. O Júlio tá guardando as compras e o Dedé tá no sofá, vendo uns vídeos.",
+        "offset": -0.37,
+        "fim": false
+      },
+      "ate": {
+        "fala": "O Dedé desligou. Amanhã, se o próximo vídeo começar sozinho, é bem capaz de a conversa se repetir. Sabe aquele só mais um? Com o jogo, às vezes é só mais uma partida.",
+        "offset": -0.43,
+        "fim": false
+      }
+    },
+    {
+      "id": "dede-inventor",
+      "x": 1339,
+      "y": 207,
+      "escala": 2.1,
+      "de": {
+        "fala": "Pra começar, vê se isso acontece aí na sua casa. O Júlio tá guardando as compras e o Dedé tá no sofá, vendo uns vídeos.",
+        "offset": -0.37,
+        "fim": false
+      },
+      "ate": {
+        "fala": "O Dedé desligou. Amanhã, se o próximo vídeo começar sozinho, é bem capaz de a conversa se repetir. Sabe aquele só mais um? Com o jogo, às vezes é só mais uma partida.",
+        "offset": -0.43,
+        "fim": false
+      }
+    }
+  ],
+  "pecas": [
+    {
+      "id": "sala",
+      "arte": "aliado-sala",
+      "x": 0,
+      "y": 0,
+      "escala": 1,
+      "de": {
+        "fala": "Pra começar, vê se isso acontece aí na sua casa. O Júlio tá guardando as compras e o Dedé tá no sofá, vendo uns vídeos.",
+        "offset": -0.37,
+        "fim": false
+      },
+      "ate": {
+        "fala": "O Dedé desligou. Amanhã, se o próximo vídeo começar sozinho, é bem capaz de a conversa se repetir. Sabe aquele só mais um? Com o jogo, às vezes é só mais uma partida.",
+        "offset": -0.43,
+        "fim": false
+      },
+      "frente": false,
+      "entrada": "fixa",
+      "seca": true,
+      "fundoIntegral": true
+    },
+    {
+      "id": "nome",
+      "arte": "identificacao-pais-helena",
+      "x": 841,
+      "y": 482,
+      "escala": 0.805,
+      "de": 0.16,
+      "ate": 5.16,
+      "frente": true,
+      "entrada": "fixa",
+      "seca": true
+    },
+    {
+      "id": "curso",
+      "arte": "aliado-curso",
+      "x": 866,
+      "y": 364,
+      "escala": 0.96,
+      "de": 5.28,
+      "ate": {
+        "fala": "Pra começar, vê se isso acontece aí na sua casa. O Júlio tá guardando as compras e o Dedé tá no sofá, vendo uns vídeos.",
+        "offset": -2.11,
+        "fim": false
+      },
+      "frente": true,
+      "entrada": "crescer",
+      "seca": true
+    },
+    {
+      "id": "manta",
+      "arte": "aliado-manta",
+      "x": 0,
+      "y": 0,
+      "escala": 1,
+      "de": {
+        "fala": "Pra começar, vê se isso acontece aí na sua casa. O Júlio tá guardando as compras e o Dedé tá no sofá, vendo uns vídeos.",
+        "offset": -0.37,
+        "fim": false
+      },
+      "ate": {
+        "fala": "O Dedé desligou. Amanhã, se o próximo vídeo começar sozinho, é bem capaz de a conversa se repetir. Sabe aquele só mais um? Com o jogo, às vezes é só mais uma partida.",
+        "offset": -0.43,
+        "fim": false
+      },
+      "frente": true,
+      "entrada": "fixa",
+      "seca": true,
+      "fundoIntegral": true
+    },
+    {
+      "id": "compras",
+      "arte": "aliado-compras",
+      "x": 0,
+      "y": 0,
+      "escala": 1,
+      "de": {
+        "fala": "Pra começar, vê se isso acontece aí na sua casa. O Júlio tá guardando as compras e o Dedé tá no sofá, vendo uns vídeos.",
+        "offset": -0.37,
+        "fim": false
+      },
+      "ate": {
+        "fala": "Um tempo depois",
+        "offset": -0.28,
+        "fim": false
+      },
+      "frente": true,
+      "entrada": "fixa",
+      "seca": true,
+      "fundoIntegral": true
+    },
+    {
+      "id": "maos",
+      "arte": "aliado-maos",
+      "x": 0,
+      "y": 0,
+      "escala": 1,
+      "de": {
+        "fala": "Pra começar, vê se isso acontece aí na sua casa. O Júlio tá guardando as compras e o Dedé tá no sofá, vendo uns vídeos.",
+        "offset": -0.37,
+        "fim": false
+      },
+      "ate": {
+        "fala": "Pai, olha onde esse gato foi dormir!",
+        "offset": -0.17,
+        "fim": false
+      },
+      "frente": true,
+      "entrada": "fixa",
+      "seca": true,
+      "fundoIntegral": true
+    },
+    {
+      "id": "mostra",
+      "arte": "aliado-mostra",
+      "x": 0,
+      "y": 0,
+      "escala": 1,
+      "de": {
+        "fala": "Pai, olha onde esse gato foi dormir!",
+        "offset": -0.17,
+        "fim": false
+      },
+      "ate": {
+        "fala": "Um tempo depois",
+        "offset": -0.28,
+        "fim": false
+      },
+      "frente": true,
+      "entrada": "fixa",
+      "seca": true,
+      "fundoIntegral": true
+    },
+    {
+      "id": "revendo",
+      "arte": "aliado-maos",
+      "x": 0,
+      "y": 0,
+      "escala": 1,
+      "de": {
+        "fala": "Um tempo depois",
+        "offset": -0.28,
+        "fim": false
+      },
+      "ate": {
+        "fala": "O Dedé desligou. Amanhã, se o próximo vídeo começar sozinho, é bem capaz de a conversa se repetir. Sabe aquele só mais um? Com o jogo, às vezes é só mais uma partida.",
+        "offset": -0.43,
+        "fim": false
+      },
+      "frente": true,
+      "entrada": "fixa",
+      "seca": true,
+      "fundoIntegral": true
+    },
+    {
+      "id": "fundo-caixa",
+      "arte": "aliado-fundo-video",
+      "x": 0,
+      "y": 0,
+      "escala": 1,
+      "de": {
+        "fala": "Pai, olha onde esse gato foi dormir!",
+        "offset": 1.04,
+        "fim": false
+      },
+      "ate": {
+        "fala": "E a caminha dele ali do lado, ó!",
+        "offset": 1.34,
+        "fim": false
+      },
+      "frente": true,
+      "entrada": "fixa",
+      "seca": true,
+      "fundoIntegral": true
+    },
+    {
+      "id": "video-caixa",
+      "arte": "aliado-video-caixa",
+      "x": 359,
+      "y": 166,
+      "escala": 1,
+      "de": {
+        "fala": "Pai, olha onde esse gato foi dormir!",
+        "offset": 1.04,
+        "fim": false
+      },
+      "ate": {
+        "fala": "E a caminha dele ali do lado, ó!",
+        "offset": 1.34,
+        "fim": false
+      },
+      "frente": true,
+      "entrada": "fixa",
+      "seca": true
+    },
+    {
+      "id": "dedos-caixa",
+      "arte": "aliado-dedos",
+      "x": 0,
+      "y": 0,
+      "escala": 1,
+      "de": {
+        "fala": "Pai, olha onde esse gato foi dormir!",
+        "offset": 1.04,
+        "fim": false
+      },
+      "ate": {
+        "fala": "E a caminha dele ali do lado, ó!",
+        "offset": 1.34,
+        "fim": false
+      },
+      "frente": true,
+      "entrada": "fixa",
+      "seca": true,
+      "fundoIntegral": true
+    },
+    {
+      "id": "sono",
+      "arte": "aliado-sono",
+      "x": 873,
+      "y": 238,
+      "escala": 0.87,
+      "de": {
+        "fala": "Pai, olha onde esse gato foi dormir!",
+        "offset": 1.11,
+        "fim": false
+      },
+      "ate": {
+        "fala": "E a caminha dele ali do lado, ó!",
+        "offset": 1.34,
+        "fim": false
+      },
+      "frente": true,
+      "entrada": "fixa",
+      "seca": true,
+      "mover": [
+        {
+          "em": {
+            "fala": "Pai, olha onde esse gato foi dormir!",
+            "offset": 1.19,
+            "fim": false
+          },
+          "x": 882,
+          "y": 186,
+          "duracao": 1.69,
+          "arco": 0
+        }
+      ]
+    },
+    {
+      "id": "passagem",
+      "arte": "aliado-passagem",
+      "x": 0,
+      "y": 0,
+      "escala": 1,
+      "de": {
+        "fala": "O Júlio volta",
+        "offset": 0.13,
+        "fim": false
+      },
+      "ate": {
+        "fala": "Deu a hora, filho. Bora guardar o celular?",
+        "offset": -0.21,
+        "fim": false
+      },
+      "frente": true,
+      "entrada": "fixa",
+      "seca": true,
+      "fundoIntegral": true
+    },
+    {
+      "id": "relogio",
+      "arte": "aliado-relogio",
+      "x": 800,
+      "y": 183,
+      "escala": 1,
+      "de": {
+        "fala": "O Júlio volta",
+        "offset": 0.13,
+        "fim": false
+      },
+      "ate": {
+        "fala": "Deu a hora, filho. Bora guardar o celular?",
+        "offset": -0.21,
+        "fim": false
+      },
+      "frente": true,
+      "entrada": "fixa",
+      "seca": true
+    },
+    {
+      "id": "ponteiro",
+      "arte": "aliado-ponteiro",
+      "x": 876,
+      "y": 258,
+      "escala": 1,
+      "de": {
+        "fala": "O Júlio volta",
+        "offset": 0.13,
+        "fim": false
+      },
+      "ate": {
+        "fala": "Deu a hora, filho. Bora guardar o celular?",
+        "offset": -0.21,
+        "fim": false
+      },
+      "frente": true,
+      "entrada": "fixa",
+      "seca": true,
+      "giro": [
+        {
+          "de": {
+            "fala": "O Júlio volta pra cozinha. Um tempo depois, vem chamar o filho.",
+            "offset": 0.26,
+            "fim": false
+          },
+          "ate": {
+            "fala": "O Júlio volta pra cozinha. Um tempo depois, vem chamar o filho.",
+            "offset": 3.96,
+            "fim": false
+          },
+          "voltasPorSegundo": 0.24
+        }
+      ]
+    },
+    {
+      "id": "depois",
+      "arte": "aliado-depois",
+      "x": 600,
+      "y": 575,
+      "escala": 1,
+      "de": {
+        "fala": "Um tempo depois",
+        "offset": -0.36,
+        "fim": false
+      },
+      "ate": {
+        "fala": "Deu a hora, filho. Bora guardar o celular?",
+        "offset": -0.21,
+        "fim": false
+      },
+      "frente": true,
+      "entrada": "fixa",
+      "seca": true
+    },
+    {
+      "id": "fundo-bola",
+      "arte": "aliado-fundo-video",
+      "x": 0,
+      "y": 0,
+      "escala": 1,
+      "de": {
+        "fala": "Tá bom. Acabou esse, a gente desliga, hein?",
+        "offset": 1.74,
+        "fim": false
+      },
+      "ate": {
+        "fala": "Acabou o vídeo. E aí, sem o Dedé nem encostar no celular, já começa outro.",
+        "offset": 3.94,
+        "fim": false
+      },
+      "frente": true,
+      "entrada": "fixa",
+      "seca": true,
+      "fundoIntegral": true
+    },
+    {
+      "id": "video-bola",
+      "arte": "aliado-video-bola",
+      "x": 359,
+      "y": 166,
+      "escala": 1,
+      "de": {
+        "fala": "Tá bom. Acabou esse, a gente desliga, hein?",
+        "offset": 1.74,
+        "fim": false
+      },
+      "ate": {
+        "fala": "Acabou o vídeo. E aí, sem o Dedé nem encostar no celular, já começa outro.",
+        "offset": 3.94,
+        "fim": false
+      },
+      "frente": true,
+      "entrada": "fixa",
+      "seca": true
+    },
+    {
+      "id": "dedos-bola",
+      "arte": "aliado-dedos",
+      "x": 0,
+      "y": 0,
+      "escala": 1,
+      "de": {
+        "fala": "Tá bom. Acabou esse, a gente desliga, hein?",
+        "offset": 1.74,
+        "fim": false
+      },
+      "ate": {
+        "fala": "Acabou o vídeo. E aí, sem o Dedé nem encostar no celular, já começa outro.",
+        "offset": 3.94,
+        "fim": false
+      },
+      "frente": true,
+      "entrada": "fixa",
+      "seca": true,
+      "fundoIntegral": true
+    },
+    {
+      "id": "avanco",
+      "arte": "aliado-avanco",
+      "x": 1309,
+      "y": 698,
+      "escala": 1,
+      "de": {
+        "fala": "Tá bom. Acabou esse, a gente desliga, hein?",
+        "offset": 1.74,
+        "fim": false
+      },
+      "ate": {
+        "fala": "Acabou o vídeo. E aí, sem o Dedé nem encostar no celular, já começa outro.",
+        "offset": 3.94,
+        "fim": false
+      },
+      "frente": true,
+      "entrada": "fixa",
+      "seca": true,
+      "mover": [
+        {
+          "em": {
+            "fala": "Tá bom. Acabou esse, a gente desliga, hein?",
+            "offset": 1.85,
+            "fim": false
+          },
+          "x": 1384,
+          "y": 698,
+          "duracao": 1.68,
+          "arco": 0
+        }
+      ]
+    },
+    {
+      "id": "cursor",
+      "arte": "aliado-cursor",
+      "x": 1362,
+      "y": 680,
+      "escala": 1,
+      "de": {
+        "fala": "Tá bom. Acabou esse, a gente desliga, hein?",
+        "offset": 1.74,
+        "fim": false
+      },
+      "ate": {
+        "fala": "Acabou o vídeo. E aí, sem o Dedé nem encostar no celular, já começa outro.",
+        "offset": 3.94,
+        "fim": false
+      },
+      "frente": true,
+      "entrada": "fixa",
+      "seca": true,
+      "mover": [
+        {
+          "em": {
+            "fala": "Tá bom. Acabou esse, a gente desliga, hein?",
+            "offset": 1.85,
+            "fim": false
+          },
+          "x": 1437,
+          "y": 680,
+          "duracao": 1.68,
+          "arco": 0
+        }
+      ]
+    },
+    {
+      "id": "bola",
+      "arte": "aliado-bola",
+      "x": 562,
+      "y": 529,
+      "escala": 1,
+      "de": {
+        "fala": "Tá bom. Acabou esse, a gente desliga, hein?",
+        "offset": 1.74,
+        "fim": false
+      },
+      "ate": {
+        "fala": "Acabou o vídeo. E aí, sem o Dedé nem encostar no celular, já começa outro.",
+        "offset": 3.94,
+        "fim": false
+      },
+      "frente": true,
+      "entrada": "fixa",
+      "seca": true,
+      "mover": [
+        {
+          "em": {
+            "fala": "Tá bom. Acabou esse, a gente desliga, hein?",
+            "offset": 1.87,
+            "fim": false
+          },
+          "x": 715,
+          "y": 526,
+          "duracao": 0.98,
+          "arco": 41
+        }
+      ]
+    },
+    {
+      "id": "fundo-borboleta",
+      "arte": "aliado-fundo-video",
+      "x": 0,
+      "y": 0,
+      "escala": 1,
+      "de": {
+        "fala": "Acabou o vídeo. E aí, sem o Dedé nem encostar no celular, já começa outro.",
+        "offset": 3.94,
+        "fim": false
+      },
+      "ate": {
+        "fala": "Filho, já acabou aquele que você pediu pra terminar.",
+        "offset": 0.03,
+        "fim": false
+      },
+      "frente": true,
+      "entrada": "fixa",
+      "seca": true,
+      "fundoIntegral": true
+    },
+    {
+      "id": "video-borboleta",
+      "arte": "aliado-video-borboleta",
+      "x": 359,
+      "y": 166,
+      "escala": 1,
+      "de": {
+        "fala": "Acabou o vídeo. E aí, sem o Dedé nem encostar no celular, já começa outro.",
+        "offset": 3.94,
+        "fim": false
+      },
+      "ate": {
+        "fala": "Filho, já acabou aquele que você pediu pra terminar.",
+        "offset": 0.03,
+        "fim": false
+      },
+      "frente": true,
+      "entrada": "fixa",
+      "seca": true
+    },
+    {
+      "id": "dedos-borboleta",
+      "arte": "aliado-dedos",
+      "x": 0,
+      "y": 0,
+      "escala": 1,
+      "de": {
+        "fala": "Acabou o vídeo. E aí, sem o Dedé nem encostar no celular, já começa outro.",
+        "offset": 3.94,
+        "fim": false
+      },
+      "ate": {
+        "fala": "Filho, já acabou aquele que você pediu pra terminar.",
+        "offset": 0.03,
+        "fim": false
+      },
+      "frente": true,
+      "entrada": "fixa",
+      "seca": true,
+      "fundoIntegral": true
+    },
+    {
+      "id": "asa",
+      "arte": "aliado-asa",
+      "x": 485,
+      "y": 321,
+      "escala": 1,
+      "de": {
+        "fala": "Acabou o vídeo. E aí, sem o Dedé nem encostar no celular, já começa outro.",
+        "offset": 3.94,
+        "fim": false
+      },
+      "ate": {
+        "fala": "Filho, já acabou aquele que você pediu pra terminar.",
+        "offset": 0.03,
+        "fim": false
+      },
+      "frente": true,
+      "entrada": "fixa",
+      "seca": true,
+      "mover": [
+        {
+          "em": {
+            "fala": "Acabou o vídeo. E aí, sem o Dedé nem encostar no celular, já começa outro.",
+            "offset": 4.21,
+            "fim": false
+          },
+          "x": 639,
+          "y": 223,
+          "duracao": 1.4,
+          "arco": 42
+        }
+      ]
+    },
+    {
+      "id": "outro",
+      "arte": "aliado-outro",
+      "x": 600,
+      "y": 95,
+      "escala": 1,
+      "de": {
+        "fala": "Acabou o vídeo. E aí, sem o Dedé nem encostar no celular, já começa outro.",
+        "offset": 3.96,
+        "fim": false
+      },
+      "ate": {
+        "fala": "Filho, já acabou aquele que você pediu pra terminar.",
+        "offset": 0.03,
+        "fim": false
+      },
+      "frente": true,
+      "entrada": "fixa",
+      "seca": true
+    },
+    {
+      "id": "entrega",
+      "arte": "aliado-entrega",
+      "x": 0,
+      "y": 0,
+      "escala": 1,
+      "de": {
+        "fala": "Pode desligar",
+        "offset": 0.42,
+        "fim": false
+      },
+      "ate": {
+        "fala": "O Dedé desligou. Amanhã, se o próximo vídeo começar sozinho, é bem capaz de a conversa se repetir. Sabe aquele só mais um? Com o jogo, às vezes é só mais uma partida.",
+        "offset": -0.08,
+        "fim": false
+      },
+      "frente": true,
+      "entrada": "fixa",
+      "seca": true,
+      "fundoIntegral": true
+    },
+    {
+      "id": "tela-off",
+      "arte": "aliado-tela-off",
+      "x": 607,
+      "y": 308,
+      "escala": 0.99,
+      "de": {
+        "fala": "Pode desligar",
+        "offset": 0.42,
+        "fim": false
+      },
+      "ate": {
+        "fala": "O Dedé desligou. Amanhã, se o próximo vídeo começar sozinho, é bem capaz de a conversa se repetir. Sabe aquele só mais um? Com o jogo, às vezes é só mais uma partida.",
+        "offset": -0.08,
+        "fim": false
+      },
+      "frente": true,
+      "entrada": "fixa",
+      "seca": true,
+      "mover": [
+        {
+          "em": {
+            "fala": "Pode desligar",
+            "offset": 0.57,
+            "fim": false
+          },
+          "x": 500,
+          "y": 363,
+          "duracao": 1.16,
+          "arco": 0
+        }
+      ]
+    },
+    {
+      "id": "dedo-pai",
+      "arte": "aliado-dedo-pai",
+      "x": 0,
+      "y": 0,
+      "escala": 1,
+      "de": {
+        "fala": "Pode desligar",
+        "offset": 0.42,
+        "fim": false
+      },
+      "ate": {
+        "fala": "O Dedé desligou. Amanhã, se o próximo vídeo começar sozinho, é bem capaz de a conversa se repetir. Sabe aquele só mais um? Com o jogo, às vezes é só mais uma partida.",
+        "offset": -0.08,
+        "fim": false
+      },
+      "frente": true,
+      "entrada": "fixa",
+      "seca": true,
+      "fundoIntegral": true
+    },
+    {
+      "id": "dedo-filho",
+      "arte": "aliado-dedo-filho",
+      "x": 0,
+      "y": 0,
+      "escala": 1,
+      "de": {
+        "fala": "Pode desligar",
+        "offset": 0.42,
+        "fim": false
+      },
+      "ate": {
+        "fala": "Pode desligar",
+        "offset": 1.29,
+        "fim": false
+      },
+      "frente": true,
+      "entrada": "fixa",
+      "seca": true,
+      "fundoIntegral": true
+    },
+    {
+      "id": "amanha",
+      "arte": "aliado-amanha",
+      "x": 863,
+      "y": 196,
+      "escala": 1,
+      "de": {
+        "fala": "Sabe aquele",
+        "offset": -0.09,
+        "fim": false
+      },
+      "ate": {
+        "fala": "Em algumas casas, o difícil é desligar. Em outras, o filho desliga numa boa. Mas, se sobram cinco minutinhos, lá vem o pedido. Posso pegar o celular?",
+        "offset": -2.28,
+        "fim": false
+      },
+      "frente": false,
+      "entrada": "crescer",
+      "seca": true
+    },
+    {
+      "id": "hora",
+      "arte": "aliado-hora",
+      "x": 863,
+      "y": 196,
+      "escala": 1,
+      "de": {
+        "fala": "Em algumas casas, o difícil é desligar. Em outras, o filho desliga numa boa. Mas, se sobram cinco minutinhos, lá vem o pedido. Posso pegar o celular?",
+        "offset": 0.23,
+        "fim": false
+      },
+      "ate": {
+        "fala": "se sobram",
+        "offset": -0.15,
+        "fim": false
+      },
+      "frente": false,
+      "entrada": "crescer",
+      "seca": true
+    },
+    {
+      "id": "pedir",
+      "arte": "aliado-pedir",
+      "x": 863,
+      "y": 196,
+      "escala": 1,
+      "de": {
+        "fala": "se sobram",
+        "offset": -0.15,
+        "fim": false
+      },
+      "ate": {
+        "fala": "E o tempo que ele passa ali às vezes faz falta em outro lugar. Pensa num fim de tarde em que ele queria andar de bicicleta. Foi ficando pra daqui a pouco, pra daqui a pouco… Quando viu, já escureceu.",
+        "offset": 0.1,
+        "fim": false
+      },
+      "frente": false,
+      "entrada": "fixa",
+      "seca": true
+    },
+    {
+      "id": "quintal0",
+      "arte": "aliado-quintal0",
+      "x": 0,
+      "y": 0,
+      "escala": 1,
+      "de": {
+        "fala": "Pensa num fim",
+        "offset": -0.41,
+        "fim": false
+      },
+      "ate": {
+        "fala": "Foi ficando",
+        "offset": 0.11,
+        "fim": false
+      },
+      "frente": true,
+      "entrada": "fixa",
+      "seca": true,
+      "fundoIntegral": true
+    },
+    {
+      "id": "quintal1",
+      "arte": "aliado-quintal1",
+      "x": 0,
+      "y": 0,
+      "escala": 1,
+      "de": {
+        "fala": "Foi ficando",
+        "offset": 0.11,
+        "fim": false
+      },
+      "ate": {
+        "fala": "Quando viu",
+        "offset": 0.23,
+        "fim": false
+      },
+      "frente": true,
+      "entrada": "fixa",
+      "seca": true,
+      "fundoIntegral": true
+    },
+    {
+      "id": "quintal2",
+      "arte": "aliado-quintal2",
+      "x": 0,
+      "y": 0,
+      "escala": 1,
+      "de": {
+        "fala": "Quando viu",
+        "offset": 0.23,
+        "fim": false
+      },
+      "ate": {
+        "fala": "Aí na sua casa, o que mais te preocupa quando o assunto é tela?",
+        "offset": -0.38,
+        "fim": false
+      },
+      "frente": true,
+      "entrada": "fixa",
+      "seca": true,
+      "fundoIntegral": true
+    },
+    {
+      "id": "sol",
+      "arte": "aliado-sol",
+      "x": 878,
+      "y": 103,
+      "escala": 0.94,
+      "de": {
+        "fala": "Pensa num fim",
+        "offset": -0.41,
+        "fim": false
+      },
+      "ate": {
+        "fala": "Quando viu",
+        "offset": 0.23,
+        "fim": false
+      },
+      "frente": true,
+      "entrada": "fixa",
+      "seca": true,
+      "mover": [
+        {
+          "em": {
+            "fala": "Pensa num fim",
+            "offset": -0.31,
+            "fim": false
+          },
+          "x": 927,
+          "y": 140,
+          "duracao": 3.11,
+          "arco": 0
+        },
+        {
+          "em": {
+            "fala": "Foi ficando",
+            "offset": 0.34,
+            "fim": false
+          },
+          "x": 980,
+          "y": 176,
+          "duracao": 2.48,
+          "arco": 0
+        }
+      ]
+    },
+    {
+      "id": "tarde",
+      "arte": "aliado-tarde",
+      "x": 198,
+      "y": 113,
+      "escala": 1,
+      "de": {
+        "fala": "Pensa num fim",
+        "offset": -0.22,
+        "fim": false
+      },
+      "ate": {
+        "fala": "Aí na sua casa, o que mais te preocupa quando o assunto é tela?",
+        "offset": -0.47,
+        "fim": false
+      },
+      "frente": true,
+      "entrada": "fixa",
+      "seca": true
+    },
+    {
+      "id": "pensar",
+      "arte": "aliado-pensar",
+      "x": 863,
+      "y": 196,
+      "escala": 1,
+      "de": {
+        "fala": "Aí na sua casa, o que mais te preocupa quando o assunto é tela?",
+        "offset": 0.02,
+        "fim": false
+      },
+      "ate": {
+        "fala": "Eu mesma já pensei um monte de vezes Como é que eu tiro meu filho dessa tela? E, se tá faltando tempo pra brincar, pra dormir, pra gente ficar junto, faz sentido rever esse tempo, sim.",
+        "offset": 0.32,
+        "fim": false
+      },
+      "frente": false,
+      "entrada": "crescer",
+      "seca": true
+    },
+    {
+      "id": "tirar",
+      "arte": "aliado-tirar",
+      "x": 951,
+      "y": 342,
+      "escala": 1,
+      "de": {
+        "fala": "Eu mesma já pensei um monte de vezes Como é que eu tiro meu filho dessa tela? E, se tá faltando tempo pra brincar, pra dormir, pra gente ficar junto, faz sentido rever esse tempo, sim.",
+        "offset": 0.35,
+        "fim": false
+      },
+      "ate": {
+        "fala": "E se tá faltando",
+        "offset": -0.06,
+        "fim": false
+      },
+      "frente": true,
+      "entrada": "fixa",
+      "seca": true
+    },
+    {
+      "id": "tempo",
+      "arte": "aliado-tempo",
+      "x": 863,
+      "y": 196,
+      "escala": 1,
+      "de": {
+        "fala": "E se tá faltando",
+        "offset": 0,
+        "fim": false
+      },
+      "ate": {
+        "fala": "Agora, guardar o celular hoje à tarde é uma coisa. Tirar a tecnologia da vida deles é outra. Tem tela na escola, tem no trabalho, tem até na hora de falar com a avó que mora longe.",
+        "offset": -0.09,
+        "fim": false
+      },
+      "frente": false,
+      "entrada": "crescer",
+      "seca": true
+    },
+    {
+      "id": "guardar",
+      "arte": "aliado-guardar",
+      "x": 863,
+      "y": 196,
+      "escala": 1,
+      "de": {
+        "fala": "Agora, guardar o celular hoje à tarde é uma coisa. Tirar a tecnologia da vida deles é outra. Tem tela na escola, tem no trabalho, tem até na hora de falar com a avó que mora longe.",
+        "offset": 0.12,
+        "fim": false
+      },
+      "ate": {
+        "fala": "Tem tela na escola",
+        "offset": -0.06,
+        "fim": false
+      },
+      "frente": false,
+      "entrada": "crescer",
+      "seca": true
+    },
+    {
+      "id": "escola",
+      "arte": "aliado-escola",
+      "x": 863,
+      "y": 196,
+      "escala": 1,
+      "de": {
+        "fala": "Tem tela na escola",
+        "offset": -0.06,
+        "fim": false
+      },
+      "ate": {
+        "fala": "tem no trabalho",
+        "offset": 0,
+        "fim": false
+      },
+      "frente": false,
+      "entrada": "fixa",
+      "seca": true
+    },
+    {
+      "id": "trabalho",
+      "arte": "aliado-trabalho",
+      "x": 863,
+      "y": 196,
+      "escala": 1,
+      "de": {
+        "fala": "tem no trabalho",
+        "offset": 0,
+        "fim": false
+      },
+      "ate": {
+        "fala": "tem até na hora",
+        "offset": 0,
+        "fim": false
+      },
+      "frente": false,
+      "entrada": "fixa",
+      "seca": true
+    },
+    {
+      "id": "avo",
+      "arte": "aliado-avo",
+      "x": 863,
+      "y": 196,
+      "escala": 1,
+      "de": {
+        "fala": "tem até na hora",
+        "offset": 0,
+        "fim": false
+      },
+      "ate": {
+        "fala": "E nessas horas em que a gente decide que pode usar a tela, como é que a gente escolhe o que vale a pena fazer com ela?",
+        "offset": 0.22,
+        "fim": false
+      },
+      "frente": false,
+      "entrada": "fixa",
+      "seca": true
+    },
+    {
+      "id": "escolher",
+      "arte": "aliado-escolher",
+      "x": 863,
+      "y": 196,
+      "escala": 1,
+      "de": {
+        "fala": "E nessas horas em que a gente decide que pode usar a tela, como é que a gente escolhe o que vale a pena fazer com ela?",
+        "offset": 0.43,
+        "fim": false
+      },
+      "frente": false,
+      "entrada": "crescer",
+      "seca": true
+    },
+    {
+      "id": "capitulo0",
+      "arte": "aliado-capitulo0",
+      "x": 0,
+      "y": 0,
+      "escala": 1,
+      "de": {
+        "fala": "Pra começar, vê se isso acontece aí na sua casa. O Júlio tá guardando as compras e o Dedé tá no sofá, vendo uns vídeos.",
+        "offset": -2.13,
+        "fim": false
+      },
+      "ate": {
+        "fala": "Pra começar, vê se isso acontece aí na sua casa. O Júlio tá guardando as compras e o Dedé tá no sofá, vendo uns vídeos.",
+        "offset": -0.04,
+        "fim": false
+      },
+      "frente": true,
+      "entrada": "fixa",
+      "seca": true,
+      "fundoIntegral": true
+    },
+    {
+      "id": "figura0",
+      "arte": "aliado-figura0",
+      "x": 778,
+      "y": 107,
+      "escala": 0.7,
+      "de": {
+        "fala": "Pra começar, vê se isso acontece aí na sua casa. O Júlio tá guardando as compras e o Dedé tá no sofá, vendo uns vídeos.",
+        "offset": -2.13,
+        "fim": false
+      },
+      "ate": {
+        "fala": "Pra começar, vê se isso acontece aí na sua casa. O Júlio tá guardando as compras e o Dedé tá no sofá, vendo uns vídeos.",
+        "offset": -0.04,
+        "fim": false
+      },
+      "frente": true,
+      "entrada": "crescer",
+      "seca": true
+    },
+    {
+      "id": "capitulo1",
+      "arte": "aliado-capitulo1",
+      "x": 0,
+      "y": 0,
+      "escala": 1,
+      "de": {
+        "fala": "Em algumas casas, o difícil é desligar. Em outras, o filho desliga numa boa. Mas, se sobram cinco minutinhos, lá vem o pedido. Posso pegar o celular?",
+        "offset": -2.28,
+        "fim": false
+      },
+      "ate": {
+        "fala": "Em algumas casas, o difícil é desligar. Em outras, o filho desliga numa boa. Mas, se sobram cinco minutinhos, lá vem o pedido. Posso pegar o celular?",
+        "offset": -0.07,
+        "fim": false
+      },
+      "frente": true,
+      "entrada": "fixa",
+      "seca": true,
+      "fundoIntegral": true
+    },
+    {
+      "id": "figura1",
+      "arte": "aliado-figura1",
+      "x": 778,
+      "y": 107,
+      "escala": 0.7,
+      "de": {
+        "fala": "Em algumas casas, o difícil é desligar. Em outras, o filho desliga numa boa. Mas, se sobram cinco minutinhos, lá vem o pedido. Posso pegar o celular?",
+        "offset": -2.28,
+        "fim": false
+      },
+      "ate": {
+        "fala": "Em algumas casas, o difícil é desligar. Em outras, o filho desliga numa boa. Mas, se sobram cinco minutinhos, lá vem o pedido. Posso pegar o celular?",
+        "offset": -0.07,
+        "fim": false
+      },
+      "frente": true,
+      "entrada": "crescer",
+      "seca": true
+    }
+  ],
+  "camera": [
+    {
+      "alvo": "dede-inventor",
+      "zoom": 1.34,
+      "centroX": 1200,
+      "centroY": 565,
+      "entradaS": 0,
+      "saidaS": 0,
+      "plano": "medio",
+      "compor": [
+        {
+          "ids": [
+            "julio",
+            "compras"
+          ],
+          "ocultar": true,
+          "firme": true
+        }
+      ],
+      "de": {
+        "fala": "Pai, olha onde esse gato foi dormir!",
+        "offset": -0.55,
+        "fim": false
+      },
+      "ate": {
+        "fala": "Pai, olha onde esse gato foi dormir!",
+        "offset": 1.04,
+        "fim": false
+      }
+    },
+    {
+      "alvo": "julio",
+      "zoom": 1.6,
+      "centroX": 600,
+      "centroY": 361,
+      "entradaS": 0,
+      "saidaS": 0,
+      "plano": "medio",
+      "compor": [
+        {
+          "ids": [
+            "dede-inventor",
+            "manta",
+            "revendo"
+          ],
+          "ocultar": true,
+          "firme": true
+        }
+      ],
+      "de": {
+        "fala": "Deu a hora, filho. Bora guardar o celular?",
+        "offset": -0.17,
+        "fim": false
+      },
+      "ate": {
+        "fala": "Só mais esse, pai. É curtinho!",
+        "offset": -0.12,
+        "fim": false
+      }
+    },
+    {
+      "alvo": "dede-inventor",
+      "zoom": 1.34,
+      "centroX": 1200,
+      "centroY": 565,
+      "entradaS": 0,
+      "saidaS": 0,
+      "plano": "medio",
+      "compor": [
+        {
+          "ids": [
+            "julio"
+          ],
+          "ocultar": true,
+          "firme": true
+        }
+      ],
+      "de": {
+        "fala": "Só mais esse, pai. É curtinho!",
+        "offset": -0.12,
+        "fim": false
+      },
+      "ate": {
+        "fala": "Tá bom. Acabou esse, a gente desliga, hein?",
+        "offset": -0.18,
+        "fim": false
+      }
+    },
+    {
+      "alvo": "julio",
+      "zoom": 1.6,
+      "centroX": 600,
+      "centroY": 361,
+      "entradaS": 0,
+      "saidaS": 0,
+      "plano": "medio",
+      "compor": [
+        {
+          "ids": [
+            "dede-inventor",
+            "manta",
+            "revendo"
+          ],
+          "ocultar": true,
+          "firme": true
+        }
+      ],
+      "de": {
+        "fala": "Filho, já acabou aquele que você pediu pra terminar.",
+        "offset": 0.03,
+        "fim": false
+      },
+      "ate": {
+        "fala": "Ah, pai, mas esse aqui eu não vi ainda!",
+        "offset": -0.17,
+        "fim": false
+      }
+    },
+    {
+      "alvo": "dede-inventor",
+      "zoom": 1.34,
+      "centroX": 1200,
+      "centroY": 565,
+      "entradaS": 0,
+      "saidaS": 0,
+      "plano": "medio",
+      "compor": [
+        {
+          "ids": [
+            "julio"
+          ],
+          "ocultar": true,
+          "firme": true
+        }
+      ],
+      "de": {
+        "fala": "Ah, pai, mas esse aqui eu não vi ainda!",
+        "offset": -0.17,
+        "fim": false
+      },
+      "ate": {
+        "fala": "Eu sei, filho. Hoje a gente vai ficar por aqui. Pode desligar.",
+        "offset": -0.16,
+        "fim": false
+      }
+    },
+    {
+      "alvo": "helena",
+      "zoom": 1.59,
+      "centroX": 607,
+      "centroY": 364,
+      "entradaS": 0,
+      "saidaS": 0,
+      "plano": "medio-da-professora",
+      "compor": [],
+      "de": {
+        "fala": "O Dedé desligou. Amanhã, se o próximo vídeo começar sozinho, é bem capaz de a conversa se repetir. Sabe aquele só mais um? Com o jogo, às vezes é só mais uma partida.",
+        "offset": -0.13,
+        "fim": false
+      },
+      "ate": {
+        "fala": "Sabe aquele",
+        "offset": -0.22,
+        "fim": false
+      }
+    },
+    {
+      "alvo": "helena",
+      "zoom": 1.59,
+      "centroX": 607,
+      "centroY": 364,
+      "entradaS": 0,
+      "saidaS": 0,
+      "plano": "medio-da-professora",
+      "compor": [],
+      "de": {
+        "fala": "E o tempo que ele passa ali às vezes faz falta em outro lugar. Pensa num fim de tarde em que ele queria andar de bicicleta. Foi ficando pra daqui a pouco, pra daqui a pouco… Quando viu, já escureceu.",
+        "offset": 0.14,
+        "fim": false
+      },
+      "ate": {
+        "fala": "Pensa num fim",
+        "offset": -0.43,
+        "fim": false
+      }
+    }
+  ],
+  "gestos": [
+    {
+      "ator": "helena",
+      "em": "Oi",
+      "pose": "aceno",
+      "segundos": 1.39
+    },
+    {
+      "ator": "helena",
+      "em": "Seja bem",
+      "pose": "cara-feliz",
+      "segundos": 2
+    },
+    {
+      "ator": "helena",
+      "em": "Como é que a gente pode",
+      "pose": "apresentar",
+      "segundos": 1.93
+    },
+    {
+      "ator": "helena",
+      "em": "a favor do desenvolvimento",
+      "pose": "cara-curiosa",
+      "segundos": 1.44
+    },
+    {
+      "ator": "dede-inventor",
+      "em": {
+        "fala": "Pai, olha onde esse gato foi dormir!",
+        "offset": 0,
+        "fim": false
+      },
+      "pose": "cara-feliz",
+      "segundos": 1.75
+    },
+    {
+      "ator": "julio",
+      "em": {
+        "fala": "E a caminha dele ali do lado, ó!",
+        "offset": 0,
+        "fim": false
+      },
+      "pose": "cara-feliz",
+      "segundos": 1.64
+    },
+    {
+      "ator": "julio",
+      "em": {
+        "fala": "Pai, olha onde esse gato foi dormir!",
+        "offset": -0.2,
+        "fim": false
+      },
+      "pose": "olhar",
+      "segundos": 2.0,
+      "alvo": "dede-inventor"
+    },
+    {
+      "ator": "dede-inventor",
+      "em": {
+        "fala": "Pai, olha onde esse gato foi dormir!",
+        "offset": 0.15,
+        "fim": false
+      },
+      "pose": "olhar",
+      "segundos": 1.65,
+      "alvo": "julio"
+    },
+    {
+      "ator": "julio",
+      "em": {
+        "fala": "Deu a hora, filho. Bora guardar o celular?",
+        "offset": 0,
+        "fim": false
+      },
+      "pose": "olhar",
+      "segundos": 2.0,
+      "alvo": "dede-inventor"
+    },
+    {
+      "ator": "dede-inventor",
+      "em": {
+        "fala": "Só mais esse, pai. É curtinho!",
+        "offset": 0,
+        "fim": false
+      },
+      "pose": "cara-curiosa",
+      "segundos": 2.0
+    },
+    {
+      "ator": "dede-inventor",
+      "em": {
+        "fala": "Ah, pai, mas esse aqui eu não vi ainda!",
+        "offset": 0,
+        "fim": false
+      },
+      "pose": "cara-surpresa",
+      "segundos": 1.4
+    },
+    {
+      "ator": "julio",
+      "em": {
+        "fala": "Filho, já acabou aquele que você pediu pra terminar.",
+        "offset": 0,
+        "fim": false
+      },
+      "pose": "olhar",
+      "segundos": 1.9,
+      "alvo": "dede-inventor"
+    },
+    {
+      "ator": "helena",
+      "em": {
+        "fala": "O Dedé desligou. Amanhã, se o próximo vídeo começar sozinho, é bem capaz de a conversa se repetir. Sabe aquele só mais um? Com o jogo, às vezes é só mais uma partida.",
+        "offset": 0.5,
+        "fim": false
+      },
+      "pose": "cara-preocupada",
+      "segundos": 2.24
+    },
+    {
+      "ator": "helena",
+      "em": "Amanhã se o próximo",
+      "pose": "pensar",
+      "segundos": 2.19
+    },
+    {
+      "ator": "helena",
+      "em": "Sabe aquele",
+      "pose": "cara-curiosa",
+      "segundos": 1.7
+    },
+    {
+      "ator": "helena",
+      "em": "Em algumas casas",
+      "pose": "apresentar",
+      "segundos": 1.79
+    },
+    {
+      "ator": "helena",
+      "em": "outras o filho",
+      "pose": "cara-feliz",
+      "segundos": 1.72
+    },
+    {
+      "ator": "helena",
+      "em": "lá vem o pedido",
+      "pose": "cara-curiosa",
+      "segundos": 1.93
+    },
+    {
+      "ator": "helena",
+      "em": {
+        "fala": "Aí na sua casa, o que mais te preocupa quando o assunto é tela?",
+        "offset": 0,
+        "fim": false
+      },
+      "pose": "pensar",
+      "segundos": 1.4
+    },
+    {
+      "ator": "helena",
+      "em": {
+        "fala": "Eu mesma já pensei um monte de vezes Como é que eu tiro meu filho dessa tela? E, se tá faltando tempo pra brincar, pra dormir, pra gente ficar junto, faz sentido rever esse tempo, sim.",
+        "offset": 0.41,
+        "fim": false
+      },
+      "pose": "cara-preocupada",
+      "segundos": 2.4
+    },
+    {
+      "ator": "helena",
+      "em": "pra gente ficar junto",
+      "pose": "cara-feliz",
+      "segundos": 1.66
+    },
+    {
+      "ator": "helena",
+      "em": {
+        "fala": "Agora, guardar o celular hoje à tarde é uma coisa. Tirar a tecnologia da vida deles é outra. Tem tela na escola, tem no trabalho, tem até na hora de falar com a avó que mora longe.",
+        "offset": 0,
+        "fim": false
+      },
+      "pose": "apresentar",
+      "segundos": 2.21
+    },
+    {
+      "ator": "helena",
+      "em": {
+        "fala": "E nessas horas em que a gente decide que pode usar a tela, como é que a gente escolhe o que vale a pena fazer com ela?",
+        "offset": 0.24,
+        "fim": false
+      },
+      "pose": "cara-curiosa",
+      "segundos": 1.91
+    },
+    {
+      "ator": "julio",
+      "em": {
+        "fala": "O Júlio volta pra cozinha. Um tempo depois, vem chamar o filho.",
+        "offset": 0.09,
+        "fim": false
+      },
+      "pose": "olhar",
+      "segundos": 1.37,
+      "alvo": "compras"
+    }
+  ],
+  "situacoes": [
+    {
+      "acao": "Chamada do filho",
+      "ilustracao": "capitulo0"
+    },
+    {
+      "acao": "Parar e pensar",
+      "ilustracao": "capitulo1"
+    }
+  ],
+  "dialogos": [
+    {
+      "ator": "dede-inventor",
+      "fala": "Pai, olha onde esse gato foi dormir!",
+      "tomada": "aliado-fala-6-35b24e20c6b2"
+    },
+    {
+      "ator": "julio",
+      "fala": "E a caminha dele ali do lado, ó!",
+      "tomada": "aliado-fala-7-066a125a67c2"
+    },
+    {
+      "ator": "julio",
+      "fala": "Deu a hora, filho. Bora guardar o celular?",
+      "tomada": "aliado-fala-9-7d2ca1b5cb60"
+    },
+    {
+      "ator": "dede-inventor",
+      "fala": "Só mais esse, pai. É curtinho!",
+      "tomada": "aliado-fala-10-fecb3a812ba6"
+    },
+    {
+      "ator": "julio",
+      "fala": "Tá bom. Acabou esse, a gente desliga, hein?",
+      "tomada": "aliado-fala-11-f0657a3f37ac"
+    },
+    {
+      "ator": "julio",
+      "fala": "Filho, já acabou aquele que você pediu pra terminar.",
+      "tomada": "aliado-fala-14-3313e35bcc6c"
+    },
+    {
+      "ator": "dede-inventor",
+      "fala": "Ah, pai, mas esse aqui eu não vi ainda!",
+      "tomada": "aliado-fala-15-c42c501aa41b"
+    },
+    {
+      "ator": "julio",
+      "fala": "Eu sei, filho. Hoje a gente vai ficar por aqui. Pode desligar.",
+      "tomada": "aliado-fala-16-04d221388ad9"
+    }
+  ],
+  "som": {
+    "ambiente": "nenhum",
+    "volume": 0.73,
+    "efeitos": [
+      {
+        "em": {
+          "fala": "Acabou o vídeo. E aí, sem o Dedé nem encostar no celular, já começa outro.",
+          "offset": 3.94,
+          "fim": false
+        },
+        "efeito": "clique",
+        "volume": 0.045
+      },
+      {
+        "em": {
+          "fala": "Pode desligar",
+          "offset": 0.48,
+          "fim": false
+        },
+        "efeito": "clique",
+        "volume": 0.12
+      }
+    ]
+  }
+}

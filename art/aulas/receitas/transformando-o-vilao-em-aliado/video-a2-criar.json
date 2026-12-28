@@ -1,0 +1,1732 @@
+{
+  "versao": 1,
+  "cenario": "aliado-sala",
+  "esperaViva": true,
+  "atores": [
+    {
+      "id": "helena",
+      "x": 501,
+      "y": 68,
+      "escala": 2.29,
+      "ate": {
+        "fala": "Lembra da corrida do Dedé? Agora imagina o Júlio fazendo um convite diferente.",
+        "offset": -0.34,
+        "fim": false
+      },
+      "retornos": [
+        {
+          "x": 501,
+          "y": 68,
+          "escala": 2.29,
+          "de": {
+            "fala": "O túnel encurta o caminho. Só que buscar a chave leva tempo. Será que o atalho ainda compensa? Guarda essa pergunta. Quando a pista estiver na tela, a gente vai testar.",
+            "offset": 0.74,
+            "fim": false
+          },
+          "ate": {
+            "fala": "Reparou no que o Júlio fez? Na hora de assistir, ele fez companhia. Durante a corrida, deixou o filho dirigir. E, na hora de inventar a pista, ele só contou por onde passaria. Se tivesse dito Põe uma chave aí, de quem teria sido a ideia?",
+            "offset": 0.94,
+            "fim": false
+          }
+        },
+        {
+          "x": 501,
+          "y": 68,
+          "escala": 2.29,
+          "de": {
+            "fala": "Se tivesse dito",
+            "offset": -0.15,
+            "fim": false
+          },
+          "ate": {
+            "fala": "Quer experimentar a troca de cavalo? Na prática desta aula, mexa nas peças do curral. Se preferir fazer no papel, o desenho tá na página quatro da apostila.",
+            "offset": 1.08,
+            "fim": true
+          }
+        }
+      ]
+    },
+    {
+      "id": "julio",
+      "x": 455,
+      "y": 55,
+      "escala": 2.3,
+      "de": {
+        "fala": "Lembra da corrida do Dedé? Agora imagina o Júlio fazendo um convite diferente.",
+        "offset": -0.34,
+        "fim": false
+      },
+      "ate": {
+        "fala": "O túnel encurta o caminho. Só que buscar a chave leva tempo. Será que o atalho ainda compensa? Guarda essa pergunta. Quando a pista estiver na tela, a gente vai testar.",
+        "offset": 0.74,
+        "fim": false
+      },
+      "retornos": [
+        {
+          "x": 455,
+          "y": 55,
+          "escala": 2.3,
+          "de": {
+            "fala": "Reparou no que o Júlio fez? Na hora de assistir, ele fez companhia. Durante a corrida, deixou o filho dirigir. E, na hora de inventar a pista, ele só contou por onde passaria. Se tivesse dito Põe uma chave aí, de quem teria sido a ideia?",
+            "offset": 0.93,
+            "fim": false
+          },
+          "ate": {
+            "fala": "Se tivesse dito",
+            "offset": -0.15,
+            "fim": false
+          }
+        }
+      ]
+    },
+    {
+      "id": "dede-inventor",
+      "x": 1339,
+      "y": 139,
+      "escala": 2.1,
+      "de": {
+        "fala": "Lembra da corrida do Dedé? Agora imagina o Júlio fazendo um convite diferente.",
+        "offset": -0.34,
+        "fim": false
+      },
+      "ate": {
+        "fala": "O túnel encurta o caminho. Só que buscar a chave leva tempo. Será que o atalho ainda compensa? Guarda essa pergunta. Quando a pista estiver na tela, a gente vai testar.",
+        "offset": 0.74,
+        "fim": false
+      },
+      "retornos": [
+        {
+          "x": 1339,
+          "y": 207,
+          "escala": 2.1,
+          "de": {
+            "fala": "Reparou no que o Júlio fez? Na hora de assistir, ele fez companhia. Durante a corrida, deixou o filho dirigir. E, na hora de inventar a pista, ele só contou por onde passaria. Se tivesse dito Põe uma chave aí, de quem teria sido a ideia?",
+            "offset": 0.93,
+            "fim": false
+          },
+          "ate": {
+            "fala": "Se tivesse dito",
+            "offset": -0.15,
+            "fim": false
+          }
+        }
+      ]
+    }
+  ],
+  "pecas": [
+    {
+      "id": "ideia-aprender",
+      "arte": "aliado-ideia-aprender",
+      "x": 863,
+      "y": 196,
+      "escala": 1,
+      "de": {
+        "fala": "das habilidades que",
+        "offset": 0.21,
+        "fim": false
+      },
+      "ate": {
+        "fala": "As funções executivas",
+        "offset": -0.08,
+        "fim": false
+      },
+      "frente": false,
+      "entrada": "fixa",
+      "seca": true
+    },
+    {
+      "id": "ideia-pensar",
+      "arte": "aliado-ideia-pensar",
+      "x": 863,
+      "y": 196,
+      "escala": 1,
+      "de": {
+        "fala": "As funções executivas",
+        "offset": -0.06,
+        "fim": false
+      },
+      "ate": {
+        "fala": "Agora será",
+        "offset": -0.04,
+        "fim": false
+      },
+      "frente": false,
+      "entrada": "fixa",
+      "seca": true
+    },
+    {
+      "id": "manta",
+      "arte": "aliado-manta",
+      "x": 0,
+      "y": 0,
+      "escala": 1,
+      "de": {
+        "fala": "Lembra da corrida do Dedé? Agora imagina o Júlio fazendo um convite diferente.",
+        "offset": -0.34,
+        "fim": false
+      },
+      "ate": {
+        "fala": "O túnel encurta o caminho. Só que buscar a chave leva tempo. Será que o atalho ainda compensa? Guarda essa pergunta. Quando a pista estiver na tela, a gente vai testar.",
+        "offset": 0.74,
+        "fim": false
+      },
+      "frente": true,
+      "entrada": "fixa",
+      "seca": true,
+      "fundoIntegral": true
+    },
+    {
+      "id": "guardado",
+      "arte": "aliado-guardado",
+      "x": 0,
+      "y": 0,
+      "escala": 1,
+      "de": {
+        "fala": "Lembra da corrida do Dedé? Agora imagina o Júlio fazendo um convite diferente.",
+        "offset": -0.34,
+        "fim": false
+      },
+      "ate": {
+        "fala": "Ia ter um atalho aqui, ó. Por dentro do túnel.",
+        "offset": -0.21,
+        "fim": false
+      },
+      "frente": true,
+      "entrada": "fixa",
+      "seca": true,
+      "fundoIntegral": true
+    },
+    {
+      "id": "tv-pista",
+      "arte": "aliado-tv-pista",
+      "x": 0,
+      "y": 0,
+      "escala": 1,
+      "de": {
+        "fala": "Lembra da corrida do Dedé? Agora imagina o Júlio fazendo um convite diferente.",
+        "offset": -0.39,
+        "fim": false
+      },
+      "ate": {
+        "fala": "Lembra da corrida do Dedé? Agora imagina o Júlio fazendo um convite diferente.",
+        "offset": 2.11,
+        "fim": false
+      },
+      "frente": true,
+      "entrada": "fixa",
+      "seca": true,
+      "fundoIntegral": true
+    },
+    {
+      "id": "tv-controle",
+      "arte": "aliado-tv-controle",
+      "x": 0,
+      "y": 0,
+      "escala": 1,
+      "de": {
+        "fala": "Lembra da corrida do Dedé? Agora imagina o Júlio fazendo um convite diferente.",
+        "offset": -0.39,
+        "fim": false
+      },
+      "ate": {
+        "fala": "Lembra da corrida do Dedé? Agora imagina o Júlio fazendo um convite diferente.",
+        "offset": 2.11,
+        "fim": false
+      },
+      "frente": true,
+      "entrada": "fixa",
+      "seca": true,
+      "fundoIntegral": true
+    },
+    {
+      "id": "pilotar",
+      "arte": "aliado-pilotar",
+      "x": 247,
+      "y": 105,
+      "escala": 1,
+      "de": {
+        "fala": "Lembra da corrida do Dedé? Agora imagina o Júlio fazendo um convite diferente.",
+        "offset": -0.39,
+        "fim": false
+      },
+      "ate": {
+        "fala": "Lembra da corrida do Dedé? Agora imagina o Júlio fazendo um convite diferente.",
+        "offset": 2.11,
+        "fim": false
+      },
+      "frente": true,
+      "entrada": "fixa",
+      "seca": true
+    },
+    {
+      "id": "auto-amarelo",
+      "arte": "aliado-auto-amarelo",
+      "x": 1547,
+      "y": 526,
+      "escala": 1,
+      "de": {
+        "fala": "Lembra da corrida do Dedé? Agora imagina o Júlio fazendo um convite diferente.",
+        "offset": -0.39,
+        "fim": false
+      },
+      "ate": {
+        "fala": "Lembra da corrida do Dedé? Agora imagina o Júlio fazendo um convite diferente.",
+        "offset": 2.11,
+        "fim": false
+      },
+      "frente": true,
+      "entrada": "fixa",
+      "seca": true
+    },
+    {
+      "id": "mapinha",
+      "arte": "aliado-mapinha",
+      "x": 0,
+      "y": 0,
+      "escala": 1,
+      "de": {
+        "fala": "Ia ter um atalho aqui, ó. Por dentro do túnel.",
+        "offset": -0.21,
+        "fim": false
+      },
+      "ate": {
+        "fala": "O túnel encurta o caminho. Só que buscar a chave leva tempo. Será que o atalho ainda compensa? Guarda essa pergunta. Quando a pista estiver na tela, a gente vai testar.",
+        "offset": 0.69,
+        "fim": false
+      },
+      "frente": true,
+      "entrada": "fixa",
+      "seca": true,
+      "fundoIntegral": true
+    },
+    {
+      "id": "folha-pista",
+      "arte": "aliado-folha-pista",
+      "x": 0,
+      "y": 0,
+      "escala": 1,
+      "de": {
+        "fala": "Ia ter um atalho aqui, ó. Por dentro do túnel.",
+        "offset": 0.58,
+        "fim": false
+      },
+      "ate": {
+        "fala": "Ah, assim fica muito fácil! Pra abrir o túnel tem que pegar uma chave.",
+        "offset": -0.09,
+        "fim": false
+      },
+      "frente": true,
+      "entrada": "fixa",
+      "seca": true,
+      "fundoIntegral": true
+    },
+    {
+      "id": "via-tunel",
+      "arte": "aliado-via-tunel",
+      "x": 0,
+      "y": 0,
+      "escala": 1,
+      "de": {
+        "fala": "Ia ter um atalho aqui, ó. Por dentro do túnel.",
+        "offset": 1.57,
+        "fim": false
+      },
+      "ate": {
+        "fala": "Ah, assim fica muito fácil! Pra abrir o túnel tem que pegar uma chave.",
+        "offset": -0.09,
+        "fim": false
+      },
+      "frente": true,
+      "entrada": "fixa",
+      "seca": true,
+      "fundoIntegral": true
+    },
+    {
+      "id": "folha-pista-r",
+      "arte": "aliado-folha-pista",
+      "x": 0,
+      "y": 0,
+      "escala": 1,
+      "de": {
+        "fala": "Pra abrir o túnel",
+        "offset": -0.04,
+        "fim": false
+      },
+      "ate": {
+        "fala": "Na hora de jogar",
+        "offset": -0.18,
+        "fim": false
+      },
+      "frente": true,
+      "entrada": "fixa",
+      "seca": true,
+      "fundoIntegral": true
+    },
+    {
+      "id": "via-tunel-r",
+      "arte": "aliado-via-tunel",
+      "x": 0,
+      "y": 0,
+      "escala": 1,
+      "de": {
+        "fala": "Pra abrir o túnel",
+        "offset": -0.04,
+        "fim": false
+      },
+      "ate": {
+        "fala": "Na hora de jogar",
+        "offset": -0.18,
+        "fim": false
+      },
+      "frente": true,
+      "entrada": "fixa",
+      "seca": true,
+      "fundoIntegral": true
+    },
+    {
+      "id": "via-desvio",
+      "arte": "aliado-via-desvio",
+      "x": 0,
+      "y": 0,
+      "escala": 1,
+      "de": {
+        "fala": "Tem que dar essa voltinha aqui, ó!",
+        "offset": 0.13,
+        "fim": false
+      },
+      "ate": {
+        "fala": "Na hora de jogar",
+        "offset": -0.18,
+        "fim": false
+      },
+      "frente": true,
+      "entrada": "fixa",
+      "seca": true,
+      "fundoIntegral": true
+    },
+    {
+      "id": "chave-no-mapa",
+      "arte": "aliado-chave-no-mapa",
+      "x": 0,
+      "y": 0,
+      "escala": 1,
+      "de": {
+        "fala": "Tem que dar essa voltinha aqui, ó!",
+        "offset": 0.95,
+        "fim": false
+      },
+      "ate": {
+        "fala": "Na hora de jogar",
+        "offset": -0.18,
+        "fim": false
+      },
+      "frente": true,
+      "entrada": "fixa",
+      "seca": true,
+      "fundoIntegral": true
+    },
+    {
+      "id": "mao-pai",
+      "arte": "aliado-mao-pai",
+      "x": 742,
+      "y": 553,
+      "escala": 0.82,
+      "de": {
+        "fala": "Então eu vou pelo túnel toda vez!",
+        "offset": 0.07,
+        "fim": false
+      },
+      "ate": {
+        "fala": "Ah, assim fica muito fácil! Pra abrir o túnel tem que pegar uma chave.",
+        "offset": -0.11,
+        "fim": false
+      },
+      "frente": true,
+      "entrada": "fixa",
+      "seca": true,
+      "bordaLivre": true,
+      "mover": [
+        {
+          "em": {
+            "fala": "Então eu vou pelo túnel toda vez!",
+            "offset": 0.32,
+            "fim": false
+          },
+          "x": 1420,
+          "y": 548,
+          "duracao": 1.56,
+          "arco": 0
+        }
+      ]
+    },
+    {
+      "id": "chave-no-mapa-r",
+      "arte": "aliado-chave-no-mapa",
+      "x": 0,
+      "y": 0,
+      "escala": 1,
+      "de": {
+        "fala": "pegar uma chave",
+        "offset": -0.04,
+        "fim": false
+      },
+      "ate": {
+        "fala": "Tem que dar essa voltinha aqui, ó!",
+        "offset": 0.95,
+        "fim": false
+      },
+      "frente": true,
+      "entrada": "fixa",
+      "seca": true,
+      "fundoIntegral": true
+    },
+    {
+      "id": "mao-pai-r",
+      "arte": "aliado-mao-pai",
+      "x": 225,
+      "y": 536,
+      "escala": 0.86,
+      "de": {
+        "fala": "E onde é que eu pego a chave?",
+        "offset": 0.06,
+        "fim": false
+      },
+      "ate": {
+        "fala": "Tem que dar essa voltinha aqui, ó!",
+        "offset": -0.09,
+        "fim": false
+      },
+      "frente": true,
+      "entrada": "fixa",
+      "seca": true,
+      "bordaLivre": true
+    },
+    {
+      "id": "indicador",
+      "arte": "aliado-indicador",
+      "x": 338,
+      "y": 516,
+      "escala": 1,
+      "de": {
+        "fala": "Tem que dar essa voltinha aqui, ó!",
+        "offset": 0.15,
+        "fim": false
+      },
+      "ate": {
+        "fala": "O túnel encurta o caminho. Só que buscar a chave leva tempo. Será que o atalho ainda compensa? Guarda essa pergunta. Quando a pista estiver na tela, a gente vai testar.",
+        "offset": 0.29,
+        "fim": false
+      },
+      "frente": true,
+      "entrada": "fixa",
+      "seca": true,
+      "mover": [
+        {
+          "em": {
+            "fala": "Tem que dar essa voltinha aqui, ó!",
+            "offset": 0.17,
+            "fim": false
+          },
+          "x": 387,
+          "y": 530,
+          "duracao": 0.22,
+          "arco": 0
+        },
+        {
+          "em": {
+            "fala": "Tem que dar essa voltinha aqui, ó!",
+            "offset": 0.39,
+            "fim": false
+          },
+          "x": 452,
+          "y": 637,
+          "duracao": 0.27,
+          "arco": 0
+        },
+        {
+          "em": {
+            "fala": "Tem que dar essa voltinha aqui, ó!",
+            "offset": 0.66,
+            "fim": false
+          },
+          "x": 536,
+          "y": 673,
+          "duracao": 0.25,
+          "arco": 0
+        },
+        {
+          "em": {
+            "fala": "Tem que dar essa voltinha aqui, ó!",
+            "offset": 1.06,
+            "fim": false
+          },
+          "x": 658,
+          "y": 646,
+          "duracao": 0.26,
+          "arco": 0
+        },
+        {
+          "em": {
+            "fala": "Tem que dar essa voltinha aqui, ó!",
+            "offset": 1.32,
+            "fim": false
+          },
+          "x": 750,
+          "y": 526,
+          "duracao": 0.32,
+          "arco": 0
+        },
+        {
+          "em": {
+            "fala": "Tem que dar essa voltinha aqui, ó!",
+            "offset": 1.64,
+            "fim": false
+          },
+          "x": 812,
+          "y": 516,
+          "duracao": 0.19,
+          "arco": 0
+        }
+      ]
+    },
+    {
+      "id": "regra-pai",
+      "arte": "aliado-regra-pai",
+      "x": 237,
+      "y": 168,
+      "escala": 1,
+      "de": {
+        "fala": "O túnel encurta o caminho. Só que buscar a chave leva tempo. Será que o atalho ainda compensa? Guarda essa pergunta. Quando a pista estiver na tela, a gente vai testar.",
+        "offset": 0.44,
+        "fim": false
+      },
+      "ate": {
+        "fala": "O túnel encurta o caminho. Só que buscar a chave leva tempo. Será que o atalho ainda compensa? Guarda essa pergunta. Quando a pista estiver na tela, a gente vai testar.",
+        "offset": 3.1,
+        "fim": false
+      },
+      "frente": true,
+      "entrada": "fixa",
+      "seca": true
+    },
+    {
+      "id": "indicador-r",
+      "arte": "aliado-indicador",
+      "x": 799,
+      "y": 516,
+      "escala": 1,
+      "de": {
+        "fala": "O túnel encurta o caminho. Só que buscar a chave leva tempo. Será que o atalho ainda compensa? Guarda essa pergunta. Quando a pista estiver na tela, a gente vai testar.",
+        "offset": 0.37,
+        "fim": false
+      },
+      "ate": {
+        "fala": "O túnel encurta o caminho. Só que buscar a chave leva tempo. Será que o atalho ainda compensa? Guarda essa pergunta. Quando a pista estiver na tela, a gente vai testar.",
+        "offset": 2.09,
+        "fim": false
+      },
+      "frente": true,
+      "entrada": "fixa",
+      "seca": true,
+      "mover": [
+        {
+          "em": {
+            "fala": "O túnel encurta o caminho. Só que buscar a chave leva tempo. Será que o atalho ainda compensa? Guarda essa pergunta. Quando a pista estiver na tela, a gente vai testar.",
+            "offset": 0.53,
+            "fim": false
+          },
+          "x": 1499,
+          "y": 516,
+          "duracao": 1.41,
+          "arco": 0
+        }
+      ]
+    },
+    {
+      "id": "circulo-chave",
+      "arte": "aliado-circulo-chave",
+      "x": 478,
+      "y": 617,
+      "escala": 1,
+      "de": {
+        "fala": "O túnel encurta o caminho. Só que buscar a chave leva tempo. Será que o atalho ainda compensa? Guarda essa pergunta. Quando a pista estiver na tela, a gente vai testar.",
+        "offset": 2.35,
+        "fim": false
+      },
+      "ate": {
+        "fala": "Será que o atalho",
+        "offset": 0.41,
+        "fim": false
+      },
+      "frente": true,
+      "entrada": "fixa",
+      "seca": true
+    },
+    {
+      "id": "ideia-freio",
+      "arte": "aliado-ideia-freio",
+      "x": 863,
+      "y": 196,
+      "escala": 1,
+      "de": {
+        "fala": "Na hora de jogar",
+        "offset": -0.18,
+        "fim": false
+      },
+      "ate": {
+        "fala": "Agora ele inventou",
+        "offset": -0.06,
+        "fim": false
+      },
+      "frente": false,
+      "entrada": "fixa",
+      "seca": true
+    },
+    {
+      "id": "folha-pista-r-r",
+      "arte": "aliado-folha-pista",
+      "x": 0,
+      "y": 0,
+      "escala": 1,
+      "de": {
+        "fala": "Agora ele inventou",
+        "offset": -0.05,
+        "fim": false
+      },
+      "ate": {
+        "fala": "Viu como o Dedé",
+        "offset": -0.12,
+        "fim": false
+      },
+      "frente": true,
+      "entrada": "fixa",
+      "seca": true,
+      "fundoIntegral": true
+    },
+    {
+      "id": "via-tunel-r-r",
+      "arte": "aliado-via-tunel",
+      "x": 0,
+      "y": 0,
+      "escala": 1,
+      "de": {
+        "fala": "Agora ele inventou",
+        "offset": -0.05,
+        "fim": false
+      },
+      "ate": {
+        "fala": "Viu como o Dedé",
+        "offset": -0.12,
+        "fim": false
+      },
+      "frente": true,
+      "entrada": "fixa",
+      "seca": true,
+      "fundoIntegral": true
+    },
+    {
+      "id": "via-desvio-r",
+      "arte": "aliado-via-desvio",
+      "x": 0,
+      "y": 0,
+      "escala": 1,
+      "de": {
+        "fala": "Agora ele inventou",
+        "offset": -0.05,
+        "fim": false
+      },
+      "ate": {
+        "fala": "Viu como o Dedé",
+        "offset": -0.12,
+        "fim": false
+      },
+      "frente": true,
+      "entrada": "fixa",
+      "seca": true,
+      "fundoIntegral": true
+    },
+    {
+      "id": "chave-no-mapa-r-r",
+      "arte": "aliado-chave-no-mapa",
+      "x": 0,
+      "y": 0,
+      "escala": 1,
+      "de": {
+        "fala": "Agora ele inventou",
+        "offset": -0.05,
+        "fim": false
+      },
+      "ate": {
+        "fala": "Viu como o Dedé",
+        "offset": -0.12,
+        "fim": false
+      },
+      "frente": true,
+      "entrada": "fixa",
+      "seca": true,
+      "fundoIntegral": true
+    },
+    {
+      "id": "circulo-chave-r",
+      "arte": "aliado-circulo-chave",
+      "x": 478,
+      "y": 617,
+      "escala": 1,
+      "de": {
+        "fala": "Buscar a chave. E se for pela curva, nem precisa dela. Viu como o Dedé mudou de ideia quando o Júlio disse que ia pelo túnel toda vez? Olha aí a flexibilidade.",
+        "offset": 0.43,
+        "fim": false
+      },
+      "ate": {
+        "fala": "E se for pela",
+        "offset": 0.05,
+        "fim": false
+      },
+      "frente": true,
+      "entrada": "fixa",
+      "seca": true
+    },
+    {
+      "id": "indicador-r-r",
+      "arte": "aliado-indicador",
+      "x": 858,
+      "y": 516,
+      "escala": 1,
+      "de": {
+        "fala": "E se for pela",
+        "offset": 0.09,
+        "fim": false
+      },
+      "ate": {
+        "fala": "Viu como o Dedé",
+        "offset": -0.12,
+        "fim": false
+      },
+      "frente": true,
+      "entrada": "fixa",
+      "seca": true,
+      "mover": [
+        {
+          "em": {
+            "fala": "E se for pela",
+            "offset": 0.17,
+            "fim": false
+          },
+          "x": 951,
+          "y": 461,
+          "duracao": 0.37,
+          "arco": 0
+        },
+        {
+          "em": {
+            "fala": "E se for pela",
+            "offset": 0.54,
+            "fim": false
+          },
+          "x": 1023,
+          "y": 313,
+          "duracao": 0.41,
+          "arco": 0
+        },
+        {
+          "em": {
+            "fala": "E se for pela",
+            "offset": 0.95,
+            "fim": false
+          },
+          "x": 1177,
+          "y": 265,
+          "duracao": 0.47,
+          "arco": 0
+        },
+        {
+          "em": {
+            "fala": "E se for pela",
+            "offset": 1.42,
+            "fim": false
+          },
+          "x": 1322,
+          "y": 321,
+          "duracao": 0.37,
+          "arco": 0
+        },
+        {
+          "em": {
+            "fala": "E se for pela",
+            "offset": 1.79,
+            "fim": false
+          },
+          "x": 1419,
+          "y": 473,
+          "duracao": 0.45,
+          "arco": 0
+        }
+      ]
+    },
+    {
+      "id": "ideia-versao",
+      "arte": "aliado-ideia-versao",
+      "x": 863,
+      "y": 196,
+      "escala": 1,
+      "de": {
+        "fala": "Viu como o Dedé",
+        "offset": -0.12,
+        "fim": false
+      },
+      "ate": {
+        "fala": "Olha aí a flexibilidade",
+        "offset": -0.17,
+        "fim": false
+      },
+      "frente": false,
+      "entrada": "fixa",
+      "seca": true
+    },
+    {
+      "id": "ideia-mudar",
+      "arte": "aliado-ideia-mudar",
+      "x": 863,
+      "y": 196,
+      "escala": 1,
+      "de": {
+        "fala": "Olha aí a flexibilidade",
+        "offset": -0.17,
+        "fim": false
+      },
+      "ate": {
+        "fala": "É por isso que uma das minhas ferramentas preferidas pra trabalhar essas habilidades é a criação de jogos. É como montar sem o manual. A criança pensa numa regra, precisa lembrar dela enquanto monta, segurar a vontade de sair mexendo em tudo e testar uma coisa de cada vez.",
+        "offset": -0.08,
+        "fim": false
+      },
+      "frente": false,
+      "entrada": "fixa",
+      "seca": true
+    },
+    {
+      "id": "ideia-criar",
+      "arte": "aliado-ideia-criar",
+      "x": 863,
+      "y": 196,
+      "escala": 1,
+      "de": {
+        "fala": "é a criação de jogos",
+        "offset": -0.09,
+        "fim": false
+      },
+      "ate": {
+        "fala": "É como montar",
+        "offset": 0.08,
+        "fim": false
+      },
+      "frente": false,
+      "entrada": "crescer",
+      "seca": true
+    },
+    {
+      "id": "troca-pista",
+      "arte": "aliado-troca-pista",
+      "x": 863,
+      "y": 196,
+      "escala": 1,
+      "de": {
+        "fala": "É como montar",
+        "offset": 0.08,
+        "fim": false
+      },
+      "ate": {
+        "fala": "A criança pensa",
+        "offset": 0.02,
+        "fim": false
+      },
+      "frente": false,
+      "entrada": "fixa",
+      "seca": true
+    },
+    {
+      "id": "ideia-chave",
+      "arte": "aliado-ideia-chave",
+      "x": 863,
+      "y": 196,
+      "escala": 1,
+      "de": {
+        "fala": "A criança pensa",
+        "offset": 0.02,
+        "fim": false
+      },
+      "ate": {
+        "fala": "segurar a vontade",
+        "offset": 0.02,
+        "fim": false
+      },
+      "frente": false,
+      "entrada": "fixa",
+      "seca": true
+    },
+    {
+      "id": "ideia-esperar",
+      "arte": "aliado-ideia-esperar",
+      "x": 863,
+      "y": 196,
+      "escala": 1,
+      "de": {
+        "fala": "segurar a vontade",
+        "offset": 0.02,
+        "fim": false
+      },
+      "ate": {
+        "fala": "e testar uma coisa",
+        "offset": 0.01,
+        "fim": false
+      },
+      "frente": false,
+      "entrada": "fixa",
+      "seca": true
+    },
+    {
+      "id": "ideia-teste",
+      "arte": "aliado-ideia-teste",
+      "x": 863,
+      "y": 196,
+      "escala": 1,
+      "de": {
+        "fala": "e testar uma coisa",
+        "offset": 0.01,
+        "fim": false
+      },
+      "ate": {
+        "fala": "Inventar um final pra uma história também dá essa oportunidade. O que eu gosto no jogo é que, assim que alguém joga, o autor vê o que a outra pessoa entendeu da regra. E dá uma vontade danada de ver a própria ideia funcionar.",
+        "offset": -0.07,
+        "fim": false
+      },
+      "frente": false,
+      "entrada": "fixa",
+      "seca": true
+    },
+    {
+      "id": "livro",
+      "arte": "aliado-livro",
+      "x": 0,
+      "y": 0,
+      "escala": 1,
+      "de": {
+        "fala": "Inventar um final pra uma história também dá essa oportunidade. O que eu gosto no jogo é que, assim que alguém joga, o autor vê o que a outra pessoa entendeu da regra. E dá uma vontade danada de ver a própria ideia funcionar.",
+        "offset": -0.06,
+        "fim": false
+      },
+      "ate": {
+        "fala": "O que eu gosto",
+        "offset": -0.14,
+        "fim": false
+      },
+      "frente": true,
+      "entrada": "fixa",
+      "seca": true,
+      "fundoIntegral": true
+    },
+    {
+      "id": "pagina0",
+      "arte": "aliado-pagina0",
+      "x": 211,
+      "y": 113,
+      "escala": 1,
+      "de": {
+        "fala": "Inventar um final pra uma história também dá essa oportunidade. O que eu gosto no jogo é que, assim que alguém joga, o autor vê o que a outra pessoa entendeu da regra. E dá uma vontade danada de ver a própria ideia funcionar.",
+        "offset": -0.06,
+        "fim": false
+      },
+      "ate": {
+        "fala": "O que eu gosto",
+        "offset": -0.14,
+        "fim": false
+      },
+      "frente": true,
+      "entrada": "fixa",
+      "seca": true
+    },
+    {
+      "id": "tenis",
+      "arte": "aliado-tenis",
+      "x": 211,
+      "y": 330,
+      "escala": 1,
+      "de": {
+        "fala": "Inventar um final pra uma história também dá essa oportunidade. O que eu gosto no jogo é que, assim que alguém joga, o autor vê o que a outra pessoa entendeu da regra. E dá uma vontade danada de ver a própria ideia funcionar.",
+        "offset": -0.06,
+        "fim": false
+      },
+      "ate": {
+        "fala": "O que eu gosto",
+        "offset": -0.14,
+        "fim": false
+      },
+      "frente": true,
+      "entrada": "fixa",
+      "seca": true
+    },
+    {
+      "id": "pagina1",
+      "arte": "aliado-pagina1",
+      "x": 1053,
+      "y": 113,
+      "escala": 1,
+      "de": {
+        "fala": "Inventar um final pra uma história também dá essa oportunidade. O que eu gosto no jogo é que, assim que alguém joga, o autor vê o que a outra pessoa entendeu da regra. E dá uma vontade danada de ver a própria ideia funcionar.",
+        "offset": -0.06,
+        "fim": false
+      },
+      "ate": {
+        "fala": "O que eu gosto",
+        "offset": -0.14,
+        "fim": false
+      },
+      "frente": true,
+      "entrada": "fixa",
+      "seca": true
+    },
+    {
+      "id": "cachorro",
+      "arte": "aliado-cachorro",
+      "x": 1053,
+      "y": 330,
+      "escala": 1,
+      "de": {
+        "fala": "Inventar um final pra uma história também dá essa oportunidade. O que eu gosto no jogo é que, assim que alguém joga, o autor vê o que a outra pessoa entendeu da regra. E dá uma vontade danada de ver a própria ideia funcionar.",
+        "offset": -0.06,
+        "fim": false
+      },
+      "ate": {
+        "fala": "O que eu gosto",
+        "offset": -0.14,
+        "fim": false
+      },
+      "frente": true,
+      "entrada": "fixa",
+      "seca": true
+    },
+    {
+      "id": "ideia-autor",
+      "arte": "aliado-ideia-autor",
+      "x": 863,
+      "y": 196,
+      "escala": 1,
+      "de": {
+        "fala": "O que eu gosto",
+        "offset": -0.14,
+        "fim": false
+      },
+      "ate": {
+        "fala": "assim que alguém",
+        "offset": -0.06,
+        "fim": false
+      },
+      "frente": false,
+      "entrada": "fixa",
+      "seca": true
+    },
+    {
+      "id": "folha-pista-r-r-r",
+      "arte": "aliado-folha-pista",
+      "x": 0,
+      "y": 0,
+      "escala": 1,
+      "de": {
+        "fala": "assim que alguém",
+        "offset": -0.06,
+        "fim": false
+      },
+      "ate": {
+        "fala": "E dá uma vontade",
+        "offset": -0.1,
+        "fim": false
+      },
+      "frente": true,
+      "entrada": "fixa",
+      "seca": true,
+      "fundoIntegral": true
+    },
+    {
+      "id": "via-tunel-r-r-r",
+      "arte": "aliado-via-tunel",
+      "x": 0,
+      "y": 0,
+      "escala": 1,
+      "de": {
+        "fala": "assim que alguém",
+        "offset": -0.06,
+        "fim": false
+      },
+      "ate": {
+        "fala": "E dá uma vontade",
+        "offset": -0.1,
+        "fim": false
+      },
+      "frente": true,
+      "entrada": "fixa",
+      "seca": true,
+      "fundoIntegral": true
+    },
+    {
+      "id": "via-desvio-r-r",
+      "arte": "aliado-via-desvio",
+      "x": 0,
+      "y": 0,
+      "escala": 1,
+      "de": {
+        "fala": "assim que alguém",
+        "offset": -0.06,
+        "fim": false
+      },
+      "ate": {
+        "fala": "E dá uma vontade",
+        "offset": -0.1,
+        "fim": false
+      },
+      "frente": true,
+      "entrada": "fixa",
+      "seca": true,
+      "fundoIntegral": true
+    },
+    {
+      "id": "chave-no-mapa-r-r-r",
+      "arte": "aliado-chave-no-mapa",
+      "x": 0,
+      "y": 0,
+      "escala": 1,
+      "de": {
+        "fala": "assim que alguém",
+        "offset": -0.06,
+        "fim": false
+      },
+      "ate": {
+        "fala": "E dá uma vontade",
+        "offset": -0.1,
+        "fim": false
+      },
+      "frente": true,
+      "entrada": "fixa",
+      "seca": true,
+      "fundoIntegral": true
+    },
+    {
+      "id": "mao-pai-r-r",
+      "arte": "aliado-mao-pai",
+      "x": 252,
+      "y": 550,
+      "escala": 0.8,
+      "de": {
+        "fala": "assim que alguém",
+        "offset": -0.06,
+        "fim": false
+      },
+      "ate": {
+        "fala": "E dá uma vontade",
+        "offset": -0.1,
+        "fim": false
+      },
+      "frente": true,
+      "entrada": "fixa",
+      "seca": true,
+      "bordaLivre": true,
+      "mover": [
+        {
+          "em": {
+            "fala": "assim que alguém",
+            "offset": 0.06,
+            "fim": false
+          },
+          "x": 332,
+          "y": 562,
+          "duracao": 0.5,
+          "arco": 0
+        },
+        {
+          "em": {
+            "fala": "assim que alguém",
+            "offset": 0.56,
+            "fim": false
+          },
+          "x": 454,
+          "y": 692,
+          "duracao": 0.55,
+          "arco": 0
+        },
+        {
+          "em": {
+            "fala": "assim que alguém",
+            "offset": 1.11,
+            "fim": false
+          },
+          "x": 583,
+          "y": 706,
+          "duracao": 0.46,
+          "arco": 0
+        },
+        {
+          "em": {
+            "fala": "assim que alguém",
+            "offset": 1.57,
+            "fim": false
+          },
+          "x": 751,
+          "y": 561,
+          "duracao": 0.51,
+          "arco": 0
+        },
+        {
+          "em": {
+            "fala": "assim que alguém",
+            "offset": 2.08,
+            "fim": false
+          },
+          "x": 1472,
+          "y": 551,
+          "duracao": 1.55,
+          "arco": 0
+        }
+      ]
+    },
+    {
+      "id": "manta-r",
+      "arte": "aliado-manta",
+      "x": 0,
+      "y": 0,
+      "escala": 1,
+      "de": {
+        "fala": "Reparou no que o Júlio fez? Na hora de assistir, ele fez companhia. Durante a corrida, deixou o filho dirigir. E, na hora de inventar a pista, ele só contou por onde passaria. Se tivesse dito Põe uma chave aí, de quem teria sido a ideia?",
+        "offset": 0.93,
+        "fim": false
+      },
+      "ate": {
+        "fala": "Se tivesse dito",
+        "offset": -0.15,
+        "fim": false
+      },
+      "frente": true,
+      "entrada": "fixa",
+      "seca": true,
+      "fundoIntegral": true
+    },
+    {
+      "id": "ver",
+      "arte": "aliado-ver",
+      "x": 775,
+      "y": 96,
+      "escala": 1,
+      "de": {
+        "fala": "Na hora de assistir",
+        "offset": -0.09,
+        "fim": false
+      },
+      "ate": {
+        "fala": "Durante a corrida",
+        "offset": -0.12,
+        "fim": false
+      },
+      "frente": true,
+      "entrada": "fixa",
+      "seca": true
+    },
+    {
+      "id": "pilotar-r",
+      "arte": "aliado-pilotar",
+      "x": 775,
+      "y": 96,
+      "escala": 1,
+      "de": {
+        "fala": "Durante a corrida",
+        "offset": -0.12,
+        "fim": false
+      },
+      "ate": {
+        "fala": "E na hora de inventar",
+        "offset": -0.1,
+        "fim": false
+      },
+      "frente": true,
+      "entrada": "fixa",
+      "seca": true
+    },
+    {
+      "id": "no-sofa",
+      "arte": "aliado-no-sofa",
+      "x": 0,
+      "y": 0,
+      "escala": 1,
+      "de": {
+        "fala": "Durante a corrida",
+        "offset": -0.12,
+        "fim": false
+      },
+      "ate": {
+        "fala": "E na hora de inventar",
+        "offset": -0.1,
+        "fim": false
+      },
+      "frente": true,
+      "entrada": "fixa",
+      "seca": true,
+      "fundoIntegral": true
+    },
+    {
+      "id": "autoria",
+      "arte": "aliado-autoria",
+      "x": 775,
+      "y": 96,
+      "escala": 1,
+      "de": {
+        "fala": "E na hora de inventar",
+        "offset": -0.1,
+        "fim": false
+      },
+      "ate": {
+        "fala": "Se tivesse dito",
+        "offset": -0.15,
+        "fim": false
+      },
+      "frente": true,
+      "entrada": "fixa",
+      "seca": true
+    },
+    {
+      "id": "mapinha-r",
+      "arte": "aliado-mapinha-pronto",
+      "x": 0,
+      "y": 0,
+      "escala": 1,
+      "de": {
+        "fala": "E na hora de inventar",
+        "offset": -0.1,
+        "fim": false
+      },
+      "ate": {
+        "fala": "Se tivesse dito",
+        "offset": -0.15,
+        "fim": false
+      },
+      "frente": true,
+      "entrada": "fixa",
+      "seca": true,
+      "fundoIntegral": true
+    },
+    {
+      "id": "troca-pista-r",
+      "arte": "aliado-troca-pista",
+      "x": 863,
+      "y": 196,
+      "escala": 1,
+      "de": {
+        "fala": "Quer experimentar a troca de cavalo? Na prática desta aula, mexa nas peças do curral. Se preferir fazer no papel, o desenho tá na página quatro da apostila.",
+        "offset": 0.02,
+        "fim": false
+      },
+      "ate": {
+        "fala": "Se preferir fazer",
+        "offset": 0.01,
+        "fim": false
+      },
+      "frente": false,
+      "entrada": "crescer",
+      "seca": true
+    },
+    {
+      "id": "apoio4",
+      "arte": "aliado-apoio4",
+      "x": 863,
+      "y": 196,
+      "escala": 1,
+      "de": {
+        "fala": "Se preferir fazer",
+        "offset": 0.01,
+        "fim": false
+      },
+      "frente": false,
+      "entrada": "fixa",
+      "seca": true
+    },
+    {
+      "id": "pista-cap3",
+      "arte": "aliado-pista-cap3",
+      "x": 0,
+      "y": 0,
+      "escala": 1,
+      "ate": {
+        "fala": "Quando eu falo em habilidades cognitivas, tô falando das habilidades que a gente usa pra pensar e aprender. As funções executivas fazem parte delas. Agora, será que tem um jeito de praticar as três naquela corrida?",
+        "offset": -0.11,
+        "fim": false
+      },
+      "frente": true,
+      "entrada": "fixa",
+      "seca": true,
+      "fundoIntegral": true
+    }
+  ],
+  "camera": [
+    {
+      "alvo": "helena",
+      "zoom": 1.59,
+      "centroX": 607,
+      "centroY": 364,
+      "entradaS": 0,
+      "saidaS": 0,
+      "plano": "medio-da-professora",
+      "de": {
+        "fala": "Quando eu falo em habilidades cognitivas, tô falando das habilidades que a gente usa pra pensar e aprender. As funções executivas fazem parte delas. Agora, será que tem um jeito de praticar as três naquela corrida?",
+        "offset": -0.11,
+        "fim": false
+      },
+      "ate": {
+        "fala": "das habilidades que",
+        "offset": 0.18,
+        "fim": false
+      }
+    },
+    {
+      "alvo": "helena",
+      "zoom": 1.59,
+      "centroX": 607,
+      "centroY": 364,
+      "entradaS": 0,
+      "saidaS": 0,
+      "plano": "medio-da-professora",
+      "de": {
+        "fala": "Agora será",
+        "offset": 0.02,
+        "fim": false
+      },
+      "ate": {
+        "fala": "Lembra da corrida do Dedé? Agora imagina o Júlio fazendo um convite diferente.",
+        "offset": -0.36,
+        "fim": false
+      }
+    },
+    {
+      "alvo": "helena",
+      "zoom": 1.59,
+      "centroX": 607,
+      "centroY": 364,
+      "entradaS": 0,
+      "saidaS": 0,
+      "plano": "medio-da-professora",
+      "de": {
+        "fala": "É por isso que uma das minhas ferramentas preferidas pra trabalhar essas habilidades é a criação de jogos. É como montar sem o manual. A criança pensa numa regra, precisa lembrar dela enquanto monta, segurar a vontade de sair mexendo em tudo e testar uma coisa de cada vez.",
+        "offset": -0.04,
+        "fim": false
+      },
+      "ate": {
+        "fala": "é a criação de jogos",
+        "offset": -0.17,
+        "fim": false
+      }
+    },
+    {
+      "alvo": "helena",
+      "zoom": 1.59,
+      "centroX": 607,
+      "centroY": 364,
+      "entradaS": 0,
+      "saidaS": 0,
+      "plano": "medio-da-professora",
+      "de": {
+        "fala": "E dá uma vontade",
+        "offset": -0.1,
+        "fim": false
+      },
+      "ate": {
+        "fala": "Reparou no que o Júlio fez? Na hora de assistir, ele fez companhia. Durante a corrida, deixou o filho dirigir. E, na hora de inventar a pista, ele só contou por onde passaria. Se tivesse dito Põe uma chave aí, de quem teria sido a ideia?",
+        "offset": 0.89,
+        "fim": false
+      }
+    },
+    {
+      "alvo": "helena",
+      "zoom": 1.59,
+      "centroX": 607,
+      "centroY": 364,
+      "entradaS": 0,
+      "saidaS": 0,
+      "plano": "medio-da-professora",
+      "de": {
+        "fala": "Se tivesse dito",
+        "offset": 0.15,
+        "fim": false
+      },
+      "ate": {
+        "fala": "Quer experimentar a troca de cavalo? Na prática desta aula, mexa nas peças do curral. Se preferir fazer no papel, o desenho tá na página quatro da apostila.",
+        "offset": -0.17,
+        "fim": false
+      }
+    }
+  ],
+  "gestos": [
+    {
+      "ator": "helena",
+      "em": {
+        "fala": "Quando eu falo em habilidades cognitivas, tô falando das habilidades que a gente usa pra pensar e aprender. As funções executivas fazem parte delas. Agora, será que tem um jeito de praticar as três naquela corrida?",
+        "offset": 0.33,
+        "fim": false
+      },
+      "pose": "cara-curiosa",
+      "segundos": 2.1
+    },
+    {
+      "ator": "helena",
+      "em": "As funções executivas",
+      "pose": "apresentar",
+      "segundos": 1.9
+    },
+    {
+      "ator": "julio",
+      "em": {
+        "fala": "Se a pista fosse sua, filho, como é que ela ia ser?",
+        "offset": 0.13,
+        "fim": false
+      },
+      "pose": "olhar",
+      "segundos": 2.31,
+      "alvo": "dede-inventor"
+    },
+    {
+      "ator": "dede-inventor",
+      "em": {
+        "fala": "Ia ter um atalho aqui, ó. Por dentro do túnel.",
+        "offset": 0.07,
+        "fim": false
+      },
+      "pose": "cara-feliz",
+      "segundos": 1.59
+    },
+    {
+      "ator": "dede-inventor",
+      "em": {
+        "fala": "Ah, assim fica muito fácil! Pra abrir o túnel tem que pegar uma chave.",
+        "offset": 0.21,
+        "fim": false
+      },
+      "pose": "cara-surpresa",
+      "segundos": 1.28
+    },
+    {
+      "ator": "helena",
+      "em": {
+        "fala": "Na hora de jogar, o Dedé decidiu quando frear. Agora ele inventou uma regra. O que o pai vai ter que fazer se quiser passar pelo túnel?",
+        "offset": 0.28,
+        "fim": false
+      },
+      "pose": "apresentar",
+      "segundos": 1.4
+    },
+    {
+      "ator": "helena",
+      "em": {
+        "fala": "É por isso que uma das minhas ferramentas preferidas pra trabalhar essas habilidades é a criação de jogos. É como montar sem o manual. A criança pensa numa regra, precisa lembrar dela enquanto monta, segurar a vontade de sair mexendo em tudo e testar uma coisa de cada vez.",
+        "offset": 0.22,
+        "fim": false
+      },
+      "pose": "cara-feliz",
+      "segundos": 2.2
+    },
+    {
+      "ator": "helena",
+      "em": "A criança pensa",
+      "pose": "pensar",
+      "segundos": 1.6
+    },
+    {
+      "ator": "helena",
+      "em": "O que eu gosto",
+      "pose": "apresentar",
+      "segundos": 1.63
+    },
+    {
+      "ator": "helena",
+      "em": "E dá uma vontade",
+      "pose": "cara-feliz",
+      "segundos": 2.48
+    },
+    {
+      "ator": "dede-inventor",
+      "em": "Durante a corrida",
+      "pose": "cara-feliz",
+      "segundos": 1.9
+    },
+    {
+      "ator": "julio",
+      "em": "E na hora de inventar",
+      "pose": "cara-curiosa",
+      "segundos": 1.45
+    },
+    {
+      "ator": "helena",
+      "em": {
+        "fala": "Quer experimentar a troca de cavalo? Na prática desta aula, mexa nas peças do curral. Se preferir fazer no papel, o desenho tá na página quatro da apostila.",
+        "offset": 0.17,
+        "fim": false
+      },
+      "pose": "apresentar",
+      "segundos": 1.75
+    }
+  ],
+  "situacoes": [
+    {
+      "acao": "Um atalho na pista",
+      "ilustracao": "pista-cap3"
+    }
+  ],
+  "dialogos": [
+    {
+      "ator": "julio",
+      "fala": "Se a pista fosse sua, filho, como é que ela ia ser?",
+      "tomada": "aliado-pista-fala-84-e26cef05aa33"
+    },
+    {
+      "ator": "dede-inventor",
+      "fala": "Ia ter um atalho aqui, ó. Por dentro do túnel.",
+      "tomada": "aliado-pista-fala-85-fc61368845bf"
+    },
+    {
+      "ator": "julio",
+      "fala": "Então eu vou pelo túnel toda vez!",
+      "tomada": "aliado-pista-fala-86-3cd6071a3cac"
+    },
+    {
+      "ator": "dede-inventor",
+      "fala": "Ah, assim fica muito fácil! Pra abrir o túnel tem que pegar uma chave.",
+      "tomada": "aliado-pista-fala-87-f75c8eb236e9"
+    },
+    {
+      "ator": "julio",
+      "fala": "E onde é que eu pego a chave?",
+      "tomada": "aliado-pista-fala-88-293fae5cd39d"
+    },
+    {
+      "ator": "dede-inventor",
+      "fala": "Tem que dar essa voltinha aqui, ó!",
+      "tomada": "aliado-pista-fala-89-9964e7a45cbd"
+    }
+  ],
+  "som": {
+    "ambiente": "nenhum",
+    "volume": 0.73,
+    "efeitos": [
+      {
+        "em": {
+          "fala": "Ia ter um atalho aqui, ó. Por dentro do túnel.",
+          "offset": 1.56,
+          "fim": false
+        },
+        "efeito": "tecido",
+        "volume": 0.12
+      },
+      {
+        "em": {
+          "fala": "Tem que dar essa voltinha aqui, ó!",
+          "offset": 1.02,
+          "fim": false
+        },
+        "efeito": "clique",
+        "volume": 0.12
+      }
+    ]
+  }
+}

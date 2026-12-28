@@ -134,7 +134,18 @@
       "origem": "docs/aulas-interativas/pais/educacao-financeira/roteiros/curso.json",
       "hashFala": "df5b5a1a839864da57fbc553eca74662b8cd632a26d5f1c76b62f20fcd8d422f",
       "locutor": "helena",
-      "direcao": "Helena em repouso ao lado do cartão Nesta semana, com a sacola e a ficha desenhadas e a linha em branco esperando."
+      "direcao": "Helena em repouso ao lado do cartão Nesta semana, com a sacola e a ficha desenhadas e a linha em branco esperando.",
+      "identificacaoVisual": {
+        "nome": "Helena Oliveira",
+        "formacao": "Educadora e engenheira de software",
+        "arte": "identificacao-pais-helena.svg",
+        "duracaoS": 5,
+        "x": 616,
+        "y": 640,
+        "largura": 1220,
+        "altura": 230,
+        "ancora": "Agora eu volto para casa"
+      }
     },
     {
       "clipe": "olitef-realizador-responsaveis-casa-a02",

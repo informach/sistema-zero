@@ -555,6 +555,9 @@ export function prepare(e: Entry, r: Recipe, out: string, draft: boolean) {
         [to, 0],
       ])
     }
+    // Um ator pode voltar depois de um corte. Os gestos e as falas devem
+    // caber em uma aparição completa, sem atravessar o intervalo entre elas.
+    const aparicoes = new Map<string, number[][]>()
     for (const obj of [
       ...r.pecas.filter((p) => !p.frente),
       ...r.atores,
@@ -620,6 +623,7 @@ export function prepare(e: Entry, r: Recipe, out: string, draft: boolean) {
           spans.push([i, j])
           lastExit = j
         }
+        aparicoes.set(obj.id, spans)
         for (const g of guests.filter((g) => g.actor === obj.id))
           if (!spans.some(([i, j]) => g.from / 30 >= i! && g.to / 30 <= j!))
             throw Error('Fala fora de cena ' + obj.id)
@@ -991,7 +995,8 @@ export function prepare(e: Entry, r: Recipe, out: string, draft: boolean) {
     for (const g of r.gestos) {
       const t = time(g.em),
         box = boxes.get(g.ator)!
-      if (t < box.start || t + (g.segundos ?? 0) > box.end)
+      const intervalos = aparicoes.get(g.ator) ?? [[box.start, box.end]]
+      if (!intervalos.some(([a, b]) => t >= a! && t + (g.segundos ?? 0) <= b!))
         throw Error('Gesto fora de cena ' + g.ator)
       check(t - 0.22, t, g.ator, g.junto, g.pose)
       if (g.pose === 'telhado') check(t - 0.64, t, g.ator, g.junto)
@@ -1059,12 +1064,13 @@ export function prepare(e: Entry, r: Recipe, out: string, draft: boolean) {
         entrada = c.entradaS ?? (start === 0 ? 0 : 0.5),
         saida = c.saidaS ?? (end === duration ? 0 : 0.38),
         b = boxes.get(c.alvo)!
+      const ator = r.atores.find((a) => a.id === c.alvo)
+      const retorno = ator?.retornos.find((a) => start >= time(a.de) && end <= time(a.ate))
       if (
         start - entrada < until - 0.001 ||
         end + saida > duration + 0.001 ||
         start >= end ||
-        start < b.start ||
-        end > b.end
+        (!retorno && (start < b.start || end > b.end))
       )
         throw Error('Plano inválido ' + c.alvo)
       check(start - entrada, start + 1 / 30, c.alvo, c.junto)
@@ -1093,7 +1099,7 @@ export function prepare(e: Entry, r: Recipe, out: string, draft: boolean) {
       const y = c.centroY ?? 540 - view.y / view.scale
       const group = c.compor?.find((v) => v.ids.includes(c.alvo))
       const s = group?.escala ?? 1
-      const actor = r.atores.find((a) => a.id === c.alvo)
+      const actor = retorno ?? ator
       const left = (actor ? actor.x - 100 * actor.escala : pos.x) * s + (group?.dx ?? 0)
       const right = left + (actor ? 200 * actor.escala : b.width * pos.ratio) * s
       const top = (actor ? actor.y + 45 * actor.escala : pos.y) * s + (group?.dy ?? 0)
