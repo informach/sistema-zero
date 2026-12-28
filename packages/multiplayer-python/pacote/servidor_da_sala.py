@@ -222,6 +222,10 @@ class Servidor:
         self._desligar(lugar, motivo)
         if ligado and not self._fechada.is_set() and self.lugares.get(lugar.vaga) is lugar:
             self.sala.soltar_movimento(lugar.vaga)
+            # Toda queda aparece no terminal da sala, também a da conexão lenta (a rede do computador
+            # sumiu e os estados se acumularam) e a de mensagem fora do protocolo.
+            self.mostrar(f'Jogador {lugar.vaga} caiu. O lugar fica guardado por '
+                         f'{int(PRAZO_PARA_VOLTAR)} segundos.')
 
     # ------------------------------------------------------------- conexões
     async def atender(self, leitor, escritor):
@@ -297,8 +301,6 @@ class Servidor:
         finally:
             if lugar is not None and lugar.escritor is escritor:
                 self._cair(lugar)
-                self.mostrar(f'Jogador {lugar.vaga} caiu. O lugar fica guardado por '
-                             f'{int(PRAZO_PARA_VOLTAR)} segundos.')
             if not escritor.is_closing():
                 escritor.close()
 

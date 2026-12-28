@@ -109,6 +109,28 @@ class ServidorDaSala(unittest.TestCase):
             esperar(lambda o=outra: campo(ultimo(o, self.guardados), 'contador') == 2,
                     mensagem='os outros veem o mesmo placar')
 
+    def test_a_conexao_lenta_cai_aparece_no_terminal_e_volta_pela_chave(self):
+        # Ensaio da rede de casa (28/12): a rede de um computador sumiu 30 s, os estados se
+        # acumularam, a sala derrubou a conexão lenta e ele voltou pela chave, mas o terminal da sala
+        # não disse que ele tinha caído (só "Jogador N na sala" na volta).
+        self.entrar_quatro()
+        self.comecar()
+        segunda = self.conexoes[1]
+        vaga = segunda.vaga
+
+        def derrubar(servidor):
+            servidor._cair(servidor.lugares[vaga], 'lenta')
+        self.sala.ler(derrubar)
+        esperado = f'Jogador {vaga} caiu. O lugar fica guardado por 60 segundos.'
+        esperar(lambda: esperado in self.sala.mensagens, mensagem='a queda no terminal')
+        self.assertEqual(self.sala.mensagens.count(esperado), 1)
+        # A biblioteca recebe a recusa "lenta" e volta sozinha com a mesma chave, ao mesmo lugar.
+        entradas = lambda: sum(m.startswith(f'Jogador {vaga} na sala (') for m in self.sala.mensagens)  # noqa: E731
+        esperar(lambda: entradas() >= 2, mensagem='a volta pela chave')
+        esperar(lambda: segunda.conectada, mensagem='a conexão de volta')
+        self.assertEqual(segunda.vaga, vaga)
+        self.assertEqual(self.sala.ler(lambda s: sorted(s.lugares)), [1, 2, 3, 4])
+
     def test_quem_caiu_e_nao_voltou_libera_o_lugar_depois_do_prazo(self):
         prazo = servidor_da_sala.PRAZO_PARA_VOLTAR
         servidor_da_sala.PRAZO_PARA_VOLTAR = 0.5

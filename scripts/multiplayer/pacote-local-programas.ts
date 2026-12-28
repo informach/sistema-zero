@@ -257,6 +257,9 @@ def capturar():
         return
     if not ensaio['movidos'] >= set(objetos):
         return
+    # O raylib junta os desenhos num lote e só manda ao OpenGL no end_drawing (ou no end_mode_3d):
+    # sem descarregar o lote antes, a leitura da tela pegaria só o fundo (o 2D pegou).
+    rl_draw_render_batch_active()
     imagem = load_image_from_screen()
     caminho = os.path.join(QUADROS, f'quadro-jogador-{sz.my_player()}.png')
     export_image(imagem, caminho)
@@ -298,6 +301,9 @@ def capturar():
         return
     if not ensaio['movidos'] >= set(objetos):
         return
+    # O raylib junta os desenhos num lote e só manda ao OpenGL no end_drawing (ou no end_mode_3d):
+    # sem descarregar o lote antes, a leitura da tela pegaria só o fundo (o 2D pegou).
+    rl_draw_render_batch_active()
     imagem = load_image_from_screen()
     caminho = os.path.join(QUADROS, f'quadro-jogador-{sz.my_player()}.png')
     export_image(imagem, caminho)

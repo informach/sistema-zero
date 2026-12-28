@@ -377,8 +377,15 @@ try {
   if ((queda.ultimo as number) < ultimoDosOutros - 90)
     throw new Error(`O pc${QUEM_CAI} não acompanhou a partida depois da volta.`)
   const vagaQueCaiu = queda.vaga as number
+  // A sala percebeu a queda (a conexão parada acumulou estados e caiu) e o pc3 voltou pela chave do
+  // lugar: uma segunda entrada do mesmo endereço, na MESMA vaga.
   relatorio.salaViuAQueda = aberta.saida.includes(`Jogador ${vagaQueCaiu} caiu.`)
-  relatorio.voltouPelaChave = (queda.entradas as number) >= 2
+  relatorio.voltouPelaChave =
+    entradas.filter((e) => e.de === ip(QUEM_CAI) && e.vaga === vagaQueCaiu).length >= 2
+  if (!relatorio.salaViuAQueda)
+    throw new Error(`A sala não mostrou a queda do jogador ${vagaQueCaiu}.`)
+  if (!relatorio.voltouPelaChave)
+    throw new Error(`O pc${QUEM_CAI} não voltou pela chave ao lugar ${vagaQueCaiu}.`)
   relatorio.hashes = {
     ticksDoKernel: doKernel.size,
     ticksVistosPelosQuatro: comuns.length,
