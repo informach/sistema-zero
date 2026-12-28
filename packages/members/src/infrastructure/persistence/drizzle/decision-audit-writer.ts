@@ -15,6 +15,10 @@ type Pending = {
 // Uma página qualifica quatro bibliotecas em paralelo. Limitar também as rajadas de outras telas.
 const LIMIT = 4
 const WINDOW_MS = 2
+// Na abertura de uma biblioteca, a leitura e o início são independentes. As
+// conferências podem terminar alguns milissegundos à parte. Esperar só a partir
+// da primeira, sem prolongar com novas chegadas nem bloquear o lote seguinte.
+const LIBRARY_WINDOW_MS = 12
 
 /**
  * Só agrupa a escrita de decisões já verificadas do mesmo ator e perfil. Uma linha e um id por
@@ -41,7 +45,10 @@ export class DecisionAuditWriter {
       batch = {
         rows: [],
         done: Promise.withResolvers<void>(),
-        timer: setTimeout(() => this.flush(key), WINDOW_MS),
+        timer: setTimeout(
+          () => this.flush(key),
+          row.resource.kind === 'activity_library' ? LIBRARY_WINDOW_MS : WINDOW_MS,
+        ),
       }
       this.pending.set(key, batch)
     }
