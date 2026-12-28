@@ -131,7 +131,7 @@ describe('a prova de ausência de uso do Multiplayer (MP-44, ponto aberto do MP-
     const pro = (await proProject('cooperative', 'game-2d')) as unknown as Project
     // O jogo da família usa o Multiplayer no script.js.
     expect(await refused(pro)).toContain('public/script.js')
-    const clean = {
+    const clean: Project = {
       ...pro,
       tree: {
         ...pro.tree,
@@ -142,9 +142,9 @@ describe('a prova de ausência de uso do Multiplayer (MP-44, ponto aberto do MP-
     expect(await proveMultiplayerAbsence(clean)).toEqual({ ok: true })
     expect(multiplayerRemovalNeedsReview(clean)).toBe(false)
     // A cópia do Multiplayer alterada é código do autor: ela define o global e recusa.
-    const sdk = clean.tree['public/sz-ext/multiplayer.js']
+    const sdk = clean.tree?.['public/sz-ext/multiplayer.js']
     if (sdk?.kind !== 'file') throw new Error('Sem a cópia do Multiplayer.')
-    const altered = {
+    const altered: Project = {
       ...clean,
       tree: {
         ...clean.tree,
