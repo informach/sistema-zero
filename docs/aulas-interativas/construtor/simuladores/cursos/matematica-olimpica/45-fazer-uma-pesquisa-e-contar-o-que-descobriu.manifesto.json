@@ -41,46 +41,17 @@
                   "title": "Uma resposta de cada vez",
                   "goal": "No Laboratório, registre cada resposta na coluna do sabor escolhido. No fim, conte quantas crianças responderam.",
                   "help": "Leia a resposta no alto e toque no mesmo sabor. Cada voto aumenta uma barra.",
-                  "apps": [
-                    "Laboratório",
-                    "Calculadora"
-                  ],
+                  "apps": ["Laboratório", "Calculadora"],
                   "model": "votos",
-                  "data": [
-                    0,
-                    1,
-                    0,
-                    3,
-                    2,
-                    0,
-                    1,
-                    0,
-                    3,
-                    0,
-                    2,
-                    1,
-                    0,
-                    3,
-                    1,
-                    0
-                  ],
-                  "labels": [
-                    "Morango",
-                    "Uva",
-                    "Coco",
-                    "Manga"
-                  ],
+                  "data": [0, 1, 0, 3, 2, 0, 1, 0, 3, 0, 2, 1, 0, 3, 1, 0],
+                  "labels": ["Morango", "Uva", "Coco", "Manga"],
                   "files": [],
                   "pages": [],
                   "fields": [
                     {
                       "id": "fim",
                       "label": "Quantas respostas?",
-                      "choices": [
-                        "14",
-                        "16",
-                        "17"
-                      ]
+                      "choices": ["14", "16", "17"]
                     }
                   ],
                   "id": "ct-2-45-1"
@@ -90,88 +61,33 @@
                   "rules": [
                     {
                       "key": "total",
-                      "accept": [
-                        "16"
-                      ],
+                      "accept": ["16"],
                       "hint": "Ainda há votos para registrar."
                     },
                     {
                       "key": "campo:fim",
-                      "accept": [
-                        "16"
-                      ],
+                      "accept": ["16"],
                       "hint": "Some os números das barras."
                     }
                   ],
                   "example": [
-                    [
-                      "voto",
-                      "0"
-                    ],
-                    [
-                      "voto",
-                      "1"
-                    ],
-                    [
-                      "voto",
-                      "0"
-                    ],
-                    [
-                      "voto",
-                      "3"
-                    ],
-                    [
-                      "voto",
-                      "2"
-                    ],
-                    [
-                      "voto",
-                      "0"
-                    ],
-                    [
-                      "voto",
-                      "1"
-                    ],
-                    [
-                      "voto",
-                      "0"
-                    ],
-                    [
-                      "voto",
-                      "3"
-                    ],
-                    [
-                      "voto",
-                      "0"
-                    ],
-                    [
-                      "voto",
-                      "2"
-                    ],
-                    [
-                      "voto",
-                      "1"
-                    ],
-                    [
-                      "voto",
-                      "0"
-                    ],
-                    [
-                      "voto",
-                      "3"
-                    ],
-                    [
-                      "voto",
-                      "1"
-                    ],
-                    [
-                      "voto",
-                      "0"
-                    ],
-                    [
-                      "campo:fim",
-                      "16"
-                    ]
+                    ["voto", "0"],
+                    ["voto", "1"],
+                    ["voto", "0"],
+                    ["voto", "3"],
+                    ["voto", "2"],
+                    ["voto", "0"],
+                    ["voto", "1"],
+                    ["voto", "0"],
+                    ["voto", "3"],
+                    ["voto", "0"],
+                    ["voto", "2"],
+                    ["voto", "1"],
+                    ["voto", "0"],
+                    ["voto", "3"],
+                    ["voto", "1"],
+                    ["voto", "0"],
+                    ["campo:fim", "16"]
                   ],
                   "explanation": "Cada criança entrou na contagem uma vez.",
                   "id": "ct-2-45-1"
@@ -186,9 +102,7 @@
                 "version": 1,
                 "kind": "faisca_game",
                 "prompt": "Monte o gráfico com os votos da turma.",
-                "hints": [
-                  "Suba cada coluna até o número da tabela."
-                ],
+                "hints": ["Suba cada coluna até o número da tabela."],
                 "config": {
                   "mechanic": "aula_con_ano",
                   "tema": "#b5470a",
@@ -196,21 +110,11 @@
                     "tipo": "grafico",
                     "desenho": "colunas",
                     "titulo": "O sabor preferido",
-                    "categorias": [
-                      "morango",
-                      "uva",
-                      "coco",
-                      "manga"
-                    ],
+                    "categorias": ["morango", "uva", "coco", "manga"],
                     "series": [
                       {
                         "nome": "votos",
-                        "valores": [
-                          7,
-                          4,
-                          2,
-                          3
-                        ]
+                        "valores": [7, 4, 2, 3]
                       }
                     ],
                     "passo": 1,
@@ -219,22 +123,13 @@
                   },
                   "painel": {
                     "titulo": "O gráfico",
-                    "linhas": [
-                      "Queremos comparar",
-                      "os quatro sabores."
-                    ]
+                    "linhas": ["Queremos comparar", "os quatro sabores."]
                   },
                   "antes": {
                     "pergunta": "Para comparar os sabores, qual gráfico ajuda mais?",
-                    "cartas": [
-                      "De linha",
-                      "De colunas"
-                    ]
+                    "cartas": ["De linha", "De colunas"]
                   },
-                  "plano": [
-                    "Escolher o gráfico",
-                    "Montar as colunas"
-                  ]
+                  "plano": ["Escolher o gráfico", "Montar as colunas"]
                 },
                 "solution": {
                   "mechanic": "aula_con_ano",
@@ -258,9 +153,7 @@
                 "version": 1,
                 "kind": "faisca_game",
                 "prompt": "Monte a frase que conta o que a pesquisa descobriu.",
-                "hints": [
-                  "Olhe o gráfico: que sabor teve mais votos? Quantos?"
-                ],
+                "hints": ["Olhe o gráfico: que sabor teve mais votos? Quantos?"],
                 "config": {
                   "mechanic": "aula_con_ano",
                   "tema": "#b5470a",
@@ -273,42 +166,26 @@
                           "texto": "Perguntamos o sabor preferido a"
                         },
                         {
-                          "opcoes": [
-                            "16 crianças da turma",
-                            "todas as crianças do Brasil"
-                          ]
+                          "opcoes": ["16 crianças da turma", "todas as crianças do Brasil"]
                         },
                         {
                           "texto": "e o mais votado foi"
                         },
                         {
-                          "opcoes": [
-                            "uva",
-                            "morango",
-                            "manga"
-                          ]
+                          "opcoes": ["uva", "morango", "manga"]
                         },
                         {
                           "texto": ", com"
                         },
                         {
-                          "opcoes": [
-                            "4 votos",
-                            "7 votos",
-                            "16 votos"
-                          ]
+                          "opcoes": ["4 votos", "7 votos", "16 votos"]
                         }
                       ]
                     }
                   },
                   "painel": {
                     "titulo": "Os votos",
-                    "linhas": [
-                      "morango: 7",
-                      "uva: 4",
-                      "manga: 3",
-                      "coco: 2"
-                    ]
+                    "linhas": ["morango: 7", "uva: 4", "manga: 3", "coco: 2"]
                   },
                   "depois": {
                     "pergunta": "Dá para dizer que morango é o preferido do Brasil inteiro?",
@@ -318,24 +195,11 @@
                       "Dá, porque o gráfico mostra"
                     ]
                   },
-                  "plano": [
-                    "Montar a conclusão",
-                    "Pensar em quem ouviu"
-                  ]
+                  "plano": ["Montar a conclusão", "Pensar em quem ouviu"]
                 },
                 "solution": {
                   "mechanic": "aula_con_ano",
-                  "aceita": [
-                    [
-                      0
-                    ],
-                    [
-                      1
-                    ],
-                    [
-                      1
-                    ]
-                  ],
+                  "aceita": [[0], [1], [1]],
                   "porItem": [
                     "Quem respondeu foi só a turma. O Brasil tem muito mais crianças.",
                     "Olhe a lista: que sabor teve mais votos?",
@@ -369,17 +233,13 @@
       "title": "A pergunta e as respostas",
       "objective": "Planejar uma pesquisa, anotar e somar as respostas, escolher o gráfico que combina com os dados e escrever uma conclusão que diga só o que a pesquisa mostrou.",
       "intent": "explanation",
-      "blockKeys": [
-        "video-45-ideia"
-      ],
+      "blockKeys": ["video-45-ideia"],
       "workspaceKey": null,
       "externalTool": null,
       "pendingMedia": [],
       "completion": {
         "version": 1,
-        "blockIds": [
-          "video-45-ideia"
-        ]
+        "blockIds": ["video-45-ideia"]
       }
     },
     {
@@ -387,17 +247,13 @@
       "title": "O gráfico certo e a conclusão",
       "objective": "Planejar uma pesquisa, anotar e somar as respostas, escolher o gráfico que combina com os dados e escrever uma conclusão que diga só o que a pesquisa mostrou.",
       "intent": "explanation",
-      "blockKeys": [
-        "video-45-ideia-1"
-      ],
+      "blockKeys": ["video-45-ideia-1"],
       "workspaceKey": null,
       "externalTool": null,
       "pendingMedia": [],
       "completion": {
         "version": 1,
-        "blockIds": [
-          "video-45-ideia-1"
-        ]
+        "blockIds": ["video-45-ideia-1"]
       }
     },
     {
@@ -405,17 +261,13 @@
       "title": "Faça você",
       "objective": "Planejar uma pesquisa, anotar e somar as respostas, escolher o gráfico que combina com os dados e escrever uma conclusão que diga só o que a pesquisa mostrou.",
       "intent": "application",
-      "blockKeys": [
-        "faca-voce"
-      ],
+      "blockKeys": ["faca-voce"],
       "workspaceKey": null,
       "externalTool": null,
       "pendingMedia": [],
       "completion": {
         "version": 1,
-        "blockIds": [
-          "faca-voce"
-        ]
+        "blockIds": ["faca-voce"]
       }
     },
     {
@@ -423,17 +275,13 @@
       "title": "Olho no engano: uma turma não é o Brasil inteiro",
       "objective": "Planejar uma pesquisa, anotar e somar as respostas, escolher o gráfico que combina com os dados e escrever uma conclusão que diga só o que a pesquisa mostrou.",
       "intent": "explanation",
-      "blockKeys": [
-        "video-45-conferir"
-      ],
+      "blockKeys": ["video-45-conferir"],
       "workspaceKey": null,
       "externalTool": null,
       "pendingMedia": [],
       "completion": {
         "version": 1,
-        "blockIds": [
-          "video-45-conferir"
-        ]
+        "blockIds": ["video-45-conferir"]
       }
     }
   ]

@@ -83,24 +83,12 @@
                       ]
                     }
                   ],
-                  "exemplo": [
-                    0,
-                    3,
-                    4,
-                    2
-                  ]
+                  "exemplo": [0, 3, 4, 2]
                 },
                 "solution": {
                   "mechanic": "aula_ct_computacao",
                   "cena": "som",
-                  "planos": [
-                    [
-                      1,
-                      2,
-                      3,
-                      4
-                    ]
-                  ],
+                  "planos": [[1, 2, 3, 4]],
                   "ajuste": "Comece na peça que recebe som do ambiente.",
                   "tente": "O começo do caminho está certo. Compare a etapa marcada com a peça escolhida: ela faz esse trabalho?",
                   "explanation": "A gravação entrou pelo microfone, foi processada, guardada e saiu pelo alto-falante."
@@ -125,10 +113,7 @@
                   "title": "O som para a turma",
                   "goal": "Em Ajustes, escolha a saída que permite à turma toda ouvir o canto da ave.",
                   "help": "Fones ficam perto dos ouvidos de uma pessoa. Procure uma saída para o ambiente.",
-                  "apps": [
-                    "Ajustes",
-                    "Arquivos"
-                  ],
+                  "apps": ["Ajustes", "Arquivos"],
                   "model": "desktop",
                   "data": [],
                   "labels": [],
@@ -142,18 +127,11 @@
                   "rules": [
                     {
                       "key": "saida",
-                      "accept": [
-                        "Caixas"
-                      ],
+                      "accept": ["Caixas"],
                       "hint": "Escolha a saída para o grupo."
                     }
                   ],
-                  "example": [
-                    [
-                      "saida",
-                      "Caixas"
-                    ]
-                  ],
+                  "example": [["saida", "Caixas"]],
                   "explanation": "As caixas espalham o som pelo ambiente.",
                   "id": "ct-0-7-2"
                 }
@@ -170,17 +148,13 @@
       "title": "A viagem da foto",
       "objective": "Conectar dispositivos às funções e explicar como o sistema operacional organiza os pedidos de um programa.",
       "intent": "explanation",
-      "blockKeys": [
-        "video-1"
-      ],
+      "blockKeys": ["video-1"],
       "workspaceKey": null,
       "externalTool": null,
       "pendingMedia": [],
       "completion": {
         "version": 1,
-        "blockIds": [
-          "video-1"
-        ]
+        "blockIds": ["video-1"]
       }
     },
     {
@@ -188,17 +162,13 @@
       "title": "Quem leva o pedido",
       "objective": "Conectar dispositivos às funções e explicar como o sistema operacional organiza os pedidos de um programa.",
       "intent": "explanation",
-      "blockKeys": [
-        "video-2"
-      ],
+      "blockKeys": ["video-2"],
       "workspaceKey": null,
       "externalTool": null,
       "pendingMedia": [],
       "completion": {
         "version": 1,
-        "blockIds": [
-          "video-2"
-        ]
+        "blockIds": ["video-2"]
       }
     },
     {
@@ -206,17 +176,13 @@
       "title": "Faça você",
       "objective": "Conectar dispositivos às funções e explicar como o sistema operacional organiza os pedidos de um programa.",
       "intent": "application",
-      "blockKeys": [
-        "faca-voce"
-      ],
+      "blockKeys": ["faca-voce"],
       "workspaceKey": null,
       "externalTool": null,
       "pendingMedia": [],
       "completion": {
         "version": 1,
-        "blockIds": [
-          "faca-voce"
-        ]
+        "blockIds": ["faca-voce"]
       }
     }
   ]

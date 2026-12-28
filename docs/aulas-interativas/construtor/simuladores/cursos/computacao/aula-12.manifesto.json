@@ -44,42 +44,23 @@
                   "grupos": [
                     {
                       "nome": "Antes",
-                      "opcoes": [
-                        "Marcas no papel",
-                        "Soma automática"
-                      ]
+                      "opcoes": ["Marcas no papel", "Soma automática"]
                     },
                     {
                       "nome": "Agora",
-                      "opcoes": [
-                        "Caderno faz a soma",
-                        "Planilha soma os dados"
-                      ]
+                      "opcoes": ["Caderno faz a soma", "Planilha soma os dados"]
                     },
                     {
                       "nome": "Cuidado",
-                      "opcoes": [
-                        "Ignorar cópias",
-                        "Conferir duplicações"
-                      ]
+                      "opcoes": ["Ignorar cópias", "Conferir duplicações"]
                     }
                   ],
-                  "exemplo": [
-                    1,
-                    0,
-                    0
-                  ]
+                  "exemplo": [1, 0, 0]
                 },
                 "solution": {
                   "mechanic": "aula_ct_computacao",
                   "cena": "antes",
-                  "planos": [
-                    [
-                      0,
-                      1,
-                      1
-                    ]
-                  ],
+                  "planos": [[0, 1, 1]],
                   "ajuste": "Pense em antes do computador: como a equipe contava as aves?",
                   "tente": "O antes está certo. Agora: o que a planilha faz hoje? E o que a pessoa ainda precisa conferir?",
                   "explanation": "A planilha acelerou a soma. A equipe ainda precisa conferir os registros."
@@ -104,10 +85,7 @@
                   "title": "A câmera da trilha",
                   "goal": "Em Texto, escreva uma nota sobre a câmera da trilha. Salve com um nome à sua escolha. Marque também uma vantagem e um cuidado.",
                   "help": "Conte o que a câmera ajuda a observar e que proteção as imagens precisam. Não escreva dados pessoais.",
-                  "apps": [
-                    "Texto",
-                    "Arquivos"
-                  ],
+                  "apps": ["Texto", "Arquivos"],
                   "model": "desktop",
                   "data": [],
                   "labels": [],
@@ -117,18 +95,12 @@
                     {
                       "id": "p0",
                       "label": "Vantagem",
-                      "choices": [
-                        "Observar à noite",
-                        "Eliminar toda revisão"
-                      ]
+                      "choices": ["Observar à noite", "Eliminar toda revisão"]
                     },
                     {
                       "id": "p1",
                       "label": "Cuidado",
-                      "choices": [
-                        "Publicar tudo",
-                        "Revisar e proteger as imagens"
-                      ]
+                      "choices": ["Publicar tudo", "Revisar e proteger as imagens"]
                     }
                   ],
                   "id": "ct-0-12-2"
@@ -138,23 +110,17 @@
                   "rules": [
                     {
                       "key": "escreveu",
-                      "accept": [
-                        "sim"
-                      ],
+                      "accept": ["sim"],
                       "hint": "Escreva uma frase curta e salve o texto."
                     },
                     {
                       "key": "campo:p0",
-                      "accept": [
-                        "Observar à noite"
-                      ],
+                      "accept": ["Observar à noite"],
                       "hint": "A câmera registra. Quem confere?"
                     },
                     {
                       "key": "campo:p1",
-                      "accept": [
-                        "Revisar e proteger as imagens"
-                      ],
+                      "accept": ["Revisar e proteger as imagens"],
                       "hint": "Uma pessoa pode ter aparecido sem querer."
                     }
                   ],
@@ -163,14 +129,8 @@
                       "salvar:pc",
                       "texto|Trilha|Dá para observar à noite. Vou proteger as imagens."
                     ],
-                    [
-                      "campo:p0",
-                      "Observar à noite"
-                    ],
-                    [
-                      "campo:p1",
-                      "Revisar e proteger as imagens"
-                    ]
+                    ["campo:p0", "Observar à noite"],
+                    ["campo:p1", "Revisar e proteger as imagens"]
                   ],
                   "explanation": "A câmera registra a noite. Ainda precisamos revisar e proteger as imagens.",
                   "id": "ct-0-12-2"
@@ -188,17 +148,13 @@
       "title": "O caixa do mercado",
       "objective": "Expressar uma mudança no trabalho causada pela tecnologia e reconhecer um limite ou cuidado.",
       "intent": "explanation",
-      "blockKeys": [
-        "video-1"
-      ],
+      "blockKeys": ["video-1"],
       "workspaceKey": null,
       "externalTool": null,
       "pendingMedia": [],
       "completion": {
         "version": 1,
-        "blockIds": [
-          "video-1"
-        ]
+        "blockIds": ["video-1"]
       }
     },
     {
@@ -206,17 +162,13 @@
       "title": "O drone da brigada",
       "objective": "Expressar uma mudança no trabalho causada pela tecnologia e reconhecer um limite ou cuidado.",
       "intent": "explanation",
-      "blockKeys": [
-        "video-2"
-      ],
+      "blockKeys": ["video-2"],
       "workspaceKey": null,
       "externalTool": null,
       "pendingMedia": [],
       "completion": {
         "version": 1,
-        "blockIds": [
-          "video-2"
-        ]
+        "blockIds": ["video-2"]
       }
     },
     {
@@ -224,17 +176,13 @@
       "title": "Faça você",
       "objective": "Expressar uma mudança no trabalho causada pela tecnologia e reconhecer um limite ou cuidado.",
       "intent": "application",
-      "blockKeys": [
-        "faca-voce"
-      ],
+      "blockKeys": ["faca-voce"],
       "workspaceKey": null,
       "externalTool": null,
       "pendingMedia": [],
       "completion": {
         "version": 1,
-        "blockIds": [
-          "faca-voce"
-        ]
+        "blockIds": ["faca-voce"]
       }
     }
   ]

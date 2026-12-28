@@ -27,11 +27,7 @@
           {
             "key": "jogar",
             "observableResult": "Completar as três experiências de Compras na feira.",
-            "criterionKeys": [
-              "rodada-1",
-              "rodada-2",
-              "rodada-3"
-            ]
+            "criterionKeys": ["rodada-1", "rodada-2", "rodada-3"]
           }
         ],
         "criteria": [
@@ -60,10 +56,7 @@
             "ruleRef": "interactive-response-v1"
           }
         ],
-        "skillsPracticed": [
-          "raciocinar",
-          "testar"
-        ],
+        "skillsPracticed": ["raciocinar", "testar"],
         "curricularReferences": [
           {
             "framework": "BNCC",
@@ -76,9 +69,7 @@
         "playtestProcedure": [],
         "homeGuide": null,
         "professionalGuide": null,
-        "homeGuidance": [
-          "Use os controles da tela e compare o resultado com o pedido."
-        ],
+        "homeGuidance": ["Use os controles da tela e compare o resultado com o pedido."],
         "professionalGuidance": [
           "A entrega entra no total. Se houver desconto confirmado, retire esse valor uma vez.",
           "A entrega entra no total. Se houver desconto confirmado, retire esse valor uma vez.",
@@ -93,11 +84,7 @@
               "mode": "mastery"
             },
             "audience": "home",
-            "devices": [
-              "desktop",
-              "tablet",
-              "phone"
-            ],
+            "devices": ["desktop", "tablet", "phone"],
             "format": "solve",
             "authorialContribution": "Testar ideias no jogo, conferir e tentar de novo.",
             "requiredChanges": [],
@@ -105,12 +92,8 @@
             "solution": null,
             "estimatedMinutes": 8,
             "prerequisites": [],
-            "supports": [
-              "Dica e controle para desfazer."
-            ],
-            "alternatives": [
-              "Rever a pergunta e usar as pistas do jogo antes de tentar de novo."
-            ],
+            "supports": ["Dica e controle para desfazer."],
+            "alternatives": ["Rever a pergunta e usar as pistas do jogo antes de tentar de novo."],
             "steps": [
               {
                 "key": "rodada-1",
@@ -132,18 +115,9 @@
                       "title": "A entrega também custa",
                       "goal": "No Mercado, compare os dois carrinhos com uma caixa. Deixe aberto o carrinho A. Confira o frete e o desconto antes de decidir.",
                       "help": "A entrega entra no total. Se houver desconto confirmado, retire esse valor uma vez.",
-                      "apps": [
-                        "Mercado",
-                        "Calculadora"
-                      ],
+                      "apps": ["Mercado", "Calculadora"],
                       "model": "loja",
-                      "data": [
-                        11,
-                        4,
-                        13,
-                        0,
-                        0
-                      ],
+                      "data": [11, 4, 13, 0, 0],
                       "labels": [],
                       "files": [],
                       "pages": [],
@@ -151,11 +125,7 @@
                         {
                           "id": "fim",
                           "label": "Onde sai mais barato?",
-                          "choices": [
-                            "A",
-                            "B",
-                            "Empate"
-                          ]
+                          "choices": ["A", "B", "Empate"]
                         }
                       ],
                       "id": "lab-2-1-0-0"
@@ -165,54 +135,31 @@
                       "rules": [
                         {
                           "key": "comparou:1",
-                          "accept": [
-                            "sim"
-                          ],
+                          "accept": ["sim"],
                           "hint": "Confira também a entrega no carrinho B com uma caixa."
                         },
                         {
                           "key": "comparou:0",
-                          "accept": [
-                            "sim"
-                          ],
+                          "accept": ["sim"],
                           "hint": "Confira a entrega no carrinho A com uma caixa."
                         },
                         {
                           "key": "caixas",
-                          "accept": [
-                            "1"
-                          ],
+                          "accept": ["1"],
                           "hint": "Volte a uma caixa."
                         },
                         {
                           "key": "produto",
-                          "accept": [
-                            "0"
-                          ],
+                          "accept": ["0"],
                           "hint": "Abra o carrinho A para conferir o valor pago."
                         },
                         {
                           "key": "campo:fim",
-                          "accept": [
-                            "B"
-                          ],
+                          "accept": ["B"],
                           "hint": "Compare os totais com a mesma quantidade."
                         }
                       ],
-                      "example": [
-                        [
-                          "produto",
-                          "1"
-                        ],
-                        [
-                          "produto",
-                          "0"
-                        ],
-                        [
-                          "campo:fim",
-                          "B"
-                        ]
-                      ],
+                      "example": [["produto", "1"], ["produto", "0"], ["campo:fim", "B"]],
                       "explanation": "A custa R$ 15 com a entrega. B custa R$ 13.",
                       "id": "lab-2-1-0-0"
                     }
@@ -225,9 +172,7 @@
                   "domain": "common",
                   "sourceItemId": "ct.lab.2.1.0:1"
                 },
-                "criterionKeys": [
-                  "rodada-1"
-                ],
+                "criterionKeys": ["rodada-1"],
                 "assets": []
               },
               {
@@ -250,18 +195,9 @@
                       "title": "A entrega também custa",
                       "goal": "No Mercado, compare os dois carrinhos com uma caixa. Deixe aberto o carrinho A. Confira o frete e o desconto antes de decidir.",
                       "help": "A entrega entra no total. Se houver desconto confirmado, retire esse valor uma vez.",
-                      "apps": [
-                        "Mercado",
-                        "Calculadora"
-                      ],
+                      "apps": ["Mercado", "Calculadora"],
                       "model": "loja",
-                      "data": [
-                        24,
-                        5,
-                        31,
-                        0,
-                        2
-                      ],
+                      "data": [24, 5, 31, 0, 2],
                       "labels": [],
                       "files": [],
                       "pages": [],
@@ -269,11 +205,7 @@
                         {
                           "id": "fim",
                           "label": "Onde sai mais barato?",
-                          "choices": [
-                            "A",
-                            "B",
-                            "Empate"
-                          ]
+                          "choices": ["A", "B", "Empate"]
                         }
                       ],
                       "id": "lab-2-1-0-1"
@@ -283,54 +215,31 @@
                       "rules": [
                         {
                           "key": "comparou:1",
-                          "accept": [
-                            "sim"
-                          ],
+                          "accept": ["sim"],
                           "hint": "Confira também a entrega no carrinho B com uma caixa."
                         },
                         {
                           "key": "comparou:0",
-                          "accept": [
-                            "sim"
-                          ],
+                          "accept": ["sim"],
                           "hint": "Confira a entrega no carrinho A com uma caixa."
                         },
                         {
                           "key": "caixas",
-                          "accept": [
-                            "1"
-                          ],
+                          "accept": ["1"],
                           "hint": "Volte a uma caixa."
                         },
                         {
                           "key": "produto",
-                          "accept": [
-                            "0"
-                          ],
+                          "accept": ["0"],
                           "hint": "Abra o carrinho A para conferir o valor pago."
                         },
                         {
                           "key": "campo:fim",
-                          "accept": [
-                            "A"
-                          ],
+                          "accept": ["A"],
                           "hint": "Compare os totais com a mesma quantidade."
                         }
                       ],
-                      "example": [
-                        [
-                          "produto",
-                          "1"
-                        ],
-                        [
-                          "produto",
-                          "0"
-                        ],
-                        [
-                          "campo:fim",
-                          "A"
-                        ]
-                      ],
+                      "example": [["produto", "1"], ["produto", "0"], ["campo:fim", "A"]],
                       "explanation": "A custa R$ 27 com a entrega. B custa R$ 31.",
                       "id": "lab-2-1-0-1"
                     }
@@ -343,9 +252,7 @@
                   "domain": "common",
                   "sourceItemId": "ct.lab.2.1.0:2"
                 },
-                "criterionKeys": [
-                  "rodada-2"
-                ],
+                "criterionKeys": ["rodada-2"],
                 "assets": []
               },
               {
@@ -358,9 +265,7 @@
                     "version": 1,
                     "kind": "faisca_game",
                     "prompt": "No Banco, simule um Pix de R$ 20 para a feira. Confira o saldo após o pagamento.",
-                    "hints": [
-                      "Digite só o valor da compra. Se pagar outro valor, use Desfazer."
-                    ],
+                    "hints": ["Digite só o valor da compra. Se pagar outro valor, use Desfazer."],
                     "config": {
                       "mechanic": "simulador",
                       "version": 1,
@@ -368,14 +273,9 @@
                       "title": "No caixa da feira",
                       "goal": "No Banco, simule um Pix de R$ 20 para a feira. Confira o saldo após o pagamento.",
                       "help": "Digite só o valor da compra. Se pagar outro valor, use Desfazer.",
-                      "apps": [
-                        "Banco",
-                        "Calculadora"
-                      ],
+                      "apps": ["Banco", "Calculadora"],
                       "model": "banco",
-                      "data": [
-                        70
-                      ],
+                      "data": [70],
                       "labels": [],
                       "files": [],
                       "pages": [],
@@ -383,11 +283,7 @@
                         {
                           "id": "fim",
                           "label": "Quanto sobrou?",
-                          "choices": [
-                            "20",
-                            "70",
-                            "50"
-                          ]
+                          "choices": ["20", "70", "50"]
                         }
                       ],
                       "id": "lab-2-1-0-2"
@@ -397,33 +293,16 @@
                       "rules": [
                         {
                           "key": "pix",
-                          "accept": [
-                            "20"
-                          ],
+                          "accept": ["20"],
                           "hint": "Confira o valor antes de confirmar. Use Desfazer se precisar."
                         },
                         {
                           "key": "campo:fim",
-                          "accept": [
-                            "50"
-                          ],
+                          "accept": ["50"],
                           "hint": "Subtraia do saldo inicial só o que saiu."
                         }
                       ],
-                      "example": [
-                        [
-                          "pago",
-                          "20"
-                        ],
-                        [
-                          "pix",
-                          "20"
-                        ],
-                        [
-                          "campo:fim",
-                          "50"
-                        ]
-                      ],
+                      "example": [["pago", "20"], ["pix", "20"], ["campo:fim", "50"]],
                       "explanation": "O pagamento saiu do saldo uma vez.",
                       "id": "lab-2-1-0-2"
                     }
@@ -436,9 +315,7 @@
                   "domain": "common",
                   "sourceItemId": "ct.lab.2.1.0:3"
                 },
-                "criterionKeys": [
-                  "rodada-3"
-                ],
+                "criterionKeys": ["rodada-3"],
                 "assets": []
               }
             ]
@@ -467,12 +344,8 @@
               "status": "reviewed",
               "rationale": "Três aplicações na tela, com conferência de cada tentativa.",
               "objective": "Completar as três experiências de Compras na feira.",
-              "prerequisites": [
-                "Usar os ícones da área de trabalho."
-              ],
-              "supports": [
-                "Dicas na tela e opção de desfazer."
-              ],
+              "prerequisites": ["Usar os ícones da área de trabalho."],
+              "supports": ["Dicas na tela e opção de desfazer."],
               "rubricVersion": 1
             }
           ],
@@ -481,9 +354,7 @@
         "learning": {
           "sourceNamespace": "informach.educacao-financeira",
           "sourceKey": "ct.lab.2.1.0",
-          "skillKeys": [
-            "ma-tempo-dinheiro"
-          ],
+          "skillKeys": ["ma-tempo-dinheiro"],
           "prerequisiteKeys": [],
           "trackKeys": [],
           "stage": "practice",
@@ -505,11 +376,7 @@
           {
             "key": "jogar",
             "observableResult": "Completar as três experiências de A meta da equipe.",
-            "criterionKeys": [
-              "rodada-1",
-              "rodada-2",
-              "rodada-3"
-            ]
+            "criterionKeys": ["rodada-1", "rodada-2", "rodada-3"]
           }
         ],
         "criteria": [
@@ -538,10 +405,7 @@
             "ruleRef": "interactive-response-v1"
           }
         ],
-        "skillsPracticed": [
-          "raciocinar",
-          "testar"
-        ],
+        "skillsPracticed": ["raciocinar", "testar"],
         "curricularReferences": [
           {
             "framework": "BNCC",
@@ -554,9 +418,7 @@
         "playtestProcedure": [],
         "homeGuide": null,
         "professionalGuide": null,
-        "homeGuidance": [
-          "Use os controles da tela e compare o resultado com o pedido."
-        ],
+        "homeGuidance": ["Use os controles da tela e compare o resultado com o pedido."],
         "professionalGuidance": [
           "Use + uma vez por período. Olhe de onde parte cada aumento.",
           "Digite só o valor da compra. Se pagar outro valor, use Desfazer.",
@@ -571,11 +433,7 @@
               "mode": "mastery"
             },
             "audience": "home",
-            "devices": [
-              "desktop",
-              "tablet",
-              "phone"
-            ],
+            "devices": ["desktop", "tablet", "phone"],
             "format": "solve",
             "authorialContribution": "Testar ideias no jogo, conferir e tentar de novo.",
             "requiredChanges": [],
@@ -583,12 +441,8 @@
             "solution": null,
             "estimatedMinutes": 8,
             "prerequisites": [],
-            "supports": [
-              "Dica e controle para desfazer."
-            ],
-            "alternatives": [
-              "Rever a pergunta e usar as pistas do jogo antes de tentar de novo."
-            ],
+            "supports": ["Dica e controle para desfazer."],
+            "alternatives": ["Rever a pergunta e usar as pistas do jogo antes de tentar de novo."],
             "steps": [
               {
                 "key": "rodada-1",
@@ -600,9 +454,7 @@
                     "version": 1,
                     "kind": "faisca_game",
                     "prompt": "Abra Banco. Avance 4 semanas e veja o que acontece com o saldo.",
-                    "hints": [
-                      "Use + uma vez por período. Olhe de onde parte cada aumento."
-                    ],
+                    "hints": ["Use + uma vez por período. Olhe de onde parte cada aumento."],
                     "config": {
                       "mechanic": "simulador",
                       "version": 1,
@@ -610,15 +462,9 @@
                       "title": "O tempo passa",
                       "goal": "Abra Banco. Avance 4 semanas e veja o que acontece com o saldo.",
                       "help": "Use + uma vez por período. Olhe de onde parte cada aumento.",
-                      "apps": [
-                        "Banco",
-                        "Calculadora"
-                      ],
+                      "apps": ["Banco", "Calculadora"],
                       "model": "orcamento",
-                      "data": [
-                        25,
-                        6
-                      ],
+                      "data": [25, 6],
                       "labels": [],
                       "files": [],
                       "pages": [],
@@ -626,11 +472,7 @@
                         {
                           "id": "fim",
                           "label": "Quanto ficou guardado?",
-                          "choices": [
-                            "R$ 25",
-                            "R$ 49",
-                            "R$ 31"
-                          ]
+                          "choices": ["R$ 25", "R$ 49", "R$ 31"]
                         }
                       ],
                       "id": "lab-2-1-1-0"
@@ -640,29 +482,16 @@
                       "rules": [
                         {
                           "key": "periodos",
-                          "accept": [
-                            "4"
-                          ],
+                          "accept": ["4"],
                           "hint": "Confira a quantidade de semanas."
                         },
                         {
                           "key": "campo:fim",
-                          "accept": [
-                            "R$ 49"
-                          ],
+                          "accept": ["R$ 49"],
                           "hint": "Veja a barra do saldo depois de avançar."
                         }
                       ],
-                      "example": [
-                        [
-                          "periodos",
-                          "4"
-                        ],
-                        [
-                          "campo:fim",
-                          "R$ 49"
-                        ]
-                      ],
+                      "example": [["periodos", "4"], ["campo:fim", "R$ 49"]],
                       "explanation": "O saldo inclui o que já havia e cada novo depósito.",
                       "id": "lab-2-1-1-0"
                     }
@@ -675,9 +504,7 @@
                   "domain": "common",
                   "sourceItemId": "ct.lab.2.1.1:1"
                 },
-                "criterionKeys": [
-                  "rodada-1"
-                ],
+                "criterionKeys": ["rodada-1"],
                 "assets": []
               },
               {
@@ -690,9 +517,7 @@
                     "version": 1,
                     "kind": "faisca_game",
                     "prompt": "No Banco, simule um Pix de R$ 31 para a feira. Confira o saldo após o pagamento.",
-                    "hints": [
-                      "Digite só o valor da compra. Se pagar outro valor, use Desfazer."
-                    ],
+                    "hints": ["Digite só o valor da compra. Se pagar outro valor, use Desfazer."],
                     "config": {
                       "mechanic": "simulador",
                       "version": 1,
@@ -700,14 +525,9 @@
                       "title": "No caixa da feira",
                       "goal": "No Banco, simule um Pix de R$ 31 para a feira. Confira o saldo após o pagamento.",
                       "help": "Digite só o valor da compra. Se pagar outro valor, use Desfazer.",
-                      "apps": [
-                        "Banco",
-                        "Calculadora"
-                      ],
+                      "apps": ["Banco", "Calculadora"],
                       "model": "banco",
-                      "data": [
-                        85
-                      ],
+                      "data": [85],
                       "labels": [],
                       "files": [],
                       "pages": [],
@@ -715,11 +535,7 @@
                         {
                           "id": "fim",
                           "label": "Quanto sobrou?",
-                          "choices": [
-                            "31",
-                            "85",
-                            "54"
-                          ]
+                          "choices": ["31", "85", "54"]
                         }
                       ],
                       "id": "lab-2-1-1-1"
@@ -729,33 +545,16 @@
                       "rules": [
                         {
                           "key": "pix",
-                          "accept": [
-                            "31"
-                          ],
+                          "accept": ["31"],
                           "hint": "Confira o valor antes de confirmar. Use Desfazer se precisar."
                         },
                         {
                           "key": "campo:fim",
-                          "accept": [
-                            "54"
-                          ],
+                          "accept": ["54"],
                           "hint": "Subtraia do saldo inicial só o que saiu."
                         }
                       ],
-                      "example": [
-                        [
-                          "pago",
-                          "31"
-                        ],
-                        [
-                          "pix",
-                          "31"
-                        ],
-                        [
-                          "campo:fim",
-                          "54"
-                        ]
-                      ],
+                      "example": [["pago", "31"], ["pix", "31"], ["campo:fim", "54"]],
                       "explanation": "O pagamento saiu do saldo uma vez.",
                       "id": "lab-2-1-1-1"
                     }
@@ -768,9 +567,7 @@
                   "domain": "common",
                   "sourceItemId": "ct.lab.2.1.1:2"
                 },
-                "criterionKeys": [
-                  "rodada-2"
-                ],
+                "criterionKeys": ["rodada-2"],
                 "assets": []
               },
               {
@@ -783,9 +580,7 @@
                     "version": 1,
                     "kind": "faisca_game",
                     "prompt": "Abra Investimentos. Avance 2 períodos e veja o que acontece com o saldo.",
-                    "hints": [
-                      "Use + uma vez por período. Olhe de onde parte cada aumento."
-                    ],
+                    "hints": ["Use + uma vez por período. Olhe de onde parte cada aumento."],
                     "config": {
                       "mechanic": "simulador",
                       "version": 1,
@@ -793,15 +588,9 @@
                       "title": "O tempo passa",
                       "goal": "Abra Investimentos. Avance 2 períodos e veja o que acontece com o saldo.",
                       "help": "Use + uma vez por período. Olhe de onde parte cada aumento.",
-                      "apps": [
-                        "Investimentos",
-                        "Calculadora"
-                      ],
+                      "apps": ["Investimentos", "Calculadora"],
                       "model": "juros",
-                      "data": [
-                        100,
-                        6
-                      ],
+                      "data": [100, 6],
                       "labels": [],
                       "files": [],
                       "pages": [],
@@ -809,11 +598,7 @@
                         {
                           "id": "fim",
                           "label": "Qual é o saldo na base atual?",
-                          "choices": [
-                            "R$ 100",
-                            "R$ 112,36",
-                            "R$ 106"
-                          ]
+                          "choices": ["R$ 100", "R$ 112,36", "R$ 106"]
                         }
                       ],
                       "id": "lab-2-1-1-2"
@@ -823,29 +608,16 @@
                       "rules": [
                         {
                           "key": "periodos",
-                          "accept": [
-                            "2"
-                          ],
+                          "accept": ["2"],
                           "hint": "Confira a quantidade de períodos."
                         },
                         {
                           "key": "campo:fim",
-                          "accept": [
-                            "R$ 112,36"
-                          ],
+                          "accept": ["R$ 112,36"],
                           "hint": "Veja a barra do saldo depois de avançar."
                         }
                       ],
-                      "example": [
-                        [
-                          "periodos",
-                          "2"
-                        ],
-                        [
-                          "campo:fim",
-                          "R$ 112,36"
-                        ]
-                      ],
+                      "example": [["periodos", "2"], ["campo:fim", "R$ 112,36"]],
                       "explanation": "Quando a base muda, muda também o rendimento.",
                       "id": "lab-2-1-1-2"
                     }
@@ -858,9 +630,7 @@
                   "domain": "common",
                   "sourceItemId": "ct.lab.2.1.1:3"
                 },
-                "criterionKeys": [
-                  "rodada-3"
-                ],
+                "criterionKeys": ["rodada-3"],
                 "assets": []
               }
             ]
@@ -889,12 +659,8 @@
               "status": "reviewed",
               "rationale": "Três aplicações na tela, com conferência de cada tentativa.",
               "objective": "Completar as três experiências de A meta da equipe.",
-              "prerequisites": [
-                "Usar os ícones da área de trabalho."
-              ],
-              "supports": [
-                "Dicas na tela e opção de desfazer."
-              ],
+              "prerequisites": ["Usar os ícones da área de trabalho."],
+              "supports": ["Dicas na tela e opção de desfazer."],
               "rubricVersion": 1
             }
           ],
@@ -903,9 +669,7 @@
         "learning": {
           "sourceNamespace": "informach.educacao-financeira",
           "sourceKey": "ct.lab.2.1.1",
-          "skillKeys": [
-            "ma-tempo-dinheiro"
-          ],
+          "skillKeys": ["ma-tempo-dinheiro"],
           "prerequisiteKeys": [],
           "trackKeys": [],
           "stage": "practice",
@@ -927,11 +691,7 @@
           {
             "key": "jogar",
             "observableResult": "Completar as três experiências de Acompanhe o mercado.",
-            "criterionKeys": [
-              "rodada-1",
-              "rodada-2",
-              "rodada-3"
-            ]
+            "criterionKeys": ["rodada-1", "rodada-2", "rodada-3"]
           }
         ],
         "criteria": [
@@ -960,10 +720,7 @@
             "ruleRef": "interactive-response-v1"
           }
         ],
-        "skillsPracticed": [
-          "raciocinar",
-          "testar"
-        ],
+        "skillsPracticed": ["raciocinar", "testar"],
         "curricularReferences": [
           {
             "framework": "BNCC",
@@ -976,9 +733,7 @@
         "playtestProcedure": [],
         "homeGuide": null,
         "professionalGuide": null,
-        "homeGuidance": [
-          "Use os controles da tela e compare o resultado com o pedido."
-        ],
+        "homeGuidance": ["Use os controles da tela e compare o resultado com o pedido."],
         "professionalGuidance": [
           "Leia os dois percentuais. Subtraia o antigo do atual.",
           "A compra tira dinheiro do caixa. O dividendo e a venda colocam dinheiro nele.",
@@ -993,11 +748,7 @@
               "mode": "mastery"
             },
             "audience": "home",
-            "devices": [
-              "desktop",
-              "tablet",
-              "phone"
-            ],
+            "devices": ["desktop", "tablet", "phone"],
             "format": "solve",
             "authorialContribution": "Testar ideias no jogo, conferir e tentar de novo.",
             "requiredChanges": [],
@@ -1005,12 +756,8 @@
             "solution": null,
             "estimatedMinutes": 8,
             "prerequisites": [],
-            "supports": [
-              "Dica e controle para desfazer."
-            ],
-            "alternatives": [
-              "Rever a pergunta e usar as pistas do jogo antes de tentar de novo."
-            ],
+            "supports": ["Dica e controle para desfazer."],
+            "alternatives": ["Rever a pergunta e usar as pistas do jogo antes de tentar de novo."],
             "steps": [
               {
                 "key": "rodada-1",
@@ -1022,9 +769,7 @@
                     "version": 1,
                     "kind": "faisca_game",
                     "prompt": "No Jornal, compare as duas edições e deixe aberta a mais recente. Quanto subiu a taxa fictícia?",
-                    "hints": [
-                      "Leia os dois percentuais. Subtraia o antigo do atual."
-                    ],
+                    "hints": ["Leia os dois percentuais. Subtraia o antigo do atual."],
                     "config": {
                       "mechanic": "simulador",
                       "version": 1,
@@ -1032,10 +777,7 @@
                       "title": "O jornal da reserva",
                       "goal": "No Jornal, compare as duas edições e deixe aberta a mais recente. Quanto subiu a taxa fictícia?",
                       "help": "Leia os dois percentuais. Subtraia o antigo do atual.",
-                      "apps": [
-                        "Jornal",
-                        "Calculadora"
-                      ],
+                      "apps": ["Jornal", "Calculadora"],
                       "model": "jornal",
                       "data": [],
                       "labels": [
@@ -1048,11 +790,7 @@
                         {
                           "id": "fim",
                           "label": "Aumento em pontos percentuais",
-                          "choices": [
-                            "10",
-                            "3",
-                            "7"
-                          ]
+                          "choices": ["10", "3", "7"]
                         }
                       ],
                       "id": "lab-2-1-2-0"
@@ -1062,40 +800,21 @@
                       "rules": [
                         {
                           "key": "linha:0",
-                          "accept": [
-                            "sim"
-                          ],
+                          "accept": ["sim"],
                           "hint": "Leia a edição anterior primeiro."
                         },
                         {
                           "key": "linha",
-                          "accept": [
-                            "1"
-                          ],
+                          "accept": ["1"],
                           "hint": "Abra a segunda edição."
                         },
                         {
                           "key": "campo:fim",
-                          "accept": [
-                            "3"
-                          ],
+                          "accept": ["3"],
                           "hint": "Compare só as metas anuais."
                         }
                       ],
-                      "example": [
-                        [
-                          "linha",
-                          "0"
-                        ],
-                        [
-                          "linha",
-                          "1"
-                        ],
-                        [
-                          "campo:fim",
-                          "3"
-                        ]
-                      ],
+                      "example": [["linha", "0"], ["linha", "1"], ["campo:fim", "3"]],
                       "explanation": "A diferença entre as duas taxas é medida em pontos percentuais.",
                       "id": "lab-2-1-2-0"
                     }
@@ -1108,9 +827,7 @@
                   "domain": "common",
                   "sourceItemId": "ct.lab.2.1.2:1"
                 },
-                "criterionKeys": [
-                  "rodada-1"
-                ],
+                "criterionKeys": ["rodada-1"],
                 "assets": []
               },
               {
@@ -1133,16 +850,9 @@
                       "title": "No caixa do Dedé",
                       "goal": "Em Investimentos, acompanhe a compra, o dividendo e a venda de uma ação fictícia. Termine na venda.",
                       "help": "A compra tira dinheiro do caixa. O dividendo e a venda colocam dinheiro nele.",
-                      "apps": [
-                        "Investimentos",
-                        "Calculadora"
-                      ],
+                      "apps": ["Investimentos", "Calculadora"],
                       "model": "bolsa",
-                      "data": [
-                        31,
-                        2,
-                        34
-                      ],
+                      "data": [31, 2, 34],
                       "labels": [],
                       "files": [],
                       "pages": [],
@@ -1150,11 +860,7 @@
                         {
                           "id": "fim",
                           "label": "Mudança no caixa em reais",
-                          "choices": [
-                            "3",
-                            "5",
-                            "36"
-                          ]
+                          "choices": ["3", "5", "36"]
                         }
                       ],
                       "id": "lab-2-1-2-1"
@@ -1164,51 +870,26 @@
                       "rules": [
                         {
                           "key": "mes:1",
-                          "accept": [
-                            "sim"
-                          ],
+                          "accept": ["sim"],
                           "hint": "Veja quanto saiu na compra."
                         },
                         {
                           "key": "mes:2",
-                          "accept": [
-                            "sim"
-                          ],
+                          "accept": ["sim"],
                           "hint": "Veja o dividendo recebido."
                         },
                         {
                           "key": "mes",
-                          "accept": [
-                            "3"
-                          ],
+                          "accept": ["3"],
                           "hint": "Confira o que entrou na venda."
                         },
                         {
                           "key": "campo:fim",
-                          "accept": [
-                            "5"
-                          ],
+                          "accept": ["5"],
                           "hint": "Inclua também o dividendo."
                         }
                       ],
-                      "example": [
-                        [
-                          "mes",
-                          "1"
-                        ],
-                        [
-                          "mes",
-                          "2"
-                        ],
-                        [
-                          "mes",
-                          "3"
-                        ],
-                        [
-                          "campo:fim",
-                          "5"
-                        ]
-                      ],
+                      "example": [["mes", "1"], ["mes", "2"], ["mes", "3"], ["campo:fim", "5"]],
                       "explanation": "Para achar a mudança no caixa, some as entradas e subtraia a compra.",
                       "id": "lab-2-1-2-1"
                     }
@@ -1221,9 +902,7 @@
                   "domain": "common",
                   "sourceItemId": "ct.lab.2.1.2:2"
                 },
-                "criterionKeys": [
-                  "rodada-2"
-                ],
+                "criterionKeys": ["rodada-2"],
                 "assets": []
               },
               {
@@ -1246,16 +925,9 @@
                       "title": "No caixa do Dedé",
                       "goal": "Em Investimentos, acompanhe a compra, o dividendo e a venda de uma ação fictícia. Termine na venda.",
                       "help": "A compra tira dinheiro do caixa. O dividendo e a venda colocam dinheiro nele.",
-                      "apps": [
-                        "Investimentos",
-                        "Calculadora"
-                      ],
+                      "apps": ["Investimentos", "Calculadora"],
                       "model": "bolsa",
-                      "data": [
-                        41,
-                        3,
-                        35
-                      ],
+                      "data": [41, 3, 35],
                       "labels": [],
                       "files": [],
                       "pages": [],
@@ -1263,11 +935,7 @@
                         {
                           "id": "fim",
                           "label": "Mudança no caixa em reais",
-                          "choices": [
-                            "-6",
-                            "-3",
-                            "38"
-                          ]
+                          "choices": ["-6", "-3", "38"]
                         }
                       ],
                       "id": "lab-2-1-2-2"
@@ -1277,51 +945,26 @@
                       "rules": [
                         {
                           "key": "mes:1",
-                          "accept": [
-                            "sim"
-                          ],
+                          "accept": ["sim"],
                           "hint": "Veja quanto saiu na compra."
                         },
                         {
                           "key": "mes:2",
-                          "accept": [
-                            "sim"
-                          ],
+                          "accept": ["sim"],
                           "hint": "Veja o dividendo recebido."
                         },
                         {
                           "key": "mes",
-                          "accept": [
-                            "3"
-                          ],
+                          "accept": ["3"],
                           "hint": "Confira o que entrou na venda."
                         },
                         {
                           "key": "campo:fim",
-                          "accept": [
-                            "-3"
-                          ],
+                          "accept": ["-3"],
                           "hint": "Inclua também o dividendo."
                         }
                       ],
-                      "example": [
-                        [
-                          "mes",
-                          "1"
-                        ],
-                        [
-                          "mes",
-                          "2"
-                        ],
-                        [
-                          "mes",
-                          "3"
-                        ],
-                        [
-                          "campo:fim",
-                          "-3"
-                        ]
-                      ],
+                      "example": [["mes", "1"], ["mes", "2"], ["mes", "3"], ["campo:fim", "-3"]],
                       "explanation": "Para achar a mudança no caixa, some as entradas e subtraia a compra.",
                       "id": "lab-2-1-2-2"
                     }
@@ -1334,9 +977,7 @@
                   "domain": "common",
                   "sourceItemId": "ct.lab.2.1.2:3"
                 },
-                "criterionKeys": [
-                  "rodada-3"
-                ],
+                "criterionKeys": ["rodada-3"],
                 "assets": []
               }
             ]
@@ -1365,12 +1006,8 @@
               "status": "reviewed",
               "rationale": "Três aplicações na tela, com conferência de cada tentativa.",
               "objective": "Completar as três experiências de Acompanhe o mercado.",
-              "prerequisites": [
-                "Usar os ícones da área de trabalho."
-              ],
-              "supports": [
-                "Dicas na tela e opção de desfazer."
-              ],
+              "prerequisites": ["Usar os ícones da área de trabalho."],
+              "supports": ["Dicas na tela e opção de desfazer."],
               "rubricVersion": 1
             }
           ],
@@ -1379,9 +1016,7 @@
         "learning": {
           "sourceNamespace": "informach.educacao-financeira",
           "sourceKey": "ct.lab.2.1.2",
-          "skillKeys": [
-            "ma-tempo-dinheiro"
-          ],
+          "skillKeys": ["ma-tempo-dinheiro"],
           "prerequisiteKeys": [],
           "trackKeys": [],
           "stage": "practice",

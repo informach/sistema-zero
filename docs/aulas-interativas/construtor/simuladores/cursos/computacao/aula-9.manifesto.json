@@ -44,174 +44,50 @@
                   "grupos": [
                     {
                       "nome": "Ilustração",
-                      "opcoes": [
-                        "Ave",
-                        "Folha",
-                        "Sol"
-                      ]
+                      "opcoes": ["Ave", "Folha", "Sol"]
                     },
                     {
                       "nome": "Mensagem",
-                      "opcoes": [
-                        "Visite a reserva",
-                        "Cuide da mata",
-                        "Observe em silêncio"
-                      ]
+                      "opcoes": ["Visite a reserva", "Cuide da mata", "Observe em silêncio"]
                     },
                     {
                       "nome": "Fundo",
-                      "opcoes": [
-                        "Céu",
-                        "Areia",
-                        "Hortelã"
-                      ]
+                      "opcoes": ["Céu", "Areia", "Hortelã"]
                     }
                   ],
-                  "exemplo": [
-                    1,
-                    2,
-                    1
-                  ]
+                  "exemplo": [1, 2, 1]
                 },
                 "solution": {
                   "mechanic": "aula_ct_computacao",
                   "cena": "cartaz",
                   "planos": [
-                    [
-                      0,
-                      0,
-                      0
-                    ],
-                    [
-                      0,
-                      0,
-                      1
-                    ],
-                    [
-                      0,
-                      0,
-                      2
-                    ],
-                    [
-                      0,
-                      1,
-                      0
-                    ],
-                    [
-                      0,
-                      1,
-                      1
-                    ],
-                    [
-                      0,
-                      1,
-                      2
-                    ],
-                    [
-                      0,
-                      2,
-                      0
-                    ],
-                    [
-                      0,
-                      2,
-                      1
-                    ],
-                    [
-                      0,
-                      2,
-                      2
-                    ],
-                    [
-                      1,
-                      0,
-                      0
-                    ],
-                    [
-                      1,
-                      0,
-                      1
-                    ],
-                    [
-                      1,
-                      0,
-                      2
-                    ],
-                    [
-                      1,
-                      1,
-                      0
-                    ],
-                    [
-                      1,
-                      1,
-                      1
-                    ],
-                    [
-                      1,
-                      1,
-                      2
-                    ],
-                    [
-                      1,
-                      2,
-                      0
-                    ],
-                    [
-                      1,
-                      2,
-                      1
-                    ],
-                    [
-                      1,
-                      2,
-                      2
-                    ],
-                    [
-                      2,
-                      0,
-                      0
-                    ],
-                    [
-                      2,
-                      0,
-                      1
-                    ],
-                    [
-                      2,
-                      0,
-                      2
-                    ],
-                    [
-                      2,
-                      1,
-                      0
-                    ],
-                    [
-                      2,
-                      1,
-                      1
-                    ],
-                    [
-                      2,
-                      1,
-                      2
-                    ],
-                    [
-                      2,
-                      2,
-                      0
-                    ],
-                    [
-                      2,
-                      2,
-                      1
-                    ],
-                    [
-                      2,
-                      2,
-                      2
-                    ]
+                    [0, 0, 0],
+                    [0, 0, 1],
+                    [0, 0, 2],
+                    [0, 1, 0],
+                    [0, 1, 1],
+                    [0, 1, 2],
+                    [0, 2, 0],
+                    [0, 2, 1],
+                    [0, 2, 2],
+                    [1, 0, 0],
+                    [1, 0, 1],
+                    [1, 0, 2],
+                    [1, 1, 0],
+                    [1, 1, 1],
+                    [1, 1, 2],
+                    [1, 2, 0],
+                    [1, 2, 1],
+                    [1, 2, 2],
+                    [2, 0, 0],
+                    [2, 0, 1],
+                    [2, 0, 2],
+                    [2, 1, 0],
+                    [2, 1, 1],
+                    [2, 1, 2],
+                    [2, 2, 0],
+                    [2, 2, 1],
+                    [2, 2, 2]
                   ],
                   "ajuste": "Escolha um símbolo.",
                   "tente": "Complete o cartaz com mensagem e cor.",
@@ -237,10 +113,7 @@
                   "title": "Dois slides",
                   "goal": "Em Slides, faça duas telas sobre a reserva. Na primeira, escreva o assunto. Na segunda, uma ideia para cuidar desse lugar. Dê um nome, salve e apresente.",
                   "help": "Use uma frase curta em cada caixa. Salve em Este PC antes de apresentar.",
-                  "apps": [
-                    "Slides",
-                    "Arquivos"
-                  ],
+                  "apps": ["Slides", "Arquivos"],
                   "model": "desktop",
                   "data": [],
                   "labels": [],
@@ -254,21 +127,13 @@
                   "rules": [
                     {
                       "key": "apresentar",
-                      "accept": [
-                        "sim"
-                      ],
+                      "accept": ["sim"],
                       "hint": "Preencha os dois slides, salve e use Apresentar."
                     }
                   ],
                   "example": [
-                    [
-                      "salvar:pc",
-                      "slides|Visita|a reserva~Não deixe lixo."
-                    ],
-                    [
-                      "apresentar",
-                      "a reserva~Não deixe lixo."
-                    ]
+                    ["salvar:pc", "slides|Visita|a reserva~Não deixe lixo."],
+                    ["apresentar", "a reserva~Não deixe lixo."]
                   ],
                   "explanation": "Você organizou o assunto e a ideia em telas diferentes.",
                   "id": "ct-0-9-2"
@@ -286,17 +151,13 @@
       "title": "Um cartaz que se lê de longe",
       "objective": "Criar um cartaz e uma sequência de apresentação, conferir o resultado e revisar a composição.",
       "intent": "explanation",
-      "blockKeys": [
-        "video-1"
-      ],
+      "blockKeys": ["video-1"],
       "workspaceKey": null,
       "externalTool": null,
       "pendingMedia": [],
       "completion": {
         "version": 1,
-        "blockIds": [
-          "video-1"
-        ]
+        "blockIds": ["video-1"]
       }
     },
     {
@@ -304,17 +165,13 @@
       "title": "Uma tela de cada vez",
       "objective": "Criar um cartaz e uma sequência de apresentação, conferir o resultado e revisar a composição.",
       "intent": "explanation",
-      "blockKeys": [
-        "video-2"
-      ],
+      "blockKeys": ["video-2"],
       "workspaceKey": null,
       "externalTool": null,
       "pendingMedia": [],
       "completion": {
         "version": 1,
-        "blockIds": [
-          "video-2"
-        ]
+        "blockIds": ["video-2"]
       }
     },
     {
@@ -322,17 +179,13 @@
       "title": "Faça você",
       "objective": "Criar um cartaz e uma sequência de apresentação, conferir o resultado e revisar a composição.",
       "intent": "application",
-      "blockKeys": [
-        "faca-voce"
-      ],
+      "blockKeys": ["faca-voce"],
       "workspaceKey": null,
       "externalTool": null,
       "pendingMedia": [],
       "completion": {
         "version": 1,
-        "blockIds": [
-          "faca-voce"
-        ]
+        "blockIds": ["faca-voce"]
       }
     }
   ]

@@ -41,10 +41,7 @@
                   "title": "Uma notícia sobre a ponte",
                   "goal": "Hoje é dia 12. No Navegador, pesquise a ponte da reserva. Cite duas fontes de hoje que viram o local por conta própria.",
                   "help": "Procure pelo nome do lugar. Abra uma notícia, cite a fonte e volte pela seta. Uma cópia repete a mesma visita.",
-                  "apps": [
-                    "Navegador",
-                    "Arquivos"
-                  ],
+                  "apps": ["Navegador", "Arquivos"],
                   "model": "pesquisa",
                   "data": [],
                   "labels": [],
@@ -105,10 +102,7 @@
                     {
                       "id": "fim",
                       "label": "A passagem está…",
-                      "choices": [
-                        "aberta",
-                        "fechada"
-                      ]
+                      "choices": ["aberta", "fechada"]
                     }
                   ],
                   "id": "ct-0-10-1"
@@ -118,51 +112,27 @@
                   "rules": [
                     {
                       "key": "independentes",
-                      "accept": [
-                        "sim"
-                      ],
+                      "accept": ["sim"],
                       "hint": "Cite duas fontes diferentes. Quem viu o lugar com os próprios olhos?"
                     },
                     {
                       "key": "citar",
-                      "accept": [
-                        "aviso,guarda"
-                      ],
+                      "accept": ["aviso,guarda"],
                       "hint": "Veja a data. Um anúncio ou uma visita antiga não confirma a situação de hoje."
                     },
                     {
                       "key": "campo:fim",
-                      "accept": [
-                        "fechada"
-                      ],
+                      "accept": ["fechada"],
                       "hint": "Releia o que as equipes observaram hoje."
                     }
                   ],
                   "example": [
-                    [
-                      "busca",
-                      "Ponte"
-                    ],
-                    [
-                      "pagina",
-                      "aviso"
-                    ],
-                    [
-                      "citar",
-                      "aviso"
-                    ],
-                    [
-                      "pagina",
-                      "guarda"
-                    ],
-                    [
-                      "citar",
-                      "guarda"
-                    ],
-                    [
-                      "campo:fim",
-                      "fechada"
-                    ]
+                    ["busca", "Ponte"],
+                    ["pagina", "aviso"],
+                    ["citar", "aviso"],
+                    ["pagina", "guarda"],
+                    ["citar", "guarda"],
+                    ["campo:fim", "fechada"]
                   ],
                   "explanation": "As duas equipes foram ao local hoje. A postagem copiada não é outra visita.",
                   "id": "ct-0-10-1"
@@ -190,44 +160,23 @@
                   "grupos": [
                     {
                       "nome": "Registro que contradiz",
-                      "opcoes": [
-                        "1 · Azul",
-                        "2 · Verde",
-                        "3 · Azul"
-                      ]
+                      "opcoes": ["1 · Azul", "2 · Verde", "3 · Azul"]
                     },
                     {
                       "nome": "Conclusão",
-                      "opcoes": [
-                        "Todas azuis",
-                        "Nenhuma azul",
-                        "Duas azuis e uma verde"
-                      ]
+                      "opcoes": ["Todas azuis", "Nenhuma azul", "Duas azuis e uma verde"]
                     },
                     {
                       "nome": "Origem",
-                      "opcoes": [
-                        "Ferramenta e revisão da turma",
-                        "Só a ferramenta"
-                      ]
+                      "opcoes": ["Ferramenta e revisão da turma", "Só a ferramenta"]
                     }
                   ],
-                  "exemplo": [
-                    0,
-                    0,
-                    1
-                  ]
+                  "exemplo": [0, 0, 1]
                 },
                 "solution": {
                   "mechanic": "aula_ct_computacao",
                   "cena": "palpite",
-                  "planos": [
-                    [
-                      1,
-                      2,
-                      0
-                    ]
-                  ],
+                  "planos": [[1, 2, 0]],
                   "ajuste": "Esse registro combina com o palpite. Procure uma exceção.",
                   "tente": "Você achou a exceção. Agora a conclusão: ela vale para as três aves? E a origem diz quem ajudou?",
                   "explanation": "Você corrigiu a sugestão com evidência, contou as três aves e identificou a ajuda recebida."
@@ -245,17 +194,13 @@
       "title": "Quem disse, quando e como sabe",
       "objective": "Verificar autoria, data e evidência antes de usar um aviso ou uma sugestão de inteligência artificial.",
       "intent": "explanation",
-      "blockKeys": [
-        "video-1"
-      ],
+      "blockKeys": ["video-1"],
       "workspaceKey": null,
       "externalTool": null,
       "pendingMedia": [],
       "completion": {
         "version": 1,
-        "blockIds": [
-          "video-1"
-        ]
+        "blockIds": ["video-1"]
       }
     },
     {
@@ -263,17 +208,13 @@
       "title": "Todos são vacas?",
       "objective": "Verificar autoria, data e evidência antes de usar um aviso ou uma sugestão de inteligência artificial.",
       "intent": "explanation",
-      "blockKeys": [
-        "video-2"
-      ],
+      "blockKeys": ["video-2"],
       "workspaceKey": null,
       "externalTool": null,
       "pendingMedia": [],
       "completion": {
         "version": 1,
-        "blockIds": [
-          "video-2"
-        ]
+        "blockIds": ["video-2"]
       }
     },
     {
@@ -281,17 +222,13 @@
       "title": "Faça você",
       "objective": "Verificar autoria, data e evidência antes de usar um aviso ou uma sugestão de inteligência artificial.",
       "intent": "application",
-      "blockKeys": [
-        "faca-voce"
-      ],
+      "blockKeys": ["faca-voce"],
       "workspaceKey": null,
       "externalTool": null,
       "pendingMedia": [],
       "completion": {
         "version": 1,
-        "blockIds": [
-          "faca-voce"
-        ]
+        "blockIds": ["faca-voce"]
       }
     }
   ]
