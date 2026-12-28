@@ -1755,6 +1755,18 @@ body:has(.kz-aula-resposta) .sz-lesson-nav-immersive {
   }
 }
 
+/* Há uma única indicação da troca de parte. Quando o cabeçalho está à
+ * vista, destacar o próprio status sem cobrir o título nem mover os botões. */
+.kz-oficina:has([data-parte-visivel]) .sz-lesson-live-notice {
+  display: none;
+}
+.kz-oficina:has(.sz-lesson-live-notice:not(:empty)) .kz-sala__parte[data-parte-visivel] {
+  border-radius: var(--fx-raio);
+  background: var(--sz-action);
+  box-shadow: 0 0 0 0.25rem var(--sz-action);
+  color: var(--sz-card);
+}
+
 /* O rodapé da aula continua disponível durante a chamada. Reservar espaço para
    as duas barras medidas, inclusive quando as ações mudam de tamanho. */
 @media (width < 48rem) {

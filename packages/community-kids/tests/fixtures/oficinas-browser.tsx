@@ -91,10 +91,21 @@ window.fetch = (async (input: RequestInfo | URL, init?: RequestInit) => {
       { status: 409 },
     )
   }
-  if (/^\/api\/live\/sessions\/[^/]+$/.test(url.pathname))
-    return cena === 'caiu' && entrouEm && Date.now() - entrouEm > 1500
-      ? Response.json({ error: { message: 'A conexão caiu.' } }, { status: 503 })
-      : Response.json(sala(encerrou ? 'terminou' : cenaDaSala, aparelho))
+  if (/^\/api\/live\/sessions\/[^/]+$/.test(url.pathname)) {
+    if (cena === 'caiu' && entrouEm && Date.now() - entrouEm > 1500)
+      return Response.json({ error: { message: 'A conexão caiu.' } }, { status: 503 })
+    const room = sala(encerrou ? 'terminou' : cenaDaSala, aparelho)
+    // A professora avança uma parte com a turma já na sala.
+    if (cena === 'aberta' && location.hash === '#placar' && room.occurrence)
+      return Response.json({
+        ...room,
+        occurrence: {
+          ...room.occurrence,
+          sections: { openedIds: ['partida', 'chave', 'placar'], currentId: 'placar' },
+        },
+      })
+    return Response.json(room)
+  }
   if (url.pathname.endsWith('/join')) {
     aparelho = JSON.parse(String(init?.body)).deviceId
     entrouEm = Date.now()
