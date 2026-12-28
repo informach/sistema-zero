@@ -27,7 +27,9 @@ import {
 } from '../../src/infrastructure/persistence/drizzle/db'
 import { DrizzleFamilyPricingRepository } from '../../src/infrastructure/persistence/drizzle/family-pricing.repository'
 import {
+  activateFamilySale,
   activateFamilyStaging,
+  familySaleTerms,
   stagingEvidence,
   stagingTerms,
 } from '../../src/infrastructure/persistence/drizzle/family-staging-activation'
@@ -1496,7 +1498,7 @@ describe.skipIf(!configuredUrl)('preço e cotação familiares no PostgreSQL rea
     expect(calls).toBe(1)
   })
 
-  async function prepareStaging(bad = false) {
+  async function prepareStaging(bad = false, sale = false) {
     const receipt = await repository.prepareCatalog(preparationCommand(), now)
     const ids: string[] = []
     for (const offer of receipt.offers) {
@@ -1507,7 +1509,7 @@ describe.skipIf(!configuredUrl)('preço e cotação familiares no PostgreSQL rea
           expectedPreviousRevision: 0,
           sourceCode: offer.code,
           actorUserId: randomUUID(),
-          terms: stagingTerms,
+          terms: sale ? familySaleTerms : stagingTerms,
           guaranteeDays: 7,
         },
         now,
@@ -1517,10 +1519,15 @@ describe.skipIf(!configuredUrl)('preço e cotação familiares no PostgreSQL rea
           {
             approvalId: randomUUID(),
             kind,
-            scope: 'homologation',
+            scope: sale ? 'sale' : 'homologation',
             revisionIds: [revision.id],
             actorUserId: randomUUID(),
-            ...stagingEvidence[kind],
+            ...(sale
+              ? {
+                  documentUrl: 'https://example.org/' + kind,
+                  documentSha256: (kind === 'pricing' ? 'a' : 'b').repeat(64),
+                }
+              : stagingEvidence[kind]),
             ...(bad && ids.length === 3 ? { documentSha256: '0'.repeat(64) } : {}),
           },
           now,
@@ -1539,6 +1546,44 @@ describe.skipIf(!configuredUrl)('preço e cotação familiares no PostgreSQL rea
       ids.push(revision.id)
     }
     return { ids, receipt }
+  }
+  for (const sale of [false, true]) {
+    test(
+      sale
+        ? 'ativação de venda só com quatro revisões e escopo próprio'
+        : 'os quatro aceites de teste não autorizam venda',
+      async () => {
+        const { ids } = await prepareStaging(false, sale)
+        const destination = {
+          RAILWAY_PROJECT_ID: '415d5a1c-5f75-432c-8445-b395d0977ce3',
+          RAILWAY_ENVIRONMENT_ID: '19c212a5-85c0-493c-9630-a7a0569e8412',
+          RAILWAY_ENVIRONMENT_NAME: 'production',
+          RAILWAY_SERVICE_ID: '0e59f903-6bd8-4c3e-8792-34ea7479c13c',
+          FAMILY_CHECKOUT_TERMS_VERSION: familySaleTerms.version,
+        }
+        const before = { ...process.env }
+        try {
+          Object.assign(process.env, destination)
+          const activate = (selected = ids) => activateFamilySale(current().db, selected, now)
+          await expect(activate(ids.slice(0, 3))).rejects.toThrow(/ativação/)
+          if (!sale) {
+            await expect(activate()).rejects.toThrow(/ativação/)
+            expect(
+              (await current().db.select().from(offers)).every((o) => o.status === 'draft'),
+            ).toBe(true)
+            return
+          }
+          await expect(activateFamilyStaging(current().db, ids, now)).rejects.toThrow(/homologação/)
+          expect(await activate()).toMatchObject({ scope: 'sale', replay: false })
+          expect(await activate()).toMatchObject({ scope: 'sale', replay: true })
+        } finally {
+          for (const key of Object.keys(destination)) {
+            if (before[key] === undefined) delete process.env[key]
+            else process.env[key] = before[key]
+          }
+        }
+      },
+    )
   }
   test('homologação atômica e idempotente cota base e uma criança extra nos dois prazos', async () => {
     const { ids, receipt } = await prepareStaging()

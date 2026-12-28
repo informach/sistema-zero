@@ -192,7 +192,8 @@ export const onRequest = defineMiddleware(async (ctx, next) => {
   // A confirmação faz um POST explícito para o Família. Restrito às duas páginas de acesso.
   if (
     !ctx.isPrerendered &&
-    process.env.RAILWAY_ENVIRONMENT_NAME === 'staging' &&
+    (process.env.RAILWAY_ENVIRONMENT_NAME === 'staging' ||
+      process.env.RAILWAY_ENVIRONMENT_NAME === 'production') &&
     /^\/kids\/(vilao-em-aliado|como-ajudar-seu-filho-autista-nas-frustracoes)\/obrigado\/?$/.test(
       ctx.url.pathname,
     ) &&
