@@ -74,7 +74,7 @@ export function Recados({
         }
         numeros={numeros}
       />
-      <Grade colunas={2}>
+      <Grade colunas={2} className="kz-recados-acoes">
         <Linha
           como="button"
           icone={CircleHelp}

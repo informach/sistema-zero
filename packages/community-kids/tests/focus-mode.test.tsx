@@ -61,6 +61,29 @@ beforeEach(() => {
 
 afterEach(cleanup)
 
+it('Faísca abre as quatro galerias com a alça no desktop e conserva as barras no tablet', () => {
+  const anterior = document.documentElement.dataset.band
+  document.documentElement.dataset.band = 'faisca'
+  try {
+    for (const path of ['/estudio', '/pinta', '/molda', '/pensa']) {
+      pathname = path
+      setViewportWidth(1440)
+      const desktop = renderNav()
+      fireEvent.click(screen.getByRole('button', { name: 'Mostrar menu' }))
+      fireEvent.click(screen.getByRole('button', { name: 'Esconder menu' }))
+      expect(screen.getByRole('button', { name: 'Mostrar menu' })).toBeTruthy()
+      desktop.unmount()
+      setViewportWidth(834)
+      const tablet = renderNav()
+      expect(screen.queryByRole('button')).toBeNull()
+      tablet.unmount()
+    }
+  } finally {
+    if (anterior === undefined) delete document.documentElement.dataset.band
+    else document.documentElement.dataset.band = anterior
+  }
+})
+
 const { useFocusMode } = await import('../src/components/kids/focus-mode')
 
 /** Sonda do estado que o shell usa para decidir se a alça aparece. */

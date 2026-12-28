@@ -204,6 +204,7 @@ function Assuntos({
             como={Link}
             href={enderecoDoAssunto(assunto.slug)}
             prefetch={false}
+            className={crianca ? undefined : 'p-[calc(var(--fx-vao)*.7)]'}
             nome={assunto.titulo}
             frase={crianca ? undefined : tutoriais(assunto.quantos)}
             icone={HELP_COLLECTION_ICON[assunto.icone] ?? HELP_COLLECTION_ICON.book}
