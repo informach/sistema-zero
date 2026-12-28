@@ -3,6 +3,7 @@
 import {
   AvisoDeFalha,
   Botao,
+  BotaoComFigura,
   Cartao,
   Grade,
   Linha,
@@ -32,6 +33,23 @@ import { PedidosEsperando, usePedidosGuardados } from './esperando'
 import { JanelaMeIncomodou } from './incomodou'
 import { useRascunhoDoPedido } from './pedido'
 import { JanelaPedirAjuda } from './pedir-ajuda'
+
+const ACOES = [
+  {
+    id: 'ajuda',
+    icone: CircleHelp,
+    cor: 'amarelo',
+    nome: 'Preciso de ajuda',
+    frase: 'A resposta chega aqui em Recados.',
+  },
+  {
+    id: 'incomodou',
+    icone: Shield,
+    cor: 'noite',
+    nome: 'Algo me incomodou',
+    frase: 'Só a equipe de proteção lê.',
+  },
+] as const
 
 const FRASE = 'Suas dúvidas e conversas com a equipe ficam guardadas aqui.'
 
@@ -75,22 +93,25 @@ export function Recados({
         numeros={numeros}
       />
       <Grade colunas={2} className="kz-recados-acoes">
-        <Linha
-          como="button"
-          icone={CircleHelp}
-          cor="amarelo"
-          nome="Preciso de ajuda"
-          frase={crianca ? undefined : 'A resposta chega aqui em Recados.'}
-          onClick={() => setAberta('ajuda')}
-        />
-        <Linha
-          como="button"
-          icone={Shield}
-          cor="noite"
-          nome="Algo me incomodou"
-          frase={crianca ? undefined : 'Só a equipe de proteção lê.'}
-          onClick={() => setAberta('incomodou')}
-        />
+        {ACOES.map(({ id, icone, cor, nome, frase }) =>
+          faixa === 'faisca' ? (
+            <li key={id}>
+              <BotaoComFigura grande icone={icone} cor={cor} onClick={() => setAberta(id)}>
+                {nome}
+              </BotaoComFigura>
+            </li>
+          ) : (
+            <Linha
+              key={id}
+              como="button"
+              icone={icone}
+              cor={cor}
+              nome={nome}
+              frase={crianca ? undefined : frase}
+              onClick={() => setAberta(id)}
+            />
+          ),
+        )}
       </Grade>
       {/* Sem os recados e sem os pedidos, uma falha só basta. */}
       {lista.itens === null && guardados.naoVieram ? null : <PedidosEsperando {...guardados} />}

@@ -74,7 +74,15 @@ export function TrilhaDeAgora({ faixa, track }: { faixa: AgeBand; track: Learner
             {trackAction(track)}
           </Botao>
           {seguir === caminho ? null : (
-            <Botao papel="outro" grande icone={Route} como={Link} href={caminho} prefetch={false}>
+            <Botao
+              papel="outro"
+              grande={faixa === 'faisca'}
+              className="kz-ver-caminho"
+              icone={Route}
+              como={Link}
+              href={caminho}
+              prefetch={false}
+            >
               Ver o caminho
             </Botao>
           )}
