@@ -46,27 +46,36 @@ async function importProject(page: Page, source: string) {
 const phase = (page: Page) => page.getByRole('dialog').locator('[role="status"][data-phase]')
 
 test('Pro: a equipe abre as quatro telas, joga, recomeça e encerra', async ({ page }) => {
-  test.setTimeout(240_000)
+  test.setTimeout(180_000)
   const errors: string[] = []
   page.on('pageerror', (error) => errors.push(error.message))
   page.on('console', (message) => {
-    if (message.type() === 'error') errors.push(message.text())
+    if (message.type() === 'error' || message.type() === 'warning') errors.push(message.text())
   })
+  try {
+    await fourScreens(page)
+  } catch (error) {
+    // O estado do laboratório e os erros das telas vão junto com a falha (o motor de cada
+    // navegador falha de um jeito).
+    const state = await page
+      .getByRole('dialog')
+      .textContent({ timeout: 2_000 })
+      .catch(() => '(sem janela)')
+    throw new Error(
+      `${String(error)}\n--- laboratório: ${state}\n--- erros: ${errors.slice(-20).join('\n')}`,
+    )
+  }
+})
+
+async function fourScreens(page: Page) {
   await page.setViewportSize({ width: 1440, height: 1000 })
   await page.goto('/?multiplayer-lab=1')
   await importProject(page, ok)
   await page.getByRole('tab', { name: 'Quatro jogadores' }).click()
   await page.getByRole('button', { name: 'Abrir as quatro telas' }).click()
   await expect(page.getByRole('dialog', { name: 'Testar com quatro jogadores' })).toBeVisible()
-  await expect(phase(page)).toHaveAttribute('data-phase', /playing|failed/, { timeout: 120_000 })
-  if ((await phase(page).getAttribute('data-phase')) !== 'playing') {
-    const detail = await page
-      .getByRole('dialog')
-      .locator('details pre')
-      .textContent()
-      .catch(() => null)
-    throw new Error(`O laboratório parou: ${detail ?? '(sem detalhe)'}\n${errors.join('\n')}`)
-  }
+  await expect(phase(page)).toHaveAttribute('data-phase', /playing|failed/, { timeout: 90_000 })
+  expect(await phase(page).getAttribute('data-phase')).toBe('playing')
 
   const frames = page.getByRole('dialog').locator('iframe[data-player]')
   await expect(frames).toHaveCount(4)
@@ -80,12 +89,22 @@ test('Pro: a equipe abre as quatro telas, joga, recomeça e encerra', async ({ p
   }
   // O documento é o build do Pro com o carregador no lugar da cópia (o mesmo nas quatro telas);
   // os dados da vaga foram lidos do nome do quadro e apagados antes do código da criança.
+  // Lido dentro da página (o documento passa de 1 MB; trazê-lo inteiro pelo protocolo é lento).
   const documents = await frames.evaluateAll((list) =>
-    list.map((frame) => (frame as HTMLIFrameElement).srcdoc),
+    list.map((frame) => {
+      const text = (frame as HTMLIFrameElement).srcdoc
+      let sum = 0
+      for (let index = 0; index < text.length; index++)
+        sum = (sum * 31 + text.charCodeAt(index)) | 0
+      return {
+        fingerprint: `${text.length}:${sum}`,
+        install: text.includes('__szInstallMultiplayer'),
+        policy: text.includes("default-src 'none'"),
+      }
+    }),
   )
-  expect(new Set(documents).size).toBe(1)
-  expect(documents[0]).toContain('__szInstallMultiplayer')
-  expect(documents[0]).toContain("default-src 'none'")
+  expect(new Set(documents.map((item) => item.fingerprint)).size).toBe(1)
+  expect(documents[0]).toMatchObject({ install: true, policy: true })
   const handle = await page.locator('iframe[data-player="2"]').elementHandle()
   const second = await handle?.contentFrame()
   if (!second) throw new Error('A tela do Jogador 2 não abriu.')
@@ -123,7 +142,7 @@ test('Pro: a equipe abre as quatro telas, joga, recomeça e encerra', async ({ p
   await page.getByRole('button', { name: 'Encerrar' }).click()
   await expect(page.getByRole('dialog')).toHaveCount(0)
   await expect(page.locator('iframe[data-player]')).toHaveCount(0)
-})
+}
 
 test('Pro: a cópia do motor alterada continua recusada, com a frase das cópias', async ({
   page,
