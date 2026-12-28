@@ -289,6 +289,34 @@ describe('mídia da sala: uma autorização por consulta e reconcile serializado
     expect(f.registry.leases.size).toBe(0)
   })
 
+  test('o pedido de entrada termina mesmo com novos heartbeats aguardando outra rodada', async () => {
+    const f = fixture()
+    f.seed(connection(caio, [resource(caio, '0', 'camera')]))
+    f.slow(25)
+    const first = f.provider.reconcile(occurrenceId)
+    const second = f.provider.reconcile(occurrenceId)
+    await first
+    const third = f.provider.reconcile(occurrenceId)
+    await second
+    await third
+    expect(f.calls.many).toBe(3)
+    expect(f.calls.maxInflight).toBe(1)
+    expect(f.registry.leases.size).toBe(0)
+  })
+
+  test('a troca de aparelho aguarda o fechamento de todas as conexões vencidas', async () => {
+    const f = fixture()
+    const expired = [caio, bia, teacher].map((owner) => {
+      const item = connection(owner, [resource(owner, '0', 'camera')])
+      item.leaseEndsAt = new Date(Date.now() - 1000).toISOString()
+      return item
+    })
+    f.seed(...expired)
+    await f.provider.reconcile(occurrenceId)
+    for (const owner of [caio, bia, teacher]) expect(f.state(owner).status).toBe('closed')
+    expect(f.registry.leases.size).toBe(0)
+  })
+
   test('com o lease de outra réplica o reconcile espera, desiste e não mexe em nada', async () => {
     const f = fixture(50)
     f.seed(connection(caio, [resource(caio, '0', 'microphone')]))

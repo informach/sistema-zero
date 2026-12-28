@@ -39,7 +39,7 @@ const RECONCILE_LEASE_MS = 60_000
 export class CloudflareSfuMediaProvider {
   readonly controlLeaseMs = 15_000
   /** One reconcile per occurrence at a time in this process; later requests coalesce. */
-  private readonly reconciling = new Map<string, { again: boolean; done: Promise<void> }>()
+  private readonly reconciling = new Map<string, { done: Promise<void>; next?: Promise<void> }>()
   private readonly retryTimers = new Map<string, ReturnType<typeof setTimeout>>()
   private readonly holder = crypto.randomUUID()
 
@@ -430,22 +430,17 @@ export class CloudflareSfuMediaProvider {
   async reconcile(occurrenceId: string): Promise<void> {
     const running = this.reconciling.get(occurrenceId)
     if (running) {
-      running.again = true
-      return running.done
+      // A caller waits for the pass covering its change, never for unrelated
+      // heartbeats queued after that pass started. Keep one follow-up per room.
+      const next = () => this.reconcile(occurrenceId)
+      running.next ??= running.done.then(next, next)
+      return running.next
     }
-    const state = { again: true, done: Promise.resolve() }
-    this.reconciling.set(occurrenceId, state)
-    state.done = (async () => {
-      try {
-        while (state.again) {
-          state.again = false
-          await this.reconcileExclusive(occurrenceId)
-        }
-      } finally {
-        this.reconciling.delete(occurrenceId)
-      }
-    })()
-    return state.done
+    const done = this.reconcileExclusive(occurrenceId).finally(() => {
+      this.reconciling.delete(occurrenceId)
+    })
+    this.reconciling.set(occurrenceId, { done })
+    return done
   }
 
   private async reconcileExclusive(occurrenceId: string): Promise<void> {
@@ -464,6 +459,7 @@ export class CloudflareSfuMediaProvider {
 
   private async reconcileOnce(occurrenceId: string): Promise<void> {
     const active: LiveMediaConnection[] = []
+    const expired: string[] = []
     for (const connection of await this.registry.list(occurrenceId)) {
       if (connection.status === 'closed') continue
       if (
@@ -471,10 +467,15 @@ export class CloudflareSfuMediaProvider {
         Date.parse(connection.leaseEndsAt) <= this.now() ||
         Date.parse(connection.hardEndsAt) <= this.now()
       ) {
-        await this.retire(connection.id).catch(() => undefined)
+        expired.push(connection.id)
         continue
       }
       active.push(connection)
+    }
+    // Each device has its own SFU session. Bound concurrent teardown and
+    // still await every revocation before returning to the caller.
+    for (let offset = 0; offset < expired.length; offset += 4) {
+      await Promise.allSettled(expired.slice(offset, offset + 4).map((id) => this.retire(id)))
     }
     if (!active.length) return
     let results: LiveMediaAuthorizationResult[]
