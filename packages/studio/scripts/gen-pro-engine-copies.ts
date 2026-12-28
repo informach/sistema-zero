@@ -103,7 +103,18 @@ async function loadersSource() {
     if (!current.length) throw new Error(`${engineId}: nenhuma variante abre a partida.`)
     inventory[path] = [...new Set<string>([...(previous[path] ?? []), ...current])]
   }
-  return `${JSON.stringify(inventory, null, 2)}\n`
+  return biomeFormatted(`${JSON.stringify(inventory, null, 2)}\n`, loadersOutput)
+}
+
+/** O mesmo formato que o Biome do repositório dá ao arquivo (ele junta listas curtas numa linha). */
+function biomeFormatted(text: string, path: string): string {
+  const formatted = Bun.spawnSync(
+    [process.execPath, 'x', 'biome', 'format', `--stdin-file-path=${path}`],
+    { cwd: repo, stdin: Buffer.from(text), stdout: 'pipe', stderr: 'pipe' },
+  )
+  if (formatted.exitCode !== 0)
+    throw new Error(`Biome não formatou ${path}: ${formatted.stderr.toString()}`)
+  return formatted.stdout.toString()
 }
 
 async function multiplayerSource() {

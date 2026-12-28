@@ -1,7 +1,5 @@
 {
-  "public/sz-ext/game-2d.js": [
-    "858bc9048ca764e65dfe37fe4081b4fb4d9d7e8cbc2a2669ab4652b228fa59ab"
-  ],
+  "public/sz-ext/game-2d.js": ["858bc9048ca764e65dfe37fe4081b4fb4d9d7e8cbc2a2669ab4652b228fa59ab"],
   "public/sz-ext/game-2d-advanced.js": [
     "535877b899d76bba6c42695b5d1b3ccef268aa6c564848d210381259bcb8f3ea"
   ],
