@@ -78,7 +78,7 @@ export function SalaDoJogoPublicado({
     >
       <a
         href={`/jogar/${encodeURIComponent(playId)}`}
-        className="inline-flex min-h-11 w-fit items-center gap-2 rounded-xl px-2 font-bold outline-none focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-ring"
+        className="inline-flex min-h-11 w-fit items-center gap-2 rounded-xl px-2 font-bold outline-none focus-visible:outline-3 focus-visible:outline-solid focus-visible:outline-offset-2 focus-visible:outline-ring"
       >
         <ArrowLeft aria-hidden="true" className="size-5" />
         Voltar ao jogo

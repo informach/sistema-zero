@@ -192,7 +192,7 @@ export function ConviteDaSala({
                 É adulto?{' '}
                 <a
                   href={`${familiaOrigem}/sala#${encodeURIComponent(codigo)}`}
-                  className="inline-flex min-h-11 items-center font-extrabold underline underline-offset-4 outline-none focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-ring"
+                  className="inline-flex min-h-11 items-center font-extrabold underline underline-offset-4 outline-none focus-visible:outline-3 focus-visible:outline-solid focus-visible:outline-offset-2 focus-visible:outline-ring"
                   data-convite-adulto=""
                 >
                   Entrar pelo Sistema Zero Família

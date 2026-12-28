@@ -222,7 +222,7 @@ export function SalaDeJogo({
                   type="button"
                   disabled={esperaReacao}
                   onClick={() => reagir(reacao)}
-                  className="min-h-11 rounded-xl border-2 border-border bg-card font-extrabold text-[0.94rem] outline-none focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-ring disabled:opacity-60"
+                  className="min-h-11 rounded-xl border-2 border-border bg-card font-extrabold text-[0.94rem] outline-none focus-visible:outline-3 focus-visible:outline-solid focus-visible:outline-offset-2 focus-visible:outline-ring disabled:opacity-60"
                 >
                   {ROOM_REACTION_TEXT[reacao]}
                 </button>
@@ -239,7 +239,7 @@ export function SalaDeJogo({
                 aria-labelledby="mostrar-reacoes"
                 onClick={() => setMostrarOutros((valor) => !valor)}
                 className={cn(
-                  'relative h-[26px] w-11 flex-none rounded-full outline-none focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-ring',
+                  'relative h-[26px] w-11 flex-none rounded-full outline-none focus-visible:outline-3 focus-visible:outline-solid focus-visible:outline-offset-2 focus-visible:outline-ring',
                   mostrarOutros ? 'bg-success' : 'bg-border',
                 )}
               >
@@ -255,7 +255,7 @@ export function SalaDeJogo({
           <button
             type="button"
             onClick={() => setJanela('denunciar')}
-            className="inline-flex min-h-11 items-center gap-2 self-start rounded-xl px-1.5 font-extrabold text-[0.94rem] text-(--sz-estado-erro) outline-none focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-ring"
+            className="inline-flex min-h-11 items-center gap-2 self-start rounded-xl px-1.5 font-extrabold text-[0.94rem] text-(--sz-estado-erro) outline-none focus-visible:outline-3 focus-visible:outline-solid focus-visible:outline-offset-2 focus-visible:outline-ring"
           >
             <Flag className="size-5" aria-hidden />
             Denunciar
@@ -340,7 +340,7 @@ export function SalaDeJogo({
                 <label
                   key={valor}
                   className={cn(
-                    'flex min-h-14 cursor-pointer items-center gap-3.5 rounded-2xl border-2 px-4 text-left font-bold text-[1.06rem] has-focus-visible:outline-3 has-focus-visible:outline-offset-2 has-focus-visible:outline-ring',
+                    'flex min-h-14 cursor-pointer items-center gap-3.5 rounded-2xl border-2 px-4 text-left font-bold text-[1.06rem] has-focus-visible:outline-3 has-focus-visible:outline-solid has-focus-visible:outline-offset-2 has-focus-visible:outline-ring',
                     motivo === valor ? 'border-primary bg-primary/10' : 'border-border bg-card',
                   )}
                 >

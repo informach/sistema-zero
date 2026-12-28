@@ -640,7 +640,7 @@ export function SalaDoAdulto({
             <label
               key={valor}
               className={cn(
-                'sz-flat flex min-h-14 cursor-pointer items-center gap-3.5 px-4 has-focus-visible:outline-3 has-focus-visible:outline-offset-2 has-focus-visible:outline-ring',
+                'sz-flat flex min-h-14 cursor-pointer items-center gap-3.5 px-4 has-focus-visible:outline-3 has-focus-visible:outline-solid has-focus-visible:outline-offset-2 has-focus-visible:outline-ring',
                 motivo === valor ? 'border-primary' : '',
               )}
             >
