@@ -3,6 +3,7 @@
 import { Espera } from '@sistemazero/member-shell/components/kids'
 import { usePathname } from 'next/navigation'
 import { KidsBand } from '../kids-band'
+import { CREATORS_WALL_HREF, FRASE_DO_MURAL } from '../nav'
 import { AltoDaPagina } from './alto-da-pagina'
 import { DEMORA, RetomarKids, Saidas, useRelogioDaEspera } from './esperas'
 import { useFaixa, useJovem } from './faixa'
@@ -24,7 +25,12 @@ function Chegando({ caminho }: { caminho: string }) {
       tone="creme"
       innerClassName="flex min-h-[calc(100dvh-var(--kids-barra))] flex-col gap-(--fx-vao)"
     >
-      <AltoDaPagina titulo={titulo} fala={titulo ? [titulo] : null} voltar={voltar} />
+      <AltoDaPagina
+        titulo={titulo}
+        frase={caminho === CREATORS_WALL_HREF ? FRASE_DO_MURAL : undefined}
+        fala={titulo ? [titulo] : null}
+        voltar={voltar}
+      />
       <Espera
         cor={cor}
         icone={icone}
