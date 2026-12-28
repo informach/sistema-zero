@@ -62,6 +62,35 @@ const prova = {
 }
 
 describe('a biblioteca sem mapa', () => {
+  test('um documento descartado renova acervo e progresso juntos até no link avulso', async () => {
+    const chamadas: string[] = []
+    responder((url) => {
+      chamadas.push(url)
+      return Response.json({
+        page: { items: [atividade(2, 'Acervo atual')], hasMore: false, nextCursor: null },
+        progress: [],
+      })
+    })
+    render(
+      <LibraryActivities
+        libraryId={LIB}
+        subjectKey="ana"
+        primeiraLeitura={{
+          libraryId: LIB,
+          subjectKey: 'ana',
+          sessionId: 'sessao-anterior',
+          dados: Promise.resolve(null),
+        }}
+      />,
+      { wrapper: naFaixa('construtor') },
+    )
+    await waitFor(() => expect(chamadas.length).toBeGreaterThan(0))
+    expect(chamadas).toHaveLength(1)
+    expect(chamadas[0]).toContain(`/acervo/${LIB}?`)
+    expect(chamadas[0]).toContain('withProgress=true')
+    await screen.findByRole('heading', { level: 2, name: 'Acervo atual' })
+  })
+
   test('os cartões têm o nome da matéria no alto e botões brancos; a prova ganha a página dela', async () => {
     responder((url) =>
       url.includes('/acervo/')
