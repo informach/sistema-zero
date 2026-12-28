@@ -1834,6 +1834,12 @@ body:has(.kz-aula-resposta) .sz-lesson-nav-immersive {
     padding: 0.75rem;
   }
 }
+/* Ao girar a tela, os cantos da transmissão precisam trocar de posição no mesmo
+   quadro. Mesmo 0,01 ms de transição pode deixar o nome sob o botão de ampliar. */
+.sz-live-stage
+:is(.sz-live-stage-labels, .sz-live-stage-camera, .sz-live-stage-enlarge, .sz-live-stage-peers) {
+  transition-property: none;
+}
 .sz-live-stage-labels {
   right: var(--espaco-ampliar);
 }
