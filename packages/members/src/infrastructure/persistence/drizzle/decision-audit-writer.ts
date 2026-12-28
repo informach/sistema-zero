@@ -4,7 +4,11 @@ import type { accessDecisionAudit } from './schema'
 type Row = typeof accessDecisionAudit.$inferInsert
 type Pending = {
   rows: Row[]
-  done: PromiseWithResolvers<void>
+  done: {
+    promise: Promise<void>
+    resolve: () => void
+    reject: (reason: unknown) => void
+  }
   timer: ReturnType<typeof setTimeout>
 }
 
