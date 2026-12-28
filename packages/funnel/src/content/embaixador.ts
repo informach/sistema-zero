@@ -152,7 +152,7 @@ export const PAINEL_EMBAIXADOR = {
       'Ainda não há bônus registrados. Você já pode compartilhar os seus links e cadastrar a sua chave Pix.',
     pixRotulo: 'Sua chave Pix para receber',
     pixPlaceholder: 'CPF, e-mail, telefone ou chave aleatória',
-    pixFalta: 'Cadastre a sua chave para o dinheiro sair: sem ela o pagamento fica parado.',
+    pixFalta: 'Cadastre a sua chave Pix para a equipe poder pagar o bônus liberado.',
     salvar: 'Salvar chave',
     salvando: 'Salvando…',
     salvo: 'Chave Pix salva.',
@@ -481,7 +481,7 @@ export const PAINEL_DUVIDAS = {
     {
       pergunta: 'E se a pessoa comprar um curso pelo meu link?',
       paragrafos: [
-        'A compra confirmada registra a indicação. Oriente a pessoa a usar o mesmo e-mail quando assinar. Comprar só o curso não gera bônus.',
+        'A compra confirmada registra a indicação. Oriente a pessoa a usar o mesmo e-mail quando assinar. Comprar só o curso não gera bônus. Se ela for direto à assinatura sem comprar o curso, o clique nesse link não registra a indicação.',
       ],
     },
     {

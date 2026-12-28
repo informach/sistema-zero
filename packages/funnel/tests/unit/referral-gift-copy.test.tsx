@@ -731,7 +731,7 @@ describe('painel do embaixador', () => {
     )
     expect(com).toMatch(/R\$\s?45,00/)
     expect(com).toContain('primeira assinatura do Sistema Zero')
-    expect(com).toContain('Cadastre a sua chave para o dinheiro sair')
+    expect(com).toContain('Cadastre a sua chave Pix para a equipe')
     const plans = renderToStaticMarkup(
       <EmbaixadorBonus
         token={'t'.repeat(20)}

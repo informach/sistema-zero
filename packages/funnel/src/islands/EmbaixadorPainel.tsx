@@ -526,7 +526,7 @@ export default function EmbaixadorPainel({
                 {T.convite.antes}
                 <strong>{sel.convite}</strong>
                 {familia
-                  ? ', com seu nome e o link da página do curso. Envie apenas para quem aceitou receber. A mensagem editada ao lado é exclusiva do WhatsApp.'
+                  ? ', com seu nome e o link da página do curso. Envie apenas para quem aceitou receber. O texto que você edita é exclusivo do WhatsApp.'
                   : T.convite.depois}
               </p>
               <label className="emb-rotulo" htmlFor={`${uid}-nome`}>

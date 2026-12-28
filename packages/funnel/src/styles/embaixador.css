@@ -813,8 +813,19 @@
   }
 }
 @media (max-width: 760px) {
+  .emb .emb-nav {
+    width: 100%;
+    gap: 4px 16px;
+    font-size: 1rem;
+  }
   .emb .emb-nav__link {
-    display: none;
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+  }
+  .emb .emb-topo__barra {
+    gap: 4px;
+    padding-block: 10px;
   }
   .emb .emb-segmento,
   .emb .emb-segmento__opcao {
