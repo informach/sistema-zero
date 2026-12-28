@@ -343,6 +343,31 @@ describe('mídia da sala: uma autorização por consulta e reconcile serializado
     }
   })
 
+  test('a limpeza de uma tentativa antiga e incerta não se repete a cada pulso da sala', async () => {
+    const f = fixture()
+    const old = connection(caio, [])
+    old.status = 'retired'
+    old.cleanupPending = true
+    old.uncertain = true
+    old.leaseEndsAt = new Date(0).toISOString()
+    f.seed(old, connection(bia, []))
+    const attempts: string[] = []
+    const cleanup = f.provider.cleanup.bind(f.provider)
+    f.provider.cleanup = async (id) => {
+      attempts.push(id)
+      if (id !== old.id) await cleanup(id)
+    }
+    await f.provider.reconcile(occurrenceId)
+    await Bun.sleep(1)
+    f.policy.set('bia', { ok: false, error: new LiveAccessError() })
+    await f.provider.reconcile(occurrenceId)
+    await Bun.sleep(1)
+    await f.provider.reconcile(occurrenceId)
+    expect(attempts.filter((id) => id === old.id)).toHaveLength(1)
+    expect(f.state(caio).cleanupPending).toBe(true)
+    expect(f.state(bia).status).toBe('closed')
+  })
+
   test('entradas simultâneas revalidam a conexão em criação sem derrubá-la', async () => {
     const f = fixture()
     const starting = connection(caio, [])
