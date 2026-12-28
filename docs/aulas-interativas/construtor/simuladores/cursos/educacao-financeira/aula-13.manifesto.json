@@ -1,0 +1,203 @@
+{
+  "version": 5,
+  "courseSlug": "educacao-financeira-construtor",
+  "lessonSlug": "educacao-financeira-construtor-aula-13",
+  "title": "Ler com calma e conferir",
+  "blocks": [
+    {
+      "key": "video-1",
+      "plannedVideo": "Título: Frete, desconto e senha\n\nComparar ofertas pelo total com frete e desconto, mesmo com pressa no anúncio, e parar diante de um pedido de senha.\n\nVídeo ainda não gravado. Fala integral: olitef-construtor-fundamentos-a13-p01\n\nDemonstração dentro da plataforma. No Mercado, compare os dois carrinhos com uma caixa. Deixe aberto o carrinho A. Confira o frete e o desconto antes de decidir. A entrega entra no total. Se houver desconto confirmado, retire esse valor uma vez. Mostre o resultado antes de mudar a cena. Reserve a tentativa da criança para o Faça você."
+    },
+    {
+      "key": "video-2",
+      "plannedVideo": "Título: O que a pergunta pede?\n\nAchar a palavra que decide uma pergunta, separar os dados que ela pede e conferir se a resposta faz sentido.\n\nVídeo ainda não gravado. Fala integral: olitef-construtor-fundamentos-a13-p02"
+    },
+    {
+      "key": "faca-voce",
+      "content": {
+        "kind": "interactive",
+        "title": "Faça você",
+        "instructions": "Faça cada missão na tela. Use a dica se precisar e confira o resultado.",
+        "hints": [],
+        "required": true,
+        "activity": {
+          "type": "faisca-game",
+          "momentos": [
+            {
+              "key": "como-no-video",
+              "title": "A entrega também custa",
+              "rever": "A entrega entra no total. Se houver desconto confirmado, retire esse valor uma vez.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "No Mercado, compare os dois carrinhos com uma caixa. Deixe aberto o carrinho A. Confira o frete e o desconto antes de decidir.",
+                "hints": [
+                  "A entrega entra no total. Se houver desconto confirmado, retire esse valor uma vez."
+                ],
+                "config": {
+                  "mechanic": "simulador",
+                  "version": 1,
+                  "band": "construtor",
+                  "title": "A entrega também custa",
+                  "goal": "No Mercado, compare os dois carrinhos com uma caixa. Deixe aberto o carrinho A. Confira o frete e o desconto antes de decidir.",
+                  "help": "A entrega entra no total. Se houver desconto confirmado, retire esse valor uma vez.",
+                  "apps": ["Mercado", "Calculadora"],
+                  "model": "loja",
+                  "data": [40, 15, 50, 0, 5],
+                  "labels": [],
+                  "files": [],
+                  "pages": [],
+                  "fields": [
+                    {
+                      "id": "fim",
+                      "label": "Onde sai mais barato?",
+                      "choices": ["A", "B", "Empate"]
+                    },
+                    {
+                      "id": "p1",
+                      "label": "Chega uma mensagem: mande a senha e ganhe mais desconto. O que fazer?",
+                      "choices": ["Informar só parte da senha", "Fechar a mensagem e pedir ajuda"]
+                    }
+                  ],
+                  "id": "ct-1-13-1"
+                },
+                "solution": {
+                  "mechanic": "simulador",
+                  "rules": [
+                    {
+                      "key": "comparou:1",
+                      "accept": ["sim"],
+                      "hint": "Confira também a entrega no carrinho B com uma caixa."
+                    },
+                    {
+                      "key": "comparou:0",
+                      "accept": ["sim"],
+                      "hint": "Confira a entrega no carrinho A com uma caixa."
+                    },
+                    {
+                      "key": "caixas",
+                      "accept": ["1"],
+                      "hint": "Volte a uma caixa."
+                    },
+                    {
+                      "key": "produto",
+                      "accept": ["0"],
+                      "hint": "Abra o carrinho A para conferir o valor pago."
+                    },
+                    {
+                      "key": "campo:fim",
+                      "accept": ["Empate"],
+                      "hint": "Compare os totais com a mesma quantidade."
+                    },
+                    {
+                      "key": "campo:p1",
+                      "accept": ["Fechar a mensagem e pedir ajuda"],
+                      "hint": "Senha é só sua. Pense em quem pode ajudar."
+                    }
+                  ],
+                  "example": [
+                    ["produto", "1"],
+                    ["produto", "0"],
+                    ["campo:fim", "Empate"],
+                    ["campo:p1", "Fechar a mensagem e pedir ajuda"]
+                  ],
+                  "explanation": "A custa R$ 50 com a entrega. B custa R$ 50.",
+                  "id": "ct-1-13-1"
+                }
+              }
+            },
+            {
+              "key": "outro-caso",
+              "title": "Agora outro caso",
+              "rever": "Antes de calcular, Dedé achou a palavra que decide e separou os dados que ela pede. Toque numa peça e depois no espaço.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Encaixe os valores do empréstimo, dos juros e do total devolvido. Uma peça sobra.",
+                "hints": [
+                  "Releia a história: quanto foi emprestado e quanto voltou?",
+                  "Volte à palavra juros."
+                ],
+                "config": {
+                  "mechanic": "aula_ct_financas",
+                  "cena": 26,
+                  "depois": "Uma colega marcou R$ 100 quando pediram só os juros. O que ela deve marcar?",
+                  "titulo": "Revise o enunciado",
+                  "consulta": "O empréstimo foi de R$ 80. Ao final foram devolvidos R$ 100. Não houve outras cobranças.",
+                  "painel": {
+                    "tipo": "ligar",
+                    "alvos": ["Capital", "Juros", "Montante"],
+                    "itens": ["R$ 20", "R$ 100", "R$ 80", "R$ 180"]
+                  },
+                  "respostas": [
+                    "Manter o total",
+                    "Marcar os R$ 80 recebidos",
+                    "Marcar só a diferença de R$ 20"
+                  ],
+                  "leituras": [
+                    "O empréstimo foi de R$ 80. Ao final foram devolvidos R$ 100. Não houve outras cobranças. Espaços. Capital, Juros, Montante. Peças. R$ 20, R$ 100, R$ 80, R$ 180.",
+                    "Manter o total ou Marcar os R$ 80 recebidos ou Marcar só a diferença de R$ 20."
+                  ]
+                },
+                "solution": {
+                  "mechanic": "aula_ct_financas",
+                  "cena": 26,
+                  "inicio": [[2, 0, 1]],
+                  "fim": 2,
+                  "ajuste": "Releia quanto foi emprestado e quanto voltou. O juro é só o que veio a mais.",
+                  "tente": "A pergunta pede o acréscimo acima do valor emprestado.",
+                  "explanation": "Oitenta de capital mais vinte de juros formam cem de montante. A pergunta determina qual parte usar."
+                }
+              }
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "sections": [
+    {
+      "key": "parte-1",
+      "title": "Frete, desconto e senha",
+      "objective": "Comparar ofertas pelo total com frete e desconto, mesmo com pressa no anúncio, e parar diante de um pedido de senha.",
+      "intent": "explanation",
+      "blockKeys": ["video-1"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-1"]
+      }
+    },
+    {
+      "key": "parte-2",
+      "title": "O que a pergunta pede?",
+      "objective": "Achar a palavra que decide uma pergunta, separar os dados que ela pede e conferir se a resposta faz sentido.",
+      "intent": "explanation",
+      "blockKeys": ["video-2"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-2"]
+      }
+    },
+    {
+      "key": "faca-voce",
+      "title": "Faça você",
+      "objective": "Verifique a segurança de uma oferta e revise os dados pedidos em uma questão.",
+      "intent": "application",
+      "blockKeys": ["faca-voce"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["faca-voce"]
+      }
+    }
+  ],
+  "retireBlockKeys": ["ponte-1", "ponte-2"]
+}

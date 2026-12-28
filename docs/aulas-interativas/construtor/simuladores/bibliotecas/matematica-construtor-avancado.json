@@ -1,0 +1,1012 @@
+{
+  "schemaVersion": 1,
+  "kind": "library",
+  "sourceNamespace": "sistemazero.matematica.olimpica",
+  "key": "matematica-construtor-avancado",
+  "contentVersion": 2,
+  "library": {
+    "slug": "matematica-construtor-avancado",
+    "title": "Matemática · Construtor · Avançado",
+    "description": "39 jogos em oito lugares do mapa. Em cada jogo, explore três rodadas e compare estratégias. Volte ao mapa para acompanhar suas estrelas.",
+    "curriculumFramework": null,
+    "learner": {
+      "title": "Torre dos Desafios",
+      "invitation": "Senhas sem repetição, caixas em camadas e o segredo do ciclo. Até que andar você sobe?",
+      "label": "Matemática · 3 de 3"
+    }
+  },
+  "activities": [
+    {
+      "sourceNamespace": "sistemazero.matematica.olimpica",
+      "key": "ct.lab.1.2.0",
+      "contentVersion": 3,
+      "content": {
+        "title": "Laboratório · Horta quadriculada",
+        "description": "No Laboratório, construa um canteiro de 5 quadradinhos de largura por 4 de altura. Observe a volta e a parte de dentro.",
+        "objectives": [
+          {
+            "key": "jogar",
+            "observableResult": "Completar as três experiências de Horta quadriculada.",
+            "criterionKeys": ["rodada-1", "rodada-2", "rodada-3"]
+          }
+        ],
+        "criteria": [
+          {
+            "key": "rodada-1",
+            "statement": "Resolver a rodada 1.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "rodada-2",
+            "statement": "Resolver a rodada 2.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "rodada-3",
+            "statement": "Resolver a rodada 3.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          }
+        ],
+        "skillsPracticed": ["raciocinar", "testar"],
+        "curricularReferences": [
+          {
+            "framework": "BNCC",
+            "code": "EF04MA21",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          }
+        ],
+        "startingInstructions": "Abra o aplicativo indicado em cada missão. Confira antes de seguir.",
+        "playtestProcedure": [],
+        "homeGuide": null,
+        "professionalGuide": null,
+        "homeGuidance": ["Use os controles da tela e compare o resultado com o pedido."],
+        "professionalGuidance": [
+          "Mude uma medida de cada vez. Cada linha terá a mesma largura.",
+          "Mude uma medida de cada vez. Cada linha terá a mesma largura.",
+          "Mude uma medida de cada vez. Cada linha terá a mesma largura."
+        ],
+        "variants": [
+          {
+            "key": "jogar",
+            "title": "Brincar e pensar",
+            "modality": "interactive",
+            "interactionPolicy": {
+              "mode": "mastery"
+            },
+            "audience": "home",
+            "devices": ["desktop", "tablet", "phone"],
+            "format": "solve",
+            "authorialContribution": "Testar ideias no jogo, conferir e tentar de novo.",
+            "requiredChanges": [],
+            "baseline": null,
+            "solution": null,
+            "estimatedMinutes": 8,
+            "prerequisites": [],
+            "supports": ["Dica e controle para desfazer."],
+            "alternatives": ["Rever a pergunta e usar as pistas do jogo antes de tentar de novo."],
+            "steps": [
+              {
+                "key": "rodada-1",
+                "title": "Uma horta na malha",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "kind": "faisca_game",
+                    "prompt": "No Laboratório, construa um canteiro de 5 quadradinhos de largura por 4 de altura. Observe a volta e a parte de dentro.",
+                    "hints": ["Mude uma medida de cada vez. Cada linha terá a mesma largura."],
+                    "config": {
+                      "mechanic": "simulador",
+                      "version": 1,
+                      "band": "construtor",
+                      "title": "Uma horta na malha",
+                      "goal": "No Laboratório, construa um canteiro de 5 quadradinhos de largura por 4 de altura. Observe a volta e a parte de dentro.",
+                      "help": "Mude uma medida de cada vez. Cada linha terá a mesma largura.",
+                      "apps": ["Laboratório", "Calculadora"],
+                      "model": "geometria",
+                      "data": [],
+                      "labels": [],
+                      "files": [],
+                      "pages": [],
+                      "fields": [
+                        {
+                          "id": "fim",
+                          "label": "Qual é a área?",
+                          "choices": ["9", "20", "18"]
+                        }
+                      ],
+                      "id": "lab-1-2-0-0"
+                    },
+                    "solution": {
+                      "mechanic": "simulador",
+                      "rules": [
+                        {
+                          "key": "lado",
+                          "accept": ["5"],
+                          "hint": "Conte os quadrados na horizontal."
+                        },
+                        {
+                          "key": "altura",
+                          "accept": ["4"],
+                          "hint": "Conte as linhas completas."
+                        },
+                        {
+                          "key": "campo:fim",
+                          "accept": ["20"],
+                          "hint": "Multiplique o número de linhas pela largura."
+                        }
+                      ],
+                      "example": [["lado", "5"], ["altura", "4"], ["campo:fim", "20"]],
+                      "explanation": "A área conta quadradinhos. O contorno soma os lados de fora.",
+                      "id": "lab-1-2-0-0"
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "ma-formas-transformacoes",
+                  "problemFamilyKey": "ct:lab:1-0",
+                  "purpose": "independent-practice",
+                  "domain": "common",
+                  "sourceItemId": "ct.lab.1.2.0:1"
+                },
+                "criterionKeys": ["rodada-1"],
+                "assets": []
+              },
+              {
+                "key": "rodada-2",
+                "title": "Uma horta na malha",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "kind": "faisca_game",
+                    "prompt": "No Laboratório, construa um canteiro de 7 quadradinhos de largura por 5 de altura. Observe a volta e a parte de dentro.",
+                    "hints": ["Mude uma medida de cada vez. Cada linha terá a mesma largura."],
+                    "config": {
+                      "mechanic": "simulador",
+                      "version": 1,
+                      "band": "construtor",
+                      "title": "Uma horta na malha",
+                      "goal": "No Laboratório, construa um canteiro de 7 quadradinhos de largura por 5 de altura. Observe a volta e a parte de dentro.",
+                      "help": "Mude uma medida de cada vez. Cada linha terá a mesma largura.",
+                      "apps": ["Laboratório", "Calculadora"],
+                      "model": "geometria",
+                      "data": [],
+                      "labels": [],
+                      "files": [],
+                      "pages": [],
+                      "fields": [
+                        {
+                          "id": "fim",
+                          "label": "Qual é a área?",
+                          "choices": ["12", "35", "24"]
+                        }
+                      ],
+                      "id": "lab-1-2-0-1"
+                    },
+                    "solution": {
+                      "mechanic": "simulador",
+                      "rules": [
+                        {
+                          "key": "lado",
+                          "accept": ["7"],
+                          "hint": "Conte os quadrados na horizontal."
+                        },
+                        {
+                          "key": "altura",
+                          "accept": ["5"],
+                          "hint": "Conte as linhas completas."
+                        },
+                        {
+                          "key": "campo:fim",
+                          "accept": ["35"],
+                          "hint": "Multiplique o número de linhas pela largura."
+                        }
+                      ],
+                      "example": [["lado", "7"], ["altura", "5"], ["campo:fim", "35"]],
+                      "explanation": "A área conta quadradinhos. O contorno soma os lados de fora.",
+                      "id": "lab-1-2-0-1"
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "ma-formas-transformacoes",
+                  "problemFamilyKey": "ct:lab:1-0",
+                  "purpose": "independent-practice",
+                  "domain": "common",
+                  "sourceItemId": "ct.lab.1.2.0:2"
+                },
+                "criterionKeys": ["rodada-2"],
+                "assets": []
+              },
+              {
+                "key": "rodada-3",
+                "title": "Uma horta na malha",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "kind": "faisca_game",
+                    "prompt": "No Laboratório, construa um canteiro de 8 quadradinhos de largura por 6 de altura. Observe a volta e a parte de dentro.",
+                    "hints": ["Mude uma medida de cada vez. Cada linha terá a mesma largura."],
+                    "config": {
+                      "mechanic": "simulador",
+                      "version": 1,
+                      "band": "construtor",
+                      "title": "Uma horta na malha",
+                      "goal": "No Laboratório, construa um canteiro de 8 quadradinhos de largura por 6 de altura. Observe a volta e a parte de dentro.",
+                      "help": "Mude uma medida de cada vez. Cada linha terá a mesma largura.",
+                      "apps": ["Laboratório", "Calculadora"],
+                      "model": "geometria",
+                      "data": [],
+                      "labels": [],
+                      "files": [],
+                      "pages": [],
+                      "fields": [
+                        {
+                          "id": "fim",
+                          "label": "Qual é a área?",
+                          "choices": ["14", "48", "28"]
+                        }
+                      ],
+                      "id": "lab-1-2-0-2"
+                    },
+                    "solution": {
+                      "mechanic": "simulador",
+                      "rules": [
+                        {
+                          "key": "lado",
+                          "accept": ["8"],
+                          "hint": "Conte os quadrados na horizontal."
+                        },
+                        {
+                          "key": "altura",
+                          "accept": ["6"],
+                          "hint": "Conte as linhas completas."
+                        },
+                        {
+                          "key": "campo:fim",
+                          "accept": ["48"],
+                          "hint": "Multiplique o número de linhas pela largura."
+                        }
+                      ],
+                      "example": [["lado", "8"], ["altura", "6"], ["campo:fim", "48"]],
+                      "explanation": "A área conta quadradinhos. O contorno soma os lados de fora.",
+                      "id": "lab-1-2-0-2"
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "ma-formas-transformacoes",
+                  "problemFamilyKey": "ct:lab:1-0",
+                  "purpose": "independent-practice",
+                  "domain": "common",
+                  "sourceItemId": "ct.lab.1.2.0:3"
+                },
+                "criterionKeys": ["rodada-3"],
+                "assets": []
+              }
+            ]
+          }
+        ],
+        "record": {
+          "levels": {
+            "from": 4,
+            "to": 5
+          },
+          "suggestedAges": {
+            "from": 9,
+            "to": 10
+          },
+          "primaryArea": "ma-formas-transformacoes",
+          "secondaryAreas": [],
+          "ageBand": "construtor",
+          "pedagogicalClassifications": [
+            {
+              "ageBand": "construtor",
+              "topic": "Horta quadriculada",
+              "difficulty": {
+                "from": "advanced",
+                "to": "advanced"
+              },
+              "status": "reviewed",
+              "rationale": "Três aplicações na tela, com conferência de cada tentativa.",
+              "objective": "Completar as três experiências de Horta quadriculada.",
+              "prerequisites": ["Usar os ícones da área de trabalho."],
+              "supports": ["Dicas na tela e opção de desfazer."],
+              "rubricVersion": 1
+            }
+          ],
+          "learningArea": "matematica"
+        },
+        "learning": {
+          "sourceNamespace": "sistemazero.matematica.olimpica",
+          "sourceKey": "ct.lab.1.2.0",
+          "skillKeys": ["ma-formas-transformacoes"],
+          "prerequisiteKeys": [],
+          "trackKeys": [],
+          "stage": "practice",
+          "gradeRange": {
+            "from": 4,
+            "to": 5
+          }
+        }
+      }
+    },
+    {
+      "sourceNamespace": "sistemazero.matematica.olimpica",
+      "key": "ct.lab.1.2.1",
+      "contentVersion": 3,
+      "content": {
+        "title": "Laboratório · Diário do clima",
+        "description": "No Laboratório, compare as temperaturas dos três dias. Deixe aberto o dia em que a temperatura mais variou.",
+        "objectives": [
+          {
+            "key": "jogar",
+            "observableResult": "Completar as três experiências de Diário do clima.",
+            "criterionKeys": ["rodada-1", "rodada-2", "rodada-3"]
+          }
+        ],
+        "criteria": [
+          {
+            "key": "rodada-1",
+            "statement": "Resolver a rodada 1.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "rodada-2",
+            "statement": "Resolver a rodada 2.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "rodada-3",
+            "statement": "Resolver a rodada 3.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          }
+        ],
+        "skillsPracticed": ["raciocinar", "testar"],
+        "curricularReferences": [
+          {
+            "framework": "BNCC",
+            "code": "EF04MA23",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          }
+        ],
+        "startingInstructions": "Abra o aplicativo indicado em cada missão. Confira antes de seguir.",
+        "playtestProcedure": [],
+        "homeGuide": null,
+        "professionalGuide": null,
+        "homeGuidance": ["Use os controles da tela e compare o resultado com o pedido."],
+        "professionalGuidance": [
+          "A variação é a diferença entre a temperatura mais alta e a mais baixa.",
+          "A variação é a diferença entre a temperatura mais alta e a mais baixa.",
+          "A variação é a diferença entre a temperatura mais alta e a mais baixa."
+        ],
+        "variants": [
+          {
+            "key": "jogar",
+            "title": "Brincar e pensar",
+            "modality": "interactive",
+            "interactionPolicy": {
+              "mode": "mastery"
+            },
+            "audience": "home",
+            "devices": ["desktop", "tablet", "phone"],
+            "format": "solve",
+            "authorialContribution": "Testar ideias no jogo, conferir e tentar de novo.",
+            "requiredChanges": [],
+            "baseline": null,
+            "solution": null,
+            "estimatedMinutes": 8,
+            "prerequisites": [],
+            "supports": ["Dica e controle para desfazer."],
+            "alternatives": ["Rever a pergunta e usar as pistas do jogo antes de tentar de novo."],
+            "steps": [
+              {
+                "key": "rodada-1",
+                "title": "A maior variação",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "kind": "faisca_game",
+                    "prompt": "No Laboratório, compare as temperaturas dos três dias. Deixe aberto o dia em que a temperatura mais variou.",
+                    "hints": [
+                      "A variação é a diferença entre a temperatura mais alta e a mais baixa."
+                    ],
+                    "config": {
+                      "mechanic": "simulador",
+                      "version": 1,
+                      "band": "construtor",
+                      "title": "A maior variação",
+                      "goal": "No Laboratório, compare as temperaturas dos três dias. Deixe aberto o dia em que a temperatura mais variou.",
+                      "help": "A variação é a diferença entre a temperatura mais alta e a mais baixa.",
+                      "apps": ["Laboratório", "Calculadora"],
+                      "model": "temperatura",
+                      "data": [16, 20, 14, 23, 22, 25],
+                      "labels": ["Segunda", "Terça", "Quarta"],
+                      "files": [],
+                      "pages": [],
+                      "fields": [],
+                      "id": "lab-1-2-1-0"
+                    },
+                    "solution": {
+                      "mechanic": "simulador",
+                      "rules": [
+                        {
+                          "key": "linha",
+                          "accept": ["1"],
+                          "hint": "Compare as diferenças, e não só as máximas."
+                        }
+                      ],
+                      "example": [["linha", "0"], ["linha", "1"], ["linha", "2"], ["linha", "1"]],
+                      "explanation": "O maior intervalo indica a maior variação.",
+                      "id": "lab-1-2-1-0"
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "ma-dados-graficos",
+                  "problemFamilyKey": "ct:lab:1-1",
+                  "purpose": "independent-practice",
+                  "domain": "common",
+                  "sourceItemId": "ct.lab.1.2.1:1"
+                },
+                "criterionKeys": ["rodada-1"],
+                "assets": []
+              },
+              {
+                "key": "rodada-2",
+                "title": "A maior variação",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "kind": "faisca_game",
+                    "prompt": "No Laboratório, compare as temperaturas dos três dias. Deixe aberto o dia em que a temperatura mais variou.",
+                    "hints": [
+                      "A variação é a diferença entre a temperatura mais alta e a mais baixa."
+                    ],
+                    "config": {
+                      "mechanic": "simulador",
+                      "version": 1,
+                      "band": "construtor",
+                      "title": "A maior variação",
+                      "goal": "No Laboratório, compare as temperaturas dos três dias. Deixe aberto o dia em que a temperatura mais variou.",
+                      "help": "A variação é a diferença entre a temperatura mais alta e a mais baixa.",
+                      "apps": ["Laboratório", "Calculadora"],
+                      "model": "temperatura",
+                      "data": [21, 24, 10, 14, 16, 28],
+                      "labels": ["Segunda", "Terça", "Quarta"],
+                      "files": [],
+                      "pages": [],
+                      "fields": [],
+                      "id": "lab-1-2-1-1"
+                    },
+                    "solution": {
+                      "mechanic": "simulador",
+                      "rules": [
+                        {
+                          "key": "linha",
+                          "accept": ["2"],
+                          "hint": "Compare as diferenças, e não só as máximas."
+                        }
+                      ],
+                      "example": [["linha", "0"], ["linha", "1"], ["linha", "2"], ["linha", "2"]],
+                      "explanation": "O maior intervalo indica a maior variação.",
+                      "id": "lab-1-2-1-1"
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "ma-dados-graficos",
+                  "problemFamilyKey": "ct:lab:1-1",
+                  "purpose": "independent-practice",
+                  "domain": "common",
+                  "sourceItemId": "ct.lab.1.2.1:2"
+                },
+                "criterionKeys": ["rodada-2"],
+                "assets": []
+              },
+              {
+                "key": "rodada-3",
+                "title": "A maior variação",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "kind": "faisca_game",
+                    "prompt": "No Laboratório, compare as temperaturas dos três dias. Deixe aberto o dia em que a temperatura mais variou.",
+                    "hints": [
+                      "A variação é a diferença entre a temperatura mais alta e a mais baixa."
+                    ],
+                    "config": {
+                      "mechanic": "simulador",
+                      "version": 1,
+                      "band": "construtor",
+                      "title": "A maior variação",
+                      "goal": "No Laboratório, compare as temperaturas dos três dias. Deixe aberto o dia em que a temperatura mais variou.",
+                      "help": "A variação é a diferença entre a temperatura mais alta e a mais baixa.",
+                      "apps": ["Laboratório", "Calculadora"],
+                      "model": "temperatura",
+                      "data": [11, 22, 16, 21, 22, 25],
+                      "labels": ["Segunda", "Terça", "Quarta"],
+                      "files": [],
+                      "pages": [],
+                      "fields": [],
+                      "id": "lab-1-2-1-2"
+                    },
+                    "solution": {
+                      "mechanic": "simulador",
+                      "rules": [
+                        {
+                          "key": "linha",
+                          "accept": ["0"],
+                          "hint": "Compare as diferenças, e não só as máximas."
+                        }
+                      ],
+                      "example": [["linha", "0"], ["linha", "1"], ["linha", "2"], ["linha", "0"]],
+                      "explanation": "O maior intervalo indica a maior variação.",
+                      "id": "lab-1-2-1-2"
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "ma-dados-graficos",
+                  "problemFamilyKey": "ct:lab:1-1",
+                  "purpose": "independent-practice",
+                  "domain": "common",
+                  "sourceItemId": "ct.lab.1.2.1:3"
+                },
+                "criterionKeys": ["rodada-3"],
+                "assets": []
+              }
+            ]
+          }
+        ],
+        "record": {
+          "levels": {
+            "from": 4,
+            "to": 5
+          },
+          "suggestedAges": {
+            "from": 9,
+            "to": 10
+          },
+          "primaryArea": "ma-dados-graficos",
+          "secondaryAreas": [],
+          "ageBand": "construtor",
+          "pedagogicalClassifications": [
+            {
+              "ageBand": "construtor",
+              "topic": "Diário do clima",
+              "difficulty": {
+                "from": "advanced",
+                "to": "advanced"
+              },
+              "status": "reviewed",
+              "rationale": "Três aplicações na tela, com conferência de cada tentativa.",
+              "objective": "Completar as três experiências de Diário do clima.",
+              "prerequisites": ["Usar os ícones da área de trabalho."],
+              "supports": ["Dicas na tela e opção de desfazer."],
+              "rubricVersion": 1
+            }
+          ],
+          "learningArea": "matematica"
+        },
+        "learning": {
+          "sourceNamespace": "sistemazero.matematica.olimpica",
+          "sourceKey": "ct.lab.1.2.1",
+          "skillKeys": ["ma-dados-graficos"],
+          "prerequisiteKeys": [],
+          "trackKeys": [],
+          "stage": "practice",
+          "gradeRange": {
+            "from": 4,
+            "to": 5
+          }
+        }
+      }
+    },
+    {
+      "sourceNamespace": "sistemazero.matematica.olimpica",
+      "key": "ct.lab.1.2.2",
+      "contentVersion": 3,
+      "content": {
+        "title": "Laboratório · A pesquisa dos sabores",
+        "description": "No Laboratório, registre cada resposta na coluna do sabor escolhido. No fim, conte quantas crianças responderam.",
+        "objectives": [
+          {
+            "key": "jogar",
+            "observableResult": "Completar as três experiências de A pesquisa dos sabores.",
+            "criterionKeys": ["rodada-1", "rodada-2", "rodada-3"]
+          }
+        ],
+        "criteria": [
+          {
+            "key": "rodada-1",
+            "statement": "Resolver a rodada 1.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "rodada-2",
+            "statement": "Resolver a rodada 2.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "rodada-3",
+            "statement": "Resolver a rodada 3.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          }
+        ],
+        "skillsPracticed": ["raciocinar", "testar"],
+        "curricularReferences": [
+          {
+            "framework": "BNCC",
+            "code": "EF04MA27",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          }
+        ],
+        "startingInstructions": "Abra o aplicativo indicado em cada missão. Confira antes de seguir.",
+        "playtestProcedure": [],
+        "homeGuide": null,
+        "professionalGuide": null,
+        "homeGuidance": ["Use os controles da tela e compare o resultado com o pedido."],
+        "professionalGuidance": [
+          "Leia a resposta no alto e toque no mesmo sabor. Cada voto aumenta uma barra.",
+          "As barras mostram os valores que você digitou. Compare o comprimento delas.",
+          "As barras mostram os valores que você digitou. Compare o comprimento delas."
+        ],
+        "variants": [
+          {
+            "key": "jogar",
+            "title": "Brincar e pensar",
+            "modality": "interactive",
+            "interactionPolicy": {
+              "mode": "mastery"
+            },
+            "audience": "home",
+            "devices": ["desktop", "tablet", "phone"],
+            "format": "solve",
+            "authorialContribution": "Testar ideias no jogo, conferir e tentar de novo.",
+            "requiredChanges": [],
+            "baseline": null,
+            "solution": null,
+            "estimatedMinutes": 8,
+            "prerequisites": [],
+            "supports": ["Dica e controle para desfazer."],
+            "alternatives": ["Rever a pergunta e usar as pistas do jogo antes de tentar de novo."],
+            "steps": [
+              {
+                "key": "rodada-1",
+                "title": "Uma resposta de cada vez",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "kind": "faisca_game",
+                    "prompt": "No Laboratório, registre cada resposta na coluna do sabor escolhido. No fim, conte quantas crianças responderam.",
+                    "hints": [
+                      "Leia a resposta no alto e toque no mesmo sabor. Cada voto aumenta uma barra."
+                    ],
+                    "config": {
+                      "mechanic": "simulador",
+                      "version": 1,
+                      "band": "construtor",
+                      "title": "Uma resposta de cada vez",
+                      "goal": "No Laboratório, registre cada resposta na coluna do sabor escolhido. No fim, conte quantas crianças responderam.",
+                      "help": "Leia a resposta no alto e toque no mesmo sabor. Cada voto aumenta uma barra.",
+                      "apps": ["Laboratório", "Calculadora"],
+                      "model": "votos",
+                      "data": [0, 1, 2, 1, 0, 2, 1, 2, 2],
+                      "labels": ["Coco", "Uva", "Manga"],
+                      "files": [],
+                      "pages": [],
+                      "fields": [
+                        {
+                          "id": "fim",
+                          "label": "Quantas respostas?",
+                          "choices": ["7", "9", "10"]
+                        }
+                      ],
+                      "id": "lab-1-2-2-0"
+                    },
+                    "solution": {
+                      "mechanic": "simulador",
+                      "rules": [
+                        {
+                          "key": "total",
+                          "accept": ["9"],
+                          "hint": "Ainda há votos para registrar."
+                        },
+                        {
+                          "key": "campo:fim",
+                          "accept": ["9"],
+                          "hint": "Some os números das barras."
+                        }
+                      ],
+                      "example": [
+                        ["voto", "0"],
+                        ["voto", "1"],
+                        ["voto", "2"],
+                        ["voto", "1"],
+                        ["voto", "0"],
+                        ["voto", "2"],
+                        ["voto", "1"],
+                        ["voto", "2"],
+                        ["voto", "2"],
+                        ["campo:fim", "9"]
+                      ],
+                      "explanation": "Cada criança entrou na contagem uma vez.",
+                      "id": "lab-1-2-2-0"
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "ma-dados-graficos",
+                  "problemFamilyKey": "ct:lab:1-2",
+                  "purpose": "independent-practice",
+                  "domain": "common",
+                  "sourceItemId": "ct.lab.1.2.2:1"
+                },
+                "criterionKeys": ["rodada-1"],
+                "assets": []
+              },
+              {
+                "key": "rodada-2",
+                "title": "Oficina de dados",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "kind": "faisca_game",
+                    "prompt": "Na Planilha, copie cada número da ficha para a coluna B. Crie um gráfico de barras e compare.",
+                    "hints": [
+                      "As barras mostram os valores que você digitou. Compare o comprimento delas."
+                    ],
+                    "config": {
+                      "mechanic": "simulador",
+                      "version": 1,
+                      "band": "construtor",
+                      "title": "Oficina de dados",
+                      "goal": "Na Planilha, copie cada número da ficha para a coluna B. Crie um gráfico de barras e compare.",
+                      "help": "As barras mostram os valores que você digitou. Compare o comprimento delas.",
+                      "apps": ["Planilha", "Calculadora", "Arquivos"],
+                      "model": "tabela",
+                      "data": [8, 5, 2],
+                      "labels": ["Coco", "Uva", "Manga"],
+                      "files": [],
+                      "pages": [],
+                      "fields": [
+                        {
+                          "id": "fim",
+                          "label": "Qual tem o maior valor?",
+                          "choices": ["Coco", "Uva", "Manga"]
+                        }
+                      ],
+                      "id": "lab-1-2-2-1"
+                    },
+                    "solution": {
+                      "mechanic": "simulador",
+                      "rules": [
+                        {
+                          "key": "cel:0",
+                          "accept": ["8"],
+                          "hint": "Confira a linha de Coco."
+                        },
+                        {
+                          "key": "cel:1",
+                          "accept": ["5"],
+                          "hint": "Confira a linha de Uva."
+                        },
+                        {
+                          "key": "cel:2",
+                          "accept": ["2"],
+                          "hint": "Confira a linha de Manga."
+                        },
+                        {
+                          "key": "grafico",
+                          "accept": ["2"],
+                          "hint": "Agora escolha o gráfico de barras."
+                        },
+                        {
+                          "key": "campo:fim",
+                          "accept": ["Coco"],
+                          "hint": "Compare as barras a partir da mesma linha de início."
+                        }
+                      ],
+                      "example": [
+                        ["cel:0", "8"],
+                        ["cel:1", "5"],
+                        ["cel:2", "2"],
+                        ["grafico", "2"],
+                        ["campo:fim", "Coco"]
+                      ],
+                      "explanation": "A barra mais comprida corresponde ao maior número.",
+                      "id": "lab-1-2-2-1"
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "ma-dados-graficos",
+                  "problemFamilyKey": "ct:lab:1-2",
+                  "purpose": "independent-practice",
+                  "domain": "common",
+                  "sourceItemId": "ct.lab.1.2.2:2"
+                },
+                "criterionKeys": ["rodada-2"],
+                "assets": []
+              },
+              {
+                "key": "rodada-3",
+                "title": "Oficina de dados",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "kind": "faisca_game",
+                    "prompt": "Na Planilha, copie cada número da ficha para a coluna B. Crie um gráfico de barras e compare.",
+                    "hints": [
+                      "As barras mostram os valores que você digitou. Compare o comprimento delas."
+                    ],
+                    "config": {
+                      "mechanic": "simulador",
+                      "version": 1,
+                      "band": "construtor",
+                      "title": "Oficina de dados",
+                      "goal": "Na Planilha, copie cada número da ficha para a coluna B. Crie um gráfico de barras e compare.",
+                      "help": "As barras mostram os valores que você digitou. Compare o comprimento delas.",
+                      "apps": ["Planilha", "Calculadora", "Arquivos"],
+                      "model": "tabela",
+                      "data": [14, 21, 15],
+                      "labels": ["Manhã", "Tarde", "Noite"],
+                      "files": [],
+                      "pages": [],
+                      "fields": [
+                        {
+                          "id": "fim",
+                          "label": "Qual tem o maior valor?",
+                          "choices": ["Manhã", "Tarde", "Noite"]
+                        }
+                      ],
+                      "id": "lab-1-2-2-2"
+                    },
+                    "solution": {
+                      "mechanic": "simulador",
+                      "rules": [
+                        {
+                          "key": "cel:0",
+                          "accept": ["14"],
+                          "hint": "Confira a linha de Manhã."
+                        },
+                        {
+                          "key": "cel:1",
+                          "accept": ["21"],
+                          "hint": "Confira a linha de Tarde."
+                        },
+                        {
+                          "key": "cel:2",
+                          "accept": ["15"],
+                          "hint": "Confira a linha de Noite."
+                        },
+                        {
+                          "key": "grafico",
+                          "accept": ["2"],
+                          "hint": "Agora escolha o gráfico de barras."
+                        },
+                        {
+                          "key": "campo:fim",
+                          "accept": ["Tarde"],
+                          "hint": "Compare as barras a partir da mesma linha de início."
+                        }
+                      ],
+                      "example": [
+                        ["cel:0", "14"],
+                        ["cel:1", "21"],
+                        ["cel:2", "15"],
+                        ["grafico", "2"],
+                        ["campo:fim", "Tarde"]
+                      ],
+                      "explanation": "A barra mais comprida corresponde ao maior número.",
+                      "id": "lab-1-2-2-2"
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "ma-dados-graficos",
+                  "problemFamilyKey": "ct:lab:1-2",
+                  "purpose": "independent-practice",
+                  "domain": "common",
+                  "sourceItemId": "ct.lab.1.2.2:3"
+                },
+                "criterionKeys": ["rodada-3"],
+                "assets": []
+              }
+            ]
+          }
+        ],
+        "record": {
+          "levels": {
+            "from": 4,
+            "to": 5
+          },
+          "suggestedAges": {
+            "from": 9,
+            "to": 10
+          },
+          "primaryArea": "ma-dados-graficos",
+          "secondaryAreas": [],
+          "ageBand": "construtor",
+          "pedagogicalClassifications": [
+            {
+              "ageBand": "construtor",
+              "topic": "A pesquisa dos sabores",
+              "difficulty": {
+                "from": "advanced",
+                "to": "advanced"
+              },
+              "status": "reviewed",
+              "rationale": "Três aplicações na tela, com conferência de cada tentativa.",
+              "objective": "Completar as três experiências de A pesquisa dos sabores.",
+              "prerequisites": ["Usar os ícones da área de trabalho."],
+              "supports": ["Dicas na tela e opção de desfazer."],
+              "rubricVersion": 1
+            }
+          ],
+          "learningArea": "matematica"
+        },
+        "learning": {
+          "sourceNamespace": "sistemazero.matematica.olimpica",
+          "sourceKey": "ct.lab.1.2.2",
+          "skillKeys": ["ma-dados-graficos"],
+          "prerequisiteKeys": [],
+          "trackKeys": [],
+          "stage": "practice",
+          "gradeRange": {
+            "from": 4,
+            "to": 5
+          }
+        }
+      }
+    }
+  ]
+}

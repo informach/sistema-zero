@@ -1,9 +1,8 @@
 import { renderedPalette } from '@sistemazero/core/palette'
 import { paletteValueOf } from '@sistemazero/member-shell/lib/palette-cookie'
 import { derive } from '@sistemazero/ui/tokens'
-import { GeistMono } from 'geist/font/mono'
 import type { Metadata, Viewport } from 'next'
-import { Baloo_2, Nunito } from 'next/font/google'
+import { Baloo_2, Geist_Mono, Nunito } from 'next/font/google'
 import { cookies, headers } from 'next/headers'
 import { Providers } from '@/components/providers'
 import { PALETTE_COOKIE } from '@/lib/cookies'
@@ -15,6 +14,15 @@ import { classicShellUrlForHost } from '@sistemazero/member-shell/lib/studio-cla
 // infanto-juvenil) + Geist Mono (blocos de código das aulas de IA).
 const baloo = Baloo_2({ subsets: ['latin'], variable: '--font-baloo' })
 const nunito = Nunito({ subsets: ['latin'], variable: '--font-nunito' })
+
+// Como as outras fontes, o Next hospeda esta no próprio Kids. Só uma página
+// com código precisa baixá-la. Nos mapas, deixar a banda livre para a arte.
+const mono = Geist_Mono({
+  variable: '--font-geist-mono',
+  preload: false,
+  adjustFontFallback: false,
+  fallback: ['ui-monospace', 'SFMono-Regular', 'Menlo', 'Consolas', 'monospace'],
+})
 
 export const metadata: Metadata = {
   title: 'Sistema Zero Kids',
@@ -55,7 +63,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
       lang="pt-BR"
       suppressHydrationWarning
       data-sz-palette={await paletteAtual()}
-      className={`${baloo.variable} ${nunito.variable} ${GeistMono.variable}`}
+      className={`${baloo.variable} ${nunito.variable} ${mono.variable}`}
     >
       <body
         suppressHydrationWarning

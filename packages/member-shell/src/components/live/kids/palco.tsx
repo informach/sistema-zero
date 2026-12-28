@@ -29,7 +29,7 @@ function AoVivo({ model }: { model: StageModel }) {
       model={model}
       moldura={QUADRO}
       vazio={(frase) => (
-        <div className="grid justify-items-center gap-3">
+        <div className="kz-sala__espera grid justify-items-center gap-3">
           <Rosto nome={model.teacherName} grande />
           {frase && !caiu ? <p className="m-0 max-w-xs font-extrabold">{frase}</p> : null}
         </div>

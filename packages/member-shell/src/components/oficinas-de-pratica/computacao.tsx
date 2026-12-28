@@ -351,7 +351,7 @@ export function Filtro() {
         {lista.map((s, i) => (
           <div className="oc-opcoes" key={posicao('ficha', i)}>
             <Bird aria-hidden />
-            {i + 1}. {s} {rodou && (contar(s) ? '✓ Entra' : '— Fora')}
+            {i + 1}. {s} {rodou && (contar(s) ? '✓ Entra' : '· Fica fora')}
           </div>
         ))}
       </div>

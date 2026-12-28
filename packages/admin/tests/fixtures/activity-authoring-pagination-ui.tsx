@@ -211,6 +211,8 @@ function fixture() {
   }
 }
 
+// Este cenário percorre trinta páginas em três listas, edita e confere a volta.
+// Reserve parte dos 30 s do processo isolado para essa sequência de interações.
 test('FAM27 item201 is reachable in all three lists and in draft material selectors', async () => {
   const f = fixture()
   await f.render()
@@ -245,7 +247,7 @@ test('FAM27 item201 is reachable in all three lists and in draft material select
   expect(button('Biblioteca 201').textContent).toBe('Biblioteca 201')
   await click('Materiais')
   expect(text().includes('Material 201')).toBe(true)
-})
+}, 15_000)
 
 test('FAM27 failed next page keeps loaded rows and can retry', async () => {
   const f = fixture()

@@ -41,6 +41,12 @@ export function mecanicaDoJogo(content: LearnerActivityContent): FaiscaGameMecha
 
 /** As peças de dentro do jogo leem estas variáveis: a cor é a da matéria, como na placa. */
 const CORES_DAS_PECAS = {
+  computacao: {
+    '--fg-ilha': 'var(--kz-roxo, #7046be)',
+    '--fg-ilha-escura': '#4a288e',
+    '--fg-ilha-clara': '#efeaff',
+    '--fg-ilha-linha': '#cfc0ff',
+  },
   matematica: {
     '--fg-ilha': '#1b5cf3',
     '--fg-ilha-escura': '#1343b8',
@@ -81,17 +87,41 @@ const LUGAR_DA_FAIXA = { faisca: undefined, explorador: 'atelie', construtor: 'p
 
 const DESAFIO_FINAL = /^Desafio (final|das pequenas escolhas)\b/
 
-export function jogoNaTrilha(titulo: string, mecanica: FaiscaGameMechanic): JogoNaTrilha {
+export function jogoNaTrilha(
+  titulo: string,
+  mecanica: FaiscaGameMechanic,
+  content?: LearnerActivityContent,
+): JogoNaTrilha {
+  const workspace = content?.steps[0]?.workspace
+  const config =
+    workspace?.kind === 'interactive' && workspace.interaction.kind === 'faisca_game'
+      ? workspace.interaction.config
+      : null
+  const lab = config?.mechanic === 'simulador' ? config : null
+  const catalog = lab?.id.match(/^lab-([012])-([012])-/)
   const parada = faiscaParadaDoJogo(titulo, mecanica)
   const desafio = !parada && DESAFIO_FINAL.test(titulo)
   const nome = nomeDoJogo(titulo)
-  const nivel = parada?.trail.level ?? 'basico'
-  const materia = nivel.startsWith('financas-') ? 'financas' : 'matematica'
+  const nivel =
+    parada?.trail.level ??
+    (catalog?.[2] === '2' ? 'avancado' : catalog?.[2] === '1' ? 'intermediario' : 'basico')
+  const materia =
+    catalog?.[1] === '0'
+      ? 'computacao'
+      : catalog?.[1] === '2' || nivel.startsWith('financas-')
+        ? 'financas'
+        : 'matematica'
   const { nome: nomeDaMateria, cor } = MATERIAS[materia]
   // Nos dois últimos níveis de Finanças da Faísca, cada parada do mapa tem dois jogos.
   const emPares = nivel === 'financas-intermediario' || nivel === 'financas-avancado'
   const numero = parada && Math.ceil(parada.stop.number / (emPares ? 2 : 1))
-  const faixa = parada?.trail.perfil ?? 'faisca'
+  const faixa =
+    parada?.trail.perfil ??
+    (lab?.band === 'construtor'
+      ? 'construtor'
+      : lab?.band === 'explorador'
+        ? 'explorador'
+        : 'faisca')
   return {
     faixa,
     parada,

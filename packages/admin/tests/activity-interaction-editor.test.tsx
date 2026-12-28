@@ -275,6 +275,8 @@ test('editing an imported illustration preserves its geometry and representation
   }
 })
 
+// Cada cenário monta o seletor nativo com as rodadas de todas as faixas.
+// Mesmo orçamento dos cenários do Avançado e do Explorador no DOM de teste.
 test('jogo da Faísca: tipo próprio, as 39 rodadas prontas e o Jogar aqui com o avaliador', async () => {
   const { FAISCA_BASICO_ACTIVITIES } = await import('@sistemazero/core/activity-games/catalog')
   const editor = await mount(template('explicar-caminho'))
@@ -286,6 +288,9 @@ test('jogo da Faísca: tipo próprio, as 39 rodadas prontas e o Jogar aqui com o
       for (const [index, round] of activity.rounds.entries()) {
         await editor.change('interaction-faisca-round', `${activity.number}-${index + 1}`)
         const value = editor.value()
+        expect(
+          editor.container.querySelector<HTMLSelectElement>('#interaction-faisca-round')?.value,
+        ).toBe('')
         expect(value).toMatchObject({
           kind: 'faisca_game',
           prompt: round.prompt,
@@ -325,7 +330,7 @@ test('jogo da Faísca: tipo próprio, as 39 rodadas prontas e o Jogar aqui com o
   } finally {
     await editor.close()
   }
-})
+}, 30_000)
 
 async function click(container: HTMLElement, id: string) {
   const element = container.querySelector<HTMLInputElement>(`#${id}`)
@@ -358,7 +363,7 @@ test('jogo da Faísca: os modelos das quatro brincadeiras novas do Intermediári
   } finally {
     await editor.close()
   }
-})
+}, 30_000)
 
 test('jogo da Faísca: o cartão de desafio liga, fica válido depois de preenchido e desliga', async () => {
   const editor = await mount(template('explicar-caminho'))
@@ -403,7 +408,7 @@ test('jogo da Faísca: o cartão de desafio liga, fica válido depois de preench
   } finally {
     await editor.close()
   }
-})
+}, 30_000)
 
 test('jogo da Faísca: seção opcional desligada some da configuração', async () => {
   const { FAISCA_BASICO_ACTIVITIES } = await import('@sistemazero/core/activity-games/catalog')
@@ -456,7 +461,7 @@ test('jogo da Faísca: seção opcional desligada some da configuração', async
   } finally {
     await editor.close()
   }
-})
+}, 30_000)
 
 test('jogo da Faísca: as 39 rodadas do Avançado carregam, valem e o cartão confere em Jogar aqui', async () => {
   const { FAISCA_AVANCADO_ACTIVITIES } = await import(

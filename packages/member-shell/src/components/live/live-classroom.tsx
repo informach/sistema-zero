@@ -72,7 +72,8 @@ export function LiveClassroom({
   const [error, setError] = useState<string | null>(null)
   const [connectionError, setConnectionError] = useState<string | null>(null)
   const [busy, setBusy] = useState(false)
-  const [stale, setStale] = useState(false)
+  const [connection, setConnection] = useState<'current' | 'checking' | 'stale'>('current')
+  const stale = connection !== 'current'
   const [takeover, setTakeover] = useState(false)
   // O relato da criança (heartbeat): a parte em que ela está, as que concluiu e o salvamento.
   const activity = useRef<LiveActivityReport>({
@@ -111,7 +112,7 @@ export function LiveClassroom({
     roomRef.current = merged
     setRoom(merged)
     lastSuccess.current = Date.now()
-    setStale(false)
+    setConnection('current')
   }, [])
   useEffect(() => {
     let active = true
@@ -160,7 +161,7 @@ export function LiveClassroom({
           // resposta, pelo monitor abaixo) marca "Reconectando…" e desliga a mídia.
           failures += 1
           if (failures >= 2) {
-            setStale(true)
+            setConnection('stale')
             setConnectionError(
               cause instanceof Error ? cause.message : 'A conexão caiu. Seu projeto continua aqui.',
             )
@@ -173,7 +174,7 @@ export function LiveClassroom({
     }
     void poll()
     const monitor = setInterval(() => {
-      if (lastSuccess.current && Date.now() - lastSuccess.current > 8000) setStale(true)
+      if (lastSuccess.current && Date.now() - lastSuccess.current > 8000) setConnection('stale')
     }, 1000)
     return () => {
       controller.abort()
@@ -208,16 +209,15 @@ export function LiveClassroom({
         )
       } catch (cause) {
         if (!controller.signal.aborted) {
-          setStale(true)
+          // O professor pode encerrar a sala entre a leitura e o sinal de presença.
+          // O conflito suspende mídia e ações até a nova leitura, sem anunciar queda de rede.
+          const conflict = cause instanceof LiveRequestError && cause.status === 409
+          setConnection(conflict ? 'checking' : 'stale')
+          if (conflict) setRefresh((value) => value + 1)
           const participant = roomRef.current?.occurrence?.participants.find(
             (item) => item.learnerId === roomRef.current?.actorId,
           )
-          if (
-            cause instanceof LiveRequestError &&
-            cause.status === 409 &&
-            participant &&
-            participant.deviceId !== deviceId
-          ) {
+          if (conflict && participant && participant.deviceId !== deviceId) {
             setJoined(false)
             setTakeover(true)
           }
@@ -429,6 +429,7 @@ export function LiveClassroom({
         deviceId={deviceId}
         joined={joined}
         takeover={takeover}
+        checkingAccess={connection === 'checking'}
         stale={stale}
         busy={busy}
         error={error}
@@ -481,13 +482,15 @@ export function LiveClassroom({
               </p>
             </div>
             <span className="rounded-full border bg-card px-3 py-1 text-sm font-bold" role="status">
-              {stale
-                ? 'Reconectando…'
-                : live
-                  ? 'Ao vivo'
-                  : room.occurrence?.state === 'ended'
-                    ? 'Encontro encerrado'
-                    : 'Encontro marcado'}
+              {connection === 'checking'
+                ? 'Atualizando…'
+                : stale
+                  ? 'Reconectando…'
+                  : live
+                    ? 'Ao vivo'
+                    : room.occurrence?.state === 'ended'
+                      ? 'Encontro encerrado'
+                      : 'Encontro marcado'}
             </span>
           </header>
           {isTeacher ? <LiveContentPlanNotice room={room} /> : null}

@@ -894,14 +894,18 @@ export function createFamilyOrderService(deps: FamilyOrderDeps) {
     const { familyId } = family
     const orderId = stableUuid(input.accountId, input.idempotencyKey)
     account?.assertCurrent()
-    const quoteScope = await deps.catalog.scope(input.quoteId, input.checkoutContextId)
+    // Só leituras, depois de identificar a família. A reserva continua depois da
+    // conferência do escopo e da cobertura. A gravação compara o estado de novo.
+    const [quoteScope, expectedFamilyState] = await Promise.all([
+      deps.catalog.scope(input.quoteId, input.checkoutContextId),
+      deps.store.captureFamilyState(familyId, account),
+    ])
     account?.assertCurrent()
     if (
       quoteScope.quoteId !== input.quoteId ||
       quoteScope.checkoutContextId !== input.checkoutContextId
     )
       throw new OrderDependencyUnavailableError('catalog', 'Escopo de cotação divergente.')
-    const expectedFamilyState = await deps.store.captureFamilyState(familyId, account)
     const coverage = await deps.family.coverage({
       accountId: input.accountId,
       familyId,

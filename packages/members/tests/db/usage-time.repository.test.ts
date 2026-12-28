@@ -116,3 +116,46 @@ test.skipIf(!url)('usage_time: soma por dia, um relógio por perfil e o teto do 
     await conn.sql.end()
   }
 })
+
+test.skipIf(!url)(
+  'aberturas simultâneas não duplicam o tempo, e pausas repetidas não regravam o relógio',
+  async () => {
+    if (!url) throw new Error('Test database unavailable')
+    const conn = createDbConnection(url)
+    const userId = randomUUID()
+    const accountId = randomUUID()
+    const repo = new DrizzleUsageTimeRepository(conn.db)
+    const beat = (ms: number, action: 'beat' | 'pause', tabId = 'tab') =>
+      repo.beat({
+        userId,
+        accountId,
+        action,
+        tabId,
+        now: new Date(Date.parse('2026-12-12T16:00:00Z') + ms),
+      })
+    const revision = async () => {
+      const [row] =
+        await conn.sql`select xmin::text as rev from members.usage_time_clocks where user_id = ${userId}`
+      return row?.rev
+    }
+    try {
+      expect(await Promise.all([beat(0, 'beat'), beat(0, 'beat')])).toEqual([0, 0])
+      const first = await revision()
+      expect(first).toBeDefined()
+      expect(await beat(500, 'beat')).toBe(0)
+      expect(await revision()).toBe(first)
+      expect(await beat(800, 'beat', 'aba2')).toBe(0)
+      expect(await revision()).not.toBe(first)
+      expect(await beat(2200, 'pause')).toBe(2)
+      expect(await beat(3010, 'pause', 'aba2')).toBe(3)
+      const paused = await revision()
+      expect(await beat(7000, 'pause', 'aba2')).toBe(3)
+      expect(await revision()).toBe(paused)
+      expect(await beat(8800, 'beat')).toBe(3)
+    } finally {
+      await conn.sql`delete from members.usage_time_days where user_id = ${userId}`
+      await conn.sql`delete from members.usage_time_clocks where user_id = ${userId}`
+      await conn.sql.end()
+    }
+  },
+)

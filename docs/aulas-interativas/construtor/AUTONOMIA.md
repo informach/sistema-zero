@@ -12,7 +12,9 @@ Esta orientação vale para Matemática, Computação e Educação Financeira, i
 4. Use outros números e exemplos no treino. Teste erro, pista, nova tentativa e acerto. Confira o texto do Zappy e o que o servidor aceita. Nos simulados reservados, preserve a prova sem revelar dicas ou correção durante a tentativa.
 5. Teste a janela de prática com teclado e mouse. Confira a volta ao mesmo passo e as larguras estreitas. Abra também a versão de aluno em staging depois da importação. O manifesto do repositório pode ser mais recente que o do Admin.
 
-## Oficinas do Faça você
+## Prática obrigatória e oficinas do Faça você
+
+Consulte os [manifestos de produção](simuladores/README.md) antes de preparar uma gravação. Em 16 aulas, o laboratório já faz parte do Faça você. Nesse momento, a criança precisa resolver a missão no próprio aplicativo. A tabela abaixo descreve os treinos complementares das atividades originais.
 
 A criança abre **Oficina** e volta pelo botão de fechar ou pela tecla Esc. O treino é opcional. As tentativas ficam na memória enquanto o componente estiver montado. O progresso oficial, o desbloqueio e a correção continuam nas etapas do Faça você. Não usar a oficina como condição para entender a próxima aula.
 

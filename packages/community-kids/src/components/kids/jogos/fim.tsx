@@ -52,7 +52,7 @@ export function FimDoJogoDaTrilha({
 }) {
   const [adulto, setAdulto] = useState(false)
   const faixa = useFaixa()
-  const jogo = jogoNaTrilha(content.title, mecanica)
+  const jogo = jogoNaTrilha(content.title, mecanica, content)
   const proxima = useProximaParada(libraryId, content.title, mecanica)
   const abre = proxima !== null && typeof proxima === 'object' ? proxima : null
   const frase = proxima === 'fim' ? FIM_DO_CAMINHO : undefined

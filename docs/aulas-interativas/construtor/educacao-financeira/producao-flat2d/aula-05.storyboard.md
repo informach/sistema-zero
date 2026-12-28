@@ -41,8 +41,8 @@ Duração estimada: 78 s (pela fala, com 4 s de pausas) · Elenco: Helena, Zappy
 | 6 | “Juros em cima de juros?” | comparação | O Zappy pousa no canto do quadro, longe das colunas, e fala; a bola de neve pequena continua no canto oposto. | Zappy fala, espantado; Helena, de boca parada | quadro | a pergunta do Zappy |
 | 7 | “Esses planos são de brincadeira” | médio | Um selo de brincadeira no canto do quadro. | Helena `pensar` | quadro | limite do exemplo |
 | 8 | “qual dos dois termina maior?” | comparação | A coluna do segundo período vazia e pulsando nas duas linhas. **Pausa de 4 s.** | Helena `escuta`, boca em repouso | tudo | passar a vez |
-| 9 | “Volte ao empréstimo do Dedé e separe os juros dos dois primeiros períodos.” | conjunto | Depois da pausa, voltar ao caso inicial. Mostrar empréstimo de Dedé e duas páginas do calendário. Dar tempo para reconhecer o cenário. | Helena apresenta o primeiro caso | objetos | retomar a primeira tarefa |
-| 10 | “Depois, compare onde chegam os dois planos.” | conjunto | Ao lado, mostrar dois caminhos de moedas com a chegada em aberto. Para terminar, devolver o foco ao primeiro caso. Nenhuma resposta marcada. | Helena acompanha a troca com o olhar | primeiro caso | situar a segunda tarefa |
+| 9 | “Volte ao empréstimo do Dedé e separe os juros dos dois primeiros períodos.” | conjunto | Mostre o empréstimo e os dois campos de juros. | Helena apresenta o primeiro caso | objetos | retomar a primeira tarefa |
+| 10 | “Depois, abra Investimentos e avance dois períodos. O que muda quando o rendimento entra na conta do período seguinte?” | conjunto | Destaque o controle de períodos em Investimentos. Com outro valor inicial, avance uma vez e espere o saldo mudar. | Helena acompanha a troca com o olhar | primeiro caso | situar a segunda tarefa |
 
 **Voz do Zappy:** “Juros em cima de juros?” A Helena grava o clipe inteiro, com esta frase; na montagem, a voz dele entra no lugar.
 
