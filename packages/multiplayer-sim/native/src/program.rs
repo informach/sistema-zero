@@ -59,6 +59,7 @@ impl Program {
             b::CollisionAsset::ConvexCollisionAsset(v) => &v.id,
             b::CollisionAsset::HeightfieldCollisionAsset(v) => &v.id,
             b::CollisionAsset::PackedHeightfieldCollisionAsset(v) => &v.id,
+            b::CollisionAsset::PackedTrimeshCollisionAsset(v) => &v.id,
         })?;
         let mut pool_ids = BTreeSet::new();
         let mut reservations = BTreeMap::new();
@@ -602,6 +603,16 @@ impl Program {
                             b::CollisionAsset::HeightfieldCollisionAsset(_)
                                 | b::CollisionAsset::PackedHeightfieldCollisionAsset(_)
                         ),
+                )?;
+                // A malha (MP-36/38) é chão e parede PARADOS, sem sensor: nem corpo que anda nem
+                // zona. É o que o cenário do Molda e o tabuleiro da ponte pedem.
+                ensure(
+                    !matches!(
+                        self.asset(id)?,
+                        b::CollisionAsset::PackedTrimeshCollisionAsset(_)
+                    ) || (d.body_kind == b::EntityDefinitionBodyKind::Static
+                        && !d.physics.sensor
+                        && d.controller == b::EntityDefinitionController::None),
                 )?;
                 geometry = geometry.saturating_add(
                     (d.max_instances as usize)

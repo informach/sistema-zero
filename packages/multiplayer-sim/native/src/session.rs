@@ -94,6 +94,7 @@ impl Simulation {
                 b::CollisionAsset::ConvexCollisionAsset(v) => &v.id,
                 b::CollisionAsset::HeightfieldCollisionAsset(v) => &v.id,
                 b::CollisionAsset::PackedHeightfieldCollisionAsset(v) => &v.id,
+                b::CollisionAsset::PackedTrimeshCollisionAsset(v) => &v.id,
             };
             super::collision_assets::validate_asset(&program, id)?;
         }

@@ -30,6 +30,12 @@ function geometryBytes(asset: CollisionAsset): number {
         limits.heightfieldGeometryBaseBytes +
         asset.rows * asset.columns * limits.heightfieldGeometrySampleBytes
       )
+    case 'packed-trimesh':
+      return (
+        limits.trimeshGeometryBaseBytes +
+        asset.vertexCount * limits.trimeshGeometryVertexBytes +
+        asset.triangleCount * limits.trimeshGeometryTriangleBytes
+      )
     default:
       return limits.primitiveGeometryByteBudget
   }

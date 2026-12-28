@@ -200,7 +200,8 @@
       { "$ref": "#/$defs/CapsuleCollisionAsset" },
       { "$ref": "#/$defs/ConvexCollisionAsset" },
       { "$ref": "#/$defs/HeightfieldCollisionAsset" },
-      { "$ref": "#/$defs/PackedHeightfieldCollisionAsset" }
+      { "$ref": "#/$defs/PackedHeightfieldCollisionAsset" },
+      { "$ref": "#/$defs/PackedTrimeshCollisionAsset" }
     ]
   },
   "ConfirmedSnapshot": {
@@ -1018,6 +1019,19 @@
       "scale": { "$ref": "#/$defs/Vector3" }
     },
     "required": ["kind", "id", "rows", "columns", "scale", "millimetres"],
+    "type": "object"
+  },
+  "PackedTrimeshCollisionAsset": {
+    "additionalProperties": false,
+    "properties": {
+      "id": { "$ref": "#/$defs/RuleId" },
+      "indices": { "maxLength": 122880, "minLength": 5, "type": "string" },
+      "kind": { "const": "packed-trimesh" },
+      "millimetres": { "maxLength": 294912, "minLength": 5, "type": "string" },
+      "triangleCount": { "maximum": 8192, "minimum": 1, "type": "integer" },
+      "vertexCount": { "maximum": 8192, "minimum": 3, "type": "integer" }
+    },
+    "required": ["kind", "id", "vertexCount", "triangleCount", "millimetres", "indices"],
     "type": "object"
   },
   "PhaseDefinition": {

@@ -1516,6 +1516,39 @@
       "required": ["kind", "id", "rows", "columns", "scale", "millimetres"],
       "additionalProperties": false
     },
+    "PackedTrimeshCollisionAsset": {
+      "type": "object",
+      "properties": {
+        "kind": {
+          "const": "packed-trimesh"
+        },
+        "id": {
+          "$ref": "#/$defs/RuleId"
+        },
+        "vertexCount": {
+          "type": "integer",
+          "minimum": 3,
+          "maximum": 8192
+        },
+        "triangleCount": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 8192
+        },
+        "millimetres": {
+          "type": "string",
+          "minLength": 5,
+          "maxLength": 294912
+        },
+        "indices": {
+          "type": "string",
+          "minLength": 5,
+          "maxLength": 122880
+        }
+      },
+      "required": ["kind", "id", "vertexCount", "triangleCount", "millimetres", "indices"],
+      "additionalProperties": false
+    },
     "CollisionAsset": {
       "anyOf": [
         {
@@ -1535,6 +1568,9 @@
         },
         {
           "$ref": "#/$defs/PackedHeightfieldCollisionAsset"
+        },
+        {
+          "$ref": "#/$defs/PackedTrimeshCollisionAsset"
         }
       ]
     },

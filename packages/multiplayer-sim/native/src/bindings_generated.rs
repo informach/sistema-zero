@@ -1,6 +1,6 @@
-// Gerado por gen-bindings.ts. Schema 834b016bc066fb3136cd78f660872954329f6febe8a933747ec21ad7cee4d30c; gerador 4923b7403e9d9c170ef2bbb08cfa9cd1d7fdc4d243ab9c548632f57e6384a94a. Não editar.
+// Gerado por gen-bindings.ts. Schema 2c2c41f5453299d99d7e3297d538c8614aa77fd1fb9cceb0f52bce4e3166627b; gerador 4923b7403e9d9c170ef2bbb08cfa9cd1d7fdc4d243ab9c548632f57e6384a94a. Não editar.
 use serde::{Deserialize, Serialize};
-pub const SCHEMA_HASH: &str = "834b016bc066fb3136cd78f660872954329f6febe8a933747ec21ad7cee4d30c";
+pub const SCHEMA_HASH: &str = "2c2c41f5453299d99d7e3297d538c8614aa77fd1fb9cceb0f52bce4e3166627b";
 pub const GENERATOR_HASH: &str = "4923b7403e9d9c170ef2bbb08cfa9cd1d7fdc4d243ab9c548632f57e6384a94a";
 pub const ABI_VERSION: u32 = 1;
 pub const ABI_BUFFER_BYTES: usize = 2097152;
@@ -84,6 +84,11 @@ pub const MAX_TEMPLATE_COLLIDERS: usize = 16;
 pub const MAX_HULL_VERTICES: usize = 64;
 pub const MAX_HEIGHTFIELD_SIDE: usize = 65;
 pub const MAX_HEIGHTFIELD_SAMPLES: usize = 4225;
+pub const MAX_TRIMESH_VERTICES: usize = 8192;
+pub const MAX_TRIMESH_TRIANGLES: usize = 8192;
+pub const TRIMESH_GEOMETRY_BASE_BYTES: usize = 256;
+pub const TRIMESH_GEOMETRY_VERTEX_BYTES: usize = 16;
+pub const TRIMESH_GEOMETRY_TRIANGLE_BYTES: usize = 96;
 pub const MAX_RULES_JSON_NODES: usize = 40000;
 pub const MAX_STATE_JSON_NODES: usize = 200000;
 pub const MAX_KERNEL_STEP_BYTES: usize = 65536;
@@ -257,6 +262,7 @@ pub enum CollisionAsset {
     ConvexCollisionAsset(Box<ConvexCollisionAsset>),
     HeightfieldCollisionAsset(Box<HeightfieldCollisionAsset>),
     PackedHeightfieldCollisionAsset(Box<PackedHeightfieldCollisionAsset>),
+    PackedTrimeshCollisionAsset(Box<PackedTrimeshCollisionAsset>),
 }
 #[derive(Debug,Clone,PartialEq,Serialize,Deserialize)]
 #[serde(deny_unknown_fields)]
@@ -861,6 +867,22 @@ pub struct PackedHeightfieldCollisionAsset {
     pub scale: Box<Vector3>,
     #[serde(rename="millimetres")]
     pub millimetres: String,
+}
+#[derive(Debug,Clone,PartialEq,Serialize,Deserialize)]
+#[serde(deny_unknown_fields)]
+pub struct PackedTrimeshCollisionAsset {
+    #[serde(rename="kind")]
+    pub kind: PackedTrimeshCollisionAssetKind,
+    #[serde(rename="id")]
+    pub id: Box<RuleId>,
+    #[serde(rename="vertexCount")]
+    pub vertex_count: u32,
+    #[serde(rename="triangleCount")]
+    pub triangle_count: u32,
+    #[serde(rename="millimetres")]
+    pub millimetres: String,
+    #[serde(rename="indices")]
+    pub indices: String,
 }
 #[derive(Debug,Clone,PartialEq,Serialize,Deserialize)]
 #[serde(deny_unknown_fields)]
@@ -1826,6 +1848,11 @@ pub enum PackedHeightfieldCollisionAssetKind {
     PackedHeightfield,
 }
 #[derive(Debug,Clone,Copy,PartialEq,Serialize,Deserialize)]
+pub enum PackedTrimeshCollisionAssetKind {
+    #[serde(rename="packed-trimesh")]
+    PackedTrimesh,
+}
+#[derive(Debug,Clone,Copy,PartialEq,Serialize,Deserialize)]
 pub enum PhaseDefinitionJoinPolicy {
     #[serde(rename="lobby-only")]
     LobbyOnly,
@@ -2046,7 +2073,7 @@ pub fn compiled_schema(name:&str)->Option<&'static WireSchema>{match name{
 "ChoiceValueType"=>Some(&WireSchema::Object(&[("kind",WireSchema::Const(WireLiteral::Text("choice"))),("options",WireSchema::Array{minimum:1,maximum:32,items:&WireSchema::Ref("ChoiceOption")})])),
 "ChooseExpression"=>Some(&WireSchema::Object(&[("choices",WireSchema::Array{minimum:1,maximum:32,items:&WireSchema::Number{integer:true,minimum:Some(0.0),maximum:Some(31.0)}}),("kind",WireSchema::Const(WireLiteral::Text("choose"))),("stream",WireSchema::Enum(&[WireLiteral::Text("public"),WireLiteral::Text("private")]))])),
 "ColliderAttachment"=>Some(&WireSchema::Object(&[("assetId",WireSchema::Ref("RuleId")),("id",WireSchema::Ref("RuleId")),("position",WireSchema::Ref("Vector3")),("rotation",WireSchema::Ref("Quaternion"))])),
-"CollisionAsset"=>Some(&WireSchema::AnyOf(&[WireSchema::Ref("BoxCollisionAsset"),WireSchema::Ref("SphereCollisionAsset"),WireSchema::Ref("CapsuleCollisionAsset"),WireSchema::Ref("ConvexCollisionAsset"),WireSchema::Ref("HeightfieldCollisionAsset"),WireSchema::Ref("PackedHeightfieldCollisionAsset")])),
+"CollisionAsset"=>Some(&WireSchema::AnyOf(&[WireSchema::Ref("BoxCollisionAsset"),WireSchema::Ref("SphereCollisionAsset"),WireSchema::Ref("CapsuleCollisionAsset"),WireSchema::Ref("ConvexCollisionAsset"),WireSchema::Ref("HeightfieldCollisionAsset"),WireSchema::Ref("PackedHeightfieldCollisionAsset"),WireSchema::Ref("PackedTrimeshCollisionAsset")])),
 "ConfirmedSnapshot"=>Some(&WireSchema::Object(&[("effects",WireSchema::Array{minimum:0,maximum:10512,items:&WireSchema::Ref("KernelEffect")}),("kernelHash",WireSchema::Text{minimum:Some(64),maximum:Some(64),pattern:None}),("outcomes",WireSchema::Array{minimum:0,maximum:36,items:&WireSchema::Ref("KernelOutcome")}),("privateState",WireSchema::Ref("PrivateState")),("processGeneration",WireSchema::Number{integer:true,minimum:Some(1.0),maximum:Some(4294967295.0)}),("publicState",WireSchema::Ref("PublicState")),("rulesHash",WireSchema::Text{minimum:Some(64),maximum:Some(64),pattern:None}),("simulationId",WireSchema::Text{minimum:Some(36),maximum:Some(36),pattern:None}),("version",WireSchema::Const(WireLiteral::Number(1.0)))])),
 "ConnectedExpression"=>Some(&WireSchema::Object(&[("kind",WireSchema::Const(WireLiteral::Text("connected"))),("player",WireSchema::Ref("RuleExpression"))])),
 "ControlEffect"=>Some(&WireSchema::Object(&[("axes",WireSchema::Ref("ExpressionVector3")),("jump",WireSchema::Ref("RuleExpression")),("kind",WireSchema::Const(WireLiteral::Text("control"))),("target",WireSchema::Ref("EntityTarget"))])),
@@ -2099,6 +2126,7 @@ pub fn compiled_schema(name:&str)->Option<&'static WireSchema>{match name{
 "ObjectiveState"=>Some(&WireSchema::Object(&[("completed",WireSchema::Boolean),("objectiveId",WireSchema::Ref("RuleId")),("progress",WireSchema::Number{integer:false,minimum:Some(-1000000.0),maximum:Some(1000000.0)}),("target",WireSchema::Number{integer:false,minimum:Some(-1000000.0),maximum:Some(1000000.0)})])),
 "OperatorDiagnostic"=>Some(&WireSchema::Object(&[("actionId",WireSchema::Ref("RuleId")),("code",WireSchema::Ref("KernelErrorCode"))])),
 "PackedHeightfieldCollisionAsset"=>Some(&WireSchema::Object(&[("columns",WireSchema::Number{integer:true,minimum:Some(2.0),maximum:Some(65.0)}),("id",WireSchema::Ref("RuleId")),("kind",WireSchema::Const(WireLiteral::Text("packed-heightfield"))),("millimetres",WireSchema::Text{minimum:Some(3),maximum:Some(50700),pattern:None}),("rows",WireSchema::Number{integer:true,minimum:Some(2.0),maximum:Some(65.0)}),("scale",WireSchema::Ref("Vector3"))])),
+"PackedTrimeshCollisionAsset"=>Some(&WireSchema::Object(&[("id",WireSchema::Ref("RuleId")),("indices",WireSchema::Text{minimum:Some(5),maximum:Some(122880),pattern:None}),("kind",WireSchema::Const(WireLiteral::Text("packed-trimesh"))),("millimetres",WireSchema::Text{minimum:Some(5),maximum:Some(294912),pattern:None}),("triangleCount",WireSchema::Number{integer:true,minimum:Some(1.0),maximum:Some(8192.0)}),("vertexCount",WireSchema::Number{integer:true,minimum:Some(3.0),maximum:Some(8192.0)})])),
 "PhaseDefinition"=>Some(&WireSchema::Object(&[("id",WireSchema::Ref("RuleId")),("joinPolicy",WireSchema::Enum(&[WireLiteral::Text("lobby-only"),WireLiteral::Text("safe-checkpoint")])),("mode",WireSchema::Ref("RuleMode")),("nextPhaseId",WireSchema::AnyOf(&[WireSchema::Null,WireSchema::Ref("RuleId")])),("transition",WireSchema::Ref("RuleExpression")),("turnDurationTicks",WireSchema::AnyOf(&[WireSchema::Null,WireSchema::Number{integer:true,minimum:Some(1.0),maximum:Some(4294967295.0)}]))])),
 "PhaseEffect"=>Some(&WireSchema::Object(&[("kind",WireSchema::Const(WireLiteral::Text("phase"))),("phaseId",WireSchema::Ref("RuleId"))])),
 "PhaseElapsedExpression"=>Some(&WireSchema::Object(&[("kind",WireSchema::Const(WireLiteral::Text("phase-elapsed-ticks")))])),
