@@ -131,7 +131,7 @@ export function MapaDaBiblioteca({
         {fim && montado.fim ? (
           <li
             style={{
-              left: `${Math.round(montado.fim.x)}px`,
+              left: `${Math.round(montado.fim.x) - Math.round(montado.fim.largura) / 2}px`,
               top: `${Math.round(montado.fim.y)}px`,
               width: `${Math.round(montado.fim.largura)}px`,
             }}
