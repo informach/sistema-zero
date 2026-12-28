@@ -59,6 +59,7 @@ export function Filtro<T extends string>({
 /** A caixa de procurar uma criação pelo nome, com o "Limpar" quando há algo escrito. */
 export function Procurar({
   rotulo,
+  dica,
   valor,
   onMudar,
   onDescer,
@@ -67,6 +68,8 @@ export function Procurar({
 }: {
   /** "Procurar jogo". */
   rotulo: string
+  /** Exemplo opcional. O nome acessível permanece igual em qualquer largura. */
+  dica?: string
   valor: string
   onMudar: (valor: string) => void
   /** A seta para baixo no teclado: levar ao primeiro resultado. */
@@ -83,7 +86,7 @@ export function Procurar({
           ref={caixa}
           type="search"
           aria-label={rotulo}
-          placeholder={rotulo}
+          placeholder={dica ?? rotulo}
           autoComplete="off"
           value={valor}
           onChange={(evento) => onMudar(evento.currentTarget.value)}

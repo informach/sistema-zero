@@ -69,17 +69,13 @@
       "title": "Voltar à cena que você escolheu",
       "objective": "Escolher entre proteger uma rotina, assistir junto, acompanhar uma partida e oferecer uma criação.",
       "intent": "explanation",
-      "blockKeys": [
-        "video-a8-rotina"
-      ],
+      "blockKeys": ["video-a8-rotina"],
       "workspaceKey": null,
       "externalTool": null,
       "pendingMedia": [],
       "completion": {
         "version": 1,
-        "blockIds": [
-          "video-a8-rotina"
-        ]
+        "blockIds": ["video-a8-rotina"]
       }
     },
     {
@@ -87,17 +83,13 @@
       "title": "Se a resposta for não",
       "objective": "Ajustar a presença do adulto à idade, à disponibilidade e ao desejo de ajuda.",
       "intent": "explanation",
-      "blockKeys": [
-        "video-a8-convite"
-      ],
+      "blockKeys": ["video-a8-convite"],
       "workspaceKey": null,
       "externalTool": null,
       "pendingMedia": [],
       "completion": {
         "version": 1,
-        "blockIds": [
-          "video-a8-convite"
-        ]
+        "blockIds": ["video-a8-convite"]
       }
     },
     {
@@ -105,21 +97,13 @@
       "title": "Um teste que cabe na semana",
       "objective": "Preparar o convite e revisar uma experiência por uma evidência pequena, com alternativa para quem não puder participar.",
       "intent": "delivery",
-      "blockKeys": [
-        "video-a8-semana",
-        "pratica-a8",
-        "resumo-a8",
-        "certificado"
-      ],
+      "blockKeys": ["video-a8-semana", "pratica-a8", "resumo-a8", "certificado"],
       "workspaceKey": null,
       "externalTool": null,
       "pendingMedia": [],
       "completion": {
         "version": 1,
-        "blockIds": [
-          "video-a8-semana",
-          "certificado"
-        ]
+        "blockIds": ["video-a8-semana", "certificado"]
       }
     }
   ]

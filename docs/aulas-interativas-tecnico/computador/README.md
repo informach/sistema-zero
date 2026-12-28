@@ -94,4 +94,4 @@ Não existe chave para "abriu o programa": o passo se prova pelo que a pessoa fe
 
 ## Publicar
 
-O conteúdo mora no banco. Depois de gerar, siga `docs/operations/publicar-bibliotecas.md`. Mudou o texto ou a regra de uma missão já publicada? Suba `VERSAO_DO_CONTEUDO` em [bibliotecas.ts](bibliotecas.ts), senão o Admin entende que nada mudou.
+O conteúdo mora no banco. Depois de gerar, siga `docs/operations/publicar-bibliotecas.md`. Confira a prévia de cada missão alterada. O Admin compara o conteúdo mesmo com a mesma versão. Preserve a chave para manter o progresso e publique apenas as revisões esperadas.

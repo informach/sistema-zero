@@ -1,6 +1,6 @@
 # Matemática do Construtor em flat 2D: o acervo da produção
 
-Curso **Construindo soluções matemáticas** (Construtor, 9 e 10 anos, 4º e 5º anos): 45 aulas, 138 clipes, cerca de 148 minutos de vídeo (8909 s estimados pela fala, com as 296 pausas de participação; o tempo real vem do áudio gerado). O contrato de produção é o [Storyboard para produção no EdiSVG](../../../../propostas/aulas-animadas-2026-12-21/STORYBOARD-EDISVG.md); a direção visual é a da [proposta de aulas animadas](../../../../propostas/aulas-animadas-2026-12-21/index.html). O review pedagógico e o que mudou estão em [REVIEW.md](REVIEW.md). Este README é escrito pelo `storyboards.py`: as tabelas saem da fonte.
+Curso **Construindo soluções matemáticas** (Construtor, 9 e 10 anos, 4º e 5º anos): 45 aulas, 138 clipes, cerca de 149 minutos de vídeo (8925 s estimados pela fala, com as 296 pausas de participação; o tempo real vem do áudio gerado). O contrato de produção é o [Storyboard para produção no EdiSVG](../../../../propostas/aulas-animadas-2026-12-21/STORYBOARD-EDISVG.md); a direção visual é a da [proposta de aulas animadas](../../../../propostas/aulas-animadas-2026-12-21/index.html). O review pedagógico e o que mudou estão em [REVIEW.md](REVIEW.md). Este README é escrito pelo `storyboards.py`: as tabelas saem da fonte.
 
 | Arquivo | O que tem |
 | --- | --- |
@@ -315,7 +315,7 @@ O fim do clipe que vem antes do jogo mostra o caso do momento 1 com a cara do jo
 | 42 | `con-dados.tsx · QuadroCalendario` | Andar 23 dias · Contar as semanas · Dizer o dia | o calendário de maio do jogo com o dia 4 marcado, nenhum salto dado, e o cartão do plano ao lado |
 | 43 | `ano-quadros.tsx · QuadroTabela` | Achar o número · Comparar os meses | a tabela de livros lidos do jogo, com nenhum número marcado, e o cartão do plano ao lado |
 | 44 | `ano-quadros.tsx · QuadroReta` | Marcar a tarde · Achar a diferença | o termômetro do jogo em 17 °C, com a marca “de manhã”, e o cartão do plano ao lado |
-| 45 | `ano-quadros.tsx · QuadroPesquisa` | Contar as respostas · Achar o total | as respostas do jogo espalhadas, com as quatro colunas ainda vazias e o cartão do plano ao lado |
+| 45 | `ano-quadros.tsx · QuadroPesquisa` | Contar as respostas · Achar o total | a primeira resposta no alto do Laboratório e as quatro colunas vazias, sem destacar a escolha |
 
 ## Objetos e diagramas
 
@@ -363,7 +363,7 @@ Todos faltam no acervo, menos os numerais. Objetos grandes, contorno firme, núm
 - **Aula 40**: `pacote-azul`, `pacote-verde`, `figurinha-brilhante`, `placa-da-regra`, `livro-de-dinossauro`, `livro-de-planetas`, `etiqueta-verde`, `gato-preto`, `gato-malhado`, `placa-da-frase`, `cartao-do-plano`, `cartao-do-jogo`, `predio-de-oito-janelas`, `janela-acesa`, `janela-apagada`.
 - **Aula 41**: `relogio-de-ponteiros`, `linha-do-tempo`, `trecho-da-linha`, `bola`, `numeral-grande`, `cronometro`, `bandeirinha-do-horario`, `chave-de-total`, `cartao-do-plano`, `relogio-do-jogo`, `janela-do-onibus`, `conta-de-horas`, `barra-de-minutos`.
 - **Aula 42**: `calendario-de-parede`, `tabuleiro-de-xadrez`, `marcador-do-dia`, `mala-de-rodinhas`, `calendario-de-duas-paginas`, `cartao-do-plano`, `calendario-do-jogo`, `faixa-da-semana`, `balao-de-festa`.
-- **Aula 43**: `binoculo`, `passaro`, `tabela-de-dupla-entrada`, `numeral-grande`, `muda-de-arvore`, `grafico-de-figuras`, `legenda`, `grafico-de-colunas`, `cartao-do-plano`, `tabela-do-jogo`, `bolinha`.
+- **Aula 43**: `binoculo`, `passaro`, `tabela-de-dupla-entrada`, `numeral-grande`, `muda-de-arvore`, `grafico-de-figuras`, `legenda`, `grafico-de-colunas`, `cartao-do-plano`, `tabela-do-jogo`, `planilha`, `bolinha`.
 - **Aula 44**: `termometro`, `marca-de-dez`, `seta-de-diferenca`, `grafico-de-duas-colunas`, `cartao-do-plano`, `termometro-do-jogo`, `painel-do-tempo`.
 - **Aula 45**: `tablet`, `tabela-de-respostas`, `tracinho`, `icone-de-transporte`, `numeral-grande`, `grafico-de-colunas`, `grafico-de-linha`, `girassol`, `cartaz-da-conclusao`, `cartao-do-plano`, `respostas-do-jogo`, `mapa-do-brasil`, `medalha-do-caminho`.
 

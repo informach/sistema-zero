@@ -1,6 +1,6 @@
 # Aula 9 · Ateliê da expedição
 
-Objetivo observável: Criar um cartaz e uma sequência de apresentação, conferir o resultado e revisar a composição. · BNCC: EF04CO06 · EF05CO06 · Faça você: Criar o convite da reserva; depois, uma apresentação de duas telas com uma descoberta e um convite para agir.
+Objetivo observável: Criar um cartaz e uma sequência de apresentação, conferir o resultado e revisar a composição. · BNCC: EF04CO06 · EF05CO06 · Faça você: Crie o cartaz da reserva. Depois, abra Slides. Na primeira tela, escreva o assunto. Na segunda, dê uma ideia para cuidar da reserva. Salve e apresente!
 
 Fala, Na tela, Faça você e pistas: [roteiro da aula](../roteiros/aula-9.md). Voz da professora: [aulas-construtor.elevenlabs.txt](../vozes/aulas-construtor.elevenlabs.txt). Acervo e poses: [README](README.md).
 
@@ -23,13 +23,13 @@ Duração estimada: 65 s (pela fala) · Elenco: Helena, Debinha criança · Cen�
 
 **Voz da Debinha:** “Eu adoro sorvete, por isso desenhei um!” A Helena grava o clipe inteiro, com esta frase; na montagem, a voz dela entra no lugar.
 
-**Termina em:** o primeiro pedido do Faça você em foco, sem resposta marcada.
+**Termina em:** Helena aponta a imagem e a mensagem do mesmo cartaz, uma de cada vez.
 
 **Acervo usado:** `helena`, `debinha-crianca`; cenário `sala-da-estacao`; objetos `mural-da-estacao`, `cartaz-claro`, `cartaz-contraste`, `sorvete`, `luva-e-garrafinha`, `tiras-de-contraste`, `versoes-do-cartaz`.
 
 ## Clipe computacao-construtor-a09-p02 · Uma tela de cada vez
 
-Duração estimada: 67 s (pela fala) · Elenco: Helena, Dedé criança, Zappy · Cenário: `patio-da-estacao`
+Duração estimada: 66 s (pela fala) · Elenco: Helena, Dedé criança, Zappy · Cenário: `patio-da-estacao`
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -42,10 +42,11 @@ Duração estimada: 67 s (pela fala) · Elenco: Helena, Dedé criança, Zappy ·
 | 7 | “Em que ordem você mostraria as duas telas?” | comparação | As duas miniaturas soltas ao lado de duas molduras vazias numeradas 1 e 2, pulsando. **Pausa de 4 s.** | Helena `escuta`, boca em repouso | tudo | ordenar |
 | 8 | “Começar pela descoberta prende a atenção” | comparação | A tela das tampinhas vai para a moldura 1 e a do coletor para a moldura 2; as interrogações da plateia somem. | Helena `apresentar` | telão | confirmar e explicar |
 | 9 | “o que você faria para conferir se a história funciona?” | médio da professora | O telão apagado ao fundo e o controle parado na mão do Dedé. **Pausa de 5 s.** | Helena `escuta`, boca em repouso | tudo | planejar a revisão |
-| 10 | “Agora é a sua vez:” | médio e detalhe da tela | Helena apresenta o painel. Passe do convite para Slides. Mostre os dois campos, o nome do arquivo e o comando de apresentação depois de salvar um exemplo. | Helena `apresentar` | aplicativo | passar a vez |
+| 10 | “Agora é a sua vez:” | conjunto | Helena apresenta a primeira tarefa. Enquadre o cartaz vazio com as opções de ilustração, mensagem e fundo. | Helena `apresentar` | painel | situar a primeira tarefa |
+| 11 | “Em Slides, mostre o assunto e uma ideia de cuidado. Salve e apresente!” | detalhe | Em Slides, acompanhe os campos na ordem da fala. Em outro exemplo, dê nome, salve e destaque Apresentar. Espere aparecer a apresentação. Volte ao primeiro pedido sem entregar a solução. | Helena `apresentar` | painel | passar a vez |
 
 **Voz do Zappy:** “Por que eu jogaria a tampinha lá?” A Helena grava o clipe inteiro, com esta frase; na montagem, a voz dele entra no lugar.
 
-**Termina em:** o primeiro pedido do Faça você em foco, sem resposta marcada.
+**Termina em:** o primeiro pedido do Faça você em destaque, sem resposta marcada.
 
-**Acervo usado:** `helena`, `dede-crianca`, `zappy`; cenário `patio-da-estacao`; objetos `telao-de-pano`, `plateia-em-silhueta`, `controle`, `tela-descoberta`, `tela-pedido`, `molduras-numeradas`, `mesa-do-atelie`.
+**Acervo usado:** `helena`, `dede-crianca`, `zappy`; cenário `patio-da-estacao`; objetos `telao-de-pano`, `plateia-em-silhueta`, `controle`, `tela-descoberta`, `tela-pedido`, `molduras-numeradas`, `mesa-do-atelie`, `computador-da-missao`.

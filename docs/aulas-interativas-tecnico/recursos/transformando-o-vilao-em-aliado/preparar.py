@@ -261,7 +261,11 @@ def generate():
         valores={'BOLSO':bolso(n),'FICHAS':json.dumps([x.split('|') for x in casos.splitlines()],ensure_ascii=False),'NUM':str(n),'TITLE':escape(name),'OBJETOS':json.dumps(imagens,ensure_ascii=False),
                  'ATOR':svg('art/aulas/flat-2d/edisvg/'+CAST[n-1]+'-preview.svg'),
                  'FONT':FONT,'FAMILIA':estilo_familia(n),'ATIVIDADE':'\n'.join((HERE/nome).read_text('utf8') for nome in ('variacoes.js','antes.js','demonstracoes.js','semana.js',*(['duas-pistas.js'] if n==3 else []),'familia.js'))}
-        for token,value in valores.items(): practice=practice.replace('__'+token+'__',value)
+        for token, value in valores.items():
+            placeholder = f'__{token}__'
+            if token in ('FONT', 'FAMILIA'):
+                placeholder = f'/*{placeholder}*/'
+            practice = practice.replace(placeholder, value)
         assert len(practice)<500000 and not re.search(r"__[A-Z_]+__",practice)
         index.append((name,practice))
         add('pratica-a'+str(n),kind='interactive',title=name,instructions=instructions+' Depois da primeira tentativa, toque em “E se a situação mudar?” para experimentar outro caso. Prática opcional, sem nota. '+material(n),hints=[],required=False,activity=dict(type='html',html=practice))
@@ -295,7 +299,7 @@ def generate():
     # Cada prática fica em seu próprio iframe, com as restrições do player.
     frames=''.join(f'<iframe title="{escape(name)}" id="a{i}" sandbox="allow-scripts" hidden srcdoc="{escape(frame(code))}"></iframe>' for i,(name,code) in enumerate(index,1))
     logo=svg('packages/familia/public/marca/sistema-zero-familia-horizontal-fundo-escuro.svg')
-    put(OUT/'index.html',(HERE/'previa.html').read_text(encoding='utf8').replace('__LINKS__',links).replace('__FRAMES__',frames).replace('__FONT__',FONT).replace('__LOGO__',logo).replace('__FICHAS__',json.dumps(FICHAS,ensure_ascii=False)).replace('__PAGINAS__',json.dumps(MATERIAIS)))
+    put(OUT/'index.html',(HERE/'previa.html').read_text(encoding='utf8').replace('__LINKS__',links).replace('__FRAMES__',frames).replace('/*__FONT__*/',FONT).replace('__LOGO__',logo).replace('__FICHAS__',json.dumps(FICHAS,ensure_ascii=False)).replace('__PAGINAS__',json.dumps(MATERIAIS)))
     chunks=['<!doctype html><html lang="pt-BR"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>'+TITLE+'</title><style>'+FONT+
        'body{font:600 1.1rem/1.65 Nunito,sans-serif;color:#0f1a33;margin:auto;padding:5%;max-width:64ch;overflow-wrap:anywhere}h1,h2,h3{color:#012c73;font:800 1.6rem/1.15 "Baloo 2",sans-serif}h1{font-size:2.1rem}h2{border-top:2px solid #c3cedf;padding-top:1em}h3{font-size:1.3rem;color:#0062d6}a{color:#0062d6;display:block;padding:10px 0;min-height:24px}p{margin:.85rem 0}strong{font-weight:800;color:#012c73}nav{background:#eef3fa;padding:12px 20px;border-radius:16px}</style><main id="inicio"><a href="index.html">Voltar às práticas</a>']
     k=0

@@ -32,7 +32,10 @@ if (/^[A-Za-z0-9_-]{16,64}$/.test(token)) {
 }
 if (!view) Astro.response.status = gatewayDown ? 503 : 404
 // Uma URL privada não entra em canonical nem og:url.
-const canonical = new URL(commercialEnabled()?'/embaixadores':'/kids/embaixadores', Astro.site ?? Astro.url).href
+const canonical = new URL(
+  commercialEnabled() ? '/embaixadores' : '/kids/embaixadores',
+  Astro.site ?? Astro.url,
+).href
 const primeiroNome = (view?.name ?? '').trim().split(/\s+/)[0] ?? ''
 const indisponivel = gatewayDown ? P.indisponivel.foraDoAr : P.indisponivel.naoEncontrado
 ---

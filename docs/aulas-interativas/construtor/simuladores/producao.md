@@ -129,7 +129,7 @@ Use as aulas montadas em cursos quando houver uma substituição. Para as demais
 
 ### 3 · Comparar e planejar
 
-- **No computador** · Compare os dois carrinhos com uma caixa. Confira o frete e o desconto antes de decidir.
+- **No computador** · Compare o mesmo jogo de montar nos dois carrinhos. Inclua o frete antes de decidir.
   - Ver o total de A: Toque no carrinho A para ver o total.
   - Ver o total de B: Agora toque no carrinho B e compare os dois totais.
   - Responder: Responda às duas perguntas, uma de cada vez.
@@ -202,7 +202,7 @@ Use as aulas montadas em cursos quando houver uma substituição. Para as demais
 
 ### 13 · Ler com calma e conferir
 
-- **No computador** · Compare os dois carrinhos com uma caixa. O A tem frete e um cupom confirmado. Confira tudo antes de decidir.
+- **No computador** · Compare o mesmo par de tênis nos dois carrinhos. No A, conte o frete e o desconto do cupom.
   - Ver o total de A: Toque no carrinho A para ver o total.
   - Ver o total de B: Agora toque no carrinho B e compare os dois totais.
   - Responder: Responda às duas perguntas, uma de cada vez.
@@ -455,7 +455,7 @@ Use as aulas montadas em cursos quando houver uma substituição. Para as demais
 
 ### 45 · Fazer uma pesquisa e contar o que descobriu
 
-- **No computador** · Registre cada resposta na coluna do sabor escolhido. No fim, conte quantas crianças responderam.
+- **No computador** · Leia o sabor no alto e toque no mesmo nome para registrar o voto. No fim, conte quantas crianças responderam.
   - Registrar as respostas: Leia cada resposta e registre na opção com o mesmo nome.
   - Responder: Todas as respostas já estão nas barras. Responda embaixo.
   - Aguarde o resultado antes do corte. Foram 7, 4, 2 e 3: 16 crianças. Cada resposta entrou uma vez só.

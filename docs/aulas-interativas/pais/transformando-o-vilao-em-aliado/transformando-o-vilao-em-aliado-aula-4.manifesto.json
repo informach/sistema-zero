@@ -44,17 +44,13 @@
       "title": "Olha o motor, pai",
       "objective": "Demonstrar curiosidade genuína e deixar a criança ensinar inclusive por gestos.",
       "intent": "explanation",
-      "blockKeys": [
-        "video-a4-avioes"
-      ],
+      "blockKeys": ["video-a4-avioes"],
       "workspaceKey": null,
       "externalTool": null,
       "pendingMedia": [],
       "completion": {
         "version": 1,
-        "blockIds": [
-          "video-a4-avioes"
-        ]
+        "blockIds": ["video-a4-avioes"]
       }
     },
     {
@@ -62,17 +58,13 @@
       "title": "Uma pausa que cabe na história",
       "objective": "Experimentar uma previsão, recuperar uma pista e reconhecer uma recusa.",
       "intent": "explanation",
-      "blockKeys": [
-        "video-a4-historia"
-      ],
+      "blockKeys": ["video-a4-historia"],
       "workspaceKey": null,
       "externalTool": null,
       "pendingMedia": [],
       "completion": {
         "version": 1,
-        "blockIds": [
-          "video-a4-historia"
-        ]
+        "blockIds": ["video-a4-historia"]
       }
     },
     {
@@ -80,26 +72,15 @@
       "title": "Quem ganha com essa indicação?",
       "objective": "Distinguir interesse, opinião, evidência e anúncio. Escolher um conteúdo com um final claro.",
       "intent": "explanation",
-      "blockKeys": [
-        "video-a4-conferir",
-        "pratica-a4",
-        "resumo-a4"
-      ],
+      "blockKeys": ["video-a4-conferir", "pratica-a4", "resumo-a4"],
       "workspaceKey": null,
       "externalTool": null,
       "pendingMedia": [],
       "completion": {
         "version": 1,
-        "blockIds": [
-          "video-a4-conferir"
-        ]
+        "blockIds": ["video-a4-conferir"]
       }
     }
   ],
-  "retireBlockKeys": [
-    "video-a4-interesse",
-    "video-a4-escola",
-    "para-casa-a4",
-    "quiz-a4"
-  ]
+  "retireBlockKeys": ["video-a4-interesse", "video-a4-escola", "para-casa-a4", "quiz-a4"]
 }

@@ -1,6 +1,6 @@
 # Aula 13 · Escolhas para cada lugar
 
-Objetivo observável: Escolher uma ferramenta adequada à tarefa e justificar a escolha conforme conexão, uso e recursos disponíveis. · BNCC: EF05CO011 · EF05CO06 · Faça você: Escolher como anotar no vale sem sinal e o motivo; depois, a ferramenta e a permissão para duas equipes editarem o mapa.
+Objetivo observável: Escolher uma ferramenta adequada à tarefa e justificar a escolha conforme conexão, uso e recursos disponíveis. · BNCC: EF05CO011 · EF05CO06 · Faça você: Desligue a internet em Ajustes. Em Texto, escreva a nota e salve em Este PC. Na outra missão, o sinal voltou. Deixe as duas equipes editarem o mesmo mapa.
 
 Fala, Na tela, Faça você e pistas: [roteiro da aula](../roteiros/aula-13.md). Voz da professora: [aulas-construtor.elevenlabs.txt](../vozes/aulas-construtor.elevenlabs.txt). Acervo e poses: [README](README.md).
 
@@ -22,13 +22,13 @@ Duração estimada: 63 s (pela fala) · Elenco: Helena, Dedé criança, Debinha 
 
 **Voz da Debinha:** “Ah, não, a bateria do tablet acabou!” A Helena grava o clipe inteiro, com esta frase; na montagem, a voz dela entra no lugar.
 
-**Termina em:** o primeiro pedido do Faça você em foco, sem resposta marcada.
+**Termina em:** A anotação enviada pela escola aparece na tela da coordenação. Helena confere as duas telas.
 
 **Acervo usado:** `helena`, `dede-crianca`, `debinha-crianca`; cenário `clareira-do-acampamento`; objetos `barracas`, `lanternas`, `tres-ferramentas`, `caderno-de-campo`, `tablet-sem-bateria`, `icone-de-sinal`, `icones-das-condicoes`, `predio-da-cidade`.
 
 ## Clipe computacao-construtor-a13-p02 · Quem pode mexer
 
-Duração estimada: 68 s (pela fala) · Elenco: Helena, Debinha criança, Zappy · Cenário: `cidade-tres-casas`
+Duração estimada: 67 s (pela fala) · Elenco: Helena, Debinha criança, Zappy · Cenário: `cidade-tres-casas`
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -41,10 +41,11 @@ Duração estimada: 68 s (pela fala) · Elenco: Helena, Debinha criança, Zappy 
 | 7 | “Que permissão você daria para ela? Pense na resposta.” | comparação | Os três ícones ao lado de um ícone de professora com prancheta; nada se liga. **Pausa de 4 s.** | Helena `escuta`, boca em repouso | tudo | escolher a permissão |
 | 8 | “Só para ver.” | detalhe | O olho se liga ao ícone da professora. | Helena `apresentar` | lápis e cadeado | confirmar o aquecimento |
 | 9 | “E para quem não faz parte da peça,” | superior | O mapa da cidade com outras casas em volta, apagadas; o documento no meio, parado. **Pausa de 5 s.** | Helena `escuta`, boca em repouso | tudo | justificar o acesso |
-| 10 | “Agora é a sua vez:” | médio e detalhe da tela | Helena apresenta o painel. Mostre a rede desativada, a escrita em Texto e o salvamento local. Corte para a segunda missão com a rede ativa e mostre Compartilhar no mapa da Nuvem. | Helena `apresentar` | aplicativo | passar a vez |
+| 10 | “Agora é a sua vez:” | conjunto | Helena apresenta a primeira tarefa. Mostre a rede desligada, as linhas de Texto e o destino Este PC. Espere o salvamento de uma nota de exemplo. | Helena `apresentar` | painel | situar a primeira tarefa |
+| 11 | “Com sinal, libere a edição do mapa na Nuvem.” | detalhe | Mostre a rede ativa. Na Nuvem, selecione Mapa e destaque Compartilhar. Deixe as permissões em aberto. Volte ao primeiro pedido sem entregar a solução. | Helena `apresentar` | painel | passar a vez |
 
 **Voz do Zappy:** “Deixa todo mundo mexer, assim fica mais rápido!” A Helena grava o clipe inteiro, com esta frase; na montagem, a voz dele entra no lugar.
 
-**Termina em:** o primeiro pedido do Faça você em foco, sem resposta marcada.
+**Termina em:** o primeiro pedido do Faça você em destaque, sem resposta marcada.
 
-**Acervo usado:** `helena`, `debinha-crianca`, `zappy`; cenário `cidade-tres-casas`; objetos `tres-casas`, `foto-da-folha`, `cursor`, `documento-compartilhado`, `icones-de-permissao`, `icone-professora`, `mapa-da-reserva`.
+**Acervo usado:** `helena`, `debinha-crianca`, `zappy`; cenário `cidade-tres-casas`; objetos `tres-casas`, `foto-da-folha`, `cursor`, `documento-compartilhado`, `icones-de-permissao`, `icone-professora`, `mapa-da-reserva`, `computador-da-missao`.

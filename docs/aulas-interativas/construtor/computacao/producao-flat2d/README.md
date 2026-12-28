@@ -1,5 +1,7 @@
 # Estação da Mata · Produção em flat 2D
 
+Antes de gravar, use o [mapa de roteiros, cenas e manifestos](../../REVISAO-2026-12-28.md). Nas aulas com computador, siga o [passo a passo da tela](../../simuladores/producao.md) e use o manifesto em `simuladores/cursos`.
+
 Pasta de produção dos 28 vídeos do curso de Computação do Construtor (9 e 10 anos), no formato do [contrato de storyboard](../../../../propostas/aulas-animadas-2026-12-21/STORYBOARD-EDISVG.md). A direção visual é a da [proposta de aulas animadas](../../../../propostas/aulas-animadas-2026-12-21/index.html), linguagem Descobrir fazendo, no degrau mais alto dela: o Construtor compara, justifica e transfere, sempre com o exemplo concreto à vista.
 
 | Arquivo | Para quê |
