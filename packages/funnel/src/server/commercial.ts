@@ -62,7 +62,7 @@ export function commercialLinks(url: URL, page: keyof typeof commercialPaths | '
 const aliases = new Map([
   ['/kids', commercialPaths.kids],
   ['/pro', '/entrar#alunos-pro'],
-  ['/kids/embaixadores', '/entrar#indicacoes'],
+  ['/kids/embaixadores', '/embaixadores'],
   ['/familia/cursos', '/familia#cursos'],
   ['/checkout', '/entrar#compras'],
   ['/quiz', '/'],

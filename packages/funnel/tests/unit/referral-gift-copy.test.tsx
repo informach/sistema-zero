@@ -730,7 +730,7 @@ describe('painel do embaixador', () => {
       />,
     )
     expect(com).toMatch(/R\$\s?45,00/)
-    expect(com).toContain('Kids ou adulta')
+    expect(com).toContain('primeira assinatura do Sistema Zero')
     expect(com).toContain('Cadastre a sua chave para o dinheiro sair')
     const plans = renderToStaticMarkup(
       <EmbaixadorBonus
@@ -738,12 +738,12 @@ describe('painel do embaixador', () => {
         bonus={{ pixKey: null, items: [], amountCents: 3000, annualAmountCents: 8000 }}
       />,
     )
-    expect(plans).toMatch(/R\$\s?30,00 no plano mensal ou R\$\s?80,00 no anual/)
+    expect(plans).toMatch(/R\$\s?30,00 no plano mensal ou até R\$\s?80,00 no anual/)
     expect(plans).toContain('sem bônus nas renovações')
     const sem = renderToStaticMarkup(
       <EmbaixadorBonus token={'t'.repeat(20)} bonus={{ pixKey: 'a@b.com', items: [] }} />,
     )
-    expect(sem).toContain('você recebe um bônus, depois dos 7 dias de garantia')
+    expect(sem).toContain('você pode receber um bônus')
     expect(sem).not.toMatch(/R\$\s?\d/)
   })
 

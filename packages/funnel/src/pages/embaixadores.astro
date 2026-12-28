@@ -1,0 +1,163 @@
+---
+import EmbaixadorLayout from '../components/referrals/EmbaixadorLayout.astro'
+import { commercialEnabled } from '../server/commercial'
+import { getEnv } from '../lib/env'
+import { FAMILY_REFERRAL_BONUS } from '@sistemazero/core/referrals'
+export const prerender = false
+if (!commercialEnabled()) return Astro.redirect('/kids/embaixadores', 302)
+const conta = new URL('/conta#indicacoes', getEnv().COMMUNITY_URL).href
+const valor = (cents: number) =>
+  (cents / 100).toLocaleString('pt-BR', { style: 'currency', currency: 'BRL', minimumFractionDigits: 0 })
+const passos = [
+  [
+    'Escolha um curso',
+    'No Sistema Zero Família, abra Conta, entre em Indicações e ative seu painel. Escolha a formação que combina com a conversa que vocês tiveram.',
+  ],
+  [
+    'Envie seu link',
+    'Compartilhe a página do curso. Se a pessoa já decidiu comprar, envie o link de pagamento. Cada curso avulso dá seis meses de acesso.',
+  ],
+  [
+    'Acompanhe a indicação',
+    'A compra confirmada registra a indicação. Se a pessoa assinar depois, com o mesmo e-mail e dentro do prazo, você pode receber um bônus por Pix.',
+  ],
+]
+---
+
+<EmbaixadorLayout
+  title="Indique o Sistema Zero Família | Embaixadores"
+  description="Conheça os cursos para indicar a outras famílias e saiba quando uma indicação pode gerar um bônus."
+  canonical={new URL('/embaixadores', Astro.url).href}
+>
+  <section class="emb-sec">
+    <div class="emb-wrap apresentar">
+      <div class="emb-pilha">
+        <span class="emb-etiqueta">Embaixadores do Sistema Zero</span>
+        <h1 class="emb-h1">Uma conversa entre famílias pode virar uma boa indicação.</h1>
+        <p class="emb-lead">
+          Uma mãe conta que desligar o videogame virou uma briga. Um pai quer saber como acolher o filho
+          diante de uma mudança de planos. Quando você conhece um curso que pode ajudar, fica mais fácil dizer
+          por onde começar.
+        </p>
+        <a class="emb-btn" href={conta}>
+          Abrir Indicações no Família
+        </a>
+        <a href="#como" class="emb-link">
+          Entender como funciona
+        </a>
+      </div>
+      <img
+        src="/comercial/1586c068bab4c2ed.webp"
+        alt="Helena e Júlio em casa, diante do computador"
+        fetchpriority="high"
+      />
+    </div>
+  </section>
+  <section class="emb-sec emb-sec--branca" id="como">
+    <div class="emb-wrap emb-pilha">
+      <h2 class="emb-h2">Do primeiro convite à assinatura</h2>
+      <ol class="passos">
+        {passos.map(([titulo, texto], i) => (
+          <li class="emb-cartao">
+            <span class="emb-passo__numero">{i + 1}</span>
+            <h3 class="emb-h3">{titulo}</h3>
+            <p>{texto}</p>
+          </li>
+        ))}
+      </ol>
+      <p class="emb-ajuda">
+        Compartilhe apenas o link de indicação do curso. O endereço do painel é privado e dá acesso à sua
+        chave Pix.
+      </p>
+    </div>
+  </section>
+  <section class="emb-sec">
+    <div class="emb-wrap emb-pilha">
+      <h2 class="emb-h2">Que desafio essa família está vivendo?</h2>
+      <div class="dupla">
+        <article class="emb-cartao">
+          <img
+            loading="lazy"
+            src="/comercial/40a17f65ba556395.svg"
+            alt="Debinha joga no tablet e imagina como criar uma fase."
+          />
+          <h3 class="emb-h3">Transformando o Vilão em Aliado</h3>
+          <p>
+            Para quem quer combinar limites para os jogos e descobrir como transformar o interesse dos filhos
+            em uma oportunidade de aprender juntos.
+          </p>
+        </article>
+        <article class="emb-cartao">
+          <img loading="lazy" src="/comercial/eb50eae10652a681.svg" alt="Vivi e Helena acolhem Dedé." />
+          <h3 class="emb-h3">Como ajudar seu filho autista a lidar com frustrações e evitar crises</h3>
+          <p>
+            Para quem quer reconhecer sinais de sobrecarga e entender como ajudar antes, durante e depois de
+            uma crise.
+          </p>
+        </article>
+      </div>
+      <p class="emb-p">
+        Os adultos podem começar por um curso ou estudar com a assinatura do Família. Ela reúne os cursos, as
+        ferramentas de criação e a comunidade. O Kids também está incluído e pode entrar na rotina quando
+        fizer sentido.
+      </p>
+    </div>
+  </section>
+  <section class="emb-sec emb-sec--branca">
+    <div class="emb-wrap emb-pilha">
+      <h2 class="emb-h2">Quando a indicação gera um bônus?</h2>
+      <p class="emb-p">
+        A primeira assinatura elegível pode gerar até{' '}
+        <strong>{valor(FAMILY_REFERRAL_BONUS.monthly)} no mensal</strong> ou{' '}
+        <strong>{valor(FAMILY_REFERRAL_BONUS.annual)} no anual</strong>. O cálculo considera o valor pago pelo
+        plano base. A compra avulsa sozinha, a autoindicação e as renovações não geram bônus.
+      </p>
+      <p class="emb-p">
+        A primeira indicação válida tem prioridade. Confira o prazo e as condições no painel. Após a garantia
+        e a conferência, a equipe faz o pagamento por Pix. Campanhas podem ter regras próprias.
+      </p>
+      <a href={conta} class="emb-btn">
+        Entrar no Família e abrir meu painel
+      </a>
+      <p class="emb-ajuda">
+        Use a sua conta de adulto. Em Conta, procure Indicações. Se ainda não participa, escolha “Quero ser
+        embaixador(a)”.
+      </p>
+    </div>
+  </section>
+</EmbaixadorLayout>
+<style>
+  .apresentar,
+  .passos,
+  .dupla {
+    display: grid;
+    gap: clamp(16px, 3vw, 40px);
+    align-items: stretch;
+  }
+  .apresentar {
+    align-items: center;
+  }
+  .emb-pilha {
+    align-items: start;
+  }
+  .apresentar img,
+  .dupla img {
+    width: 100%;
+    height: auto;
+    object-fit: contain;
+    border-radius: 22px;
+  }
+  .dupla img {
+    aspect-ratio: 16/8;
+    background: var(--kof-amarelo-fundo);
+  }
+  @media (min-width: 800px) {
+    .apresentar,
+    .dupla {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    .passos {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+  }
+</style>

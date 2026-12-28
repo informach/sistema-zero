@@ -14,8 +14,7 @@ const IMG_KIDS = '/img/comunidade-dos-criadores'
 
 export const PAINEL_EMBAIXADOR = {
   seoTitle: 'Seu painel de embaixador | Sistema Zero',
-  description:
-    'Escolha o que mandar, um presente ou uma oferta, e compartilhe o seu link do Sistema Zero.',
+  description: 'Indique cursos do Sistema Zero Família e acompanhe seus bônus.',
   pular: 'Ir para o conteúdo',
   topo: {
     marcaAria: 'Sistema Zero, voltar ao topo',
@@ -29,20 +28,19 @@ export const PAINEL_EMBAIXADOR = {
   },
   aviso: {
     destaque: 'Guarde esta página só para você.',
-    texto:
-      ' Ela abre o seu painel e a sua chave Pix. Para presentear ou indicar, use os links que você gera aqui.',
+    texto: ' Ela abre o seu painel e a sua chave Pix. Compartilhe apenas os links dos cursos.',
   },
   cabeca: {
     etiqueta: 'Seu espaço de embaixador',
-    titulo: 'Olá, {{nome}}. Escolha o que mandar e copie o seu link.',
+    titulo: 'Olá, {{nome}}. Qual curso pode ajudar essa família?',
     /** Sem nome no cadastro: o título sem a saudação. */
-    tituloSemNome: 'Escolha o que mandar e copie o seu link.',
+    tituloSemNome: 'Qual curso pode ajudar essa família?',
     texto:
-      'Você pode dar um presente, sem custo para quem recebe, ou indicar um curso ou a assinatura. Quem entrar pelo seu link fica marcado como vindo de você.',
+      'Pense numa conversa que vocês já tiveram. Escolha o curso que tem a ver com ela e envie uma mensagem do seu jeito.',
   },
   numeros: {
     pessoas: {
-      titulo: 'Pessoas que entraram pelos seus links',
+      titulo: 'Pessoas indicadas',
       presentes: { um: '{{n}} ganhou um presente', varios: '{{n}} ganharam um presente' },
       compras: {
         um: '{{n}} comprou algo que você indicou',
@@ -56,12 +54,12 @@ export const PAINEL_EMBAIXADOR = {
       texto: 'Cada pessoa recebe o convite uma vez.',
     },
     bonus: {
-      titulo: 'Assinaturas que viraram bônus',
+      titulo: 'Bônus no extrato',
       antes: 'Os detalhes estão em ',
       link: 'Bônus',
       depois: '.',
     },
-    nota: 'O painel mostra quantas pessoas, sem nomes nem dados de quem entrou.',
+    nota: 'Contamos compras e resgates confirmados, sem expor os dados de outras famílias. Um clique sozinho não registra a indicação.',
   },
   passo1: {
     titulo: 'O que você quer mandar?',
@@ -85,9 +83,9 @@ export const PAINEL_EMBAIXADOR = {
       pagina: 'Página da oferta',
       pagamento: 'Direto para o pagamento',
       explica: {
-        pagina: 'Para quem ainda está conhecendo: a pessoa lê sobre a oferta antes de decidir.',
-        pagamento:
-          'Para quem já decidiu: o link abre o pagamento com a oferta escolhida, e a pessoa preenche os dados ali mesmo.',
+        pagina:
+          'Recomendado para o primeiro contato. A pessoa conhece as aulas e decide se o curso faz sentido para ela.',
+        pagamento: 'Para quem já decidiu comprar. O link abre o pagamento do curso avulso.',
       },
     },
     campo: 'Seu link para compartilhar',
@@ -97,11 +95,11 @@ export const PAINEL_EMBAIXADOR = {
     indisponivel:
       'O link desta escolha ainda não está disponível. Volte a esta página em breve: ele aparece aqui, junto com a mensagem pronta.',
     mensagemRotulo: 'Mensagem pronta para o WhatsApp',
-    mensagemAjuda: 'Ajuste o texto para a pessoa que você conhece.',
+    mensagemAjuda: 'Deixe a mensagem com a sua cara. Mantenha o link para registrar sua indicação.',
     whatsapp: 'Abrir meu WhatsApp com a mensagem',
     copiarMensagem: 'Copiar mensagem',
     mensagemCopiada: 'Mensagem copiada',
-    nota: 'A mensagem sai do seu WhatsApp. O Sistema Zero não envia mensagens em seu nome.',
+    nota: 'Você confere a mensagem e escolhe para quem enviar no WhatsApp.',
     manual: 'A cópia automática não funcionou. Selecione o texto abaixo e copie:',
     manualAria: 'Texto para copiar manualmente',
     /** O aviso do cartão de divulgação, por estilo da escolha. */
@@ -136,21 +134,19 @@ export const PAINEL_EMBAIXADOR = {
     semLink: 'O convite por e-mail abre junto com o link desta escolha.',
   },
   bonus: {
-    titulo: 'Um agradecimento quando alguém do seu link assina',
-    antes:
-      'Quando uma pessoa que entrou por um dos seus links, por presente ou por indicação, assina a Comunidade dos Criadores, Kids ou adulta, em até 45 dias, você recebe ',
+    titulo: 'Como funciona o seu bônus',
+    antes: 'Se a primeira assinatura do Sistema Zero for confirmada',
     semValor: 'um bônus',
-    depois:
-      ', depois dos 7 dias de garantia. A equipe paga por Pix. Ganhar o presente ou comprar um curso, sozinho, não gera bônus.',
+    depois: '. O valor é proporcional ao pagamento do plano base. Extras não entram no cálculo.',
     regras:
-      'Bônus único pela primeira assinatura, sem bônus nas renovações. Se a pessoa já tinha vindo por outro embaixador nesses 45 dias, o bônus é de quem veio primeiro. Campanhas seguem as condições delas.',
+      'Bônus único por indicação, sem bônus nas renovações. A primeira indicação válida tem prioridade. Campanhas e acordos anteriores seguem suas próprias condições. A equipe confere o pagamento após a garantia e faz o Pix separadamente.',
     item: 'Assinatura em {{data}}',
     estados: {
       pago: 'pago',
       pagoEm: 'pago em {{data}}',
       liberadoComChave: 'liberado, aguardando pagamento manual',
       liberadoSemChave: 'liberado, falta a sua chave Pix',
-      garantia: 'aguardando a garantia de 7 dias',
+      garantia: 'aguardando conferência',
     },
     vazio:
       'Ainda não há bônus registrados. Você já pode compartilhar os seus links e cadastrar a sua chave Pix.',
@@ -179,7 +175,7 @@ export const PAINEL_EMBAIXADOR = {
     naoEncontrado: {
       titulo: 'Esta página não está disponível',
       texto:
-        'Confira se o link do e-mail foi copiado por inteiro. Você também pode abrir o painel pela sua conta: no Sistema Zero Família, em Conta, na seção Embaixador.',
+        'Confira se o link do e-mail foi copiado por inteiro. Você também pode abrir o painel pela sua conta: no Sistema Zero Família, em Conta, na seção Indicações.',
     },
     foraDoAr: {
       titulo: 'Não conseguimos abrir o seu painel agora',
@@ -473,55 +469,54 @@ export function opcoesPadrao(links: Record<GiftAudience, string | null>): OpcaoD
 
 /** As dúvidas do painel (Canvas de 25/11/2026). */
 export const PAINEL_DUVIDAS = {
-  etiqueta: 'Para indicar com tranquilidade',
-  titulo: 'Sobre participar e compartilhar',
+  etiqueta: 'Dúvidas frequentes',
+  titulo: 'Antes de compartilhar',
   itens: [
     {
       pergunta: 'Qual link devo mandar?',
       paragrafos: [
-        'Pense na pessoa. Para quem ainda não conhece, um presente é o jeito mais leve de começar. Para quem já conhece e quer mais, indique o curso ou a assinatura. Cada link leva a uma página feita para quem vai usar.',
+        'Envie a página do curso para quem quer saber mais. O link de pagamento é para quem já decidiu comprar. O endereço deste painel é privado e permite alterar sua chave Pix.',
       ],
     },
     {
       pergunta: 'E se a pessoa comprar um curso pelo meu link?',
       paragrafos: [
-        'A compra fica registrada como vinda de você. Se depois ela assinar a Comunidade em até 45 dias, você recebe o bônus da assinatura.',
+        'A compra confirmada registra a indicação. Oriente a pessoa a usar o mesmo e-mail quando assinar. Comprar só o curso não gera bônus.',
       ],
     },
     {
       pergunta: 'Quem recebe precisa pagar alguma coisa?',
       paragrafos: [
-        'O presente é gratuito, sem cartão e sem assinatura automática. Na indicação, a pessoa paga o preço da oferta.',
+        'Os cursos são pagos. Cada compra avulsa dá seis meses de acesso ao curso escolhido, sem renovação automática. A assinatura inclui os cursos do Família e o Kids. A família pode começar pelos adultos e incluir os filhos quando quiser.',
       ],
     },
     {
       pergunta: 'Quando uma indicação gera bônus?',
       paragrafos: [
-        'Quando alguém que entrou por um dos seus links assina a Comunidade em até 45 dias, depois da garantia de 7 dias.',
+        'Quando a pessoa indicada faz a primeira assinatura elegível dentro do prazo, o bônus aparece em análise. A data do extrato indica a previsão de conferência. Depois da liberação, a equipe faz o pagamento pela chave Pix cadastrada.',
       ],
     },
     {
       pergunta: 'O que eu consigo acompanhar sobre quem convidei?',
       paragrafos: [
-        'Quantas pessoas entraram pelos seus links, quantos convites você mandou e os seus bônus, sem nomes nem dados de quem entrou.',
+        'Você vê as quantidades e o andamento dos seus bônus. Dados pessoais, atividades das crianças e valores pagos pelas famílias são privados.',
       ],
     },
     {
       pergunta: 'E se a pessoa já veio por outro link?',
       paragrafos: [
-        'Vale quem trouxe primeiro. Se ela entrou por outro embaixador nos últimos 45 dias, o bônus da assinatura é dele.',
+        'A primeira indicação válida dentro do prazo tem prioridade. Outro clique não troca a indicação. Você não recebe bônus por indicar a si mesmo.',
       ],
     },
     {
       pergunta: 'Posso criar ou alterar as minhas campanhas?',
       paragrafos: [
-        'As campanhas são criadas pela equipe do Sistema Zero. Aqui você consulta e prepara a divulgação.',
+        'A equipe do Sistema Zero configura as campanhas. Quando você participar de uma, confira o prazo, os links e as condições na seção Minhas campanhas.',
       ],
     },
   ],
 }
 
-/** As dúvidas do programa na página pública `/kids/embaixadores`. */
 export const EMBAIXADOR_DUVIDAS = {
   etiqueta: 'Para indicar com tranquilidade',
   titulo: 'Sobre participar e compartilhar',
