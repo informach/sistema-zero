@@ -27,20 +27,32 @@ export class DrizzleUsageTimeRepository implements UsageTimeRepository {
 
   async beat({ userId, accountId, now, action, tabId }: UsageBeatInput) {
     return this.db.transaction(async (tx) => {
-      // A linha do relógio nasce parada e é a trava: dois batimentos do mesmo perfil (duas abas)
-      // passam um de cada vez, e o segundo conta só o que o primeiro deixou.
-      await tx
-        .insert(usageTimeClocks)
-        .values({ userId, accountId, lastBeatAt: null, lastTabId: null, updatedAt: now })
-        .onConflictDoNothing()
-      const [clock] = await tx
-        .select({ lastBeatAt: usageTimeClocks.lastBeatAt, lastTabId: usageTimeClocks.lastTabId })
-        .from(usageTimeClocks)
-        .where(eq(usageTimeClocks.userId, userId))
-        .for('update')
-      const advance = advanceUsageClock(clock ?? null, now, action, tabId)
+      const day = saoPauloDayKey(now)
+      // No fluxo normal o relógio já existe. Trave a linha antes de calcular a
+      // parcela. Na primeira abertura, só quem criou a linha é dono do instante inicial.
+      const lockClock = () =>
+        tx
+          .select({ lastBeatAt: usageTimeClocks.lastBeatAt, lastTabId: usageTimeClocks.lastTabId })
+          .from(usageTimeClocks)
+          .where(eq(usageTimeClocks.userId, userId))
+          .for('update')
+      let [clock] = await lockClock()
+      if (!clock) {
+        const { next } = advanceUsageClock(null, now, action, tabId)
+        const [created] = await tx
+          .insert(usageTimeClocks)
+          .values({ userId, accountId, ...next, updatedAt: now })
+          .onConflictDoNothing()
+          .returning({ userId: usageTimeClocks.userId })
+        if (created) return readUsageSecondsOn(tx, userId, day)
+        // Outra aba ganhou a corrida. O INSERT esperou por ela e agora podemos ler seu cursor.
+        clock = (await lockClock())[0]
+        if (!clock) throw new Error('Não foi possível ler o relógio de uso.')
+      }
+      const advance = advanceUsageClock(clock, now, action, tabId)
+      let today: number | undefined
       for (const parcel of advance.parcels) {
-        await tx
+        const [total] = await tx
           .insert(usageTimeDays)
           .values({ userId, accountId, day: parcel.day, seconds: parcel.seconds, updatedAt: now })
           .onConflictDoUpdate({
@@ -50,17 +62,20 @@ export class DrizzleUsageTimeRepository implements UsageTimeRepository {
               updatedAt: now,
             },
           })
+          .returning({ seconds: usageTimeDays.seconds })
+        if (parcel.day === day) today = total?.seconds
       }
-      await tx
-        .update(usageTimeClocks)
-        .set({ ...advance.next, updatedAt: now })
-        .where(eq(usageTimeClocks.userId, userId))
-      const [today] = await tx
-        .select({ seconds: usageTimeDays.seconds })
-        .from(usageTimeDays)
-        .where(and(eq(usageTimeDays.userId, userId), eq(usageTimeDays.day, saoPauloDayKey(now))))
-        .limit(1)
-      return today?.seconds ?? 0
+      if (
+        advance.next.lastTabId !== clock.lastTabId ||
+        advance.next.lastBeatAt?.getTime() !== clock.lastBeatAt?.getTime()
+      ) {
+        await tx
+          .update(usageTimeClocks)
+          .set({ ...advance.next, updatedAt: now })
+          .where(eq(usageTimeClocks.userId, userId))
+      }
+      // Sem parcela hoje (inclusive na virada do dia), ainda precisamos do saldo de hoje.
+      return today ?? readUsageSecondsOn(tx, userId, day)
     })
   }
 

@@ -12,6 +12,7 @@ interface ReplayProps {
   vimeoId: string
   vimeoHash?: string | null
   watermark: string | null
+  onTempo?: (seconds: number) => void
   onControls(value: LessonVideoControls | null): void
 }
 
@@ -33,12 +34,15 @@ function ReplayAttempt({
   vimeoHash,
   watermark,
   onControls,
+  onTempo,
   onRetry,
 }: ReplayProps & { onRetry(): void }) {
   const [initial, setInitial] = useState<number | null>(null)
   const [error, setError] = useState<string | null>(null)
   const position = useRef<number | null>(null)
   const dirty = useRef(false)
+  const tempo = useRef(onTempo)
+  tempo.current = onTempo
   const flush = useCallback(
     (seconds?: number) => {
       if (seconds !== undefined) {
@@ -63,6 +67,7 @@ function ReplayAttempt({
       .then((value) => {
         if (controller.signal.aborted) return
         position.current = value.positionSeconds
+        tempo.current?.(value.positionSeconds)
         setInitial(value.positionSeconds)
         setError(null)
       })
@@ -98,6 +103,7 @@ function ReplayAttempt({
           initialPositionSeconds={initial}
           onControls={onControls}
           onProgress={(seconds) => {
+            onTempo?.(seconds)
             position.current = seconds
             dirty.current = true
           }}

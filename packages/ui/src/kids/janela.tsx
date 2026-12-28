@@ -10,6 +10,8 @@ export interface MioloDaJanelaProps {
   /** O nome do título, que dá nome à janela. */
   id: string
   titulo: ReactNode
+  /** A informação curta junto ao título, entre o símbolo e o Ouvir. */
+  subtitulo?: ReactNode
   frase?: ReactNode
   /** Zappy no movimento certo, ou a figura do assunto. O Zappy some do Arquiteto em diante. */
   figura?: ReactNode
@@ -29,6 +31,7 @@ export interface MioloDaJanelaProps {
 export function MioloDaJanela({
   id,
   titulo,
+  subtitulo,
   frase,
   figura,
   figuraEhZappy = true,
@@ -39,6 +42,11 @@ export function MioloDaJanela({
   acoes,
   children,
 }: MioloDaJanelaProps) {
+  const nome = (
+    <h2 id={id} className="kz-secao">
+      {titulo}
+    </h2>
+  )
   return (
     <div
       role={alerta ? 'alert' : undefined}
@@ -56,9 +64,14 @@ export function MioloDaJanela({
       ) : null}
       <div className="kz-janela__titulo">
         {simbolo}
-        <h2 id={id} className="kz-secao">
-          {titulo}
-        </h2>
+        {subtitulo ? (
+          <div className="kz-janela__cabecalho">
+            {nome}
+            <p className="kz-apoio">{subtitulo}</p>
+          </div>
+        ) : (
+          nome
+        )}
         {ouvir}
       </div>
       {frase ? <p className="kz-janela__frase">{frase}</p> : null}

@@ -159,7 +159,7 @@
       "capa": "https://pub-02366636d03f4612aae5881ac9c585d8.r2.dev/admin/staging/o-robo-explorador/9c017f45c9969bdf8c423f2765794d585cefa2fd96c56519351a7fc46a6ed788.jpg",
       "aulas": 1,
       "partes": 5,
-      "travaDeVideo": false
+      "travaDeVideo": true
     },
     {
       "slug": "cade-o-passaro",
@@ -171,7 +171,7 @@
       "capa": "https://pub-02366636d03f4612aae5881ac9c585d8.r2.dev/admin/staging/cade-o-passaro/d19ace0bcadb21657099dd404b1d9aada423443fcacccd9e14ce49847d1c0ee2.jpg",
       "aulas": 2,
       "partes": 6,
-      "travaDeVideo": false
+      "travaDeVideo": true
     },
     {
       "slug": "o-peixe-vai-e-volta",
@@ -183,7 +183,7 @@
       "capa": "https://pub-02366636d03f4612aae5881ac9c585d8.r2.dev/admin/staging/o-peixe-vai-e-volta/9bee68c6a5829ac88b594dfcc25d4c14323e3af188c98040a65533134729cf27.jpg",
       "aulas": 2,
       "partes": 6,
-      "travaDeVideo": false
+      "travaDeVideo": true
     },
     {
       "slug": "guarda-estrelas",
@@ -195,7 +195,7 @@
       "capa": "https://pub-02366636d03f4612aae5881ac9c585d8.r2.dev/admin/staging/guarda-estrelas/0fe37f740f0e8a5d5adcca469efbab10d55f3436550a5d97f3f2356dac244d87.jpg",
       "aulas": 2,
       "partes": 7,
-      "travaDeVideo": false
+      "travaDeVideo": true
     },
     {
       "slug": "decola-foguete",
@@ -207,7 +207,7 @@
       "capa": "https://pub-02366636d03f4612aae5881ac9c585d8.r2.dev/admin/staging/decola-foguete/41691583c716e163d196b8c6e2ec244121fa15e2d60b05daeaa873144cf9e828.jpg",
       "aulas": 2,
       "partes": 7,
-      "travaDeVideo": false
+      "travaDeVideo": true
     },
     {
       "slug": "o-resgate-do-sapo",
@@ -219,7 +219,7 @@
       "capa": "https://pub-02366636d03f4612aae5881ac9c585d8.r2.dev/admin/staging/o-resgate-do-sapo/d4009c2c676306144ee3ee135dbe03d9da54e1f85c3ecbc934984cda2e5ea468.jpg",
       "aulas": 2,
       "partes": 8,
-      "travaDeVideo": false
+      "travaDeVideo": true
     },
     {
       "slug": "o-foguete-na-mesa-3d",
@@ -231,7 +231,7 @@
       "capa": "https://pub-02366636d03f4612aae5881ac9c585d8.r2.dev/admin/staging/o-foguete-na-mesa-3d/9c197e5becb0abbd3a45af935fc58a40bacf68a8af9a6b304d1ab70e88d9532d.jpg",
       "aulas": 2,
       "partes": 6,
-      "travaDeVideo": false
+      "travaDeVideo": true
     },
     {
       "slug": "meu-jogo-de-explorador",
@@ -243,7 +243,7 @@
       "capa": "https://pub-02366636d03f4612aae5881ac9c585d8.r2.dev/admin/staging/meu-jogo-de-explorador/ffebe729274371c5cdbf455f67eab1576187fe9e771d2b6e9f962ad95723e418.jpg",
       "aulas": 2,
       "partes": 6,
-      "travaDeVideo": false
+      "travaDeVideo": true
     }
   ]
 }

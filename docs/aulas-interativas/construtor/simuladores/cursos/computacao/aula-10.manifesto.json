@@ -1,0 +1,235 @@
+{
+  "version": 5,
+  "courseSlug": "computacao-construtor",
+  "lessonSlug": "computacao-construtor-aula-10",
+  "title": "Investigação no mural",
+  "blocks": [
+    {
+      "key": "video-1",
+      "plannedVideo": "Título: Quem disse, quando e como sabe\n\nVerificar autoria, data e evidência antes de usar um aviso ou uma sugestão de inteligência artificial.\n\nVídeo ainda não gravado. Fala integral: computacao-construtor-a10-p01\n\nDemonstração dentro da plataforma. Hoje é dia 12. No Navegador, pesquise a ponte da reserva. Cite duas fontes de hoje que viram o local por conta própria. Procure pelo nome do lugar. Abra uma notícia, cite a fonte e volte pela seta. Uma cópia repete a mesma visita. Mostre o resultado antes de mudar a cena. Reserve a tentativa da criança para o Faça você."
+    },
+    {
+      "key": "video-2",
+      "plannedVideo": "Título: Todos são vacas?\n\nVerificar autoria, data e evidência antes de usar um aviso ou uma sugestão de inteligência artificial.\n\nVídeo ainda não gravado. Fala integral: computacao-construtor-a10-p02"
+    },
+    {
+      "key": "faca-voce",
+      "content": {
+        "kind": "interactive",
+        "title": "Faça você",
+        "instructions": "Faça cada missão na tela. Use a dica se precisar e confira o resultado.",
+        "hints": [],
+        "required": true,
+        "activity": {
+          "type": "faisca-game",
+          "momentos": [
+            {
+              "key": "como-no-video",
+              "title": "Uma notícia sobre a ponte",
+              "rever": "Procure pelo nome do lugar. Abra uma notícia, cite a fonte e volte pela seta. Uma cópia repete a mesma visita.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Hoje é dia 12. No Navegador, pesquise a ponte da reserva. Cite duas fontes de hoje que viram o local por conta própria.",
+                "hints": [
+                  "Procure pelo nome do lugar. Abra uma notícia, cite a fonte e volte pela seta. Uma cópia repete a mesma visita."
+                ],
+                "config": {
+                  "mechanic": "simulador",
+                  "version": 1,
+                  "band": "construtor",
+                  "title": "Uma notícia sobre a ponte",
+                  "goal": "Hoje é dia 12. No Navegador, pesquise a ponte da reserva. Cite duas fontes de hoje que viram o local por conta própria.",
+                  "help": "Procure pelo nome do lugar. Abra uma notícia, cite a fonte e volte pela seta. Uma cópia repete a mesma visita.",
+                  "apps": ["Navegador", "Arquivos"],
+                  "model": "pesquisa",
+                  "data": [],
+                  "labels": [],
+                  "files": [],
+                  "pages": [
+                    {
+                      "id": "blog",
+                      "title": "Ponte da reserva · Diário de viagem",
+                      "source": "viajante",
+                      "author": "Diário de viagem",
+                      "date": "Dia 7",
+                      "body": "Na minha visita a passagem estava aberta.",
+                      "tags": "parque trilha acesso passagem vistoria caminho mata pode passar noticia",
+                      "ad": false
+                    },
+                    {
+                      "id": "aviso",
+                      "title": "Ponte da reserva · Equipe da reserva",
+                      "source": "reserva",
+                      "author": "Equipe da reserva",
+                      "date": "Dia 12",
+                      "body": "Fizemos a inspeção de hoje. Passagem fechada.",
+                      "tags": "parque trilha acesso passagem vistoria caminho mata pode passar noticia",
+                      "ad": false
+                    },
+                    {
+                      "id": "copia",
+                      "title": "Ponte da reserva · Mural da vila",
+                      "source": "reserva",
+                      "author": "Mural da vila",
+                      "date": "Dia 12",
+                      "body": "Copiamos a nota da equipe da reserva. Passagem fechada.",
+                      "tags": "parque trilha acesso passagem vistoria caminho mata pode passar noticia",
+                      "ad": false
+                    },
+                    {
+                      "id": "loja",
+                      "title": "Ponte da reserva · Loja de botas",
+                      "source": "loja",
+                      "author": "Loja de botas",
+                      "date": "Dia 12",
+                      "body": "Vem caminhar! Compre hoje com desconto.",
+                      "tags": "parque trilha acesso passagem vistoria caminho mata pode passar noticia",
+                      "ad": true
+                    },
+                    {
+                      "id": "guarda",
+                      "title": "Ponte da reserva · Guarda ambiental",
+                      "source": "guarda",
+                      "author": "Guarda ambiental",
+                      "date": "Dia 12",
+                      "body": "Fomos até a entrada conferir. Encontramos a passagem fechada.",
+                      "tags": "parque trilha acesso passagem vistoria caminho mata pode passar noticia",
+                      "ad": false
+                    }
+                  ],
+                  "fields": [
+                    {
+                      "id": "fim",
+                      "label": "A passagem está…",
+                      "choices": ["aberta", "fechada"]
+                    }
+                  ],
+                  "id": "ct-0-10-1"
+                },
+                "solution": {
+                  "mechanic": "simulador",
+                  "rules": [
+                    {
+                      "key": "independentes",
+                      "accept": ["sim"],
+                      "hint": "Cite duas fontes diferentes. Quem viu o lugar com os próprios olhos?"
+                    },
+                    {
+                      "key": "citar",
+                      "accept": ["aviso,guarda"],
+                      "hint": "Veja a data. Um anúncio ou uma visita antiga não confirma a situação de hoje."
+                    },
+                    {
+                      "key": "campo:fim",
+                      "accept": ["fechada"],
+                      "hint": "Releia o que as equipes observaram hoje."
+                    }
+                  ],
+                  "example": [
+                    ["busca", "Ponte"],
+                    ["pagina", "aviso"],
+                    ["citar", "aviso"],
+                    ["pagina", "guarda"],
+                    ["citar", "guarda"],
+                    ["campo:fim", "fechada"]
+                  ],
+                  "explanation": "As duas equipes foram ao local hoje. A postagem copiada não é outra visita.",
+                  "id": "ct-0-10-1"
+                }
+              }
+            },
+            {
+              "key": "outro-caso",
+              "title": "Agora outro caso",
+              "rever": "Uma frase sobre todos cai com uma única exceção, como o cavalo no meio das vacas. Anote quando uma ideia veio do assistente e quem conferiu.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Confira o palpite e monte uma conclusão com a origem da ideia.",
+                "hints": [
+                  "Compare cada registro com o palpite da ferramenta.",
+                  "Conte o que foi observado e diga quem revisou."
+                ],
+                "config": {
+                  "mechanic": "aula_ct_computacao",
+                  "cena": "palpite",
+                  "historia": "A Debinha fotografou um pasto pela janela da van e pediu a um assistente de inteligência artificial que descrevesse a foto. A resposta foi: todos os animais da foto são vacas. Parece certo, mas é um palpite, e palpite se confere com o que a gente vê. Olha a foto: vacas pastando, vacas na sombra e, no canto, perto da cerca, um cavalo. Aponte o animal que derruba a frase do assistente. O cavalo! Repare: uma frase sobre todos cai com uma única exceção. Então, como você diria uma frase verdadeira sobre a foto? Pense na resposta. E mais um cuidado: no caderno da viagem, a Debinha anota que a primeira ideia veio do assistente e que a turma conferiu na foto. Agora é a sua vez: ache a informação confiável sobre a ponte e, depois, confira o palpite da ferramenta sobre as aves.",
+                  "titulo": "Todos são vacas?",
+                  "quadro": "Palpite da ferramenta • Todas as aves eram azuis.",
+                  "grupos": [
+                    {
+                      "nome": "Registro que contradiz",
+                      "opcoes": ["1 · Azul", "2 · Verde", "3 · Azul"]
+                    },
+                    {
+                      "nome": "Conclusão",
+                      "opcoes": ["Todas azuis", "Nenhuma azul", "Duas azuis e uma verde"]
+                    },
+                    {
+                      "nome": "Origem",
+                      "opcoes": ["Ferramenta e revisão da turma", "Só a ferramenta"]
+                    }
+                  ],
+                  "exemplo": [0, 0, 1]
+                },
+                "solution": {
+                  "mechanic": "aula_ct_computacao",
+                  "cena": "palpite",
+                  "planos": [[1, 2, 0]],
+                  "ajuste": "Esse registro combina com o palpite. Procure uma exceção.",
+                  "tente": "Você achou a exceção. Agora a conclusão: ela vale para as três aves? E a origem diz quem ajudou?",
+                  "explanation": "Você corrigiu a sugestão com evidência, contou as três aves e identificou a ajuda recebida."
+                }
+              }
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "sections": [
+    {
+      "key": "parte-1",
+      "title": "Quem disse, quando e como sabe",
+      "objective": "Verificar autoria, data e evidência antes de usar um aviso ou uma sugestão de inteligência artificial.",
+      "intent": "explanation",
+      "blockKeys": ["video-1"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-1"]
+      }
+    },
+    {
+      "key": "parte-2",
+      "title": "Todos são vacas?",
+      "objective": "Verificar autoria, data e evidência antes de usar um aviso ou uma sugestão de inteligência artificial.",
+      "intent": "explanation",
+      "blockKeys": ["video-2"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-2"]
+      }
+    },
+    {
+      "key": "faca-voce",
+      "title": "Faça você",
+      "objective": "Verificar autoria, data e evidência antes de usar um aviso ou uma sugestão de inteligência artificial.",
+      "intent": "application",
+      "blockKeys": ["faca-voce"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["faca-voce"]
+      }
+    }
+  ]
+}

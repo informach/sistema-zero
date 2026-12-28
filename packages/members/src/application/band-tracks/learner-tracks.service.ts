@@ -42,15 +42,27 @@ type TrackLearner =
   | { readonly kind: 'learner_profile'; readonly profileId: string }
   | { readonly kind: 'adult_account'; readonly accountId: string }
 
-/** A etapa biblioteca está feita quando todas as atividades dela (as visíveis) estão feitas. */
+import { nomeDoLaboratorio } from '@sistemazero/core/activity-library/activity-title'
+
+// Quando um mapa ganha laboratórios de prática, cada um tem as próprias estrelas.
+// Mantemos a contagem das paradas para não reabrir etapas nem alterar baús conquistados.
+function paradas<T extends { title: string }>(
+  items: readonly T[],
+  band: OpenableTrackItem['ageBand'],
+) {
+  if (band !== 'construtor' || !items.some((x) => nomeDoLaboratorio(x.title))) return items
+  const base = items.filter((x) => !nomeDoLaboratorio(x.title))
+  return base.length ? base : items
+}
 function libraryDone(item: OpenableTrackItem, activities: ReadonlySet<string>): boolean {
-  const list = item.library?.activities ?? []
+  const list = paradas(item.library?.activities ?? [], item.ageBand)
   return list.length > 0 && list.every((activity) => activities.has(activity.id))
 }
 
 function libraryView(
   library: NonNullable<OpenableTrackItem['library']>,
   activityDone: (activityId: string) => boolean,
+  band: OpenableTrackItem['ageBand'],
 ): LearnerTrackLibraryView {
   const activities = library.activities.map((activity) => ({
     id: activity.id,
@@ -58,11 +70,12 @@ function libraryView(
     revisionId: activity.revisionId,
     done: activityDone(activity.id),
   }))
+  const base = paradas(activities, band)
   return {
     libraryId: library.libraryId,
     activities,
-    done: activities.filter((activity) => activity.done).length,
-    total: activities.length,
+    done: base.filter((activity) => activity.done).length,
+    total: base.length,
   }
 }
 
@@ -367,7 +380,7 @@ export class LearnerTracksService {
         lessons: lessonsOf(item),
         activity: item.activity,
         ...(item.kind === 'library' && item.library
-          ? { library: libraryView(item.library, activityDone) }
+          ? { library: libraryView(item.library, activityDone, item.ageBand) }
           : {}),
       }
     }

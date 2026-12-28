@@ -1,0 +1,189 @@
+{
+  "version": 5,
+  "courseSlug": "computacao-construtor",
+  "lessonSlug": "computacao-construtor-aula-7",
+  "title": "Por dentro da estação",
+  "blocks": [
+    {
+      "key": "video-1",
+      "plannedVideo": "Título: A viagem da foto\n\nConectar dispositivos às funções e explicar como o sistema operacional organiza os pedidos de um programa.\n\nVídeo ainda não gravado. Fala integral: computacao-construtor-a07-p01"
+    },
+    {
+      "key": "video-2",
+      "plannedVideo": "Título: Quem leva o pedido\n\nConectar dispositivos às funções e explicar como o sistema operacional organiza os pedidos de um programa.\n\nVídeo ainda não gravado. Fala integral: computacao-construtor-a07-p02\n\nDemonstração dentro da plataforma. Em Ajustes, escolha a saída que permite à turma toda ouvir o canto da ave. Fones ficam perto dos ouvidos de uma pessoa. Procure uma saída para o ambiente. Mostre o resultado antes de mudar a cena. Reserve a tentativa da criança para o Faça você."
+    },
+    {
+      "key": "faca-voce",
+      "content": {
+        "kind": "interactive",
+        "title": "Faça você",
+        "instructions": "Faça cada missão na tela. Use a dica se precisar e confira o resultado.",
+        "hints": [],
+        "required": true,
+        "activity": {
+          "type": "faisca-game",
+          "momentos": [
+            {
+              "key": "como-no-video",
+              "title": "Como no vídeo",
+              "rever": "A informação entra por uma peça, o processador transforma, o armazenamento guarda e uma peça de saída mostra, como na viagem da foto da borboleta.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Monte o caminho do canto da ave: captar, processar, guardar e ouvir.",
+                "hints": [
+                  "Qual peça recebe o canto da ave?",
+                  "O arquivo fica guardado antes de ser ouvido."
+                ],
+                "config": {
+                  "mechanic": "aula_ct_computacao",
+                  "cena": "som",
+                  "historia": "O Dedé fotografou uma borboleta com o tablet da estação, e essa foto fez uma viagem por dentro do aparelho. Primeiro, a câmera captou a imagem: ela é uma peça de entrada, porque leva a informação para dentro. Depois, o processador, que trabalha como o cérebro do tablet, transformou a imagem em números. Em seguida, o armazenamento guardou a foto, para ela continuar lá mesmo com o tablet desligado. Por fim, a tela mostrou a borboleta: a tela é uma peça de saída. Com o dedo, aponte as quatro paradas na ordem da viagem. “Então a foto mora dentro da tela?” Boa pergunta, Zappy. Imagine que a tela do tablet quebrou. A foto da borboleta ainda pode estar guardada? Por quê? Pode, sim. A tela mostra a foto. A memória guarda o arquivo.",
+                  "titulo": "A viagem da foto",
+                  "quadro": "O canto da ave vai virar um arquivo para ouvir depois.",
+                  "grupos": [
+                    {
+                      "nome": "Captar",
+                      "opcoes": [
+                        "Tela",
+                        "Microfone",
+                        "Processador",
+                        "Armazenamento",
+                        "Alto-falante"
+                      ]
+                    },
+                    {
+                      "nome": "Processar",
+                      "opcoes": [
+                        "Tela",
+                        "Microfone",
+                        "Processador",
+                        "Armazenamento",
+                        "Alto-falante"
+                      ]
+                    },
+                    {
+                      "nome": "Guardar",
+                      "opcoes": [
+                        "Tela",
+                        "Microfone",
+                        "Processador",
+                        "Armazenamento",
+                        "Alto-falante"
+                      ]
+                    },
+                    {
+                      "nome": "Ouvir",
+                      "opcoes": [
+                        "Tela",
+                        "Microfone",
+                        "Processador",
+                        "Armazenamento",
+                        "Alto-falante"
+                      ]
+                    }
+                  ],
+                  "exemplo": [0, 3, 4, 2]
+                },
+                "solution": {
+                  "mechanic": "aula_ct_computacao",
+                  "cena": "som",
+                  "planos": [[1, 2, 3, 4]],
+                  "ajuste": "Comece na peça que recebe som do ambiente.",
+                  "tente": "O começo do caminho está certo. Compare a etapa marcada com a peça escolhida: ela faz esse trabalho?",
+                  "explanation": "A gravação entrou pelo microfone, foi processada, guardada e saiu pelo alto-falante."
+                }
+              }
+            },
+            {
+              "key": "outro-caso",
+              "title": "O som para a turma",
+              "rever": "Fones ficam perto dos ouvidos de uma pessoa. Procure uma saída para o ambiente.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Em Ajustes, escolha a saída que permite à turma toda ouvir o canto da ave.",
+                "hints": [
+                  "Fones ficam perto dos ouvidos de uma pessoa. Procure uma saída para o ambiente."
+                ],
+                "config": {
+                  "mechanic": "simulador",
+                  "version": 1,
+                  "band": "construtor",
+                  "title": "O som para a turma",
+                  "goal": "Em Ajustes, escolha a saída que permite à turma toda ouvir o canto da ave.",
+                  "help": "Fones ficam perto dos ouvidos de uma pessoa. Procure uma saída para o ambiente.",
+                  "apps": ["Ajustes", "Arquivos"],
+                  "model": "desktop",
+                  "data": [],
+                  "labels": [],
+                  "files": [],
+                  "pages": [],
+                  "fields": [],
+                  "id": "ct-0-7-2"
+                },
+                "solution": {
+                  "mechanic": "simulador",
+                  "rules": [
+                    {
+                      "key": "saida",
+                      "accept": ["Caixas"],
+                      "hint": "Escolha a saída para o grupo."
+                    }
+                  ],
+                  "example": [["saida", "Caixas"]],
+                  "explanation": "As caixas espalham o som pelo ambiente.",
+                  "id": "ct-0-7-2"
+                }
+              }
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "sections": [
+    {
+      "key": "parte-1",
+      "title": "A viagem da foto",
+      "objective": "Conectar dispositivos às funções e explicar como o sistema operacional organiza os pedidos de um programa.",
+      "intent": "explanation",
+      "blockKeys": ["video-1"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-1"]
+      }
+    },
+    {
+      "key": "parte-2",
+      "title": "Quem leva o pedido",
+      "objective": "Conectar dispositivos às funções e explicar como o sistema operacional organiza os pedidos de um programa.",
+      "intent": "explanation",
+      "blockKeys": ["video-2"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-2"]
+      }
+    },
+    {
+      "key": "faca-voce",
+      "title": "Faça você",
+      "objective": "Conectar dispositivos às funções e explicar como o sistema operacional organiza os pedidos de um programa.",
+      "intent": "application",
+      "blockKeys": ["faca-voce"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["faca-voce"]
+      }
+    }
+  ]
+}

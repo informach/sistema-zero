@@ -70,6 +70,7 @@ import {
   terminada,
 } from './dados'
 import { ComoUsarOMapa, FimDoMapa } from './janelas-do-mapa'
+import { EstacaoDoMapa } from './laboratorios'
 import type { MapaDesenhado, NivelDoMapa } from './mapas'
 import { rotuloDaBusca, TodasAsParadas } from './todas-as-paradas'
 import type { NivelAberto } from './vizinhas'
@@ -431,6 +432,7 @@ export function MapaDasBibliotecas({
               )
             }
           >
+            <EstacaoDoMapa />
             {celular ? null : daBarra}
             {adulto ? <ParaOAdulto registro={realizador} onClick={adulto} /> : null}
             <ZappyOuvirButton textos={[titulo, `${acao}: ${nomeDoConvite}`]} compacto />

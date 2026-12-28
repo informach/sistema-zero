@@ -43,7 +43,10 @@ test('o Explorador só envia depois de uma resposta, e vai a frase escolhida', (
   const send = mock((_texto: string) => {})
   abrir('explorador', { send })
   expect(screen.getByRole('dialog', { name: 'O que aconteceu?' })).toBeTruthy()
-  expect(screen.getByText('Você está na parte 2 de 3 da aula.')).toBeTruthy()
+  const parte = screen.getByText('Você está na parte 2 de 3 da aula.')
+  expect(parte.parentElement).toBe(
+    screen.getByRole('heading', { name: 'O que aconteceu?' }).parentElement,
+  )
   expect(botao('Pedir ajuda').disabled).toBe(true)
   fireEvent.click(botao('Meu jogo não faz o que eu quero'))
   fireEvent.click(botao('Pedir ajuda'))

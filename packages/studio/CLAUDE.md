@@ -1,5 +1,28 @@
 # @sistemazero/studio
 
+## MP-37: o cenário do Molda no Jogo 3D Avançado (28/12/2026)
+
+Recibo: `docs/qa/multiplayer/MP-37-MOLDA-20261228.md`. O que não pode regredir:
+
+- **O Avançado com cenário abre a partida pelo caminho do Jogo 3D.** `MOLDA_SCENE_ENGINES`
+  (`multiplayer/moldaScene.ts`) tem `game-3d` e `game-3d-advanced`: o compilador lê a colisão do
+  `loadScene` (`SZGameKit3D.loadScene("…")`, o primeiro texto da chamada) com o mesmo leitor
+  (`readMoldaSceneCollision`; no editor, o Worker) e põe os corpos `cenario-molda-<hash>-<n>`
+  depois das regras da criança. O mesmo cenário dá as MESMAS peças nos dois motores. Só o Mundo 3D
+  continua recusado ("por enquanto, só no Jogo 3D e no Jogo 3D Avançado").
+- **Duas variantes Multiplayer do runtime** (`game-3d-advanced/multiplayerRuntime.ts`,
+  `GAME_KIT_3D_MULTIPLAYER_VARIANTS`): a sem o cenário (a de antes) e a completa (`''`). A aba
+  Investigar continua fora. O documento da partida já levava o transporte das cenas para qualquer
+  motor (MP-36). A réplica do cenário não tem peça na ponte do Avançado (a forma vazia de
+  `game3dReplicaShapes`); quem desenha o cenário é o próprio jogo.
+- **O Pro continua sem o cenário:** a tabela das cópias usa
+  `gameKit3DMultiplayerRuntimeWithoutSceneFor` (`modes/pro/proEngineCopies.ts`), como o Jogo 3D.
+  Trocar de volta para `GAME_KIT_3D_PREVIEW_ENGINE.multiplayerRuntimeFor` qualificaria o runtime
+  completo no Pro, cujo executor não leva o módulo das cenas.
+- **Paridade:** `adapters/game3dAdvancedMoldaSceneParity.test.ts` mede o kernel contra o cenário que
+  o runtime REAL do Avançado instalou (`colisoes`, o mesmo do `fisica.apoio`/`fisica.resolve` dele),
+  com as sondas comuns (`adapters/__fixtures__/moldaSceneProbes.ts`). 1 cm, decidido antes.
+
 ## MP-36 e MP-38: o cenário do Molda e a ponte no kernel (28/12/2026)
 
 Recibo: `docs/qa/multiplayer/MP-36-38-MOLDA-KERNEL-20261228.md`. O que não pode regredir:
@@ -24,7 +47,8 @@ Recibo: `docs/qa/multiplayer/MP-36-38-MOLDA-KERNEL-20261228.md`. O que não pode
   variantes do runtime abrem a partida, `GAME_3D_MULTIPLAYER_VARIANTS`). Um `loadScene` só, com o
   nome fixo; o que não cabe é recusado com o quadro mais carregado e o que mudar no Molda. Mudou o
   caminho da colisão da cena, o kernel ou as peças: rode `adapters/moldaSceneParity.test.ts`
-  (1 cm, decidido antes). No Jogo 3D Avançado e no Mundo 3D o cenário continua recusado com o lugar.
+  (1 cm, decidido antes). No Mundo 3D o cenário continua recusado com o lugar (no Jogo 3D Avançado
+  ele entra desde a MP-37, acima).
 - **A ponte do Mundo 3D é malha** (`world-3d/multiplayerBridge.ts`): a faixa em 64 trechos e as
   meias-luas das pontas, com as alturas das pontas no chão da foto. Sobre a água ou não, ela entra
   no mapa (`map-ponte-…`); a recusa `MAP_BRIDGE_WATER` saiu. Diferença declarada: no motor o
@@ -80,8 +104,8 @@ Recibo: `docs/qa/multiplayer/PASSO3-MOLDA-AGUA-LOTE-D-20261225.md`. O que não p
   mais de 1,1 m abaixo dela; o campo da fogueira é público (decide um `transform`). A ponte sobre a
   água entra como malha desde a MP-38 (acima).
 - **O cenário do Molda é recusado na compilação** (`$.scene`, `isMoldaSceneRefusal`,
-  `LabProblem('scene')`) com o bloco, o lugar e o que trocar, no Jogo 3D Avançado e no Mundo 3D
-  (no Jogo 3D ele entra desde a MP-36, acima).
+  `LabProblem('scene')`) com o bloco, o lugar e o que trocar, no Mundo 3D (no Jogo 3D ele entra
+  desde a MP-36 e no Jogo 3D Avançado desde a MP-37, acima).
 
 ## Passo 3, lote C: a aventura do Jogo 2D Avançado na partida (25/12/2026)
 

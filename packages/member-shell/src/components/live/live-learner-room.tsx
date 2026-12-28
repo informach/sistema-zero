@@ -57,6 +57,7 @@ export function LiveLearnerRoom({
   joined,
   takeover,
   stale,
+  checkingAccess,
   busy,
   error,
   connectionError,
@@ -77,6 +78,7 @@ export function LiveLearnerRoom({
   joined: boolean
   takeover: boolean
   stale: boolean
+  checkingAccess?: boolean
   busy: boolean
   error: string | null
   connectionError: string | null
@@ -150,7 +152,7 @@ export function LiveLearnerRoom({
           room={room}
           teacherName={teacherName}
           naChamada={naChamada}
-          stale={stale}
+          stale={stale && !checkingAccess}
           outline={outline}
           currentSection={currentSection}
         />
@@ -189,6 +191,7 @@ export function LiveLearnerRoom({
             deviceId={deviceId}
             joined={joined}
             admitted={admitted}
+            checkingAccess={checkingAccess}
             stale={stale}
             busy={busy}
             ended={ended}
@@ -248,6 +251,7 @@ function LessonRoom({
   joined,
   admitted,
   stale,
+  checkingAccess,
   busy,
   ended,
   panel,
@@ -270,6 +274,7 @@ function LessonRoom({
   joined: boolean
   admitted: boolean
   stale: boolean
+  checkingAccess?: boolean
   busy: boolean
   ended: boolean
   panel: PainelDaSala
@@ -373,8 +378,8 @@ function LessonRoom({
       recordingState,
       onsite,
       supervised: room.supervision === 'present',
-      reconnecting: media.reconnecting,
-      stale: mode === 'call' && stale,
+      reconnecting: !checkingAccess && media.reconnecting,
+      stale: mode === 'call' && stale && !checkingAccess,
       sessionReady: media.sessionReady,
       remote: media.remote,
       localCamera: media.local.camera,
@@ -403,6 +408,7 @@ function LessonRoom({
       teacherName,
       recordingState,
       room.supervision,
+      checkingAccess,
       media.reconnecting,
       media.sessionReady,
       media.remote,

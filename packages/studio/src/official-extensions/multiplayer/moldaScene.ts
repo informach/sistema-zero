@@ -274,11 +274,13 @@ export interface MoldaSceneCall {
 /** O que trocar no lugar do cenário, nos motores 3D em que ele ainda não entra na partida. */
 const MOLDA_SCENE_SWAP: Readonly<Record<string, string>> = Object.freeze({
   'world-3d': 'o terreno do próprio Mundo 3D (os blocos de terreno, água e natureza)',
-  'game-3d-advanced': 'o chão e as plataformas do próprio Jogo 3D Avançado',
 })
 
-/** Os motores em que o cenário do Molda entra na partida, com a colisão no kernel. */
-const MOLDA_SCENE_ENGINES: ReadonlySet<string> = new Set(['game-3d'])
+/**
+ * Os motores em que o cenário do Molda entra na partida, com a colisão no kernel: o Jogo 3D (MP-36)
+ * e o Jogo 3D Avançado (MP-37), que abrem a cena pelo mesmo módulo das cenas.
+ */
+const MOLDA_SCENE_ENGINES: ReadonlySet<string> = new Set(['game-3d', 'game-3d-advanced'])
 
 /**
  * O cenário que a partida abre, entre as chamadas de cenário do código (`loadScene` e
@@ -297,7 +299,7 @@ export function moldaSceneOf(
     const call = scene[0]!
     const named = typeof call.value === 'string' ? ` "${call.value}"` : ''
     return {
-      refusal: `Este projeto usa o cenário do Molda${named} (bloco ${call.method} no trecho indicado), que ainda não entra na partida com quatro jogadores neste motor (por enquanto, só no Jogo 3D). Para jogar junto, troque o cenário por ${swap}. Seu projeto foi preservado.`,
+      refusal: `Este projeto usa o cenário do Molda${named} (bloco ${call.method} no trecho indicado), que ainda não entra na partida com quatro jogadores neste motor (por enquanto, só no Jogo 3D e no Jogo 3D Avançado). Para jogar junto, troque o cenário por ${swap}. Seu projeto foi preservado.`,
       location: call.location,
     }
   }

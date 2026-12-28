@@ -35,6 +35,7 @@ import { N3_CONFIGS, N3_LOGICA, N3_MECHANICS, N3_PLAYS, N3_SOLUTIONS } from './n
 import { perguntaConfig, perguntaLogica, perguntaPlay, perguntaSolution } from './pergunta'
 import { Q1_CONFIGS, Q1_LOGICA, Q1_MECHANICS, Q1_PLAYS, Q1_SOLUTIONS } from './q1'
 import { Q2_CONFIGS, Q2_LOGICA, Q2_MECHANICS, Q2_PLAYS, Q2_SOLUTIONS } from './q2'
+import { simConfig, simLogica, simPlay, simSolution } from './simulador'
 import { V1_CONFIGS, V1_LOGICA, V1_MECHANICS, V1_PLAYS, V1_SOLUTIONS } from './v1'
 import { V2_CONFIGS, V2_LOGICA, V2_MECHANICS, V2_PLAYS, V2_SOLUTIONS } from './v2'
 import { V3_CONFIGS, V3_LOGICA, V3_MECHANICS, V3_PLAYS, V3_SOLUTIONS } from './v3'
@@ -81,6 +82,7 @@ export const EXPLORADOR_MECHANICS = [
   'aula_vs_computacao',
   'aula_aq_computacao',
   'aula_iv_computacao',
+  'simulador',
   'aula_ct_computacao',
   'aula_financas',
   'aula_exp_financas',
@@ -137,6 +139,7 @@ export const EXPLORADOR_CONFIGS = [
   vsPcConfig,
   aqPcConfig,
   ivPcConfig,
+  simConfig,
   ctPcConfig,
   finConfig,
   expFinConfig,
@@ -191,6 +194,7 @@ export const EXPLORADOR_PLAYS = [
   vsPcPlay,
   aqPcPlay,
   ivPcPlay,
+  simPlay,
   ctPcPlay,
   finPlay,
   expFinPlay,
@@ -245,6 +249,7 @@ export const EXPLORADOR_SOLUTIONS = [
   vsPcSolution,
   aqPcSolution,
   ivPcSolution,
+  simSolution,
   ctPcSolution,
   finSolution,
   expFinSolution,
@@ -303,6 +308,7 @@ export const EXPLORADOR_LOGICA: Readonly<
   aula_vs_computacao: vsPcLogica,
   aula_aq_computacao: aqPcLogica,
   aula_iv_computacao: ivPcLogica,
+  simulador: simLogica,
   aula_ct_computacao: ctPcLogica,
   aula_financas: finLogica,
   aula_exp_financas: expFinLogica,

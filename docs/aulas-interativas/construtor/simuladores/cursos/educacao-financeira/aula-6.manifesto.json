@@ -1,0 +1,208 @@
+{
+  "version": 5,
+  "courseSlug": "educacao-financeira-construtor",
+  "lessonSlug": "educacao-financeira-construtor-aula-6",
+  "title": "Compromissos e preços",
+  "blocks": [
+    {
+      "key": "video-1",
+      "plannedVideo": "Título: Uma parcela faz parte de um compromisso\n\nSomar as parcelas de uma compra, comparar o total com o preço à vista e reconhecer que cada parcela precisa caber no orçamento de cada mês.\n\nVídeo ainda não gravado. Fala integral: olitef-construtor-fundamentos-a06-p01\n\nDemonstração dentro da plataforma. Na Planilha, registre as quatro parcelas e some a coluna. A mochila custa R$ 80 à vista. Compare os dois jeitos de pagar. Só as parcelas entram na soma. A compra à vista é uma alternativa. Mostre o resultado antes de mudar a cena. Reserve a tentativa da criança para o Faça você."
+    },
+    {
+      "key": "video-2",
+      "plannedVideo": "Título: O mesmo dinheiro compra a mesma coisa?\n\nReconhecer a perda de poder de compra quando os preços sobem e distinguir o preço de um produto da inflação, que acompanha muitos preços.\n\nVídeo ainda não gravado. Fala integral: olitef-construtor-fundamentos-a06-p02"
+    },
+    {
+      "key": "faca-voce",
+      "content": {
+        "kind": "interactive",
+        "title": "Faça você",
+        "instructions": "Faça cada missão na tela. Use a dica se precisar e confira o resultado.",
+        "hints": [],
+        "required": true,
+        "activity": {
+          "type": "faisca-game",
+          "momentos": [
+            {
+              "key": "como-no-video",
+              "title": "A mochila",
+              "rever": "Só as parcelas entram na soma. A compra à vista é uma alternativa.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Na Planilha, registre as quatro parcelas e some a coluna. A mochila custa R$ 80 à vista. Compare os dois jeitos de pagar.",
+                "hints": ["Só as parcelas entram na soma. A compra à vista é uma alternativa."],
+                "config": {
+                  "mechanic": "simulador",
+                  "version": 1,
+                  "band": "construtor",
+                  "title": "A mochila",
+                  "goal": "Na Planilha, registre as quatro parcelas e some a coluna. A mochila custa R$ 80 à vista. Compare os dois jeitos de pagar.",
+                  "help": "Só as parcelas entram na soma. A compra à vista é uma alternativa.",
+                  "apps": ["Planilha", "Calculadora"],
+                  "model": "tabela",
+                  "data": [25, 25, 25, 25],
+                  "labels": ["1ª parcela", "2ª parcela", "3ª parcela", "4ª parcela"],
+                  "files": [],
+                  "pages": [],
+                  "fields": [
+                    {
+                      "id": "fim",
+                      "label": "Qual o custo a mais ao parcelar?",
+                      "choices": ["R$ 100", "R$ 20", "R$ 80"]
+                    },
+                    {
+                      "id": "p1",
+                      "label": "Com esses dois preços, o que dá para afirmar?",
+                      "choices": ["Os juros são 5% ao mês", "O total parcelado custa R$ 20 a mais"]
+                    }
+                  ],
+                  "id": "ct-1-6-1"
+                },
+                "solution": {
+                  "mechanic": "simulador",
+                  "rules": [
+                    {
+                      "key": "cel:0",
+                      "accept": ["25"],
+                      "hint": "Confira a parcela 1."
+                    },
+                    {
+                      "key": "cel:1",
+                      "accept": ["25"],
+                      "hint": "Confira a parcela 2."
+                    },
+                    {
+                      "key": "cel:2",
+                      "accept": ["25"],
+                      "hint": "Confira a parcela 3."
+                    },
+                    {
+                      "key": "cel:3",
+                      "accept": ["25"],
+                      "hint": "Confira a parcela 4."
+                    },
+                    {
+                      "key": "grafico",
+                      "accept": ["1"],
+                      "hint": "Escolha Somar coluna."
+                    },
+                    {
+                      "key": "campo:fim",
+                      "accept": ["R$ 20"],
+                      "hint": "Compare o total das quatro parcelas com o preço à vista."
+                    },
+                    {
+                      "key": "campo:p1",
+                      "accept": ["O total parcelado custa R$ 20 a mais"],
+                      "hint": "A diferença em reais não informa sozinha a taxa mensal."
+                    }
+                  ],
+                  "example": [
+                    ["cel:0", "25"],
+                    ["cel:1", "25"],
+                    ["cel:2", "25"],
+                    ["cel:3", "25"],
+                    ["grafico", "1"],
+                    ["campo:fim", "R$ 20"],
+                    ["campo:p1", "O total parcelado custa R$ 20 a mais"]
+                  ],
+                  "explanation": "Quatro vezes 25 dá 100 reais. A diferença para 80 é de 20 reais.",
+                  "id": "ct-1-6-1"
+                }
+              }
+            },
+            {
+              "key": "outro-caso",
+              "title": "Agora outro caso",
+              "rever": "Com os mesmos vinte reais, Dedé passou a levar menos pacotes de figurinhas. Toque numa peça e depois no espaço.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Encaixe quanto faltou para a cesta em cada mês. Um valor sobra.",
+                "hints": [
+                  "Antes, o dinheiro cobria o preço exato.",
+                  "Pense nos outros preços que existem além dessa cesta."
+                ],
+                "config": {
+                  "mechanic": "aula_ct_financas",
+                  "cena": 12,
+                  "depois": "Uma única cesta prova que todos os preços subiram 10%?",
+                  "titulo": "A mesma cesta",
+                  "consulta": "A cesta passou de R$ 100 para R$ 110. A família separou R$ 100 nos dois meses.",
+                  "painel": {
+                    "tipo": "ligar",
+                    "alvos": ["Faltou antes", "Falta agora"],
+                    "itens": ["R$ 10", "R$ 0", "R$ 110"]
+                  },
+                  "respostas": [
+                    "Não, os preços variam de modos diferentes",
+                    "Sim, todos mudam juntos"
+                  ],
+                  "leituras": [
+                    "A cesta passou de R$ 100 para R$ 110. A família separou R$ 100 nos dois meses. Espaços. Faltou antes, Falta agora. Peças. R$ 10, R$ 0, R$ 110.",
+                    "Não, os preços variam de modos diferentes ou Sim, todos mudam juntos."
+                  ]
+                },
+                "solution": {
+                  "mechanic": "aula_ct_financas",
+                  "cena": 12,
+                  "inicio": [[1, 0]],
+                  "fim": 0,
+                  "ajuste": "O preço inteiro da cesta não é o valor que falta. Compare com o orçamento.",
+                  "tente": "Até na mesma cesta pode haver um preço que caiu.",
+                  "explanation": "A mesma quantia perdeu poder de compra para essa cesta. A inflação considera um conjunto de preços e cada item pode variar de um jeito."
+                }
+              }
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "sections": [
+    {
+      "key": "parte-1",
+      "title": "Uma parcela faz parte de um compromisso",
+      "objective": "Somar as parcelas de uma compra, comparar o total com o preço à vista e reconhecer que cada parcela precisa caber no orçamento de cada mês.",
+      "intent": "explanation",
+      "blockKeys": ["video-1"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-1"]
+      }
+    },
+    {
+      "key": "parte-2",
+      "title": "O mesmo dinheiro compra a mesma coisa?",
+      "objective": "Reconhecer a perda de poder de compra quando os preços sobem e distinguir o preço de um produto da inflação, que acompanha muitos preços.",
+      "intent": "explanation",
+      "blockKeys": ["video-2"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-2"]
+      }
+    },
+    {
+      "key": "faca-voce",
+      "title": "Faça você",
+      "objective": "Some compromissos e compare o poder de compra em dois momentos.",
+      "intent": "application",
+      "blockKeys": ["faca-voce"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["faca-voce"]
+      }
+    }
+  ],
+  "retireBlockKeys": ["ponte-1", "ponte-2"]
+}

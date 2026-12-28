@@ -198,7 +198,7 @@ export function AjudaDaAula({
       key="pedir"
       aEsquerda
       titulo={titulo}
-      frase={
+      subtitulo={
         faixa === 'explorador'
           ? `Você está na parte ${form.part} de ${form.parts} da aula.`
           : undefined

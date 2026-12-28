@@ -22,7 +22,7 @@ Duração estimada: 62 s (pela fala) · Elenco: Helena, Dedé criança · Cenár
 
 **Voz do Dedé:** “Ih, um ovo dessa caixa está quebrado!” A Helena grava o clipe inteiro, com esta frase; na montagem, a voz dele entra no lugar.
 
-**Termina em:** Helena aponta o total na tela e depois o ovo quebrado na caixa.
+**Termina em:** o primeiro pedido do Faça você em foco, sem resposta marcada.
 
 **Acervo usado:** `helena`, `dede-crianca`; cenário `mercado-da-cidade`; objetos `caixa-antigo`, `maquina-de-somar`, `caixa-com-leitor`, `codigo-de-barras`, `caixa-de-ovos`, `ovo-rachado`, `operadora-do-caixa`, `quadro-maquina-e-pessoa`.
 
@@ -40,10 +40,10 @@ Duração estimada: 68 s (pela fala) · Elenco: Helena, Debinha criança, Zappy 
 | 6 | “Diga uma vantagem do drone e um cuidado” | comparação | Dois cartões vazios lado a lado, um com um polegar para cima e outro com um escudo, pulsando. **Pausa de 5 s.** | Helena `escuta`, boca em repouso | tudo | pesar vantagem e cuidado |
 | 7 | “a sua opinião pode ter as duas coisas.” | médio da professora | Os dois cartões se encaixam num cartão maior, de opinião, ao lado da Helena. | Helena `apresentar` | drone | nomear a ideia |
 | 8 | “que título daria?” | médio da professora | Uma folha de jornal desenhada com o espaço da manchete vazio, pulsando, e a foto do drone embaixo. **Pausa de 4 s.** | Helena `escuta`, boca em repouso | tudo | expressar a opinião |
-| 9 | “Agora é a sua vez:” | médio da professora | Helena volta ao primeiro plano; ao fundo, uma caderneta de campo e uma câmera noturna presa numa árvore, paradas. | Helena `apresentar` | caderneta e câmera | passar a vez |
+| 9 | “Agora é a sua vez:” | médio e detalhe da tela | Helena apresenta o painel. Passe da reportagem ao editor Texto. Realce a área da nota e depois o campo do nome e o botão Salvar. Mostre os dois grupos de opções. | Helena `apresentar` | aplicativo | passar a vez |
 
 **Voz do Zappy:** “Então o drone só tem vantagem!” A Helena grava o clipe inteiro, com esta frase; na montagem, a voz dele entra no lugar.
 
-**Termina em:** a caderneta de campo e a câmera noturna presa na árvore; Helena em escuta.
+**Termina em:** o primeiro pedido do Faça você em foco, sem resposta marcada.
 
 **Acervo usado:** `helena`, `debinha-crianca`, `zappy`; cenário `mata-com-torre`; objetos `torre-de-vigia`, `brigadista`, `drone`, `tela-do-drone`, `casinha-com-quintal`, `cartoes-vantagem-e-cuidado`, `manchete-vazia`, `caderneta-de-campo`, `camera-noturna`.

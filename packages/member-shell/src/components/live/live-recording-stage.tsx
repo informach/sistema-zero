@@ -3,7 +3,7 @@
 import type { LiveRecordingChapter, LiveRecordingVimeo } from '@sistemazero/core/live'
 import { Button } from '@sistemazero/ui'
 import { PlayCircle } from 'lucide-react'
-import { useEffect, useRef } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { chapterSeconds } from '../../lib/live/sections'
 import { parseVimeo } from '../../lib/video-ids'
 import { usePecasDoKids } from '../kids'
@@ -53,6 +53,15 @@ export function LiveRecordingStage({
     if (seconds !== null) controls.current?.seek?.(seconds)
   }, [sectionId, seconds])
   const vimeo = published?.status === 'ready' ? parseVimeo(published.embedUrl ?? '') : null
+  // O capítulo que toca pode mudar sem o aluno trocar a seção do projeto.
+  const [trecho, destacar] = useState<string | null>(null)
+  function acompanhar(tempo: number) {
+    let atual: ParteDaGravacao | undefined
+    for (const parte of partes) {
+      if (parte.seconds <= tempo && (!atual || parte.seconds > atual.seconds)) atual = parte
+    }
+    destacar(atual?.id ?? null)
+  }
   const video = vimeo ? (
     <LiveVimeoReplay
       key={`${sessionId}:${occurrenceId}:${version}`}
@@ -61,6 +70,7 @@ export function LiveRecordingStage({
       vimeoId={vimeo.id}
       vimeoHash={vimeo.hash}
       watermark={player?.viewerWatermark ?? null}
+      onTempo={kids ? acompanhar : undefined}
       onControls={(value) => {
         controls.current = value
       }}
@@ -71,6 +81,7 @@ export function LiveRecordingStage({
       sessionId={sessionId}
       occurrenceId={occurrenceId}
       bare
+      onTempo={kids ? acompanhar : undefined}
       onControls={(value) => {
         controls.current = value
       }}
@@ -80,7 +91,7 @@ export function LiveRecordingStage({
     return (
       <GravacaoComPartes
         partes={partes}
-        atual={sectionId}
+        atual={trecho ?? sectionId}
         onAbrir={(segundos) => controls.current?.seek?.(segundos)}
       >
         {video}

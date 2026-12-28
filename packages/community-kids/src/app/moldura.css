@@ -746,7 +746,7 @@
       height: var(--fx-ouvir);
     }
     /* O rosto e o Ouvir dividem a linha do X. A pergunta usa toda a linha seguinte. */
-    .kz-ajuda .kz-janela__titulo > h2 {
+    .kz-ajuda .kz-janela__titulo > :is(h2, .kz-janela__cabecalho) {
       order: 1;
       flex: 1 0 100%;
     }
@@ -1002,6 +1002,84 @@
   .kz-abrindo-recado .kz-espera__titulo,
   .kz-mapa-pendente .kz-espera__titulo {
     flex-direction: column;
+  }
+}
+
+/* A região de avisos da voz continua montada e só ocupa espaço quando tem texto. */
+.kz-ajuda--aula [data-sz-voice-input]:has(> [role="status"]:empty) {
+  gap: 0;
+}
+.kz-ajuda--aula:has(.kz-ajuda__figuras) [data-sz-voice-input] .kz-botao:only-child {
+  width: 100%;
+}
+.kz-ajuda--aula:has(.kz-escolhas--linha) textarea[rows="1"] {
+  padding-block: 0.45em;
+}
+
+/* No Explorador, o número da parte acompanha a pergunta. */
+.kz-ajuda--aula .kz-janela__cabecalho {
+  min-width: 0;
+}
+.kz-ajuda--aula .kz-janela__cabecalho > p {
+  margin: 0;
+  color: var(--sz-ink-muted);
+}
+.kz-ajuda--aula:has([data-sz-gravando]) .kz-janela__cabecalho > p {
+  display: none;
+}
+@media (width >= 40rem) {
+  /* Campo e voz formam um grupo mais próximo que as seções da janela. */
+  .kz-ajuda--aula .kz-campo + [data-sz-voice-input] {
+    margin-block-start: calc(var(--fx-texto) * 0.6 - var(--fx-vao) * 0.75);
+  }
+  .kz-ajuda--aula textarea[rows="2"] {
+    min-height: 4.6em;
+    padding: 0.6em 0.9em;
+  }
+  .kz-ajuda--aula .kz-escolhas--linha {
+    gap: calc(var(--fx-vao) * 0.5);
+  }
+  .kz-ajuda--aula .kz-escolhas--linha .kz-escolha {
+    min-height: calc(var(--fx-toque) * 1.25);
+    padding: 0.5em 0.8em;
+    border-radius: calc(var(--fx-raio) + 4px);
+    font-size: var(--fx-texto);
+    line-height: 1.25;
+  }
+}
+/* As três figuras da Faísca têm espaço para o título e o Ouvir na mesma linha. */
+@media (width >= 57rem) and (height >= 42rem) {
+  .kz-ajuda--aula:has(.kz-ajuda__figuras):not(:has([data-sz-gravando])) {
+    padding: 2.75rem 3rem 2.625rem;
+    & .kz-janela__fechar {
+      inset: 1.375rem 1.375rem auto auto;
+    }
+    & .kz-janela__miolo {
+      gap: 1.5rem;
+    }
+    & .kz-janela__titulo {
+      gap: 1.375rem;
+    }
+    & .kz-ajuda__rosto {
+      width: 7.5rem;
+      height: 7.5rem;
+    }
+    & .kz-janela__titulo .kz-secao {
+      font-size: 2.25rem;
+    }
+    & .kz-ajuda__figuras .kz-escolha {
+      gap: 0.75rem;
+      padding: 1rem 0.75rem 1.125rem;
+      font-size: 1.3125rem;
+      line-height: 1.3;
+    }
+    & .kz-ajuda__figuras .kz-ladrilho {
+      --kz-lado: 6.75rem;
+      border-radius: 2rem;
+    }
+    & .kz-acoes {
+      justify-content: center;
+    }
   }
 }
 

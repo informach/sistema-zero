@@ -263,10 +263,42 @@ await runKidsComponentBrowser(
             }
             if (nome === 'AulaVideo') {
               const pequena = faixa === 'faisca'
+              const altoDaAula = page.locator('.kz-aula-alto')
+              const peDaAula = page.locator('.sz-lesson-nav-inner')
+              const [cabecalho, rodape, capa, icone] = await Promise.all([
+                altoDaAula.boundingBox(),
+                peDaAula.boundingBox(),
+                page.locator('.kz-aula-reproduzir').boundingBox(),
+                page.locator('.kz-aula-reproduzir__icone').boundingBox(),
+              ])
+              if (largura === 1440 || largura === 834 || largura === 390) {
+                const margem = largura === 1440 ? 60 : largura === 834 ? 28 : 16
+                const especial = pequena && largura === 1440
+                assert.equal(cabecalho.x, especial ? 170 : margem, 'margem do alto da aula')
+                assert.equal(rodape.x, especial ? 80 : margem, 'margem do pé da aula')
+                assert.equal(rodape.width, largura - 2 * rodape.x)
+                if (altura >= 640) {
+                  const lado =
+                    { faisca: 104, explorador: 84, construtor: 74, inventor: 70 }[faixa] ?? 62
+                  assert.equal(Math.round(icone.width), lado, 'tamanho do play da faixa')
+                  assert.equal(icone.width, icone.height)
+                  const centro = capa.y + capa.height * (pequena ? 0.5 : 0.44)
+                  assert.ok(Math.abs(icone.y + icone.height / 2 - centro) < 1, 'play sobre a capa')
+                }
+              }
+              if (largura === 390 && JOVENS.includes(faixa)) {
+                const lista = await altoDaAula.getByRole('button', { name: 'Aulas' }).boundingBox()
+                const ajuda = await altoDaAula
+                  .getByRole('link', { name: 'Como fazer' })
+                  .boundingBox()
+                assert.ok(lista.x + lista.width < ajuda.x, 'Aulas vem antes de Como fazer')
+              }
               if (pequena && largura === 1440) {
-                const alto = page.locator('.kz-aula-alto')
-                assert.equal((await alto.boundingBox()).width, 1100)
-                assert.equal((await alto.locator('.kz-progresso__trilho').boundingBox()).height, 24)
+                assert.equal(cabecalho.width, 1100)
+                assert.equal(
+                  (await altoDaAula.locator('.kz-progresso__trilho').boundingBox()).height,
+                  24,
+                )
               }
               for (const lado of ['left', 'right']) {
                 const alca = page.locator(`.kids-shell-row > [data-side="${lado}"]`)
@@ -290,6 +322,10 @@ await runKidsComponentBrowser(
               }
             }
             if (cena === 'antes') {
+              if (faixa === 'faisca' && largura === 1440 && altura === 900) {
+                const play = await page.locator('.kz-aula-reproduzir__icone').boundingBox()
+                assert.equal(Math.round(play.y), 286, 'posição da capa no cartão da Faísca')
+              }
               const trilho = page.locator('.kz-falta__trilho[role="progressbar"]')
               await trilho.waitFor()
               // A ação com palavra usa o fundo do quadrado, mas precisa caber no próprio botão.

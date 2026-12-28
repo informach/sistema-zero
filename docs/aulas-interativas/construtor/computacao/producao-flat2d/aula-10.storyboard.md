@@ -23,7 +23,7 @@ Duração estimada: 65 s (pela fala) · Elenco: Helena, Dedé criança · Cenár
 
 **Voz do Dedé:** “Vou avisar todo mundo agora mesmo!” A Helena grava o clipe inteiro, com esta frase; na montagem, a voz dele entra no lugar.
 
-**Termina em:** Helena acompanha as três mensagens de volta à mesma origem. A data do aviso continua à vista.
+**Termina em:** o primeiro pedido do Faça você em foco, sem resposta marcada.
 
 **Acervo usado:** `helena`, `dede-crianca`; cenário `sala-da-estacao`; objetos `tablet-da-estacao`, `balao-de-mensagem`, `tres-perguntas`, `print-antigo`, `mensagens-encaminhadas`, `aviso-da-guarda`, `fontes-lado-a-lado`.
 
@@ -42,8 +42,8 @@ Duração estimada: 66 s (pela fala) · Elenco: Helena, Debinha criança · Cen�
 | 7 | “uma frase sobre todos cai com uma única exceção.” | médio da professora | A fileira de vacas do palpite ao lado do cavalo, com um x entre os dois. | Helena `apresentar` | foto | nomear a ideia |
 | 8 | “como você diria uma frase verdadeira sobre a foto?” | conjunto | A foto ao lado de um balão vazio, pulsando. **Pausa de 5 s.** | Helena `escuta`, boca em repouso | tudo | reformular |
 | 9 | “a Debinha anota que a primeira ideia veio do assistente” | detalhe | No caderno da viagem, embaixo da foto, a etiqueta: ideia do assistente, conferida pela turma. | Debinha `apresentar` | foto | registrar a origem |
-| 10 | “Agora é a sua vez:” | médio da professora | Helena volta ao primeiro plano; ao fundo, o mural da estação com os avisos sobre a ponte e uma planilha de aves, parados. | Helena `apresentar` | mural | passar a vez |
+| 10 | “Agora é a sua vez:” | médio e detalhe da tela | Helena apresenta o painel. Mostre a busca e o botão Citar fonte dentro da notícia. Volte à lista e destaque a data e a autoria, sem marcar as fontes válidas. | Helena `apresentar` | aplicativo | passar a vez |
 
-**Termina em:** o mural da estação com os avisos da ponte e a planilha de aves ao fundo; Helena em escuta.
+**Termina em:** o primeiro pedido do Faça você em foco, sem resposta marcada.
 
 **Acervo usado:** `helena`, `debinha-crianca`; cenário `van-da-expedicao`; objetos `tablet-assistente`, `robozinho-de-palpites`, `balao-de-palpite`, `foto-do-pasto`, `balao-vazio`, `etiqueta-da-origem`, `caderno-de-viagem`, `mural-da-estacao`.

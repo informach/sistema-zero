@@ -24,7 +24,7 @@ Duração estimada: 63 s (pela fala) · Elenco: Helena, Dedé criança, Zappy ·
 
 **Voz do Zappy:** “Então a foto mora dentro da tela?” A Helena grava o clipe inteiro, com esta frase; na montagem, a voz dele entra no lugar.
 
-**Termina em:** Helena aponta a foto guardada no tablet. A tela apaga e o arquivo continua no lugar.
+**Termina em:** o primeiro pedido do Faça você em foco, sem resposta marcada.
 
 **Acervo usado:** `helena`, `dede-crianca`, `zappy`; cenário `jardim-da-estacao`; objetos `borboleta`, `tablet-da-estacao`, `tablet-por-dentro`, `camera`, `processador`, `armazenamento`, `tela-do-tablet`, `linha-pontilhada`.
 
@@ -44,10 +44,10 @@ Duração estimada: 66 s (pela fala) · Elenco: Helena, Debinha criança · Cen�
 | 8 | “adianta mudar a cor da borboleta? Faça o joinha.” | comparação | As duas impressoras e o cartaz na tela, tudo parado. **Pausa de 3 s.** | Helena `escuta`, boca em repouso | tudo | separar o conteúdo do destino |
 | 9 | “o que precisa mudar é o destino do pedido.” | superior | No diagrama, o trecho da linha do pedido entre o sistema operacional e as peças ganha um contorno; a impressora da sala pisca uma vez. | Helena `apresentar`, `joinha-baixo` | programa | nomear o destino |
 | 10 | “Pense num outro pedido do dia a dia” | médio da professora | O diagrama ao fundo com um espaço vazio pulsando na fila dos programas e outro na fila das peças. **Pausa de 5 s.** | Helena `escuta`, boca em repouso | tudo | transferir |
-| 11 | “Agora é a sua vez:” | médio da professora | Helena volta ao primeiro plano; ao fundo, uma ave cantando num galho e as peças do caminho do som soltas, sem ligação. | Helena `apresentar` | peças | passar a vez |
+| 11 | “Agora é a sua vez:” | médio e detalhe da tela | Helena apresenta o painel. Mostre a primeira etapa do caminho. Em seguida, aproxime o ícone Ajustes e abra as opções de saída de som. | Helena `apresentar` | aplicativo | passar a vez |
 
 **Voz da Debinha:** “Ué, cadê o meu cartaz?” A Helena grava o clipe inteiro, com esta frase; na montagem, a voz dela entra no lugar.
 
-**Termina em:** a ave no galho e as peças do caminho do som soltas, sem ligação; Helena em escuta.
+**Termina em:** o primeiro pedido do Faça você em foco, sem resposta marcada.
 
 **Acervo usado:** `helena`, `debinha-crianca`; cenário `sala-da-estacao`; objetos `computador-da-estacao`, `cartaz-da-borboleta`, `programa-de-desenho`, `camada-do-sistema`, `recepcao-da-estacao`, `impressora-da-sala`, `impressora-da-secretaria`, `ave-no-galho`, `pecas-do-som`.

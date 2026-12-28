@@ -64,6 +64,7 @@ async function montar(inicial: InteractiveBlock, opcoes: { kids?: boolean } = {}
     await act(async () => alvo.click())
   }
   return {
+    container,
     clicar,
     marcar,
     temCaixa: (trecho: string) =>
@@ -438,6 +439,67 @@ test('a caixa de dispensar pergunta só existe na cena que a oferece', async () 
     expect(b.temCaixa(SEM_PERGUNTA)).toBe(true)
     await b.clicar('Experiência em HTML')
     expect(b.temCaixa(SEM_PERGUNTA)).toBe(false)
+  } finally {
+    await b.fechar()
+  }
+})
+
+test('o catálogo permite testar e reiniciar sem alterar o manifesto aberto', async () => {
+  const b = await montar(EMPTY_LEARNING, { kids: true })
+  const button = (label: string) => {
+    const el = [...b.container.querySelectorAll('button')].find(
+      (e) => e.textContent?.trim() === label,
+    )
+    if (!el) throw Error(label)
+    return el
+  }
+  try {
+    await act(async () => button('Modelos de laboratório').click())
+    expect(b.texto).toContain('Copiar interação')
+    const area = b.container.querySelector<HTMLTextAreaElement>(
+      'textarea[aria-label="Interação do laboratório"]',
+    )
+    expect(JSON.parse(area!.value).config.mechanic).toBe('simulador')
+    await act(async () => button('Testar missão').click())
+    // Aguarde o mesmo chunk que a prévia carrega sob demanda.
+    await act(async () => {
+      await import('@sistemazero/member-shell/components/simulador')
+    })
+    const first = b.container.querySelector<HTMLButtonElement>('.sv-icons button')
+    expect(first).toBeTruthy()
+    await act(async () => first!.click())
+    expect(b.container.querySelector('.sv-window')).toBeTruthy()
+    await act(async () => button('Reiniciar prévia').click())
+    expect(b.container.querySelector('.sv-window')).toBeNull()
+    expect(b.value).toEqual(EMPTY_LEARNING)
+  } finally {
+    await b.fechar()
+  }
+})
+test('uma missão incompleta informa o erro sem derrubar o restante do editor', async () => {
+  // Simula o documento ainda em edição, antes de validar o manifesto para publicar.
+  const atividade = JSON.parse(
+    JSON.stringify({
+      type: 'faisca-game',
+      momentos: [
+        {
+          key: 'bancada',
+          title: 'Minha bancada',
+          rever: 'Confira novamente.',
+          interaction: {
+            config: { mechanic: 'simulador' },
+            prompt: 'Abra a pasta.',
+            solution: null,
+          },
+        },
+      ],
+    }),
+  )
+  const b = await montar({ ...EMPTY_LEARNING, activity: atividade }, { kids: true })
+  try {
+    expect(b.texto).toContain('Minha bancada')
+    expect(b.texto).toContain('Revise os dados e a solução desta missão.')
+    expect(b.texto).not.toContain('Testar missão')
   } finally {
     await b.fechar()
   }

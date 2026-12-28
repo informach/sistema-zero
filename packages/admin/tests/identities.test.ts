@@ -1,4 +1,4 @@
-import { beforeEach, describe, expect, mock, test } from 'bun:test'
+import { afterAll, beforeEach, describe, expect, mock, test } from 'bun:test'
 
 mock.module('server-only', () => ({}))
 
@@ -9,7 +9,13 @@ let profileBatchCalls: string[][] = []
 let accountProfileCalls: string[] = []
 let profileAccounts = new Map<string, string>()
 
+const originalUsers = { ...(await import('../src/server/users')) }
+afterAll(() => {
+  mock.module('@/server/users', () => originalUsers)
+})
+
 mock.module('@/server/users', () => ({
+  ...originalUsers,
   batchGetUsers: async (ids: string[]) => {
     userBatchCalls.push(ids)
     if (failUsers) throw new Error('auth users unavailable')

@@ -1,0 +1,1031 @@
+{
+  "schemaVersion": 1,
+  "kind": "library",
+  "sourceNamespace": "informach.educacao-financeira",
+  "key": "educacao-financeira-construtor-basico",
+  "contentVersion": 2,
+  "library": {
+    "slug": "educacao-financeira-construtor-basico",
+    "title": "Educação financeira · Construtor · Básico",
+    "description": "Autoria Sistema Zero. Preparação e retomadas com dificuldade relativa à faixa. Importação cria rascunhos; publicação é uma etapa distinta.",
+    "curriculumFramework": null,
+    "learner": {
+      "title": "A Barraca da Turma",
+      "invitation": "Monte o caixa, escolha o pacote e faça o dinheiro chegar até a meta.",
+      "label": "Educação financeira · 1 de 3"
+    }
+  },
+  "activities": [
+    {
+      "sourceNamespace": "informach.educacao-financeira",
+      "key": "ct.lab.2.0.0",
+      "contentVersion": 3,
+      "content": {
+        "title": "Laboratório · Compras na feira",
+        "description": "No Mercado, compare os dois carrinhos com uma caixa. Deixe aberto o carrinho A. Confira o frete e o desconto antes de decidir.",
+        "objectives": [
+          {
+            "key": "jogar",
+            "observableResult": "Completar as três experiências de Compras na feira.",
+            "criterionKeys": ["rodada-1", "rodada-2", "rodada-3"]
+          }
+        ],
+        "criteria": [
+          {
+            "key": "rodada-1",
+            "statement": "Resolver a rodada 1.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "rodada-2",
+            "statement": "Resolver a rodada 2.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "rodada-3",
+            "statement": "Resolver a rodada 3.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          }
+        ],
+        "skillsPracticed": ["raciocinar", "testar"],
+        "curricularReferences": [
+          {
+            "framework": "BNCC",
+            "code": "EF04MA25",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          }
+        ],
+        "startingInstructions": "Abra o aplicativo indicado em cada missão. Confira antes de seguir.",
+        "playtestProcedure": [],
+        "homeGuide": null,
+        "professionalGuide": null,
+        "homeGuidance": ["Use os controles da tela e compare o resultado com o pedido."],
+        "professionalGuidance": [
+          "A entrega entra no total. Se houver desconto confirmado, retire esse valor uma vez.",
+          "A entrega entra no total. Se houver desconto confirmado, retire esse valor uma vez.",
+          "Digite só o valor da compra. Se pagar outro valor, use Desfazer."
+        ],
+        "variants": [
+          {
+            "key": "jogar",
+            "title": "Brincar e pensar",
+            "modality": "interactive",
+            "interactionPolicy": {
+              "mode": "mastery"
+            },
+            "audience": "home",
+            "devices": ["desktop", "tablet", "phone"],
+            "format": "solve",
+            "authorialContribution": "Testar ideias no jogo, conferir e tentar de novo.",
+            "requiredChanges": [],
+            "baseline": null,
+            "solution": null,
+            "estimatedMinutes": 8,
+            "prerequisites": [],
+            "supports": ["Dica e controle para desfazer."],
+            "alternatives": ["Rever a pergunta e usar as pistas do jogo antes de tentar de novo."],
+            "steps": [
+              {
+                "key": "rodada-1",
+                "title": "A entrega também custa",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "kind": "faisca_game",
+                    "prompt": "No Mercado, compare os dois carrinhos com uma caixa. Deixe aberto o carrinho A. Confira o frete e o desconto antes de decidir.",
+                    "hints": [
+                      "A entrega entra no total. Se houver desconto confirmado, retire esse valor uma vez."
+                    ],
+                    "config": {
+                      "mechanic": "simulador",
+                      "version": 1,
+                      "band": "construtor",
+                      "title": "A entrega também custa",
+                      "goal": "No Mercado, compare os dois carrinhos com uma caixa. Deixe aberto o carrinho A. Confira o frete e o desconto antes de decidir.",
+                      "help": "A entrega entra no total. Se houver desconto confirmado, retire esse valor uma vez.",
+                      "apps": ["Mercado", "Calculadora"],
+                      "model": "loja",
+                      "data": [10, 4, 13, 0, 0],
+                      "labels": [],
+                      "files": [],
+                      "pages": [],
+                      "fields": [
+                        {
+                          "id": "fim",
+                          "label": "Onde sai mais barato?",
+                          "choices": ["A", "B", "Empate"]
+                        }
+                      ],
+                      "id": "lab-2-0-0-0"
+                    },
+                    "solution": {
+                      "mechanic": "simulador",
+                      "rules": [
+                        {
+                          "key": "comparou:1",
+                          "accept": ["sim"],
+                          "hint": "Confira também a entrega no carrinho B com uma caixa."
+                        },
+                        {
+                          "key": "comparou:0",
+                          "accept": ["sim"],
+                          "hint": "Confira a entrega no carrinho A com uma caixa."
+                        },
+                        {
+                          "key": "caixas",
+                          "accept": ["1"],
+                          "hint": "Volte a uma caixa."
+                        },
+                        {
+                          "key": "produto",
+                          "accept": ["0"],
+                          "hint": "Abra o carrinho A para conferir o valor pago."
+                        },
+                        {
+                          "key": "campo:fim",
+                          "accept": ["B"],
+                          "hint": "Compare os totais com a mesma quantidade."
+                        }
+                      ],
+                      "example": [["produto", "1"], ["produto", "0"], ["campo:fim", "B"]],
+                      "explanation": "A custa R$ 14 com a entrega. B custa R$ 13.",
+                      "id": "lab-2-0-0-0"
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "ma-tempo-dinheiro",
+                  "problemFamilyKey": "ct:lab:2-0",
+                  "purpose": "independent-practice",
+                  "domain": "common",
+                  "sourceItemId": "ct.lab.2.0.0:1"
+                },
+                "criterionKeys": ["rodada-1"],
+                "assets": []
+              },
+              {
+                "key": "rodada-2",
+                "title": "A entrega também custa",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "kind": "faisca_game",
+                    "prompt": "No Mercado, compare os dois carrinhos com uma caixa. Deixe aberto o carrinho A. Confira o frete e o desconto antes de decidir.",
+                    "hints": [
+                      "A entrega entra no total. Se houver desconto confirmado, retire esse valor uma vez."
+                    ],
+                    "config": {
+                      "mechanic": "simulador",
+                      "version": 1,
+                      "band": "construtor",
+                      "title": "A entrega também custa",
+                      "goal": "No Mercado, compare os dois carrinhos com uma caixa. Deixe aberto o carrinho A. Confira o frete e o desconto antes de decidir.",
+                      "help": "A entrega entra no total. Se houver desconto confirmado, retire esse valor uma vez.",
+                      "apps": ["Mercado", "Calculadora"],
+                      "model": "loja",
+                      "data": [23, 5, 31, 0, 0],
+                      "labels": [],
+                      "files": [],
+                      "pages": [],
+                      "fields": [
+                        {
+                          "id": "fim",
+                          "label": "Onde sai mais barato?",
+                          "choices": ["A", "B", "Empate"]
+                        }
+                      ],
+                      "id": "lab-2-0-0-1"
+                    },
+                    "solution": {
+                      "mechanic": "simulador",
+                      "rules": [
+                        {
+                          "key": "comparou:1",
+                          "accept": ["sim"],
+                          "hint": "Confira também a entrega no carrinho B com uma caixa."
+                        },
+                        {
+                          "key": "comparou:0",
+                          "accept": ["sim"],
+                          "hint": "Confira a entrega no carrinho A com uma caixa."
+                        },
+                        {
+                          "key": "caixas",
+                          "accept": ["1"],
+                          "hint": "Volte a uma caixa."
+                        },
+                        {
+                          "key": "produto",
+                          "accept": ["0"],
+                          "hint": "Abra o carrinho A para conferir o valor pago."
+                        },
+                        {
+                          "key": "campo:fim",
+                          "accept": ["A"],
+                          "hint": "Compare os totais com a mesma quantidade."
+                        }
+                      ],
+                      "example": [["produto", "1"], ["produto", "0"], ["campo:fim", "A"]],
+                      "explanation": "A custa R$ 28 com a entrega. B custa R$ 31.",
+                      "id": "lab-2-0-0-1"
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "ma-tempo-dinheiro",
+                  "problemFamilyKey": "ct:lab:2-0",
+                  "purpose": "independent-practice",
+                  "domain": "common",
+                  "sourceItemId": "ct.lab.2.0.0:2"
+                },
+                "criterionKeys": ["rodada-2"],
+                "assets": []
+              },
+              {
+                "key": "rodada-3",
+                "title": "No caixa da feira",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "kind": "faisca_game",
+                    "prompt": "No Banco, simule um Pix de R$ 19 para a feira. Confira o saldo após o pagamento.",
+                    "hints": ["Digite só o valor da compra. Se pagar outro valor, use Desfazer."],
+                    "config": {
+                      "mechanic": "simulador",
+                      "version": 1,
+                      "band": "construtor",
+                      "title": "No caixa da feira",
+                      "goal": "No Banco, simule um Pix de R$ 19 para a feira. Confira o saldo após o pagamento.",
+                      "help": "Digite só o valor da compra. Se pagar outro valor, use Desfazer.",
+                      "apps": ["Banco", "Calculadora"],
+                      "model": "banco",
+                      "data": [60],
+                      "labels": [],
+                      "files": [],
+                      "pages": [],
+                      "fields": [
+                        {
+                          "id": "fim",
+                          "label": "Quanto sobrou?",
+                          "choices": ["19", "60", "41"]
+                        }
+                      ],
+                      "id": "lab-2-0-0-2"
+                    },
+                    "solution": {
+                      "mechanic": "simulador",
+                      "rules": [
+                        {
+                          "key": "pix",
+                          "accept": ["19"],
+                          "hint": "Confira o valor antes de confirmar. Use Desfazer se precisar."
+                        },
+                        {
+                          "key": "campo:fim",
+                          "accept": ["41"],
+                          "hint": "Subtraia do saldo inicial só o que saiu."
+                        }
+                      ],
+                      "example": [["pago", "19"], ["pix", "19"], ["campo:fim", "41"]],
+                      "explanation": "O pagamento saiu do saldo uma vez.",
+                      "id": "lab-2-0-0-2"
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "ma-tempo-dinheiro",
+                  "problemFamilyKey": "ct:lab:2-0",
+                  "purpose": "independent-practice",
+                  "domain": "common",
+                  "sourceItemId": "ct.lab.2.0.0:3"
+                },
+                "criterionKeys": ["rodada-3"],
+                "assets": []
+              }
+            ]
+          }
+        ],
+        "record": {
+          "levels": {
+            "from": 4,
+            "to": 5
+          },
+          "suggestedAges": {
+            "from": 9,
+            "to": 10
+          },
+          "primaryArea": "ma-tempo-dinheiro",
+          "secondaryAreas": [],
+          "ageBand": "construtor",
+          "pedagogicalClassifications": [
+            {
+              "ageBand": "construtor",
+              "topic": "Compras na feira",
+              "difficulty": {
+                "from": "basic",
+                "to": "basic"
+              },
+              "status": "reviewed",
+              "rationale": "Três aplicações na tela, com conferência de cada tentativa.",
+              "objective": "Completar as três experiências de Compras na feira.",
+              "prerequisites": ["Usar os ícones da área de trabalho."],
+              "supports": ["Dicas na tela e opção de desfazer."],
+              "rubricVersion": 1
+            }
+          ],
+          "learningArea": "matematica"
+        },
+        "learning": {
+          "sourceNamespace": "informach.educacao-financeira",
+          "sourceKey": "ct.lab.2.0.0",
+          "skillKeys": ["ma-tempo-dinheiro"],
+          "prerequisiteKeys": [],
+          "trackKeys": [],
+          "stage": "practice",
+          "gradeRange": {
+            "from": 4,
+            "to": 5
+          }
+        }
+      }
+    },
+    {
+      "sourceNamespace": "informach.educacao-financeira",
+      "key": "ct.lab.2.0.1",
+      "contentVersion": 3,
+      "content": {
+        "title": "Laboratório · A meta da equipe",
+        "description": "Abra Banco. Avance 3 semanas e veja o que acontece com o saldo.",
+        "objectives": [
+          {
+            "key": "jogar",
+            "observableResult": "Completar as três experiências de A meta da equipe.",
+            "criterionKeys": ["rodada-1", "rodada-2", "rodada-3"]
+          }
+        ],
+        "criteria": [
+          {
+            "key": "rodada-1",
+            "statement": "Resolver a rodada 1.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "rodada-2",
+            "statement": "Resolver a rodada 2.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "rodada-3",
+            "statement": "Resolver a rodada 3.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          }
+        ],
+        "skillsPracticed": ["raciocinar", "testar"],
+        "curricularReferences": [
+          {
+            "framework": "BNCC",
+            "code": "EF05MA06",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          }
+        ],
+        "startingInstructions": "Abra o aplicativo indicado em cada missão. Confira antes de seguir.",
+        "playtestProcedure": [],
+        "homeGuide": null,
+        "professionalGuide": null,
+        "homeGuidance": ["Use os controles da tela e compare o resultado com o pedido."],
+        "professionalGuidance": [
+          "Use + uma vez por período. Olhe de onde parte cada aumento.",
+          "Digite só o valor da compra. Se pagar outro valor, use Desfazer.",
+          "Use + uma vez por período. Olhe de onde parte cada aumento."
+        ],
+        "variants": [
+          {
+            "key": "jogar",
+            "title": "Brincar e pensar",
+            "modality": "interactive",
+            "interactionPolicy": {
+              "mode": "mastery"
+            },
+            "audience": "home",
+            "devices": ["desktop", "tablet", "phone"],
+            "format": "solve",
+            "authorialContribution": "Testar ideias no jogo, conferir e tentar de novo.",
+            "requiredChanges": [],
+            "baseline": null,
+            "solution": null,
+            "estimatedMinutes": 8,
+            "prerequisites": [],
+            "supports": ["Dica e controle para desfazer."],
+            "alternatives": ["Rever a pergunta e usar as pistas do jogo antes de tentar de novo."],
+            "steps": [
+              {
+                "key": "rodada-1",
+                "title": "O tempo passa",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "kind": "faisca_game",
+                    "prompt": "Abra Banco. Avance 3 semanas e veja o que acontece com o saldo.",
+                    "hints": ["Use + uma vez por período. Olhe de onde parte cada aumento."],
+                    "config": {
+                      "mechanic": "simulador",
+                      "version": 1,
+                      "band": "construtor",
+                      "title": "O tempo passa",
+                      "goal": "Abra Banco. Avance 3 semanas e veja o que acontece com o saldo.",
+                      "help": "Use + uma vez por período. Olhe de onde parte cada aumento.",
+                      "apps": ["Banco", "Calculadora"],
+                      "model": "orcamento",
+                      "data": [25, 5],
+                      "labels": [],
+                      "files": [],
+                      "pages": [],
+                      "fields": [
+                        {
+                          "id": "fim",
+                          "label": "Quanto ficou guardado?",
+                          "choices": ["R$ 25", "R$ 40", "R$ 30"]
+                        }
+                      ],
+                      "id": "lab-2-0-1-0"
+                    },
+                    "solution": {
+                      "mechanic": "simulador",
+                      "rules": [
+                        {
+                          "key": "periodos",
+                          "accept": ["3"],
+                          "hint": "Confira a quantidade de semanas."
+                        },
+                        {
+                          "key": "campo:fim",
+                          "accept": ["R$ 40"],
+                          "hint": "Veja a barra do saldo depois de avançar."
+                        }
+                      ],
+                      "example": [["periodos", "3"], ["campo:fim", "R$ 40"]],
+                      "explanation": "O saldo inclui o que já havia e cada novo depósito.",
+                      "id": "lab-2-0-1-0"
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "ma-tempo-dinheiro",
+                  "problemFamilyKey": "ct:lab:2-1",
+                  "purpose": "independent-practice",
+                  "domain": "common",
+                  "sourceItemId": "ct.lab.2.0.1:1"
+                },
+                "criterionKeys": ["rodada-1"],
+                "assets": []
+              },
+              {
+                "key": "rodada-2",
+                "title": "No caixa da feira",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "kind": "faisca_game",
+                    "prompt": "No Banco, simule um Pix de R$ 30 para a feira. Confira o saldo após o pagamento.",
+                    "hints": ["Digite só o valor da compra. Se pagar outro valor, use Desfazer."],
+                    "config": {
+                      "mechanic": "simulador",
+                      "version": 1,
+                      "band": "construtor",
+                      "title": "No caixa da feira",
+                      "goal": "No Banco, simule um Pix de R$ 30 para a feira. Confira o saldo após o pagamento.",
+                      "help": "Digite só o valor da compra. Se pagar outro valor, use Desfazer.",
+                      "apps": ["Banco", "Calculadora"],
+                      "model": "banco",
+                      "data": [80],
+                      "labels": [],
+                      "files": [],
+                      "pages": [],
+                      "fields": [
+                        {
+                          "id": "fim",
+                          "label": "Quanto sobrou?",
+                          "choices": ["30", "80", "50"]
+                        }
+                      ],
+                      "id": "lab-2-0-1-1"
+                    },
+                    "solution": {
+                      "mechanic": "simulador",
+                      "rules": [
+                        {
+                          "key": "pix",
+                          "accept": ["30"],
+                          "hint": "Confira o valor antes de confirmar. Use Desfazer se precisar."
+                        },
+                        {
+                          "key": "campo:fim",
+                          "accept": ["50"],
+                          "hint": "Subtraia do saldo inicial só o que saiu."
+                        }
+                      ],
+                      "example": [["pago", "30"], ["pix", "30"], ["campo:fim", "50"]],
+                      "explanation": "O pagamento saiu do saldo uma vez.",
+                      "id": "lab-2-0-1-1"
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "ma-tempo-dinheiro",
+                  "problemFamilyKey": "ct:lab:2-1",
+                  "purpose": "independent-practice",
+                  "domain": "common",
+                  "sourceItemId": "ct.lab.2.0.1:2"
+                },
+                "criterionKeys": ["rodada-2"],
+                "assets": []
+              },
+              {
+                "key": "rodada-3",
+                "title": "O tempo passa",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "kind": "faisca_game",
+                    "prompt": "Abra Investimentos. Avance 2 períodos e veja o que acontece com o saldo.",
+                    "hints": ["Use + uma vez por período. Olhe de onde parte cada aumento."],
+                    "config": {
+                      "mechanic": "simulador",
+                      "version": 1,
+                      "band": "construtor",
+                      "title": "O tempo passa",
+                      "goal": "Abra Investimentos. Avance 2 períodos e veja o que acontece com o saldo.",
+                      "help": "Use + uma vez por período. Olhe de onde parte cada aumento.",
+                      "apps": ["Investimentos", "Calculadora"],
+                      "model": "juros",
+                      "data": [100, 5],
+                      "labels": [],
+                      "files": [],
+                      "pages": [],
+                      "fields": [
+                        {
+                          "id": "fim",
+                          "label": "Qual é o saldo na base atual?",
+                          "choices": ["R$ 100", "R$ 110,25", "R$ 105"]
+                        }
+                      ],
+                      "id": "lab-2-0-1-2"
+                    },
+                    "solution": {
+                      "mechanic": "simulador",
+                      "rules": [
+                        {
+                          "key": "periodos",
+                          "accept": ["2"],
+                          "hint": "Confira a quantidade de períodos."
+                        },
+                        {
+                          "key": "campo:fim",
+                          "accept": ["R$ 110,25"],
+                          "hint": "Veja a barra do saldo depois de avançar."
+                        }
+                      ],
+                      "example": [["periodos", "2"], ["campo:fim", "R$ 110,25"]],
+                      "explanation": "Quando a base muda, muda também o rendimento.",
+                      "id": "lab-2-0-1-2"
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "ma-tempo-dinheiro",
+                  "problemFamilyKey": "ct:lab:2-1",
+                  "purpose": "independent-practice",
+                  "domain": "common",
+                  "sourceItemId": "ct.lab.2.0.1:3"
+                },
+                "criterionKeys": ["rodada-3"],
+                "assets": []
+              }
+            ]
+          }
+        ],
+        "record": {
+          "levels": {
+            "from": 4,
+            "to": 5
+          },
+          "suggestedAges": {
+            "from": 9,
+            "to": 10
+          },
+          "primaryArea": "ma-tempo-dinheiro",
+          "secondaryAreas": [],
+          "ageBand": "construtor",
+          "pedagogicalClassifications": [
+            {
+              "ageBand": "construtor",
+              "topic": "A meta da equipe",
+              "difficulty": {
+                "from": "basic",
+                "to": "basic"
+              },
+              "status": "reviewed",
+              "rationale": "Três aplicações na tela, com conferência de cada tentativa.",
+              "objective": "Completar as três experiências de A meta da equipe.",
+              "prerequisites": ["Usar os ícones da área de trabalho."],
+              "supports": ["Dicas na tela e opção de desfazer."],
+              "rubricVersion": 1
+            }
+          ],
+          "learningArea": "matematica"
+        },
+        "learning": {
+          "sourceNamespace": "informach.educacao-financeira",
+          "sourceKey": "ct.lab.2.0.1",
+          "skillKeys": ["ma-tempo-dinheiro"],
+          "prerequisiteKeys": [],
+          "trackKeys": [],
+          "stage": "practice",
+          "gradeRange": {
+            "from": 4,
+            "to": 5
+          }
+        }
+      }
+    },
+    {
+      "sourceNamespace": "informach.educacao-financeira",
+      "key": "ct.lab.2.0.2",
+      "contentVersion": 3,
+      "content": {
+        "title": "Laboratório · Acompanhe o mercado",
+        "description": "No Jornal, compare as duas edições e deixe aberta a mais recente. Quanto subiu a taxa fictícia?",
+        "objectives": [
+          {
+            "key": "jogar",
+            "observableResult": "Completar as três experiências de Acompanhe o mercado.",
+            "criterionKeys": ["rodada-1", "rodada-2", "rodada-3"]
+          }
+        ],
+        "criteria": [
+          {
+            "key": "rodada-1",
+            "statement": "Resolver a rodada 1.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "rodada-2",
+            "statement": "Resolver a rodada 2.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "rodada-3",
+            "statement": "Resolver a rodada 3.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          }
+        ],
+        "skillsPracticed": ["raciocinar", "testar"],
+        "curricularReferences": [
+          {
+            "framework": "BNCC",
+            "code": "EF05MA07",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          }
+        ],
+        "startingInstructions": "Abra o aplicativo indicado em cada missão. Confira antes de seguir.",
+        "playtestProcedure": [],
+        "homeGuide": null,
+        "professionalGuide": null,
+        "homeGuidance": ["Use os controles da tela e compare o resultado com o pedido."],
+        "professionalGuidance": [
+          "Leia os dois percentuais. Subtraia o antigo do atual.",
+          "A compra tira dinheiro do caixa. O dividendo e a venda colocam dinheiro nele.",
+          "A compra tira dinheiro do caixa. O dividendo e a venda colocam dinheiro nele."
+        ],
+        "variants": [
+          {
+            "key": "jogar",
+            "title": "Brincar e pensar",
+            "modality": "interactive",
+            "interactionPolicy": {
+              "mode": "mastery"
+            },
+            "audience": "home",
+            "devices": ["desktop", "tablet", "phone"],
+            "format": "solve",
+            "authorialContribution": "Testar ideias no jogo, conferir e tentar de novo.",
+            "requiredChanges": [],
+            "baseline": null,
+            "solution": null,
+            "estimatedMinutes": 8,
+            "prerequisites": [],
+            "supports": ["Dica e controle para desfazer."],
+            "alternatives": ["Rever a pergunta e usar as pistas do jogo antes de tentar de novo."],
+            "steps": [
+              {
+                "key": "rodada-1",
+                "title": "O jornal da reserva",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "kind": "faisca_game",
+                    "prompt": "No Jornal, compare as duas edições e deixe aberta a mais recente. Quanto subiu a taxa fictícia?",
+                    "hints": ["Leia os dois percentuais. Subtraia o antigo do atual."],
+                    "config": {
+                      "mechanic": "simulador",
+                      "version": 1,
+                      "band": "construtor",
+                      "title": "O jornal da reserva",
+                      "goal": "No Jornal, compare as duas edições e deixe aberta a mais recente. Quanto subiu a taxa fictícia?",
+                      "help": "Leia os dois percentuais. Subtraia o antigo do atual.",
+                      "apps": ["Jornal", "Calculadora"],
+                      "model": "jornal",
+                      "data": [],
+                      "labels": [
+                        "Ontem · meta anual de 6%. Pão a R$ 2.",
+                        "Hoje · meta anual de 8%. Pão a R$ 2."
+                      ],
+                      "files": [],
+                      "pages": [],
+                      "fields": [
+                        {
+                          "id": "fim",
+                          "label": "Aumento em pontos percentuais",
+                          "choices": ["8", "2", "6"]
+                        }
+                      ],
+                      "id": "lab-2-0-2-0"
+                    },
+                    "solution": {
+                      "mechanic": "simulador",
+                      "rules": [
+                        {
+                          "key": "linha:0",
+                          "accept": ["sim"],
+                          "hint": "Leia a edição anterior primeiro."
+                        },
+                        {
+                          "key": "linha",
+                          "accept": ["1"],
+                          "hint": "Abra a segunda edição."
+                        },
+                        {
+                          "key": "campo:fim",
+                          "accept": ["2"],
+                          "hint": "Compare só as metas anuais."
+                        }
+                      ],
+                      "example": [["linha", "0"], ["linha", "1"], ["campo:fim", "2"]],
+                      "explanation": "A diferença entre as duas taxas é medida em pontos percentuais.",
+                      "id": "lab-2-0-2-0"
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "ma-tempo-dinheiro",
+                  "problemFamilyKey": "ct:lab:2-2",
+                  "purpose": "independent-practice",
+                  "domain": "common",
+                  "sourceItemId": "ct.lab.2.0.2:1"
+                },
+                "criterionKeys": ["rodada-1"],
+                "assets": []
+              },
+              {
+                "key": "rodada-2",
+                "title": "No caixa do Dedé",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "kind": "faisca_game",
+                    "prompt": "Em Investimentos, acompanhe a compra, o dividendo e a venda de uma ação fictícia. Termine na venda.",
+                    "hints": [
+                      "A compra tira dinheiro do caixa. O dividendo e a venda colocam dinheiro nele."
+                    ],
+                    "config": {
+                      "mechanic": "simulador",
+                      "version": 1,
+                      "band": "construtor",
+                      "title": "No caixa do Dedé",
+                      "goal": "Em Investimentos, acompanhe a compra, o dividendo e a venda de uma ação fictícia. Termine na venda.",
+                      "help": "A compra tira dinheiro do caixa. O dividendo e a venda colocam dinheiro nele.",
+                      "apps": ["Investimentos", "Calculadora"],
+                      "model": "bolsa",
+                      "data": [30, 2, 34],
+                      "labels": [],
+                      "files": [],
+                      "pages": [],
+                      "fields": [
+                        {
+                          "id": "fim",
+                          "label": "Mudança no caixa em reais",
+                          "choices": ["4", "6", "36"]
+                        }
+                      ],
+                      "id": "lab-2-0-2-1"
+                    },
+                    "solution": {
+                      "mechanic": "simulador",
+                      "rules": [
+                        {
+                          "key": "mes:1",
+                          "accept": ["sim"],
+                          "hint": "Veja quanto saiu na compra."
+                        },
+                        {
+                          "key": "mes:2",
+                          "accept": ["sim"],
+                          "hint": "Veja o dividendo recebido."
+                        },
+                        {
+                          "key": "mes",
+                          "accept": ["3"],
+                          "hint": "Confira o que entrou na venda."
+                        },
+                        {
+                          "key": "campo:fim",
+                          "accept": ["6"],
+                          "hint": "Inclua também o dividendo."
+                        }
+                      ],
+                      "example": [["mes", "1"], ["mes", "2"], ["mes", "3"], ["campo:fim", "6"]],
+                      "explanation": "Para achar a mudança no caixa, some as entradas e subtraia a compra.",
+                      "id": "lab-2-0-2-1"
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "ma-tempo-dinheiro",
+                  "problemFamilyKey": "ct:lab:2-2",
+                  "purpose": "independent-practice",
+                  "domain": "common",
+                  "sourceItemId": "ct.lab.2.0.2:2"
+                },
+                "criterionKeys": ["rodada-2"],
+                "assets": []
+              },
+              {
+                "key": "rodada-3",
+                "title": "No caixa do Dedé",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "kind": "faisca_game",
+                    "prompt": "Em Investimentos, acompanhe a compra, o dividendo e a venda de uma ação fictícia. Termine na venda.",
+                    "hints": [
+                      "A compra tira dinheiro do caixa. O dividendo e a venda colocam dinheiro nele."
+                    ],
+                    "config": {
+                      "mechanic": "simulador",
+                      "version": 1,
+                      "band": "construtor",
+                      "title": "No caixa do Dedé",
+                      "goal": "Em Investimentos, acompanhe a compra, o dividendo e a venda de uma ação fictícia. Termine na venda.",
+                      "help": "A compra tira dinheiro do caixa. O dividendo e a venda colocam dinheiro nele.",
+                      "apps": ["Investimentos", "Calculadora"],
+                      "model": "bolsa",
+                      "data": [40, 3, 35],
+                      "labels": [],
+                      "files": [],
+                      "pages": [],
+                      "fields": [
+                        {
+                          "id": "fim",
+                          "label": "Mudança no caixa em reais",
+                          "choices": ["-5", "-2", "38"]
+                        }
+                      ],
+                      "id": "lab-2-0-2-2"
+                    },
+                    "solution": {
+                      "mechanic": "simulador",
+                      "rules": [
+                        {
+                          "key": "mes:1",
+                          "accept": ["sim"],
+                          "hint": "Veja quanto saiu na compra."
+                        },
+                        {
+                          "key": "mes:2",
+                          "accept": ["sim"],
+                          "hint": "Veja o dividendo recebido."
+                        },
+                        {
+                          "key": "mes",
+                          "accept": ["3"],
+                          "hint": "Confira o que entrou na venda."
+                        },
+                        {
+                          "key": "campo:fim",
+                          "accept": ["-2"],
+                          "hint": "Inclua também o dividendo."
+                        }
+                      ],
+                      "example": [["mes", "1"], ["mes", "2"], ["mes", "3"], ["campo:fim", "-2"]],
+                      "explanation": "Para achar a mudança no caixa, some as entradas e subtraia a compra.",
+                      "id": "lab-2-0-2-2"
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "ma-tempo-dinheiro",
+                  "problemFamilyKey": "ct:lab:2-2",
+                  "purpose": "independent-practice",
+                  "domain": "common",
+                  "sourceItemId": "ct.lab.2.0.2:3"
+                },
+                "criterionKeys": ["rodada-3"],
+                "assets": []
+              }
+            ]
+          }
+        ],
+        "record": {
+          "levels": {
+            "from": 4,
+            "to": 5
+          },
+          "suggestedAges": {
+            "from": 9,
+            "to": 10
+          },
+          "primaryArea": "ma-tempo-dinheiro",
+          "secondaryAreas": [],
+          "ageBand": "construtor",
+          "pedagogicalClassifications": [
+            {
+              "ageBand": "construtor",
+              "topic": "Acompanhe o mercado",
+              "difficulty": {
+                "from": "basic",
+                "to": "basic"
+              },
+              "status": "reviewed",
+              "rationale": "Três aplicações na tela, com conferência de cada tentativa.",
+              "objective": "Completar as três experiências de Acompanhe o mercado.",
+              "prerequisites": ["Usar os ícones da área de trabalho."],
+              "supports": ["Dicas na tela e opção de desfazer."],
+              "rubricVersion": 1
+            }
+          ],
+          "learningArea": "matematica"
+        },
+        "learning": {
+          "sourceNamespace": "informach.educacao-financeira",
+          "sourceKey": "ct.lab.2.0.2",
+          "skillKeys": ["ma-tempo-dinheiro"],
+          "prerequisiteKeys": [],
+          "trackKeys": [],
+          "stage": "practice",
+          "gradeRange": {
+            "from": 4,
+            "to": 5
+          }
+        }
+      }
+    }
+  ]
+}

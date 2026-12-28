@@ -14,6 +14,7 @@ import {
   etapaTemMapa,
   mapaDaEtapa,
   provaDaEtapa,
+  separarLaboratorios,
 } from '../../src/components/kids/bibliotecas/etapa-com-mapa'
 import { catalogues } from '../support/catalogos-matematica'
 
@@ -89,4 +90,18 @@ describe('a última ilha do mapa', () => {
     const prova = biblioteca('prova', ['Revisão'])
     expect(provaDaEtapa({ id: 't', items: [vila, prova] }, vila)?.nome).toBe('Revisão final')
   })
+})
+
+test('as missões extras preservam a identidade, a ordem e o mapa original', () => {
+  const jogos = atividades(daTrilha(FAISCA_TRAILS.find((t) => t.perfil === 'faisca')))
+  expect(separarLaboratorios(jogos).paradas).toBe(jogos)
+  const lab = { id: 'lab', title: 'Laboratório · Sequências', revisionId: 'rev' }
+  const misto = [...jogos.slice(0, 2), lab, ...jogos.slice(2)]
+  expect(separarLaboratorios(misto)).toEqual({
+    paradas: jogos,
+    laboratorios: [{ nome: 'Sequências', atividade: lab }],
+  })
+  expect(mapaDaEtapa(misto)).toEqual(mapaDaEtapa(jogos))
+  expect(mapaDaEtapa([lab])).toBeNull()
+  expect(separarLaboratorios([{ title: 'Laboratório ·  ' }]).laboratorios).toEqual([])
 })

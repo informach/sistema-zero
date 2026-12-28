@@ -12,7 +12,7 @@ export function partidaDoJogo(
   mecanica: FaiscaGameMechanic,
   { voltar, de, sair }: { voltar: { href: string; label: string }; de?: string; sair: () => void },
 ): FaiscaGameChrome {
-  const jogo = jogoNaTrilha(view.activityTitle, mecanica)
+  const jogo = jogoNaTrilha(view.activityTitle, mecanica, view.content)
   return {
     faixa: jogo.faixa,
     placa: jogo.placa,

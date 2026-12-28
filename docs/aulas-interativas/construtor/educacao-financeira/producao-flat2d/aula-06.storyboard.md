@@ -44,7 +44,7 @@ Duração estimada: 80 s (pela fala, com 4 s de pausas) · Elenco: Helena, Dedé
 | 9 | “Ela separou cem reais para a cesta de compras do mês” | comparação | A cesta da família e uma barra de cem. | Helena sai do quadro | cesta | nova situação |
 | 10 | “a mesma cesta custa cento e dez” | comparação | Uma barra de cento e dez alinhada embaixo da de cem, na mesma escala. | sem personagem no quadro | barra de cem | comparar |
 | 11 | “o que acontece agora?” | comparação | O trecho que passa da barra de cem continua sem marca. **Pausa de 4 s.** | Helena volta, `escuta` | tudo | passar a vez |
-| 12 | “Na mochila, descubra quanto custam as quatro parcelas juntas.” | conjunto | Depois da pausa, voltar ao caso inicial. Mostrar mochila e quatro parcelas separadas. Dar tempo para reconhecer o cenário. | Helena apresenta o primeiro caso | objetos | retomar a primeira tarefa |
+| 12 | “Na Planilha, registre as quatro parcelas da mochila, some a coluna e compare com o preço à vista.” | conjunto | Mostre a ficha de parcelas ao lado da coluna B e localize Somar coluna. | Helena apresenta o primeiro caso | objetos | retomar a primeira tarefa |
 | 13 | “Depois, compare o que faltou para a cesta em cada mês.” | conjunto | Ao lado, mostrar mesma cesta em dois meses ao lado das notas. Para terminar, devolver o foco ao primeiro caso. Nenhuma resposta marcada. | Helena acompanha a troca com o olhar | primeiro caso | situar a segunda tarefa |
 
 **Voz do Zappy:** “Mesmos vinte reais, mesmos cinco pacotes!” A Helena grava o clipe inteiro, com esta frase; na montagem, a voz dele entra no lugar.

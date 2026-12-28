@@ -13,9 +13,11 @@ import { tocandoDoZappy, type ZappyExpression } from './mascot'
  */
 export function ZappyAnimated({
   expression = 'happy',
+  animated = true,
   className,
   stillClassName,
 }: {
+  animated?: boolean
   expression?: ZappyExpression
   className?: string
   stillClassName?: string
@@ -36,6 +38,7 @@ export function ZappyAnimated({
       height={48}
       className={cn('size-12 shrink-0 select-none', className)}
       posterClassName={stillClassName}
+      animated={animated && !menos}
       playing={controlled !== false && !menos}
       inputs={inputs}
     />

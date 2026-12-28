@@ -1,0 +1,58 @@
+{
+  "data": "2026-12-28",
+  "curso": "cade-o-passaro",
+  "sequencial": true,
+  "percentualVideo": 95,
+  "aulas": [
+    {
+      "aula": 1,
+      "slug": "aula-1",
+      "revisaoPublicada": "b8fe9d06caf6d187e5090df2140b785abfe7b1a96fd5efeff639fa54d3d76cca",
+      "partes": [
+        {
+          "parte": 1,
+          "segundos": 54,
+          "sha256Mp4": "bbc37d535a80a42c84d8d76aad76b5006af8e075c14cee1f3bc541726a7b22a2",
+          "sha256Capa": "d93ddbd034d4d774aee6cb2a895765903b8825365d5ea16ab1608eb26ee29cca"
+        },
+        {
+          "parte": 2,
+          "segundos": 130,
+          "sha256Mp4": "ed79402d1af73be1a4ae881f5ee951c6a9e3378e1c602b057b10e686235bd91b",
+          "sha256Capa": "c4c025c701883f52a89ee3a2dcd56e02b9ccd9609daebafe3e40e8d1b4af3853"
+        },
+        {
+          "parte": 3,
+          "segundos": 99,
+          "sha256Mp4": "85c0c4cd7610abf3ed71bd42ca82fcdc5671b8726c9710b032c12b26e478a2c9",
+          "sha256Capa": "a1e34e4ce73956c4ff90bd3f962abe46d4a2654ebda5df24583d925ce74ff2d9"
+        }
+      ]
+    },
+    {
+      "aula": 2,
+      "slug": "aula-2",
+      "revisaoPublicada": "7aa7ec68eccc4128e0b3b4c8e031a2496119e6b531e16278d5ebaf2f7373f61b",
+      "partes": [
+        {
+          "parte": 1,
+          "segundos": 110,
+          "sha256Mp4": "9f68304667616522167550ab7d601eb67d73ffff21d96eaad56d82cbca0e9d7a",
+          "sha256Capa": "388b51b5170ecdba4bbbd2864a512aab5455e9ff9801c3b707ac7575bc609b9b"
+        },
+        {
+          "parte": 2,
+          "segundos": 96,
+          "sha256Mp4": "dc51214012146c741a66b1558c470f109dad2d2d82e01b3aab7e9b23cbc839f9",
+          "sha256Capa": "99e77cfa2533108a0b783c99b93bc84d984bfc05360309307c422ed6702111ee"
+        },
+        {
+          "parte": 3,
+          "segundos": 149,
+          "sha256Mp4": "24a625146bb3ac0dfa8610ca7f16c399faa8d2172dcd99c7fec3346d80bd29ae",
+          "sha256Capa": "16df8ccb3d2282408fca02490b12eb55ff6d6c8f35bd390b2c4ab752545de811"
+        }
+      ]
+    }
+  ]
+}

@@ -55,6 +55,7 @@ async function setup(
     camera?: 'follow-own' | 'project'
     window?: KitWindow
     loaded?: boolean
+    rules?: typeof RULES
   } = {},
 ): Promise<Setup> {
   const window = options.window ?? createKitWindow()
@@ -62,7 +63,7 @@ async function setup(
   const bridge = createGame3dAdvancedRuntimeBridge({
     api: window.api,
     events: window.events,
-    rules: RULES,
+    rules: options.rules ?? RULES,
     appearance: options.appearance ?? GAME_3D_ADVANCED_APPEARANCE,
     reactions: GAME_3D_ADVANCED_REACTIONS,
     descriptor: GAME_3D_ADVANCED_PRESENTATION,
@@ -169,6 +170,57 @@ describe('ponte do Jogo 3D Avançado · cena e transformações (sem renderizaç
         platform.children[0] as THREE.Mesh<THREE.BufferGeometry, THREE.MeshStandardMaterial>
       ).material.color.getHexString(),
     ).toBe('a78bfa')
+  })
+
+  test('MP-37: a réplica do cenário do Molda não tem peça (quem desenha o cenário é o jogo)', async () => {
+    // As regras como o compilador as entrega com o cenário: a definição parada com a malha, depois
+    // das regras da criança.
+    const scene = 'cenario-molda-0123456789abcdef-0'
+    const rules = {
+      ...RULES,
+      entities: [
+        ...(RULES.entities as Record<string, unknown>[]),
+        {
+          id: scene,
+          owner: 'world',
+          bodyKind: 'static',
+          controller: 'none',
+          maxInstances: 1,
+          fields: [],
+          colliders: [
+            {
+              id: 'collider-00',
+              assetId: `${scene}-malha-0`,
+              position: [0, 0, 0],
+              rotation: [0, 0, 0, 1],
+            },
+          ],
+        },
+      ],
+      assets: [
+        ...(RULES.assets as Record<string, unknown>[]),
+        {
+          kind: 'packed-trimesh',
+          id: `${scene}-malha-0`,
+          vertexCount: 3,
+          triangleCount: 1,
+          millimetres: '0,0,0,0,0,1000,1000,0,0',
+          indices: '0,1,2',
+        },
+      ],
+    }
+    const kind = (rules.entities as unknown[]).length - 1
+    const { window, bridge, reported } = await setup({
+      rules,
+      appearance: [...GAME_3D_ADVANCED_APPEARANCE, { color: '#fbbf24' }],
+    })
+    const handle = bridge.createReplica(view(900, kind, [0, 0, 0]))
+    const root = lastRoot(window)
+    expect(root.children).toHaveLength(0)
+    expect(meshes(root)).toHaveLength(0)
+    bridge.applyReplica(handle, view(900, kind, [0, 0, 0]))
+    bridge.removeReplica(handle)
+    expect(reported).toEqual([])
   })
 
   test('catálogo: chave fora recusada, definição sem aparência recusada, molde inexistente vira a forma', async () => {
