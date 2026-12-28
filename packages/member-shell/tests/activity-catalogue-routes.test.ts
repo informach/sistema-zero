@@ -367,3 +367,38 @@ describe('atalhos da biblioteca', () => {
     expect(calls).toBe(2)
   })
 })
+
+test('o mapa pede página e histórico juntos, sem misturar respostas parciais ou cursores', async () => {
+  const calls: unknown[] = []
+  let body: unknown = { page: empty, progress: [] }
+  const routes = createActivityPlayerRoutes({
+    session,
+    storage,
+    gateway: async (path, options) => {
+      calls.push([path, options.query])
+      return { status: 200, body }
+    },
+  })
+  const read = (query: string) =>
+    routes.library.GET(new Request(`http://fixture/api/bibliotecas/acervo/${library}?${query}`), {
+      params: Promise.resolve({ libraryId: library }),
+    })
+  const first = await read('limit=100&withProgress=true')
+  expect(first.status).toBe(200)
+  expect(first.headers.get('cache-control')).toContain('no-store')
+  expect(await first.json()).toEqual(body)
+  expect(calls).toEqual([
+    [`/members/activity-libraries/${library}/activities`, { limit: '100', withProgress: 'true' }],
+  ])
+  for (const invalid of [
+    'withProgress=true&after=x',
+    'withProgress=true&withProgress=true',
+    'withProgress=false',
+    'withProgress=true&profileId=x',
+  ])
+    expect((await read(invalid)).status).toBe(400)
+  expect(calls).toHaveLength(1)
+  body = empty
+  expect((await read('withProgress=true')).status).toBe(503)
+  expect((await read('limit=100')).status).toBe(200)
+})

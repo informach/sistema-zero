@@ -119,10 +119,12 @@ export function ParaFazer({
   const primeiro = grupos
     .flatMap((grupo) => (grupo.origem === 'feito' ? [] : grupo.pedidos))
     .find((pedido) => pedido.href)
-  const conselho = crianca
-    ? 'Você escolhe por qual começar. Um de cada vez!'
-    : 'Comece pelo que tem data. O resto espera por você.'
   const faisca = faixa === 'faisca'
+  const conselho = faisca
+    ? 'Estes aqui estão esperando por você!'
+    : crianca
+      ? 'Você escolhe por qual começar. Um de cada vez!'
+      : 'Comece pelo que tem data. O resto espera por você.'
   const tituloVazio = faisca ? 'Você já fez tudo!' : 'Nada para fazer agora'
   const vazio = faisca
     ? 'Quer escolher uma brincadeira?'
@@ -131,19 +133,24 @@ export function ParaFazer({
       : 'Quando a escola ou a família pedirem algo, aparece aqui. Enquanto isso, escolha uma trilha.'
   return (
     <>
-      {quantos > 1 ? (
+      {!view.partial && quantos > 1 ? (
         <Balao pose="happy" ouvir={desde(faixa, 'arquiteto') ? null : [conselho]}>
           {conselho}
         </Balao>
       ) : null}
       {view.partial ? (
         <NaoAbriu
+          daPagina={quantos === 0}
+          className={quantos === 0 ? 'kz-para-fazer-vazio' : undefined}
+          frase={faisca ? '' : 'O que você já fez continua guardado.'}
           titulo={
-            view.school === null
-              ? adulto
-                ? 'As atividades da turma não vieram agora'
-                : 'Os pedidos da escola não vieram agora'
-              : 'Uma parte dos pedidos não veio agora'
+            faisca && quantos === 0
+              ? 'Os pedidos não vieram agora'
+              : view.school === null
+                ? adulto
+                  ? 'As atividades da turma não vieram agora'
+                  : 'Os pedidos da escola não vieram agora'
+                : 'Uma parte dos pedidos não veio agora'
           }
         />
       ) : quantos === 0 ? (

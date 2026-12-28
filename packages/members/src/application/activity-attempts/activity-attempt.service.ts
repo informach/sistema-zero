@@ -504,13 +504,14 @@ export class ActivityAttemptService {
   async activities(input: ActivityLearnerInput, libraryId: string, rawQuery: unknown = {}) {
     const learner = await this.learner(input)
     await this.individualAccess(learner, libraryId, 'read', null)
-    const page = await this.deps.catalogue.activities(
-      learner,
-      libraryId,
-      activityLibraryItemsQuery(rawQuery),
-    )
+    const { withProgress, ...query } = activityLibraryItemsQuery(rawQuery)
+    // Mesmo recurso, perfil e ação de leitura. A chave de início exige uma decisão própria.
+    const [page, progress] = await Promise.all([
+      this.deps.catalogue.activities(learner, libraryId, query),
+      withProgress ? this.deps.repository.libraryProgress(learner.profileId, libraryId) : undefined,
+    ])
     learner.assertCurrent()
-    return page
+    return withProgress ? { page, progress } : page
   }
 
   async libraryProgress(input: ActivityLearnerInput, libraryId: string) {

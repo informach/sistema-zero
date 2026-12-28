@@ -2,11 +2,22 @@
 
 O [inventário](REVISAO-2026-12-25.md) conta 78 aulas em 11 cursos. Um vídeo de entrega reúne as partes de uma aula. Os 204 clipes passam por edição antes de ocupar os espaços na plataforma. A trava de 95% fica desativada até a validação de todos os vídeos definitivos de cada curso.
 
+## Staging em 28/12/2026
+
+Os 11 cursos têm capa, liberação sequencial e os 78 manifestos conferidos. As quatro trilhas usam [25 selos próprios](selos/staging.json), incluindo os das 14 bibliotecas. Computação e Educação Financeira já usam os 74 vídeos finais e seus respectivos pôsteres. A atividade exige 95% de cobertura de vídeo nesses dois cursos. Os 130 vídeos de Matemática e Criação de Jogos ainda são provisórios e compartilham o mesmo arquivo no Vimeo. Preserve a miniatura desse arquivo até a substituição.
+
+Abra a [galeria](capas.html) no navegador. Cada curso tem uma ilustração sem título em JPG para o cadastro e um PNG por parte, com o título do manifesto acima dos controles. Os vetores editáveis ficam na subpasta `svg`. Em Criação de Jogos, escolha a pasta com o slug do curso em `criacao-de-jogos/capas`.
+
+- Na raiz do projeto, com dependências instaladas, Node 24 e Chrome, execute `node scripts/cursos/estudio/capas-explorador.ts`. Para gerar apenas um conjunto, acrescente o nome da pasta, o slug, `selos` ou `galeria`. Os planos de composição ficam em `capas-explorador.json` e `selos-explorador.json`, junto do gerador.
+- Execute `bun scripts/cursos/estudio/conferir-capas-explorador.ts` antes de publicar. O teste compara títulos e partes com os manifestos e verifica dimensões, unicidade, links e textos dos vetores.
+- A geração é local. Ao receber os MP4 editados de outro curso, confira a correspondência com as gravações, releia o rascunho e a versão publicada no Admin. Preserve anexos e exemplos. Vincule cada vídeo e capa à sua parte, valide e publique. Confira as regras de projeto e o conteúdo publicado após resolver os identificadores de bloco e seção. Ative a trava de 95% apenas quando todos os vídeos do curso estiverem disponíveis e conferidos.
+- Os recibos de publicação registram as revisões e os hashes dos arquivos. Atualize-os quando publicar uma nova versão.
+
 | Curso | Aulas | Estado |
 | --- | ---: | --- |
-| [Computação](computacao/producao-flat2d/REVISAO-DE-PRODUCAO.md) | 12 | 1 a 12 entregues para validação |
+| [Computação](computacao/producao-flat2d/REVISAO-DE-PRODUCAO.md) | 12 | [32 partes finais publicadas em staging](computacao/publicacao-staging.json) |
 | [Matemática olímpica](matematica-olimpica/producao-flat2d/REVISAO-DE-PRODUCAO.md) | 32 | 1 a 32 entregues para validação |
-| [Educação financeira](educacao-financeira/producao-flat2d/REVISAO-DE-PRODUCAO.md) | 19 | 1 a 19 entregues para validação |
+| [Educação financeira](educacao-financeira/producao-flat2d/REVISAO-DE-PRODUCAO.md) | 19 | [42 partes finais publicadas em staging](educacao-financeira/publicacao-staging.json) |
 | O robô explorador | 1 | [Ritmo e fala revistos em 26/12](criacao-de-jogos/producao-flat2d/REVISAO-ROBO.md). Orientação de jogo ajustada na fonte |
 | Cadê o pássaro? | 2 | [Aulas 1 e 2 conferidas](criacao-de-jogos/producao-flat2d/REVISAO-PASSARO.md) em 27/12 e entregues para validação |
 | O peixe vai e volta | 2 | [Aulas 1 e 2 conferidas](criacao-de-jogos/producao-flat2d/REVISAO-PEIXE.md) em 27/12 e entregues para validação |
