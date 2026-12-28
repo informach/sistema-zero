@@ -334,6 +334,33 @@ await runKidsComponentBrowser(
               }
               await page.evaluate(() => document.fonts.ready)
               await page.waitForTimeout(400)
+              if (largura < 640 && faixa !== 'faisca') {
+                const campo = janela.locator('textarea')
+                const medidas = await campo.evaluate((el) => ({
+                  altura: el.clientHeight,
+                  texto: el.scrollHeight,
+                }))
+                assert.equal(
+                  medidas.altura,
+                  medidas.texto,
+                  'a dica ou resposta curta cabe no campo',
+                )
+                const falar = janela.locator('[data-sz-voice-input] button').first()
+                await falar.click({ trial: true })
+                const original = await campo.inputValue()
+                await campo.fill('Quero entender a segunda parte da aula. '.repeat(25))
+                const longo = await campo.evaluate((el) => ({
+                  altura: el.clientHeight,
+                  texto: el.scrollHeight,
+                  excesso: el.scrollWidth - el.clientWidth,
+                }))
+                assert.ok(longo.texto > longo.altura, 'a resposta longa rola dentro do campo')
+                assert.equal(longo.excesso, 0)
+                await falar.click({ trial: true })
+                await campo.fill(original)
+                await campo.blur()
+                await janela.evaluate((el) => el.scrollTo(0, 0))
+              }
               if (largura === 1440 && altura === 900) {
                 const acoes = janela.locator('.kz-acoes > button')
                 if (faixa === 'faisca') {
