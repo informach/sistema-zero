@@ -6,18 +6,18 @@
   "blocks": [
     {
       "key": "video-1",
-      "plannedVideo": "Título: Quem decide a Selic?\n\nLer uma notícia que separa um preço em reais de uma taxa de juros em por cento ao ano, reconhecer o Copom e calcular a mudança em pontos percentuais.\n\nVídeo ainda não gravado. Fala integral: olitef-construtor-fundamentos-a07-p01\n\nDemonstração dentro da plataforma. Compare as duas edições e deixe aberta a mais recente. Quanto subiu a taxa? Compare a mesma informação nas edições. Taxa se compara com taxa. Mostre o resultado antes de mudar a cena. Reserve a tentativa da criança para o Faça você."
+      "plannedVideo": "Título: Quem decide a Selic?\n\nLer uma notícia que separa um preço em reais de uma taxa de juros em por cento ao ano, reconhecer o Copom e calcular a mudança em pontos percentuais.\n\nVídeo ainda não gravado. Fala integral: olitef-construtor-fundamentos-a07-p01"
     },
     {
       "key": "video-2",
-      "plannedVideo": "Título: O que a cidade produziu\n\nExplicar que o PIB soma os produtos finais e os serviços produzidos num lugar e num período, sem contar duas vezes, e que ele não mostra quanto cada família recebeu.\n\nVídeo ainda não gravado. Fala integral: olitef-construtor-fundamentos-a07-p02"
+      "plannedVideo": "Título: O que a cidade produziu\n\nExplicar que o PIB soma os produtos finais e os serviços produzidos num lugar e num período, sem contar duas vezes, e que ele não mostra quanto cada família recebeu.\n\nVídeo ainda não gravado. Fala integral: olitef-construtor-fundamentos-a07-p02\n\nDemonstração dentro da plataforma. Compare as duas edições e deixe aberta a mais recente. Quanto subiu a taxa? Compare a mesma informação nas edições. Taxa se compara com taxa. Mostre o resultado antes de mudar a cena. Reserve a tentativa da criança para o Faça você."
     },
     {
       "key": "faca-voce",
       "content": {
         "kind": "interactive",
         "title": "Faça você",
-        "instructions": "Siga os passos no alto do computador. Use a dica se precisar e confira no fim.",
+        "instructions": "Faça uma tarefa de cada vez. No computador, siga os passos no alto. Use a dica se precisar.",
         "hints": [],
         "required": true,
         "activity": {

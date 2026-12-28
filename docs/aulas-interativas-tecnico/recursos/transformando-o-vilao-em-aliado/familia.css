@@ -1,66 +1,443 @@
-.paneis,.cartas,.alinhar,.par{display:grid;gap:10px;grid-template-columns:repeat(2,minmax(0,1fr));margin-bottom:13px}
-.opcoes{display:flex;flex-wrap:wrap;gap:7px;margin-bottom:12px}.opcoes button{flex:auto;text-align:center;min-width:0;padding:9px}
-.opcoes button svg{display:block;width:52px;margin:0 auto 5px}
-.pintura{display:flex;gap:12px;justify-content:center;align-items:center;background:var(--sz-familia-chao);border-radius:19px;padding:14px;margin-bottom:16px}
-.pintura i{padding:6px;background:var(--sz-card);width:30%;max-width:99px;border-radius:18px;flex-shrink:0}
-.pintura div{flex:auto}.pintura strong{display:block;font:800 1.2rem/1.18 "Baloo 2",sans-serif;color:var(--sz-familia-marinho);margin-bottom:6px}
-.pintura p{margin:0}.pintura .icone{width:55%}
-.escolhas button:last-child:nth-child(even){grid-column:auto}
-.escolhas button{padding:10px;min-height:54px}
-.escolhas button span:not(.cena){flex:1}.escolhas .cena{width:50px;height:42px}
-.escolhas .cena svg{width:47px}.modos{display:flex;flex-wrap:wrap}.modos button{flex:1 1 84px;min-width:0}
-.nota,.fala{margin-bottom:14px}.nota strong,.fala strong{display:block;margin-bottom:4px}
-.fala{background:var(--sz-familia-estrela-suave)}
-.botoes{display:flex;gap:10px;flex-wrap:wrap;margin:9px 0 17px}.botoes button{flex:auto;text-align:center}
-.legenda{line-height:1.35;color:var(--sz-ink-muted);font-size:.93rem;margin:10px 0 15px}
-.cartas button,.cartas .lugar{padding:8px;text-align:center;border-radius:15px;position:relative;min-width:0}
-.cartas .lugar{border:2px solid var(--sz-familia-linha);background:var(--sz-familia-chao);display:block}
-.cartas .lugar.ok{background:var(--sz-estado-ok-suave);border-color:var(--sz-green)}
-.cartas svg{width:clamp(65px,15vw,105px);margin:0 auto 3px;display:block}
-.cartas .lugar b{display:block}
-.cartas .sim{border:2px solid var(--sz-action)}
-.resultado{border-radius:19px;border:2px solid var(--sz-familia-linha);padding:14px;margin:12px 0}
-.resultado b{color:var(--sz-familia-marinho)}
-#bilhete{overflow:hidden;background:var(--sz-card);padding:0 15px 14px;line-height:1.4}
-#bilhete h3{display:flex;align-items:center;gap:10px;background:var(--sz-familia-marinho);color:white;margin:0 -15px 14px;padding:11px 15px;font:800 1.32rem/1.1 "Baloo 2",sans-serif}
-#bilhete h3 i{width:46px;display:grid;place-items:center;flex-shrink:0;background:var(--sz-familia-estrela-suave);border-radius:12px;padding:4px}
-#bilhete h3 svg{display:block;width:100%}
-#bilhete p:last-child{margin:0}
-#minhafala{padding:10px 13px;background:var(--sz-familia-estrela-suave);color:var(--sz-familia-marinho);border-radius:13px;font-weight:800;white-space:pre-wrap}
-#minhafala:empty{display:none}
-#visitante:focus-visible{outline:3px solid var(--sz-familia-marinho)}
-#texto{line-height:1.35}
-.tabuleiro{padding:8px;background:var(--sz-familia-chao);border-radius:19px;margin:10px 0}
-.tabuleiro svg{display:block;width:100%;max-height:226px}
-.progresso{display:flex;gap:6px;margin-bottom:12px}.progresso i{height:7px;border-radius:6px;background:var(--sz-familia-linha);flex:1}.progresso .feito{background:var(--sz-action)}
-.vista{font-size:.9rem;color:var(--sz-ink-muted)}#reset{margin-top:4px}
-@media(max-width:430px){.modos:has(>button:nth-child(4)){display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}.pintura{align-items:flex-start;padding:12px;gap:9px}.pintura i{padding:4px;width:22%;border-radius:10px}.pintura strong{font-size:1.12rem}.cartas{gap:6px}.opcoes button{font-size:.95rem}.modos button{font-size:.94rem}.cartas .lugar{font-size:.9rem}}
-@media(prefers-reduced-motion:no-preference){.nota,.fala{animation:entrar .16s ease-out}@keyframes entrar{from{transform:translateY(4px);opacity:.7}}}
-@media(forced-colors:active){button[aria-pressed=true]{outline:3px solid Highlight}}
+.paneis,
+.cartas,
+.alinhar,
+.par {
+  display: grid;
+  gap: 10px;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  margin-bottom: 13px;
+}
+.opcoes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  margin-bottom: 12px;
+}
+.opcoes button {
+  flex: auto;
+  text-align: center;
+  min-width: 0;
+  padding: 9px;
+}
+.opcoes button svg {
+  display: block;
+  width: 52px;
+  margin: 0 auto 5px;
+}
+.pintura {
+  display: flex;
+  gap: 12px;
+  justify-content: center;
+  align-items: center;
+  background: var(--sz-familia-chao);
+  border-radius: 19px;
+  padding: 14px;
+  margin-bottom: 16px;
+}
+.pintura i {
+  padding: 6px;
+  background: var(--sz-card);
+  width: 30%;
+  max-width: 99px;
+  border-radius: 18px;
+  flex-shrink: 0;
+}
+.pintura div {
+  flex: auto;
+}
+.pintura strong {
+  display: block;
+  font:
+    800 1.2rem / 1.18 "Baloo 2",
+    sans-serif;
+  color: var(--sz-familia-marinho);
+  margin-bottom: 6px;
+}
+.pintura p {
+  margin: 0;
+}
+.pintura .icone {
+  width: 55%;
+}
+.escolhas button:last-child:nth-child(even) {
+  grid-column: auto;
+}
+.escolhas button {
+  padding: 10px;
+  min-height: 54px;
+}
+.escolhas button span:not(.cena) {
+  flex: 1;
+}
+.escolhas .cena {
+  width: 50px;
+  height: 42px;
+}
+.escolhas .cena svg {
+  width: 47px;
+}
+.modos {
+  display: flex;
+  flex-wrap: wrap;
+}
+.modos button {
+  flex: 1 1 84px;
+  min-width: 0;
+}
+.nota,
+.fala {
+  margin-bottom: 14px;
+}
+.nota strong,
+.fala strong {
+  display: block;
+  margin-bottom: 4px;
+}
+.fala {
+  background: var(--sz-familia-estrela-suave);
+}
+.botoes {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin: 9px 0 17px;
+}
+.botoes button {
+  flex: auto;
+  text-align: center;
+}
+.legenda {
+  line-height: 1.35;
+  color: var(--sz-ink-muted);
+  font-size: 0.93rem;
+  margin: 10px 0 15px;
+}
+.cartas button,
+.cartas .lugar {
+  padding: 8px;
+  text-align: center;
+  border-radius: 15px;
+  position: relative;
+  min-width: 0;
+}
+.cartas .lugar {
+  border: 2px solid var(--sz-familia-linha);
+  background: var(--sz-familia-chao);
+  display: block;
+}
+.cartas .lugar.ok {
+  background: var(--sz-estado-ok-suave);
+  border-color: var(--sz-green);
+}
+.cartas svg {
+  width: clamp(65px, 15vw, 105px);
+  margin: 0 auto 3px;
+  display: block;
+}
+.cartas .lugar b {
+  display: block;
+}
+.cartas .sim {
+  border: 2px solid var(--sz-action);
+}
+.resultado {
+  border-radius: 19px;
+  border: 2px solid var(--sz-familia-linha);
+  padding: 14px;
+  margin: 12px 0;
+}
+.resultado b {
+  color: var(--sz-familia-marinho);
+}
+#bilhete {
+  overflow: hidden;
+  background: var(--sz-card);
+  padding: 0 15px 14px;
+  line-height: 1.4;
+}
+#bilhete h3 {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: var(--sz-familia-marinho);
+  color: white;
+  margin: 0 -15px 14px;
+  padding: 11px 15px;
+  font:
+    800 1.32rem / 1.1 "Baloo 2",
+    sans-serif;
+}
+#bilhete h3 i {
+  width: 46px;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  background: var(--sz-familia-estrela-suave);
+  border-radius: 12px;
+  padding: 4px;
+}
+#bilhete h3 svg {
+  display: block;
+  width: 100%;
+}
+#bilhete p:last-child {
+  margin: 0;
+}
+#minhafala {
+  padding: 10px 13px;
+  background: var(--sz-familia-estrela-suave);
+  color: var(--sz-familia-marinho);
+  border-radius: 13px;
+  font-weight: 800;
+  white-space: pre-wrap;
+}
+#minhafala:empty {
+  display: none;
+}
+#visitante:focus-visible {
+  outline: 3px solid var(--sz-familia-marinho);
+}
+#texto {
+  line-height: 1.35;
+}
+.tabuleiro {
+  padding: 8px;
+  background: var(--sz-familia-chao);
+  border-radius: 19px;
+  margin: 10px 0;
+}
+.tabuleiro svg {
+  display: block;
+  width: 100%;
+  max-height: 226px;
+}
+.progresso {
+  display: flex;
+  gap: 6px;
+  margin-bottom: 12px;
+}
+.progresso i {
+  height: 7px;
+  border-radius: 6px;
+  background: var(--sz-familia-linha);
+  flex: 1;
+}
+.progresso .feito {
+  background: var(--sz-action);
+}
+.vista {
+  font-size: 0.9rem;
+  color: var(--sz-ink-muted);
+}
+#reset {
+  margin-top: 4px;
+}
+@media (max-width: 430px) {
+  .modos:has(> button:nth-child(4)) {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .pintura {
+    align-items: flex-start;
+    padding: 12px;
+    gap: 9px;
+  }
+  .pintura i {
+    padding: 4px;
+    width: 22%;
+    border-radius: 10px;
+  }
+  .pintura strong {
+    font-size: 1.12rem;
+  }
+  .cartas {
+    gap: 6px;
+  }
+  .opcoes button {
+    font-size: 0.95rem;
+  }
+  .modos button {
+    font-size: 0.94rem;
+  }
+  .cartas .lugar {
+    font-size: 0.9rem;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .nota,
+  .fala {
+    animation: entrar 0.16s ease-out;
+  }
+  @keyframes entrar {
+    from {
+      transform: translateY(4px);
+      opacity: 0.7;
+    }
+  }
+}
+@media (forced-colors: active) {
+  button[aria-pressed="true"] {
+    outline: 3px solid Highlight;
+  }
+}
 
-.variar button.acao,.transferir .botoes button.acao{width:100%;background:#eaf2ff;color:var(--sz-familia-marinho);border:1px solid #7693c6;border-radius:14px;font-weight:800;box-shadow:none}
-.variar button.acao:hover,.transferir .botoes button.acao:hover{background:#d5e7ff}
-.transferir h3{padding:.45em .75em;color:var(--sz-familia-marinho);background:var(--sz-familia-estrela-suave);border-radius:13px}
-.transferir .pintura{align-items:center}
-.transferir legend{padding-top:4px}
-.consulta .escolhas{grid-template-columns:minmax(0,1fr)}
-.consulta button{min-height:46px;white-space:normal}
-.consulta h3{scroll-margin-top:8px}
-.consulta #consulta:focus-visible,.transferir #novocaso:focus-visible{outline:3px solid #103979;outline-offset:2px}
-@media(max-width:370px){.pintura{margin-bottom:10px}.pintura p{line-height:1.38}.legenda{margin:7px 0}.opcoes,.modos,.escolhas{margin-bottom:8px}.nota,.fala{margin-bottom:8px}}
+.variar button.acao,
+.transferir .botoes button.acao {
+  width: 100%;
+  background: #eaf2ff;
+  color: var(--sz-familia-marinho);
+  border: 1px solid #7693c6;
+  border-radius: 14px;
+  font-weight: 800;
+  box-shadow: none;
+}
+.variar button.acao:hover,
+.transferir .botoes button.acao:hover {
+  background: #d5e7ff;
+}
+.transferir h3 {
+  padding: 0.45em 0.75em;
+  color: var(--sz-familia-marinho);
+  background: var(--sz-familia-estrela-suave);
+  border-radius: 13px;
+}
+.transferir .pintura {
+  align-items: center;
+}
+.transferir legend {
+  padding-top: 4px;
+}
+.consulta .escolhas {
+  grid-template-columns: minmax(0, 1fr);
+}
+.consulta button {
+  min-height: 46px;
+  white-space: normal;
+}
+.consulta h3 {
+  scroll-margin-top: 8px;
+}
+.consulta #consulta:focus-visible,
+.transferir #novocaso:focus-visible {
+  outline: 3px solid #103979;
+  outline-offset: 2px;
+}
+@media (max-width: 370px) {
+  .pintura {
+    margin-bottom: 10px;
+  }
+  .pintura p {
+    line-height: 1.38;
+  }
+  .legenda {
+    margin: 7px 0;
+  }
+  .opcoes,
+  .modos,
+  .escolhas {
+    margin-bottom: 8px;
+  }
+  .nota,
+  .fala {
+    margin-bottom: 8px;
+  }
+}
 
-.abrir-pistas{margin:0 0 17px}
-.duas-pistas h3{font:800 1.25rem/1.2 "Baloo 2",sans-serif;background:var(--sz-familia-estrela-suave);color:var(--sz-familia-marinho);padding:10px 14px;border-radius:14px}
-.duas-pistas h3:focus-visible{outline:3px solid var(--sz-familia-marinho)}
-.circuito{display:block;width:100%;max-width:410px;margin:5px auto 14px}
-.pecas{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;align-items:stretch;margin-bottom:12px}
-.pecas button{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:6px;padding:9px 4px;min-width:0;font-size:.97rem;text-align:center;line-height:1.18;overflow-wrap:anywhere}
-.pecas button svg{width:90%;max-width:74px;height:auto;display:block}
-.pecas button small{font:800 .86em/1.15 Nunito,sans-serif;letter-spacing:normal;display:block;padding:4px 3px;background:#ffe599;color:#153764;border-radius:8px}
-.pecas button:has(small){border-color:#936000}
-.pecas button[aria-pressed=true]::before{display:none}
-.pecas button[aria-pressed=true]{outline:3px solid var(--sz-action);outline-offset:-3px}
-.pecas button:focus-visible{outline:3px solid #0d2c65;outline-offset:2px}
-@media(max-width:360px){.pecas{gap:5px;font-size:1rem}.pecas button{font-size:.93rem}}
-@media(max-width:260px){.pecas{grid-template-columns:1fr}.pecas button{flex-direction:row}.pecas button svg{max-width:48px}}
-@media(forced-colors:active){.pecas button[aria-pressed=true]{outline:3px solid Highlight}}
+.abrir-pistas {
+  margin: 0 0 17px;
+}
+.duas-pistas h3 {
+  font:
+    800 1.25rem / 1.2 "Baloo 2",
+    sans-serif;
+  background: var(--sz-familia-estrela-suave);
+  color: var(--sz-familia-marinho);
+  padding: 10px 14px;
+  border-radius: 14px;
+}
+.duas-pistas h3:focus-visible {
+  outline: 3px solid var(--sz-familia-marinho);
+}
+.circuito {
+  display: block;
+  width: 100%;
+  max-width: 410px;
+  margin: 5px auto 14px;
+}
+.pecas {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+  align-items: stretch;
+  margin-bottom: 12px;
+}
+.pecas button {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 6px;
+  padding: 9px 4px;
+  min-width: 0;
+  font-size: 0.97rem;
+  text-align: center;
+  line-height: 1.18;
+  overflow-wrap: anywhere;
+}
+.pecas button svg {
+  width: 90%;
+  max-width: 74px;
+  height: auto;
+  display: block;
+}
+.pecas button small {
+  font:
+    800 0.86em / 1.15 Nunito,
+    sans-serif;
+  letter-spacing: normal;
+  display: block;
+  padding: 4px 3px;
+  background: #ffe599;
+  color: #153764;
+  border-radius: 8px;
+}
+.pecas button:has(small) {
+  border-color: #936000;
+}
+.pecas button[aria-pressed="true"]::before {
+  display: none;
+}
+.pecas button[aria-pressed="true"] {
+  outline: 3px solid var(--sz-action);
+  outline-offset: -3px;
+}
+.pecas button:focus-visible {
+  outline: 3px solid #0d2c65;
+  outline-offset: 2px;
+}
+@media (max-width: 360px) {
+  .pecas {
+    gap: 5px;
+    font-size: 1rem;
+  }
+  .pecas button {
+    font-size: 0.93rem;
+  }
+}
+@media (max-width: 260px) {
+  .pecas {
+    grid-template-columns: 1fr;
+  }
+  .pecas button {
+    flex-direction: row;
+  }
+  .pecas button svg {
+    max-width: 48px;
+  }
+}
+@media (forced-colors: active) {
+  .pecas button[aria-pressed="true"] {
+    outline: 3px solid Highlight;
+  }
+}

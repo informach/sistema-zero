@@ -5,7 +5,7 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'none';script-src 'unsafe-inline';style-src 'unsafe-inline';font-src data:;img-src data:">
 <title>Transformando o vilão em aliado • Ensaio</title>
 <style>
-__FONTES__
+/*__FONTES__*/
 *{box-sizing:border-box}
 body{margin:auto;max-width:1140px;padding:3vh 3%;background:#f6f8ff;color:#192f57;font:600 1rem/1.45 Nunito,sans-serif}
 h1,h2{font:800 clamp(1.65rem,3vw,2.4rem)/1.1 'Baloo 2',sans-serif;margin:6px 0 16px;letter-spacing:-.02em}
@@ -53,19 +53,19 @@ footer{margin-top:8px}
 <article aria-live="polite" aria-atomic="true">
 <figure id="stage" aria-hidden="true"></figure>
 <div><div id="who"></div><p id="words"></p><span id="time"></span></div></article>
-<div id="ficha" hidden><a id="abrir" target="_blank" rel="noopener"></a><a href="../apostila.pdf" download target="_blank" rel="noopener">Baixar apostila</a></div>
+<div id="ficha" hidden><a id="abrir" target="_blank" rel="noopener">Abrir ficha da aula</a><a href="../apostila.pdf" download target="_blank" rel="noopener">Baixar apostila</a></div>
 <progress aria-label="Progresso da aula"></progress>
-<div class="controls"><button id="back">← Voltar</button><button id="go">Continuar →</button></div>
+<div class="controls"><button type="button" id="back">← Voltar</button><button type="button" id="go">Continuar →</button></div>
 <details><summary>Como voltar a esta fala?</summary><p>Ao avançar, o endereço desta página acompanha a fala. Salve nos favoritos ou copie o endereço pra continuar do mesmo ponto.</p></details>
 <details><summary>Direção da cena</summary><p id="note"></p></details>
 </main>
-<footer><a id="practice"></a><a id="full">Ler a aula inteira</a><a href="../apostila.html">Apostila</a></footer>
+<footer><a id="practice">Abrir a prática</a><a id="full">Ler a aula inteira</a><a href="../apostila.html">Apostila</a></footer>
 <script>
 const lessons=__AULAS__, art=__ARTES__
 const el=id=>document.getElementById(id)
 const lesson=el('lesson'),scene=el('scene'),progress=document.querySelector('progress')
 let n,steps,at
-lessons.forEach((a,i)=>lesson.add(new Option((i+1)+'. '+a.titulo,i)))
+lessons.forEach((a,i)=>{lesson.add(new Option((i+1)+'. '+a.titulo,i))})
 function start(){
  const [num,part,posicao]=location.hash.slice(1).split('-').map(Number)
  n=lessons[num-1]?num-1:0
@@ -77,7 +77,7 @@ function start(){
    scene.add(new Option((i+1)+'. '+c.texto,i))
    if(c.abertura)steps.push({i,f:c.falas[0],opening:true})
    if(c.tipo==='tela')steps.push({i})
-   c.falas.slice(c.abertura?1:0).forEach(f=>steps.push({i,f}))
+   c.falas.slice(c.abertura?1:0).forEach(f=>{steps.push({i,f})})
  })
  at=Math.max(0,steps.findIndex(s=>s.i===part-1))
  if(Number.isInteger(posicao)&&posicao>0&&steps[at+posicao-1]?.i===part-1)at+=posicao-1

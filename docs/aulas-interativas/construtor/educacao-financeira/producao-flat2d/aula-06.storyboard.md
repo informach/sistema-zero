@@ -1,6 +1,6 @@
 # Aula 6 · Compromissos e preços
 
-**Objetivo observável:** Somar parcelas e comparar com o preço à vista, e reconhecer a perda de poder de compra quando muitos preços sobem. · **BNCC:** EF04MA06, EF04MA07, EF04MA25 · **Faça você:** Como no vídeo: montar o total das quatro parcelas sem misturar o preço à vista e dizer o que os dois preços permitem concluir. Agora outro caso: mostrar o que falta para a cesta em cada mês e dizer se uma cesta só prova que todos os preços subiram.
+**Objetivo observável:** Somar parcelas e comparar com o preço à vista, e reconhecer a perda de poder de compra quando muitos preços sobem. · **BNCC:** EF04MA06, EF04MA07, EF04MA25 · **Faça você:** Na Planilha, registre as quatro parcelas da mochila, some a coluna e compare com o preço à vista. Depois, compare o que faltou para a cesta em cada mês.
 
 A fala vem de `roteiros/curso.json` e não é reescrita aqui. Cada âncora é um trecho exato da fala; o tempo vem do áudio gerado. Texto na cena só em números, letras de loja, siglas e rótulos curtos (no mínimo 56 px, até seis palavras); a fala explica.
 
@@ -29,7 +29,7 @@ Duração estimada: 67 s (pela fala, com 7 s de pausas) · Elenco: Helena, Debin
 **Acervo usado:** elenco `helena`, `debinha-crianca`; cenário `vitrine-mochila`; objetos `mochila`, `cartaz-parcelas`, `recibo`, `calendario-meses`, `cadeado`, `total-parcelado`, `figurante-avo`. O que ainda falta desenhar está no [README](README.md).
 
 ## Clipe olitef-construtor-fundamentos-a06-p02 · O mesmo dinheiro compra a mesma coisa?
-Duração estimada: 80 s (pela fala, com 4 s de pausas) · Elenco: Helena, Dedé criança, Zappy · Cenário: banca de jornal, rua com etiquetas e a cesta da família
+Duração estimada: 84 s (pela fala, com 4 s de pausas) · Elenco: Helena, Dedé criança, Zappy · Cenário: banca de jornal, rua com etiquetas e a cesta da família
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -45,12 +45,12 @@ Duração estimada: 80 s (pela fala, com 4 s de pausas) · Elenco: Helena, Dedé
 | 10 | “a mesma cesta custa cento e dez” | comparação | Uma barra de cento e dez alinhada embaixo da de cem, na mesma escala. | sem personagem no quadro | barra de cem | comparar |
 | 11 | “o que acontece agora?” | comparação | O trecho que passa da barra de cem continua sem marca. **Pausa de 4 s.** | Helena volta, `escuta` | tudo | passar a vez |
 | 12 | “Na Planilha, registre as quatro parcelas da mochila, some a coluna e compare com o preço à vista.” | conjunto | Mostre a ficha de parcelas ao lado da coluna B e localize o botão Somar. | Helena apresenta o primeiro caso | objetos | retomar a primeira tarefa |
-| 13 | “Depois, compare o que faltou para a cesta em cada mês.” | conjunto | Ao lado, mostrar mesma cesta em dois meses ao lado das notas. Para terminar, devolver o foco ao primeiro caso. Nenhuma resposta marcada. | Helena acompanha a troca com o olhar | primeiro caso | situar a segunda tarefa |
+| 13 | “Depois, compare o que faltou para a cesta em cada mês.” | conjunto | Mostre a mesma cesta em dois meses ao lado das notas. Para terminar, devolver o foco ao primeiro caso. Nenhuma resposta marcada. | Helena acompanha a troca com o olhar | primeiro caso | situar a segunda tarefa |
 
 **Voz do Zappy:** “Mesmos vinte reais, mesmos cinco pacotes!” A Helena grava o clipe inteiro, com esta frase; na montagem, a voz dele entra no lugar.
 
 **Pausas de participação:** 1, somando 4 s. Nelas a imagem fica parada, Helena fica em escuta com a boca em repouso e nada se revela antes do fim.
 
-**Último quadro:** Os dois casos na ordem da atividade. Primeiro, mochila e quatro parcelas separadas. Depois, mesma cesta em dois meses ao lado das notas. O primeiro fica em destaque, sem solução.
+**Último quadro:** Primeira tarefa em foco, sem resposta selecionada.
 
 **Acervo usado:** elenco `helena`, `dede-crianca`, `zappy`; cenário `banca-cesta`; objetos `pacote-figurinhas`, `nota-dez`, `moeda`, `foto-moldura`, `etiquetas-cidade`, `lupa`, `cesta-compras`, `barra-cem`, `barra-cento-dez`, `figurante-jornaleiro`, `caso-1`, `caso-2`. O que ainda falta desenhar está no [README](README.md).

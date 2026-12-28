@@ -6,18 +6,18 @@
   "blocks": [
     {
       "key": "video-1",
-      "plannedVideo": "Título: Música sem sinal\n\nComparar armazenamento local e remoto e distinguir projeto editável de imagem exportada.\n\nVídeo ainda não gravado. Fala integral: computacao-construtor-a08-p01\n\nDemonstração dentro da plataforma. Copie Mapa de hoje da Nuvem para Este PC. Depois, desligue a internet e abra a cópia. O que está em Este PC abre mesmo sem sinal. Mostre o resultado antes de mudar a cena. Reserve a tentativa da criança para o Faça você."
+      "plannedVideo": "Título: Música sem sinal\n\nComparar armazenamento local e remoto e distinguir projeto editável de imagem exportada.\n\nVídeo ainda não gravado. Fala integral: computacao-construtor-a08-p01"
     },
     {
       "key": "video-2",
-      "plannedVideo": "Título: A receita e o bolo\n\nComparar armazenamento local e remoto e distinguir projeto editável de imagem exportada.\n\nVídeo ainda não gravado. Fala integral: computacao-construtor-a08-p02\n\nDemonstração dentro da plataforma. Desenhe uma seta para a placa da trilha. Depois, salve o projeto e exporte a imagem. O projeto continua dando para mudar. A imagem é para mostrar. Mostre o resultado antes de mudar a cena. Reserve a tentativa da criança para o Faça você."
+      "plannedVideo": "Título: A receita e o bolo\n\nComparar armazenamento local e remoto e distinguir projeto editável de imagem exportada.\n\nVídeo ainda não gravado. Fala integral: computacao-construtor-a08-p02\n\nDemonstração dentro da plataforma. Copie Mapa de hoje da Nuvem para Este PC. Depois, desligue a internet e abra a cópia. O que está em Este PC abre mesmo sem sinal. Mostre o resultado antes de mudar a cena. Reserve a tentativa da criança para o Faça você.\n\nDemonstração dentro da plataforma. Desenhe uma seta para a placa da trilha. Depois, salve o projeto e exporte a imagem. O projeto continua dando para mudar. A imagem é para mostrar. Mostre o resultado antes de mudar a cena. Reserve a tentativa da criança para o Faça você."
     },
     {
       "key": "faca-voce",
       "content": {
         "kind": "interactive",
         "title": "Faça você",
-        "instructions": "Siga os passos no alto do computador. Use a dica se precisar e confira no fim.",
+        "instructions": "Faça uma tarefa de cada vez. No computador, siga os passos no alto. Use a dica se precisar.",
         "hints": [],
         "required": true,
         "activity": {
@@ -167,7 +167,7 @@
             },
             {
               "key": "outro-caso",
-              "title": "A seta do cartaz",
+              "title": "A seta da trilha",
               "rever": "O projeto continua dando para mudar. A imagem é para mostrar.",
               "interaction": {
                 "version": 1,
@@ -179,7 +179,7 @@
                   "version": 1,
                   "id": "ct-0-8-2",
                   "band": "construtor",
-                  "title": "A seta do cartaz",
+                  "title": "A seta da trilha",
                   "goal": "Desenhe uma seta para a placa da trilha. Depois, salve o projeto e exporte a imagem.",
                   "help": "O projeto continua dando para mudar. A imagem é para mostrar.",
                   "apps": ["Desenho", "Arquivos", "Lixeira"],
@@ -191,7 +191,7 @@
                   "fields": [
                     {
                       "id": "fim",
-                      "label": "Para corrigir o título depois, qual arquivo você abre?",
+                      "label": "Para mudar a cor da seta no Desenho, qual arquivo você abre?",
                       "choices": ["Imagem exportada", "Projeto editável"]
                     }
                   ],
@@ -262,7 +262,7 @@
                     {
                       "key": "campo:fim",
                       "accept": ["Projeto editável"],
-                      "hint": "Um dos dois junta tudo numa figura só, que não dá mais para mudar.",
+                      "hint": "Qual dos dois guarda os quadradinhos para você pintar de novo?",
                       "when": [
                         {
                           "is": "Imagem exportada",

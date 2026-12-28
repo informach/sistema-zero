@@ -1,5 +1,7 @@
 # Educação financeira · Construtor · produção em flat 2D
 
+Antes de gravar, use o [mapa de roteiros, cenas e manifestos](../../REVISAO-2026-12-28.md). Nas aulas com computador, siga o [passo a passo da tela](../../simuladores/producao.md) e use o manifesto em `simuladores/cursos`.
+
 Vinte e seis clipes em treze aulas, animados no EdiSVG e montados no EdiAula, seguindo o contrato de [STORYBOARD-EDISVG.md](../../../../propostas/aulas-animadas-2026-12-21/STORYBOARD-EDISVG.md) e a [proposta de aulas animadas](../../../../propostas/aulas-animadas-2026-12-21/index.html). Duração estimada pela fala: 2053 s no total, de 64 a 109 s por clipe, já com 3 a 7 s de pausas de participação em cada um (uma ou duas pausas por clipe).
 
 | Arquivo | Para que serve |

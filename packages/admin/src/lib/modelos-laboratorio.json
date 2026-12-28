@@ -223,7 +223,7 @@
       "version": 1,
       "id": "ct-0-8-2",
       "band": "construtor",
-      "title": "A seta do cartaz",
+      "title": "A seta da trilha",
       "goal": "Desenhe uma seta para a placa da trilha. Depois, salve o projeto e exporte a imagem.",
       "help": "O projeto continua dando para mudar. A imagem é para mostrar.",
       "apps": ["Desenho", "Arquivos", "Lixeira"],
@@ -235,7 +235,7 @@
       "fields": [
         {
           "id": "fim",
-          "label": "Para corrigir o título depois, qual arquivo você abre?",
+          "label": "Para mudar a cor da seta no Desenho, qual arquivo você abre?",
           "choices": ["Imagem exportada", "Projeto editável"]
         }
       ],
@@ -306,7 +306,7 @@
         {
           "key": "campo:fim",
           "accept": ["Projeto editável"],
-          "hint": "Um dos dois junta tudo numa figura só, que não dá mais para mudar.",
+          "hint": "Qual dos dois guarda os quadradinhos para você pintar de novo?",
           "when": [
             {
               "is": "Imagem exportada",
@@ -1245,16 +1245,16 @@
   {
     "version": 1,
     "kind": "faisca_game",
-    "prompt": "Compare os dois carrinhos com uma caixa. Confira o frete e o desconto antes de decidir.",
-    "hints": ["O preço da caixa não conta tudo. Leia o frete e o desconto de cada carrinho."],
+    "prompt": "Compare o mesmo jogo de montar nos dois carrinhos. Inclua o frete antes de decidir.",
+    "hints": ["Some o frete ao preço de cada carrinho. Compare os totais."],
     "config": {
       "mechanic": "simulador",
       "version": 1,
       "id": "ct-1-3-1",
       "band": "construtor",
       "title": "A entrega também custa",
-      "goal": "Compare os dois carrinhos com uma caixa. Confira o frete e o desconto antes de decidir.",
-      "help": "O preço da caixa não conta tudo. Leia o frete e o desconto de cada carrinho.",
+      "goal": "Compare o mesmo jogo de montar nos dois carrinhos. Inclua o frete antes de decidir.",
+      "help": "Some o frete ao preço de cada carrinho. Compare os totais.",
       "apps": ["Mercado", "Calculadora"],
       "model": "desktop",
       "data": [],
@@ -1278,7 +1278,7 @@
           "title": "Ver o total de A",
           "app": "Mercado",
           "say": "Toque no carrinho A para ver o total.",
-          "tip": "Leia as linhas uma por uma: a caixa, o frete e o desconto.",
+          "tip": "Some o frete ao preço de cada carrinho. Compare os totais.",
           "done": [
             {
               "key": "somou:0"
@@ -1289,7 +1289,7 @@
           "title": "Ver o total de B",
           "app": "Mercado",
           "say": "Agora toque no carrinho B e compare os dois totais.",
-          "tip": "Leia as linhas uma por uma: a caixa, o frete e o desconto.",
+          "tip": "Some o frete ao preço de cada carrinho. Compare os totais.",
           "done": [
             {
               "key": "somou:0"
@@ -2040,16 +2040,16 @@
   {
     "version": 1,
     "kind": "faisca_game",
-    "prompt": "Compare os dois carrinhos com uma caixa. O A tem frete e um cupom confirmado. Confira tudo antes de decidir.",
-    "hints": ["O preço da caixa não conta tudo. Leia o frete e o desconto de cada carrinho."],
+    "prompt": "Compare o mesmo par de tênis nos dois carrinhos. No A, conte o frete e o desconto do cupom.",
+    "hints": ["Some o frete ao preço e tire o desconto onde houver cupom."],
     "config": {
       "mechanic": "simulador",
       "version": 1,
       "id": "ct-1-13-1",
       "band": "construtor",
       "title": "Frete e cupom",
-      "goal": "Compare os dois carrinhos com uma caixa. O A tem frete e um cupom confirmado. Confira tudo antes de decidir.",
-      "help": "O preço da caixa não conta tudo. Leia o frete e o desconto de cada carrinho.",
+      "goal": "Compare o mesmo par de tênis nos dois carrinhos. No A, conte o frete e o desconto do cupom.",
+      "help": "Some o frete ao preço e tire o desconto onde houver cupom.",
       "apps": ["Mercado", "Calculadora"],
       "model": "desktop",
       "data": [],
@@ -2059,7 +2059,7 @@
       "fields": [
         {
           "id": "fim",
-          "label": "Onde sai mais barato?",
+          "label": "Qual carrinho custa menos ou os dois custam igual?",
           "choices": ["Carrinho A", "Carrinho B", "Os dois custam igual"]
         },
         {
@@ -2073,7 +2073,7 @@
           "title": "Ver o total de A",
           "app": "Mercado",
           "say": "Toque no carrinho A para ver o total.",
-          "tip": "Leia as linhas uma por uma: a caixa, o frete e o desconto.",
+          "tip": "Some o frete ao preço e tire o desconto onde houver cupom.",
           "done": [
             {
               "key": "somou:0"
@@ -2084,7 +2084,7 @@
           "title": "Ver o total de B",
           "app": "Mercado",
           "say": "Agora toque no carrinho B e compare os dois totais.",
-          "tip": "Leia as linhas uma por uma: a caixa, o frete e o desconto.",
+          "tip": "Some o frete ao preço e tire o desconto onde houver cupom.",
           "done": [
             {
               "key": "somou:0"
@@ -2324,15 +2324,15 @@
   {
     "version": 1,
     "kind": "faisca_game",
-    "prompt": "Registre cada resposta na coluna do sabor escolhido. No fim, conte quantas crianças responderam.",
+    "prompt": "Leia o sabor no alto e toque no mesmo nome para registrar o voto. No fim, conte quantas crianças responderam.",
     "hints": ["Leia a resposta no alto e toque no mesmo nome. Cada voto aumenta uma barra."],
     "config": {
       "mechanic": "simulador",
       "version": 1,
       "id": "ct-2-45-1",
       "band": "construtor",
-      "title": "Uma pesquisa com 16 respostas",
-      "goal": "Registre cada resposta na coluna do sabor escolhido. No fim, conte quantas crianças responderam.",
+      "title": "O sabor preferido da turma",
+      "goal": "Leia o sabor no alto e toque no mesmo nome para registrar o voto. No fim, conte quantas crianças responderam.",
       "help": "Leia a resposta no alto e toque no mesmo nome. Cada voto aumenta uma barra.",
       "apps": ["Laboratório", "Calculadora"],
       "model": "desktop",

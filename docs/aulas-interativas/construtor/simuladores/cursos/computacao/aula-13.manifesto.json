@@ -6,18 +6,18 @@
   "blocks": [
     {
       "key": "video-1",
-      "plannedVideo": "Título: O acampamento sem tomada\n\nEscolher uma ferramenta adequada à tarefa e justificar a escolha conforme conexão, uso e recursos disponíveis.\n\nVídeo ainda não gravado. Fala integral: computacao-construtor-a13-p01\n\nDemonstração dentro da plataforma. Em Ajustes, desligue a internet. Em Texto, escreva “Três aves” e salve em Este PC com o nome Notas. Sem internet, só dá para salvar em Este PC. Mostre o resultado antes de mudar a cena. Reserve a tentativa da criança para o Faça você."
+      "plannedVideo": "Título: O acampamento sem tomada\n\nEscolher uma ferramenta adequada à tarefa e justificar a escolha conforme conexão, uso e recursos disponíveis.\n\nVídeo ainda não gravado. Fala integral: computacao-construtor-a13-p01"
     },
     {
       "key": "video-2",
-      "plannedVideo": "Título: Quem pode mexer\n\nEscolher uma ferramenta adequada à tarefa e justificar a escolha conforme conexão, uso e recursos disponíveis.\n\nVídeo ainda não gravado. Fala integral: computacao-construtor-a13-p02\n\nDemonstração dentro da plataforma. As duas equipes vão mexer no mesmo mapa. Na Nuvem, escolha Mapa e deixe a equipe mudar o arquivo. Ler deixa ver. Mudar é outra permissão. Mostre o resultado antes de mudar a cena. Reserve a tentativa da criança para o Faça você."
+      "plannedVideo": "Título: Quem pode mexer\n\nEscolher uma ferramenta adequada à tarefa e justificar a escolha conforme conexão, uso e recursos disponíveis.\n\nVídeo ainda não gravado. Fala integral: computacao-construtor-a13-p02\n\nDemonstração dentro da plataforma. Em Ajustes, desligue a internet. Em Texto, escreva “Três aves” e salve em Este PC com o nome Notas. Sem internet, só dá para salvar em Este PC. Mostre o resultado antes de mudar a cena. Reserve a tentativa da criança para o Faça você.\n\nDemonstração dentro da plataforma. As duas equipes vão mexer no mesmo mapa. Na Nuvem, escolha Mapa e deixe a equipe mudar o arquivo. Ler deixa ver. Mudar é outra permissão. Mostre o resultado antes de mudar a cena. Reserve a tentativa da criança para o Faça você."
     },
     {
       "key": "faca-voce",
       "content": {
         "kind": "interactive",
         "title": "Faça você",
-        "instructions": "Siga os passos no alto do computador. Use a dica se precisar e confira no fim.",
+        "instructions": "Faça uma tarefa de cada vez. No computador, siga os passos no alto. Use a dica se precisar.",
         "hints": [],
         "required": true,
         "activity": {

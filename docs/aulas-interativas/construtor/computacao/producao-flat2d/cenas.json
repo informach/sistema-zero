@@ -2689,7 +2689,8 @@
         "impressora-da-sala",
         "impressora-da-secretaria",
         "ave-no-galho",
-        "pecas-do-som"
+        "pecas-do-som",
+        "computador-da-missao"
       ],
       "planos": [
         {
@@ -2735,7 +2736,12 @@
         },
         {
           "ancora": "Agora é a sua vez:",
-          "plano": "medio-da-professora"
+          "plano": "conjunto"
+        },
+        {
+          "ancora": "Em Ajustes, escolha a saída. Em Arquivos, teste o canto.",
+          "plano": "detalhe",
+          "alvo": "computador-da-missao"
         }
       ],
       "eventos": [
@@ -2857,18 +2863,30 @@
         },
         {
           "ancora": "Agora é a sua vez:",
-          "alvo": "pecas-do-som",
+          "alvo": "computador-da-missao",
           "mecanismo": "aparecer",
-          "detalhe": "Helena volta ao primeiro plano; ao fundo, uma ave cantando num galho e as peças do caminho do som soltas, sem ligação"
+          "detalhe": "Helena apresenta a primeira tarefa. Mostre a ave e as peças do caminho do som soltas"
         },
         {
           "ancora": "Agora é a sua vez:",
           "alvo": "helena",
           "pose": "apresentar",
           "expressao": "satisfeita"
+        },
+        {
+          "ancora": "Em Ajustes, escolha a saída. Em Arquivos, teste o canto.",
+          "alvo": "computador-da-missao",
+          "mecanismo": "troca-de-estado",
+          "detalhe": "Aproxime Ajustes e as opções de saída. Em Arquivos, localize Canto da ave. Deixe o teste terminar antes de voltar ao caminho. Volte ao primeiro pedido sem entregar a solução"
+        },
+        {
+          "ancora": "Em Ajustes, escolha a saída. Em Arquivos, teste o canto.",
+          "alvo": "helena",
+          "pose": "apresentar",
+          "expressao": "satisfeita"
         }
       ],
-      "terminaEm": "a ave no galho e as peças do caminho do som soltas, sem ligação; Helena em escuta"
+      "terminaEm": "o primeiro pedido do Faça você em destaque, sem resposta marcada"
     },
     {
       "clipe": "computacao-construtor-a08-p01",
@@ -3114,7 +3132,8 @@
         "borracha",
         "bolo-e-receita",
         "tablet-e-servidor",
-        "cartaz-da-trilha"
+        "cartaz-da-trilha",
+        "computador-da-missao"
       ],
       "planos": [
         {
@@ -3159,7 +3178,12 @@
         },
         {
           "ancora": "Agora é a sua vez:",
-          "plano": "medio-da-professora"
+          "plano": "conjunto"
+        },
+        {
+          "ancora": "Desenhe a seta da placa, salve o projeto e exporte a imagem.",
+          "plano": "detalhe",
+          "alvo": "computador-da-missao"
         }
       ],
       "eventos": [
@@ -3263,18 +3287,30 @@
         },
         {
           "ancora": "Agora é a sua vez:",
-          "alvo": "tablet-e-servidor",
+          "alvo": "computador-da-missao",
           "mecanismo": "aparecer",
-          "detalhe": "Helena volta ao primeiro plano; ao fundo, o tablet da equipe ao lado do servidor da estação, e o cartaz da trilha, parados"
+          "detalhe": "Helena apresenta a primeira tarefa. Em Arquivos, mostre a Nuvem e Este PC. Com outro mapa, copie, cole, desligue a rede em Ajustes e espere a cópia abrir"
         },
         {
           "ancora": "Agora é a sua vez:",
           "alvo": "helena",
           "pose": "apresentar",
           "expressao": "satisfeita"
+        },
+        {
+          "ancora": "Desenhe a seta da placa, salve o projeto e exporte a imagem.",
+          "alvo": "computador-da-missao",
+          "mecanismo": "troca-de-estado",
+          "detalhe": "Em Desenho, enquadre a grade e o campo do nome. Destaque Salvar o projeto e depois Exportar imagem. Espere aparecerem os dois arquivos. Volte ao primeiro pedido sem entregar a solução"
+        },
+        {
+          "ancora": "Desenhe a seta da placa, salve o projeto e exporte a imagem.",
+          "alvo": "helena",
+          "pose": "apresentar",
+          "expressao": "satisfeita"
         }
       ],
-      "terminaEm": "o tablet, o servidor e o cartaz da trilha ao fundo, parados; Helena em escuta"
+      "terminaEm": "o primeiro pedido do Faça você em destaque, sem resposta marcada"
     },
     {
       "clipe": "computacao-construtor-a09-p01",
@@ -3457,7 +3493,7 @@
       "clipe": "computacao-construtor-a09-p02",
       "aula": 9,
       "titulo": "Uma tela de cada vez",
-      "duracaoEstimadaS": 67,
+      "duracaoEstimadaS": 66,
       "elenco": ["helena", "dede-crianca", "zappy"],
       "cenario": "patio-da-estacao",
       "objetos": [
@@ -3467,7 +3503,8 @@
         "tela-descoberta",
         "tela-pedido",
         "molduras-numeradas",
-        "mesa-do-atelie"
+        "mesa-do-atelie",
+        "computador-da-missao"
       ],
       "planos": [
         {
@@ -3512,7 +3549,12 @@
         },
         {
           "ancora": "Agora é a sua vez:",
-          "plano": "medio-da-professora"
+          "plano": "conjunto"
+        },
+        {
+          "ancora": "Em Slides, mostre o assunto e uma ideia de cuidado. Salve e apresente!",
+          "plano": "detalhe",
+          "alvo": "computador-da-missao"
         }
       ],
       "eventos": [
@@ -3616,18 +3658,30 @@
         },
         {
           "ancora": "Agora é a sua vez:",
-          "alvo": "mesa-do-atelie",
+          "alvo": "computador-da-missao",
           "mecanismo": "aparecer",
-          "detalhe": "Helena volta ao primeiro plano; ao fundo, uma folha de cartaz em branco e duas telas vazias"
+          "detalhe": "Helena apresenta a primeira tarefa. Enquadre o cartaz vazio com as opções de ilustração, mensagem e fundo"
         },
         {
           "ancora": "Agora é a sua vez:",
           "alvo": "helena",
           "pose": "apresentar",
           "expressao": "satisfeita"
+        },
+        {
+          "ancora": "Em Slides, mostre o assunto e uma ideia de cuidado. Salve e apresente!",
+          "alvo": "computador-da-missao",
+          "mecanismo": "troca-de-estado",
+          "detalhe": "Em Slides, acompanhe os campos na ordem da fala. Em outro exemplo, dê nome, salve e destaque Apresentar. Espere aparecer a apresentação. Volte ao primeiro pedido sem entregar a solução"
+        },
+        {
+          "ancora": "Em Slides, mostre o assunto e uma ideia de cuidado. Salve e apresente!",
+          "alvo": "helena",
+          "pose": "apresentar",
+          "expressao": "satisfeita"
         }
       ],
-      "terminaEm": "uma folha de cartaz em branco e duas telas vazias; Helena em escuta"
+      "terminaEm": "o primeiro pedido do Faça você em destaque, sem resposta marcada"
     },
     {
       "clipe": "computacao-construtor-a10-p01",
@@ -3806,7 +3860,7 @@
       "clipe": "computacao-construtor-a10-p02",
       "aula": 10,
       "titulo": "Todos são vacas?",
-      "duracaoEstimadaS": 66,
+      "duracaoEstimadaS": 67,
       "elenco": ["helena", "debinha-crianca"],
       "cenario": "van-da-expedicao",
       "objetos": [
@@ -3817,7 +3871,8 @@
         "balao-vazio",
         "etiqueta-da-origem",
         "caderno-de-viagem",
-        "mural-da-estacao"
+        "mural-da-estacao",
+        "computador-da-missao"
       ],
       "planos": [
         {
@@ -3861,7 +3916,12 @@
         },
         {
           "ancora": "Agora é a sua vez:",
-          "plano": "medio-da-professora"
+          "plano": "conjunto"
+        },
+        {
+          "ancora": "Depois, confira o palpite sobre as aves.",
+          "plano": "detalhe",
+          "alvo": "computador-da-missao"
         }
       ],
       "eventos": [
@@ -3971,18 +4031,30 @@
         },
         {
           "ancora": "Agora é a sua vez:",
-          "alvo": "mural-da-estacao",
+          "alvo": "computador-da-missao",
           "mecanismo": "aparecer",
-          "detalhe": "Helena volta ao primeiro plano; ao fundo, o mural da estação com os avisos sobre a ponte e uma planilha de aves, parados"
+          "detalhe": "Helena apresenta a primeira tarefa. Mostre a busca, a data e a autoria. Em outra notícia, localize Citar esta fonte e volte à lista sem selecionar as respostas da missão"
         },
         {
           "ancora": "Agora é a sua vez:",
           "alvo": "helena",
           "pose": "apresentar",
           "expressao": "satisfeita"
+        },
+        {
+          "ancora": "Depois, confira o palpite sobre as aves.",
+          "alvo": "computador-da-missao",
+          "mecanismo": "troca-de-estado",
+          "detalhe": "Mostre o palpite e o espaço para indicar a origem da conclusão. Volte ao primeiro pedido sem entregar a solução"
+        },
+        {
+          "ancora": "Depois, confira o palpite sobre as aves.",
+          "alvo": "helena",
+          "pose": "apresentar",
+          "expressao": "satisfeita"
         }
       ],
-      "terminaEm": "o mural da estação com os avisos da ponte e a planilha de aves ao fundo; Helena em escuta"
+      "terminaEm": "o primeiro pedido do Faça você em destaque, sem resposta marcada"
     },
     {
       "clipe": "computacao-construtor-a11-p01",
@@ -4154,7 +4226,7 @@
       "clipe": "computacao-construtor-a11-p02",
       "aula": 11,
       "titulo": "Pode usar?",
-      "duracaoEstimadaS": 65,
+      "duracaoEstimadaS": 64,
       "elenco": ["helena", "debinha-crianca", "zappy"],
       "cenario": "sala-da-estacao",
       "objetos": [
@@ -4166,7 +4238,8 @@
         "silhuetas-dos-autores",
         "tres-imagens",
         "faixa-de-credito",
-        "icones-de-som"
+        "icones-de-som",
+        "computador-da-missao"
       ],
       "planos": [
         {
@@ -4213,7 +4286,12 @@
         },
         {
           "ancora": "Agora é a sua vez:",
-          "plano": "medio-da-professora"
+          "plano": "conjunto"
+        },
+        {
+          "ancora": "Depois, escolha um som e dê o crédito.",
+          "plano": "detalhe",
+          "alvo": "computador-da-missao"
         }
       ],
       "eventos": [
@@ -4317,18 +4395,30 @@
         },
         {
           "ancora": "Agora é a sua vez:",
-          "alvo": "icones-de-som",
+          "alvo": "computador-da-missao",
           "mecanismo": "aparecer",
-          "detalhe": "Helena volta ao primeiro plano; ao fundo, uma ficha de contagem em branco e três arquivos de som em ícones de nota musical, parados"
+          "detalhe": "Helena apresenta a primeira tarefa. Em Mensagens, aproxime o seletor de anexo e o campo do recado. Mostre onde conferir o nome do arquivo antes de enviar"
         },
         {
           "ancora": "Agora é a sua vez:",
           "alvo": "helena",
           "pose": "apresentar",
           "expressao": "satisfeita"
+        },
+        {
+          "ancora": "Depois, escolha um som e dê o crédito.",
+          "alvo": "computador-da-missao",
+          "mecanismo": "troca-de-estado",
+          "detalhe": "Enquadre as opções de som e a área do crédito. Volte ao primeiro pedido sem entregar a solução"
+        },
+        {
+          "ancora": "Depois, escolha um som e dê o crédito.",
+          "alvo": "helena",
+          "pose": "apresentar",
+          "expressao": "satisfeita"
         }
       ],
-      "terminaEm": "a ficha de contagem em branco e os três sons em ícones, parados; Helena em escuta"
+      "terminaEm": "o primeiro pedido do Faça você em destaque, sem resposta marcada"
     },
     {
       "clipe": "computacao-construtor-a12-p01",
@@ -4506,7 +4596,7 @@
       "clipe": "computacao-construtor-a12-p02",
       "aula": 12,
       "titulo": "O drone da brigada",
-      "duracaoEstimadaS": 68,
+      "duracaoEstimadaS": 67,
       "elenco": ["helena", "debinha-crianca", "zappy"],
       "cenario": "mata-com-torre",
       "objetos": [
@@ -4518,7 +4608,8 @@
         "cartoes-vantagem-e-cuidado",
         "manchete-vazia",
         "caderneta-de-campo",
-        "camera-noturna"
+        "camera-noturna",
+        "computador-da-missao"
       ],
       "planos": [
         {
@@ -4558,7 +4649,12 @@
         },
         {
           "ancora": "Agora é a sua vez:",
-          "plano": "medio-da-professora"
+          "plano": "conjunto"
+        },
+        {
+          "ancora": "Em Texto, anote uma vantagem da câmera e um cuidado. Salve a nota.",
+          "plano": "detalhe",
+          "alvo": "computador-da-missao"
         }
       ],
       "eventos": [
@@ -4662,18 +4758,30 @@
         },
         {
           "ancora": "Agora é a sua vez:",
-          "alvo": "camera-noturna",
+          "alvo": "computador-da-missao",
           "mecanismo": "aparecer",
-          "detalhe": "Helena volta ao primeiro plano; ao fundo, uma caderneta de campo e uma câmera noturna presa numa árvore, paradas"
+          "detalhe": "Helena apresenta a primeira tarefa. Mostre a reportagem, com espaços para a mudança e o que falta revisar"
         },
         {
           "ancora": "Agora é a sua vez:",
           "alvo": "helena",
           "pose": "apresentar",
           "expressao": "satisfeita"
+        },
+        {
+          "ancora": "Em Texto, anote uma vantagem da câmera e um cuidado. Salve a nota.",
+          "alvo": "computador-da-missao",
+          "mecanismo": "troca-de-estado",
+          "detalhe": "Em Texto, realce uma linha de cada vez. Depois, enquadre o campo do nome e Salvar. Volte ao primeiro pedido sem entregar a solução"
+        },
+        {
+          "ancora": "Em Texto, anote uma vantagem da câmera e um cuidado. Salve a nota.",
+          "alvo": "helena",
+          "pose": "apresentar",
+          "expressao": "satisfeita"
         }
       ],
-      "terminaEm": "a caderneta de campo e a câmera noturna presa na árvore; Helena em escuta"
+      "terminaEm": "o primeiro pedido do Faça você em destaque, sem resposta marcada"
     },
     {
       "clipe": "computacao-construtor-a13-p01",
@@ -4858,7 +4966,7 @@
       "clipe": "computacao-construtor-a13-p02",
       "aula": 13,
       "titulo": "Quem pode mexer",
-      "duracaoEstimadaS": 68,
+      "duracaoEstimadaS": 67,
       "elenco": ["helena", "debinha-crianca", "zappy"],
       "cenario": "cidade-tres-casas",
       "objetos": [
@@ -4868,7 +4976,8 @@
         "documento-compartilhado",
         "icones-de-permissao",
         "icone-professora",
-        "mapa-da-reserva"
+        "mapa-da-reserva",
+        "computador-da-missao"
       ],
       "planos": [
         {
@@ -4914,7 +5023,12 @@
         },
         {
           "ancora": "Agora é a sua vez:",
-          "plano": "medio-da-professora"
+          "plano": "conjunto"
+        },
+        {
+          "ancora": "Com sinal, libere a edição do mapa na Nuvem.",
+          "plano": "detalhe",
+          "alvo": "computador-da-missao"
         }
       ],
       "eventos": [
@@ -5024,18 +5138,30 @@
         },
         {
           "ancora": "Agora é a sua vez:",
-          "alvo": "mapa-da-reserva",
+          "alvo": "computador-da-missao",
           "mecanismo": "aparecer",
-          "detalhe": "Helena volta ao primeiro plano; ao fundo, o vale sem sinal com o caderno e o tablet, e o mapa da reserva entre duas salas, parados"
+          "detalhe": "Helena apresenta a primeira tarefa. Mostre a rede desligada, as linhas de Texto e o destino Este PC. Espere o salvamento de uma nota de exemplo"
         },
         {
           "ancora": "Agora é a sua vez:",
           "alvo": "helena",
           "pose": "apresentar",
           "expressao": "satisfeita"
+        },
+        {
+          "ancora": "Com sinal, libere a edição do mapa na Nuvem.",
+          "alvo": "computador-da-missao",
+          "mecanismo": "troca-de-estado",
+          "detalhe": "Mostre a rede ativa. Na Nuvem, selecione Mapa e destaque Compartilhar. Deixe as permissões em aberto. Volte ao primeiro pedido sem entregar a solução"
+        },
+        {
+          "ancora": "Com sinal, libere a edição do mapa na Nuvem.",
+          "alvo": "helena",
+          "pose": "apresentar",
+          "expressao": "satisfeita"
         }
       ],
-      "terminaEm": "o vale sem sinal e o mapa da reserva entre duas salas, parados; Helena em escuta"
+      "terminaEm": "o primeiro pedido do Faça você em destaque, sem resposta marcada"
     },
     {
       "clipe": "computacao-construtor-a14-p01",
@@ -5199,7 +5325,7 @@
       "clipe": "computacao-construtor-a14-p02",
       "aula": 14,
       "titulo": "Antes de publicar",
-      "duracaoEstimadaS": 67,
+      "duracaoEstimadaS": 66,
       "elenco": ["helena", "dede-crianca", "debinha-crianca", "zappy"],
       "cenario": "corredor-da-escola",
       "objetos": [
@@ -5211,7 +5337,8 @@
         "faixa-de-credito",
         "tres-conferencias",
         "caderno-de-registros",
-        "boletim-da-estacao"
+        "boletim-da-estacao",
+        "computador-da-missao"
       ],
       "planos": [
         {
@@ -5256,7 +5383,12 @@
         },
         {
           "ancora": "Agora é a sua vez:",
-          "plano": "medio-da-professora"
+          "plano": "conjunto"
+        },
+        {
+          "ancora": "Leia os registros. Envie a imagem autorizada e dê o crédito.",
+          "plano": "detalhe",
+          "alvo": "computador-da-missao"
         }
       ],
       "eventos": [
@@ -5366,18 +5498,30 @@
         },
         {
           "ancora": "Agora é a sua vez:",
-          "alvo": "boletim-da-estacao",
+          "alvo": "computador-da-missao",
           "mecanismo": "aparecer",
-          "detalhe": "Helena volta ao primeiro plano; ao fundo, o caderno de registros das aves e o boletim da Estação da Mata em branco"
+          "detalhe": "Helena apresenta a primeira tarefa. Enquadre o filtro vazio da contagem de aves"
         },
         {
           "ancora": "Agora é a sua vez:",
           "alvo": "helena",
           "pose": "apresentar",
           "expressao": "satisfeita"
+        },
+        {
+          "ancora": "Leia os registros. Envie a imagem autorizada e dê o crédito.",
+          "alvo": "computador-da-missao",
+          "mecanismo": "troca-de-estado",
+          "detalhe": "Passe de Registros ao seletor de anexo em Mensagens. Enquadre a área do recado, a manchete e o crédito na ordem da fala. Volte ao primeiro pedido sem entregar a solução"
+        },
+        {
+          "ancora": "Leia os registros. Envie a imagem autorizada e dê o crédito.",
+          "alvo": "helena",
+          "pose": "apresentar",
+          "expressao": "satisfeita"
         }
       ],
-      "terminaEm": "o caderno de registros das aves e o boletim da estação em branco; Helena em escuta"
+      "terminaEm": "o primeiro pedido do Faça você em destaque, sem resposta marcada"
     }
   ]
 }

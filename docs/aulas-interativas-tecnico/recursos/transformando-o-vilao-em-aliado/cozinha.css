@@ -1,43 +1,252 @@
 /* O mesmo tabuleiro e as mesmas setas dos dois testes em vídeo. */
-.bancada4{display:grid;align-items:start;gap:14px;grid-template-columns:minmax(0,1fr)}
-.bancada4>*{min-width:0}
-.painel-robo{padding:12px;border-radius:19px;background:var(--sz-familia-chao);border:1px solid var(--sz-familia-linha)}
-.painel-robo svg.tab{margin:0 auto;max-width:360px;max-height:none;outline:3px solid var(--sz-card)}
-.bancada4 .fita{margin:11px 0 0;color:var(--sz-familia-marinho);text-align:center;font-size:.92rem;letter-spacing:0}
-.roteiro{display:flex;justify-content:center;gap:clamp(4px,1.1vw,8px);padding:14px 0 0}
-.roteiro span{flex:1;min-width:0;max-width:40px;text-align:center;font-size:.8rem;line-height:1.2}
-.roteiro svg{display:block;width:100%;padding:2px;aspect-ratio:1;color:var(--sz-on-action);background:var(--sz-action);border-radius:22%;margin:0 0 6px;box-shadow:0 3px 0 var(--sz-action-step)}
-.roteiro .andou svg{background:#0d7777;box-shadow:0 3px 0 #154961}
-.roteiro .proxima svg{background:#ffca44;color:var(--sz-familia-marinho);box-shadow:0 3px 0 #915519}
-.roteiro .travou svg{background:#ad362c;box-shadow:0 3px 0 #76291f}
-.roteiro .travou b{color:#9c2f1f;text-decoration:underline}
-.bancada4 fieldset{margin:0 0 9px}
-.missao,.reparo{background:var(--sz-familia-estrela-suave);border:none;color:var(--sz-familia-marinho);padding:14px}
-.bancada4 .missao strong,.bancada4 .reparo strong{color:var(--sz-familia-marinho)}
-.missao .acao{display:block;margin:12px auto 5px;width:100%;text-align:center;padding-inline:6px}
-.bancada4 .nota{margin:0 0 12px;padding:14px}
-.bancada4 .reparo fieldset{margin-top:14px}
-.contando{background:var(--sz-parte-aprender-suave)}
-.contando strong{color:var(--sz-familia-marinho)}
-.edicao{display:flex;align-items:center;justify-content:space-between;color:var(--sz-ink-muted);font-size:.94rem}
-.edicao button{padding:7px 10px}
-.direcoes{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:5px}
-.direcoes button{display:flex;min-width:0;flex-direction:column;align-items:center;justify-content:center;gap:4px;font-size:.86rem;padding:6px 1px 8px}
-.direcoes svg{width:27px;color:var(--sz-action)}
-button:disabled,button.acao:disabled,.direcoes button:disabled svg{box-shadow:none;background:var(--sz-familia-chao);border-color:var(--sz-familia-linha);color:var(--sz-ink-muted)}
-.distancia{display:grid;grid-template-columns:1fr 1.15fr 1fr;gap:6px;margin-bottom:6px}
-.distancia button{padding:6px 0}
-.circuito4{overflow:hidden;border-radius:17px;border:2px solid var(--sz-familia-linha)}
-.circuito4 svg{display:block;width:100%}
-.tempos{display:grid;grid-template-columns:1fr 1.4fr;gap:6px}
-.tempos span{display:grid;align-content:space-between;padding:8px;border-radius:12px;background:var(--sz-familia-chao)}
-.tempos b{display:block;font:800 1.25rem/1.15 "Baloo 2",sans-serif}
-.bancada4 .escolhas{grid-template-columns:1fr}
-.reparo legend:focus-visible{outline:3px solid var(--sz-familia-marinho);outline-offset:2px;border-radius:6px;padding:3px 6px;margin-bottom:7px}
-.corrida .escolhas .cena{width:49px;height:40px}
-.corrida .escolhas svg{width:43px}
-.corrida .escolhas button{padding:6px 8px;gap:7px}
-@media(min-width:680px){.bancada4{grid-template-columns:1fr 1fr;gap:18px}.corrida{grid-template-columns:1.13fr 1fr}}
-@media(max-width:395px),(min-width:680px) and (max-width:730px){.direcoes{grid-template-columns:1fr 1fr}.direcoes button{flex-direction:row;padding-inline:0;gap:3px}.direcoes svg{width:22px}.bancada4 .reparo{padding:10px}}
-@media(max-width:326px){.testar button{font-size:.92rem;padding:9px 5px}.bancada4 .missao,.painel-robo{padding:9px}.distancia button{font-size:.9rem}.direcoes button{font-size:.81rem}.direcoes svg{width:19px}}
-@media(forced-colors:active){.roteiro svg,.direcoes svg{border:1px solid ButtonText}.roteiro .travou svg{outline:3px double ButtonText}}
+.bancada4 {
+  display: grid;
+  align-items: start;
+  gap: 14px;
+  grid-template-columns: minmax(0, 1fr);
+}
+.bancada4 > * {
+  min-width: 0;
+}
+.painel-robo {
+  padding: 12px;
+  border-radius: 19px;
+  background: var(--sz-familia-chao);
+  border: 1px solid var(--sz-familia-linha);
+}
+.painel-robo svg.tab {
+  margin: 0 auto;
+  max-width: 360px;
+  max-height: none;
+  outline: 3px solid var(--sz-card);
+}
+.bancada4 .fita {
+  margin: 11px 0 0;
+  color: var(--sz-familia-marinho);
+  text-align: center;
+  font-size: 0.92rem;
+  letter-spacing: 0;
+}
+.roteiro {
+  display: flex;
+  justify-content: center;
+  gap: clamp(4px, 1.1vw, 8px);
+  padding: 14px 0 0;
+}
+.roteiro span {
+  flex: 1;
+  min-width: 0;
+  max-width: 40px;
+  text-align: center;
+  font-size: 0.8rem;
+  line-height: 1.2;
+}
+.roteiro svg {
+  display: block;
+  width: 100%;
+  padding: 2px;
+  aspect-ratio: 1;
+  color: var(--sz-on-action);
+  background: var(--sz-action);
+  border-radius: 22%;
+  margin: 0 0 6px;
+  box-shadow: 0 3px 0 var(--sz-action-step);
+}
+.roteiro .andou svg {
+  background: #0d7777;
+  box-shadow: 0 3px 0 #154961;
+}
+.roteiro .proxima svg {
+  background: #ffca44;
+  color: var(--sz-familia-marinho);
+  box-shadow: 0 3px 0 #915519;
+}
+.roteiro .travou svg {
+  background: #ad362c;
+  box-shadow: 0 3px 0 #76291f;
+}
+.roteiro .travou b {
+  color: #9c2f1f;
+  text-decoration: underline;
+}
+.bancada4 fieldset {
+  margin: 0 0 9px;
+}
+.missao,
+.reparo {
+  background: var(--sz-familia-estrela-suave);
+  border: none;
+  color: var(--sz-familia-marinho);
+  padding: 14px;
+}
+.bancada4 .missao strong,
+.bancada4 .reparo strong {
+  color: var(--sz-familia-marinho);
+}
+.missao .acao {
+  display: block;
+  margin: 12px auto 5px;
+  width: 100%;
+  text-align: center;
+  padding-inline: 6px;
+}
+.bancada4 .nota {
+  margin: 0 0 12px;
+  padding: 14px;
+}
+.bancada4 .reparo fieldset {
+  margin-top: 14px;
+}
+.contando {
+  background: var(--sz-parte-aprender-suave);
+}
+.contando strong {
+  color: var(--sz-familia-marinho);
+}
+.edicao {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  color: var(--sz-ink-muted);
+  font-size: 0.94rem;
+}
+.edicao button {
+  padding: 7px 10px;
+}
+.direcoes {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 5px;
+}
+.direcoes button {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  font-size: 0.86rem;
+  padding: 6px 1px 8px;
+}
+.direcoes svg {
+  width: 27px;
+  color: var(--sz-action);
+}
+button:disabled,
+button.acao:disabled,
+.direcoes button:disabled svg {
+  box-shadow: none;
+  background: var(--sz-familia-chao);
+  border-color: var(--sz-familia-linha);
+  color: var(--sz-ink-muted);
+}
+.distancia {
+  display: grid;
+  grid-template-columns: 1fr 1.15fr 1fr;
+  gap: 6px;
+  margin-bottom: 6px;
+}
+.distancia button {
+  padding: 6px 0;
+}
+.circuito4 {
+  overflow: hidden;
+  border-radius: 17px;
+  border: 2px solid var(--sz-familia-linha);
+}
+.circuito4 svg {
+  display: block;
+  width: 100%;
+}
+.tempos {
+  display: grid;
+  grid-template-columns: 1fr 1.4fr;
+  gap: 6px;
+}
+.tempos span {
+  display: grid;
+  align-content: space-between;
+  padding: 8px;
+  border-radius: 12px;
+  background: var(--sz-familia-chao);
+}
+.tempos b {
+  display: block;
+  font:
+    800 1.25rem / 1.15 "Baloo 2",
+    sans-serif;
+}
+.bancada4 .escolhas {
+  grid-template-columns: 1fr;
+}
+.reparo legend:focus-visible {
+  outline: 3px solid var(--sz-familia-marinho);
+  outline-offset: 2px;
+  border-radius: 6px;
+  padding: 3px 6px;
+  margin-bottom: 7px;
+}
+.corrida .escolhas .cena {
+  width: 49px;
+  height: 40px;
+}
+.corrida .escolhas svg {
+  width: 43px;
+}
+.corrida .escolhas button {
+  padding: 6px 8px;
+  gap: 7px;
+}
+@media (min-width: 680px) {
+  .bancada4 {
+    grid-template-columns: 1fr 1fr;
+    gap: 18px;
+  }
+  .corrida {
+    grid-template-columns: 1.13fr 1fr;
+  }
+}
+@media (max-width: 395px), (min-width: 680px) and (max-width: 730px) {
+  .direcoes {
+    grid-template-columns: 1fr 1fr;
+  }
+  .direcoes button {
+    flex-direction: row;
+    padding-inline: 0;
+    gap: 3px;
+  }
+  .direcoes svg {
+    width: 22px;
+  }
+  .bancada4 .reparo {
+    padding: 10px;
+  }
+}
+@media (max-width: 326px) {
+  .testar button {
+    font-size: 0.92rem;
+    padding: 9px 5px;
+  }
+  .bancada4 .missao,
+  .painel-robo {
+    padding: 9px;
+  }
+  .distancia button {
+    font-size: 0.9rem;
+  }
+  .direcoes button {
+    font-size: 0.81rem;
+  }
+  .direcoes svg {
+    width: 19px;
+  }
+}
+@media (forced-colors: active) {
+  .roteiro svg,
+  .direcoes svg {
+    border: 1px solid ButtonText;
+  }
+  .roteiro .travou svg {
+    outline: 3px double ButtonText;
+  }
+}

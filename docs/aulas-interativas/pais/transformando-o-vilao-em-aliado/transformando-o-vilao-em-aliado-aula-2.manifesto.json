@@ -44,17 +44,13 @@
       "title": "A mochila da piscina",
       "objective": "Perceber quando é preciso manter duas informações na cabeça ao mesmo tempo.",
       "intent": "explanation",
-      "blockKeys": [
-        "video-a2-mochila"
-      ],
+      "blockKeys": ["video-a2-mochila"],
       "workspaceKey": null,
       "externalTool": null,
       "pendingMedia": [],
       "completion": {
         "version": 1,
-        "blockIds": [
-          "video-a2-mochila"
-        ]
+        "blockIds": ["video-a2-mochila"]
       }
     },
     {
@@ -62,17 +58,13 @@
       "title": "Esperar a vez e mudar o plano",
       "objective": "Distinguir segurar uma reação de buscar outra saída quando a situação muda.",
       "intent": "explanation",
-      "blockKeys": [
-        "video-a2-mudanca"
-      ],
+      "blockKeys": ["video-a2-mudanca"],
       "workspaceKey": null,
       "externalTool": null,
       "pendingMedia": [],
       "completion": {
         "version": 1,
-        "blockIds": [
-          "video-a2-mudanca"
-        ]
+        "blockIds": ["video-a2-mudanca"]
       }
     },
     {
@@ -80,26 +72,15 @@
       "title": "Quanto da solução ficou com ele?",
       "objective": "Experimentar uma ajuda que devolve a próxima decisão e reconhecer o mesmo esforço na escola.",
       "intent": "explanation",
-      "blockKeys": [
-        "video-a2-ajuda",
-        "pratica-a2",
-        "resumo-a2"
-      ],
+      "blockKeys": ["video-a2-ajuda", "pratica-a2", "resumo-a2"],
       "workspaceKey": null,
       "externalTool": null,
       "pendingMedia": [],
       "completion": {
         "version": 1,
-        "blockIds": [
-          "video-a2-ajuda"
-        ]
+        "blockIds": ["video-a2-ajuda"]
       }
     }
   ],
-  "retireBlockKeys": [
-    "video-a2-por-dentro",
-    "video-a2-autoria",
-    "para-casa-a2",
-    "quiz-a2"
-  ]
+  "retireBlockKeys": ["video-a2-por-dentro", "video-a2-autoria", "para-casa-a2", "quiz-a2"]
 }

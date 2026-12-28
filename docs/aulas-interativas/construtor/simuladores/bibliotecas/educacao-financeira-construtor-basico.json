@@ -73,7 +73,7 @@
           "Na próxima compra, comparem juntos o preço, o frete e o desconto antes de escolher."
         ],
         "professionalGuidance": [
-          "Rodada 1: Dois carrinhos. Compare os dois carrinhos com uma caixa. Confira o frete e o desconto antes de decidir. → A caixa de A é mais barata, mas o frete leva o total a R$ 14. O carrinho B sai por R$ 13.",
+          "Rodada 1: Dois carrinhos. Compare o preço da caixa de lápis nos dois carrinhos. Inclua o frete antes de decidir. → A caixa de A é mais barata, mas o frete leva o total a R$ 14. O carrinho B sai por R$ 13.",
           "Rodada 2: O desconto engana?. O carrinho B tem um cupom de R$ 5. O carrinho A não tem cupom, mas tem frete. Veja os dois totais. → A custa R$ 28 e B custa R$ 31, mesmo com cupom. O desconto só vale a pena quando o total fica menor.",
           "Rodada 3: O Pix da feira. Simule um Pix de R$ 19 para a feira. Confira o saldo depois do pagamento. → De R$ 60 saíram R$ 19 e ficaram R$ 41. O comprovante mostra as duas pontas: antes e agora."
         ],
@@ -106,18 +106,16 @@
                   "interaction": {
                     "version": 1,
                     "kind": "faisca_game",
-                    "prompt": "Compare os dois carrinhos com uma caixa. Confira o frete e o desconto antes de decidir.",
-                    "hints": [
-                      "O preço da caixa não conta tudo. Leia o frete e o desconto de cada carrinho."
-                    ],
+                    "prompt": "Compare o preço da caixa de lápis nos dois carrinhos. Inclua o frete antes de decidir.",
+                    "hints": ["Some o frete ao preço de cada carrinho. Compare os totais."],
                     "config": {
                       "mechanic": "simulador",
                       "version": 1,
                       "id": "lab-2-0-0-0",
                       "band": "construtor",
                       "title": "Dois carrinhos",
-                      "goal": "Compare os dois carrinhos com uma caixa. Confira o frete e o desconto antes de decidir.",
-                      "help": "O preço da caixa não conta tudo. Leia o frete e o desconto de cada carrinho.",
+                      "goal": "Compare o preço da caixa de lápis nos dois carrinhos. Inclua o frete antes de decidir.",
+                      "help": "Some o frete ao preço de cada carrinho. Compare os totais.",
                       "apps": ["Mercado", "Calculadora"],
                       "model": "desktop",
                       "data": [],
@@ -136,7 +134,7 @@
                           "title": "Ver o total de A",
                           "app": "Mercado",
                           "say": "Toque no carrinho A para ver o total.",
-                          "tip": "Leia as linhas uma por uma: a caixa, o frete e o desconto.",
+                          "tip": "Some o frete ao preço de cada carrinho. Compare os totais.",
                           "done": [
                             {
                               "key": "somou:0"
@@ -147,7 +145,7 @@
                           "title": "Ver o total de B",
                           "app": "Mercado",
                           "say": "Agora toque no carrinho B e compare os dois totais.",
-                          "tip": "Leia as linhas uma por uma: a caixa, o frete e o desconto.",
+                          "tip": "Some o frete ao preço de cada carrinho. Compare os totais.",
                           "done": [
                             {
                               "key": "somou:0"
@@ -254,9 +252,7 @@
                     "version": 1,
                     "kind": "faisca_game",
                     "prompt": "O carrinho B tem um cupom de R$ 5. O carrinho A não tem cupom, mas tem frete. Veja os dois totais.",
-                    "hints": [
-                      "O preço da caixa não conta tudo. Leia o frete e o desconto de cada carrinho."
-                    ],
+                    "hints": ["Some o frete ao preço e tire o desconto onde houver cupom."],
                     "config": {
                       "mechanic": "simulador",
                       "version": 1,
@@ -264,7 +260,7 @@
                       "band": "construtor",
                       "title": "O desconto engana?",
                       "goal": "O carrinho B tem um cupom de R$ 5. O carrinho A não tem cupom, mas tem frete. Veja os dois totais.",
-                      "help": "O preço da caixa não conta tudo. Leia o frete e o desconto de cada carrinho.",
+                      "help": "Some o frete ao preço e tire o desconto onde houver cupom.",
                       "apps": ["Mercado", "Calculadora"],
                       "model": "desktop",
                       "data": [],
@@ -283,7 +279,7 @@
                           "title": "Ver o total de A",
                           "app": "Mercado",
                           "say": "Toque no carrinho A para ver o total.",
-                          "tip": "Leia as linhas uma por uma: a caixa, o frete e o desconto.",
+                          "tip": "Some o frete ao preço e tire o desconto onde houver cupom.",
                           "done": [
                             {
                               "key": "somou:0"
@@ -294,7 +290,7 @@
                           "title": "Ver o total de B",
                           "app": "Mercado",
                           "say": "Agora toque no carrinho B e compare os dois totais.",
-                          "tip": "Leia as linhas uma por uma: a caixa, o frete e o desconto.",
+                          "tip": "Some o frete ao preço e tire o desconto onde houver cupom.",
                           "done": [
                             {
                               "key": "somou:0"

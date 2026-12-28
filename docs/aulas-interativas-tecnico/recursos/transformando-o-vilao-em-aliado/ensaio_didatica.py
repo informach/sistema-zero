@@ -42,5 +42,5 @@ def publicar(ensaios, prod, fontes, put):
     def js(value):
         return json.dumps(value,ensure_ascii=False,separators=(',',':')).replace('</',r'<\/')
     pagina = Path(__file__).with_name('ensaio.html').read_text(encoding='utf8')
-    put(prod/'ensaio.html',pagina.replace('__FONTES__',fontes).replace('__AULAS__',js(ensaios)).replace('__ARTES__',js(artes)))
+    put(prod/'ensaio.html',pagina.replace('/*__FONTES__*/',fontes).replace('__AULAS__',js(ensaios)).replace('__ARTES__',js(artes)))
     put(prod/'aula-1.ensaio.html','<!doctype html><html lang="pt-BR"><meta charset="utf-8"><title>Ensaio da primeira aula</title><a href="ensaio.html#1">Abrir a primeira aula</a><script>location.replace("ensaio.html#1")</script></html>')

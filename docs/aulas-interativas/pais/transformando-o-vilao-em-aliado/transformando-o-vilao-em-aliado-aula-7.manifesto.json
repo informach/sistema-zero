@@ -44,17 +44,13 @@
       "title": "A ideia nasceu de um interesse",
       "objective": "Reconhecer por que alguém pode gostar de criar um jogo mesmo sem experiência técnica.",
       "intent": "explanation",
-      "blockKeys": [
-        "video-a7-filhote"
-      ],
+      "blockKeys": ["video-a7-filhote"],
       "workspaceKey": null,
       "externalTool": null,
       "pendingMedia": [],
       "completion": {
         "version": 1,
-        "blockIds": [
-          "video-a7-filhote"
-        ]
+        "blockIds": ["video-a7-filhote"]
       }
     },
     {
@@ -62,17 +58,13 @@
       "title": "Mudar uma coisa e conferir",
       "objective": "Contrastar acertar uma vez com testar se as pistas distinguem uma resposta.",
       "intent": "explanation",
-      "blockKeys": [
-        "video-a7-pistas"
-      ],
+      "blockKeys": ["video-a7-pistas"],
       "workspaceKey": null,
       "externalTool": null,
       "pendingMedia": [],
       "completion": {
         "version": 1,
-        "blockIds": [
-          "video-a7-pistas"
-        ]
+        "blockIds": ["video-a7-pistas"]
       }
     },
     {
@@ -80,19 +72,13 @@
       "title": "O que a tela acrescenta?",
       "objective": "Entender a utilidade de instruções precisas e experimentar o ciclo de criação sem programar.",
       "intent": "explanation",
-      "blockKeys": [
-        "video-a7-instrucoes",
-        "pratica-a7",
-        "resumo-a7"
-      ],
+      "blockKeys": ["video-a7-instrucoes", "pratica-a7", "resumo-a7"],
       "workspaceKey": null,
       "externalTool": null,
       "pendingMedia": [],
       "completion": {
         "version": 1,
-        "blockIds": [
-          "video-a7-instrucoes"
-        ]
+        "blockIds": ["video-a7-instrucoes"]
       }
     }
   ]

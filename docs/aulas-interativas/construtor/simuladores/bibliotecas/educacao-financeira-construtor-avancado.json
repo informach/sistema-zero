@@ -107,9 +107,7 @@
                     "version": 1,
                     "kind": "faisca_game",
                     "prompt": "A escola quer 4 caixas de papel. Compare os carrinhos com 4 caixas, contando o frete e o cupom.",
-                    "hints": [
-                      "O preço da caixa não conta tudo. Leia o frete e o desconto de cada carrinho."
-                    ],
+                    "hints": ["Some o frete ao preço e tire o desconto onde houver cupom."],
                     "config": {
                       "mechanic": "simulador",
                       "version": 1,
@@ -117,7 +115,7 @@
                       "band": "construtor",
                       "title": "Quatro caixas e um cupom",
                       "goal": "A escola quer 4 caixas de papel. Compare os carrinhos com 4 caixas, contando o frete e o cupom.",
-                      "help": "O preço da caixa não conta tudo. Leia o frete e o desconto de cada carrinho.",
+                      "help": "Some o frete ao preço e tire o desconto onde houver cupom.",
                       "apps": ["Mercado", "Calculadora"],
                       "model": "desktop",
                       "data": [],
@@ -266,9 +264,7 @@
                     "version": 1,
                     "kind": "faisca_game",
                     "prompt": "O carrinho A tem frete, mas cada caixa é mais barata. Aumente as caixas até achar a primeira quantidade em que A custa menos que B.",
-                    "hints": [
-                      "O preço da caixa não conta tudo. Leia o frete e o desconto de cada carrinho."
-                    ],
+                    "hints": ["Some o frete ao preço de cada carrinho. Compare os totais."],
                     "config": {
                       "mechanic": "simulador",
                       "version": 1,
@@ -276,7 +272,7 @@
                       "band": "construtor",
                       "title": "Quando A passa a valer a pena",
                       "goal": "O carrinho A tem frete, mas cada caixa é mais barata. Aumente as caixas até achar a primeira quantidade em que A custa menos que B.",
-                      "help": "O preço da caixa não conta tudo. Leia o frete e o desconto de cada carrinho.",
+                      "help": "Some o frete ao preço de cada carrinho. Compare os totais.",
                       "apps": ["Mercado", "Calculadora"],
                       "model": "desktop",
                       "data": [],

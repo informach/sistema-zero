@@ -18975,7 +18975,7 @@
       "clipe": "video-43-ideia-1",
       "aula": 43,
       "titulo": "Gráficos de figuras e de colunas",
-      "duracaoEstimadaS": 64,
+      "duracaoEstimadaS": 73,
       "elenco": ["helena", "debinha-crianca"],
       "figurino": {
         "helena": "helena-aula",
@@ -18988,7 +18988,8 @@
         "legenda",
         "grafico-de-colunas",
         "cartao-do-plano",
-        "tabela-do-jogo"
+        "tabela-do-jogo",
+        "planilha"
       ],
       "planos": [
         {
@@ -19010,6 +19011,11 @@
           "ancora": "Dá para dizer que julho teve mais árvores.",
           "plano": "conjunto",
           "alvo": "duas-frases"
+        },
+        {
+          "ancora": "Na Planilha, passe cada número para a linha certa.",
+          "plano": "detalhe",
+          "alvo": "planilha"
         },
         {
           "ancora": "Agora é a sua vez, com uma tabela.",
@@ -19082,6 +19088,12 @@
           "ancora": "Dá para dizer que julho teve mais árvores.",
           "alvo": "debinha-crianca",
           "pose": "repouso"
+        },
+        {
+          "ancora": "Na Planilha, passe cada número para a linha certa.",
+          "alvo": "planilha",
+          "mecanismo": "aparecer",
+          "detalhe": "Com as árvores do exemplo, mostre as fichas junto à coluna B. Preencha as linhas, destaque Gráfico de barras no lugar real e toque. Espere as três barras crescerem antes do corte."
         },
         {
           "ancora": "Agora é a sua vez, com uma tabela.",
@@ -19839,7 +19851,7 @@
       "clipe": "video-45-ideia-1",
       "aula": 45,
       "titulo": "O gráfico certo e a conclusão",
-      "duracaoEstimadaS": 65,
+      "duracaoEstimadaS": 72,
       "elenco": ["helena", "dede-crianca", "zappy"],
       "figurino": {
         "helena": "helena-aula",
@@ -19882,7 +19894,12 @@
           "transicao": "fusao"
         },
         {
-          "ancora": "Qual é o total de cada sabor?",
+          "ancora": "No Laboratório, a turma já respondeu.",
+          "plano": "detalhe",
+          "alvo": "respostas-do-jogo"
+        },
+        {
+          "ancora": "Quantas pessoas responderam?",
           "plano": "conjunto",
           "alvo": "respostas-do-jogo"
         }
@@ -19980,20 +19997,26 @@
           "expressao": "curiosa"
         },
         {
-          "ancora": "Qual é o total de cada sabor?",
+          "ancora": "No Laboratório, a turma já respondeu.",
           "alvo": "respostas-do-jogo",
-          "mecanismo": "lugar-vazio",
-          "detalhe": "Visual do jogo: as respostas espalhadas num quadro, com morango, uva, coco e manga embaixo, e nenhum bloco nas colunas."
+          "mecanismo": "contar",
+          "detalhe": "Mostre uma resposta de treino no alto do Laboratório. Desça até o sabor correspondente e toque uma vez. Espere a barra crescer e a resposta seguinte aparecer."
         },
         {
-          "ancora": "Qual é o total de cada sabor?",
+          "ancora": "Quantas pessoas responderam?",
+          "alvo": "respostas-do-jogo",
+          "mecanismo": "lugar-vazio",
+          "detalhe": "Corte para o início da pesquisa da atividade, com a primeira resposta no alto e as colunas de morango, uva, coco e manga zeradas. Nenhum sabor marcado."
+        },
+        {
+          "ancora": "Quantas pessoas responderam?",
           "alvo": "helena",
           "pose": "escuta",
           "expressao": "curiosa",
           "pausaS": 3
         }
       ],
-      "terminaEm": "as respostas do jogo espalhadas, com as quatro colunas ainda vazias e o cartão do plano ao lado"
+      "terminaEm": "a primeira resposta no alto do Laboratório e as quatro colunas vazias, sem destacar a escolha"
     },
     {
       "clipe": "video-45-conferir",

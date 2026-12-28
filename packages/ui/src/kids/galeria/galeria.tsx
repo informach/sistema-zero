@@ -424,21 +424,25 @@ export function Galeria(props: PropsDaGaleria) {
       acoes={comecar('seguir', true)}
     />
   ) : null
-  const fecho = jovem ? (
-    <FechoDaGaleria
-      g={g}
-      ferramenta={ferramenta}
-      quantas={visiveis.length}
-      naConta={Boolean(alto?.account) && (!alto?.status || alto.status.tone === 'ok')}
-    >
-      {baixarVarias && !vazia ? (
-        <Botao papel="outro" icone={Check} onClick={() => g.selecionar(new Set())}>
-          Selecionar
-        </Botao>
-      ) : null}
-      {arquivos}
-    </FechoDaGaleria>
-  ) : null
+  // No Pensa vazio o próprio cartão já explica como criar e abrir uma cópia.
+  // A caixa e os comandos de arquivo continuam acessíveis quando existem.
+  const semRodape = ferramenta === 'pensa' && vazia && !g.caixa.guardadas.length && !arquivos
+  const fecho =
+    jovem && !semRodape ? (
+      <FechoDaGaleria
+        g={g}
+        ferramenta={ferramenta}
+        quantas={visiveis.length}
+        naConta={Boolean(alto?.account) && (!alto?.status || alto.status.tone === 'ok')}
+      >
+        {baixarVarias && !vazia ? (
+          <Botao papel="outro" icone={Check} onClick={() => g.selecionar(new Set())}>
+            Selecionar
+          </Botao>
+        ) : null}
+        {arquivos}
+      </FechoDaGaleria>
+    ) : null
 
   if (vazia) {
     if (!jovem) {

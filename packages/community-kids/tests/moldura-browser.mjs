@@ -115,6 +115,25 @@ await runKidsComponentBrowser(
       if (!['faisca', 'explorador'].includes(faixa)) {
         await navegacao.getByText('Criar', { exact: true }).click()
         await navegacao.getByRole('link', { name: 'Pinta' }).waitFor()
+        const grupo = await navegacao.locator('details[open]').evaluate((menu) => {
+          const topo = menu.querySelector('summary').getBoundingClientRect()
+          const itens = Array.from(menu.querySelectorAll('li a'), (el) =>
+            el.getBoundingClientRect(),
+          )
+          return {
+            inicio: Math.round(itens[0].top - topo.bottom),
+            alturas: itens.map((item) => item.height),
+            passos: itens.slice(1).map((item, i) => item.top - itens[i].top),
+          }
+        })
+        const altura = faixa === 'construtor' ? 44 : faixa === 'inventor' ? 42 : 40
+        assert.equal(
+          grupo.inicio,
+          faixa === 'construtor' ? 6 : faixa === 'realizador' ? 4 : 5,
+          faixa,
+        )
+        assert.deepEqual(grupo.alturas, Array(5).fill(altura), faixa)
+        assert.deepEqual(grupo.passos, Array(4).fill(altura + 2), faixa)
         await foto('grupo')
       }
       await abrir('/quarto', 1440, 900).catch((causa) => {

@@ -1,6 +1,6 @@
 # Aula 12 · O trabalho de quem observa
 
-Objetivo observável: Expressar uma mudança no trabalho causada pela tecnologia e reconhecer um limite ou cuidado. · BNCC: EF05CO10 · EF05CO011 · Faça você: Montar a reportagem sobre o que mudou na contagem das aves; depois, a nota sobre a câmera noturna com vantagem e cuidado.
+Objetivo observável: Expressar uma mudança no trabalho causada pela tecnologia e reconhecer um limite ou cuidado. · BNCC: EF05CO10 · EF05CO011 · Faça você: Monte a reportagem sobre as aves. Depois, abra Texto. Escreva uma vantagem da câmera da trilha e um cuidado com as imagens. Dê um nome à nota e salve.
 
 Fala, Na tela, Faça você e pistas: [roteiro da aula](../roteiros/aula-12.md). Voz da professora: [aulas-construtor.elevenlabs.txt](../vozes/aulas-construtor.elevenlabs.txt). Acervo e poses: [README](README.md).
 
@@ -22,13 +22,13 @@ Duração estimada: 62 s (pela fala) · Elenco: Helena, Dedé criança · Cenár
 
 **Voz do Dedé:** “Ih, um ovo dessa caixa está quebrado!” A Helena grava o clipe inteiro, com esta frase; na montagem, a voz dele entra no lugar.
 
-**Termina em:** o primeiro pedido do Faça você em foco, sem resposta marcada.
+**Termina em:** Helena aponta o total na tela e depois o ovo quebrado na caixa.
 
 **Acervo usado:** `helena`, `dede-crianca`; cenário `mercado-da-cidade`; objetos `caixa-antigo`, `maquina-de-somar`, `caixa-com-leitor`, `codigo-de-barras`, `caixa-de-ovos`, `ovo-rachado`, `operadora-do-caixa`, `quadro-maquina-e-pessoa`.
 
 ## Clipe computacao-construtor-a12-p02 · O drone da brigada
 
-Duração estimada: 68 s (pela fala) · Elenco: Helena, Debinha criança, Zappy · Cenário: `mata-com-torre`
+Duração estimada: 67 s (pela fala) · Elenco: Helena, Debinha criança, Zappy · Cenário: `mata-com-torre`
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -40,10 +40,11 @@ Duração estimada: 68 s (pela fala) · Elenco: Helena, Debinha criança, Zappy 
 | 6 | “Diga uma vantagem do drone e um cuidado” | comparação | Dois cartões vazios lado a lado, um com um polegar para cima e outro com um escudo, pulsando. **Pausa de 5 s.** | Helena `escuta`, boca em repouso | tudo | pesar vantagem e cuidado |
 | 7 | “a sua opinião pode ter as duas coisas.” | médio da professora | Os dois cartões se encaixam num cartão maior, de opinião, ao lado da Helena. | Helena `apresentar` | drone | nomear a ideia |
 | 8 | “que título daria?” | médio da professora | Uma folha de jornal desenhada com o espaço da manchete vazio, pulsando, e a foto do drone embaixo. **Pausa de 4 s.** | Helena `escuta`, boca em repouso | tudo | expressar a opinião |
-| 9 | “Agora é a sua vez:” | médio e detalhe da tela | Helena apresenta o painel. Passe da reportagem ao editor Texto. Realce a área da nota e depois o campo do nome e o botão Salvar. Mostre os dois grupos de opções. | Helena `apresentar` | aplicativo | passar a vez |
+| 9 | “Agora é a sua vez:” | conjunto | Helena apresenta a primeira tarefa. Mostre a reportagem, com espaços para a mudança e o que falta revisar. | Helena `apresentar` | painel | situar a primeira tarefa |
+| 10 | “Em Texto, anote uma vantagem da câmera e um cuidado. Salve a nota.” | detalhe | Em Texto, realce uma linha de cada vez. Depois, enquadre o campo do nome e Salvar. Volte ao primeiro pedido sem entregar a solução. | Helena `apresentar` | painel | passar a vez |
 
 **Voz do Zappy:** “Então o drone só tem vantagem!” A Helena grava o clipe inteiro, com esta frase; na montagem, a voz dele entra no lugar.
 
-**Termina em:** o primeiro pedido do Faça você em foco, sem resposta marcada.
+**Termina em:** o primeiro pedido do Faça você em destaque, sem resposta marcada.
 
-**Acervo usado:** `helena`, `debinha-crianca`, `zappy`; cenário `mata-com-torre`; objetos `torre-de-vigia`, `brigadista`, `drone`, `tela-do-drone`, `casinha-com-quintal`, `cartoes-vantagem-e-cuidado`, `manchete-vazia`, `caderneta-de-campo`, `camera-noturna`.
+**Acervo usado:** `helena`, `debinha-crianca`, `zappy`; cenário `mata-com-torre`; objetos `torre-de-vigia`, `brigadista`, `drone`, `tela-do-drone`, `casinha-com-quintal`, `cartoes-vantagem-e-cuidado`, `manchete-vazia`, `caderneta-de-campo`, `camera-noturna`, `computador-da-missao`.

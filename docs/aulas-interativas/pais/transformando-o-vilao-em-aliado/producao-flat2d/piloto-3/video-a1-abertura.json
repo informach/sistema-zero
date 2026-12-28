@@ -1031,9 +1031,7 @@
       "de": "Olha aqui",
       "ate": "Se a família",
       "frente": true,
-      "pulsar": [
-        "ainda faltavam"
-      ],
+      "pulsar": ["ainda faltavam"],
       "entrada": "fixa",
       "seca": true
     },
@@ -1390,9 +1388,7 @@
       "ate": "Ué filho",
       "compor": [
         {
-          "ids": [
-            "debinha-crianca"
-          ],
+          "ids": ["debinha-crianca"],
           "ocultar": true,
           "firme": true
         }
@@ -1421,9 +1417,7 @@
       "ate": "E deixou mesmo",
       "compor": [
         {
-          "ids": [
-            "debinha-crianca"
-          ],
+          "ids": ["debinha-crianca"],
           "ocultar": true,
           "firme": true
         }
@@ -1441,10 +1435,7 @@
       "ate": "Quando o Júlio",
       "compor": [
         {
-          "ids": [
-            "dede-inventor",
-            "julio"
-          ],
+          "ids": ["dede-inventor", "julio"],
           "ocultar": true,
           "firme": true
         }

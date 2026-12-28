@@ -7,9 +7,23 @@ import { useFaixa } from '../moldura/faixa'
 import { Familia } from '../moldura/familia'
 
 /** O caminho para uma pessoa da equipe, sempre com as mesmas palavras. */
-export function FalarComAEquipe({ cheio = false }: { cheio?: boolean }) {
+export function FalarComAEquipe({
+  cheio = false,
+  grande = false,
+}: {
+  cheio?: boolean
+  grande?: boolean
+}) {
   return (
-    <Botao como={Link} papel="outro" icone={Mail} href="/recados" prefetch={false} cheio={cheio}>
+    <Botao
+      como={Link}
+      papel="outro"
+      icone={Mail}
+      href="/recados"
+      prefetch={false}
+      cheio={cheio}
+      grande={grande}
+    >
       Falar com a equipe
     </Botao>
   )
@@ -22,20 +36,25 @@ export function NaoAchou() {
     <Cartao
       como="section"
       aria-labelledby="ajuda-nao-achou"
-      className="flex flex-wrap items-center gap-[calc(var(--fx-vao)*.7)]"
+      solto
+      className="flex flex-wrap items-center gap-[calc(var(--fx-vao)*.7)] px-[var(--fx-vao)] py-[calc(var(--fx-vao)*.6)]"
     >
-      <Familia arte="recado" faixa={faixa} className="h-26 w-auto" />
-      <div className="min-w-0 flex-1 basis-60">
+      <Familia
+        arte="recado"
+        faixa={faixa}
+        className={faixa === 'construtor' || faixa === 'inventor' ? 'h-31 w-auto' : 'h-26 w-auto'}
+      />
+      <div className="min-w-[min(100%,15rem)] flex-1">
         <h2 id="ajuda-nao-achou" className="kz-secao m-0">
           Não achou o que precisava?
         </h2>
-        <p className="kz-apoio mt-1 mb-0">
+        <p className="kz-apoio mt-[.2em] mb-0">
           {faixa === 'inventor'
             ? 'Conte o que você queria, o que acontece e o que já tentou. A resposta chega em Recados.'
             : 'Mande a sua dúvida para a equipe. A resposta chega em Recados.'}
         </p>
       </div>
-      <FalarComAEquipe />
+      <FalarComAEquipe grande />
     </Cartao>
   )
 }
