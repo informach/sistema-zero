@@ -118,6 +118,18 @@ async function acaoDaAgenda(page) {
   try {
     for (const tamanho of [antes, { width: 320, height: 640 }]) {
       await page.setViewportSize(tamanho)
+      // O Chromium pode manter as caixas da largura anterior até pintar o novo quadro.
+      // Medir somente depois da troca, sem afrouxar o teste da borda do botão.
+      await page.waitForFunction(
+        ({ width, height }) => innerWidth === width && innerHeight === height,
+        tamanho,
+      )
+      await page.evaluate(
+        () =>
+          new Promise((resolve) =>
+            requestAnimationFrame(() => requestAnimationFrame(() => resolve())),
+          ),
+      )
       const livre = await page.locator('.kz-oficinas-vazio a').evaluate((link) => {
         const { left, width, bottom } = link.getBoundingClientRect()
         const x = left + width / 2
