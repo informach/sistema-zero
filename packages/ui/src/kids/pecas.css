@@ -251,7 +251,7 @@
   /* Na Faísca o quadrado tem 64px e o botão de texto tem 68px.
      O limite não se aplica quando a pessoa pede botões maiores. */
   :where([data-band="faisca"])
-    :is(.kz-quadrado, .kz-jogo__adulto:not([data-com-palavra])):not(
+    :is(.kz-quadrado:has(> svg:only-child), .kz-jogo__adulto:not([data-com-palavra])):not(
       :where([data-sz-large-controls="true"] *)
     ) {
     max-width: 4rem;
