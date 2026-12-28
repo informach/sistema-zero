@@ -493,6 +493,9 @@ body:has(.kz-internet--aula) .kz-internet:not(.kz-internet--aula) {
   .sz-lesson-nav-inner:has(.kz-botao) > div:first-child:has(.kz-falta) {
     min-width: min-content;
   }
+  .sz-lesson-nav-inner > div:first-child:has(.kz-falta__espera) {
+    gap: calc(var(--fx-vao) * 0.5);
+  }
 }
 @media (width < 40rem) {
   .sz-lesson-nav-inner:has(.kz-botao) .sz-lesson-nav-prev:disabled {
@@ -989,6 +992,49 @@ body:has(.kz-aula-resposta) .sz-lesson-nav-immersive {
   width: min(100%, calc(var(--fx-zappy) * 2.8));
   height: auto;
   object-fit: contain;
+}
+@media (width >= 64rem) {
+  .kids-aula .sz-lesson-block:has(.kz-aula-em-breve:only-child):only-child {
+    /* O recado ocupa a coluna entre o alto e o pé, com o respiro inferior da proposta. */
+    justify-items: stretch;
+    min-height: calc(100dvh - 2 * var(--fx-toque) - 2.45 * var(--fx-vao) - 2rem);
+  }
+  .kz-aula-em-breve > img {
+    height: 16.25rem;
+    width: auto;
+    flex: none;
+  }
+}
+@media (width >= 72.5rem) {
+  .kids-aula:has(.kz-aula-alto > .kz-estrelas) {
+    & .sz-lesson-sections[data-layout="reading"]:has(.kz-aula-em-breve) {
+      max-width: 65rem;
+    }
+    & .sz-lesson-block:has(.kz-aula-em-breve:only-child):only-child {
+      min-height: 0;
+    }
+    & .kz-aula-em-breve {
+      padding: 2.5rem;
+      flex-direction: column;
+      gap: 1.625rem;
+      text-align: center;
+    }
+    & .kz-aula-em-breve > img {
+      height: 17.5rem;
+    }
+    & .kz-aula-em-breve .kz-recado__texto {
+      max-width: 100%;
+      align-items: center;
+      gap: 1.625rem;
+      font-size: 1.5625rem;
+    }
+    & .kz-aula-em-breve .kz-linha {
+      gap: 1rem;
+    }
+    & .kz-aula-em-breve .kz-secao {
+      font-size: 2.625rem;
+    }
+  }
 }
 .sz-lesson-materials[data-kids] {
   container: materiais / inline-size;

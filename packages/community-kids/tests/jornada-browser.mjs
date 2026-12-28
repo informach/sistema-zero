@@ -422,11 +422,21 @@ await runKidsComponentBrowser(
             }
             if (cena === 'faca')
               assert.equal(await page.locator('.sz-lesson-video-gate-card').count(), 0)
-            if (cena === 'breve')
+            if (cena === 'breve') {
               await page
                 .getByText('Esta aula ainda está sendo preparada', { exact: true })
                 .first()
                 .waitFor()
+              await page.locator('.kz-falta__espera .lucide-clock').waitFor({ state: 'attached' })
+              if (largura === 1440 && altura === 900) {
+                const imagem = page.locator('.kz-aula-em-breve > img')
+                await imagem.evaluate((img) => img.decode())
+                await page.evaluate(() => document.fonts.ready)
+                const recado = await page.locator('.kz-aula-em-breve').boundingBox()
+                assert.equal(recado.width, faixa === 'faisca' ? 1040 : 920)
+                assert.equal((await imagem.boundingBox()).height, faixa === 'faisca' ? 280 : 260)
+              }
+            }
             if (cena === 'material')
               await page.getByText('Passo a passo do projeto', { exact: true }).first().waitFor()
             if (abrir) {
