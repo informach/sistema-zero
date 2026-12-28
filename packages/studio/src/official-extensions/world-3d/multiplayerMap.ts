@@ -23,7 +23,7 @@
  *   (`multiplayerTerrain.ts`), a menos de 6 mm do chão do motor em todo ponto; o que não couber
  *   nos limites do kernel é recusado com o lugar e o que mudar.
  * - ÁGUA: a regra do jogo individual (resgate a 1,1 m de fundura) entra como regra do kernel
- *   (`multiplayerWater.ts`). A ponte sobre a água é recusada (o kernel ainda não tem a ponte).
+ *   (`multiplayerWater.ts`). A ponte é uma malha parada do kernel (`multiplayerBridge.ts`, MP-38).
  * - CENÁRIO DO MOLDA: recusado com a frase própria e o que trocar (o kernel não tem a colisão dos
  *   cenários do Molda, que é malha de triângulos).
  */
@@ -34,12 +34,14 @@ import {
   type EntityDefinition,
   type EntityInstance,
   encodePackedMillimetres,
+  encodePackedTrimesh,
   estimateRuleCost,
   MULTIPLAYER_LIMITS_V1,
   type RulesArtifact,
   validateRules,
 } from '@sistemazero/core/multiplayer'
 import { z } from 'zod'
+import { world3dBridgeDeck, world3dBridgeTriangles } from './multiplayerBridge'
 import {
   WORLD_3D_BRIDGE_MAX,
   WORLD_3D_CAMPFIRE_MAX,
@@ -98,7 +100,6 @@ export type World3dMapIssueCode =
   | 'MAP_ENTITIES_EXCEEDED'
   | 'MAP_GEOMETRY_EXCEEDED'
   | 'MAP_TERRAIN_DETAIL_EXCEEDED'
-  | 'MAP_BRIDGE_WATER'
   | 'MAP_INVALID'
 
 /** Onde o mapa está mais cheio: o centro do quadro de 80 m e a posição dele na grade. */
@@ -423,24 +424,22 @@ export async function compileWorld3dMap(
   }
   const groundAt = (x: number, z: number) => world3dFieldHeight(field, exported.worldSize, x, z)
   const waterLevel = exported.waterLevel
-  const wet = waterLevel !== null && field.heights.some((height) => height < waterLevel)
-  const bridges = exported.bridges ?? []
-  if (wet && bridges.length) {
-    const bridge = bridges[0]!
-    const place = locate(
-      (bridge.x1 + bridge.x2) / 2,
-      (bridge.z1 + bridge.z2) / 2,
-      exported.worldSize,
-    )
-    return refuse(
-      issue(
-        'MAP_BRIDGE_WATER',
-        'A ponte sobre a água ainda não entra no jogo junto: na partida o personagem não sobe na ponte e cairia na água.',
-        `Tire a ponte perto de x ${place.x}, z ${place.z} ou a água do mundo para jogar junto. O original foi preservado.`,
-        place,
-      ),
-    )
-  }
+  // A ponte (MP-38, 28/12/2026): o tabuleiro em arco vira uma malha parada no kernel, sobre a água
+  // ou não (`multiplayerBridge.ts`). Antes, sobre a água ela era recusada; fora dela, a partida não
+  // a tinha.
+  const bridgeMeshes = (exported.bridges ?? []).flatMap((bridge) => {
+    const mesh = encodePackedTrimesh(world3dBridgeTriangles(world3dBridgeDeck(bridge, groundAt)))
+    return mesh ? [mesh] : []
+  })
+  const bridgeEntities = Math.ceil(bridgeMeshes.length / limits.maxTemplateColliders)
+  const bridgeBytes = bridgeMeshes.reduce(
+    (sum, mesh) =>
+      sum +
+      limits.trimeshGeometryBaseBytes +
+      mesh.vertexCount * limits.trimeshGeometryVertexBytes +
+      mesh.triangleCount * limits.trimeshGeometryTriangleBytes,
+    0,
+  )
   // Só quando o chão desce mais de 1,1 m abaixo da água um resgate é possível.
   const water =
     waterLevel !== null &&
@@ -464,8 +463,9 @@ export async function compileWorld3dMap(
   const tileCount = legacy ? 1 : tiles.length
   const terrainEntities = Math.ceil(tileCount / limits.maxTemplateColliders)
   // O terreno ocupa um colisor por placa; as caixas vão de 16 em 16 por entidade.
-  const colliders = unique.size + tileCount
-  const entities = Math.ceil(unique.size / limits.maxTemplateColliders) + terrainEntities
+  const colliders = unique.size + tileCount + bridgeMeshes.length
+  const entities =
+    Math.ceil(unique.size / limits.maxTemplateColliders) + terrainEntities + bridgeEntities
   const heightBytes = legacy
     ? limits.heightfieldGeometryBaseBytes +
       terrain.rows * terrain.columns * limits.heightfieldGeometrySampleBytes
@@ -476,7 +476,7 @@ export async function compileWorld3dMap(
           world3dTileSamples(tile) * limits.heightfieldGeometrySampleBytes,
         0,
       )
-  const geometryBytes = heightBytes + unique.size * limits.primitiveGeometryByteBudget
+  const geometryBytes = heightBytes + unique.size * limits.primitiveGeometryByteBudget + bridgeBytes
   const detail = legacy ? null : detailedWorld3dCell(field, tiles, exported.worldSize)
   const detailWhere = detail ? ` perto de x ${detail.x}, z ${detail.z}` : ''
   const issues: World3dMapIssue[] = []
@@ -518,7 +518,7 @@ export async function compileWorld3dMap(
     dimension: '3d',
     boxes: [...unique.values()],
     firstEntityId: options.firstEntityId + terrainEntities,
-    colliderBudget: colliderBudget - tileCount,
+    colliderBudget: colliderBudget - tileCount - bridgeMeshes.length,
   })
   if (!compiled.ok) {
     return refuse(
@@ -545,6 +545,13 @@ export async function compileWorld3dMap(
     fields: [],
     playerBinding: false,
   }))
+  const bridge = await bridgeGround(
+    bridgeMeshes,
+    [...groundInstances, ...compiled.value.initialState].reduce(
+      (max, entity) => Math.max(max, entity.entityId),
+      options.firstEntityId + terrainEntities - 1,
+    ) + 1,
+  )
   const map: World3dPublishedMap = {
     version: 1,
     engineId: 'world-3d',
@@ -552,9 +559,9 @@ export async function compileWorld3dMap(
     geometryHash: compiled.value.geometryHash,
     worldSize: exported.worldSize,
     bounds: { ...exported.bounds },
-    assets: [...ground.assets, ...compiled.value.assets],
-    entities: [...ground.entities, ...compiled.value.entities],
-    initialState: [...groundInstances, ...compiled.value.initialState],
+    assets: [...ground.assets, ...compiled.value.assets, ...bridge.assets],
+    entities: [...ground.entities, ...compiled.value.entities, ...bridge.entities],
+    initialState: [...groundInstances, ...compiled.value.initialState, ...bridge.instances],
     budget: { colliders, entities, geometryBytes },
     colliders: exported.colliders.map((collider) => ({ ...collider })),
     ...(legacy
@@ -591,18 +598,6 @@ function fieldOf(photo: World3dMapPhoto): World3dTerrainField | null {
       if (Math.abs(world3dFieldHeight(field, worldSize, x, z) - seen) > 0.0056) return null
     }
   return { seg: field.seg, heights: field.heights }
-}
-
-/** O quadro de 80 m de um ponto. */
-function locate(x: number, z: number, worldSize: number): World3dMapLocation {
-  const half = worldSize / 2
-  const column = Math.max(0, Math.floor((x + half) / WORLD_3D_MAP_CELL))
-  const row = Math.max(0, Math.floor((z + half) / WORLD_3D_MAP_CELL))
-  return Object.freeze({
-    x: Math.round(x),
-    z: Math.round(z),
-    cell: Object.freeze({ column, row }),
-  })
 }
 
 /** O quadro de 80 m onde o chão pede mais amostras (onde os morros têm mais detalhe). */
@@ -774,6 +769,56 @@ async function tiledGround(
     })
   }
   return { terrainHash, assets, entities }
+}
+
+/**
+ * As pontes (MP-38): uma malha por ponte, até 16 por corpo parado `map-ponte-<hash>-<n>` (o
+ * prefixo `map-` é do mapa: a apresentação não as desenha, o próprio motor desenha a ponte).
+ */
+async function bridgeGround(
+  meshes: readonly ReturnType<typeof encodePackedTrimesh>[],
+  firstEntityId: number,
+): Promise<{
+  readonly assets: CollisionAsset[]
+  readonly entities: EntityDefinition[]
+  readonly instances: EntityInstance[]
+}> {
+  const present = meshes.filter((mesh) => mesh !== null)
+  if (!present.length) return { assets: [], entities: [], instances: [] }
+  const hash = (await sha256Hex(canonicalJson({ version: 1, bridges: present }))).slice(0, 16)
+  const assets: CollisionAsset[] = present.map((mesh, index) => ({
+    kind: 'packed-trimesh',
+    id: `map-ponte-${hash}-malha-${index}`,
+    ...mesh,
+  }))
+  const entities: EntityDefinition[] = []
+  for (let start = 0; start < assets.length; start += limits.maxTemplateColliders)
+    entities.push({
+      id: `map-ponte-${hash}-${entities.length}`,
+      owner: 'world',
+      bodyKind: 'static',
+      controller: 'none',
+      maxInstances: 1,
+      fields: [],
+      colliders: assets.slice(start, start + limits.maxTemplateColliders).map((asset, i) => ({
+        id: `collider-${String(i).padStart(2, '0')}`,
+        assetId: asset.id,
+        position: [0, 0, 0],
+        rotation: [0, 0, 0, 1],
+      })),
+      physics: { ...PHYSICS },
+    })
+  const instances: EntityInstance[] = entities.map((definition, index) => ({
+    entityId: firstEntityId + index,
+    generation: 1,
+    definitionId: definition.id,
+    ownerSlot: null,
+    position: [0, 0, 0],
+    rotation: [0, 0, 0, 1],
+    fields: [],
+    playerBinding: false,
+  }))
+  return { assets, entities, instances }
 }
 
 export type World3dRulesResult =

@@ -184,7 +184,7 @@ describe('a água e o cenário do Molda', () => {
       expect(definition.fields.map((field) => field.id)).toContain(WORLD_3D_WATER_FIELD)
   })
 
-  it('a ponte sobre a água é recusada com o lugar; o Molda, com o que trocar', async () => {
+  it('a ponte sobre a água entra como malha parada (MP-38); o Molda, recusado com o que trocar', async () => {
     const bowl = (x: number, z: number) => -Math.max(0, 3 - Math.hypot(x - 10, z - 10) / 3)
     const bridged = await compileWorld3dMap(
       photoOf(120, 100, bowl, {
@@ -193,9 +193,13 @@ describe('a água e o cenário do Molda', () => {
       }),
       { firstEntityId: 1 },
     )
-    if (bridged.ok) throw new Error('deveria recusar a ponte')
-    expect(bridged.issues[0]?.code).toBe('MAP_BRIDGE_WATER')
-    expect(bridged.issues[0]?.suggestion).toContain('perto de x 10, z 10')
+    if (!bridged.ok) throw new Error(JSON.stringify(bridged.issues))
+    const deck = bridged.map.assets.filter((asset) => asset.kind === 'packed-trimesh')
+    expect(deck).toHaveLength(1)
+    expect(bridged.map.entities.some((entity) => entity.id.startsWith('map-ponte-'))).toBe(true)
+    expect(
+      bridged.map.initialState.some((entity) => entity.definitionId.startsWith('map-ponte-')),
+    ).toBe(true)
     const molda = await compileWorld3dMap(photoOf(120, 100, hills, { scene: 'molda' }), {
       firstEntityId: 1,
     })

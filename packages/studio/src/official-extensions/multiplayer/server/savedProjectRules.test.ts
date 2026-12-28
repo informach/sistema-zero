@@ -161,8 +161,8 @@ describe('regras do projeto salvo, compiladas no servidor (sala online, Etapa 6.
     }
   })
 
-  test('um mapa fora da régua (a ponte sobre a água) é recusado pelo compilador mesmo assinado', async () => {
-    // Lote D: a água entra no kernel; a ponte sobre ela ainda não (o personagem cairia na água).
+  test('MP-38: a ponte sobre a água entra na sala como malha parada do kernel', async () => {
+    // Antes (lote D) ela era recusada: a partida não tinha o tabuleiro e o personagem cairia na água.
     const bridged = {
       ...flatWorld3dMap(),
       waterLevel: 0.5,
@@ -174,21 +174,11 @@ describe('regras do projeto salvo, compiladas no servidor (sala online, Etapa 6.
       signal(),
       { captureWorld3dCollisionMap: async () => bridged },
     )
-    expect(result).toMatchObject({ ok: false, reason: 'rules' })
-    // É recusa de regra, não do mundo grande demais: a tela não sugere tirar obstáculos.
-    expect('hint' in result).toBe(false)
-    if (result.ok || result.reason !== 'rules') throw new Error('deveria recusar pelas regras')
-    expect(result.detail).toContain('Tire a ponte perto de x 0, z 0')
-    const problem = await compileForLab(
-      await prepareEditableStudioProject(familyProject('cooperative', 'world-3d')),
-      COMMITTED_KERNEL_HASH,
-      signal(),
-      bridged,
-    ).then(
-      () => null,
-      (error: unknown) => error,
-    )
-    expect(problem).toMatchObject({ code: 'world-map' })
+    if (!result.ok) throw new Error(JSON.stringify(result))
+    const deck = result.rules.entities.filter((entity) => entity.id.startsWith('map-ponte-'))
+    expect(deck).toHaveLength(1)
+    const asset = result.rules.assets.find((item) => item.id === deck[0]!.colliders[0]!.assetId)
+    expect(asset?.kind).toBe('packed-trimesh')
   })
 
   test('lote D: a água (rasa ou funda) entra na sala; a funda leva o resgate da regra individual', async () => {
