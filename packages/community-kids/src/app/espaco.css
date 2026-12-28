@@ -1,6 +1,25 @@
 /* Meu espaço nas sete faixas: só o que as peças do design system não resolvem. */
 @layer components {
   /* ── Quem eu sou: o personagem, o nome e o quarto ── */
+  /* O retrato e a miniatura de 1200 × 860 usam a mesma escala da faixa. */
+  [data-band="explorador"] .kz-eu {
+    --kz-retrato: 25rem;
+  }
+  [data-band="construtor"] .kz-eu {
+    --kz-retrato: 22.5rem;
+  }
+  [data-band="inventor"] .kz-eu {
+    --kz-retrato: 21.25rem;
+  }
+  [data-band="arquiteto"] .kz-eu {
+    --kz-retrato: 17.5rem;
+  }
+  [data-band="visionario"] .kz-eu {
+    --kz-retrato: 16.875rem;
+  }
+  [data-band="realizador"] .kz-eu {
+    --kz-retrato: 16.375rem;
+  }
   .kz-eu {
     display: grid;
     overflow: hidden;
@@ -12,7 +31,7 @@
     display: grid;
     place-items: center;
     overflow: hidden;
-    min-height: 13.5rem;
+    min-height: 13.125rem;
     background: var(--kz-personagem-fundo);
   }
   /* No celular o rosto é um círculo, para o nome e os botões ficarem perto do alto. */
@@ -29,6 +48,10 @@
     gap: calc(var(--fx-vao) * 0.55);
     padding: calc(var(--fx-vao) * 1.1);
   }
+  .kz-eu__nome > .kz-titulo {
+    align-self: flex-start;
+    max-width: 100%;
+  }
   .kz-eu .kz-titulo {
     margin: 0;
     font-size: calc(var(--fx-titulo) * 1.15);
@@ -37,6 +60,12 @@
   .kz-eu .kz-acoes {
     justify-content: flex-start;
     margin: 0;
+  }
+  .kz-eu__nome > p.kz-acoes {
+    gap: calc(var(--fx-vao) * 0.35);
+  }
+  .kz-eu__nome > div.kz-acoes {
+    margin-top: 0.3em;
   }
   .kz-eu__quarto {
     display: flex;
@@ -61,6 +90,16 @@
     color: var(--kz-branco);
   }
   @media (width < 40rem) {
+    .kz-cabecalho:has(+ .kz-eu) > .kz-linha {
+      row-gap: 0;
+    }
+    :is([data-band="explorador"], [data-band="construtor"], [data-band="inventor"])
+      .kz-eu__nome
+      > .kz-titulo {
+      display: flex;
+      align-items: center;
+      min-height: var(--fx-ouvir);
+    }
     .kz-eu__nome > .kz-acoes:last-child,
     .kz-eu__nome > .kz-acoes:last-child > .kz-botao {
       width: 100%;
@@ -72,7 +111,7 @@
     }
     .kz-eu__personagem {
       position: relative;
-      min-height: 21rem;
+      min-height: var(--kz-retrato, 21rem);
     }
     .kz-eu__personagem > img {
       position: absolute;
@@ -84,7 +123,10 @@
     .kz-eu__quarto {
       flex-direction: row;
       grid-column: 1 / -1;
-      gap: calc(var(--fx-vao) * 1.2);
+    }
+    .kz-eu__quarto > img {
+      width: 15.625rem;
+      max-width: round(nearest, calc(var(--kz-retrato, 21rem) * 0.78), 1px);
     }
     /* Um embaixo do outro, cada botão na sua medida. */
     .kz-eu.kz-carta--cor .kz-eu__nome > .kz-acoes:last-child {
@@ -96,41 +138,30 @@
   @media (width >= 80rem) {
     .kz-eu {
       grid-template-columns:
-        clamp(11.5rem, 41vw - 21.3rem, 15.625rem) minmax(0, 1fr)
-        clamp(19rem, 23.6vw, 21.25rem);
-    }
-    .kz-eu__personagem {
-      min-height: clamp(17rem, 28vw, calc(var(--fx-vao) * 14));
-    }
-    .kz-eu__nome {
-      padding-inline: calc(var(--fx-vao) * 0.75);
+        clamp(11.5rem, 41vw - 21.25rem, 15.625rem) minmax(0, 1fr)
+        clamp(19rem, 23.625vw, 21.25rem);
     }
     .kz-eu__quarto {
       flex-direction: column;
       grid-column: auto;
-      gap: calc(var(--fx-vao) * 0.5);
-      padding-inline: calc(var(--fx-vao) * 0.25);
     }
     .kz-eu__quarto > img {
-      max-width: min(86%, calc(var(--fx-vao) * 11));
+      width: 100%;
+    }
+    .kz-eu .kz-botao--grande {
+      min-height: var(--fx-toque);
+      padding-inline: calc(var(--fx-toque) * 0.4);
+      font-size: var(--fx-letra);
+      border-radius: var(--fx-raio);
     }
   }
   :is([data-band="arquiteto"], [data-band="visionario"], [data-band="realizador"]) {
     .kz-eu__personagem {
-      min-height: 14rem;
       background: var(--kz-laranja);
-    }
-    @media (width >= 40rem) {
-      .kz-eu__personagem {
-        min-height: 16.5rem;
-      }
     }
     @media (width >= 80rem) {
       .kz-eu {
         grid-template-columns: 12.5rem minmax(0, 1fr) 18.75rem;
-      }
-      .kz-eu__quarto > img {
-        max-width: 13rem;
       }
     }
   }
@@ -425,6 +456,8 @@
 
   /* ── Dias seguidos ── */
   .kz-fogo {
+    font-size: var(--fx-texto);
+    line-height: 1.35;
     display: flex;
     flex-wrap: wrap;
     align-items: center;
@@ -472,7 +505,7 @@
   .kz-quantos {
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 0.75rem;
+    gap: 0.625rem;
     margin: 0;
     padding: 0;
     border: 0;
@@ -539,6 +572,49 @@
   @media (width >= 56rem) {
     .kz-jeito {
       grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+  .kz-jeito {
+    & .kz-paleta {
+      line-height: normal;
+    }
+    & .kz-escolhas {
+      gap: calc(var(--fx-vao) * 0.5) calc(var(--fx-vao) * 0.4);
+    }
+    & .kz-escolhas--linha {
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 13rem), 1fr));
+    }
+    & .kz-escolha {
+      align-items: center;
+      font-size: var(--fx-texto);
+      line-height: normal;
+      padding: 0.6em 0.8em;
+      gap: 0.6em;
+    }
+    & .kz-escolha__marca {
+      width: 1.5rem;
+      height: 1.5rem;
+    }
+    & .kz-chaves {
+      gap: 0;
+    }
+    & .kz-chaves .kz-item {
+      padding-block: calc(var(--fx-vao) * 0.35);
+      gap: calc(var(--fx-vao) * 0.5);
+    }
+    & .kz-chaves .kz-ladrilho {
+      --kz-lado: calc(var(--fx-ladrilho) * 1.1);
+    }
+    & .kz-chaves .kz-nome {
+      font-size: inherit;
+      line-height: inherit;
+      font-family: inherit;
+    }
+    & .kz-chaves .kz-item__texto {
+      display: block;
+    }
+    & .kz-chaves .kz-apoio {
+      display: inline;
     }
   }
   .kz-jeito__bloco {
@@ -1154,6 +1230,19 @@
   }
 }
 @layer components {
+  /* A linha do título mantém o espaço do Ouvir mesmo se o aparelho não tem voz. */
+  [data-band="construtor"]
+    .kz-montar[data-montando="quarto"]
+    .kz-montar__painel
+    > .kz-familias
+    + .kz-linha {
+    min-height: var(--fx-ouvir);
+  }
+  [data-band="explorador"] .kz-montar :is(.kz-filtro .kz-abas, .kz-partes-do-personagem) button {
+    min-height: 2.75rem;
+    font-size: calc(var(--fx-letra) * 0.92);
+    padding: 0 1em;
+  }
   /* Quarto em pé: a Grade fica por extenso embaixo das paredes. Os controles
      de câmera continuam só com os ícones. Durante o guia, reservar a linha da dica. */
   @media (height >= 46rem) {
@@ -1166,18 +1255,14 @@
         .kz-montar__palco:has(.kz-montar__em-cima > .kz-montar__ferramentas):not(
           :has(.kz-montar__em-cima > .kz-lembrete)
         ) {
-        height: calc(21.625rem + 2 * var(--fx-toque));
-        margin-block-start: 0.4375rem;
-        /* O início das abas fica na metade do pixel que sobra na fileira. */
-        padding-block: calc(1.125rem + 0.5px) 1.125rem;
+        /* Cena de 300 × 215, dois vãos, dois comandos e o relevo das abas. */
+        height: calc(21.4375rem + var(--fx-relevo) * 0.6 + 2 * var(--fx-toque));
+        padding-block: 1.125rem;
         & .kz-montar__cena {
           inset-block-start: 3.75rem;
         }
         & .kz-montar__em-cima {
           gap: 0.5rem 1rem;
-          :is([data-band="inventor"], [data-band="visionario"], [data-band="realizador"]) & {
-            row-gap: calc(0.5rem + 1px);
-          }
         }
         & .kz-montar__em-cima .kz-abas button {
           min-height: 2.75rem;
@@ -1199,8 +1284,7 @@
       [data-band="explorador"]
         .kz-montar[data-montando="quarto"]
         .kz-montar__palco:not(:has(.kz-lembrete)) {
-        height: 24.625rem;
-        margin-block-start: 0.4375rem;
+        height: 24.5625rem;
         padding-block: 1.125rem;
         & .kz-montar__cena {
           inset-block-end: 8rem;
@@ -1340,7 +1424,16 @@
     }
   }
   @container kz-montar (width < 40rem) {
-    [data-band]:not([data-band="faisca"]) .kz-montar[data-montando="personagem"] {
+    [data-band="explorador"] .kz-montar .kz-filtro .kz-abas {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      width: 100%;
+      & > button {
+        padding-inline: 0.5em;
+        overflow-wrap: anywhere;
+      }
+    }
+    [data-band]:not([data-band="faisca"]) .kz-montar {
       & .kz-montar__alto {
         gap: calc(var(--fx-icone) * 0.6);
       }
@@ -1348,6 +1441,8 @@
         width: 1.625rem;
         height: 1.625rem;
       }
+    }
+    [data-band]:not([data-band="faisca"]) .kz-montar[data-montando="personagem"] {
       & .kz-montar__palco {
         height: clamp(15rem, 42dvh, 21.25rem);
       }
