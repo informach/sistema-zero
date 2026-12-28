@@ -85,6 +85,11 @@ async function openMatchWithScene() {
   api.defineMold('heroi', { health: 3, speed: 4 }, () => {
     api.part({ shape: 'box', color: '#3355cc', w: 0.5, h: 1, d: 0.5, x: 0, y: 0.5, z: 0 })
   })
+  // Uma caixa com gravidade, só do jogo da criança.
+  api.defineMold('caixa', { health: 1, speed: 0 }, () => {
+    api.part({ shape: 'box', color: '#cc5533', w: 0.5, h: 0.5, d: 0.5, x: 0, y: 0.25, z: 0 })
+  })
+  api.setPhysics('caixa', 'caixa')
   const carga = api.loadScene(plano.assetId)
   api.start()
   expect(await carga).toBe(true)
@@ -119,8 +124,8 @@ test('MP-37: o Avançado com o cenário do Molda abre a partida: a pose confirma
   binding.apply({ x: 0.37, y: ground.y + 3, z: 0.21, qx: 0, qy: 0, qz: 0, qw: 1 })
   step(30)
   expect(hero.mesh.position.y).toBeCloseTo(ground.y + 3 - 0.5, 9)
-  // Um personagem só da criança cai no chão do cenário (o jogo individual continua o mesmo).
-  const local = api.spawn('heroi', 0.37, ground.y + 3, 0.21) as Entity
+  // Uma caixa só da criança cai no chão do cenário (o jogo individual continua o mesmo).
+  const local = api.spawn('caixa', 0.37, ground.y + 3, 0.21) as Entity
   step(180)
   expect(local.grounded).toBe(true)
   expect(Math.abs(local.mesh.position.y - ground.y)).toBeLessThan(0.05)

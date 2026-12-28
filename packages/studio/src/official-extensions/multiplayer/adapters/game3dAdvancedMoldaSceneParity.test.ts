@@ -58,17 +58,21 @@ async function measureScene(name: string, options: Parameters<typeof criarTransp
   new Function('THREE', 'window', runtimeBody)(THREE, window)
   const api = (window as unknown as { SZGameKit3D: AdvancedApi }).SZGameKit3D
   try {
-    let carga: Promise<boolean> | null = null
+    const pedido: { carga?: Promise<boolean> } = {}
     api.setup({ width: 640, height: 360, world: 80 })
     api.setEffects({ bloom: false, vignette: false })
     api.runProject(() => {
       api.defineMold('heroi', { health: 3, speed: 4 }, () => {
         api.part({ shape: 'box', color: '#3355cc', w: 0.5, h: 1, d: 0.5, x: 0, y: 0.5, z: 0 })
       })
-      carga = api.loadScene(fonte.assetId)
+      pedido.carga = api.loadScene(fonte.assetId)
     })
     api.start()
-    expect(await carga).toBe(true)
+    expect(await pedido.carga).toBe(true)
+    // Um quadro do jogo: o renderer desenha a cena em que o cenário foi instalado.
+    for (let i = 0; i < 60 && !renderers[0]?.loop; i++)
+      await new Promise((resolve) => setTimeout(resolve, 5))
+    renderers[0]?.loop?.(1000 / 60)
     const scene = renderers[0]?.scene
     const solo = scene ? instalador.instalado(scene) : null
     if (!solo) throw new Error('O Avançado não instalou o cenário na cena dele.')

@@ -16,7 +16,11 @@ const JS_ONLY_PARSER = {
   parse: () => Promise.reject(new Error('Projeto JavaScript não usa o analisador Python.')),
 }
 
-function input(engineId: 'game-3d' | 'game-3d-advanced', script: string, assets: unknown[]) {
+function input(
+  engineId: 'game-3d' | 'game-3d-advanced' | 'world-3d',
+  script: string,
+  assets: unknown[],
+) {
   return {
     project: {
       formatVersion: 3,
