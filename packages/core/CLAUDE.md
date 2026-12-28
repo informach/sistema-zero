@@ -18,6 +18,16 @@ As zonas das peças são controles de corpos PARADOS: `tile-one-way`, `tile-wate
 régua do kernel). Para o corpo de peças, encostar numa caixa sólida parada é só a cabeçada e
 encostar numa zona é a célula do centro (`multiplayer-sim/tests/tile-pieces.test.ts`).
 
+**Os inimigos da campanha (MP-35, parte 2, 28/12/2026, `docs/qa/multiplayer/MP-35-PARTE2-20261228.md`).**
+`tile-walker`, `tile-spiky`, `tile-shell`, `tile-flyer` e `tile-boss` (`TILE_ACTOR_FIELDS`) são
+corpos 2D, cinemáticos, SENSORES, do mundo, de uma caixa no centro sem giro, com os campos públicos
+do tipo (o estado que o kernel lê e escreve: `velocidade`, `direcao`, `no-chao`, `casco`, `graca`,
+`alcance`, `origem-x`, `origem-y`, `vida`, `vida-inicial`). Não aceitam o efeito `control`. Onde há
+inimigos, o `tile-platformer` declara `retorno-x` e `retorno-y` (o dano no passo volta para eles) e,
+se declarar `forma`, declara `protegido-ate` junto (`TILE_HERO_HARM_FIELDS`). A mesma régua do
+`Program::validate` do kernel: mudou uma ponta, mude a outra e rode
+`multiplayer-sim/tests/tile-actors.test.ts`.
+
 # CLAUDE.md — @sistemazero/core
 
 ## O registro Multiplayer versão 2: a troca de motor (`studio/project-multiplayer`, 26/12/2026)

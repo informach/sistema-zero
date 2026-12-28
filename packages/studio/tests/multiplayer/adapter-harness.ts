@@ -33,7 +33,7 @@ import { createWorld3dAdapter } from '../../src/official-extensions/multiplayer/
 import { WORLD_3D_PRESENTATION } from '../../src/official-extensions/multiplayer/adapters/world3dPresentation'
 import { qualifiedKernel } from '../../src/official-extensions/multiplayer/simulator/__tests__/kernel'
 import { world3DRuntime } from '../../src/official-extensions/world-3d/runtime'
-import { measureControllerParity } from './controllerParity'
+import { ENEMY_PARITY_SEGMENTS, measureControllerParity, PARITY_SEGMENTS } from './controllerParity'
 import { compileFamilyRules, type FamilyEngine } from './fixtures'
 import { createAdvancedPresentation } from './game2dAdvancedPresentation'
 import { createGame2dWindow, FAMILY_GAME_SCRIPT } from './game2dWindow'
@@ -190,24 +190,28 @@ export function bunEnvironment(
         ? {
             // MP-35: a aventura compilada para o kernel anda como a campanha individual.
             async engineChecks(mode: MultiplayerMode) {
-              // Uma medida por modo e processo: os cenários e o teste do plano leem a mesma.
+              // Uma medida por modo e processo: os cenários e o teste do plano leem a mesma. Os
+              // trechos dos inimigos (MP-35, parte 2) entram junto: o herói e cada inimigo a 1 px.
               let measured = parity.get(mode)
               if (!measured) {
-                measured = measureControllerParity(kernel, mode)
+                measured = measureControllerParity(kernel, mode, [
+                  ...PARITY_SEGMENTS,
+                  ...ENEMY_PARITY_SEGMENTS,
+                ])
                 parity.set(mode, measured)
               }
               const report = await measured
               const segments = report.segments
                 .map(
                   (segment) =>
-                    `${segment.name} (${segment.kind}): ${segment.maxDx.toFixed(2)} × ${segment.maxDy.toFixed(2)} px${segment.passed ? '' : ' REPROVOU'}`,
+                    `${segment.name} (${segment.kind}): ${segment.maxDx.toFixed(2)} × ${segment.maxDy.toFixed(2)} px${segment.kind === 'inimigo' ? `, inimigos ${segment.enemyMaxDx.toFixed(2)} × ${segment.enemyMaxDy.toFixed(2)} px` : ''}${segment.passed ? '' : ' REPROVOU'}`,
                 )
                 .join('; ')
               return [
                 {
                   name: 'controller-parity' as const,
                   passed: report.passed,
-                  detail: `tolerância ${report.tolerancePx} px em todos os trechos (controle e contato); ${segments}`,
+                  detail: `tolerância ${report.tolerancePx} px em todos os trechos (controle, contato, peças e inimigos); ${segments}`,
                 },
               ]
             },

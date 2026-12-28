@@ -31,6 +31,12 @@
  *
  * O corte, o buffer, o correr, a água e a escada são do resolvedor do kernel desde a MP-35 (peças
  * da campanha, 27/12/2026): o roteiro usa todos.
+ *
+ * Os inimigos (MP-35, parte 2, 28/12/2026) têm os trechos próprios (`ENEMY_PARITY_SEGMENTS`, na
+ * fase dos inimigos): além do herói, o canto de CADA inimigo é medido a cada tick, com a mesma
+ * tolerância de 1 px, e ele tem de sair da fase (pisado, derrotado ou caído) no mesmo tick nas duas
+ * pontas. Os trechos ficam antes das cinco vidas da campanha acabarem: na partida não há vidas, e o
+ * fim de jogo da campanha pararia o mundo dela.
  */
 import type { MultiplayerMode, PlayerSlot } from '@sistemazero/core/multiplayer'
 import { createSimulation } from '../../../multiplayer-sim/src/session'
@@ -652,11 +658,6 @@ async function measureSegment(
     travelledPx,
     end,
   }
-}
-
-/** Só a ponta da campanha de um trecho (para montar o roteiro sem o kernel). */
-export async function campaignSegmentTrajectory(segment: ParitySegment) {
-  return campaignTrajectory(stageFor(segment), segment.script, enemiesOf(segment))
 }
 
 /** O canto do herói (px da fase) a cada tick, na campanha individual do motor real. */

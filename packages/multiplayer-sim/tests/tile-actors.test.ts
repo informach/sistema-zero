@@ -442,7 +442,7 @@ test('o voador e o guardião seguem o seno do relógio da fase', async () => {
   }
 })
 
-test('o Core e o kernel recusam o inimigo sem os campos, que não é sensor ou com controle, e o herói sem ponto de retorno', async () => {
+test('a régua recusa o inimigo sem os campos, que não é sensor ou com controle, e o herói sem ponto de retorno', async () => {
   const config = await load2dFixture()
   const base = () => actorRules([30, STAND], [walker(20, [11, ON_FLOOR])])
   type Rules = ReturnType<typeof base>
@@ -508,21 +508,7 @@ test('o Core e o kernel recusam o inimigo sem os campos, que não é sensor ou c
     const rules = base()
     patch(rules)
     expect(validateRules(rules).ok, name).toBe(false)
-    if (name === 'controle num inimigo') {
-      // O kernel recusa o efeito na hora: a regra não se aplica e o inimigo segue andando sozinho.
-      const game = await createSimulation({ ...config, rules: rules as never })
-      try {
-        const x = entity(game, 20)!.position[0]
-        step(game)
-        expect(entity(game, 20)!.position[0]).toBeLessThan(x)
-      } finally {
-        game.dispose()
-      }
-    } else
-      await expect(
-        createSimulation({ ...config, rules: rules as never }),
-        name,
-      ).rejects.toBeDefined()
+    await expect(createSimulation({ ...config, rules: rules as never }), name).rejects.toBeDefined()
   }
   expect(validateRules(base()).ok).toBe(true)
 })
