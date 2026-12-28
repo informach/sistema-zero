@@ -216,6 +216,16 @@
     gap: 1.25rem;
   }
 
+  /* A proposta mantém a cor de Entrar enquanto faltam dígitos no número ou no código. */
+  @media (forced-colors: none) and (prefers-contrast: no-preference) {
+    .kz-entrada__folha form > .kz-botao--projeto:disabled:not([aria-busy="true"]) {
+      background: var(--kz-cor);
+      box-shadow: 0 var(--fx-relevo) 0 var(--kz-degrau);
+      color: var(--kz-tinta);
+      opacity: 0.55;
+    }
+  }
+
   /* As casas do código e do número secreto: o campo de verdade fica por cima, invisível. */
   .kz-entrada__campo {
     position: relative;
@@ -380,7 +390,16 @@
     gap: 0 1rem;
     margin-top: -0.625rem;
   }
-  .kz-entrada__pe > a {
+  /* No número secreto a volta é uma ação local, com a mesma aparência dos links. */
+  .kz-entrada__pe > .kz-botao {
+    background: transparent;
+    box-shadow: none;
+  }
+  .kz-entrada__pe > .kz-botao:active {
+    translate: none;
+    box-shadow: none;
+  }
+  .kz-entrada__pe > :is(a, .kz-botao) {
     text-align: center;
     text-wrap: balance;
     justify-content: center;
@@ -395,16 +414,16 @@
     font-size: var(--fx-texto);
     text-decoration: none;
   }
-  .kz-entrada__pe > a > svg {
+  .kz-entrada__pe > :is(a, .kz-botao) > svg {
     width: 1.375rem;
     height: 1.375rem;
   }
   @media (hover: hover) {
-    .kz-entrada__pe > a:hover {
+    .kz-entrada__pe > :is(a, .kz-botao):hover {
       background: var(--kz-vidro-fino);
     }
   }
-  :is(.kz-entrada__marca, .kz-entrada__cartao, .kz-entrada__pe > a):focus-visible,
+  :is(.kz-entrada__marca, .kz-entrada__cartao, .kz-entrada__pe > :is(a, .kz-botao)):focus-visible,
   .kz-entrada__quem > .kz-entrada__lado > .kz-botao:focus-visible {
     outline: 4px solid var(--kz-branco);
     outline-offset: 4px;

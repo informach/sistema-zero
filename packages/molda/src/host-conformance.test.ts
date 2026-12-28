@@ -56,7 +56,8 @@ describe('host kids', () => {
 
   test('sidebar desktop rola os links sem esconder o rodapé', () => {
     const css = read('packages/community-kids/src/app/moldura.css')
-    const lista = css.slice(css.indexOf('.kz-lateral__lista {')).split('}')[0]
+    // A Faísca ajusta só o espaçamento em um seletor composto antes da regra comum.
+    const lista = css.match(/^\s*\.kz-lateral__lista\s*\{([^{}]*)\}/m)?.[1] ?? ''
     expect(lista).toContain('flex: 1;')
     expect(lista).toContain('min-height: 0;')
     expect(lista).toContain('overflow-y: auto;')

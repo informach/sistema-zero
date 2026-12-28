@@ -3,6 +3,7 @@ import { FAISCA_TRAILS } from '@sistemazero/core/activity-games/trilhas'
 import { lerDesenho } from '../../src/components/kids/bibliotecas/desenho'
 import { mapaDaEtapa } from '../../src/components/kids/bibliotecas/etapa-com-mapa'
 import { MAPAS } from '../../src/components/kids/bibliotecas/mapas'
+import { prepararEtapa } from '../../src/components/kids/bibliotecas/preparar-mapa'
 import { avancado, intermediario, titulos } from '../../src/components/kids/computacao/catalogo'
 
 const niveisDoMapa = ['basico', 'intermediario', 'avancado'] as const
@@ -74,6 +75,26 @@ test('o clique e a montagem compartilham apenas a arte pública e falha permite 
       '/mapas/computacao-faisca-basico.svg',
       '/mapas/computacao-faisca-avancado.svg',
     ])
+  } finally {
+    globalThis.fetch = anterior
+  }
+})
+
+test('antes da confirmação a janela antecipa só a arte da etapa, sem jogo ou consulta privada', async () => {
+  const anterior = globalThis.fetch
+  const chamadas: string[] = []
+  try {
+    globalThis.fetch = Object.assign(
+      async (input: RequestInfo | URL) => {
+        chamadas.push(String(input))
+        return new Response('<svg/>')
+      },
+      { preconnect: anterior.preconnect },
+    )
+    expect(prepararEtapa(atividades(intermediario), 'janela')).toBe(true)
+    await lerDesenho({ faixa: 'faisca', materia: 'computacao', nivel: 'intermediario' })
+    await import('../../src/components/kids/computacao/mapa')
+    expect(chamadas).toEqual(['/mapas/computacao-faisca-intermediario.svg'])
   } finally {
     globalThis.fetch = anterior
   }

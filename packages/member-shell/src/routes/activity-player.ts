@@ -379,6 +379,22 @@ export function createActivityPlayerRoutes(deps: {
       ...(body === undefined ? {} : { body }),
       ...(query === undefined ? {} : { query }),
     })
+  // Só as leituras do mapa. Se o Members não conseguiu confirmar uma decisão a
+  // tempo, repetir do zero dentro dos mesmos 8 s. Não repetir recusas nem gravações.
+  async function readMap(request: Request, path: string, query?: Record<string, string>) {
+    const { signal } = request
+    const deadline = performance.now() + 8000
+    const read = (timeoutMs: number) =>
+      deps.gateway(path, { method: 'GET', signal, timeoutMs, ...(query ? { query } : {}) })
+    signal.throwIfAborted()
+    const result = await read(5500)
+    if (result.status !== 503 || result.retryAfter || deadline - performance.now() < 1200)
+      return result
+    await delay(150, undefined, { signal })
+    signal.throwIfAborted()
+    const remaining = Math.floor(deadline - performance.now())
+    return remaining >= 1000 ? read(Math.min(5500, remaining)) : result
+  }
   const sender =
     (request: Request): Send =>
     (path, method, body) =>
@@ -525,24 +541,26 @@ export function createActivityPlayerRoutes(deps: {
         if (query instanceof Response) return query
         return guarded(
           request,
-          () =>
-            forward(
+          async () => {
+            const result = await readMap(
               request,
               `/members/activity-libraries/${libraryId}/activities`,
-              'GET',
-              query.withProgress
-                ? z.strictObject({
-                    page: ActivityCataloguePageSchema,
-                    progress: z
-                      .array(ActivityAttemptCardSchema)
-                      .refine((cards) =>
-                        cards.every((card) => card.libraryId === libraryId.toLowerCase()),
-                      ),
-                  })
-                : ActivityCataloguePageSchema,
-              undefined,
               query,
-            ),
+            )
+            if (result.status >= 400) return upstreamError(result)
+            const schema = query.withProgress
+              ? z.strictObject({
+                  page: ActivityCataloguePageSchema,
+                  progress: z
+                    .array(ActivityAttemptCardSchema)
+                    .refine((cards) =>
+                      cards.every((card) => card.libraryId === libraryId.toLowerCase()),
+                    ),
+                })
+              : ActivityCataloguePageSchema
+            const parsed = schema.safeParse(result.body)
+            return parsed.success ? reply(parsed.data) : UNAVAILABLE()
+          },
           'activity.library_failed',
         )
       },
@@ -556,11 +574,7 @@ export function createActivityPlayerRoutes(deps: {
         return guarded(
           request,
           async () => {
-            const result = await call(
-              request,
-              `/members/activity-libraries/${libraryId}/access`,
-              'GET',
-            )
+            const result = await readMap(request, `/members/activity-libraries/${libraryId}/access`)
             if (result.status >= 400) return upstreamError(result)
             const parsed = LearnerLibraryAccessSchema.safeParse(result.body)
             if (!parsed.success || parsed.data.libraryId !== libraryId) return UNAVAILABLE()

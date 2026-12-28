@@ -248,6 +248,15 @@
   }
 
   /* ── Voltar, Fechar e as ações só com desenho ── */
+  /* Na Faísca o quadrado tem 64px e o botão de texto tem 68px.
+     O limite não se aplica quando a pessoa pede botões maiores. */
+  :where([data-band="faisca"])
+    :is(.kz-quadrado:has(> svg:only-child), .kz-jogo__adulto:not([data-com-palavra])):not(
+      :where([data-sz-large-controls="true"] *)
+    ) {
+    max-width: 4rem;
+    max-height: 4rem;
+  }
   .kz-quadrado {
     display: grid;
     flex: none;
@@ -305,6 +314,18 @@
     width: var(--fx-icone);
     height: var(--fx-icone);
     flex: none;
+  }
+  /* Na Faísca os dois ícones da barra têm medidas próprias. */
+  :where([data-band="faisca"]) .kz-ouvir {
+    padding-inline: calc(var(--fx-ouvir) * 5 / 14);
+  }
+  :where([data-band="faisca"]) .kz-ouvir > svg {
+    width: calc(var(--fx-icone) * 27 / 28);
+    height: calc(var(--fx-icone) * 27 / 28);
+  }
+  :where([data-band="faisca"]) .kz-ouvir--apoios > svg {
+    width: calc(var(--fx-icone) * 26 / 28);
+    height: calc(var(--fx-icone) * 26 / 28);
   }
   /* Quando só há o desenho, a área visível também é redonda. Apoios mantém o nome. */
   :is(
@@ -3535,14 +3556,12 @@
       justify-content: flex-start;
     }
   }
-  /* No tablet, a ação da página ocupa o lugar dos números. */
-  @media (width < 64rem) {
+  /* No tablet, inclusive deitado com o menu lateral, a ação ocupa o lugar dos números. */
+  @media (width < 80rem) {
     .kz-cabecalho:has(.kz-cabecalho__lado) .kz-cabecalho__numeros {
       display: none;
     }
-  }
-  /* No tablet, em pé ou deitado, mais de uma ação, o nome comprido e as abas descem. */
-  @media (width < 80rem) {
+    /* Mais de uma ação, o nome comprido e as abas descem. */
     .kz-cabecalho:is([data-desce], :has(.kz-cabecalho__lado > :is(:nth-child(2), .kz-abas))) {
       & > .kz-linha {
         flex-wrap: wrap;

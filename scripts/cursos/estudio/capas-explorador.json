@@ -7,47 +7,12 @@
       "fundo": "lab",
       "ator": "BD",
       "arte": [
-        [
-          "clube-pc",
-          795,
-          440,
-          650,
-          -4
-        ],
-        [
-          "clube-robo",
-          834,
-          435,
-          312,
-          4
-        ],
-        [
-          "clube-brilho",
-          1194,
-          190,
-          175
-        ],
-        [
-          "clube-mapa",
-          467,
-          632,
-          290,
-          -12
-        ],
-        [
-          "clube-luz",
-          496,
-          136,
-          174,
-          8
-        ],
-        [
-          "clube-pasta",
-          1100,
-          664,
-          262,
-          10
-        ]
+        ["clube-pc", 795, 440, 650, -4],
+        ["clube-robo", 834, 435, 312, 4],
+        ["clube-brilho", 1194, 190, 175],
+        ["clube-mapa", 467, 632, 290, -12],
+        ["clube-luz", 496, 136, 174, 8],
+        ["clube-pasta", 1100, 664, 262, 10]
       ]
     },
     "partes": [
@@ -58,26 +23,9 @@
         "fundo": "parque",
         "ator": "B",
         "arte": [
-          [
-            "clube-mapa",
-            1001,
-            357,
-            612,
-            -9
-          ],
-          [
-            "clube-aves",
-            1382,
-            277,
-            267,
-            13
-          ],
-          [
-            "clube-brilho",
-            699,
-            181,
-            136
-          ]
+          ["clube-mapa", 1001, 357, 612, -9],
+          ["clube-aves", 1382, 277, 267, 13],
+          ["clube-brilho", 699, 181, 136]
         ]
       },
       {
@@ -87,27 +35,9 @@
         "fundo": "horta",
         "ator": "D>",
         "arte": [
-          [
-            "clube-planta",
-            949,
-            340,
-            565,
-            -5
-          ],
-          [
-            "clube-chegada",
-            1217,
-            475,
-            236,
-            9
-          ],
-          [
-            "clube-corredor",
-            1340,
-            210,
-            225,
-            -5
-          ]
+          ["clube-planta", 949, 340, 565, -5],
+          ["clube-chegada", 1217, 475, 236, 9],
+          ["clube-corredor", 1340, 210, 225, -5]
         ]
       },
       {
@@ -117,34 +47,10 @@
         "fundo": "sol",
         "ator": "Z",
         "arte": [
-          [
-            "clube-carro",
-            640,
-            280,
-            354,
-            -6
-          ],
-          [
-            "clube-bicicleta",
-            1045,
-            237,
-            376,
-            4
-          ],
-          [
-            "clube-pipa",
-            1361,
-            328,
-            224,
-            12
-          ],
-          [
-            "clube-rodas",
-            863,
-            530,
-            185,
-            14
-          ]
+          ["clube-carro", 640, 280, 354, -6],
+          ["clube-bicicleta", 1045, 237, 376, 4],
+          ["clube-pipa", 1361, 328, 224, 12],
+          ["clube-rodas", 863, 530, 185, 14]
         ]
       },
       {
@@ -154,27 +60,9 @@
         "fundo": "lab",
         "ator": "D>",
         "arte": [
-          [
-            "clube-sobe",
-            716,
-            449,
-            197,
-            -8
-          ],
-          [
-            "clube-direita",
-            1344,
-            384,
-            199,
-            8
-          ],
-          [
-            "clube-robo",
-            1018,
-            302,
-            459,
-            -6
-          ]
+          ["clube-sobe", 716, 449, 197, -8],
+          ["clube-direita", 1344, 384, 199, 8],
+          ["clube-robo", 1018, 302, 459, -6]
         ]
       },
       {
@@ -184,39 +72,11 @@
         "fundo": "parque",
         "ator": "-",
         "arte": [
-          [
-            "clube-robo",
-            272,
-            396,
-            388,
-            -5
-          ],
-          [
-            "clube-sobe",
-            600,
-            151,
-            157
-          ],
-          [
-            "clube-direita",
-            821,
-            151,
-            157
-          ],
-          [
-            "clube-caixote",
-            833,
-            481,
-            382,
-            4
-          ],
-          [
-            "clube-cesto",
-            1325,
-            391,
-            387,
-            -7
-          ]
+          ["clube-robo", 272, 396, 388, -5],
+          ["clube-sobe", 600, 151, 157],
+          ["clube-direita", 821, 151, 157],
+          ["clube-caixote", 833, 481, 382, 4],
+          ["clube-cesto", 1325, 391, 387, -7]
         ]
       },
       {
@@ -226,27 +86,9 @@
         "fundo": "sol",
         "ator": "B>",
         "arte": [
-          [
-            "clube-prensa",
-            838,
-            329,
-            458,
-            -5
-          ],
-          [
-            "clube-par-0",
-            1272,
-            358,
-            421,
-            4
-          ],
-          [
-            "clube-carimbinho",
-            1148,
-            534,
-            210,
-            9
-          ]
+          ["clube-prensa", 838, 329, 458, -5],
+          ["clube-par-0", 1272, 358, 421, 4],
+          ["clube-carimbinho", 1148, 534, 210, 9]
         ]
       },
       {
@@ -256,27 +98,9 @@
         "fundo": "horta",
         "ator": "H",
         "arte": [
-          [
-            "clube-carimbinho",
-            737,
-            216,
-            291,
-            14
-          ],
-          [
-            "clube-tapete",
-            1026,
-            475,
-            833,
-            -3
-          ],
-          [
-            "clube-par-1",
-            1026,
-            475,
-            390,
-            -3
-          ]
+          ["clube-carimbinho", 737, 216, 291, 14],
+          ["clube-tapete", 1026, 475, 833, -3],
+          ["clube-par-1", 1026, 475, 390, -3]
         ]
       },
       {
@@ -286,26 +110,9 @@
         "fundo": "parque",
         "ator": "-",
         "arte": [
-          [
-            "clube-locomotiva",
-            683,
-            360,
-            684,
-            -5
-          ],
-          [
-            "clube-bandeirinha",
-            1260,
-            292,
-            304,
-            8
-          ],
-          [
-            "clube-brilho",
-            322,
-            196,
-            157
-          ]
+          ["clube-locomotiva", 683, 360, 684, -5],
+          ["clube-bandeirinha", 1260, 292, 304, 8],
+          ["clube-brilho", 322, 196, 157]
         ]
       },
       {
@@ -315,27 +122,9 @@
         "fundo": "lab",
         "ator": "B>",
         "arte": [
-          [
-            "clube-locomotiva",
-            789,
-            392,
-            471,
-            -4
-          ],
-          [
-            "clube-bandeirinha",
-            1320,
-            353,
-            352,
-            7
-          ],
-          [
-            "clube-pergunta",
-            1110,
-            180,
-            216,
-            7
-          ]
+          ["clube-locomotiva", 789, 392, 471, -4],
+          ["clube-bandeirinha", 1320, 353, 352, 7],
+          ["clube-pergunta", 1110, 180, 216, 7]
         ]
       },
       {
@@ -345,26 +134,9 @@
         "fundo": "horta",
         "ator": "D",
         "arte": [
-          [
-            "clube-cadeira-urso",
-            1226,
-            336,
-            477,
-            5
-          ],
-          [
-            "clube-lente",
-            812,
-            320,
-            409,
-            -12
-          ],
-          [
-            "clube-brilho",
-            599,
-            162,
-            108
-          ]
+          ["clube-cadeira-urso", 1226, 336, 477, 5],
+          ["clube-lente", 812, 320, 409, -12],
+          ["clube-brilho", 599, 162, 108]
         ]
       },
       {
@@ -374,25 +146,9 @@
         "fundo": "sol",
         "ator": "Z",
         "arte": [
-          [
-            "clube-cesto-frente",
-            911,
-            458,
-            412
-          ],
-          [
-            "clube-bola-listrada",
-            872,
-            202,
-            219,
-            8
-          ],
-          [
-            "clube-pes-selo0",
-            1333,
-            340,
-            178
-          ]
+          ["clube-cesto-frente", 911, 458, 412],
+          ["clube-bola-listrada", 872, 202, 219, 8],
+          ["clube-pes-selo0", 1333, 340, 178]
         ]
       },
       {
@@ -402,27 +158,9 @@
         "fundo": "lab",
         "ator": "B",
         "arte": [
-          [
-            "clube-balao-r",
-            805,
-            335,
-            526,
-            -9
-          ],
-          [
-            "clube-balao-a",
-            1198,
-            392,
-            309,
-            10
-          ],
-          [
-            "clube-pergunta",
-            1354,
-            153,
-            165,
-            12
-          ]
+          ["clube-balao-r", 805, 335, 526, -9],
+          ["clube-balao-a", 1198, 392, 309, 10],
+          ["clube-pergunta", 1354, 153, 165, 12]
         ]
       },
       {
@@ -431,21 +169,7 @@
         "titulo": "O sapo na lagoa",
         "fundo": "parque",
         "ator": "Z",
-        "arte": [
-          [
-            "clube-lagoa",
-            1016,
-            359,
-            842
-          ],
-          [
-            "clube-sapo",
-            1048,
-            340,
-            403,
-            6
-          ]
-        ]
+        "arte": [["clube-lagoa", 1016, 359, 842], ["clube-sapo", 1048, 340, 403, 6]]
       },
       {
         "aula": 6,
@@ -453,21 +177,7 @@
         "titulo": "Uma parte muda",
         "fundo": "hielo",
         "ator": "D>",
-        "arte": [
-          [
-            "clube-gelo",
-            1008,
-            350,
-            887
-          ],
-          [
-            "clube-patins",
-            1007,
-            324,
-            445,
-            -9
-          ]
-        ]
+        "arte": [["clube-gelo", 1008, 350, 887], ["clube-patins", 1007, 324, 445, -9]]
       },
       {
         "aula": 7,
@@ -476,20 +186,8 @@
         "fundo": "sol",
         "ator": "B>",
         "arte": [
-          [
-            "clube-foto-tablet",
-            850,
-            341,
-            476,
-            -11
-          ],
-          [
-            "clube-pc-ratinho",
-            1309,
-            396,
-            295,
-            14
-          ]
+          ["clube-foto-tablet", 850, 341, 476, -11],
+          ["clube-pc-ratinho", 1309, 396, 295, 14]
         ]
       },
       {
@@ -498,22 +196,7 @@
         "titulo": "A peça que enxerga",
         "fundo": "lab",
         "ator": "Z",
-        "arte": [
-          [
-            "clube-foto-horta",
-            1056,
-            351,
-            777,
-            -3
-          ],
-          [
-            "clube-foto-camera",
-            773,
-            426,
-            385,
-            10
-          ]
-        ]
+        "arte": [["clube-foto-horta", 1056, 351, 777, -3], ["clube-foto-camera", 773, 426, 385, 10]]
       },
       {
         "aula": 7,
@@ -522,27 +205,9 @@
         "fundo": "parque",
         "ator": "D",
         "arte": [
-          [
-            "clube-uso-onibus",
-            811,
-            223,
-            383,
-            -5
-          ],
-          [
-            "clube-uso-celular",
-            1156,
-            359,
-            451,
-            7
-          ],
-          [
-            "clube-uso-mercado",
-            770,
-            503,
-            322,
-            2
-          ]
+          ["clube-uso-onibus", 811, 223, 383, -5],
+          ["clube-uso-celular", 1156, 359, 451, 7],
+          ["clube-uso-mercado", 770, 503, 322, 2]
         ]
       },
       {
@@ -551,21 +216,7 @@
         "titulo": "O botão do elevador",
         "fundo": "lab",
         "ator": "H>",
-        "arte": [
-          [
-            "clube-elevador",
-            886,
-            343,
-            440
-          ],
-          [
-            "clube-sinal-apertou",
-            1266,
-            352,
-            257,
-            7
-          ]
-        ]
+        "arte": [["clube-elevador", 886, 343, 440], ["clube-sinal-apertou", 1266, 352, 257, 7]]
       },
       {
         "aula": 8,
@@ -574,34 +225,10 @@
         "fundo": "sol",
         "ator": "B",
         "arte": [
-          [
-            "clube-sinal-pacote",
-            808,
-            365,
-            401,
-            -7
-          ],
-          [
-            "clube-sinal-sino",
-            1249,
-            273,
-            292,
-            15
-          ],
-          [
-            "clube-sinal-ondas",
-            1423,
-            229,
-            119,
-            9
-          ],
-          [
-            "clube-sinal-pipoca",
-            1231,
-            521,
-            363,
-            5
-          ]
+          ["clube-sinal-pacote", 808, 365, 401, -7],
+          ["clube-sinal-sino", 1249, 273, 292, 15],
+          ["clube-sinal-ondas", 1423, 229, 119, 9],
+          ["clube-sinal-pipoca", 1231, 521, 363, 5]
         ]
       },
       {
@@ -611,33 +238,10 @@
         "fundo": "lab",
         "ator": "-",
         "arte": [
-          [
-            "clube-pc-teclas",
-            300,
-            328,
-            405,
-            -9
-          ],
-          [
-            "clube-sinal-seta",
-            611,
-            309,
-            151
-          ],
-          [
-            "clube-sinal-impressora",
-            976,
-            323,
-            485,
-            2
-          ],
-          [
-            "clube-cartaz-flor",
-            1386,
-            399,
-            243,
-            11
-          ]
+          ["clube-pc-teclas", 300, 328, 405, -9],
+          ["clube-sinal-seta", 611, 309, 151],
+          ["clube-sinal-impressora", 976, 323, 485, 2],
+          ["clube-cartaz-flor", 1386, 399, 243, 11]
         ]
       },
       {
@@ -647,34 +251,10 @@
         "fundo": "horta",
         "ator": "D",
         "arte": [
-          [
-            "clube-reg-geladeira",
-            778,
-            344,
-            505,
-            -3
-          ],
-          [
-            "clube-reg-cinco",
-            1005,
-            258,
-            221,
-            6
-          ],
-          [
-            "clube-reg-ovo",
-            1269,
-            409,
-            207,
-            13
-          ],
-          [
-            "clube-reg-ramo",
-            1351,
-            189,
-            206,
-            -6
-          ]
+          ["clube-reg-geladeira", 778, 344, 505, -3],
+          ["clube-reg-cinco", 1005, 258, 221, 6],
+          ["clube-reg-ovo", 1269, 409, 207, 13],
+          ["clube-reg-ramo", 1351, 189, 206, -6]
         ]
       },
       {
@@ -683,22 +263,7 @@
         "titulo": "O bolo e as palmas",
         "fundo": "sol",
         "ator": "Z>",
-        "arte": [
-          [
-            "clube-arq-bolo",
-            884,
-            373,
-            466,
-            -4
-          ],
-          [
-            "clube-reg-gravacao",
-            1313,
-            344,
-            314,
-            6
-          ]
-        ]
+        "arte": [["clube-arq-bolo", 884, 373, 466, -4], ["clube-reg-gravacao", 1313, 344, 314, 6]]
       },
       {
         "aula": 9,
@@ -707,20 +272,8 @@
         "fundo": "lab",
         "ator": "B",
         "arte": [
-          [
-            "clube-reg-calendario",
-            835,
-            337,
-            442,
-            -6
-          ],
-          [
-            "clube-reg-coracao",
-            1276,
-            314,
-            313,
-            7
-          ]
+          ["clube-reg-calendario", 835, 337, 442, -6],
+          ["clube-reg-coracao", 1276, 314, 313, 7]
         ]
       },
       {
@@ -730,26 +283,9 @@
         "fundo": "horta",
         "ator": "H>",
         "arte": [
-          [
-            "clube-arq-garrafa-0",
-            740,
-            331,
-            452,
-            -7
-          ],
-          [
-            "clube-arq-garrafa-1",
-            1033,
-            326,
-            456
-          ],
-          [
-            "clube-arq-garrafa-2",
-            1320,
-            343,
-            451,
-            8
-          ]
+          ["clube-arq-garrafa-0", 740, 331, 452, -7],
+          ["clube-arq-garrafa-1", 1033, 326, 456],
+          ["clube-arq-garrafa-2", 1320, 343, 451, 8]
         ]
       },
       {
@@ -759,27 +295,9 @@
         "fundo": "sol",
         "ator": "D",
         "arte": [
-          [
-            "clube-pasta",
-            769,
-            373,
-            399,
-            -5
-          ],
-          [
-            "clube-arq-gato",
-            1090,
-            227,
-            278,
-            -5
-          ],
-          [
-            "clube-arq-chapeu",
-            1371,
-            427,
-            281,
-            8
-          ]
+          ["clube-pasta", 769, 373, 399, -5],
+          ["clube-arq-gato", 1090, 227, 278, -5],
+          ["clube-arq-chapeu", 1371, 427, 281, 8]
         ]
       },
       {
@@ -789,26 +307,9 @@
         "fundo": "lab",
         "ator": "B",
         "arte": [
-          [
-            "clube-arq-bolo",
-            1004,
-            336,
-            437,
-            -4
-          ],
-          [
-            "clube-arq-voz",
-            671,
-            424,
-            275,
-            -6
-          ],
-          [
-            "clube-arq-onda",
-            1363,
-            341,
-            262
-          ]
+          ["clube-arq-bolo", 1004, 336, 437, -4],
+          ["clube-arq-voz", 671, 424, 275, -6],
+          ["clube-arq-onda", 1363, 341, 262]
         ]
       },
       {
@@ -817,22 +318,7 @@
         "titulo": "As palavras da busca",
         "fundo": "parque",
         "ator": "D>",
-        "arte": [
-          [
-            "clube-pes-tartaruga",
-            980,
-            382,
-            676,
-            -4
-          ],
-          [
-            "clube-pes-lupa",
-            1264,
-            215,
-            322,
-            12
-          ]
-        ]
+        "arte": [["clube-pes-tartaruga", 980, 382, 676, -4], ["clube-pes-lupa", 1264, 215, 322, 12]]
       },
       {
         "aula": 11,
@@ -841,26 +327,9 @@
         "fundo": "hielo",
         "ator": "Z",
         "arte": [
-          [
-            "clube-pes-coelho",
-            818,
-            351,
-            395,
-            -8
-          ],
-          [
-            "clube-pes-pinguim",
-            1289,
-            371,
-            365,
-            8
-          ],
-          [
-            "clube-pergunta",
-            1088,
-            157,
-            171
-          ]
+          ["clube-pes-coelho", 818, 351, 395, -8],
+          ["clube-pes-pinguim", 1289, 371, 365, 8],
+          ["clube-pergunta", 1088, 157, 171]
         ]
       },
       {
@@ -869,22 +338,7 @@
         "titulo": "Dois sites, lado a lado",
         "fundo": "lab",
         "ator": "H>",
-        "arte": [
-          [
-            "clube-pes-guia",
-            834,
-            338,
-            462,
-            -6
-          ],
-          [
-            "clube-pes-conto",
-            1263,
-            355,
-            394,
-            5
-          ]
-        ]
+        "arte": [["clube-pes-guia", 834, 338, 462, -6], ["clube-pes-conto", 1263, 355, 394, 5]]
       },
       {
         "aula": 12,
@@ -892,22 +346,7 @@
         "titulo": "A foto do Dedé",
         "fundo": "sol",
         "ator": "D",
-        "arte": [
-          [
-            "clube-foto-camera",
-            806,
-            352,
-            431,
-            -5
-          ],
-          [
-            "clube-mur-dede",
-            1259,
-            337,
-            415,
-            8
-          ]
-        ]
+        "arte": [["clube-foto-camera", 806, 352, 431, -5], ["clube-mur-dede", 1259, 337, 415, 8]]
       },
       {
         "aula": 12,
@@ -916,26 +355,9 @@
         "fundo": "lab",
         "ator": "Z>",
         "arte": [
-          [
-            "clube-mur-cadeado",
-            896,
-            345,
-            461,
-            -6
-          ],
-          [
-            "clube-mur-chave",
-            1274,
-            421,
-            378,
-            -17
-          ],
-          [
-            "clube-mur-alarme",
-            1338,
-            175,
-            203
-          ]
+          ["clube-mur-cadeado", 896, 345, 461, -6],
+          ["clube-mur-chave", 1274, 421, 378, -17],
+          ["clube-mur-alarme", 1338, 175, 203]
         ]
       },
       {
@@ -945,27 +367,9 @@
         "fundo": "horta",
         "ator": "B",
         "arte": [
-          [
-            "clube-tablet",
-            1004,
-            323,
-            626,
-            -5
-          ],
-          [
-            "clube-mur-cadeado",
-            1008,
-            334,
-            205,
-            -4
-          ],
-          [
-            "clube-mur-certo",
-            1329,
-            467,
-            193,
-            8
-          ]
+          ["clube-tablet", 1004, 323, 626, -5],
+          ["clube-mur-cadeado", 1008, 334, 205, -4],
+          ["clube-mur-certo", 1329, 467, 193, 8]
         ]
       }
     ]
@@ -978,45 +382,12 @@
       "fundo": "horta",
       "ator": "BD",
       "arte": [
-        [
-          "clube-vila-shop",
-          847,
-          304,
-          434
-        ],
-        [
-          "clube-vila-pig",
-          793,
-          611,
-          575,
-          6
-        ],
-        [
-          "clube-vila-coin",
-          618,
-          205,
-          161,
-          -9
-        ],
-        [
-          "clube-vila-coin",
-          1054,
-          153,
-          111
-        ],
-        [
-          "clube-vila-wallet",
-          1086,
-          753,
-          233,
-          8
-        ],
-        [
-          "clube-vila-coin",
-          513,
-          519,
-          138
-        ]
+        ["clube-vila-shop", 847, 304, 434],
+        ["clube-vila-pig", 793, 611, 575, 6],
+        ["clube-vila-coin", 618, 205, 161, -9],
+        ["clube-vila-coin", 1054, 153, 111],
+        ["clube-vila-wallet", 1086, 753, 233, 8],
+        ["clube-vila-coin", 513, 519, 138]
       ]
     },
     "partes": [
@@ -1027,25 +398,9 @@
         "fundo": "feira",
         "ator": "H",
         "arte": [
-          [
-            "clube-vila-shop",
-            925,
-            334,
-            496
-          ],
-          [
-            "clube-vila-wallet",
-            1335,
-            385,
-            269,
-            7
-          ],
-          [
-            "clube-vila-coin",
-            1257,
-            193,
-            139
-          ]
+          ["clube-vila-shop", 925, 334, 496],
+          ["clube-vila-wallet", 1335, 385, 269, 7],
+          ["clube-vila-coin", 1257, 193, 139]
         ]
       },
       {
@@ -1055,31 +410,10 @@
         "fundo": "lab",
         "ator": "B>",
         "arte": [
-          [
-            "clube-vila-pix",
-            761,
-            351,
-            464,
-            -6
-          ],
-          [
-            "clube-vila-fluxo",
-            1050,
-            354,
-            187
-          ],
-          [
-            "clube-vila-bank",
-            1320,
-            326,
-            312
-          ],
-          [
-            "clube-vila-coin",
-            1030,
-            200,
-            131
-          ]
+          ["clube-vila-pix", 761, 351, 464, -6],
+          ["clube-vila-fluxo", 1050, 354, 187],
+          ["clube-vila-bank", 1320, 326, 312],
+          ["clube-vila-coin", 1030, 200, 131]
         ]
       },
       {
@@ -1089,33 +423,10 @@
         "fundo": "uva",
         "ator": "Z",
         "arte": [
-          [
-            "clube-vila-papel-10",
-            865,
-            218,
-            456,
-            -4
-          ],
-          [
-            "clube-vila-papel-20",
-            1043,
-            374,
-            457,
-            5
-          ],
-          [
-            "clube-vila-metal-25",
-            777,
-            487,
-            166
-          ],
-          [
-            "clube-vila-metal-50",
-            1293,
-            478,
-            190,
-            7
-          ]
+          ["clube-vila-papel-10", 865, 218, 456, -4],
+          ["clube-vila-papel-20", 1043, 374, 457, 5],
+          ["clube-vila-metal-25", 777, 487, 166],
+          ["clube-vila-metal-50", 1293, 478, 190, 7]
         ]
       },
       {
@@ -1125,25 +436,9 @@
         "fundo": "feira",
         "ator": "D>",
         "arte": [
-          [
-            "clube-vila-shop",
-            842,
-            289,
-            416
-          ],
-          [
-            "clube-vila-pao",
-            942,
-            461,
-            355,
-            9
-          ],
-          [
-            "clube-vila-metal-1",
-            1307,
-            315,
-            231
-          ]
+          ["clube-vila-shop", 842, 289, 416],
+          ["clube-vila-pao", 942, 461, 355, 9],
+          ["clube-vila-metal-1", 1307, 315, 231]
         ]
       },
       {
@@ -1153,26 +448,9 @@
         "fundo": "horta",
         "ator": "B",
         "arte": [
-          [
-            "clube-vila-juice",
-            771,
-            329,
-            434,
-            -9
-          ],
-          [
-            "clube-vila-candy",
-            1182,
-            427,
-            435,
-            6
-          ],
-          [
-            "clube-vila-coin",
-            1292,
-            177,
-            166
-          ]
+          ["clube-vila-juice", 771, 329, 434, -9],
+          ["clube-vila-candy", 1182, 427, 435, 6],
+          ["clube-vila-coin", 1292, 177, 166]
         ]
       },
       {
@@ -1182,31 +460,10 @@
         "fundo": "lab",
         "ator": "-",
         "arte": [
-          [
-            "clube-vila-rain",
-            256,
-            247,
-            307
-          ],
-          [
-            "clube-vila-capuz",
-            748,
-            357,
-            490
-          ],
-          [
-            "clube-vila-ball",
-            1204,
-            438,
-            316,
-            -9
-          ],
-          [
-            "clube-vila-sol",
-            1388,
-            138,
-            161
-          ]
+          ["clube-vila-rain", 256, 247, 307],
+          ["clube-vila-capuz", 748, 357, 490],
+          ["clube-vila-ball", 1204, 438, 316, -9],
+          ["clube-vila-sol", 1388, 138, 161]
         ]
       },
       {
@@ -1216,37 +473,11 @@
         "fundo": "sol",
         "ator": "H>",
         "arte": [
-          [
-            "clube-vila-caderno",
-            996,
-            355,
-            462,
-            -5
-          ],
-          [
-            "clube-vila-coin",
-            708,
-            191,
-            184
-          ],
-          [
-            "clube-vila-fluxo",
-            696,
-            399,
-            201
-          ],
-          [
-            "clube-vila-fluxo",
-            1317,
-            244,
-            207
-          ],
-          [
-            "clube-vila-coin",
-            1394,
-            466,
-            161
-          ]
+          ["clube-vila-caderno", 996, 355, 462, -5],
+          ["clube-vila-coin", 708, 191, 184],
+          ["clube-vila-fluxo", 696, 399, 201],
+          ["clube-vila-fluxo", 1317, 244, 207],
+          ["clube-vila-coin", 1394, 466, 161]
         ]
       },
       {
@@ -1255,22 +486,7 @@
         "titulo": "O preço com tudo junto",
         "fundo": "horta",
         "ator": "D",
-        "arte": [
-          [
-            "clube-vila-loja-a",
-            804,
-            335,
-            437,
-            -6
-          ],
-          [
-            "clube-vila-loja-b",
-            1270,
-            341,
-            445,
-            4
-          ]
-        ]
+        "arte": [["clube-vila-loja-a", 804, 335, 437, -6], ["clube-vila-loja-b", 1270, 341, 445, 4]]
       },
       {
         "aula": 4,
@@ -1279,25 +495,9 @@
         "fundo": "feira",
         "ator": "Z",
         "arte": [
-          [
-            "clube-vila-cofre-seis",
-            1041,
-            404,
-            682
-          ],
-          [
-            "clube-vila-coin",
-            1044,
-            180,
-            139
-          ],
-          [
-            "clube-vila-metalivro",
-            1383,
-            217,
-            205,
-            13
-          ]
+          ["clube-vila-cofre-seis", 1041, 404, 682],
+          ["clube-vila-coin", 1044, 180, 139],
+          ["clube-vila-metalivro", 1383, 217, 205, 13]
         ]
       },
       {
@@ -1306,14 +506,7 @@
         "titulo": "Metade de um grupo",
         "fundo": "lab",
         "ator": "B>",
-        "arte": [
-          [
-            "clube-vila-retoma",
-            1030,
-            365,
-            774
-          ]
-        ]
+        "arte": [["clube-vila-retoma", 1030, 365, 774]]
       },
       {
         "aula": 5,
@@ -1322,20 +515,8 @@
         "fundo": "sol",
         "ator": "D",
         "arte": [
-          [
-            "clube-vila-carrinho",
-            968,
-            393,
-            602,
-            -3
-          ],
-          [
-            "clube-vila-tesoura",
-            1285,
-            175,
-            271,
-            -12
-          ]
+          ["clube-vila-carrinho", 968, 393, 602, -3],
+          ["clube-vila-tesoura", 1285, 175, 271, -12]
         ]
       },
       {
@@ -1345,20 +526,8 @@
         "fundo": "uva",
         "ator": "H>",
         "arte": [
-          [
-            "clube-vila-paineltodo",
-            969,
-            337,
-            487,
-            -3
-          ],
-          [
-            "clube-vila-pincel",
-            1311,
-            300,
-            307,
-            8
-          ]
+          ["clube-vila-paineltodo", 969, 337, 487, -3],
+          ["clube-vila-pincel", 1311, 300, 307, 8]
         ]
       },
       {
@@ -1368,20 +537,8 @@
         "fundo": "horta",
         "ator": "Z",
         "arte": [
-          [
-            "clube-vila-jogodemesa",
-            909,
-            359,
-            462,
-            -5
-          ],
-          [
-            "clube-vila-porcentagem",
-            1313,
-            300,
-            279,
-            8
-          ]
+          ["clube-vila-jogodemesa", 909, 359, 462, -5],
+          ["clube-vila-porcentagem", 1313, 300, 279, 8]
         ]
       },
       {
@@ -1391,26 +548,9 @@
         "fundo": "lab",
         "ator": "B",
         "arte": [
-          [
-            "clube-vila-wallet",
-            800,
-            352,
-            375,
-            -6
-          ],
-          [
-            "clube-vila-coin",
-            991,
-            206,
-            175
-          ],
-          [
-            "clube-vila-dial",
-            1291,
-            350,
-            358,
-            6
-          ]
+          ["clube-vila-wallet", 800, 352, 375, -6],
+          ["clube-vila-coin", 991, 206, 175],
+          ["clube-vila-dial", 1291, 350, 358, 6]
         ]
       },
       {
@@ -1419,20 +559,7 @@
         "titulo": "Juros simples e juros compostos",
         "fundo": "hielo",
         "ator": "D>",
-        "arte": [
-          [
-            "clube-vila-neve",
-            748,
-            398,
-            228
-          ],
-          [
-            "clube-vila-neve",
-            1187,
-            308,
-            442
-          ]
-        ]
+        "arte": [["clube-vila-neve", 748, 398, 228], ["clube-vila-neve", 1187, 308, 442]]
       },
       {
         "aula": 8,
@@ -1441,20 +568,8 @@
         "fundo": "parque",
         "ator": "H",
         "arte": [
-          [
-            "clube-vila-bicicletavila",
-            924,
-            331,
-            607,
-            -6
-          ],
-          [
-            "clube-vila-calendar",
-            1333,
-            343,
-            276,
-            6
-          ]
+          ["clube-vila-bicicletavila", 924, 331, 607, -6],
+          ["clube-vila-calendar", 1333, 343, 276, 6]
         ]
       },
       {
@@ -1464,26 +579,9 @@
         "fundo": "feira",
         "ator": "-",
         "arte": [
-          [
-            "clube-vila-banca-antes",
-            388,
-            338,
-            470,
-            -4
-          ],
-          [
-            "clube-vila-coin",
-            804,
-            311,
-            230
-          ],
-          [
-            "clube-vila-banca-hoje",
-            1210,
-            341,
-            472,
-            6
-          ]
+          ["clube-vila-banca-antes", 388, 338, 470, -4],
+          ["clube-vila-coin", 804, 311, 230],
+          ["clube-vila-banca-hoje", 1210, 341, 472, 6]
         ]
       },
       {
@@ -1493,20 +591,8 @@
         "fundo": "horta",
         "ator": "B>",
         "arte": [
-          [
-            "clube-vila-cestavila",
-            953,
-            359,
-            617,
-            -4
-          ],
-          [
-            "clube-vila-mapa-cidades",
-            1340,
-            192,
-            250,
-            9
-          ]
+          ["clube-vila-cestavila", 953, 359, 617, -4],
+          ["clube-vila-mapa-cidades", 1340, 192, 250, 9]
         ]
       },
       {
@@ -1516,25 +602,9 @@
         "fundo": "lab",
         "ator": "Z",
         "arte": [
-          [
-            "clube-vila-bank",
-            816,
-            371,
-            436
-          ],
-          [
-            "clube-vila-dial",
-            1277,
-            253,
-            350,
-            4
-          ],
-          [
-            "clube-vila-coin",
-            1174,
-            470,
-            159
-          ]
+          ["clube-vila-bank", 816, 371, 436],
+          ["clube-vila-dial", 1277, 253, 350, 4],
+          ["clube-vila-coin", 1174, 470, 159]
         ]
       },
       {
@@ -1543,20 +613,7 @@
         "titulo": "Quem decide a Selic",
         "fundo": "uva",
         "ator": "D",
-        "arte": [
-          [
-            "clube-vila-people",
-            829,
-            340,
-            403
-          ],
-          [
-            "clube-vila-dial",
-            1253,
-            349,
-            354
-          ]
-        ]
+        "arte": [["clube-vila-people", 829, 340, 403], ["clube-vila-dial", 1253, 349, 354]]
       },
       {
         "aula": 10,
@@ -1565,26 +622,9 @@
         "fundo": "feira",
         "ator": "H>",
         "arte": [
-          [
-            "clube-vila-forno",
-            823,
-            339,
-            434
-          ],
-          [
-            "clube-vila-pao",
-            1187,
-            391,
-            354,
-            -7
-          ],
-          [
-            "clube-vila-chave-roda",
-            1342,
-            198,
-            218,
-            7
-          ]
+          ["clube-vila-forno", 823, 339, 434],
+          ["clube-vila-pao", 1187, 391, 354, -7],
+          ["clube-vila-chave-roda", 1342, 198, 218, 7]
         ]
       },
       {
@@ -1594,20 +634,8 @@
         "fundo": "lab",
         "ator": "B",
         "arte": [
-          [
-            "clube-vila-jornalvila",
-            945,
-            352,
-            583,
-            -6
-          ],
-          [
-            "clube-vila-dial",
-            1320,
-            407,
-            303,
-            9
-          ]
+          ["clube-vila-jornalvila", 945, 352, 583, -6],
+          ["clube-vila-dial", 1320, 407, 303, 9]
         ]
       },
       {
@@ -1617,26 +645,9 @@
         "fundo": "horta",
         "ator": "D",
         "arte": [
-          [
-            "clube-vila-pig",
-            910,
-            397,
-            523,
-            4
-          ],
-          [
-            "clube-vila-coin",
-            921,
-            151,
-            169
-          ],
-          [
-            "clube-vila-dinheiro-volta",
-            1335,
-            350,
-            284,
-            -6
-          ]
+          ["clube-vila-pig", 910, 397, 523, 4],
+          ["clube-vila-coin", 921, 151, 169],
+          ["clube-vila-dinheiro-volta", 1335, 350, 284, -6]
         ]
       },
       {
@@ -1646,20 +657,8 @@
         "fundo": "uva",
         "ator": "Z",
         "arte": [
-          [
-            "clube-vila-caixa-fechada",
-            835,
-            352,
-            435,
-            -3
-          ],
-          [
-            "clube-vila-esperar",
-            1279,
-            373,
-            324,
-            7
-          ]
+          ["clube-vila-caixa-fechada", 835, 352, 435, -3],
+          ["clube-vila-esperar", 1279, 373, 324, 7]
         ]
       },
       {
@@ -1669,27 +668,9 @@
         "fundo": "parque",
         "ator": "B>",
         "arte": [
-          [
-            "clube-vila-bolavila",
-            986,
-            349,
-            387,
-            -9
-          ],
-          [
-            "clube-vila-tresvila",
-            1316,
-            222,
-            260,
-            6
-          ],
-          [
-            "clube-vila-previla",
-            689,
-            422,
-            235,
-            -7
-          ]
+          ["clube-vila-bolavila", 986, 349, 387, -9],
+          ["clube-vila-tresvila", 1316, 222, 260, 6],
+          ["clube-vila-previla", 689, 422, 235, -7]
         ]
       },
       {
@@ -1699,26 +680,9 @@
         "fundo": "lab",
         "ator": "H",
         "arte": [
-          [
-            "clube-vila-previla",
-            698,
-            357,
-            259,
-            -6
-          ],
-          [
-            "clube-vila-posvila",
-            1044,
-            329,
-            312
-          ],
-          [
-            "clube-vila-hibridovila",
-            1363,
-            364,
-            268,
-            7
-          ]
+          ["clube-vila-previla", 698, 357, 259, -6],
+          ["clube-vila-posvila", 1044, 329, 312],
+          ["clube-vila-hibridovila", 1363, 364, 268, 7]
         ]
       },
       {
@@ -1728,30 +692,10 @@
         "fundo": "sol",
         "ator": "D>",
         "arte": [
-          [
-            "clube-vila-bank",
-            753,
-            307,
-            316
-          ],
-          [
-            "clube-vila-setas-banco",
-            1022,
-            319,
-            164
-          ],
-          [
-            "clube-vila-bank",
-            1301,
-            307,
-            313
-          ],
-          [
-            "clube-vila-dinheiro-volta",
-            1030,
-            496,
-            206
-          ]
+          ["clube-vila-bank", 753, 307, 316],
+          ["clube-vila-setas-banco", 1022, 319, 164],
+          ["clube-vila-bank", 1301, 307, 313],
+          ["clube-vila-dinheiro-volta", 1030, 496, 206]
         ]
       },
       {
@@ -1761,20 +705,8 @@
         "fundo": "horta",
         "ator": "Z",
         "arte": [
-          [
-            "clube-vila-cestavila",
-            876,
-            372,
-            526,
-            -4
-          ],
-          [
-            "clube-vila-alta",
-            1310,
-            327,
-            379,
-            6
-          ]
+          ["clube-vila-cestavila", 876, 372, 526, -4],
+          ["clube-vila-alta", 1310, 327, 379, 6]
         ]
       },
       {
@@ -1784,20 +716,8 @@
         "fundo": "sol",
         "ator": "B",
         "arte": [
-          [
-            "clube-vila-pig",
-            851,
-            345,
-            453,
-            -4
-          ],
-          [
-            "clube-vila-marco-cinco",
-            1276,
-            345,
-            323,
-            8
-          ]
+          ["clube-vila-pig", 851, 345, 453, -4],
+          ["clube-vila-marco-cinco", 1276, 345, 323, 8]
         ]
       },
       {
@@ -1807,25 +727,9 @@
         "fundo": "lab",
         "ator": "H>",
         "arte": [
-          [
-            "clube-vila-cofre-governo",
-            1265,
-            352,
-            381
-          ],
-          [
-            "clube-vila-bem-paper",
-            812,
-            340,
-            359,
-            -10
-          ],
-          [
-            "clube-vila-coin",
-            1009,
-            188,
-            158
-          ]
+          ["clube-vila-cofre-governo", 1265, 352, 381],
+          ["clube-vila-bem-paper", 812, 340, 359, -10],
+          ["clube-vila-coin", 1009, 188, 158]
         ]
       },
       {
@@ -1835,20 +739,8 @@
         "fundo": "parque",
         "ator": "D",
         "arte": [
-          [
-            "clube-vila-bem-school",
-            914,
-            374,
-            466,
-            -3
-          ],
-          [
-            "clube-vila-coin",
-            1315,
-            302,
-            273,
-            8
-          ]
+          ["clube-vila-bem-school", 914, 374, 466, -3],
+          ["clube-vila-coin", 1315, 302, 273, 8]
         ]
       },
       {
@@ -1858,25 +750,9 @@
         "fundo": "horta",
         "ator": "Z",
         "arte": [
-          [
-            "clube-vila-bank",
-            1243,
-            341,
-            403
-          ],
-          [
-            "clube-vila-bem-paper",
-            787,
-            322,
-            405,
-            -8
-          ],
-          [
-            "clube-vila-coin",
-            996,
-            479,
-            163
-          ]
+          ["clube-vila-bank", 1243, 341, 403],
+          ["clube-vila-bem-paper", 787, 322, 405, -8],
+          ["clube-vila-coin", 996, 479, 163]
         ]
       },
       {
@@ -1886,26 +762,9 @@
         "fundo": "uva",
         "ator": "-",
         "arte": [
-          [
-            "clube-vila-nome-publico-0",
-            376,
-            335,
-            346,
-            -6
-          ],
-          [
-            "clube-vila-nome-publico-1",
-            797,
-            335,
-            370
-          ],
-          [
-            "clube-vila-nome-publico-2",
-            1224,
-            338,
-            353,
-            6
-          ]
+          ["clube-vila-nome-publico-0", 376, 335, 346, -6],
+          ["clube-vila-nome-publico-1", 797, 335, 370],
+          ["clube-vila-nome-publico-2", 1224, 338, 353, 6]
         ]
       },
       {
@@ -1915,20 +774,8 @@
         "fundo": "feira",
         "ator": "D",
         "arte": [
-          [
-            "clube-vila-factory",
-            798,
-            340,
-            421,
-            -3
-          ],
-          [
-            "clube-vila-fatia-empresa",
-            1265,
-            355,
-            342,
-            9
-          ]
+          ["clube-vila-factory", 798, 340, 421, -3],
+          ["clube-vila-fatia-empresa", 1265, 355, 342, 9]
         ]
       },
       {
@@ -1938,20 +785,8 @@
         "fundo": "lab",
         "ator": "B>",
         "arte": [
-          [
-            "clube-vila-garantia-0",
-            895,
-            326,
-            480,
-            -5
-          ],
-          [
-            "clube-vila-bank",
-            1305,
-            351,
-            340,
-            3
-          ]
+          ["clube-vila-garantia-0", 895, 326, 480, -5],
+          ["clube-vila-bank", 1305, 351, 340, 3]
         ]
       },
       {
@@ -1961,19 +796,8 @@
         "fundo": "parque",
         "ator": "H",
         "arte": [
-          [
-            "clube-vila-coopvila",
-            865,
-            322,
-            457
-          ],
-          [
-            "clube-vila-garantia-1",
-            1256,
-            361,
-            361,
-            7
-          ]
+          ["clube-vila-coopvila", 865, 322, 457],
+          ["clube-vila-garantia-1", 1256, 361, 361, 7]
         ]
       },
       {
@@ -1983,20 +807,8 @@
         "fundo": "feira",
         "ator": "B",
         "arte": [
-          [
-            "clube-vila-lojagelada",
-            857,
-            362,
-            457,
-            -4
-          ],
-          [
-            "clube-vila-sorvete-so",
-            1307,
-            363,
-            374,
-            7
-          ]
+          ["clube-vila-lojagelada", 857, 362, 457, -4],
+          ["clube-vila-sorvete-so", 1307, 363, 374, 7]
         ]
       },
       {
@@ -2006,25 +818,9 @@
         "fundo": "sol",
         "ator": "D>",
         "arte": [
-          [
-            "clube-vila-sorvete-so",
-            788,
-            314,
-            411,
-            -9
-          ],
-          [
-            "clube-vila-sorvete-equipe",
-            1247,
-            394,
-            354
-          ],
-          [
-            "clube-vila-dinheiro-volta",
-            1159,
-            164,
-            240
-          ]
+          ["clube-vila-sorvete-so", 788, 314, 411, -9],
+          ["clube-vila-sorvete-equipe", 1247, 394, 354],
+          ["clube-vila-dinheiro-volta", 1159, 164, 240]
         ]
       },
       {
@@ -2034,20 +830,8 @@
         "fundo": "lab",
         "ator": "Z",
         "arte": [
-          [
-            "clube-vila-telinhabolsa",
-            980,
-            349,
-            623,
-            -3
-          ],
-          [
-            "clube-vila-card",
-            1335,
-            455,
-            236,
-            10
-          ]
+          ["clube-vila-telinhabolsa", 980, 349, 623, -3],
+          ["clube-vila-card", 1335, 455, 236, 10]
         ]
       },
       {
@@ -2057,34 +841,10 @@
         "fundo": "parque",
         "ator": "-",
         "arte": [
-          [
-            "clube-vila-jogadora-7",
-            300,
-            350,
-            309,
-            -9
-          ],
-          [
-            "clube-vila-jogadora-9",
-            610,
-            296,
-            305,
-            5
-          ],
-          [
-            "clube-vila-jogadora-11",
-            944,
-            375,
-            324,
-            -4
-          ],
-          [
-            "clube-vila-sobem-0",
-            1307,
-            303,
-            348,
-            6
-          ]
+          ["clube-vila-jogadora-7", 300, 350, 309, -9],
+          ["clube-vila-jogadora-9", 610, 296, 305, 5],
+          ["clube-vila-jogadora-11", 944, 375, 324, -4],
+          ["clube-vila-sobem-0", 1307, 303, 348, 6]
         ]
       },
       {
@@ -2094,20 +854,8 @@
         "fundo": "uva",
         "ator": "B>",
         "arte": [
-          [
-            "clube-vila-mochila",
-            842,
-            336,
-            455,
-            -5
-          ],
-          [
-            "clube-vila-previla",
-            1288,
-            368,
-            338,
-            8
-          ]
+          ["clube-vila-mochila", 842, 336, 455, -5],
+          ["clube-vila-previla", 1288, 368, 338, 8]
         ]
       },
       {
@@ -2117,26 +865,9 @@
         "fundo": "horta",
         "ator": "H",
         "arte": [
-          [
-            "clube-vila-ficha-conta",
-            756,
-            330,
-            218,
-            -8
-          ],
-          [
-            "clube-vila-pao-loja",
-            1179,
-            347,
-            392
-          ],
-          [
-            "clube-vila-pista-lupa",
-            1209,
-            219,
-            307,
-            -4
-          ]
+          ["clube-vila-ficha-conta", 756, 330, 218, -8],
+          ["clube-vila-pao-loja", 1179, 347, 392],
+          ["clube-vila-pista-lupa", 1209, 219, 307, -4]
         ]
       }
     ]
@@ -2149,40 +880,11 @@
       "fundo": "uva",
       "ator": "BD",
       "arte": [
-        [
-          "clube-detetive-completo",
-          802,
-          445,
-          573,
-          -4
-        ],
-        [
-          "clube-detetive-lupa",
-          1041,
-          262,
-          290,
-          8
-        ],
-        [
-          "clube-detetive-pecinhas",
-          581,
-          709,
-          285,
-          -7
-        ],
-        [
-          "clube-detetive-conta-estrela",
-          1016,
-          741,
-          188,
-          7
-        ],
-        [
-          "clube-detetive-fruta",
-          552,
-          183,
-          144
-        ]
+        ["clube-detetive-completo", 802, 445, 573, -4],
+        ["clube-detetive-lupa", 1041, 262, 290, 8],
+        ["clube-detetive-pecinhas", 581, 709, 285, -7],
+        ["clube-detetive-conta-estrela", 1016, 741, 188, 7],
+        ["clube-detetive-fruta", 552, 183, 144]
       ]
     },
     "partes": [
@@ -2193,27 +895,9 @@
         "fundo": "horta",
         "ator": "H",
         "arte": [
-          [
-            "clube-detetive-figura-0",
-            709,
-            251,
-            290,
-            -12
-          ],
-          [
-            "clube-detetive-figura-3",
-            861,
-            307,
-            304,
-            -5
-          ],
-          [
-            "clube-detetive-pacote",
-            1226,
-            382,
-            405,
-            9
-          ]
+          ["clube-detetive-figura-0", 709, 251, 290, -12],
+          ["clube-detetive-figura-3", 861, 307, 304, -5],
+          ["clube-detetive-pacote", 1226, 382, 405, 9]
         ]
       },
       {
@@ -2223,32 +907,10 @@
         "fundo": "lab",
         "ator": "D>",
         "arte": [
-          [
-            "clube-detetive-placa",
-            786,
-            356,
-            384,
-            -4
-          ],
-          [
-            "clube-detetive-barra",
-            1090,
-            351,
-            382
-          ],
-          [
-            "clube-detetive-cubo",
-            1271,
-            486,
-            105
-          ],
-          [
-            "clube-detetive-lupa",
-            1327,
-            223,
-            235,
-            7
-          ]
+          ["clube-detetive-placa", 786, 356, 384, -4],
+          ["clube-detetive-barra", 1090, 351, 382],
+          ["clube-detetive-cubo", 1271, 486, 105],
+          ["clube-detetive-lupa", 1327, 223, 235, 7]
         ]
       },
       {
@@ -2258,26 +920,9 @@
         "fundo": "sol",
         "ator": "B",
         "arte": [
-          [
-            "clube-detetive-saquinho",
-            790,
-            356,
-            476,
-            -4
-          ],
-          [
-            "clube-detetive-bala",
-            1184,
-            331,
-            337,
-            10
-          ],
-          [
-            "clube-detetive-lupa",
-            1343,
-            179,
-            245
-          ]
+          ["clube-detetive-saquinho", 790, 356, 476, -4],
+          ["clube-detetive-bala", 1184, 331, 337, 10],
+          ["clube-detetive-lupa", 1343, 179, 245]
         ]
       },
       {
@@ -2287,42 +932,12 @@
         "fundo": "parque",
         "ator": "Z",
         "arte": [
-          [
-            "clube-detetive-destaque-1",
-            699,
-            502,
-            198
-          ],
-          [
-            "clube-detetive-destaque-3",
-            1011,
-            502,
-            198
-          ],
-          [
-            "clube-detetive-destaque-5",
-            1322,
-            502,
-            198
-          ],
-          [
-            "clube-detetive-pulo",
-            860,
-            349,
-            255
-          ],
-          [
-            "clube-detetive-pulo",
-            1168,
-            350,
-            263
-          ],
-          [
-            "clube-detetive-sapo",
-            1018,
-            215,
-            237
-          ]
+          ["clube-detetive-destaque-1", 699, 502, 198],
+          ["clube-detetive-destaque-3", 1011, 502, 198],
+          ["clube-detetive-destaque-5", 1322, 502, 198],
+          ["clube-detetive-pulo", 860, 349, 255],
+          ["clube-detetive-pulo", 1168, 350, 263],
+          ["clube-detetive-sapo", 1018, 215, 237]
         ]
       },
       {
@@ -2332,48 +947,12 @@
         "fundo": "lab",
         "ator": "-",
         "arte": [
-          [
-            "clube-detetive-bandeira-0",
-            219,
-            336,
-            321,
-            -8
-          ],
-          [
-            "clube-detetive-bandeira-1",
-            451,
-            355,
-            321,
-            -5
-          ],
-          [
-            "clube-detetive-bandeira-2",
-            683,
-            363,
-            321,
-            -2
-          ],
-          [
-            "clube-detetive-bandeira-0",
-            916,
-            363,
-            321,
-            2
-          ],
-          [
-            "clube-detetive-bandeira-1",
-            1148,
-            355,
-            321,
-            5
-          ],
-          [
-            "clube-detetive-bandeira-2",
-            1380,
-            336,
-            321,
-            8
-          ]
+          ["clube-detetive-bandeira-0", 219, 336, 321, -8],
+          ["clube-detetive-bandeira-1", 451, 355, 321, -5],
+          ["clube-detetive-bandeira-2", 683, 363, 321, -2],
+          ["clube-detetive-bandeira-0", 916, 363, 321, 2],
+          ["clube-detetive-bandeira-1", 1148, 355, 321, 5],
+          ["clube-detetive-bandeira-2", 1380, 336, 321, 8]
         ]
       },
       {
@@ -2383,30 +962,10 @@
         "fundo": "uva",
         "ator": "D",
         "arte": [
-          [
-            "clube-detetive-conta-estrela",
-            730,
-            336,
-            219
-          ],
-          [
-            "clube-detetive-conta-bola",
-            1018,
-            336,
-            209
-          ],
-          [
-            "clube-detetive-conta-estrela",
-            1300,
-            336,
-            219
-          ],
-          [
-            "clube-detetive-lupa",
-            1190,
-            165,
-            251
-          ]
+          ["clube-detetive-conta-estrela", 730, 336, 219],
+          ["clube-detetive-conta-bola", 1018, 336, 209],
+          ["clube-detetive-conta-estrela", 1300, 336, 219],
+          ["clube-detetive-lupa", 1190, 165, 251]
         ]
       },
       {
@@ -2416,19 +975,8 @@
         "fundo": "lab",
         "ator": "B>",
         "arte": [
-          [
-            "clube-detetive-nivel",
-            837,
-            339,
-            520
-          ],
-          [
-            "clube-detetive-lupa",
-            1253,
-            246,
-            345,
-            12
-          ]
+          ["clube-detetive-nivel", 837, 339, 520],
+          ["clube-detetive-lupa", 1253, 246, 345, 12]
         ]
       },
       {
@@ -2438,24 +986,9 @@
         "fundo": "sol",
         "ator": "H",
         "arte": [
-          [
-            "clube-detetive-torre-2",
-            730,
-            422,
-            258
-          ],
-          [
-            "clube-detetive-torre-3",
-            983,
-            362,
-            375
-          ],
-          [
-            "clube-detetive-torre-4",
-            1234,
-            292,
-            516
-          ]
+          ["clube-detetive-torre-2", 730, 422, 258],
+          ["clube-detetive-torre-3", 983, 362, 375],
+          ["clube-detetive-torre-4", 1234, 292, 516]
         ]
       },
       {
@@ -2465,24 +998,9 @@
         "fundo": "horta",
         "ator": "Z",
         "arte": [
-          [
-            "clube-detetive-piso",
-            774,
-            358,
-            405
-          ],
-          [
-            "clube-detetive-achado",
-            1263,
-            343,
-            416
-          ],
-          [
-            "clube-detetive-lupa",
-            1358,
-            209,
-            236
-          ]
+          ["clube-detetive-piso", 774, 358, 405],
+          ["clube-detetive-achado", 1263, 343, 416],
+          ["clube-detetive-lupa", 1358, 209, 236]
         ]
       },
       {
@@ -2492,20 +1010,8 @@
         "fundo": "uva",
         "ator": "D",
         "arte": [
-          [
-            "clube-detetive-album",
-            931,
-            336,
-            659,
-            -5
-          ],
-          [
-            "clube-detetive-misterio",
-            1193,
-            329,
-            211,
-            7
-          ]
+          ["clube-detetive-album", 931, 336, 659, -5],
+          ["clube-detetive-misterio", 1193, 329, 211, 7]
         ]
       },
       {
@@ -2515,25 +1021,9 @@
         "fundo": "lab",
         "ator": "B",
         "arte": [
-          [
-            "clube-detetive-pote-fechado",
-            805,
-            329,
-            404,
-            -5
-          ],
-          [
-            "clube-detetive-gude",
-            1140,
-            381,
-            228
-          ],
-          [
-            "clube-detetive-gude",
-            1354,
-            267,
-            189
-          ]
+          ["clube-detetive-pote-fechado", 805, 329, 404, -5],
+          ["clube-detetive-gude", 1140, 381, 228],
+          ["clube-detetive-gude", 1354, 267, 189]
         ]
       },
       {
@@ -2543,26 +1033,9 @@
         "fundo": "sol",
         "ator": "Z>",
         "arte": [
-          [
-            "clube-detetive-lupa",
-            1316,
-            200,
-            263
-          ],
-          [
-            "clube-detetive-figura-3",
-            765,
-            292,
-            330,
-            -6
-          ],
-          [
-            "clube-detetive-pacote",
-            1078,
-            391,
-            357,
-            9
-          ]
+          ["clube-detetive-lupa", 1316, 200, 263],
+          ["clube-detetive-figura-3", 765, 292, 330, -6],
+          ["clube-detetive-pacote", 1078, 391, 357, 9]
         ]
       },
       {
@@ -2572,20 +1045,8 @@
         "fundo": "horta",
         "ator": "H",
         "arte": [
-          [
-            "clube-detetive-regua-partida",
-            1012,
-            422,
-            850,
-            -7
-          ],
-          [
-            "clube-detetive-lapis-escola",
-            1006,
-            245,
-            685,
-            -7
-          ]
+          ["clube-detetive-regua-partida", 1012, 422, 850, -7],
+          ["clube-detetive-lapis-escola", 1006, 245, 685, -7]
         ]
       },
       {
@@ -2595,20 +1056,8 @@
         "fundo": "lab",
         "ator": "B>",
         "arte": [
-          [
-            "clube-detetive-laco-rosa",
-            798,
-            323,
-            361,
-            -7
-          ],
-          [
-            "clube-detetive-laco-azul",
-            1254,
-            352,
-            369,
-            7
-          ]
+          ["clube-detetive-laco-rosa", 798, 323, 361, -7],
+          ["clube-detetive-laco-azul", 1254, 352, 369, 7]
         ]
       },
       {
@@ -2618,26 +1067,9 @@
         "fundo": "uva",
         "ator": "D",
         "arte": [
-          [
-            "clube-detetive-tampo",
-            1000,
-            390,
-            640
-          ],
-          [
-            "clube-detetive-mao-palmo",
-            742,
-            242,
-            239,
-            -11
-          ],
-          [
-            "clube-detetive-lupa",
-            1312,
-            295,
-            279,
-            6
-          ]
+          ["clube-detetive-tampo", 1000, 390, 640],
+          ["clube-detetive-mao-palmo", 742, 242, 239, -11],
+          ["clube-detetive-lupa", 1312, 295, 279, 6]
         ]
       },
       {
@@ -2647,20 +1079,8 @@
         "fundo": "parque",
         "ator": "Z",
         "arte": [
-          [
-            "clube-detetive-caminho",
-            915,
-            329,
-            594,
-            -6
-          ],
-          [
-            "clube-detetive-bau",
-            1285,
-            446,
-            374,
-            7
-          ]
+          ["clube-detetive-caminho", 915, 329, 594, -6],
+          ["clube-detetive-bau", 1285, 446, 374, 7]
         ]
       },
       {
@@ -2670,24 +1090,9 @@
         "fundo": "sol",
         "ator": "-",
         "arte": [
-          [
-            "clube-detetive-pino-dede",
-            817,
-            322,
-            563
-          ],
-          [
-            "clube-detetive-esquerda",
-            345,
-            298,
-            378
-          ],
-          [
-            "clube-detetive-indo-1",
-            1256,
-            298,
-            373
-          ]
+          ["clube-detetive-pino-dede", 817, 322, 563],
+          ["clube-detetive-esquerda", 345, 298, 378],
+          ["clube-detetive-indo-1", 1256, 298, 373]
         ]
       },
       {
@@ -2697,25 +1102,9 @@
         "fundo": "parque",
         "ator": "B",
         "arte": [
-          [
-            "clube-detetive-praca",
-            973,
-            366,
-            714
-          ],
-          [
-            "clube-detetive-pino-virada",
-            981,
-            349,
-            324
-          ],
-          [
-            "clube-detetive-lupa",
-            1290,
-            204,
-            326,
-            6
-          ]
+          ["clube-detetive-praca", 973, 366, 714],
+          ["clube-detetive-pino-virada", 981, 349, 324],
+          ["clube-detetive-lupa", 1290, 204, 326, 6]
         ]
       },
       {
@@ -2725,26 +1114,9 @@
         "fundo": "feira",
         "ator": "D>",
         "arte": [
-          [
-            "clube-detetive-gelato-0-0",
-            710,
-            315,
-            383,
-            -8
-          ],
-          [
-            "clube-detetive-gelato-0-1",
-            1014,
-            343,
-            394
-          ],
-          [
-            "clube-detetive-gelato-1-2",
-            1328,
-            320,
-            388,
-            10
-          ]
+          ["clube-detetive-gelato-0-0", 710, 315, 383, -8],
+          ["clube-detetive-gelato-0-1", 1014, 343, 394],
+          ["clube-detetive-gelato-1-2", 1328, 320, 388, 10]
         ]
       },
       {
@@ -2754,26 +1126,9 @@
         "fundo": "horta",
         "ator": "B",
         "arte": [
-          [
-            "clube-detetive-pao-2",
-            760,
-            310,
-            377,
-            -7
-          ],
-          [
-            "clube-detetive-recheio-1",
-            1267,
-            332,
-            359,
-            9
-          ],
-          [
-            "clube-detetive-bloqueio",
-            1027,
-            457,
-            236
-          ]
+          ["clube-detetive-pao-2", 760, 310, 377, -7],
+          ["clube-detetive-recheio-1", 1267, 332, 359, 9],
+          ["clube-detetive-bloqueio", 1027, 457, 236]
         ]
       },
       {
@@ -2783,26 +1138,9 @@
         "fundo": "uva",
         "ator": "Z",
         "arte": [
-          [
-            "clube-detetive-blusa-0",
-            764,
-            292,
-            290,
-            -6
-          ],
-          [
-            "clube-detetive-short-1",
-            1030,
-            454,
-            271,
-            6
-          ],
-          [
-            "clube-detetive-look-1-0",
-            1343,
-            322,
-            398
-          ]
+          ["clube-detetive-blusa-0", 764, 292, 290, -6],
+          ["clube-detetive-short-1", 1030, 454, 271, 6],
+          ["clube-detetive-look-1-0", 1343, 322, 398]
         ]
       },
       {
@@ -2812,24 +1150,9 @@
         "fundo": "lab",
         "ator": "H>",
         "arte": [
-          [
-            "clube-detetive-votos-0",
-            751,
-            321,
-            402
-          ],
-          [
-            "clube-detetive-votos-1",
-            1024,
-            423,
-            202
-          ],
-          [
-            "clube-detetive-voto-0",
-            1246,
-            476,
-            98
-          ]
+          ["clube-detetive-votos-0", 751, 321, 402],
+          ["clube-detetive-votos-1", 1024, 423, 202],
+          ["clube-detetive-voto-0", 1246, 476, 98]
         ]
       },
       {
@@ -2839,30 +1162,10 @@
         "fundo": "horta",
         "ator": "D",
         "arte": [
-          [
-            "clube-detetive-fruta-0-5",
-            711,
-            320,
-            409
-          ],
-          [
-            "clube-detetive-fruta-1-5",
-            991,
-            377,
-            303
-          ],
-          [
-            "clube-detetive-fruta-2-3",
-            1266,
-            428,
-            201
-          ],
-          [
-            "clube-vila-alta",
-            990,
-            149,
-            157
-          ]
+          ["clube-detetive-fruta-0-5", 711, 320, 409],
+          ["clube-detetive-fruta-1-5", 991, 377, 303],
+          ["clube-detetive-fruta-2-3", 1266, 428, 201],
+          ["clube-vila-alta", 990, 149, 157]
         ]
       },
       {
@@ -2872,26 +1175,9 @@
         "fundo": "sol",
         "ator": "B>",
         "arte": [
-          [
-            "clube-detetive-caixa-macas",
-            802,
-            340,
-            382,
-            -5
-          ],
-          [
-            "clube-detetive-caixa-bananas",
-            1251,
-            363,
-            349,
-            5
-          ],
-          [
-            "clube-detetive-lupa",
-            964,
-            177,
-            275
-          ]
+          ["clube-detetive-caixa-macas", 802, 340, 382, -5],
+          ["clube-detetive-caixa-bananas", 1251, 363, 349, 5],
+          ["clube-detetive-lupa", 964, 177, 275]
         ]
       },
       {
@@ -2901,24 +1187,9 @@
         "fundo": "horta",
         "ator": "Z",
         "arte": [
-          [
-            "clube-detetive-melao",
-            804,
-            327,
-            337
-          ],
-          [
-            "clube-detetive-mesmo-peso",
-            1035,
-            322,
-            132
-          ],
-          [
-            "clube-detetive-laranjas",
-            1289,
-            331,
-            337
-          ]
+          ["clube-detetive-melao", 804, 327, 337],
+          ["clube-detetive-mesmo-peso", 1035, 322, 132],
+          ["clube-detetive-laranjas", 1289, 331, 337]
         ]
       },
       {
@@ -2927,14 +1198,7 @@
         "titulo": "Tirar o mesmo dos dois lados",
         "fundo": "lab",
         "ator": "D>",
-        "arte": [
-          [
-            "clube-detetive-bal-jogo-0",
-            1024,
-            330,
-            878
-          ]
-        ]
+        "arte": [["clube-detetive-bal-jogo-0", 1024, 330, 878]]
       },
       {
         "aula": 9,
@@ -2943,19 +1207,8 @@
         "fundo": "uva",
         "ator": "B",
         "arte": [
-          [
-            "clube-detetive-bal-jogo-2",
-            990,
-            334,
-            812
-          ],
-          [
-            "clube-detetive-lupa",
-            1312,
-            202,
-            259,
-            9
-          ]
+          ["clube-detetive-bal-jogo-2", 990, 334, 812],
+          ["clube-detetive-lupa", 1312, 202, 259, 9]
         ]
       },
       {
@@ -2965,25 +1218,9 @@
         "fundo": "parque",
         "ator": "H",
         "arte": [
-          [
-            "clube-detetive-bairro-bairro",
-            1019,
-            350,
-            622,
-            -5
-          ],
-          [
-            "clube-detetive-bairro-casa",
-            718,
-            511,
-            223
-          ],
-          [
-            "clube-detetive-bairro-padaria",
-            1318,
-            201,
-            229
-          ]
+          ["clube-detetive-bairro-bairro", 1019, 350, 622, -5],
+          ["clube-detetive-bairro-casa", 718, 511, 223],
+          ["clube-detetive-bairro-padaria", 1318, 201, 229]
         ]
       },
       {
@@ -2993,24 +1230,9 @@
         "fundo": "horta",
         "ator": "-",
         "arte": [
-          [
-            "clube-detetive-bairro-opcao-0",
-            318,
-            332,
-            384
-          ],
-          [
-            "clube-detetive-bairro-opcao-1",
-            800,
-            332,
-            384
-          ],
-          [
-            "clube-detetive-bairro-opcao-2",
-            1282,
-            332,
-            384
-          ]
+          ["clube-detetive-bairro-opcao-0", 318, 332, 384],
+          ["clube-detetive-bairro-opcao-1", 800, 332, 384],
+          ["clube-detetive-bairro-opcao-2", 1282, 332, 384]
         ]
       },
       {
@@ -3020,20 +1242,8 @@
         "fundo": "lab",
         "ator": "Z",
         "arte": [
-          [
-            "clube-detetive-bairro-folha",
-            970,
-            329,
-            701,
-            -3
-          ],
-          [
-            "clube-detetive-lupa",
-            1253,
-            238,
-            311,
-            7
-          ]
+          ["clube-detetive-bairro-folha", 970, 329, 701, -3],
+          ["clube-detetive-lupa", 1253, 238, 311, 7]
         ]
       },
       {
@@ -3043,19 +1253,8 @@
         "fundo": "sol",
         "ator": "D>",
         "arte": [
-          [
-            "clube-detetive-area-casinha",
-            847,
-            344,
-            496
-          ],
-          [
-            "clube-detetive-area-faixa",
-            1282,
-            330,
-            322,
-            -12
-          ]
+          ["clube-detetive-area-casinha", 847, 344, 496],
+          ["clube-detetive-area-faixa", 1282, 330, 322, -12]
         ]
       },
       {
@@ -3065,20 +1264,8 @@
         "fundo": "uva",
         "ator": "H",
         "arte": [
-          [
-            "clube-detetive-area-azulejo",
-            900,
-            326,
-            416,
-            -5
-          ],
-          [
-            "clube-detetive-area-faixa",
-            1319,
-            366,
-            318,
-            5
-          ]
+          ["clube-detetive-area-azulejo", 900, 326, 416, -5],
+          ["clube-detetive-area-faixa", 1319, 366, 318, 5]
         ]
       },
       {
@@ -3088,25 +1275,9 @@
         "fundo": "lab",
         "ator": "B",
         "arte": [
-          [
-            "clube-detetive-area-laranja",
-            782,
-            319,
-            394
-          ],
-          [
-            "clube-detetive-area-deitada",
-            1210,
-            438,
-            391
-          ],
-          [
-            "clube-detetive-lupa",
-            1282,
-            218,
-            236,
-            8
-          ]
+          ["clube-detetive-area-laranja", 782, 319, 394],
+          ["clube-detetive-area-deitada", 1210, 438, 391],
+          ["clube-detetive-lupa", 1282, 218, 236, 8]
         ]
       },
       {
@@ -3116,24 +1287,9 @@
         "fundo": "parque",
         "ator": "Z",
         "arte": [
-          [
-            "clube-detetive-trem-fila-1",
-            731,
-            294,
-            300
-          ],
-          [
-            "clube-detetive-trem-fila-2",
-            1020,
-            487,
-            575
-          ],
-          [
-            "clube-detetive-trem-motor",
-            1312,
-            266,
-            270
-          ]
+          ["clube-detetive-trem-fila-1", 731, 294, 300],
+          ["clube-detetive-trem-fila-2", 1020, 487, 575],
+          ["clube-detetive-trem-motor", 1312, 266, 270]
         ]
       },
       {
@@ -3143,19 +1299,8 @@
         "fundo": "lab",
         "ator": "D",
         "arte": [
-          [
-            "clube-detetive-trem-motor",
-            768,
-            390,
-            346,
-            -4
-          ],
-          [
-            "clube-detetive-trem-arco",
-            1202,
-            295,
-            464
-          ]
+          ["clube-detetive-trem-motor", 768, 390, 346, -4],
+          ["clube-detetive-trem-arco", 1202, 295, 464]
         ]
       },
       {
@@ -3165,24 +1310,9 @@
         "fundo": "sol",
         "ator": "B>",
         "arte": [
-          [
-            "clube-detetive-lupa",
-            1280,
-            211,
-            311
-          ],
-          [
-            "clube-detetive-trem-fila-1",
-            808,
-            250,
-            351
-          ],
-          [
-            "clube-detetive-trem-fila-2",
-            1000,
-            486,
-            672
-          ]
+          ["clube-detetive-lupa", 1280, 211, 311],
+          ["clube-detetive-trem-fila-1", 808, 250, 351],
+          ["clube-detetive-trem-fila-2", 1000, 486, 672]
         ]
       },
       {
@@ -3192,36 +1322,11 @@
         "fundo": "horta",
         "ator": "H",
         "arte": [
-          [
-            "clube-detetive-caixas-prateleira",
-            1001,
-            444,
-            833
-          ],
-          [
-            "clube-detetive-caixas-bola-1",
-            643,
-            230,
-            155
-          ],
-          [
-            "clube-detetive-caixas-bola-2",
-            877,
-            220,
-            159
-          ],
-          [
-            "clube-detetive-caixas-bola-3",
-            1111,
-            230,
-            155
-          ],
-          [
-            "clube-detetive-caixas-bola-4",
-            1345,
-            218,
-            157
-          ]
+          ["clube-detetive-caixas-prateleira", 1001, 444, 833],
+          ["clube-detetive-caixas-bola-1", 643, 230, 155],
+          ["clube-detetive-caixas-bola-2", 877, 220, 159],
+          ["clube-detetive-caixas-bola-3", 1111, 230, 155],
+          ["clube-detetive-caixas-bola-4", 1345, 218, 157]
         ]
       },
       {
@@ -3230,14 +1335,7 @@
         "titulo": "O caso mais azarado",
         "fundo": "noite",
         "ator": "D>",
-        "arte": [
-          [
-            "clube-detetive-caixas-quarto",
-            1014,
-            354,
-            810
-          ]
-        ]
+        "arte": [["clube-detetive-caixas-quarto", 1014, 354, 810]]
       },
       {
         "aula": 13,
@@ -3246,26 +1344,9 @@
         "fundo": "uva",
         "ator": "Z",
         "arte": [
-          [
-            "clube-detetive-caixas-meia-azul",
-            802,
-            344,
-            428,
-            -11
-          ],
-          [
-            "clube-detetive-caixas-meia-branca",
-            1183,
-            347,
-            430,
-            12
-          ],
-          [
-            "clube-detetive-lupa",
-            1355,
-            172,
-            212
-          ]
+          ["clube-detetive-caixas-meia-azul", 802, 344, 428, -11],
+          ["clube-detetive-caixas-meia-branca", 1183, 347, 430, 12],
+          ["clube-detetive-lupa", 1355, 172, 212]
         ]
       },
       {
@@ -3275,20 +1356,8 @@
         "fundo": "sol",
         "ator": "B",
         "arte": [
-          [
-            "clube-detetive-codigo-carta",
-            919,
-            339,
-            555,
-            -5
-          ],
-          [
-            "clube-detetive-codigo-coracao",
-            1327,
-            360,
-            236,
-            8
-          ]
+          ["clube-detetive-codigo-carta", 919, 339, 555, -5],
+          ["clube-detetive-codigo-coracao", 1327, 360, 236, 8]
         ]
       },
       {
@@ -3298,24 +1367,9 @@
         "fundo": "horta",
         "ator": "H>",
         "arte": [
-          [
-            "clube-detetive-codigo-sol",
-            775,
-            281,
-            333
-          ],
-          [
-            "clube-detetive-codigo-nuvem",
-            1245,
-            384,
-            391
-          ],
-          [
-            "clube-detetive-lupa",
-            1049,
-            194,
-            215
-          ]
+          ["clube-detetive-codigo-sol", 775, 281, 333],
+          ["clube-detetive-codigo-nuvem", 1245, 384, 391],
+          ["clube-detetive-lupa", 1049, 194, 215]
         ]
       },
       {
@@ -3325,24 +1379,9 @@
         "fundo": "lab",
         "ator": "D",
         "arte": [
-          [
-            "clube-detetive-guardar-garagem",
-            794,
-            339,
-            427
-          ],
-          [
-            "clube-detetive-guardar-auto-0",
-            1151,
-            191,
-            291
-          ],
-          [
-            "clube-detetive-guardar-auto-2",
-            1302,
-            448,
-            297
-          ]
+          ["clube-detetive-guardar-garagem", 794, 339, 427],
+          ["clube-detetive-guardar-auto-0", 1151, 191, 291],
+          ["clube-detetive-guardar-auto-2", 1302, 448, 297]
         ]
       },
       {
@@ -3352,36 +1391,11 @@
         "fundo": "uva",
         "ator": "B>",
         "arte": [
-          [
-            "clube-detetive-guardar-envelope",
-            813,
-            327,
-            385
-          ],
-          [
-            "clube-detetive-guardar-adesivo-0",
-            753,
-            358,
-            124
-          ],
-          [
-            "clube-detetive-guardar-adesivo-2",
-            886,
-            357,
-            123
-          ],
-          [
-            "clube-detetive-guardar-adesivo-3",
-            1166,
-            327,
-            167
-          ],
-          [
-            "clube-detetive-guardar-adesivo-4",
-            1357,
-            327,
-            169
-          ]
+          ["clube-detetive-guardar-envelope", 813, 327, 385],
+          ["clube-detetive-guardar-adesivo-0", 753, 358, 124],
+          ["clube-detetive-guardar-adesivo-2", 886, 357, 123],
+          ["clube-detetive-guardar-adesivo-3", 1166, 327, 167],
+          ["clube-detetive-guardar-adesivo-4", 1357, 327, 169]
         ]
       },
       {
@@ -3391,26 +1405,9 @@
         "fundo": "feira",
         "ator": "Z",
         "arte": [
-          [
-            "clube-detetive-unidade-feijao",
-            809,
-            365,
-            420,
-            -5
-          ],
-          [
-            "clube-detetive-unidade-arroz",
-            1174,
-            361,
-            423,
-            5
-          ],
-          [
-            "clube-detetive-unidade-feijao-g",
-            996,
-            102,
-            300
-          ]
+          ["clube-detetive-unidade-feijao", 809, 365, 420, -5],
+          ["clube-detetive-unidade-arroz", 1174, 361, 423, 5],
+          ["clube-detetive-unidade-feijao-g", 996, 102, 300]
         ]
       },
       {
@@ -3420,20 +1417,8 @@
         "fundo": "horta",
         "ator": "D",
         "arte": [
-          [
-            "clube-detetive-unidade-bike",
-            928,
-            366,
-            555,
-            -2
-          ],
-          [
-            "clube-detetive-unidade-frutas",
-            1274,
-            206,
-            344,
-            6
-          ]
+          ["clube-detetive-unidade-bike", 928, 366, 555, -2],
+          ["clube-detetive-unidade-frutas", 1274, 206, 344, 6]
         ]
       },
       {
@@ -3443,26 +1428,9 @@
         "fundo": "lab",
         "ator": "H>",
         "arte": [
-          [
-            "clube-detetive-tempo-tv",
-            849,
-            330,
-            495,
-            -6
-          ],
-          [
-            "clube-detetive-tempo-passaro",
-            851,
-            306,
-            141
-          ],
-          [
-            "clube-detetive-medidas-relogio",
-            1314,
-            290,
-            331,
-            9
-          ]
+          ["clube-detetive-tempo-tv", 849, 330, 495, -6],
+          ["clube-detetive-tempo-passaro", 851, 306, 141],
+          ["clube-detetive-medidas-relogio", 1314, 290, 331, 9]
         ]
       },
       {
@@ -3472,20 +1440,8 @@
         "fundo": "sol",
         "ator": "B",
         "arte": [
-          [
-            "clube-reg-calendario",
-            918,
-            334,
-            523,
-            -5
-          ],
-          [
-            "clube-detetive-tempo-bolo",
-            1315,
-            422,
-            290,
-            4
-          ]
+          ["clube-reg-calendario", 918, 334, 523, -5],
+          ["clube-detetive-tempo-bolo", 1315, 422, 290, 4]
         ]
       },
       {
@@ -3495,26 +1451,9 @@
         "fundo": "lab",
         "ator": "Z",
         "arte": [
-          [
-            "clube-detetive-tempo-hoje",
-            735,
-            342,
-            300,
-            -4
-          ],
-          [
-            "clube-detetive-tempo-flecha",
-            1021,
-            343,
-            166
-          ],
-          [
-            "clube-detetive-tempo-depois",
-            1311,
-            338,
-            304,
-            5
-          ]
+          ["clube-detetive-tempo-hoje", 735, 342, 300, -4],
+          ["clube-detetive-tempo-flecha", 1021, 343, 166],
+          ["clube-detetive-tempo-depois", 1311, 338, 304, 5]
         ]
       },
       {
@@ -3524,20 +1463,8 @@
         "fundo": "parque",
         "ator": "D>",
         "arte": [
-          [
-            "clube-detetive-retangulos-coelho",
-            826,
-            336,
-            423,
-            -4
-          ],
-          [
-            "clube-detetive-retangulos-comparar-dois",
-            1241,
-            343,
-            367,
-            7
-          ]
+          ["clube-detetive-retangulos-coelho", 826, 336, 423, -4],
+          ["clube-detetive-retangulos-comparar-dois", 1241, 343, 367, 7]
         ]
       },
       {
@@ -3547,26 +1474,9 @@
         "fundo": "horta",
         "ator": "B",
         "arte": [
-          [
-            "clube-detetive-retangulos-comparar-dois",
-            825,
-            357,
-            411,
-            -6
-          ],
-          [
-            "clube-detetive-retangulos-toca",
-            1267,
-            366,
-            385,
-            5
-          ],
-          [
-            "clube-detetive-lupa",
-            1156,
-            166,
-            236
-          ]
+          ["clube-detetive-retangulos-comparar-dois", 825, 357, 411, -6],
+          ["clube-detetive-retangulos-toca", 1267, 366, 385, 5],
+          ["clube-detetive-lupa", 1156, 166, 236]
         ]
       },
       {
@@ -3576,27 +1486,9 @@
         "fundo": "noite",
         "ator": "H",
         "arte": [
-          [
-            "clube-detetive-milhar-caixa",
-            743,
-            342,
-            298,
-            -9
-          ],
-          [
-            "clube-detetive-milhar-pacote",
-            1020,
-            322,
-            295,
-            -1
-          ],
-          [
-            "clube-detetive-milhar-foguete",
-            1307,
-            337,
-            301,
-            7
-          ]
+          ["clube-detetive-milhar-caixa", 743, 342, 298, -9],
+          ["clube-detetive-milhar-pacote", 1020, 322, 295, -1],
+          ["clube-detetive-milhar-foguete", 1307, 337, 301, 7]
         ]
       },
       {
@@ -3606,26 +1498,9 @@
         "fundo": "uva",
         "ator": "Z",
         "arte": [
-          [
-            "clube-detetive-milhar-valor-azul",
-            748,
-            335,
-            370,
-            -4
-          ],
-          [
-            "clube-detetive-milhar-valor-rosa",
-            1248,
-            335,
-            371,
-            5
-          ],
-          [
-            "clube-detetive-lupa",
-            1030,
-            205,
-            263
-          ]
+          ["clube-detetive-milhar-valor-azul", 748, 335, 370, -4],
+          ["clube-detetive-milhar-valor-rosa", 1248, 335, 371, 5],
+          ["clube-detetive-lupa", 1030, 205, 263]
         ]
       },
       {
@@ -3635,26 +1510,9 @@
         "fundo": "lab",
         "ator": "B>",
         "arte": [
-          [
-            "clube-detetive-reta-escada",
-            982,
-            353,
-            679
-          ],
-          [
-            "clube-detetive-reta-bandeira",
-            1300,
-            160,
-            137,
-            7
-          ],
-          [
-            "clube-detetive-reta-pino",
-            749,
-            352,
-            170,
-            -9
-          ]
+          ["clube-detetive-reta-escada", 982, 353, 679],
+          ["clube-detetive-reta-bandeira", 1300, 160, 137, 7],
+          ["clube-detetive-reta-pino", 749, 352, 170, -9]
         ]
       },
       {
@@ -3664,26 +1522,9 @@
         "fundo": "parque",
         "ator": "D",
         "arte": [
-          [
-            "clube-detetive-reta-pote",
-            1019,
-            365,
-            458
-          ],
-          [
-            "clube-detetive-reta-duzentos",
-            691,
-            226,
-            235,
-            -7
-          ],
-          [
-            "clube-detetive-reta-trezentos",
-            1349,
-            237,
-            236,
-            8
-          ]
+          ["clube-detetive-reta-pote", 1019, 365, 458],
+          ["clube-detetive-reta-duzentos", 691, 226, 235, -7],
+          ["clube-detetive-reta-trezentos", 1349, 237, 236, 8]
         ]
       },
       {
@@ -3693,20 +1534,8 @@
         "fundo": "sol",
         "ator": "B",
         "arte": [
-          [
-            "clube-detetive-troca-colar",
-            861,
-            329,
-            449,
-            -8
-          ],
-          [
-            "clube-detetive-troca-caixa",
-            1301,
-            343,
-            356,
-            6
-          ]
+          ["clube-detetive-troca-colar", 861, 329, 449, -8],
+          ["clube-detetive-troca-caixa", 1301, 343, 356, 6]
         ]
       },
       {
@@ -3716,78 +1545,18 @@
         "fundo": "horta",
         "ator": "Z>",
         "arte": [
-          [
-            "clube-detetive-barra",
-            748,
-            314,
-            442
-          ],
-          [
-            "clube-detetive-troca-trocar",
-            968,
-            335,
-            212
-          ],
-          [
-            "clube-detetive-cubo",
-            1160,
-            164,
-            75
-          ],
-          [
-            "clube-detetive-cubo",
-            1253,
-            164,
-            75
-          ],
-          [
-            "clube-detetive-cubo",
-            1160,
-            251,
-            75
-          ],
-          [
-            "clube-detetive-cubo",
-            1253,
-            251,
-            75
-          ],
-          [
-            "clube-detetive-cubo",
-            1160,
-            338,
-            75
-          ],
-          [
-            "clube-detetive-cubo",
-            1253,
-            338,
-            75
-          ],
-          [
-            "clube-detetive-cubo",
-            1160,
-            425,
-            75
-          ],
-          [
-            "clube-detetive-cubo",
-            1253,
-            425,
-            75
-          ],
-          [
-            "clube-detetive-cubo",
-            1160,
-            512,
-            75
-          ],
-          [
-            "clube-detetive-cubo",
-            1253,
-            512,
-            75
-          ]
+          ["clube-detetive-barra", 748, 314, 442],
+          ["clube-detetive-troca-trocar", 968, 335, 212],
+          ["clube-detetive-cubo", 1160, 164, 75],
+          ["clube-detetive-cubo", 1253, 164, 75],
+          ["clube-detetive-cubo", 1160, 251, 75],
+          ["clube-detetive-cubo", 1253, 251, 75],
+          ["clube-detetive-cubo", 1160, 338, 75],
+          ["clube-detetive-cubo", 1253, 338, 75],
+          ["clube-detetive-cubo", 1160, 425, 75],
+          ["clube-detetive-cubo", 1253, 425, 75],
+          ["clube-detetive-cubo", 1160, 512, 75],
+          ["clube-detetive-cubo", 1253, 512, 75]
         ]
       },
       {
@@ -3797,26 +1566,9 @@
         "fundo": "parque",
         "ator": "H",
         "arte": [
-          [
-            "clube-detetive-fileiras-duas",
-            737,
-            336,
-            333,
-            -6
-          ],
-          [
-            "clube-detetive-fileiras-duas",
-            1030,
-            336,
-            333
-          ],
-          [
-            "clube-detetive-fileiras-duas",
-            1323,
-            336,
-            333,
-            6
-          ]
+          ["clube-detetive-fileiras-duas", 737, 336, 333, -6],
+          ["clube-detetive-fileiras-duas", 1030, 336, 333],
+          ["clube-detetive-fileiras-duas", 1323, 336, 333, 6]
         ]
       },
       {
@@ -3826,26 +1578,9 @@
         "fundo": "lab",
         "ator": "-",
         "arte": [
-          [
-            "clube-detetive-fileiras-seis",
-            394,
-            341,
-            457,
-            -4
-          ],
-          [
-            "clube-vila-setas-banco",
-            808,
-            354,
-            233
-          ],
-          [
-            "clube-detetive-fileiras-seis",
-            1202,
-            353,
-            458,
-            86
-          ]
+          ["clube-detetive-fileiras-seis", 394, 341, 457, -4],
+          ["clube-vila-setas-banco", 808, 354, 233],
+          ["clube-detetive-fileiras-seis", 1202, 353, 458, 86]
         ]
       },
       {
@@ -3855,30 +1590,10 @@
         "fundo": "sol",
         "ator": "D>",
         "arte": [
-          [
-            "clube-detetive-repartir-prato",
-            795,
-            357,
-            409
-          ],
-          [
-            "clube-detetive-repartir-biscoito",
-            792,
-            349,
-            222
-          ],
-          [
-            "clube-detetive-repartir-prato",
-            1254,
-            357,
-            409
-          ],
-          [
-            "clube-detetive-repartir-biscoito",
-            1251,
-            349,
-            222
-          ]
+          ["clube-detetive-repartir-prato", 795, 357, 409],
+          ["clube-detetive-repartir-biscoito", 792, 349, 222],
+          ["clube-detetive-repartir-prato", 1254, 357, 409],
+          ["clube-detetive-repartir-biscoito", 1251, 349, 222]
         ]
       },
       {
@@ -3888,24 +1603,9 @@
         "fundo": "uva",
         "ator": "B",
         "arte": [
-          [
-            "clube-detetive-repartir-carro-0",
-            760,
-            365,
-            255
-          ],
-          [
-            "clube-detetive-repartir-carro-1",
-            1036,
-            365,
-            252
-          ],
-          [
-            "clube-detetive-repartir-carro-2",
-            1322,
-            364,
-            255
-          ]
+          ["clube-detetive-repartir-carro-0", 760, 365, 255],
+          ["clube-detetive-repartir-carro-1", 1036, 365, 252],
+          ["clube-detetive-repartir-carro-2", 1322, 364, 255]
         ]
       },
       {
@@ -3915,20 +1615,8 @@
         "fundo": "feira",
         "ator": "Z",
         "arte": [
-          [
-            "clube-detetive-fracoes-pedaco",
-            858,
-            331,
-            513,
-            -6
-          ],
-          [
-            "clube-detetive-fracoes-morango",
-            1273,
-            330,
-            307,
-            9
-          ]
+          ["clube-detetive-fracoes-pedaco", 858, 331, 513, -6],
+          ["clube-detetive-fracoes-morango", 1273, 330, 307, 9]
         ]
       },
       {
@@ -3938,44 +1626,12 @@
         "fundo": "horta",
         "ator": "H>",
         "arte": [
-          [
-            "clube-detetive-fracoes-morango",
-            726,
-            295,
-            226,
-            -9
-          ],
-          [
-            "clube-detetive-fracoes-morango",
-            969,
-            268,
-            228
-          ],
-          [
-            "clube-detetive-fracoes-morango",
-            1201,
-            283,
-            221,
-            9
-          ],
-          [
-            "clube-detetive-fracoes-morango",
-            848,
-            485,
-            178
-          ],
-          [
-            "clube-detetive-fracoes-morango",
-            1083,
-            478,
-            174
-          ],
-          [
-            "clube-detetive-lupa",
-            1354,
-            431,
-            229
-          ]
+          ["clube-detetive-fracoes-morango", 726, 295, 226, -9],
+          ["clube-detetive-fracoes-morango", 969, 268, 228],
+          ["clube-detetive-fracoes-morango", 1201, 283, 221, 9],
+          ["clube-detetive-fracoes-morango", 848, 485, 178],
+          ["clube-detetive-fracoes-morango", 1083, 478, 174],
+          ["clube-detetive-lupa", 1354, 431, 229]
         ]
       },
       {
@@ -3985,26 +1641,9 @@
         "fundo": "lab",
         "ator": "D",
         "arte": [
-          [
-            "clube-detetive-solidos-bola",
-            752,
-            383,
-            302
-          ],
-          [
-            "clube-detetive-solidos-lata",
-            1060,
-            319,
-            332,
-            6
-          ],
-          [
-            "clube-detetive-solidos-chapeu",
-            1338,
-            292,
-            360,
-            8
-          ]
+          ["clube-detetive-solidos-bola", 752, 383, 302],
+          ["clube-detetive-solidos-lata", 1060, 319, 332, 6],
+          ["clube-detetive-solidos-chapeu", 1338, 292, 360, 8]
         ]
       },
       {
@@ -4014,19 +1653,8 @@
         "fundo": "uva",
         "ator": "B>",
         "arte": [
-          [
-            "clube-detetive-solidos-cubo",
-            719,
-            315,
-            301
-          ],
-          [
-            "clube-detetive-solidos-dobra-0",
-            1192,
-            345,
-            546,
-            -7
-          ]
+          ["clube-detetive-solidos-cubo", 719, 315, 301],
+          ["clube-detetive-solidos-dobra-0", 1192, 345, 546, -7]
         ]
       },
       {
@@ -4036,26 +1664,9 @@
         "fundo": "sol",
         "ator": "Z",
         "arte": [
-          [
-            "clube-detetive-planas-tres",
-            777,
-            322,
-            312,
-            -17
-          ],
-          [
-            "clube-detetive-planas-papel",
-            1086,
-            397,
-            244
-          ],
-          [
-            "clube-detetive-planas-trap",
-            1321,
-            240,
-            301,
-            10
-          ]
+          ["clube-detetive-planas-tres", 777, 322, 312, -17],
+          ["clube-detetive-planas-papel", 1086, 397, 244],
+          ["clube-detetive-planas-trap", 1321, 240, 301, 10]
         ]
       },
       {
@@ -4065,20 +1676,8 @@
         "fundo": "lab",
         "ator": "H",
         "arte": [
-          [
-            "clube-detetive-planas-pequeno",
-            816,
-            303,
-            386,
-            -4
-          ],
-          [
-            "clube-detetive-planas-virado",
-            1239,
-            408,
-            378,
-            4
-          ]
+          ["clube-detetive-planas-pequeno", 816, 303, 386, -4],
+          ["clube-detetive-planas-virado", 1239, 408, 378, 4]
         ]
       },
       {
@@ -4087,14 +1686,7 @@
         "titulo": "O outro lado do espelho",
         "fundo": "horta",
         "ator": "B",
-        "arte": [
-          [
-            "clube-detetive-espelho-borboleta",
-            993,
-            333,
-            546
-          ]
-        ]
+        "arte": [["clube-detetive-espelho-borboleta", 993, 333, 546]]
       },
       {
         "aula": 27,
@@ -4103,20 +1695,8 @@
         "fundo": "sol",
         "ator": "D>",
         "arte": [
-          [
-            "clube-detetive-espelho-dobrar-12",
-            833,
-            341,
-            429,
-            -7
-          ],
-          [
-            "clube-detetive-espelho-abrir-1",
-            1235,
-            333,
-            375,
-            8
-          ]
+          ["clube-detetive-espelho-dobrar-12", 833, 341, 429, -7],
+          ["clube-detetive-espelho-abrir-1", 1235, 333, 375, 8]
         ]
       },
       {
@@ -4126,38 +1706,11 @@
         "fundo": "lab",
         "ator": "H",
         "arte": [
-          [
-            "clube-detetive-horas-mostrador",
-            822,
-            348,
-            447
-          ],
-          [
-            "clube-detetive-horas-relogio-hora",
-            822,
-            348,
-            447,
-            10
-          ],
-          [
-            "clube-detetive-horas-relogio-min",
-            822,
-            348,
-            447,
-            120
-          ],
-          [
-            "clube-detetive-horas-pino",
-            822,
-            348,
-            36
-          ],
-          [
-            "clube-detetive-horas-televisao-programa",
-            1252,
-            341,
-            358
-          ]
+          ["clube-detetive-horas-mostrador", 822, 348, 447],
+          ["clube-detetive-horas-relogio-hora", 822, 348, 447, 10],
+          ["clube-detetive-horas-relogio-min", 822, 348, 447, 120],
+          ["clube-detetive-horas-pino", 822, 348, 36],
+          ["clube-detetive-horas-televisao-programa", 1252, 341, 358]
         ]
       },
       {
@@ -4167,25 +1720,9 @@
         "fundo": "uva",
         "ator": "Z>",
         "arte": [
-          [
-            "clube-detetive-horas-telefone",
-            774,
-            344,
-            434,
-            -5
-          ],
-          [
-            "clube-detetive-horas-agora-duas",
-            1211,
-            237,
-            363
-          ],
-          [
-            "clube-detetive-horas-ligacao",
-            1211,
-            437,
-            363
-          ]
+          ["clube-detetive-horas-telefone", 774, 344, 434, -5],
+          ["clube-detetive-horas-agora-duas", 1211, 237, 363],
+          ["clube-detetive-horas-ligacao", 1211, 437, 363]
         ]
       },
       {
@@ -4195,20 +1732,8 @@
         "fundo": "hielo",
         "ator": "D",
         "arte": [
-          [
-            "clube-detetive-medidas-jarra-900",
-            846,
-            336,
-            446,
-            -4
-          ],
-          [
-            "clube-detetive-medidas-copo",
-            1275,
-            349,
-            338,
-            9
-          ]
+          ["clube-detetive-medidas-jarra-900", 846, 336, 446, -4],
+          ["clube-detetive-medidas-copo", 1275, 349, 338, 9]
         ]
       },
       {
@@ -4218,26 +1743,9 @@
         "fundo": "parque",
         "ator": "B>",
         "arte": [
-          [
-            "clube-detetive-medidas-formiga",
-            846,
-            329,
-            414,
-            -3
-          ],
-          [
-            "clube-detetive-medidas-regua",
-            990,
-            507,
-            731
-          ],
-          [
-            "clube-detetive-medidas-trena",
-            1330,
-            250,
-            295,
-            7
-          ]
+          ["clube-detetive-medidas-formiga", 846, 329, 414, -3],
+          ["clube-detetive-medidas-regua", 990, 507, 731],
+          ["clube-detetive-medidas-trena", 1330, 250, 295, 7]
         ]
       },
       {
@@ -4247,36 +1755,11 @@
         "fundo": "uva",
         "ator": "H",
         "arte": [
-          [
-            "clube-detetive-chance-saco",
-            1005,
-            326,
-            535
-          ],
-          [
-            "clube-detetive-chance-bola-am",
-            926,
-            333,
-            136
-          ],
-          [
-            "clube-detetive-chance-bola-az",
-            1080,
-            332,
-            136
-          ],
-          [
-            "clube-detetive-chance-bola-am",
-            925,
-            482,
-            136
-          ],
-          [
-            "clube-detetive-chance-bola-am",
-            1080,
-            482,
-            136
-          ]
+          ["clube-detetive-chance-saco", 1005, 326, 535],
+          ["clube-detetive-chance-bola-am", 926, 333, 136],
+          ["clube-detetive-chance-bola-az", 1080, 332, 136],
+          ["clube-detetive-chance-bola-am", 925, 482, 136],
+          ["clube-detetive-chance-bola-am", 1080, 482, 136]
         ]
       },
       {
@@ -4286,49 +1769,13 @@
         "fundo": "lab",
         "ator": "Z",
         "arte": [
-          [
-            "clube-detetive-chance-saco",
-            925,
-            334,
-            541
-          ],
-          [
-            "clube-detetive-chance-bola-vd",
-            799,
-            470,
-            113
-          ],
-          [
-            "clube-detetive-chance-bola-vd",
-            923,
-            470,
-            113
-          ],
-          [
-            "clube-detetive-chance-bola-vd",
-            1048,
-            470,
-            113
-          ],
-          [
-            "clube-detetive-chance-bola-vd",
-            866,
-            354,
-            113
-          ],
-          [
-            "clube-detetive-chance-bola-vd",
-            990,
-            354,
-            113
-          ],
-          [
-            "clube-detetive-lupa",
-            1328,
-            287,
-            282,
-            5
-          ]
+          ["clube-detetive-chance-saco", 925, 334, 541],
+          ["clube-detetive-chance-bola-vd", 799, 470, 113],
+          ["clube-detetive-chance-bola-vd", 923, 470, 113],
+          ["clube-detetive-chance-bola-vd", 1048, 470, 113],
+          ["clube-detetive-chance-bola-vd", 866, 354, 113],
+          ["clube-detetive-chance-bola-vd", 990, 354, 113],
+          ["clube-detetive-lupa", 1328, 287, 282, 5]
         ]
       },
       {
@@ -4338,26 +1785,9 @@
         "fundo": "feira",
         "ator": "D>",
         "arte": [
-          [
-            "clube-detetive-sucos-suco-0",
-            746,
-            335,
-            351,
-            -8
-          ],
-          [
-            "clube-detetive-sucos-suco-1",
-            1032,
-            320,
-            355
-          ],
-          [
-            "clube-detetive-sucos-suco-2",
-            1324,
-            326,
-            354,
-            8
-          ]
+          ["clube-detetive-sucos-suco-0", 746, 335, 351, -8],
+          ["clube-detetive-sucos-suco-1", 1032, 320, 355],
+          ["clube-detetive-sucos-suco-2", 1324, 326, 354, 8]
         ]
       },
       {
@@ -4367,31 +1797,10 @@
         "fundo": "horta",
         "ator": "B",
         "arte": [
-          [
-            "clube-detetive-sucos-pilha-0",
-            816,
-            319,
-            415
-          ],
-          [
-            "clube-detetive-sucos-pilha-1",
-            1002,
-            388,
-            271
-          ],
-          [
-            "clube-detetive-sucos-pilha-2",
-            1190,
-            455,
-            141
-          ],
-          [
-            "clube-detetive-lupa",
-            1303,
-            237,
-            273,
-            6
-          ]
+          ["clube-detetive-sucos-pilha-0", 816, 319, 415],
+          ["clube-detetive-sucos-pilha-1", 1002, 388, 271],
+          ["clube-detetive-sucos-pilha-2", 1190, 455, 141],
+          ["clube-detetive-lupa", 1303, 237, 273, 6]
         ]
       },
       {
@@ -4401,30 +1810,10 @@
         "fundo": "sol",
         "ator": "H",
         "arte": [
-          [
-            "clube-detetive-pistas-obj-1",
-            775,
-            209,
-            217
-          ],
-          [
-            "clube-detetive-pistas-caixa-1",
-            772,
-            451,
-            257
-          ],
-          [
-            "clube-detetive-pistas-obj-2",
-            1232,
-            211,
-            218
-          ],
-          [
-            "clube-detetive-pistas-caixa-2",
-            1233,
-            454,
-            257
-          ]
+          ["clube-detetive-pistas-obj-1", 775, 209, 217],
+          ["clube-detetive-pistas-caixa-1", 772, 451, 257],
+          ["clube-detetive-pistas-obj-2", 1232, 211, 218],
+          ["clube-detetive-pistas-caixa-2", 1233, 454, 257]
         ]
       },
       {
@@ -4434,26 +1823,9 @@
         "fundo": "lab",
         "ator": "D>",
         "arte": [
-          [
-            "clube-detetive-pistas-sapato-0",
-            734,
-            355,
-            244,
-            -7
-          ],
-          [
-            "clube-detetive-pistas-sapato-1",
-            1007,
-            343,
-            251
-          ],
-          [
-            "clube-detetive-pistas-sapato-2",
-            1296,
-            340,
-            241,
-            7
-          ]
+          ["clube-detetive-pistas-sapato-0", 734, 355, 244, -7],
+          ["clube-detetive-pistas-sapato-1", 1007, 343, 251],
+          ["clube-detetive-pistas-sapato-2", 1296, 340, 241, 7]
         ]
       },
       {
@@ -4463,32 +1835,10 @@
         "fundo": "uva",
         "ator": "B",
         "arte": [
-          [
-            "clube-detetive-pistas-vidro-0",
-            710,
-            338,
-            313,
-            -7
-          ],
-          [
-            "clube-detetive-pistas-vidro-1",
-            1003,
-            328,
-            313
-          ],
-          [
-            "clube-detetive-pistas-vidro-2",
-            1296,
-            338,
-            313,
-            6
-          ],
-          [
-            "clube-detetive-lupa",
-            1172,
-            491,
-            219
-          ]
+          ["clube-detetive-pistas-vidro-0", 710, 338, 313, -7],
+          ["clube-detetive-pistas-vidro-1", 1003, 328, 313],
+          ["clube-detetive-pistas-vidro-2", 1296, 338, 313, 6],
+          ["clube-detetive-lupa", 1172, 491, 219]
         ]
       }
     ]
@@ -4501,32 +1851,10 @@
       "fundo": "parque",
       "ator": "-",
       "arte": [
-        [
-          "salto",
-          800,
-          340,
-          761
-        ],
-        [
-          "faisca-cv-ator-cachorro",
-          801,
-          571,
-          428
-        ],
-        [
-          "faisca-cv-ator-robo",
-          321,
-          467,
-          612,
-          -6
-        ],
-        [
-          "faisca-cv-ator-foguete",
-          1314,
-          386,
-          540,
-          4
-        ]
+        ["salto", 800, 340, 761],
+        ["faisca-cv-ator-cachorro", 801, 571, 428],
+        ["faisca-cv-ator-robo", 321, 467, 612, -6],
+        ["faisca-cv-ator-foguete", 1314, 386, 540, 4]
       ]
     },
     "partes": [
@@ -4537,25 +1865,9 @@
         "fundo": "parque",
         "ator": "D",
         "arte": [
-          [
-            "explorador-cv-robo-poca",
-            1045,
-            515,
-            761
-          ],
-          [
-            "explorador-cv-robo-mochila",
-            1287,
-            236,
-            327,
-            9
-          ],
-          [
-            "explorador-cv-robo-seta-direita",
-            766,
-            239,
-            216
-          ]
+          ["explorador-cv-robo-poca", 1045, 515, 761],
+          ["explorador-cv-robo-mochila", 1287, 236, 327, 9],
+          ["explorador-cv-robo-seta-direita", 766, 239, 216]
         ]
       },
       {
@@ -4565,20 +1877,8 @@
         "fundo": "lab",
         "ator": "H>",
         "arte": [
-          [
-            "faisca-cv-ator-robo",
-            828,
-            365,
-            503,
-            -3
-          ],
-          [
-            "explorador-cv-robo-seta-cima",
-            1224,
-            259,
-            261,
-            4
-          ]
+          ["faisca-cv-ator-robo", 828, 365, 503, -3],
+          ["explorador-cv-robo-seta-cima", 1224, 259, 261, 4]
         ]
       },
       {
@@ -4588,30 +1888,10 @@
         "fundo": "parque",
         "ator": "-",
         "arte": [
-          [
-            "salto",
-            790,
-            293,
-            725
-          ],
-          [
-            "faisca-cv-ator-robo",
-            294,
-            390,
-            488
-          ],
-          [
-            "faisca-cv-ator-cachorro",
-            822,
-            449,
-            406
-          ],
-          [
-            "faisca-cv-ator-foguete",
-            1320,
-            346,
-            409
-          ]
+          ["salto", 790, 293, 725],
+          ["faisca-cv-ator-robo", 294, 390, 488],
+          ["faisca-cv-ator-cachorro", 822, 449, 406],
+          ["faisca-cv-ator-foguete", 1320, 346, 409]
         ]
       },
       {
@@ -4621,24 +1901,9 @@
         "fundo": "horta",
         "ator": "B",
         "arte": [
-          [
-            "faisca-cv-ator-robo",
-            799,
-            396,
-            458
-          ],
-          [
-            "faisca-cv-ator-foguete",
-            1245,
-            316,
-            479
-          ],
-          [
-            "clube-brilho",
-            1047,
-            202,
-            115
-          ]
+          ["faisca-cv-ator-robo", 799, 396, 458],
+          ["faisca-cv-ator-foguete", 1245, 316, 479],
+          ["clube-brilho", 1047, 202, 115]
         ]
       },
       {
@@ -4648,26 +1913,9 @@
         "fundo": "parque",
         "ator": "Z",
         "arte": [
-          [
-            "faisca-cv-ator-robo",
-            725,
-            363,
-            392,
-            -5
-          ],
-          [
-            "explorador-cv-robo-seta-direita",
-            989,
-            294,
-            178
-          ],
-          [
-            "faisca-cv-ator-foguete",
-            1297,
-            324,
-            444,
-            -5
-          ]
+          ["faisca-cv-ator-robo", 725, 363, 392, -5],
+          ["explorador-cv-robo-seta-direita", 989, 294, 178],
+          ["faisca-cv-ator-foguete", 1297, 324, 444, -5]
         ]
       }
     ]
@@ -4680,26 +1928,9 @@
       "fundo": "parque",
       "ator": "-",
       "arte": [
-        [
-          "faisca-cv-ator-cachorro",
-          528,
-          539,
-          672,
-          -7
-        ],
-        [
-          "explorador-cv-cade-susto",
-          1089,
-          333,
-          597,
-          9
-        ],
-        [
-          "clube-detetive-escorrega",
-          1267,
-          683,
-          362
-        ]
+        ["faisca-cv-ator-cachorro", 528, 539, 672, -7],
+        ["explorador-cv-cade-susto", 1089, 333, 597, 9],
+        ["clube-detetive-escorrega", 1267, 683, 362]
       ]
     },
     "partes": [
@@ -4710,19 +1941,8 @@
         "fundo": "sol",
         "ator": "H",
         "arte": [
-          [
-            "faisca-cv-ator-cachorro",
-            798,
-            401,
-            428
-          ],
-          [
-            "faisca-cv-ator-passaro",
-            1252,
-            276,
-            426,
-            5
-          ]
+          ["faisca-cv-ator-cachorro", 798, 401, 428],
+          ["faisca-cv-ator-passaro", 1252, 276, 426, 5]
         ]
       },
       {
@@ -4732,25 +1952,9 @@
         "fundo": "parque",
         "ator": "B>",
         "arte": [
-          [
-            "explorador-cv-cade-ondas",
-            918,
-            324,
-            737
-          ],
-          [
-            "faisca-cv-ator-cachorro",
-            913,
-            378,
-            517
-          ],
-          [
-            "explorador-cv-mao",
-            1292,
-            468,
-            302,
-            -11
-          ]
+          ["explorador-cv-cade-ondas", 918, 324, 737],
+          ["faisca-cv-ator-cachorro", 913, 378, 517],
+          ["explorador-cv-mao", 1292, 468, 302, -11]
         ]
       },
       {
@@ -4760,20 +1964,8 @@
         "fundo": "lab",
         "ator": "D",
         "arte": [
-          [
-            "explorador-cv-cade-susto",
-            873,
-            365,
-            508,
-            -5
-          ],
-          [
-            "clube-pc-nota-digital",
-            1298,
-            251,
-            275,
-            8
-          ]
+          ["explorador-cv-cade-susto", 873, 365, 508, -5],
+          ["clube-pc-nota-digital", 1298, 251, 275, 8]
         ]
       },
       {
@@ -4783,19 +1975,8 @@
         "fundo": "parque",
         "ator": "Z",
         "arte": [
-          [
-            "faisca-cv-ator-passaro",
-            828,
-            364,
-            428
-          ],
-          [
-            "explorador-cv-cade-vaga",
-            1286,
-            352,
-            385,
-            4
-          ]
+          ["faisca-cv-ator-passaro", 828, 364, 428],
+          ["explorador-cv-cade-vaga", 1286, 352, 385, 4]
         ]
       },
       {
@@ -4805,26 +1986,9 @@
         "fundo": "horta",
         "ator": "B",
         "arte": [
-          [
-            "explorador-cv-cade-vaga",
-            723,
-            381,
-            305,
-            -5
-          ],
-          [
-            "raios",
-            1191,
-            329,
-            489
-          ],
-          [
-            "explorador-cv-cade-susto",
-            1191,
-            352,
-            456,
-            5
-          ]
+          ["explorador-cv-cade-vaga", 723, 381, 305, -5],
+          ["raios", 1191, 329, 489],
+          ["explorador-cv-cade-susto", 1191, 352, 456, 5]
         ]
       },
       {
@@ -4834,25 +1998,9 @@
         "fundo": "noite",
         "ator": "D>",
         "arte": [
-          [
-            "faisca-cv-ator-cachorro",
-            790,
-            351,
-            393
-          ],
-          [
-            "explorador-cv-cade-susto",
-            1233,
-            315,
-            414,
-            -7
-          ],
-          [
-            "clube-pergunta",
-            1030,
-            158,
-            144
-          ]
+          ["faisca-cv-ator-cachorro", 790, 351, 393],
+          ["explorador-cv-cade-susto", 1233, 315, 414, -7],
+          ["clube-pergunta", 1030, 158, 144]
         ]
       }
     ]
@@ -4865,32 +2013,10 @@
       "fundo": "mar",
       "ator": "-",
       "arte": [
-        [
-          "bolhas",
-          273,
-          270,
-          412
-        ],
-        [
-          "faisca-cv-ator-peixe",
-          735,
-          464,
-          924,
-          -6
-        ],
-        [
-          "clube-pc-nota-digital",
-          1283,
-          272,
-          330,
-          9
-        ],
-        [
-          "bolhas",
-          1301,
-          671,
-          264
-        ]
+        ["bolhas", 273, 270, 412],
+        ["faisca-cv-ator-peixe", 735, 464, 924, -6],
+        ["clube-pc-nota-digital", 1283, 272, 330, 9],
+        ["bolhas", 1301, 671, 264]
       ]
     },
     "partes": [
@@ -4901,20 +2027,8 @@
         "fundo": "mar",
         "ator": "H",
         "arte": [
-          [
-            "clube-pc-nota-digital",
-            768,
-            282,
-            309,
-            -9
-          ],
-          [
-            "faisca-cv-ator-peixe",
-            1171,
-            368,
-            548,
-            -4
-          ]
+          ["clube-pc-nota-digital", 768, 282, 309, -9],
+          ["faisca-cv-ator-peixe", 1171, 368, 548, -4]
         ]
       },
       {
@@ -4924,24 +2038,9 @@
         "fundo": "mar",
         "ator": "D>",
         "arte": [
-          [
-            "orbita",
-            937,
-            357,
-            689
-          ],
-          [
-            "faisca-cv-ator-peixe",
-            962,
-            285,
-            413
-          ],
-          [
-            "explorador-cv-o-peixe-vai-e-volta-repetir-ida",
-            1336,
-            443,
-            285
-          ]
+          ["orbita", 937, 357, 689],
+          ["faisca-cv-ator-peixe", 962, 285, 413],
+          ["explorador-cv-o-peixe-vai-e-volta-repetir-ida", 1336, 443, 285]
         ]
       },
       {
@@ -4951,30 +2050,10 @@
         "fundo": "mar",
         "ator": "-",
         "arte": [
-          [
-            "faisca-cv-ator-peixe",
-            418,
-            256,
-            472
-          ],
-          [
-            "explorador-cv-peixe-esquerda",
-            1199,
-            401,
-            474
-          ],
-          [
-            "clube-detetive-indo-1",
-            845,
-            216,
-            273
-          ],
-          [
-            "clube-detetive-esquerda",
-            755,
-            451,
-            275
-          ]
+          ["faisca-cv-ator-peixe", 418, 256, 472],
+          ["explorador-cv-peixe-esquerda", 1199, 401, 474],
+          ["clube-detetive-indo-1", 845, 216, 273],
+          ["clube-detetive-esquerda", 755, 451, 275]
         ]
       },
       {
@@ -4984,20 +2063,8 @@
         "fundo": "lago",
         "ator": "B",
         "arte": [
-          [
-            "explorador-cv-peixe-esquerda",
-            1056,
-            361,
-            637,
-            5
-          ],
-          [
-            "orbita",
-            1006,
-            308,
-            786,
-            -9
-          ]
+          ["explorador-cv-peixe-esquerda", 1056, 361, 637, 5],
+          ["orbita", 1006, 308, 786, -9]
         ]
       },
       {
@@ -5007,26 +2074,9 @@
         "fundo": "mar",
         "ator": "Z",
         "arte": [
-          [
-            "faisca-cv-ator-peixe-2",
-            876,
-            334,
-            546,
-            -4
-          ],
-          [
-            "clube-pc-nota-digital",
-            1293,
-            298,
-            277,
-            6
-          ],
-          [
-            "bolhas",
-            1381,
-            547,
-            174
-          ]
+          ["faisca-cv-ator-peixe-2", 876, 334, 546, -4],
+          ["clube-pc-nota-digital", 1293, 298, 277, 6],
+          ["bolhas", 1381, 547, 174]
         ]
       },
       {
@@ -5036,26 +2086,9 @@
         "fundo": "mar",
         "ator": "B>",
         "arte": [
-          [
-            "faisca-cv-ator-peixe",
-            762,
-            279,
-            416,
-            3
-          ],
-          [
-            "explorador-cv-peixe-esquerda-2",
-            1230,
-            416,
-            440,
-            -9
-          ],
-          [
-            "bolhas",
-            1188,
-            162,
-            252
-          ]
+          ["faisca-cv-ator-peixe", 762, 279, 416, 3],
+          ["explorador-cv-peixe-esquerda-2", 1230, 416, 440, -9],
+          ["bolhas", 1188, 162, 252]
         ]
       }
     ]
@@ -5068,41 +2101,11 @@
       "fundo": "noite",
       "ator": "-",
       "arte": [
-        [
-          "faisca-cv-ator-gato",
-          418,
-          543,
-          580,
-          -5
-        ],
-        [
-          "faisca-cv-ator-passaro",
-          1226,
-          397,
-          509,
-          6
-        ],
-        [
-          "explorador-cv-guarda-papel",
-          792,
-          393,
-          429,
-          -10
-        ],
-        [
-          "faisca-cv-ator-estrela",
-          446,
-          153,
-          219,
-          8
-        ],
-        [
-          "faisca-cv-ator-estrela",
-          1112,
-          697,
-          230,
-          6
-        ]
+        ["faisca-cv-ator-gato", 418, 543, 580, -5],
+        ["faisca-cv-ator-passaro", 1226, 397, 509, 6],
+        ["explorador-cv-guarda-papel", 792, 393, 429, -10],
+        ["faisca-cv-ator-estrela", 446, 153, 219, 8],
+        ["faisca-cv-ator-estrela", 1112, 697, 230, 6]
       ]
     },
     "partes": [
@@ -5113,24 +2116,9 @@
         "fundo": "uva",
         "ator": "Z",
         "arte": [
-          [
-            "explorador-cv-guarda-bola",
-            979,
-            344,
-            380
-          ],
-          [
-            "explorador-cv-robo-seta-cima",
-            687,
-            306,
-            245
-          ],
-          [
-            "explorador-cv-robo-seta-baixo",
-            1326,
-            341,
-            246
-          ]
+          ["explorador-cv-guarda-bola", 979, 344, 380],
+          ["explorador-cv-robo-seta-cima", 687, 306, 245],
+          ["explorador-cv-robo-seta-baixo", 1326, 341, 246]
         ]
       },
       {
@@ -5140,25 +2128,9 @@
         "fundo": "noite",
         "ator": "B>",
         "arte": [
-          [
-            "faisca-cv-ator-gato",
-            816,
-            418,
-            429
-          ],
-          [
-            "explorador-cv-guarda-papel",
-            1225,
-            285,
-            373,
-            6
-          ],
-          [
-            "explorador-cv-mao",
-            1348,
-            447,
-            228
-          ]
+          ["faisca-cv-ator-gato", 816, 418, 429],
+          ["explorador-cv-guarda-papel", 1225, 285, 373, 6],
+          ["explorador-cv-mao", 1348, 447, 228]
         ]
       },
       {
@@ -5168,24 +2140,9 @@
         "fundo": "lab",
         "ator": "D",
         "arte": [
-          [
-            "rastro",
-            769,
-            339,
-            358
-          ],
-          [
-            "faisca-cv-ator-passaro",
-            1024,
-            343,
-            486
-          ],
-          [
-            "explorador-cv-guarda-acesa",
-            1261,
-            278,
-            204
-          ]
+          ["rastro", 769, 339, 358],
+          ["faisca-cv-ator-passaro", 1024, 343, 486],
+          ["explorador-cv-guarda-acesa", 1261, 278, 204]
         ]
       },
       {
@@ -5195,18 +2152,8 @@
         "fundo": "noite",
         "ator": "H>",
         "arte": [
-          [
-            "faisca-cv-ator-gato",
-            792,
-            397,
-            426
-          ],
-          [
-            "explorador-cv-guarda-pontos-0",
-            1193,
-            311,
-            491
-          ]
+          ["faisca-cv-ator-gato", 792, 397, 426],
+          ["explorador-cv-guarda-pontos-0", 1193, 311, 491]
         ]
       },
       {
@@ -5216,33 +2163,10 @@
         "fundo": "uva",
         "ator": "-",
         "arte": [
-          [
-            "faisca-cv-ator-gato",
-            267,
-            376,
-            389,
-            -4
-          ],
-          [
-            "explorador-cv-guarda-papel",
-            684,
-            321,
-            276,
-            -9
-          ],
-          [
-            "explorador-cv-guarda-papel",
-            1007,
-            300,
-            292
-          ],
-          [
-            "explorador-cv-guarda-papel",
-            1328,
-            326,
-            286,
-            8
-          ]
+          ["faisca-cv-ator-gato", 267, 376, 389, -4],
+          ["explorador-cv-guarda-papel", 684, 321, 276, -9],
+          ["explorador-cv-guarda-papel", 1007, 300, 292],
+          ["explorador-cv-guarda-papel", 1328, 326, 286, 8]
         ]
       },
       {
@@ -5252,18 +2176,8 @@
         "fundo": "noite",
         "ator": "B",
         "arte": [
-          [
-            "explorador-cv-guarda-papel",
-            824,
-            339,
-            397
-          ],
-          [
-            "explorador-cv-guarda-pontos-3",
-            1243,
-            310,
-            428
-          ]
+          ["explorador-cv-guarda-papel", 824, 339, 397],
+          ["explorador-cv-guarda-pontos-3", 1243, 310, 428]
         ]
       },
       {
@@ -5273,24 +2187,9 @@
         "fundo": "lab",
         "ator": "Z",
         "arte": [
-          [
-            "explorador-cv-mao",
-            755,
-            435,
-            293
-          ],
-          [
-            "faisca-cv-ator-estrela",
-            1022,
-            294,
-            353
-          ],
-          [
-            "faisca-cv-ator-passaro",
-            1337,
-            436,
-            308
-          ]
+          ["explorador-cv-mao", 755, 435, 293],
+          ["faisca-cv-ator-estrela", 1022, 294, 353],
+          ["faisca-cv-ator-passaro", 1337, 436, 308]
         ]
       }
     ]
@@ -5303,32 +2202,10 @@
       "fundo": "noite",
       "ator": "-",
       "arte": [
-        [
-          "raios",
-          436,
-          424,
-          685
-        ],
-        [
-          "faisca-cv-ator-lampada",
-          436,
-          501,
-          632
-        ],
-        [
-          "fogo",
-          1021,
-          650,
-          514,
-          -24
-        ],
-        [
-          "faisca-cv-ator-foguete",
-          1147,
-          355,
-          657,
-          -4
-        ]
+        ["raios", 436, 424, 685],
+        ["faisca-cv-ator-lampada", 436, 501, 632],
+        ["fogo", 1021, 650, 514, -24],
+        ["faisca-cv-ator-foguete", 1147, 355, 657, -4]
       ]
     },
     "partes": [
@@ -5339,20 +2216,8 @@
         "fundo": "noite",
         "ator": "H",
         "arte": [
-          [
-            "explorador-cv-decola-porta",
-            754,
-            342,
-            440,
-            -4
-          ],
-          [
-            "faisca-cv-ator-lampada",
-            1238,
-            370,
-            476,
-            8
-          ]
+          ["explorador-cv-decola-porta", 754, 342, 440, -4],
+          ["faisca-cv-ator-lampada", 1238, 370, 476, 8]
         ]
       },
       {
@@ -5362,19 +2227,8 @@
         "fundo": "noite",
         "ator": "B>",
         "arte": [
-          [
-            "explorador-cv-decola-lampada-noite",
-            808,
-            341,
-            467,
-            -7
-          ],
-          [
-            "explorador-cv-decola-foguete-noite",
-            1286,
-            313,
-            451
-          ]
+          ["explorador-cv-decola-lampada-noite", 808, 341, 467, -7],
+          ["explorador-cv-decola-foguete-noite", 1286, 313, 451]
         ]
       },
       {
@@ -5384,25 +2238,9 @@
         "fundo": "uva",
         "ator": "Z",
         "arte": [
-          [
-            "raios",
-            951,
-            301,
-            506
-          ],
-          [
-            "faisca-cv-ator-lampada",
-            952,
-            381,
-            493
-          ],
-          [
-            "explorador-cv-mao",
-            1249,
-            463,
-            331,
-            -8
-          ]
+          ["raios", 951, 301, 506],
+          ["faisca-cv-ator-lampada", 952, 381, 493],
+          ["explorador-cv-mao", 1249, 463, 331, -8]
         ]
       },
       {
@@ -5412,20 +2250,8 @@
         "fundo": "lab",
         "ator": "D>",
         "arte": [
-          [
-            "explorador-cv-decola-feliz",
-            810,
-            354,
-            428,
-            -4
-          ],
-          [
-            "faisca-cv-ator-lampada",
-            1267,
-            344,
-            427,
-            4
-          ]
+          ["explorador-cv-decola-feliz", 810, 354, 428, -4],
+          ["faisca-cv-ator-lampada", 1267, 344, 427, 4]
         ]
       },
       {
@@ -5435,25 +2261,9 @@
         "fundo": "noite",
         "ator": "B",
         "arte": [
-          [
-            "faisca-cv-ator-foguete",
-            879,
-            327,
-            535,
-            -4
-          ],
-          [
-            "clube-pergunta",
-            1275,
-            210,
-            235
-          ],
-          [
-            "faisca-cv-ator-lampada",
-            1324,
-            483,
-            260
-          ]
+          ["faisca-cv-ator-foguete", 879, 327, 535, -4],
+          ["clube-pergunta", 1275, 210, 235],
+          ["faisca-cv-ator-lampada", 1324, 483, 260]
         ]
       },
       {
@@ -5463,26 +2273,9 @@
         "fundo": "noite",
         "ator": "Z",
         "arte": [
-          [
-            "salto",
-            936,
-            263,
-            360
-          ],
-          [
-            "faisca-cv-ator-passaro",
-            870,
-            454,
-            378,
-            -9
-          ],
-          [
-            "faisca-cv-ator-lampada",
-            1289,
-            324,
-            449,
-            8
-          ]
+          ["salto", 936, 263, 360],
+          ["faisca-cv-ator-passaro", 870, 454, 378, -9],
+          ["faisca-cv-ator-lampada", 1289, 324, 449, 8]
         ]
       },
       {
@@ -5492,26 +2285,9 @@
         "fundo": "uva",
         "ator": "H>",
         "arte": [
-          [
-            "fogo",
-            843,
-            528,
-            398,
-            -21
-          ],
-          [
-            "faisca-cv-ator-foguete",
-            925,
-            295,
-            504,
-            -6
-          ],
-          [
-            "faisca-cv-ator-lampada",
-            1345,
-            343,
-            338
-          ]
+          ["fogo", 843, 528, 398, -21],
+          ["faisca-cv-ator-foguete", 925, 295, 504, -6],
+          ["faisca-cv-ator-lampada", 1345, 343, 338]
         ]
       }
     ]
@@ -5524,27 +2300,9 @@
       "fundo": "parque",
       "ator": "-",
       "arte": [
-        [
-          "faisca-cv-ator-robo",
-          462,
-          445,
-          578,
-          -5
-        ],
-        [
-          "explorador-cv-resgate-coracao",
-          867,
-          255,
-          321,
-          7
-        ],
-        [
-          "faisca-cv-ator-sapo",
-          1173,
-          567,
-          529,
-          6
-        ]
+        ["faisca-cv-ator-robo", 462, 445, 578, -5],
+        ["explorador-cv-resgate-coracao", 867, 255, 321, 7],
+        ["faisca-cv-ator-sapo", 1173, 567, 529, 6]
       ]
     },
     "partes": [
@@ -5555,20 +2313,8 @@
         "fundo": "horta",
         "ator": "H",
         "arte": [
-          [
-            "explorador-cv-resgate-placa-coracao",
-            846,
-            353,
-            480,
-            -8
-          ],
-          [
-            "explorador-cv-resgate-placa-sol",
-            1266,
-            332,
-            471,
-            7
-          ]
+          ["explorador-cv-resgate-placa-coracao", 846, 353, 480, -8],
+          ["explorador-cv-resgate-placa-sol", 1266, 332, 471, 7]
         ]
       },
       {
@@ -5578,19 +2324,8 @@
         "fundo": "lago",
         "ator": "B>",
         "arte": [
-          [
-            "faisca-cv-ator-sapo",
-            906,
-            366,
-            508
-          ],
-          [
-            "explorador-cv-resgate-coracao",
-            1289,
-            217,
-            295,
-            8
-          ]
+          ["faisca-cv-ator-sapo", 906, 366, 508],
+          ["explorador-cv-resgate-coracao", 1289, 217, 295, 8]
         ]
       },
       {
@@ -5600,19 +2335,8 @@
         "fundo": "lab",
         "ator": "D",
         "arte": [
-          [
-            "faisca-cv-ator-robo",
-            839,
-            349,
-            524
-          ],
-          [
-            "explorador-cv-resgate-coracao",
-            1278,
-            271,
-            324,
-            11
-          ]
+          ["faisca-cv-ator-robo", 839, 349, 524],
+          ["explorador-cv-resgate-coracao", 1278, 271, 324, 11]
         ]
       },
       {
@@ -5622,30 +2346,10 @@
         "fundo": "lago",
         "ator": "-",
         "arte": [
-          [
-            "rastro",
-            227,
-            331,
-            315
-          ],
-          [
-            "faisca-cv-ator-robo",
-            457,
-            332,
-            447
-          ],
-          [
-            "explorador-cv-robo-seta-direita",
-            809,
-            331,
-            217
-          ],
-          [
-            "faisca-cv-ator-sapo",
-            1203,
-            371,
-            428
-          ]
+          ["rastro", 227, 331, 315],
+          ["faisca-cv-ator-robo", 457, 332, 447],
+          ["explorador-cv-robo-seta-direita", 809, 331, 217],
+          ["faisca-cv-ator-sapo", 1203, 371, 428]
         ]
       },
       {
@@ -5655,27 +2359,9 @@
         "fundo": "horta",
         "ator": "Z",
         "arte": [
-          [
-            "faisca-cv-ator-robo",
-            831,
-            332,
-            416,
-            6
-          ],
-          [
-            "faisca-cv-ator-sapo",
-            1247,
-            375,
-            413,
-            -7
-          ],
-          [
-            "explorador-cv-resgate-coracao",
-            1038,
-            146,
-            189,
-            5
-          ]
+          ["faisca-cv-ator-robo", 831, 332, 416, 6],
+          ["faisca-cv-ator-sapo", 1247, 375, 413, -7],
+          ["explorador-cv-resgate-coracao", 1038, 146, 189, 5]
         ]
       },
       {
@@ -5685,20 +2371,8 @@
         "fundo": "lago",
         "ator": "H>",
         "arte": [
-          [
-            "explorador-cv-resgate-carta-arvores",
-            836,
-            347,
-            413,
-            -6
-          ],
-          [
-            "explorador-cv-resgate-carta-passos",
-            1269,
-            347,
-            414,
-            7
-          ]
+          ["explorador-cv-resgate-carta-arvores", 836, 347, 413, -6],
+          ["explorador-cv-resgate-carta-passos", 1269, 347, 414, 7]
         ]
       },
       {
@@ -5708,20 +2382,8 @@
         "fundo": "parque",
         "ator": "B",
         "arte": [
-          [
-            "faisca-cv-ator-sapo",
-            870,
-            377,
-            419,
-            6
-          ],
-          [
-            "faisca-gesto-palma",
-            1291,
-            256,
-            342,
-            7
-          ]
+          ["faisca-cv-ator-sapo", 870, 377, 419, 6],
+          ["faisca-gesto-palma", 1291, 256, 342, 7]
         ]
       },
       {
@@ -5731,26 +2393,9 @@
         "fundo": "parque",
         "ator": "D>",
         "arte": [
-          [
-            "faisca-cv-ator-robo",
-            797,
-            363,
-            377,
-            -5
-          ],
-          [
-            "faisca-cv-ator-sapo",
-            1227,
-            375,
-            357,
-            6
-          ],
-          [
-            "clube-pc-nota-digital",
-            1033,
-            164,
-            188
-          ]
+          ["faisca-cv-ator-robo", 797, 363, 377, -5],
+          ["faisca-cv-ator-sapo", 1227, 375, 357, 6],
+          ["clube-pc-nota-digital", 1033, 164, 188]
         ]
       }
     ]
@@ -5763,37 +2408,11 @@
       "fundo": "noite",
       "ator": "-",
       "arte": [
-        [
-          "explorador-cv-voo-mesa",
-          800,
-          524,
-          1241
-        ],
-        [
-          "explorador-cv-voo-cachorro",
-          846,
-          574,
-          343
-        ],
-        [
-          "explorador-cv-voo-estrela",
-          1212,
-          407,
-          303
-        ],
-        [
-          "fogo",
-          500,
-          492,
-          408
-        ],
-        [
-          "explorador-cv-voo-foguete",
-          502,
-          277,
-          460,
-          -4
-        ]
+        ["explorador-cv-voo-mesa", 800, 524, 1241],
+        ["explorador-cv-voo-cachorro", 846, 574, 343],
+        ["explorador-cv-voo-estrela", 1212, 407, 303],
+        ["fogo", 500, 492, 408],
+        ["explorador-cv-voo-foguete", 502, 277, 460, -4]
       ]
     },
     "partes": [
@@ -5804,19 +2423,8 @@
         "fundo": "lab",
         "ator": "B",
         "arte": [
-          [
-            "explorador-cv-voo-caixa",
-            828,
-            406,
-            418
-          ],
-          [
-            "explorador-cv-voo-aviao",
-            1185,
-            209,
-            501,
-            -8
-          ]
+          ["explorador-cv-voo-caixa", 828, 406, 418],
+          ["explorador-cv-voo-aviao", 1185, 209, 501, -8]
         ]
       },
       {
@@ -5826,24 +2434,9 @@
         "fundo": "noite",
         "ator": "D>",
         "arte": [
-          [
-            "explorador-cv-voo-subir",
-            768,
-            369,
-            353
-          ],
-          [
-            "fogo",
-            1141,
-            496,
-            320
-          ],
-          [
-            "explorador-cv-voo-foguete",
-            1141,
-            266,
-            436
-          ]
+          ["explorador-cv-voo-subir", 768, 369, 353],
+          ["fogo", 1141, 496, 320],
+          ["explorador-cv-voo-foguete", 1141, 266, 436]
         ]
       },
       {
@@ -5853,31 +2446,10 @@
         "fundo": "uva",
         "ator": "-",
         "arte": [
-          [
-            "explorador-cv-voo-cachorro",
-            812,
-            448,
-            379
-          ],
-          [
-            "explorador-cv-voo-foguete",
-            381,
-            346,
-            421,
-            16
-          ],
-          [
-            "salto",
-            794,
-            179,
-            695
-          ],
-          [
-            "explorador-cv-voo-estrela",
-            1241,
-            361,
-            327
-          ]
+          ["explorador-cv-voo-cachorro", 812, 448, 379],
+          ["explorador-cv-voo-foguete", 381, 346, 421, 16],
+          ["salto", 794, 179, 695],
+          ["explorador-cv-voo-estrela", 1241, 361, 327]
         ]
       },
       {
@@ -5887,24 +2459,9 @@
         "fundo": "noite",
         "ator": "H",
         "arte": [
-          [
-            "explorador-cv-voo-foguete",
-            913,
-            253,
-            403
-          ],
-          [
-            "explorador-cv-voo-descer",
-            1184,
-            318,
-            278
-          ],
-          [
-            "explorador-cv-voo-estrela",
-            949,
-            547,
-            180
-          ]
+          ["explorador-cv-voo-foguete", 913, 253, 403],
+          ["explorador-cv-voo-descer", 1184, 318, 278],
+          ["explorador-cv-voo-estrela", 949, 547, 180]
         ]
       },
       {
@@ -5914,25 +2471,9 @@
         "fundo": "lab",
         "ator": "Z",
         "arte": [
-          [
-            "explorador-cv-voo-foguete",
-            893,
-            339,
-            480,
-            6
-          ],
-          [
-            "explorador-cv-voo-estrela",
-            1227,
-            421,
-            341
-          ],
-          [
-            "clube-brilho",
-            1323,
-            146,
-            149
-          ]
+          ["explorador-cv-voo-foguete", 893, 339, 480, 6],
+          ["explorador-cv-voo-estrela", 1227, 421, 341],
+          ["clube-brilho", 1323, 146, 149]
         ]
       },
       {
@@ -5942,24 +2483,9 @@
         "fundo": "noite",
         "ator": "B>",
         "arte": [
-          [
-            "explorador-cv-voo-mesa",
-            1022,
-            392,
-            870
-          ],
-          [
-            "explorador-cv-voo-foguete",
-            792,
-            286,
-            366
-          ],
-          [
-            "explorador-cv-voo-estrela",
-            1287,
-            401,
-            248
-          ]
+          ["explorador-cv-voo-mesa", 1022, 392, 870],
+          ["explorador-cv-voo-foguete", 792, 286, 366],
+          ["explorador-cv-voo-estrela", 1287, 401, 248]
         ]
       }
     ]
@@ -5972,26 +2498,9 @@
       "fundo": "horta",
       "ator": "BD",
       "arte": [
-        [
-          "explorador-cv-pingo-folha",
-          736,
-          448,
-          647,
-          -6
-        ],
-        [
-          "explorador-cv-pingo-pingo",
-          753,
-          465,
-          438
-        ],
-        [
-          "explorador-cv-pingo-papel",
-          1104,
-          219,
-          259,
-          12
-        ]
+        ["explorador-cv-pingo-folha", 736, 448, 647, -6],
+        ["explorador-cv-pingo-pingo", 753, 465, 438],
+        ["explorador-cv-pingo-papel", 1104, 219, 259, 12]
       ]
     },
     "partes": [
@@ -6002,20 +2511,8 @@
         "fundo": "uva",
         "ator": "H",
         "arte": [
-          [
-            "explorador-cv-pinta-normal",
-            822,
-            312,
-            440,
-            -7
-          ],
-          [
-            "explorador-cv-pingo-papel",
-            1267,
-            382,
-            383,
-            8
-          ]
+          ["explorador-cv-pinta-normal", 822, 312, 440, -7],
+          ["explorador-cv-pingo-papel", 1267, 382, 383, 8]
         ]
       },
       {
@@ -6025,26 +2522,9 @@
         "fundo": "sol",
         "ator": "B>",
         "arte": [
-          [
-            "explorador-cv-pingo-folha",
-            917,
-            343,
-            472,
-            -7
-          ],
-          [
-            "explorador-cv-pingo-pingo",
-            899,
-            354,
-            294
-          ],
-          [
-            "clube-detetive-lapis-escola",
-            1234,
-            286,
-            363,
-            -50
-          ]
+          ["explorador-cv-pingo-folha", 917, 343, 472, -7],
+          ["explorador-cv-pingo-pingo", 899, 354, 294],
+          ["clube-detetive-lapis-escola", 1234, 286, 363, -50]
         ]
       },
       {
@@ -6053,20 +2533,7 @@
         "titulo": "O desenho entra no jogo",
         "fundo": "lab",
         "ator": "D",
-        "arte": [
-          [
-            "clube-pc",
-            1007,
-            337,
-            662
-          ],
-          [
-            "explorador-cv-pingo-pingo",
-            1012,
-            291,
-            301
-          ]
-        ]
+        "arte": [["clube-pc", 1007, 337, 662], ["explorador-cv-pingo-pingo", 1012, 291, 301]]
       },
       {
         "aula": 2,
@@ -6075,26 +2542,9 @@
         "fundo": "parque",
         "ator": "Z",
         "arte": [
-          [
-            "explorador-cv-pingo-pingo",
-            794,
-            376,
-            411,
-            -6
-          ],
-          [
-            "rastro",
-            1077,
-            303,
-            232
-          ],
-          [
-            "explorador-cv-pingo-papel",
-            1292,
-            274,
-            310,
-            8
-          ]
+          ["explorador-cv-pingo-pingo", 794, 376, 411, -6],
+          ["rastro", 1077, 303, 232],
+          ["explorador-cv-pingo-papel", 1292, 274, 310, 8]
         ]
       },
       {
@@ -6104,19 +2554,8 @@
         "fundo": "uva",
         "ator": "B",
         "arte": [
-          [
-            "explorador-cv-pingo-pingo",
-            845,
-            353,
-            476
-          ],
-          [
-            "explorador-cv-pingo-pontos-3",
-            1282,
-            343,
-            408,
-            4
-          ]
+          ["explorador-cv-pingo-pingo", 845, 353, 476],
+          ["explorador-cv-pingo-pontos-3", 1282, 343, 408, 4]
         ]
       },
       {
@@ -6126,19 +2565,8 @@
         "fundo": "lago",
         "ator": "D>",
         "arte": [
-          [
-            "explorador-cv-pingo-pingo",
-            828,
-            326,
-            371
-          ],
-          [
-            "explorador-cv-pingo-papel",
-            1279,
-            323,
-            428,
-            8
-          ]
+          ["explorador-cv-pingo-pingo", 828, 326, 371],
+          ["explorador-cv-pingo-papel", 1279, 323, 428, 8]
         ]
       }
     ]
