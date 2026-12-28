@@ -257,3 +257,23 @@ test('a montagem do documento não repete o pedido nem transforma leitura em cha
   expect(resultados.every((r) => r.status === 'rejected')).toBe(true)
   expect(calls).toHaveLength(0)
 })
+
+test('o documento do React entrega os dados mesmo quando then não retorna outra promessa', async () => {
+  setup()
+  const page = { items: [], hasMore: false, nextCursor: null }
+  const resultado = { page, progress: [], access: null }
+  // O Flight herda de Promise, mas só chama o callback e devolve undefined.
+  const dados = Object.create(Promise.prototype, {
+    // biome-ignore lint/suspicious/noThenProperty: reproduz o contrato do React Flight.
+    then: {
+      value: (resolve: (value: typeof resultado) => void) => {
+        resolve(resultado)
+      },
+    },
+  })
+  const mapa = lerMapa(libraryId, new AbortController().signal, true, dados)
+  expect(await (await mapa.data).json()).toEqual(page)
+  expect(await (await mapa.history).json()).toEqual([])
+  expect((await mapa.access)?.status).toBe(503)
+  expect(calls).toHaveLength(0)
+})
