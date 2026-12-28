@@ -30,14 +30,17 @@ const missao =
       m.arquivo === pedido.get('m') &&
       m.chave === pedido.get('a') &&
       m.rodada === Number(pedido.get('r') ?? 1),
-  ) ?? (missoes[0] as Missao)
-const { solution, prompt, hints } = missao
+  ) ?? missoes[0]
+const aulas = (window as unknown as { AULAS: AulaDaAmostra[] }).AULAS
+const amostra = aulas.find((a) => a.aula === pedido.get('aula'))
 /** `faixa=` mostra a mesma missão com a cara de outra faixa. */
-const config = { ...missao.config, band: (pedido.get('faixa') ?? missao.config.band) as never }
-document.documentElement.dataset.band = config.band
+const band = pedido.get('faixa') ?? amostra?.faixa ?? missao?.config.band ?? 'construtor'
+document.documentElement.dataset.band = band
 document.documentElement.dataset.community = 'kids'
 
-function Pagina() {
+function Pagina({ missao }: { missao: Missao }) {
+  const { solution, prompt, hints } = missao
+  const [config] = useState(() => ({ ...missao.config, band: band as never }))
   const n = pedido.get('n')
   const [state, mudar] = useState<ActivityFaiscaGameState>(() => {
     const vazio = createFaiscaGameState(config)
@@ -111,18 +114,16 @@ function Pagina() {
   )
 }
 const raiz = document.getElementById('app')
-const aulas = (window as unknown as { AULAS: AulaDaAmostra[] }).AULAS
-const amostra = aulas.find((a) => a.aula === pedido.get('aula'))
 if (raiz)
   createRoot(raiz).render(
     amostra ? (
       <PaginaDaAula
-        amostra={{ ...amostra, faixa: pedido.get('faixa') ?? amostra.faixa }}
-        parte={Number(pedido.get('parte') ?? amostra.sections.length)}
+        amostra={{ ...amostra, faixa: band }}
+        parte={Number(pedido.get('parte') ?? amostra.parte ?? amostra.sections.length)}
         feitos={Number(pedido.get('feitos') ?? 0)}
         aberta={pedido.has('aberta')}
       />
     ) : (
-      <Pagina />
+      missao && <Pagina missao={missao} />
     ),
   )

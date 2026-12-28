@@ -1,7 +1,7 @@
 // Os três retratos vêm do mesmo elenco usado nas tiras e nos quadrinhos.
 export function cenaDaCapa(retratos: Record<string, string>) {
   const pessoa = (nome: string, x: number, y: number, largura: number, giro: number) =>
-    `<image href="${retratos[nome]}" x="${x - largura / 2}" y="${y}" width="${largura}" height="${largura * 760 / 480}" transform="rotate(${giro} ${x} ${y + largura * .76})"/>`
+    `<image href="${retratos[nome]}" x="${x - largura / 2}" y="${y}" width="${largura}" height="${(largura * 760) / 480}" transform="rotate(${giro} ${x} ${y + largura * 0.76})"/>`
   const cena = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 690" role="img" aria-label="Dedé mostra a Júlio e Helena três possibilidades na tela.">
     <defs>
       <path id="brilho" d="M0 -21Q3 -3 17 0Q3 3 0 21Q-3 3 -17 0Q-3 -3 0 -21Z"/>
@@ -32,10 +32,14 @@ export function cenaDaCapa(retratos: Record<string, string>) {
       <circle cx="266" cy="-11" r="4" fill="#98b7e7"/>
       <g clip-path="url(#visor)">
         <rect width="532" height="223" fill="#dcf0ff"/>
-        ${['assistir', 'jogar', 'criar'].map((nome,i)=>`<g transform="translate(${12+i*172} 18)">
+        ${['assistir', 'jogar', 'criar']
+          .map(
+            (nome, i) => `<g transform="translate(${12 + i * 172} 18)">
          <rect width="164" height="187" rx="19" fill="#fffeff"/>
          <g transform="translate(12 21) scale(1.3)" stroke="#142d53" fill="none" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">${retratos[nome]}</g>
-         <text x="82" y="162" text-anchor="middle" font-family="Nunito,sans-serif" font-weight="800" font-size="26" fill="#10254c">${nome}</text></g>`).join('')}
+         <text x="82" y="162" text-anchor="middle" font-family="Nunito,sans-serif" font-weight="800" font-size="26" fill="#10254c">${nome}</text></g>`,
+          )
+          .join('')}
       </g>
     </g>
     <g fill="#ffcf45"><use href="#brilho" x="65" y="520"/><use href="#brilho" x="748" y="546"/></g>

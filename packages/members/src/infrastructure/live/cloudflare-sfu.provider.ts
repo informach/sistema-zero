@@ -477,7 +477,19 @@ export class CloudflareSfuMediaProvider {
         .catch(() => undefined)
         .then(() => this.cleanup(connection.id))
         .catch(() => undefined)
-        .finally(() => this.retryingCleanup.delete(connection.id))
+        .finally(() => {
+          // Historical attempts can remain uncertain even after a successful
+          // sweep. Do not issue two upstream requests per attempt on every
+          // heartbeat. Initial revocation, late allocations and live leases
+          // bypass this cooldown. Never mark an uncertain session closed.
+          const id = connection.id
+          if (Date.parse(connection.leaseEndsAt) <= this.now()) {
+            const retry = setTimeout(() => this.retryingCleanup.delete(id), 30_000)
+            retry.unref?.()
+          } else {
+            this.retryingCleanup.delete(id)
+          }
+        })
     }
     return true
   }

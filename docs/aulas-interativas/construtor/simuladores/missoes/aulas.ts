@@ -109,7 +109,7 @@ const oMapaDeHoje: Missao = {
 
 const aSeta: Missao = {
   ...desenhar({
-    nome: 'A seta do cartaz',
+    nome: 'A seta da trilha',
     oque: 'uma seta para a placa da trilha',
     arquivo: 'Seta',
     arte: SETA,
@@ -118,10 +118,10 @@ const aSeta: Missao = {
   fala: 'Desenhe uma seta para a placa da trilha. Depois, salve o projeto e exporte a imagem.',
   perguntas: [
     {
-      texto: 'Para corrigir o título depois, qual arquivo você abre?',
+      texto: 'Para mudar a cor da seta no Desenho, qual arquivo você abre?',
       opcoes: ['Imagem exportada', 'Projeto editável'],
       certa: 1,
-      dica: 'Um dos dois junta tudo numa figura só, que não dá mais para mudar.',
+      dica: 'Qual dos dois guarda os quadradinhos para você pintar de novo?',
       enganos: {
         'Imagem exportada': 'A imagem é a figura pronta. Para mudar uma parte, volte ao projeto.',
       },
@@ -337,8 +337,8 @@ const aPlanilhaDosClubes = planilha({
   fim: 'A Robótica tem 60 crianças, a barra mais alta. O gráfico mostra o maior sem ler todos os números.',
 })
 const aPesquisaDaFruta = votar({
-  nome: 'Uma pesquisa com 16 respostas',
-  fala: 'Registre cada resposta na coluna do sabor escolhido. No fim, conte quantas crianças responderam.',
+  nome: 'O sabor preferido da turma',
+  fala: 'Leia o sabor no alto e toque no mesmo nome para registrar o voto. No fim, conte quantas crianças responderam.',
   opcoes: ['Morango', 'Uva', 'Coco', 'Manga'],
   votos: [0, 1, 0, 3, 2, 0, 1, 0, 3, 0, 2, 1, 0, 3, 1, 0],
   pergunta: {
@@ -358,7 +358,7 @@ const aPesquisaDaFruta = votar({
 const aEntregaCusta = comPergunta(
   carrinhos({
     nome: 'A entrega também custa',
-    fala: 'Compare os dois carrinhos com uma caixa. Confira o frete e o desconto antes de decidir.',
+    fala: 'Compare o mesmo jogo de montar nos dois carrinhos. Inclua o frete antes de decidir.',
     lojas: [
       [
         ['Jogo de montar', 40],
@@ -558,7 +558,7 @@ const oCaixaDoDede = comPergunta(
 const oCupomDaLoja = comPergunta(
   carrinhos({
     nome: 'Frete e cupom',
-    fala: 'Compare os dois carrinhos com uma caixa. O A tem frete e um cupom confirmado. Confira tudo antes de decidir.',
+    fala: 'Compare o mesmo par de tênis nos dois carrinhos. No A, conte o frete e o desconto do cupom.',
     lojas: [
       [
         ['Tênis', 40],
@@ -571,7 +571,7 @@ const oCupomDaLoja = comPergunta(
       ],
     ],
     pergunta: {
-      texto: 'Onde sai mais barato?',
+      texto: 'Qual carrinho custa menos ou os dois custam igual?',
       opcoes: ['Carrinho A', 'Carrinho B', 'Os dois custam igual'],
       certa: 2,
       dica: 'Em A, some o frete e tire o cupom uma vez.',

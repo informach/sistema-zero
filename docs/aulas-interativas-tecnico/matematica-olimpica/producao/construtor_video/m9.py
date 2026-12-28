@@ -139,7 +139,7 @@ AULAS = {
     F('u', 'Com o dedo no ar, siga a linha do bem-te-vi e desça pela coluna da tarde, junto com a Debinha, até o nove.', 'conjunto', 'Volta à tabela; a linha e a coluna pulsam.', 'h:escuta/atencao b:apontar-d d:repouso', 'tudo', 'passar a vez', 'contorno', 'linha-e-coluna', pausa=3, transicao='corte'),
    ]),
    C('Gráficos de figuras e de colunas', [H, B], 'rua-com-mudas', {B: 'debinha-jardineira'},
-     ['muda-de-arvore', 'grafico-de-figuras', 'legenda', 'grafico-de-colunas', 'cartao-do-plano', 'tabela-do-jogo'],
+     ['muda-de-arvore', 'grafico-de-figuras', 'legenda', 'grafico-de-colunas', 'cartao-do-plano', 'tabela-do-jogo', 'planilha'],
      'a tabela de livros lidos do jogo, com nenhum número marcado, e o cartão do plano ao lado', [
     F('w', 'No bairro da Debinha, a turma plantou árvores e mostrou o resultado num gráfico de figuras.', 'conjunto', 'Rua com mudas na calçada; Debinha com um regador ao lado de um painel com o gráfico: junho, 3 arvorezinhas; julho, 7; agosto, 5. Helena à esquerda.', 'h:apresentar/curiosa b:repouso', 'painel', 'situar', 'aparecer', 'cena'),
     F('c', 'Julho tem sete arvorezinhas desenhadas. Quantas árvores foram plantadas?', 'detalhe', 'O gráfico de figuras; embaixo, a legenda: uma arvorezinha = 10 árvores.', 'h:escuta/curiosa', 'tudo', 'prever', alvo='grafico-de-figuras', pausa=3, ancora='Quantas árvores foram plantadas?'),
@@ -147,6 +147,7 @@ AULAS = {
     F('n', 'Sete desenhos de dez são setenta árvores.', 'detalhe', 'As sete arvorezinhas de julho acendem uma a uma, de 10 até 70.', '', 'outros meses', 'contar junto', 'contar', 'figuras-de-julho'),
     F('e', 'Os mesmos números cabem num gráfico de colunas. A altura mostra a quantidade: siga do alto da coluna até o número do lado.', 'comparacao', 'Ao lado, um gráfico de colunas com 30, 70 e 50; uma linha tracejada vai do alto da coluna de julho até o 70.', '', 'gráfico de figuras', 'mostrar as colunas', 'trajeto', 'coluna-de-julho'),
     F('p', 'Dá para dizer que julho teve mais árvores. Mas o motivo o gráfico não diz. Então, só diga o que os números mostram.', 'conjunto', 'Um visto ao lado de “Julho teve mais”; um ponto de interrogação ao lado de “Por quê?”.', 'h:apresentar/satisfeita b:repouso', 'gráficos', 'dizer só o que os dados mostram', 'comparar', 'duas-frases'),
+    F('e', 'Na Planilha, passe cada número para a linha certa. Depois, toque em Gráfico de barras e veja o que muda.', 'detalhe', 'Com as árvores do exemplo, mostre as fichas junto à coluna B. Preencha as linhas, destaque Gráfico de barras no lugar real e toque. Espere as três barras crescerem antes do corte.', '', 'fichas', 'mostrar a ferramenta sem resolver o desafio dos clubes', 'aparecer', 'planilha'),
     F('u', 'Agora é a sua vez, com uma tabela. O plano tem dois passos: achar o número e comparar os meses.', 'medio', 'Fusão para o palco do jogo da aula 43; o cartão do plano aparece à direita com duas linhas, acesas uma de cada vez: “Achar o número”, “Comparar os meses”.', 'h:apresentar/curiosa', 'palco', 'ponte', 'troca-estado', 'palco-do-jogo', transicao='fusao'),
     F('c', 'Encontre na tabela a linha do quarto ano e a coluna de maio. Quantos livros a turma leu nesse mês?', 'conjunto', 'Visual do jogo: a tabela “Livros lidos”, com 3º, 4º e 5º ano nas linhas e março, abril e maio nas colunas; nenhum número marcado.', 'h:escuta/curiosa', 'tudo', 'passar a vez', 'lugar-vazio', 'tabela-do-jogo', pausa=3, ancora='Quantos livros a turma leu nesse mês?'),
    ]),
@@ -231,7 +232,7 @@ AULAS = {
    ]),
    C('O gráfico certo e a conclusão', [H, D, Zp], 'corredor-da-escola', {D: 'dede-escola'},
      ['grafico-de-colunas', 'grafico-de-linha', 'girassol', 'cartaz-da-conclusao', 'cartao-do-plano', 'respostas-do-jogo'],
-     'as respostas do jogo espalhadas, com as quatro colunas ainda vazias e o cartão do plano ao lado', [
+     'a primeira resposta no alto do Laboratório e as quatro colunas vazias, sem destacar a escolha', [
     F('w', 'O Dedé vai mostrar a pesquisa no mural do corredor. Falta escolher o gráfico.', 'conjunto', 'Corredor da escola; Dedé diante de um mural digital com a tabela da turma: a pé 6, ônibus 9, bicicleta 3, carro 4. Helena à esquerda.', 'h:apresentar/curiosa d:repouso', 'mural', 'situar', 'aparecer', 'cena'),
     Z('Eu faço um gráfico de linha para tudo!', 'conjunto', 'O Zappy aparece no banco do corredor, longe do mural, e fala.', 'h:escuta/curiosa d:repouso', 'mural', 'tentar o engano comum'),
     F('c', 'Calma, Zappy. Para comparar a pé, ônibus, bicicleta e carro, o que ajuda mais: linha ou colunas?', 'comparacao', 'Lado a lado, um gráfico de linha e um de colunas, ainda sem dados.', 'd:pensar', 'tudo', 'prever', alvo='dois-graficos', pausa=3, ancora='o que ajuda mais: linha ou colunas?'),
@@ -240,7 +241,8 @@ AULAS = {
     F('e', 'Agora, a conclusão. Dos vinte e dois colegas da turma, nove vêm de ônibus: é o jeito mais usado.', 'detalhe', 'O cartaz se escreve: “Dos 22 colegas da turma, 9 vêm de ônibus”; o 22 e o 9 acendem.', '', 'gráfico', 'escrever a conclusão', 'aparecer', 'cartaz'),
     F('e', 'Repare: a conclusão diz quem respondeu e o que os números mostram.', 'detalhe', 'No cartaz, “22 colegas da turma” ganha um contorno, e “9 vêm de ônibus”, outro.', '', 'gráfico', 'nomear as partes', 'contorno', 'cartaz'),
     F('u', 'Agora é a sua vez. O plano tem dois passos: contar as respostas e achar o total.', 'medio', 'Fusão para o palco do jogo da aula 45; o cartão do plano aparece à direita com duas linhas, acesas uma de cada vez: “Contar as respostas”, “Achar o total”.', 'h:apresentar/curiosa', 'palco', 'ponte', 'troca-estado', 'palco-do-jogo', transicao='fusao'),
-    F('c', 'Cada voto vale um bloco. Coloque cada um na coluna do sabor escolhido. Qual é o total de cada sabor?', 'conjunto', 'Visual do jogo: as respostas espalhadas num quadro, com morango, uva, coco e manga embaixo, e nenhum bloco nas colunas.', 'h:escuta/curiosa', 'tudo', 'passar a vez', 'lugar-vazio', 'respostas-do-jogo', pausa=3, ancora='Qual é o total de cada sabor?'),
+    F('e', 'No Laboratório, a turma já respondeu. Leia o sabor lá em cima e toque no mesmo nome. Viu a barra crescer?', 'detalhe', 'Mostre uma resposta de treino no alto do Laboratório. Desça até o sabor correspondente e toque uma vez. Espere a barra crescer e a resposta seguinte aparecer.', '', 'nomes dos sabores', 'mostrar como registrar um voto', 'contar', 'respostas-do-jogo'),
+    F('c', 'Agora registre um voto de cada vez. No fim, some as quatro barras. Quantas pessoas responderam?', 'conjunto', 'Corte para o início da pesquisa da atividade, com a primeira resposta no alto e as colunas de morango, uva, coco e manga zeradas. Nenhum sabor marcado.', 'h:escuta/curiosa', 'tudo', 'passar a vez', 'lugar-vazio', 'respostas-do-jogo', pausa=3, ancora='Quantas pessoas responderam?'),
    ]),
    C('Olho no engano: uma turma não é o Brasil inteiro', [H, D, B], 'patio-da-escola', {D: 'dede-escola', B: 'debinha-escola'},
      ['grafico-de-colunas', 'mapa-do-brasil', 'cartaz-da-conclusao', 'medalha-do-caminho'],

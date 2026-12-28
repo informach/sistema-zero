@@ -6,18 +6,18 @@
   "blocks": [
     {
       "key": "video-1",
-      "plannedVideo": "Título: Frete, desconto e senha\n\nComparar ofertas pelo total com frete e desconto, mesmo com pressa no anúncio, e parar diante de um pedido de senha.\n\nVídeo ainda não gravado. Fala integral: olitef-construtor-fundamentos-a13-p01\n\nDemonstração dentro da plataforma. Compare os dois carrinhos com uma caixa. O A tem frete e um cupom confirmado. Confira tudo antes de decidir. O preço da caixa não conta tudo. Leia o frete e o desconto de cada carrinho. Mostre o resultado antes de mudar a cena. Reserve a tentativa da criança para o Faça você."
+      "plannedVideo": "Título: Frete, desconto e senha\n\nComparar ofertas pelo total com frete e desconto, mesmo com pressa no anúncio, e parar diante de um pedido de senha.\n\nVídeo ainda não gravado. Fala integral: olitef-construtor-fundamentos-a13-p01"
     },
     {
       "key": "video-2",
-      "plannedVideo": "Título: O que a pergunta pede?\n\nAchar a palavra que decide uma pergunta, separar os dados que ela pede e conferir se a resposta faz sentido.\n\nVídeo ainda não gravado. Fala integral: olitef-construtor-fundamentos-a13-p02"
+      "plannedVideo": "Título: O que a pergunta pede?\n\nAchar a palavra que decide uma pergunta, separar os dados que ela pede e conferir se a resposta faz sentido.\n\nVídeo ainda não gravado. Fala integral: olitef-construtor-fundamentos-a13-p02\n\nDemonstração dentro da plataforma. Compare o mesmo par de tênis nos dois carrinhos. No A, conte o frete e o desconto do cupom. Some o frete ao preço e tire o desconto onde houver cupom. Mostre o resultado antes de mudar a cena. Reserve a tentativa da criança para o Faça você."
     },
     {
       "key": "faca-voce",
       "content": {
         "kind": "interactive",
         "title": "Faça você",
-        "instructions": "Siga os passos no alto do computador. Use a dica se precisar e confira no fim.",
+        "instructions": "Faça uma tarefa de cada vez. No computador, siga os passos no alto. Use a dica se precisar.",
         "hints": [],
         "required": true,
         "activity": {
@@ -26,22 +26,20 @@
             {
               "key": "como-no-video",
               "title": "Frete e cupom",
-              "rever": "O preço da caixa não conta tudo. Leia o frete e o desconto de cada carrinho.",
+              "rever": "Some o frete ao preço e tire o desconto onde houver cupom.",
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
-                "prompt": "Compare os dois carrinhos com uma caixa. O A tem frete e um cupom confirmado. Confira tudo antes de decidir.",
-                "hints": [
-                  "O preço da caixa não conta tudo. Leia o frete e o desconto de cada carrinho."
-                ],
+                "prompt": "Compare o mesmo par de tênis nos dois carrinhos. No A, conte o frete e o desconto do cupom.",
+                "hints": ["Some o frete ao preço e tire o desconto onde houver cupom."],
                 "config": {
                   "mechanic": "simulador",
                   "version": 1,
                   "id": "ct-1-13-1",
                   "band": "construtor",
                   "title": "Frete e cupom",
-                  "goal": "Compare os dois carrinhos com uma caixa. O A tem frete e um cupom confirmado. Confira tudo antes de decidir.",
-                  "help": "O preço da caixa não conta tudo. Leia o frete e o desconto de cada carrinho.",
+                  "goal": "Compare o mesmo par de tênis nos dois carrinhos. No A, conte o frete e o desconto do cupom.",
+                  "help": "Some o frete ao preço e tire o desconto onde houver cupom.",
                   "apps": ["Mercado", "Calculadora"],
                   "model": "desktop",
                   "data": [],
@@ -51,7 +49,7 @@
                   "fields": [
                     {
                       "id": "fim",
-                      "label": "Onde sai mais barato?",
+                      "label": "Qual carrinho custa menos ou os dois custam igual?",
                       "choices": ["Carrinho A", "Carrinho B", "Os dois custam igual"]
                     },
                     {
@@ -65,7 +63,7 @@
                       "title": "Ver o total de A",
                       "app": "Mercado",
                       "say": "Toque no carrinho A para ver o total.",
-                      "tip": "Leia as linhas uma por uma: a caixa, o frete e o desconto.",
+                      "tip": "Some o frete ao preço e tire o desconto onde houver cupom.",
                       "done": [
                         {
                           "key": "somou:0"
@@ -76,7 +74,7 @@
                       "title": "Ver o total de B",
                       "app": "Mercado",
                       "say": "Agora toque no carrinho B e compare os dois totais.",
-                      "tip": "Leia as linhas uma por uma: a caixa, o frete e o desconto.",
+                      "tip": "Some o frete ao preço e tire o desconto onde houver cupom.",
                       "done": [
                         {
                           "key": "somou:0"

@@ -11,7 +11,9 @@
     sans-serif;
   color: #142b50;
   text-align: left;
-  overflow-wrap: anywhere;
+  /* `break-word`, e não `anywhere`: a palavra inteira conta na largura mínima, e o botão passa para
+     a linha de baixo em vez de partir o nome no meio. */
+  overflow-wrap: break-word;
 }
 .ea p {
   margin: 0;
@@ -49,7 +51,7 @@
 }
 .ea button {
   position: relative;
-  min-width: 0;
+  min-width: min-content;
   padding: 10px 13px;
   border-radius: 13px;
   background: white;
@@ -198,7 +200,7 @@
   background: #204678;
   box-shadow: inset 0 0 0 1px #759ed4;
   display: grid;
-  min-width: 60px;
+  min-width: min-content;
   max-width: 215px;
   flex: 1 1 80px;
   gap: 5px;

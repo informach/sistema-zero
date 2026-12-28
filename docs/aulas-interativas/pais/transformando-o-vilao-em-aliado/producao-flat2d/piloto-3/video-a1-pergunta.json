@@ -1973,10 +1973,7 @@
       "ate": "Ficou Depois",
       "compor": [
         {
-          "ids": [
-            "dede-inventor",
-            "julio"
-          ],
+          "ids": ["dede-inventor", "julio"],
           "ocultar": true,
           "firme": true
         }
@@ -2027,10 +2024,7 @@
       "ate": "Já sei",
       "compor": [
         {
-          "ids": [
-            "dede-inventor",
-            "julio"
-          ],
+          "ids": ["dede-inventor", "julio"],
           "ocultar": true,
           "firme": true
         }
@@ -2053,10 +2047,7 @@
       "ate": "Me dá uma dica",
       "compor": [
         {
-          "ids": [
-            "dede-inventor",
-            "julio"
-          ],
+          "ids": ["dede-inventor", "julio"],
           "ocultar": true,
           "firme": true
         }
@@ -2079,9 +2070,7 @@
       },
       "compor": [
         {
-          "ids": [
-            "helena"
-          ],
+          "ids": ["helena"],
           "ocultar": true,
           "firme": true
         }
@@ -2099,9 +2088,7 @@
       "ate": "Agora pensa",
       "compor": [
         {
-          "ids": [
-            "helena"
-          ],
+          "ids": ["helena"],
           "ocultar": true,
           "firme": true
         }

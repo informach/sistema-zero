@@ -6424,7 +6424,7 @@
         {
           "key": "ideia-1",
           "titulo": "Gráficos de figuras e de colunas",
-          "fala": "[upbeat, welcoming voice] No bairro da Debinha, a turma plantou árvores e mostrou o resultado num gráfico de figuras. [curious] Julho tem sete arvorezinhas desenhadas. Quantas árvores foram plantadas? [short pause] [engaging, energetic, conversational voice] Aqui tem um segredo: antes de contar as figuras, veja quanto vale cada uma. A legenda diz: cada desenho vale dez árvores. [confident, clear, unhurried voice] Sete desenhos de dez são setenta árvores. [engaging, energetic, conversational voice] Os mesmos números cabem num gráfico de colunas. A altura mostra a quantidade: siga do alto da coluna até o número do lado. [pleased, lively voice] Dá para dizer que julho teve mais árvores. Mas o motivo o gráfico não diz. Então, só diga o que os números mostram. [upbeat, encouraging voice] Agora é a sua vez, com uma tabela. O plano tem dois passos: achar o número e comparar os meses. [curious] Encontre na tabela a linha do quarto ano e a coluna de maio. Quantos livros a turma leu nesse mês? [short pause]",
+          "fala": "[upbeat, welcoming voice] No bairro da Debinha, a turma plantou árvores e mostrou o resultado num gráfico de figuras. [curious] Julho tem sete arvorezinhas desenhadas. Quantas árvores foram plantadas? [short pause] [engaging, energetic, conversational voice] Aqui tem um segredo: antes de contar as figuras, veja quanto vale cada uma. A legenda diz: cada desenho vale dez árvores. [confident, clear, unhurried voice] Sete desenhos de dez são setenta árvores. [engaging, energetic, conversational voice] Os mesmos números cabem num gráfico de colunas. A altura mostra a quantidade: siga do alto da coluna até o número do lado. [pleased, lively voice] Dá para dizer que julho teve mais árvores. Mas o motivo o gráfico não diz. Então, só diga o que os números mostram. [engaging, energetic, conversational voice] Na Planilha, passe cada número para a linha certa. Depois, toque em Gráfico de barras e veja o que muda. [upbeat, encouraging voice] Agora é a sua vez, com uma tabela. O plano tem dois passos: achar o número e comparar os meses. [curious] Encontre na tabela a linha do quarto ano e a coluna de maio. Quantos livros a turma leu nesse mês? [short pause]",
           "naTela": [
             [
               "No bairro da Debinha, a turma plantou árvores e mostrou o resultado num gráfico de figuras.",
@@ -6449,6 +6449,10 @@
             [
               "Dá para dizer que julho teve mais árvores.",
               "um visto ao lado de “Julho teve mais”; um ponto de interrogação ao lado de “Por quê?”"
+            ],
+            [
+              "Na Planilha, passe cada número para a linha certa.",
+              "com as árvores do exemplo, mostre as fichas junto à coluna B. Preencha as linhas, destaque Gráfico de barras no lugar real e toque. Espere as três barras crescerem antes do corte"
             ],
             [
               "Agora é a sua vez, com uma tabela.",
@@ -6714,7 +6718,7 @@
         {
           "key": "ideia-1",
           "titulo": "O gráfico certo e a conclusão",
-          "fala": "[upbeat, welcoming voice] O Dedé vai mostrar a pesquisa no mural do corredor. Falta escolher o gráfico. [interested, animated voice] Eu faço um gráfico de linha para tudo! [curious] Calma, Zappy. Para comparar a pé, ônibus, bicicleta e carro, o que ajuda mais: linha ou colunas? [short pause] [engaging, energetic, conversational voice] Colunas: a mais alta aparece logo. A linha serve para outra coisa, como a altura de um girassol, semana após semana. [pleased, lively voice] Guarde assim: colunas para comparar, e linha para o que muda com o tempo. [engaging, energetic, conversational voice] Agora, a conclusão. Dos vinte e dois colegas da turma, nove vêm de ônibus: é o jeito mais usado. Repare: a conclusão diz quem respondeu e o que os números mostram. [upbeat, encouraging voice] Agora é a sua vez. O plano tem dois passos: contar as respostas e achar o total. [curious] Cada voto vale um bloco. Coloque cada um na coluna do sabor escolhido. Qual é o total de cada sabor? [short pause]",
+          "fala": "[upbeat, welcoming voice] O Dedé vai mostrar a pesquisa no mural do corredor. Falta escolher o gráfico. [interested, animated voice] Eu faço um gráfico de linha para tudo! [curious] Calma, Zappy. Para comparar a pé, ônibus, bicicleta e carro, o que ajuda mais: linha ou colunas? [short pause] [engaging, energetic, conversational voice] Colunas: a mais alta aparece logo. A linha serve para outra coisa, como a altura de um girassol, semana após semana. [pleased, lively voice] Guarde assim: colunas para comparar, e linha para o que muda com o tempo. [engaging, energetic, conversational voice] Agora, a conclusão. Dos vinte e dois colegas da turma, nove vêm de ônibus: é o jeito mais usado. Repare: a conclusão diz quem respondeu e o que os números mostram. [upbeat, encouraging voice] Agora é a sua vez. O plano tem dois passos: contar as respostas e achar o total. [engaging, energetic, conversational voice] No Laboratório, a turma já respondeu. Leia o sabor lá em cima e toque no mesmo nome. Viu a barra crescer? [curious] Agora registre um voto de cada vez. No fim, some as quatro barras. Quantas pessoas responderam? [short pause]",
           "naTela": [
             [
               "O Dedé vai mostrar a pesquisa no mural do corredor.",
@@ -6749,8 +6753,12 @@
               "fusão para o palco do jogo da aula 45; o cartão do plano aparece à direita com duas linhas, acesas uma de cada vez: “Contar as respostas”, “Achar o total”"
             ],
             [
-              "Qual é o total de cada sabor?",
-              "pausa de 3 s: visual do jogo: as respostas espalhadas num quadro, com morango, uva, coco e manga embaixo, e nenhum bloco nas colunas"
+              "No Laboratório, a turma já respondeu.",
+              "mostre uma resposta de treino no alto do Laboratório. Desça até o sabor correspondente e toque uma vez. Espere a barra crescer e a resposta seguinte aparecer"
+            ],
+            [
+              "Quantas pessoas responderam?",
+              "pausa de 3 s: corte para o início da pesquisa da atividade, com a primeira resposta no alto e as colunas de morango, uva, coco e manga zeradas. Nenhum sabor marcado"
             ]
           ]
         },

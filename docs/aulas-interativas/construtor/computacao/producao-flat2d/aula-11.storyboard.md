@@ -1,6 +1,6 @@
 # Aula 11 · Dados e autoria
 
-Objetivo observável: Minimizar a coleta, decidir como guardar e compartilhar dados e respeitar as condições de uso de uma obra. · BNCC: EF04CO07 · EF05CO09 · Faça você: Montar a ficha de contagem segura e decidir o que vai ao mural; depois, escolher um som autorizado e o crédito certo.
+Objetivo observável: Minimizar a coleta, decidir como guardar e compartilhar dados e respeitar as condições de uso de uma obra. · BNCC: EF04CO07 · EF05CO09 · Faça você: Em Mensagens, anexe só o total de aves. Escreva um recado para a equipe e envie. Os nomes ficam guardados. Depois, escolha um som para a apresentação e dê o crédito certo.
 
 Fala, Na tela, Faça você e pistas: [roteiro da aula](../roteiros/aula-11.md). Voz da professora: [aulas-construtor.elevenlabs.txt](../vozes/aulas-construtor.elevenlabs.txt). Acervo e poses: [README](README.md).
 
@@ -22,13 +22,13 @@ Duração estimada: 64 s (pela fala) · Elenco: Helena, Dedé criança · Cenár
 
 **Voz do Dedé:** “Fiz uma ficha bem completa para a votação!” A Helena grava o clipe inteiro, com esta frase; na montagem, a voz dele entra no lugar.
 
-**Termina em:** o primeiro pedido do Faça você em foco, sem resposta marcada.
+**Termina em:** Helena apresenta as barras de votos no mural. As fichas com nomes continuam na pasta fechada.
 
 **Acervo usado:** `helena`, `dede-crianca`; cenário `sala-da-estacao`; objetos `mesa-da-sala`, `pilha-de-fichas`, `cartaz-da-festa`, `ficha-do-sorvete`, `pergunta-para-que`, `pasta-com-cadeado`, `mural-vazio`.
 
 ## Clipe computacao-construtor-a11-p02 · Pode usar?
 
-Duração estimada: 65 s (pela fala) · Elenco: Helena, Debinha criança, Zappy · Cenário: `sala-da-estacao`
+Duração estimada: 64 s (pela fala) · Elenco: Helena, Debinha criança, Zappy · Cenário: `sala-da-estacao`
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -41,10 +41,11 @@ Duração estimada: 65 s (pela fala) · Elenco: Helena, Debinha criança, Zappy 
 | 7 | “qual das três imagens a Debinha não deve usar? Aponte.” | comparação | As três imagens lado a lado, paradas. **Pausa de 3 s.** | Helena `escuta`, boca em repouso | tudo | avaliar a permissão |
 | 8 | “A foto sem dono conhecido,” | detalhe | A primeira imagem fica cinza e sai do cartaz; as outras duas continuam. | Helena `apresentar` | outras imagens | confirmar o aquecimento |
 | 9 | “o que precisa aparecer embaixo da imagem no cartaz?” | detalhe | A foto do tio no cartaz, com uma faixa vazia embaixo, pulsando. **Pausa de 4 s.** | Helena `escuta`, boca em repouso | tudo | crédito |
-| 10 | “Agora é a sua vez:” | médio e detalhe da tela | Helena apresenta o painel. Abra Mensagens, aproxime o campo do recado e o seletor de anexo. Mostre onde conferir o nome do arquivo. Passe à escolha dos sons. | Helena `apresentar` | aplicativo | passar a vez |
+| 10 | “Agora é a sua vez:” | conjunto | Helena apresenta a primeira tarefa. Em Mensagens, aproxime o seletor de anexo e o campo do recado. Mostre onde conferir o nome do arquivo antes de enviar. | Helena `apresentar` | painel | situar a primeira tarefa |
+| 11 | “Depois, escolha um som e dê o crédito.” | detalhe | Enquadre as opções de som e a área do crédito. Volte ao primeiro pedido sem entregar a solução. | Helena `apresentar` | painel | passar a vez |
 
 **Voz do Zappy:** “Se está na internet, pode usar, né?” A Helena grava o clipe inteiro, com esta frase; na montagem, a voz dele entra no lugar.
 
-**Termina em:** o primeiro pedido do Faça você em foco, sem resposta marcada.
+**Termina em:** o primeiro pedido do Faça você em destaque, sem resposta marcada.
 
-**Acervo usado:** `helena`, `debinha-crianca`, `zappy`; cenário `sala-da-estacao`; objetos `computador-da-estacao`, `foto-sem-dono`, `foto-do-tio`, `bilhete-de-autorizacao`, `desenho-da-debinha`, `silhuetas-dos-autores`, `tres-imagens`, `faixa-de-credito`, `icones-de-som`.
+**Acervo usado:** `helena`, `debinha-crianca`, `zappy`; cenário `sala-da-estacao`; objetos `computador-da-estacao`, `foto-sem-dono`, `foto-do-tio`, `bilhete-de-autorizacao`, `desenho-da-debinha`, `silhuetas-dos-autores`, `tres-imagens`, `faixa-de-credito`, `icones-de-som`, `computador-da-missao`.

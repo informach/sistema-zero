@@ -1,13 +1,17 @@
 ---
-import EmbaixadorLayout from '../components/referrals/EmbaixadorLayout.astro'
-import { commercialEnabled } from '../server/commercial'
-import { getEnv } from '../lib/env'
 import { FAMILY_REFERRAL_BONUS } from '@sistemazero/core/referrals'
+import EmbaixadorLayout from '../components/referrals/EmbaixadorLayout.astro'
+import { getEnv } from '../lib/env'
+import { commercialEnabled } from '../server/commercial'
 export const prerender = false
 if (!commercialEnabled()) return Astro.redirect('/kids/embaixadores', 302)
 const conta = new URL('/conta#indicacoes', getEnv().COMMUNITY_URL).href
 const valor = (cents: number) =>
-  (cents / 100).toLocaleString('pt-BR', { style: 'currency', currency: 'BRL', minimumFractionDigits: 0 })
+  (cents / 100).toLocaleString('pt-BR', {
+    style: 'currency',
+    currency: 'BRL',
+    minimumFractionDigits: 0,
+  })
 const passos = [
   [
     'Escolha um curso',

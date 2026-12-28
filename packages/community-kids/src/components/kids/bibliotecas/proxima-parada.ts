@@ -62,35 +62,47 @@ export type ProximaParada =
   /** A parada seguinte ainda não abre (o baú): o caminho passa pelo mapa. */
   | 'mapa'
 
-/** A parada depois desta no caminho do mapa. As missões do computador vêm depois dos jogos. */
+/** O Baú da Faísca, que é sempre a última parada do mapa. */
+const bauDe = (paradas: readonly FaiscaParada[]) =>
+  paradas.find(
+    ({ desafio, level, perfil }) => desafio && perfil === 'faisca' && level.startsWith('financas-'),
+  )
+
+/**
+ * A parada depois desta no caminho do mapa. As missões do computador vêm depois dos jogos, e o baú
+ * da Faísca vem depois delas.
+ */
 export function paradaDepois(
   paradas: readonly FaiscaParada[],
   cartoes: readonly Pick<ActivityAttemptCard, 'activityId' | 'state' | 'sharedSessionId'>[],
   { titulo, mecanica }: { titulo: string; mecanica: FaiscaGameMechanic },
   missoes: readonly FaiscaParada['item'][] = [],
 ): ProximaParada | null {
-  const missao = (i: number): ProximaParada | null => {
-    const item = missoes[i]
-    return item ? { nome: item.title, item } : null
-  }
-  if (nomeDoLaboratorio(titulo))
-    return missao(missoes.findIndex(({ title }) => title === titulo) + 1) ?? 'mapa'
-  const atual = faiscaParadaDoJogo(titulo, mecanica)
-  if (!atual || !paradas.length) return null
   const prontas = new Set(
     cartoes.filter((c) => !c.sharedSessionId && FEITA.has(c.state)).map((c) => c.activityId),
   )
   const feitas = paradas.filter(
     ({ title, item }) => title === titulo || item.done || prontas.has(item.activityId),
   ).length
-  const comBau = mecanica === 'planejamento' || mecanica === 'decisoes'
-  const proxima = paradas.find(({ number }) => number === atual.stop.number + 1)
-  if (!proxima) {
-    if (comBau) return feitas === paradas.length ? 'fim' : 'mapa'
-    return missao(0) ?? 'fim'
+  const bau = bauDe(paradas)
+  const abrir = (parada: FaiscaParada): ProximaParada =>
+    parada === bau && paradas.length > ANTES_DO_BAU && feitas < ANTES_DO_BAU
+      ? 'mapa'
+      : { nome: parada.title, item: parada.item }
+  const missao = (i: number): ProximaParada | null => {
+    const item = missoes[i]
+    return item ? { nome: item.title, item } : null
   }
-  if (comBau && proxima.desafio && feitas < ANTES_DO_BAU) return 'mapa'
-  return { nome: proxima.title, item: proxima.item }
+  if (nomeDoLaboratorio(titulo))
+    return (
+      missao(missoes.findIndex(({ title }) => title === titulo) + 1) ?? (bau ? abrir(bau) : 'mapa')
+    )
+  const atual = faiscaParadaDoJogo(titulo, mecanica)
+  if (!atual || !paradas.length) return null
+  const proxima = paradas.find(({ number }) => number === atual.stop.number + 1)
+  if (proxima && proxima !== bau) return abrir(proxima)
+  if (!proxima && bau) return feitas === paradas.length ? 'fim' : 'mapa'
+  return missao(0) ?? (proxima ? abrir(proxima) : 'fim')
 }
 
 /** `null` enquanto não vem; se não vier, o fim do jogo leva ao mapa. */

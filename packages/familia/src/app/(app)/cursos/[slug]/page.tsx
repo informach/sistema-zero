@@ -59,7 +59,12 @@ export default async function CoursePage({ params }: { params: Promise<{ slug: s
   return (
     <CursoView
       data={read.data}
-      entrada={process.env.RAILWAY_ENVIRONMENT_NAME === 'staging' ? entradaCurso(slug) : null}
+      entrada={
+        process.env.RAILWAY_ENVIRONMENT_NAME === 'staging' ||
+        process.env.RAILWAY_ENVIRONMENT_NAME === 'production'
+          ? entradaCurso(slug)
+          : null
+      }
       pratica={
         bibliotecas && viewer ? (
           <PraticaFinanceira key={viewer} viewer={viewer} bibliotecas={bibliotecas} />

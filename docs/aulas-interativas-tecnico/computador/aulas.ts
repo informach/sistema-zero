@@ -68,7 +68,10 @@ export function aulasDoConstrutor(
       const bloco = doc.blocks.find((b) => b.key === 'faca-voce')
       if (!bloco) throw Error(`${caminho}: sem o Faça você.`)
       const nome = caminho.slice(caminho.lastIndexOf('/') + 1)
-      const videos = doc.blocks.filter((b) => b.plannedVideo !== undefined)
+      // A ponte fica no fim da explicação. O vídeo de revisão vem depois da prática.
+      const ponte = doc.blocks
+        .slice(0, doc.blocks.indexOf(bloco))
+        .findLast((b) => b.plannedVideo !== undefined)
       let mudou = false
       guia.push(`### ${n} · ${doc.title}`, '')
       bloco.content.activity.momentos.forEach((m, i) => {
@@ -86,13 +89,12 @@ export function aulasDoConstrutor(
           ...(missao.passos ?? []).map(([titulo, , fala]) => `  - ${titulo}: ${fala}`),
           `  - Aguarde o resultado antes do corte. ${t.solution.explanation}`,
         )
-        const video = videos[Math.min(i, videos.length - 1)]
-        if (!video) throw Error(`${caminho}: sem vídeo planejado para a missão.`)
-        video.plannedVideo += `\n\nDemonstração dentro da plataforma. ${t.prompt} ${t.config.help} Mostre o resultado antes de mudar a cena. Reserve a tentativa da criança para o Faça você.`
+        if (!ponte) throw Error(`${caminho}: sem vídeo planejado para a missão.`)
+        ponte.plannedVideo += `\n\nDemonstração dentro da plataforma. ${t.prompt} ${t.config.help} Mostre o resultado antes de mudar a cena. Reserve a tentativa da criança para o Faça você.`
       })
       if (mudou) {
         bloco.content.instructions =
-          'Siga os passos no alto do computador. Use a dica se precisar e confira no fim.'
+          'Faça uma tarefa de cada vez. No computador, siga os passos no alto. Use a dica se precisar.'
         salvar(resolve(saida, 'cursos', curso.id, nome), doc)
       }
       if (destino) salvar(resolve(destino, 'cursos', curso.id, nome), doc)

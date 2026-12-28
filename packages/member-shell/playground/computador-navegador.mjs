@@ -9,7 +9,7 @@ const aqui = dirname(fileURLToPath(import.meta.url))
 const { chromium } = createRequire(join(aqui, '../../community-kids/package.json'))(
   '@playwright/test',
 )
-const raiz = resolve(aqui, '../.cache/computador')
+const PASTA = resolve(aqui, '../.cache/computador')
 const TIPOS = {
   '.html': 'text/html',
   '.js': 'text/javascript',
@@ -17,7 +17,7 @@ const TIPOS = {
   '.webp': 'image/webp',
 }
 
-export async function abrir() {
+export async function abrir(raiz = PASTA) {
   const servidor = createServer((q, r) => {
     const nome = normalize(new URL(q.url, 'http://x').pathname).replace(/^[\\/]+/, '')
     // As figuras do Zappy vêm do Kids.

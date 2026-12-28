@@ -136,8 +136,8 @@ export function AmbassadorSection({ initial }: { initial: AmbassadorEnrollmentVi
         <>
           <p>
             Conhece uma família que poderia se beneficiar de um dos nossos cursos? Como embaixador,
-            você pode indicar uma formação para pais, responsáveis e cuidadores, mesmo que os filhos
-            ainda não usem o Kids.
+            você pode indicar uma formação para responsáveis e cuidadores, mesmo que os filhos ainda
+            não usem o Kids.
           </p>
           {terms}
         </>
