@@ -12,6 +12,7 @@ import {
   PurchasedOfferComponentSchema,
 } from '../family-commerce'
 import { IdentityUuidSchema, TEAM_ADMIN_ROLES } from '../identity'
+import { REFERRAL_CODE_PATTERN } from '../referrals'
 import { addSaoPauloCalendarMonths } from '../time'
 import { FamilyRefundScopeSchema } from './family-refund-attribution'
 
@@ -876,6 +877,7 @@ export type FamilyAccountSubscribeQuoteView = z.infer<typeof FamilyAccountSubscr
  * A chave de idempotência é da tela: repetir com o mesmo corpo retoma o mesmo pedido.
  */
 export const FamilyAccountSubscribeOrderRequestSchema = z.strictObject({
+  indicacao: z.string().regex(REFERRAL_CODE_PATTERN).optional(),
   idempotencyKey: id,
   quoteId: id,
   checkoutContextId: id,

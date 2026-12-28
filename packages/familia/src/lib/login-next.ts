@@ -1,3 +1,5 @@
+import { sanitizeReferralCode } from '@sistemazero/core/referrals'
+
 /**
  * O retorno depois de entrar (ou de criar a conta): só a entrada das portas do funil
  * (`/conta/assinar`, com `plano` e `porta` conhecidos), remontada aqui. Qualquer outro destino,
@@ -84,6 +86,9 @@ export function safeLoginNext(raw: unknown): string | null {
   if (plano === 'mensal' || plano === 'anual') query.set('plano', plano)
   const porta = url.searchParams.get('porta')
   if (porta === 'pais' || porta === 'kids') query.set('porta', porta)
+  const codes = url.searchParams.getAll('indicacao')
+  const code = codes.length === 1 ? sanitizeReferralCode(codes[0]) : null
+  if (code) query.set('indicacao', code)
   const search = query.toString()
   return search ? `${SUBSCRIBE}?${search}` : SUBSCRIBE
 }
