@@ -40,7 +40,7 @@ export class CloudflareSfuMediaProvider {
   readonly controlLeaseMs = 15_000
   /** One reconcile per occurrence at a time in this process; later requests coalesce. */
   private readonly reconciling = new Map<string, { done: Promise<void>; next?: Promise<void> }>()
-  private readonly cleaningEmpty = new Set<string>()
+  private readonly retryingCleanup = new Set<string>()
   private readonly retryTimers = new Map<string, ReturnType<typeof setTimeout>>()
   private readonly holder = crypto.randomUUID()
 
@@ -87,7 +87,12 @@ export class CloudflareSfuMediaProvider {
           old.id !== connection.id &&
           old.status === 'retired'
         ) {
-          if (!this.retryEmptyCleanup(old)) await this.cleanup(old.id)
+          // Wait for a previous device that may still be sending. Once its
+          // supervised lease has expired, retry teardown without spending
+          // the new device's lease inspecting historical SFU sessions.
+          const expired = Date.parse(old.leaseEndsAt) <= this.now()
+          const maySend = old.resources.some((track) => track.state !== 'closed') || old.pending
+          if ((!expired && maySend) || !this.retryRetiredCleanup(old)) await this.cleanup(old.id)
         }
       }
       const response = await this.bounded(this.sfu.createSession(attemptId), async (late) => {
@@ -459,27 +464,20 @@ export class CloudflareSfuMediaProvider {
   }
 
   /**
-   * A previous pass already revoked this connection. An empty device may still
-   * need a provider inspection (including after a timeout). Keep that retry
-   * durable, but do not make the next participant wait for every old device.
-   * A new revocation, a track or a negotiation always takes the awaited path.
+   * The first revocation is awaited in retire(). Only retries of already
+   * retired connections run independently of the next user's heartbeat.
+   * A provider timeout keeps cleanupPending and never counts as a closure.
    */
-  private retryEmptyCleanup(connection: LiveMediaConnection): boolean {
-    if (
-      connection.status !== 'retired' ||
-      !connection.cleanupPending ||
-      connection.pending ||
-      connection.resources.length
-    )
-      return false
-    if (!this.cleaningEmpty.has(connection.id)) {
-      this.cleaningEmpty.add(connection.id)
+  private retryRetiredCleanup(connection: LiveMediaConnection): boolean {
+    if (connection.status !== 'retired' || !connection.cleanupPending) return false
+    if (!this.retryingCleanup.has(connection.id)) {
+      this.retryingCleanup.add(connection.id)
       void this.supervisor
         .retire(connection)
         .catch(() => undefined)
         .then(() => this.cleanup(connection.id))
         .catch(() => undefined)
-        .finally(() => this.cleaningEmpty.delete(connection.id))
+        .finally(() => this.retryingCleanup.delete(connection.id))
     }
     return true
   }
@@ -488,9 +486,11 @@ export class CloudflareSfuMediaProvider {
     const active: LiveMediaConnection[] = []
     const expired: string[] = []
     for (const connection of await this.registry.list(occurrenceId)) {
-      if (connection.status === 'closed' || this.retryEmptyCleanup(connection)) continue
+      if (connection.status === 'closed' || this.retryRetiredCleanup(connection)) continue
       if (
-        connection.status !== 'active' ||
+        // A second participant may arrive while createSession is still in flight.
+        // Check the same authorization and expiry without retiring a valid join.
+        connection.status === 'retired' ||
         Date.parse(connection.leaseEndsAt) <= this.now() ||
         Date.parse(connection.hardEndsAt) <= this.now()
       ) {

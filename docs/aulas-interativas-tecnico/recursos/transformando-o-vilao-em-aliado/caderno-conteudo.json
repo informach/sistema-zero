@@ -1,666 +1,448 @@
 [
   {
-    "id": "abertura",
-    "kicker": "Apostila de consulta",
-    "title": "Transformando o vilão em aliado",
-    "subtitle": "As ideias e os exemplos das sete aulas, para consultar quando quiser.",
+    "id": "limites",
+    "title": "O tempo e o que cabe nele",
+    "n": 1,
+    "icon": "relogio",
+    "lead": "O que precisa continuar cabendo na rotina? Conte também TV, tablet e videogame, mesmo quando o uso está dividido entre aparelhos.",
     "items": [
-      {
-        "kind": "map",
-        "title": "O caminho do minicurso",
-        "cards": [
-          {
-            "title": "Aula 1. O vilão que não dá para tirar",
-            "text": "A pergunta que muda tudo. Página {{pagina:a1}}.",
-            "pageId": "a1"
-          },
-          {
-            "title": "Aula 2. Assistir, jogar ou criar",
-            "text": "Os três usos, a função executiva e a proposta. Páginas {{pagina:a2}} a {{pagina:a2-criar}}.",
-            "pageId": "a2"
-          },
-          {
-            "title": "Aula 3. De onde veio essa ideia e por onde começar",
-            "text": "A nossa história e as portas de entrada. Páginas {{pagina:a3}} e {{pagina:a3-portas}}.",
-            "pageId": "a3"
-          },
-          {
-            "title": "Aula 4. Programar não é um bicho de sete cabeças",
-            "text": "Regras do dia a dia e o passo a passo. Páginas {{pagina:a4}} e {{pagina:a4-passo}}.",
-            "pageId": "a4"
-          },
-          {
-            "title": "Aula 5. Será que meu filho consegue?",
-            "text": "Foco, dificuldade, escola e futuro. Páginas {{pagina:a5}} e {{pagina:a5-escola}}.",
-            "pageId": "a5"
-          },
-          {
-            "title": "Aula 6. Como nasce um jogo",
-            "text": "O ciclo, uma regra e a conversa em casa. Páginas {{pagina:a6}} a {{pagina:a6-conversa}}.",
-            "pageId": "a6"
-          },
-          {
-            "title": "Aula 7. Um plano para criar juntos",
-            "text": "O ambiente, os controles do responsável e as ferramentas. Páginas {{pagina:a7}} a {{pagina:a7-ferramentas}}.",
-            "pageId": "a7"
-          }
-        ]
-      },
-      {
-        "kind": "note",
-        "text": "Esta apostila acompanha os vídeos e é opcional. Não há nada para preencher: use para relembrar uma ideia ou um exemplo quando precisar."
-      }
+      [
+        "relogio",
+        "Referências de tempo diário",
+        "A SBP orienta evitar passar de 30 a 60 minutos dos 3 aos 6 anos. Aos 6, usamos aqui a orientação de primeira infância. Dos 7 aos 10, o limite geral é de 1 a 2 horas. Dos 11 aos 17, de 2 a 3 horas. Você pode combinar menos."
+      ],
+      [
+        "casa",
+        "Antes de começar",
+        "Proteja as refeições, o sono, o movimento e a convivência. Deixe a última hora antes de dormir livre de telas. Combine um final que dê pra cumprir. “Depois dessa história, a gente guarda o tablet na sala e vai pro banho.”"
+      ],
+      [
+        "escudo",
+        "O que o relógio deixa escapar",
+        "Veja o conteúdo e os contatos. Se o uso estiver prejudicando sono, escola ou convivência de forma persistente, converse com o pediatra. Fontes de consulta no fim do caderno."
+      ]
     ],
-    "theme": "azul"
+    "fields": []
   },
   {
     "id": "a1",
-    "kicker": "Aula 1",
-    "title": "O vilão que não dá para tirar",
-    "subtitle": "As crianças já nasceram no mundo digital. A questão é o que fazer com isso.",
+    "title": "Uma tarde da nossa casa",
+    "n": 1,
+    "icon": "gato",
+    "lead": "Na dúvida, pense na última vez que seu filho pediu uma tela.",
     "items": [
-      {
-        "kind": "box",
-        "title": "A grande pergunta",
-        "text": "Não é mais \"como eu tiro a tela da vida do meu filho?\", e sim \"o que eu posso oferecer dentro dessa tela para desenvolver o meu filho?\".",
-        "tone": "amarelo",
-        "icon": "mensagem"
-      },
-      {
-        "kind": "compare",
-        "left": {
-          "title": "A tela que só entretém",
-          "text": "Tudo chega pronto.\nA criança fica no automático.\nBriga na hora de desligar.\nCada vez menos paciência para tentar de novo."
-        },
-        "right": {
-          "title": "A tela que faz pensar",
-          "text": "Raciocínio lógico.\nResolução de problemas.\nFoco e planejamento.\nAprender a lidar com o erro."
-        }
-      },
-      {
-        "kind": "box",
-        "title": "O mesmo tempo, outro uso",
-        "text": "Não é colocar mais tempo de tela. Se o seu filho usa meia hora por dia, a ideia é tornar essa meia hora produtiva: que ele construa algo, aumente o repertório e aprenda a lidar com a frustração.",
-        "tone": "verde",
-        "icon": "repetir"
-      },
-      {
-        "kind": "note",
-        "text": "Para guardar: o que você mais deseja para o futuro do seu filho? O curso volta a essa reflexão na Aula 5 e na Aula 7."
-      }
+      [
+        "coracao",
+        "De que ajuda ele precisa hoje?",
+        "Pela idade dele, preciso ficar junto ou já basta um combinado?"
+      ],
+      [
+        "escudo",
+        "O que vai aparecer?",
+        "Confira idade indicada, anúncios, compras e contatos."
+      ],
+      [
+        "fala",
+        "Como ele chegou?",
+        "“Quer me contar como foi?” Pode ser que ele só queira um abraço."
+      ],
+      [
+        "relogio",
+        "Vai sobrar tempo pro passeio?",
+        "Proteja o tempo de brincar, dormir e comer com calma."
+      ],
+      [
+        "casa",
+        "O que dá pra combinar?",
+        "“Vamos descer agora que tá claro? Na volta você me mostra o vídeo.” Lembre de voltar."
+      ]
     ],
-    "theme": "azul"
+    "fields": [
+      "O que aconteceu? Como eu costumo agir?",
+      "O que quero preservar? O que eu tentaria hoje?"
+    ]
   },
   {
     "id": "a2",
-    "kicker": "Aula 2 · Os três usos",
-    "title": "Assistir, jogar ou criar",
-    "subtitle": "A tecnologia é uma ferramenta. O resultado depende do uso.",
+    "title": "O pensamento aparece nos detalhes",
+    "n": 2,
+    "icon": "mochila",
+    "lead": "Dê tempo pra ele tentar. Se a primeira pista não ajudar, mude a pista. Se ainda faltar ajuda, mostre. Na próxima vez, veja o que ele já consegue fazer.",
     "items": [
-      {
-        "kind": "box",
-        "title": "Como o fogo",
-        "text": "O fogo aquece e prepara a comida para toda a família. Também queima, e pode destruir uma floresta inteira. Com as telas é igual: precisamos aprender a usar a ferramenta a nosso favor.",
-        "tone": "amarelo",
-        "icon": "brilho"
-      },
-      {
-        "kind": "pairs",
-        "pairs": [
-          [
-            "Assistir",
-            "A criança recebe cem por cento do conteúdo pronto. É o uso que menos desenvolve."
-          ],
-          [
-            "Jogar",
-            "Depende do jogo. Vários ajudam a desenvolver algumas coisas, mas as regras já vêm decididas."
-          ],
-          [
-            "Criar",
-            "A criança inventa as regras, monta tudo, erra e ajusta. É onde está a maior diferença."
-          ]
-        ]
-      },
-      {
-        "kind": "note",
-        "text": "Criar jogos não é o fim, é o meio: o caminho para treinar habilidades cognitivas que valem para a vida."
-      }
+      [
+        "meias",
+        "Memória de trabalho",
+        "Ela buscou a toalha e esqueceu os chinelos. “Eram duas coisas, lembra?” Se ela disser “não sei”, experimente outra pista. “Quando sai da água, o que você põe no pé?”"
+      ],
+      [
+        "fala",
+        "Controle inibitório",
+        "A criança ia falar e esperou a avó terminar. “Quero ouvir você também. Só um minutinho.” Depois, volte a dar a palavra a ela. Na corrida, esse freio ajuda a segurar a vontade de acelerar."
+      ],
+      [
+        "chuva",
+        "Flexibilidade cognitiva",
+        "Choveu, a piscina fechou. Depois da decepção, as toalhas viraram uma cabana. No jogo, mudar a hora de soltar o botão é outro exemplo de tentar uma saída diferente."
+      ],
+      [
+        "livro",
+        "Na tarefa de amanhã",
+        "Deixe a pergunta da pesquisa no caderno. Antes de lembrar de novo, espere. Se ele voltou ao enunciado sozinho, a pista já está ali."
+      ]
     ],
-    "theme": "roxo"
-  },
-  {
-    "id": "a2-funcoes",
-    "kicker": "Aula 2 · O conceito",
-    "title": "Função executiva",
-    "subtitle": "O conjunto de habilidades que usamos para dar conta de uma tarefa do começo ao fim.",
-    "items": [
-      {
-        "kind": "pairs",
-        "pairs": [
-          [
-            "Memória de trabalho",
-            "Guardar informações para usar em outro momento e adaptar ao contexto."
-          ],
-          [
-            "Planejamento e organização",
-            "Decidir o que fazer, em que ordem, e manter tudo arrumado até o final."
-          ],
-          ["Controle inibitório", "Conseguir segurar o impulso."],
-          ["Controle emocional", "Lidar com o que se sente quando algo não sai como o esperado."],
-          ["Flexibilidade cognitiva", "Mudar a estratégia quando o plano não funciona."]
-        ]
-      },
-      {
-        "kind": "compare",
-        "left": {
-          "title": "Lego com manual",
-          "text": "Olhar aqui e executar ali.\nAtenção e memória de curto prazo.\nMontou o foguete, acabou."
-        },
-        "right": {
-          "title": "Lego sem manual",
-          "text": "\"O que você fez na fazenda? Vamos criar.\"\nAs peças não encaixam, a casa não sai igual.\nÉ preciso adaptar: flexibilidade cognitiva."
-        }
-      },
-      {
-        "kind": "note",
-        "text": "Jogar alcança uma parte pequena das funções executivas. Criar a própria regra, o próprio cenário e o próprio jogo trabalha todas elas de forma mais profunda. Criar um jogo é o Lego sem manual."
-      }
-    ],
-    "theme": "roxo"
-  },
-  {
-    "id": "a2-criar",
-    "kicker": "Aula 2 · A proposta",
-    "title": "Criar em vez de só consumir",
-    "subtitle": "Colocar os filhos para criarem jogos, e não apenas assistirem ou jogarem.",
-    "items": [
-      {
-        "kind": "compare",
-        "left": {
-          "title": "Jogar um jogo pronto",
-          "text": "Já está tudo decidido.\nA criança segue o roteiro de quem criou.\nCom tutorial, memoriza e copia."
-        },
-        "right": {
-          "title": "Criar o próprio jogo",
-          "text": "Ela inventa as regras.\nPensa em hipóteses, planeja, tem foco.\nErra, e quer fazer dar certo porque o jogo é dela."
-        }
-      },
-      {
-        "kind": "box",
-        "title": "O interesse a favor",
-        "text": "Quando a atividade parte do interesse da criança ou do adolescente, do tema e do personagem dele, ele adere muito mais. E, aderindo, fica aberto e aprende mais. Vale até os 17 anos.",
-        "tone": "amarelo",
-        "icon": "brilho"
-      },
-      {
-        "kind": "box",
-        "title": "E a briga na hora de desligar?",
-        "text": "Uma criação tem início, meio e fim, como uma história. A criança chega a um final, sente orgulho do que construiu e sai saciada.",
-        "tone": "azul",
-        "icon": "certo"
-      },
-      {
-        "kind": "box",
-        "title": "Mais tempo de tela?",
-        "text": "O que os pais contam é uma substituição, e não um aumento: o mesmo tempo que a criança já usava, só que de forma produtiva e criativa.",
-        "tone": "verde",
-        "icon": "repetir"
-      },
-      {
-        "kind": "quote",
-        "text": "Parece que eu tenho tipo um superpoder.",
-        "author": "Uma das crianças, sobre criar o próprio jogo"
-      }
-    ],
-    "theme": "roxo"
+    "fields": [
+      "O que a criança tentou? O que eu fiz em seguida?",
+      "Qual decisão ainda ficou com ela?"
+    ]
   },
   {
     "id": "a3",
-    "kicker": "Aula 3 · A nossa história",
-    "title": "De onde veio essa ideia",
-    "subtitle": "Uma mãe e um pai da área de tecnologia, e um filho que não largava a tela.",
+    "title": "A mesma tela, perguntas diferentes",
+    "n": 3,
+    "icon": "busca",
+    "lead": "Pra escolher uma atividade, pense no que seu filho quer fazer e no que ele já consegue decidir. Compare as duas pistas. Na segunda, qual peça você escolheria?",
     "items": [
-      {
-        "kind": "box",
-        "title": "Dentro de casa",
-        "text": "O André sempre gostou muito de jogar. A tela era, muitas vezes, a forma de ele se regular e ficar calmo, e tirá-la era motivo de briga. A ideia foi unir as duas coisas: o gosto dele pelas telas e a nossa experiência com tecnologia, para ele deixar de ser só consumidor e passar a criar.",
-        "tone": "azul",
-        "icon": "pessoa"
-      },
-      {
-        "kind": "quote",
-        "text": "Eu já jogava um monte. Agora eu faço os meus jogos, e esse foi o primeiro.",
-        "author": "André"
-      },
-      {
-        "kind": "box",
-        "title": "Até onde isso pode levar",
-        "text": "Tempos depois, o André ensinou alunos de uma faculdade a criar jogos, numa turma de TI. O mesmo menino que tinha tantas dificuldades.",
-        "tone": "amarelo",
-        "icon": "medalha"
-      },
-      {
-        "kind": "note",
-        "text": "O que os pais costumam perceber depois que os filhos começam a criar: autonomia crescendo, mais criatividade e mais organização nas tarefas do dia a dia."
-      }
+      [
+        "filme",
+        "Assistindo, ele pode prever",
+        "Dedé grita “Freia!” antes de o carro sair da pista. O vídeo segue igual. Ele pode conferir o palpite."
+      ],
+      [
+        "jogar",
+        "Jogando, ele escolhe e vê o resultado",
+        "A marca ajuda a aprender os comandos. Sem a marca, ele precisa olhar onde o carro está e pra onde quer ir."
+      ],
+      [
+        "desenho",
+        "Criando, ele decide o que vai existir",
+        "Copiar a curva ajudou Debinha a aprender o traço. Inventar um túnel trouxe outra escolha. Onde a estrada vai aparecer de novo?"
+      ]
     ],
-    "theme": "verde"
-  },
-  {
-    "id": "a3-portas",
-    "kicker": "Aula 3 · Por onde começar",
-    "title": "Você reconhece o seu filho aqui?",
-    "subtitle": "Cada jeito de ser pode ser uma porta de entrada para a criação.",
-    "items": [
-      {
-        "kind": "pairs",
-        "pairs": [
-          [
-            "Ele sabe tudo sobre um assunto",
-            "Dinossauros, espaço: o tema favorito pode virar o tema do jogo."
-          ],
-          [
-            "Ele precisa saber o que vai acontecer",
-            "Na programação, a mesma regra dá sempre o mesmo resultado. É previsível."
-          ],
-          [
-            "Ele se frustra quando perde",
-            "Motivado por criar, ele fica mais disposto a errar e a tentar de novo."
-          ],
-          [
-            "Ele gosta de organizar tudo em sequência",
-            "A sequência é a base de todo jogo e de todo programa."
-          ],
-          ["Ele não larga a tela", "O tempo é o mesmo. O papel da tela é que muda."],
-          [
-            "Ele mostra mais do que fala",
-            "No jogo, ele coloca as ideias e o que sente de forma concreta."
-          ]
-        ]
-      },
-      {
-        "kind": "steps",
-        "title": "Para entrar no mundo dele, pergunte sobre o jogo",
-        "steps": [
-          "Como você fez isso?",
-          "O que foi mais difícil?",
-          "O que o seu personagem fez para consertar?"
-        ]
-      },
-      {
-        "kind": "note",
-        "text": "Quando o adulto entra no mundo da criança, ela abre portas para vir para o dele. A estratégia que serviu no jogo pode servir em outras situações."
-      }
-    ],
-    "theme": "verde"
+    "fields": [
+      "Eu vi meu filho...",
+      "O que ele decidiu? O que eu só imaginei?"
+    ]
   },
   {
     "id": "a4",
-    "kicker": "Aula 4 · Sem medo",
-    "title": "Programar não é um bicho de sete cabeças",
-    "subtitle": "A tela preta cheia de código ficou no passado. Hoje a criança arrasta blocos coloridos.",
+    "title": "Assistir junto, sem interrogatório",
+    "n": 4,
+    "icon": "aviao",
+    "lead": "Uma revisão de 17 estudos com crianças de até 6 anos encontrou uma pequena vantagem ao usar telas com um adulto. Um gesto, uma conversa ou um pouco de silêncio podem caber aqui.",
     "items": [
-      {
-        "kind": "rule",
-        "title": "Uma rotina de casa",
-        "when": "o despertador tocar",
-        "if": "for dia de escola",
-        "then": "trocar de roupa, tomar café e escovar os dentes"
-      },
-      {
-        "kind": "rule",
-        "title": "A mesma lógica, no jogo",
-        "when": "o personagem tocar na porta",
-        "if": "ele estiver com a chave",
-        "then": "ele pode entrar"
-      },
-      {
-        "kind": "box",
-        "title": "O que isso treina: sequenciação",
-        "text": "Planejar e seguir os passos numa ordem. Só entro no banheiro se abrir a porta. Só tomo banho se tirar a roupa antes. Só me visto depois de me enxugar.",
-        "tone": "azul",
-        "icon": "pegadas"
-      },
-      {
-        "kind": "note",
-        "text": "Muita criança diz \"eu fiz isso porque o personagem fez\". O que o personagem resolve no jogo vira repertório para resolver problemas no dia a dia."
-      }
+      [
+        "aviao2",
+        "Antes de assistir",
+        "Escolha um trecho adequado e um final. Guarde seu celular. “Qual era o vídeo que você queria me mostrar?”"
+      ],
+      [
+        "gato",
+        "E se ele nunca me chama?",
+        "“Ouvi você rindo lá da cozinha. Posso ver também?” Se ele quiser assistir sozinho, aceite. O horário de parar continua valendo."
+      ],
+      [
+        "aviao",
+        "Enquanto assistem",
+        "“É outro avião? Onde você tá olhando?” Se perguntou o nome e ouviu “sei lá”, volte ao que ele quis mostrar. “Também não sei o nome. Me mostra de novo?”"
+      ],
+      [
+        "coracao",
+        "Depois, até em outro dia",
+        "“Hoje reparei nos motores!” Se seu filho te mandou um vídeo por mensagem, responda com um detalhe que você notou."
+      ]
     ],
-    "theme": "ambar"
+    "fields": [
+      "Que detalhe eu quero lembrar?",
+      "Uma frase que eu diria com as minhas palavras"
+    ]
   },
   {
-    "id": "a4-passo",
-    "kicker": "Aula 4 · A definição",
-    "title": "Um passo a passo para chegar a um objetivo",
-    "subtitle": "Programar é dizer ao programa o que fazer, um passo de cada vez.",
+    "id": "propaganda",
+    "title": "Foi mostrado ou foi prometido?",
+    "n": 4,
+    "icon": "fone",
+    "lead": "Um vídeo diz que o fone é o melhor. Quem fala pode gostar dele e também receber dinheiro para divulgar. Dá pra investigar juntos.",
     "items": [
-      {
-        "kind": "grid"
-      },
-      {
-        "kind": "steps",
-        "title": "Levar a bolinha até a estrela",
-        "steps": [
-          "Observar: para onde a bolinha foi a cada instrução?",
-          "Mudar a instrução, se ela bateu num obstáculo.",
-          "Testar de novo."
-        ]
-      },
-      {
-        "kind": "box",
-        "title": "O que esse vai e volta treina",
-        "text": "Perceber o todo e, ao mesmo tempo, o ponto importante. É o que a criança faz ao entrar na sala de aula: olha o ambiente inteiro para achar o caminho e, na carteira, foca no caderno. E treina mudar a rota quando algo dá errado.",
-        "tone": "azul",
-        "icon": "olho"
-      },
-      {
-        "kind": "quote",
-        "text": "O horrível tornou legal.",
-        "author": "Um menino, depois de insistir numa atividade que parecia difícil"
-      }
+      [
+        "busca",
+        "Separe a promessa",
+        "“O melhor pra quê?” Se o que interessa é ouvir a voz num lugar barulhento, ouvir uma gravação feita numa sala quieta resolve a dúvida?"
+      ],
+      [
+        "filme",
+        "Procurem um teste",
+        "Confiram se há anúncio, cupom ou parceria. Procurem outra fonte, de preferência independente, que compare em condições parecidas. Pesquisa escolar também pede esse cuidado."
+      ],
+      [
+        "escudo",
+        "Escolham o que fazer",
+        "Se não encontrarem evidência suficiente, vale dizer “ainda não sei”. Não é preciso clicar, mandar dados ou comprar. Com os menores, o adulto escolhe e verifica."
+      ]
     ],
-    "theme": "ambar"
+    "fields": [
+      "O que a pessoa disse? O que mostrou de verdade?",
+      "O que faltou conferir e com quem?"
+    ]
   },
   {
     "id": "a5",
-    "kicker": "Aula 5 · As dúvidas",
-    "title": "Será que meu filho consegue?",
-    "subtitle": "As duas perguntas que os pais mais fazem.",
+    "title": "Uma rodada do lado dele",
+    "n": 5,
+    "icon": "jogar",
+    "lead": "Ele já chegou chateado ou se irritou depois de perder? A resposta muda o jeito de participar.",
     "items": [
-      {
-        "kind": "pairs",
-        "pairs": [
-          [
-            "Será que ele vai ter foco?",
-            "Foco na tela ele já tem. A criação usa o interesse dele a nosso favor: já que vai focar, que foque aprendendo."
-          ],
-          [
-            "Será que não vai ser difícil?",
-            "Toda atividade nova tem uma resistência no início, e ela passa rápido. O incentivo dos pais ajuda a quebrar essa barreira."
-          ]
-        ]
-      },
-      {
-        "kind": "steps",
-        "title": "O apoio diminui aos poucos",
-        "steps": [
-          "No começo, fazer por ele, para ele ver que é legal.",
-          "Depois, fazer junto.",
-          "Até ele dizer: \"Não fala, deixa eu pensar.\""
-        ]
-      },
-      {
-        "kind": "quote",
-        "text": "Quando eu consegui, eu fiquei feliz.",
-        "author": "Uma menina, dez minutos depois de achar que estava difícil"
-      },
-      {
-        "kind": "note",
-        "text": "Quanto mais estratégias a criança conhece, mais hipóteses ela tem para testar. É assim que se forma o repertório que um adulto usa para resolver problemas."
-      }
+      [
+        "coracao",
+        "Antes mesmo de ligar",
+        "“Nem me escolheram pro time.” “Poxa, filho. Quer conversar ou quer que eu só sente aqui?” Ele pode precisar de companhia antes de decidir se vai jogar."
+      ],
+      [
+        "relogio",
+        "Antes da partida",
+        "“Que horas costuma acabar? Dá pra parar no meio?” Confira classificação, contatos e compras. Se não couber, ofereça uma partida curta ou combinem outro horário."
+      ],
+      [
+        "volta",
+        "Durante",
+        "Ele saiu da pista nas duas vezes. “Dessa vez você soltou antes da placa. Olha até onde foi!” Se ele estiver irritado, ofereça uma pausa. Pode parar sem ganhar."
+      ],
+      [
+        "fala",
+        "Depois",
+        "“Como vocês se dividiram pra conseguir?” Se ele pedir ajuda, pergunte se prefere uma pista ou um exemplo. Se quer só companhia, deixe o controle com ele."
+      ]
     ],
-    "theme": "vermelho"
+    "fields": [
+      "O que ele decidiu e o que aconteceu?",
+      "Qual seria um bom momento pra participar?"
+    ]
   },
   {
-    "id": "a5-escola",
-    "kicker": "Aula 5 · Escola e futuro",
-    "title": "Quando aprender faz sentido",
-    "subtitle": "Com um objetivo do interesse da criança, o conteúdo da escola ganha função.",
+    "id": "seguranca",
+    "title": "Antes de liberar um jogo",
+    "n": 5,
+    "icon": "escudo",
+    "lead": "Use esta página também para aplicativos, vídeos e criação digital. Segurança é uma tarefa do adulto.",
     "items": [
-      {
-        "kind": "compare",
-        "left": {
-          "title": "A conta solta",
-          "text": "2 + 5 = ?\nFazer muitas contas para decorar."
-        },
-        "right": {
-          "title": "A conta com função",
-          "text": "Estou na casinha 2.\nQuantos passos faltam para o personagem chegar à estrela?"
-        }
-      },
-      {
-        "kind": "pairs",
-        "pairs": [
-          ["Matemática", "Contar, somar, medir distâncias e pontos."],
-          ["Português", "Escrever diálogos e criar escolhas."],
-          ["Ciências", "Movimento e gravidade."],
-          ["Artes", "Criar personagens, cenários e o próprio mundo."],
-          ["Planejamento", "Organizar o começo, o desafio e o final, com coerência."]
-        ]
-      },
-      {
-        "kind": "box",
-        "title": "Que ele seja feliz",
-        "text": "A felicidade que desejamos para os filhos passa pela autonomia. E a vida adulta pede memória de trabalho, controle emocional, controle inibitório e capacidade de lidar com a frustração e com as tarefas chatas. São habilidades que eles podem treinar desde agora.",
-        "tone": "amarelo",
-        "icon": "medalha"
-      }
+      [
+        "busca",
+        "Conteúdo e contatos",
+        "Confira a classificação indicativa e seus motivos. Veja uma partida. Restrinja mensagens, voz e convites de desconhecidos. Confira quem participa, com atenção especial a salas abertas."
+      ],
+      [
+        "moedas",
+        "Compras e permanência",
+        "Exija aprovação para gastos. Observe sorteios pagos, contagens regressivas e recompensas por ficar mais tempo. Se o limite não cabe nessa modalidade, ofereça outra opção."
+      ],
+      [
+        "fala",
+        "“Ainda bem que você me contou.”",
+        "Se pedirem contato privado, foto ou segredo, interrompa a conversa. Não clique, não pague e não envie dados. Registre identificação, endereço da página e horário sem copiar nem reenviar imagens íntimas. Denuncie e bloqueie. Acolha mesmo se já houve resposta."
+      ],
+      [
+        "escudo",
+        "Se precisar de ajuda no Brasil",
+        "Em risco imediato, ligue 190. Suspeita de violação de direitos pode ser comunicada pelo Disque 100 ou ao Conselho Tutelar. Em ameaça, chantagem ou exploração, procure a Polícia Civil. A denúncia no aplicativo não substitui ajuda."
+      ]
     ],
-    "theme": "vermelho"
+    "fields": []
   },
   {
     "id": "a6",
-    "kicker": "Aula 6 · O ciclo",
-    "title": "Como nasce um jogo",
-    "subtitle": "Seis passos, do pensamento solto ao jogo que os outros jogam.",
+    "title": "Do interesse à primeira ideia",
+    "n": 6,
+    "icon": "desenho",
+    "lead": "Ele já desenhou no papel e quer testar outra cor? Fotografe só o desenho e pinte a cópia. Se preferir o papel, pode seguir por ali. A ideia continua sendo dele.",
     "items": [
-      {
-        "kind": "cycle",
-        "steps": [
-          ["Imaginar", "Personagens, mundo e objetivo do jogo."],
-          ["Planejar", "Organizar as ideias com começo, meio e fim."],
-          ["Programar", "Montar as regras com blocos coloridos."],
-          ["Testar", "Ver se funcionou."],
-          ["Melhorar", "Ajustar o que ficou para mais ou para menos."],
-          ["Compartilhar", "Mostrar aos outros o que criou."]
-        ]
-      },
-      {
-        "kind": "pairs",
-        "pairs": [
-          [
-            "Na redação",
-            "Imaginar a situação, planejar personagens e contexto, escrever com início, meio e fim."
-          ],
-          ["No trabalho", "Montar um plano, testar, enxugar e adaptar a cada pessoa."],
-          [
-            "Entre as crianças",
-            "Quem vê o jogo do outro quer fazer algo a mais ou diferente: amplia o repertório."
-          ]
-        ]
-      },
-      {
-        "kind": "box",
-        "title": "Pensar, e não receber tudo pronto",
-        "text": "Quem responde tudo com uma ferramenta de inteligência artificial, sem conhecimento nem crítica, não sabe avaliar se a resposta é verdadeira. As crianças precisam ser colocadas para pensar.",
-        "tone": "amarelo",
-        "icon": "info"
-      }
+      [
+        "desenho",
+        "Se gosta de desenhar",
+        "Quer ajuda com a asa? Segure o papel ou mostre numa cópia. A criança decide como vai ficar o desenho dela."
+      ],
+      [
+        "modelo",
+        "Se gosta de montar",
+        "O boneco cabe na caverna? Vocês podem usar caixas ou girar um modelo digital para ver a entrada de frente e de lado."
+      ],
+      [
+        "filme",
+        "Se gosta de contar",
+        "Escolha um objeto e explique como ele funciona a alguém de casa. Se quiser, grave só o objeto e a voz. Guardem a gravação em família."
+      ],
+      [
+        "mapa",
+        "O teste de quem recebe o mapa",
+        "Na prática do mapa, passe a tela sem dizer qual é o portão. Se a pessoa escolher o outro, ouça o motivo antes de mover a seta. Dá pra testar sem convidado também."
+      ]
     ],
-    "theme": "azul"
+    "fields": [
+      "O que meu filho faz quando gosta muito de um assunto?",
+      "Que escolha quero oferecer a ele?"
+    ]
   },
   {
-    "id": "a6-regra",
-    "kicker": "Aula 6 · A demonstração",
-    "title": "Uma regra de cada vez",
-    "subtitle": "Nada vem pronto: cada comportamento do jogo é uma regra que a criança pensou.",
+    "id": "truque",
+    "title": "O sumiço do gato",
+    "n": 6,
+    "icon": "gato",
+    "lead": "Um objeto, uma almofada e uma câmera parada. Se preferirem, façam dois desenhos no mesmo papel dobrado.",
     "items": [
-      {
-        "kind": "pairs",
-        "pairs": [
-          ["Sem regra", "Clicar no esconderijo não faz nada."],
-          [
-            "Com a primeira regra",
-            "Ao clicar, o esconderijo some e mostra quem estava atrás. O contador continua parado."
-          ],
-          ["Com a segunda regra", "Ao clicar, o esconderijo some e o contador soma um."]
-        ]
-      },
-      {
-        "kind": "drawing",
-        "name": "cade-regra",
-        "title": "As duas regras, em blocos"
-      },
-      {
-        "kind": "box",
-        "title": "Fui eu que causei isso",
-        "text": "Ao decidir o que acontece quando clica, a criança aprende causa e consequência: a consequência só existiu por causa da ação dela. Vale para a vida. Quanto mais estudo, mais nota. Quanto mais treino, melhor eu fico.",
-        "tone": "verde",
-        "icon": "certo"
-      }
+      [
+        "gato",
+        "1. Com o brinquedo",
+        "Apoiem o celular. Confiram o enquadramento. Deixem pessoas, uniforme, reflexos e dados fora da cena. Escolham quem dá o sinal e quem tira o brinquedo."
+      ],
+      [
+        "filme",
+        "2. Guardem a posição",
+        "Façam a primeira foto. Depois do sinal, tirem o gato sem mover a câmera nem a almofada. Quando a mão sair, façam a segunda foto. Em vídeo, pausem e retomem."
+      ],
+      [
+        "busca",
+        "3. Comparem",
+        "Alternem as fotos. Se a almofada pulou, o que se mexeu? Mudem só isso na próxima tentativa. Vocês podem ver juntos e apagar os registros."
+      ]
     ],
-    "theme": "azul"
+    "fields": [
+      "Qual foi a ordem que ele escolheu?",
+      "O que percebeu depois que viu o resultado?"
+    ]
   },
   {
-    "id": "a6-conversa",
-    "kicker": "Aula 6 · Em família",
-    "title": "O assunto que abre a conversa",
-    "subtitle": "O jogo vira um assunto em comum entre pais e filhos.",
+    "id": "escola",
+    "title": "A mesma ajuda na escola",
+    "n": 6,
+    "icon": "livro",
+    "lead": "Qual é a tarefa? Onde a tela pode ajudar? Quando já dá pra guardar? Vale usar um livro, o aparelho de um adulto ou só o caderno. Deixe a criança explicar com as próprias palavras.",
     "items": [
-      {
-        "kind": "box",
-        "title": "Na mesa de casa",
-        "text": "Chegar em casa e perguntar o que ele fez, o que aprendeu, em que você pode ajudar. Para uma criança que fala pouco, é um assunto sobre o qual ela consegue e quer conversar.",
-        "tone": "amarelo",
-        "icon": "mensagem"
-      },
-      {
-        "kind": "pairs",
-        "pairs": [
-          ["Troca de turno", "Ora ele fala do jogo, ora escuta o que o outro tem para contar."],
-          [
-            "Leitura de ambiente",
-            "Perceber, pelos sinais do outro, se ele ainda está interessado e a hora de parar."
-          ],
-          [
-            "De hiperfoco a ponto de interesse",
-            "Com o tempo, o jogo deixa de ser o único assunto e a criança participa bem de outras conversas."
-          ]
-        ]
-      },
-      {
-        "kind": "note",
-        "text": "Na nossa casa, o assunto dos jogos foi o pontapé inicial. Hoje conversamos com o André sobre qualquer assunto."
-      }
+      [
+        "moedas",
+        "Matemática",
+        "Um personagem tem cem moedas para comprar quatro itens iguais sem sobrar nada. “Quantas vão em cada grupo?” Desenhe quatro montes e deixe a criança distribuir. Confiram se quatro grupos de 25 completam 100."
+      ],
+      [
+        "fala",
+        "Português",
+        "“Quatro por 25” dá a impressão de que o pacote inteiro custa 25. Leia em voz alta o que entendeu. Se a intenção era dizer “25 cada”, dê a vez de revisar a placa a quem escreveu."
+      ],
+      [
+        "busca",
+        "Ciências e pesquisa",
+        "Deixe “Onde vive o tubarão?” à vista. Guardem a dúvida sobre os dentes pra depois. Comparem o vídeo com uma página de museu. Fechem a tela e deixem a criança escrever a frase."
+      ],
+      [
+        "mapa",
+        "História, geografia e arte",
+        "Como era a rua antes? Peçam uma lembrança a alguém da família. Desenhem um mapa de memória, sem endereços reais, e escolham símbolos que outra pessoa entenda."
+      ]
     ],
-    "theme": "azul"
+    "fields": []
   },
   {
     "id": "a7",
-    "kicker": "Aula 7 · O ambiente",
-    "title": "Um lugar seguro para criar",
-    "subtitle": "Nome completo privado, apelido público e escolhas do responsável.",
+    "title": "O esconderijo do filhote",
+    "n": 7,
+    "icon": "dino",
+    "lead": "A ideia é descobrir onde está o filhote sem chutar. Desenhe ou recorte os quatro lugares. Um de vocês inventa as pistas. O outro tenta descobrir.",
     "items": [
-      {
-        "kind": "pairs",
-        "pairs": [
-          [
-            "A sua conta",
-            "A conta de responsável você já tem. Em Família, você cria o perfil do seu filho ou usa o perfil que ele já tem."
-          ],
-          [
-            "Nome completo e apelido público",
-            "O nome completo fica no cadastro privado da família e serve para o certificado da criança. Na plataforma e nas criações compartilhadas aparece o apelido público escolhido pelo responsável."
-          ],
-          [
-            "Perfil privado",
-            "A página com apelido, avatar e conquistas é privada por padrão. Só fica visível dentro da plataforma se você autorizar."
-          ],
-          [
-            "Criações no Mural",
-            "A criança pode publicar suas criações e compartilhar o link de jogar, inclusive fora da plataforma. A identificação é pelo apelido. A opção de perfil público não pede aprovação de cada publicação."
-          ],
-          [
-            "Falar em vez de escrever",
-            "A criança só pode falar em vez de escrever se você autorizar. A fala vira texto, e a plataforma não guarda a gravação."
-          ],
-          [
-            "Aparelho e tempo",
-            "Você autoriza o aparelho e escolhe por quanto tempo o acesso vale. A criança entra com um código, e você pode encerrar quando quiser."
-          ]
-        ]
-      },
-      {
-        "kind": "note",
-        "text": "Se o cadastro antigo tem um apelido no campo do nome, confirme o nome completo e o apelido em Família antes dos próximos certificados. Combine com a criança para deixar informações pessoais fora de títulos, textos e criações."
-      }
+      [
+        "dino",
+        "Quem inventa",
+        "Anote em segredo onde está o filhote e dê duas pistas. Antes de mostrar, imagine quantos lugares vão servir. Quem joga aponta todos os lugares possíveis. Até um acerto pode ser sorte."
+      ],
+      [
+        "agua",
+        "Confira uma pista por vez",
+        "Com água e na fileira de cima, duas cartas servem. Troque a segunda pista por árvore. Sobrou uma só. É justamente onde o filhote estava?"
+      ],
+      [
+        "fala",
+        "Antes de consertar a pista",
+        "“Me mostra por que você achou que serviam os dois.” Se a ideia era um jogo de sorte, duas respostas podem até ser divertidas. A regra depende do que a criança quis inventar."
+      ]
     ],
-    "theme": "ambar"
+    "fields": [
+      "O que o jogador entendeu? O que quero mudar?"
+    ]
   },
   {
-    "id": "a7-ferramentas",
-    "kicker": "Aula 7 · Criação e ajuda",
-    "title": "As ferramentas e o atendimento",
-    "subtitle": "O plano e a etapa da criança definem o que fica liberado.",
+    "id": "conversa",
+    "title": "Um detalhe pra amanhã",
+    "n": 8,
+    "icon": "fala",
+    "lead": "Se a conversa costuma começar com “já tá na hora de desligar”, experimente chegar antes. E se o filho preferir ficar na dele, deixe o convite de pé.",
     "items": [
-      {
-        "kind": "pairs",
-        "pairs": [
-          ["Pensa", "Planejar o jogo e organizar as ideias."],
-          ["Pinta", "Desenhar as artes e levar para o jogo."],
-          ["Molda", "Fazer personagens e objetos em 3D."],
-          ["Estúdio de Criação", "Montar o jogo com blocos."]
-        ]
-      },
-      {
-        "kind": "note",
-        "text": "Na área dos pais, no menu Ajuda, há o atendimento para dúvidas, sugestões e pedidos de novos temas de jogo."
-      },
-      {
-        "kind": "delivery",
-        "title": "Em família",
-        "text": "Inventem uma regra, testem duas versões e conversem sobre o que mudou."
-      }
+      [
+        "fala",
+        "Hoje",
+        "“Quando acabar, me mostra a fase que você falou ontem?” “Hoje não, pai. Tô com o pessoal.” Júlio aceita e mantém o horário combinado."
+      ],
+      [
+        "jogar",
+        "Outro dia",
+        "“Pai, o Léo finalmente passou daquela parte!” Júlio guarda o próprio celular. “Daquela que vocês ficaram tentando ontem? Como é que ele fez?”"
+      ],
+      [
+        "coracao",
+        "Também cabe uma resposta curta",
+        "Se ouvir “aqui, ó”, olhe pra onde ele apontou. Se for um adolescente, peça licença antes de entrar no assunto. Um convite recusado pode continuar aberto."
+      ]
     ],
-    "theme": "ambar"
+    "fields": [
+      "O que ele quis compartilhar?",
+      "Quando seria uma boa hora pra retomar?"
+    ]
   },
   {
-    "id": "certificado",
-    "kicker": "Ao concluir o curso",
-    "title": "Seu certificado",
-    "subtitle": "Um registro do caminho que você percorreu como responsável.",
+    "id": "plano",
+    "title": "Meu combinado da semana",
+    "n": 8,
+    "icon": "convite",
+    "lead": "Monte o cartão na prática da aula 8 ou anote aqui. “Depois do lanche, vou ver com ele o vídeo que separou. Quando acabar, a gente desce pra brincar.”",
     "items": [
-      {
-        "kind": "certificate-preview"
-      },
-      {
-        "kind": "note",
-        "text": "Este é o modelo do certificado. Ao concluir as aulas, emita o seu na Aula 7, com seu nome e a data de conclusão. Guardem o mapa que criaram para jogar outra vez."
-      }
+      [
+        "relogio",
+        "Escolha um limite possível",
+        "O que proteger? Onde dá pra parar? A atividade precisa caber no tempo que já existe."
+      ],
+      [
+        "coracao",
+        "O que fica com ele?",
+        "Se ele apontar a asa, acompanho o dedo. Se quiser mostrar a diferença, espero que ele explique. Se só quiser assistir, fico ao lado."
+      ],
+      [
+        "busca",
+        "Pra observar",
+        "Que detalhe ele mostrou? O que mudou na jogada? O que inventou? Escolha só uma pergunta pra pensar depois."
+      ]
     ],
-    "theme": "azul"
+    "fields": [
+      "Quando, onde e em que ponto vamos parar?",
+      "O que vou dizer ou fazer?",
+      "Qual escolha é do meu filho? E se ele não quiser?"
+    ]
   },
   {
-    "id": "referencias",
-    "kicker": "Para consultar depois",
-    "title": "Referências",
-    "subtitle": "Pesquisas de apoio à conversa, com escopos e resultados próprios.",
+    "id": "revisao",
+    "title": "O que aconteceu na nossa casa?",
+    "n": 8,
+    "icon": "coracao",
+    "lead": "Releia a cena da página 3 ou lembre o que pensou na primeira aula. O que mudou na sua maneira de participar?",
     "items": [
-      {
-        "kind": "refs",
-        "refs": [
-          [
-            "Scherer, Siddiq e Sánchez Viveros, 2019",
-            "Meta-análise sobre aprender programação e efeitos em outras habilidades, incluindo criatividade, raciocínio e habilidades matemáticas.",
-            "doi.org/10.1037/edu0000314"
-          ],
-          [
-            "Li e Oon, 2024",
-            "Revisão e meta-análise de pensamento computacional integrado a STEM. Os efeitos variam conforme características das intervenções e dos estudos.",
-            "doi.org/10.1186/s40594-024-00498-z"
-          ],
-          [
-            "Giannakoulas e Xinogalos, 2024",
-            "Revisão de jogos educativos que ensinam pensamento computacional no ensino primário; não é avaliação de resultados gerais da criação de jogos.",
-            "doi.org/10.1007/s40692-023-00300-z"
-          ]
-        ]
-      },
-      {
-        "kind": "note",
-        "text": "Existem inúmeros estudos sobre programação, criação de jogos e desenvolvimento de habilidades. Estes são três pontos de partida para quem quiser pesquisar. Não são estudos sobre este curso ou sobre a plataforma."
-      }
+      [
+        "fala",
+        "Guarde um fato",
+        "“Ele apontou o motor.” “Eu interrompi a partida.” “Deixamos o celular de lado e ele me contou do recreio.” Compare com o que você queria preservar."
+      ],
+      [
+        "convite",
+        "Ajuste a ajuda",
+        "Ele pediu uma dica? Mostre só uma parte. Já achou uma saída? Dê espaço. Se ele não quiser, aceite. Na prática da aula 8, escolha como foi e veja uma sugestão pra próxima vez."
+      ]
     ],
-    "theme": "azul"
+    "fields": [
+      "O que eu tentei? O que eu vi ou ouvi?",
+      "Em outra situação, o que manteria ou mudaria? Por quê?"
+    ]
   }
 ]

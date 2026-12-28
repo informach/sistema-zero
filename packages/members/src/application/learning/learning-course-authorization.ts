@@ -43,6 +43,7 @@ interface AuthorizedCourseBase {
   course: Course
   access: AccessView
   period: LearningCoursePeriod | null
+  familyCatalogEndsAt?: string
   accessReason?: CourseAccessReason
   window: { checkedAt: string; validUntil: string }
   readReceipt: LearningOwnReadReceipt | null
@@ -171,6 +172,7 @@ export class LearningCourseAuthorization {
       window = captureLearningStorageWindow(context, this.deps.clock)
     deadline = Math.min(deadline, window.deadline)
     assertCurrent()
+    let familyCatalogEndsAt: string | undefined
     let access: AccessView,
       period: LearningCoursePeriod | null,
       commerceAccessSource: CommerceAccessSource | null = null,
@@ -213,6 +215,9 @@ export class LearningCourseAuthorization {
           !legacy.entitlement.isActiveAt(new Date(assertCurrent()))
         )
           throw new AccessDeniedError()
+        familyCatalogEndsAt = legacy.familyProofUntil
+          ? state.expiresAt?.toISOString()
+          : legacy.familyCatalogEndsAt
         period = legacy.familyProofUntil
           ? null
           : state.expiresAt || state.snapshot.accessPolicy?.mode === 'lifetime'
@@ -352,6 +357,7 @@ export class LearningCourseAuthorization {
       course: liveLessonIds ? { ...course, sequentialLock: false } : course,
       access,
       period,
+      ...(familyCatalogEndsAt ? { familyCatalogEndsAt } : {}),
       commerceAccessSource,
       liveLessonIds,
       accessReason,

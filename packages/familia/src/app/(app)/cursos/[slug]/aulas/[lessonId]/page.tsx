@@ -139,7 +139,9 @@ export default async function LessonPage({
       anotacoes={anotacoes}
       parents={parents}
       entrada={
-        index === 0 && process.env.RAILWAY_ENVIRONMENT_NAME === 'staging'
+        index === 0 &&
+        (process.env.RAILWAY_ENVIRONMENT_NAME === 'staging' ||
+          process.env.RAILWAY_ENVIRONMENT_NAME === 'production')
           ? entradaCurso(course.slug)
           : null
       }

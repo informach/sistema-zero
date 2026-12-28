@@ -43,7 +43,11 @@ export default async function BoasVindasPage({
           lastName={session.lastName}
           identity={identity}
           returnTo={next}
-          curso={process.env.RAILWAY_ENVIRONMENT_NAME === 'staging' && !!cursoDeRetorno(next)}
+          curso={
+            (process.env.RAILWAY_ENVIRONMENT_NAME === 'staging' ||
+              process.env.RAILWAY_ENVIRONMENT_NAME === 'production') &&
+            !!cursoDeRetorno(next)
+          }
         />
       </main>
     </div>

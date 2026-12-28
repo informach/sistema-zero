@@ -65,7 +65,9 @@ export function makeSendWelcome(deps: WelcomeEmailDeps): (lead: Lead) => Promise
     if (lead.welcomeSentAt) return
     try {
       const intro =
-        process.env.RAILWAY_ENVIRONMENT_NAME === 'staging'
+        process.env.RAILWAY_ENVIRONMENT_NAME === 'staging' ||
+        (process.env.RAILWAY_ENVIRONMENT_NAME === 'production' &&
+          process.env.FAMILY_COMMERCE_ENABLED === 'true')
           ? courseIntroduction(parentsCourseOf(lead.funnel)?.slug)
           : undefined
       if (

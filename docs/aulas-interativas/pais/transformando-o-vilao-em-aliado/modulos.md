@@ -2,24 +2,42 @@
 
 **Título do curso:** Transformando o vilão em aliado
 
-**Para quem:** pais e responsáveis, na Área dos pais do Kids. Audiência `kids`, `learner = parents`, gravado e fora da Jornada.
+**Descrição curta:** Entenda os riscos e descubra como apoiar o pensamento do seu filho quando ele assiste, joga ou cria.
 
-**Descrição curta:** Como transformar as telas, o maior vilão dos pais, no maior aliado do desenvolvimento dos filhos.
+**Descrição longa:** O que proteger na rotina? Como reconhecer uma oportunidade de aprender? Em oito aulas, Helena mostra como conversar sobre um vídeo, acompanhar uma partida e apoiar ideias da criança. Experimente na hora e escolha o que funciona na sua família.
 
-**Descrição longa:** E se o tempo de tela do seu filho pudesse render mais do que você imagina? Em sete aulas, a Helena convida você a descobrir por onde começar.
+## Módulo 1 · As telas na nossa rotina
 
-## Módulo 1 · A tela como espaço de criação
+**Resumo:** Escolha limites, observe como seu filho pensa e experimente formas de participar. As práticas e a apostila acompanham o curso.
 
-**Resumo:** O ponto de partida é uma pergunta simples. Ela pode mudar a forma como você enxerga o tempo de tela do seu filho.
+### Aula 1. O que está ficando pra depois?
 
-- [O vilão que não dá para tirar](transformando-o-vilao-em-aliado-aula-1.md)
-- [Assistir, jogar ou criar](transformando-o-vilao-em-aliado-aula-2.md)
-- [De onde veio essa ideia e por onde começar](transformando-o-vilao-em-aliado-aula-3.md)
-- [Programar não é um bicho de sete cabeças](transformando-o-vilao-em-aliado-aula-4.md)
-- [Será que meu filho consegue?](transformando-o-vilao-em-aliado-aula-5.md)
-- [Como nasce um jogo](transformando-o-vilao-em-aliado-aula-6.md)
-- [Um plano para criar juntos](transformando-o-vilao-em-aliado-aula-7.md)
+Proteger uma parte da rotina e reconhecer uma decisão que a criança pôde tomar com a tela. [Abrir aula](transformando-o-vilao-em-aliado-aula-1.md)
 
-**Formato:** sete aulas e 23 partes com vídeo. Depoimentos de famílias inseridos na edição. Sem quiz nem tarefas. Apostila opcional de consulta.
+### Aula 2. O que é que ele precisa pensar?
 
-**Conclusão:** visualização dos vídeos e, na última parte, emissão do certificado como registro.
+Reconhecer memória de trabalho, controle inibitório e flexibilidade nas decisões do cotidiano, sem atribuir rótulos à criança. [Abrir aula](transformando-o-vilao-em-aliado-aula-2.md)
+
+### Aula 3. Assistir, jogar ou criar?
+
+Descobrir o que a criança decide, que ajuda recebe e como escolher uma atividade para o que ela quer fazer. [Abrir aula](transformando-o-vilao-em-aliado-aula-3.md)
+
+### Aula 4. Quando ele diz “vem ver esse vídeo”
+
+Acompanhar o que a criança viu, encontrar uma abertura mesmo sem convite e perceber quando é hora de escutar. [Abrir aula](transformando-o-vilao-em-aliado-aula-4.md)
+
+### Aula 5. Como acompanhar sem pegar o controle?
+
+Acompanhar uma tentativa, acolher a frustração e proteger o filho dentro e fora da partida. [Abrir aula](transformando-o-vilao-em-aliado-aula-5.md)
+
+### Aula 6. Uma ideia que é dele
+
+Partir do que a criança gosta de fazer. Oferecer uma criação simples e deixar que ela tome uma decisão de verdade. [Abrir aula](transformando-o-vilao-em-aliado-aula-6.md)
+
+### Aula 7. O que a criança descobre quando alguém joga?
+
+Experimentar uma regra, prever o resultado e revisar as pistas. O jogo cabe em quatro cartas. [Abrir aula](transformando-o-vilao-em-aliado-aula-7.md)
+
+### Aula 8. E na minha casa, por onde eu começo?
+
+Montar um plano possível, ajustar a ajuda à idade e voltar a uma cena real para decidir o que manter. [Abrir aula](transformando-o-vilao-em-aliado-aula-8.md)

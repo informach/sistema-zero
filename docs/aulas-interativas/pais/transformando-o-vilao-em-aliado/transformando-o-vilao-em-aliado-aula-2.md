@@ -1,16 +1,23 @@
-# Aula 2. Assistir, jogar ou criar
+# Aula 2. O que é que ele precisa pensar?
 
-**Objetivo:** Distinguir os três usos da tela e entender por que criar trabalha as funções executivas de forma mais profunda.
+Reconhecer memória de trabalho, controle inibitório e flexibilidade nas decisões do cotidiano, sem atribuir rótulos à criança.
 
-**Ideia central:** A tecnologia é uma ferramenta. Criar jogos é o meio, não o fim, para treinar habilidades cognitivas para a vida.
+[Percorrer as cenas](producao-flat2d/ensaio.html#2)
 
-| Parte | O que a explicação desenvolve |
-| --- | --- |
-| 1. Assistir, jogar ou criar | Comparar a tecnologia ao fogo e apresentar os três usos da tela: assistir, jogar e criar. |
-| 2. Função executiva e o exemplo do Lego | Explicar a função executiva e a diferença entre o Lego com manual e o Lego sem manual. |
-| 3. Criar em vez de só consumir | Apresentar a proposta de criar em vez de só consumir, usando o interesse da criança a favor. |
-| 4. Mais tempo de tela? | Responder ao receio de aumentar o tempo de tela com o relato de pais: o que acontece é uma substituição. |
+| Parte | O que você vai experimentar |
+|---|---|
+| 1. A mochila da piscina | Perceber quando é preciso manter duas informações na cabeça ao mesmo tempo. |
+| 2. Esperar a vez e mudar o plano | Distinguir segurar uma reação de buscar outra saída quando a situação muda. |
+| 3. Quanto da solução ficou com ele? | Experimentar uma ajuda que devolve a próxima decisão e reconhecer o mesmo esforço na escola. |
 
-**Formato:** vídeos com a Helena, com imagens de apoio e depoimentos de famílias inseridos na edição. Sem quiz nem tarefa.
+Apostila para baixar na aula 1. Pág. 4 • O pensamento aparece nos detalhes
 
-**Conclusão:** assistir aos vídeos desta aula e usar a navegação do curso.
+### Uma pista de cada vez
+
+Experimente diferentes ajudas. Compare o que a criança ainda precisa decidir depois de cada uma.
+
+Dê uma pista que deixe uma decisão com seu filho. Espere e observe se ele quer mais ajuda.
+
+[Experimentar a prática](index.html#2) · [Roteiro](transformando-o-vilao-em-aliado-aula-2.roteiro.md) · [Apostila](apostila.pdf)
+
+Para concluir, assista aos vídeos. A prática é opcional.

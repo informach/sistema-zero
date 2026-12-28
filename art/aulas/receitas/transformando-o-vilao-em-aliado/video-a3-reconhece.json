@@ -1,0 +1,1550 @@
+{
+  "versao": 1,
+  "cenario": "aliado-estudio",
+  "esperaViva": true,
+  "atores": [
+    {
+      "id": "helena",
+      "x": 501,
+      "y": 68,
+      "escala": 2.29,
+      "ate": {
+        "fala": "Filha, me empresta um dos seus dinossauros? Quero brincar também.",
+        "offset": -0.37,
+        "fim": false
+      },
+      "retornos": [
+        {
+          "x": 501,
+          "y": 68,
+          "escala": 2.29,
+          "de": {
+            "fala": "Olha o planejamento",
+            "offset": -0.12,
+            "fim": false
+          },
+          "ate": {
+            "fala": "Já o Dedé trouxe o desenho da pista. Hoje ele não tá muito a fim de conversar.",
+            "offset": -0.32,
+            "fim": false
+          }
+        },
+        {
+          "x": 501,
+          "y": 68,
+          "escala": 2.29,
+          "de": {
+            "fala": "Imagina se ele insistisse",
+            "offset": 0.57,
+            "fim": false
+          },
+          "ate": {
+            "fala": "O convite pode mudar de um filho pro outro. Se ele quer saber quanto tempo vai durar, que tal combinar uma rodada só? E se ele fica bravo de perder pra você, chama ele pra jogar do seu lado. Vem cá, me ajuda a passar dessa parte?",
+            "offset": -2.46,
+            "fim": false
+          }
+        },
+        {
+          "x": 501,
+          "y": 68,
+          "escala": 2.29,
+          "de": {
+            "fala": "O convite pode mudar de um filho pro outro. Se ele quer saber quanto tempo vai durar, que tal combinar uma rodada só? E se ele fica bravo de perder pra você, chama ele pra jogar do seu lado. Vem cá, me ajuda a passar dessa parte?",
+            "offset": -0.04,
+            "fim": false
+          },
+          "ate": {
+            "fala": "no meio de uma partida",
+            "offset": -0.2,
+            "fim": false
+          }
+        }
+      ]
+    },
+    {
+      "id": "julio",
+      "x": 496,
+      "y": 69,
+      "escala": 2.2,
+      "de": {
+        "fala": "Filha, me empresta um dos seus dinossauros? Quero brincar também.",
+        "offset": -0.37,
+        "fim": false
+      },
+      "ate": {
+        "fala": "Senão você",
+        "offset": -0.07,
+        "fim": false
+      },
+      "retornos": [
+        {
+          "x": 496,
+          "y": 69,
+          "escala": 2.2,
+          "de": {
+            "fala": "Já o Dedé trouxe o desenho da pista. Hoje ele não tá muito a fim de conversar.",
+            "offset": -0.32,
+            "fim": false
+          },
+          "ate": {
+            "fala": "Aqui, ó.",
+            "offset": 0.03,
+            "fim": true
+          }
+        },
+        {
+          "x": 452,
+          "y": 53,
+          "escala": 2.35,
+          "de": {
+            "fala": "no meio de uma partida",
+            "offset": -0.2,
+            "fim": false
+          },
+          "ate": {
+            "fala": "Tá bom. Depois você me chama se quiser.",
+            "offset": 1.13,
+            "fim": true
+          }
+        }
+      ]
+    },
+    {
+      "id": "dede-inventor",
+      "x": 1347,
+      "y": 133,
+      "escala": 2.11,
+      "de": {
+        "fala": "Já o Dedé trouxe o desenho da pista. Hoje ele não tá muito a fim de conversar.",
+        "offset": -0.32,
+        "fim": false
+      },
+      "ate": {
+        "fala": "Aqui, ó.",
+        "offset": 0.05,
+        "fim": true
+      },
+      "retornos": [
+        {
+          "x": 1339,
+          "y": 207,
+          "escala": 2.1,
+          "de": {
+            "fala": "no meio de uma partida",
+            "offset": -0.2,
+            "fim": false
+          },
+          "ate": {
+            "fala": "Tá bom. Depois você me chama se quiser.",
+            "offset": 1.13,
+            "fim": true
+          }
+        }
+      ]
+    },
+    {
+      "id": "debinha-crianca",
+      "x": 1382,
+      "y": 116,
+      "escala": 2.06,
+      "de": {
+        "fala": "Filha, me empresta um dos seus dinossauros? Quero brincar também.",
+        "offset": -0.37,
+        "fim": false
+      },
+      "ate": {
+        "fala": "Olha o planejamento",
+        "offset": -0.12,
+        "fim": false
+      },
+      "retornos": []
+    }
+  ],
+  "pecas": [
+    {
+      "id": "conversa-cap2",
+      "arte": "aliado-conversa-cap2",
+      "x": 0,
+      "y": 0,
+      "escala": 1,
+      "ate": {
+        "fala": "Agora, e se o seu filho não ligar pra corrida? Vamos supor que ele só queira saber de dinossauro. Imagina se eu chego e falo Vamos fazer uma atividade pra treinar o planejamento? Escuta como o Júlio entrou na brincadeira.",
+        "offset": -0.07,
+        "fim": false
+      },
+      "frente": true,
+      "entrada": "fixa",
+      "seca": true,
+      "fundoIntegral": true
+    },
+    {
+      "id": "tema-dino",
+      "arte": "aliado-tema-dino",
+      "x": 863,
+      "y": 196,
+      "escala": 1,
+      "de": {
+        "fala": "Vamos supor",
+        "offset": -0.08,
+        "fim": false
+      },
+      "ate": {
+        "fala": "Imagina se eu",
+        "offset": -0.1,
+        "fim": false
+      },
+      "frente": false,
+      "entrada": "crescer",
+      "seca": true
+    },
+    {
+      "id": "sala",
+      "arte": "aliado-sala",
+      "x": 0,
+      "y": 0,
+      "escala": 1,
+      "de": {
+        "fala": "Filha, me empresta um dos seus dinossauros? Quero brincar também.",
+        "offset": -0.37,
+        "fim": false
+      },
+      "ate": {
+        "fala": "Olha o planejamento",
+        "offset": -0.12,
+        "fim": false
+      },
+      "frente": false,
+      "entrada": "fixa",
+      "seca": true,
+      "fundoIntegral": true
+    },
+    {
+      "id": "costas-pai",
+      "arte": "aliado-costas-pai",
+      "x": 0,
+      "y": 0,
+      "escala": 1,
+      "de": {
+        "fala": "Senão você",
+        "offset": -0.07,
+        "fim": false
+      },
+      "ate": {
+        "fala": "Olha o planejamento",
+        "offset": -0.12,
+        "fim": false
+      },
+      "frente": true,
+      "entrada": "fixa",
+      "seca": true,
+      "fundoIntegral": true
+    },
+    {
+      "id": "bancada",
+      "arte": "aliado-bancada",
+      "x": 0,
+      "y": 0,
+      "escala": 1,
+      "de": {
+        "fala": "Filha, me empresta um dos seus dinossauros? Quero brincar também.",
+        "offset": -0.37,
+        "fim": false
+      },
+      "ate": {
+        "fala": "Olha o planejamento",
+        "offset": -0.12,
+        "fim": false
+      },
+      "frente": true,
+      "entrada": "fixa",
+      "seca": true,
+      "fundoIntegral": true
+    },
+    {
+      "id": "dino-mae",
+      "arte": "aliado-dino-mae",
+      "x": 932,
+      "y": 644,
+      "escala": 0.76,
+      "de": {
+        "fala": "Filha, me empresta um dos seus dinossauros? Quero brincar também.",
+        "offset": -0.37,
+        "fim": false
+      },
+      "ate": {
+        "fala": "Olha o planejamento",
+        "offset": -0.12,
+        "fim": false
+      },
+      "frente": true,
+      "entrada": "fixa",
+      "seca": true,
+      "mover": [
+        {
+          "em": {
+            "fala": "Toma. Esse aqui tá procurando o filhote.",
+            "offset": 0.08,
+            "fim": false
+          },
+          "x": 651,
+          "y": 628,
+          "duracao": 0.88,
+          "arco": 5
+        }
+      ]
+    },
+    {
+      "id": "passa-dino0",
+      "arte": "aliado-passa-dino0",
+      "x": 0,
+      "y": 0,
+      "escala": 1,
+      "de": {
+        "fala": "Toma. Esse aqui tá procurando o filhote.",
+        "offset": 0.0,
+        "fim": false
+      },
+      "ate": {
+        "fala": "Toma. Esse aqui tá procurando o filhote.",
+        "offset": 0.106,
+        "fim": false
+      },
+      "frente": true,
+      "entrada": "fixa",
+      "seca": true,
+      "fundoIntegral": true
+    },
+    {
+      "id": "passa-dino1",
+      "arte": "aliado-passa-dino1",
+      "x": 0,
+      "y": 0,
+      "escala": 1,
+      "de": {
+        "fala": "Toma. Esse aqui tá procurando o filhote.",
+        "offset": 0.106,
+        "fim": false
+      },
+      "ate": {
+        "fala": "Toma. Esse aqui tá procurando o filhote.",
+        "offset": 0.212,
+        "fim": false
+      },
+      "frente": true,
+      "entrada": "fixa",
+      "seca": true,
+      "fundoIntegral": true
+    },
+    {
+      "id": "passa-dino2",
+      "arte": "aliado-passa-dino2",
+      "x": 0,
+      "y": 0,
+      "escala": 1,
+      "de": {
+        "fala": "Toma. Esse aqui tá procurando o filhote.",
+        "offset": 0.212,
+        "fim": false
+      },
+      "ate": {
+        "fala": "Toma. Esse aqui tá procurando o filhote.",
+        "offset": 0.318,
+        "fim": false
+      },
+      "frente": true,
+      "entrada": "fixa",
+      "seca": true,
+      "fundoIntegral": true
+    },
+    {
+      "id": "passa-dino3",
+      "arte": "aliado-passa-dino3",
+      "x": 0,
+      "y": 0,
+      "escala": 1,
+      "de": {
+        "fala": "Toma. Esse aqui tá procurando o filhote.",
+        "offset": 0.318,
+        "fim": false
+      },
+      "ate": {
+        "fala": "Toma. Esse aqui tá procurando o filhote.",
+        "offset": 0.424,
+        "fim": false
+      },
+      "frente": true,
+      "entrada": "fixa",
+      "seca": true,
+      "fundoIntegral": true
+    },
+    {
+      "id": "passa-dino4",
+      "arte": "aliado-passa-dino4",
+      "x": 0,
+      "y": 0,
+      "escala": 1,
+      "de": {
+        "fala": "Toma. Esse aqui tá procurando o filhote.",
+        "offset": 0.424,
+        "fim": false
+      },
+      "ate": {
+        "fala": "Toma. Esse aqui tá procurando o filhote.",
+        "offset": 0.53,
+        "fim": false
+      },
+      "frente": true,
+      "entrada": "fixa",
+      "seca": true,
+      "fundoIntegral": true
+    },
+    {
+      "id": "passa-dino5",
+      "arte": "aliado-passa-dino5",
+      "x": 0,
+      "y": 0,
+      "escala": 1,
+      "de": {
+        "fala": "Toma. Esse aqui tá procurando o filhote.",
+        "offset": 0.53,
+        "fim": false
+      },
+      "ate": {
+        "fala": "Toma. Esse aqui tá procurando o filhote.",
+        "offset": 0.636,
+        "fim": false
+      },
+      "frente": true,
+      "entrada": "fixa",
+      "seca": true,
+      "fundoIntegral": true
+    },
+    {
+      "id": "passa-dino6",
+      "arte": "aliado-passa-dino6",
+      "x": 0,
+      "y": 0,
+      "escala": 1,
+      "de": {
+        "fala": "Toma. Esse aqui tá procurando o filhote.",
+        "offset": 0.636,
+        "fim": false
+      },
+      "ate": {
+        "fala": "Toma. Esse aqui tá procurando o filhote.",
+        "offset": 0.742,
+        "fim": false
+      },
+      "frente": true,
+      "entrada": "fixa",
+      "seca": true,
+      "fundoIntegral": true
+    },
+    {
+      "id": "passa-dino7",
+      "arte": "aliado-passa-dino7",
+      "x": 0,
+      "y": 0,
+      "escala": 1,
+      "de": {
+        "fala": "Toma. Esse aqui tá procurando o filhote.",
+        "offset": 0.742,
+        "fim": false
+      },
+      "ate": {
+        "fala": "Toma. Esse aqui tá procurando o filhote.",
+        "offset": 0.848,
+        "fim": false
+      },
+      "frente": true,
+      "entrada": "fixa",
+      "seca": true,
+      "fundoIntegral": true
+    },
+    {
+      "id": "passa-dino8",
+      "arte": "aliado-passa-dino8",
+      "x": 0,
+      "y": 0,
+      "escala": 1,
+      "de": {
+        "fala": "Toma. Esse aqui tá procurando o filhote.",
+        "offset": 0.848,
+        "fim": false
+      },
+      "ate": {
+        "fala": "Toma. Esse aqui tá procurando o filhote.",
+        "offset": 0.954,
+        "fim": false
+      },
+      "frente": true,
+      "entrada": "fixa",
+      "seca": true,
+      "fundoIntegral": true
+    },
+    {
+      "id": "passa-dino7-r",
+      "arte": "aliado-passa-dino7",
+      "x": 0,
+      "y": 0,
+      "escala": 1,
+      "de": {
+        "fala": "Toma. Esse aqui tá procurando o filhote.",
+        "offset": 0.954,
+        "fim": false
+      },
+      "ate": {
+        "fala": "Toma. Esse aqui tá procurando o filhote.",
+        "offset": 1.06,
+        "fim": false
+      },
+      "frente": true,
+      "entrada": "fixa",
+      "seca": true,
+      "fundoIntegral": true
+    },
+    {
+      "id": "passa-dino6-r",
+      "arte": "aliado-passa-dino6",
+      "x": 0,
+      "y": 0,
+      "escala": 1,
+      "de": {
+        "fala": "Toma. Esse aqui tá procurando o filhote.",
+        "offset": 1.06,
+        "fim": false
+      },
+      "ate": {
+        "fala": "Toma. Esse aqui tá procurando o filhote.",
+        "offset": 1.166,
+        "fim": false
+      },
+      "frente": true,
+      "entrada": "fixa",
+      "seca": true,
+      "fundoIntegral": true
+    },
+    {
+      "id": "passa-dino5-r",
+      "arte": "aliado-passa-dino5",
+      "x": 0,
+      "y": 0,
+      "escala": 1,
+      "de": {
+        "fala": "Toma. Esse aqui tá procurando o filhote.",
+        "offset": 1.166,
+        "fim": false
+      },
+      "ate": {
+        "fala": "Toma. Esse aqui tá procurando o filhote.",
+        "offset": 1.272,
+        "fim": false
+      },
+      "frente": true,
+      "entrada": "fixa",
+      "seca": true,
+      "fundoIntegral": true
+    },
+    {
+      "id": "passa-dino4-r",
+      "arte": "aliado-passa-dino4",
+      "x": 0,
+      "y": 0,
+      "escala": 1,
+      "de": {
+        "fala": "Toma. Esse aqui tá procurando o filhote.",
+        "offset": 1.272,
+        "fim": false
+      },
+      "ate": {
+        "fala": "Toma. Esse aqui tá procurando o filhote.",
+        "offset": 1.378,
+        "fim": false
+      },
+      "frente": true,
+      "entrada": "fixa",
+      "seca": true,
+      "fundoIntegral": true
+    },
+    {
+      "id": "passa-dino3-r",
+      "arte": "aliado-passa-dino3",
+      "x": 0,
+      "y": 0,
+      "escala": 1,
+      "de": {
+        "fala": "Toma. Esse aqui tá procurando o filhote.",
+        "offset": 1.378,
+        "fim": false
+      },
+      "ate": {
+        "fala": "Toma. Esse aqui tá procurando o filhote.",
+        "offset": 1.484,
+        "fim": false
+      },
+      "frente": true,
+      "entrada": "fixa",
+      "seca": true,
+      "fundoIntegral": true
+    },
+    {
+      "id": "passa-dino2-r",
+      "arte": "aliado-passa-dino2",
+      "x": 0,
+      "y": 0,
+      "escala": 1,
+      "de": {
+        "fala": "Toma. Esse aqui tá procurando o filhote.",
+        "offset": 1.484,
+        "fim": false
+      },
+      "ate": {
+        "fala": "Toma. Esse aqui tá procurando o filhote.",
+        "offset": 1.59,
+        "fim": false
+      },
+      "frente": true,
+      "entrada": "fixa",
+      "seca": true,
+      "fundoIntegral": true
+    },
+    {
+      "id": "passa-dino1-r",
+      "arte": "aliado-passa-dino1",
+      "x": 0,
+      "y": 0,
+      "escala": 1,
+      "de": {
+        "fala": "Toma. Esse aqui tá procurando o filhote.",
+        "offset": 1.59,
+        "fim": false
+      },
+      "ate": {
+        "fala": "Toma. Esse aqui tá procurando o filhote.",
+        "offset": 1.696,
+        "fim": false
+      },
+      "frente": true,
+      "entrada": "fixa",
+      "seca": true,
+      "fundoIntegral": true
+    },
+    {
+      "id": "passa-dino0-r",
+      "arte": "aliado-passa-dino0",
+      "x": 0,
+      "y": 0,
+      "escala": 1,
+      "de": {
+        "fala": "Toma. Esse aqui tá procurando o filhote.",
+        "offset": 1.696,
+        "fim": false
+      },
+      "ate": {
+        "fala": "Toma. Esse aqui tá procurando o filhote.",
+        "offset": 1.802,
+        "fim": false
+      },
+      "frente": true,
+      "entrada": "fixa",
+      "seca": true,
+      "fundoIntegral": true
+    },
+    {
+      "id": "dino-filhote",
+      "arte": "aliado-dino-filhote",
+      "x": 1398,
+      "y": 728,
+      "escala": 0.43,
+      "de": {
+        "fala": "Filha, me empresta um dos seus dinossauros? Quero brincar também.",
+        "offset": -0.37,
+        "fim": false
+      },
+      "ate": {
+        "fala": "Olha o planejamento",
+        "offset": -0.12,
+        "fim": false
+      },
+      "frente": true,
+      "entrada": "fixa",
+      "seca": true
+    },
+    {
+      "id": "dino-plano",
+      "arte": "aliado-dino-plano",
+      "x": 0,
+      "y": 0,
+      "escala": 1,
+      "de": {
+        "fala": "antes de esconder",
+        "offset": -0.09,
+        "fim": false
+      },
+      "ate": {
+        "fala": "Olha o planejamento",
+        "offset": -0.12,
+        "fim": false
+      },
+      "frente": true,
+      "entrada": "fixa",
+      "seca": true,
+      "fundoIntegral": true
+    },
+    {
+      "id": "plano-dino",
+      "arte": "aliado-plano-dino",
+      "x": 863,
+      "y": 196,
+      "escala": 1,
+      "de": {
+        "fala": "Olha o planejamento",
+        "offset": -0.12,
+        "fim": false
+      },
+      "ate": {
+        "fala": "Já o Dedé trouxe o desenho da pista. Hoje ele não tá muito a fim de conversar.",
+        "offset": -0.32,
+        "fim": false
+      },
+      "frente": false,
+      "entrada": "crescer",
+      "seca": true
+    },
+    {
+      "id": "sala-r",
+      "arte": "aliado-sala",
+      "x": 0,
+      "y": 0,
+      "escala": 1,
+      "de": {
+        "fala": "Já o Dedé trouxe o desenho da pista. Hoje ele não tá muito a fim de conversar.",
+        "offset": -0.32,
+        "fim": false
+      },
+      "ate": {
+        "fala": "Aqui, ó.",
+        "offset": 0.03,
+        "fim": true
+      },
+      "frente": false,
+      "entrada": "fixa",
+      "seca": true,
+      "fundoIntegral": true
+    },
+    {
+      "id": "mapinha-pronto",
+      "arte": "aliado-mapinha-pronto",
+      "x": 0,
+      "y": 0,
+      "escala": 1,
+      "de": {
+        "fala": "Já o Dedé trouxe o desenho da pista. Hoje ele não tá muito a fim de conversar.",
+        "offset": -0.32,
+        "fim": false
+      },
+      "ate": {
+        "fala": "Aqui, ó.",
+        "offset": 0.03,
+        "fim": true
+      },
+      "frente": true,
+      "entrada": "fixa",
+      "seca": true,
+      "fundoIntegral": true
+    },
+    {
+      "id": "so-aponta",
+      "arte": "aliado-so-aponta",
+      "x": 642,
+      "y": 89,
+      "escala": 0.8,
+      "de": {
+        "fala": "Já o Dedé trouxe o desenho da pista. Hoje ele não tá muito a fim de conversar.",
+        "offset": -0.32,
+        "fim": false
+      },
+      "ate": {
+        "fala": "Filho, como é que eu faço pra entrar nesse túnel mesmo?",
+        "offset": -0.21,
+        "fim": false
+      },
+      "frente": true,
+      "entrada": "fixa",
+      "seca": true
+    },
+    {
+      "id": "pista-sem-carro",
+      "arte": "aliado-pista-sem-carro",
+      "x": 0,
+      "y": 0,
+      "escala": 1,
+      "de": {
+        "fala": "Aqui, ó.",
+        "offset": 0.03,
+        "fim": true
+      },
+      "ate": {
+        "fala": "Imagina se ele insistisse",
+        "offset": 0.57,
+        "fim": false
+      },
+      "frente": true,
+      "entrada": "fixa",
+      "seca": true,
+      "fundoIntegral": true
+    },
+    {
+      "id": "via-tunel",
+      "arte": "aliado-via-tunel",
+      "x": 0,
+      "y": 0,
+      "escala": 1,
+      "de": {
+        "fala": "Aqui, ó.",
+        "offset": 0.03,
+        "fim": true
+      },
+      "ate": {
+        "fala": "Imagina se ele insistisse",
+        "offset": 0.57,
+        "fim": false
+      },
+      "frente": true,
+      "entrada": "fixa",
+      "seca": true,
+      "fundoIntegral": true
+    },
+    {
+      "id": "via-desvio",
+      "arte": "aliado-via-desvio",
+      "x": 0,
+      "y": 0,
+      "escala": 1,
+      "de": {
+        "fala": "Aqui, ó.",
+        "offset": 0.03,
+        "fim": true
+      },
+      "ate": {
+        "fala": "Imagina se ele insistisse",
+        "offset": 0.57,
+        "fim": false
+      },
+      "frente": true,
+      "entrada": "fixa",
+      "seca": true,
+      "fundoIntegral": true
+    },
+    {
+      "id": "chave-no-mapa",
+      "arte": "aliado-chave-no-mapa",
+      "x": 0,
+      "y": 0,
+      "escala": 1,
+      "de": {
+        "fala": "Aqui, ó.",
+        "offset": 0.03,
+        "fim": true
+      },
+      "ate": {
+        "fala": "O Júlio pegou a chave e entrou no túnel. Imagina se ele insistisse Não, filho, me explica direitinho. Pra quê? O Dedé já tinha mostrado. E o pai entendeu.",
+        "offset": 1.25,
+        "fim": false
+      },
+      "frente": true,
+      "entrada": "fixa",
+      "seca": true,
+      "fundoIntegral": true
+    },
+    {
+      "id": "carrinho-papel",
+      "arte": "aliado-carrinho-papel",
+      "x": 244,
+      "y": 522,
+      "escala": 0.91,
+      "de": {
+        "fala": "Aqui, ó.",
+        "offset": 0.03,
+        "fim": true
+      },
+      "ate": {
+        "fala": "Imagina se ele insistisse",
+        "offset": 0.57,
+        "fim": false
+      },
+      "frente": true,
+      "entrada": "fixa",
+      "seca": true,
+      "mover": [
+        {
+          "em": {
+            "fala": "O Júlio pegou a chave e entrou no túnel. Imagina se ele insistisse Não, filho, me explica direitinho. Pra quê? O Dedé já tinha mostrado. E o pai entendeu.",
+            "offset": 0.39,
+            "fim": false
+          },
+          "x": 328,
+          "y": 525,
+          "duracao": 0.22,
+          "arco": 0,
+          "graus": 12
+        },
+        {
+          "em": {
+            "fala": "O Júlio pegou a chave e entrou no túnel. Imagina se ele insistisse Não, filho, me explica direitinho. Pra quê? O Dedé já tinha mostrado. E o pai entendeu.",
+            "offset": 0.623,
+            "fim": false
+          },
+          "x": 391,
+          "y": 576,
+          "duracao": 0.24,
+          "arco": 0,
+          "graus": 48
+        },
+        {
+          "em": {
+            "fala": "O Júlio pegou a chave e entrou no túnel. Imagina se ele insistisse Não, filho, me explica direitinho. Pra quê? O Dedé já tinha mostrado. E o pai entendeu.",
+            "offset": 0.876,
+            "fim": false
+          },
+          "x": 450,
+          "y": 645,
+          "duracao": 0.19,
+          "arco": 0,
+          "graus": 27
+        },
+        {
+          "em": {
+            "fala": "O Júlio pegou a chave e entrou no túnel. Imagina se ele insistisse Não, filho, me explica direitinho. Pra quê? O Dedé já tinha mostrado. E o pai entendeu.",
+            "offset": 1.079,
+            "fim": false
+          },
+          "x": 538,
+          "y": 674,
+          "duracao": 0.21,
+          "arco": 0,
+          "graus": 0
+        },
+        {
+          "em": {
+            "fala": "O Júlio pegou a chave e entrou no túnel. Imagina se ele insistisse Não, filho, me explica direitinho. Pra quê? O Dedé já tinha mostrado. E o pai entendeu.",
+            "offset": 1.302,
+            "fim": false
+          },
+          "x": 643,
+          "y": 642,
+          "duracao": 0.225,
+          "arco": 0,
+          "graus": -35
+        },
+        {
+          "em": {
+            "fala": "O Júlio pegou a chave e entrou no túnel. Imagina se ele insistisse Não, filho, me explica direitinho. Pra quê? O Dedé já tinha mostrado. E o pai entendeu.",
+            "offset": 1.54,
+            "fim": false
+          },
+          "x": 702,
+          "y": 568,
+          "duracao": 0.23,
+          "arco": 0,
+          "graus": -42
+        },
+        {
+          "em": {
+            "fala": "O Júlio pegou a chave e entrou no túnel. Imagina se ele insistisse Não, filho, me explica direitinho. Pra quê? O Dedé já tinha mostrado. E o pai entendeu.",
+            "offset": 1.783,
+            "fim": false
+          },
+          "x": 759,
+          "y": 526,
+          "duracao": 0.21,
+          "arco": 0,
+          "graus": -12
+        },
+        {
+          "em": {
+            "fala": "O Júlio pegou a chave e entrou no túnel. Imagina se ele insistisse Não, filho, me explica direitinho. Pra quê? O Dedé já tinha mostrado. E o pai entendeu.",
+            "offset": 2.006,
+            "fim": false
+          },
+          "x": 877,
+          "y": 522,
+          "duracao": 0.28,
+          "arco": 0,
+          "graus": 0
+        },
+        {
+          "em": {
+            "fala": "O Júlio pegou a chave e entrou no túnel. Imagina se ele insistisse Não, filho, me explica direitinho. Pra quê? O Dedé já tinha mostrado. E o pai entendeu.",
+            "offset": 2.38,
+            "fim": false
+          },
+          "x": 1416,
+          "y": 522,
+          "duracao": 1.0,
+          "arco": 0,
+          "graus": 0
+        }
+      ]
+    },
+    {
+      "id": "teto-tunel",
+      "arte": "aliado-teto-tunel",
+      "x": 0,
+      "y": 0,
+      "escala": 1,
+      "de": {
+        "fala": "Aqui, ó.",
+        "offset": 0.03,
+        "fim": true
+      },
+      "ate": {
+        "fala": "Imagina se ele insistisse",
+        "offset": 0.57,
+        "fim": false
+      },
+      "frente": true,
+      "entrada": "fixa",
+      "seca": true,
+      "fundoIntegral": true
+    },
+    {
+      "id": "dedo-dede",
+      "arte": "aliado-dedo-dede",
+      "x": 511,
+      "y": 757,
+      "escala": 0.87,
+      "de": {
+        "fala": "Aqui, ó.",
+        "offset": 0.03,
+        "fim": true
+      },
+      "ate": {
+        "fala": "E aí, por onde você ia passar com o carrinho?",
+        "offset": -0.08,
+        "fim": false
+      },
+      "frente": true,
+      "entrada": "fixa",
+      "seca": true,
+      "bordaLivre": true,
+      "mover": [
+        {
+          "em": {
+            "fala": "Depois pro túnel",
+            "offset": -0.09,
+            "fim": false
+          },
+          "x": 951,
+          "y": 620,
+          "duracao": 0.58,
+          "arco": 13
+        }
+      ]
+    },
+    {
+      "id": "marca-toque",
+      "arte": "aliado-marca-toque",
+      "x": 475,
+      "y": 617,
+      "escala": 1,
+      "de": {
+        "fala": "Aqui, ó.",
+        "offset": 0.03,
+        "fim": true
+      },
+      "ate": {
+        "fala": "Depois pro túnel",
+        "offset": -0.09,
+        "fim": false
+      },
+      "frente": true,
+      "entrada": "fixa",
+      "seca": true
+    },
+    {
+      "id": "marca-toque-r",
+      "arte": "aliado-marca-toque",
+      "x": 900,
+      "y": 465,
+      "escala": 1,
+      "de": {
+        "fala": "Depois pro túnel",
+        "offset": 0.44,
+        "fim": false
+      },
+      "ate": {
+        "fala": "E aí, por onde você ia passar com o carrinho?",
+        "offset": -0.08,
+        "fim": false
+      },
+      "frente": true,
+      "entrada": "fixa",
+      "seca": true
+    },
+    {
+      "id": "o-caminho",
+      "arte": "aliado-o-caminho",
+      "x": 427,
+      "y": 142,
+      "escala": 1,
+      "de": {
+        "fala": "E aí, por onde você ia passar com o carrinho?",
+        "offset": -0.08,
+        "fim": false
+      },
+      "ate": {
+        "fala": "O Júlio pegou a chave e entrou no túnel. Imagina se ele insistisse Não, filho, me explica direitinho. Pra quê? O Dedé já tinha mostrado. E o pai entendeu.",
+        "offset": 0.25,
+        "fim": false
+      },
+      "frente": true,
+      "entrada": "fixa",
+      "seca": true
+    },
+    {
+      "id": "com-chave",
+      "arte": "aliado-com-chave",
+      "x": 297,
+      "y": 175,
+      "escala": 1,
+      "de": {
+        "fala": "O Júlio pegou a chave e entrou no túnel. Imagina se ele insistisse Não, filho, me explica direitinho. Pra quê? O Dedé já tinha mostrado. E o pai entendeu.",
+        "offset": 1.25,
+        "fim": false
+      },
+      "ate": {
+        "fala": "Imagina se ele insistisse",
+        "offset": 0.57,
+        "fim": false
+      },
+      "frente": true,
+      "entrada": "crescer",
+      "seca": true
+    },
+    {
+      "id": "conversa-cap3",
+      "arte": "aliado-conversa-cap3",
+      "x": 0,
+      "y": 0,
+      "escala": 1,
+      "de": {
+        "fala": "O convite pode mudar de um filho pro outro. Se ele quer saber quanto tempo vai durar, que tal combinar uma rodada só? E se ele fica bravo de perder pra você, chama ele pra jogar do seu lado. Vem cá, me ajuda a passar dessa parte?",
+        "offset": -2.46,
+        "fim": false
+      },
+      "ate": {
+        "fala": "O convite pode mudar de um filho pro outro. Se ele quer saber quanto tempo vai durar, que tal combinar uma rodada só? E se ele fica bravo de perder pra você, chama ele pra jogar do seu lado. Vem cá, me ajuda a passar dessa parte?",
+        "offset": -0.04,
+        "fim": false
+      },
+      "frente": true,
+      "entrada": "fixa",
+      "seca": true,
+      "fundoIntegral": true
+    },
+    {
+      "id": "convite-vez",
+      "arte": "aliado-convite-vez",
+      "x": 863,
+      "y": 196,
+      "escala": 1,
+      "de": {
+        "fala": "O convite pode mudar de um filho pro outro. Se ele quer saber quanto tempo vai durar, que tal combinar uma rodada só? E se ele fica bravo de perder pra você, chama ele pra jogar do seu lado. Vem cá, me ajuda a passar dessa parte?",
+        "offset": -0.04,
+        "fim": false
+      },
+      "ate": {
+        "fala": "Se ele quer saber",
+        "offset": -0.02,
+        "fim": false
+      },
+      "frente": false,
+      "entrada": "fixa",
+      "seca": true
+    },
+    {
+      "id": "rodada-unica",
+      "arte": "aliado-rodada-unica",
+      "x": 863,
+      "y": 196,
+      "escala": 1,
+      "de": {
+        "fala": "Se ele quer saber",
+        "offset": -0.02,
+        "fim": false
+      },
+      "ate": {
+        "fala": "E se ele fica",
+        "offset": -0.08,
+        "fim": false
+      },
+      "frente": false,
+      "entrada": "fixa",
+      "seca": true
+    },
+    {
+      "id": "mesmo-time",
+      "arte": "aliado-mesmo-time",
+      "x": 863,
+      "y": 196,
+      "escala": 1,
+      "de": {
+        "fala": "E se ele fica",
+        "offset": -0.08,
+        "fim": false
+      },
+      "ate": {
+        "fala": "E tem dia em que o seu filho já tá no meio de uma partida com os amigos. Olha só.",
+        "offset": 0,
+        "fim": false
+      },
+      "frente": false,
+      "entrada": "fixa",
+      "seca": true
+    },
+    {
+      "id": "sala-r-r",
+      "arte": "aliado-sala",
+      "x": 0,
+      "y": 0,
+      "escala": 1,
+      "de": {
+        "fala": "no meio de uma partida",
+        "offset": -0.2,
+        "fim": false
+      },
+      "frente": false,
+      "entrada": "fixa",
+      "seca": true,
+      "fundoIntegral": true
+    },
+    {
+      "id": "manta",
+      "arte": "aliado-manta",
+      "x": 0,
+      "y": 0,
+      "escala": 1,
+      "de": {
+        "fala": "no meio de uma partida",
+        "offset": -0.2,
+        "fim": false
+      },
+      "frente": true,
+      "entrada": "fixa",
+      "seca": true,
+      "fundoIntegral": true
+    },
+    {
+      "id": "no-sofa",
+      "arte": "aliado-no-sofa",
+      "x": 0,
+      "y": 0,
+      "escala": 1,
+      "de": {
+        "fala": "no meio de uma partida",
+        "offset": -0.2,
+        "fim": false
+      },
+      "frente": true,
+      "entrada": "fixa",
+      "seca": true,
+      "fundoIntegral": true
+    }
+  ],
+  "camera": [
+    {
+      "alvo": "helena",
+      "zoom": 1.59,
+      "centroX": 607,
+      "centroY": 364,
+      "entradaS": 0,
+      "saidaS": 0,
+      "plano": "medio-da-professora",
+      "de": {
+        "fala": "Agora, e se o seu filho não ligar pra corrida? Vamos supor que ele só queira saber de dinossauro. Imagina se eu chego e falo Vamos fazer uma atividade pra treinar o planejamento? Escuta como o Júlio entrou na brincadeira.",
+        "offset": -0.07,
+        "fim": false
+      },
+      "ate": {
+        "fala": "Vamos supor",
+        "offset": -0.08,
+        "fim": false
+      }
+    },
+    {
+      "alvo": "helena",
+      "zoom": 1.59,
+      "centroX": 607,
+      "centroY": 364,
+      "entradaS": 0,
+      "saidaS": 0,
+      "plano": "medio-da-professora",
+      "de": {
+        "fala": "Imagina se eu",
+        "offset": -0.1,
+        "fim": false
+      },
+      "ate": {
+        "fala": "Filha, me empresta um dos seus dinossauros? Quero brincar também.",
+        "offset": -0.37,
+        "fim": false
+      }
+    },
+    {
+      "alvo": "helena",
+      "zoom": 1.59,
+      "centroX": 607,
+      "centroY": 364,
+      "entradaS": 0,
+      "saidaS": 0,
+      "plano": "medio-da-professora",
+      "de": {
+        "fala": "Imagina se ele insistisse",
+        "offset": 0.57,
+        "fim": false
+      },
+      "ate": {
+        "fala": "O convite pode mudar de um filho pro outro. Se ele quer saber quanto tempo vai durar, que tal combinar uma rodada só? E se ele fica bravo de perder pra você, chama ele pra jogar do seu lado. Vem cá, me ajuda a passar dessa parte?",
+        "offset": -2.46,
+        "fim": false
+      }
+    }
+  ],
+  "gestos": [
+    {
+      "ator": "helena",
+      "em": {
+        "fala": "Agora, e se o seu filho não ligar pra corrida? Vamos supor que ele só queira saber de dinossauro. Imagina se eu chego e falo Vamos fazer uma atividade pra treinar o planejamento? Escuta como o Júlio entrou na brincadeira.",
+        "offset": 0.1,
+        "fim": false
+      },
+      "pose": "cara-curiosa",
+      "segundos": 1.76
+    },
+    {
+      "ator": "helena",
+      "em": "Vamos fazer uma atividade",
+      "pose": "pensar",
+      "segundos": 2.4
+    },
+    {
+      "ator": "helena",
+      "em": "Escuta como",
+      "pose": "cara-feliz",
+      "segundos": 1.6
+    },
+    {
+      "ator": "julio",
+      "em": {
+        "fala": "Filha, me empresta um dos seus dinossauros? Quero brincar também.",
+        "offset": 0.04,
+        "fim": false
+      },
+      "pose": "olhar",
+      "segundos": 2.14,
+      "alvo": "debinha-crianca"
+    },
+    {
+      "ator": "debinha-crianca",
+      "em": {
+        "fala": "Toma. Esse aqui tá procurando o filhote.",
+        "offset": 0.09,
+        "fim": false
+      },
+      "pose": "cara-feliz",
+      "segundos": 1.83
+    },
+    {
+      "ator": "julio",
+      "em": {
+        "fala": "E onde é que eu tenho que procurar?",
+        "offset": 0.05,
+        "fim": false
+      },
+      "pose": "cara-curiosa",
+      "segundos": 1.1
+    },
+    {
+      "ator": "debinha-crianca",
+      "em": {
+        "fala": "Vira de costas, pai! Senão você vai ver onde eu vou esconder!",
+        "offset": 0.07,
+        "fim": false
+      },
+      "pose": "cara-surpresa",
+      "segundos": 1.01
+    },
+    {
+      "ator": "debinha-crianca",
+      "em": "Senão você",
+      "pose": "cara-feliz",
+      "segundos": 1.94
+    },
+    {
+      "ator": "debinha-crianca",
+      "em": "Quem inventou a história",
+      "pose": "piscar",
+      "segundos": 0.37
+    },
+    {
+      "ator": "debinha-crianca",
+      "em": "Se o meu pai olhar",
+      "pose": "pensar",
+      "segundos": 1.85
+    },
+    {
+      "ator": "helena",
+      "em": "Ela imaginou",
+      "pose": "apresentar",
+      "segundos": 1.8
+    },
+    {
+      "ator": "julio",
+      "em": {
+        "fala": "Filho, como é que eu faço pra entrar nesse túnel mesmo?",
+        "offset": 0.18,
+        "fim": false
+      },
+      "pose": "olhar",
+      "segundos": 1.9,
+      "alvo": "dede-inventor"
+    },
+    {
+      "ator": "dede-inventor",
+      "em": {
+        "fala": "Aqui, ó.",
+        "offset": -0.32,
+        "fim": false
+      },
+      "pose": "cara-feliz",
+      "segundos": 0.71
+    },
+    {
+      "ator": "helena",
+      "em": "Pra quê",
+      "pose": "cara-curiosa",
+      "segundos": 1.44
+    },
+    {
+      "ator": "helena",
+      "em": "Se ele quer saber",
+      "pose": "cara-curiosa",
+      "segundos": 1.56
+    },
+    {
+      "ator": "helena",
+      "em": "que tal combinar",
+      "pose": "apresentar",
+      "segundos": 1.43
+    },
+    {
+      "ator": "helena",
+      "em": "do seu lado",
+      "pose": "cara-feliz",
+      "segundos": 2.35
+    },
+    {
+      "ator": "julio",
+      "em": {
+        "fala": "Filho, quando acabar essa partida, você me mostra qual é a sua pista preferida?",
+        "offset": 0.3,
+        "fim": false
+      },
+      "pose": "cara-curiosa",
+      "segundos": 2.02
+    },
+    {
+      "ator": "dede-inventor",
+      "em": {
+        "fala": "Hoje não, pai. Tô jogando com o pessoal.",
+        "offset": 0.32,
+        "fim": false
+      },
+      "pose": "cara-curiosa",
+      "segundos": 1.39
+    },
+    {
+      "ator": "julio",
+      "em": {
+        "fala": "Tá bom. Depois você me chama se quiser.",
+        "offset": 0.04,
+        "fim": false
+      },
+      "pose": "cara-feliz",
+      "segundos": 1.49
+    }
+  ],
+  "situacoes": [
+    {
+      "acao": "Só quer saber de dinossauro",
+      "ilustracao": "conversa-cap2"
+    },
+    {
+      "acao": "Um convite que cabe no dia",
+      "ilustracao": "conversa-cap3"
+    }
+  ],
+  "dialogos": [
+    {
+      "ator": "julio",
+      "fala": "Filha, me empresta um dos seus dinossauros? Quero brincar também.",
+      "tomada": "aliado-conversa-fala-120-16f03796c05e"
+    },
+    {
+      "ator": "debinha-crianca",
+      "fala": "Toma. Esse aqui tá procurando o filhote.",
+      "tomada": "aliado-conversa-fala-121-69f73e9322bd"
+    },
+    {
+      "ator": "julio",
+      "fala": "E onde é que eu tenho que procurar?",
+      "tomada": "aliado-conversa-fala-122-dad0159f344e"
+    },
+    {
+      "ator": "debinha-crianca",
+      "fala": "Vira de costas, pai! Senão você vai ver onde eu vou esconder!",
+      "tomada": "aliado-conversa-fala-123-7764a8e3de61"
+    },
+    {
+      "ator": "julio",
+      "fala": "Filho, como é que eu faço pra entrar nesse túnel mesmo?",
+      "tomada": "aliado-conversa-fala-127-8a23dbc43a19"
+    },
+    {
+      "ator": "dede-inventor",
+      "fala": "Aqui, ó.",
+      "tomada": "aliado-conversa-fala-128-4064f68a6937"
+    },
+    {
+      "ator": "julio",
+      "fala": "Filho, quando acabar essa partida, você me mostra qual é a sua pista preferida?",
+      "tomada": "aliado-conversa-fala-135-9d7c3923237a"
+    },
+    {
+      "ator": "dede-inventor",
+      "fala": "Hoje não, pai. Tô jogando com o pessoal.",
+      "tomada": "aliado-conversa-fala-136-59534a803b49"
+    },
+    {
+      "ator": "julio",
+      "fala": "Tá bom. Depois você me chama se quiser.",
+      "tomada": "aliado-conversa-fala-137-f38e710a3542"
+    }
+  ],
+  "som": {
+    "ambiente": "nenhum",
+    "volume": 0.73,
+    "efeitos": [
+      {
+        "em": {
+          "fala": "O Júlio pegou a chave e entrou no túnel. Imagina se ele insistisse Não, filho, me explica direitinho. Pra quê? O Dedé já tinha mostrado. E o pai entendeu.",
+          "offset": 1.25,
+          "fim": false
+        },
+        "efeito": "clique",
+        "volume": 0.098
+      }
+    ]
+  }
+}

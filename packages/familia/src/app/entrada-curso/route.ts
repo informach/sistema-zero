@@ -7,12 +7,14 @@ import { shell } from '@/server/shell'
 // Somente uma solicitação de código. O acesso continua exigindo a sessão do Auth
 // e a autorização do Members. Nenhum e-mail ou código de acesso vai na URL.
 export async function POST(req: Request) {
-  if (process.env.RAILWAY_ENVIRONMENT_NAME !== 'staging') return new Response(null, { status: 404 })
+  const environment = process.env.RAILWAY_ENVIRONMENT_NAME
+  if (environment !== 'production' && environment !== 'staging')
+    return new Response(null, { status: 404 })
   const origin = req.headers.get('origin')
   const trusted = getEnv().FUNNEL_URL
   if (
     !origin ||
-    (origin !== 'https://funnel-staging-c4a5.up.railway.app' &&
+    ((environment !== 'staging' || origin !== 'https://funnel-staging-c4a5.up.railway.app') &&
       (!trusted || origin !== new URL(trusted).origin))
   )
     return new Response(null, { status: 403 })

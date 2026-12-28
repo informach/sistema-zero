@@ -1829,27 +1829,25 @@ export const seeds = [
     key: 'referrals-ambassador-link',
     channel: 'email' as const,
     name: 'Página do embaixador (e-mail)',
-    // Os DOIS presentes (20/10/2026): Kids, com o cadastro do responsável, e adulto, com o
-    // cadastro da própria pessoa. A página mostra um link para cada um.
-    subject: 'Sua página de embaixador do Sistema Zero está pronta, {{nome}}',
+    subject: 'Seu painel de embaixador do Sistema Zero está pronto, {{nome}}',
     variables: ['nome', 'link'],
     body: emailLayout({
-      preheader: 'Presenteie crianças e adultos que você conhece com 7 dias de curso e de Mural.',
-      title: 'Sua página de embaixador está pronta, {{nome}}',
+      preheader: 'Escolha um curso do Família e copie seu link de indicação.',
+      title: 'Seu painel está pronto, {{nome}}',
       content: [
         p(
-          'Você agora é embaixador(a) do <strong>Sistema Zero</strong> e pode dar dois presentes, sem custo para quem recebe: o curso <strong>Cadê Todo Mundo?</strong> para crianças, com o cadastro feito pelo responsável, e a versão adulta do curso para adultos, com o cadastro da própria pessoa.',
+          'Uma conversa sobre os desafios de cuidar de uma criança pode ser um bom ponto de partida para indicar um curso.',
         ),
         p(
-          'Cada presente vale 7 dias a partir do cadastro pelo link, com o curso e a participação no Mural.',
+          'Abra seu painel, escolha um curso do <strong>Sistema Zero Família</strong> e copie o link de indicação. A página do curso apresenta as aulas e o preço. Para quem já decidiu comprar, há um link direto de pagamento.',
         ),
         p(
-          'Na sua página você encontra um link para cada presente e também pode enviar convites por e-mail.',
+          'A compra avulsa registra a indicação. Se a pessoa fizer a primeira assinatura com o mesmo e-mail dentro do prazo, você pode receber um bônus. Confira as condições e acompanhe o andamento no painel.',
         ),
-        ctaButton('Abrir minha página', '{{link}}'),
+        ctaButton('Abrir meu painel', '{{link}}'),
         divider,
         small(
-          'Guarde este e-mail: o link acima é a sua chave de acesso à página, sem senha. Se suspeitar que ele vazou, fale com a gente para gerar outro.',
+          'Guarde este e-mail só para você. O botão dá acesso à sua chave Pix. Compartilhe apenas os links dos cursos que estão dentro do painel.',
         ),
         fallbackLink('{{link}}'),
       ].join('\n'),
@@ -2241,16 +2239,16 @@ export const seeds = [
     subject: '{{indicador}} indicou {{oferta}} para a sua família',
     variables: ['nome', 'indicador', 'oferta', 'link'],
     body: emailLayout({
-      preheader: 'Veja com calma o que a oferta inclui antes de decidir.',
+      preheader: 'Conheça o curso e veja se ele faz sentido para a sua rotina.',
       title: '{{nome}}, {{indicador}} lembrou da sua família',
       content: [
         p(
           '<strong>{{indicador}}</strong> lembrou de vocês e indicou <strong>{{oferta}}</strong>, do Sistema Zero.',
         ),
         p(
-          'No link abaixo você conhece a oferta com calma: o que ela inclui, para quem é e o preço. Comprar ou não é decisão de vocês.',
+          'Veja o que vai aprender e confira o preço antes de decidir. Este é um curso pago. Quem fez a indicação pode receber um bônus caso você assine o Sistema Zero depois de comprar o curso.',
         ),
-        ctaButton('Conhecer a oferta', '{{link}}'),
+        ctaButton('Conhecer o curso', '{{link}}'),
         divider,
         small(
           'Este é um convite único: {{indicador}} nos passou o seu e-mail só para isso. Se não tiver interesse, pode ignorar, que a gente não escreve de novo.',
@@ -2268,7 +2266,7 @@ export const seeds = [
     subject: '{{indicador}} indicou {{oferta}} para você',
     variables: ['nome', 'indicador', 'oferta', 'link'],
     body: emailLayout({
-      preheader: 'Veja com calma o que a oferta inclui antes de decidir.',
+      preheader: 'Conheça o curso e veja se ele faz sentido para a sua rotina.',
       title: '{{indicador}} lembrou de você',
       content: [
         p('Oi, {{nome}}.'),
@@ -2340,21 +2338,22 @@ export const seeds = [
     key: 'referrals-bonus-eligible',
     channel: 'email' as const,
     name: 'Bônus do embaixador liberado (e-mail)',
-    // Vale para os dois presentes (Kids e adulto): quem assinou pode ser a família ou o adulto.
     subject: 'Seu bônus de embaixador foi liberado, {{nome}}',
     variables: ['nome', 'valor', 'link'],
     body: emailLayout({
-      preheader: 'Uma pessoa que recebeu o seu presente assinou a Comunidade dos Criadores.',
+      preheader: 'Confira sua chave Pix no painel para receber o bônus.',
       title: 'Seu bônus foi liberado, {{nome}}',
       content: [
         p(
-          'Uma pessoa que recebeu o presente pelo seu link assinou a <strong>Comunidade dos Criadores</strong>. O período de garantia passou e o seu bônus de <strong>{{valor}}</strong> está liberado.',
+          'Uma pessoa que você indicou assinou o <strong>Sistema Zero</strong>. A conferência terminou e seu bônus de <strong>{{valor}}</strong> está liberado.',
         ),
-        p('Para receber, cadastre ou confira a sua chave Pix na sua página de embaixador.'),
-        ctaButton('Abrir minha página', '{{link}}'),
+        p(
+          'Confira sua chave Pix na seção Bônus. Se ainda não cadastrou uma chave, salve-a no painel para que a equipe possa fazer o pagamento.',
+        ),
+        ctaButton('Conferir minha chave Pix', '{{link}}'),
         divider,
         small(
-          'O bônus é um agradecimento único por indicação que virar assinatura. O pagamento é por Pix, na chave que você cadastrar, normalmente em poucos dias. Ele não é salário nem renda garantida e não cria vínculo com a plataforma.',
+          'O pagamento é feito pela equipe após a liberação. Guarde este link só para você. Nunca envie sua chave em resposta a este e-mail.',
         ),
         fallbackLink('{{link}}'),
       ].join('\n'),

@@ -38,7 +38,8 @@ Astro.response.headers.set('cache-control', 'public, max-age=300, stale-while-re
     </p>
     {commercial && (
       <p class="mt-4 text-muted">
-        Aqui você encontra as condições dos cursos avulsos. Os termos da assinatura são apresentados no Família antes da contratação.
+        Aqui você encontra as condições dos cursos avulsos.
+        {process.env.RAILWAY_ENVIRONMENT_NAME==='production' && <a class="underline" href="/familia/termos-2026-12-v1.txt">Consulte as condições do Família Completa e dos perfis adicionais.</a>} Os termos da assinatura são apresentados no Família antes da contratação.
         Para consultar uma compra anterior, <a class="underline" href="/entrar#compras">acesse sua conta</a>.
       </p>
     )}

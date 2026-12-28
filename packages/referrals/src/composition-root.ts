@@ -1,4 +1,5 @@
 import { createLogger, type Logger, serializeError } from '@sistemazero/core/logging'
+import { FAMILY_REFERRAL_BONUS } from '@sistemazero/core/referrals'
 import { AcquisitionMaintenanceService } from './application/acquisitions/acquisition-maintenance.service'
 import { AcquisitionReportsService } from './application/acquisitions/acquisition-reports.service'
 import { AmbassadorOffersService } from './application/ambassador-offers/ambassador-offers.service'
@@ -220,8 +221,11 @@ export function createApplication(env: Env): Application {
     links,
     reports,
     funnelPublicUrl: env.FUNNEL_PUBLIC_URL,
-    bonusAmountCents: env.BONUS_AMOUNT_CENTS,
-    bonusAnnualAmountCents: env.BONUS_ANNUAL_AMOUNT_CENTS,
+    // As duas vitrines pessoais seguem a mesma tabela que familyBaseBonusCents.
+    // Acordos, aquisições anteriores e campanhas continuam com as próprias condições.
+    bonusAmountCents: FAMILY_REFERRAL_BONUS.monthly,
+    bonusAnnualAmountCents: FAMILY_REFERRAL_BONUS.annual,
+    bonusWindowDays: env.BONUS_WINDOW_DAYS,
     webhooks: {
       handle: recordConversion,
       processedWebhooks,

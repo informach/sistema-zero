@@ -199,6 +199,7 @@ def montar_arquivos():
         fonte = PAIS_VIDEO[n]['clipes']
         fontes[n] = fonte
         md = [f'# Aula {n} · {a["titulo"]}\n',
+              *(['Quando a Helena começar a falar, mostrar a [identificação em duas linhas](../../../../../art/aulas/estudio/identificacao-pais-helena.svg) por cinco segundos. Na primeira linha, “Helena Oliveira”. Na segunda, “Educadora e engenheira de software”. Deixar a faixa das legendas livre e manter a fala original.\n'] if n == 1 else []),
               f'{a["objetivo"]} · Faça você: 1. {a["praticas"][0]} 2. {a["praticas"][1]} (as respostas ficam no manifesto e no `praticas-adultos/pais.txt`; o vídeo não as diz) · Ordem: vídeos 1, 2 e 3 e o Faça você, que fecha a aula.\n',
               f'Fala completa e Na tela: [roteiro da aula](../{SLUG}-{n:02d}-{a["id"]}.roteiro.md). As âncoras abaixo são trechos literais dessa fala; o tempo de cada uma vem do áudio gerado. Nas pausas, a imagem fica parada, a Helena fica em `escuta` com a boca em repouso e nada se revela. Nos planos `detalhe` e `comparacao`, só a voz conduz.\n']
         for parte, key, c in zip(a['partes'], chaves(n), fonte, strict=True):

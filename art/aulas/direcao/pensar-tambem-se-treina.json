@@ -409,7 +409,18 @@
       "origem": "docs/aulas-interativas/pais/pensar-tambem-se-treina/pensar-tambem-se-treina-aula-1.roteiro.md",
       "hashFala": "88567a3bea760372275d0a51a6877632c5c4ce458e16b8f36602e8a4ddf078ae",
       "locutor": "helena",
-      "direcao": "Helena em plano médio na sala, com a folha do Dedé coberta pelo papel na mesa ao fundo e só a primeira linha legível"
+      "direcao": "Helena em plano médio na sala, com a folha do Dedé coberta pelo papel na mesa ao fundo e só a primeira linha legível",
+      "identificacaoVisual": {
+        "nome": "Helena Oliveira",
+        "formacao": "Educadora e engenheira de software",
+        "arte": "identificacao-pais-helena.svg",
+        "duracaoS": 5,
+        "x": 616,
+        "y": 640,
+        "largura": 1220,
+        "altura": 230,
+        "ancora": "Oi! Eu sou a Helena,"
+      }
     },
     {
       "clipe": "video-a1-por-que",

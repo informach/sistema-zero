@@ -1,0 +1,2137 @@
+{
+  "versao": 1,
+  "cenario": "aliado-estudio",
+  "esperaViva": true,
+  "atores": [
+    {
+      "id": "helena",
+      "x": 501,
+      "y": 68,
+      "escala": 2.29,
+      "ate": {
+        "fala": "O primeiro jeito é assistir. O Dedé tá vendo um vídeo de alguém jogando. Fica de olho no carro amarelo.",
+        "offset": -0.3,
+        "fim": false
+      },
+      "retornos": [
+        {
+          "x": 501,
+          "y": 68,
+          "escala": 2.29,
+          "de": {
+            "fala": "Ele percebeu a ultrapassagem. Pode até ter pensado que era melhor frear antes. Mas, no vídeo, quem tava com o controle na mão era outra pessoa.",
+            "offset": 1.97,
+            "fim": false
+          },
+          "ate": {
+            "fala": "Vai jogar nessa pista também, filho?",
+            "offset": -0.36,
+            "fim": false
+          }
+        },
+        {
+          "x": 501,
+          "y": 68,
+          "escala": 2.29,
+          "de": {
+            "fala": "Mas tem uma coisa",
+            "offset": -0.55,
+            "fim": false
+          },
+          "ate": {
+            "fala": "Quem fez a pista. E se o Dedé pudesse decidir por onde os carros vão passar? Aí a gente chega ao terceiro jeito de usar a tela, criar. Pra você sentir a diferença, vou pegar um brinquedo que muita gente tem em casa.",
+            "offset": 0.98,
+            "fim": true
+          }
+        }
+      ]
+    },
+    {
+      "id": "julio",
+      "x": 452,
+      "y": 53,
+      "escala": 2.35,
+      "de": {
+        "fala": "O primeiro jeito é assistir. O Dedé tá vendo um vídeo de alguém jogando. Fica de olho no carro amarelo.",
+        "offset": -0.3,
+        "fim": false
+      },
+      "ate": {
+        "fala": "Ele percebeu a ultrapassagem. Pode até ter pensado que era melhor frear antes. Mas, no vídeo, quem tava com o controle na mão era outra pessoa.",
+        "offset": 1.87,
+        "fim": false
+      },
+      "retornos": [
+        {
+          "x": 452,
+          "y": 53,
+          "escala": 2.35,
+          "de": {
+            "fala": "Vai jogar nessa pista também, filho?",
+            "offset": -0.36,
+            "fim": false
+          },
+          "ate": {
+            "fala": "Esse é o segundo jeito, jogar. Lá vem a mesma curva. Se ele entrar muito rápido, o carro sai da pista.",
+            "offset": 0.48,
+            "fim": false
+          }
+        }
+      ]
+    },
+    {
+      "id": "dede-inventor",
+      "x": 1339,
+      "y": 207,
+      "escala": 2.1,
+      "de": {
+        "fala": "O primeiro jeito é assistir. O Dedé tá vendo um vídeo de alguém jogando. Fica de olho no carro amarelo.",
+        "offset": -0.3,
+        "fim": false
+      },
+      "ate": {
+        "fala": "Ele percebeu a ultrapassagem. Pode até ter pensado que era melhor frear antes. Mas, no vídeo, quem tava com o controle na mão era outra pessoa.",
+        "offset": 1.87,
+        "fim": false
+      },
+      "retornos": [
+        {
+          "x": 1339,
+          "y": 207,
+          "escala": 2.1,
+          "de": {
+            "fala": "Vai jogar nessa pista também, filho?",
+            "offset": -0.36,
+            "fim": false
+          },
+          "ate": {
+            "fala": "Esse é o segundo jeito, jogar. Lá vem a mesma curva. Se ele entrar muito rápido, o carro sai da pista.",
+            "offset": 0.48,
+            "fim": false
+          }
+        }
+      ]
+    }
+  ],
+  "pecas": [
+    {
+      "id": "pista-escolha",
+      "arte": "aliado-pista-escolha",
+      "x": 863,
+      "y": 196,
+      "escala": 1,
+      "de": {
+        "fala": "Pra responder",
+        "offset": -0.07,
+        "fim": false
+      },
+      "ate": {
+        "fala": "Lembra das duas páginas do caderno? Vamos fazer uma comparação parecida, só que agora com uma corrida de carros.",
+        "offset": -0.05,
+        "fim": false
+      },
+      "frente": false,
+      "entrada": "crescer",
+      "seca": true
+    },
+    {
+      "id": "livro",
+      "arte": "aliado-livro",
+      "x": 0,
+      "y": 0,
+      "escala": 1,
+      "de": {
+        "fala": "Lembra das duas páginas do caderno? Vamos fazer uma comparação parecida, só que agora com uma corrida de carros.",
+        "offset": -0.03,
+        "fim": false
+      },
+      "ate": {
+        "fala": "Vamos fazer uma",
+        "offset": 0.44,
+        "fim": false
+      },
+      "frente": true,
+      "entrada": "fixa",
+      "seca": true,
+      "fundoIntegral": true
+    },
+    {
+      "id": "pagina0",
+      "arte": "aliado-pagina0",
+      "x": 211,
+      "y": 113,
+      "escala": 1,
+      "de": {
+        "fala": "Lembra das duas páginas do caderno? Vamos fazer uma comparação parecida, só que agora com uma corrida de carros.",
+        "offset": -0.03,
+        "fim": false
+      },
+      "ate": {
+        "fala": "Vamos fazer uma",
+        "offset": 0.44,
+        "fim": false
+      },
+      "frente": true,
+      "entrada": "fixa",
+      "seca": true
+    },
+    {
+      "id": "tenis",
+      "arte": "aliado-tenis",
+      "x": 211,
+      "y": 330,
+      "escala": 1,
+      "de": {
+        "fala": "Lembra das duas páginas do caderno? Vamos fazer uma comparação parecida, só que agora com uma corrida de carros.",
+        "offset": -0.03,
+        "fim": false
+      },
+      "ate": {
+        "fala": "Vamos fazer uma",
+        "offset": 0.44,
+        "fim": false
+      },
+      "frente": true,
+      "entrada": "fixa",
+      "seca": true
+    },
+    {
+      "id": "pagina1",
+      "arte": "aliado-pagina1",
+      "x": 1053,
+      "y": 113,
+      "escala": 1,
+      "de": {
+        "fala": "Lembra das duas páginas do caderno? Vamos fazer uma comparação parecida, só que agora com uma corrida de carros.",
+        "offset": -0.03,
+        "fim": false
+      },
+      "ate": {
+        "fala": "Vamos fazer uma",
+        "offset": 0.44,
+        "fim": false
+      },
+      "frente": true,
+      "entrada": "fixa",
+      "seca": true
+    },
+    {
+      "id": "cachorro",
+      "arte": "aliado-cachorro",
+      "x": 1053,
+      "y": 330,
+      "escala": 1,
+      "de": {
+        "fala": "Lembra das duas páginas do caderno? Vamos fazer uma comparação parecida, só que agora com uma corrida de carros.",
+        "offset": -0.03,
+        "fim": false
+      },
+      "ate": {
+        "fala": "Vamos fazer uma",
+        "offset": 0.44,
+        "fim": false
+      },
+      "frente": true,
+      "entrada": "fixa",
+      "seca": true
+    },
+    {
+      "id": "pista-corrida",
+      "arte": "aliado-pista-corrida",
+      "x": 863,
+      "y": 196,
+      "escala": 1,
+      "de": {
+        "fala": "Vamos fazer uma",
+        "offset": 0.46,
+        "fim": false
+      },
+      "ate": {
+        "fala": "O primeiro jeito é assistir. O Dedé tá vendo um vídeo de alguém jogando. Fica de olho no carro amarelo.",
+        "offset": -0.3,
+        "fim": false
+      },
+      "frente": false,
+      "entrada": "fixa",
+      "seca": true
+    },
+    {
+      "id": "sala",
+      "arte": "aliado-sala",
+      "x": 0,
+      "y": 0,
+      "escala": 1,
+      "de": {
+        "fala": "O primeiro jeito é assistir. O Dedé tá vendo um vídeo de alguém jogando. Fica de olho no carro amarelo.",
+        "offset": -0.3,
+        "fim": false
+      },
+      "ate": {
+        "fala": "Ele percebeu a ultrapassagem. Pode até ter pensado que era melhor frear antes. Mas, no vídeo, quem tava com o controle na mão era outra pessoa.",
+        "offset": 1.87,
+        "fim": false
+      },
+      "frente": false,
+      "entrada": "fixa",
+      "seca": true,
+      "fundoIntegral": true
+    },
+    {
+      "id": "manta",
+      "arte": "aliado-manta",
+      "x": 0,
+      "y": 0,
+      "escala": 1,
+      "de": {
+        "fala": "O primeiro jeito é assistir. O Dedé tá vendo um vídeo de alguém jogando. Fica de olho no carro amarelo.",
+        "offset": -0.3,
+        "fim": false
+      },
+      "ate": {
+        "fala": "Ele percebeu a ultrapassagem. Pode até ter pensado que era melhor frear antes. Mas, no vídeo, quem tava com o controle na mão era outra pessoa.",
+        "offset": 1.87,
+        "fim": false
+      },
+      "frente": true,
+      "entrada": "fixa",
+      "seca": true,
+      "fundoIntegral": true
+    },
+    {
+      "id": "sala-r",
+      "arte": "aliado-sala",
+      "x": 0,
+      "y": 0,
+      "escala": 1,
+      "de": {
+        "fala": "Vai jogar nessa pista também, filho?",
+        "offset": -0.36,
+        "fim": false
+      },
+      "ate": {
+        "fala": "Esse é o segundo jeito, jogar. Lá vem a mesma curva. Se ele entrar muito rápido, o carro sai da pista.",
+        "offset": 0.48,
+        "fim": false
+      },
+      "frente": false,
+      "entrada": "fixa",
+      "seca": true,
+      "fundoIntegral": true
+    },
+    {
+      "id": "manta-r",
+      "arte": "aliado-manta",
+      "x": 0,
+      "y": 0,
+      "escala": 1,
+      "de": {
+        "fala": "Vai jogar nessa pista também, filho?",
+        "offset": -0.36,
+        "fim": false
+      },
+      "ate": {
+        "fala": "Esse é o segundo jeito, jogar. Lá vem a mesma curva. Se ele entrar muito rápido, o carro sai da pista.",
+        "offset": 0.48,
+        "fim": false
+      },
+      "frente": true,
+      "entrada": "fixa",
+      "seca": true,
+      "fundoIntegral": true
+    },
+    {
+      "id": "pronto",
+      "arte": "aliado-pronto",
+      "x": 558,
+      "y": 81,
+      "escala": 1,
+      "de": {
+        "fala": "O primeiro jeito é assistir. O Dedé tá vendo um vídeo de alguém jogando. Fica de olho no carro amarelo.",
+        "offset": -0.3,
+        "fim": false
+      },
+      "ate": {
+        "fala": "O primeiro jeito é assistir. O Dedé tá vendo um vídeo de alguém jogando. Fica de olho no carro amarelo.",
+        "offset": 2.06,
+        "fim": false
+      },
+      "frente": true,
+      "entrada": "fixa",
+      "seca": true
+    },
+    {
+      "id": "tv-pista",
+      "arte": "aliado-tv-pista",
+      "x": 0,
+      "y": 0,
+      "escala": 1,
+      "de": {
+        "fala": "tá vendo um vídeo",
+        "offset": 0.19,
+        "fim": false
+      },
+      "ate": {
+        "fala": "Ele percebeu a ultrapassagem. Pode até ter pensado que era melhor frear antes. Mas, no vídeo, quem tava com o controle na mão era outra pessoa.",
+        "offset": 2.47,
+        "fim": false
+      },
+      "frente": true,
+      "entrada": "fixa",
+      "seca": true,
+      "fundoIntegral": true
+    },
+    {
+      "id": "tv-filme",
+      "arte": "aliado-tv-filme",
+      "x": 0,
+      "y": 0,
+      "escala": 1,
+      "de": {
+        "fala": "tá vendo um vídeo",
+        "offset": 0.19,
+        "fim": false
+      },
+      "ate": {
+        "fala": "Ele percebeu a ultrapassagem. Pode até ter pensado que era melhor frear antes. Mas, no vídeo, quem tava com o controle na mão era outra pessoa.",
+        "offset": 2.47,
+        "fim": false
+      },
+      "frente": true,
+      "entrada": "fixa",
+      "seca": true,
+      "fundoIntegral": true
+    },
+    {
+      "id": "ver",
+      "arte": "aliado-ver",
+      "x": 247,
+      "y": 105,
+      "escala": 1,
+      "de": {
+        "fala": "tá vendo um vídeo",
+        "offset": 0.19,
+        "fim": false
+      },
+      "ate": {
+        "fala": "Ele percebeu a ultrapassagem. Pode até ter pensado que era melhor frear antes. Mas, no vídeo, quem tava com o controle na mão era outra pessoa.",
+        "offset": 2.47,
+        "fim": false
+      },
+      "frente": true,
+      "entrada": "fixa",
+      "seca": true
+    },
+    {
+      "id": "auto-amarelo",
+      "arte": "aliado-auto-amarelo",
+      "x": 344.02,
+      "y": 428.22,
+      "escala": 1,
+      "de": {
+        "fala": "tá vendo um vídeo",
+        "offset": 0.19,
+        "fim": false
+      },
+      "ate": {
+        "fala": "Ele percebeu a ultrapassagem. Pode até ter pensado que era melhor frear antes. Mas, no vídeo, quem tava com o controle na mão era outra pessoa.",
+        "offset": 2.47,
+        "fim": false
+      },
+      "frente": true,
+      "entrada": "fixa",
+      "seca": true,
+      "mover": [
+        {
+          "em": {
+            "fala": "Vai, vai, vai! Ih, perdeu na última curva!",
+            "offset": -3.6,
+            "fim": false
+          },
+          "x": 733.4,
+          "y": 428.22,
+          "duracao": 3.28,
+          "arco": 0,
+          "graus": 0.0
+        },
+        {
+          "em": {
+            "fala": "Vai, vai, vai! Ih, perdeu na última curva!",
+            "offset": -0.32,
+            "fim": false
+          },
+          "x": 787.48,
+          "y": 428.22,
+          "duracao": 0.42,
+          "arco": 0,
+          "graus": 0.0
+        },
+        {
+          "em": {
+            "fala": "Vai, vai, vai! Ih, perdeu na última curva!",
+            "offset": 0.1,
+            "fim": false
+          },
+          "x": 826.15,
+          "y": 441.45,
+          "duracao": 0.096,
+          "arco": 0,
+          "graus": -15.86
+        },
+        {
+          "em": {
+            "fala": "Vai, vai, vai! Ih, perdeu na última curva!",
+            "offset": 0.196,
+            "fim": false
+          },
+          "x": 854.34,
+          "y": 451.82,
+          "duracao": 0.096,
+          "arco": 0,
+          "graus": -34.95
+        },
+        {
+          "em": {
+            "fala": "Vai, vai, vai! Ih, perdeu na última curva!",
+            "offset": 0.292,
+            "fim": false
+          },
+          "x": 881.39,
+          "y": 450.8,
+          "duracao": 0.096,
+          "arco": 0,
+          "graus": -51.15
+        },
+        {
+          "em": {
+            "fala": "Vai, vai, vai! Ih, perdeu na última curva!",
+            "offset": 0.388,
+            "fim": false
+          },
+          "x": 905.99,
+          "y": 431.88,
+          "duracao": 0.096,
+          "arco": 0,
+          "graus": -60.23
+        },
+        {
+          "em": {
+            "fala": "Vai, vai, vai! Ih, perdeu na última curva!",
+            "offset": 0.484,
+            "fim": false
+          },
+          "x": 926.58,
+          "y": 397.61,
+          "duracao": 0.096,
+          "arco": 0,
+          "graus": -61.91
+        },
+        {
+          "em": {
+            "fala": "Vai, vai, vai! Ih, perdeu na última curva!",
+            "offset": 0.58,
+            "fim": false
+          },
+          "x": 946.4,
+          "y": 352.04,
+          "duracao": 0.096,
+          "arco": 0,
+          "graus": -56.71
+        },
+        {
+          "em": {
+            "fala": "Vai, vai, vai! Ih, perdeu na última curva!",
+            "offset": 0.676,
+            "fim": false
+          },
+          "x": 972.72,
+          "y": 298.49,
+          "duracao": 0.096,
+          "arco": 0,
+          "graus": -45.05
+        },
+        {
+          "em": {
+            "fala": "Vai, vai, vai! Ih, perdeu na última curva!",
+            "offset": 0.772,
+            "fim": false
+          },
+          "x": 1015.14,
+          "y": 244.0,
+          "duracao": 0.096,
+          "arco": 0,
+          "graus": -28.91
+        },
+        {
+          "em": {
+            "fala": "Vai, vai, vai! Ih, perdeu na última curva!",
+            "offset": 0.868,
+            "fim": false
+          },
+          "x": 1078.84,
+          "y": 201.0,
+          "duracao": 0.096,
+          "arco": 0,
+          "graus": -12.75
+        },
+        {
+          "em": {
+            "fala": "Vai, vai, vai! Ih, perdeu na última curva!",
+            "offset": 0.964,
+            "fim": false
+          },
+          "x": 1162.66,
+          "y": 178.1,
+          "duracao": 0.096,
+          "arco": 0,
+          "graus": 0.0
+        },
+        {
+          "em": {
+            "fala": "Vai, vai, vai! Ih, perdeu na última curva!",
+            "offset": 1.06,
+            "fim": false
+          },
+          "x": 1249.59,
+          "y": 172.71,
+          "duracao": 0.104,
+          "arco": 0,
+          "graus": 12.8
+        },
+        {
+          "em": {
+            "fala": "Vai, vai, vai! Ih, perdeu na última curva!",
+            "offset": 1.164,
+            "fim": false
+          },
+          "x": 1326.14,
+          "y": 182.0,
+          "duracao": 0.104,
+          "arco": 0,
+          "graus": 29.23
+        },
+        {
+          "em": {
+            "fala": "Vai, vai, vai! Ih, perdeu na última curva!",
+            "offset": 1.268,
+            "fim": false
+          },
+          "x": 1390.39,
+          "y": 208.0,
+          "duracao": 0.104,
+          "arco": 0,
+          "graus": 45.95
+        },
+        {
+          "em": {
+            "fala": "Vai, vai, vai! Ih, perdeu na última curva!",
+            "offset": 1.372,
+            "fim": false
+          },
+          "x": 1436.85,
+          "y": 245.79,
+          "duracao": 0.104,
+          "arco": 0,
+          "graus": 58.37
+        },
+        {
+          "em": {
+            "fala": "Vai, vai, vai! Ih, perdeu na última curva!",
+            "offset": 1.476,
+            "fim": false
+          },
+          "x": 1466.09,
+          "y": 286.2,
+          "duracao": 0.104,
+          "arco": 0,
+          "graus": 64.37
+        },
+        {
+          "em": {
+            "fala": "Vai, vai, vai! Ih, perdeu na última curva!",
+            "offset": 1.58,
+            "fim": false
+          },
+          "x": 1482.42,
+          "y": 322.69,
+          "duracao": 0.104,
+          "arco": 0,
+          "graus": 63.54
+        },
+        {
+          "em": {
+            "fala": "Vai, vai, vai! Ih, perdeu na última curva!",
+            "offset": 1.684,
+            "fim": false
+          },
+          "x": 1488.56,
+          "y": 352.43,
+          "duracao": 0.104,
+          "arco": 0,
+          "graus": 55.11
+        },
+        {
+          "em": {
+            "fala": "Vai, vai, vai! Ih, perdeu na última curva!",
+            "offset": 1.788,
+            "fim": false
+          },
+          "x": 1486.66,
+          "y": 377.97,
+          "duracao": 0.104,
+          "arco": 0,
+          "graus": 38.55
+        },
+        {
+          "em": {
+            "fala": "Vai, vai, vai! Ih, perdeu na última curva!",
+            "offset": 1.892,
+            "fim": false
+          },
+          "x": 1488.71,
+          "y": 405.18,
+          "duracao": 0.104,
+          "arco": 0,
+          "graus": 17.66
+        },
+        {
+          "em": {
+            "fala": "Vai, vai, vai! Ih, perdeu na última curva!",
+            "offset": 1.996,
+            "fim": false
+          },
+          "x": 1514.18,
+          "y": 428.22,
+          "duracao": 0.104,
+          "arco": 0,
+          "graus": 0.0
+        },
+        {
+          "em": {
+            "fala": "Vai, vai, vai! Ih, perdeu na última curva!",
+            "offset": 2.1,
+            "fim": false
+          },
+          "x": 1552.04,
+          "y": 428.22,
+          "duracao": 0.53,
+          "arco": 0,
+          "graus": 0.0
+        }
+      ]
+    },
+    {
+      "id": "auto-vermelho",
+      "arte": "aliado-auto-vermelho",
+      "x": 241.27,
+      "y": 495.82,
+      "escala": 1,
+      "de": {
+        "fala": "tá vendo um vídeo",
+        "offset": 0.19,
+        "fim": false
+      },
+      "ate": {
+        "fala": "Ele percebeu a ultrapassagem. Pode até ter pensado que era melhor frear antes. Mas, no vídeo, quem tava com o controle na mão era outra pessoa.",
+        "offset": 2.47,
+        "fim": false
+      },
+      "frente": true,
+      "entrada": "fixa",
+      "seca": true,
+      "mover": [
+        {
+          "em": {
+            "fala": "Vai, vai, vai! Ih, perdeu na última curva!",
+            "offset": -3.6,
+            "fim": false
+          },
+          "x": 603.61,
+          "y": 495.82,
+          "duracao": 3.28,
+          "arco": 0,
+          "graus": 0.0
+        },
+        {
+          "em": {
+            "fala": "Vai, vai, vai! Ih, perdeu na última curva!",
+            "offset": -0.32,
+            "fim": false
+          },
+          "x": 787.48,
+          "y": 495.82,
+          "duracao": 0.65,
+          "arco": 0,
+          "graus": 0.0
+        },
+        {
+          "em": {
+            "fala": "Vai, vai, vai! Ih, perdeu na última curva!",
+            "offset": 0.33,
+            "fim": false
+          },
+          "x": 844.63,
+          "y": 506.47,
+          "duracao": 0.065,
+          "arco": 0,
+          "graus": -15.86
+        },
+        {
+          "em": {
+            "fala": "Vai, vai, vai! Ih, perdeu na última curva!",
+            "offset": 0.395,
+            "fim": false
+          },
+          "x": 893.07,
+          "y": 507.23,
+          "duracao": 0.065,
+          "arco": 0,
+          "graus": -34.95
+        },
+        {
+          "em": {
+            "fala": "Vai, vai, vai! Ih, perdeu na última curva!",
+            "offset": 0.46,
+            "fim": false
+          },
+          "x": 934.04,
+          "y": 493.21,
+          "duracao": 0.065,
+          "arco": 0,
+          "graus": -51.15
+        },
+        {
+          "em": {
+            "fala": "Vai, vai, vai! Ih, perdeu na última curva!",
+            "offset": 0.525,
+            "fim": false
+          },
+          "x": 964.67,
+          "y": 465.44,
+          "duracao": 0.065,
+          "arco": 0,
+          "graus": -60.23
+        },
+        {
+          "em": {
+            "fala": "Vai, vai, vai! Ih, perdeu na última curva!",
+            "offset": 0.59,
+            "fim": false
+          },
+          "x": 986.21,
+          "y": 429.44,
+          "duracao": 0.065,
+          "arco": 0,
+          "graus": -61.91
+        },
+        {
+          "em": {
+            "fala": "Vai, vai, vai! Ih, perdeu na última curva!",
+            "offset": 0.655,
+            "fim": false
+          },
+          "x": 1002.91,
+          "y": 389.14,
+          "duracao": 0.065,
+          "arco": 0,
+          "graus": -56.71
+        },
+        {
+          "em": {
+            "fala": "Vai, vai, vai! Ih, perdeu na última curva!",
+            "offset": 0.72,
+            "fim": false
+          },
+          "x": 1020.56,
+          "y": 346.25,
+          "duracao": 0.065,
+          "arco": 0,
+          "graus": -45.05
+        },
+        {
+          "em": {
+            "fala": "Vai, vai, vai! Ih, perdeu na última curva!",
+            "offset": 0.785,
+            "fim": false
+          },
+          "x": 1047.82,
+          "y": 303.17,
+          "duracao": 0.065,
+          "arco": 0,
+          "graus": -28.91
+        },
+        {
+          "em": {
+            "fala": "Vai, vai, vai! Ih, perdeu na última curva!",
+            "offset": 0.85,
+            "fim": false
+          },
+          "x": 1093.76,
+          "y": 266.93,
+          "duracao": 0.065,
+          "arco": 0,
+          "graus": -12.75
+        },
+        {
+          "em": {
+            "fala": "Vai, vai, vai! Ih, perdeu na última curva!",
+            "offset": 0.915,
+            "fim": false
+          },
+          "x": 1162.66,
+          "y": 245.7,
+          "duracao": 0.065,
+          "arco": 0,
+          "graus": 0.0
+        },
+        {
+          "em": {
+            "fala": "Vai, vai, vai! Ih, perdeu na última curva!",
+            "offset": 0.98,
+            "fim": false
+          },
+          "x": 1234.62,
+          "y": 238.63,
+          "duracao": 0.066,
+          "arco": 0,
+          "graus": 12.8
+        },
+        {
+          "em": {
+            "fala": "Vai, vai, vai! Ih, perdeu na última curva!",
+            "offset": 1.046,
+            "fim": false
+          },
+          "x": 1293.13,
+          "y": 241.0,
+          "duracao": 0.066,
+          "arco": 0,
+          "graus": 29.23
+        },
+        {
+          "em": {
+            "fala": "Vai, vai, vai! Ih, perdeu na última curva!",
+            "offset": 1.112,
+            "fim": false
+          },
+          "x": 1341.81,
+          "y": 255.01,
+          "duracao": 0.066,
+          "arco": 0,
+          "graus": 45.95
+        },
+        {
+          "em": {
+            "fala": "Vai, vai, vai! Ih, perdeu na última curva!",
+            "offset": 1.178,
+            "fim": false
+          },
+          "x": 1379.3,
+          "y": 281.25,
+          "duracao": 0.066,
+          "arco": 0,
+          "graus": 58.37
+        },
+        {
+          "em": {
+            "fala": "Vai, vai, vai! Ih, perdeu na última curva!",
+            "offset": 1.244,
+            "fim": false
+          },
+          "x": 1405.14,
+          "y": 315.44,
+          "duracao": 0.066,
+          "arco": 0,
+          "graus": 64.37
+        },
+        {
+          "em": {
+            "fala": "Vai, vai, vai! Ih, perdeu na última curva!",
+            "offset": 1.31,
+            "fim": false
+          },
+          "x": 1421.9,
+          "y": 352.81,
+          "duracao": 0.066,
+          "arco": 0,
+          "graus": 63.54
+        },
+        {
+          "em": {
+            "fala": "Vai, vai, vai! Ih, perdeu na última curva!",
+            "offset": 1.376,
+            "fim": false
+          },
+          "x": 1433.11,
+          "y": 391.09,
+          "duracao": 0.066,
+          "arco": 0,
+          "graus": 55.11
+        },
+        {
+          "em": {
+            "fala": "Vai, vai, vai! Ih, perdeu na última curva!",
+            "offset": 1.442,
+            "fim": false
+          },
+          "x": 1444.54,
+          "y": 430.84,
+          "duracao": 0.066,
+          "arco": 0,
+          "graus": 38.55
+        },
+        {
+          "em": {
+            "fala": "Vai, vai, vai! Ih, perdeu na última curva!",
+            "offset": 1.508,
+            "fim": false
+          },
+          "x": 1468.2,
+          "y": 469.6,
+          "duracao": 0.066,
+          "arco": 0,
+          "graus": 17.66
+        },
+        {
+          "em": {
+            "fala": "Vai, vai, vai! Ih, perdeu na última curva!",
+            "offset": 1.574,
+            "fim": false
+          },
+          "x": 1514.18,
+          "y": 495.82,
+          "duracao": 0.066,
+          "arco": 0,
+          "graus": 0.0
+        },
+        {
+          "em": {
+            "fala": "Vai, vai, vai! Ih, perdeu na última curva!",
+            "offset": 1.64,
+            "fim": false
+          },
+          "x": 1595.3,
+          "y": 495.82,
+          "duracao": 0.52,
+          "arco": 0,
+          "graus": 0.0
+        }
+      ]
+    },
+    {
+      "id": "tv-tempo",
+      "arte": "aliado-tv-tempo",
+      "x": 451,
+      "y": 702,
+      "escala": 1,
+      "de": {
+        "fala": "tá vendo um vídeo",
+        "offset": 0.19,
+        "fim": false
+      },
+      "ate": {
+        "fala": "Ele percebeu a ultrapassagem. Pode até ter pensado que era melhor frear antes. Mas, no vídeo, quem tava com o controle na mão era outra pessoa.",
+        "offset": 2.47,
+        "fim": false
+      },
+      "frente": true,
+      "entrada": "fixa",
+      "seca": true,
+      "mover": [
+        {
+          "em": {
+            "fala": "Vai, vai, vai! Ih, perdeu na última curva!",
+            "offset": -3.59,
+            "fim": false
+          },
+          "x": 1540,
+          "y": 702,
+          "duracao": 6.2,
+          "arco": 0
+        }
+      ]
+    },
+    {
+      "id": "pista-volante",
+      "arte": "aliado-pista-volante",
+      "x": 863,
+      "y": 196,
+      "escala": 1,
+      "de": {
+        "fala": "Ele percebeu a ultrapassagem. Pode até ter pensado que era melhor frear antes. Mas, no vídeo, quem tava com o controle na mão era outra pessoa.",
+        "offset": 2.47,
+        "fim": false
+      },
+      "ate": {
+        "fala": "Vai jogar nessa pista também, filho?",
+        "offset": -0.36,
+        "fim": false
+      },
+      "frente": false,
+      "entrada": "fixa",
+      "seca": true
+    },
+    {
+      "id": "no-sofa",
+      "arte": "aliado-no-sofa",
+      "x": 0,
+      "y": 0,
+      "escala": 1,
+      "de": {
+        "fala": "Vou! Quero ver se eu ganho com o amarelo.",
+        "offset": 0.4,
+        "fim": false
+      },
+      "ate": {
+        "fala": "Esse é o segundo jeito, jogar. Lá vem a mesma curva. Se ele entrar muito rápido, o carro sai da pista.",
+        "offset": 0.48,
+        "fim": false
+      },
+      "frente": true,
+      "entrada": "fixa",
+      "seca": true,
+      "fundoIntegral": true
+    },
+    {
+      "id": "passe",
+      "arte": "aliado-passe",
+      "x": 0,
+      "y": 0,
+      "escala": 1,
+      "de": {
+        "fala": "Vai jogar nessa pista também, filho?",
+        "offset": 1.03,
+        "fim": false
+      },
+      "ate": {
+        "fala": "Vou! Quero ver se eu ganho com o amarelo.",
+        "offset": 0.59,
+        "fim": false
+      },
+      "frente": true,
+      "entrada": "fixa",
+      "seca": true,
+      "fundoIntegral": true
+    },
+    {
+      "id": "tv-pista-r",
+      "arte": "aliado-tv-pista",
+      "x": 0,
+      "y": 0,
+      "escala": 1,
+      "de": {
+        "fala": "Esse é o segundo jeito, jogar. Lá vem a mesma curva. Se ele entrar muito rápido, o carro sai da pista.",
+        "offset": -0.11,
+        "fim": false
+      },
+      "ate": {
+        "fala": "Mas tem uma coisa",
+        "offset": -0.22,
+        "fim": false
+      },
+      "frente": true,
+      "entrada": "fixa",
+      "seca": true,
+      "fundoIntegral": true
+    },
+    {
+      "id": "tv-controle",
+      "arte": "aliado-tv-controle",
+      "x": 0,
+      "y": 0,
+      "escala": 1,
+      "de": {
+        "fala": "Esse é o segundo jeito, jogar. Lá vem a mesma curva. Se ele entrar muito rápido, o carro sai da pista.",
+        "offset": -0.11,
+        "fim": false
+      },
+      "ate": {
+        "fala": "Mas tem uma coisa",
+        "offset": -0.22,
+        "fim": false
+      },
+      "frente": true,
+      "entrada": "fixa",
+      "seca": true,
+      "fundoIntegral": true
+    },
+    {
+      "id": "pilotar",
+      "arte": "aliado-pilotar",
+      "x": 247,
+      "y": 105,
+      "escala": 1,
+      "de": {
+        "fala": "Esse é o segundo jeito, jogar. Lá vem a mesma curva. Se ele entrar muito rápido, o carro sai da pista.",
+        "offset": -0.11,
+        "fim": false
+      },
+      "ate": {
+        "fala": "Mas tem uma coisa",
+        "offset": -0.22,
+        "fim": false
+      },
+      "frente": true,
+      "entrada": "fixa",
+      "seca": true
+    },
+    {
+      "id": "auto-amarelo-r",
+      "arte": "aliado-auto-amarelo",
+      "x": 252.08799999999997,
+      "y": 428.21999999999997,
+      "escala": 1,
+      "de": {
+        "fala": "Esse é o segundo jeito, jogar. Lá vem a mesma curva. Se ele entrar muito rápido, o carro sai da pista.",
+        "offset": -0.11,
+        "fim": false
+      },
+      "ate": {
+        "fala": "Mas tem uma coisa",
+        "offset": -0.22,
+        "fim": false
+      },
+      "frente": true,
+      "entrada": "fixa",
+      "seca": true,
+      "mover": [
+        {
+          "em": {
+            "fala": "Esse é o segundo jeito, jogar. Lá vem a mesma curva. Se ele entrar muito rápido, o carro sai da pista.",
+            "offset": 0.3,
+            "fim": false
+          },
+          "x": 544.12,
+          "y": 428.22,
+          "duracao": 7.18,
+          "arco": 0
+        },
+        {
+          "em": {
+            "fala": "Dá vontade de acelerar pra passar o vermelho, né? O Dedé segura essa vontade, freia um pouquinho e consegue fazer a curva. Mas tem uma coisa que ele não escolheu. Quem pôs a curva ali?",
+            "offset": 3.47,
+            "fim": false
+          },
+          "x": 755.03,
+          "y": 428.22,
+          "duracao": 1.58,
+          "arco": 0,
+          "graus": 0.0
+        },
+        {
+          "em": {
+            "fala": "Dá vontade de acelerar pra passar o vermelho, né? O Dedé segura essa vontade, freia um pouquinho e consegue fazer a curva. Mas tem uma coisa que ele não escolheu. Quem pôs a curva ali?",
+            "offset": 5.05,
+            "fim": false
+          },
+          "x": 787.48,
+          "y": 428.22,
+          "duracao": 0.67,
+          "arco": 0,
+          "graus": 0.0
+        },
+        {
+          "em": {
+            "fala": "Dá vontade de acelerar pra passar o vermelho, né? O Dedé segura essa vontade, freia um pouquinho e consegue fazer a curva. Mas tem uma coisa que ele não escolheu. Quem pôs a curva ali?",
+            "offset": 5.72,
+            "fim": false
+          },
+          "x": 826.15,
+          "y": 441.45,
+          "duracao": 0.112,
+          "arco": 0,
+          "graus": -15.86
+        },
+        {
+          "em": {
+            "fala": "Dá vontade de acelerar pra passar o vermelho, né? O Dedé segura essa vontade, freia um pouquinho e consegue fazer a curva. Mas tem uma coisa que ele não escolheu. Quem pôs a curva ali?",
+            "offset": 5.832,
+            "fim": false
+          },
+          "x": 854.34,
+          "y": 451.82,
+          "duracao": 0.112,
+          "arco": 0,
+          "graus": -34.95
+        },
+        {
+          "em": {
+            "fala": "Dá vontade de acelerar pra passar o vermelho, né? O Dedé segura essa vontade, freia um pouquinho e consegue fazer a curva. Mas tem uma coisa que ele não escolheu. Quem pôs a curva ali?",
+            "offset": 5.944,
+            "fim": false
+          },
+          "x": 881.39,
+          "y": 450.8,
+          "duracao": 0.112,
+          "arco": 0,
+          "graus": -51.15
+        },
+        {
+          "em": {
+            "fala": "Dá vontade de acelerar pra passar o vermelho, né? O Dedé segura essa vontade, freia um pouquinho e consegue fazer a curva. Mas tem uma coisa que ele não escolheu. Quem pôs a curva ali?",
+            "offset": 6.056,
+            "fim": false
+          },
+          "x": 905.99,
+          "y": 431.88,
+          "duracao": 0.112,
+          "arco": 0,
+          "graus": -60.23
+        },
+        {
+          "em": {
+            "fala": "Dá vontade de acelerar pra passar o vermelho, né? O Dedé segura essa vontade, freia um pouquinho e consegue fazer a curva. Mas tem uma coisa que ele não escolheu. Quem pôs a curva ali?",
+            "offset": 6.168,
+            "fim": false
+          },
+          "x": 926.58,
+          "y": 397.61,
+          "duracao": 0.112,
+          "arco": 0,
+          "graus": -61.91
+        },
+        {
+          "em": {
+            "fala": "Dá vontade de acelerar pra passar o vermelho, né? O Dedé segura essa vontade, freia um pouquinho e consegue fazer a curva. Mas tem uma coisa que ele não escolheu. Quem pôs a curva ali?",
+            "offset": 6.28,
+            "fim": false
+          },
+          "x": 946.4,
+          "y": 352.04,
+          "duracao": 0.112,
+          "arco": 0,
+          "graus": -56.71
+        },
+        {
+          "em": {
+            "fala": "Dá vontade de acelerar pra passar o vermelho, né? O Dedé segura essa vontade, freia um pouquinho e consegue fazer a curva. Mas tem uma coisa que ele não escolheu. Quem pôs a curva ali?",
+            "offset": 6.392,
+            "fim": false
+          },
+          "x": 972.72,
+          "y": 298.49,
+          "duracao": 0.112,
+          "arco": 0,
+          "graus": -45.05
+        },
+        {
+          "em": {
+            "fala": "Dá vontade de acelerar pra passar o vermelho, né? O Dedé segura essa vontade, freia um pouquinho e consegue fazer a curva. Mas tem uma coisa que ele não escolheu. Quem pôs a curva ali?",
+            "offset": 6.504,
+            "fim": false
+          },
+          "x": 1015.14,
+          "y": 244.0,
+          "duracao": 0.112,
+          "arco": 0,
+          "graus": -28.91
+        },
+        {
+          "em": {
+            "fala": "Dá vontade de acelerar pra passar o vermelho, né? O Dedé segura essa vontade, freia um pouquinho e consegue fazer a curva. Mas tem uma coisa que ele não escolheu. Quem pôs a curva ali?",
+            "offset": 6.616,
+            "fim": false
+          },
+          "x": 1078.84,
+          "y": 201.0,
+          "duracao": 0.112,
+          "arco": 0,
+          "graus": -12.75
+        },
+        {
+          "em": {
+            "fala": "Dá vontade de acelerar pra passar o vermelho, né? O Dedé segura essa vontade, freia um pouquinho e consegue fazer a curva. Mas tem uma coisa que ele não escolheu. Quem pôs a curva ali?",
+            "offset": 6.728,
+            "fim": false
+          },
+          "x": 1162.66,
+          "y": 178.1,
+          "duracao": 0.112,
+          "arco": 0,
+          "graus": 0.0
+        },
+        {
+          "em": {
+            "fala": "Dá vontade de acelerar pra passar o vermelho, né? O Dedé segura essa vontade, freia um pouquinho e consegue fazer a curva. Mas tem uma coisa que ele não escolheu. Quem pôs a curva ali?",
+            "offset": 6.84,
+            "fim": false
+          },
+          "x": 1249.59,
+          "y": 172.71,
+          "duracao": 0.108,
+          "arco": 0,
+          "graus": 12.8
+        },
+        {
+          "em": {
+            "fala": "Dá vontade de acelerar pra passar o vermelho, né? O Dedé segura essa vontade, freia um pouquinho e consegue fazer a curva. Mas tem uma coisa que ele não escolheu. Quem pôs a curva ali?",
+            "offset": 6.948,
+            "fim": false
+          },
+          "x": 1326.14,
+          "y": 182.0,
+          "duracao": 0.108,
+          "arco": 0,
+          "graus": 29.23
+        },
+        {
+          "em": {
+            "fala": "Dá vontade de acelerar pra passar o vermelho, né? O Dedé segura essa vontade, freia um pouquinho e consegue fazer a curva. Mas tem uma coisa que ele não escolheu. Quem pôs a curva ali?",
+            "offset": 7.056,
+            "fim": false
+          },
+          "x": 1390.39,
+          "y": 208.0,
+          "duracao": 0.108,
+          "arco": 0,
+          "graus": 45.95
+        },
+        {
+          "em": {
+            "fala": "Dá vontade de acelerar pra passar o vermelho, né? O Dedé segura essa vontade, freia um pouquinho e consegue fazer a curva. Mas tem uma coisa que ele não escolheu. Quem pôs a curva ali?",
+            "offset": 7.164,
+            "fim": false
+          },
+          "x": 1436.85,
+          "y": 245.79,
+          "duracao": 0.108,
+          "arco": 0,
+          "graus": 58.37
+        },
+        {
+          "em": {
+            "fala": "Dá vontade de acelerar pra passar o vermelho, né? O Dedé segura essa vontade, freia um pouquinho e consegue fazer a curva. Mas tem uma coisa que ele não escolheu. Quem pôs a curva ali?",
+            "offset": 7.272,
+            "fim": false
+          },
+          "x": 1466.09,
+          "y": 286.2,
+          "duracao": 0.108,
+          "arco": 0,
+          "graus": 64.37
+        },
+        {
+          "em": {
+            "fala": "Dá vontade de acelerar pra passar o vermelho, né? O Dedé segura essa vontade, freia um pouquinho e consegue fazer a curva. Mas tem uma coisa que ele não escolheu. Quem pôs a curva ali?",
+            "offset": 7.38,
+            "fim": false
+          },
+          "x": 1482.42,
+          "y": 322.69,
+          "duracao": 0.108,
+          "arco": 0,
+          "graus": 63.54
+        },
+        {
+          "em": {
+            "fala": "Dá vontade de acelerar pra passar o vermelho, né? O Dedé segura essa vontade, freia um pouquinho e consegue fazer a curva. Mas tem uma coisa que ele não escolheu. Quem pôs a curva ali?",
+            "offset": 7.488,
+            "fim": false
+          },
+          "x": 1488.56,
+          "y": 352.43,
+          "duracao": 0.108,
+          "arco": 0,
+          "graus": 55.11
+        },
+        {
+          "em": {
+            "fala": "Dá vontade de acelerar pra passar o vermelho, né? O Dedé segura essa vontade, freia um pouquinho e consegue fazer a curva. Mas tem uma coisa que ele não escolheu. Quem pôs a curva ali?",
+            "offset": 7.596,
+            "fim": false
+          },
+          "x": 1486.66,
+          "y": 377.97,
+          "duracao": 0.108,
+          "arco": 0,
+          "graus": 38.55
+        },
+        {
+          "em": {
+            "fala": "Dá vontade de acelerar pra passar o vermelho, né? O Dedé segura essa vontade, freia um pouquinho e consegue fazer a curva. Mas tem uma coisa que ele não escolheu. Quem pôs a curva ali?",
+            "offset": 7.704,
+            "fim": false
+          },
+          "x": 1488.71,
+          "y": 405.18,
+          "duracao": 0.108,
+          "arco": 0,
+          "graus": 17.66
+        },
+        {
+          "em": {
+            "fala": "Dá vontade de acelerar pra passar o vermelho, né? O Dedé segura essa vontade, freia um pouquinho e consegue fazer a curva. Mas tem uma coisa que ele não escolheu. Quem pôs a curva ali?",
+            "offset": 7.812,
+            "fim": false
+          },
+          "x": 1514.18,
+          "y": 428.22,
+          "duracao": 0.108,
+          "arco": 0,
+          "graus": 0.0
+        },
+        {
+          "em": {
+            "fala": "Dá vontade de acelerar pra passar o vermelho, né? O Dedé segura essa vontade, freia um pouquinho e consegue fazer a curva. Mas tem uma coisa que ele não escolheu. Quem pôs a curva ali?",
+            "offset": 7.92,
+            "fim": false
+          },
+          "x": 1568.26,
+          "y": 428.22,
+          "duracao": 0.21,
+          "arco": 0,
+          "graus": 0.0
+        }
+      ]
+    },
+    {
+      "id": "auto-vermelho-r",
+      "arte": "aliado-auto-vermelho",
+      "x": 349.4319999999999,
+      "y": 495.82,
+      "escala": 1,
+      "de": {
+        "fala": "Esse é o segundo jeito, jogar. Lá vem a mesma curva. Se ele entrar muito rápido, o carro sai da pista.",
+        "offset": -0.11,
+        "fim": false
+      },
+      "ate": {
+        "fala": "Mas tem uma coisa",
+        "offset": -0.22,
+        "fim": false
+      },
+      "frente": true,
+      "entrada": "fixa",
+      "seca": true,
+      "mover": [
+        {
+          "em": {
+            "fala": "Esse é o segundo jeito, jogar. Lá vem a mesma curva. Se ele entrar muito rápido, o carro sai da pista.",
+            "offset": 0.3,
+            "fim": false
+          },
+          "x": 654.98,
+          "y": 495.82,
+          "duracao": 7.18,
+          "arco": 0
+        },
+        {
+          "em": {
+            "fala": "Dá vontade de acelerar pra passar o vermelho, né? O Dedé segura essa vontade, freia um pouquinho e consegue fazer a curva. Mas tem uma coisa que ele não escolheu. Quem pôs a curva ali?",
+            "offset": 3.47,
+            "fim": false
+          },
+          "x": 787.48,
+          "y": 495.82,
+          "duracao": 1.25,
+          "arco": 0,
+          "graus": 0.0
+        },
+        {
+          "em": {
+            "fala": "Dá vontade de acelerar pra passar o vermelho, né? O Dedé segura essa vontade, freia um pouquinho e consegue fazer a curva. Mas tem uma coisa que ele não escolheu. Quem pôs a curva ali?",
+            "offset": 4.72,
+            "fim": false
+          },
+          "x": 844.63,
+          "y": 506.47,
+          "duracao": 0.111,
+          "arco": 0,
+          "graus": -15.86
+        },
+        {
+          "em": {
+            "fala": "Dá vontade de acelerar pra passar o vermelho, né? O Dedé segura essa vontade, freia um pouquinho e consegue fazer a curva. Mas tem uma coisa que ele não escolheu. Quem pôs a curva ali?",
+            "offset": 4.831,
+            "fim": false
+          },
+          "x": 893.07,
+          "y": 507.23,
+          "duracao": 0.111,
+          "arco": 0,
+          "graus": -34.95
+        },
+        {
+          "em": {
+            "fala": "Dá vontade de acelerar pra passar o vermelho, né? O Dedé segura essa vontade, freia um pouquinho e consegue fazer a curva. Mas tem uma coisa que ele não escolheu. Quem pôs a curva ali?",
+            "offset": 4.942,
+            "fim": false
+          },
+          "x": 934.04,
+          "y": 493.21,
+          "duracao": 0.111,
+          "arco": 0,
+          "graus": -51.15
+        },
+        {
+          "em": {
+            "fala": "Dá vontade de acelerar pra passar o vermelho, né? O Dedé segura essa vontade, freia um pouquinho e consegue fazer a curva. Mas tem uma coisa que ele não escolheu. Quem pôs a curva ali?",
+            "offset": 5.053,
+            "fim": false
+          },
+          "x": 964.67,
+          "y": 465.44,
+          "duracao": 0.111,
+          "arco": 0,
+          "graus": -60.23
+        },
+        {
+          "em": {
+            "fala": "Dá vontade de acelerar pra passar o vermelho, né? O Dedé segura essa vontade, freia um pouquinho e consegue fazer a curva. Mas tem uma coisa que ele não escolheu. Quem pôs a curva ali?",
+            "offset": 5.164,
+            "fim": false
+          },
+          "x": 986.21,
+          "y": 429.44,
+          "duracao": 0.111,
+          "arco": 0,
+          "graus": -61.91
+        },
+        {
+          "em": {
+            "fala": "Dá vontade de acelerar pra passar o vermelho, né? O Dedé segura essa vontade, freia um pouquinho e consegue fazer a curva. Mas tem uma coisa que ele não escolheu. Quem pôs a curva ali?",
+            "offset": 5.275,
+            "fim": false
+          },
+          "x": 1002.91,
+          "y": 389.14,
+          "duracao": 0.111,
+          "arco": 0,
+          "graus": -56.71
+        },
+        {
+          "em": {
+            "fala": "Dá vontade de acelerar pra passar o vermelho, né? O Dedé segura essa vontade, freia um pouquinho e consegue fazer a curva. Mas tem uma coisa que ele não escolheu. Quem pôs a curva ali?",
+            "offset": 5.386,
+            "fim": false
+          },
+          "x": 1020.56,
+          "y": 346.25,
+          "duracao": 0.111,
+          "arco": 0,
+          "graus": -45.05
+        },
+        {
+          "em": {
+            "fala": "Dá vontade de acelerar pra passar o vermelho, né? O Dedé segura essa vontade, freia um pouquinho e consegue fazer a curva. Mas tem uma coisa que ele não escolheu. Quem pôs a curva ali?",
+            "offset": 5.497,
+            "fim": false
+          },
+          "x": 1047.82,
+          "y": 303.17,
+          "duracao": 0.111,
+          "arco": 0,
+          "graus": -28.91
+        },
+        {
+          "em": {
+            "fala": "Dá vontade de acelerar pra passar o vermelho, né? O Dedé segura essa vontade, freia um pouquinho e consegue fazer a curva. Mas tem uma coisa que ele não escolheu. Quem pôs a curva ali?",
+            "offset": 5.608,
+            "fim": false
+          },
+          "x": 1093.76,
+          "y": 266.93,
+          "duracao": 0.111,
+          "arco": 0,
+          "graus": -12.75
+        },
+        {
+          "em": {
+            "fala": "Dá vontade de acelerar pra passar o vermelho, né? O Dedé segura essa vontade, freia um pouquinho e consegue fazer a curva. Mas tem uma coisa que ele não escolheu. Quem pôs a curva ali?",
+            "offset": 5.719,
+            "fim": false
+          },
+          "x": 1162.66,
+          "y": 245.7,
+          "duracao": 0.111,
+          "arco": 0,
+          "graus": 0.0
+        },
+        {
+          "em": {
+            "fala": "Dá vontade de acelerar pra passar o vermelho, né? O Dedé segura essa vontade, freia um pouquinho e consegue fazer a curva. Mas tem uma coisa que ele não escolheu. Quem pôs a curva ali?",
+            "offset": 5.83,
+            "fim": false
+          },
+          "x": 1234.62,
+          "y": 238.63,
+          "duracao": 0.11,
+          "arco": 0,
+          "graus": 12.8
+        },
+        {
+          "em": {
+            "fala": "Dá vontade de acelerar pra passar o vermelho, né? O Dedé segura essa vontade, freia um pouquinho e consegue fazer a curva. Mas tem uma coisa que ele não escolheu. Quem pôs a curva ali?",
+            "offset": 5.94,
+            "fim": false
+          },
+          "x": 1293.13,
+          "y": 241.0,
+          "duracao": 0.11,
+          "arco": 0,
+          "graus": 29.23
+        },
+        {
+          "em": {
+            "fala": "Dá vontade de acelerar pra passar o vermelho, né? O Dedé segura essa vontade, freia um pouquinho e consegue fazer a curva. Mas tem uma coisa que ele não escolheu. Quem pôs a curva ali?",
+            "offset": 6.05,
+            "fim": false
+          },
+          "x": 1341.81,
+          "y": 255.01,
+          "duracao": 0.11,
+          "arco": 0,
+          "graus": 45.95
+        },
+        {
+          "em": {
+            "fala": "Dá vontade de acelerar pra passar o vermelho, né? O Dedé segura essa vontade, freia um pouquinho e consegue fazer a curva. Mas tem uma coisa que ele não escolheu. Quem pôs a curva ali?",
+            "offset": 6.16,
+            "fim": false
+          },
+          "x": 1379.3,
+          "y": 281.25,
+          "duracao": 0.11,
+          "arco": 0,
+          "graus": 58.37
+        },
+        {
+          "em": {
+            "fala": "Dá vontade de acelerar pra passar o vermelho, né? O Dedé segura essa vontade, freia um pouquinho e consegue fazer a curva. Mas tem uma coisa que ele não escolheu. Quem pôs a curva ali?",
+            "offset": 6.27,
+            "fim": false
+          },
+          "x": 1405.14,
+          "y": 315.44,
+          "duracao": 0.11,
+          "arco": 0,
+          "graus": 64.37
+        },
+        {
+          "em": {
+            "fala": "Dá vontade de acelerar pra passar o vermelho, né? O Dedé segura essa vontade, freia um pouquinho e consegue fazer a curva. Mas tem uma coisa que ele não escolheu. Quem pôs a curva ali?",
+            "offset": 6.38,
+            "fim": false
+          },
+          "x": 1421.9,
+          "y": 352.81,
+          "duracao": 0.11,
+          "arco": 0,
+          "graus": 63.54
+        },
+        {
+          "em": {
+            "fala": "Dá vontade de acelerar pra passar o vermelho, né? O Dedé segura essa vontade, freia um pouquinho e consegue fazer a curva. Mas tem uma coisa que ele não escolheu. Quem pôs a curva ali?",
+            "offset": 6.49,
+            "fim": false
+          },
+          "x": 1433.11,
+          "y": 391.09,
+          "duracao": 0.11,
+          "arco": 0,
+          "graus": 55.11
+        },
+        {
+          "em": {
+            "fala": "Dá vontade de acelerar pra passar o vermelho, né? O Dedé segura essa vontade, freia um pouquinho e consegue fazer a curva. Mas tem uma coisa que ele não escolheu. Quem pôs a curva ali?",
+            "offset": 6.6,
+            "fim": false
+          },
+          "x": 1444.54,
+          "y": 430.84,
+          "duracao": 0.11,
+          "arco": 0,
+          "graus": 38.55
+        },
+        {
+          "em": {
+            "fala": "Dá vontade de acelerar pra passar o vermelho, né? O Dedé segura essa vontade, freia um pouquinho e consegue fazer a curva. Mas tem uma coisa que ele não escolheu. Quem pôs a curva ali?",
+            "offset": 6.71,
+            "fim": false
+          },
+          "x": 1468.2,
+          "y": 469.6,
+          "duracao": 0.11,
+          "arco": 0,
+          "graus": 17.66
+        },
+        {
+          "em": {
+            "fala": "Dá vontade de acelerar pra passar o vermelho, né? O Dedé segura essa vontade, freia um pouquinho e consegue fazer a curva. Mas tem uma coisa que ele não escolheu. Quem pôs a curva ali?",
+            "offset": 6.82,
+            "fim": false
+          },
+          "x": 1514.18,
+          "y": 495.82,
+          "duracao": 0.11,
+          "arco": 0,
+          "graus": 0.0
+        },
+        {
+          "em": {
+            "fala": "Dá vontade de acelerar pra passar o vermelho, né? O Dedé segura essa vontade, freia um pouquinho e consegue fazer a curva. Mas tem uma coisa que ele não escolheu. Quem pôs a curva ali?",
+            "offset": 6.93,
+            "fim": false
+          },
+          "x": 1595.3,
+          "y": 495.82,
+          "duracao": 0.46,
+          "arco": 0,
+          "graus": 0.0
+        }
+      ]
+    },
+    {
+      "id": "pensaria",
+      "arte": "aliado-pensaria",
+      "x": 249,
+      "y": 260,
+      "escala": 0.93,
+      "de": {
+        "fala": "Se o controle estivesse na sua mão, o que você faria agora?",
+        "offset": 0.11,
+        "fim": false
+      },
+      "ate": {
+        "fala": "Dá vontade de acelerar pra passar o vermelho, né? O Dedé segura essa vontade, freia um pouquinho e consegue fazer a curva. Mas tem uma coisa que ele não escolheu. Quem pôs a curva ali?",
+        "offset": 1.06,
+        "fim": false
+      },
+      "frente": true,
+      "entrada": "fixa",
+      "seca": true
+    },
+    {
+      "id": "tv-freio",
+      "arte": "aliado-tv-freio",
+      "x": 0,
+      "y": 0,
+      "escala": 1,
+      "de": {
+        "fala": "freia um pouquinho",
+        "offset": -0.1,
+        "fim": false
+      },
+      "ate": {
+        "fala": "consegue fazer",
+        "offset": 0.18,
+        "fim": false
+      },
+      "frente": true,
+      "entrada": "fixa",
+      "seca": true,
+      "fundoIntegral": true
+    },
+    {
+      "id": "pista-fazer",
+      "arte": "aliado-pista-fazer",
+      "x": 863,
+      "y": 196,
+      "escala": 1,
+      "de": {
+        "fala": "Mas tem uma coisa",
+        "offset": -0.22,
+        "fim": false
+      },
+      "ate": {
+        "fala": "Quem fez a pista. E se o Dedé pudesse decidir por onde os carros vão passar? Aí a gente chega ao terceiro jeito de usar a tela, criar. Pra você sentir a diferença, vou pegar um brinquedo que muita gente tem em casa.",
+        "offset": 1.48,
+        "fim": false
+      },
+      "frente": false,
+      "entrada": "fixa",
+      "seca": true
+    },
+    {
+      "id": "lista-usos",
+      "arte": "aliado-lista-usos",
+      "x": 863,
+      "y": 196,
+      "escala": 1,
+      "de": {
+        "fala": "Quem fez a pista. E se o Dedé pudesse decidir por onde os carros vão passar? Aí a gente chega ao terceiro jeito de usar a tela, criar. Pra você sentir a diferença, vou pegar um brinquedo que muita gente tem em casa.",
+        "offset": 1.48,
+        "fim": false
+      },
+      "ate": {
+        "fala": "Pra você sentir",
+        "offset": 0.12,
+        "fim": false
+      },
+      "frente": false,
+      "entrada": "fixa",
+      "seca": true
+    },
+    {
+      "id": "item-ver",
+      "arte": "aliado-item-ver",
+      "x": 950,
+      "y": 248,
+      "escala": 0.93,
+      "de": {
+        "fala": "Quem fez a pista. E se o Dedé pudesse decidir por onde os carros vão passar? Aí a gente chega ao terceiro jeito de usar a tela, criar. Pra você sentir a diferença, vou pegar um brinquedo que muita gente tem em casa.",
+        "offset": 1.62,
+        "fim": false
+      },
+      "ate": {
+        "fala": "Pra você sentir",
+        "offset": 0.12,
+        "fim": false
+      },
+      "frente": true,
+      "entrada": "crescer",
+      "seca": true
+    },
+    {
+      "id": "item-jogo",
+      "arte": "aliado-item-jogo",
+      "x": 950,
+      "y": 410,
+      "escala": 0.93,
+      "de": {
+        "fala": "Quem fez a pista. E se o Dedé pudesse decidir por onde os carros vão passar? Aí a gente chega ao terceiro jeito de usar a tela, criar. Pra você sentir a diferença, vou pegar um brinquedo que muita gente tem em casa.",
+        "offset": 2.31,
+        "fim": false
+      },
+      "ate": {
+        "fala": "Pra você sentir",
+        "offset": 0.12,
+        "fim": false
+      },
+      "frente": true,
+      "entrada": "crescer",
+      "seca": true
+    },
+    {
+      "id": "item-criar",
+      "arte": "aliado-item-criar",
+      "x": 950,
+      "y": 572,
+      "escala": 0.93,
+      "de": {
+        "fala": "tela criar",
+        "offset": -0.48,
+        "fim": true
+      },
+      "ate": {
+        "fala": "Pra você sentir",
+        "offset": 0.12,
+        "fim": false
+      },
+      "frente": true,
+      "entrada": "crescer",
+      "seca": true
+    },
+    {
+      "id": "mesa-livre",
+      "arte": "aliado-mesa-livre",
+      "x": 0,
+      "y": 0,
+      "escala": 1,
+      "de": {
+        "fala": "Quem fez a pista. E se o Dedé pudesse decidir por onde os carros vão passar? Aí a gente chega ao terceiro jeito de usar a tela, criar. Pra você sentir a diferença, vou pegar um brinquedo que muita gente tem em casa.",
+        "offset": -0.98,
+        "fim": true
+      },
+      "frente": true,
+      "entrada": "fixa",
+      "seca": true,
+      "fundoIntegral": true
+    },
+    {
+      "id": "pista-cap0",
+      "arte": "aliado-pista-cap0",
+      "x": 0,
+      "y": 0,
+      "escala": 1,
+      "ate": {
+        "fala": "A gente terminou a última aula com uma pergunta. O que eu posso oferecer no tempo de tela que meu filho já tem? Pra responder, eu quero que você repare em quem toma as decisões.",
+        "offset": -0.12,
+        "fim": false
+      },
+      "frente": true,
+      "entrada": "fixa",
+      "seca": true,
+      "fundoIntegral": true
+    }
+  ],
+  "camera": [
+    {
+      "alvo": "helena",
+      "zoom": 1.59,
+      "centroX": 607,
+      "centroY": 364,
+      "entradaS": 0,
+      "saidaS": 0,
+      "plano": "medio-da-professora",
+      "de": {
+        "fala": "A gente terminou a última aula com uma pergunta. O que eu posso oferecer no tempo de tela que meu filho já tem? Pra responder, eu quero que você repare em quem toma as decisões.",
+        "offset": -0.05,
+        "fim": false
+      },
+      "ate": {
+        "fala": "Pra responder",
+        "offset": -0.18,
+        "fim": false
+      }
+    },
+    {
+      "alvo": "helena",
+      "zoom": 1.59,
+      "centroX": 607,
+      "centroY": 364,
+      "entradaS": 0,
+      "saidaS": 0,
+      "plano": "medio-da-professora",
+      "de": {
+        "fala": "Pra você sentir",
+        "offset": 0.17,
+        "fim": false
+      },
+      "ate": {
+        "fala": "Quem fez a pista. E se o Dedé pudesse decidir por onde os carros vão passar? Aí a gente chega ao terceiro jeito de usar a tela, criar. Pra você sentir a diferença, vou pegar um brinquedo que muita gente tem em casa.",
+        "offset": -1.02,
+        "fim": true
+      }
+    }
+  ],
+  "gestos": [
+    {
+      "ator": "helena",
+      "em": {
+        "fala": "A gente terminou a última aula com uma pergunta. O que eu posso oferecer no tempo de tela que meu filho já tem? Pra responder, eu quero que você repare em quem toma as decisões.",
+        "offset": 0.04,
+        "fim": false
+      },
+      "pose": "cara-curiosa",
+      "segundos": 2.1
+    },
+    {
+      "ator": "helena",
+      "em": {
+        "fala": "Pra responder",
+        "offset": 0,
+        "fim": false
+      },
+      "pose": "apresentar",
+      "segundos": 1.9
+    },
+    {
+      "ator": "helena",
+      "em": {
+        "fala": "Lembra das duas páginas do caderno? Vamos fazer uma comparação parecida, só que agora com uma corrida de carros.",
+        "offset": 0,
+        "fim": false
+      },
+      "pose": "cara-feliz",
+      "segundos": 1.61
+    },
+    {
+      "ator": "dede-inventor",
+      "em": {
+        "fala": "Vai, vai, vai! Ih, perdeu na última curva!",
+        "offset": 0,
+        "fim": false
+      },
+      "pose": "cara-feliz",
+      "segundos": 1.18
+    },
+    {
+      "ator": "dede-inventor",
+      "em": {
+        "fala": "Vai, vai, vai! Ih, perdeu na última curva!",
+        "offset": 1.62,
+        "fim": false
+      },
+      "pose": "cara-surpresa",
+      "segundos": 1.45
+    },
+    {
+      "ator": "julio",
+      "em": {
+        "fala": "Vai jogar nessa pista também, filho?",
+        "offset": 0,
+        "fim": false
+      },
+      "pose": "cara-curiosa",
+      "segundos": 1.4
+    },
+    {
+      "ator": "dede-inventor",
+      "em": {
+        "fala": "Vou! Quero ver se eu ganho com o amarelo.",
+        "offset": 0.24,
+        "fim": false
+      },
+      "pose": "cara-feliz",
+      "segundos": 1.8
+    },
+    {
+      "ator": "helena",
+      "em": {
+        "fala": "Pode até ter",
+        "offset": 0,
+        "fim": false
+      },
+      "pose": "pensar",
+      "segundos": 1.6
+    },
+    {
+      "ator": "helena",
+      "em": {
+        "fala": "Quem pôs",
+        "offset": 0,
+        "fim": false
+      },
+      "pose": "cara-curiosa",
+      "segundos": 1.39
+    },
+    {
+      "ator": "helena",
+      "em": {
+        "fala": "terceiro jeito",
+        "offset": 0,
+        "fim": false
+      },
+      "pose": "mostrar-tres",
+      "segundos": 1.97
+    },
+    {
+      "ator": "helena",
+      "em": {
+        "fala": "Pra você sentir",
+        "offset": 0.56,
+        "fim": false
+      },
+      "pose": "cara-feliz",
+      "segundos": 1.48
+    }
+  ],
+  "situacoes": [
+    {
+      "acao": "A mesma tela",
+      "ilustracao": "pista-cap0"
+    }
+  ],
+  "dialogos": [
+    {
+      "ator": "dede-inventor",
+      "fala": "Vai, vai, vai! Ih, perdeu na última curva!",
+      "tomada": "aliado-pista-fala-54-b171fe5dfdbf"
+    },
+    {
+      "ator": "julio",
+      "fala": "Vai jogar nessa pista também, filho?",
+      "tomada": "aliado-pista-fala-56-d19678085eb9"
+    },
+    {
+      "ator": "dede-inventor",
+      "fala": "Vou! Quero ver se eu ganho com o amarelo.",
+      "tomada": "aliado-pista-fala-57-bbb1b9ac4d27"
+    }
+  ],
+  "som": {
+    "ambiente": "nenhum",
+    "volume": 0.73,
+    "efeitos": []
+  }
+}

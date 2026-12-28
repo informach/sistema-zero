@@ -57,7 +57,7 @@ function clipesDoManifesto(valor: unknown): string[] {
   })
 }
 
-export function derivadosDeVoz(partes: ParteFalado[]): Map<string, string> {
+export function derivadosDeVoz(partes: ParteFalado[], dialogosFlat2d = false): Map<string, string> {
   const arquivos = new Map<string, string>([['.elevenlabs.txt', montarTextoElevenLabs(partes)]])
   const intervencoes = partes.flatMap((p) => p.intervencoes)
   const ids = new Set<string>()
@@ -81,7 +81,10 @@ export function derivadosDeVoz(partes: ParteFalado[]): Map<string, string> {
     formatarJson({
       version: 1,
       modeloDeProducao: 'ElevenLabs v4',
-      master: 'A professora grava toda a fala; a versão adulta conserva o master integral.',
+      master: dialogosFlat2d
+        ? 'O texto integral orienta a montagem. Helena narra. Cada personagem grava suas falas. Confira os turnos no storyboard e os lotes em vozes/.'
+        : 'A professora grava toda a fala; a versão adulta conserva o master integral.',
+      ...(dialogosFlat2d ? { direcaoDeVoz: 'producao-flat2d/cenas.json' } : {}),
       pausaEntrePartes: {
         tag: '[long pause]',
         alvoDeEdicaoSegundos: 3,
@@ -96,11 +99,12 @@ export function derivadosDeVoz(partes: ParteFalado[]): Map<string, string> {
 
 export function gerarFalas(nome: string, check: boolean): number {
   const base = baseDaAula(nome)
-  const partes = extrairPartesElevenLabs(readFileSync(`${base}.roteiro.md`, 'utf8'))
+  const roteiro = readFileSync(`${base}.roteiro.md`, 'utf8')
+  const partes = extrairPartesElevenLabs(roteiro)
   const esperado = clipesDoManifesto(JSON.parse(readFileSync(`${base}.manifesto.json`, 'utf8')))
   if (JSON.stringify(partes.map((p) => p.clipe)) !== JSON.stringify(esperado))
     throw new Error(`${nome}: clipes fora da ordem do manifesto`)
-  const arquivos = derivadosDeVoz(partes)
+  const arquivos = derivadosDeVoz(partes, roteiro.includes('<!-- vozes: elenco-flat2d -->'))
   for (const [sufixo, texto] of arquivos) {
     const destino = `${base}${sufixo}`
     if (check) {

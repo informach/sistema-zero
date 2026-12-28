@@ -1,5 +1,7 @@
 # Aula 1 · Por que treinar o pensamento
 
+Quando a Helena começar a falar, mostrar a [identificação em duas linhas](../../../../../art/aulas/estudio/identificacao-pais-helena.svg) por cinco segundos. Na primeira linha, “Helena Oliveira”. Na segunda, “Educadora e engenheira de software”. Deixar a faixa das legendas livre e manter a fala original.
+
 Objetivo observável: Descrever uma situação sem rotular a criança e distinguir uma associação de um efeito do treino. · Faça você em casa: observar uma rotina, anotar até três momentos (um que correu bem) e perguntar à criança como foi.
 
 Fala: [roteiro da aula](../pensar-tambem-se-treina-aula-1.roteiro.md). Voz da professora: [pensar-tambem-se-treina-aula-1.elevenlabs.txt](../pensar-tambem-se-treina-aula-1.elevenlabs.txt). Guia de Perfis e BNCC dos filhos: [ALINHAMENTO.md](ALINHAMENTO.md). Acervo e poses: [README](README.md).

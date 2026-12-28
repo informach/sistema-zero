@@ -1,0 +1,182 @@
+<!doctype html>
+<html lang="pt-BR">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none';script-src 'unsafe-inline';style-src 'unsafe-inline';font-src data:;img-src data:">
+<title>Transformando o vilão em aliado • Ensaio</title>
+<style>
+__FONTES__
+*{box-sizing:border-box}
+body{margin:auto;max-width:1140px;padding:3vh 3%;background:#f6f8ff;color:#192f57;font:600 1rem/1.45 Nunito,sans-serif}
+h1,h2{font:800 clamp(1.65rem,3vw,2.4rem)/1.1 'Baloo 2',sans-serif;margin:6px 0 16px;letter-spacing:-.02em}
+small,label,b{font-weight:800;color:#3458ae}
+small{text-transform:uppercase;letter-spacing:.09em}
+nav,footer,.controls{display:flex;gap:12px;flex-wrap:wrap;align-items:center;justify-content:space-between}
+nav>*{flex:1;min-width:0}
+select,button,a{font:800 1rem Nunito,sans-serif;color:#234590;min-height:46px;border:0;cursor:pointer}
+select,button{border:1px solid #bfcee7;background:white;border-radius:14px;padding:8px 13px}
+select{display:block;margin-top:4px;width:100%;text-overflow:ellipsis}
+a{display:inline-flex;align-items:center;text-underline-offset:.22em}
+:focus-visible{outline:3px solid #df5a22;outline-offset:3px}
+button:disabled{opacity:.5;cursor:default}
+#go{background:#294fc0;color:white;padding-inline:20px;border-color:transparent}
+main{background:white;padding:clamp(12px,2vw,22px);border:1px solid #dfe6f4;border-radius:24px;margin-top:18px;box-shadow:0 12px 28px #182f5610}
+article{display:grid;grid-template-columns:1.15fr 1fr;align-items:center;gap:clamp(14px,2.6vw,34px);min-height:320px}
+figure{margin:0;aspect-ratio:16/9;border-radius:16px;isolation:isolate;overflow:hidden;position:relative;background:#cce9ff;container-type:inline-size}
+img{position:absolute;object-fit:contain}
+.room{width:100%;height:100%;object-fit:cover}
+.host{height:95%;left:5%;bottom:0}
+.friend{height:78%;right:4%;bottom:0}
+.item{height:34%;width:24%;left:40%;bottom:9%;filter:drop-shadow(0 3px 1px #20345733)}
+.badge{position:absolute;top:4%;left:50%;transform:translateX(-50%);background:#182f56;color:#fff;border-radius:12px;font:700 4cqw/1.2 'Baloo 2',sans-serif;padding:1% 3%;white-space:nowrap}
+.title{background:radial-gradient(circle at 95% 112%,#127670 0 18%,transparent 18.3%),radial-gradient(circle at 1% 3%,#315dd5 0 15%,transparent 15.3%),#142e56;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:4%;color:white;text-align:center}
+.title img{position:static;height:35%;max-width:46%}
+.title strong{max-width:82%;font:800 7.4cqw/1.03 'Baloo 2',sans-serif;text-wrap:balance}
+#who{font:800 1.25rem 'Baloo 2',sans-serif;color:#156a63}
+#words{font-size:clamp(1.05rem,1.53vw,1.24rem);margin:.25em 0 .65em;text-wrap:pretty}
+#time{font-size:.94rem;font-weight:800;background:#fff2cb;border-radius:10px;padding:5px 9px;display:inline-block}
+#time:empty{display:none}
+progress{width:100%;height:9px;accent-color:#167d71;margin:20px 0 10px}
+details{border-top:1px solid #dde4f3;margin:16px 0 0;padding-top:10px}
+summary{font-weight:800;cursor:pointer;padding:6px 0}
+footer{margin-top:8px}
+@media(max-width:760px){article{grid-template-columns:100%;min-height:0}figure{max-width:440px;width:100%;margin:auto}nav>*{flex-basis:100%}body{padding:14px 4%}h1{font-size:1.5rem}nav{gap:6px}label{font-size:.9rem}select{margin-top:0}main{margin-top:12px}.controls{gap:6px}footer{gap:0 14px}progress{margin-top:10px}#go{padding-inline:12px}}
+.explica{background:#e7f2ff;display:grid;place-items:center}
+.explica>div{width:100%}
+.explica img{position:static;width:35cqw;height:27cqw;display:inline-block;vertical-align:middle}
+#ficha:not([hidden]){padding:8px 14px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;background:#fff2ca;border-radius:14px;gap:4px 12px}
+#ficha a{display:flex;align-items:center;min-height:44px;font-weight:800;color:#133a79}
+</style>
+<header><small>Ensaio de leitura • Pais</small><h1>Transformando o vilão em aliado</h1></header>
+<nav><label>Aula<select id="lesson"></select></label><label>Cena<select id="scene"></select></label></nav>
+<main>
+<article aria-live="polite" aria-atomic="true">
+<figure id="stage" aria-hidden="true"></figure>
+<div><div id="who"></div><p id="words"></p><span id="time"></span></div></article>
+<div id="ficha" hidden><a id="abrir" target="_blank" rel="noopener"></a><a href="../apostila.pdf" download target="_blank" rel="noopener">Baixar apostila</a></div>
+<progress aria-label="Progresso da aula"></progress>
+<div class="controls"><button id="back">← Voltar</button><button id="go">Continuar →</button></div>
+<details><summary>Como voltar a esta fala?</summary><p>Ao avançar, o endereço desta página acompanha a fala. Salve nos favoritos ou copie o endereço pra continuar do mesmo ponto.</p></details>
+<details><summary>Direção da cena</summary><p id="note"></p></details>
+</main>
+<footer><a id="practice"></a><a id="full">Ler a aula inteira</a><a href="../apostila.html">Apostila</a></footer>
+<script>
+const lessons=__AULAS__, art=__ARTES__
+const el=id=>document.getElementById(id)
+const lesson=el('lesson'),scene=el('scene'),progress=document.querySelector('progress')
+let n,steps,at
+lessons.forEach((a,i)=>lesson.add(new Option((i+1)+'. '+a.titulo,i)))
+function start(){
+ const [num,part,posicao]=location.hash.slice(1).split('-').map(Number)
+ n=lessons[num-1]?num-1:0
+ lesson.value=n
+ const a=lessons[n]
+ scene.replaceChildren()
+ steps=[]
+ a.cenas.forEach((c,i)=>{
+   scene.add(new Option((i+1)+'. '+c.texto,i))
+   if(c.abertura)steps.push({i,f:c.falas[0],opening:true})
+   if(c.tipo==='tela')steps.push({i})
+   c.falas.slice(c.abertura?1:0).forEach(f=>steps.push({i,f}))
+ })
+ at=Math.max(0,steps.findIndex(s=>s.i===part-1))
+ if(Number.isInteger(posicao)&&posicao>0&&steps[at+posicao-1]?.i===part-1)at+=posicao-1
+ el('practice').href='../index.html#'+(n+1)
+ el('practice').textContent='Praticar • '+a.pratica
+ el('full').href='../leitura.html#a'+(n+1)
+ draw()
+}
+function showImage(key,cls){
+ const img=new Image()
+ img.alt=''
+ img.dataset.ator=key
+ img.className=cls
+ img.src=art[key]
+ el('stage').append(img)
+}
+// As perguntas reaproveitam o mesmo quadro. Só o avanço revela o resultado.
+function quadro(c,f){
+ const chave=f.ficha,stage=el('stage')
+ const motores=c.arte==='aviao'&&f.foco==='Dedé'&&f.quem==='Helena'
+ const mesa=n===6&&[1,2,3,4,6,7].includes(steps[at].i)&&f.quem==='Helena'&&f.foco!=='Helena'
+ if(!(chave||motores||mesa))return false
+ stage.className='explica'
+ const fig=x=>'<img style="width:'+(mesa?'35%;height:16cqw':'43%;height:28cqw')+'" alt="" src="'+art[x]+'">'
+ const abertura=chave?'Página '+chave.pagina:motores?'No vídeo':'Os esconderijos'
+ stage.innerHTML='<div style="text-align:center;font-weight:900;font-size:4.5cqw;line-height:1.1"><div>'+abertura+'</div>'+(chave?fig('livro')+'<div>'+chave.titulo+'</div>':motores?fig('aviao2')+fig('aviao'):'<div style="display:grid;grid-template-columns:repeat(2,1fr);gap:1.6cqw;font-size:3.7cqw">'+['Árvore com água','Pedra com água','Árvore sem água','Pedra sem água'].map((t,i)=>'<span style="padding:1cqw;background:white;border-radius:2cqw;display:flex;align-items:center;gap:1cqw">'+fig(['arvorerio','pedrario','arvore','pedra'][i])+t+'</span>').join('')+'</div>')+'</div>'
+ return true
+}
+function draw(){
+ const {i,f,opening}=steps[at],c=lessons[n].cenas[i]
+ scene.value=i
+ const stage=el('stage')
+ stage.replaceChildren()
+ stage.setAttribute('aria-hidden','true')
+ stage.removeAttribute('role')
+ stage.removeAttribute('aria-label')
+ stage.className=f?'':'title'
+ const label=document.createElement('strong')
+ label.textContent=c.texto
+ if(!f){
+   showImage(c.arte,'')
+   stage.append(label)
+ }else if(!quadro(c,f)){
+   showImage('ambiente','room')
+   const solo=f.foco==='Helena'
+   showImage(solo||f.foco==='Zappy'?'Helena':'Júlio','host')
+   if(!solo) showImage(f.foco==='Júlio'?(['Helena','Júlio'].includes(c.foco)?'Dedé':c.foco):f.foco,'friend')
+   if(opening){
+     const info=lessons[n].identificacao
+     showImage('identificacao','identificacao')
+     Object.assign(stage.lastChild.style,{left:info.x/19.2+'%',top:info.y/10.8+'%',width:info.largura/19.2+'%'})
+   }else{
+     const key=c.arte
+     showImage(key,'item')
+     if(!solo) Object.assign(stage.lastChild.style,{width:'21%',height:'32%',left:'39%',bottom:'6%',top:'auto',background:'#fff9eb',borderRadius:'15%',padding:'1%'})
+     if(solo&&stage.lastChild.classList.contains('item'))stage.lastChild.style.left='54%'
+   }
+   if(!opening&&c.tipo==='faixa'){label.className='badge';stage.append(label);stage.querySelector(".host").style.height='80%'}
+ }
+ el('who').textContent=f?(f.quem==='Helena'&&f.foco!=='Helena'?'Helena narra':f.quem):'Parte '+c.parte+' • Transição'
+ if(opening){
+   const info=lessons[n].identificacao
+   el('who').setAttribute('aria-label',[info.nome,info.formacao].join(', '))
+ }else el('who').removeAttribute('aria-label')
+ el('words').textContent=f?f.texto:c.texto
+ const guia=f?.texto.includes('guia de bolso')
+ el('ficha').hidden=!(f?.ficha||guia)
+ if(!el('ficha').hidden){
+   el('abrir').textContent=guia?'Abrir o guia ilustrado':'Pág. '+f.ficha.pagina+' • '+f.ficha.titulo
+   el('abrir').href=guia?'../guia.html':'../apostila.html#'+f.ficha.id
+ }
+ el('time').textContent=f?(f.pausa?'Pause e pense • '+f.pausa+' s':''):'Tempo previsto • '+String(c.segundos).replace('.',',')+' s'
+ el('note').textContent=f?(f.foco==='Helena'?'Helena orienta o público. ':f.quem==='Helena'?'Helena narra. ':f.quem+' fala. ')+f.gesto:'Exibir antes de “'+c.ancora+'”.'
+ progress.max=steps.length
+ progress.value=at+1
+ el('back').disabled=!at
+ el('go').textContent=at===steps.length-1?(n===7?'Abrir prática':'Próxima aula →'):!f?'Ver cena →':f.pausa?'Já pensei →':'Continuar →'
+}
+function marcar(){
+ const i=steps[at].i
+ const pos=at-steps.findIndex(s=>s.i===i)+1
+ history.replaceState(null,'','#'+(n+1)+'-'+(i+1)+'-'+pos)
+}
+function move(delta){
+ if(at+delta===steps.length){location.href=n===7?el('practice').href:'#'+(n+2);return}
+ if(at+delta<0)return
+ at+=delta
+ draw();marcar()
+}
+lesson.onchange=()=>{location.hash=Number(lesson.value)+1}
+scene.onchange=()=>{at=steps.findIndex(s=>s.i===Number(scene.value));draw();marcar()}
+el('back').onclick=()=>move(-1)
+el('go').onclick=()=>move(1)
+addEventListener('hashchange',start)
+addEventListener('keydown',e=>{
+ if(e.target.tagName==='SELECT'||e.altKey||e.ctrlKey||e.metaKey)return
+ if(e.key==='ArrowRight')move(1)
+ if(e.key==='ArrowLeft')move(-1)
+})
+start()
+</script>
+</html>

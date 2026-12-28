@@ -22,6 +22,22 @@ import {
 const sourceHash = '692d1e74aa46b2e641f1e1139ced9006a18669786f6213789902b0f6757a3e44'
 const docs =
   'https://raw.githubusercontent.com/informach/sistema-zero/f6502ad603fad7e7c57634385f50810c5af0c5aa/docs/implantacao/fase-1/homologacao-familia-2026-12'
+export const familySaleTerms = Object.freeze({
+  version: 'familia-checkout-2026-12-v1',
+  sha256: '73f68d668685b480aecf27ce4e380a3c9608238aac419887023acdcbcc013b57',
+  documentUrl: 'https://sistemazero.com.br/familia/termos-2026-12-v1.txt',
+})
+
+export function inFamilySale(env: Record<string, string | undefined>) {
+  return (
+    env.RAILWAY_PROJECT_ID === '415d5a1c-5f75-432c-8445-b395d0977ce3' &&
+    env.RAILWAY_ENVIRONMENT_ID === '19c212a5-85c0-493c-9630-a7a0569e8412' &&
+    env.RAILWAY_ENVIRONMENT_NAME === 'production' &&
+    env.RAILWAY_SERVICE_ID === '0e59f903-6bd8-4c3e-8792-34ea7479c13c' &&
+    env.FAMILY_CHECKOUT_TERMS_VERSION === familySaleTerms.version
+  )
+}
+
 export const stagingTerms = {
   version: 'familia-checkout-staging-qa-2026-12-v1',
   sha256: 'faa6cc2a5eca8dc4e33fae061bbc6ac44db1e6db844625c04061644617587464',
@@ -51,13 +67,29 @@ function requireMatch(ok: unknown): asserts ok {
   if (!ok)
     throw new FamilyPricingError(
       'FAMILY_PRICE_CONFLICT',
-      'A homologação exige as quatro revisões vigentes, os aceites ativos e os cadastros originais.',
+      'A ativação em produção ou homologação exige as quatro revisões vigentes, os aceites ativos e os cadastros originais.',
     )
 }
 
 // A primeira ativação exige rascunhos intocados. Replay só reconhece o lote
 // íntegro. Desativação, retirada ou nova revisão exigem nova qualificação.
 export async function activateFamilyStaging(db: Database, revisionIds: string[], now: Date) {
+  return activateQualified(db, revisionIds, now, 'homologation')
+}
+
+// Só o script operacional no serviço Catalog de produção. Nenhuma rota recebe o escopo como escolha.
+export async function activateFamilySale(db: Database, revisionIds: string[], now: Date) {
+  requireMatch(inFamilySale(process.env))
+  return activateQualified(db, revisionIds, now, 'sale')
+}
+
+async function activateQualified<S extends 'sale' | 'homologation'>(
+  db: Database,
+  revisionIds: string[],
+  now: Date,
+  scope: S,
+) {
+  const terms = scope === 'sale' ? familySaleTerms : stagingTerms
   const source = familyCatalogSourceView(() => crypto.randomUUID(), now)
   requireMatch(
     source.sourceSha256 === sourceHash &&
@@ -121,9 +153,9 @@ export async function activateFamilyStaging(db: Database, revisionIds: string[],
           document.draft.provenance.kind === 'source' &&
           document.draft.provenance.sourceSha256 === sourceHash &&
           document.guaranteeDays === 7 &&
-          document.terms.version === stagingTerms.version &&
-          document.terms.sha256 === stagingTerms.sha256 &&
-          document.terms.documentUrl === stagingTerms.documentUrl &&
+          document.terms.version === terms.version &&
+          document.terms.sha256 === terms.sha256 &&
+          document.terms.documentUrl === terms.documentUrl &&
           publicationData.revisionId === revision.id,
       )
       assertAligned(offer, document)
@@ -147,10 +179,19 @@ export async function activateFamilyStaging(db: Database, revisionIds: string[],
         requireMatch(
           proof &&
             proof.kind === kind &&
-            proof.scope === 'homologation' &&
+            proof.scope === scope &&
             proof.state === 'active' &&
-            proof.documentUrl === stagingEvidence[kind].documentUrl &&
-            proof.documentSha256 === stagingEvidence[kind].documentSha256 &&
+            (scope === 'sale'
+              ? proof.documentUrl.startsWith('https://') &&
+                !Object.values(stagingEvidence).some(
+                  (e) =>
+                    e.documentUrl === proof.documentUrl ||
+                    e.documentSha256 === proof.documentSha256,
+                ) &&
+                !proof.documentUrl.includes('/homologacao-familia-') &&
+                proof.documentSha256 !== stagingTerms.sha256
+              : proof.documentUrl === stagingEvidence[kind].documentUrl &&
+                proof.documentSha256 === stagingEvidence[kind].documentSha256) &&
             proof.sourceSha256 === sourceHash &&
             proof.revisionIds.includes(revision.id) &&
             proof.offerIds.includes(offer.id),
@@ -177,6 +218,6 @@ export async function activateFamilyStaging(db: Database, revisionIds: string[],
           ),
         )
     }
-    return { scope: 'homologation', replay, offers: rows.map((r) => r.offer.code) }
+    return { scope, replay, offers: rows.map((r) => r.offer.code) }
   })
 }
