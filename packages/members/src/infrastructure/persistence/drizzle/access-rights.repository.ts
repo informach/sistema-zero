@@ -4,6 +4,7 @@ import {
   resourcesCovering,
 } from '@sistemazero/core/access-rights'
 import { IdentityUuidSchema } from '@sistemazero/core/identity'
+import type { Logger } from '@sistemazero/core/logging'
 import { sha256Hex } from '@sistemazero/core/security'
 import { and, eq, inArray, isNotNull, or, sql } from 'drizzle-orm'
 import {
@@ -30,6 +31,7 @@ import {
   sourceKey,
 } from './access-source-ledger'
 import type { Database } from './db'
+import { DecisionAuditWriter } from './decision-audit-writer'
 import { legacySourceCurrentPredicate } from './legacy-access-source-state'
 import { allocateProfileInSource, endProfileAllocation } from './profile-allocation-state'
 import {
@@ -48,7 +50,16 @@ function clock(now: Date) {
 }
 /** Persistência em sombra; chamadas são internas e dependem de autorização no caso de uso. */
 export class DrizzleAccessRightsRepository implements AccessRightsRepository {
-  constructor(private readonly db: Database) {}
+  private readonly audit: DecisionAuditWriter
+
+  constructor(
+    private readonly db: Database,
+    logger?: Logger,
+  ) {
+    this.audit = new DecisionAuditWriter(async (rows) => {
+      await this.db.insert(accessDecisionAudit).values(rows)
+    }, logger)
+  }
 
   async applySource(input: AccessSourceCommand, now: Date) {
     return this.db.transaction((tx) => applyAccessSourceInTransaction(tx, input, now))
@@ -115,14 +126,14 @@ export class DrizzleAccessRightsRepository implements AccessRightsRepository {
     const selection = AccessSelectionSchema.parse(input.selection)
     const decision = AccessDecisionSchema.parse(input.decision)
     clock(input.at)
-    await this.db.insert(accessDecisionAudit).values({
+    await this.audit.append({
       id: IdentityUuidSchema.parse(input.id),
       actorUserId: IdentityUuidSchema.parse(input.actorUserId),
       profileId: selection.profileId,
       resource: selection.resource,
       action: selection.action,
       decision,
-      decidedAt: input.at,
+      decidedAt: new Date(input.at),
     })
   }
 }
