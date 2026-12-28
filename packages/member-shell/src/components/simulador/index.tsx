@@ -424,8 +424,6 @@ export default function MesaVirtual({ config: c, play, disabled, onPlay }: Props
                     app,
                   ) ? (
                   <Editor
-                    {...tela}
-                    app={app}
                     key={
                       file?.kind ===
                       (
@@ -437,6 +435,8 @@ export default function MesaVirtual({ config: c, play, disabled, onPlay }: Props
                         ? file?.id
                         : app
                     }
+                    {...tela}
+                    app={app}
                     file={file}
                   />
                 ) : (
