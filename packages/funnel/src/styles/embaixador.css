@@ -862,3 +862,14 @@
   align-items: flex-start;
   gap: 0.35rem;
 }
+
+.emb .emb-familia .emb-portas {
+  grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr));
+}
+.emb .emb-familia .emb-portas .emb-opcao__imagem,
+.emb .emb-previa {
+  width: 100%;
+  height: 185px;
+  object-fit: contain;
+  border-radius: 18px;
+}
