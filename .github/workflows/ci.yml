@@ -361,7 +361,9 @@ jobs:
   ci-banco:
     name: ci-banco
     runs-on: ubuntu-24.04
-    timeout-minutes: 45
+    # A bateria sequencial com PostgreSQL atingiu 45 min nas execuções 52222920503
+    # e 52232359870 antes de terminar as sessões. Preservar os limites de cada prova.
+    timeout-minutes: 60
     services:
       marketing-postgres:
         image: postgres:16
