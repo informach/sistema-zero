@@ -60,6 +60,14 @@ export function readFamilyPreparedPricing(): Promise<GatewayResponse<FamilyPrepa
 export function createFamilyPriceRevision(body: unknown): Promise<GatewayResponse<unknown>> {
   return gatewayFetch('/catalog/admin/family-prices/revisions', { method: 'POST', body })
 }
+export function familyApprovalScope() {
+  return process.env.RAILWAY_PROJECT_ID === '415d5a1c-5f75-432c-8445-b395d0977ce3' &&
+    process.env.RAILWAY_ENVIRONMENT_NAME === 'production' &&
+    process.env.RAILWAY_ENVIRONMENT_ID === '19c212a5-85c0-493c-9630-a7a0569e8412'
+    ? ('sale' as const)
+    : ('homologation' as const)
+}
+
 export function registerFamilyPriceApproval(
   body: unknown,
 ): Promise<GatewayResponse<FamilyPriceApproval>> {

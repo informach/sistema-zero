@@ -2,6 +2,7 @@ import { redirect } from 'next/navigation'
 import { AdminHeader } from '@/components/admin/admin-header'
 import { CatalogTabs } from '@/components/admin/catalog-tabs'
 import { EmptyState } from '@/components/admin/empty-state'
+import { familyApprovalScope } from '@/server/family-catalog'
 import { getSession } from '@/server/session'
 import { FamilyCatalogClient } from './family-catalog-client'
 
@@ -20,5 +21,5 @@ export default async function FamilyCatalogPage() {
         />
       </div>
     )
-  return <FamilyCatalogClient />
+  return <FamilyCatalogClient scope={familyApprovalScope()} />
 }
