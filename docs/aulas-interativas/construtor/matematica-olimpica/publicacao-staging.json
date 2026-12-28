@@ -1,6 +1,6 @@
 {
   "environment": "staging",
-  "checkedAt": "2026-12-27T23:25:45.668Z",
+  "checkedAt": "2026-12-28T00:38:40.099Z",
   "state": "published-for-staging-homologation",
   "courseStatus": "published",
   "courseId": "fb95f0d8-9f94-469f-afb3-a19f02a06900",
@@ -602,7 +602,6 @@
     }
   ],
   "pending": [
-    "Trocar os anexos da aula 1 pela apostila de 45 aulas.",
     "Gravar os vídeos finais no lugar dos provisórios de 2 segundos.",
     "Produzir e revisar a voz definitiva do Zappy.",
     "Revisão independente e ensaio com alunos antes de avaliar promoção para produção."
@@ -614,25 +613,25 @@
       {
         "id": "4cf5cc7f-ce39-45a9-a956-f484f4d32a1a",
         "label": "Apostila ilustrada do curso",
-        "bytes": 7936291,
+        "bytes": 4740355,
         "private": true
       },
       {
         "id": "c95e3888-d58c-4d14-81cd-8de75e043782",
         "label": "Apostila editável do curso",
-        "bytes": 1431644,
+        "bytes": 3024009,
         "private": true
       },
       {
         "id": "cfde7b96-6e27-4e48-92ea-429ecc2953d6",
         "label": "Atividades: apoio opcional para imprimir",
-        "bytes": 7689246,
+        "bytes": 8751835,
         "private": true
       },
       {
         "id": "3605b27e-4c63-4974-b255-b001c895d8da",
         "label": "Atividades: apoio opcional editável",
-        "bytes": 855389,
+        "bytes": 3154989,
         "private": true
       }
     ],
@@ -641,6 +640,6 @@
       "sha256": "44d9aca5117a462f37de541ef2df66d4d067545210a02947071148c98fc75f70",
       "bytes": 791654
     },
-    "note": "Os quatro anexos são os da apostila de 25 aulas. A de 45 aulas entra no lugar deles."
+    "note": "Os quatro anexos são os da apostila e do caderno de 45 aulas, trocados em 27/12/2026."
   }
 }

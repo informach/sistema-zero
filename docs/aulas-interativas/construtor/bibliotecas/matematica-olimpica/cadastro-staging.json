@@ -1,6 +1,6 @@
 {
   "environment": "staging",
-  "checkedAt": "2026-12-26T06:06:44.431Z",
+  "checkedAt": "2026-12-28T00:59:21.256Z",
   "libraries": [
     {
       "id": "b44eacc8-6170-57f5-a4b4-0c3a91fc865a",
@@ -9,12 +9,13 @@
       "profile": "construtor",
       "kind": "bibliotecas",
       "state": "published",
-      "version": 4,
+      "version": 5,
       "testUrl": "https://admin-staging-f8fe.up.railway.app/admin/bibliotecas/biblioteca/b44eacc8-6170-57f5-a4b4-0c3a91fc865a/testar",
       "files": [
         "docs/aulas-interativas/construtor/bibliotecas/matematica-olimpica/importacao/matematica-construtor-avancado-01.json",
         "docs/aulas-interativas/construtor/bibliotecas/matematica-olimpica/importacao/matematica-construtor-avancado-02.json",
-        "docs/aulas-interativas/construtor/bibliotecas/matematica-olimpica/importacao/matematica-construtor-avancado-03.json"
+        "docs/aulas-interativas/construtor/bibliotecas/matematica-olimpica/importacao/matematica-construtor-avancado-03.json",
+        "docs/aulas-interativas/construtor/bibliotecas/matematica-olimpica/importacao/matematica-construtor-avancado-04.json"
       ],
       "items": [
         {
@@ -555,6 +556,104 @@
           "draftId": "a96c80bd-8426-5234-8039-c72cf71fafab",
           "draftVersion": 3,
           "revisionId": "e9e7d6b9-3709-41af-8da3-062a5c782559"
+        },
+        {
+          "key": "mo.construtor.jogo.advanced.26",
+          "activityId": "09c2887c-101b-5e45-8338-3bdfedd70a84",
+          "draftId": "c21817fd-f129-5bf1-80a1-08554b9fe11a",
+          "draftVersion": 1,
+          "revisionId": "5349ddb1-0c6d-4d08-a955-a92733b57747"
+        },
+        {
+          "key": "mo.construtor.jogo.advanced.27",
+          "activityId": "89b621bf-312b-5740-99c0-cc6808300961",
+          "draftId": "92f065bc-a62f-596d-91fe-61af83ef8fd2",
+          "draftVersion": 1,
+          "revisionId": "9592c26c-d422-4176-b292-5f24de97954c"
+        },
+        {
+          "key": "mo.construtor.jogo.advanced.28",
+          "activityId": "7778a159-4585-5d5d-9a08-7960c4b770f9",
+          "draftId": "1ed7f232-56bf-5530-b181-5b70a5c7fe40",
+          "draftVersion": 1,
+          "revisionId": "2f7b41b1-35fa-407d-b769-2daf9c75690d"
+        },
+        {
+          "key": "mo.construtor.jogo.advanced.29",
+          "activityId": "f34abec5-891f-5e04-bd41-51852a4f15ab",
+          "draftId": "3617d3c8-765f-54fd-aac6-c91b2045b59d",
+          "draftVersion": 1,
+          "revisionId": "102dc944-3887-4950-afca-90d64a36b862"
+        },
+        {
+          "key": "mo.construtor.jogo.advanced.30",
+          "activityId": "d54cd0da-3b84-570d-8482-e80ee1c1c5e3",
+          "draftId": "5209ffef-3dde-516e-a3ea-2adbf48f6d7e",
+          "draftVersion": 1,
+          "revisionId": "caf9b9a8-09e1-4573-8a53-28d45a18617b"
+        },
+        {
+          "key": "mo.construtor.jogo.advanced.31",
+          "activityId": "b337e7a8-8e08-5201-8621-8f78d2ddd1a7",
+          "draftId": "2517263f-8b07-5d0e-abe1-d6d2eb5378d1",
+          "draftVersion": 1,
+          "revisionId": "08e3a39b-4e64-41d0-bbf1-bcccda96ea24"
+        },
+        {
+          "key": "mo.construtor.jogo.advanced.32",
+          "activityId": "256af381-ae31-5add-b096-a51ae1b51287",
+          "draftId": "b5af14d6-6041-56e5-8334-efd6062a134a",
+          "draftVersion": 1,
+          "revisionId": "f351882e-283c-49c5-817e-fb7a4392823e"
+        },
+        {
+          "key": "mo.construtor.jogo.advanced.33",
+          "activityId": "aba9dcc6-36d0-57f2-8cdf-48f936a9dc7f",
+          "draftId": "82c671ca-37b0-5637-9388-42dac3b0d249",
+          "draftVersion": 1,
+          "revisionId": "f7334cf4-831c-4711-bbb0-da985b3f2941"
+        },
+        {
+          "key": "mo.construtor.jogo.advanced.34",
+          "activityId": "67fed6c9-eefd-5ea2-bab9-678f6a8fb75e",
+          "draftId": "c75e26d4-da3d-5248-8218-a669fe78d468",
+          "draftVersion": 1,
+          "revisionId": "6042758f-10b7-4ffb-a45f-3f94874057cd"
+        },
+        {
+          "key": "mo.construtor.jogo.advanced.35",
+          "activityId": "01a16c65-369f-565c-8601-92b74ac0a43b",
+          "draftId": "b3d1a1c8-4dbd-553f-9a00-f40512a4b576",
+          "draftVersion": 1,
+          "revisionId": "6b090403-fe50-498e-99f5-b99de8e4caf6"
+        },
+        {
+          "key": "mo.construtor.jogo.advanced.36",
+          "activityId": "ba339f63-4e86-5c32-bfc2-c266346a9f6e",
+          "draftId": "fb9a26f5-5ae6-55af-bc93-a5a233e6435e",
+          "draftVersion": 1,
+          "revisionId": "be16ae08-ba27-45c4-9383-003842c52d50"
+        },
+        {
+          "key": "mo.construtor.jogo.advanced.37",
+          "activityId": "7f74803a-8c14-5651-b167-258a21987494",
+          "draftId": "580591bd-57fa-58bf-a98f-fa7c12d1b006",
+          "draftVersion": 1,
+          "revisionId": "6fea92b0-4f51-4eda-8c43-e24006f1ec0d"
+        },
+        {
+          "key": "mo.construtor.jogo.advanced.38",
+          "activityId": "e401b038-b2e6-5ec8-a25b-21d540bddc9e",
+          "draftId": "bd3eb59c-5a60-54b6-868f-f7e94e9b9ccd",
+          "draftVersion": 1,
+          "revisionId": "c1b4106c-8de6-4c4c-84cf-6d751cd91016"
+        },
+        {
+          "key": "mo.construtor.jogo.advanced.39",
+          "activityId": "5e95eeef-301f-5266-87ef-6edbe04b5bea",
+          "draftId": "cceeb650-4df4-5967-aae5-b9249e6628a9",
+          "draftVersion": 1,
+          "revisionId": "2361cdcc-3866-490b-85e4-184a65991fa5"
         }
       ]
     },
@@ -565,13 +664,14 @@
       "profile": "construtor",
       "kind": "bibliotecas",
       "state": "published",
-      "version": 4,
+      "version": 5,
       "testUrl": "https://admin-staging-f8fe.up.railway.app/admin/bibliotecas/biblioteca/8efe0433-740e-5203-9c9e-fbc142356268/testar",
       "files": [
         "docs/aulas-interativas/construtor/bibliotecas/matematica-olimpica/importacao/matematica-construtor-basico-01.json",
         "docs/aulas-interativas/construtor/bibliotecas/matematica-olimpica/importacao/matematica-construtor-basico-02.json",
         "docs/aulas-interativas/construtor/bibliotecas/matematica-olimpica/importacao/matematica-construtor-basico-03.json",
-        "docs/aulas-interativas/construtor/bibliotecas/matematica-olimpica/importacao/matematica-construtor-basico-04.json"
+        "docs/aulas-interativas/construtor/bibliotecas/matematica-olimpica/importacao/matematica-construtor-basico-04.json",
+        "docs/aulas-interativas/construtor/bibliotecas/matematica-olimpica/importacao/matematica-construtor-basico-05.json"
       ],
       "items": [
         {
@@ -1413,6 +1513,104 @@
           "draftId": "f11c8213-2b2c-5a2f-b568-4d06fae9e57e",
           "draftVersion": 3,
           "revisionId": "d033f32f-7408-4f22-9567-7ff9c0488970"
+        },
+        {
+          "key": "mo.construtor.jogo.basic.26",
+          "activityId": "cf06c6e0-b02c-5337-b621-e56d8f7bffac",
+          "draftId": "13aa1ec3-8c83-5857-ac73-3e63cd311a2a",
+          "draftVersion": 1,
+          "revisionId": "50e1a419-e6ce-4c9f-98fc-ab853d5e8cc1"
+        },
+        {
+          "key": "mo.construtor.jogo.basic.27",
+          "activityId": "093be75d-5094-5d5e-8739-3a775248ddd1",
+          "draftId": "4dfaf83a-42fe-5db5-b379-b3c64a14dd6a",
+          "draftVersion": 1,
+          "revisionId": "50291959-d979-4e27-8bab-144899cf1bf3"
+        },
+        {
+          "key": "mo.construtor.jogo.basic.28",
+          "activityId": "e5913b46-6299-5656-a6a4-29ad65dffabc",
+          "draftId": "aa586239-b03e-5123-b965-4ee4842b7194",
+          "draftVersion": 1,
+          "revisionId": "78bbae94-81a2-49fc-8a9f-7cfd5fd59326"
+        },
+        {
+          "key": "mo.construtor.jogo.basic.29",
+          "activityId": "cd7f09b4-b616-5a10-9cf3-b20b4121a79d",
+          "draftId": "a59e16ea-a63a-53bb-8542-4e9135897310",
+          "draftVersion": 1,
+          "revisionId": "a9929e44-2c10-4eb8-a204-43291c5545fd"
+        },
+        {
+          "key": "mo.construtor.jogo.basic.30",
+          "activityId": "c21ba82f-b433-5cae-a9c5-375a6d92f069",
+          "draftId": "a41c92ba-1003-5c85-92b6-aee06873ed5a",
+          "draftVersion": 1,
+          "revisionId": "caa327c2-b115-4b85-aa2d-41e52a02218a"
+        },
+        {
+          "key": "mo.construtor.jogo.basic.31",
+          "activityId": "94dad844-9638-5643-a69c-b03bc9bb4c47",
+          "draftId": "39a48a35-4fc4-52c6-b233-4c89967ea4fb",
+          "draftVersion": 1,
+          "revisionId": "7b07020a-c94b-46a6-9944-240b5ac18b59"
+        },
+        {
+          "key": "mo.construtor.jogo.basic.32",
+          "activityId": "151211de-28e7-591c-a29c-690b5c13428b",
+          "draftId": "4f141336-796d-5a69-af05-9bb652af9815",
+          "draftVersion": 1,
+          "revisionId": "9c43ca8e-5173-45a7-ae19-490b0467bfac"
+        },
+        {
+          "key": "mo.construtor.jogo.basic.33",
+          "activityId": "65c4ccb3-1b24-5345-9484-969959c1c78a",
+          "draftId": "a1a28841-3d72-51ec-ac89-9c22e27b143f",
+          "draftVersion": 1,
+          "revisionId": "4560408d-5473-4289-a343-a0e07112f2bc"
+        },
+        {
+          "key": "mo.construtor.jogo.basic.34",
+          "activityId": "da43854b-7088-5034-a186-726ed7bf0409",
+          "draftId": "649d9e90-b6cf-55e5-a3f1-e87bbc0568d3",
+          "draftVersion": 1,
+          "revisionId": "fda3558f-f501-4728-a54b-7218b9ab2cbe"
+        },
+        {
+          "key": "mo.construtor.jogo.basic.35",
+          "activityId": "b48ab4ee-ade5-5180-bf41-a015f9f02246",
+          "draftId": "af75b2c0-3c81-5577-a585-16cf09ee410e",
+          "draftVersion": 2,
+          "revisionId": "9688313c-54d5-422a-9ac3-246b266de36d"
+        },
+        {
+          "key": "mo.construtor.jogo.basic.36",
+          "activityId": "d2173c86-e46f-55cc-a851-343e015125e2",
+          "draftId": "3debe41a-dee3-5354-b6c0-4814c96b3ab0",
+          "draftVersion": 1,
+          "revisionId": "aeea08f0-bab7-4cdc-b200-5747de62f809"
+        },
+        {
+          "key": "mo.construtor.jogo.basic.37",
+          "activityId": "1f898cbe-f24f-524b-ad6a-f4a763b33d9d",
+          "draftId": "4835d77f-a559-5ab3-9aef-d4a8f59505d6",
+          "draftVersion": 1,
+          "revisionId": "9c3de19e-e72e-4f1f-bd9b-22b3c4245613"
+        },
+        {
+          "key": "mo.construtor.jogo.basic.38",
+          "activityId": "57ef209f-6e16-56b2-babd-9aaed672ae77",
+          "draftId": "92fa8834-123c-5a9d-bb9f-aa25b6ebec00",
+          "draftVersion": 1,
+          "revisionId": "f5d124b1-a034-4f0d-91ff-cee062c1b096"
+        },
+        {
+          "key": "mo.construtor.jogo.basic.39",
+          "activityId": "38d2dc9b-9a10-5721-8327-0716e29d9775",
+          "draftId": "8416c527-b19c-5921-a81b-f217f6f70422",
+          "draftVersion": 1,
+          "revisionId": "d8b6d653-cdd7-4c5f-bf0d-a034c4cd6511"
         }
       ]
     },
@@ -1423,14 +1621,15 @@
       "profile": "construtor",
       "kind": "bibliotecas",
       "state": "published",
-      "version": 4,
+      "version": 5,
       "testUrl": "https://admin-staging-f8fe.up.railway.app/admin/bibliotecas/biblioteca/7bcfd623-cb4d-5045-9eb7-005b7bc9f3dc/testar",
       "files": [
         "docs/aulas-interativas/construtor/bibliotecas/matematica-olimpica/importacao/matematica-construtor-intermediario-01.json",
         "docs/aulas-interativas/construtor/bibliotecas/matematica-olimpica/importacao/matematica-construtor-intermediario-02.json",
         "docs/aulas-interativas/construtor/bibliotecas/matematica-olimpica/importacao/matematica-construtor-intermediario-03.json",
         "docs/aulas-interativas/construtor/bibliotecas/matematica-olimpica/importacao/matematica-construtor-intermediario-04.json",
-        "docs/aulas-interativas/construtor/bibliotecas/matematica-olimpica/importacao/matematica-construtor-intermediario-05.json"
+        "docs/aulas-interativas/construtor/bibliotecas/matematica-olimpica/importacao/matematica-construtor-intermediario-05.json",
+        "docs/aulas-interativas/construtor/bibliotecas/matematica-olimpica/importacao/matematica-construtor-intermediario-06.json"
       ],
       "items": [
         {
@@ -2566,6 +2765,104 @@
           "draftId": "15bb0b54-4e7b-59fe-99b5-3b284228f656",
           "draftVersion": 3,
           "revisionId": "7068c6d2-d68e-4707-8d6a-d476fd4d6116"
+        },
+        {
+          "key": "mo.construtor.jogo.intermediate.26",
+          "activityId": "d5052788-e1b6-57c5-bc3b-7ac8cdff5754",
+          "draftId": "f3a87438-11e7-5dbe-ad9f-8b38aaf7e2b4",
+          "draftVersion": 1,
+          "revisionId": "0ed6681a-0e1c-41b2-b351-aaaa2bb55c9f"
+        },
+        {
+          "key": "mo.construtor.jogo.intermediate.27",
+          "activityId": "f4e24d35-6808-5a7e-8268-e68867f63b9e",
+          "draftId": "e858f65d-c862-5eb5-9f3f-f483f75fcc6b",
+          "draftVersion": 1,
+          "revisionId": "53e54fef-cba2-417e-ab43-882de0294095"
+        },
+        {
+          "key": "mo.construtor.jogo.intermediate.28",
+          "activityId": "8418217b-6150-5bbe-aaed-a781fa4d2fdd",
+          "draftId": "86c45a94-5103-5c18-a0b6-95da0b9bc419",
+          "draftVersion": 1,
+          "revisionId": "3f34bfc7-7b5d-4d5d-aeb4-a2ad81395a5b"
+        },
+        {
+          "key": "mo.construtor.jogo.intermediate.29",
+          "activityId": "4405bf90-e774-5d6a-89d3-d9e1fa0d5e5b",
+          "draftId": "9c6c8acf-99fe-5f6f-97ba-844f346fd1ab",
+          "draftVersion": 1,
+          "revisionId": "e84c8c97-76bb-407f-a0d4-4a71610c75cb"
+        },
+        {
+          "key": "mo.construtor.jogo.intermediate.30",
+          "activityId": "c0bffefc-1d5a-50c9-b680-171b58ded274",
+          "draftId": "e9cb52de-8de3-558c-8ad5-5053d932db85",
+          "draftVersion": 1,
+          "revisionId": "f6e6dd16-1189-42e4-b5b9-e6539383e032"
+        },
+        {
+          "key": "mo.construtor.jogo.intermediate.31",
+          "activityId": "b132db27-ffe1-56c8-be55-aee46d0b4f68",
+          "draftId": "304c34fa-202e-514c-8887-f5827a6cf4df",
+          "draftVersion": 1,
+          "revisionId": "1dc2cb44-a5b5-42f0-a742-1df9191c8b0c"
+        },
+        {
+          "key": "mo.construtor.jogo.intermediate.32",
+          "activityId": "1ae45776-6a86-50b9-a6bb-95b638432110",
+          "draftId": "62ca4bce-0ddd-5695-a260-eee4326bc28e",
+          "draftVersion": 1,
+          "revisionId": "d5e1cb65-4299-4ae9-9758-62477518998d"
+        },
+        {
+          "key": "mo.construtor.jogo.intermediate.33",
+          "activityId": "30bd9c0d-3252-58ad-a943-002da7826684",
+          "draftId": "4156519d-6b70-5b69-a53f-04fdbab7872e",
+          "draftVersion": 1,
+          "revisionId": "fae45501-d204-43cd-9065-7544538e4595"
+        },
+        {
+          "key": "mo.construtor.jogo.intermediate.34",
+          "activityId": "132619ef-b475-5809-9663-031b57fa77ed",
+          "draftId": "1d0e30ea-1bc6-5c6e-8c5f-c63ccf7bab85",
+          "draftVersion": 1,
+          "revisionId": "e6bcbe20-2ffb-4162-bba2-f503cd6ea0c1"
+        },
+        {
+          "key": "mo.construtor.jogo.intermediate.35",
+          "activityId": "f7233d2d-6131-5bcb-9efa-7e6c67e6ca53",
+          "draftId": "53094491-2321-5a37-a22c-a38186b528b8",
+          "draftVersion": 1,
+          "revisionId": "42ce39d0-bbfe-4ab9-b5bd-5e119360666a"
+        },
+        {
+          "key": "mo.construtor.jogo.intermediate.36",
+          "activityId": "b363710f-b66a-5e51-b709-183aa5ff231b",
+          "draftId": "b4f2b2e8-4f28-51a6-8f83-ed851c00b237",
+          "draftVersion": 1,
+          "revisionId": "d45bb0f5-6c32-4ffb-add9-f894eadac003"
+        },
+        {
+          "key": "mo.construtor.jogo.intermediate.37",
+          "activityId": "42ac7143-571b-5a78-9f4d-b750593ac2df",
+          "draftId": "21780ca6-ed75-536a-8901-89b55c2c302c",
+          "draftVersion": 1,
+          "revisionId": "15ddf934-abe9-4cf3-895d-0ea1d187b3cc"
+        },
+        {
+          "key": "mo.construtor.jogo.intermediate.38",
+          "activityId": "a44cd9df-e485-5f45-b683-609a958f9e26",
+          "draftId": "abd48db7-e27d-552c-939c-cd936aefc6ea",
+          "draftVersion": 1,
+          "revisionId": "977bb637-7cd6-4199-a547-0d3eab5430c5"
+        },
+        {
+          "key": "mo.construtor.jogo.intermediate.39",
+          "activityId": "09099c72-8666-5e81-a271-f52196106065",
+          "draftId": "4ddceb22-18ad-5652-9355-5b6ffbcec1d5",
+          "draftVersion": 1,
+          "revisionId": "13694262-6e98-403d-903e-d3d5773d8cfe"
         }
       ]
     },
@@ -2579,15 +2876,15 @@
       "version": 4,
       "testUrl": "https://admin-staging-f8fe.up.railway.app/admin/bibliotecas/biblioteca/ca18494a-947c-53c1-b8c3-27950ddc45e0/testar",
       "files": [
-        "docs/aulas-interativas/construtor/matematica-olimpica/simulados/importacao/adaptado-canguru-e.v2.json"
+        "docs/aulas-interativas/construtor/matematica-olimpica/simulados/importacao/adaptado-canguru-e.v3.json"
       ],
       "items": [
         {
           "key": "exam.mo.canguru-e.construtor",
           "activityId": "35e05f55-f9b2-59b2-a38a-ace12d7d3505",
           "draftId": "4063f39b-97df-5307-81c6-affc2ba37757",
-          "draftVersion": 3,
-          "revisionId": "b8678b64-1ba4-4c71-8772-08db6b78c6db"
+          "draftVersion": 4,
+          "revisionId": "e72fca66-2476-4426-8902-15bc929ed220"
         }
       ]
     },
@@ -2601,15 +2898,15 @@
       "version": 4,
       "testUrl": "https://admin-staging-f8fe.up.railway.app/admin/bibliotecas/biblioteca/7ba1a115-4612-599e-86b3-941e7d6f5ba1/testar",
       "files": [
-        "docs/aulas-interativas/construtor/matematica-olimpica/simulados/importacao/canguru-p.v2.json"
+        "docs/aulas-interativas/construtor/matematica-olimpica/simulados/importacao/canguru-p.v3.json"
       ],
       "items": [
         {
           "key": "exam.mo.canguru-p",
           "activityId": "b391d75f-d94b-5fa7-8ee9-623565320b3e",
           "draftId": "22768137-d831-5294-afbb-b04a51d34e22",
-          "draftVersion": 3,
-          "revisionId": "cd52a8c6-5b67-4e0b-b353-1604255710b2"
+          "draftVersion": 5,
+          "revisionId": "d8e5c0c0-629b-4ed6-bb45-718931bfde76"
         }
       ]
     },
@@ -2623,15 +2920,15 @@
       "version": 4,
       "testUrl": "https://admin-staging-f8fe.up.railway.app/admin/bibliotecas/biblioteca/fe50d6b8-6a8a-57af-a9d3-7fd52a69e2da/testar",
       "files": [
-        "docs/aulas-interativas/construtor/matematica-olimpica/simulados/importacao/mirim-2-fase-1.v2.json"
+        "docs/aulas-interativas/construtor/matematica-olimpica/simulados/importacao/mirim-2-fase-1.v3.json"
       ],
       "items": [
         {
           "key": "exam.mo.mirim-2-fase-1",
           "activityId": "2ccea7bb-f7e6-5270-8ab9-93ee1320e1ba",
           "draftId": "395509cb-869a-5c42-b525-578d59fbdbfe",
-          "draftVersion": 3,
-          "revisionId": "933a59bb-bfcc-47b2-9e67-69bf4ac60f51"
+          "draftVersion": 5,
+          "revisionId": "196bb000-78fa-4e19-8ed5-2dc5bda79382"
         }
       ]
     },
@@ -2645,15 +2942,15 @@
       "version": 5,
       "testUrl": "https://admin-staging-f8fe.up.railway.app/admin/bibliotecas/biblioteca/1cdd89e5-c57b-5d63-864c-2d30d553b0d9/testar",
       "files": [
-        "docs/aulas-interativas/construtor/matematica-olimpica/simulados/importacao/mirim-2-fase-2.v3.json"
+        "docs/aulas-interativas/construtor/matematica-olimpica/simulados/importacao/mirim-2-fase-2.v4.json"
       ],
       "items": [
         {
           "key": "exam.mo.mirim-2-fase-2",
           "activityId": "cd4ba607-02a2-5ed6-9bd6-1796ba1bc89d",
           "draftId": "9e22e2e5-55b1-5ee2-b633-e6801de74f7d",
-          "draftVersion": 4,
-          "revisionId": "7de77b4a-d9d6-4091-93bf-bd506fabf64d"
+          "draftVersion": 6,
+          "revisionId": "f2947128-e2bd-43ad-9d21-20cd771a706d"
         }
       ]
     }
