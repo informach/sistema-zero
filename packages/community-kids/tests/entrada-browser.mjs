@@ -100,7 +100,35 @@ await runKidsComponentBrowser(
           assert.equal(await page.getByRole('link', { name: 'Voltar', exact: true }).count(), 0)
         }
         await conferir(`${tela}-${largura}`)
+        if (tela === 'codigo') {
+          await page.getByRole('button', { name: 'Chamar um adulto' }).click()
+          const janela = page.getByRole('dialog')
+          await janela.locator('.kz-ouvir__palavra').waitFor()
+          await janela.locator('img').evaluate((img) => img.decode())
+          await conferir(`adulto-${largura}`)
+          assert.ok(await janela.evaluate((el) => el.scrollWidth <= el.clientWidth))
+          if (largura >= 1024) {
+            const acoes = await janela
+              .locator('.kz-acoes .kz-botao')
+              .evaluateAll((itens) => itens.map((el) => [el.offsetWidth, el.offsetHeight]))
+            assert.deepEqual(acoes, [
+              [401, 84],
+              [211, 84],
+            ])
+          }
+          await page.keyboard.press('Escape')
+          await janela.waitFor({ state: 'hidden' })
+        }
         if (tela === 'ajuda') {
+          const perguntas = await page
+            .locator('summary')
+            .evaluateAll((itens) => itens.map((el) => el.getBoundingClientRect()))
+          assert.equal(perguntas.length, 7)
+          if (largura === 1440) {
+            perguntas.forEach(({ x, y, width, height }, i) => {
+              assert.deepEqual([x, Math.round(y), width, height], [374, 810 + i * 62, 692, 52])
+            })
+          }
           for (const [pergunta, link] of [
             ['Como preparo o acesso?', 'Sistema Zero Família'],
             ['Perdi minha senha de responsável', 'Esqueci minha senha'],
