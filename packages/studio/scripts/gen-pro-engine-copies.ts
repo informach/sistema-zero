@@ -77,7 +77,7 @@ function engines3DSource(multiplayer: string) {
   inventory['molda-cenarios'] = [
     ...new Set<string>([...(previous['molda-cenarios'] ?? []), ...sceneLoader]),
   ]
-  return `${JSON.stringify(inventory, null, 2)}\n`
+  return biomeFormatted(`${JSON.stringify(inventory, null, 2)}\n`, engines3DOutput)
 }
 
 /**

@@ -8,8 +8,8 @@
  * `.emb`, sem cor própria.
  */
 .emb {
-  --emb-titulo: 'Bricolage Grotesque', system-ui, sans-serif;
-  --emb-corpo: 'Atkinson Hyperlegible Next', 'Atkinson Hyperlegible', system-ui, sans-serif;
+  --emb-titulo: "Bricolage Grotesque", system-ui, sans-serif;
+  --emb-corpo: "Atkinson Hyperlegible Next", "Atkinson Hyperlegible", system-ui, sans-serif;
   --emb-margem: clamp(16px, 4vw, 40px);
   overflow-x: clip;
   background: var(--kof-chao);

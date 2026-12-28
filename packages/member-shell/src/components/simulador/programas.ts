@@ -57,6 +57,42 @@ const NA_FAISCA: Partial<Record<AppDoComputador, Rosto>> = {
   Banco: ['Cofrinho', PiggyBank, 'verde'],
 }
 
+/** Como o Zappy chama a criança para o programa, da mesa ou de outro programa. */
+const ONDE: Record<AppDoComputador, string> = {
+  Arquivos: 'Abra Arquivos.',
+  Navegador: 'Abra o Navegador.',
+  Texto: 'Abra o Texto.',
+  Desenho: 'Abra o Desenho.',
+  Slides: 'Abra os Slides.',
+  Planilha: 'Abra a Planilha.',
+  Calculadora: 'Abra a Calculadora.',
+  Mensagens: 'Abra as Mensagens.',
+  Ajustes: 'Abra os Ajustes.',
+  Lixeira: 'Abra a Lixeira.',
+  Laboratório: 'Abra o Laboratório.',
+  Mercado: 'Abra o Mercado.',
+  Banco: 'Abra o Banco.',
+  Jornal: 'Abra o Jornal.',
+  Investimentos: 'Abra os Investimentos.',
+}
+const ONDE_NA_FAISCA: Partial<Record<AppDoComputador, string>> = {
+  Arquivos: 'Toque na Caixa.',
+  Lixeira: 'Toque na Lixeira.',
+  Navegador: 'Toque em Procurar.',
+  Desenho: 'Toque em Pintar.',
+  Slides: 'Toque na História.',
+  Ajustes: 'Toque no Som.',
+  Laboratório: 'Toque em Descobrir.',
+  Mercado: 'Toque na Lojinha.',
+  Banco: 'Toque no Cofrinho.',
+}
+
+/** "Guardar o passarinho" na Caixa vira "Vamos guardar o passarinho. Toque na Caixa." */
+export function convitePara(faixa: AgeBand, app: AppDoComputador, passo: string): string {
+  const onde = (faixa === 'faisca' && ONDE_NA_FAISCA[app]) || ONDE[app]
+  return `Vamos ${passo.charAt(0).toLowerCase()}${passo.slice(1)}. ${onde}`
+}
+
 export function programaDe(faixa: AgeBand, app: AppDoComputador): Programa {
   const [nome, icone, cor] = (faixa === 'faisca' && NA_FAISCA[app]) || ROSTOS[app]
   return { id: app, nome, icone, cor }

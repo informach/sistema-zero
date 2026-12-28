@@ -276,17 +276,19 @@ function GameStage({
   /** No computador, o pedido e a dica são os do passo da vez. */
   const doComputador = usePedidoDoComputador(config, state.play)
   const retorno = useRecadoDoErro(checked ? result : undefined, dicas, avancou)
-  const etapa = !fixa
-    ? null
-    : segundaDoAno
-      ? { feita: falaDaRodada(prompt), pergunta: segundaDoAno }
-      : (pedidoDoExplorador(config, state, prompt, pedidos) ?? segundoPedido)
+  const etapa =
+    !fixa || doComputador
+      ? null
+      : segundaDoAno
+        ? { feita: falaDaRodada(prompt), pergunta: segundaDoAno }
+        : (pedidoDoExplorador(config, state, prompt, pedidos) ?? segundoPedido)
   // Os ninhos têm dois gestos. A pergunta de contagem entra junto com as cartas.
   const montandoNinhos =
     config.mechanic === 'ninhos' &&
     state.play.mechanic === 'ninhos' &&
     state.play.nestOf.filter((n) => n !== null).length < Math.min(config.birds, config.nests)
   const pergunta =
+    (doComputador && pedidos.parte) ??
     doComputador?.pergunta ??
     etapa?.pergunta ??
     falaDaRodada(montandoNinhos ? prompt.replace(/([.!])\s+Quantos? [^?]+\?$/u, '$1') : prompt)

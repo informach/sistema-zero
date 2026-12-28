@@ -24,7 +24,7 @@ export default {
       },
       {
         nome: 'Ilha das descobertas',
-        marco: 'farol',
+        marco: 'cabana',
         paradas: [
           {
             jogo: 3,
@@ -37,7 +37,7 @@ export default {
       },
       {
         nome: 'Ilha do cuidado',
-        marco: 'farol',
+        marco: 'tenda',
         paradas: [
           {
             jogo: 5,
@@ -79,7 +79,7 @@ export default {
       },
       {
         nome: 'Ilha dos sons',
-        marco: 'farol',
+        marco: 'cabana',
         paradas: [
           {
             jogo: 3,
@@ -97,7 +97,7 @@ export default {
       },
       {
         nome: 'Ilha do encontro',
-        marco: 'farol',
+        marco: 'tenda',
         paradas: [
           {
             jogo: 5,
@@ -139,7 +139,7 @@ export default {
       },
       {
         nome: 'Ilha dos sinais',
-        marco: 'farol',
+        marco: 'cabana',
         paradas: [
           {
             jogo: 3,
@@ -157,7 +157,7 @@ export default {
       },
       {
         nome: 'Ilha do cuidado',
-        marco: 'farol',
+        marco: 'tenda',
         paradas: [
           {
             jogo: 5,
