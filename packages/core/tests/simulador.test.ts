@@ -607,3 +607,15 @@ describe('digitação no computador', () => {
     )
   })
 })
+
+test('uma missão mista não passa sem a digitação mesmo se o autor só conferir o arquivo', () => {
+  const c = config({ apps: ['Arquivos', 'Digitação'], typing: { level: 1, round: 1 } })
+  const abrir: Command = ['abrir', 'velho']
+  const digitar: Command = ['digitar', 'fui ver a horta']
+  const regras = [{ key: 'abriu:velho', accept: ['sim'], hint: 'Abra o mapa.' }]
+  const resposta = solucao(regras, [abrir, digitar])
+  expect(simLogica.solutionIssue?.(c, solucao(regras, [abrir]))).toBeTruthy()
+  expect(simLogica.solutionIssue?.(c, resposta)).toBeNull()
+  expect(conferir(c, resposta, [abrir]).result).toBe('not_yet')
+  expect(conferir(c, resposta, [abrir, digitar]).result).toBe('passed')
+})

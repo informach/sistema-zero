@@ -168,7 +168,6 @@ function acoesDe(c: SimConfig, s: Machine) {
   }
 
   const acoes: Record<string, Mexida> = {
-    /* ── arquivos ── */
     digitar: (frase) => {
       if (!tem('Digitação') || !c.typing) return FORA
       const { level, round } = c.typing
@@ -176,6 +175,7 @@ function acoesDe(c: SimConfig, s: Machine) {
       v.digitou = 'sim'
       return ''
     },
+    /* ── arquivos ── */
     abrir: (k) => {
       const a = find(k)
       if (!a) return FORA
