@@ -1,5 +1,5 @@
 import { expect, test } from 'bun:test'
-import { tratarTomada } from './voz'
+import { tratarTomada } from './tomada'
 
 function teste() {
   const raw = Buffer.alloc(96000)
