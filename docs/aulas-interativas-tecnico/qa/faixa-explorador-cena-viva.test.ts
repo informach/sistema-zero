@@ -603,6 +603,25 @@ describe('a conferência olha o que acontece no jogo', () => {
     expect(falta(slug, 3, parado)).toBe('robo-chega')
   })
 
+  test('mesa 3D: o foguete sobe duas alturas sem mudar de casa e só pousa depois de atravessar', () => {
+    const slug = 'o-foguete-na-mesa-3d'
+    const subir = 'eu.andar("subir", 2);'
+    const teste = (passo: number, codigo: string) => falta(slug, passo, codigo)
+    expect(teste(1, trocar(gabarito(slug, 1), subir, 'eu.andar("subir", 1);'))).toBe('foguete-sobe')
+    expect(teste(1, trocar(gabarito(slug, 1), subir, subir + ' eu.andar("direita", 1);'))).toBe(
+      'duas-alturas',
+    )
+    expect(teste(2, trocar(gabarito(slug, 2), subir, subir + ' eu.andar("baixo", 1);'))).toBe(
+      'passa-por-cima',
+    )
+    expect(teste(2, gabarito(slug, 3))).toBe('passa-por-cima')
+    const pousar = 'eu.andar("descer", 2);'
+    expect(teste(3, trocar(gabarito(slug, 3), pousar, pousar + ' eu.andar("baixo", 1);'))).toBe(
+      'pousa-na-estrela',
+    )
+    expect(teste(4, trocar(gabarito(slug, 4), 'eu.som("palma");', ''))).toBe('ganha-e-termina')
+  })
+
   test('mesa 3D: descer menos do que subiu não pousa', () => {
     const slug = 'o-foguete-na-mesa-3d'
     expect(

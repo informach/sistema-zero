@@ -6,23 +6,24 @@ Fala: [roteiro](../roteiros/o-foguete-na-mesa-3d.md). Voz da Helena: [helena-vid
 
 ## Clipe criacao-de-jogos-explorador-a07-p01 · Para cima também é caminho
 
-Duração estimada: 50 s (pela fala) · Elenco: Helena, Zappy, Debinha criança · Cenário: `mesa-de-brinquedos`
+Duração estimada: 55 s (pela fala) · Elenco: Helena, Zappy, Debinha criança · Cenário: `mesa-de-brinquedos`
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |
 | 1 | “Oi! Eu sou a Helena.” | médio da professora | A Helena no centro, da cintura para cima, acena. O crachá aparece inteiro. | Helena `aceno` | cenário | vínculo |
 | 2 | “O Zappy já está voando.” | conjunto | O Zappy entra voando, aceso, e para ao lado da Helena. | Helena `apontar-d`; Zappy `saudacao` | cenário | apresentar o companheiro |
 | 3 | “Voar é comigo mesmo!” | conjunto | O Zappy fala, batendo as asas; a Helena olha para ele. | Zappy fala | cenário | convite |
-| 4 | “Você vai montar um foguete que voa numa mesa 3D e pousa numa estrela.” | conjunto | A mesa 3D do jogo entra ao lado da Helena: o foguete, o cachorro no meio e a estrela. | Helena `apresentar` | cenário | mostrar o que ela vai fazer |
+| 4 | “Você vai ensinar um foguete a voar por cima de um cachorro e pousar numa estrela. Tudo isso numa mesa 3D!” | conjunto | A mesa 3D do jogo entra ao lado da Helena: o foguete, o cachorro no meio e a estrela. | Helena `apresentar` | cenário | mostrar o que ela vai fazer |
 | 5 | “Vamos começar?” | conjunto | A mesa do jogo sai. Fica uma mesa de verdade, com uma caixa no meio. **Pausa de 1 s.** | Helena `escuta` | cenário | chamar a criança |
 | 6 | “O avião da Debinha precisa chegar até a bandeirinha.” | conjunto | A Debinha segura um avião de brinquedo numa ponta da mesa. A bandeirinha, na outra ponta, ganha um contorno. | Debinha criança `apresentar` | cenário | situar |
 | 7 | “Só que tem uma caixa bem no meio.” | conjunto | A caixa, no meio da mesa, ganha um contorno. | Debinha criança `surpresa` | cenário | o problema |
 | 8 | “Por onde o avião pode passar?” | conjunto | O avião parado na frente da caixa. A Debinha olha para a caixa. **Pausa de 3 s.** | Helena `escuta` | tudo | dar tempo de pensar |
-| 9 | “Primeiro, ele sobe.” | conjunto | O avião sobe e para no alto. Uma seta para cima fica desenhada ao lado dele. | Debinha criança `apresentar` | cenário | um movimento de cada vez |
-| 10 | “Depois, passa por cima da caixa.” | conjunto | O avião anda no alto, por cima da caixa, e para em cima da bandeirinha. Fica uma seta no caminho dele. | Debinha criança `apresentar` | cenário | um movimento de cada vez |
-| 11 | “E, no fim, desce até a bandeirinha.” | conjunto | O avião desce devagar e encosta na bandeirinha. Fica uma seta para baixo. | Debinha criança `apresentar` | cenário | um movimento de cada vez |
-| 12 | “Toque na bandeira verde.” | detalhe | O jogo pronto em cheio. A mão toca na bandeira verde. **Tempo de ver: 1,5 s sem fala.** | Helena `escuta` | Estúdio | ligar a fala ao que está na tela |
-| 13 | “Siga o foguete com o dedo e veja por onde ele passa.” | detalhe | O jogo pronto roda: o foguete sobe, passa por cima do cachorro e desce na estrela. O dedo segue junto. | só a voz da Helena | Estúdio | ligar a fala ao que está na tela |
+| 9 | “Por cima da caixa! Olhe um movimento de cada vez.” | conjunto | A Debinha levanta o olhar e aponta para cima da caixa. | Debinha criança `apontar` | cenário | resposta |
+| 10 | “Primeiro, ele sobe.” | conjunto | O avião sobe e para no alto. Uma seta para cima fica desenhada ao lado dele. | Debinha criança `apresentar` | cenário | um movimento de cada vez |
+| 11 | “Depois, passa por cima da caixa.” | conjunto | O avião anda no alto, por cima da caixa, e para em cima da bandeirinha. Fica uma seta no caminho dele. | Debinha criança `apresentar` | cenário | um movimento de cada vez |
+| 12 | “E, no fim, desce até a bandeirinha.” | conjunto | O avião desce devagar e encosta na bandeirinha. Fica uma seta para baixo. | Debinha criança `apresentar` | cenário | um movimento de cada vez |
+| 13 | “Toque na bandeira verde.” | detalhe | O jogo pronto em cheio. A mão toca na bandeira verde. **Tempo de ver: 1,5 s sem fala.** | Helena `escuta` | Estúdio | ligar a fala ao que está na tela |
+| 14 | “Siga o foguete com o dedo e veja por onde ele passa.” | detalhe | O jogo pronto roda: o foguete sobe, passa por cima do cachorro e desce na estrela. O dedo segue junto. | só a voz da Helena | Estúdio | ligar a fala ao que está na tela |
 
 **Voz do Zappy:** “Voar é comigo mesmo!” A Helena grava o clipe inteiro, com esta frase; na montagem, a voz dele entra no lugar.
 
@@ -32,7 +33,7 @@ Duração estimada: 50 s (pela fala) · Elenco: Helena, Zappy, Debinha criança 
 
 ## Clipe criacao-de-jogos-explorador-a07-p02 · Sobe!
 
-Duração estimada: 137 s (pela fala) · Elenco: Helena · Cenário: `estudio-cena-viva`
+Duração estimada: 142 s (pela fala) · Elenco: Helena · Cenário: `estudio-cena-viva`
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -43,20 +44,20 @@ Duração estimada: 137 s (pela fala) · Elenco: Helena · Cenário: `estudio-ce
 | 5 | “Para mover o foguete, eu abro a gaveta azul, a da seta.” | detalhe | A mão toca na gaveta azul, Mover, na coluna da esquerda. A figura dela (seta) ganha um contorno, e a gaveta abre e mostra os blocos. | só a voz da Helena | Estúdio | abrir a gaveta |
 | 6 | “Toco no Andar, o das duas pegadas.” | detalhe | A mão toca no bloco Andar. O Andar encaixa embaixo do Começar. A câmera mostra a gaveta e a mesa juntas. | só a voz da Helena | Estúdio | pôr o bloco na mesa |
 | 7 | “Eu toco na seta do bloco, e aparecem seis setas.” | detalhe | A mão toca na seta do bloco. O menu abre com as seis setas. | só a voz da Helena | Estúdio | mudar o que está dentro do bloco |
-| 8 | “Estas quatro, meio inclinadas, andam pela mesa. Elas apontam para o mesmo lado que o foguete vai.” | detalhe | As quatro setas inclinadas ganham um contorno juntas. A mesa do jogo aparece ao lado, com os mesmos lados inclinados. **Tempo de ver: 1,5 s sem fala.** | Helena `escuta` | Estúdio | dizer o que o bloco faz |
-| 9 | “Direita...” | detalhe | No menu, a seta “direita” ganha um contorno. Na mesa do jogo, uma linha tracejada sai do foguete na mesma inclinação, passando pelo cachorro e pela estrela. **Tempo de ver: 1 s sem fala.** | Helena `escuta` | Estúdio | dizer o que o bloco faz |
+| 8 | “Estas quatro setas inclinadas fazem o foguete andar pela mesa. Imagine que ele está no meio. Olhe para onde cada seta aponta.” | detalhe | Destaque as quatro setas. Numa mesa de exemplo ao lado do menu, o foguete fica no centro. Mostre cada direção a partir dessa casa. **Tempo de ver: 1,5 s sem fala.** | Helena `escuta` | Estúdio | dizer o que o bloco faz |
+| 9 | “Direita...” | detalhe | Realce direita. Na mesa de exemplo, uma linha sai da casa central para a direita, descendo em diagonal. **Tempo de ver: 1 s sem fala.** | Helena `escuta` | Estúdio | dizer o que o bloco faz |
 | 10 | “esquerda...” | detalhe | No menu, a seta “esquerda” ganha um contorno. Na mesa do jogo, uma linha tracejada sai do foguete para o lado contrário. **Tempo de ver: 1 s sem fala.** | Helena `escuta` | Estúdio | dizer o que o bloco faz |
 | 11 | “frente...” | detalhe | No menu, a seta “frente” ganha um contorno. Na mesa do jogo, uma linha tracejada sai do foguete na direção de quem está jogando. **Tempo de ver: 1 s sem fala.** | Helena `escuta` | Estúdio | dizer o que o bloco faz |
 | 12 | “e trás.” | detalhe | No menu, a seta “trás” ganha um contorno. Na mesa do jogo, uma linha tracejada sai do foguete para o fundo da mesa. **Tempo de ver: 1,5 s sem fala.** | Helena `escuta` | Estúdio | dizer o que o bloco faz |
-| 13 | “Estas outras duas têm um risquinho embaixo. São as novas!” | detalhe | As duas setas em pé, à direita do menu, ganham um contorno juntas. **Tempo de ver: 1,5 s sem fala.** | Helena `escuta` | Estúdio | dizer o que o bloco faz |
+| 13 | “Agora olhe as duas setas com um risquinho embaixo. Com elas, o foguete sai do chão e pode voltar!” | detalhe | As duas setas em pé, à direita do menu, ganham um contorno juntas. **Tempo de ver: 1,5 s sem fala.** | Helena `escuta` | Estúdio | dizer o que o bloco faz |
 | 14 | “Esta faz o foguete subir.” | detalhe | A seta “subir”, que aponta para cima, ganha um contorno. **Tempo de ver: 1,5 s sem fala.** | Helena `escuta` | Estúdio | dizer o que o bloco faz |
 | 15 | “E esta faz ele descer.” | detalhe | A seta “descer”, que aponta para baixo, ganha um contorno. **Tempo de ver: 1,5 s sem fala.** | Helena `escuta` | Estúdio | dizer o que o bloco faz |
 | 16 | “Eu escolho a de subir.” | detalhe | A mão toca em subir. O menu fecha, e o bloco mostra a seta de subir. | só a voz da Helena | Estúdio | mudar o que está dentro do bloco |
 | 17 | “O número diz quanto ele sobe. Eu toco nele e escolho o dois.” | detalhe | A mão toca no número. O menu abre, ela toca no 2, e o bloco muda. **Tempo de ver: 2,5 s sem fala.** | Helena `escuta` | Estúdio | mudar o que está dentro do bloco |
-| 18 | “Ele só vai subir. Será que ele já chega à estrela?” | conjunto | O foguete parado na mesa. A estrela, do outro lado, ganha um contorno. **Pausa de 3 s.** | Helena `escuta` | tudo | dar tempo de pensar |
+| 18 | “Só com essa subida, será que o foguete já chega à estrela?” | conjunto | O foguete parado na mesa. A estrela, do outro lado, ganha um contorno. **Pausa de 3 s.** | Helena `escuta` | tudo | dar tempo de pensar |
 | 19 | “Eu aperto Rodar, o botão verde com a bandeira, em cima do jogo.” | detalhe | A mão toca em Rodar, o botão verde em cima do palco. O foguete sobe duas alturas e para. **Tempo de ver: 2 s sem fala.** | Helena `escuta` | Estúdio | ligar a fala ao que está na tela |
 | 20 | “Ele subiu! Mas continua em cima da mesma casa.” | próximo | O foguete parado no alto. A casa embaixo dele ganha um contorno. **Tempo de ver: 2,5 s sem fala.** | Helena `escuta` | Estúdio | mostrar o resultado no palco |
-| 21 | “Para chegar à estrela, ele vai precisar de outra ordem. É a próxima parte!” | detalhe | A estrela, do outro lado da mesa, ganha um contorno. | só a voz da Helena | Estúdio | ligar a fala ao que está na tela |
+| 21 | “A estrela ainda está longe. Falta fazer o foguete andar até lá.” | detalhe | A estrela, do outro lado da mesa, ganha um contorno. | só a voz da Helena | Estúdio | ligar a fala ao que está na tela |
 | 22 | “Agora é a sua vez!” | detalhe | A mesa dos blocos volta a ficar vazia, e o foguete volta para baixo. | só a voz da Helena | Estúdio | ligar a fala ao que está na tela |
 | 23 | “Escolha o foguete, embaixo do palco.” | detalhe | Embaixo do palco, na fileira Personagens, a mão toca no foguete. A miniatura ganha o contorno dourado. | só a voz da Helena | Estúdio | ligar a fala ao que está na tela |
 | 24 | “Abra a gaveta amarela, a da bandeira.” | detalhe | A mão toca na gaveta amarela, Quando, na coluna da esquerda. A figura dela (bandeira) ganha um contorno, e a gaveta abre e mostra os blocos. | só a voz da Helena | Estúdio | abrir a gaveta |
@@ -77,11 +78,11 @@ Duração estimada: 137 s (pela fala) · Elenco: Helena · Cenário: `estudio-ce
 
 ## Clipe criacao-de-jogos-explorador-a07-p03 · Por cima do cachorro
 
-Duração estimada: 98 s (pela fala) · Elenco: Helena · Cenário: `estudio-cena-viva`
+Duração estimada: 104 s (pela fala) · Elenco: Helena · Cenário: `estudio-cena-viva`
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |
-| 1 | “O nosso foguete já está lá no alto. Agora ele vai até a estrela!” | próximo | O Estúdio com o Começar e o Andar. O foguete sobe duas alturas. | só a voz da Helena | Estúdio | mostrar o resultado no palco |
+| 1 | “Com o primeiro Andar, o foguete sobe duas alturas e fica no alto. Agora ele vai passar por cima do cachorro.” | próximo | O Estúdio com o Começar e o Andar. O foguete sobe duas alturas. | só a voz da Helena | Estúdio | mostrar o resultado no palco |
 | 2 | “Eu abro a gaveta azul, a da seta.” | detalhe | A mão toca na gaveta azul, Mover, na coluna da esquerda. A figura dela (seta) ganha um contorno, e a gaveta abre e mostra os blocos. | só a voz da Helena | Estúdio | abrir a gaveta |
 | 3 | “Toco no Andar, o das duas pegadas, e ele encaixa embaixo do primeiro.” | detalhe | A mão toca no bloco Andar. O segundo Andar encaixa embaixo do primeiro. A câmera mostra a gaveta e a mesa juntas. | só a voz da Helena | Estúdio | pôr o bloco na mesa |
 | 4 | “Olha a seta dele: ela aponta para a estrela. Então ela fica.” | detalhe | A seta do segundo Andar, a da direita, ganha um contorno. No palco, uma linha tracejada sai do foguete na mesma inclinação, até a estrela. **Tempo de ver: 2,5 s sem fala.** | Helena `escuta` | Estúdio | ligar a fala ao que está na tela |
@@ -111,11 +112,11 @@ Duração estimada: 98 s (pela fala) · Elenco: Helena · Cenário: `estudio-cen
 
 ## Clipe criacao-de-jogos-explorador-a07-p04 · O pouso
 
-Duração estimada: 87 s (pela fala) · Elenco: Helena · Cenário: `estudio-cena-viva`
+Duração estimada: 90 s (pela fala) · Elenco: Helena · Cenário: `estudio-cena-viva`
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |
-| 1 | “O nosso foguete já para em cima da estrela. Falta pousar!” | detalhe | O Estúdio com os dois Andar. O foguete parado no alto, em cima da estrela. | só a voz da Helena | Estúdio | ligar a fala ao que está na tela |
+| 1 | “O foguete subiu duas alturas e andou quatro casas. Olha o espaço entre ele e a estrela. Falta pousar!” | detalhe | O Estúdio com os dois Andar. O foguete parado no alto, em cima da estrela. | só a voz da Helena | Estúdio | ligar a fala ao que está na tela |
 | 2 | “Ele subiu dois. Quantos ele precisa descer?” | conjunto | O primeiro Andar, com a seta de subir e o número 2, ganha um contorno. O palco parado. **Pausa de 3 s.** | Helena `escuta` | tudo | dar tempo de pensar |
 | 3 | “Eu abro a gaveta azul, a da seta.” | detalhe | A mão toca na gaveta azul, Mover, na coluna da esquerda. A figura dela (seta) ganha um contorno, e a gaveta abre e mostra os blocos. | só a voz da Helena | Estúdio | abrir a gaveta |
 | 4 | “Toco no Andar, o das duas pegadas, e ele encaixa no fim da fila.” | detalhe | A mão toca no bloco Andar. O terceiro Andar encaixa embaixo do segundo. A câmera mostra a gaveta e a mesa juntas. | só a voz da Helena | Estúdio | pôr o bloco na mesa |
@@ -144,12 +145,12 @@ Duração estimada: 87 s (pela fala) · Elenco: Helena · Cenário: `estudio-cen
 
 ## Clipe criacao-de-jogos-explorador-a07-p05 · Encostou, ganhou
 
-Duração estimada: 115 s (pela fala) · Elenco: Helena · Cenário: `estudio-cena-viva`
+Duração estimada: 119 s (pela fala) · Elenco: Helena · Cenário: `estudio-cena-viva`
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |
 | 1 | “Oi!” | médio da professora | A Helena sozinha, no centro, desde o primeiro quadro. Ela acena. O Estúdio só entra na fala seguinte. | Helena `aceno` | parede | cumprimentar antes de retomar o jogo |
-| 2 | “O nosso foguete já pousa na estrela.” | próximo | O Estúdio com o programa do voo. O foguete pousa na estrela. | só a voz da Helena | Estúdio | mostrar o resultado no palco |
+| 2 | “Lembra do nosso voo? O foguete sobe duas alturas, anda quatro casas e desce duas. Pronto, pousou na estrela!” | próximo | O Estúdio com o programa do voo. O foguete pousa na estrela. | só a voz da Helena | Estúdio | mostrar o resultado no palco |
 | 3 | “Eu toco no foguete, embaixo do palco.” | detalhe | Embaixo do palco, na fileira Personagens, a mão toca no foguete. A miniatura ganha o contorno dourado. | só a voz da Helena | Estúdio | ligar a fala ao que está na tela |
 | 4 | “Abro a gaveta amarela, a da bandeira.” | detalhe | A mão toca na gaveta amarela, Quando, na coluna da esquerda. A figura dela (bandeira) ganha um contorno, e a gaveta abre e mostra os blocos. | só a voz da Helena | Estúdio | abrir a gaveta |
 | 5 | “Toco no Encostar, o da bolinha com o quadrado.” | detalhe | A mão toca no bloco Encostar. O bloco aparece na mesa, num grupo novo, com o foguete na primeira figura e a estrela na segunda. A câmera mostra a gaveta e a mesa juntas. | só a voz da Helena | Estúdio | pôr o bloco na mesa |
@@ -185,14 +186,14 @@ Duração estimada: 115 s (pela fala) · Elenco: Helena · Cenário: `estudio-ce
 
 ## Clipe criacao-de-jogos-explorador-a07-p06 · A missão do seu jeito
 
-Duração estimada: 161 s (pela fala) · Elenco: Helena, Dedé criança, Debinha criança · Cenário: `estudio-cena-viva`
+Duração estimada: 181 s (pela fala) · Elenco: Helena, Dedé criança, Debinha criança · Cenário: `estudio-cena-viva`
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |
 | 1 | “Missão completa!” | próximo | O Estúdio com o jogo inteiro. O foguete pousa, e a festa toca. | só a voz da Helena | Estúdio | mostrar o resultado no palco |
 | 2 | “Para mexer na mesa, o jogo precisa parar. Eu toco em Começo, o botão branco com a setinha que volta.” | detalhe | A mão toca em Começo, o botão branco com a letra azul, em cima do palco, ao lado de Parar. O jogo para, e o foguete volta para a primeira casa. | só a voz da Helena | Estúdio | ligar a fala ao que está na tela |
 | 3 | “Eu ponho o dedo na estrela e levo uma casa para a frente.” | detalhe | O dedo leva a estrela para a casa da frente, na direção da seta “frente”, e solta. Ela vai devagar. **Tempo de ver: 2,5 s sem fala.** | Helena `escuta` | Estúdio | ligar a fala ao que está na tela |
-| 4 | “No seu jogo, você pode escolher a casa que quiser!” | detalhe | As casas livres da mesa acendem, uma fileira de cada vez. A mão não toca em nada. | só a voz da Helena | Estúdio | ligar a fala ao que está na tela |
+| 4 | “Para começar, escolha uma casa livre na mesma fileira ou na mesma coluna da estrela. Assim, dá pra chegar com mais um Andar.” | detalhe | Ilumine a fileira e a coluna da casa de partida da estrela. Destaque apenas as casas livres. | só a voz da Helena | Estúdio | ligar a fala ao que está na tela |
 | 5 | “Os blocos continuam iguais. O foguete ainda acerta a estrela?” | conjunto | A mesa 3D com a estrela na casa nova. **Pausa de 8 s na fala:** por 3 s nada se mexe. Depois, a mão toca em Rodar: o foguete faz o mesmo voo e desce na casa em que a estrela estava. | Helena `escuta` | tudo | dar tempo de pensar |
 | 6 | “Quase! Ele parou uma casa atrás dela.” | próximo | O foguete na mesa, uma casa atrás da estrela. As duas casas ganham um contorno. | só a voz da Helena | Estúdio | mostrar o resultado no palco |
 | 7 | “Eu toco num Andar, lá na mesa, para continuar o grupo do voo.” | detalhe | A mão toca no último Andar, e o grupo do Começar ganha um contorno. | só a voz da Helena | Estúdio | ligar a fala ao que está na tela |
@@ -203,8 +204,8 @@ Duração estimada: 161 s (pela fala) · Elenco: Helena, Dedé criança, Debinha
 | 12 | “Agora sim, ele chegou!” | próximo | O foguete encosta na estrela, e a festa toca. | só a voz da Helena | Estúdio | mostrar o resultado no palco |
 | 13 | “Agora é a sua vez!” | detalhe | O quarto Andar some, e a estrela volta ao primeiro lugar. | só a voz da Helena | Estúdio | ligar a fala ao que está na tela |
 | 14 | “Toque em Começo, o botão branco com a setinha que volta.” | detalhe | A mão toca em Começo, o botão branco com a letra azul, em cima do palco, ao lado de Parar. O foguete está na primeira casa. | só a voz da Helena | Estúdio | ligar a fala ao que está na tela |
-| 15 | “Leve a estrela com o dedo para a casa que você quiser.” | detalhe | As casas livres acendem. O dedo leva a estrela e solta. **Tempo de ver: 2,5 s sem fala.** | Helena `escuta` | Estúdio | ligar a fala ao que está na tela |
-| 16 | “Pode ser a mesma casa que eu escolhi ou outra.” | detalhe | A estrela na casa nova. As outras casas livres continuam acesas por um instante. | só a voz da Helena | Estúdio | ligar a fala ao que está na tela |
+| 15 | “Arraste a estrela em linha reta até outra casa livre.” | detalhe | Mostre as casas livres da mesma fileira e da mesma coluna. O dedo leva a estrela uma casa para a frente e solta. **Tempo de ver: 2,5 s sem fala.** | Helena `escuta` | Estúdio | ligar a fala ao que está na tela |
+| 16 | “Pode ser uma casa para a frente, como eu fiz, ou outra na mesma linha.” | detalhe | A estrela na casa nova. As outras casas livres continuam acesas por um instante. | só a voz da Helena | Estúdio | ligar a fala ao que está na tela |
 | 17 | “Aperte Rodar e veja onde o foguete para.” | detalhe | A mão toca em Rodar, o botão verde em cima do palco. O foguete faz o voo e desce. **Tempo de ver: 4 s sem fala.** | Helena `escuta` | Estúdio | ligar a fala ao que está na tela |
 | 18 | “Toque num Andar, lá na mesa.” | detalhe | A mão toca no último Andar, e o grupo do voo ganha um contorno. | só a voz da Helena | Estúdio | ligar a fala ao que está na tela |
 | 19 | “Abra a gaveta azul, a da seta.” | detalhe | A mão toca na gaveta azul, Mover, na coluna da esquerda. A figura dela (seta) ganha um contorno, e a gaveta abre e mostra os blocos. | só a voz da Helena | Estúdio | abrir a gaveta |

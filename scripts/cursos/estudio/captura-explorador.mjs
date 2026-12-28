@@ -25,6 +25,42 @@ const robo = (passos, foguete = [4, 2]) =>
 const PALMA = 'eu.som("palma");'
 
 const CURSOS = {
+  'o-foguete-na-mesa-3d': {
+    pronto: 'conheca-o-jogo',
+    partes: ['passo-1', 'passo-2', 'passo-3', 'passo-4', 'do-seu-jeito'],
+    segunda: ['passo-4', 'do-seu-jeito'],
+    comEnvio: 'do-seu-jeito',
+    gavetas: ['Quando', 'Mover', 'Som', 'Cena'],
+    programas: [],
+    toques: {
+      parte: 'passo-1',
+      passos: [
+        { quem: 'foguete' },
+        { gaveta: 'Quando', bloco: 'sz_frame_cv_comecar', nome: 'um-0' },
+        { gaveta: 'Mover', bloco: 'sz_cv_andar', nome: 'um-1' },
+        { menu: 'alturas', bloco: 'sz_cv_andar', escolhe: 4, nome: 'alto-1' },
+        { menu: 'sobe', bloco: 'sz_cv_andar', campo: 1, escolhe: 1, nome: 'alto2-1' },
+        { gaveta: 'Mover', bloco: 'sz_cv_andar', nome: 'dois-2' },
+        { menu: 'passos', bloco: 'sz_cv_andar', campo: 1, escolhe: 3, nome: 'direita-2' },
+        { reabrir: 'passo-3', etapa: 2, aula: 1 },
+        { gaveta: 'Mover', bloco: 'sz_cv_andar', nome: 'tres-3' },
+        { menu: 'volta', bloco: 'sz_cv_andar', escolhe: 5, nome: 'baixo-3' },
+        { menu: 'desce', bloco: 'sz_cv_andar', campo: 1, escolhe: 1, nome: 'baixo2-3' },
+        { quem: 'foguete' },
+        { gaveta: 'Quando', bloco: 'sz_frame_cv_encostar', nome: 'quatro-4' },
+        { gaveta: 'Cena', bloco: 'sz_cv_estrela', nome: 'quatro-5' },
+        { gaveta: 'Som', bloco: 'sz_cv_som', nome: 'quatro-6' },
+        { gaveta: 'Cena', bloco: 'sz_cv_fim', nome: 'quatro-7' },
+        { reabrir: 'do-seu-jeito', etapa: 4 },
+        { selecionar: true, bloco: 'sz_cv_andar' },
+        { gaveta: 'Mover', bloco: 'sz_cv_andar', nome: 'extra-8' },
+        { menu: 'frente', bloco: 'sz_cv_andar', escolhe: 3, nome: 'fim-8' },
+        { selecionar: true, bloco: 'sz_frame_cv_comecar' },
+        { gaveta: 'Som', bloco: 'sz_cv_nota', nome: 'nota-9', inserir: 'sz_frame_cv_comecar' },
+      ],
+    },
+  },
+
   'o-robo-explorador': {
     pronto: 'conheca-o-jogo',
     partes: ['passo-1', 'passo-2', 'passo-3', 'do-seu-jeito'],
@@ -591,7 +627,7 @@ async function porToques(curso, { parte, passos }) {
   pecas.cena = await lugar(quadro(p).locator('.sz-palco__cena'))
   await parar(p)
   async function medirGrupos(nome) {
-    if (curso !== 'o-resgate-do-sapo') return
+    if (!['o-resgate-do-sapo', 'o-foguete-na-mesa-3d'].includes(curso)) return
     // A mesa acompanha o bloco inserido. Na retomada os grupos podem vir numa coluna só.
     for (const [i, b] of (
       await p.locator(MESA + ' g.blocklyDraggable:not(.blocklyFlyout *)').all()
@@ -602,7 +638,7 @@ async function porToques(curso, { parte, passos }) {
   for (const passo of passos) {
     if (passo.reabrir) {
       await p.close()
-      p = await pagina({ curso, parte: passo.reabrir, aula: 2, etapa: passo.etapa })
+      p = await pagina({ curso, parte: passo.reabrir, aula: passo.aula ?? 2, etapa: passo.etapa })
       await expandir(p)
       await parar(p)
       await medirGrupos(passo.reabrir)
@@ -692,7 +728,11 @@ async function porToques(curso, { parte, passos }) {
       pecas[`repetir-${passo.medir}`] = await soEle(p, volta)
       pecas[`numero-${passo.medir}`] = await lugar(volta.locator('.blocklyDropdownField').first())
     }
-    if (passo.nome.endsWith('-6') || Number(passo.nome.split('-').at(-1)) > 6)
+    if (
+      curso === 'o-foguete-na-mesa-3d' ||
+      passo.nome.endsWith('-6') ||
+      Number(passo.nome.split('-').at(-1)) > 6
+    )
       await medirGrupos(passo.nome)
     pecas.entrada ??= await lugar(naMesa.last().locator('.blocklyPath').first())
     pecas[`bloco-${passo.nome}-${passo.bloco}`] = await soEle(p, naMesa.last())
@@ -727,8 +767,11 @@ async function daMesa(curso, c) {
 }
 async function doPronto(curso, c) {
   const p = await pagina({ curso, parte: c.pronto }, false)
+  await p.locator('iframe').first().waitFor()
+  await quadro(p).locator('canvas').first().waitFor({ state: 'visible', timeout: 45000 })
   await p.waitForTimeout(900)
   const pecas = { pronto: await palco(p) }
+  if (!pecas.pronto.d.length) throw new Error('Palco vazio na abertura de ' + curso)
   pecas['cena-pronta'] = await lugar(quadro(p).locator('canvas').first())
   pecas['pronto-rodar'] = await lugar(quadro(p).locator('button').first())
   await p.close()

@@ -663,39 +663,58 @@ const RESGATE = {
 const mesa = (roteiros: string[] = [], estrela: Ator = ['estrela', 4, 2]) =>
   cena('3d', 'noite', [['foguete', 0, 2], ['cachorro', 2, 2], estrela], roteiros)
 const voo = [andar('subir', 2), andar('direita', 4), andar('descer', 2)]
-const ganhou = encostar('foguete', 'estrela', 'eu.estrela();', 'eu.som("sino");', 'eu.fim();')
+const ganhou = encostar('foguete', 'estrela', 'eu.estrela();', 'eu.som("palma");', 'eu.fim();')
 const MESA = {
   sobe: bloco(
     'foguete-sobe',
-    'O foguete sobe.',
-    'Toque na seta do Andar e escolha a de subir, com o risquinho embaixo.',
-    { blockType: 'sz_cv_andar', withinBlock: COMECAR, fields: { SETA: 'subir' } },
+    'O foguete sobe duas alturas.',
+    'No Começar do foguete, ponha o Andar com a seta de subir e escolha o número 2.',
+    {
+      blockType: COMECAR,
+      fields: { QUEM: nome('foguete') },
+      beforePattern: { blockType: 'sz_cv_andar', fields: { SETA: 'subir', CASAS: '2' } },
+    },
+  ),
+  noAlto: naBandeira(
+    'duas-alturas',
+    'O foguete fica no alto, acima da casa de onde saiu.',
+    'Por enquanto, suba duas alturas sem andar para os lados.',
+    { does: 'stop', who: nome('foguete'), near: nome('estrela'), columns: -4, rows: 0, levels: 2 },
   ),
   passa: naBandeira(
     'passa-por-cima',
     'O foguete passou por cima do cachorro e parou em cima da estrela.',
-    'Conte as casas até a estrela e troque o número do segundo Andar.',
-    { does: 'stop', who: 'pronta:foguete', near: 'pronta:estrela', columns: 0 },
+    'Depois de subir duas alturas, ande quatro casas para a direita. Deixe o pouso para a próxima parte.',
+    { does: 'stop', who: 'pronta:foguete', near: 'pronta:estrela', columns: 0, rows: 0, levels: 2 },
   ),
   pousa: naBandeira(
     'pousa-na-estrela',
     'O foguete pousou na estrela.',
-    'Quantas alturas ele subiu? Ele precisa descer a mesma quantidade.',
+    'Quantas alturas ele subiu? Ele precisa descer a mesma quantidade e parar na estrela.',
     { does: 'meet', who: 'pronta:foguete', near: 'pronta:estrela' },
+    { does: 'stop', who: 'pronta:foguete', near: 'pronta:estrela', columns: 0, rows: 0, levels: 0 },
   ),
   ganha: naBandeira(
     'ganha-e-termina',
     'Encostou na estrela, ganhou e o jogo acabou.',
-    'Embaixo do Encostar, a ordem é: Ganhar estrela, Som e Fim.',
-    { does: 'star', when: 'encostar' },
-    { does: 'finish', when: 'encostar' },
+    'Embaixo do Encostar do foguete com a estrela, coloque Ganhar estrela, Som e Fim, nessa ordem.',
+    { does: 'star', who: nome('foguete'), when: 'encostar' },
+    { does: 'sound', who: nome('foguete'), when: 'encostar' },
+    { does: 'finish', who: nome('foguete'), when: 'encostar' },
   ),
   conta: extra(
     bloco(
       'contagem-da-subida',
-      'Os sinos tocam antes de o foguete subir.',
+      'O sino toca antes de o foguete subir.',
       'O Tocar mora na gaveta rosa, a da música. Ele fica entre o Começar e o primeiro Andar.',
-      { blockType: 'sz_cv_nota', withinBlock: COMECAR, beforeBlock: 'sz_cv_andar' },
+      {
+        blockType: COMECAR,
+        fields: { QUEM: nome('foguete') },
+        beforePattern: {
+          blockType: 'sz_cv_nota',
+          beforePattern: { blockType: 'sz_cv_andar', fields: { SETA: 'subir' } },
+        },
+      },
     ),
   ),
 }
@@ -1432,7 +1451,7 @@ export const CURSOS: readonly CursoExplorador[] = [
         objetivo: 'Fazer o foguete subir duas alturas.',
         ponte: `Escolha o foguete, embaixo do palco. Na gaveta amarela, a da bandeira, toque no Começar. Na gaveta azul, a da seta, toque no Andar. Toque na seta dele e escolha a de subir, a do risquinho embaixo. Toque no número e escolha o 2. Aperte Rodar. O foguete subiu? ${VERIFICAR}`,
         depois: mesa([comecar('foguete', voo[0]!)]),
-        objetivos: [MESA.sobe],
+        objetivos: [MESA.sobe, MESA.noAlto],
       },
       {
         titulo: 'Por cima do cachorro',
@@ -1446,7 +1465,7 @@ export const CURSOS: readonly CursoExplorador[] = [
         objetivo: 'Descer até encostar na estrela.',
         ponte: `Na gaveta azul, a da seta, toque no Andar. Toque na seta do último bloco e escolha a de descer. Toque no número dele e escolha o 2. Aperte Rodar. O foguete pousou na estrela? ${VERIFICAR}`,
         depois: mesa([comecar('foguete', ...voo)]),
-        objetivos: [MESA.sobe, MESA.passa, MESA.pousa],
+        objetivos: [MESA.sobe, MESA.pousa],
       },
       {
         titulo: 'Encostou, ganhou',
@@ -1459,19 +1478,10 @@ export const CURSOS: readonly CursoExplorador[] = [
         titulo: 'A missão do seu jeito',
         livre: true,
         objetivo: 'Mudar a estrela de lugar, consertar o voo e enviar.',
-        ponte: `Toque em Começo, o botão branco com a setinha que volta. Leve a estrela com o dedo para a casa que você quiser. Aperte Rodar. Se ele não chegar, toque num Andar, lá na mesa. Na gaveta azul, a da seta, toque em mais um Andar. Mude a seta e o número dele. Rode de novo. ${ENVIAR}`,
+        ponte: `Toque em Começo, o botão branco com a setinha que volta. Arraste a estrela em linha reta até outra casa livre. Aperte Rodar. Se ele não chegar, toque num Andar, lá na mesa. Na gaveta azul, a da seta, toque em mais um Andar. Escolha a seta e, se precisar, mude o número dele. Rode de novo. ${ENVIAR}`,
         depois: mesa(
           [
-            comecar(
-              'foguete',
-              'eu.nota("sol");',
-              'eu.nota("mi");',
-              'eu.nota("do");',
-              voo[0]!,
-              voo[1]!,
-              voo[2]!,
-              andar('baixo', 1),
-            ),
+            comecar('foguete', 'eu.nota("do");', voo[0]!, voo[1]!, voo[2]!, andar('baixo', 1)),
             ganhou,
           ],
           ['estrela', 4, 3],

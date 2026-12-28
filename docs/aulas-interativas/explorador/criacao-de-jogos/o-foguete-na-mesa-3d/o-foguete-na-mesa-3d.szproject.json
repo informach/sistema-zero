@@ -17,7 +17,7 @@
   "files": {
     "index.html": "<!doctype html>\n<html lang=\"pt-BR\">\n  <head>\n    <meta charset=\"UTF-8\" />\n    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\" />\n    <title>O foguete na mesa 3D</title>\n    <link rel=\"stylesheet\" href=\"style.css\" />\n  </head>\n  <body>\n\n    <script src=\"script.js\"></script>\n  </body>\n</html>\n",
     "style.css": "",
-    "script.js": "SZCenaViva.runProject(function __szProjectRun() {\n  const __szProjectRunContext = window.__SZProjectLifecycle.begin(() => SZCenaViva.restart());\n  // Ao iniciar\n  SZCenaViva.cena({\n    palco: \"3d\",\n    inicio: \"pronta:noite\",\n    elenco: [\n      { quem: \"pronta:foguete\", coluna: 0, linha: 2 },\n      { quem: \"pronta:cachorro\", coluna: 2, linha: 2 },\n      { quem: \"pronta:estrela\", coluna: 4, linha: 3 },\n    ],\n    roteiros: [\n      {\n        quando: \"comecar\",\n        quem: \"pronta:foguete\",\n        com: [],\n        fazer: function (eu) {\n          eu.nota(\"sol\");\n          eu.nota(\"mi\");\n          eu.nota(\"do\");\n          eu.andar(\"subir\", 2);\n          eu.andar(\"direita\", 4);\n          eu.andar(\"descer\", 2);\n          eu.andar(\"baixo\", 1);\n        },\n      },\n      {\n        quando: \"encostar\",\n        quem: \"pronta:foguete\",\n        com: [\"pronta:estrela\"],\n        fazer: function (eu) {\n          eu.estrela();\n          eu.som(\"sino\");\n          eu.fim();\n        },\n      },\n    ],\n  });\n  // Quando acontecer\n  // Enquanto estiver rodando\n});\n"
+    "script.js": "SZCenaViva.runProject(function __szProjectRun() {\n  const __szProjectRunContext = window.__SZProjectLifecycle.begin(() => SZCenaViva.restart());\n  // Ao iniciar\n  SZCenaViva.cena({\n    palco: \"3d\",\n    inicio: \"pronta:noite\",\n    elenco: [\n      { quem: \"pronta:foguete\", coluna: 0, linha: 2 },\n      { quem: \"pronta:cachorro\", coluna: 2, linha: 2 },\n      { quem: \"pronta:estrela\", coluna: 4, linha: 3 },\n    ],\n    roteiros: [\n      {\n        quando: \"comecar\",\n        quem: \"pronta:foguete\",\n        com: [],\n        fazer: function (eu) {\n          eu.nota(\"do\");\n          eu.andar(\"subir\", 2);\n          eu.andar(\"direita\", 4);\n          eu.andar(\"descer\", 2);\n          eu.andar(\"baixo\", 1);\n        },\n      },\n      {\n        quando: \"encostar\",\n        quem: \"pronta:foguete\",\n        com: [\"pronta:estrela\"],\n        fazer: function (eu) {\n          eu.estrela();\n          eu.som(\"palma\");\n          eu.fim();\n        },\n      },\n    ],\n  });\n  // Quando acontecer\n  // Enquanto estiver rodando\n});\n"
   },
   "extraFiles": [],
   "assets": [],
@@ -59,16 +59,6 @@
                 {
                   "type": "cv:command",
                   "method": "nota",
-                  "args": ["sol"]
-                },
-                {
-                  "type": "cv:command",
-                  "method": "nota",
-                  "args": ["mi"]
-                },
-                {
-                  "type": "cv:command",
-                  "method": "nota",
                   "args": ["do"]
                 },
                 {
@@ -106,7 +96,7 @@
                 {
                   "type": "cv:command",
                   "method": "som",
-                  "args": ["sino"]
+                  "args": ["palma"]
                 },
                 {
                   "type": "cv:command",
@@ -161,51 +151,35 @@
             "block": {
               "type": "sz_cv_nota",
               "fields": {
-                "NOTA": "sol"
+                "NOTA": "do"
               },
               "next": {
                 "block": {
-                  "type": "sz_cv_nota",
+                  "type": "sz_cv_andar",
                   "fields": {
-                    "NOTA": "mi"
+                    "SETA": "subir",
+                    "CASAS": "2"
                   },
                   "next": {
                     "block": {
-                      "type": "sz_cv_nota",
+                      "type": "sz_cv_andar",
                       "fields": {
-                        "NOTA": "do"
+                        "SETA": "direita",
+                        "CASAS": "4"
                       },
                       "next": {
                         "block": {
                           "type": "sz_cv_andar",
                           "fields": {
-                            "SETA": "subir",
+                            "SETA": "descer",
                             "CASAS": "2"
                           },
                           "next": {
                             "block": {
                               "type": "sz_cv_andar",
                               "fields": {
-                                "SETA": "direita",
-                                "CASAS": "4"
-                              },
-                              "next": {
-                                "block": {
-                                  "type": "sz_cv_andar",
-                                  "fields": {
-                                    "SETA": "descer",
-                                    "CASAS": "2"
-                                  },
-                                  "next": {
-                                    "block": {
-                                      "type": "sz_cv_andar",
-                                      "fields": {
-                                        "SETA": "baixo",
-                                        "CASAS": "1"
-                                      }
-                                    }
-                                  }
-                                }
+                                "SETA": "baixo",
+                                "CASAS": "1"
                               }
                             }
                           }
@@ -234,7 +208,7 @@
                 "block": {
                   "type": "sz_cv_som",
                   "fields": {
-                    "SOM": "sino"
+                    "SOM": "palma"
                   },
                   "next": {
                     "block": {
@@ -247,7 +221,7 @@
             }
           },
           "x": 32,
-          "y": 796
+          "y": 620
         }
       ]
     },

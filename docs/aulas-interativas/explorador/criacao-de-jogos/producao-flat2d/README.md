@@ -1,6 +1,6 @@
 # Criação de Jogos · Explorador · produção em flat 2D
 
-Consulte o [controle da produção](../../PRODUCAO.md) para saber quais aulas já foram entregues. A trilha tem 51 clipes em 1208 planos, com o tempo estimado pela fala. Comece pelo [guia de produção e revisão](../../../../../scripts/cursos/estudio/REVISAO-DAS-AULAS.md) e pelo [contrato de storyboard](../../../../propostas/aulas-animadas-2026-12-21/STORYBOARD-EDISVG.md).
+Consulte o [controle da produção](../../PRODUCAO.md) para saber quais aulas já foram entregues. A trilha tem 51 clipes em 1209 planos, com o tempo estimado pela fala. Comece pelo [guia de produção e revisão](../../../../../scripts/cursos/estudio/REVISAO-DAS-AULAS.md) e pelo [contrato de storyboard](../../../../propostas/aulas-animadas-2026-12-21/STORYBOARD-EDISVG.md).
 
 | Ordem | Curso | A ideia | Vídeos | Tempo estimado | Storyboard |
 | --- | --- | --- | --- | --- | --- |
@@ -10,9 +10,9 @@ Consulte o [controle da produção](../../PRODUCAO.md) para saber quais aulas j�
 | 4 | Guarda-estrelas | O placar guarda um número. Cada regra do jogo muda esse número. | 7 | 12 min 00 s | [storyboard](guarda-estrelas.storyboard.md) |
 | 5 | Decola, foguete! | O programa pode fazer uma pergunta. Se a resposta é sim, ele faz o que está dentro. | 7 | 12 min 27 s | [storyboard](decola-foguete.storyboard.md) |
 | 6 | O resgate do sapo | Um personagem pode avisar o outro. Uma história grande é feita de pedaços pequenos. | 8 | 14 min 39 s | [storyboard](o-resgate-do-sapo.storyboard.md) |
-| 7 | O foguete na mesa 3D | Na mesa 3D existe a altura. Para pousar, o foguete desce o mesmo tanto que subiu. | 6 | 11 min 00 s | [storyboard](o-foguete-na-mesa-3d.storyboard.md) |
+| 7 | O foguete na mesa 3D | Na mesa 3D existe a altura. Para pousar, o foguete desce o mesmo tanto que subiu. | 6 | 11 min 43 s | [storyboard](o-foguete-na-mesa-3d.storyboard.md) |
 | 8 | Meu jogo de explorador | Um jogo tem personagem, uma regra e um final. Para melhorar, mude uma coisa e teste. | 6 | 10 min 20 s | [storyboard](meu-jogo-de-explorador.storyboard.md) |
-| | **Total** | | **51** | **93 min 00 s** | |
+| | **Total** | | **51** | **93 min 43 s** | |
 
 No estúdio de vídeo os oito formam um curso só, `criacao-de-jogos-explorador`, com o número de produção na ordem da tabela. Entregue um MP4 por aula, com 3 s entre as partes.
 

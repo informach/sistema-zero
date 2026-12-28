@@ -534,6 +534,8 @@ export const cenaView3DSource = `
     if (!V.renderer || V.disposed) return;
     paintScene();
     // Reserva espaço acima da mesa quando alguém voa. Mantém a borda de baixo fixa.
+    // Dois níveis deixam espaço visível entre o foguete e a estrela na mesma casa.
+    var levelHeight = 0.60;
     var dark = !P.light, extra = 0, spots = {};
     // Quem saiu do palco numa arrumação ao vivo some da mesa (a peça fica pronta se voltar).
     Object.keys(V.items).forEach(function (name) { if (!P.actors[name]) V.items[name].root.visible = false; });
@@ -553,9 +555,9 @@ export const cenaView3DSource = `
       }
       if (!pos) {
         var at = actorCell(a, t), c = spots[name] || cellCenter(at.col, at.row);
-        pos = { x: c.x + shake(a, t) * 0.02, z: c.z, y: at.level * 0.32 + at.hop * 0.9 };
+        pos = { x: c.x + shake(a, t) * 0.02, z: c.z, y: at.level * levelHeight + at.hop * 0.9 };
       }
-      if (a.visible && !dragging) extra = Math.max(extra, at.level * 0.32 * 0.87);
+      if (a.visible && !dragging) extra = Math.max(extra, at.level * levelHeight * 0.87);
       it.shadow.visible = a.visible && !dragging && pos.y > 0.01;
       if (it.shadow.visible) it.shadow.position.set(pos.x, 0.014, pos.z);
       it.root.position.set(pos.x, pos.y, pos.z);
