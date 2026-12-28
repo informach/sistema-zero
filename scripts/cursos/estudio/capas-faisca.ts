@@ -161,6 +161,7 @@ export async function gerarCapas({
   curso,
   disciplina,
   nome,
+  faixa = 'Faísca',
   linhaTitulo = 828,
   destino = `${curso}/capas`,
   partes,
@@ -169,6 +170,7 @@ export async function gerarCapas({
   curso: string
   disciplina: string
   nome: string
+  faixa?: string
   linhaTitulo?: number
   destino?: string
   partes: readonly { titulo: string; desenhar: () => string; aula?: number; parte?: number }[]
@@ -242,6 +244,6 @@ export async function gerarCapas({
     `${dir}/index.html`,
     `<!doctype html><html lang="pt-BR"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>${nome} · Capas</title><style>body{margin:0 auto;padding:4vw;max-width:1240px;background:#f3f9ff;color:#0a2a7a;font:600 17px system-ui}h1{line-height:1.1;margin:10px 0 28px}main{display:grid;grid-template-columns:1fr 1fr;gap:2.2rem 2vw}figure{margin:0}img{width:100%;border-radius:18px;display:block}figcaption{margin-top:10px}a:focus-visible img,a:hover img{outline:4px solid #1b5cf3}figure:first-child{grid-column:1/-1;max-width:860px;justify-self:center}@media(max-width:640px){main{grid-template-columns:1fr}}</style>
-<header>Faísca · ${disciplina}<h1>${nome}</h1></header><main>${gallery.join('\n')}</main></html>`,
+<header>${faixa} · ${disciplina}<h1>${nome}</h1></header><main>${gallery.join('\n')}</main></html>`,
   )
 }
