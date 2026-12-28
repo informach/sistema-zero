@@ -55,3 +55,17 @@ MP-49) e a revisão de 07/12/2026 no topo do plano. Recibo: `docs/qa/multiplayer
   `bun scripts/testar-nativo.ts --python <exe>` (servidor, `sz`, paridade) e, na raiz,
   `bun scripts/test-local-multiplayer.ts` (os cinco motores e os três modos, um venv por motor
   instalado pelo LEIA-ME). Pesado: só no CI (job `multiplayer-pacote-local`, Windows/macOS/Linux).
+- **Ambiente simulado (28/12/2026, `docs/qa/multiplayer/MP-49-SIMULADO-20261228.md`):** três jobs do CI
+  rodam o zip que o botão "Baixar o código" entrega no navegador: `multiplayer-baixar-fonte` (spec
+  `studio/e2e-runtime/python-multiplayer-download.spec.ts` nos três navegadores e
+  `scripts/test-local-multiplayer.ts --baixados`), `multiplayer-rede-de-casa` (quatro contêineres numa
+  rede Docker `--internal`, `scripts/multiplayer/rede-de-casa.ts`) e `multiplayer-raylib-mac`
+  (`--gl-por-software-mac`: `testes/mac_gl_por_software.py` tira o `NSOpenGLPFAAccelerated` só no venv do
+  ensaio; o runner não tem placa de vídeo).
+- **`--registro` (escondido, só ensaios):** a sala escreve o `publicHash` do kernel por tick e as
+  entradas (vaga e endereço); cada `jogar_em_rede.py` escreve o hash que `registro.hash_publico`
+  recalcula do estado público recebido (JSON do kernel: ordem dos campos e números do JavaScript). Mudou o
+  JSON do kernel (`canonical.rs`)? O teste do registro em `testes/test_servidor.py` reprova.
+- **Endereço da sala sem rota padrão:** a sonda UDP falha numa rede sem saída; aí vale o endereço privado
+  do nome do computador (nunca loopback, link-local ou público). Toda queda aparece no terminal
+  ("Jogador N caiu..."), inclusive a da conexão lenta.
