@@ -90,7 +90,7 @@ export function Computador({
             className="kz-computador__parede"
             aria-hidden
             // biome-ignore lint/security/noDangerouslySetInnerHtml: desenho fixo de `jogo/fundos`.
-            dangerouslySetInnerHTML={{ __html: fundoDoPalco(PAREDE[faixa]) }}
+            dangerouslySetInnerHTML={{ __html: fundoDoPalco(PAREDE[faixa], true) }}
           />
           <div className="kz-computador__area">{children}</div>
           {barra}

@@ -12,9 +12,9 @@ computacao-construtor-a10-p01
 
 **Na tela.** No "No grupo da turma apareceu uma mensagem", o Dedé com o tablet; na tela, uma conversa desenhada com um balão de mensagem: a placa de trilha fechada e três exclamações. No "Vou avisar todo mundo agora mesmo!", o Dedé fala, já com o dedo em cima do botão de encaminhar; a mensagem fica parada na tela. No "quem disse, quando disse e como sabe.", ao lado da Helena aparecem três cartões, um por vez: uma silhueta de pessoa, um calendário e um olho. No "o print de uma notícia do ano passado", um recorte de notícia amarelado, com o carimbo de uma data de um ano antes. No "a mesma mensagem encaminhada por três colegas", três balões iguais, com a mesma placa e as mesmas exclamações, cada um com a setinha de encaminhado. No "um aviso da guarda-parque, com a data de hoje", um aviso com a figura da guarda-parque de chapéu, o calendário com hoje marcado e um desenho dela na trilha, de manhã. No "Qual dessas fontes responde às três perguntas?", as três fontes lado a lado, embaixo dos três cartões de pergunta; nada é marcado, e a cena espera. No "O aviso da guarda-parque", os três cartões de pergunta ganham um visto, um por vez, ligados ao aviso da guarda-parque. No "Elas contam como três confirmações, ou como uma só?", os três balões encaminhados, parados, sem nenhuma linha entre eles, e a cena espera. No "É uma só fonte", Helena acompanha as três mensagens de volta à mesma origem. A data do aviso continua à vista. Plano a plano em [aula-10.storyboard.md](../producao-flat2d/aula-10.storyboard.md).
 
-**Faça você.** Hoje é dia 12. No Navegador, pesquise a ponte da reserva. Cite duas fontes de hoje que viram o local por conta própria.
+**Faça você.** Hoje é dia 12. Pesquise a ponte da reserva e cite duas fontes de hoje que viram o lugar.
 
-**Pistas.** Procure pelo nome do lugar. Abra uma notícia, cite a fonte e volte pela seta. Uma cópia repete a mesma visita.
+**Pistas.** Veja quem escreveu e quando. Uma cópia repete a mesma visita.
 
 ## Todos são vacas?
 

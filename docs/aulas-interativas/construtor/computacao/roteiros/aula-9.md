@@ -24,9 +24,9 @@ computacao-construtor-a09-p02
 
 **Na tela.** No "quem assiste vê uma tela de cada vez", o telão do pátio mostra uma tela; ela desliza para o lado e entra outra. A turma sentada de costas, em silhueta. No "O Dedé fez duas telas sobre as tampinhas do pátio.", o Dedé ao lado do telão, com um controle na mão; duas miniaturas de tela aparecem ao lado dele. No "a turma achou quarenta tampinhas no chão.", a primeira miniatura: um monte de tampinhas coloridas com o número 40 grande. No "jogue a tampinha no coletor amarelo.", a segunda miniatura: uma mão jogando uma tampinha num coletor amarelo. No "Ele mostrou primeiro o pedido.", o telão mostra o coletor amarelo; a plateia em silhueta ganha pontos de interrogação sobre as cabeças. No "Por que eu jogaria a tampinha lá?", o Zappy fala, sentado na plateia com uma tampinha na mão; o telão fica parado no pedido. No "Em que ordem você mostraria as duas telas?", as duas miniaturas soltas ao lado de duas molduras vazias numeradas 1 e 2, pulsando, e a cena espera. No "Começar pela descoberta prende a atenção", a tela das tampinhas vai para a moldura 1 e a do coletor para a moldura 2; as interrogações da plateia somem. No "o que você faria para conferir se a história funciona?", o telão apagado ao fundo e o controle parado na mão do Dedé, e a cena espera. No "Agora é a sua vez", Helena apresenta o painel. Passe do convite para Slides. Mostre os dois campos, o nome do arquivo e o comando de apresentação depois de salvar um exemplo. Plano a plano em [aula-9.storyboard.md](../producao-flat2d/aula-9.storyboard.md).
 
-**Faça você.** Em Slides, faça duas telas sobre a reserva. Na primeira, escreva o assunto. Na segunda, uma ideia para cuidar desse lugar. Dê um nome, salve e apresente.
+**Faça você.** Conte a visita em dois slides: o assunto e uma ideia para cuidar da reserva.
 
-**Pistas.** Use uma frase curta em cada caixa. Salve em Este PC antes de apresentar.
+**Pistas.** Uma frase curta em cada slide. Salve antes de apresentar.
 
 ## Para observar
 

@@ -17,7 +17,7 @@
       "content": {
         "kind": "interactive",
         "title": "Faça você",
-        "instructions": "Faça cada missão na tela. Use a dica se precisar e confira o resultado.",
+        "instructions": "Siga os passos no alto do computador. Use a dica se precisar e confira no fim.",
         "hints": [],
         "required": true,
         "activity": {
@@ -154,69 +154,132 @@
             },
             {
               "key": "desafio",
-              "title": "Oficina de dados",
-              "rever": "As barras mostram os valores que você digitou. Compare o comprimento delas.",
+              "title": "Os clubes da escola",
+              "rever": "As fichas mostram os números. A tabela põe cada um na sua linha.",
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
-                "prompt": "Na Planilha, copie cada número da ficha para a coluna B. Crie um gráfico de barras e compare.",
-                "hints": [
-                  "As barras mostram os valores que você digitou. Compare o comprimento delas."
-                ],
+                "prompt": "Passe os números das fichas para a tabela. Depois, faça o gráfico e responda.",
+                "hints": ["As fichas mostram os números. A tabela põe cada um na sua linha."],
                 "config": {
                   "mechanic": "simulador",
                   "version": 1,
+                  "id": "ct-2-43-3",
                   "band": "construtor",
-                  "title": "Oficina de dados",
-                  "goal": "Na Planilha, copie cada número da ficha para a coluna B. Crie um gráfico de barras e compare.",
-                  "help": "As barras mostram os valores que você digitou. Compare o comprimento delas.",
-                  "apps": ["Planilha", "Calculadora", "Arquivos"],
-                  "model": "tabela",
-                  "data": [30, 20, 60, 40],
-                  "labels": ["Teatro", "Xadrez", "Robótica", "Coral"],
+                  "title": "Os clubes da escola",
+                  "goal": "Passe os números das fichas para a tabela. Depois, faça o gráfico e responda.",
+                  "help": "As fichas mostram os números. A tabela põe cada um na sua linha.",
+                  "apps": ["Planilha", "Calculadora"],
+                  "model": "desktop",
+                  "data": [],
+                  "labels": [],
                   "files": [],
                   "pages": [],
                   "fields": [
                     {
                       "id": "fim",
-                      "label": "Qual tem o maior valor?",
+                      "label": "Qual clube tem mais crianças?",
                       "choices": ["Teatro", "Xadrez", "Robótica", "Coral"]
                     }
                   ],
-                  "id": "ct-2-43-3"
+                  "steps": [
+                    {
+                      "title": "Preencher a tabela",
+                      "app": "Planilha",
+                      "say": "Passe o número de cada ficha para a linha com o mesmo nome.",
+                      "tip": "Toque na célula vazia e escreva o número. Confira o nome da linha.",
+                      "done": [
+                        {
+                          "key": "tabela"
+                        }
+                      ]
+                    },
+                    {
+                      "title": "Fazer o gráfico",
+                      "app": "Planilha",
+                      "say": "Agora toque em Gráfico de barras e compare o tamanho delas.",
+                      "tip": "O botão do gráfico fica no alto da planilha.",
+                      "done": [
+                        {
+                          "key": "tabela"
+                        },
+                        {
+                          "key": "grafico",
+                          "is": "2"
+                        }
+                      ]
+                    },
+                    {
+                      "title": "Responder",
+                      "say": "Olhe a tabela e responda embaixo.",
+                      "tip": "Procure a barra mais alta.",
+                      "done": [
+                        {
+                          "key": "respondeu"
+                        }
+                      ]
+                    }
+                  ],
+                  "panel": {
+                    "tipo": "tabela",
+                    "titulo": "Quem escolheu cada clube",
+                    "colunas": ["Clube", "Crianças"],
+                    "linhas": [
+                      {
+                        "nome": "Teatro",
+                        "valores": [30]
+                      },
+                      {
+                        "nome": "Xadrez",
+                        "valores": [20]
+                      },
+                      {
+                        "nome": "Robótica",
+                        "valores": [60]
+                      },
+                      {
+                        "nome": "Coral",
+                        "valores": [40]
+                      }
+                    ],
+                    "preencher": "escrever",
+                    "coluna": 1,
+                    "comandos": ["grafico", "ordem", "soma"]
+                  }
                 },
                 "solution": {
                   "mechanic": "simulador",
+                  "id": "ct-2-43-3",
                   "rules": [
                     {
                       "key": "cel:0",
                       "accept": ["30"],
-                      "hint": "Confira a linha de Teatro."
+                      "hint": "Confira a linha Teatro: o número não é o da ficha."
                     },
                     {
                       "key": "cel:1",
                       "accept": ["20"],
-                      "hint": "Confira a linha de Xadrez."
+                      "hint": "Confira a linha Xadrez: o número não é o da ficha."
                     },
                     {
                       "key": "cel:2",
                       "accept": ["60"],
-                      "hint": "Confira a linha de Robótica."
+                      "hint": "Confira a linha Robótica: o número não é o da ficha."
                     },
                     {
                       "key": "cel:3",
                       "accept": ["40"],
-                      "hint": "Confira a linha de Coral."
+                      "hint": "Confira a linha Coral: o número não é o da ficha."
                     },
                     {
                       "key": "grafico",
                       "accept": ["2"],
-                      "hint": "Agora escolha o gráfico de barras."
+                      "hint": "Falta tocar em Gráfico de barras."
                     },
                     {
                       "key": "campo:fim",
                       "accept": ["Robótica"],
-                      "hint": "Compare as barras a partir da mesma linha de início."
+                      "hint": "Procure a barra mais alta."
                     }
                   ],
                   "example": [
@@ -227,8 +290,7 @@
                     ["grafico", "2"],
                     ["campo:fim", "Robótica"]
                   ],
-                  "explanation": "A barra mais comprida corresponde ao maior número.",
-                  "id": "ct-2-43-3"
+                  "explanation": "A Robótica tem 60 crianças, a barra mais alta. O gráfico mostra o maior sem ler todos os números."
                 }
               }
             }
@@ -238,7 +300,7 @@
     },
     {
       "key": "video-43-conferir",
-      "plannedVideo": "Título: Olho no engano: a figura que vale mais de um\n\nFala integral e direção visual no roteiro 43-ler-tabelas-e-graficos.roteiro.md, Parte 3.\n\nDemonstração dentro da plataforma. Na Planilha, copie cada número da ficha para a coluna B. Crie um gráfico de barras e compare. As barras mostram os valores que você digitou. Compare o comprimento delas. Mostre o resultado antes de mudar a cena. Reserve a tentativa da criança para o Faça você."
+      "plannedVideo": "Título: Olho no engano: a figura que vale mais de um\n\nFala integral e direção visual no roteiro 43-ler-tabelas-e-graficos.roteiro.md, Parte 3.\n\nDemonstração dentro da plataforma. Passe os números das fichas para a tabela. Depois, faça o gráfico e responda. As fichas mostram os números. A tabela põe cada um na sua linha. Mostre o resultado antes de mudar a cena. Reserve a tentativa da criança para o Faça você."
     }
   ],
   "sections": [

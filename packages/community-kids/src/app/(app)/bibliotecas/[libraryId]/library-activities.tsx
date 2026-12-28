@@ -21,7 +21,7 @@ import {
 } from '@/components/kids/bibliotecas/documento-inicial'
 import type { DesenhoDaEtapa } from '@/components/kids/bibliotecas/etapa-com-mapa'
 import { separarLaboratorios } from '@/components/kids/bibliotecas/etapa-com-mapa'
-import { Laboratorios } from '@/components/kids/bibliotecas/laboratorios'
+import { Laboratorios } from '@/components/kids/bibliotecas/ilha-do-laboratorio'
 import type { PropsDoMapaDasBibliotecas } from '@/components/kids/bibliotecas/mapa-das-bibliotecas'
 import { MapaDasMissoes } from '@/components/kids/bibliotecas/mapa-das-missoes'
 import { prepararMapa } from '@/components/kids/bibliotecas/preparar-mapa'
@@ -149,7 +149,6 @@ export function LibraryActivities({
     const { paradas, laboratorios } = separarLaboratorios(all)
     const labs = laboratorios.map(({ nome, atividade }) => ({
       title: nome,
-      libraryId,
       activityId: atividade.activityId,
       revisionId: atividade.revisionId,
       href: enderecoDaAtividade(libraryId, atividade, origem),

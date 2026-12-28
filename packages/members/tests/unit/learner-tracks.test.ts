@@ -313,8 +313,8 @@ test('a etapa biblioteca inteira (Marco B): as atividades em ordem com o feito; 
   expect([feita.official[0]?.items[0]?.done, feita.official[0]?.done]).toEqual([true, 1])
 })
 
-test('Construtor mantém a parada concluída quando chegam os laboratórios, sem conceder estrela nova', async () => {
-  const extra = item('mapa', {
+test('as missões do computador contam na etapa como as outras paradas do mapa', async () => {
+  const mapa = item('mapa', {
     kind: 'library',
     ageBand: 'construtor',
     library: {
@@ -325,27 +325,22 @@ test('Construtor mantém a parada concluída quando chegam os laboratórios, sem
       ],
     },
   })
-  const { service } = montar('construtor', {
-    async published() {
-      return [trilha('construtor', 'construtor', [extra])]
-    },
-    async completedActivities() {
-      return new Set(['placar'])
-    },
-  })
-  const view = await service.forLearner(CRIANCA, KIDS)
-  expect(view.official[0]?.items[0]).toMatchObject({
-    done: true,
-    library: {
-      total: 1,
-      done: 1,
-      activities: [
-        { id: 'placar', done: true },
-        { id: 'extra', done: false },
-      ],
-    },
-  })
+  const etapa = async (...feitas: string[]) => {
+    const { service } = montar('construtor', {
+      async published() {
+        return [trilha('construtor', 'construtor', [mapa])]
+      },
+      async completedActivities() {
+        return new Set(feitas)
+      },
+    })
+    const { done, library } = (await service.forLearner(CRIANCA, KIDS)).official[0]?.items[0] ?? {}
+    return [done, library?.done, library?.total]
+  }
+  expect(await etapa('placar')).toEqual([false, 1, 2])
+  expect(await etapa('placar', 'extra')).toEqual([true, 2, 2])
 })
+
 test('as unidades da trilha (Marco B, B5): itens agrupados, andamento e o baú de cada unidade', async () => {
   const U1 = '00000000-0000-4000-8000-0000000000c1'
   const U2 = '00000000-0000-4000-8000-0000000000c2'

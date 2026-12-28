@@ -131,7 +131,8 @@ export async function estrelasDosCartoes(
 
 /** `null` enquanto não chegam. Se não vierem, o mapa abre sem as estrelas, e nunca zerado. */
 export function useEstrelas(
-  libraryId: string,
+  /** `null` não busca nada: o mapa não tem estas missões. */
+  libraryId: string | null,
   missoes: readonly Missao[],
   mesma?: (tentativa: ActivityAttemptCard, missao: Missao) => boolean,
 ): EstrelasDaBiblioteca | null {
@@ -139,6 +140,7 @@ export function useEstrelas(
   const edicao = useEdicaoDoMapa(missoes)
   // biome-ignore lint/correctness/useExhaustiveDependencies: edicao representa os campos de missoes usados pela leitura, na mesma ordem.
   useEffect(() => {
+    if (!libraryId) return
     const pedido = new AbortController()
     void lerEstrelas(libraryId, missoes, pedido.signal, mesma)
       .catch(() => semNada(missoes, null))

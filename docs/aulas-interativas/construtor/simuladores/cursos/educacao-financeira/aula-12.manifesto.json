@@ -6,7 +6,7 @@
   "blocks": [
     {
       "key": "video-1",
-      "plannedVideo": "Título: O resultado de uma ação\n\nReconhecer a ação como parte de uma empresa e calcular um resultado bruto com compra, dividendo e venda, sem prometer ganho.\n\nVídeo ainda não gravado. Fala integral: olitef-construtor-fundamentos-a12-p01\n\nDemonstração dentro da plataforma. Em Investimentos, acompanhe a compra, o dividendo e a venda de uma ação fictícia. Termine na venda. A compra tira dinheiro do caixa. O dividendo e a venda colocam dinheiro nele. Mostre o resultado antes de mudar a cena. Reserve a tentativa da criança para o Faça você."
+      "plannedVideo": "Título: O resultado de uma ação\n\nReconhecer a ação como parte de uma empresa e calcular um resultado bruto com compra, dividendo e venda, sem prometer ganho.\n\nVídeo ainda não gravado. Fala integral: olitef-construtor-fundamentos-a12-p01\n\nDemonstração dentro da plataforma. Acompanhe a compra, o dividendo e a venda de uma ação. Termine na venda. Dinheiro que sai conta para baixo. Dinheiro que entra conta para cima. Mostre o resultado antes de mudar a cena. Reserve a tentativa da criança para o Faça você."
     },
     {
       "key": "video-2",
@@ -17,7 +17,7 @@
       "content": {
         "kind": "interactive",
         "title": "Faça você",
-        "instructions": "Faça cada missão na tela. Use a dica se precisar e confira o resultado.",
+        "instructions": "Siga os passos no alto do computador. Use a dica se precisar e confira no fim.",
         "hints": [],
         "required": true,
         "activity": {
@@ -26,32 +26,31 @@
             {
               "key": "como-no-video",
               "title": "No caixa do Dedé",
-              "rever": "A compra tira dinheiro do caixa. O dividendo e a venda colocam dinheiro nele.",
+              "rever": "Dinheiro que sai conta para baixo. Dinheiro que entra conta para cima.",
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
-                "prompt": "Em Investimentos, acompanhe a compra, o dividendo e a venda de uma ação fictícia. Termine na venda.",
-                "hints": [
-                  "A compra tira dinheiro do caixa. O dividendo e a venda colocam dinheiro nele."
-                ],
+                "prompt": "Acompanhe a compra, o dividendo e a venda de uma ação. Termine na venda.",
+                "hints": ["Dinheiro que sai conta para baixo. Dinheiro que entra conta para cima."],
                 "config": {
                   "mechanic": "simulador",
                   "version": 1,
+                  "id": "ct-1-12-1",
                   "band": "construtor",
                   "title": "No caixa do Dedé",
-                  "goal": "Em Investimentos, acompanhe a compra, o dividendo e a venda de uma ação fictícia. Termine na venda.",
-                  "help": "A compra tira dinheiro do caixa. O dividendo e a venda colocam dinheiro nele.",
+                  "goal": "Acompanhe a compra, o dividendo e a venda de uma ação. Termine na venda.",
+                  "help": "Dinheiro que sai conta para baixo. Dinheiro que entra conta para cima.",
                   "apps": ["Investimentos", "Calculadora"],
-                  "model": "bolsa",
-                  "data": [50, 4, 48],
+                  "model": "desktop",
+                  "data": [],
                   "labels": [],
                   "files": [],
                   "pages": [],
                   "fields": [
                     {
                       "id": "fim",
-                      "label": "Mudança no caixa em reais",
-                      "choices": ["-2", "2", "52"]
+                      "label": "O que aconteceu com o caixa do Dedé?",
+                      "choices": ["Perdeu R$ 2", "Ganhou R$ 2", "Ganhou R$ 52"]
                     },
                     {
                       "id": "p1",
@@ -59,30 +58,116 @@
                       "choices": ["Ganho de R$ 4", "Perda de R$ 4", "Empate"]
                     }
                   ],
-                  "id": "ct-1-12-1"
+                  "steps": [
+                    {
+                      "title": "Compra",
+                      "app": "Investimentos",
+                      "say": "Toque em Compra. Saem R$ 50 do caixa.",
+                      "tip": "Os momentos seguem a ordem em que aconteceram.",
+                      "done": [
+                        {
+                          "key": "mes:1"
+                        }
+                      ]
+                    },
+                    {
+                      "title": "Dividendo",
+                      "app": "Investimentos",
+                      "say": "Toque em Dividendo. Entram R$ 4 no caixa.",
+                      "tip": "Os momentos seguem a ordem em que aconteceram.",
+                      "done": [
+                        {
+                          "key": "mes:1"
+                        },
+                        {
+                          "key": "mes:2"
+                        }
+                      ]
+                    },
+                    {
+                      "title": "Venda",
+                      "app": "Investimentos",
+                      "say": "Toque em Venda. Entram R$ 48 no caixa.",
+                      "tip": "Os momentos seguem a ordem em que aconteceram.",
+                      "done": [
+                        {
+                          "key": "mes:1"
+                        },
+                        {
+                          "key": "mes:2"
+                        },
+                        {
+                          "key": "mes:3"
+                        }
+                      ]
+                    },
+                    {
+                      "title": "Responder",
+                      "say": "Responda às duas perguntas, uma de cada vez.",
+                      "tip": "Junte o dividendo e a venda. Depois, compare com a compra.",
+                      "done": [
+                        {
+                          "key": "respondeu"
+                        }
+                      ]
+                    }
+                  ],
+                  "panel": {
+                    "tipo": "momentos",
+                    "itens": [
+                      {
+                        "nome": "Compra",
+                        "valor": -50
+                      },
+                      {
+                        "nome": "Dividendo",
+                        "valor": 4
+                      },
+                      {
+                        "nome": "Venda",
+                        "valor": 48
+                      }
+                    ]
+                  }
                 },
                 "solution": {
                   "mechanic": "simulador",
+                  "id": "ct-1-12-1",
                   "rules": [
                     {
                       "key": "mes:1",
                       "accept": ["sim"],
-                      "hint": "Veja quanto saiu na compra."
+                      "hint": "Falta abrir o momento Compra."
                     },
                     {
                       "key": "mes:2",
                       "accept": ["sim"],
-                      "hint": "Veja o dividendo recebido."
+                      "hint": "Falta abrir o momento Dividendo."
+                    },
+                    {
+                      "key": "mes:3",
+                      "accept": ["sim"],
+                      "hint": "Falta abrir o momento Venda."
                     },
                     {
                       "key": "mes",
                       "accept": ["3"],
-                      "hint": "Confira o que entrou na venda."
+                      "hint": "Termine no último momento, venda, para ver o resultado."
                     },
                     {
                       "key": "campo:fim",
-                      "accept": ["2"],
-                      "hint": "Inclua também o dividendo."
+                      "accept": ["Ganhou R$ 2"],
+                      "hint": "Junte o dividendo e a venda. Depois, compare com a compra.",
+                      "when": [
+                        {
+                          "is": "Perdeu R$ 2",
+                          "say": "Isso é só a venda menos a compra. O dividendo também entrou."
+                        },
+                        {
+                          "is": "Ganhou R$ 52",
+                          "say": "Cinquenta e dois é tudo o que entrou. Falta tirar a compra."
+                        }
+                      ]
                     },
                     {
                       "key": "campo:p1",
@@ -94,11 +179,10 @@
                     ["mes", "1"],
                     ["mes", "2"],
                     ["mes", "3"],
-                    ["campo:fim", "2"],
+                    ["campo:fim", "Ganhou R$ 2"],
                     ["campo:p1", "Empate"]
                   ],
-                  "explanation": "Para achar a mudança no caixa, some as entradas e subtraia a compra.",
-                  "id": "ct-1-12-1"
+                  "explanation": "Entraram 4 e 48, que são R$ 52. A compra custou R$ 50. O caixa ganhou R$ 2."
                 }
               }
             },

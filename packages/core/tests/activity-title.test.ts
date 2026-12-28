@@ -29,3 +29,8 @@ test('nome que já é só o nome fica igual', () => {
   for (const nome of ['O bloco escondido', 'Simulado · OBMEP 2 · 1ª fase', 'Básico'])
     expect(activityLearnerTitle(nome)).toBe(nome)
 })
+
+test('a missão do computador perde o marcador da equipe', () => {
+  expect(activityLearnerTitle('Laboratório · Compras na feira')).toBe('Compras na feira')
+  expect(activityLearnerTitle('Laboratório')).toBe('Laboratório')
+})

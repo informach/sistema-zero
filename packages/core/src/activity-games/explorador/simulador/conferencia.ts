@@ -30,7 +30,7 @@ const temTinta = (f: MachineFile) => RABISCO.test(f.body) && /[1-9]/.test(f.body
  * - Laboratórios: `area`, `volta`, `testou:6x4`, `testes`, `plantou`, `marcou`, `guardou`,
  *   `separou`, `total`, `somou:<loja>`, `pix`, `recebeu`, `periodos`, `mes:<n>`, `linha:<n>`.
  * - Editores: `escreveu:<linha>`, `frase`, `slide:<n>`, `igual` (o desenho copiado), `pintou`,
- *   `exportou`, `criou:<tipo>`, `texto:<nome>`, `tabela` (as fichas passadas), `apresentar`.
+ *   `coloriu` (duas cores ou mais), `exportou`, `criou:<tipo>`, `texto:<nome>`, `tabela` (as fichas passadas), `apresentar`.
  */
 export function fatos(c: SimConfig, s: Machine): Record<string, string> {
   const v: Record<string, string> = { ...s.values }
@@ -90,7 +90,9 @@ export function fatos(c: SimConfig, s: Machine): Record<string, string> {
     if (f.body.trim()) v[`criou:${f.kind}`] = 'sim'
     if (f.kind === 'texto') v[`texto:${norm(f.name)}`] = f.body
     if (f.kind === 'projeto' && temTinta(f)) v.pintou = 'sim'
+    // Exportar é da criança: a imagem que já veio na missão não conta, mesmo igual ao projeto.
     if (
+      v['salvo-imagem'] &&
       f.kind === 'imagem' &&
       temTinta(f) &&
       s.files.some((d) => d.kind === 'projeto' && d.body === f.body && d.folder === 'pc')
@@ -122,6 +124,7 @@ export function fatos(c: SimConfig, s: Machine): Record<string, string> {
   if (/[1-9]/.test(pintura)) {
     v.rabiscou = 'sim'
     v.cores = String(coresDaMissao(c).filter((_, i) => pintura.includes(String(i + 1))).length)
+    if (Number(v.cores) > 1) v.coloriu = 'sim'
     if (c.draw?.model && pintura === c.draw.model) v.igual = 'sim'
   }
 

@@ -491,7 +491,11 @@ function Pastas(tela: Tela) {
                   )
                 ) : (
                   <LugarVazio cheio>
-                    {pasta ? 'Esta pasta está vazia.' : `${nomeDoLugar(s, lugar)} está vazio.`}
+                    {pasta
+                      ? 'Esta pasta está vazia.'
+                      : lugar === 'pc'
+                        ? 'Este PC está vazio.'
+                        : `A ${nomeDoLugar(s, lugar)} está vazia.`}
                   </LugarVazio>
                 )}
                 {faixa === 'inventor' && um ? (
