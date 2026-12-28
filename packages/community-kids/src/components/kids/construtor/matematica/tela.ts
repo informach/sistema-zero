@@ -1,7 +1,9 @@
 import type { LibraryLearnerPresentation } from '@sistemazero/core/activity-library'
 import { libraryLearnerName } from '@sistemazero/core/activity-library/learner-names'
-import type { AgeBand } from '@sistemazero/core/age-bands/vocabulary'
-import type { NivelDoMapa } from '../../bibliotecas/mapas'
+import { faixaDaMatematica, levelNames, mathBand, nivelDaMatematica } from './nomes'
+
+export { faixaDaMatematica, levelNames, mathBand, nivelDaMatematica } from './nomes'
+
 import {
   documentoDoJogo,
   imagensDaMoldura,
@@ -11,25 +13,6 @@ import {
   lerTodos,
 } from '../../bibliotecas/quadro/documento'
 
-const semAcento = (texto: string) => texto.normalize('NFD').replace(/\p{M}/gu, '').toLowerCase()
-
-export const levelNames = {
-  basico: 'Básico',
-  intermediario: 'Intermediário',
-  inventor: 'Básico',
-  'realizador-basico': 'Básico',
-  'realizador-intermediario': 'Intermediário',
-  'realizador-avancado': 'Avançado',
-  'visionario-basico': 'Básico',
-  'visionario-intermediario': 'Intermediário',
-  'visionario-avancado': 'Avançado',
-  'arquiteto-basico': 'Básico',
-  'arquiteto-intermediario': 'Intermediário',
-  'arquiteto-avancado': 'Avançado',
-  'inventor-intermediario': 'Intermediário',
-  'inventor-avancado': 'Avançado',
-  avancado: 'Avançado',
-} as const
 /**
  * Os níveis que já têm o seu `exemplos.js` (um exemplo por jogo, em três passos). Só neles aparece o
  * botão "Ver exemplo": nível novo entra aqui junto com o arquivo.
@@ -61,20 +44,9 @@ export function jogoPedido(valor: string | string[] | null | undefined): number 
   const jogo = Number(texto)
   return jogo >= 1 && jogo <= MAIOR_MAPA ? jogo : null
 }
-export function mathBand(level: keyof typeof levelNames) {
-  if (level.startsWith('realizador-')) return 'Realizador'
-  if (level.startsWith('visionario-')) return 'Visionário'
-  if (level.startsWith('arquiteto-')) return 'Arquiteto'
-  return level.startsWith('inventor') ? 'Inventor' : 'Construtor'
-}
-/** A faixa e o nível deste mapa, com os nomes do design system. */
-export const faixaDaMatematica = (level: keyof typeof levelNames) =>
-  semAcento(mathBand(level)) as AgeBand
-export const nivelDaMatematica = (level: keyof typeof levelNames) =>
-  semAcento(levelNames[level]) as NivelDoMapa
 /** O nome que a criança lê neste mapa, com a matéria e a ordem ("Matemática · 1 de 3"). */
 export function mathLibraryName(level: keyof typeof levelNames): LibraryLearnerPresentation {
-  const slug = `matematica-${semAcento(mathBand(level))}-${semAcento(levelNames[level])}`
+  const slug = `matematica-${faixaDaMatematica(level)}-${nivelDaMatematica(level)}`
   const nome = libraryLearnerName(slug)
   if (!nome) throw new Error(`Biblioteca sem nome para a criança: ${slug}`)
   return nome

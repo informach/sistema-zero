@@ -2,7 +2,12 @@ import type { LibraryLearnerPresentation } from '@sistemazero/core/activity-libr
 import { libraryLearnerName } from '@sistemazero/core/activity-library/learner-names'
 import { AGE_BAND_DEFINITIONS } from '@sistemazero/core/age-bands'
 import { NOME_DO_NIVEL } from '../bibliotecas/dados'
-import { documentoDoJogo, imagensDaMoldura } from '../bibliotecas/quadro/documento'
+import {
+  documentoDoJogo,
+  imagensDaMoldura,
+  lerComoDados,
+  lerRecurso,
+} from '../bibliotecas/quadro/documento'
 import { faixaDeComputacao, type Nivel, nivelDoMapa } from './catalogo'
 import { textosDoJogo } from './falas'
 
@@ -46,11 +51,8 @@ export const ROSTOS: Partial<Record<Nivel, readonly string[]>> = {
 // Como nos mapas de Matemática, o pai lê os recursos locais. O iframe mantém
 // origem opaca e recebe somente os dados dos jogos e uma porta privada.
 export async function carregarTela(signal: AbortSignal, nivel: Nivel = 'basico') {
-  async function resource(path: string) {
-    const response = await fetch(path, { signal })
-    if (!response.ok || response.redirected) throw Error('Recurso da biblioteca indisponível.')
-    return response
-  }
+  const resource = (path: string) => lerRecurso(path, signal)
+  const faixa = faixaDeComputacao(nivel)
   const path = '/computacao-faisca/'
   const ilhasDoFaisca = !nivel.includes('-')
   // Os níveis com atividades descritas no roteiro (`telas`).
@@ -86,15 +88,7 @@ export async function carregarTela(signal: AbortSignal, nivel: Nivel = 'basico')
     const comum = nivel.startsWith('realizador-') && name !== 'roteiro.json'
     return (await resource((comum ? '/computacao-realizador/' : pasta) + name)).text()
   }
-  async function url(path: string) {
-    const blob = await (await resource(path)).blob()
-    return new Promise<string>((resolve, reject) => {
-      const reader = new FileReader()
-      reader.onload = () => resolve(String(reader.result))
-      reader.onerror = () => reject(reader.error)
-      reader.readAsDataURL(blob)
-    })
-  }
+  const url = (path: string) => lerComoDados(path, signal)
   const [
     style,
     extra,
@@ -110,6 +104,8 @@ export async function carregarTela(signal: AbortSignal, nivel: Nivel = 'basico')
     ilhas,
     jogos,
     estudo,
+    moldura,
+    missao,
   ] = await Promise.all([
     // O que os níveis da mesma faixa têm em comum.
     nivel.startsWith('explorador-')
@@ -124,10 +120,6 @@ export async function carregarTela(signal: AbortSignal, nivel: Nivel = 'basico')
     url(path + 'Nunito.woff2'),
     Promise.all(
       [
-        ...['happy', 'speaking', 'thinking', 'celebrating'].map((name): [string, string] => [
-          name,
-          '/zappy/' + name + '.webp',
-        ]),
         // Quem aparece desenhado no jogo, sem o círculo dos retratos.
         ...(ilhasDoFaisca
           ? ['debinha', 'dede']
@@ -162,6 +154,12 @@ export async function carregarTela(signal: AbortSignal, nivel: Nivel = 'basico')
           m.prepararEstudio(video),
         )
       : undefined,
+    imagensDaMoldura(faixa, signal),
+    nivel === 'inventor-intermediario'
+      ? Promise.all([import('./pacote'), text('mapa.svg')]).then(([m, svg]) =>
+          m.prepararMissao(svg),
+        )
+      : undefined,
   ])
   // Somente textos do roteiro editorial e do próprio jogo podem ir à rota de voz.
   const falas = new Set([
@@ -173,10 +171,6 @@ export async function carregarTela(signal: AbortSignal, nivel: Nivel = 'basico')
     'Não consegui guardar a estrela. Vamos tentar de novo?',
     ...textosDoJogo(fala, tela, rodadas, ilhas, jogos),
   ])
-  const missao =
-    nivel === 'inventor-intermediario'
-      ? (await import('./pacote')).prepararMissao(await text('mapa.svg'))
-      : undefined
   const roteiroDoMapa = roteiroDaTela(
     JSON.parse(roteiro, (_, value) => {
       if (typeof value === 'string') falas.add(value)
@@ -185,12 +179,10 @@ export async function carregarTela(signal: AbortSignal, nivel: Nivel = 'basico')
     nivel,
   )
   falas.add(roteiroDoMapa.title)
-  const faixa = faixaDeComputacao(nivel)
-  const moldura = await imagensDaMoldura(faixa, signal)
   const config = JSON.stringify({
     estudo: estudo?.dados,
     arquivo: missao?.dados,
-    images: { ...Object.fromEntries(images), helena: moldura.helena },
+    images: { ...moldura.zappy, ...Object.fromEntries(images), helena: moldura.helena },
     cena: moldura.cena,
     idade: AGE_BAND_DEFINITIONS[faixa].ageLabel,
     onde: {

@@ -5,12 +5,12 @@ import { Botao, Cartao, Janela } from '@sistemazero/member-shell/components/kids
 import { Play } from 'lucide-react'
 import { type ComponentProps, useMemo, useState } from 'react'
 import Link from '@/components/kids/learning-link'
-import { type FaiscaParada, faiscaTrilhaDasParadas, type Item } from '@/lib/faisca-biblioteca'
+import type { FaiscaParada, Item } from '@/lib/faisca-biblioteca'
 import { AdultoDoMapa, type TextoDoAdulto } from './adulto-do-mapa'
 import { BibliotecaComMapa, nomeDoMapa } from './biblioteca-com-mapa'
 import type { ParadaDoJogo } from './dados'
 import { type EstrelasDaBiblioteca, useEstrelas } from './estrelas'
-import type { NivelDoMapa } from './mapas'
+import { desenhoDasMissoes } from './etapa-com-mapa'
 
 /** O que toda biblioteca passa ao mapa, sem mexer. */
 export type DaBiblioteca = Pick<
@@ -89,10 +89,8 @@ export function MapaDasMissoes({
   const lidas = useEstrelas(libraryId, missoes)
   const [adulto, setAdulto] = useState(false)
   const [bau, setBau] = useState(false)
-  const { perfil, level } = faiscaTrilhaDasParadas(paradas)
-  const financas = level.startsWith('financas-')
-  const nivel = level.replace('financas-', '') as NivelDoMapa
-  const materia = financas ? 'financas' : 'matematica'
+  const { faixa: perfil, materia, nivel } = desenhoDasMissoes(paradas)
+  const financas = materia === 'financas'
   const emPares = financas && nivel !== 'basico'
   const naTela = lidas && emPares ? juntarPares(lidas) : lidas
   const faltam = emPares && naTela ? faltamParaOBau(naTela.jogos) : []
