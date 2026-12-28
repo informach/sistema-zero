@@ -24,9 +24,9 @@ const missoes = (pedido.get('missoes') ?? 'Primeira missão|Segunda missão|Terc
 document.documentElement.dataset.band = faixa
 const { desenho, cena } = await lerDesenho({ faixa, materia, nivel } as never)
 const quantos = desenho.lugares.flatMap((l) => l.paradas).length
-const daMatematica = (JOGOS_DE_MATEMATICA as Record<string, Record<string, string[]>>)[faixa]?.[
-  nivel
-]
+const daMatematica = (JOGOS_DE_MATEMATICA as Record<string, Record<string, readonly string[]>>)[
+  faixa
+]?.[nivel]
 const jogos = Array.from({ length: quantos }, (_, i) => ({
   nome: (materia === 'matematica' && daMatematica?.[i]) || `Parada número ${i + 1}`,
   estrelas: i < feitas ? 3 : 0,

@@ -44,7 +44,7 @@ async function acervoInteiro(libraryId: string, sinal: AbortSignal) {
 
 /** As paradas da trilha; no Construtor, só os jogos do ano (os do quadro abrem pelo mapa). */
 export function paradasDaBiblioteca(
-  itens: ActivityCataloguePage['items'],
+  itens: readonly FaiscaParada['item'][],
 ): readonly FaiscaParada[] {
   const daTrilha = faiscaTrilhaDaBiblioteca(itens)
   if (daTrilha) return daTrilha
