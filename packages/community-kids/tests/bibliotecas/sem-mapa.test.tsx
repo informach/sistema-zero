@@ -2,6 +2,7 @@ import { afterAll, afterEach, describe, expect, test } from 'bun:test'
 import type { AgeBand } from '@sistemazero/core/age-bands'
 import { cleanup, fireEvent, render, renderHook, screen, waitFor } from '@testing-library/react'
 import { LibraryActivities } from '../../src/app/(app)/bibliotecas/[libraryId]/library-activities'
+import { useEdicaoDoMapa } from '../../src/components/kids/bibliotecas/edicao-do-mapa'
 import { useEstrelas } from '../../src/components/kids/bibliotecas/estrelas'
 import {
   fraseDaNovidade,
@@ -240,4 +241,24 @@ test('a adaptação ao celular não repete o progresso da mesma edição, mas um
   unmount()
   renderHook(() => useEstrelas(LIB, itens))
   await waitFor(() => expect(leituras).toBe(3))
+})
+
+test('o quadro de Computação conserva a mesma edição só com variantes, estado e ordem iguais', () => {
+  const itens = [1, 2].map((n) => ({
+    ...atividade(n, 'Jogo'),
+    variants: [{ id: id(10 + n) }],
+    done: false,
+  }))
+  const { result, rerender } = renderHook((lista: typeof itens) => useEdicaoDoMapa(lista), {
+    initialProps: itens,
+  })
+  const original = result.current
+  rerender(structuredClone(itens))
+  expect(result.current).toBe(original)
+  rerender(itens.map((i) => ({ ...i, done: true })))
+  expect(result.current).not.toBe(original)
+  rerender(itens.map((i) => ({ ...i, variants: [{ id: id(30) }] })))
+  expect(result.current).not.toBe(original)
+  rerender([...itens].reverse())
+  expect(result.current).not.toBe(original)
 })

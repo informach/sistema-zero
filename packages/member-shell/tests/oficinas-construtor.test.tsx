@@ -102,3 +102,18 @@ test('Simulados · cada questão da versão selecionada é resolvida na tela', (
   expect(olitef.questions).toHaveLength(15)
   conferir(olitef.questions, 'OLITEF')
 })
+
+test('entrar na aula não carrega os jogos das quatro coleções de oficinas', async () => {
+  const result = await Bun.build({
+    entrypoints: [resolve(import.meta.dir, '../src/components/oficinas-construtor/index.tsx')],
+    target: 'browser',
+    splitting: true,
+    minify: true,
+    external: ['react', 'react/jsx-runtime', 'lucide-react'],
+  })
+  expect(result.success).toBe(true)
+  const entry = result.outputs.find((output) => output.kind === 'entry-point')
+  expect(entry).toBeDefined()
+  // Só o seletor e o botão. As oficinas completas têm mais de 30 KB.
+  expect(entry!.size).toBeLessThan(8 * 1024)
+})

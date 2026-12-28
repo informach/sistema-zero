@@ -13,7 +13,7 @@ import {
   X,
 } from 'lucide-react'
 import { useEffect, useRef, useState } from 'react'
-import { Placar } from '../../../oficinas-construtor/financas'
+import { Placar } from '../../../oficinas-construtor/placar'
 import { ZappyOuvirButton } from '../../../zappy-ouvir-button'
 import { CalculadoraDoRealizador } from '../../explorador-simulado/calculadora-realizador'
 import { useFaiscaDrag } from '../faisca-game-kit'
