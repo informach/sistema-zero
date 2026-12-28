@@ -22,6 +22,16 @@ nada aparece nem é lido. As rotas são os atalhos de `api/multiplayer/responsav
   sessão, Multiplayer aberto e `KIDS_COMMUNITY_URL`, porque o convite leva à página do convite do
   Kids). Rotas novas: `salas/:id/participantes` e `salas/:id/ambiente-python`. Testes:
   `tests/multiplayer-jogo-publicado.test.ts`.
+- O adulto na sala de OUTRA pessoa (MP-45/MP-46, 28/12/2026): `/sala#<código>` (convite; fora do
+  `(app)`, pública como o `/bilhete`: sem login, "Entrar com a minha conta" leva a
+  `/login?next=%2Fsala`, que está na lista de `safeLoginNext`, e o código fica na aba) e
+  `/sala/<id>?g=<geração>` (a sala). Só a própria conta adulta (`learningDeliveryActor`); perfil,
+  suporte e conta suspensa ouvem o motivo. Telas em `components/familia/multiplayer/sala-de-outra-pessoa.tsx`
+  (lógica comum em `member-shell/lib/sala-de-jogo.ts` e `lib/convite-da-sala.ts`). Rotas novas:
+  `pedidos/:id/cancelar`, `salas/:id/lugares` e `salas/:id/como-acabou`. O "Jogar junto" do
+  `/jogar/<id>` aparece também no jogo de outro autor (`adultMayOpenPublicationRoom` com `autor`). A
+  chave da criança virou "Abrir salas de jogo" (os jogos que criou e os do Mural). Testes:
+  `tests/multiplayer-sala-de-outra-pessoa.test.tsx`.
 
 ## Os modelos do Molda e as ideias do Pensa na aba Criações (19/12/2026)
 

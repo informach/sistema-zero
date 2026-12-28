@@ -171,7 +171,7 @@ function acoesDe(c: SimConfig, s: Machine) {
     digitar: (frase) => {
       if (!tem('Digitação') || !c.typing) return FORA
       const { level, round } = c.typing
-      if (frase !== treinos[c.band][level - 1]?.lines[round - 1]) return FORA
+      if (frase !== (c.typing.phrase ?? treinos[c.band][level - 1]?.lines[round - 1])) return FORA
       v.digitou = 'sim'
       return ''
     },

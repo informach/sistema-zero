@@ -178,12 +178,34 @@ describe('origem "publicação" (MP-27): recusas antes de qualquer regra', () =>
     expect(() => build('https://runtime.test', false)).not.toThrow()
   })
 
-  test('autor diferente de quem pede recusa, sem ler a fonte', async () => {
+  test('MP-45: outra pessoa abre a sala do jogo visível de outro autor; o vínculo é do autor', async () => {
+    const authorId = randomUUID()
+    const authorAccount = randomUUID()
     const s = setup({
-      author: (actor) =>
-        Response.json({ visible: true, authorId: randomUUID(), accountId: actor.accountId }),
+      author: () => Response.json({ visible: true, authorId, accountId: authorAccount }),
     })
-    expect(await s.resolve()).toEqual(unresolved)
+    const result = await s.resolve()
+    if (!result.ok) throw new Error(`recusado: ${result.reason}`)
+    expect(result.room.origin).toEqual({
+      kind: 'publication',
+      binding: {
+        publicationId: s.request.publicationId,
+        revision: s.revision,
+        accountId: authorAccount,
+        profileId: authorId,
+        audience: 'kids',
+        ownershipVersion: 1,
+        space: { kind: 'public', id: null },
+      },
+    })
+    expect(s.hits.source).toBe(1)
+  })
+
+  test('MP-45: o jogo de outro autor escondido do Mural não abre, sem ler a fonte', async () => {
+    const s = setup({
+      author: () => Response.json({ visible: false, authorId: null, accountId: null }),
+    })
+    expect(await s.resolve()).toEqual({ ok: false, reason: 'PUBLICATION_HIDDEN' })
     expect(s.hits.source).toBe(0)
   })
 

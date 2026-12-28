@@ -1,0 +1,28 @@
+{
+  "versao": 1,
+  "publico": "kids",
+  "faixa": "construtor",
+  "area": "digitacao",
+  "nome": "Digitação",
+  "objetivo": "Escreva os nomes das plantas e os lugares da horta. Use maiúsculas e sinais para perguntar e avisar. Confira acentos e quantidades nas etiquetas da feira. Convide a turma e informe a hora e a quantidade da colheita.",
+  "metas": [
+    "Usar o polegar para criar um espaço entre palavras.",
+    "Distinguir a interrogação da exclamação ao digitar.",
+    "Registrar horário e quantidade com pontuação.",
+    "Montar um anúncio com convite, horário e quantidade."
+  ],
+  "cursos": [
+    {
+      "slug": "digitacao-construtor",
+      "titulo": "Digitação · Construtor",
+      "bncc": ["EF15LP08"],
+      "competencias": ["persistir-diante-do-erro", "rever-uma-decisao"]
+    }
+  ],
+  "bibliotecas": [
+    "digitacao-construtor-basico",
+    "digitacao-construtor-intermediario",
+    "digitacao-construtor-avancado",
+    "digitacao-construtor-desafio-final"
+  ]
+}

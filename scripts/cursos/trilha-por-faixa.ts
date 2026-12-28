@@ -1,6 +1,6 @@
 /**
  * Trilha por faixa sem navegador: as marcações de cada curso (painel "Faixa e marcações") e a
- * trilha da área × faixa com os cursos na ordem (Admin › Faixas e trilhas), a partir do arquivo da
+ * trilha da área × faixa com as etapas na ordem (Admin › Faixas e trilhas), a partir do arquivo da
  * trilha no repositório. Passo a passo: docs/operations/cursos-passo-a-passo.md ("Trilha por faixa").
  *
  *   bun scripts/cursos/trilha-por-faixa.ts <passo> --trilha <arquivo> --ambiente staging --ator <uuid>
@@ -72,6 +72,7 @@ function membros<T>(pedido: Record<string, unknown>): Promise<T> {
 }
 
 interface Leitura {
+  bibliotecas: { slug: string; id: string; state: string }[]
   cursos: CursoNoAmbiente[]
   trilhas: (TrilhaNoAmbiente & {
     items: (TrilhaNoAmbiente['items'][number] & { title: string; state: string })[]
@@ -81,6 +82,7 @@ interface Leitura {
 async function ler(): Promise<Leitura> {
   return membros<Leitura>({
     acao: 'ler',
+    bibliotecas: trilha.bibliotecas,
     slugs: trilha.cursos.map((curso) => curso.slug),
     area: trilha.area,
     faixa: trilha.faixa,
@@ -91,6 +93,7 @@ async function ler(): Promise<Leitura> {
 function planejarTrilha(leitura: Leitura) {
   const atual = escolherTrilha(trilha, leitura.trilhas, op['id-da-trilha'])
   const plano = planoDaTrilha(trilha, leitura.cursos, atual, {
+    bibliotecas: leitura.bibliotecas,
     trilhaPublicada: op['trilha-publicada'],
   })
   return { atual, plano }
@@ -129,6 +132,7 @@ async function inspecionar() {
             ? { slug, status: curso.status, ...curso.marcacoes }
             : { slug, falta: 'curso não importado' }
         }),
+        bibliotecas: leitura.bibliotecas,
         trilhasEmUso: leitura.trilhas.map((t) => ({
           id: t.id,
           nome: t.name,
@@ -146,8 +150,8 @@ async function inspecionar() {
               : plano.acao === 'mudar'
                 ? {
                     acao: plano.publicada
-                      ? 'pôr os cursos na ordem na trilha PUBLICADA (vai ao ar na hora)'
-                      : 'pôr os cursos na ordem',
+                      ? 'pôr as etapas na ordem na trilha PUBLICADA (vai ao ar na hora)'
+                      : 'pôr as etapas na ordem',
                     id: plano.id,
                   }
                 : { acao: 'nada', id: plano.id },
@@ -172,14 +176,16 @@ async function marcar() {
 async function porNaTrilha() {
   const { atual, plano } = planejarTrilha(await ler())
   if (plano.acao === 'nada') {
-    console.log(`A trilha ${plano.id} já tem os cursos na ordem.`)
+    console.log(`A trilha ${plano.id} já tem as etapas na ordem.`)
     return
   }
   if (plano.acao === 'mudar' && plano.publicada && atual)
     console.warn(`Atenção: ${avisoDaTrilhaPublicada(atual, plano.corpo.items)}`)
   const gravada = await membros<unknown>({ acao: 'trilha', plano })
   console.log(JSON.stringify({ acao: plano.acao, trilha: gravada }, null, 2))
-  console.log('Publique a trilha no Admin (Faixas e trilhas) depois de publicar os cursos.')
+  console.log(
+    'Publique a trilha no Admin (Faixas e trilhas) depois de publicar os cursos e as bibliotecas.',
+  )
 }
 
 if (passo === 'inspecionar') await inspecionar()

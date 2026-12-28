@@ -1,0 +1,227 @@
+{
+  "version": 5,
+  "courseSlug": "digitacao-arquiteto",
+  "lessonSlug": "digitacao-arquiteto-aula-9",
+  "title": "Texto na tela",
+  "blocks": [
+    {
+      "key": "orientacao",
+      "content": {
+        "kind": "dialogue",
+        "pose": "speaking",
+        "text": "Abra parênteses e aspas. Depois do texto, feche primeiro as aspas e depois os parênteses. Comece com “print(4)”. Use Dicas para ver a próxima tecla. Se errar, tente de novo."
+      }
+    },
+    {
+      "key": "faca-voce",
+      "content": {
+        "kind": "interactive",
+        "title": "Faça você",
+        "instructions": "Abra Digitação, copie o modelo e toque em Voltar à atividade. Depois, confira.",
+        "hints": [],
+        "required": true,
+        "activity": {
+          "type": "faisca-game",
+          "momentos": [
+            {
+              "key": "rodada-1",
+              "title": "Para começar",
+              "rever": "Abra parênteses e aspas. Depois do texto, feche primeiro as aspas e depois os parênteses.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Abra Digitação, copie o modelo e toque em Voltar à atividade. Depois, confira.",
+                "hints": [
+                  "Abra parênteses e aspas. Depois do texto, feche primeiro as aspas e depois os parênteses."
+                ],
+                "config": {
+                  "mechanic": "simulador",
+                  "version": 1,
+                  "id": "dg-aq-a-9-1",
+                  "band": "arquiteto",
+                  "title": "Texto na tela",
+                  "goal": "Abra Digitação, copie o modelo e toque em Voltar à atividade. Depois, confira.",
+                  "help": "Abra parênteses e aspas. Depois do texto, feche primeiro as aspas e depois os parênteses.",
+                  "apps": ["Digitação"],
+                  "model": "desktop",
+                  "data": [],
+                  "labels": [],
+                  "files": [],
+                  "pages": [],
+                  "fields": [],
+                  "steps": [
+                    {
+                      "title": "Copie o modelo",
+                      "app": "Digitação",
+                      "say": "Abra Digitação, copie o modelo e toque em Voltar à atividade. Depois, confira.",
+                      "tip": "Abra parênteses e aspas. Depois do texto, feche primeiro as aspas e depois os parênteses.",
+                      "done": [
+                        {
+                          "key": "digitou"
+                        }
+                      ]
+                    }
+                  ],
+                  "typing": {
+                    "level": 3,
+                    "round": 1,
+                    "phrase": "print(4)"
+                  }
+                },
+                "solution": {
+                  "mechanic": "simulador",
+                  "id": "dg-aq-a-9-1",
+                  "rules": [
+                    {
+                      "key": "digitou",
+                      "accept": ["sim"],
+                      "hint": "Complete a sequência e volte à atividade."
+                    }
+                  ],
+                  "example": [["digitar", "print(4)"]],
+                  "explanation": "Você digitou “print(4)” na ordem certa."
+                }
+              }
+            },
+            {
+              "key": "rodada-2",
+              "title": "Outra sequência",
+              "rever": "Abra parênteses e aspas. Depois do texto, feche primeiro as aspas e depois os parênteses.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Abra Digitação, copie o modelo e toque em Voltar à atividade. Depois, confira.",
+                "hints": [
+                  "Abra parênteses e aspas. Depois do texto, feche primeiro as aspas e depois os parênteses."
+                ],
+                "config": {
+                  "mechanic": "simulador",
+                  "version": 1,
+                  "id": "dg-aq-a-9-2",
+                  "band": "arquiteto",
+                  "title": "Texto na tela",
+                  "goal": "Abra Digitação, copie o modelo e toque em Voltar à atividade. Depois, confira.",
+                  "help": "Abra parênteses e aspas. Depois do texto, feche primeiro as aspas e depois os parênteses.",
+                  "apps": ["Digitação"],
+                  "model": "desktop",
+                  "data": [],
+                  "labels": [],
+                  "files": [],
+                  "pages": [],
+                  "fields": [],
+                  "steps": [
+                    {
+                      "title": "Copie o modelo",
+                      "app": "Digitação",
+                      "say": "Abra Digitação, copie o modelo e toque em Voltar à atividade. Depois, confira.",
+                      "tip": "Abra parênteses e aspas. Depois do texto, feche primeiro as aspas e depois os parênteses.",
+                      "done": [
+                        {
+                          "key": "digitou"
+                        }
+                      ]
+                    }
+                  ],
+                  "typing": {
+                    "level": 3,
+                    "round": 2,
+                    "phrase": "print(\"Base\")"
+                  }
+                },
+                "solution": {
+                  "mechanic": "simulador",
+                  "id": "dg-aq-a-9-2",
+                  "rules": [
+                    {
+                      "key": "digitou",
+                      "accept": ["sim"],
+                      "hint": "Complete a sequência e volte à atividade."
+                    }
+                  ],
+                  "example": [["digitar", "print(\"Base\")"]],
+                  "explanation": "Você digitou “print(\"Base\")” na ordem certa."
+                }
+              }
+            },
+            {
+              "key": "rodada-3",
+              "title": "Última rodada",
+              "rever": "Abra parênteses e aspas. Depois do texto, feche primeiro as aspas e depois os parênteses.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Abra Digitação, copie o modelo e toque em Voltar à atividade. Depois, confira.",
+                "hints": [
+                  "Abra parênteses e aspas. Depois do texto, feche primeiro as aspas e depois os parênteses."
+                ],
+                "config": {
+                  "mechanic": "simulador",
+                  "version": 1,
+                  "id": "dg-aq-a-9-3",
+                  "band": "arquiteto",
+                  "title": "Texto na tela",
+                  "goal": "Abra Digitação, copie o modelo e toque em Voltar à atividade. Depois, confira.",
+                  "help": "Abra parênteses e aspas. Depois do texto, feche primeiro as aspas e depois os parênteses.",
+                  "apps": ["Digitação"],
+                  "model": "desktop",
+                  "data": [],
+                  "labels": [],
+                  "files": [],
+                  "pages": [],
+                  "fields": [],
+                  "steps": [
+                    {
+                      "title": "Copie o modelo",
+                      "app": "Digitação",
+                      "say": "Abra Digitação, copie o modelo e toque em Voltar à atividade. Depois, confira.",
+                      "tip": "Abra parênteses e aspas. Depois do texto, feche primeiro as aspas e depois os parênteses.",
+                      "done": [
+                        {
+                          "key": "digitou"
+                        }
+                      ]
+                    }
+                  ],
+                  "typing": {
+                    "level": 3,
+                    "round": 3,
+                    "phrase": "print(\"Área: 40\")"
+                  }
+                },
+                "solution": {
+                  "mechanic": "simulador",
+                  "id": "dg-aq-a-9-3",
+                  "rules": [
+                    {
+                      "key": "digitou",
+                      "accept": ["sim"],
+                      "hint": "Complete a sequência e volte à atividade."
+                    }
+                  ],
+                  "example": [["digitar", "print(\"Área: 40\")"]],
+                  "explanation": "Você digitou “print(\"Área: 40\")” na ordem certa."
+                }
+              }
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "sections": [
+    {
+      "key": "faca-voce",
+      "title": "Faça você",
+      "objective": "Fechar aspas e parênteses na ordem correta.",
+      "intent": "application",
+      "blockKeys": ["orientacao", "faca-voce"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["faca-voce"]
+      }
+    }
+  ]
+}

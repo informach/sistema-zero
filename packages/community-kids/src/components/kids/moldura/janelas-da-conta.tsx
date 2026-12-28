@@ -58,6 +58,7 @@ export function JanelaDaConta({
 }) {
   return (
     <Janela
+      className="kz-janela--conta"
       titulo={nome}
       simbolo={rosto}
       aEsquerda
@@ -86,9 +87,11 @@ export function JanelaDaConta({
         <Linha como="button" onClick={onSair} icone={DoorOpen} cor="cinza" nome="Sair" />
       </Lista>
       {onAdultos ? (
-        <Botao papel="adulto" cheio onClick={onAdultos}>
-          Só para adultos
-        </Botao>
+        <div className="kz-conta__adultos">
+          <Botao papel="adulto" cheio onClick={onAdultos}>
+            Só para adultos
+          </Botao>
+        </div>
       ) : null}
     </Janela>
   )

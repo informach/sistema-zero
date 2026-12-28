@@ -13,7 +13,8 @@ export const metadata: Metadata = {
 export default async function AdultPlayPage({ params }: { params: Promise<{ id: string }> }) {
   const { id } = await params
   if (!/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(id)) notFound()
-  // MP-45: o adulto AUTOR do jogo vê "Jogar junto", que leva à sala do jogo publicado.
+  // MP-45: o adulto (o autor ou, desde 28/12/2026, quem joga o jogo de outro autor do Mural) vê
+  // "Jogar junto", que leva à sala do jogo publicado. Quem decide se a sala abre é o servidor.
   const session = await getSession().catch(() => null)
   const sala = await adultMayOpenPublicationRoom(session, id.toLowerCase())
   // `data-sz-public-player`: a tela cheia do jogo volta à base de 16 px (`globals.css`), porque o

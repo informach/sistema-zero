@@ -594,6 +594,26 @@ describe('digitação no computador', () => {
       }
     }
   })
+  test('um alvo do curso respeita o teclado da faixa e substitui a frase livre', () => {
+    const apps = ['Digitação']
+    const typing = { level: 1, round: 1, phrase: 'Ação!' }
+    const c = config({ apps, typing })
+    expect(simLogica.configIssue?.(c)).toBeNull()
+    expect(reproduzir(c, [['digitar', 'fui ver a horta']])).toBeNull()
+    expect(reproduzir(c, [['digitar', 'Ação!']])?.values.digitou).toBe('sim')
+    for (const phrase of ['', ' a', 'a ', 'a  b', 'a\nb', '😃', 'a'.repeat(21)])
+      expect(simConfig.safeParse({ ...base, apps, typing: { ...typing, phrase } }).success).toBe(
+        false,
+      )
+    for (const [band, phrase] of [
+      ['faisca', 'b'],
+      ['faisca', 'a2'],
+      ['explorador', 'Lua'],
+    ])
+      expect(
+        simLogica.configIssue?.(config({ band, apps, typing: { ...typing, phrase } }))?.[0],
+      ).toEqual(['typing', 'phrase'])
+  })
   test('o treino livre não resolve outra atividade ou aceita uma rodada inexistente', () => {
     const typing = { level: 1, round: 1 }
     const apps = ['Digitação']

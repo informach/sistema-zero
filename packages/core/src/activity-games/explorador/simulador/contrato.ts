@@ -364,6 +364,13 @@ const schema = z.strictObject({
     .strictObject({
       level: z.number().int().min(1).max(4),
       round: z.number().int().min(1).max(3),
+      /** Alvo da atividade. Sem ele, a rodada usa o treino livre da faixa. */
+      phrase: z
+        .string()
+        .min(1)
+        .max(20)
+        .regex(/^(?! |.* {2}|.* $)[a-záéíóúàãõâêôç0-9 .,;:!?$%()=+*<>/"'@]+$/i)
+        .optional(),
     })
     .optional(),
   /** As palavras prontas da busca. Na Faísca, com a figura no lugar da palavra. */

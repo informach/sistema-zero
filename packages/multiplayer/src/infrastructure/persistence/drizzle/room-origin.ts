@@ -146,3 +146,25 @@ export function roomSchoolOf(row: {
     ? { institutionId: row.schoolInstitutionId, classId: row.schoolClassId }
     : null
 }
+
+/**
+ * MP-45: quem abriu a sala do jogo de outro autor (`null`: o próprio autor abriu). O público é o
+ * da sala (o da publicação, que é o de quem abriu: a fonte confere).
+ */
+export function roomOpenerOf(row: {
+  openerAccountId: string | null
+  openerProfileId: string | null
+  audience: 'kids' | 'adult'
+}): { accountId: string; profileId: string; audience: 'kids' | 'adult' } | null {
+  return row.openerAccountId && row.openerProfileId
+    ? { accountId: row.openerAccountId, profileId: row.openerProfileId, audience: row.audience }
+    : null
+}
+
+/** A conta da família da sala: a de quem abriu o jogo de outro autor, ou a do autor. */
+export function roomFamilyAccountOf(row: {
+  openerAccountId: string | null
+  authorAccountId: string
+}): string {
+  return (row.openerAccountId ?? row.authorAccountId).toLowerCase()
+}

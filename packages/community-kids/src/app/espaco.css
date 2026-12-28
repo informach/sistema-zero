@@ -48,9 +48,12 @@
     gap: calc(var(--fx-vao) * 0.55);
     padding: calc(var(--fx-vao) * 1.1);
   }
-  .kz-eu__nome > .kz-titulo {
-    align-self: flex-start;
-    max-width: 100%;
+  .kz-eu__apelido > .kz-titulo {
+    min-width: 0;
+  }
+  /* Reserva o espaço de Ouvir enquanto a voz do aparelho inicia. */
+  .kz-eu.kz-carta--cor .kz-eu__apelido {
+    min-height: var(--fx-ouvir);
   }
   .kz-eu .kz-titulo {
     margin: 0;
@@ -90,16 +93,6 @@
     color: var(--kz-branco);
   }
   @media (width < 40rem) {
-    .kz-cabecalho:has(+ .kz-eu) > .kz-linha {
-      row-gap: 0;
-    }
-    :is([data-band="explorador"], [data-band="construtor"], [data-band="inventor"])
-      .kz-eu__nome
-      > .kz-titulo {
-      display: flex;
-      align-items: center;
-      min-height: var(--fx-ouvir);
-    }
     .kz-eu__nome > .kz-acoes:last-child,
     .kz-eu__nome > .kz-acoes:last-child > .kz-botao {
       width: 100%;

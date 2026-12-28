@@ -5,6 +5,7 @@ import {
   FlaskConical,
   Gamepad2,
   HeartHandshake,
+  Keyboard,
   Laptop,
   type LucideIcon,
   Palette,
@@ -79,6 +80,7 @@ export function hrefDaTrilha(track: LearnerTrackView): string {
 const AREA: Readonly<Record<string, { icone: LucideIcon; cor: CorDeFuncao }>> = {
   'criacao-de-jogos': { icone: Gamepad2, cor: 'azul' },
   computacao: { icone: Laptop, cor: 'roxo' },
+  digitacao: { icone: Keyboard, cor: 'teal' },
   matematica: { icone: Calculator, cor: 'azul' },
   'educacao-financeira': { icone: PiggyBank, cor: 'verde' },
   'lingua-portuguesa': { icone: SpellCheck, cor: 'rosa' },

@@ -28,6 +28,9 @@ describe('MP-63: motivos de encerramento da sala', () => {
     expect(roomOutcomeOf('guardian-closed', family)).toBe('your-guardian')
     expect(roomOutcomeOf('guardian-closed', outsider)).toBe('closed')
     expect(roomOutcomeOf('account-purged', family)).toBe('closed')
+    // MP-45: o jogo saiu do Mural; a tela diz o motivo para todo mundo da sala.
+    expect(roomOutcomeOf('publication-withdrawn', family)).toBe('withdrawn')
+    expect(roomOutcomeOf('publication-withdrawn', outsider)).toBe('withdrawn')
     for (const reason of [
       'kernel-failed',
       'durability-lost',

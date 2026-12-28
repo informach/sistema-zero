@@ -312,3 +312,41 @@ describe('--ator: a pessoa da equipe que roda', () => {
       expect(() => atorDaEquipe(ficticio)).toThrow('fictício')
   })
 })
+
+test('bibliotecas seguem os cursos na ordem do arquivo, sem perder unidades ou duplicar itens', () => {
+  const trilha = lerTrilha({ ...arquivo(), bibliotecas: ['treino', 'final'] })
+  const bibliotecas = [
+    { id: id(4), slug: 'final', state: 'published' },
+    { id: id(3), slug: 'treino', state: 'published' },
+  ]
+  expect(() => planoDaTrilha(trilha, marcados(), null)).toThrow('treino')
+  expect(() =>
+    planoDaTrilha(trilha, marcados(), null, {
+      bibliotecas: [...bibliotecas, { ...bibliotecas[1]! }],
+    }),
+  ).toThrow('treino')
+  expect(() =>
+    planoDaTrilha(trilha, marcados(), null, {
+      bibliotecas: [...bibliotecas.slice(1), { ...bibliotecas[0]!, state: 'draft' }],
+    }),
+  ).toThrow('final')
+  const novo = planoDaTrilha(trilha, marcados(), null, { bibliotecas })
+  if (novo.acao !== 'criar') throw Error('Faltou criar a trilha.')
+  expect(novo.corpo.items).toEqual(
+    [1, 2, 3, 4].map((n) => ({ kind: n > 2 ? 'library' : 'course', id: id(n), challenge: false })),
+  )
+  const items = novo.corpo.items.map((item, position) => ({ ...item, position, unitId: id(10) }))
+  const atual = trilhaNoAmbiente({ items })
+  expect(planoDaTrilha(trilha, marcados(), atual, { bibliotecas })).toEqual({
+    acao: 'nada',
+    id: atual.id,
+  })
+  const alterada = planoDaTrilha(
+    trilha,
+    marcados(),
+    { ...atual, items: items.slice(1) },
+    { bibliotecas },
+  )
+  if (alterada.acao !== 'mudar') throw Error('Faltou acrescentar o curso.')
+  expect(alterada.corpo.items[1]?.unit).toBe(id(10))
+})

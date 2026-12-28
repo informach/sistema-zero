@@ -32,6 +32,9 @@ const FAMILY_RETURNS: readonly string[] = [
   // Revisão do lote F: o bilhete da escola, aberto pelo QR antes de entrar. Só o caminho: o código
   // fica depois do `#` e nunca vai no endereço da volta.
   '/bilhete',
+  // MP-45/MP-46 (28/12/2026): o convite da sala de jogo de outra pessoa. Só o caminho: o código
+  // fica depois do `#`, guardado na aba, e nunca vai no endereço da volta.
+  '/sala',
 ]
 /**
  * Mesa da família, lote 6 (16/12/2026): os recados das crianças moram nos Recados. O e-mail antigo

@@ -116,4 +116,33 @@ describe('a sala de quem entra: sala cheia e o que o leitor de tela ouve', () =>
     expect(anuncio()).toBe('Você voltou para a partida.')
     expect(screen.queryByRole('alertdialog') === null).toBe(true)
   })
+
+  test('MP-45: o leitor de tela ouve quem entrou e quem saiu, nunca a própria pessoa', async () => {
+    const sala = montar()
+    // Os lugares da sala: o rótulo de cada um (o nome para a família, o apelido para quem é de fora).
+    const lugares = [
+      { slot: 1, label: 'Lia', host: true, you: false },
+      { slot: 2, label: null, host: false, you: true },
+      { slot: 3, label: 'Ana', host: false, you: false },
+    ]
+    const buscar = (async () => Response.json({ players: lugares })) as unknown as typeof fetch
+    render(
+      <SalaDeJogo roomId={ROOM} generation={1} buscar={buscar} criarJogador={sala.criarJogador} />,
+    )
+    const chegadas = () => document.querySelector('[data-sala-chegadas]')?.textContent ?? null
+    const room = { roomId: ROOM, generation: 1, code: 'SALA' }
+    const lobby = { ...info, status: 'lobby', players: [1, 2], ready: [] }
+    sala.mudar({ ...base, phase: 'lobby', room, info: lobby })
+    // A sala como a pessoa a encontrou: nada a anunciar.
+    expect(chegadas()).toBe('')
+    expect(document.querySelector('[data-sala-chegadas]')?.getAttribute('aria-live')).toBe('polite')
+    await screen.findAllByText('Lia')
+    sala.mudar({ ...base, phase: 'lobby', room, info: { ...lobby, players: [1, 2, 3] } })
+    expect(chegadas()).toBe('Ana entrou na sala.')
+    sala.mudar({ ...base, phase: 'lobby', room, info: { ...lobby, players: [2, 3] } })
+    expect(chegadas()).toBe('Lia saiu da sala.')
+    // Um lugar sem rótulo é anunciado pelo número.
+    sala.mudar({ ...base, phase: 'lobby', room, info: { ...lobby, players: [2, 3, 4] } })
+    expect(chegadas()).toBe('Jogador 4 entrou na sala.')
+  })
 })

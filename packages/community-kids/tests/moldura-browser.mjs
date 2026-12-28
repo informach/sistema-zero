@@ -98,6 +98,14 @@ await runKidsComponentBrowser(
       await foto('computador')
       await conta.click()
       await janela.waitFor()
+      if (faixa === 'faisca') {
+        const medidas = await janela.evaluate((el) => [
+          el.offsetWidth,
+          el.offsetHeight,
+          ...Array.from(el.querySelectorAll('.kz-item'), (item) => item.offsetHeight),
+        ])
+        assert.deepEqual(medidas, [880, 641, 88, 88, 88])
+      }
       await foto('conta')
       await janela.getByRole('button', { name: 'Sair', exact: true }).click()
       if (perguntaAntes.includes(faixa)) {
