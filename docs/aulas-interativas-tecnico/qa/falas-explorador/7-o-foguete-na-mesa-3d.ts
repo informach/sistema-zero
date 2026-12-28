@@ -81,7 +81,7 @@ export const oFogueteNaMesa3d: FalasDoCurso = {
           'A Debinha levanta o olhar e aponta para cima da caixa.',
           [[DEBINHA, 'apontar']],
           'resposta',
-          ['caixa'],
+          ['caixa', 'contorno-progressivo'],
         ),
         CALMA,
         movimento(

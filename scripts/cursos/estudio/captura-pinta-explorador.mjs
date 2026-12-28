@@ -1,9 +1,11 @@
 /** Pinta no player do Explorador. Use o ensaio de aula-cena-viva com rascunhos ativos.
  * Abre o diálogo de envio e mede os controles sem enviar nada. */
-import { createRequire } from 'node:module'
+
 import { writeFileSync } from 'node:fs'
+import { createRequire } from 'node:module'
 import { resolve } from 'node:path'
 import { desenhar } from './desenho-da-tela.mjs'
+
 const { chromium } = createRequire(resolve('packages/studio/package.json'))('@playwright/test')
 const b = await chromium.launch()
 const p = await b.newPage({ viewport: { width: 1366, height: 965 }, hasTouch: true })
