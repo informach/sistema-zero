@@ -9,10 +9,9 @@ export function prepararMapa(desenho: DesenhoDaEtapa, momento: 'janela' | 'abrir
   const { faixa, materia } = desenho
   if (materia === 'computacao') {
     const nivel = nivelDeComputacao(faixa, desenho.nivel)
-    if (nivel) {
-      void import('../computacao/mapa').catch(() => undefined)
-      if (momento === 'abrir') anteciparTela(nivel)
-    }
+    // O next/dynamic da página é a única entrada do mapa. Um import paralelo
+    // gera outra cópia do mesmo módulo no Turbopack, com outra URL.
+    if (nivel && momento === 'abrir') anteciparTela(nivel)
   } else if (faixa === 'explorador' && materia === 'financas')
     void import('./mapa-da-vila').catch(() => undefined)
   else if (faixa !== 'faisca' && faixa !== 'explorador') {

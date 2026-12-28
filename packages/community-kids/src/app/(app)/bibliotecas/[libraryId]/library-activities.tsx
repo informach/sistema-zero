@@ -179,7 +179,7 @@ export function LibraryActivities({
   useEffect(() => {
     if (pending && !catalog.loading) void catalog.more()
   }, [pending, catalog])
-  if (primeiraLeitura && desenho?.materia === 'computacao' && !catalog.page && !catalog.error)
+  if (desenho?.materia === 'computacao' && !catalog.page && !catalog.error)
     return <MapaComputacao espera />
   if (computacao && !catalog.page?.hasMore)
     return map(
