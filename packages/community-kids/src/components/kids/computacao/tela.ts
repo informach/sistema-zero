@@ -49,12 +49,11 @@ export const ROSTOS: Partial<Record<Nivel, readonly string[]>> = {
 async function recursos(signal: AbortSignal, nivel: Nivel) {
   const resource = (path: string) => lerRecurso(path, signal)
   const faixa = faixaDeComputacao(nivel)
-  const ilhasDoFaisca = !nivel.includes('-')
-  // Os níveis com atividades descritas no roteiro (`telas`).
-  const comRodadas = /^(inventor-|arquiteto-(?!basico)|visionario-intermediario|realizador-)/.test(
-    nivel,
-  )
-  const { pasta, pecas, arquivos } = arquivosDaTela(nivel)
+  // Pedir o módulo antes que os fetches ocupem a fila de recursos.
+  const documento = import('../bibliotecas/quadro/documento')
+  const caminhos = arquivosDaTela(nivel)
+  const { pasta, pecas, arquivos } = caminhos
+  const ilhasDoFaisca = Boolean(caminhos.ilhas)
   const text = async (caminho: string) => (await resource(caminho)).text()
   const url = (path: string) => lerComoDados(path, signal)
   const [
@@ -108,11 +107,11 @@ async function recursos(signal: AbortSignal, nivel: Nivel) {
     ),
     text(arquivos.roteiro),
     text(arquivos.icones),
-    resource('/computacao-comum/fala.js').then((r) => r.text()),
-    resource('/computacao-comum/tela.js').then((r) => r.text()),
-    resource('/computacao-comum/palco.css').then((r) => r.text()),
-    !comRodadas ? '' : resource('/computacao-comum/rodadas.js').then((r) => r.text()),
-    !ilhasDoFaisca ? '' : resource('/computacao-faisca/ilhas.js').then((r) => r.text()),
+    text(caminhos.fala),
+    text(caminhos.tela),
+    text(caminhos.palco),
+    caminhos.rodadas ? text(caminhos.rodadas) : '',
+    caminhos.ilhas ? text(caminhos.ilhas) : '',
     text(arquivos.jogos),
     nivel === 'arquiteto-intermediario'
       ? Promise.all([import('./estudio'), url(pasta + 'chamada.mp4')]).then(([m, video]) =>
@@ -125,9 +124,7 @@ async function recursos(signal: AbortSignal, nivel: Nivel) {
           m.prepararMissao(svg),
         )
       : undefined,
-    // A moldura inclui o CSS e o código do quadro. Ler em paralelo, sem atrasar
-    // o início da transferência das imagens e do roteiro.
-    import('../bibliotecas/quadro/documento'),
+    documento,
   ])
   // Somente textos do roteiro editorial e do próprio jogo podem ir à rota de voz.
   const falas = new Set([

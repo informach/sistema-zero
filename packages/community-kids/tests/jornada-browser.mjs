@@ -345,15 +345,28 @@ await runKidsComponentBrowser(
                       ),
                     [182, 182, 182],
                   )
-                  assert.deepEqual(
-                    await acoes.evaluateAll((itens) =>
-                      itens.map((i) => Math.round(i.getBoundingClientRect().x)),
-                    ),
-                    [381, 778],
-                  )
                 }
-                if (faixa === 'explorador')
-                  assert.equal(Math.round((await acoes.first().boundingBox()).x), 487)
+                if (faixa === 'faisca' || faixa === 'explorador') {
+                  // A métrica do texto muda até 2 px entre sistemas. Conferir o espaço
+                  // e o alinhamento da dupla diretamente, antes de arredondar as caixas.
+                  assert.equal(await acoes.count(), 2)
+                  const [a, b, linha] = await Promise.all([
+                    acoes.first().boundingBox(),
+                    acoes.last().boundingBox(),
+                    janela.locator('.kz-acoes').boundingBox(),
+                  ])
+                  const pequena = faixa === 'faisca'
+                  const vao = b.x - (a.x + a.width)
+                  assert.ok(Math.abs(vao - (pequena ? 18 : 15.6)) < 0.1, 'espaço entre ações')
+                  assert.ok(Math.abs(a.x - (pequena ? 381 : 487)) <= 2, 'início das ações')
+                  const fim = b.x + b.width
+                  if (pequena) {
+                    assert.ok(Math.abs(b.x - 778) <= 1, 'posição da segunda ação')
+                    assert.ok(Math.abs(a.x + fim - largura) < 1, 'ações centralizadas')
+                  } else {
+                    assert.ok(Math.abs(fim - linha.x - linha.width) < 1, 'ações à direita')
+                  }
+                }
                 if (faixa === 'construtor')
                   assert.equal(Math.round((await janela.locator('.kz-ouvir').boundingBox()).y), 288)
               }
@@ -361,17 +374,18 @@ await runKidsComponentBrowser(
             if (cena === 'antes') {
               if (faixa === 'faisca' && largura === 1440 && altura === 900) {
                 await page.evaluate(() => document.fonts.ready)
-                for (const [acao, x, larguraEsperada] of [
-                  ['help', 914, 190],
-                  ['next', 1113, 247],
-                ]) {
-                  const caixa = await page.locator(`.sz-lesson-nav-${acao}`).boundingBox()
-                  assert.deepEqual(
-                    [Math.round(caixa.x), Math.round(caixa.width)],
-                    [x, larguraEsperada],
-                    acao,
-                  )
-                }
+                const [ajuda, avancar] = await Promise.all([
+                  page.locator('.sz-lesson-nav-help').boundingBox(),
+                  page.locator('.sz-lesson-nav-next').boundingBox(),
+                ])
+                // A largura do texto do avanço varia até 3 px com as métricas da
+                // fonte. A margem direita e o vão entre os botões permanecem fixos.
+                assert.equal(Math.round(ajuda.width), 190)
+                assert.ok(Math.abs(Math.round(avancar.width) - 247) <= 3, 'largura do avanço')
+                assert.equal(Math.round(avancar.x - ajuda.x - ajuda.width), 9)
+                assert.equal(Math.round(avancar.x + avancar.width), largura - 80)
+                assert.equal(ajuda.y, avancar.y)
+
                 const play = await page.locator('.kz-aula-reproduzir__icone').boundingBox()
                 assert.equal(Math.round(play.y), 286, 'posição da capa no cartão da Faísca')
               }

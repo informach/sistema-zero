@@ -30,8 +30,17 @@ export function arquivosDaTela(nivel: Nivel) {
   const pasta = pastas[nivel]
 
   const comum = nivel.startsWith('realizador-') ? '/computacao-realizador/' : pasta
+  // Os níveis com atividades descritas no roteiro (telas).
+  const comRodadas = /^(inventor-|arquiteto-(?!basico)|visionario-intermediario|realizador-)/.test(
+    nivel,
+  )
   return {
     pasta,
+    fala: '/computacao-comum/fala.js',
+    tela: '/computacao-comum/tela.js',
+    palco: '/computacao-comum/palco.css',
+    rodadas: comRodadas ? '/computacao-comum/rodadas.js' : null,
+    ilhas: !nivel.includes('-') ? '/computacao-faisca/ilhas.js' : null,
     pecas: nivel.startsWith('explorador-')
       ? pastas['explorador-basico'] + 'pecas.css'
       : nivel.startsWith('construtor-')
@@ -46,4 +55,13 @@ export function arquivosDaTela(nivel: Nivel) {
       jogos: comum + (!nivel.includes('-') ? 'jogos.js?v=ilhas-fala' : 'jogos.js?v=fala'),
     },
   }
+}
+
+/** Mesmo conjunto de textos que a tela lê por fetch. Não inclui vídeo nem dados do aluno. */
+export function antecipacoesDaTela(nivel: Nivel): string[] {
+  const { arquivos, pecas, fala, tela, palco, rodadas, ilhas } = arquivosDaTela(nivel)
+  const mar = ilhas ? `/mapas/computacao-faisca-${nivel}.svg` : null
+  return [mar, ...Object.values(arquivos), pecas, fala, tela, palco, rodadas, ilhas].filter(
+    (url): url is string => url !== null,
+  )
 }

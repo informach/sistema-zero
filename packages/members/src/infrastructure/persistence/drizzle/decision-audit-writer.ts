@@ -18,7 +18,21 @@ const WINDOW_MS = 2
 // Na abertura de uma biblioteca, a leitura e o início são independentes. As
 // conferências podem terminar alguns milissegundos à parte. Esperar só a partir
 // da primeira, sem prolongar com novas chegadas nem bloquear o lote seguinte.
-const LIBRARY_WINDOW_MS = 12
+const LIBRARY_WINDOW_MS = 20
+
+/** No mapa, não gastar o restante da janela depois que as duas decisões chegaram.
+ * Nas listagens as leituras são de bibliotecas distintas e podem completar o lote. */
+function mapPair(rows: Row[]) {
+  if (rows.length !== 2) return false
+  const [a, b] = rows
+  return (
+    a?.resource.kind === 'activity_library' &&
+    b?.resource.kind === 'activity_library' &&
+    a.resource.libraryId === b.resource.libraryId &&
+    a.resource.catalogAudience === b.resource.catalogAudience &&
+    ((a.action === 'read' && b.action === 'start') || (a.action === 'start' && b.action === 'read'))
+  )
+}
 
 /**
  * Só agrupa a escrita de decisões já verificadas do mesmo ator e perfil. Uma linha e um id por
@@ -53,7 +67,7 @@ export class DecisionAuditWriter {
       this.pending.set(key, batch)
     }
     batch.rows.push(row)
-    if (batch.rows.length === LIMIT) this.flush(key)
+    if (batch.rows.length === LIMIT || mapPair(batch.rows)) this.flush(key)
     return batch.done.promise
   }
 

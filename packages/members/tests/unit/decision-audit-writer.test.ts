@@ -81,3 +81,49 @@ test('a leitura e o início da biblioteca com verificações defasadas usam um c
   await Promise.all([a, b])
   expect(writes).toEqual([[first.id, next.id]])
 })
+
+test('o par do mapa vai direto ao banco nos dois sentidos e os dois aguardam o commit', async () => {
+  for (const actions of [
+    ['start', 'read'],
+    ['read', 'start'],
+  ] as const) {
+    const writes: string[][] = []
+    const commit = Promise.withResolvers<void>()
+    const writer = new DecisionAuditWriter(async (rows) => {
+      writes.push(rows.map((r) => r.id))
+      await commit.promise
+    })
+    const resource = {
+      kind: 'activity_library',
+      libraryId: randomUUID(),
+      catalogAudience: 'family',
+    } as const
+    const records = actions.map((action) => ({ ...row(), resource, action }))
+    let done = 0
+    const waiting = Promise.all(records.map((r) => writer.append(r).then(() => done++)))
+    expect(writes).toEqual([records.map((r) => r.id)])
+    await Promise.resolve()
+    expect(done).toBe(0)
+    commit.resolve()
+    await waiting
+    expect(done).toBe(2)
+  }
+})
+
+test('a conferência de outra biblioteca não fecha o par e não perde uma linha da listagem', async () => {
+  const writes: string[][] = []
+  const writer = new DecisionAuditWriter(async (rows) => {
+    writes.push(rows.map((r) => r.id))
+  })
+  const records = Array.from({ length: 4 }, (_, i) => ({
+    ...row(),
+    resource: {
+      kind: 'activity_library' as const,
+      libraryId: randomUUID(),
+      catalogAudience: 'family' as const,
+    },
+    action: i === 1 ? ('start' as const) : ('read' as const),
+  }))
+  await Promise.all(records.map((r) => writer.append(r)))
+  expect(writes).toEqual([records.map((r) => r.id)])
+})
