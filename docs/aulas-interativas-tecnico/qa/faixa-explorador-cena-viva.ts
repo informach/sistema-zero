@@ -1669,11 +1669,14 @@ export function etapasDoCurso(curso: CursoExplorador): Projeto[] {
   )
 }
 
-const ULTIMO_REVISTO: Record<string, string> = { ceb00001: 'ceb10001', ceb00007: 'ceb10007' }
+// Os exemplos publicados são imutáveis. Fixe a revisão por etapa para que
+// adicionar um passo ao fim do curso não troque a identidade do passo anterior.
+const REVISOES_POR_ETAPA: Record<string, Record<number, string>> = {
+  ceb00001: { 4: 'ceb10001' },
+  ceb00007: { 4: 'ceb20007', 5: 'ceb20007' },
+}
 const exemploId = (curso: CursoExplorador, etapa: number) => {
-  // O último exemplo destes dois cursos mudou. Os já publicados são imutáveis.
-  const base =
-    etapa === curso.passos.length ? (ULTIMO_REVISTO[curso.idBase] ?? curso.idBase) : curso.idBase
+  const base = REVISOES_POR_ETAPA[curso.idBase]?.[etapa] ?? curso.idBase
   return `${base}-0000-4000-8000-${String(etapa + 11).padStart(12, '0')}`
 }
 
