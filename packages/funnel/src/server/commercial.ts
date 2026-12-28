@@ -1,5 +1,6 @@
+import { sanitizeReferralCode } from '@sistemazero/core/referrals'
 import { assinarHref } from '../content/familia-portas'
-import { getFunnel } from '../funnels/registry'
+import { DEFAULT_FUNNEL, getFunnel, getFunnelByKey } from '../funnels/registry'
 import { getEnv } from '../lib/env'
 import { funnelLinkWithAttribution } from '../lib/lead-attribution'
 
@@ -20,10 +21,28 @@ export const commercialPaths = {
   vivi: '/familia/cursos/' + courses.vivi,
 } as const
 
+// O cookie identifica a indicação na compra. A URL também precisa funcionar se
+// a pessoa copiar a página do curso ou o checkout para outro dispositivo.
+export function commercialLink(path: string, url: URL) {
+  const link = funnelLinkWithAttribution(path, url)
+  const code = sanitizeReferralCode(url.searchParams.get('indicacao'))
+  if (!code) return link
+  const target = new URL(link, url)
+  if (
+    !Object.values(courses).some(
+      (slug) =>
+        target.pathname === '/familia/cursos/' + slug ||
+        target.pathname === '/kids/' + slug + '/checkout',
+    )
+  )
+    return link
+  target.searchParams.set('indicacao', code)
+  return target.pathname + target.search + target.hash
+}
 export function commercialLinks(url: URL, page: keyof typeof commercialPaths | 'links') {
   const communityUrl = getEnv().COMMUNITY_URL
   const porta = page === 'kids' ? 'kids' : 'pais'
-  const link = (path: string) => funnelLinkWithAttribution(path, url)
+  const link = (path: string) => commercialLink(path, url)
   return {
     index: link('/'),
     familia: link(commercialPaths.familia),
@@ -49,7 +68,7 @@ const aliases = new Map([
   ['/quiz', '/'],
   ['/resultado', '/'],
   ['/oferta', '/'],
-  ['/obrigado', '/pro/comunidade-dos-criadores/obrigado'],
+  ['/obrigado', '/entrar#compras'],
   ['/kids/privacidade', '/privacidade'],
   ['/pro/privacidade', '/privacidade'],
   ['/kids/termos', '/termos'],
@@ -101,4 +120,14 @@ export function commercialDestination(url: URL): string | null {
   if (variant === 'tempo-de-tela') return commercialPaths.helena
   if (variant === 'criar-junto') return '/familia#ferramentas'
   return commercialPaths.kids + (old?.[2] === 'comunidade-dos-criadores' ? '#idades' : '#como')
+}
+
+// Somente um pedido já iniciado na sessão identifica uma confirmação.
+// A tela de destino consulta o pagamento para distinguir pendente de aprovado.
+export function existingOrderDestination(
+  lead: { funnel: string | null; paymentId: string | null; paidAt: Date | null } | null,
+) {
+  if (!lead || (!lead.paymentId && !lead.paidAt)) return '/entrar#compras'
+  const funnel = lead.funnel ? getFunnelByKey(lead.funnel) : DEFAULT_FUNNEL
+  return funnel ? funnel.basePath + '/obrigado' : '/entrar#compras'
 }

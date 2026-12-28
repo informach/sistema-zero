@@ -23,6 +23,7 @@ import { prepareEditableStudioProject } from '../../../state/editableProjectVali
 import type {
   PreviewDocumentFactory,
   PreviewDocumentRequest,
+  PreviewFrameSource,
 } from '../../../state/previewDocumentFactory'
 import type { World3dCollisionMapExport } from '../../world-3d/runtimeContract'
 import type {
@@ -111,6 +112,8 @@ export interface LabSessionDeps {
     slot: PlayerSlot,
     document: string,
     execution: LocalMultiplayerExecution,
+    /** O jogo da partida do Pro: o nome do quadro e, do servidor, o endereço do artefato. */
+    source?: PreviewFrameSource,
   ) => Promise<void>
   /** Remove todos os quadros. A execução já foi revogada quando é chamada. */
   readonly unmount: () => void
@@ -459,7 +462,7 @@ export function createLabSession(deps: LabSessionDeps): LabSession {
           void fail(new LabProblem('screen', `Jogador ${slot}: ${reason}`))
       })
       signal.throwIfAborted()
-      await deps.mount(slot, result.document, result.execution)
+      await deps.mount(slot, result.document, result.execution, result.frame)
     }
   }
 

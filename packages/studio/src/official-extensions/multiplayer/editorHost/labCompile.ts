@@ -19,7 +19,13 @@ import {
   isWorldBudgetRefusal,
   MultiplayerPythonParserFailure,
 } from '../compiler'
-import { isLabPythonEngine, LabProblem, labEngineDescriptor, labSupport } from './labInputs'
+import {
+  isLabPythonEngine,
+  LabProblem,
+  type labEngineDescriptor,
+  labJavaScriptDescriptor,
+  labSupport,
+} from './labInputs'
 import { readMoldaSceneInWorker } from './labMoldaScene'
 import { labPythonDescriptor } from './labPython'
 import type { LabCompiled } from './labSession'
@@ -44,6 +50,7 @@ export async function compileForLab(
     readonly programmingLanguage?: string
     readonly runtime?: { readonly manifestSha256?: string }
     readonly installedExtensions?: readonly { readonly id: string; readonly version?: string }[]
+    readonly tree?: unknown
   }
   const support = labSupport(declared)
   if (!support.ok) throw new LabProblem(support.code)
@@ -57,7 +64,7 @@ export async function compileForLab(
       installed.version,
       declared.runtime?.manifestSha256 ?? '',
     )
-  } else descriptor = await labEngineDescriptor(support.engineId, installed.version)
+  } else descriptor = await labJavaScriptDescriptor(declared, support.engineId, installed.version)
   // O erro de sintaxe vira diagnóstico do compilador; aqui ele guarda o arquivo e a linha.
   let syntax: ServerPythonSyntaxError | null = null
   const watched: ServerPythonParser | undefined = pythonParser && {

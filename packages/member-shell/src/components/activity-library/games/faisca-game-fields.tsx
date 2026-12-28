@@ -16,7 +16,7 @@ import { DecisaoFields } from './decisao-stage'
 import { DesenhoGame } from './drawing-game'
 import { exploradorGame } from './explorador'
 import type { FaiscaRound } from './faisca-av-kit'
-import { FaiscaAlgarismos, type FaiscaGameMode } from './faisca-game-kit'
+import { type DizerNoBalao, FaiscaAlgarismos, type FaiscaGameMode } from './faisca-game-kit'
 import { CasasGame } from './houses-game'
 import { EspelhoGame } from './mirror-game'
 import { CofrinhoGame, MercadoGame, MochilaGame, PotesGame } from './money-games'
@@ -47,7 +47,7 @@ export function FaiscaGameFields({
   onChange: (state: ActivityFaiscaGameState) => void
   /** O botão que decide (Voar!, Conferir, Medir com dois blocos): guarda e confere já. */
   onDecide?: (state: ActivityFaiscaGameState) => void
-  onSay: (text: string) => void
+  onSay: DizerNoBalao
 }>) {
   const play = state.play
   /** Avançado: placa do Zappy, jeitos achados e “Achei todos” (fora da jogada). */

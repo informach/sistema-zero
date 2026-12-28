@@ -10,23 +10,28 @@ import { type JSX, useEffect, useMemo, useRef, useState } from 'react'
 import type { StudioMultiplayerOnline } from '../../../studio/multiplayer-online'
 import type { OnlineLabState } from '../editorHost/labOnline'
 import { IDLE_ONLINE_ROOM, OnlineRoomPanel } from '../editorHost/OnlineRoomPanel'
-import { createRoomHost, type RoomPythonRuntime } from './roomHost'
+import { createRoomHost, type RoomProGame, type RoomPythonRuntime } from './roomHost'
 
 export function PublicationRoomSection({
   online,
   publicationId,
   pythonRuntime,
+  proGame,
 }: {
   online: StudioMultiplayerOnline
   /** O id público da publicação no Mural (o mesmo do `/jogar/<id>`). */
   publicationId: string
   /** A rota do ambiente Python do jogo da sala (`…/salas/:id/ambiente-python`). */
   pythonRuntime?: RoomPythonRuntime
+  /** MP-50: a rota do jogo Pro da sala (`…/salas/:id/jogo-pro`). */
+  proGame?: RoomProGame
 }): JSX.Element {
   const [state, setState] = useState<OnlineLabState>(IDLE_ONLINE_ROOM)
   const screen = useRef<HTMLDivElement | null>(null)
   const runtime = useRef(pythonRuntime)
   runtime.current = pythonRuntime
+  const pro = useRef(proGame)
+  pro.current = proGame
   const session = useMemo(
     () =>
       createRoomHost({
@@ -38,6 +43,12 @@ export function PublicationRoomSection({
           const request = runtime.current
           if (!request) return Promise.reject(new Error('python-runtime'))
           return request(room, signal)
+        },
+        proGame: async (room, signal) => {
+          const request = pro.current
+          if (request) return request(room, signal)
+          const { ProMultiplayerRefusal } = await import('../../../modes/pro/multiplayerBuild')
+          throw new ProMultiplayerRefusal('pro-host')
         },
       }),
     [online, publicationId],

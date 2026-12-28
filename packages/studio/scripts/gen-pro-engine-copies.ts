@@ -72,6 +72,51 @@ function engines3DSource(multiplayer: string) {
   return `${JSON.stringify(inventory, null, 2)}\n`
 }
 
+/**
+ * MP-50: o carregador da partida que a projeção do Pro põe no caminho da cópia do motor
+ * (`modes/pro/multiplayerBuild.ts`), por motor e variante qualificada. O BFF e o studio-runtime o
+ * aceitam fora do orçamento do autor pelo sha256 (`STUDIO_PRO_PLATFORM_FILES` do Core). Acumula,
+ * como o inventário 3D: um compilador implantado antes do editor continua aceitando o de antes.
+ */
+const loadersOutput = join(repo, 'packages/core/src/studio/pro-multiplayer-loaders.generated.json')
+async function loadersSource() {
+  const { currentProEngineVariantCopies } = await import('../src/modes/pro/proEngineCopies')
+  const { PRO_MULTIPLAYER_ENGINE_IDS, proMultiplayerCopyPaths } = await import(
+    '../src/modes/pro/multiplayerDescriptor'
+  )
+  const { loadMultiplayerPreviewEngine } = await import(
+    '../src/official-extensions/multiplayer/preview/enginePreludes'
+  )
+  const { proMultiplayerLoaderSource } = await import('../src/modes/pro/multiplayerBuild')
+  const previous: Record<string, string[]> = existsSync(loadersOutput)
+    ? JSON.parse(readFileSync(loadersOutput, 'utf8'))
+    : {}
+  const inventory: Record<string, string[]> = {}
+  for (const engineId of PRO_MULTIPLAYER_ENGINE_IDS) {
+    const line = await loadMultiplayerPreviewEngine(engineId)
+    const path = proMultiplayerCopyPaths(engineId).engine
+    const current: string[] = []
+    for (const { content } of await currentProEngineVariantCopies(engineId)) {
+      const runtime = line.multiplayerRuntimeFor(content)
+      if (runtime !== null) current.push(sha256(proMultiplayerLoaderSource(line, runtime)))
+    }
+    if (!current.length) throw new Error(`${engineId}: nenhuma variante abre a partida.`)
+    inventory[path] = [...new Set<string>([...(previous[path] ?? []), ...current])]
+  }
+  return biomeFormatted(`${JSON.stringify(inventory, null, 2)}\n`, loadersOutput)
+}
+
+/** O mesmo formato que o Biome do repositório dá ao arquivo (ele junta listas curtas numa linha). */
+function biomeFormatted(text: string, path: string): string {
+  const formatted = Bun.spawnSync(
+    [process.execPath, 'x', 'biome', 'format', `--stdin-file-path=${path}`],
+    { cwd: repo, stdin: Buffer.from(text), stdout: 'pipe', stderr: 'pipe' },
+  )
+  if (formatted.exitCode !== 0)
+    throw new Error(`Biome não formatou ${path}: ${formatted.stderr.toString()}`)
+  return formatted.stdout.toString()
+}
+
 async function multiplayerSource() {
   const { currentProMultiplayerInventory } = await import('../src/modes/pro/proEngineCopies')
   const text = `${JSON.stringify(await currentProMultiplayerInventory(), null, 2)}\n`
@@ -480,6 +525,7 @@ if (mode === '--eval-state') {
   const inventory = readInventory()
   const multiplayer = await multiplayerSource()
   const engines3D = engines3DSource(multiplayer)
+  const loaders = await loadersSource()
   const missing = (await currentHashes(inventory)).filter(
     ([id, variant, hash]) => !inventory[id][variant].includes(hash),
   )
@@ -494,6 +540,10 @@ if (mode === '--eval-state') {
       throw new Error('O inventário ou suas equivalências geradas estão desatualizados.')
     if (!existsSync(engines3DOutput) || readFileSync(engines3DOutput, 'utf8') !== engines3D)
       throw new Error('Inventário 3D desatualizado. Rode bun scripts/gen-pro-engine-copies.ts')
+    if (!existsSync(loadersOutput) || readFileSync(loadersOutput, 'utf8') !== loaders)
+      throw new Error(
+        'Os carregadores da partida do Pro mudaram (um motor, o bootstrap ou o Multiplayer). Rode bun scripts/gen-pro-engine-copies.ts',
+      )
     if (!existsSync(multiplayerOutput) || readFileSync(multiplayerOutput, 'utf8') !== multiplayer) {
       console.error(
         'A tabela das cópias que abrem a partida no Pro está desatualizada (um motor ou o Multiplayer mudou). Rode: bun scripts/gen-pro-engine-copies.ts',
@@ -505,6 +555,7 @@ if (mode === '--eval-state') {
     writeInventory(inventory)
     writeFileSync(multiplayerOutput, multiplayer)
     writeFileSync(engines3DOutput, engines3D)
+    writeFileSync(loadersOutput, loaders)
     console.log(
       missing.length ? `${missing.length} cópia(s) acrescentada(s).` : 'Inventário em dia.',
     )

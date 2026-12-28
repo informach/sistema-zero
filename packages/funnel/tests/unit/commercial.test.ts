@@ -1,7 +1,13 @@
 import { describe, expect, test } from 'bun:test'
 import { analyticsPage } from '../../src/analytics/page-context'
 import { funnelLinkWithAttribution } from '../../src/lib/lead-attribution'
-import { commercialDestination, commercialPaths, courses } from '../../src/server/commercial'
+import { isRateLimitedGetPath } from '../../src/lib/rate-limit-paths'
+import {
+  commercialDestination,
+  commercialPaths,
+  courses,
+  existingOrderDestination,
+} from '../../src/server/commercial'
 
 const route = (path: string) => commercialDestination(new URL(path, 'https://funil.test'))
 describe('páginas comerciais do Sistema Zero', () => {
@@ -77,4 +83,18 @@ describe('páginas comerciais do Sistema Zero', () => {
     ])
       expect(route(path)).toBeNull()
   })
+})
+
+test('atalhos de compra usam apenas pedidos da sessão e caminhos de cursos têm limite de leitura', () => {
+  const lead = { funnel: 'kids/vilao-em-aliado', paymentId: 'pagamento', paidAt: null }
+  expect(existingOrderDestination(lead)).toBe('/kids/vilao-em-aliado/obrigado')
+  expect(existingOrderDestination({ ...lead, funnel: null })).toBe(
+    '/pro/comunidade-dos-criadores/obrigado',
+  )
+  expect(existingOrderDestination({ ...lead, paymentId: null })).toBe('/entrar#compras')
+  expect(existingOrderDestination(null)).toBe('/entrar#compras')
+  expect(route('/obrigado')).toBe('/entrar#compras')
+  expect(route('/checkout')).toBe('/entrar#compras')
+  for (const path of [commercialPaths.helena, commercialPaths.vivi, '/obrigado'])
+    expect(isRateLimitedGetPath(path)).toBe(true)
 })

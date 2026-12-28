@@ -15,7 +15,9 @@ import {
   CircleUserRound,
   Clapperboard,
   Coins,
+  Copy,
   Flag,
+  Folder,
   Gamepad2,
   Hand,
   Heart,
@@ -33,6 +35,7 @@ import {
   Smartphone,
   Smile,
   Sparkles,
+  Table2,
   Target,
   Trash2,
   Undo2,
@@ -86,6 +89,15 @@ import {
   Tabela,
   Voltar,
 } from '../src/kids'
+import {
+  ArquivosEmFiguras,
+  BarraDoComputador,
+  Comandos,
+  Computador,
+  ListaDeArquivos,
+  PerguntaDoPc,
+  Programa,
+} from '../src/kids/computador'
 
 type Faixa = (typeof FAIXAS)[number]
 const nada = () => {}
@@ -648,6 +660,67 @@ export const FICHAS: Record<string, (faixa: Faixa) => ReactNode> = {
         <ObjetivosDoProjeto {...comum} aberta={false} verificado={false} />
         <ObjetivosDoProjeto {...comum} aberta verificado />
         <ObjetivosDoProjeto {...comum} cheia aberta={false} verificado />
+      </>
+    )
+  },
+  Computador: (faixa) => {
+    const programas = [
+      { id: 'arquivos', nome: 'Arquivos', icone: Folder, cor: 'azul' as const },
+      { id: 'planilha', nome: 'Planilha', icone: Table2, cor: 'verde' as const },
+    ]
+    const arquivos = [
+      { id: 'mapa', nome: 'Mapa', tipo: 'texto' as const, escolhido: true, colunas: ['Texto'] },
+      { id: 'fotos', nome: 'Fotos', tipo: 'pasta' as const, colunas: ['Pasta'] },
+    ]
+    const comum = { rotulo: 'Arquivos', arquivos, onEscolher: () => {} }
+    return (
+      <>
+        <Computador
+          faixa={faixa}
+          barra={
+            <BarraDoComputador
+              programas={programas}
+              abertos={['arquivos']}
+              atual="arquivos"
+              onAbrir={() => {}}
+              menuAberto={false}
+              onMenu={() => {}}
+              internet
+              hora="10:20"
+              ampliado={false}
+              onAmpliar={() => {}}
+            />
+          }
+        >
+          <div className="kz-janelas">
+            <Programa
+              programa={programas[0] as (typeof programas)[number]}
+              emUso
+              onFechar={() => {}}
+              comandos={
+                <Comandos
+                  rotulo="O que fazer com o arquivo"
+                  comandos={[
+                    { nome: 'Abrir', icone: Folder, onClick: () => {} },
+                    { nome: 'Copiar', icone: Copy, onClick: () => {} },
+                  ]}
+                />
+              }
+            >
+              {desde(faixa, 'arquiteto') ? (
+                <ListaDeArquivos {...comum} colunas={['Nome', 'Tipo']} />
+              ) : (
+                <ArquivosEmFiguras {...comum} />
+              )}
+            </Programa>
+          </div>
+        </Computador>
+        <PerguntaDoPc
+          pergunta="Quantos votos?"
+          respostas={[{ texto: '14' }, { texto: '16' }, { texto: '17' }]}
+          escolhida="16"
+          onEscolher={() => {}}
+        />
       </>
     )
   },

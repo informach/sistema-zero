@@ -18,6 +18,7 @@ import {
   STUDIO_PROJECT_JSON_LIMITS,
 } from '@sistemazero/core/studio/project-json'
 import { inspectProMultiplayerCopies } from '../../../modes/pro/multiplayerDescriptor'
+import { isIntactProSceneLoader, PRO_SCENE_LOADER_PATH } from '../../../modes/pro/proSceneLoader'
 import {
   type ServerPythonParser,
   ServerPythonSyntaxError,
@@ -315,7 +316,15 @@ export async function compileMultiplayerProject(
         throw new CompilerProblem(
           'O motor informado não é o das cópias deste projeto Pro. O projeto foi preservado.',
         )
-      platformPaths = new Set(pro.platformPaths)
+      // MP-50: o carregador do cenário do Molda que a conversão escreve, intacto, também é da
+      // plataforma (o mesmo módulo do jogo individual; o cenário entra pela leitura da colisão).
+      const scene = project.tree[PRO_SCENE_LOADER_PATH]
+      platformPaths = new Set([
+        ...pro.platformPaths,
+        ...(scene?.kind === 'file' && isIntactProSceneLoader(scene.content)
+          ? [PRO_SCENE_LOADER_PATH]
+          : []),
+      ])
     }
     const calls: StaticCall[] = [],
       sourceMap: MultiplayerSourceMapping[] = [],

@@ -22,6 +22,7 @@
     "./system-escola.css": "./src/styles/system-escola.css",
     "./console.css": "./src/styles/console.css",
     "./kids": "./src/kids/index.ts",
+    "./kids/computador": "./src/kids/computador/index.ts",
     "./kids/galeria": "./src/kids/galeria/index.ts",
     "./kids/galeria/assunto": "./src/kids/galeria/assunto.ts",
     "./kids/galeria/caixa": "./src/kids/galeria/caixa.ts",
@@ -36,6 +37,7 @@
     "./kids/regua": "./src/kids/regua.ts",
     "./kids/regua.css": "./src/kids/regua.css",
     "./kids/pecas.css": "./src/kids/pecas.css",
+    "./kids/computador.css": "./src/kids/computador/computador.css",
     "./*": "./src/components/ui/*.tsx",
     "./pedagogical-indicators": "./src/components/ui/pedagogical-indicators.tsx"
   },

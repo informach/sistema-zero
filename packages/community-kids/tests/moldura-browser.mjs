@@ -61,6 +61,25 @@ await runKidsComponentBrowser(
         assert.deepEqual(pequenos, [], `${faixa} ${nome}: alvo pequeno`)
       }
 
+      // A ação principal tem o porte grande da faixa na tela que a criança mostra ao adulto.
+      const adulto = { explorador: [334, 70], construtor: [295, 62], inventor: [269, 58] }[faixa]
+      if (adulto) {
+        await abrir('/', 1440, 900, '&adulto')
+        await page.getByRole('button', { name: 'Chamar um adulto', exact: true }).last().click()
+        await janela.waitFor()
+        await page.evaluate(() => document.fonts.ready)
+        const principal = janela.getByRole('button', { name: 'Um adulto está aqui' })
+        const secundaria = janela.getByRole('button', { name: 'Não precisa mais' })
+        const a = await principal.boundingBox()
+        const b = await secundaria.boundingBox()
+        assert.equal(a.height, adulto[1])
+        assert.ok(Math.abs(a.width - adulto[0]) <= 2)
+        assert.ok(Math.abs(a.y + a.height / 2 - (b.y + b.height / 2)) < 1)
+        await foto('chame-adulto')
+        await secundaria.click()
+        await janela.waitFor({ state: 'hidden' })
+      }
+
       // ── Computador ──
       await abrir('/', 1440, 900)
       if (faixa === faixas[0]) await assertFonts()
@@ -122,6 +141,21 @@ await runKidsComponentBrowser(
         // Com o Arquipélago (só da equipe) são seis lugares, e o celular pequeno não tem espaço.
         await abrir('/', largura, altura, nome === 'celular-pequeno' ? '' : '&jogo')
         await dedo(nome)
+        if (largura >= 390) {
+          const faisca = faixa === 'faisca'
+          const tablet = largura === 820
+          const topo = await page.locator('.kz-topo').boundingBox()
+          const miolo = await page
+            .locator('.kids-pagina')
+            .first()
+            .evaluate((el) => {
+              const css = getComputedStyle(el)
+              return [parseFloat(css.paddingTop), parseFloat(css.paddingLeft)]
+            })
+          assert.equal(topo.height, faisca ? (tablet ? 76 : 68) : 64, faixa)
+          const margem = faisca ? 32 : 28
+          assert.deepEqual(miolo, tablet ? [margem, margem] : [faisca ? 22 : 20, 16], faixa)
+        }
         const cortados = await navegacao
           .locator('.kz-menu__nome')
           .evaluateAll((nos) =>

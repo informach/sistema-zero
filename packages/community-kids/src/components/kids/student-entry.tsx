@@ -92,6 +92,9 @@ export function StudentEntry({
   const [showCode, setShowCode] = useState(
     profiles.length === 0 || unknownPreferred || Boolean(preferred && !preferred.available),
   )
+  // O HTML chega antes dos cliques do React. As ações locais já funcionam
+  // após a montagem, mesmo se o preparo do aparelho demorar ou falhar.
+  const [interativa, setInterativa] = useState(false)
   const [ready, setReady] = useState(false)
   const [busy, setBusy] = useState(false)
   const [entering, setEntering] = useState<string | null>(null)
@@ -117,6 +120,7 @@ export function StudentEntry({
     }
   }, [])
   useEffect(() => {
+    setInterativa(true)
     void prepare()
   }, [prepare])
   useEffect(() => {
@@ -459,12 +463,12 @@ export function StudentEntry({
                   setError('')
                   setCodeError('')
                 }}
-                disabled={busy}
+                disabled={!interativa || busy}
               >
                 Voltar aos perfis
               </Botao>
             ) : null}
-            <ChamarDaEntrada />
+            <ChamarDaEntrada desligado={!interativa} />
           </div>
         </CartaoDaPorta>
         <PeDaPorta voltar={null} familia={familia} />
@@ -532,11 +536,11 @@ export function StudentEntry({
             icone={KeyRound}
             data-entry-focus="code"
             onClick={() => openCode(null, 'code')}
-            disabled={busy}
+            disabled={!interativa || busy}
           >
             Tenho um código
           </Botao>
-          <ChamarDaEntrada />
+          <ChamarDaEntrada desligado={!interativa} />
         </div>
       </QuemEEsse>
       <PeDaPorta voltar={null} familia={familia} />

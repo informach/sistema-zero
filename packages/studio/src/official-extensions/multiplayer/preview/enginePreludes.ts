@@ -5,6 +5,7 @@
  * (`editorHost/labInputs.ts`), com a sua porta nativa.
  */
 import type { JavaScriptClassicResources } from '../../../runtime/javascript/classicDocument'
+import type { MultiplayerPreviewEngine } from './enginePrelude'
 import type { Game2dMultiplayerPreludeData } from './game2dBootstrap'
 
 export type MultiplayerPreviewEngineId =
@@ -80,4 +81,25 @@ export function loadEngineMultiplayerPrelude(
   engineId: MultiplayerPreviewEngineId,
 ): Promise<PrepareEngineMultiplayerResources> {
   return LOADERS[engineId]()
+}
+
+const ENGINES: Readonly<
+  Record<MultiplayerPreviewEngineId, () => Promise<MultiplayerPreviewEngine>>
+> = Object.freeze({
+  'game-2d': async () => (await import('./game2dPrelude')).GAME_2D_PREVIEW_ENGINE,
+  'game-2d-advanced': async () =>
+    (await import('./gameKitPrelude')).GAME_2D_ADVANCED_PREVIEW_ENGINE,
+  'game-3d': async () => (await import('./game3dPrelude')).GAME_3D_PREVIEW_ENGINE,
+  'game-3d-advanced': async () => (await import('./gameKit3DPrelude')).GAME_KIT_3D_PREVIEW_ENGINE,
+  'world-3d': async () => (await import('./world3dPrelude')).WORLD_3D_PREVIEW_ENGINE,
+})
+
+/**
+ * A linha inteira do motor (a variante com a porta nativa e o bootstrap empacotado), baixada sob
+ * demanda: o documento da partida do Pro troca as cópias da árvore por ela (MP-50).
+ */
+export function loadMultiplayerPreviewEngine(
+  engineId: MultiplayerPreviewEngineId,
+): Promise<MultiplayerPreviewEngine> {
+  return ENGINES[engineId]()
 }

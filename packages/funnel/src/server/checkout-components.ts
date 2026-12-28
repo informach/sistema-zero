@@ -708,6 +708,45 @@ export function createFamilyOrderService(deps: FamilyOrderDeps) {
       }
   }
 
+  /**
+   * A família de quem compra no começo de uma etapa. Pela conta, a sessão é relida junto
+   * (`renew`): cada etapa do pedido tem a sua conferência de 2 s, em vez de o pedido inteiro caber
+   * numa só (MP-12, 28/12/2026). Sem conta (pedido interno), só a família.
+   */
+  function stageFamily(
+    account: CurrentFamilyAccountAuthority | undefined,
+    accountId: string,
+    familyId?: string,
+  ) {
+    const read = () => deps.family.buyerFamily(accountId, familyId)
+    return account ? account.renew(read) : read()
+  }
+
+  /** Abre a etapa seguinte do pedido pela conta (sessão e família relidas); sem conta, nada. */
+  async function renewStage(
+    account: CurrentFamilyAccountAuthority | undefined,
+    accountId: string,
+    familyId: string,
+  ) {
+    if (account) await account.renew(() => deps.family.buyerFamily(accountId, familyId))
+  }
+
+  /**
+   * Continua o pedido e, pela conta, confere a sessão de novo antes de devolver a vista: a
+   * cobrança no Payments não roda sob a conferência da conta (cada efeito relê a família) e pode
+   * passar de 2 s sozinha; a vista (e o Pix lido depois) só sai para a sessão ainda atual.
+   */
+  async function proceedFor(
+    orderId: string,
+    input: ParsedOrderInput,
+    familyId: string,
+    account: CurrentFamilyAccountAuthority | undefined,
+  ) {
+    const view = await proceed(orderId, input)
+    await renewStage(account, input.accountId, familyId)
+    return view
+  }
+
   /** Continua o pedido de onde parou. Criar e repetir a mesma chave passam por aqui. */
   async function proceed(orderId: string, input: ParsedOrderInput): Promise<FamilyOrderView> {
     await deps.store.settle(orderId, deps.clock())
@@ -887,10 +926,9 @@ export function createFamilyOrderService(deps: FamilyOrderDeps) {
     if (known) {
       if (known.requestHash !== requestHash)
         throw new FamilyOrderConflictError('Esta chave já foi usada com outro pedido.')
-      return proceed(known.id, input)
+      return proceedFor(known.id, input, known.familyId, account)
     }
-    const family = await deps.family.buyerFamily(input.accountId)
-    account?.restrictBy(family)
+    const family = await stageFamily(account, input.accountId)
     const { familyId } = family
     const orderId = stableUuid(input.accountId, input.idempotencyKey)
     account?.assertCurrent()
@@ -912,6 +950,8 @@ export function createFamilyOrderService(deps: FamilyOrderDeps) {
       libraries: quoteScope.libraries,
     })
     account?.assertCurrent()
+    // A reserva no Catalog é outra etapa: sessão e família conferidas de novo, com janela própria.
+    await renewStage(account, input.accountId, familyId)
     const quote = await deps.catalog.claim(input.quoteId, {
       checkoutContextId: input.checkoutContextId,
       orderId,
@@ -966,6 +1006,11 @@ export function createFamilyOrderService(deps: FamilyOrderDeps) {
         )
       account?.assertCurrent()
       libraryIds[library] = libraryId
+    }
+    if (input.courseCredit) {
+      // O crédito lê compras e autorizações dos adultos (Members, Payments e banco): etapa própria.
+      account?.assertCurrent()
+      await renewStage(account, input.accountId, familyId)
     }
     const courseCredit = input.courseCredit
       ? await resolveOrderCourseCredit(creditFacts, {
@@ -1107,8 +1152,8 @@ export function createFamilyOrderService(deps: FamilyOrderDeps) {
         })
       return rows
     })
-    const authority = await deps.family.buyerFamily(input.accountId, familyId)
-    account?.restrictBy(authority)
+    // A gravação é a sua própria etapa: sessão e família relidas juntas antes de gravar.
+    const authority = await stageFamily(account, input.accountId, familyId)
     authority.assertCurrent()
     const order = await deps.store.create(
       {
@@ -1151,7 +1196,7 @@ export function createFamilyOrderService(deps: FamilyOrderDeps) {
       now,
       account ?? authority,
     )
-    return proceed(order.id, input)
+    return proceedFor(order.id, input, familyId, account)
   }
 
   /**
@@ -1184,14 +1229,13 @@ export function createFamilyOrderService(deps: FamilyOrderDeps) {
     if (known) {
       if (known.requestHash !== requestHash)
         throw new FamilyOrderConflictError('Esta chave já foi usada com outro pedido.')
-      return proceed(known.id, parsed)
+      return proceedFor(known.id, parsed, known.familyId, account)
     }
     if (!deps.workshopHolds)
       throw new OrderDependencyUnavailableError('members', 'Oficinas indisponíveis agora.')
     if (input.exclusive && input.profileId !== null)
       throw new FamilyOrderValidationError('A turma exclusiva não escolhe criança na compra.')
-    const family = await deps.family.buyerFamily(input.accountId)
-    account?.restrictBy(family)
+    const family = await stageFamily(account, input.accountId)
     const { familyId } = family
     if (
       input.profileId !== null &&
@@ -1201,6 +1245,9 @@ export function createFamilyOrderService(deps: FamilyOrderDeps) {
     account?.assertCurrent()
     const orderId = stableUuid(input.accountId, input.idempotencyKey)
     const expectedFamilyState = await deps.store.captureFamilyState(familyId, account)
+    account?.assertCurrent()
+    // A reserva no Members é outra etapa: sessão e família conferidas de novo, com janela própria.
+    await renewStage(account, input.accountId, familyId)
     const reserve = { operationId: input.operationId, cohortId: input.cohortId }
     const reservation = input.exclusive
       ? {

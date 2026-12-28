@@ -191,6 +191,22 @@ export function SalaDeJogo({
             })
           return corpo
         },
+        // MP-50: o jogo Pro da sala, compilado pelo BFF a partir do jogo da sala (só quem tem lugar).
+        async proGame(room, signal) {
+          const resposta = await buscar(`${base}/${encodeURIComponent(room.roomId)}/jogo-pro`, {
+            method: 'POST',
+            headers: { 'content-type': 'application/json' },
+            body: JSON.stringify({ generation: room.generation }),
+            cache: 'no-store',
+            signal,
+          })
+          const corpo: unknown = await resposta.json().catch(() => null)
+          if (!resposta.ok)
+            throw Object.assign(new Error('O jogo da sala não compilou.'), {
+              status: resposta.status,
+            })
+          return corpo
+        },
       }),
     [online, criarJogador, base, buscar],
   )

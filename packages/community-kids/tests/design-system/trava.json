@@ -195,9 +195,6 @@
     "packages/studio/src/modes/pro/workspace/ProWorkspaceLayout.tsx": {
       "janela": 1
     },
-    "packages/studio/src/official-extensions/cena-viva/CenaTrazer.tsx": {
-      "janela": 1
-    },
     "packages/studio/src/studio/portal-container.tsx": {
       "janela": 1
     },
@@ -231,7 +228,7 @@
     "packages/member-shell/src/styles/faisca-aula-rl-computacao.css": 427,
     "packages/member-shell/src/styles/faisca-aula-vs-computacao.css": 195,
     "packages/member-shell/src/styles/faisca-decisoes.css": 1233,
-    "packages/member-shell/src/styles/faisca-games.css": 286,
+    "packages/member-shell/src/styles/faisca-games.css": 261,
     "packages/member-shell/src/styles/faisca-planos.css": 942
   },
   "porFaixa": {

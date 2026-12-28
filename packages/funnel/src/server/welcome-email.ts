@@ -5,6 +5,7 @@ import {
   fixedAccessFromSnapshot,
   formatSaoPauloDateTime,
 } from '../lib/access-period'
+import { courseIntroduction } from '../lib/course-entry'
 import type { GatewayClient, SendMessageInput } from '../lib/gateway-client'
 import { splitName } from './fulfillment'
 import { parsePurchasedOfferSnapshot } from './purchased-offer-snapshot'
@@ -19,7 +20,8 @@ export interface WelcomeEmailDeps {
    */
   kidsCommunityUrl?: string
   /** One-shot atômico do welcome (claim) + liberação quando NADA foi emitido. */
-  repo: Pick<FunnelRepo, 'claimWelcome' | 'releaseWelcome' | 'paymentContext'>
+  repo: Pick<FunnelRepo, 'claimWelcome' | 'releaseWelcome' | 'paymentContext'> &
+    Partial<Pick<FunnelRepo, 'getLead'>>
   log?: (msg: string, meta?: Record<string, unknown>) => void
 }
 
@@ -62,6 +64,16 @@ export function makeSendWelcome(deps: WelcomeEmailDeps): (lead: Lead) => Promise
     // Repetição barata (lead fresco do chamador) — a corrida real é do claim.
     if (lead.welcomeSentAt) return
     try {
+      const intro =
+        process.env.RAILWAY_ENVIRONMENT_NAME === 'staging'
+          ? courseIntroduction(parentsCourseOf(lead.funnel)?.slug)
+          : undefined
+      if (
+        intro &&
+        (!lead.paidAt ||
+          !(lead.membersGrantedAt || (await deps.repo.getLead?.(lead.id))?.membersGrantedAt))
+      )
+        return
       if (!(await deps.repo.claimWelcome(lead.id, new Date()))) return
 
       const { firstName } = splitName(lead.nome)
@@ -102,6 +114,17 @@ export function makeSendWelcome(deps: WelcomeEmailDeps): (lead: Lead) => Promise
         variables = { nome: firstName, curso: parentsCourse.title, link }
         // Messaging ainda sem a chave nova (deploys fora de ordem): o aviso de acesso sem token.
         fallbackKey = 'new-access'
+        if (intro) {
+          templateKey = 'parents-course-start'
+          fallbackKey = 'parents-course-access'
+          variables = {
+            ...variables,
+            aula: intro.first,
+            pergunta: intro.question,
+            orientacao: intro.intro,
+            link: link + '%2Fcomecar',
+          }
+        }
       } else if (lead.buyerIsNew) {
         // Resolve o conteúdo por tipo de comprador. No NOVO, emite o token de senha
         // (e libera o claim se falhar — nada saiu). No RECORRENTE, não há token.
@@ -172,7 +195,7 @@ export function makeSendWelcome(deps: WelcomeEmailDeps): (lead: Lead) => Promise
             channel: 'whatsapp',
             templateKey,
             recipient: { name: firstName, phone },
-            variables,
+            variables: intro ? { nome: firstName, link, curso: variables.curso ?? '' } : variables,
           },
           `${keyPrefix}-wa-${lead.id}`,
           fallbackKey,

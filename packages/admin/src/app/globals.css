@@ -5,6 +5,7 @@
 /* As peças do Kids: o Estúdio do Explorador, na prévia de uma faixa, é montado com elas. */
 @import "@sistemazero/ui/kids/regua.css";
 @import "@sistemazero/ui/kids/pecas.css";
+@import "@sistemazero/ui/kids/computador.css";
 /* Tokens + @theme do Estúdio DENTRO do pipeline Tailwind (registra as cores sz para o
    @source GERAR as utilitárias bg-sz, text-sz, border-sz). Sem isto as classes do Studio
    ficam NO-OP e os modais e menus do editor embutido saem sem fundo nem cor (washed-out).

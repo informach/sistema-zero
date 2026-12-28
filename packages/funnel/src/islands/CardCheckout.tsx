@@ -71,11 +71,15 @@ export default function CardCheckout({
   offerSlug,
   intervalMonths = null,
   renewalPriceCents,
+  blocked = false,
+  consent,
   onPendingChange,
 }: {
   contact: CheckoutContactInput | null
   priceCents: number
   renewalPriceCents?: number
+  blocked?: boolean
+  consent?: React.ReactNode
   onPendingChange?: (pending: boolean) => void
   couponCode?: string
   /** Para onde ir quando o pagamento confirmar (próximo passo do funil; obrigatório). */
@@ -124,7 +128,9 @@ export default function CardCheckout({
   // Memory only, including the short-lived token: retry the SAME authorized request after
   // a lost response. A new click must not generate a second subscription/first charge.
   const subscriptionAttempt = useRef<SubscriptionChargeInput | null>(null)
-  const pending = processing || Boolean(paymentId) || Boolean(subscriptionAttempt.current)
+  const [uncertain, setUncertain] = useState(false)
+  const pending =
+    uncertain || processing || Boolean(paymentId) || Boolean(subscriptionAttempt.current)
   useEffect(() => {
     onPendingChange?.(pending)
   }, [pending, onPendingChange])
@@ -302,6 +308,8 @@ export default function CardCheckout({
   }, [paymentId, successPath])
 
   async function submit() {
+    if (processing || blocked || uncertain) return
+    let dispatched = false
     setErro(null)
     if (subscriptionAttempt.current) {
       await sendSubscriptionAttempt()
@@ -309,6 +317,7 @@ export default function CardCheckout({
     }
     // Os dados pessoais (e-mail/nome/CPF) são o gate do pagamento — sem eles o
     // botão fica desabilitado; o guard cobre estados intermediários.
+    if (blocked) return
     if (!contact) {
       setErro('Preencha seus dados pessoais acima para pagar com cartão.')
       return
@@ -428,6 +437,7 @@ export default function CardCheckout({
         contact,
         ...(offerSlug ? { offerSlug } : {}),
       }
+      dispatched = true
       const r = await apiPost<ChargeResp>('/api/checkout/card', body)
       if (r.status === 'PAID') {
         window.location.href = successPath
@@ -439,6 +449,14 @@ export default function CardCheckout({
       }
       setPaymentId(r.paymentId) // PENDING → poll curto
     } catch (error) {
+      if (
+        consent &&
+        dispatched &&
+        (!(error instanceof ApiError) || error.status >= 500 || error.status === 409)
+      ) {
+        setUncertain(true)
+        return
+      }
       // Não logar o erro cru do SDK: ele pode repetir dados digitados no cartão.
       console.error('[checkout/cartão] pagamento falhou; consulte o status da solicitação.')
       setErro(
@@ -506,6 +524,22 @@ export default function CardCheckout({
     }
   }
 
+  if (uncertain)
+    return (
+      <div className="stack" role="status">
+        <h2>Não conseguimos verificar o pagamento</h2>
+        <p>
+          Confira o pedido antes de tentar outra cobrança. Se o valor saiu da conta, não pague de
+          novo.
+        </p>
+        <a className="btn" href={successPath}>
+          Consultar meu pedido
+        </a>
+        <a href="#ajuda" className="link">
+          Preciso de ajuda
+        </a>
+      </div>
+    )
   if (subscriptionAttempt.current || paymentId)
     return (
       <div className="space-y-3 rounded-xl border border-line bg-card/40 p-4" role="status">
@@ -517,7 +551,11 @@ export default function CardCheckout({
           type="button"
           disabled={processing}
           onClick={() => void (paymentId ? checkPayment() : sendSubscriptionAttempt())}
-          className="min-h-11 rounded-lg bg-lime px-4 py-2 font-bold text-bg disabled:opacity-60"
+          className={
+            consent
+              ? 'btn'
+              : 'min-h-11 rounded-lg bg-lime px-4 py-2 font-bold text-bg disabled:opacity-60'
+          }
         >
           {processing ? 'Conferindo…' : 'Conferir pagamento'}
         </button>
@@ -697,11 +735,17 @@ export default function CardCheckout({
           </fieldset>
         </>
       )}
+      {consent && (
+        <>
+          <p className="small">Pagamento processado pela Efí.</p>
+          {consent}
+        </>
+      )}
       {erro && <p className="text-center text-sm text-red-400">{erro}</p>}
       {info && <p className="text-center text-sm text-muted">{info}</p>}
       <button
         type="submit"
-        disabled={processing || scriptBlocked || !contact}
+        disabled={blocked || processing || scriptBlocked || !contact}
         className="btn btn-primary disabled:opacity-60"
       >
         {processing
@@ -710,7 +754,9 @@ export default function CardCheckout({
             ? renewalPriceCents && renewalPriceCents > priceCents
               ? `Assinar · ${brl(priceCents)} na primeira cobrança`
               : `Assinar ${brl(priceCents)}${intervalMonths === 12 ? '/ano' : '/mês'}`
-            : `Pagar ${brl(priceCents)}`}
+            : consent
+              ? `Pagar ${brl(priceCents)} no cartão`
+              : `Pagar ${brl(priceCents)}`}
       </button>
       {isSubscription && (
         <p className="text-center text-xs text-muted">

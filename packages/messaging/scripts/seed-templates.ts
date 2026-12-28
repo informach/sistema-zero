@@ -327,6 +327,42 @@ export const seeds = [
   // Compra de curso PARA PAIS (10/12/2026): quem compra assiste no próprio Família (Para pais), sem
   // criança nem aparelho, e entra com o código do e-mail. Novo ou recorrente, sem link de senha.
   // `link` = `<familia>/login?next=/cursos/<slug>` (com sessão, abre direto o curso). A entrada do
+  ...(process.env.RAILWAY_ENVIRONMENT_NAME === 'staging'
+    ? [
+        {
+          key: 'parents-course-start',
+          channel: 'email' as const,
+          name: 'Família · primeira aula',
+          subject: 'Seu curso já está no Família',
+          variables: ['nome', 'curso', 'link', 'aula', 'pergunta', 'orientacao'],
+          body: emailLayout({
+            preheader: 'Entre com o e-mail da compra e abra sua primeira aula.',
+            title: 'Seu curso já está no Família',
+            content: [
+              p('Oi, {{nome}}! Seu pagamento foi confirmado. O curso já está na sua conta.'),
+              p('<strong>{{curso}}</strong><br>Aula 1 · {{aula}}'),
+              p('<strong>{{pergunta}}</strong> {{orientacao}}'),
+              ctaButton('Começar a primeira aula', '{{link}}'),
+              p(
+                'Entre com o e-mail da compra. Você pode pedir um código de 6 números ou usar sua senha. Para voltar, abra Aprender no Família.',
+              ),
+              divider,
+              small('Precisou de ajuda? Escreva para contato@sistemazero.com.br.'),
+              fallbackLink('{{link}}'),
+            ].join('\n'),
+            footerNote:
+              'Você recebeu este e-mail porque uma compra foi realizada com este endereço.',
+          }),
+        },
+        {
+          key: 'parents-course-start',
+          channel: 'whatsapp' as const,
+          name: 'Família · abrir meu curso',
+          variables: ['nome', 'link'],
+          body: 'Oi, {{nome}}! Seu curso já está disponível no Sistema Zero Família. Entre com o e-mail da compra. Se preferir, peça um código na tela de entrada. O código é só seu. Não envie por mensagem.\n\nAbrir meu curso · {{link}}',
+        },
+      ]
+    : []),
   // Família abre na senha: o texto manda escolher "Com código por e-mail" (rótulo real da tela).
   {
     key: 'parents-course-access',

@@ -1026,11 +1026,22 @@ function MissaoEmTeste({
 }) {
   const [p, play] = useState(() => simLogica.initialPlay(c))
   const [attempt, restart] = useState(0)
+  /** O que o Zappy diz a cada ação; a conferência das regras fica na linha de baixo. */
+  const [fala, dizer] = useState('')
   if (!open) return null
   const feedback = simLogica.evaluate(c, s, p, { kind: 'faisca_game', play: p })
   return (
     <Suspense fallback="Abrindo…">
-      <Mesa key={attempt} config={c} play={p} onPlay={play} disabled={false} />
+      <Mesa
+        key={attempt}
+        config={c}
+        play={p}
+        onPlay={play}
+        disabled={false}
+        marks={new Set(p.steps.length ? feedback.marks : [])}
+        onSay={dizer}
+      />
+      {fala ? <p aria-live="polite">Zappy: {fala}</p> : null}
       <p role="status">
         {p.steps.length
           ? feedback.feedback
@@ -1040,6 +1051,7 @@ function MissaoEmTeste({
         type="button"
         onClick={() => {
           restart((n) => n + 1)
+          dizer('')
           play(simLogica.initialPlay(c))
         }}
       >

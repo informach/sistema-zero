@@ -76,40 +76,14 @@ function capturedInitial(data: Game2dMultiplayerPreludeData): ConfirmedSnapshot 
   return captured
 }
 
-export function prepareEngineMultiplayerResources(
-  engine: MultiplayerPreviewEngine,
-  resources: JavaScriptClassicResources,
-  extensionIds: readonly string[],
+/**
+ * Os dados de UMA participação, validados e serializados: as regras, o contexto, a origem de quem
+ * executa, a confirmação inicial e a apresentação. É o que o bootstrap recebe.
+ */
+export function engineMultiplayerPreludeData(
+  engine: Pick<MultiplayerPreviewEngine, 'dimension'>,
   data: Game2dMultiplayerPreludeData,
-): JavaScriptClassicResources {
-  const ids = uniqueExtensionIds(extensionIds)
-  const gameIndex = ids.indexOf(engine.engineId),
-    multiplayerIndex = ids.indexOf('multiplayer')
-  // Troca exatamente os dois runtimes aprovados. Os scripts confiáveis suplementares entram
-  // depois, por quem chama; motores regionais exigem o compositor nativo admitido.
-  const loaded = resources.extensionScripts[gameIndex]
-  const multiplayerRuntime =
-    typeof loaded === 'string' ? engine.multiplayerRuntimeFor(loaded) : null
-  if (
-    ids.length === 2 &&
-    gameIndex >= 0 &&
-    resources.extensionScripts.length === 2 &&
-    multiplayerRuntime === null
-  )
-    // O motor composto com um cenário não é nenhuma das variantes aceitas sem cenário.
-    throw new Error(engine.sceneRefusal)
-  if (
-    multiplayerRuntime === null ||
-    ids.length !== 2 ||
-    gameIndex < 0 ||
-    multiplayerIndex < 0 ||
-    resources.executionPrelude ||
-    resources.extensionScripts.length !== 2 ||
-    resources.extensionScripts[multiplayerIndex] !== multiplayerRuntimeSource
-  )
-    throw new Error(
-      `Esta execução precisa do ${engine.label} e do Multiplayer preparados para o mesmo projeto.`,
-    )
+): string {
   const checked = validateRules(data.rules),
     declarations = validateRules(data.declarationRules)
   if (!checked.ok || !declarations.ok || checked.value.dimension !== engine.dimension)
@@ -148,19 +122,73 @@ export function prepareEngineMultiplayerResources(
   const maximum = MULTIPLAYER_LIMITS_V1.maxCheckpointBytes + 3 * MULTIPLAYER_LIMITS_V1.maxRulesBytes
   if (new TextEncoder().encode(serialized).byteLength > maximum)
     throw new Error('A execução preparada excede o espaço desta participação.')
+  return serialized
+}
+
+/**
+ * O início preparado de UMA participação, em texto: o bootstrap oficial com os dados. Num motor
+ * clássico, o texto leva o runtime Multiplayer e fecha a abertura logo depois dele (`finish`); num
+ * motor em módulo, leva só o início (o próprio motor entrega a porta e fecha a abertura).
+ */
+export function engineMultiplayerPreludeSource(
+  engine: MultiplayerPreviewEngine,
+  multiplayerRuntime: string,
+  data: Game2dMultiplayerPreludeData,
+): string {
+  const serialized = engineMultiplayerPreludeData(engine, data)
   const install =
     `(function(){var __szInstallMultiplayer;${engine.bootstrapSource}\n` +
     `var prepared=__szInstallMultiplayer(JSON.parse(${JSON.stringify(serialized)}));`
+  // O motor em módulo entrega a porta sozinho, depois de a página ser lida.
+  if (engine.loading === 'module') return `${install}})();`
+  return (
+    install +
+    `try{${multiplayerRuntime}\nprepared.finish();}catch(error){prepared.dispose();throw error;}})();`
+  )
+}
+
+export function prepareEngineMultiplayerResources(
+  engine: MultiplayerPreviewEngine,
+  resources: JavaScriptClassicResources,
+  extensionIds: readonly string[],
+  data: Game2dMultiplayerPreludeData,
+): JavaScriptClassicResources {
+  const ids = uniqueExtensionIds(extensionIds)
+  const gameIndex = ids.indexOf(engine.engineId),
+    multiplayerIndex = ids.indexOf('multiplayer')
+  // Troca exatamente os dois runtimes aprovados. Os scripts confiáveis suplementares entram
+  // depois, por quem chama; motores regionais exigem o compositor nativo admitido.
+  const loaded = resources.extensionScripts[gameIndex]
+  const multiplayerRuntime =
+    typeof loaded === 'string' ? engine.multiplayerRuntimeFor(loaded) : null
+  if (
+    ids.length === 2 &&
+    gameIndex >= 0 &&
+    resources.extensionScripts.length === 2 &&
+    multiplayerRuntime === null
+  )
+    // O motor composto com um cenário não é nenhuma das variantes aceitas sem cenário.
+    throw new Error(engine.sceneRefusal)
+  if (
+    multiplayerRuntime === null ||
+    ids.length !== 2 ||
+    gameIndex < 0 ||
+    multiplayerIndex < 0 ||
+    resources.executionPrelude ||
+    resources.extensionScripts.length !== 2 ||
+    resources.extensionScripts[multiplayerIndex] !== multiplayerRuntimeSource
+  )
+    throw new Error(
+      `Esta execução precisa do ${engine.label} e do Multiplayer preparados para o mesmo projeto.`,
+    )
+  const source = engineMultiplayerPreludeSource(engine, multiplayerRuntime, data)
   if (engine.loading === 'module')
     // O motor em módulo entra no lugar dos dois runtimes e entrega a porta sozinho, depois de a
     // página ser lida e antes do script deferido da criança.
     return {
       ...resources,
       extensionScripts: [multiplayerRuntime],
-      executionPrelude: preparePreviewPrelude(`${install}})();`),
+      executionPrelude: preparePreviewPrelude(source),
     }
-  const source =
-    install +
-    `try{${multiplayerRuntime}\nprepared.finish();}catch(error){prepared.dispose();throw error;}})();`
   return { ...resources, extensionScripts: [], executionPrelude: preparePreviewPrelude(source) }
 }

@@ -284,7 +284,11 @@ export function MenuDaConta({
           aria-label={`Menu da conta, ${nome}`}
           className="flex rounded-full"
         >
-          <Rosto user={user} foto={foto} className="size-11" />
+          <Rosto
+            user={user}
+            foto={foto}
+            className={faixa === 'faisca' ? 'size-11 sm:max-lg:size-13' : 'size-11'}
+          />
         </button>
       )}
       {/* No `<body>`: dentro do menu, a janela sumiria junto com ele quando o tablet gira. */}

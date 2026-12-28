@@ -1,4 +1,5 @@
 import { redirect } from 'next/navigation'
+import { cursoDeRetorno } from '@/lib/entrada-curso'
 import { loginHref, safeLoginNext } from '@/lib/login-next'
 import { isOwnAdultAccountSession } from '@/server/own-account'
 import { readPublicIdentityReadonly } from '@/server/public-identity'
@@ -42,6 +43,7 @@ export default async function BoasVindasPage({
           lastName={session.lastName}
           identity={identity}
           returnTo={next}
+          curso={process.env.RAILWAY_ENVIRONMENT_NAME === 'staging' && !!cursoDeRetorno(next)}
         />
       </main>
     </div>

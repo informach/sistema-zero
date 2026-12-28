@@ -10,6 +10,7 @@ import { isRateLimitedGetPath } from '../../src/lib/rate-limit-paths'
 import { createCampaignRedirects, redirectCandidate } from '../../src/server/campaign-redirect'
 import { clearOfferCache } from '../../src/server/catalog'
 import { pixContentFingerprint, startBoleto, startPix } from '../../src/server/checkout'
+import { commercialDestination, commercialLink, courses } from '../../src/server/commercial'
 import { clearPrimaryOfferCache } from '../../src/server/page-offer'
 import { referralLinkRedirect } from '../../src/server/referral-link'
 import { createFakeRepo } from '../fakes/fake-db'
@@ -531,4 +532,43 @@ describe('uma página por curso', () => {
     expect(funnelForGiftCourse('cade-todo-mundo', 'adult')).toBeNull()
     expect(funnelForGiftCourse('curso-sem-pagina', 'kids')).toBeNull()
   })
+})
+
+test('Vivi mantém o link dos embaixadores até o checkout, inclusive em outro navegador', async () => {
+  const gw = pagesGateway()
+  const slug = courses.vivi
+  const offerSlug = slug + '-1-ano'
+  gw.setProductPrimary(slug, offerSlug)
+  gw.setOfferConfig(offerSlug, {
+    productSku: slug,
+    accessMode: 'fixed',
+    accessDurationValue: 6,
+    accessDurationUnit: 'months',
+  })
+  for (const direct of [false, true]) {
+    gw.setLinkResult(200, linkBody({ offerSlug, target: direct ? 'checkout' : 'page' }))
+    const code = 'mari-x7k2'
+    const path = '/i/' + code + '/frustracoes' + (direct ? '/pagamento' : '')
+    const redirect = await referralLinkRedirect(
+      new URL(path + '?utm_source=bio', 'https://f.test'),
+      { code, offer: 'frustracoes', target: direct ? 'pagamento' : undefined },
+      { gateway: gw.gateway, secureCookie: true },
+    )
+    expect(redirect.status).toBe(302)
+    expect(gw.calls.links.at(-1)?.skus).toContain(slug)
+    const initial = new URL(redirect.headers.get('location') ?? '', 'https://f.test')
+    const dest = commercialDestination(initial)
+    const page = dest ? new URL(commercialLink(dest, initial), initial) : initial
+    expect(page.pathname).toBe(direct ? '/kids/' + slug + '/checkout' : '/familia/cursos/' + slug)
+    expect(page.searchParams.get('indicacao')).toBe(code)
+    const checkout = new URL(commercialLink('/kids/' + slug + '/checkout', page), page)
+    expect(checkout.searchParams.get('utm_source')).toBe('bio')
+    expect(originCookieFor(checkout, true)).toContain('c%3A' + code)
+  }
+  expect(
+    commercialLink(
+      '/familia/cursos/' + slug,
+      new URL('https://f.test/?indicacao=bad@code&email=private'),
+    ),
+  ).toBe('/familia/cursos/' + slug)
 })

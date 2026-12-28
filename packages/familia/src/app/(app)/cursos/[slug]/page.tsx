@@ -5,6 +5,7 @@ import { bibliotecasFinanceiras } from '@sistemazero/member-shell/server/bibliot
 import Link from 'next/link'
 import { notFound, redirect } from 'next/navigation'
 import { CursoView } from '@/components/familia/aprender/cursos/curso-view'
+import { entradaCurso } from '@/lib/entrada-curso'
 import { cursoHref, FAMILIA_ROUTES } from '@/lib/familia-routes'
 import { readCurso } from '@/server/aprender-curso'
 import { getSession } from '@/server/session'
@@ -58,6 +59,7 @@ export default async function CoursePage({ params }: { params: Promise<{ slug: s
   return (
     <CursoView
       data={read.data}
+      entrada={process.env.RAILWAY_ENVIRONMENT_NAME === 'staging' ? entradaCurso(slug) : null}
       pratica={
         bibliotecas && viewer ? (
           <PraticaFinanceira key={viewer} viewer={viewer} bibliotecas={bibliotecas} />

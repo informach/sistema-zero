@@ -5,6 +5,10 @@ import { commercialLinks } from '../../server/commercial'
 import CommercialLayout from './CommercialLayout.astro'
 import css from './vivi.css?url'
 
+interface Props {
+  price: string
+}
+const { price } = Astro.props
 const links = commercialLinks(Astro.url, 'vivi')
 ---
 
@@ -34,7 +38,7 @@ const links = commercialLinks(Astro.url, 'vivi')
           </a>
         </nav>
         <a class="buy mini" data-analytics-id="vivi-checkout" href={links.checkout}>
-          Curso · R$ 67{' '}
+          Curso · {price}{' '}
           <svg
             aria-hidden="true"
             class="arr"
@@ -99,7 +103,7 @@ const links = commercialLinks(Astro.url, 'vivi')
             </p>
             <div class="row">
               <a class="buy" data-analytics-id="vivi-checkout" href={links.checkout}>
-                Quero o curso por R$ 67{' '}
+                Quero o curso por {price}{' '}
                 <svg
                   aria-hidden="true"
                   class="arr"
@@ -764,7 +768,7 @@ const links = commercialLinks(Astro.url, 'vivi')
           </div>
           <div class="center bottom">
             <a class="buy" data-analytics-id="vivi-checkout" href={links.checkout}>
-              Quero o curso por R$ 67{' '}
+              Quero o curso por {price}{' '}
               <svg
                 aria-hidden="true"
                 class="arr"
@@ -1004,7 +1008,7 @@ const links = commercialLinks(Astro.url, 'vivi')
             <article>
               <div class="ey">Curso avulso</div>
               <h3>Quero fazer o curso da Vivi</h3>
-              <p class="money">R$ 67</p>
+              <p class="money">{price}</p>
               <p class="renew">Pagamento único, sem renovação automática.</p>
               <ul>
                 <li>Curso completo por 6 meses a partir da liberação.</li>
@@ -1019,7 +1023,7 @@ const links = commercialLinks(Astro.url, 'vivi')
                 src="/comercial/eb50eae10652a681.svg"
               />
               <a class="buy" data-analytics-id="vivi-checkout" href={links.checkout}>
-                Comprar o curso por R$ 67{' '}
+                Comprar o curso por {price}{' '}
                 <svg
                   aria-hidden="true"
                   class="arr"
@@ -1207,7 +1211,7 @@ const links = commercialLinks(Astro.url, 'vivi')
           </p>
           <div class="row">
             <a class="buy" data-analytics-id="vivi-checkout" href={links.checkout}>
-              Quero começar por R$ 67{' '}
+              Quero começar por {price}{' '}
               <svg
                 aria-hidden="true"
                 class="arr"
