@@ -200,7 +200,7 @@ test('no Explorador, a resposta pode ser a própria página', () => {
   const { config, solution } = doExplorador('Notícia ou anúncio?')
   const antes = mesa(config, [])
   for (const { title } of config.pages) expect(antes).toContain(title)
-  expect(antes.match(/kz-pagina-para-escolher/g)).toHaveLength(config.pages.length)
+  expect([...antes.matchAll(/kz-pagina-para-escolher/g)]).toHaveLength(config.pages.length)
   expect(mesa(config, solution.example as Command[])).toContain('aria-pressed="true"')
 })
 
@@ -220,7 +220,7 @@ test('o Explorador compara sozinho: a tela não diz a variação da temperatura'
 test('o preço até 5 aparece em moedas, e o maior, em número', () => {
   const html = mesa(doExplorador('Três lojas, uma compra').config, [])
   // Leite e queijo da Loja azul e queijo da Loja amarela custam mais de 5.
-  expect(html.match(/kz-preco-do-pc/g)).toHaveLength(3)
+  expect([...html.matchAll(/kz-preco-do-pc/g)]).toHaveLength(3)
 })
 
 test('guardar o texto montado leva a frase no primeiro toque', () => {

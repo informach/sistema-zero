@@ -74,8 +74,8 @@
         ],
         "professionalGuidance": [
           "Rodada 1: O suco e mais um. Você tem 9 moedas e vai levar um suco de 4. O que mais dá para levar? → O suco usa 4 moedas e sobram 5. O sanduíche custa 5: deu certinho!",
-          "Rodada 2: O que o Dedé comprou?. O Dedé tinha 10 moedas. Ele comprou uma coisa e sobraram 3. O que foi? → De 10 moedas, sobraram 3: ele gastou 7. O Dedé comprou o livro!",
-          "Rodada 3: A compra do dia de chuva. Está chovendo, e a Debinha precisa sair. Ela tem 6 moedas. O que ajuda? → O guarda-chuva protege da chuva e custa 5 moedas. Ela escolheu o que precisava!"
+          "Rodada 2: O que o Dedé comprou?. Dedé tinha 10 moedas. Ele comprou uma coisa e sobraram 3. O que foi? → De 10 moedas, sobraram 3: ele gastou 7. Dedé comprou o livro!",
+          "Rodada 3: A compra do dia de chuva. Está chovendo, e Debinha precisa sair. Ela tem 6 moedas. O que ajuda? → O guarda-chuva protege da chuva e custa 5 moedas. Ela escolheu o que precisava!"
         ],
         "variants": [
           {
@@ -209,7 +209,7 @@
                   "interaction": {
                     "version": 1,
                     "kind": "faisca_game",
-                    "prompt": "O Dedé tinha 10 moedas. Ele comprou uma coisa e sobraram 3. O que foi?",
+                    "prompt": "Dedé tinha 10 moedas. Ele comprou uma coisa e sobraram 3. O que foi?",
                     "hints": ["Tape 3 moedas com o dedo. As outras foram gastas."],
                     "config": {
                       "mechanic": "simulador",
@@ -217,7 +217,7 @@
                       "id": "lab-2-2-0-1",
                       "band": "faisca",
                       "title": "O que o Dedé comprou?",
-                      "goal": "O Dedé tinha 10 moedas. Ele comprou uma coisa e sobraram 3. O que foi?",
+                      "goal": "Dedé tinha 10 moedas. Ele comprou uma coisa e sobraram 3. O que foi?",
                       "help": "Tape 3 moedas com o dedo. As outras foram gastas.",
                       "apps": ["Mercado"],
                       "model": "desktop",
@@ -237,7 +237,7 @@
                         {
                           "title": "Descobrir a compra do Dedé",
                           "app": "Mercado",
-                          "say": "O Dedé tinha 10 moedas. Ele comprou uma coisa e sobraram 3. O que foi?",
+                          "say": "Dedé tinha 10 moedas. Ele comprou uma coisa e sobraram 3. O que foi?",
                           "tip": "Tape 3 moedas com o dedo. As outras foram gastas.",
                           "done": [
                             {
@@ -289,7 +289,7 @@
                         }
                       ],
                       "example": [["campo:fim", "Livro"]],
-                      "explanation": "De 10 moedas, sobraram 3: ele gastou 7. O Dedé comprou o livro!"
+                      "explanation": "De 10 moedas, sobraram 3: ele gastou 7. Dedé comprou o livro!"
                     }
                   }
                 },
@@ -312,7 +312,7 @@
                   "interaction": {
                     "version": 1,
                     "kind": "faisca_game",
-                    "prompt": "Está chovendo, e a Debinha precisa sair. Ela tem 6 moedas. O que ajuda?",
+                    "prompt": "Está chovendo, e Debinha precisa sair. Ela tem 6 moedas. O que ajuda?",
                     "hints": ["Pense no que protege da chuva. Depois, conte as moedas."],
                     "config": {
                       "mechanic": "simulador",
@@ -320,7 +320,7 @@
                       "id": "lab-2-2-0-2",
                       "band": "faisca",
                       "title": "A compra do dia de chuva",
-                      "goal": "Está chovendo, e a Debinha precisa sair. Ela tem 6 moedas. O que ajuda?",
+                      "goal": "Está chovendo, e Debinha precisa sair. Ela tem 6 moedas. O que ajuda?",
                       "help": "Pense no que protege da chuva. Depois, conte as moedas.",
                       "apps": ["Mercado"],
                       "model": "desktop",
@@ -340,7 +340,7 @@
                         {
                           "title": "Escolher o que ajuda na chuva",
                           "app": "Mercado",
-                          "say": "Está chovendo, e a Debinha precisa sair. Ela tem 6 moedas. O que ajuda?",
+                          "say": "Está chovendo, e Debinha precisa sair. Ela tem 6 moedas. O que ajuda?",
                           "tip": "Pense no que protege da chuva. Depois, conte as moedas.",
                           "done": [
                             {
@@ -387,7 +387,7 @@
                           "when": [
                             {
                               "is": "Capa",
-                              "say": "A capa protege, mas custa 8 moedas. A Debinha tem 6."
+                              "say": "A capa protege, mas custa 8 moedas. Debinha tem 6."
                             },
                             {
                               "is": "Sorvete",
@@ -969,7 +969,7 @@
         ],
         "professionalGuidance": [
           "Rodada 1: Duas moedas por dia. Você tem 4 moedas e ganha 2 por dia. Em quantos dias compra a camiseta de 12? → Faltam 8 moedas. Com 2 por dia, são 4 dias!",
-          "Rodada 2: Metade de cada um. O bolo custa 10, e o Dedé paga só a metade. Ele tem 3 moedas. Quantas faltam para ele? → A metade de 10 é 5. O Dedé tem 3, então faltam 2 para a parte dele!",
+          "Rodada 2: Metade de cada um. O bolo custa 10, e o Dedé paga só a metade. Ele tem 3 moedas. Quantas faltam para ele? → A metade de 10 é 5. Dedé tem 3, então faltam 2 para a parte dele!",
           "Rodada 3: O preço mudou. O fone custava 9 moedas. Agora custa 11, e você tem 6. Quantas faltam agora? → Do 6 até o 11 faltam 5 moedas. O preço subiu, e a conta mudou junto!"
         ],
         "variants": [
@@ -1146,17 +1146,17 @@
                           "when": [
                             {
                               "is": "5",
-                              "say": "Cinco é a metade. O Dedé já tem 3 dessas moedas."
+                              "say": "Cinco é a metade. Dedé já tem 3 dessas moedas."
                             },
                             {
                               "is": "7",
-                              "say": "Sete é o que falta para o bolo inteiro. A Debinha paga a outra metade."
+                              "say": "Sete é o que falta para o bolo inteiro. Debinha paga a outra metade."
                             }
                           ]
                         }
                       ],
                       "example": [["campo:fim", "2"]],
-                      "explanation": "A metade de 10 é 5. O Dedé tem 3, então faltam 2 para a parte dele!"
+                      "explanation": "A metade de 10 é 5. Dedé tem 3, então faltam 2 para a parte dele!"
                     }
                   }
                 },

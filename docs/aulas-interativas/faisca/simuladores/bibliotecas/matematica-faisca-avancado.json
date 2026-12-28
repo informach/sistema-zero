@@ -75,7 +75,7 @@
         "professionalGuidance": [
           "Rodada 1: Uma sim, uma não. Plante no primeiro quadrado e pule um. Plante de novo e siga assim até o fim. → São 4 flores e 3 vazios. A ordem começou com flor e terminou com flor!",
           "Rodada 2: De 2 em 2. Encha o canteiro. Conte as flores de 2 em 2: dois, quatro… → Dois, quatro, seis, oito, dez, doze! São 6 fileiras de 2: 12 flores.",
-          "Rodada 3: As flores que sobram. A Debinha tem 12 flores. Encha o canteiro com elas. Quantas flores sobram? → Couberam 10 flores. Depois do 10 vem 11 e 12: sobraram 2."
+          "Rodada 3: As flores que sobram. Debinha tem 12 flores. Encha o canteiro com elas. Quantas flores sobram? → Couberam 10 flores. Depois do 10 vem 11 e 12: sobraram 2."
         ],
         "variants": [
           {
@@ -334,7 +334,7 @@
                   "interaction": {
                     "version": 1,
                     "kind": "faisca_game",
-                    "prompt": "A Debinha tem 12 flores. Encha o canteiro com elas. Quantas flores sobram?",
+                    "prompt": "Debinha tem 12 flores. Encha o canteiro com elas. Quantas flores sobram?",
                     "hints": ["Encha o canteiro e veja quantas couberam. As outras sobram."],
                     "config": {
                       "mechanic": "simulador",
@@ -342,7 +342,7 @@
                       "id": "lab-1-2-0-2",
                       "band": "faisca",
                       "title": "As flores que sobram",
-                      "goal": "A Debinha tem 12 flores. Encha o canteiro com elas. Quantas flores sobram?",
+                      "goal": "Debinha tem 12 flores. Encha o canteiro com elas. Quantas flores sobram?",
                       "help": "Encha o canteiro e veja quantas couberam. As outras sobram.",
                       "apps": ["Laboratório"],
                       "model": "desktop",
@@ -353,7 +353,7 @@
                       "fields": [
                         {
                           "id": "fim",
-                          "label": "O canteiro encheu. A Debinha tinha 12 flores. Quantas sobraram?",
+                          "label": "O canteiro encheu. Debinha tinha 12 flores. Quantas sobraram?",
                           "choices": ["2", "3", "10"],
                           "inside": true
                         }
@@ -362,7 +362,7 @@
                         {
                           "title": "Encher o canteiro",
                           "app": "Laboratório",
-                          "say": "A Debinha tem 12 flores. Encha o canteiro com elas. Quantas flores sobram?",
+                          "say": "Debinha tem 12 flores. Encha o canteiro com elas. Quantas flores sobram?",
                           "tip": "Ponha uma flor em cada quadrado, até encher.",
                           "done": [
                             {
@@ -373,7 +373,7 @@
                         },
                         {
                           "title": "Contar as flores",
-                          "say": "O canteiro encheu. A Debinha tinha 12 flores. Quantas sobraram?",
+                          "say": "O canteiro encheu. Debinha tinha 12 flores. Quantas sobraram?",
                           "tip": "Couberam 10. Continue contando até o 12 e veja quantas são.",
                           "done": [
                             {
@@ -409,7 +409,7 @@
                             },
                             {
                               "is": "10",
-                              "say": "Dez são as flores plantadas. Quantas ainda estão com a Debinha?"
+                              "say": "Dez são as flores plantadas. Quantas ainda estão com Debinha?"
                             }
                           ]
                         }

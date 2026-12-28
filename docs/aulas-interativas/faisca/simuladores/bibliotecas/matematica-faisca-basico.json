@@ -555,7 +555,7 @@
         "professionalGuidance": [
           "Rodada 1: Quente ou frio?. Os dois dias são diferentes. Toque no dia mais quente. → O dia de sol é o mais quente. O termômetro dele está bem alto!",
           "Rodada 2: O dia mais frio. Agora são três dias. Toque no dia mais frio. → O dia de neve é o mais frio. O termômetro quase não subiu!",
-          "Rodada 3: O dia do guarda-chuva. A Debinha abriu o guarda-chuva. Toque no dia que ela saiu. → No dia de chuva, o guarda-chuva protege da água. O desenho do tempo ajudou você!"
+          "Rodada 3: O dia do guarda-chuva. Debinha abriu o guarda-chuva. Toque no dia em que ela saiu. → No dia de chuva, o guarda-chuva protege da água. O desenho do tempo ajudou você!"
         ],
         "variants": [
           {
@@ -783,7 +783,7 @@
                   "interaction": {
                     "version": 1,
                     "kind": "faisca_game",
-                    "prompt": "A Debinha abriu o guarda-chuva. Toque no dia que ela saiu.",
+                    "prompt": "Debinha abriu o guarda-chuva. Toque no dia em que ela saiu.",
                     "hints": ["Para que serve o guarda-chuva? Procure esse dia."],
                     "config": {
                       "mechanic": "simulador",
@@ -791,7 +791,7 @@
                       "id": "lab-1-0-1-2",
                       "band": "faisca",
                       "title": "O dia do guarda-chuva",
-                      "goal": "A Debinha abriu o guarda-chuva. Toque no dia que ela saiu.",
+                      "goal": "Debinha abriu o guarda-chuva. Toque no dia em que ela saiu.",
                       "help": "Para que serve o guarda-chuva? Procure esse dia.",
                       "apps": ["Laboratório"],
                       "model": "desktop",
@@ -811,7 +811,7 @@
                         {
                           "title": "Achar o dia do guarda-chuva",
                           "app": "Laboratório",
-                          "say": "A Debinha abriu o guarda-chuva. Toque no dia que ela saiu.",
+                          "say": "Debinha abriu o guarda-chuva. Toque no dia em que ela saiu.",
                           "tip": "Para que serve o guarda-chuva? Procure esse dia.",
                           "done": [
                             {

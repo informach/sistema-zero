@@ -259,13 +259,13 @@ const deDoisEmDois = plantar({
 
 const asFloresQueSobram = plantar({
   nome: 'As flores que sobram',
-  fala: 'A Debinha tem 12 flores. Encha o canteiro com elas. Quantas flores sobram?',
+  fala: 'Debinha tem 12 flores. Encha o canteiro com elas. Quantas flores sobram?',
   dica: 'Encha o canteiro e veja quantas couberam. As outras sobram.',
   colunas: 5,
   linhas: 2,
   flores: ate(10),
   passo: ['Encher o canteiro', 'Ponha uma flor em cada quadrado, até encher.'],
-  contar: 'O canteiro encheu. A Debinha tinha 12 flores. Quantas sobraram?',
+  contar: 'O canteiro encheu. Debinha tinha 12 flores. Quantas sobraram?',
   confere: [['plantou', '10', 'Ainda cabe flor. Encha o canteiro inteiro.']],
   pergunta: {
     opcoes: ['2', '3', '10'],
@@ -273,7 +273,7 @@ const asFloresQueSobram = plantar({
     dica: 'Couberam 10. Continue contando até o 12 e veja quantas são.',
     enganos: {
       '3': 'Depois do 10, conte de novo: onze, doze. Quantas são?',
-      '10': 'Dez são as flores plantadas. Quantas ainda estão com a Debinha?',
+      '10': 'Dez são as flores plantadas. Quantas ainda estão com Debinha?',
     },
     conta: (x) => (x.painel?.tipo === 'canteiro' ? 12 - x.painel.colunas * x.painel.linhas : 0),
   },
@@ -388,7 +388,7 @@ const oDiaMaisFrio = tocarNoDia({
 
 const oGuardaChuva = tocarNoDia({
   nome: 'O dia do guarda-chuva',
-  fala: 'A Debinha abriu o guarda-chuva. Toque no dia que ela saiu.',
+  fala: 'Debinha abriu o guarda-chuva. Toque no dia em que ela saiu.',
   dica: 'Para que serve o guarda-chuva? Procure esse dia.',
   titulo: 'Achar o dia do guarda-chuva',
   dias: [

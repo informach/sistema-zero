@@ -117,6 +117,9 @@ function rodada(input: unknown, missao: Missao, materia: number) {
   for (const texto of textos) {
     if (/—|–/.test(texto)) diz(onde, `travessão em "${texto}"`)
     if (/\bpais\b/i.test(texto)) diz(onde, `"pais" em "${texto}"`)
+    // Dedé, Debinha e Zappy vão sem artigo: "Dedé tem 4 moedas", "o presente de Debinha".
+    if (/(^|[\s("])(o|a|do|da|no|na|ao|à|pelo|pela) (Dedé|Debinha|Zappy)\b/i.test(texto))
+      diz(onde, `nome com artigo em "${texto}"`)
     if (/ {2}|\s$|^\s/.test(texto)) diz(onde, `espaço sobrando em "${texto}"`)
   }
   for (const regra of solution.rules)

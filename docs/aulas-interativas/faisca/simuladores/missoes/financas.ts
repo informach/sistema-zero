@@ -186,7 +186,7 @@ const oSucoEMaisUm = lojinha({
 const oQueFoiComprado = lojinha({
   nome: 'O que o Dedé comprou?',
   tem: 10,
-  fala: 'O Dedé tinha 10 moedas. Ele comprou uma coisa e sobraram 3. O que foi?',
+  fala: 'Dedé tinha 10 moedas. Ele comprou uma coisa e sobraram 3. O que foi?',
   dica: 'Tape 3 moedas com o dedo. As outras foram gastas.',
   titulo: 'Descobrir a compra do Dedé',
   produtos: [
@@ -199,13 +199,13 @@ const oQueFoiComprado = lojinha({
     Lápis: 'Três é o que sobrou. Quantas moedas ele gastou?',
     Bola: 'A bola custa 8. Das 10 moedas, sobrariam 2.',
   },
-  fim: 'De 10 moedas, sobraram 3: ele gastou 7. O Dedé comprou o livro!',
+  fim: 'De 10 moedas, sobraram 3: ele gastou 7. Dedé comprou o livro!',
 })
 
 const oDiaDeChuva = lojinha({
   nome: 'A compra do dia de chuva',
   tem: 6,
-  fala: 'Está chovendo, e a Debinha precisa sair. Ela tem 6 moedas. O que ajuda?',
+  fala: 'Está chovendo, e Debinha precisa sair. Ela tem 6 moedas. O que ajuda?',
   dica: 'Pense no que protege da chuva. Depois, conte as moedas.',
   titulo: 'Escolher o que ajuda na chuva',
   produtos: [
@@ -216,7 +216,7 @@ const oDiaDeChuva = lojinha({
   ],
   certo: 2,
   enganos: {
-    Capa: 'A capa protege, mas custa 8 moedas. A Debinha tem 6.',
+    Capa: 'A capa protege, mas custa 8 moedas. Debinha tem 6.',
     Sorvete: 'O sorvete é gostoso, mas não protege da chuva.',
     Pipa: 'A pipa é para dia de vento. O que protege da chuva?',
   },
@@ -336,8 +336,8 @@ const umaAMais = cofrinho({
 })
 
 const oPresente = cofrinho({
-  nome: 'O presente da Debinha',
-  fala: 'O presente da Debinha custa 7 moedas. Guarde só as moedas dele.',
+  nome: 'O presente de Debinha',
+  fala: 'O presente de Debinha custa 7 moedas. Guarde só as moedas dele.',
   dica: 'Conte até 7 enquanto guarda. As outras ficam de fora.',
   titulo: 'Guardar as moedas do presente',
   moedas: 11,
@@ -553,18 +553,18 @@ const umaPorDia = faltam({
 })
 
 const aAjudaDaDebinha = faltam({
-  nome: 'A ajuda da Debinha',
+  nome: 'A ajuda de Debinha',
   coisa: 'Bola',
   art: 'bola',
   preco: 9,
   tem: 4,
-  fala: 'O Dedé tem 4 moedas, e a Debinha dá mais 3. A bola custa 9. Quantas faltam?',
-  dica: 'Conte três lugares vazios: são as moedas da Debinha. Quantos sobram?',
+  fala: 'Dedé tem 4 moedas, e Debinha dá mais 3. A bola custa 9. Quantas faltam?',
+  dica: 'Conte três lugares vazios: são as moedas de Debinha. Quantos sobram?',
   opcoes: ['2', '3', '5'],
   certa: 0,
   enganos: {
-    '3': 'Três são as moedas da Debinha. E depois delas, quantas faltam?',
-    '5': 'Cinco era antes da ajuda da Debinha.',
+    '3': 'Três são as moedas de Debinha. E depois delas, quantas faltam?',
+    '5': 'Cinco era antes da ajuda de Debinha.',
   },
   conta: (preco, tem) => preco - tem - 3,
   fim: '4 mais 3 dá 7. Do 7 até o 9 faltam 2 moedas para a bola!',
@@ -601,11 +601,11 @@ const metadeDeCadaUm = faltam({
   opcoes: ['2', '5', '7'],
   certa: 0,
   enganos: {
-    '5': 'Cinco é a metade. O Dedé já tem 3 dessas moedas.',
-    '7': 'Sete é o que falta para o bolo inteiro. A Debinha paga a outra metade.',
+    '5': 'Cinco é a metade. Dedé já tem 3 dessas moedas.',
+    '7': 'Sete é o que falta para o bolo inteiro. Debinha paga a outra metade.',
   },
   conta: (preco, tem) => preco / 2 - tem,
-  fim: 'A metade de 10 é 5. O Dedé tem 3, então faltam 2 para a parte dele!',
+  fim: 'A metade de 10 é 5. Dedé tem 3, então faltam 2 para a parte dele!',
 })
 
 const oPrecoSubiu = faltam({
