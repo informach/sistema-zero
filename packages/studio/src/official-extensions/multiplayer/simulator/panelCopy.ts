@@ -219,6 +219,17 @@ const ptBR = {
   'online.problem.SERVICE_UNAVAILABLE':
     'A sala online está fora do ar agora. Tente de novo daqui a pouco.',
   'online.problem.STALE_GENERATION': 'Esta sala já foi encerrada.',
+  'online.problem.PRO_BUILD_FAILED':
+    'O jogo do modo Profissional desta sala não compilou agora. Tente de novo em instantes.',
+  'online.problem.PRO_BUILD_REFUSED':
+    'O jogo do modo Profissional desta sala passou do tamanho que o compilador aceita.',
+  'online.problem.ROOM_GAME_NOT_PRO': 'O jogo desta sala não é do modo Profissional.',
+  'online.problem.PRO_COPIES':
+    'O jogo do modo Profissional desta sala não tem as cópias do motor e do Multiplayer que o Estúdio escreveu.',
+  'online.problem.PRO_PAGE':
+    'O jogo do modo Profissional desta sala tem código que roda antes do motor do jogo.',
+  'online.problem.PRO_RUNTIME_UNAVAILABLE':
+    'O compilador do modo Profissional não está disponível agora. Tente de novo mais tarde.',
   'online.problem.INVITE_INVALID': 'Essa sala não existe mais.',
   'online.problem.AUTHOR_ROOM_LIMIT':
     'Você já tem três salas abertas dos seus projetos. Encerre uma antes.',
@@ -465,6 +476,17 @@ const en: Record<SimulatorCopyKey, string> = {
     'This project does not open the online room yet (the engine or extension is not accepted).',
   'online.problem.SERVICE_UNAVAILABLE': 'The online room is down right now. Try again soon.',
   'online.problem.STALE_GENERATION': 'This room was already closed.',
+  'online.problem.PRO_BUILD_FAILED':
+    'The Professional mode game of this room did not compile now. Try again in a moment.',
+  'online.problem.PRO_BUILD_REFUSED':
+    'The Professional mode game of this room is larger than the compiler accepts.',
+  'online.problem.ROOM_GAME_NOT_PRO': 'The game of this room is not in Professional mode.',
+  'online.problem.PRO_COPIES':
+    'The Professional mode game of this room does not have the engine and Multiplayer copies that the Studio wrote.',
+  'online.problem.PRO_PAGE':
+    'The Professional mode game of this room has code that runs before the game engine.',
+  'online.problem.PRO_RUNTIME_UNAVAILABLE':
+    'The Professional mode compiler is not available now. Try again later.',
   'online.problem.INVITE_INVALID': 'That room no longer exists.',
   'online.problem.AUTHOR_ROOM_LIMIT':
     'You already have three rooms open for your projects. Close one first.',

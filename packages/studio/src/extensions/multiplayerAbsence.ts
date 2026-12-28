@@ -34,13 +34,13 @@ import type { DefaultTreeAdapterMap } from 'parse5'
 import { parse as parseHtml } from 'parse5'
 import type { Project } from '#core'
 import { projectBlockTypes } from '../core/projectDocument'
-import { isIntactProSupportScript } from '../modes/pro/multiplayerBuild'
 import {
   PRO_MULTIPLAYER_COPIES,
   PRO_MULTIPLAYER_ENGINE_IDS,
   proMultiplayerCopyPaths,
 } from '../modes/pro/multiplayerDescriptor'
 import { isIntactProSceneLoader, PRO_SCENE_LOADER_PATH } from '../modes/pro/proSceneLoader'
+import { isIntactProSupportScript } from '../modes/pro/proSupportScripts'
 import { recordMultiplayerAbsence } from './multiplayerReferences'
 
 export interface MultiplayerAbsenceFinding {

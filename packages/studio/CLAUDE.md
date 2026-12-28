@@ -45,7 +45,15 @@ Recibo: `docs/qa/multiplayer/MP-44-50-PRO-PONTE-20261228.md`. O que não pode re
   (`SZMultiplayer.attachRun(__szProjectRunContext)`) e as cópias da plataforma conferidas não contam.
   A prova libera só o objeto exato do projeto lido (`recordMultiplayerAbsence`, WeakSet em
   `multiplayerReferences.ts`). Com código à frente dos blocos, a retirada não gera o código de novo.
-- Testes: `modes/pro/multiplayerBuild.test.ts`, `extensions/multiplayerAbsence.test.ts`,
+- **O Jogo 3D do Pro com o cenário do Molda** entra na partida: a tabela das cópias qualifica as
+  quatro variantes do Jogo 3D, e o carregador do cenário que a conversão escreve
+  (`src/converted/sz-ext/molda-cenarios.js`) é da plataforma só pelo sha256 da tabela
+  (`proSceneLoader.ts`; o compilador, a regra da página e a prova de ausência o pulam). Nunca
+  importe o módulo das cenas no grafo do compilador (`compiler/browser-graph.test.ts`).
+- **Ensaio no navegador:** `?multiplayer-lab=1&pro-local=1` no playground abre o Pro sem o
+  WebContainer (o `npm install` dele gravava o `package-lock.json` no projeto no meio da partida,
+  e o laboratório parava com "O projeto mudou").
+- Testes: `modes/pro/multiplayerBuild.test.ts`, `multiplayerBuildMolda.test.ts`, `extensions/multiplayerAbsence.test.ts`,
   `editorHost/labInputs.test.ts`, `server/savedProjectRules.test.ts`, `member-shell/tests/multiplayer-room-pro.test.ts`;
   e2e `e2e/multiplayer-editor-lab-pro.spec.ts` (Chromium, Firefox e WebKit).
 

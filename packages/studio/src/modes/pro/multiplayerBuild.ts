@@ -31,11 +31,6 @@ import type { DefaultTreeAdapterMap } from 'parse5'
 import { parse as parseHtml } from 'parse5'
 import type { Project, ProjectTree } from '#core'
 import {
-  GAME_UI_FONT_IDS,
-  GAME_UI_FONTS,
-  gameUiFontBootstrapScript,
-} from '../../official-extensions/gameUiFont'
-import {
   engineMultiplayerPreludeData,
   type MultiplayerPreviewEngine,
 } from '../../official-extensions/multiplayer/preview/enginePrelude'
@@ -44,8 +39,6 @@ import {
   MULTIPLAYER_PREVIEW_LOADING,
 } from '../../official-extensions/multiplayer/preview/enginePreludes'
 import type { Game2dMultiplayerPreludeData } from '../../official-extensions/multiplayer/preview/game2dBootstrap'
-import { buildAudioRuntime } from '../../preview/audioBridge'
-import { buildInputRuntime } from '../../preview/inputBridge'
 import type { StudioProRuntimeAdapter } from '../../studio/pro-runtime'
 import {
   inspectProMultiplayerCopies,
@@ -53,6 +46,7 @@ import {
   type ProMultiplayerInspectionOptions,
 } from './multiplayerDescriptor'
 import { isIntactProSceneLoader, PRO_SCENE_LOADER_PATH } from './proSceneLoader'
+import { PRO_SUPPORT_SCRIPTS, proSupportTexts } from './proSupportScripts'
 
 /** O prefixo do nome do quadro que leva os dados da participação (versão 1). */
 export const PRO_MULTIPLAYER_FRAME_NAME_PREFIX = 'sz-multiplayer-pro:1:'
@@ -77,8 +71,7 @@ export class ProMultiplayerRefusal extends Error {
   }
 }
 
-/** Os arquivos da plataforma que a conversão escreve antes do motor (`export/fileMap.ts`). */
-const SUPPORT_SCRIPTS = ['sz-input.js', 'sz-audio.js', 'sz-font.js'] as const
+const SUPPORT_SCRIPTS = PRO_SUPPORT_SCRIPTS
 /** Materializado dos materiais do projeto pela plataforma (nunca fica na árvore). */
 const ASSETS_SCRIPT = 'sz-assets.js'
 
@@ -106,26 +99,6 @@ function localPath(src: string): string | null {
   return parts.join('/')
 }
 
-/** Os textos de hoje dos arquivos de apoio (a fonte pode ser qualquer uma das embutidas). */
-function supportTexts(): Readonly<Record<(typeof SUPPORT_SCRIPTS)[number], ReadonlySet<string>>> {
-  return {
-    'sz-input.js': new Set([buildInputRuntime()]),
-    'sz-audio.js': new Set([buildAudioRuntime()]),
-    'sz-font.js': new Set(
-      GAME_UI_FONT_IDS.map((id) => gameUiFontBootstrapScript(GAME_UI_FONTS[id].family, id)),
-    ),
-  }
-}
-
-/**
- * Um arquivo de apoio da plataforma (`public/sz-input.js`, `sz-audio.js`, `sz-font.js`) igual, byte
- * a byte, ao que a conversão escreve hoje: é da plataforma, não código da criança.
- */
-export function isIntactProSupportScript(path: string, content: string): boolean {
-  const name = SUPPORT_SCRIPTS.find((candidate) => `public/${candidate}` === path)
-  return name !== undefined && supportTexts()[name].has(content)
-}
-
 /**
  * O que roda antes de o motor entregar a porta, na ordem do documento. Devolve o primeiro problema
  * (o lugar e o motivo) ou `null`. A mesma regra do Clássico (`pageRunsCodeWhileParsing`), na
@@ -151,7 +124,7 @@ export async function proMultiplayerPageProblem(
   const publicSrc = (path: string) => (loading === 'classic' ? path.replace(/^public\//, '') : path)
   const engineSrc = publicSrc(enginePath)
   const sdkSrc = publicSrc(sdkPath)
-  const texts = supportTexts()
+  const texts = proSupportTexts()
   const sceneCopy = fileText(tree, PRO_SCENE_LOADER_PATH)
   const sceneIntact = sceneCopy !== null && isIntactProSceneLoader(sceneCopy)
   let engineSeen = false
