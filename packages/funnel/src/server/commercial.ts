@@ -1,3 +1,4 @@
+import { sanitizeReferralCode } from '@sistemazero/core/referrals'
 import { assinarHref } from '../content/familia-portas'
 import { DEFAULT_FUNNEL, getFunnel, getFunnelByKey } from '../funnels/registry'
 import { getEnv } from '../lib/env'
@@ -20,10 +21,28 @@ export const commercialPaths = {
   vivi: '/familia/cursos/' + courses.vivi,
 } as const
 
+// O cookie identifica a indicação na compra. A URL também precisa funcionar se
+// a pessoa copiar a página do curso ou o checkout para outro dispositivo.
+export function commercialLink(path: string, url: URL) {
+  const link = funnelLinkWithAttribution(path, url)
+  const code = sanitizeReferralCode(url.searchParams.get('indicacao'))
+  if (!code) return link
+  const target = new URL(link, url)
+  if (
+    !Object.values(courses).some(
+      (slug) =>
+        target.pathname === '/familia/cursos/' + slug ||
+        target.pathname === '/kids/' + slug + '/checkout',
+    )
+  )
+    return link
+  target.searchParams.set('indicacao', code)
+  return target.pathname + target.search + target.hash
+}
 export function commercialLinks(url: URL, page: keyof typeof commercialPaths | 'links') {
   const communityUrl = getEnv().COMMUNITY_URL
   const porta = page === 'kids' ? 'kids' : 'pais'
-  const link = (path: string) => funnelLinkWithAttribution(path, url)
+  const link = (path: string) => commercialLink(path, url)
   return {
     index: link('/'),
     familia: link(commercialPaths.familia),
